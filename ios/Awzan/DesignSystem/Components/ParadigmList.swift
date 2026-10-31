@@ -51,7 +51,6 @@ public struct ParadigmList: View {
 
 private struct ParadigmListRow: View {
     private let row: ParadigmRow
-
     init(_ row: ParadigmRow) { self.row = row }
 
     var body: some View {
@@ -62,19 +61,23 @@ private struct ParadigmListRow: View {
                 // Shrink the word rather than wrap it onto a second line.
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            Spacer(minLength: Midad.space4)
-            VStack(alignment: .trailing, spacing: 0) {
-                Text(row.arabic.bidiIsolated)
-                    .typeStyle(.arabicLabel)
-                    .foregroundStyle(Midad.inkMuted)
+            Spacer(minLength: Midad.space2)
+            // The pronoun reads left to right: "he هُوَ".
+            HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
                 Text(row.english.bidiIsolated)
                     .typeStyle(.caption)
                     .foregroundStyle(Midad.inkMuted)
+                Text(row.arabic.bidiIsolated)
+                    .typeStyle(.arabicLabel)
+                    .foregroundStyle(Midad.ink)
             }
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .environment(\.layoutDirection, .leftToRight)
         }
         .padding(.horizontal, Midad.space4)
-        .padding(.vertical, Midad.space1)
-        // Right to left: the word first, then the pronoun.
+        .padding(.vertical, 2)
+        // Right to left: the word first, on the right; the pronoun on the left.
         .environment(\.layoutDirection, .rightToLeft)
         .accessibilityElement(children: .combine)
     }

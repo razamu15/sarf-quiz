@@ -27,8 +27,8 @@ Every choice below is derived from those three; where one trades against another
 
 | Slice | State | Commit |
 |---|---|---|
-| **D1** tokens, type, fonts | ✅ done, pending S1 | `Track D — the design system ports to SwiftUI` |
-| **D2** Tables' own components | ✅ done, pending S1 | same |
+| **D1** tokens, type, fonts | ✅ done | `Track D — the design system ports to SwiftUI` |
+| **D2** Tables' own components | ✅ done | same, and checked on the real screen in `S1.5` |
 | **P1** the four boundary preps | ✅ done | `P1.1` · `P1.2` · `P1.3 + P1.4` |
 | **P2** parse card lands in JS | ✅ done | `P2 — the parse card` |
 | **S0.1** content export | ✅ done | `S0.1 — the content export` |
@@ -41,10 +41,12 @@ Every choice below is derived from those three; where one trades against another
 | **S1.2** composition root and tab shell | ✅ done | `S1.2 — the app root` |
 | **S1.3** the Tables model | ✅ done | `S1.3 — the Tables model` |
 | **S1.4** the Tables sections | ✅ done | `S1.4 — the Tables sections` |
-| **S0.7, S1.5 – S8, R1 – R7** | not started | — |
+| **S1.5** the Tables screen | ✅ done | `S1.5 — the Tables screen` |
+| **S0.7, S2 – S8, R1 – R7** | not started | — |
 
-**D1 and D2 are "done, pending S1"**: Track D is finished when Tables looks right, and Tables does not
-exist yet. What can be checked now has been — the type scale renders at its real row heights on device
+**D1 and D2 were "done, pending S1"**: Track D is finished when Tables looks right. Tables exists since S1.5 and was
+checked against the design's screenshots in Paper and Night, with one change to a component (`ParadigmList`'s
+pronoun is inline, as drawn). Before that, the type scale had been checked at its real row heights on device
 with no clipping at the largest Dynamic Type, every token has a Paper and a Night value, and no colour
 downstream is hard-coded.
 
@@ -210,15 +212,15 @@ in slice order; the code is there for when a note raises a question.
 
 ### S1 · Tables — the first real screen
 
-*State: 1.1 – 1.4 done; 1.5 next.* Unblocked by 0.6.
+*State: S1 done (1.1 – 1.5).* Unblocked by 0.6.
 
 | # | Chunk | Owns | Builds on |
 |---|---|---|---|
 | 1.1 | **Settings and the content gate** ✅ | `Awzan/Services/Settings/`: `Setting<Value>` (a typed key: saved name, audience, initial value, label), `SettingID` (the saved names, pinned), `SettingsTable` (the rows), `Settings` (`@Observable`; `settings[.compareCharts]` reads a `Bool`, `settings[.appearance] = .night` is saved as a difference in `UserDefaults`), `ContentGate(from:)` (the one place a setting's name meets a gate's). The six dev flags, `appearance`, `defaultQuizLength`. `AwzanTests`: the app target's first test target. `playableTypes` is *not* here: it needs the lexicon and the service, so 1.2 composes it from `ContentGate(from:)` and `availableTypes` | 0.2, 0.5 |
 | 1.2 | **Composition root + tab shell** ✅ | `Awzan/App/`: `AppModel` (`@Observable`: the one `LexiconService`, `ConjugationService` and `Settings`, `selectedTab`, and `playableTypes` = `lexicon.availableTypes(gate: ContentGate(from: settings), conjugation:)` — the *result* the quiz layer takes and never learns gating exists), `AppTab` (the four tabs, pinned), `RootView` (the `TabView`, four empty tabs, applies `appearance`), `AppRoot` (the tabs, or the load error on screen), `Appearance+ColorScheme`. `load()` runs synchronously in `AwzanApp.init`, 0.15 s in a debug build. The classic docked tab bar is kept with `UIDesignRequiresCompatibility` (D-81) | 0.3, 0.5, 1.1 |
 | 1.3 | **`TablesModel`** ✅ | `Features/Tables/`: `TablesModel` (`@Observable`, held by `AppModel.tables`): `stage` (searching, or reading a `ChosenVerb`), the three remembered pickers, `isTableOpen`; `results` (playable verbs, alphabet order, each row a verb), `verbName`, `forms` (a chip with its pattern for every form), `majhulGap` (why majhūl is off, as data), `chart` (`.missing` / `.waiting(line)` / `.open(line, rows)`). Any change to the verb or a picker puts the table away. `SarfCore`: `ConjugationService.waznName` (a chip's pattern). Headless tests on the real lexicon and corpus | 1.2 |
-| 1.4 | **Tables sections** ✅ | `Features/Tables/`: `WordBarSection`, `VerbResultsSection`, `FormChipsSection`, `ChartPickersSection`, `ChartLineSection`, each a thin view over `TablesModel` with a preview; `TablesWording` and `TablesSegments` (what they write and offer, tested); a debug page of ten states (`AWZAN_GALLERY=tables`). `SarfQuiz/Glossary`: `Term` and `.term` on `Tense`, `Voice`, `Mood`, `VerbTypeGroup` (pulled forward from 4.1). `SectionLabel` joins the design system | 1.3, D2 |
-| 1.5 | **`TablesScreen`** | composition only; the 14-row `ParadigmList`. Exit: every stocked verb type renders, Paper and Night | 1.4 |
+| 1.4 | **Tables sections** ✅ | `Features/Tables/`: `WordBarSection`, `VerbResultsSection`, `FormChipsSection`, `ChartPickersSection`, `ChartLineSection`, each a thin view over `TablesModel` with a preview; `TablesWording` and `TablesSegments` (what they write and offer, tested); a debug page of ten states (`AWZAN_GALLERY=tables`, removed in 1.5). `SarfQuiz/Glossary`: `Term` and `.term` on `Tense`, `Voice`, `Mood`, `VerbTypeGroup` (pulled forward from 4.1). `SectionLabel` joins the design system | 1.3, D2 |
+| 1.5 | **`TablesScreen`** ✅ | `Features/Tables/`: `TablesScreen` (the order of the sections, one scroll view, the table scrolled into view when it opens) and `ChartTableSection` (`ParadigmList` over the model's rows). `SarfQuiz/Glossary`: the 14 pronouns. `RootView` mounts it on the Tables tab. Checked with taps on the simulator, every stocked verb type, Paper and Night. Found and fixed by doing so: `ParadigmList`'s pronoun inline, the first-open ✕ clears text, the search field focuses when opened from a verb. The 1.4 debug page is removed | 1.4 |
 
 ### S2 · Quiz vocabulary (`SarfQuiz/Models`) — the nouns, no behaviour
 
@@ -521,3 +523,11 @@ Features/Tables/
   its section, so all three are tested headless; a form with no chart names itself in the passive reason from its stems;
   a verb with no citation shows its letters in the bar and its row; `ChartPickersSection`, `FormChipsSection` and the
   rows are checked by eye (Paper and Night, ten states) and not by tests.
+- **S1.5 changed these** (all in `docs/notes/01-tables.md` 1.5): the 14 pronouns are in the glossary now (4.1 no longer
+  owes them); `ParadigmList` draws the pronoun inline (`he هُوَ`), and a row is about 58pt where the design's screenshot
+  shows about 49pt (the spec's `arabic-title` word is taller; the design's rows fit `arabic-cell`, your call); the search's
+  ✕ clears typed text when there is no verb to return to; `WordBar` focuses its field when the search is opened from a
+  chosen verb; the debug page is gone. Not driven by taps: the form chips, the voice and iʿrāb segments, and tapping the
+  verb in the bar.
+- **Test hygiene, from 1.5:** `AppModelTests` and `SettingsTests` leave an empty saved-settings file per test in the app's
+  container. To reset the simulator's saved settings, uninstall the app; `simctl spawn booted defaults` does not reach them.

@@ -14,7 +14,7 @@ struct RootView: View {
         TabView(selection: $model.selectedTab) {
             ForEach(AppTab.allCases, id: \.self) { tab in
                 Tab(tab.title, systemImage: tab.systemImage, value: tab) {
-                    EmptyTab(title: tab.title)
+                    screen(for: tab)
                         .toolbarBackground(Midad.raised, for: .tabBar)
                         .toolbarBackgroundVisibility(.visible, for: .tabBar)
                 }
@@ -22,6 +22,15 @@ struct RootView: View {
         }
         .tint(Midad.ink)
         .preferredColorScheme(model.settings[.appearance].colorScheme)
+    }
+
+    /// Each tab's screen. A tab with no screen yet shows its name.
+    @ViewBuilder
+    private func screen(for tab: AppTab) -> some View {
+        switch tab {
+        case .tables: TablesScreen(model: model.tables)
+        case .home, .practice, .more: EmptyTab(title: tab.title)
+        }
     }
 }
 

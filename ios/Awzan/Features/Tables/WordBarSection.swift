@@ -14,7 +14,7 @@ struct WordBarSection: View {
             state: Binding(
                 get: { Self.state(of: model) },
                 set: { Self.apply($0, to: model) }),
-            onCancelSearch: Self.canGoBack(model) ? { model.cancelSearch() } : nil)
+            onCancelSearch: Self.cancelAction(model))
     }
 
     /// What the bar shows. A verb the engine has no citation for shows its letters.
@@ -38,6 +38,15 @@ struct WordBarSection: View {
     static func canGoBack(_ model: TablesModel) -> Bool {
         if case .searching(_, let verb) = model.stage { return verb != nil }
         return false
+    }
+
+    /// What the search's ✕ does. With a verb to go back to, it goes back. On the
+    /// first open there is none, so it clears what was typed, and does nothing
+    /// if nothing was.
+    static func cancelAction(_ model: TablesModel) -> (() -> Void)? {
+        if canGoBack(model) { return { model.cancelSearch() } }
+        if case .searching(let query, _) = model.stage, !query.isEmpty { return { model.search("") } }
+        return nil
     }
 }
 

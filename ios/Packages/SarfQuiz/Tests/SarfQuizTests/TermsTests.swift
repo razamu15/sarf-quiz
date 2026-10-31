@@ -40,6 +40,27 @@ struct TermsTests {
         }
     }
 
+    @Test func pronouns() {
+        let expected: [PronounSlot: Term] = [
+            .p3ms: Term("he", "هُوَ"), .p3md: Term("they two (m)", "هُمَا"), .p3mp: Term("they (m, 3+)", "هُمْ"),
+            .p3fs: Term("she", "هِيَ"), .p3fd: Term("they two (f)", "هُمَا"), .p3fp: Term("they (f, 3+)", "هُنَّ"),
+            .p2ms: Term("you (m)", "أَنْتَ"), .p2md: Term("you two (m)", "أَنْتُمَا"), .p2mp: Term("you (m, 3+)", "أَنْتُمْ"),
+            .p2fs: Term("you (f)", "أَنْتِ"), .p2fd: Term("you two (f)", "أَنْتُمَا"), .p2fp: Term("you (f, 3+)", "أَنْتُنَّ"),
+            .p1s: Term("I", "أَنَا"), .p1p: Term("we", "نَحْنُ"),
+        ]
+        #expect(PronounSlot.allCases.count == expected.count)
+        for slot in PronounSlot.allCases {
+            #expect(slot.term == expected[slot], "\(slot)")
+        }
+    }
+
+    /// The Arabic repeats (هُمَا is both duals of the third person), so only the
+    /// English has to tell fourteen pronouns apart.
+    @Test func pronounsAreToldApartByTheirEnglish() {
+        #expect(Set(PronounSlot.allCases.map(\.term.english)).count == 14)
+        #expect(Set(PronounSlot.allCases.map(\.term.arabic)).count == 12)
+    }
+
     /// Two ideas with one name would be one chip twice.
     @Test func noTwoTermsOfASetShareAName() {
         func distinct(_ terms: [Term]) -> Bool {

@@ -88,6 +88,26 @@ struct TablesWordingTests {
         #expect("to help".quotedAsMeaning == "“to help”")
     }
 
+    // MARK: The table
+
+    @Test func aRowIsThePronounAndItsWord() throws {
+        try rig.show("نصر")
+        model.viewTable()
+        guard case .open(_, let rows) = model.chart else { Issue.record("not open"); return }
+        let first = rows[0].paradigmRow
+        #expect(first == ParadigmRow(id: "3ms", english: "he", arabic: "هُوَ", word: "نَصَرَ"))
+        let last = rows[13].paradigmRow
+        #expect(last == ParadigmRow(id: "1p", english: "we", arabic: "نَحْنُ", word: "نَصَرْنَا"))
+    }
+
+    @Test func theCommandHasSixRowsAllInTheSecondPerson() throws {
+        try rig.show("نصر")
+        model.select(tense: .amr)
+        model.viewTable()
+        guard case .open(_, let rows) = model.chart else { Issue.record("not open"); return }
+        #expect(rows.map(\.paradigmRow.id) == ["2ms", "2md", "2mp", "2fs", "2fd", "2fp"])
+    }
+
     // MARK: The sentences
 
     @Test func theReasonNamesTheVerb() {
@@ -170,6 +190,26 @@ struct TablesWordBarTests {
         #expect(WordBarSection.canGoBack(model))
         model.cancelSearch()
         #expect(model.chosen != nil)
+    }
+
+    /// With no verb to go back to, the ✕ clears the text; with nothing typed it is inert.
+    @Test func onTheFirstOpenTheCrossClearsWhatWasTyped() {
+        #expect(WordBarSection.cancelAction(model) == nil)
+        model.search("نص")
+        let clear = WordBarSection.cancelAction(model)
+        #expect(clear != nil)
+        clear?()
+        #expect(WordBarSection.state(of: model) == .searching(query: ""))
+        #expect(WordBarSection.cancelAction(model) == nil)
+    }
+
+    /// With a verb to go back to, the ✕ goes back, whatever was typed.
+    @Test func withAVerbToReturnToTheCrossGoesBack() throws {
+        try rig.show("نصر")
+        model.startSearching()
+        model.search("كتب")
+        WordBarSection.cancelAction(model)?()
+        #expect(model.chosen?.root.key == "نصر")
     }
 
     @Test func typingChangesTheQuery() {

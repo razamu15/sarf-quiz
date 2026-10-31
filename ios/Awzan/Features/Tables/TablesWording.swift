@@ -55,6 +55,17 @@ extension TablesModel.SearchResult {
     }
 }
 
+extension TablesModel.ChartRow {
+    /// The row as the table draws it: the word, with its pronoun.
+    ///
+    ///     p3ms, نَصَرَ   →   he  هُوَ  نَصَرَ
+    ///
+    /// Used by: the table.
+    var paradigmRow: ParadigmRow {
+        ParadigmRow(id: slot.rawValue, english: slot.term.english, arabic: slot.term.arabic, word: word)
+    }
+}
+
 extension TablesModel.MajhulGap {
     /// The reason under the voice row.
     ///

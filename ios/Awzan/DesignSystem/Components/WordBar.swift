@@ -20,6 +20,10 @@ public struct WordBar: View {
     /// there is nothing to go back to.
     private let onCancelSearch: (() -> Void)?
     @FocusState private var isFocused: Bool
+    /// Set when the student opens the search from a chosen verb, so the field
+    /// takes focus and they can type at once. The first open, with nothing
+    /// chosen, does not take it.
+    @State private var focusWhenSearchOpens = false
 
     public init(state: Binding<WordBarState>, onCancelSearch: (() -> Void)? = nil) {
         self._state = state
@@ -46,10 +50,17 @@ public struct WordBar: View {
                 .focused($isFocused)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
+                .onAppear {
+                    if focusWhenSearchOpens {
+                        focusWhenSearchOpens = false
+                        isFocused = true
+                    }
+                }
                 clearButton { onCancelSearch?() }
 
             case .chosen(let citation, let gloss):
                 Button {
+                    focusWhenSearchOpens = true
                     state = .searching(query: "")
                 } label: {
                     HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
@@ -69,7 +80,10 @@ public struct WordBar: View {
                     }
                 }
                 .buttonStyle(.plain)
-                clearButton { state = .searching(query: "") }
+                clearButton {
+                    focusWhenSearchOpens = true
+                    state = .searching(query: "")
+                }
             }
         }
         .padding(.leading, Midad.space3)

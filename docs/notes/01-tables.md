@@ -262,7 +262,7 @@ cd ios && xcodebuild test -project Awzan.xcodeproj -scheme Awzan -destination 'p
 **What it is.** Five views, each drawing one part of the Tables screen from the `TablesModel`, and the first real code
 in `SarfQuiz`: the names the screen labels things with (`māḍī مَاضٍ`, `Hollow`). Nothing is on the Tables tab yet; 1.5
 puts the sections together. Until then they are seen in each file's previews and on a debug page
-(`AWZAN_GALLERY=tables`) that shows ten states one under the other.
+(`AWZAN_GALLERY=tables`) that shows ten states one under the other (the page was removed in 1.5).
 
 ```
  TablesModel ─▶ WordBarSection       the bar: the search field, or the chosen verb           WordBar
@@ -328,9 +328,90 @@ cd ios && xcodebuild test -project Awzan.xcodeproj -scheme Awzan -destination 'p
 - **The sentences are in `TablesCopy`**, not the glossary: each is used once and says nothing about grammar.
 - **A form with no chart shows two lines** under the pickers when it is also intransitive (Form IX: the reason majhūl is off,
   then "This verb has no chart for that selection."). Both are true; the spec asks for both.
-- **The debug page replaces the design-system gallery's switch** (`AWZAN_GALLERY=tables`; any other value is still the
-  design-system gallery). 1.5 makes it unnecessary and it can go then.
+- **The debug page** (`AWZAN_GALLERY=tables`) is temporary, until 1.5 mounts the real screen. It is removed there.
 
 **What 1.5 has to do:** the 14 pronouns (`he هُوَ`) as terms, the table itself (`ParadigmList` from the model's rows), the
 tab's layout and scrolling ("View the table" scrolls the table into view), and the tap-driven check this chunk could not
 make.
+
+---
+
+## 1.5 · The Tables screen
+
+**What it is.** The Tables tab, working: search the verbs, pick one, pick its form and chart, press *View the table*, read
+the 14 rows. It is the first screen in the app that does anything, and it ends S1. `TablesScreen` only puts the sections
+in order; the model decides, the sections draw.
+
+```
+ RootView ─ Tables tab ─▶ TablesScreen(model.tables)            (the other three tabs still say "Not built yet")
+      ScrollView ─ "Tables"
+                 ─ WordBarSection
+                 ─ stage .searching ─▶ VerbResultsSection
+                 ─ stage .reading   ─▶ FormChipsSection
+                                       ChartPickersSection
+                                       ┌ ChartLineSection     "Form I · māḍī · maʿrūf   14 ṣiyagh" + View the table
+                                       └ ChartTableSection    ParadigmList(rows.map(\.paradigmRow))     ← the scroll anchor
+```
+
+| file | owns |
+|---|---|
+| `Features/Tables/TablesScreen.swift` | the order of the sections, the scroll view, and the one `scrollTo` when the table opens |
+| `Features/Tables/ChartTableSection.swift` | the table, once it is open |
+| `Features/Tables/TablesWording.swift` | now also `ChartRow.paradigmRow`: a slot's word with its pronoun |
+| `SarfQuiz/Glossary/Terms.swift` | now also `PronounSlot.term`: the 14 pronouns |
+| `App/RootView.swift` | `screen(for:)`: an exhaustive `switch` over the tabs |
+
+**What to look for in the diff.**
+
+- **The screen has no state and no rules.** It switches on `model.stage` and watches `isTableOpen`. The line and the table are
+  one group with an id, and pressing the button scrolls that group to the top, so the line that names the chart is what sits
+  under the pickers' edge, as in the design's screenshot 12.
+- **The pronouns are names in `SarfQuiz`**, like the others. The two duals of a person share their Arabic (`هُمَا`), so the
+  English is what tells fourteen pronouns apart, and a test pins that: 14 English, 12 Arabic.
+- **`ParadigmList` changed.** The pronoun is now inline on the left, English then Arabic (`he هُوَ`), as the design draws it.
+  Before, it was stacked, and the rows were about a quarter taller than the design's.
+- **The debug page is gone**, as promised in 1.4. `TablesModel.preview` and the previews stay.
+- **Driven with taps on the simulator**, which is the check 1.4 could not make. The tab, the search field, typing, the ✕, a
+  row, the tense segment and *View the table* were tapped; the screen was scrolled by swipes. Every stocked verb type was
+  opened, each seen in Paper and Night: sound كتب (past), doubled مدّ (past), assimilated وعد (present), hollow قال
+  (command), defective بقي (command), and defective أدي and بهو (past, Paper). **Not tapped:** the form chips, the voice
+  and iʿrāb segments, the disabled majhūl segment, and the verb in the bar (the ✕ was used to reopen the search). What those
+  call is covered by the model's tests.
+- **Four things only the taps showed**, all fixed in this chunk:
+  1. the table rows were too tall (above);
+  2. on the first open the search's ✕ did nothing, even with text typed, so a query could only be cleared by deleting it
+     letter by letter. With no verb to go back to, the ✕ now clears the text; with a verb it still goes back, as the spec says;
+  3. opening the search from a chosen verb did not focus the field, so a second tap was needed before typing. It now takes
+     focus (in `WordBar`); the first open, with nothing chosen, does not;
+  4. the simulator listed Hamzated verbs: it still held saved developer switches from earlier sessions, and the Tables
+     list was correctly following them. Not a bug. `xcrun simctl spawn booted defaults` does not reach the app's own saved
+     settings, so the earlier cleanup never worked; uninstalling the app does.
+- **Mutation-checked:** 7 deliberate breaks (a row showing the Arabic as the English, a row id that repeats, the ✕ never
+  going back, not clearing, live with nothing typed, and two pronouns said wrong), each failing at least one test. The two
+  screen files and the layout are checked by eye.
+- **Run them:**
+
+```bash
+cd ios/Packages/SarfQuiz && swift test
+cd ios && xcodebuild test -project Awzan.xcodeproj -scheme Awzan -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
+
+**Decisions to veto** (also in the plan's follow-ups):
+
+- **Row height against the design.** The spec sets the word at `arabic-title` (28/50), which makes a row about 58pt. The design's
+  screenshot 12 shows rows about 49pt, which is what a word at `arabic-cell` (24/42) gives. I followed the spec. If the
+  design is the one to follow, it is a one-line change in `ParadigmList`.
+- **The ✕ on the first open clears the text.** The spec says the ✕ cancels back to the chosen verb and says nothing for the
+  first open, when there is none. With nothing typed the ✕ is still drawn and does nothing.
+- **The search field takes focus when it is opened from a verb**, not on the first open (a keyboard rising whenever the tab
+  is visited seemed wrong). This is a change to the design-system `WordBar`.
+- **The choice survives choosing another verb.** The tense, voice and mood stay as they were (the screen stayed on the command
+  when the next verb was picked), because the spec says the selection persists for the session. The majhūl fallback is the
+  one thing that overrides it.
+
+**Named for later.** (1) `AppModelTests` and `SettingsTests` leave one empty saved-settings file per test in the app's
+container (hundreds on this simulator); `removePersistentDomain` clears the contents, not the file. (2) The lafīf and
+mahmūz verbs have no Tables-specific handling beyond the content switch; mahmūz sorts its ء-roots before أدي (1.3).
+
+**S1 is done.** The Tables tab reads the real lexicon and the stand-in engine, follows the content switches, and every
+stocked type renders. The corpus stand-in is still behind the engine seam; sālim is the first engine to replace it (0.7, 0.8).

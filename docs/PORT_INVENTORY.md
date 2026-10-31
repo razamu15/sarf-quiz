@@ -421,7 +421,7 @@ mapping is direct, and the state each one reads is already isolated in
 | `screens/practice-wizard.js` | — | **not ported** (D-69) |
 | `screens/practice-summary.js` | `SetupBar` (the pinned "This setup asks" panel) | reads the pool's `relevance()`; the wizard-only **sample-question card is not ported** (D-42, retired) |
 | `screens/question-card.js` | `QuestionCard` | one `View` per prompt kind, `switch` exhaustive over the tag — shared by the quiz and the summary preview |
-| `screens/tables.js` | `TablesScreen` → `TableDetailView` | `.searchable()` replaces the hand-built search box |
+| `screens/tables.js` | `TablesScreen` → `TableDetailView` | **Built (S1.3–S1.5)** as `TablesModel` + five sections + `TablesScreen`, in `Features/Tables/`. The word bar, not `.searchable()`; the table opens under the pickers, not as a pushed screen |
 | `screens/quiz.js` | `QuizScreen` + `QuestionCard`, `FeedbackView` | §2.4 — the real work |
 | `screens/results.js` | `ResultsScreen` | |
 | `screens/more.js` | `MoreScreen` | `Form` + `Section` + `Toggle` gets this nearly free |
