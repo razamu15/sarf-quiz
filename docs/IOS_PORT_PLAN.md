@@ -42,7 +42,8 @@ Every choice below is derived from those three; where one trades against another
 | **S1.3** the Tables model | ✅ done | `S1.3 — the Tables model` |
 | **S1.4** the Tables sections | ✅ done | `S1.4 — the Tables sections` |
 | **S1.5** the Tables screen | ✅ done | `S1.5 — the Tables screen` |
-| **S0.7, S2 – S8, R1 – R7** | not started | — |
+| **S0.7** shared grammar + templates (R0) | ✅ done | `S0.7 — shared grammar and templates` |
+| **S0.8, S2 – S8, R1 – R7** | not started | — |
 
 **D1 and D2 were "done, pending S1"**: Track D is finished when Tables looks right. Tables exists since S1.5 and was
 checked against the design's screenshots in Paper and Night, with one change to a component (`ParadigmList`'s
@@ -194,7 +195,7 @@ in slice order; the code is there for when a note raises a question.
 
 ### S0 · Foundations (`SarfCore`) — the seam, the stand-in, and the first real engine
 
-*State: 0.1 – 0.6 done; 0.7 next.* S1 can begin now that **0.6** has landed; 0.7–0.8 run beside it.
+*State: 0.1 – 0.7 done; 0.8 next.*
 
 | # | Chunk | Owns | Builds on |
 |---|---|---|---|
@@ -204,7 +205,7 @@ in slice order; the code is there for when a note raises a question.
 | 0.4 | **ArabicText** ✅ | `Text/ArabicText.swift`: `clusters` (a word as letters-with-marks, `[Character]`) and `firstDifferingCluster` (`Int?`, nil when the words match). Same split as the JS segmenter on all 36,807 distinct corpus words | — |
 | 0.5 | **The seam** ✅ | `Models/ConjugationSpec` (root + form + `ChartShape`). `Conjugation/`: `VerbTypeConjugator` (internal protocol; `conjugateTable` and `recognitionCitation` have defaults), `ConjugationService` (the router and every precondition: `conjugate`, `fullTable`, `derivedNoun`, `conjugates`, `hasPassive`, plus `hasEngine` internal), `+Citation` (`citation`), `+Wazn` (`waznRoot`, `waznOf`, `waznOfDerived`, `waznCitation`), `EngineBacking` (`engineBacking(for:)`, one row per group). `Lexicon/ContentGate` (`ContentGate`, `availableTypes(gate:conjugation:)`). `Grammar/SharedGrammar` begins with the two facts the service reads: `VerbForm.facts` and `iftiaalAssimilatingFaa`. The service is built from stand-ins in tests, and its precondition set is checked against all 578 root-forms × 9 charts in the corpus. **The API freezes here** | 0.2, 0.3 |
 | 0.6 | **The stand-in** ✅ | `Conjugation/Corpus/`: `GoldenCorpus` (decodes `golden-corpus.json` and is its one validator: the nine charts, every slot, every noun type, the pattern bāb rule), `CorpusConjugator` (the lookup; the reference root is found by its letters), `ContentHash`. `ConjugationService+Load`: `load()`, the first public way to make a service — it checks the corpus was exported from the bundled `roots.json`, then fills the registry from `engineBacking`. The exporter now writes `null` for "no citation" (it wrote `""`). Exit met: all 69,974 cells, 593 citations and every derived noun come back through the public service exactly as the corpus holds them | 0.1, 0.5 |
-| 0.7 | **Shared grammar + templates** — *you read this (R0)* | `GrammarTypes`, the rest of `SharedGrammar` (`PREFIX_LETTERS`, `MUDARI_PREFIX_HARAKA`, the ending notation — `FormFacts` and `iftiaalAssimilatingFaa` already exist from 0.5), scalar-level `Templates` (Traps 1–3 fixed here once) | 0.5 |
+| 0.7 | **Shared grammar + templates** ✅ — *you read this (R0)* | `GrammarTypes`, the rest of `SharedGrammar` (`PREFIX_LETTERS`, `MUDARI_PREFIX_HARAKA`, the ending notation — `FormFacts` and `iftiaalAssimilatingFaa` already exist from 0.5), scalar-level `Templates` (Traps 1–3 fixed here once) — built as `Conjugation/Engines/Templates.swift` (`fill`, `joinEnding`, `amrOpening`, `unmarkMaddLetters`, `norm`), `Models/GrammarTypes.swift` (`FinalMark`, `Affix`, `MudariPrefixHaraka`), `Models/Marks.swift`, and the prefix letter and ḥaraka in `Grammar/SharedGrammar.swift`; checked scalar by scalar against the JS and over every corpus word | 0.5 |
 | 0.8 | **Sālim** — *you read this (R1)* | `SalimGrammar`, `SalimConjugator`; `ENGINE_BACKING[sālim] = .engine`. Exit: zero diff over sālim's 11,150 words; the sālim parity assertions ported verbatim | 0.7 |
 
 **Exit:** the public service answers everything the JS did; sālim is generated, the rest looked up; only
@@ -531,3 +532,8 @@ Features/Tables/
   verb in the bar.
 - **Test hygiene, from 1.5:** `AppModelTests` and `SettingsTests` leave an empty saved-settings file per test in the app's
   container. To reset the simulator's saved settings, uninstall the app; `simctl spawn booted defaults` does not reach them.
+- **S0.7 changed these** (all in `docs/notes/00-foundations.md` 0.7): the ending notation is typed, `Affix(FinalMark, suffix)`,
+  where the JS has `A(h, s)` with a string (`FinalMark` has a fifth case, `.bare`, for the naqis tables' `''`); the prefix
+  letter and ḥaraka tables are exhaustive `switch`es on `PronounSlot` and `VerbForm`; `Templates` is an enum of functions;
+  `norm` does not take nil; `FORM_META.meanings` is left for 4.1. Traps 1–3 are fixed here once. R1 builds on these shapes,
+  so a change to `FinalMark` or `Affix` is cheapest now.

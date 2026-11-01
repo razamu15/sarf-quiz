@@ -253,3 +253,90 @@ table is empty today and a group flipped to `.engine` needs an entry there as we
 one `CorpusConjugator` serves all six groups, because it looks up by root and the service already routes by group;
 `load()` hashes the bundled `roots.json` itself, so it cannot tell if the app built its lexicon from other data
 (the alternative is the lexicon carrying its own hash, which keeps corpus-only code in a permanent type).
+
+---
+
+## 0.7 · Shared grammar and templates (R0)
+
+**What it is.** The first engine code, and the part every engine uses: the five steps that turn a stem into a word, and
+the facts about the muḍāriʿ prefix. Nothing calls it yet. It is a port of `templates.js` and the rest of `shared-grammar.js`,
+function for function, in the same order, with the three string traps fixed by working on Unicode scalars. This is what you
+read for R0.
+
+```
+ stem template  ──fill──▶  filled stem  ──joinEnding(+ Affix)──▶  word  ──(engine adds prefix / amrOpening)──▶  ──norm──▶  final
+   "1َ2َ3"                    نَصَر           stem + mark + suffix      unmarkMaddLetters (mithāl only)
+
+ Affix = (FinalMark, suffix)      FinalMark = fatha · damma · kasra · sukun · bare
+ PronounSlot.mudariPrefixLetter   VerbForm.mudariPrefixHaraka[voice]       Mark = the five scalars
+```
+
+| JS | Swift | what changed |
+|---|---|---|
+| `fill(template, radicals)` | `Templates.fill(_:_:)` | takes `Radicals`; one pass over the scalars, no `replaceAll` |
+| `joinEnding(stem, affix)` | `Templates.joinEnding(_:_:)` | **Trap 1**: compares the stem's last scalar with the ending's first scalar |
+| `amrOpening(formId, stem, bab)` | `Templates.amrOpening(form:stem:bab:)` | **Trap 2**: the second *scalar*; **Trap 3**: `bab?.mudariVowel == .damma` |
+| `unmarkMaddLetters(word)` | `Templates.unmarkMaddLetters(_:)` | the regex became a pass over scalars, three pairs in a list |
+| `norm(s)` | `Templates.norm(_:)` | `precomposedStringWithCanonicalMapping`; takes a `String`, not nil |
+| `A(h, s)` | `Affix(mark, suffix)` | `h` is a `FinalMark`, not a string |
+| `FATHA`, `DAMMA`, … | `Mark.fatha`, … | scalars |
+| `PREFIX_LETTERS[slot]` | `slot.mudariPrefixLetter` | an exhaustive `switch`, one line per slot |
+| `MUDARI_PREFIX_HARAKA[form][voice]` | `form.mudariPrefixHaraka[voice]` | an exhaustive `switch`, one line per form |
+
+| file (`SarfCore/`) | owns |
+|---|---|
+| `Conjugation/Engines/Templates.swift` | the five steps |
+| `Models/GrammarTypes.swift` | `FinalMark`, `Affix`, `MudariPrefixHaraka` |
+| `Models/Marks.swift` | `Mark` |
+| `Grammar/SharedGrammar.swift` | now also the prefix letter and the prefix ḥaraka |
+
+**Read in this order** (R0): `Marks.swift`, `GrammarTypes.swift`, `Templates.swift` against `templates.js`, the two prefix
+tables against `shared-grammar.js`, then the service router you already have (`ConjugationService.swift`).
+
+**The three traps, and what each canary test does.**
+
+- **Trap 1, the merge never firing.** In Swift `suffix.first` is a letter *with* its mark (`نَ`), so it never equals the stem's
+  last letter (`ن`). `joinEnding` compares scalars; the test `theMergeLooksAtLettersNotAtLettersWithTheirMarks` shows the
+  two `Character`s differ and the merge still happens, and `aSakinLastLetterMerges…` checks مُتُّ and يَقِنَّ scalar by scalar.
+- **Trap 2, the wrong index.** `"1ْ2ُ3"[1]` as a `Character` is `2ُ`. `amrOpening` indexes the scalars, and
+  `theSukunIsFoundAmongTheScalarsNotTheCharacters` shows the `Character` at 1 is not the sukūn.
+- **Trap 3, `bab?.[1]`.** `Bab` already has `mudariVowel` (from 0.2); `everyBabHasTheVowelItsMudariHas` runs all six.
+
+**What to look for in the diff.**
+
+- **Everything compares scalars, and the tests compare scalars.** `String ==` in Swift ignores the order of a letter's marks,
+  so every expected word in `TemplatesTests` is a list of scalar values, hand-typed. That is also why `norm` has its own test
+  on a word typed in the wrong order.
+- **A bare last letter is a fifth state.** The naqis tables write `A('', …)` for an ending that puts nothing on the last
+  radical. `FinalMark.bare` says so, and `.scalar` is `nil` for it (nothing to write), not a placeholder.
+- **The merge leaves the shadda before the damma** (مُتُّ is `م ُ ت ّ ُ` as joined). That is what the JS joins, and `norm`
+  puts them in order; a test pins both, so a port of the merge that normalises early would differ here.
+- **`unmarkMaddLetters` looks at the input.** Like the regex, it asks whether the two scalars before a sukūn were a pair in
+  the word it was given, not in what it has kept. So `فَاْْ` loses one sukūn and keeps the other, as the JS does.
+- **Checked against the JS, and against the corpus.** The 24 inputs in the tests were run through the JS functions and the
+  Swift tests agree scalar for scalar. And over all 58,279 words and citations in the corpus (36,806 distinct): `norm` and
+  `unmarkMaddLetters` change none of them (they are finished words, so both must leave them alone), and marking every long
+  vowel with a sukūn then calling `unmarkMaddLetters` returns each word exactly.
+- **No words of its own yet.** The R0 gate is these tests. The first zero-diff over generated words is sālim, in 0.8.
+- **Mutation-checked:** 22 deliberate breaks (the radicals swapped, the merge never firing or firing on a vowelled letter,
+  the Trap 1 comparison put back, the shadda or the doubled letter wrong, Form IV losing its hamza, the wrong index, the
+  vowel inverted or the bāb ignored, an alif, a yāʾ pair or the whole rule wrong, `norm` doing nothing, three wrong
+  prefix letters and ḥarakāt, and four wrong marks) each fail at least one test.
+
+**Decisions to veto** (also in the plan's follow-ups):
+
+- **`FinalMark` is an enum, where the JS has a string.** The alternative is a literal port (`h` a string, the five marks as
+  string constants, compared with `!==`). The enum cannot hold a value that is not a mark, and the ending tables read
+  `Affix(.sukun, "ن" + …)` with no constants to import; the cost is one more type for you to read, and that the naqis
+  conjugator will say `affix.mark != .bare` where the JS says `h !== ''`.
+- **The prefix tables are `switch`es, not dictionaries.** A dictionary read at the call site is an optional there, and a
+  `?? ` would hide a missing entry. A `switch` has no default, so a new slot or form will not build until it is answered.
+  Each row is still its own line, in the JS's order, so they read against `shared-grammar.js`.
+- **`Templates` is an `enum` of functions**, so a call reads `Templates.fill(...)` and the module does not gain a global
+  called `fill`.
+- **`norm` does not take nil.** In the JS it passes `null` through, and one caller (the Form I maṣdar in the service) used
+  that. In Swift that caller says `.map(Templates.norm)`.
+- **The sukūn and shadda scalars are in `Marks.swift`**, beside the three vowels, so all five are named in one place. The
+  vowels are `Haraka`'s own scalars, not repeated.
+- **`FORM_META.meanings` is not ported.** Only the two facts the service reads exist (`FormFacts`, from 0.5). The meanings
+  list is the meaning builder's, in 4.1.
