@@ -36,17 +36,23 @@ struct MarkTests {
 
 @Suite("Endings")
 struct AffixTests {
-    @Test func aFinalMarkIsAMarkOrNothing() {
-        #expect(FinalMark.fatha.scalar == Mark.fatha)
-        #expect(FinalMark.damma.scalar == Mark.damma)
-        #expect(FinalMark.kasra.scalar == Mark.kasra)
-        #expect(FinalMark.sukun.scalar == Mark.sukun)
-        #expect(FinalMark.bare.scalar == nil)
+    @Test func aVocalizationIsAMarkOrNothing() {
+        #expect(Vocalization.vowel(.fatha).scalar == Mark.fatha)
+        #expect(Vocalization.vowel(.damma).scalar == Mark.damma)
+        #expect(Vocalization.vowel(.kasra).scalar == Mark.kasra)
+        #expect(Vocalization.sukun.scalar == Mark.sukun)
+        #expect(Vocalization.unmarked.scalar == nil)
     }
 
-    @Test func writtenIntoAWordABareMarkIsEmpty() {
-        #expect(FinalMark.bare.string == "")
-        #expect(FinalMark.sukun.string.unicodeScalars.map(\.value) == [0x0652])
+    @Test func everyVowelIsAVocalization() {
+        for haraka in Haraka.allCases {
+            #expect(Vocalization.vowel(haraka).scalar == haraka.scalar, "\(haraka)")
+        }
+    }
+
+    @Test func writtenIntoAWordAnUnmarkedLetterIsEmpty() {
+        #expect(Vocalization.unmarked.string == "")
+        #expect(Vocalization.sukun.string.unicodeScalars.map(\.value) == [0x0652])
     }
 
     @Test func anAffixIsItsMarkAndItsLetters() {
@@ -54,6 +60,6 @@ struct AffixTests {
         #expect(affix.mark == .sukun)
         #expect(affix.suffix == "تُ")
         #expect(affix == Affix(.sukun, "تُ"))
-        #expect(affix != Affix(.fatha, "تُ"))
+        #expect(affix != Affix(.vowel(.fatha), "تُ"))
     }
 }

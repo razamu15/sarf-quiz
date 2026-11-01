@@ -51,9 +51,9 @@ struct JoinEndingTests {
     }
 
     @Test func aVowelledLastLetterNeverMerges() {
-        #expect(scalars(Templates.joinEnding("كَتَب", Affix(.fatha, "ا"))) == [0x643, 0x64E, 0x62A, 0x64E, 0x628, 0x64E, 0x627])
+        #expect(scalars(Templates.joinEnding("كَتَب", Affix(.vowel(.fatha), "ا"))) == [0x643, 0x64E, 0x62A, 0x64E, 0x628, 0x64E, 0x627])
         // Same letter, but not sākin: كَتَبَ + بَ would not merge.
-        #expect(scalars(Templates.joinEnding("كَتَب", Affix(.fatha, "ب" + fatha))) == [0x643, 0x64E, 0x62A, 0x64E, 0x628, 0x64E, 0x628, 0x64E])
+        #expect(scalars(Templates.joinEnding("كَتَب", Affix(.vowel(.fatha), "ب" + fatha))) == [0x643, 0x64E, 0x62A, 0x64E, 0x628, 0x64E, 0x628, 0x64E])
     }
 
     @Test func anEndingWithNoLettersJustTakesItsMark() {
@@ -61,7 +61,7 @@ struct JoinEndingTests {
     }
 
     @Test func aBareLastLetterTakesNoMark() {
-        #expect(scalars(Templates.joinEnding("كَتَب", Affix(.bare, "وا"))) == [0x643, 0x64E, 0x62A, 0x64E, 0x628, 0x648, 0x627])
+        #expect(scalars(Templates.joinEnding("كَتَب", Affix(.unmarked, "وا"))) == [0x643, 0x64E, 0x62A, 0x64E, 0x628, 0x648, 0x627])
     }
 
     /// A last letter that matches the ending's first only because the mark is

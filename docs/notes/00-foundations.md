@@ -267,7 +267,7 @@ read for R0.
  stem template  ──fill──▶  filled stem  ──joinEnding(+ Affix)──▶  word  ──(engine adds prefix / amrOpening)──▶  ──norm──▶  final
    "1َ2َ3"                    نَصَر           stem + mark + suffix      unmarkMaddLetters (mithāl only)
 
- Affix = (FinalMark, suffix)      FinalMark = fatha · damma · kasra · sukun · bare
+ Affix = (Vocalization, suffix)   Vocalization = vowel(Haraka) · sukun · unmarked
  PronounSlot.mudariPrefixLetter   VerbForm.mudariPrefixHaraka[voice]       Mark = the five scalars
 ```
 
@@ -278,7 +278,7 @@ read for R0.
 | `amrOpening(formId, stem, bab)` | `Templates.amrOpening(form:stem:bab:)` | **Trap 2**: the second *scalar*; **Trap 3**: `bab?.mudariVowel == .damma` |
 | `unmarkMaddLetters(word)` | `Templates.unmarkMaddLetters(_:)` | the regex became a pass over scalars, three pairs in a list |
 | `norm(s)` | `Templates.norm(_:)` | `precomposedStringWithCanonicalMapping`; takes a `String`, not nil |
-| `A(h, s)` | `Affix(mark, suffix)` | `h` is a `FinalMark`, not a string |
+| `A(h, s)` | `Affix(mark, suffix)` | `h` is a `Vocalization`, not a string |
 | `FATHA`, `DAMMA`, … | `Mark.fatha`, … | scalars |
 | `PREFIX_LETTERS[slot]` | `slot.mudariPrefixLetter` | an exhaustive `switch`, one line per slot |
 | `MUDARI_PREFIX_HARAKA[form][voice]` | `form.mudariPrefixHaraka[voice]` | an exhaustive `switch`, one line per form |
@@ -286,7 +286,7 @@ read for R0.
 | file (`SarfCore/`) | owns |
 |---|---|
 | `Conjugation/Engines/Templates.swift` | the five steps |
-| `Models/GrammarTypes.swift` | `FinalMark`, `Affix`, `MudariPrefixHaraka` |
+| `Models/GrammarTypes.swift` | `Vocalization`, `Affix`, `MudariPrefixHaraka` |
 | `Models/Marks.swift` | `Mark` |
 | `Grammar/SharedGrammar.swift` | now also the prefix letter and the prefix ḥaraka |
 
@@ -307,8 +307,8 @@ tables against `shared-grammar.js`, then the service router you already have (`C
 - **Everything compares scalars, and the tests compare scalars.** `String ==` in Swift ignores the order of a letter's marks,
   so every expected word in `TemplatesTests` is a list of scalar values, hand-typed. That is also why `norm` has its own test
   on a word typed in the wrong order.
-- **A bare last letter is a fifth state.** The naqis tables write `A('', …)` for an ending that puts nothing on the last
-  radical. `FinalMark.bare` says so, and `.scalar` is `nil` for it (nothing to write), not a placeholder.
+- **"Nothing written" is a state.** The naqis tables write `A('', …)` for an ending that puts nothing on the last
+  radical. `Vocalization.unmarked` says so, and `.scalar` is `nil` for it (nothing to write), not a placeholder.
 - **The merge leaves the shadda before the damma** (مُتُّ is `م ُ ت ّ ُ` as joined). That is what the JS joins, and `norm`
   puts them in order; a test pins both, so a port of the merge that normalises early would differ here.
 - **`unmarkMaddLetters` looks at the input.** Like the regex, it asks whether the two scalars before a sukūn were a pair in
@@ -325,10 +325,14 @@ tables against `shared-grammar.js`, then the service router you already have (`C
 
 **Decisions to veto** (also in the plan's follow-ups):
 
-- **`FinalMark` is an enum, where the JS has a string.** The alternative is a literal port (`h` a string, the five marks as
-  string constants, compared with `!==`). The enum cannot hold a value that is not a mark, and the ending tables read
-  `Affix(.sukun, "ن" + …)` with no constants to import; the cost is one more type for you to read, and that the naqis
-  conjugator will say `affix.mark != .bare` where the JS says `h !== ''`.
+- **`Vocalization` is an enum, where the JS has a string.** The alternative is a literal port (`h` a string, the marks as
+  string constants, compared with `!==`). The enum cannot hold a value that is not a mark; the cost is one more type for
+  you to read, and that the naqis conjugator will say `affix.mark != .unmarked` where the JS says `h !== ''`. A row reads
+  `Affix(.vowel(.fatha), "ا")` where the JS has `A(F, 'ا')`, wordier but with nothing declared twice.
+- **`Vocalization` wraps `Haraka`; it does not widen it.** `Haraka` is the three vowels, and a bāb's vowel, a prefix's vowel
+  and `LENGTHENS_TO` are each one of three, so a `.sukun` there could never happen. The same four-and-nothing set is what
+  `hamza-seating.js` reads off any letter (`SEAT`, `STRENGTH`), so the type is named for what a letter carries, not for a
+  final one. Its first version, `FinalMark`, repeated the three vowels; reusing `Haraka` removed that.
 - **The prefix tables are `switch`es, not dictionaries.** A dictionary read at the call site is an optional there, and a
   `?? ` would hide a missing entry. A `switch` has no default, so a new slot or form will not build until it is answered.
   Each row is still its own line, in the JS's order, so they read against `shared-grammar.js`.
