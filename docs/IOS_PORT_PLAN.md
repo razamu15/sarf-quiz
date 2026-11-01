@@ -43,7 +43,8 @@ Every choice below is derived from those three; where one trades against another
 | **S1.4** the Tables sections | ✅ done | `S1.4 — the Tables sections` |
 | **S1.5** the Tables screen | ✅ done | `S1.5 — the Tables screen` |
 | **S0.7** shared grammar + templates (R0) | ✅ done | `S0.7 — shared grammar and templates` |
-| **S0.8, S2 – S8, R1 – R7** | not started | — |
+| **S0.8** sālim (R1) | ✅ done | `S0.8 — the sālim engine` |
+| **S2 – S8, R2 – R7** | not started | — |
 
 **D1 and D2 were "done, pending S1"**: Track D is finished when Tables looks right. Tables exists since S1.5 and was
 checked against the design's screenshots in Paper and Night, with one change to a component (`ParadigmList`'s
@@ -115,7 +116,7 @@ identical.
 
 | group | backing | read by you |
 |---|---|---|
-| sālim | `.engine` (S0.8) | — |
+| sālim | `.engine` (S0.8, done) | R1 |
 | muḍāʿaf · mahmūz · mithāl · ajwaf · nāqiṣ | `.corpus` until their R-unit passes | — |
 | lafīf | no engine anywhere yet (R7) | — |
 
@@ -195,7 +196,7 @@ in slice order; the code is there for when a note raises a question.
 
 ### S0 · Foundations (`SarfCore`) — the seam, the stand-in, and the first real engine
 
-*State: 0.1 – 0.7 done; 0.8 next.*
+*State: 0.1 – 0.8 done; S0 is complete.*
 
 | # | Chunk | Owns | Builds on |
 |---|---|---|---|
@@ -204,9 +205,9 @@ in slice order; the code is there for when a note raises a question.
 | 0.3 | **Lexicon** ✅ | `Models/`: `Radicals` (fāʾ / ʿayn / lām, one scalar each) · `Root` · `RootInForm` · `RootForm` · `EnglishForms`. `Lexicon/`: `LexiconService.load()` (enum-keyed decode, declared-type-vs-radicals check, duplicates and a bāb on a mazīd form refused — fails loudly), `root(forKey:)`, `candidates`, `stockedTypes`, and `classify` in its own file. `availableTypes` moved to 0.5, which owns `hasEngine` | 0.2 |
 | 0.4 | **ArabicText** ✅ | `Text/ArabicText.swift`: `clusters` (a word as letters-with-marks, `[Character]`) and `firstDifferingCluster` (`Int?`, nil when the words match). Same split as the JS segmenter on all 36,807 distinct corpus words | — |
 | 0.5 | **The seam** ✅ | `Models/ConjugationSpec` (root + form + `ChartShape`). `Conjugation/`: `VerbTypeConjugator` (internal protocol; `conjugateTable` and `recognitionCitation` have defaults), `ConjugationService` (the router and every precondition: `conjugate`, `fullTable`, `derivedNoun`, `conjugates`, `hasPassive`, plus `hasEngine` internal), `+Citation` (`citation`), `+Wazn` (`waznRoot`, `waznOf`, `waznOfDerived`, `waznCitation`), `EngineBacking` (`engineBacking(for:)`, one row per group). `Lexicon/ContentGate` (`ContentGate`, `availableTypes(gate:conjugation:)`). `Grammar/SharedGrammar` begins with the two facts the service reads: `VerbForm.facts` and `iftiaalAssimilatingFaa`. The service is built from stand-ins in tests, and its precondition set is checked against all 578 root-forms × 9 charts in the corpus. **The API freezes here** | 0.2, 0.3 |
-| 0.6 | **The stand-in** ✅ | `Conjugation/Corpus/`: `GoldenCorpus` (decodes `golden-corpus.json` and is its one validator: the nine charts, every slot, every noun type, the pattern bāb rule), `CorpusConjugator` (the lookup; the reference root is found by its letters), `ContentHash`. `ConjugationService+Load`: `load()`, the first public way to make a service — it checks the corpus was exported from the bundled `roots.json`, then fills the registry from `engineBacking`. The exporter now writes `null` for "no citation" (it wrote `""`). Exit met: all 69,974 cells, 593 citations and every derived noun come back through the public service exactly as the corpus holds them | 0.1, 0.5 |
+| 0.6 | **The stand-in** ✅ | `Conjugation/Corpus/`: `GoldenCorpus` (decodes `golden-corpus.json` and is its one validator: the nine charts, every slot, every noun type, the pattern bāb rule), `CorpusConjugator` (the lookup; until 0.8 the reference root was found by its letters), `ContentHash`. `ConjugationService+Load`: `load()`, the first public way to make a service — it checks the corpus was exported from the bundled `roots.json`, then fills the registry from `engineBacking`. The exporter now writes `null` for "no citation" (it wrote `""`). Exit met: all 69,974 cells, 593 citations and every derived noun come back through the public service exactly as the corpus holds them | 0.1, 0.5 |
 | 0.7 | **Shared grammar + templates** ✅ — *you read this (R0)* | `GrammarTypes`, the rest of `SharedGrammar` (`PREFIX_LETTERS`, `MUDARI_PREFIX_HARAKA`, the ending notation — `FormFacts` and `iftiaalAssimilatingFaa` already exist from 0.5), scalar-level `Templates` (Traps 1–3 fixed here once) — built as `Conjugation/Engines/Templates.swift` (`fill`, `joinEnding`, `amrOpening`, `unmarkMaddLetters`, `norm`), `Models/GrammarTypes.swift` (`Vocalization`, `Affix`, `MudariPrefixHaraka`), `Models/Marks.swift`, and the prefix letter and ḥaraka in `Grammar/SharedGrammar.swift`; checked scalar by scalar against the JS and over every corpus word | 0.5 |
-| 0.8 | **Sālim** — *you read this (R1)* | `SalimGrammar`, `SalimConjugator`; `ENGINE_BACKING[sālim] = .engine`. Exit: zero diff over sālim's 11,150 words; the sālim parity assertions ported verbatim | 0.7 |
+| 0.8 | **Sālim** ✅ — *you read this (R1)* | `Grammar/SalimGrammar.swift` (stems, the four ending sets, noun stems), `Conjugation/Engines/SalimConjugator.swift` (`conjugate`, `derivedNoun`, `recognitionCitation`); `StemChart`, `EndingSet` and `ChartShape.stemChart` / `.endingSet` in `SharedGrammar`; `engineBacking(.salim) = .engine` and the registry entry. Exit met: zero diff over sālim's 11,150 words (116 root-forms), 304 nouns, 115 citations and all 15 patterns; the stem and word assertions ported from `smoke.mjs`; the chart audit `docs/audit/salim-charts.md`, rendered by the engine and checked by a test. The corpus's pattern lookup went: the reference root is sālim, so the engine builds every pattern | 0.7 |
 
 **Exit:** the public service answers everything the JS did; sālim is generated, the rest looked up; only
 `ConjugationService` is `public` among the engine types.
@@ -537,3 +538,11 @@ Features/Tables/
   letter and ḥaraka tables are exhaustive `switch`es on `PronounSlot` and `VerbForm`; `Templates` is an enum of functions;
   `norm` does not take nil; `FORM_META.meanings` is left for 4.1. Traps 1–3 are fixed here once. R1 builds on these shapes,
   so a change to `Vocalization` or `Affix` is cheapest now.
+- **S0.8 changed these** (all in `docs/notes/00-foundations.md` 0.8): which stem table and which ending set a chart reads are
+  `ChartShape.stemChart` and `.endingSet`, shared, because four JS engines repeat the same `switch`; a stem says whether it
+  depends on the bāb (`.template`, `.perBab`, `.noChart`) instead of the reader looking at the table's shape, and each verb
+  type defines its own stem type until two share a shape; Form IX's name is built by the sālim engine
+  (`recognitionCitation`), not assembled by the service; `CorpusConjugator` lost its pattern lookup and the "no lexicon root
+  has ف ع ل" test went with it. Every R-unit now has a chart audit in `docs/audit/<type>-charts.md`, written by
+  `ChartAudit` in the tests. Open: where Form IX's stems live once mahmūz is read (R3), and the JS comment above
+  `mudari_nasb` that says four rows differ where five do.

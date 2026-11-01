@@ -23,7 +23,7 @@ enum EngineBacking: Hashable, Sendable {
 /// Used by: ConjugationService (checks its engines against this), load.
 func engineBacking(for group: VerbTypeGroup) -> EngineBacking {
     switch group {
-    case .salim:   return .corpus
+    case .salim:   return .engine
     case .mahmuz:  return .corpus
     case .mudaaf:  return .corpus
     case .mithal:  return .corpus

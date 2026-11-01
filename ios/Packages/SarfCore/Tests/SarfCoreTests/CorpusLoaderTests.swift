@@ -45,7 +45,8 @@ enum TinyCorpus {
     }
 }
 
-private let katab = testRoot("كتب", .salim, forms: [.ii: true, .ix: true])
+// Sālim is generated now, so the stand-in is exercised through a type it still serves.
+private let katab = testRoot("كتب", .mudaaf, forms: [.ii: true, .ix: true])
 
 private func spec(_ root: Root, _ form: VerbForm, _ shape: ChartShape) -> ConjugationSpec {
     ConjugationSpec(root: root, form: form, shape: shape)
@@ -119,50 +120,11 @@ struct CorpusStandInTests {
     /// Lookups the corpus can't answer are nil, not a guess.
     @Test func aRootOrFormTheCorpusLacksIsNil() throws {
         let service = try TinyCorpus.service(TinyCorpus.data())
-        let other = testRoot("خرج", .salim, forms: [.ii: true])
+        let other = testRoot("خرج", .mudaaf, forms: [.ii: true])
         #expect(service.conjugate(spec(other, .ii, Shapes.madiActive), slot: .p3ms) == nil)
         #expect(service.derivedNoun(other, form: .ii, type: .ismFail) == nil)
         // The corpus above has Form II only, and the root is used in IX.
         #expect(service.derivedNoun(katab, form: .ix, type: .ismFail) == nil)
-    }
-}
-
-@Suite("Corpus stand-in: patterns")
-struct CorpusPatternTests {
-    let service: ConjugationService
-
-    init() throws { service = try TinyCorpus.service(TinyCorpus.data()) }
-
-    @Test func formIIsLookedUpByItsBab() {
-        #expect(service.waznOf(form: .i, shape: .madiMalum, slot: .p3ms, bab: .au) == "madi:malum:-:3ms")
-        #expect(service.waznOf(form: .i, shape: .madiMalum, slot: .p3ms, bab: .ai) == nil)
-    }
-
-    /// A Form I pattern needs its bāb, rather than show the wrong one.
-    @Test func formIWithoutABabIsNil() {
-        #expect(service.waznOf(form: .i, shape: .madiMalum, slot: .p3ms, bab: nil) == nil)
-        #expect(service.waznCitation(form: .i, bab: nil) == nil)
-    }
-
-    /// The other forms don't have a bāb, so one passed in changes nothing.
-    @Test func otherFormsIgnoreTheBab() {
-        let plain = service.waznOf(form: .ii, shape: .madiMalum, slot: .p3ms, bab: nil)
-        #expect(plain == "madi:malum:-:3ms")
-        #expect(service.waznOf(form: .ii, shape: .madiMalum, slot: .p3ms, bab: .au) == plain)
-    }
-
-    @Test func derivedNounsAndCitationComeFromThePattern() {
-        #expect(service.waznOfDerived(form: .ii, type: .ismFail, bab: nil) == "فاعل")
-        #expect(service.waznCitation(form: .ii, bab: nil) == "madi:malum:-:3ms mudari:malum:raf:3ms")
-    }
-
-    /// The stand-in tells the reference root by its letters, so no lexicon root
-    /// may have them (StandInTests checks that).
-    @Test func theReferenceRootIsToldByItsLetters() throws {
-        let service = try TinyCorpus.service(TinyCorpus.data(forms: [:]))
-        let reference = testRoot("فعل", .salim, forms: [.ii: true])
-        #expect(service.conjugate(spec(reference, .ii, Shapes.madiActive), slot: .p3ms) == "madi:malum:-:3ms")
-        #expect(service.conjugate(spec(katab, .ii, Shapes.madiActive), slot: .p3ms) == nil)
     }
 }
 

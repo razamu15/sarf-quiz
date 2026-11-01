@@ -119,11 +119,6 @@ struct StandInCellsTests {
         }
     }
 
-    /// The reference root is found by its letters, so the lexicon can't have a root with them.
-    @Test func noLexiconRootHasTheReferenceLetters() {
-        #expect(!lexicon.roots.contains { $0.radicals == ConjugationService.waznRadicals })
-    }
-
     @Test func availableTypesLeaveOutTheTypeWithNoEngine() {
         let everything = lexicon.availableTypes(gate: ContentGate(mahmuz: true, lafif: true), conjugation: service)
         #expect(Set(everything) == Set(lexicon.stockedTypes.filter { $0.group != .lafif }))

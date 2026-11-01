@@ -217,7 +217,7 @@ with no engine yet. `load()` decodes `golden-corpus.json`, refuses it unless it 
 | file | owns |
 |---|---|
 | `Conjugation/Corpus/GoldenCorpus.swift` | `GoldenCorpus`, `CorpusBlock`, `WaznKey`: decoding, and every check on the file |
-| `Conjugation/Corpus/CorpusConjugator.swift` | the lookup, and how the reference root is told from a lexicon root |
+| `Conjugation/Corpus/CorpusConjugator.swift` | the lookup (until 0.8 it also told the reference root from a lexicon root) |
 | `Conjugation/Corpus/ContentHash.swift` | `contentHash(of:)`, in the exporter's `sha256:<hex>` form |
 | `Conjugation/ConjugationService+Load.swift` | `load()`, the hash check, and the `engines` table |
 
@@ -232,8 +232,9 @@ with no engine yet. `load()` decodes `golden-corpus.json`, refuses it unless it 
   means the JS engine had none either (ءخذ in Form VIII).
 - **A citation is still built by the service** from the past and present words. The corpus's own `citation` is read
   only for Form IX, and the test compares it with the service's for all 593 blocks, which checks the join as well.
-- **The reference root is found by its letters** (`waznRadicals`). A lexicon root with ف-ع-ل would be shadowed, so a
-  test says there isn't one. Only Form I reads a bāb, like the engines: a bāb passed with Form II changes nothing.
+- **The reference root was found by its letters** (`waznRadicals`), so a lexicon root with ف-ع-ل would have been shadowed
+  and a test said there wasn't one. Only Form I read a bāb. *Removed in 0.8: the reference root is sālim, so the engine
+  builds the patterns and the corpus never answers for them.*
 - **The hash covers the lexicon, not the engines.** A hand edit to `roots.json`, even a byte, fails the load. An
   engine edit with the lexicon unchanged does not: `node tools/export-content.mjs --check` is the guard for that.
 - **One change outside Swift.** The exporter wrote `""` for "no citation" (ضرب, ءخذ, دعو in Form VIII) where
@@ -344,3 +345,83 @@ tables against `shared-grammar.js`, then the service router you already have (`C
   vowels are `Haraka`'s own scalars, not repeated.
 - **`FORM_META.meanings` is not ported.** Only the two facts the service reads exist (`FormFacts`, from 0.5). The meanings
   list is the meaning builder's, in 4.1.
+
+---
+
+## 0.8 · Sālim (R1)
+
+**What it is.** The first real engine. The sālim group is now generated: a stem from the form and the chart, an ending
+from the pronoun, and for the present and the command a prefix in front. `engineBacking(for: .salim)` is `.engine` and the
+service's `engines` table holds `SalimConjugator`. It is a port of `salim-grammar.js` and `salim-conjugator.js`, row for row.
+This is what you read for R1.
+
+```
+ ChartShape ─┬─ .stemChart ──▶ SalimGrammar.stems(for: form)[chart] ──.resolve(bab:)──▶ stem template   "1َ2َ3"
+  (shared)   └─ .endingSet ──▶ SalimGrammar.ending(set, slot) ─────────────────────────▶ Affix(mark, suffix)
+                                                                                                  │
+ Templates.fill(stem, radicals) ──▶ Templates.joinEnding(_, affix) ──▶ [prefix | amrOpening] + ──▶ norm ──▶ word
+```
+
+| file (`SarfCore/`) | owns |
+|---|---|
+| `Grammar/SalimGrammar.swift` | the stems (`Stem`, `FormStems`), the four ending sets, the derived-noun stems, `NounStems` |
+| `Conjugation/Engines/SalimConjugator.swift` | `conjugate`, `derivedNoun`, `recognitionCitation` (Form IX's name) |
+| `Grammar/SharedGrammar.swift` | now also `StemChart`, `EndingSet`, and `ChartShape.stemChart` / `.endingSet` |
+| `Conjugation/EngineBacking.swift`, `ConjugationService+Load.swift` | the flip: one line in each |
+
+**Read in this order** (R1): `SalimGrammar.swift` against `salim-grammar.js` (stems, then endings, then noun stems), then
+`SalimConjugator.swift` against `salim-conjugator.js`, then the two chart-selection properties in `SharedGrammar.swift`.
+Then `docs/audit/salim-charts.md` against a madrasa chart.
+
+**What to look for in the diff.**
+
+- **Same rows, same order, one per line.** The marks are named as in the JS (`F D K S SH`, private to the file), so a row
+  reads against it: `'ت' + D + 'م'` is `"ت\(D)م"`. Every row of the JS is a row here; nothing was regrouped.
+- **The JS's `getConjugationData` is gone, and split three ways.** Which stem table a chart reads and which endings it
+  takes are `ChartShape.stemChart` and `.endingSet`: sālim, muḍāʿaf, ajwaf and mithāl each repeat the same `switch` in the JS,
+  so it is written once. Which template the stem table gives is `Stem.resolve(bab:)`. What is left in the conjugator is
+  what is sālim's.
+- **The bāb is said, not read off a shape.** The JS finds out whether a table is per-bāb by looking at whether it is an
+  object keyed by bāb. Here a stem is `.template(String)`, `.perBab([Bab: String])` or `.noChart`, written where the stem is.
+  `null` for "this form has no passive" (VII) and "recognition only" (IX) is `.noChart`. A per-bāb stem asked without a bāb
+  is nil: the bāb is never guessed.
+- **A `[Bab: String]` can leave a bāb out and the compiler cannot tell.** The six-bāb check is a test (`everyBabHasBothFormIStems`),
+  as it was in the JS.
+- **Endings are four `switch`es over `PronounSlot`, no default.** A new slot will not build until each set answers it.
+- **Form IX's name changed hands.** In the JS the service assembles it (`citationFromStems`, guarded by `root.type !== 'salim'`).
+  Here the service asks the engine (`recognitionCitation`), and the engine builds the 3ms past and present by its own
+  `conjugate`, which is what the JS comment says it does by hand. The guard is gone because only sālim roots reach this
+  engine. Same words: the corpus has the same 115 citations.
+- **A finding in the JS, not changed.** The comment above `mudari_nasb` says the manṣūb and majzūm differ in "the 4 forms
+  (he, she, I, we)". The table has five rows that differ: you (m) as well. The Swift comment says five and a test pins them.
+  The JS comment is wrong and the JS is untouched (comment only; no corpus effect).
+- **One dead branch removed.** The reference root ف-ع-ل is sālim, so the engine now builds every pattern, and
+  `CorpusConjugator` can no longer be asked for one. Its pattern lookup went, with the suite that tested it and the test that
+  said no lexicon root has the letters ف ع ل (that guarded the shadowing, which is gone, so a lexicon root فعل is now
+  possible). `GoldenCorpus.wazn` stays, read only by the tests: it is what the engine's patterns must equal.
+- **The exit, stated.** Zero difference over 116 root-forms of the 25 sālim roots: **11,150 words**, 304 derived nouns, 115
+  citations, and all 15 patterns, compared scalar by scalar. The older whole-corpus test (69,974 cells over all groups)
+  passes unchanged. It is the same oracle as before: the corpus is the JS engine's output.
+- **The parity assertions, ported.** The eight stem checks from `smoke.mjs` ("two seams every future conjugator will lean
+  on") and the 66 hand-typed sālim words from its `cases` list, unchanged. "An unknown form yields null" is not ported: a
+  `VerbForm` cannot be unknown. The 'meaning' cases are the meaning builder's (4.1).
+- **A chart audit, rendered by the engine.** `docs/audit/salim-charts.md`: ف-ع-ل in every form, Form I in each bāb, nine
+  charts by 14 pronouns. A test fails when the file and the engine disagree, and says how to rewrite it. The other units
+  reuse `ChartAudit`.
+- **Mutation-checked:** 31 deliberate breaks (a stem vowel, shadda or hamza wrong in Forms I–X, an ending row wrong in each
+  of the four sets, a noun template wrong or a noun a form shouldn't have, the prefix letter or ḥaraka, the command losing its
+  opening, `norm` skipped, the bāb ignored, the wrong stem table or ending set, the command reading the wrong ones, the engine
+  not registered) each fail at least one test.
+- **Counts:** SarfCore 234 tests (203 before), the app's 102 and SarfQuiz's 8 pass, Release builds. Not driven on the
+  simulator: nothing visible changed, and the words are identical.
+
+**Decisions to veto** (also in the plan's follow-ups):
+
+- **`Stem` is sālim's own type, not a shared one.** The other verb types' tables are shaped differently (muḍāʿaf nests by
+  bāb then by ṣīgha type, ajwaf by bāb then variant), so a shared type now would be a guess. If two engines turn out to
+  have the same shape, it moves to `GrammarTypes.swift`.
+- **`stems(for:)` rebuilds its value on each call.** About 11,000 words take 0.7 s in a debug build, and a Tables screen
+  builds 14. If a profile ever asks, the fix is one cached table.
+- **FUTURE FIX, mahmūz and Form IX:** `mahmuz-grammar.js` reuses `SALIM_VERB_STEMS.IX` ("recognition-only for every verb type").
+  That is one grammar file importing a sibling's data. Decide where Form IX's stems live when R3 is read.
+- **FUTURE FIX, the JS comment** above `mudari_nasb` (four forms; it is five).

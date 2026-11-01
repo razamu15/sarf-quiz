@@ -934,9 +934,9 @@ local changes) · 🔁 rework (same behaviour, different construction) · 🆕 r
 | `vocabulary.js` | `Models/Vocabulary.swift` + `Models/ChartShape.swift` | 🔧 | id arrays → `enum … CaseIterable`; `Bab` gains vowel accessors; rawValues are a **storage contract** (§3.3e) |
 | `arabic-text.js` | `Text/ArabicText.swift` | ✅ | `Intl.Segmenter` → `Array(word)`; **verified byte-identical** |
 | `grammar/shared-grammar.js` | `Models/GrammarTypes.swift` (`Affix`) + `Grammar/SharedGrammar.swift` (tables) | 🔧 **Built (S0.7);** `meanings` left for 4.1 | split shape from content; `FORM_META` stays **internal** — exposed as behaviour (§3.3b) |
-| `grammar/*-grammar.js` (5) | `Grammar/*Grammar.swift` | 🔧 | enum keys; ~1,000 lines of literals retyped; **internal** |
+| `grammar/*-grammar.js` (5) | `Grammar/*Grammar.swift` | 🔧 | enum keys; ~1,000 lines of literals retyped; **internal**. **Sālim built (S0.8):** `switch`es over `VerbForm` and `PronounSlot`, one row per line |
 | `conjugation/templates.js` | `Conjugation/Engines/Templates.swift` | ⚠️🔧 | **Built (S0.7); Traps 1–3 fixed** over `UnicodeScalarView`, checked scalar by scalar against the JS and over every corpus word. Internal |
-| `conjugation/salim-conjugator.js` | `Conjugation/SalimConjugator.swift` | ✅ | + exhaustive `switch` on tense. Internal |
+| `conjugation/salim-conjugator.js` | `Conjugation/Engines/SalimConjugator.swift` | ✅ **Built (S0.8)** | + exhaustive `switch` on tense; stem and ending choice moved to `ChartShape`; Form IX's name built here. Internal |
 | `conjugation/mudaaf-conjugator.js` | `Conjugation/MudaafConjugator.swift` | ✅ | internal |
 | `conjugation/mithal-conjugator.js` | `Conjugation/MithalConjugator.swift` | ✅ | internal |
 | `conjugation/ajwaf-conjugator.js` | `Conjugation/AjwafConjugator.swift` | ✅ | internal |

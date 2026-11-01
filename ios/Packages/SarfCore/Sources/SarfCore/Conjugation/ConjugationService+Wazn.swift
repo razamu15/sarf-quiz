@@ -3,7 +3,7 @@
 extension ConjugationService {
     /// The reference root's letters: ف ع ل.
     ///
-    /// Used by: waznRoot, CorpusConjugator (to tell it from a lexicon root).
+    /// Used by: waznRoot.
     static let waznRadicals = Radicals(fa: "ف", ayn: "ع", lam: "ل")
 
     /// The reference root, as a lexicon entry the engines can conjugate. It is

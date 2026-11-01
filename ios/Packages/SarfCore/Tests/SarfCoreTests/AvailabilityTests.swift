@@ -13,7 +13,7 @@ struct EngineBackingTests {
     /// The declared state. Flipping a group to `.engine` changes a row here.
     @Test func eachGroupsBacking() {
         let expected: [VerbTypeGroup: EngineBacking] = [
-            .salim: .corpus, .mahmuz: .corpus, .mudaaf: .corpus,
+            .salim: .engine, .mahmuz: .corpus, .mudaaf: .corpus,
             .mithal: .corpus, .ajwaf: .corpus, .naqis: .corpus,
             .lafif: .unbuilt,
         ]

@@ -24,13 +24,9 @@ struct CorpusConjugator: VerbTypeConjugator {
         block(root, form)?.citation
     }
 
-    /// The reference root is no lexicon entry, so it is looked up by pattern.
-    /// Like the engines, only Form I reads a bāb: the other patterns are the
-    /// same whatever one the caller passes.
+    /// The reference root is sālim, so it is never sent here: the sālim engine
+    /// builds the patterns, and the corpus's pattern entries are only its oracle.
     private func block(_ root: Root, _ form: VerbForm) -> CorpusBlock? {
-        guard root.radicals != ConjugationService.waznRadicals else {
-            return corpus.wazn[WaznKey(form: form, bab: form == .i ? root.bab(for: form) : nil)]
-        }
-        return corpus.roots[root.key]?[form]
+        corpus.roots[root.key]?[form]
     }
 }

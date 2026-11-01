@@ -91,3 +91,52 @@ extension VerbForm {
         }
     }
 }
+
+/// Which of the four stem tables a chart is built on. The mood changes only the
+/// endings, so it has no part in it.
+///
+/// Used by: every engine's stem table, ChartShape.stemChart.
+enum StemChart: Hashable, Sendable {
+    case madiMalum, madiMajhul, mudariMalum, mudariMajhul
+}
+
+/// Which row of endings a chart takes. The command takes the majzūm's.
+///
+/// Used by: every engine's ending tables, ChartShape.endingSet.
+enum EndingSet: Hashable, Sendable {
+    case madi, mudariRaf, mudariNasb, mudariJazm
+}
+
+extension ChartShape {
+    /// The stem table the chart reads. The command reads the muḍāriʿ maʿlūm
+    /// stems: it is the majzūm muḍāriʿ without its prefix.
+    ///
+    ///     يَكْتُبْ  →  اُكْتُبْ     the same stem, one without the prefix and one with a hamza
+    ///
+    /// Used by: every engine, to find the stem.
+    var stemChart: StemChart {
+        switch (tense, voice) {
+        case (.madi, .malum):   return .madiMalum
+        case (.madi, .majhul):  return .madiMajhul
+        case (.mudari, .malum): return .mudariMalum
+        case (.mudari, .majhul): return .mudariMajhul
+        // A passive command is not one of the nine, so `voice` is always maʿlūm here.
+        case (.amr, _):         return .mudariMalum
+        }
+    }
+
+    /// The endings the chart takes. Every verb type has its own table for each
+    /// set; which set a chart wants is the same for all of them.
+    ///
+    /// Used by: every engine, to find the endings.
+    var endingSet: EndingSet {
+        switch (tense, mood) {
+        case (.madi, _):        return .madi
+        case (.mudari, .raf):   return .mudariRaf
+        case (.mudari, .nasb):  return .mudariNasb
+        case (.mudari, .jazm):  return .mudariJazm
+        case (.mudari, nil):    preconditionFailure("a muḍāriʿ chart always has a mood")
+        case (.amr, _):         return .mudariJazm
+        }
+    }
+}

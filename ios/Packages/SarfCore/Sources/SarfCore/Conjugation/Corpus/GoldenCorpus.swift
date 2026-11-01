@@ -33,7 +33,8 @@ struct GoldenCorpus: Sendable {
     let rootsHash: String
     /// By the root's letters ("كتب"), then by form.
     let roots: [String: [VerbForm: CorpusBlock]]
-    /// The reference root's patterns.
+    /// The reference root's patterns. Read by the tests only: the sālim engine
+    /// builds them, and these are what it must match.
     let wazn: [WaznKey: CorpusBlock]
 }
 

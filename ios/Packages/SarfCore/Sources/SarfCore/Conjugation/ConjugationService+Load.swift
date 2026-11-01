@@ -5,7 +5,9 @@ import Foundation
 extension ConjugationService {
     /// The groups whose own engine is written. Flipping a group to `.engine` in
     /// `engineBacking` needs its entry here too.
-    private static let engines: [VerbTypeGroup: any VerbTypeConjugator] = [:]
+    static let engines: [VerbTypeGroup: any VerbTypeConjugator] = [
+        .salim: SalimConjugator(),
+    ]
 
     /// The service, wired the way `engineBacking` says: each group answers from
     /// its own engine or from the corpus, and a group with neither has no words.
