@@ -142,6 +142,8 @@ public struct SetupBar<Length: Hashable>: View {
     ///
     /// CHOICE: one paragraph, as the design sets it, so a long reason wraps under the
     /// label rather than hanging beside it.
+    ///
+    /// Used by: the asks panel, once for each retired kind.
     private func retiredLine(_ kind: RetiredQuestionKind) -> some View {
         Text("\(Text(kind.label.bidiIsolated).fontWeight(.semibold)) — \(kind.reason.bidiIsolated)")
             // CHOICE: `caption` (12/500), the nearest style; the design sets a reason at
