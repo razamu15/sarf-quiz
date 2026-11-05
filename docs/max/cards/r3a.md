@@ -40,7 +40,7 @@ tests use `GoldenCorpus`, `CorpusBlock` and `resource(_:)`.
 | file | owns | used by |
 |---|---|---|
 | `Sources/SarfCore/Conjugation/Engines/HamzaSeating.swift` (new, 210 lines) | `HamzaSeating.seatHamzas(_:)`, internal, and its private tables and cluster readers | the mahmūz, mithāl and nāqiṣ engines, none built yet |
-| `Tests/SarfCoreTests/HamzaSeatingTests.swift` (new, 209 lines) | 18 tests in 6 suites: the steps one suite each, reading the marks, and the corpus | — |
+| `Tests/SarfCoreTests/HamzaSeatingTests.swift` (new, 219 lines) | 19 tests in 6 suites: the steps one suite each, reading the marks, and the corpus | — |
 
 All paths are under `ios/Packages/SarfCore/`. No shared file changed, so there is no `wiring:` commit.
 
@@ -72,22 +72,26 @@ All paths are under `ios/Packages/SarfCore/`. No shared file changed, so there i
 | The JS name `seatHamzas` is kept, under a `HamzaSeating` enum that works like `Templates` | `HamzaSeating.seat(_:)` | yes: the same three | `HamzaSeating.swift` |
 | The corpus check compares the pass's output as it is, not after NFC as smoke.mjs does, and it checks the derived nouns too | chart words only, after NFC | no | `HamzaSeatingCorpusTests` |
 | A hamza spelled ا + hamza-above (U+0627 U+0654) is not read as a hamza, as in the JS, and a test pins that | read it as أ, which no engine needs: they all write U+0623 | no | `aHamzaSpelledAsAlifWithHamzaAboveIsNotRead` |
+| `Used by:` on `HamzaSeating` and `seatHamzas` names the three engines that will call the pass, though none is built yet. `Templates.unmarkMaddLetters` already does the same with "Used by: MithalConjugator". | name only `HamzaSeatingTests` until an engine calls it, and let each engine unit add itself | no | `HamzaSeating.swift`, lines 13 and 24 |
 
-The third row has no `CHOICE:` comment, because a name has nowhere to carry one. Every other row has one in the code.
+The third row has no `CHOICE:` comment, because a name has nowhere to carry one. The last has none because it follows
+what `Templates` already does. Every other row has one in the code.
 
 ## Proof
 
-- **SarfCore** `swift test --package-path <worktree>/ios/Packages/SarfCore`: **250 tests in 51 suites** before. After:
-  **268 tests in 57 suites**, all pass, with 1 known issue (the one `CorpusComparisonTests` expects through
-  `withKnownIssue`).
+- **SarfCore** `swift test --package-path <worktree>/ios/Packages/SarfCore`: **250 tests in 51 suites** before. After
+  the fix round: **269 tests in 57 suites**, all pass, with 1 known issue (the one `CorpusComparisonTests` expects
+  through `withKnownIssue`). The first round had 268; the fix round added `nothingWrittenIsAsWeakAsASukun`.
 - **SarfQuiz** `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **86 tests in 14 suites** pass, with 1
   known issue (the one `FixtureTests` expects).
 - **App** `ios/tools/agent-app-test.sh <worktree>`: **110 tests in 9 suites** passed, `TEST SUCCEEDED`. That was run
   once on the code before its last comment edits, and again at `69df546`, the committed code: 110 tests in 9 suites,
-  `TEST SUCCEEDED`, exit 0.
-- **Against the JS.** Every (input, expected) pair in the test file, 48 in all, was run through the JS `seatHamzas`
-  by `$TMPDIR/sprint-r3a/crosscheck.mjs`, with 0 differing. That is 34 typed pairs and 14 built ones (both mark
-  orders, the decomposed alif, and five carriers in two positions).
+  `TEST SUCCEEDED`, exit 0. After the fix round, at `7cd8787`: the same, 110 tests in 9 suites, `TEST SUCCEEDED`,
+  exit 0.
+- **Against the JS.** Every (input, expected) pair in the test file, 53 in all, was run through the JS `seatHamzas`
+  by `$TMPDIR/sprint-r3a/crosscheck.mjs`, with 0 differing. That is 39 typed pairs and 14 built ones (both mark
+  orders, the decomposed alif, and five carriers in two positions). The fix round added five typed pairs: `يَسْءلُ`,
+  `رَءس`, `بءَل`, `شَيْء` and the header's `يَءْخُذُ` → `يَأْخُذُ`.
 - **The corpus numbers** were counted again by the JS `seatHamzas` over `golden-corpus.json`
   (`$TMPDIR/sprint-r3a/probe.mjs`): 54,566 chart words, 9,074 of them with a hamza letter, and 1,490 derived nouns.
   None changed, either as returned or after NFC.
@@ -121,6 +125,16 @@ The third row has no `CHOICE:` comment, because a name has nowhere to carry one.
   in NFC. So none holds two unmerged hamzas or a decomposed أ, and a hamza on a carrier the pass no longer knows is
   just left as it was.
 
+- **The fix round's breaks.** The checker's breaks 2, 3 and 4, made again one at a time and put back by
+  `$TMPDIR/sprint-r3a/breaks-fix.py`. Each run covered the five typed suites only, leaving the corpus out, to show a
+  typed test now catches each one. `git status` was the same before and after.
+
+  | # | break | caught by |
+  |---|---|---|
+  | 2 | `seat(for:)`: a sukūn asks for أ | `aLastHamzaReadsOnlyTheLetterBeforeIt` (`شَيْء`) |
+  | 3 | `seat(for:)`: nothing written asks for أ | `nothingWrittenIsAsWeakAsASukun` (`يَسْءلُ`) |
+  | 4 | `strength(of:)`: nothing written as strong as a ḍamma | `nothingWrittenIsAsWeakAsASukun` (`رَءس`, `بءَل`) |
+
 **Not checked:** no engine calls the pass yet. So it is proved against the JS on typed words, and against the corpus
 by idempotence only. Nothing here seats an unseated word that an engine built; R3's parity test does that. The JS was
 not touched, so `smoke.mjs`, `export-content.mjs --check` and a parity snapshot were not run. The app was not driven:
@@ -138,6 +152,11 @@ after the last.*
 | 1 | medium | **No test pins the "nothing written" rows** of `seat(for:)` and `strength(of:)`. Breaks 3 and 4 below pass every test, so gate 2 is not met. These are the rows the first choice on this card is about. The corpus can't reach them, because every hamza in it has a mark, or is decided by the letter in front. The JS gives these, for typed words: `يَسْءلُ` → `يَسْءلُ` (its own nothing against a sukūn: bare), `رَءس` → `رَأس` (nothing against a fatḥa in front), `بءَل` → `بأَل` (its own fatḥa against nothing in front). Those three pairs catch both breaks. | open |
 | 2 | low | **One worked example in the JS header is not tested:** `يَ + ءْخُذُ → يَأْخُذُ` (header lines 5 and 11). The brief asks for every one. `رَءْس → رَأْس` covers the same row, and the JS gives `يَأْخُذُ`. | open |
 | 3 | low | **`Used by:` names callers that don't exist yet.** On `HamzaSeating` and `seatHamzas` it lists three conjugators, none built. Today only `HamzaSeatingTests` calls the pass. `Templates.unmarkMaddLetters` already does the same ("Used by: MithalConjugator"), and the card says nothing calls it yet, so this may be the house convention. The owner decides. | open |
+
+- Writer: findings 1 and 2 are fixed in `7cd8787`: `nothingWrittenIsAsWeakAsASukun` (`يَسْءلُ`, `رَءس`, `بءَل`), plus
+  `شَيْء` for the sukūn row and `يَءْخُذُ` → `يَأْخُذُ` in `aSukunNeverWins`.
+- Writer: finding 3, I left the code alone. It does what `Templates.unmarkMaddLetters` already does, and it is now the
+  last row under *Choices to veto* so the owner can decide.
 
 **The gates, re-run by me**
 
