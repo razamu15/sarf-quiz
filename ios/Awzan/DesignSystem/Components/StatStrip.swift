@@ -14,6 +14,9 @@ import SwiftUI
 ///
 /// Used by: the gallery's PracticeHomeBench, and StatStripTests. Built for Home.
 public struct StatStrip: View {
+    /// The state the init made: history, or none yet.
+    ///
+    /// Used by: StatStrip's body; StatStripTests, to check each init.
     let content: StatStripContent
 
     /// The strip with history.

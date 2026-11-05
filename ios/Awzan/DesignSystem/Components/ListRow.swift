@@ -28,8 +28,12 @@ public struct ListRow: View {
         self.action = action
     }
 
-    // CHOICE: the design's 64pt row, taller than the 44pt a tap needs, so a title and
-    // its line sit with room around them.
+    /// The least a row is high.
+    ///
+    /// CHOICE: the design's 64pt row, taller than the 44pt a tap needs, so a title and
+    /// its line sit with room around them.
+    ///
+    /// Used by: ListRow's body; ListRowTests.
     static var minHeight: CGFloat { 64 }
 
     public var body: some View {

@@ -26,7 +26,11 @@ public struct ListGroup<Rows: View>: View {
         self.rows = rows()
     }
 
-    // CHOICE: the hairline is 1pt, as the design draws it; no token holds a rule's width.
+    /// The width of the hairline between rows and of the border.
+    ///
+    /// CHOICE: 1pt, as the design draws it; no token holds a rule's width.
+    ///
+    /// Used by: ListGroup's body.
     static var ruleWidth: CGFloat { 1 }
 
     public var body: some View {
