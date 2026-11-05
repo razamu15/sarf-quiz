@@ -1,0 +1,105 @@
+// The words the quiz gives its own ids, typed out from the spec (03-practice.md, questions.md, 02-quiz.md).
+
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+@Suite("Quiz terms")
+struct QuizTermsTests {
+    @Test func quizTypes() {
+        #expect(QuizType.identify.term == Term("Parse the word", "تَحْلِيل صَرْفِي"))
+        #expect(QuizType.produce.term == Term("Write the word", "صِيَاغَة"))
+        #expect(QuizType.derived.term == Term("Derived nouns", "المُشْتَقَّات"))
+        #expect(QuizType.fromMeaning.term == Term("Match the meaning", "مِنَ المَعْنَى"))
+    }
+
+    @Test func quizTypeSummaries() {
+        #expect(QuizType.identify.summary == "You see a word — name its form, tense, iʿrāb, voice and doer.")
+        #expect(QuizType.produce.summary == "You're given the grammar — type the Arabic.")
+        #expect(QuizType.derived.summary == "From a verb, pick its ism fāʿil, ism mafʿūl or maṣdar.")
+        #expect(QuizType.fromMeaning.summary == "You read an English meaning — choose the Arabic word that says it.")
+    }
+
+    @Test func parseRowLabels() {
+        #expect(ParseAxis.allCases.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be"])
+    }
+
+    @Test func irabChips() {
+        #expect(IrabState.raf.term == Term("marfūʿ", "مَرْفُوع"))
+        #expect(IrabState.nasb.term == Term("manṣūb", "مَنْصُوب"))
+        #expect(IrabState.jazm.term == Term("majzūm", "مَجْزُوم"))
+        #expect(IrabState.mabni.term == Term("mabnī — no iʿrāb", "مَبْنِيّ"))
+    }
+
+    /// The three moods read the same on the iʿrāb row as on Tables' picker.
+    @Test func irabChipsOfTheMoodsAreTheMoodsTerms() throws {
+        for mood in Mood.allCases {
+            let state = try #require(IrabState(rawValue: mood.rawValue), "\(mood)")
+            #expect(state.term == mood.term, "\(mood)")
+        }
+    }
+
+    @Test func selectionInstructions() {
+        #expect(SelectionRule.one.instruction == nil)
+        #expect(SelectionRule.many.instruction == "select all that apply")
+    }
+
+    @Test func verdictLabels() {
+        #expect(JudgementCategory.allCases.map(\.label) == [
+            "Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be",
+            "Pick the derivative", "Which derivative it is", "Which form it is from",
+            "Write the word", "Pick the verb from its meaning",
+        ])
+    }
+
+    /// A parse row and the verdict it counts as have one name: By question says
+    /// what the card's row said.
+    @Test func aRowIsNamedAsItsVerdict() {
+        for axis in ParseAxis.allCases {
+            #expect(axis.label == JudgementCategory(axis).label, "\(axis)")
+        }
+    }
+
+    /// Two verdict categories with one name would be one row twice in By question.
+    @Test func noTwoVerdictsShareALabel() {
+        #expect(Set(JudgementCategory.allCases.map(\.label)).count == JudgementCategory.allCases.count)
+    }
+
+    @Test func hints() {
+        #expect(QuestionCategory.parse.hint == "Answer every row.")
+        #expect(QuestionCategory.derivedPick.hint == nil)
+        #expect(QuestionCategory.derivedKind.hint == nil)
+        #expect(QuestionCategory.derivedForm.hint == nil)
+        #expect(QuestionCategory.produce.hint == "Fully vowelled — the final ḥaraka counts.")
+        #expect(QuestionCategory.fromMeaning.hint == nil)
+    }
+
+    @Test func asks() throws {
+        #expect(try QuestionSamples.parseCard().ask == "Parse this word")
+        #expect(try QuestionSamples.produce().ask == "Write this verb")
+        #expect(try QuestionSamples.fromMeaning().ask == "Which verb says this?")
+        #expect(try QuestionSamples.derivedKind().ask == "Which derivative is this?")
+        #expect(try question(.derivedForm, about: .ismFail).ask == "Which form is this derivative from?")
+    }
+
+    /// The pick-the-derivative ask names the noun the question is about.
+    @Test func aPickTheDerivativeAskNamesItsNoun() throws {
+        #expect(try QuestionSamples.derivedPick().ask == "Which is the receiver noun (ism mafʿūl) of this verb?")
+        #expect(try question(.derivedPick, about: .ismFail).ask == "Which is the doer noun (ism fāʿil) of this verb?")
+        #expect(try question(.derivedPick, about: .masdar).ask == "Which is the verbal noun (maṣdar) of this verb?")
+    }
+
+    /// A question about a derived noun of نصر, Form I: only its category and word
+    /// spec matter to the ask.
+    ///
+    /// Used by: asks, aPickTheDerivativeAskNamesItsNoun.
+    private func question(_ category: QuestionCategory, about type: DerivedNounType) throws -> Question {
+        let root = try #require(try LexiconService.load().root(forKey: "نصر"))
+        return Question(
+            category: category,
+            wordSpec: WordSpec(root: root, form: .i, position: .derivedNoun(type: type)),
+            prompt: .derivedWord(text: "نَاصِر", gloss: "to help"),
+            response: .choice(selectionRule: .one, options: []),
+            feedback: Feedback(readings: [], explanation: ""))
+    }
+}

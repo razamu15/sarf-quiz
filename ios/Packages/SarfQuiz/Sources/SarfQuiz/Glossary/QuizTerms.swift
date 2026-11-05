@@ -1,0 +1,156 @@
+// The words the quiz gives its own ids: quiz types, parse rows, iʿrāb chips, verdict categories, asks and hints.
+
+extension QuizType {
+    /// A quiz type's name, as Practice's card shows it.
+    ///
+    ///     identify   Parse the word   تَحْلِيل صَرْفِي
+    ///
+    /// Used by: Practice's quiz-type cards and its setup bar.
+    public var term: Term {
+        switch self {
+        case .identify:    return Term("Parse the word", "تَحْلِيل صَرْفِي")
+        case .produce:     return Term("Write the word", "صِيَاغَة")
+        case .derived:     return Term("Derived nouns", "المُشْتَقَّات")
+        case .fromMeaning: return Term("Match the meaning", "مِنَ المَعْنَى")
+        }
+    }
+
+    /// One line saying what a question of this type looks like.
+    ///
+    /// Used by: Practice's quiz-type cards.
+    public var summary: String {
+        switch self {
+        case .identify:    return "You see a word — name its form, tense, iʿrāb, voice and doer."
+        case .produce:     return "You're given the grammar — type the Arabic."
+        case .derived:     return "From a verb, pick its ism fāʿil, ism mafʿūl or maṣdar."
+        case .fromMeaning: return "You read an English meaning — choose the Arabic word that says it."
+        }
+    }
+}
+
+extension ParseAxis {
+    // CHOICE: typed out here and again on JudgementCategory, not read from it; a
+    // test keeps the two the same.
+    /// A parse row's label. The iʿrāb row's id is `mood`; it reads Iʿrāb.
+    ///
+    /// Used by: the parse card's rows, the answer sheet's line naming the rows
+    /// missed, Results' miss card.
+    public var label: String {
+        switch self {
+        case .form:  return "Form"
+        case .tense: return "Tense"
+        case .mood:  return "Iʿrāb"
+        case .voice: return "Voice"
+        case .doer:  return "Who the doer can be"
+        }
+    }
+}
+
+extension IrabState {
+    // CHOICE: the mabnī chip says why it is there, "mabnī — no iʿrāb", not the
+    // bare "mabnī".
+    /// A chip of the iʿrāb row. The three moods read as the moods do; mabnī says
+    /// why it is there.
+    ///
+    ///     raf     marfūʿ             مَرْفُوع
+    ///     mabni   mabnī — no iʿrāb   مَبْنِيّ
+    ///
+    /// Used by: the parse card's iʿrāb row, Results' miss card.
+    public var term: Term {
+        switch self {
+        case .raf:   return Term("marfūʿ", "مَرْفُوع")
+        case .nasb:  return Term("manṣūb", "مَنْصُوب")
+        case .jazm:  return Term("majzūm", "مَجْزُوم")
+        case .mabni: return Term("mabnī — no iʿrāb", "مَبْنِيّ")
+        }
+    }
+}
+
+extension SelectionRule {
+    /// What a row's label adds to say how to answer it. Nil for `one`, which
+    /// needs no saying.
+    ///
+    ///     many   select all that apply
+    ///
+    /// Used by: the parse card's row labels, a choice question that takes several picks.
+    public var instruction: String? {
+        switch self {
+        case .one:  return nil
+        case .many: return "select all that apply"
+        }
+    }
+}
+
+extension JudgementCategory {
+    /// What a verdict counts toward, by name. A parse row's is its row's label.
+    ///
+    ///     doer          Who the doer can be
+    ///     derivedKind   Which derivative it is
+    ///
+    /// Used by: Results' By question, Home's weakest question, Practice's setup
+    /// bar (each live and retired kind).
+    public var label: String {
+        switch self {
+        case .form:        return "Form"
+        case .tense:       return "Tense"
+        case .mood:        return "Iʿrāb"
+        case .voice:       return "Voice"
+        case .doer:        return "Who the doer can be"
+        case .derivedPick: return "Pick the derivative"
+        case .derivedKind: return "Which derivative it is"
+        case .derivedForm: return "Which form it is from"
+        case .produce:     return "Write the word"
+        case .fromMeaning: return "Pick the verb from its meaning"
+        }
+    }
+}
+
+extension QuestionCategory {
+    /// How to answer, on a second line under the ask. Nil where the ask says
+    /// enough.
+    ///
+    ///     parse     Answer every row.
+    ///     produce   Fully vowelled — the final ḥaraka counts.
+    ///
+    /// Used by: the Quiz screen, under the ask.
+    public var hint: String? {
+        switch self {
+        case .parse:       return "Answer every row."
+        case .derivedPick: return nil
+        case .derivedKind: return nil
+        case .derivedForm: return nil
+        case .produce:     return "Fully vowelled — the final ḥaraka counts."
+        case .fromMeaning: return nil
+        }
+    }
+}
+
+extension Question {
+    /// The question in one sentence, above the options.
+    ///
+    ///     parse         Parse this word
+    ///     derivedPick   Which is the doer noun (ism fāʿil) of this verb?
+    ///
+    /// A pick-the-derivative ask names the noun its word spec is.
+    ///
+    /// Used by: the Quiz screen.
+    public var ask: String {
+        switch category {
+        case .parse:
+            return "Parse this word"
+        case .derivedPick:
+            guard let nounType = wordSpec.derivedNounType else {
+                preconditionFailure("a pick-the-derivative question is about a derived noun")
+            }
+            return "Which is the \(nounType.translation) (\(nounType.term.english)) of this verb?"
+        case .derivedKind:
+            return "Which derivative is this?"
+        case .derivedForm:
+            return "Which form is this derivative from?"
+        case .produce:
+            return "Write this verb"
+        case .fromMeaning:
+            return "Which verb says this?"
+        }
+    }
+}
