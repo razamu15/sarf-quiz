@@ -42,7 +42,7 @@ JS does not. Section d traces each field back to these numbers.
 | 11 | All-time accuracy. | have, `0` with no answers | `queries.js:21`, `:45–48` | `SavedVerdict.isCorrect` |
 | | | new, absent with no answers | `history-and-stats.md:70` | |
 | 12 | The weakest category, among those with about 20 answers or more. | new | `01-home.md:67`, `:69`; `history-and-stats.md:63`, `:71` | `SavedVerdict.judgementCategory`, `isCorrect` |
-| 13 | The hero: the last drill started from Home. | new | `01-home.md:90–92` (Q-05) | `SavedSession.sessionKind`, `startedAt` |
+| 13 | The hero: the last drill started from Home. | new | `01-home.md:90–92` (Q-05) | `SavedSession.sessionKind`, `startedAt`; not its plan (decision 19) |
 
 ### Results
 
@@ -137,11 +137,15 @@ B.3, *Tiering*).
    └ SavedVerdict                                                              identify · doer    ✕
 ```
 
+The plan's keys are sorted here for reading. A plain `JSONEncoder` writes them in its own order, and nothing compares
+the bytes but a test that encodes the same plan the same way.
+
 A derived-noun question is one answer and one row: `خرج · X · salim · nil · nil · nil · nil · nil · ismMaful ·
 derived · derivedKind ✓`. Nil means the fact does not apply: Form X has no bāb, a noun has no tense.
 
-After that one card, Home reads: streak 1 · this week 5 · accuracy 4 of 5 · no weakest row (5 is under 20). More
-reads "5 answers stored on this device". Results reads `0 / 1`: the card was wrong.
+After that one card, Home reads: streak 1 · this week 5 · accuracy 4 of 5 · no weakest row (each category has 1
+answer, under the floor of 20). More reads "5 answers stored on this device". Results reads `0 / 1`: the card was
+wrong.
 
 ---
 
@@ -164,8 +168,9 @@ and declares inside it, every column with its type and optionality, every link w
 `SavedVerdictTests` (each fact saved as its raw value, nil where it can't apply, the granular verb type),
 `SavedSessionTests` (the kind as its raw value, the plan byte for byte and back through `restore`),
 `HistoryStoreTests` (in an in-memory store: a parse card is one answer and five rows, a column is queried by its raw
-value, deleting cascades), and `HistoryContainer` (the in-memory store and the sample words they share). In `SarfQuizTests/`: `SessionKindTests` (every kind's saved name, each read back as the same
-case, no name shared by a drill and a kind, an unknown name refused).
+value, deleting cascades), and `HistoryContainer` (the in-memory store and the sample words they share). In
+`SarfQuizTests/`: `SessionKindTests` (every kind's saved name, each read back as the same case, no name shared by a
+drill and a kind, an unknown name refused).
 
 ---
 
@@ -174,7 +179,7 @@ case, no name shared by a drill and a kind, an unknown name refused).
 | type | field | answers |
 |---|---|---|
 | `SavedSession` | `sessionKind` | 5, 13, 14, 21 |
-| | `plan` | 1, 6, 7, 26, 28 |
+| | `plan` | 1, 6, 7, 26, 28. Not 13: the hero builds its drill's plan again (decision 19) |
 | | `startedAt` | 1, 13, 21, 25 |
 | | `endedAt` | 4 |
 | | `savedAnswers` | 2, 4, 17, 21, 25 |
@@ -460,10 +465,11 @@ these is free to change now. After S7.1 ships, each is a migration.
     then says it can't. A kind this version can't read is not a drill to Home's hero.
 - **In v1** nothing decodes a saved answer. This decision binds the stats screens.
 - **Alternatives.**
-  - (a) Skip it, as the JS does. A session shows four of its five questions, with no word why.
-  - (b) Stop the app. One old record locks the student out.
-  - (c) Delete it on read. Gone for good.
-  - (d) A result the reader must handle. **Built.**
+  - (a) Drop the whole history, as the JS does. One old record empties Home.
+  - (b) Skip it. A session shows four of its five questions, with no word why.
+  - (c) Stop the app. One old record locks the student out.
+  - (d) Delete it on read. Gone for good.
+  - (e) A result the reader must handle. **Built.**
 
 ### 7 · The streak's day boundary
 
@@ -492,8 +498,8 @@ these is free to change now. After S7.1 ships, each is a migration.
   card" (`history-and-stats.md:37`).
 - **Built.**
   - It deletes every `SavedSession`, `SavedAnswer` and `SavedVerdict`, each by its type. The cascades would do it from
-    the sessions alone. Deleting each type too means a row whose link broke can't outlive it, and keep Home from
-    "No drills yet".
+    the sessions alone. Deleting each type too means a row whose link broke can't outlive the delete and keep Home
+    from saying "No drills yet".
   - The count is the number of `SavedVerdict` rows, as the JS: the same unit as *this week*. Ten Sound verbs drills,
     about four rows a card: "Delete all 200 stored answers?"
   - Settings stay. Nothing else is stored, so Home is back to "No drills yet" and its hero to Sound verbs.
@@ -503,20 +509,118 @@ these is free to change now. After S7.1 ships, each is a migration.
     student did, but *this week* would say 200 where More says 50.
   - (b) Count rows. **Built.**
 
-### Other decisions
+### 9 · The records' names
 
-| # | Built | Instead | Why |
-|---|---|---|---|
-| 9 | `SavedSession`, `SavedAnswer`, `SavedVerdict` | `QuizSessionRecord`, `AnswerRecord` (B.3); `PersistedSession` (B.2) | "saved" says what it is with no suffix to know; the docs already say "the saved answers". A class name is the stored entity name |
-| 10 | Links named after their types: `savedAnswers`, `savedSession`, `savedVerdicts`, `savedAnswer` | `answers`, `session`, `answer` | `SavedAnswer.answer` is the answer's bytes; a verdict's link called `answer` would be a second thing of that name |
-| 11 | A session is saved with its first answer, not when it opens | saved when it opens and deleted at close if empty, as `endSession` does (`store.js:118`) | a run killed before its first answer would leave an empty session for good, counted in Q4 |
-| 12 | `endedAt` stays `nil` for a session the app was closed in | set on the next launch, to the last answer's time | a time the session didn't end at would be a guess |
-| 13 | The answer's bytes are `Answer`'s own JSON, dates in Foundation's default form: seconds since 2001, exact | ISO 8601, as the tests' `SavedJSON` writes | ISO 8601 drops the fraction of a second, so the bytes' time and the column's would differ |
-| 14 | `answeredAt` on the answer and on each row | on the answer only | every Home number filters by time; on the answer, each would join through the link |
-| 15 | No typed read accessors on the records | a typed read beside each column: `bab` also read as `Bab?` | for `bab`, `nil` would then mean both "no bāb" and "an id this version doesn't know" |
-| 16 | A versioned schema, `HistorySchemaV1`, from the first build, with the three records declared inside it and named through `HistoryRecords`' type aliases | a plain schema, versioned at the first change; or versioned, with the records left outside it | SwiftData can't migrate between two versions that list the same class, so version 1's records must be its own. The first change then copies the three into `HistorySchemaV2`, points the aliases at them, and adds a migration stage. Declaring a class inside the schema keeps its entity name, `SavedSession` |
-| 17 | No database index (`#Index`) | one on `answeredAt` and `judgementCategory` | nothing has measured a need |
-| 18 | The weakest category compares accuracy exactly | whole percents, as the JS sorts (`queries.js:75`) | 57.2% and 57.4% are not a tie |
+- **JS.** Plain objects in one stored list, `{ sessions: [{ …, rows: [...] }] }`, under the key `sarf.history.v2`
+  (`store.js:22`, `:94–104`). No type name is stored.
+- **Spec.** B.3 has `QuizSessionRecord` and `AnswerRecord` (`TECHNICAL_PLAN.md:179`, `:187`). B.2's module list has
+  `PersistedSession · PersistedAnswer` (`TECHNICAL_PLAN.md:153`).
+- **Built.** `SavedSession`, `SavedAnswer`, `SavedVerdict`. "Saved" says what each is with no suffix to know, and
+  the docs already say "the saved answers". A class name is the stored entity name: the store holds `SavedVerdict`
+  rows where B.3's would hold `AnswerRecord`s.
+- **The category column** is `judgementCategory`, after its type. The JS and the spec say `category` (`store.js:70`,
+  `history-and-stats.md:32`), and B.3 reads it as "the id of the rule that built it" (`TECHNICAL_PLAN.md:202`), which
+  is a `QuestionCategory`. On the parse card for تَنْصُرُ the question's `category` is `parse`, and its doer row's
+  `judgementCategory` is `doer`.
+- **Instead.** B.3's names. Or `category`, as the JS and the spec, with two meanings on a parse card.
+
+### 10 · The links' names
+
+- **JS.** A session's `rows` (`store.js:101`), and each row's embedded `answer` (`store.js:66`).
+- **Spec.** B.3: `answers` on the session (`TECHNICAL_PLAN.md:184`), and no link back.
+- **Built.** Each named after its type: `savedAnswers`, `savedSession`, `savedVerdicts`, `savedAnswer`.
+  `SavedAnswer.answer` is already the answer's bytes, so a verdict's link called `answer` would read
+  `verdict.answer.answer`.
+- **Instead.** `answers`, `session`, `answer`.
+
+### 11 · When a session is first saved
+
+- **JS.** The open session is held in memory with its rows, and saved at close only if it has any
+  (`store.js:94–124`). A run killed after two answers keeps nothing.
+- **Spec.** Each answer is saved the moment it is given (D-51), and a session with no answers is discarded
+  (`history-and-stats.md:47`, `:49`).
+- **Built.** A session is saved with its first answer. Killed after two answers: the session and both answers are
+  kept. Closed before any: nothing was saved.
+- **Instead.** Save it when it opens, and delete it at close if it has no answers. A run killed before its first
+  answer would then leave an empty session for good, counted in Q4.
+
+### 12 · A session the app was closed in
+
+- **JS.** Can't happen: a killed run saves nothing (`store.js:117–124`).
+- **Spec.** A session is closed when Results appears or the student quits, and a killed run keeps its answers
+  (`history-and-stats.md:47`, `:49`). Nothing says when such a session ended.
+- **Built.** `endedAt` stays `nil`. Answered at 21:31 and 21:32, killed at 21:33: `endedAt` is `nil`.
+- **Instead.** Set it on the next launch, to the last answer's time, 21:32: a time the session didn't end at.
+
+### 13 · How dates are written in the answer's bytes
+
+- **JS.** ISO strings with milliseconds, `new Date().toISOString()`: `"2026-11-04T21:31:07.412Z"` (`store.js:24`).
+- **Spec.** Nothing.
+- **Built.** `Answer`'s own JSON from a plain `JSONEncoder`: dates in Foundation's default form, seconds since 2001,
+  exact. 21:31:07.412 UTC on 4 Nov 2026 is `815520667.412`.
+- **Instead.** ISO 8601, as the tests' `SavedJSON` writes: `"2026-11-04T21:31:07Z"`. It drops the fraction, so the
+  bytes' time and the `answeredAt` column would differ by 0.412 s.
+
+### 14 · Where `answeredAt` is kept
+
+- **JS.** On every row (`store.js:61`), and inside the answer embedded on it.
+- **Spec.** In the flat index (`history-and-stats.md:32`).
+- **Built.** On the answer and on each verdict. On 4 Nov, *this week* is one predicate on the rows: `answeredAt` on
+  or after 29 Oct 00:00.
+- **Instead.** On the answer only. Every Home number would then join through the link to filter by time.
+
+### 15 · No typed read accessors on the records
+
+- **JS.** A query reads the strings as they are, and groups an id it doesn't know like any other: `r[field] ?? '—'`
+  (`queries.js:68`).
+- **Spec.** Nothing.
+- **Built.** The records hold the strings only. The query reads each back as its type and decides what an unknown id
+  means. `bab` `"au"` reads as `Bab.au`; a `bab` this version doesn't know is left out of a stat by bāb, not counted
+  as "no bāb".
+- **Instead.** A typed read beside each column: `bab` also read as `Bab?`. Its `nil` would then mean both "no bāb"
+  (Form X) and "an id this version doesn't know".
+
+### 16 · A versioned schema, with the records inside it
+
+- **JS.** The version is in the storage key, `sarf.history.v2` (`store.js:22`). A new shape gets a new key and leaves
+  the old history behind, which D-57 accepts for the prototype's own test data.
+- **Spec.** Nothing on versions. History is kept on the device only (D-52).
+- **Built.** `HistorySchemaV1`, version 1.0.0, from the first build, with the three records declared inside it.
+  `HistoryRecords` names them for the app: `SavedSession` is `HistorySchemaV1.SavedSession`. SwiftData can't migrate
+  between two versions that list the same class, so version 1's records must be its own. To add a column later: copy
+  the three into `HistorySchemaV2`, add it there, point the aliases at them, and add a lightweight stage from 1 to 2.
+  A class declared inside the schema keeps its plain entity name, `SavedSession`.
+- **Instead.**
+  - (a) A plain schema, versioned at the first change. SwiftData can adopt an unversioned store later.
+  - (b) Versioned, with the records outside it. The first change must then move them in before it can migrate, or
+    SwiftData stops with "Duplicate version checksums detected".
+
+### 17 · No database index
+
+- **JS.** None: every query walks every row in memory (`queries.js:66`).
+- **Spec.** Nothing.
+- **Built.** No `#Index`. The heaviest v1 query, the weakest category, reads every row once.
+- **Instead.** `#Index` on `answeredAt` and `judgementCategory`, before anything has measured a need.
+
+### 18 · How the weakest category compares
+
+- **JS.** Each accuracy is rounded to a whole percent and sorted by that (`queries.js:21`, `:75`).
+- **Spec.** The lowest accuracy, and a tie goes to the larger sample (`01-home.md:67`).
+- **Built.** Exact. Mood at 143 of 250 (57.2%) is weaker than doer at 287 of 500 (57.4%). Only a true tie goes to the
+  larger sample, then to the category first in `JudgementCategory`'s order.
+- **Instead.** Whole percents, as the JS. Both are then 57%, a tie, and doer is the weakest row for its larger sample.
+
+### 19 · The hero: the last drill, not the last plan
+
+- **JS.** No hero. Each drill is a card, and each start builds its plan from the drill and today's playable types
+  (`home.js:81–87`, `drills.js:63–73`).
+- **Spec.** "The plan of the last session", read from the "last session's plan + mode" (`01-home.md:90`, `:107`;
+  `history-and-stats.md:64`). Q-05 assumes the last preset drill.
+- **Built.** `lastDrillPreset()` returns the drill of the latest session a drill started, and Home builds that drill's
+  plan again with today's playable types. The saved plan is not read. A Sound verbs plan saved while mahmūz was held
+  back has `"verbTypes":["salim","mudaaf"]`. Once mahmūz plays, the hero's plan is sālim, muḍāʿaf and mahmūz.
+- **Instead.** Start the saved plan again, through `restore`. The hero would then never pick mahmūz up: each start
+  saves the same plan again, and the list under the hero shows only the other two drills (`01-home.md:90`).
 
 ---
 
@@ -526,7 +630,7 @@ these is free to change now. After S7.1 ships, each is a migration.
 - **The recorder the quiz run is given** is the quiz run's skeleton.
 - **The setup label's wording** for each kind, `replay` and `drillTheMisses` included, is Results'. Q-07(c) covers
   only custom and endless.
-- **Starting the hero's drill** is Home's: from the `DrillPreset`, with today's playable types.
+- **Starting the hero's drill** is Home's: from the `DrillPreset`, with today's playable types (decision 19).
 - ***Drill it*** on the weakest row is deferred (Q-04).
 - **A cap on stored answers per endless session** is open (`TECHNICAL_PLAN` open decision 4). It costs nothing until
   the history browser.
