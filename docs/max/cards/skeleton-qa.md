@@ -161,6 +161,58 @@ a shared file.
 
 *By the checker. Nothing in the code was changed. Everything below is reported, not fixed.*
 
+### Final status, second pass at `b6838b4`
+
+Every finding is fixed or answered. One small new point is below, and neither it nor the wrong line number in
+finding 3 blocks the merge.
+
+| # | finding | status | what holds it now |
+|---|---|---|---|
+| 1 | a word option saves only its spelling | **fixed** | `AnswerOption.wordSpec`, decision 17 and row 54 on the page, `aPickedWordSaysWhichCellItWas`. An init that drops the `wordSpec` fails three pinned-JSON tests. |
+| 2 | choices not named in the code | **fixed** | 24 `CHOICE:` comments. Each of the card's 20 choices has one where it applies, except the Results' vocabulary default, which has no code yet. That one is on the page, in decision 2 and under *Leaves for later*. |
+| 3 | decision 9 leaves out the spec | **fixed** | The spec's "carried on the question, never inferred" is cited. The line number is wrong, and the mistake is mine: Q14 is `history-and-stats.md:108`, not `:114` as I wrote, and the page copied it. |
+| 4 | decisions 4 and 5 are thin | **fixed** | Both now have a *Spec.* line and an example. Checked: `questions.md:145–146`, `history-and-stats.md:33–35`, `PORT_INVENTORY` §1.8, `from-meaning.js:60`, `:76`, `derived.js:51`, `TECHNICAL_PLAN` B.3 (line 173). |
+| 5 | no `Used by:` | **fixed** | Added on all four members and on both `SavedJSON` functions. A scan of every doc comment in the unit's model files finds none missing. Nit: the private `answerJSON` in `AnswerStorageTests` has a doc comment but no `Used by:`. |
+| 6 | an unknown field beside a known one is read | **fixed** | The decoder counts every field. Counting known fields only fails `aKeyThatIsNotOneKnownFieldIsRefused`. |
+| 7 | `""` and a joined particle tested as valid keys | **fixed** | Both are gone from read-back. Both are now refused on read, and a test checks it. |
+| 8 | the `FUTURE FIX` is too narrow | **fixed** | A second `FUTURE FIX` in `Question.swift`, and a line for it under *Leaves for later*. |
+| 9 | Results' vocabulary and the readings | **fixed** (particle) · **answered** (readings) | Rows 39 and 45 and the S6.1 line join the particle back. The writer's reply holds. An entry per root and drawn slot is how `results.js:75` keys it, and the page gives that as the default, with the alternative. |
+| 10 | the infra commit | **answered** | `ios/tools/agent-app-test.sh` is still byte-identical to `max` (`45e0ac3`). It is one for the merge script. |
+
+**The breaks nothing caught, made again one at a time and put back with `git checkout`:**
+
+| break | now caught by |
+|---|---|
+| a word trimmed before the check | `aWordKeyThatIsNotOneBareWordIsRefused` |
+| `RandomSource` without `Sendable` | `RandomSourceTests` stops compiling: "type 'Source' does not conform to the 'Sendable' protocol" |
+| `Submission.choice` and `.parse` hold lists | `theOrderOfTapsIsNotPartOfAChoice`, `theOrderOfTapsIsNotPartOfAParse` |
+| `derivedForm` saved as `"derivedFrom"` (the raw-value gap) | `theSixCategoriesSavedIds`, and now `eachVerdictCategoryIsSavedAsItsSourcesId` |
+
+I made three more breaks to the new code, and each failed a test. Without the empty-word check,
+`aWordKeyThatIsNotOneBareWordIsRefused` fails. Counting known fields only fails `aKeyThatIsNotOneKnownFieldIsRefused`.
+An option that drops its `wordSpec` fails `aMeaningQuestionIsSavedLikeThis`, `aPickTheDerivativeQuestionIsSavedLikeThis`
+and `aWrongChoiceAnswerIsSavedLikeThis`. `git status --short` was empty before and after.
+
+**New, low, for S4.3–4.4.** A word key that is empty or holds a space is refused on read, but nothing stops one
+being written. A builder that wrote one would save an answer that can't be read back. Nothing in the corpus does
+this today: the only Arabic strings with a space are the 590 citations, and a citation is never a key. The page's list
+of property tests could add "no word key is empty or holds a space". This choice is in the code and on the card, but
+not in the page's section f.
+
+**Gates, re-run**
+
+- `swift test --package-path …/ios/Packages/SarfQuiz`: **84 tests in 13 suites pass.**
+- Each commit since the check, exported to scratch and tested alone: `a66e355` 78 · `cfa82d7` 78 · `52c29cd` 78 ·
+  `7a4d585` 79 · `87efb41` 79 · `a4a606c` 84. `ff69c35` and `b6838b4` change only docs. The numbers match the card.
+- `ios/tools/agent-app-test.sh <worktree>`: **102 tests in 6 suites, `TEST SUCCEEDED`**, no `warning:` lines.
+- SarfCore: `git diff ea31643..HEAD -- ios/Packages/SarfCore` is empty. Since the check, the only files changed are
+  SarfQuiz's models and tests, the page and this card. The two new test files are in the unit's own test folder.
+- The page's file table matches every model file's length.
+
+**Checklist items checked this pass:** 1, 2, 4, 11, 17, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 31.
+
+### First pass, at `a2f63c0`
+
 **Gates, re-run by the checker**
 
 - `swift test --package-path …/ios/Packages/SarfQuiz`: **77 tests in 11 suites pass.** `ea31643` gives 45 (7 suites).
