@@ -9,7 +9,7 @@
    Night), so borrowing one would light the quiz up in Night instead of dimming it. The code says
    `Color.black.opacity(0.14)` under `FUTURE FIX, scrim token`. A `scrim` colour in `tokens.json`, generated like the
    rest, closes it. `generate-tokens.mjs` is yours.
-2. **Seven type sizes the quiz components use have no token** (the token files are generated). Each borrows the
+2. **Ten type sizes the quiz components use have no token** (the token files are generated). Each borrows the
    nearest style, under a `CHOICE:`:
 
    | where | design | uses |
@@ -21,6 +21,9 @@
    | the endless score | 14/600 | `label` 13/600 |
    | the grid's column head, Arabic | 17/26 | `arabicLabel` 19/30 |
    | the grid's pronoun | 15/22 | `arabicLabel` 19/30 |
+   | the diff's note | 13/500 | `caption` 12/500 |
+   | the grid's column head, English | 11/14 | `caption` 12/16 |
+   | the peek's heading | 15/22 at 500 | `body` 15/22 at 400 |
 
    The last two make the grid about a fifth taller than the mock. The full chart still fits the peek on an
    iPhone 17 Pro (it was not checked on a smaller phone).
@@ -41,6 +44,18 @@
 6. **Three files outside my list need a change for fixes this unit leaves.** Each is a `FUTURE FIX` (see *Leaves for
    later*): `TypeStyle` (a run's font), `FlowLayout` (an alignment, for centred pills) and `ParadigmList` (a hit
    outline and an empty cell, so the peek can fall back to it at the largest text).
+7. **`Used by:` lines in files outside my list are now out of date**, because these components use them. None is
+   mine to edit:
+
+   | file | says | now also |
+   |---|---|---|
+   | `VerdictMark.swift`, the type and `image(size:)` | AnswerState, SectionLabel, Pill, AnswerStateSwatch | `QuizBar` (the endless score), `AnswerSheet` (the verdict), `AnswerDiff` (the labels) |
+   | `MidadShadow.swift`, `.midadShadow(_:in:)` | the gallery's shadow section | `PromptCard`, `SheetSurface` |
+   | `RootTiles.swift`, its header | "later the quiz and meaning cards" | `PromptCard` |
+   | `Pill.swift` | "Built for the prompt card's recipe" | `PromptCard` |
+   | `FlowLayout.swift`, its header | "later Practice's chip rows" | `PromptCard`'s pills |
+   | `SignText.swift` | "Built for … the typed-answer diff" | `AnswerDiff` |
+   | `AwzanTests/RenderedView.swift` | SegmentedRowTests, SectionLabelTests, PillTests | this unit's drawing tests |
 
 ## What it is
 
@@ -96,7 +111,7 @@ here: the states belong to D3a's options and chips.
 
 | file | owns | used by |
 |---|---|---|
-| `Components/RunningText.swift` | `RunningText`, `RunningTextRun`, `runs(of:)` | `AnswerSheet`, `AnswerDiff`, `FullTablePeek`, the bench's captions |
+| `Components/RunningText.swift` | `RunningText`, `RunningTextRun`, `runs(of:)`, `attributed` | `AnswerSheet`, `AnswerDiff`, `FullTablePeek`, the bench's captions |
 | `Components/PromptCard.swift` | `PromptCard`, `PromptCardContent`, `PromptCardSize`, `PromptPill` | the bench; next the quiz's prompt section |
 | `Components/QuizBar.swift` | `QuizBar`, `QuizBarProgress`, `QuizBarTick` | the bench, the peek page's stand-in; next the quiz screen |
 | `Components/AnswerDiff.swift` | `AnswerDiff`, `markedClusters(divergeAt:)` | `AnswerSheet`'s diff slot, the bench |
@@ -106,18 +121,20 @@ here: the states belong to D3a's options and chips.
 | `Components/FullTablePeek.swift` | `FullTablePeek`, `heading(citation:chartLabel:)` | the bench; next the quiz screen's *Full table* |
 | `Gallery/QuizComponentsBench.swift` | the ten `quiz-*` pages and their samples | `DesignSystemGallery.benches` |
 | `DesignSystemGallery.swift` *(wiring)* | one line | the gallery |
-| `AwzanTests/RunningTextTests.swift` | where the Arabic runs are | app tests |
-| `AwzanTests/PromptCardTests.swift` | the two sizes; no sign on any layout | app tests |
-| `AwzanTests/QuizBarTickTests.swift` | the ticks and their fills; what a fixed and an endless bar draw | app tests |
-| `AwzanTests/AnswerDiffTests.swift` | the marked cluster on both lines; what the diff draws | app tests |
-| `AwzanTests/AnswerSheetTests.swift` | the readings line, the tips, the verdict's colour, the diff slot | app tests |
+| `AwzanTests/RunningTextTests.swift` | where the Arabic runs are; each drawn isolated (FSI … PDI) and in the Arabic ink | app tests |
+| `AwzanTests/PromptCardTests.swift` | the two sizes, and the body drawing the word and the meaning smaller at `.compact`; no sign on any layout | app tests |
+| `AwzanTests/QuizBarTickTests.swift` | the ticks and their fills | app tests |
+| `AwzanTests/QuizBarTests.swift` | what a fixed and an endless bar draw: no right or wrong, the score's counts by colour, the height | app tests |
+| `AwzanTests/AnswerDiffTests.swift` | the marked cluster on both lines; the sign, its tint, and which line each mark labels | app tests |
+| `AwzanTests/AnswerSheetTests.swift` | the readings line, the tips, one lightbulb drawn for two tips, the verdict's colour, the diff slot | app tests |
 | `AwzanTests/ParadigmGridLayoutTests.swift` | each layout's rows, spans, person rules and cell places | app tests |
-| `AwzanTests/ParadigmGridTests.swift` | a cell's fill; the hit drawn tinted and outlined, never red | app tests |
-| `AwzanTests/FullTablePeekTests.swift` | the heading | app tests |
+| `AwzanTests/ParadigmGridTests.swift` | a cell's fill; the singular column on the right; the hit drawn tinted and outlined, never red | app tests |
+| `AwzanTests/FullTablePeekTests.swift` | the heading; the scrim answers a tap | app tests |
 | `AwzanTests/QuizComponentsBenchTests.swift` | the ten page names, pinned | app tests |
-| `AwzanTests/PixelShare.swift` | `RenderedView.share(of:)`: how much of a drawing is one colour | `ParadigmGridTests`, `QuizBarTickTests`, `AnswerSheetTests` |
+| `AwzanTests/PixelShare.swift` | `RenderedView.share(of:)` and `share(of:in:)`: how much of a drawing, or of one part of it, is one colour | `ParadigmGridTests`, `QuizBarTests`, `AnswerDiffTests`, `AnswerSheetTests` |
 
-All paths under `ios/Awzan/DesignSystem/` unless they say `AwzanTests`. Every file is under 290 lines.
+All paths under `ios/Awzan/DesignSystem/` unless they say `AwzanTests`. Every file is under 300 lines (`ParadigmGrid.swift`
+is the longest, at 296).
 
 ## Read these first
 
@@ -139,7 +156,7 @@ All paths under `ios/Awzan/DesignSystem/` unless they say `AwzanTests`. Every fi
 | `QuizBar` | `QuizBar(_ progress: QuizBarProgress, quitLabel: String, onQuit: () -> Void)`; `.fixedLength(now: Int, total: Int, count: String)`, `.endless(right: Int, wrong: Int, endLabel: String, onEnd: () -> Void)` | the ✕ at 44pt · fixed: a 6pt tick per question, done `ink`, now `lineStrong`, upcoming `fill`, and the count (first, middle and last question) · endless: ✓ n in `correct`, ✕ n in `wrong`, *End quiz* as `.midadSmall` |
 | `AnswerSheet` | `AnswerSheet(verdict: VerdictMark, verdictWord: String, verdictNote: String?, readings: [String], fullTable: AnswerSheetButton?, diff: AnswerDiff?, explanation: String, tips: [String], continueButton: AnswerSheetButton)` | ✓ *Correct* in `correct` or ✕ *Not quite* in `wrong` · with or without the note · no, one or two readings joined by ` · ` · with or without *Full table* · with or without a diff · no, one or two tips, the lightbulb on the first · *Continue* or *See results*, full width |
 | `AnswerDiff` | `AnswerDiff(typed: String, typedLabel: String, expected: String, expectedLabel: String, divergeAt: Int?, note: String?)` | ✕ label in `wrong` over ✓ label in `correct`, both words right-aligned at `arabicTitle` · the cluster at `divergeAt` in `sign` on `signSoft` on both lines · the shorter word left plain past its end · `nil` marks nothing · note or no note |
-| `ParadigmGrid` | `ParadigmGrid(_ layout: ParadigmGridLayout, cells: [ParadigmGridCell], columnHeads: [ParadigmGridColumnHead])`; `ParadigmGridCell(pronoun: String, word: String?, isHit: Bool)`; `ParadigmGridColumnHead(arabic: String, english: String)` | `.fullChart`: 14 cells in five rows, نَحْنُ across two, a 1.5pt `lineStrong` rule above rows 3 and 5 · `.command`: 6 cells in two rows, no rule · a hit cell on `selectSoft`, outlined 2pt in `select` (one hit or several) · a cell with no word: a faint dash on `ground` · column heads on `ground` |
+| `ParadigmGrid` | `ParadigmGrid(_ layout: ParadigmGridLayout, cells: [ParadigmGridCell], columnHeads: [ParadigmGridColumnHead])`; `ParadigmGridCell(pronoun: String, word: String?, isHit: Bool)`; `ParadigmGridColumnHead(arabic: String, english: String)` | `.fullChart`: 14 cells in five rows, نَحْنُ across two, a 1.5pt `lineStrong` rule above rows 3 and 5 · `.command`: 6 cells in two rows, no rule · a hit cell on `selectSoft`, outlined 2pt in `select` (one hit or several) · a cell with no word: a dash in `ink` on `ground` · column heads on `ground` |
 | `FullTablePeek` | `FullTablePeek(citation: String, chartLabel: String, layout: ParadigmGridLayout, cells: [ParadigmGridCell], columnHeads: [ParadigmGridColumnHead], backLabel: String, onBack: () -> Void)` | the quiz dimmed behind (a tap goes back) · the panel: grab bar, `citation · chart label`, the grid, *Back to the question* · full chart and command |
 | `SheetSurface` | `SheetSurface { … }` | raised, top corners `radiusLg`, `.sheet` shadow, a 36×5 grab bar, its fill under the home indicator |
 | `RunningText` | `RunningText(_ text: String, style: TypeStyle, arabicStyle: TypeStyle, arabicInk: Color)`; an Arabic `arabicStyle` only | English in `style`, each Arabic run isolated in Scheherazade at `arabicStyle`'s size and ramp, in `arabicInk` |
@@ -165,47 +182,78 @@ All paths under `ios/Awzan/DesignSystem/` unless they say `AwzanTests`. Every fi
 | A tip is `body` (15/22) | the design's 14/21 | no | `AnswerSheet.tipList` |
 | The diff is a typed `AnswerDiff?` slot | a generic view slot | S4.12 will | `AnswerSheet.init` |
 | The diff's labels are `caption` (12/500) | the design's 12/600 | no | `AnswerDiff.line` |
+| The diff's note is `caption` (12/500) | the design's 13/500, which no style holds | no | `AnswerDiff.body` |
 | The diff's two lines have 4pt between them, so the two tints don't touch | none, as the design has (its tint is the glyph's height, not the line's) | no | `AnswerDiff.body` |
 | `RunningText` is one shared view for English prose with Arabic in it, porting the design's `AR_RUN` pattern | each component isolating its own runs | the sheet, the diff, the peek | `RunningText.swift` |
 | `SheetSurface` is one panel for the sheet and the peek, as the design draws both with `sq-sheet` | each draws its own | the sheet, the peek | `SheetSurface.swift` |
 | The grab bar is drawn though the panel does not drag; VoiceOver skips it | leave it out, since iOS reads a grabber as "drag me" | no | `SheetSurface` |
 | The grid's layout is named by the caller and the cells are checked against it | read the layout off how many cells there are | the quiz screen will | `ParadigmGridLayout` |
 | Cells come in chart order, the order Tables lists them, and the layout folds them into rows | the caller builds the rows | the quiz screen will | `ParadigmGrid.init` |
-| A cell with no word is `word: nil`, drawn as a faint dash on `ground` | leave the cell out, as `ParadigmRow` does | no | `ParadigmGridCell` |
+| A cell with no word is `word: nil`, drawn as a dash in the word's `ink` on `ground`, as the design draws it | leave the cell out, as `ParadigmRow` does; or a faint dash in `inkFaint`, which the design keeps for disabled controls | no | `ParadigmGridCell`, `ParadigmGrid.cell` |
 | The column heads come in as text, three of them | written into the grid | the quiz screen will | `ParadigmGridColumnHead` |
 | Grid heads and pronouns are `arabicLabel` (see *Needs the owner* 2) | the design's 17/26 and 15/22 | no | `ParadigmGrid` |
+| A column head's English is `caption` (12/16) | the design's 11/14, which no style holds | no | `ParadigmGrid.headCell` |
 | The scrim is black at 14%, a literal (see *Needs the owner* 1) | a token borrowed by theme | no | `FullTablePeek.body` |
 | A tap on the dimmed quiz goes back, as the design's preview does | only the button goes back | no | `FullTablePeek.body` |
+| The peek's heading is `body` (15/22 at 400) | the design's 15/22 at 500, which no style holds | no | `FullTablePeek.body` |
 | The peek's motion (the 260ms rise, dropped under Reduce Motion) and the sheet's haptic are the quiz screen's | built into the components | the quiz screen will | `FullTablePeek`, `AnswerSheet` docs |
 | Ten bench pages from one file (see *Needs the owner* 5) | one tall bench | the shot script's page names | `QuizComponentsBench` |
 | The peek's bench page shows the command's chart, so the dimmed quiz shows above it | the full chart, which covers the stand-in | no | `QuizComponentsBench.peek` |
-| A test reads a colour's share of a drawing where a blended edge can match it by chance (`selectSoft`, `wrong`) | `contains`, which those blends fool | no | `AwzanTests/PixelShare.swift` |
+| A test reads a colour's share of a drawing, or of one part of it, where a blended edge can match it by chance (`selectSoft`, `signSoft`, `wrong`) | `contains`, which those blends fool | no | `AwzanTests/PixelShare.swift` |
+| The scrim's tap is tested by reading the peek's body type, which names its one tap gesture; it does not see what the tap calls | a UI test that taps it (the app has no UI test target) | no | `FullTablePeekTests.theDimmedQuizAnswersATap` |
 | Companion types live in their component's file (`PromptPill`, `PromptCardSize`, `QuizBarTick`, `QuizBarProgress`, `AnswerSheetButton`, `AnswerSheetTip`, `ParadigmGridCell`, `ParadigmGridColumnHead`, `ParadigmGridLayout`, `ParadigmGridRow`, `RunningTextRun`), as d3-0's are | one file each (d3-0's *Needs the owner* 7) | no | those files |
 
 ## Proof
 
-- **App tests** (`ios/tools/agent-app-test.sh`), on the committed code `d46927b`: **220 tests in 29 suites passed**,
-  `** TEST SUCCEEDED **` (`$TMPDIR/sprint-d3b/app-test-final.log`). 159 tests in 20 suites at base. The 61 new tests
-  are in nine suites. The first run (`app-test-1.log`) failed two checks that `wrong` was absent: the blended edge of
-  ink text or an ink tick lands within 6 levels of `wrong`. Both now read `wrong` as a share of the drawing.
+- **App tests** (`ios/tools/agent-app-test.sh`), on the committed code `be58b18`: **228 tests in 30 suites passed**,
+  `** TEST SUCCEEDED **` (`$TMPDIR/sprint-d3b/round3/app-test-final.log`). 159 tests in 20 suites at base, so 69 new
+  tests in ten suites. The fix round adds eight tests and one suite, `QuizBarTests`, which also takes the bar's three
+  drawing tests from `QuizBarTickTests`. In the first round, a run (`app-test-1.log`) failed two checks that `wrong`
+  was absent: the blended edge of ink text or an ink tick lands within 6 levels of `wrong`. Both read `wrong` as a
+  share of the drawing.
+- **The checker's nine uncaught breaks, made again** (`round3/app-test-breaks.log`). I made all nine at once, because
+  each new test reads only the code its own break changes, then put them back with `git checkout`. These 11 tests
+  failed, and no other:
+
+  | break | now caught by |
+  |---|---|
+  | 3, the endless counts swapped | `theRightCountIsTheOneInCorrect` |
+  | 8, the grid left to right | `theSingularColumnIsOnTheRight` |
+  | 11, a lightbulb on every tip | `theSheetDrawsOneLightbulbForTwoTips` |
+  | 14, the diff's marks swapped | `theCrossLabelsTheTypedWordAndTheTickTheRightOne` |
+  | 15, the diff with no tint | `aMissPutsItsClusterOnTheTint`, `theDiffSlotDrawsTheDiff` |
+  | 17, the word at `arabicHero` whatever the size | `theCompactCardDrawsTheWordSmaller` |
+  | 18, the meaning at `meaningDisplay` whatever the size | `theCompactCardDrawsTheMeaningSmaller` |
+  | 20, no isolates | `eachArabicRunIsIsolated`, `onlyTheArabicTakesTheArabicInk` |
+  | 23, the scrim's tap removed | `theDimmedQuizAnswersATap` |
+
+  The margins, on the clean code, from a throwaway test I did not commit (`round3/app-test-measure.log`): the
+  diff's tint is 1.6% of the diff, against a floor of 1%; in the sheet it is 0.7%, against 0.3%, and 0.0015% with
+  break 15. Inside the padding, a word card is 155pt full and 114pt compact; a meaning card is 138pt and 92pt. One
+  lightbulb is 39 points of `inkMuted`; a second, hidden one adds 0.06, and 31 when break 11 shows it.
 - **SarfCore**: 250 tests in 51 suites passed, 1 known issue. **SarfQuiz**: 86 tests in 14 suites passed, 1 known
-  issue. `git diff 2742c56..HEAD -- ios/Packages web-prototype` is empty.
-- **Build**: no new warning (the one warning is `ChartPickersSection.swift:43`, in Tables, from before).
-- `ios/tools/unit-files.sh`: 19 files in the unit's own commits, and `DesignSystemGallery.swift` alone in `wiring: d3b`.
+  issue (`round3/sarfcore.log`, `round3/sarfquiz.log`). `git diff 2742c56..HEAD -- ios/Packages web-prototype` is
+  empty.
+- **Build**: no Swift warning from this unit's files. The fix round's build was incremental, so the one warning from
+  before (`ChartPickersSection.swift:43`, in Tables) was not recompiled and does not show.
+- `ios/tools/unit-files.sh`: 20 files plus the card in the unit's own commits (the new one is `QuizBarTests.swift`),
+  and `DesignSystemGallery.swift` alone in `wiring: d3b`.
 - **Bench commit and wiring.** `QuizComponentsBenchTests.eachPageIsShownAloneByItsName` passes only from the
   `wiring: d3b` commit on, because it asks the gallery for the pages.
 - **Screenshots**, each page in Paper and Night (`$TMPDIR` is `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T`).
-  Each is one screen, and each holds its whole page:
+  Each is one screen, and each holds its whole page. The fix round changed one drawing, the empty cell's dash, so
+  the grid page is shot again; on every other page only comments changed.
+  - `$TMPDIR/sprint-d3b/round3/quiz-grid-command-{light,dark}.png`: قول's amr, and the same with a gap, its dash
+    now in `ink` on `ground`, as `QuizFlow.html` draws it; looked at in both themes
   - `$TMPDIR/sprint-d3b/round2/quiz-bar-{light,dark}.png`: the bar's four states, the word card full and compact
-  - `…/quiz-prompt-derived-{light,dark}.png`: derived word full and compact, derived request full
-  - `…/quiz-prompt-spec-{light,dark}.png`: the spec card full and compact
-  - `…/quiz-prompt-meaning-{light,dark}.png`: the meaning card full and compact, derived request compact
-  - `…/quiz-sheet-{light,dark}.png`: a parse miss with a note, two readings, two tips
-  - `…/quiz-sheet-typed-{light,dark}.png`: a typed miss with its diff, *See results*
-  - `…/quiz-sheet-right-{light,dark}.png`: a right answer with no chart, and the two other diff states
-  - `…/quiz-grid-{light,dark}.png`: نصر's muḍāriʿ, تَنْصُرُ at هِيَ and أَنْتَ
-  - `…/quiz-grid-command-{light,dark}.png`: قول's amr, and the same with a gap
-  - `…/quiz-peek-{light,dark}.png`: the peek over a dimmed stand-in quiz
+  - `…/round2/quiz-prompt-derived-{light,dark}.png`: derived word full and compact, derived request full
+  - `…/round2/quiz-prompt-spec-{light,dark}.png`: the spec card full and compact
+  - `…/round2/quiz-prompt-meaning-{light,dark}.png`: the meaning card full and compact, derived request compact
+  - `…/round2/quiz-sheet-{light,dark}.png`: a parse miss with a note, two readings, two tips
+  - `…/round2/quiz-sheet-typed-{light,dark}.png`: a typed miss with its diff, *See results*
+  - `…/round2/quiz-sheet-right-{light,dark}.png`: a right answer with no chart, and the two other diff states
+  - `…/round2/quiz-grid-{light,dark}.png`: نصر's muḍāriʿ, تَنْصُرُ at هِيَ and أَنْتَ
+  - `…/round2/quiz-peek-{light,dark}.png`: the peek over a dimmed stand-in quiz
 - **Looked at against the previews.** `ParadigmGrid.html` and screenshot 04: the same three columns read right to
   left, rules before *you* and *I*, نَحْنُ across two, the hit outlined. `AnswerSheet.html` and screenshot 03: the
   same head, explanation, rule over the tips, lightbulb on the first, and Continue. `SignText.html`: the diff's two
@@ -213,8 +261,9 @@ All paths under `ios/Awzan/DesignSystem/` unless they say `AwzanTests`. Every fi
   the five layouts, with no tag and no `citation` card (D-76, D-80). The bidi order is right in every explanation,
   tip, caption and heading, including the ones that start with an Arabic word.
 
-**Not checked:** the `#Preview`s compiled, but none was rendered in Xcode's canvas. So no component was looked at
-at the largest Dynamic Type. Three columns of vowelled Arabic will not fit there, and the grid's words shrink rather
+**Not checked:** the nine breaks above were made together, not one at a time. The scrim's test sees that the dimmed
+quiz has a tap gesture, not that the tap calls `onBack`. The `#Preview`s compiled, but none was rendered in Xcode's
+canvas. So no component was looked at at the largest Dynamic Type. Three columns of vowelled Arabic will not fit there, and the grid's words shrink rather
 than wrap (see *Leaves for later*). Nothing was tapped: not the ✕, *End quiz*, *Full table*, *Continue*, *Back to the
 question*, or the scrim. VoiceOver was not run. The peek's grid was not checked on a phone smaller than an iPhone
 17 Pro. The pixel tests run in Paper only. The tint behind a marked cluster is the cluster's line height (d3-0's
@@ -310,6 +359,7 @@ Each break was put back with `git checkout -- <file>`, one file at a time. Nothi
 8. **Low, open for the owner. One literal colour.** `FullTablePeek`'s scrim is `Color.black.opacity(0.14)`, against
    the brief's "no literal colour". It is declared under *Needs the owner* 1 with a `FUTURE FIX`, and it needs a
    token only the owner can add.
+   Writer: left as it is, under its `FUTURE FIX`, until the owner adds a `scrim` colour token (*Needs the owner* 1).
 9. **Low. The empty cell's dash is `inkFaint`.** The design-system table keeps `ink-faint` for *disabled only*.
    `QuizFlow.html` puts the `—` in `.sq-cell__word`, which is `ink`, on the `ground` fill. The card's "instead it
    could" names leaving the cell out, not the design's own ink dash.
