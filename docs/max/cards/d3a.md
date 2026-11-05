@@ -243,7 +243,8 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`.
 ## Checker found
 
 *Written by the checker. First pass on the card as `da25c1b` left it, committed as `1cf563a`. Second pass on `7ef7fd3`,
-after the writer's fixes. Both times `git status --short` was empty before the first break and after the last.*
+after the writer's fixes. Third pass on `495eb91`, which changes no code since `7ef7fd3`: every gate re-run and 17 new
+breaks (see *Third pass* below). Each time `git status --short` was empty before the first break and after the last.*
 
 ### Final state of each finding
 
@@ -257,8 +258,11 @@ after the writer's fixes. Both times `git status --short` was empty before the f
 | 6 | States missing from the bench (low) | **fixed** | My shots show them. The `answer-options-arabic` page has the Arabic-only `missed` (the word alone) and `wrong`. The options page has a `one` option before a tap. The chips page has a Voice ✓ row. |
 | 7 | Doc comments without `Used by:` (low) | **fixed** | `TypedAnswerLook`'s members, `AnswerCrossFade.animation`, `ParseChip.state`, each `TickBox` look function and `ChipRole`'s members all have one. |
 | 8 | Small things (low) | **fixed**, one part **answered** | The FUTURE FIX no longer says who it waits for. The indent is `ruleWidth + Midad.space3`, with a `CHOICE:` for the 2pt rule. The meaning set's right answer is لَمْ يُعَلِّمَا throughout. `ead7849` keeps the refactor and the new role in one commit, because history is not rewritten. Tables' 0-pixel difference shows the refactor changed nothing. |
-| 9 | *New.* Five rows added to *Choices to veto* in the fix round have no `CHOICE:` where they apply (low, item 22) | **open** | `AnswerState+VerdictText.swift` (one function prints the word), `TickBox.isTicked(for:)` (one function decides the tick), `TypedAnswerSample`, `TypedAnswerField.init` (the placeholder is required) and `TypedAnswerField.canCheck` (public, so Check can share it). The card says every row has one. |
-| 10 | *New.* Two breaks pass every test (gate 2) | **open** | **11b** (medium): the option always passes `followsLabel: true`, so an Arabic-only missed option prints `· missed` with nothing before the dot. That is the look *Choices to veto* asks the owner to judge. The first pass's break 11 was caught by an option test, which the fix round moved to `AnswerStateVerdictTextTests`. That file tests the function, not the option's call. It can be tested headless, as `ChipTests.aMissedChipPrintsADotBeforeItsWord` does for the chip: an Arabic-only missed option is wider by `missed`, not `· missed`. **25** (low): the `canCheck` guard at Return dropped. It needs a running field, so it belongs under *Not checked*. |
+| 9 | *New.* Five rows added to *Choices to veto* in the fix round have no `CHOICE:` where they apply (low, item 22) | **open** | `AnswerState+VerdictText.swift` (one function prints the word), `TickBox.isTicked(for:)` (one function decides the tick), `TypedAnswerSample`, `TypedAnswerField.init` (the placeholder is required) and `TypedAnswerField.canCheck` (public, so Check can share it). The card says every row has one. Third pass: unchanged, still open. |
+| 10 | *New.* Two breaks pass every test (gate 2) | **open** | **11b** (medium): the option always passes `followsLabel: true`, so an Arabic-only missed option prints `· missed` with nothing before the dot. That is the look *Choices to veto* asks the owner to judge. The first pass's break 11 was caught by an option test, which the fix round moved to `AnswerStateVerdictTextTests`. That file tests the function, not the option's call. It can be tested headless, as `ChipTests.aMissedChipPrintsADotBeforeItsWord` does for the chip: an Arabic-only missed option is wider by `missed`, not `· missed`. **25** (low): the `canCheck` guard at Return dropped. It needs a running field, so it belongs under *Not checked*. Third pass: 11b made again and still passes every test; still open. |
+| 11 | *Third pass.* Ten more breaks pass every test (gate 2, item 25) (medium) | **open** | Breaks A, C, D, E, F, G, H, I, K and S in the third pass's table. Most can be caught headless with the helpers the unit already has. Three are decisions in `AnswerOptionButton.face` and `body` that no pure function owns: graded means no button (K), an Arabic-only word takes the row (S), and `followsLabel: english != nil` (11b). The brief asks for logic that is not drawing to be a small tested function, and the card says *every decision about a look is*. The chip already has such functions in `ChipRole` (`isButton`, `verdictText`). Break H also changes Tables' look, because a disabled chip is no longer dimmed, and only a screenshot shows it. |
+| 12 | *Third pass.* A disabled chosen chip looks like an unchosen one (low) | **open** | In `bundle.css`, `.sq-chip:disabled` sets the fill, the ink and the dash, but not the border colour. So a chip that is both `aria-pressed` and disabled keeps its `select` border, dashed. `ChipRole.borderColor` gives every disabled chip `lineStrong`. On the `answer-chips` page, the kept marfūʿ in the greyed Iʿrāb group looks exactly like manṣūb and majzūm, so nothing shows which one the group keeps. The `CHOICE:` at `ChipRole.fill` says the design's disabled chip wins over its chosen one, but that is true of the fill and the ink only. Instead: a dashed `select` border for `.choosing(isSelected: true, isEnabled: false)`. Tables never draws that case, so its bench would not change. ChartScope builds on this (Q-06). |
+| 13 | *Third pass.* Four doc comments without `Used by:` (low, item 19) | **open** | The private preview helpers `answerChipSamples` (`Chip.swift`), `optionSamples` (`AnswerOptionButton.swift`), `groupSamples` (`AxisGroup.swift`) and `typedSamples` (`TypedAnswerField.swift`) each have a `///` comment with no `Used by:` line. |
 
 ### Gates, re-run on `7ef7fd3`
 
@@ -319,6 +323,73 @@ ticked state.
 because the unit has no domain, engine or plan code. For item 29, I ran the tests through `agent-app-test.sh` myself.
 The card matches the diff: the file table, the wiring diff, the picture, and the test and suite counts. The one
 exception is the claim in finding 9.
+
+### Third pass, on `495eb91`
+
+No code has changed since `7ef7fd3`. The two commits after it change only the card.
+
+**Gates, re-run**
+
+- **App tests:** 226 tests in 33 suites passed, before the breaks and again after them
+  (`$TMPDIR/sprint-d3a-check/r3/baseline.log`, `final.log`). The 13 new test files hold 67 `@Test`s, and the base
+  has 159. That matches the card.
+- **SarfCore:** 250 tests in 51 suites passed (1 known issue). **SarfQuiz:** 86 tests in 14 suites passed (1 known
+  issue). `ios/Packages` and `web-prototype` have no diff from the base.
+- **`unit-files.sh`:** the same 33 files plus the card, and `DesignSystemGallery.swift` alone in the two `wiring:`
+  commits. No view in the unit imports SarfCore or SarfQuiz, and none has a literal colour or a hand-drawn shadow.
+  Every commit ends with the `Co-Authored-By` line.
+- **Screenshots:** all ten answer pages in Paper and Night, and the Tables bench
+  (`$TMPDIR/sprint-d3a-check/r3/shots/`). Below the status bar, each answer page has 0 pixels different from the
+  writer's `r3` shot. The Tables bench has 0 pixels different from his `r3` shot and from his base shot. By eye,
+  against `AnswerOption.html`, `ParseAxes.html`, `ChartScope.html` and `.sq-input`, they match the design. The one
+  difference is finding 12.
+
+**Gate 2: 17 breaks, one at a time, each put back. 6 were caught and 11 were not.** These breaks went where no earlier
+pass had made one: what the option and the field draw from their own look, the axis group's mark and rule, and the
+chip's view. 11b was made again.
+
+| # | break | caught by |
+|---|---|---|
+| A | `AnswerOptionButton`: the fill read `on: .chip`, so a picked option fills `select` and a rest option is clear | **nothing** |
+| B | `AnswerOptionButton`: the Arabic takes the English's muted ink | `AnswerOptionButtonTests.aWrongPicksEnglishIsStruckThrough` |
+| C | `AnswerOptionButton`: no shadow before grading | **nothing** |
+| D | `AxisGroup`: the row's ✓/✕ is not passed to `SectionLabel` | **nothing** |
+| E | `AxisGroup`: the rule drawn at the stack's edge, with the 8pt after it, so the indent is still 22pt | **nothing** |
+| F | `TypedAnswerBox`: no shadow, so the focused look has no focus ring | **nothing** |
+| G | `TypedAnswerField`: a checked field draws an empty box, not the word | **nothing** |
+| H | `Chip`: `.disabled(!role.isEnabled)` removed, so Tables' form IX takes taps and is not dimmed | **nothing** |
+| I | `Chip`: `· missed` drawn in the English ink, not the mark's colour | **nothing** |
+| K | `AnswerOptionButton`: a graded option is still a button, so it takes taps | **nothing** |
+| M | a stored name: the page id `answer-chips` renamed in the wiring | `AnswerBenchTests.eachPageIsShownAloneByItsName` |
+| P | `TypedAnswerLook.current`: focus no longer decides the look | `TypedAnswerLookTests.beforeCheckingFocusDecidesTheLook` |
+| Q | `signClusters`: the particle counted in Unicode scalars, not clusters, so its marks and the space turn red | `AnswerOptionButtonTests.onceGradedTheParticleIsRedInEveryOption` |
+| R | `ChipRole.englishInk`: a selected Tables chip's English in `ink`, not `onSelect` | `ChipRoleTests.aSelectedChipIsFilledWithSelect` |
+| S | `AnswerOptionButton`: an Arabic-only option's word no longer takes the row, so it is not on the right | **nothing** |
+| T | `TypedAnswerBox`: a 60pt minimum, not 64 | `TypedAnswerFieldTests.theBoxIsAtLeastSixtyFourPointsHigh` |
+| 11b | `AnswerOptionButton`: always `followsLabel: true` (made again) | **nothing** (finding 10) |
+
+Every break compiled (`$TMPDIR/sprint-d3a-check/r3/breaks/<n>.log`, `results.txt`, and the breaks themselves in
+`breaks.py`). How each uncaught one could fail a test, with the helpers the tests already have:
+
+- **A:** a picked option contains `selectSoft`, and a rest option contains `raised`.
+- **C, F:** draw the option, or the focused box, with room around it, and look for the shadow's or the ring's colour
+  outside the border.
+- **D:** an `AxisGroup` with `mark: .tick` contains `correct`, and one without it does not.
+- **E:** the `line` rule's pixels sit between 8 and 10pt from the left edge, not at 0.
+- **G:** a checked field contains `ink`, the word.
+- **I:** a missed chip has more `correct` in it than a right one, by the word.
+- **K, S, 11b:** move the option's three inline decisions into small functions beside `arabicLine` and
+  `signClusters`, as `ChipRole.isButton` is for the chip, and test those.
+- **H:** only a screenshot shows the dimming today. A test could pin that Tables' disabled chip never draws its
+  numeral at full `inkFaint`.
+
+**Across three passes:** 47 different breaks. 33 now fail a test. 14 do not: 16 and 17 (under *Not checked*), 25
+(belongs under *Not checked*), 11b, and the ten in finding 11.
+
+**Checklist items checked this pass:** 1–4, 7, 8, 10–14, 16–24, 25 (gate 2), 26–28, 30, 31. Items 5, 6, 9 and 15 do
+not apply. For item 29, the tests ran through `agent-app-test.sh`. The card matches the diff, except for two claims:
+that every row of *Choices to veto* has a `CHOICE:` (finding 9), and that every decision about a look is a small pure
+function with a test (finding 11).
 
 ## Wiring
 
