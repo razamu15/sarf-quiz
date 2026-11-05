@@ -123,6 +123,91 @@ ios/tools/agent-gallery-shot.sh <worktree> <out.png> [light|dark] [page]
 
 ## Checker found
 
+**Verdict: the gates pass, and nothing in the code is wrong. The weak spot is that almost no break fails a test.** The
+fixes below are the writer's or yours. I changed no code.
+
+**Gates, re-run by me on `7a21418`:**
+
+- App tests, through `agent-app-test.sh`: 102 tests in 6 suites passed, `** TEST SUCCEEDED **`. That matches the card.
+  The only warning is the existing one at `ChartPickersSection.swift:43`.
+- Ran the generator twice. Both runs printed `colours 20 · type 16 · metrics 15 · shadows 3`, and `git status` stayed
+  clean. The 22 files under `Assets.xcassets` have the same `shasum` before and after.
+  `git diff ea31643..HEAD -- Resources MidadColor MidadType MidadMetrics TypeStyle` is empty. `RootTiles` and `WordBar`
+  are unchanged.
+- Re-shot the shadow page with `agent-gallery-shot.sh`. Paper:
+  `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-prep-design/checker/clean-shadow-light.png`. Night:
+  `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-prep-design/checker/clean-shadow-dark.png`. The break
+  screenshots below sit in the same `checker/` folder. They match what the writer saw: the raised edge, the sheet's hairline and soft
+  shadow, and the focus ring's ground gap and then ink. The writer's four PNGs are all at the paths on the card.
+- Script failure paths: with no arguments it exits 1. With `grey` it exits 64. After every run the simulator's
+  appearance was `light` again.
+
+**Deliberate breaks (gate 2).** I made 15, one at a time. After each I ran the app tests, plus a regenerate or a shot
+where that applies, then put the code back with `git checkout`. `git status --short` is empty after all of them.
+
+| # | Break | Caught by |
+|---|---|---|
+| 1 | `tokens.json`: shadow-raised Paper `0 1px` → `0 3px` | Regenerating writes the new value. **No test.** App tests pass. If you don't regenerate, nothing notices. |
+| 2 | Generator: stop stripping `shadow-` from names (`shadowRaised`) | App tests: build error at `DesignSystemGallery.swift:179` |
+| 3 | Generator: Paper and Night values swapped | Only the regenerate diff. **No test.** |
+| 4 | Generator: drop `.reversed()` in the modifier | Only the regenerate diff and the screenshot (the focus ring turns solid ink: `…/checker/crop-b4-focus.png`). **No test.** |
+| 5 | Generator: blur not halved | Only the regenerate diff. **No test.** |
+| 6 | Generator: spread is 1 when CSS leaves it out | Only the regenerate diff. **No test.** |
+| 7 | Generator: the parser returns a zero layer instead of throwing | **Nothing.** With today's tokens the output is byte-identical. |
+| 8 | Hand edit to `MidadShadow.swift` (opacity 0.059 → 0.159) | Only regenerating, which overwrites it. **No test.** |
+| 9 | Gallery: `.bench(id)` shows every bench *except* that id | **Nothing.** The shot script saves a blank page and exits 0 (`…/checker/small-b9.png`). |
+| 10 | Gallery: the `components` page is dropped | Only the shot script ("The app quit before the screenshot"). App tests pass. |
+| 11 | Gallery: the shadow section is dropped from the body | **Nothing.** The shot script saves a blank page and exits 0. |
+| 12 | `Gallery/GalleryBench.swift` deleted | App tests: build error, `cannot find type 'GalleryBench'` |
+| 13 | Bench id `tables-components` → `tables` | Only the shot script, for the old id. App tests pass. |
+| 14 | Script: the `lockf` re-exec is dropped | **Nothing.** While another process held the lock, the broken script ran to the end in 11 s. The intact one waited until I killed it at 12 s. |
+| 15 | Script: the app-alive check is dropped | **Nothing.** `AWZAN_GALLERY=no-such-bench` saved the home screen and exited 0. |
+
+Only 2 of 15 breaks fail a test, and both are compile errors. That fails checklist item 25. The missing tests are
+findings 1 and 2.
+
+**Findings**
+
+1. **Medium: no automatic check that the generated tokens match `tokens.json`.** Items 25 and 30. "Regenerate, then
+   `git status`" only works if someone runs it, so breaks 1, 3, 5, 6 and 8 get past every gate. `generate-tokens.mjs`
+   is in this unit's list. It could take a `--check` flag, as `export-content.mjs` does: generate in memory, then fail
+   on any difference. A Swift test pinning the `MidadShadow` values would need a file in `AwzanTests`, which is yours.
+2. **Low: the parser's throw has no test (break 7).** A small fixture with a value it must refuse (`inset …`,
+   `rgba(…)`, `0.5px`) would pin it. That fits the same `--check` work.
+3. **Medium: the choices are not named in the code.** Item 22. The card lists 11 choices to veto, but the code has no
+   named comment for any of them. This codebase's convention is `ACCEPTED TRADE-OFF:` (see `EngineBacking.swift`). The
+   worst case is the blur. The generated comment says, as a fact, "A CSS blur length is twice the radius SwiftUI blurs
+   by". The card says that is reasoned, not measured, and D3-0 builds on it. The literal shadow hexes (rather than
+   `Midad.line` and `Midad.ground`) and the `destinationOut` cut-out have no comment saying they were choices.
+4. **Low: the card is half wrong about the hand-drawn shadows.** The choice table and *Leaves for later* both say
+   `RootTiles` and `WordBar` use radius = CSS blur, "so they will look sharper after". `WordBar.swift:98` does use
+   radius 2 for the 2px blur. But `RootTiles.swift:105` uses radius 1, which is already B / 2. So D3-0 should expect
+   only `WordBar` to sharpen.
+5. **Low: `Used by:` lists something that isn't a call site.** Item 19. `midadShadow(_:in:)` says "and any component
+   that floats over the page". `MidadShadow` names only the modifier, and leaves out the gallery's shadow section,
+   which is what reads `.raised`, `.sheet` and `.focusRing`.
+6. **Low: the gallery's pages are unguarded.** Items 17 and 25. The `AWZAN_GALLERY` names (`type`, `colour`, `shadow`,
+   `components`, `tables-components`) are what later units' scripts and cards pass in, and nothing pins them (break
+   13). Bench ids aren't checked for duplicates either. D3-0, D3a, D3b and D3c all add lines to the same list, so a
+   pasted id is a likely merge slip, and `ForEach` misbehaves on duplicate ids. A blank page (breaks 9 and 11) passes
+   the shot script.
+7. **Low: deferred problems have no `FUTURE FIX`.** Item 23. *Leaves for later* lists two: a bench taller than one
+   screen can't be shot whole, and no test pins the shadow values. Neither has a `FUTURE FIX:` comment in the code.
+8. **Low: the script's header leans on sprint vocabulary.** Item 20. "Used by: component and screen units, for the
+   Paper and Night screenshots on their card." `agent-app-test.sh` on `max` does the same.
+
+**Scope.** The writer changed only files on the brief's list. The one other file is `ios/tools/agent-app-test.sh`,
+from the orchestrator's commit `30ecde0`, and it is identical to `max` (`git diff max HEAD` on it is empty). The
+writer's commits are one idea each, in reading order. The bench moved in its own commit: it is the old
+`ComponentBench`, renamed, with the same body. The new file names are unique under `ios/Awzan`. No file is over 400
+lines (generator 336, gallery 221).
+
+**Checklist items checked:** 1, 2, 4, 7, 8, 10, 11, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30
+and 31. Items 3, 5, 6, 9, 13, 15 and 26 don't apply, because this unit has no domain data, engine, plan or JS. There is
+no JS twin to compare against. The brief I checked it against: shadows from all three tokens, both themes; one bench
+per family plus a one-line list; a shadow section; and the script's simulator, lock, DerivedData, launch switch,
+appearance and settle wait.
+
 ## Wiring
 
 None. The brief lists every file this unit changes, including `generate-tokens.mjs` and `DesignSystemGallery.swift`.
