@@ -224,4 +224,24 @@ enum PracticeHomeBench {
                   startLabel: "Start",
                   startDisabledReason: "No sound verb can be drawn for this drill.") {}
     }
+
+    // MARK: - Quote
+
+    /// The design's quote, from the Qurʾān.
+    ///
+    /// Used by: the list-and-quote page, and Quote's previews.
+    @MainActor static var quote: some View {
+        Quote(arabic: "وَقُل رَّبِّ زِدْنِي عِلْمًا",
+              translation: "And say: My Lord, increase me in knowledge.",
+              sourceKind: "Qurʾān", source: "Sūrat Ṭāhā 20:114")
+    }
+
+    /// A longer quote from the bundled ones, which wraps.
+    ///
+    /// Used by: Quote's previews.
+    @MainActor static var longQuote: some View {
+        Quote(arabic: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",
+              translation: "Whoever treads a path seeking knowledge, Allah makes easy for him a path to Paradise.",
+              sourceKind: "Ḥadīth", source: "Ṣaḥīḥ Muslim 2699")
+    }
 }
