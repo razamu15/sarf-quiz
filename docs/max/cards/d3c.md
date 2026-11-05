@@ -1,6 +1,6 @@
 # d3c · the Practice and Home components
 
-*Branch `u/d3c` · base `495eb91` · kind: Component · merged at `<commit>` (I fill this in at merge)*
+*Branch `u/d3c` · base `99391e7` · kind: Component · merged at `<commit>` (I fill this in at merge)*
 
 ## Needs the owner
 
@@ -40,11 +40,15 @@
 5. **The Arabic line height makes rows taller than the design** (d3-0's open item 6). A list row with Arabic is about
    76pt where the design's is 66, because Scheherazade's own line at 21pt is taller than `arabicBody`'s 36. A row
    without Arabic is the design's 64. The drill card's title line is likewise taller. The fix is in `TypeStyle`.
-6. **A chosen chip on an axis that cannot apply looks unchosen.** On the amr-alone page, Iʿrāb's marfūʿ and Voice's
-   maʿrūf are chosen in the draft, but they are drawn dashed and faint exactly like the chips beside them, as the
-   design's `.sq-chip:disabled` draws every disabled chip. The choice is kept, so it comes back when the axis applies
-   again, but a student cannot see it while the axis is off. Showing it would be one case in d3a's `ChipRole`, outside
-   this unit. Say if you want it shown.
+6. **A chosen chip on an axis that cannot apply now shows its choice, at about half strength.** d3a's third check made
+   a disabled chosen chip keep its `select` border, so on the amr-alone page marfūʿ and maʿrūf stand out from the
+   chips beside them, in Paper and Night (`shots/rebased/chart-scope-*.png`). A disabled chip is a disabled button,
+   and SwiftUI draws it at about half strength, so the dashed border is a mid grey where the design's CSS
+   (`.sq-chip:disabled` over `[aria-pressed="true"]`) keeps it full `select`, near black in Paper. Which do you want?
+   - **half strength (built):** `Chip` as d3a left it. The choice reads, but quietly.
+   - **full strength:** `Chip` draws a disabled chosen chip without the button's dimming. That is d3a's file, not
+     this unit's. If every disabled chip lost the dimming, Tables' form IX would change too (d3a's
+     `aChipTheSetLacksIsDimmed` pins it).
 
 ## What it is
 
@@ -90,10 +94,10 @@ Gallery/PracticeHomeBench ── DesignSystemGallery.benches (wiring): chart-sco
 ## Builds on
 
 From d3a: `AxisStack`, `AxisGroup` (the brief's "AxisRow"), `AxisLevel`, and `ChipRole`'s disabled chosen chip (raised,
-dashed, not filled: d3a's choice row 11, now built on by the Iʿrāb group). From d3-0: `Pill` (with `isTicked`), `Meter`
-and `MeterWeight.light`, `Hint`, `SectionLabel`, `SegmentedRow` at `.small`, `MidadButtonStyle.midadPrimary`, and
-`MidadShadow.raised` and `.sheet`. From earlier: `Chip`, `ChipLabel`, `FlowLayout`, `TypeStyle`, the `Midad` tokens,
-`String.bidiIsolated`, `GalleryBench`, and the test helper `RenderedView` with its `area(of:)`.
+dashed, not filled, keeping its `select` border: d3a's choice row 11, now built on by the Iʿrāb and Voice groups). From
+d3-0: `Pill` (with `isTicked`), `Meter` and `MeterWeight.light`, `Hint`, `SectionLabel`, `SegmentedRow` at `.small`,
+`MidadButtonStyle.midadPrimary`, and `MidadShadow.raised` and `.sheet`. From earlier: `Chip`, `ChipLabel`, `FlowLayout`, `TypeStyle`, the `Midad` tokens,
+`String.bidiIsolated`, `GalleryBench`, and the test helper `RenderedView` with its `area(of:)` and `pixel(at:)`.
 
 ## Files
 
@@ -116,7 +120,7 @@ and `MeterWeight.light`, `Hint`, `SectionLabel`, `SegmentedRow` at `.small`, `Mi
 | `Components/ListGroup.swift` | the bordered group and its hairlines; the Tables `FUTURE FIX` | the bench; next Home and More |
 | `Gallery/PracticeHomeBench.swift` | five gallery pages and every sample | `DesignSystemGallery`; every component's previews but `ScreenTitle`'s |
 | `DesignSystemGallery.swift` *(wiring)* | five bench lines | the gallery |
-| `AwzanTests/RenderedViewBounds.swift` | `RenderedView.bounds(of:)`: where a colour is drawn | the tests below |
+| `AwzanTests/RenderedViewBounds.swift` | `RenderedView.bounds(of:)`: where a colour is drawn; `FUTURE FIX, one pixel scan` | the tests below |
 | `AwzanTests/ScreenTitleTests`, `ChartScopeTests`, `SetupBarAsksTests`, `SetupBarTests`, `StatStripTests`, `DrillCardTests`, `QuoteTests`, `ListRowTests`, `ListGroupTests`, `PracticeHomeBenchTests` | one per thing tested | app tests |
 
 Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. Every file is under 300 lines.
@@ -126,7 +130,7 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 - `SetupBarAsks` and `SetupBar.asksPanel`: one value decides the ticks, the nothing line and Start, so they cannot
   disagree. The pill-or-tick question (*Needs the owner* 1) is the `.liveKinds` case.
 - `ChartScopeAxis.applies` and `ChartScope.group(_:level:)`: an axis applies or not as a whole, and its chips are
-  disabled in place with their choice kept.
+  disabled in place with their choice kept and shown.
 - `StatStrip`'s two inits and `StatStripContent`: the empty state replaces it all, and the weakest row is drawn only
   when the screen passes one.
 - `ListGroup.body`: the hairline between rows, from `Group(subviews:)`, and the `FUTURE FIX` for Tables' rows.
@@ -136,7 +140,7 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 | component | init | every state it draws |
 |---|---|---|
 | `ScreenTitle` | `ScreenTitle(_ title: String, arabic: String? = nil)` | English alone (`Practice`) · English and Arabic in `ink-muted` after it (`Sarf Quiz الصَّرْف`) |
-| `ChartScope` | `ChartScope(tense: ChartScopeAxis, mood: ChartScopeAxis, voice: ChartScopeAxis, count: String, countLabel: String)`; `ChartScopeAxis(_ label:, note:, hint:, applies: Bool, chips: [ChartScopeChip])`; `ChartScopeChip(_ label: ChipLabel, isSelected:, action:)` | every axis applying (chosen chips filled) · Iʿrāb that cannot apply (`needs the muḍāriʿ`, chips dashed and faint; their choice is kept in the draft but not shown, *Needs the owner* 6) · Voice that cannot apply, with the amr's hint under it · Iʿrāb always under Tense behind its 2pt rule · `N of 9 charts in scope` |
+| `ChartScope` | `ChartScope(tense: ChartScopeAxis, mood: ChartScopeAxis, voice: ChartScopeAxis, count: String, countLabel: String)`; `ChartScopeAxis(_ label:, note:, hint:, applies: Bool, chips: [ChartScopeChip])`; `ChartScopeChip(_ label: ChipLabel, isSelected:, action:)` | every axis applying (chosen chips filled) · Iʿrāb that cannot apply (`needs the muḍāriʿ`, chips dashed and faint; a chosen one keeps its `select` border, dimmed with the chip, *Needs the owner* 6) · Voice that cannot apply, with the amr's hint under it · Iʿrāb always under Tense behind its 2pt rule · `N of 9 charts in scope` |
 | `SetupBar` | `SetupBar(heading:count:countLabel:asks: SetupBarAsks, retired: [RetiredQuestionKind], lengthLabel:lengths: [Segment<Length>], length: Binding<Length>, startLabel:start:)` | asking: heading and count on one line, each live kind a ticked pill, each retired kind a line `**label** — reason`, Start enabled · nothing: `Nothing in scope`, the nothing line in `wrong`, every reason, Start disabled at full size · the small length row under a hairline in both · raised, casting `.sheet` |
 | `StatStrip` | `StatStrip(streak: StatFigure, thisWeek: StatFigure, accuracy: StatFigure, weakest: WeakestQuestion?)`; `StatStrip(noHistory: String, explanation: String)` | three numbers in equal columns with the weakest row (hairline, heading, name, `58% of 40 answers`, light meter) · three numbers alone (`weakest: nil`) · before any history: `No drills yet` and its line. No button, no chevron. |
 | `DrillCard` | `DrillCard(kicker:title:arabic:description:length:quizType:startLabel:startDisabledReason: String?, start:)` | ready (Start filled) · cannot start (Start disabled, the reason under it) |
@@ -174,25 +178,36 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 | The design's own 6pt between the panel's lines and between pills | `space1` or `space2` | no | `SetupBar`, `DrillCard` |
 | Five gallery pages from one bench file (*Needs the owner* 2) | one page, cut off | the shot script's page names | `PracticeHomeBench`, the wiring |
 | Every component's previews but `ScreenTitle`'s draw the bench's samples | samples written again in each file | no | `PracticeHomeBench` |
-| Tests find a part by where its colour is drawn (`bounds(of:)`) or by how much of it there is (`area(of:)`) | exact pixels; sizes alone | no | the tests |
+| Tests find a part by where its colour is drawn (`bounds(of:)`) or by how much of it there is (`area(of:)`). A disabled chip's dimmed border is no token's colour, so it is found by where two drawings differ (`ChartScopeTests.areaThatDiffers`) | exact pixels; sizes alone | no | the tests |
 
 ## Proof
 
-- **App tests** (`ios/tools/agent-app-test.sh`, with `-collect-test-diagnostics never`), on `2149a50` as committed:
-  **264 tests in 43 suites passed**, `** TEST SUCCEEDED **` (`$TMPDIR/sprint-d3c/fix/test-full.log`). The base had 226
-  tests in 33 suites; the 38 tests in 10 suites are this unit's: 31 before the checker, 7 added in `3cc1b0e`. The only
-  Swift warning any of this unit's builds showed is in `Features/Tables/ChartPickersSection.swift`, which this unit
-  does not touch.
+- **Rebased.** The branch was cut from `495eb91`, d3a's tip after its second check. d3a then had a third check and a
+  fix round, ending at `99391e7`, so the unit's eighteen commits were rebased onto it. No file is in both, so nothing
+  conflicted. The old tip was `ea0afd2`. *Checker found* below is the check of the old branch, under the old ids:
+  `3c97f01` `e0121db` `8c559b5` `9f85ca9` are now `94c6835` `ccf6c33` `9404362` `2453ff6`; the wiring `98f7fa6` is
+  `4e855f8`; `cdd2674` is `17ff1be`; `3cc1b0e` `2149a50` `d65c896` are `5d7be62` `0871352` `32f7a3d`. Two things in
+  d3a's fix round reach this unit, and a commit answers each:
+  - `ChipRole.borderColor` now keeps a disabled chosen chip's `select` border, so the amr-alone scope shows what is
+    chosen (*Needs the owner* 6). `aece556` adds `aChosenChipStillShowsItsChoiceWhileItsAxisIsOff`, which pins that
+    `ChartScope` passes the choice through while its axis is off.
+  - d3a's new `RenderedView.span(of:)` is the left and right of this unit's `bounds(of:)`, found by the same scan.
+    Merging them changes d3a's files, so `763c5f3` names it `FUTURE FIX, one pixel scan`.
+- **App tests** (`ios/tools/agent-app-test.sh`, with `-collect-test-diagnostics never`), on `aece556` as committed:
+  **278 tests in 43 suites passed**, `** TEST SUCCEEDED **` (`$TMPDIR/sprint-d3c/rebase/test-full.log`). The base has
+  239 tests in 33 suites; the 39 tests in 10 suites are this unit's: 31 before the first check, 7 after it, and 1 after
+  the rebase. The rebased branch before the two new commits passed too, 277 tests (`rebase/test-rebased.log`).
 - **SarfCore:** 250 tests in 51 suites passed (1 known issue). **SarfQuiz:** 86 tests in 14 suites passed (1 known
-  issue). Both re-run on `2149a50` (`$TMPDIR/sprint-d3c/fix/sarfcore.log`, `sarfquiz.log`).
-  `git diff 495eb91..HEAD -- ios/Packages web-prototype` is empty.
-- **Every commit builds:** each component commit was built for testing on its own (`xcodebuild build-for-testing`,
-  generic simulator) before it was made. **Not every commit passes as committed:** `PracticeHomeBenchTests` lands in
-  `3c97f01`, but the five page names it pins only arrive in `wiring: d3c` (`98f7fa6`), so
-  `eachPageIsShownAloneByItsName` fails on `3c97f01`, `e0121db`, `8c559b5` and `9f85ca9`. Those commits were run in
-  full with the wiring in the tree, not committed. From `98f7fa6` on, every commit passes as committed. History is not
-  rewritten.
-- **The checker's eight uncaught breaks**, made again one at a time on `2149a50` by
+  issue). Both re-run on the rebased branch (`rebase/sarfcore.log`, `rebase/sarfquiz.log`).
+  `git diff 99391e7..HEAD -- ios/Packages web-prototype` is empty.
+- **Every commit builds:** before the rebase, each component commit was built for testing on its own (`xcodebuild
+  build-for-testing`, generic simulator) before it was made. After the rebase, only `9452fd1` and the tip were built
+  and tested; the rebased commits were not rebuilt one by one. **Not every commit passes as committed:**
+  `PracticeHomeBenchTests` lands in `94c6835`, but the five page names it pins only arrive in `wiring: d3c`
+  (`4e855f8`), so `eachPageIsShownAloneByItsName` fails on `94c6835`, `ccf6c33`, `9404362` and `2453ff6`. Those commits
+  were run in full with the wiring in the tree, not committed. On the old base, every commit from the wiring on passed
+  as committed.
+- **The checker's eight uncaught breaks**, made again one at a time before the rebase, on `2149a50` (now `0871352`), by
   `$TMPDIR/sprint-d3c/fix/breaks.py`, each with the full app tests, each put back with `git checkout`; the tree was
   clean after the last (diffs and logs in `$TMPDIR/sprint-d3c/fix/breaks/`). Each now fails one new test, and only it:
 
@@ -212,15 +227,22 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 - **Three breaks of my own**, made together and put back (`$TMPDIR/sprint-d3c/selfbreaks.log`): the streak and this
   week swapped in the strip's body, the two pills swapped, and Voice drawn `.under`. Each failed its own test
   (`theNumbersStandInThreeEqualColumnsInOrder`, `theLengthsPillComesFirst`, `iʿrābSitsUnderTenseBehindItsRule`). The
-  first two tests were added for that, in `e0121db`.
+  first two tests were added for that, in `e0121db` (now `ccf6c33`).
+- **One break after the rebase:** `ChartScope` passing `isSelected: chip.isSelected && axis.applies`, so an off axis
+  drops its choice. It fails `aChosenChipStillShowsItsChoiceWhileItsAxisIsOff` (0 square points differ, against about
+  130) and no other ChartScope test. Only `ChartScopeTests` was run for it, then the file was put back with `git
+  checkout` (`rebase/break-chosen-off.log`, `.diff`).
 - **Screenshots**, looked at against `ChartScope.html`, `SetupBar.html`, `StatStrip.html`, `DrillCard.html`,
-  `Quote.html`, `HomeScreen.html`, `PracticeScreen.html` and screenshots 01, 09, 10, 15 and 18. All are in
-  `$TMPDIR/sprint-d3c/shots/final/`, which is `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c/shots/final/`. They
-  were taken on `3c97f01` with the wiring; the commits after it change only tests, comments and one preview's name,
-  so they were not retaken in the fix round.
+  `Quote.html`, `HomeScreen.html`, `PracticeScreen.html` and screenshots 01, 09, 10, 15 and 18. All ten were taken
+  again after the rebase, on `aece556`, into `$TMPDIR/sprint-d3c/shots/rebased/`, which is
+  `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c/shots/rebased/`. Compared pixel by pixel with the
+  shots from before the rebase (`shots/final/`, taken on `3c97f01` with the wiring), eight are the same below the
+  status bar; only the chart scope's two off axes differ, in both appearances (`rebase/compare.swift`).
   - `chart-scope-light.png`, `-dark.png`: Practice's title; the default setup's scope (māḍī and muḍāriʿ chosen,
     Iʿrāb `of the muḍāriʿ` under its rule, `2 of 9 charts in scope`); the amr alone (Iʿrāb `needs the muḍāriʿ` and
-    Voice dashed and faint in place, the amr's hint, `1 of 9`). They match screenshot 10 and `ChartScope.html`.
+    Voice dashed and faint in place, the amr's hint, `1 of 9`). They match screenshot 10 and `ChartScope.html`. Since
+    the rebase, the chosen marfūʿ and maʿrūf have a darker dashed border than the chips beside them: mid grey in
+    Paper, light grey in Night, which I zoomed in to check (*Needs the owner* 6).
   - `setup-bar-light.png`, `-dark.png`: asking (heading and `≈ 1,400 words` on one line, three ticked pills, two
     reasons, Start filled) and nothing (`Nothing in scope`, the nothing line, three reasons, Start disabled at full
     size). They match `SetupBar.html` and screenshot 09 but for the pills and the sentence-case heading (*Needs the
@@ -242,6 +264,7 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 - The setup bar's `.sheet` shadow, except by eye on the screenshots. The tests draw Paper only; Night is seen on the
   screenshots alone.
 - That `.liveKinds([])` stops the app: an exit test cannot run on the simulator.
+- The rebased commits one by one; only `9452fd1` and the tip were built and tested after the rebase.
 
 ## Checker found
 
@@ -408,7 +431,7 @@ under *Leaves for later*, 6 under *Needs the owner*, and 7 as choices on the car
 
 ## Wiring
 
-One `wiring: d3c` commit (`98f7fa6`):
+One `wiring: d3c` commit (`4e855f8`):
 
 ```diff
 @@ -18,6 +18,11 @@ struct DesignSystemGallery: View {
@@ -435,6 +458,9 @@ One `wiring: d3c` commit (`98f7fa6`):
   Q-05 (the hero's kicker) are still open; the drill card's Start reason is for a preset that cannot build.
 - `FUTURE FIX, Tables' result rows` (`ListGroup`): swap `VerbResultsSection`'s private row and box for `ListGroup` once
   `ListRow` can lead with an Arabic title.
+- `FUTURE FIX, one pixel scan` (`RenderedViewBounds`): d3a's `RenderedView.span(of:)` is this unit's `bounds(of:)`'s
+  left and right, and `area(of:)` and `longestRun(of:)` repeat the same scan. One scan should serve all four; three of
+  the files are d3a's, not on this unit's list.
 - **`Used by:` lines for the merge to bring up to date.** The shared parts this unit builds on still name only their
   old callers, and their files are not on this unit's list: `Pill` (now `SetupBar`, `DrillCard`), `Meter`
   (`StatStrip`), `Hint` (`DrillCard`), `SectionLabel` (`SetupBar`, `StatStrip`), `SegmentedRow` (`SetupBar`), `Chip`
