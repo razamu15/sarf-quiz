@@ -12,6 +12,7 @@ struct DesignSystemGallery: View {
     static let benches: [GalleryBench] = [
         // CHOICE: the Tables bench's id is `tables-components`, after what it holds.
         GalleryBench(id: "tables-components", title: "Components · what Tables needs") { TablesComponentsBench() },
+        GalleryBench(id: "shared-pieces", title: "Shared components") { SharedPiecesBench() },
     ]
 
     /// The sections drawn from the tokens, in the order the page shows them. Each
