@@ -31,6 +31,9 @@ public struct Question: Hashable, Sendable, Codable {
     public let feedback: Feedback
 
     // CHOICE: internal, so only SarfQuiz's builders make a question.
+    // FUTURE FIX: a saved question whose category, prompt kind and response mode
+    // don't go together, or with a choice or row that has no right option, is
+    // read back without complaint; decoding should refuse it.
     init(category: QuestionCategory, wordSpec: WordSpec, prompt: Prompt, response: Response, feedback: Feedback) {
         self.category = category
         self.wordSpec = wordSpec
