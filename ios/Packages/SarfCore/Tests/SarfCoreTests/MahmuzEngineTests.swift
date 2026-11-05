@@ -1,7 +1,8 @@
 // The mahmūz engine, through the service. The hand-typed words are the mahmūz
 // ones from the JS smoke test (test/smoke.mjs, "Mahmūz parity suite"), typed
-// there from the paper tables, and ported unchanged. Every stem is sālim's, so
-// every word here is really a test of where the hamza sat.
+// there from the paper tables, and ported unchanged, plus one command of a root
+// the lexicon doesn't have. Every stem is sālim's, so every word here is really
+// a test of where the hamza sat.
 //
 // Words are compared scalar by scalar, with the expected word in NFC as the JS
 // compares it: Swift's `String ==` treats two orders of a letter's marks as equal.
@@ -19,6 +20,8 @@ private func shape(_ tense: Tense, _ voice: Voice, _ mood: Mood?) -> ChartShape 
 }
 
 /// One chart the JS test typed by hand, a word for every slot.
+///
+/// Used by: charts.
 private struct ChartCase {
     let root: String
     let form: VerbForm
@@ -27,6 +30,8 @@ private struct ChartCase {
 }
 
 /// One word the JS test typed by hand.
+///
+/// Used by: mazidWords.
 private struct WordCase {
     let root: String
     let form: VerbForm
@@ -37,6 +42,8 @@ private struct WordCase {
 
 /// One root for each place the hamza can be: أخذ (fāʾ), سأل (ʿayn), قرأ (lām).
 /// The seating rules are rules about position.
+///
+/// Used by: MahmuzEngineTests.everyHandTypedChartIsWhatTheEngineBuilds.
 private let charts: [ChartCase] = [
     // أخذ: the hamza opens the past, is sākin inside the present, and in the 1s
     // meets the prefix's own hamza, which makes a madd (أَ + ءْ → آ).
@@ -98,6 +105,8 @@ private let charts: [ChartCase] = [
 ]
 
 /// The mazīd forms, where the form's own hamza meets the root's.
+///
+/// Used by: MahmuzEngineTests.theMazidForms.
 private let mazidWords: [WordCase] = [
     WordCase(root: "ءخذ", form: .iii, shape: shape(.madi, .malum, nil), slot: .p3ms, word: "آخَذَ"),            // ءَ + ا contracts
     WordCase(root: "ءخذ", form: .iii, shape: shape(.mudari, .malum, .raf), slot: .p3ms, word: "يُؤَاخِذُ"),     // the ḍamma in front wins
@@ -116,6 +125,8 @@ private let mazidWords: [WordCase] = [
 ]
 
 /// The derived nouns take the same pass.
+///
+/// Used by: MahmuzEngineTests.derivedNouns.
 private let nouns: [(root: String, form: VerbForm, type: DerivedNounType, word: String)] = [
     ("ءخذ", .i, .ismFail, "آخِذ"),        // ءَ + ا again
     ("ءخذ", .i, .ismMaful, "مَأْخُوذ"),
@@ -203,6 +214,15 @@ struct MahmuzEngineTests {
             let got = try word(letters, .i, shape(.amr, .malum, nil), .p2ms)
             #expect(scalars(got) == scalars(Templates.norm(want)), "\(letters)")
         }
+    }
+
+    /// An au command that keeps its fāʾ hamza opens on a ḍamma, with the hamza on
+    /// a wāw after it. Every au root in the lexicon drops its fāʾ, so this is
+    /// أَمَلَ يَأْمُلُ, which the lexicon doesn't have; the word is the JS engine's.
+    @Test func anAuCommandThatKeepsItsHamzaOpensOnADamma() throws {
+        let amala = testRoot("ءمل", .mahmuz, forms: [.i: true], bab: .au)
+        let got = service.conjugate(ConjugationSpec(root: amala, form: .i, shape: shape(.amr, .malum, nil)), slot: .p2ms)
+        #expect(scalars(got) == scalars(Templates.norm("اُؤْمُلْ")))
     }
 
     @Test func theMazidForms() throws {
