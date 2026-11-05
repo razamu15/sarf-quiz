@@ -204,10 +204,11 @@ public struct ParadigmGrid: View {
                     .typeStyle(.arabicCell)
                     .foregroundStyle(Midad.ink)
             } else {
-                // CHOICE: a cell with no word shows a faint dash, so the gap is seen.
+                // CHOICE: a cell with no word shows a dash in the word's ink, on `ground`, so
+                // the gap is seen.
                 Text("—")
                     .typeStyle(.arabicCell)
-                    .foregroundStyle(Midad.inkFaint)
+                    .foregroundStyle(Midad.ink)
             }
         }
         .lineLimit(1)
