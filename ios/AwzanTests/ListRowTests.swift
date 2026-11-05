@@ -1,4 +1,4 @@
-// What a list row draws: at least 64pt high, its subtitle and Arabic in muted ink, and a faint chevron at its right edge.
+// What a list row draws: at least 64pt high, its subtitle under the title, its Arabic after the title, and a faint chevron at its right edge.
 
 import SwiftUI
 import Testing
@@ -38,15 +38,17 @@ struct ListRowTests {
 
     /// The Arabic adds muted ink after the title, on the title's line.
     @Test func theArabicFollowsTheTitle() throws {
-        func row(arabic: String?) throws -> RenderedView {
-            try RenderedView(ListRow("Sound verbs", arabic: arabic,
+        func row(_ title: String = "Sound verbs", arabic: String?) throws -> RenderedView {
+            try RenderedView(ListRow(title, arabic: arabic,
                                      subtitle: "No weak letters — the foundation.") {}.frame(width: 360))
         }
         let withArabic = try row(arabic: "سَالِم")
         let without = try row(arabic: nil)
         #expect(withArabic.area(of: Midad.inkMuted) - without.area(of: Midad.inkMuted) > 20)
-        let title = try #require(withArabic.bounds(of: Midad.ink))
-        let muted = try #require(withArabic.bounds(of: Midad.inkMuted))
-        #expect(muted.maxX > title.maxX, "\(title) \(muted)")
+        // Each is found where the row changes when it alone is renamed.
+        let title = try #require(withArabic.difference(from: row("Hollow verbs", arabic: "سَالِم")).bounds)
+        let arabic = try #require(withArabic.difference(from: row(arabic: "مِثَال")).bounds)
+        #expect(title.minX < arabic.minX, "the Arabic after the title: \(title) \(arabic)")
+        #expect(arabic.minY < title.maxY && arabic.maxY > title.minY, "on one line: \(title) \(arabic)")
     }
 }
