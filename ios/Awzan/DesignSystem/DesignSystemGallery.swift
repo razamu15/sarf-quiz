@@ -18,6 +18,11 @@ struct DesignSystemGallery: View {
         GalleryBench(id: "answer-chips", title: "Answer chips · axis groups") { AnswerBench.chips },
         GalleryBench(id: "parse-axes", title: "The parse card") { AnswerBench.parseCard },
         GalleryBench(id: "typed-answer", title: "The typed answer") { AnswerBench.typedAnswer },
+        GalleryBench(id: "chart-scope", title: "Practice · chart scope") { PracticeHomeBench.chartScopePage },
+        GalleryBench(id: "setup-bar", title: "Practice · setup bar") { PracticeHomeBench.setupBarPage },
+        GalleryBench(id: "stat-strip", title: "Home · stat strip") { PracticeHomeBench.statStripPage },
+        GalleryBench(id: "drill-card", title: "Home · drill cards") { PracticeHomeBench.drillCardPage },
+        GalleryBench(id: "list-and-quote", title: "Home · list and quote") { PracticeHomeBench.listAndQuotePage },
     ] + QuizComponentsBench.benches
 
     /// The sections drawn from the tokens, in the order the page shows them. Each
