@@ -216,6 +216,39 @@ What the writer did with each, in `f95f24a` and `20041d6`:
 - Writer: 7 and the `agent-app-test.sh` note left alone. Both are the orchestrator's: a doc, and a script that
   matches `max`.
 
+### Final status, second pass at `dbf2779`
+
+The checker read `f95f24a`, `20041d6` and `dbf2779` and fixed nothing. Verdict: **passes gates 1, 2 and 6.** No
+finding is still open in this unit's files.
+
+- Checker: 1 **fixed.** I made break 14 again (`if word(shape, slot) != nil { words += 1 }`).
+  `anAnswerLeftOutIsReportedAndStillCountedFromTheCorpus` fails at `CorpusComparisonTests.swift:113`, 9,621 ≠ 9,622.
+  I also tried the writer's breaks 15 and 16. The same test fails on nouns (261 ≠ 262, `:119`) and on citations
+  (100 ≠ 101, `:114`). The file was put back after each, and `git status` was empty.
+- Checker: 2 **fixed.** `withEngine` has a `FUTURE FIX:` for the repeated wiring loop, and
+  `compareEveryRootForm` has one for `fullTable`. Both match lines under *Leaves for later*.
+- Checker: 3 **fixed.** `withEngine`'s `Used by:` now says "before and after its group is switched to `.engine`",
+  which agrees with the card's choice.
+- Checker: 4 **fixed.** `tips.js:178` is in the readers table. The `FUTURE FIX` on `mudariEndingClass` names the
+  nūn al-niswa tip. I re-ran a grep for `'3fp'` under `web-prototype/js`. Outside the tables, it finds only
+  `tips.js:57` and `:178`, and both are now on the card.
+- Checker: 5 **fixed.** The doc says "a doubled verb unfolds and a hollow one shortens".
+- Checker: 6 **fixed.** `scalars`, `corpusCounts`, `OneWordReplaced`, `OneNounReplaced` and `compareMudaaf` each
+  have a `Used by:`, and I checked each against its callers.
+- Checker: 7 **answered.** `IOS_PORT_PLAN.md:429–430` is still stale. It is a doc, so it is the orchestrator's to
+  fix, not this unit's.
+- Checker: the `agent-app-test.sh` note **answered.** The script still has no diff against `max` (`45e0ac3`), so it
+  drops out at merge.
+
+**Gates re-run at `dbf2779`:**
+
+- SarfCore: **250 tests in 51 suites pass**, with 1 known issue (the one `aRootFormMissingFromTheCorpusFailsTheTest`
+  expects). It was green again after the three breaks.
+- SarfQuiz: **45 tests in 7 suites pass**.
+- App, through `ios/tools/agent-app-test.sh`: **102 tests in 6 suites**, `TEST SUCCEEDED`.
+- The fix commits change only `SharedGrammar.swift`, four files in `Tests/SarfCoreTests/` that are already listed,
+  and this card. The JS was not touched, so gate 4 does not apply.
+
 ### Deliberate breaks (gate 2)
 
 Each break was made alone. I ran the whole SarfCore suite, then wrote the file back byte for byte.
@@ -236,7 +269,7 @@ Each break was made alone. I ran the whole SarfCore suite, then wrote the file b
 | 11 | a problem line drops the mood | `aWrongWordIsReported…`, `aWrongPastThirdPerson…`, `theSameWordWithItsMarks…` |
 | 12 | passive charts skipped | `everySalimRootFormMatchesTheCorpus`, `theStandInTriedForAnyGroup…`, `theEngineTriedAnswers…` |
 | 13 | the walk takes every group but lafīf, not the group asked | `everySalimRootFormMatchesTheCorpus`, `aWrongWordIsReported…`, `theStandInTriedForAnyGroup…`, `theEngineTriedAnswers…` |
-| 14 | words counted from the service's answer, not the corpus's | **NOT CAUGHT**, finding 1 |
+| 14 | words counted from the service's answer, not the corpus's | **NOT CAUGHT** at `ecd31cf`, finding 1. At `dbf2779`, `anAnswerLeftOutIsReportedAndStillCountedFromTheCorpus` |
 | 15 | the masdar never compared | `everySalimRootFormMatchesTheCorpus`, `theStandInTriedForAnyGroup…`, `theEngineTriedAnswers…` |
 | 16 | the engine registered before the wiring loop, so the stand-in overwrites it | `theEngineTriedAnswers…`, and all four one-answer tests in `CorpusComparisonTests` |
 | 17 | lafīf wired to the stand-in | `theStandInTriedForAnyGroup…`, `theEngineTriedAnswers…`, all four one-answer tests (`aGroupWithNothingBehindItRefusesAnEngine` still passes: it throws the same error) |
