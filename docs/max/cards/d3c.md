@@ -122,6 +122,7 @@ d3-0: `Pill` (with `isTicked`), `Meter` and `MeterWeight.light`, `Hint`, `Sectio
 | `DesignSystemGallery.swift` *(wiring)* | five bench lines | the gallery |
 | `AwzanTests/RenderedViewBounds.swift` | `RenderedView.bounds(of:)`: where a colour is drawn; `FUTURE FIX, one pixel scan` | the tests below |
 | `AwzanTests/RenderedViewDifference.swift` | `RenderedView.difference(from:)`: where two drawings of one size differ, and how much; draw a view twice with one text changed, and it says where that text is | the tests below but `ScreenTitleTests` and `ListGroupTests` |
+| `AwzanTests/RenderedViewSwatch.swift` | `RenderedView.swatch(_:)`: the pixel a colour is drawn as, to compare with one point of a drawn view | `ListGroupTests`, `StatStripTests` |
 | `AwzanTests/ScreenTitleTests`, `ChartScopeTests`, `SetupBarAsksTests`, `SetupBarTests`, `StatStripTests`, `DrillCardTests`, `QuoteTests`, `ListRowTests`, `ListGroupTests`, `PracticeHomeBenchTests` | one per thing tested | app tests |
 
 Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. Every file is under 300 lines.
@@ -157,7 +158,7 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 |---|---|---|---|
 | Live kinds are ticked pills (*Needs the owner* 1) | the design's ticked words | no | `SetupBar.asksPanel` |
 | `SetupBarAsks` (`.liveKinds([String])` or `.nothing(line)`) is said by the screen, and Start's state follows from it. `.liveKinds([])` stops the app. | a `liveKinds` array the bar reads as empty, with the nothing line always passed; or a separate `isStartEnabled` | no | `SetupBarAsks`, `SetupBar.init` |
-| A retired kind is one paragraph, its label in semibold (checked on the screenshot), so a long reason wraps under the label | a label and a reason side by side, the reason hanging | no | `SetupBar.retiredLine` |
+| A retired kind is one paragraph, its label in semibold (`aRetiredKindsLabelIsSemibold`), so a long reason wraps under the label | a label and a reason side by side, the reason hanging | no | `SetupBar.retiredLine` |
 | The nothing line is in `wrong`, as the design has it | `ink-muted` | no | `SetupBar.asksPanel` |
 | The bar draws no border or radius; the setup bar preview's border belongs to its demo frame | the preview's border and `radius-md` | no | `SetupBar.body` |
 | An axis applies or not as a whole (`ChartScopeAxis.applies`), and its chips are disabled in place, keeping their choice (Q-06's default) | an `isEnabled` per chip; or the axis vanishes | no | `ChartScopeAxis`, `ChartScope.group` |
@@ -183,8 +184,58 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 | Five gallery pages from one bench file (*Needs the owner* 2) | one page, cut off | the shot script's page names | `PracticeHomeBench`, the wiring |
 | Every component's previews but `ScreenTitle`'s draw the bench's samples | samples written again in each file | no | `PracticeHomeBench` |
 | Tests find a part by where its colour is drawn (`bounds(of:)`), by how much of it there is (`area(of:)`), or by drawing the view twice with only that part changed and seeing where the two differ (`difference(from:)`). The last finds each text a caller passes, and its place, even where its colour is used elsewhere in the view | exact pixels; sizes alone | no | the tests, `RenderedViewDifference` |
+| A text's weight is judged against the same word the test draws at each weight: the label's ink must be nearer the semibold word's than the caption weight's | a fixed amount of ink, which a change of font would move | no | `SetupBarTests.aRetiredKindsLabelIsSemibold` |
 
 ## Proof
+
+- **After the fourth check.** The fourth checker's card is `ebfe95d`. Six commits answer its finding 5, `a149b3d` to
+  `f9bb470`: five of tests, one of a comment. No component draws differently: `git diff ebfe95d..HEAD -- ios/Awzan`
+  is empty, so the screenshots were not taken again.
+  - `a149b3d` moves `ListGroupTests`' private `swatch` into `RenderedView.swatch(_:)`, in its own file, because the
+    stat strip's new test reads one point against a colour too. No test changes what it checks.
+  - **Three new tests, and one that now checks what its name says**, a commit each:
+    - `aHairlinePartsTheNumbersFromTheWeakestRow` (N11): a `line` pixel at the card's left, middle and right
+      (17, 180 and 343pt), in the band between the numbers' words and the weakest row's heading. The card's border
+      is `line` too, so only that band is read. The hairline was found at 84.7 to 85.3pt, between 71 and 100.
+    - `theTranslationIsBetweenCurlyQuotationMarks` (N16) still checks `Quote.quotation`, and now also draws the quote
+      with an empty translation and with eight spaces. Where the two differ is the two marks: from 22pt left of the
+      middle to 26pt right of it, under the Arabic and over the source. The test wants each side past 12pt.
+    - `eachHairlineRunsTheRowsFullWidth` (N19): the hairline between two rows is `line` at 1.5, 180 and 358.5pt, just
+      inside the 1pt border at each side.
+    - `aRetiredKindsLabelIsSemibold` (N8): the label's ink, drawn with an empty reason, is 79 square points; `Voice`
+      drawn by the test in semibold is 79, and in the caption's own weight 67. The label must be nearer the
+      semibold. `f9bb470` gives the test its `CHOICE:` (a row under *Choices to veto*).
+
+    The numbers were measured by a calibration test that was not committed (`$TMPDIR/sprint-d3c/fix4/calibrate.log`,
+    `calibrate2.log`).
+- **App tests** (`ios/tools/agent-app-test.sh`, with `-collect-test-diagnostics never`), on `f9bb470` as committed:
+  **290 tests in 43 suites passed**, `** TEST SUCCEEDED **` (`fix4/test-tip.log`), and on `e948bba`, before the comment
+  (`fix4/test-full.log`). The base has 239 tests in 33 suites; the 51 tests in 10 suites are this unit's: 31 before
+  the first check, 7 after it, 1 after the rebase, 9 after the third check, and 3 after the fourth.
+- **SarfCore:** 250 tests in 51 suites passed (1 known issue). **SarfQuiz:** 86 tests in 14 suites passed (1 known
+  issue). Both re-run on `e948bba` (`fix4/sarfcore.log`, `fix4/sarfquiz.log`); `f9bb470` changes one app test file.
+  `git diff 99391e7..HEAD -- ios/Packages web-prototype` is still empty. Every file is under 300 lines.
+- **The fourth check's four uncaught breaks, made again** with the checker's own replacements, one at a time on
+  `e948bba`, each with the full app tests, each file put back as it was; the status was clean before the first and
+  after each (`$TMPDIR/sprint-d3c/fix4/breaks.py`, with diffs and logs in `fix4/breaks/`; the folder is
+  `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c/fix4/`). Each now fails its new test, and only it:
+
+  | # | break | now caught by |
+  |---|---|---|
+  | N8 | a retired kind's label not in semibold | `aRetiredKindsLabelIsSemibold` |
+  | N11 | the hairline over the weakest row not drawn | `aHairlinePartsTheNumbersFromTheWeakestRow` |
+  | N16 | the quote's translation drawn without its quotation marks | `theTranslationIsBetweenCurlyQuotationMarks` |
+  | N19 | the list's hairline inset 16pt from the left | `eachHairlineRunsTheRowsFullWidth` |
+- **Four breaks of my own**, one part over from those, made the same way. Each fails a test:
+
+  | # | break | caught by |
+  |---|---|---|
+  | F1 | the list's hairline inset 16pt from the right | `eachHairlineRunsTheRowsFullWidth` |
+  | F2 | the strip's hairline drawn under the weakest row, not over it | `aHairlinePartsTheNumbersFromTheWeakestRow`, `theMeterFillsToTheAccuracy` |
+  | F3 | the quote's opening mark only, no closing one | `theTranslationIsBetweenCurlyQuotationMarks` |
+  | F4 | a retired kind's label in the caption's weight, and its reason in semibold | `aRetiredKindsLabelIsSemibold` |
+
+**Before the fourth check:**
 
 - **After the third check.** The third checker's card is `12f0912`, on `162894b`. Eight commits answer it, `f752c08`
   to `c81f54c`: seven of tests, one of a comment. No component draws differently.
@@ -336,6 +387,8 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
   passes every test.
 - The eight commits after the third check one by one: only `c81f54c` was built and tested. Each adds tests that use
   `difference(from:)`, which the first of them adds.
+- The six commits after the fourth check one by one: only `e948bba` and `f9bb470` were built and tested. The swatch
+  the new tests use lands first, in `a149b3d`.
 - VoiceOver, and how each combined element reads.
 - The largest Dynamic Type beyond the previews written for it; no screenshot was taken at that size, and the previews
   were not opened in Xcode's canvas.
@@ -705,6 +758,8 @@ was clean after each one (`breaks/`).
    the weakest row's heading. For N16, the quote drawn as it is, and again with the marks gone. For N19, a `line`
    pixel near the left end of the hairline. For N8, the label's ink against the same label at regular weight.
    **Open.**
+   Writer: fixed in `a149b3d` to `f9bb470`: three new tests, and `theTranslationIsBetweenCurlyQuotationMarks` now
+   draws the marks. All four breaks now fail a test, and so do four of my own one part over (*Proof*).
 
 **A nit, not counted.** The new fixture builders in `ChartScopeTests` (`tense`, `mood`, `voice`, `amrHint`) have doc
 comments without `Used by:`. Every test in the suite uses them, and fixtures elsewhere in `AwzanTests`
