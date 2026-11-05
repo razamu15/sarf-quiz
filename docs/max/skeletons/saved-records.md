@@ -155,7 +155,7 @@ Lines are the file's whole length.
 
 | file | owns | lines |
 |---|---|---|
-| `Awzan/Models/SavedSession.swift` | one session: its kind, plan, times and answers | 53 |
+| `Awzan/Models/SavedSession.swift` | one session: its kind, plan, times and answers | 55 |
 | `Awzan/Models/SavedAnswer.swift` | one answer: its bytes, when, its session and its rows | 45 |
 | `Awzan/Models/SavedVerdict.swift` | one verdict as an index row, and the init that copies a `WordSpec` | 83 |
 | `Awzan/Models/HistorySchemaV1.swift` | schema version 1.0.0; the three records above are declared inside it | 27 |
@@ -181,7 +181,7 @@ drill and a kind, an unknown name refused).
 | `SavedSession` | `sessionKind` | 5, 13, 14, 21 |
 | | `plan` | 1, 6, 7, 26, 28. Not 13: the hero builds its drill's plan again (decision 19) |
 | | `startedAt` | 1, 13, 21, 25 |
-| | `endedAt` | 4 |
+| | `endedAt` | 4, and no reader yet: kept because the spec's record has it (decision 20) |
 | | `savedAnswers` | 2, 4, 17, 21, 25 |
 | `SavedAnswer` | `answer` | 23, 24, 25, 27 |
 | | `answeredAt` | 25, 27 |
@@ -621,6 +621,17 @@ these is free to change now. After S7.1 ships, each is a migration.
   back has `"verbTypes":["salim","mudaaf"]`. Once mahmūz plays, the hero's plan is sālim, muḍāʿaf and mahmūz.
 - **Instead.** Start the saved plan again, through `restore`. The hero would then never pick mahmūz up: each start
   saves the same plan again, and the list under the hero shows only the other two drills (`01-home.md:90`).
+
+### 20 · `endedAt`, which nothing reads yet
+
+- **JS.** Written at close (`store.js:119`), and read by nothing.
+- **Spec.** The session record has `startedAt / endedAt` (`history-and-stats.md:21`), and so does B.3
+  (`TECHNICAL_PLAN.md:181`). None of the 24 queries reads it.
+- **Built.** Kept from the first build. It is the one fact that tells a session closed at Results or by quitting
+  (`endedAt` 21:42) from one the app was killed in (`nil`, decision 12), and a session's length needs it. No v1 screen
+  shows either.
+- **Instead.** Leave it out until a screen asks. Adding an optional column later is a lightweight migration, but
+  every session saved before it would read `nil`, the same as one the app was killed in.
 
 ---
 

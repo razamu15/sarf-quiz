@@ -33,6 +33,8 @@ extension HistorySchemaV1 {
 
         var startedAt: Date
 
+        // CHOICE: kept from the first build because the spec's session record has it,
+        // though no stat reads it yet. Added later, every older session would be nil too.
         /// When Results appeared or the student quit. Nil while the session runs, and
         /// for one the app was closed in first.
         var endedAt: Date?
