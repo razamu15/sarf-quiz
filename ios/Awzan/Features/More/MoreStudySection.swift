@@ -35,7 +35,7 @@ struct MoreStudySection: View {
                 Text(row.title)
                     .typeStyle(.headline)
                     .foregroundStyle(Midad.ink)
-                SegmentedRow(row.segments, selection: Binding(get: { row.selected }, set: { model.choose($0, for: row) }))
+                SegmentedRow(row.segments, selection: Binding(get: { row.selectedOption }, set: { model.choose($0, for: row) }))
             }
             .padding(.horizontal, Midad.space4)
             .padding(.vertical, Midad.space3)

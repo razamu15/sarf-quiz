@@ -38,14 +38,14 @@ struct MoreModel {
     /// A new user setting is a new row here with no change to the screen.
     var settingRows: [SettingRow] {
         Settings.entries.filter { $0.audience == .user }.map { entry in
-            SettingRow(setting: entry, options: entry.options, selected: entry.currentOption(in: settings))
+            SettingRow(entry: entry, options: entry.options, selectedOption: entry.currentOption(in: settings))
         }
     }
 
     /// Saves a row's new value. Appearance takes effect at once: RootView reads
     /// it as it draws.
     func choose(_ option: SettingOption, for row: SettingRow) {
-        row.setting.choose(option, in: settings)
+        row.entry.choose(option, in: settings)
     }
 
     /// The licence as it ships, or nil if the file is missing from the bundle.

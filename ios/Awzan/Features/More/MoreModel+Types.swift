@@ -7,13 +7,14 @@ extension MoreModel {
     ///
     /// Used by: the Study section.
     struct SettingRow: Identifiable {
-        let setting: any SettingEntry
+        let entry: any SettingEntry
         /// In the order the row offers them.
         let options: [SettingOption]
-        let selected: SettingOption
+        /// The value saved now, or the setting's initial one.
+        let selectedOption: SettingOption
 
-        var id: SettingID { setting.id }
-        var title: String { setting.label }
+        var id: SettingID { entry.id }
+        var title: String { entry.label }
     }
 
     /// A bundled font family and the licence text that ships with it. The SIL

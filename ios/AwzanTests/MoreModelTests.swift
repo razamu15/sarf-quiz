@@ -45,8 +45,8 @@ final class MoreModelTests {
     }
 
     @Test func aRowShowsWhatIsSetAsShipped() throws {
-        #expect(try row(.appearance).selected == SettingOption(Appearance.system))
-        #expect(try row(.defaultQuizLength).selected == SettingOption(QuizLengthChoice.ten))
+        #expect(try row(.appearance).selectedOption == SettingOption(Appearance.system))
+        #expect(try row(.defaultQuizLength).selectedOption == SettingOption(QuizLengthChoice.ten))
     }
 
     /// A value saved before the screen opened is the one it shows.
@@ -54,7 +54,7 @@ final class MoreModelTests {
         settings[.appearance] = .night
         settings[.defaultQuizLength] = .twenty
         let reopened = MoreModel(settings: Settings(defaults: defaults), bundle: .main)
-        #expect(reopened.settingRows.map(\.selected.label) == ["Night", "20"])
+        #expect(reopened.settingRows.map(\.selectedOption.label) == ["Night", "20"])
     }
 
     // MARK: Choosing
@@ -64,7 +64,7 @@ final class MoreModelTests {
         let appearance = try row(.appearance)
         model.choose(appearance.options[2], for: appearance)
         #expect(settings[.appearance] == .night)
-        #expect(try row(.appearance).selected.label == "Night")
+        #expect(try row(.appearance).selectedOption.label == "Night")
         #expect(settings[.defaultQuizLength] == .ten)
     }
 
