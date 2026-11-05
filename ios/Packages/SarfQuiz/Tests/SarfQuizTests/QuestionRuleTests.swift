@@ -49,4 +49,15 @@ struct QuestionRuleTests {
             #expect(rule.judgementCategory.rawValue == rule.category.rawValue)
         }
     }
+
+    // The iOS simulator has no exit tests, so this one runs only under `swift test` on the Mac.
+    #if os(macOS)
+    /// A rule for the parse card is a mistake in the table, so reading its
+    /// category stops the process instead of guessing one.
+    @Test func aParseRuleStopsWhenItsCategoryIsRead() async {
+        await #expect(processExitsWith: .failure) {
+            _ = QuestionRule(category: .parse, liveRule: .always).judgementCategory
+        }
+    }
+    #endif
 }
