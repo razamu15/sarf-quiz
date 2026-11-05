@@ -50,6 +50,14 @@ struct WordPoolTests {
         #expect(made.contents == .chartCells(firstOpenCells))
     }
 
+    /// The verbs come in lexicon order, as the doc comment's example has them.
+    @Test func itsVerbsAreInLexiconOrder() throws {
+        let made = try pool(firstOpenPlan, holding: .chartCells(firstOpenCells))
+        #expect(made.candidates.count == 50)
+        #expect(made.candidates.prefix(4).map(\.root.key) == ["كتب", "كتب", "كتب", "نصر"])
+        #expect(made.candidates.prefix(4).map(\.form) == [.i, .ii, .x, .i])
+    }
+
     /// The pool keeps the service its words came from, so a builder can write
     /// another cell of the drawn verb: تَنْصُرُ, نصر in Form I, present, she.
     @Test func aPoolKeepsTheServiceItsWordsCameFrom() throws {
