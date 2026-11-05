@@ -49,6 +49,9 @@ struct MudaafConjugator: VerbTypeConjugator {
     ///     مدد, Form I, past, 3ms   →   1 fatḥa 2 shadda
     ///     مدد, Form I, past, 1s    →   1 fatḥa 2 fatḥa 3
     ///
+    /// CHOICE: its own method, not inline in conjugate, so the stem checks ask
+    /// for the stem the word is built on rather than read the table.
+    ///
     /// Used by: conjugate, and the stem checks in MudaafEngineTests.
     func stem(for spec: ConjugationSpec, slot: PronounSlot) -> String? {
         switch MudaafGrammar.stems(for: spec.form)[spec.shape.stemChart] {

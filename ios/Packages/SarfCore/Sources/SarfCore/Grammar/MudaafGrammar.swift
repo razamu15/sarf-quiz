@@ -97,6 +97,8 @@ enum MudaafGrammar {
     /// The stems of a form: Form I, then the two forms that never merge, then
     /// the ones that do.
     ///
+    /// CHOICE: grouped that way, with IX last, not numbered I to X.
+    ///
     /// CHOICE: the sālim stems are written out here, not read from SalimGrammar,
     /// so each row reads on its own. MudaafStemTests pins them to the sālim ones.
     ///
@@ -245,6 +247,7 @@ enum MudaafGrammar {
                     mabni: "س\(S)ت\(F)1\(S)2\(F)3")))
 
         // Recognition only, and the muḍāʿaf has no stems to name it by.
+        // CHOICE: four `.noChart` stems, not a missing entry, so every form has a case.
         case .ix:
             return FormStems(
                 madiMalum: .noChart,
@@ -263,6 +266,9 @@ enum MudaafGrammar {
     ///     لَمْ يَمُدَّ      not   لَمْ يَمْدُدْ
     ///
     /// Both are classical; this is the one the engine commits to.
+    ///
+    /// CHOICE: the rows are read from SalimGrammar, not written out again: only
+    /// the majzūm's differs.
     ///
     /// Used by: MudaafConjugator, for every form without an ending of its own.
     static func ending(_ set: EndingSet, _ slot: PronounSlot) -> Affix {

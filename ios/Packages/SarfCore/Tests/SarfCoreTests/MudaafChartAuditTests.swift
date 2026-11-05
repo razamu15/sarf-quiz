@@ -15,6 +15,9 @@ extension ChartAudit {
     /// Form I, then one for each mazīd form, taking a root that has an object
     /// where there is one, so the passive charts show.
     ///
+    /// CHOICE: listed by hand, not picked by a rule. theSamplesCoverEveryBabAndForm
+    /// checks that the list still covers every bāb and form the lexicon uses.
+    ///
     /// Used by: mudaaf(_:lexicon:).
     static let mudaafSamples: [(root: String, form: VerbForm)] = [
         ("مدد", .i), ("حبب", .i), ("مسس", .i),
@@ -46,6 +49,10 @@ extension ChartAudit {
 
     /// The muḍāʿaf engine on `mudaafSamples`: a section on where it differs from
     /// sālim, then every chart.
+    ///
+    /// CHOICE: the opening section is a whole grid per root, with = where the word
+    /// is the sālim one, laid out like a paper chart; not a list of only the cells
+    /// that differ.
     ///
     /// Used by: MudaafChartAuditTests.
     static func mudaaf(_ service: ConjugationService, lexicon: LexiconService) throws -> String {
