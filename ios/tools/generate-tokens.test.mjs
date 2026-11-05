@@ -1,5 +1,6 @@
-// Tests for generate-tokens.mjs: the committed token files are what it writes
-// from tokens.json, and its shadow parser reads only what it understands.
+// Tests for generate-tokens.mjs and css-values.mjs: the committed token files
+// are what the generator writes from tokens.json, and the shadow reader reads
+// only what it understands.
 //
 //   node ios/tools/generate-tokens.test.mjs
 //
@@ -8,7 +9,8 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { generateTokenFiles, shadowLayers, staleTokenFiles } from './generate-tokens.mjs';
+import { shadowLayers } from './css-values.mjs';
+import { generateTokenFiles, staleTokenFiles } from './generate-tokens.mjs';
 
 test('every committed token file is what the generator writes', () => {
   assert.deepEqual(staleTokenFiles(generateTokenFiles().files), []);
