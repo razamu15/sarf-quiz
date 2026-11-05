@@ -31,6 +31,21 @@ struct EnglishVerbTests {
         #expect(EnglishVerb(try rootForm("خلو", .i)) == .stative(quality: "empty / free of"))
     }
 
+    /// Only "to be " with its space makes a stative: "to begin" and "to become
+    /// full" are actions.
+    @Test func aGlossThatOnlyStartsWithBeIsAnAction() throws {
+        guard case .action(let begin) = EnglishVerb(try rootForm("بدء", .i)) else {
+            Issue.record("بدء I is an action")
+            return
+        }
+        #expect(begin.base == "begin")
+        guard case .action(let becomeFull) = EnglishVerb(try rootForm("ملء", .viii)) else {
+            Issue.record("ملء VIII is an action")
+            return
+        }
+        #expect(becomeFull.base == "become full")
+    }
+
     @Test func anActionKeepsItsEnglishParts() throws {
         #expect(EnglishVerb(try rootForm("كتب", .i)) == .action(.init(
             base: "write", past: "wrote", pastParticiple: "written", thirdPersonPresent: "writes", gerund: "writing")))

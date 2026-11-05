@@ -124,6 +124,15 @@ struct MeaningServiceTests {
 
     // MARK: Beyond smoke.mjs
 
+    /// A mood's usual particle is the first one registered for it. Each mood has
+    /// one particle today, so this starts to bite when a second one joins.
+    @Test func theUsualParticleIsTheFirstRegistered() {
+        for mood in Mood.allCases {
+            #expect(MeaningService.particle(forcing: mood) == GoverningParticle.allCases.first { $0.mood == mood },
+                    "\(mood)")
+        }
+    }
+
     /// The particle's effect, as the meaning question's feedback says it after the particle.
     @Test func whatEachParticleDoes() {
         #expect(GoverningParticle.lan.effect == "negates the future")
@@ -134,6 +143,13 @@ struct MeaningServiceTests {
     @Test func aStativeReadsTheSameInBothVoices() throws {
         #expect(MeaningService.verbMeaning(try spec("مسس", .iii, .madi, .malum), slot: .p3ms) == "he was in contact with")
         #expect(MeaningService.verbMeaning(try spec("مسس", .iii, .madi, .majhul), slot: .p3ms) == "he was in contact with")
+    }
+
+    /// A present passive is "being" done, then "will be" done (the dump's own reading).
+    @Test func aPresentPassiveReadsBeing() throws {
+        let chart = try spec("كتب", .i, .mudari, .majhul, .raf)
+        #expect(MeaningService.verbMeaning(chart, slot: .p3ms) == "he is being written / will be written")
+        #expect(MeaningService.verbMeaning(chart, slot: .p1s) == "I am being written / will be written")
     }
 
     /// A command reads its first sense only: "massacre! (you (m))", not the whole gloss.
