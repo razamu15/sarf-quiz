@@ -1,5 +1,6 @@
 // The five rows of a parse card; each one's id is saved with every parse answer.
 
+// CHOICE: a typed id. The iʿrāb row's id stays `mood`; its label is the glossary's.
 /// The five things a parse card asks about one word, in the order the card shows
 /// them, top to bottom.
 ///

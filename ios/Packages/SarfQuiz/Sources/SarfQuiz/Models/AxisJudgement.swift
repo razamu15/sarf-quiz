@@ -14,6 +14,8 @@
 public struct AxisJudgement: Hashable, Sendable, Codable {
     public let axis: ParseAxis
 
+    // CHOICE: a list in the order shown, never a Set, so one answer always saves
+    // the same bytes.
     /// The keys picked, in the order the row showed them.
     public let picked: [OptionKey]
 

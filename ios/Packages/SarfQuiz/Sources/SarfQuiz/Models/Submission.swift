@@ -1,5 +1,7 @@
 // What the quiz run hands grade(): the student's picks or text, before they are judged.
 
+// CHOICE: its own shape, apart from GivenAnswer: sets and a map by axis go in;
+// lists in order and a verdict per row are kept.
 /// What the student did, before it is judged. One case per response mode. It is
 /// not saved; grade() turns it into an Answer.
 ///

@@ -1,5 +1,6 @@
 // The six kinds of question the quiz asks; each one's id is saved with every answer.
 
+// CHOICE: a typed id, saved as the rule's own id string.
 /// The six kinds of question. Each is the rule that built the question, and
 /// belongs to one quiz type.
 ///
@@ -18,6 +19,8 @@
 public enum QuestionCategory: String, CaseIterable, Codable, Sendable {
     case parse, derivedPick, derivedKind, derivedForm, produce, fromMeaning
 
+    // CHOICE: worked out here, never saved beside the category: each rule is in
+    // exactly one quiz type.
     /// The quiz type a session asks this kind of question in.
     ///
     /// Used by: Question.quizType, and through it the saved answers' index.

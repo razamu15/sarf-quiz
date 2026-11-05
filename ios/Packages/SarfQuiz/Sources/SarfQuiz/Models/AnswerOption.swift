@@ -21,9 +21,12 @@ public struct AnswerOption: Hashable, Sendable, Codable {
     /// A spelling two cells share names the one it was made from.
     public let wordSpec: WordSpec?
 
+    // CHOICE: rightness is a fact of each option, not a list of right keys beside
+    // the options, so a right answer is always one that was offered.
     /// A right answer to the question, whether or not it was picked.
     public let isCorrect: Bool
 
+    // CHOICE: kept apart from the word, as the text shown, not a typed particle id.
     /// The particle printed before a governed verb in a meaning option, لَنْ or
     /// لَمْ, as shown. It is kept apart from the word so the screen can colour it
     /// once the answer is in. Nil when nothing governs the word.

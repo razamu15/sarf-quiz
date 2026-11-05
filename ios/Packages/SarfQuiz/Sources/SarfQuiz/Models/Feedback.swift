@@ -10,6 +10,8 @@
 ///
 /// Used by: Question, the answer sheet, Results' miss cards and vocabulary.
 public struct Feedback: Hashable, Sendable, Codable {
+    // CHOICE: every reading the spelling admits, as a list, not only the drawn
+    // cell's: a card that grades هِيَ and أَنْتَ both right reads as both.
     /// The word's English, once for each reading its spelling admits: one for
     /// most words, two for تَنْصُرُ (she, and you). Empty when the word has no
     /// English reading, as some derived nouns don't.

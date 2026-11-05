@@ -22,8 +22,10 @@ public struct Answer: Hashable, Sendable, Codable {
     /// row is; its rows keep their own verdicts in `given`.
     public let isCorrect: Bool
 
+    // CHOICE: handed to grade(), which reads no clock.
     public let answeredAt: Date
 
+    // CHOICE: internal, so only grade() makes an answer.
     // FUTURE FIX: a saved answer whose `given` is not its question's response
     // mode is read back without complaint; decoding should refuse it.
     init(question: Question, given: GivenAnswer, isCorrect: Bool, answeredAt: Date) {

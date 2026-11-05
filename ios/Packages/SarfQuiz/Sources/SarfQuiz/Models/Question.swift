@@ -1,5 +1,7 @@
 // One question exactly as it was asked: its kind, its word, what it showed, how it is answered.
 
+// CHOICE: a question saves only what was drawn or made. The ask, the hints and
+// every chip, row and pill label follow from an id, and are the glossary's.
 /// One question, exactly as asked. An answer saves it whole, so the options it
 /// offered, in their order, can be shown again.
 ///
@@ -19,6 +21,7 @@
 public struct Question: Hashable, Sendable, Codable {
     public let category: QuestionCategory
 
+    // CHOICE: named after its type.
     /// The word that was drawn. On a parse card it is the cell drawn, not every
     /// reading its spelling admits; those are the right chips.
     public let wordSpec: WordSpec
@@ -27,6 +30,7 @@ public struct Question: Hashable, Sendable, Codable {
     public let response: Response
     public let feedback: Feedback
 
+    // CHOICE: internal, so only SarfQuiz's builders make a question.
     init(category: QuestionCategory, wordSpec: WordSpec, prompt: Prompt, response: Response, feedback: Feedback) {
         self.category = category
         self.wordSpec = wordSpec
@@ -35,6 +39,7 @@ public struct Question: Hashable, Sendable, Codable {
         self.feedback = feedback
     }
 
+    // CHOICE: read off the category, not saved.
     /// The quiz type this question is asked in.
     public var quizType: QuizType { category.quizType }
 }

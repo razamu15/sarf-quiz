@@ -13,6 +13,7 @@ public enum Response: Hashable, Sendable, Codable {
     /// question was made.
     case choice(selectionRule: SelectionRule, options: [AnswerOption])
 
+    // CHOICE: one accepted spelling, not a list of them.
     /// The engine's own spelling, fully vowelled. It is the only answer accepted.
     case typed(acceptedWord: String)
 

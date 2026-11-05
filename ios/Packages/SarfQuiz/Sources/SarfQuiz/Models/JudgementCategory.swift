@@ -1,5 +1,7 @@
 // What one right-or-wrong verdict counts toward: a row of a parse card, or a whole question.
 
+// CHOICE: one flat enum over the axes' and the categories' own ids, not a nested
+// axis-or-question enum, so the saved column is one plain id.
 /// The category one verdict is counted in. A parse card has a verdict per row,
 /// and each counts as its axis. Every other question has one verdict, and it
 /// counts as the question's category. So there is no `parse` here.

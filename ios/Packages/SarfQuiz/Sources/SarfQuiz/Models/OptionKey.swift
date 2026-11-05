@@ -2,6 +2,8 @@
 
 import SarfCore
 
+// CHOICE: a key is a typed value of seven kinds, not a string. An option saves no
+// label: the glossary names each key, so a relabel shows in old answers too.
 /// What one option means. Grading compares these, never positions, and an
 /// answer saves them.
 ///

@@ -1,5 +1,7 @@
 // Where every random choice in the quiz comes from.
 
+// CHOICE: a protocol over the standard generator, taken `inout`; not a closure,
+// and not one shared object.
 /// The source of every random choice the quiz makes: the pool's draw, each
 /// builder's picks, every shuffle. Each of them takes one. The app passes the
 /// system's generator; a test passes a seeded one and gets the same questions
