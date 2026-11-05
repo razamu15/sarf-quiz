@@ -1,0 +1,40 @@
+// One question exactly as it was asked: its kind, its word, what it showed, how it is answered.
+
+/// One question, exactly as asked. An answer saves it whole, so the options it
+/// offered, in their order, can be shown again.
+///
+///     category  parse
+///     wordSpec  نصر · Form I · present active marfūʿ · 3fs
+///     prompt    word(تَنْصُرُ, "to help")
+///     response  parse: form · tense · mood · voice · doer
+///     feedback  two readings and an explanation
+///
+/// The word itself has no field. It is wherever the question put it: on the
+/// prompt when it is shown, in the response when it is the answer.
+///
+/// Only SarfQuiz makes one: its builders.
+///
+/// Used by: the builders (make it), the quiz run, grade(), Answer, the Quiz
+/// screen, Results, the saved answers.
+public struct Question: Hashable, Sendable, Codable {
+    public let category: QuestionCategory
+
+    /// The word that was drawn. On a parse card it is the cell drawn, not every
+    /// reading its spelling admits; those are the right chips.
+    public let wordSpec: WordSpec
+
+    public let prompt: Prompt
+    public let response: Response
+    public let feedback: Feedback
+
+    init(category: QuestionCategory, wordSpec: WordSpec, prompt: Prompt, response: Response, feedback: Feedback) {
+        self.category = category
+        self.wordSpec = wordSpec
+        self.prompt = prompt
+        self.response = response
+        self.feedback = feedback
+    }
+
+    /// The quiz type this question is asked in.
+    public var quizType: QuizType { category.quizType }
+}
