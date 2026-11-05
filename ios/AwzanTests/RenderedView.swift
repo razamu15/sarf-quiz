@@ -8,8 +8,8 @@ import Testing
 ///     let label = try RenderedView(SectionLabel("Tense", mark: .tick))
 ///     #expect(label.contains(Midad.correct))
 ///
-/// Used by: SegmentedRowTests, for the selected segment's shadow, and
-/// SectionLabelTests, for the verdict mark.
+/// Used by: SegmentedRowTests, for the selected segment's shadow;
+/// SectionLabelTests, for the verdict mark; and PillTests, for the pill's height.
 @MainActor
 struct RenderedView {
     /// One pixel, each channel 0 to 255, premultiplied by its alpha.

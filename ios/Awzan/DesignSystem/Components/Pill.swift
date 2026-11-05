@@ -13,6 +13,9 @@ public struct Pill: View {
     private let isTicked: Bool
 
     @ScaledMetric(relativeTo: .footnote) private var tickSize: CGFloat = 11
+    // CHOICE: the design's own numbers (30pt high, 10pt sides, a 6pt gap), not
+    // rounded to the spacing scale.
+    @ScaledMetric(relativeTo: .footnote) private var height: CGFloat = 30
 
     /// - Parameters:
     ///   - english: the English half, or the whole label: `Form I`.
@@ -37,13 +40,19 @@ public struct Pill: View {
                 .foregroundStyle(Midad.ink)
             if let arabic {
                 Text(arabic.bidiIsolated)
+                    // CHOICE: `arabicLabel` (19/30), the style for a pill's Arabic.
+                    // The design's pill sets it at 18/28.
                     .typeStyle(.arabicLabel)
                     .foregroundStyle(Midad.inkMuted)
             }
         }
         .lineLimit(1)
         .padding(.horizontal, 10)
-        .frame(minHeight: 30)
+        // Every pill is 30pt high, with Arabic or without, so a row of them is even.
+        // The Arabic's own line is taller (39pt in this font) and is centred on the
+        // pill; a low mark, as under مَاضٍ, can reach just past the edge.
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(height: height)
         .background(Midad.fill, in: Capsule())
         // The halves always run English first, Arabic second.
         .environment(\.layoutDirection, .leftToRight)
