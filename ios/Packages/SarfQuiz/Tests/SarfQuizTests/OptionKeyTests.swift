@@ -32,17 +32,25 @@ struct OptionKeyStorageTests {
         keys += Voice.allCases.map { .voice($0) }
         keys += PronounSlot.allCases.map { .pronounSlot($0) }
         keys += DerivedNounType.allCases.map { .derivedNounType($0) }
-        keys += ["نَصَرَ", "لَنْ تُنْصَرَ", ""].map { .word($0) }
+        keys += ["نَصَرَ", "تُنْصَرَ", "مُسْتَخْرَج"].map { .word($0) }
         for original in keys {
             #expect(try key(from: try json(original)) == original)
         }
         #expect(Set(keys).count == keys.count)
     }
 
-    /// A key names exactly one thing: no field, an unknown field, or two fields
-    /// can't be read.
+    /// A key names exactly one thing: no field, an unknown field, two fields, or
+    /// a known field beside an unknown one can't be read.
     @Test func aKeyThatIsNotOneKnownFieldIsRefused() {
-        for saved in [#"{}"#, #"{"bab":"au"}"#, #"{"tense":"madi","voice":"malum"}"#] {
+        for saved in [#"{}"#, #"{"bab":"au"}"#, #"{"tense":"madi","voice":"malum"}"#, #"{"tense":"madi","bab":"au"}"#] {
+            #expect(throws: DecodingError.self) { try key(from: saved) }
+        }
+    }
+
+    /// A word key is one bare word. Empty, padded or with its particle joined, it
+    /// is refused rather than trimmed.
+    @Test func aWordKeyThatIsNotOneBareWordIsRefused() {
+        for saved in [#"{"word":""}"#, #"{"word":" نَصَرَ"}"#, #"{"word":"نَصَرَ\n"}"#, #"{"word":"لَنْ تُنْصَرَ"}"#] {
             #expect(throws: DecodingError.self) { try key(from: saved) }
         }
     }

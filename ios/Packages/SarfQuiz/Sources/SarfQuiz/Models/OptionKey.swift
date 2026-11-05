@@ -28,7 +28,8 @@ public enum OptionKey: Hashable, Sendable {
     case voice(Voice)
     case pronounSlot(PronounSlot)
     case derivedNounType(DerivedNounType)
-    /// An Arabic word exactly as the engine wrote it.
+    /// An Arabic word exactly as the engine wrote it: one word, never empty,
+    /// never with its particle joined on.
     case word(String)
 }
 
@@ -39,12 +40,24 @@ extension OptionKey: Codable {
         case form, tense, irabState, voice, pronounSlot, derivedNounType, word
     }
 
+    /// Any field name at all, so a saved key's unknown fields are counted, not
+    /// skipped.
+    ///
+    /// Used by: init(from:) below.
+    private struct SavedFieldName: CodingKey {
+        let stringValue: String
+        init(stringValue: String) { self.stringValue = stringValue }
+        var intValue: Int? { nil }
+        init?(intValue: Int) { nil }
+    }
+
     public init(from decoder: Decoder) throws {
+        let savedFields = try decoder.container(keyedBy: SavedFieldName.self).allKeys.map(\.stringValue)
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        guard container.allKeys.count == 1, let field = container.allKeys.first else {
+        guard savedFields.count == 1, let field = container.allKeys.first else {
             throw DecodingError.dataCorrupted(DecodingError.Context(
                 codingPath: container.codingPath,
-                debugDescription: "an option key has exactly one field, found \(container.allKeys.count)"))
+                debugDescription: "an option key has exactly one known field, found \(savedFields.sorted())"))
         }
         switch field {
         case .form:            self = .form(try container.decode(VerbForm.self, forKey: field))
@@ -53,7 +66,15 @@ extension OptionKey: Codable {
         case .voice:           self = .voice(try container.decode(Voice.self, forKey: field))
         case .pronounSlot:     self = .pronounSlot(try container.decode(PronounSlot.self, forKey: field))
         case .derivedNounType: self = .derivedNounType(try container.decode(DerivedNounType.self, forKey: field))
-        case .word:            self = .word(try container.decode(String.self, forKey: field))
+        case .word:
+            let word = try container.decode(String.self, forKey: field)
+            // CHOICE: a saved word that is empty or holds a space is refused, never
+            // trimmed: a key is one bare word, with any particle kept apart.
+            guard !word.isEmpty, !word.contains(where: \.isWhitespace) else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: field, in: container, debugDescription: "a word key is one word, found \"\(word)\"")
+            }
+            self = .word(word)
         }
     }
 
