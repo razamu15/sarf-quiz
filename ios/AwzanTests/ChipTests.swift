@@ -1,5 +1,5 @@
 // What a chip draws: 40pt high in every role, a tick box on a many row before grading,
-// and its verdict after the label once graded.
+// its verdict after the label once graded, and a wrong pick's strike.
 
 import SwiftUI
 import Testing
@@ -52,6 +52,24 @@ struct ChipTests {
         let correct = try RenderedView(Chip(label, answer: .correct, picking: .one) {})
         #expect(wrong.longestRun(of: Midad.ink) > 30)
         #expect(correct.longestRun(of: Midad.ink) < 10)
+    }
+
+    /// A wrong form's numeral is struck too: `III` is three upright strokes until the
+    /// strike joins them.
+    @Test func aWrongPicksNumeralIsStruckThrough() throws {
+        let label = ChipLabel(numeral: "III", arabic: "فَاعَلَ")
+        let wrong = try RenderedView(Chip(label, answer: .wrong, picking: .one) {})
+        let correct = try RenderedView(Chip(label, answer: .correct, picking: .one) {})
+        #expect(wrong.longestRun(of: Midad.ink) > 6)
+        #expect(correct.longestRun(of: Midad.ink) < 3)
+    }
+
+    /// A missed chip adds `· missed` and 8pt before its ✓, which a right one has too.
+    @Test func aMissedChipPrintsADotBeforeItsWord() throws {
+        let word = try RenderedView(Text("· missed".bidiIsolated).typeStyle(.caption)).size.width
+        let added = try width(.missed, .one) - width(.correct, .one)
+        // The `· ` alone is 7pt, so a tolerance of half a point tells them apart.
+        #expect(abs(added - (word + Midad.space2)) < 0.5)
     }
 
     @Test func aGradedChipKeepsItsColoursUndimmed() throws {

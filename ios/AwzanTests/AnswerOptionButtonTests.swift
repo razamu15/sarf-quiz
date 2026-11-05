@@ -1,5 +1,5 @@
-// What an answer option prints: its particle beside the word, red only once graded, and its
-// 60pt minimum height.
+// What an answer option prints: its particle beside the word, red only once graded, its mark,
+// its ticked box, its strike, and its 60pt minimum height.
 
 import SwiftUI
 import Testing
@@ -65,6 +65,31 @@ struct AnswerOptionButtonTests {
         #expect(abs(untouchedMany - untouchedOne - 34) < 0.01)
         #expect(abs(pickedMany - pickedOne - 34) < 0.01)
         #expect(abs(correctMany - correctOne) < 0.01)
+    }
+
+    /// A ✓ or ✕ and the 12pt after it widen a graded option, with English or
+    /// without; a wrong answer at rest has no mark.
+    @Test func aGradedOptionDrawsItsMark() throws {
+        func width(_ english: String?, _ state: AnswerState) throws -> CGFloat {
+            try RenderedView(option(english, "هِيَ", particle: nil, state)).size.width
+        }
+        for english in ["she", nil] {
+            let plain = try width(english, .untouched)
+            #expect(try width(english, .correct) - plain > Midad.space3 + 10, "\(english ?? "Arabic only")")
+            #expect(try width(english, .wrong) - plain > Midad.space3 + 10, "\(english ?? "Arabic only")")
+            #expect(try abs(width(english, .rest) - plain) < 0.01, "\(english ?? "Arabic only")")
+        }
+    }
+
+    /// A picked answer on a `many` set ticks its box, a 22pt square of `select`.
+    @Test func aPickedManyOptionTicksItsBox() throws {
+        func selectArea(_ state: AnswerState, _ picking: AnswerPicking) throws -> CGFloat {
+            try RenderedView(option("she", "هِيَ", particle: nil, state, picking)).area(of: Midad.select)
+        }
+        // Paper's `select` is the ink of the Arabic, so the box is found by difference.
+        // A `many` option is also 34pt wider, and its 1pt `select` border adds a strip.
+        #expect(try selectArea(.picked, .many) - selectArea(.picked, .one) > 300)
+        #expect(try abs(selectArea(.untouched, .many) - selectArea(.untouched, .one)) < 10)
     }
 
     /// The strike is one long line across the English; the letters alone have only

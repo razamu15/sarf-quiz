@@ -1,5 +1,5 @@
 // What the parse card draws: each row's chips take the row's picking, so a many row has its
-// tick boxes from the first draw, and an under row sits in behind its rule.
+// tick boxes from the first draw; a row's note follows its label; an under row sits in behind its rule.
 
 import SwiftUI
 import Testing
@@ -21,6 +21,20 @@ struct ParseAxesTests {
         let one = try RenderedView(ParseAxes([tense(.one, .top)]))
         // Drawn sizes are thirds of a point, so they are compared to within a hair.
         #expect(abs(many.size.width - one.size.width - 3 * 26) < 0.01)
+    }
+
+    /// A row's note, `select all that apply`, follows its label in faint ink.
+    @Test func aRowsNoteFollowsItsLabel() throws {
+        func voice(note: String?) -> ParseRow {
+            ParseRow("Voice", note: note, level: .top, picking: .many, chips: [
+                ParseChip(ChipLabel(english: "maʿrūf", arabic: "مَعْلُوم"), isPicked: false) {},
+            ])
+        }
+        let noted = try RenderedView(ParseAxes([voice(note: "select all that apply")]))
+        let plain = try RenderedView(ParseAxes([voice(note: nil)]))
+        // A chip's empty box and soft edges come near `inkFaint` here and there; the
+        // note is about 225 square points of it.
+        #expect(noted.area(of: Midad.inkFaint) - plain.area(of: Midad.inkFaint) > 100)
     }
 
     @Test func anUnderRowSitsBehindItsRule() throws {
