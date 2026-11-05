@@ -25,6 +25,9 @@ if [ -z "${AWZAN_HOLDS_SIMULATOR_LOCK:-}" ]; then
 fi
 shift
 
+# The token files must be what generate-tokens.mjs writes from tokens.json.
+node "$WORKTREE/ios/tools/generate-tokens.test.mjs"
+
 # A simulator that was never booted makes the test runner hang, so boot it and wait.
 xcrun simctl bootstatus "$AGENTS_SIMULATOR" -b > /dev/null
 
