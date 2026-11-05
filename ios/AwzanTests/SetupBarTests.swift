@@ -1,5 +1,4 @@
-// What the setup bar draws: ticked live kinds or the nothing line in `wrong`, one line per retired kind,
-// and Start disabled when nothing is live.
+// What the setup bar draws: ticks or the nothing line, a line per retired kind, the count's place, and Start.
 
 import SwiftUI
 import Testing

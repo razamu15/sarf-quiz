@@ -35,6 +35,20 @@ struct DrillCardTests {
         #expect(drawn.area(of: Midad.fill, tolerance: 2) > 3_800)
     }
 
+    /// The length's pill comes first. With no title, an empty second pill and Start
+    /// disabled, the length's words are the only ink, 10pt into a pill at the card's
+    /// 20pt edge.
+    @Test func theLengthsPillComesFirst() throws {
+        let drawn = try RenderedView(
+            DrillCard(kicker: "Start here", title: "", arabic: "سَالِم", description: "No weak letters.",
+                      length: "5 words", quizType: "", startLabel: "Start",
+                      startDisabledReason: "No sound verb can be drawn for this drill.") {}
+                .frame(width: 360)
+        )
+        let words = try #require(drawn.bounds(of: Midad.ink))
+        #expect(abs(words.minX - 30) < 3, "\(words)")
+    }
+
     @Test func theCardIsRaisedAndBorderedInLine() throws {
         let drawn = try RenderedView(card(startDisabledReason: nil))
         #expect(drawn.contains(Midad.raised, tolerance: 1))

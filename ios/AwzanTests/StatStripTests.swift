@@ -1,5 +1,4 @@
-// What the stat strip holds and draws: each number in its place, the weakest row only when there is one,
-// and a meter filled to the accuracy.
+// What the stat strip holds and draws: each number in its column, the weakest row when there is one, its meter.
 
 import SwiftUI
 import Testing
@@ -44,15 +43,20 @@ struct StatStripTests {
         #expect(abs(filled - 0.5 * 328 * 4) < 60, "\(filled)")
     }
 
-    /// The three numbers stand in three equal columns: the third starts two thirds of
-    /// the way across the 328pt inside the card.
-    @Test func theNumbersStandInThreeEqualColumns() throws {
-        let drawn = try RenderedView(StatStrip(streak: StatFigure("", label: ""),
-                                               thisWeek: StatFigure("", label: ""),
-                                               accuracy: StatFigure("8", label: ""),
-                                               weakest: nil).frame(width: 360))
-        let figure = try #require(drawn.bounds(of: Midad.ink))
-        // Columns are (328 − 2 × 8) / 3 = 104pt wide, 8pt apart: the third starts at 16 + 224.
-        #expect(abs(figure.minX - 240) < 3, "\(figure)")
+    /// The three numbers stand in three equal columns, in the order streak, this week,
+    /// accuracy. Columns are (328 − 2 × 8) / 3 = 104pt wide and 8pt apart, inside the
+    /// card's 16pt sides, so they start at 16, 128 and 240.
+    @Test func theNumbersStandInThreeEqualColumnsInOrder() throws {
+        let blank = StatFigure("", label: "")
+        let eight = StatFigure("8", label: "")
+        let strips = [
+            StatStrip(streak: eight, thisWeek: blank, accuracy: blank, weakest: nil),
+            StatStrip(streak: blank, thisWeek: eight, accuracy: blank, weakest: nil),
+            StatStrip(streak: blank, thisWeek: blank, accuracy: eight, weakest: nil),
+        ]
+        for (strip, columnStart) in zip(strips, [16.0, 128.0, 240.0]) {
+            let figure = try #require(try RenderedView(strip.frame(width: 360)).bounds(of: Midad.ink))
+            #expect(abs(figure.minX - columnStart) < 3, "\(figure), not at \(columnStart)")
+        }
     }
 }

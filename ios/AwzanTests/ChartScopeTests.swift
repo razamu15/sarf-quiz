@@ -1,5 +1,4 @@
-// What the chart scope draws: an axis that cannot apply disables its chips in place, Iʿrāb sits under Tense
-// behind its rule, the hint follows Voice, and the count closes the stack.
+// What the chart scope draws: chips disabled in place, Iʿrāb under Tense behind its rule, the hint, the count.
 
 import SwiftUI
 import Testing
