@@ -8,47 +8,68 @@ import SarfCore
 import Testing
 @testable import SarfQuiz
 
+/// The five sample questions, and the JSON each is saved as.
+///
+/// Used by: QuestionStorageTests, AnswerStorageTests.
 enum QuestionSamples {
     // MARK: The words
 
-    static func root(_ key: String) throws -> Root {
+    /// A root from the bundled lexicon, or the test fails.
+    ///
+    /// Used by: `cell` and `derivedNoun` below.
+    private static func root(_ key: String) throws -> Root {
         try #require(try LexiconService.load().root(forKey: key), "\(key) is not in the lexicon")
     }
 
-    static func chart(_ tense: Tense, _ voice: Voice, _ mood: Mood?) throws -> ChartShape {
+    /// One of the nine charts, or the test fails.
+    ///
+    /// Used by: `cell` below.
+    private static func chart(_ tense: Tense, _ voice: Voice, _ mood: Mood?) throws -> ChartShape {
         try #require(ChartShape(tense: tense, voice: voice, mood: mood))
     }
 
     /// One chart cell of a root in the lexicon: نصر, Form I, present active marfūʿ, 3fs.
-    static func cell(_ rootKey: String, _ form: VerbForm, _ tense: Tense, _ voice: Voice, _ mood: Mood?,
+    ///
+    /// Used by: the samples below, for the drawn word and each word option.
+    private static func cell(_ rootKey: String, _ form: VerbForm, _ tense: Tense, _ voice: Voice, _ mood: Mood?,
                      _ slot: PronounSlot) throws -> WordSpec {
         WordSpec(root: try root(rootKey), form: form,
                  position: .chartCell(shape: try chart(tense, voice, mood), slot: slot))
     }
 
     /// One derived noun of a root in the lexicon: خرج, Form X, ism mafʿūl.
-    static func derivedNoun(_ rootKey: String, _ form: VerbForm, _ type: DerivedNounType) throws -> WordSpec {
+    ///
+    /// Used by: the samples below, for the drawn word and each word option.
+    private static func derivedNoun(_ rootKey: String, _ form: VerbForm, _ type: DerivedNounType) throws -> WordSpec {
         WordSpec(root: try root(rootKey), form: form, position: .derivedNoun(type: type))
     }
 
     /// An option whose key says what it is: a chip, a noun type, a form.
-    static func option(_ key: OptionKey, _ isCorrect: Bool) -> AnswerOption {
+    ///
+    /// Used by: the parse card and the which-derivative sample.
+    private static func option(_ key: OptionKey, _ isCorrect: Bool) -> AnswerOption {
         AnswerOption(key: key, wordSpec: nil, isCorrect: isCorrect, governingParticle: nil)
     }
 
     /// A word option made from `spec`, with no particle before it.
-    static func word(_ text: String, _ isCorrect: Bool, from spec: WordSpec) -> AnswerOption {
+    ///
+    /// Used by: the meaning and pick-the-derivative samples.
+    private static func word(_ text: String, _ isCorrect: Bool, from spec: WordSpec) -> AnswerOption {
         AnswerOption(key: .word(text), wordSpec: spec, isCorrect: isCorrect, governingParticle: nil)
     }
 
     /// A meaning option made from `spec`, its verb governed by `particle`.
-    static func governed(_ text: String, _ isCorrect: Bool, from spec: WordSpec, by particle: String) -> AnswerOption {
+    ///
+    /// Used by: the meaning sample.
+    private static func governed(_ text: String, _ isCorrect: Bool, from spec: WordSpec, by particle: String) -> AnswerOption {
         AnswerOption(key: .word(text), wordSpec: spec, isCorrect: isCorrect, governingParticle: particle)
     }
 
     // MARK: parse · word prompt · parse response
 
     /// تَنْصُرُ: she helps, or you (m) help. The doer row has two right chips.
+    ///
+    /// Used by: QuestionStorageTests, AnswerStorageTests.
     static func parseCard() throws -> Question {
         Question(
             category: .parse,
@@ -93,6 +114,8 @@ enum QuestionSamples {
     // MARK: produce · spec prompt · typed response
 
     /// Write يَنْصُرَ: Form I, present active manṣūb, he.
+    ///
+    /// Used by: QuestionStorageTests, AnswerStorageTests.
     static func produce() throws -> Question {
         Question(
             category: .produce,
@@ -112,6 +135,8 @@ enum QuestionSamples {
     // MARK: fromMeaning · meaning prompt · choice response, with particles
 
     /// "she will not be helped": لَنْ تُنْصَرَ. Two options carry a particle.
+    ///
+    /// Used by: QuestionStorageTests, AnswerStorageTests.
     static func fromMeaning() throws -> Question {
         let drawn = try cell("نصر", .i, .mudari, .majhul, .nasb, .p3fs)
         return Question(
@@ -146,6 +171,8 @@ enum QuestionSamples {
     // MARK: derivedPick · derivedRequest prompt · choice response of words
 
     /// The ism mafʿūl of اِسْتَخْرَجَ: مُسْتَخْرَج, one vowel from its ism fāʿil.
+    ///
+    /// Used by: QuestionStorageTests, AnswerStorageTests.
     static func derivedPick() throws -> Question {
         let drawn = try derivedNoun("خرج", .x, .ismMaful)
         return Question(
@@ -180,6 +207,8 @@ enum QuestionSamples {
     // MARK: derivedKind · derivedWord prompt · choice response of noun types
 
     /// نَاصِر: which derivative is it? The ism fāʿil.
+    ///
+    /// Used by: QuestionStorageTests, AnswerStorageTests.
     static func derivedKind() throws -> Question {
         Question(
             category: .derivedKind,

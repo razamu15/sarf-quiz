@@ -41,5 +41,8 @@ public struct Question: Hashable, Sendable, Codable {
 
     // CHOICE: read off the category, not saved.
     /// The quiz type this question is asked in.
+    ///
+    /// Used by: the saved answers' index (its quiz type column), which keeps
+    /// reading and writing apart in every stat.
     public var quizType: QuizType { category.quizType }
 }

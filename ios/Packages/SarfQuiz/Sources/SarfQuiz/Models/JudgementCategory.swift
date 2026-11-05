@@ -18,6 +18,9 @@ public enum JudgementCategory: String, CaseIterable, Codable, Sendable {
     case derivedPick, derivedKind, derivedForm, produce, fromMeaning
 
     /// A parse row's verdict counts as its axis.
+    ///
+    /// Used by: an answer's verdicts, one per parse row, and through them the
+    /// saved answers' index, the tips and Results' By question.
     public init(_ axis: ParseAxis) {
         switch axis {
         case .form:  self = .form
@@ -30,6 +33,9 @@ public enum JudgementCategory: String, CaseIterable, Codable, Sendable {
 
     /// A whole question's verdict counts as its category. Nil for `parse`, which
     /// is judged row by row.
+    ///
+    /// Used by: an answer's verdicts, one for a whole question, and through them
+    /// the saved answers' index, the tips and Results' By question.
     public init?(_ category: QuestionCategory) {
         switch category {
         case .parse:       return nil
