@@ -152,7 +152,7 @@ Lines are the file's whole length.
 |---|---|---|
 | `Awzan/Models/SavedSession.swift` | one session: its kind, plan, times and answers | 51 |
 | `Awzan/Models/SavedAnswer.swift` | one answer: its bytes, when, its session and its rows | 43 |
-| `Awzan/Models/SavedVerdict.swift` | one verdict as an index row, and the init that copies a `WordSpec` | 76 |
+| `Awzan/Models/SavedVerdict.swift` | one verdict as an index row, and the init that copies a `WordSpec` | 79 |
 | `Awzan/Models/HistorySchemaV1.swift` | the three records as schema version 1.0.0 | 23 |
 | `SarfQuiz/Models/SessionKind.swift` | the five kinds, and the one string each is saved as | 62 |
 | `SarfQuiz/Models/DrillPreset.swift` | Home's three drills, by id | 17 |

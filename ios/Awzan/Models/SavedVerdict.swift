@@ -9,6 +9,9 @@ import SwiftData
 // writes five rows and its answer once.
 // ACCEPTED TRADE-OFF: a count over these rows counts verdicts. A parse card is five
 // in this week, accuracy and the delete count, and one in Results' score.
+// CHOICE: no typed accessors here. Reading a column back as its type is the query's,
+// since only it knows what an id this version no longer has should mean.
+// CHOICE: no #Index until a measurement asks for one.
 /// One verdict, with every fact a stat groups by copied beside it. A parse card
 /// has one per row; every other question has one.
 ///
