@@ -1,4 +1,4 @@
-// What the chart scope draws: chips disabled in place, Iʿrāb under Tense behind its rule, the note, the hint, the count.
+// What the chart scope draws: chips disabled in place with their choice shown, Iʿrāb under Tense behind its rule, the note, the hint, the count.
 
 import SwiftUI
 import Testing
@@ -43,6 +43,40 @@ struct ChartScopeTests {
         #expect(abs(applying.size.height - off.size.height) < 0.01)
         let moodOff = try scope(moodApplies: false)
         #expect(applying.area(of: Midad.select) - moodOff.area(of: Midad.select) > 1_500)
+    }
+
+    /// A chosen chip on an axis that cannot apply still shows its choice: its dashed
+    /// border stays `select`, dimmed with the chip, so marfūʿ differs from manṣūb.
+    @Test func aChosenChipStillShowsItsChoiceWhileItsAxisIsOff() throws {
+        func drawn(marfuIsChosen: Bool) throws -> RenderedView {
+            let irab = ChartScopeAxis("Iʿrāb", note: "needs the muḍāriʿ", hint: nil, applies: false, chips: [
+                ChartScopeChip(ChipLabel(english: "marfūʿ"), isSelected: marfuIsChosen) {},
+                ChartScopeChip(ChipLabel(english: "manṣūb"), isSelected: false) {},
+            ])
+            return try RenderedView(ChartScope(tense: tense, mood: irab, voice: voice(applies: true, hint: nil),
+                                               count: "2 of 9", countLabel: "charts in scope")
+                .frame(width: 360))
+        }
+        let border = try areaThatDiffers(drawn(marfuIsChosen: true), drawn(marfuIsChosen: false))
+        // The dashed border round marfūʿ is about 130 square points.
+        #expect(border > 65, "\(border)")
+    }
+
+    /// The area, in square points, where two drawings of the same size differ.
+    ///
+    /// Used by: aChosenChipStillShowsItsChoiceWhileItsAxisIsOff, where the disabled
+    /// chip's dimmed border is no token's colour.
+    private func areaThatDiffers(_ first: RenderedView, _ second: RenderedView) -> CGFloat {
+        // One step is one pixel at the 3x the view is drawn at.
+        let step: CGFloat = 1 / 3
+        var count = 0
+        for row in stride(from: step / 2, to: first.size.height, by: step) {
+            for column in stride(from: step / 2, to: first.size.width, by: step) {
+                let point = CGPoint(x: column, y: row)
+                if first.pixel(at: point) != second.pixel(at: point) { count += 1 }
+            }
+        }
+        return CGFloat(count) * step * step
     }
 
     /// The only rule in `line` is Iʿrāb's, between Tense's chips and Voice's label.

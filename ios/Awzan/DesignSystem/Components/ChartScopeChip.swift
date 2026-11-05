@@ -12,7 +12,7 @@
 /// the gallery's PracticeHomeBench; and ChartScopeTests.
 public struct ChartScopeChip {
     public let label: ChipLabel
-    /// In the draft. An axis that does not apply keeps its chips' choice.
+    /// In the draft. An axis that does not apply keeps its chips' choice, and shows it.
     public let isSelected: Bool
     public let action: () -> Void
 

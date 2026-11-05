@@ -42,7 +42,7 @@ enum PracticeHomeBench {
     }
 
     /// The amr alone: Iʿrāb and Voice cannot apply, so their chips are disabled in
-    /// place with their choices kept, and Voice says why.
+    /// place with their choices kept and shown, and Voice says why.
     ///
     /// Used by: the chart-scope page, and ChartScope's previews.
     @MainActor static var scopeOfTheAmrAlone: some View {
