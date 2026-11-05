@@ -25,7 +25,7 @@ public extension ButtonStyle where Self == MidadButtonStyle {
 }
 
 public struct MidadButtonStyle: ButtonStyle {
-    /// The five looks, and each one's size.
+    /// The five looks, and each one's size and colours.
     ///
     /// CHOICE: small is a look of its own (the outlined button, 36pt high), not a
     /// size every look can take.
@@ -73,6 +73,42 @@ public struct MidadButtonStyle: ButtonStyle {
 
         /// A boxed button moves down 1pt while pressed; a link does not.
         var movesWhenPressed: Bool { self != .link }
+
+        /// The label's colour.
+        func labelInk(isEnabled: Bool) -> Color {
+            switch (self, isEnabled) {
+            case (.primary, true): Midad.onAction
+            // A disabled primary keeps a readable label on its grey fill.
+            case (.primary, false): Midad.inkMuted
+            case (.secondary, true), (.small, true), (.link, true): Midad.ink
+            case (.quiet, true): Midad.inkMuted
+            case (.secondary, false), (.quiet, false), (.small, false), (.link, false): Midad.inkFaint
+            }
+        }
+
+        /// The box's fill: clear for a look with no box, and for a disabled
+        /// outlined button.
+        func fill(isEnabled: Bool) -> Color {
+            switch (self, isEnabled) {
+            case (.primary, true): Midad.action
+            // A disabled primary keeps its shape but loses its fill.
+            case (.primary, false): Midad.fill
+            case (.secondary, true), (.small, true): Midad.raised
+            case (.secondary, false), (.small, false), (.quiet, _), (.link, _): .clear
+            }
+        }
+
+        /// The box's border, or nil for a quiet button or a link, which draw no box.
+        func border(isEnabled: Bool) -> (color: Color, style: StrokeStyle)? {
+            switch (self, isEnabled) {
+            case (.quiet, _), (.link, _): nil
+            case (.primary, true): (Midad.action, StrokeStyle(lineWidth: 1))
+            case (.primary, false): (Midad.fill, StrokeStyle(lineWidth: 1))
+            case (.secondary, true), (.small, true): (Midad.lineStrong, StrokeStyle(lineWidth: 1))
+            // A dashed border (not a faded button) reads as "not available".
+            case (.secondary, false), (.small, false): (Midad.lineStrong, StrokeStyle(lineWidth: 1, dash: [4, 3]))
+            }
+        }
     }
 
     let kind: Kind
@@ -90,50 +126,19 @@ public struct MidadButtonStyle: ButtonStyle {
             .padding(.horizontal, kind.sidePadding)
             .frame(minHeight: kind.minHeight)
             .frame(maxWidth: kind.fillsWidth ? .infinity : nil)
-            .foregroundStyle(foreground)
-            .background(background, in: shape)
-            .overlay(border(shape))
+            .foregroundStyle(kind.labelInk(isEnabled: isEnabled))
+            .background(kind.fill(isEnabled: isEnabled), in: shape)
+            .overlay {
+                if let border = kind.border(isEnabled: isEnabled) {
+                    shape.strokeBorder(border.color, style: border.style)
+                }
+            }
+            // CHOICE: every button takes the tap across its whole box, a quiet one
+            // and a link included, not only on its text.
             .contentShape(shape)
             // Pressing moves the button down 1pt, quickly.
             .offset(y: configuration.isPressed && kind.movesWhenPressed ? 1 : 0)
             .animation(.easeOut(duration: 0.08), value: configuration.isPressed)
-    }
-
-    private var foreground: Color {
-        switch (kind, isEnabled) {
-        case (.primary, true): Midad.onAction
-        // A disabled primary keeps a readable label on its grey fill.
-        case (.primary, false): Midad.inkMuted
-        case (.secondary, true), (.small, true), (.link, true): Midad.ink
-        case (.quiet, true): Midad.inkMuted
-        case (.secondary, false), (.quiet, false), (.small, false), (.link, false): Midad.inkFaint
-        }
-    }
-
-    private var background: Color {
-        switch (kind, isEnabled) {
-        case (.primary, true): Midad.action
-        // A disabled primary keeps its shape but loses its fill.
-        case (.primary, false): Midad.fill
-        case (.secondary, true), (.small, true): Midad.raised
-        case (.secondary, false), (.small, false), (.quiet, _), (.link, _): .clear
-        }
-    }
-
-    @ViewBuilder private func border(_ shape: RoundedRectangle) -> some View {
-        switch (kind, isEnabled) {
-        case (.quiet, _), (.link, _):
-            EmptyView()
-        case (.primary, true):
-            shape.strokeBorder(Midad.action, lineWidth: 1)
-        case (.primary, false):
-            shape.strokeBorder(Midad.fill, lineWidth: 1)
-        case (.secondary, true), (.small, true):
-            shape.strokeBorder(Midad.lineStrong, lineWidth: 1)
-        case (.secondary, false), (.small, false):
-            // A dashed border (not a faded button) reads as "not available".
-            shape.strokeBorder(Midad.lineStrong, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
-        }
     }
 }
 

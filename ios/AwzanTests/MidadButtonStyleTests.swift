@@ -1,5 +1,7 @@
-// The button kinds' sizes: which are full width, how tall each is, and which is a link.
+// The button kinds' sizes and colours: which are full width, how tall each is, which
+// is a link, and each one's label, fill and border, enabled and disabled.
 
+import SwiftUI
 import Testing
 @testable import Awzan
 
@@ -33,5 +35,51 @@ struct MidadButtonStyleTests {
 
     @Test func everyKindButTheLinkMovesWhenPressed() {
         #expect(Kind.allCases.filter { !$0.movesWhenPressed } == [.link])
+    }
+
+    // MARK: Colours
+
+    @Test func eachKindsLabelHasItsInk() {
+        #expect(Kind.allCases.map { $0.labelInk(isEnabled: true) }
+            == [Midad.onAction, Midad.ink, Midad.inkMuted, Midad.ink, Midad.ink])
+        // Disabled, only the primary keeps a readable label, on its grey fill.
+        #expect(Kind.allCases.map { $0.labelInk(isEnabled: false) }
+            == [Midad.inkMuted, Midad.inkFaint, Midad.inkFaint, Midad.inkFaint, Midad.inkFaint])
+    }
+
+    @Test func onlyTheOutlinedKindsAreRaisedAndThePrimaryIsFilled() {
+        #expect(Kind.allCases.map { $0.fill(isEnabled: true) }
+            == [Midad.action, Midad.raised, .clear, Midad.raised, .clear])
+        #expect(Kind.allCases.map { $0.fill(isEnabled: false) }
+            == [Midad.fill, .clear, .clear, .clear, .clear])
+    }
+
+    @Test func theQuietButtonAndTheLinkHaveNoBorder() {
+        for isEnabled in [true, false] {
+            #expect(Kind.quiet.border(isEnabled: isEnabled) == nil)
+            #expect(Kind.link.border(isEnabled: isEnabled) == nil)
+        }
+    }
+
+    @Test func thePrimarysBorderIsItsFill() {
+        #expect(Kind.primary.border(isEnabled: true)?.color == Midad.action)
+        #expect(Kind.primary.border(isEnabled: true)?.style == StrokeStyle(lineWidth: 1))
+        #expect(Kind.primary.border(isEnabled: false)?.color == Midad.fill)
+        #expect(Kind.primary.border(isEnabled: false)?.style == StrokeStyle(lineWidth: 1))
+    }
+
+    /// The secondary and the small button share their outline, dashed when disabled.
+    @Test func anOutlinedButtonIsDashedWhenDisabled() {
+        for kind in [Kind.secondary, .small] {
+            #expect(kind.border(isEnabled: true)?.color == Midad.lineStrong, "\(kind)")
+            #expect(kind.border(isEnabled: true)?.style == StrokeStyle(lineWidth: 1), "\(kind)")
+            #expect(kind.border(isEnabled: false)?.color == Midad.lineStrong, "\(kind)")
+            #expect(kind.border(isEnabled: false)?.style == StrokeStyle(lineWidth: 1, dash: [4, 3]), "\(kind)")
+        }
+    }
+
+    /// The order the kinds are listed in, which the colour tests above read.
+    @Test func theKindsAreListedInOrder() {
+        #expect(Kind.allCases == [.primary, .secondary, .quiet, .small, .link])
     }
 }
