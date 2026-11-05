@@ -760,6 +760,8 @@ was clean after each one (`breaks/`).
    **Open.**
    Writer: fixed in `a149b3d` to `f9bb470`: three new tests, and `theTranslationIsBetweenCurlyQuotationMarks` now
    draws the marks. All four breaks now fail a test, and so do four of my own one part over (*Proof*).
+   **Final: fixed.** I made all four again on `4078684` with the same replacements, and each fails its new test and
+   no other (*Fifth pass*). Two of three new breaks one part over still pass: finding 6.
 
 **A nit, not counted.** The new fixture builders in `ChartScopeTests` (`tense`, `mood`, `voice`, `amrHint`) have doc
 comments without `Used by:`. Every test in the suite uses them, and fixtures elsewhere in `AwzanTests`
@@ -776,6 +778,65 @@ don't apply to display-only components with no JS twin.
 
 **Not checked:** the eight fix commits one by one (only the tip was built and tested, as the card says); screenshots,
 since no component draws differently; VoiceOver; Dynamic Type.
+
+### Fifth pass
+
+*On `4078684`, after the fix commits `a149b3d` to `f9bb470`. Status before the first break: clean. After each break
+and after the last: clean. Logs, diffs and the break script are in `$TMPDIR/sprint-d3c-check5/`, which is
+`/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c-check5/`.*
+
+**Gates re-run.** App tests (`agent-app-test.sh`, `-collect-test-diagnostics never`): **290 tests in 43 suites
+passed**, `** TEST SUCCEEDED **`. The unit's ten test files hold 51 of them, three more than on the fourth pass, as
+the card says. SarfCore: 250 tests in 51 suites passed (1 known issue). SarfQuiz: 86 tests in 14 suites passed (1
+known issue). `git diff 99391e7..HEAD -- ios/Packages web-prototype` is empty.
+
+**Gate 6, the files.** `unit-files.sh` against `99391e7` lists 29 files and the one wiring file. The new file is
+`AwzanTests/RenderedViewSwatch.swift`, in the card's file table. The fix commits touch four test suites, the new
+helper and the card; `git diff ebfe95d..HEAD -- ios/Awzan` is empty, so no component draws differently and the
+screenshots stand. Each commit ends with the attribution line. Every file is under 300 lines, and the new lines hold
+no decision ids, slice numbers or doc references. The swatch's `Used by:` names its two callers, and only those. The
+new `CHOICE:` in `aRetiredKindsLabelIsSemibold` has its row under *Choices to veto*. The card's measurements hold:
+under N8 the label measured 66.8 square points, against 78.8 for semibold and 66.8 for the caption's weight.
+
+#### Gate 2: 7 breaks, 5 caught, 2 not
+
+Each break was made alone by `breaks.py`, the full app tests run, and the file put back with `git checkout`.
+
+| # | break | caught by |
+|---|---|---|
+| N8 | a retired kind's label not in semibold | `aRetiredKindsLabelIsSemibold` |
+| N11 | the hairline over the weakest row not drawn | `aHairlinePartsTheNumbersFromTheWeakestRow` |
+| N16 | the quote's translation drawn without its quotation marks | `theTranslationIsBetweenCurlyQuotationMarks` |
+| N19 | the list's hairline inset 16pt from the left | `eachHairlineRunsTheRowsFullWidth` |
+| V1 | a retired kind's reason in semibold too, so the label is no heavier than it | **nothing** |
+| V2 | the hairline over the weakest row inset 16pt at each side | `aHairlinePartsTheNumbersFromTheWeakestRow` |
+| V3 | the quote's body puts straight marks round the translation (`"\(translation)"`), not `Quote.quotation`'s curly ones | **nothing** |
+
+V1 to V3 are one part over from the four above and from the writer's F1 to F4.
+
+#### Findings
+
+6. **Medium. Gate 2 still does not hold: 2 of 3 new breaks pass every test (CHECKLIST 25).** Both are a test whose
+   name or doc comment says more than it checks.
+   - **V1.** `aRetiredKindsLabelIsSemibold` says the label is *heavier than its reason*, but it measures the label
+     alone, drawn with an empty reason. A whole line in semibold passes it, and `eachRetiredKindIsOneLine` only wants
+     more than 150 square points of reason ink, which a heavier reason has.
+   - **V3.** `theTranslationIsBetweenCurlyQuotationMarks` checks that `Quote.quotation` returns curly marks, and that
+     the body draws a mark on each side. A body that writes its own straight marks passes both parts.
+
+   Each needs one small extension in the style the unit already uses. For V1, the reason's ink against the same
+   reason drawn by the test in the caption's weight and in semibold, as the label's is judged. For V3, the marks the
+   body draws against the same two marks drawn by the test curly and straight. **Open.**
+
+**Final states.** Finding 5 is fixed. Finding 6 is open. The third pass's findings 1 to 4 stay fixed, and the first
+two passes' findings keep their final states: 1, 3, 4 and 8 fixed; 2, 5, 6 and 7 answered.
+
+**Checklist items checked**, on the fix commits' diff: 11, 12, 18, 19, 20, 21, 22, 24, 25 (findings 5 and 6), 26 to
+31. No component draws differently, so items 1, 2, 4, 13, 16 and 17 stand as the third pass found them. Items 3, 5 to
+10, 14 and 15 don't apply to display-only components with no JS twin.
+
+**Not checked:** the six fix commits one by one (only the tip was built and tested); the writer's F1 to F4, which I
+did not make again; screenshots, since no component draws differently; VoiceOver; Dynamic Type.
 
 ## Wiring
 
