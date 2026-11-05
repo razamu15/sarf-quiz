@@ -10,13 +10,6 @@ struct ListGroupTests {
         ListRow(title, subtitle: "No weak letters — the foundation.") {}
     }
 
-    /// The pixel a colour is drawn as, read off a 1pt square of it.
-    ///
-    /// Used by: aHairlineSitsBetweenRowsOnly, to tell the hairline from a row.
-    private func swatch(_ color: Color) throws -> RenderedView.Pixel {
-        try RenderedView(Rectangle().fill(color).frame(width: 1, height: 1)).pixel(at: CGPoint(x: 0.5, y: 0.5))
-    }
-
     /// Two rows are twice one row, plus the 1pt hairline between them. In three rows,
     /// the hairlines lie where each row ends, and under the last row is the row, not a
     /// hairline, down to the border.
@@ -27,7 +20,7 @@ struct ListGroupTests {
             .frame(width: 360))
         #expect(abs(two.size.height - (2 * one.size.height + 1)) < 0.5, "\(one.size) \(two.size)")
         #expect(abs(three.size.height - (3 * one.size.height + 2)) < 0.5, "\(one.size) \(three.size)")
-        let (line, raised) = (try swatch(Midad.line), try swatch(Midad.raised))
+        let (line, raised) = (try RenderedView.swatch(Midad.line), try RenderedView.swatch(Midad.raised))
         // Down the middle, clear of the text: 300pt in, past each row's words.
         let rowHeight = one.size.height
         for hairline in [rowHeight + 0.5, 2 * rowHeight + 1.5] {
