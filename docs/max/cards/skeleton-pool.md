@@ -4,7 +4,7 @@
 
 ## Needs the owner
 
-- **Read the page's ten decisions** before S3.1 starts. Decisions 3 (rows are values, not closures), 4 (the setup
+- **Read the page's twenty decisions** before S3.1 starts. Decisions 3 (rows are values, not closures), 4 (the setup
   bar's one shape: a category and a reason) and 9 (dropping a row for the session) shape the most code after them.
 - **Decision 1(c).** The derived nouns a verb makes would sit most truly in SarfCore, beside `derivedNoun`. The default
   puts them on `ConjugationService` from SarfQuiz, because this unit can't add a SarfCore file. Say if you want SarfCore.
@@ -13,7 +13,12 @@
 - **The Home drills never ask Voice.** Their charts are maʿrūf only (`drills.js:52`), so Voice retires in every drill.
   `drills.js:91–93` and `questions.md:188–190` say drills flip half their words to the majhūl. Which is right?
 - **Decision 15.** The iʿrāb row counts the pool's moods, not mabnī, so the first-open plan retires it though its
-  words are marfūʿ or mabnī. Ported as the JS and the spec's table have it.
+  words are marfūʿ (يَنْصُرُ) or mabnī (نَصَرَ). Ported as the JS and the spec's table have it. The page says what
+  counting mabnī would change.
+- **Decision 18.** Chips in case order change one thing a student sees: the mazīd drill's Form row shows II to X,
+  where the JS shows II III IV VI VIII X V VII.
+- **How many Form chips.** The spec caps the Form row at four (`questions.md:32`); the JS shows every form in the pool,
+  eight in the mazīd drill. The page tells S3.2 to port the JS until you decide.
 
 ## What it is
 
@@ -59,14 +64,15 @@ these types, the picture, every field traced to a question, the signatures S3.1�
 | `Rules/Relevance.swift` | live and retired; the setup bar's one shape | dispatch, the setup bar, the quiz run |
 | `Rules/RetiredRule.swift`, `RetirementReason.swift` | what is not asked, and why | the setup bar, the quiz bar |
 | `Rules/QuestionCount.swift` | words or questions, and how many | the setup bar |
-| `Tests/…/WordPoolTests`, `DrawnWordTests`, `DerivedNounTests` | every pool field by name; `Sendable` | |
-| `Tests/…/ParseAxisRuleTests`, `QuestionRuleTests` | every row, against the JS | |
-| `Tests/…/RelevanceTests` | one shape for both kinds of session; `Sendable` | |
+| `Tests/…/WordPoolTests`, `ChartCellSummaryTests`, `DerivedNounSummaryTests`, `DrawnWordTests`, `DerivedNounTests` | every pool field by name, the service included | |
+| `Tests/…/ParseAxisRuleTests`, `QuestionRuleTests` | every row, against the JS; each kind counts its own pool's facts | |
+| `Tests/…/RelevanceTests`, `QuestionCountTests` | one shape for both kinds of session; a count's unit | |
+| `Tests/…/SendableTests` | every pool and rule value is `Sendable` | |
 | `docs/max/skeletons/pool-axes-and-rules.md` | the reading page | you, S3.1–3.3 |
 
 ## Read these first
 
-1. **The page, section f**: ten decisions, then ten smaller ones in a table.
+1. **The page, section f**: ten decisions, then ten shorter ones, each with the JS, the spec and an example.
 2. **`ParseAxisRule.all`**: the five rows as plain values. Check them against `questions.md:30–36`.
 3. **`Relevance.liveCategories` and `retired`**: how the setup bar prints a parse card and the other kinds alike.
 4. **`PoolContents`**: one case per kind of word, so a derived pool has no tenses to ask for.
@@ -80,33 +86,38 @@ these types, the picture, every field traced to a question, the signatures S3.1�
 | A verb's derived nouns: `ConjugationService.derivedNouns(of:)`, written in SarfQuiz, a list in type order | on the pool, as the JS; in SarfCore; no function | yes — S3.1, S4.4 | page §e, decision 1 |
 | A pool's contents: one case per kind of word, each with typed sets | one object of seven sets, as the JS | yes — S3.1–3.3, S4.5 | `PoolContents` |
 | Registry rows are values; their readers switch | closures on the rows, as the JS and `PORT_INVENTORY` §1.5 | yes — S3.2, S3.3 | `ParseAxisRule`, `QuestionRule` |
-| The label is the glossary's, by `JudgementCategory`; the reason is the rule's | both on the row, as the JS; both in the glossary | yes — S3.3, S4.1, S5.5, S6.1, S7.4 | `LiveRule`, `Relevance` |
+| The label is the glossary's, by `JudgementCategory`, in one table the card's rows read too, through `JudgementCategory(axis)`; the reason is the rule's | both on the row, as the JS; both in the glossary; a second table by `ParseAxis` | yes — S3.3, S4.1, S5.5, S6.1, S7.4 | `LiveRule`, `Relevance`, page decision 4 |
 | Relevance decides only; dispatch picks the builder in a switch | a builder on each rule, as the JS; a table of builders | yes — S4.6 | `QuestionRule` |
 | The pool is a `Sendable` value made by a plain synchronous init, with no playable types | an actor; an `async` build that can be cancelled; `playableTypes`, as the JS | yes — S3.1, S5.2 | `WordPool`, decision 6 |
-| The seeded source is SplitMix64, public in SarfQuiz; every set is read in case order | a test-only source; GameplayKit | yes — S3.1, every test that draws | page §e, decision 7 |
+| The seeded source is SplitMix64, public in SarfQuiz, in `Models/` beside `RandomSource` with the app's; every set is read in case order, which reorders the mazīd drill's Form row | a test-only source; GameplayKit; in `Pool/`; the order met, as the JS | yes — S3.1, every test that draws | page §e, decisions 7 and 18 |
 | The fixture: six plans × four quiz types, the JS's own names, with the roots hash | six parse plans only; also the widest pool | yes — S3.1 | decision 8 |
 | The draw takes its requirements as a list; relevance takes the rows dropped for the session | the run filters rows itself; the draw reports each refusal | yes — S3.1, S3.3, S4.7 | `DrawRequirement`, `RetirementReason` |
-| The count carries its unit | an `Int`, with the bar reading the quiz type, as the JS | yes — S3.3, S5.5 | `QuestionCount` |
-| Decisions 11–20 in the page's table: the service on the pool, charts off the plan, no `fromCharts`, no `parse` rule, iʿrāb doesn't count mabnī, no `RootInForm` init, the derived builders draw their own verb, case order, `conjugationSpec`, an internal init | as each row says | yes — S3.1–3.3, S4.4 | page §f |
+| The count carries its unit, and takes the pool alone: `QuestionCount(of: pool)` | an `Int`, with the bar reading the quiz type, as the JS; a function of a pool and a relevance | yes — S3.3, S5.5 | `QuestionCount`, page §e |
+| A rule, a pool and its plan that disagree fail loudly; a question rule for `parse` traps when its category is read | count an empty set and retire the kind, as the JS; a failable init | yes — S3.3 | page §e, `QuestionRule.judgementCategory` |
+| The pool's and the rules' `Sendable` checks are one file with one helper; `RandomSourceTests` keeps its own copy | one internal helper for both, which needs a change to `RandomSourceTests` | no | `SendableTests`, its `FUTURE FIX` |
+| Decisions 11–20 on the page: the service on the pool, charts off the plan, no `fromCharts`, no `parse` rule, iʿrāb doesn't count mabnī, no `RootInForm` init, the derived builders draw their own verb, case order, `conjugationSpec`, an internal init | as each row says | yes — S3.1–3.3, S4.4 | page §f |
 
 ## Proof
 
-- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **112 tests in 20 suites pass** (86 in 14 at the base;
-  26 new). No warnings.
+- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **115 tests in 24 suites pass** (86 in 14 at the base;
+  29 new). No warnings. The one known issue is the base's `FixtureTests`.
 - Each commit tested alone, its tree exported to scratch: `dfad31b` 97 · `5c62b41` 106 · `83a0e8e` 112 · `6c7f9ab`
-  112. `138822a` is the page only.
-- Files: every one the unit changed is new, in `Pool/`, `Rules/`, the package's test folder or `docs/max/skeletons/`,
-  plus this card. `git diff c812716..HEAD -- web-prototype` is empty too.
-- `swift test --package-path <worktree>/ios/Packages/SarfCore`: **250 tests in 51 suites pass**. SarfCore is
-  untouched: `git diff c812716..HEAD -- ios/Packages/SarfCore` is empty.
+  112; after the check, `1fdb5d5` 113 · `2da0b0a` 113 · `0338d73` 114 · `49c5bd9` 115 · `430de0f` 115 (24 suites).
+  `138822a` and `35023ec` are the page only.
+- Files: `unit-files.sh <worktree> c812716` lists 28, every one new, in `Pool/`, `Rules/`, the package's test folder
+  or `docs/max/skeletons/`, plus this card. No `wiring:` commit. `git diff c812716..HEAD -- web-prototype ios/Awzan` is
+  empty too.
+- `swift test --package-path <worktree>/ios/Packages/SarfCore`: **250 tests in 51 suites pass**, with the base's one
+  known issue. SarfCore is untouched: `git diff c812716..HEAD -- ios/Packages/SarfCore` is empty.
 - App tests, `ios/tools/agent-app-test.sh <worktree>` on the agents' simulator: **110 tests in 9 suites pass**,
-  `TEST SUCCEEDED`, at `83a0e8e` and again at `6c7f9ab`. The only warnings are the App Intents metadata tool's, and,
-  on the cold first run, one already in `ChartPickersSection.swift:43` (not this unit's).
+  `TEST SUCCEEDED`, at `83a0e8e`, `6c7f9ab` and again at `35023ec`. The only warnings are the App Intents metadata
+  tool's, and, on the cold first run, one already in `ChartPickersSection.swift:43` (not this unit's).
 - JS untouched. Run anyway: `smoke.mjs` **502 passed, 0 failed**; `export-content.mjs --check` **up to date**.
 - The page's numbers come from scratch runs of the JS, in `$TMPDIR/sprint-skeleton-pool/` (`pools.mjs`,
   `widest.mjs`, `drills.mjs`): the six plans match the spec's table (1,400 · 2,548 · 700 · 2,100 · 300 · 5,396); the
   derived walk gives 141 nouns for each; the widest pool is 537 verbs, 50,978 cells, 137 ms a walk in Node, and 64% of
-  its drawn cells meet both requirements.
+  its drawn cells meet both requirements. After the check, `round2.mjs` there: the first four verbs of the first-open
+  plan are كتب I, كتب II, كتب X, نصر I; the mazīd drill meets its forms as II III IV VI VIII X V VII.
 - My own breaks, one at a time, each put back (the checker's gate 2 is separate):
 
   | break | caught by |
@@ -123,11 +134,17 @@ these types, the picture, every field traced to a question, the signatures S3.1�
   | a derived pool counts its forms as words | `aDerivedNounPoolCountsItsNouns` |
   | a pool's charts are all nine, not the plan's | `itsChartsAreItsPlans` |
   | every row counts as the doer | `aRowCountsAsItsAxis`, `aParseCardTicksItsLiveRows`, `aRowDroppedForTheSessionSaysSo` |
+  | *after the check:* `WordPool.conjugation` renamed `service`, the init's label kept | `WordPoolTests` stops building |
+  | `RetiredRule.judgementCategory` renamed back to `category` | `RelevanceTests` stops building |
+  | `derivedKind` counts chart tenses | `eachKindCountsItsOwnPoolsFacts`, `eachKindIsLiveWhileItsFactVaries` |
+  | `QuestionCount` not `Sendable` | `SendableTests` stops building |
+  | `DerivedNounSummary.forms` renamed | `WordPoolTests`, `DerivedNounSummaryTests` stop building |
 
 **Not checked:** no logic exists, so nothing walks, draws, decides or counts. The fixture is a shape on the page: no
 dump script and no `plan-pools.json` are written. The walk's cost in Swift is not measured. The 7% miss rate in
-decision 9 is arithmetic, not a run. The setup bar's labels don't exist yet (S4.1). The JS numbers are Node on this
-Mac, from scratch scripts.
+decision 9 is arithmetic, not a run. What counting mabnī would do to the six plans (decision 15) is reasoned from the
+rule, not run. The setup bar's labels don't exist yet (S4.1). The JS numbers are Node on this Mac, from scratch
+scripts.
 
 ## Checker found
 
@@ -237,6 +254,9 @@ the unit is `Codable` or has a raw value, so there were no saved keys or raw val
    inside `WordPoolTests` and `RelevanceTests`, not in files of their own. `requireSendable` is now written three
    times: in `RandomSourceTests`, `WordPoolTests` and `RelevanceTests`. The Question and Answer unit grouped its tests
    the same way.
+   Writer: split in `430de0f`, and this unit's two copies are now one, in `SendableTests`. One internal helper can't
+   sit beside `RandomSourceTests`' private copy (an invalid redeclaration), and that file is not this unit's, so the
+   last copy is a `FUTURE FIX`.
 
 **Confirmed, not findings.** The drills' Voice point and decision 15 under *Needs the owner* are both real. The
 comment at `drills.js:51` ("both always have a voice pair to flip to") is stale in the JS too. Decision 9's 7% is
@@ -254,16 +274,21 @@ None. New folders under `Sources/SarfQuiz` are picked up by the package as they 
 
 ## Leaves for later
 
-- **S3.1:** the walk, the draw and `DrawRequirement.isMet`, `derivedNouns(of:)`, the two random sources, the dump
-  script with `plan-pools.json` and its test; and the widest pool's build time on the agents' simulator, on its card.
+- **S3.1:** the walk, the draw and `DrawRequirement.isMet`, `derivedNouns(of:)`, the two random sources (in `Models/`,
+  beside `RandomSource`, so S3.1's brief must name that folder too), the dump script with `plan-pools.json` and its
+  test; and the widest pool's build time on the agents' simulator, on its card.
 - **S3.2:** `ParseAxisRule.row(for:in:using:)`, and its property tests (page, last section). It needs
-  `PronounSlot.mudariEndingClass` public first.
-- **S3.3:** `Relevance(of:droppedForSession:)` and `possibleQuestions(in:relevance:)`.
+  `PronounSlot.mudariEndingClass` public first. The Form row shows every form in the pool, as the JS, until you decide
+  on the spec's cap of four.
+- **S3.3:** `Relevance(of:droppedForSession:)` and `QuestionCount(of:)`. A rule, a pool and its plan that disagree
+  stop with a `preconditionFailure` (page §e lists the three cases).
 - **The quiz run's skeleton:** when to give up on a draw, and which row to drop (default in decision 9); the quiz
   bar's words for `.noWordFitsEveryRow`.
 - **The live recount's skeleton:** whether a replaced walk stops early, from S3.1's number.
-- **S4.1:** a label for every `JudgementCategory`; the doer's is "Who the doer can be" in the spec and "Who the doer
-  is" in the JS and `01-home.md:67`.
+- **S4.1:** one label table, a `switch` over every `JudgementCategory` with no default. The parse card's row labels
+  read it through `JudgementCategory(axis)`, so a row has one label on every screen. The doer's is "Who the doer can
+  be" in the spec and "Who the doer is" in the JS and `01-home.md:67`.
 - **S4.9:** the drills' Voice, above, once you decide.
 - **S3's exit:** the walkthrough of relevance, the pool and dispatch beside their Swift (`IOS_PORT_PLAN.md:401`).
-- No `FUTURE FIX` added.
+- **`FUTURE FIX, one requireSendable`** in `SendableTests.swift`: `RandomSourceTests` has its own private copy. Make
+  one internal and drop the other, in one change to both files. `RandomSourceTests` is not this unit's.
