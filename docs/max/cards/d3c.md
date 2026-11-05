@@ -870,6 +870,8 @@ V1 to V3 are one part over from the four above and from the writer's F1 to F4.
    (V3). Each judges the drawn ink within half the gap between the two drawings, so it is nearer the one wanted and a
    third weight or mark fails too. Both breaks now fail their test and only it, and so do two of my own one part over,
    a bold label and guillemets (*Proof*).
+   **Final: fixed.** I made V1 and V3 again on `615f308` with the same replacements, and each fails its extended test
+   and no other, by the writer's numbers (*Sixth pass*). Three new breaks one part over still pass: finding 7.
 
 **Final states.** Finding 5 is fixed. Finding 6 is open. The third pass's findings 1 to 4 stay fixed, and the first
 two passes' findings keep their final states: 1, 3, 4 and 8 fixed; 2, 5, 6 and 7 answered.
@@ -880,6 +882,97 @@ two passes' findings keep their final states: 1, 3, 4 and 8 fixed; 2, 5, 6 and 7
 
 **Not checked:** the six fix commits one by one (only the tip was built and tested); the writer's F1 to F4, which I
 did not make again; screenshots, since no component draws differently; VoiceOver; Dynamic Type.
+
+### Sixth pass
+
+*On `615f308`, after the fix commits `b06789b` and `d7b0a5b`. Status before the first break: clean. After each break
+and after the last: clean. Logs, diffs and the break script are in `$TMPDIR/sprint-d3c-check6/`, which is
+`/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c-check6/`.*
+
+**Gates re-run.** App tests (`agent-app-test.sh`, `-collect-test-diagnostics never`): **290 tests in 43 suites
+passed**, `** TEST SUCCEEDED **`, as the card says: one test renamed, none added. I did not run SarfCore or SarfQuiz
+again: `git diff 99391e7..HEAD -- ios/Packages web-prototype` is still empty.
+
+**Gate 6, the files.** `unit-files.sh` against `99391e7` lists the same 29 files and the one wiring file as the fifth
+pass: the brief's list and the card's file table. The three commits touch `SetupBarTests.swift`, `QuoteTests.swift`
+and the card, one file each, and each ends with the attribution line. `git diff b1449cb..HEAD -- ios/Awzan` is empty,
+so no component draws differently and the screenshots stand. Both test files are under 200 lines, and each one's first
+line now says what it checks.
+
+**The two tests.**
+- **Names and doc comments.** `aRetiredKindsLabelIsSemiboldAndItsReasonIsNot` checks what its name says, and a little
+  more: the reason must be in the caption's own weight, which its doc comment says. `theTranslationIsBetweenCurlyQuotationMarks`
+  checks that `quotation` returns curly marks, that the body draws a mark on each side between the Arabic and the
+  source, and that the drawn marks have the curly pair's ink. Its `CHOICE:` says more than that: *"the marks' shape is
+  judged by their ink"*. Ink tells how much is drawn, not the shape, and a reversed pair has the same ink (W4,
+  finding 7).
+- **The `CHOICE:` comments are real.** A fixed amount of ink, "only nearer" and pixel by pixel are each a working
+  alternative. One row under *Choices to veto* covers both comments.
+- **The half-gap rule is sound.** On the side of the other drawing it is the same as "nearer". On the far side it fails
+  anything a whole weight or a whole mark away: a regular reason (W1), and the writer's bold label and guillemets. It
+  does not fail code that is fine. On clean code each measure equals its reference exactly (label 78.8, reason 285.7,
+  marks 73.6), because the test draws its references in the same font and at the same pixel phase. A new font moves
+  both sides alike, and the setup bar test fails loudly if semibold and the caption's weight ever draw the same. Two
+  probes moved the quote's translation and each retired line half a point, the worst pixel phase at 3x, and both tests
+  still pass, the quote's band of 4.1 square points included (P1, P2).
+- **One coupling, not a finding.** Each test draws its references in the component's own style (`caption`, `reading`,
+  `inkMuted`). If the owner answers *Needs the owner* 3 with a new style for the reason or the translation, the
+  references must change with it. The failure prints its numbers, so the cause shows.
+
+#### Gate 2: 8 breaks, 5 caught, 3 not
+
+Each break was made alone by `breaks.py`, the full app tests run, and the file put back with `git checkout`.
+
+| # | break | caught by |
+|---|---|---|
+| V1 | a retired kind's reason in semibold too | `aRetiredKindsLabelIsSemiboldAndItsReasonIsNot`: the reason 52.7 off, half the gap 26.3 |
+| V3 | the quote's body puts straight marks round the translation | `theTranslationIsBetweenCurlyQuotationMarks`: the marks 8.2 off, half the gap 4.1 |
+| W1 | a retired kind's reason in regular (400), lighter than the caption's 500 | `aRetiredKindsLabelIsSemiboldAndItsReasonIsNot`: 229.1 against 285.7 |
+| W2 | the label's and the reason's weights swapped | `aRetiredKindsLabelIsSemiboldAndItsReasonIsNot`: the label 12.0 off (half the gap 6.0), the reason 52.7 |
+| W3 | the quote's body draws only the opening curly mark | `theTranslationIsBetweenCurlyQuotationMarks`: the marks do not straddle the middle; ink 17.2 against 73.6 |
+| W4 | the quote's body draws the curly marks reversed, `”…“` | **nothing** |
+| W5 | the retired line's em dash drawn as a hyphen | **nothing** |
+| W6 | the quote's source line's middle dot drawn as a hyphen | **nothing** |
+
+V1 and V3 are the fifth pass's, with the same replacements. W1 to W6 are one part over from them. A reason in medium
+weight is not a break: the caption's own weight is 500, so it draws what is built. W1 is the regular weight instead.
+
+Two probes, which change nothing a reader would see, to learn whether the half-gap rule fails code that is fine:
+
+| # | probe | result |
+|---|---|---|
+| P1 | the quote's translation moved 0.5pt right | every test passes |
+| P2 | each retired line moved 0.5pt right | every test passes |
+
+#### Findings
+
+7. **Medium. Gate 2 still does not hold: 3 of 6 new breaks pass every test (CHECKLIST 25).** Finding 6's two breaks
+   fail now, and so do three one part over. The three that pass are punctuation a component writes itself:
+   - **W4, the marks reversed.** `”` is `“` turned round, so a reversed pair has the curly pair's ink and passes the
+     half-gap rule. The test's `CHOICE:` says the marks' shape is judged by their ink. Only how much ink is judged. No
+     amount of ink can tell a mark's direction. The test needs where the ink sits. One way: compare the two marks the
+     quote draws with the same pair the test draws, pixel by pixel. In the writer's calibration log the two differences
+     have the same x, width and height, and only y differs, by a whole 67pt. Another way: check which half of each
+     mark holds more ink.
+   - **W5 and W6, the separators.** No test looks at the em dash between a retired kind's label and its reason, or at
+     the middle dot between the source's kind and the source. The design draws both (`SetupBar.html`: `<b>Voice</b> —
+     only one voice reachable`; `Quote`'s `CHOICE:` names the dot). The unit's own style catches each: the
+     separator's ink against the same separator drawn by the test, and against a hyphen.
+
+   These three are every glyph the unit's components write themselves (`Quote.swift` 49 and 68, `SetupBar.swift`
+   148), so one more round of tests covers the whole class. **Open.**
+
+**Final states.** Finding 6 is fixed. Finding 7 is open. Finding 5 stays fixed, the third pass's findings 1 to 4
+stay fixed, and the first two passes' findings keep their final states: 1, 3, 4 and 8 fixed; 2, 5, 6 and 7 answered.
+
+**Checklist items checked**, on the fix commits' diff: 11, 18, 19, 20, 21, 22 (the two new `CHOICE:` comments and
+their row; the quote's says more than its test checks: finding 7), 24, 25 (finding 7), 26 to 31. No component draws
+differently, so items 1, 2, 4, 12, 13, 16 and 17 stand as the third pass found them. Items 3, 5 to 10, 14 and 15 don't
+apply to display-only components with no JS twin.
+
+**Not checked:** the writer's G1 (a bold label) and G2 (guillemets), which I did not make again; `b06789b` alone; the
+SarfCore and SarfQuiz suites, since no package file changed; screenshots, since no component draws differently;
+VoiceOver; Dynamic Type.
 
 ## Wiring
 
