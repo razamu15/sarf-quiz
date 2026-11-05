@@ -1,0 +1,51 @@
+// The words the More sections write, kept apart from the views so they can be
+// tested without drawing anything.
+
+extension MoreModel.SettingRow {
+    /// The row's options as the segmented control takes them.
+    ///
+    ///     System · Paper · Night
+    ///
+    /// Used by: the Study section.
+    var segments: [Segment<SettingOption>] {
+        options.map { Segment($0, english: $0.label) }
+    }
+}
+
+extension MoreModel.AppVersion {
+    /// "0.1 (1)": the version, then the build.
+    ///
+    /// Used by: the Version row.
+    var text: String { "\(marketingVersion) (\(buildNumber))" }
+}
+
+/// The sentences and names with nothing of the student's in them.
+///
+/// Used by: the More screen, its sections and the licences page.
+enum MoreCopy {
+    static let screenTitle = "More"
+
+    // Section labels are in sentence case: the design never uses spaced capitals.
+    static let studySection = "Study"
+    static let aboutSection = "About"
+
+    static let licencesRow = "Licences"
+    static let versionRow = "Version"
+    static let versionMissing = "Not recorded in this build"
+    static let licenceMissing = "The licence text is missing from this build."
+
+    /// What the Licences row says under its title.
+    ///
+    ///     Scheherazade New · Newsreader
+    static func licencesSubtitle(_ licences: [MoreModel.FontLicence]) -> String {
+        licences.map(\.family).joined(separator: " · ")
+    }
+
+    // CHOICE: with no version recorded the row stays and says so, rather than
+    // being left out.
+
+    /// What the Version row shows on its right.
+    static func versionValue(_ version: MoreModel.AppVersion?) -> String {
+        version?.text ?? versionMissing
+    }
+}
