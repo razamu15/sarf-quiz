@@ -37,6 +37,15 @@ struct ChipRoleTests {
         #expect(!role.isEnabled)
     }
 
+    /// Practice's iʿrāb group keeps its choice while greyed out; the chosen chip
+    /// looks like the others, not filled.
+    @Test func aChosenChipThatIsDisabledIsNotFilled() {
+        let role = ChipRole.choosing(isSelected: true, isEnabled: false)
+        #expect(role.fill == Midad.raised)
+        #expect(role.englishInk == Midad.inkFaint)
+        #expect(role.borderStyle == StrokeStyle(lineWidth: 1, dash: [4, 3]))
+    }
+
     @Test func aChoosingChipHasNoBoxMarkWordOrStrike() {
         for isSelected in [true, false] {
             for isEnabled in [true, false] {

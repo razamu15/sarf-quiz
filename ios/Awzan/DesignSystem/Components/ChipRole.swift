@@ -22,8 +22,12 @@ enum ChipRole: Equatable {
     /// The chip's background.
     var fill: Color {
         switch self {
+        // CHOICE: a disabled chip is never filled, chosen or not, as the design's
+        // disabled chip wins over its chosen one; filled, its faint label would vanish.
+        // Practice's greyed iʿrāb group keeps its choice this way; Tables never has one.
+        case .choosing(_, isEnabled: false): Midad.raised
         // A selected chip fills with `select`. (`sign` is only for grammar letters.)
-        case .choosing(let isSelected, _): isSelected ? Midad.select : Midad.raised
+        case .choosing(let isSelected, isEnabled: true): isSelected ? Midad.select : Midad.raised
         case .answering(let state, _): state.fill(on: .chip)
         }
     }
