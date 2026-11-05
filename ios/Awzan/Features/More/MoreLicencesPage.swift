@@ -20,16 +20,7 @@ struct MoreLicencesPage: View {
                 ForEach(model.licences) { licence in
                     VStack(alignment: .leading, spacing: Midad.space2) {
                         SectionLabel(licence.family)
-                        if let text = model.text(of: licence) {
-                            Text(text)
-                                .typeStyle(.body)
-                                .foregroundStyle(Midad.ink)
-                                .textSelection(.enabled)
-                        } else {
-                            Text(MoreCopy.licenceMissing)
-                                .typeStyle(.body)
-                                .foregroundStyle(Midad.inkMuted)
-                        }
+                        LicenceText(text: Result { try model.text(of: licence) })
                     }
                 }
             }
@@ -42,6 +33,30 @@ struct MoreLicencesPage: View {
         .navigationTitle(MoreCopy.licencesRow)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Midad.raised, for: .navigationBar)
+    }
+
+    /// The text as it ships, or the sentence saying why there is none.
+    private struct LicenceText: View {
+        /// Nil when the file is missing; an error when it is there but unreadable.
+        let text: Result<String?, Error>
+
+        var body: some View {
+            switch text {
+            case .success(let text?):
+                Text(text)
+                    .typeStyle(.body)
+                    .foregroundStyle(Midad.ink)
+                    .textSelection(.enabled)
+            case .success(nil):
+                Text(MoreCopy.licenceMissing)
+                    .typeStyle(.body)
+                    .foregroundStyle(Midad.inkMuted)
+            case .failure(let error):
+                Text(MoreCopy.licenceUnreadable(error))
+                    .typeStyle(.body)
+                    .foregroundStyle(Midad.inkMuted)
+            }
+        }
     }
 }
 

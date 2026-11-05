@@ -59,4 +59,11 @@ final class MoreWordingTests {
     @Test func aMissingLicenceSaysSo() {
         #expect(MoreCopy.licenceMissing == "The licence text is missing from this build.")
     }
+
+    /// An unreadable one says so too, with the reason, and is not called missing.
+    @Test func anUnreadableLicenceSaysWhy() {
+        let error = CocoaError(.fileReadInapplicableStringEncoding)
+        #expect(MoreCopy.licenceUnreadable(error)
+            == "The licence text in this build could not be read. \(error.localizedDescription)")
+    }
 }

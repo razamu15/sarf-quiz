@@ -129,8 +129,8 @@ final class MoreModelTests {
 
     /// Tapping Licences shows each text as it ships, read from the app.
     @Test func eachLicenceTextIsReadFromTheApp() throws {
-        let scheherazade = try #require(model.text(of: model.licences[0]))
-        let newsreader = try #require(model.text(of: model.licences[1]))
+        let scheherazade = try #require(try model.text(of: model.licences[0]))
+        let newsreader = try #require(try model.text(of: model.licences[1]))
         #expect(scheherazade.hasPrefix("Copyright (c) 1994-2024, SIL Global"))
         #expect(newsreader.hasPrefix("Copyright 2020 The Newsreader Project Authors"))
         for text in [scheherazade, newsreader] {
@@ -139,9 +139,16 @@ final class MoreModelTests {
         }
     }
 
-    @Test func aLicenceFileNotInTheAppHasNoText() {
+    @Test func aLicenceFileNotInTheAppHasNoText() throws {
         let missing = MoreModel.FontLicence(family: "Amiri", licenceFile: "Amiri-OFL.txt", fontFiles: ["Amiri.ttf"])
-        #expect(model.text(of: missing) == nil)
+        #expect(try model.text(of: missing) == nil)
+    }
+
+    /// A file that is in the app but is not text is an error, not a missing
+    /// licence. A font file stands in for it.
+    @Test func aLicenceFileThatIsNotTextIsAnError() {
+        let notText = MoreModel.FontLicence(family: "Newsreader", licenceFile: "Newsreader.ttf", fontFiles: [])
+        #expect(throws: (any Error).self) { try model.text(of: notText) }
     }
 
     // MARK: The version

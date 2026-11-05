@@ -51,9 +51,13 @@ struct MoreModel {
         row.entry.choose(option, in: settings)
     }
 
-    /// The licence as it ships, or nil if the file is missing from the bundle.
-    func text(of licence: FontLicence) -> String? {
+    // CHOICE: a file that is there but unreadable is shown as an error on the
+    // page, neither taken for a missing one nor a reason to stop the app.
+
+    /// The licence as it ships. Nil if the file is missing from the bundle;
+    /// throws if it is there but can't be read as text.
+    func text(of licence: FontLicence) throws -> String? {
         guard let url = bundle.url(forResource: licence.licenceFile, withExtension: nil) else { return nil }
-        return try? String(contentsOf: url, encoding: .utf8)
+        return try String(contentsOf: url, encoding: .utf8)
     }
 }

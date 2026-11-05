@@ -36,6 +36,12 @@ enum MoreCopy {
     static let versionMissing = "Not recorded in this build"
     static let licenceMissing = "The licence text is missing from this build."
 
+    /// What the licences page says for a file that is there but can't be read,
+    /// with the reason, so the file can be named from a screenshot.
+    static func licenceUnreadable(_ error: Error) -> String {
+        "The licence text in this build could not be read. \(error.localizedDescription)"
+    }
+
     /// What the Licences row says under its title.
     ///
     ///     Scheherazade New · Newsreader
