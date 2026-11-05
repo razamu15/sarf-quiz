@@ -140,3 +140,112 @@ extension ChartShape {
         }
     }
 }
+
+/// Whether the past verb's attached subject pronoun is vowelled. Where it is,
+/// the last radical takes a sukūn, so a doubled or hollow verb unfolds:
+///
+///     sakin        مَدَّ  مَدَّا  مَدُّوا      قَالَ  قَالُوا
+///     mutaharrik   مَدَدْتُ  مَدَدْنَا        قُلْتُ  قُلْنَا
+///
+/// A slot with no attached pronoun (3ms, 3fs) counts as sākin.
+///
+/// Used by: PronounSlot.madiEndingClass, and the muḍāʿaf and ajwaf stem tables,
+/// which hold one past stem for each.
+enum MadiEndingClass: Hashable, Sendable {
+    case sakin, mutaharrik
+}
+
+/// Whether the present verb takes iʿrāb. Nūn al-niswa fixes the ending whatever
+/// the mood, so those two slots are mabnī; every other slot is muʿrab:
+///
+///     murab   يَمُدُّ      لَنْ يَمُدَّ        the ending changes with the mood
+///     mabni   يَمْدُدْنَ   لَنْ يَمْدُدْنَ     it never does
+///
+/// The command has no class of its own: it is the majzūm muḍāriʿ without its
+/// prefix, so it reads this one (اُمْدُدْنَ).
+///
+/// Used by: PronounSlot.mudariEndingClass, and the muḍāʿaf stem tables, which
+/// hold one present stem for each.
+enum MudariEndingClass: Hashable, Sendable {
+    case murab, mabni
+}
+
+extension PronounSlot {
+    /// The past ending class of this slot. It depends on the pronoun and nothing
+    /// else.
+    ///
+    /// Used by: the muḍāʿaf and ajwaf engines, to pick a past stem.
+    var madiEndingClass: MadiEndingClass {
+        switch self {
+        case .p3ms: return .sakin
+        case .p3md: return .sakin
+        case .p3mp: return .sakin
+        case .p3fs: return .sakin
+        case .p3fd: return .sakin
+        case .p3fp: return .mutaharrik
+        case .p2ms: return .mutaharrik
+        case .p2md: return .mutaharrik
+        case .p2mp: return .mutaharrik
+        case .p2fs: return .mutaharrik
+        case .p2fd: return .mutaharrik
+        case .p2fp: return .mutaharrik
+        case .p1s:  return .mutaharrik
+        case .p1p:  return .mutaharrik
+        }
+    }
+
+    /// The present ending class of this slot, for the muḍāriʿ and the command.
+    /// It depends on the pronoun and nothing else.
+    ///
+    /// Used by: the muḍāʿaf engine, to pick a present or command stem.
+    ///
+    /// FUTURE FIX: the parse card's iʿrāb row asks whether a muḍāriʿ word is
+    /// mabnī, from SarfQuiz, so this needs a public way in.
+    var mudariEndingClass: MudariEndingClass {
+        switch self {
+        case .p3ms: return .murab
+        case .p3md: return .murab
+        case .p3mp: return .murab
+        case .p3fs: return .murab
+        case .p3fd: return .murab
+        case .p3fp: return .mabni
+        case .p2ms: return .murab
+        case .p2md: return .murab
+        case .p2mp: return .murab
+        case .p2fs: return .murab
+        case .p2fd: return .murab
+        case .p2fp: return .mabni
+        case .p1s:  return .murab
+        case .p1p:  return .murab
+        }
+    }
+
+    /// Whether the muḍāriʿ shows its mood as the last radical's ḥaraka, so the
+    /// three moods look different. True for the five slots with no suffix:
+    ///
+    ///     يَكْتُبُ  يَكْتُبَ  يَكْتُبْ
+    ///
+    /// The rest show it by keeping or dropping a nūn, so naṣb and jazm look
+    /// alike (يَكْتُبَانِ يَكْتُبَا يَكْتُبَا), or never change (يَكْتُبْنَ).
+    ///
+    /// Used by: the nāqiṣ engine, whose weak last radical takes the naṣb fatḥa
+    /// (يَرْمِيَ) and drops in the jazm and the command (يَرْمِ، اِرْمِ).
+    var marksMoodOnLastRadical: Bool {
+        switch self {
+        case .p3ms: return true
+        case .p3md: return false
+        case .p3mp: return false
+        case .p3fs: return true
+        case .p3fd: return false
+        case .p3fp: return false
+        case .p2ms: return true
+        case .p2md: return false
+        case .p2mp: return false
+        case .p2fs: return false
+        case .p2fd: return false
+        case .p2fp: return false
+        case .p1s:  return true
+        case .p1p:  return true
+        }
+    }
+}
