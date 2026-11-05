@@ -103,10 +103,11 @@ and the JS does not. Section d traces each field back to these numbers.
 | 47 | The quiz type column. | have | `store.js:60` | `Question.quizType` |
 | 48 | The category and verdict, one row per parse row. | have | `store.js:70–71` | each verdict's `JudgementCategory` and `isCorrect` |
 | 49 | When it was answered. | have | `store.js:61` | `Answer.answeredAt` |
-| 50 | The whole answer, to show it again and to profile distractors. | have | `store.js:62–66`, `history-and-stats.md:120–121` | `Answer` holds the `Question` |
+| 50 | The whole answer, to show it again and to profile distractors. | have | `store.js:62–66`, `history-and-stats.md:120–121` | `Answer` holds the `Question`; for word options, see 54 |
 | 51 | Confusion pairs: wanted → picked. | have, but not for parse | `queries.js:136` | the right options' keys and `picked`, per verdict |
 | 52 | Streak, this week, accuracy. | have | `queries.js:24–54` | `answeredAt`, `isCorrect`, through the index |
 | 53 | The weakest question, by its label. | have | `queries.js:64–77`, `01-home.md:67` | `JudgementCategory`, through the index |
+| 54 | Which word was each word option: did the student pick the near miss or the far one? | new | `history-and-stats.md:118` (Q21), `TECHNICAL_PLAN` B.3 | `AnswerOption.wordSpec` |
 
 *Row 51:* the JS reads `answer.expected`, which is `null` on a parse answer. So today a parse card adds no confusion
 pairs. With the per-row verdicts here, it can.
@@ -133,9 +134,9 @@ pairs. With the per-row verdicts here, it can.
  │  │   └ .parse(rows: [AxisRow])
  │  │                   └ AxisRow   axis: ParseAxis · selectionRule · options: [AnswerOption]
  │  │                                                                    └ AnswerOption
- │  │                                                                       key: OptionKey · isCorrect · governingParticle?
- │  │                                                                         └ form · tense · irabState · voice
- │  │                                                                           pronounSlot · derivedNounType · word
+ │  │                                                     key: OptionKey · wordSpec? · isCorrect · governingParticle?
+ │  │                                                       └ form · tense · irabState · voice
+ │  │                                                         pronounSlot · derivedNounType · word
  │  └ feedback   Feedback                   readings: [String] · explanation
  ├ given       GivenAnswer
  │   ├ .choice(picked: [OptionKey])
@@ -185,7 +186,7 @@ All in `SarfQuiz/Models/`, one type per file. Lines are the file's whole length.
 | `IrabState.swift` | the iʿrāb row's four answers: raf, nasb, jazm, mabni | 16 |
 | `SelectionRule.swift` | one pick or many | 16 |
 | `OptionKey.swift` | what an option stands for, and how a key is saved | 70 |
-| `AnswerOption.swift` | one option: key, right or not, its particle | 29 |
+| `AnswerOption.swift` | one option: key, the word it is, right or not, its particle | 38 |
 | `AxisRow.swift` | one parse row as offered, and its right keys | 34 |
 | `Prompt.swift` | the five prompt kinds | 35 |
 | `Response.swift` | the three response modes | 21 |
@@ -225,6 +226,7 @@ Tests, in `Tests/SarfQuizTests/`: `QuestionVocabularyTests` (every raw value, an
 | | `options` | 3, 20, 22, 41 |
 | | `correctKeys` *(computed)* | 28, 30, 34, 41, 51 |
 | `AnswerOption` | `key` | 4, 20, 22 |
+| | `wordSpec` | 54 |
 | | `isCorrect` | 3, 22, 30 |
 | | `governingParticle` | 7, 25, 39 |
 | `Feedback` | `readings` | 26, 40 |
@@ -421,6 +423,30 @@ these is free to change now. After S7 ships, each is a migration.
 | 15 | The iʿrāb row's answers are `IrabState`: raf, nasb, jazm, mabni | `Mood?`, with `nil` for mabnī | mabnī is an answer, not an absence |
 | 16 | `grade()` takes a `Submission` (sets, a map by axis) and keeps a `GivenAnswer` (lists in order, a verdict per row) | one type for both | what the screen hands in and what is saved are different shapes |
 
+### 17 · A word option: its spelling alone, or the word it was made from too
+
+- **JS.** A word option is its spelling: `{ ar: 'لَمْ تَنْصُرْ', valueKey: 'تَنْصُرْ' }` (`from-meaning.js:76`,
+  `derived.js:51`). The builder knows the distractor is Form I, present active majzūm, she, and drops it.
+- **Spec.** History's distractor profile asks "did you pick the near miss or the far one?", answerable "only because
+  the Answer embeds the options that were offered" (`history-and-stats.md:118`, Q21). `TECHNICAL_PLAN` B.3 wants
+  "any analysis of *which* wrong option was chosen".
+- **Built.** A word option keeps the cell or derived noun it was made from, as a `WordSpec`:
+  `AnswerOption(key: .word("تُنْصَرُ"), wordSpec: نصر · I · present passive marfūʿ · 3fs, isCorrect: false, …)`.
+  The picked تُنْصَرُ is then the drawn تُنْصَرَ with only its iʿrāb changed: the near miss. A chip has `nil`: its key
+  is already the fact. The right option's `wordSpec` is the question's own.
+- **Why not work it out later.** From the spelling alone, a reader must conjugate the root again and search for
+  تَنْصُرْ. The lexicon may have changed by then. And تَنْصُرْ is two cells (she, and you (m)), so the search can't
+  say which one the builder used.
+- **Alternatives.**
+  - (a) The spelling alone, as the JS has it. The smallest. Q21 is then a search through a lexicon that can change.
+  - (b) An optional `wordSpec` beside the key. **Built.** A word option without one, or a chip with one, can be
+    built; the builders' property tests check neither happens.
+  - (c) In the key itself: `.word("تُنْصَرُ", madeFrom: WordSpec)`. A word can't lose its cell. But every pick then
+    saves a whole `WordSpec` again, and two options spelled alike would have different keys, so "no key repeats"
+    would no longer catch them.
+- **What follows.** With the cell saved, a meaning option's particle could be read off its mood. Decision 3 keeps it
+  as the text shown all the same.
+
 ---
 
 ## Not in this skeleton, and whose it is
@@ -434,4 +460,5 @@ these is free to change now. After S7 ships, each is a migration.
   `JudgementCategory` for its category column.
 - **Property tests the builders owe:** every row's chips are its axis's kind; no key repeats in a row or a choice;
   every row and choice has at least one right option; a card has every live axis, in card order; each category
-  pairs with its one prompt kind and response mode.
+  pairs with its one prompt kind and response mode; every word option has a `wordSpec` and no chip has one, and the
+  right option's is the question's.

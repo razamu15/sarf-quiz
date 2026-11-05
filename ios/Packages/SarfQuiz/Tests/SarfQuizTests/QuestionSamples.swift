@@ -1,7 +1,8 @@
 // Five sample questions, one per prompt kind and covering every response mode, with the JSON each is saved as.
 //
-// The words are real cells of نصر and خرج. The options, readings and
-// explanations are written by hand: these pin the saved shape, not a builder.
+// The words are real cells and derived nouns of نصر and خرج, and so is every
+// word option. The options, readings and explanations are written by hand: these
+// pin the saved shape, not a builder.
 
 import SarfCore
 import Testing
@@ -18,14 +19,31 @@ enum QuestionSamples {
         try #require(ChartShape(tense: tense, voice: voice, mood: mood))
     }
 
-    /// An option with no particle before it.
-    static func option(_ key: OptionKey, _ isCorrect: Bool) -> AnswerOption {
-        AnswerOption(key: key, isCorrect: isCorrect, governingParticle: nil)
+    /// One chart cell of a root in the lexicon: نصر, Form I, present active marfūʿ, 3fs.
+    static func cell(_ rootKey: String, _ form: VerbForm, _ tense: Tense, _ voice: Voice, _ mood: Mood?,
+                     _ slot: PronounSlot) throws -> WordSpec {
+        WordSpec(root: try root(rootKey), form: form,
+                 position: .chartCell(shape: try chart(tense, voice, mood), slot: slot))
     }
 
-    /// A meaning option whose verb is governed by `particle`.
-    static func governed(_ key: OptionKey, _ isCorrect: Bool, by particle: String) -> AnswerOption {
-        AnswerOption(key: key, isCorrect: isCorrect, governingParticle: particle)
+    /// One derived noun of a root in the lexicon: خرج, Form X, ism mafʿūl.
+    static func derivedNoun(_ rootKey: String, _ form: VerbForm, _ type: DerivedNounType) throws -> WordSpec {
+        WordSpec(root: try root(rootKey), form: form, position: .derivedNoun(type: type))
+    }
+
+    /// An option whose key says what it is: a chip, a noun type, a form.
+    static func option(_ key: OptionKey, _ isCorrect: Bool) -> AnswerOption {
+        AnswerOption(key: key, wordSpec: nil, isCorrect: isCorrect, governingParticle: nil)
+    }
+
+    /// A word option made from `spec`, with no particle before it.
+    static func word(_ text: String, _ isCorrect: Bool, from spec: WordSpec) -> AnswerOption {
+        AnswerOption(key: .word(text), wordSpec: spec, isCorrect: isCorrect, governingParticle: nil)
+    }
+
+    /// A meaning option made from `spec`, its verb governed by `particle`.
+    static func governed(_ text: String, _ isCorrect: Bool, from spec: WordSpec, by particle: String) -> AnswerOption {
+        AnswerOption(key: .word(text), wordSpec: spec, isCorrect: isCorrect, governingParticle: particle)
     }
 
     // MARK: parse · word prompt · parse response
@@ -34,8 +52,7 @@ enum QuestionSamples {
     static func parseCard() throws -> Question {
         Question(
             category: .parse,
-            wordSpec: WordSpec(root: try root("نصر"), form: .i,
-                               position: .chartCell(shape: try chart(.mudari, .malum, .raf), slot: .p3fs)),
+            wordSpec: try cell("نصر", .i, .mudari, .malum, .raf, .p3fs),
             prompt: .word(text: "تَنْصُرُ", gloss: "to help"),
             response: .parse(rows: [
                 AxisRow(axis: .form, selectionRule: .one, options: [
@@ -79,8 +96,7 @@ enum QuestionSamples {
     static func produce() throws -> Question {
         Question(
             category: .produce,
-            wordSpec: WordSpec(root: try root("نصر"), form: .i,
-                               position: .chartCell(shape: try chart(.mudari, .malum, .nasb), slot: .p3ms)),
+            wordSpec: try cell("نصر", .i, .mudari, .malum, .nasb, .p3ms),
             prompt: .spec(gloss: "to help"),
             response: .typed(acceptedWord: "يَنْصُرَ"),
             feedback: Feedback(readings: ["he will not help"],
@@ -97,16 +113,16 @@ enum QuestionSamples {
 
     /// "she will not be helped": لَنْ تُنْصَرَ. Two options carry a particle.
     static func fromMeaning() throws -> Question {
-        Question(
+        let drawn = try cell("نصر", .i, .mudari, .majhul, .nasb, .p3fs)
+        return Question(
             category: .fromMeaning,
-            wordSpec: WordSpec(root: try root("نصر"), form: .i,
-                               position: .chartCell(shape: try chart(.mudari, .majhul, .nasb), slot: .p3fs)),
+            wordSpec: drawn,
             prompt: .meaning(reading: "she will not be helped"),
             response: .choice(selectionRule: .one, options: [
-                governed(.word("تَنْصُرْ"), false, by: "لَمْ"),
-                option(.word("نُصِرَتْ"), false),
-                governed(.word("تُنْصَرَ"), true, by: "لَنْ"),
-                option(.word("تُنْصَرُ"), false),
+                governed("تَنْصُرْ", false, from: try cell("نصر", .i, .mudari, .malum, .jazm, .p3fs), by: "لَمْ"),
+                word("نُصِرَتْ", false, from: try cell("نصر", .i, .madi, .majhul, nil, .p3fs)),
+                governed("تُنْصَرَ", true, from: drawn, by: "لَنْ"),
+                word("تُنْصَرُ", false, from: try cell("نصر", .i, .mudari, .majhul, .raf, .p3fs)),
             ]),
             feedback: Feedback(readings: ["she will not be helped"],
                                explanation: #"تُنْصَرَ — "she will not be helped": فِعْل مُضَارِع مَجْهُول مَنْصُوب, هِيَ (she), as in لَنْ تُنْصَرَ — لَنْ negates the future. From نَصَرَ يَنْصُرُ."#))
@@ -116,10 +132,14 @@ enum QuestionSamples {
         + #""feedback":{"explanation":"تُنْصَرَ — \"she will not be helped\": فِعْل مُضَارِع مَجْهُول مَنْصُوب, هِيَ (she), as in لَنْ تُنْصَرَ — لَنْ negates the future. From نَصَرَ يَنْصُرُ.","readings":["she will not be helped"]},"#
         + #""prompt":{"meaning":{"reading":"she will not be helped"}},"#
         + #""response":{"choice":{"options":["#
-        + #"{"governingParticle":"لَمْ","isCorrect":false,"key":{"word":"تَنْصُرْ"}},"#
-        + #"{"isCorrect":false,"key":{"word":"نُصِرَتْ"}},"#
-        + #"{"governingParticle":"لَنْ","isCorrect":true,"key":{"word":"تُنْصَرَ"}},"#
-        + #"{"isCorrect":false,"key":{"word":"تُنْصَرُ"}}"#
+        + #"{"governingParticle":"لَمْ","isCorrect":false,"key":{"word":"تَنْصُرْ"},"#
+        + #""wordSpec":{"bab":"au","form":"I","position":{"chartCell":{"shape":{"mood":"jazm","tense":"mudari","voice":"malum"},"slot":"3fs"}},"rootKey":"نصر","verbType":"salim"}},"#
+        + #"{"isCorrect":false,"key":{"word":"نُصِرَتْ"},"#
+        + #""wordSpec":{"bab":"au","form":"I","position":{"chartCell":{"shape":{"mood":null,"tense":"madi","voice":"majhul"},"slot":"3fs"}},"rootKey":"نصر","verbType":"salim"}},"#
+        + #"{"governingParticle":"لَنْ","isCorrect":true,"key":{"word":"تُنْصَرَ"},"#
+        + #""wordSpec":{"bab":"au","form":"I","position":{"chartCell":{"shape":{"mood":"nasb","tense":"mudari","voice":"majhul"},"slot":"3fs"}},"rootKey":"نصر","verbType":"salim"}},"#
+        + #"{"isCorrect":false,"key":{"word":"تُنْصَرُ"},"#
+        + #""wordSpec":{"bab":"au","form":"I","position":{"chartCell":{"shape":{"mood":"raf","tense":"mudari","voice":"majhul"},"slot":"3fs"}},"rootKey":"نصر","verbType":"salim"}}"#
         + #"],"selectionRule":"one"}},"#
         + #""wordSpec":{"bab":"au","form":"I","position":{"chartCell":{"shape":{"mood":"nasb","tense":"mudari","voice":"majhul"},"slot":"3fs"}},"rootKey":"نصر","verbType":"salim"}}"#
 
@@ -127,15 +147,16 @@ enum QuestionSamples {
 
     /// The ism mafʿūl of اِسْتَخْرَجَ: مُسْتَخْرَج, one vowel from its ism fāʿil.
     static func derivedPick() throws -> Question {
-        Question(
+        let drawn = try derivedNoun("خرج", .x, .ismMaful)
+        return Question(
             category: .derivedPick,
-            wordSpec: WordSpec(root: try root("خرج"), form: .x, position: .derivedNoun(type: .ismMaful)),
+            wordSpec: drawn,
             prompt: .derivedRequest(verb: "اِسْتَخْرَجَ", gloss: "to extract"),
             response: .choice(selectionRule: .one, options: [
-                option(.word("مُسْتَخْرِج"), false),
-                option(.word("مُسْتَخْرَج"), true),
-                option(.word("اِسْتِخْرَاج"), false),
-                option(.word("مُخْرَج"), false),
+                word("مُسْتَخْرِج", false, from: try derivedNoun("خرج", .x, .ismFail)),
+                word("مُسْتَخْرَج", true, from: drawn),
+                word("اِسْتِخْرَاج", false, from: try derivedNoun("خرج", .x, .masdar)),
+                word("مُخْرَج", false, from: try derivedNoun("خرج", .iv, .ismMaful)),
             ]),
             feedback: Feedback(readings: ["that which is extracted"],
                                explanation: "مُسْتَخْرَج is the اسْم مَفْعُول of اِسْتَخْرَجَ يَسْتَخْرِجُ."))
@@ -145,10 +166,14 @@ enum QuestionSamples {
         + #""feedback":{"explanation":"مُسْتَخْرَج is the اسْم مَفْعُول of اِسْتَخْرَجَ يَسْتَخْرِجُ.","readings":["that which is extracted"]},"#
         + #""prompt":{"derivedRequest":{"gloss":"to extract","verb":"اِسْتَخْرَجَ"}},"#
         + #""response":{"choice":{"options":["#
-        + #"{"isCorrect":false,"key":{"word":"مُسْتَخْرِج"}},"#
-        + #"{"isCorrect":true,"key":{"word":"مُسْتَخْرَج"}},"#
-        + #"{"isCorrect":false,"key":{"word":"اِسْتِخْرَاج"}},"#
-        + #"{"isCorrect":false,"key":{"word":"مُخْرَج"}}"#
+        + #"{"isCorrect":false,"key":{"word":"مُسْتَخْرِج"},"#
+        + #""wordSpec":{"form":"X","position":{"derivedNoun":{"type":"ismFail"}},"rootKey":"خرج","verbType":"salim"}},"#
+        + #"{"isCorrect":true,"key":{"word":"مُسْتَخْرَج"},"#
+        + #""wordSpec":{"form":"X","position":{"derivedNoun":{"type":"ismMaful"}},"rootKey":"خرج","verbType":"salim"}},"#
+        + #"{"isCorrect":false,"key":{"word":"اِسْتِخْرَاج"},"#
+        + #""wordSpec":{"form":"X","position":{"derivedNoun":{"type":"masdar"}},"rootKey":"خرج","verbType":"salim"}},"#
+        + #"{"isCorrect":false,"key":{"word":"مُخْرَج"},"#
+        + #""wordSpec":{"form":"IV","position":{"derivedNoun":{"type":"ismMaful"}},"rootKey":"خرج","verbType":"salim"}}"#
         + #"],"selectionRule":"one"}},"#
         + #""wordSpec":{"form":"X","position":{"derivedNoun":{"type":"ismMaful"}},"rootKey":"خرج","verbType":"salim"}}"#
 
@@ -158,7 +183,7 @@ enum QuestionSamples {
     static func derivedKind() throws -> Question {
         Question(
             category: .derivedKind,
-            wordSpec: WordSpec(root: try root("نصر"), form: .i, position: .derivedNoun(type: .ismFail)),
+            wordSpec: try derivedNoun("نصر", .i, .ismFail),
             prompt: .derivedWord(text: "نَاصِر", gloss: "to help"),
             response: .choice(selectionRule: .one, options: [
                 option(.derivedNounType(.masdar), false),

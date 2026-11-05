@@ -73,6 +73,23 @@ struct AnswerStorageTests {
             given: #"{"choice":{"picked":[{"word":"تُنْصَرُ"}]}}"#, isCorrect: false, question: Samples.fromMeaningJSON))
     }
 
+    /// Which distractor was picked reads off the saved answer alone: تُنْصَرُ is
+    /// the drawn cell with only its iʿrāb changed, the near miss.
+    @Test func aPickedWordSaysWhichCellItWas() throws {
+        let saved = answerJSON(given: #"{"choice":{"picked":[{"word":"تُنْصَرُ"}]}}"#,
+                               isCorrect: false, question: Samples.fromMeaningJSON)
+        let answer = try SavedJSON.decode(Answer.self, from: saved)
+        guard case .choice(let picked) = answer.given, case .choice(_, let options) = answer.question.response else {
+            Issue.record("a meaning answer is a choice"); return
+        }
+        let pickedOption = try #require(options.first { $0.key == picked.first })
+        let drawn = answer.question.wordSpec
+        #expect(pickedOption.wordSpec?.mood == .raf)
+        #expect(pickedOption.wordSpec?.voice == drawn.voice)
+        #expect(pickedOption.wordSpec?.slot == drawn.slot)
+        #expect(options.first(where: \.isCorrect)?.wordSpec == drawn)
+    }
+
     @Test func aRightChoiceAnswerIsSavedLikeThis() throws {
         let answer = Answer(question: try Samples.derivedKind(),
                             given: .choice(picked: [.derivedNounType(.ismFail)]),
