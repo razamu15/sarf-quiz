@@ -142,38 +142,61 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 **DesignSystem/**
 
 - `BidiText.swift` · 29 — Helpers for mixing Arabic and English in one line without the letters reordering.
-- `DesignSystemGallery.swift` · 253 — A developer page showing every text style, colour, shadow and family of components on one scrollable screen, for checking them by eye (in Night mode, or at the largest text size). It is not part of the real app.
+- `DesignSystemGallery.swift` · 258 — A developer page showing every text style, colour, shadow and family of components on one scrollable screen, for checking them by eye (in Night mode, or at the largest text size). It is not part of the real app.
 
 **DesignSystem/Components/**
 
 - `AnswerCrossFade.swift` · 40 — The 120ms cross-fade between an answer's states, dropped under reduced motion.
+- `AnswerDiff.swift` · 131 — A typed answer that missed, stacked over the right word, with the first letter they differ at marked.
 - `AnswerOptionButton.swift` · 224 — One answer to a choice question, full width and at least 60pt tall: English leading, Arabic trailing.
 - `AnswerPicking.swift` · 50 — Whether a set of answers takes one pick or several, and so whether each answer shows a tick box.
+- `AnswerSheet.swift` · 269 — The feedback that rises from the bottom once a question is graded: the verdict, the word explained, and Continue.
 - `AnswerState+VerdictText.swift` · 19 — How an answer's verdict word is printed: after the label before it, or on its own.
 - `AnswerState.swift` · 192 — The six states an answer option or an answer chip can be in, and the look of each.
 - `AxisGroup.swift` · 124 — One axis of a chart or a parse: its label, its chips in a wrapping row, and an optional hint.
 - `AxisLevel.swift` · 21 — Whether a group of chips stands on its own, or belongs to the group above it.
 - `AxisStack.swift` · 32 — The column of axis groups that both the chart scope and the parse card are.
+- `ChartScope.swift` · 94 — Practice's three chart axes (Tense, Iʿrāb under it, Voice) and the count of charts they add up to.
+- `ChartScopeAxis.swift` · 38 — One axis of Practice's chart scope as drawn: its label, its note and hint, whether it applies, and its chips.
+- `ChartScopeChip.swift` · 24 — One chip of a chart-scope axis: what it says, whether it is chosen, and what a tap does.
 - `Chip.swift` · 187 — The chip: a bilingual button in a wrapping row, for choosing from a set where every option stays visible, or for answering one row of a parse card.
 - `ChipRole.swift` · 177 — What a chip is doing, choosing from a set or answering a question, and the look each gives it.
+- `DrillCard.swift` · 127 — The card for one drill: what it is, how long, what it asks, and the button that starts it.
 - `FlowLayout.swift` · 70 — A layout that places items left to right and wraps onto the next line when the line is full.
+- `FullTablePeek.swift` · 121 — The whole chart, peeked at over the quiz from the answer sheet, and closed back to the question.
 - `Hint.swift` · 61 — The muted line under a control that says why it is the way it is.
+- `ListGroup.swift` · 69 — A bordered group of list rows on the raised surface, with a hairline between each row.
+- `ListRow.swift` · 95 — One tappable row of a list group: a title with an optional Arabic name, a line under it, and a chevron.
 - `Meter.swift` · 86 — A thin bar that fills from 0 to 1: an accuracy beside its number.
 - `MidadButton.swift` · 179 — The button styles. Use one primary button per screen.
+- `ParadigmGrid.swift` · 304 — A whole conjugation chart at a glance: three columns read right to left, a cell per pronoun.
 - `ParadigmList.swift` · 97 — The conjugation table as a vertical list: one row per pronoun, with the word on the right.
 - `ParseAxes.swift` · 66 — The parse card's answer area: one labelled row of answer chips per axis, before Check.
 - `ParseChip.swift` · 31 — One chip of a parse row before Check: what it says, whether it is picked, and what a tap does.
 - `ParseRow.swift` · 32 — One row of the parse card as drawn: its label, its note, where it sits, how it is picked, and its chips.
 - `Pill.swift` · 89 — A read-only capsule naming one fact: a step of a recipe, a question kind, a count.
+- `PromptCard.swift` · 233 — The raised card at the top of a question: the subject being asked about, in one of five layouts.
+- `QuizBar.swift` · 169 — The bar above a quiz: the way out, where you are, and how many.
+- `Quote.swift` · 89 — A short quotation set as type alone: the Arabic, its translation, and where it comes from.
+- `RetiredQuestionKind.swift` · 20 — A question kind a Practice setup no longer asks, and the reason, both in the rule's own words.
 - `RootTiles.swift` · 116 — A root shown as three separate letter tiles, with the first letter on the right.
+- `RunningText.swift` · 139 — An English sentence with Arabic words inside it, each Arabic run isolated and set in the Arabic face.
+- `ScreenTitle.swift` · 65 — A tab's title in the serif, with an optional Arabic name beside it.
 - `SectionLabel.swift` · 79 — The small muted label above a group of controls ("Form", "Tense", "Voice").
 - `SegmentedRow.swift` · 211 — A row of segments where exactly one is selected, for choosing between a few fixed options (tense, voice, mood).
+- `SetupBar.swift` · 179 — Practice's pinned bar: what this setup asks and how much of it there is, how many to play, and Start.
+- `SetupBarAsks.swift` · 28 — What a Practice setup will ask: the question kinds that are live, or a line saying none is.
+- `SheetSurface.swift` · 63 — The raised panel that rises from the bottom of the quiz: the answer sheet's and the table peek's.
 - `SignText.swift` · 128 — Arabic with the letters that carry the grammar coloured `sign`, after the answer.
+- `StatFigure.swift` · 20 — One number of the stat strip and what it counts: `5` · `day streak`.
+- `StatStrip.swift` · 140 — Home's stats card: streak, this week and accuracy, and the weakest question under them.
+- `StatStripContent.swift` · 13 — What the stat strip shows: a student's numbers, or a line saying there are none yet.
 - `TickBox.swift` · 145 — The square before an answer on a set that takes several picks: empty, or ticked once picked.
 - `TypedAnswerBox.swift` · 41 — The typed answer's box: the Arabic centred, right to left, in one of the field's four looks.
 - `TypedAnswerField.swift` · 111 — The field a student types a fully vowelled Arabic word into, and its verdict once checked.
 - `TypedAnswerLook.swift` · 77 — The four looks of the typed-answer field: idle, focused, and right or wrong once checked.
 - `VerdictMark.swift` · 72 — The ✓ and ✕ that say right or wrong, each in its own colour.
+- `WeakestQuestion.swift` · 30 — The stat strip's second row: the question a student gets wrong most, and how often they get it right.
 - `WordBar.swift` · 130 — The bar at the top of Tables. It is either a search field, or shows the chosen verb.
 
 **DesignSystem/Gallery/**
@@ -181,6 +204,8 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `AnswerBench.swift` · 184 — The gallery's pages for the answer components: options, chips and axis groups, the parse card, the typed answer.
 - `AnswerStateSwatch.swift` · 76 — A sample of one answer state on one surface, for checking AnswerState's looks by eye.
 - `GalleryBench.swift` · 22 — One family of components on the design-system gallery, under one title.
+- `PracticeHomeBench.swift` · 277 — The gallery's pages for the Practice and Home components: chart scope, setup bar, stats, drills, list rows, quote, titles.
+- `QuizComponentsBench.swift` · 268 — The gallery's pages for the quiz's components: the bar, the prompt card, the answer sheet, the diff, the grid and the peek.
 - `SharedPiecesBench.swift` · 86 — The gallery's bench for the pieces every screen shares: answer states, pills, meters, the sign, hints, labels, the small buttons and the small segmented row.
 - `TablesComponentsBench.swift` · 74 — The gallery's bench for the components the Tables screen uses.
 - `TypedAnswerSample.swift` · 29 — One typed-answer field for the gallery and the tests, holding its own word and focus.
@@ -332,45 +357,69 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 - `AnswerBenchTests.swift` · 15 — The answer components' gallery pages: the names scripts pass to show each one alone.
 - `AnswerCrossFadeTests.swift` · 24 — The answer's cross-fade: 120ms for an answer, nothing under reduced motion or for a chip that is choosing.
+- `AnswerDiffTests.swift` · 100 — The typed-answer diff: which cluster is marked on each line, the tint behind it, and each line's label in its mark's colour.
 - `AnswerOptionButtonTests.swift` · 191 — What an answer option decides and prints: a button only until graded, its particle red only once graded, its fill, lift, mark, box, strike and word, its lone Arabic on the right, its 60pt.
 - `AnswerPickingTests.swift` · 38 — Whether an answer shows a tick box, and what VoiceOver calls it, on a one-pick or a many-pick set.
+- `AnswerSheetTests.swift` · 137 — The answer sheet: the readings line, the tips and their one lightbulb, the verdict's mark and colour, Full table, the diff slot.
 - `AnswerStateTests.swift` · 136 — The six answer states: which one an answer is in, and the look of each on an option and on a chip. The expected looks are bundle.css's option and chip states.
 - `AnswerStateVerdictTextTests.swift` · 18 — How an answer's verdict word is printed: `· missed` after a label, `missed` alone.
 - `AppModelMoreTests.swift` · 34 — How the app makes the More tab's model: from its own settings, so what More saves is what the rest of the app reads. Nothing here draws anything.
 - `AppModelTests.swift` · 138 — The app's shared model: the verbs it loads, which types are playable, and the tabs. Nothing here draws anything.
 - `AppRootLaunchTabTests.swift` · 53 — The names AWZAN_TAB accepts, and the tab each opens. Nothing here draws anything.
 - `AxisGroupTests.swift` · 66 — What an axis group draws: an `under` group sits 22pt in, behind a 2pt rule in `line` 8pt from the edge; a graded row's mark; a hint under the chips.
+- `ChartScopeTests.swift` · 165 — What the chart scope draws: chips disabled in place with their choice shown, Tense, Iʿrāb behind its rule, then Voice, every chip, the note, the hint, the count and its words.
 - `ChipRoleTests.swift` · 124 — The chip's two roles: choosing keeps the look Tables' chips have always had; answering takes the six answer states on the chip surface, with a tick box on a many row.
 - `ChipTests.swift` · 100 — What a chip draws: 40pt high in every role, a tick box on a many row before grading, its verdict after the label once graded and in the mark's colour, a wrong pick's strike, and a chip the set lacks dimmed.
 - `DesignSystemGalleryTests.swift` · 63 — The design-system gallery's pages: the names AWZAN_GALLERY accepts, and what each page shows. Nothing here draws anything.
+- `DrillCardTests.swift` · 116 — What a drill card draws: every text it is given, top to bottom in order, the title's Arabic beside it, a filled Start that a reason disables, the reason under it, and both pills.
+- `FullTablePeekTests.swift` · 27 — The table peek: its heading, the citation then which chart, and the dimmed quiz that goes back when tapped.
 - `HistoryContainer.swift` · 67 — An empty saved history in memory, and the words its tests file verdicts under.
 - `HistorySchemaTests.swift` · 112 — The saved history's stored names: its version, its entities, every column and every link, typed out.
 - `HistoryStoreTests.swift` · 111 — The three saved records in a store: a parse card's five rows share one answer, a raw-value column can be queried, and deleting cascades.
+- `ListGroupTests.swift` · 50 — What a list group draws: a bordered raised box, with one hairline across between each two rows and none after the last.
+- `ListRowTests.swift` · 54 — What a list row draws: at least 64pt high, its subtitle under the title, its Arabic after the title, and a faint chevron at its right edge.
 - `MeterWeightTests.swift` · 24 — The meter's two weights: how tall each is, and what fills it.
 - `MidadButtonStyleTests.swift` · 85 — The button kinds' sizes and colours: which are full width, how tall each is, which is a link, and each one's label, fill and border, enabled and disabled.
 - `MoreModelTests.swift` · 174 — The More model: which settings rows it lists, what choosing does, the fonts' licences and the version. Nothing here draws anything; each control's taps are checked here instead.
 - `MoreStudySectionTests.swift` · 53 — The Study section's segmented controls: what each shows selected, and what a tap on a segment saves. Nothing here draws anything.
 - `MoreWordingTests.swift` · 78 — The words and options the More sections write: the labels, a row's segments, the Licences subtitle and the version.
 - `PackageLinkTests.swift` · 21 — The packages the app's tests import are linked into the tests as well as the app, so each one is a framework of its own that both load.
+- `ParadigmGridLayoutTests.swift` · 55 — The paradigm grid's two layouts: rows, spans, where the person changes, and where each cell goes.
+- `ParadigmGridTests.swift` · 169 — What the paradigm grid draws: a cell's fill, its columns, heads, rules and span, a hit outlined in select, never the sign.
 - `ParseAxesTests.swift` · 53 — What the parse card draws: each row's chips take the row's picking, so a many row has its tick boxes from the first draw; a row's note follows its label; an under row sits in behind its rule.
 - `ParseChipTests.swift` · 12 — A parse chip's state before Check, worked out from whether it is picked.
 - `PillTests.swift` · 18 — The pill's height: 30pt with its Arabic or without, so a row of pills is even.
+- `PixelShare.swift` · 64 — How much of a drawn view, or of one part of it, is one colour, for looks whose colour a blended text edge can also make.
+- `PracticeHomeBenchTests.swift` · 15 — The Practice and Home components' gallery pages: the names scripts pass to show each one alone.
+- `PromptCardTests.swift` · 92 — The prompt card's two sizes, the derived verb's and the root tiles' sizes, and the rule that no letter on it is the sign's red.
+- `QuizBarTests.swift` · 103 — What the quiz bar draws: the ticks in their fills, left to right, the count, no right or wrong; the endless score; its height.
+- `QuizBarTickTests.swift` · 40 — The quiz bar's ticks: done, now and upcoming by place, never right or wrong.
+- `QuizComponentsBenchTests.swift` · 27 — The quiz components' gallery pages: the names scripts pass to show each one alone.
+- `QuoteTests.swift` · 131 — What a quote draws: the Arabic, then its translation between curly quotation marks, then the source's kind and the source, centred, with no box.
 - `RenderedView.swift` · 85 — A view drawn offscreen, for the few tests that check what a view draws.
 - `RenderedViewArea.swift` · 35 — How much of a drawn view is one colour, for finding a filled box or a line of faint text.
+- `RenderedViewBounds.swift` · 43 — Where one colour sits in a drawn view, for finding which side a part is on and how far it reaches.
+- `RenderedViewDifference.swift` · 40 — Where two drawings of one view differ, for finding where a part is drawn and that it is drawn at all.
 - `RenderedViewRuns.swift` · 36 — The longest unbroken stretch of one colour across a drawn view, for finding a struck line.
 - `RenderedViewSpan.swift` · 36 — Where across a drawn view one colour is found, for finding where a rule or a word sits.
+- `RenderedViewSwatch.swift` · 18 — The pixel a colour is drawn as, for checking what one point of a drawn view shows.
 - `RootTileSizeTests.swift` · 12 — Which root tiles cast a shadow: the small ones in a list row lie flat.
+- `RunningTextTests.swift` · 106 — Where RunningText finds the Arabic in an English sentence, and that each run it finds is isolated, in the Arabic ink and size.
 - `SavedPlanReplayTests.swift` · 43 — A saved plan replayed against what the app plays: the app says which verb types are playable, and SarfQuiz decides what the replay keeps.
 - `SavedSessionTests.swift` · 44 — A saved session: its kind kept as its raw value, its plan kept as the plan's own JSON.
 - `SavedVerdictTests.swift` · 76 — A verdict's index row: each fact of the word, the quiz type and the category, saved as its raw value.
+- `ScreenTitleTests.swift` · 28 — What a screen title draws: the English in ink, and its Arabic after it in muted ink.
 - `SectionLabelTests.swift` · 24 — What a section label draws at its far end: the verdict mark, in its colour.
 - `SegmentedRowSizeTests.swift` · 25 — The segmented row's two sizes: the regular row fills the width; the small one sits beside a label at its own width.
 - `SegmentedRowTests.swift` · 30 — What a segmented row draws: the selected segment lifts off its track.
 - `SettingOptionsTests.swift` · 99 — Each setting's choices and their labels, and reading and writing a setting by option without knowing its type. Nothing here draws anything.
 - `SettingsTests.swift` · 158 — The settings: what they start as, what is saved, and what the content gate makes of them. Nothing here draws anything.
+- `SetupBarAsksTests.swift` · 12 — What a setup asks decides whether it can start: only a setup with a live kind can.
+- `SetupBarTests.swift` · 185 — What the setup bar draws: a tick per live kind or the nothing line, a semibold label and a lighter reason per retired kind, the count's place, the small length row, Start, and their order.
 - `ShadowLayers.swift` · 43 — A shadow's layers as plain values, so a test can say which shadow a look casts.
 - `SharedPiecesBenchTests.swift` · 13 — The shared pieces' gallery bench: the name scripts pass to show it alone.
 - `SignTextTests.swift` · 60 — Which letters SignText colours: whole grapheme clusters, by their place in the text.
+- `StatStripTests.swift` · 143 — What the stat strip holds and draws: each number over its words in its column, the hairline and the weakest row in order when there is one, its meter, and the empty strip.
 - `TablesRig.swift` · 43 — A Tables model built on the real lexicon and the bundled corpus, for the Tables tests.
 - `TablesSearchTests.swift` · 139 — The Tables search: which verbs it lists, in what order, and what a row says.
 - `TablesSelectionTests.swift` · 324 — The Tables choices: the verb, its form, the three pickers, the passive, and the table that waits for its button.
@@ -380,4 +429,4 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `TypedAnswerLookTests.swift` · 46 — The typed-answer field's four looks: which one it is in, and the colours and shadow of each. The expected looks are bundle.css's `.sq-input` states.
 - `VerdictMarkTests.swift` · 19 — The ✓ and ✕: which symbol each draws, in which colour, and what VoiceOver says.
 
-*281 files.*
+*330 files.*

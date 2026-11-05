@@ -59,6 +59,15 @@ Your decisions. Every agent brief carries these.
 | 35 | s8a | `AWZAN_TAB` opens a tab by name: `home`, `practice`, `tables` or `more`. Any other name stops the app. | raw values on `AppTab` | yes — the screenshot script | `AppRoot.launchName(of:)` | |
 | 36 | skeleton-records | Twenty choices, from one index row per answer to keeping `endedAt`. They are the skeleton page's section f: read them there. | — | yes — S7.1 + 7.3 | `docs/max/skeletons/saved-records.md` | |
 | 37 | skeleton-pool | Twenty choices, from who owns derived nouns to the internal memberwise init. They are the skeleton page's section f: read them there. | — | yes — S3.1–3.3 | `docs/max/skeletons/pool-axes-and-rules.md` | |
+| 38 | d3b | A prompt card's content is a design-system enum of its five layouts, and the quiz maps `Prompt` onto it. Its two sizes are `PromptCardSize`. | take `SarfQuiz.Prompt` directly; a `Bool` `isGraded` | yes — S4.11 | `PromptCardContent`, `PromptCardSize` | |
+| 39 | d3b | Text arrives as it is shown: a gloss comes with its quotation marks, and the quiz bar's count comes written out (`2 of 5`) | the component adds the marks and formats the count | yes — S4.11, S4.12, the quiz screen | `PromptCardContent`, `AnswerSheet`, `QuizBarProgress` | |
+| 40 | d3b | The endless bar carries its *End quiz* label and action. The sheet's two buttons are one optional `AnswerSheetButton` each. Its verdict is a `VerdictMark`. | an optional `onEnd`; a label and an action passed apart; a `Bool` and a colour | yes — the quiz screen | `QuizBarProgress.endless`, `AnswerSheet` | |
+| 41 | d3b | A third tip stops the app. Choosing which two is the caller's job. | drop the rest silently | yes — S4.8 | `AnswerSheet.drawnTips` | |
+| 42 | d3b | The diff is a typed `AnswerDiff?` slot | a slot for any view | yes — S4.12 | `AnswerSheet.init` | |
+| 43 | d3b | `RunningText` is one shared view for English with Arabic in it. `SheetSurface` is one panel for both the sheet and the peek. | each component draws its own | yes — the sheet, the diff, the peek | `RunningText.swift`, `SheetSurface.swift` | |
+| 44 | d3b | The caller names the grid's layout, and the cells are checked against it. Cells come in chart order; the column heads come in as text. | read the layout off the cell count; the caller builds the rows | yes — the quiz screen | `ParadigmGridLayout`, `ParadigmGrid.init` | |
+| 45 | d3b | The peek's motion and the sheet's haptic belong to the quiz screen | built into the components | yes — the quiz screen | `FullTablePeek`, `AnswerSheet` | |
+| 46 | d3c | A list group is the design system's own bordered box, not SwiftUI's `List` | `List` with `.insetGrouped`, the plan's Appendix B default | yes — the More screen (S8b) | `ListGroup` | |
 
 **On their cards, built on by nothing:** prep-engines 1 · prep-app 6 · prep-design 13 · r3a 4 · r3 6 · r2 10 · r5 12 ·
-s4-1 17 · s8a 17 · d3-0 16 · d3a 16.
+s4-1 17 · s8a 17 · d3-0 16 · d3a 16 · d3b 25 · d3c 28.

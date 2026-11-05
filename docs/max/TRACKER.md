@@ -12,7 +12,7 @@ In this order. Tell me in chat when one is done: the units it holds start then.
 | 2 | **The R2 calibration read**: `MudaafGrammar.swift`, the start of `MudaafConjugator.swift`, and the opening of `docs/audit/mudaaf-charts.md`. The card `docs/max/cards/r2.md` lists what to read first. Then **pick where the tables every engine shares with sālim live**: named from sālim, written out in each engine, or a shared home. | tonight, so R4 and R6 run overnight | R4, R6 |
 | 3 | **Read the pool skeleton**: `docs/max/skeletons/pool-axes-and-rules.md`, sections b and f, decisions 3, 4 and 9 first. Answer its three questions: do drills ask Voice; how many chips the Form row shows; does mabnī count on the iʿrāb row. | Fri 11-06 noon | S3.1–3.3 |
 | 4 | **Read the saved-records skeleton**: `docs/max/skeletons/saved-records.md`, sections b and f, decisions 4 and 20 first. | Fri 11-06 noon | S7.1 + 7.3 |
-| 5 | **Skim ledger rows 9–16 and 18–35.** Later units build on them, so a veto costs more the longer it waits. | Fri 11-06 noon | nothing yet |
+| 5 | **Skim ledger rows 9–16, 18–35 and 38–46.** Later units build on them, so a veto costs more the longer it waits. | Fri 11-06 noon | nothing yet |
 | 6 | **Say when to restart the merge windows, and at what times.** They are stopped. Until then `max` stays at Wave 0, and Wave 1 waits on the staging branch `merge-1`. | when you are ready | `max` |
 
 ## Wave 0 · Set up — merged 2026-11-04
@@ -37,8 +37,8 @@ merge window.
 |---|---|---|---|---|
 | D3-0 | `d3-0` | shared component pieces | `docs/max/cards/d3-0.md` | on `merge-1` |
 | D3a | `d3a` | answer components | `docs/max/cards/d3a.md` | on `merge-1` |
-| D3b | `d3b` | quiz components | `docs/max/cards/d3b.md` | a third fix round: one test that misses a break |
-| D3c | `d3c` | Practice and Home components | `docs/max/cards/d3c.md` | a third fix round: two tests that miss a break |
+| D3b | `d3b` | quiz components | `docs/max/cards/d3b.md` | on `merge-1` |
+| D3c | `d3c` | Practice and Home components | `docs/max/cards/d3c.md` | on `merge-1` |
 | R3a | `r3a` | hamza seating | `docs/max/cards/r3a.md` | on `merge-1` |
 | R3 | `r3` | mahmūz, on its engine | `docs/max/cards/r3.md` | on `merge-1` |
 | R2 | `r2` | muḍāʿaf, on its engine | `docs/max/cards/r2.md` | on `merge-1` |
@@ -49,7 +49,7 @@ merge window.
 | Skeleton: records | `skeleton-records` | the types S7.1 + 7.3 fill | `docs/max/cards/skeleton-records.md` | on `merge-1`, waiting on you |
 | S2.2–2.3 | `s2-2-2-3` | Question, Answer and grading | — | waits on you |
 
-Gates on `merge-1` (2026-11-05): SarfCore 361 tests, SarfQuiz 176, the app 302, JS smoke 502 / 502, the corpus up to
+Gates on `merge-1` (2026-11-05): SarfCore 361 tests, SarfQuiz 176, the app 437, JS smoke 502 / 502, the corpus up to
 date. Sālim, mahmūz, muḍāʿaf and ajwaf now come from their engines; mithāl and nāqiṣ still come from the corpus.
 
 ## Waves 2–5
