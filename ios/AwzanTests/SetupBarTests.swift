@@ -1,4 +1,4 @@
-// What the setup bar draws: a tick per live kind or the nothing line, a label and reason per retired kind, the count's place, the small length row, Start, and their order.
+// What the setup bar draws: a tick per live kind or the nothing line, a semibold label and a reason per retired kind, the count's place, the small length row, Start, and their order.
 
 import SwiftUI
 import Testing
@@ -104,6 +104,22 @@ struct SetupBarTests {
             return try #require(three.difference(from: bar(retired: renamed)).bounds, "\(index)")
         }
         #expect(lines[0].maxY < lines[1].minY && lines[1].maxY < lines[2].minY, "\(lines)")
+    }
+
+    /// A retired kind's label is semibold, heavier than its reason: its ink is nearer
+    /// the same word drawn in semibold than in the caption's own weight.
+    @Test func aRetiredKindsLabelIsSemibold() throws {
+        // With no reason, only the label differs, and where the dash after it sits.
+        let labelInk = try bar(retired: [RetiredQuestionKind("Voice", reason: "")]).area(of: Midad.inkMuted)
+            - bar(retired: [RetiredQuestionKind("", reason: "")]).area(of: Midad.inkMuted)
+        func voice(_ weight: Font.Weight?) throws -> CGFloat {
+            try RenderedView(Text("\(Text("Voice").fontWeight(weight))").typeStyle(.caption)
+                .foregroundStyle(Midad.inkMuted).background(Midad.raised)).area(of: Midad.inkMuted)
+        }
+        let (semibold, captionWeight) = (try voice(.semibold), try voice(nil))
+        #expect(semibold > captionWeight, "semibold \(semibold), the caption's weight \(captionWeight)")
+        #expect(abs(labelInk - semibold) < abs(labelInk - captionWeight),
+                "label \(labelInk), semibold \(semibold), the caption's weight \(captionWeight)")
     }
 
     /// The length row is the small segmented row: the chosen length is a segment as
