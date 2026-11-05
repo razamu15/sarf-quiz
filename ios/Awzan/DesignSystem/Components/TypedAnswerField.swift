@@ -28,6 +28,8 @@ public struct TypedAnswerField: View {
     ///   - placeholder: the faint text in the empty field: `…`.
     ///   - isFocused: the screen's focus for the field; true raises the keyboard.
     ///   - isRight: nil until the answer is checked, then whether it was right.
+    // CHOICE: the placeholder is required, and the screen passes `…`, so the field
+    // writes no text of its own and a screen can't leave it blank by forgetting.
     public init(
         _ label: String,
         placeholder: String,
@@ -76,6 +78,8 @@ public struct TypedAnswerField: View {
     ///     canCheck("  ")        // false
     ///     canCheck("تَدْرُسُ")   // true
     ///
+    /// CHOICE: public, so the quiz screen's Check uses the same rule as Return.
+    ///
     /// Used by: the body, for Return; TypedAnswerFieldTests. Built for the quiz
     /// screen's Check, which stays disabled until it is true.
     public static func canCheck(_ typed: String) -> Bool {
@@ -87,6 +91,8 @@ public struct TypedAnswerField: View {
 
 /// The field empty and with a word typed, the focused look drawn still, then right
 /// and wrong. A real field shows the focused look when tapped.
+///
+/// Used by: the field's three previews below.
 @MainActor private func typedSamples() -> some View {
     AnswerBench.typedAnswer
         .frame(width: 360)

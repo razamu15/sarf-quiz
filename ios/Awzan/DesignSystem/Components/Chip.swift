@@ -152,6 +152,8 @@ public struct Chip: View {
 
 /// Every answer state: a `one` row and a `many` row before Check, then the doer row
 /// of تَنْصُرُ graded with only هِيَ picked, and a wrong form.
+///
+/// Used by: the three answering previews below.
 @MainActor private func answerChipSamples() -> some View {
     VStack(alignment: .leading, spacing: Midad.space3) {
         FlowLayout {

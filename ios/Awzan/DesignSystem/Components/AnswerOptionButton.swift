@@ -201,6 +201,8 @@ public struct AnswerOptionButton: View {
 // MARK: - Previews
 
 /// The gallery's two sets: with English, then Arabic only.
+///
+/// Used by: the option's three previews below.
 @MainActor private func optionSamples() -> some View {
     VStack(spacing: Midad.space4) {
         AnswerBench.options

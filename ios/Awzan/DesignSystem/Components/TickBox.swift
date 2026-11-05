@@ -45,6 +45,9 @@ public struct TickBox: View {
     ///
     ///     TickBox.isTicked(for: .picked)   // true
     ///
+    /// CHOICE: one function decides the tick, and the chip and the option both ask
+    /// it, so the two can't tick different answers.
+    ///
     /// Used by: ChipRole and AnswerOptionButton, which draw the box; TickBoxTests.
     nonisolated static func isTicked(for state: AnswerState) -> Bool {
         state == .picked

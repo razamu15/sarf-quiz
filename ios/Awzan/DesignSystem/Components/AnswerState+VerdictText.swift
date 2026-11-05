@@ -7,6 +7,9 @@ extension AnswerState {
     ///     AnswerState.missed.verdictText(followsLabel: true)    // "· missed"
     ///     AnswerState.missed.verdictText(followsLabel: false)   // "missed"
     ///
+    /// CHOICE: one function prints the word, and the chip and the option both call
+    /// it, so the two can't print it two ways.
+    ///
     /// Used by: ChipRole, for the word after a chip's label; AnswerOptionButton, after
     /// its English or alone; and AnswerStateVerdictTextTests.
     func verdictText(followsLabel: Bool) -> String? {

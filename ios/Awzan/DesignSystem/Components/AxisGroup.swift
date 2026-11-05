@@ -83,6 +83,8 @@ public struct AxisGroup<Chips: View>: View {
 
 /// The chart scope's groups (Tense, Iʿrāb under it, Voice with its hint), then a
 /// graded doer row with a miss.
+///
+/// Used by: the group's three previews below.
 @MainActor private func groupSamples() -> some View {
     AxisStack {
         AxisGroup("Tense", level: .top) {

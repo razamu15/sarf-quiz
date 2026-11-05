@@ -8,6 +8,9 @@ import SwiftUI
 ///
 ///     TypedAnswerSample(typed: "تَدْرُسَ", isRight: false)
 ///
+/// CHOICE: the gallery, the previews and the tests all draw a live field through
+/// this one sample, so none of them writes its own holder for the word and focus.
+///
 /// Used by: AnswerBench's typed-answer page, the field's previews through it, and
 /// TypedAnswerFieldTests.
 struct TypedAnswerSample: View {
