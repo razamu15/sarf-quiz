@@ -74,7 +74,10 @@ public struct AnswerOptionButton: View {
 
     private var face: some View {
         let shape = RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous)
-        let verdict = Self.verdictText(word: state.word, followsEnglish: english != nil)
+        // CHOICE: an Arabic-only option prints the word too, alone, so a missed answer
+        // is never marked by its border and tick alone. The design's previews print it
+        // only after English, and only on a `many` set.
+        let verdict = state.verdictText(followsLabel: english != nil)
         return HStack(spacing: Midad.space3) {
             if picking.showsTickBox(in: state) {
                 TickBox(isTicked: state == .picked, surface: .option)
@@ -146,19 +149,6 @@ public struct AnswerOptionButton: View {
     static func signClusters(governingParticle: String?, state: AnswerState) -> Set<Int> {
         guard let governingParticle, state.isGraded else { return [] }
         return Set(0..<governingParticle.count)
-    }
-
-    /// The verdict word as printed: `· missed` after the English, and `missed` on its
-    /// own where the option has no English. Nil for a state with no word.
-    ///
-    /// CHOICE: an Arabic-only option prints the word too, so a missed answer is never
-    /// marked by its border and tick alone. The design's previews print it only after
-    /// English, and only on a `many` set.
-    ///
-    /// Used by: the body, and AnswerOptionButtonTests.
-    static func verdictText(word: String?, followsEnglish: Bool) -> String? {
-        guard let word else { return nil }
-        return followsEnglish ? "· \(word)" : word
     }
 }
 

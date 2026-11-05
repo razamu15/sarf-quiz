@@ -92,11 +92,11 @@ enum ChipRole: Equatable {
         }
     }
 
-    /// The word after the label, `missed`, drawn in the mark's colour.
-    var word: String? {
+    /// The verdict word after the label, `· missed`, drawn in the mark's colour.
+    var verdictText: String? {
         switch self {
         case .choosing: nil
-        case .answering(let state, _): state.word
+        case .answering(let state, _): state.verdictText(followsLabel: true)
         }
     }
 

@@ -108,10 +108,10 @@ public struct Chip: View {
                     .foregroundStyle(role.arabicInk)
             }
             if let mark = role.mark {
-                if let word = role.word {
+                if let verdictText = role.verdictText {
                     // CHOICE: `caption` (12/500), the nearest style; the design sets the
                     // word at 11/600, which no type style holds.
-                    Text("· \(word)".bidiIsolated)
+                    Text(verdictText.bidiIsolated)
                         .typeStyle(.caption)
                         .foregroundStyle(mark.color)
                 }

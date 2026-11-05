@@ -53,7 +53,7 @@ struct ChipRoleTests {
                 #expect(!role.showsTickBox)
                 #expect(!role.isTicked)
                 #expect(role.mark == nil)
-                #expect(role.word == nil)
+                #expect(role.verdictText == nil)
                 #expect(!role.strikesEnglish)
                 #expect(role.isButton)
                 #expect(role.answerState == nil)
@@ -80,11 +80,17 @@ struct ChipRoleTests {
                 #expect(role.borderColor == state.borderColor, "\(state)")
                 #expect(role.borderStyle == state.borderStyle, "\(state)")
                 #expect(role.mark == state.mark, "\(state)")
-                #expect(role.word == state.word, "\(state)")
+                #expect(role.verdictText == state.verdictText(followsLabel: true), "\(state)")
                 #expect(role.strikesEnglish == state.strikesEnglish, "\(state)")
                 #expect(role.answerState == state)
             }
         }
+    }
+
+    /// The word follows the chip's label, after a middle dot.
+    @Test func aMissedChipPrintsItsWordAfterADot() {
+        #expect(ChipRole.answering(.missed, picking: .many).verdictText == "· missed")
+        #expect(ChipRole.answering(.correct, picking: .many).verdictText == nil)
     }
 
     @Test func onlyAManyRowBeforeGradingShowsATickBox() {

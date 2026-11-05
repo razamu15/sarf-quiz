@@ -1,5 +1,5 @@
-// What an answer option prints: its particle beside the word, red only once graded, its
-// verdict word, and its 60pt minimum height.
+// What an answer option prints: its particle beside the word, red only once graded, and its
+// 60pt minimum height.
 
 import SwiftUI
 import Testing
@@ -42,14 +42,6 @@ struct AnswerOptionButtonTests {
         let before = try RenderedView(option(nil, "يُعَلِّمَا", particle: "لَمْ", .untouched))
         #expect(graded.contains(Midad.sign))
         #expect(!before.contains(Midad.sign))
-    }
-
-    // MARK: The verdict word
-
-    @Test func theWordFollowsTheEnglishOrStandsAlone() {
-        #expect(AnswerOptionButton.verdictText(word: "missed", followsEnglish: true) == "· missed")
-        #expect(AnswerOptionButton.verdictText(word: "missed", followsEnglish: false) == "missed")
-        #expect(AnswerOptionButton.verdictText(word: nil, followsEnglish: true) == nil)
     }
 
     // MARK: What it draws
