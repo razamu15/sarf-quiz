@@ -63,6 +63,18 @@ struct QuestionVocabularyTests {
         #expect(JudgementCategory(QuestionCategory.fromMeaning) == .fromMeaning)
     }
 
+    /// A verdict is saved under its source's own id: the doer row's verdict is
+    /// "doer", a which-derivative question's is "derivedKind".
+    @Test func eachVerdictCategoryIsSavedAsItsSourcesId() {
+        for axis in ParseAxis.allCases {
+            #expect(JudgementCategory(axis).rawValue == axis.rawValue)
+        }
+        for category in QuestionCategory.allCases {
+            guard let verdict = JudgementCategory(category) else { continue }
+            #expect(verdict.rawValue == category.rawValue)
+        }
+    }
+
     /// One flat column holds both vocabularies, so an axis and a category may
     /// never share an id, and every verdict category comes from exactly one of them.
     @Test func theTwoVocabulariesShareNoIdAndCoverTheVerdicts() {
