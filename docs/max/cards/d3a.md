@@ -52,7 +52,8 @@ with a governing particle drawn through `SignText` and turning red once graded. 
 labelled chip rows and the column they stand in, built once for ChartScope and the parse card. **ParseAxes** is the
 parse card's five rows before Check. **TypedAnswerField** is the right-to-left Arabic field in its four looks, with a
 faint `…` while empty; the screen owns its focus, and Return checks only a word that is not blank. Every decision
-about a look is a small pure function with a test.
+about a look is a small pure function with a test, and the tests read each view's pixels for what it draws from
+those functions, except where *Not checked* says they can't.
 
 ## Picture
 
@@ -63,12 +64,13 @@ AnswerState (d3-0) ─ fill(on:) borderColor borderStyle mark word strikesEnglis
      │ on: .chip                       │ on: .option
      ▼                                 ▼
 ChipRole                          AnswerOptionButton(english:arabic:governingParticle:state:picking:action:)
-  .choosing(isSelected:isEnabled:)    ├ TickBox(isTicked: TickBox.isTicked(for: state), surface: .option)
+  .choosing(isSelected:isEnabled:)    a Button only if isButton(in: state)
+                                     ├ TickBox(isTicked: TickBox.isTicked(for: state), surface: .option)
                                      │                                     if picking.showsTickBox(in: state)
-  .answering(state, picking:)        ├ VerdictMark.image  ·  state.verdictText(followsLabel: english != nil)
+  .answering(state, picking:)        ├ VerdictMark.image  ·  verdictText(english:state:)
      │ fill · inks · border ·        └ SignText(arabicLine(word:governingParticle:),
      │ showsTickBox · isTicked ·                marking: signClusters(governingParticle:state:), .arabicTitle)
-     │ mark · verdictText · strike ·
+     │ mark · verdictText · strike ·            takes the row, on the right, if arabicStandsAlone(english:state:)
      │ isButton · traits         AnswerPicking  .one · .many
      ▼                              showsTickBox(in:)  accessibilityTraits(in:)   ◄── ChipRole, AnswerOptionButton
 Chip(_:isSelected:isEnabled:action:)    ◄── Tables' FormChipsSection (unchanged)
@@ -112,7 +114,7 @@ and the test helpers `RenderedView` and `ShadowLayers`.
 | `Components/ChipRole.swift` | `ChipRole`: choosing or answering, and every part of a chip's look for each | `Chip` |
 | `Components/Chip.swift` *(edited)* | `Chip`'s two inits; one face drawn from a role | Tables' `FormChipsSection`, `ParseAxes`, `AxisGroup`'s previews, the bench |
 | `Components/AnswerCrossFade.swift` | `.answerCrossFade(_:)`: 120ms between answer states, none under reduced motion | `Chip`, `AnswerOptionButton` |
-| `Components/AnswerOptionButton.swift` | the option; `arabicLine`, `signClusters` | the bench; next the quiz's choice questions |
+| `Components/AnswerOptionButton.swift` | the option; its decisions `isButton(in:)`, `verdictText(english:state:)`, `arabicStandsAlone(english:state:)`; what it prints, `arabicLine`, `signClusters` | the bench; next the quiz's choice questions |
 | `Components/AxisLevel.swift` | `.top`, `.under` | `AxisGroup`, `ParseRow` |
 | `Components/AxisGroup.swift` | one axis: label, note, mark, chips, hint; the under rule | `ParseAxes`, the bench; next ChartScope |
 | `Components/AxisStack.swift` | the column of groups, 16pt apart | `ParseAxes`, the bench; next ChartScope |
@@ -127,7 +129,8 @@ and the test helpers `RenderedView` and `ShadowLayers`.
 | `DesignSystemGallery.swift` *(wiring)* | five bench lines | the gallery |
 | `AwzanTests/AnswerPickingTests`, `TickBoxTests`, `ChipRoleTests`, `ChipTests`, `AnswerCrossFadeTests`, `AnswerOptionButtonTests`, `AnswerStateVerdictTextTests`, `AxisGroupTests`, `ParseChipTests`, `ParseAxesTests`, `TypedAnswerLookTests`, `TypedAnswerFieldTests`, `AnswerBenchTests` | one per thing tested | app tests |
 | `AwzanTests/RenderedViewRuns.swift` | `RenderedView.longestRun(of:)`: the longest stretch of one colour in a row, to find a strike | `ChipTests`, `AnswerOptionButtonTests` |
-| `AwzanTests/RenderedViewArea.swift` | `RenderedView.area(of:)`: how much of a view is one colour, to find a ticked box or a faint note | `AnswerOptionButtonTests`, `ParseAxesTests` |
+| `AwzanTests/RenderedViewArea.swift` | `RenderedView.area(of:)`: how much of a view is one colour, to find a ticked box, a faint note or a ✕ | `AnswerOptionButtonTests`, `ParseAxesTests`, `AxisGroupTests` |
+| `AwzanTests/RenderedViewSpan.swift` | `RenderedView.span(of:)`: from the leftmost to the rightmost point a colour is drawn, to find where a rule or a word sits | `AxisGroupTests`, `AnswerOptionButtonTests` |
 
 Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`.
 
@@ -136,7 +139,9 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`.
 - `ChipRole`: the whole chip look in one place. The choosing cases are what Tables drew before, and
   `ChipRoleTests` pins them. The answering cases read `AnswerState` on `.chip`. `isButton` is why a graded chip is not
   a disabled button.
-- `AnswerOptionButton.signClusters(governingParticle:state:)`: the particle's clusters, and only once graded.
+- `AnswerOptionButton`'s static functions: `signClusters(governingParticle:state:)`, the particle's clusters and only
+  once graded; and `isButton(in:)`, `verdictText(english:state:)` and `arabicStandsAlone(english:state:)`, the three
+  decisions the body and face only read.
 - `AnswerPicking.showsTickBox(in:)` and `TickBox.isTicked(for:)`: the box is a fact of the set and the state, never
   of how many answers are right; the chip and the option ask the same two functions.
 - `AxisGroup.body`: the `.under` indent (8 + 2 + 12) that ChartScope and the parse card share.
@@ -147,10 +152,10 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`.
 
 | component | init | every state it draws |
 |---|---|---|
-| `Chip`, choosing *(unchanged)* | `Chip(_ label: ChipLabel, isSelected: Bool, isEnabled: Bool = true, action:)` | selected (`select`, `onSelect` text) · unselected (raised, `ink`, Arabic `inkMuted`) · disabled (raised, `inkFaint`, dashed 4/3, dimmed by the disabled button). A **disabled chosen** chip now looks like any disabled one, not filled. |
+| `Chip`, choosing *(unchanged)* | `Chip(_ label: ChipLabel, isSelected: Bool, isEnabled: Bool = true, action:)` | selected (`select`, `onSelect` text) · unselected (raised, `ink`, Arabic `inkMuted`) · disabled (raised, `inkFaint`, dashed 4/3, dimmed by the disabled button). A **disabled chosen** chip is raised and faint like any disabled one, not filled, but keeps its `select` border, dashed. |
 | `Chip`, answering | `Chip(_ label: ChipLabel, answer: AnswerState, picking: AnswerPicking, action:)` | `untouched` · `picked` (`select` fill) · on `many` both with an 18pt tick box: empty, or ticked (`onSelect` box, `select` tick) · `correct` ✓ · `missed` dashed, `· missed` ✓ · `wrong` ✕, numeral and English struck · `rest` clear, faint. Graded: no box, no button. All 40pt high (*Needs the owner* 7). |
 | `TickBox` | `TickBox(isTicked: Bool, surface: AnswerSurface)` | empty · ticked; 22pt on `.option` (ticked `select`, `onSelect` tick), 18pt on `.chip` (ticked `onSelect`, `select` tick) |
-| `AnswerOptionButton` | `AnswerOptionButton(english: String?, arabic: String, governingParticle: String?, state: AnswerState, picking: AnswerPicking, action:)` | English + Arabic, or Arabic alone on the right · `one`: no box · `many`: 22pt box, empty or ticked · `untouched` lifted · `picked` `selectSoft` · `correct` ✓ · `missed` dashed ✓ `· missed` (alone, `missed`, when Arabic-only) · `wrong` ✕, English struck · `rest` Arabic muted · particle `ink` before grading, `sign` in every graded state |
+| `AnswerOptionButton` | `AnswerOptionButton(english: String?, arabic: String, governingParticle: String?, state: AnswerState, picking: AnswerPicking, action:)` | English + Arabic, or Arabic alone on the right · `one`: no box · `many`: 22pt box, empty or ticked · `untouched` lifted · `picked` `selectSoft` · `correct` ✓ · `missed` dashed ✓ `· missed` (alone, `missed`, when Arabic-only) · `wrong` ✕, English struck · `rest` Arabic muted · particle `ink` before grading, `sign` in every graded state · lifted (`raised` shadow) and a button until graded |
 | `AxisGroup` | `AxisGroup(_ label: String, note: String? = nil, mark: VerdictMark? = nil, hint: String? = nil, level: AxisLevel, chips:)` | top · under (8pt, 2pt `line` rule, 12pt) · with a note · with ✓ (a right row) or ✕ (a row with a miss) · with a hint under the chips · with choosing chips (ChartScope) or answer chips (parse) |
 | `AxisStack` | `AxisStack(groups:)` | groups 16pt apart on one left edge |
 | `ParseAxes` | `ParseAxes(_ rows: [ParseRow])`; `ParseRow(_:note:level:picking:chips:)`; `ParseChip(_:isPicked:action:)` | the card at rest · with picks: a `one` row's pick filled, a `many` row's picks filled and ticked · Iʿrāb under Tense. **Before Check only.** |
@@ -163,15 +168,15 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`.
 |---|---|---|---|
 | The option view is `AnswerOptionButton` and the axis view `AxisGroup`, because SarfQuiz has `AnswerOption` and `AxisRow` | the brief's names, with `SarfQuiz.` written before the models (see *Needs the owner* 1) | the quiz screen will | those files |
 | One `Chip` with two roles (`ChipRole.choosing` / `.answering`), not a second chip view | an `AnswerChip` view in its own file, repeating the chip's slots and padding | the parse card | `ChipRole`, `Chip` |
-| A graded chip or option is drawn without a button. A disabled plain button dims its label: on the Tables bench, form IX's numeral draws at `#cac4ba`, not `ink-faint` `#9a9084` | `.disabled(true)`, and lose the verdict colours | no | `ChipRole.isButton`, `AnswerOptionButton.body` |
+| A graded chip or option is drawn without a button. A disabled plain button dims its label: on the Tables bench, form IX's numeral draws at `#cac4ba`, not `ink-faint` `#9a9084` | `.disabled(true)`, and lose the verdict colours | no | `ChipRole.isButton`, `AnswerOptionButton.isButton(in:)` |
 | The verdict word is printed by one function, `AnswerState.verdictText(followsLabel:)`, in its own extension file, which the chip and the option both call | each view writes its own `· ` | no | `AnswerState+VerdictText.swift` |
 | Which answer is ticked is one function, `TickBox.isTicked(for:)` | the chip and the option each compare with `.picked` | no | `TickBox.swift` |
 | The design system has its own `AnswerPicking` (`one`, `many`); the screen maps SarfQuiz's `SelectionRule` onto it | take a `showsTickBox: Bool` | the parse card, the options | `AnswerPicking.swift` |
 | A `many` answer is a toggle to VoiceOver (`.isToggle`), a `one` answer a button, selected while picked; a graded one neither | the button-and-selected traits Tables' chips have | no | `AnswerPicking.accessibilityTraits(in:)` |
-| Every missed option prints its word, on a `one` set too, and an Arabic-only option prints `missed` alone in the English slot | the design's previews: the word only after English, only on a `many` set | no | `AnswerOptionButton.face` |
+| Every missed option prints its word, on a `one` set too, and an Arabic-only option prints `missed` alone in the English slot | the design's previews: the word only after English, only on a `many` set | no | `AnswerOptionButton.verdictText(english:state:)` |
 | `governingParticle` has no default; a caller says `nil` | default `nil`, so a meaning option could silently lose its particle | no | `AnswerOptionButton.init` |
 | The particle is red in every graded state, from `state.isGraded` | only on the right option | no | `signClusters` |
-| A disabled chosen chip is raised and dashed, not filled (the design's `:disabled` wins over its chosen chip) | keep the `select` fill, which hides its faint label | Practice's iʿrāb group will | `ChipRole.fill` |
+| A disabled chosen chip is raised, faint and dashed, not filled, and keeps its `select` border: the design's `:disabled` sets the fill, ink and dash and leaves the border colour | keep the `select` fill, which hides its faint label | Practice's iʿrāb group will | `ChipRole.fill`, `ChipRole.borderColor` |
 | `AxisGroup` takes an optional hint, drawn inside the group's 8pt spacing | ChartScope puts its hint after the group, 16pt down | ChartScope will | `AxisGroup.init` |
 | `AxisLevel` (`.top`, `.under`) with no default, not a Bool | `isUnder: Bool = false` | the parse card, ChartScope | `AxisLevel.swift` |
 | `AxisStack` is its own small view (a 16pt column), so the parse card and ChartScope share it | each writes `VStack(spacing: Midad.space4)` | the parse card, ChartScope | `AxisStack.swift` |
@@ -188,40 +193,65 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`.
 | An answer chip is 40pt, the design's chip, under the quiz's 44pt for a control (*Needs the owner* 7) | 44 for answer chips; 44 for every chip; a 44pt hit area | no | `Chip.face` |
 | The under rule is 2pt, one named value, as no token holds a rule's width | a new token | no | `AxisGroup.ruleWidth` |
 | Five gallery pages from one bench file, each one screen tall; the Arabic-only options have their own page | one page, cut off in the screenshot | the shot script's page names | `AnswerBench`, the wiring |
-| Rendered sizes are compared within 0.01pt; the `line` rule is found at tolerance 1, because a strong border's soft edge comes within 6 levels of `line`. A ticked box and a faint note are found by the difference in area from the same view without them, because Paper's `select` is the Arabic's ink and a chip's soft edges come near `inkFaint` | exact `==`, which fails on thirds of a point; `contains`, which finds stray pixels | no | the tests |
+| Rendered sizes are compared within 0.01pt; the `line` rule is found at tolerance 1, because a strong border's soft edge comes within 6 levels of `line`. A ticked box, a faint note and a row's ✕ are found by the difference in area from the same view without them, because Paper's `select` is the Arabic's ink and a chip's soft text edges come near `inkFaint` and `wrong`. A shadow or a focus ring is found by one pixel's alpha just outside the view, and a disabled chip's dimming by its numeral never drawing at full `inkFaint` | exact `==`, which fails on thirds of a point; `contains`, which finds stray pixels; screenshots only | no | the tests |
 
 ## Proof
 
-*Fix round, 2026-11-05. The first round's numbers were 217 tests in 32 suites; these replace them.*
+*Fourth round, 2026-11-05, after the checker's third pass. The fix round's numbers were 226 tests in 33 suites; these
+replace them.*
 
-- **App tests** (`ios/tools/agent-app-test.sh`), on the code as committed: **226 tests in 33 suites passed**,
-  `** TEST SUCCEEDED **` (`$TMPDIR/sprint-d3a/r3/run-final.log`). 67 tests in 13 suites are new since the base (159
-  in 20). The one Swift warning in that build is in `Features/Tables/ChartPickersSection.swift`, which this unit does
-  not touch. Two warnings the fix round's first build showed (a main-actor pure function called from a non-view type,
-  in `AnswerCrossFadeTests` and `ChipRole`) are gone: both functions are `nonisolated`.
+- **App tests** (`ios/tools/agent-app-test.sh`), on the code as committed: **239 tests in 33 suites passed**,
+  `** TEST SUCCEEDED **` (`$TMPDIR/sprint-d3a/r4/run-final.log`). 80 tests in 13 suites are new since the base (159
+  in 20). This round's builds show no Swift warning. They were incremental, so only the files this round changed
+  were compiled again.
 - **SarfCore:** 250 tests in 51 suites passed (1 known issue). **SarfQuiz:** 86 tests in 14 suites passed (1 known
-  issue) (`$TMPDIR/sprint-d3a/r3/sarfcore.log`, `sarfquiz.log`). `git diff 2742c56..HEAD -- ios/Packages
+  issue) (`$TMPDIR/sprint-d3a/r4/sarfcore.log`, `sarfquiz.log`). `git diff 2742c56..HEAD -- ios/Packages
   web-prototype` is empty.
-- `ios/tools/unit-files.sh`: 33 files in the unit's own commits (16 components, of which only `Chip.swift` already
-  existed; 2 gallery files; 15 test files) plus the card, and `DesignSystemGallery.swift` alone in the two
+- `ios/tools/unit-files.sh`: 34 files in the unit's own commits (16 components, of which only `Chip.swift` already
+  existed; 2 gallery files; 16 test files) plus the card, and `DesignSystemGallery.swift` alone in the two
   `wiring: d3a` commits.
-- **The checker's five uncaught breaks, re-made:** 6 (numeral strike), 9 (box never ticked), 10 (option mark), 14
-  (row note) and 20 (`missed` without `· `), all at once in a scratch tree. Each failed its new test, 8 issues in
-  all; then the three files were checked out again (`$TMPDIR/sprint-d3a/r3/breaks.txt`, `breaks.log`).
+- **The checker's uncaught breaks, made again** (`$TMPDIR/sprint-d3a/r4/breaks.py`, `breaks.txt`, `batch-1.log`,
+  `batch-2.log`). Each batch was applied at once, run, then checked out again. After both, `git status` was clean and
+  a last run passed 239.
+  - **Batch 1, eleven breaks, eleven tests failed, one for each break and no others:**
+
+    | break | caught by |
+    |---|---|
+    | A: the option's fill read `on: .chip` | `AnswerOptionButtonTests.anOptionTakesTheOptionsFill` |
+    | C: the option casts no shadow | `AnswerOptionButtonTests.anOptionLiftsOffThePageUntilGraded` |
+    | S: the lone Arabic's frame never takes the row | `AnswerOptionButtonTests.anArabicOnlyOptionsWordSitsOnTheRight` |
+    | 11b: the face prints the word as if after a label | `AnswerOptionButtonTests.aMissedOptionPrintsItsWordWithADotOnlyAfterEnglish` |
+    | D: the group passes no mark to its label | `AxisGroupTests.aGradedGroupDrawsItsMark` |
+    | E: the rule drawn at the stack's edge, the indent still 22pt | `AxisGroupTests.theUnderRuleSitsEightPointsIn` |
+    | F: the typed box casts no shadow, so no focus ring | `TypedAnswerFieldTests.onlyTheFocusedBoxDrawsTheFocusRing` |
+    | G: a checked field draws `Text("")` | `TypedAnswerFieldTests.aCheckedFieldShowsTheWord` |
+    | H: `.disabled(!role.isEnabled)` removed | `ChipTests.aChipTheSetLacksIsDimmed` |
+    | I: `· missed` loses the mark's colour | `ChipTests.aMissedChipsWordIsInItsMarksColour` |
+    | finding 12 undone: a disabled chosen chip's border `lineStrong` | `ChipRoleTests.aChosenChipThatIsDisabledKeepsOnlyItsBorder` |
+
+  - **Batch 2, the option's three functions broken:** `isButton(in:)` always true (K),
+    `arabicStandsAlone(english:state:)` ignoring the word (S), `verdictText(english:state:)` always after a label
+    (11b). Each failed its own test (`onlyAnUngradedOptionIsAButton`, `theArabicStandsAloneOnlyWithNothingBeforeIt`,
+    `aMissedOptionPrintsItsWordAfterItsEnglishOrAlone`). The last two also failed the drawn
+    `aMissedOptionPrintsItsWordWithADotOnlyAfterEnglish`.
+  - The checker's K, made in the body (`if true` for `isButton(in:)`), is not caught. It is under *Not checked*, with
+    break 25.
 - **Tables unchanged:** the `tables-components` bench at the base and now, compared pixel by pixel below the status
-  bar: **0 pixels differ** (`shots/tables-before-light.png`, `shots/r3/tables-after-light.png`). The parse card page
-  is also unchanged from the first round (0 pixels, light and dark).
-- **Screenshots**, looked at against `AnswerOption.html`, `Chip.html`, `ParseAxes.html`, `ChartScope.html`, `.sq-input`
-  in `bundle.css` and screenshots 02, 07 and 08. All are in `$TMPDIR/sprint-d3a/shots/r3/`, which is
-  `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3a/shots/r3/`:
+  bar: **0 pixels differ** (`shots/tables-before-light.png`, `shots/r4/tables-after-light.png`).
+- **Screenshots**, all ten answer pages again, in `$TMPDIR/sprint-d3a/shots/r4/`, which is
+  `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3a/shots/r4/`. Below the status bar, nine have 0 pixels
+  different from the fix round's `r3` shots. The tenth, `answer-chips`, changed as finding 12 meant it to: in the
+  greyed Iʿrāb and Voice groups, the kept marfūʿ and maʿrūf now draw their dashed border in `select`, dimmed with the
+  chip, so it is darker than the others' in Paper and Night (`zoom/greyed-light.png`, `greyed-dark.png`). I looked at
+  them against `AnswerOption.html`, `Chip.html`, `ParseAxes.html`, `ChartScope.html`, `.sq-input` in `bundle.css`,
+  and screenshots 02, 07 and 08:
   - `answer-options-light.png`, `-dark.png`: a `one` option before a tap, the box (empty, ticked), correct, missed
     (`· missed`), wrong (struck), rest. They match the preview's states and screenshot 07.
   - `answer-options-arabic-light.png`, `-dark.png`: "they two (m) did not teach" before a tap (لَمْ and لَنْ in
     ink), picked right (✓, the other at rest), picked wrong (✕) with لَمْ يُعَلِّمَا missed (`missed` alone, dashed);
-    every graded particle red. I measured the ✓ on the Arabic-only option against the English one: the same 46×44
-    pixels.
-  - `answer-chips-light.png`, `-dark.png`: answer chips in every state, the ChartScope groups, then a graded row that
-    is right (Voice ✓) and one with a miss (✕). These match `ParseAxes.html`'s figures.
+    every graded particle red.
+  - `answer-chips-light.png`, `-dark.png`: answer chips in every state, the ChartScope groups with their kept value,
+    then a graded row that is right (Voice ✓) and one with a miss (✕). These match `ParseAxes.html`'s figures.
   - `parse-axes-light.png`, `-dark.png`: the five rows with Form I, present, marfūʿ and she picked. They match
     screenshot 02.
   - `typed-answer-light.png`, `-dark.png`: empty with a faint `…`, typed, focused (focus ring), right, wrong, with
@@ -229,6 +259,12 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`.
 
 **Not checked:**
 - Taps, focus and typing in the running app. The gallery's pages are static.
+- **That a graded option or chip, or a chip the set lacks, takes no taps** (the checker's break K, and the tap half of
+  H). A tap can't be made headless. The decisions are tested (`AnswerOptionButton.isButton(in:)`,
+  `ChipRole.isButton`, `ChipRole.isEnabled`), and a disabled chip's dimming is tested on its pixels, but a body that
+  wrote `if true` in place of `isButton(in:)` would still pass.
+- **The `canCheck` guard at Return** (the checker's break 25): Return needs a running field. `canCheck` itself is
+  tested.
 - That a screen setting `isFocused` to true raises the keyboard, and when; and that Return on a blank field keeps it
   up. Nothing in this unit sets the focus, and SwiftUI may drop it on Return.
 - **Turning autocorrection off, and the field's direction** (the checker's breaks 16 and 17). Neither shows in an
