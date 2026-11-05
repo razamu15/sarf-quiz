@@ -308,39 +308,49 @@ in `$TMPDIR/sprint-d3c-check/breaks/`.
    in the style the unit already uses: compare `area(of:)` of the text's colour with the text and without it, draw
    the empty strip once, and check the length row's height.
    Writer: fixed in `3cc1b0e`, seven tests; all eight breaks now fail one each (*Proof*).
+   **Final: fixed.** I made all eight again on `d65c896` and each fails one new test (*Second pass*).
 2. **Low. `PracticeHomeBenchTests` fails on four commits as committed.** It lands in `3c97f01`, but the five ids it
    pins only arrive in `98f7fa6` (`wiring: d3c`), so `eachPageIsShownAloneByItsName` fails on `3c97f01`, `e0121db`,
    `8c559b5` and `9f85ca9`. The card says those later commits "were run in full". They were, but with the wiring
    still uncommitted in the tree (`stage.sh` copies files in from a backup). Either commit that test with or after
    the wiring, or say so on the card.
    Writer: said so under *Proof*; history is not rewritten, and every commit from `98f7fa6` on passes.
+   **Final: answered.** *Proof* now says it plainly. The code from `98f7fa6` to `cdd2674` is what I tested on the
+   first pass, `2149a50` differs from `3cc1b0e` only in comments and a preview's name, and `d65c896` passes.
 3. **Low. `RenderedView.bounds(of:)`'s `Used by:` misses three callers (CHECKLIST 19).** SetupBarTests, StatStripTests
    and DrillCardTests call it too.
    Writer: fixed in `3cc1b0e`.
+   **Final: fixed.** It names the seven suites that call it, and only those.
 4. **Low. Two type substitutions have no `CHOICE:` and are missing from *Needs the owner* 3 (CHECKLIST 22).** The
    count's unit (`charts in scope`, `words`, design 13/500) is set in `caption` (12/500) in both `ChartScope` and
    `SetupBar`. `No drills yet` uses `numeral` with no comment where it is set; the `CHOICE:` is on the figures only.
    The table has fifteen sizes, not thirteen.
    Writer: `CHOICE:` comments in `2149a50`; the table has the fifteen.
+   **Final: fixed.** The three `CHOICE:` comments sit where each style is set, and the table's rows count fifteen.
 5. **Low. The parts this unit builds on still name their old callers only.** The `Used by:` lines of `Pill`, `Meter`,
    `Hint`, `SectionLabel`, `SegmentedRow`, `Chip`, `FlowLayout`, `AxisStack`, `AxisGroup`, `MidadButton` and
    `RenderedView.area(of:)` don't name the new components and tests. Those files are not on this unit's list, so it
    could not change them, but the card should list them under *Leaves for later* so the merge updates them.
    Writer: listed under *Leaves for later*, each with its new callers.
+   **Final: answered.** I checked each new caller listed against the code, and the list is right.
 6. **Low, for the owner. "Choice kept" is not visible.** On the amr-alone page, a disabled marfūʿ or maʿrūf chip
    looks exactly like an unchosen disabled chip (zoomed, Paper and Night). The design's CSS draws it that way too
    (`.sq-chip:disabled` overrides the chosen look). The choice is kept in the draft, not on screen, so the card's
    "chips dashed and faint, choice kept" is about data, not about what a student sees.
    Writer: now *Needs the owner* 6, and the states table says the choice is kept but not shown.
+   **Final: answered.** It is the owner's call now; the card no longer says more than a student sees.
 7. **Low. Two components state the same kind of fact differently (CHECKLIST 4).** `SetupBar` says whether Start is
    available with an explicit `SetupBarAsks`. `DrillCard` reads it from whether `startDisabledReason` is nil. That
    is a valid use of nil, and it is already a choice on the card, so this is only a note on consistency. Similarly,
    *never empty* is a rule of `SetupBarAsks.liveKinds`, but `SetupBar.init` enforces it, not `SetupBarAsks`, so
    `SetupBarAsks.liveKinds([]).canStart` is true.
    Writer: kept. `startDisabledReason` follows `Segment.disabledReason`, where the reason is the fact; an enum case cannot refuse an empty list, so `SetupBar.init`, the one place a `SetupBarAsks` is read, checks it once.
+   **Final: answered.** `Segment.disabledReason` does state a disabled segment the same way (`isEnabled` is
+   `disabledReason == nil`), and `canStart` is internal and read only by `SetupBar`. Both stay choices on the card.
 8. **Nits.** `ChartScopeChip`'s `CHOICE:` (each chip carries its own tap) has no row under *Choices to veto*. The
    preview "ListGroup · three rows" draws two groups, of two rows and one row.
    Writer: a *Choices to veto* row for the chip's tap, and the preview renamed `ListGroup · two rows, and one alone` (`2149a50`).
+   **Final: fixed.** Both.
 
 **Checklist items checked:** 1, 2, 4 (finding 7), 11 (one type per file, every file under 300 lines, no duplicate
 file name under `ios/`), 12 (only `import SwiftUI`; no domain type; no literal colour or hand-drawn shadow; the one
@@ -354,6 +364,47 @@ components.
 (components and bidi). The bench's labels and reasons match `parse-axes.js`'s rules word for word, both quotes match
 `quotes.json`, and `Kind · source` is joined as the design draws it, not with `home.js`'s space. Every Arabic run
 inside English is isolated, and the quote's Arabic is set alone, right to left.
+
+### Second pass
+
+*On `d65c896`, after the fix commits `3cc1b0e`, `2149a50` and `d65c896`. Status before the first break: clean. After
+the last: clean.*
+
+**Gates re-run.** App tests (`agent-app-test.sh`, `-collect-test-diagnostics never`): **264 tests in 43 suites
+passed**, `** TEST SUCCEEDED **`. That is 7 more than the first pass, the seven new tests. SarfCore: 250 tests in 51
+suites passed (1 known issue). SarfQuiz: 86 tests in 14 suites passed (1 known issue). `git diff 495eb91..HEAD --
+ios/Packages web-prototype` is still empty. `unit-files.sh` lists the same 27 files and the same one wiring file; the
+fix commits touch only seven test files, four components (comments and a preview's name) and this card. Each ends
+with the attribution line. Every file is still under 300 lines. The card's new numbers hold. Logs are in
+`$TMPDIR/sprint-d3c-check/final/`.
+
+**The eight uncaught breaks, made again**, one at a time with the full app tests, each put back with `git checkout`
+(diffs and logs in `$TMPDIR/sprint-d3c-check/final/breaks/`). Each fails one test, and nothing else fails. I added three
+variants to check that the new tests look at the right thing. Each measured 0 where the test wants the text:
+
+| # | break | caught by |
+|---|---|---|
+| 3 | the first retired kind not drawn | `eachRetiredKindIsOneLine` (height off by 22, words 0) |
+| 8 | an axis's note never drawn | `theNoteFollowsItsLabelInFaintInk` (faint 0) |
+| 10 | the empty strip draws its explanation where `No drills yet` goes | `theEmptyStripDrawsItsTitleOverItsLine` (title ink 0) |
+| 12 | the weakest row's `58% of 40 answers` not drawn | `theWeakestRowPrintsItsAccuracy` (words 0) |
+| 14 | the drill card's Arabic not drawn | `theTitlesArabicIsDrawn` (0) |
+| 17 | the quote's translation not drawn | `theTranslationIsDrawn` (words 0) |
+| 19 | a list row's subtitle not drawn | `theSubtitleIsDrawnUnderTheTitle` (words 0, and no subtitle found) |
+| 24 | the length row at `.regular` | `theLengthRowIsTheSmallSize` (8pt too high, 124pt wide) |
+| v1 | the last retired kind not drawn, not the first | `eachRetiredKindIsOneLine` |
+| v2 | `No drills yet` in `inkMuted`, not `ink` | `theEmptyStripDrawsItsTitleOverItsLine` |
+| v3 | the weakest row prints the question's name where its accuracy goes | `theWeakestRowPrintsItsAccuracy` |
+
+Gate 2 now holds: all 26 first-pass breaks and the three variants fail a test.
+
+**One nit, not a finding.** `theNoteFollowsItsLabelInFaintInk` checks that the note is drawn in faint ink, not where
+it sits, though its name says "follows its label". Where a note sits is `AxisGroup`'s layout, which is d3a's code, and
+`AxisGroupTests` does not pin it either. It is outside this unit, so it is only a note for whoever next touches
+`AxisGroup`.
+
+**Final states.** Findings 1, 3, 4 and 8 are fixed. Findings 2, 5, 6 and 7 are answered: 2 on the card's *Proof*, 5
+under *Leaves for later*, 6 under *Needs the owner*, and 7 as choices on the card. None is open.
 
 ## Wiring
 
