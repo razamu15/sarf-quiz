@@ -244,4 +244,31 @@ enum PracticeHomeBench {
               translation: "Whoever treads a path seeking knowledge, Allah makes easy for him a path to Paradise.",
               sourceKind: "Ḥadīth", source: "Ṣaḥīḥ Muslim 2699")
     }
+
+    // MARK: - List rows, and the page they share with the quote
+
+    /// Home's other drills and a settings row, then the quote.
+    ///
+    /// Used by: the list-and-quote page.
+    @MainActor static var listAndQuotePage: some View {
+        VStack(spacing: Midad.space4) {
+            otherDrills
+            quote
+        }
+    }
+
+    /// Home's other two drills, then a settings row with no Arabic, in a group of its own.
+    ///
+    /// Used by: the list-and-quote page, and the previews of ListRow and ListGroup.
+    @MainActor static var otherDrills: some View {
+        VStack(spacing: Midad.space4) {
+            ListGroup {
+                ListRow("Sound verbs", arabic: "سَالِم", subtitle: "No weak letters — the foundation.") {}
+                ListRow("Mazīd fīhi", arabic: "مَزِيد فِيه", subtitle: "The derived forms II–X, shuffled.") {}
+            }
+            ListGroup {
+                ListRow("Default quiz length", subtitle: "10") {}
+            }
+        }
+    }
 }
