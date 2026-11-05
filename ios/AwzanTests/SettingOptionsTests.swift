@@ -69,6 +69,23 @@ final class SettingOptionsTests {
         #expect(Settings(defaults: defaults)[.defaultQuizLength] == .endless)
     }
 
+    /// Each of a setting's own options names its value.
+    @Test func eachOwnOptionNamesItsValue() {
+        let appearance = Setting<Appearance>.appearance
+        #expect(Appearance.allCases.map { appearance.value(for: SettingOption($0)) } == [.system, .paper, .night])
+        #expect(Setting<Bool>.compareCharts.value(for: SettingOption(false)) == false)
+    }
+
+    /// An option that is not the setting's own names no value, even when its
+    /// stored name is one: choosing it would stop the app.
+    @Test func aForeignOptionNamesNoValue() {
+        let appearance = Setting<Appearance>.appearance
+        #expect(appearance.value(for: SettingOption(stored: "night", label: "Dark")) == nil)
+        #expect(appearance.value(for: SettingOption(stored: "sepia", label: "Sepia")) == nil)
+        #expect(appearance.value(for: SettingOption(QuizLengthChoice.five)) == nil)
+        #expect(Setting<Bool>.compareCharts.value(for: SettingOption(stored: "true", label: "Yes")) == nil)
+    }
+
     /// Choosing the starting value again leaves nothing saved, as a typed write does.
     @Test func choosingTheStartingValueSavesNothing() {
         let settings = Settings(defaults: defaults)

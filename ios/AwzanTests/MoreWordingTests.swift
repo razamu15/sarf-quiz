@@ -30,15 +30,24 @@ final class MoreWordingTests {
         #expect(MoreCopy.aboutSection == "About")
     }
 
-    /// Each segment is one option, labelled as the setting labels it, none switched off.
+    /// Each segment is one option, labelled as the setting labels it.
     @Test func aRowsSegmentsAreItsOptions() throws {
         let appearance = try #require(model.settingRows.first)
         #expect(appearance.segments.map(\.value) == appearance.options)
         #expect(appearance.segments.map(\.english) == ["System", "Paper", "Night"])
-        #expect(appearance.segments.allSatisfy { $0.arabic == nil && $0.isEnabled })
 
         let length = try #require(model.settingRows.last)
+        #expect(length.segments.map(\.value) == length.options)
         #expect(length.segments.map(\.english) == ["5", "10", "20", "∞"])
+    }
+
+    /// No row offers a segment it switches off ("Soon"), and none has Arabic.
+    @Test func noRowHasASegmentSwitchedOff() {
+        #expect(!model.settingRows.isEmpty)
+        for row in model.settingRows {
+            #expect(row.segments.allSatisfy(\.isEnabled), "\(row.id)")
+            #expect(row.segments.allSatisfy { $0.arabic == nil }, "\(row.id)")
+        }
     }
 
     @Test func theLicencesRowNamesBothFamilies() {
