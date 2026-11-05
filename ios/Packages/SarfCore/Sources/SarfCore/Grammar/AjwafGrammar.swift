@@ -51,7 +51,7 @@ enum AjwafGrammar {
     /// Form I's stems. The maʿlūm differs by bāb; the majhūl is one pattern for
     /// every bāb.
     ///
-    /// Used by: FormStems.formI.
+    /// Used by: FormStemShape.formI.
     struct FormIStems: Sendable {
         let madiMalum: [Bab: MadiStems]
         let madiMajhul: MadiStems
@@ -62,7 +62,7 @@ enum AjwafGrammar {
     /// The stems of a mazīd form that contracts: the same two shapes as Form I,
     /// with no bāb. A form with no passive has no passive stems.
     ///
-    /// Used by: FormStems.contractingMazid, for IV, VII, VIII and X.
+    /// Used by: FormStemShape.contractingMazid, for IV, VII, VIII and X.
     struct ContractingMazidStems: Sendable {
         let madiMalum: MadiStems
         let madiMajhul: MadiStems?
@@ -70,13 +70,14 @@ enum AjwafGrammar {
         let mudariMajhul: MudariStems?
     }
 
-    /// The stems of one form, in the shape that form has.
+    /// How one form's stems behave, with the stems: the sālim ones where nothing
+    /// contracts, Form I's by bāb, or a contracting mazīd form's.
     ///
     /// CHOICE: the table says which shape a form has, so the conjugator keeps no
     /// list of the sound forms and no check for Form I.
     ///
     /// Used by: stems(for:), AjwafConjugator.
-    enum FormStems: Sendable {
+    enum FormStemShape: Sendable {
         /// The ʿayn is a plain consonant: doubled in II and V (قَوَّمَ تَقَوَّمَ),
         /// after an alif in III and VI (قَاوَمَ تَقَاوَمَ). Nothing contracts, so
         /// the sālim stems are the answer.
@@ -94,7 +95,7 @@ enum AjwafGrammar {
     /// then the contracting ones), not VerbForm's, so each reads against its row.
     ///
     /// Used by: AjwafConjugator.
-    static func stems(for form: VerbForm) -> FormStems? {
+    static func stems(for form: VerbForm) -> FormStemShape? {
         switch form {
         case .i:
             // Only these three abwāb have stems, so a root recorded in another
