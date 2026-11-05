@@ -52,6 +52,8 @@ public struct StatStrip: View {
             case .noHistory(let title, let explanation):
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title.bidiIsolated)
+                        // CHOICE: `numeral` (32/38), as the numbers it stands in for; the
+                        // design sets it at 28/32.
                         .typeStyle(.numeral)
                         .foregroundStyle(Midad.ink)
                     Text(explanation.bidiIsolated)

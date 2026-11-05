@@ -59,7 +59,7 @@ public struct ListGroup<Rows: View>: View {
 
 // MARK: - Previews
 
-#Preview("ListGroup · three rows", traits: .sizeThatFitsLayout) {
+#Preview("ListGroup · two rows, and one alone", traits: .sizeThatFitsLayout) {
     PracticeHomeBench.otherDrills.frame(width: 360).padding(Midad.space4).background(Midad.ground)
 }
 

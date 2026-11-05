@@ -51,6 +51,8 @@ public struct ChartScope: View {
                     .monospacedDigit()
                     .foregroundStyle(Midad.ink)
                 Text(countLabel.bidiIsolated)
+                    // CHOICE: `caption` (12/500), the nearest style; the design sets the
+                    // count's words at 13/500.
                     .typeStyle(.caption)
                     .foregroundStyle(Midad.inkMuted)
             }
