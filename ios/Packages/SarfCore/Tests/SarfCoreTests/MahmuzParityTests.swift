@@ -1,5 +1,5 @@
 // The mahmūz engine against the golden corpus, which is what the JS engine
-// produced for the same lexicon. The exit for the mahmūz unit: zero difference.
+// produced for the same lexicon. Every word, noun and citation must match.
 
 import Foundation
 import Testing
