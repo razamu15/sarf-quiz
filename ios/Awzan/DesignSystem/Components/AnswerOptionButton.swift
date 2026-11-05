@@ -62,13 +62,11 @@ public struct AnswerOptionButton: View {
 
     public var body: some View {
         Group {
-            if state.isGraded {
-                // CHOICE: graded, the option is drawn without a button; a disabled
-                // button would dim its verdict colours.
-                face.accessibilityElement(children: .combine)
-            } else {
+            if Self.isButton(in: state) {
                 Button(action: action) { face }
                     .buttonStyle(.plain)
+            } else {
+                face.accessibilityElement(children: .combine)
             }
         }
         .accessibilityAddTraits(picking.accessibilityTraits(in: state))
@@ -77,10 +75,8 @@ public struct AnswerOptionButton: View {
 
     private var face: some View {
         let shape = RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous)
-        // CHOICE: an Arabic-only option prints the word too, alone, so a missed answer
-        // is never marked by its border and tick alone. The design's previews print it
-        // only after English, and only on a `many` set.
-        let verdict = state.verdictText(followsLabel: english != nil)
+        let verdict = Self.verdictText(english: english, state: state)
+        let arabicStandsAlone = Self.arabicStandsAlone(english: english, state: state)
         return HStack(spacing: Midad.space3) {
             if picking.showsTickBox(in: state) {
                 TickBox(isTicked: TickBox.isTicked(for: state), surface: .option)
@@ -88,7 +84,7 @@ public struct AnswerOptionButton: View {
             if let mark = state.mark {
                 mark.image(size: markSize)
             }
-            if english != nil || verdict != nil {
+            if !arabicStandsAlone {
                 HStack(alignment: .firstTextBaseline, spacing: Midad.space1) {
                     if let english {
                         // CHOICE: `label` (13/600), the style the token names for an
@@ -117,7 +113,7 @@ public struct AnswerOptionButton: View {
             .multilineTextAlignment(.trailing)
             .fixedSize(horizontal: false, vertical: true)
             // Alone, the Arabic takes the row and sits on the right.
-            .frame(maxWidth: english == nil && verdict == nil ? .infinity : nil, alignment: .trailing)
+            .frame(maxWidth: arabicStandsAlone ? .infinity : nil, alignment: .trailing)
             // The Arabic keeps its width; the English wraps first.
             .layoutPriority(1)
         }
@@ -130,6 +126,48 @@ public struct AnswerOptionButton: View {
         .contentShape(shape)
         // English leads and Arabic trails, whatever the system's direction.
         .environment(\.layoutDirection, .leftToRight)
+    }
+
+    // MARK: - What it decides
+
+    /// Whether the option is a button: until it is graded. A graded option takes no
+    /// taps and is drawn without one.
+    ///
+    ///     isButton(in: .picked)    // true
+    ///     isButton(in: .correct)   // false
+    ///
+    /// CHOICE: not a disabled button, because a disabled plain button dims its label,
+    /// and a graded option must keep its verdict colours.
+    ///
+    /// Used by: the body; AnswerOptionButtonTests.
+    static func isButton(in state: AnswerState) -> Bool {
+        !state.isGraded
+    }
+
+    /// The verdict word as the option prints it: after the English, or alone where
+    /// the option has none.
+    ///
+    ///     verdictText(english: "you (m)", state: .missed)   // "· missed"
+    ///     verdictText(english: nil, state: .missed)         // "missed"
+    ///
+    /// CHOICE: an Arabic-only option prints the word too, alone, so a missed answer
+    /// is never marked by its border and tick alone. The design's previews print it
+    /// only after English, and only on a `many` set.
+    ///
+    /// Used by: the face; AnswerOptionButtonTests.
+    static func verdictText(english: String?, state: AnswerState) -> String? {
+        state.verdictText(followsLabel: english != nil)
+    }
+
+    /// Whether the Arabic is all the option prints beside its mark and box: no English
+    /// and no verdict word. Alone, it takes the row and sits on the right.
+    ///
+    ///     arabicStandsAlone(english: nil, state: .correct)   // true:  ✓ … لَمْ يُعَلِّمَا
+    ///     arabicStandsAlone(english: nil, state: .missed)    // false: ✓ missed … لَمْ يُعَلِّمَا
+    ///
+    /// Used by: the face; AnswerOptionButtonTests.
+    static func arabicStandsAlone(english: String?, state: AnswerState) -> Bool {
+        english == nil && verdictText(english: english, state: state) == nil
     }
 
     // MARK: - What it prints

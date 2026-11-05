@@ -1,5 +1,5 @@
-// What an answer option prints: its particle beside the word, red only once graded, its mark,
-// its ticked box, its strike, and its 60pt minimum height.
+// What an answer option decides and prints: a button only until graded, its particle red only
+// once graded, its fill, lift, mark, box, strike and word, its lone Arabic on the right, its 60pt.
 
 import SwiftUI
 import Testing
@@ -7,6 +7,34 @@ import Testing
 
 @MainActor
 struct AnswerOptionButtonTests {
+    // MARK: What it decides
+
+    /// A graded option is drawn without a button, so it takes no taps and keeps its
+    /// colours.
+    @Test func onlyAnUngradedOptionIsAButton() {
+        #expect(AnswerState.allCases.filter(AnswerOptionButton.isButton(in:)) == [.untouched, .picked])
+    }
+
+    /// The word follows the English after a dot, and stands alone in an Arabic-only
+    /// option.
+    @Test func aMissedOptionPrintsItsWordAfterItsEnglishOrAlone() {
+        #expect(AnswerOptionButton.verdictText(english: "you (m)", state: .missed) == "· missed")
+        #expect(AnswerOptionButton.verdictText(english: nil, state: .missed) == "missed")
+        for state in AnswerState.allCases where state != .missed {
+            #expect(AnswerOptionButton.verdictText(english: "you (m)", state: state) == nil, "\(state)")
+            #expect(AnswerOptionButton.verdictText(english: nil, state: state) == nil, "\(state)")
+        }
+    }
+
+    /// An Arabic-only option's word stands alone in every state but `missed`, where
+    /// the word comes before it.
+    @Test func theArabicStandsAloneOnlyWithNothingBeforeIt() {
+        for state in AnswerState.allCases {
+            #expect(AnswerOptionButton.arabicStandsAlone(english: nil, state: state) == (state != .missed), "\(state)")
+            #expect(!AnswerOptionButton.arabicStandsAlone(english: "she", state: state), "\(state)")
+        }
+    }
+
     // MARK: The Arabic line
 
     @Test func theParticleIsPrintedBeforeTheWord() {
@@ -100,6 +128,50 @@ struct AnswerOptionButtonTests {
         let right = try RenderedView(option("command (amr)", "فِعْل أَمْر", particle: nil, .correct))
         #expect(wrong.longestRun(of: Midad.inkMuted) > 40)
         #expect(right.longestRun(of: Midad.inkMuted) < 10)
+    }
+
+    /// A picked option is only tinted `selectSoft`, where a picked chip is filled, and
+    /// an option at rest keeps its `raised` box, where a chip at rest is clear.
+    @Test func anOptionTakesTheOptionsFill() throws {
+        let picked = try RenderedView(option("she", "هِيَ", particle: nil, .picked))
+        let rest = try RenderedView(option("you (f)", "أَنْتِ", particle: nil, .rest))
+        #expect(picked.contains(Midad.selectSoft))
+        #expect(rest.contains(Midad.raised))
+    }
+
+    /// The `raised` shadow lifts an option off the page until it is graded: the half
+    /// point under its bottom edge is shaded, not see-through.
+    @Test func anOptionLiftsOffThePageUntilGraded() throws {
+        for state in AnswerState.allCases {
+            let drawn = try RenderedView(option("she", "هِيَ", particle: nil, state).padding(Midad.space2))
+            let underEdge = CGPoint(x: drawn.size.width / 2, y: drawn.size.height - Midad.space2 + 0.5)
+            #expect((drawn.pixel(at: underEdge).alpha > 0) == !state.isGraded, "\(state)")
+        }
+    }
+
+    /// Alone, the Arabic takes the row and sits on the right, 16pt in from the edge.
+    @Test func anArabicOnlyOptionsWordSitsOnTheRight() throws {
+        let width: CGFloat = 360
+        let drawn = try RenderedView(option(nil, "يُعَلِّمَا", particle: nil, .untouched).frame(width: width))
+        let word = try #require(drawn.span(of: Midad.ink))
+        #expect(word.lowerBound > width / 2)
+        #expect(word.upperBound > width - Midad.space4 - 4)
+    }
+
+    /// A missed option adds its word before the Arabic: `missed` alone and 12pt where
+    /// there is no English, `· missed` and 4pt after the English.
+    @Test func aMissedOptionPrintsItsWordWithADotOnlyAfterEnglish() throws {
+        func width(_ english: String?, _ state: AnswerState) throws -> CGFloat {
+            try RenderedView(option(english, "أَنْتَ", particle: nil, state)).size.width
+        }
+        func wordWidth(_ word: String) throws -> CGFloat {
+            try RenderedView(Text(word.bidiIsolated).typeStyle(.caption)).size.width
+        }
+        // The `· ` alone is 7pt, so a tolerance of half a point tells them apart.
+        let alone = try width(nil, .missed) - width(nil, .correct)
+        #expect(abs(alone - (try wordWidth("missed") + Midad.space3)) < 0.5)
+        let afterEnglish = try width("you (m)", .missed) - width("you (m)", .correct)
+        #expect(abs(afterEnglish - (try wordWidth("· missed") + Midad.space1)) < 0.5)
     }
 
     @Test func aGradedOptionKeepsItsColoursUndimmed() throws {
