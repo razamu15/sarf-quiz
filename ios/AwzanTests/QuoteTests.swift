@@ -1,4 +1,4 @@
-// What a quote draws: its translation, between quotation marks, centred type, and no box.
+// What a quote draws: the Arabic, then its translation between quotation marks, then the source's kind and the source, centred, with no box.
 
 import SwiftUI
 import Testing
@@ -47,6 +47,38 @@ struct QuoteTests {
         )
         let ink = try #require(drawn.bounds(of: Midad.ink))
         #expect(abs(ink.midX - 180) < 3, "\(ink)")
+    }
+
+    /// The Arabic, then the translation, then the source line, top to bottom.
+    @Test func itsLinesReadArabicTranslationThenSource() throws {
+        func quote(arabic: String = "عِلْمًا", translation: String = "knowledge",
+                   source: String = "Sūrat Ṭāhā 20:114") throws -> RenderedView {
+            try RenderedView(Quote(arabic: arabic, translation: translation, sourceKind: "Qurʾān", source: source)
+                .frame(width: 360))
+        }
+        let drawn = try quote()
+        let arabic = try #require(drawn.difference(from: quote(arabic: "زِدْنِي")).bounds)
+        let translation = try #require(drawn.difference(from: quote(translation: "wisdom")).bounds)
+        let source = try #require(drawn.difference(from: quote(source: "Sūrat Ṭāhā 20:115")).bounds)
+        #expect(arabic.maxY < translation.minY, "\(arabic) \(translation)")
+        #expect(translation.maxY < source.minY, "\(translation) \(source)")
+    }
+
+    /// The source is drawn in muted ink after its kind. With no Arabic and no
+    /// translation, the kind is the only ink, and the source reaches past it on the right.
+    @Test func theSourceIsDrawnAfterItsKind() throws {
+        func cite(_ source: String) throws -> RenderedView {
+            try RenderedView(Quote(arabic: "", translation: "", sourceKind: "Qurʾān", source: source)
+                .frame(width: 360))
+        }
+        let cited = try cite("Sūrat Ṭāhā 20:114")
+        let sourceInk = cited.area(of: Midad.inkMuted) - (try cite("")).area(of: Midad.inkMuted)
+        // About 200 square points of muted words.
+        #expect(sourceInk > 100, "\(sourceInk)")
+        let kind = try #require(cited.bounds(of: Midad.ink))
+        // The muted ink is the source and its dot, and the translation's two marks above.
+        let muted = try #require(cited.bounds(of: Midad.inkMuted))
+        #expect(kind.minX < muted.minX && kind.maxX < muted.maxX, "\(kind) \(muted)")
     }
 
     /// The source's kind is in ink; without it the source line has no ink at all.
