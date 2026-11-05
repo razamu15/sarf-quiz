@@ -128,6 +128,88 @@ nothing in it changed.
 
 ## Checker found
 
+*Checked at `5c61a29` against base `c812716`. `git status --short` was empty before the first break and is empty
+after the last.*
+
+**Findings**
+
+| # | severity | finding | state |
+|---|---|---|---|
+| 1 | medium | **No test pins the "nothing written" rows** of `seat(for:)` and `strength(of:)`. Breaks 3 and 4 below pass every test, so gate 2 is not met. These are the rows the first choice on this card is about. The corpus can't reach them, because every hamza in it has a mark, or is decided by the letter in front. The JS gives these, for typed words: `يَسْءلُ` → `يَسْءلُ` (its own nothing against a sukūn: bare), `رَءس` → `رَأس` (nothing against a fatḥa in front), `بءَل` → `بأَل` (its own fatḥa against nothing in front). Those three pairs catch both breaks. | open |
+| 2 | low | **One worked example in the JS header is not tested:** `يَ + ءْخُذُ → يَأْخُذُ` (header lines 5 and 11). The brief asks for every one. `رَءْس → رَأْس` covers the same row, and the JS gives `يَأْخُذُ`. | open |
+| 3 | low | **`Used by:` names callers that don't exist yet.** On `HamzaSeating` and `seatHamzas` it lists three conjugators, none built. Today only `HamzaSeatingTests` calls the pass. `Templates.unmarkMaddLetters` already does the same ("Used by: MithalConjugator"), and the card says nothing calls it yet, so this may be the house convention. The owner decides. | open |
+
+**The gates, re-run by me**
+
+- **SarfCore:** 268 tests in 57 suites pass, with 1 known issue. That is the 250 from before plus the 18 new tests, in
+  6 new suites.
+- **SarfQuiz:** 86 tests in 14 suites pass, with 1 known issue.
+- **App** (`agent-app-test.sh`): 110 tests in 9 suites, `TEST SUCCEEDED`, exit 0.
+- **Against the JS**, with my own script: the test file's 34 `seated("…") == scalars("…")` pairs, plus 15 built ones
+  (five carriers in two positions, both mark orders, the decomposed alif, the empty word). I ran all 49 through the
+  JS `seatHamzas`, and none differ. The Swift literals are the same scalars the JS uses: ء U+0621, آ U+0622, أ U+0623,
+  ؤ U+0624, إ U+0625, ئ U+0626.
+- **The corpus**, counted by my own script with the JS pass: 54,566 chart words, 9,074 of them with a hamza, and
+  1,490 derived nouns. None changes, either as returned or after NFC, and every word is already in NFC. The card's
+  numbers hold.
+- **Gate 4** does not apply: no JS file changed, so I ran neither the smoke tests nor `export-content.mjs --check`,
+  and took no parity snapshot.
+
+**Gate 2: the deliberate breaks.** There were 22, made one at a time. After each, I ran the six new suites and put
+the file back from `HEAD`, and `git diff` was clean every time. Nothing outside these two files uses the pass.
+
+| # | break | caught by |
+|---|---|---|
+| 1 | `harakaMarks`: a ḍamma read as a fatḥa | `aSakinHamzaAfter…`, `theStrongerHarakaPicksTheCarrier`, `anotherSeatBeforeAnAlifStaysApart`, both corpus tests |
+| 2 | `seat(for:)`: a sukūn asks for أ | only `everyDerivedNounIsAlreadySeated`. No typed word has a sākin hamza after a sākin letter (شَيْء) |
+| 3 | `seat(for:)`: nothing written asks for أ | **nothing** (finding 1) |
+| 4 | `strength(of:)`: nothing written is as strong as a ḍamma | **nothing** (finding 1) |
+| 5 | `strength(of:)`: a fatḥa is as weak as a sukūn | `aSukunNeverWins`, both corpus tests |
+| 6 | two hamzas: the second need not be sākin | `aVowelledSecondHamzaKeepsItsSeat`, `everyChartWordIsAlreadySeated` |
+| 7 | two hamzas: a kasra lengthens to ى | `aSakinHamzaAfter…` |
+| 8 | first letter: إ and أ swapped | 7 tests, including `aFirstHamzaIsAlwaysOnAnAlif` and both corpus tests |
+| 9 | last letter: `count - 2` instead of `count - 1` | 9 tests, including `aLastHamzaReadsOnlyTheLetterBeforeIt` and both corpus tests |
+| 10 | `longVowels`: و read as a long fatḥa | `aCarrierThatRepeatsTheLongVowelIsDropped`, `theLongVowelVotesWithItsHaraka`, both corpus tests |
+| 11 | `carrierShape`: ئ drawn on ى | `aCarrierThatRepeatsTheLongVowelIsDropped`, both corpus tests |
+| 12 | `carriers`: ؤ dropped | `everyCarrierIsReadAsAHamza` |
+| 13 | the madd matches a ḍamma, not a fatḥa | `hamzaWithFathaThenAlifIsWrittenAsMadd`, `aSakinHamzaAfter…` |
+| 14 | the madd keeps the alif after آ | the same two |
+| 15 | the seat drops the hamza's first mark | 16 of the 18 |
+| 16 | the weaker ḥaraka wins | 11 tests, including both corpus tests |
+| 17 | `longLetter(of:)` answers for any letter | both corpus tests |
+| 18 | `haraka(of:)` reads only the first mark | `theHarakaIsFoundInEitherOrderOfMarks` |
+| 19 | the madd done by `Character` matching, as a scan over `Array(String)` | `aHamzaSpelledAsAlifWithHamzaAboveIsNotRead` |
+| 20 | the opening reset to bare dropped | nothing, and nothing can, as the writer says. Between the reset and the seat, only `isHamza` reads a hamza's first scalar, and it is true for every carrier. Then every carrier is written again |
+| 21 | two hamzas: the first need not be a hamza | `aLastHamzaReadsOnlyTheLetterBeforeIt`, `aSukunNeverWins`, both corpus tests |
+| 22 | a long vowel in front gets no vote | `theLongVowelVotesWithItsHaraka`, both corpus tests |
+
+My first try at 19 used the standard library's `replacing(_:with:)`. It did not build, because that needs macOS 13,
+so I wrote the scan above instead. I agree that the writer's break 18 (`>` instead of `>=`) changes nothing. Two
+different ḥarakāt tie only as a sukūn against nothing written, and both seat the hamza bare.
+
+**Gate 6**
+
+- **The files:** `unit-files.sh` lists `HamzaSeating.swift`, `HamzaSeatingTests.swift` and this card. There is no
+  `wiring:` commit. That matches the brief's list.
+- **Against the JS, step by step:** the reset to bare, the two hamzas, the seat (with the first and last positions
+  and the long vowel in front), then the madd. Same order, same conditions. The only differences are the three
+  choices on the card: a `String` instead of a `String?`, `.unmarked` for `''`, and the tables as switches. Both
+  split clusters the same way (`PORT_INVENTORY` §1.1).
+- **Against the brief:** the pass works over scalars and splits words with `ArabicText.clusters`. It keeps the JS's
+  single function, with no switch and no audit. The tests cover every header example but one (finding 2), and the
+  smoke.mjs check over every group.
+- **The checklist:** I checked items 1, 2, 4, 7–12, 14, 16 and 18–31; item 25 is finding 1. Items 3, 5, 6, 13, 15 and
+  17 don't apply: there is no precondition, verb type, authored data, view state, plan or stored name.
+  - 1 and 2: `.unmarked` means a letter with nothing written on it, which is what `Vocalization` says.
+    `seat(for: .unmarked)` → bare is the JS's own `?? BARE`, not an invented default.
+  - 7 and 14: `isHamza`, `longVowel(of:)` and `longLetter(of:)` each wrap one lookup. They are the JS's own helpers,
+    ported literally.
+  - 20: the source never mentions the JS. The tests name the JS and smoke.mjs only as where expected values came
+    from.
+  - 22: both code choices and both test choices have a `CHOICE:` comment. The naming row has none, as the card says.
+- **The card matches the diff:** the files and line counts, 18 tests in 6 suites, the corpus counts, no wiring, and
+  the choices.
+
 ## Wiring
 
 None. No shared file changed, so there is no `wiring:` commit.
