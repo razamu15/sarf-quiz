@@ -1,4 +1,4 @@
-// The tick box's size and colours on an option and on a chip, and its tick, drawn only once ticked.
+// The tick box: which answer is ticked, its size and colours on an option and on a chip, and its tick.
 // The expected looks are bundle.css's `.sq-option__box` and `.sq-chip__box`.
 
 import SwiftUI
@@ -7,6 +7,11 @@ import Testing
 
 @MainActor
 struct TickBoxTests {
+    /// A chip and an option both tick their box from this one rule.
+    @Test func onlyAPickedAnswerIsTicked() {
+        #expect(AnswerState.allCases.filter(TickBox.isTicked(for:)) == [.picked])
+    }
+
     @Test func anOptionsBoxIs22AndAChipsIs18() {
         #expect(TickBox.side(on: .option) == 22)
         #expect(TickBox.side(on: .chip) == 18)

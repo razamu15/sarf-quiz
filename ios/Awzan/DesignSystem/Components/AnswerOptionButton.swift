@@ -80,7 +80,7 @@ public struct AnswerOptionButton: View {
         let verdict = state.verdictText(followsLabel: english != nil)
         return HStack(spacing: Midad.space3) {
             if picking.showsTickBox(in: state) {
-                TickBox(isTicked: state == .picked, surface: .option)
+                TickBox(isTicked: TickBox.isTicked(for: state), surface: .option)
             }
             if let mark = state.mark {
                 mark.image(size: markSize)

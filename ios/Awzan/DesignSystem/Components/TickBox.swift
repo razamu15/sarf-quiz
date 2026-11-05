@@ -40,11 +40,21 @@ public struct TickBox: View {
             .accessibilityHidden(true)
     }
 
+    /// Whether an answer's box is ticked: once it is picked. A graded answer draws
+    /// no box at all.
+    ///
+    ///     TickBox.isTicked(for: .picked)   // true
+    ///
+    /// Used by: ChipRole and AnswerOptionButton, which draw the box; TickBoxTests.
+    static func isTicked(for state: AnswerState) -> Bool {
+        state == .picked
+    }
+
     // MARK: - The look
-    //
-    // Each is read by the body, and by TickBoxTests.
 
     /// The box's side: 22pt beside an option's Arabic, 18pt in a chip.
+    ///
+    /// Used by: the init, for the scaled side; TickBoxTests.
     static func side(on surface: AnswerSurface) -> CGFloat {
         switch surface {
         case .option: 22
@@ -56,6 +66,8 @@ public struct TickBox: View {
     // drawn tick does (14pt in 22, 12pt in 18); an SF Symbol is a little wider than
     // its point size.
     /// The tick's point size, before Dynamic Type.
+    ///
+    /// Used by: the init, for the scaled size.
     static func tickSize(on surface: AnswerSurface) -> CGFloat {
         switch surface {
         case .option: 13
@@ -65,6 +77,8 @@ public struct TickBox: View {
 
     /// The box's fill: `raised` while empty; once ticked, `select` on an option and
     /// `onSelect` on a chip, so it shows against the chip's own `select` fill.
+    ///
+    /// Used by: the body, and TickBoxTests.
     static func fill(isTicked: Bool, on surface: AnswerSurface) -> Color {
         switch (isTicked, surface) {
         case (false, _): Midad.raised
@@ -74,6 +88,8 @@ public struct TickBox: View {
     }
 
     /// The box's border, the same colour as its fill once ticked.
+    ///
+    /// Used by: the body, and TickBoxTests.
     static func border(isTicked: Bool, on surface: AnswerSurface) -> Color {
         switch (isTicked, surface) {
         case (false, _): Midad.lineStrong
@@ -83,6 +99,8 @@ public struct TickBox: View {
     }
 
     /// The tick's colour: the opposite of the ticked fill.
+    ///
+    /// Used by: the body, and TickBoxTests.
     static func tickInk(on surface: AnswerSurface) -> Color {
         switch surface {
         case .option: Midad.onSelect

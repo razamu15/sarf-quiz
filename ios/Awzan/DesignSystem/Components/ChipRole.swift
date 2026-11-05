@@ -80,7 +80,7 @@ enum ChipRole: Equatable {
     var isTicked: Bool {
         switch self {
         case .choosing: false
-        case .answering(let state, _): state == .picked
+        case .answering(let state, _): TickBox.isTicked(for: state)
         }
     }
 
