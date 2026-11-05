@@ -1,4 +1,4 @@
-// The prompt card's two sizes, and the rule that no letter on it is ever the sign's red.
+// The prompt card's two sizes, the derived verb's and the root tiles' sizes, and the rule that no letter on it is the sign's red.
 
 import SwiftUI
 import Testing
@@ -48,6 +48,26 @@ struct PromptCardTests {
     @Test func theCompactCardDrawsTheMeaningSmaller() throws {
         let content = PromptCardContent.meaning(reading: "“they two (m) did not teach”", radicals: ["ع", "ل", "م"])
         #expect(try contentHeight(content, .compact) < contentHeight(content, .full) - 1)
+    }
+
+    /// A derived request's verb is `arabicDisplay` at both sizes: smaller than the hero a
+    /// word card opens with, though its card adds a row for the pills.
+    @Test func theDerivedRequestsVerbIsDisplaySizeAtBothSizes() throws {
+        let request = PromptCardContent.derivedRequest(verb: "اِسْتَمَدَّ", gloss: "“to seek help”", pills: [])
+        let word = PromptCardContent.word(text: "اِسْتَمَدَّ", gloss: "“to seek help”")
+        #expect(try contentHeight(request, .full) < contentHeight(word, .full) - 1)
+        #expect(try abs(contentHeight(request, .full) - contentHeight(request, .compact)) < 1)
+    }
+
+    /// The spec card shows the root in the large tiles and the meaning card in the small
+    /// ones. With no other text, the tiles' letters are the cards' only ink.
+    @Test func theSpecCardsTilesAreTheLargeOnes() throws {
+        let radicals = ["ظ", "ه", "ر"]
+        let spec = try RenderedView(PromptCard(.spec(radicals: radicals, gloss: "", pills: []), size: .full)
+            .frame(width: 360))
+        let meaning = try RenderedView(PromptCard(.meaning(reading: "", radicals: radicals), size: .full)
+            .frame(width: 360))
+        #expect(spec.points(of: Midad.ink) > meaning.points(of: Midad.ink) * 2)
     }
 
     // MARK: The sign

@@ -1,4 +1,4 @@
-// What the paradigm grid draws: a cell's fill, the singular column on the right, a hit outlined in select, never the sign.
+// What the paradigm grid draws: a cell's fill, its columns, heads, rules and span, a hit outlined in select, never the sign.
 
 import SwiftUI
 import Testing
@@ -68,5 +68,94 @@ struct ParadigmGridTests {
     /// The hit is a container's look, so it is never the sign, which belongs to letters.
     @Test func aHitIsNeverRed() throws {
         #expect(try !amr(hits: ["أَنْتَ", "أَنْتِ"]).contains(Midad.sign))
+    }
+
+    // MARK: What the grid draws from its layout
+
+    /// نصر, Form I, māḍī, maʿrūf, from the corpus, with the cells in `hits` outlined.
+    private func madi(hits: Set<String>) throws -> RenderedView {
+        let words = [("هُوَ", "نَصَرَ"), ("هُمَا", "نَصَرَا"), ("هُمْ", "نَصَرُوا"),
+                     ("هِيَ", "نَصَرَتْ"), ("هُمَا", "نَصَرَتَا"), ("هُنَّ", "نَصَرْنَ"),
+                     ("أَنْتَ", "نَصَرْتَ"), ("أَنْتُمَا", "نَصَرْتُمَا"), ("أَنْتُمْ", "نَصَرْتُمْ"),
+                     ("أَنْتِ", "نَصَرْتِ"), ("أَنْتُمَا", "نَصَرْتُمَا"), ("أَنْتُنَّ", "نَصَرْتُنَّ"),
+                     ("أَنَا", "نَصَرْتُ"), ("نَحْنُ", "نَصَرْنَا")]
+        let cells = words.map { ParadigmGridCell(pronoun: $0.0, word: $0.1, isHit: hits.contains($0.0)) }
+        return try RenderedView(ParadigmGrid(.fullChart, cells: cells, columnHeads: Self.heads).frame(width: 358))
+    }
+
+    /// One of the grid's three columns, the whole grid's height: 0 is the left one.
+    private func column(_ index: Int, of grid: RenderedView) -> CGRect {
+        let width = grid.size.width / 3
+        return CGRect(x: width * CGFloat(index), y: 0, width: width, height: grid.size.height)
+    }
+
+    /// The rows of points, top to bottom, where most of the grid's width is the colour:
+    /// the rules between rows.
+    private func ruledRows(in grid: RenderedView, _ color: Color) -> [CGFloat] {
+        stride(from: 0, to: grid.size.height.rounded(.down), by: 1).filter { y in
+            grid.share(of: color, in: CGRect(x: 0, y: y, width: grid.size.width, height: 1)) > 0.5
+        }
+    }
+
+    /// The columns of points, left to right, where most of the grid's height is the colour,
+    /// leaving out the grid's own border: the rules between columns.
+    private func ruledColumns(in grid: RenderedView, _ color: Color) -> [CGFloat] {
+        stride(from: 2, to: grid.size.width.rounded(.down) - 2, by: 1).filter { x in
+            grid.share(of: color, in: CGRect(x: x, y: 0, width: 1, height: grid.size.height)) > 0.5
+        }
+    }
+
+    /// نَحْنُ spans the dual and plural columns, so its tint reaches the left column; أَنَا
+    /// keeps the right one.
+    @Test func weSpansTheTwoLeftColumns() throws {
+        let grid = try madi(hits: ["نَحْنُ"])
+        #expect(grid.share(of: Midad.selectSoft, in: column(0, of: grid)) > 0.08)
+        #expect(grid.share(of: Midad.selectSoft, in: column(1, of: grid)) > 0.08)
+        #expect(grid.share(of: Midad.selectSoft, in: column(2, of: grid)) < 0.01)
+    }
+
+    /// A 1.5pt `lineStrong` rule runs the grid's width where the person changes: above
+    /// أَنْتَ and above أَنَا. The command is one person, so it has none.
+    @Test func aRuleInLineStrongOpensEachPerson() throws {
+        let fullChart = try ruledRows(in: madi(hits: []), Midad.lineStrong)
+        let command = try ruledRows(in: amr(hits: []), Midad.lineStrong)
+        try #require(fullChart.count >= 2)
+        // Two rules, two rows of cells apart, not one thick one.
+        #expect(fullChart.last! - fullChart.first! > 100)
+        #expect(command.isEmpty)
+    }
+
+    /// A `line` hairline runs down between the columns, two of them, and none at the grid's
+    /// left edge but its border.
+    @Test func aHairlineRunsBetweenTheColumns() throws {
+        let grid = try amr(hits: [])
+        let rules = ruledColumns(in: grid, Midad.line)
+        let third = grid.size.width / 3
+        #expect(rules.contains { abs($0 - third) <= 1.5 })
+        #expect(rules.contains { abs($0 - third * 2) <= 1.5 })
+    }
+
+    /// The heads come right to left like the cells: مُفْرَد, the first, sits over the right
+    /// column. Only the first head has text here, so its ink shows which column it is over.
+    @Test func theFirstHeadIsOverTheRightColumn() throws {
+        let heads = [
+            ParadigmGridColumnHead(arabic: "مُفْرَد", english: "one"),
+            ParadigmGridColumnHead(arabic: "", english: ""),
+            ParadigmGridColumnHead(arabic: "", english: ""),
+        ]
+        let cells = (0..<6).map { _ in ParadigmGridCell(pronoun: "", word: "", isHit: false) }
+        let grid = try RenderedView(ParadigmGrid(.command, cells: cells, columnHeads: heads).frame(width: 358))
+        #expect(grid.share(of: Midad.ink, in: column(2, of: grid)) > 0.001)
+        #expect(grid.share(of: Midad.ink, in: column(0, of: grid)) == 0)
+        #expect(grid.share(of: Midad.ink, in: column(1, of: grid)) == 0)
+    }
+
+    /// A cell with no word shows a dash in the word's `ink`. Every other text here is empty,
+    /// so the dashes are the only ink.
+    @Test func aCellWithNoWordShowsADashInInk() throws {
+        let heads = (0..<3).map { _ in ParadigmGridColumnHead(arabic: "", english: "") }
+        let cells = (0..<6).map { _ in ParadigmGridCell(pronoun: "", word: nil, isHit: false) }
+        let grid = try RenderedView(ParadigmGrid(.command, cells: cells, columnHeads: heads).frame(width: 358))
+        #expect(grid.contains(Midad.ink))
     }
 }

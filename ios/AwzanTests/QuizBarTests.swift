@@ -1,4 +1,4 @@
-// What the quiz bar draws: no right or wrong on a fixed-length bar, the endless score in both colours, and its height.
+// What the quiz bar draws: the ticks in their fills, left to right, the count, no right or wrong; the endless score; its height.
 
 import SwiftUI
 import Testing
@@ -39,6 +39,42 @@ struct QuizBarTests {
         let manyRight = try endless(right: 8888, wrong: 1)
         let manyWrong = try endless(right: 1, wrong: 8888)
         #expect(manyRight.share(of: Midad.correct) > manyWrong.share(of: Midad.correct))
+    }
+
+    /// A fixed-length bar, `now` the question on screen, counted from 0.
+    private func bar(now: Int, total: Int, count: String) throws -> RenderedView {
+        try RenderedView(
+            QuizBar(.fixedLength(now: now, total: total, count: count), quitLabel: "Quit") {}
+                .frame(width: 370).background(Midad.ground)
+        )
+    }
+
+    /// Each tick is drawn in its own fill: at the last of ten, nine done ticks are `ink`;
+    /// at the first, nine upcoming ones are `fill`.
+    @Test func eachTickIsDrawnInItsFill() throws {
+        let first = try bar(now: 0, total: 10, count: "1 of 10")
+        let last = try bar(now: 9, total: 10, count: "10 of 10")
+        #expect(last.points(of: Midad.ink) > first.points(of: Midad.ink) + 200)
+        #expect(first.points(of: Midad.fill) > last.points(of: Midad.fill) + 200)
+        #expect(first.contains(Midad.lineStrong))
+    }
+
+    /// The bar reads left to right, whatever the screen's direction: the ✕ and the done
+    /// ticks on the left. With no count, the ✕ is the only `inkMuted`.
+    @Test func theBarReadsLeftToRight() throws {
+        let drawn = try bar(now: 3, total: 10, count: "")
+        let half = CGSize(width: drawn.size.width / 2, height: drawn.size.height)
+        let left = CGRect(origin: .zero, size: half)
+        let right = CGRect(origin: CGPoint(x: half.width, y: 0), size: half)
+        #expect(drawn.share(of: Midad.ink, in: left) > drawn.share(of: Midad.ink, in: right) + 0.01)
+        #expect(drawn.share(of: Midad.inkMuted, in: left) > drawn.share(of: Midad.inkMuted, in: right))
+    }
+
+    /// The count is drawn: `4 of 10` adds `inkMuted` to a bar that has no count.
+    @Test func theBarDrawsItsCount() throws {
+        let withCount = try bar(now: 3, total: 10, count: "4 of 10")
+        let withoutCount = try bar(now: 3, total: 10, count: "")
+        #expect(withCount.points(of: Midad.inkMuted) > withoutCount.points(of: Midad.inkMuted) + 20)
     }
 
     /// The ✕ is a full tap target, so the bar is never shorter than 44pt.

@@ -1,4 +1,4 @@
-// Where RunningText finds the Arabic in an English sentence, and that each run it finds is isolated and in the Arabic ink.
+// Where RunningText finds the Arabic in an English sentence, and that each run it finds is isolated, in the Arabic ink and size.
 
 import SwiftUI
 import Testing
@@ -90,5 +90,17 @@ struct RunningTextTests {
         #expect(pieces == ["The ", "\u{2068}تـ\u{2069}", " prefix"])
         #expect(text.runs.map { $0[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] }
             == [nil, Midad.sign, nil])
+    }
+
+    /// The Arabic takes the Arabic style's size, not the English one's: the same sentence
+    /// stands taller with its Arabic at `arabicDisplay` than at `arabicLabel`.
+    @MainActor @Test func theArabicTakesTheArabicStylesSize() throws {
+        func height(_ arabicStyle: TypeStyle) throws -> CGFloat {
+            try RenderedView(
+                RunningText("from نَصَرَ", style: .caption, arabicStyle: arabicStyle, arabicInk: Midad.ink)
+                    .frame(width: 340)
+            ).size.height
+        }
+        #expect(try height(.arabicDisplay) > height(.arabicLabel) + 10)
     }
 }

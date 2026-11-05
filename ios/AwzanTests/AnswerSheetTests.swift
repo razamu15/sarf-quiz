@@ -1,4 +1,4 @@
-// The answer sheet: the readings line, the tips and their one lightbulb, the verdict's colour, and the diff slot.
+// The answer sheet: the readings line, the tips and their one lightbulb, the verdict's mark and colour, Full table, the diff slot.
 
 import SwiftUI
 import Testing
@@ -39,17 +39,23 @@ struct AnswerSheetTests {
         #expect(AnswerSheet.drawnTips(["first", "second"]).map(\.text) == ["first", "second"])
     }
 
-    /// How many points of a sheet with these tips are `inkMuted`. Every text is empty and
-    /// the verdict is ✓, so what `inkMuted` the tips add is a lightbulb.
-    private func lightbulbPoints(tips: [String]) throws -> Double {
-        let drawn = try RenderedView(
+    /// A sheet with every text empty, so what a test reads is the one part it gives.
+    private func bareSheet(
+        _ verdict: VerdictMark, fullTable: AnswerSheetButton? = nil, tips: [String] = []
+    ) throws -> RenderedView {
+        try RenderedView(
             AnswerSheet(
-                verdict: .tick, verdictWord: "", verdictNote: nil, readings: [], fullTable: nil, diff: nil,
+                verdict: verdict, verdictWord: "", verdictNote: nil, readings: [], fullTable: fullTable, diff: nil,
                 explanation: "", tips: tips, continueButton: AnswerSheetButton("") {}
             )
             .frame(width: 390)
         )
-        return drawn.share(of: Midad.inkMuted) * drawn.size.width * drawn.size.height
+    }
+
+    /// How many points of a sheet with these tips are `inkMuted`. Every text is empty and
+    /// the verdict is ✓, so what `inkMuted` the tips add is a lightbulb.
+    private func lightbulbPoints(tips: [String]) throws -> Double {
+        try bareSheet(.tick, tips: tips).points(of: Midad.inkMuted)
     }
 
     /// The sheet draws the lightbulb only where the tip has it: a second tip adds no
@@ -90,6 +96,22 @@ struct AnswerSheetTests {
         #expect(wrongSheet.share(of: Midad.wrong) > rightSheet.share(of: Midad.wrong) + 0.002)
         #expect(!wrongSheet.contains(Midad.correct))
         #expect(!wrongSheet.contains(Midad.sign))
+    }
+
+    /// The verdict is a mark as well as a word: with no word at all, the ✓ still draws
+    /// `correct`, and the ✕ adds `wrong` that the ✓'s sheet doesn't have.
+    @Test func theVerdictDrawsItsMark() throws {
+        let tick = try bareSheet(.tick)
+        let cross = try bareSheet(.cross)
+        #expect(tick.contains(Midad.correct))
+        #expect(cross.points(of: Midad.wrong) > tick.points(of: Midad.wrong) + 10)
+    }
+
+    /// A Full table that is given is drawn: its label and icon add `ink` to the head.
+    @Test func aGivenFullTableIsDrawn() throws {
+        let withTable = try bareSheet(.tick, fullTable: AnswerSheetButton("Full table") {})
+        let withoutTable = try bareSheet(.tick)
+        #expect(withTable.points(of: Midad.ink) > withoutTable.points(of: Midad.ink) + 30)
     }
 
     /// The diff slot draws the diff it is given: its marked letters and the tint behind them.

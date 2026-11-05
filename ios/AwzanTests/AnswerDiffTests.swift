@@ -1,4 +1,4 @@
-// The typed-answer diff: which cluster is marked on each line, the tint behind it, and which line each mark labels.
+// The typed-answer diff: which cluster is marked on each line, the tint behind it, and each line's label in its mark's colour.
 
 import SwiftUI
 import Testing
@@ -78,5 +78,23 @@ struct AnswerDiffTests {
         let rightLine = CGRect(origin: CGPoint(x: 0, y: half.height), size: half)
         #expect(diff.share(of: Midad.wrong, in: typedLine) > diff.share(of: Midad.wrong, in: rightLine))
         #expect(diff.share(of: Midad.correct, in: rightLine) > diff.share(of: Midad.correct, in: typedLine))
+    }
+
+    /// A diff with these labels and nothing marked, so the labels' colours stand alone.
+    private func labelled(typed typedLabel: String, right expectedLabel: String) throws -> RenderedView {
+        try RenderedView(
+            AnswerDiff(typed: "يَنْصُرُ", typedLabel: typedLabel, expected: "يَنْصُرُ", expectedLabel: expectedLabel,
+                       divergeAt: nil, note: nil)
+                .frame(width: 360).background(Midad.raised)
+        )
+    }
+
+    /// Each label's word takes its mark's colour, not only the mark: *You wrote* adds
+    /// `wrong` and *Correct* adds `correct`.
+    @Test func eachLabelIsInItsMarksColour() throws {
+        let labels = try labelled(typed: "You wrote", right: "Correct")
+        let marksAlone = try labelled(typed: "", right: "")
+        #expect(labels.points(of: Midad.correct) > marksAlone.points(of: Midad.correct) + 10)
+        #expect(labels.points(of: Midad.wrong) > marksAlone.points(of: Midad.wrong) + 10)
     }
 }

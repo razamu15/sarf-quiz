@@ -13,19 +13,33 @@ extension RenderedView {
     ///
     ///     #expect(try RenderedView(gridWithAHit).share(of: Midad.selectSoft) > 0.03)
     ///
-    /// Used by: ParadigmGridTests, for the hit cell's tint and outline; QuizBarTests and
-    /// AnswerSheetTests, for `wrong`, which the blended edge of ink can match; AnswerDiffTests,
-    /// for the tint behind the marked cluster; AnswerSheetTests, for the lightbulb.
+    /// Used by: ParadigmGridTests, for the hit cell's tint and outline; QuizBarTests, for
+    /// `wrong`, which the blended edge of ink can match, and for the score's `correct`;
+    /// AnswerSheetTests, for the verdict's `wrong`; AnswerDiffTests, for the tint behind the
+    /// marked cluster; and `points(of:)`.
     func share(of color: Color, tolerance: Int = 6) -> Double {
         share(of: color, in: CGRect(origin: .zero, size: size), tolerance: tolerance)
+    }
+
+    /// How many points of the view are the colour: its share times the view's area. Two
+    /// drawings of different sizes compare by this, where a share would favour the smaller.
+    ///
+    ///     #expect(withCount.points(of: Midad.inkMuted) > withoutCount.points(of: Midad.inkMuted) + 20)
+    ///
+    /// Used by: QuizBarTests, for the ticks and the count; AnswerSheetTests, for the
+    /// verdict's mark, Full table and the lightbulb; AnswerDiffTests, for the labels;
+    /// PromptCardTests, for the root tiles' letters.
+    func points(of color: Color, tolerance: Int = 6) -> Double {
+        share(of: color, tolerance: tolerance) * size.width * size.height
     }
 
     /// The share of one part of the view, in points from the top left, that is the colour.
     ///
     ///     grid.share(of: Midad.selectSoft, in: rightThird)
     ///
-    /// Used by: ParadigmGridTests, for which side the singular column is on;
-    /// AnswerDiffTests, for which line each mark labels; and `share(of:)`.
+    /// Used by: ParadigmGridTests, for which side the singular column and its head are on,
+    /// the span of نَحْنُ, and the rules between rows and columns; QuizBarTests, for which
+    /// way the bar reads; AnswerDiffTests, for which line each mark labels; and `share(of:)`.
     func share(of color: Color, in area: CGRect, tolerance: Int = 6) -> Double {
         var environment = EnvironmentValues()
         environment.colorScheme = .light
