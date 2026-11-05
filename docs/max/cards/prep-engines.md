@@ -148,6 +148,104 @@ muḍāʿaf, ajwaf or nāqiṣ word. The app was not driven by hand: nothing in 
 
 ## Checker found
 
+*Written by the checker.* Nothing was fixed. The code is as the writer left it. Verdict: **passes gates 1, 2 and 6**,
+with six low findings and one note. None of them blocks the merge.
+
+**Gates, re-run by the checker at `ecd31cf`:**
+
+- SarfCore: **249 tests in 51 suites pass**, with 1 known issue (the one `aRootFormMissingFromTheCorpusFailsTheTest`
+  expects). That is 234 + 15 new `@Test`s (WithEngine 3, CorpusComparison 5, EndingClass 7).
+- SarfQuiz: **45 tests in 7 suites pass**.
+- App, through `ios/tools/agent-app-test.sh` with the script from `c81e332`: **102 tests in 6 suites**,
+  `TEST SUCCEEDED`.
+- Sālim's pins in the diff are unchanged (116 blocks, 11,150 words, 304 nouns, 115 citations, 15 patterns), and they
+  pass.
+- I counted all six `corpusCounts` rows again with my own script over `golden-corpus.json` and `roots.json`. All six
+  agree. Lafīf has 50 root-forms in the lexicon and no blocks in the corpus.
+- The JS was not touched, so gate 4 (smoke, `--check`, the parity snapshot) does not apply and was not run.
+
+**Files.** Every changed file is on the brief's list, or is new in `Tests/SarfCoreTests/`, or is this card. The one
+exception is `ios/tools/agent-app-test.sh` (`c81e332`). The orchestrator put it there, and it is byte-identical to
+`max` at `45e0ac3`, so it drops out at merge.
+
+**JS readers.** I re-ran `grep -rn -e SEEGAH_TYPES -e MOOD_DISTINCT_SLOTS` over `web-prototype/`. It finds the same
+lines as the card's table. The card's "different from the brief" is right: nāqiṣ reads only `MOOD_DISTINCT_SLOTS`
+(`naqis-conjugator.js:330`, `:341`, `:345`). Every value of the three Swift switches matches `vocabulary.js:125–151`
+slot by slot. Each reader's question is answered by the Swift shape:
+
+- muḍāʿaf: `:32`, with the command already mapped to the muḍāriʿ at `:25`.
+- ajwaf: `:66`, past only.
+- parse-axes: `isMabni`, `:74`. It reads `tense != mudari || mudariEndingClass == .mabni`, once it is public.
+- nāqiṣ: `:330`, `:341` and `:345` answer `marksMoodOnLastRadical`. The command's 2ms is the only true one.
+
+### Findings
+
+| # | sev | where | what |
+|---|---|---|---|
+| 1 | low | `CorpusComparison.compare`, `if want != nil { words += 1 }` | Break 14 below is caught by nothing. The word count could come from what the service answers instead of what the corpus holds, and every test still passes. This only changes the count in a run that already fails on `problems`. Still, `words` is documented as "chart words the corpus holds" and nothing pins that. A missing test: an engine that answers nil for one corpus word should still count 9,622 muḍāʿaf words. |
+| 2 | low | `ConjugationService+WithEngine.swift:21–28` | The wiring loop repeats `load`'s loop (checklist 8, duplicated logic). The card puts it under *Leaves for later*, but the code has only a plain inline comment. It has no `FUTURE FIX:` or other named comment (checklist 22, 23). The same goes for "the comparison doesn't compare `fullTable`": it is on the card and nowhere in `CorpusComparison`. |
+| 3 | low | `withEngine` doc, `Used by:` | It says "each engine's parity test until its group is switched to `.engine`". The card's choice says the opposite: `withEngine` keeps working after the switch so the parity test can stay as it is. One of the two should change. |
+| 4 | low | `web-prototype/js/tips/tips.js:178` | `['3fp', '2fp'].includes(q.identity.slot)` types the nūn al-niswa slots out by hand, which is the same fact as `SEEGAH_TYPES.mudari`'s `mabni`. Because it never names the table, it is missing from the card's readers table. The tips unit should read `mudariEndingClass == .mabni`, so it needs the same public way in as the parse card (the `FUTURE FIX`). |
+| 5 | low | `MadiEndingClass` doc | "so a doubled or hollow verb unfolds": a doubled verb unfolds (مَدَدْتُ), but a hollow one shortens (قَالَ → قُلْتُ). The examples beside it are right. Only the verb is wrong. |
+| 6 | low | new test files | Several doc comments have no `Used by:` (checklist 19): `scalars`, `corpusCounts`, `OneWordReplaced`, `OneNounReplaced`, `compareMudaaf`. The older test helpers (`StubConjugator`) are the same, so this is how tests here are written, not a new slip. |
+| 7 | note | `docs/IOS_PORT_PLAN.md:429–430` | It says `MOOD_DISTINCT_SLOTS` is read by the parse card. It is not: `parse-axes.js:112` mentions it in a comment only. The card is right and the doc is stale. Docs are the orchestrator's to fix. |
+
+### Deliberate breaks (gate 2)
+
+Each break was made alone. I ran the whole SarfCore suite, then wrote the file back byte for byte.
+`git status --short` was empty before and after, and the suite was green again after the last one.
+
+| # | break | caught by |
+|---|---|---|
+| 1 | past 3mp made mutaḥarrik | `thePastClassOfEverySlot`, `aPastSlotIsMutaharrikExactlyWhere…` |
+| 2 | past 1p made sākin | `thePastClassOfEverySlot`, `aPastSlotIsMutaharrikExactlyWhere…` |
+| 3 | present 3fp made muʿrab | `thePresentClassOfEverySlot`, `aPresentSlotIsMabniExactlyWhere…` |
+| 4 | present 2fs made mabnī | `thePresentClassOfEverySlot`, `aPresentSlotIsMabniExactlyWhere…` |
+| 5 | 1p no longer marks its mood on the last radical | `theFiveSlotsThatMarkTheMood…`, `theMoodIsOnTheLastRadicalExactlyWhere…` |
+| 6 | 3md marks its mood on the last radical | `theFiveSlotsThatMarkTheMood…`, `theMoodIsOnTheLastRadicalExactlyWhere…` |
+| 7 | the citation compared with itself, never with the service | `aWrongPastThirdPersonIsReportedInTheCitationToo` |
+| 8 | every noun type counted, even one the corpus leaves empty | `everySalimRootFormMatchesTheCorpus`, `theStandInTriedForAnyGroup…`, `theEngineTriedAnswers…` |
+| 9 | each root's first recorded form skipped | the sālim parity test, both `WithEngineTests` walks, and all four one-answer tests |
+| 10 | `blocks` never counted | `everySalimRootFormMatchesTheCorpus`, `aWrongWordIsReported…`, `theStandInTriedForAnyGroup…`, `theEngineTriedAnswers…` |
+| 11 | a problem line drops the mood | `aWrongWordIsReported…`, `aWrongPastThirdPerson…`, `theSameWordWithItsMarks…` |
+| 12 | passive charts skipped | `everySalimRootFormMatchesTheCorpus`, `theStandInTriedForAnyGroup…`, `theEngineTriedAnswers…` |
+| 13 | the walk takes every group but lafīf, not the group asked | `everySalimRootFormMatchesTheCorpus`, `aWrongWordIsReported…`, `theStandInTriedForAnyGroup…`, `theEngineTriedAnswers…` |
+| 14 | words counted from the service's answer, not the corpus's | **NOT CAUGHT**, finding 1 |
+| 15 | the masdar never compared | `everySalimRootFormMatchesTheCorpus`, `theStandInTriedForAnyGroup…`, `theEngineTriedAnswers…` |
+| 16 | the engine registered before the wiring loop, so the stand-in overwrites it | `theEngineTriedAnswers…`, and all four one-answer tests in `CorpusComparisonTests` |
+| 17 | lafīf wired to the stand-in | `theStandInTriedForAnyGroup…`, `theEngineTriedAnswers…`, all four one-answer tests (`aGroupWithNothingBehindItRefusesAnEngine` still passes: it throws the same error) |
+| 18 | the stand-in reads an empty corpus, not the one given | `theEngineTriedAnswersItsGroupAndNothingElseChanges` |
+
+### Checklist items checked
+
+All 31.
+
+- **1, 2:** every slot answers. No stand-in, no default.
+- **3:** `withEngine` leaves every check to `ConjugationService.init`, which is where lafīf is refused.
+- **4:** each fact is on `PronounSlot`.
+- **5:** the walk goes by `root.verbType.group`, and nothing is stored.
+- **6:** no authored data was edited.
+- **7, 9, 10:** exhaustive switches in slot order, the same style as `mudariPrefixLetter`.
+- **8:** finding 2.
+- **11:** two enums in `SharedGrammar.swift`, as the brief asked. The file already holds `FormFacts`, `StemChart` and
+  `EndingSet`, and the card offers a veto row for it. No file is over 251 lines.
+- **12:** no display strings. Everything is internal.
+- **13, 15:** do not apply.
+- **14:** the values are a literal port. The split into two enums is on the card as a choice to veto.
+- **16:** names checked.
+- **17:** does not apply. The new enums have no raw values and are not `Codable`.
+- **18:** checked.
+- **19:** finding 6.
+- **20:** the added lines have no slice, plan or decision references. `vocabulary.js` is named as the source in a test
+  header, as the older tests do.
+- **21:** checked.
+- **22, 23:** findings 2 and 3.
+- **24:** checked.
+- **25:** break 14.
+- **26:** does not apply.
+- **27, 28:** each commit holds only its own files. The orchestrator's script is the one file outside the list.
+- **29–31:** checked.
+
 ## Wiring
 
 None. `SharedGrammar.swift` and `SalimParityTests.swift` are shared files, edited directly because this unit's brief
