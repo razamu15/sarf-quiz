@@ -1,28 +1,8 @@
-// An engine tried through `withEngine` before the app uses it, judged by the corpus comparison.
+// An engine tried through `withEngine` before the app uses it.
 
 import Foundation
 import Testing
 @testable import SarfCore
-
-/// The corpus stand-in with one word changed: مَدَدْتُ becomes a wrong word.
-private struct OneWordWrong: VerbTypeConjugator {
-    let standIn: CorpusConjugator
-    let wrongSpec: ConjugationSpec
-    let wrongSlot: PronounSlot
-
-    func conjugate(_ spec: ConjugationSpec, slot: PronounSlot) -> String? {
-        if spec == wrongSpec && slot == wrongSlot { return "خَطَأ" }
-        return standIn.conjugate(spec, slot: slot)
-    }
-
-    func derivedNoun(root: Root, form: VerbForm, type: DerivedNounType) -> String? {
-        standIn.derivedNoun(root: root, form: form, type: type)
-    }
-
-    func recognitionCitation(root: Root, form: VerbForm) -> String? {
-        standIn.recognitionCitation(root: root, form: form)
-    }
-}
 
 @Suite("An engine tried before the app uses it")
 struct WithEngineTests {
@@ -69,29 +49,17 @@ struct WithEngineTests {
         }
     }
 
-    /// An engine that gets مَدَدْتُ wrong is found out for that one word, so the
-    /// comparison sees the engine tried and not the app's stand-in.
-    @Test func aWrongWordIsReportedAndNothingElse() throws {
-        let root = try #require(lexicon.root(forKey: "مدد"))
-        let spec = ConjugationSpec(root: root, form: .i, shape: .madiMalum)
-        let wrong = OneWordWrong(standIn: CorpusConjugator(corpus: corpus), wrongSpec: spec, wrongSlot: .p1s)
-        let service = try ConjugationService.withEngine(wrong, for: .mudaaf, corpus: corpus)
-
-        #expect(service.conjugate(spec, slot: .p1s) == "خَطَأ")
-        var comparison = CorpusComparison()
-        try comparison.compareEveryRootForm(of: .mudaaf, service: service, lexicon: lexicon, corpus: corpus)
-        #expect(counts(comparison) == corpusCounts[.mudaaf])
-        #expect(comparison.problems == ["مدد i madi malum nil p1s"])
-    }
-
-    /// Trying an engine for one group leaves every other group as the app has
-    /// it: the rest of the corpus groups on the stand-in, sālim on its engine,
+    /// The engine tried answers for its group, whatever `engineBacking` says
+    /// for it. Every other group answers as the app has it:
+    /// the rest of the corpus groups on the stand-in, sālim on its engine,
     /// lafīf with nothing.
-    @Test func theOtherGroupsAnswerAsTheAppHasThem() throws {
-        let root = try #require(lexicon.root(forKey: "مدد"))
-        let spec = ConjugationSpec(root: root, form: .i, shape: .madiMalum)
-        let wrong = OneWordWrong(standIn: CorpusConjugator(corpus: corpus), wrongSpec: spec, wrongSlot: .p1s)
-        let service = try ConjugationService.withEngine(wrong, for: .mudaaf, corpus: corpus)
+    @Test func theEngineTriedAnswersItsGroupAndNothingElseChanges() throws {
+        let stub = StubConjugator("tried")
+        let service = try ConjugationService.withEngine(stub, for: .mudaaf, corpus: corpus)
+        let madd = try #require(lexicon.root(forKey: "مدد"))
+        let spec = ConjugationSpec(root: madd, form: .i, shape: .madiMalum)
+        #expect(service.conjugate(spec, slot: .p3ms) == "tried:I:madi:malum:3ms")
+        #expect(stub.calls == ["conjugate"])
 
         for group in VerbTypeGroup.allCases where group != .mudaaf && engineBacking(for: group) != .unbuilt {
             var comparison = CorpusComparison()
@@ -99,6 +67,7 @@ struct WithEngineTests {
             #expect(counts(comparison) == corpusCounts[group], "\(group)")
             #expect(comparison.problems.isEmpty, "\(group): \(comparison.problems.prefix(5))")
         }
+        #expect(stub.calls == ["conjugate"])
         // Only the sālim engine builds the patterns; the stand-in has none.
         #expect(service.waznCitation(form: .ii, bab: nil) == "فَعَّلَ يُفَعِّلُ")
         #expect(!service.hasEngine(.lafifMafruq))

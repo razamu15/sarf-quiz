@@ -16,8 +16,8 @@ private func scalars(_ text: String?) -> [UInt32]? {
 ///     comparison.words      →   11150
 ///     comparison.problems   →   []
 ///
-/// Used by: SalimParityTests (roots and patterns), WithEngineTests, and each
-/// engine's parity test for its own group.
+/// Used by: SalimParityTests (roots and patterns), WithEngineTests,
+/// CorpusComparisonTests, and each engine's parity test for its own group.
 struct CorpusComparison {
     /// Corpus blocks compared: one per root-form, or one per pattern.
     var blocks = 0
@@ -57,7 +57,8 @@ struct CorpusComparison {
     /// what `service` answers for it. A root-form missing from the corpus fails
     /// the test.
     ///
-    /// Used by: SalimParityTests, WithEngineTests, each engine's parity test.
+    /// Used by: SalimParityTests, WithEngineTests, CorpusComparisonTests, each
+    /// engine's parity test.
     mutating func compareEveryRootForm(of group: VerbTypeGroup, service: ConjugationService,
                                        lexicon: LexiconService, corpus: GoldenCorpus) throws {
         for root in lexicon.roots where root.verbType.group == group {

@@ -12,8 +12,8 @@ extension ConjugationService {
     /// A group with nothing behind it (lafīf) can't take one this way: the
     /// service refuses to build.
     ///
-    /// Used by: WithEngineTests, and each engine's parity test until its group
-    /// is switched to `.engine`.
+    /// Used by: WithEngineTests, CorpusComparisonTests, and each engine's parity
+    /// test until its group is switched to `.engine`.
     static func withEngine(_ engine: any VerbTypeConjugator, for group: VerbTypeGroup,
                            corpus: GoldenCorpus) throws -> ConjugationService {
         let standIn = CorpusConjugator(corpus: corpus)
