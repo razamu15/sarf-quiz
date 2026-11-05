@@ -54,8 +54,8 @@ struct WithEngineTests {
 
     /// The engine tried answers for its group, whatever `engineBacking` says
     /// for it. Every other group answers as the app has it:
-    /// the rest of the corpus groups on the stand-in, sālim on its engine,
-    /// lafīf with nothing.
+    /// a group on its engine from that engine, a group still on the corpus from
+    /// the stand-in, lafīf with nothing.
     @Test func theEngineTriedAnswersItsGroupAndNothingElseChanges() throws {
         let stub = StubConjugator("tried")
         let service = try ConjugationService.withEngine(stub, for: .mudaaf, corpus: corpus)

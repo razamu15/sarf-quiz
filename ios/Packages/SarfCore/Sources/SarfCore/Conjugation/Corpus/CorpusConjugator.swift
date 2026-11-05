@@ -4,7 +4,7 @@
 /// engine isn't written yet, and answers nil for what the corpus doesn't hold.
 ///
 /// The service has already checked that the word can exist, so a nil here means
-/// the JS engine had no word either (ءخذ in Form VIII).
+/// the JS engine had no word either.
 ///
 /// Used by: ConjugationService.load.
 struct CorpusConjugator: VerbTypeConjugator {

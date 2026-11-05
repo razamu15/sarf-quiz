@@ -13,7 +13,7 @@
 # simulator's appearance back when it is done. It builds where agent-app-test.sh
 # does: the worktree's own folder in Xcode's usual DerivedData, out of ~/Desktop.
 #
-# FUTURE FIX: it saves one screen and does not scroll, so a page taller than the
+# FUTURE FIX, scroll and tap: it saves one screen and does not scroll, so a page taller than the
 # screen is cut off (the Tables bench shows only the first row of its list).
 #
 # Used by: anyone checking a component or a gallery page by eye in Paper and

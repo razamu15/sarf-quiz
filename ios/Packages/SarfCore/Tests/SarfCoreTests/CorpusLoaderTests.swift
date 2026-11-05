@@ -45,7 +45,9 @@ enum TinyCorpus {
     }
 }
 
-// Sālim and muḍāʿaf are generated now, so the stand-in is exercised through a type it still serves.
+// Sālim, mahmūz, muḍāʿaf and ajwaf are on their engines now, so the stand-in is exercised through a type it
+// still serves.
+// CHOICE: nāqiṣ, the last group to switch; .naqisYa, though .naqisWaw would do.
 private let katab = testRoot("كتب", .naqisYa, forms: [.ii: true, .ix: true])
 
 private func spec(_ root: Root, _ form: VerbForm, _ shape: ChartShape) -> ConjugationSpec {

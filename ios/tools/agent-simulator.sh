@@ -2,7 +2,7 @@
 #
 # Sourced, never run. The owner's booted iPhone 17 Pro is never used by agents.
 #
-# Used by: agent-app-test.sh and agent-gallery-shot.sh.
+# Used by: agent-app-test.sh, agent-gallery-shot.sh and agent-screen-shot.sh.
 
 AGENTS_SIMULATOR="0BEF86C1-E8E7-444C-85EF-6E11E0066962"   # "Awzan Agents", iPhone 17 Pro, iOS 26.5
 
