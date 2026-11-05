@@ -9,6 +9,8 @@
 //                        derived noun that has a word.
 //
 // THE RULES THE FORMAT FOLLOWS
+//   CHOICE: the dump holds only words that exist, each read with its mood's
+//   usual particle, rather than every root-form × chart × slot.
 //   · Only words that exist. A chart or a slot with no word (majhūl of an
 //     intransitive verb, the amr outside the 2nd person, a verb type with no
 //     engine) is left out, so the Swift test can check that the cells here are
@@ -22,7 +24,7 @@
 //   node tools/dump-meanings.mjs --check    fail if the committed file is not
 //                                           what a fresh dump produces
 //
-// Called by: a person, after a lexicon, engine or meaning-service change; and
+// Used by: a person, after a lexicon, engine or meaning-service change; and
 // --check, before a commit that touches any of them. MeaningParityTests reads
 // the file.
 
@@ -40,7 +42,11 @@ const OUT_FILE = fileURLToPath(
 const J = JSON.stringify;
 const tally = { charts: 0, cells: 0, forms: 0, nouns: 0, unsaid: 0 };
 
-/** One chart's readings, slot by slot, or null when the chart has no word. */
+/**
+ * One chart's readings, slot by slot, or null when the chart has no word.
+ *
+ * Used by: the verbMeanings list below.
+ */
 function chartLine(root, formId, shape) {
   const spec = { root, formId, ...shape };
   const meanings = {};
@@ -57,7 +63,11 @@ function chartLine(root, formId, shape) {
   return J({ root: root.root.join(''), form: formId, chart: shape, meanings });
 }
 
-/** One root-form's derived-noun readings, or null when it has no derived noun. */
+/**
+ * One root-form's derived-noun readings, or null when it has no derived noun.
+ *
+ * Used by: the derivedNounMeanings list below.
+ */
 function derivedLine(root, formId) {
   const meanings = {};
   for (const nounType of DERIVED_NOUN_TYPE_IDS) {

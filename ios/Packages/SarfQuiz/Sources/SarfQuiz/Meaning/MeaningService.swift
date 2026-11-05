@@ -2,6 +2,9 @@
 
 import SarfCore
 
+// CHOICE: the readings live here in SarfQuiz, apart from the particle table in
+// SarfCore, because they are display strings.
+// CHOICE: a caseless enum of static functions, because it holds no state.
 /// The English for a conjugated word or a derived noun, and the Arabic phrase
 /// that says the same when a particle governs the verb.
 ///
@@ -18,6 +21,8 @@ import SarfCore
 public enum MeaningService {
     // MARK: Governing particles
 
+    // CHOICE: the lookups by mood live here, not on GoverningParticle, so the
+    // SarfCore file stays a table.
     /// Every particle that forces this mood, in registry order. Empty for raf.
     ///
     /// Used by: particle(forcing:), a meaning question that wants another
@@ -48,7 +53,9 @@ public enum MeaningService {
     ///
     /// Used by: verbMeaning, verbPhrase, the meaning question's options.
     static func governingParticle(for spec: ConjugationSpec, preferring preferred: GoverningParticle?) -> GoverningParticle? {
-        // Only a muḍāriʿ chart has a mood; the past and the command have none.
+        // CHOICE: the tense needs no test of its own, because a ChartShape gives
+        // the past and the command no mood. The marfūʿ is ruled out by name,
+        // though no particle forces it, so the rule reads here.
         guard let mood = spec.mood, mood != .raf else { return nil }
         if let preferred, preferred.mood == mood { return preferred }
         return particle(forcing: mood)
@@ -56,6 +63,8 @@ public enum MeaningService {
 
     // MARK: Readings
 
+    // CHOICE: `preferring` defaults to nil, the mood's usual particle, here and
+    // in verbMeaning, so a caller names a particle only to pick another one.
     /// The Arabic as a meaning question shows it: the word behind its particle
     /// when one governs it, the bare word otherwise.
     ///
@@ -71,6 +80,8 @@ public enum MeaningService {
         return "\(particle.arabic) \(word)"
     }
 
+    // CHOICE: no reading is nil, never an empty string, here and in
+    // derivedNounMeaning.
     /// The English for one cell of a chart.
     ///
     ///     he wrote · she was taught · they write / will write · write! (you (f))

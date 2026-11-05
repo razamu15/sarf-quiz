@@ -102,6 +102,8 @@ extension PronounSlot {
 }
 
 extension VerbForm {
+    // CHOICE: II–X are typed out with their wazn, not read from the engine's
+    // waznName; a test keeps the two the same.
     /// A form as a chip names it: its numeral, and the pattern it is known by
     /// on sight. Form I has no one pattern (its bāb decides), so it reads
     /// mujarrad, the bare verb.
@@ -136,6 +138,7 @@ extension VerbForm {
     /// the parse card's explanation ("Form II (tafʿīl) takes no bāb").
     public var fullName: Term {
         switch self {
+        // CHOICE: Form I's Arabic is kept unvowelled; the other nine are vowelled.
         case .i:    return Term("Form I (mujarrad)", "الثلاثي المجرد")
         case .ii:   return Term("Form II (tafʿīl)", "بَابُ التَّفْعِيل")
         case .iii:  return Term("Form III (mufāʿala)", "بَابُ المُفَاعَلَة")
@@ -165,6 +168,8 @@ extension DerivedNounType {
         }
     }
 
+    // CHOICE: the English alone. The ask builds "doer noun (ism fāʿil)" from it
+    // and the term.
     /// The noun said in English: doer noun for ism fāʿil.
     ///
     /// Used by: the pick-the-derivative ask and pill.

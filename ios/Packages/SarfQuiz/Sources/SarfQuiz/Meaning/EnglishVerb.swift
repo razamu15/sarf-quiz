@@ -16,6 +16,9 @@ enum EnglishVerb: Equatable {
     case action(Action)
 
     /// An action verb's parts, as a reading uses them.
+    ///
+    /// Used by: MeaningService.verbMeaning and .derivedNounMeaning,
+    /// GoverningParticle's readings.
     struct Action: Equatable {
         /// "write": the gloss's first sense, without its "to".
         let base: String
@@ -26,6 +29,9 @@ enum EnglishVerb: Equatable {
     }
 
     /// Nil when an action gloss has no English parts.
+    ///
+    /// Used by: MeaningService.verbMeaning and .derivedNounMeaning (each reading
+    /// starts here).
     init?(_ rootForm: RootForm) {
         let gloss = rootForm.gloss.hasPrefix("to ") ? String(rootForm.gloss.dropFirst(3)) : rootForm.gloss
         // A stative with several senses repeats its "to be" on each, and the

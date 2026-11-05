@@ -126,6 +126,8 @@ extension QuestionCategory {
 }
 
 extension Question {
+    // CHOICE: the ask is on Question, not on QuestionCategory with the hint,
+    // because pick-the-derivative names its noun from the word spec.
     /// The question in one sentence, above the options.
     ///
     ///     parse         Parse this word
