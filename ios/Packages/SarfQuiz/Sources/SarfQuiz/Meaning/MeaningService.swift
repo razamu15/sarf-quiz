@@ -110,6 +110,8 @@ public enum MeaningService {
             switch spec.tense {
             case .madi:   return "\(subject) \(slot.pastOfBe) \(quality)"
             case .mudari: return "\(subject) \(slot.presentOfBe) \(quality) / will be \(quality)"
+            // FUTURE FIX, stative command: this reads "safe! (you (m))" where
+            // English says "be safe!"; the dump has it too, so both change together.
             case .amr:    return "\(quality)! (\(subject))"
             }
         case .action(let action):

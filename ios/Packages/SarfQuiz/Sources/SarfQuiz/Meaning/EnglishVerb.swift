@@ -34,6 +34,8 @@ enum EnglishVerb: Equatable {
     /// starts here).
     init?(_ rootForm: RootForm) {
         let gloss = rootForm.gloss.hasPrefix("to ") ? String(rootForm.gloss.dropFirst(3)) : rootForm.gloss
+        // FUTURE FIX, stative flag: a form counts as stative because its gloss
+        // starts "to be ". The lexicon should say so on the form instead.
         // A stative with several senses repeats its "to be" on each, and the
         // reading's was, is or are only covers the first: "he was empty / free of".
         if gloss.hasPrefix("be ") {
