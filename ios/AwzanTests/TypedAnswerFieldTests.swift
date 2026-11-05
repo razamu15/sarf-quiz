@@ -1,5 +1,5 @@
-// What the typed-answer field draws once checked: the word in the verdict's colours, never
-// greyed, in a box at least 64pt high.
+// The typed-answer field: what can be checked, and what it draws once checked: the word in the
+// verdict's colours, never greyed, in a box at least 64pt high.
 
 import SwiftUI
 import Testing
@@ -8,8 +8,15 @@ import Testing
 @MainActor
 struct TypedAnswerFieldTests {
     private func checked(_ isRight: Bool) throws -> RenderedView {
-        try RenderedView(TypedAnswerField("Your answer", text: .constant("تَدْرُسُ"), isRight: isRight) {}
-            .frame(width: 300))
+        try RenderedView(TypedAnswerSample(typed: "تَدْرُسُ", isRight: isRight).frame(width: 300))
+    }
+
+    /// Return checks only a typed word, as Check stays disabled until there is one.
+    @Test func onlyATypedWordCanBeChecked() {
+        #expect(TypedAnswerField.canCheck("تَدْرُسُ"))
+        #expect(TypedAnswerField.canCheck(" تَدْرُسُ "))
+        #expect(!TypedAnswerField.canCheck(""))
+        #expect(!TypedAnswerField.canCheck(" \n"))
     }
 
     @Test func aRightAnswerIsDrawnOnCorrectSoft() throws {

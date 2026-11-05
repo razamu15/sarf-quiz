@@ -133,16 +133,18 @@ enum AnswerBench {
 
     // MARK: - The typed answer
 
-    /// The field empty and with a word typed, the focused look drawn still (a real
-    /// focus would raise the keyboard over the page), then right and wrong. The
-    /// words are fixed: typing on this page changes nothing.
+    /// تَدْرُسُ's field: empty with its `…`, with a word typed, the focused look drawn
+    /// still (a real focus would raise the keyboard over the page), then right and
+    /// wrong.
+    ///
+    /// Used by: the typed-answer page, and TypedAnswerField's previews.
     @MainActor static var typedAnswer: some View {
         VStack(spacing: Midad.space3) {
-            TypedAnswerField("Your answer", text: .constant(""), isRight: nil) {}
-            TypedAnswerField("Your answer", text: .constant("يَظْهَرُ"), isRight: nil) {}
-            TypedAnswerBox(look: .focused) { Text("يَظْهَرُ") }
-            TypedAnswerField("Your answer", text: .constant("تَدْرُسُ"), isRight: true) {}
-            TypedAnswerField("Your answer", text: .constant("تَدْرُسَ"), isRight: false) {}
+            TypedAnswerSample(typed: "", isRight: nil)
+            TypedAnswerSample(typed: "تَدْرُسَ", isRight: nil)
+            TypedAnswerBox(look: .focused) { Text("تَدْرُسَ") }
+            TypedAnswerSample(typed: "تَدْرُسُ", isRight: true)
+            TypedAnswerSample(typed: "تَدْرُسَ", isRight: false)
         }
     }
 }
