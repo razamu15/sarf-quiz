@@ -272,122 +272,162 @@ shows over the dark ground, as the design's does.
 
 ## Checker found
 
-*Written by the checker, not the writer.*
+*Written by the checker, not the writer. This is the second pass, on `e5d884f`; it replaces the first pass's text.
+The first pass's findings keep their numbers (1–12) and each has a final state below.*
 
-**Verdict: a fix round is needed, for the tests.** The components draw what the spec and the previews ask for, in
-Paper and Night, and the card's numbers are true. But 9 of my 26 deliberate breaks pass every test (gate 2). The
-bidi isolation, the grid's right-to-left columns, the diff's tint and the compact sizes are among them.
+**Verdict: every finding from the first pass is fixed or answered, but a short, test-only fix round is still
+needed for six drawing rules the spec names.** Each of the first pass's nine uncaught breaks now fails its own test
+when made alone. All six new breaks to the pure functions and tables were caught. The screenshots of all ten pages,
+in Paper and Night, match the spec and the previews. But 16 of my 17 new breaks to the views pass every test. Six of
+those break a rule the spec names: the grid's span, its person rule and its column heads, the bar's tick colours,
+the verdict's icon, and the *Full table* slot (findings 13 to 15). The other ten are drawing details that the
+screenshots show right. For components, the brief asks for the pure functions to be broken and the screenshots
+checked by eye.
 
 **Status before and after.** `git status --short` was empty before the first break and is empty after the last.
-Each break was put back with `git checkout -- <file>`, one file at a time. Nothing was stashed or committed.
+Each break wrote back the file's own bytes, one break at a time. Nothing was stashed or committed.
 
-**Gates re-run by me** on `baef679`, logs in `$TMPDIR/sprint-d3b/checker/`:
+**Gates re-run by me** on `e5d884f`. The logs are in `$TMPDIR/sprint-d3b/checker2/`.
 
-- App tests (`agent-app-test.sh`): **220 tests in 29 suites passed**. 61 of them are new, in nine suites, as the card
-  says.
+- App tests (`agent-app-test.sh`): **228 tests in 30 suites passed**, `** TEST SUCCEEDED **`
+  (`app-test-baseline.log`). This matches the card.
 - SarfCore: 250 tests in 51 suites passed, 1 known issue. SarfQuiz: 86 tests in 14 suites passed, 1 known issue.
-  `git diff 2742c56..HEAD -- ios/Packages web-prototype` is empty, so gate 4 (JS) does not apply.
-- Gate 6, `unit-files.sh`: the unit's own commits change 19 files plus the card, all under `DesignSystem/Components/`,
-  `DesignSystem/Gallery/` and `AwzanTests/`. `wiring: d3b` changes only `DesignSystemGallery.swift`, by one line,
-  exactly as *Wiring* shows. This matches the brief's file list.
-- My own screenshots of all ten pages in Paper, and six in Night (bar, sheet, typed miss, grid, peek, meaning), in
-  `$TMPDIR/sprint-d3b/checker/shots/`. I compared them with `PromptCard.html`, `QuizBar.html`, `AnswerSheet.html`,
-  `SignText.html`, `ParadigmGrid.html` and the peek in `QuizFlow.html`. The grid has مُفْرَد on the right, rules
-  above أَنْتَ and أَنَا, and نَحْنُ across two columns, with هِيَ and أَنْتَ both outlined in `select`. The ticks are one
-  per question and never right or wrong. Every explanation, tip, caption and heading keeps its Arabic runs in order.
-  The lightbulb is on the first tip only. The diff marks رَ and رُ on both lines. The scrim dims the quiz in Paper
-  and barely shows in Night, as the card says.
+  `git diff 2742c56..HEAD -- ios/Packages web-prototype` is empty, so gate 4 does not apply.
+- Gate 6, `unit-files.sh`: the unit's own commits change 20 files and the card. Every one is new, under
+  `DesignSystem/Components/`, `DesignSystem/Gallery/` or `AwzanTests/`. `wiring: d3b` changes only
+  `DesignSystemGallery.swift`, by the one line *Wiring* shows. This matches the brief's list. The fix round's five
+  commits touch only those files and the card. All 16 commits end with the co-author line.
+- Build: the break runs recompiled every component file except `SheetSurface`. No warning came from the unit's
+  files; the only warning was one break's own unused `count`.
+- Screenshots: all ten pages in both themes, at `$TMPDIR/sprint-d3b/checker2/shots/<page>-{light,dark}.png`. I
+  looked at each one against `QuizBar.html`, `PromptCard.html`, `AnswerSheet.html`, `SignText.html`,
+  `ParadigmGrid.html` and the peek in `QuizFlow.html`. Here is what I saw:
+  - There is one tick per question, never right or wrong, and the endless bar shows ✓ 12 ✕ 3 with *End quiz*.
+  - The word and derived-word cards shrink from hero to display. The derived-request verb stays at display.
+  - The verdict, the readings, the rule over the tips, the lightbulb on the first tip only, and a full-width
+    *Continue* are all there.
+  - The diff marks رَ and رُ, and only the تْ of نَصَرَتْ.
+  - The grid has مُفْرَد on the right, heavier rules above أَنْتَ and أَنَا, نَحْنُ across two columns, and هِيَ
+    and أَنْتَ outlined in `select`. The empty cell's dash is now `ink` on `ground` in both themes.
+  - The peek shows the citation, then the chart label, with the quiz dimmed behind it.
+  - Every Arabic run in the prose keeps its order, including أ ن ي ت.
 
-**Gate 2, the deliberate breaks** (`$TMPDIR/sprint-d3b/checker/breaks/`, one log each):
+**Gate 2.** I made 32 breaks, one at a time. Each log is in `$TMPDIR/sprint-d3b/checker2/breaks/`.
+
+*The first pass's nine uncaught breaks, each made alone this time.* The writer had made them all together.
+
+| first-pass # | break | now caught by |
+|---|---|---|
+| 3 | endless score: the counts swapped | `theRightCountIsTheOneInCorrect` |
+| 8 | the grid `.leftToRight` | `theSingularColumnIsOnTheRight` |
+| 11 | the tip list ignores `hasLightbulb` | `theSheetDrawsOneLightbulbForTwoTips` |
+| 14 | the diff's ✓ and ✕ swapped between the lines | `theCrossLabelsTheTypedWordAndTheTickTheRightOne` |
+| 15 | the diff drawn `.letters`, with no tint | `aMissPutsItsClusterOnTheTint`, `theDiffSlotDrawsTheDiff` |
+| 17 | the word at `arabicHero` whatever the size | `theCompactCardDrawsTheWordSmaller` |
+| 18 | the meaning at `meaningDisplay` whatever the size | `theCompactCardDrawsTheMeaningSmaller` |
+| 20 | no isolates on the Arabic runs | `eachArabicRunIsIsolated`, `onlyTheArabicTakesTheArabicInk` |
+| 23 | the scrim's tap removed | `theDimmedQuizAnswersATap` |
+
+*New breaks to the pure functions and tables. Every one was caught.*
 
 | # | break | caught by |
 |---|---|---|
-| 1 | `QuizBarTick.ticks`: done and upcoming swapped | `theTicksBeforeNowAre…`, `theFirstQuestionHasNothingDone`, `theLastQuestionHasNothingUpcoming` |
-| 2 | the `now` tick's fill `lineStrong` → `fill` | `eachTickHasItsFill` |
-| 3 | endless score: the right and wrong counts swapped (✓ 3 ✕ 12) | **nothing** |
-| 4 | `fullChart` row 3 (أَنْتَ) loses `opensPerson` | `theFullChartOpensAPersonBeforeRowsThreeAndFive` |
-| 5 | the last row's spans `[1, 2]` → `[2, 1]` (أَنَا across two) | `theFullChartIsFiveRowsWithWeSpanningTwo` |
-| 6 | `fill(of:)`: the gap checked before the hit | `aHitWinsOverAGap` |
-| 7 | the hit outline in `sign` | `aHitCellIsOutlinedInSelect`, `aHitIsNeverRed` |
-| 8 | the grid's layout direction `.rightToLeft` → `.leftToRight` (مُفْرَد on the left) | **nothing** |
-| 9 | `reachesLastColumn`: `== 3` → `>= 2` | `onlyTheLastColumnReachesTheEdge` |
-| 10 | `drawnTips`: every tip gets the lightbulb | `ofTwoTipsOnlyTheFirstHasTheLightbulb` |
-| 11 | the tip list ignores `hasLightbulb` (`.opacity(1)`): a lightbulb on every tip | **nothing** |
-| 12 | `readingLine` keeps only the first reading | `everyReadingIsShownJoinedByAMiddleDot` |
-| 13 | `markedClusters` marks `divergeAt + 1` | five tests in `AnswerDiffTests` and `AnswerSheetTests` |
-| 14 | the diff's marks swapped: ✓ beside *You wrote*, ✕ beside *Correct* | **nothing** |
-| 15 | the diff drawn `.letters`, with no `signSoft` tint | **nothing** |
-| 16 | `PromptCardSize.compact.wordStyle` → `arabicHero` | `theWordShrinksFromHeroToDisplayOnceGraded` |
-| 17 | `PromptCard.body` draws the word at `arabicHero` whatever the size | **nothing** |
-| 18 | `PromptCard.body` draws the meaning at `meaningDisplay` whatever the size | **nothing** |
-| 19 | the word card's Arabic in `sign` | `noLayoutDrawsTheSign` |
-| 20 | `RunningText` drops `bidiIsolated` on its Arabic runs | **nothing** |
-| 21 | `runs(of:)` loses `(\s+ letters)*`, so فِعْل مُضَارِع splits | six tests in `RunningTextTests` and `FullTablePeekTests` |
-| 22 | `heading`: the chart label before the citation | `theHeadingIsTheCitationThenTheChart`, `theCitationIsTheHeadingsFirstRun` |
-| 23 | the scrim's `onTapGesture(perform: onBack)` removed | **nothing** |
-| 24 | page `quiz-grid-command` renamed `quiz-grid-amr` | `thePageNamesArePinned` |
-| 25 | the verdict word in `ink`, not the verdict's colour | `aWrongAnswersVerdictIsInWrongAndNeverRed` |
-| 26 | the diff slot drops the diff | `theDiffSlotDrawsTheDiff` |
+| p1 | `cellIndicesByRow` puts each row's cells in reverse | `theCellsFillTheRowsInChartOrder`, `theSingularColumnIsOnTheRight` |
+| p2 | `cellCount` counts spans, so 15 | `eachLayoutTakesItsChartsCells` |
+| p3 | `runs(of:)` drops the English after the last run | seven `RunningTextTests` |
+| p4 | the upcoming tick is `line` | `eachTickHasItsFill` |
+| p5 | `readingLine([])` is `""`, not nil | `noReadingsIsNoLine` |
+| p6 | a bench's id is its page's title | `eachPageIsABenchUnderItsName`, `eachPageIsShownAloneByItsName` |
 
-17 caught, 9 not. **What is missing:**
+*New breaks to the views. One was caught.*
 
-1. **Medium. Nothing tests the bidi isolation** (break 20). `RunningTextTests` checks where the runs are cut, never
-   that each Arabic run reaches the `AttributedString` wrapped in FSI…PDI. That wrapping is the component's job
-   (design-system.md calls this the rule that most often goes wrong). A test on the built string would catch it.
-2. **Medium. Nothing tests that the grid reads right to left** (break 8). With `.leftToRight`, مُفْرَد and هُوَ move
-   to the left edge and every test still passes. This is the grid's defining layout. A pixel or layout test (the
-   singular head's frame on the right half) would catch it.
-3. **Medium. The diff's tint test can't fail** (break 15). `aMissMarksItsClusterInSignOnTheTint` and
-   `theDiffSlotDrawsTheDiff` use `contains(Midad.signSoft)`. The blended edge of `sign` letters on `ground` lands
-   within 6 levels of `signSoft`, so they pass with no tint at all. This is the same trap `PixelShare.swift` was
-   written for, but it isn't used here.
-4. **Medium. The body never has to use `PromptCardSize`** (breaks 17, 18). `aCompactWordCardIsShorterThanAFullOne`
-   still passes when the body ignores `wordStyle`, because the compact padding is smaller anyway. The meaning card's
-   size has no drawing test at all.
-5. **Medium. The diff's marks and labels are never checked as pairs** (break 14). `theLabelsAreInTheVerdictsColours`
-   only asks that both colours appear somewhere, so a ✓ beside *You wrote* passes.
-6. **Low.** The endless score's counts (break 3), the tip list's use of `hasLightbulb` (break 11), and the scrim's tap
-   (break 23) have no test. The scrim's tap is an interaction, already under *Not checked*.
+| # | break | caught by |
+|---|---|---|
+| n1 | the empty cell's dash in `inkFaint` | **nothing** |
+| n2 | نَحْنُ spans one column (`.gridCellColumns(1)`) | **nothing** |
+| n3 | the grid ignores `opensPerson`: no heavier rule | **nothing** |
+| n4 | the hairline after a cell inverted | **nothing** |
+| n5 | the person rule in `line`, not `lineStrong` | **nothing** |
+| n6 | the column heads reversed, so مُفْرَد sits over the plural column | **nothing** |
+| n7 | the diff's label words in `inkMuted`; only the marks stay coloured | **nothing** |
+| n8 | the right word's line marks nothing | `aMissPutsItsClusterOnTheTint` |
+| n9 | the verdict's ✓ or ✕ removed from the sheet | **nothing** |
+| n10 | *Full table* never drawn, though it is given | **nothing** |
+| n11 | `RunningText` sets its Arabic at the English style's size | **nothing** |
+| n12 | the quiz bar right to left: ✕ on the right, the count on the left | **nothing** |
+| n13 | the bar draws every tick in `fill`, ignoring `QuizBarTick.fill` | **nothing** |
+| n14 | the derived request's verb at `arabicHero` | **nothing** |
+| n15 | the spec card's root tiles `.small` | **nothing** |
+| n16 | the count's text dropped | **nothing** |
+| n17 | *Back to the question* does nothing | **nothing** |
 
-**Other findings, from reading the diff:**
+16 caught and 16 not. All 16 that were not caught are in view code.
 
-7. **Medium, checklist 22. Ten rows under *Choices to veto* have no `CHOICE:` comment in the code.** They are the
-   content enum (`PromptCardContent`), the size enum rather than a `Bool`, the endless case carrying *End quiz*, the
-   ✕ on the gutter (a plain comment at `QuizBar.body`), the typed `AnswerDiff?` slot, the diff's 4pt line gap (a
-   plain comment), cells in chart order, the column heads as text, the tap on the scrim, and the motion and haptic
-   left to the screen.
-8. **Low, open for the owner. One literal colour.** `FullTablePeek`'s scrim is `Color.black.opacity(0.14)`, against
-   the brief's "no literal colour". It is declared under *Needs the owner* 1 with a `FUTURE FIX`, and it needs a
-   token only the owner can add.
-   Writer: left as it is, under its `FUTURE FIX`, until the owner adds a `scrim` colour token (*Needs the owner* 1).
-9. **Low. The empty cell's dash is `inkFaint`.** The design-system table keeps `ink-faint` for *disabled only*.
-   `QuizFlow.html` puts the `—` in `.sq-cell__word`, which is `ink`, on the `ground` fill. The card's "instead it
-   could" names leaving the cell out, not the design's own ink dash.
-10. **Low. Three more type sizes differ from `bundle.css`, and none is on the card or has a `CHOICE:`.** The diff's
-    note is 13/500 in the design and `caption` (12/500) here. The grid head's English is 11/14 and `caption` here. The
-    peek's heading is `.sq-sheet__answer`, 500 15/22, and `body` (400) here. Also, `6`, `2`, `1` and `-10` are
-    literal spacings. `Pill`, `RootTiles` and `SegmentedRow` already do the same, so this is house practice, not a
-    break.
-11. **Low, checklist 19.** `PromptCardSize`'s `Used by:` names `PromptCardSizeTests`, which does not exist (the tests
-    are in `PromptCardTests`). `ParadigmGridRow.reachesLastColumn(cell:)` has a doc comment but no `Used by:`. Files
-    outside the unit now have stale `Used by:` lines that the card does not raise under *Needs the owner*:
-    `VerdictMark` and `VerdictMark.image(size:)` (now also QuizBar, AnswerSheet, AnswerDiff), `.midadShadow(_:in:)`
-    (now PromptCard, SheetSurface), and `RootTiles`' header ("later the quiz").
-12. **Low, checklist 24.** `QuizBarTickTests` also holds the QuizBar drawing tests. `QuizBarTests` would name what
-    the file tests.
+**What is missing (new, open):**
 
-**Checked and found right.** Spec `02-quiz.md` and `design-system.md`: one tick per question (D-80); endless shows
-✓ n ✕ n and *End quiz*, with no bar; five prompt layouts in an exhaustive switch with every letter ink; the compact
-word at `arabicDisplay` (Appendix B); the sheet's four blocks and one full-width action; every reading listed; *Full
-table* with `square.grid.2x2`; at most two tips with the lightbulb on the first; `divergeAt: Int?` with no `-1`; the
-grid's 14 and 6 cells, the band rules, the span and the `select` hit; the peek's `citation · chart label` and *Back
-to the question*. The literal port: `runs(of:)` is the design's `AR_RUN`, character for character. The ticks, the
-grid's rows, bands, span, hits and `—`, and the peek's heading match `QuizFlow.html`'s `render()`, `gridHtml` and
-`tableHtml`. The prototype's `quiz.js` slices tips to two at the call; here a third stops the app, a declared choice.
+13. **Medium. The grid's view can ignore its own table, and no test fails.** That covers the span (n2), the person
+    rule (n3, n5) and which column each head sits over (n6). `ParadigmGridLayoutTests` pins the table, but nothing
+    pins that the view draws it. This is the same gap as the first pass's 17 and 18. Some tests that would catch
+    them: an outlined نَحْنُ that tints two thirds of its row; more `lineStrong` in a full chart than in a command;
+    the singular head's ink in the right third.
+14. **Medium. The bar's view can ignore `QuizBarTick.fill` (n13).** `eachTickHasItsFill` reads the function only.
+    `ink`'s share of the bar at question 9 of 10 against question 1 of 10 would catch it.
+15. **Medium. Nothing pins the verdict's icon (n9) or that a given *Full table* is drawn (n10).** The spec makes
+    the verdict three channels: icon, word and colour. The tests read the word's colour only.
+16. **Low.** n1, n4, n7, n11, n12, n14, n15 and n16 are drawing details, and the screenshots show each one right.
+    n11 is the nearest to a rule: Arabic sits about 1.35× the English beside it. The attribute test reads the run's
+    colour but not its font. n17 is an interaction; *Not checked* already says nothing was tapped. The third-tip
+    and tick-bounds `precondition`s can't be tested on iOS, so I did not break them.
 
-**Checklist items checked:** 1–4, 7–13, 16–24, 25 (gate 2), 26–31. Items 5, 6, 14 and 15 do not apply (no verb type,
-authored data, engine or plan). Nothing imports `SarfCore` or `SarfQuiz`. Every file has its one-line header, and
-every file is under 290 lines. File names are unique. The bench's page ids are pinned.
+**The first pass's findings, final state:**
+
+1. Bidi isolation untested: **fixed.** `eachArabicRunIsIsolated` and `onlyTheArabicTakesTheArabicInk` catch break 20.
+2. The grid's direction untested: **fixed.** `theSingularColumnIsOnTheRight` catches break 8.
+3. The diff's tint test couldn't fail: **fixed.** The test now asks for a share above 1%, and it catches break 15.
+4. The body never had to use `PromptCardSize`: **fixed.** The tests measure the content's height without the
+   padding, and they catch breaks 17 and 18.
+5. The diff's marks were never checked against their lines: **fixed.** The test reads each half of the diff, and it
+   catches break 14.
+6. The endless counts, the tip list's lightbulb and the scrim's tap: **fixed.** Breaks 3, 11 and 23 are caught. The
+   scrim's test finds a tap gesture in the body's type, so it can't see what the tap calls. That is a declared
+   `CHOICE:`.
+7. Ten choices had no `CHOICE:` comment: **fixed.** Every row under *Choices to veto* now has one where it applies,
+   except the scrim, which is a `FUTURE FIX`. Three companion types (`PromptCardContent`, `QuizBarProgress`,
+   `ParadigmGridRow`) still lack the "lives beside" line their siblings have. The card's last row covers them.
+8. One literal colour: **answered, open for the owner.** It is `FullTablePeek`'s scrim, under *Needs the owner* 1
+   and `FUTURE FIX, scrim token`.
+9. The empty cell's dash in `inkFaint`: **fixed.** It is now `ink` on `ground`, and I looked at it in both themes.
+   No test pins it (n1).
+10. Three type sizes not on the card: **fixed.** All ten are in the table under *Needs the owner* 2, each with a
+    `CHOICE:`. The literal spacings: **answered.** They are house practice, as in `Pill` and `RootTiles`.
+11. `Used by:` lines: **fixed.** These are `PromptCardTests` and `reachesLastColumn(cell:)`. The stale lines outside
+    the unit are now under *Needs the owner* 7.
+12. The QuizBar drawing tests in `QuizBarTickTests`: **fixed.** They are now in `QuizBarTests`.
+
+**Other findings this pass:**
+
+17. **Low, checklist 19.** Several doc comments have no `Used by:`:
+    - `QuizComponentsBench.Page`, which is a type, and `caption(_:)`
+    - the computed properties `PromptCardSize.wordStyle`, `meaningStyle` and `padding`, `QuizBarTick.fill`, and
+      `ParadigmGridLayout.rows` and `cellCount`
+
+    Two `Used by:` lines are incomplete. `RunningText`'s leaves out the bench's captions. `share(of:)`'s leaves out
+    `QuizBarTests`' read of `correct`.
+18. **Low, checklist 11.** The companion types share their component's file. The card declares this, and it follows
+    d3-0, whose *Needs the owner* 7 puts the question to the owner.
+19. **The card against the diff.** Its numbers match what I measured: 228 tests in 30 suites, 250 in 51 and 86 in
+    14, 20 files and the card, and 296 lines at most. Its *Not checked* still says the nine breaks were made
+    together. I made them one at a time, and each fails its own test.
+
+**Checked and found right.** `bundle.css` sets the diff's words at 30/54. The spec's type table gives diff lines
+`arabic-title` (28/50), so the spec wins and nothing changes. The grid's empty cell is `ground` with an `ink` dash.
+`QuizFlow.html` prints `—` in `.sq-cell__word`, and `bundle.css` gives `[data-empty]` the `ground` fill.
+
+**Checklist items checked:** 1–4, 7–13 and 16–31, with 25 as gate 2. Items 5, 6, 14 and 15 do not apply. Nothing
+imports `SarfCore` or `SarfQuiz`. Every file has its one-line header, and the longest file is 296 lines. The code
+has no plan or decision ids and no reference to the JS. The tests name `bundle.css` and screenshot 04 as sources,
+which item 20 allows. There is one literal colour, which is declared. The four `FUTURE FIX`es all appear under
+*Leaves for later*.
 
 ## Wiring
 
