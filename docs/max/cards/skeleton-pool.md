@@ -131,7 +131,122 @@ Mac, from scratch scripts.
 
 ## Checker found
 
-*Written by the checker.*
+*By the checker, first pass at `0be45e6`. Nothing in the code was changed. Everything below is reported, not fixed.*
+
+`git status --short` was empty before the first break and is empty after the last.
+
+**Gates, re-run by the checker**
+
+- SarfQuiz: **112 tests in 20 suites pass**, no warnings. The one known issue is `FixtureTests`' own, from the base.
+- Each code commit, exported to scratch and tested alone: `dfad31b` 97 (17 suites) · `5c62b41` 106 (19) · `83a0e8e`
+  112 (20) · `6c7f9ab` 112 (20). They match the card.
+- SarfCore: **250 tests in 51 suites pass**. `git diff c812716..HEAD -- ios/Packages/SarfCore web-prototype ios/Awzan`
+  is empty.
+- `agent-app-test.sh` on the agents' simulator: **110 tests in 9 suites, `TEST SUCCEEDED`**, no `warning:` lines.
+- `smoke.mjs` **502 passed, 0 failed**. `export-content.mjs --check` **up to date**.
+- Gate 6 files: `unit-files.sh <worktree> c812716` lists 24 files. All are new, and all sit in `Pool/`, `Rules/`, the
+  package's test folder, `docs/max/skeletons/` or this card. There is no `wiring:` commit, and none is needed. This
+  matches the brief.
+- The page's numbers, re-run with my own scratch scripts on `word-pool.js`, `relevance.js` and `drills.js`:
+  - All 24 pools (six plans × four quiz types) give the cells, live and dead rows and possible questions the page
+    says. Each derived pool gives 141 nouns and 423 questions.
+  - The widest pool is 537 verbs and 50,978 cells. It took 201 ms here and 137 ms on the card; Node's timing varies.
+  - The three drills give 1,484 · 2,184 · 11,312 cells, all maʿrūf, so Voice is dead in each. The drills point
+    under *Needs the owner* is right.
+- Against the JS, item by item: both registries' order, every `select`, every reason string
+  (`parse-axes.js:80, 92, 102, 135, 167`, `relevance.js:47, 53, 59`), and which rows constrain the draw
+  (`requiresDraw` is on voice and doer only). All match. The page's line counts match every file. I spot-checked
+  about 40 citations to the JS, the spec and the plan, and they are right.
+
+**Gate 2: 26 breaks, one at a time, each put back with `git checkout`.** 25 failed a test. One did not. Nothing in
+the unit is `Codable` or has a raw value, so there were no saved keys or raw values to break.
+
+| # | break | caught by |
+|---|---|---|
+| 1 | `ChartCellSummary.pronounSlots` renamed `slots` | `WordPoolTests` stops building |
+| 2 | `WordPool.conjugation` renamed `service`, the init's label kept | **nothing**: finding 1 |
+| 3 | `RetirementReason.noWordFitsEveryRow` dropped | `RelevanceTests` stops building |
+| 4 | the Voice row moved above Iʿrāb | `theFiveRowsInCardOrder`, `eachRowIsLiveWhileItsOwnFactVaries`, `eachRowsDrawRequirement` |
+| 5 | Tense takes many | `eachRowsSelectionRule` |
+| 6 | Iʿrāb takes one | `eachRowsSelectionRule` |
+| 7 | the doer's reason reworded | `eachRowIsLiveWhileItsOwnFactVaries` |
+| 8 | Iʿrāb counts tenses | `eachRowIsLiveWhileItsOwnFactVaries` |
+| 9 | Voice and the doer swap draw requirements | `eachRowsDrawRequirement` |
+| 10 | every row counts as Tense | `aRowCountsAsItsAxis`, `aParseCardTicksItsLiveRows`, `aRowDroppedForTheSessionSaysSo` |
+| 11 | `derivedForm` counts noun kinds | `eachKindIsLiveWhileItsFactVaries` |
+| 12 | `produce` is live only while forms vary | `eachKindIsLiveWhileItsFactVaries` |
+| 13 | the `derivedKind` rule dropped | `oneRuleForEachKindButTheParseCard`, `eachKindIsLiveWhileItsFactVaries`, `otherSessionsTickTheirLiveKinds`, `bothListWhatIsRetiredTheSameWay` |
+| 14 | every kind counts as `produce` | `aKindCountsAsItsCategory`, `otherSessionsTickTheirLiveKinds` |
+| 15 | a derived pool counts its forms | `aDerivedNounPoolCountsItsNouns` |
+| 16 | a chart pool counts its pronoun slots | `aChartCellPoolCountsItsCells` |
+| 17 | `charts` drops the plan's last chart | `itsChartsAreItsPlans` |
+| 18 | `wordSpec` is always Form II | `itsWordSpecIsTheCellAsKeys` |
+| 19 | `DrawnWord.conjugationSpec` renamed `spec` | `DrawnWordTests` stops building |
+| 20 | `DerivedNoun.derivedNounType` renamed `nounType` | `DerivedNounTests` stops building |
+| 21 | `RetiredRule.category` renamed | `RelevanceTests` stops building |
+| 22 | `Relevance.parseCard`'s `retired:` label renamed `dead:` | `RelevanceTests` stops building |
+| 23 | a parse card ticks Form for every live row | `aParseCardTicksItsLiveRows`, `aRowDroppedForTheSessionSaysSo` |
+| 24 | another session loses its first retired kind | `bothListWhatIsRetiredTheSameWay` |
+| 25 | `QuestionCount` not `Sendable` | `everyRuleValueCanBeHandedToAnotherThread` stops building |
+| 26 | `DrawnWord` not `Sendable` | `everyPoolValueCanBeHandedToAnotherThread` stops building |
+
+**Findings, most important first**
+
+1. **Medium: one stored field is not pinned (gate 2).** Break 2 renamed `WordPool.conjugation` and kept the init's
+   label, and all 112 tests still pass. Section c of the page says the tests read every stored field by name, and
+   section d traces this field to questions 1, 5 and 7. No test reads `pool.conjugation`. One line in
+   `aPoolKeepsWhatItWasMadeWith` would pin it, for example conjugating the drawn sample through `made.conjugation`.
+2. **Medium: `RetiredRule.category` is a `JudgementCategory` (checklist 16).** Beside it, `QuestionRule.category` and
+   `Question.category` are `QuestionCategory`, and both rule types call their `JudgementCategory` `judgementCategory`.
+   So `retired.map(\.category)` and `QuestionRule.all.map(\.category)` give two different types under one name.
+   `RetiredRule.judgementCategory` would follow its type. Nothing is saved, so it is a rename now and a sweep later.
+3. **Low: a wrong doc example.** `WordPool.swift:12` says "50 verbs: نصر in Form I, نصر in Form II, …". نصر has no
+   Form II in the lexicon; its forms are I, III, VI, VIII and X. The first candidates are كتب I, كتب II, كتب X, نصر I.
+4. **Low: three facts must agree, and S3.3 is not told what to do when they don't.** They are `plan.quizType`, the
+   `PoolContents` case, and the family of each rule's `LiveRule`.
+   - The types allow `QuestionRule(category: .derivedKind, liveRule: .whileChartCellsVary(.tenses, …))`. Break 12
+     put a chart-cell rule on `produce`, and it compiled.
+   - The internal init allows a derived plan with `.chartCells` contents.
+   - Decision 2 says asking a derived pool for its tenses "can't be written". At the rule level it can. The JS answers
+     0, so the kind is dead.
+   - `QuestionRule(category: .parse, …)` is the same kind of case. It builds, and traps only when `judgementCategory`
+     is read. That trap has no `CHOICE:` comment and no row on the card.
+   - S3.3's paragraph should say which way each goes. I would fail loudly. Today's rows are pinned exactly, so nothing
+     is wrong yet.
+5. **Low: one row, two glossary keys.** The Question and Answer skeleton keys the card's row label by `ParseAxis` (its
+   section d: "row `label` … the glossary, by `axis`"). This page keys the setup bar's, Results' and Home's labels by
+   `JudgementCategory`. Decision 4's "a row has one label on all three screens" holds only if S4.1 writes one table
+   and reads the other through `JudgementCategory(axis)`. The S4.1 line under *Leaves for later* should say so. Also,
+   decision 4 says the glossary "names `JudgementCategory` in a `switch` with no default" as if that switch exists. It
+   does not yet.
+6. **Low: case order changes what a student sees (decisions 7 and 18).** The page says the JS's met order is case
+   order for the six standard plans. That is true, but the orders differ elsewhere. The JS's mazīd drill meets its
+   forms as II III IV VI VIII X V VII, and its Form row shows them in that order. Swift's will show II to X. That is
+   probably better, but it is a change a student sees, not only a fix for seeding. The fixture compares sets, so it
+   won't catch it. Decision 18 could say this in one line.
+7. **Low: where the planned files go (checklist 11, and "shared data gets its own home").**
+   - Section e puts `SeededRandomSource` in `Pool/`, and puts `extension SystemRandomNumberGenerator: RandomSource {}`
+     in the same file. Both serve every builder, shuffle and preview, and `RandomSource` itself is in `Models/`.
+   - `possibleQuestions(in:relevance:)` is a free function in `Relevance+Decide.swift`. It takes a pool and a
+     relevance that must come from the same pool. The JS works out the relevance inside.
+8. **Low: decisions 11–20 have no examples.** The brief asks for each decision's JS way and spec way, with an example
+   of each. The table gives *Built · Instead · Why* only. Decision 15 is under *Needs the owner* and needs an example
+   most. In the first-open plan, يَنْصُرُ is marfūʿ and نَصَرَ is mabnī: two answers in one pool, yet Iʿrāb retires.
+   Decision 3's JS side shows no row either.
+9. **Low: tests (checklists 8 and 24).** `ChartCellSummary`, `DerivedNounSummary` and `QuestionCount` are tested
+   inside `WordPoolTests` and `RelevanceTests`, not in files of their own. `requireSendable` is now written three
+   times: in `RandomSourceTests`, `WordPoolTests` and `RelevanceTests`. The Question and Answer unit grouped its tests
+   the same way.
+
+**Confirmed, not findings.** The drills' Voice point and decision 15 under *Needs the owner* are both real. The
+comment at `drills.js:51` ("both always have a voice pair to flip to") is stale in the JS too. Decision 9's 7% is
+(30/31)^80 = 7.3%.
+
+**Checklist items checked:** 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+28, 29, 30, 31. Items 9, 13 and 15 don't apply: the unit has no grammar file, no view and no Practice screen.
+
+**Verdict.** Nothing blocks the owner's read of the page. Before anyone builds on it, finding 1 needs a test (gate 2),
+and finding 2 is a rename to make while it is still cheap.
 
 ## Wiring
 
