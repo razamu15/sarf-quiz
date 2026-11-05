@@ -256,6 +256,52 @@ Breaks 3 and 16 are still not caught; see finding 1 and *Needs the owner*.
   exactly. The file table, the counts, the dynamic-framework note and the writer's three breaks (my 8, 9 and 7) all
   match.
 
+### Final status
+
+*By the checker, second pass, on `28b3d37`. Nothing in the code was changed.*
+
+**Gates, run again.** All match the card's *Proof*.
+
+- SarfQuiz, after `swift package clean`: 47 tests in 8 suites pass, with 1 known issue (the deliberate missing fixture).
+- SarfCore: 234 tests in 48 suites pass.
+- App, through `agent-app-test.sh`: 104 tests in 8 suites pass, `** TEST SUCCEEDED **`. `PackageLinkTests` ran both
+  of its cases.
+- `xcodebuild -list` reads the project (targets `Awzan` and `AwzanTests`, schemes `Awzan`, `SarfCore` and
+  `SarfQuiz`). `plutil -lint` says OK.
+
+**Each finding.**
+
+| # | finding | status |
+|---|---|---|
+| 1 | nothing checks the link | **Fixed** for the whole link. The choice is now under *Needs the owner*. Break 1 now fails `PackageLinkTests` (the SarfQuiz case) on an incremental build, on a fresh build folder, and with `ENABLE_DEBUG_DYLIB=NO`. With the link in place and the debug dylib off, the test still passes, so it does not depend on the debug dylib. Breaks 3 and 16 still pass, and the writer's reason holds: on a fresh build folder the test bundle still links `SarfQuiz_…_PackageProduct` (`otool -L`), so the link is still in effect. Only option (c) would catch them. **Open for the owner:** pick (a), (b) or (c). |
+| 2 | a resource break can hide in an incremental build | **Fixed.** The comment on the `resources:` line says to run `swift package clean`. The second half of my finding was wrong, and the writer's reply holds: a fixture added, built, deleted and built again (`swift build --build-tests`) is gone from the bundle. |
+| 3 | `sourceLocation` is not tested | **Fixed.** Break 10 now fails `aMissingFixtureFailsTheTest`: the issue is reported at `Fixture.swift:15`, so the known issue is not recorded. |
+| 4 | no comment where the choice applies | **Fixed.** An `ACCEPTED TRADE-OFF` comment sits above the field-by-field comparison. |
+| 5 | the `Package.swift` header is stale | **Fixed.** The header names Glossary and Models, which are the only two folders in `Sources/SarfQuiz`. |
+| 6 | `agent-app-test.sh` is outside the brief | **Answered.** It is still identical to `max` at `45e0ac3`. Since the first pass, the commits touch only the brief's files, the new `PackageLinkTests.swift` beside the replay test (not a shared file), and this card. |
+
+**The uncaught breaks, run again.** Each was made, run, then undone with `git checkout`.
+
+| # | break | now caught by |
+|---|---|---|
+| 1 | pbxproj back to `ea31643`, incremental build | `PackageLinkTests`, the SarfQuiz case |
+| 1 | the same, on a fresh build folder | `PackageLinkTests`, the SarfQuiz case |
+| 1 | the same, with `ENABLE_DEBUG_DYLIB=NO` | `PackageLinkTests`, the SarfQuiz case |
+| 3 | build file `…38` points at the missing ID `…39` | **NOT CAUGHT.** The link is still in effect (`otool -L`). |
+| 16 | only `…37` removed from `packageProductDependencies`, incremental and on a fresh build folder | **NOT CAUGHT.** The link is still in effect (`otool -L`). |
+| 10 | `sourceLocation` not passed on to `#require` | `aMissingFixtureFailsTheTest` |
+
+**Checklist, on the new code** (`PackageLinkTests.swift` and the four edits):
+
+- 11: one type per file, and the file name is unique in `ios/`.
+- 18: the file opens with a comment. It wraps onto a second line, as the other app tests' comments do.
+- 19: the test has no `Used by:`, like every other app test.
+- 20–22: no context the reader lacks. The choice is an `ACCEPTED TRADE-OFF` comment, and a row under *Choices to veto*.
+- 24, 27: Swift Testing, beside the code. One idea per commit, staged by name.
+
+**Left open:** the owner's pick under *Needs the owner*. Breaks 3 and 16 stay uncaught unless that pick is (c).
+Nothing is left for the writer. After every break, `git status --short` was empty.
+
 ## Wiring
 
 None. The brief lists `project.pbxproj` and `SarfQuiz/Package.swift` as this unit's files.
