@@ -41,6 +41,17 @@ struct QuizBarTests {
         #expect(manyWrong.points(of: Midad.wrong) > manyRight.points(of: Midad.wrong) + 20)
     }
 
+    /// The score draws its ✓ in `correct` and its ✕ in `wrong`, not only the two counts.
+    ///
+    /// CHOICE: a fixed floor in points, since the count tests compare two bars that both
+    /// draw both marks. At one right and one wrong the score is 55 points of `correct` and
+    /// 73 of `wrong`, and its digits alone 20 and 17, so each floor sits about halfway.
+    @Test func theScoreDrawsBothMarks() throws {
+        let score = try endless(right: 1, wrong: 1)
+        #expect(score.points(of: Midad.correct) > 40)
+        #expect(score.points(of: Midad.wrong) > 45)
+    }
+
     /// A fixed-length bar, `now` the question on screen, counted from 0.
     private func bar(now: Int, total: Int, count: String) throws -> RenderedView {
         try RenderedView(
