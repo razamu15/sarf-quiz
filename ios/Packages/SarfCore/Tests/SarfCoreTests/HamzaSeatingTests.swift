@@ -43,6 +43,15 @@ struct SeatTests {
     @Test func aSukunNeverWins() {
         #expect(seated("يَسْءَلُ") == scalars("يَسْأَلُ"))   // the sīn is sākin: the hamza's own fatḥa
         #expect(seated("رَءْس") == scalars("رَأْس"))         // the hamza is sākin: the rāʾ's fatḥa
+        #expect(seated("يَءْخُذُ") == scalars("يَأْخُذُ"))    // the same, after the 3ms prefix
+    }
+
+    /// A letter with no ḥaraka written on it votes like a sukūn: the other side
+    /// decides, and with no vowel on either side the hamza stays bare.
+    @Test func nothingWrittenIsAsWeakAsASukun() {
+        #expect(seated("يَسْءلُ") == scalars("يَسْءلُ"))     // nothing on the hamza, a sukūn in front
+        #expect(seated("رَءس") == scalars("رَأس"))           // nothing on the hamza, a fatḥa in front
+        #expect(seated("بءَل") == scalars("بأَل"))           // the hamza's fatḥa, nothing in front
     }
 
     /// Kasra beats ḍamma beats fatḥa, whichever side has it.
@@ -67,6 +76,7 @@ struct SeatTests {
         #expect(seated("يَقْرَءْ") == scalars("يَقْرَأْ"))
         #expect(seated("قُرِءَ") == scalars("قُرِئَ"))
         #expect(seated("قَارِء") == scalars("قَارِئ"))
+        #expect(seated("شَيْء") == scalars("شَيْء"))         // a sukūn in front: bare
     }
 
     /// The carrier a hamza arrives on says nothing: each of the five is read
