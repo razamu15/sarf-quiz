@@ -11,7 +11,7 @@ import SwiftUI
 /// One option in a segmented row.
 ///
 /// If `disabledReason` is set, the segment is disabled and the reason is shown
-/// to the user (see `SegmentHint`).
+/// to the user (see `Hint`).
 public struct Segment<Value: Hashable>: Identifiable {
     public let value: Value
     public let english: String
@@ -29,20 +29,72 @@ public struct Segment<Value: Hashable>: Identifiable {
     }
 }
 
+/// The two sizes of a segmented row.
+///
+/// Used by: SegmentedRow, and SegmentedRowTests.
+public enum SegmentedRowSize: CaseIterable, Sendable {
+    /// A control the screen is built around: Tables' tense row. Fills the width.
+    case regular
+    /// A short set of values beside a label, such as a quiz's length. Sized to its
+    /// content, never stretched.
+    case small
+
+    var segmentHeight: CGFloat {
+        switch self {
+        case .regular: 38
+        case .small: 30
+        }
+    }
+
+    var segmentSidePadding: CGFloat {
+        switch self {
+        case .regular: Midad.space2
+        case .small: 11
+        }
+    }
+
+    var segmentRadius: CGFloat {
+        switch self {
+        case .regular: 8
+        case .small: 7
+        }
+    }
+
+    /// The track's inset around the segments.
+    var trackPadding: CGFloat {
+        switch self {
+        case .regular: 3
+        case .small: 2
+        }
+    }
+
+    var fillsWidth: Bool {
+        switch self {
+        case .regular: true
+        case .small: false
+        }
+    }
+}
+
 /// A fixed set of values with one selected. The selection is a `Binding`, since
-/// the screen owns the one selected value.
+/// the screen owns the one selected value. The selected segment is raised on its
+/// track.
 public struct SegmentedRow<Value: Hashable>: View {
     private let segments: [Segment<Value>]
     @Binding private var selection: Value
+    private let size: SegmentedRowSize
 
-    public init(_ segments: [Segment<Value>], selection: Binding<Value>) {
+    public init(_ segments: [Segment<Value>], selection: Binding<Value>, size: SegmentedRowSize = .regular) {
         self.segments = segments
         self._selection = selection
+        self.size = size
     }
 
     public var body: some View {
         HStack(spacing: 2) {
             ForEach(segments) { segment in
+                let isSelected = segment.value == selection
+                let shape = RoundedRectangle(cornerRadius: size.segmentRadius, style: .continuous)
                 Button { selection = segment.value } label: {
                     HStack(spacing: 6) {
                         Text(segment.english.bidiIsolated)
@@ -52,60 +104,38 @@ public struct SegmentedRow<Value: Hashable>: View {
                                 .typeStyle(.arabicLabel)
                         }
                     }
-                    .frame(maxWidth: .infinity)
-                    .frame(minHeight: 38)
-                    .background(fill(for: segment))
+                    .padding(.horizontal, size.segmentSidePadding)
+                    .frame(maxWidth: size.fillsWidth ? .infinity : nil)
+                    .frame(minHeight: size.segmentHeight)
+                    .background(isSelected ? Midad.raised : .clear, in: shape)
                     .foregroundStyle(foreground(for: segment))
-                    .overlay(border(for: segment))
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .overlay {
+                        if isSelected { shape.strokeBorder(Midad.lineStrong, lineWidth: 1) }
+                    }
+                    .midadShadow(isSelected ? .raised : nil, in: shape)
+                    // The whole segment takes the tap, not only its text.
+                    .contentShape(shape)
                 }
                 .buttonStyle(.plain)
                 .disabled(!segment.isEnabled)
-                .accessibilityAddTraits(segment.value == selection ? [.isButton, .isSelected] : .isButton)
+                .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                 .accessibilityHint(segment.disabledReason ?? "")
             }
         }
-        .padding(3)
-        .background(Midad.fill)
-        .clipShape(RoundedRectangle(cornerRadius: Midad.radiusSm, style: .continuous))
+        .padding(size.trackPadding)
+        // A background rather than a clip, so the selected segment's shadow shows.
+        .background(Midad.fill, in: RoundedRectangle(cornerRadius: Midad.radiusSm, style: .continuous))
         // Segments always run left to right (past, present, command).
         .environment(\.layoutDirection, .leftToRight)
-    }
-
-    private func fill(for segment: Segment<Value>) -> Color {
-        segment.value == selection ? Midad.raised : .clear
     }
 
     private func foreground(for segment: Segment<Value>) -> Color {
         if !segment.isEnabled { return Midad.inkFaint }
         return segment.value == selection ? Midad.ink : Midad.inkMuted
     }
-
-    @ViewBuilder private func border(for segment: Segment<Value>) -> some View {
-        if segment.value == selection {
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .strokeBorder(Midad.lineStrong, lineWidth: 1)
-        }
-    }
 }
 
-/// The line under a segmented row that says why a segment is disabled.
-public struct SegmentHint: View {
-    private let text: String?
-
-    public init(_ text: String?) { self.text = text }
-
-    public var body: some View {
-        if let text {
-            // Forced left to right, because the sentence often starts with an
-            // Arabic word.
-            Text(text.leftToRightLine)
-                .typeStyle(.caption)
-                .foregroundStyle(Midad.inkMuted)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-}
+// MARK: - Previews
 
 #Preview("Segmented · tense and a disabled voice", traits: .sizeThatFitsLayout) {
     @Previewable @State var tense = "madi"
@@ -123,9 +153,41 @@ public struct SegmentHint: View {
                 Segment("majhul", english: "Passive", arabic: "مَجْهُول",
                         disabledReason: "خَرَجَ is intransitive — it has no majhūl."),
             ], selection: $voice)
-            SegmentHint("خَرَجَ is intransitive — it has no majhūl.")
+            Hint("خَرَجَ is intransitive — it has no majhūl.")
         }
     }
     .padding(Midad.space4)
     .background(Midad.ground)
+}
+
+@MainActor private func smallSegmentedSample(_ length: Binding<String>) -> some View {
+    // A quiz's length, beside its label, as the setup bar has it.
+    HStack {
+        SectionLabel("How many").fixedSize()
+        Spacer()
+        SegmentedRow([
+            Segment("5", english: "5"),
+            Segment("10", english: "10"),
+            Segment("20", english: "20"),
+            Segment("endless", english: "∞"),
+        ], selection: length, size: .small)
+    }
+    .frame(width: 340)
+    .padding(Midad.space4)
+    .background(Midad.ground)
+}
+
+#Preview("Segmented · small", traits: .sizeThatFitsLayout) {
+    @Previewable @State var length = "10"
+    smallSegmentedSample($length)
+}
+
+#Preview("Segmented · small, Night", traits: .sizeThatFitsLayout) {
+    @Previewable @State var length = "10"
+    smallSegmentedSample($length).preferredColorScheme(.dark)
+}
+
+#Preview("Segmented · small, largest text", traits: .sizeThatFitsLayout) {
+    @Previewable @State var length = "10"
+    smallSegmentedSample($length).environment(\.dynamicTypeSize, .accessibility5)
 }
