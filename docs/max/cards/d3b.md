@@ -311,7 +311,9 @@ grid's words shrink rather than wrap (see *Leaves for later*). Nothing was tappe
 table*, *Continue*, *Back to the question*, or the scrim. VoiceOver was not run. The peek's grid was not checked on a
 phone smaller than an iPhone 17 Pro. The pixel tests run in Paper only. The tint behind a marked cluster is the
 cluster's line height (d3-0's `SignText`), so on the second diff line it reaches about 2pt past the note's rule. In
-Night, the 14% scrim barely shows over the dark ground, as the design's does.
+Night, the 14% scrim barely shows over the dark ground, as the design's does. This round I made only the three breaks
+in its table. I did not make the checker's other breaks again: no component changed, and the only test changes
+besides the two in `QuizBarTests` are comments.
 
 ## Checker found
 
