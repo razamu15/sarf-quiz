@@ -3,7 +3,7 @@
 *The shape of one question and one answer. Every saved answer stores both, so this shape is hard to change later.*
 *The Swift is in `ios/Packages/SarfQuiz/Sources/SarfQuiz/Models/`. It holds no logic. S2.2–2.3 fill it.*
 
-**How to read it.** Section f, the decisions, is what needs you. Sections a and d are the proof that every field is
+**How to read it.** Section f, the decisions, is what needs you. Decision 17 is the newest. Sections a and d are the proof that every field is
 needed. Paths below are short: `parse.js` is `web-prototype/js/quiz/builders/parse.js`, `02-quiz.md` is
 `product-spec/screens/02-quiz.md`, and so on.
 
@@ -86,14 +86,14 @@ and the JS does not. Section d traces each field back to these numbers.
 |---|---|---|---|---|
 | 37 | How many words were right? | have | `results.js:37`, `05-results.md:14` | `Answer.isCorrect` |
 | 38 | By question: right and total per category. | have | `results.js:54–63`, `05-results.md:49` | each verdict's `JudgementCategory` and `isCorrect` |
-| 39 | The miss card's word. | new | `05-results.md:35`, `:60` | the prompt's text, the right option, or `acceptedWord` |
+| 39 | The miss card's word. | new | `05-results.md:35`, `:60` | the prompt's text, the right option, or `acceptedWord`. For a meaning question, the right option's `governingParticle` and `key` joined by a space: `لَمْ يُعَلِّمَا` |
 | 40 | The miss card's reading. | have, one | `results.js:74` | `Feedback.readings` |
 | | | new, every one | `05-results.md:36` | |
 | 41 | Which rows were missed, what was said, and what it is. | new | `05-results.md:37`, `:41` | `AxisJudgement`, and the row's options |
 | 42 | A typed miss, with its letter marked. | new | `05-results.md:37`, `:40` | `divergeAt` |
 | 43 | Is there a *See the table* link? | new | `05-results.md:43` | `wordSpec.position` |
 | 44 | *Drill these again*: ask it again, options in order. | new | `05-results.md:72` | the embedded `Question` |
-| 45 | Vocabulary: one entry per root and slot. | have | `results.js:75` | `wordSpec.rootKey`, `wordSpec.slot` |
+| 45 | Vocabulary: one entry per root and slot, the word with its particle. | have | `results.js:75`, `05-results.md:60` | `wordSpec.rootKey`, `wordSpec.slot`; the word as in 39 |
 
 ### The history index and Home's stats
 
@@ -180,28 +180,29 @@ All in `SarfQuiz/Models/`, one type per file. Lines are the file's whole length.
 
 | file | owns | lines |
 |---|---|---|
-| `QuestionCategory.swift` | the six kinds of question, and each one's quiz type | 32 |
-| `ParseAxis.swift` | the five rows of a parse card, in card order | 19 |
-| `JudgementCategory.swift` | the ten categories one verdict counts in, made from an axis or a category | 41 |
-| `IrabState.swift` | the iʿrāb row's four answers: raf, nasb, jazm, mabni | 16 |
+| `QuestionCategory.swift` | the six kinds of question, and each one's quiz type | 35 |
+| `ParseAxis.swift` | the five rows of a parse card, in card order | 20 |
+| `JudgementCategory.swift` | the ten categories one verdict counts in, made from an axis or a category | 49 |
+| `IrabState.swift` | the iʿrāb row's four answers: raf, nasb, jazm, mabni | 15 |
 | `SelectionRule.swift` | one pick or many | 16 |
-| `OptionKey.swift` | what an option stands for, and how a key is saved | 70 |
-| `AnswerOption.swift` | one option: key, the word it is, right or not, its particle | 38 |
-| `AxisRow.swift` | one parse row as offered, and its right keys | 34 |
+| `OptionKey.swift` | what an option stands for, and how a key is saved | 93 |
+| `AnswerOption.swift` | one option: key, the word it is, right or not, its particle | 41 |
+| `AxisRow.swift` | one parse row as offered, and its right keys | 38 |
 | `Prompt.swift` | the five prompt kinds | 35 |
-| `Response.swift` | the three response modes | 21 |
-| `Feedback.swift` | the readings and the explanation | 25 |
-| `Question.swift` | one question as asked | 40 |
-| `Submission.swift` | what the run hands `grade()`; not saved | 17 |
-| `AxisJudgement.swift` | one parse row, judged | 27 |
-| `GivenAnswer.swift` | what was given, one case per mode | 23 |
-| `Answer.swift` | one question answered | 35 |
-| `RandomSource.swift` | the protocol every random choice takes | 12 |
+| `Response.swift` | the three response modes | 22 |
+| `Feedback.swift` | the readings and the explanation | 27 |
+| `Question.swift` | one question as asked | 51 |
+| `Submission.swift` | what the run hands `grade()`; not saved | 19 |
+| `AxisJudgement.swift` | one parse row, judged | 29 |
+| `GivenAnswer.swift` | what was given, one case per mode | 27 |
+| `Answer.swift` | one question answered | 37 |
+| `RandomSource.swift` | the protocol every random choice takes | 14 |
 
 Tests, in `Tests/SarfQuizTests/`: `QuestionVocabularyTests` (every raw value, and how the ids map),
 `OptionKeyTests` (each key's saved form, and what is refused), `QuestionStorageTests` and `AnswerStorageTests`
-(the pinned JSON, read-back, refusals), `QuestionSamples` (the five sample questions they share) and `SavedJSON`
-(how the tests write a saved value: sorted keys, ISO dates).
+(the pinned JSON, read-back, refusals), `SubmissionTests` (the order of taps is not part of a pick),
+`RandomSourceTests` (a source is `Sendable` and the standard shuffles take it), `QuestionSamples` (the five sample
+questions they share) and `SavedJSON` (how the tests write a saved value: sorted keys, ISO dates).
 
 ---
 
@@ -342,6 +343,9 @@ these is free to change now. After S7 ships, each is a migration.
   lay them out.
 - **Left to the parse builder.** Which collapses add readings (doer surely; voice and iʿrāb too?) and their order.
   The default it should take: the drawn cell's reading first.
+- **Results' vocabulary**, the default for it: one entry per root and drawn slot, beside every reading, as the
+  sheet shows them. A reading is not tied to a cell of its own. If vocabulary should list تَنْصُرُ once per reading
+  instead, each reading would carry its own `WordSpec`.
 
 ### 3 · A meaning option's particle: apart from the verb, or joined
 
@@ -359,7 +363,10 @@ these is free to change now. After S7 ships, each is a migration.
 ### 4 · The saved category vocabulary
 
 - **JS.** Strings. A question's `category` is a rule id. A parse row's `axis` is an axis id. A history row's
-  `category` is either.
+  `category` is either: `{ axis: 'doer', … }` on a part, `{ category: 'doer', correct: false }` on its history row.
+- **Spec.** One vocabulary: a part's `axis` "is the same `category` vocabulary the registry, the stats breakdown and
+  the tip registry already use" (`questions.md:146`), and the index fans a parse answer out into one row per axis,
+  each with "that part's `category`" (`history-and-stats.md:33–35`). One untyped id space, eleven strings.
 - **Checked against the JS.** The rule ids are `parse`, `derivedPick`, `derivedKind`, `derivedForm`, `produce`,
   `fromMeaning` (`relevance.js:41–70`). The axis ids are `form`, `tense`, `mood`, `voice`, `doer`
   (`parse-axes.js:79–166`). The tips use the ten that are not `parse` (`tips.js`).
@@ -368,7 +375,12 @@ these is free to change now. After S7 ships, each is a migration.
   - `ParseAxis`, five cases in card order, on each row.
   - `JudgementCategory`, ten flat cases, for one verdict: what the index, the tips, By question and Home's weakest
     question group by. It is made from an axis, or from a category other than `parse`.
-  - A test checks the axis ids and the category ids never overlap, and together make the ten.
+  - A test checks the axis ids and the category ids never overlap, and together make the ten. Another checks each
+    verdict is saved under its source's own id.
+  - **Where it departs from the spec:** the saved strings are the spec's, letter for letter. What differs is the
+    typing. The spec's one vocabulary becomes three types, so a question can't be `.doer` and a row can't be
+    `.produce`. Example: the spec's `category: 'doer'` on an index row is `JudgementCategory.doer` here, saved as
+    `"doer"`.
 - **Alternatives.**
   - (a) Strings, as the JS has it.
   - (b) One flat enum of eleven for everything. Then a question could be `.tense`.
@@ -381,10 +393,14 @@ these is free to change now. After S7 ships, each is a migration.
 
 - **JS.** `Math.random()`, called directly in five places (`question.js:43–52` and the builders). Nothing is
   seeded, so a test can't ask for the same draw twice.
-- **Plan.** An injectable source, so tests are deterministic (`IOS_PORT_PLAN` S3.1, `PORT_INVENTORY` §1.8).
+- **Spec.** Nothing. **Plan.** An injectable source, so tests are deterministic (`IOS_PORT_PLAN` S3.1).
+  `PORT_INVENTORY` §1.8 says to "thread a `RandomNumberGenerator` through the builders". The JS
+  `const formId = rand(forms)` (`from-meaning.js:60`) becomes `forms.randomElement(using: &random)`, with
+  `random: inout some RandomNumberGenerator`.
 - **Built.** `public protocol RandomSource: RandomNumberGenerator, Sendable {}`. The pool, each builder and every
-  shuffle take `inout some RandomSource`. The app passes the system's generator; tests pass a seeded one. Both come
-  with the pool.
+  shuffle take `inout some RandomSource`: the same call, `forms.randomElement(using: &random)`, with a named type.
+  The app passes the system's generator; tests pass a seeded one. Both come with the pool. A test checks every source
+  is `Sendable` and that the standard shuffles take one.
 - **Alternatives.**
   - (a) A closure `() -> Double`, like `Math.random`. Tiny. But the standard shuffles can't take it.
   - (b) Plain `RandomNumberGenerator`. It works the same. But the quiz's source has no name, and nothing makes it
@@ -406,7 +422,8 @@ these is free to change now. After S7 ships, each is a migration.
   handed a clock; that is its skeleton's call.
   Alternative: `grade()` takes the clock itself, `now: () -> Date`. Just as testable, with one more thing passed.
 - **The cost.** The answer's case and its question's response must agree. `grade()` makes both. Refusing a
-  mismatched one on read is a `FUTURE FIX` in `Answer.swift`.
+  mismatched one on read is a `FUTURE FIX` in `Answer.swift`. Its sibling in `Question.swift` covers a question whose
+  category, prompt and response don't go together, and a choice or row with no right option.
 
 ### Other decisions
 
@@ -414,7 +431,7 @@ these is free to change now. After S7 ships, each is a migration.
 |---|---|---|---|
 | 7 | A right answer is `isCorrect` on its option | a list of right keys beside the options (JS `correct: [...]`) | a right key can't name an option that wasn't offered, and the saved bytes don't depend on a `Set`'s order |
 | 8 | A question saves what was drawn or made: words, glosses, readings, explanation, particles | also the text that follows from an id: ask, hint, chip labels, row labels, pills (JS) | one owner for wording; a reworded label shows everywhere |
-| 9 | `quizType` is read off the category | saved beside it (JS) | it defines the category. A decision about how to ask, `selectionRule`, *is* copied onto the question, so it is asked again the way it was |
+| 9 | `quizType` is read off the category | saved beside it (JS). The spec says it is "carried on the question, never inferred from its shape" (`history-and-stats.md:114`, Q14; `TECHNICAL_PLAN` B.3) | each rule names its one quiz type (`relevance.js:41–70`), so reading it off the category is not a guess from shape, such as "typed means produce". The index still carries it as a column. A decision about how to ask, `selectionRule`, *is* copied onto the question, so it is asked again the way it was |
 | 10 | Saved lists keep the order shown: `picked` is in option order | `Set`s | a Swift `Set` saves in a different order on every run |
 | 11 | The typed mode is `typed`, with one `acceptedWord` | `input` with `accepted: [word]` (JS) | every answer is input; grading reads only the first word |
 | 12 | The field is `wordSpec`, after its type | `identity` (JS, spec) | the checklist: a field follows its type's name |
