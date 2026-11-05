@@ -24,7 +24,7 @@ enum EngineBacking: Hashable, Sendable {
 func engineBacking(for group: VerbTypeGroup) -> EngineBacking {
     switch group {
     case .salim:   return .engine
-    case .mahmuz:  return .corpus
+    case .mahmuz:  return .engine
     case .mudaaf:  return .corpus
     case .mithal:  return .corpus
     case .ajwaf:   return .corpus

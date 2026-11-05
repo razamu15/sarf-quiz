@@ -7,6 +7,7 @@ extension ConjugationService {
     /// `engineBacking` needs its entry here too.
     static let engines: [VerbTypeGroup: any VerbTypeConjugator] = [
         .salim: SalimConjugator(),
+        .mahmuz: MahmuzConjugator(),
     ]
 
     /// The service, wired the way `engineBacking` says: each group answers from
