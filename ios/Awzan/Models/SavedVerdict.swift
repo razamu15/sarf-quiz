@@ -22,7 +22,7 @@ extension HistorySchemaV1 {
     ///                             derived · derivedKind · right · 2026-11-04 21:40:12
     ///
     /// Each column is a copy of the field it is named after, saved as that field's raw
-    /// value. It is an index, rebuildable from the saved answer, never a second source
+    /// value; the category is named after its type. It is an index, rebuildable from the saved answer, never a second source
     /// of truth. Nil means the field does not apply: a derived noun has no slot.
     ///
     /// Only the history writer makes one.
@@ -46,9 +46,11 @@ extension HistorySchemaV1 {
         /// Copied from the question's `quizType`, so reading and writing stay apart.
         var quizType: String
 
-        /// The verdict's `JudgementCategory`: a parse row's axis, or the question's
-        /// own category.
-        var category: String
+        // CHOICE: named after its type. A question's own `category` is a QuestionCategory,
+        // `parse` on a parse card, while each of the card's rows is counted as its axis.
+        /// The verdict's `JudgementCategory`: a parse row's axis, "doer", or the
+        /// question's own category, "derivedKind".
+        var judgementCategory: String
 
         var isCorrect: Bool
 
@@ -60,7 +62,7 @@ extension HistorySchemaV1 {
 
         // CHOICE: each column is taken as its type and saved as its raw value, so a
         // column only ever holds an id that existed when it was written.
-        init(wordSpec: WordSpec, quizType: QuizType, category: JudgementCategory, isCorrect: Bool,
+        init(wordSpec: WordSpec, quizType: QuizType, judgementCategory: JudgementCategory, isCorrect: Bool,
              answeredAt: Date) {
             rootKey = wordSpec.rootKey
             form = wordSpec.form.rawValue
@@ -72,7 +74,7 @@ extension HistorySchemaV1 {
             slot = wordSpec.slot?.rawValue
             derivedNounType = wordSpec.derivedNounType?.rawValue
             self.quizType = quizType.rawValue
-            self.category = category.rawValue
+            self.judgementCategory = judgementCategory.rawValue
             self.isCorrect = isCorrect
             self.answeredAt = answeredAt
             savedAnswer = nil

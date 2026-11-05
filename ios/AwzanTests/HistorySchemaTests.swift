@@ -89,7 +89,7 @@ struct HistorySchemaTests {
             "slot": "Optional<String>",
             "derivedNounType": "Optional<String>",
             "quizType": "String",
-            "category": "String",
+            "judgementCategory": "String",
             "isCorrect": "Bool",
             "answeredAt": "Date",
         ])

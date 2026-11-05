@@ -29,7 +29,7 @@ struct HistoryStoreTests {
         session.savedAnswers.append(answer)
         let spec = try HistoryContainer.presentActiveShe()
         for axis in ParseAxis.allCases {
-            let verdict = SavedVerdict(wordSpec: spec, quizType: .identify, category: JudgementCategory(axis),
+            let verdict = SavedVerdict(wordSpec: spec, quizType: .identify, judgementCategory: JudgementCategory(axis),
                                        isCorrect: axis != .doer, answeredAt: HistoryContainer.answeredAt)
             context.insert(verdict)
             answer.savedVerdicts.append(verdict)
@@ -52,7 +52,7 @@ struct HistoryStoreTests {
         #expect(answer.savedSession?.persistentModelID == session.persistentModelID)
 
         let verdicts = try context.fetch(FetchDescriptor<SavedVerdict>())
-        #expect(Set(verdicts.map(\.category)) == ["form", "tense", "mood", "voice", "doer"])
+        #expect(Set(verdicts.map(\.judgementCategory)) == ["form", "tense", "mood", "voice", "doer"])
         #expect(verdicts.allSatisfy { $0.savedAnswer?.persistentModelID == answer.persistentModelID })
     }
 
@@ -67,7 +67,8 @@ struct HistoryStoreTests {
         try context.save()
 
         let doer = JudgementCategory.doer.rawValue
-        let wrongDoerRows = FetchDescriptor<SavedVerdict>(predicate: #Predicate { $0.category == doer && !$0.isCorrect })
+        let wrongDoerRows = FetchDescriptor<SavedVerdict>(
+            predicate: #Predicate { $0.judgementCategory == doer && !$0.isCorrect })
         #expect(try context.fetchCount(wrongDoerRows) == 1)
 
         let present = Tense.mudari.rawValue

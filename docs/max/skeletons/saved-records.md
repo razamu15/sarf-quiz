@@ -41,7 +41,7 @@ JS does not. Section d traces each field back to these numbers.
 | 10 | This week: answers today and on the six days before. | have | `queries.js:44`, `:50`; `01-home.md:65` | `SavedVerdict.answeredAt` |
 | 11 | All-time accuracy. | have, `0` with no answers | `queries.js:21`, `:45–48` | `SavedVerdict.isCorrect` |
 | | | new, absent with no answers | `history-and-stats.md:70` | |
-| 12 | The weakest category, among those with about 20 answers or more. | new | `01-home.md:67`, `:69`; `history-and-stats.md:63`, `:71` | `SavedVerdict.category`, `isCorrect` |
+| 12 | The weakest category, among those with about 20 answers or more. | new | `01-home.md:67`, `:69`; `history-and-stats.md:63`, `:71` | `SavedVerdict.judgementCategory`, `isCorrect` |
 | 13 | The hero: the last drill started from Home. | new | `01-home.md:90–92` (Q-05) | `SavedSession.sessionKind`, `startedAt` |
 
 ### Results
@@ -68,11 +68,11 @@ B.3, *Tiering*).
 | # | The question | | Where | Answered by |
 |---|---|---|---|---|
 | 18 | Q4 how many quizzes; Q5 how many answers. | have | `queries.js:47`; `history-and-stats.md:96–97` | `SavedSession` rows, `SavedVerdict` rows |
-| 19 | Q7–Q15 accuracy by category, form, verb type, tense, voice, mood, slot, bāb, root, quiz type; each one scoped to one quiz type. | have | `queries.js:57–77`; `history-and-stats.md:100–109` | the nine word columns, `quizType`, `category` |
+| 19 | Q7–Q15 accuracy by category, form, verb type, tense, voice, mood, slot, bāb, root, quiz type; each one scoped to one quiz type. | have | `queries.js:57–77`; `history-and-stats.md:100–109` | the nine word columns, `quizType`, `judgementCategory` |
 | 20 | Q16 accuracy per day, absent on a day with no answers. | have | `queries.js:80–96`; `history-and-stats.md:111` | `answeredAt`, `isCorrect` |
 | 21 | Q17 sessions per week; Q22 the session list: date, kind, score. | have, the score counting rows | `queries.js:146–155`; `history-and-stats.md:112`, `:120` | `startedAt`, `sessionKind`, each answer's verdicts |
 | | | new, the score counting words (D-77) | `history-and-stats.md:38` | |
-| 22 | Q18 weak spots: category × form, above a floor. | have | `queries.js:98–123`; `history-and-stats.md:114` | `category`, `form` |
+| 22 | Q18 weak spots: category × form, above a floor. | have | `queries.js:98–123`; `history-and-stats.md:114` | `judgementCategory`, `form` |
 | 23 | Q20 confusion pairs: wanted → picked. | have, not for parse | `queries.js:132–143`; `history-and-stats.md:117` | the wrong rows, then their saved answer |
 | 24 | Q21 the distractor profile: which of the options offered was picked. | new | `history-and-stats.md:118` | the saved answer |
 | 25 | Q23 a session as it was asked, in order. | new | `history-and-stats.md:121`, `:140` | `savedAnswers` by `answeredAt`; each answer |
@@ -107,7 +107,7 @@ B.3, *Tiering*).
          └ SavedVerdict            one per verdict: the stats index
            ├ rootKey · form · verbType · bab? · tense? · voice? · mood? · slot? · derivedNounType?    copied from the question's WordSpec
            ├ quizType                                                                                 copied from Question.quizType
-           ├ category · isCorrect                                                                     the verdict, from Answer.verdicts
+           ├ judgementCategory · isCorrect                                                            the verdict, from Answer.verdicts
            ├ answeredAt                                                                               copied from Answer.answeredAt
            └ savedAnswer     SavedAnswer?
 
@@ -153,7 +153,7 @@ Lines are the file's whole length.
 |---|---|---|
 | `Awzan/Models/SavedSession.swift` | one session: its kind, plan, times and answers | 53 |
 | `Awzan/Models/SavedAnswer.swift` | one answer: its bytes, when, its session and its rows | 45 |
-| `Awzan/Models/SavedVerdict.swift` | one verdict as an index row, and the init that copies a `WordSpec` | 81 |
+| `Awzan/Models/SavedVerdict.swift` | one verdict as an index row, and the init that copies a `WordSpec` | 83 |
 | `Awzan/Models/HistorySchemaV1.swift` | schema version 1.0.0; the three records above are declared inside it | 27 |
 | `Awzan/Models/HistoryRecords.swift` | the plain names the app uses for the current version's records | 18 |
 | `SarfQuiz/Models/SessionKind.swift` | the five kinds, and the one string each is saved as | 62 |
@@ -191,7 +191,7 @@ case, no name shared by a drill and a kind, an unknown name refused).
 | | `slot` | 19 (Q11) |
 | | `derivedNounType` | 19 (`queries.js:59`, `history-and-stats.md:32`) |
 | | `quizType` | 19 (Q14, Q15) |
-| | `category` | 3, 12, 19 (Q7), 22 |
+| | `judgementCategory` | 3, 12, 19 (Q7), 22 |
 | | `isCorrect` | 3, 11, 12, 19, 20, 21, 22, 23 |
 | | `answeredAt` | 9, 10, 15, 20 |
 | | `savedAnswer` | 3, 17, 23 |
@@ -245,10 +245,14 @@ Signatures only. S7.1 writes the first two blocks, S7.3 the third.
 
 - `openSession` encodes the plan with `JSONEncoder` as `QuizPlan` encodes itself.
 - `record` saves the session too, if this is its first answer. It encodes the answer once, into
-  `SavedAnswer.answer`, with a plain `JSONEncoder`: dates in Foundation's own form (decision 13). Then, for each of `answer.verdicts` (the Question and
-  Answer skeleton's), one `SavedVerdict(wordSpec: answer.question.wordSpec, quizType: answer.question.quizType,
-  category:, isCorrect:, answeredAt: answer.answeredAt)`. This is the one place that knows the columns. It saves the
-  context before it returns, so a killed run keeps every answer given (`history-and-stats.md:47`, `:136`).
+  `SavedAnswer.answer`, with a plain `JSONEncoder`: dates in Foundation's own form (decision 13). Then, for each of
+  `answer.verdicts` (the Question and Answer skeleton's), one `SavedVerdict(wordSpec: answer.question.wordSpec,
+  quizType: answer.question.quizType, judgementCategory: verdict.category, isCorrect: verdict.isCorrect, answeredAt:
+  answer.answeredAt)`. It saves the context before it returns, so a killed run keeps every answer given
+  (`history-and-stats.md:47`, `:136`).
+- `SavedVerdict.init` is the one place that knows which field goes in which column, and `record` is its one caller.
+  Neither init is memberwise: `SavedVerdict`'s takes a whole `WordSpec`, and `SavedSession`'s a `SessionKind`, so a
+  column can't be given a misspelt id.
 - `closeSession` on a session with no answers does nothing: it was never saved (decision 11).
 - `deleteAllHistory` deletes each of the three types by type (decision 8).
 
@@ -286,7 +290,7 @@ Nothing in v1 calls `read()`: Results and *Drill these again* read the run's own
 struct Accuracy: Hashable, Sendable { let correct: Int; let answered: Int }
 
 /// One category's accuracy: Iʿrāb, 23 of 40.
-struct CategoryAccuracy: Hashable, Sendable { let category: JudgementCategory; let accuracy: Accuracy }
+struct CategoryAccuracy: Hashable, Sendable { let judgementCategory: JudgementCategory; let accuracy: Accuracy }
 ```
 
 - **`dayStreak`.** Local days in a row with at least one row, counting back from today's local day. A today with
@@ -349,15 +353,17 @@ these is free to change now. After S7.1 ships, each is a migration.
   embedded value" (`history-and-stats.md:32`).
 - **Built.** A column is stored where a query filters, groups, sorts or counts by it. Everything else is read off the
   saved answer.
-  - On each verdict: the nine facts of the word, `quizType`, `category`, `isCorrect`, `answeredAt`. Each is named
-    as the field it copies: `WordSpec.form` is `form`, `Question.quizType` is `quizType`.
+  - On each verdict: the nine facts of the word, `quizType`, `judgementCategory`, `isCorrect`, `answeredAt`. Each
+    is named as the field it copies: `WordSpec.form` is `form`, `Question.quizType` is `quizType`. The category is
+    named after its type instead, since `Question.category` is a `QuestionCategory`: a parse card's is `parse`, and
+    its doer row's `judgementCategory` is `doer`.
   - On the answer: `answeredAt`, so a session's answers sort in the order given, and one that can't be decoded keeps
     its place.
   - Read off the saved answer: what was offered, picked and wanted; the readings; the question itself (23, 24, 25).
   - Stored nowhere: a card's own verdict (every row right) and a session's score (21). Both are counted from the
     rows.
 - **As plain strings.** Each column is its type's raw value: `"ajwaf_waw"`, `"3fs"`, `"doer"`. A predicate compares
-  it: `#Predicate { $0.category == doer }`, with `let doer = JudgementCategory.doer.rawValue`. The init takes each
+  it: `#Predicate { $0.judgementCategory == doer }`, with `let doer = JudgementCategory.doer.rawValue`. The init takes each
   value as its type, and the word as one `WordSpec`, so a row can't hold a misspelt id or mix two words.
 - **Reading a column back as its type is the query's.** An id this version doesn't know is a call only the query has
   the context for. So the records have no typed accessors.
@@ -507,9 +513,9 @@ these is free to change now. After S7.1 ships, each is a migration.
 | 12 | `endedAt` stays `nil` for a session the app was closed in | set on the next launch, to the last answer's time | a time the session didn't end at would be a guess |
 | 13 | The answer's bytes are `Answer`'s own JSON, dates in Foundation's default form: seconds since 2001, exact | ISO 8601, as the tests' `SavedJSON` writes | ISO 8601 drops the fraction of a second, so the bytes' time and the column's would differ |
 | 14 | `answeredAt` on the answer and on each row | on the answer only | every Home number filters by time; on the answer, each would join through the link |
-| 15 | No typed read accessors on the records | `var judgementCategory: JudgementCategory?` beside each column | for `bab`, `nil` would then mean both "no bāb" and "an id this version doesn't know" |
+| 15 | No typed read accessors on the records | a typed read beside each column: `bab` also read as `Bab?` | for `bab`, `nil` would then mean both "no bāb" and "an id this version doesn't know" |
 | 16 | A versioned schema, `HistorySchemaV1`, from the first build, with the three records declared inside it and named through `HistoryRecords`' type aliases | a plain schema, versioned at the first change; or versioned, with the records left outside it | SwiftData can't migrate between two versions that list the same class, so version 1's records must be its own. The first change then copies the three into `HistorySchemaV2`, points the aliases at them, and adds a migration stage. Declaring a class inside the schema keeps its entity name, `SavedSession` |
-| 17 | No database index (`#Index`) | one on `answeredAt` and `category` | nothing has measured a need |
+| 17 | No database index (`#Index`) | one on `answeredAt` and `judgementCategory` | nothing has measured a need |
 | 18 | The weakest category compares accuracy exactly | whole percents, as the JS sorts (`queries.js:75`) | 57.2% and 57.4% are not a tie |
 
 ---
