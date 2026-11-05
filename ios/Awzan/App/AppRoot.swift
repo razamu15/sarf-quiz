@@ -17,7 +17,7 @@ struct AppRoot: View {
         if ProcessInfo.processInfo.environment["AWZAN_GALLERY"] != nil {
             DesignSystemGallery()
         } else {
-            content.onAppear(perform: openLaunchTab)
+            content.onAppear { openLaunchTab(environment: ProcessInfo.processInfo.environment) }
         }
         #else
         content
@@ -33,6 +33,9 @@ struct AppRoot: View {
     }
 
     #if DEBUG
+    // CHOICE: the names are written out here, not raw values on AppTab or its
+    // titles lower-cased. Any other name stops the app, as AWZAN_GALLERY does.
+
     /// The name `AWZAN_TAB` takes for each tab. Scripts pass these in, so a test
     /// pins them.
     ///
@@ -48,23 +51,26 @@ struct AppRoot: View {
 
     /// The tab a name opens. Nil for a name that is not a tab's.
     ///
-    /// Used by: openLaunchTab, and AppRootLaunchTabTests.
+    /// Used by: openLaunchTab(environment:), and AppRootLaunchTabTests.
     static func launchTab(named name: String) -> AppTab? {
         AppTab.allCases.first { launchName(of: $0) == name }
     }
 
-    /// Opens the tab `AWZAN_TAB` names, for taking screenshots from the command
-    /// line, as `ios/tools/agent-screen-shot.sh` does:
+    // CHOICE: the tab is set when the root first appears, not when the app
+    // model loads.
+
+    /// Opens the tab `AWZAN_TAB` names in the environment, for taking
+    /// screenshots from the command line, as `ios/tools/agent-screen-shot.sh` does:
     ///
     /// ```
     /// SIMCTL_CHILD_AWZAN_TAB=more xcrun simctl launch "Awzan Agents" com.awzan.Awzan
     /// ```
     ///
     /// A name that is not a tab's stops the app.
-    private func openLaunchTab() {
-        guard let name = ProcessInfo.processInfo.environment["AWZAN_TAB"],
-              case .success(let model) = startup
-        else { return }
+    ///
+    /// Used by: body (with the app's own environment), and AppRootLaunchTabTests.
+    func openLaunchTab(environment: [String: String]) {
+        guard let name = environment["AWZAN_TAB"], case .success(let model) = startup else { return }
         guard let tab = Self.launchTab(named: name) else {
             fatalError("AWZAN_TAB=\(name) is not one of \(AppTab.allCases.map(Self.launchName(of:)))")
         }

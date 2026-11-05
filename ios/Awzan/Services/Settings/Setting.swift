@@ -19,6 +19,9 @@ enum SettingAudience: Sendable {
     case user
 }
 
+// CHOICE: a value's label belongs to its type, so every setting holding that
+// type offers all its values, with the same labels.
+
 /// A kind of value a setting can hold, how it is written to storage, and what
 /// a screen offers and calls each value. Anything with a `String` raw value gets
 /// its storage for free, and anything `CaseIterable` offers its cases in order.
@@ -40,29 +43,13 @@ extension SettingChoice where Self: CaseIterable {
     static var choices: [Self] { Array(allCases) }
 }
 
+// CHOICE: a lever offers Off and On, though no screen shows them yet, as every
+// kind of value labels its values.
 extension Bool: SettingChoice {
     init?(stored: String) { self.init(stored) }
     var stored: String { description }
     static var choices: [Bool] { [false, true] }
     var choiceLabel: String { self ? "On" : "Off" }
-}
-
-/// One value a setting can take, as a screen that doesn't know the setting's
-/// type lists it: its name in storage, which tells the options apart, and its
-/// label.
-///
-///     SettingOption(Appearance.night)   →   stored "night", label "Night"
-///
-/// Used by: SettingEntry, and the More tab's settings rows.
-struct SettingOption: Hashable, Sendable {
-    let stored: String
-    let label: String
-}
-
-extension SettingOption {
-    init<Value: SettingChoice>(_ value: Value) {
-        self.init(stored: value.stored, label: value.choiceLabel)
-    }
 }
 
 /// The part of a setting that doesn't depend on its value, so settings holding
@@ -97,6 +84,8 @@ struct Setting<Value: SettingChoice>: SettingEntry {
     let label: String
 }
 
+// CHOICE: a screen that can't name a setting's type reads and writes it by
+// option. An option that is not the setting's own stops the app.
 extension Setting {
     var options: [SettingOption] { Value.choices.map { SettingOption($0) } }
 
@@ -104,8 +93,17 @@ extension Setting {
         SettingOption(settings[self])
     }
 
+    /// The value one of its own options names. Nil for any other option, even
+    /// one with a value's stored name: `SettingOption(stored: "night", label: "Dark")`.
+    ///
+    /// Used by: choose(_:in:), and SettingOptionsTests.
+    func value(for option: SettingOption) -> Value? {
+        guard let value = Value(stored: option.stored), options.contains(option) else { return nil }
+        return value
+    }
+
     @MainActor func choose(_ option: SettingOption, in settings: Settings) {
-        guard let value = Value(stored: option.stored), options.contains(option) else {
+        guard let value = value(for: option) else {
             preconditionFailure("\(option.stored) is not one of \(id.rawValue)'s options")
         }
         settings[self] = value
