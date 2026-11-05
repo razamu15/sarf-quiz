@@ -9,6 +9,7 @@ extension ConjugationService {
         .salim: SalimConjugator(),
         .mahmuz: MahmuzConjugator(),
         .mudaaf: MudaafConjugator(),
+        .ajwaf: AjwafConjugator(),
     ]
 
     /// The service, wired the way `engineBacking` says: each group answers from

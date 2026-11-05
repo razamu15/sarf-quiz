@@ -261,9 +261,9 @@ struct DerivedNounTests {
 struct WiringTests {
     @Test func aMissingConjugatorIsRefused() {
         let stubs = Dictionary(uniqueKeysWithValues: VerbTypeGroup.allCases
-            .filter { engineBacking(for: $0) != .unbuilt && $0 != .ajwaf }
+            .filter { engineBacking(for: $0) != .unbuilt && $0 != .naqis }
             .map { ($0, StubConjugator($0.rawValue) as any VerbTypeConjugator) })
-        #expect(throws: ConjugationError.backingMismatch(group: .ajwaf, declared: .corpus, registered: false)) {
+        #expect(throws: ConjugationError.backingMismatch(group: .naqis, declared: .corpus, registered: false)) {
             try ConjugationService(conjugators: stubs)
         }
     }
