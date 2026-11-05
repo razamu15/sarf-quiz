@@ -142,7 +142,8 @@ extension ChartShape {
 }
 
 /// Whether the past verb's attached subject pronoun is vowelled. Where it is,
-/// the last radical takes a sukūn, so a doubled or hollow verb unfolds:
+/// the last radical takes a sukūn, so a doubled verb unfolds and a hollow one
+/// shortens:
 ///
 ///     sakin        مَدَّ  مَدَّا  مَدُّوا      قَالَ  قَالُوا
 ///     mutaharrik   مَدَدْتُ  مَدَدْنَا        قُلْتُ  قُلْنَا
@@ -199,8 +200,9 @@ extension PronounSlot {
     ///
     /// Used by: the muḍāʿaf engine, to pick a present or command stem.
     ///
-    /// FUTURE FIX: the parse card's iʿrāb row asks whether a muḍāriʿ word is
-    /// mabnī, from SarfQuiz, so this needs a public way in.
+    /// FUTURE FIX: the parse card's iʿrāb row and the nūn al-niswa tip ask
+    /// whether a muḍāriʿ word is mabnī, from SarfQuiz, so this needs a public
+    /// way in.
     var mudariEndingClass: MudariEndingClass {
         switch self {
         case .p3ms: return .murab
