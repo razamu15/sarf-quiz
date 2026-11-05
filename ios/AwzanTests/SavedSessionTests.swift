@@ -8,7 +8,7 @@ import Testing
 
 @Suite("Saved sessions")
 struct SavedSessionTests {
-    /// What started a session is saved under the kind's own raw value.
+    /// What started a session is saved under the kind's own raw value. SessionKindTests reads each back, case by case.
     @Test func theKindIsSavedAsItsRawValue() throws {
         let plan = try JSONEncoder().encode(HistoryContainer.soundVerbsPlan())
         let saved: [(SessionKind, String)] = [
@@ -18,7 +18,6 @@ struct SavedSessionTests {
         for (kind, name) in saved {
             let session = SavedSession(sessionKind: kind, plan: plan, startedAt: HistoryContainer.answeredAt)
             #expect(session.sessionKind == name)
-            #expect(SessionKind(rawValue: session.sessionKind) == kind)
         }
     }
 

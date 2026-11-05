@@ -162,8 +162,8 @@ and optionality, every link with its delete rule), `SavedVerdictTests` (each fac
 it can't apply, the granular verb type), `SavedSessionTests` (the kind as its raw value, the plan byte for byte and
 back through `restore`), `HistoryStoreTests` (in an in-memory store: a parse card is one answer and five rows, a
 column is queried by its raw value, deleting cascades), and `HistoryContainer` (the in-memory store and the sample
-words they share). In `SarfQuizTests/`: `SessionKindTests` (every kind's saved name, read back, none shared, an
-unknown name refused).
+words they share). In `SarfQuizTests/`: `SessionKindTests` (every kind's saved name, each read back as the same
+case, no name shared by a drill and a kind, an unknown name refused).
 
 ---
 
@@ -422,7 +422,11 @@ these is free to change now. After S7.1 ships, each is a migration.
 - **Built.** One string column, `sessionKind`: the drill's id, else the kind's name. `"salim"`, `"mutall"`,
   `"mazeed"`, `"custom"`, `"endless"`, `"replay"`, `"drillTheMisses"`. `SessionKind.rawValue` writes it;
   `SessionKind(rawValue:)` reads it, `nil` for a name it doesn't know. Home's hero finds every drill with one
-  comparison, `drillIDs.contains($0.sessionKind)`. A test checks no drill's id is a kind's name.
+  comparison, `drillIDs.contains($0.sessionKind)`.
+- **No drill's id may be a kind's name.** `==` on a `RawRepresentable` type compares the saved names, so a drill with
+  the id `endless` would be equal to `.endless`, and every endless session would read back as that drill. The tests
+  walk every drill in `DrillPreset.allCases`, so a drill added later is checked against the four names too, and
+  they compare each read-back case by case, not with `==`.
 - **The name.** `sessionKind`, after its type. The JS and the spec say `mode`, which here already names a response
   mode.
 - **Alternatives.**

@@ -26,7 +26,7 @@ public enum SessionKind: Hashable, Sendable {
 
 // CHOICE: saved as one string, a drill's id or the kind's own name, so one
 // comparison finds every session a Home drill started. No drill's id may be a
-// kind's name.
+// kind's name: `==` compares these strings, so two kinds saved alike would be equal.
 /// The saved form: "salim", "mutall" or "mazeed" for a drill, else "custom",
 /// "endless", "replay" or "drillTheMisses".
 ///

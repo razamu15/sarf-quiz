@@ -5,13 +5,35 @@ import Testing
 
 @Suite("Session kinds")
 struct SessionKindTests {
-    /// Every kind there is, written out by hand so a new one has to be added here.
+    /// The four kinds that are not a drill, written out by hand.
+    ///
+    /// Used by: everyKind.
+    private static let kindsThatAreNoDrill: [SessionKind] = [.custom, .endless, .replay, .drillTheMisses]
+
+    /// Every kind there is: one per drill in `DrillPreset.allCases`, so a new drill is walked too, then the four.
     ///
     /// Used by: every test below that walks the kinds.
-    private static let everyKind: [SessionKind] = [
-        .preset(.salim), .preset(.mutall), .preset(.mazeed),
-        .custom, .endless, .replay, .drillTheMisses,
-    ]
+    private static let everyKind: [SessionKind] = DrillPreset.allCases.map(SessionKind.preset) + kindsThatAreNoDrill
+
+    /// Whether two kinds are the same case. `==` can't tell: on a `RawRepresentable` it compares the saved names,
+    /// so two cases saved under one name would be equal. The switch has no default, so a new kind must be added.
+    ///
+    /// Used by: eachKindReadsBackAsTheSameCase.
+    private static func isSameCase(_ kind: SessionKind, _ other: SessionKind) -> Bool {
+        switch kind {
+        case .preset(let drill):
+            if case .preset(drill) = other { return true }
+        case .custom:
+            if case .custom = other { return true }
+        case .endless:
+            if case .endless = other { return true }
+        case .replay:
+            if case .replay = other { return true }
+        case .drillTheMisses:
+            if case .drillTheMisses = other { return true }
+        }
+        return false
+    }
 
     @Test func theThreeDrillsSavedIds() {
         #expect(DrillPreset.allCases.map(\.rawValue) == ["salim", "mutall", "mazeed"])
@@ -26,11 +48,12 @@ struct SessionKindTests {
     }
 
     @Test(arguments: everyKind)
-    func eachKindReadsBackEqual(kind: SessionKind) {
-        #expect(SessionKind(rawValue: kind.rawValue) == kind)
+    func eachKindReadsBackAsTheSameCase(kind: SessionKind) throws {
+        let readBack = try #require(SessionKind(rawValue: kind.rawValue), "\(kind.rawValue) reads back as no kind")
+        #expect(Self.isSameCase(readBack, kind), "\(kind.rawValue) reads back as \(readBack)")
     }
 
-    /// One string column holds both, so a drill's id may never be a kind's name.
+    /// One string column holds both, so a drill's id may never be a kind's name, including a drill added later.
     @Test func noTwoKindsShareASavedName() {
         let names = Self.everyKind.map(\.rawValue)
         #expect(Set(names).count == names.count)
