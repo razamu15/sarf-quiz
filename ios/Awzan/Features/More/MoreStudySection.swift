@@ -35,12 +35,20 @@ struct MoreStudySection: View {
                 Text(row.title)
                     .typeStyle(.headline)
                     .foregroundStyle(Midad.ink)
-                SegmentedRow(row.segments, selection: Binding(get: { row.selectedOption }, set: { model.choose($0, for: row) }))
+                SegmentedRow(row.segments, selection: MoreStudySection.selection(of: row, in: model))
             }
             .padding(.horizontal, Midad.space4)
             .padding(.vertical, Midad.space3)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+
+    /// A row's segmented control reads the value the row was drawn with, and a
+    /// tap saves through the model.
+    ///
+    /// Used by: Row, and MoreStudySectionTests.
+    static func selection(of row: MoreModel.SettingRow, in model: MoreModel) -> Binding<SettingOption> {
+        Binding(get: { row.selectedOption }, set: { model.choose($0, for: row) })
     }
 }
 
