@@ -9,7 +9,14 @@ import SwiftUI
 ///
 /// Midād separates with hairlines, not shadows. Only things that float over the page cast one.
 ///
-/// Used by: `.midadShadow(_:in:)`, which casts it.
+/// CHOICE: named `MidadShadow` and cast as `.midadShadow(.raised, in:)`, because
+/// SwiftUI already has a `ShadowStyle`.
+///
+/// ACCEPTED TRADE-OFF: this type and its modifier are generated with the values,
+/// so a change to how a shadow is drawn is made in ios/tools/generate-tokens.mjs.
+///
+/// Used by: `.midadShadow(_:in:)`, which casts it, and DesignSystemGallery's
+/// shadow section, which shows `.raised`, `.sheet` and `.focusRing`.
 public struct MidadShadow: Sendable {
     public let paper: [Layer]
     public let night: [Layer]
@@ -17,7 +24,7 @@ public struct MidadShadow: Sendable {
     /// One layer: the view's shape moved by `x` and `y`, grown by `spread` and
     /// blurred by `blur` (the CSS blur length), all in points.
     ///
-    /// Used by: MidadShadow.
+    /// Used by: MidadShadow, and MidadShadowModifier, which draws each one.
     public struct Layer: Sendable {
         public let x: CGFloat
         public let y: CGFloat
@@ -29,6 +36,8 @@ public struct MidadShadow: Sendable {
 
 // MARK: - The shadows
 
+// CHOICE: each colour is the hex tokens.json writes, even where it equals a named
+// colour (Paper `#e0d8ca` is `Midad.line`), so a value reads the same as the file.
 public extension MidadShadow {
     /// A resting card or option: barely there, it only lifts the edge.
     ///
@@ -85,13 +94,18 @@ public extension MidadShadow {
 
 public extension View {
     /// Casts a shadow behind the view, in the shape given. Pass the view's own
-    /// outline, so the shadow follows its corners. `nil` casts none, for a view
-    /// that only lifts in some states.
+    /// outline, so the shadow follows its corners.
     ///
     ///     .midadShadow(.raised, in: RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous))
     ///
-    /// Used by: DesignSystemGallery's shadow samples, and any component that floats
-    /// over the page.
+    /// CHOICE: it casts from the shape given, as a CSS box-shadow follows the border
+    /// radius. SwiftUI's `.shadow` follows the view's pixels and has no spread, so it
+    /// can't draw the focus ring.
+    ///
+    /// CHOICE: the shadow is optional and `nil` casts none, so a view that lifts in
+    /// one state passes `isChosen ? .raised : nil`.
+    ///
+    /// Used by: DesignSystemGallery's shadow section.
     func midadShadow(_ shadow: MidadShadow?, in shape: some InsettableShape) -> some View {
         modifier(MidadShadowModifier(shadow: shadow, shape: shape))
     }
@@ -116,10 +130,12 @@ private struct MidadShadowModifier<S: InsettableShape>: ViewModifier {
                         shape.inset(by: -layers[i].spread)
                             .fill(layers[i].color)
                             .offset(x: layers[i].x, y: layers[i].y)
-                            // A CSS blur length is twice the radius SwiftUI blurs by.
+                            // ACCEPTED TRADE-OFF: a CSS blur of B is radius B / 2, taking SwiftUI's
+                            // radius as the standard deviation CSS sets at B / 2. Reasoned, not measured.
                             .blur(radius: layers[i].blur / 2)
                     }
-                    // A box-shadow is never drawn under its own box.
+                    // CHOICE: the view's own shape is cut out, as CSS never draws a box-shadow
+                    // under its box, so the shadow cannot show through a see-through view.
                     shape.fill(.black).blendMode(.destinationOut)
                 }
                 .compositingGroup()
