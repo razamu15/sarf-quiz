@@ -1,5 +1,6 @@
 // Every setting in the app, in one place. Adding one is a case in `SettingID`,
-// a row here, and a line in `Settings.entries`.
+// a row here, and a line in `Settings.entries`. A `user` one then shows on the
+// More tab, with its value type's choices, and no edit to the screen.
 
 extension Setting where Value == Bool {
     // Developer levers. All off in this version, except compareCharts.

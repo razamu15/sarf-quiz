@@ -8,6 +8,14 @@ enum Appearance: String, CaseIterable, SettingChoice {
     case system
     case paper
     case night
+
+    var choiceLabel: String {
+        switch self {
+        case .system: return "System"
+        case .paper:  return "Paper"
+        case .night:  return "Night"
+        }
+    }
 }
 
 /// The quiz lengths Settings offers.
@@ -29,6 +37,15 @@ enum QuizLengthChoice: String, CaseIterable, SettingChoice {
         case .ten:     return 10
         case .twenty:  return 20
         case .endless: return nil
+        }
+    }
+
+    var choiceLabel: String {
+        switch self {
+        case .five:    return "5"
+        case .ten:     return "10"
+        case .twenty:  return "20"
+        case .endless: return "∞"
         }
     }
 }

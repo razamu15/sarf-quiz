@@ -29,7 +29,8 @@ struct RootView: View {
     private func screen(for tab: AppTab) -> some View {
         switch tab {
         case .tables: TablesScreen(model: model.tables)
-        case .home, .practice, .more: EmptyTab(title: tab.title)
+        case .more: MoreScreen(model: MoreModel(settings: model.settings, bundle: .main))
+        case .home, .practice: EmptyTab(title: tab.title)
         }
     }
 }
