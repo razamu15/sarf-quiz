@@ -1,4 +1,4 @@
-// What a quote draws: the Arabic, then its translation between quotation marks, then the source's kind and the source, centred, with no box.
+// What a quote draws: the Arabic, then its translation between curly quotation marks, then the source's kind and the source, centred, with no box.
 
 import SwiftUI
 import Testing
@@ -16,7 +16,12 @@ struct QuoteTests {
     /// The quote draws its translation between curly marks. With no words between them,
     /// a run of spaces pushes the two marks apart, so where the two drawings differ is
     /// the marks: one well left of the middle and one well right, under the Arabic and
-    /// over the source.
+    /// over the source. How much differs is what the same two drawings of the curly marks
+    /// alone differ by, within half the gap to the straight marks'.
+    ///
+    /// CHOICE: the marks' shape is judged by their ink, against the same marks drawn here
+    /// curly and straight, not pixel by pixel, since the quote sets them among its other
+    /// lines. Within half the gap, not only nearer, so other marks (« ») fail too.
     @Test func theTranslationIsBetweenCurlyQuotationMarks() throws {
         #expect(Quote.quotation("And say: My Lord, increase me in knowledge.")
                 == "\u{201C}And say: My Lord, increase me in knowledge.\u{201D}")
@@ -25,14 +30,28 @@ struct QuoteTests {
             try RenderedView(Quote(arabic: arabic, translation: translation, sourceKind: "Qurʾān", source: source)
                 .frame(width: 360))
         }
+        let spaces = String(repeating: " ", count: 8)
         let drawn = try quote()
-        let marks = try #require(drawn.difference(from: quote(translation: String(repeating: " ", count: 8))).bounds,
-                                 "no marks drawn")
+        let marksDrawn = try drawn.difference(from: quote(translation: spaces))
+        let marks = try #require(marksDrawn.bounds, "no marks drawn")
         let arabic = try #require(drawn.difference(from: quote(arabic: "زِدْنِي")).bounds)
         let source = try #require(drawn.difference(from: quote(source: "Sūrat Ṭāhā 20:115")).bounds)
         // Eight spaces push each mark about 15pt further out than it is with none.
         #expect(marks.minX < 180 - 12 && marks.maxX > 180 + 12, "\(marks)")
         #expect(arabic.maxY < marks.minY && marks.maxY < source.minY, "\(arabic) \(marks) \(source)")
+
+        // The same two drawings of a pair of marks alone, in the translation's style.
+        func pair(_ open: String, _ close: String) throws -> CGFloat {
+            func line(_ between: String) throws -> RenderedView {
+                try RenderedView(Text("\(open)\(between)\(close)".bidiIsolated).typeStyle(.reading)
+                    .foregroundStyle(Midad.inkMuted).frame(width: 360))
+            }
+            return try line("").difference(from: line(spaces)).area
+        }
+        // The curly pair differs by about 74 square points, the straight pair by 65.
+        let (curly, straight) = (try pair("\u{201C}", "\u{201D}"), try pair("\"", "\""))
+        #expect(abs(marksDrawn.area - curly) < abs(curly - straight) / 2,
+                "the quote's marks \(marksDrawn.area), curly \(curly), straight \(straight)")
     }
 
     /// The translation is drawn in muted ink; an empty one leaves only its two marks.
