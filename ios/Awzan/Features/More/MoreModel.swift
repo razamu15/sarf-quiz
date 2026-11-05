@@ -4,7 +4,7 @@
 import Foundation
 
 // CHOICE: a struct with no state, made again each time the More tab draws, not
-// a class the app model keeps. It becomes one when the tab has state to keep.
+// an observable class. It becomes one when the tab has state to keep.
 
 /// The settings rows, read from the settings table, and the one way to change
 /// them; the licences and the version, read from the app's bundle.
@@ -16,8 +16,7 @@ import Foundation
 /// It holds no state of its own. A row is read from the settings each time the
 /// screen draws, so what it shows is always what is saved.
 ///
-/// Used by: RootView (makes one for the More tab), the More screen and its
-/// sections.
+/// Used by: AppModel.more (for the More tab), the More screen and its sections.
 @MainActor
 struct MoreModel {
     let settings: Settings
