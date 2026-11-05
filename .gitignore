@@ -7,3 +7,6 @@ ios/**/.build/
 ios/**/.swiftpm/
 ios/**/xcuserdata/
 ios/DerivedData/
+
+# Worktrees made by Claude sessions and sprint agents.
+.claude/worktrees/
