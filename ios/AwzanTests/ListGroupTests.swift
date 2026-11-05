@@ -1,4 +1,4 @@
-// What a list group draws: a bordered raised box, with one hairline between each two rows and none after the last.
+// What a list group draws: a bordered raised box, with one hairline across between each two rows and none after the last.
 
 import SwiftUI
 import Testing
@@ -28,6 +28,18 @@ struct ListGroupTests {
         }
         // The border is the last 1pt; the 1pt above it is the last row's own.
         #expect(three.pixel(at: CGPoint(x: 300, y: three.size.height - 1.5)) == raised)
+    }
+
+    /// Each hairline runs the row's full width: it is there just inside the border at
+    /// the left and at the right, as well as in the middle.
+    @Test func eachHairlineRunsTheRowsFullWidth() throws {
+        let one = try RenderedView(ListGroup { row("Sound verbs") }.frame(width: 360))
+        let two = try RenderedView(ListGroup { row("Sound verbs"); row("Weak verbs") }.frame(width: 360))
+        let line = try RenderedView.swatch(Midad.line)
+        // The border is the outer 1pt on each side; the 1pt inside it is the hairline's.
+        for x in [1.5, 180, 358.5] {
+            #expect(two.pixel(at: CGPoint(x: x, y: one.size.height + 0.5)) == line, "no hairline at x \(x)")
+        }
     }
 
     @Test func theGroupIsARaisedBoxBorderedInLine() throws {
