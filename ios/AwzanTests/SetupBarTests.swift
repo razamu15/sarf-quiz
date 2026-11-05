@@ -1,4 +1,4 @@
-// What the setup bar draws: a tick per live kind or the nothing line, a semibold label and a reason per retired kind, the count's place, the small length row, Start, and their order.
+// What the setup bar draws: a tick per live kind or the nothing line, a semibold label and a lighter reason per retired kind, the count's place, the small length row, Start, and their order.
 
 import SwiftUI
 import Testing
@@ -106,23 +106,33 @@ struct SetupBarTests {
         #expect(lines[0].maxY < lines[1].minY && lines[1].maxY < lines[2].minY, "\(lines)")
     }
 
-    /// A retired kind's label is semibold, heavier than its reason: its ink is nearer
-    /// the same word drawn in semibold than in the caption's own weight.
+    /// A retired kind's label is semibold and its reason is not. The label's ink is the
+    /// same word's drawn here in semibold, and the reason's is the same words' drawn in
+    /// the caption's own weight, each within half the gap between the two weights.
     ///
-    /// CHOICE: a weight is judged against the same word drawn here at each weight, not
-    /// against a fixed amount of ink, which a change of font would move.
-    @Test func aRetiredKindsLabelIsSemibold() throws {
+    /// CHOICE: a weight is judged against the same words drawn here at each weight, not
+    /// against a fixed amount of ink, which a change of font would move. Within half the
+    /// gap, not only nearer, so a third weight (a bold label) fails too.
+    @Test func aRetiredKindsLabelIsSemiboldAndItsReasonIsNot() throws {
         // With no reason, only the label differs, and where the dash after it sits.
         let labelInk = try bar(retired: [RetiredQuestionKind("Voice", reason: "")]).area(of: Midad.inkMuted)
             - bar(retired: [RetiredQuestionKind("", reason: "")]).area(of: Midad.inkMuted)
-        func voice(_ weight: Font.Weight?) throws -> CGFloat {
-            try RenderedView(Text("\(Text("Voice").fontWeight(weight))").typeStyle(.caption)
+        // With the label kept, only the reason differs.
+        let reasonInk = try bar(retired: [Self.voice]).area(of: Midad.inkMuted)
+            - bar(retired: [RetiredQuestionKind("Voice", reason: "")]).area(of: Midad.inkMuted)
+        func ink(_ words: String, _ weight: Font.Weight?) throws -> CGFloat {
+            try RenderedView(Text("\(Text(words).fontWeight(weight))").typeStyle(.caption)
                 .foregroundStyle(Midad.inkMuted).background(Midad.raised)).area(of: Midad.inkMuted)
         }
-        let (semibold, captionWeight) = (try voice(.semibold), try voice(nil))
-        #expect(semibold > captionWeight, "semibold \(semibold), the caption's weight \(captionWeight)")
-        #expect(abs(labelInk - semibold) < abs(labelInk - captionWeight),
-                "label \(labelInk), semibold \(semibold), the caption's weight \(captionWeight)")
+        // `Voice` is about 79 square points in semibold and 67 in the caption's weight;
+        // the reason is 338 and 286.
+        let label = (semibold: try ink("Voice", .semibold), captionWeight: try ink("Voice", nil))
+        let reason = (semibold: try ink(Self.voice.reason, .semibold), captionWeight: try ink(Self.voice.reason, nil))
+        #expect(label.semibold > label.captionWeight && reason.semibold > reason.captionWeight, "\(label) \(reason)")
+        #expect(abs(labelInk - label.semibold) < (label.semibold - label.captionWeight) / 2,
+                "label \(labelInk), \(label)")
+        #expect(abs(reasonInk - reason.captionWeight) < (reason.semibold - reason.captionWeight) / 2,
+                "reason \(reasonInk), \(reason)")
     }
 
     /// The length row is the small segmented row: the chosen length is a segment as
