@@ -10,6 +10,7 @@
 		1A00000000000000000014 /* SarfCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1A00000000000000000012 /* SarfCore */; };
 		1A00000000000000000015 /* SarfQuiz in Frameworks */ = {isa = PBXBuildFile; productRef = 1A00000000000000000013 /* SarfQuiz */; };
 		1A00000000000000000036 /* SarfCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1A00000000000000000035 /* SarfCore */; };
+		1A00000000000000000038 /* SarfQuiz in Frameworks */ = {isa = PBXBuildFile; productRef = 1A00000000000000000037 /* SarfQuiz */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +70,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1A00000000000000000036 /* SarfCore in Frameworks */,
+				1A00000000000000000038 /* SarfQuiz in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -139,6 +141,7 @@
 			name = AwzanTests;
 			packageProductDependencies = (
 				1A00000000000000000035 /* SarfCore */,
+				1A00000000000000000037 /* SarfQuiz */,
 			);
 			productName = AwzanTests;
 			productReference = 1A00000000000000000021 /* AwzanTests.xctest */;
@@ -417,6 +420,10 @@
 		1A00000000000000000035 /* SarfCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SarfCore;
+		};
+		1A00000000000000000037 /* SarfQuiz */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SarfQuiz;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
