@@ -278,6 +278,101 @@ appearance and settle wait.
 - Writer: the `--check` work took `generate-tokens.mjs` to 415 lines. `839624a` moves the CSS readers out, which
   brings it to 376.
 
+### Final pass, on `3781647`
+
+**Verdict: pass. Every break that got through before now fails a test, and the gates pass.** Three small new
+findings are below, all low. I changed no code.
+
+**Gates, re-run by me:**
+
+- Token test, on its own: 5 of 5 pass. `generate-tokens.mjs --check` printed `up to date`.
+- App tests, through `agent-app-test.sh`: the token test ran first (5 pass), then 108 tests in 7 suites passed,
+  `** TEST SUCCEEDED **`.
+- Ran the generator twice. Both runs printed `colours 20 · type 16 · metrics 15 · shadows 3`. The 27 files under
+  `Assets.xcassets` and `Tokens/` have the same `shasum` before and after, and `git status` stayed clean.
+  `git diff ea31643..HEAD` on `Resources`, `MidadColor`, `MidadType`, `MidadMetrics`, `TypeStyle`, `RootTiles`,
+  `WordBar`, `ios/Packages`, `web-prototype` and `design` is empty.
+- `--check` by hand: a hand edit to `MidadShadow.swift` plus an extra `old.colorset` printed both as `STALE` and
+  exited 1.
+- With a hand-edited `MidadShadow.swift`, `agent-app-test.sh` exits 1 at the token test, before it builds anything.
+  So a stale token now fails gate 1.
+- Shot test, `agent-gallery-shot.test.sh`: 3 of 3 `ok`, in 19 s.
+- Screenshots of the shadow page, re-shot on the final tree. Paper:
+  `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-prep-design/checker2/shadow-light.png`. Night:
+  `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-prep-design/checker2/shadow-dark.png`. Both show the raised
+  edge, the sheet's hairline and soft shadow, and the focus ring. The Night ring is light. The simulator's appearance
+  was `light` after every run.
+- Package tests, which this unit doesn't touch: SarfCore passed 234 tests in 48 suites, and SarfQuiz passed 45 in 7.
+
+**The breaks that got through before, re-run.** One at a time, each put back with `git checkout`. `git status` was
+clean after all of them.
+
+| # | Break | Caught by now |
+|---|---|---|
+| 1 | `tokens.json`: shadow-raised Paper `0 1px` → `0 3px`, not regenerated | token test: *every committed token file is what the generator writes* |
+| 3 | Generator: Paper and Night swapped | token test, the same |
+| 4 | Generator: drop `.reversed()` | token test, the same |
+| 5 | Generator: blur not halved | token test, the same |
+| 6 | `css-values.mjs`: spread is 1 when CSS leaves it out | token test: the same, plus *a layer with no spread has spread 0* and *layers keep their CSS order* |
+| 7 | `css-values.mjs`: the parser returns a zero layer instead of throwing | token test: *a layer it cannot read is refused, not guessed* |
+| 8 | Hand edit to `MidadShadow.swift` (opacity 0.059 → 0.159) | token test: *every committed token file…*, and `agent-app-test.sh` stops there |
+| 9 | `.bench(id)` shows every bench except that id | app tests: `eachPageShowsWhatItNames`, `noPageIsBlank` |
+| 10 | The `components` page is dropped | app tests: `eachNameAsksForItsPage`, `noPageIsBlank` |
+| 11 | The shadow section is dropped from the body | build error: `switch must be exhaustive` |
+| 13 | Bench id `tables-components` → `tables` | app tests: `pageNamesArePinned` and three more |
+| 14 | Shot script: the `lockf` re-exec is dropped | shot test: *it went ahead while another run held the lock*. I held the real lock around this run. |
+| 15 | Shot script: the app-alive check is dropped | shot test: *a page the gallery doesn't know exited 0* |
+| new | A second bench pasted with the same id | app tests: `noTwoPagesShareAName`, `eachPageShowsWhatItNames` |
+| new | The shadow section still listed but drawing `EmptyView()` | **Nothing.** The card already says so under *Not checked*. Only a screenshot shows it. |
+| new | `staleTokenFiles` returns `[]` | **Nothing.** Token test passes. See new finding A. |
+| new | `staleTokenFiles` ignores files no token makes (drops `extra`) | **Nothing.** See new finding A. |
+
+Breaks 14 and 15 fail a test, but no gate runs that test. That is the last row under *Choices to veto*.
+
+**Status of each finding:**
+
+1. **Fixed** (`bdd43c0`, wiring). `--check` exists, the token test runs the same check, and `agent-app-test.sh` runs
+   the token test first. Breaks 1, 3, 4, 5, 6 and 8 now fail gate 1.
+2. **Fixed** (`bdd43c0`, `839624a`). Nine refusals are pinned, and break 7 fails them in `css-values.mjs`.
+3. **Fixed** (`dddc4b1`, `4d50f1d`, `d45858f`). The eleven choices I listed are now `CHOICE:` or
+   `ACCEPTED TRADE-OFF:` comments where they apply. The blur says "Reasoned, not measured". `CHOICE:` is a new marker:
+   before this unit the code used only `ACCEPTED TRADE-OFF:` and `FUTURE FIX:`. If other units should use it too, it
+   belongs in `CHECKLIST.md`. Six rows added to the card in this round are not all named in the code: see new finding B.
+4. **Fixed** on the card. `RootTiles.swift:105` is radius 1 and `WordBar.swift:98` is radius 2, as the card now says.
+   One addition for D3-0: "should look the same" holds in Paper only. In Night both components change, because today's
+   hand-drawn shadow is `Midad.ink` at 6% (a faint light glow), and the token's Night layer is a hard black line at 35%.
+5. **Fixed** (`dddc4b1`). The made-up call site is gone, and `MidadShadow` names the gallery's shadow section.
+6. **Fixed** (`4d50f1d`, wiring). `DesignSystemGalleryTests` pins the names, rejects a repeated id, and finds a blank
+   page. Breaks 9, 10 and 13 and the pasted id fail it, and break 11 is a build error. The writer's answer holds: the
+   shot script still can't tell a blank page itself, and a section that draws `EmptyView()` gets through.
+7. **Fixed** (`d45858f`). The `FUTURE FIX:` for the page that can't scroll is in `agent-gallery-shot.sh`. The other
+   deferred problem, untested shadow values, is solved by finding 1, so it needs no `FUTURE FIX`.
+8. **Answered.** The header of `agent-gallery-shot.sh` is fixed. `agent-app-test.sh` belongs to the orchestrator, so
+   the writer left its header alone. That holds.
+
+**New findings, all low:**
+
+- **A. The stale check itself is untested** (items 25 and 30). If `staleTokenFiles` returns `[]`, or stops listing
+  files no token makes, the token test still passes, so every later stale token would get through gate 1. The test only
+  runs it against a tree that is already up to date. Three cases need no disk changes: pass the generated map with one
+  text changed, with a path that doesn't exist, and with one real colour set removed, and expect each to be listed.
+- **B. Four of the new choices are not named in the code** (item 22): `Page.everything` for an unset `AWZAN_GALLERY`,
+  the `fatalError` for an unknown name, the gallery test pinning only today's names, and the shot test being run by
+  hand. Each has a plain comment nearby, but none is marked as a choice. The wiring row and the move to
+  `css-values.mjs` have no natural place in the code, which is fine.
+- **C. Three doc comments have no `Used by:`** (item 19): `DesignSystemGallery.TokenSection`, `Page.init?(named:)` and
+  `Page.names`.
+
+**Scope.** Every commit touches only this unit's files, except the `wiring:` commit (`agent-app-test.sh` +3 lines,
+the new `DesignSystemGalleryTests.swift`) and the orchestrator's `30ecde0`. Three new files sit beside listed ones in
+`ios/tools`: `css-values.mjs`, `generate-tokens.test.mjs` and `agent-gallery-shot.test.sh`. They are new files, and no
+shared file was edited outside the wiring commit, but they are not on the brief's list, so you may want to confirm
+them. No file is over 400 lines (generator 376, gallery 247). The project picks up the new test file with no
+`project.pbxproj` change.
+
+**Checklist items checked:** 1, 2, 4, 7, 8, 10, 11, 12, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30 and
+31, on the code since `812ca1f`. Items 3, 5, 6, 9, 13, 14, 15 and 26 don't apply, for the same reasons as before.
+
 ## Wiring
 
 One `wiring: prep-design` commit, the last on the branch, with two changes outside this unit's list.
