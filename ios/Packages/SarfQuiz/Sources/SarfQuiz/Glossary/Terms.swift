@@ -129,13 +129,36 @@ extension VerbForm {
         }
     }
 
+    /// A form named by its numeral, in English only.
+    ///
+    ///     ii   Form II
+    ///
+    /// Used by: the write-the-word and pick-the-derivative pills, the which-form
+    /// options (beside fullName's Arabic), the parse card's explanation, the
+    /// answer sheet's chart label, the Tables chart line.
+    public var name: String {
+        switch self {
+        case .i:    return "Form I"
+        case .ii:   return "Form II"
+        case .iii:  return "Form III"
+        case .iv:   return "Form IV"
+        case .v:    return "Form V"
+        case .vi:   return "Form VI"
+        case .vii:  return "Form VII"
+        case .viii: return "Form VIII"
+        case .ix:   return "Form IX"
+        case .x:    return "Form X"
+        }
+    }
+
     /// A form's full name, where there is room for it: the bāb named by its
     /// maṣdar.
     ///
     ///     ii   Form II (tafʿīl)   بَابُ التَّفْعِيل
     ///
-    /// Used by: the Tables header, the drills' titles, the which-form options,
-    /// the parse card's explanation ("Form II (tafʿīl) takes no bāb").
+    /// Used by: the drills' titles, the parse card's explanation when the form
+    /// has no bāb ("Form II (tafʿīl) takes no bāb"), the which-form options and
+    /// the derived questions' explanations (its Arabic).
     public var fullName: Term {
         switch self {
         // CHOICE: Form I's Arabic is kept unvowelled; the other nine are vowelled.

@@ -88,6 +88,20 @@ struct TermsTests {
         }
     }
 
+    /// The design's pills read Form I and Form X (PromptCard); the which-form
+    /// options give Form N beside the Arabic name (questions.md).
+    @Test func formNames() {
+        let expected: [VerbForm: String] = [
+            .i: "Form I", .ii: "Form II", .iii: "Form III", .iv: "Form IV", .v: "Form V",
+            .vi: "Form VI", .vii: "Form VII", .viii: "Form VIII", .ix: "Form IX", .x: "Form X",
+        ]
+        #expect(VerbForm.allCases.count == expected.count)
+        for form in VerbForm.allCases {
+            #expect(form.name == expected[form], "\(form)")
+            #expect(form.fullName.english.hasPrefix("\(form.name) ("), "\(form)")
+        }
+    }
+
     @Test func formFullNames() {
         let expected: [VerbForm: Term] = [
             .i: Term("Form I (mujarrad)", "الثلاثي المجرد"),
@@ -176,6 +190,7 @@ struct TermsTests {
         #expect(distinct(VerbTypeGroup.allCases.map(\.term)))
         #expect(distinct(VerbForm.allCases.map(\.term)))
         #expect(distinct(VerbForm.allCases.map(\.fullName)))
+        #expect(Set(VerbForm.allCases.map(\.name)).count == VerbForm.allCases.count)
         #expect(distinct(DerivedNounType.allCases.map(\.term)))
         #expect(Set(Tense.allCases.map(\.translation)).count == Tense.allCases.count)
         #expect(Set(DerivedNounType.allCases.map(\.translation)).count == DerivedNounType.allCases.count)
