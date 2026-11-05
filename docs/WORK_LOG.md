@@ -7,6 +7,19 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-05 — Wave 1
+
+- **Ten units and two skeletons built in parallel**, each written, checked with deliberate breaks, fixed and rechecked. Units that
+  failed a recheck got a second fix round.
+- **Engines:** hamza seating, then mahmūz, muḍāʿaf and ajwaf. All four now answer from their own engines, with zero
+  difference from the corpus. Mithāl and nāqiṣ still come from the corpus.
+- **App:** the shared design pieces, the answer components, the glossary and English meanings, and the More tab.
+- **Two more skeletons** for you to read: the pool, axes and rules, and saved records.
+- **On the staging branch `merge-1`:** eight units and both skeletons. All gates pass (SarfCore 361, SarfQuiz 176, app
+  302, JS 502).
+- **Still in a fix round:** the quiz components (d3b) and the Practice and Home components (d3c), one weak test each.
+- **The merge windows are stopped**, at your word, until you have read. `max` is still at Wave 0.
+
 ## 2026-11-04 (evening) — Wave 0
 
 - **You approved the plan** with all three picks. Sprint work now lives on branch `max`, in `.claude/worktrees/max`.

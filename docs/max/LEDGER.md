@@ -39,5 +39,26 @@ Your decisions. Every agent brief carries these.
 | 15 | prep-design | Shadows are generated into `MidadShadow.swift` and cast with `.midadShadow(.raised, in: shape)`, from the shape, as a CSS box-shadow does | SwiftUI's `.shadow(color:radius:x:y:)`, which can't draw the focus ring | yes — D3-0 and every component with a shadow | `MidadShadow.swift` | |
 | 16 | prep-design | A CSS blur of B becomes a SwiftUI radius of B / 2. Reasoned, not measured. | radius B, as `WordBar`'s hand-drawn shadow uses | yes — D3-0, which measures it | `MidadShadow.swift` | |
 | 17 | skeleton-qa | Twenty choices, from the typed option key to Results' vocabulary. They are the skeleton page's *Decisions* section: read them there. | — | yes — the whole quiz | `docs/max/skeletons/question-and-answer.md` | |
+| 18 | r3a | `seatHamzas` takes and returns `String`. An engine with no word doesn't call it. | `String?` in and out, as the JS has it | yes — R3, R4, R6 | `HamzaSeating.seatHamzas(_:)` | |
+| 19 | r3a | The JS name `seatHamzas` is kept, under a `HamzaSeating` enum | `HamzaSeating.seat(_:)` | yes — R3, R4, R6 | `HamzaSeating.swift` | |
+| 20 | d3-0 | An answer's look depends on the surface it sits on: its fill, ink and shadow, as the CSS draws them | one look per state, as the spec's table has it | yes — D3a | `AnswerState.fill(on:)` | |
+| 21 | d3-0 | The untouched state is `untouched` | `none`, as the spec writes it, which reads as `Optional.none` | yes — D3a | `AnswerState.untouched` | |
+| 22 | d3-0 | `AnswerState` turns right-and-picked into a state: `graded(isPicked:isRight:)`, `ungraded(isPicked:)` | the quiz model works out the four cases itself | yes — S4.10 | `AnswerState` | |
+| 23 | d3-0 | One `VerdictMark` for every ✓ and ✕, with its colour | a symbol and a colour at each use | yes — D3a, D3b | `VerdictMark.swift` | |
+| 24 | d3-0 | `SignText` marks a `Set<Int>` of letter positions. A position past the end marks nothing. The tint is `SignStyle.lettersOnTint`. | a list of ranges; the diff draws its own tint | yes — D3b | `SignText`, `SignStyle` | |
+| 25 | d3-0 | A regular segment has the design's 8pt side padding, and the whole segment takes the tap | Tables' segments as they were, where only the text took the tap | yes — Tables | `SegmentedRow` | |
+| 26 | d3a | The views are `AnswerOptionButton` and `AxisGroup`, because SarfQuiz already has `AnswerOption` and `AxisRow` | the brief's names, with `SarfQuiz.` written before the models | yes — the quiz screen | those files | |
+| 27 | d3a | One `Chip` with two roles, `.choosing` and `.answering` | a separate `AnswerChip` view | yes — the parse card | `ChipRole` | |
+| 28 | d3a | The design system has its own `AnswerPicking` (`one`, `many`). The screen maps SarfQuiz's `SelectionRule` onto it. | `showsTickBox: Bool` | yes — the parse card, the options | `AnswerPicking.swift` | |
+| 29 | d3a | A chosen chip that is disabled is faint and dashed, not filled, and keeps its select border | keep the select fill, which hides its faint label | yes — Practice's iʿrāb row | `ChipRole.fill` | |
+| 30 | d3a | `AxisLevel` (`.top`, `.under`) and `AxisStack` are shared by the parse card and ChartScope. `AxisGroup` takes an optional hint. | `isUnder: Bool`; each screen writes its own stack | yes — the parse card, ChartScope | `AxisLevel.swift`, `AxisStack.swift` | |
+| 31 | d3a | `ParseAxes` takes plain rows. Each chip carries `isPicked` and its own tap. The screen passes a row's note. | generic ids with a picked set per row | yes — the parse card | `ParseRow`, `ParseChip` | |
+| 32 | d3a | The screen owns the typed field's focus and its `…` placeholder. `TypedAnswerField.canCheck(_:)` is the one blank-word rule, and Check uses it too. | the field focuses itself; the quiz model ignores a blank Return | yes — the quiz screen | `TypedAnswerField` | |
+| 33 | s4-1 | The particle table lives in SarfCore. Its English, and all of `MeaningService`, live in SarfQuiz, because SarfCore has no display text. | both in `SarfCore/Meaning`, as `TECHNICAL_PLAN` places them | yes — S4's meaning builder | `GoverningParticle.swift`, `Meaning/` | |
+| 34 | s4-1 | "Form II" is `VerbForm.name`, typed out for each form | built from the saved id as `"Form \(rawValue)"` | yes — the builders and pills | `VerbForm.name` | |
+| 35 | s8a | `AWZAN_TAB` opens a tab by name: `home`, `practice`, `tables` or `more`. Any other name stops the app. | raw values on `AppTab` | yes — the screenshot script | `AppRoot.launchName(of:)` | |
+| 36 | skeleton-records | Twenty choices, from one index row per answer to keeping `endedAt`. They are the skeleton page's section f: read them there. | — | yes — S7.1 + 7.3 | `docs/max/skeletons/saved-records.md` | |
+| 37 | skeleton-pool | Twenty choices, from who owns derived nouns to the internal memberwise init. They are the skeleton page's section f: read them there. | — | yes — S3.1–3.3 | `docs/max/skeletons/pool-axes-and-rules.md` | |
 
-**On their cards, built on by nothing:** prep-engines 1 · prep-app 6 · prep-design 13.
+**On their cards, built on by nothing:** prep-engines 1 · prep-app 6 · prep-design 13 · r3a 4 · r3 6 · r2 10 · r5 12 ·
+s4-1 17 · s8a 17 · d3-0 16 · d3a 16.
