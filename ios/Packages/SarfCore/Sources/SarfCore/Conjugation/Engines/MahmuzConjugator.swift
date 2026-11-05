@@ -48,6 +48,8 @@ struct MahmuzConjugator: VerbTypeConjugator {
 
     /// The same templates as sālim's, with the same seating pass: قَارِئ, مَقْرُوء,
     /// آخِذ and مُؤَكِّل.
+    ///
+    /// Used by: ConjugationService, through `engines`.
     func derivedNoun(root: Root, form: VerbForm, type: DerivedNounType) -> String? {
         if MahmuzGrammar.unwrittenForms[root.key]?.contains(form) == true { return nil }
         return MahmuzGrammar.nounStems(for: form)[type].map {

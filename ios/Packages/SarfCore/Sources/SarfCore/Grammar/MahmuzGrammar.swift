@@ -1,7 +1,7 @@
 // The mahmūz tables: sālim's stems, endings and nouns, and two tables of its own.
 //
-// Written one row to a line, in the order of mahmuz-grammar.js, so each row
-// reads against it. Each stem row names the mahmūz verbs that use it.
+// Written one row to a line, Form I to Form X, and each stem row names the
+// mahmūz verbs that use it.
 
 /// The mahmūz tables. A mahmūz root is a sound root whose hamza is written on a
 /// different carrier depending on its neighbours, so every stem, ending and noun
@@ -72,8 +72,7 @@ enum MahmuzGrammar {
     /// A list, not a rule: أَذِنَ has the same pattern and keeps its hamza
     /// (اِئْذَنْ). These three are the list every handout gives.
     ///
-    /// أَمَرَ keeps its hamza after a word in front of it (وَأْمُرْ). The app
-    /// builds words, not phrases, so it gives مُرْ.
+    /// The command on its own: مُرْ, where after وَ it is وَأْمُرْ.
     ///
     /// Keyed by the root's letters joined, its `key`.
     ///
