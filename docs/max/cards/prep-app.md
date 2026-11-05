@@ -101,6 +101,99 @@ measured. `docs/max/MAP.md` was not regenerated, because `docs/` is not this uni
 
 ## Checker found
 
+*By the checker, on `572b52a`. Nothing in the code was changed.*
+
+**Gates, run again by the checker.** All match the card.
+
+- SarfQuiz: 47 tests in 8 suites pass, 1 known issue (the deliberate missing fixture). 45 before: a count of
+  `@Test` in the other five files gives 45.
+- SarfCore: 234 tests in 48 suites pass.
+- App, through `agent-app-test.sh`: 103 tests in 7 suites pass, `** TEST SUCCEEDED **`. The new test ran and passed.
+  102 before: a count of `@Test` in the other five files gives 102.
+- `xcodebuild -list` reads the project: targets `Awzan` and `AwzanTests`, schemes `Awzan`, `SarfCore`, `SarfQuiz`.
+  `plutil -lint` says OK.
+- After all the breaks, `git status --short` is empty, as it was before. All gates were run again and pass.
+
+**Findings**, most serious first.
+
+1. **Medium: nothing checks the link.** If the link is removed, every gate stays green. That holds for the whole
+   removal (break 1, also on a fresh build folder), for a build file pointing at a missing ID (break 3), and for
+   only the product dependency removed (break 16). It also holds with the debug dylib off
+   (`ENABLE_DEBUG_DYLIB=NO`). `SavedPlanReplayTests` is a real test, but it does not prove the link. The card says
+   this under *Proof* ("states the dependency rather than enabling it"), but *Needs the owner* says "Nothing". The
+   owner should choose one of these:
+   - (a) Accept that the link is a declaration that nothing tests, and say so under *Leaves for later*. For
+     example: `SarfCore`'s link is load-bearing (break 4 lost it and the test bundle failed to link). `SarfQuiz`'s
+     is not.
+   - (b) Add an app test that SarfQuiz loads as its own framework. That pins a build detail, not a domain fact.
+   - (c) Add a project check in a script that `AwzanTests` lists `SarfQuiz`.
+2. **Low: a resource break can hide in an incremental build.** With `.copy` changed to `.process` (break 6), the
+   first run passed, because the old `Fixtures/README.md` was still in `.build`. The break failed only after the
+   test bundle was deleted. The same goes for a fixture taken out of the folder: it stays in the built bundle until
+   a clean build. This is worth one line in the README or under *Leaves for later*.
+3. **Low: `sourceLocation` is not tested.** If `Fixture.data` stops passing it on (break 10), the failure points at
+   `Fixture.swift` and no test notices. `aMissingFixtureFailsTheTest` could also match
+   `issue.sourceLocation?.fileName == "FixtureTests.swift"`.
+4. **Low: a choice has no comment where it applies (item 22).** `SavedPlanReplayTests` compares
+   `dropped.map(\.axis)` and `dropped.map(\.value)` instead of `DroppedChoice` values. The card gives the reason
+   (the init is internal), but the test has no comment saying so. A reader will wonder why.
+5. **Low, not this unit's: the header of `SarfQuiz/Package.swift` is stale.** It still says SarfQuiz "holds only the
+   names the screens label things with (Glossary)". `Models/` arrived with S2.1. This unit edited the file but left
+   the header alone, and the header is not logged anywhere.
+6. **Note: a file outside the brief changed.** That is `ios/tools/agent-app-test.sh`, in commit `3113731`. It is
+   the orchestrator's commit, titled `infra:`, not `wiring:`. It is byte-identical to `max` at `45e0ac3` (`git diff
+   max HEAD` on the file is empty), so it drops out on rebase. Every other changed file is on the brief's list, or
+   is this card.
+
+**Breaks.** Each was made one at a time, run, then undone with `git checkout`.
+
+| # | break | caught by |
+|---|---|---|
+| 1 | pbxproj back to `ea31643` (the whole link removed), also tried with a fresh build folder | **NOT CAUGHT** |
+| 2 | `…37`'s `productName = SarfQuizz` | the app build: "Missing package product 'SarfQuizz'" |
+| 3 | build file `…38` points at the missing ID `…39` | **NOT CAUGHT** |
+| 4 | `…37` renamed to `…35` everywhere, colliding with SarfCore's ID | the app build: the AwzanTests link fails (SarfCore symbols undefined) |
+| 5 | `resources:` line removed from `SarfQuizTests` | the SarfQuiz build: `Bundle.module` is not available |
+| 6 | `.copy("Fixtures")` → `.process("Fixtures")` | `theFolderIsInTheTestBundle`, but only once the stale test bundle was deleted |
+| 7 | `subdirectory: nil` | `theFolderIsInTheTestBundle` |
+| 8 | a missing file returns `Data()` | `aMissingFixtureFailsTheTest` ("Known issue was not recorded") |
+| 9 | the message drops the file name | `aMissingFixtureFailsTheTest` |
+| 10 | `sourceLocation` not passed on to `#require` | **NOT CAUGHT** |
+| 11 | `withExtension: "json"` | `theFolderIsInTheTestBundle` |
+| 12 | a found file reads as `Data()` | `theFolderIsInTheTestBundle` |
+| 13 | README's first line → `# Fixture dumps` | `theFolderIsInTheTestBundle` |
+| 14 | `QuizPlan.restore` ignores `playableTypes` (drops `offered.contains(value)`) | `aReplayLeavesOutWhatTheAppHoldsBack`, and `PlanRestoreTests` (2 tests) |
+| 15 | `ContentGate(from:)` ignores `.mahmuzVerbs` | `aReplayLeavesOutWhatTheAppHoldsBack`, `AppModelTests` (2), `SettingsTests` (1) |
+| 16 | only `…37` removed from AwzanTests' `packageProductDependencies` | **NOT CAUGHT** |
+
+Breaks 14 and 15 show the new app test is not a tautology: it fails when the replay or the gate is wrong. No break
+was caught by it alone, which is expected, since it joins two parts that each have their own tests.
+
+**Checklist items checked:** 1–31, all of them.
+
+- **Items that apply, and hold:**
+  - 1–2: a missing fixture fails the test. It is never an empty stand-in.
+  - 5: the test stores the granular `VerbType`.
+  - 6, 30: no authored or generated file was touched.
+  - 11: one type per file, named after it. Every new file name is unique in `ios/`.
+  - 12: `SarfQuiz` still imports no SwiftUI.
+  - 16: names stand alone.
+  - 18–21: every new file opens with a one-sentence comment (two of them wrap onto a second line, as
+    `AppModelTests` does). `Fixture` has `Used by:`. There is no slice, plan or decision context.
+  - 24: Swift Testing, beside the code.
+  - 27–29, 31: commits hold only their own files, and app tests ran through the script.
+- **Items 7 and 10 are waived by the brief.** `Fixture.data(named:)` wraps one lookup, which item 7 rules out, but
+  the brief asked for exactly this helper.
+- **Item 22 is finding 4. Item 25 is breaks 1, 3, 10 and 16.**
+- **Items 3–4, 8–9, 13–15, 17 and 23 have no code here that they apply to.**
+- **Item 26:** there are no parity dumps (no engine or JS change).
+- **The spec and the JS:** this is not a port, so there is no JS to read line by line. The README says what the brief
+  asks for. It adds one rule, "the script's header names the file it writes", which matches
+  `export-content.mjs`'s own header.
+- **The card against the diff:** IDs `…37` and `…38` are the next free ones after `…36`, and mirror `…35` and `…36`
+  exactly. The file table, the counts, the dynamic-framework note and the writer's three breaks (my 8, 9 and 7) all
+  match.
+
 ## Wiring
 
 None. The brief lists `project.pbxproj` and `SarfQuiz/Package.swift` as this unit's files.
