@@ -329,95 +329,90 @@ SarfQuiz were not run again: `git diff 2742c56..HEAD -- ios/Packages web-prototy
 
 ## Checker found
 
-*Written by the checker, not the writer. This is the fourth read, on `eedd05a` (its code is `e838761`), after the fix
-round for the third pass. It replaces the third pass's text. The findings keep their numbers (1–21), and each has a
-final state below. One is new: 22.*
+*Written by the checker, not the writer. This is the fifth read, on `af21ab0` (its code is `ad04ac0`), after the fix
+round for finding 22. It replaces the fourth pass's text. The findings keep their numbers (1–22), and each has a
+final state below. One is new: 23.*
 
-**Verdict: findings 20 and 21 are fixed. Finding 8, the scrim's colour, still waits for the owner. One new break goes
-uncaught (finding 22, medium), so the unit is not ready to merge yet. The fix is one test.** q4, the third pass's
-uncaught break, now fails `eachTickIsDrawnInItsFill` alone, and so do four new probes of that check. The score's two
-count tests catch six probes. But a bar whose score draws no ✓ and no ✕ passes every test. Both count tests compare
-two bars that each draw both marks, so the marks cancel out.
+**Verdict: finding 22 is fixed. Finding 8, the scrim's colour, still waits for the owner and does not block. One new
+break goes uncaught (finding 23, low), and *Not checked* does not name it, so under checklist 25 the unit is not
+ready to merge yet. One line under *Not checked*, or one test, closes it.** u7 now fails
+`theScoreDrawsBothMarks` alone, on both its expectations, and so do four new breaks one part over. But a score whose
+✓ and ✕ change places, each count keeping its own colour, passes every test (v5).
 
-**Status before and after.** `git status --short` was empty before the first break and is empty after the last.
-Each break wrote back the file's own bytes, one at a time. My one throwaway measuring test ran twice and was
-deleted. Nothing was stashed, and nothing but this card was committed.
+**Status before and after.** `git status --short` was empty before the first break and is empty after the last. Each
+break wrote back the file's own bytes, one at a time, and `git diff --quiet HEAD` held after the last. My one
+throwaway measuring test ran once and was deleted. Nothing was stashed, and nothing but this card was committed.
 
-**Gates re-run by me** on `eedd05a`. The logs are in `$TMPDIR/sprint-d3b/checker4/`.
+**Gates re-run by me** on `af21ab0`. The logs are in `$TMPDIR/sprint-d3b/checker5/`.
 
-- App tests (`agent-app-test.sh`): **242 tests in 30 suites passed**, `** TEST SUCCEEDED **`, with no warning in
-  the log (`app-test-baseline.log`). This matches the card.
-- SarfCore: 250 tests in 51 suites passed, 1 known issue. SarfQuiz: 86 tests in 14 suites passed, 1 known issue.
-  `git diff 2742c56..HEAD -- ios/Packages web-prototype` is empty, so gate 4 does not apply.
+- App tests (`agent-app-test.sh`), on clean code after the breaks: **243 tests in 30 suites passed**,
+  `** TEST SUCCEEDED **` (`app-test-clean.log`). The log's one warning is `appintentsmetadataprocessor` saying it
+  skipped. This matches the card.
+- SarfCore and SarfQuiz: not run again. `git diff 2742c56..HEAD -- ios/Packages web-prototype` is still empty, so
+  gate 4 does not apply.
 - Gate 6, `unit-files.sh` (`unit-files.log`): the same 20 files and the card in the unit's own commits, and
-  `DesignSystemGallery.swift` alone in `wiring: d3b`. This matches the brief. The fix round's two code commits
-  touch four test files: `QuizBarTests` and `PixelShare` (a `Used by:` line) for the checks in points, and
-  `QuizBarTests`, `AnswerSheetTests` and `ParadigmGridTests` for the `CHOICE:` comments. No component changed. All
-  25 commits on the branch end with the co-author line. The longest file is still `ParadigmGrid.swift`, at 304 lines.
-- Screenshots: not taken again, because no drawing changed. The second pass's shots of all ten pages in Paper and
-  Night (`$TMPDIR/sprint-d3b/checker2/shots/`) still hold.
+  `DesignSystemGallery.swift` alone in `wiring: d3b`, byte for byte the fourth pass's list, which matched the brief.
+  This round's code commit touches one file, `QuizBarTests.swift` (103 lines), and its card commit only the card.
+  All 28 commits on the branch end with the co-author line.
+- A throwaway measure (`measure-clean.log`, its source `ZZCheckerMeasureD3b5.swift.txt`): a bar scoring one right
+  and one wrong is 55 points of `correct` and 73 of `wrong` on the clean code; with u7 it is 20 and 17 (from the
+  failure messages). The test's `CHOICE:` numbers are right, and so are the card's margins (15 and 20 for
+  `correct`, 28 each side for `wrong`).
 
-**Gate 2.** 13 breaks, each made alone (`breaks.py`, one log each in `breaks/`). Each failed only the tests below.
+**The new test against the checklist.** `theScoreDrawsBothMarks` is in `QuizBarTests`, in Swift Testing (24). Its
+doc comment is one sentence and a `CHOICE:` (19, 21), and names no plan, decision id or JS (20); the numbers in it
+say where the floors came from, which 20 allows. The `CHOICE:` is a real choice, a fixed floor in points against
+naming the marks under *Not checked*, and the card has its row under *Choices to veto* (22). The name and the doc
+say no more than the test checks: it reads how much of each colour the score draws, and `VerdictMark` pairs each
+glyph with its colour (`VerdictMarkTests`). Neither claims which count each mark sits by, and v5 shows the test
+cannot see that.
+
+**Gate 2.** Six breaks, each made alone (`breaks.py`, one log each in `breaks/`), all in `QuizBar.score(_:_:)`. Each
+failed only the test below, or none.
 
 | # | break | caught by |
 |---|---|---|
-| q4 | the bar's *now* tick drawn in `ink`, as if done (uncaught last pass) | `eachTickIsDrawnInItsFill` |
-| n17 | *Back to the question* does nothing | **nothing** (answered: *Not checked* names it, with the reason) |
-| t1 | the *now* tick drawn in `fill`, as if still to come | `eachTickIsDrawnInItsFill` |
-| t2 | the *now* tick in `inkMuted` | `eachTickIsDrawnInItsFill` |
-| t3 | the *now* tick in `line` | `eachTickIsDrawnInItsFill` |
-| t4 | `QuizBarTick.fill`'s `.now` row says `ink` | `eachTickHasItsFill`, `eachTickIsDrawnInItsFill` |
-| u1 | the wrong count in `ink` | `theWrongCountIsTheOneInWrong` |
-| u2 | the wrong count in `correct` | `theWrongCountIsTheOneInWrong` |
-| u3 | the right count in `ink` | `theRightCountIsTheOneInCorrect` |
-| u4 | the two counts swapped | `theRightCountIsTheOneInCorrect`, `theWrongCountIsTheOneInWrong` |
-| u5 | the two marks swapped, the counts kept in place | `theRightCountIsTheOneInCorrect`, `theWrongCountIsTheOneInWrong` |
-| u6 | the ✕ score dropped | `theWrongCountIsTheOneInWrong` |
-| u7 | the score's ✓ and ✕ dropped, the counts kept | **nothing** (finding 22) |
+| u7 | the score's ✓ and ✕ dropped, the counts kept (finding 22) | `theScoreDrawsBothMarks`, both expectations (20 points of `correct`, 17 of `wrong`) |
+| v1 | only the ✓ dropped | `theScoreDrawsBothMarks`, the `correct` floor (20) |
+| v2 | only the ✕ dropped | `theScoreDrawsBothMarks`, the `wrong` floor (17) |
+| v3 | both marks drawn in `correct` | `theScoreDrawsBothMarks`, the `wrong` floor (17) |
+| v4 | both marks drawn in `wrong` | `theScoreDrawsBothMarks`, the `correct` floor (20) |
+| v5 | the ✓ and ✕ swapped, each count kept in its own colour (✕ beside the right count) | **nothing** (finding 23) |
 
-11 caught, n17 answered, and u7 not caught.
+Five caught, v5 not. Each of the test's two expectations catches a break the other misses (v3, v4).
 
 **New this pass (open):**
 
-22. **Medium, checklist 25 (gate 2). The endless score's ✓ and ✕ can vanish, and no test fails (u7).** The card's
-    component table says an endless bar draws "✓ n in `correct`, ✕ n in `wrong`". `theRightCountIsTheOneInCorrect`
-    and `theWrongCountIsTheOneInWrong` each compare two bars that both draw both marks, so the marks drop out of
-    the comparison. The fix round did not cause this: the old `anEndlessBarDrawsTheScoreInBothColours` passed with
-    u7 too, because the counts alone hold both colours. A throwaway measure (`measure-clean.log`,
-    `measure-u7.log`, its source `ZZCheckerMeasureD3b4.swift.txt`): a bar scoring 1 right and 1 wrong has 55 points
-    of `correct` and 73 of `wrong` on the clean code, and 20 and 17 with u7. Asking that bar for more than 40 points
-    of `correct` and more than 45 of `wrong` would catch it. (A bar with *End quiz* and no score has 6 of `wrong`.)
-    Or name it under *Not checked*, with a reason.
+23. **Low, checklist 25 (gate 2). Nothing sees which count each mark sits by (v5).** With the glyphs swapped and the
+    counts kept in their colours, the score reads ✕ beside the right count (in `correct`) and ✓ beside the wrong
+    count (in `wrong`). The colour totals are the clean bar's, so every test passes. It is low because in
+    `QuizBar.score(_:_:)` one `VerdictMark` draws both the glyph and its count's colour, so this swap needs the code
+    to name a second mark. The swap a slip would make, `score(.cross, right)`, moves the counts' colours too, and the
+    count tests catch it (u5, fourth pass). Close it with a line under *Not checked* that says so, or with a test
+    that reads where each colour sits (at one right and one wrong, `correct` left of `wrong`).
 
 **Final state of every finding.**
 
-*The three left open by the third pass:*
-
 8. (First pass, low.) The scrim is the one literal colour, `Color.black.opacity(0.14)` in `FullTablePeek.body`:
-   **open, for the owner.** It is under *Needs the owner* 1 and `FUTURE FIX, scrim token`, and it is still the only
-   literal colour in the unit. It closes when a `scrim` token is generated, which only the owner can add.
-20. The bar's *now* tick could be any colour (q4): **fixed.** `eachTickIsDrawnInItsFill` now asks for more than 50
-    points of `lineStrong` (118 on the clean code). q4 fails it alone, and so do the probes t1 to t4.
-21. Two test choices had no `CHOICE:` comment: **fixed.** The comments are at `AnswerSheetTests.bareSheet`,
-    `ParadigmGridTests.theFirstHeadIsOverTheRightColumn`, `QuizBarTests.theBarReadsLeftToRight` and
-    `ParadigmGridTests.ruledRows` (which names `ruledColumns`). The card's *where* column names the same places.
-    The comments name no plan, decision id or JS.
+   **open, for the owner.** It is under *Needs the owner* 1 and `FUTURE FIX, scrim token`. It closes when a `scrim`
+   token is generated, which only the owner can add. It does not block.
+22. The endless score's ✓ and ✕ could vanish (u7): **fixed.** `theScoreDrawsBothMarks` asks a bar scoring one right
+    and one wrong for more than 40 points of `correct` and more than 45 of `wrong` (55 and 73 on the clean code).
+    u7 fails it alone, on both expectations, and so do v1 to v4.
 
-*Earlier passes, unchanged from the third pass, since this round touched none of them:* 1–7, 9, 11–15, 17 and 19
+*Earlier passes, unchanged, since this round touched none of them:* 1–7, 9, 11–15, 17, 19, 20 and 21
 **fixed**. 10 **fixed** for the type sizes and **answered** for the literal spacings. 16 **fixed**, with n17
-**answered**: made again this pass, it still passes every test, and *Not checked* gives the reason (the app has no
-UI test target). 18 **answered**.
+(*Back to the question* does nothing) **answered**: *Not checked* names it, with the reason (the app has no UI test
+target). 18 **answered**.
 
-**The card against the diff.** Its numbers match mine: 242 tests in 30 suites, 250 in 51, 86 in 14, 20 files and
-the card, 304 lines at most. Its table of this round's breaks matches my runs: q4, s1 and s2 are my q4, u1 and u6,
-and each failed only the test it names. *Proof* says the round "adds no test": one test gave way to another, and the
-card says which. *Not checked* does not name u7, which nobody had made before this pass.
+**The card against the diff.** Its numbers match mine: 243 tests in 30 suites, u7 failing only
+`theScoreDrawsBothMarks` at 20 and 17, 55 and 73 on the clean code, `QuizBarTests` at 103 lines, 20 files and the
+card. The *Files* row for `QuizBarTests` now names the score's marks. *Not checked* does not name v5, which nobody
+had made before this pass.
 
-**Checklist items checked:** 18–25 and 27 on the fix round's diff, which is four test files and the card. The rest
-stand from the third pass (1–4, 7–13 and 16–31; 5, 6, 14 and 15 do not apply). The tests are in `AwzanTests`, in
-Swift Testing, in the file of the thing they test (24). The new comments name no plan, decision id or JS (20).
-`points(of:)`'s new `Used by:` names a real caller (19). The new private helper `endless(right:wrong:)` has no
-`Used by:`, like the other private test helpers.
+**Checklist items checked:** 18–22, 24, 25 and 27 on this round's diff, which is one test and the card (each
+commit holds only its own file). The rest stand from the earlier passes (1–4, 7–13 and 16–31; 5, 6, 14 and 15 do
+not apply).
 
 ## Wiring
 
