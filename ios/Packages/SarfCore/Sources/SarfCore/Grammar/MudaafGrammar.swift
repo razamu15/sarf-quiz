@@ -105,8 +105,10 @@ enum MudaafGrammar {
         switch form {
         case .i:
             return FormStems(
-                // Every bāb collapses to the same past: the merge takes the ʿayn's
-                // vowel, which is what told them apart.
+                // The merge drops the ʿayn's vowel, which is what tells the bābs
+                // apart, so every bāb has the same merged past: مَدَّ, مَسَّ.
+                // FUTURE FIX, Form I past by bāb: in the slots apart, bābs ia, uu
+                // and ii bring that vowel back (مَسِسْتُ), but this row gives all a fatḥa.
                 madiMalum: .madi(MadiStem(
                     sakin: "1\(F)2\(SH)",
                     mutaharrik: "1\(F)2\(F)3")),

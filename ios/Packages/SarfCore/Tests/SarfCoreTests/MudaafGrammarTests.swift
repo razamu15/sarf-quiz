@@ -133,6 +133,7 @@ struct MudaafStemTests {
     }
 
     /// Form I's past comes apart on a fatḥa whatever the bāb: مَدَدْتُ, ظَلَلْتُ.
+    /// It pins the FUTURE FIX on Form I's past by bāb, so a change there is seen.
     @Test func formIsPastComesApartOnAFatha() {
         #expect(scalars(split(stem(.i, .madiMalum))?.apart) == [0x31, F, 0x32, F, 0x33])
     }
