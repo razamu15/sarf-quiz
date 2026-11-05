@@ -1,4 +1,4 @@
-// What the stat strip holds and draws: each number in its column, the weakest row when there is one, its meter, and the empty strip.
+// What the stat strip holds and draws: each number over its words in its column, the weakest row in order when there is one, its meter, and the empty strip.
 
 import SwiftUI
 import Testing
@@ -72,20 +72,50 @@ struct StatStripTests {
         #expect(abs(filled - 0.5 * 328 * 4) < 60, "\(filled)")
     }
 
-    /// The three numbers stand in three equal columns, in the order streak, this week,
-    /// accuracy. Columns are (328 − 2 × 8) / 3 = 104pt wide and 8pt apart, inside the
-    /// card's 16pt sides, so they start at 16, 128 and 240.
-    @Test func theNumbersStandInThreeEqualColumnsInOrder() throws {
-        let blank = StatFigure("", label: "")
-        let eight = StatFigure("8", label: "")
-        let strips = [
-            StatStrip(streak: eight, thisWeek: blank, accuracy: blank, weakest: nil),
-            StatStrip(streak: blank, thisWeek: eight, accuracy: blank, weakest: nil),
-            StatStrip(streak: blank, thisWeek: blank, accuracy: eight, weakest: nil),
-        ]
-        for (strip, columnStart) in zip(strips, [16.0, 128.0, 240.0]) {
-            let figure = try #require(try RenderedView(strip.frame(width: 360)).bounds(of: Midad.ink))
-            #expect(abs(figure.minX - columnStart) < 3, "\(figure), not at \(columnStart)")
+    /// Each number stands over its words in its own column, in the order streak, this
+    /// week, accuracy. Columns are (328 − 2 × 8) / 3 = 104pt wide and 8pt apart, inside
+    /// the card's 16pt sides, so they start at 16, 128 and 240.
+    @Test func eachNumberStandsOverItsWordsInItsOwnColumn() throws {
+        func strip(column: Int, _ figure: StatFigure) throws -> RenderedView {
+            var figures = Array(repeating: StatFigure("", label: ""), count: 3)
+            figures[column] = figure
+            return try RenderedView(StatStrip(streak: figures[0], thisWeek: figures[1], accuracy: figures[2],
+                                              weakest: nil).frame(width: 360))
         }
+        for (column, columnStart) in zip(0..<3, [16.0, 128.0, 240.0]) {
+            let drawn = try strip(column: column, StatFigure("8", label: "days"))
+            // Each is found where the strip changes when it alone is changed.
+            let figure = try #require(drawn.difference(from: strip(column: column, StatFigure("9", label: "days")))
+                .bounds, "no number in column \(column)")
+            let words = try #require(drawn.difference(from: strip(column: column, StatFigure("8", label: "week")))
+                .bounds, "no words in column \(column)")
+            #expect(abs(figure.minX - columnStart) < 3, "\(figure), not at \(columnStart)")
+            #expect(abs(words.minX - columnStart) < 3, "\(words), not at \(columnStart)")
+            #expect(words.minY > figure.maxY, "the words under the number: \(figure) \(words)")
+        }
+    }
+
+    /// Under the numbers the weakest row reads down: its heading, the question's name
+    /// with its accuracy after it, then the meter.
+    @Test func theWeakestRowReadsHeadingQuestionThenMeter() throws {
+        func strip(streak: String = "5", heading: String = "Weakest question", question: String = "Iʿrāb",
+                   accuracyText: String = "58% of 40 answers", accuracy: Double = 0.58) throws -> RenderedView {
+            let weakest = WeakestQuestion(heading: heading, question: question,
+                                          accuracyText: accuracyText, accuracy: accuracy)
+            return try RenderedView(StatStrip(streak: StatFigure(streak, label: "day streak"), thisWeek: thisWeek,
+                                              accuracy: self.accuracy, weakest: weakest).frame(width: 360))
+        }
+        let drawn = try strip()
+        func part(_ changed: RenderedView) throws -> CGRect { try #require(drawn.difference(from: changed).bounds) }
+        let numbers = try part(strip(streak: "6"))
+        let heading = try part(strip(heading: "Weakest skill"))
+        let question = try part(strip(question: "Tense"))
+        let accuracyText = try part(strip(accuracyText: "58% of 41 answers"))
+        let meter = try part(strip(accuracy: 0.3))
+        #expect(numbers.maxY < heading.minY, "\(numbers) \(heading)")
+        #expect(heading.maxY < question.minY, "\(heading) \(question)")
+        #expect(question.minX < accuracyText.minX && accuracyText.minY < question.maxY,
+                "the accuracy after the name, on its line: \(question) \(accuracyText)")
+        #expect(question.maxY < meter.minY, "\(question) \(meter)")
     }
 }
