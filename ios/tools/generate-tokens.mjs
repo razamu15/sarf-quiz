@@ -6,13 +6,15 @@
 //
 // Run it again whenever tokens.json changes:
 //
-//   node ios/tools/generate-tokens.mjs
+//   node ios/tools/generate-tokens.mjs           write the files
+//   node ios/tools/generate-tokens.mjs --check   fail if a committed file is not
+//                                                what it would write
 //
 // It is not part of the Xcode build; the output is committed. TypeStyle.swift
 // (which turns a style into a font) is hand-written and not generated.
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync, realpathSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -43,20 +45,17 @@ function colorComponents(hex) {
   };
 }
 
-function writeColors() {
-  if (existsSync(join(ASSETS, 'Colors'))) rmSync(join(ASSETS, 'Colors'), { recursive: true });
-  mkdirSync(join(ASSETS, 'Colors'), { recursive: true });
-  writeFileSync(join(ASSETS, 'Contents.json'),
+function generateColors(files) {
+  files.set(join(ASSETS, 'Contents.json'),
     JSON.stringify({ info: { author: 'xcode', version: 1 } }, null, 2) + '\n');
-  writeFileSync(join(ASSETS, 'Colors/Contents.json'),
+  files.set(join(ASSETS, 'Colors/Contents.json'),
     JSON.stringify({ info: { author: 'xcode', version: 1 }, properties: { 'provides-namespace': false } }, null, 2) + '\n');
 
   const lines = [];
   for (const t of TOKENS.color.tokens) {
     const name = camel(t.name);
     const dir = join(ASSETS, 'Colors', `${name}.colorset`);
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, 'Contents.json'), JSON.stringify({
+    files.set(join(dir, 'Contents.json'), JSON.stringify({
       colors: [
         { color: { 'color-space': 'srgb', components: colorComponents(t.value.midad) }, idiom: 'universal' },
         {
@@ -90,7 +89,7 @@ function writeColors() {
     'public enum Midad {',
     '',
   ].join('\n');
-  writeFileSync(join(OUT, 'MidadColor.swift'), header + lines.join('\n') + '}\n');
+  files.set(join(OUT, 'MidadColor.swift'), header + lines.join('\n') + '}\n');
   return TOKENS.color.tokens.length;
 }
 
@@ -112,7 +111,7 @@ const FACE_BLURB = {
   sans: 'The system font. Used for interface text.',
 };
 
-function writeType() {
+function generateType(files) {
   const out = [];
   let count = 0;
   for (const group of TOKENS.type.groups) {
@@ -152,12 +151,12 @@ function writeType() {
     'public extension TypeStyle {',
     '',
   ].join('\n');
-  writeFileSync(join(OUT, 'MidadType.swift'), header + out.join('\n') + '}\n');
+  files.set(join(OUT, 'MidadType.swift'), header + out.join('\n') + '}\n');
   return count;
 }
 
 // ---------------------------------------------------------------- metrics ---
-function writeMetrics() {
+function generateMetrics(files) {
   const section = (title, note, tokens, kind) => {
     const rows = [];
     rows.push(`    // MARK: - ${title}`);
@@ -185,7 +184,7 @@ function writeMetrics() {
     'public extension Midad {',
     '',
   ].join('\n');
-  writeFileSync(join(OUT, 'MidadMetrics.swift'), header
+  files.set(join(OUT, 'MidadMetrics.swift'), header
     + section('Spacing', TOKENS.spacing.note, TOKENS.spacing.tokens, 'space') + '\n'
     + section('Radii', TOKENS.radius.note, TOKENS.radius.tokens.filter((t) => t.name !== 'radius-full'), 'radius') + '\n'
     + section('Fixed sizes', TOKENS.size.note, TOKENS.size.tokens, '') + '}\n');
@@ -198,7 +197,14 @@ function writeMetrics() {
 const SHADOW_LAYER =
   /^(-?\d+(?:px)?)\s+(-?\d+(?:px)?)\s+(\d+(?:px)?)(?:\s+(-?\d+(?:px)?))?\s+(#[0-9a-f]{6}(?:[0-9a-f]{2})?)$/i;
 
-function shadowLayers(css) {
+/**
+ * Reads one CSS box-shadow into its layers, and throws on a layer it can't read,
+ * such as `inset` or an `rgba()` colour. `"0 1px 2px #1d1a160f"` is one layer
+ * with spread 0.
+ *
+ * Used by: swiftLayers, and generate-tokens.test.mjs.
+ */
+export function shadowLayers(css) {
   // A comma always separates layers here: a colour written with rgba() would
   // fail the pattern instead of being split.
   return css.split(',').map((part) => {
@@ -226,7 +232,7 @@ function swiftLayers(theme, css) {
   return rows.join('\n');
 }
 
-function writeShadows() {
+function generateShadows(files) {
   const values = [];
   for (const t of TOKENS.shadow.tokens) {
     // `shadow-raised` becomes `raised`; `focus-ring` keeps its whole name.
@@ -325,12 +331,69 @@ function writeShadows() {
     '',
   ].join('\n');
 
-  writeFileSync(join(OUT, 'MidadShadow.swift'), header + values.join('\n') + '}\n' + modifier);
+  files.set(join(OUT, 'MidadShadow.swift'), header + values.join('\n') + '}\n' + modifier);
   return TOKENS.shadow.tokens.length;
 }
 
-mkdirSync(OUT, { recursive: true });
-console.log(`colours   ${writeColors()}`);
-console.log(`type      ${writeType()}`);
-console.log(`metrics   ${writeMetrics()}`);
-console.log(`shadows   ${writeShadows()}`);
+// ------------------------------------------------------------ the files ---
+/**
+ * Every file the generator owns, as path → text, and how many tokens of each
+ * kind went into them. Nothing is written.
+ *
+ * Used by: this script's write and `--check`, and generate-tokens.test.mjs.
+ */
+export function generateTokenFiles() {
+  const files = new Map();
+  const counts = {
+    colours: generateColors(files),
+    type: generateType(files),
+    metrics: generateMetrics(files),
+    shadows: generateShadows(files),
+  };
+  return { files, counts };
+}
+
+/**
+ * The committed files that are not what the generator writes, by repo path:
+ * changed, missing, or a colour set that no token makes. Empty when up to date.
+ *
+ * Used by: `--check`, and generate-tokens.test.mjs.
+ */
+export function staleTokenFiles(files) {
+  const differ = [...files]
+    .filter(([path, text]) => !existsSync(path) || readFileSync(path, 'utf8') !== text)
+    .map(([path]) => path);
+  const colorFolder = join(ASSETS, 'Colors');
+  const onDisk = existsSync(colorFolder)
+    ? readdirSync(colorFolder, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => join(entry.parentPath, entry.name))
+    : [];
+  const extra = onDisk.filter((path) => !files.has(path));
+  return [...differ, ...extra].map((path) => relative(REPO, path));
+}
+
+function writeTokenFiles(files) {
+  // The colour sets are written whole, so the set of a removed token goes too.
+  rmSync(join(ASSETS, 'Colors'), { recursive: true, force: true });
+  for (const [path, text] of files) {
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, text);
+  }
+}
+
+// Run as a script, not imported by the test.
+if (realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { files, counts } = generateTokenFiles();
+  for (const [kind, count] of Object.entries(counts)) console.log(`${kind.padEnd(10)}${count}`);
+  if (process.argv.includes('--check')) {
+    const stale = staleTokenFiles(files);
+    if (stale.length) {
+      console.error(`STALE: ${stale.join(', ')}\nRegenerate: node ios/tools/generate-tokens.mjs`);
+      process.exit(1);
+    }
+    console.log('up to date');
+  } else {
+    writeTokenFiles(files);
+  }
+}
