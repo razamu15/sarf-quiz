@@ -142,23 +142,48 @@ nothing in it changed.
 
 ## Checker found
 
-*Checked at `5c61a29` against base `c812716`. `git status --short` was empty before the first break and is empty
-after the last.*
+*Checked at `5c61a29` against base `c812716`, then again at `33ffe48` after the fix round. Both times `git status
+--short` was empty before the first break and empty after the last.*
 
 **Findings**
 
 | # | severity | finding | state |
 |---|---|---|---|
-| 1 | medium | **No test pins the "nothing written" rows** of `seat(for:)` and `strength(of:)`. Breaks 3 and 4 below pass every test, so gate 2 is not met. These are the rows the first choice on this card is about. The corpus can't reach them, because every hamza in it has a mark, or is decided by the letter in front. The JS gives these, for typed words: `يَسْءلُ` → `يَسْءلُ` (its own nothing against a sukūn: bare), `رَءس` → `رَأس` (nothing against a fatḥa in front), `بءَل` → `بأَل` (its own fatḥa against nothing in front). Those three pairs catch both breaks. | open |
-| 2 | low | **One worked example in the JS header is not tested:** `يَ + ءْخُذُ → يَأْخُذُ` (header lines 5 and 11). The brief asks for every one. `رَءْس → رَأْس` covers the same row, and the JS gives `يَأْخُذُ`. | open |
-| 3 | low | **`Used by:` names callers that don't exist yet.** On `HamzaSeating` and `seatHamzas` it lists three conjugators, none built. Today only `HamzaSeatingTests` calls the pass. `Templates.unmarkMaddLetters` already does the same ("Used by: MithalConjugator"), and the card says nothing calls it yet, so this may be the house convention. The owner decides. | open |
+| 1 | medium | **No test pins the "nothing written" rows** of `seat(for:)` and `strength(of:)`. Breaks 3 and 4 below pass every test, so gate 2 is not met. These are the rows the first choice on this card is about. The corpus can't reach them, because every hamza in it has a mark, or is decided by the letter in front. The JS gives these, for typed words: `يَسْءلُ` → `يَسْءلُ` (its own nothing against a sukūn: bare), `رَءس` → `رَأس` (nothing against a fatḥa in front), `بءَل` → `بأَل` (its own fatḥa against nothing in front). Those three pairs catch both breaks. | **fixed** in `7cd8787`. `nothingWrittenIsAsWeakAsASukun` holds the three pairs. I made breaks 3 and 4 again, and both fail it now (second pass below). |
+| 2 | low | **One worked example in the JS header is not tested:** `يَ + ءْخُذُ → يَأْخُذُ` (header lines 5 and 11). The brief asks for every one. `رَءْس → رَأْس` covers the same row, and the JS gives `يَأْخُذُ`. | **fixed** in `7cd8787`. `يَءْخُذُ` → `يَأْخُذُ` is in `aSukunNeverWins`, and the JS gives the same. |
+| 3 | low | **`Used by:` names callers that don't exist yet.** On `HamzaSeating` and `seatHamzas` it lists three conjugators, none built. Today only `HamzaSeatingTests` calls the pass. `Templates.unmarkMaddLetters` already does the same ("Used by: MithalConjugator"), and the card says nothing calls it yet, so this may be the house convention. The owner decides. | **answered.** The code is unchanged, and the choice is now the last row under *Choices to veto*, so the owner decides it there. The precedent is real: `Templates.swift:101` has "Used by: MithalConjugator", and no `MithalConjugator` exists yet. |
 
-- Writer: findings 1 and 2 are fixed in `7cd8787`: `nothingWrittenIsAsWeakAsASukun` (`يَسْءلُ`, `رَءس`, `بءَل`), plus
-  `شَيْء` for the sukūn row and `يَءْخُذُ` → `يَأْخُذُ` in `aSukunNeverWins`.
-- Writer: finding 3, I left the code alone. It does what `Templates.unmarkMaddLetters` already does, and it is now the
-  last row under *Choices to veto* so the owner can decide.
+**Second pass, at `33ffe48`**
 
-**The gates, re-run by me**
+- **What changed:** `7cd8787` adds 10 lines to `HamzaSeatingTests.swift`: the test `nothingWrittenIsAsWeakAsASukun`,
+  plus `يَءْخُذُ` in `aSukunNeverWins` and `شَيْء` in `aLastHamzaReadsOnlyTheLetterBeforeIt`. `33ffe48` is the card.
+  `HamzaSeating.swift` is the same as at the first pass.
+- **Against the JS:** I ran the five new pairs through the JS `seatHamzas`, and none differ. Then my script read every
+  `seated("…") == scalars("…")` pair from the test file, 39 in all, and ran each through the JS. None differ.
+- **The breaks nothing caught, made again.** One at a time, each in the five typed suites and then the corpus suite.
+  Each time I put the file back from `HEAD`, and `git status --short` was empty.
+
+  | # | break | typed suites | corpus suite |
+  |---|---|---|---|
+  | 3 | `seat(for:)`: nothing written asks for أ | fails `nothingWrittenIsAsWeakAsASukun`, 1 issue (`يَسْءلُ`) | passes |
+  | 4 | `strength(of:)`: nothing written is as strong as a ḍamma | fails `nothingWrittenIsAsWeakAsASukun`, 2 issues (`رَءس`, `بءَل`) | passes |
+  | 2 | `seat(for:)`: a sukūn asks for أ (caught before, by the corpus only) | fails `aLastHamzaReadsOnlyTheLetterBeforeIt` (`شَيْء`) | fails `everyDerivedNounIsAlreadySeated` |
+
+  Break 20 (the opening reset dropped) still changes no output, so no test can catch it. Every other break fails a
+  test now, so **gate 2 is met**.
+- **The gates, re-run:** SarfCore has 269 tests in 57 suites, all passing, with 1 known issue. SarfQuiz has 86 tests
+  in 14 suites, all passing, with 1 known issue. `agent-app-test.sh` ran 110 tests in 9 suites on Awzan Agents:
+  `TEST SUCCEEDED`, exit 0. Gate 4 still does not apply. Gate 6: `unit-files.sh` lists the same three files, and
+  there is no `wiring:` commit.
+- **The card matches the diff:** 19 tests in 6 suites, 219 lines, 269 tests in all, and the fix round's break table
+  is the same as mine.
+- **Checklist, for the new lines:** items 20, 21 and 24 hold. The new test's doc comment is one plain sentence, and
+  each inline note is one short line.
+
+**Final state:** findings 1 and 2 are fixed, and finding 3 is answered. Nothing is open. Gates 1, 2, 3 and 6 pass,
+and gate 4 does not apply.
+
+**The gates, re-run by me (first pass)**
 
 - **SarfCore:** 268 tests in 57 suites pass, with 1 known issue. That is the 250 from before plus the 18 new tests, in
   6 new suites.
@@ -174,15 +199,15 @@ after the last.*
 - **Gate 4** does not apply: no JS file changed, so I ran neither the smoke tests nor `export-content.mjs --check`,
   and took no parity snapshot.
 
-**Gate 2: the deliberate breaks.** There were 22, made one at a time. After each, I ran the six new suites and put
+**Gate 2: the deliberate breaks (first pass).** There were 22, made one at a time. After each, I ran the six new suites and put
 the file back from `HEAD`, and `git diff` was clean every time. Nothing outside these two files uses the pass.
 
 | # | break | caught by |
 |---|---|---|
 | 1 | `harakaMarks`: a ḍamma read as a fatḥa | `aSakinHamzaAfter…`, `theStrongerHarakaPicksTheCarrier`, `anotherSeatBeforeAnAlifStaysApart`, both corpus tests |
-| 2 | `seat(for:)`: a sukūn asks for أ | only `everyDerivedNounIsAlreadySeated`. No typed word has a sākin hamza after a sākin letter (شَيْء) |
-| 3 | `seat(for:)`: nothing written asks for أ | **nothing** (finding 1) |
-| 4 | `strength(of:)`: nothing written is as strong as a ḍamma | **nothing** (finding 1) |
+| 2 | `seat(for:)`: a sukūn asks for أ | only `everyDerivedNounIsAlreadySeated`. No typed word has a sākin hamza after a sākin letter (شَيْء). Now a typed test catches it too: see the second pass |
+| 3 | `seat(for:)`: nothing written asks for أ | **nothing** (finding 1, fixed: see the second pass) |
+| 4 | `strength(of:)`: nothing written is as strong as a ḍamma | **nothing** (finding 1, fixed: see the second pass) |
 | 5 | `strength(of:)`: a fatḥa is as weak as a sukūn | `aSukunNeverWins`, both corpus tests |
 | 6 | two hamzas: the second need not be sākin | `aVowelledSecondHamzaKeepsItsSeat`, `everyChartWordIsAlreadySeated` |
 | 7 | two hamzas: a kasra lengthens to ى | `aSakinHamzaAfter…` |
