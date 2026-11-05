@@ -45,8 +45,9 @@ extension ParseAxisRule {
             axis: .tense, selectionRule: .one,
             liveRule: .whileChartCellsVary(.tenses, reason: "only one tense selected"),
             drawRequirement: nil),
-        // Many: تَنْصُرَا is both manṣūb and majzūm. Mabnī is an answer but is
-        // not counted: a pool of one mood leaves the row retired.
+        // Many: تَنْصُرَا is both manṣūb and majzūm.
+        // CHOICE: mabnī is an answer but is not counted, so a pool of one mood
+        // leaves the row retired.
         ParseAxisRule(
             axis: .mood, selectionRule: .many,
             liveRule: .whileChartCellsVary(.moods, reason: "iʿrāb needs the muḍāriʿ in more than one state"),

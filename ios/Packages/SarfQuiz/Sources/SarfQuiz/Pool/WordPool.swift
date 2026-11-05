@@ -2,6 +2,9 @@
 
 import SarfCore
 
+// CHOICE: a plain value, made by a synchronous init tied to no actor, from the
+// plan, the lexicon and the service alone. It takes no list of playable types:
+// the plan already names them.
 /// The words one plan admits. It is made once, by one walk over the lexicon,
 /// and every builder starts from it.
 ///

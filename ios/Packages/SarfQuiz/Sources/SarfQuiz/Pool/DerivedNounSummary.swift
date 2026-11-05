@@ -10,7 +10,7 @@ import SarfCore
 ///
 ///     خرج in Form I makes two: خَارِج and خُرُوج. It has no ism mafʿūl.
 ///
-/// Read a set in its type's case order before building a list from it.
+/// Read a set in its type's case order before a pick is made from it.
 ///
 /// Used by: PoolContents, relevance (fewer than two values retires a kind of
 /// question).

@@ -2,6 +2,8 @@
 
 import SarfCore
 
+// CHOICE: a set is read in its type's case order before a pick or a chip row is
+// made from it, so a seeded quiz is the same on every run.
 /// The chart cells a pool holds: how many, and every value each fact takes
 /// across them. A cell the engine has no word for is not counted.
 ///
@@ -11,8 +13,6 @@ import SarfCore
 ///
 /// A set holds what occurs, so it can be smaller than the plan: a plan with
 /// majhūl whose verbs are all intransitive still has one voice.
-///
-/// Read a set in its type's case order before building a list from it.
 ///
 /// Used by: PoolContents, relevance (fewer than two values retires a row), the
 /// parse rows (the Form, Tense, Iʿrāb and Voice chips).

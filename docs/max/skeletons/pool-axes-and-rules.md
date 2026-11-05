@@ -153,7 +153,7 @@ One type per file. Lines are the file's whole length.
 
 | file | owns | lines |
 |---|---|---|
-| `Pool/WordPool.swift` | the words a plan admits: plan, verbs, contents, the service; charts and word count read off them | 58 |
+| `Pool/WordPool.swift` | the words a plan admits: plan, verbs, contents, the service; charts and word count read off them | 61 |
 | `Pool/PoolContents.swift` | chart cells, or derived nouns | 15 |
 | `Pool/ChartCellSummary.swift` | how many real cells, and every value each fact takes | 28 |
 | `Pool/DerivedNounSummary.swift` | how many derived nouns, which kinds, which forms | 23 |
@@ -163,7 +163,7 @@ One type per file. Lines are the file's whole length.
 | `Rules/ChartCellFact.swift` | which chart-cell fact a rule counts | 11 |
 | `Rules/DerivedNounFact.swift` | which derived-noun fact a rule counts | 11 |
 | `Rules/LiveRule.swift` | always, or live while a fact varies, with the reason | 23 |
-| `Rules/ParseAxisRule.swift` | the five parse rows, as values, in card order | 65 |
+| `Rules/ParseAxisRule.swift` | the five parse rows, as values, in card order | 66 |
 | `Rules/QuestionRule.swift` | the five other kinds, as values | 51 |
 | `Rules/Relevance.swift` | live and retired, one case per kind of session; the setup bar's one shape | 46 |
 | `Rules/RetiredRule.swift` | one retired row or kind: its category and why | 13 |
