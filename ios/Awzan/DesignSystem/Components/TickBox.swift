@@ -1,0 +1,124 @@
+// The square before an answer on a set that takes several picks: empty, or ticked once picked.
+
+import SwiftUI
+
+/// The tick box drawn before every answer of a `many` set from the first draw, so
+/// the student sees before tapping that several may be right. Empty until picked,
+/// then ticked. On a chip the colours swap, because a picked chip is already filled
+/// with `select`.
+///
+///     TickBox(isTicked: true, surface: .option)   // a filled box with a tick
+///
+/// Used by: Chip's answer role and AnswerOptionButton, which draw it; TickBoxTests.
+public struct TickBox: View {
+    private let isTicked: Bool
+    private let surface: AnswerSurface
+
+    @ScaledMetric private var side: CGFloat
+    @ScaledMetric private var tickSize: CGFloat
+
+    public init(isTicked: Bool, surface: AnswerSurface) {
+        self.isTicked = isTicked
+        self.surface = surface
+        _side = ScaledMetric(wrappedValue: Self.side(on: surface), relativeTo: .footnote)
+        _tickSize = ScaledMetric(wrappedValue: Self.tickSize(on: surface), relativeTo: .footnote)
+    }
+
+    public var body: some View {
+        let shape = RoundedRectangle(cornerRadius: Midad.radiusXs, style: .continuous)
+        shape.fill(Self.fill(isTicked: isTicked, on: surface))
+            .overlay(shape.strokeBorder(Self.border(isTicked: isTicked, on: surface), lineWidth: 1.5))
+            .overlay {
+                if isTicked {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: tickSize, weight: .bold))
+                        .foregroundStyle(Self.tickInk(on: surface))
+                }
+            }
+            .frame(width: side, height: side)
+            // The answer's own traits say whether it is ticked.
+            .accessibilityHidden(true)
+    }
+
+    // MARK: - The look
+    //
+    // Each is read by the body, and by TickBoxTests.
+
+    /// The box's side: 22pt beside an option's Arabic, 18pt in a chip.
+    static func side(on surface: AnswerSurface) -> CGFloat {
+        switch surface {
+        case .option: 22
+        case .chip: 18
+        }
+    }
+
+    // CHOICE: the tick's point size is picked by eye to fill the box as the design's
+    // drawn tick does (14pt in 22, 12pt in 18); an SF Symbol is a little wider than
+    // its point size.
+    /// The tick's point size, before Dynamic Type.
+    static func tickSize(on surface: AnswerSurface) -> CGFloat {
+        switch surface {
+        case .option: 13
+        case .chip: 11
+        }
+    }
+
+    /// The box's fill: `raised` while empty; once ticked, `select` on an option and
+    /// `onSelect` on a chip, so it shows against the chip's own `select` fill.
+    static func fill(isTicked: Bool, on surface: AnswerSurface) -> Color {
+        switch (isTicked, surface) {
+        case (false, _): Midad.raised
+        case (true, .option): Midad.select
+        case (true, .chip): Midad.onSelect
+        }
+    }
+
+    /// The box's border, the same colour as its fill once ticked.
+    static func border(isTicked: Bool, on surface: AnswerSurface) -> Color {
+        switch (isTicked, surface) {
+        case (false, _): Midad.lineStrong
+        case (true, .option): Midad.select
+        case (true, .chip): Midad.onSelect
+        }
+    }
+
+    /// The tick's colour: the opposite of the ticked fill.
+    static func tickInk(on surface: AnswerSurface) -> Color {
+        switch surface {
+        case .option: Midad.onSelect
+        case .chip: Midad.select
+        }
+    }
+}
+
+// MARK: - Previews
+
+@MainActor private func tickBoxSamples() -> some View {
+    VStack(alignment: .leading, spacing: Midad.space3) {
+        HStack(spacing: Midad.space3) {
+            TickBox(isTicked: false, surface: .option)
+            TickBox(isTicked: true, surface: .option)
+        }
+        // A chip's box sits on the chip's fill: raised while empty, select once picked.
+        HStack(spacing: Midad.space3) {
+            TickBox(isTicked: false, surface: .chip)
+                .padding(Midad.space2)
+                .background(Midad.raised)
+            TickBox(isTicked: true, surface: .chip)
+                .padding(Midad.space2)
+                .background(Midad.select)
+        }
+    }
+    .padding(Midad.space4)
+    .background(Midad.ground)
+}
+
+#Preview("TickBox · empty and ticked, both surfaces", traits: .sizeThatFitsLayout) { tickBoxSamples() }
+
+#Preview("TickBox · Night", traits: .sizeThatFitsLayout) {
+    tickBoxSamples().preferredColorScheme(.dark)
+}
+
+#Preview("TickBox · largest text", traits: .sizeThatFitsLayout) {
+    tickBoxSamples().environment(\.dynamicTypeSize, .accessibility5)
+}
