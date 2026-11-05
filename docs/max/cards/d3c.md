@@ -121,6 +121,7 @@ d3-0: `Pill` (with `isTicked`), `Meter` and `MeterWeight.light`, `Hint`, `Sectio
 | `Gallery/PracticeHomeBench.swift` | five gallery pages and every sample | `DesignSystemGallery`; every component's previews but `ScreenTitle`'s |
 | `DesignSystemGallery.swift` *(wiring)* | five bench lines | the gallery |
 | `AwzanTests/RenderedViewBounds.swift` | `RenderedView.bounds(of:)`: where a colour is drawn; `FUTURE FIX, one pixel scan` | the tests below |
+| `AwzanTests/RenderedViewDifference.swift` | `RenderedView.difference(from:)`: where two drawings of one size differ, and how much; draw a view twice with one text changed, and it says where that text is | the tests below but `ScreenTitleTests` and `ListGroupTests` |
 | `AwzanTests/ScreenTitleTests`, `ChartScopeTests`, `SetupBarAsksTests`, `SetupBarTests`, `StatStripTests`, `DrillCardTests`, `QuoteTests`, `ListRowTests`, `ListGroupTests`, `PracticeHomeBenchTests` | one per thing tested | app tests |
 
 Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. Every file is under 300 lines.
@@ -134,6 +135,8 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 - `StatStrip`'s two inits and `StatStripContent`: the empty state replaces it all, and the weakest row is drawn only
   when the screen passes one.
 - `ListGroup.body`: the hairline between rows, from `Group(subviews:)`, and the `FUTURE FIX` for Tables' rows.
+- `RenderedView.difference(from:)` and `SetupBarTests.itsPartsReadDownInOrder`: a part is found by drawing the view
+  again with only that part changed, so the tests pin each text a caller passes, and where it sits.
 
 ## For this kind of unit
 
@@ -171,6 +174,7 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 | The quote's fields are `sourceKind` and `source`, as `quotes.json` names them (`kind`, `source`) | `source` and `reference` | no | `Quote.init` |
 | A list group is our own bordered box, not SwiftUI's `List` (plan Appendix B's default) | `List` with `.insetGrouped` | the More screen will | `ListGroup` |
 | The hairline runs the row's full width, as the CSS draws it | inset to the text, as iOS lists do | no | `ListGroup.body` |
+| The hairline and the group's border are 1pt, as the design draws them; no token holds a rule's width | a rule-width token in `tokens.json` (the token files are generated) | no | `ListGroup.ruleWidth` |
 | A list row's subtitle is required, as every row in Home and More has a line under it | `String?` | no | `ListRow.init` |
 | A row is at least 64pt, the design's, and takes the tap across its width | 44pt | no | `ListRow.minHeight` |
 | The tracked-capital labels are sentence-case section labels (*Needs the owner* 4) | capitals and tracking on `caption` | no | `SetupBar`, `StatStrip` |
@@ -178,9 +182,80 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 | The design's own 6pt between the panel's lines and between pills | `space1` or `space2` | no | `SetupBar`, `DrillCard` |
 | Five gallery pages from one bench file (*Needs the owner* 2) | one page, cut off | the shot script's page names | `PracticeHomeBench`, the wiring |
 | Every component's previews but `ScreenTitle`'s draw the bench's samples | samples written again in each file | no | `PracticeHomeBench` |
-| Tests find a part by where its colour is drawn (`bounds(of:)`) or by how much of it there is (`area(of:)`). A disabled chip's dimmed border is no token's colour, so it is found by where two drawings differ (`ChartScopeTests.areaThatDiffers`) | exact pixels; sizes alone | no | the tests |
+| Tests find a part by where its colour is drawn (`bounds(of:)`), by how much of it there is (`area(of:)`), or by drawing the view twice with only that part changed and seeing where the two differ (`difference(from:)`). The last finds each text a caller passes, and its place, even where its colour is used elsewhere in the view | exact pixels; sizes alone | no | the tests, `RenderedViewDifference` |
 
 ## Proof
+
+- **After the third check.** The third checker's card is `12f0912`, on `162894b`. Eight commits answer it, `f752c08`
+  to `c81f54c`: seven of tests, one of a comment. No component draws differently.
+  - `f752c08` moves the pixel-difference scan out of `ChartScopeTests` into `RenderedView.difference(from:)`, in its
+    own file, which returns the area that differs and where (finding 4). Drawing a view twice with only one text
+    changed now says where that text is drawn, even where its colour is used elsewhere in the view.
+  - Six test commits, one per suite (finding 1). **Nine new tests**: `voiceItsHintAndTheCountFollowIʿrāb`,
+    `everyChipIsDrawnInTheOrderGiven` (ChartScope); `everyLiveKindIsDrawnInTheOrderGiven`,
+    `eachRetiredKindPrintsItsLabelThenItsReason`, `itsPartsReadDownInOrder` (SetupBar);
+    `theWeakestRowReadsHeadingQuestionThenMeter` (StatStrip); `itsPartsReadDownInOrder` (DrillCard);
+    `itsLinesReadArabicTranslationThenSource`, `theSourceIsDrawnAfterItsKind` (Quote). **Five tests now check what
+    their names say**: `iʿrābSitsUnderTenseBehindItsRule` (Tense above the rule, Iʿrāb beside it),
+    `theReasonIsPrintedUnderStart` (the reason's place, not only the height), `aHairlineSitsBetweenRowsOnly` (the
+    pixels where each row ends, and above the bottom border), `theArabicFollowsTheTitle` (where each is drawn), and
+    `theNoteFollowsItsLabelInFaintInk` (the second check's nit). Three were renamed as they grew:
+    `liveKindsAreTicked…` is `eachLiveKindIsTickedAndNothingIsSaidInWrong` (a tick per kind),
+    `theNumbersStandInThreeEqualColumnsInOrder` is `eachNumberStandsOverItsWordsInItsOwnColumn`, and
+    `theTitlesArabicIsDrawn` is `theTitlesArabicIsDrawnBesideIt`. Each new threshold is about half of what was
+    measured (`$TMPDIR/sprint-d3c/fix3/calibrate.log`: a tick 20 square points, `Voice` 79, the quote's source 196).
+  - `c81f54c` gives `SetupBar.retiredLine` its `Used by:` (finding 2). The `ListGroup.ruleWidth` row is under
+    *Choices to veto* (finding 3).
+- **App tests** (`ios/tools/agent-app-test.sh`, with `-collect-test-diagnostics never`), on `c81f54c` as committed:
+  **287 tests in 43 suites passed**, `** TEST SUCCEEDED **` (`$TMPDIR/sprint-d3c/fix3/test-full.log`). The base has
+  239 tests in 33 suites; the 48 tests in 10 suites are this unit's: 31 before the first check, 7 after it, 1 after
+  the rebase, and 9 after the third check.
+- **SarfCore:** 250 tests in 51 suites passed (1 known issue). **SarfQuiz:** 86 tests in 14 suites passed (1 known
+  issue). Both re-run on `c81f54c` (`fix3/sarfcore.log`, `fix3/sarfquiz.log`). `git diff 99391e7..HEAD --
+  ios/Packages web-prototype` is still empty.
+- **The third check's breaks, made again**, with the checker's own replacements, one at a time on `c81f54c`, each with
+  the full app tests, each file put back as it was; the status was the same after the last as before the first
+  (`$TMPDIR/sprint-d3c/fix3/breaks.py`, with diffs and logs in `fix3/breaks/`; the folder is
+  `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c/fix3/`). All twelve visible ones now fail:
+
+  | # | break | now caught by |
+  |---|---|---|
+  | 2 | Tense and Voice swapped | `iʿrābSitsUnderTenseBehindItsRule`, `voiceItsHintAndTheCountFollowIʿrāb` |
+  | 3 | the count's words not drawn | `voiceItsHintAndTheCountFollowIʿrāb` |
+  | 4 | a retired kind's reason without its label | `eachRetiredKindPrintsItsLabelThenItsReason`, `SetupBarTests.itsPartsReadDownInOrder` |
+  | 6 | the weakest question's name not drawn | `theWeakestRowReadsHeadingQuestionThenMeter` |
+  | 7 | each number's words not drawn | `eachNumberStandsOverItsWordsInItsOwnColumn` |
+  | 9 | the drill card's description not drawn | `DrillCardTests.itsPartsReadDownInOrder` |
+  | 10 | the drill card's reason above Start | `theReasonIsPrintedUnderStart` |
+  | 11 | the drill card's kicker not drawn | `DrillCardTests.itsPartsReadDownInOrder` |
+  | 12 | a hairline after every row but the first | `aHairlineSitsBetweenRowsOnly` |
+  | 13 | a list row's Arabic before its title | `theArabicFollowsTheTitle` |
+  | 14 | the quote's source not drawn | `itsLinesReadArabicTranslationThenSource`, `theSourceIsDrawnAfterItsKind` |
+  | 17 | only the first live kind drawn | `eachLiveKindIsTickedAndNothingIsSaidInWrong`, `everyLiveKindIsDrawnInTheOrderGiven` |
+
+  Break 15 (Start's action replaced with `{}`) was not made again: no headless test reaches a button's action.
+- **Fourteen breaks of my own**, one part over from the checker's, made the same way. Each fails a test:
+
+  | # | break | caught by |
+  |---|---|---|
+  | E1 | only each axis's first chip drawn | `everyChipIsDrawnInTheOrderGiven` |
+  | E2 | the count's words before the count | `voiceItsHintAndTheCountFollowIʿrāb` |
+  | E3 | Voice's hint drawn on Tense and Iʿrāb, not on Voice | `voiceItsHintAndTheCountFollowIʿrāb` |
+  | E4 | the retired kinds in reverse order | `eachRetiredKindPrintsItsLabelThenItsReason` |
+  | E5 | the length row's label not drawn | `SetupBarTests.itsPartsReadDownInOrder` |
+  | E6 | the setup bar's Start label not drawn | `SetupBarTests.itsPartsReadDownInOrder` |
+  | E7 | the weakest row's heading not drawn | `theWeakestRowReadsHeadingQuestionThenMeter` |
+  | E8 | the weakest row's accuracy before the question's name | `theWeakestRowReadsHeadingQuestionThenMeter` |
+  | E9 | the drill card's title not drawn | `DrillCardTests.itsPartsReadDownInOrder`, `theTitlesArabicIsDrawnBesideIt` |
+  | E10 | the quiz type's pill says the length | `bothPillsAreDrawn`, `DrillCardTests.itsPartsReadDownInOrder` |
+  | E11 | the drill card's description above its title | `DrillCardTests.itsPartsReadDownInOrder` |
+  | E12 | the quote's source line above its translation | `itsLinesReadArabicTranslationThenSource` |
+  | E13 | each number's words above it | `eachNumberStandsOverItsWordsInItsOwnColumn` |
+  | E14 | the retired kinds above the live kinds | `eachRetiredKindIsOneLine`, `eachRetiredKindPrintsItsLabelThenItsReason`, `SetupBarTests.itsPartsReadDownInOrder` |
+- **Screenshots** were not taken again: since `aece556`, when the last were taken, no component's code has changed but
+  a doc comment.
+
+**Before the third check:**
 
 - **Rebased.** The branch was cut from `495eb91`, d3a's tip after its second check. d3a then had a third check and a
   fix round, ending at `99391e7`, so the unit's eighteen commits were rebased onto it. No file is in both, so nothing
@@ -257,6 +332,10 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 
 **Not checked:**
 - Taps in the running app: the gallery's pages are static, so no chip, length, Start or row was tapped.
+  No headless test reaches a button's action either, so a Start that calls nothing (the third check's break 15)
+  passes every test.
+- The eight commits after the third check one by one: only `c81f54c` was built and tested. Each adds tests that use
+  `difference(from:)`, which the first of them adds.
 - VoiceOver, and how each combined element reads.
 - The largest Dynamic Type beyond the previews written for it; no screenshot was taken at that size, and the previews
   were not opened in Xcode's canvas.
@@ -501,13 +580,19 @@ file put back with `git checkout`; the tree was clean after each (`breaks/`).
    Break 15 is a tap. No headless test in the app reaches a button's action, and the card says taps were not checked,
    so it is listed, not counted against the unit. Fix: a test for each of the twelve, then the same breaks again.
    **Open.**
+   Writer: fixed in `4b202f9` to `473c4e1`: nine new tests, and the five above check what their names say. All twelve
+   breaks now fail a test, and so do fourteen of my own one part over (*Proof*). Break 15 is under *Not checked*.
 2. **Low. `SetupBar.retiredLine` has a doc comment without `Used by:` (CHECKLIST 19).** Every other documented helper
    in the unit's code keeps one. **Open.**
+   Writer: fixed in `c81f54c`.
 3. **Low. `ListGroup.ruleWidth`'s `CHOICE:` (1pt; no token holds a rule's width) has no row under *Choices to veto*
    (CHECKLIST 22).** **Open.**
+   Writer: a row under *Choices to veto*, in the card's commit.
 4. **Low. `ChartScopeTests.areaThatDiffers` is a fifth copy of the pixel scan**, in this unit's own file, but
    `FUTURE FIX, one pixel scan` and *Leaves for later* name only four (`bounds`, `area`, `span`, `longestRun`)
    (CHECKLIST 23). **Open.**
+   Writer: fixed in `f752c08`. The scan is `RenderedView.difference(from:)` in its own file, and both `FUTURE FIX`
+   comments and *Leaves for later* name all five.
 
 **Earlier findings.** Their final states hold after the rebase, with one change. Finding 6 ("choice kept" not visible)
 no longer describes the screen: d3a's fix keeps a disabled chosen chip's `select` border, so the choice is drawn, and
@@ -556,9 +641,9 @@ One `wiring: d3c` commit (`4e855f8`):
   Q-05 (the hero's kicker) are still open; the drill card's Start reason is for a preset that cannot build.
 - `FUTURE FIX, Tables' result rows` (`ListGroup`): swap `VerbResultsSection`'s private row and box for `ListGroup` once
   `ListRow` can lead with an Arabic title.
-- `FUTURE FIX, one pixel scan` (`RenderedViewBounds`): d3a's `RenderedView.span(of:)` is this unit's `bounds(of:)`'s
-  left and right, and `area(of:)` and `longestRun(of:)` repeat the same scan. One scan should serve all four; three of
-  the files are d3a's, not on this unit's list.
+- `FUTURE FIX, one pixel scan` (`RenderedViewBounds`, `RenderedViewDifference`): d3a's `RenderedView.span(of:)` is
+  this unit's `bounds(of:)`'s left and right, and `area(of:)`, `longestRun(of:)` and this unit's `difference(from:)`
+  repeat the same scan. One scan should serve all five; three of the files are d3a's, not on this unit's list.
 - **`Used by:` lines for the merge to bring up to date.** The shared parts this unit builds on still name only their
   old callers, and their files are not on this unit's list: `Pill` (now `SetupBar`, `DrillCard`), `Meter`
   (`StatStrip`), `Hint` (`DrillCard`), `SectionLabel` (`SetupBar`, `StatStrip`), `SegmentedRow` (`SetupBar`), `Chip`
