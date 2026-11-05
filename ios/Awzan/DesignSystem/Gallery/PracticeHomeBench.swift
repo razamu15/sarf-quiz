@@ -10,6 +10,9 @@ import SwiftUI
 /// screenshot does not scroll. Their ids are `chart-scope`, `setup-bar`, `stat-strip`,
 /// `drill-card` and `list-and-quote`; PracticeHomeBenchTests pins them.
 ///
+/// CHOICE: the components' previews draw these samples too, so each sample is
+/// written once.
+///
 /// Used by: DesignSystemGallery, as those five benches; the previews of ChartScope,
 /// SetupBar, StatStrip, DrillCard, ListRow, ListGroup and Quote, for their samples.
 enum PracticeHomeBench {

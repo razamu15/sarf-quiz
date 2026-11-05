@@ -40,6 +40,8 @@ public struct ListGroup<Rows: View>: View {
                 ForEach(subviews) { row in
                     row
                     // A hairline between two rows, none after the last.
+                    // CHOICE: across the row's full width, as the design draws it, not inset
+                    // to the text as an iOS list's is.
                     if row.id != subviews.last?.id {
                         Rectangle()
                             .fill(Midad.line)

@@ -19,6 +19,9 @@ public struct ChartScopeAxis {
     public let hint: String?
     /// False when no value of the axis can apply to the setup, such as Iʿrāb without
     /// the muḍāriʿ. Its chips are then drawn disabled, in place.
+    ///
+    /// CHOICE: an axis applies or not as a whole, as every case the design draws does,
+    /// not chip by chip.
     public let applies: Bool
     /// The chips in the order the axis lists its values.
     public let chips: [ChartScopeChip]

@@ -21,6 +21,7 @@ public struct Quote: View {
     ///   - translation: the English, without quotation marks; the quote adds them.
     ///   - sourceKind: what kind of source it is, printed first: `Qurʾān`, `Ḥadīth`.
     ///   - source: where in it: `Sūrat Ṭāhā 20:114`.
+    // CHOICE: `sourceKind` and `source`, as the quotes' file names them (`kind`, `source`).
     public init(arabic: String, translation: String, sourceKind: String, source: String) {
         self.arabic = arabic
         self.translation = translation

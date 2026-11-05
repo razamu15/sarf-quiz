@@ -12,6 +12,9 @@ import SwiftUI
 ///               weakest: nil)
 ///     StatStrip(noHistory: "No drills yet", explanation: "Your streak, …")
 ///
+/// CHOICE: two inits over one internal state, so the empty strip cannot carry a
+/// weakest row or a number.
+///
 /// Used by: the gallery's PracticeHomeBench, and StatStripTests. Built for Home.
 public struct StatStrip: View {
     /// The state the init made: history, or none yet.

@@ -20,8 +20,9 @@ public struct ChartScope: View {
     private let countLabel: String
 
     /// - Parameters:
-    ///   - mood: the Iʿrāb axis, drawn under Tense.
-    ///   - count: the charts in scope out of all there are: `2 of 9`.
+    ///   - mood: the Iʿrāb axis, drawn under Tense. CHOICE: named after the plan's
+    ///     `moods`; `Iʿrāb` is its label's text.
+    ///   - count: the charts in scope out of all there are, as the screen words it: `2 of 9`.
     ///   - countLabel: the muted words after it: `charts in scope`.
     public init(
         tense: ChartScopeAxis,

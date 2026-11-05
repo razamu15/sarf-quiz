@@ -30,6 +30,8 @@ public struct SetupBar<Length: Hashable>: View {
     /// - Parameters:
     ///   - heading: the panel's label: `This setup asks`.
     ///   - count: how much the pool holds, as the screen words it: `≈ 1,400`, `Nothing`.
+    ///     CHOICE: the count and its label are words the screen passes, as on the chart
+    ///     scope, so this formats no number.
     ///   - countLabel: the muted words after it: `words`, `questions`, `in scope`.
     ///   - asks: the live kinds, or the line printed when there are none.
     ///   - retired: the kinds not asked, each with its reason, in the rules' order.
@@ -85,6 +87,8 @@ public struct SetupBar<Length: Hashable>: View {
         }
         .padding(Midad.space4)
         .frame(maxWidth: .infinity, alignment: .leading)
+        // CHOICE: no border and no radius: the bar spans the screen above the tab bar.
+        // The setup bar preview's border belongs to its demo frame.
         .background(Midad.raised)
         .midadShadow(.sheet, in: Rectangle())
         .environment(\.layoutDirection, .leftToRight)
@@ -121,7 +125,7 @@ public struct SetupBar<Length: Hashable>: View {
                     }
                 }
             case .nothing(let line):
-                // In `wrong`, as the design has it: the setup cannot start.
+                // CHOICE: in `wrong`, as the design has it: the setup cannot start.
                 Text(line.bidiIsolated)
                     .typeStyle(.label)
                     .foregroundStyle(Midad.wrong)
@@ -133,6 +137,9 @@ public struct SetupBar<Length: Hashable>: View {
     }
 
     /// `Voice — only one voice reachable`: one paragraph, the label in the heavier weight.
+    ///
+    /// CHOICE: one paragraph, as the design sets it, so a long reason wraps under the
+    /// label rather than hanging beside it.
     private func retiredLine(_ kind: RetiredQuestionKind) -> some View {
         Text("\(Text(kind.label.bidiIsolated).fontWeight(.semibold)) — \(kind.reason.bidiIsolated)")
             // CHOICE: `caption` (12/500), the nearest style; the design sets a reason at

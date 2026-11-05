@@ -21,6 +21,7 @@ public struct ListRow: View {
     ///   - title: what the row is: `Sound verbs`.
     ///   - arabic: its Arabic name, if it has one: `سَالِم`.
     ///   - subtitle: one line about it: `No weak letters — the foundation.`
+    // CHOICE: the subtitle is required, as every row on Home and More has a line under it.
     public init(_ title: String, arabic: String? = nil, subtitle: String, action: @escaping () -> Void) {
         self.title = title
         self.arabic = arabic
