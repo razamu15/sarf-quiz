@@ -40,11 +40,16 @@ public struct AnswerSheetTip: Equatable, Sendable {
 ///     [            Continue            ]
 ///
 /// The verdict is a mark, a word and a colour together. Every Arabic run in the
-/// explanation and the tips is isolated. The quiz screen docks it as a bottom inset,
-/// raises it, and plays the success or error haptic.
+/// explanation and the tips is isolated.
+///
+/// CHOICE: the quiz screen docks it as a bottom inset, raises it, and plays the success
+/// or error haptic; the sheet only draws.
 ///
 /// CHOICE: the verdict is a VerdictMark, which carries its own colour, so a ✓ can't be
 /// drawn in `wrong`. The texts come as shown: each reading with its quotation marks.
+///
+/// CHOICE: the diff slot takes an AnswerDiff, not any view, so a typed answer's miss is
+/// the one thing it can hold.
 ///
 /// Used by: the gallery's QuizComponentsBench. Built for the quiz screen's bottom inset.
 public struct AnswerSheet: View {

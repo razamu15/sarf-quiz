@@ -57,12 +57,14 @@ public struct AnswerDiff: View {
 
     public var body: some View {
         let marked = Self.markedClusters(divergeAt: divergeAt)
-        // A little room between the lines, so the two marked clusters' tints don't touch.
+        // CHOICE: 4pt between the lines, so the two marked clusters' tints don't touch.
+        // The design has none, because its tint is the glyph's height, not the line's.
         Grid(alignment: .leading, horizontalSpacing: Midad.space4, verticalSpacing: Midad.space1) {
             line(.cross, typedLabel, typed, marked)
             line(.tick, expectedLabel, expected, marked)
             if let note {
                 GridRow {
+                    // CHOICE: `caption` (12/500); the design's note is 13/500, which no style holds.
                     RunningText(note, style: .caption, arabicStyle: .arabicLabel, arabicInk: Midad.sign)
                         .foregroundStyle(Midad.inkMuted)
                         .padding(.top, Midad.space1)

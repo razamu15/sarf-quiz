@@ -51,6 +51,9 @@ public enum QuizBarProgress {
     case fixedLength(now: Int, total: Int, count: String)
     /// An endless session has no total, so no bar: the running score instead, and a
     /// small button that ends the quiz.
+    ///
+    /// CHOICE: the case carries the button's label and action, so only an endless bar
+    /// can have one.
     case endless(right: Int, wrong: Int, endLabel: String, onEnd: () -> Void)
 }
 
@@ -86,7 +89,8 @@ public struct QuizBar: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            // The ✕'s glyph lines up with the screen's gutter; its tap area reaches past it.
+            // CHOICE: the ✕'s glyph lines up with the screen's gutter, so its 44pt tap area
+            // reaches 10pt past it, as the design's -10px margin does.
             .padding(.leading, -10)
             .accessibilityLabel(quitLabel)
 

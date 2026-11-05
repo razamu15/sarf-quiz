@@ -28,6 +28,9 @@ public struct PromptPill: Equatable, Sendable {
 ///     derivedRequest  اِسْتَمَدَّ  “to seek help”, Form X · doer noun اسْم فَاعِل
 ///     derivedWord     اِسْتِظْلَال  “to seek shade”
 ///
+/// CHOICE: the card's own enum of its five layouts, holding strings, radicals and pills,
+/// so the quiz maps each question's prompt onto it and the card knows no quiz type.
+///
 /// CHOICE: the texts come as shown, a gloss or a reading with its quotation marks, as
 /// Tables' wording quotes a gloss before the word bar draws it.
 ///
@@ -50,9 +53,12 @@ public enum PromptCardContent: Equatable, Sendable {
 /// The card's two sizes: full while the question is asked, compact once it is graded, so
 /// the answers and the sheet fit under it.
 ///
+/// CHOICE: two named sizes, not an `isGraded` flag, so the card is told how to draw,
+/// not why.
+///
 /// CHOICE: it lives beside PromptCard, the one view that reads it, as RootTileSize does.
 ///
-/// Used by: PromptCard, and PromptCardSizeTests.
+/// Used by: PromptCard, and PromptCardTests.
 public enum PromptCardSize: CaseIterable, Sendable {
     case full
     case compact

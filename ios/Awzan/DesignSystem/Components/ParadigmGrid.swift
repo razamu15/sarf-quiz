@@ -27,6 +27,9 @@ public struct ParadigmGridCell: Equatable, Sendable {
 
 /// The name over one column: `مُفْرَد`, with `one` under it.
 ///
+/// CHOICE: the heads come in as text, so their wording is the caller's, as every other
+/// text on the grid is.
+///
 /// CHOICE: it lives beside ParadigmGrid, the one view that draws it.
 ///
 /// Used by: ParadigmGrid, and FullTablePeek, which passes them through.
@@ -49,6 +52,8 @@ struct ParadigmGridRow: Equatable, Sendable {
     let opensPerson: Bool
 
     /// Whether a cell reaches the grid's left edge, where no hairline follows it.
+    ///
+    /// Used by: ParadigmGrid's cells, for the hairline after each, and ParadigmGridLayoutTests.
     func reachesLastColumn(cell: Int) -> Bool {
         columnSpans[...cell].reduce(0, +) == ParadigmGridLayout.columnCount
     }
@@ -56,6 +61,9 @@ struct ParadigmGridRow: Equatable, Sendable {
 
 /// The two shapes of chart, each as its rows. The cells are given in chart order, the
 /// order Tables lists them: he, they two, they; she, …; I, we.
+///
+/// CHOICE: the cells come in that one flat order and the layout folds them into rows,
+/// so no caller builds a row.
 ///
 /// CHOICE: the caller names the layout, and the grid checks the cells against it,
 /// rather than reading the layout off how many cells there are.
@@ -171,6 +179,7 @@ public struct ParadigmGrid: View {
                 .typeStyle(.arabicLabel)
                 .foregroundStyle(Midad.ink)
             Text(head.english)
+                // CHOICE: `caption` (12/16); the design's 11/14 has no style.
                 .typeStyle(.caption)
                 .foregroundStyle(Midad.inkMuted)
         }

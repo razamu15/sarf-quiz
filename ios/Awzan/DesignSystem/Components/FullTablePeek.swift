@@ -10,8 +10,10 @@ import SwiftUI
 ///     (the grid, the cells met outlined)
 ///     [      Back to the question      ]
 ///
-/// It fills the space it is given: lay it over the whole quiz. The quiz screen raises it
-/// and drops the motion when Reduce Motion is on.
+/// It fills the space it is given: lay it over the whole quiz.
+///
+/// CHOICE: the quiz screen raises it and drops the motion when Reduce Motion is on; the
+/// peek only draws.
 ///
 /// Used by: the gallery's QuizComponentsBench. Built for the quiz screen's Full table.
 public struct FullTablePeek: View {
@@ -60,9 +62,12 @@ public struct FullTablePeek: View {
             Color.black.opacity(0.14)
                 .ignoresSafeArea()
                 .contentShape(Rectangle())
+                // CHOICE: a tap on the dimmed quiz goes back too, as the design's preview does.
                 .onTapGesture(perform: onBack)
                 .accessibilityHidden(true)
             SheetSurface {
+                // CHOICE: `body` (15/22, 400); the design's heading is 15/22 at 500, which
+                // no style holds.
                 RunningText(Self.heading(citation: citation, chartLabel: chartLabel),
                             style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
                     .foregroundStyle(Midad.inkMuted)
