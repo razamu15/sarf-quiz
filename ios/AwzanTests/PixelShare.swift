@@ -26,9 +26,9 @@ extension RenderedView {
     ///
     ///     #expect(withCount.points(of: Midad.inkMuted) > withoutCount.points(of: Midad.inkMuted) + 20)
     ///
-    /// Used by: QuizBarTests, for the ticks and the count; AnswerSheetTests, for the
-    /// verdict's mark, Full table and the lightbulb; AnswerDiffTests, for the labels;
-    /// PromptCardTests, for the root tiles' letters.
+    /// Used by: QuizBarTests, for the ticks, the count and the score's `wrong`;
+    /// AnswerSheetTests, for the verdict's mark, Full table and the lightbulb;
+    /// AnswerDiffTests, for the labels; PromptCardTests, for the root tiles' letters.
     func points(of color: Color, tolerance: Int = 6) -> Double {
         share(of: color, tolerance: tolerance) * size.width * size.height
     }

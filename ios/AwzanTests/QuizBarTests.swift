@@ -17,28 +17,28 @@ struct QuizBarTests {
         #expect(bar.share(of: Midad.wrong) < 0.01)
     }
 
-    /// Endless has no total, so the score stands in for the ticks: ✓ in correct, ✕ in wrong.
-    @Test func anEndlessBarDrawsTheScoreInBothColours() throws {
-        let bar = try RenderedView(
-            QuizBar(.endless(right: 12, wrong: 3, endLabel: "End quiz") {}, quitLabel: "Quit") {}
+    /// An endless bar, with its score.
+    private func endless(right: Int, wrong: Int) throws -> RenderedView {
+        try RenderedView(
+            QuizBar(.endless(right: right, wrong: wrong, endLabel: "End quiz") {}, quitLabel: "Quit") {}
                 .frame(width: 370).background(Midad.ground)
         )
-        #expect(bar.contains(Midad.correct))
-        #expect(bar.contains(Midad.wrong))
     }
 
     /// The right count sits by the ✓, in `correct`: four digits of it draw more `correct`
     /// than one.
     @Test func theRightCountIsTheOneInCorrect() throws {
-        func endless(right: Int, wrong: Int) throws -> RenderedView {
-            try RenderedView(
-                QuizBar(.endless(right: right, wrong: wrong, endLabel: "End quiz") {}, quitLabel: "Quit") {}
-                    .frame(width: 370).background(Midad.ground)
-            )
-        }
         let manyRight = try endless(right: 8888, wrong: 1)
         let manyWrong = try endless(right: 1, wrong: 8888)
         #expect(manyRight.share(of: Midad.correct) > manyWrong.share(of: Midad.correct))
+    }
+
+    /// The wrong count sits by the ✕, in `wrong`: four digits of it draw more `wrong` than
+    /// one. Counted in points, since the blended edge of *End quiz*'s ink can match `wrong`.
+    @Test func theWrongCountIsTheOneInWrong() throws {
+        let manyRight = try endless(right: 8888, wrong: 1)
+        let manyWrong = try endless(right: 1, wrong: 8888)
+        #expect(manyWrong.points(of: Midad.wrong) > manyRight.points(of: Midad.wrong) + 20)
     }
 
     /// A fixed-length bar, `now` the question on screen, counted from 0.
@@ -50,13 +50,14 @@ struct QuizBarTests {
     }
 
     /// Each tick is drawn in its own fill: at the last of ten, nine done ticks are `ink`;
-    /// at the first, nine upcoming ones are `fill`.
+    /// at the first, nine upcoming ones are `fill` and the one now is `lineStrong`. That
+    /// one is counted in points, since the blended edge of the ✕ or the count can match it.
     @Test func eachTickIsDrawnInItsFill() throws {
         let first = try bar(now: 0, total: 10, count: "1 of 10")
         let last = try bar(now: 9, total: 10, count: "10 of 10")
         #expect(last.points(of: Midad.ink) > first.points(of: Midad.ink) + 200)
         #expect(first.points(of: Midad.fill) > last.points(of: Midad.fill) + 200)
-        #expect(first.contains(Midad.lineStrong))
+        #expect(first.points(of: Midad.lineStrong) > 50)
     }
 
     /// The bar reads left to right, whatever the screen's direction: the ✕ and the done
