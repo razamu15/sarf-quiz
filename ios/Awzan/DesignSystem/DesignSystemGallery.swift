@@ -1,6 +1,6 @@
-// A developer page showing every text style, colour and family of components on
-// one scrollable screen, for checking them by eye (in Night mode, or at the
-// largest text size). It is not part of the real app.
+// A developer page showing every text style, colour, shadow and family of
+// components on one scrollable screen, for checking them by eye (in Night mode,
+// or at the largest text size). It is not part of the real app.
 
 import SwiftUI
 
@@ -11,7 +11,7 @@ struct DesignSystemGallery: View {
         GalleryBench(id: "tables-components", title: "Components · what Tables needs") { TablesComponentsBench() },
     ]
 
-    private enum TokenSection: String, CaseIterable { case type, colour }
+    private enum TokenSection: String, CaseIterable { case type, colour, shadow }
 
     /// What `AWZAN_GALLERY` asks the page to show.
     private enum Page {
@@ -21,8 +21,8 @@ struct DesignSystemGallery: View {
     }
 
     /// Shows only one part when the `AWZAN_GALLERY` environment variable is set:
-    /// `type` or `colour`, `components` for every bench, or one bench's id. With
-    /// it unset, everything shows.
+    /// `type`, `colour` or `shadow`, `components` for every bench, or one bench's
+    /// id. With it unset, everything shows.
     ///
     /// Used for taking screenshots from the command line:
     ///
@@ -66,6 +66,7 @@ struct DesignSystemGallery: View {
                 VStack(alignment: .leading, spacing: Midad.space8) {
                     if shows(.type) { typeSpecimen }
                     if shows(.colour) { palette }
+                    if shows(.shadow) { shadows }
                     ForEach(Self.benches.filter { shows($0) }) { bench in
                         section(bench.title) { bench.content() }
                     }
@@ -167,6 +168,40 @@ struct DesignSystemGallery: View {
         .init(name: "wrongSoft", color: Midad.wrongSoft),
         .init(name: "focus", color: Midad.focus),
     ]
+
+    // MARK: - Shadow
+
+    /// Each shadow under a raised sample, in the shape the design casts it from.
+    private var shadows: some View {
+        section("Shadow") {
+            VStack(alignment: .leading, spacing: Midad.space8) {
+                shadowSample("shadow-raised · a resting card or option", .raised,
+                             RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous))
+                shadowSample("shadow-sheet · the answer sheet and the setup bar", .sheet,
+                             UnevenRoundedRectangle(topLeadingRadius: Midad.radiusLg,
+                                                    topTrailingRadius: Midad.radiusLg,
+                                                    style: .continuous))
+                shadowSample("focus-ring · keyboard focus", .focusRing,
+                             RoundedRectangle(cornerRadius: Midad.radiusSm, style: .continuous),
+                             width: 120)
+            }
+        }
+    }
+
+    private func shadowSample(
+        _ name: String,
+        _ shadow: MidadShadow,
+        _ shape: some InsettableShape,
+        width: CGFloat? = nil
+    ) -> some View {
+        VStack(alignment: .leading, spacing: Midad.space3) {
+            Text(name).typeStyle(.caption).foregroundStyle(Midad.inkFaint)
+            shape.fill(Midad.raised)
+                // No width fills the row.
+                .frame(width: width, height: Midad.tapTarget)
+                .midadShadow(shadow, in: shape)
+        }
+    }
 
     private func section<Content: View>(
         _ title: String,
