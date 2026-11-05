@@ -1,14 +1,28 @@
-// A developer page showing every text style, colour and component on one
-// scrollable screen, for checking them by eye (in Night mode, or at the largest
-// text size). It is not part of the real app.
+// A developer page showing every text style, colour and family of components on
+// one scrollable screen, for checking them by eye (in Night mode, or at the
+// largest text size). It is not part of the real app.
 
 import SwiftUI
 
 struct DesignSystemGallery: View {
-    private enum Section: String, CaseIterable { case type, colour, components }
+    /// Every family of components, in the order the page shows them. A new family
+    /// is its own bench file in Gallery/ and one line here.
+    private static let benches: [GalleryBench] = [
+        GalleryBench(id: "tables-components", title: "Components · what Tables needs") { TablesComponentsBench() },
+    ]
 
-    /// Shows only one section when the `AWZAN_GALLERY` environment variable is set
-    /// to `type`, `colour` or `components`. With it unset, everything shows.
+    private enum TokenSection: String, CaseIterable { case type, colour }
+
+    /// What `AWZAN_GALLERY` asks the page to show.
+    private enum Page {
+        case tokens(TokenSection)
+        case everyBench
+        case bench(id: String)
+    }
+
+    /// Shows only one part when the `AWZAN_GALLERY` environment variable is set:
+    /// `type` or `colour`, `components` for every bench, or one bench's id. With
+    /// it unset, everything shows.
     ///
     /// Used for taking screenshots from the command line:
     ///
@@ -19,14 +33,32 @@ struct DesignSystemGallery: View {
     ///
     /// (The `SIMCTL_CHILD_` prefix is what passes it into the app as an
     /// environment variable.)
-    private let only: Section? = {
+    private let only: Page? = {
         guard let raw = ProcessInfo.processInfo.environment["AWZAN_GALLERY"] else { return nil }
-        let section = Section(rawValue: raw)
-        assert(section != nil, "AWZAN_GALLERY=\(raw) is not one of \(Section.allCases.map(\.rawValue))")
-        return section
+        if let section = TokenSection(rawValue: raw) { return .tokens(section) }
+        if raw == "components" { return .everyBench }
+        let benches = DesignSystemGallery.benches
+        if benches.contains(where: { $0.id == raw }) { return .bench(id: raw) }
+        let pages = TokenSection.allCases.map(\.rawValue) + ["components"] + benches.map(\.id)
+        assertionFailure("AWZAN_GALLERY=\(raw) is not one of \(pages)")
+        return nil
     }()
 
-    private func shows(_ section: Section) -> Bool { only == nil || only == section }
+    private func shows(_ section: TokenSection) -> Bool {
+        switch only {
+        case nil: true
+        case .tokens(let picked): picked == section
+        case .everyBench, .bench: false
+        }
+    }
+
+    private func shows(_ bench: GalleryBench) -> Bool {
+        switch only {
+        case nil, .everyBench: true
+        case .tokens: false
+        case .bench(let id): id == bench.id
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -34,7 +66,9 @@ struct DesignSystemGallery: View {
                 VStack(alignment: .leading, spacing: Midad.space8) {
                     if shows(.type) { typeSpecimen }
                     if shows(.colour) { palette }
-                    if shows(.components) { components }
+                    ForEach(Self.benches.filter { shows($0) }) { bench in
+                        section(bench.title) { bench.content() }
+                    }
                 }
                 .padding(.horizontal, Midad.space4)
                 .padding(.vertical, Midad.space6)
@@ -134,14 +168,6 @@ struct DesignSystemGallery: View {
         .init(name: "focus", color: Midad.focus),
     ]
 
-    // MARK: - Components
-
-    private var components: some View {
-        section("Components · what Tables needs") {
-            ComponentBench()
-        }
-    }
-
     private func section<Content: View>(
         _ title: String,
         @ViewBuilder content: () -> Content
@@ -153,75 +179,6 @@ struct DesignSystemGallery: View {
             content()
         }
     }
-}
-
-/// The components wired together the way the Tables screen will use them, so the
-/// page exercises real state.
-private struct ComponentBench: View {
-    @State private var bar = WordBarState.chosen(citation: "نَصَرَ يَنْصُرُ", gloss: "to help")
-    @State private var form = "I"
-    @State private var tense = "madi"
-    @State private var voice = "malum"
-
-    /// The forms of كَتَبَ: I, II, III, IV, VI, VIII and X.
-    private let forms: [(String, String)] = [
-        ("I", "فَعَلَ"), ("II", "فَعَّلَ"), ("III", "فَاعَلَ"), ("IV", "أَفْعَلَ"),
-        ("VI", "تَفَاعَلَ"), ("VIII", "اِفْتَعَلَ"), ("X", "اِسْتَفْعَلَ"),
-    ]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Midad.space6) {
-            WordBar(state: $bar)
-
-            RootTiles(["ن", "ص", "ر"], size: .medium, showsSlots: true)
-
-            FlowLayout {
-                ForEach(forms, id: \.0) { id, wazn in
-                    Chip(ChipLabel(numeral: id, arabic: wazn), isSelected: form == id) { form = id }
-                }
-                Chip(ChipLabel(numeral: "IX", arabic: "اِفْعَلَّ"), isSelected: false, isEnabled: false) {}
-            }
-
-            SegmentedRow([
-                Segment("madi", english: "Past", arabic: "مَاضٍ"),
-                Segment("mudari", english: "Present", arabic: "مُضَارِع"),
-                Segment("amr", english: "Command", arabic: "أَمْر"),
-            ], selection: $tense)
-
-            VStack(alignment: .leading, spacing: Midad.space1) {
-                SegmentedRow([
-                    Segment("malum", english: "Active", arabic: "مَعْرُوف"),
-                    Segment("majhul", english: "Passive", arabic: "مَجْهُول",
-                            disabledReason: Self.intransitiveReason),
-                ], selection: $voice)
-                SegmentHint(Self.intransitiveReason)
-            }
-
-            // The line that mixes Arabic and English, where the order is most
-            // likely to go wrong.
-            Text(["Form \(form)", "مَاضٍ", "مَعْرُوف"].bidiJoined() + " · 14 ṣiyagh")
-                .typeStyle(.caption)
-                .foregroundStyle(Midad.inkMuted)
-
-            Button("View the table") {}.buttonStyle(.midadPrimary)
-
-            ParadigmList(Self.sample)
-        }
-    }
-
-    /// The Arabic word is isolated where it is put into the sentence.
-    private static let intransitiveReason =
-        "\("خَرَجَ".bidiIsolated) is intransitive — it has no majhūl."
-
-    /// Six of the 14 rows for نصر, Form I, past, active.
-    private static let sample: [ParadigmRow] = [
-        .init(id: "3ms", english: "he", arabic: "هُوَ", word: "نَصَرَ"),
-        .init(id: "3md", english: "they two (m)", arabic: "هُمَا", word: "نَصَرَا"),
-        .init(id: "3mp", english: "they (m, 3+)", arabic: "هُمْ", word: "نَصَرُوا"),
-        .init(id: "3fs", english: "she", arabic: "هِيَ", word: "نَصَرَتْ"),
-        .init(id: "2mp", english: "you (m, 3+)", arabic: "أَنْتُمْ", word: "نَصَرْتُم"),
-        .init(id: "1p", english: "we", arabic: "نَحْنُ", word: "نَصَرْنَا"),
-    ]
 }
 
 #Preview("Paper") { DesignSystemGallery() }
