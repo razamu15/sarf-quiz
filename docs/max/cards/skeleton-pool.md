@@ -65,7 +65,7 @@ these types, the picture, every field traced to a question, the signatures S3.1�
 | `Rules/RetiredRule.swift`, `RetirementReason.swift` | what is not asked, and why | the setup bar, the quiz bar |
 | `Rules/QuestionCount.swift` | words or questions, and how many | the setup bar |
 | `Tests/…/WordPoolTests`, `ChartCellSummaryTests`, `DerivedNounSummaryTests`, `DrawnWordTests`, `DerivedNounTests` | every pool field by name, the service included | |
-| `Tests/…/ParseAxisRuleTests`, `QuestionRuleTests` | every row, against the JS; each kind counts its own pool's facts | |
+| `Tests/…/ParseAxisRuleTests`, `QuestionRuleTests` | every row, against the JS; each kind counts its own pool's facts; a rule for parse stops | |
 | `Tests/…/RelevanceTests`, `QuestionCountTests` | one shape for both kinds of session; a count's unit | |
 | `Tests/…/SendableTests` | every pool and rule value is `Sendable` | |
 | `docs/max/skeletons/pool-axes-and-rules.md` | the reading page | you, S3.1–3.3 |
@@ -93,25 +93,29 @@ these types, the picture, every field traced to a question, the signatures S3.1�
 | The fixture: six plans × four quiz types, the JS's own names, with the roots hash | six parse plans only; also the widest pool | yes — S3.1 | decision 8 |
 | The draw takes its requirements as a list; relevance takes the rows dropped for the session | the run filters rows itself; the draw reports each refusal | yes — S3.1, S3.3, S4.7 | `DrawRequirement`, `RetirementReason` |
 | The count carries its unit, and takes the pool alone: `QuestionCount(of: pool)` | an `Int`, with the bar reading the quiz type, as the JS; a function of a pool and a relevance | yes — S3.3, S5.5 | `QuestionCount`, page §e |
-| A rule, a pool and its plan that disagree fail loudly; a question rule for `parse` traps when its category is read | count an empty set and retire the kind, as the JS; a failable init | yes — S3.3 | page §e, `QuestionRule.judgementCategory` |
+| A rule, a pool and its plan that disagree fail loudly; a question rule for `parse` traps when its category is read; each stop has an exit test, which runs on the Mac only | count an empty set and retire the kind, as the JS; a failable init; no test, with the stop under *Not checked* | yes — S3.3 | page §e, `QuestionRule.judgementCategory`, `QuestionRuleTests.aParseRuleStopsWhenItsCategoryIsRead` |
 | The pool's and the rules' `Sendable` checks are one file with one helper; `RandomSourceTests` keeps its own copy | one internal helper for both, which needs a change to `RandomSourceTests` | no | `SendableTests`, its `FUTURE FIX` |
 | Decisions 11–20 on the page: the service on the pool, charts off the plan, no `fromCharts`, no `parse` rule, iʿrāb doesn't count mabnī, no `RootInForm` init, the derived builders draw their own verb, case order, `conjugationSpec`, an internal init | as each row says | yes — S3.1–3.3, S4.4 | page §f |
 
 ## Proof
 
-- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **115 tests in 24 suites pass** (86 in 14 at the base;
-  29 new). No warnings. The one known issue is the base's `FixtureTests`.
+- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **116 tests in 24 suites pass** (86 in 14 at the base;
+  30 new). No warnings. The one known issue is the base's `FixtureTests`.
 - Each commit tested alone, its tree exported to scratch: `dfad31b` 97 · `5c62b41` 106 · `83a0e8e` 112 · `6c7f9ab`
-  112; after the check, `1fdb5d5` 113 · `2da0b0a` 113 · `0338d73` 114 · `49c5bd9` 115 · `430de0f` 115 (24 suites).
-  `138822a` and `35023ec` are the page only.
+  112; after the check, `1fdb5d5` 113 · `2da0b0a` 113 · `0338d73` 114 · `49c5bd9` 115 · `430de0f` 115 (24 suites);
+  after the second check, `6277e60` 116 (24 suites). `138822a`, `35023ec` and `ce2099e` are the page only.
+- The exit test on the iOS simulator, built and not run: `xcodebuild build-for-testing -scheme SarfQuiz -destination
+  'generic/platform=iOS Simulator'` in the package, into scratch, gives `TEST BUILD SUCCEEDED`. With the `#if
+  os(macOS)` around the test removed, the build fails: "Exit tests are not available on this platform".
 - Files: `unit-files.sh <worktree> c812716` lists 28, every one new, in `Pool/`, `Rules/`, the package's test folder
   or `docs/max/skeletons/`, plus this card. No `wiring:` commit. `git diff c812716..HEAD -- web-prototype ios/Awzan` is
   empty too.
 - `swift test --package-path <worktree>/ios/Packages/SarfCore`: **250 tests in 51 suites pass**, with the base's one
   known issue. SarfCore is untouched: `git diff c812716..HEAD -- ios/Packages/SarfCore` is empty.
 - App tests, `ios/tools/agent-app-test.sh <worktree>` on the agents' simulator: **110 tests in 9 suites pass**,
-  `TEST SUCCEEDED`, at `83a0e8e`, `6c7f9ab` and again at `35023ec`. The only warnings are the App Intents metadata
-  tool's, and, on the cold first run, one already in `ChartPickersSection.swift:43` (not this unit's).
+  `TEST SUCCEEDED`, at `83a0e8e`, `6c7f9ab`, `35023ec` and again at `ce2099e`. The only warnings are the App Intents
+  metadata tool's, and, on the cold first run, one already in `ChartPickersSection.swift:43` (not this unit's). The
+  run at `ce2099e` printed no `warning:` line.
 - JS untouched. Run anyway: `smoke.mjs` **502 passed, 0 failed**; `export-content.mjs --check` **up to date**.
 - The page's numbers come from scratch runs of the JS, in `$TMPDIR/sprint-skeleton-pool/` (`pools.mjs`,
   `widest.mjs`, `drills.mjs`): the six plans match the spec's table (1,400 · 2,548 · 700 · 2,100 · 300 · 5,396); the
@@ -139,12 +143,14 @@ these types, the picture, every field traced to a question, the signatures S3.1�
   | `derivedKind` counts chart tenses | `eachKindCountsItsOwnPoolsFacts`, `eachKindIsLiveWhileItsFactVaries` |
   | `QuestionCount` not `Sendable` | `SendableTests` stops building |
   | `DerivedNounSummary.forms` renamed | `WordPoolTests`, `DerivedNounSummaryTests` stop building |
+  | *after the second check:* the parse trap returns `.form` instead of stopping | `aParseRuleStopsWhenItsCategoryIsRead` (".failure → .exitCode(0)"), and nothing else |
 
 **Not checked:** no logic exists, so nothing walks, draws, decides or counts. The fixture is a shape on the page: no
 dump script and no `plan-pools.json` are written. The walk's cost in Swift is not measured. The 7% miss rate in
 decision 9 is arithmetic, not a run. What counting mabnī would do to the six plans (decision 15) is reasoned from the
 rule, not run. The setup bar's labels don't exist yet (S4.1). The JS numbers are Node on this Mac, from scratch
-scripts.
+scripts. The exit test runs only under `swift test` on the Mac: the iOS simulator has no exit tests, so there it is
+compiled out, and the app's scheme doesn't run the package's tests anyway.
 
 ## Checker found
 
@@ -339,7 +345,9 @@ None. New folders under `Sources/SarfQuiz` are picked up by the package as they 
   `PronounSlot.mudariEndingClass` public first. The Form row shows every form in the pool, as the JS, until you decide
   on the spec's cap of four.
 - **S3.3:** `Relevance(of:droppedForSession:)` and `QuestionCount(of:)`. A rule, a pool and its plan that disagree
-  stop with a `preconditionFailure` (page §e lists the three cases).
+  stop with a `preconditionFailure` (page §e lists the three cases). Each stop gets an exit test, written as
+  `aParseRuleStopsWhenItsCategoryIsRead` is. The first needs a way to hand relevance a wrong rule, since
+  `QuestionRule.all` is fixed.
 - **The quiz run's skeleton:** when to give up on a draw, and which row to drop (default in decision 9); the quiz
   bar's words for `.noWordFitsEveryRow`.
 - **The live recount's skeleton:** whether a replaced walk stops early, from S3.1's number.
