@@ -18,7 +18,7 @@ struct DesignSystemGallery: View {
         GalleryBench(id: "answer-chips", title: "Answer chips · axis groups") { AnswerBench.chips },
         GalleryBench(id: "parse-axes", title: "The parse card") { AnswerBench.parseCard },
         GalleryBench(id: "typed-answer", title: "The typed answer") { AnswerBench.typedAnswer },
-    ]
+    ] + QuizComponentsBench.benches
 
     /// The sections drawn from the tokens, in the order the page shows them. Each
     /// name is also a page `AWZAN_GALLERY` can ask for.
