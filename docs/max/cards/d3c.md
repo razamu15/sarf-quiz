@@ -582,17 +582,25 @@ file put back with `git checkout`; the tree was clean after each (`breaks/`).
    **Open.**
    Writer: fixed in `4b202f9` to `473c4e1`: nine new tests, and the five above check what their names say. All twelve
    breaks now fail a test, and so do fourteen of my own one part over (*Proof*). Break 15 is under *Not checked*.
+   **Final: fixed.** I made all twelve again on `2788437` with the same replacements, and each fails the tests the
+   writer names (*Fourth pass*). I read the five tests named above, and each now checks what its name says; breaks 2,
+   10, 12, 13 and 17 fail them. Break 15 is still a tap that no headless test reaches.
 2. **Low. `SetupBar.retiredLine` has a doc comment without `Used by:` (CHECKLIST 19).** Every other documented helper
    in the unit's code keeps one. **Open.**
    Writer: fixed in `c81f54c`.
+   **Final: fixed.** It names its one caller, the asks panel.
 3. **Low. `ListGroup.ruleWidth`'s `CHOICE:` (1pt; no token holds a rule's width) has no row under *Choices to veto*
    (CHECKLIST 22).** **Open.**
    Writer: a row under *Choices to veto*, in the card's commit.
+   **Final: fixed.** The row is there, and it matches the `CHOICE:` on `ListGroup.ruleWidth`.
 4. **Low. `ChartScopeTests.areaThatDiffers` is a fifth copy of the pixel scan**, in this unit's own file, but
    `FUTURE FIX, one pixel scan` and *Leaves for later* name only four (`bounds`, `area`, `span`, `longestRun`)
    (CHECKLIST 23). **Open.**
    Writer: fixed in `f752c08`. The scan is `RenderedView.difference(from:)` in its own file, and both `FUTURE FIX`
    comments and *Leaves for later* name all five.
+   **Final: fixed.** `areaThatDiffers` is gone. The two `FUTURE FIX, one pixel scan` comments, in
+   `RenderedViewBounds` and `RenderedViewDifference`, and *Leaves for later* name the same five scans. No sixth copy
+   is in `AwzanTests`.
 
 **Earlier findings.** Their final states hold after the rebase, with one change. Finding 6 ("choice kept" not visible)
 no longer describes the screen: d3a's fix keeps a disabled chosen chip's `select` border, so the choice is drawn, and
@@ -611,6 +619,108 @@ screens' own parts are under *Leaves for later*. Every Arabic run beside English
 sits in its own slot.
 
 **Not checked:** the rebased commits one by one; any Dynamic Type size on a screenshot; VoiceOver.
+
+### Fourth pass
+
+*On `2788437`, after the fix commits `f752c08` to `2788437`. Status before the first break: clean. After the last:
+clean. Logs, diffs and the break script are in `$TMPDIR/sprint-d3c-check4/`, which is
+`/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c-check4/`.*
+
+**Gates re-run.** App tests (`agent-app-test.sh`, `-collect-test-diagnostics never`): **287 tests in 43 suites
+passed**, `** TEST SUCCEEDED **`. The unit's ten test files hold 48 of them, nine more than on the third pass, as the
+card says. SarfCore: 250 tests in 51 suites passed (1 known issue). SarfQuiz: 86 tests in 14 suites passed (1 known
+issue). `git diff 99391e7..HEAD -- ios/Packages web-prototype` is empty.
+
+**Gate 6, the files.** `unit-files.sh` against `99391e7` lists 28 files and the one wiring file,
+`DesignSystemGallery.swift`. The new file is `AwzanTests/RenderedViewDifference.swift`, in a folder the brief names,
+and it is in the card's file table. The fix commits touch seven test suites, the two `RenderedView` helpers, one doc
+comment in `SetupBar.swift`, and the card. Each ends with the attribution line. Every file is under 300 lines, no file
+name under `ios/` repeats, and the new lines hold no decision ids, slice numbers or doc references. No component draws
+differently (`git diff 12f0912..HEAD -- ios/Awzan` is one doc comment), so the third pass's screenshots stand, and I did
+not take them again.
+
+#### Gate 2: 31 breaks, 27 caught, 4 not
+
+Each break was made alone by `breaks.py`, the full app tests run, and the file put back with `git checkout`. The tree
+was clean after each one (`breaks/`).
+
+**The third pass's twelve visible breaks, made again with the same replacements.** Each one now fails:
+
+| # | break | caught by |
+|---|---|---|
+| 2 | Tense and Voice swapped | `iʿrābSitsUnderTenseBehindItsRule`, `voiceItsHintAndTheCountFollowIʿrāb` |
+| 3 | the count's words not drawn | `voiceItsHintAndTheCountFollowIʿrāb` |
+| 4 | a retired kind's reason without its label | `eachRetiredKindPrintsItsLabelThenItsReason`, `SetupBarTests.itsPartsReadDownInOrder` |
+| 6 | the weakest question's name not drawn | `theWeakestRowReadsHeadingQuestionThenMeter` |
+| 7 | each number's words not drawn | `eachNumberStandsOverItsWordsInItsOwnColumn` |
+| 9 | the drill card's description not drawn | `DrillCardTests.itsPartsReadDownInOrder` |
+| 10 | the drill card's reason above Start | `theReasonIsPrintedUnderStart` |
+| 11 | the drill card's kicker not drawn | `DrillCardTests.itsPartsReadDownInOrder` |
+| 12 | a hairline after every row but the first | `aHairlineSitsBetweenRowsOnly` |
+| 13 | a list row's Arabic before its title | `theArabicFollowsTheTitle` |
+| 14 | the quote's source not drawn | `itsLinesReadArabicTranslationThenSource`, `theSourceIsDrawnAfterItsKind` |
+| 17 | only the first live kind drawn | `eachLiveKindIsTickedAndNothingIsSaidInWrong`, `everyLiveKindIsDrawnInTheOrderGiven` |
+
+**Nineteen new breaks**, each one part away from every break made so far, the writer's fourteen included:
+
+| # | break | caught by |
+|---|---|---|
+| N1 | Iʿrāb drawn at the top level, with no rule | `iʿrābSitsUnderTenseBehindItsRule`, `voiceItsHintAndTheCountFollowIʿrāb` |
+| N2 | each axis's note and hint swapped | `theNoteFollowsItsLabelInFaintInk`, `theHintIsALineUnderVoice`, `voiceItsHintAndTheCountFollowIʿrāb`, `theCountClosesTheStack` |
+| N3 | each axis's chips in reverse order | `everyChipIsDrawnInTheOrderGiven` |
+| N4 | the chart scope's count not drawn, only its words | `voiceItsHintAndTheCountFollowIʿrāb`, `theCountClosesTheStack` |
+| N5 | the setup bar's count words (`words`) not drawn | `theCountEndsTheHeadingsLine` |
+| N6 | the hairline above the length row not drawn | `SetupBarTests.itsPartsReadDownInOrder` |
+| N7 | the nothing line not drawn | `eachLiveKindIsTickedAndNothingIsSaidInWrong`, `SetupBarTests.itsPartsReadDownInOrder` |
+| N8 | a retired kind's label not in semibold | **nothing** |
+| N9 | the live kinds in reverse order | `everyLiveKindIsDrawnInTheOrderGiven` |
+| N10 | the stat numbers not drawn, only their words | `eachNumberStandsOverItsWordsInItsOwnColumn`, `theWeakestRowReadsHeadingQuestionThenMeter` |
+| N11 | the hairline over the weakest row not drawn | **nothing** |
+| N12 | the weakest row's meter above the question's name | `theWeakestRowReadsHeadingQuestionThenMeter` |
+| N13 | the empty strip's explanation above its title | `theEmptyStripDrawsItsTitleOverItsLine` |
+| N14 | the drill card's two pills stacked, not side by side | `DrillCardTests.itsPartsReadDownInOrder` |
+| N15 | the drill card's kicker under its title | `DrillCardTests.itsPartsReadDownInOrder` |
+| N16 | the quote's translation drawn without its quotation marks | **nothing** |
+| N17 | the quote's Arabic not drawn | `itsLinesAreCentred`, `itsLinesReadArabicTranslationThenSource` |
+| N18 | a list row's subtitle above its title | `theSubtitleIsDrawnUnderTheTitle` |
+| N19 | the list's hairline inset 16pt from the left, not across the row | **nothing** |
+
+#### Findings
+
+5. **Medium. Gate 2 still does not hold: 4 of 19 new breaks pass every test (CHECKLIST 25).** The fix round closed
+   the gap the third pass named. Every text a caller passes, and the order of every part, is now pinned, and 15 of
+   the 19 new breaks fail a test. The four that pass are details no test looks at:
+   - **N11, the strip's hairline over the weakest row.** The states table lists it. No `StatStrip` test looks for
+     `line` there, and the card's border is also `line`, so finding the colour anywhere proves nothing.
+   - **N16, the quote's curly quotation marks.** `theTranslationIsBetweenCurlyQuotationMarks` tests
+     `Quote.quotation(_:)` alone, not that the body calls it, so its name says more than it checks.
+     `theTranslationIsDrawn` compares a translation with an empty one, and under the break neither has marks.
+   - **N19, the list's hairline across the row's full width**, a `CHOICE:` with its row on the card.
+     `aHairlineSitsBetweenRowsOnly` reads one pixel 300pt in, so a hairline inset at the left still passes.
+   - **N8, a retired kind's label in semibold.** The card says this was checked on the screenshot.
+     `eachRetiredKindPrintsItsLabelThenItsReason` wants more than 40 square points of label ink, out of about 80, and
+     a regular-weight label still has more than 40.
+
+   Each needs one small test in the style the unit already uses. For N11, a `line` pixel between the numbers and
+   the weakest row's heading. For N16, the quote drawn as it is, and again with the marks gone. For N19, a `line`
+   pixel near the left end of the hairline. For N8, the label's ink against the same label at regular weight.
+   **Open.**
+
+**A nit, not counted.** The new fixture builders in `ChartScopeTests` (`tense`, `mood`, `voice`, `amrHint`) have doc
+comments without `Used by:`. Every test in the suite uses them, and fixtures elsewhere in `AwzanTests`
+(`DesignSystemGalleryTests.shown`, `SettingsTests.onDisk`) are written the same way, so this is the house style for
+tests, not a finding.
+
+**Final states.** Findings 1 to 4 of the third pass are fixed. Finding 5 is open. The first two passes' findings keep
+their final states: 1, 3, 4 and 8 fixed; 2, 5, 6 and 7 answered.
+
+**Checklist items checked**, on the fix commits' diff: 11, 12, 18, 19 (finding 2, and the nit), 20, 21, 22 (finding
+3; `difference(from:)`'s `CHOICE:` has its row), 23 (finding 4), 24, 25 (findings 1 and 5), 26 to 31. No component
+draws differently, so items 1, 2, 4, 13, 16 and 17 stand as the third pass found them. Items 3, 5 to 10, 14 and 15
+don't apply to display-only components with no JS twin.
+
+**Not checked:** the eight fix commits one by one (only the tip was built and tested, as the card says); screenshots,
+since no component draws differently; VoiceOver; Dynamic Type.
 
 ## Wiring
 
