@@ -13,6 +13,10 @@ struct DesignSystemGallery: View {
         // CHOICE: the Tables bench's id is `tables-components`, after what it holds.
         GalleryBench(id: "tables-components", title: "Components · what Tables needs") { TablesComponentsBench() },
         GalleryBench(id: "shared-pieces", title: "Shared components") { SharedPiecesBench() },
+        GalleryBench(id: "answer-options", title: "Answer options") { AnswerBench.options },
+        GalleryBench(id: "answer-chips", title: "Answer chips · axis groups") { AnswerBench.chips },
+        GalleryBench(id: "parse-axes", title: "The parse card") { AnswerBench.parseCard },
+        GalleryBench(id: "typed-answer", title: "The typed answer") { AnswerBench.typedAnswer },
     ]
 
     /// The sections drawn from the tokens, in the order the page shows them. Each
