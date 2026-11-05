@@ -2,6 +2,7 @@
 //   - colours: Assets.xcassets/Colors, and Tokens/MidadColor.swift
 //   - the type scale: Tokens/MidadType.swift
 //   - spacing, radii and sizes: Tokens/MidadMetrics.swift
+//   - the shadows, and the modifier that casts them: Tokens/MidadShadow.swift
 //
 // Run it again whenever tokens.json changes:
 //
@@ -191,7 +192,145 @@ function writeMetrics() {
   return TOKENS.spacing.tokens.length + TOKENS.radius.tokens.length - 1 + TOKENS.size.tokens.length;
 }
 
+// ---------------------------------------------------------------- shadows ---
+// Each theme's value is a CSS box-shadow: one or more layers, the first drawn on
+// top. A layer is `x y blur [spread] #colour`, in px.
+const SHADOW_LAYER =
+  /^(-?\d+(?:px)?)\s+(-?\d+(?:px)?)\s+(\d+(?:px)?)(?:\s+(-?\d+(?:px)?))?\s+(#[0-9a-f]{6}(?:[0-9a-f]{2})?)$/i;
+
+function shadowLayers(css) {
+  // A comma always separates layers here: a colour written with rgba() would
+  // fail the pattern instead of being split.
+  return css.split(',').map((part) => {
+    const m = part.trim().match(SHADOW_LAYER);
+    if (!m) throw new Error(`can't read the shadow layer "${part.trim()}"`);
+    return {
+      x: px(m[1]),
+      y: px(m[2]),
+      blur: px(m[3]),
+      // CSS leaves the spread out when it is 0.
+      spread: m[4] === undefined ? 0 : px(m[4]),
+      color: colorComponents(m[5]),
+    };
+  });
+}
+
+function swiftLayers(theme, css) {
+  const rows = [`        ${theme}: [`];
+  for (const l of shadowLayers(css)) {
+    const c = l.color;
+    rows.push(`            Layer(x: ${l.x}, y: ${l.y}, blur: ${l.blur}, spread: ${l.spread},`);
+    rows.push(`                  color: Color(.sRGB, red: ${c.red} / 255, green: ${c.green} / 255, blue: ${c.blue} / 255, opacity: ${c.alpha})),`);
+  }
+  rows.push('        ]');
+  return rows.join('\n');
+}
+
+function writeShadows() {
+  const values = [];
+  for (const t of TOKENS.shadow.tokens) {
+    // `shadow-raised` becomes `raised`; `focus-ring` keeps its whole name.
+    const name = camel(t.name.replace(/^shadow-/, ''));
+    values.push(`    /// ${t.usage}`);
+    values.push(`    ///`);
+    values.push(`    /// Paper \`${t.value.midad}\` · Night \`${t.value['midad-night']}\``);
+    values.push(`    static let ${name} = MidadShadow(`);
+    values.push(swiftLayers('paper', t.value.midad) + ',');
+    values.push(swiftLayers('night', t.value['midad-night']));
+    values.push(`    )`);
+    values.push('');
+  }
+
+  const header = [
+    banner("The shadows, and the modifier that casts one in a view's shape."),
+    'import SwiftUI',
+    '',
+    '/// A shadow as the design writes it: CSS box-shadow layers, one list for Paper',
+    '/// (light) and one for Night (dark). The first layer is drawn on top.',
+    '///',
+    `/// ${TOKENS.shadow.note}`,
+    '///',
+    '/// Used by: `.midadShadow(_:in:)`, which casts it.',
+    'public struct MidadShadow: Sendable {',
+    '    public let paper: [Layer]',
+    '    public let night: [Layer]',
+    '',
+    "    /// One layer: the view's shape moved by `x` and `y`, grown by `spread` and",
+    '    /// blurred by `blur` (the CSS blur length), all in points.',
+    '    ///',
+    '    /// Used by: MidadShadow.',
+    '    public struct Layer: Sendable {',
+    '        public let x: CGFloat',
+    '        public let y: CGFloat',
+    '        public let blur: CGFloat',
+    '        public let spread: CGFloat',
+    '        public let color: Color',
+    '    }',
+    '}',
+    '',
+    '// MARK: - The shadows',
+    '',
+    'public extension MidadShadow {',
+    '',
+  ].join('\n');
+
+  const modifier = [
+    '',
+    '// MARK: - Casting one',
+    '',
+    'public extension View {',
+    '    /// Casts a shadow behind the view, in the shape given. Pass the view\'s own',
+    '    /// outline, so the shadow follows its corners. `nil` casts none, for a view',
+    '    /// that only lifts in some states.',
+    '    ///',
+    '    ///     .midadShadow(.raised, in: RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous))',
+    '    ///',
+    '    /// Used by: DesignSystemGallery\'s shadow samples, and any component that floats',
+    '    /// over the page.',
+    '    func midadShadow(_ shadow: MidadShadow?, in shape: some InsettableShape) -> some View {',
+    '        modifier(MidadShadowModifier(shadow: shadow, shape: shape))',
+    '    }',
+    '}',
+    '',
+    '/// Draws the layers for the current appearance, behind the view.',
+    '///',
+    '/// Used by: `.midadShadow(_:in:)`.',
+    'private struct MidadShadowModifier<S: InsettableShape>: ViewModifier {',
+    '    let shadow: MidadShadow?',
+    '    let shape: S',
+    '    @Environment(\\.colorScheme) private var colorScheme',
+    '',
+    '    func body(content: Content) -> some View {',
+    '        content.background {',
+    '            if let shadow {',
+    '                // Dark is Night and anything else is Paper, as in the colour assets.',
+    '                let layers = colorScheme == .dark ? shadow.night : shadow.paper',
+    '                ZStack {',
+    '                    // A ZStack puts its last view on top, and CSS its first layer.',
+    '                    ForEach(layers.indices.reversed(), id: \\.self) { i in',
+    '                        shape.inset(by: -layers[i].spread)',
+    '                            .fill(layers[i].color)',
+    '                            .offset(x: layers[i].x, y: layers[i].y)',
+    '                            // A CSS blur length is twice the radius SwiftUI blurs by.',
+    '                            .blur(radius: layers[i].blur / 2)',
+    '                    }',
+    '                    // A box-shadow is never drawn under its own box.',
+    '                    shape.fill(.black).blendMode(.destinationOut)',
+    '                }',
+    '                .compositingGroup()',
+    '            }',
+    '        }',
+    '    }',
+    '}',
+    '',
+  ].join('\n');
+
+  writeFileSync(join(OUT, 'MidadShadow.swift'), header + values.join('\n') + '}\n' + modifier);
+  return TOKENS.shadow.tokens.length;
+}
+
 mkdirSync(OUT, { recursive: true });
 console.log(`colours   ${writeColors()}`);
 console.log(`type      ${writeType()}`);
 console.log(`metrics   ${writeMetrics()}`);
+console.log(`shadows   ${writeShadows()}`);
