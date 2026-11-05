@@ -44,7 +44,8 @@ Every choice below is derived from those three; where one trades against another
 | **S1.5** the Tables screen | ✅ done | `S1.5 — the Tables screen` |
 | **S0.7** shared grammar + templates (R0) | ✅ done | `S0.7 — shared grammar and templates` |
 | **S0.8** sālim (R1) | ✅ done | `S0.8 — the sālim engine` |
-| **S2 – S8, R2 – R7** | not started | — |
+| **S2.1** `WordSpec` + `QuizPlan` | ✅ done | `S2.1 — WordSpec and QuizPlan` |
+| **S2.2 – S8, R2 – R7** | not started | — |
 
 **D1 and D2 were "done, pending S1"**: Track D is finished when Tables looks right. Tables exists since S1.5 and was
 checked against the design's screenshots in Paper and Night, with one change to a component (`ParadigmList`'s
@@ -226,12 +227,12 @@ in slice order; the code is there for when a note raises a question.
 
 ### S2 · Quiz vocabulary (`SarfQuiz/Models`) — the nouns, no behaviour
 
-*State: not started.* The object chain is **QuizPlan → WordPool → QuizRun → Question → Answer**; S2 builds
+*State: 2.1 done.* The object chain is **QuizPlan → WordPool → QuizRun → Question → Answer**; S2 builds
 the three nouns that have no logic of their own.
 
 | # | Chunk | Owns | Builds on |
 |---|---|---|---|
-| 2.1 | **`WordSpec` + `QuizPlan`** | identity of a word; the plan, `Length { fixed, endless }`, `planCharts`, `planFrom` | 0.2 |
+| 2.1 | **`WordSpec` + `QuizPlan`** ✅ | `SarfQuiz/Models/`: `QuizType` (the four saved ids); `WordSpec` (`rootKey`, `form`, `verbType`, `bab`, and a `position` that is `.chartCell(shape, slot)` or `.derivedNoun(type)`, with `tense`, `voice`, `mood`, `slot`, `derivedNounType` read off it); `QuizPlan` (axes are `Set`s, no defaults, an empty axis admits nothing; `Length { fixed(Int), endless }`; `charts`, which replaces `planCharts`; saved as lists in case order; `Encodable` only); `restore(from:playableTypes:)` replaces `planFrom` — the only way a saved plan comes back — and returns the plan with a typed list of what was dropped, refusing an unknown quiz type or length instead of defaulting them. `charts` equals the JS `planCharts` on all 256 axis combinations; the saved shapes are pinned | 0.2 |
 | 2.2 | **Question types** | `Prompt` and `Response` as tagged unions, `AnswerOption`, `Feedback`, `Question` — the exhaustive `switch` replaces the `CARDS` table | 2.1 |
 | 2.3 | **`Answer` + `Grading`** | an answer *embeds* the question that produced it (`TECHNICAL_PLAN` B.3); `grade()` is the only judge of correctness. Property tests | 2.2, 0.4 |
 
@@ -446,9 +447,9 @@ Features/Tables/
 - **`DEFAULT_BAB` is not ported.** `quiz/builders/derived.js:105` fills a missing bāb with `au` when it builds a
   decoy — a guess that can pass for a real form, which is exactly what the rules forbid. S4's derived builder
   must treat a missing bāb as "no decoy from this form", and the JS gets the same fix when that chunk lands.
-- **The stored field `derivedKind`** (product-spec, ARCHITECTURE) names a value of type `DerivedNounType`.
-  S2.1 decides the `WordSpec` field name; it should follow the type, which the user's naming rule prefers over
-  "kind" — a rename of a stored key is a migration, so settle it before anything is written.
+- **The stored field `derivedKind`** (product-spec, ARCHITECTURE) names a value of type `DerivedNounType`. Settled
+  in 2.1: the Swift field is `derivedNounType`, and `TECHNICAL_PLAN` says so. `product-spec/reference/history-and-stats.md`
+  and `ARCHITECTURE.md` still say `derivedKind`; they describe the prototype and the spec, and are left as they are.
 - **The JS still has two lafīf groups.** `VerbTypeGroup` in Swift has one (`.lafif`, covering `lafifMafruq` and
   `lafifMaqrun`) — the owner's call, 2026-10-29, and it matches `product-spec/reference/content.md` (one
   `lafifVerbs` flag, "two names to a student"). `vocabulary.js` (`VERB_TYPE_GROUP`, `VERB_TYPE_GROUP_IDS`, and the
@@ -546,3 +547,10 @@ Features/Tables/
   has ف ع ل" test went with it. Every R-unit now has a chart audit in `docs/audit/<type>-charts.md`, written by
   `ChartAudit` in the tests. Open: where Form IX's stems live once mahmūz is read (R3), and the JS comment above
   `mudari_nasb` that says four rows differ where five do.
+- **S2.1 changed these** (all in `docs/notes/02-quiz-vocabulary.md` 2.1): a word's place is an enum, `WordPosition`, where
+  the JS has nine nullable fields, and the saved index's columns are computed from it; the plan's axes are `Set`s and the
+  plan has no defaults; **an empty axis admits nothing, `forms` and `verbTypes` included, so 3.1's pool does not port the JS
+  fallback that reads an empty `types` as "every playable type"**; `restore` refuses an unknown quiz type and a missing or
+  bad length where `planFrom` defaulted them to `identify` and 10; `QuizPlan` is not `Decodable`, so a saved plan can only
+  come back through `restore`; `Length` is saved as `10` or `"endless"`. Open: whether `product-spec` and `ARCHITECTURE`
+  should say `derivedNounType` too.

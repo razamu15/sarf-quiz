@@ -752,7 +752,7 @@ makes the ownership explicit rather than incidental:
 
 | | `ConjugationSpec` | `WordSpec` |
 |---|---|---|
-| shape | `{root: Root, form: VerbForm, shape: ChartShape}` | `{rootKey: String, formId, verbType, bab, tense, voice, mood, slot, derivedNounType}` |
+| shape | `{root: Root, form: VerbForm, shape: ChartShape}` | `{rootKey: String, form, verbType, bab, position}`, where `position` is `.chartCell(shape, slot)` or `.derivedNoun(type)`; `tense`, `voice`, `mood`, `slot` and `derivedNounType` are read off it |
 | holds the root as | a **reference** | a **key** |
 | purpose | calling the engine | the stored history identity |
 | lifetime | one call | forever |
@@ -952,8 +952,8 @@ local changes) · 🔁 rework (same behaviour, different construction) · 🆕 r
 | JS file | Swift destination | verdict | what changes |
 |---|---|---|---|
 | `glossary.js` | `Glossary.swift` | ✅ | **moves out of SarfCore** (§3.1) — it is what `AnswerOption.en` is made of |
-| `quiz/word-spec.js` | `Models/WordSpec.swift` | ✅ | `Object.freeze` → `struct` + `let`; `Codable, Hashable, Sendable` |
-| `quiz/quiz-plan.js` | `Models/QuizPlan.swift` | ✅ | `count: Int \| 'endless'` → `enum Length { case fixed(Int), endless }` |
+| `quiz/word-spec.js` | `Models/WordSpec.swift` | ✅ built | `Object.freeze` → `struct` + `let`; `Codable, Hashable, Sendable`; the nine nullable fields become `position: WordPosition` (a chart cell or a derived noun), `derivedKind` → `derivedNounType`, `formId` → `form` |
+| `quiz/quiz-plan.js` | `Models/QuizPlan.swift`, `QuizPlan+Restore.swift` | ✅ built | `count: Int \| 'endless'` → `enum Length { case fixed(Int), endless }`; axes are `Set`s, no defaults, an empty axis admits nothing; `planCharts` → `plan.charts`; `planFrom` → `restore(from:playableTypes:)`, which refuses an unknown quiz type and a missing length where the JS defaulted them |
 | `quiz/question.js` | `Models/Question.swift` | 🔧 | `Prompt` tagged union → `enum Prompt` with associated values — **the big win**; the `CARDS` table becomes an exhaustive `switch` |
 | `quiz/grading.js` | `Grading.swift` | ✅ | `divergeAt` → `Int?`; note §1.1b on `==` |
 | `quiz/word-pool.js` | `Pool/WordPool.swift` | 🔧 | closure-over-locals → struct with stored props; `draw()` takes an RNG; **run it off the main actor** (§3.3f) |

@@ -190,14 +190,14 @@ reviewed and rejected, for two reasons:
   // question's identity — an index, not a second source of truth, written in
   // exactly one place (the equivalent of the prototype's store.rowFor).
   var rootKey: String
-  var formId: String
+  var form: String
   var verbType: String             // GRANULAR ("ajwafWaw"), folded only for display
   var bab: String?
   var tense: String?               // three fields, never a composed chart key
   var voice: String?
   var mood: String?
   var slot: String?
-  var derivedKind: String?
+  var derivedNounType: String?
   var quizType: String             // carried, never inferred from question shape
   var category: String             // == the id of the rule that built it
   var correct: Bool
