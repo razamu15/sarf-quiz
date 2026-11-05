@@ -1,4 +1,4 @@
-// The answer sheet: the readings line, the tips and their one lightbulb, and the verdict's colour.
+// The answer sheet: the readings line, the tips and their one lightbulb, the verdict's colour, and the diff slot.
 
 import SwiftUI
 import Testing
@@ -39,6 +39,30 @@ struct AnswerSheetTests {
         #expect(AnswerSheet.drawnTips(["first", "second"]).map(\.text) == ["first", "second"])
     }
 
+    /// How many points of a sheet with these tips are `inkMuted`. Every text is empty and
+    /// the verdict is ✓, so what `inkMuted` the tips add is a lightbulb.
+    private func lightbulbPoints(tips: [String]) throws -> Double {
+        let drawn = try RenderedView(
+            AnswerSheet(
+                verdict: .tick, verdictWord: "", verdictNote: nil, readings: [], fullTable: nil, diff: nil,
+                explanation: "", tips: tips, continueButton: AnswerSheetButton("") {}
+            )
+            .frame(width: 390)
+        )
+        return drawn.share(of: Midad.inkMuted) * drawn.size.width * drawn.size.height
+    }
+
+    /// The sheet draws the lightbulb only where the tip has it: a second tip adds no
+    /// second lightbulb.
+    @Test func theSheetDrawsOneLightbulbForTwoTips() throws {
+        let none = try lightbulbPoints(tips: [])
+        let one = try lightbulbPoints(tips: [""])
+        let two = try lightbulbPoints(tips: ["", ""])
+        let lightbulb = one - none
+        #expect(lightbulb > 5)
+        #expect(two - one < lightbulb / 2)
+    }
+
     // MARK: The verdict
 
     private func sheet(_ verdict: VerdictMark, _ word: String) -> some View {
@@ -68,7 +92,7 @@ struct AnswerSheetTests {
         #expect(!wrongSheet.contains(Midad.sign))
     }
 
-    /// The diff slot draws the diff it is given, sign and all; without one, nothing is red.
+    /// The diff slot draws the diff it is given: its marked letters and the tint behind them.
     @Test func theDiffSlotDrawsTheDiff() throws {
         let withDiff = try RenderedView(
             AnswerSheet(
@@ -81,6 +105,7 @@ struct AnswerSheetTests {
             )
             .frame(width: 390)
         )
-        #expect(withDiff.contains(Midad.signSoft))
+        #expect(withDiff.contains(Midad.sign))
+        #expect(withDiff.share(of: Midad.signSoft) > 0.003)
     }
 }

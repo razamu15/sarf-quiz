@@ -50,7 +50,11 @@ public struct RunningText: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    private var attributed: AttributedString {
+    /// The text as drawn: each Arabic run wrapped in an isolate (FSI … PDI), in the
+    /// Arabic face and `arabicInk`; the English left to the style around it.
+    ///
+    /// Used by: the body, and RunningTextTests.
+    var attributed: AttributedString {
         var whole = AttributedString()
         for run in Self.runs(of: text) {
             guard run.isArabic else {

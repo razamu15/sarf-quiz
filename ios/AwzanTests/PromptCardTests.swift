@@ -26,11 +26,28 @@ struct PromptCardTests {
         #expect(PromptCardSize.compact.padding == EdgeInsets(top: 12, leading: 16, bottom: 16, trailing: 16))
     }
 
-    @Test func aCompactWordCardIsShorterThanAFullOne() throws {
-        let content = PromptCardContent.word(text: "تَنْصُرُ", gloss: "“to help”")
-        let full = try RenderedView(PromptCard(content, size: .full).frame(width: 360))
-        let compact = try RenderedView(PromptCard(content, size: .compact).frame(width: 360))
-        #expect(compact.size.height < full.size.height)
+    /// How tall the card draws its content, without the padding its size adds.
+    private func contentHeight(_ content: PromptCardContent, _ size: PromptCardSize) throws -> CGFloat {
+        let card = try RenderedView(PromptCard(content, size: size).frame(width: 360))
+        return card.size.height - size.padding.top - size.padding.bottom
+    }
+
+    /// The word itself shrinks once graded, not only the room around it, on a word card
+    /// and a derived-word card alike.
+    @Test func theCompactCardDrawsTheWordSmaller() throws {
+        let words: [PromptCardContent] = [
+            .word(text: "تَنْصُرُ", gloss: "“to help”"),
+            .derivedWord(text: "اِسْتِظْلَال", gloss: "“to seek shade”"),
+        ]
+        for content in words {
+            #expect(try contentHeight(content, .compact) < contentHeight(content, .full) - 1, "\(content)")
+        }
+    }
+
+    /// The reading on a meaning card shrinks too; its root tiles stay the same.
+    @Test func theCompactCardDrawsTheMeaningSmaller() throws {
+        let content = PromptCardContent.meaning(reading: "“they two (m) did not teach”", radicals: ["ع", "ل", "م"])
+        #expect(try contentHeight(content, .compact) < contentHeight(content, .full) - 1)
     }
 
     // MARK: The sign

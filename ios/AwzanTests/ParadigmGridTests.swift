@@ -1,4 +1,4 @@
-// What the paradigm grid draws: a hit cell tinted and outlined in select, a gap on ground, and never the sign.
+// What the paradigm grid draws: a cell's fill, the singular column on the right, a hit outlined in select, never the sign.
 
 import SwiftUI
 import Testing
@@ -52,6 +52,17 @@ struct ParadigmGridTests {
         let outlined = try amr(hits: ["أَنْتَ"]).share(of: Midad.select)
         let plain = try amr(hits: []).share(of: Midad.select)
         #expect(outlined > plain + 0.005)
+    }
+
+    /// The columns read right to left: أَنْتَ, the first cell, is in the singular column,
+    /// on the grid's right, so its tint is there and not on the left.
+    @Test func theSingularColumnIsOnTheRight() throws {
+        let grid = try amr(hits: ["أَنْتَ"])
+        let third = CGSize(width: grid.size.width / 3, height: grid.size.height)
+        let rightColumn = CGRect(origin: CGPoint(x: third.width * 2, y: 0), size: third)
+        let leftColumn = CGRect(origin: .zero, size: third)
+        #expect(grid.share(of: Midad.selectSoft, in: rightColumn) > 0.1)
+        #expect(grid.share(of: Midad.selectSoft, in: leftColumn) < 0.01)
     }
 
     /// The hit is a container's look, so it is never the sign, which belongs to letters.

@@ -27,6 +27,20 @@ struct QuizBarTests {
         #expect(bar.contains(Midad.wrong))
     }
 
+    /// The right count sits by the ✓, in `correct`: four digits of it draw more `correct`
+    /// than one.
+    @Test func theRightCountIsTheOneInCorrect() throws {
+        func endless(right: Int, wrong: Int) throws -> RenderedView {
+            try RenderedView(
+                QuizBar(.endless(right: right, wrong: wrong, endLabel: "End quiz") {}, quitLabel: "Quit") {}
+                    .frame(width: 370).background(Midad.ground)
+            )
+        }
+        let manyRight = try endless(right: 8888, wrong: 1)
+        let manyWrong = try endless(right: 1, wrong: 8888)
+        #expect(manyRight.share(of: Midad.correct) > manyWrong.share(of: Midad.correct))
+    }
+
     /// The ✕ is a full tap target, so the bar is never shorter than 44pt.
     @Test func theBarIsATapTargetHigh() throws {
         let bar = try RenderedView(

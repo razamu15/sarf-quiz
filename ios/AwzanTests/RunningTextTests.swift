@@ -1,5 +1,6 @@
-// Where RunningText finds the Arabic in an English sentence: whole runs, with the spaces between Arabic words inside them.
+// Where RunningText finds the Arabic in an English sentence, and that each run it finds is isolated and in the Arabic ink.
 
+import SwiftUI
 import Testing
 @testable import Awzan
 
@@ -65,5 +66,29 @@ struct RunningTextTests {
     @Test func theRunsPutTheTextBackTogether() {
         let text = "تَنْصُرُ is فِعْل مُضَارِع مَعْلُوم مَرْفُوع, Form I, from نَصَرَ يَنْصُرُ — and it serves هِيَ and أَنْتَ alike."
         #expect(runs(text).map(\.text).joined() == text)
+    }
+
+    // MARK: The text as drawn
+
+    @MainActor private func drawn(_ text: String) -> AttributedString {
+        RunningText(text, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.sign).attributed
+    }
+
+    /// Each Arabic run is wrapped in FSI … PDI, so يُكْتَبُوا and فِعْل مُضَارِع keep their
+    /// order with English between them; the English is left as written.
+    @MainActor @Test func eachArabicRunIsIsolated() {
+        #expect(String(drawn("both هِيَ and أَنْتَ alike").characters)
+            == "both \u{2068}هِيَ\u{2069} and \u{2068}أَنْتَ\u{2069} alike")
+        #expect(String(drawn("يُكْتَبُوا — فِعْل مُضَارِع").characters)
+            == "\u{2068}يُكْتَبُوا\u{2069} — \u{2068}فِعْل مُضَارِع\u{2069}")
+    }
+
+    /// The Arabic takes `arabicInk`; the English takes the colour around it.
+    @MainActor @Test func onlyTheArabicTakesTheArabicInk() {
+        let text = drawn("The تـ prefix")
+        let pieces = text.runs.map { String(text[$0.range].characters) }
+        #expect(pieces == ["The ", "\u{2068}تـ\u{2069}", " prefix"])
+        #expect(text.runs.map { $0[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] }
+            == [nil, Midad.sign, nil])
     }
 }
