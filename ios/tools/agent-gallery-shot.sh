@@ -5,16 +5,19 @@
 #   ios/tools/agent-gallery-shot.sh /abs/path/to/worktree /abs/path/out.png [light|dark] [page]
 #
 # light is Paper and dark is Night. page is what AWZAN_GALLERY shows: type,
-# colour, shadow, components (every bench), or one bench's id. Left out, they
-# are light and components.
+# colour, shadow, components (every bench), or one bench's id.
+# CHOICE: left out, they are light and components.
 #
 # It holds the same lock as agent-app-test.sh from the build to the screenshot,
 # so no test run or other shot can change the screen in between, and it puts the
 # simulator's appearance back when it is done. It builds where agent-app-test.sh
 # does: the worktree's own folder in Xcode's usual DerivedData, out of ~/Desktop.
 #
-# Used by: component and screen units, for the Paper and Night screenshots on
-# their card.
+# FUTURE FIX: it saves one screen and does not scroll, so a page taller than the
+# screen is cut off (the Tables bench shows only the first row of its list).
+#
+# Used by: anyone checking a component or a gallery page by eye in Paper and
+# Night without opening Xcode; agent-gallery-shot.test.sh.
 
 set -euo pipefail
 
@@ -64,8 +67,8 @@ LAUNCHED="$(SIMCTL_CHILD_AWZAN_GALLERY="$PAGE" \
   xcrun simctl launch --terminate-running-process "$AGENTS_SIMULATOR" "$BUNDLE_ID")"
 APP_PID="${LAUNCHED##*: }"
 
-# The frame is ready when two screenshots a second apart are the same: the launch
-# animation and the first layout are over.
+# CHOICE: the frame is ready when two screenshots a second apart are the same,
+# after 2 s, so the launch animation and the first layout are over.
 sleep 2
 xcrun simctl io "$AGENTS_SIMULATOR" screenshot "$SHOTS/before.png" > /dev/null 2>&1
 for _ in $(seq "$SETTLE_SECONDS"); do
