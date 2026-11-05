@@ -1,0 +1,62 @@
+// What a chip draws: 40pt high in every role, a tick box on a many row before grading,
+// and its verdict after the label once graded.
+
+import SwiftUI
+import Testing
+@testable import Awzan
+
+@MainActor
+struct ChipTests {
+    private let she = ChipLabel(english: "she", arabic: "هِيَ")
+
+    private func width(_ state: AnswerState, _ picking: AnswerPicking) throws -> CGFloat {
+        try RenderedView(Chip(she, answer: state, picking: picking) {}).size.width
+    }
+
+    @Test func everyChipIsFortyPointsHigh() throws {
+        let chips = [
+            try RenderedView(Chip(ChipLabel(numeral: "II", arabic: "فَعَّلَ"), isSelected: false) {}),
+            try RenderedView(Chip(she, answer: .picked, picking: .many) {}),
+            try RenderedView(Chip(she, answer: .missed, picking: .many) {}),
+        ]
+        #expect(chips.map(\.size.height) == [40, 40, 40])
+    }
+
+    /// The box is 18pt, and 8pt sit between it and the label.
+    @Test func aManyRowsChipIsWiderByItsTickBox() throws {
+        // Drawn sizes are thirds of a point, so they are compared to within a hair.
+        #expect(try abs(width(.untouched, .many) - width(.untouched, .one) - 26) < 0.01)
+        #expect(try abs(width(.picked, .many) - width(.picked, .one) - 26) < 0.01)
+    }
+
+    @Test func aGradedChipDrawsNoTickBox() throws {
+        for state in AnswerState.allCases where state.isGraded {
+            #expect(try abs(width(state, .many) - width(state, .one)) < 0.01, "\(state)")
+        }
+    }
+
+    /// A ✓ or ✕ after the label, and `· missed` before the ✓ of a missed answer.
+    @Test func aGradedChipDrawsItsVerdictAfterItsLabel() throws {
+        let plain = try width(.untouched, .one)
+        #expect(try width(.correct, .one) > plain)
+        #expect(try width(.wrong, .one) > plain)
+        #expect(try width(.missed, .one) > width(.correct, .one))
+        #expect(try abs(width(.rest, .one) - plain) < 0.01)
+    }
+
+    /// The strike is one long line of ink across the English; the letters alone
+    /// have only short stretches.
+    @Test func aWrongPicksEnglishIsStruckThrough() throws {
+        let label = ChipLabel(english: "command", arabic: "أَمْر")
+        let wrong = try RenderedView(Chip(label, answer: .wrong, picking: .one) {})
+        let correct = try RenderedView(Chip(label, answer: .correct, picking: .one) {})
+        #expect(wrong.longestRun(of: Midad.ink) > 30)
+        #expect(correct.longestRun(of: Midad.ink) < 10)
+    }
+
+    @Test func aGradedChipKeepsItsColoursUndimmed() throws {
+        let correct = try RenderedView(Chip(she, answer: .correct, picking: .many) {})
+        #expect(correct.contains(Midad.correctSoft))
+        #expect(correct.contains(Midad.correct))
+    }
+}

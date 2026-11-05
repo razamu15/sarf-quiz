@@ -1,0 +1,140 @@
+// What a chip is doing, choosing from a set or answering a question, and the look each gives it.
+
+import SwiftUI
+
+/// The two jobs a chip does. Choosing is Tables' forms and Practice's filters:
+/// selected or not, and dashed where the set lacks the value. Answering is a row of
+/// the parse card: the six answer states, with a tick box on a `many` row.
+///
+///     .choosing(isSelected: true, isEnabled: true)    I فَعَلَ, filled
+///     .answering(.missed, picking: .many)             you (m) أَنْتَ · missed ✓, dashed
+///
+/// CHOICE: one Chip with two roles, not a second chip view, so an answer chip keeps
+/// the chip's slots, padding and height and the parse card reads like Practice.
+///
+/// Used by: Chip, which draws a role's look; ChipRoleTests.
+enum ChipRole: Equatable {
+    /// Choosing from a set. A chip the set lacks is disabled.
+    case choosing(isSelected: Bool, isEnabled: Bool)
+    /// Answering: one of the six answer states, on a row that takes one pick or many.
+    case answering(AnswerState, picking: AnswerPicking)
+
+    /// The chip's background.
+    var fill: Color {
+        switch self {
+        // A selected chip fills with `select`. (`sign` is only for grammar letters.)
+        case .choosing(let isSelected, _): isSelected ? Midad.select : Midad.raised
+        case .answering(let state, _): state.fill(on: .chip)
+        }
+    }
+
+    /// The colour of the numeral and the English.
+    var englishInk: Color {
+        switch self {
+        case .choosing(_, isEnabled: false): Midad.inkFaint
+        case .choosing(let isSelected, isEnabled: true): isSelected ? Midad.onSelect : Midad.ink
+        case .answering(let state, _): state.englishInk(on: .chip)
+        }
+    }
+
+    /// The colour of the Arabic.
+    var arabicInk: Color {
+        switch self {
+        case .choosing(_, isEnabled: false): Midad.inkFaint
+        case .choosing(let isSelected, isEnabled: true): isSelected ? Midad.onSelect : Midad.inkMuted
+        case .answering(let state, _): state.arabicInk(on: .chip)
+        }
+    }
+
+    var borderColor: Color {
+        switch self {
+        case .choosing(_, isEnabled: false): Midad.lineStrong
+        case .choosing(let isSelected, isEnabled: true): isSelected ? Midad.select : Midad.lineStrong
+        case .answering(let state, _): state.borderColor
+        }
+    }
+
+    var borderStyle: StrokeStyle {
+        switch self {
+        // A dashed border (not a faded chip) reads as "not available".
+        case .choosing(_, isEnabled: false): StrokeStyle(lineWidth: 1, dash: [4, 3])
+        case .choosing(_, isEnabled: true): StrokeStyle(lineWidth: 1)
+        case .answering(let state, _): state.borderStyle
+        }
+    }
+
+    /// Whether the chip draws a tick box before its label: an answer on a `many`
+    /// row, until graded.
+    var showsTickBox: Bool {
+        switch self {
+        case .choosing: false
+        case .answering(let state, let picking): picking.showsTickBox(in: state)
+        }
+    }
+
+    /// Whether the tick box is ticked.
+    var isTicked: Bool {
+        switch self {
+        case .choosing: false
+        case .answering(let state, _): state == .picked
+        }
+    }
+
+    /// The ✓ or ✕ at the chip's far end, once graded.
+    var mark: VerdictMark? {
+        switch self {
+        case .choosing: nil
+        case .answering(let state, _): state.mark
+        }
+    }
+
+    /// The word after the label, `missed`, drawn in the mark's colour.
+    var word: String? {
+        switch self {
+        case .choosing: nil
+        case .answering(let state, _): state.word
+        }
+    }
+
+    /// A wrong pick has its numeral and English struck through.
+    var strikesEnglish: Bool {
+        switch self {
+        case .choosing: false
+        case .answering(let state, _): state.strikesEnglish
+        }
+    }
+
+    /// Whether the chip is a button at all. A graded answer is drawn without one,
+    /// because a disabled button is dimmed and a graded chip must keep its colours.
+    var isButton: Bool {
+        switch self {
+        case .choosing: true
+        case .answering(let state, _): !state.isGraded
+        }
+    }
+
+    /// Whether the button takes taps. A chip the set lacks does not.
+    var isEnabled: Bool {
+        switch self {
+        case .choosing(_, let isEnabled): isEnabled
+        case .answering: true
+        }
+    }
+
+    /// The answer's state, which the chip cross-fades between. Nil while choosing,
+    /// where a change of selection is not faded.
+    var answerState: AnswerState? {
+        switch self {
+        case .choosing: nil
+        case .answering(let state, _): state
+        }
+    }
+
+    var accessibilityTraits: AccessibilityTraits {
+        switch self {
+        // VoiceOver announces whether each chip is selected.
+        case .choosing(let isSelected, _): isSelected ? [.isButton, .isSelected] : .isButton
+        case .answering(let state, let picking): picking.accessibilityTraits(in: state)
+        }
+    }
+}
