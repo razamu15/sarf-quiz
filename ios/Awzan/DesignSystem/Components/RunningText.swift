@@ -25,7 +25,8 @@ public struct RunningTextRun: Equatable, Sendable {
 /// diff's note and the peek's heading isolate their runs the same way.
 ///
 /// Used by: AnswerSheet, for the explanation, the verdict note and the tips; AnswerDiff,
-/// for its note; FullTablePeek, for its citation and chart label.
+/// for its note; FullTablePeek, for its citation and chart label; the gallery's
+/// QuizComponentsBench, for its captions.
 public struct RunningText: View {
     private let text: String
     private let style: TypeStyle

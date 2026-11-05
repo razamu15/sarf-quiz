@@ -11,7 +11,10 @@ import SwiftUI
 ///
 /// Used by: DesignSystemGallery, through `benches`.
 struct QuizComponentsBench: View {
-    /// One page, in the order the gallery shows them.
+    /// One page, in the order the gallery shows them. The raw value is the name a
+    /// screenshot asks for: `quiz-bar`.
+    ///
+    /// Used by: `benches`, the body's switch, and QuizComponentsBenchTests.
     enum Page: String, CaseIterable {
         case bar = "quiz-bar"
         case promptDerived = "quiz-prompt-derived"
@@ -25,6 +28,8 @@ struct QuizComponentsBench: View {
         case peek = "quiz-peek"
 
         /// The page's heading, short enough for one line.
+        ///
+        /// Used by: `benches`, for each bench's title.
         var title: String {
             switch self {
             case .bar: "Quiz · bar, word card"
@@ -254,6 +259,8 @@ struct QuizComponentsBench: View {
     ].map { ParadigmGridCell(pronoun: $0.0, word: $0.1, isHit: $0.0 == "أَنْتَ") }
 
     /// A note on what a sample shows. Some name Arabic words, so their runs are isolated.
+    ///
+    /// Used by: every page, above each sample.
     private func caption(_ text: String) -> some View {
         RunningText(text, style: .caption, arabicStyle: .arabicLabel, arabicInk: Midad.inkMuted)
             .foregroundStyle(Midad.inkMuted)

@@ -30,6 +30,8 @@ public enum QuizBarTick: CaseIterable, Sendable {
     }
 
     /// The tick's colour: ink once done, `lineStrong` now, `fill` still to come.
+    ///
+    /// Used by: QuizBar, for each tick, and QuizBarTickTests.
     var fill: Color {
         switch self {
         case .done: Midad.ink
@@ -44,7 +46,10 @@ public enum QuizBarTick: CaseIterable, Sendable {
 /// CHOICE: the count comes in as written, beside the numbers the ticks need, so its
 /// wording stays the quiz screen's.
 ///
-/// Used by: QuizBar.
+/// CHOICE: it lives beside QuizBar, the one view that takes it, as ChipLabel lives
+/// beside Chip.
+///
+/// Used by: QuizBar, QuizBarTests, and the gallery's QuizComponentsBench.
 public enum QuizBarProgress {
     /// A session of a fixed length: a tick per question, `now` the one on screen
     /// (counted from 0), and the count as written (`2 of 5`).

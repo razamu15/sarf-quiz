@@ -46,6 +46,8 @@ public struct ParadigmGridColumnHead: Equatable, Sendable {
 /// One row of a layout: how many columns each of its cells spans, right to left, and
 /// whether a heavier rule above it opens a new person.
 ///
+/// CHOICE: it lives beside ParadigmGrid, with the layout whose table is made of it.
+///
 /// Used by: ParadigmGridLayout's table, ParadigmGrid, and ParadigmGridLayoutTests.
 struct ParadigmGridRow: Equatable, Sendable {
     let columnSpans: [Int]
@@ -81,6 +83,9 @@ public enum ParadigmGridLayout: CaseIterable, Sendable {
     static let columnCount = 3
 
     /// The rows, top to bottom, each with its pronouns in a comment, right to left.
+    ///
+    /// Used by: ParadigmGrid, for each row's spans and rule; `cellCount`;
+    /// `cellIndicesByRow`; and ParadigmGridLayoutTests.
     var rows: [ParadigmGridRow] {
         switch self {
         case .fullChart: [
@@ -98,6 +103,9 @@ public enum ParadigmGridLayout: CaseIterable, Sendable {
     }
 
     /// How many cells the layout takes: 14, or 6.
+    ///
+    /// Used by: ParadigmGrid's init, to check the cells it is given, and
+    /// ParadigmGridLayoutTests.
     var cellCount: Int {
         rows.reduce(0) { $0 + $1.columnSpans.count }
     }

@@ -34,7 +34,11 @@ public struct PromptPill: Equatable, Sendable {
 /// CHOICE: the texts come as shown, a gloss or a reading with its quotation marks, as
 /// Tables' wording quotes a gloss before the word bar draws it.
 ///
-/// Used by: PromptCard, which switches over every case.
+/// CHOICE: it lives beside PromptCard, the one view that takes it, as ChipLabel lives
+/// beside Chip.
+///
+/// Used by: PromptCard, which switches over every case; PromptCardTests; and the
+/// gallery's QuizComponentsBench.
 public enum PromptCardContent: Equatable, Sendable {
     /// A conjugated word to parse, and its gloss.
     case word(text: String, gloss: String)
@@ -64,6 +68,8 @@ public enum PromptCardSize: CaseIterable, Sendable {
     case compact
 
     /// The style of the word under study, on a word or derived-word card.
+    ///
+    /// Used by: PromptCard's word and derived-word layouts, and PromptCardTests.
     var wordStyle: TypeStyle {
         switch self {
         case .full: .arabicHero
@@ -73,6 +79,8 @@ public enum PromptCardSize: CaseIterable, Sendable {
     }
 
     /// The style of the English reading on a meaning card.
+    ///
+    /// Used by: PromptCard's meaning layout, and PromptCardTests.
     var meaningStyle: TypeStyle {
         switch self {
         case .full: .meaningDisplay
@@ -82,6 +90,8 @@ public enum PromptCardSize: CaseIterable, Sendable {
     }
 
     /// The space inside the card's edge.
+    ///
+    /// Used by: PromptCard, around every layout, and PromptCardTests.
     var padding: EdgeInsets {
         switch self {
         case .full: EdgeInsets(top: Midad.space5, leading: Midad.space5, bottom: Midad.space6, trailing: Midad.space5)
