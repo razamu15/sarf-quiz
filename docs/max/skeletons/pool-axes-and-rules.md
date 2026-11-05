@@ -31,7 +31,7 @@ plan asks and the JS does not. Section d traces each field back to these numbers
 | 9 | What must the drawn word have, so that every live row can be asked of it? | have | `parse.js:39–40`, `parse-axes.js:158`, `:198` | `ParseAxisRule.drawRequirement`, `DrawRequirement` |
 | 10 | Which forms, tenses, moods and voices does the pool hold, for the chips? | have | `parse-axes.js:84`, `:94`, `:106`, `:137` | `ChartCellSummary` |
 | 11 | Which moods can be right: only the ones the pool holds. | have | `parse-axes.js:126` | `ChartCellSummary.moods` |
-| 12 | Where do the random picks come from? | new | `IOS_PORT_PLAN.md:246` | `RandomSource` (the Question and Answer skeleton); the app's and a seeded one in section e |
+| 12 | Where do the random picks come from? | new | `IOS_PORT_PLAN.md:246` | `RandomSource` (the Question and Answer skeleton); the app's and a seeded one, beside it, in section e |
 
 ### Dispatch
 
@@ -46,7 +46,7 @@ plan asks and the JS does not. Section d traces each field back to these numbers
 
 | # | The question | | Where | Answered by |
 |---|---|---|---|---|
-| 16 | How many words, or questions, does this setup give? | have | `relevance.js:143–147`, `03-practice.md:58`, `:78–82` | `possibleQuestions(in:relevance:)` → `QuestionCount` |
+| 16 | How many words, or questions, does this setup give? | have | `relevance.js:143–147`, `03-practice.md:58`, `:78–82` | `QuestionCount(of: pool)` |
 | 17 | Say *words* for a parse session, *questions* otherwise. | have, by the screen | `practice-classic.js:157`, `03-practice.md:84–86` | `QuestionCount.words` or `.questions` |
 | 18 | Which rows or kinds are asked: the ticks. | have | `practice-classic.js:137`, `03-practice.md:59` | `Relevance.liveCategories` |
 | 19 | Which are retired, and why: one line each. | have | `practice-classic.js:139`, `03-practice.md:60–61` | `Relevance.retired` → `RetiredRule` |
@@ -120,7 +120,7 @@ plan asks and the JS does not. Section d traces each field back to these numbers
         liveCategories ─▶ [JudgementCategory]          the setup bar's ticks
         retired        ─▶ RetiredRule   judgementCategory · reason: RetirementReason
                                           .fewerThanTwoAnswers(sentence) · .noWordFitsEveryRow
- possibleQuestions(in: pool, relevance:) ──▶ QuestionCount   .words(n) · .questions(n)
+ QuestionCount(of: pool)                              .words(n) · .questions(n)   works out relevance itself
 
  Who calls whom
    setup bar      ─▶ WordPool(…) off the main thread ─▶ Relevance ─▶ liveCategories, retired, QuestionCount
@@ -164,7 +164,7 @@ One type per file. Lines are the file's whole length.
 | `Rules/DerivedNounFact.swift` | which derived-noun fact a rule counts | 11 |
 | `Rules/LiveRule.swift` | always, or live while a fact varies, with the reason | 23 |
 | `Rules/ParseAxisRule.swift` | the five parse rows, as values, in card order | 66 |
-| `Rules/QuestionRule.swift` | the five other kinds, as values | 51 |
+| `Rules/QuestionRule.swift` | the five other kinds, as values | 52 |
 | `Rules/Relevance.swift` | live and retired, one case per kind of session; the setup bar's one shape | 46 |
 | `Rules/RetiredRule.swift` | one retired row or kind: its category and why | 13 |
 | `Rules/RetirementReason.swift` | the pool's reason, or the session's | 18 |
@@ -174,15 +174,19 @@ Tests, in `Tests/SarfQuizTests/`. Nothing in these folders is saved, so there is
 Instead the tests make every type by its memberwise init and read each stored field by name, so a rename stops them
 building, and they pin every row of both registries against the JS:
 
-- `WordPoolTests`: a pool keeps what it was made with; its charts are its plan's; its word count is its cells' or its
-  nouns'; both summaries' fields; every pool value is `Sendable`.
+- `WordPoolTests`: a pool keeps what it was made with, its service included; its verbs are in lexicon order; its
+  charts are its plan's; its word count is its cells' or its nouns'.
+- `ChartCellSummaryTests`, `DerivedNounSummaryTests`: each summary's fields.
 - `DrawnWordTests`: a drawn word's fields; the sample is a real cell; its `wordSpec` is the cell as keys, bāb included.
 - `DerivedNounTests`: a noun's type and word, checked against the service.
 - `ParseAxisRuleTests`: the five rows in card order; each one's selection rule, live rule with its reason word for
   word, and draw requirement; each counts as its own axis.
-- `QuestionRuleTests`: one rule per kind but parse; each one's live rule and reason; each counts as its own category.
+- `QuestionRuleTests`: one rule per kind but parse; each one's live rule and reason; each counts only its own pool's
+  facts; each counts as its own category.
 - `RelevanceTests`: a parse card and another session tick and retire in the same shape; a row dropped for the session
-  says so; a count carries its unit; every rule value is `Sendable`.
+  says so.
+- `QuestionCountTests`: a count carries its unit.
+- `SendableTests`: every pool value and every rule value is `Sendable`.
 
 ---
 
@@ -297,16 +301,18 @@ extension ConjugationService {
     func derivedNouns(of verb: RootInForm) -> [DerivedNoun]
 }
 
-// Pool/SeededRandomSource.swift
+// Models/SystemRandomNumberGenerator+RandomSource.swift
 extension SystemRandomNumberGenerator: RandomSource {}      // the app's source
 
+// Models/SeededRandomSource.swift
 /// The same numbers for the same seed, every run.  Used by: tests, SwiftUI previews.
 public struct SeededRandomSource: RandomSource {
     public init(seed: UInt64)
     public mutating func next() -> UInt64                    // SplitMix64
 }
 ```
-S3.1 also writes the dump script and `plan-pools.json` (decision 8), and the test that reads it.
+The two sources sit in `Models/` beside `RandomSource`, not in `Pool/`: every builder, shuffle and preview takes one,
+not only the draw. S3.1 also writes the dump script and `plan-pools.json` (decision 8), and the test that reads it.
 
 **S3.2 · the parse rows.**
 
@@ -334,13 +340,31 @@ extension Relevance {
     public init(of pool: WordPool, droppedForSession: Set<ParseAxis>)
 }
 
-/// How many questions this pool can give: its words for a parse session, its words × live kinds otherwise.
-/// Used by: the live recount (the setup bar's count, and whether Start is enabled).
-public func possibleQuestions(in pool: WordPool, relevance: Relevance) -> QuestionCount
+// Rules/QuestionCount+Pool.swift
+extension QuestionCount {
+    /// How many questions this pool can give: its words for a parse session, its words × live kinds otherwise.
+    /// It works out the pool's relevance itself, with nothing dropped.
+    /// Used by: the live recount (the setup bar's count, and whether Start is enabled).
+    public init(of pool: WordPool)
+}
 ```
 A rule is live when it is `.always`, or when the fact it names has two or more values in the pool
 (`relevance.js:107`). A parse session reads `ParseAxisRule.all`; any other reads the `QuestionRule.all` of its quiz
-type. Zero live means zero questions (`relevance.js:145`).
+type. Zero live means zero questions (`relevance.js:145`). The count takes the pool alone, as `possibleQuestions(pool)`
+does (`relevance.js:143`), so it can't be handed one pool's relevance and another pool's words.
+
+Three facts must agree, and nothing in the types makes them: the plan's quiz type, the `PoolContents` case, and the
+kind of fact each rule counts. S3.3 fails loudly when they don't, with a `preconditionFailure` naming the rule or the
+pool. None of these is a student's mistake. Each is a mistake in the code.
+
+- **A rule counts a fact its pool doesn't hold:** `QuestionRule(category: .derivedKind, liveRule:
+  .whileChartCellsVary(.tenses, …))`, asked of a derived pool. The JS counts an empty set and retires the kind, so a
+  wrong table row reads as a pool with nothing to ask. `QuestionRuleTests.eachKindCountsItsOwnPoolsFacts` keeps
+  today's table right.
+- **A pool's contents don't fit its plan:** a `.derived` plan holding `.chartCells`. Only the internal init can make
+  one; the walk can't.
+- **A question rule for `parse`:** it already stops when its `judgementCategory` is read. `QuestionRule.all` has none,
+  and `oneRuleForEachKindButTheParseCard` keeps it so.
 
 ---
 
@@ -406,7 +430,14 @@ rename or a reshape, never a migration. But S3.1–3.3, the four builders and di
 - **JS.** Each axis row carries four closures: `distinctAnswers`, `options`, `correctKeys`, `requiresDraw`
   (`parse-axes.js:76–203`). Each rule row carries `distinctAnswers` and `build` (`relevance.js:35–79`).
   `PORT_INVENTORY` §1.5 says to keep the closures, make them `@Sendable`, and type `distinctAnswers` as
-  `(WordPool) -> Int`.
+  `(WordPool) -> Int`. The Voice row, cut short (`parse-axes.js:133–162`):
+  ```js
+  { id: 'voice', label: 'Voice', select: 'many', reason: 'only one voice reachable',
+    distinctAnswers: (pool) => pool.varies.voices.size,
+    options: (pool) => [...pool.varies.voices].map(…),
+    correctKeys: (pool, drawn) => ['malum', 'majhul'].filter(…),
+    requiresDraw: (drawn) => !!conjugate({ ...drawn.spec, voice: the other one }, drawn.slot) }
+  ```
 - **Spec.** "Adding an axis is one registry row (`id`, label, `select`, answer-space, reason, options, the draw
   precondition it imposes); nothing else changes" (`questions.md:116`).
 - **Built.** Values only.
@@ -445,12 +476,14 @@ rename or a reshape, never a migration. But S3.1–3.3, the four builders and di
     `retired` holds mood with "iʿrāb needs the muḍāriʿ in more than one state", and voice with "only one voice
     reachable".
   - The **label** is the glossary's, by `JudgementCategory`. Results' *By question* and Home's weakest row group by
-    the same key, so a row has one label on all three screens.
+    the same key. The card's own row label is keyed by `ParseAxis` in the Question and Answer skeleton, so S4.1
+    writes one table, by `JudgementCategory`, and the card reads its row's label as `JudgementCategory(axis)`'s.
+    Then a row has one label on the card, the setup bar, Results and Home.
   - The **reason** is the rule's own sentence, on its `LiveRule`, beside the fact it explains. Change what a rule
     counts, and its sentence is on the same line.
 - **Where it departs from the spec.** The label is not on the row. The Question and Answer skeleton already gave
-  every row label to the glossary. The spec's point holds: the glossary names `JudgementCategory` in a `switch` with no
-  default, so a new kind can't build without a label.
+  every row label to the glossary. The spec's point still holds once S4.1 writes the glossary's labels as a `switch`
+  over `JudgementCategory` with no default: a new kind can't build without a label. No such switch exists yet.
 - **Alternatives.**
   - (a) Label and reason on each row, as the JS has it. The card's row label (the glossary's) and the setup bar's (the
     row's) are then two strings for one row.
@@ -513,7 +546,7 @@ rename or a reshape, never a migration. But S3.1–3.3, the four builders and di
 - **A seed is not enough on its own.** A Swift `Set` or dictionary iterates in a different order on each run. So every
   set is read in its type's case order before a pick or a chip row is made from it, and the derived nouns come as a
   list. The JS reads a set in the order the walk met each value (`parse-axes.js:84`). For the six standard plans that
-  is case order too.
+  is case order too, but not everywhere, and a student will see the difference (decision 18).
 - **Alternatives.**
   - (a) The seeded source in the test target only. The app's tests and previews can't reach it, and would each write
     their own.
@@ -600,24 +633,110 @@ rename or a reshape, never a migration. But S3.1–3.3, the four builders and di
 - **Spec.** "Say *words*, not *questions*, so the drop reads as a change of unit" (`03-practice.md:84–86`, and the
   acceptance line `:175`).
 - **Built.** `QuestionCount.words(1400)` for a parse session; `.questions(423)` otherwise. The sum and its unit are
-  written in one place.
+  written in one place, `QuestionCount(of: pool)` (section e), which works out the pool's relevance itself.
 - **Alternative.** An `Int`, with the setup bar reading the quiz type. "A parse session counts words" is then written
   twice: once as a sum, once as wording.
 
-### Other decisions
+### 11 · The pool keeps the service its words came from
 
-| # | Built | Instead | Why |
-|---|---|---|---|
-| 11 | The pool keeps the service that made it (`WordPool.conjugation`, internal) | dispatch hands the service to each builder | the drawn word and its other voice come from one service |
-| 12 | `charts` is read off the plan | stored on the pool, as the JS has it | one fact in one place; a pool made by hand can't disagree with its plan |
-| 13 | The draw always draws from the pool's charts | a `fromCharts` argument (`word-pool.js:139`) | no caller has narrowed it since the parse card replaced the voice and iʿrāb questions |
-| 14 | No question rule for `parse` | a `parse` row with `always: true` (`relevance.js:41`) | relevance never reads it; its only reader was the label map |
-| 15 | The iʿrāb row counts the moods in the pool, not mabnī | count mabnī as an answer when the pool holds a māḍī or an amr | ported as the JS has it, and the spec's table agrees: the first-open plan retires Iʿrāb, though its words are marfūʿ or mabnī. Say if it should be asked there |
-| 16 | The quiz never makes a `RootInForm`, and Tables keeps `ChosenVerb` | a public failable init on `RootInForm` | the pool gets its verbs from `LexiconService.candidates`, and every builder is handed one |
-| 17 | A drawn word is a chart cell. The derived builders pick a verb themselves, with their own retry (`derived.js:128`) | a drawn derived noun | that retry differs per kind, and is the builders' |
-| 18 | Every set is read in its type's case order before a pick or a chip row | the order the values were met, as the JS has it | a Swift `Set`'s order changes between runs (decision 7) |
-| 19 | `DrawnWord.conjugationSpec`, after its type | `spec`, as the JS has it | a field follows its type's name, and `wordSpec` sits beside it |
-| 20 | `WordPool`'s memberwise init is internal; S3.1 adds the public one that walks | a public memberwise init | tests make a pool by hand; nothing else should |
+- **JS.** There is no service to keep. Every file imports the one `conjugate` (`word-pool.js:21`,
+  `from-meaning.js:37`, `parse-axes.js:45`).
+- **Spec.** Silent.
+- **Built.** `WordPool.conjugation`, internal. The draw's Voice requirement writes the drawn نَصَرَ in the other voice
+  with `pool.conjugation`, and gets نُصِرَ from the same service that wrote نَصَرَ.
+- **Instead.** Dispatch hands a service to each builder beside the pool. The drawn word and its other voice could then
+  come from two services.
+
+### 12 · A pool's charts are read off its plan
+
+- **JS.** Stored beside the plan: `charts = planCharts(plan)`, handed out with it (`word-pool.js:74`, `:155`).
+- **Spec.** Silent. `QuizPlan.charts` already gives them.
+- **Built.** `pool.charts` is `plan.charts`. The first-open plan's are `[.madiMalum, .mudariMalumRaf]`.
+- **Instead.** Store them, as the JS does. A pool made by hand could then hold charts its plan doesn't name.
+
+### 13 · The draw always draws from the pool's charts
+
+- **JS.** `draw(fromCharts = charts, requires = null)` (`word-pool.js:139`). Every caller passes the pool's own:
+  `pool.draw()` (`relevance.js:67`, `:75`) and `pool.draw(pool.charts, …)` (`parse.js:40`).
+- **Spec.** Silent.
+- **Built.** `pool.draw(meeting: [.oppositeVoiceExists], using: &random)`, with no charts argument.
+- **Instead.** Keep `fromCharts`. Nothing has narrowed it since the parse card replaced the voice and iʿrāb
+  questions.
+
+### 14 · No question rule for `parse`
+
+- **JS.** `{ id: 'parse', quizType: 'identify', label: 'Parse the word', always: true }` (`relevance.js:41`).
+  `buildFor` sends a parse session to the axes instead (`:125`), so only the label maps read it (`results.js:18`,
+  `practice-wizard.js:215`).
+- **Spec.** Silent. "Parse the word" is the label of the quiz type, `identify`.
+- **Built.** `QuestionRule.all` has five rows and no `parse`. A parse session reads `ParseAxisRule.all`. A rule for
+  `parse` stops when its category is read (section e).
+- **Instead.** A sixth row, `.always`, which relevance would have to skip for every parse session.
+
+### 15 · The iʿrāb row counts the pool's moods, not mabnī
+
+- **JS.** The row is live while the pool holds two moods: `distinctAnswers: (pool) => pool.varies.moods.size`
+  (`parse-axes.js:103`). Yet it always offers mabnī (`:106`), and mabnī is the answer for a māḍī, an amr and nūn
+  al-niswa (`:73`, `:123`).
+- **Spec.** The same. The row's chips include "mabnī — no iʿrāb", and it retires with "iʿrāb needs the muḍāriʿ in more
+  than one state" (`questions.md:34`). The measured table retires Iʿrāb for the first-open plan (`03-practice.md:92`).
+- **Example.** The first-open plan holds يَنْصُرُ, which is marfūʿ, and نَصَرَ and يَنْصُرْنَ, which are mabnī. Two
+  answers occur in one pool, but it has one mood, so Iʿrāb retires.
+- **Built.** As the JS and the spec have it: `.whileChartCellsVary(.moods, …)`.
+- **The other way.** Count mabnī as an answer whenever the pool holds a māḍī, an amr or a nūn al-niswa cell. Then
+  Iʿrāb asks "marfūʿ or mabnī?" in the first-open plan, and in every plan with a muḍāriʿ, since nūn al-niswa is always
+  there. It would retire only for a pool with no muḍāriʿ. Two costs: for a māḍī word, the Tense answer gives the
+  Iʿrāb answer away, and the reason sentence would need rewording.
+- **Say** if it should be asked there.
+
+### 16 · The quiz never makes a `RootInForm`
+
+- **JS.** A verb is `{ root, formId }`, made by the lexicon's `candidates` (`word-pool.js:20`), and builders take
+  `(root, formId)` (`derived.js:132`).
+- **Spec.** Silent.
+- **Built.** The pool's verbs come from `LexiconService.candidates(types:forms:)`, as `[RootInForm]`; the first-open
+  plan's first is كتب in Form I. A builder is handed one. Tables keeps its own `ChosenVerb`.
+- **Instead.** A public failable init on `RootInForm`, nil for a form the root doesn't have, so Tables and the quiz
+  share one type. That is a SarfCore change.
+
+### 17 · A drawn word is a chart cell; the derived builders pick their own verb
+
+- **JS.** `drawDerived(pool, make)` picks a verb from `pool.candidates` and tries the builder up to 60 times
+  (`derived.js:128–136`). Each builder turns verbs away for its own reason. *Pick the derivative* needs two nouns and
+  two wrong words (`:42`, `:52`). *Which form it is from* needs two other forms that write a different word (`:114`).
+  *Which derivative it is* takes any verb with one noun (`:73`).
+- **Spec.** Silent.
+- **Built.** `draw` gives chart cells only. The three derived builders take `pool.candidates` and `derivedNouns(of:)`,
+  and keep their own retry.
+- **Instead.** A drawn word that can be a derived noun. The retry would still differ per kind, so it would still be
+  the builders'.
+
+### 18 · Every set is read in its type's case order
+
+- **JS.** In the order the walk met each value (`parse-axes.js:84`). For the six standard plans that is case order.
+  The Home mazīd drill meets its forms as II III IV VI VIII X V VII, so its Form row shows them in that order.
+- **Spec.** Silent on the order of a row's chips.
+- **Built.** Case order: the mazīd drill's Form row shows II III IV V VI VII VIII X. A seed then gives the same chips
+  on every run (decision 7).
+- **Instead.** The order met, which a Swift `Set` can't keep: its order changes between runs.
+- **A change a student sees.** It is not only a fix for seeding. The fixture compares sets, so it won't flag the new
+  order.
+
+### 19 · `DrawnWord.conjugationSpec`, after its type
+
+- **JS.** `drawn.spec`, `{ root, formId, tense, voice, mood }` (`word-pool.js:145–148`).
+- **Spec.** Silent.
+- **Built.** `drawn.conjugationSpec`, a `ConjugationSpec`: نصر · I · `.mudariMalumRaf`. Beside it sits
+  `drawn.wordSpec`, a `WordSpec`.
+- **Instead.** `spec`. Beside `wordSpec`, a reader can't tell which spec it is.
+
+### 20 · The memberwise init is internal
+
+- **JS.** `wordPool(plan, playableTypes)` is the only maker (`word-pool.js:73`).
+- **Spec.** Silent.
+- **Built.** `WordPool(plan:candidates:contents:conjugation:)` is internal, and tests make a pool by hand with it.
+  S3.1 adds the public `WordPool(plan:lexicon:conjugation:)`, which walks.
+- **Instead.** A public memberwise init. A screen could then make a pool with counts no walk found.
 
 ---
 
@@ -626,7 +745,10 @@ rename or a reshape, never a migration. But S3.1–3.3, the four builders and di
 - **Dispatch, the question stream and its repeat key** are the quiz run's skeleton (S4.6–4.7).
 - **When the run gives up, and which row it drops**, are the quiz run's skeleton. Decision 9 has a default.
 - **Whether the live recount stops a replaced walk** is the live recount's skeleton (S5.2).
-- **Every label**, the doer's wording included, is the glossary's (S4.1).
+- **Every label**, the doer's wording included, is the glossary's (S4.1). One table, by `JudgementCategory`, serves
+  the card's rows too (decision 4).
+- **How many Form chips.** The spec offers "the forms in the pool, up to 4" (`questions.md:32`). The JS offers every
+  form the pool holds (`parse-axes.js:84`): eight in the mazīd drill. S3.2 should port the JS, and you decide.
 - **`PronounSlot.mudariEndingClass` is internal to SarfCore**, with a `FUTURE FIX` saying the parse card needs it.
   S3.2's iʿrāb row needs it public. That is a SarfCore change.
 - **The derived builders' made-up root for wrong forms** is the question-builder shape's skeleton.
