@@ -1,0 +1,17 @@
+// What the quiz run hands grade(): the student's picks or text, before they are judged.
+
+/// What the student did, before it is judged. One case per response mode. It is
+/// not saved; grade() turns it into an Answer.
+///
+///     choice   picked [word("تُنْصَرُ")]
+///     typed    text "يَنْصُرُ "          as typed: not yet normalised or trimmed
+///     parse    picked [doer: [p3fs], tense: [mudari], …]
+///
+/// A parse row with no entry was left blank, and grades wrong.
+///
+/// Used by: the quiz run (builds it from the screen's picks), grade().
+public enum Submission: Hashable, Sendable {
+    case choice(picked: Set<OptionKey>)
+    case typed(text: String)
+    case parse(picked: [ParseAxis: Set<OptionKey>])
+}
