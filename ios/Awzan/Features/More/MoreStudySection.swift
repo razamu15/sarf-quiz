@@ -24,8 +24,8 @@ struct MoreStudySection: View {
         }
     }
 
-    // CHOICE: the control sits under the title, full width, so a setting with
-    // longer labels still fits. The spec has it on the right; there is no design.
+    // CHOICE: the control sits under the title, full width, not on the right of
+    // the row, so a setting with longer labels still fits.
     private struct Row: View {
         let model: MoreModel
         let row: MoreModel.SettingRow

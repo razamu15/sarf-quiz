@@ -3,6 +3,9 @@
 
 import Foundation
 
+// CHOICE: a struct with no state, made again each time the More tab draws, not
+// a class the app model keeps. It becomes one when the tab has state to keep.
+
 /// The settings rows, read from the settings table, and the one way to change
 /// them; the licences and the version, read from the app's bundle.
 ///

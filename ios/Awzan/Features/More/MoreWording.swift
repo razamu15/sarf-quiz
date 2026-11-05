@@ -13,6 +13,8 @@ extension MoreModel.SettingRow {
 }
 
 extension MoreModel.AppVersion {
+    // CHOICE: the build is shown after the version, not left out.
+
     /// "0.1 (1)": the version, then the build.
     ///
     /// Used by: the Version row.

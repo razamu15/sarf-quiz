@@ -25,6 +25,9 @@ extension MoreModel {
     /// Used by: the About section and the licences page.
     struct FontLicence: Identifiable, Hashable {
         let family: String
+        // CHOICE: the whole name, as a test fixture is named, not a bare name
+        // with ".txt" assumed.
+
         /// The whole file name, as it sits in the bundle.
         let licenceFile: String
         /// Every font file the licence covers.

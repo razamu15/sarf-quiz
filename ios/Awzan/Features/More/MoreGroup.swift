@@ -2,6 +2,9 @@
 
 import SwiftUI
 
+// CHOICE: More draws its own rows and box now, in Home's list style, rather
+// than waiting for the design system's list row.
+
 /// Rows one under the other on the raised colour, with a hairline border and
 /// rounded corners. The section puts the dividers between its rows.
 ///
