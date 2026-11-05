@@ -7,25 +7,66 @@ import SwiftUI
 struct DesignSystemGallery: View {
     /// Every family of components, in the order the page shows them. A new family
     /// is its own bench file in Gallery/ and one line here.
-    private static let benches: [GalleryBench] = [
+    ///
+    /// Used by: the page, Page, and DesignSystemGalleryTests.
+    static let benches: [GalleryBench] = [
+        // CHOICE: the Tables bench's id is `tables-components`, after what it holds.
         GalleryBench(id: "tables-components", title: "Components · what Tables needs") { TablesComponentsBench() },
     ]
 
-    private enum TokenSection: String, CaseIterable { case type, colour, shadow }
+    /// The sections drawn from the tokens, in the order the page shows them. Each
+    /// name is also a page `AWZAN_GALLERY` can ask for.
+    enum TokenSection: String, CaseIterable { case type, colour, shadow }
 
-    /// What `AWZAN_GALLERY` asks the page to show.
-    private enum Page {
+    /// What the page shows, as the `AWZAN_GALLERY` environment variable picks it.
+    ///
+    /// Used by: the page, and DesignSystemGalleryTests.
+    enum Page: Equatable {
+        /// `AWZAN_GALLERY` unset: every token section and every bench.
+        case everything
         case tokens(TokenSection)
+        // CHOICE: `components` shows every bench, and a bench's id shows it alone.
         case everyBench
         case bench(id: String)
+
+        /// The page a name asks for: `shadow`, `components` or a bench's id. Nil
+        /// for a name the gallery doesn't know.
+        @MainActor init?(named name: String) {
+            if let section = TokenSection(rawValue: name) {
+                self = .tokens(section)
+            } else if name == "components" {
+                self = .everyBench
+            } else if DesignSystemGallery.benches.contains(where: { $0.id == name }) {
+                self = .bench(id: name)
+            } else {
+                return nil
+            }
+        }
+
+        /// Every name `AWZAN_GALLERY` accepts, in the page's order.
+        @MainActor static var names: [String] {
+            TokenSection.allCases.map(\.rawValue) + ["components"] + DesignSystemGallery.benches.map(\.id)
+        }
+
+        func shows(_ section: TokenSection) -> Bool {
+            switch self {
+            case .everything: true
+            case .tokens(let picked): picked == section
+            case .everyBench, .bench: false
+            }
+        }
+
+        func shows(_ bench: GalleryBench) -> Bool {
+            switch self {
+            case .everything, .everyBench: true
+            case .tokens: false
+            case .bench(let id): id == bench.id
+            }
+        }
     }
 
-    /// Shows only one part when the `AWZAN_GALLERY` environment variable is set:
-    /// `type`, `colour` or `shadow`, `components` for every bench, or one bench's
-    /// id. With it unset, everything shows.
-    ///
-    /// Used for taking screenshots from the command line, as
-    /// `ios/tools/agent-gallery-shot.sh` does:
+    /// Shows only one part when `AWZAN_GALLERY` is set, for taking screenshots
+    /// from the command line, as `ios/tools/agent-gallery-shot.sh` does:
     ///
     /// ```
     /// SIMCTL_CHILD_AWZAN_GALLERY=components xcrun simctl launch \
@@ -33,42 +74,27 @@ struct DesignSystemGallery: View {
     /// ```
     ///
     /// (The `SIMCTL_CHILD_` prefix is what passes it into the app as an
-    /// environment variable.)
-    private let only: Page? = {
-        guard let raw = ProcessInfo.processInfo.environment["AWZAN_GALLERY"] else { return nil }
-        if let section = TokenSection(rawValue: raw) { return .tokens(section) }
-        if raw == "components" { return .everyBench }
-        let benches = DesignSystemGallery.benches
-        if benches.contains(where: { $0.id == raw }) { return .bench(id: raw) }
-        let pages = TokenSection.allCases.map(\.rawValue) + ["components"] + benches.map(\.id)
-        assertionFailure("AWZAN_GALLERY=\(raw) is not one of \(pages)")
-        return nil
+    /// environment variable.) A name the gallery doesn't know stops the app.
+    private let page: Page = {
+        guard let name = ProcessInfo.processInfo.environment["AWZAN_GALLERY"] else { return .everything }
+        guard let page = Page(named: name) else {
+            fatalError("AWZAN_GALLERY=\(name) is not one of \(Page.names)")
+        }
+        return page
     }()
-
-    private func shows(_ section: TokenSection) -> Bool {
-        switch only {
-        case nil: true
-        case .tokens(let picked): picked == section
-        case .everyBench, .bench: false
-        }
-    }
-
-    private func shows(_ bench: GalleryBench) -> Bool {
-        switch only {
-        case nil, .everyBench: true
-        case .tokens: false
-        case .bench(let id): id == bench.id
-        }
-    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Midad.space8) {
-                    if shows(.type) { typeSpecimen }
-                    if shows(.colour) { palette }
-                    if shows(.shadow) { shadows }
-                    ForEach(Self.benches.filter { shows($0) }) { bench in
+                    ForEach(TokenSection.allCases.filter { page.shows($0) }, id: \.self) { tokenSection in
+                        switch tokenSection {
+                        case .type: typeSpecimen
+                        case .colour: palette
+                        case .shadow: shadows
+                        }
+                    }
+                    ForEach(Self.benches.filter { page.shows($0) }) { bench in
                         section(bench.title) { bench.content() }
                     }
                 }

@@ -6,7 +6,8 @@ import SwiftUI
 /// uses. `AWZAN_GALLERY=<id>` shows it alone, so keep a bench about one screen
 /// tall: a screenshot only shows what fits.
 ///
-/// Used by: DesignSystemGallery, which lists every bench.
+/// Used by: DesignSystemGallery, which lists every bench, and its Page, which
+/// picks the ones to show.
 struct GalleryBench: Identifiable {
     /// What `AWZAN_GALLERY` names to show only this bench: `tables-components`.
     let id: String
