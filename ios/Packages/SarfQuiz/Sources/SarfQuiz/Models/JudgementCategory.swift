@@ -1,0 +1,41 @@
+// What one right-or-wrong verdict counts toward: a row of a parse card, or a whole question.
+
+/// The category one verdict is counted in. A parse card has a verdict per row,
+/// and each counts as its axis. Every other question has one verdict, and it
+/// counts as the question's category. So there is no `parse` here.
+///
+///     تَنْصُرُ on a parse card     five verdicts   form · tense · mood · voice · doer
+///     نَاصِر, which derivative?    one verdict     derivedKind
+///
+/// The raw values are the axes' and the categories' own.
+///
+/// Used by: the saved answers' index (the stats bucket), the tips (which verdict
+/// a tip is about), Results' By question, Home's weakest question.
+public enum JudgementCategory: String, CaseIterable, Codable, Sendable {
+    case form, tense, mood, voice, doer
+    case derivedPick, derivedKind, derivedForm, produce, fromMeaning
+
+    /// A parse row's verdict counts as its axis.
+    public init(_ axis: ParseAxis) {
+        switch axis {
+        case .form:  self = .form
+        case .tense: self = .tense
+        case .mood:  self = .mood
+        case .voice: self = .voice
+        case .doer:  self = .doer
+        }
+    }
+
+    /// A whole question's verdict counts as its category. Nil for `parse`, which
+    /// is judged row by row.
+    public init?(_ category: QuestionCategory) {
+        switch category {
+        case .parse:       return nil
+        case .derivedPick: self = .derivedPick
+        case .derivedKind: self = .derivedKind
+        case .derivedForm: self = .derivedForm
+        case .produce:     self = .produce
+        case .fromMeaning: self = .fromMeaning
+        }
+    }
+}
