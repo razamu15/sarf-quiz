@@ -1,5 +1,6 @@
-// What a chip draws: 40pt high in every role, a tick box on a many row before grading,
-// its verdict after the label once graded, and a wrong pick's strike.
+// What a chip draws: 40pt high in every role, a tick box on a many row before grading, its
+// verdict after the label once graded and in the mark's colour, a wrong pick's strike, and a
+// chip the set lacks dimmed.
 
 import SwiftUI
 import Testing
@@ -70,6 +71,25 @@ struct ChipTests {
         let added = try width(.missed, .one) - width(.correct, .one)
         // The `· ` alone is 7pt, so a tolerance of half a point tells them apart.
         #expect(abs(added - (word + Midad.space2)) < 0.5)
+    }
+
+    /// A missed chip's word is drawn in its mark's colour, not its label's: a chip
+    /// whose label is Arabic alone, in `inkMuted`, draws nothing in `ink`.
+    @Test func aMissedChipsWordIsInItsMarksColour() throws {
+        let missed = try RenderedView(Chip(ChipLabel(arabic: "أَنْتَ"), answer: .missed, picking: .many) {})
+        #expect(missed.contains(Midad.correct))
+        #expect(!missed.contains(Midad.ink))
+    }
+
+    /// Form IX, which كَتَبَ lacks, is a disabled button, which dims it: on the page,
+    /// its numeral is lighter than `inkFaint`.
+    @Test func aChipTheSetLacksIsDimmed() throws {
+        let formIX = try RenderedView(
+            Chip(ChipLabel(numeral: "IX", arabic: "اِفْعَلَّ"), isSelected: false, isEnabled: false) {}
+                .padding(Midad.space2)
+                .background(Midad.ground)
+        )
+        #expect(!formIX.contains(Midad.inkFaint))
     }
 
     @Test func aGradedChipKeepsItsColoursUndimmed() throws {
