@@ -13,9 +13,26 @@ struct QuoteTests {
             .frame(width: 360)
     }
 
-    @Test func theTranslationIsBetweenCurlyQuotationMarks() {
+    /// The quote draws its translation between curly marks. With no words between them,
+    /// a run of spaces pushes the two marks apart, so where the two drawings differ is
+    /// the marks: one well left of the middle and one well right, under the Arabic and
+    /// over the source.
+    @Test func theTranslationIsBetweenCurlyQuotationMarks() throws {
         #expect(Quote.quotation("And say: My Lord, increase me in knowledge.")
                 == "\u{201C}And say: My Lord, increase me in knowledge.\u{201D}")
+        func quote(arabic: String = "عِلْمًا", translation: String = "",
+                   source: String = "Sūrat Ṭāhā 20:114") throws -> RenderedView {
+            try RenderedView(Quote(arabic: arabic, translation: translation, sourceKind: "Qurʾān", source: source)
+                .frame(width: 360))
+        }
+        let drawn = try quote()
+        let marks = try #require(drawn.difference(from: quote(translation: String(repeating: " ", count: 8))).bounds,
+                                 "no marks drawn")
+        let arabic = try #require(drawn.difference(from: quote(arabic: "زِدْنِي")).bounds)
+        let source = try #require(drawn.difference(from: quote(source: "Sūrat Ṭāhā 20:115")).bounds)
+        // Eight spaces push each mark about 15pt further out than it is with none.
+        #expect(marks.minX < 180 - 12 && marks.maxX > 180 + 12, "\(marks)")
+        #expect(arabic.maxY < marks.minY && marks.maxY < source.minY, "\(arabic) \(marks) \(source)")
     }
 
     /// The translation is drawn in muted ink; an empty one leaves only its two marks.
