@@ -15,6 +15,21 @@ extension Tense {
         case .amr:    return Term("amr", "أَمْر")
         }
     }
+
+    // CHOICE: the parse card's tense chips say the tense in English (past), while
+    // Practice and Tables use its name in Latin letters (māḍī).
+    /// The tense said in English, where the term gives its Arabic name in Latin
+    /// letters: past for māḍī.
+    ///
+    /// Used by: the parse card's tense chips and the write-the-word pills, beside
+    /// the term's Arabic (past مَاضٍ).
+    public var translation: String {
+        switch self {
+        case .madi:   return "past"
+        case .mudari: return "present"
+        case .amr:    return "command"
+        }
+    }
 }
 
 extension Voice {
@@ -82,6 +97,101 @@ extension PronounSlot {
         case .p2fp: return Term("you (f, 3+)", "أَنْتُنَّ")
         case .p1s: return Term("I", "أَنَا")
         case .p1p: return Term("we", "نَحْنُ")
+        }
+    }
+}
+
+extension VerbForm {
+    /// A form as a chip names it: its numeral, and the pattern it is known by
+    /// on sight. Form I has no one pattern (its bāb decides), so it reads
+    /// mujarrad, the bare verb.
+    ///
+    ///     ii   II   فَعَّلَ
+    ///     i    I    مُجَرَّد
+    ///
+    /// Tables writes Form I with the shown verb's own pattern (فَعَلَ) instead.
+    ///
+    /// Used by: Practice's form chips, the parse card's form row.
+    public var term: Term {
+        switch self {
+        case .i:    return Term("I", "مُجَرَّد")
+        case .ii:   return Term("II", "فَعَّلَ")
+        case .iii:  return Term("III", "فَاعَلَ")
+        case .iv:   return Term("IV", "أَفْعَلَ")
+        case .v:    return Term("V", "تَفَعَّلَ")
+        case .vi:   return Term("VI", "تَفَاعَلَ")
+        case .vii:  return Term("VII", "اِنْفَعَلَ")
+        case .viii: return Term("VIII", "اِفْتَعَلَ")
+        case .ix:   return Term("IX", "اِفْعَلَّ")
+        case .x:    return Term("X", "اِسْتَفْعَلَ")
+        }
+    }
+
+    /// A form's full name, where there is room for it: the bāb named by its
+    /// maṣdar.
+    ///
+    ///     ii   Form II (tafʿīl)   بَابُ التَّفْعِيل
+    ///
+    /// Used by: the Tables header, the drills' titles, the which-form options,
+    /// the parse card's explanation ("Form II (tafʿīl) takes no bāb").
+    public var fullName: Term {
+        switch self {
+        case .i:    return Term("Form I (mujarrad)", "الثلاثي المجرد")
+        case .ii:   return Term("Form II (tafʿīl)", "بَابُ التَّفْعِيل")
+        case .iii:  return Term("Form III (mufāʿala)", "بَابُ المُفَاعَلَة")
+        case .iv:   return Term("Form IV (ifʿāl)", "بَابُ الإِفْعَال")
+        case .v:    return Term("Form V (tafaʿʿul)", "بَابُ التَّفَعُّل")
+        case .vi:   return Term("Form VI (tafāʿul)", "بَابُ التَّفَاعُل")
+        case .vii:  return Term("Form VII (infiʿāl)", "بَابُ الانْفِعَال")
+        case .viii: return Term("Form VIII (iftiʿāl)", "بَابُ الافْتِعَال")
+        case .ix:   return Term("Form IX (ifʿilāl)", "بَابُ الافْعِلَال")
+        case .x:    return Term("Form X (istifʿāl)", "بَابُ الاسْتِفْعَال")
+        }
+    }
+}
+
+extension DerivedNounType {
+    /// ```
+    /// ismFail   ism fāʿil   اسْم فَاعِل
+    /// ```
+    ///
+    /// Used by: the which-derivative options, the pick-the-derivative pill and
+    /// ask, the derived questions' explanations.
+    public var term: Term {
+        switch self {
+        case .ismFail:  return Term("ism fāʿil", "اسْم فَاعِل")
+        case .ismMaful: return Term("ism mafʿūl", "اسْم مَفْعُول")
+        case .masdar:   return Term("maṣdar", "مَصْدَر")
+        }
+    }
+
+    /// The noun said in English: doer noun for ism fāʿil.
+    ///
+    /// Used by: the pick-the-derivative ask and pill.
+    public var translation: String {
+        switch self {
+        case .ismFail:  return "doer noun"
+        case .ismMaful: return "receiver noun"
+        case .masdar:   return "verbal noun"
+        }
+    }
+}
+
+extension Bab {
+    /// A bāb named by its two vowels, and by the verb a handout gives for it.
+    ///
+    ///     au   fatḥa / ḍamma   نَصَرَ يَنْصُرُ
+    ///
+    /// Used by: the parse card's explanation ("It follows نَصَرَ يَنْصُرُ — fatḥa
+    /// / ḍamma.").
+    public var term: Term {
+        switch self {
+        case .au: return Term("fatḥa / ḍamma", "نَصَرَ يَنْصُرُ")
+        case .ai: return Term("fatḥa / kasra", "ضَرَبَ يَضْرِبُ")
+        case .aa: return Term("fatḥa / fatḥa", "فَتَحَ يَفْتَحُ")
+        case .ia: return Term("kasra / fatḥa", "سَمِعَ يَسْمَعُ")
+        case .uu: return Term("ḍamma / ḍamma", "كَرُمَ يَكْرُمُ")
+        case .ii: return Term("kasra / kasra", "حَسِبَ يَحْسِبُ")
         }
     }
 }
