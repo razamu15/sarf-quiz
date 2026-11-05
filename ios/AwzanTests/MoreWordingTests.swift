@@ -45,7 +45,7 @@ final class MoreWordingTests {
     @Test func noRowHasASegmentSwitchedOff() {
         #expect(!model.settingRows.isEmpty)
         for row in model.settingRows {
-            #expect(row.segments.allSatisfy(\.isEnabled), "\(row.id)")
+            #expect(row.segments.allSatisfy { $0.isEnabled }, "\(row.id)")
             #expect(row.segments.allSatisfy { $0.arabic == nil }, "\(row.id)")
         }
     }
