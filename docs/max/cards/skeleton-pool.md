@@ -148,9 +148,70 @@ scripts.
 
 ## Checker found
 
-*By the checker, first pass at `0be45e6`. Nothing in the code was changed. Everything below is reported, not fixed.*
+*By the checker: first pass at `0be45e6`, second pass at `950deae`. The checker changed no code. Everything below
+is reported, not fixed.*
+
+### Second pass, at `950deae`: the final state
 
 `git status --short` was empty before the first break and is empty after the last.
+
+| # | finding | final state | what I checked |
+|---|---|---|---|
+| 1 | `WordPool.conjugation` not pinned | **fixed** | `1fdb5d5`: `aPoolKeepsTheServiceItsWordsCameFrom` writes تَنْصُرُ through `made.conjugation`. I re-made break 2 (property renamed `service`, init label kept): `WordPoolTests` stops building. |
+| 2 | `RetiredRule.category` | **fixed** | `2da0b0a`: now `RetiredRule.judgementCategory`. The page's picture and section d follow it. Renamed back, `RelevanceTests` stops building. |
+| 3 | the نصر Form II doc example | **fixed** | `0338d73`: كتب I, كتب II, كتب X, نصر I. `itsVerbsAreInLexiconOrder` checks them against the real lexicon. |
+| 4 | rule, pool and plan can disagree | **fixed** | `49c5bd9`: the parse trap has its `CHOICE:` comment, and `eachKindCountsItsOwnPoolsFacts` checks each kind's fact against its quiz type. Section e's S3.3 paragraph now fails loudly in each of the three cases, and the card has a choice row for it. The trap itself has no test yet: see finding 10. |
+| 5 | one row, two glossary keys | **fixed** | Decision 4 now has S4.1 write one table by `JudgementCategory`, which the card reads through `JudgementCategory(axis)`. That init exists (`JudgementCategory.swift:24`). The page says no switch exists yet, and the S4.1 line under *Leaves for later* matches. This doesn't change the Question and Answer skeleton: there the row label is still "the glossary, by `axis`", and the key still follows from the axis. |
+| 6 | case order changes what a student sees | **fixed** | Decisions 7 and 18 say so, and so does *Needs the owner*. |
+| 7 | where the planned files go | **fixed** | Both random sources are planned for `Models/`, in two files. The count is `QuestionCount(of: pool)` in `Rules/QuestionCount+Pool.swift`. It takes the pool alone, as `possibleQuestions(pool)` does (`relevance.js:143`). The S3.1 line says its brief must name `Models/`. |
+| 8 | decisions 11–20 have no examples | **fixed** | Each now has its JS, its spec, what is built and what else could be, each with an example. Decision 15 shows يَنْصُرُ as marfūʿ and نَصَرَ and يَنْصُرْنَ as mabnī. Decision 3 shows the JS Voice row. I checked every new citation against the JS and the spec, and all are right: `relevance.js:41, 67, 75, 107, 125, 143`, `word-pool.js:20, 21, 73, 74, 139, 145–148, 155`, `parse-axes.js:45, 73, 84, 103, 106, 123, 133–162`, `derived.js:42, 52, 73, 114, 128–136`, `parse.js:40`, `from-meaning.js:37`, `results.js:18`, `practice-wizard.js:215`, `questions.md:32, 34`, `03-practice.md:92`. |
+| 9 | how the tests are grouped | **fixed**, and the leftover helper copy **answered** | `430de0f` gives the two summaries and the count their own test files, and puts the Sendable checks in `SendableTests` with one helper. `RandomSourceTests` keeps its private copy. To check the writer's reason, I made `SendableTests`' helper internal in a scratch copy and got "invalid redeclaration of 'requireSendable'" at `RandomSourceTests.swift:22`. One shared helper therefore needs a change to that file, which is not this unit's. It is logged as a `FUTURE FIX` in the code and under *Leaves for later*. |
+| 10 | *new:* the parse trap is not pinned | **open** | Below. |
+
+**10. Low, new: nothing tests that the parse trap stops (gate 2, checklist 2).** I replaced the
+`preconditionFailure(…)` in `QuestionRule.judgementCategory` with `return .form`, a silent default, and all 115 tests
+still pass. `oneRuleForEachKindButTheParseCard` keeps a parse rule out of the table. But no test checks that such a
+rule stops, and stopping is what this unit's new `CHOICE:` comment promises. An exit test would pin it. I tried one
+in a scratch copy (Swift 6.3.3): `await #expect(processExitsWith: .failure) { _ = QuestionRule(category: .parse,
+liveRule: .always).judgementCategory }`. It passes on the code and fails on the break. S3.3's three fail-loudly cases
+will need the same kind of test, and the page's S3.3 paragraph could say so.
+
+**Second-pass breaks: 11, one at a time, each put back with `git checkout`.** 10 failed a test. One did not.
+
+| # | break | caught by |
+|---|---|---|
+| 2′ | `WordPool.conjugation` renamed `service`, the init's label kept (re-made) | `WordPoolTests` stops building (`aPoolKeepsTheServiceItsWordsCameFrom`) |
+| 27 | `derivedKind` counts chart tenses | `eachKindCountsItsOwnPoolsFacts`, `eachKindIsLiveWhileItsFactVaries` |
+| 28 | `produce` counts derived-noun forms | `eachKindCountsItsOwnPoolsFacts`, `eachKindIsLiveWhileItsFactVaries` |
+| 29 | `RetiredRule.judgementCategory` renamed back to `category` | `RelevanceTests` stops building |
+| 30 | `Relevance` not `Sendable` | `SendableTests` stops building |
+| 31 | `DerivedNounSummary.derivedNounTypes` renamed `nounTypes` | `DerivedNounSummaryTests` and `WordPoolTests` stop building |
+| 32 | the pool keeps its candidates reversed | `aPoolKeepsWhatItWasMadeWith`, `itsVerbsAreInLexiconOrder` |
+| 33 | `QuestionCount.words` renamed `cells` | `QuestionCountTests` stops building |
+| 34 | the parse trap returns `.form` instead of stopping | **nothing**: finding 10 |
+
+**Gates, re-run at `950deae`**
+
+- SarfQuiz: **115 tests in 24 suites pass**, no warnings. The one known issue is the base's, in `FixtureTests`.
+- Each fix commit exported to scratch and tested alone: `1fdb5d5` 113 (20 suites), `2da0b0a` 113 (20), `0338d73`
+  114 (20), `49c5bd9` 115 (20), `430de0f` 115 (24). These match the card. `35023ec` and `950deae` change only docs.
+- SarfCore: **250 tests in 51 suites pass**.
+- App tests with `agent-app-test.sh`, on the agents' simulator: **110 tests in 9 suites, `TEST SUCCEEDED`**, and no
+  `warning:` lines.
+- `smoke.mjs`: **502 passed, 0 failed**. `export-content.mjs --check`: **up to date**.
+- `unit-files.sh <worktree> c812716` lists 28 files, all new. Every one is in `Pool/`, `Rules/`, the package's test
+  folder or `docs/max/skeletons/`, or is this card. There is no `wiring:` commit. `SarfCore`, `web-prototype` and
+  `ios/Awzan` have no diff.
+- Every source file's line count matches the page's table.
+
+**Checklist items re-checked on the fix diff:** 2, 11, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28.
+
+**Final verdict.** The skeleton is sound. Findings 1–9 are fixed, and the leftover helper copy in finding 9 is
+answered with a `FUTURE FIX`. One small gate-2 gap is still open: no test checks that the parse trap stops (finding
+10). One exit test closes it, and I have shown in scratch that such a test works. Nothing here blocks the owner's
+read of the page.
+
+### First pass, at `0be45e6`
 
 **Gates, re-run by the checker**
 
@@ -254,9 +315,6 @@ the unit is `Codable` or has a raw value, so there were no saved keys or raw val
    inside `WordPoolTests` and `RelevanceTests`, not in files of their own. `requireSendable` is now written three
    times: in `RandomSourceTests`, `WordPoolTests` and `RelevanceTests`. The Question and Answer unit grouped its tests
    the same way.
-   Writer: split in `430de0f`, and this unit's two copies are now one, in `SendableTests`. One internal helper can't
-   sit beside `RandomSourceTests`' private copy (an invalid redeclaration), and that file is not this unit's, so the
-   last copy is a `FUTURE FIX`.
 
 **Confirmed, not findings.** The drills' Voice point and decision 15 under *Needs the owner* are both real. The
 comment at `drills.js:51` ("both always have a voice pair to flip to") is stale in the JS too. Decision 9's 7% is
@@ -265,7 +323,7 @@ comment at `drills.js:51` ("both always have a voice pair to flip to") is stale 
 **Checklist items checked:** 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
 28, 29, 30, 31. Items 9, 13 and 15 don't apply: the unit has no grammar file, no view and no Practice screen.
 
-**Verdict.** Nothing blocks the owner's read of the page. Before anyone builds on it, finding 1 needs a test (gate 2),
+**First-pass verdict.** Nothing blocks the owner's read of the page. Before anyone builds on it, finding 1 needs a test (gate 2),
 and finding 2 is a rename to make while it is still cheap.
 
 ## Wiring
