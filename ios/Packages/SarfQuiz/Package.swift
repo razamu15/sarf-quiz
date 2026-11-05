@@ -24,6 +24,8 @@ let package = Package(
         .testTarget(
             name: "SarfQuizTests",
             dependencies: ["SarfQuiz", "SarfCore"],
+            // JS dumps the Swift must match, bundled exactly as written (so .copy, not .process).
+            resources: [.copy("Fixtures")],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
     ]
