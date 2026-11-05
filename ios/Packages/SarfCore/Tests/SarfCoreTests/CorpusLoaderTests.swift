@@ -45,8 +45,8 @@ enum TinyCorpus {
     }
 }
 
-// Sālim is generated now, so the stand-in is exercised through a type it still serves.
-private let katab = testRoot("كتب", .mudaaf, forms: [.ii: true, .ix: true])
+// Sālim and muḍāʿaf are generated now, so the stand-in is exercised through a type it still serves.
+private let katab = testRoot("كتب", .naqisYa, forms: [.ii: true, .ix: true])
 
 private func spec(_ root: Root, _ form: VerbForm, _ shape: ChartShape) -> ConjugationSpec {
     ConjugationSpec(root: root, form: form, shape: shape)
@@ -120,7 +120,7 @@ struct CorpusStandInTests {
     /// Lookups the corpus can't answer are nil, not a guess.
     @Test func aRootOrFormTheCorpusLacksIsNil() throws {
         let service = try TinyCorpus.service(TinyCorpus.data())
-        let other = testRoot("خرج", .mudaaf, forms: [.ii: true])
+        let other = testRoot("خرج", .naqisYa, forms: [.ii: true])
         #expect(service.conjugate(spec(other, .ii, Shapes.madiActive), slot: .p3ms) == nil)
         #expect(service.derivedNoun(other, form: .ii, type: .ismFail) == nil)
         // The corpus above has Form II only, and the root is used in IX.
