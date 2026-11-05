@@ -19,9 +19,10 @@ struct QuoteTests {
     /// over the source. How much differs is what the same two drawings of the curly marks
     /// alone differ by, within half the gap to the straight marks'.
     ///
-    /// CHOICE: the marks' shape is judged by their ink, against the same marks drawn here
-    /// curly and straight, not pixel by pixel, since the quote sets them among its other
-    /// lines. Within half the gap, not only nearer, so other marks (« ») fail too.
+    /// CHOICE: the marks are judged by how much ink they draw, against the same marks drawn
+    /// here curly and straight, not pixel by pixel, since the quote sets them among its other
+    /// lines. Within half the gap, not only nearer, so other marks (« ») fail too. Ink can't
+    /// tell a mark's direction, so a reversed pair (” “) passes.
     @Test func theTranslationIsBetweenCurlyQuotationMarks() throws {
         #expect(Quote.quotation("And say: My Lord, increase me in knowledge.")
                 == "\u{201C}And say: My Lord, increase me in knowledge.\u{201D}")

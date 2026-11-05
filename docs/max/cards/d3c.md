@@ -436,6 +436,11 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
   screenshots alone.
 - That `.liveKinds([])` stops the app: an exit test cannot run on the simulator.
 - The rebased commits one by one; only `9452fd1` and the tip were built and tested after the rebase.
+- The punctuation a component writes itself, except by eye on the screenshots: the checker's W4 (the quote's curly
+  marks reversed), W5 (the retired line's em dash as a hyphen) and W6 (the source line's middle dot as a hyphen) pass
+  every test. These are `Quote.swift` lines 49 and 68 and `SetupBar.swift` line 148. Ink can't tell a mark's
+  direction, so W4 would need a pixel-by-pixel test; W5 and W6 could use the unit's ink method. Left after three fix
+  rounds as not worth a fourth.
 
 ## Checker found
 
