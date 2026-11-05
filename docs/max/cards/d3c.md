@@ -216,7 +216,107 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 
 ## Checker found
 
-*Written by the checker.*
+*Written by the checker, on `cdd2674`. Status before the first break: clean. After the last: clean.*
+
+**Gates re-run.** App tests (`agent-app-test.sh`, `-collect-test-diagnostics never`): **257 tests in 43 suites
+passed**. SarfCore: 250 tests in 51 suites passed (1 known issue). SarfQuiz: 86 tests in 14 suites passed (1 known
+issue). `git diff 495eb91..HEAD -- ios/Packages web-prototype` is empty. The card's numbers hold, and its count of 31
+new tests in 10 suites is right. Logs in `$TMPDIR/sprint-d3c-check/`.
+
+**Gate 6, the files.** `unit-files.sh` lists 27 files in the unit's own commits, all new, all under
+`DesignSystem/Components/`, `DesignSystem/Gallery/` and `ios/AwzanTests/`, plus this card; the `wiring:` commit
+touches only `DesignSystemGallery.swift`. That is the brief's list. Every commit ends with the attribution line.
+
+**Screenshots.** I took all ten again (`$TMPDIR/sprint-d3c-check/shots/`, which is
+`/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c-check/shots/`) and looked at them against
+`ChartScope.html`, `SetupBar.html`, `StatStrip.html`, `DrillCard.html`, `Quote.html` and `bundle.css`. They match the
+previews except where the card already says why: the pills, the sentence-case headings, the quote's smaller Arabic,
+and the taller Arabic lines. Night draws all five pages with the night tokens.
+
+### Gate 2: 26 breaks, 18 caught, 8 not
+
+Each break was made alone, the app tests run, then the file was put back with `git checkout`. The diffs and logs are
+in `$TMPDIR/sprint-d3c-check/breaks/`.
+
+| # | break | caught by |
+|---|---|---|
+| 1 | `SetupBarAsks.canStart`: `.nothing` answers true | `onlyASetupWithALiveKindCanStart`, `startIsDisabledWhenNothingIsLive`, `theCountEndsTheHeadingsLine` |
+| 2 | live kinds drawn as unticked pills | `liveKindsAreTickedAndNothingIsSaidInWrong` |
+| 3 | the first retired kind not drawn (`retired.indices.dropFirst()`) | **nothing** |
+| 4 | the nothing line in `inkMuted`, not `wrong` | `liveKindsAreTickedAndNothingIsSaidInWrong` |
+| 5 | chart-scope chips always enabled (`isEnabled: true`) | `anAxisThatCannotApplyDisablesItsChipsInPlace` |
+| 6 | Voice drawn before Iʿrāb, so Iʿrāb is not under Tense | `iʿrābSitsUnderTenseBehindItsRule` |
+| 7 | an axis's hint never drawn | `theHintIsALineUnderVoice` |
+| 8 | an axis's note (`of the muḍāriʿ`, `needs the muḍāriʿ`) never drawn | **nothing** |
+| 9 | `StatStrip(noHistory:explanation:)` swaps its two fields | `eachInitHoldsItsState` |
+| 10 | the empty strip draws its explanation where `No drills yet` goes | **nothing** |
+| 11 | the meter fixed at 0.58 whatever the accuracy | `theMeterFillsToTheAccuracy` |
+| 12 | the weakest row's `58% of 40 answers` not drawn | **nothing** |
+| 13 | the drill card's Start disabled when there is no reason | `aReasonDisablesStart`, `theLengthsPillComesFirst` |
+| 14 | the drill card's Arabic title not drawn | **nothing** |
+| 15 | the reason under a disabled Start not drawn | `theReasonIsPrintedUnderStart` |
+| 16 | `Quote.quotation` uses straight quotation marks | `theTranslationIsBetweenCurlyQuotationMarks` |
+| 17 | the quote's translation not drawn | **nothing** |
+| 18 | `ListRow.minHeight` 44 | `aRowIsSixtyFourPointsHighWhenItsTextIsShorter`, `aHairlineSitsBetweenRowsOnly` |
+| 19 | a list row's subtitle not drawn | **nothing** |
+| 20 | a hairline after every row, the last too | `aHairlineSitsBetweenRowsOnly` |
+| 21 | the chevron in `inkMuted` | `theChevronIsFaintAtTheRightEdge` |
+| 22 | the screen title laid out right to left | `theArabicFollowsTheTitleInMutedInk`, `theTitleStartsAtTheLeadingEdge` |
+| 23 | the `stat-strip` bench id renamed `stats` | `eachPageIsShownAloneByItsName` |
+| 24 | the length row at `.regular`, not `.small` | **nothing** |
+| 25 | the quote's source kind in `inkMuted`, not `ink` | `theSourcesKindIsInInk` |
+| 26 | the count follows the heading instead of ending its line | `theCountEndsTheHeadingsLine` |
+
+### Findings
+
+1. **Medium. Eight breaks pass every test (gate 2, CHECKLIST 25).** Seven of them are the same gap: the tests check
+   layout and colour, but no test checks that a text the caller passes is drawn. Dropping a retired kind's line
+   (`eachRetiredKindIsOneLine` only compares two lines with three), the Iʿrāb note that carries the spec's
+   *needs the muḍāriʿ*, the weakest row's accuracy text, the drill card's Arabic, the quote's translation, or a row's
+   subtitle all go unnoticed. The empty strip (break 10) is checked only as a `StatStripContent` value, so how it
+   draws is not tested at all. The setup bar's length row (break 24) can grow to the regular size, which the spec
+   argues against ("a full-size segmented control beside Start read as a second action"). Each gap needs one test,
+   in the style the unit already uses: compare `area(of:)` of the text's colour with the text and without it, draw
+   the empty strip once, and check the length row's height.
+2. **Low. `PracticeHomeBenchTests` fails on four commits as committed.** It lands in `3c97f01`, but the five ids it
+   pins only arrive in `98f7fa6` (`wiring: d3c`), so `eachPageIsShownAloneByItsName` fails on `3c97f01`, `e0121db`,
+   `8c559b5` and `9f85ca9`. The card says those later commits "were run in full". They were, but with the wiring
+   still uncommitted in the tree (`stage.sh` copies files in from a backup). Either commit that test with or after
+   the wiring, or say so on the card.
+3. **Low. `RenderedView.bounds(of:)`'s `Used by:` misses three callers (CHECKLIST 19).** SetupBarTests, StatStripTests
+   and DrillCardTests call it too.
+4. **Low. Two type substitutions have no `CHOICE:` and are missing from *Needs the owner* 3 (CHECKLIST 22).** The
+   count's unit (`charts in scope`, `words`, design 13/500) is set in `caption` (12/500) in both `ChartScope` and
+   `SetupBar`. `No drills yet` uses `numeral` with no comment where it is set; the `CHOICE:` is on the figures only.
+   The table has fifteen sizes, not thirteen.
+5. **Low. The parts this unit builds on still name their old callers only.** The `Used by:` lines of `Pill`, `Meter`,
+   `Hint`, `SectionLabel`, `SegmentedRow`, `Chip`, `FlowLayout`, `AxisStack`, `AxisGroup`, `MidadButton` and
+   `RenderedView.area(of:)` don't name the new components and tests. Those files are not on this unit's list, so it
+   could not change them, but the card should list them under *Leaves for later* so the merge updates them.
+6. **Low, for the owner. "Choice kept" is not visible.** On the amr-alone page, a disabled marfūʿ or maʿrūf chip
+   looks exactly like an unchosen disabled chip (zoomed, Paper and Night). The design's CSS draws it that way too
+   (`.sq-chip:disabled` overrides the chosen look). The choice is kept in the draft, not on screen, so the card's
+   "chips dashed and faint, choice kept" is about data, not about what a student sees.
+7. **Low. Two components state the same kind of fact differently (CHECKLIST 4).** `SetupBar` says whether Start is
+   available with an explicit `SetupBarAsks`. `DrillCard` reads it from whether `startDisabledReason` is nil. That
+   is a valid use of nil, and it is already a choice on the card, so this is only a note on consistency. Similarly,
+   *never empty* is a rule of `SetupBarAsks.liveKinds`, but `SetupBar.init` enforces it, not `SetupBarAsks`, so
+   `SetupBarAsks.liveKinds([]).canStart` is true.
+8. **Nits.** `ChartScopeChip`'s `CHOICE:` (each chip carries its own tap) has no row under *Choices to veto*. The
+   preview "ListGroup · three rows" draws two groups, of two rows and one row.
+
+**Checklist items checked:** 1, 2, 4 (finding 7), 11 (one type per file, every file under 300 lines, no duplicate
+file name under `ios/`), 12 (only `import SwiftUI`; no domain type; no literal colour or hand-drawn shadow; the one
+`.font(.system(size:))` is the chevron, as `VerbResultsSection` and `WordBar` size their symbols), 13, 16, 17 (no
+`Codable`; the gallery ids are pinned), 18, 19 (finding 3), 20 (I searched for decision ids, slice numbers, plan
+references and "the JS" and found none), 21, 22 (findings 4 and 8), 23 (`FUTURE FIX, Tables' result rows`, and it
+is on the card), 24, 25 (finding 1), 26 to 31. Items 3, 5, 6, 7 to 10, 14 and 15 don't apply to display-only
+components.
+
+**Against the spec and the JS:** `01-home.md` and `03-practice.md` (anatomy, states, acceptance), `design-system.md`
+(components and bidi). The bench's labels and reasons match `parse-axes.js`'s rules word for word, both quotes match
+`quotes.json`, and `Kind · source` is joined as the design draws it, not with `home.js`'s space. Every Arabic run
+inside English is isolated, and the quote's Arabic is set alone, right to left.
 
 ## Wiring
 
