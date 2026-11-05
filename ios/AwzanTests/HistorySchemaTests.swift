@@ -43,6 +43,19 @@ struct HistorySchemaTests {
         #expect(Set(schema.entities.map(\.name)) == ["SavedSession", "SavedAnswer", "SavedVerdict"])
     }
 
+    /// The version names each of its records itself, not only through the links between them.
+    @Test func theVersionListsItsThreeRecords() {
+        #expect(Set(HistorySchemaV1.models.map { "\($0)" }) == ["SavedSession", "SavedAnswer", "SavedVerdict"])
+    }
+
+    /// The records the app uses are declared inside version 1, so a later version can leave them as they shipped.
+    @Test func theRecordsTheAppUsesAreVersionOnes() {
+        let records: [Any.Type] = [SavedSession.self, SavedAnswer.self, SavedVerdict.self]
+        #expect(records.map { String(reflecting: $0) } == [
+            "Awzan.HistorySchemaV1.SavedSession", "Awzan.HistorySchemaV1.SavedAnswer", "Awzan.HistorySchemaV1.SavedVerdict",
+        ])
+    }
+
     @Test func aSessionsColumns() throws {
         let saved = columns(of: try entity("SavedSession"))
         #expect(saved == [

@@ -113,7 +113,8 @@ B.3, *Tiering*).
 
  In SarfQuiz:   SessionKind   preset(DrillPreset) · custom · endless · replay · drillTheMisses
                 DrillPreset   salim · mutall · mazeed
- In the app:    HistorySchemaV1   the three records, version 1.0.0
+ In the app:    HistorySchemaV1   version 1.0.0; the three records are declared inside it
+                HistoryRecords    SavedSession = HistorySchemaV1.SavedSession, and the same for the other two
 
  Who touches them (next units):
    the quiz run ──▶ its recorder ──▶ HistoryService ──writes──▶ all three
@@ -150,19 +151,20 @@ Lines are the file's whole length.
 
 | file | owns | lines |
 |---|---|---|
-| `Awzan/Models/SavedSession.swift` | one session: its kind, plan, times and answers | 51 |
-| `Awzan/Models/SavedAnswer.swift` | one answer: its bytes, when, its session and its rows | 43 |
-| `Awzan/Models/SavedVerdict.swift` | one verdict as an index row, and the init that copies a `WordSpec` | 79 |
-| `Awzan/Models/HistorySchemaV1.swift` | the three records as schema version 1.0.0 | 23 |
+| `Awzan/Models/SavedSession.swift` | one session: its kind, plan, times and answers | 53 |
+| `Awzan/Models/SavedAnswer.swift` | one answer: its bytes, when, its session and its rows | 45 |
+| `Awzan/Models/SavedVerdict.swift` | one verdict as an index row, and the init that copies a `WordSpec` | 81 |
+| `Awzan/Models/HistorySchemaV1.swift` | schema version 1.0.0; the three records above are declared inside it | 27 |
+| `Awzan/Models/HistoryRecords.swift` | the plain names the app uses for the current version's records | 18 |
 | `SarfQuiz/Models/SessionKind.swift` | the five kinds, and the one string each is saved as | 62 |
 | `SarfQuiz/Models/DrillPreset.swift` | Home's three drills, by id | 17 |
 
-Tests. In `ios/AwzanTests/`: `HistorySchemaTests` (the version, the three entity names, every column with its type
-and optionality, every link with its delete rule), `SavedVerdictTests` (each fact saved as its raw value, nil where
-it can't apply, the granular verb type), `SavedSessionTests` (the kind as its raw value, the plan byte for byte and
-back through `restore`), `HistoryStoreTests` (in an in-memory store: a parse card is one answer and five rows, a
-column is queried by its raw value, deleting cascades), and `HistoryContainer` (the in-memory store and the sample
-words they share). In `SarfQuizTests/`: `SessionKindTests` (every kind's saved name, each read back as the same
+Tests. In `ios/AwzanTests/`: `HistorySchemaTests` (the version, the three entity names, the three records it lists
+and declares inside it, every column with its type and optionality, every link with its delete rule),
+`SavedVerdictTests` (each fact saved as its raw value, nil where it can't apply, the granular verb type),
+`SavedSessionTests` (the kind as its raw value, the plan byte for byte and back through `restore`),
+`HistoryStoreTests` (in an in-memory store: a parse card is one answer and five rows, a column is queried by its raw
+value, deleting cascades), and `HistoryContainer` (the in-memory store and the sample words they share). In `SarfQuizTests/`: `SessionKindTests` (every kind's saved name, each read back as the same
 case, no name shared by a drill and a kind, an unknown name refused).
 
 ---
@@ -506,7 +508,7 @@ these is free to change now. After S7.1 ships, each is a migration.
 | 13 | The answer's bytes are `Answer`'s own JSON, dates in Foundation's default form: seconds since 2001, exact | ISO 8601, as the tests' `SavedJSON` writes | ISO 8601 drops the fraction of a second, so the bytes' time and the column's would differ |
 | 14 | `answeredAt` on the answer and on each row | on the answer only | every Home number filters by time; on the answer, each would join through the link |
 | 15 | No typed read accessors on the records | `var judgementCategory: JudgementCategory?` beside each column | for `bab`, `nil` would then mean both "no bāb" and "an id this version doesn't know" |
-| 16 | A versioned schema, `HistorySchemaV1`, from the first build | a plain schema, versioned at the first change | the first change is then a migration step beside it. SwiftData can version an unversioned store later too, so this is cheap either way |
+| 16 | A versioned schema, `HistorySchemaV1`, from the first build, with the three records declared inside it and named through `HistoryRecords`' type aliases | a plain schema, versioned at the first change; or versioned, with the records left outside it | SwiftData can't migrate between two versions that list the same class, so version 1's records must be its own. The first change then copies the three into `HistorySchemaV2`, points the aliases at them, and adds a migration stage. Declaring a class inside the schema keeps its entity name, `SavedSession` |
 | 17 | No database index (`#Index`) | one on `answeredAt` and `category` | nothing has measured a need |
 | 18 | The weakest category compares accuracy exactly | whole percents, as the JS sorts (`queries.js:75`) | 57.2% and 57.4% are not a tie |
 
