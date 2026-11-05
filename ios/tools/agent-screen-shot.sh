@@ -16,8 +16,8 @@
 # simulator's appearance back when it is done. It builds where agent-app-test.sh
 # does: the worktree's own folder in Xcode's usual DerivedData, out of ~/Desktop.
 #
-# FUTURE FIX: it saves one screen and does not scroll or tap, so it shows a tab
-# as it first opens, cut off at the bottom of the screen.
+# FUTURE FIX, scroll and tap: it saves one screen and does not scroll or tap,
+# so it shows a tab as it first opens, cut off at the bottom of the screen.
 #
 # Used by: anyone checking a screen by eye in Paper and Night without opening
 # Xcode.
