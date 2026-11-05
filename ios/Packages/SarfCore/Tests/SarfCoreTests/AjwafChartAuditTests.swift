@@ -25,6 +25,10 @@ extension ChartAudit {
         let mergeRoots = try AjwafRecordedDecision.mergedTaaForms.keys.sorted().map {
             try #require(lexicon.root(forKey: $0), "\($0)")
         }
+        // The fatḥa-ʿayn command is in every bāb aa root, not only خوف (نَمْ نَلْ).
+        let fathaAynRoots = lexicon.roots
+            .filter { $0.verbType.group == .ajwaf && $0.bab(for: .i) == .aa && !ajwafBabRoots.contains($0.key) }
+            .sorted { $0.key < $1.key }
 
         var sections = [
             "# Ajwaf charts",
@@ -37,8 +41,10 @@ extension ChartAudit {
             "",
             "One root of each bāb, in Form I and in every mazīd form it is used in: the cells where the ajwaf",
             "engine's word is not the one the sālim engine builds from the same three letters. A blank cell is the",
-            "sālim word, or no word at all. Between them the three roots have every mazīd form the lexicon gives a",
-            "hollow root. موت and بيت follow, in the forms the merge decision names.",
+            "sālim word, or a chart or row the root does not have. \"no word\" is a cell where sālim has a word and",
+            "the ajwaf engine has none. Between them the three roots have every mazīd form the lexicon gives a",
+            "hollow root. موت and بيت follow, in the forms the merge decision names, then Form I of the other bāb aa",
+            "roots, for the command decision.",
             "",
             "A tag after a word marks a recorded decision in `docs/KNOWN_CONJUGATION_ERRORS.md`: the engine",
             "differs from libqutrub there on purpose. Do not \"fix\" one.",
@@ -59,6 +65,10 @@ extension ChartAudit {
                 sections.append(differences(root, form, service))
                 sections.append("")
             }
+        }
+        for root in fathaAynRoots {
+            sections.append(differences(root, .i, service))
+            sections.append("")
         }
 
         sections.append("## Every chart")
@@ -90,12 +100,16 @@ extension ChartAudit {
         let salim = SalimConjugator()
         func cell(_ shape: ChartShape, _ slot: PronounSlot) -> String? {
             let spec = ConjugationSpec(root: root, form: form, shape: shape)
-            guard let word = service.conjugate(spec, slot: slot) else { return nil }
+            // A chart the root doesn't have (قول X has no passive), or a row the
+            // chart doesn't have, is blank: sālim is not asked.
+            guard service.chartExists(spec), shape.tense.slots.contains(slot) else { return nil }
+            let word = service.conjugate(spec, slot: slot)
             let decision = AjwafRecordedDecision.of(root, form, shape, slot)
             // CHOICE: a recorded decision shows even where it is the sālim word
             // (موت VI), so every cell the doc names is marked.
             guard word != salim.conjugate(spec, slot: slot) || decision != nil else { return nil }
-            return decision.map { "\(word) \($0.tag)" } ?? word
+            let shown = word ?? "no word"
+            return decision.map { "\(shown) \($0.tag)" } ?? shown
         }
         let differs = ChartShape.all.contains { shape in shape.tense.slots.contains { cell(shape, $0) != nil } }
         guard differs else {
@@ -127,6 +141,19 @@ struct AjwafChartAuditTests {
 
     @Test func theAjwafAuditIsWhatTheEngineMakes() throws {
         try ChartAudit.check(try ChartAudit.ajwaf(service, lexicon: lexicon), against: "docs/audit/ajwaf-charts.md")
+    }
+
+    /// The opening tags every cell the doc counts for the command (8) and the
+    /// merge (56).
+    @Test func theOpeningTagsEveryCountedCell() throws {
+        let audit = try ChartAudit.ajwaf(service, lexicon: lexicon)
+        let opening = try #require(audit.components(separatedBy: "## Every chart").first)
+        let rows = opening.split(separator: "\n").filter { $0.hasPrefix("|") }
+        func tagged(_ decision: AjwafRecordedDecision) -> Int {
+            rows.map { $0.components(separatedBy: decision.tag).count - 1 }.reduce(0, +)
+        }
+        #expect(tagged(.fathaAynAmr) == 8)
+        #expect(tagged(.mergedTaa) == 56)
     }
 
     /// The three roots have between them every mazīd form a hollow root has, and

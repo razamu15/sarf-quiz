@@ -8,8 +8,10 @@ Every chart the ajwaf engine makes, on real hollow roots. Written by the tests f
 
 One root of each bāb, in Form I and in every mazīd form it is used in: the cells where the ajwaf
 engine's word is not the one the sālim engine builds from the same three letters. A blank cell is the
-sālim word, or no word at all. Between them the three roots have every mazīd form the lexicon gives a
-hollow root. موت and بيت follow, in the forms the merge decision names.
+sālim word, or a chart or row the root does not have. "no word" is a cell where sālim has a word and
+the ajwaf engine has none. Between them the three roots have every mazīd form the lexicon gives a
+hollow root. موت and بيت follow, in the forms the merge decision names, then Form I of the other bāb aa
+roots, for the command decision.
 
 A tag after a word marks a recorded decision in `docs/KNOWN_CONJUGATION_ERRORS.md`: the engine
 differs from libqutrub there on purpose. Do not "fix" one.
@@ -364,6 +366,69 @@ Citation: اِسْتَمَاتَ يَسْتَمِيتُ
 | 2fp you all (f) | اِسْتَمَتُّنَّ [mergedTaa] |  | تَسْتَمِتْنَ | تَسْتَمِتْنَ | تَسْتَمِتْنَ |  |  |  | اِسْتَمِتْنَ |
 | 1s I | اِسْتَمَتُّ [mergedTaa] |  | أَسْتَمِيتُ | أَسْتَمِيتَ | أَسْتَمِتْ |  |  |  |  |
 | 1p we | اِسْتَمَتْنَا |  | نَسْتَمِيتُ | نَسْتَمِيتَ | نَسْتَمِتْ |  |  |  |  |
+
+### Form I · bāb aa · نوم
+
+Citation: نَامَ يَنَامُ
+
+| | madi malum | madi majhul | mudari malum raf | mudari malum nasb | mudari malum jazm | mudari majhul raf | mudari majhul nasb | mudari majhul jazm | amr |
+|---|---|---|---|---|---|---|---|---|---|
+| 3ms he | نَامَ |  | يَنَامُ | يَنَامَ | يَنَمْ |  |  |  |  |
+| 3md they two (m) | نَامَا |  | يَنَامَانِ | يَنَامَا | يَنَامَا |  |  |  |  |
+| 3mp they (m) | نَامُوا |  | يَنَامُونَ | يَنَامُوا | يَنَامُوا |  |  |  |  |
+| 3fs she | نَامَتْ |  | تَنَامُ | تَنَامَ | تَنَمْ |  |  |  |  |
+| 3fd they two (f) | نَامَتَا |  | تَنَامَانِ | تَنَامَا | تَنَامَا |  |  |  |  |
+| 3fp they (f) | نِمْنَ |  | يَنَمْنَ | يَنَمْنَ | يَنَمْنَ |  |  |  |  |
+| 2ms you (m) | نِمْتَ |  | تَنَامُ | تَنَامَ | تَنَمْ |  |  |  | نَمْ [fathaAynAmr] |
+| 2md you two (m) | نِمْتُمَا |  | تَنَامَانِ | تَنَامَا | تَنَامَا |  |  |  | نَامَا |
+| 2mp you all (m) | نِمْتُم |  | تَنَامُونَ | تَنَامُوا | تَنَامُوا |  |  |  | نَامُوا |
+| 2fs you (f) | نِمْتِ |  | تَنَامِينَ | تَنَامِي | تَنَامِي |  |  |  | نَامِي |
+| 2fd you two (f) | نِمْتُمَا |  | تَنَامَانِ | تَنَامَا | تَنَامَا |  |  |  | نَامَا |
+| 2fp you all (f) | نِمْتُنَّ |  | تَنَمْنَ | تَنَمْنَ | تَنَمْنَ |  |  |  | نَمْنَ [fathaAynAmr] |
+| 1s I | نِمْتُ |  | أَنَامُ | أَنَامَ | أَنَمْ |  |  |  |  |
+| 1p we | نِمْنَا |  | نَنَامُ | نَنَامَ | نَنَمْ |  |  |  |  |
+
+### Form I · bāb aa · نيل
+
+Citation: نَالَ يَنَالُ
+
+| | madi malum | madi majhul | mudari malum raf | mudari malum nasb | mudari malum jazm | mudari majhul raf | mudari majhul nasb | mudari majhul jazm | amr |
+|---|---|---|---|---|---|---|---|---|---|
+| 3ms he | نَالَ | نِيلَ [pureKasra] | يَنَالُ | يَنَالَ | يَنَلْ | يُنَالُ | يُنَالَ | يُنَلْ |  |
+| 3md they two (m) | نَالَا | نِيلَا [pureKasra] | يَنَالَانِ | يَنَالَا | يَنَالَا | يُنَالَانِ | يُنَالَا | يُنَالَا |  |
+| 3mp they (m) | نَالُوا | نِيلُوا [pureKasra] | يَنَالُونَ | يَنَالُوا | يَنَالُوا | يُنَالُونَ | يُنَالُوا | يُنَالُوا |  |
+| 3fs she | نَالَتْ | نِيلَتْ [pureKasra] | تَنَالُ | تَنَالَ | تَنَلْ | تُنَالُ | تُنَالَ | تُنَلْ |  |
+| 3fd they two (f) | نَالَتَا | نِيلَتَا [pureKasra] | تَنَالَانِ | تَنَالَا | تَنَالَا | تُنَالَانِ | تُنَالَا | تُنَالَا |  |
+| 3fp they (f) | نِلْنَ | نِلْنَ [pureKasra] | يَنَلْنَ | يَنَلْنَ | يَنَلْنَ | يُنَلْنَ | يُنَلْنَ | يُنَلْنَ |  |
+| 2ms you (m) | نِلْتَ | نِلْتَ [pureKasra] | تَنَالُ | تَنَالَ | تَنَلْ | تُنَالُ | تُنَالَ | تُنَلْ | نَلْ [fathaAynAmr] |
+| 2md you two (m) | نِلْتُمَا | نِلْتُمَا [pureKasra] | تَنَالَانِ | تَنَالَا | تَنَالَا | تُنَالَانِ | تُنَالَا | تُنَالَا | نَالَا |
+| 2mp you all (m) | نِلْتُم | نِلْتُم [pureKasra] | تَنَالُونَ | تَنَالُوا | تَنَالُوا | تُنَالُونَ | تُنَالُوا | تُنَالُوا | نَالُوا |
+| 2fs you (f) | نِلْتِ | نِلْتِ [pureKasra] | تَنَالِينَ | تَنَالِي | تَنَالِي | تُنَالِينَ | تُنَالِي | تُنَالِي | نَالِي |
+| 2fd you two (f) | نِلْتُمَا | نِلْتُمَا [pureKasra] | تَنَالَانِ | تَنَالَا | تَنَالَا | تُنَالَانِ | تُنَالَا | تُنَالَا | نَالَا |
+| 2fp you all (f) | نِلْتُنَّ | نِلْتُنَّ [pureKasra] | تَنَلْنَ | تَنَلْنَ | تَنَلْنَ | تُنَلْنَ | تُنَلْنَ | تُنَلْنَ | نَلْنَ [fathaAynAmr] |
+| 1s I | نِلْتُ | نِلْتُ [pureKasra] | أَنَالُ | أَنَالَ | أَنَلْ | أُنَالُ | أُنَالَ | أُنَلْ |  |
+| 1p we | نِلْنَا | نِلْنَا [pureKasra] | نَنَالُ | نَنَالَ | نَنَلْ | نُنَالُ | نُنَالَ | نُنَلْ |  |
+
+### Form I · bāb aa · هيب
+
+Citation: هَابَ يَهَابُ
+
+| | madi malum | madi majhul | mudari malum raf | mudari malum nasb | mudari malum jazm | mudari majhul raf | mudari majhul nasb | mudari majhul jazm | amr |
+|---|---|---|---|---|---|---|---|---|---|
+| 3ms he | هَابَ | هِيبَ [pureKasra] | يَهَابُ | يَهَابَ | يَهَبْ | يُهَابُ | يُهَابَ | يُهَبْ |  |
+| 3md they two (m) | هَابَا | هِيبَا [pureKasra] | يَهَابَانِ | يَهَابَا | يَهَابَا | يُهَابَانِ | يُهَابَا | يُهَابَا |  |
+| 3mp they (m) | هَابُوا | هِيبُوا [pureKasra] | يَهَابُونَ | يَهَابُوا | يَهَابُوا | يُهَابُونَ | يُهَابُوا | يُهَابُوا |  |
+| 3fs she | هَابَتْ | هِيبَتْ [pureKasra] | تَهَابُ | تَهَابَ | تَهَبْ | تُهَابُ | تُهَابَ | تُهَبْ |  |
+| 3fd they two (f) | هَابَتَا | هِيبَتَا [pureKasra] | تَهَابَانِ | تَهَابَا | تَهَابَا | تُهَابَانِ | تُهَابَا | تُهَابَا |  |
+| 3fp they (f) | هِبْنَ | هِبْنَ [pureKasra] | يَهَبْنَ | يَهَبْنَ | يَهَبْنَ | يُهَبْنَ | يُهَبْنَ | يُهَبْنَ |  |
+| 2ms you (m) | هِبْتَ | هِبْتَ [pureKasra] | تَهَابُ | تَهَابَ | تَهَبْ | تُهَابُ | تُهَابَ | تُهَبْ | هَبْ [fathaAynAmr] |
+| 2md you two (m) | هِبْتُمَا | هِبْتُمَا [pureKasra] | تَهَابَانِ | تَهَابَا | تَهَابَا | تُهَابَانِ | تُهَابَا | تُهَابَا | هَابَا |
+| 2mp you all (m) | هِبْتُم | هِبْتُم [pureKasra] | تَهَابُونَ | تَهَابُوا | تَهَابُوا | تُهَابُونَ | تُهَابُوا | تُهَابُوا | هَابُوا |
+| 2fs you (f) | هِبْتِ | هِبْتِ [pureKasra] | تَهَابِينَ | تَهَابِي | تَهَابِي | تُهَابِينَ | تُهَابِي | تُهَابِي | هَابِي |
+| 2fd you two (f) | هِبْتُمَا | هِبْتُمَا [pureKasra] | تَهَابَانِ | تَهَابَا | تَهَابَا | تُهَابَانِ | تُهَابَا | تُهَابَا | هَابَا |
+| 2fp you all (f) | هِبْتُنَّ | هِبْتُنَّ [pureKasra] | تَهَبْنَ | تَهَبْنَ | تَهَبْنَ | تُهَبْنَ | تُهَبْنَ | تُهَبْنَ | هَبْنَ [fathaAynAmr] |
+| 1s I | هِبْتُ | هِبْتُ [pureKasra] | أَهَابُ | أَهَابَ | أَهَبْ | أُهَابُ | أُهَابَ | أُهَبْ |  |
+| 1p we | هِبْنَا | هِبْنَا [pureKasra] | نَهَابُ | نَهَابَ | نَهَبْ | نُهَابُ | نُهَابَ | نُهَبْ |  |
 
 ## Every chart
 
