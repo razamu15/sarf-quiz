@@ -154,10 +154,74 @@ compiled out, and the app's scheme doesn't run the package's tests anyway.
 
 ## Checker found
 
-*By the checker: first pass at `0be45e6`, second pass at `950deae`. The checker changed no code. Everything below
-is reported, not fixed.*
+*By the checker: first pass at `0be45e6`, second pass at `950deae`, third pass at `b63b901`. The checker changed no
+code. Everything below is reported, not fixed.*
 
-### Second pass, at `950deae`: the final state
+### Third pass, at `b63b901`: the final state
+
+`git status --short` was empty before the first break and is empty after the last. Findings 1–9 were closed in the
+second pass and stay closed. `6277e60` adds one test and `ce2099e` and `b63b901` change only the page and the card,
+so nothing else could have changed.
+
+| # | finding | final state | what I checked |
+|---|---|---|---|
+| 10 | the parse trap is not pinned | **fixed** | `6277e60` adds `QuestionRuleTests.aParseRuleStopsWhenItsCategoryIsRead`, an exit test inside `#if os(macOS)`. I re-made break 34 (the trap returns `.form`), and this test fails with ".failure → .exitCode(0)". No other test fails. I also tried two more breaks to the same stop (35, 36 below). The page's section e and the card's S3.3 line now tell S3.3 to give each of its three stops an exit test like this one. |
+| 11 | *new:* the page says an exit test's closure "can't capture anything" | **open**, low | Below. |
+| 12 | *new:* the gates run the tests in debug, so a stop weakened to an assertion passes them | **open**, low, for the owner | Below. |
+
+**11. Low, new: the page overstates what an exit test can't do.** Section e says "The closure can't capture
+anything, so it makes its rule or pool itself." On this Swift (6.3.3), an exit test can capture a value that is
+`Sendable` and `Codable` through a capture list that names its type. In a scratch copy, `{ [category = category as
+QuestionCategory] in _ = QuestionRule(category: category, liveRule: .always).judgementCategory }` builds. It passes
+with `.parse` captured and fails with `.produce` captured, so the value really reaches the child process. A bare
+`[category]` does not build ("Type of captured value 'category' is ambiguous"). The advice still holds for S3.3,
+because `QuestionRule`, `LiveRule`, `WordPool` and `PoolContents` are not `Codable`, so the closure must make them
+itself. Only the reason is wrong. One clause would fix it: "it can capture only values that are `Sendable` and
+`Codable`, and rules and pools are neither."
+
+**12. Low, new, for the owner: a stop weakened to an assertion passes the gate (break 36).** If
+`preconditionFailure(…)` becomes `assertionFailure(…); return .form`, all 116 tests still pass under `swift test`,
+because debug builds still trap on an assertion. A release build drops the assertion, so the shipped app would read
+a parse rule as Form without stopping. `aParseRuleStopsWhenItsCategoryIsRead` does catch this break in release: in a
+scratch copy, `swift test -c release -Xswiftc -enable-testing` fails it with ".failure → .exitCode(0)", and the tip
+passes 116 there. So no test is missing. The gap is that `BRIEF.md`'s command runs the tests in debug only, and
+that file is a sprint tool, not this unit's. S3.3's three stops have the same exposure. Either the page tells S3.3 to
+stop with `preconditionFailure` or `fatalError` and never an assertion, or the gates add a release run.
+
+**Third-pass breaks: 3, one at a time, each put back with `git checkout`.** All three fail a test: 34′ and 35 in the
+gate's debug run, and 36 only in a release run (finding 12).
+
+| # | break | caught by |
+|---|---|---|
+| 34′ | the parse trap returns `.form` instead of stopping (re-made) | `aParseRuleStopsWhenItsCategoryIsRead` (".failure → .exitCode(0)"), and nothing else |
+| 35 | the trap also stops for `fromMeaning` | the run stops with the trap's message at `QuestionRule.swift:26` (signal 5) as soon as a test reads `fromMeaning`'s category; `swift test` exits 1 |
+| 36 | the trap becomes `assertionFailure(…); return .form` | debug: **nothing**, 116 pass. Release, in a scratch copy: `aParseRuleStopsWhenItsCategoryIsRead` (finding 12) |
+
+**Gates, re-run at `b63b901`**
+
+- SarfQuiz: **116 tests in 24 suites pass**, with the base's one known issue in `FixtureTests`. `6277e60` exported
+  to scratch and tested alone from a clean build: 116 in 24 suites, no `warning:` lines. A release run of the same
+  tree also passes 116.
+- SarfCore: **250 tests in 51 suites pass**, with the base's one known issue.
+- App tests with `agent-app-test.sh`, on the agents' simulator: **110 tests in 9 suites, `TEST SUCCEEDED`**, and no
+  `warning:` lines.
+- `smoke.mjs`: **502 passed, 0 failed**. `export-content.mjs --check`: **up to date**.
+- `unit-files.sh <worktree> c812716` lists 28 files, all new, as in the second pass. There is no `wiring:` commit.
+  `SarfCore`, `web-prototype` and `ios/Awzan` have no diff.
+- The card's iOS claim holds. Built in scratch with `xcodebuild build-for-testing -scheme SarfQuiz -destination
+  'generic/platform=iOS Simulator'`, the package gives `TEST BUILD SUCCEEDED`. With the `#if os(macOS)` lines
+  removed, the build fails: "Exit tests are not available on this platform". The guard is needed, and *Not checked*
+  says plainly that the test runs only on the Mac.
+- The card's numbers match mine: 116 in 24 suites, 30 new, and the writer's own break row for the trap.
+
+**Checklist items checked on the fix diff:** 2, 17, 18, 19, 20, 21, 22, 24, 25, 27, 28, 29.
+
+**Final verdict.** Finding 10 is fixed: the trap now has a test, and S3.3 is told to write one for each of its
+stops. Two low findings are new, and neither blocks. Finding 11 is one wrong reason on the page. Finding 12 is about
+how the gates build the tests, which is the owner's call. Every break in this pass fails a test, and break 36 fails
+it only in release. Nothing high or medium is open, so the skeleton is ready for the owner's read and to merge.
+
+### Second pass, at `950deae`
 
 `git status --short` was empty before the first break and is empty after the last.
 
