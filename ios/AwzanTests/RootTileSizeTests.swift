@@ -6,7 +6,7 @@ import Testing
 struct RootTileSizeTests {
     @Test func onlyTheSmallTilesLieFlat() {
         #expect(RootTileSize.small.shadow == nil)
-        #expect(RootTileSize.medium.shadow != nil)
-        #expect(RootTileSize.large.shadow != nil)
+        #expect(ShadowLayers(RootTileSize.medium.shadow) == ShadowLayers(.raised))
+        #expect(ShadowLayers(RootTileSize.large.shadow) == ShadowLayers(.raised))
     }
 }

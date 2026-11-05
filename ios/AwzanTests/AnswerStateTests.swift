@@ -119,8 +119,8 @@ struct AnswerStateTests {
     // MARK: The shadow
 
     @Test func anOptionLiftsUntilGradedAndAChipNeverDoes() {
-        #expect(AnswerState.untouched.shadow(on: .option) != nil)
-        #expect(AnswerState.picked.shadow(on: .option) != nil)
+        #expect(ShadowLayers(AnswerState.untouched.shadow(on: .option)) == ShadowLayers(.raised))
+        #expect(ShadowLayers(AnswerState.picked.shadow(on: .option)) == ShadowLayers(.raised))
         for state in AnswerState.allCases where state.isGraded {
             #expect(state.shadow(on: .option) == nil, "\(state)")
         }
