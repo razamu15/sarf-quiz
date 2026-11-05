@@ -12,12 +12,13 @@ struct FixtureTests {
         #expect(String(decoding: readme, as: UTF8.self).hasPrefix("# Fixtures\n"))
     }
 
-    /// The failure names the file it looked for.
+    /// The failure names the file it looked for, and points at the test that asked.
     @Test func aMissingFixtureFailsTheTest() throws {
         try withKnownIssue {
             _ = try Fixture.data(named: "no-such-dump.json")
         } matching: { issue in
             issue.comments.contains { $0.rawValue.contains("no-such-dump.json") }
+                && issue.sourceLocation?.fileName == "FixtureTests.swift"
         }
     }
 }
