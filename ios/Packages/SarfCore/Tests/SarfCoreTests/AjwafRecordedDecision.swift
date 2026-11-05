@@ -32,6 +32,8 @@ enum AjwafRecordedDecision: String, CaseIterable {
     ///
     /// Used by: AjwafChartAuditTests, AjwafEngineTests.
     static func of(_ root: Root, _ form: VerbForm, _ shape: ChartShape, _ slot: PronounSlot) -> AjwafRecordedDecision? {
+        // CHOICE: the whole Form I majhūl past, since the doc names the chart, not
+        // only the mutaḥarrik slots of its two examples.
         if form == .i && shape.tense == .madi && shape.voice == .majhul { return .pureKasra }
         if form == .i && root.bab(for: .i) == .aa && shape.tense == .amr && [.p2ms, .p2fp].contains(slot) {
             return .fathaAynAmr

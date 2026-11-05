@@ -40,6 +40,9 @@ struct AjwafConjugator: VerbTypeConjugator {
             // its hamza as in sālim (اِنْقَدْ).
             word = Templates.amrOpening(form: spec.form, stem: stem, bab: bab) + joined
         }
+        // FUTURE FIX, hamza seating: no seating pass runs here, and no test checks
+        // that a word needs none. No hollow root has a hamza today; جاء would be
+        // the first.
         return Templates.norm(word)
     }
 

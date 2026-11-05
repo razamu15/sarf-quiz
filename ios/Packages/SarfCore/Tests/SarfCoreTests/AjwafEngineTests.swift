@@ -4,6 +4,11 @@
 // typed there independently of the template constants, and ported unchanged.
 // The rest pin the recorded decisions in docs/KNOWN_CONJUGATION_ERRORS.md.
 //
+// CHOICE: the 19 ajwaf rows, plus the قول and نوم checks on charts and routing.
+// The voice-axis check is ported as the engine fact under it (خِفْتَ is one word
+// in both voices). The check that every word is already seated is not ported:
+// see the hamza-seating FUTURE FIX in AjwafConjugator.
+//
 // Words are compared scalar by scalar: Swift's `String ==` treats two orders of
 // a letter's marks as equal, and a wrong order is exactly what a broken `norm`
 // would produce.
@@ -69,6 +74,8 @@ struct AjwafEngineTests {
 
     init() throws {
         let corpus = try JSONDecoder().decode(GoldenCorpus.self, from: resource("golden-corpus"))
+        // CHOICE: withEngine, not load(), so these test this engine even if the
+        // switch to it is undone.
         service = try ConjugationService.withEngine(AjwafConjugator(), for: .ajwaf, corpus: corpus)
         lexicon = try LexiconService.load()
     }

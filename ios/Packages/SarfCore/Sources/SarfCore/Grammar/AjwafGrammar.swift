@@ -23,6 +23,9 @@ enum AjwafGrammar {
     ///     sakin        قَال   →   قَالَ  قَالُوا
     ///     mutaharrik   قُل    →   قُلْتُ  قُلْنَ
     ///
+    /// CHOICE: a type of its own, its two shapes named for the ending class that
+    /// picks them, rather than one long/short pair shared with MudariStems.
+    ///
     /// Used by: FormIStems, ContractingMazidStems, AjwafConjugator (to pick one).
     struct MadiStems: Sendable {
         let sakin: String
@@ -35,6 +38,9 @@ enum AjwafGrammar {
     ///
     ///     withoutSukun   قُول   →   يَقُولُ  يَقُولَا
     ///     withSukun      قُل    →   يَقُلْ  يَقُلْنَ  قُلْ
+    ///
+    /// CHOICE: a type of its own, its two shapes named for the sukūn that picks
+    /// them, rather than one long/short pair shared with MadiStems.
     ///
     /// Used by: FormIStems, ContractingMazidStems, AjwafConjugator (to pick one).
     struct MudariStems: Sendable {
@@ -66,6 +72,9 @@ enum AjwafGrammar {
 
     /// The stems of one form, in the shape that form has.
     ///
+    /// CHOICE: the table says which shape a form has, so the conjugator keeps no
+    /// list of the sound forms and no check for Form I.
+    ///
     /// Used by: stems(for:), AjwafConjugator.
     enum FormStems: Sendable {
         /// The ʿayn is a plain consonant: doubled in II and V (قَوَّمَ تَقَوَّمَ),
@@ -80,6 +89,9 @@ enum AjwafGrammar {
 
     /// The stems of a form, or nil for Form IX. The command reads the muḍāriʿ
     /// maʿlūm stems, as in every verb type.
+    ///
+    /// CHOICE: the cases run in the order of ajwaf-grammar.js (I, the sound forms,
+    /// then the contracting ones), not VerbForm's, so each reads against its row.
     ///
     /// Used by: AjwafConjugator.
     static func stems(for form: VerbForm) -> FormStems? {
@@ -140,6 +152,7 @@ enum AjwafGrammar {
                 mudariMajhul: MudariStems(withoutSukun: "س\(S)ت\(F)1\(F)ا3", withSukun: "س\(S)ت\(F)1\(F)3"))) // يُسْتَقَامُ
         case .ix:
             // Form IX has no charts in any verb type.
+            // CHOICE: nil, rather than naming sālim's Form IX stems, which nothing would read.
             return nil
         }
     }

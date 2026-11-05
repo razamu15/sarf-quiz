@@ -92,6 +92,8 @@ extension ChartAudit {
             let spec = ConjugationSpec(root: root, form: form, shape: shape)
             guard let word = service.conjugate(spec, slot: slot) else { return nil }
             let decision = AjwafRecordedDecision.of(root, form, shape, slot)
+            // CHOICE: a recorded decision shows even where it is the sālim word
+            // (موت VI), so every cell the doc names is marked.
             guard word != salim.conjugate(spec, slot: slot) || decision != nil else { return nil }
             return decision.map { "\(word) \($0.tag)" } ?? word
         }
@@ -117,6 +119,8 @@ struct AjwafChartAuditTests {
 
     init() throws {
         let corpus = try JSONDecoder().decode(GoldenCorpus.self, from: resource("golden-corpus"))
+        // CHOICE: withEngine, not load(), so these test this engine even if the
+        // switch to it is undone.
         service = try ConjugationService.withEngine(AjwafConjugator(), for: .ajwaf, corpus: corpus)
         lexicon = try LexiconService.load()
     }

@@ -12,6 +12,8 @@ struct AjwafParityTests {
 
     init() throws {
         let corpus = try JSONDecoder().decode(GoldenCorpus.self, from: resource("golden-corpus"))
+        // CHOICE: withEngine, not load(), so these test this engine even if the
+        // switch to it is undone.
         service = try ConjugationService.withEngine(AjwafConjugator(), for: .ajwaf, corpus: corpus)
         lexicon = try LexiconService.load()
         self.corpus = corpus
