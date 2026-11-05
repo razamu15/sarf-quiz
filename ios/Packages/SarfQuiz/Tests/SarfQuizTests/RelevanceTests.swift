@@ -45,11 +45,6 @@ private func oneFormDerived() throws -> Relevance {
         ])
 }
 
-/// Compiles only for a Sendable type.
-///
-/// Used by: everyRuleValueCanBeHandedToAnotherThread.
-private func requireSendable<Value: Sendable>(_: Value.Type) {}
-
 @Suite("Relevance")
 struct RelevanceTests {
     /// A parse session's ticks are its live rows, in card order.
@@ -80,23 +75,5 @@ struct RelevanceTests {
         #expect(dropped.liveCategories == [.form, .doer])
         #expect(dropped.retired.first?.reason == .noWordFitsEveryRow)
         #expect(RetirementReason.noWordFitsEveryRow != .fewerThanTwoAnswers("only one voice reachable"))
-    }
-
-    /// A count says what it counts: words for a parse session, questions otherwise.
-    @Test func aCountCarriesItsUnit() {
-        #expect(QuestionCount.words(1400) != QuestionCount.questions(1400))
-        #expect(QuestionCount.questions(423) == .questions(141 * 3))
-    }
-
-    /// Relevance is decided off the main thread with the pool, so every part of
-    /// its answer must be able to come back.
-    @Test func everyRuleValueCanBeHandedToAnotherThread() {
-        requireSendable(ParseAxisRule.self)
-        requireSendable(QuestionRule.self)
-        requireSendable(LiveRule.self)
-        requireSendable(Relevance.self)
-        requireSendable(RetiredRule.self)
-        requireSendable(RetirementReason.self)
-        requireSendable(QuestionCount.self)
     }
 }

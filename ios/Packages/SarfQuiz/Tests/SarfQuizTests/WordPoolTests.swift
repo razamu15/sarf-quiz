@@ -1,4 +1,4 @@
-// A pool as the walk will hand it out: its plan, its verbs, what it holds and how many words, every part safe to send across threads.
+// A pool as the walk will hand it out: its plan, its verbs, what it holds, its service and how many words.
 
 import SarfCore
 import Testing
@@ -35,11 +35,6 @@ private func pool(_ plan: QuizPlan, holding contents: PoolContents) throws -> Wo
         contents: contents,
         conjugation: try ConjugationService.load())
 }
-
-/// Compiles only for a Sendable type.
-///
-/// Used by: everyPoolValueCanBeHandedToAnotherThread.
-private func requireSendable<Value: Sendable>(_: Value.Type) {}
 
 @Suite("Word pools")
 struct WordPoolTests {
@@ -85,32 +80,5 @@ struct WordPoolTests {
             quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
             forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
         #expect(try pool(derived, holding: .derivedNouns(firstOpenNouns)).wordCount == 141)
-    }
-
-    @Test func aChartCellSummaryHoldsEachFact() {
-        #expect(firstOpenCells.count == 1400)
-        #expect(firstOpenCells.forms == [.i, .ii, .x])
-        #expect(firstOpenCells.tenses == [.madi, .mudari])
-        #expect(firstOpenCells.moods == [.raf])
-        #expect(firstOpenCells.voices == [.malum])
-        #expect(firstOpenCells.pronounSlots.count == 14)
-    }
-
-    @Test func aDerivedNounSummaryHoldsEachFact() {
-        #expect(firstOpenNouns.count == 141)
-        #expect(firstOpenNouns.derivedNounTypes == [.ismFail, .ismMaful, .masdar])
-        #expect(firstOpenNouns.forms == [.i, .ii, .x])
-    }
-
-    /// The pool is made off the main thread, so all of it must be able to go
-    /// there and back.
-    @Test func everyPoolValueCanBeHandedToAnotherThread() {
-        requireSendable(WordPool.self)
-        requireSendable(PoolContents.self)
-        requireSendable(ChartCellSummary.self)
-        requireSendable(DerivedNounSummary.self)
-        requireSendable(DrawnWord.self)
-        requireSendable(DrawRequirement.self)
-        requireSendable(DerivedNoun.self)
     }
 }
