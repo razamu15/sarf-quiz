@@ -1,4 +1,4 @@
-// What the setup bar draws: ticks or the nothing line, a line per retired kind, the count's place, and Start.
+// What the setup bar draws: ticks or the nothing line, a line per retired kind, the count's place, the small length row, and Start.
 
 import SwiftUI
 import Testing
@@ -45,11 +45,26 @@ struct SetupBarTests {
         #expect(asking.area(of: Midad.action) - empty.area(of: Midad.action) > 10_000)
     }
 
-    /// Each retired kind is one more 16pt line, 6pt under the last.
+    /// Each retired kind is one more 16pt line of muted words, 6pt under the last.
     @Test func eachRetiredKindIsOneLine() throws {
-        let two = try bar(live, retired: [mood, voice])
+        let none = try bar(live, retired: [])
+        let one = try bar(live, retired: [voice])
         let three = try bar(live, retired: [tense, mood, voice])
-        #expect(abs(three.size.height - two.size.height - (6 + 16)) < 0.5, "\(two.size) \(three.size)")
+        #expect(abs(one.size.height - none.size.height - (6 + 16)) < 0.5, "\(none.size) \(one.size)")
+        #expect(abs(three.size.height - none.size.height - 3 * (6 + 16)) < 0.5, "\(none.size) \(three.size)")
+        let words = one.area(of: Midad.inkMuted) - none.area(of: Midad.inkMuted)
+        // One line of reason is about 370 square points of it.
+        #expect(words > 150, "\(words)")
+    }
+
+    /// The length row is the small segmented row: the chosen length is a segment as
+    /// high as a small one and as wide as its words, not stretched across the bar.
+    @Test func theLengthRowIsTheSmallSize() throws {
+        let drawn = try bar(live, retired: [voice])
+        // The chosen segment's border is the only `lineStrong` on the bar.
+        let chosen = try #require(drawn.bounds(of: Midad.lineStrong, tolerance: 2))
+        #expect(abs(chosen.height - SegmentedRowSize.small.segmentHeight) < 0.5, "\(chosen)")
+        #expect(chosen.width < 60, "\(chosen)")
     }
 
     /// The count ends the heading's line, at the bar's right edge. With nothing live

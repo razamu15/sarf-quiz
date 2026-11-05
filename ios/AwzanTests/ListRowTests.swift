@@ -1,4 +1,4 @@
-// What a list row draws: at least 64pt high, its Arabic in muted ink, and a faint chevron at its right edge.
+// What a list row draws: at least 64pt high, its subtitle and Arabic in muted ink, and a faint chevron at its right edge.
 
 import SwiftUI
 import Testing
@@ -19,6 +19,21 @@ struct ListRowTests {
                                              subtitle: "No weak letters — the foundation.") {}.frame(width: 360))
         let chevron = try #require(drawn.bounds(of: Midad.inkFaint, tolerance: 4))
         #expect(abs(chevron.maxX - (360 - 16)) < 2, "\(chevron)")
+    }
+
+    /// The subtitle is drawn under the title in muted ink.
+    @Test func theSubtitleIsDrawnUnderTheTitle() throws {
+        func row(subtitle: String) throws -> RenderedView {
+            try RenderedView(ListRow("Sound verbs", subtitle: subtitle) {}.frame(width: 360))
+        }
+        let withSubtitle = try row(subtitle: "No weak letters — the foundation.")
+        let without = try row(subtitle: "")
+        let words = withSubtitle.area(of: Midad.inkMuted) - without.area(of: Midad.inkMuted)
+        // About 340 square points of muted words.
+        #expect(words > 150, "\(words)")
+        let title = try #require(withSubtitle.bounds(of: Midad.ink))
+        let subtitle = try #require(withSubtitle.bounds(of: Midad.inkMuted))
+        #expect(subtitle.minY > title.maxY, "\(title) \(subtitle)")
     }
 
     /// The Arabic adds muted ink after the title, on the title's line.

@@ -12,8 +12,8 @@ extension RenderedView {
     /// CHOICE: a part is found by where its colour is drawn, so a test can say which side
     /// it is on without matching exact pixels.
     ///
-    /// Used by: ScreenTitleTests, ListRowTests, QuoteTests and ChartScopeTests, to find
-    /// where a part is drawn.
+    /// Used by: ScreenTitleTests, SetupBarTests, ChartScopeTests, StatStripTests,
+    /// DrillCardTests, QuoteTests and ListRowTests, to find where a part is drawn.
     func bounds(of color: Color, tolerance: Int = 8) -> CGRect? {
         var environment = EnvironmentValues()
         environment.colorScheme = .light

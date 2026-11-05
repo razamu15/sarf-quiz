@@ -1,4 +1,4 @@
-// What the chart scope draws: chips disabled in place, Iʿrāb under Tense behind its rule, the hint, the count.
+// What the chart scope draws: chips disabled in place, Iʿrāb under Tense behind its rule, the note, the hint, the count.
 
 import SwiftUI
 import Testing
@@ -55,6 +55,22 @@ struct ChartScopeTests {
         #expect(drawn.size.height - rule.maxY > 90, "\(rule) \(drawn.size)")
         // 8pt in from the edge, 2pt wide.
         #expect(abs(rule.minX - 8) < 0.5 && abs(rule.width - 2) < 0.5, "\(rule)")
+    }
+
+    /// Iʿrāb's note follows its label in faint ink, whether the axis applies or not.
+    @Test func theNoteFollowsItsLabelInFaintInk() throws {
+        for (applies, note) in [(true, "of the muḍāriʿ"), (false, "needs the muḍāriʿ")] {
+            func drawn(_ note: String?) throws -> RenderedView {
+                let irab = ChartScopeAxis("Iʿrāb", note: note, hint: nil, applies: applies,
+                                          chips: mood(applies: applies).chips)
+                return try RenderedView(ChartScope(tense: tense, mood: irab, voice: voice(applies: true, hint: nil),
+                                                   count: "2 of 9", countLabel: "charts in scope")
+                    .frame(width: 360))
+            }
+            let faint = try drawn(note).area(of: Midad.inkFaint) - drawn(nil).area(of: Midad.inkFaint)
+            // Each note is about 150 to 200 square points of it.
+            #expect(faint > 70, "\(note): \(faint)")
+        }
     }
 
     @Test func theHintIsALineUnderVoice() throws {

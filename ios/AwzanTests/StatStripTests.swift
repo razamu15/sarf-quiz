@@ -1,4 +1,4 @@
-// What the stat strip holds and draws: each number in its column, the weakest row when there is one, its meter.
+// What the stat strip holds and draws: each number in its column, the weakest row when there is one, its meter, and the empty strip.
 
 import SwiftUI
 import Testing
@@ -30,6 +30,35 @@ struct StatStripTests {
                                                  weakest: nil).frame(width: 360))
         // 12pt of spacing, 12pt under the hairline, a label, a title and a meter.
         #expect(with.size.height - without.size.height > 60, "\(with.size) \(without.size)")
+    }
+
+    /// The weakest row prints its accuracy in words, beside the question's name.
+    @Test func theWeakestRowPrintsItsAccuracy() throws {
+        func strip(_ accuracyText: String) throws -> RenderedView {
+            let weakest = WeakestQuestion(heading: "Weakest question", question: "Iʿrāb",
+                                          accuracyText: accuracyText, accuracy: 0.58)
+            return try RenderedView(StatStrip(streak: streak, thisWeek: thisWeek, accuracy: accuracy,
+                                              weakest: weakest).frame(width: 360))
+        }
+        let words = try strip("58% of 40 answers").area(of: Midad.inkMuted) - strip("").area(of: Midad.inkMuted)
+        // About 210 square points of muted words.
+        #expect(words > 100, "\(words)")
+    }
+
+    /// Before any history the strip is its title in ink and its line under it in
+    /// muted ink.
+    @Test func theEmptyStripDrawsItsTitleOverItsLine() throws {
+        let explanation = "Your streak, this week and accuracy show up after your first drill."
+        let empty = try RenderedView(StatStrip(noHistory: "No drills yet", explanation: explanation).frame(width: 360))
+        let untitled = try RenderedView(StatStrip(noHistory: "", explanation: explanation).frame(width: 360))
+        let titleInk = empty.area(of: Midad.ink) - untitled.area(of: Midad.ink)
+        // The title is the only ink, about 1,300 square points of it.
+        #expect(titleInk > 600, "\(titleInk)")
+        // The title's soft edges come near `inkMuted` here and there, so the line is
+        // found by where it ends.
+        let title = try #require(empty.bounds(of: Midad.ink))
+        let line = try #require(empty.bounds(of: Midad.inkMuted))
+        #expect(line.maxY - title.maxY > 10, "\(title) \(line)")
     }
 
     /// The meter's track is the card's width less its 16pt sides, 328pt, and 4pt high,

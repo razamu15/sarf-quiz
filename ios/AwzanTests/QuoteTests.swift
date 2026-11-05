@@ -1,4 +1,4 @@
-// What a quote draws: its translation between quotation marks, centred type, and no box.
+// What a quote draws: its translation, between quotation marks, centred type, and no box.
 
 import SwiftUI
 import Testing
@@ -16,6 +16,19 @@ struct QuoteTests {
     @Test func theTranslationIsBetweenCurlyQuotationMarks() {
         #expect(Quote.quotation("And say: My Lord, increase me in knowledge.")
                 == "\u{201C}And say: My Lord, increase me in knowledge.\u{201D}")
+    }
+
+    /// The translation is drawn in muted ink; an empty one leaves only its two marks.
+    @Test func theTranslationIsDrawn() throws {
+        func quote(translation: String) throws -> RenderedView {
+            try RenderedView(Quote(arabic: "وَقُل رَّبِّ زِدْنِي عِلْمًا", translation: translation,
+                                   sourceKind: "Qurʾān", source: "Sūrat Ṭāhā 20:114")
+                .frame(width: 360))
+        }
+        let words = try quote(translation: "And say: My Lord, increase me in knowledge.").area(of: Midad.inkMuted)
+            - quote(translation: "").area(of: Midad.inkMuted)
+        // About 575 square points of words; the two marks alone are a few.
+        #expect(words > 250, "\(words)")
     }
 
     /// Type alone: no border in `line` and no `raised` card under it.

@@ -1,4 +1,4 @@
-// What a drill card draws: a filled Start that a reason disables, the reason under it, and both pills.
+// What a drill card draws: the title's Arabic, a filled Start that a reason disables, the reason under it, and both pills.
 
 import SwiftUI
 import Testing
@@ -6,8 +6,8 @@ import Testing
 
 @MainActor
 struct DrillCardTests {
-    private func card(startDisabledReason: String?) -> some View {
-        DrillCard(kicker: "Pick up where you left off", title: "Weak verbs", arabic: "مُعْتَلّ",
+    private func card(arabic: String = "مُعْتَلّ", startDisabledReason: String?) -> some View {
+        DrillCard(kicker: "Pick up where you left off", title: "Weak verbs", arabic: arabic,
                   description: "Hollow, defective and assimilated, mixed.",
                   length: "5 words", quizType: "Parse the word",
                   startLabel: "Start", startDisabledReason: startDisabledReason) {}
@@ -20,6 +20,15 @@ struct DrillCardTests {
         let ready = try RenderedView(card(startDisabledReason: nil))
         let off = try RenderedView(card(startDisabledReason: "No sound verb can be drawn for this drill."))
         #expect(ready.area(of: Midad.action) - off.area(of: Midad.action) > 10_000)
+    }
+
+    /// The title's Arabic is drawn beside it in muted ink.
+    @Test func theTitlesArabicIsDrawn() throws {
+        let withArabic = try RenderedView(card(startDisabledReason: nil))
+        let without = try RenderedView(card(arabic: "", startDisabledReason: nil))
+        let arabic = withArabic.area(of: Midad.inkMuted) - without.area(of: Midad.inkMuted)
+        // About 210 square points at 28pt.
+        #expect(arabic > 100, "\(arabic)")
     }
 
     @Test func theReasonIsPrintedUnderStart() throws {
