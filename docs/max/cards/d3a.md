@@ -242,145 +242,83 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`.
 
 ## Checker found
 
-*First pass, 2026-11-05. Status before the first break: clean (`git status --short` empty). After the last break and
-the final run: clean again.*
+*Written by the checker. First pass on the card as `da25c1b` left it, committed as `1cf563a`. Second pass on `7ef7fd3`,
+after the writer's fixes. Both times `git status --short` was empty before the first break and after the last.*
 
-**Gates, re-run.**
+### Final state of each finding
 
-- **App tests:** 217 tests in 32 suites passed, before the breaks and again after them
-  (`$TMPDIR/sprint-d3a-check/tests/baseline.log`, `final.log`). The card's 58 new tests in 12 suites add up.
+| # | finding | final | what I checked |
+|---|---|---|---|
+| 1 | Missing tests: the option's ✓/✕, its ticked box, a wrong chip's struck numeral, a row's note, the chip's `· ` (medium) | **fixed** | Each break re-made on the new code, and each one now fails a test (6, 9, 10, 14, 20a, 20b below). The ticked fact is `TickBox.isTicked(for:)`, shared by the chip and the option. Breaks 16 and 17 are under *Not checked*, both named. |
+| 2 | Twelve rows of *Choices to veto* with no `CHOICE:` in the code (medium) | **fixed** | Every row I listed has its `CHOICE:` where it applies. Rows added in the fix round don't all have one: new finding 9. |
+| 3 | The field kept its focus private, though the JS focuses it at once and shows `…` (medium) | **fixed** | The screen passes `isFocused: FocusState<Bool>.Binding`. The placeholder is required, and the bench passes `…`, as `renderInput` does. The choice row and *Leaves for later* now agree. |
+| 4 | Return on a blank field called `onSubmit` (low) | **fixed** | Return calls it only when `TypedAnswerField.canCheck(text)`, the JS's `box.value.trim()`. `canCheck` is tested (break 24). The `if` at Return is not (break 25, new finding 10). |
+| 5 | Answer chips are 40pt, under the quiz's 44pt (low) | **answered** | Put to the owner as *Needs the owner* 7, with a `CHOICE:` at the chip's height. Nothing to fix until he picks. |
+| 6 | States missing from the bench (low) | **fixed** | My shots show them. The `answer-options-arabic` page has the Arabic-only `missed` (the word alone) and `wrong`. The options page has a `one` option before a tap. The chips page has a Voice ✓ row. |
+| 7 | Doc comments without `Used by:` (low) | **fixed** | `TypedAnswerLook`'s members, `AnswerCrossFade.animation`, `ParseChip.state`, each `TickBox` look function and `ChipRole`'s members all have one. |
+| 8 | Small things (low) | **fixed**, one part **answered** | The FUTURE FIX no longer says who it waits for. The indent is `ruleWidth + Midad.space3`, with a `CHOICE:` for the 2pt rule. The meaning set's right answer is لَمْ يُعَلِّمَا throughout. `ead7849` keeps the refactor and the new role in one commit, because history is not rewritten. Tables' 0-pixel difference shows the refactor changed nothing. |
+| 9 | *New.* Five rows added to *Choices to veto* in the fix round have no `CHOICE:` where they apply (low, item 22) | **open** | `AnswerState+VerdictText.swift` (one function prints the word), `TickBox.isTicked(for:)` (one function decides the tick), `TypedAnswerSample`, `TypedAnswerField.init` (the placeholder is required) and `TypedAnswerField.canCheck` (public, so Check can share it). The card says every row has one. |
+| 10 | *New.* Two breaks pass every test (gate 2) | **open** | **11b** (medium): the option always passes `followsLabel: true`, so an Arabic-only missed option prints `· missed` with nothing before the dot. That is the look *Choices to veto* asks the owner to judge. The first pass's break 11 was caught by an option test, which the fix round moved to `AnswerStateVerdictTextTests`. That file tests the function, not the option's call. It can be tested headless, as `ChipTests.aMissedChipPrintsADotBeforeItsWord` does for the chip: an Arabic-only missed option is wider by `missed`, not `· missed`. **25** (low): the `canCheck` guard at Return dropped. It needs a running field, so it belongs under *Not checked*. |
+
+### Gates, re-run on `7ef7fd3`
+
+- **App tests:** 226 tests in 33 suites passed, before the breaks and again after them
+  (`$TMPDIR/sprint-d3a-check/r2/baseline.log`, `final.log`). That matches the card.
 - **SarfCore:** 250 tests in 51 suites passed (1 known issue). **SarfQuiz:** 86 tests in 14 suites passed (1 known
   issue). `git diff 2742c56..HEAD -- ios/Packages web-prototype` is empty.
-- **`unit-files.sh`:** 29 code and test files plus the card in the unit's own commits, and `DesignSystemGallery.swift`
-  alone in `wiring: d3a`. That is the brief's list (`Chip.swift`, new files in `Components/`, `Gallery/`,
-  `AwzanTests/`). The one gap is four gallery lines, not one (*Needs the owner* 2).
-- **Screenshots:** I took all eight again from the committed code (`$TMPDIR/sprint-d3a-check/shots/`). Each one
-  matches the writer's `r2` shot exactly below the status bar (0 pixels differ). The Tables bench, shot again, also
-  matches the writer's base shot with 0 pixels different. I did not build the base myself.
-- **By eye**, against `AnswerOption.html`, `Chip.html`, `ParseAxes.html`, `ChartScope.html` and `.sq-input`: the slot
-  order (box, mark, English, Arabic on an option; box, numeral, English, Arabic, `· missed`, mark on a chip), the
-  fills, borders, dashes, strike, the under rule at 8 + 2 + 12, the hint inside the Voice group, the focus ring, and
-  Night all match. One thing looks odd: a struck numeral on a wrong Form chip (`III`) reads like a hash mark
-  (`shots/zoom-wrong-chip.png`). The design strikes the numeral too, so this is how the design looks, not a mistake.
-- **Name clash** (*Needs the owner* 1): confirmed. SarfQuiz has public `AnswerOption` (`Models/AnswerOption.swift:14`)
-  and `AxisRow` (`Models/AxisRow.swift:15`). I did not rerun the `swiftc` experiment.
+- **`unit-files.sh`:** 33 code and test files plus the card in the unit's own commits, and `DesignSystemGallery.swift`
+  alone in the two `wiring: d3a` commits. That matches the card's file table and the brief's folders. Two small
+  departures from the brief, for the merge: there are two `wiring:` commits, not one, and `6b1d583` (a test) comes
+  after the second. The brief puts the wiring after the code and tests.
+- **Screenshots:** I took all ten answer pages again from the committed code, in Paper and Night
+  (`$TMPDIR/sprint-d3a-check/r2/shots/`). Each matches the writer's `r3` shot with 0 pixels different below the
+  status bar. The Tables bench, shot again, matches both the writer's `r3` shot and his base shot with 0 pixels
+  different. By eye, the new Arabic-only page, the `one` option before a tap and the Voice ✓ row look as the design
+  draws them.
+- **The JS:** `renderInput` in `quiz.js` focuses the box, sets `placeholder="…"`, and submits on Enter only when
+  `box.value.trim()` is not empty. The field now does all three, with the focus held by the screen.
 
-**Gate 2: 23 breaks, one at a time, each put back. 16 were caught and 7 were not.**
+### Gate 2
+
+**Second pass: 15 breaks, one at a time, each put back. 12 were caught and 3 were not.** The 7 the first pass did
+not catch were made again on the new code. Break 20 was made two ways, in the role and in the view. Then 8 new breaks
+went into code the fix round moved or added.
 
 | # | break | caught by |
 |---|---|---|
-| 1 | `AnswerPicking.showsTickBox`: a `many` set always shows its box | `AnswerPickingTests.aManySetShowsItsTickBoxUntilGraded`, `ChipRoleTests.onlyAManyRowBeforeGradingShowsATickBox`, `ChipTests.aGradedChipDrawsNoTickBox`, `AnswerOptionButtonTests.aManyOptionIsWiderByItsTickBoxUntilGraded` |
-| 2 | `accessibilityTraits`: the toggle and button traits swapped | `AnswerPickingTests` (2), `ChipRoleTests.anAnswerChipIsWhatItsPickingSays` |
-| 3 | `TickBox.fill`: ticked option and ticked chip swapped | `TickBoxTests` (2) |
-| 4 | `ChipRole.fill`: a disabled chip filled with `select` | `ChipRoleTests.aChipTheSetLacksIsFaintAndDashed`, `aChosenChipThatIsDisabledIsNotFilled` |
-| 5 | `ChipRole.isButton`: a graded answer is a button | `ChipRoleTests.aGradedAnswerIsNotAButton` |
-| 6 | `Chip`: a wrong pick's **numeral** is no longer struck | **nothing: a missing test** |
-| 7 | `Chip`: a wrong pick's English is no longer struck | `ChipTests.aWrongPicksEnglishIsStruckThrough` |
-| 8 | `signClusters`: the graded guard dropped | `AnswerOptionButtonTests.nothingIsRedBeforeGrading`, `aGradedParticleIsDrawnInSign` |
-| 9 | `AnswerOptionButton`: the tick box is never ticked | **nothing: a missing test** |
-| 10 | `AnswerOptionButton`: the ✓/✕ mark is not drawn | **nothing: a missing test** |
-| 11 | `verdictText`: always `· word` | `AnswerOptionButtonTests.theWordFollowsTheEnglishOrStandsAlone` |
-| 12 | `AxisGroup`: the under indent is 12, not 14 | `AxisGroupTests.anUnderGroupSitsTwentyTwoPointsIn`, `ParseAxesTests.anUnderRowSitsBehindItsRule` |
-| 13 | `ParseAxes`: every row drawn as `.one` | `ParseAxesTests.aManyRowDrawsATickBoxOnEveryChip` |
-| 14 | `ParseAxes`: the row's note is dropped | **nothing: a missing test** |
-| 15 | `TypedAnswerLook.current`: focus wins over the verdict | `TypedAnswerLookTests.onceCheckedTheVerdictDecidesTheLook` |
-| 16 | `TypedAnswerField`: `.autocorrectionDisabled()` removed | **nothing** (hard to test headless; say so) |
-| 17 | `TypedAnswerBox`: right to left becomes left to right | **nothing** (hard to test headless; say so) |
-| 18 | `AnswerCrossFade.animation`: reduced motion ignored | `AnswerCrossFadeTests.reducedMotionDropsTheFade` |
-| 19 | a stored name: the page id `parse-axes` renamed `parse-card` | `AnswerBenchTests.eachPageIsShownAloneByItsName` |
-| 20 | `Chip`: `· missed` printed as `missed` | **nothing: a missing test** |
-| 21 | `ParseChip.state`: picked inverted | `ParseChipTests.aChipIsPickedOrUntouchedBeforeCheck` |
-| 22 | `AxisStack`: 12pt apart, not 16 | `ParseAxesTests.rowsStackSixteenPointsApart` |
-| 23 | `ChipRole.isTicked`: an untouched answer ticked | `ChipRoleTests.onlyAPickedAnswerIsTicked` |
+| 6 | `Chip`: a wrong pick's numeral is not struck | `ChipTests.aWrongPicksNumeralIsStruckThrough` |
+| 9 | `AnswerOptionButton`: the box is never ticked | `AnswerOptionButtonTests.aPickedManyOptionTicksItsBox` |
+| 10 | `AnswerOptionButton`: the ✓/✕ is not drawn | `AnswerOptionButtonTests.aGradedOptionDrawsItsMark` (4 issues: right and wrong, with English and without) |
+| 14 | `ParseAxes`: the row's note is dropped | `ParseAxesTests.aRowsNoteFollowsItsLabel` |
+| 20a | `ChipRole.verdictText`: `missed` without its `· ` | `ChipRoleTests.aMissedChipPrintsItsWordAfterADot`, `anAnswerChipTakesEachStatesChipLook`; `ChipTests.aMissedChipPrintsADotBeforeItsWord` |
+| 20b | `Chip`: the drawn word drops its `· ` | `ChipTests.aMissedChipPrintsADotBeforeItsWord` |
+| 16 | `TypedAnswerField`: `.autocorrectionDisabled()` removed | nothing. Can't be seen headless; under *Not checked* |
+| 17 | `TypedAnswerBox`: right to left becomes left to right | nothing. Can't be seen headless; under *Not checked* |
+| 11a | `verdictText(followsLabel:)`: always `· word` | `AnswerStateVerdictTextTests.theWordFollowsALabelOrStandsAlone` |
+| 11b | `AnswerOptionButton`: always `followsLabel: true` | **nothing: a missing test** (finding 10) |
+| 24 | `canCheck`: blank is not trimmed | `TypedAnswerFieldTests.onlyATypedWordCanBeChecked` |
+| 25 | `TypedAnswerField`: Return submits without `canCheck` | **nothing** (finding 10) |
+| 26 | `TickBox.isTicked`: a correct answer is ticked too | `TickBoxTests.onlyAPickedAnswerIsTicked`, `ChipRoleTests.onlyAPickedAnswerIsTicked` |
+| 27 | a stored name: the page id `answer-options-arabic` renamed | `AnswerBenchTests.eachPageIsShownAloneByItsName` |
+| 28 | `AxisGroup.ruleWidth`: 3, not 2 | `AxisGroupTests.anUnderGroupSitsTwentyTwoPointsIn`, `ParseAxesTests.anUnderRowSitsBehindItsRule` |
 
-Every break compiled (`$TMPDIR/sprint-d3a-check/breaks/<n>.log`, `results.txt`).
+Every break compiled (`$TMPDIR/sprint-d3a-check/r2/breaks/<n>.log`, `results.txt`). From break 14 on, the runs pass
+`-collect-test-diagnostics never` through `agent-app-test.sh`'s extra arguments. Before that, each failing run took
+about 15 minutes more, while Xcode ran `simctl diagnose`.
 
-**Findings.** All open.
+**Across both passes:** of the first pass's 23 breaks, 21 now fail a test. The other two are 16 and 17, which are
+under *Not checked*. Of the second pass's 8 new breaks, 6 fail a test. That leaves 11b, which can be tested, and 25.
 
-1. **Missing tests for things the spec requires (medium; breaks 6, 9, 10, 14, 20).** The option's ✓/✕ is what keeps a
-   graded option from being colour only (*"Colour is never the only signal"*, `02-quiz.md`). Nothing fails without
-   it. The option's ticked box is worked out inline (`state == .picked`), not by a pure function like
-   `ChipRole.isTicked`. A wrong Form chip's struck numeral, a `many` row's `select all that apply` (which ParseAxes only
-   passes through), and the chip's `· ` are untested too. Possible tests, all headless:
-   - the ticked fact as a pure function, tested like `ChipRole.isTicked`;
-   - `longestRun(of: Midad.ink)` on a wrong `III` chip;
-   - `contains(Midad.inkFaint)` on a ParseAxes row with a note and without one;
-   - a rendered check that a `correct` or `wrong` option draws its mark.
-   Breaks 16 and 17 belong under *Not checked*: the card names spell checking, but not the field's direction.
+**First pass, for the record:** 23 breaks, 16 caught (`$TMPDIR/sprint-d3a-check/breaks/results.txt`). Caught: the tick
+box on a `many` set, the VoiceOver traits, the tick box fills, a disabled chip's fill, a graded chip as a button, a
+wrong pick's English strike, the particle's graded guard, the verdict word, the under indent, a row's picking, the
+field's look, reduced motion, the page id `parse-axes`, a parse chip's picked state, the stack's spacing, and the
+ticked state.
 
-   Writer: fixed. Each of the five has a drawn test (`64aadf5`); the ticked fact is `TickBox.isTicked(for:)`, which
-   the chip shares (`091561d`). Breaks 16 and 17 are under *Not checked*.
-2. **Choices on the card with no `CHOICE:` comment in the code (medium, item 22).** These rows have none where they
-   apply:
-   - a graded answer drawn without a button (`ChipRole.isButton`, `AnswerOptionButton.body`, which have plain
-     comments);
-   - `AnswerPicking` as the design system's own type;
-   - `.isToggle` for `many`;
-   - `governingParticle` with no default;
-   - the particle red in every graded state (`signClusters`);
-   - `AxisLevel` rather than a Bool;
-   - `AxisStack` as its own view;
-   - the field owning its focus;
-   - `TypedAnswerBox` being public;
-   - no placeholder;
-   - `label` for an option's English;
-   - only answers cross-fading.
-
-   Writer: fixed in `5b1ac3c`; every row of *Choices to veto* has its `CHOICE:` where it applies.
-3. **The typed field's focus can't do what the JS does (medium; JS port, card consistency).** `renderInput` in
-   `quiz.js` focuses the field as soon as it is shown (`box.focus()`) and sets the placeholder `…`. In Swift,
-   `TypedAnswerField` keeps its `@FocusState` private, so the quiz screen cannot focus it without changing the
-   component. Yet *Leaves for later* hands "whether the typed field takes focus on its own" to the quiz screen. The
-   choice row ("the screen cannot raise the keyboard itself", *built on: no*) takes that away, and one of the two
-   should change. The placeholder row's reason ("no preview sets one") leaves out that the JS sets `…`.
-
-   Writer: fixed in `299a9b8`. The screen owns the focus (`isFocused`), and the field takes a required placeholder,
-   `…` on the bench.
-4. **Return on an empty field calls `onSubmit` (low; spec, JS).** The spec disables **Check** until the field is
-   non-empty. The JS submits on Enter only when `box.value.trim()` is non-empty. The field's doc says "Return calls
-   `onSubmit`, as Check does". Either guard it in the field, or add a line to *Leaves for later* saying the quiz
-   model must ignore an empty submit.
-
-   Writer: fixed in `299a9b8`; Return calls `onSubmit` only when `TypedAnswerField.canCheck(text)`, which Check can use.
-5. **Answer chips are 40pt tall (low; spec).** `02-quiz.md` and `reference/platform.md` say controls are at least
-   44pt. The chip keeps the CSS's 40px, and `ChipTests` pins 40. That was fine for Tables. As a quiz answer control
-   it breaks the quiz's accessibility line. The card does not mention it. The owner needs to choose: 40 (the design),
-   44 (the spec), or a 44pt hit area around a 40pt chip.
-
-   Writer: left at 40 and put to the owner (*Needs the owner* 7), with a `CHOICE:` at the chip's height.
-6. **Some states never appear on the bench (low; the brief says the bench shows every state).** These are only in
-   `#Preview`s, which the card says were not opened:
-   - the Arabic-only `missed` and `wrong` options;
-   - a `one` option with English before grading;
-   - an axis group with ✓.
-   So the gallery check in Paper and Night never shows the `missed`-alone look that *Choices to veto* asks the owner
-   to judge (`verdictText`).
-
-   Writer: fixed in `a3f1e60` and the second `wiring: d3a`: an `answer-options-arabic` page with `missed` and
-   `wrong`, a `one` option before a tap, and a Voice ✓ row.
-7. **Doc comments without `Used by:` (low, item 19).** `TypedAnswerLook.current(isFocused:isRight:)`,
-   `AnswerCrossFade.animation(for:reduceMotion:)`, `ParseChip.state`, and `TypedAnswerLook`'s
-   `isChecked`/`fill`/`borderColor`/`shadow`. `TickBox`'s look functions share one MARK line instead.
-
-   Writer: fixed in `091561d` and `5b1ac3c`, and `ChipRole`'s members too.
-8. **Small things (low).**
-   - `ParseAxes`' FUTURE FIX says "waits for the owner", which is context a reader doesn't have (item 20).
-   - `AxisGroup` indents with a literal `14` (`space3` plus the rule) and draws a 2pt rule. Neither is a token.
-   - The bench's correct meaning option is لَمْ تَضْرِبَا, from another verb, under "they two (m) did not teach".
-     The doc says "the words are the design previews'", but the preview's correct answer is لَمْ يُعَلِّمَا.
-   - Item 14: one commit, `ead7849`, both moves `Chip`'s look into `ChipRole` and adds the answer role. A refactor
-     commit first, then the new role, would read more easily. The Tables bench being pixel-identical shows the
-     refactor changed nothing.
-
-   Writer: the FUTURE FIX is reworded, the indent is `ruleWidth + Midad.space3` with a `CHOICE:` for the 2pt, and the
-   meaning set's right answer is لَمْ يُعَلِّمَا throughout (`5b1ac3c`, `a3f1e60`).
-
-   Writer: `ead7849` stays as it is, since history is not rewritten; the Tables bench's 0-pixel difference is the
-   proof that its refactor half changed nothing.
-
-**Checklist items checked:** 1–4, 7, 8, 10–14, 16–24, 25 (gate 2), 26–28, 30, 31. Items 5, 6, 9 and 15 do not
-apply: this unit has no domain, engine or plan code. For item 29, I ran the tests through `agent-app-test.sh` myself.
-The card matches the diff: the file table, the wiring diff, and the test and suite counts.
+**Checklist items checked:** 1–4, 7, 8, 10–14, 16–24, 25 (gate 2), 26–28, 30, 31. Items 5, 6, 9 and 15 do not apply,
+because the unit has no domain, engine or plan code. For item 29, I ran the tests through `agent-app-test.sh` myself.
+The card matches the diff: the file table, the wiring diff, the picture, and the test and suite counts. The one
+exception is the claim in finding 9.
 
 ## Wiring
 
