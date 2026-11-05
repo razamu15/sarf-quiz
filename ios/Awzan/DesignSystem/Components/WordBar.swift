@@ -90,12 +90,14 @@ public struct WordBar: View {
         .padding(.trailing, 4)
         .frame(minHeight: 56)
         .background(isChosen ? Midad.raised : Midad.fill)
-        .overlay(
-            RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous)
-                .strokeBorder(isChosen ? Midad.lineStrong : .clear, lineWidth: 1)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous))
-        .shadow(color: isChosen ? Midad.ink.opacity(0.06) : .clear, radius: 2, y: 1)
+        .overlay(barShape.strokeBorder(isChosen ? Midad.lineStrong : .clear, lineWidth: 1))
+        .clipShape(barShape)
+        // A chosen verb lifts off the page; the search field lies flat.
+        .midadShadow(isChosen ? .raised : nil, in: barShape)
+    }
+
+    private var barShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous)
     }
 
     private var isChosen: Bool {

@@ -41,10 +41,11 @@ public enum RootTileSize {
         }
     }
 
-    var raised: Bool {
+    /// The small tiles sit in a list row and lie flat; the larger ones lift.
+    var shadow: MidadShadow? {
         switch self {
-        case .small: false
-        case .medium, .large: true
+        case .small: nil
+        case .medium, .large: .raised
         }
     }
 }
@@ -90,19 +91,17 @@ public struct RootTiles: View {
     }
 
     private func tile(_ letter: String) -> some View {
-        Text(letter)
+        let shape = RoundedRectangle(cornerRadius: size.radius, style: .continuous)
+        return Text(letter)
             // A fixed font size, so a larger text size can't push the letter out of
             // its tile.
             .font(.custom("ScheherazadeNew-Regular", fixedSize: size.glyph))
             .foregroundStyle(Midad.ink)
             .frame(width: size.side.width, height: size.side.height)
             .background(Midad.raised)
-            .overlay(
-                RoundedRectangle(cornerRadius: size.radius, style: .continuous)
-                    .strokeBorder(Midad.lineStrong, lineWidth: 1)
-            )
-            .clipShape(RoundedRectangle(cornerRadius: size.radius, style: .continuous))
-            .shadow(color: size.raised ? Midad.ink.opacity(0.06) : .clear, radius: 1, y: 1)
+            .overlay(shape.strokeBorder(Midad.lineStrong, lineWidth: 1))
+            .clipShape(shape)
+            .midadShadow(size.shadow, in: shape)
     }
 }
 
