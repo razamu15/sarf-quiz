@@ -2,6 +2,11 @@
 
 *Branch `u/skeleton-qa` · merged into `max` at `<commit>` · kind: Skeleton*
 
+## Needs the owner
+
+Decision 17 on the page is new since the check: a word option now keeps the `WordSpec` it was made from, so the
+distractor profile can tell the near miss from the far one. Read it with the other sixteen.
+
 ## What it is
 
 The shape of one question and one answer, as Swift types with doc comments and no logic. Every saved answer stores
@@ -20,7 +25,7 @@ both, so this is the part to read before S2.2–2.3 fill it. **The page to read 
    ├ isCorrect
    └ answeredAt
 
- AnswerOption = key: OptionKey · isCorrect · governingParticle?
+ AnswerOption = key: OptionKey · wordSpec? · isCorrect · governingParticle?
  Submission ──▶ grade() (next unit) ──▶ Answer            RandomSource ──▶ pool, builders, shuffles
 ```
 
@@ -39,7 +44,7 @@ both, so this is the part to read before S2.2–2.3 fill it. **The page to read 
 | `Models/IrabState.swift` | raf, nasb, jazm, mabni | OptionKey, the parse builder, the tips |
 | `Models/SelectionRule.swift` | one or many | AxisRow, Response.choice, the answer sheets |
 | `Models/OptionKey.swift` | what an option stands for, and how it is saved | every option, every pick |
-| `Models/AnswerOption.swift` | one option: key, right or not, particle | Response, AxisRow |
+| `Models/AnswerOption.swift` | one option: key, the word it was made from, right or not, particle | Response, AxisRow, the distractor profile |
 | `Models/AxisRow.swift` | one parse row as offered | Response.parse, grade(), the peek |
 | `Models/Prompt.swift` | the five prompt kinds | Question, the prompt cards |
 | `Models/Response.swift` | the three response modes | Question, grade(), the answer sheets |
@@ -53,14 +58,17 @@ both, so this is the part to read before S2.2–2.3 fill it. **The page to read 
 | `Tests/…/QuestionVocabularyTests.swift` | every raw value, and how the ids map | |
 | `Tests/…/OptionKeyTests.swift` | each key's saved form, and what is refused | |
 | `Tests/…/QuestionStorageTests.swift` | five questions' pinned JSON, read-back, refusals | |
-| `Tests/…/AnswerStorageTests.swift` | five answers' pinned JSON, read-back, refusals | |
+| `Tests/…/AnswerStorageTests.swift` | five answers' pinned JSON, read-back, refusals, which cell was picked | |
+| `Tests/…/SubmissionTests.swift` | the order of taps is not part of a pick | |
+| `Tests/…/RandomSourceTests.swift` | a source is `Sendable`, and the standard shuffles take it | |
 | `Tests/…/QuestionSamples.swift` | the five sample questions and their JSON | the two storage suites |
 | `Tests/…/SavedJSON.swift` | how the tests write and read a saved value | the three storage suites |
 
 ## Read these first
 
-1. **The page, section f** — sixteen decisions, each with a default built.
-2. **`OptionKey`** — the typed key. It is the one place with hand-written coding.
+1. **The page, section f** — seventeen decisions, each with a default built. Decision 17 is the newest.
+2. **`OptionKey`** — the typed key. It is the one place with hand-written coding, and it refuses a key that is not
+   one known field, or a word that is not one bare word.
 3. **`GivenAnswer`** and **`Answer`** — one case per mode instead of nullable fields; `expected` is not saved.
 4. **`Response.parse(rows:)`** and **`AxisRow`** — correctness is `isCorrect` on each chip.
 5. **`JudgementCategory`** — the stats and tips bucket, which the JS had as loose strings.
@@ -86,11 +94,16 @@ both, so this is the part to read before S2.2–2.3 fill it. **The page to read 
 | `OptionKey` saves as `{"tense":"madi"}`, coded by hand | Swift's own `{"tense":{"_0":"madi"}}` | yes — every saved answer |
 | The iʿrāb chips are `IrabState`, with `mabni` a real case | `Mood?` with `nil` for mabnī | yes — S4.5, tips |
 | `Submission` in, `GivenAnswer` kept: two shapes | one type for both | yes — S2.3, the quiz run |
+| A word option keeps the `WordSpec` it was made from; a chip has `nil` | the spelling alone, as the JS; or the `WordSpec` inside the `.word` key | yes — S4.3, S4.4, S7.1's distractor profile |
+| A saved word key that is empty or holds a space is refused on read, never trimmed | read it as saved | yes — every saved answer |
+| Results' vocabulary: one entry per root and drawn slot, beside every reading | one entry per reading, each tied to its own cell | yes — S6.1 |
 
 ## Proof
 
-- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **77 tests in 11 suites pass** (45 before, 32 new).
-- Each commit, exported on its own and tested: 55 · 59 · 70 · 77 · 77 tests, all passing.
+- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **84 tests in 13 suites pass** (45 before, 39 new).
+  At the check it was 77 in 11.
+- Each commit, tested on its own: 55 · 59 · 70 · 77 · 77 before the check; after it 78 · 78 · 78 · 79 · 79 · 84 ·
+  84. Each was tested with the tree exactly as committed.
 - SarfCore untouched: `git diff ea31643..u/skeleton-qa -- ios/Packages/SarfCore` is empty.
 - Deliberate breaks I made myself, one at a time (the checker's gate 2 is separate):
 
@@ -112,10 +125,34 @@ both, so this is the part to read before S2.2–2.3 fill it. **The page to read 
 
 - App tests, `ios/tools/agent-app-test.sh <worktree>` on the agents' simulator: **102 tests in 6 suites pass**,
   `TEST SUCCEEDED`. No warning names a new type. A first run with the old script was killed while it waited for the
-  lock; the orchestrator's commit `8a1b12c` (max's fixed script, not mine) made the second run work.
+  lock; the orchestrator's commit `8a1b12c` (max's fixed script, not mine) made the second run work. Run again after
+  the fixes, at `ff69c35`: **102 tests in 6 suites pass**, `TEST SUCCEEDED`; the only `warning:` lines are the App
+  Intents metadata tool's "No AppIntents.framework dependency found".
+- SarfCore still untouched after the fixes: `git diff ea31643..HEAD -- ios/Packages/SarfCore` is empty.
+
+- **After the check**, one commit per fix:
+
+  | finding | done | commit |
+  |---|---|---|
+  | 1 · a word option saves only its spelling | `AnswerOption.wordSpec`; decision 17 on the page; `aPickedWordSaysWhichCellItWas` | `a66e355` |
+  | 2 · choices not named in the code | a `CHOICE:` comment at each one: 21 added, 24 in the code now | `cfa82d7` |
+  | 3, 4 · the spec's side of decisions 4, 5, 9 | cited, with an example of each way | `ff69c35` |
+  | 5 · no `Used by:` | added, and on the test helpers too | `52c29cd` |
+  | 6 · an unknown field beside a known one was read | the decoder counts every field | `7a4d585` |
+  | 7 · `""` and a joined particle tested as valid keys | gone from read-back; refused on read | `7a4d585` |
+  | 8 · the `FUTURE FIX` too narrow | a second one in `Question.swift` | `87efb41` |
+  | 9 · the vocabulary word | rows 39 and 45 and decision 2 say it; see *Checker found* | `ff69c35` |
+  | breaks 12, 17, 18 and the raw-value gap | `aWordKeyThatIsNotOneBareWordIsRefused`, `RandomSourceTests`, `SubmissionTests`, `eachVerdictCategoryIsSavedAsItsSourcesId` | `7a4d585`, `a4a606c` |
+
+  Each of those four breaks was made again after the fix, one at a time, and put back: a word trimmed on read fails
+  `aWordKeyThatIsNotOneBareWordIsRefused`; `RandomSource` without `Sendable` stops `RandomSourceTests` compiling;
+  `Submission.parse` and `.choice` holding lists fail `theOrderOfTapsIsNotPartOfAParse` and `…OfAChoice`;
+  `derivedForm` saved as `"derivedFrom"` also fails `eachVerdictCategoryIsSavedAsItsSourcesId`. Counting only known
+  fields again fails `aKeyThatIsNotOneKnownFieldIsRefused`.
 
 **Not checked:** no logic exists, so nothing grades, shuffles or builds; the builders' invariants (each row's chips
-are its axis's kind, no repeated key, at least one right option) have no test yet. The sample readings and
+are its axis's kind, no repeated key, at least one right option, a `wordSpec` on every word option and none on a
+chip) have no test yet. The sample readings and
 explanations are hand-written, not engine output. The JSON date format in the tests is ISO 8601; the store's own is
 S7.1's. The JS smoke suite and the corpus check were not run: no JS was touched. `MAP.md` was not regenerated: it is
 a shared file.
@@ -172,9 +209,11 @@ a shared file.
    particle (`لَمْ يُعَلِّمَا`). Row 39 and the S6.1 line under *Leaves for later* do not say the particle must be
    joined back. Also, `readings` are not tied to the cell each one reads. Vocabulary is "deduplicated by root +
    pronoun slot", so the second reading of تَنْصُرُ has no slot of its own.
+   Writer: the particle half is fixed (rows 39, 45); the readings half is left, since an entry is per question's word, keyed by its drawn slot and shown with every reading, so no reading needs a slot of its own (logged for S6.1).
 10. **Low: the infra commit.** `8a1b12c` changes a file outside the list. It is titled `infra:`, not `wiring:
     skeleton-qa`, and it is not the last commit. It is the orchestrator's and identical to `max`, so it drops out on
     rebase. Reported for the merge script.
+    Writer: left as it is; it is the orchestrator's, identical to `max`, and drops out on rebase.
 
 **Gate 2: the checker's deliberate breaks, one at a time, each put back with `git checkout`**
 
@@ -229,13 +268,20 @@ copy of `max`'s script; it drops out on rebase.
 
 - **`FUTURE FIX`** in `Answer.swift`: a saved answer whose `given` is not its question's response mode is read back
   without complaint. Decoding should refuse it.
+- **`FUTURE FIX`** in `Question.swift`: a saved question whose category, prompt kind and response mode don't go
+  together, or with a choice or row that has no right option, is read back without complaint.
 - **S2.2–2.3** fills `grade()`, `singleCorrect(_:among:using:)` and `Answer.verdicts`, signatures in section e.
 - **S3.1** adds `SystemRandomNumberGenerator: RandomSource` and a seeded source.
 - **S4.1** names every typed key, category and axis, and the ask for each category. If the owner picks a typed
   particle (decision 3c), `AnswerOption.governingParticle` changes type before anything is saved.
+- **S4.3, S4.4** set `wordSpec` on every word option: the cell or derived noun each was made from, the right
+  one's equal to the question's.
 - **S4.5** decides which collapses add readings, and their order (default: the drawn cell's first). The builders owe
   the property tests listed at the end of the page.
-- **S6.1** reads the vocabulary word off the prompt, the right option or `acceptedWord`; there is no word field.
+- **S6.1** reads the vocabulary word off the prompt, the right option or `acceptedWord`; there is no word field. For
+  a meaning question it joins the right option's `governingParticle` and key with a space (`لَمْ يُعَلِّمَا`). The
+  default entry is one per root and drawn slot, beside every reading; one entry per reading would need each reading
+  tied to its own `WordSpec`.
 - **S7.1** should use `JudgementCategory` for the index's category column.
 - **The JS gap:** `confusions()` reads `answer.expected`, which is `null` on a parse answer, so parse cards add no
   confusion pairs (`queries.js:136`). Not fixed here; the Swift verdicts can answer it.
