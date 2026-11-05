@@ -155,37 +155,44 @@ these three on iOS.
 
 ## Checker found
 
-*Written by the checker.* First pass, on `1e600da`.
+*Written by the checker.* First pass on `1e600da`; second pass on `5e6f3a5`, the last code commit `8d3487b`.
 
-**Verdict.** The gates pass. 14 of the 16 breaks were caught, and the 2 that weren't change nothing that is stored.
-There are two medium findings, both cheap to fix while nothing is saved: a drill/kind name clash no test sees, and a
-versioned schema that can't take its first migration the way its comment says. Fix those two, then the owner reads
-it.
+**Verdict, final.** Ready for the owner. The gates pass. Both medium findings are fixed, and the breaks that showed
+them now fail tests. Of the six low findings, four are fixed and two are answered on the page and the card. The one
+first-pass break still caught by nothing, the inverse written out, is answered: it changes nothing that is stored or
+done. Two new nits are below and don't block. Decision 20 (`endedAt`) waits on the owner under *Needs the owner*.
 
-**Status.** `git status --short` was empty before the first break and is empty after the last. Every break was put
-back with `git checkout -- <file>`, and none was committed.
+**Status.** `git status --short` was empty before the first break of each pass and is empty after the last. Every
+break was put back with `git checkout -- <file>`, and none was committed.
 
-**Gates, re-run.**
+**Gates, re-run on the second pass.**
 
-- `swift test` SarfQuiz: **91 tests in 15 suites pass**, with 1 known issue that was already there.
-- `swift test` SarfCore: **250 tests in 51 suites pass**. `git diff c812716..u/skeleton-records -- ios/Packages/SarfCore
-  web-prototype ios/Awzan.xcodeproj` is empty.
-- `agent-app-test.sh`: **127 tests in 13 suites pass** on the agents' simulator. The four new suites hold 17 of them.
+- `swift test` SarfQuiz: **91 tests in 15 suites pass**, with the 1 known issue that was already there.
+- `swift test` SarfCore: **250 tests in 51 suites pass**, with its 1 known issue. `git diff
+  c812716..u/skeleton-records -- ios/Packages/SarfCore web-prototype ios/Awzan.xcodeproj` is empty.
+- `agent-app-test.sh`: **129 tests in 13 suites pass** on the agents' simulator. The four history suites hold 19 of
+  them (8, 4, 3 and 4).
 - No JS was touched, so the smoke suite, the corpus check and the parity snapshot don't apply.
-- Gate 6: `unit-files.sh` lists 14 files, all new and all in the folders the brief names. There is no wiring commit
-  and no shared file. `DrillPreset.swift` is the one file the brief didn't name, and it is under *Needs the owner*.
+- Gate 6: `unit-files.sh` lists 15 files, all in the folders the brief names. The new one is
+  `Awzan/Models/HistoryRecords.swift`, beside the records. There is no wiring commit and no shared file.
+- The writer's migration probe, copied to `$TMPDIR/sprint-skeleton-records/checker-final/probe` and run again: a store
+  written by a version 1 with its records declared inside it opens under a version 2 that copies them with one
+  column more, through a lightweight stage, and keeps its row and its link. The entity names stay plain (`Parent`,
+  not `V1.Parent`). An inferred inverse gives the same schema, the same back link before a save, and the same cascade
+  as one written out.
 
-**Gate 2: the breaks.** I made them one at a time. The SarfQuiz breaks ran the whole package. Each app break ran the
-four history suites (`-only-testing:`).
+**Gate 2: the breaks.** One at a time. The SarfQuiz breaks ran the whole package. Each app break ran the four history
+suites (`-only-testing:`).
 
 | # | break | caught by |
 |---|---|---|
+| | *First pass* | |
 | 1 | `mutall` saved as `"mutal"` | `theThreeDrillsSavedIds`, `eachKindIsSavedLikeThis` |
 | 2 | `endless` saved and read as `"infinite"`: the saved name changes and the round trip still works | `eachKindIsSavedLikeThis` |
 | 3 | `"drillTheMisses"` dropped from `init?(rawValue:)` | `eachKindReadsBackEqual` |
 | 4 | the read-back made case- and space-blind, a silent correction | `aNameThatIsNoKindReadsAsNil` (`"Custom"`, `"endless "`) |
-| 5 | the case `mazeed` dropped | `SessionKindTests` doesn't compile (its hand-written list names it) |
-| 6 | a fourth drill, `replay`: a drill's id that is a kind's name | `theThreeDrillsSavedIds` only. `eachKindReadsBackEqual(.replay)` **passes**: finding 1 |
+| 5 | the case `mazeed` dropped | `SessionKindTests` doesn't compile (its hand-written list named it) |
+| 6 | a fourth drill, `replay`: a drill's id that is a kind's name | `theThreeDrillsSavedIds` only; `eachKindReadsBackEqual(.replay)` passed (finding 1) |
 | 7 | the stored column `slot` renamed `pronounSlot`, with the Swift name kept by a computed `slot` | `aVerdictsColumns` |
 | 8 | class `SavedSession` renamed `QuizSessionRecord` with a `typealias`: a new entity name, and it still compiles | `theThreeEntitiesSavedNames`, `aSessionsColumns`, `theLinksAndWhatDeletingDoes` |
 | 9 | `rootKey` made `String?` | `aVerdictsColumns` |
@@ -194,92 +201,78 @@ four history suites (`-only-testing:`).
 | 12 | the stored column `sessionKind` renamed `mode`, with the Swift name kept | `aSessionsColumns`. The `HistoryStoreTests` predicate also crashes the runner |
 | 13 | `form` saved in lower case, `"i"` | `aChartCellsRowKeepsEveryFactOfTheWord`, `aDerivedNounsRowLeavesOutWhatDoesNotApply` |
 | 14 | `SavedAnswer.answeredAt` read off the clock | `aParseCardIsOneAnswerAndFiveRows` |
-| 15 | `SavedAnswer` dropped from `HistorySchemaV1.models` | **nothing**. Nothing is stored differently: SwiftData finds the class through its links, and the schema's entities don't change |
-| 16 | the explicit inverse on `savedVerdicts` dropped | **nothing**. Nothing is stored differently: SwiftData infers the inverse, and the schema reports the same one |
+| 15 | `SavedAnswer` dropped from `HistorySchemaV1.models` | nothing |
+| 16 | the explicit inverse on `savedVerdicts` dropped | nothing |
+| | *Second pass, on `5e6f3a5`* | |
+| 6 | break 6 again: a fourth drill, `replay` | `theThreeDrillsSavedIds`, `eachKindIsSavedLikeThis`, `noTwoKindsShareASavedName`, `eachKindReadsBackAsTheSameCase(.replay)` |
+| 6b | the same drill, with its id also added to both pinned lists, as the unit that adds a drill would | `noTwoKindsShareASavedName`, `eachKindReadsBackAsTheSameCase(.replay)` |
+| P | the first pass's probe: a fourth drill, `endless`, its id added to both pinned lists | `noTwoKindsShareASavedName`, `eachKindReadsBackAsTheSameCase(.endless)`. All 91 passed on the first pass |
+| 15 | break 15 again: `SavedAnswer` dropped from `HistorySchemaV1.models` | `theVersionListsItsThreeRecords` |
+| 16 | break 16 again: the explicit inverse on `savedVerdicts` dropped | **nothing**, as expected: answered (finding 9) |
+| 17 | `SavedVerdict` declared outside version 1, its alias removed: it still compiles, and the entity name doesn't change | `theRecordsTheAppUsesAreVersionOnes` |
 
-Probe, not a break: a fourth drill, `endless`, added along with its id in `theThreeDrillsSavedIds`, which is what the
-unit that adds a drill would do. **All 91 tests pass.** See finding 1.
+**Findings and their final state**, most severe first.
 
-Writer: break 15 is now caught by `theVersionListsItsThreeRecords`. Break 16 has no test: a scratch probe shows SwiftData
-infers the same inverse, sets the back link before a save and cascades the same, so only its private macro metadata
-differs; the written-out inverse stays so the pairing holds if a second link between the same two records is added.
+1. **Medium: two kinds saved under one name are equal, and no test caught the clash. Fixed** (`8cd4ca1`).
+   `SessionKind`'s `==` still compares saved names, which the `CHOICE` on its `RawRepresentable` now says. The tests
+   no longer rely on it. `everyKind` is built from `DrillPreset.allCases` and the four other kinds, so a drill added
+   later is checked against the four names. `eachKindReadsBackAsTheSameCase` compares each read-back with an
+   exhaustive `switch`, so a new kind must be added to it. Breaks 6, 6b and P above all fail now.
+2. **Medium: the first migration couldn't be written beside `HistorySchemaV1`. Fixed** (`516b8ad`). The three records
+   are declared inside `HistorySchemaV1`, and the app names them through the aliases in `HistoryRecords.swift`.
+   `theRecordsTheAppUsesAreVersionOnes` pins where the aliases point, and the entity names are unchanged
+   (`theThreeEntitiesSavedNames`). The probe above shows the version 2 the `CHOICE` and decision 16 describe works.
+3. **Low: the column `category` could be confused with `Question.category`. Fixed** for the column: it is
+   `judgementCategory` (`2629b59`), in the code, the tests, the page and the card. **Answered** for `plan`: it stays,
+   as `RestoredPlan.plan` and the spec's session record name it, and no other kind of plan is stored.
+4. **Low: nothing reads `endedAt`. Answered** (`8d3487b`). A `CHOICE` on the field, decision 20, and a line under
+   *Needs the owner*: kept because the spec's record and B.3 have it, and a column added later would leave every older
+   session `nil`, the same as one the app was killed in. I checked the JS: `store.js:119` writes it and nothing reads
+   it. The owner decides.
+5. **Low: the hero leaves the spec, and section f didn't say so. Fixed** (`e1e11d4`). Decision 19 gives the JS, the
+   spec (`01-home.md:90`, `:107`; `history-and-stats.md:64`) and the example: a Sound verbs plan saved while mahmūz
+   was held back. Section d's trace for `plan` now says "Not 13". It is on the card as a choice.
+6. **Low: two lines described the JS wrongly. Fixed.** Decision 6 now has (a) drop the whole history, as the JS, and
+   (b) skip it. Decision 11's JS line says the session is held in memory and saved at close only if it has answers
+   (`store.js:94–124`). The card's two rows match.
+7. **Low: two inits aren't memberwise. Answered.** Both are kept, against the brief's "memberwise only", because
+   each keeps a misspelt id out of a column. Section e now names `SavedVerdict.init` as the one place that knows which
+   field goes in which column. Both are on the card as choices.
+8. **Nits. Fixed.** Section b's weakest row now says each category has 1 answer, under the floor of 20.
+   `HistoryContainer` is used by three suites, and the card says so. The page says the plan's keys are sorted for
+   reading only. Decision 8's sentence finishes. Decisions 9 to 18 each have the JS, the spec and an example. I
+   checked every new `file:line` in them against `store.js`, `queries.js`, `home.js`, `drills.js`, `01-home.md`,
+   `history-and-stats.md` and `TECHNICAL_PLAN.md`, and each points where it says.
+9. **Break 16, the written-out inverse, caught by nothing. Answered.** I made it again and it still passes. The probe
+   shows SwiftData infers the same inverse: the schema, the back link before a save and the cascade are the same. So
+   nothing stored or done changes, and there is nothing for a test to see. The written-out inverse stays so the
+   pairing holds if a second link between the same two records is added.
 
-**Findings**, most severe first.
+**New on the second pass.** Two nits; neither blocks.
 
-1. **Medium: two kinds that share a saved name are equal, and no test catches the clash.** Equality and hashing on
-   `SessionKind` compare raw values. Swift's built-in `==` for `RawRepresentable` types is used in place of the
-   synthesized one. I checked this with a scratch program: `.preset(.replay) == .replay` is `true` once both are
-   saved as `"replay"`. So `eachKindReadsBackEqual` and the app's `theKindIsSavedAsItsRawValue` can't see a read-back
-   that lands on a different case under the same name. `noTwoKindsShareASavedName` checks only its hand-written list,
-   so it can't see a new drill either. The probe shows the result: give a future drill the id `endless` and every
-   endless Practice session reads back as that drill, which Home's hero then picks up. The fix is in the tests:
-   - build the clash test from `DrillPreset.allCases` and the four other names;
-   - compare read-backs by case, with a pattern match or `String(describing:)`.
-
-   Declaring `==` on `SessionKind` would also do it.
-2. **Medium: the first migration can't be written beside `HistorySchemaV1`.** `HistorySchemaV1` lists the live,
-   top-level classes. Its `CHOICE` says the first change to a record will be "a migration step written beside this
-   one". That doesn't hold, and I checked it in a scratch package. I made a V1 store on disk, added a column to the
-   class, and opened the store with a V2 that lists the same class. With a lightweight stage it crashes: *"Duplicate
-   version checksums detected."* With a custom stage it crashes: *"The current model reference and the next model
-   reference cannot be equal."* So the first change must also move the three classes into `HistorySchemaV1` as frozen
-   copies. Nesting them keeps their entity names: the probe's nested `Row` is still entity `"Row"`. Nothing is saved
-   yet, so nest them now, or reword the `CHOICE` and decision 16.
-3. **Low: `category` could be confused with `Question.category`.** It is a stored name, so it lasts. The column holds
-   a `JudgementCategory`, while `Question.category` is a `QuestionCategory`. On a parse card the question's category
-   is `parse` and each row's is an axis (`doer`). Checklist 16 says a field follows its type's name, and the page's
-   decision 15 calls the typed form `judgementCategory`. `plan`, which holds a `QuizPlan`, raises the same question on
-   a smaller scale. The owner decides. The name copies skeleton-qa's `verdicts` label, `category`.
-
-   Writer: `category` is now `judgementCategory` (2629b59); `plan` stays, as `RestoredPlan.plan` and the spec's record
-   name it, since no other kind of plan exists for it to be confused with.
-4. **Low: nothing reads `endedAt`.** It is traced only to question 4, the writer closing the session. No reader in
-   section a, and none of the 24 queries, uses it. Name a reader (an "unfinished" mark in the session list, or a
-   duration), or say it is kept because the spec's record lists it (`history-and-stats.md:21`). The brief says a
-   field nobody asks for does not exist.
-5. **Low: the hero leaves the spec, and section f doesn't say so.** The spec says the hero is "the plan of the last
-   session" and reads the "last session's plan + mode" (`01-home.md:90`, `:107`; `history-and-stats.md:64`). What's
-   built: `lastDrillPreset()` returns only the drill, and Home rebuilds its plan with today's playable types. Section
-   d's trace for `plan` leaves out question 13. This fits Q-05's default, but it belongs in section f with an example.
-   A Sound verbs plan saved while mahmūz was held back is one: the saved plan and the rebuilt plan then differ.
-6. **Low: two lines describe the JS wrongly.**
-   - Decision 6(a), and the card's choice row, say "skip it, as the JS". Decision 6 itself says the JS drops the whole
-     history (`store.js:74–80`), which is right.
-   - Decision 11's alternative says the JS saves a session "when it opens and deleted at close if empty". The JS keeps
-     the session in memory and saves it at close, and only if it has answers (`store.js:94–124`).
-7. **Low: two inits aren't memberwise.** The brief asks for memberwise inits only. `SavedVerdict.init(wordSpec:…)`
-   copies a `WordSpec` into columns, and `SessionKind`'s saved form is written out by hand. Both are `CHOICE`s and on
-   the card, and both keep a misspelt id out, so I'd keep them. But section e says `record` "is the one place that
-   knows the columns", and that place is the init.
-
-   Writer: both inits kept, against the brief's "memberwise only", for the reason given; section e now names
-   `SavedVerdict.init` as the one place that knows the columns and says neither init is memberwise.
-8. **Nits.**
-   - Section b says "no weakest row (5 is under 20)". The floor counts each category on its own, and each has 1 answer.
-   - The card says `HistoryContainer` is used by "the four suites above". It is used by three: `HistorySchemaTests`
-     doesn't use it.
-   - The plan JSON in section b and decision 3 has sorted keys. Section e says a plain `JSONEncoder`, which doesn't
-     sort them.
-   - In decision 8, "and keep Home from 'No drills yet'" doesn't finish its sentence.
-   - Decisions 9–18 have no JS or spec example. The brief asks for one with every decision; skeleton-qa's page was
-     the same.
+- The `CHOICE` in `HistorySchemaV1.swift` and decision 16 say "SwiftData can't migrate between two versions that list
+  the same class". That is broader than what the probes show. The writer's own version 2 lists two of version 1's
+  classes unchanged and migrates. What fails is changing a class that a shipped version lists. Their advice, copy all
+  three into the new version, is safe either way.
+- `SavedVerdict.swift:25` is a 125-character doc line, left long when `judgementCategory` was added to the comment.
+  The lines around it are under 90.
 
 **Checklist items checked:** 1, 2, 4, 5, 6, 10, 11, 12, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31.
-Items 3, 7, 8, 9, 13, 14 and 15 don't apply: there is no logic and no JS twin. Item 25 is the table above.
+Items 3, 7, 8, 9, 13, 14 and 15 don't apply: there is no logic and no JS twin. Item 25 is the table above. On item 11,
+`HistoryRecords.swift` holds the three aliases and no type.
 
 **Against the spec, the JS and the brief.**
 
-- Every `file:line` on the page points where it says. I checked them in `store.js`, `queries.js`, `home.js`,
-  `practice.js`, `results.js`, `more.js` and `drills.js`, and in `history-and-stats.md`, Home, Results, More and
-  `TECHNICAL_PLAN` B.3.
+- Every `file:line` on the page points where it says, including the ones added on this pass.
 - The brief is covered:
-  - the page has sections a–f;
+  - the page has sections a to f;
   - the records are in `Awzan/Models/`;
   - `SessionKind` has the five default cases, in `SarfQuiz/Models/`;
   - the stats signatures cover the local day, this week, accuracy that is absent with no answers, a floor with no
     default, and the delete count;
   - the six decisions the brief asks for are there: 1, 2, 3 and 5, 6, 7, 8.
-- The card matches the diff: its files, its test counts, the page's line counts, and no wiring.
+- The card matches the diff: its files (15), its test counts (91, 250, 129, and 19 in the history suites), its
+  choices, and no wiring.
 
 ## Wiring
 
