@@ -40,6 +40,10 @@ struct AnswerSheetTests {
     }
 
     /// A sheet with every text empty, so what a test reads is the one part it gives.
+    ///
+    /// CHOICE: a test reads one part of a drawing by leaving every other text empty, or by
+    /// comparing two drawings that differ only in that part, since a test cannot read what
+    /// SwiftUI drew as a tree of views.
     private func bareSheet(
         _ verdict: VerdictMark, fullTable: AnswerSheetButton? = nil, tips: [String] = []
     ) throws -> RenderedView {

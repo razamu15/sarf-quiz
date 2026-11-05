@@ -91,6 +91,10 @@ struct ParadigmGridTests {
 
     /// The rows of points, top to bottom, where most of the grid's width is the colour:
     /// the rules between rows.
+    ///
+    /// CHOICE: a rule is found as a row or column of points that is mostly its colour, here
+    /// and in `ruledColumns`, so a test sees a 1.5pt rule without working out where the
+    /// grid's rows and columns fall.
     private func ruledRows(in grid: RenderedView, _ color: Color) -> [CGFloat] {
         stride(from: 0, to: grid.size.height.rounded(.down), by: 1).filter { y in
             grid.share(of: color, in: CGRect(x: 0, y: y, width: grid.size.width, height: 1)) > 0.5
@@ -137,6 +141,10 @@ struct ParadigmGridTests {
 
     /// The heads come right to left like the cells: مُفْرَد, the first, sits over the right
     /// column. Only the first head has text here, so its ink shows which column it is over.
+    ///
+    /// CHOICE: a test reads one part of a drawing by leaving every other text empty, as
+    /// here, or by comparing two drawings that differ only in that part, since a test cannot
+    /// read what SwiftUI drew as a tree of views.
     @Test func theFirstHeadIsOverTheRightColumn() throws {
         let heads = [
             ParadigmGridColumnHead(arabic: "مُفْرَد", english: "one"),

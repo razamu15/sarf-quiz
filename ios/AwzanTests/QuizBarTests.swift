@@ -62,6 +62,10 @@ struct QuizBarTests {
 
     /// The bar reads left to right, whatever the screen's direction: the ✕ and the done
     /// ticks on the left. With no count, the ✕ is the only `inkMuted`.
+    ///
+    /// CHOICE: a test reads one part of a drawing by leaving every other text empty, as the
+    /// count is here, or by comparing two drawings that differ only in that part, since a
+    /// test cannot read what SwiftUI drew as a tree of views.
     @Test func theBarReadsLeftToRight() throws {
         let drawn = try bar(now: 3, total: 10, count: "")
         let half = CGSize(width: drawn.size.width / 2, height: drawn.size.height)
