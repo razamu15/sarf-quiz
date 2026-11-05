@@ -1,0 +1,45 @@
+// The More tab.
+
+import SwiftUI
+
+/// The student's settings, then About. The sections do the drawing and the
+/// model does the reading and saving; this only puts them in order.
+///
+/// It is a navigation stack so the Licences row can open its page; the stack's
+/// own bar is hidden here, where the title is drawn like the other tabs'.
+///
+/// Used by: RootView (the More tab).
+struct MoreScreen: View {
+    let model: MoreModel
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Midad.space6) {
+                    Text(MoreCopy.screenTitle)
+                        .typeStyle(.screenTitle)
+                        .foregroundStyle(Midad.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    MoreStudySection(model: model)
+                    MoreAboutSection(model: model)
+                }
+                .padding(.horizontal, Midad.space4)
+                .padding(.top, Midad.space6)
+                .padding(.bottom, Midad.space10)
+            }
+            .background(Midad.ground)
+            .toolbar(.hidden, for: .navigationBar)
+        }
+    }
+}
+
+#if DEBUG
+#Preview("MoreScreen · Paper") {
+    MoreScreen(model: MoreModel(settings: Settings(), bundle: .main))
+}
+
+#Preview("MoreScreen · Night") {
+    MoreScreen(model: MoreModel(settings: Settings(), bundle: .main))
+        .preferredColorScheme(.dark)
+}
+#endif
