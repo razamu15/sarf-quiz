@@ -1,4 +1,4 @@
-// What the stat strip holds and draws: each number over its words in its column, the weakest row in order when there is one, its meter, and the empty strip.
+// What the stat strip holds and draws: each number over its words in its column, the hairline and the weakest row in order when there is one, its meter, and the empty strip.
 
 import SwiftUI
 import Testing
@@ -92,6 +92,28 @@ struct StatStripTests {
             #expect(abs(figure.minX - columnStart) < 3, "\(figure), not at \(columnStart)")
             #expect(abs(words.minX - columnStart) < 3, "\(words), not at \(columnStart)")
             #expect(words.minY > figure.maxY, "the words under the number: \(figure) \(words)")
+        }
+    }
+
+    /// A hairline in `line` runs across the card between the numbers' words and the
+    /// weakest row's heading: at its left, in the middle and at its right.
+    @Test func aHairlinePartsTheNumbersFromTheWeakestRow() throws {
+        func strip(streakLabel: String = "day streak", heading: String = "Weakest question") throws -> RenderedView {
+            let weakest = WeakestQuestion(heading: heading, question: "Iʿrāb",
+                                          accuracyText: "58% of 40 answers", accuracy: 0.58)
+            return try RenderedView(StatStrip(streak: StatFigure("5", label: streakLabel), thisWeek: thisWeek,
+                                              accuracy: accuracy, weakest: weakest).frame(width: 360))
+        }
+        let drawn = try strip()
+        let words = try #require(drawn.difference(from: strip(streakLabel: "days running")).bounds)
+        let heading = try #require(drawn.difference(from: strip(heading: "Weakest skill")).bounds)
+        let line = try RenderedView.swatch(Midad.line)
+        // The card's border is `line` too, so only the band between the two is read,
+        // inside the card's 16pt sides.
+        for x in [17.0, 180, 343] {
+            let between = stride(from: words.maxY, to: heading.minY, by: 1.0 / 3)
+            #expect(between.contains { drawn.pixel(at: CGPoint(x: x, y: $0)) == line },
+                    "no hairline at x \(x) between \(words) and \(heading)")
         }
     }
 
