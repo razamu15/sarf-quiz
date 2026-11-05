@@ -237,28 +237,32 @@ All commands were run on the worktree; logs and shots are in `$TMPDIR/sprint-s8a
 
 ## Checker found
 
-*Written by the checker, not the writer.* Status before the first break: `git status --short` was empty. It was empty
-again after the last break was put back.
+*Written by the checker, not the writer.* Two passes. The first was on `5c930da`, and the second on `0360510`, after
+the writer's fix round. Before my first break in each pass, `git status --short` was empty. It was empty again after
+the last break was put back, after the taps, and after the final test run.
 
-**Verdict.** The unit does what the brief asks, the file list matches it, and every gate I re-ran passes. Two things
-should be fixed before merge: five of 26 breaks went uncaught, one of them cheap to cover (finding 1), and nine
-choices on the card have no `CHOICE:` comment in the code (finding 2). The rest are small.
+**Verdict (final).** Ready to merge. Every finding from the first pass is fixed or answered. All five breaks that
+went uncaught are caught now, at the places where the writer moved their logic. Every control on the screen has now
+been tapped (by me, in the second pass, under the simulator lock) and does what the spec says, in Paper and in
+Night. Two small things are still open, and neither blocks the merge: two doc comments have no `Used by:` (finding
+10), and five call-site lines can't be reached by a headless test (finding 12). Three of those five were seen
+working when I tapped them.
 
-### Gates, re-run by me
+### Gates, re-run by me in the second pass
 
 | gate | result |
 |---|---|
-| 1 · app tests | `agent-app-test.sh`: **142 tests in 13 suites pass**, `** TEST SUCCEEDED **`, on the committed code before the breaks and again after them. No Swift warnings in any build I ran: the 28 test builds and the 3 screenshot builds. |
+| 1 · app tests | `agent-app-test.sh` on `0360510`: **154 tests in 15 suites pass**, `** TEST SUCCEEDED **`. I ran it before the breaks and again after the breaks and the taps. No Swift warnings in any of the 18 test builds or the 2 screenshot builds. |
 | 1 · packages | SarfCore **250 tests in 51 suites**, SarfQuiz **86 tests in 14 suites**, each with its 1 known issue. `git diff c812716 -- ios/Packages web-prototype` is empty. |
-| 2 · breaks | 26 breaks, one at a time: **21 caught, 5 not** (table below). |
+| 2 · breaks | First pass: 26 breaks, 21 caught. Second pass: the five uncaught ones made again where their code now lives, plus the same edit one line up at each call site, plus six new breaks on the new code: **16 breaks, 11 caught, 5 not** (table below). Every uncaught one is a call-site line or a view branch (finding 12). |
 | 4 · JS | not touched, so not run. |
-| 5 · screen | My own shots with `agent-screen-shot.sh … light\|dark more` (`$TMPDIR/sprint-s8a-checker/more-paper.png`, `more-night.png`) match the writer's: "More", Study (Appearance, System selected; Default quiz length, 10 selected), About (Licences with "Scheherazade New · Newsreader", Version `0.1 (1)`). Night takes its colours everywhere, section labels are in sentence case, and there is no SOON row. `… light settings` exits 1 with the card's message and saves no file. **No control was tapped**, by the writer or by me, so the gate is not met. |
-| 6 · files | `unit-files.sh`: the 8 `Features/More/` files, the 4 test files and the script in the unit's commits; the 3 settings files, `RootView.swift` and `AppRoot.swift` in `wiring: s8a`. That is the brief's list. The card's *Wiring* block is byte for byte `git show ffe187d`. The test counts on the card (16 + 7 + 6 + 3) match the files. |
+| 5 · screen | **Every control tapped** (table below), on the agents' simulator, with the lock held by a script from the build until 23:10:39 (`round2/hold_for_taps.sh`). My `agent-screen-shot.sh … light more` and `… dark more` shots (`round2/tap-start.png`, `round2/more-night.png`) match the writer's `more-paper-2.png` and `more-night-2.png`. The writer's pushed-page shots show "‹ Back" and "Licences" in the bar, and I saw the same when I tapped the row. |
+| 6 · files | `unit-files.sh c812716`: the card, the 9 `Features/More/` files (with the new `AppModel+More.swift`), the 6 test files and the script in the unit's own commits. The 6 shared files in the two `wiring: s8a` commits: the four settings files (with the new `SettingOption.swift`), `RootView.swift` and `AppRoot.swift`. The new files are in the folders the brief names. Both *Wiring* blocks on the card are byte for byte `git show ffe187d` and `git show b118da2`. The card's test counts (17, 3, 2, 9, 8, 5 = 44, and 110 + 44 = 154) match the files and the run. The scratch timestamps match the card's account of the temporary `MoreScreen` edit: copy at 22:48:10, shots at 22:48:27 and 22:48:34, final shots at 22:49:18, final run at 22:49:38. The `.keep` copy equals the committed file. |
 
 ### The breaks
 
-Each was one edit to the committed code, then the full app tests, then the file put back from a copy and checked
-with `git diff --quiet`.
+**First pass** (on `5c930da`). Each break was one edit to the committed code. I ran the full app tests, then put the
+file back from a copy and checked it with `git diff --quiet`.
 
 | # | break | caught by |
 |---|---|---|
@@ -289,110 +293,160 @@ with `git diff --quiet`.
 | 25 | `openLaunchTab` no longer sets `selectedTab` | **nothing** (the screenshot script would show Home) |
 | 26 | the Study row's segment binding writes nothing | **nothing** |
 
-### Findings
+**Second pass** (on `0360510`). The same method, with the scripts and logs in
+`$TMPDIR/sprint-s8a-checker/round2/breaks/`.
 
-1. **Five breaks went uncaught (gate 2, checklist 25). Medium.**
-   - **Break 19 is a missing test, and it is cheap to add.** `aRowsSegmentsAreItsOptions` says "none switched off",
-     but it checks `isEnabled` and `arabic == nil` only on the Appearance row. A ∞ segment disabled with "Soon" (the
-     kind of off row the spec bans) passes. Fix: check every row's segments.
-   - **Break 5:** `Setting.choose` checks a foreign option, but no test can reach the check, because exit tests do not
-     run on iOS (the card says so under *Not checked*). One way to test it: a non-trapping `value(for:) -> Value?` that
-     a test calls, with `choose` stopping the app on nil. Or accept it and name it as an `ACCEPTED TRADE-OFF`.
-   - **Breaks 24 and 26 are the acceptance line "Appearance takes effect immediately".** If `RootView` passes the
-     wrong `Settings`, or the segment binding writes nothing, every control on the screen stops working and all 142
-     tests still pass. The model tests stop at `MoreModel`, and nobody tapped. These two lines are what gate 5's
-     tapping would cover. Until someone taps, they are the unit's biggest unchecked risk.
-   - **Break 25** is debug-only tooling. An eye on the screenshot catches it, not a gate.
+| # | break | caught by |
+|---|---|---|
+| 5 | `Setting.value(for:)` drops `options.contains(option)` | `aForeignOptionNamesNoValue` |
+| 5b | `Setting.choose` reads `Value(stored:)` itself, not `value(for:)` | **nothing**: only a foreign option tells them apart, and that stops the app, which no iOS test can run |
+| 19 | the ∞ segment switched off with "Soon" | `noRowHasASegmentSwitchedOff` |
+| 19b | the ∞ segment given an Arabic label | `noRowHasASegmentSwitchedOff` |
+| 24a | `AppModel.more` makes its model from a new `Settings()` | `theMoreTabSavesToTheAppsSettings`, `nightChosenOnMoreIsWhatTheAppDraws` |
+| 24b | `RootView`'s More tab makes `MoreModel(settings: Settings(), …)` itself, not `model.more` | **nothing** (a call site; see the taps) |
+| 25a | `openLaunchTab(environment:)` no longer sets `selectedTab` | `theNamedTabIsOpenedAtLaunch` |
+| 25b | `body` passes an empty environment to `openLaunchTab` | **nothing** (a call site; see the taps) |
+| 26a | `MoreStudySection.selection(of:in:)`'s setter writes nothing | `tappingASegmentSavesIt`, `eachControlSavesItsOwnSetting` |
+| 26b | `Row` passes `.constant(row.selectedOption)`, not `selection(of:in:)` | **nothing** (a call site; see the taps) |
+| N1 | `text(of:)` goes back to `try?` | `aLicenceFileThatIsNotTextIsAnError` |
+| N2 | the licences page shows the "missing" sentence for an unreadable file | **nothing** (a view branch) |
+| N3 | `MoreCopy.licenceUnreadable` drops the reason | `anUnreadableLicenceSaysWhy` |
+| N4 | `openLaunchTab` reads the process's environment, not the one it is given | `theNamedTabIsOpenedAtLaunch` |
+| N5 | with no `AWZAN_TAB`, `openLaunchTab` opens More | `withoutTheSwitchTheAppOpensOnHome` |
+| N6 | `SettingOption(_:)` labels with the stored name | 5 tests, among them `anOptionIsItsStoredNameAndItsLabel`, `choosingNightSetsTheAppearance` |
+
+### The taps (gate 5, second pass)
+
+The app was a fresh install from `0360510`, opened by `agent-screen-shot.sh … light more`, with the simulator in
+light. Every screenshot is a `round2/tap-*.png`.
+
+| control | what happened | shot |
+|---|---|---|
+| (launch) | `AWZAN_TAB=more` opened More. System and 10 were selected. | `tap-start` |
+| Appearance → Night | The whole screen and the tab bar turned Night at once. The Tables tab is Night too. | `01-night`, `02-tables-night` |
+| Night → System, phone light | Paper colours came back at once. The card's *Not checked* asked about this. | `03-system-after-night` |
+| phone set to dark, System chosen | The app followed the phone into Night colours. | `04-system-sim-dark` |
+| Paper, phone dark | Paper colours, though the phone is dark. | `05-paper-sim-dark` |
+| Paper → System, phone dark | Night colours came back at once. | `06-system-after-paper-sim-dark` |
+| Default quiz length → 5, 20, ∞ | Each tap selected only that segment. | `07-length-5`, `08-length-20`, `09-endless-night` |
+| app ended and opened again | Night and ∞ were still selected, so both were saved. | `10-relaunched` |
+| Licences | The page was pushed, with "‹ Back" and "Licences" in its bar and Scheherazade New first. I saw it in Night and in Paper. | `11-licences-night`, `18-licences-paper` |
+| scrolling the page | It scrolls through to the "Newsreader" heading and its text, then to the end. | `12`–`16` |
+| Back | More came back, with its bar hidden again. | `17-after-back` |
+| swipe from the left edge | More came back. | `19-after-swipe-back` |
+| Version | Nothing happened, as it should: the row is not a control. | `20-back-to-defaults` |
+
+Afterwards I chose System and 10 again. The app's preferences file then held an empty `settings.v1`, so choosing the
+starting value saved nothing on the device either. I set the simulator back to light, as it was before.
+
+### Findings, with their final state
+
+1. **Five breaks went uncaught (gate 2, checklist 25). Medium.** Breaks 5, 19, 24, 25 and 26.
    Writer: fixed. All five now fail a test (*Proof*): `Setting.value(for:)`, `MoreStudySection.selection(of:in:)`,
    `AppModel.more` and `AppRoot.openLaunchTab(environment:)` put each check where a test reaches it. Three calling
    lines are still reached only by a tap (*Not checked*).
-2. **Nine of the card's sixteen choices have no `CHOICE:` comment where they apply (checklist 22). Medium.**
-   - The label belongs to the value type: `SettingChoice.choiceLabel`, in `Setting.swift` and `SettingValues.swift`.
-   - A setting is read and written by `SettingOption`, and a foreign option stops the app: `extension Setting`.
-   - `Bool` offers Off and On: `extension Bool`.
-   - `MoreModel` is a stateless struct that `RootView` makes again on every draw. Its doc says it holds no state, but
-     there is no `CHOICE:`.
-   - More draws its own box: `MoreGroup` has only the `FUTURE FIX`.
-   - The version reads `0.1 (1)`: `AppVersion.text`.
-   - `licenceFile` is the whole file name: `FontLicence`.
-   - **The `AWZAN_TAB` names, and the app stopping on any other name: `AppRoot.launchName(of:)`.** This is the one
-     marked "built on: yes".
-   - The tab is set in `.onAppear`: `AppRoot.openLaunchTab`.
+   **Final: fixed.** In the second pass, each of the five, made where its code now lives, fails a test (5, 19, 24a,
+   25a, 26a). Break 19 is caught on every row by `noRowHasASegmentSwitchedOff`. The same edits made at the call sites
+   still pass; finding 12 covers them.
+2. **Nine of the card's sixteen choices had no `CHOICE:` comment where they apply (checklist 22). Medium.**
    Writer: fixed: a `CHOICE:` at each of the nine (`d271a30`, `b118da2`).
-3. **The card's *Proof* gets the order of the temporary edit wrong. Low.** It says `RootView` "was put back byte for
-   byte before any commit and before the second test run". The writer's scratch files say otherwise:
-   `app-test-2.log` was last written at 21:46:54, `RootView.swift.keep` at 21:47:33, and the licences shots at
-   21:47:46 and 21:48:13. The commits are at 21:48:39 to 21:48:48. So the edit came after the second run. No harm
-   came of it: the committed `RootView.swift` equals the `.keep` byte for byte, and my runs on the committed code
-   pass. Also, the temporary shots show the page as the tab's root (a centred title and no back button). **The pushed
-   page was never seen:** `MoreScreen` hides its bar and the page should show one with a back button.
+   **Final: fixed.** All nine are there: `Setting.swift` (three), `MoreModel.swift`, `MoreGroup.swift`,
+   `AppVersion.text`, `FontLicence.licenceFile`, and `AppRoot` (two). Each of the card's 18 choices has a `CHOICE:` or
+   `ACCEPTED TRADE-OFF:` comment at its *where*, and each `CHOICE:` in the unit's code has a row on the card. The one
+   exception is the screenshot script's "frame is ready" choice, which was copied from `agent-gallery-shot.sh` and is
+   not new.
+3. **The card's *Proof* got the order of the temporary edit wrong. Low.** It also said the pushed page had been
+   seen, when it had not.
    Writer: right. *Proof* now gives the true order, and the pushed page has been seen, with its back button, through
    a second temporary edit.
-4. **`SettingOption` is a new type in `Setting.swift`, a file not named after it (checklist 11). Low.** The file
-   already held five types. The `+Types` pattern Tables uses is for nested model types, which this is not.
+   **Final: fixed.** The corrected order matches the scratch timestamps. The second temporary edit's timestamps match
+   the card. The pushed shots show the bar and the back button. I then tapped the real row, with no edit, and saw
+   the same.
+4. **`SettingOption` was a new type in `Setting.swift` (checklist 11). Low.**
    Writer: fixed: `SettingOption.swift`, in the second wiring commit (`b118da2`).
-5. **Names (checklist 16). Low.** `SettingRow.setting` holds an `any SettingEntry`; a field named after its type
-   would be `entry` or `settingEntry`. `SettingRow.selected` could be `selectedOption`.
+   **Final: fixed.**
+5. **Names (checklist 16). Low.** `SettingRow.setting` and `SettingRow.selected`.
    Writer: fixed: `entry` and `selectedOption` (`57deb73`).
-6. **`MoreModel.text(of:)` uses `try?` (checklists 1 and 2). Low.** A licence that is in the bundle but cannot be
-   read becomes nil, and the page then says "missing from this build". Its doc says nil only when the file is
-   missing.
+   **Final: fixed.** Neither old name is left in the code or the tests.
+6. **`MoreModel.text(of:)` used `try?` (checklists 1 and 2). Low.**
    Writer: fixed: `text(of:)` throws for a file that is there but unreadable, and the page says so, with the reason
    (`dbdf06f`).
-7. **`agent-screen-shot.sh` has `# FUTURE FIX:` with no short name (checklist 23). Low.** The gallery script it was
-   copied from has the same.
+   **Final: fixed.** Break N1 shows `aLicenceFileThatIsNotTextIsAnError` catches a return to `try?`, and break N3
+   shows `anUnreadableLicenceSaysWhy` catches the reason being dropped.
+7. **`agent-screen-shot.sh` had `# FUTURE FIX:` with no short name (checklist 23). Low.**
    Writer: fixed in my script (`d1eaf1e`). The gallery script is outside my list: *Needs the owner*.
-8. **`MoreStudySection`'s `CHOICE:` says "The spec has it on the right; there is no design" (checklist 20). Low.**
-   That leans on a document the reader may not have open. The choice itself matches the prototype: `more.js`'s
-   `choiceRow` puts the segmented control under the label too.
+   **Final: fixed** in the unit's script. The gallery script's copy is listed for the owner.
+8. **`MoreStudySection`'s `CHOICE:` leaned on the spec (checklist 20). Low.**
    Writer: fixed (`d271a30`).
-9. **Note for the merge, not the writer's fault.** The unit's own commits don't build alone (`e03398c`, `a96631b`,
-   `442e2d2`, `bb1770c`). `MoreModel` calls `SettingEntry.options`, `currentOption` and `choose`, and
-   `AppRootLaunchTabTests` calls `AppRoot.launchName`. All of those arrive in `ffe187d`, which the brief's order puts
-   last. Only the tip builds.
+   **Final: fixed.**
+9. **Note for the merge: the unit's own commits do not build alone.** Only the tip builds.
    Writer: noted. This round's commits keep the brief's order too, so they don't build alone either; only the tip
    does.
+   **Final: answered.** It is the brief's commit order. Two more notes for the merge: there are now two
+   `wiring: s8a` commits (`ffe187d`, `b118da2`), where the brief asks for one; and `ee54ed8` does not compile even
+   at the tip's wiring, because of the `#expect` key path fixed in `c622d98`. The card says both. Squash each pair
+   at merge if one commit is wanted.
+
+**New in the second pass**
+
+10. **Two doc comments have no `Used by:` (checklist 19). Low.** `MoreLicencesPage.LicenceText` ("The text as it
+    ships, or the sentence saying why there is none.") and `MoreCopy.licenceUnreadable(_:)`. `MoreCopy`'s other
+    functions have none either, which the first pass let through.
+    **Final: open.** It is a one-line fix each, and nothing builds on it.
+11. **The card's *Not checked* is now partly out of date. Informational.** The taps above cover four of its lines:
+    switching back to System while the app is open, the back button and swipe-back, `RootView`'s
+    `MoreScreen(model: model.more)`, and the segmented control's button. The writer's text stands as the writer's
+    record.
+    **Final: answered** by the taps.
+12. **Five call-site breaks pass every test (gate 2). Low.** Breaks 5b, 24b, 25b, 26b and N2. Each is the line that
+    calls code the tests do reach, or a branch inside a view. A headless test cannot reach these lines. A UI-test
+    target could, but that is a change to `project.pbxproj`, which is a shared file.
+    - 24b, 25b and 26b were seen working by tapping. Choosing Night on More changed every tab. Each segment tap
+      saved, and both choices survived a relaunch. `AWZAN_TAB=more` opened More.
+    - 5b is the stop on a foreign option. Exit tests do not run on iOS, as the card says.
+    - N2 is the "could not be read" sentence, which no build can show today. The card says so.
+    **Final: open, by the owner's choice.** It stays open until the owner wants a UI-test target. It is under
+    *Leaves for later* ("A tap on the More tab…").
 
 ### Against the spec and the JS
 
-- **`06-more.md`:**
-  - The rows, defaults and labels match: System · Paper · Night, default System; 5 · 10 · 20 · ∞, default 10.
-  - Section labels are in sentence case.
-  - The Licences row reaches both OFL texts, and every bundled `.ttf` is covered.
-  - Arabic text size (Q-15), Privacy policy (no URL, under *Needs the owner*), Delete my history and the debug lists
-    (S8b) are left out, each with its reason on the card.
-  - The acceptance table on the card is accurate: Delete is "not yet", and so is the quiz-cover half of Appearance.
-- **JS:**
-  - In `settings.js`, Appearance and Default quiz length have no `options`, so `more.js` shows them as read-only
-    rows. There is no literal port to match here, so the rows follow the spec.
-  - The JS keeps each option's label on the setting's own entry (`options: [{value, label}]`). This unit keeps it on
-    the value type. That is the card's first choice, and nothing builds on it.
+- **`06-more.md`:** the rows, defaults and labels match: System · Paper · Night, default System; 5 · 10 · 20 · ∞,
+  default 10. Section labels are in sentence case. The Licences row reaches both OFL texts, and every bundled `.ttf`
+  is covered. Arabic text size (Q-15), Privacy policy (no URL, under *Needs the owner*), Delete my history and the
+  debug lists (S8b) are left out, each with its reason on the card.
+- **Acceptance, against what I tapped:**
+  - Rows generated from the `user` entries: yes.
+  - No SOON row: yes. I saw a debug build only; I made no release build.
+  - Delete: not yet (S8b).
+  - Appearance takes effect immediately: yes, on More and on Tables, in both directions. The quiz-cover half is not
+    yet built.
+  - Licence text reachable: yes, both families, by scrolling.
+- **JS:** `settings.js` gives Appearance and Default quiz length no `options`, so `more.js` shows them read-only;
+  there is no literal port to match, and the rows follow the spec. The JS keeps each option's label on the setting's
+  own entry; this unit keeps it on the value type (the card's first choice, built on by nothing).
 
-### Checklist items checked
+### Checklist items checked (second pass)
 
 | items | state |
 |---|---|
-| 1, 2 | Hold: `version` is optional and a missing one says "Not recorded in this build", never a number. See finding 6. |
-| 3 | Holds: `Setting.choose` is the one check on an option. `Settings` still checks stored values. |
-| 4 | Holds. |
-| 5, 6, 9, 15 | Do not apply: no verb types, no authored data, no grammar files, no plan. |
-| 7, 8, 10 | Hold. `FontLicence.bundled` and `launchName(of:)` are written out. `MoreModel.choose` wraps one call, but item 12 asks for exactly that, as in Tables. |
-| 11 | Finding 4. Every file is under 170 lines (the longest is `MoreModelTests`, at 167), every name is unique, and every section starts with "More". |
-| 12 | Holds. The sections take `MoreModel`, as Tables' sections take `TablesModel`. Only the model reads the bundle and the settings. Neither package is touched. |
-| 13 | Holds: the segment binding reads `row.selected` on every draw. |
-| 14 | Holds: no refactor commit. |
-| 16 | Finding 5. |
-| 17 | Holds: the `AWZAN_TAB` names are pinned (`tabNamesArePinned`). No stored name changed (`SettingsTests.storedNamesArePinned` still passes). |
-| 18, 19, 21 | Hold. Every file opens with a comment, and every type has `Used by:`. The private `openLaunchTab` has none, as Tables' model methods have none. |
-| 20 | Finding 8. |
-| 22 | Finding 2. |
-| 23 | Finding 7. `FUTURE FIX, list rows` is in the right form. |
-| 24 | Holds: four Swift Testing files, each named after what it tests, all headless. |
-| 25 | Finding 1. |
-| 26–31 | Hold. Scratch is outside the repo, the commits hold only the listed files, tests ran through the agents' simulator script, no generated files changed, and all paths are absolute. |
+| 1, 2 | Hold. A missing licence file is `nil`; an unreadable one is an error, shown with its reason. A missing version says "Not recorded in this build". |
+| 3 | Holds. `Setting.value(for:)` is the one check on an option, and `choose` stops on its `nil`. |
+| 4, 7, 8, 10, 12, 14 | Hold. `MoreStudySection.selection(of:in:)` and `AppModel.more` each exist so a test can reach a line. Neither wraps a lookup for its own sake. |
+| 5, 6, 9, 15 | Do not apply. |
+| 11 | Holds now (finding 4). Every file is under 170 lines, and every name is unique. `AppModel+More.swift` follows the `TablesModel+…` pattern. |
+| 13 | Holds. The binding reads `row.selectedOption`, which is read from the settings on every draw. |
+| 16 | Holds now (finding 5). |
+| 17 | Holds. No stored name changed, and the `AWZAN_TAB` names are still pinned. |
+| 18, 20, 21 | Hold (finding 8). |
+| 19 | Finding 10. |
+| 22 | Holds now (finding 2). |
+| 23 | Holds in the unit's files (finding 7). |
+| 24 | Holds. There are two new test files, `MoreStudySectionTests` and `AppModelMoreTests`, each named after what it tests, both headless. |
+| 25 | Finding 12. |
+| 26–31 | Hold. |
 
-**Not checked by me.** I tapped no controls, because that would have meant driving the shared agents' simulator
-outside its lock. I made no release build, and did not try VoiceOver or Dynamic Type.
+**Not checked by me:** a release build, VoiceOver, larger Dynamic Type sizes, the Home and Practice tabs in Night
+(I looked at Tables), and the quiz-cover half of the Appearance line, which has no cover to test yet.
 
 ## Wiring
 
