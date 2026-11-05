@@ -75,4 +75,76 @@ enum PracticeHomeBench {
             ChartScopeChip(ChipLabel(english: "majhūl"), isSelected: false) {},
         ]
     }
+
+    // MARK: - Setup bar
+
+    /// The bar asking three kinds, and the bar with nothing to ask.
+    ///
+    /// Used by: the setup-bar page.
+    @MainActor static var setupBarPage: some View {
+        VStack(spacing: Midad.space8) {
+            setupBarAsking
+            setupBarWithNothing
+        }
+    }
+
+    /// Sound verbs, forms I, II and X, māḍī and muḍāriʿ, maʿrūf, marfūʿ: three kinds
+    /// live, two retired.
+    ///
+    /// Used by: the setup-bar page, and SetupBar's previews.
+    @MainActor static var setupBarAsking: some View {
+        setupBar(count: "≈ 1,400", countLabel: "words",
+                 asks: .liveKinds(["Form", "Tense", "Who the doer is"]),
+                 retired: [
+                     RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
+                     RetiredQuestionKind("Voice", reason: "only one voice reachable"),
+                 ])
+    }
+
+    /// The same setup with the māḍī dropped: two kinds left, three reasons.
+    ///
+    /// Used by: SetupBar's previews.
+    @MainActor static var setupBarNarrowed: some View {
+        setupBar(count: "≈ 700", countLabel: "words",
+                 asks: .liveKinds(["Form", "Who the doer is"]),
+                 retired: [
+                     RetiredQuestionKind("Tense", reason: "only one tense selected"),
+                     RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
+                     RetiredQuestionKind("Voice", reason: "only one voice reachable"),
+                 ])
+    }
+
+    /// Nothing left to ask: the line, every reason, and Start disabled.
+    ///
+    /// Used by: the setup-bar page, and SetupBar's previews.
+    @MainActor static var setupBarWithNothing: some View {
+        setupBar(count: "Nothing", countLabel: "in scope",
+                 asks: .nothing("Nothing — widen the selection"),
+                 retired: [
+                     RetiredQuestionKind("Form", reason: "only one form selected"),
+                     RetiredQuestionKind("Tense", reason: "only one tense selected"),
+                     RetiredQuestionKind("Who the doer is", reason: "only one pronoun reachable"),
+                 ])
+    }
+
+    @MainActor private static func setupBar(
+        count: String,
+        countLabel: String,
+        asks: SetupBarAsks,
+        retired: [RetiredQuestionKind]
+    ) -> some View {
+        SetupBar(heading: "This setup asks", count: count, countLabel: countLabel,
+                 asks: asks, retired: retired,
+                 lengthLabel: "How many", lengths: lengths, length: .constant("10"),
+                 startLabel: "Start") {}
+    }
+
+    private static var lengths: [Segment<String>] {
+        [
+            Segment("5", english: "5"),
+            Segment("10", english: "10"),
+            Segment("20", english: "20"),
+            Segment("endless", english: "∞"),
+        ]
+    }
 }
