@@ -4,7 +4,10 @@ import SwiftUI
 @testable import Awzan
 
 /// Every layer of a `MidadShadow`, in Paper and in Night, as values that compare
-/// equal when they draw the same. `MidadShadow` is generated without `Equatable`.
+/// equal when they draw the same.
+///
+/// CHOICE: the comparison lives in the tests, because `MidadShadow` is generated
+/// without `Equatable`.
 ///
 ///     #expect(ShadowLayers(AnswerState.untouched.shadow(on: .option)) == ShadowLayers(.raised))
 ///

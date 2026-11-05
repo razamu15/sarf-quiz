@@ -16,8 +16,9 @@ public enum SignStyle: CaseIterable, Sendable {
     case lettersOnTint
 }
 
-/// One stretch of the text, marked or not. It lives beside SignText, which builds
-/// it.
+/// One stretch of the text, marked or not.
+///
+/// CHOICE: it lives beside SignText, which builds it.
 ///
 /// Used by: SignText, which builds them and draws them, and SignTextTests.
 public struct SignRun: Equatable, Sendable {

@@ -5,6 +5,9 @@ import Testing
 
 /// A view drawn in Paper at 3x and read back one pixel at a time.
 ///
+/// CHOICE: what a view draws (a shadow, a mark, a height) is tested on its pixels,
+/// not left to the gallery's screenshots.
+///
 ///     let label = try RenderedView(SectionLabel("Tense", mark: .tick))
 ///     #expect(label.contains(Midad.correct))
 ///

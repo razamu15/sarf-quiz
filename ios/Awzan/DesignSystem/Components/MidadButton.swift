@@ -27,6 +27,9 @@ public extension ButtonStyle where Self == MidadButtonStyle {
 public struct MidadButtonStyle: ButtonStyle {
     /// The five looks, and each one's size and colours.
     ///
+    /// CHOICE: the colours are functions here, beside the sizes, so tests read them
+    /// without drawing a button.
+    ///
     /// CHOICE: small is a look of its own (the outlined button, 36pt high), not a
     /// size every look can take.
     ///

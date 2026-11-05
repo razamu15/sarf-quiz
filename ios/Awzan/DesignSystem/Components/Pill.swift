@@ -48,9 +48,9 @@ public struct Pill: View {
         }
         .lineLimit(1)
         .padding(.horizontal, 10)
-        // Every pill is 30pt high, with Arabic or without, so a row of them is even.
-        // The Arabic's own line is taller (39pt in this font) and is centred on the
-        // pill; a low mark, as under مَاضٍ, can reach just past the edge.
+        // CHOICE: every pill is 30pt high, with Arabic or without, so a row of them is
+        // even. The Arabic's own line is taller (39pt in this font) and is centred on
+        // the pill; a low mark, as under مَاضٍ, can reach just past the edge.
         .fixedSize(horizontal: false, vertical: true)
         .frame(height: height)
         .background(Midad.fill, in: Capsule())
