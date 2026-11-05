@@ -199,21 +199,35 @@ is the longest, at 304, after this round's doc lines).
 | The peek's motion (the 260ms rise, dropped under Reduce Motion) and the sheet's haptic are the quiz screen's | built into the components | the quiz screen will | `FullTablePeek`, `AnswerSheet` docs |
 | Ten bench pages from one file (see *Needs the owner* 5) | one tall bench | the shot script's page names | `QuizComponentsBench` |
 | The peek's bench page shows the command's chart, so the dimmed quiz shows above it | the full chart, which covers the stand-in | no | `QuizComponentsBench.peek` |
-| A test reads a colour's share of a drawing, or of one part of it, where a blended edge can match it by chance (`selectSoft`, `signSoft`, `wrong`); two drawings of different sizes compare by `points(of:)`, the share times the area | `contains`, which those blends fool | no | `AwzanTests/PixelShare.swift` |
-| A view test isolates the part it reads by leaving every other text empty (a sheet with no words, a grid with one head), or by comparing two drawings that differ only in that part | read a rendered view's tree, which SwiftUI does not expose | no | `AnswerSheetTests.bareSheet`, `ParadigmGridTests`, `QuizBarTests` |
-| The grid's rules are found as a row or column of points that is mostly one colour (`ruledRows`, `ruledColumns`), so a test sees a 1.5pt rule without knowing where the rows fall | measure each row's height and read at the computed place | no | `ParadigmGridTests` |
+| A test reads a colour's share of a drawing, or of one part of it, where a blended edge can match it by chance (`selectSoft`, `signSoft`, `wrong`, `lineStrong`); two drawings of different sizes compare by `points(of:)`, the share times the area | `contains`, which those blends fool | no | `AwzanTests/PixelShare.swift` |
+| A view test isolates the part it reads by leaving every other text empty (a sheet with no words, a grid with one head), or by comparing two drawings that differ only in that part | read a rendered view's tree, which SwiftUI does not expose | no | `AnswerSheetTests.bareSheet`, `ParadigmGridTests.theFirstHeadIsOverTheRightColumn`, `QuizBarTests.theBarReadsLeftToRight` |
+| The grid's rules are found as a row or column of points that is mostly one colour (`ruledRows`, `ruledColumns`), so a test sees a 1.5pt rule without knowing where the rows fall | measure each row's height and read at the computed place | no | `ParadigmGridTests.ruledRows` |
 | The scrim's tap is tested by reading the peek's body type, which names its one tap gesture; it does not see what the tap calls | a UI test that taps it (the app has no UI test target) | no | `FullTablePeekTests.theDimmedQuizAnswersATap` |
 | Companion types live in their component's file (`PromptPill`, `PromptCardSize`, `QuizBarTick`, `QuizBarProgress`, `AnswerSheetButton`, `AnswerSheetTip`, `ParadigmGridCell`, `ParadigmGridColumnHead`, `ParadigmGridLayout`, `ParadigmGridRow`, `RunningTextRun`), as d3-0's are | one file each (d3-0's *Needs the owner* 7) | no | those files |
 
 ## Proof
 
-- **App tests** (`ios/tools/agent-app-test.sh`), on the committed code `a2f12da`: **242 tests in 30 suites passed**,
-  `** TEST SUCCEEDED **` (`$TMPDIR/sprint-d3b/round5/app-test-final.log`). 159 tests in 20 suites at base, so 83 new
-  tests in ten suites. This fix round adds 14 tests and no suite: five in `ParadigmGridTests`, three in
-  `QuizBarTests`, two each in `AnswerSheetTests` and `PromptCardTests`, one each in `AnswerDiffTests` and
-  `RunningTextTests`. The round before added eight and `QuizBarTests`. In the first round, a run (`app-test-1.log`)
-  failed two checks that `wrong` was absent: the blended edge of ink text or an ink tick lands within 6 levels of
-  `wrong`. Both now read `wrong` as a share of the drawing.
+- **App tests** (`ios/tools/agent-app-test.sh`), on the committed code `e838761`: **242 tests in 30 suites passed**,
+  `** TEST SUCCEEDED **` (`$TMPDIR/sprint-d3b/round6/app-test-final.log`). 159 tests in 20 suites at base, so 83 new
+  tests in ten suites. This round adds no test. `eachTickIsDrawnInItsFill` now counts the *now* tick's `lineStrong`
+  in points (more than 50) instead of asking `contains`. `QuizBarTests.anEndlessBarDrawsTheScoreInBothColours`
+  gives way to `theWrongCountIsTheOneInWrong`. The old test's `contains(Midad.wrong)` had the same hole as the
+  tick's check: a bar with *End quiz* and no score at all contains `wrong`, from the blended edge of its ink. Its
+  `contains(Midad.correct)` is kept by `theRightCountIsTheOneInCorrect`. No break in any of the checker's three
+  passes, or in mine, failed that test (every break log read). The round before added 14 tests, and the
+  one before that eight and `QuizBarTests`. In the first round, a run (`app-test-1.log`) failed two checks that
+  `wrong` was absent: the blended edge of ink text or an ink tick lands within 6 levels of `wrong`. Both now read
+  `wrong` as a share of the drawing.
+- **This round's breaks, each made alone** (`round6/breaks.py`, one log each in `round6/breaks/`), on `e838761`.
+  Each was written into `QuizBar.swift`, every app test run, and the file put back before the next. Each failed only
+  the test below, and `ios/` matched `e838761` after the last.
+
+  | break | caught by |
+  |---|---|
+  | q4, the *now* tick drawn in `ink`, as if done (the checker's) | `eachTickIsDrawnInItsFill` (0 points of `lineStrong`) |
+  | s1, the wrong count drawn in `ink` | `theWrongCountIsTheOneInWrong` |
+  | s2, the ✕ score dropped | `theWrongCountIsTheOneInWrong` |
+
 - **The checker's second-pass view breaks, each made alone** (`round5/breaks.py`, one log each in `round5/breaks/`).
   Each break was written into the file, every app test run, and the file put back before the next. Each failed
   only the tests below, and `ios/` matched `a2f12da` after the last. The first pass's nine uncaught breaks were
@@ -238,9 +252,15 @@ is the longest, at 304, after this round's doc lines).
   | n16, the count dropped | `theBarDrawsItsCount` |
 
   n8 was already caught. n17 (*Back to the question* does nothing) is still not: see *Not checked*. The commit
-  message of `a2f12da` says all sixteen; it is these fifteen.
-- **The margins on the clean code**, from a throwaway test I did not commit (`round5/app-test-measure.log`, its
-  source `round5/ZZMeasureD3bTests.swift.txt`). The grid: نَحْنُ's tint is 16% of each left column and 0.02% of
+  message of `a2f12da` says all sixteen; it is these fifteen. The checker's third pass made each again on
+  `a81e17f`, and each failed its own test.
+- **The margins on the clean code**, from two throwaway tests I did not commit (`round5/app-test-measure.log` and
+  `round6/app-test-measure.log`, their sources `round5/ZZMeasureD3bTests.swift.txt` and
+  `round6/ZZMeasureD3bRound6Tests.swift.txt`). This round: the *now* tick is 118 points of `lineStrong` at the
+  first of ten and at the fourth, 114 at the last, and `contains` is true at all three (with q4 the checker measured
+  0 points and `contains` still true). The wrong count: 179 points of `wrong` with 8888 wrong and 1 right, 66 the
+  other way; the right count 159 points of `correct` against 55. A bar with *End quiz* and no score: `contains`
+  `wrong` is true, at 6 points. The rounds before: the grid: نَحْنُ's tint is 16% of each left column and 0.02% of
   the right; the two `lineStrong` rules are 196pt apart, each 2pt of rows at 99%; the command has none; the column
   hairlines are at 119 and 239 (thirds at 119.3 and 238.7), 74% of the height; the head's ink is 0.4% of the right
   column and 0 of the others; the dashes are 108 points of `ink`. The bar: 1008 points of `ink` at the last of ten,
@@ -251,17 +271,20 @@ is the longest, at 304, after this round's doc lines).
   130pt inside its padding at both sizes, a word card with the same verb 155. The spec card's tiles are 308 points
   of `ink`, the meaning card's 50.
 - **SarfCore**: 250 tests in 51 suites passed, 1 known issue. **SarfQuiz**: 86 tests in 14 suites passed, 1 known
-  issue (`round5/sarfcore.log`, `round5/sarfquiz.log`). `git diff 2742c56..HEAD -- ios/Packages web-prototype` is
-  empty.
-- **Build**: no Swift warning. The round's builds were incremental; they recompiled the five component files and seven
-  test files this round changed.
-- `ios/tools/unit-files.sh`: 20 files plus the card in the unit's own commits, and `DesignSystemGallery.swift`
-  alone in `wiring: d3b`. This round changes only comments in five of them and tests in seven.
+  issue (`round6/sarfcore.log`, `round6/sarfquiz.log`). `git diff 2742c56..HEAD -- ios/Packages web-prototype` is
+  empty, so gate 4 does not apply.
+- **Build**: no Swift warning. The log's two warnings are `appintentsmetadataprocessor` saying it skipped, as in
+  the round before. The round's builds were incremental; they recompiled the four test files this round changed.
+- `ios/tools/unit-files.sh` (`round6/unit-files.log`): 20 files plus the card in the unit's own commits, and
+  `DesignSystemGallery.swift` alone in `wiring: d3b`. This round changes four test files and no other code:
+  `QuizBarTests` and `PixelShare` (a `Used by:` line) for the checks in points, and `QuizBarTests`,
+  `AnswerSheetTests` and `ParadigmGridTests` for the two `CHOICE:` comments. The longest file is still
+  `ParadigmGrid.swift`, at 304 lines. Every commit ends with the co-author line.
 - **Bench commit and wiring.** `QuizComponentsBenchTests.eachPageIsShownAloneByItsName` passes only from the
   `wiring: d3b` commit on, because it asks the gallery for the pages.
 - **Screenshots**, each page in Paper and Night (`$TMPDIR` is `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T`).
-  Each is one screen, and each holds its whole page. This round changed no drawing, only comments and tests, so
-  nothing was shot again. The grid page is from the round before, after the dash changed; the rest from round 2.
+  Each is one screen, and each holds its whole page. The last two rounds changed no drawing, only comments and
+  tests, so nothing was shot again. The grid page is from round 3, after the dash changed; the rest from round 2.
   - `$TMPDIR/sprint-d3b/round3/quiz-grid-command-{light,dark}.png`: قول's amr, and the same with a gap, its dash
     in `ink` on `ground`, as `QuizFlow.html` draws it
   - `$TMPDIR/sprint-d3b/round2/quiz-bar-{light,dark}.png`: the bar's four states, the word card full and compact
