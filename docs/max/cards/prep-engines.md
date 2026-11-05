@@ -43,19 +43,19 @@ into `SharedGrammar.swift`. No engine code.
 | file | owns | used by |
 |---|---|---|
 | `Tests/SarfCoreTests/CorpusComparison.swift` (new) | `CorpusComparison`: the counts and one problem line per differing answer, compared scalar by scalar | `SalimParityTests`, `WithEngineTests`, `CorpusComparisonTests`, every engine's parity test |
-| `Tests/SarfCoreTests/ConjugationService+WithEngine.swift` (new) | `ConjugationService.withEngine(_:for:corpus:)` | `WithEngineTests`, `CorpusComparisonTests`, every engine's parity test until its switch |
+| `Tests/SarfCoreTests/ConjugationService+WithEngine.swift` (new) | `ConjugationService.withEngine(_:for:corpus:)` | `WithEngineTests`, `CorpusComparisonTests`, every engine's parity test, before and after its switch |
 | `Tests/SarfCoreTests/WithEngineTests.swift` (new) | proofs of `withEngine`; `corpusCounts`, each group's target numbers | — |
-| `Tests/SarfCoreTests/CorpusComparisonTests.swift` (new) | proofs of what the comparison reports | — |
+| `Tests/SarfCoreTests/CorpusComparisonTests.swift` (new) | proofs of what the comparison reports, and that its counts are what the corpus holds when an engine leaves an answer out | — |
 | `Tests/SarfCoreTests/SalimParityTests.swift` (edited) | now calls `CorpusComparison`; its private `Tally`, `compare` and `scalars` are gone | — |
-| `Sources/SarfCore/Grammar/SharedGrammar.swift` (edited, +109) | `MadiEndingClass`, `MudariEndingClass`, `PronounSlot.madiEndingClass`, `.mudariEndingClass`, `.marksMoodOnLastRadical` | the muḍāʿaf, ajwaf and nāqiṣ engines (R2, R5, R6); the parse axes (S3.2) once public |
+| `Sources/SarfCore/Grammar/SharedGrammar.swift` (edited, +111) | `MadiEndingClass`, `MudariEndingClass`, `PronounSlot.madiEndingClass`, `.mudariEndingClass`, `.marksMoodOnLastRadical` | the muḍāʿaf, ajwaf and nāqiṣ engines (R2, R5, R6); the parse axes (S3.2) and the tips, once public |
 | `Tests/SarfCoreTests/EndingClassTests.swift` (new) | every slot of the three facts, typed from the JS, and each checked against the sālim endings | — |
 
 All paths are under `ios/Packages/SarfCore/`.
 
 ### Who reads the two JS tables, and what answers each in Swift
 
-Every reader under `web-prototype/`, from `grep -rn -e SEEGAH_TYPES -e MOOD_DISTINCT_SLOTS` and a grep for the four
-class names.
+Every reader under `web-prototype/`, from `grep -rn -e SEEGAH_TYPES -e MOOD_DISTINCT_SLOTS`, a grep for the four
+class names, and a grep for the slot lists typed by hand (`'3fp'`), which the checker's review added.
 
 | JS reader | its question | Swift answer |
 |---|---|---|
@@ -64,9 +64,11 @@ class names.
 | `js/conjugation/ajwaf-conjugator.js:66` `SEEGAH_TYPES.madi[slot]` | which past stem? | `slot.madiEndingClass` |
 | `js/grammar/ajwaf-grammar.js:22–153` | past stems keyed `sakin` / `mutaharrik` (its present keys `with_sukun` / `wo_sukun` are its own) | `MadiEndingClass` |
 | `js/quiz/parse-axes.js:74` `SEEGAH_TYPES.mudari[slot] === 'mabni'` in `isMabni` | does this muḍāriʿ word bear iʿrāb? | `slot.mudariEndingClass == .mabni`; internal for now, see *Leaves for later* |
+| `js/tips/tips.js:178` `['3fp', '2fp'].includes(q.identity.slot)` in the `nun-al-niswa-is-mabni` tip | is this the muḍāriʿ's one mabnī case? It types the two slots by hand rather than reading `SEEGAH_TYPES` | `slot.mudariEndingClass == .mabni`; internal for now, the same `FUTURE FIX` as the parse card |
 | `js/conjugation/naqis-conjugator.js:330` | does this slot take the naṣb fatḥa on the weak letter? | `slot.marksMoodOnLastRadical` |
 | `js/conjugation/naqis-conjugator.js:341`, `:345` | does this slot drop the weak letter in the jazm, and in the command? | `slot.marksMoodOnLastRadical` |
 | `js/glossary.js:92`, `js/quiz/parse-axes.js:66`, `:112`, `test/smoke.mjs:686` | comments and an assertion message only | — |
+| `js/tips/tips.js:57` `FEM_PLURAL_SLOTS`, read at `:125` by the `nun-al-niswa` tip | did the student pick or miss a feminine-plural doer? The same two slots, but a question about the pronoun, not the ending | not an ending class; the tips unit's call |
 
 **Different from the brief:** the nāqiṣ grammar and conjugator do not read `SEEGAH_TYPES`. Nāqiṣ reads only
 `MOOD_DISTINCT_SLOTS`; `naqis-grammar.js:383` mentions the mabnī slots in a comment, and nāqiṣ keeps its own
@@ -78,7 +80,8 @@ class names.
    makes. It walks a `VerbTypeGroup`, because that is what a conjugator is registered for, so ajwaf's test covers
    `ajwafWaw` and `ajwafYa` in one call. A root-form missing from the corpus fails through `#require`, as in sālim.
 2. **`ConjugationService.withEngine(_:for:corpus:)`.** How an engine runs before its switch. It repeats `load`'s
-   three-line wiring switch, because `load` takes no engine and its file is not this unit's.
+   three-line wiring switch, because `load` takes no engine and its file is not this unit's; a `FUTURE FIX` there
+   says so.
 3. **`PronounSlot.madiEndingClass` and `.mudariEndingClass`** (`SharedGrammar.swift:178`, `:204`). The names and the
    two-enum shape the muḍāʿaf and ajwaf grammars will key their stems by.
 4. **`PronounSlot.marksMoodOnLastRadical`** (`SharedGrammar.swift:233`). The Swift name for `MOOD_DISTINCT_SLOTS`:
@@ -101,8 +104,9 @@ class names.
 
 ## Proof
 
-- **SarfCore** `swift test --package-path <worktree>/ios/Packages/SarfCore`: 234 tests in 48 suites before, **249 tests
-  in 51 suites** after, all pass. The run reports "1 known issue": it is the one `aRootFormMissingFromTheCorpusFailsTheTest`
+- **SarfCore** `swift test --package-path <worktree>/ios/Packages/SarfCore`: 234 tests in 48 suites before, **250 tests
+  in 51 suites** after, all pass (249 at `ecd31cf`; the fixes after the check add
+  `anAnswerLeftOutIsReportedAndStillCountedFromTheCorpus`). The run reports "1 known issue": it is the one `aRootFormMissingFromTheCorpusFailsTheTest`
   expects, through `withKnownIssue`.
 - **Sālim's numbers are unchanged:** 116 blocks, 11,150 words, 304 nouns, 115 citations, 15 patterns, 0 differ.
 - **Each group's corpus counts** in `corpusCounts`, counted again by a separate Python script over `golden-corpus.json`
@@ -118,8 +122,8 @@ class names.
   | nāqiṣ | 130 | 11,974 | 329 | 129 |
 
 - **SarfQuiz** `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: 45 tests in 7 suites, all pass.
-- **App tests** `ios/tools/agent-app-test.sh <worktree>`: **102 tests in 6 suites passed**, `TEST SUCCEEDED`, 78 s.
-  That run used the script from `c81e332`, which the orchestrator committed to this branch at 20:21 (it builds
+- **App tests** `ios/tools/agent-app-test.sh <worktree>`: **102 tests in 6 suites passed**, `TEST SUCCEEDED`, 78 s,
+  and again after the fixes at `20041d6`, 19 s. That first run used the script from `c81e332`, which the orchestrator committed to this branch at 20:21 (it builds
   outside `~/Desktop` and boots the simulator first). The run before it, on the old script, built the app and then
   hung at test launch until it was killed at 20:21 (exit 143, `BUILD INTERRUPTED`).
 - **Deliberate breaks**, one at a time, each put back:
@@ -139,8 +143,12 @@ class names.
   | 11 | past 3fd (مَدَّتَا) made mutaḥarrik | `thePastClassOfEverySlot`, `aPastSlotIsMutaharrikExactlyWhereItsEndingPutsASukunOnTheLastRadical` |
   | 12 | present 2fp (تَمْدُدْنَ) made muʿrab | `thePresentClassOfEverySlot`, `aPresentSlotIsMabniExactlyWhereItsEndingIsTheSameInEveryMood` |
   | 13 | 2fs made to mark its mood on the last radical | `theFiveSlotsThatMarkTheMoodOnTheLastRadical`, `theCommandMarksItsMoodOnTheLastRadicalOnlyInTheSecondMasculineSingular`, `theMoodIsOnTheLastRadicalExactlyWhereNoMoodHasASuffix` |
+  | 14 | words counted from the service's answer, not the corpus's (the checker's break 14) | `anAnswerLeftOutIsReportedAndStillCountedFromTheCorpus` |
+  | 15 | nouns counted from the service's answer | `anAnswerLeftOutIsReportedAndStillCountedFromTheCorpus` |
+  | 16 | citations counted from the service's answer | `anAnswerLeftOutIsReportedAndStillCountedFromTheCorpus` |
 
-  The first run of break 5 was caught by nothing, which is how `CorpusComparisonTests` came to be written.
+  The first run of break 5 was caught by nothing, which is how `CorpusComparisonTests` came to be written. Breaks
+  14–16 were made after the check, at `f95f24a`, each with the whole suite run and the file put back.
 
 **Not checked:** the JS was not touched, so `smoke.mjs`, `export-content.mjs --check` and a parity snapshot were not
 run. No engine reads the ending classes yet, so they are proved against the JS and the sālim endings, not against a
@@ -189,6 +197,24 @@ slot by slot. Each reader's question is answered by the Swift shape:
 | 5 | low | `MadiEndingClass` doc | "so a doubled or hollow verb unfolds": a doubled verb unfolds (مَدَدْتُ), but a hollow one shortens (قَالَ → قُلْتُ). The examples beside it are right. Only the verb is wrong. |
 | 6 | low | new test files | Several doc comments have no `Used by:` (checklist 19): `scalars`, `corpusCounts`, `OneWordReplaced`, `OneNounReplaced`, `compareMudaaf`. The older test helpers (`StubConjugator`) are the same, so this is how tests here are written, not a new slip. |
 | 7 | note | `docs/IOS_PORT_PLAN.md:429–430` | It says `MOOD_DISTINCT_SLOTS` is read by the parse card. It is not: `parse-axes.js:112` mentions it in a comment only. The card is right and the doc is stale. Docs are the orchestrator's to fix. |
+
+What the writer did with each, in `f95f24a` and `20041d6`:
+
+- Writer: 1 fixed. `anAnswerLeftOutIsReportedAndStillCountedFromTheCorpus` leaves مَدَّ and مَادّ out and expects
+  9,622 words, 101 citations and 262 nouns. Break 14 now fails it, and so do the same break for nouns and for
+  citations.
+- Writer: 2 fixed. `withEngine` has a `FUTURE FIX:` for the repeated wiring loop, and `compareEveryRootForm` one
+  for `fullTable`.
+- Writer: 3 fixed. `Used by:` now reads "before and after its group is switched to `.engine`", as the card's choice
+  says.
+- Writer: 4 fixed on the card. `tips.js:178` is in the readers table, and the `FUTURE FIX` on `mudariEndingClass`
+  names the nūn al-niswa tip beside the parse card. `tips.js:57` (`FEM_PLURAL_SLOTS`) is listed too: same two slots,
+  but its tip asks about the doer, not the ending.
+- Writer: 5 fixed. It reads "a doubled verb unfolds and a hollow one shortens".
+- Writer: 6 fixed. `scalars`, `corpusCounts`, `OneWordReplaced`, `OneNounReplaced` and `compareMudaaf` name their
+  callers. `nouns` and `citations` also say they count what the corpus holds.
+- Writer: 7 and the `agent-app-test.sh` note left alone. Both are the orchestrator's: a doc, and a script that
+  matches `max`.
 
 ### Deliberate breaks (gate 2)
 
@@ -254,13 +280,13 @@ it matches `max` and drops out on rebase.
 
 ## Leaves for later
 
-- `FUTURE FIX` on `PronounSlot.mudariEndingClass`: the parse card's iʿrāb row asks from `SarfQuiz` whether a muḍāriʿ
-  word is mabnī, so S3.2 needs a public way in. Whether that is this property made public, or a narrower public fact
-  ("does this word bear iʿrāb?"), is S3.2's call.
-- The comparison doesn't compare `fullTable`. An engine that overrides `conjugateTable` should keep a one-by-one test
-  like sālim's `aWholeChartIsItsWordsOneByOne`.
+- `FUTURE FIX` on `PronounSlot.mudariEndingClass`: the parse card's iʿrāb row and the nūn al-niswa tip ask from
+  `SarfQuiz` whether a muḍāriʿ word is mabnī, so S3.2 and the tips unit need a public way in. Whether that is this
+  property made public, or a narrower public fact ("does this word bear iʿrāb?"), is for whichever of the two is built first to decide.
+- `FUTURE FIX` on `CorpusComparison.compareEveryRootForm`: the comparison doesn't compare `fullTable`. An engine that
+  overrides `conjugateTable` should keep a one-by-one test like sālim's `aWholeChartIsItsWordsOneByOne`.
 - When lafīf gets an engine, `aGroupWithNothingBehindItRefusesAnEngine` changes, and `corpusCounts` needs a lafīf row
   once the corpus holds it. Add both to the R7-Swift list of lafīf tests.
-- `withEngine` repeats `load`'s wiring switch. If `load` ever wires by more than `engineBacking`, change both, or
-  expose `load`'s wiring in a `wiring:` change.
+- `FUTURE FIX` on `ConjugationService.withEngine`: it repeats `load`'s wiring switch. If `load` ever wires by more
+  than `engineBacking`, change both, or let `load` take the engine in a `wiring:` change and drop the loop.
 - `corpusCounts` and sālim's pins move with any lexicon edit.
