@@ -158,7 +158,7 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 |---|---|---|---|
 | Live kinds are ticked pills (*Needs the owner* 1) | the design's ticked words | no | `SetupBar.asksPanel` |
 | `SetupBarAsks` (`.liveKinds([String])` or `.nothing(line)`) is said by the screen, and Start's state follows from it. `.liveKinds([])` stops the app. | a `liveKinds` array the bar reads as empty, with the nothing line always passed; or a separate `isStartEnabled` | no | `SetupBarAsks`, `SetupBar.init` |
-| A retired kind is one paragraph, its label in semibold (`aRetiredKindsLabelIsSemibold`), so a long reason wraps under the label | a label and a reason side by side, the reason hanging | no | `SetupBar.retiredLine` |
+| A retired kind is one paragraph, its label in semibold and its reason not (`aRetiredKindsLabelIsSemiboldAndItsReasonIsNot`), so a long reason wraps under the label | a label and a reason side by side, the reason hanging | no | `SetupBar.retiredLine` |
 | The nothing line is in `wrong`, as the design has it | `ink-muted` | no | `SetupBar.asksPanel` |
 | The bar draws no border or radius; the setup bar preview's border belongs to its demo frame | the preview's border and `radius-md` | no | `SetupBar.body` |
 | An axis applies or not as a whole (`ChartScopeAxis.applies`), and its chips are disabled in place, keeping their choice (Q-06's default) | an `isEnabled` per chip; or the axis vanishes | no | `ChartScopeAxis`, `ChartScope.group` |
@@ -184,9 +184,46 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
 | Five gallery pages from one bench file (*Needs the owner* 2) | one page, cut off | the shot script's page names | `PracticeHomeBench`, the wiring |
 | Every component's previews but `ScreenTitle`'s draw the bench's samples | samples written again in each file | no | `PracticeHomeBench` |
 | Tests find a part by where its colour is drawn (`bounds(of:)`), by how much of it there is (`area(of:)`), or by drawing the view twice with only that part changed and seeing where the two differ (`difference(from:)`). The last finds each text a caller passes, and its place, even where its colour is used elsewhere in the view | exact pixels; sizes alone | no | the tests, `RenderedViewDifference` |
-| A text's weight is judged against the same word the test draws at each weight: the label's ink must be nearer the semibold word's than the caption weight's | a fixed amount of ink, which a change of font would move | no | `SetupBarTests.aRetiredKindsLabelIsSemibold` |
+| A text's weight, or a pair of quotation marks, is judged against the same text the test draws each way: the retired label's ink must be the semibold word's, the reason's the caption weight's, and the quote's marks the curly pair's, each within half the gap between the two drawings, so a third weight or mark (a bold label, `« »`) fails too | a fixed amount of ink, which a change of font would move; or only nearer the one wanted, which a bold label and guillemets pass | no | `SetupBarTests.aRetiredKindsLabelIsSemiboldAndItsReasonIsNot`, `QuoteTests.theTranslationIsBetweenCurlyQuotationMarks` |
 
 ## Proof
+
+- **After the fifth check.** The fifth checker's card is `b1449cb`. Two commits answer its finding 6, each extending
+  one test: `b06789b` and `d7b0a5b`. No test is added, so the count stays at 290. No component draws differently:
+  `git diff b1449cb..HEAD -- ios/Awzan` is empty, so the screenshots were not taken again.
+  - `b06789b` (V1): `aRetiredKindsLabelIsSemibold` is now `aRetiredKindsLabelIsSemiboldAndItsReasonIsNot`. It also
+    measures the reason's ink, drawn with its label, and judges it against the same reason drawn by the test in the
+    caption's weight and in semibold, as the label is judged. The reason measured 285.7 square points: 285.7 at the
+    caption's weight, 338.3 in semibold. The label is 78.8 (78.8 and 66.8), as before.
+  - `d7b0a5b` (V3): `theTranslationIsBetweenCurlyQuotationMarks` also measures how much the body's drawing differs
+    between an empty translation and eight spaces, where only the two marks move: 73.6 square points. The test makes
+    the same two drawings of the curly marks alone (73.6) and of the straight ones (65.3).
+  - Both tests now want the drawn ink **within half the gap** between the two drawings of the expected one, not only
+    nearer it. A bold label (91.8) is nearer semibold than the caption's weight, and guillemets (115.6) are nearer
+    curly than straight, so "nearer" passes both. Each test's `CHOICE:` says so, and one row under *Choices to veto*
+    covers both.
+
+    The numbers were measured by a calibration test that was not committed (`$TMPDIR/sprint-d3c/fix5/calibrate.log`).
+- **App tests** (`ios/tools/agent-app-test.sh`, with `-collect-test-diagnostics never`), on `d7b0a5b` as committed,
+  after the breaks: **290 tests in 43 suites passed**, `** TEST SUCCEEDED **` (`fix5/test-full.log`), and on the same
+  code before it was committed (`fix5/test-precommit.log`). The unit's ten test files still hold 51 of them.
+- **SarfCore:** 250 tests in 51 suites passed (1 known issue). **SarfQuiz:** 86 tests in 14 suites passed (1 known
+  issue). Both re-run on `d7b0a5b` (`fix5/sarfcore.log`, `fix5/sarfquiz.log`). `git diff 99391e7..HEAD --
+  ios/Packages web-prototype` is still empty. Every file is under 300 lines.
+- **The fifth check's two uncaught breaks, made again** with the checker's own replacements, one at a time on
+  `d7b0a5b`, each with the full app tests, each file put back as it was; the status was clean before the first and
+  after each (`$TMPDIR/sprint-d3c/fix5/breaks.py`, with diffs and logs in `fix5/breaks/`; the folder is
+  `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c/fix5/`). Each now fails its extended test, and only it.
+  Two of my own, one part over, check what the new `CHOICE:` comments claim:
+
+  | # | break | caught by | measured |
+  |---|---|---|---|
+  | V1 | a retired kind's reason in semibold too | `aRetiredKindsLabelIsSemiboldAndItsReasonIsNot` | reason 52.7 from the caption's weight; half the gap is 26.3 |
+  | V3 | the quote's body puts straight marks round the translation | `theTranslationIsBetweenCurlyQuotationMarks` | marks 8.2 from the curly pair; half the gap is 4.1 |
+  | G1 | a retired kind's label in bold, not semibold | `aRetiredKindsLabelIsSemiboldAndItsReasonIsNot` | label 13.0 from semibold; half the gap is 6.0 |
+  | G2 | the quote's body puts guillemets round the translation | `theTranslationIsBetweenCurlyQuotationMarks` | marks 42.0 from the curly pair; half the gap is 4.1 |
+
+**Before the fifth check:**
 
 - **After the fourth check.** The fourth checker's card is `ebfe95d`. Six commits answer its finding 5, `a149b3d` to
   `f9bb470`: five of tests, one of a comment. No component draws differently: `git diff ebfe95d..HEAD -- ios/Awzan`
@@ -389,6 +426,8 @@ Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. E
   `difference(from:)`, which the first of them adds.
 - The six commits after the fourth check one by one: only `e948bba` and `f9bb470` were built and tested. The swatch
   the new tests use lands first, in `a149b3d`.
+- `b06789b` alone: only `d7b0a5b` was built and tested. The two commits change one test file each, and neither file
+  uses the other.
 - VoiceOver, and how each combined element reads.
 - The largest Dynamic Type beyond the previews written for it; no screenshot was taken at that size, and the previews
   were not opened in Xcode's canvas.
@@ -808,9 +847,9 @@ Each break was made alone by `breaks.py`, the full app tests run, and the file p
 | N11 | the hairline over the weakest row not drawn | `aHairlinePartsTheNumbersFromTheWeakestRow` |
 | N16 | the quote's translation drawn without its quotation marks | `theTranslationIsBetweenCurlyQuotationMarks` |
 | N19 | the list's hairline inset 16pt from the left | `eachHairlineRunsTheRowsFullWidth` |
-| V1 | a retired kind's reason in semibold too, so the label is no heavier than it | **nothing** |
+| V1 | a retired kind's reason in semibold too, so the label is no heavier than it | **nothing**. Writer, since `b06789b`: `aRetiredKindsLabelIsSemiboldAndItsReasonIsNot` |
 | V2 | the hairline over the weakest row inset 16pt at each side | `aHairlinePartsTheNumbersFromTheWeakestRow` |
-| V3 | the quote's body puts straight marks round the translation (`"\(translation)"`), not `Quote.quotation`'s curly ones | **nothing** |
+| V3 | the quote's body puts straight marks round the translation (`"\(translation)"`), not `Quote.quotation`'s curly ones | **nothing**. Writer, since `d7b0a5b`: `theTranslationIsBetweenCurlyQuotationMarks` |
 
 V1 to V3 are one part over from the four above and from the writer's F1 to F4.
 
@@ -827,6 +866,10 @@ V1 to V3 are one part over from the four above and from the writer's F1 to F4.
    Each needs one small extension in the style the unit already uses. For V1, the reason's ink against the same
    reason drawn by the test in the caption's weight and in semibold, as the label's is judged. For V3, the marks the
    body draws against the same two marks drawn by the test curly and straight. **Open.**
+   Writer: fixed in `b06789b` (V1, the test renamed `aRetiredKindsLabelIsSemiboldAndItsReasonIsNot`) and `d7b0a5b`
+   (V3). Each judges the drawn ink within half the gap between the two drawings, so it is nearer the one wanted and a
+   third weight or mark fails too. Both breaks now fail their test and only it, and so do two of my own one part over,
+   a bold label and guillemets (*Proof*).
 
 **Final states.** Finding 5 is fixed. Finding 6 is open. The third pass's findings 1 to 4 stay fixed, and the first
 two passes' findings keep their final states: 1, 3, 4 and 8 fixed; 2, 5, 6 and 7 answered.
