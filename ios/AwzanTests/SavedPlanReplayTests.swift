@@ -31,6 +31,7 @@ final class SavedPlanReplayTests {
 
         let heldBack = try QuizPlan.restore(from: saved, playableTypes: model.playableTypes)
         #expect(heldBack.plan.verbTypes == [.salim])
+        // ACCEPTED TRADE-OFF: compared field by field, because only SarfQuiz can build a DroppedChoice.
         #expect(heldBack.dropped.map(\.axis) == [.verbType])
         #expect(heldBack.dropped.map(\.value) == ["mahmuz"])
 
