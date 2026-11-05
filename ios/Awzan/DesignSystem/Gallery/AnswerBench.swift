@@ -2,22 +2,27 @@
 
 import SwiftUI
 
-/// Every answer component in every state, on four gallery pages, each packed to fit
+/// Every answer component in every state, on five gallery pages, each packed to fit
 /// one screen so a screenshot shows all of it. The words are the design previews'.
 ///
-/// CHOICE: four pages, not one, because the options alone fill a screen and a
-/// screenshot does not scroll. Their ids are `answer-options`, `answer-chips`,
-/// `parse-axes` and `typed-answer`; AnswerBenchTests pins them.
+/// CHOICE: five pages, not one, because the options alone fill a screen and a
+/// screenshot does not scroll. Their ids are `answer-options`,
+/// `answer-options-arabic`, `answer-chips`, `parse-axes` and `typed-answer`;
+/// AnswerBenchTests pins them.
 ///
-/// Used by: DesignSystemGallery, as those four benches; ParseAxes' previews, for
-/// `parseRows(picks:)`.
+/// Used by: DesignSystemGallery, as those five benches; the previews of
+/// AnswerOptionButton, ParseAxes and TypedAnswerField, for their samples.
 enum AnswerBench {
     // MARK: - Options
 
-    /// شَرِبَتْ's tense, تَنْصُرُ's doer before and after Check, and a meaning question
-    /// whose particle turns `sign` once graded.
+    /// شَرِبَتْ's tense before a tap, تَنْصُرُ's doer before and after Check, and
+    /// شَرِبَتْ's tense graded with a wrong pick.
+    ///
+    /// Used by: the answer-options page, and AnswerOptionButton's previews.
     @MainActor static var options: some View {
         VStack(spacing: Midad.space2) {
+            AnswerOptionButton(english: "past (māḍī)", arabic: "فِعْل مَاضٍ", governingParticle: nil,
+                               state: .untouched, picking: .one) {}
             AnswerOptionButton(english: "he", arabic: "هُوَ", governingParticle: nil,
                                state: .untouched, picking: .many) {}
             AnswerOptionButton(english: "she", arabic: "هِيَ", governingParticle: nil,
@@ -30,19 +35,43 @@ enum AnswerBench {
                                state: .wrong, picking: .one) {}
             AnswerOptionButton(english: "you (f)", arabic: "أَنْتِ", governingParticle: nil,
                                state: .rest, picking: .many) {}
-            AnswerOptionButton(english: nil, arabic: "يُعَلِّمَا", governingParticle: "لَمْ",
-                               state: .untouched, picking: .one) {}
-            AnswerOptionButton(english: nil, arabic: "تَضْرِبَا", governingParticle: "لَمْ",
-                               state: .correct, picking: .one) {}
-            AnswerOptionButton(english: nil, arabic: "تَعْلَمْنَ", governingParticle: "لَنْ",
-                               state: .rest, picking: .one) {}
+        }
+    }
+
+    /// "they two (m) did not teach", whose options have no English: before a tap,
+    /// picked right, then picked wrong with the right one missed. The particle is ink
+    /// before the answer and `sign` in every option after it.
+    ///
+    /// Used by: the answer-options-arabic page, and AnswerOptionButton's previews.
+    @MainActor static var arabicOptions: some View {
+        VStack(spacing: Midad.space4) {
+            VStack(spacing: Midad.space2) {
+                AnswerOptionButton(english: nil, arabic: "يُعَلِّمَا", governingParticle: "لَمْ",
+                                   state: .untouched, picking: .one) {}
+                AnswerOptionButton(english: nil, arabic: "تَعْلَمْنَ", governingParticle: "لَنْ",
+                                   state: .untouched, picking: .one) {}
+            }
+            VStack(spacing: Midad.space2) {
+                AnswerOptionButton(english: nil, arabic: "يُعَلِّمَا", governingParticle: "لَمْ",
+                                   state: .correct, picking: .one) {}
+                AnswerOptionButton(english: nil, arabic: "تَعْلَمْنَ", governingParticle: "لَنْ",
+                                   state: .rest, picking: .one) {}
+            }
+            VStack(spacing: Midad.space2) {
+                AnswerOptionButton(english: nil, arabic: "أَسْتَعْلِمْ", governingParticle: "لَمْ",
+                                   state: .wrong, picking: .one) {}
+                AnswerOptionButton(english: nil, arabic: "يُعَلِّمَا", governingParticle: "لَمْ",
+                                   state: .missed, picking: .one) {}
+            }
         }
     }
 
     // MARK: - Chips and axis groups
 
     /// Answer chips on a `one` row and a `many` row before Check, every graded state,
-    /// then the chart scope's groups and a graded row with a miss.
+    /// then the chart scope's groups, a graded row that is right, and one with a miss.
+    ///
+    /// Used by: the answer-chips page.
     @MainActor static var chips: some View {
         VStack(alignment: .leading, spacing: Midad.space4) {
             FlowLayout {
@@ -72,12 +101,15 @@ enum AnswerBench {
                     Chip(ChipLabel(english: "maʿrūf"), isSelected: true, isEnabled: false) {}
                     Chip(ChipLabel(english: "majhūl"), isSelected: false, isEnabled: false) {}
                 }
+                AxisGroup("Voice", mark: .tick, level: .top) {
+                    Chip(ChipLabel(english: "maʿrūf", arabic: "مَعْلُوم"), answer: .correct, picking: .many) {}
+                    Chip(ChipLabel(english: "majhūl", arabic: "مَجْهُول"), answer: .rest, picking: .many) {}
+                }
                 AxisGroup("Who the doer can be", mark: .cross, level: .top) {
                     Chip(ChipLabel(english: "he", arabic: "هُوَ"), answer: .rest, picking: .many) {}
                     Chip(ChipLabel(english: "she", arabic: "هِيَ"), answer: .correct, picking: .many) {}
                     Chip(ChipLabel(english: "you (m)", arabic: "أَنْتَ"), answer: .missed, picking: .many) {}
                     Chip(ChipLabel(english: "you (f)", arabic: "أَنْتِ"), answer: .rest, picking: .many) {}
-                    Chip(ChipLabel(english: "we", arabic: "نَحْنُ"), answer: .rest, picking: .many) {}
                 }
             }
         }
@@ -86,6 +118,8 @@ enum AnswerBench {
     // MARK: - The parse card
 
     /// تَنْصُرُ's card before Check, with Form I, present, marfūʿ and she picked.
+    ///
+    /// Used by: the parse-axes page.
     @MainActor static var parseCard: some View {
         ParseAxes(parseRows(picks: ["I", "present", "marfu", "she"]))
     }

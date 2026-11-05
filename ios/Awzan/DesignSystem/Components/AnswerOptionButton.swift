@@ -162,43 +162,11 @@ public struct AnswerOptionButton: View {
 
 // MARK: - Previews
 
-/// شَرِبَتْ's tense with a wrong pick, then تَنْصُرُ's doer before and after Check.
+/// The gallery's two sets: with English, then Arabic only.
 @MainActor private func optionSamples() -> some View {
-    VStack(spacing: Midad.space2) {
-        AnswerOptionButton(english: "past (māḍī)", arabic: "فِعْل مَاضٍ", governingParticle: nil,
-                           state: .untouched, picking: .one) {}
-        AnswerOptionButton(english: "he", arabic: "هُوَ", governingParticle: nil,
-                           state: .untouched, picking: .many) {}
-        AnswerOptionButton(english: "she", arabic: "هِيَ", governingParticle: nil,
-                           state: .picked, picking: .many) {}
-        AnswerOptionButton(english: "she", arabic: "هِيَ", governingParticle: nil,
-                           state: .correct, picking: .many) {}
-        AnswerOptionButton(english: "you (m)", arabic: "أَنْتَ", governingParticle: nil,
-                           state: .missed, picking: .many) {}
-        AnswerOptionButton(english: "command (amr)", arabic: "فِعْل أَمْر", governingParticle: nil,
-                           state: .wrong, picking: .one) {}
-        AnswerOptionButton(english: "you (f)", arabic: "أَنْتِ", governingParticle: nil,
-                           state: .rest, picking: .many) {}
-    }
-    .frame(width: 360)
-    .padding(Midad.space4)
-    .background(Midad.ground)
-}
-
-/// A meaning question, "they two (m) did not teach": the particle is ink before the
-/// answer and `sign` in every option after it.
-@MainActor private func arabicOnlySamples() -> some View {
-    VStack(spacing: Midad.space2) {
-        AnswerOptionButton(english: nil, arabic: "يُعَلِّمَا", governingParticle: "لَمْ",
-                           state: .untouched, picking: .one) {}
-        AnswerOptionButton(english: nil, arabic: "يُعَلِّمَا", governingParticle: "لَمْ",
-                           state: .correct, picking: .one) {}
-        AnswerOptionButton(english: nil, arabic: "تَعْلَمْنَ", governingParticle: "لَنْ",
-                           state: .rest, picking: .one) {}
-        AnswerOptionButton(english: nil, arabic: "يَتَعَلَّمْنَ", governingParticle: "لَمْ",
-                           state: .missed, picking: .one) {}
-        AnswerOptionButton(english: nil, arabic: "أَسْتَعْلِمْ", governingParticle: "لَمْ",
-                           state: .wrong, picking: .one) {}
+    VStack(spacing: Midad.space4) {
+        AnswerBench.options
+        AnswerBench.arabicOptions
     }
     .frame(width: 360)
     .padding(Midad.space4)
@@ -207,22 +175,10 @@ public struct AnswerOptionButton: View {
 
 #Preview("AnswerOptionButton · every state", traits: .sizeThatFitsLayout) { optionSamples() }
 
-#Preview("AnswerOptionButton · Arabic only, with a particle", traits: .sizeThatFitsLayout) {
-    arabicOnlySamples()
-}
-
 #Preview("AnswerOptionButton · Night", traits: .sizeThatFitsLayout) {
-    VStack(spacing: 0) {
-        optionSamples()
-        arabicOnlySamples()
-    }
-    .preferredColorScheme(.dark)
+    optionSamples().preferredColorScheme(.dark)
 }
 
 #Preview("AnswerOptionButton · largest text", traits: .sizeThatFitsLayout) {
-    VStack(spacing: 0) {
-        optionSamples()
-        arabicOnlySamples()
-    }
-    .environment(\.dynamicTypeSize, .accessibility5)
+    optionSamples().environment(\.dynamicTypeSize, .accessibility5)
 }
