@@ -1,4 +1,5 @@
-// What an axis group draws: an `under` group sits 22pt in, behind a 2pt rule in `line`.
+// What an axis group draws: an `under` group sits 22pt in, behind a 2pt rule in `line` 8pt
+// from the edge; a graded row's mark; a hint under the chips.
 
 import SwiftUI
 import Testing
@@ -27,6 +28,30 @@ struct AxisGroupTests {
         // Drawn sizes are thirds of a point, so they are compared to within a hair.
         #expect(abs(under.size.width - top.size.width - 22) < 0.01)
         #expect(abs(under.size.height - top.size.height) < 0.01)
+    }
+
+    /// The rule is the 2pt from 8 to 10 points in: 8pt from the stack's edge, then the
+    /// rule, then 12pt to the label and chips.
+    @Test func theUnderRuleSitsEightPointsIn() throws {
+        let rule = try #require(try RenderedView(group(.under)).span(of: Midad.line, tolerance: 1))
+        // Drawn positions are thirds of a point, so they are compared to within a hair.
+        #expect(abs(rule.lowerBound - 8) < 0.01)
+        #expect(abs(rule.upperBound - 10) < 0.01)
+    }
+
+    /// A graded row's ✓ or ✕ is drawn at its label's far end, in its own colour.
+    @Test func aGradedGroupDrawsItsMark() throws {
+        func voice(_ mark: VerdictMark?) throws -> RenderedView {
+            try RenderedView(AxisGroup("Voice", mark: mark, level: .top) {
+                Chip(ChipLabel(english: "maʿrūf"), isSelected: true) {}
+            })
+        }
+        let unmarked = try voice(nil)
+        #expect(try voice(.tick).contains(Midad.correct))
+        #expect(!unmarked.contains(Midad.correct))
+        // A chip's light text on its dark fill passes near `wrong` at its edges, so
+        // the ✕ is found by the area it adds.
+        #expect(try voice(.cross).area(of: Midad.wrong) - unmarked.area(of: Midad.wrong) > 10)
     }
 
     @Test func aHintAddsALineUnderTheChips() throws {
