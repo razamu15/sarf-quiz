@@ -13,15 +13,16 @@ extension RenderedView {
     /// it is on without matching exact pixels.
     ///
     /// Used by: ScreenTitleTests, SetupBarTests, ChartScopeTests, StatStripTests,
-    /// DrillCardTests, QuoteTests and ListRowTests, to find where a part is drawn.
+    /// DrillCardTests, QuoteTests and ListRowTests, to find where a part in its own
+    /// colour is drawn.
     func bounds(of color: Color, tolerance: Int = 8) -> CGRect? {
         var environment = EnvironmentValues()
         environment.colorScheme = .light
         let resolved = color.resolve(in: environment)
         let target = [resolved.red, resolved.green, resolved.blue].map { Int(($0 * 255).rounded()) }
-        // FUTURE FIX, one pixel scan: `area(of:)`, `span(of:)` and `longestRun(of:)` each
-        // repeat this scan, and `span` is this rectangle's left and right. One scan should
-        // serve all four.
+        // FUTURE FIX, one pixel scan: `area(of:)`, `span(of:)`, `longestRun(of:)` and
+        // `difference(from:)` each repeat this scan, and `span` is this rectangle's left
+        // and right. One scan should serve all five.
         // One step is one pixel at the 3x the view is drawn at.
         let step: CGFloat = 1 / 3
         var found: CGRect?
