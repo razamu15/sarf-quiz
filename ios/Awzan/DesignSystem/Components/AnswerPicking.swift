@@ -6,6 +6,9 @@ import SwiftUI
 /// the question; it is never worked out from how many answers are right, so the
 /// look can't give away that a word has two answers.
 ///
+/// CHOICE: the design system has its own one-or-many, and the screen maps SarfQuiz's
+/// SelectionRule onto it, because a component takes no SarfQuiz type.
+///
 ///     one    Tense                  a tap picks, no box
 ///     many   Who the doer can be    ☐ he هُوَ   ☑ she هِيَ   and Check
 ///
@@ -20,7 +23,7 @@ public enum AnswerPicking: CaseIterable, Sendable {
     /// Whether an answer in this state shows a tick box: on a `many` set, until it
     /// is graded.
     ///
-    /// Used by: ChipRole and AnswerOptionButton.
+    /// Used by: ChipRole and AnswerOptionButton; AnswerPickingTests.
     public func showsTickBox(in state: AnswerState) -> Bool {
         switch self {
         case .one: false
@@ -32,7 +35,10 @@ public enum AnswerPicking: CaseIterable, Sendable {
     /// `one` set, and selected while picked. A graded answer takes no taps and is
     /// neither.
     ///
-    /// Used by: ChipRole and AnswerOptionButton.
+    /// CHOICE: a `many` answer is a toggle, as a checklist's box is, not the button
+    /// that says whether it is selected, as Tables' chips are.
+    ///
+    /// Used by: ChipRole and AnswerOptionButton; AnswerPickingTests.
     public func accessibilityTraits(in state: AnswerState) -> AccessibilityTraits {
         guard !state.isGraded else { return [] }
         let control: AccessibilityTraits = switch self {

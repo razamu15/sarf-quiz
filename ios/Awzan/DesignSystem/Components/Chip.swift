@@ -39,6 +39,7 @@ public struct Chip: View {
     private let role: ChipRole
     private let action: () -> Void
 
+    // CHOICE: the mark is 13pt, sized by eye to the chip's smaller box.
     @ScaledMetric(relativeTo: .footnote) private var markSize: CGFloat = 13
 
     /// A chip for choosing from a set: Tables' forms.
@@ -119,6 +120,8 @@ public struct Chip: View {
             }
         }
         .padding(.horizontal, Midad.space3)
+        // CHOICE: 40pt in both roles, the design's chip. An answer chip is a quiz
+        // control, and the quiz asks 44pt of those.
         .frame(minHeight: 40)
         .background(role.fill)
         .foregroundStyle(role.englishInk)

@@ -52,17 +52,20 @@ public struct AxisGroup<Chips: View>: View {
             column
         case .under:
             column
-                // 12pt between the rule and the chips, after the rule's own 2pt.
-                .padding(.leading, 14)
+                // 12pt between the rule and the chips, after the rule itself.
+                .padding(.leading, Self.ruleWidth + Midad.space3)
                 .overlay(alignment: .leading) {
                     Rectangle()
                         .fill(Midad.line)
-                        .frame(width: 2)
+                        .frame(width: Self.ruleWidth)
                 }
                 // 8pt between the stack's edge and the rule.
                 .padding(.leading, Midad.space2)
         }
     }
+
+    // CHOICE: the rule is 2pt, as the design draws it; no token holds a rule's width.
+    private static var ruleWidth: CGFloat { 2 }
 
     private var column: some View {
         VStack(alignment: .leading, spacing: Midad.space2) {

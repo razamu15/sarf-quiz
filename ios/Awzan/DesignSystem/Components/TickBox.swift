@@ -46,7 +46,7 @@ public struct TickBox: View {
     ///     TickBox.isTicked(for: .picked)   // true
     ///
     /// Used by: ChipRole and AnswerOptionButton, which draw the box; TickBoxTests.
-    static func isTicked(for state: AnswerState) -> Bool {
+    nonisolated static func isTicked(for state: AnswerState) -> Bool {
         state == .picked
     }
 

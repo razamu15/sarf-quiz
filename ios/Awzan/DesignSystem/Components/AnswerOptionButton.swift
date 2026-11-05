@@ -42,6 +42,8 @@ public struct AnswerOptionButton: View {
     ///   - arabic: the word, without its particle: `يُعَلِّمَا`.
     ///   - governingParticle: the particle printed before the word, لَمْ or لَنْ, or
     ///     nil where nothing governs it.
+    // CHOICE: `governingParticle` has no default, so a caller says nil, and a meaning
+    // option can't lose its particle by leaving it out.
     public init(
         english: String?,
         arabic: String,
@@ -61,7 +63,8 @@ public struct AnswerOptionButton: View {
     public var body: some View {
         Group {
             if state.isGraded {
-                // Drawn without a button, which would dim it once disabled.
+                // CHOICE: graded, the option is drawn without a button; a disabled
+                // button would dim its verdict colours.
                 face.accessibilityElement(children: .combine)
             } else {
                 Button(action: action) { face }
@@ -88,6 +91,8 @@ public struct AnswerOptionButton: View {
             if english != nil || verdict != nil {
                 HStack(alignment: .firstTextBaseline, spacing: Midad.space1) {
                     if let english {
+                        // CHOICE: `label` (13/600), the style the token names for an
+                        // option's English; the design sets it at 14/500, which no style holds.
                         Text(english.bidiIsolated)
                             .typeStyle(.label)
                             .strikethrough(state.strikesEnglish)
@@ -144,6 +149,9 @@ public struct AnswerOptionButton: View {
     /// is part of what is being asked; none where nothing governs the word.
     ///
     ///     signClusters(governingParticle: "لَمْ", state: .rest)   // [0, 1]: لَ and مْ
+    ///
+    /// CHOICE: red in every graded option, not only the right one, as the design's
+    /// graded preview reveals them all.
     ///
     /// Used by: the body, and AnswerOptionButtonTests.
     static func signClusters(governingParticle: String?, state: AnswerState) -> Set<Int> {

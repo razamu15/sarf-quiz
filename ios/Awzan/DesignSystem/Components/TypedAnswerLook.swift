@@ -21,6 +21,8 @@ public enum TypedAnswerLook: CaseIterable, Sendable {
 
     /// The look for a field with or without focus. `isRight` is nil until the
     /// answer is checked.
+    ///
+    /// Used by: TypedAnswerField; TypedAnswerLookTests.
     public static func current(isFocused: Bool, isRight: Bool?) -> TypedAnswerLook {
         switch isRight {
         case true?: .correct
@@ -30,6 +32,9 @@ public enum TypedAnswerLook: CaseIterable, Sendable {
     }
 
     /// A checked field takes no more typing.
+    ///
+    /// Used by: TypedAnswerField, which shows a checked word as text;
+    /// TypedAnswerLookTests.
     public var isChecked: Bool {
         switch self {
         case .idle, .focused: false
@@ -37,6 +42,9 @@ public enum TypedAnswerLook: CaseIterable, Sendable {
         }
     }
 
+    /// The box's background: `raised` until checked, then the verdict's soft colour.
+    ///
+    /// Used by: TypedAnswerBox; TypedAnswerLookTests.
     public var fill: Color {
         switch self {
         case .idle, .focused: Midad.raised
@@ -45,6 +53,9 @@ public enum TypedAnswerLook: CaseIterable, Sendable {
         }
     }
 
+    /// The box's 1.5pt border.
+    ///
+    /// Used by: TypedAnswerBox; TypedAnswerLookTests.
     public var borderColor: Color {
         switch self {
         case .idle: Midad.lineStrong
@@ -55,6 +66,8 @@ public enum TypedAnswerLook: CaseIterable, Sendable {
     }
 
     /// The focus ring while typing; no shadow otherwise.
+    ///
+    /// Used by: TypedAnswerBox; TypedAnswerLookTests.
     public var shadow: MidadShadow? {
         switch self {
         case .focused: .focusRing

@@ -20,6 +20,8 @@ enum ChipRole: Equatable {
     case answering(AnswerState, picking: AnswerPicking)
 
     /// The chip's background.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var fill: Color {
         switch self {
         // CHOICE: a disabled chip is never filled, chosen or not, as the design's
@@ -33,6 +35,8 @@ enum ChipRole: Equatable {
     }
 
     /// The colour of the numeral and the English.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var englishInk: Color {
         switch self {
         case .choosing(_, isEnabled: false): Midad.inkFaint
@@ -42,6 +46,8 @@ enum ChipRole: Equatable {
     }
 
     /// The colour of the Arabic.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var arabicInk: Color {
         switch self {
         case .choosing(_, isEnabled: false): Midad.inkFaint
@@ -50,6 +56,9 @@ enum ChipRole: Equatable {
         }
     }
 
+    /// The border's colour.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var borderColor: Color {
         switch self {
         case .choosing(_, isEnabled: false): Midad.lineStrong
@@ -58,6 +67,9 @@ enum ChipRole: Equatable {
         }
     }
 
+    /// The border's width and dash.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var borderStyle: StrokeStyle {
         switch self {
         // A dashed border (not a faded chip) reads as "not available".
@@ -69,6 +81,8 @@ enum ChipRole: Equatable {
 
     /// Whether the chip draws a tick box before its label: an answer on a `many`
     /// row, until graded.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var showsTickBox: Bool {
         switch self {
         case .choosing: false
@@ -77,6 +91,8 @@ enum ChipRole: Equatable {
     }
 
     /// Whether the tick box is ticked.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var isTicked: Bool {
         switch self {
         case .choosing: false
@@ -85,6 +101,8 @@ enum ChipRole: Equatable {
     }
 
     /// The ✓ or ✕ at the chip's far end, once graded.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var mark: VerdictMark? {
         switch self {
         case .choosing: nil
@@ -93,6 +111,8 @@ enum ChipRole: Equatable {
     }
 
     /// The verdict word after the label, `· missed`, drawn in the mark's colour.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var verdictText: String? {
         switch self {
         case .choosing: nil
@@ -101,6 +121,8 @@ enum ChipRole: Equatable {
     }
 
     /// A wrong pick has its numeral and English struck through.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var strikesEnglish: Bool {
         switch self {
         case .choosing: false
@@ -108,8 +130,12 @@ enum ChipRole: Equatable {
         }
     }
 
-    /// Whether the chip is a button at all. A graded answer is drawn without one,
-    /// because a disabled button is dimmed and a graded chip must keep its colours.
+    /// Whether the chip is a button at all. A graded answer is drawn without one.
+    ///
+    /// CHOICE: not a disabled button, because a disabled plain button dims its label,
+    /// and a graded chip must keep its verdict colours.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var isButton: Bool {
         switch self {
         case .choosing: true
@@ -118,6 +144,8 @@ enum ChipRole: Equatable {
     }
 
     /// Whether the button takes taps. A chip the set lacks does not.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var isEnabled: Bool {
         switch self {
         case .choosing(_, let isEnabled): isEnabled
@@ -127,6 +155,8 @@ enum ChipRole: Equatable {
 
     /// The answer's state, which the chip cross-fades between. Nil while choosing,
     /// where a change of selection is not faded.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var answerState: AnswerState? {
         switch self {
         case .choosing: nil
@@ -134,6 +164,9 @@ enum ChipRole: Equatable {
         }
     }
 
+    /// What VoiceOver says the chip is.
+    ///
+    /// Used by: Chip; ChipRoleTests.
     var accessibilityTraits: AccessibilityTraits {
         switch self {
         // VoiceOver announces whether each chip is selected.

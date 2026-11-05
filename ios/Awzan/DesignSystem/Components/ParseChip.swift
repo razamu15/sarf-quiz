@@ -23,6 +23,8 @@ public struct ParseChip {
 
     /// The chip's state, worked out from `isPicked` each time it draws: picked or
     /// untouched. A parse card's chips are not graded yet.
+    ///
+    /// Used by: ParseAxes, which draws the chip in it; ParseChipTests.
     var state: AnswerState {
         .ungraded(isPicked: isPicked)
     }

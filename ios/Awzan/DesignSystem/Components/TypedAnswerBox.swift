@@ -9,6 +9,9 @@ import SwiftUI
 ///
 ///     TypedAnswerBox(look: .wrong) { Text("يَظْهَرَ") }
 ///
+/// CHOICE: public, so the gallery draws the focused look with no keyboard over the
+/// page.
+///
 /// Used by: TypedAnswerField, the gallery's AnswerBench, and TypedAnswerFieldTests.
 public struct TypedAnswerBox<Content: View>: View {
     private let look: TypedAnswerLook

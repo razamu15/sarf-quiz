@@ -17,6 +17,9 @@ public extension View {
 
 /// Animates a change of `state` over 120ms, unless reduced motion is on.
 ///
+/// CHOICE: options and answer chips fade; a choosing chip and the typed field change
+/// at once, as the design gives them no transition.
+///
 /// Used by: `.answerCrossFade(_:)`, and AnswerCrossFadeTests.
 struct AnswerCrossFade: ViewModifier {
     let state: AnswerState?
@@ -28,7 +31,9 @@ struct AnswerCrossFade: ViewModifier {
 
     /// The fade: 120ms easing out for an answer, none for a view that is not one,
     /// and none under reduced motion.
-    static func animation(for state: AnswerState?, reduceMotion: Bool) -> Animation? {
+    ///
+    /// Used by: the body; AnswerCrossFadeTests.
+    nonisolated static func animation(for state: AnswerState?, reduceMotion: Bool) -> Animation? {
         guard state != nil, !reduceMotion else { return nil }
         return .easeOut(duration: 0.12)
     }

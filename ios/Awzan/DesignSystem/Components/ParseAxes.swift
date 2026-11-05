@@ -12,10 +12,9 @@ import SwiftUI
 ///         ParseRow("Iʿrāb", note: "select all that apply", level: .under, picking: .many, chips: […]),
 ///     ])
 ///
-/// FUTURE FIX, the graded parse card: once checked, the right rows collapse and a
-/// row with a miss stays open (the spec), or they share one Arabic line (the
-/// design). Which waits for the owner; until then this draws only the card before
-/// Check.
+/// FUTURE FIX, the graded parse card: once checked, either the right rows collapse
+/// and a row with a miss stays open (the spec), or they share one Arabic line (the
+/// design). Neither is picked, so this draws only the card before Check.
 ///
 /// Used by: the gallery's AnswerBench, and ParseAxesTests. Built for the quiz's
 /// parse question.
