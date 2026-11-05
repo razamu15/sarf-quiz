@@ -429,6 +429,104 @@ it sits, though its name says "follows its label". Where a note sits is `AxisGro
 **Final states.** Findings 1, 3, 4 and 8 are fixed. Findings 2, 5, 6 and 7 are answered: 2 on the card's *Proof*, 5
 under *Leaves for later*, 6 under *Needs the owner*, and 7 as choices on the card. None is open.
 
+### Third pass, after the rebase
+
+*On `162894b`, the branch rebased onto `99391e7`, by a checker that had not seen it before. Status before the first
+break: clean. After the last: clean. Logs, diffs and shots are in `$TMPDIR/sprint-d3c-check3/`, which is
+`/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c-check3/`.*
+
+**Gates re-run.** App tests (`agent-app-test.sh`, `-collect-test-diagnostics never`): **278 tests in 43 suites
+passed**, `** TEST SUCCEEDED **`. The unit's ten test files hold 39 of them, as the card says. SarfCore: 250 tests in
+51 suites passed (1 known issue). SarfQuiz: 86 tests in 14 suites passed (1 known issue). `git diff 99391e7..HEAD --
+ios/Packages web-prototype` is empty.
+
+**Gate 6, the files.** `unit-files.sh` against `99391e7` lists the same 27 files and the one wiring file,
+`DesignSystemGallery.swift`: the brief's list. The three commits since the last check touch `RenderedViewBounds.swift`
+(a `FUTURE FIX`), `ChartScopeChip.swift` and `PracticeHomeBench.swift` (a comment each), `ChartScopeTests.swift` (one
+test and its helper) and the card. d3a's fix round, from `495eb91` to `99391e7`, changes only `ChipRole.borderColor`,
+and comments, in the files this unit calls. Every file is under 300 lines, no file name under `ios/` repeats, the
+only imports are SwiftUI, Testing and `@testable import Awzan`, and there is no literal colour or hand-drawn shadow.
+The card matches the diff: its file table, its 39 tests, and its states table, checked against the code and the shots.
+
+**Screenshots.** All ten again on `162894b` (`shots/`), looked at against `ChartScope.html`, `SetupBar.html`,
+`StatStrip.html`, `DrillCard.html`, `bundle.css` and the two screen specs. They match, but for what the card already
+puts to the owner: the pills, the sentence-case headings, the quote's smaller Arabic and the taller Arabic lines. On
+the amr-alone page the chosen marfūʿ and maʿrūf have a mid-grey dashed border where their neighbours' is faint
+(`shots/crop-scope-off-light.png`), so *Needs the owner* 6 says what is drawn. Night uses the night tokens on all five
+pages.
+
+#### Gate 2: 17 breaks, 4 caught, 13 not
+
+I chose breaks the first two passes did not make. Each was made alone by `breaks.py`, the full app tests run, and the
+file put back with `git checkout`; the tree was clean after each (`breaks/`).
+
+| # | break | caught by |
+|---|---|---|
+| 1 | `ChartScope` passes `isSelected: chip.isSelected && axis.applies` | `aChosenChipStillShowsItsChoiceWhileItsAxisIsOff` |
+| 2 | Tense and Voice swapped in `ChartScope.body`: Iʿrāb hangs under Voice, and Tense comes last | **nothing** |
+| 3 | the count's words (`charts in scope`) not drawn | **nothing** |
+| 4 | a retired kind's line prints its reason without its label (`only one voice reachable`, no `Voice —`) | **nothing** |
+| 5 | the setup bar's heading not drawn | `theCountEndsTheHeadingsLine` |
+| 6 | the weakest question's name (`Iʿrāb`) not drawn | **nothing** |
+| 7 | each number's words (`day streak`, `this week`, `accuracy`) not drawn | **nothing** |
+| 8 | the weakest row's meter at `.heavy` | `theMeterFillsToTheAccuracy` |
+| 9 | the drill card's description not drawn | **nothing** |
+| 10 | the drill card's reason drawn above Start, not under it | **nothing** |
+| 11 | the drill card's kicker not drawn | **nothing** |
+| 12 | a list group's hairline after every row but the first: one after the last, none between the first two | **nothing** |
+| 13 | a list row's Arabic drawn before its title | **nothing** |
+| 14 | the quote's source (`Sūrat Ṭāhā 20:114`) not drawn, only its kind | **nothing** |
+| 15 | the setup bar's Start calls nothing (`action: {}`) | **nothing** |
+| 16 | the empty strip's explanation not drawn | `theEmptyStripDrawsItsTitleOverItsLine` |
+| 17 | only the first live kind drawn (`labels.prefix(1)`) | **nothing** |
+
+#### Findings
+
+1. **High. Gate 2 does not hold: 13 of 17 breaks pass every test (CHECKLIST 25).** The fix round after the first pass
+   added one test for each break that got through, and those tests catch exactly those breaks. The same break one
+   text or one part over still passes. Twelve of the thirteen change what a student sees:
+   - **A text the caller passes is not drawn** (3, 6, 7, 9, 11, 14): the first pass's finding 1 again, for the texts
+     it did not name. Each needs the test style the unit already has: the text's colour drawn with it and without it.
+   - **A retired kind's label** (4): `eachRetiredKindIsOneLine` checks the line's height and its muted ink, and the
+     reason alone fills both. D-38 and the Practice acceptance want the label and the reason printed as given.
+   - **Order and place are not pinned** (2, 10, 12, 13, 17). Five tests say more in their names than they check:
+     - `iʿrābSitsUnderTenseBehindItsRule` finds the rule, not which axis is above it, so Voice above Iʿrāb passes.
+     - `theReasonIsPrintedUnderStart` compares heights only.
+     - `aHairlineSitsBetweenRowsOnly` counts hairlines by height, so it cannot tell where they are.
+     - `theArabicFollowsTheTitle` compares the title's right edge with all the muted ink, and the subtitle under it is
+       muted and longer, so the Arabic can sit anywhere.
+     - `liveKindsAreTickedAndNothingIsSaidInWrong` asks only whether any `correct` is drawn, so one tick passes for
+       three.
+
+   Break 15 is a tap. No headless test in the app reaches a button's action, and the card says taps were not checked,
+   so it is listed, not counted against the unit. Fix: a test for each of the twelve, then the same breaks again.
+   **Open.**
+2. **Low. `SetupBar.retiredLine` has a doc comment without `Used by:` (CHECKLIST 19).** Every other documented helper
+   in the unit's code keeps one. **Open.**
+3. **Low. `ListGroup.ruleWidth`'s `CHOICE:` (1pt; no token holds a rule's width) has no row under *Choices to veto*
+   (CHECKLIST 22).** **Open.**
+4. **Low. `ChartScopeTests.areaThatDiffers` is a fifth copy of the pixel scan**, in this unit's own file, but
+   `FUTURE FIX, one pixel scan` and *Leaves for later* name only four (`bounds`, `area`, `span`, `longestRun`)
+   (CHECKLIST 23). **Open.**
+
+**Earlier findings.** Their final states hold after the rebase, with one change. Finding 6 ("choice kept" not visible)
+no longer describes the screen: d3a's fix keeps a disabled chosen chip's `select` border, so the choice is drawn, and
+*Needs the owner* 6 asks how strongly. Finding 2 is still true under the new ids: `PracticeHomeBenchTests` fails on
+`94c6835`, `ccf6c33`, `9404362` and `2453ff6` as committed, as *Proof* says.
+
+**Checklist items checked:** 1, 2, 4, 8 (finding 4), 11, 12, 13, 16, 17 (no `Codable`; the five gallery ids are
+pinned), 18, 19 (finding 2), 20 (no decision ids, slice numbers, doc references or "the JS"), 21, 22 (finding 3; every
+other `CHOICE:` has its row), 23 (finding 4), 24, 25 (finding 1), 26 to 31. Items 3, 5, 6, 7, 9, 10, 14 and 15 don't
+apply to display-only components with no JS twin.
+
+**Against the spec and the JS.** The bench's retired-kind labels and reasons are `parse-axes.js`'s word for word, and
+the nothing line is the classic Practice's `Nothing — widen the selection`. The components draw every state that
+`03-practice.md` (anatomy, D-38, D-39, acceptance) and `01-home.md` (anatomy, states, acceptance) give them; the
+screens' own parts are under *Leaves for later*. Every Arabic run beside English is isolated, and each Arabic title
+sits in its own slot.
+
+**Not checked:** the rebased commits one by one; any Dynamic Type size on a screenshot; VoiceOver.
+
 ## Wiring
 
 One `wiring: d3c` commit (`4e855f8`):
