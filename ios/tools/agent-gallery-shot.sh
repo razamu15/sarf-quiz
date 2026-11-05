@@ -1,0 +1,89 @@
+#!/bin/bash
+# Builds one worktree's app, opens the design-system gallery on the agents'
+# simulator, and saves a screenshot of it.
+#
+#   ios/tools/agent-gallery-shot.sh /abs/path/to/worktree /abs/path/out.png [light|dark] [page]
+#
+# light is Paper and dark is Night. page is what AWZAN_GALLERY shows: type,
+# colour, shadow, components (every bench), or one bench's id. Left out, they
+# are light and components.
+#
+# It holds the same lock as agent-app-test.sh from the build to the screenshot,
+# so no test run or other shot can change the screen in between, and it puts the
+# simulator's appearance back when it is done. It builds where agent-app-test.sh
+# does: the worktree's own folder in Xcode's usual DerivedData, out of ~/Desktop.
+#
+# Used by: component and screen units, for the Paper and Night screenshots on
+# their card.
+
+set -euo pipefail
+
+USAGE="usage: agent-gallery-shot.sh /abs/path/to/worktree out.png [light|dark] [page]"
+WORKTREE="${1:?$USAGE}"
+OUT="${2:?$USAGE}"
+APPEARANCE="${3:-light}"
+PAGE="${4:-components}"
+
+case "$APPEARANCE" in
+  light|dark) ;;
+  *) echo "The appearance is light or dark, not '$APPEARANCE'. $USAGE" >&2; exit 64 ;;
+esac
+
+AGENTS_SIMULATOR="0BEF86C1-E8E7-444C-85EF-6E11E0066962"   # "Awzan Agents", as in agent-app-test.sh
+LOCK="${TMPDIR:-/tmp}/awzan-agents-simulator.lock"
+BUNDLE_ID="com.awzan.Awzan"
+SETTLE_SECONDS=15
+
+# Take the lock, then run this whole script again inside it. The variable is the
+# one agent-app-test.sh sets, so neither waits on a lock its caller already holds.
+if [ -z "${AWZAN_HOLDS_SIMULATOR_LOCK:-}" ]; then
+  export AWZAN_HOLDS_SIMULATOR_LOCK=1
+  exec /usr/bin/lockf -k "$LOCK" "$0" "$@"
+fi
+
+# The gallery only exists in a Debug build.
+BUILD=(-project "$WORKTREE/ios/Awzan.xcodeproj" -scheme Awzan -configuration Debug
+       -destination "id=$AGENTS_SIMULATOR")
+xcodebuild build "${BUILD[@]}" -quiet
+APP="$(xcodebuild -showBuildSettings -json "${BUILD[@]}" 2> /dev/null | python3 -c '
+import json, sys
+app = [e["buildSettings"] for e in json.load(sys.stdin) if e["target"] == "Awzan"][0]
+print(app["TARGET_BUILD_DIR"] + "/" + app["WRAPPER_NAME"])')"
+
+# Boots the simulator if nothing has yet, and waits until it is ready.
+xcrun simctl bootstatus "$AGENTS_SIMULATOR" -b > /dev/null
+xcrun simctl install "$AGENTS_SIMULATOR" "$APP"
+
+SHOTS="$(mktemp -d)"
+APPEARANCE_BEFORE="$(xcrun simctl ui "$AGENTS_SIMULATOR" appearance)"
+trap 'xcrun simctl ui "$AGENTS_SIMULATOR" appearance "$APPEARANCE_BEFORE"; rm -rf "$SHOTS"' EXIT
+xcrun simctl ui "$AGENTS_SIMULATOR" appearance "$APPEARANCE"
+
+# simctl prints "com.awzan.Awzan: <pid>".
+LAUNCHED="$(SIMCTL_CHILD_AWZAN_GALLERY="$PAGE" \
+  xcrun simctl launch --terminate-running-process "$AGENTS_SIMULATOR" "$BUNDLE_ID")"
+APP_PID="${LAUNCHED##*: }"
+
+# The frame is ready when two screenshots a second apart are the same: the launch
+# animation and the first layout are over.
+sleep 2
+xcrun simctl io "$AGENTS_SIMULATOR" screenshot "$SHOTS/before.png" > /dev/null 2>&1
+for _ in $(seq "$SETTLE_SECONDS"); do
+  sleep 1
+  xcrun simctl io "$AGENTS_SIMULATOR" screenshot "$SHOTS/after.png" > /dev/null 2>&1
+  if cmp -s "$SHOTS/before.png" "$SHOTS/after.png"; then
+    # A gallery that crashed leaves a still home screen, which would pass as settled.
+    if ! kill -0 "$APP_PID" 2> /dev/null; then
+      echo "The app quit before the screenshot. Is AWZAN_GALLERY=$PAGE a page the gallery knows?" >&2
+      exit 1
+    fi
+    mkdir -p "$(dirname "$OUT")"
+    mv "$SHOTS/after.png" "$OUT"
+    echo "$OUT ($APPEARANCE, $PAGE)"
+    exit 0
+  fi
+  mv "$SHOTS/after.png" "$SHOTS/before.png"
+done
+
+echo "The screen was still changing after $SETTLE_SECONDS seconds; no screenshot saved." >&2
+exit 1

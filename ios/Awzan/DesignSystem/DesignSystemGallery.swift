@@ -24,7 +24,8 @@ struct DesignSystemGallery: View {
     /// `type`, `colour` or `shadow`, `components` for every bench, or one bench's
     /// id. With it unset, everything shows.
     ///
-    /// Used for taking screenshots from the command line:
+    /// Used for taking screenshots from the command line, as
+    /// `ios/tools/agent-gallery-shot.sh` does:
     ///
     /// ```
     /// SIMCTL_CHILD_AWZAN_GALLERY=components xcrun simctl launch \
