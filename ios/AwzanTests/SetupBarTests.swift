@@ -108,6 +108,9 @@ struct SetupBarTests {
 
     /// A retired kind's label is semibold, heavier than its reason: its ink is nearer
     /// the same word drawn in semibold than in the caption's own weight.
+    ///
+    /// CHOICE: a weight is judged against the same word drawn here at each weight, not
+    /// against a fixed amount of ink, which a change of font would move.
     @Test func aRetiredKindsLabelIsSemibold() throws {
         // With no reason, only the label differs, and where the dash after it sits.
         let labelInk = try bar(retired: [RetiredQuestionKind("Voice", reason: "")]).area(of: Midad.inkMuted)
