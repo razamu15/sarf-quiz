@@ -50,6 +50,15 @@ struct WordPoolTests {
         #expect(made.contents == .chartCells(firstOpenCells))
     }
 
+    /// The pool keeps the service its words came from, so a builder can write
+    /// another cell of the drawn verb: تَنْصُرُ, نصر in Form I, present, she.
+    @Test func aPoolKeepsTheServiceItsWordsCameFrom() throws {
+        let made = try pool(firstOpenPlan, holding: .chartCells(firstOpenCells))
+        let nasara = try #require(try LexiconService.load().root(forKey: "نصر"), "نصر is not in the lexicon")
+        let present = ConjugationSpec(root: nasara, form: .i, shape: .mudariMalumRaf)
+        #expect(made.conjugation.conjugate(present, slot: .p3fs) == "تَنْصُرُ")
+    }
+
     /// A pool draws from the plan's charts, never a list of its own.
     @Test func itsChartsAreItsPlans() throws {
         let made = try pool(firstOpenPlan, holding: .chartCells(firstOpenCells))
