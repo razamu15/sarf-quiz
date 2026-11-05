@@ -1,0 +1,56 @@
+// What the More tab shows: the student's settings, the fonts' licences and the
+// app's version.
+
+import Foundation
+
+/// The settings rows, read from the settings table, and the one way to change
+/// them; the licences and the version, read from the app's bundle.
+///
+///     model.settingRows.map(\.title)              →   ["Appearance", "Default quiz length"]
+///     model.choose(night, for: appearanceRow)     // settings[.appearance] is now .night
+///     model.version                               →   0.1 (1)
+///
+/// It holds no state of its own. A row is read from the settings each time the
+/// screen draws, so what it shows is always what is saved.
+///
+/// Used by: RootView (makes one for the More tab), the More screen and its
+/// sections.
+@MainActor
+struct MoreModel {
+    let settings: Settings
+    /// Nil when the bundle does not record one.
+    let version: AppVersion?
+    /// Every bundled font family, with the licence that ships beside it.
+    let licences = FontLicence.bundled
+    /// Where the licence texts are read from.
+    private let bundle: Bundle
+
+    init(settings: Settings, bundle: Bundle) {
+        self.settings = settings
+        self.bundle = bundle
+        version = AppVersion(infoDictionary: bundle.infoDictionary)
+    }
+
+    // CHOICE: every user setting is a Study row. A setting that belongs in
+    // another section would say so on its entry.
+
+    /// One row per `user` setting, in the order the settings table lists them.
+    /// A new user setting is a new row here with no change to the screen.
+    var settingRows: [SettingRow] {
+        Settings.entries.filter { $0.audience == .user }.map { entry in
+            SettingRow(setting: entry, options: entry.options, selected: entry.currentOption(in: settings))
+        }
+    }
+
+    /// Saves a row's new value. Appearance takes effect at once: RootView reads
+    /// it as it draws.
+    func choose(_ option: SettingOption, for row: SettingRow) {
+        row.setting.choose(option, in: settings)
+    }
+
+    /// The licence as it ships, or nil if the file is missing from the bundle.
+    func text(of licence: FontLicence) -> String? {
+        guard let url = bundle.url(forResource: licence.licenceFile, withExtension: nil) else { return nil }
+        return try? String(contentsOf: url, encoding: .utf8)
+    }
+}
