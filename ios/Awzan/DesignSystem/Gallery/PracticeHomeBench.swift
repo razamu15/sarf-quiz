@@ -147,4 +147,48 @@ enum PracticeHomeBench {
             Segment("endless", english: "∞"),
         ]
     }
+
+    // MARK: - Stat strip
+
+    /// Home's title, then the stat strip with a weakest question, without one, and
+    /// before the first drill.
+    ///
+    /// Used by: the stat-strip page.
+    @MainActor static var statStripPage: some View {
+        VStack(alignment: .leading, spacing: Midad.space4) {
+            ScreenTitle("Sarf Quiz", arabic: "الصَّرْف")
+            statsWithWeakest
+            statsWithoutWeakest
+            statsBeforeTheFirstDrill
+        }
+    }
+
+    /// The design's sample history: 5, 86, 71%, and Iʿrāb at 58% of 40 answers.
+    ///
+    /// Used by: the stat-strip page, and StatStrip's previews.
+    @MainActor static var statsWithWeakest: some View {
+        StatStrip(streak: StatFigure("5", label: "day streak"),
+                  thisWeek: StatFigure("86", label: "this week"),
+                  accuracy: StatFigure("71%", label: "accuracy"),
+                  weakest: WeakestQuestion(heading: "Weakest question", question: "Iʿrāb",
+                                           accuracyText: "58% of 40 answers", accuracy: 0.58))
+    }
+
+    /// History, but no question with enough answers to name the weakest.
+    ///
+    /// Used by: the stat-strip page, and StatStrip's previews.
+    @MainActor static var statsWithoutWeakest: some View {
+        StatStrip(streak: StatFigure("1", label: "day streak"),
+                  thisWeek: StatFigure("12", label: "this week"),
+                  accuracy: StatFigure("64%", label: "accuracy"),
+                  weakest: nil)
+    }
+
+    /// Before the first drill.
+    ///
+    /// Used by: the stat-strip page, and StatStrip's previews.
+    @MainActor static var statsBeforeTheFirstDrill: some View {
+        StatStrip(noHistory: "No drills yet",
+                  explanation: "Your streak, your accuracy and what to work on show up here.")
+    }
 }
