@@ -208,25 +208,44 @@ struct AjwafEngineTests {
     // MARK: What the tables answer
 
     /// Form I's maʿlūm depends on the bāb, and without one there is no word, not a
-    /// default. The passive needs none.
+    /// default. The passive needs none, in either tense.
     @Test func formIWithoutABabHasNoActiveWord() {
         let unrecorded = testRoot("قول", .ajwafWaw, forms: [.i: true], bab: nil)
         for slot in PronounSlot.allCases {
             #expect(service.conjugate(ConjugationSpec(root: unrecorded, form: .i, shape: .madiMalum), slot: slot) == nil, "\(slot)")
             #expect(service.conjugate(ConjugationSpec(root: unrecorded, form: .i, shape: .mudariMalumRaf), slot: slot) == nil, "\(slot)")
         }
-        #expect(service.conjugate(ConjugationSpec(root: unrecorded, form: .i, shape: shape(.madi, .majhul, nil)), slot: .p3ms) != nil)
         #expect(service.conjugate(ConjugationSpec(root: unrecorded, form: .i, shape: shape(.amr, .malum, nil)), slot: .p2ms) == nil)
+        let wrong = passiveProblems(unrecorded)
+        #expect(wrong.isEmpty, "\(wrong)")
     }
 
     /// A bāb the tables have no stems for gives no active word: it is not read as
-    /// one of the three they have.
+    /// one of the three they have. The passive is the same as for any bāb.
     @Test func aBabWithNoStemsHasNoActiveWord() {
         for bab in [Bab.ia, .uu, .ii] {
             let sample = testRoot("قول", .ajwafWaw, forms: [.i: true], bab: bab)
             #expect(service.conjugate(ConjugationSpec(root: sample, form: .i, shape: .madiMalum), slot: .p3ms) == nil, "\(bab)")
             #expect(service.conjugate(ConjugationSpec(root: sample, form: .i, shape: .mudariMalumRaf), slot: .p3ms) == nil, "\(bab)")
-            #expect(service.conjugate(ConjugationSpec(root: sample, form: .i, shape: shape(.madi, .majhul, nil)), slot: .p3ms) != nil, "\(bab)")
+            let wrong = passiveProblems(sample)
+            #expect(wrong.isEmpty, "\(bab): \(wrong)")
+        }
+    }
+
+    /// One line for each majhūl word of a قول root in Form I, past or present, that
+    /// the engine doesn't build as typed. Typed for this port; the corpus agrees.
+    ///
+    /// Used by: formIWithoutABabHasNoActiveWord, aBabWithNoStemsHasNoActiveWord.
+    private func passiveProblems(_ root: Root) -> [String] {
+        let typed: [(ChartShape, PronounSlot, String)] = [
+            (shape(.madi, .majhul, nil), .p3ms, "قِيلَ"),
+            (shape(.madi, .majhul, nil), .p1s, "قِلْتُ"),
+            (shape(.mudari, .majhul, .raf), .p3ms, "يُقَالُ"),
+            (shape(.mudari, .majhul, .jazm), .p3ms, "يُقَلْ"),
+        ]
+        return typed.compactMap { shape, slot, expected in
+            let got = service.conjugate(ConjugationSpec(root: root, form: .i, shape: shape), slot: slot)
+            return scalars(got) == scalars(Templates.norm(expected)) ? nil : "\(shape) \(slot): \(got ?? "nil") ≠ \(expected)"
         }
     }
 
