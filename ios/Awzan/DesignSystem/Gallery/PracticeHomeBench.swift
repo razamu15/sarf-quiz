@@ -191,4 +191,37 @@ enum PracticeHomeBench {
         StatStrip(noHistory: "No drills yet",
                   explanation: "Your streak, your accuracy and what to work on show up here.")
     }
+
+    // MARK: - Drill cards
+
+    /// The hero drill ready to start, and one that cannot.
+    ///
+    /// Used by: the drill-card page.
+    @MainActor static var drillCardPage: some View {
+        VStack(spacing: Midad.space4) {
+            weakVerbsDrill
+            drillThatCannotStart
+        }
+    }
+
+    /// The design's hero: Weak verbs, picked up where it was left.
+    ///
+    /// Used by: the drill-card page, and DrillCard's previews.
+    @MainActor static var weakVerbsDrill: some View {
+        DrillCard(kicker: "Pick up where you left off", title: "Weak verbs", arabic: "مُعْتَلّ",
+                  description: "Hollow, defective and assimilated, mixed.",
+                  length: "5 words", quizType: "Parse the word",
+                  startLabel: "Start", startDisabledReason: nil) {}
+    }
+
+    /// A first run's hero that cannot build its words. The reason is sample text.
+    ///
+    /// Used by: the drill-card page, and DrillCard's previews.
+    @MainActor static var drillThatCannotStart: some View {
+        DrillCard(kicker: "Start here", title: "Sound verbs", arabic: "سَالِم",
+                  description: "No weak letters — the foundation.",
+                  length: "5 words", quizType: "Parse the word",
+                  startLabel: "Start",
+                  startDisabledReason: "No sound verb can be drawn for this drill.") {}
+    }
 }
