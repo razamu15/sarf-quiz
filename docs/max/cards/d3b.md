@@ -325,7 +325,10 @@ phone smaller than an iPhone 17 Pro. The pixel tests run in Paper only. The tint
 cluster's line height (d3-0's `SignText`), so on the second diff line it reaches about 2pt past the note's rule. In
 Night, the 14% scrim barely shows over the dark ground, as the design's does. This round I made only u7. I did not
 make the checker's other breaks again: no component changed, and the round only adds one test. SarfCore and
-SarfQuiz were not run again: `git diff 2742c56..HEAD -- ios/Packages web-prototype` is still empty.
+SarfQuiz were not run again: `git diff 2742c56..HEAD -- ios/Packages web-prototype` is still empty. No test checks
+which count each mark sits beside (the checker's v5, finding 23). One `VerdictMark` sets both a count's glyph and its
+colour, so swapping the glyphs alone means writing in a second mark. The swap a slip would make, `score(.cross,
+right)`, swaps the colours too, and the count tests catch it.
 
 ## Checker found
 
