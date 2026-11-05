@@ -23,6 +23,9 @@ struct WithEngineTests {
 
     /// What the corpus holds for each group: the numbers its engine's parity
     /// test must reach with no difference.
+    ///
+    /// Used by: theStandInTriedForAnyGroupMatchesTheCorpus and
+    /// theEngineTriedAnswersItsGroupAndNothingElseChanges.
     private let corpusCounts: [VerbTypeGroup: Counts] = [
         .salim:  Counts(blocks: 116, words: 11_150, nouns: 304, citations: 115),
         .mahmuz: Counts(blocks: 39,  words: 3_588,  nouns: 98,  citations: 38),

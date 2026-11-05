@@ -4,12 +4,18 @@ import Foundation
 import Testing
 @testable import SarfCore
 
-/// The corpus stand-in with one chart word replaced.
+/// The corpus stand-in with one chart word replaced. A nil replacement leaves
+/// the word out.
+///
+/// Used by: aWrongWordIsReportedAndNothingElse,
+/// aWrongPastThirdPersonIsReportedInTheCitationToo,
+/// theSameWordWithItsMarksInAnotherOrderIsReported and
+/// anAnswerLeftOutIsReportedAndStillCountedFromTheCorpus.
 private struct OneWordReplaced: VerbTypeConjugator {
     let standIn: CorpusConjugator
     let spec: ConjugationSpec
     let slot: PronounSlot
-    let replacement: String
+    let replacement: String?
 
     func conjugate(_ spec: ConjugationSpec, slot: PronounSlot) -> String? {
         if spec == self.spec && slot == self.slot { return replacement }
@@ -25,13 +31,17 @@ private struct OneWordReplaced: VerbTypeConjugator {
     }
 }
 
-/// The corpus stand-in with one derived noun replaced.
+/// The corpus stand-in with one derived noun replaced. A nil replacement leaves
+/// the noun out.
+///
+/// Used by: aWrongNounIsReportedAndNothingElse and
+/// anAnswerLeftOutIsReportedAndStillCountedFromTheCorpus.
 private struct OneNounReplaced: VerbTypeConjugator {
     let standIn: CorpusConjugator
     let rootKey: String
     let form: VerbForm
     let type: DerivedNounType
-    let replacement: String
+    let replacement: String?
 
     func conjugate(_ spec: ConjugationSpec, slot: PronounSlot) -> String? {
         standIn.conjugate(spec, slot: slot)
@@ -60,6 +70,8 @@ struct CorpusComparisonTests {
     }
 
     /// Every muḍāʿaf root-form compared, through a service whose muḍāʿaf engine is `engine`.
+    ///
+    /// Used by: every test in this suite but the missing root-form one.
     private func compareMudaaf(_ engine: any VerbTypeConjugator) throws -> CorpusComparison {
         let service = try ConjugationService.withEngine(engine, for: .mudaaf, corpus: corpus)
         var comparison = CorpusComparison()
@@ -89,6 +101,22 @@ struct CorpusComparisonTests {
         let comparison = try compareMudaaf(OneNounReplaced(
             standIn: CorpusConjugator(corpus: corpus), rootKey: "مدد", form: .i, type: .ismFail, replacement: "خَطَأ"))
         #expect(comparison.problems == ["مدد i ismFail"])
+    }
+
+    /// مَدَّ and مَادّ left out: each is reported, and the counts are still what
+    /// the corpus holds, not what the engine answered.
+    @Test func anAnswerLeftOutIsReportedAndStillCountedFromTheCorpus() throws {
+        let spec = ConjugationSpec(root: madd, form: .i, shape: .madiMalum)
+        let noWord = try compareMudaaf(OneWordReplaced(
+            standIn: CorpusConjugator(corpus: corpus), spec: spec, slot: .p3ms, replacement: nil))
+        #expect(noWord.problems == ["مدد i madi malum nil p3ms", "مدد i citation"])
+        #expect(noWord.words == 9_622)
+        #expect(noWord.citations == 101)
+
+        let noNoun = try compareMudaaf(OneNounReplaced(
+            standIn: CorpusConjugator(corpus: corpus), rootKey: "مدد", form: .i, type: .ismFail, replacement: nil))
+        #expect(noNoun.problems == ["مدد i ismFail"])
+        #expect(noNoun.nouns == 262)
     }
 
     /// مَدَّا with its shadda and fatḥa swapped is the same word to `String ==`,

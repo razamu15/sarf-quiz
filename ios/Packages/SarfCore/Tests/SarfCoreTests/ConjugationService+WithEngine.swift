@@ -13,12 +13,15 @@ extension ConjugationService {
     /// service refuses to build.
     ///
     /// Used by: WithEngineTests, CorpusComparisonTests, and each engine's parity
-    /// test until its group is switched to `.engine`.
+    /// test, before and after its group is switched to `.engine`.
+    ///
+    /// FUTURE FIX: the loop below repeats `load`'s wiring, because `load` takes
+    /// no engine. If `load` ever wires by more than `engineBacking`, change both,
+    /// or let `load` take the engine and drop this loop.
     static func withEngine(_ engine: any VerbTypeConjugator, for group: VerbTypeGroup,
                            corpus: GoldenCorpus) throws -> ConjugationService {
         let standIn = CorpusConjugator(corpus: corpus)
         var conjugators: [VerbTypeGroup: any VerbTypeConjugator] = [:]
-        // The same wiring as `load`, which has no way to take an engine.
         for other in VerbTypeGroup.allCases {
             switch engineBacking(for: other) {
             case .engine:  conjugators[other] = engines[other]

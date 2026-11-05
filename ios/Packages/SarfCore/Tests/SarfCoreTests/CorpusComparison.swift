@@ -5,6 +5,8 @@ import Testing
 
 /// Compared scalar by scalar, not with `String ==`, which would call two orders
 /// of a letter's marks the same word.
+///
+/// Used by: CorpusComparison.compare, for every word, noun and citation.
 private func scalars(_ text: String?) -> [UInt32]? {
     text.map { $0.unicodeScalars.map(\.value) }
 }
@@ -23,7 +25,9 @@ struct CorpusComparison {
     var blocks = 0
     /// Chart words the corpus holds. A cell it leaves empty is still compared.
     var words = 0
+    /// Derived nouns the corpus holds.
     var nouns = 0
+    /// Citations the corpus holds.
     var citations = 0
     /// One line per answer that differs, naming the block and the cell.
     var problems: [String] = []
@@ -59,6 +63,10 @@ struct CorpusComparison {
     ///
     /// Used by: SalimParityTests, WithEngineTests, CorpusComparisonTests, each
     /// engine's parity test.
+    ///
+    /// FUTURE FIX: `fullTable` isn't compared, only one word at a time. An engine
+    /// that overrides `conjugateTable` needs its own test that a whole chart is
+    /// its words one by one, as sālim's `aWholeChartIsItsWordsOneByOne` is.
     mutating func compareEveryRootForm(of group: VerbTypeGroup, service: ConjugationService,
                                        lexicon: LexiconService, corpus: GoldenCorpus) throws {
         for root in lexicon.roots where root.verbType.group == group {
