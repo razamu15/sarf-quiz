@@ -182,7 +182,8 @@ building, and they pin every row of both registries against the JS:
 - `ParseAxisRuleTests`: the five rows in card order; each one's selection rule, live rule with its reason word for
   word, and draw requirement; each counts as its own axis.
 - `QuestionRuleTests`: one rule per kind but parse; each one's live rule and reason; each counts only its own pool's
-  facts; each counts as its own category.
+  facts; each counts as its own category; a rule for parse stops when its category is read (an exit test, so it runs
+  under `swift test` on the Mac only).
 - `RelevanceTests`: a parse card and another session tick and retire in the same shape; a row dropped for the session
   says so.
 - `QuestionCountTests`: a count carries its unit.
@@ -364,7 +365,12 @@ pool. None of these is a student's mistake. Each is a mistake in the code.
 - **A pool's contents don't fit its plan:** a `.derived` plan holding `.chartCells`. Only the internal init can make
   one; the walk can't.
 - **A question rule for `parse`:** it already stops when its `judgementCategory` is read. `QuestionRule.all` has none,
-  and `oneRuleForEachKindButTheParseCard` keeps it so.
+  and `oneRuleForEachKindButTheParseCard` keeps it so. `aParseRuleStopsWhenItsCategoryIsRead` checks that it stops.
+
+Each stop needs an exit test of its own, written like that one: `await #expect(processExitsWith: .failure) { … }`,
+inside `#if os(macOS)`, because the iOS simulator has no exit tests. Without one, a silent default in place of the
+stop passes every other test. The closure can't capture anything, so it makes its rule or pool itself. The first case
+needs a way to hand relevance a wrong rule, because `QuestionRule.all` is fixed; S3.3 decides how.
 
 ---
 
