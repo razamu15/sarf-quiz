@@ -1,0 +1,251 @@
+# d3c · the Practice and Home components
+
+*Branch `u/d3c` · base `495eb91` · kind: Component · merged at `<commit>` (I fill this in at merge)*
+
+## Needs the owner
+
+1. **The live kinds are ticked pills, as the brief says; the design ticks plain labels.** The setup bar's preview,
+   screenshots 09 and 10 and `bundle.css` all draw `✓ Form  ✓ Tense` as bare ticked words (`.sq-kind`, 13/600), and the
+   CSS says why: *"the ticked kinds were pills, and a pill indents its own text, so the panel had three different left
+   edges and two line rhythms."* The brief asks for "live kinds as ✓ pills", and d3-0's `Pill(isTicked:)` was built for
+   it, so that is what is drawn. Which do you want?
+   - **pills (built):** `Pill(label, isTicked: true)` in a wrapping row, 30pt high, on `fill`. The kinds read as tags.
+   - **the design's ticked words:** a ✓ in `correct` and the label in `label` ink, on the reasons' left edge, 18pt a line.
+     The panel is about 12pt shorter for each line of kinds. It is one `case` in `SetupBar.asksPanel`, and `SetupBarTests` keeps passing.
+2. **Five lines in `DesignSystemGallery.swift`, not one.** The components fill five screens and a gallery screenshot
+   does not scroll, so `PracticeHomeBench` has five pages, as d3a's bench did: `chart-scope`, `setup-bar`, `stat-strip`,
+   `drill-card`, `list-and-quote`. The other way is one page with four fifths of it cut off in the screenshot.
+3. **Thirteen sizes the design uses have no type style**, so each takes the nearest token, with a `CHOICE:` where it is
+   set (the token files are generated, so a new style is yours):
+
+   | where | the design | built with |
+   |---|---|---|
+   | setup bar's count | 17/22 · 700 | `headline` 17/24 · 600 |
+   | chart scope's count | 14/20 · 700 | `label` 13/18 · 600 |
+   | a retired kind's reason · a list row's line | 13/18 · 400 | `caption` 12/16 · 500 |
+   | stat numbers, and `No drills yet` | 28/32 · 600 | `numeral` 32/38 · 600 |
+   | the weakest question's name | 15/20 · 600 | `headline` 17/24 · 600 |
+   | the drill card's title | serif 26/32 · 500 | `screenTitle` 30/36 · 500 |
+   | the drill card's Arabic · the screen title's Arabic | 28/40 · 30/36 | `arabicTitle` 28/50 |
+   | a list row's Arabic | 21/30 | `arabicBody` 21/36 |
+   | the quote's Arabic | 26/48 | `arabicBody` 21/36, whose token names the quote |
+   | the quote's translation | serif italic 17/24 | `reading` 19/26, whose token names it |
+
+   The quote is the visible one: its Arabic is 21pt where the design's is 26. The token's note and the CSS disagree, as
+   they did for the pill in d3-0.
+4. **"This setup asks" and "Weakest question" are in sentence case**, as section labels (13/600, `ink-muted`). The
+   design sets both in tracked capitals at 10pt, but `tokens.json` says *"Sentence case everywhere; no tracked
+   capitals"*, the glossary's writing rules say the same, and no style holds 10pt. Say if you want the capitals back.
+5. **The Arabic line height makes rows taller than the design** (d3-0's open item 6). A list row with Arabic is about
+   76pt where the design's is 66, because Scheherazade's own line at 21pt is taller than `arabicBody`'s 36. A row
+   without Arabic is the design's 64. The drill card's title line is likewise taller. The fix is in `TypeStyle`.
+
+## What it is
+
+The pieces the Practice and Home screens are built from, all in plain values and closures. **ChartScope** is the three
+chart axes in d3a's `AxisStack` and `AxisGroup`: Tense, Iʿrāb under it, Voice with the amr's hint, and the count; an axis
+that cannot apply disables its chips in place, Q-06's default. **SetupBar** is what a setup asks, how many to play, and
+Start, which follows from `SetupBarAsks`. **StatStrip** shows three numbers and the weakest question, or one line before
+any history. **DrillCard**, **Quote**, **ListRow** in a **ListGroup**, and **ScreenTitle** finish Home. The quiz-type cards
+and Results' pieces are screen sections, not built here.
+
+## Picture
+
+```
+ChartScope(tense:mood:voice:count:countLabel:)
+  └ AxisStack (d3a)
+      ├ AxisGroup(label, note, hint, level: .top)   ◄─ ChartScopeAxis(_:note:hint:applies:chips:)  Tense
+      ├ AxisGroup(…, level: .under)                 ◄─ ChartScopeAxis                              Iʿrāb
+      ├ AxisGroup(…, level: .top)                   ◄─ ChartScopeAxis                              Voice
+      │     └ Chip(chip.label, isSelected: chip.isSelected, isEnabled: axis.applies)  ◄─ ChartScopeChip(_:isSelected:action:)
+      └ count · countLabel                          "2 of 9" "charts in scope"
+
+SetupBar<Length>(heading:count:countLabel:asks:retired:lengthLabel:lengths:length:startLabel:start:)
+  ├ SectionLabel(heading) ……………… count countLabel          "This setup asks"  "≈ 1,400" "words"
+  ├ asks: SetupBarAsks  .liveKinds([String]) → Pill(label, isTicked: true) …   .nothing(line) → line in `wrong`
+  ├ retired: [RetiredQuestionKind(_:reason:)] → "**Voice** — only one voice reachable"
+  ├ ─ hairline ─  SectionLabel(lengthLabel) ……… SegmentedRow(lengths, selection: $length, size: .small)  (d3-0)
+  └ Button(startLabel).midadPrimary  .disabled(!asks.canStart)
+
+StatStrip(streak:thisWeek:accuracy:weakest:)  ─┐
+StatStrip(noHistory:explanation:)             ─┴► content: StatStripContent  .history(…, weakest: WeakestQuestion?) · .noHistory(title, explanation)
+  StatFigure(_ figure:, label:) ×3 in equal columns · WeakestQuestion(heading:question:accuracyText:accuracy:) → Meter(accuracy, .light) (d3-0)
+
+DrillCard(kicker:title:arabic:description:length:quizType:startLabel:startDisabledReason:start:)
+  └ kicker · title + Arabic · description · Pill(length) Pill(quizType) (d3-0) · Start · Hint(reason) (d3-0)
+
+ListGroup { ListRow(_:arabic:subtitle:action:) … }   hairline between rows (Group(subviews:))
+Quote(arabic:translation:sourceKind:source:)          Quote.quotation(_:) adds “ ”
+ScreenTitle(_:arabic:)
+
+Gallery/PracticeHomeBench ── DesignSystemGallery.benches (wiring): chart-scope · setup-bar · stat-strip · drill-card · list-and-quote
+```
+
+## Builds on
+
+From d3a: `AxisStack`, `AxisGroup` (the brief's "AxisRow"), `AxisLevel`, and `ChipRole`'s disabled chosen chip (raised,
+dashed, not filled: d3a's choice row 11, now built on by the Iʿrāb group). From d3-0: `Pill` (with `isTicked`), `Meter`
+and `MeterWeight.light`, `Hint`, `SectionLabel`, `SegmentedRow` at `.small`, `MidadButtonStyle.midadPrimary`, and
+`MidadShadow.raised` and `.sheet`. From earlier: `Chip`, `ChipLabel`, `FlowLayout`, `TypeStyle`, the `Midad` tokens,
+`String.bidiIsolated`, `GalleryBench`, and the test helper `RenderedView` with its `area(of:)`.
+
+## Files
+
+| file | owns | used by |
+|---|---|---|
+| `Components/ScreenTitle.swift` | the tab title, with an optional Arabic slot | the bench; next Home and Practice |
+| `Components/ChartScopeChip.swift` | one axis value: label, chosen, tap | `ChartScopeAxis`, `ChartScope` |
+| `Components/ChartScopeAxis.swift` | one axis: label, note, hint, `applies`, chips | `ChartScope` |
+| `Components/ChartScope.swift` | the three axes and the count | the bench; next Practice |
+| `Components/SetupBarAsks.swift` | `.liveKinds` or `.nothing`; `canStart` | `SetupBar` |
+| `Components/RetiredQuestionKind.swift` | a retired kind's label and reason | `SetupBar` |
+| `Components/SetupBar.swift` | the asks panel, the length row, Start | the bench; next Practice |
+| `Components/StatFigure.swift` | one number and its words | `StatStrip` |
+| `Components/WeakestQuestion.swift` | the weakest row's heading, name, text and fraction | `StatStrip` |
+| `Components/StatStripContent.swift` | the strip's two states (internal) | `StatStrip`, `StatStripTests` |
+| `Components/StatStrip.swift` | the stats card in both states | the bench; next Home |
+| `Components/DrillCard.swift` | the hero drill card | the bench; next Home |
+| `Components/Quote.swift` | the quote; `quotation(_:)` | the bench; next Home |
+| `Components/ListRow.swift` | one row; `minHeight` | `ListGroup`'s callers; next Home and More |
+| `Components/ListGroup.swift` | the bordered group and its hairlines; the Tables `FUTURE FIX` | the bench; next Home and More |
+| `Gallery/PracticeHomeBench.swift` | five gallery pages and every sample | `DesignSystemGallery`; every component's previews but `ScreenTitle`'s |
+| `DesignSystemGallery.swift` *(wiring)* | five bench lines | the gallery |
+| `AwzanTests/RenderedViewBounds.swift` | `RenderedView.bounds(of:)`: where a colour is drawn | the tests below |
+| `AwzanTests/ScreenTitleTests`, `ChartScopeTests`, `SetupBarAsksTests`, `SetupBarTests`, `StatStripTests`, `DrillCardTests`, `QuoteTests`, `ListRowTests`, `ListGroupTests`, `PracticeHomeBenchTests` | one per thing tested | app tests |
+
+Paths are under `ios/Awzan/DesignSystem/` unless they start with `AwzanTests`. Every file is under 300 lines.
+
+## Read these first
+
+- `SetupBarAsks` and `SetupBar.asksPanel`: one value decides the ticks, the nothing line and Start, so they cannot
+  disagree. The pill-or-tick question (*Needs the owner* 1) is the `.liveKinds` case.
+- `ChartScopeAxis.applies` and `ChartScope.group(_:level:)`: an axis applies or not as a whole, and its chips are
+  disabled in place with their choice kept.
+- `StatStrip`'s two inits and `StatStripContent`: the empty state replaces it all, and the weakest row is drawn only
+  when the screen passes one.
+- `ListGroup.body`: the hairline between rows, from `Group(subviews:)`, and the `FUTURE FIX` for Tables' rows.
+
+## For this kind of unit
+
+| component | init | every state it draws |
+|---|---|---|
+| `ScreenTitle` | `ScreenTitle(_ title: String, arabic: String? = nil)` | English alone (`Practice`) · English and Arabic in `ink-muted` after it (`Sarf Quiz الصَّرْف`) |
+| `ChartScope` | `ChartScope(tense: ChartScopeAxis, mood: ChartScopeAxis, voice: ChartScopeAxis, count: String, countLabel: String)`; `ChartScopeAxis(_ label:, note:, hint:, applies: Bool, chips: [ChartScopeChip])`; `ChartScopeChip(_ label: ChipLabel, isSelected:, action:)` | every axis applying (chosen chips filled) · Iʿrāb that cannot apply (`needs the muḍāriʿ`, chips dashed and faint, choice kept) · Voice that cannot apply, with the amr's hint under it · Iʿrāb always under Tense behind its 2pt rule · `N of 9 charts in scope` |
+| `SetupBar` | `SetupBar(heading:count:countLabel:asks: SetupBarAsks, retired: [RetiredQuestionKind], lengthLabel:lengths: [Segment<Length>], length: Binding<Length>, startLabel:start:)` | asking: heading and count on one line, each live kind a ticked pill, each retired kind a line `**label** — reason`, Start enabled · nothing: `Nothing in scope`, the nothing line in `wrong`, every reason, Start disabled at full size · the small length row under a hairline in both · raised, casting `.sheet` |
+| `StatStrip` | `StatStrip(streak: StatFigure, thisWeek: StatFigure, accuracy: StatFigure, weakest: WeakestQuestion?)`; `StatStrip(noHistory: String, explanation: String)` | three numbers in equal columns with the weakest row (hairline, heading, name, `58% of 40 answers`, light meter) · three numbers alone (`weakest: nil`) · before any history: `No drills yet` and its line. No button, no chevron. |
+| `DrillCard` | `DrillCard(kicker:title:arabic:description:length:quizType:startLabel:startDisabledReason: String?, start:)` | ready (Start filled) · cannot start (Start disabled, the reason under it) |
+| `Quote` | `Quote(arabic:translation:sourceKind:source:)` | one centred block: Arabic, “translation”, **kind** · source; a long quote wraps. No box. |
+| `ListRow` | `ListRow(_ title: String, arabic: String? = nil, subtitle: String, action:)` | with Arabic · without · always a chevron in `ink-faint`; at least 64pt |
+| `ListGroup` | `ListGroup { rows }` | one row · several, with a 1pt `line` hairline between each two and none after the last |
+
+## Choices to veto
+
+| the choice | instead it could | built on? | where |
+|---|---|---|---|
+| Live kinds are ticked pills (*Needs the owner* 1) | the design's ticked words | no | `SetupBar.asksPanel` |
+| `SetupBarAsks` (`.liveKinds([String])` or `.nothing(line)`) is said by the screen, and Start's state follows from it. `.liveKinds([])` stops the app. | a `liveKinds` array the bar reads as empty, with the nothing line always passed; or a separate `isStartEnabled` | no | `SetupBarAsks`, `SetupBar.init` |
+| A retired kind is one paragraph, its label in semibold (checked on the screenshot), so a long reason wraps under the label | a label and a reason side by side, the reason hanging | no | `SetupBar.retiredLine` |
+| The nothing line is in `wrong`, as the design has it | `ink-muted` | no | `SetupBar.asksPanel` |
+| The bar draws no border or radius; the setup bar preview's border belongs to its demo frame | the preview's border and `radius-md` | no | `SetupBar.body` |
+| An axis applies or not as a whole (`ChartScopeAxis.applies`), and its chips are disabled in place, keeping their choice (Q-06's default) | an `isEnabled` per chip; or the axis vanishes | no | `ChartScopeAxis`, `ChartScope.group` |
+| The Iʿrāb axis is passed as `mood:`, after the plan's `moods`; its label is the text `Iʿrāb` | `irab:` | no | `ChartScope.init` |
+| A chart axis's note and hint have no default, as `ParseRow`'s note has none | `= nil` | no | `ChartScopeAxis.init` |
+| Each count is two strings the screen words (`2 of 9` · `charts in scope`; `≈ 1,400` · `words`) | numbers, with the words here | no | `ChartScope`, `SetupBar` |
+| `StatStrip` has two inits over an internal `StatStripContent`; the empty state cannot carry a weakest row | one public enum the screen builds | no | `StatStrip`, `StatStripContent` |
+| `WeakestQuestion` takes its accuracy twice, as text and as the meter's fraction, both from the screen | a percentage and a count, formatted here | no | `WeakestQuestion` |
+| The two pills are named `length` and `quizType`, so the length always comes first | `pills: [String]` | no | `DrillCard.init` |
+| The drill card takes `startDisabledReason: String?` with no default, for the spec's "Start disabled, one line saying why" | no disabled state until a preset can fail | no | `DrillCard.init` |
+| The quote adds the curly quotation marks; `quotes.json` keeps bare text | the screen passes them | no | `Quote.quotation` |
+| The quote's source kind is in ink and bold, joined to the source by ` · `, as the design draws it (the JS joins with a space) | a space; colour only | no | `Quote.body` |
+| The quote's fields are `sourceKind` and `source`, as `quotes.json` names them (`kind`, `source`) | `source` and `reference` | no | `Quote.init` |
+| A list group is our own bordered box, not SwiftUI's `List` (plan Appendix B's default) | `List` with `.insetGrouped` | the More screen will | `ListGroup` |
+| The hairline runs the row's full width, as the CSS draws it | inset to the text, as iOS lists do | no | `ListGroup.body` |
+| A list row's subtitle is required, as every row in Home and More has a line under it | `String?` | no | `ListRow.init` |
+| A row is at least 64pt, the design's, and takes the tap across its width | 44pt | no | `ListRow.minHeight` |
+| The tracked-capital labels are sentence-case section labels (*Needs the owner* 4) | capitals and tracking on `caption` | no | `SetupBar`, `StatStrip` |
+| The nearest type style where the design's size has none (*Needs the owner* 3) | new styles in `tokens.json` | no | each `CHOICE:` |
+| The design's own 6pt between the panel's lines and between pills | `space1` or `space2` | no | `SetupBar`, `DrillCard` |
+| Five gallery pages from one bench file (*Needs the owner* 2) | one page, cut off | the shot script's page names | `PracticeHomeBench`, the wiring |
+| Every component's previews but `ScreenTitle`'s draw the bench's samples | samples written again in each file | no | `PracticeHomeBench` |
+| Tests find a part by where its colour is drawn (`bounds(of:)`) or by how much of it there is (`area(of:)`) | exact pixels; sizes alone | no | the tests |
+
+## Proof
+
+- **App tests** (`ios/tools/agent-app-test.sh`, with `-collect-test-diagnostics never`), on the code as committed:
+  **257 tests in 43 suites passed**, `** TEST SUCCEEDED **` (`$TMPDIR/sprint-d3c/test-final.log`). The base had 226 tests in
+  33 suites; the 31 tests in 10 suites are this unit's. The only Swift warning any of this unit's builds showed is in
+  `Features/Tables/ChartPickersSection.swift`, which this unit does not touch.
+- **SarfCore:** 250 tests in 51 suites passed (1 known issue). **SarfQuiz:** 86 tests in 14 suites passed (1 known
+  issue) (`$TMPDIR/sprint-d3c/sarfcore.log`, `sarfquiz.log`). `git diff 495eb91..HEAD -- ios/Packages web-prototype` is
+  empty.
+- **Every commit builds:** each component commit was built for testing on its own (`xcodebuild build-for-testing`,
+  generic simulator) before it was made; the three commits after them (tests, doc comments, `CHOICE:` comments) were
+  run in full.
+- **Three breaks of my own**, made together and put back (`$TMPDIR/sprint-d3c/selfbreaks.log`): the streak and this
+  week swapped in the strip's body, the two pills swapped, and Voice drawn `.under`. Each failed its own test
+  (`theNumbersStandInThreeEqualColumnsInOrder`, `theLengthsPillComesFirst`, `iʿrābSitsUnderTenseBehindItsRule`). The
+  first two tests were added for that, in `e0121db`.
+- **Screenshots**, looked at against `ChartScope.html`, `SetupBar.html`, `StatStrip.html`, `DrillCard.html`,
+  `Quote.html`, `HomeScreen.html`, `PracticeScreen.html` and screenshots 01, 09, 10, 15 and 18. All are in
+  `$TMPDIR/sprint-d3c/shots/final/`, which is `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-d3c/shots/final/`. They
+  were taken on `3c97f01` with the wiring; the commits after it change only tests and comments.
+  - `chart-scope-light.png`, `-dark.png`: Practice's title; the default setup's scope (māḍī and muḍāriʿ chosen,
+    Iʿrāb `of the muḍāriʿ` under its rule, `2 of 9 charts in scope`); the amr alone (Iʿrāb `needs the muḍāriʿ` and
+    Voice dashed and faint in place, the amr's hint, `1 of 9`). They match screenshot 10 and `ChartScope.html`.
+  - `setup-bar-light.png`, `-dark.png`: asking (heading and `≈ 1,400 words` on one line, three ticked pills, two
+    reasons, Start filled) and nothing (`Nothing in scope`, the nothing line, three reasons, Start disabled at full
+    size). They match `SetupBar.html` and screenshot 09 but for the pills and the sentence-case heading (*Needs the
+    owner* 1 and 4). The reasons' labels are semibold, which I zoomed in to check.
+  - `stat-strip-light.png`, `-dark.png`: `Sarf Quiz الصَّرْف`; the strip with Iʿrāb at 58% of 40 and its meter; three
+    numbers alone; `No drills yet`. They match `StatStrip.html` and screenshots 01 and 15, without *Drill it* (Q-04).
+  - `drill-card-light.png`, `-dark.png`: Weak verbs ready, and Sound verbs with Start disabled and its reason. They
+    match `DrillCard.html` and screenshot 01.
+  - `list-and-quote-light.png`, `-dark.png`: the two other drills in one group with a hairline between, a settings
+    row without Arabic in its own group, and the quote. They match `DrillCard.html`'s list and `Quote.html`, with the
+    quote's Arabic smaller (*Needs the owner* 3).
+
+**Not checked:**
+- Taps in the running app: the gallery's pages are static, so no chip, length, Start or row was tapped.
+- VoiceOver, and how each combined element reads.
+- The largest Dynamic Type beyond the previews written for it; no screenshot was taken at that size, and the previews
+  were not opened in Xcode's canvas.
+- Tabular figures: the numbers use `numeral`, whose figures are tabular, but no test measures them.
+- The setup bar's `.sheet` shadow, except by eye on the screenshots. The tests draw Paper only; Night is seen on the
+  screenshots alone.
+- That `.liveKinds([])` stops the app: an exit test cannot run on the simulator.
+
+## Checker found
+
+*Written by the checker.*
+
+## Wiring
+
+One `wiring: d3c` commit (`98f7fa6`):
+
+```diff
+@@ -18,6 +18,11 @@ struct DesignSystemGallery: View {
+         GalleryBench(id: "answer-chips", title: "Answer chips · axis groups") { AnswerBench.chips },
+         GalleryBench(id: "parse-axes", title: "The parse card") { AnswerBench.parseCard },
+         GalleryBench(id: "typed-answer", title: "The typed answer") { AnswerBench.typedAnswer },
++        GalleryBench(id: "chart-scope", title: "Practice · chart scope") { PracticeHomeBench.chartScopePage },
++        GalleryBench(id: "setup-bar", title: "Practice · setup bar") { PracticeHomeBench.setupBarPage },
++        GalleryBench(id: "stat-strip", title: "Home · stat strip") { PracticeHomeBench.statStripPage },
++        GalleryBench(id: "drill-card", title: "Home · drill cards") { PracticeHomeBench.drillCardPage },
++        GalleryBench(id: "list-and-quote", title: "Home · list and quote") { PracticeHomeBench.listAndQuotePage },
+     ]
+```
+
+## Leaves for later
+
+- **The Practice screen** makes the three `ChartScopeAxis` values from its draft each time it draws: Iʿrāb applies only
+  with the muḍāriʿ in the draft (its note then `of the muḍāriʿ`, else `needs the muḍāriʿ`), Voice not with the amr
+  alone (with the hint). It words the counts (`N of 9`; `≈ N words` for Parse the word, `questions` for the rest;
+  `Nothing` · `in scope`), and builds `SetupBarAsks` and the retired kinds from the rule registry, printed as given.
+  It pins the bar above the tab bar.
+- **The Home screen** makes the strip's two states, the weakest row only past about 20 answers (D-48), and records
+  Q-08 (accuracy mixes recognition and production) as an `ACCEPTED TRADE-OFF:` in its model. Q-04 (*Drill it*) and
+  Q-05 (the hero's kicker) are still open; the drill card's Start reason is for a preset that cannot build.
+- `FUTURE FIX, Tables' result rows` (`ListGroup`): swap `VerbResultsSection`'s private row and box for `ListGroup` once
+  `ListRow` can lead with an Arabic title.
+- The open items this unit meets again, already named: `FUTURE FIX, Arabic line height` (rows and the drill card's
+  title are taller than the design) and `FUTURE FIX, segment accessibility label` (`∞` is read as "infinity").
