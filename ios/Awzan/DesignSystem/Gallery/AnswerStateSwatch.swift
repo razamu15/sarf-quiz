@@ -6,6 +6,9 @@ import SwiftUI
 /// text colours, with `she هِيَ` as the text. Not a component: the real option and
 /// chip draw the same look at their own sizes.
 ///
+/// CHOICE: its own file in Gallery/, so the bench and AnswerState's previews draw
+/// the same swatch.
+///
 /// Used by: SharedPiecesBench, and AnswerState's previews through `table`.
 struct AnswerStateSwatch: View {
     let state: AnswerState

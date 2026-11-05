@@ -4,7 +4,10 @@ import SwiftUI
 
 /// How heavy a meter is drawn: its height and the colour of its filled part.
 ///
-/// Used by: Meter, and MeterTests.
+/// CHOICE: it lives beside Meter, the one view that reads it, as RootTileSize
+/// lives beside RootTiles.
+///
+/// Used by: Meter, and MeterWeightTests.
 public enum MeterWeight: CaseIterable, Sendable {
     /// 4pt in `inkMuted`: under a title, such as Home's weakest question.
     case light

@@ -5,6 +5,9 @@ import SwiftUI
 /// A tick or a cross, drawn in `correct` or `wrong`. The mark is never the only
 /// signal: a fill, a border or a word goes with it.
 ///
+/// CHOICE: one type for every ✓ and ✕ in the app, carrying its own colour, so a
+/// tick can never be drawn in `wrong`.
+///
 /// Used by: AnswerState, for a graded option's or chip's mark; SectionLabel, for a
 /// parse row's verdict; Pill, for its tick.
 public enum VerdictMark: CaseIterable, Sendable {

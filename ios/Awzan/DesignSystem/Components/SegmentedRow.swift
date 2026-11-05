@@ -31,7 +31,11 @@ public struct Segment<Value: Hashable>: Identifiable {
 
 /// The two sizes of a segmented row.
 ///
-/// Used by: SegmentedRow, and SegmentedRowTests.
+/// CHOICE: it lives beside SegmentedRow, the one view that reads it, as
+/// RootTileSize does. The sizes are the design's own numbers, not rounded to the
+/// spacing scale.
+///
+/// Used by: SegmentedRow; SegmentedRowSizeTests and SegmentedRowTests.
 public enum SegmentedRowSize: CaseIterable, Sendable {
     /// A control the screen is built around: Tables' tense row. Fills the width.
     case regular
@@ -48,6 +52,7 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
 
     var segmentSidePadding: CGFloat {
         switch self {
+        // CHOICE: a regular segment has the design's 8pt sides, Tables' rows included.
         case .regular: Midad.space2
         case .small: 11
         }
@@ -79,6 +84,17 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
 /// A fixed set of values with one selected. The selection is a `Binding`, since
 /// the screen owns the one selected value. The selected segment is raised on its
 /// track.
+///
+/// FUTURE FIX, segment accessibility label: a segment is read by its English, so
+/// `∞` is read as "infinity" where the design says "Endless". Give `Segment` a
+/// spoken name.
+///
+/// FUTURE FIX, Arabic line height: a segment with Arabic is 39pt, not 38, because
+/// the font's own line at 19pt is taller than `arabicLabel`'s 30pt line. Laying an
+/// Arabic style out at its line height, as CSS does, belongs in TypeStyle.
+///
+/// Used by: Tables' tense, voice and mood rows, the gallery's benches, and
+/// SegmentedRowTests.
 public struct SegmentedRow<Value: Hashable>: View {
     private let segments: [Segment<Value>]
     @Binding private var selection: Value
@@ -98,6 +114,8 @@ public struct SegmentedRow<Value: Hashable>: View {
                 Button { selection = segment.value } label: {
                     HStack(spacing: 6) {
                         Text(segment.english.bidiIsolated)
+                            // CHOICE: `label` (13/600) at both sizes. The design sets a
+                            // small segment at 14pt, which no type style holds.
                             .typeStyle(.label)
                         if let arabic = segment.arabic {
                             Text(arabic.bidiIsolated)
@@ -113,7 +131,7 @@ public struct SegmentedRow<Value: Hashable>: View {
                         if isSelected { shape.strokeBorder(Midad.lineStrong, lineWidth: 1) }
                     }
                     .midadShadow(isSelected ? .raised : nil, in: shape)
-                    // The whole segment takes the tap, not only its text.
+                    // CHOICE: the whole segment takes the tap, not only its text.
                     .contentShape(shape)
                 }
                 .buttonStyle(.plain)

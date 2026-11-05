@@ -4,6 +4,9 @@ import SwiftUI
 
 /// How the marked letters are shown.
 ///
+/// CHOICE: the tint is a style SignText draws, so the typed-answer diff does not
+/// draw its own highlight. It lives beside SignText, the one view that reads it.
+///
 /// Used by: SignText.
 public enum SignStyle: CaseIterable, Sendable {
     /// The letters turn `sign`: the governing particle in a meaning option, لَمْ.
@@ -13,7 +16,8 @@ public enum SignStyle: CaseIterable, Sendable {
     case lettersOnTint
 }
 
-/// One stretch of the text, marked or not.
+/// One stretch of the text, marked or not. It lives beside SignText, which builds
+/// it.
 ///
 /// Used by: SignText, which builds them and draws them, and SignTextTests.
 public struct SignRun: Equatable, Sendable {
@@ -38,6 +42,9 @@ public struct SignText: View {
     private let style: TypeStyle
     private let signStyle: SignStyle
 
+    /// CHOICE: the clusters to mark are a set of offsets, not ranges, so a diff passes
+    /// one index and a particle passes its two.
+    ///
     /// - Parameters:
     ///   - marking: the clusters to mark, counted from 0 at the start of the text:
     ///     يَظْهَرُ is يَ ظْ هَ رُ, so `[3]` marks رُ.

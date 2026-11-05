@@ -6,6 +6,9 @@ import SwiftUI
 /// a state's look is the same on both; the fill of `picked` and `rest`, the text
 /// colours and the shadow are not.
 ///
+/// CHOICE: it lives beside AnswerState, the one type that reads it, as
+/// RootTileSize lives beside RootTiles.
+///
 /// Used by: AnswerState's look, and the gallery's AnswerStateSwatch.
 public enum AnswerSurface: CaseIterable, Sendable {
     /// A full-width answer option: `فِعْل مَاضٍ`, English leading, Arabic trailing.
@@ -15,7 +18,9 @@ public enum AnswerSurface: CaseIterable, Sendable {
 }
 
 /// One answer's state, worked out each time the view draws, never stored. Colour is
-/// never the only signal: every graded state also has a mark, a word or a strike.
+/// never the only signal: a right answer has a ✓, a missed one also the word
+/// `missed` and a dashed border, and a wrong pick a ✕ and a strike. `rest` is only
+/// dimmed.
 ///
 /// تَنْصُرُ is هِيَ and أَنْتَ. Pick only هِيَ and Check: هِيَ is `correct`, أَنْتَ is
 /// `missed`, and هُوَ is `rest`.
@@ -71,6 +76,8 @@ public enum AnswerState: CaseIterable, Sendable {
 
     // MARK: - The look
 
+    /// The answer's background: `correctSoft` once picked right, `wrongSoft` once
+    /// picked wrong.
     public func fill(on surface: AnswerSurface) -> Color {
         switch (self, surface) {
         case (.untouched, _): Midad.raised
@@ -88,6 +95,8 @@ public enum AnswerState: CaseIterable, Sendable {
         }
     }
 
+    /// The border's colour: `select` while picked, `correct` or `wrong` once graded,
+    /// the faint `line` at rest.
     public var borderColor: Color {
         switch self {
         case .untouched: Midad.lineStrong
