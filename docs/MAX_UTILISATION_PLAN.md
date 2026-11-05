@@ -8,7 +8,8 @@
 > `IOS_PORT_PLAN.md` still says what each chunk contains. This plan changes only how fast the work goes and who
 > writes it. The other plans and docs are left as they are until the last day of the sprint.
 >
-> **Status: waiting for your go-ahead.** Written 2026-11-04. Every number in it was measured that day.
+> **Status: running.** Approved 2026-11-04 with all three of my picks. Wave 0 merged that night; Wave 1 is next.
+> Where everything stands is in `docs/max/TRACKER.md`.
 >
 > **How to read it.** *The idea* and *How you keep up with the code* take about ten minutes, and they are the
 > heart of it. *Decisions for you* needs your answers. *The waves* is the schedule. The appendix is reference.
@@ -187,6 +188,7 @@ waits for the walkthrough, and nothing expires.
 | **Component** | one file in `DesignSystem/Components/`, a `#Preview` per state, a gallery bench file | `WordBar`, `Chip` | the card's table of each component's init and states, then the gallery in Paper and Night | ~10 min |
 | **Screen** | `<X>Model` · `<X>Screen` · sections named after the screen · `<X>Wording` · model tests | Tables | the card's "the screen asks / answered by" table, the screenshots, and the main path driven by you | ~20 min |
 | **Prep** (mine) | whatever Wave 0 sets up | — | a card, like any unit. The checker reads it too. | ~15 min |
+| **Fix** | the files of the unit it fixes | that unit | its card, which names what you asked for | ~10 min |
 
 **Engines get three extra rules.**
 
@@ -219,8 +221,8 @@ No person is involved in these. A unit that fails one does not merge.
 5. **Screens:** every control tapped, screenshots in Paper and Night, and each line of the spec's acceptance
    checklist matched to a screenshot or marked "not yet".
 6. **The checker reads the diff.** It checks the unit against `CHECKLIST.md` item by item, against the spec, and
-   against the JS for a literal port. It checks that the card matches the diff. A script checks that the unit
-   changed no file outside its list.
+   against the JS for a literal port. It checks that the card matches the diff. A script lists every file the unit
+   changed, and the checker compares that list with the brief's.
 
 ---
 
@@ -258,7 +260,8 @@ A wave starts when the wave before it has merged. Some units also wait for anoth
 
 ### Wave 0 · Set up — day 1
 
-**First,** S2.1 is committed to `main`, with its doc edits. **Then** I cut `max` from it. No agent starts before both.
+**First,** S2.1 is committed on its own branch, with its doc edits. **Then** I cut `max` from it. No agent starts
+before both. (`main` stays put until you say go: ledger row 7.)
 
 **You:**
 
@@ -472,6 +475,7 @@ Only I edit these, at merge. An agent's `wiring:` commit proposes the change.
 | Generated | `roots.json` · `golden-corpus.json` · the token files, colour assets and `generate-tokens.mjs` |
 | App wiring | `AppModel.swift` · `RootView.swift` · `AwzanApp.swift` · `AppRoot.swift` · the settings files · `DesignSystemGallery.swift` |
 | Build | `project.pbxproj` · both `Package.swift` files |
+| Sprint tools | everything in `ios/tools/` · `docs/max/MAP.md`, `TRACKER.md`, `LEDGER.md` |
 | Docs | everything under `docs/` and `product-spec/`, except `docs/max/cards/` and `docs/audit/` |
 
 Two engine switches also break tests, and I fix those at merge. Muḍāʿaf's switch breaks `CorpusLoaderTests`, and
@@ -517,8 +521,9 @@ Open items from the notes you have read, now placed in a unit's brief.
 
 Four agents measured the remaining work on 2026-11-04 and edited nothing. Three reviewers then read this plan.
 
-- **Baselines.** SarfCore: 234 tests pass. SarfQuiz: 8 pass. JS smoke: 502 of 502. A cold package build in a new
-  worktree takes about 15 s for SarfCore and 8 s for SarfQuiz. The cold app build is not measured yet.
+- **Baselines.** SarfCore: 234 tests pass. SarfQuiz: 8 pass on `main`, 45 with S2.1. JS smoke: 502 of 502. A cold
+  package build in a new worktree takes about 15 s for SarfCore and 8 s for SarfQuiz. A cold app build and test,
+  measured in Wave 0: 78 s.
 - **Adding a Swift file never edits the project file**, because the project uses synchronized folders. That is what
   makes parallel agents safe.
 - **About a dozen "Builds on" entries in `IOS_PORT_PLAN.md` are wrong.** These change the order:

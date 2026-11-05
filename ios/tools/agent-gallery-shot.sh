@@ -32,8 +32,8 @@ case "$APPEARANCE" in
   *) echo "The appearance is light or dark, not '$APPEARANCE'. $USAGE" >&2; exit 64 ;;
 esac
 
-AGENTS_SIMULATOR="0BEF86C1-E8E7-444C-85EF-6E11E0066962"   # "Awzan Agents", as in agent-app-test.sh
-LOCK="${TMPDIR:-/tmp}/awzan-agents-simulator.lock"
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+source "$(dirname "$SELF")/agent-simulator.sh"
 BUNDLE_ID="com.awzan.Awzan"
 SETTLE_SECONDS=15
 
@@ -41,7 +41,7 @@ SETTLE_SECONDS=15
 # one agent-app-test.sh sets, so neither waits on a lock its caller already holds.
 if [ -z "${AWZAN_HOLDS_SIMULATOR_LOCK:-}" ]; then
   export AWZAN_HOLDS_SIMULATOR_LOCK=1
-  exec /usr/bin/lockf -k "$LOCK" "$0" "$@"
+  exec /usr/bin/lockf -k -t "$AGENTS_SIMULATOR_LOCK_WAIT" "$AGENTS_SIMULATOR_LOCK" /bin/bash "$SELF" "$@"
 fi
 
 # The gallery only exists in a Debug build.

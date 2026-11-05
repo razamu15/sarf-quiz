@@ -20,14 +20,12 @@ FAILED=0
 pass() { echo "ok    $*"; }
 fail() { echo "FAIL  $*" >&2; FAILED=1; }
 
-# 1 · It waits for the lock. A TMPDIR of its own gives this test a lock that no
-# other run takes, so nobody else is held up.
-PRIVATE_TMP="$SCRATCH/tmp"
-mkdir "$PRIVATE_TMP"
-/usr/bin/lockf -k "$PRIVATE_TMP/awzan-agents-simulator.lock" sleep 60 &
+# 1 · It waits for the lock. A lock of its own means no other run is held up.
+PRIVATE_LOCK="$SCRATCH/awzan-agents-simulator.lock"
+/usr/bin/lockf -k "$PRIVATE_LOCK" sleep 60 &
 HOLDER=$!
 sleep 1
-env -u AWZAN_HOLDS_SIMULATOR_LOCK TMPDIR="$PRIVATE_TMP" \
+env -u AWZAN_HOLDS_SIMULATOR_LOCK AWZAN_AGENTS_SIMULATOR_LOCK="$PRIVATE_LOCK" \
   "$SHOT" "$WORKTREE" "$SCRATCH/never.png" > "$SCRATCH/lock.log" 2>&1 &
 WAITER=$!
 sleep 3

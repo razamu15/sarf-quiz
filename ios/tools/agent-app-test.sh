@@ -3,25 +3,25 @@
 #
 #   ios/tools/agent-app-test.sh /abs/path/to/worktree [extra xcodebuild args]
 #
-# Every agent's app tests go through here, so two runs never share the simulator
-# and nobody touches the booted iPhone 17 Pro. Each worktree builds into its own
-# folder in Xcode's usual DerivedData, keyed by the project's path. Build output
-# must stay out of ~/Desktop: the simulator cannot read there without a macOS
-# permission prompt, and the test runner hangs waiting for it.
+# A run waits its turn for the simulator (up to 25 minutes), then builds and
+# tests. A cold build and test took 78 s on 2026-11-04. Each worktree builds into
+# its own folder in Xcode's usual DerivedData, keyed by the project's path. Build
+# output must stay out of ~/Desktop: the simulator cannot read there without a
+# macOS permission prompt, and the test runner hangs waiting for it.
 #
-# Used by: every sprint unit's gate 1 (docs/max/BRIEF.md).
+# Used by: every sprint agent's app-test run.
 
 set -euo pipefail
 
-WORKTREE="${1:?usage: agent-app-test.sh /abs/path/to/worktree [xcodebuild args]}"
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+source "$(dirname "$SELF")/agent-simulator.sh"
 
-AGENTS_SIMULATOR="0BEF86C1-E8E7-444C-85EF-6E11E0066962"   # "Awzan Agents", iPhone 17 Pro, iOS 26.5
-LOCK="${TMPDIR:-/tmp}/awzan-agents-simulator.lock"
+WORKTREE="${1:?usage: agent-app-test.sh /abs/path/to/worktree [xcodebuild args]}"
 
 # Take the lock first, then run the rest of this script while holding it.
 if [ -z "${AWZAN_HOLDS_SIMULATOR_LOCK:-}" ]; then
   export AWZAN_HOLDS_SIMULATOR_LOCK=1
-  exec /usr/bin/lockf -k "$LOCK" "$0" "$@"
+  exec /usr/bin/lockf -k -t "$AGENTS_SIMULATOR_LOCK_WAIT" "$AGENTS_SIMULATOR_LOCK" /bin/bash "$SELF" "$@"
 fi
 shift
 

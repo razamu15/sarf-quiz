@@ -4,69 +4,74 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-| What | Why it waits | Holds up |
+| # | What | Holds up |
 |---|---|---|
-| Read the **Question and Answer skeleton** | it is a new shape, and every saved answer stores it | S2.2–2.3 |
-| Read ledger rows 1–7 (all "built on") | S2.2 onwards build on them | nothing yet; S2.2–2.3 at the latest |
+| 1 | **Read the Question and Answer skeleton**: `docs/max/skeletons/question-and-answer.md`. Start with section b (the picture) and section f (the decisions). Sections a and d are the proof that each field is needed. | S2.2–2.3 |
+| 2 | **Read ledger rows 1–5, 7 and 9–16.** Wave 1 builds on rows 9–16 from tonight, so a veto of one of those costs a rename. | nothing yet |
+| 3 | **Pick the two daily merge times.** Until you do, merges run at about 12:30 and 6:30. | nothing |
+| 4 | **The R2 calibration read**, when R2's card lands: its grammar file and the start of its conjugator, about 45 minutes. | R4, R6 |
 
-## Units
+## Wave 0 · Set up — merged 2026-11-04
 
-| Unit | What | Wave | State | Card |
+| Unit | Slug | What | Card |
+|---|---|---|---|
+| S2.1 | — | WordSpec and QuizPlan | `docs/notes/02-quiz-vocabulary.md` |
+| Prep: sprint | `prep-sprint` | the plan, tracker, ledger, checklist, brief, card template, map, the agents' simulator and scripts | `docs/max/cards/prep-sprint.md` |
+| Prep: engines | `prep-engines` | the shared corpus comparison, `withEngine`, the verb-ending classes, the mood-bearing slots | `docs/max/cards/prep-engines.md` |
+| Prep: app | `prep-app` | the app's tests link `SarfQuiz`; `SarfQuiz` test fixtures | `docs/max/cards/prep-app.md` |
+| Prep: design | `prep-design` | shadow tokens, one gallery bench per family, the gallery screenshot script | `docs/max/cards/prep-design.md` |
+| Skeleton: Question and Answer | `skeleton-qa` | the types S2.2–2.3 fill | `docs/max/cards/skeleton-qa.md` |
+
+Gates on `max` after the merge: SarfCore 250 tests, SarfQuiz 86, the app 110, JS smoke 502 / 502, the corpus up to date.
+
+## Wave 1 · The leaves
+
+| Unit | Slug | What | Waits for | State |
 |---|---|---|---|---|
-| S2.1 | WordSpec and QuizPlan | 0 | merged | `docs/notes/02-quiz-vocabulary.md` |
-| Prep: sprint | tracker, ledger, checklist, briefs, map, agents' simulator | 0 | merged | `cards/prep-sprint.md` |
-| Prep: engines | corpus test helper, `SEEGAH_TYPES`, `MOOD_DISTINCT_SLOTS`, running an unused engine in tests | 0 | building | |
-| Prep: design | shadow tokens, gallery split into benches | 0 | building | |
-| Prep: app | app tests import `SarfQuiz`, `SarfQuiz` test fixtures | 0 | building | |
-| Skeleton: Question and Answer | the types S2.2–2.3 fill | 0 | building | |
-| D3-0 | shared component pieces | 1 | not started | |
-| D3a | answer components | 1 | not started | |
-| D3b | quiz components | 1 | not started | |
-| D3c | Practice and Home components | 1 | not started | |
-| R3a | hamza seating | 1 | not started | |
-| R3 | mahmūz | 1 | not started | |
-| R2 | muḍāʿaf | 1 | not started | |
-| R5 | ajwaf | 1 | not started | |
-| S2.2–2.3 | Question, Answer, grading | 1 | waits for your skeleton read | |
-| S4.1 | glossary and meanings | 1 | not started | |
-| S8a | the More tab: settings rows, About | 1 | not started | |
-| S3.1 | random source, pool, pool-parity fixture | 2 | not started | |
-| S3.2 | parse axes | 2 | not started | |
-| S3.3 | relevance | 2 | not started | |
-| S4.8 | tips | 2 | not started | |
-| S5.1 | Practice draft | 2 | not started | |
-| S7.1 + 7.3 | saved records, stats | 2 | not started | |
-| S4.11 | prompt-card sections | 2 | not started | |
-| R4 | mithāl | 2 | not started | |
-| R6 | nāqiṣ | 2 | not started | |
-| S4.2 | produce builder | 3 | not started | |
-| S4.3 | from-meaning builder | 3 | not started | |
-| S4.4 | derived builder | 3 | not started | |
-| S4.5 | parse builder | 3 | not started | |
-| S5.2–5.3 | live recount, Practice model | 3 | not started | |
-| S5.4–5.5 | Practice sections, setup bar | 3 | not started | |
-| S4.6–4.7 | dispatch, quiz run | 3 | not started | |
-| S4.9 | drills | 3 | not started | |
-| S4.10 | Quiz model | 3 | not started | |
-| S7.2 | history service | 3 | not started | |
-| S6.1 | Results model | 3 | not started | |
-| S4.12–4.13 | answer sheets, Quiz screen | 4 | not started | |
-| S6.2–6.3 | Results screen | 4 | not started | |
-| S5.6 | Practice screen | 4 | not started | |
-| S7.4–7.5 | Home screen | 4 | not started | |
-| S8b | the More tab: history, engine list | 4 | not started | |
-| Fixes | what you find playing it | 5 | not started | |
-| R7-JS, R7-Swift | lafīf (stretch) | 5 | blocked: no JS engine | |
-| Doc pass | bring the old plans up to date | 5 | not started | |
+| D3-0 | `d3-0` | shared component pieces | — | starting |
+| D3a | `d3a` | answer components | D3-0 | waits |
+| D3b | `d3b` | quiz components | D3-0 | waits |
+| D3c | `d3c` | Practice and Home components | D3-0, D3a | waits |
+| R3a | `r3a` | hamza seating | — | starting |
+| R3 | `r3` | mahmūz | R3a | waits |
+| R2 | `r2` | muḍāʿaf | — | starting |
+| R5 | `r5` | ajwaf | — | starting |
+| S2.2–2.3 | `s2-2-2-3` | Question, Answer and grading | your skeleton read | waits on you |
+| S4.1 | `s4-1` | the glossary and the English meanings | — | starting |
+| S8a | `s8a` | the More tab: settings rows and About | — | starting |
+
+## Waves 2–5
+
+| Unit | Wave | What |
+|---|---|---|
+| S3.1 · S3.2 · S3.3 | 2 | the pool, the parse axes, relevance |
+| S4.8 | 2 | tips |
+| S5.1 | 2 | the Practice draft |
+| S7.1 + 7.3 | 2 | saved records, stats |
+| S4.11 | 2 | prompt-card sections |
+| R4 · R6 | 2 | mithāl, nāqiṣ |
+| S4.2 · S4.3 · S4.4 · S4.5 | 3 | the four question builders |
+| S5.2–5.3 · S5.4–5.5 | 3 | live recount, the Practice model, its sections |
+| S4.6–4.7 · S4.9 · S4.10 | 3 | dispatch and the quiz run, drills, the Quiz model |
+| S7.2 · S6.1 | 3 | the history service, the Results model |
+| S4.12–4.13 · S6.2–6.3 · S5.6 · S7.4–7.5 · S8b | 4 | the screens |
+| Fixes · R7-JS · R7-Swift · the doc pass | 5 | play it, fix it; lafīf if there is time and you type the charts |
 
 ## Skeletons
 
 | Skeleton | Read it by | Units that wait on it | State |
 |---|---|---|---|
-| Question and Answer | end of Wave 0 | S2.2–2.3 | being written |
-| Pool, axes and rules | during Wave 1 | S3.1–3.3 | not written |
-| Saved records | during Wave 1 | S7.1 + 7.3 | not written |
-| Question-builder shape | during Wave 2 | S4.2–4.5 | not written |
-| Quiz run | during Wave 2 | S4.6–4.7 | not written |
-| Live recount | during Wave 2 | S5.2–5.3 | not written |
-| Quiz cover | during Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | not written |
+| Question and Answer | before S2.2–2.3 starts | S2.2–2.3 | **written, waiting on you** |
+| Pool, axes and rules | end of Wave 1 | S3.1–3.3 | I write it during Wave 1 |
+| Saved records | end of Wave 1 | S7.1 + 7.3 | I write it during Wave 1 |
+| Question-builder shape | end of Wave 2 | S4.2–4.5 | — |
+| Quiz run | end of Wave 2 | S4.6–4.7 | — |
+| Live recount | end of Wave 2 | S5.2–5.3 | — |
+| Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | — |
+
+## Walkthroughs
+
+| Wave | When | State |
+|---|---|---|
+| 1 | when Wave 1 has merged | — |
+| 2–5 | at the end of each wave | — |

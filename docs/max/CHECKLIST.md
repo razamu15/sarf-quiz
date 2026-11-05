@@ -1,7 +1,8 @@
 # Checklist
 
 Every writer works to this list. Every checker reads the diff against it, item by item, and says on the card which
-items it checked. The house rules in `CLAUDE.md` still apply; this list adds the ones learned reviewing the Swift.
+items it checked. The house rules in `CLAUDE.md` still apply. Where they and this list differ, this list wins: it holds
+the newer rules from the owner's reviews of the Swift.
 
 ## Domain
 
@@ -11,8 +12,9 @@ items it checked. The house rules in `CLAUDE.md` still apply; this list adds the
 3. **Validate once, at a boundary.** `ConjugationService` owns every conjugation precondition. `grade()` owns every
    correctness judgement. No screen decides whether an answer is right.
 4. **State a fact on the object that has it.** Don't infer it from another field's shape, or from a `nil`.
-5. **Verb types have two layers.** Store the granular `VerbType` (`ajwafWaw`). Expand a `VerbTypeGroup` only at the
-   UI boundary. `VerbTypeGroup` is not `Codable`.
+5. **Verb types have two layers.** Saved data and plans hold the granular `VerbType` (`ajwafWaw`). A student picks a
+   `VerbTypeGroup`, which is expanded to its types at the UI boundary. Inside `SarfCore`, engines are registered per
+   group; that is not a breach. `VerbTypeGroup` is not `Codable`.
 6. **Never edit authored data**: lexicon roots, grammar stems, grammar tables. If one looks wrong, report it on the
    card.
 
@@ -29,7 +31,8 @@ items it checked. The house rules in `CLAUDE.md` still apply; this list adds the
 12. **Layers.** `DesignSystem` knows no domain type. A section takes the narrowest value it needs and calls no
     service. Only an `XModel` calls `SarfCore`, `SarfQuiz` or a service. `SarfCore` has no display strings and no
     settings. `SarfQuiz` imports no SwiftUI.
-13. **State is derived, never applied.**
+13. **State is derived, never applied.** An option's look (right, wrong, dimmed) is worked out from the answer each
+    time the view draws, never set on the option once and remembered.
 14. **Port literally first.** A refactor is its own commit. Engines get no tidy-up commit during the sprint.
 15. **Practice never builds a plan.** Screens change a draft; one `draftPlan()` call makes the plan.
 
@@ -45,20 +48,21 @@ items it checked. The house rules in `CLAUDE.md` still apply; this list adds the
 19. **A doc comment on a type or function**: one or two plain sentences, a tiny example if it helps (a short Arabic
     word is fine), then `Used by:`. Always keep `Used by:`.
 20. **No context the reader lacks**: no slice or chunk numbers, no plan or doc section references, no decision ids,
-    no "the JS does X", no history of bugs or rejected alternatives.
+    no "the JS does X", no history of bugs or rejected alternatives. Tests may say where an expected value came from
+    (`smoke.mjs`, the corpus).
 21. **An edge case gets one short line at most.** Inline comments only where a line would puzzle someone, in one
     sentence.
-22. **A choice the docs didn't settle** is a named comment in the code where it applies, and a row under *Choices to
-    veto* on the card.
-23. **A deferred problem** is a `FUTURE FIX:` comment and a line under *Leaves for later*. Never fix it off-scope
+22. **A choice the docs didn't settle** is a `CHOICE:` comment in the code where it applies (`ACCEPTED TRADE-OFF:`
+    for a known cost), and a row under *Choices to veto* on the card.
+23. **A deferred problem** is a `FUTURE FIX, <short name>:` comment and a line under *Leaves for later*. Never fix it off-scope
     silently; never drop it silently.
 
 ## Tests and working safely
 
-24. **Tests sit beside the code**, in Swift Testing, headless where the code allows.
+24. **Tests go in the package's or the app's test folder**, one file per thing tested and named after it, in Swift
+    Testing, headless where the code allows.
 25. **Every deliberate break the checker makes must fail a test** (gate 2).
-26. **Parity dumps live in your own scratch folder**, never in `web-prototype/` or `/tmp`. Set your own changed files
-    aside before taking the "before" dump, because the lexicon may change under you.
+26. **Parity dumps live in your scratch folder** (`BRIEF.md`), never in the repo. Never `git stash`.
 27. **Stage files by name.** Never `git add -A` or `git add .`.
 28. **Edit only the files your brief lists.** A change to a shared file goes in one separate commit titled
     `wiring: <unit>`.
@@ -66,6 +70,7 @@ items it checked. The house rules in `CLAUDE.md` still apply; this list adds the
     agents' simulator, through `ios/tools/agent-app-test.sh` (see `BRIEF.md`). Never the booted iPhone 17 Pro.
     Never start the web preview.
 30. **Generated files only through their generators**: `roots.json`, `golden-corpus.json`, the token files.
+    `docs/max/MAP.md` is rebuilt at merge; never run the map script in a unit.
 31. **Absolute paths only.** Never `cd` into another worktree or the main checkout.
 
 ## Added from your reviews

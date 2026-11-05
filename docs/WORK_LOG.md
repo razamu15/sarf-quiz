@@ -7,15 +7,25 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-04 (evening) — Wave 0
+
+- **You approved the plan** with all three picks. Sprint work now lives on branch `max`, in `.claude/worktrees/max`.
+- **S2.1 committed** on its own branch; `max` cut from it. `main` is unchanged.
+- **Sprint files and tools**: tracker, ledger, checklist, common brief, card template, map; an "Awzan Agents" simulator
+  and the scripts that share it.
+- **Four prep units built in parallel**, each written, checked with deliberate breaks, fixed and rechecked: the engines'
+  shared test helpers and verb-ending classes, the app's link to `SarfQuiz` and test fixtures, shadow tokens and gallery
+  benches, and the **Question and Answer skeleton** — your first read.
+- **Fixed a hang** in every agent's app tests (build output under `~/Desktop`).
+- **Merged into `max`**: all gates pass (SarfCore 250, SarfQuiz 86, app 110, JS 502).
+
 ## 2026-11-04
 
 - **Wrote [MAX_UTILISATION_PLAN.md](MAX_UTILISATION_PLAN.md)**: a two-week sprint in which parallel agents build the rest of
-  the iOS app, with skeletons, cards, walkthroughs, a ledger and a map to keep you on top of the code. Waiting for your
-  go-ahead and three decisions.
+  the iOS app, with skeletons, cards, walkthroughs, a ledger and a map to keep you on top of the code.
 - **Measured the remaining work** with four read-only agents: true dependencies of every unit left (S2.2–S8.3, R2–R7),
   the files they would collide on, the missing design components, and the build and test mechanics. Findings are in
   the plan's *What measuring found*.
 - **Had the plan reviewed** by three independent agents (plain language, parallel safety, whether you can keep up), and
   rewrote it from what they found: deliberate-break testing, a reading budget, a path for your own changes, and wiring
   commits that let agents test.
-- **Nothing in the app changed.** S2.1 is still uncommitted in `.claude/worktrees/s2-1-wordspec-quizplan`.

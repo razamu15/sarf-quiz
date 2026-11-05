@@ -5,12 +5,13 @@
 // Each line is the file's own opening comment, so the map cannot drift from the code.
 // A file over 400 lines is marked, because the house rules cap files there.
 //
-// Used by: the merge into max, after every unit (docs/MAX_UTILISATION_PLAN.md).
+// Used by: the merge into max, after every sprint unit.
 
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const REPO = new URL('../../', import.meta.url).pathname;
+const REPO = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = join(REPO, 'docs/max/MAP.md');
 const LINE_CAP = 400;
 
@@ -23,7 +24,8 @@ const LAYERS = [
     folders: ['Models', 'Glossary'] },
   { title: 'Awzan — the app', root: 'ios/Awzan',
     folders: ['DesignSystem/Tokens', 'DesignSystem', 'DesignSystem/Components', 'DesignSystem/Gallery',
-              'Services/Settings', 'App'] },
+              'Services/Settings', 'App', 'Features/Tables', 'Features/Practice', 'Features/Quiz',
+              'Features/Results', 'Features/Home', 'Features/More'] },
   { title: 'Tests — SarfCore', root: 'ios/Packages/SarfCore/Tests', folders: [] },
   { title: 'Tests — SarfQuiz', root: 'ios/Packages/SarfQuiz/Tests', folders: [] },
   { title: 'Tests — Awzan', root: 'ios/AwzanTests', folders: [] },
@@ -87,7 +89,8 @@ for (const layer of LAYERS) {
     out.push(`**${folder === '.' ? '(top level)' : folder + '/'}**`, '');
     for (const name of folders.get(folder)) {
       const path = join(root, folder, name);
-      const lineCount = readFileSync(path, 'utf8').split('\n').length;
+      const text = readFileSync(path, 'utf8');
+      const lineCount = text.split('\n').length - (text.endsWith('\n') ? 1 : 0);
       const comment = openingComment(path) ?? '*(no opening comment)*';
       const mark = lineCount > LINE_CAP ? ' ⚠' : '';
       out.push(`- \`${name}\` · ${lineCount}${mark} — ${comment}`);
