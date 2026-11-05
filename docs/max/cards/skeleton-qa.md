@@ -122,6 +122,104 @@ a shared file.
 
 ## Checker found
 
+*By the checker. Nothing in the code was changed. Everything below is reported, not fixed.*
+
+**Gates, re-run by the checker**
+
+- `swift test --package-path …/ios/Packages/SarfQuiz`: **77 tests in 11 suites pass.** `ea31643` gives 45 (7 suites).
+- Each commit, exported to scratch and tested on its own: `2aa3ab9` 55 · `de72197` 59 · `d9781a9` 70 · `b17998c` 77 ·
+  `bfdb700` 77. All pass, and they match the card.
+- `ios/tools/agent-app-test.sh <worktree>`: **102 tests in 6 suites, `TEST SUCCEEDED`**, no warnings.
+- SarfCore: `git diff ea31643..HEAD -- ios/Packages/SarfCore` is empty.
+- Files: every file in the diff is new and on the brief's list, except `ios/tools/agent-app-test.sh`. That file is
+  byte-identical to `max` (`git diff max HEAD` on it is empty).
+
+**Findings, most important first**
+
+1. **Medium: a word option saves only its spelling, not which word it is.** On a from-meaning or derived-pick
+   question, every option is `.word(String)`. When the builder makes the question it knows that the distractor
+   `لَمْ تَنْصُرْ` is Form I, muḍāriʿ, maʿlūm, jazm, 3fs, but nothing saves that. History's distractor profile
+   (`history-and-stats.md:118`, Q21, "did you pick the near-miss or the far one?") and any tip about which distractor
+   was picked would have to work this out again from a lexicon that can change. The `WordSpec` was keyed to stop
+   exactly that. Row 50 of the page says the embedded question answers this. For word options, it only half does.
+   The page does not raise this as a decision. One option: an optional `WordSpec` on `AnswerOption` for word
+   options. The owner should decide before anything is saved.
+2. **Medium: checklist 22.** The card lists 17 choices to veto. Only one has a named comment in the code: `CHOICE:` in
+   `OptionKey`. The others are not marked where they apply. Examples: the particle kept apart, `readings` as a list,
+   `quizType` computed, `isCorrect` on the option, the internal inits, `IrabState` used instead of `Mood?`,
+   `Submission` kept apart from `GivenAnswer`, and `typed` / `acceptedWord`.
+3. **Low: decision 9 leaves out the spec's side.** `history-and-stats.md:114` (Q14) says "`quizType` is carried on the
+   question, never inferred from its shape". `TECHNICAL_PLAN` B.3 says the same of the index column. The page's
+   "Instead" names only the JS. Working `quizType` out from the category is not inferring it from shape, so the
+   default holds up. But the owner should see that the spec asked for it to be carried.
+4. **Low: decisions 4 and 5 are thinner than the brief asks.** The brief asks for the JS way and the spec way, each
+   with an example. Decision 4 does not cite the spec's "the same `category` vocabulary" (`questions.md:146`,
+   `history-and-stats.md:33–35`), and the three enums depart from it. Neither decision gives an example of the spec
+   way.
+5. **Low: checklist 19.** Four public members have no `Used by:`: `JudgementCategory.init(_: ParseAxis)`,
+   `JudgementCategory.init?(_: QuestionCategory)`, `AxisRow.correctKeys` and `Question.quizType`. The shared test
+   helper `SavedJSON.encode` has none either.
+6. **Low: `OptionKey`'s decoder does less than its test says.** The doc on `aKeyThatIsNotOneKnownFieldIsRefused`
+   says "an unknown field, or two fields can't be read". But `{"tense":"madi","bab":"au"}` is read as `.tense(.madi)`:
+   `allKeys` counts only known keys. I checked this with a throwaway test, then deleted it.
+7. **Low: two keys the page rules out are tested as valid.** `everyKeyReadsBackEqual` reads back `.word("")` and
+   `.word("لَنْ تُنْصَرَ")`. The first is an empty word (checklist 1). The second joins the particle to the word,
+   which decision 3 says a key never does.
+8. **Low: decoding accepts more than the one `FUTURE FIX` covers.** A throwaway test showed two more saved shapes are
+   read without complaint: a question whose category, prompt and response don't go together, and a choice with no
+   right option. Only a `given` in the wrong mode is logged. The `FUTURE FIX` could name all three.
+9. **Low: Results' vocabulary and the readings.** `05-results.md:60` wants a meaning question's word *with* its
+   particle (`لَمْ يُعَلِّمَا`). Row 39 and the S6.1 line under *Leaves for later* do not say the particle must be
+   joined back. Also, `readings` are not tied to the cell each one reads. Vocabulary is "deduplicated by root +
+   pronoun slot", so the second reading of تَنْصُرُ has no slot of its own.
+10. **Low: the infra commit.** `8a1b12c` changes a file outside the list. It is titled `infra:`, not `wiring:
+    skeleton-qa`, and it is not the last commit. It is the orchestrator's and identical to `max`, so it drops out on
+    rebase. Reported for the merge script.
+
+**Gate 2: the checker's deliberate breaks, one at a time, each put back with `git checkout`**
+
+| # | break | caught by |
+|---|---|---|
+| 1 | `derivedForm` saved as `"derivedFrom"` | `theSixCategoriesSavedIds` only |
+| 2 | `voice` and `mood` swapped in `ParseAxis` | `theFiveAxesSavedIdsInCardOrder`, `aRowsRightKeysAreItsCorrectOptions`, `theTwoVocabulariesShare…` |
+| 3 | `OptionKey`'s `irabState` field saved as `"mood"` | `eachKindOfKeyIsSavedLikeThis`, `aParseCardIsSavedLikeThis`, `aParseAnswerIsSavedLikeThis` |
+| 4 | `governingParticle` saved as `"particle"` | `aMeaningQuestionIsSavedLikeThis`, `aWrongChoiceAnswerIsSavedLikeThis` |
+| 5 | `typed(acceptedWord:)` saved as `accepted` | `aWriteTheWordQuestion…`, `aWrongTypedAnswer…`, `aRightTypedAnswerHasNoDivergence` |
+| 6 | `GivenAnswer.typed` saved as `"input"` | `aWrongTypedAnswer…`, `aRightTypedAnswerHasNoDivergence` |
+| 7 | `fromMeaning` put in the `produce` quiz type | `eachCategoryBelongsToOneQuizType`, `everyQuizTypeIsAsked` |
+| 8 | `derivedPick` counted as no verdict category | `aWholeQuestionCountsAsItsCategory`, `theTwoVocabulariesShare…` |
+| 9 | `AxisRow.correctKeys` drops its filter | `aRowsRightKeysAreItsCorrectOptions` |
+| 10 | `wordSpec` saved as `"identity"` | all five pinned questions, all five pinned answers, `aQuestionWhoseRootIsGoneStillReads` |
+| 11 | `mabni` saved as `"none"` | `theIrabRowsFourAnswers`, `eachKindOfKeyIsSavedLikeThis`, both pinned parse JSONs |
+| 12 | `OptionKey` trims a word's spaces when it reads it | **NOT CAUGHT**: no read-back word has outer spaces |
+| 13 | `answeredAt` saved as `"date"` | the five pinned answers |
+| 14 | the mood row counted as `voice` | `aParseRowCountsAsItsAxis`, `theTwoVocabulariesShare…` |
+| 15 | a key with several fields accepted | `aKeyThatIsNotOneKnownFieldIsRefused` |
+| 16 | `Feedback.readings` saved as `"meaning"` | every pinned question and answer, `aQuestionWhoseRootIsGoneStillReads` |
+| 17 | `RandomSource` loses `Sendable` | **NOT CAUGHT**: nothing tests the protocol |
+| 18 | `Submission.parse` holds lists, not sets | **NOT CAUGHT**: nothing tests `Submission` (it waits for `grade()`) |
+| 19 | `SelectionRule.many` saved as `"multi"` | `theTwoSelectionRules`, both pinned parse JSONs |
+| 20 | the meaning prompt's `reading` saved as `"meaning"` | `aMeaningQuestionIsSavedLikeThis`, `aWrongChoiceAnswerIsSavedLikeThis` |
+| 21 | `AxisJudgement.picked` saved as `"given"` | `aParseAnswerIsSavedLikeThis` |
+
+Every saved name I renamed was caught. Three breaks were not caught, so three tests are missing:
+
+- a read-back word with outer spaces;
+- a compile-time check that a `RandomSource` is `Sendable`;
+- `Submission`'s shape, which `grade()`'s tests will cover.
+
+Break 1 also shows a fourth gap. No test checks that `JudgementCategory`'s raw values equal the raw values of the axis
+or category they come from. The type's doc says they do.
+
+`git status --short` was empty before the breaks and is empty after them.
+
+**Checklist items checked:** 1, 2, 3, 4, 5, 6, 11, 12, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 31. Items 7–10,
+13–15, 26 and 30 do not apply to a skeleton with no logic, no JS and no generated files. The page's file:line
+citations were spot-checked against the JS (`store.js`, `queries.js`, `quiz.js`, `results.js`, `quiz-run.js`,
+`tips.js`, `grading.js`, `relevance.js`, `parse-axes.js`) and the spec (`02-quiz.md`, `05-results.md`,
+`questions.md`, `history-and-stats.md`). All the ones checked are right. The rule ids and the axis ids match the JS. The
+sample parse card's selection rules match `parse-axes.js` (form and tense `one`; mood, voice and doer `many`).
+
 ## Wiring
 
 None. The one change outside this unit's files, `ios/tools/agent-app-test.sh` in `8a1b12c`, is the orchestrator's
