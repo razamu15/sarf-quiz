@@ -8,6 +8,6 @@
 /// Used by: Relevance, the setup bar and the quiz bar (each prints the label,
 /// then the reason).
 public struct RetiredRule: Hashable, Sendable {
-    public let category: JudgementCategory
+    public let judgementCategory: JudgementCategory
     public let reason: RetirementReason
 }

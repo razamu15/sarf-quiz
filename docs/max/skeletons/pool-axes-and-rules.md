@@ -118,7 +118,7 @@ plan asks and the JS does not. Section d traces each field back to these numbers
    ├ .parseCard(live: [ParseAxisRule], retired: [RetiredRule])
    └ .questionKinds(live: [QuestionRule], retired: [RetiredRule])
         liveCategories ─▶ [JudgementCategory]          the setup bar's ticks
-        retired        ─▶ RetiredRule   category · reason: RetirementReason
+        retired        ─▶ RetiredRule   judgementCategory · reason: RetirementReason
                                           .fewerThanTwoAnswers(sentence) · .noWordFitsEveryRow
  possibleQuestions(in: pool, relevance:) ──▶ QuestionCount   .words(n) · .questions(n)
 
@@ -224,7 +224,7 @@ building, and they pin every row of both registries against the JS:
 | | `.questionKinds(live:)` | 13, 14 |
 | | `retired` | 19, 30 |
 | | `liveCategories` *(read off the live rows)* | 18, 21 |
-| `RetiredRule` | `category` | 19, 25 |
+| `RetiredRule` | `judgementCategory` | 19, 25 |
 | | `reason` | 19, 30 |
 | `RetirementReason` | `.fewerThanTwoAnswers` | 19, 20 |
 | | `.noWordFitsEveryRow` | 30 |

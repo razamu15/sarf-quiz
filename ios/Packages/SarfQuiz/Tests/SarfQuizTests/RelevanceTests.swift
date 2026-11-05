@@ -26,8 +26,10 @@ private func firstOpenParse() throws -> Relevance {
     .parseCard(
         live: [try axisRule(.form), try axisRule(.tense), try axisRule(.doer)],
         retired: [
-            RetiredRule(category: .mood, reason: .fewerThanTwoAnswers("iʿrāb needs the muḍāriʿ in more than one state")),
-            RetiredRule(category: .voice, reason: .fewerThanTwoAnswers("only one voice reachable")),
+            RetiredRule(
+                judgementCategory: .mood,
+                reason: .fewerThanTwoAnswers("iʿrāb needs the muḍāriʿ in more than one state")),
+            RetiredRule(judgementCategory: .voice, reason: .fewerThanTwoAnswers("only one voice reachable")),
         ])
 }
 
@@ -38,7 +40,9 @@ private func firstOpenParse() throws -> Relevance {
 private func oneFormDerived() throws -> Relevance {
     .questionKinds(
         live: [try questionRule(.derivedPick), try questionRule(.derivedKind)],
-        retired: [RetiredRule(category: .derivedForm, reason: .fewerThanTwoAnswers("only one form selected"))])
+        retired: [
+            RetiredRule(judgementCategory: .derivedForm, reason: .fewerThanTwoAnswers("only one form selected")),
+        ])
 }
 
 /// Compiles only for a Sendable type.
@@ -60,10 +64,10 @@ struct RelevanceTests {
 
     /// Both read their retired lines the same way: a category and a reason.
     @Test func bothListWhatIsRetiredTheSameWay() throws {
-        #expect(try firstOpenParse().retired.map(\.category) == [.mood, .voice])
+        #expect(try firstOpenParse().retired.map(\.judgementCategory) == [.mood, .voice])
         #expect(try firstOpenParse().retired.last?.reason == .fewerThanTwoAnswers("only one voice reachable"))
         #expect(try oneFormDerived().retired == [
-            RetiredRule(category: .derivedForm, reason: .fewerThanTwoAnswers("only one form selected")),
+            RetiredRule(judgementCategory: .derivedForm, reason: .fewerThanTwoAnswers("only one form selected")),
         ])
     }
 
@@ -72,7 +76,7 @@ struct RelevanceTests {
     @Test func aRowDroppedForTheSessionSaysSo() throws {
         let dropped = Relevance.parseCard(
             live: [try axisRule(.form), try axisRule(.doer)],
-            retired: [RetiredRule(category: .voice, reason: .noWordFitsEveryRow)])
+            retired: [RetiredRule(judgementCategory: .voice, reason: .noWordFitsEveryRow)])
         #expect(dropped.liveCategories == [.form, .doer])
         #expect(dropped.retired.first?.reason == .noWordFitsEveryRow)
         #expect(RetirementReason.noWordFitsEveryRow != .fewerThanTwoAnswers("only one voice reachable"))
