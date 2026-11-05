@@ -25,6 +25,18 @@ struct QuestionRuleTests {
         ])
     }
 
+    /// A kind counts facts of the pool its quiz type makes: only a derived-noun
+    /// kind counts nouns, and it never counts chart cells.
+    @Test func eachKindCountsItsOwnPoolsFacts() {
+        for rule in QuestionRule.all {
+            switch rule.liveRule {
+            case .always:                break
+            case .whileDerivedNounsVary: #expect(rule.category.quizType == .derived, "\(rule.category)")
+            case .whileChartCellsVary:   #expect(rule.category.quizType != .derived, "\(rule.category)")
+            }
+        }
+    }
+
     /// Each quiz type but the parse one has at least one kind.
     @Test func everyOtherQuizTypeHasAKind() {
         #expect(Set(QuestionRule.all.map(\.category.quizType)) == [.produce, .derived, .fromMeaning])

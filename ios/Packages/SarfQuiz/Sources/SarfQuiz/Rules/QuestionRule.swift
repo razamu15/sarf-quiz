@@ -20,7 +20,8 @@ public struct QuestionRule: Hashable, Sendable {
     ///
     /// Used by: relevance (the setup bar's ticks and retired lines).
     public var judgementCategory: JudgementCategory {
-        // A parse card is judged row by row, so it has no question rule.
+        // CHOICE: a question rule for parse is a mistake in the table below, so
+        // it stops here. A parse card is judged row by row, by its parse rows.
         guard let judgementCategory = JudgementCategory(category) else {
             preconditionFailure("a parse card has parse rows, not a question rule")
         }
