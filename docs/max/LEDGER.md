@@ -17,6 +17,7 @@ Your decisions. Every agent brief carries these.
 | D1 | Work lands in `max`, in its own folder, merged twice a day. `main` moves forward after each walkthrough, when you say go. | 2026-11-04 |
 | D2 | A skeleton makes agents wait, but only for the seven new shapes. | 2026-11-04 |
 | D3 | One workflow per wave. Any unit you want to steer can run as its own session instead. | 2026-11-04 |
+| D4 | A unit gets at most three fix rounds. A break still uncaught after the third is named under *Not checked* on its card, with the reason, and the unit merges. | 2026-11-05 |
 
 ## Choices
 

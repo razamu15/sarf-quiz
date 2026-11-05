@@ -72,3 +72,5 @@ in places. Read the docs your brief names, and no others.
 - Write *Checker found* yourself, then commit only the card, titled `checker: <slug>`. Fix nothing in the code.
 - On a second pass, give each earlier finding a final state (fixed, answered, or open) and commit the card as
   `checker: <slug> (final)`.
+- A unit gets at most three fix rounds (ledger D4). After the third, a break still uncaught is named under *Not
+  checked* on the card, with the reason, and the unit merges. It does not get a fourth round.
