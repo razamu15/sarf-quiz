@@ -2,7 +2,8 @@
 //
 // SarfQuiz: the quiz logic and the text that goes with it. It builds on
 // SarfCore and has no UI and no app settings. So far it holds the names the
-// screens label things with (Glossary) and a quiz's setup and words (Models).
+// screens label things with (Glossary), a quiz's setup and words (Models) and
+// the English reading of each word (Meaning).
 
 import PackageDescription
 
