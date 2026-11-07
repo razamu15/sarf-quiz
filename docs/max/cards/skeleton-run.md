@@ -115,7 +115,35 @@ skeleton). `SessionKind`, `DrillPreset`, and on the page `HistoryService` (the s
 
 ## Proof
 
-**Fix round 2**, at the card's commit. Each finding of recheck 1, and how it was closed:
+**Fix round 3**, the last (ledger D4), at the card's commit. The one finding of recheck 2, and how it was closed:
+
+| # | finding | closed by |
+|---|---|---|
+| 15 | an endless run's `hasNext` is pinned by no test | `5952aa7`: `anEndlessRunHasANextOnlyOnceItIsDrawn`. A hand-made endless run with one question, answered, has no next: its check drew nothing, so the pool ran dry. With a second question drawn, it has one. `0783a3f`: the page's decision 5 gives the dry case, with `quiz-run.js:124`, and names the test; section c's list names it too. |
+
+No source file changed this round: `git diff c697e45..HEAD -- ios/Packages/SarfQuiz/Sources` is empty. *Files* and
+*Choices to veto* are unchanged: the test goes in `QuizRunTests`, and the round makes no new choice.
+
+- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **210 tests in 39 suites pass** (176 in 30 at the
+  base; 34 new). The one known issue is the base's `FixtureTests`. HEAD's `ios/Packages`, exported to scratch and
+  built clean with `--build-tests`, gives no `warning:` lines.
+- `swift test --package-path <worktree>/ios/Packages/SarfCore`: **362 tests in 75 suites pass**, with the base's one
+  known issue. SarfCore is untouched.
+- App tests, `ios/tools/agent-app-test.sh` on the agents' simulator, on the worktree at `0783a3f`, with no break made
+  while it ran: **437 tests in 63 suites pass**, `TEST SUCCEEDED`. Its build shows no warning that is not the App
+  Intents tool's. This round changes a package test file and the page, which the app does not build.
+- `smoke.mjs` **502 passed, 0 failed**; `export-content.mjs --check` **up to date**. `git diff 7266046..HEAD --
+  web-prototype ios/Packages/SarfCore ios/Awzan` is empty.
+- `ios/tools/unit-files.sh <worktree> 7266046`: the same 21 files as round 2, every one new: 7 in `Run/`, 12 in the
+  package's test folder, the page and this card. `Package.swift` alone in the `wiring:` commit.
+- This round's breaks, one at a time, each put back with `git checkout`:
+
+  | break | caught by |
+  |---|---|
+  | R2-1: `hasNext` is `isEndless \|\| currentIndex + 1 < questions.count`, so a dry endless run shows *Next* | `anEndlessRunHasANextOnlyOnceItIsDrawn`, `QuizRunTests.swift:136` |
+  | the other way: `!isEndless && currentIndex + 1 < questions.count`, so an endless run never has a next | the same test, `:137` |
+
+**Fix round 2**, at `c697e45`. Each finding of recheck 1, and how it was closed:
 
 | # | finding | closed by |
 |---|---|---|
