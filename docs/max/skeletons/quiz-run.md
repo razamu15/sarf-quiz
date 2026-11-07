@@ -6,11 +6,12 @@ keeps, and what it tells history as it goes. Nothing here is saved.*
 S6.1 and S7.2 build on it.*
 
 **How to read it.** Section f, the decisions, is what needs you. Decisions 1, 3, 6 and 7 shape the most code after
-them. Sections a and d are the proof that every field is needed. Paths below are short: `quiz-run.js`,
-`relevance.js` and `drills.js` are in `web-prototype/js/quiz/`; `quiz.js`, `results.js`, `practice.js` and `home.js`
-in `web-prototype/js/screens/`; `store.js` in `web-prototype/js/history/`; `02-quiz.md` is
-`product-spec/screens/02-quiz.md`, and so on. Every number marked *measured* comes from a scratch run of the JS in
-`$TMPDIR/sprint-skeleton-run/` (`stream.mjs`, `repeats.mjs`, `timing.mjs`).
+them. Decision 7 replaces a default you approved in the pool skeleton (ledger D6), and says why. Sections a and d
+are the proof that every field is needed. Paths below are short: `quiz-run.js`, `relevance.js` and `drills.js` are
+in `web-prototype/js/quiz/`; `quiz.js`, `results.js`, `practice.js` and `home.js` in `web-prototype/js/screens/`;
+`store.js` in `web-prototype/js/history/`; `02-quiz.md` is `product-spec/screens/02-quiz.md`, and so on. Every
+number marked *measured* comes from a scratch run of the JS in `$TMPDIR/sprint-skeleton-run/` (`stream.mjs`,
+`repeats.mjs`, `timing.mjs`).
 
 ---
 
@@ -157,7 +158,7 @@ All in `SarfQuiz/Run/`, one type per file. Lines are the file's whole length.
 
 | file | owns | lines |
 |---|---|---|
-| `QuizRun.swift` | one session: what started it, its pool, its questions, picks and answers; what the screens read off them | 156 |
+| `QuizRun.swift` | one session: what started it, its pool, its questions, picks and answers; what the screens read off them | 159 |
 | `QuestionSource.swift` | drawn at the start, drawn one at a time, or given | 27 |
 | `QuestionStream.swift` | what drawing remembers: rows dropped, the last questions, the random source; its two numbers | 41 |
 | `RecentQuestion.swift` | what makes two questions the same: the kind and the cell | 26 |
@@ -165,24 +166,39 @@ All in `SarfQuiz/Run/`, one type per file. Lines are the file's whole length.
 | `SessionRecorder.swift` | what a run tells history: open, record, close | 29 |
 | `NoHistoryRecorder.swift` | a recorder that keeps nothing, for tests and previews | 15 |
 
+**Who sees what.** The app reads a run and never sets it. SarfQuiz sets it, from the files the next units create
+(section e), so a setter is internal, never private: a private one works only inside `QuizRun.swift`.
+
+| | the app | SarfQuiz |
+|---|---|---|
+| `sessionKind` · `pool` | reads | reads (`let`) |
+| `questions` · `currentIndex` · `submission` · `answers` · `endedAt` | reads | reads and sets: `public internal(set)` |
+| `source` · `recorder` · `now` | nothing; it reads `isEndless`, `total` and `droppedForSession` | `source` read and set; `recorder` and `now` read (`let`) |
+| the init | nothing; a run comes from the two starts | the starts, and tests by hand |
+| `QuestionSource` · `QuestionStream` · `RecentQuestion` | nothing | all of it |
+| `QuizScore` | reads its three numbers | makes it, by its internal memberwise init |
+| `SessionRecorder` · `NoHistoryRecorder` | its recorder conforms to the one; tests and previews make the other | calls them |
+
 Tests, in `Tests/SarfQuizTests/`. Nothing here is saved, so there is no raw value or saved key to pin. As in the pool
 skeleton, the tests make every type by its memberwise init and read each stored field by name, so a rename stops
 them building:
 
-- `QuizRunTests`: a run keeps each of its ten fields, its recorder and its clock; its plan is its pool's; the
-  question on screen is the one at its index; a question has an answer only once checked; a set length has a total
-  and endless has none; another question follows until the last; the score counts words; the rows dropped are the
-  source's own, and a given run drops none.
-- `QuestionSourceTests`: each case keeps what it was made with; a source is `Sendable`.
-- `QuestionStreamTests`: its three fields by name; its two numbers, 30 and 250, from `quiz-run.js`; it is
-  `Sendable`.
+- `QuizRunTests`: a run keeps each of its ten fields, its recorder and its clock; another file of SarfQuiz can set
+  each field an intent changes; its plan is its pool's; the question on screen is the one at its index; a question
+  has an answer only once checked; a set length has a total and endless has none; another question follows until
+  the last; the score counts words; the rows dropped are the source's own, and a given run drops none.
+- `QuestionSourceTests`: each case keeps what it was made with.
+- `QuestionStreamTests`: its three fields by name; its two numbers, 30 and 250, from `quiz-run.js`.
 - `RecentQuestionTests`: it keeps the kind and the cell; the same kind about the same cell is the same question;
   which derivative and which form, on one noun, are two; تَنْصُرُ as she and as you (m) are two (decision 6).
 - `QuizScoreTests`: its fields; the wrong ones are the rest.
 - `SessionRecorderTests`: a recorder is told its three things by name, in order; the one that keeps nothing takes
   all three.
-- `QuizRunSamples`: what they share: the first-open plan and pool, a fixed clock, a stepping random source, a
-  recorder that keeps a log, two answers.
+- `RunConcurrencyTests`: the run is `Observable`; the run and a recorder class are on the main actor (each is
+  `Sendable` only through it); the source, the stream, a recent question and the score are `Sendable`. Each check
+  stops the tests building when its mark goes.
+- What they share, one type per file: `QuizRunSamples` (the first-open plans, the pool, a fixed clock, two answers),
+  `SteppingRandomSource`, `RecorderKeepingALog`.
 
 **The wiring.** `@Observable` needs macOS 14 on the Mac, and SarfQuiz's package names only iOS 18, so `swift test`
 could not build `QuizRun`. The `wiring:` commit adds `.macOS(.v14)` to SarfQuiz's `Package.swift`. The app is not
@@ -325,9 +341,11 @@ extension QuizRun {
 - **Drawing.** It stops on `.drillTheMisses`, on `.custom` or a drill with an endless plan, and on `.endless` with a
   set one; `.replay` takes either. A set length `N` asks the stream up to `N` times and keeps what comes. If the
   stream dropped a row while doing so, it draws all `N` again with that row dropped, so no card of the run asks it.
-  Zero questions gives `nil`. The source is `.drawnAtStart(droppedForSession: stream.droppedForSession)`. An endless
-  plan asks the stream once, gives `nil` if it gets nothing, and keeps the stream:
-  `.drawnOneAtATime(stream)`.
+  The redraw starts from an empty window, `QuestionStream(droppedForSession: stream.droppedForSession,
+  recentQuestions: [], random: stream.random)`: the cards thrown away were never asked, so they don't count as
+  recent, and a small pool can still give all `N`. Zero questions gives `nil`. The source is
+  `.drawnAtStart(droppedForSession: stream.droppedForSession)`. An endless plan asks the stream once, gives `nil`
+  if it gets nothing, and keeps the stream: `.drawnOneAtATime(stream)`.
 - **Asking.** It stops on an empty list. The source is `.given`, and the kind `.drillTheMisses`.
 - **Both.** The first question goes on screen with `Submission(blankFor:)`, nothing answered, `endedAt` nil. Then
   `recorder.open(sessionKind, plan: pool.plan, startedAt: now())`.
@@ -386,10 +404,13 @@ extension DrillPreset {
 }
 ```
 
-A literal port of `planOf` (`drills.js:63–73`): the groups are expanded to their verb types here, at the boundary;
-the length is `.fixed(5)`. Home walks each drill's pool off the main thread and reads `wordCount` to grey a drill
-out. The startup guard `01-home.md:103` asks for is S4.9's test: each drill, every engine type playable, drawn
-through `QuizRun.start(drawingFrom:…)`, gives five questions.
+A port of `planOf` (`drills.js:63–73`), with one change. The groups are expanded to their verb types here, at the
+boundary, as the JS does. **The change is the length.** The JS plan keeps `quizPlan`'s default of 10
+(`quiz-plan.js:37`), and `buildDrill` takes five itself (`drills.js:79`, `:95`). Here the plan says `.fixed(5)`,
+because the stream draws as many as the plan asks (decision 3). So a drill's saved plan says 5, where the JS's says
+10. Home walks each drill's pool off the main thread and reads `wordCount` to grey a drill out. The startup guard
+`01-home.md:103` asks for is S4.9's test: each drill, every engine type playable, drawn through
+`QuizRun.start(drawingFrom:…)`, gives five questions.
 
 **S4.10, S6.1, Practice.** They call what is above. The Quiz model forwards the six intents and reads the run; it
 works out each option's state from `submission` and `currentAnswer`, never stores it. Results starts
@@ -483,6 +504,9 @@ rename or a reshape, never a migration. But S4.6–4.7, S4.9, S4.10, S6.1 and S7
   drill came first. If drills kept their own loop, Same setup again would have to know that a drill started the round
   before. Through the stream it is the same call, whatever came before.
 - **The cost.** A drill gives up its own rule, "no spelling twice". Decision 6 has the numbers.
+- **Ledger D6 still holds.** Its "the Home drills port the JS as it is" is about the drills' charts, maʿrūf only, so
+  a drill never asks Voice (the pool skeleton's note on the drills). Those charts are kept. It is not about
+  `buildDrill`'s loop, which this decision replaces.
 - **Alternatives.**
   - (a) Each starter draws and hands the run a list or a stream, as the JS. Four places draw. Same setup again must
     know how the round before was drawn.
@@ -569,9 +593,13 @@ rename or a reshape, never a migration. But S4.6–4.7, S4.9, S4.10, S6.1 and S7
 - **JS.** Nothing. A parse card whose joint draw finds nothing is `null` (`parse.js:49`), the stream tries again, and
   after 250 failures in a row the session ends without a word (`quiz-run.js:35`). The `FUTURE FIX` at `parse.js:41–48`
   says to retire the row for the session and say so.
-- **Spec.** A live row never vanishes from one card (`questions.md:80–81`). When the draw over-constrains, "retire the
-  axis for the session and say so" (`PARSE_CARD_PLAN_v1.md:293`). The sprint plan gives it to the quiz run, with the
-  quiz bar saying so (Appendix B).
+- **Spec.** A live row never vanishes from one card (`questions.md:80–81`). When the joint draw over-constrains a
+  narrow pool, "when the draw fails, retire the axis for the session and say so" (`PARSE_CARD_PLAN_v1.md:293`). The
+  sprint plan gives it to the quiz run, with the quiz bar saying so (Appendix B).
+- **The approved default.** The pool skeleton's decision 9 left *when* and *which* to this skeleton, with a default:
+  "after a draw fails, draw again leaving out one requirement at a time … and drop the first row whose absence lets a
+  word through". Ledger D6 approved every default of that skeleton, this one included. Its *which* is built here as
+  it stands. **Its *when*, at the first failed draw, is (a) below, and this decision replaces it with (c).**
 - **When it bites.** Today, hardly ever. Once Voice is live, every past or present cell of a verb that takes an
   object meets both requirements. A draw fails only by chance: in a pool where one verb in 31 takes an object, about
   7% of draws (80 tries each) miss (the pool skeleton's decision 9). The drop is for a pool, a row or a requirement
@@ -585,16 +613,18 @@ rename or a reshape, never a migration. But S4.6–4.7, S4.9, S4.10, S6.1 and S7
     stream ends.
   - **Where it is kept:** `droppedForSession`, handed to `Relevance(of:droppedForSession:)`, which retires the row with
     `.noWordFitsEveryRow`. The quiz bar prints it as the setup bar prints a retired row.
-  - **A set length** that drops a row while being drawn draws all of it again with the row dropped, so no card of the
-    run asks it and the bar can say so from the first card.
+  - **A set length** that drops a row while being drawn draws all of it again with the row dropped, from an empty
+    window, so no card of the run asks it and the bar can say so from the first card.
   - Example: Voice dropped. `droppedForSession == [.voice]`; the bar reads "Voice — no word fits every row" (the
     sentence is the Quiz model's wording); the cards after it ask form, tense, iʿrāb and the doer.
 - **The cost.** 250 draws of 80 tries before a drop, on the main thread: a pause, in a case today's pools don't reach.
 - **Alternatives.**
-  - (a) Drop at the first draw that fails. In the one-in-31 pool, Voice would go in about half of all ten-card
-    sessions, though the next draw would almost always find a word.
+  - (a) Drop at the first draw that fails: the pool skeleton's default, approved in D6, and the spec's "when the
+    draw fails". In the one-in-31 pool, Voice would go in about half of all ten-card sessions (1 − 0.927¹⁰ ≈ 53%),
+    though the next draw would almost always find a word.
   - (b) After a few failed draws in a row, say 3: about 0.04% of cards in that pool. A number nothing measured.
-  - (c) Where the JS gives up. **Built.**
+  - (c) Where the JS gives up. **Built, in place of (a).** Say if (a) stands: it is a change to this page and to the
+    doc comment on `QuestionStream.failuresBeforeGivingUp`, and nothing else, since nothing draws yet.
   - For a set length: keep the cards drawn before the drop. Its first cards then ask a row the bar says is gone.
 
 ### 8 · What is saved when
@@ -664,7 +694,7 @@ rename or a reshape, never a migration. But S4.6–4.7, S4.9, S4.10, S6.1 and S7
 | 13 | The run keeps its pool, and reads the plan off it | the plan beside the pool, as the JS (`quiz-run.js:59–60`) | one plan, never two that disagree; Same setup again walks nothing. Whoever starts a run hands a pool made from the very plan it starts, length included |
 | 14 | `QuizScore(correct:answered:)`, counted from the answers in words | `{ right, total }` (JS) | D-77: the session counts words. The JS's `total` meant answered there and questions on the run |
 | 15 | `end()` closes the session once, with no answers too; a second `end()` stops | each screen calls `endSession()`, which guards itself (JS) | one caller, the Quiz model. The recorder knows a session with no answers was never saved |
-| 16 | Drill these again asks every miss, in the order asked, with the original pool | a fresh pool, or the first two misses | "List all of them" (`05-results.md:86`); Same setup again after it needs the pool |
+| 16 | Drill these again asks every miss, in the order asked, with the original pool | a fresh pool, or the first two misses | it "replays the missed questions" (`05-results.md:72`), and its button reads "Drill these N again (N = the number of misses)" (`:84`); Same setup again after it needs the pool |
 | 17 | The stream's two numbers, 30 and 250, are data on the stream | numbers in the code (JS) | each is one line you can read and change; a test pins each |
 | 18 | A drawing start gives `nil` when the pool gives no question | stop the app | Practice can't reach it, Start is disabled at 0 (`03-practice.md:147`); Home shows a line (`01-home.md:103`) |
 | 19 | No `startedAt` on the run | keep it, as the JS (`quiz-run.js:62`) | the recorder is told it at the start, and nothing reads it after |
