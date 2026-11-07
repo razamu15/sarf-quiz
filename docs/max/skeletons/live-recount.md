@@ -282,6 +282,10 @@ Its tests, in the app:
       func letThrough(_ plan: QuizPlan)
       /// How many recounts of this plan had been cancelled when they were let through.
       func cancelledRecounts(of plan: QuizPlan) -> Int
+      /// Awaits a recount the model started, for at most `limit`: false if it
+      /// had not ended by then.
+      /// Used by: every model test that awaits a recount.
+      static func ended(_ recount: Task<Void, Never>?, within limit: Duration = .seconds(5)) async -> Bool
   }
   ```
   It counts with `count(_:)`, never `recount(_:)`. It reads `Task.isCancelled` once it is let through, only to note
@@ -293,8 +297,16 @@ Its tests, in the app:
   cancelled before it starts is `SetupCounterCountTests`' to test.
 
   It keeps a list of waiting recounts for each plan, not one. Tap majhūl, tap it again, tap it a third time: two
-  recounts of the + majhūl plan wait at once. With one per plan, the second would replace the first, the first task
-  would never end, and awaiting it would hang.
+  recounts of the + majhūl plan wait at once. With one per plan, the second would replace the first, and the first
+  task would never end.
+
+  **A lost recount hangs its test. It doesn't fail it.** `@Test(.timeLimit(…))` doesn't end it either: the limit
+  cancels the test, and neither a waiting continuation nor a `Task`'s `value` answers a cancel. The app's tests run on
+  the agents' simulator, and `agent-app-test.sh` has no time bound, so one hang holds the simulator from every other
+  agent. So the model's tests never await `runningRecount?.value` directly. They await each recount through
+  `HeldRecount.ended(_:within:)`, which starts two tasks, one awaiting the recount and one sleeping for the limit, and
+  answers with whichever finishes first. A passing test never waits for the sleep. With one continuation per plan,
+  the three-tap test then fails in about five seconds.
 - `PracticeModelRecountTests`, each test `@MainActor` and `async`:
   - the first count is there before any tap: the first-open plan, `.words(1400)`;
   - after a tap, the old count is shown until the new one lands;
@@ -302,7 +314,8 @@ Its tests, in the app:
     recount was cancelled, and the newer was not. This is the test that pins the plan check and the cancel: with
     `guard landed.plan == …` deleted, or with `runningRecount?.cancel()` deleted, it must fail;
   - a tap and a tap back: the first plan's count is shown, whichever lands first;
-  - a tap, a tap back and a tap again: both recounts of the one plan end, and its count is shown;
+  - a tap, a tap back and a tap again: both recounts of the one plan end, and its count is shown. With one
+    continuation per plan, it must fail, not hang;
   - a length tap recounts, and the count's plan has the new length;
   - a setting holds a picked type back: `recountIfOutOfDate()` recounts, and once that count lands a second call
     starts nothing;
@@ -359,7 +372,7 @@ are.
 | crossing over | `Sendable` | the plan goes out and the `CountedSetup` comes back. The compiler checks that both are safe to hand across. `WordPool`, `Relevance`, `QuestionCount`, `QuizPlan`, `LexiconService` and `ConjugationService` already are |
 | landing | the `await` resumes on the main actor | the task comes back to the main thread to compare plans and set the count. Every change also runs there, so no lock is needed |
 | the model's tests | Swift Testing `async` tests on `@MainActor`; an `actor` holding a list of `CheckedContinuation`s for each plan | a held recount waits until the test resumes it, so the test picks the order counts land in. Then it notes whether its task was cancelled, and counts at once, as a walk already under way would |
-| | `await model.runningRecount?.value` | waits until the last recount has landed, or been dropped. If it has already ended, it returns at once |
+| | `runningRecount?.value`, awaited through `HeldRecount.ended(_:within:)` | waits until the last recount has landed, or been dropped, for at most five seconds. If it has already ended, it returns at once. A time limit can't end a hung `value`. Two tasks can: one awaits it, one sleeps with `Task.sleep`, and the first to finish answers through an `AsyncStream` |
 
 ---
 
@@ -533,8 +546,8 @@ rename or a reshape, never a migration. But S5.2–5.3, S5.4–5.5 and S5.6 are 
   - The model, in the app: it takes its recount as a function, as `TablesModel` takes `playableTypes`. The app hands
     it the counter's `recount`. A test hands it a `HeldRecount`: an `actor` that holds each recount on a
     `CheckedContinuation` until the test lets its plan through, notes whether it was cancelled, then counts with
-    `count(_:)`. The test taps, lets the newer count through first, then the older, and awaits
-    `runningRecount?.value` after each.
+    `count(_:)`. The test taps, lets the newer count through first, then the older, and awaits each recount through
+    `HeldRecount.ended(_:within:)`, which gives up after five seconds.
   - A held recount stands for a walk already under way. It never stops for a cancel, so the older count does land
     late, and only the plan check (decision 6) drops it. It notes the cancel, so the test also checks that the newer
     change cancelled the older recount (decision 5).
@@ -543,8 +556,9 @@ rename or a reshape, never a migration. But S5.2–5.3, S5.4–5.5 and S5.6 are 
     shown. With a held recount that called `recount(_:)` instead, the test passed with the check deleted, because the
     older task was cancelled before it started. A tap, a tap back and a tap again held two recounts of one plan, and
     both ended.
-  - Then with the held recount noting cancels. With the cancel deleted from the model, the two-tap test failed: the
-    older recount was not cancelled. With the plan check deleted, it still failed.
+  - Then with the held recount noting cancels, and `HeldRecount.ended(_:within:)`. With the cancel deleted from the
+    model, the two-tap test failed: the older recount was not cancelled. With the plan check deleted, it still failed.
+    With one continuation per plan, the three-tap test failed after five seconds, where before it hung.
 - **Alternatives.**
   - (a) Real recounts only, awaiting the task after each tap. The last count is checked, but never an older count
     landing late.
