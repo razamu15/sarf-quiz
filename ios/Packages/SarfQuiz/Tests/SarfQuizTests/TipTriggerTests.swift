@@ -79,23 +79,27 @@ struct TipTriggerTests {
         #expect(!TipTrigger.severalRight.fires(on: Self.keys(.voice, picked: [], wanted: [.voice(.malum)]), in: card))
     }
 
-    /// One of هِيَ and أَنْتَ fires; both and a wrong one does not, nor a miss with
-    /// one right answer.
+    /// One of هِيَ and أَنْتَ fires; هِيَ and هُوَ, as many picks as right ones,
+    /// does not, nor both and a wrong one, nor a miss with one right answer.
     @Test func severalRightFewerPickedNeedsFewerPicksThanRightKeys() {
         let trigger = TipTrigger.severalRightFewerPicked
         let wanted: [OptionKey] = [.pronounSlot(.p3fs), .pronounSlot(.p2ms)]
         #expect(trigger.fires(on: Self.keys(.doer, picked: [.pronounSlot(.p3fs)], wanted: wanted), in: card))
+        let asMany: [OptionKey] = [.pronounSlot(.p3fs), .pronounSlot(.p3ms)]
+        #expect(!trigger.fires(on: Self.keys(.doer, picked: asMany, wanted: wanted), in: card))
         let tooMany: [OptionKey] = [.pronounSlot(.p3fs), .pronounSlot(.p2ms), .pronounSlot(.p3ms)]
         #expect(!trigger.fires(on: Self.keys(.doer, picked: tooMany, wanted: wanted), in: card))
         #expect(!trigger.fires(on: Self.keys(.doer, picked: [], wanted: [.pronounSlot(.p3fs)]), in: card))
     }
 
-    /// يَنْصُرْنَ, 3fp, wants mabnī; تَنْصُرُ, 3fs, is not on the slots.
+    /// يَنْصُرْنَ, 3fp, wants mabnī; تَنْصُرُ, 3fs, is not on the slots; a
+    /// derived noun has no slot.
     @Test func wantedOnSlotsReadsTheWordsSlot() throws {
         let trigger = TipTrigger.wantedOnSlots(.irabState(.mabni), [.p3fp, .p2fp])
         let mabniMissed = Self.keys(.mood, picked: [.irabState(.raf)], wanted: [.irabState(.mabni)])
         #expect(trigger.fires(on: mabniMissed, in: try Self.card(drawnAt: .p3fp)))
         #expect(!trigger.fires(on: mabniMissed, in: card))
+        #expect(!trigger.fires(on: mabniMissed, in: try Samples.derivedPick()))
         let rafMissed = Self.keys(.mood, picked: [.irabState(.mabni)], wanted: [.irabState(.raf)])
         #expect(!trigger.fires(on: rafMissed, in: try Self.card(drawnAt: .p3fp)))
     }

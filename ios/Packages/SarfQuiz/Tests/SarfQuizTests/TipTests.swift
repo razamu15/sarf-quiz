@@ -90,6 +90,14 @@ struct TipTests {
         #expect(Tip.shown(for: answer).map(\.id) == ["taa-serves-hiya-and-anta", "select-every-matching-pronoun"])
     }
 
+    /// هِيَ and هُوَ for هِيَ and أَنْتَ: as many picks as right ones, so the sheet
+    /// does not ask for every matching pronoun.
+    @Test func aDoerRowWithAsManyPicksAsRightOnes() throws {
+        let picked: [OptionKey] = [.pronounSlot(.p3fs), .pronounSlot(.p3ms)]
+        let answer = Self.answer(try Samples.parseCard(), rows: [.doer: picked], isCorrect: false)
+        #expect(Tip.shown(for: answer).map(\.id) == ["taa-serves-hiya-and-anta", "read-both-ends-of-the-word"])
+    }
+
     /// A tip is about the confusion, not the word: the same card answered two
     /// wrong ways gets different tips.
     @Test func theSameCardAnsweredTwoWrongWaysGetsDifferentTips() throws {
