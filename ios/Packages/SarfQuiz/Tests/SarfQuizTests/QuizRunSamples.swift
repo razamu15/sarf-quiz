@@ -19,7 +19,8 @@ enum QuizRunSamples {
 
     /// The same plan, endless.
     ///
-    /// Used by: QuizRunTests (the endless runs), SessionRecorderTests (an endless session opening).
+    /// Used by: QuizRunTests (the endless runs, and the misses of one), SessionRecorderTests (an endless
+    /// session opening).
     static let endlessPlan = QuizPlan(
         quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
         forms: [.i, .ii, .x], verbTypes: [.salim], length: .endless)

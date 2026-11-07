@@ -94,6 +94,16 @@ struct QuizRunTests {
         }
     }
 
+    /// Drill these again after an endless session asks its misses and ends, though its plan says endless:
+    /// the source says whether a run is endless, never the plan.
+    @Test func theMissesOfAnEndlessSessionHaveASetLength() throws {
+        let misses = [try QuestionSamples.parseCard(), try QuestionSamples.produce()]
+        let run = try QuizRunSamples.handMadeRun(source: .given, plan: QuizRunSamples.endlessPlan, questions: misses)
+        #expect(run.plan.length == .endless)
+        #expect(!run.isEndless)
+        #expect(run.total == 2)
+    }
+
     /// An endless run has no total: not a large number, none.
     @Test func anEndlessRunHasNoTotal() throws {
         let stream = QuestionStream(droppedForSession: [], recentQuestions: [], random: SteppingRandomSource())
