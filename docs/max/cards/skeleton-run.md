@@ -103,7 +103,10 @@ skeleton). `SessionKind`, `DrillPreset`, and on the page `HistoryService` (the s
   the brief orders them · `eafc6d2` 203. `7f5a418` and `fa11c34` are the page only.
 - `swift test --package-path <worktree>/ios/Packages/SarfCore`: **362 tests in 75 suites pass**, with the base's one
   known issue. SarfCore is untouched.
-- App tests, `ios/tools/agent-app-test.sh <worktree>` on the agents' simulator: APP_TEST_RESULT.
+- App tests, `ios/tools/agent-app-test.sh <worktree>` on the agents' simulator: **437 tests in 63 suites pass**,
+  `TEST SUCCEEDED`, at `fa11c34`. So the app builds with SarfQuiz's new platform line, and the observed run
+  compiles for iOS. The one warning that is not the App Intents tool's is the known one in
+  `ChartPickersSection.swift:43`, not this unit's.
 - JS untouched (`git diff 7266046..HEAD -- web-prototype ios/Packages/SarfCore ios/Awzan` is empty). Run anyway:
   `smoke.mjs` **502 passed, 0 failed**; `export-content.mjs --check` **up to date**.
 - `ios/tools/unit-files.sh <worktree> 7266046`: 15 files in the unit's own commits, every one new, in `Run/`, the
