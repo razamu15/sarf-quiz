@@ -93,11 +93,18 @@ struct PlanDraftTests {
         #expect(draft.verbTypes == [.salim, .ajwafWaw, .ajwafYa])
     }
 
+    /// A tap changes nothing, even with mahmūz in the draft from when it was released.
     @Test func aGroupWithNothingPlayableChangesNothing() {
         var draft = firstOpen
         draft.toggle(.mahmuz, playableTypes: playable)
         draft.toggle(.lafif, playableTypes: playable)
         #expect(draft == firstOpen)
+
+        draft.toggle(.mahmuz, playableTypes: playable + [.mahmuz])
+        let mahmuzHeldBack = draft
+        draft.toggle(.mahmuz, playableTypes: playable)
+        #expect(draft == mahmuzHeldBack)
+        #expect(draft.verbTypes == [.salim, .mahmuz])
     }
 
     @Test func aGroupIsPickedWhenAnyOfItsTypesIs() {
