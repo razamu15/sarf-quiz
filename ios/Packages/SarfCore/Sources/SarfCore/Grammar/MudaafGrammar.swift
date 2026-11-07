@@ -94,20 +94,19 @@ enum MudaafGrammar {
 
     // MARK: Stems
 
-    /// The stems of a form: Form I, then the two forms that never merge, then
-    /// the ones that do. A template that is the form's sālim one is named from
-    /// SalimGrammar: Forms II and V throughout, and the template apart in the
-    /// forms that merge. Only the templates where muḍāʿaf differs are written out.
+    /// The stems of a form. A template that is the form's sālim one names
+    /// SalimGrammar's; only the ones where muḍāʿaf differs are written out.
     ///
-    /// CHOICE: grouped that way, with IX last, not numbered I to X.
+    /// CHOICE: Form I, then the two forms that never merge, then the ones that
+    /// do, with IX last; not numbered I to X.
     ///
     /// CHOICE: sālim's templates are named chart by chart inside muḍāʿaf's own
-    /// `Stem`, through `salim`, bound once per form; not as a `.sound` case for a
-    /// whole form, which the conjugator would have to switch on.
+    /// `Stem`, through `salim`, bound once per form; not as one case holding
+    /// sālim's whole `FormStems`, which the conjugator would have to switch on.
     ///
-    /// ACCEPTED TRADE-OFF: each `!` stops the app if the sālim row it names stops
-    /// being one template. A form's rows are all built at once, so the first test
-    /// that asks for the form fails.
+    /// ACCEPTED TRADE-OFF: each `!` stops the app, and the whole test run, on its
+    /// line when sālim's chart gives no template there: no chart, or no row for
+    /// the bāb asked.
     ///
     /// Used by: MudaafConjugator.stem(for:slot:).
     static func stems(for form: VerbForm) -> FormStems {
