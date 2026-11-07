@@ -43,13 +43,17 @@ enum MithalChartAudit {
         /// A lām that meets an ending opening with the same letter merges with it.
         case mergedLam
 
-        /// What the audit writes after a cell.
+        /// What the audit writes after a cell: `[formVKeepsFaa]`.
+        ///
+        /// Used by: differences, and theOpeningTagsEveryFormVCell's count.
         var tag: String { "[\(rawValue)]" }
 
         /// Whether the opening shows the cell even where it is the sālim word.
         ///
         /// CHOICE: only mithāl's own decision is; the other two are sālim's too, and
         /// are tagged only where a cell shows.
+        ///
+        /// Used by: differences.
         var showsEvenWhereSalims: Bool {
             switch self {
             case .formVKeepsFaa: return true

@@ -40,10 +40,9 @@ struct MithalConjugator: VerbTypeConjugator {
             // The opening and the fāʾ's letter are one decision: see `openingTheCommand`.
             word = Self.openingTheCommand(joined, form: spec.form, bab: bab, faa: spec.root.radicals.fa)
         }
-        // After the prefix or the opening, because the ḥaraka in front of a sākin و
-        // or ي decides whether it is a long vowel: يَيْقَنُ keeps its sukūn, اِيقَنْ
-        // doesn't, off the same stem. Form IV's أُوعِدَ takes its ḍamma from the
-        // template, so this runs for every tense.
+        // On the whole word, since the ḥaraka in front of a sākin و or ي, from the
+        // template, the prefix or the opening, decides whether it is a long vowel:
+        // يَيْقَنُ keeps its sukūn, اِيقَنْ and أُوعِدَ don't.
         return HamzaSeating.seatHamzas(Templates.unmarkMaddLetters(Templates.norm(word)))
     }
 
