@@ -83,6 +83,16 @@ struct PlanDraftTests {
         #expect(draft.plan(playableTypes: [.salim, .ajwafYa]).verbTypes == [.salim])
     }
 
+    /// A group whose only picked type is now held back is not picked to the toggle,
+    /// so a tap puts its playable types in.
+    @Test func aGroupWithOnlyAHeldBackTypePickedGoesIn() {
+        var draft = firstOpen
+        draft.toggle(.ajwaf, playableTypes: playable)
+        draft.toggle(.ajwaf, playableTypes: [.salim, .ajwafYa])
+        draft.toggle(.ajwaf, playableTypes: [.salim, .ajwafYa])
+        #expect(draft.verbTypes == [.salim, .ajwafWaw, .ajwafYa])
+    }
+
     @Test func aGroupWithNothingPlayableChangesNothing() {
         var draft = firstOpen
         draft.toggle(.mahmuz, playableTypes: playable)
@@ -98,6 +108,14 @@ struct PlanDraftTests {
         #expect(draft.isPicked(.ajwaf))
         draft.toggle(.salim, playableTypes: playable)
         #expect(!draft.isPicked(.salim))
+    }
+
+    /// A type held back since it was picked still counts (FUTURE FIX, picked look of a held-back type).
+    @Test func aGroupIsPickedByATypeSinceHeldBack() {
+        var draft = firstOpen
+        draft.toggle(.ajwaf, playableTypes: playable)
+        draft.toggle(.ajwaf, playableTypes: [.salim, .ajwafYa])
+        #expect(draft.isPicked(.ajwaf))
     }
 
     /// Mahmūz picked while released, then held back: the plan leaves it out, the
