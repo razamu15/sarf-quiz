@@ -250,11 +250,11 @@ the first that can show one.
 
 ## Checker found
 
-*By the checker: first pass at `d58e216`, recheck 1 at `4255d10`. The checker changed no code. Everything below is
-reported, not fixed.*
+*By the checker: first pass at `d58e216`, recheck 1 at `4255d10`, recheck 2 at `c697e45`. The checker changed no
+code. Everything below is reported, not fixed.*
 
-`git status --short` was empty before the first break and is empty after the last, in both passes. Each break was
-put back with `git checkout -- <file>`, and the status was checked empty after each one.
+`git status --short` was empty before the first break and is empty after the last, in all three passes. Each break
+was put back with `git checkout -- <file>`, and the status was checked empty after each one.
 
 ### Findings
 
@@ -271,9 +271,96 @@ put back with `git checkout -- <file>`, and the status was checked empty after e
 | 9 | test helpers: three types in one file, a copied source, a third Sendable idiom, missing `Used by:` | low | fixed |
 | 10 | a set length's redraw after a drop doesn't say what the window holds | low | fixed |
 | 11 | the page's second commit comes after the `wiring:` commit | low | answered |
-| 12 | `isEndless` read off the plan passes every test, though decision 4 rejects exactly that | medium | open |
-| 13 | a field that observation ignores passes every test | low | open |
-| 14 | a public read or init made internal passes every test, and *Not checked* names only the wider case | low | open |
+| 12 | `isEndless` read off the plan passes every test, though decision 4 rejects exactly that | medium | fixed |
+| 13 | a field that observation ignores passes every test | low | fixed |
+| 14 | a public read or init made internal passes every test, and *Not checked* names only the wider case | low | fixed |
+| 15 | an endless run's `hasNext` is pinned by no test: "always a next" passes every test | low | open |
+
+### Recheck 2, at `c697e45`
+
+**Recheck 1's findings, each checked again.**
+
+12. **Fixed.** `theMissesOfAnEndlessSessionHaveASetLength` makes a given run from the endless plan, and expects it
+    not endless, with a total of 2. Break N1, made again, fails it at `QuizRunTests.swift:103`. `total` read off the
+    plan the same way fails it at `:104`. Decision 4's (b) now names the test.
+13. **Fixed.** `QuizRunObservationTests` reads each field an intent changes inside `withObservationTracking`, changes
+    it, and expects the reader to be told once. Break N2, made again, fails at `QuizRunObservationTests.swift:33`:
+    "Confirmation was confirmed 0 times". `@ObservationIgnored` on `source` fails at `:28`, through
+    `droppedForSession`. `aRunIsObserved`'s doc comment now says only what it checks.
+14. **Fixed.** `RunPublicAccessTests` has a plain `import SarfQuiz`. Break N3, made again, stops the tests building
+    at `RunPublicAccessTests.swift:18`: "'currentIndex' is inaccessible due to 'internal' protection level". Break 19
+    stops it at `:42`: "'NoHistoryRecorder' initializer is inaccessible". As a spot check of the writer's list,
+    `QuizScore.wrong` made internal stops it at `:37`. The hand-made run moved into `QuizRunSamples`, and no copy is
+    left in `QuizRunTests`. I checked each sample's `Used by:` against its callers.
+
+**15. Low, new: an endless run's `hasNext` is pinned by no test.** I set `hasNext` to
+`isEndless || currentIndex + 1 < questions.count` (break R2-1), and all 209 tests pass. The two tests that read
+`hasNext`, `anotherQuestionFollowsUntilTheLast` and `theAppReadsARun`, both use given runs. Section d says `hasNext` is read off
+the index. Decision 5 says an endless run draws its next question in `check()`, so `hasNext` only reads. So when an
+endless pool runs dry, `check()` adds nothing, and `hasNext` must be false. The JS returns false there too
+(`quiz-run.js:124`, "the pool ran dry"). With the break, a dry endless session shows *Next* instead of *See
+results*, and `advance()` then hits its "no next" stop. This needs no logic that isn't built yet. Fix: one test,
+where a hand-made endless run with one question, answered, has no next, and with two questions it has one. Or one
+clause under *Not checked*.
+
+**Breaks made again.** These are the five that recheck 1 found uncaught, two variants from the writer's list, and
+one spot check. One at a time, each put back.
+
+| # | break | caught by |
+|---|---|---|
+| N1 | `isEndless` is `pool.plan.length == .endless` | `theMissesOfAnEndlessSessionHaveASetLength`, `QuizRunTests.swift:103` |
+| N1b | `total` is nil when the plan is endless | the same test, `:104` |
+| N2 | `@ObservationIgnored` on `submission` | `everyFieldAnIntentChangesIsObserved`, `QuizRunObservationTests.swift:33` |
+| N2b | `@ObservationIgnored` on `source` | the same test, `:28` |
+| N3 | `currentIndex`'s read internal: `var currentIndex` | build: `RunPublicAccessTests.swift:18` |
+| 19 | `NoHistoryRecorder.init` internal | build: `RunPublicAccessTests.swift:42` |
+| 21 | `questions` gets a public setter | nothing: 209 pass. *Not checked* names it, with the reason: a wider access level is seen by no test |
+| — | `QuizScore.wrong` internal (spot check) | build: `RunPublicAccessTests.swift:37` |
+
+**New breaks, one part over from the fixes:**
+
+| # | break | one over from | caught by |
+|---|---|---|---|
+| R2-1 | `hasNext` true for every endless run: `isEndless \|\| currentIndex + 1 < questions.count` | 12: where endlessness is read | **nothing**: 209 pass (finding 15) |
+| R2-2 | a set length's `total` is the plan's `.fixed` count, not the questions it holds | 12: the plan's length read in place of the run's | `aRunOfASetLengthHasATotal`, `QuizRunTests.swift:93`, for both sources; `theAppReadsARun`, `RunPublicAccessTests.swift:26` |
+| R2-3 | `@Observable` swapped for a bare `: Observable` conformance, so `requireObservable` still builds but nothing is tracked | 13, and first-pass break 13 | `everyFieldAnIntentChangesIsObserved`, at each of its six lines (`:28`, `:30`–`:34`) |
+| R2-4 | `QuizRun.init` made public | 14, the other way | the compiler: `QuizRun.swift:74`, "initializer cannot be declared public because its parameter uses an internal type" |
+
+On R2-4: while `QuestionSource` is internal, a public init can't be written at all. So *Not checked*'s "a public init"
+is pinned after all, by the compiler. That needs no change: the sentence is cautious, not wrong in a way that hides a
+gap.
+
+**Gates, re-run at `c697e45`.**
+
+- SarfQuiz: **209 tests in 39 suites pass**, with the base's one known issue in `FixtureTests`. That matches the card.
+  HEAD's tree, exported to scratch and built clean with `--build-tests`, gives no `warning:` lines.
+- SarfCore: **362 tests in 75 suites pass**, with the base's one known issue.
+- App tests with `agent-app-test.sh` on the agents' simulator: **437 tests in 63 suites, `TEST SUCCEEDED`**. I ran them
+  on a `git archive` of `c697e45` in my scratch folder, so no break could land in the build. The one warning that
+  isn't the App Intents tool's is the known one in `ChartPickersSection.swift:43`.
+- `smoke.mjs`: **502 passed, 0 failed**. `export-content.mjs --check`: **up to date**. `web-prototype`, `SarfCore` and
+  `ios/Awzan` have no diff.
+- `unit-files.sh <worktree> 7266046`: 21 files in the unit's own commits: 7 in `Run/`, 12 in the package's test
+  folder, the page and the card. `Package.swift` is the only file in the `wiring:` commit. That matches the brief and
+  the card. `git diff 4255d10..HEAD -- ios/Packages/SarfQuiz/Sources` is empty, as the card says.
+- Each fix-round commit's `ios/Packages`, exported to scratch: `fc42b4c` 204 in 37 · `bcbe254` 205 in 37 · `270bb02`
+  206 in 38 · `d1f89fb` 209 in 39, each with the one known issue. That matches the card. `c50e81d` changes only doc
+  comments in `QuizRunSamples`.
+
+**Checklist items checked on the fix round's diff:** 2, 4, 8, 11, 16, 18, 19, 20, 21, 22, 24, 25, 27, 28, 31.
+- On 2: `handMadeRun`'s `source: .given` default belongs to a test sample, not to domain data, and the card names it.
+- On 11 and 24: `QuizRunObservationTests` and `RunPublicAccessTests` are named for what they check, as
+  `RunConcurrencyTests` is. Each has a row in the card's *Files*.
+- On 22: the three test-shape choices have card rows. Their files explain them in the first line and the doc
+  comments, not in a `CHOICE:`. I didn't count that, as recheck 1 didn't for `RunConcurrencyTests`.
+- On 19: *Needs the owner* now lists the two new files among `QuestionSamples`' missing `Used by:` callers.
+
+**Not checked:** the same as the first pass.
+
+**Verdict, recheck 2.** Not ready to merge, by one low finding. Findings 12, 13 and 14 are fixed: each break that
+went uncaught in recheck 1 is now caught, except 21, which *Not checked* names with its reason. Three of the four new
+breaks are caught. R2-1 is neither caught nor named (finding 15). One test, or one clause under *Not checked*, closes
+it. Under ledger D4 the unit has one fix round left.
 
 ### Recheck 1, at `4255d10`
 
