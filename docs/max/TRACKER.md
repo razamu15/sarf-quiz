@@ -4,11 +4,8 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-| # | What | Holds up |
-|---|---|---|
-| 1 | **Say go to start Wave 2's agents.** Every Wave 2 unit has its worktree, cut from `max`, and its brief is written. No agent is running. | all of Wave 2 |
-
-Your next reads, the question-builder, quiz-run and live-recount skeletons, appear here as Wave 2 writes them.
+Nothing right now. Your next reads, the question-builder, quiz-run and live-recount skeletons, appear here as Wave 2
+writes them.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -45,28 +42,28 @@ All ten units and both skeletons are on `max`. You read the three skeletons and 
 Gates on `max` (2026-11-07): SarfCore 362 tests, SarfQuiz 176, the app 437, JS smoke 502 / 502, the corpus up to
 date. Sālim, mahmūz, muḍāʿaf and ajwaf come from their engines; mithāl and nāqiṣ still come from the corpus.
 
-## Wave 2 · The quiz core — paused until you say go
+## Wave 2 · The quiz core — running since 2026-11-07
 
 Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `max` at `7266046`. The three
 marked "after" make theirs from the unit they wait for.
 
 | Unit | Slug | What | Waits for | State |
 |---|---|---|---|---|
-| Skeleton: builders | `skeleton-builders` | the question-builder shape (S4.2–4.5), and "this root's noun as if it had form F" | — | worktree made |
-| Skeleton: quiz run | `skeleton-run` | dispatch and the quiz run (S4.6–4.7) | — | worktree made |
-| R6 | `r6` | nāqiṣ, on its engine; no group left on the corpus | — | worktree made |
-| R4 | `r4` | mithāl, on its engine | — | worktree made |
-| S3.1 | `s3-1` | the random sources, the word pool, the pool-parity fixture | — | worktree made |
+| Skeleton: builders | `skeleton-builders` | the question-builder shape (S4.2–4.5), and "this root's noun as if it had form F" | — | running |
+| Skeleton: quiz run | `skeleton-run` | dispatch and the quiz run (S4.6–4.7) | — | running |
+| R6 | `r6` | nāqiṣ, on its engine; no group left on the corpus | — | running |
+| R4 | `r4` | mithāl, on its engine | — | running |
+| S3.1 | `s3-1` | the random sources, the word pool, the pool-parity fixture | — | running |
 | S3.2 | `s3-2` | the parse axes | S3.1 | after S3.1 |
 | S3.3 | `s3-3` | relevance | S3.2 | after S3.2 |
-| S2.2–2.3 | `s2-2-2-3` | Question, Answer and grading | — | worktree made |
-| S5.1 | `s5-1` | the Practice draft | — | worktree made |
+| S2.2–2.3 | `s2-2-2-3` | Question, Answer and grading | — | running |
+| S5.1 | `s5-1` | the Practice draft | — | running |
 | Skeleton: recount | `skeleton-recount` | the live recount (S5.2) | S5.1 | after S5.1 |
-| S7.1 + 7.3 | `s7-1-7-3` | saved records, stats | — | worktree made |
-| S4.8 | `s4-8` | tips | — | worktree made |
-| S4.11 | `s4-11` | the prompt-card sections | — | worktree made |
-| R2 fix | `r2-d5` | muḍāʿaf names sālim's stems (D5) | — | worktree made |
-| Names | `names-1` | every Wave 1 name side by side, before Walkthrough 1 | — | worktree made |
+| S7.1 + 7.3 | `s7-1-7-3` | saved records, stats | — | running |
+| S4.8 | `s4-8` | tips | — | running |
+| S4.11 | `s4-11` | the prompt-card sections | — | running |
+| R2 fix | `r2-d5` | muḍāʿaf names sālim's stems (D5) | — | running |
+| Names | `names-1` | every Wave 1 name side by side, before Walkthrough 1 | — | running |
 
 ## Waves 3–5
 
@@ -87,8 +84,8 @@ marked "after" make theirs from the unit they wait for.
 | Question and Answer | before S2.2–2.3 starts | S2.2–2.3 | read and approved (D6) |
 | Pool, axes and rules | end of Wave 1 | S3.1–3.3 | read and approved (D6) |
 | Saved records | end of Wave 1 | S7.1 + 7.3 | read and approved (D6) |
-| Question-builder shape | end of Wave 2 | S4.2–4.5 | `skeleton-builders`, paused |
-| Quiz run | end of Wave 2 | S4.6–4.7 | `skeleton-run`, paused |
+| Question-builder shape | end of Wave 2 | S4.2–4.5 | `skeleton-builders`, being written |
+| Quiz run | end of Wave 2 | S4.6–4.7 | `skeleton-run`, being written |
 | Live recount | end of Wave 2 | S5.2–5.3 | `skeleton-recount`, after S5.1 |
 | Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | — |
 
