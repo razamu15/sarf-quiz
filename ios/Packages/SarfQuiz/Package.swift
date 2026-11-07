@@ -9,7 +9,8 @@ import PackageDescription
 
 let package = Package(
     name: "SarfQuiz",
-    platforms: [.iOS(.v18)],
+    // macOS 14 only so `swift test` can build the quiz run on the Mac: Observation needs it.
+    platforms: [.iOS(.v18), .macOS(.v14)],
     products: [
         .library(name: "SarfQuiz", targets: ["SarfQuiz"]),
     ],
