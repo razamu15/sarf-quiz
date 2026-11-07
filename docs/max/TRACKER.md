@@ -4,15 +4,29 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-Two skeleton pages are written. Their checkers found things, and the fix rounds haven't run yet, so a page may still
-shift a little. The decisions sit in section f of each page, and those are what to read first.
+**Two skeletons to read**, now on `max`. Read section f of each first. The units that build on them start in Wave 3.
 
 | Read | Where | First |
 |---|---|---|
-| Question builders | `.claude/worktrees/u-skeleton-builders/docs/max/skeletons/question-builders.md` | Decisions 6–8. Decision 7 keeps Form I as a wrong form for a root with no Form I, which goes against `IOS_PORT_PLAN.md:447`. Decision 8 asks how many readings a parse sheet lists: up to six (twelve at most), or only the doer's (three at most). |
-| Quiz run | `.claude/worktrees/u-skeleton-run/docs/max/skeletons/quiz-run.md` | Decisions 1, 3, 6 and 7. Decision 1 needs `.macOS(.v14)` in SarfQuiz's `Package.swift`. Decision 6 asks what counts as a repeat: the same category and word spec, or (c) the same word shown. |
+| Question builders | `docs/max/skeletons/question-builders.md` | Decisions 6–8. Decision 7 keeps Form I as a wrong form for a root with no Form I, which goes against `IOS_PORT_PLAN.md:447`. Decision 8 lets a parse sheet list every reading the card grades right: up to six, twelve at most. The alternative is only the doer's, three at most. |
+| Quiz run | `docs/max/skeletons/quiz-run.md` | Decisions 1, 3, 6 and 7. **Decision 7 replaces a default you approved (D6):** a parse row is dropped only where the JS gives up, not at the first failed draw. Decision 6 makes a repeat the same kind about the same cell. Decision 1 adds `.macOS(.v14)` to SarfQuiz's `Package.swift` (merged as its wiring). |
 
-The live-recount skeleton comes after S5.1.
+**Walkthrough 1 can start.** Grading is in. The names check opens it: `docs/max/walkthroughs/wave-1-names.md`.
+
+**Questions on the cards.** Each is under *Needs the owner* on its card. Nothing is blocked on them yet.
+
+| Card | The question |
+|---|---|
+| `s2-2-2-3` | A blank parse row, two picks on a one-pick row, or a word of only spaces: grade it wrong (built, as the JS does), or stop the app? The writer recommends the stop. Choosing it reopens D6 for one skeleton line. |
+| `s3-2` | `02-quiz.md:98` says chips in a row are shuffled. D6 keeps them in case order, except the doer row. The spec line needs your edit. |
+| `s3-3` | Section e's line on dropped rows, against the two stops the unit added. The stops are built. |
+| `r2-d5` | Does D5 cover the noun tables too? Muḍāʿaf still writes out 11 noun templates that are sālim's (a FUTURE FIX). |
+| `r4` | Eight يءس cells may be misspelled, all with a bare hamza after a long ī. One is اِيءَسْ, where handouts write اِيئَسْ. The JS writes them the same way. Also, `KNOWN_CONJUGATION_ERRORS.md` says 28 Form V cells; the count is 42. |
+| `s5-1` | Once lafīf is released, does it get one chip or two? |
+
+**Mine, at the next merge:** the eleven *Used by* lines S4.11 left without a caller; `tips.json`, `plan-pools.json`
+and their dump scripts in Appendix A's *Generated* row; `Rig.stub` force-unwrapping in `ServiceFixtures.swift`; the
+made-up root in `Root.init`'s *Used by*; the app's model container, when the first screen reads history.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -49,30 +63,34 @@ All ten units and both skeletons are on `max`. You read the three skeletons and 
 Gates on `max` (2026-11-07): SarfCore 362 tests, SarfQuiz 176, the app 437, JS smoke 502 / 502, the corpus up to
 date. Sālim, mahmūz, muḍāʿaf and ajwaf come from their engines; mithāl and nāqiṣ still come from the corpus.
 
-## Wave 2 · The quiz core — running since 2026-11-07
+## Wave 2 · The quiz core — merged 2026-11-07, but for the live recount
 
-It stopped partway through the first fix rounds, when the five-hour usage limit ran out. It picks up from there.
+The live-recount skeleton was in its last fix round when the usage limit stopped it. It resumes, and merges at the
+next window.
 
 Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `max` at `7266046`. The three
 marked "after" make theirs from the unit they wait for.
 
 | Unit | Slug | What | Waits for | State |
 |---|---|---|---|---|
-| Skeleton: builders | `skeleton-builders` | the question-builder shape (S4.2–4.5), and "this root's noun as if it had form F" | — | page written and checked; fix round 1 next |
-| Skeleton: quiz run | `skeleton-run` | dispatch and the quiz run (S4.6–4.7) | — | page written and checked; fix round 1 next |
-| R6 | `r6` | nāqiṣ, on its engine; no group left on the corpus | — | written and checked; fix round 1 next |
-| R4 | `r4` | mithāl, on its engine | — | written and checked; fix round 1 half done |
-| S3.1 | `s3-1` | the random sources, the word pool, the pool-parity fixture | — | written and checked; fix round 1 half done |
-| S3.2 | `s3-2` | the parse axes | S3.1 | after S3.1 |
-| S3.3 | `s3-3` | relevance | S3.2 | after S3.2 |
-| S2.2–2.3 | `s2-2-2-3` | Question, Answer and grading | — | fix round 1 done; recheck next |
-| S5.1 | `s5-1` | the Practice draft | — | recheck 1 done; fix round 2 next |
-| Skeleton: recount | `skeleton-recount` | the live recount (S5.2) | S5.1 | after S5.1 |
-| S7.1 + 7.3 | `s7-1-7-3` | saved records, stats | — | written; check next |
-| S4.8 | `s4-8` | tips | — | written and checked; fix round 1 next |
-| S4.11 | `s4-11` | the prompt-card sections | — | written; check next |
-| R2 fix | `r2-d5` | muḍāʿaf names sālim's stems (D5) | — | written and checked; fix round 1 next |
+| Skeleton: builders | `skeleton-builders` | the question-builder shape (S4.2–4.5), and "this root's noun as if it had form F" | — | merged 2026-11-07 |
+| Skeleton: quiz run | `skeleton-run` | dispatch and the quiz run (S4.6–4.7) | — | merged 2026-11-07 |
+| R6 | `r6` | nāqiṣ, on its engine; no group left on the corpus | — | merged 2026-11-07 |
+| R4 | `r4` | mithāl, on its engine | — | merged 2026-11-07 |
+| S3.1 | `s3-1` | the random sources, the word pool, the pool-parity fixture | — | merged 2026-11-07 |
+| S3.2 | `s3-2` | the parse axes | S3.1 | merged 2026-11-07 |
+| S3.3 | `s3-3` | relevance | S3.2 | merged 2026-11-07 |
+| S2.2–2.3 | `s2-2-2-3` | Question, Answer and grading | — | merged 2026-11-07 |
+| S5.1 | `s5-1` | the Practice draft | — | merged 2026-11-07 |
+| Skeleton: recount | `skeleton-recount` | the live recount (S5.2) | S5.1 | fix round 3, stopped by the limit; resumes |
+| S7.1 + 7.3 | `s7-1-7-3` | saved records, stats | — | merged 2026-11-07 |
+| S4.8 | `s4-8` | tips | — | merged 2026-11-07 |
+| S4.11 | `s4-11` | the prompt-card sections | — | merged 2026-11-07 |
+| R2 fix | `r2-d5` | muḍāʿaf names sālim's stems (D5) | — | merged 2026-11-07 |
 | Names | `names-1` | every Wave 1 name side by side, before Walkthrough 1 | — | merged 2026-11-07 |
+
+Gates on `max` (2026-11-07): SarfCore 460 tests, SarfQuiz 437, the app 523, JS smoke 502 / 502, the corpus and
+every generated fixture up to date. Every verb type but lafīf comes from its own engine.
 
 ## Waves 3–5
 
@@ -93,14 +111,14 @@ marked "after" make theirs from the unit they wait for.
 | Question and Answer | before S2.2–2.3 starts | S2.2–2.3 | read and approved (D6) |
 | Pool, axes and rules | end of Wave 1 | S3.1–3.3 | read and approved (D6) |
 | Saved records | end of Wave 1 | S7.1 + 7.3 | read and approved (D6) |
-| Question-builder shape | end of Wave 2 | S4.2–4.5 | `skeleton-builders`, written: read section f |
-| Quiz run | end of Wave 2 | S4.6–4.7 | `skeleton-run`, written: read section f |
-| Live recount | end of Wave 2 | S5.2–5.3 | `skeleton-recount`, after S5.1 |
+| Question-builder shape | end of Wave 2 | S4.2–4.5 | written: `docs/max/skeletons/question-builders.md` |
+| Quiz run | end of Wave 2 | S4.6–4.7 | written: `docs/max/skeletons/quiz-run.md` |
+| Live recount | end of Wave 2 | S5.2–5.3 | `skeleton-recount`, in its last fix round |
 | Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | — |
 
 ## Walkthroughs
 
 | Wave | When | State |
 |---|---|---|
-| 1 | once S2.2–2.3 lands: it traces one Question through grading. The names check (`names-1`) opens it. | — |
+| 1 | now: it traces one Question through grading. The names check (`names-1`) opens it. | ready to start |
 | 2–5 | at the end of each wave | — |

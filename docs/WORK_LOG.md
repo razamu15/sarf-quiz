@@ -7,6 +7,19 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-07 (evening) — Wave 2 into `max`
+
+- **Thirteen units merged**, each written, checked with deliberate breaks, and fixed until its checker passed it. Two
+  needed all three fix rounds: the quiz-run skeleton and nāqiṣ.
+- **Engines:** mithāl and nāqiṣ now come from their own engines, so every verb type but lafīf does. Muḍāʿaf names
+  sālim's stems (D5).
+- **Quiz core:** grading; the random sources, word pool, parse axes and relevance; tips; the prompt-card sections; the
+  Practice draft; saved records and stats.
+- **Two skeletons to read:** question builders and quiz run. The tracker lists the decisions to read first, and the
+  questions the cards leave for you.
+- **Walkthrough 1 can start**, now that grading is in.
+- **The live-recount skeleton** was in its last fix round when the usage limit stopped it again. It resumes.
+
 ## 2026-11-07 (noon) — Wave 2 paused by the usage limit, then resumed
 
 - **Wave 2 ran until the five-hour usage limit stopped it**, partway through the first fix rounds. Every unit was
