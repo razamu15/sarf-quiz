@@ -27,7 +27,7 @@ of the **new** questions come from that.
 
 | # | The question | | Where | Answered by |
 |---|---|---|---|---|
-| 1 | After each change to the draft, count it again. | have, on the one thread | `practice-classic.js:52`, `:63`, `:73`, `:83`, `:94`, `:124`, `:130`, then `:133` | `SetupCounter.recount(_:)` |
+| 1 | After each change to the draft, count it again. | have, on the one thread | `practice-classic.js:52`, `:63`, `:74`, `:84`, `:94`, `:124`, `:130`, then `:133` | `SetupCounter.recount(_:)` |
 | | | new, off the main actor | `03-practice.md:170`, `platform.md:63`, `IOS_PORT_PLAN.md:279` | |
 | 2 | Which plan is counted? The one Start would run. | have | `practice-classic.js:133`, `state.js:53` | `draft.plan(playableTypes:)`; kept as `CountedSetup.plan` |
 | 3 | The first count, before the screen first draws. | have, the first draw | `practice-classic.js:133` | `SetupCounter.count(_:)`, at once |
@@ -46,7 +46,7 @@ of the **new** questions come from that.
 | 11 | How many, in which unit: `≈ 1,400 words`. | have | `practice-classic.js:156–160`, `relevance.js:143–147`; `03-practice.md:58`, `:78–86` | `CountedSetup.questionCount` |
 | 12 | Which rows or kinds are asked: the ticks. | have | `practice-classic.js:134–138`; `03-practice.md:59` | `relevance.liveCategories` |
 | 13 | Which are retired, each with its reason. | have | `practice-classic.js:139`; `03-practice.md:60–61`, `:72` | `relevance.retired` |
-| 14 | Nothing to ask: one line, every reason, and Start disabled at its size. | have | `practice-classic.js:137`, `:158–163`; `03-practice.md:76`, `:133`, `:174` | `CountedSetup.isEmpty` (decision 11) |
+| 14 | Nothing to ask: one line, every reason, and Start disabled at its size. | have | `practice-classic.js:138`, `:158–163`; `03-practice.md:76`, `:133`, `:174` | `CountedSetup.isEmpty` (decision 11) |
 | 15 | What to show while a count runs. | new | `platform.md:63` | the last `CountedSetup` that landed (decision 7) |
 | 16 | The length row: 5 · 10 · 20 · ∞. | have | `practice-classic.js:127–131`; `03-practice.md:62`, `:75` | the draft's `length`; not the count |
 
@@ -125,9 +125,10 @@ One type per file. Lines are the file's whole length.
 Tests, in `Tests/SarfQuizTests/`. Nothing here is saved, so there is no raw value or saved key to pin. Instead the
 tests make each type by its memberwise init and read each stored field by name, so a rename stops them building:
 
-- `CountedSetupTests`: a count keeps its pool, relevance and count; its plan is its pool's, length and all; a count
-  with words is not empty, in either unit; a count of no questions is empty though Write the word is live; a count
-  of no words is empty; a count comes back from another task.
+- `CountedSetupTests`: a count keeps its pool, relevance and count; its plan is its pool's, length and all; its plan
+  keeps the length picked, 20 or endless; a count with words is not empty, in either unit; a count of no questions is
+  empty though Write the word is live; a count with words that asks nothing is empty; a count of no words is empty; a
+  count comes back from another task.
 - `SetupCounterTests`: a counter keeps its lexicon and its service; it can be handed to another task.
 
 ---
@@ -346,7 +347,7 @@ are.
 | each recount | `Task { … }`, an unstructured task | started by a change. It starts on the main actor, because it is made there |
 | | its handle, a `Task<Void, Never>`, kept in `runningRecount` | what the next change cancels, and what a test awaits |
 | replacing a recount | `runningRecount?.cancel()` | marks the older task cancelled. It stops nothing by itself: code has to look |
-| the walk | `@concurrent` on `recount(_:)` | runs on Swift's pool of background threads, whatever actor calls it. Swift 6 mode already runs a nonisolated `async` function there. `@concurrent`, from Swift 6.2, says so in the signature, and keeps it so if the app ever turns on Xcode's *approachable concurrency*, under which such a function runs on the caller's actor |
+| the walk | `@concurrent` on `recount(_:)` | runs on Swift's pool of background threads, whatever actor calls it. Swift 6 mode already runs a nonisolated `async` function there. `@concurrent`, from Swift 6.2, says so in the signature. The setting that would change it is per module: `recount` is SarfQuiz's, so only `NonisolatedNonsendingByDefault` in SarfQuiz's `Package.swift` could move such a function onto the caller's actor, and `@concurrent` keeps it off. The app's *approachable concurrency* would change only the app's own parts, the model's `recount` function type and `HeldRecount.recount`, and the walk still leaves the main actor (scratch-tested) |
 | | `Task.isCancelled`, read once before the walk | a recount replaced before it began walks nothing |
 | | `throws(CancellationError)`, a typed throw | being cancelled is the only way a recount fails |
 | crossing over | `Sendable` | the plan goes out and the `CountedSetup` comes back. The compiler checks that both are safe to hand across. `WordPool`, `Relevance`, `QuestionCount`, `QuizPlan`, `LexiconService` and `ConjugationService` already are |
@@ -570,6 +571,14 @@ rename or a reshape, never a migration. But S5.2–5.3, S5.4–5.5 and S5.6 are 
   - (b) As the JS: the tick, and a zero count. The design's `SetupBar` enables Start from its asks line alone
     (`SetupBarAsks.canStart`), so S5.4–5.5 would pass `.nothing` anyway.
   - (c) Empty when the count is zero. **Built.**
+- **This changes an answer D6 settled. It is under *Needs the owner* on the card.** The pool skeleton's question 21,
+  "Is nothing live?", is answered by `liveCategories.isEmpty`, and that is what fed the "Nothing — widen the
+  selection" line there (`practice-classic.js:136–138`). Here the line follows `isEmpty` instead. The two agree
+  whenever nothing is live, because the count is then zero. They differ only for a setup with a live kind and no word:
+  Write the word with no tense ticked. The JS prints "✓ Write the word" and a zero count there. This page prints
+  "Nothing — widen the selection", with no tick. `liveCategories.isEmpty` itself is unchanged; only which fact the
+  line reads is. Until you decide, S5.4–5.5 builds (c), because the spec disables Start at zero (`03-practice.md:147`)
+  and the design's `SetupBar` would enable it from a ticked line.
 
 ### 12 · A setting that changes what is playable
 
@@ -592,24 +601,44 @@ rename or a reshape, never a migration. But S5.2–5.3, S5.4–5.5 and S5.6 are 
 
 ### 13 · The names
 
+- **JS.** Nothing names the count as a whole, because nothing keeps it. The screen calls `relevance(pool)` for
+  `{ live, dead }` and `possibleQuestions(pool)` for `possible`, printed with a `unit` (`practice-classic.js:134`,
+  `:156–157`). The wizard keeps the last as `lastCount` and `lastLive` (`practice-wizard.js:156–157`).
+  - First open: `possible` is `1400`, `unit` is `'words'`, `live` is the form, tense and doer rules.
+- **Spec.** Names the bar's parts, not a type: "This setup asks" with `≈ 1,400 words` beside it, the ticks, and the
+  reasons (`03-practice.md:58–61`); "the live count" (`:133`).
 - **Built.** `CountedSetup`: one count of a setup. `SetupCounter`, with `count(_:)` for the first count, made at once,
   and `recount(_:)` for every later one, off the main actor. `questionCount`, after its type. On the model:
   `counted`, `runningRecount`, `recount`.
+  - First open: `practice.counted.questionCount` is `.words(1400)`, and `practice.counted.relevance.liveCategories`
+    is `[.form, .tense, .doer]`.
 - **Instead.** `RecountResult`, which names the act and not the thing. One `count` with an `async` twin of the same
   name: Swift would pick one by context, and a reader couldn't see which.
 
 ### 14 · The memberwise init is internal
 
+- **JS.** There is no constructor. The count is two plain values, made where they are printed
+  (`practice-classic.js:134`, `:156`), so nothing can pair one pool's count with another pool's ticks.
+- **Spec.** Silent.
 - **Built.** As `WordPool`'s is. The counter makes counts, and SarfQuiz's tests make one by hand. The app's tests make
   one with the real counter, since S5.4–5.5 starts after S5.2–5.3.
-- **Instead.** Public. A preview could then pair one pool with another pool's relevance.
+  - In SarfQuiz's tests: `CountedSetup(pool:relevance:questionCount:)`, typed out. In the app's tests:
+    `counter.count(plan)`.
+- **Instead.** Public. A preview could then pair one pool with another pool's relevance: the first-open pool, say,
+  with the derived-noun kinds ticked.
 
 ### 15 · The first count runs on the main thread
 
+- **JS.** The first draw walks the pool inline, as every draw does, on the page's one thread
+  (`practice-classic.js:133`).
+  - First open: the screen draws once, with `≈ 1,400 words`, and there is never a frame without a count.
+- **Spec.** "The walk must run **off the main actor**" (`platform.md:63`). This decision departs from that line, for
+  the first count only. The draft lasts for the app session (`03-practice.md:138`, `platform.md:56`).
 - **Built.** Once, in the model's `init`, at launch: about 3 ms on the Mac in a release build, 7 ms in a debug one,
-  for the first-open plan. The draft lasts while the app is open (`platform.md:57`), so it is never counted at once
-  again.
-- **Instead.** Decision 7 (d): the first count off the main actor too, and a bar with no count for its first frames.
+  for the first-open plan. Because the draft lasts while the app is open, it is never counted at once again.
+  - Launch, then open Practice: the bar already says `≈ 1,400 words`. Every tap after that counts off the main actor.
+- **Instead.** Decision 7 (d): the first count off the main actor too, as the spec's line says, and a bar with no
+  count for its first frames.
 
 ---
 
