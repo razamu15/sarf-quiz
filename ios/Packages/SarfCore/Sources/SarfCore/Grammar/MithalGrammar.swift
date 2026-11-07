@@ -47,6 +47,8 @@ enum MithalGrammar {
     /// Used by: FormIPresentStems, MithalConjugator.
     enum FormIPresentMalum: Sendable {
         /// Sālim's, bāb by bāb.
+        ///
+        /// CHOICE: the root's `faaDrops` is not read here.
         case sound(SalimGrammar.Stem)
         /// One row per bāb, written out because the wāw drops in some.
         case perBab([Bab: WawiBabStem])
@@ -64,6 +66,8 @@ enum MithalGrammar {
     /// past is a plain consonant (وَعَدَ is built like نَصَرَ). The present is each
     /// verb type's own, keyed by it.
     ///
+    /// CHOICE: keyed by `VerbType`, so a root of another type has no present.
+    ///
     /// Used by: FormStemShape.formI, MithalConjugator.
     struct FormIStems: Sendable {
         let madiMalum: SalimGrammar.Stem
@@ -74,7 +78,8 @@ enum MithalGrammar {
     /// How one form's stems are given: Form I's, or a mazīd form's four charts.
     ///
     /// CHOICE: the table says which shape a form has, so the conjugator keeps no
-    /// check for Form I.
+    /// check for Form I. The forms that are sālim's whole are `.mazid` like IV,
+    /// VIII and X: the conjugator does the same with all of them.
     ///
     /// Used by: stems(for:), MithalConjugator.
     enum FormStemShape: Sendable {
@@ -168,6 +173,7 @@ enum MithalGrammar {
 
         case .ix:
             // Form IX has no charts in any verb type, and no mithāl root takes it.
+            // CHOICE: nil, rather than naming sālim's Form IX stems, which nothing would read.
             return nil
         }
     }
@@ -194,6 +200,9 @@ enum MithalGrammar {
     /// stems. A row where that ḥaraka is a ḍamma or a kasra writes the letter
     /// itself, not radical 1. The sukūn on a long vowel comes off when the word is
     /// built.
+    ///
+    /// CHOICE: as in the stems, a noun that is sālim's names sālim's, and one that
+    /// differs is written out.
     ///
     /// Used by: MithalConjugator.
     static func nounStems(for form: VerbForm) -> SalimGrammar.NounStems {

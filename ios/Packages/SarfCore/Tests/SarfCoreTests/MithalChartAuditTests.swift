@@ -47,7 +47,9 @@ enum MithalChartAudit {
         var tag: String { "[\(rawValue)]" }
 
         /// Whether the opening shows the cell even where it is the sālim word.
-        /// Only mithāl's own decision is; the other two are sālim's too.
+        ///
+        /// CHOICE: only mithāl's own decision is; the other two are sālim's too, and
+        /// are tagged only where a cell shows.
         var showsEvenWhereSalims: Bool {
             switch self {
             case .formVKeepsFaa: return true
@@ -235,6 +237,7 @@ enum MithalChartAudit {
             sections.append(differences(services, root, form))
             sections.append("")
         }
+        // CHOICE: the opening's root-forms in full, not all 104.
         sections.append("## Every chart")
         sections.append("")
         sections.append("The same root-forms in full. An empty cell is a word the engine does not make.")
