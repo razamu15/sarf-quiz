@@ -163,8 +163,106 @@ check. This gap is the whole package's, not only this unit's.
 
 ## Checker found
 
-*By the checker. First pass at `53d2fe6`; round 1 recheck at `06e70c5`, 2026-11-07. I changed no code. Everything
-below is reported, not fixed.*
+*By the checker. First pass at `53d2fe6`; round 1 recheck at `06e70c5`; round 2 recheck at `eadcaf3`, 2026-11-07. I
+changed no code. Everything below is reported, not fixed.*
+
+### Round 2 recheck, at `eadcaf3`
+
+**Status before the first break:** `git status --short` was empty. It was empty after every break, and before this
+commit.
+
+**Verdict: one more fix round, the third and last (ledger D4).** Findings 10 to 13 are fixed. Nothing high or medium
+is open. But three new breaks, each one part over from a fixed one, pass every test, and the card doesn't name them
+under *Not checked*. All three are low. Each fix is one or two lines, and I tested each in scratch. Naming any of them
+under *Not checked*, with the reason, would also do.
+
+| # | severity | finding | final state |
+|---|---|---|---|
+| 1–9 | | the first pass's findings | as in the round 1 table below: 1–7 and 9 **fixed**, 8 **answered** (the owner's) |
+| 10 | medium | gate 2: `plan` is pinned only on its length | **fixed**: `itsPlanIsItsPoolsInEveryField` catches N1, N3 and N4, and the new N7 |
+| 11 | low | gate 2: `isEmpty` is never tested at a count of one | **fixed** for `.questions`: `aCountOfOneQuestionIsNotEmpty` catches N2. The words unit: finding 14 |
+| 12 | low | the page's planned tests don't pin decision 5's cancel | **fixed**: the held recount notes each cancel, and the two-tap test expects the older recount cancelled and the newer not. P2 fails it, in both cases. P1 still fails it |
+| 13 | low | a held recount that loses a continuation hangs the test | **fixed**: section e warns of it, and plans `HeldRecount.ended(_:within:)`. P3 now fails in 5.3 s. How a break of the guard shows: finding 16 |
+| 14 | low (new) | gate 2: a count of one word is never tested; N5 passes | **open** |
+| 15 | low (new) | gate 2: a count's unit is read back only as `.words`; N6 passes | **open** |
+| 16 | low (new) | the page's hang guard is untested itself; P5 passes, and P5 with P3 passes too | **open** |
+| 17 | nit (new) | `aCountOfOneQuestionIsNotEmpty`'s doc says "one verb" | **open** |
+
+B13 and B14 still pass every test. They are named under *Not checked*, with the reason, so they need nothing more.
+
+**14. Low, gate 2: one word to parse is never tested.** Finding 11 asked for a `.questions(1)` count that is not
+empty, and the fix added that. With `isEmpty` as `count < 2` for `.words` only and `count == 0` for `.questions` (N5),
+all 210 tests pass. The words unit is tested only at 0 and 1,400. The fix: a `.words(1)` count that is not empty,
+beside `aCountOfOneQuestionIsNotEmpty`. In a scratch copy of `eadcaf3`, that test passes (211 tests) and fails with N5.
+
+**15. Low, gate 2: a count's unit is read back only as words.** `aCountKeepsWhatItWasMadeWith` reads `questionCount`
+back from the first-open count, which is `.words(1400)`. No test reads a `.questions` count back. With the init
+storing a `.questions(n)` count as `.words(n)` (N6), all 210 tests pass, because `isEmpty` reads the number and not
+the unit. Then the setup bar would say "≈ 423 words" for a Write the word or derived-noun session. This is finding 10's
+gap in another field: a field pinned only at the first-open value. The fix is one line in `aCountWithWordsIsNotEmpty`:
+`#expect(counted.questionCount == .questions(423))`. In scratch, it fails with N6 ("`.words(423)` == `.questions(423)`")
+and passes without it.
+
+**16. Low: nothing checks that the hang guard answers false.** Finding 13's fix depends on `ended(_:within:)` answering
+false when its limit runs out. In a copy of the writer's `probe-round2`, I made its timer answer true (P5). All six
+probe tests pass. With P3 as well, so that one continuation is kept per plan, `twoRecountsOfOnePlanBothEnd` passes
+after 5.3 s. The lost recount is never noticed, and the only trace is a `SWIFT TASK CONTINUATION MISUSE` line in the
+log. If S5.2–5.3 writes the guard the wrong way round, its tests pass with a lost recount. The fix is one more planned
+test on the page: a recount that is never let through has not ended when the limit runs out. Then let it through, and
+it has. In a probe copy, `#expect(await Held.ended(model.runningRecount, within: .milliseconds(100)) == false)` and
+then, after `letThrough`, `#expect(await Held.ended(model.runningRecount))`: 7 tests pass clean, and this one fails
+with P5.
+
+**17. Nit, checklist 21: "one verb".** `aCountOfOneQuestionIsNotEmpty` says "one verb, one cell". Its pool's
+candidates are every sound Form I verb, 25 of them, and only the hand-made summary has one cell. "One cell, made by
+hand" would be right.
+
+**Gate 2, round 2, one break at a time.** The N and R breaks were made in the worktree, tested with `swift test` on
+SarfQuiz, and put back with `git checkout --`. The P breaks were made in copies of the writer's `probe-round2`, each
+with an outer bound of 240 s. The runners and every log are in
+`/private/tmp/claude-501/-Users-saad-Desktop-sarf-quiz-app/9607a014-bca3-4a76-9b6a-f35fff3915d8/scratchpad/skeleton-recount/round2/`
+(`breaks.py`, `probe-breaks.py`, `fix-check.py`, `guard-check.py`, one `.log` per break). The app tests had finished
+before the first break.
+
+| # | break | caught by |
+|---|---|---|
+| N1 again | `plan`'s quiz type is always `.identify` | `itsPlanIsItsPoolsInEveryField` |
+| N2 again | `isEmpty` is `count < 2` | `aCountOfOneQuestionIsNotEmpty` |
+| N3 again | `plan`'s moods are always `[.raf]` | `itsPlanIsItsPoolsInEveryField` |
+| N4 again | `plan`'s tenses are always `[.madi, .mudari]` | `itsPlanIsItsPoolsInEveryField` |
+| B13 again | `SetupCounter.init` made internal | nothing; named under *Not checked* |
+| B14 again | `CountedSetup.isEmpty` made internal | nothing; named under *Not checked* |
+| P1 again | the probe model's plan check deleted | `olderLandingLateIsDropped(checksPlan: true)`: the older count is shown |
+| P2 again | the probe model no longer cancels the older recount | `olderLandingLateIsDropped`, both cases: `cancelledRecounts(of: Plan(n: 1))` is 0, not 1 |
+| P3 again | the held recount keeps one continuation per plan | `twoRecountsOfOnePlanBothEnd` fails after 5.3 s: `ended(first)` is false |
+| N5, new | `isEmpty` is `count < 2` for `.words` only | **nothing**: finding 14 |
+| N6, new | the init stores a `.questions(n)` count as `.words(n)` | **nothing**: finding 15 |
+| N7, new | `plan`'s verb types widened to their group's (`ajwafWaw` becomes `ajwafWaw`, `ajwafYa`) | `itsPlanIsItsPoolsInEveryField` |
+| P5, new | `ended(_:within:)` answers true when its limit runs out | **nothing**: finding 16 |
+| P5 with P3 | that, and one continuation per plan | **nothing**: `twoRecountsOfOnePlanBothEnd` passes after 5.3 s |
+| P6, new | `letThrough` resumes only the first waiting recount of a plan | `twoRecountsOfOnePlanBothEnd` fails after 5.3 s: `ended(again)` is false |
+| P7, new | the model cancels the newer recount, not the older (the cancel moved below the new task) | `olderLandingLateIsDropped`, both cases (`cancelledRecounts(of: Plan(n: 2))` is 1); `recountRunsOffMainThroughTheAppsFunctionType` |
+
+**Gates, re-run by the checker at `eadcaf3`:**
+
+- **SarfQuiz:** 210 tests in 34 suites passed, with the base's one known issue (`FixtureTests`). No `warning:` lines.
+  `2ebdf18` alone, exported to scratch and built cold: 209 tests in 34 suites. Both match the card.
+- **SarfCore:** 362 tests in 75 suites passed, with the base's one known issue.
+- **App:** `agent-app-test.sh`: 437 tests in 63 suites passed, `** TEST SUCCEEDED **`, no `warning:` lines. The log is
+  `app-test.log` in the round 2 scratch folder above.
+- **JS:** `smoke.mjs` 502 passed, 0 failed. `export-content.mjs --check` says up to date. No JS changed.
+- **Gate 6:** `unit-files.sh <worktree> d7e102e` lists the same six files, and there is no `wiring:` commit. The
+  round's five commits touch only `CountedSetupTests.swift` (`2ebdf18`, `95bb026`), the page (`ac7bfe8`, `bfe63cd`) and
+  the card. Each is one idea, in reading order, with the trailer.
+- **The 448 cells** in `itsPlanIsItsPoolsInEveryField` are what `word-pool.js` finds for that plan: 448 cells, 8
+  verbs, 14 doers. I ran it.
+- **The probe:** the writer's `probe-round2`, copied to scratch, passes its six tests with the one known issue it
+  builds in. The page's section e, decision 9 and the planned tests match it. No line still awaits
+  `runningRecount?.value` directly.
+- **Checklist, on this round's diff:** 1 and 2 (no defaults in the new tests), 19 (the new tests' doc comments;
+  `firstOpenCells`' `Used by:` is still true), 20 (`word-pool.js` named as the source of 448, which rule 20 allows; no
+  plan ids), 21 (finding 17), 24, 25 (findings 14–16), 27 and 28 (files staged by name, each commit its own files).
+  The rest are as in the first pass.
 
 ### Round 1 recheck, at `06e70c5`
 
