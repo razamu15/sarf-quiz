@@ -145,22 +145,75 @@ tests. A changed made-up noun for a type still on the corpus (the checker's brea
 
 ## Checker found
 
-*By the checker: first pass at `8a7015b`. The checker changed no code. Everything below is reported, not fixed.*
+*By the checker: first pass at `8a7015b`, recheck after fix round 1 at `3d2d84c`. The checker changed no code.
+Everything below is reported, not fixed.*
 
-`git status --short` was empty before the first break and is empty after the last. Every break was put back by
-copying the file saved before it, and checked with `git status`.
+`git status --short` was empty before the first break of each pass and empty after the last. Every break was put back
+by copying the file saved before it, and checked with `git status`.
 
-### Findings
+### Final state of each finding
 
-| # | finding | severity |
+Nothing is open. The one medium finding is fixed, and so are the six low ones.
+
+| # | finding | severity | final state |
+|---|---|---|---|
+| 1 | the stop in `ConjugationService.root(_:asIfInForm:)` is not pinned (break 14) | **medium**: a missing test | **fixed**: `aMadeUpEntryStopsOnAFormTheRootIsUsedIn`, an exit test inside `#if os(macOS)`. Break 14 now fails it. |
+| 2 | the made-up form's `gloss: ""` is the stand-in checklist 1 forbids, with no `ACCEPTED TRADE-OFF:` | low | **fixed**: an `ACCEPTED TRADE-OFF:` at the line, and a row under *Choices to veto* that says why the root stays internal |
+| 3 | the page's account of the 664 in decision 6(b) is wrong | low, the page only | **fixed**: the page now says 507 + 157, which is right. My first-pass split was wrong (see below). Decision 7 now says five roots. |
+| 4 | `ChoiceRule.category` is read only by its own test | low, for the owner | **fixed**: dropped. The card names it under *Needs the owner* and *Choices to veto*, so you can veto it. |
+| 5 | `wrongOptionCount` holds a range, not a count | low, a name | **fixed**: `wrongOptionRange`. The old name is gone from the code, the tests and the page. |
+| 6 | a lafīf engine (R7) would fail two tests here; *Leaves for later* names only R4 and R6 | low | **fixed**: `FUTURE FIX, lafīf engine` above `aTypeWithNoEngineHasNoNoun`, and an R7 line under *Leaves for later* |
+| 7 | `Root.init` and `RootForm.init` now have a caller their docs don't list, and the card doesn't say so | low | **fixed**: under *Needs the owner* and *Leaves for later*, for the merge, since those files aren't the unit's |
+
+**Finding 3: the writer's numbers are right and mine were not.** On the first pass I put every ism mafʿūl in a form
+the root has into "no object", whether or not that form took one. This time a new script tagged each of the 664 with
+every reason that fits it. 504 are an own form that takes no object, and 3 more are that and also Form VIII with an
+assimilating fāʾ. 151 are only the assimilating fāʾ (58 ism fāʿil, 58 maṣdar, 35 ism mafʿūl), and 6 are ءخذ's Form
+VIII. So 504 + 3 = 507 and 151 + 6 = 157, as the page now says. The four I had in the wrong place are ism mafʿūl in
+Form VIII of دعو and ءخذ. Both roots have their own Form VIII, and it takes an object. They have no noun only because
+the JS writes none there. Decision 7, root by root: شرك 10, حمر 3, صلو 2, لبي 3, أدي 5, وصي 0, وري 0. That is 23 from
+five roots, as the page now says. The writer wrote a reply to this finding inside *Checker found*. The brief leaves
+that heading to the checker, so I folded the reply into this note.
+
+### Round 1 breaks: each one at a time, each put back
+
+I re-made the two breaks that no Swift test caught, then made four new ones next to the fixes.
+
+| # | break | caught by |
 |---|---|---|
-| 1 | the stop in `ConjugationService.root(_:asIfInForm:)` is not pinned (break 14) | **medium**: a missing test |
-| 2 | the made-up form's `gloss: ""` is the stand-in checklist 1 forbids, with no `ACCEPTED TRADE-OFF:` | low |
-| 3 | the page's account of the 664 in decision 6(b) is off by 153 | low, the page only |
-| 4 | `ChoiceRule.category` is read only by its own test | low, for the owner |
-| 5 | `wrongOptionCount` holds a range, not a count | low, a name |
-| 6 | a lafīf engine (R7) would fail two tests here; *Leaves for later* names only R4 and R6 | low |
-| 7 | `Root.init` and `RootForm.init` now have a caller their docs don't list, and the card doesn't say so | low |
+| 14, again | the `precondition` in `root(_:asIfInForm:)` deleted | `aMadeUpEntryStopsOnAFormTheRootIsUsedIn`: `.failure → .exitCode(0)` |
+| 20b, again | fixture: وجب III ism fāʿil مُوَاجِب → مُوَاجَب (a made-up form, a type on the corpus) | **no Swift test**: 372 pass. `--check` says STALE. *Not checked* names it, with the reason: mithāl is compared with the JS only in its roots' own forms until R4 is on. |
+| N1 | the made-up form's gloss `""` → `"made up"` | `theMadeUpFormTakesAnObjectAndHasNoBabNoMasdarAndNoMeaning`, on `iii.gloss == ""` |
+| N2 | the stop narrowed to own forms that take an object: `root.forms[form]?.isTransitive != true` | `aMadeUpEntryStopsOnAFormTheRootIsUsedIn`. خرج's Form I takes no object, so the narrowed stop lets it through. |
+| N3 | `ChoiceRule.derivedKind` picks `.many` | `everyChoiceKindTakesOnePick`, on the row-by-row line that replaced the loop |
+| N4 | fixture: a lafīf noun, وصي II ism fāʿil `null` → مُوَصٍّ | `aTypeWithNoEngineHasNoNoun`, on the check against the file. `--check` says STALE too. |
+
+The stop's test pins one root, خرج, and one form. That is as much as the pool skeleton's exit test pins, and it is
+enough for a stop that only gets reached once `derivedNoun`'s guard has already let the call through.
+
+### Round 1 gates, re-run at `3d2d84c`
+
+- SarfCore: **372 tests in 76 suites pass**, with the base's one known issue. No `warning:` lines. The exit test runs
+  and passes.
+- SarfQuiz: **181 tests in 31 suites pass**, with the base's one known issue in `FixtureTests`. No `warning:` lines.
+- App tests with `agent-app-test.sh`, on the agents' simulator: **437 tests in 63 suites pass, `TEST SUCCEEDED`**.
+  No `warning:` lines in the log.
+- `smoke.mjs`: **502 passed, 0 failed**. `export-content.mjs --check`, `dump-meanings.mjs --check` and
+  `dump-derived-nouns-as-if-in-form.mjs --check`: **up to date** (4,482 nouns; 3,638 words, 2,152 made up; 844 nulls).
+- `unit-files.sh <worktree> 7266046`: the same eight files, all new. No `wiring:` commit. The fix-round diff
+  (`0619893..3d2d84c`) touches only the unit's own six files. Nothing under `web-prototype/js/` or `ios/Awzan`
+  changed, so no parity snapshot is due.
+- The page's file lengths (41 and 47 lines) match the files.
+
+**Checklist on the fix-round diff.** 1, 22: the empty gloss is an `ACCEPTED TRADE-OFF:` at its line and a row on the
+card. 11: both code files are under 50 lines. 16: `wrongOptionRange` says what it holds. 18, 19: `Used by:` on
+`root(_:asIfInForm:)` now names its tests, and `ChoiceRule`'s doc names its rows. 20: the new comments carry no plan
+references or history. `ChoiceRule`'s `CHOICE:` line says why a row has no category, which is the choice itself. 23:
+`FUTURE FIX, lafīf engine` is in the test and under *Leaves for later*. 24: the exit test is Swift Testing, in the
+test's own file. 25: every break is caught, or named under *Not checked*. 27, 28: staged by name, only the unit's
+files.
+
+### First pass: findings
 
 **1. Medium: the stop is not pinned.** If the `precondition` in `root(_:asIfInForm:)` is deleted, all 371 SarfCore
 tests still pass (break 14). Its only caller checks first, so nothing reaches it today. But it is a stop, and the pool
@@ -178,10 +231,8 @@ Either name it as a trade-off, or keep the made-up root `fileprivate` and pin it
 But the page says all 664 are "forms the root uses without an object for an ism mafʿūl". Only 511 are. The other 153
 are Form VIII with an assimilating fāʾ (120 ism fāʿil or maṣdar, 33 ism mafʿūl), where the JS has no noun and the
 ف ع ل pattern has one. The decision still stands. One clause is wrong. Smaller: decision 7 says the seven rootless-Form-I
-roots "can ask 23" questions. They do, but only five ask any: وصي and وري are lafīf and have no nouns.
-
-Writer: fixed, but the split is 507 + 157, not 511 + 153. Four ism mafʿūl are Form VIII of ءخذ and دعو, which take an
-object there; they have none because the JS writes no Form VIII for them (`fix1-split.mjs`).
+roots "can ask 23" questions. They do, but only five ask any: وصي and وري are lafīf and have no nouns. (The 511 +
+153 split here was mine, and it was wrong. The final-state note above has the right one.)
 
 **4. Low, for the owner: `ChoiceRule.category` has no reader.** Section d traces it to question 19, "one tap or a
 Check, and how many wrong options?". The other two fields answer that. Each builder reads its rule by name
@@ -201,7 +252,7 @@ has no lafīf engine to dump. *Leaves for later* names R4 and R6 but not R7.
 for "the reference root, test roots". The made-up root is a third caller. The unit may only create files, so it
 couldn't fix them. It should be under *Needs the owner* or *Leaves for later*. It is under neither.
 
-### Breaks: 22, one at a time, each put back
+### First pass: 22 breaks, one at a time, each put back
 
 20 fail a Swift test. One (20b) fails only the generator's `--check`, as *Not checked* already says. One (14) fails
 nothing: finding 1.
@@ -233,7 +284,7 @@ nothing: finding 1.
 
 Break 11 is caught by one test only, the facts test, because no noun reads another form. That is enough.
 
-### Gates, re-run at `8a7015b`
+### First pass: gates, re-run at `8a7015b`
 
 - SarfCore: **371 tests in 76 suites pass**, with the base's one known issue. No `warning:` lines.
 - SarfQuiz: **182 tests in 31 suites pass**, with the base's one known issue in `FixtureTests`. No `warning:` lines.
@@ -245,7 +296,7 @@ Break 11 is caught by one test only, the facts test, because no noun reads anoth
 - The derived retry's signature in section e builds as written, with `derivedPickQuestion(about:in:using:)` passed by
   name (scratch, Swift 6.3.3, `-swift-version 6`).
 
-### The page's numbers, re-measured
+### First pass: the page's numbers, re-measured
 
 With my own scripts in scratch, not the writer's: 1,486 which-form questions; 11,888 forms weighed; 277 lost with the
 root's own forms only (18.6%); 23 questions from roots with no Form I, Form I a different noun in 14, none below two
@@ -253,7 +304,7 @@ without it; 2,604 made-up nouns. The generator with the bāb set to nothing, `au
 nonsense id writes the same file, so no made-up noun reads the bāb. Decision 8's counts I re-ran with the writer's
 `readings-measure.mjs`: the same, and they add up to 54,566.
 
-### Checked against the brief, the spec and the JS
+### First pass: checked against the brief, the spec and the JS
 
 - **The brief's list.** Every section a–f is there. All four consumers are covered, and all four named decisions,
   with the derived-noun function and its JS-matched tests. Two files sit outside the named folders, the generator and
