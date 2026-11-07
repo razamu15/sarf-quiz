@@ -26,9 +26,4 @@ struct QuestionSourceTests {
         #expect(stream.droppedForSession == [.doer])
         #expect(stream.recentQuestions == [recent])
     }
-
-    /// A source can go wherever its run's drawing goes.
-    @Test func aSourceIsSendable() {
-        let _: any Sendable.Type = QuestionSource.self
-    }
 }

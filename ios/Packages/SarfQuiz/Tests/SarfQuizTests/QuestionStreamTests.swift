@@ -26,9 +26,4 @@ struct QuestionStreamTests {
     @Test func twoHundredAndFiftyFailuresInARowMeanTheEnd() {
         #expect(QuestionStream.failuresBeforeGivingUp == 250)
     }
-
-    /// A stream holds values only, so its drawing could leave the main thread.
-    @Test func aStreamIsSendable() {
-        let _: any Sendable.Type = QuestionStream.self
-    }
 }

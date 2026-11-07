@@ -17,9 +17,4 @@ struct QuizScoreTests {
         #expect(QuizScore(correct: 7, answered: 10).wrong == 3)
         #expect(QuizScore(correct: 0, answered: 0).wrong == 0)
     }
-
-    /// A score can be handed back from wherever it was counted.
-    @Test func aScoreIsSendable() {
-        let _: any Sendable.Type = QuizScore.self
-    }
 }

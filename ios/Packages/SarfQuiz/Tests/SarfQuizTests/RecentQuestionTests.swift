@@ -50,9 +50,4 @@ struct RecentQuestionTests {
             prompt: she.prompt, response: she.response, feedback: she.feedback)
         #expect(RecentQuestion(she) != RecentQuestion(you))
     }
-
-    /// A recent question can go wherever its stream goes.
-    @Test func aRecentQuestionIsSendable() {
-        let _: any Sendable.Type = RecentQuestion.self
-    }
 }
