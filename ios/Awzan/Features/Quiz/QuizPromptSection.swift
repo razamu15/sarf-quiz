@@ -7,6 +7,10 @@ import SwiftUI
 // CHOICE: the section takes the prompt and the question's word spec, not the whole
 // question: three of the five cards read their tiles or pills off the word spec, and
 // nothing else on the question is drawn here.
+// CHOICE: each kind's view holds its own content mapping, and the switch only picks the
+// view, rather than one PromptCardContent(prompt:wordSpec:) holding all five mappings.
+// CHOICE: the three cards that read the word spec are handed it whole and take out what
+// they draw, rather than the switch unpacking its root letters, form and noun for them.
 
 /// The card a question is about. The switch names every prompt kind, so a sixth kind
 /// won't build until it has a card of its own.

@@ -53,7 +53,8 @@ struct QuizSpecPrompt: View {
             PromptPill(form.name, arabic: nil),
             PromptPill(shape.tense.translation, arabic: shape.tense.term.arabic),
         ]
-        // The command has no passive, so its voice is not part of what is asked.
+        // CHOICE: the command has no passive, so its voice isn't asked. That is read off
+        // its tense, as ChartShape doesn't say whether a chart's voice is a choice.
         if shape.tense != .amr {
             pills.append(PromptPill(shape.voice.term.english, arabic: shape.voice.term.arabic))
         }

@@ -11,6 +11,8 @@ import SwiftUI
 ///
 /// Used by: the previews of QuizPromptSection and the five prompt views.
 struct QuizPromptPreview: View {
+    // CHOICE: the frame keeps its card as AnyView, so it is one plain type that can also
+    // hand out the previews' word specs.
     private let card: (PromptCardSize) -> AnyView
 
     init<Card: View>(@ViewBuilder _ card: @escaping (PromptCardSize) -> Card) {
@@ -27,6 +29,10 @@ struct QuizPromptPreview: View {
         .padding(Midad.space4)
         .background(Midad.ground)
     }
+
+    // FUTURE FIX, one test word-spec maker: QuizPromptWords and HistoryContainer make
+    // the same word spec for the tests. This copy stays apart from theirs because a
+    // preview has no test to fail, so it stops instead.
 
     /// A word of a root in the bundled lexicon. A root that isn't there stops the preview.
     ///

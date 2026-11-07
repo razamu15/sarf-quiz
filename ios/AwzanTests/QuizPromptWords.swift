@@ -11,7 +11,8 @@ import Testing
 /// QuizDerivedRequestPromptTests and QuizPromptSectionTests.
 enum QuizPromptWords {
     // FUTURE FIX, one test word-spec maker: HistoryContainer.wordSpec does the same for
-    // the history tests. One file the tests share should hold it.
+    // the history tests. One file the tests share should hold it. QuizPromptPreview has
+    // a third copy for the previews, which stops where these fail the test.
 
     /// A word of a root in the bundled lexicon, or the test fails.
     ///
