@@ -62,13 +62,14 @@ struct TipTriggerTests {
     }
 
     /// On تَنْصُرُ, a muḍāriʿ: maʿrūf picked for majhūl fires only the muḍāriʿ's
-    /// trigger, and the opposite pick neither.
-    @Test func pickedOnTenseReadsTheWordsTense() {
+    /// trigger, and the opposite pick neither. A derived noun has no tense.
+    @Test func pickedOnTenseReadsTheWordsTense() throws {
         let malumForMajhul = Self.keys(.voice, picked: [.voice(.malum)], wanted: [.voice(.majhul)])
         let onMudari = TipTrigger.pickedOnTense(.mudari, picked: .voice(.malum), wanted: .voice(.majhul))
         let onMadi = TipTrigger.pickedOnTense(.madi, picked: .voice(.malum), wanted: .voice(.majhul))
         #expect(onMudari.fires(on: malumForMajhul, in: card))
         #expect(!onMadi.fires(on: malumForMajhul, in: card))
+        #expect(!onMudari.fires(on: malumForMajhul, in: try Samples.derivedPick()))
         let majhulForMalum = Self.keys(.voice, picked: [.voice(.majhul)], wanted: [.voice(.malum)])
         #expect(!onMudari.fires(on: majhulForMalum, in: card))
     }
@@ -154,12 +155,15 @@ struct TipTriggerTests {
         #expect(!TipTrigger.otherLetters.fires(on: Self.typed("يُنْصُرَ", divergeAt: 0), in: produce))
     }
 
-    /// يَنْصُرَ has four letters, so the last is at 3.
+    /// يَنْصُرَ has four letters, so the last is at 3. يَنْصُرَا runs one past it,
+    /// to 4, and is silent.
     @Test func divergesAtLastLetterCountsLettersWithTheirMarks() throws {
         let produce = try Samples.produce()
         #expect(TipTrigger.divergesAtLastLetter.fires(on: Self.typed("يَنْصُرُ", divergeAt: 3), in: produce))
         #expect(!TipTrigger.divergesAtLastLetter.fires(on: Self.typed("يَنْصَرَ", divergeAt: 2), in: produce))
         #expect(!TipTrigger.divergesAtLastLetter.fires(on: Self.typed("يَنْصُرَ", divergeAt: nil), in: produce))
+        #expect(ArabicText.firstDifferingCluster("يَنْصُرَا", "يَنْصُرَ") == 4)
+        #expect(!TipTrigger.divergesAtLastLetter.fires(on: Self.typed("يَنْصُرَا", divergeAt: 4), in: produce))
     }
 
     // The iOS simulator has no exit tests, so these run only under `swift test` on the Mac.
