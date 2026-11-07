@@ -4,20 +4,17 @@ import SarfCore
 
 // CHOICE: the draft lives in SarfQuiz, not the app. It needs two things from the
 // app, the default length and the playable types, and is handed both as values.
-/// The choices on the Practice screen, as the student has left them. Each control
-/// changes the draft, and `plan(playableTypes:)` is the one call that makes a
-/// `QuizPlan` of it.
+/// The Practice screen's choices before Start, kept while the app is open. Each
+/// control changes it, and `plan(playableTypes:)` is the one call that makes it a `QuizPlan`.
 ///
 ///     PlanDraft.firstOpen(length: .fixed(10))
 ///     identify · madi, mudari · malum · raf · I, II, X · salim · 10
 ///
-/// A row that stops applying keeps its choices: the moods stay as they were while
-/// the muḍāriʿ is off, and come back with it. Not saved: it lasts while the app is
-/// open.
-///
 /// Used by: the Practice screen's model (holds one; each control calls one method,
 /// the setup bar and Start call `plan(playableTypes:)`).
 public struct PlanDraft: Hashable, Sendable {
+    // CHOICE: the axes change only through the toggles, and the verb types only by
+    // picking a group. The quiz type and the length are single-selects, so they are set.
     /// One per session.
     public var quizType: QuizType
     public private(set) var tenses: Set<Tense>
@@ -26,6 +23,8 @@ public struct PlanDraft: Hashable, Sendable {
     public private(set) var forms: Set<VerbForm>
     /// Engine types (`ajwafWaw`), changed only by picking a group.
     public private(set) var verbTypes: Set<VerbType>
+    // CHOICE: the length is a `QuizPlan.Length`, handed in on first open. The draft
+    // doesn't hold the Settings' choice of length.
     public var length: QuizPlan.Length
 
     // CHOICE: the first-open choices are the only way to make a draft. Every other
@@ -51,8 +50,9 @@ public struct PlanDraft: Hashable, Sendable {
                   forms: [.i, .ii, .x], verbTypes: [.salim], length: length)
     }
 
-    // CHOICE: a tap on a row that doesn't apply still changes it. The screen
-    // disables those chips; the draft doesn't refuse.
+    // A row that stops applying keeps its choices, as the moods do while the muḍāriʿ is off.
+    // CHOICE: a tap on such a row still changes it. The screen disables those chips;
+    // the draft doesn't refuse.
 
     /// Ticks a tense, or unticks it.
     ///
@@ -79,7 +79,9 @@ public struct PlanDraft: Hashable, Sendable {
     /// Picks a group of verb types, or drops it. If any of its playable types is
     /// picked, they all come out; if none is, they all go in.
     ///
-    ///     toggle(.ajwaf, playableTypes: [.salim, .ajwafWaw, .ajwafYa])   →   salim, ajwafWaw, ajwafYa
+    ///     verbTypes before:  salim
+    ///     toggle(.ajwaf, playableTypes: [.salim, .ajwafWaw, .ajwafYa])
+    ///     verbTypes after:   salim, ajwafWaw, ajwafYa
     ///
     /// Used by: the Practice screen's verb-type chips.
     public mutating func toggle(_ group: VerbTypeGroup, playableTypes: [VerbType]) {
@@ -91,6 +93,9 @@ public struct PlanDraft: Hashable, Sendable {
         }
     }
 
+    // FUTURE FIX, picked look of a held-back type: a type held back after it was picked
+    // keeps its chip looking picked, and a tap then puts the group in. v1 holds back
+    // only whole groups, and those get no chip.
     /// Whether a group's chip shows as picked: any of its types is in the draft.
     ///
     /// Used by: the Practice screen's verb-type chips.
