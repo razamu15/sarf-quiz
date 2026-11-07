@@ -8,10 +8,10 @@ import Testing
 struct ChoiceRuleTests {
     /// A rule is made by its memberwise init and read field by field, so a
     /// renamed field stops these tests building.
-    @Test func aRuleIsItsPickAndItsWrongOptionCount() {
-        let rule = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...3)
+    @Test func aRuleIsItsPickAndItsWrongOptionRange() {
+        let rule = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...3)
         #expect(rule.selectionRule == .one)
-        #expect(rule.wrongOptionCount == 2...3)
+        #expect(rule.wrongOptionRange == 2...3)
         #expect(rule == .fromMeaning)
     }
 
@@ -26,18 +26,18 @@ struct ChoiceRuleTests {
     /// Pick the derivative shows up to three wrong words and needs two
     /// (`derived.js:51–52`). Which derivative it is shows the other two noun
     /// types (`derived.js:82`).
-    @Test func theDerivedKindsWrongOptionCounts() {
-        #expect(ChoiceRule.derivedPick.wrongOptionCount == 2...3)
-        #expect(ChoiceRule.derivedKind.wrongOptionCount == 2...2)
-        #expect(ChoiceRule.derivedKind.wrongOptionCount.upperBound == DerivedNounType.allCases.count - 1)
+    @Test func theDerivedKindsWrongOptionRanges() {
+        #expect(ChoiceRule.derivedPick.wrongOptionRange == 2...3)
+        #expect(ChoiceRule.derivedKind.wrongOptionRange == 2...2)
+        #expect(ChoiceRule.derivedKind.wrongOptionRange.upperBound == DerivedNounType.allCases.count - 1)
     }
 
     /// Which form it is from shows up to three wrong forms and needs two
     /// (`derived.js:113–114`). The meaning question shows four options in all
     /// and needs two wrong ones (`from-meaning.js:42`, `:78`).
-    @Test func theFormAndMeaningKindsWrongOptionCounts() {
-        #expect(ChoiceRule.derivedForm.wrongOptionCount == 2...3)
-        #expect(ChoiceRule.fromMeaning.wrongOptionCount == 2...3)
+    @Test func theFormAndMeaningKindsWrongOptionRanges() {
+        #expect(ChoiceRule.derivedForm.wrongOptionRange == 2...3)
+        #expect(ChoiceRule.fromMeaning.wrongOptionRange == 2...3)
     }
 
     /// A rule can go wherever a builder runs, off the main thread included. This

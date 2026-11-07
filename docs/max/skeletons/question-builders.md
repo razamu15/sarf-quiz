@@ -153,7 +153,7 @@ The files S4.2–4.5 add are in section e, unit by unit. No two units share one.
 | type | field | answers |
 |---|---|---|
 | `ChoiceRule` | `selectionRule` | 19 |
-| | `wrongOptionCount` | 18, 19 |
+| | `wrongOptionRange` | 18, 19 |
 | `derivedNoun(_:asIfInForm:type:)` | the root, the form, the noun type | 24 |
 | | nil | 24: no noun, so that form is not a wrong option |
 | the made-up form | `isTransitive: true` | 24: the ism mafʿūl has a pattern |
@@ -396,10 +396,10 @@ here is saved, so each is a rename or a reshape. But four units are written agai
 - **Built.** `ChoiceRule`, one row per choice kind, named after it. A builder reads its own row by name, so a row
   carries no category:
   ```swift
-  static let derivedKind = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...2)
-  static let fromMeaning = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...3)
+  static let derivedKind = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...2)
+  static let fromMeaning = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...3)
   ```
-  A builder reads `ChoiceRule.fromMeaning.wrongOptionCount`: it looks for three wrong options and gives up below two.
+  A builder reads `ChoiceRule.fromMeaning.wrongOptionRange`: it looks for three wrong options and gives up below two.
   Every kind is one pick, which is what `singleCorrect` makes. Each builder's tests check its question carries its
   rule.
 - **Alternatives.**

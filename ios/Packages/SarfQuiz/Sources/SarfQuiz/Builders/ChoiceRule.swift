@@ -26,16 +26,16 @@ struct ChoiceRule: Hashable, Sendable {
 
     /// The fewest wrong options the kind can be asked with, and the most it
     /// shows.
-    let wrongOptionCount: ClosedRange<Int>
+    let wrongOptionRange: ClosedRange<Int>
 }
 
 extension ChoiceRule {
-    static let derivedPick = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...3)
+    static let derivedPick = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...3)
 
     // Always the other two of the three noun types.
-    static let derivedKind = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...2)
+    static let derivedKind = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...2)
 
-    static let derivedForm = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...3)
+    static let derivedForm = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...3)
 
-    static let fromMeaning = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...3)
+    static let fromMeaning = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...3)
 }
