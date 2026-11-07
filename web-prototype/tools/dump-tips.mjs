@@ -12,10 +12,11 @@
 //               shows.
 //
 // WHERE THE ANSWERS COME FROM
-//   The four plans the smoke test's tip sweep drives, and two more that reach
-//   the amr and a word written alike in both voices. 300 questions a plan, from
-//   a seeded Math.random, so the file is the same on every run. Each question
-//   is answered every way the sweep answers it, and a few more:
+//   CHOICE: the four plans the smoke test's tip sweep drives, and two more that
+//   reach the amr and a word written alike in both voices. 300 questions a
+//   plan, from a seeded Math.random, so the file is the same on every run.
+//   CHOICE: each question is answered every way the sweep answers it, and a few
+//   more, so triggers the sweep never reaches are compared too:
 //   · a parse card: each row with each wrong chip, the rest right (the sweep);
 //     each row left blank; each many-row with its right chips plus one wrong
 //     one, and with only its first right chip; every row wrong at once.
