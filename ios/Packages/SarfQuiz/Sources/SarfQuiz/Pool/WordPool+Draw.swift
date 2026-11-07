@@ -9,8 +9,8 @@ extension WordPool {
     ///     first-open plan, meeting [.anotherSlotIsSpeltDifferently]   →   تَنْصُرُ, نصر I, present, 3fs
     ///
     /// A try misses when the cell has no word (the majhūl of خَرَجَ) or when it
-    /// fails a requirement. Nil means the pool can't give such a word, not that
-    /// this draw was unlucky.
+    /// fails a requirement. So nil usually means the pool can't give such a
+    /// word, though a narrow pool can also miss 80 times by chance.
     ///
     /// Used by: the produce, from-meaning and parse builders; the quiz run, when
     /// it draws again.
