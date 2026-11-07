@@ -152,8 +152,7 @@ The files S4.2–4.5 add are in section e, unit by unit. No two units share one.
 
 | type | field | answers |
 |---|---|---|
-| `ChoiceRule` | `category` | 19: which kind the row declares, so each named row can be checked against its kind |
-| | `selectionRule` | 19 |
+| `ChoiceRule` | `selectionRule` | 19 |
 | | `wrongOptionCount` | 18, 19 |
 | `derivedNoun(_:asIfInForm:type:)` | the root, the form, the noun type | 24 |
 | | nil | 24: no noun, so that form is not a wrong option |
@@ -394,10 +393,11 @@ here is saved, so each is a rename or a reshape. But four units are written agai
 - **Spec.** `select` is declared on the kind (`02-quiz.md:109`, D-60), and the table gives each kind's options: up to
   4, 3, up to 4 forms, up to 4 (`questions.md:85–91`). `Response.choice` says its rule is "the kind's, copied when the
   question was made". Nothing declared it until now.
-- **Built.** `ChoiceRule`, one named row per choice kind:
+- **Built.** `ChoiceRule`, one row per choice kind, named after it. A builder reads its own row by name, so a row
+  carries no category:
   ```swift
-  ChoiceRule(category: .derivedKind, selectionRule: .one, wrongOptionCount: 2...2)
-  ChoiceRule(category: .fromMeaning, selectionRule: .one, wrongOptionCount: 2...3)
+  static let derivedKind = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...2)
+  static let fromMeaning = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...3)
   ```
   A builder reads `ChoiceRule.fromMeaning.wrongOptionCount`: it looks for three wrong options and gives up below two.
   Every kind is one pick, which is what `singleCorrect` makes. Each builder's tests check its question carries its

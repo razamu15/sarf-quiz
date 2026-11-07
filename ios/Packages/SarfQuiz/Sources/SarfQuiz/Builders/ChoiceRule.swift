@@ -2,9 +2,11 @@
 
 // CHOICE: each choice kind declares its rule here, as each parse row does on
 // ParseAxisRule, so neither the pick nor the count is worked out from what one
-// question happens to hold.
+// question happens to hold. A builder reads its kind's row by name, so a rule
+// carries no category.
 /// How one kind of choice question offers its options: whether a tap answers it,
-/// and how many wrong options it shows beside the right one.
+/// and how many wrong options it shows beside the right one. One row per kind,
+/// named after it:
 ///
 ///     derivedPick   one   2 or 3 wrong   the verb's other nouns, then the same noun from its other forms
 ///     derivedKind   one   2 wrong        the other two noun types
@@ -19,8 +21,6 @@
 /// the fewest they can ask with), their tests (each question carries its kind's
 /// selection rule).
 struct ChoiceRule: Hashable, Sendable {
-    let category: QuestionCategory
-
     /// One pick or several. The question's `Response.choice` carries it.
     let selectionRule: SelectionRule
 
@@ -30,12 +30,12 @@ struct ChoiceRule: Hashable, Sendable {
 }
 
 extension ChoiceRule {
-    static let derivedPick = ChoiceRule(category: .derivedPick, selectionRule: .one, wrongOptionCount: 2...3)
+    static let derivedPick = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...3)
 
     // Always the other two of the three noun types.
-    static let derivedKind = ChoiceRule(category: .derivedKind, selectionRule: .one, wrongOptionCount: 2...2)
+    static let derivedKind = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...2)
 
-    static let derivedForm = ChoiceRule(category: .derivedForm, selectionRule: .one, wrongOptionCount: 2...3)
+    static let derivedForm = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...3)
 
-    static let fromMeaning = ChoiceRule(category: .fromMeaning, selectionRule: .one, wrongOptionCount: 2...3)
+    static let fromMeaning = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...3)
 }

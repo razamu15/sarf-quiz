@@ -8,27 +8,19 @@ import Testing
 struct ChoiceRuleTests {
     /// A rule is made by its memberwise init and read field by field, so a
     /// renamed field stops these tests building.
-    @Test func aRuleIsItsKindItsPickAndItsWrongOptionCount() {
-        let rule = ChoiceRule(category: .fromMeaning, selectionRule: .one, wrongOptionCount: 2...3)
-        #expect(rule.category == .fromMeaning)
+    @Test func aRuleIsItsPickAndItsWrongOptionCount() {
+        let rule = ChoiceRule(selectionRule: .one, wrongOptionCount: 2...3)
         #expect(rule.selectionRule == .one)
         #expect(rule.wrongOptionCount == 2...3)
         #expect(rule == .fromMeaning)
     }
 
-    /// Each named rule is its own kind's.
-    @Test func eachRuleIsForItsOwnKind() {
-        #expect(ChoiceRule.derivedPick.category == .derivedPick)
-        #expect(ChoiceRule.derivedKind.category == .derivedKind)
-        #expect(ChoiceRule.derivedForm.category == .derivedForm)
-        #expect(ChoiceRule.fromMeaning.category == .fromMeaning)
-    }
-
     /// Every choice kind is answered by one tap.
     @Test func everyChoiceKindTakesOnePick() {
-        for rule in [ChoiceRule.derivedPick, .derivedKind, .derivedForm, .fromMeaning] {
-            #expect(rule.selectionRule == .one, "\(rule.category)")
-        }
+        #expect(ChoiceRule.derivedPick.selectionRule == .one)
+        #expect(ChoiceRule.derivedKind.selectionRule == .one)
+        #expect(ChoiceRule.derivedForm.selectionRule == .one)
+        #expect(ChoiceRule.fromMeaning.selectionRule == .one)
     }
 
     /// Pick the derivative shows up to three wrong words and needs two
