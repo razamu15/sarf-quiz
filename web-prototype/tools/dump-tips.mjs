@@ -23,8 +23,8 @@
 //     swapped for a wrong one; every row wrong at once.
 //   · a choice question: each wrong option (the sweep).
 //   · a typed question: خطأ (the sweep); the word with its last letter's vowel
-//     changed, its first letter's vowel changed, every mark taken off, and its
-//     last letter dropped.
+//     changed, its first letter's vowel changed, every mark taken off, its
+//     last letter dropped, and an alif added after its last letter.
 //   CHOICE: a judgement is dumped once: two with the same category, the same
 //   drawn tense, mood and slot, and the same picks or text, are one line, as
 //   first met. Those are all a tip can read.
@@ -131,6 +131,8 @@ function typedWrongs(accepted) {
     [revowel(cs[0]), ...cs.slice(1)].join(''),
     accepted.replace(TASHKEEL, ''),
     cs.slice(0, last).join(''),
+    // One letter past the word: يَنْصُرَا for يَنْصُرَ.
+    accepted + 'ا',
   ].map((w) => w.normalize('NFC')).filter((w) => w !== accepted);
 }
 
