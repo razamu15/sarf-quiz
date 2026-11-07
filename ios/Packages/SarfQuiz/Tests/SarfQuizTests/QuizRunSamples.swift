@@ -7,12 +7,13 @@ import Testing
 
 /// The pieces a run is made of in the tests, each made by hand.
 ///
-/// Used by: QuizRunTests, SessionRecorderTests.
+/// Used by: QuizRunTests, QuizRunObservationTests, SessionRecorderTests.
 enum QuizRunSamples {
     /// Practice's first-open plan for ten questions: sound verbs in forms I, II
     /// and X, past and present active marfūʿ, parsed.
     ///
-    /// Used by: QuizRunTests (every run of a set length), SessionRecorderTests (the plan a session opens with).
+    /// Used by: handMadeRun below (the plan unless it is told another), QuizRunTests (every run of a set
+    /// length), SessionRecorderTests (the plan a session opens with).
     static let firstOpenPlan = QuizPlan(
         quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
         forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
@@ -43,7 +44,8 @@ enum QuizRunSamples {
     /// nothing picked yet, nothing answered unless `answers` says so, and the
     /// clock stopped at nine thirty.
     ///
-    /// Used by: QuizRunTests (every run but the first).
+    /// Used by: QuizRunTests (every run but the first), QuizRunObservationTests
+    /// (the run a view reads).
     @MainActor
     static func handMadeRun(source: QuestionSource, plan: QuizPlan = firstOpenPlan, questions: [Question],
                             currentIndex: Int = 0, answers: [Answer] = [],
@@ -57,12 +59,13 @@ enum QuizRunSamples {
     /// The moment every sample answer is given, and the run's clock reads.
     ///
     /// Used by: the two answers and handMadeRun's clock below, QuizRunTests (the clock, the end),
-    /// SessionRecorderTests (each date told).
+    /// QuizRunObservationTests (the end), SessionRecorderTests (each date told).
     static let nineThirty = Date(timeIntervalSince1970: 1_793_784_600)   // 2026-11-04 09:30 UTC
 
     /// The parse card for تَنْصُرُ, answered with the doer row wrong.
     ///
-    /// Used by: QuizRunTests (a miss, and the score), SessionRecorderTests (an answer recorded).
+    /// Used by: QuizRunTests (a miss, and the score), QuizRunObservationTests (an answer added),
+    /// SessionRecorderTests (an answer recorded).
     static func doerMissed() throws -> Answer {
         Answer(
             question: try QuestionSamples.parseCard(),

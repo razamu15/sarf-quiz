@@ -21,7 +21,8 @@ private func requireObservable<Value: Observable>(_: Value.Type) {}
 
 @Suite("The run's actor and threads")
 struct RunConcurrencyTests {
-    /// A view that reads the run redraws when what it read changes.
+    /// The run is Observable, so a view can watch it. That each field an intent
+    /// changes tells the view is checked in QuizRunObservationTests.
     @Test func aRunIsObserved() {
         requireObservable(QuizRun.self)
     }
