@@ -183,7 +183,7 @@ struct MithalEngineTests {
     /// A root built here, for a case the lexicon doesn't have.
     ///
     /// Used by: aWawiBabIaRootThatDoesNotSayHasNoPresent, formVIIOpensOnItsOwnPrefix,
-    /// formIWithoutABabHasNoActiveWord.
+    /// formIWithoutABabHasNoActiveWord, theLongVowelsAreUnmarkedAfterNorm.
     private func madeUp(_ letters: String, _ type: VerbType, _ form: VerbForm, bab: Bab?, faaDrops: Bool?) -> Root {
         let scalars = Array(letters.unicodeScalars)
         let usage = RootForm(bab: bab, isTransitive: true, masdar: nil, faaDrops: faaDrops, gloss: "", english: nil)
@@ -344,6 +344,15 @@ struct MithalEngineTests {
             let got = service.conjugate(ConjugationSpec(root: inwaada, form: .vii, shape: shape), slot: slot)
             #expect(scalars(got) == scalars(Templates.norm(want)), "\(shape)")
         }
+    }
+
+    /// The long vowels are unmarked after norm, which puts a doubled letter's
+    /// shadda after its vowel, so a sākin ي behind it keeps its sukūn: وُعِّيْتُ,
+    /// the JS engine's word. No mithāl root has a ي lām, so this one is made up.
+    @Test func theLongVowelsAreUnmarkedAfterNorm() {
+        let made = madeUp("وعي", .mithalWaw, .ii, bab: nil, faaDrops: nil)
+        let got = service.conjugate(ConjugationSpec(root: made, form: .ii, shape: shape(.madi, .majhul, nil)), slot: .p1s)
+        #expect(scalars(got) == scalars(Templates.norm("وُعِّيْتُ")))
     }
 
     /// No 1, 2 or 3 left over from a template.
