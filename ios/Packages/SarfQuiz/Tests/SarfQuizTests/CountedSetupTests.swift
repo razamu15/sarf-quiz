@@ -21,7 +21,7 @@ private let noTensePlan = QuizPlan(
 
 /// What `word-pool.js` finds for the first-open plan, typed out.
 ///
-/// Used by: firstOpenCount, itsPlanKeepsTheLengthPicked.
+/// Used by: firstOpenCount, itsPlanKeepsTheLengthPicked, aCountOfOneWordIsNotEmpty.
 private let firstOpenCells = ChartCellSummary(
     count: 1400, forms: [.i, .ii, .x], tenses: [.madi, .mudari], moods: [.raf], voices: [.malum],
     pronounSlots: Set(PronounSlot.allCases))
@@ -159,6 +159,16 @@ struct CountedSetupTests {
             pool: try pool(oneCell, holding: .chartCells(cell)),
             relevance: .questionKinds(live: QuestionRule.all.filter { $0.category == .produce }, retired: []),
             questionCount: .questions(1))
+        #expect(counted.isEmpty == false)
+    }
+
+    /// One word to parse is enough to start too. Made by hand: the first-open
+    /// pool, counted as one word; no real setup counts one.
+    @Test func aCountOfOneWordIsNotEmpty() throws {
+        let counted = CountedSetup(
+            pool: try pool(firstOpenPlan, holding: .chartCells(firstOpenCells)),
+            relevance: firstOpenRelevance,
+            questionCount: .words(1))
         #expect(counted.isEmpty == false)
     }
 
