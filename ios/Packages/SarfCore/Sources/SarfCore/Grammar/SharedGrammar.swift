@@ -165,9 +165,9 @@ enum MadiEndingClass: Hashable, Sendable {
 /// The command has no class of its own: it is the majzūm muḍāriʿ without its
 /// prefix, so it reads this one (اُمْدُدْنَ).
 ///
-/// Used by: PronounSlot.mudariEndingClass, and the muḍāʿaf stem tables, which
-/// hold one present stem for each.
-enum MudariEndingClass: Hashable, Sendable {
+/// Used by: PronounSlot.mudariEndingClass, the muḍāʿaf stem tables, which hold
+/// one present stem for each, and the parse card's iʿrāb row, in SarfQuiz.
+public enum MudariEndingClass: Hashable, Sendable {
     case murab, mabni
 }
 
@@ -198,12 +198,9 @@ extension PronounSlot {
     /// The present ending class of this slot, for the muḍāriʿ and the command.
     /// It depends on the pronoun and nothing else.
     ///
-    /// Used by: the muḍāʿaf engine, to pick a present or command stem.
-    ///
-    /// FUTURE FIX: the parse card's iʿrāb row and the nūn al-niswa tip ask
-    /// whether a muḍāriʿ word is mabnī, from SarfQuiz, so this needs a public
-    /// way in.
-    var mudariEndingClass: MudariEndingClass {
+    /// Used by: the muḍāʿaf engine, to pick a present or command stem; the parse
+    /// card's iʿrāb row, in SarfQuiz, to tell a mabnī muḍāriʿ.
+    public var mudariEndingClass: MudariEndingClass {
         switch self {
         case .p3ms: return .murab
         case .p3md: return .murab
