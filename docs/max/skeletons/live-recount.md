@@ -207,7 +207,8 @@ final class PracticeModel {
     private(set) var draft: PlanDraft
     /// The last count that landed. The setup bar shows it while a newer one runs.
     private(set) var counted: CountedSetup
-    /// The recount running now, or nil. A newer change cancels it; tests await it.
+    /// The last recount started, or nil before the first change. It is kept after
+    /// it ends. A newer change cancels it; tests await it.
     private(set) var runningRecount: Task<Void, Never>?
     /// A function and not a list, because a setting can change it while the app is open.
     let playableTypes: @MainActor () -> [VerbType]
@@ -268,22 +269,36 @@ Its tests, in the app:
 - `AwzanTests/HeldRecount.swift`, the recount a test hands the model:
   ```swift
   /// A recount the test lets through plan by plan, so it chooses which count lands first.
+  /// It stands for a walk already under way, so it never looks at cancellation.
   /// Used by: PracticeModelRecountTests.
   actor HeldRecount {
       init(counter: SetupCounter)
-      /// The model's recount: waits until the test lets this plan through, then counts it.
+      /// The model's recount: waits until the test lets this plan through, then
+      /// counts it with `counter.count(_:)`. It never throws.
       nonisolated func recount(_ plan: QuizPlan) async throws(CancellationError) -> CountedSetup
-      /// Lets this plan's recount finish, now or as soon as it starts.
+      /// Lets every recount of this plan finish, now or as soon as it starts.
       func letThrough(_ plan: QuizPlan)
   }
   ```
+  It counts with `count(_:)`, never `recount(_:)`, and never reads `Task.isCancelled`. A test's two taps run one
+  after the other on the main actor, so the older task is cancelled before it starts. A held recount that looked at
+  cancellation would throw there, the older count would never land, and the test would pass with the plan check
+  deleted. In the app a walk that has started runs to its end (decision 5), and only the plan check drops its count.
+  A recount cancelled before it starts is `SetupCounterCountTests`' to test.
+
+  It keeps a list of waiting recounts for each plan, not one. Tap majhūl, tap it again, tap it a third time: two
+  recounts of the + majhūl plan wait at once. With one per plan, the second would replace the first, the first task
+  would never end, and awaiting it would hang.
 - `PracticeModelRecountTests`, each test `@MainActor` and `async`:
   - the first count is there before any tap: the first-open plan, `.words(1400)`;
   - after a tap, the old count is shown until the new one lands;
-  - two taps, the newer let through first, then the older: the newer is shown, and the older is dropped;
+  - two taps, the newer let through first, then the older: the newer is shown, and the older is dropped. This is the
+    test that pins the plan check: with `guard landed.plan == …` deleted, it must fail;
   - a tap and a tap back: the first plan's count is shown, whichever lands first;
+  - a tap, a tap back and a tap again: both recounts of the one plan end, and its count is shown;
   - a length tap recounts, and the count's plan has the new length;
-  - a setting holds a picked type back: `recountIfOutOfDate()` recounts, and a second call starts nothing;
+  - a setting holds a picked type back: `recountIfOutOfDate()` recounts, and once that count lands a second call
+    starts nothing;
   - `currentCount()` while a recount runs waits for it.
 - `PracticeModelTests`: each intent changes the draft as `PlanDraft` does, then recounts.
 
@@ -336,8 +351,8 @@ are.
 | | `throws(CancellationError)`, a typed throw | being cancelled is the only way a recount fails |
 | crossing over | `Sendable` | the plan goes out and the `CountedSetup` comes back. The compiler checks that both are safe to hand across. `WordPool`, `Relevance`, `QuestionCount`, `QuizPlan`, `LexiconService` and `ConjugationService` already are |
 | landing | the `await` resumes on the main actor | the task comes back to the main thread to compare plans and set the count. Every change also runs there, so no lock is needed |
-| the model's tests | Swift Testing `async` tests on `@MainActor`; an `actor` holding one `CheckedContinuation` per plan | a held recount waits until the test resumes it, so the test picks the order counts land in |
-| | `await model.runningRecount?.value` | waits until a recount has landed, or been dropped |
+| the model's tests | Swift Testing `async` tests on `@MainActor`; an `actor` holding a list of `CheckedContinuation`s for each plan | a held recount waits until the test resumes it, so the test picks the order counts land in. Then it counts at once, as a walk already under way would |
+| | `await model.runningRecount?.value` | waits until the last recount has landed, or been dropped. If it has already ended, it returns at once |
 
 ---
 
@@ -509,11 +524,16 @@ rename or a reshape, never a migration. But S5.2–5.3, S5.4–5.5 and S5.6 are 
   - The counter, in SarfQuiz: plain tests. A plan always gives the same count, so S5.2–5.3 checks `count` against
     `plan-pools.json`, and `recount` against `count`.
   - The model, in the app: it takes its recount as a function, as `TablesModel` takes `playableTypes`. The app hands
-    it the counter's `recount`. A test hands it a `HeldRecount`: an `actor` that holds each plan's recount on a
-    `CheckedContinuation` until the test lets it through. The test taps, lets the newer count through first, then the
-    older, and awaits `runningRecount?.value` after each.
+    it the counter's `recount`. A test hands it a `HeldRecount`: an `actor` that holds each recount on a
+    `CheckedContinuation` until the test lets its plan through, then counts with `count(_:)`. The test taps, lets the
+    newer count through first, then the older, and awaits `runningRecount?.value` after each.
+  - A held recount stands for a walk already under way. It never looks at cancellation, so the older count does land
+    late, and only the plan check (decision 6) drops it.
   - Scratch-tested with a model of the same shape: two changes, the newer let through first. The newer was shown, and
-    the older, landing after it, was dropped.
+    the older, landing after it, was dropped. With the plan check deleted, the same test failed: the older count was
+    shown. With a held recount that called `recount(_:)` instead, the test passed with the check deleted, because the
+    older task was cancelled before it started. A tap, a tap back and a tap again held two recounts of one plan, and
+    both ended.
 - **Alternatives.**
   - (a) Real recounts only, awaiting the task after each tap. The last count is checked, but never an older count
     landing late.
