@@ -40,7 +40,7 @@ struct RelevanceSmokeTests {
     }
 
     /// A question is dead when the property it asks about is constant across the
-    /// pool the plan admits. Here the doer row alone is the live rows.
+    /// pool the plan admits. Here the check is that the doer is the one live row.
     ///
     /// FUTURE FIX, the narrow plan's 40 cards: the JS also builds 40 cards from
     /// the narrow plan and checks each asks the doer row alone. It ports with the
