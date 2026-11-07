@@ -1,0 +1,96 @@
+// One parse row asked of one drawn word: its chips, in the order shown, and which of them are right.
+
+import SarfCore
+
+extension ParseAxisRule {
+    /// This row asked of one drawn word: its chips in order, each right or not.
+    /// Every reading the word's spelling admits is right.
+    ///
+    ///     تَنْصُرُ, from نصر I, in a pool of every chart of forms I, II and X
+    ///       form    I ✓ · II · X
+    ///       tense   madi · mudari ✓ · amr
+    ///       mood    raf ✓ · nasb · jazm · mabni
+    ///       voice   malum ✓ · majhul
+    ///       doer    she ✓ · you (m) ✓ and two others, shuffled
+    ///
+    /// The first four offer the pool's values in case order. The doer row
+    /// offers every slot spelt like the word, and enough others to make four.
+    ///
+    /// Used by: the parse builder, once for each live row.
+    func row(for drawn: DrawnWord, in pool: WordPool, using random: inout some RandomSource) -> AxisRow {
+        // A parse card asks about a chart cell, so its pool holds chart cells.
+        guard case .chartCells(let cells) = pool.contents else {
+            preconditionFailure("the \(axis) row was asked of a pool of derived nouns")
+        }
+        let spec = drawn.conjugationSpec
+        let options: [AnswerOption]
+
+        switch axis {
+        case .form:
+            // Every form the pool holds, however many: the mazīd drill offers eight.
+            options = VerbForm.allCases.filter { cells.forms.contains($0) }.map { form in
+                AnswerOption(key: .form(form), wordSpec: nil, isCorrect: form == spec.form, governingParticle: nil)
+            }
+
+        case .tense:
+            options = Tense.allCases.filter { cells.tenses.contains($0) }.map { tense in
+                AnswerOption(key: .tense(tense), wordSpec: nil, isCorrect: tense == spec.tense, governingParticle: nil)
+            }
+
+        case .mood:
+            let moods = Mood.allCases.filter { cells.moods.contains($0) }
+            // The māḍī and the amr take no iʿrāb, and nūn al-niswa fixes a muḍāriʿ's ending: يَنْصُرْنَ.
+            let isMabni: Bool
+            switch spec.tense {
+            case .madi, .amr: isMabni = true
+            case .mudari:     isMabni = drawn.slot.mudariEndingClass == .mabni
+            }
+            let rightStates: [IrabState]
+            if isMabni {
+                rightStates = [.mabni]
+            } else {
+                // Only the pool's moods: a jazm reading is no answer in a quiz of rafʿ and naṣb.
+                rightStates = moods.filter { mood in
+                    guard let shape = ChartShape(tense: spec.tense, voice: spec.voice, mood: mood) else { return false }
+                    let moodSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+                    return pool.conjugation.conjugate(moodSpec, slot: drawn.slot) == drawn.word
+                }.map { IrabState($0) }
+            }
+            // Mabnī is always offered: any word of the pool may be one.
+            options = (moods.map { IrabState($0) } + [.mabni]).map { state in
+                AnswerOption(key: .irabState(state), wordSpec: nil, isCorrect: rightStates.contains(state),
+                             governingParticle: nil)
+            }
+
+        case .voice:
+            // Every voice that writes this word: خِفْتَ is both.
+            let rightVoices = Voice.allCases.filter { voice in
+                // The command has no passive chart.
+                guard let shape = ChartShape(tense: spec.tense, voice: voice, mood: spec.mood) else { return false }
+                let voiceSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+                return pool.conjugation.conjugate(voiceSpec, slot: drawn.slot) == drawn.word
+            }
+            // Only the pool's voices are offered, so a voice it lacks is not right.
+            options = Voice.allCases.filter { cells.voices.contains($0) }.map { voice in
+                AnswerOption(key: .voice(voice), wordSpec: nil, isCorrect: rightVoices.contains(voice),
+                             governingParticle: nil)
+            }
+
+        case .doer:
+            let words = spec.tense.slots.map { slot in
+                (slot: slot, word: pool.conjugation.conjugate(spec, slot: slot))
+            }
+            let rightSlots = words.filter { $0.word == drawn.word }.map(\.slot)
+            // Sampled, not all fourteen: the row is a question, and the whole chart is one tap away.
+            let wrongSlots = words.filter { $0.word != nil && $0.word != drawn.word }.map(\.slot)
+                .shuffled(using: &random)
+                .prefix(max(1, 4 - rightSlots.count))
+            options = (rightSlots + wrongSlots).shuffled(using: &random).map { slot in
+                AnswerOption(key: .pronounSlot(slot), wordSpec: nil, isCorrect: rightSlots.contains(slot),
+                             governingParticle: nil)
+            }
+        }
+
+        return AxisRow(axis: axis, selectionRule: selectionRule, options: options)
+    }
+}
