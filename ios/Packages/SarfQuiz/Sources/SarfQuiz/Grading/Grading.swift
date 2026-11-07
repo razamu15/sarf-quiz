@@ -38,6 +38,7 @@ public func grade(_ question: Question, _ submission: Submission, answeredAt: Da
             preconditionFailure("a choice question is answered by picking, not with \(submission)")
         }
         let correctKeys = Set(options.filter(\.isCorrect).map(\.key))
+        // CHOICE: the exact set match is written out at its two uses, here and in judge().
         return Answer(question: question, given: .choice(picked: pickedInShownOrder(picked, of: options)),
                       isCorrect: picked == correctKeys, answeredAt: answeredAt)
 

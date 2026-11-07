@@ -4,6 +4,8 @@
 #if os(macOS)
 import Testing
 
+// CHOICE: each stop test reads the message, so it passes only when the app
+// stops for its own reason, not for some other crash.
 /// What a stopped child process wrote to standard error, as text, so a test can
 /// check the app stopped for the reason it expected.
 ///

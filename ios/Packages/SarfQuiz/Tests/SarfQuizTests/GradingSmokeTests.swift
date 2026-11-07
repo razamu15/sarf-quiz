@@ -1,10 +1,10 @@
 // smoke.mjs's grading assertions, ported with their own words: strict typed grading, and a parse card judged row by row.
 //
 // Each test is named after the smoke.mjs assertion it ports, and its display
-// name is that assertion's message. smoke.mjs asks them of questions its
-// builders drew; these ask them of every word the same plan draws from, or of
-// the sample parse card.
+// name is that assertion's message.
 //
+// CHOICE: smoke.mjs asks them of questions its builders drew; these ask them of
+// every word the same plan draws from, or of the sample parse card.
 // FUTURE FIX, built questions: once the builders are ported, ask these of the
 // questions they draw, as smoke.mjs does.
 

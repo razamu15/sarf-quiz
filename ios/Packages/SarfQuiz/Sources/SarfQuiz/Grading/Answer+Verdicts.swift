@@ -13,6 +13,8 @@ extension Answer {
     public var verdicts: [(category: JudgementCategory, isCorrect: Bool)] {
         switch given {
         case .choice, .typed:
+            // CHOICE: a choice or typed answer to a parse card stops: it has no
+            // category to count under, and only a bad saved answer can be one.
             guard let category = JudgementCategory(question.category) else {
                 preconditionFailure("a parse card is judged row by row, but its answer has one verdict")
             }
