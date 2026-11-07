@@ -1,8 +1,8 @@
 // The mithāl engine, through the service. The first tests are the mithāl ones
-// from the JS smoke test (test/smoke.mjs: the وجل, وصل and وجه present words, the
-// mithāl rows of `weakDerivedCases`, the يءس block, and the mithāl part of the
-// checks over every weak noun and every generated word), typed there by hand and
-// ported unchanged. The rest pin the rules the stems were written for and the
+// from the JS smoke test (test/smoke.mjs: the three mithāl classify checks, the
+// وجل, وصل and وجه present words, the mithāl rows of `weakDerivedCases`, the يءس
+// block, and the mithāl part of the checks over every weak noun and every
+// generated word), typed there by hand and ported unchanged. The rest pin the rules the stems were written for and the
 // recorded decision in docs/KNOWN_CONJUGATION_ERRORS.md, with the words the JS
 // engine gives, which the corpus holds.
 //
