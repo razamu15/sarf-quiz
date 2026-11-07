@@ -28,7 +28,7 @@ extension ChartAudit {
     /// Whether `docs/KNOWN_CONJUGATION_ERRORS.md` records this cell as a decision: 2mp ends in a bare
     /// mīm in every past (رَمَيْتُم, رُمِيتُم).
     ///
-    /// Used by: naqis(_:lexicon:), and the check in NaqisChartAuditTests.
+    /// Used by: naqis(_:lexicon:), to bold the cell.
     static func isNaqisRecordedDecision(shape: ChartShape, slot: PronounSlot) -> Bool {
         shape.tense == .madi && slot == .p2mp
     }

@@ -27,7 +27,7 @@ enum NaqisGrammar {
     ///     kasraAyn   regular رَضِي (رَضِيَ رَضِيتُ)    thirdMascPlural رَضُ (رَضُوا)
     ///
     /// CHOICE: the stem says which shape it has, so the conjugator reads the shape off the stem,
-    /// not off the voice and the bāb.
+    /// not off the voice and the bāb. A bāb on a mazīd form, which no root has, can't change it.
     ///
     /// Used by: FormIStems, MazidStems, NaqisConjugator.conjugate.
     enum MadiStems: Sendable {
