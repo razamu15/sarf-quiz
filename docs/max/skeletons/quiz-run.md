@@ -368,6 +368,8 @@ extension Submission {
   was never saved.
 - Each stops on a mistake in the code: a pick in another mode, or for a row the card does not ask; a pick or a check
   after the question is checked; `advance()` before a check or with no next; anything after `end()`; `end()` twice.
+  Every stop here and in the starts is a `preconditionFailure`, never an assertion, which a release build drops.
+  Each has an exit test inside `#if os(macOS)`, as the pool skeleton's stops do.
 - Whether Check is enabled is the Quiz model's: every row picked, ≥ 1 option ticked, or `TypedAnswerField.canCheck`.
 
 **S4.9 · the drills.**
