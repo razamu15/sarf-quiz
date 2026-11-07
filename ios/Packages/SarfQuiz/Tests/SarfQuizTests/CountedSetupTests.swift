@@ -147,8 +147,8 @@ struct CountedSetupTests {
         #expect(counted.isEmpty == false)
     }
 
-    /// One question is enough to start. Made by hand: one verb, one cell; no
-    /// real setup counts one.
+    /// One question is enough to start. Made by hand: the summary holds one
+    /// cell; no real setup counts one.
     @Test func aCountOfOneQuestionIsNotEmpty() throws {
         let oneCell = QuizPlan(
             quizType: .produce, tenses: [.madi], voices: [.malum], moods: [.raf],
