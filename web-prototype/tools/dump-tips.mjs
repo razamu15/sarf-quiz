@@ -19,7 +19,8 @@
 //   more, so triggers the sweep never reaches are compared too:
 //   · a parse card: each row with each wrong chip, the rest right (the sweep);
 //     each row left blank; each many-row with its right chips plus one wrong
-//     one, and with only its first right chip; every row wrong at once.
+//     one, with only its first right chip, and with its last right chip
+//     swapped for a wrong one; every row wrong at once.
 //   · a choice question: each wrong option (the sweep).
 //   · a typed question: خطأ (the sweep); the word with its last letter's vowel
 //     changed, its first letter's vowel changed, every mark taken off, and its
@@ -153,6 +154,10 @@ function submissionsOf(q) {
         const [firstWrong] = wrongKeys(row);
         if (firstWrong) out.push({ ...right, [row.axis]: [...row.correct, firstWrong] });
         if (row.correct.length > 1) out.push({ ...right, [row.axis]: [row.correct[0]] });
+        // As many picks as right chips, one of them wrong: هِيَ and هُوَ for هِيَ and أَنْتَ.
+        if (row.correct.length > 1 && firstWrong) {
+          out.push({ ...right, [row.axis]: [...row.correct.slice(0, -1), firstWrong] });
+        }
       }
     }
     out.push(Object.fromEntries(rows.map((r) => [r.axis, wrongKeys(r).slice(0, 1)])));
