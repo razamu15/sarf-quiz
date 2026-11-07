@@ -10,6 +10,7 @@ import Testing
 ///
 /// Used by: the tests below.
 private struct MadeUpRootNouns: Decodable {
+    /// One root's nouns, as the file writes them.
     struct RootLine: Decodable {
         let root: String
         let type: String
@@ -25,6 +26,8 @@ private struct MadeUpRootNouns: Decodable {
     // would give the test target a Bundle.module of its own, and every test that
     // reads roots.json or the corpus from SarfCore's bundle would stop finding it.
     /// The committed file, read from the package's Tests/Fixtures folder.
+    ///
+    /// Used by: the tests below.
     static func load() throws -> MadeUpRootNouns {
         let file = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent()
@@ -41,6 +44,8 @@ private struct MadeUpRootNouns: Decodable {
 }
 
 /// The forms the which-form question can offer: every form but IX.
+///
+/// Used by: the tests below.
 private let askedForms = VerbForm.allCases.filter { $0 != .ix }
 
 /// Every root, form and noun type where the service and the JS's made-up root
