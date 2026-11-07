@@ -2,6 +2,9 @@
 //
 // Each check keeps its smoke.mjs message. The JS reads `possibleQuestions`; here it is `QuestionCount`. Checks on
 // built quizzes wait for the builders.
+//
+// FUTURE FIX, the parse card's invariants: smoke.mjs's block on them builds 60 cards and checks each carries every
+// live row in card order. It ports with the parse builder.
 
 import SarfCore
 import Testing
@@ -37,8 +40,11 @@ struct RelevanceSmokeTests {
     }
 
     /// A question is dead when the property it asks about is constant across the
-    /// pool the plan admits. The JS also builds 40 cards from the narrow plan and
-    /// checks each asks the doer row alone; here that is the live rows.
+    /// pool the plan admits. Here the doer row alone is the live rows.
+    ///
+    /// FUTURE FIX, the narrow plan's 40 cards: the JS also builds 40 cards from
+    /// the narrow plan and checks each asks the doer row alone. It ports with the
+    /// parse builder.
     @Test func aNarrowPlanRetiresWhatItCannotTellApart() {
         let narrowPool = poolOf(.identify, tenses: [.mudari], voices: [.malum], moods: [.raf], forms: [.i],
                                 verbTypes: [.salim])
@@ -77,8 +83,10 @@ struct RelevanceSmokeTests {
         #expect(ids == parseAxisIds, "and in card order, which is the order a word is read in")
     }
 
-    /// The bāb is no longer drilled. The JS also checks that every parse card's
-    /// explanation teaches it; that waits for the parse builder.
+    /// The bāb is no longer drilled.
+    ///
+    /// FUTURE FIX, the bāb in every explanation: the JS also checks that every
+    /// parse card's explanation teaches it. It ports with the parse builder.
     @Test func thereIsNoBabQuestion() throws {
         let pastOnly = poolOf(.identify, tenses: [.madi], voices: [.malum, .majhul], moods: [], forms: [.i],
                               verbTypes: [.salim])
@@ -95,8 +103,10 @@ struct RelevanceSmokeTests {
     }
 
     /// The same rule fixes the derived-noun quiz: one form ticked, and "which form
-    /// is this derivative from?" already has its answer. The JS also builds a
-    /// single-form quiz and checks it never asks which form; that waits for the
+    /// is this derivative from?" already has its answer.
+    ///
+    /// FUTURE FIX, a single-form derived quiz: the JS also builds 20 questions
+    /// from one form and checks none asks which form. It ports with the
     /// derived-noun builders.
     @Test func oneFormRetiresTheDerivedFormQuestion() {
         let one = poolOf(.derived, forms: [.i], verbTypes: [.salim])
@@ -116,6 +126,10 @@ struct RelevanceSmokeTests {
     }
 
     /// Extra moods widen the from-meaning pool rather than being collapsed away.
+    ///
+    /// FUTURE FIX, from-meaning's three moods: the JS also builds 90 questions
+    /// from all three moods and checks they draw each one. It ports with the
+    /// from-meaning builder.
     @Test func moreIrabStatesGrowTheFromMeaningPool() {
         let one = possibleQuestions(poolOf(.fromMeaning, tenses: [.mudari], voices: [.malum], moods: [.raf],
                                            forms: [.i], verbTypes: [.salim]))
