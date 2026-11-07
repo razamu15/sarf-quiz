@@ -99,7 +99,9 @@ struct HistoryServiceTests {
     @Test func everyRowCarriesTheWordsColumns() throws {
         let session = try history.openSession(.custom, plan: HistoryContainer.practicePlan(), startedAt: answeredAt)
         try history.record(try SampleAnswers.parseAnswer(at: answeredAt), in: session)
-        for verdict in try savedVerdicts() {
+        let verdicts = try savedVerdicts()
+        #expect(verdicts.count == ParseAxis.allCases.count)
+        for verdict in verdicts {
             #expect(verdict.rootKey == "نصر")
             #expect(verdict.quizType == "identify")
             #expect([verdict.form, verdict.verbType, verdict.bab, verdict.tense, verdict.voice, verdict.mood,
