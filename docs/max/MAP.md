@@ -33,7 +33,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 - `AjwafGrammar.swift` · 285 — The ajwaf tables: the stems, the endings and the derived-noun stems.
 - `GoverningParticle.swift` · 43 — The particles that govern a muḍāriʿ, and the mood each one forces on it.
-- `MahmuzGrammar.swift` · 99 — The mahmūz tables: sālim's stems, endings and nouns, and two tables of its own.
+- `MahmuzGrammar.swift` · 98 — The mahmūz tables: sālim's stems, endings and nouns, and two tables of its own.
 - `MudaafGrammar.swift` · 374 — The muḍāʿaf tables: the stems, the endings and the derived-noun stems.
 - `SalimGrammar.swift` · 320 — The sālim tables: the stems, the endings and the derived-noun stems.
 - `SharedGrammar.swift` · 253 — Grammar facts that hold for every verb type.
@@ -57,7 +57,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 - `AjwafConjugator.swift` · 114 — The engine for hollow (ajwaf) verbs.
 - `HamzaSeating.swift` · 210 — The pass that seats each hamza of a finished word on its carrier.
-- `MahmuzConjugator.swift` · 75 — The engine for mahmūz verbs, whose one irregular radical is a hamza.
+- `MahmuzConjugator.swift` · 77 — The engine for mahmūz verbs, whose one irregular radical is a hamza.
 - `MudaafConjugator.swift` · 82 — The engine for doubled (muḍāʿaf) verbs.
 - `SalimConjugator.swift` · 56 — The engine for sound (sālim) verbs.
 - `Templates.swift` · 121 — The mechanical steps every engine performs on a word.
@@ -293,9 +293,9 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `HamzaSeatingTests.swift` · 219 — Tests for HamzaSeating. Each input is a word as an engine builds it, with its hamza bare; each expected word is what the JS seatHamzas gives for that input. Words are compared scalar by scalar.
 - `LexiconTests.swift` · 217 — Tests for the lexicon: classify, the real roots.json, and the loader's refusals.
 - `MahmuzChartAuditTests.swift` · 229 — The mahmūz chart audit: where mahmūz differs from sālim, then every chart of every mahmūz root-form. It lives in docs/audit/ and is rendered by the engine, so it can't drift from it. Rewrite it with
-- `MahmuzEngineTests.swift` · 247 — The mahmūz engine, through the service. The hand-typed words are the mahmūz ones from the JS smoke test (test/smoke.mjs, "Mahmūz parity suite"), typed there from the paper tables, and ported unchanged. Every stem is sālim's, so every word here is really a test of where the hamza sat.
+- `MahmuzEngineTests.swift` · 267 — The mahmūz engine, through the service. The hand-typed words are the mahmūz ones from the JS smoke test (test/smoke.mjs, "Mahmūz parity suite"), typed there from the paper tables, and ported unchanged, plus one command of a root the lexicon doesn't have. Every stem is sālim's, so every word here is really a test of where the hamza sat.
 - `MahmuzGrammarTests.swift` · 82 — The mahmūz tables, read directly: every stem, ending and noun is sālim's, and the two tables of its own name real mahmūz roots.
-- `MahmuzParityTests.swift` · 48 — The mahmūz engine against the golden corpus, which is what the JS engine produced for the same lexicon. The exit for the mahmūz unit: zero difference.
+- `MahmuzParityTests.swift` · 48 — The mahmūz engine against the golden corpus, which is what the JS engine produced for the same lexicon. Every word, noun and citation must match.
 - `MudaafChartAuditTests.swift` · 160 — The muḍāʿaf chart audit: first where the engine differs from sālim, then every chart of one root per bāb and per form. It lives in docs/audit/ and is rendered by the engine, so it can't drift from it.
 - `MudaafEngineTests.swift` · 354 — The muḍāʿaf engine, through the service. The hand-typed words are the muḍāʿaf ones from the JS smoke test (test/smoke.mjs, the "Muḍāʿaf parity suite" and the stem checks before it), typed there from the paper tables independently of the templates, and ported unchanged.
 - `MudaafGrammarTests.swift` · 281 — The muḍāʿaf tables, read directly: the stems against the sālim ones they come from, the endings against the sālim rows they read, and the noun stems. The stem checks from the JS smoke test go through the conjugator and are in MudaafEngineTests.

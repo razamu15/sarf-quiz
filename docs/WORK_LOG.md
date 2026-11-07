@@ -7,6 +7,16 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-07 (noon) — Wave 2 paused by the usage limit, then resumed
+
+- **Wave 2 ran until the five-hour usage limit stopped it**, partway through the first fix rounds. Every unit was
+  written. Most were checked as well; S7.1 + 7.3 and S4.11 weren't.
+- **Two skeleton pages are ready to read:** question builders and quiz run. The tracker lists the decisions to read
+  first.
+- **The names check is on `max`**, at `docs/max/walkthroughs/wave-1-names.md`. It opens Walkthrough 1.
+- **One leftover break was put back:** S4.11's checker stopped with the root letters still reversed.
+- **Wave 2 resumed** from where each unit stopped.
+
 ## 2026-11-07 — Wave 1 into `max`; Wave 2 set up
 
 - **You read** the three skeletons, the R2 files and the ledger, and decided: engines keep naming sālim's tables (D5);

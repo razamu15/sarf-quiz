@@ -4,8 +4,15 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-Nothing right now. Your next reads, the question-builder, quiz-run and live-recount skeletons, appear here as Wave 2
-writes them.
+Two skeleton pages are written. Their checkers found things, and the fix rounds haven't run yet, so a page may still
+shift a little. The decisions sit in section f of each page, and those are what to read first.
+
+| Read | Where | First |
+|---|---|---|
+| Question builders | `.claude/worktrees/u-skeleton-builders/docs/max/skeletons/question-builders.md` | Decisions 6–8. Decision 7 keeps Form I as a wrong form for a root with no Form I, which goes against `IOS_PORT_PLAN.md:447`. Decision 8 asks how many readings a parse sheet lists: up to six (twelve at most), or only the doer's (three at most). |
+| Quiz run | `.claude/worktrees/u-skeleton-run/docs/max/skeletons/quiz-run.md` | Decisions 1, 3, 6 and 7. Decision 1 needs `.macOS(.v14)` in SarfQuiz's `Package.swift`. Decision 6 asks what counts as a repeat: the same category and word spec, or (c) the same word shown. |
+
+The live-recount skeleton comes after S5.1.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -44,26 +51,28 @@ date. Sālim, mahmūz, muḍāʿaf and ajwaf come from their engines; mithāl an
 
 ## Wave 2 · The quiz core — running since 2026-11-07
 
+It stopped partway through the first fix rounds, when the five-hour usage limit ran out. It picks up from there.
+
 Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `max` at `7266046`. The three
 marked "after" make theirs from the unit they wait for.
 
 | Unit | Slug | What | Waits for | State |
 |---|---|---|---|---|
-| Skeleton: builders | `skeleton-builders` | the question-builder shape (S4.2–4.5), and "this root's noun as if it had form F" | — | running |
-| Skeleton: quiz run | `skeleton-run` | dispatch and the quiz run (S4.6–4.7) | — | running |
-| R6 | `r6` | nāqiṣ, on its engine; no group left on the corpus | — | running |
-| R4 | `r4` | mithāl, on its engine | — | running |
-| S3.1 | `s3-1` | the random sources, the word pool, the pool-parity fixture | — | running |
+| Skeleton: builders | `skeleton-builders` | the question-builder shape (S4.2–4.5), and "this root's noun as if it had form F" | — | page written and checked; fix round 1 next |
+| Skeleton: quiz run | `skeleton-run` | dispatch and the quiz run (S4.6–4.7) | — | page written and checked; fix round 1 next |
+| R6 | `r6` | nāqiṣ, on its engine; no group left on the corpus | — | written and checked; fix round 1 next |
+| R4 | `r4` | mithāl, on its engine | — | written and checked; fix round 1 half done |
+| S3.1 | `s3-1` | the random sources, the word pool, the pool-parity fixture | — | written and checked; fix round 1 half done |
 | S3.2 | `s3-2` | the parse axes | S3.1 | after S3.1 |
 | S3.3 | `s3-3` | relevance | S3.2 | after S3.2 |
-| S2.2–2.3 | `s2-2-2-3` | Question, Answer and grading | — | running |
-| S5.1 | `s5-1` | the Practice draft | — | running |
+| S2.2–2.3 | `s2-2-2-3` | Question, Answer and grading | — | fix round 1 done; recheck next |
+| S5.1 | `s5-1` | the Practice draft | — | recheck 1 done; fix round 2 next |
 | Skeleton: recount | `skeleton-recount` | the live recount (S5.2) | S5.1 | after S5.1 |
-| S7.1 + 7.3 | `s7-1-7-3` | saved records, stats | — | running |
-| S4.8 | `s4-8` | tips | — | running |
-| S4.11 | `s4-11` | the prompt-card sections | — | running |
-| R2 fix | `r2-d5` | muḍāʿaf names sālim's stems (D5) | — | running |
-| Names | `names-1` | every Wave 1 name side by side, before Walkthrough 1 | — | running |
+| S7.1 + 7.3 | `s7-1-7-3` | saved records, stats | — | written; check next |
+| S4.8 | `s4-8` | tips | — | written and checked; fix round 1 next |
+| S4.11 | `s4-11` | the prompt-card sections | — | written; check next |
+| R2 fix | `r2-d5` | muḍāʿaf names sālim's stems (D5) | — | written and checked; fix round 1 next |
+| Names | `names-1` | every Wave 1 name side by side, before Walkthrough 1 | — | merged 2026-11-07 |
 
 ## Waves 3–5
 
@@ -84,8 +93,8 @@ marked "after" make theirs from the unit they wait for.
 | Question and Answer | before S2.2–2.3 starts | S2.2–2.3 | read and approved (D6) |
 | Pool, axes and rules | end of Wave 1 | S3.1–3.3 | read and approved (D6) |
 | Saved records | end of Wave 1 | S7.1 + 7.3 | read and approved (D6) |
-| Question-builder shape | end of Wave 2 | S4.2–4.5 | `skeleton-builders`, being written |
-| Quiz run | end of Wave 2 | S4.6–4.7 | `skeleton-run`, being written |
+| Question-builder shape | end of Wave 2 | S4.2–4.5 | `skeleton-builders`, written: read section f |
+| Quiz run | end of Wave 2 | S4.6–4.7 | `skeleton-run`, written: read section f |
 | Live recount | end of Wave 2 | S5.2–5.3 | `skeleton-recount`, after S5.1 |
 | Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | — |
 
