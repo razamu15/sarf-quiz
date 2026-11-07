@@ -21,7 +21,7 @@ private let noTensePlan = QuizPlan(
 
 /// What `word-pool.js` finds for the first-open plan, typed out.
 ///
-/// Used by: firstOpenCount.
+/// Used by: firstOpenCount, itsPlanKeepsTheLengthPicked.
 private let firstOpenCells = ChartCellSummary(
     count: 1400, forms: [.i, .ii, .x], tenses: [.madi, .mudari], moods: [.raf], voices: [.malum],
     pronounSlots: Set(PronounSlot.allCases))
@@ -86,6 +86,21 @@ struct CountedSetupTests {
         let counted = try firstOpenCount()
         #expect(counted.plan == firstOpenPlan)
         #expect(counted.plan.length == .fixed(10))
+    }
+
+    /// A count's plan keeps the length the student picked, so Start and Same
+    /// setup again run that length: twenty questions, or endless.
+    @Test(arguments: [QuizPlan.Length.fixed(20), .endless])
+    func itsPlanKeepsTheLengthPicked(length: QuizPlan.Length) throws {
+        let picked = QuizPlan(
+            quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
+            forms: [.i, .ii, .x], verbTypes: [.salim], length: length)
+        let counted = CountedSetup(
+            pool: try pool(picked, holding: .chartCells(firstOpenCells)),
+            relevance: firstOpenRelevance,
+            questionCount: .words(1400))
+        #expect(counted.plan == picked)
+        #expect(counted.plan.length == length)
     }
 
     /// A count with words in it gives questions, whatever its unit.
