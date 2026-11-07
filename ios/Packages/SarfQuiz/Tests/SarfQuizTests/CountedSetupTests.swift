@@ -129,7 +129,8 @@ struct CountedSetupTests {
         #expect(counted.plan == unlike)
     }
 
-    /// A count with words in it gives questions, whatever its unit.
+    /// A count with words in it gives questions, whatever its unit. It keeps its
+    /// unit, so the setup bar says questions for derived nouns.
     @Test func aCountWithWordsIsNotEmpty() throws {
         #expect(try firstOpenCount().isEmpty == false)
         let derived = QuizPlan(
@@ -142,6 +143,7 @@ struct CountedSetupTests {
             relevance: .questionKinds(live: QuestionRule.all.filter { $0.category.quizType == .derived },
                                       retired: []),
             questionCount: .questions(423))
+        #expect(counted.questionCount == .questions(423))
         #expect(counted.isEmpty == false)
     }
 
