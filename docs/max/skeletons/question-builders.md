@@ -434,8 +434,10 @@ here is saved, so each is a rename or a reshape. But four units are written agai
     make a root with forms it doesn't have.
   - (b) The pattern on ف ع ل, `waznOfDerived`, which already exists. No new function. But it disagrees with the JS on
     1,082 of the 11,888 forms weighed. A Form I maṣdar has no pattern, so Form I is never a wrong option for a maṣdar
-    (418): for تَكْتِيب, Form I is never offered, though كتب's Form I maṣdar is كِتَابَة. And it offers forms the root
-    uses without an object for an ism mafʿūl (664): Form VI for مَكْتُوب, though كتب has no ism mafʿūl in VI.
+    (418): for تَكْتِيب, Form I is never offered, though كتب's Form I maṣdar is كِتَابَة. And it offers forms where
+    the JS writes no noun (664). In 507, the root uses the form without an object, so it has no ism mafʿūl there: Form
+    VI for مَكْتُوب, though كتب has no ism mafʿūl in VI. The other 157 are Form VIII, which the JS doesn't write when
+    the fāʾ assimilates its tāʾ (151, as for دعو and ضرب) or for ءخذ (6).
   - (c) Only the forms the root is used in. 277 of the 1,486 questions (19%) then have fewer than two wrong forms and
     can't be asked.
   - (d) The SarfCore function. **Built.**
@@ -445,10 +447,10 @@ here is saved, so each is a rename or a reshape. But four units are written agai
 - **JS.** Offered. The copy's Form I takes `au`, the default bāb (`derived.js:105`).
 - **Plan.** "S4's derived builder must treat a missing bāb as 'no decoy from this form'", because a guessed bāb "can
   pass for a real form" (`IOS_PORT_PLAN.md:447`).
-- **Measured.** Seven roots have no Form I: شرك, حمر, صلو, لبي, أدي, وصي, وري. Their verbs can ask 23 which-form
-  questions, and Form I is a wrong form that writes a different noun in 14. Without it, none of the 23 drops below two
-  wrong forms. And the guess never reaches a noun (decision 6): شرك as if in Form I gives شَارِك and مَشْرُوك whatever
-  the bāb, and no maṣdar.
+- **Measured.** Seven roots have no Form I: شرك, حمر, صلو, لبي, أدي, وصي, وري. Five of them ask which-form questions,
+  23 in all; وصي and وري are lafīf, which has no engine, so they have no nouns. Form I is a wrong form that writes a
+  different noun in 14 of the 23. Without it, none of the 23 drops below two wrong forms. And the guess never reaches
+  a noun (decision 6): شرك as if in Form I gives شَارِك and مَشْرُوك whatever the bāb, and no maṣdar.
 - **Built.** Offered, as the JS does. The made-up Form I has no bāb, so nothing is guessed, and to a student Form I is
   a wrong form like any other the root isn't used in. The JS needs no change.
 - **The other way.** Refuse Form I for a root with no Form I, as the plan's line says. Fourteen questions lose one
