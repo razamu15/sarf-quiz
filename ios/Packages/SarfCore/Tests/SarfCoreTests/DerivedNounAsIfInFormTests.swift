@@ -194,4 +194,17 @@ struct DerivedNounAsIfInFormTests {
         #expect(madeUp.recordedForms == [.i, .ii, .iii, .iv, .v, .x])
         for form in kharaja.recordedForms { #expect(madeUp.forms[form] == kharaja.forms[form]) }
     }
+
+    // The iOS simulator has no exit tests, so this one runs only under `swift test` on the Mac.
+    #if os(macOS)
+    /// A made-up entry never takes the place of a form the root is used in:
+    /// asking for خرج's Form I that way stops the process.
+    @Test func aMadeUpEntryStopsOnAFormTheRootIsUsedIn() async throws {
+        let result = try await #require(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            guard let kharaja = try LexiconService.load().root(forKey: "خرج") else { return }
+            _ = ConjugationService.root(kharaja, asIfInForm: .i)
+        }
+        #expect(String(decoding: result.standardErrorContent, as: UTF8.self).contains("ask for its own noun"))
+    }
+    #endif
 }
