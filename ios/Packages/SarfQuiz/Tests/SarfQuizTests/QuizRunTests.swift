@@ -122,6 +122,21 @@ struct QuizRunTests {
                                                 answers: [missed, try QuizRunSamples.typedRight()]).hasNext)
     }
 
+    /// An endless run has a next only if its check drew one: a pool that ran dry ends it, endless or not.
+    @Test func anEndlessRunHasANextOnlyOnceItIsDrawn() throws {
+        let stream = QuestionStream(droppedForSession: [], recentQuestions: [], random: SteppingRandomSource())
+        let card = try QuestionSamples.parseCard()
+        let missed = try QuizRunSamples.doerMissed()
+        let ranDry = try QuizRunSamples.handMadeRun(source: .drawnOneAtATime(stream), plan: QuizRunSamples.endlessPlan,
+                                                    questions: [card], answers: [missed])
+        let drewOne = try QuizRunSamples.handMadeRun(source: .drawnOneAtATime(stream),
+                                                     plan: QuizRunSamples.endlessPlan,
+                                                     questions: [card, try QuestionSamples.produce()],
+                                                     answers: [missed])
+        #expect(!ranDry.hasNext)
+        #expect(drewOne.hasNext)
+    }
+
     /// The score counts words: a parse card with one row wrong is one word wrong.
     @Test func theScoreCountsWords() throws {
         let questions = [try QuestionSamples.parseCard(), try QuestionSamples.produce()]
