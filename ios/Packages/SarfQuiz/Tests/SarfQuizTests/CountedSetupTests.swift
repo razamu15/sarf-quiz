@@ -103,6 +103,32 @@ struct CountedSetupTests {
         #expect(counted.plan.length == length)
     }
 
+    /// A count's plan is its pool's in every field, not only its length: Write
+    /// the word · muḍāriʿ · maʿlūm and majhūl · naṣb and jazm · Form IV ·
+    /// ajwaf wāwī · five, which differs from the first-open plan in each. The
+    /// 448 cells are what `word-pool.js` finds for it.
+    @Test func itsPlanIsItsPoolsInEveryField() throws {
+        let unlike = QuizPlan(
+            quizType: .produce, tenses: [.mudari], voices: [.malum, .majhul], moods: [.nasb, .jazm],
+            forms: [.iv], verbTypes: [.ajwafWaw], length: .fixed(5))
+        #expect(unlike.quizType != firstOpenPlan.quizType)
+        #expect(unlike.tenses != firstOpenPlan.tenses)
+        #expect(unlike.voices != firstOpenPlan.voices)
+        #expect(unlike.moods != firstOpenPlan.moods)
+        #expect(unlike.forms != firstOpenPlan.forms)
+        #expect(unlike.verbTypes != firstOpenPlan.verbTypes)
+        #expect(unlike.length != firstOpenPlan.length)
+
+        let cells = ChartCellSummary(
+            count: 448, forms: [.iv], tenses: [.mudari], moods: [.nasb, .jazm], voices: [.malum, .majhul],
+            pronounSlots: Set(PronounSlot.allCases))
+        let counted = CountedSetup(
+            pool: try pool(unlike, holding: .chartCells(cells)),
+            relevance: .questionKinds(live: QuestionRule.all.filter { $0.category == .produce }, retired: []),
+            questionCount: .questions(448))
+        #expect(counted.plan == unlike)
+    }
+
     /// A count with words in it gives questions, whatever its unit.
     @Test func aCountWithWordsIsNotEmpty() throws {
         #expect(try firstOpenCount().isEmpty == false)
