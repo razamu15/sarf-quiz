@@ -168,7 +168,9 @@ All in `SarfQuiz/Run/`, one type per file. Lines are the file's whole length.
 | `NoHistoryRecorder.swift` | a recorder that keeps nothing, for tests and previews | 15 |
 
 **Who sees what.** The app reads a run and never sets it. SarfQuiz sets it, from the files the next units create
-(section e), so a setter is internal, never private: a private one works only inside `QuizRun.swift`.
+(section e), so a setter is internal, never private: a private one works only inside `QuizRun.swift`. A test file
+with a plain import reads the app's column, so a read made internal stops the tests building; a setter made public
+is seen by no test.
 
 | | the app | SarfQuiz |
 |---|---|---|
@@ -186,8 +188,13 @@ them building:
 
 - `QuizRunTests`: a run keeps each of its ten fields, its recorder and its clock; another file of SarfQuiz can set
   each field an intent changes; its plan is its pool's; the question on screen is the one at its index; a question
-  has an answer only once checked; a set length has a total and endless has none; another question follows until
-  the last; the score counts words; the rows dropped are the source's own, and a given run drops none.
+  has an answer only once checked; a set length has a total and endless has none; the misses of an endless session
+  have a set length, though their plan says endless (decision 4); another question follows until the last; the
+  score counts words; the rows dropped are the source's own, and a given run drops none.
+- `QuizRunObservationTests`: a view that read a field an intent changes is told when it changes. That is the five
+  public fields, and the source through `droppedForSession`, which is how the app reads it.
+- `RunPublicAccessTests`, with a plain `import SarfQuiz`, as the app has: it reads every field of a run and all
+  that is read off them, a score's three numbers, and makes the recorder that keeps nothing.
 - `QuestionSourceTests`: each case keeps what it was made with.
 - `QuestionStreamTests`: its three fields by name; its two numbers, 30 and 250, from `quiz-run.js`.
 - `RecentQuestionTests`: it keeps the kind and the cell; the same kind about the same cell is the same question;
@@ -198,8 +205,8 @@ them building:
 - `RunConcurrencyTests`: the run is `Observable`; the run and a recorder class are on the main actor (each is
   `Sendable` only through it); the source, the stream, a recent question and the score are `Sendable`. Each check
   stops the tests building when its mark goes.
-- What they share, one type per file: `QuizRunSamples` (the first-open plans, the pool, a fixed clock, two answers),
-  `SteppingRandomSource`, `RecorderKeepingALog`.
+- What they share, one type per file: `QuizRunSamples` (the first-open plans, the pool, a run made by hand, a fixed
+  clock, two answers), `SteppingRandomSource`, `RecorderKeepingALog`.
 
 **The wiring.** `@Observable` needs macOS 14 on the Mac, and SarfQuiz's package names only iOS 18, so `swift test`
 could not build `QuizRun`. The `wiring:` commit adds `.macOS(.v14)` to SarfQuiz's `Package.swift`. The app is not
@@ -544,7 +551,7 @@ rename or a reshape, never a migration. But S4.6–4.7, S4.9, S4.10, S6.1 and S7
   - (a) The stream as fields on the run itself. Then a run of given questions carries a random source and a window it
     never uses.
   - (b) `isEndless` read off the plan's length. Drill these again after an endless session is a run of a set length
-    whose plan says endless, so the plan can't tell.
+    whose plan says endless, so the plan can't tell. `theMissesOfAnEndlessSessionHaveASetLength` fails if it does.
   - (c) The source as one of three cases. **Built.**
 
 ### 5 · A set length is drawn at the start; endless draws one ahead
