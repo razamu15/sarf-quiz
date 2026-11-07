@@ -121,6 +121,18 @@ struct NaqisStemTests {
         #expect(Set(one.mudariMalum.keys) == [.au, .ai, .aa, .ia])
     }
 
+    /// Form I's regular maʿlūm stems put the bāb's own vowel on the ʿayn, in the past and in the
+    /// present: دَعَا يَدْعُو (au), رَمَى يَرْمِي (ai), سَعَى يَسْعَى (aa), رَضِيَ يَرْضَى (ia).
+    @Test func theFormIAynVowelIsTheBabs() throws {
+        let one = try formI()
+        for (bab, stems) in one.madiMalum {
+            #expect(scalars(regular(of: stems)) == [0x31, F, 0x32, bab.madiVowel.scalar.value, 0x33], "\(bab) madiMalum")
+        }
+        for (bab, stems) in one.mudariMalum {
+            #expect(scalars(stems.regular) == [0x31, S, 0x32, bab.mudariVowel.scalar.value, 0x33], "\(bab) mudariMalum")
+        }
+    }
+
     /// A past stem's shape is named for the vowel on its ʿayn: a fatḥa in au, ai, aa and every
     /// mazīd maʿlūm, a kasra in ia and every passive. The regular stem writes that vowel just before
     /// the lām.
