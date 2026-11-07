@@ -11,7 +11,8 @@ are the proof that every field is needed. Paths below are short: `quiz-run.js`, 
 in `web-prototype/js/quiz/`; `quiz.js`, `results.js`, `practice.js` and `home.js` in `web-prototype/js/screens/`;
 `store.js` in `web-prototype/js/history/`; `02-quiz.md` is `product-spec/screens/02-quiz.md`, and so on. Every
 number marked *measured* comes from a scratch run of the JS in `$TMPDIR/sprint-skeleton-run/` (`stream.mjs`,
-`repeats.mjs` and its larger runs `drills-stream-wide.mjs` and `endless-wide.mjs`, `timing.mjs`).
+`repeats.mjs` and its larger runs `repeats-wide.mjs`, `drills-stream-wide.mjs` and `endless-wide.mjs`,
+`timing.mjs`).
 
 ---
 
