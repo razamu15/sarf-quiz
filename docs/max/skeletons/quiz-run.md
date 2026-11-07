@@ -11,7 +11,7 @@ are the proof that every field is needed. Paths below are short: `quiz-run.js`, 
 in `web-prototype/js/quiz/`; `quiz.js`, `results.js`, `practice.js` and `home.js` in `web-prototype/js/screens/`;
 `store.js` in `web-prototype/js/history/`; `02-quiz.md` is `product-spec/screens/02-quiz.md`, and so on. Every
 number marked *measured* comes from a scratch run of the JS in `$TMPDIR/sprint-skeleton-run/` (`stream.mjs`,
-`repeats.mjs`, `timing.mjs`).
+`repeats.mjs` and its larger runs `drills-stream-wide.mjs` and `endless-wide.mjs`, `timing.mjs`).
 
 ---
 
@@ -576,10 +576,13 @@ rename or a reshape, never a migration. But S4.6–4.7, S4.9, S4.10, S6.1 and S7
 - **Built.** `RecentQuestion(question)`: its `category` and its `wordSpec`, the same kind about the same cell.
   `parse · نصر I present active marfūʿ 3fs`. *Write the word* on the first-open plan has 1,400 keys, not 14.
 - **The cost.** One spelling that is two cells is two questions. تَنْصُرُ drawn as she, and later as you (m), is the
-  same card twice. Measured on the JS, whose key and the cell agree when a plan has one voice and one mood:
-  - an endless first-open session: **0.64%** of cards (128 of 20,000) repeat a word shown in the 29 before;
-  - five-word drills through the stream repeat a word in **0.23%** (Sound verbs), **0.33%** (Weak verbs) and
-    **0.10%** (Mazīd) of drills, 4,000 each. The JS drill's own loop: never.
+  same card twice. Measured on the JS, whose key and the cell agree when a plan has one voice and one mood. The
+  figures are rare events, so they move from run to run; each is given with how much was drawn:
+  - an endless first-open session: **about 0.7%** of cards repeat a word shown in the 29 before (730 of 100,000, in
+    five sessions of 20,000 that gave 0.68–0.80% each);
+  - five-word drills through the stream repeat a word in **about 0.2%** of Sound verbs drills (0.21%) and Weak verbs
+    drills (0.19%), and **about 0.04%** of Mazīd drills (15), 40,000 drills each. Runs of 4,000 gave 0.05–0.33%. The
+    JS drill's own loop: never.
 - **Alternatives.**
   - (a) The JS key. *Write the word* ends at 14.
   - (b) The kind and the cell. **Built.**
