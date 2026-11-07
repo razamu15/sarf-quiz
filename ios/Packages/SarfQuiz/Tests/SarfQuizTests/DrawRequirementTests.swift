@@ -48,6 +48,16 @@ struct DrawRequirementTests {
         #expect(DrawRequirement.oppositeVoiceExists.isMet(by: nusira, conjugation: conjugation))
     }
 
+    /// A made-up majhūl of خَرَجَ, which has none, still has its maʿlūm: the
+    /// opposite of a passive is looked up in the active chart.
+    @Test func aPassiveCellLooksUpTheActive() throws {
+        let kharaja = try #require(lexicon.root(forKey: "خرج"))
+        let spec = ConjugationSpec(root: kharaja, form: .i, shape: try shape(.madi, .majhul, nil))
+        try #require(conjugation.conjugate(spec, slot: .p3ms) == nil, "خرج I now has a majhūl")
+        let passive = DrawnWord(conjugationSpec: spec, slot: .p3ms, word: "خُرِجَ")
+        #expect(DrawRequirement.oppositeVoiceExists.isMet(by: passive, conjugation: conjugation))
+    }
+
     /// تُنْصَرَ, manṣūb and passive, has تَنْصُرَ: the mood is kept.
     @Test func aPresentWordKeepsItsMood() throws {
         let tunsara = try drawn("نصر", .i, try shape(.mudari, .majhul, .nasb), .p3fs)
@@ -66,6 +76,17 @@ struct DrawRequirementTests {
         let taNsuru = try drawn("نصر", .i, .mudariMalumRaf, .p3fs)
         #expect(taNsuru.word == "تَنْصُرُ")
         #expect(DrawRequirement.anotherSlotIsSpeltDifferently.isMet(by: taNsuru, conjugation: conjugation))
+    }
+
+    /// No slot of نَصَرَ's active māḍī holds نُصِرَ, so every slot there is spelt
+    /// differently from it: the check compares each slot with the drawn word.
+    @Test func aWordTheChartLacksHasAnotherSpelling() throws {
+        let nasara = try #require(lexicon.root(forKey: "نصر"))
+        let spec = ConjugationSpec(root: nasara, form: .i, shape: .madiMalum)
+        try #require(!spec.tense.slots.contains { conjugation.conjugate(spec, slot: $0) == "نُصِرَ" },
+                     "نصر I's active māḍī now holds نُصِرَ")
+        let notInChart = DrawnWord(conjugationSpec: spec, slot: .p3ms, word: "نُصِرَ")
+        #expect(DrawRequirement.anotherSlotIsSpeltDifferently.isMet(by: notInChart, conjugation: conjugation))
     }
 
     /// A slot with no word is not spelt differently: نصر has no Form II, so its
