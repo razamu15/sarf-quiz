@@ -1,5 +1,20 @@
 {
   "rootsHash": "sha256:893a1703b4cae49ec7cd60c5a5ddac64f78418e6d03f4a14fdbc749808308ec2",
+  "parseAxes": [
+    {"id":"form","reason":"only one form selected","counts":"forms"},
+    {"id":"tense","reason":"only one tense selected","counts":"tenses"},
+    {"id":"mood","reason":"iʿrāb needs the muḍāriʿ in more than one state","counts":"moods"},
+    {"id":"voice","reason":"only one voice reachable","counts":"voices"},
+    {"id":"doer","reason":"only one pronoun reachable","counts":"slots"}
+  ],
+  "questionRules": [
+    {"id":"parse","quizType":"identify","always":true},
+    {"id":"derivedPick","quizType":"derived","reason":"nothing to choose between","counts":"derivedKinds"},
+    {"id":"derivedKind","quizType":"derived","reason":"only one kind of derivative in scope","counts":"derivedKinds"},
+    {"id":"derivedForm","quizType":"derived","reason":"only one form selected","counts":"derivedForms"},
+    {"id":"produce","quizType":"produce","always":true},
+    {"id":"fromMeaning","quizType":"fromMeaning","always":true}
+  ],
   "pools": [
     {
       "name": "first open",

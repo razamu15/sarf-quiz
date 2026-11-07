@@ -1,9 +1,14 @@
-// Pool dump — the word pool the JS makes for each standard plan, for the Swift port to match.
+// Pool dump — the word pool the JS makes for each standard plan, and the rules relevance reads over it, for the Swift port to match.
 //
 //   ios/Packages/SarfQuiz/Tests/SarfQuizTests/Fixtures/plan-pools.json
 //
 //   rootsHash   the hash golden-corpus.json carries, so the Swift test can tell
 //               a stale dump from a wrong pool before it compares anything.
+//   parseAxes, questionRules
+//               the two registries relevance reads, one row per line: each
+//               row's id, a question rule's quizType, `always` or the reason it
+//               retires with, and `counts`, the `varies` set its
+//               distinctAnswers counts.
 //   pools       the six standard plans of product-spec/screens/03-practice.md,
 //               each as all four quiz types: 24 pools. For each, the JS's own
 //               output under its own names: the plan, how many candidates, the
@@ -17,6 +22,11 @@
 //     test compares sets, so the order is not checked.
 //   · Every plan names its verb types, so wordPool() never reads playableTypes.
 //   · One line per field, so a changed fact is a one-line diff.
+//   CHOICE: the registries sit in this file, beside the pools they are read
+//   over, so one dump and one --check cover relevance.
+//   CHOICE: a rule's `counts` is not a JS field. It is found by asking the
+//   rule's distinctAnswers of pools where one `varies` set alone holds two
+//   values, because a closure can't be written out.
 //   CHOICE: the dump runs `export-content.mjs --check` first and stops if it
 //   fails, because the hash it writes would then not be the hash of the lexicon
 //   it walked.
@@ -26,8 +36,8 @@
 //                                       a fresh dump produces
 //
 // Used by: a person, after a lexicon, engine, pool or relevance change; and
-// --check, before a commit that touches any of them. PoolParityTests reads the
-// file.
+// --check, before a commit that touches any of them. PoolParityTests,
+// ParseAxisLiveParityTests and RelevanceParityTests read the file.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -35,7 +45,8 @@ import { fileURLToPath } from 'node:url';
 
 import { quizPlan } from '../js/quiz/quiz-plan.js';
 import { wordPool } from '../js/quiz/word-pool.js';
-import { relevance, possibleQuestions } from '../js/quiz/relevance.js';
+import { relevance, possibleQuestions, QUESTION_RULES } from '../js/quiz/relevance.js';
+import { PARSE_AXES } from '../js/quiz/parse-axes.js';
 import { QUIZ_TYPE_IDS } from '../js/vocabulary.js';
 
 const OUT_FILE = fileURLToPath(
@@ -90,6 +101,36 @@ function poolBlock({ name, tenses, voices, moods }, quizType) {
   return `    {\n${fields.map(([key, value]) => `      ${J(key)}: ${J(value)}`).join(',\n')}\n    }`;
 }
 
+/** The names of a pool's `varies` sets, read off a pool. Used by: countedSet. */
+const VARIES_SETS = Object.keys(wordPool(quizPlan({ types: ['salim'] })).varies);
+
+/**
+ * The `varies` set a rule's distinctAnswers counts, or undefined for a rule that
+ * is always live. Each set is tried alone: the one whose two values give two
+ * answers is the one counted.
+ *
+ * Used by: the registry rows below.
+ */
+function countedSet(rule) {
+  if (rule.always) return undefined;
+  const counted = VARIES_SETS.filter((set) => {
+    const varies = Object.fromEntries(VARIES_SETS.map((s) => [s, new Set(s === set ? ['a', 'b'] : ['a'])]));
+    return rule.distinctAnswers({ varies }) === 2;
+  });
+  if (counted.length !== 1) throw new Error(`dump-pool: ${rule.id} counts ${counted.length} sets, not one`);
+  return counted[0];
+}
+
+/**
+ * One registry row, written on one line: the JS's own fields relevance reads,
+ * and the set it counts. A field the row lacks is left out.
+ *
+ * Used by: the text below.
+ */
+const ruleLine = (rule) => `    ${J({
+  id: rule.id, quizType: rule.quizType, always: rule.always, reason: rule.reason, counts: countedSet(rule),
+})}`;
+
 try {
   execFileSync(process.execPath, [EXPORT_SCRIPT, '--check'], { stdio: ['ignore', 'ignore', 'pipe'] });
 } catch (failure) {
@@ -99,9 +140,13 @@ try {
 const { rootsHash } = JSON.parse(readFileSync(CORPUS_FILE, 'utf8'));
 
 const blocks = STANDARD_PLANS.flatMap((setup) => QUIZ_TYPE_IDS.map((quizType) => poolBlock(setup, quizType)));
-const text = `{\n  "rootsHash": ${J(rootsHash)},\n  "pools": [\n${blocks.join(',\n')}\n  ]\n}\n`;
+const text = `{\n  "rootsHash": ${J(rootsHash)},\n`
+  + `  "parseAxes": [\n${PARSE_AXES.map(ruleLine).join(',\n')}\n  ],\n`
+  + `  "questionRules": [\n${QUESTION_RULES.map(ruleLine).join(',\n')}\n  ],\n`
+  + `  "pools": [\n${blocks.join(',\n')}\n  ]\n}\n`;
 
-console.error(`plan-pools.json  ${blocks.length} pools: ${STANDARD_PLANS.length} plans × ${QUIZ_TYPE_IDS.length} quiz types`);
+console.error(`plan-pools.json  ${PARSE_AXES.length} parse axes, ${QUESTION_RULES.length} question rules, `
+  + `${blocks.length} pools: ${STANDARD_PLANS.length} plans × ${QUIZ_TYPE_IDS.length} quiz types`);
 
 if (process.argv.includes('--check')) {
   if (!existsSync(OUT_FILE) || readFileSync(OUT_FILE, 'utf8') !== text) {
