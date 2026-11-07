@@ -26,7 +26,8 @@
   find a word. *Which* row is dropped is the approved default, unchanged. Say if (a) stands: it changes the page and
   one doc comment, since nothing draws yet.
 - **Not this unit's file:** `QuestionSamples`' `Used by:` lines leave out the run's tests that use it
-  (`QuizRunTests`, `QuizRunSamples`, `QuestionSourceTests`, `QuestionStreamTests`, `RecentQuestionTests`).
+  (`QuizRunTests`, `QuizRunSamples`, `QuestionSourceTests`, `QuestionStreamTests`, `RecentQuestionTests`,
+  `QuizRunObservationTests`, `RunPublicAccessTests`).
 - **A JS finding, not fixed:** the stream's key has no word for a *Write the word* prompt (`quiz-run.js:41`,
   `question.js:77`), so the prototype's endless *Write the word* ends after 14. Not this unit's file; listed under
   *Leaves for later*.
@@ -75,7 +76,9 @@ skeleton). `SessionKind`, `DrillPreset`, and on the page `HistoryService` (the s
 | `SarfQuiz/Run/NoHistoryRecorder.swift` | a recorder that keeps nothing | tests, previews |
 | `Tests/…/QuizRunTests`, `QuestionSourceTests`, `QuestionStreamTests`, `RecentQuestionTests`, `QuizScoreTests`, `SessionRecorderTests` | every stored field by name; the setters another file of SarfQuiz needs; what is read off them; the two numbers | |
 | `Tests/…/RunConcurrencyTests` | the run is `Observable`; the run and a recorder are on the main actor; the rest is `Sendable` | |
-| `Tests/…/QuizRunSamples` | the plans, pool, clock and answers they share | |
+| `Tests/…/QuizRunObservationTests` | a view that read a field an intent changes is told when it changes: the five public fields, and the source through `droppedForSession` | |
+| `Tests/…/RunPublicAccessTests` | with a plain `import SarfQuiz`, as the app has: every read of a run, a score's three numbers, the recorder that keeps nothing | |
+| `Tests/…/QuizRunSamples` | the plans, pool, hand-made run, clock and answers they share | |
 | `Tests/…/SteppingRandomSource` | the same numbers every run | the stream tests |
 | `Tests/…/RecorderKeepingALog` | a recorder that keeps a line for each call | the run and recorder tests |
 | `ios/Packages/SarfQuiz/Package.swift` | *wiring:* `.macOS(.v14)` | `swift test` |
@@ -105,12 +108,55 @@ skeleton). `SessionKind`, `DrillPreset`, and on the page `HistoryService` (the s
 | `SessionRecorder`: three `@MainActor` calls that don't throw | closures; throwing calls; the run holds the history service | yes — S4.7, S7.2 | `SessionRecorder`, decision 8 |
 | The stream keeps the random source as `any RandomSource`; a given run has none | a generic `QuizRun<Random>`; `inout` on each intent | yes — S4.7 | `QuestionStream.random`, decision 9 |
 | The walk is off the main thread before a run; the run draws on the main actor | draw ahead on a background task; an actor | yes — S4.7, S5.3 | decision 10 |
+| What the app can see is pinned by one test file with a plain `import SarfQuiz`. The hand-made run moved into `QuizRunSamples`, and its source is given unless a test says otherwise, so that file never names an internal type | a clause under *Not checked*; a second sample that wraps the call | no | `RunPublicAccessTests`, `QuizRunSamples.handMadeRun` |
+| Observation is checked with `withObservationTracking` inside Swift Testing's `confirmation`, one line per field, each failing at its own line | a flag behind a lock; one test per field; `source` read directly, which the app never does | no | `QuizRunObservationTests` |
 | The run's actor and `Sendable` checks sit in one test file, `RunConcurrencyTests`, with its own private `requireSendable`, as `SendableTests` does for the pool | each check in its type's own test file, which needs a copy of `requireSendable` in four files; the `let _: any Sendable.Type` line the first pass used | no | `RunConcurrencyTests` |
 | Decisions 11–20 on the page: picks as one `Submission` on the run, a clock handed once, the pool kept and the plan read off it, the score in words, `end()` once, every miss in order, 30 and 250 as data, `nil` from an empty start, no `startedAt`, a public `NoHistoryRecorder` | as each row says | yes — S4.7, S4.10, S6.1 | page §f |
 
 ## Proof
 
-**Fix round 1**, at the card's commit. Each finding of the first check, and how it was closed:
+**Fix round 2**, at the card's commit. Each finding of recheck 1, and how it was closed:
+
+| # | finding | closed by |
+|---|---|---|
+| 12 | `isEndless` read off the plan passes every test | `bcbe254`: `theMissesOfAnEndlessSessionHaveASetLength`. A given run made from the endless plan is not endless, and its total is its two questions. Decision 4's (b) now names the test. |
+| 13 | a field that observation ignores passes every test | `270bb02`: `QuizRunObservationTests`. For each field an intent changes, a `withObservationTracking` read, then the change, inside a `confirmation` that expects the reader to be told once. The source is read through `droppedForSession`, as the app reads it. |
+| 14 | a public read or init made internal passes every test | `d1f89fb`: `RunPublicAccessTests`, with a plain `import SarfQuiz`. It reads the app's column of section c's table and makes a `NoHistoryRecorder`. Before it, `fc42b4c` moved the hand-made run into `QuizRunSamples` so that file can get a run. Its source is given unless a test says otherwise, so the file never names `QuestionSource`. |
+
+`e7ef5b4`: the page's section c names the three new tests and what a plain import pins. No source file changed
+this round: `git diff 4255d10..HEAD -- ios/Packages/SarfQuiz/Sources` is empty.
+
+- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **209 tests in 39 suites pass** (176 in 30 at the
+  base; 33 new, in 9 new suites). The one known issue is the base's `FixtureTests`. HEAD's `ios/Packages`, exported
+  to scratch and built clean with `--build-tests`, gives no `warning:` lines.
+- `swift test --package-path <worktree>/ios/Packages/SarfCore`: **362 tests in 75 suites pass**, with the base's one
+  known issue. SarfCore is untouched.
+- App tests, `ios/tools/agent-app-test.sh` on the agents' simulator, run on a `git archive` of `e7ef5b4` in scratch
+  so no break could land in the build: **437 tests in 63 suites pass**, `TEST SUCCEEDED`. `c50e81d` changes only
+  comments in a package test file, which the app does not build. The one warning that is not the App Intents
+  tool's is the known one in `ChartPickersSection.swift:43`, not this unit's.
+- Each of this round's commits alone, its `ios/Packages` exported to scratch: `fc42b4c` 204 · `bcbe254` 205 ·
+  `270bb02` 206 · `d1f89fb` 209 · `c50e81d`, the samples' `Used by:` lines only, 209. `e7ef5b4` is the page only.
+- `smoke.mjs` **502 passed, 0 failed**; `export-content.mjs --check` **up to date**. `git diff 7266046..HEAD --
+  web-prototype ios/Packages/SarfCore ios/Awzan` is empty.
+- `ios/tools/unit-files.sh <worktree> 7266046`: 21 files in the unit's own commits, every one new: 7 in `Run/`, 12
+  in the package's test folder, the page and this card. `Package.swift` alone in the `wiring:` commit.
+- This round's breaks, one at a time, each put back with `git checkout`:
+
+  | break | caught by |
+  |---|---|
+  | N1: `isEndless` is `pool.plan.length == .endless` | `theMissesOfAnEndlessSessionHaveASetLength`, `QuizRunTests.swift:103` |
+  | `total` is nil when the plan is endless | the same test, `:104` |
+  | N2: `@ObservationIgnored` on `submission` | `everyFieldAnIntentChangesIsObserved`: "Confirmation was confirmed 0 times", at `QuizRunObservationTests.swift:33` |
+  | the same on `source`, `questions`, `answers`, `currentIndex`, `endedAt`, one at a time | the same test, each at its own line: `:28`, `:30`, `:31`, `:32`, `:34` |
+  | N3: `currentIndex`'s read internal | build: `RunPublicAccessTests.swift:18`, "'currentIndex' is inaccessible due to 'internal' protection level" |
+  | 19: `NoHistoryRecorder.init` internal | build: `RunPublicAccessTests.swift:42`, "'NoHistoryRecorder' initializer is inaccessible" |
+  | every other public read of `QuizRun` internal, one at a time: `sessionKind`, `pool`, `questions`, `submission`, `answers`, `endedAt`, `plan`, `currentQuestion`, `currentAnswer`, `isEndless`, `total`, `hasNext`, `score`, `droppedForSession` | build: `RunPublicAccessTests.swift`, each at the line that reads it (`:15`–`:28`, `:35`) |
+  | `QuizScore`'s `correct`, `answered`, `wrong` internal, one at a time | build: `RunPublicAccessTests.swift:35`, `:36`, `:37` |
+  | `SessionRecorder` internal | build: `RunPublicAccessTests.swift:42`, "cannot find type 'SessionRecorder' in scope" |
+  | `QuizRun` internal | build: `RunPublicAccessTests.swift:15` |
+
+**Fix round 1**, at `4255d10`. Each finding of the first check, and how it was closed:
 
 | # | finding | closed by |
 |---|---|---|
@@ -197,8 +243,10 @@ The repeat rates were measured with the JS key, which is the cell for a plan of 
 the first-open plan); for plans with more, the cell key lets more same-spelling cards through, and that is not
 measured. Dispatch's calls into the builders follow the question-builder skeleton, written at the same time, which I
 did not read. The JS numbers are Node on this Mac. An access level wider than the page's table (a public setter, a
-public init) can't be seen by a `@testable` test, so nothing pins it until the app's first caller; a setter made
-narrower stops the tests building.
+public init) is seen by no test, so nothing pins it until the app's first caller. A narrower one stops the tests
+building: a read or an init in `RunPublicAccessTests`, a setter in `QuizRunTests`. Observation is checked field by
+field with `withObservationTracking`. No SwiftUI view is drawn, so a redraw itself is not seen; the Quiz screen is
+the first that can show one.
 
 ## Checker found
 
