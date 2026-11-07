@@ -1,4 +1,4 @@
-// What the quiz run's tests share: two plans, a pool, a clock, and two answers.
+// What the quiz run's tests share: two plans, a pool, a run made by hand, a clock, and two answers.
 
 import Foundation
 import SarfCore
@@ -27,7 +27,7 @@ enum QuizRunSamples {
     /// A pool made by hand for `plan`, holding what `word-pool.js` finds for the
     /// first-open verbs: 1,400 cells.
     ///
-    /// Used by: QuizRunTests (the pool of every run it makes).
+    /// Used by: handMadeRun below, QuizRunTests (the run made field by field).
     static func pool(_ plan: QuizPlan) throws -> WordPool {
         WordPool(
             plan: plan,
@@ -38,9 +38,25 @@ enum QuizRunSamples {
             conjugation: try ConjugationService.load())
     }
 
+    /// A custom run made by hand: the question at `currentIndex` on screen,
+    /// nothing picked yet, nothing answered unless `answers` says so, and the
+    /// clock stopped at nine thirty.
+    ///
+    /// Used by: QuizRunTests (every run but the first).
+    @MainActor
+    static func handMadeRun(source: QuestionSource, plan: QuizPlan = firstOpenPlan, questions: [Question],
+                            currentIndex: Int = 0, answers: [Answer] = [],
+                            recorder: any SessionRecorder = NoHistoryRecorder()) throws -> QuizRun {
+        QuizRun(
+            sessionKind: .custom, pool: try pool(plan), source: source, questions: questions,
+            currentIndex: currentIndex, submission: .parse(picked: [:]), answers: answers, endedAt: nil,
+            recorder: recorder, now: { nineThirty })
+    }
+
     /// The moment every sample answer is given, and the run's clock reads.
     ///
-    /// Used by: the two answers below, QuizRunTests (the clock, the end), SessionRecorderTests (each date told).
+    /// Used by: the two answers and handMadeRun's clock below, QuizRunTests (the clock, the end),
+    /// SessionRecorderTests (each date told).
     static let nineThirty = Date(timeIntervalSince1970: 1_793_784_600)   // 2026-11-04 09:30 UTC
 
     /// The parse card for تَنْصُرُ, answered with the doer row wrong.
