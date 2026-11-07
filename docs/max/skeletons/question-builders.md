@@ -132,15 +132,15 @@ This skeleton's. Lines are each file's whole length.
 
 | file | owns | lines |
 |---|---|---|
-| `SarfQuiz/Builders/ChoiceRule.swift` | each choice kind's pick and wrong-option count | 41 |
-| `SarfCore/Conjugation/ConjugationService+AsIfInForm.swift` | a root's derived noun as if in a form; the made-up root | 44 |
+| `SarfQuiz/Builders/ChoiceRule.swift` | each choice kind's pick and how many wrong options it shows | 41 |
+| `SarfCore/Conjugation/ConjugationService+AsIfInForm.swift` | a root's derived noun as if in a form; the made-up root | 47 |
 | `SarfCore/Tests/Fixtures/derived-nouns-as-if-in-form.json` | the JS made-up root's noun for every root, form but IX, and noun type: 4,482 | 171 |
 | `web-prototype/tools/dump-derived-nouns-as-if-in-form.mjs` | writes that file, and `--check`s it | 119 |
 
 Tests: `SarfQuizTests/ChoiceRuleTests` (every field by name, every row against the JS's counts) and
 `SarfCoreTests/DerivedNounAsIfInFormTests` (the file is for the bundled lexicon and covers it; every type on its engine
 gives the JS's noun; a type on the corpus has nouns only in its roots' own forms; lafīf has none; the made-up form's
-facts; examples).
+facts; the stop on a form the root is used in; examples).
 
 The files S4.2–4.5 add are in section e, unit by unit. No two units share one.
 
@@ -159,7 +159,7 @@ The files S4.2–4.5 add are in section e, unit by unit. No two units share one.
 | the made-up form | `isTransitive: true` | 24: the ism mafʿūl has a pattern |
 | | `bab: nil` | 25 |
 | | `masdar: nil` | 24: a Form I maṣdar is a root's own record, so a made-up Form I has none |
-| | `gloss: ""`, `english: nil`, `faaDrops: nil` | none. `RootForm` has no init without them, and no noun reads them |
+| | `gloss: ""`, `english: nil`, `faaDrops: nil` | none. `RootForm` has no init without them, and no noun reads them. The empty gloss is an accepted trade-off in the code |
 
 ### What each builder puts in its Question
 
