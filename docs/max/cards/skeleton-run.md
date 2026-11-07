@@ -278,10 +278,10 @@ the first that can show one.
 
 ## Checker found
 
-*By the checker: first pass at `d58e216`, recheck 1 at `4255d10`, recheck 2 at `c697e45`. The checker changed no
-code. Everything below is reported, not fixed.*
+*By the checker: first pass at `d58e216`, recheck 1 at `4255d10`, recheck 2 at `c697e45`, recheck 3 at `b7a51a2`,
+the last (ledger D4). The checker changed no code. Everything below is reported, not fixed.*
 
-`git status --short` was empty before the first break and is empty after the last, in all three passes. Each break
+`git status --short` was empty before the first break and is empty after the last, in all four passes. Each break
 was put back with `git checkout -- <file>`, and the status was checked empty after each one.
 
 ### Findings
@@ -302,7 +302,93 @@ was put back with `git checkout -- <file>`, and the status was checked empty aft
 | 12 | `isEndless` read off the plan passes every test, though decision 4 rejects exactly that | medium | fixed |
 | 13 | a field that observation ignores passes every test | low | fixed |
 | 14 | a public read or init made internal passes every test, and *Not checked* names only the wider case | low | fixed |
-| 15 | an endless run's `hasNext` is pinned by no test: "always a next" passes every test | low | open |
+| 15 | an endless run's `hasNext` is pinned by no test: "always a next" passes every test | low | fixed |
+| 16 | the question on screen and the score are read only when the last question is on screen and every question is answered | low | open: named under *Not checked* |
+| 17 | no test reads `hasNext` on a run drawn at the start | low | open: named under *Not checked* |
+
+### Recheck 3, at `b7a51a2`, the last
+
+**Recheck 2's finding, checked again.**
+
+15. **Fixed.** `anEndlessRunHasANextOnlyOnceItIsDrawn` makes two hand-made endless runs. One has one question,
+    answered, and has no next. The other has a second question drawn, and has one. Break R2-1, made again, fails it
+    at `QuizRunTests.swift:136`. Its reverse, where an endless run never has a next, fails it at `:137`. Decision 5
+    now gives the dry case, and I checked its citation: `quiz-run.js:124` returns false when "the pool ran dry".
+    Section c names the test.
+
+**Breaks made again.** These are every break an earlier pass found uncaught, one at a time, each put back. No source
+file changed since recheck 2 (`git diff c697e45..HEAD -- ios/Packages/SarfQuiz/Sources` is empty). Each break fails
+where it failed before, except 21, which never failed.
+
+| # | break | caught by |
+|---|---|---|
+| R2-1 | `hasNext` is `isEndless \|\| currentIndex + 1 < questions.count` | `anEndlessRunHasANextOnlyOnceItIsDrawn`, `QuizRunTests.swift:136` |
+| R2-1b | the reverse: `!isEndless && currentIndex + 1 < questions.count` | the same test, `:137` |
+| N1 | `isEndless` is `pool.plan.length == .endless` | `theMissesOfAnEndlessSessionHaveASetLength`, `QuizRunTests.swift:103` |
+| N2 | `@ObservationIgnored` on `submission` | `everyFieldAnIntentChangesIsObserved`, `QuizRunObservationTests.swift:33` |
+| N3 | `currentIndex`'s read internal | build: `RunPublicAccessTests.swift:18` |
+| 19 | `NoHistoryRecorder.init` internal | build: `RunPublicAccessTests.swift:42` |
+| 13 | `QuizRun` without `@Observable` | build: `RunConcurrencyTests.swift:27` |
+| 14 | `QuizRun` without `@MainActor` | build: `RunConcurrencyTests.swift:33` |
+| 17 | `SessionRecorder` without `@MainActor` | build: `RunConcurrencyTests.swift:39` |
+| 21 | `questions` gets a public setter | nothing: 210 pass. The writer's *Not checked* names it: a wider access level is seen by no test |
+
+**New breaks, one part over from the fix.** The fix builds a run no test had before: an endless run whose check
+drew the next question, so `questions` runs one ahead of the index and of `answers`. Two breaks read the wrong one of
+those. The third moves R2-1 from endless runs to runs drawn at the start.
+
+| # | break | one over from | caught by |
+|---|---|---|---|
+| R3-1 | the question on screen is the newest drawn: `currentQuestion` is `questions.last!` | 15: the fix's run, where `questions` is ahead of the index | **nothing**: 210 pass (finding 16) |
+| R3-2 | the score counts questions: `answered: questions.count` | 15: the same run, where `questions` is ahead of `answers` | **nothing**: 210 pass (finding 16) |
+| R3-3 | a run drawn at the start reads `hasNext` off the plan's `.fixed` count | R2-1 (`hasNext` by source) and R2-2 (the plan's length for the run's) | **nothing**: 210 pass (finding 17) |
+
+**16. Low, new: the question on screen and the score are read only when the last question is on screen and every
+question is answered.** Every test that reads `currentQuestion` (`QuizRunTests.swift:45`, `:72`,
+`RunPublicAccessTests.swift:23`) has its index on the last question, so `questions.last!` gives the same answer.
+Every test that reads `score` (`QuizRunTests.swift:146`, `RunPublicAccessTests.swift:35`–`:37`) has one answer for
+each question, so `questions.count` gives the same answer. Every session reaches the states where they differ: an
+endless run after each check, and a run of a set length before its last question. With R3-1, an endless card's answer
+sheet shows the next card, and a run of 10 shows its tenth question first. With R3-2, the endless bar's ✕ counts the
+question just drawn, and a run of 10 quit after 3 scores out of 10. One line in each test would pin it:
+`theQuestionOnScreenIsTheOneAtItsIndex` reading index 0 of two, and `theScoreCountsWords` scoring a run with two
+questions and one answer, as the fix's `drewOne`.
+
+**17. Low, new: no test reads `hasNext` on a run drawn at the start.** The two tests that read it for a set length
+use given runs, and the fix's test uses endless ones. With R3-3, a Practice run whose pool gave 7 of the 10 asked
+shows *Next* on its seventh question, and `advance()` then hits its "no next" stop. One line would pin it: a run drawn
+at the start, with two questions and the ten-question plan, has no next once the second is on screen.
+
+**Not checked, recheck 3.** Ledger D4 gives the unit no fourth round, so R3-1, R3-2 and R3-3 are named here, not
+fixed. Until a test reads them, a run's question on screen is checked only when the last question is on screen, its
+score only when every question is answered, and `hasNext` only on given and endless runs. Each is a one-line read,
+and S4.7, which writes `check()` and `advance()`, is the first unit to put a run into the states where they differ.
+Its tests should pin all three. Beyond that, the same as the first pass.
+
+**Gates, re-run at `b7a51a2`.**
+
+- SarfQuiz: **210 tests in 39 suites pass**, with the base's one known issue in `FixtureTests`. That matches the card.
+  HEAD's `ios/Packages`, exported to scratch and built clean with `--build-tests`, gives no `warning:` lines.
+- SarfCore: **362 tests in 75 suites pass**, with the base's one known issue.
+- App tests with `agent-app-test.sh` on the agents' simulator: **437 tests in 63 suites, `TEST SUCCEEDED`**. I ran them
+  on a `git archive` of `b7a51a2` in my scratch folder, so no break could land in the build. The one warning that
+  isn't the App Intents tool's is the known one in `ChartPickersSection.swift:43`.
+- `smoke.mjs`: **502 passed, 0 failed**. `export-content.mjs --check`: **up to date**. `web-prototype`, `SarfCore` and
+  `ios/Awzan` have no diff from the base.
+- `unit-files.sh <worktree> 7266046`: the same 21 files as recheck 2, with `Package.swift` alone in the `wiring:`
+  commit. That matches the brief and the card. The round changed one test file, the page and the card.
+- The card's round-3 *Proof* matches all of this, and its two breaks fail where it says.
+
+**Checklist items checked on the fix round's diff:** 16, 19, 20, 21, 24, 25, 27, 28.
+- On 24: the new test sits in `QuizRunTests`, beside the other `hasNext` test.
+- On 20: the test's doc comment says what it checks. The page, not the code, cites `quiz-run.js:124`.
+- On 25: finding 15's break is caught. Three new ones are not (findings 16 and 17).
+
+**Verdict, recheck 3, the last.** Ready to merge. Finding 15 is fixed: R2-1 and its reverse each fail the new test.
+Every break an earlier pass found uncaught is still caught, except 21, which the writer's *Not checked* names.
+Findings 1–14 stay fixed, with 11 answered. **Still open, both low: 16 and 17**, three new breaks that pass all 210
+tests. With no fourth round, they are named under *Not checked* above, each with the one-line test that would pin it.
+Nothing high or medium is open.
 
 ### Recheck 2, at `c697e45`
 
