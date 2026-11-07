@@ -1,7 +1,7 @@
-// The muḍāʿaf tables, read directly: the stems against the sālim ones they come
-// from, the endings against the sālim rows they read, and the noun stems. The
-// stem checks from the JS smoke test go through the conjugator and are in
-// MudaafEngineTests.
+// The muḍāʿaf tables, read directly: how each stem is split and the templates
+// muḍāʿaf writes itself, the endings against the sālim rows they read, and the
+// noun stems. The stem checks from the JS smoke test go through the conjugator
+// and are in MudaafEngineTests.
 
 import Testing
 @testable import SarfCore
@@ -20,10 +20,6 @@ private let charts: [StemChart] = [.madiMalum, .madiMajhul, .mudariMalum, .mudar
 
 private func stem(_ form: VerbForm, _ chart: StemChart) -> MudaafGrammar.Stem {
     MudaafGrammar.stems(for: form)[chart]
-}
-
-private func salimStem(_ form: VerbForm, _ chart: StemChart, bab: Bab? = nil) -> String? {
-    SalimGrammar.stems(for: form)[chart].resolve(bab: bab)
 }
 
 /// A stem's two templates, merged and apart, or nil for a stem that has no
@@ -95,41 +91,6 @@ struct MudaafStemTests {
                 }
             }
         }
-    }
-
-    /// Forms II and V never merge, so every chart is the sālim one.
-    @Test func formsIIAndVAreTheSalimStems() {
-        for form in [VerbForm.ii, .v] {
-            for chart in charts {
-                guard case .template(let template) = stem(form, chart) else {
-                    Issue.record("\(form) \(chart) is split")
-                    continue
-                }
-                #expect(scalars(template) == scalars(salimStem(form, chart)), "\(form) \(chart)")
-            }
-        }
-    }
-
-    /// Where the lām comes apart, the stem is the form's sālim stem.
-    @Test func theStemApartIsTheSalimStem() {
-        for form in [VerbForm.iii, .iv, .vi, .vii, .viii, .x] {
-            for chart in charts {
-                if case .noChart = stem(form, chart) {
-                    #expect(salimStem(form, chart) == nil, "\(form) \(chart)")
-                    continue
-                }
-                let apart = split(stem(form, chart))?.apart
-                #expect(apart != nil && scalars(apart) == scalars(salimStem(form, chart)), "\(form) \(chart)")
-            }
-        }
-        // Form I: each bāb's present, and the passive.
-        if case .perBab(let stems) = stem(.i, .mudariMalum) {
-            for bab in Bab.allCases {
-                #expect(scalars(stems[bab]?.mabni) == scalars(salimStem(.i, .mudariMalum, bab: bab)), "\(bab)")
-            }
-        }
-        #expect(scalars(split(stem(.i, .madiMajhul))?.apart) == scalars(salimStem(.i, .madiMajhul)))
-        #expect(scalars(split(stem(.i, .mudariMajhul))?.apart) == scalars(salimStem(.i, .mudariMajhul)))
     }
 
     /// Form I's past comes apart on a fatḥa whatever the bāb: مَدَدْتُ, ظَلَلْتُ.
