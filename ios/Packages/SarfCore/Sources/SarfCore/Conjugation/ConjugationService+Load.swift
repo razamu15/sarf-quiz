@@ -9,6 +9,7 @@ extension ConjugationService {
         .salim: SalimConjugator(),
         .mahmuz: MahmuzConjugator(),
         .mudaaf: MudaafConjugator(),
+        .mithal: MithalConjugator(),
         .ajwaf: AjwafConjugator(),
     ]
 
