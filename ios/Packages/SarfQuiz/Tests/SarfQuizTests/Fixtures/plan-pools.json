@@ -1,0 +1,245 @@
+{
+  "rootsHash": "sha256:893a1703b4cae49ec7cd60c5a5ddac64f78418e6d03f4a14fdbc749808308ec2",
+  "pools": [
+    {
+      "name": "first open",
+      "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 1400,
+      "varies": {"tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["form","tense","doer"],
+      "dead": [{"id":"mood","reason":"iʿrāb needs the muḍāriʿ in more than one state"},{"id":"voice","reason":"only one voice reachable"}],
+      "possibleQuestions": 1400
+    },
+    {
+      "name": "first open",
+      "plan": {"quizType":"produce","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 1400,
+      "varies": {"tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["produce"],
+      "dead": [],
+      "possibleQuestions": 1400
+    },
+    {
+      "name": "first open",
+      "plan": {"quizType":"derived","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 141,
+      "varies": {"tenses":[],"voices":[],"moods":[],"slots":[],"forms":[],"derivedKinds":["ismFail","ismMaful","masdar"],"derivedForms":["I","II","X"]},
+      "live": ["derivedPick","derivedKind","derivedForm"],
+      "dead": [],
+      "possibleQuestions": 423
+    },
+    {
+      "name": "first open",
+      "plan": {"quizType":"fromMeaning","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 1400,
+      "varies": {"tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["fromMeaning"],
+      "dead": [],
+      "possibleQuestions": 1400
+    },
+    {
+      "name": "+ majhūl",
+      "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum","majhul"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 2548,
+      "varies": {"tenses":["madi","mudari"],"voices":["malum","majhul"],"moods":["raf"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["form","tense","voice","doer"],
+      "dead": [{"id":"mood","reason":"iʿrāb needs the muḍāriʿ in more than one state"}],
+      "possibleQuestions": 2548
+    },
+    {
+      "name": "+ majhūl",
+      "plan": {"quizType":"produce","tenses":["madi","mudari"],"voices":["malum","majhul"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 2548,
+      "varies": {"tenses":["madi","mudari"],"voices":["malum","majhul"],"moods":["raf"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["produce"],
+      "dead": [],
+      "possibleQuestions": 2548
+    },
+    {
+      "name": "+ majhūl",
+      "plan": {"quizType":"derived","tenses":["madi","mudari"],"voices":["malum","majhul"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 141,
+      "varies": {"tenses":[],"voices":[],"moods":[],"slots":[],"forms":[],"derivedKinds":["ismFail","ismMaful","masdar"],"derivedForms":["I","II","X"]},
+      "live": ["derivedPick","derivedKind","derivedForm"],
+      "dead": [],
+      "possibleQuestions": 423
+    },
+    {
+      "name": "+ majhūl",
+      "plan": {"quizType":"fromMeaning","tenses":["madi","mudari"],"voices":["malum","majhul"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 2548,
+      "varies": {"tenses":["madi","mudari"],"voices":["malum","majhul"],"moods":["raf"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["fromMeaning"],
+      "dead": [],
+      "possibleQuestions": 2548
+    },
+    {
+      "name": "drop the māḍī",
+      "plan": {"quizType":"identify","tenses":["mudari"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 700,
+      "varies": {"tenses":["mudari"],"voices":["malum"],"moods":["raf"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["form","doer"],
+      "dead": [{"id":"tense","reason":"only one tense selected"},{"id":"mood","reason":"iʿrāb needs the muḍāriʿ in more than one state"},{"id":"voice","reason":"only one voice reachable"}],
+      "possibleQuestions": 700
+    },
+    {
+      "name": "drop the māḍī",
+      "plan": {"quizType":"produce","tenses":["mudari"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 700,
+      "varies": {"tenses":["mudari"],"voices":["malum"],"moods":["raf"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["produce"],
+      "dead": [],
+      "possibleQuestions": 700
+    },
+    {
+      "name": "drop the māḍī",
+      "plan": {"quizType":"derived","tenses":["mudari"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 141,
+      "varies": {"tenses":[],"voices":[],"moods":[],"slots":[],"forms":[],"derivedKinds":["ismFail","ismMaful","masdar"],"derivedForms":["I","II","X"]},
+      "live": ["derivedPick","derivedKind","derivedForm"],
+      "dead": [],
+      "possibleQuestions": 423
+    },
+    {
+      "name": "drop the māḍī",
+      "plan": {"quizType":"fromMeaning","tenses":["mudari"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 700,
+      "varies": {"tenses":["mudari"],"voices":["malum"],"moods":["raf"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["fromMeaning"],
+      "dead": [],
+      "possibleQuestions": 700
+    },
+    {
+      "name": "muḍāriʿ only, all three moods",
+      "plan": {"quizType":"identify","tenses":["mudari"],"voices":["malum"],"moods":["raf","nasb","jazm"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 2100,
+      "varies": {"tenses":["mudari"],"voices":["malum"],"moods":["raf","nasb","jazm"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["form","mood","doer"],
+      "dead": [{"id":"tense","reason":"only one tense selected"},{"id":"voice","reason":"only one voice reachable"}],
+      "possibleQuestions": 2100
+    },
+    {
+      "name": "muḍāriʿ only, all three moods",
+      "plan": {"quizType":"produce","tenses":["mudari"],"voices":["malum"],"moods":["raf","nasb","jazm"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 2100,
+      "varies": {"tenses":["mudari"],"voices":["malum"],"moods":["raf","nasb","jazm"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["produce"],
+      "dead": [],
+      "possibleQuestions": 2100
+    },
+    {
+      "name": "muḍāriʿ only, all three moods",
+      "plan": {"quizType":"derived","tenses":["mudari"],"voices":["malum"],"moods":["raf","nasb","jazm"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 141,
+      "varies": {"tenses":[],"voices":[],"moods":[],"slots":[],"forms":[],"derivedKinds":["ismFail","ismMaful","masdar"],"derivedForms":["I","II","X"]},
+      "live": ["derivedPick","derivedKind","derivedForm"],
+      "dead": [],
+      "possibleQuestions": 423
+    },
+    {
+      "name": "muḍāriʿ only, all three moods",
+      "plan": {"quizType":"fromMeaning","tenses":["mudari"],"voices":["malum"],"moods":["raf","nasb","jazm"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 2100,
+      "varies": {"tenses":["mudari"],"voices":["malum"],"moods":["raf","nasb","jazm"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["fromMeaning"],
+      "dead": [],
+      "possibleQuestions": 2100
+    },
+    {
+      "name": "amr only",
+      "plan": {"quizType":"identify","tenses":["amr"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 300,
+      "varies": {"tenses":["amr"],"voices":["malum"],"moods":[],"slots":["2ms","2md","2mp","2fs","2fd","2fp"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["form","doer"],
+      "dead": [{"id":"tense","reason":"only one tense selected"},{"id":"mood","reason":"iʿrāb needs the muḍāriʿ in more than one state"},{"id":"voice","reason":"only one voice reachable"}],
+      "possibleQuestions": 300
+    },
+    {
+      "name": "amr only",
+      "plan": {"quizType":"produce","tenses":["amr"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 300,
+      "varies": {"tenses":["amr"],"voices":["malum"],"moods":[],"slots":["2ms","2md","2mp","2fs","2fd","2fp"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["produce"],
+      "dead": [],
+      "possibleQuestions": 300
+    },
+    {
+      "name": "amr only",
+      "plan": {"quizType":"derived","tenses":["amr"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 141,
+      "varies": {"tenses":[],"voices":[],"moods":[],"slots":[],"forms":[],"derivedKinds":["ismFail","ismMaful","masdar"],"derivedForms":["I","II","X"]},
+      "live": ["derivedPick","derivedKind","derivedForm"],
+      "dead": [],
+      "possibleQuestions": 423
+    },
+    {
+      "name": "amr only",
+      "plan": {"quizType":"fromMeaning","tenses":["amr"],"voices":["malum"],"moods":["raf"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 300,
+      "varies": {"tenses":["amr"],"voices":["malum"],"moods":[],"slots":["2ms","2md","2mp","2fs","2fd","2fp"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["fromMeaning"],
+      "dead": [],
+      "possibleQuestions": 300
+    },
+    {
+      "name": "every tense, both voices, all moods",
+      "plan": {"quizType":"identify","tenses":["madi","mudari","amr"],"voices":["malum","majhul"],"moods":["raf","nasb","jazm"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 5396,
+      "varies": {"tenses":["madi","mudari","amr"],"voices":["malum","majhul"],"moods":["raf","nasb","jazm"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["form","tense","mood","voice","doer"],
+      "dead": [],
+      "possibleQuestions": 5396
+    },
+    {
+      "name": "every tense, both voices, all moods",
+      "plan": {"quizType":"produce","tenses":["madi","mudari","amr"],"voices":["malum","majhul"],"moods":["raf","nasb","jazm"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 5396,
+      "varies": {"tenses":["madi","mudari","amr"],"voices":["malum","majhul"],"moods":["raf","nasb","jazm"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["produce"],
+      "dead": [],
+      "possibleQuestions": 5396
+    },
+    {
+      "name": "every tense, both voices, all moods",
+      "plan": {"quizType":"derived","tenses":["madi","mudari","amr"],"voices":["malum","majhul"],"moods":["raf","nasb","jazm"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 141,
+      "varies": {"tenses":[],"voices":[],"moods":[],"slots":[],"forms":[],"derivedKinds":["ismFail","ismMaful","masdar"],"derivedForms":["I","II","X"]},
+      "live": ["derivedPick","derivedKind","derivedForm"],
+      "dead": [],
+      "possibleQuestions": 423
+    },
+    {
+      "name": "every tense, both voices, all moods",
+      "plan": {"quizType":"fromMeaning","tenses":["madi","mudari","amr"],"voices":["malum","majhul"],"moods":["raf","nasb","jazm"],"forms":["I","II","X"],"types":["salim"],"count":10},
+      "candidates": 50,
+      "cells": 5396,
+      "varies": {"tenses":["madi","mudari","amr"],"voices":["malum","majhul"],"moods":["raf","nasb","jazm"],"slots":["3ms","3md","3mp","3fs","3fd","3fp","2ms","2md","2mp","2fs","2fd","2fp","1s","1p"],"forms":["I","II","X"],"derivedKinds":[],"derivedForms":[]},
+      "live": ["fromMeaning"],
+      "dead": [],
+      "possibleQuestions": 5396
+    }
+  ]
+}
