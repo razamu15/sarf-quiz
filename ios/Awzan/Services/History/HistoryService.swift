@@ -35,10 +35,12 @@ import SwiftData
     ///
     /// Used by: the quiz run, after each answer is graded.
     func record(_ answer: Answer, in session: SavedSession) throws {
+        // Encoded before anything is inserted, so a failed encode leaves no session without answers.
+        let encodedAnswer = try JSONEncoder().encode(answer)
         if session.savedAnswers.isEmpty {
             context.insert(session)
         }
-        let savedAnswer = SavedAnswer(answer: try JSONEncoder().encode(answer), answeredAt: answer.answeredAt)
+        let savedAnswer = SavedAnswer(answer: encodedAnswer, answeredAt: answer.answeredAt)
         context.insert(savedAnswer)
         session.savedAnswers.append(savedAnswer)
         for verdict in Self.verdicts(of: answer) {
