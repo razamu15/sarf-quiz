@@ -2,9 +2,10 @@
 // from the JS smoke test (test/smoke.mjs: the three mithāl classify checks, the
 // وجل, وصل and وجه present words, the mithāl rows of `weakDerivedCases`, the يءس
 // block, and the mithāl part of the checks over every weak noun and every
-// generated word), typed there by hand and ported unchanged. The rest pin the rules the stems were written for and the
-// recorded decision in docs/KNOWN_CONJUGATION_ERRORS.md, with the words the JS
-// engine gives, which the corpus holds.
+// generated word), typed there by hand and ported unchanged. The rest pin the
+// rules the stems were written for and the recorded decision in
+// docs/KNOWN_CONJUGATION_ERRORS.md, with the words the JS engine gives, which
+// the corpus holds.
 //
 // CHOICE: smoke.mjs's "mithāl is playable" check is not repeated here:
 // AppModelTests has it.
