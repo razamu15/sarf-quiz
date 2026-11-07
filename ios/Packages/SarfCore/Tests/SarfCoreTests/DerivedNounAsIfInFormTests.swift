@@ -120,6 +120,8 @@ struct DerivedNounAsIfInFormTests {
         }
     }
 
+    // FUTURE FIX, lafīf engine: once lafīf has an engine in the JS and here,
+    // regenerate the file and delete this test; the comparison above then covers lafīf.
     /// Lafīf has no engine here or in the JS, so neither has any noun.
     @Test func aTypeWithNoEngineHasNoNoun() throws {
         let service = try ConjugationService.load()
