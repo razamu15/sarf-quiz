@@ -266,6 +266,9 @@ extension Tip {
         // FUTURE FIX, final ḥaraka of a māḍī: this also fires on a māḍī, where the
         // last ḥaraka is bināʾ, not iʿrāb (نَصَرُ typed for نَصَرَ). It should need a
         // muḍāriʿ.
+        // FUTURE FIX, one letter short: this also fires on a typed word that stops
+        // one letter early (تُضْرَ for تُضْرَبْ), where no ḥaraka is off. It should
+        // need as many letters as the accepted word.
         Tip(
             id: "produce-final-haraka-is-the-irab", category: .produce,
             trigger: .divergesAtLastLetter,

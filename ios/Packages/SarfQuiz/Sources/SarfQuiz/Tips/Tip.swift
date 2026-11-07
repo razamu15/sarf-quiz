@@ -43,7 +43,7 @@ extension Tip {
     ///     the doer row of تَنْصُرُ, هِيَ picked where هِيَ and أَنْتَ were right
     ///       →  taa-serves-hiya-and-anta · select-every-matching-pronoun · read-both-ends-of-the-word
     ///
-    /// Used by: shown(for:), TipParityTests.
+    /// Used by: shown(for:), TipParityTests, TipTests.
     static func fitting(_ confusion: Confusion, in question: Question) -> [Tip] {
         all.filter { $0.category == confusion.category && $0.trigger.fires(on: confusion, in: question) }
     }
