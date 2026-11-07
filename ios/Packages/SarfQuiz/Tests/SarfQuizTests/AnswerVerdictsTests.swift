@@ -9,14 +9,6 @@ private typealias Samples = QuestionSamples
 
 private let answeredAt = Date(timeIntervalSince1970: 1_793_784_600)   // 2026-11-04 09:30 UTC
 
-/// A card's rows, or nil if it isn't a parse card.
-///
-/// Used by: the parse tests below.
-private func parseRows(of question: Question) -> [AxisRow]? {
-    guard case .parse(let rows) = question.response else { return nil }
-    return rows
-}
-
 /// Every way of answering the sample card with each row right, or wrong by its
 /// first wrong chip: 32 answers.
 ///
@@ -89,7 +81,7 @@ struct AnswerVerdictsTests {
     private func oneWrongRow() throws -> (answer: Answer, rows: [AxisRow]) {
         let card = try Samples.parseCard()
         let rows = try #require(parseRows(of: card))
-        var picked = Dictionary(uniqueKeysWithValues: rows.map { ($0.axis, Set($0.correctKeys)) })
+        var picked = rightPicks(for: rows)
         picked[.doer] = [.pronounSlot(.p3ms)]
         return (grade(card, .parse(picked: picked), answeredAt: answeredAt), rows)
     }

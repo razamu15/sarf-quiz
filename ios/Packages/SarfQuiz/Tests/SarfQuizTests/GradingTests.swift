@@ -34,29 +34,6 @@ private func choiceOptions(of question: Question) -> [AnswerOption]? {
     return options
 }
 
-/// A card's rows, or nil if it isn't a parse card.
-///
-/// Used by: the parse tests below.
-private func parseRows(of question: Question) -> [AxisRow]? {
-    guard case .parse(let rows) = question.response else { return nil }
-    return rows
-}
-
-/// An answer's row judgements, or nil if it isn't a parse answer.
-///
-/// Used by: the parse tests below.
-private func rowJudgements(of answer: Answer) -> [AxisJudgement]? {
-    guard case .parse(let judgements) = answer.given else { return nil }
-    return judgements
-}
-
-/// The picks that answer every row of a card right.
-///
-/// Used by: the parse tests below, which change one row at a time.
-private func allRight(_ rows: [AxisRow]) -> [ParseAxis: Set<OptionKey>] {
-    Dictionary(uniqueKeysWithValues: rows.map { ($0.axis, Set($0.correctKeys)) })
-}
-
 @Suite("Grading picks")
 struct GradingTests {
     // MARK: A choice
@@ -105,7 +82,7 @@ struct GradingTests {
         let rows = try #require(parseRows(of: card))
         for row in rows {
             for pick in everyPick(of: row.options) {
-                var picked = allRight(rows)
+                var picked = rightPicks(for: rows)
                 picked[row.axis] = pick
                 let answer = grade(card, .parse(picked: picked), answeredAt: answeredAt)
                 let judged = try #require(rowJudgements(of: answer))
@@ -152,9 +129,9 @@ struct GradingTests {
     @Test func aBlankRowGradesWrong() throws {
         let card = try Samples.parseCard()
         let rows = try #require(parseRows(of: card))
-        var blankDoer = allRight(rows)
+        var blankDoer = rightPicks(for: rows)
         blankDoer[.doer] = nil
-        var emptyDoer = allRight(rows)
+        var emptyDoer = rightPicks(for: rows)
         emptyDoer[.doer] = []
         for picked in [blankDoer, emptyDoer] {
             let answer = grade(card, .parse(picked: picked), answeredAt: answeredAt)
@@ -168,7 +145,7 @@ struct GradingTests {
     /// picked أَنْتَ first, are right and saved هِيَ first, as shown.
     @Test func theDoerRowWantsEveryReading() throws {
         let card = try Samples.parseCard()
-        var picked = allRight(try #require(parseRows(of: card)))
+        var picked = rightPicks(for: try #require(parseRows(of: card)))
         picked[.doer] = [.pronounSlot(.p3fs)]
         let half = grade(card, .parse(picked: picked), answeredAt: answeredAt)
         #expect(rowJudgements(of: half)?.last == AxisJudgement(axis: .doer, picked: [.pronounSlot(.p3fs)], isCorrect: false))

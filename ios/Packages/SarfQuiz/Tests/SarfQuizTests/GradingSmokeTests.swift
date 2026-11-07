@@ -43,23 +43,7 @@ private func theProducePlansQuestions() throws -> [(question: Question, answer: 
 private func theParseCard() throws -> (card: Question, rows: [AxisRow], allRight: [ParseAxis: Set<OptionKey>]) {
     let card = try QuestionSamples.parseCard()
     let rows = try #require(parseRows(of: card))
-    return (card, rows, Dictionary(uniqueKeysWithValues: rows.map { ($0.axis, Set($0.correctKeys)) }))
-}
-
-/// A card's rows, or nil if it isn't a parse card.
-///
-/// Used by: theParseCard above.
-private func parseRows(of question: Question) -> [AxisRow]? {
-    guard case .parse(let rows) = question.response else { return nil }
-    return rows
-}
-
-/// An answer's row judgements, or nil if it isn't a parse answer.
-///
-/// Used by: the parse tests below.
-private func rowJudgements(of answer: Answer) -> [AxisJudgement]? {
-    guard case .parse(let rows) = answer.given else { return nil }
-    return rows
+    return (card, rows, rightPicks(for: rows))
 }
 
 @Suite("Grading, as smoke.mjs asks it")
