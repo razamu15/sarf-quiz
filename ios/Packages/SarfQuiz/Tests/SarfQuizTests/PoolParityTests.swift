@@ -1,4 +1,4 @@
-// The pool the walk makes for each standard plan is the JS's (Fixtures/plan-pools.json): its verbs, its words and every value they take.
+// The pool the walk makes for each standard plan is the JS's (Fixtures/plan-pools.json): as many verbs, as many words, and every value they take.
 
 import Foundation
 import SarfCore
@@ -111,7 +111,7 @@ struct PoolParityTests {
         }
     }
 
-    /// The same verbs, the same number of words, and every fact taking the same values.
+    /// As many verbs, as many words, and every fact taking the same values.
     @Test func eachPoolIsTheJSPool() {
         for dumped in dump.pools {
             let label = Comment(rawValue: "\(dumped.name), \(dumped.plan.quizType)")
