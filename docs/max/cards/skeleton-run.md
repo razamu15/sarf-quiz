@@ -202,26 +202,137 @@ narrower stops the tests building.
 
 ## Checker found
 
-*By the checker, first pass at `d58e216`. The checker changed no code. Everything below is reported, not fixed.*
+*By the checker: first pass at `d58e216`, recheck 1 at `4255d10`. The checker changed no code. Everything below is
+reported, not fixed.*
 
-`git status --short` was empty before the first break and is empty after the last. Each break was put back with
-`git checkout -- <file>`, and the status was checked empty after each one.
+`git status --short` was empty before the first break and is empty after the last, in both passes. Each break was
+put back with `git checkout -- <file>`, and the status was checked empty after each one.
 
 ### Findings
 
 | # | finding | severity | state |
 |---|---|---|---|
-| 1 | S4.7's planned files can't set the run's fields | **high** | open |
-| 2 | three breaks no test catches, and each one can be pinned | medium | open |
-| 3 | decision 7's *when* changes an approved default, and the page doesn't say so | medium | open |
-| 4 | the drill's plan length isn't the JS's, but the page calls it a literal port | low | open |
-| 5 | decision 16 cites the wrong spec line | low | open |
-| 6 | D6's "the Home drills port the JS as it is" is not addressed | low | open |
-| 7 | `QuizRun`'s doc example calls the pool "10 words" | low | open |
-| 8 | the measured repeat rates are noisy, and the page gives them as exact | low | open |
-| 9 | test helpers: three types in one file, a copied source, a third Sendable idiom, missing `Used by:` | low | open |
-| 10 | a set length's redraw after a drop doesn't say what the window holds | low | open |
-| 11 | the page's second commit comes after the `wiring:` commit | low | open |
+| 1 | S4.7's planned files can't set the run's fields | **high** | fixed |
+| 2 | three breaks no test catches, and each one can be pinned | medium | fixed |
+| 3 | decision 7's *when* changes an approved default, and the page doesn't say so | medium | fixed |
+| 4 | the drill's plan length isn't the JS's, but the page calls it a literal port | low | fixed |
+| 5 | decision 16 cites the wrong spec line | low | fixed |
+| 6 | D6's "the Home drills port the JS as it is" is not addressed | low | fixed |
+| 7 | `QuizRun`'s doc example calls the pool "10 words" | low | fixed |
+| 8 | the measured repeat rates are noisy, and the page gives them as exact | low | fixed |
+| 9 | test helpers: three types in one file, a copied source, a third Sendable idiom, missing `Used by:` | low | fixed |
+| 10 | a set length's redraw after a drop doesn't say what the window holds | low | fixed |
+| 11 | the page's second commit comes after the `wiring:` commit | low | answered |
+| 12 | `isEndless` read off the plan passes every test, though decision 4 rejects exactly that | medium | open |
+| 13 | a field that observation ignores passes every test | low | open |
+| 14 | a public read or init made internal passes every test, and *Not checked* names only the wider case | low | open |
+
+### Recheck 1, at `4255d10`
+
+**The first pass's findings, each checked again.**
+
+1. **Fixed.** The five fields are `public internal(set)` and `source` is an internal `var`, under a `CHOICE:`.
+   `anotherFileOfTheModuleCanSetWhatAnIntentChanges` sets each one. With `currentIndex` or `source` put back to
+   `private(set)`, that test stops building (breaks f1a and f1b below). I also added an untracked file to
+   `Sources/SarfQuiz/Run/` with an extension that sets all six, as `QuizRun+Answering.swift` will. SarfQuiz built,
+   and I deleted the file. Section c of the page now has a table of who sees and sets what. The card has rows for the
+   setters and for the internal init.
+2. **Fixed.** `RunConcurrencyTests` pins all three marks. Breaks 13, 14 and 17, made again below, each stop the tests
+   building.
+3. **Fixed.** Decision 7 quotes the pool skeleton's default. It says ledger D6 approved it, calls it (a), and says (c)
+   replaces it. *How to read it* and *Needs the owner* say the same. The *Spec* bullet now quotes "when the draw
+   fails". I checked it against `PARSE_CARD_PLAN_v1.md:293`.
+4. **Fixed.** S4.9 calls it "a port of `planOf` … with one change", the length, and cites `quiz-plan.js:37` and
+   `drills.js:79`, `:95`.
+5. **Fixed.** Decision 16 cites `05-results.md:72` and `:84`. Both lines say what the page says they do.
+6. **Fixed.** A bullet in decision 3 says D6 is about the drills' charts, which stay, and not about `buildDrill`'s
+   loop.
+7. **Fixed.** The example now reads "1,400 cells · 10 asked".
+8. **Fixed.** The page gives "about" figures, each with how much was drawn and the spread. I re-ran the writer's three
+   larger scripts unchanged. Endless first-open: 692 of 100,000 (0.69%), with sessions from 0.63% to 0.78%. Drills
+   through the stream, 40,000 each: Sound verbs 88 (0.22%), Weak verbs 81 (0.20%), Mazīd 12 (0.03%). The page has
+   730 (0.68–0.80%), 0.21%, 0.19% and 15. Every "about" holds.
+9. **Fixed.** Each helper has its own file (`SteppingRandomSource`, `RecorderKeepingALog`). Every sample has a
+   `Used by:`, and I checked each against its callers. A `FUTURE FIX` names the copied source, with no sprint context.
+   The Sendable checks use `requireSendable`. That makes a third private copy of it, which `FUTURE FIX, one
+   requireSendable` and *Leaves for later* both name. `SendableTests`' own `FUTURE FIX` still says "both files", but
+   that file isn't this unit's. `QuestionSamples` is under *Needs the owner*.
+10. **Fixed.** The redraw starts from an empty window. The page gives the stream the redraw builds, and why.
+11. **Answered.** A fix round doesn't rewrite history. This round's commits keep the brief's order: tests and code
+    (`bb08ea4`–`d256d5b`), then the page (`1f9c882`–`cb7cfd5`), then the card.
+
+**12. Medium: `isEndless` read off the plan passes all 204 tests.** I set `isEndless` to `pool.plan.length ==
+.endless` (break N1), and every test still passes. Decision 4 rejects that exact reading as its alternative (b).
+`QuestionSource`'s `CHOICE:` gives the reason: *Drill these again* after an endless session is a run of a set length
+whose plan says endless. *Read these first* item 3 points the owner at it. But no test makes a `.given` run from the
+endless plan. One test would pin it: `handMadeRun(source: .given, plan: QuizRunSamples.endlessPlan, questions: …)` is
+not endless, and its `total` is its number of questions. `total` uses the same switch, so the same test pins it too.
+
+**13. Low: a field that observation ignores passes every test.** I put `@ObservationIgnored` on `submission` (break
+N2), and everything passes. `aRunIsObserved` says "a view that reads the run redraws when what it read changes", but it
+only checks that the class conforms to `Observable`. In a scratch package, a `withObservationTracking` test fails for
+an `@ObservationIgnored` field and passes for an observed one. Fix: one such test over the five fields an intent
+changes, or a line under *Not checked*.
+
+**14. Low: a public read or init made internal passes every test.** Two breaks show it, and both pass: break 19 from
+the first pass (`NoHistoryRecorder.init` internal) and break N3 (`currentIndex` readable only inside SarfQuiz). *Not
+checked* names only the wider case ("a public setter, a public init"), which no test can see. The narrower case can
+be tested. Every test file in this package uses `@testable import`. But in a scratch package, a test file in the same
+target with a plain `import` fails to build when it calls an internal init or reads an internal property: *"'R'
+initializer is inaccessible due to 'internal' protection level"*. Fix: one plain-import test file that reads what the
+app reads (section c's table) and makes a `NoHistoryRecorder`, or one clause under *Not checked* for the narrower
+case.
+
+**Breaks made again:** the five the first pass found uncaught, and two of the fix's own. One at a time, each put back.
+
+| # | break | caught by |
+|---|---|---|
+| 13 | `QuizRun` without `@Observable` | build: `RunConcurrencyTests.swift:26`, "requires that 'QuizRun' conform to 'Observable'" |
+| 14 | `QuizRun` without `@MainActor` | build: `RunConcurrencyTests.swift:32`, "type 'QuizRun' does not conform to the 'Sendable' protocol" |
+| 17 | `SessionRecorder` without `@MainActor` | build: `RunConcurrencyTests.swift:38`, "type 'RecorderKeepingALog' does not conform to the 'Sendable' protocol" |
+| 19 | `NoHistoryRecorder.init` internal | **nothing**: 204 pass, and *Not checked* doesn't name it (finding 14) |
+| 21 | `questions` gets a public setter | nothing: 204 pass. *Not checked* names it: a wider access level, which no test can see |
+| f1a | `currentIndex` back to `public private(set)` | build: `QuizRunTests.swift:55`, "'currentIndex' setter is inaccessible" |
+| f1b | `source` back to `private(set)` | build: `QuizRunTests.swift:52`, "'source' setter is inaccessible" |
+
+**New breaks, one part over from the fixes:**
+
+| # | break | one over from | caught by |
+|---|---|---|---|
+| N1 | `isEndless` is `pool.plan.length == .endless` | the source's case, and first-pass break 8 | **nothing**: 204 pass (finding 12) |
+| N2 | `@ObservationIgnored` on `submission` | `@Observable` (finding 2) | **nothing**: 204 pass (finding 13) |
+| N3 | `currentIndex`'s read made internal: `var currentIndex` | the internal setters (finding 1) | **nothing**: 204 pass (finding 14) |
+
+**Gates, re-run at `4255d10`.**
+
+- SarfQuiz: **204 tests in 37 suites pass**, with the base's one known issue in `FixtureTests`. That matches the card.
+  The tree, exported to scratch and built clean with `--build-tests`, gives no `warning:` lines.
+- SarfCore: **362 tests in 75 suites pass**, with the base's one known issue.
+- App tests with `agent-app-test.sh` on the agents' simulator: **437 tests in 63 suites, `TEST SUCCEEDED`**. I ran them on
+  a `git archive` of `4255d10` in my scratch folder, so no break could land in the build. With the status empty,
+  that tree is the worktree's. The one warning that isn't the App Intents tool's is the known one in
+  `ChartPickersSection.swift:43`.
+- `smoke.mjs`: **502 passed, 0 failed**. `export-content.mjs --check`: **up to date**. `web-prototype`, `SarfCore` and
+  `ios/Awzan` have no diff.
+- `unit-files.sh <worktree> 7266046`: 19 files in the unit's own commits, all new: 7 in `Run/`, 10 in the package's
+  test folder, the page and the card. `Package.swift` is the only file in the `wiring:` commit. That matches the brief
+  and the card.
+- The JS figures: finding 8.
+
+**Checklist items checked on the fix round's diff:** 1, 2, 3, 4, 11, 12, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27,
+28, 31.
+- On 11 and 24: `RunConcurrencyTests` is named for what it checks, not for a type, and the card has a row for it. I
+  didn't count it as a finding.
+- On 8: three private copies of `requireSendable`. A named `FUTURE FIX` covers them.
+
+**Not checked:** the same as the first pass.
+
+**Verdict, recheck 1.** Not ready to merge. Findings 1–10 are fixed and 11 is answered. I checked each one against the
+code, the page or a run. The first pass's three uncaught marks are now caught. There is one new medium finding: 12,
+which needs one test. Findings 13 and 14 are low, and each needs one test or a line under *Not checked*. Gate 2 needs
+every break caught or named, and N1, N2, N3 and break 19 are neither.
+
+### First pass, at `d58e216`
 
 **1. High: S4.7 can't write its intents in the files section e gives it.** `QuizRun`'s `questions`,
 `currentIndex`, `submission`, `answers` and `endedAt` are `public private(set)`, and `source` is `private(set)`. A
@@ -301,7 +412,7 @@ Writer: not fixed, because a fix round adds commits and never rewrites history. 
 brief's order (tests and code, then the page, then the card), and `27a6627` can't build alone because the brief puts
 the `wiring:` commit after the code it serves.
 
-### Gate 2: 22 breaks, one at a time, each put back
+#### Gate 2: 22 breaks, one at a time, each put back
 
 There are no raw values or `Codable` keys here, because nothing is saved. So the breaks rename stored names and
 signatures, drop a case, and change what is read off the fields. Seventeen fail a test. Three pass every test, though
@@ -333,7 +444,7 @@ a test could pin each one (13, 14 and 17: finding 2). Two change an access level
 | 21 | `questions` gets a public setter | nothing. An access level, as 19. See finding 1 for the access levels the next unit needs. |
 | 22 | `QuizScore.wrong` returns the right ones | `theWrongAreTheRest` |
 
-### Gates, re-run at `d58e216`
+#### Gates, re-run at `d58e216`
 
 - SarfQuiz: **203 tests in 36 suites pass**, with the base's one known issue in `FixtureTests`. The tree at
   `d58e216`, exported to scratch and built clean with `--build-tests`, gives no `warning:` lines.
