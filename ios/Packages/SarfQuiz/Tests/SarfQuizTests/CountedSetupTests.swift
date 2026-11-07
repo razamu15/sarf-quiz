@@ -112,6 +112,30 @@ struct CountedSetupTests {
         #expect(counted.isEmpty)
     }
 
+    /// Words, but no row worth asking, give no question: the count decides, not
+    /// how many words the pool holds. Made by hand: one form, one tense, one
+    /// voice and one doer, so every row is retired.
+    @Test func aCountOfWordsThatAsksNothingIsEmpty() throws {
+        let narrow = QuizPlan(
+            quizType: .identify, tenses: [.madi], voices: [.malum], moods: [.raf],
+            forms: [.i], verbTypes: [.salim], length: .fixed(10))
+        let oneDoer = ChartCellSummary(
+            count: 25, forms: [.i], tenses: [.madi], moods: [], voices: [.malum], pronounSlots: [.p3ms])
+        let counted = CountedSetup(
+            pool: try pool(narrow, holding: .chartCells(oneDoer)),
+            relevance: .parseCard(live: [], retired: [
+                RetiredRule(judgementCategory: .form, reason: .fewerThanTwoAnswers("only one form selected")),
+                RetiredRule(judgementCategory: .tense, reason: .fewerThanTwoAnswers("only one tense selected")),
+                RetiredRule(judgementCategory: .mood,
+                            reason: .fewerThanTwoAnswers("iʿrāb needs the muḍāriʿ in more than one state")),
+                RetiredRule(judgementCategory: .voice, reason: .fewerThanTwoAnswers("only one voice reachable")),
+                RetiredRule(judgementCategory: .doer, reason: .fewerThanTwoAnswers("only one pronoun reachable")),
+            ]),
+            questionCount: .words(0))
+        #expect(counted.pool.wordCount == 25)
+        #expect(counted.isEmpty)
+    }
+
     /// No words for a parse session is empty too.
     @Test func aCountOfNoWordsIsEmpty() throws {
         let noCells = ChartCellSummary(count: 0, forms: [], tenses: [], moods: [], voices: [], pronounSlots: [])
