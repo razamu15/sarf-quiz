@@ -8,9 +8,9 @@
 //                   on the first-open draft, and draftPlan() after it
 //
 // THE RULES THE FORMAT FOLLOWS
-//   · The taps are the screen's own. renderClassic() is drawn into a stand-in for
-//     the DOM that keeps each chip's onclick, and the chip is clicked, so the
-//     draft is changed by the screen's code and not by a copy of it.
+//   · CHOICE: the taps are the screen's own. renderClassic() is drawn into a
+//     stand-in for the DOM that keeps each chip's onclick, and the chip is clicked,
+//     so the draft is changed by the screen's code and not by a copy of it.
 //   · A tap names its row's control and the chip's value: the plan's own ids, the
 //     JS group id for a verb-type chip, a number or 'endless' for a length.
 //   · The plan is written as quizPlan() returns it: the lists in the order they

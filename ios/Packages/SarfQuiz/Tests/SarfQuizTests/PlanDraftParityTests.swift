@@ -68,8 +68,9 @@ struct PlanDraftParityTests {
         }
     }
 
-    /// The JS's verb-type chips, as Swift's groups. The JS gives each kind of
-    /// lafīf a chip of its own; Swift has one lafīf group.
+    // CHOICE: the dump keeps the JS's names (`types`, `count`, `lafif_mafruq`), and
+    // the test maps them. Both of the JS's lafīf chips map to Swift's one lafīf group.
+    /// The JS's verb-type chips, as Swift's groups.
     private static let groupNamedInJS: [String: VerbTypeGroup] = [
         "salim": .salim, "mahmuz": .mahmuz, "mudaaf": .mudaaf, "mithal": .mithal,
         "ajwaf": .ajwaf, "naqis": .naqis, "lafif_mafruq": .lafif, "lafif_maqrun": .lafif,
