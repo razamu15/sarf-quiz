@@ -58,7 +58,8 @@ struct DrawRequirementTests {
         #expect(DrawRequirement.oppositeVoiceExists.isMet(by: passive, conjugation: conjugation))
     }
 
-    /// تُنْصَرَ, manṣūb and passive, has تَنْصُرَ: the mood is kept.
+    /// تُنْصَرَ, manṣūb and passive, has تَنْصُرَ: the mood is kept. Every mood has
+    /// the same slots, so this catches a dropped mood but not a swapped one.
     @Test func aPresentWordKeepsItsMood() throws {
         let tunsara = try drawn("نصر", .i, try shape(.mudari, .majhul, .nasb), .p3fs)
         #expect(tunsara.word == "تُنْصَرَ")
@@ -80,6 +81,7 @@ struct DrawRequirementTests {
 
     /// No slot of نَصَرَ's active māḍī holds نُصِرَ, so every slot there is spelt
     /// differently from it: the check compares each slot with the drawn word.
+    /// Every chart has many spellings, so this can't tell that from comparing slots.
     @Test func aWordTheChartLacksHasAnotherSpelling() throws {
         let nasara = try #require(lexicon.root(forKey: "نصر"))
         let spec = ConjugationSpec(root: nasara, form: .i, shape: .madiMalum)
