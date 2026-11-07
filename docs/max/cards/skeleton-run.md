@@ -11,14 +11,22 @@
   SarfQuiz's `Package.swift`. Without it `swift test` can't build the run. The app is iOS only and is not affected.
 - **Decision 6: what makes a question a repeat.** Built: the kind and the cell (`category`, `wordSpec`). Measured,
   the JS key ends an endless *Write the word* session after **14 questions**, on any pool; a set length of 20 gets 14.
-  The cost of the default: تَنْصُرُ as she and later as you (m) is the same card twice, in 0.64% of endless parse
-  cards, and in 0.10–0.33% of five-word drills, where the JS drill never repeats a word. Alternative (c) keys a card
+  The cost of the default: تَنْصُرُ as she and later as you (m) is the same card twice, in about 0.7% of endless
+  parse cards (730 of 100,000), and in about 0.2% of Sound and Weak verbs drills and 0.04% of Mazīd drills (40,000
+  each), where the JS drill never repeats a word. Alternative (c) keys a card
   that shows a word on that word, and keeps the drills' rule. Say which.
 - **Decision 3: a Home drill is a plan, drawn by the same stream as Practice.** So Same setup again is one call
   whatever came before; a second round saves `replay` (ledger D6), which doesn't say which drill. The drill gives up
   its own "no spelling twice" loop (`drills.js:95–108`), which decision 6's numbers price.
-- **Decision 7: when a row is dropped.** Where the JS gives up: 250 failures in a row, all of them "no word fits every
-  live row". No new number. Today's pools never reach it.
+- **Decision 7 replaces a default you approved.** The pool skeleton's decision 9 left *when* to drop a row to this
+  skeleton, with a default: at the first failed draw. Ledger D6 approved it, and `PARSE_CARD_PLAN_v1.md:293` says the
+  same ("when the draw fails"). That is the page's (a). Built instead: (c), where the JS gives up, 250 failures in a
+  row, all of them "no word fits every live row". The reason: in a pool where one verb in 31 takes an object, (a)
+  drops Voice in about half of all ten-card sessions (1 − 0.927¹⁰ ≈ 53%), though the next draw would almost always
+  find a word. *Which* row is dropped is the approved default, unchanged. Say if (a) stands: it changes the page and
+  one doc comment, since nothing draws yet.
+- **Not this unit's file:** `QuestionSamples`' `Used by:` lines leave out the run's tests that use it
+  (`QuizRunTests`, `QuizRunSamples`, `QuestionSourceTests`, `QuestionStreamTests`, `RecentQuestionTests`).
 - **A JS finding, not fixed:** the stream's key has no word for a *Write the word* prompt (`quiz-run.js:41`,
   `question.js:77`), so the prototype's endless *Write the word* ends after 14. Not this unit's file; listed under
   *Leaves for later*.
@@ -65,15 +73,18 @@ skeleton). `SessionKind`, `DrillPreset`, and on the page `HistoryService` (the s
 | `SarfQuiz/Run/QuizScore.swift` | words right out of words answered | the quiz bar, Results |
 | `SarfQuiz/Run/SessionRecorder.swift` | open, record, close | QuizRun, the app's recorder |
 | `SarfQuiz/Run/NoHistoryRecorder.swift` | a recorder that keeps nothing | tests, previews |
-| `Tests/…/QuizRunTests`, `QuestionSourceTests`, `QuestionStreamTests`, `RecentQuestionTests`, `QuizScoreTests`, `SessionRecorderTests` | every stored field by name; what is read off them; the two numbers; what is `Sendable` | |
-| `Tests/…/QuizRunSamples` | the plan, pool, clock, random source, logging recorder and answers they share | |
+| `Tests/…/QuizRunTests`, `QuestionSourceTests`, `QuestionStreamTests`, `RecentQuestionTests`, `QuizScoreTests`, `SessionRecorderTests` | every stored field by name; the setters another file of SarfQuiz needs; what is read off them; the two numbers | |
+| `Tests/…/RunConcurrencyTests` | the run is `Observable`; the run and a recorder are on the main actor; the rest is `Sendable` | |
+| `Tests/…/QuizRunSamples` | the plans, pool, clock and answers they share | |
+| `Tests/…/SteppingRandomSource` | the same numbers every run | the stream tests |
+| `Tests/…/RecorderKeepingALog` | a recorder that keeps a line for each call | the run and recorder tests |
 | `ios/Packages/SarfQuiz/Package.swift` | *wiring:* `.macOS(.v14)` | `swift test` |
 
 ## Read these first
 
 1. **The page, section f**: ten decisions, then ten shorter ones, each with the JS, the spec and an example.
 2. **`QuizRun`**: the ten fields and the eight things read off them. The doc comment's example is one moment of a
-   first-open session.
+   first-open session. Who can see and set each field is the table in the page's section c.
 3. **`QuestionSource`**: why the case, not the plan, says a run is endless (Drill these again after an endless run).
 4. **`RecentQuestion`**: the repeat key, its `ACCEPTED TRADE-OFF`, and decision 6.
 5. **`SessionRecorder`**: the three calls S7.2 hooks into, and why none throws.
@@ -83,38 +94,81 @@ skeleton). `SessionKind`, `DrillPreset`, and on the page `HistoryService` (the s
 | the choice | instead it could | built on? | where |
 |---|---|---|---|
 | `QuizRun` is `@MainActor @Observable` in SarfQuiz; SarfQuiz's package names macOS 14 | in the app; a plain struct observed through the Quiz model; `@available` on the class | yes — S4.6–4.7, S4.10, S6.1 | `QuizRun`, decision 1, the wiring |
+| The app reads a run and never sets it. The fields an intent changes are `public internal(set)`, and `source` is internal, so the starts and intents can live in their own files | `private(set)`, with the starts and intents in `QuizRun.swift` | yes — S4.7 | `QuizRun`, page §c |
+| `QuizRun`'s init is internal: a run comes from the two starts; tests make one by hand | a public init the app could call | yes — S4.7, S4.10 | `QuizRun.init` |
 | Dispatch is `QuestionDispatch.question(from:asking:using:)`, relevance handed in, a `switch` over the category | work out relevance itself, as the JS; a table of builders | yes — S4.6 | page §e, decision 2 |
 | Two starts, a pool handed in: drawing (with a kind) and asking (always `drillTheMisses`); a Home drill is a plan drawn by the stream | each starter draws, as the JS; the run walks the pool | yes — S4.7, S4.9, S5.3, S6.1 | page §e, decision 3 |
 | The source is one of three cases, and its case says whether the run is endless | stream fields on the run; endless read off the plan | yes — S4.7, S4.10 | `QuestionSource`, decision 4 |
 | A set length is drawn at the start; endless draws the next in `check()`; `hasNext` only reads | draw each when reached; draw at `advance()` | yes — S4.7, S4.10 | decision 5 |
 | A repeat is the same kind about the same cell | the JS key (ends *Write the word* at 14); the word a card shows | yes — S4.7 | `RecentQuestion`, decision 6 |
-| A row is dropped where the JS gives up, the first in card order whose requirement left out lets a word through; a set length draws again without it | at the first failed draw; after 3 | yes — S4.7, S4.10 | `QuestionStream`, decision 7 |
+| A row is dropped where the JS gives up, the first in card order whose requirement left out lets a word through; a set length draws again without it, from an empty window. **This replaces the pool skeleton's approved default, the first failed draw** | at the first failed draw (the approved default, ledger D6); after 3 | yes — S4.7, S4.10 | `QuestionStream`, decision 7 |
 | `SessionRecorder`: three `@MainActor` calls that don't throw | closures; throwing calls; the run holds the history service | yes — S4.7, S7.2 | `SessionRecorder`, decision 8 |
 | The stream keeps the random source as `any RandomSource`; a given run has none | a generic `QuizRun<Random>`; `inout` on each intent | yes — S4.7 | `QuestionStream.random`, decision 9 |
 | The walk is off the main thread before a run; the run draws on the main actor | draw ahead on a background task; an actor | yes — S4.7, S5.3 | decision 10 |
+| The run's actor and `Sendable` checks sit in one test file, `RunConcurrencyTests`, with its own private `requireSendable`, as `SendableTests` does for the pool | each check in its type's own test file, which needs a copy of `requireSendable` in four files; the `let _: any Sendable.Type` line the first pass used | no | `RunConcurrencyTests` |
 | Decisions 11–20 on the page: picks as one `Submission` on the run, a clock handed once, the pool kept and the plan read off it, the score in words, `end()` once, every miss in order, 30 and 250 as data, `nil` from an empty start, no `startedAt`, a public `NoHistoryRecorder` | as each row says | yes — S4.7, S4.10, S6.1 | page §f |
 
 ## Proof
 
-- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **203 tests in 36 suites pass** (176 in 30 at the
-  base; 27 new). No warnings. The one known issue is the base's `FixtureTests`.
+**Fix round 1**, at the card's commit. Each finding of the first check, and how it was closed:
+
+| # | finding | closed by |
+|---|---|---|
+| 1 | S4.7's files can't set the run's fields | `13d6fd4`: `public internal(set)` on the five, an internal `var source`, a `CHOICE:`, and `anotherFileOfTheModuleCanSetWhatAnIntentChanges`, which sets each from another file. The page's section c has a table of who sees and sets what (`1f9c882`). Two card rows for the setters and the internal init. |
+| 2 | three breaks no test catches | `d256d5b`: `RunConcurrencyTests` with `requireObservable(QuizRun.self)`, `requireSendable(QuizRun.self)`, `requireSendable(RecorderKeepingALog.self)` |
+| 3 | decision 7 replaces an approved default | `1f9c882`: decision 7 says so and quotes the default; *Needs the owner* asks |
+| 4 | the drill's length | `1f9c882`: S4.9 names it as a change from `planOf` |
+| 5 | decision 16's citation | `1f9c882`: `05-results.md:72` and `:84` |
+| 6 | D6 and the drills | `1f9c882`: one bullet in decision 3 |
+| 7 | the doc example's "10 words" | `ddf7bc1` |
+| 8 | the repeat rates are noisy | `a20ca16`: runs ten times larger, given as ranges |
+| 9 | test helpers | `bb08ea4`: one type per file, `Used by:` on every sample, the copy named in a `FUTURE FIX`. `d256d5b`: the Sendable checks use `requireSendable`. `QuestionSamples` is not this unit's: under *Needs the owner*. |
+| 10 | the redraw's window | `1f9c882`: the redraw starts from an empty window |
+| 11 | commit order | answered under *Checker found* |
+
+- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **204 tests in 37 suites pass** (176 in 30 at the
+  base; 28 new). The one known issue is the base's `FixtureTests`. The tree at `a20ca16`, exported to scratch and
+  built clean with `--build-tests`, gives no `warning:` lines.
+- This round's breaks, one at a time, each put back:
+
+  | break | caught by |
+  |---|---|
+  | `questions` back to `private(set)` | build: `QuizRunTests.swift:53`, "'questions' setter is inaccessible" |
+  | `currentIndex` back to `private(set)` | build: `QuizRunTests.swift:55` |
+  | `submission` back to `private(set)` | build: `QuizRunTests.swift:56` |
+  | `answers` back to `private(set)` | build: `QuizRunTests.swift:54` |
+  | `endedAt` back to `private(set)` | build: `QuizRunTests.swift:57` |
+  | `source` back to `private(set)` | build: `QuizRunTests.swift:52` |
+  | `QuizRun` without `@Observable` | build: `RunConcurrencyTests.swift:26`, "requires that 'QuizRun' conform to 'Observable'" |
+  | `QuizRun` without `@MainActor` | build: `RunConcurrencyTests.swift:32`, "'QuizRun' does not conform to the 'Sendable' protocol" |
+  | `SessionRecorder` without `@MainActor` | build: `RunConcurrencyTests.swift:38`, "'RecorderKeepingALog' does not conform to the 'Sendable' protocol" |
+
+**First pass**, for the record:
+
+- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: 203 tests in 36 suites passed (27 new). No
+  warnings.
 - Each commit's tree alone, exported to scratch: `7fafe23` 178 · `d0039a3` 193 · `27a6627` **does not build** on the
   Mac ("'Observable()' is only available in macOS 14.0 or newer"): the run needs the `wiring:` commit after it, as
   the brief orders them · `eafc6d2` 203. `7f5a418` and `fa11c34` are the page only.
 - `swift test --package-path <worktree>/ios/Packages/SarfCore`: **362 tests in 75 suites pass**, with the base's one
-  known issue. SarfCore is untouched.
+  known issue, in both rounds. SarfCore is untouched.
 - App tests, `ios/tools/agent-app-test.sh <worktree>` on the agents' simulator: **437 tests in 63 suites pass**,
-  `TEST SUCCEEDED`, at `fa11c34`. So the app builds with SarfQuiz's new platform line, and the observed run
-  compiles for iOS. The one warning that is not the App Intents tool's is the known one in
-  `ChartPickersSection.swift:43`, not this unit's.
-- JS untouched (`git diff 7266046..HEAD -- web-prototype ios/Packages/SarfCore ios/Awzan` is empty). Run anyway:
-  `smoke.mjs` **502 passed, 0 failed**; `export-content.mjs --check` **up to date**.
-- `ios/tools/unit-files.sh <worktree> 7266046`: 15 files in the unit's own commits, every one new, in `Run/`, the
-  package's test folder or `docs/max/skeletons/`; `Package.swift` in the `wiring:` commit; and this card.
+  `TEST SUCCEEDED`, at `fa11c34`, and again in this round with the code at `d256d5b`, where it stays. So the app
+  builds with SarfQuiz's new platform line, and the observed run compiles for iOS. The first pass's one warning that
+  was not the App Intents tool's was the known one in `ChartPickersSection.swift:43`, not this unit's; this round's
+  build shows only the App Intents tool's.
+- JS untouched (`git diff 7266046..HEAD -- web-prototype ios/Packages/SarfCore ios/Awzan` is empty). Run anyway, in
+  both rounds: `smoke.mjs` **502 passed, 0 failed**; `export-content.mjs --check` **up to date**.
+- `ios/tools/unit-files.sh <worktree> 7266046`: 19 files in the unit's own commits, every one new: 7 in `Run/`, 10
+  in the package's test folder, the page and this card. `Package.swift` alone in the `wiring:` commit.
 - The page's numbers, from scratch runs of the JS in `$TMPDIR/sprint-skeleton-run/`: `stream.mjs` (an endless
   *Write the word* session ends after 14; parse, meaning and derived go past 500), `repeats.mjs` (a spelling twice
   in a drill: 0.23% · 0.33% · 0.10% of 4,000 each through the stream, 0% through `buildDrill`; 128 of 20,000 endless
-  first-open cards repeat a word from the 29 before), `timing.mjs` (widest pool: 142–164 ms a walk; a parse card
+  first-open cards repeat a word from the 29 before; the checker's run of it gave 0.13% · 0.13% · 0.05% and 148), and
+  in this round, ten times larger, the figures the page now gives: `repeats-wide.mjs` (40,000 drills each: Sound
+  verbs 0.21%, Weak verbs 0.19%, `buildDrill` 0% for both; stopped in Mazīd, where each `buildDrill` walks the
+  pool), `drills-stream-wide.mjs` (Mazīd through the stream only: 15 of 40,000, 0.04%) and `endless-wide.mjs` (five
+  sessions of 20,000: 0.68–0.80%, 730 of 100,000); and `timing.mjs` (widest pool: 142–164 ms a walk; a parse card
   145 µs, a meaning one 33 µs, a derived one 36 µs; *Write the word* 14 cards, then dry). A scratch package checked
   that `@Observable` fails on iOS-only platforms and builds with `.macOS(.v14)`, and that a stored
   `any RandomSource` opens for an `inout some RandomSource`.
@@ -142,7 +196,9 @@ not measured (S4.7 measures). The 7%, the half of all sessions and the 0.04% in 
 The repeat rates were measured with the JS key, which is the cell for a plan of one voice and one mood (the drills,
 the first-open plan); for plans with more, the cell key lets more same-spelling cards through, and that is not
 measured. Dispatch's calls into the builders follow the question-builder skeleton, written at the same time, which I
-did not read. The JS numbers are Node on this Mac.
+did not read. The JS numbers are Node on this Mac. An access level wider than the page's table (a public setter, a
+public init) can't be seen by a `@testable` test, so nothing pins it until the app's first caller; a setter made
+narrower stops the tests building.
 
 ## Checker found
 
@@ -240,6 +296,10 @@ try's cards, a small pool can give fewer than `N` on the redraw. S4.7 should be 
 **11. Low: commit order.** `fa11c34`, a page change, comes after `eafc6d2 wiring:`. `BRIEF.md` orders code and tests,
 then the wiring, then the card. As the card says, `27a6627` doesn't build alone. I confirmed this in scratch: on the
 Mac it fails with *"'Observable()' is only available in macOS 14.0 or newer"*.
+
+Writer: not fixed, because a fix round adds commits and never rewrites history. This round's commits keep the
+brief's order (tests and code, then the page, then the card), and `27a6627` can't build alone because the brief puts
+the `wiring:` commit after the code it serves.
 
 ### Gate 2: 22 breaks, one at a time, each put back
 
@@ -342,4 +402,9 @@ From `eafc6d2`, `wiring: skeleton-run`:
 - **The quiz cover skeleton** decides who holds the run while the cover is up, and how Results swaps in a new one.
 - **The JS's Write the word stream** ends after 14 questions (`quiz-run.js:41`). The prototype is not this unit's;
   someone fixes it there, or it stays as a known difference from the Swift.
-- **FUTURE FIX, seeded source in the run tests** (`QuizRunSamples.swift`): use `SeededRandomSource` once S3.1 adds it.
+- **FUTURE FIX, one test source** (`SteppingRandomSource.swift`): `RandomSourceTests` keeps a private copy of it.
+  Once SarfQuiz has `SeededRandomSource` (S3.1), both files use it and both copies go.
+- **FUTURE FIX, one requireSendable** (`RunConcurrencyTests.swift`): the same fix `SendableTests` already names, now
+  over three private copies. Make one internal and drop the other two, in one change to the three files. An internal
+  one can't be added beside the private ones: Swift calls it an invalid redeclaration (checked in a scratch
+  package).
