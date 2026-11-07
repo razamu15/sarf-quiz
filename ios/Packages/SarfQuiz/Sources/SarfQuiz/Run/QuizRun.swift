@@ -9,7 +9,7 @@ import Observation
 /// Quiz screen's model reads it and calls it; Results reads it once it is over.
 ///
 ///     sessionKind    custom
-///     pool           sound verbs · I, II, X · past and present active marfūʿ · 10 words
+///     pool           sound verbs · I, II, X · past and present active marfūʿ · 1,400 cells · 10 asked
 ///     source         drawnAtStart: all ten drawn when it began, nothing dropped
 ///     questions      تَنْصُرُ, كَتَبْنَا, … ten parse cards
 ///     currentIndex   2
