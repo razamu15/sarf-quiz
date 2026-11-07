@@ -42,12 +42,13 @@ enum QuizRunSamples {
 
     /// A custom run made by hand: the question at `currentIndex` on screen,
     /// nothing picked yet, nothing answered unless `answers` says so, and the
-    /// clock stopped at nine thirty.
+    /// clock stopped at nine thirty. Its questions are given unless `source`
+    /// says otherwise.
     ///
     /// Used by: QuizRunTests (every run but the first), QuizRunObservationTests
-    /// (the run a view reads).
+    /// (the run a view reads), RunPublicAccessTests (the run the app reads).
     @MainActor
-    static func handMadeRun(source: QuestionSource, plan: QuizPlan = firstOpenPlan, questions: [Question],
+    static func handMadeRun(source: QuestionSource = .given, plan: QuizPlan = firstOpenPlan, questions: [Question],
                             currentIndex: Int = 0, answers: [Answer] = [],
                             recorder: any SessionRecorder = NoHistoryRecorder()) throws -> QuizRun {
         QuizRun(
