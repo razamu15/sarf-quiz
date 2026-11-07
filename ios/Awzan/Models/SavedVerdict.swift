@@ -25,10 +25,10 @@ extension HistorySchemaV1 {
     /// value; the category is named after its type. It is an index, rebuildable from the saved answer, never a second source
     /// of truth. Nil means the field does not apply: a derived noun has no slot.
     ///
-    /// Only the history writer makes one.
+    /// Only HistoryService makes one.
     ///
-    /// Used by: SavedAnswer, the history writer (makes them), every stat (Home's
-    /// numbers, Delete my history's count, and the stats screens later).
+    /// Used by: SavedAnswer, HistoryService (makes them), StatsService (Home's
+    /// numbers, Delete my history's count), and the stats screens later.
     @Model
     final class SavedVerdict {
         // The word, copied from the question's WordSpec.

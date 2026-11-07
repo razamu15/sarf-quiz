@@ -4,15 +4,15 @@
 // them at its own records, and version 1's stay declared as they shipped.
 /// A saved session, of the current schema version.
 ///
-/// Used by: the history writer, Home's hero, the session list, the history tests.
+/// Used by: HistoryService, StatsService (Home's hero), the session list, the history tests.
 typealias SavedSession = HistorySchemaV1.SavedSession
 
 /// A saved answer, of the current schema version.
 ///
-/// Used by: the history writer, the history browser, the history tests.
+/// Used by: HistoryService, SavedAnswer.read(), the history browser, the history tests.
 typealias SavedAnswer = HistorySchemaV1.SavedAnswer
 
 /// A saved verdict, the stats index row, of the current schema version.
 ///
-/// Used by: the history writer, every stat, the history tests.
+/// Used by: HistoryService, StatsService, the history tests.
 typealias SavedVerdict = HistorySchemaV1.SavedVerdict

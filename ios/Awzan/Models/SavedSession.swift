@@ -14,10 +14,10 @@ extension HistorySchemaV1 {
     ///     endedAt        2026-11-04 21:34
     ///     savedAnswers   five, one per word
     ///
-    /// Only the history writer makes one.
+    /// Only HistoryService makes one.
     ///
-    /// Used by: the history writer (opens, closes and deletes it), Home's hero, the
-    /// session list, a replay from history.
+    /// Used by: HistoryService (opens, closes and deletes it), StatsService (Home's
+    /// hero), the session list, a replay from history.
     @Model
     final class SavedSession {
         // CHOICE: a SessionKind's raw value, a plain string, so a query can compare it.
@@ -44,7 +44,7 @@ extension HistorySchemaV1 {
         var savedAnswers: [SavedAnswer] = []
 
         // CHOICE: the kind is taken as its type and saved as its raw value; the plan
-        // comes already encoded, by the history writer.
+        // comes already encoded, by HistoryService.
         init(sessionKind: SessionKind, plan: Data, startedAt: Date) {
             self.sessionKind = sessionKind.rawValue
             self.plan = plan

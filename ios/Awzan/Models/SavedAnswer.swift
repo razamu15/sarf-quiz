@@ -12,10 +12,10 @@ extension HistorySchemaV1 {
     ///     answeredAt      2026-11-04 21:31:07
     ///     savedVerdicts   five: form ✓ · tense ✓ · mood ✓ · voice ✓ · doer ✕
     ///
-    /// Only the history writer makes one.
+    /// Only HistoryService makes one.
     ///
-    /// Used by: SavedSession, the history writer (makes it), the session detail,
-    /// confusion pairs, the distractor profile.
+    /// Used by: SavedSession, HistoryService (makes it), SavedAnswer.read() (the
+    /// session detail, confusion pairs, the distractor profile).
     @Model
     final class SavedAnswer {
         // CHOICE: the answer's bytes are stored once, however many verdicts point at them.
@@ -35,7 +35,7 @@ extension HistorySchemaV1 {
         @Relationship(deleteRule: .cascade, inverse: \SavedVerdict.savedAnswer)
         var savedVerdicts: [SavedVerdict] = []
 
-        // CHOICE: the answer comes already encoded, by the history writer.
+        // CHOICE: the answer comes already encoded, by HistoryService.
         init(answer: Data, answeredAt: Date) {
             self.answer = answer
             self.answeredAt = answeredAt
