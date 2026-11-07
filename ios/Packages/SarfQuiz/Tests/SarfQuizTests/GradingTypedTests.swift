@@ -70,7 +70,8 @@ private func shaddaFirst(_ word: String) -> String {
 @Suite("Grading a typed word")
 struct GradingTypedTests {
     /// Every word, typed with space around it, decomposed, or with its shadda
-    /// first: right, with no divergeAt, and saved as the trimmed NFC word.
+    /// first: right, with no divergeAt, and saved as the trimmed NFC word, with
+    /// its question and the time it was given.
     @Test func aTypedWordIgnoresSurroundingSpaceAndUnicodeForm() throws {
         let questions = try everyWordToWrite()
         #expect(questions.count > 500)
@@ -84,6 +85,7 @@ struct GradingTypedTests {
             for typed in [word, " \(word)", "\(word)\n", "\t \(decomposed) \n", shaddaFirst(word), "  \(shaddaFirst(decomposed))"] {
                 let answer = grade(question, .typed(text: typed), answeredAt: answeredAt)
                 #expect(answer.isCorrect, "\(word) typed as \(typed.unicodeScalars.map(\.value))")
+                #expect(answer.question == question && answer.answeredAt == answeredAt, "\(word)")
                 guard case .typed(let text, let divergeAt) = answer.given else {
                     Issue.record("a typed question gives a typed answer"); continue
                 }
@@ -97,7 +99,8 @@ struct GradingTypedTests {
 
     /// Every word with one letter changed, its last mark or letter dropped, its
     /// last letter dropped whole, or a letter added: wrong, diverging at that
-    /// letter. divergeAt is nil exactly when the answer is right.
+    /// letter, with its question and time. divergeAt is nil exactly when the
+    /// answer is right.
     @Test func divergeAtIsWhereTheWordFirstDiffers() throws {
         for question in try everyWordToWrite() {
             let word = try #require(acceptedWord(of: question))
@@ -114,6 +117,7 @@ struct GradingTypedTests {
                 let answer = grade(question, .typed(text: miss.typed), answeredAt: answeredAt)
                 #expect(!answer.isCorrect, "\(word) typed as \(miss.typed)")
                 #expect(answer.given == .typed(text: miss.typed, divergeAt: miss.divergeAt), "\(word)")
+                #expect(answer.question == question && answer.answeredAt == answeredAt, "\(word)")
             }
             let right = grade(question, .typed(text: word), answeredAt: answeredAt)
             #expect(right.given == .typed(text: word, divergeAt: nil) && right.isCorrect)

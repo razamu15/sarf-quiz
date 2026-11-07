@@ -99,6 +99,7 @@ struct GradingTests {
 
     /// Every pick in each row, the other rows right: the row is right for exactly
     /// its right chips, the others stay right, and the card goes with the row.
+    /// Each answer keeps the card and the time it was given.
     @Test func eachParseRowIsRightForExactlyItsRightChips() throws {
         let card = try Samples.parseCard()
         let rows = try #require(parseRows(of: card))
@@ -115,6 +116,7 @@ struct GradingTests {
                             "\(row.axis) \(pick)")
                 }
                 #expect(answer.isCorrect == rowIsRight)
+                #expect(answer.question == card && answer.answeredAt == answeredAt)
             }
         }
     }
