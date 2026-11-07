@@ -330,6 +330,10 @@ enum MudaafGrammar {
     /// pattern puts them side by side, and stay apart where it doesn't:
     /// مَمْدُود keeps both dāls because a wāw sits between them.
     ///
+    /// FUTURE FIX, noun stems name sālim's: Forms II and V, and the nouns that
+    /// stay apart in I, IV, VII, VIII and X, are sālim's templates written out
+    /// again. They could name `SalimGrammar.nounStems(for:)`, as the stems do.
+    ///
     /// Used by: MudaafConjugator.derivedNoun.
     static func nounStems(for form: VerbForm) -> NounStems {
         switch form {
