@@ -23,6 +23,12 @@ fill this in at merge)*
   pages name them differently, one changes at merge.
 - **When R4 and R6 switch mithāl and nāqiṣ on,** `aTypeOnItsEngineGivesTheMadeUpRootsNoun` starts comparing their
   roots with the JS. A failure there means the new engine writes a different noun in a form its roots aren't used in.
+  R7 is different: see *Leaves for later*.
+- **Two doc lines outside my files.** `Root.init(radicals:verbType:forms:)` and `RootForm.init(bab:…)` say they are
+  for "the reference root, test roots". The made-up root in `ConjugationService.root(_:asIfInForm:)` is a third
+  caller. This unit only creates files, so both lines want "the made-up root" added at merge.
+- **`ChoiceRule` lost its `category`** in the fix round: nothing but its own test read it, since each builder reads
+  its row by name. Veto it under *Choices to veto* if you want it back.
 
 ## What it is
 
@@ -58,12 +64,12 @@ asIfInForm:type:)`, which the which-form question needs because Swift can't buil
 | file | owns | used by |
 |---|---|---|
 | `docs/max/skeletons/question-builders.md` | the reading page | you, S4.2–4.6 |
-| `SarfQuiz/Builders/ChoiceRule.swift` | each choice kind's pick and wrong-option count | the four choice builders, their tests |
+| `SarfQuiz/Builders/ChoiceRule.swift` | each choice kind's pick and how many wrong options it shows | the four choice builders, their tests |
 | `SarfCore/Conjugation/ConjugationService+AsIfInForm.swift` | a root's derived noun as if in a form; the made-up root | the which-form question (S4.4) |
 | `SarfCore/Tests/Fixtures/derived-nouns-as-if-in-form.json` | the JS made-up root's 4,482 nouns, with the roots hash | `DerivedNounAsIfInFormTests` |
 | `web-prototype/tools/dump-derived-nouns-as-if-in-form.mjs` | writes and `--check`s that file | a person, after a lexicon or engine change |
 | `Tests/…/ChoiceRuleTests` (SarfQuiz) | every field by name; each row against the JS's counts | |
-| `Tests/…/DerivedNounAsIfInFormTests` (SarfCore) | the file fits the lexicon; every engine type matches the JS; the corpus and lafīf cases; the made-up form's facts | |
+| `Tests/…/DerivedNounAsIfInFormTests` (SarfCore) | the file fits the lexicon; every engine type matches the JS; the corpus and lafīf cases; the made-up form's facts; the stop on a form the root is used in | |
 
 ## Read these first
 
@@ -83,33 +89,42 @@ asIfInForm:type:)`, which the which-form question needs because Swift can't buil
 | A builder that can't says `nil`; every retry budget stays where the JS has it | a typed reason; `throws`; builders that never give up | yes — S4.2–4.7 | decision 3 |
 | No shared option or wording helper: options written out with `AnswerOption`'s init, sentences in each builder's file | `wordOption`/`chip` makers; one wording file; a wording file per builder | yes — S4.2–4.5 | decision 4 |
 | `ChoiceRule`: each choice kind declares its pick and its wrong-option count, counted as wrong options | numbers in each builder; fields on `QuestionRule` | yes — S4.3, S4.4 | `ChoiceRule.swift`, decision 5 |
+| `ChoiceRule` has no `category`: a builder reads its kind's row by name | a `category` on each row, as `QuestionRule` has, read only by its test | yes — S4.3, S4.4 | `ChoiceRule.swift`, decision 5 |
+| The count is one field, `wrongOptionRange`: the fewest wrong options a kind is asked with, and the most it shows | `wrongOptionCount`, as first written; two fields, `fewestWrongOptions` and `mostWrongOptions` | yes — S4.3, S4.4 | `ChoiceRule.wrongOptionRange` |
 | The which-form question asks a public SarfCore function; the made-up form takes an object and has no bāb and no maṣdar | a public init on `Root`; the ف ع ل pattern; only the root's own forms | yes — S4.4 | `ConjugationService+AsIfInForm.swift`, decision 6 |
 | Form I is a wrong form for a root with no Form I, as the JS | refuse it, as `IOS_PORT_PLAN.md:447` | yes — S4.4 | decision 7 |
 | A parse sheet lists every reading the card grades right, the drawn cell's first | the drawn cell's alone; the doer's collapse only | yes — S4.5 | decision 8 |
 | Each entry finds its own word; after a parse nil the run probes the draw itself | the run or dispatch always draws, and hands the parse maker the word | yes — S4.5, S4.7 | decision 9 |
 | The fixture sits outside SarfCore's test target and is read from the test's path | a bundled test resource (breaks SarfCore's `Bundle.module` in tests) | no | decision 16, `MadeUpRootNouns.load()` |
+| ACCEPTED TRADE-OFF: the made-up form's gloss is `""`, because `RootForm` needs one. The made-up root stays internal, so its tests can read its facts and its stop | `fileprivate`, with its facts pinned through `derivedNoun` alone; that loses the facts test and the stop's test | no | `ConjugationService.root(_:asIfInForm:)` |
+| The stop's exit test reads the process's error output for the stop's own message, so a stop for any other reason fails it | `processExitsWith: .failure` alone, as `QuestionRuleTests` has it | no | `aMadeUpEntryStopsOnAFormTheRootIsUsedIn` |
 | Decisions 10–15 on the page: internal builders, names after categories, a derived question's `wordSpec`, the pick card's verb conjugated, an empty row list stops, case order before a pick | as each row says | yes — S4.2–4.5 | page §f |
 
 ## Proof
 
-- `swift test --package-path <worktree>/ios/Packages/SarfCore`: **371 tests in 76 suites pass** (362 at the base; 9
-  new), with the base's one known issue. No warnings.
-- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **182 tests in 31 suites pass** (176 at the base; 6
-  new), with the base's one known issue in `FixtureTests`. No warnings.
-- App tests, `ios/tools/agent-app-test.sh <worktree>` on the agents' simulator, at `7883574`: **437 tests in 63 suites
-  pass**, `TEST SUCCEEDED`. The only warnings are the App Intents metadata tool's and the base's one in
-  `ChartPickersSection.swift:43`.
+*After fix round 1, at `2d1ebdd`:*
+
+- `swift test --package-path <worktree>/ios/Packages/SarfCore`: **372 tests in 76 suites pass** (362 at the base; 10
+  new, the stop's exit test among them), with the base's one known issue. No warnings.
+- `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **181 tests in 31 suites pass** (176 at the base; 5
+  new, one fewer than before the fix round, since `category` and its test went), with the base's one known issue in
+  `FixtureTests`. No warnings.
+- App tests, `ios/tools/agent-app-test.sh <worktree>` on the agents' simulator: **437 tests in 63 suites pass**,
+  `TEST SUCCEEDED`. The only warnings are the App Intents metadata tool's.
 - `node web-prototype/test/smoke.mjs`: **502 passed, 0 failed**. `export-content.mjs --check`: **up to date**.
   `dump-meanings.mjs --check`: **up to date**. `dump-derived-nouns-as-if-in-form.mjs --check`: **up to date**: 166
   roots × 9 forms × 3 noun types = 4,482; 3,638 words, 2,152 of them in a form the root isn't used in; 844 nulls.
 - No JS file under `web-prototype/js/` changed, so no parity snapshot was needed.
-- Files: `ios/tools/unit-files.sh <worktree> 7266046` lists the seven files above, all new. No `wiring:` commit.
+- Files: `ios/tools/unit-files.sh <worktree> 7266046` lists the seven files above and this card, all new. No
+  `wiring:` commit.
 - The page's numbers come from scratch runs of the JS in `$TMPDIR/sprint-skeleton-builders/`: `probe-measure.mjs`
   (no made-up noun depends on the bāb, 0 of 2,604), `derived-form-measure.mjs` (1,486 which-form questions, 277 lost
   with the root's own forms only, 0 of 626 verbs with no citation), `fake-vs-pattern.mjs` (the ف ع ل pattern differs on
   418 + 664 of 11,888), `form-i-missing.mjs` (seven roots, 23 questions, Form I offered in 14), `readings-measure.mjs`
   (the widest pool's readings per cell). `bundle-clash/` is the scratch package that shows a test target's resources
-  hide its module's. `sig-check/` shows the derived retry's signature compiles with a maker passed by name.
+  hide its module's. `sig-check/` shows the derived retry's signature compiles with a maker passed by name. In the
+  fix round: `fix1-split.mjs` splits the 664 by why the JS has no noun (507 no object, 151 an assimilating fāʾ, 6
+  ءخذ's Form VIII), and `fix1-measure.mjs` counts the questions each root with no Form I asks (10, 3, 2, 3, 5, 0, 0).
 - My own breaks, one at a time, each put back (the checker's gate 2 is separate):
 
   | break | caught by |
@@ -118,11 +133,15 @@ asIfInForm:type:)`, which the which-form question needs because Swift can't buil
   | the made-up form takes the bāb `au` | `theMadeUpFormTakesAnObjectAndHasNoBabNoMasdarAndNoMeaning` (no noun changes, as measured) |
   | a form the root isn't used in gives nil | `aTypeOnItsEngineGivesTheMadeUpRootsNoun`, `aFormTheRootIsNotUsedInGivesThePatternsNoun`, `aRootWithNoFormIHasNoFormIMasdar` |
   | the made-up form has a maṣdar | `aTypeOnItsEngineGivesTheMadeUpRootsNoun`, `aTypeOnTheCorpusHasNounsOnlyInItsRootsOwnForms`, `aRootWithNoFormIHasNoFormIMasdar`, `theMadeUpForm…` |
+  | fix round: the `precondition` in `root(_:asIfInForm:)` deleted | `aMadeUpEntryStopsOnAFormTheRootIsUsedIn`: `.failure → .exitCode(0)` |
+  | fix round: the stop's message changed | `aMadeUpEntryStopsOnAFormTheRootIsUsedIn`, on the error output |
 
 **Not checked:** the six builder entries and makers are signatures on the page, not code, so nothing calls them yet.
 Mithāl and nāqiṣ are compared with the JS only in the forms their roots are used in, until their engines are on. The
 fixture is read from the source tree, so `DerivedNounAsIfInFormTests` runs under `swift test` on the Mac, where the
-package tests run, and not from an app bundle.
+package tests run, and not from an app bundle. The stop's exit test runs only there too: the iOS simulator has no exit
+tests. A changed made-up noun for a type still on the corpus (the checker's break 20b) fails only the generator's
+`--check`, until R4 and R6 put mithāl and nāqiṣ on their engines.
 
 ## Checker found
 
@@ -160,6 +179,9 @@ But the page says all 664 are "forms the root uses without an object for an ism 
 are Form VIII with an assimilating fāʾ (120 ism fāʿil or maṣdar, 33 ism mafʿūl), where the JS has no noun and the
 ف ع ل pattern has one. The decision still stands. One clause is wrong. Smaller: decision 7 says the seven rootless-Form-I
 roots "can ask 23" questions. They do, but only five ask any: وصي and وري are lafīf and have no nouns.
+
+Writer: fixed, but the split is 507 + 157, not 511 + 153. Four ism mafʿūl are Form VIII of ءخذ and دعو, which take an
+object there; they have none because the JS writes no Form VIII for them (`fix1-split.mjs`).
 
 **4. Low, for the owner: `ChoiceRule.category` has no reader.** Section d traces it to question 19, "one tap or a
 Check, and how many wrong options?". The other two fields answer that. Each builder reads its rule by name
@@ -280,4 +302,10 @@ None.
 - **The quiz-run skeleton:** dispatch's `switch` calls the six entries; after a parse nil, the run probes the draw one
   requirement short and calls the entry again with fewer rows (decision 9).
 - **R4, R6:** once on, their roots join the engine comparison here; nothing to change in this unit's files.
+- **R7:** `FUTURE FIX, lafīf engine` in `DerivedNounAsIfInFormTests`. The JS has no lafīf engine, so the fixture
+  holds only nulls for lafīf. Once lafīf has an engine in the JS and in Swift, regenerate the fixture and delete
+  `aTypeWithNoEngineHasNoNoun`. A Swift lafīf engine on before that fails both it and
+  `aTypeOnItsEngineGivesTheMadeUpRootsNoun`.
+- **At merge:** `Root.init(radicals:verbType:forms:)` and `RootForm.init(bab:…)` name the made-up root among their
+  callers (*Needs the owner*).
 - **The plan's Wave 3 line** that S4.4 edits `WordPool.swift` no longer holds under this shape.
