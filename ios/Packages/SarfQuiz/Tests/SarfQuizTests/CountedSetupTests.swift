@@ -1,0 +1,136 @@
+// A count as the counter will hand it out: its pool, what it asks, how many, the plan it counted, and whether it gives nothing.
+
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+/// Practice's first-open plan: sound verbs in forms I, II and X, past and
+/// present active marfūʿ, parsed, ten questions.
+///
+/// Used by: the tests below.
+private let firstOpenPlan = QuizPlan(
+    quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
+    forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+
+/// The same verbs to write, with no tense ticked: no chart, so no word.
+///
+/// Used by: the empty-count tests below.
+private let noTensePlan = QuizPlan(
+    quizType: .produce, tenses: [], voices: [.malum], moods: [.raf],
+    forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+
+/// What `word-pool.js` finds for the first-open plan, typed out.
+///
+/// Used by: firstOpenCount.
+private let firstOpenCells = ChartCellSummary(
+    count: 1400, forms: [.i, .ii, .x], tenses: [.madi, .mudari], moods: [.raf], voices: [.malum],
+    pronounSlots: Set(PronounSlot.allCases))
+
+/// What `relevance.js` decides for the first-open pool, typed out.
+///
+/// Used by: firstOpenCount and the tests below.
+private let firstOpenRelevance = Relevance.parseCard(
+    live: ParseAxisRule.all.filter { [.form, .tense, .doer].contains($0.axis) },
+    retired: [
+        RetiredRule(judgementCategory: .mood,
+                    reason: .fewerThanTwoAnswers("iʿrāb needs the muḍāriʿ in more than one state")),
+        RetiredRule(judgementCategory: .voice, reason: .fewerThanTwoAnswers("only one voice reachable")),
+    ])
+
+/// A pool made by hand from the real lexicon and service.
+///
+/// Used by: the counts below.
+private func pool(_ plan: QuizPlan, holding contents: PoolContents) throws -> WordPool {
+    WordPool(
+        plan: plan,
+        candidates: try LexiconService.load().candidates(types: plan.verbTypes, forms: plan.forms),
+        contents: contents,
+        conjugation: try ConjugationService.load())
+}
+
+/// The first-open setup, counted by hand: 1,400 words, three rows live.
+///
+/// Used by: the tests below.
+private func firstOpenCount() throws -> CountedSetup {
+    CountedSetup(
+        pool: try pool(firstOpenPlan, holding: .chartCells(firstOpenCells)),
+        relevance: firstOpenRelevance,
+        questionCount: .words(1400))
+}
+
+/// The no-tense setup, counted by hand: Write the word is live, but there is no
+/// word to write.
+///
+/// Used by: the empty-count tests below.
+private func noTenseCount() throws -> CountedSetup {
+    let noCells = ChartCellSummary(count: 0, forms: [], tenses: [], moods: [], voices: [], pronounSlots: [])
+    return CountedSetup(
+        pool: try pool(noTensePlan, holding: .chartCells(noCells)),
+        relevance: .questionKinds(live: QuestionRule.all.filter { $0.category == .produce }, retired: []),
+        questionCount: .questions(0))
+}
+
+@Suite("Counted setups")
+struct CountedSetupTests {
+    @Test func aCountKeepsWhatItWasMadeWith() throws {
+        let counted = try firstOpenCount()
+        #expect(counted.pool.plan == firstOpenPlan)
+        #expect(counted.pool.contents == .chartCells(firstOpenCells))
+        #expect(counted.relevance == firstOpenRelevance)
+        #expect(counted.questionCount == .words(1400))
+    }
+
+    /// The plan a count was made from is its pool's, length and all, so the
+    /// Practice model can tell a count of an older draft from one of the draft.
+    @Test func itsPlanIsItsPools() throws {
+        let counted = try firstOpenCount()
+        #expect(counted.plan == firstOpenPlan)
+        #expect(counted.plan.length == .fixed(10))
+    }
+
+    /// A count with words in it gives questions, whatever its unit.
+    @Test func aCountWithWordsIsNotEmpty() throws {
+        #expect(try firstOpenCount().isEmpty == false)
+        let derived = QuizPlan(
+            quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
+            forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+        let nouns = DerivedNounSummary(
+            count: 141, derivedNounTypes: [.ismFail, .ismMaful, .masdar], forms: [.i, .ii, .x])
+        let counted = CountedSetup(
+            pool: try pool(derived, holding: .derivedNouns(nouns)),
+            relevance: .questionKinds(live: QuestionRule.all.filter { $0.category.quizType == .derived },
+                                      retired: []),
+            questionCount: .questions(423))
+        #expect(counted.isEmpty == false)
+    }
+
+    /// Write the word is always live, yet with no word to write the setup gives
+    /// nothing: the count decides, not the live kinds.
+    @Test func aCountOfNoQuestionsIsEmptyThoughAKindIsLive() throws {
+        let counted = try noTenseCount()
+        #expect(counted.relevance.liveCategories == [.produce])
+        #expect(counted.isEmpty)
+    }
+
+    /// No words for a parse session is empty too.
+    @Test func aCountOfNoWordsIsEmpty() throws {
+        let noCells = ChartCellSummary(count: 0, forms: [], tenses: [], moods: [], voices: [], pronounSlots: [])
+        let noTenseParse = QuizPlan(
+            quizType: .identify, tenses: [], voices: [.malum], moods: [.raf],
+            forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+        let counted = CountedSetup(
+            pool: try pool(noTenseParse, holding: .chartCells(noCells)),
+            relevance: .parseCard(live: [], retired: []),
+            questionCount: .words(0))
+        #expect(counted.isEmpty)
+    }
+
+    /// A count is made off the main actor and handed back, so it must be able
+    /// to cross from one task to another.
+    @Test func aCountComesBackFromAnotherTask() async throws {
+        let counted = try firstOpenCount()
+        let handedBack = await Task.detached { counted }.value
+        #expect(handedBack.plan == firstOpenPlan)
+        #expect(handedBack.questionCount == .words(1400))
+    }
+}
