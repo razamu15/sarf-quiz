@@ -33,29 +33,32 @@ public final class QuizRun {
     /// again starts from the same pool.
     public let pool: WordPool
 
+    // CHOICE: every field an intent changes has an internal setter, so the
+    // run's starts and intents, each in its own file of SarfQuiz, can set it.
+    // The app only reads.
     /// Where the questions come from, and so whether the run is endless.
-    private(set) var source: QuestionSource
+    var source: QuestionSource
 
     /// Every question drawn or given so far, in the order asked. A run of a set
     /// length has all of them from its start. An endless run draws the next one
     /// when the one on screen is answered. A run always has at least one.
-    public private(set) var questions: [Question]
+    public internal(set) var questions: [Question]
 
     /// Where the question on screen sits in `questions`.
-    public private(set) var currentIndex: Int
+    public internal(set) var currentIndex: Int
 
     // CHOICE: the picks so far are the run's, as the Submission grade() takes,
     // so the rule that one pick replaces and many toggle has one owner.
     /// What the student has picked or typed for the question on screen, not yet
     /// checked. Once checked, it is what was graded.
-    public private(set) var submission: Submission
+    public internal(set) var submission: Submission
 
     /// One answer for each question checked, in the order asked.
-    public private(set) var answers: [Answer]
+    public internal(set) var answers: [Answer]
 
     /// When the session ended: Results appeared or the student quit. Nil while
     /// it goes on.
-    public private(set) var endedAt: Date?
+    public internal(set) var endedAt: Date?
 
     /// Told when the session begins, of each answer the moment it is graded,
     /// and when the session ends.

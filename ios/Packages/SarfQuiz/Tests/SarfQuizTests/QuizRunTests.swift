@@ -43,6 +43,25 @@ struct QuizRunTests {
         #expect(dropped == [.voice])
     }
 
+    /// What an intent changes can be set from another file of SarfQuiz, where the starts and intents live:
+    /// a setter turned private stops this building.
+    @Test func anotherFileOfTheModuleCanSetWhatAnIntentChanges() throws {
+        let run = try handMadeRun(source: .given, questions: [try QuestionSamples.parseCard()])
+        let typed = try QuestionSamples.produce()
+        let missed = try QuizRunSamples.doerMissed()
+        run.source = .drawnAtStart(droppedForSession: [.voice])
+        run.questions.append(typed)
+        run.answers.append(missed)
+        run.currentIndex = 1
+        run.submission = .typed(text: "يَنْصُرَ")
+        run.endedAt = QuizRunSamples.nineThirty
+        #expect(run.droppedForSession == [.voice])
+        #expect(run.currentQuestion == typed)
+        #expect(run.answers == [missed])
+        #expect(run.submission == .typed(text: "يَنْصُرَ"))
+        #expect(run.endedAt == QuizRunSamples.nineThirty)
+    }
+
     /// The run tells the recorder it was given, and reads its dates from the clock it was given.
     @Test func aRunKeepsItsRecorderAndItsClock() throws {
         let recorder = RecorderKeepingALog()
