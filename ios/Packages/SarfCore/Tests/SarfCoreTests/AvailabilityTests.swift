@@ -14,7 +14,7 @@ struct EngineBackingTests {
     @Test func eachGroupsBacking() {
         let expected: [VerbTypeGroup: EngineBacking] = [
             .salim: .engine, .mahmuz: .engine, .mudaaf: .engine,
-            .mithal: .engine, .ajwaf: .engine, .naqis: .corpus,
+            .mithal: .engine, .ajwaf: .engine, .naqis: .engine,
             .lafif: .unbuilt,
         ]
         #expect(Set(expected.keys) == Set(VerbTypeGroup.allCases))

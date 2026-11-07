@@ -259,11 +259,12 @@ struct DerivedNounTests {
 
 @Suite("Wiring")
 struct WiringTests {
+    // CHOICE: nāqiṣ, now on its engine; any group with something behind it would do.
     @Test func aMissingConjugatorIsRefused() {
         let stubs = Dictionary(uniqueKeysWithValues: VerbTypeGroup.allCases
             .filter { engineBacking(for: $0) != .unbuilt && $0 != .naqis }
             .map { ($0, StubConjugator($0.rawValue) as any VerbTypeConjugator) })
-        #expect(throws: ConjugationError.backingMismatch(group: .naqis, declared: .corpus, registered: false)) {
+        #expect(throws: ConjugationError.backingMismatch(group: .naqis, declared: .engine, registered: false)) {
             try ConjugationService(conjugators: stubs)
         }
     }

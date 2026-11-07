@@ -28,7 +28,7 @@ func engineBacking(for group: VerbTypeGroup) -> EngineBacking {
     case .mudaaf:  return .engine
     case .mithal:  return .engine
     case .ajwaf:   return .engine
-    case .naqis:   return .corpus
+    case .naqis:   return .engine
     case .lafif:   return .unbuilt
     }
 }

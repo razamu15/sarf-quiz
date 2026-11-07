@@ -1,5 +1,6 @@
 // The service built by `load()`, checked against the bundled corpus: every cell
-// the JS service answered is answered the same way here.
+// the JS service answered is answered the same way here. Then the stand-in itself,
+// tried as each group's engine, against the same cells.
 //
 // The corpus is read again here with JSONSerialization and not through the
 // loader, so a mistake in the loader can't hide itself.
@@ -93,6 +94,39 @@ struct StandInCellsTests {
         }
         #expect(blocks == 593)
         #expect(cells == 69_974)
+        #expect(problems.isEmpty, "\(problems.count) differ, for example \(problems.prefix(5))")
+    }
+
+    /// The stand-in, tried as each group's engine through `withEngine`, answers every
+    /// root cell the corpus holds: 578 root-forms, 118 cells each. The patterns are
+    /// left out: only the sālim engine builds them.
+    ///
+    /// CHOICE: here, against this suite's own read of the file, so the stand-in is
+    /// still checked apart from the loader once no group is on the corpus.
+    @Test func theStandInTriedForEachGroupMatchesTheCorpus() throws {
+        let corpus = try JSONDecoder().decode(GoldenCorpus.self, from: resource("golden-corpus"))
+        var services: [VerbTypeGroup: ConjugationService] = [:]
+        for group in VerbTypeGroup.allCases where engineBacking(for: group) != .unbuilt {
+            services[group] = try ConjugationService.withEngine(CorpusConjugator(corpus: corpus), for: group, corpus: corpus)
+        }
+        var problems: [String] = []
+        var cells = 0
+        var blocks = 0
+        for (key, forms) in roots {
+            let root = try #require(lexicon.root(forKey: key), "\(key)")
+            let standIn = try #require(services[root.verbType.group], "\(key)")
+            for (name, block) in forms {
+                let form = try #require(VerbForm(rawValue: name))
+                cells += try compare(block, "\(key) \(name)", Asked(
+                    word: { standIn.conjugate(ConjugationSpec(root: root, form: form, shape: $0), slot: $1) },
+                    table: { standIn.fullTable(ConjugationSpec(root: root, form: form, shape: $0)) },
+                    noun: { standIn.derivedNoun(root, form: form, type: $0) },
+                    citation: { standIn.citation(root, form: form) }), &problems)
+                blocks += 1
+            }
+        }
+        #expect(blocks == 578)
+        #expect(cells == 68_204)
         #expect(problems.isEmpty, "\(problems.count) differ, for example \(problems.prefix(5))")
     }
 

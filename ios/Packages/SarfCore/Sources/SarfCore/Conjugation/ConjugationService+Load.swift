@@ -11,6 +11,7 @@ extension ConjugationService {
         .mudaaf: MudaafConjugator(),
         .mithal: MithalConjugator(),
         .ajwaf: AjwafConjugator(),
+        .naqis: NaqisConjugator(),
     ]
 
     /// The service, wired the way `engineBacking` says: each group answers from

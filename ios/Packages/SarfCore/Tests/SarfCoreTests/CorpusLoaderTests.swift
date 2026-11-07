@@ -43,11 +43,19 @@ enum TinyCorpus {
     static func service(_ corpus: Data) throws -> ConjugationService {
         try ConjugationService.load(rootsData: rootsData, corpusData: corpus)
     }
+
+    /// The service with the stand-in, reading `corpus`, tried as nāqiṣ's engine.
+    ///
+    /// Used by: CorpusStandInTests.
+    static func standIn(_ corpus: Data) throws -> ConjugationService {
+        let decoded = try JSONDecoder().decode(GoldenCorpus.self, from: corpus)
+        return try ConjugationService.withEngine(CorpusConjugator(corpus: decoded), for: .naqis, corpus: decoded)
+    }
 }
 
-// Sālim, mahmūz, muḍāʿaf and ajwaf are on their engines now, so the stand-in is exercised through a type it
-// still serves.
-// CHOICE: nāqiṣ, the last group to switch; .naqisYa, though .naqisWaw would do.
+// The stand-in is tried as one group's engine through `withEngine`, so these tests reach it whatever
+// `engineBacking` says.
+// CHOICE: nāqiṣ; .naqisYa, though .naqisWaw would do.
 private let katab = testRoot("كتب", .naqisYa, forms: [.ii: true, .ix: true])
 
 private func spec(_ root: Root, _ form: VerbForm, _ shape: ChartShape) -> ConjugationSpec {
@@ -57,7 +65,7 @@ private func spec(_ root: Root, _ form: VerbForm, _ shape: ChartShape) -> Conjug
 @Suite("Corpus stand-in")
 struct CorpusStandInTests {
     @Test func answersWithTheWordsTheCorpusHolds() throws {
-        let service = try TinyCorpus.service(TinyCorpus.data())
+        let service = try TinyCorpus.standIn(TinyCorpus.data())
         for shape in ChartShape.all {
             #expect(service.conjugate(spec(katab, .ii, shape), slot: shape.tense.slots[0])
                     == TinyCorpus.marker(shape, shape.tense.slots[0].rawValue))
@@ -66,7 +74,7 @@ struct CorpusStandInTests {
 
     /// The chart is chosen by its whole shape: tense, voice and mood.
     @Test func chartsAreToldApartByVoiceAndMood() throws {
-        let service = try TinyCorpus.service(TinyCorpus.data())
+        let service = try TinyCorpus.standIn(TinyCorpus.data())
         #expect(service.conjugate(spec(katab, .ii, Shapes.mudariPassiveRaf), slot: .p3ms) == "mudari:majhul:raf:3ms")
         #expect(service.conjugate(spec(katab, .ii, .mudariMalumRaf), slot: .p3ms) == "mudari:malum:raf:3ms")
     }
@@ -74,7 +82,7 @@ struct CorpusStandInTests {
     @Test func aChartWrittenNullHasNoWords() throws {
         var charts = TinyCorpus.charts
         charts[1] = TinyCorpus.chart(Shapes.madiPassive, absent: true)
-        let service = try TinyCorpus.service(TinyCorpus.data(forms: ["II": TinyCorpus.block(charts: charts)]))
+        let service = try TinyCorpus.standIn(TinyCorpus.data(forms: ["II": TinyCorpus.block(charts: charts)]))
         #expect(service.conjugate(spec(katab, .ii, Shapes.madiPassive), slot: .p3ms) == nil)
         #expect(service.fullTable(spec(katab, .ii, Shapes.madiPassive)) == nil)
         #expect(service.conjugate(spec(katab, .ii, Shapes.madiActive), slot: .p3ms) == "madi:malum:-:3ms")
@@ -85,14 +93,14 @@ struct CorpusStandInTests {
         words["3fp"] = NSNull()
         var charts = TinyCorpus.charts
         charts[0] = TinyCorpus.chart(Shapes.madiActive, words: words)
-        let service = try TinyCorpus.service(TinyCorpus.data(forms: ["II": TinyCorpus.block(charts: charts)]))
+        let service = try TinyCorpus.standIn(TinyCorpus.data(forms: ["II": TinyCorpus.block(charts: charts)]))
         #expect(service.conjugate(spec(katab, .ii, Shapes.madiActive), slot: .p3fp) == nil)
         #expect(service.conjugate(spec(katab, .ii, Shapes.madiActive), slot: .p3fs) == "w")
         #expect(service.fullTable(spec(katab, .ii, Shapes.madiActive))?.count == 13)
     }
 
     @Test func derivedNounsAreAnsweredOrNil() throws {
-        let service = try TinyCorpus.service(TinyCorpus.data())
+        let service = try TinyCorpus.standIn(TinyCorpus.data())
         #expect(service.derivedNoun(katab, form: .ii, type: .ismFail) == "فاعل")
         #expect(service.derivedNoun(katab, form: .ii, type: .masdar) == "مصدر")
         // Written null in the corpus. The service refuses it first anyway when the verb is intransitive.
@@ -102,7 +110,7 @@ struct CorpusStandInTests {
     /// Form IX has no chart, so its name is the corpus's citation.
     @Test func formIXIsNamedByTheCorpus() throws {
         let nine = TinyCorpus.block(citation: "اِحْمَرَّ يَحْمَرُّ", charts: ChartShape.all.map { TinyCorpus.chart($0, absent: true) })
-        let service = try TinyCorpus.service(TinyCorpus.data(forms: ["IX": nine]))
+        let service = try TinyCorpus.standIn(TinyCorpus.data(forms: ["IX": nine]))
         #expect(service.citation(katab, form: .ix) == "اِحْمَرَّ يَحْمَرُّ")
     }
 
@@ -110,18 +118,18 @@ struct CorpusStandInTests {
     /// only read for Form IX, and null there means the form has no name.
     @Test func aNullCitationIsNoCitation() throws {
         let nine = TinyCorpus.block(citation: NSNull(), charts: ChartShape.all.map { TinyCorpus.chart($0, absent: true) })
-        let service = try TinyCorpus.service(TinyCorpus.data(forms: ["IX": nine]))
+        let service = try TinyCorpus.standIn(TinyCorpus.data(forms: ["IX": nine]))
         #expect(service.citation(katab, form: .ix) == nil)
     }
 
     @Test func aCitationIsTheTwoWordsTheChartsGive() throws {
-        let service = try TinyCorpus.service(TinyCorpus.data())
+        let service = try TinyCorpus.standIn(TinyCorpus.data())
         #expect(service.citation(katab, form: .ii) == "madi:malum:-:3ms mudari:malum:raf:3ms")
     }
 
     /// Lookups the corpus can't answer are nil, not a guess.
     @Test func aRootOrFormTheCorpusLacksIsNil() throws {
-        let service = try TinyCorpus.service(TinyCorpus.data())
+        let service = try TinyCorpus.standIn(TinyCorpus.data())
         let other = testRoot("خرج", .naqisYa, forms: [.ii: true])
         #expect(service.conjugate(spec(other, .ii, Shapes.madiActive), slot: .p3ms) == nil)
         #expect(service.derivedNoun(other, form: .ii, type: .ismFail) == nil)

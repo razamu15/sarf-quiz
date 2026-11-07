@@ -1,12 +1,13 @@
 // A conjugator that reads the corpus instead of building words.
 
-/// Looks words up in the exported corpus. It answers for every group whose own
-/// engine isn't written yet, and answers nil for what the corpus doesn't hold.
+/// Looks words up in the exported corpus, and answers nil for what the corpus
+/// doesn't hold. `load` wires it to any group `engineBacking` puts on `.corpus`,
+/// and the tests try it as any group's engine through `withEngine`.
 ///
 /// The service has already checked that the word can exist, so a nil here means
 /// the JS engine had no word either.
 ///
-/// Used by: ConjugationService.load.
+/// Used by: ConjugationService.load, and the tests through `withEngine`.
 struct CorpusConjugator: VerbTypeConjugator {
     let corpus: GoldenCorpus
 
