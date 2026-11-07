@@ -43,7 +43,7 @@ import SwiftData
         let savedAnswer = SavedAnswer(answer: encodedAnswer, answeredAt: answer.answeredAt)
         context.insert(savedAnswer)
         session.savedAnswers.append(savedAnswer)
-        for verdict in Self.verdicts(of: answer) {
+        for verdict in answer.verdicts {
             let savedVerdict = SavedVerdict(wordSpec: answer.question.wordSpec, quizType: answer.question.quizType,
                                             judgementCategory: verdict.category, isCorrect: verdict.isCorrect,
                                             answeredAt: answer.answeredAt)
@@ -81,26 +81,5 @@ import SwiftData
             context.delete(session)
         }
         try context.save()
-    }
-
-    // FUTURE FIX, Answer.verdicts: read `answer.verdicts` instead once Answer has it,
-    // and delete this, which repeats its rule.
-    /// Each verdict in an answer and what it counts toward: one per parse row, or
-    /// one for the whole question.
-    ///
-    ///     the parse card for تَنْصُرُ    form ✓ · tense ✓ · mood ✓ · voice ✓ · doer ✕
-    ///     مُسْتَخْرَج, which noun?        derivedKind ✓
-    ///
-    /// Used by: `record`.
-    private static func verdicts(of answer: Answer) -> [(category: JudgementCategory, isCorrect: Bool)] {
-        switch answer.given {
-        case .parse(let rows):
-            return rows.map { (JudgementCategory($0.axis), $0.isCorrect) }
-        case .choice, .typed:
-            guard let category = JudgementCategory(answer.question.category) else {
-                preconditionFailure("a \(answer.question.category) question answered as a whole")
-            }
-            return [(category, answer.isCorrect)]
-        }
     }
 }
