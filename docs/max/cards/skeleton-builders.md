@@ -126,7 +126,144 @@ package tests run, and not from an app bundle.
 
 ## Checker found
 
-*Written by the checker, not the writer.*
+*By the checker: first pass at `8a7015b`. The checker changed no code. Everything below is reported, not fixed.*
+
+`git status --short` was empty before the first break and is empty after the last. Every break was put back by
+copying the file saved before it, and checked with `git status`.
+
+### Findings
+
+| # | finding | severity |
+|---|---|---|
+| 1 | the stop in `ConjugationService.root(_:asIfInForm:)` is not pinned (break 14) | **medium**: a missing test |
+| 2 | the made-up form's `gloss: ""` is the stand-in checklist 1 forbids, with no `ACCEPTED TRADE-OFF:` | low |
+| 3 | the page's account of the 664 in decision 6(b) is off by 153 | low, the page only |
+| 4 | `ChoiceRule.category` is read only by its own test | low, for the owner |
+| 5 | `wrongOptionCount` holds a range, not a count | low, a name |
+| 6 | a lafīf engine (R7) would fail two tests here; *Leaves for later* names only R4 and R6 | low |
+| 7 | `Root.init` and `RootForm.init` now have a caller their docs don't list, and the card doesn't say so | low |
+
+**1. Medium: the stop is not pinned.** If the `precondition` in `root(_:asIfInForm:)` is deleted, all 371 SarfCore
+tests still pass (break 14). Its only caller checks first, so nothing reaches it today. But it is a stop, and the pool
+skeleton pinned its stop with an exit test inside `#if os(macOS)` (`QuestionRuleTests.aParseRuleStopsWhenItsCategoryIsRead`).
+This one can be pinned the same way: the closure loads خرج itself and asks for Form I, which خرج is used in. Without
+the test, a later edit could make the made-up path overwrite a root's own form, and nothing would say so.
+
+**2. Low: `gloss: ""`.** Checklist 1 says no `""`. `RootForm.gloss` is not optional, so the made-up form must carry
+something, and nothing reads it: the page's section d says so. But the made-up `Root` is internal to all of SarfCore,
+not private to this file, so a later caller inside SarfCore could hand it to something that does read the gloss. The
+line has an inline comment, not an `ACCEPTED TRADE-OFF:` comment (checklist 22), and the card's choices don't name it.
+Either name it as a trade-off, or keep the made-up root `fileprivate` and pin its facts through `derivedNoun` alone.
+
+**3. Low, the page only: decision 6(b)'s 664.** I re-measured with my own script. The totals hold: 1,082 = 418 + 664.
+But the page says all 664 are "forms the root uses without an object for an ism mafʿūl". Only 511 are. The other 153
+are Form VIII with an assimilating fāʾ (120 ism fāʿil or maṣdar, 33 ism mafʿūl), where the JS has no noun and the
+ف ع ل pattern has one. The decision still stands. One clause is wrong. Smaller: decision 7 says the seven rootless-Form-I
+roots "can ask 23" questions. They do, but only five ask any: وصي and وري are lafīf and have no nouns.
+
+**4. Low, for the owner: `ChoiceRule.category` has no reader.** Section d traces it to question 19, "one tap or a
+Check, and how many wrong options?". The other two fields answer that. Each builder reads its rule by name
+(`ChoiceRule.fromMeaning`), and there is no `all` list or lookup by category, so only `eachRuleIsForItsOwnKind` reads
+it. The brief says a field nobody asks for does not exist. Either drop it, or name the consumer that will look a rule
+up by category (dispatch or the Quiz model, if either will).
+
+**5. Low, a name: `wrongOptionCount: ClosedRange<Int>`.** The field is a range: the fewest a kind can be asked with,
+and the most it shows. Its doc says so, but the name says one number. `ChoiceRule.derivedKind.wrongOptionCount ==
+2...2` reads oddly. A name like `wrongOptionRange` would say what it holds.
+
+**6. Low: R7.** If lafīf ever gets an engine, `aTypeWithNoEngineHasNoNoun` fails on `#expect(!unbuilt.isEmpty)`,
+and `aTypeOnItsEngineGivesTheMadeUpRootsNoun` compares the new engine's nouns with the file's nulls, because the JS
+has no lafīf engine to dump. *Leaves for later* names R4 and R6 but not R7.
+
+**7. Low: two docs outside the unit.** `Root.init(radicals:verbType:forms:)` and `RootForm.init(bab:…)` say they are
+for "the reference root, test roots". The made-up root is a third caller. The unit may only create files, so it
+couldn't fix them. It should be under *Needs the owner* or *Leaves for later*. It is under neither.
+
+### Breaks: 22, one at a time, each put back
+
+20 fail a Swift test. One (20b) fails only the generator's `--check`, as *Not checked* already says. One (14) fails
+nothing: finding 1.
+
+| # | break | caught by |
+|---|---|---|
+| 1 | fixture: نصر II ism fāʿil مُنَصِّر → مُنَصَّر | `aTypeOnItsEngineGivesTheMadeUpRootsNoun` |
+| 2 | fixture: وجب I ism fāʿil, its own form on the corpus, changed | `aTypeOnTheCorpusHasNounsOnlyInItsRootsOwnForms` |
+| 3 | generator: the made-up form takes no object | `dump-derived-nouns-as-if-in-form.mjs --check`: STALE |
+| 4 | `ChoiceRule.derivedPick` needs one wrong option, not two | `theDerivedKindsWrongOptionCounts` |
+| 5 | `ChoiceRule.derivedForm`'s category is `.derivedKind` | `eachRuleIsForItsOwnKind` |
+| 6 | `ChoiceRule.fromMeaning` picks `.many` | `everyChoiceKindTakesOnePick`, `aRuleIsItsKindItsPickAndItsWrongOptionCount` |
+| 7 | `ChoiceRule.derivedKind` shows up to three wrong | `theDerivedKindsWrongOptionCounts` (two expectations) |
+| 8 | the field `wrongOptionCount` renamed | the tests stop building |
+| 9 | `ChoiceRule.fromMeaning` shows up to four wrong | `theFormAndMeaningKindsWrongOptionCounts`, `aRuleIsItsKind…` |
+| 10 | the made-up root is routed as sālim | `aTypeWithNoEngineHasNoNoun` (236), `aTypeOnTheCorpus…` (725), `aTypeOnItsEngine…` |
+| 11 | the made-up root loses the root's own forms | `theMadeUpFormTakesAnObjectAndHasNoBabNoMasdarAndNoMeaning` only |
+| 12 | the made-up path always asks the ism fāʿil | `aRootWithNoFormIHasNoFormIMasdar`, `aFormTheRootIsNotUsedIn…`, `aTypeOnItsEngine…` |
+| 13 | the made-up path always asks Form II | `aFormTheRootIsNotUsedIn…`, `aRootWithNoFormI…`, `aTypeOnTheCorpus…` (508), `aTypeOnItsEngine…` |
+| 14 | the `precondition` in `root(_:asIfInForm:)` deleted | **nothing**: 371 pass (finding 1) |
+| 15 | the made-up form takes no object | `theMadeUpForm…`, `aRootWithNoFormI…`, `aTypeOnItsEngine…`, `aFormTheRootIsNotUsedIn…` |
+| 16 | the made-up form has a maṣdar | `theMadeUpForm…`, `aTypeOnItsEngine…`, `aRootWithNoFormI…`, `aTypeOnTheCorpus…` |
+| 17 | a form the root is used in gives nil | `aFormTheRootIsUsedInGivesItsOwnNoun`, `aTypeOnItsEngine…`, `aTypeOnTheCorpus…` (598) |
+| 18 | fixture key `rootsHash` renamed | five tests: `DecodingError.keyNotFound` |
+| 19 | fixture: the last root's line dropped | `theFileHasEveryRootEveryAskedFormAndEveryNounType` |
+| 20b | fixture: وجب III ism fāʿil, a made-up form on the corpus, changed | **no Swift test**; `--check`: STALE. Declared under *Not checked*; closes when R4 is on |
+| 21 | the `derivedKind` rule dropped | the tests stop building |
+| 22 | fixture: خرج's type `salim` → `sound` | `theFileHasEveryRootEveryAskedFormAndEveryNounType` |
+
+Break 11 is caught by one test only, the facts test, because no noun reads another form. That is enough.
+
+### Gates, re-run at `8a7015b`
+
+- SarfCore: **371 tests in 76 suites pass**, with the base's one known issue. No `warning:` lines.
+- SarfQuiz: **182 tests in 31 suites pass**, with the base's one known issue in `FixtureTests`. No `warning:` lines.
+- App tests with `agent-app-test.sh`, on the agents' simulator: **437 tests in 63 suites, `TEST SUCCEEDED`**.
+- `smoke.mjs`: **502 passed, 0 failed**. `export-content.mjs --check`, `dump-meanings.mjs --check` and
+  `dump-derived-nouns-as-if-in-form.mjs --check`: **up to date** (4,482 nouns; 3,638 words, 2,152 made up; 844 nulls).
+- `unit-files.sh <worktree> 7266046` lists eight files, all new: the card's seven and the card. No `wiring:` commit.
+  Nothing under `web-prototype/js/` or `ios/Awzan` changed, so no parity snapshot is due.
+- The derived retry's signature in section e builds as written, with `derivedPickQuestion(about:in:using:)` passed by
+  name (scratch, Swift 6.3.3, `-swift-version 6`).
+
+### The page's numbers, re-measured
+
+With my own scripts in scratch, not the writer's: 1,486 which-form questions; 11,888 forms weighed; 277 lost with the
+root's own forms only (18.6%); 23 questions from roots with no Form I, Form I a different noun in 14, none below two
+without it; 2,604 made-up nouns. The generator with the bāb set to nothing, `au`, `ai`, `ia`, `ii`, `uu`, or a
+nonsense id writes the same file, so no made-up noun reads the bāb. Decision 8's counts I re-ran with the writer's
+`readings-measure.mjs`: the same, and they add up to 54,566.
+
+### Checked against the brief, the spec and the JS
+
+- **The brief's list.** Every section a–f is there. All four consumers are covered, and all four named decisions,
+  with the derived-noun function and its JS-matched tests. Two files sit outside the named folders, the generator and
+  the fixture. The card names both under *Needs the owner*. `Package.swift` is untouched; decision 16's reason holds,
+  since `TestResources.resource(_:)` reads `Bundle.module` through `@testable import SarfCore`.
+- **The JS.** `derivedNoun(_:asIfInForm:type:)` matches `derived.js:102–113` and `conjugation-service.js:283–297`
+  in effect. It adds one form where the JS fills all of them, and gives no bāb where the JS gives `au`. The fixture
+  proves no noun changes. `ChoiceRule`'s rows match `derived.js:51–52`, `:82`, `:113–114` and `from-meaning.js:42`,
+  `:78`. Section d's table matches each JS builder's prompt, options and feedback. Decisions 13 and 14 depart from the
+  JS on purpose and say so.
+- **The spec.** `ChoiceRule` matches `questions.md:85–91` and `02-quiz.md:109`. Decision 8 follows `02-quiz.md:207–210`,
+  and the Q&A skeleton left the collapses to this unit (its decision 2), so ledger D6 isn't reopened. The plan's
+  property tests (`IOS_PORT_PLAN.md:395–406`) are owed by S4.5 and S3.2 between them.
+- **The skeletons it builds on.** Every name in sections b and e exists in the approved Swift or the pool skeleton's
+  signatures: `singleCorrect(_:among:using:)`, `WordPool.conjugation`, `pool.candidates`, `DrawnWord.wordSpec`,
+  `WordPosition.derivedNoun(type:)`, `ParseAxisRule.row(for:in:using:)`, `Relevance(of:)`, `MeaningService`'s three
+  functions, `ConjugationService.citation`. Section e's file ownership gives no two Wave 3 units the same file.
+- **The card.** Its numbers match my runs. Its files match the script. Its own breaks are real: I repeated two of
+  them (15, 16), with the same tests failing.
+
+**Checklist, item by item.** 1: finding 2. 2: no bāb is guessed; `isTransitive: true` is a `CHOICE:`, and only
+compared, never shown. 3: the function is on `ConjugationService`. 4, 5: hold; the fixture's types are granular. 6: no
+authored data touched. 7, 8, 10: `ChoiceRule` is four rows; no helper wraps a lookup. 9: n/a. 11: one type per file;
+both code files under 50 lines. 12: no display text in SarfCore; `ChoiceRule` imports nothing. 13, 15: n/a. 14: a new
+function, matched to the JS by the fixture. 16: findings 4 and 5. 17: no raw values or `Codable` keys in shipped code;
+the fixture's keys are pinned by its decode (break 18). 18, 19: every file has its line and every doc its `Used by:`;
+the test's `RootLine` has no `Used by:`, a nit. 20: no JS or plan references in the sources; the tests cite `derived.js`
+lines for expected values, which is allowed. 21: holds. 22: three `CHOICE:`s and one `ACCEPTED TRADE-OFF:`, all on the
+card; finding 2 is the gap. 23: the `FUTURE FIX, mabnī reading` is owed by S4.5 and on the card. 24: Swift Testing,
+one file per thing. 25: finding 1. 26: the fixture is a test fixture with a generator and a `--check`, like the corpus,
+not a parity dump. 27, 28: files staged by name; no shared file touched. 29: tests run where the brief says. 30: the
+fixture changes only through its generator. 31: n/a. 32: n/a, no engine.
 
 ## Wiring
 
