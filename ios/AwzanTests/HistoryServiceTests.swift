@@ -215,6 +215,20 @@ struct HistoryServiceTests {
         #expect(try savedCounts() == [0, 0, 0])
     }
 
+    /// Delete my history removes an answer that lost its session, which no session's cascade reaches.
+    @Test func deletingHistoryRemovesAnAnswerWithNoSession() throws {
+        let session = try history.openSession(.custom, plan: HistoryContainer.practicePlan(), startedAt: answeredAt)
+        try history.record(try SampleAnswers.parseAnswer(at: answeredAt), in: session)
+        let strayAnswer = SavedAnswer(answer: try JSONEncoder().encode(try SampleAnswers.parseAnswer(at: answeredAt)),
+                                      answeredAt: answeredAt)
+        container.mainContext.insert(strayAnswer)
+        try container.mainContext.save()
+        #expect(try savedCounts() == [1, 2, 5])
+
+        try history.deleteAllHistory()
+        #expect(try savedCounts() == [0, 0, 0])
+    }
+
     /// After a delete, the next session is saved as the first one was.
     @Test func historyIsKeptAgainAfterADelete() throws {
         let first = try history.openSession(.custom, plan: HistoryContainer.practicePlan(), startedAt: answeredAt)
