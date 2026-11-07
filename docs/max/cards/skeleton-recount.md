@@ -143,26 +143,111 @@ check. This gap is the whole package's, not only this unit's.
 
 ## Checker found
 
-*By the checker, first pass at `53d2fe6`, 2026-11-07. I changed no code. Everything below is reported, not fixed.*
+*By the checker. First pass at `53d2fe6`; round 1 recheck at `06e70c5`, 2026-11-07. I changed no code. Everything
+below is reported, not fixed.*
 
-**Status before the first break:** `git status --short` was empty. It was empty again after every break, and before
-this commit.
+### Round 1 recheck, at `06e70c5`
 
-**Verdict: one fix round.** Three findings are medium: two breaks no test catches, and a test plan on the page that
-would not pin decision 6. Six are low. Nothing is high. The types, their fields and the files are right, and every
-stored name is pinned.
+**Status before the first break:** `git status --short` was empty. It was empty after every break, and before this
+commit.
+
+**Verdict: one more fix round.** All nine first-pass findings are fixed or answered. But one new finding is medium:
+the fix pinned the plan's length, and the plan's other fields are still unpinned. Three new breaks of that kind pass
+every test. My first pass asked only for the length, so this is the same gap one field over. Three new findings are
+low. Nothing is high.
 
 | # | severity | finding | state |
 |---|---|---|---|
-| 1 | medium | gate 2: B8 passes every test (`isEmpty` read off the pool's word count) | open |
-| 2 | medium | gate 2: B9 passes every test (the plan's length is always `.fixed(10)`) | open |
-| 3 | medium | the planned `HeldRecount` test doesn't test decision 6, and the probe didn't either | open |
-| 4 | low | decisions 13–15 have no JS way and no spec way | open |
-| 5 | low | the approachable-concurrency line in section e names the wrong module | open |
-| 6 | low | `runningRecount`'s doc says "or nil", but the body never clears it | open |
-| 7 | low | "one `CheckedContinuation` per plan" can't hold two recounts of one plan | open |
-| 8 | low, for the owner | decision 11 re-answers the pool skeleton's question 21, which D6 settled | open |
-| 9 | low | three citations are off by a line | open |
+| 1 | medium | gate 2: B8 passes every test (`isEmpty` read off the pool's word count) | **fixed**: `aCountOfWordsThatAsksNothingIsEmpty` catches B8 |
+| 2 | medium | gate 2: B9 passes every test (the plan's length is always `.fixed(10)`) | **fixed**: `itsPlanKeepsTheLengthPicked` catches B9, in both cases. The other fields: finding 10 |
+| 3 | medium | the planned `HeldRecount` test doesn't test decision 6, and the probe didn't either | **fixed**: section e and decision 9 say the held recount counts with `count(_:)` and never looks at cancellation. I made the break again in the probe, and it is caught |
+| 4 | low | decisions 13–15 have no JS way and no spec way | **fixed**: each has both, with an example. 15 quotes `platform.md:63` and says it departs from it |
+| 5 | low | the approachable-concurrency line in section e names the wrong module | **fixed**: it names SarfQuiz's `Package.swift`, and the probe's `whereAPlainAsyncFunctionRunsIsItsOwnModulesSetting` backs it |
+| 6 | low | `runningRecount`'s doc says "or nil", but the body never clears it | **fixed**: "the last recount started, or nil before the first change", with a card row |
+| 7 | low | "one `CheckedContinuation` per plan" can't hold two recounts of one plan | **fixed**: a list for each plan, and a planned test. How a break of it shows: finding 13 |
+| 8 | low, for the owner | decision 11 re-answers the pool skeleton's question 21, which D6 settled | **answered**: decision 11 says so, and *Needs the owner* lists it. It is the owner's to decide |
+| 9 | low | three citations are off by a line | **fixed**: `:74`, `:84`, `:138` and `platform.md:56` are right |
+| 10 | medium | gate 2: `plan` is pinned only on its length; N1, N3 and N4 pass every test | **open** |
+| 11 | low | gate 2: `isEmpty` is tested at zero and in the hundreds, never at one; N2 passes | **open** |
+| 12 | low | the page's planned tests don't pin decision 5's cancel (P2) | **open** |
+| 13 | low | a held recount that loses a continuation makes the test hang, not fail, and a time limit doesn't end it | **open** |
+
+The access-level breaks, B13 and B14, are named under *Not checked*, with the reason. I made them again, and they still
+pass every test, as the card says.
+
+**10. Medium, gate 2: the plan's other fields are still unpinned.** Each of these breaks passes all 208 tests:
+`plan` rebuilt with `quizType: .identify` (N1), with `moods: [.raf]` (N3), or with `tenses: [.madi, .mudari]` (N4).
+Every test that reads `counted.plan` uses the first-open plan's quiz type, tenses, voices, moods, forms and verb
+types. The fix changed only the length. Holding the verb types at `[.salim]` would pass too: B12 was caught only
+because it emptied them. The cost: say a count of Write the word claimed to be a parse count. Its plan would never
+equal the draft's, so decision 6 would drop every recount of it, and the bar would keep an older count. One test
+would fix it: a plan that differs from the first-open plan in every field, for example Write the word · muḍāriʿ · maʿlūm and
+majhūl · naṣb and jazm · Form IV · `ajwafWaw` · 5, expecting `counted.plan` to equal it.
+
+**11. Low, gate 2: nothing tests a count of one.** With `isEmpty` as `count < 2` (N2), all 208 tests pass. The
+tests count 0, 141, 423 and 1,400, never 1. In Practice a setup with one question is hard to reach, so this is low.
+But the doc says "no question at all". A `.questions(1)` that is not empty, in `aCountWithWordsIsNotEmpty`, would pin
+it.
+
+**12. Low: the planned tests don't check that a newer change cancels the older recount.** In a copy of the writer's
+probe I deleted `runningRecount?.cancel()` from the model (P2). Only `olderIsDroppedEvenWithThePlanCheckDeleted`
+failed. That test runs with the plan check deleted, so no real suite can have it. None of the eight
+`PracticeModelRecountTests` on the page would fail, because the held recount never looks at cancellation and the plan
+check drops the late count anyway. So the cost is extra walks, not a wrong count, and this is low. A fix that keeps
+finding 3's: the held recount notes `Task.isCancelled` when it is let through, and does nothing with it. Then the
+two-tap test expects the older plan's recount to have been cancelled. In scratch, this test fails with the cancel
+deleted and passes with it kept. Deleting the plan check is still caught.
+
+**13. Low: a lost continuation hangs the test.** In a copy of the probe I gave the held recount one continuation
+per plan again (P3). `twoRecountsOfOnePlanBothEnd` never ended, and I stopped it at 240 s. With
+`@Test(.timeLimit(.minutes(1)))` it still had not ended at 190 s. The time limit cancels the test, but a held
+continuation doesn't respond to cancellation. In the app's tests a hang would hold the agents' simulator lock, since
+`agent-app-test.sh` has no time bound, and every other agent waits up to 25 minutes for that lock. A line in section
+e or under *Leaves for later* would warn S5.2–5.3. I ask for no change to the code.
+
+**Gate 2, round 1, one break at a time.** The B and N breaks were made in the worktree, tested with `swift test` on
+SarfQuiz, and put back with `git checkout --`. The P breaks were made in scratch copies of the writer's
+`probe-round1`. The runners and every log are in
+`/private/tmp/claude-501/-Users-saad-Desktop-sarf-quiz-app/9607a014-bca3-4a76-9b6a-f35fff3915d8/scratchpad/skeleton-recount/round1/`
+(`breaks.py`, `probe-breaks.py`, one `.log` per break).
+
+| # | break | caught by |
+|---|---|---|
+| B8 again | `isEmpty` is `pool.wordCount == 0` | `aCountOfWordsThatAsksNothingIsEmpty` |
+| B9 again | `plan`'s length is always `.fixed(10)` | `itsPlanKeepsTheLengthPicked`, both cases |
+| B13 again | `SetupCounter.init` made internal | nothing; named under *Not checked* |
+| B14 again | `CountedSetup.isEmpty` made internal | nothing; named under *Not checked* |
+| P1, finding 3 again | the probe model's plan check deleted, with the page's held recount | `olderLandingLateIsDropped(checksPlan: true)` |
+| N1, new | `plan`'s quiz type is always `.identify` | **nothing**: finding 10 |
+| N2, new | `isEmpty` is `count < 2` | **nothing**: finding 11 |
+| N3, new | `plan`'s moods are always `[.raf]` | **nothing**: finding 10 |
+| N4, new | `plan`'s tenses are always `[.madi, .mudari]` | **nothing**: finding 10 |
+| P2, new | the probe model no longer cancels the older recount | only `olderIsDroppedEvenWithThePlanCheckDeleted`, which runs with the plan check deleted: finding 12 |
+| P3, new | the probe's held recount keeps one continuation per plan | `twoRecountsOfOnePlanBothEnd` hangs; it does not fail: finding 13 |
+| P4, new | the probe's held recount throws if cancelled, after it is let through | `olderLandingLateIsDropped(checksPlan: false)`: "Known issue was not recorded" |
+
+**Gates, re-run by the checker at `06e70c5`:**
+
+- **SarfQuiz:** 208 tests in 34 suites passed, with the base's one known issue (`FixtureTests`). No `warning:` lines.
+  `830d759` alone, exported to scratch and built cold: 207 tests in 34 suites. Both match the card.
+- **SarfCore:** 362 tests in 75 suites passed, with the base's one known issue.
+- **App:** `agent-app-test.sh`: 437 tests in 63 suites passed, `** TEST SUCCEEDED **`, no `warning:` lines. It
+  finished before the first break. The log is `$TMPDIR/sprint-skeleton-recount-checker/round1/app-test.log`.
+- **JS:** `smoke.mjs` 502 passed, 0 failed. `export-content.mjs --check` says up to date.
+- **Gate 6:** `unit-files.sh <worktree> d7e102e` lists the same six new files, and there is no `wiring:` commit. The
+  round's commits touch only `CountedSetupTests.swift`, the page and the card. Each is one idea, in reading order.
+- **The probe:** the writer's `probe-round1`, copied to scratch, passes its six tests with one known issue: the
+  plan-check break it builds in, which it catches.
+- **The new citations** are right: `practice-classic.js:133`, `:134`, `:136–138`, `:156–157`;
+  `practice-wizard.js:156–157`; `03-practice.md:58–61`, `:133`, `:138`, `:147`; `platform.md:56`, `:63`.
+- **The new tests, against the checklist:** 19 (`Used by:` updated on `firstOpenCells`), 20 (no plan ids; "Made by
+  hand" says where the narrow count came from), 24. Their retired-row reasons are `ParseAxisRule`'s own strings.
+
+### First pass, at `53d2fe6`
+
+**Verdict then: one fix round.** Three findings were medium: two breaks no test caught, and a test plan on the page
+that would not pin decision 6. Six were low. Nothing was high. Their states are in the table above. `git status
+--short` was empty before the first break and after each one.
 
 **1. Medium, gate 2: nothing tests the second half of `isEmpty`.** The doc says a setup is empty when "its pool has no
 word, or nothing in it is worth asking". If `isEmpty` becomes `pool.wordCount == 0`, all 206 tests still pass. Every
