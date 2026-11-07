@@ -95,17 +95,25 @@ enum MudaafGrammar {
     // MARK: Stems
 
     /// The stems of a form: Form I, then the two forms that never merge, then
-    /// the ones that do.
+    /// the ones that do. A template that is the form's sālim one is named from
+    /// SalimGrammar: Forms II and V throughout, and the template apart in the
+    /// forms that merge. Only the templates where muḍāʿaf differs are written out.
     ///
     /// CHOICE: grouped that way, with IX last, not numbered I to X.
     ///
-    /// CHOICE: the sālim stems are written out here, not read from SalimGrammar,
-    /// so each row reads on its own. MudaafStemTests pins them to the sālim ones.
+    /// CHOICE: sālim's templates are named chart by chart inside muḍāʿaf's own
+    /// `Stem`, through `salim`, bound once per form; not as a `.sound` case for a
+    /// whole form, which the conjugator would have to switch on.
+    ///
+    /// ACCEPTED TRADE-OFF: each `!` stops the app if the sālim row it names stops
+    /// being one template. A form's rows are all built at once, so the first test
+    /// that asks for the form fails.
     ///
     /// Used by: MudaafConjugator.stem(for:slot:).
     static func stems(for form: VerbForm) -> FormStems {
         switch form {
         case .i:
+            let salim = SalimGrammar.stems(for: .i)
             return FormStems(
                 // The merge drops the ʿayn's vowel, which is what tells the bābs
                 // apart, so every bāb has the same merged past: مَدَّ, مَسَّ.
@@ -116,135 +124,143 @@ enum MudaafGrammar {
                     mutaharrik: "1\(F)2\(F)3")),
                 madiMajhul: .madi(MadiStem(
                     sakin: "1\(D)2\(SH)",
-                    mutaharrik: "1\(D)2\(K)3")),
+                    mutaharrik: salim.madiMajhul.resolve(bab: nil)!)),
                 // In the present the ʿayn's vowel moves onto the fāʾ, so the bāb
                 // is back: يَمُدُّ, يَفِرُّ.
                 mudariMalum: .perBab([
                     .au: MudariStem(
                         murab: "1\(D)2\(SH)",
-                        mabni: "1\(S)2\(D)3"),
+                        mabni: salim.mudariMalum.resolve(bab: .au)!),
                     .ai: MudariStem(
                         murab: "1\(K)2\(SH)",
-                        mabni: "1\(S)2\(K)3"),
+                        mabni: salim.mudariMalum.resolve(bab: .ai)!),
                     .aa: MudariStem(
                         murab: "1\(F)2\(SH)",
-                        mabni: "1\(S)2\(F)3"),
+                        mabni: salim.mudariMalum.resolve(bab: .aa)!),
                     .ia: MudariStem(
                         murab: "1\(F)2\(SH)",
-                        mabni: "1\(S)2\(F)3"),
+                        mabni: salim.mudariMalum.resolve(bab: .ia)!),
                     .uu: MudariStem(
                         murab: "1\(D)2\(SH)",
-                        mabni: "1\(S)2\(D)3"),
+                        mabni: salim.mudariMalum.resolve(bab: .uu)!),
                     .ii: MudariStem(
                         murab: "1\(K)2\(SH)",
-                        mabni: "1\(S)2\(K)3"),
+                        mabni: salim.mudariMalum.resolve(bab: .ii)!),
                 ]),
                 mudariMajhul: .mudari(MudariStem(
                     murab: "1\(F)2\(SH)",                   // يُمَدُّ
-                    mabni: "1\(S)2\(F)3")))                 // يُمْدَدْنَ
+                    mabni: salim.mudariMajhul.resolve(bab: nil)!))) // يُمْدَدْنَ
 
         // Forms II and V put their own shadda on the ʿayn (مَدَّدَ، تَمَدَّدَ), which
         // keeps the ʿayn and the lām apart: nothing merges, and every chart is
         // the sālim one.
         case .ii:
+            let salim = SalimGrammar.stems(for: .ii)
             return FormStems(
-                madiMalum: .template("1\(F)2\(SH)\(F)3"),
-                madiMajhul: .template("1\(D)2\(SH)\(K)3"),
-                mudariMalum: .template("1\(F)2\(SH)\(K)3"),
-                mudariMajhul: .template("1\(F)2\(SH)\(F)3"))
+                madiMalum: .template(salim.madiMalum.resolve(bab: nil)!),
+                madiMajhul: .template(salim.madiMajhul.resolve(bab: nil)!),
+                mudariMalum: .template(salim.mudariMalum.resolve(bab: nil)!),
+                mudariMajhul: .template(salim.mudariMajhul.resolve(bab: nil)!))
         case .v:
+            let salim = SalimGrammar.stems(for: .v)
             return FormStems(
-                madiMalum: .template("ت\(F)1\(F)2\(SH)\(F)3"),
-                madiMajhul: .template("ت\(D)1\(D)2\(SH)\(K)3"),
-                mudariMalum: .template("ت\(F)1\(F)2\(SH)\(F)3"),
-                mudariMajhul: .template("ت\(F)1\(F)2\(SH)\(F)3"))
+                madiMalum: .template(salim.madiMalum.resolve(bab: nil)!),
+                madiMajhul: .template(salim.madiMajhul.resolve(bab: nil)!),
+                mudariMalum: .template(salim.mudariMalum.resolve(bab: nil)!),
+                mudariMajhul: .template(salim.mudariMajhul.resolve(bab: nil)!))
 
         // The forms that merge. Each has the merged template it is known by, and
         // the one apart for the slots that put a sukūn on the lām, which is the
         // form's sālim stem.
         case .iii:
+            let salim = SalimGrammar.stems(for: .iii)
             return FormStems(
                 madiMalum: .madi(MadiStem(
                     sakin: "1\(F)ا2\(SH)",                  // مَادَّ
-                    mutaharrik: "1\(F)ا2\(F)3")),           // مَادَدْتُ
+                    mutaharrik: salim.madiMalum.resolve(bab: nil)!)), // مَادَدْتُ
                 // Apart in every slot, the sākin ones too: رُودِدَ.
                 madiMajhul: .madi(MadiStem(
-                    sakin: "1\(D)و2\(K)3",
-                    mutaharrik: "1\(D)و2\(K)3")),
+                    sakin: salim.madiMajhul.resolve(bab: nil)!,
+                    mutaharrik: salim.madiMajhul.resolve(bab: nil)!)),
                 mudariMalum: .mudari(MudariStem(
                     murab: "1\(F)ا2\(SH)",                  // يُمَادُّ
-                    mabni: "1\(F)ا2\(K)3")),
+                    mabni: salim.mudariMalum.resolve(bab: nil)!)),
                 mudariMajhul: .mudari(MudariStem(
                     murab: "1\(F)ا2\(SH)",
-                    mabni: "1\(F)ا2\(F)3")))
+                    mabni: salim.mudariMajhul.resolve(bab: nil)!)))
         case .iv:
+            let salim = SalimGrammar.stems(for: .iv)
             return FormStems(
                 madiMalum: .madi(MadiStem(
                     sakin: "أ\(F)1\(F)2\(SH)",              // أَمَدَّ
-                    mutaharrik: "أ\(F)1\(S)2\(F)3")),       // أَحْبَبْتُ
+                    mutaharrik: salim.madiMalum.resolve(bab: nil)!)), // أَحْبَبْتُ
                 madiMajhul: .madi(MadiStem(
                     sakin: "أ\(D)1\(K)2\(SH)",              // أُمِدَّ
-                    mutaharrik: "أ\(D)1\(S)2\(K)3")),
+                    mutaharrik: salim.madiMajhul.resolve(bab: nil)!)),
                 mudariMalum: .mudari(MudariStem(
                     murab: "1\(K)2\(SH)",                   // يُمِدُّ
-                    mabni: "1\(S)2\(K)3")),                 // يُحْبِبْنَ
+                    mabni: salim.mudariMalum.resolve(bab: nil)!)), // يُحْبِبْنَ
                 mudariMajhul: .mudari(MudariStem(
                     murab: "1\(F)2\(SH)",                   // يُمَدُّ
-                    mabni: "1\(S)2\(F)3")))
+                    mabni: salim.mudariMajhul.resolve(bab: nil)!)))
         case .vi:
+            let salim = SalimGrammar.stems(for: .vi)
             return FormStems(
                 madiMalum: .madi(MadiStem(
                     sakin: "ت\(F)1\(F)ا2\(SH)",             // تَمَادَّ
-                    mutaharrik: "ت\(F)1\(F)ا2\(F)3")),
+                    mutaharrik: salim.madiMalum.resolve(bab: nil)!)),
                 // Apart in every slot, the sākin ones too: تُرُودِدَ.
                 madiMajhul: .madi(MadiStem(
-                    sakin: "ت\(D)1\(D)و2\(K)3",
-                    mutaharrik: "ت\(D)1\(D)و2\(K)3")),
+                    sakin: salim.madiMajhul.resolve(bab: nil)!,
+                    mutaharrik: salim.madiMajhul.resolve(bab: nil)!)),
                 mudariMalum: .mudari(MudariStem(
                     murab: "ت\(F)1\(F)ا2\(SH)",             // يَتَمَادُّ
-                    mabni: "ت\(F)1\(F)ا2\(F)3")),
+                    mabni: salim.mudariMalum.resolve(bab: nil)!)),
                 mudariMajhul: .mudari(MudariStem(
                     murab: "ت\(F)1\(F)ا2\(SH)",
-                    mabni: "ت\(F)1\(F)ا2\(F)3")))
+                    mabni: salim.mudariMajhul.resolve(bab: nil)!)))
         case .vii:
+            let salim = SalimGrammar.stems(for: .vii)
             return FormStems(
                 madiMalum: .madi(MadiStem(
                     sakin: "ا\(K)ن\(S)1\(F)2\(SH)",         // اِنْمَدَّ
-                    mutaharrik: "ا\(K)ن\(S)1\(F)2\(F)3")),
+                    mutaharrik: salim.madiMalum.resolve(bab: nil)!)),
                 // Lāzim: no passive.
                 madiMajhul: .noChart,
                 mudariMalum: .mudari(MudariStem(
                     murab: "ن\(S)1\(F)2\(SH)",              // يَنْمَدُّ
-                    mabni: "ن\(S)1\(F)2\(K)3")),
+                    mabni: salim.mudariMalum.resolve(bab: nil)!)),
                 mudariMajhul: .noChart)
         case .viii:
+            let salim = SalimGrammar.stems(for: .viii)
             return FormStems(
                 madiMalum: .madi(MadiStem(
                     sakin: "ا\(K)1\(S)ت\(F)2\(SH)",         // اِمْتَدَّ
-                    mutaharrik: "ا\(K)1\(S)ت\(F)2\(F)3")),  // اِمْتَدَدْتُ
+                    mutaharrik: salim.madiMalum.resolve(bab: nil)!)), // اِمْتَدَدْتُ
                 madiMajhul: .madi(MadiStem(
                     sakin: "ا\(D)1\(S)ت\(D)2\(SH)",         // اُمْتُدَّ
-                    mutaharrik: "ا\(D)1\(S)ت\(D)2\(K)3")),
+                    mutaharrik: salim.madiMajhul.resolve(bab: nil)!)),
                 mudariMalum: .mudari(MudariStem(
                     murab: "1\(S)ت\(F)2\(SH)",              // يَمْتَدُّ
-                    mabni: "1\(S)ت\(F)2\(K)3")),            // يَمْتَدِدْنَ
+                    mabni: salim.mudariMalum.resolve(bab: nil)!)), // يَمْتَدِدْنَ
                 mudariMajhul: .mudari(MudariStem(
                     murab: "1\(S)ت\(F)2\(SH)",              // يُمْتَدُّ
-                    mabni: "1\(S)ت\(F)2\(F)3")))
+                    mabni: salim.mudariMajhul.resolve(bab: nil)!)))
         case .x:
+            let salim = SalimGrammar.stems(for: .x)
             return FormStems(
                 madiMalum: .madi(MadiStem(
                     sakin: "ا\(K)س\(S)ت\(F)1\(F)2\(SH)",        // اِسْتَمَدَّ
-                    mutaharrik: "ا\(K)س\(S)ت\(F)1\(S)2\(F)3")), // اِسْتَمْدَدْتَ
+                    mutaharrik: salim.madiMalum.resolve(bab: nil)!)), // اِسْتَمْدَدْتَ
                 madiMajhul: .madi(MadiStem(
                     sakin: "ا\(D)س\(S)ت\(D)1\(K)2\(SH)",        // اُسْتُمِدَّ
-                    mutaharrik: "ا\(D)س\(S)ت\(D)1\(S)2\(K)3")),
+                    mutaharrik: salim.madiMajhul.resolve(bab: nil)!)),
                 mudariMalum: .mudari(MudariStem(
                     murab: "س\(S)ت\(F)1\(K)2\(SH)",             // يَسْتَمِدُّ
-                    mabni: "س\(S)ت\(F)1\(S)2\(K)3")),
+                    mabni: salim.mudariMalum.resolve(bab: nil)!)),
                 mudariMajhul: .mudari(MudariStem(
                     murab: "س\(S)ت\(F)1\(F)2\(SH)",             // يُسْتَمَدُّ
-                    mabni: "س\(S)ت\(F)1\(S)2\(F)3")))
+                    mabni: salim.mudariMajhul.resolve(bab: nil)!)))
 
         // Recognition only, and the muḍāʿaf has no stems to name it by.
         // CHOICE: four `.noChart` stems, not a missing entry, so every form has a case.
