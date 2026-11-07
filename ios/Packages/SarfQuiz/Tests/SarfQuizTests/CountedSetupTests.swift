@@ -145,6 +145,21 @@ struct CountedSetupTests {
         #expect(counted.isEmpty == false)
     }
 
+    /// One question is enough to start. Made by hand: one verb, one cell; no
+    /// real setup counts one.
+    @Test func aCountOfOneQuestionIsNotEmpty() throws {
+        let oneCell = QuizPlan(
+            quizType: .produce, tenses: [.madi], voices: [.malum], moods: [.raf],
+            forms: [.i], verbTypes: [.salim], length: .fixed(10))
+        let cell = ChartCellSummary(
+            count: 1, forms: [.i], tenses: [.madi], moods: [], voices: [.malum], pronounSlots: [.p3ms])
+        let counted = CountedSetup(
+            pool: try pool(oneCell, holding: .chartCells(cell)),
+            relevance: .questionKinds(live: QuestionRule.all.filter { $0.category == .produce }, retired: []),
+            questionCount: .questions(1))
+        #expect(counted.isEmpty == false)
+    }
+
     /// Write the word is always live, yet with no word to write the setup gives
     /// nothing: the count decides, not the live kinds.
     @Test func aCountOfNoQuestionsIsEmptyThoughAKindIsLive() throws {
