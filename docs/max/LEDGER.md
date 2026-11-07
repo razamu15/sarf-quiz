@@ -18,6 +18,9 @@ Your decisions. Every agent brief carries these.
 | D2 | A skeleton makes agents wait, but only for the seven new shapes. | 2026-11-04 |
 | D3 | One workflow per wave. Any unit you want to steer can run as its own session instead. | 2026-11-04 |
 | D4 | A unit gets at most three fix rounds. A break still uncaught after the third is named under *Not checked* on its card, with the reason, and the unit merges. | 2026-11-05 |
+| D5 | An engine names sālim's tables for what it shares with sālim: `SalimGrammar.stems(for:)` and `SalimGrammar.ending(_:_:)`. It never copies them. Muḍāʿaf's copied stems switch to naming sālim's. | 2026-11-07 |
+| D6 | The Question and Answer, pool and saved-records skeletons stand as written, every default included. That settles: the Home drills port the JS as it is; the Form row shows every form in the pool, as the JS does; the iʿrāb row counts moods, not mabnī (pool 15); chips in case order (pool 18); a verb's derived nouns sit on `ConjugationService` from SarfQuiz (pool 1c); *Same setup again* saves `replay` (records 4); `endedAt` is kept (records 20). | 2026-11-07 |
+| D7 | No veto on ledger rows 1–46. | 2026-11-07 |
 
 ## Choices
 
@@ -68,7 +71,7 @@ Your decisions. Every agent brief carries these.
 | 43 | d3b | `RunningText` is one shared view for English with Arabic in it. `SheetSurface` is one panel for both the sheet and the peek. | each component draws its own | yes — the sheet, the diff, the peek | `RunningText.swift`, `SheetSurface.swift` | |
 | 44 | d3b | The caller names the grid's layout, and the cells are checked against it. Cells come in chart order; the column heads come in as text. | read the layout off the cell count; the caller builds the rows | yes — the quiz screen | `ParadigmGridLayout`, `ParadigmGrid.init` | |
 | 45 | d3b | The peek's motion and the sheet's haptic belong to the quiz screen | built into the components | yes — the quiz screen | `FullTablePeek`, `AnswerSheet` | |
-| 46 | d3c | A list group is the design system's own bordered box, not SwiftUI's `List` | `List` with `.insetGrouped`, the plan's Appendix B default | yes — the More screen (S8b) | `ListGroup` | |
+| 46 | d3c | A list group is the design system's own bordered box, not SwiftUI's `List`, as the plan's Appendix B default says | `List` with `.insetGrouped` | yes — the More screen (S8b) | `ListGroup` | |
 
 **On their cards, built on by nothing:** prep-engines 1 · prep-app 6 · prep-design 13 · r3a 4 · r3 6 · r2 10 · r5 12 ·
 s4-1 17 · s8a 17 · d3-0 16 · d3a 16 · d3b 25 · d3c 28.

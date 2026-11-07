@@ -75,4 +75,7 @@ the newer rules from the owner's reviews of the Swift.
 
 ## Added from your reviews
 
-*(Empty. Your comments from the R2 calibration read go here, and every later brief carries them.)*
+32. **An engine names sālim's tables for what it shares with sālim.** Where a form's stems or an ending set are
+    sālim's, the engine returns `SalimGrammar.stems(for:)` or `SalimGrammar.ending(_:_:)`. It writes out only the
+    rows where it differs, and rule 8 holds for those. Example: ajwaf's `case .ii: return .sound(SalimGrammar.stems(for:
+    .ii))`. From the R2 calibration read, 2026-11-07 (ledger D5).
