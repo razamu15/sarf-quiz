@@ -127,7 +127,7 @@ skeleton). `SessionKind`, `DrillPreset`, and on the page `HistoryService` (the s
 | 11 | commit order | answered under *Checker found* |
 
 - `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **204 tests in 37 suites pass** (176 in 30 at the
-  base; 28 new). The one known issue is the base's `FixtureTests`. The tree at `a20ca16`, exported to scratch and
+  base; 28 new). The one known issue is the base's `FixtureTests`. The code at `d256d5b`, where it stays, exported to scratch and
   built clean with `--build-tests`, gives no `warning:` lines.
 - This round's breaks, one at a time, each put back:
 
