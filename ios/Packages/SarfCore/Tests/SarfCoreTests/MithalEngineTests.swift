@@ -6,8 +6,8 @@
 // recorded decision in docs/KNOWN_CONJUGATION_ERRORS.md, with the words the JS
 // engine gives, which the corpus holds.
 //
-// CHOICE: smoke.mjs's three classify checks and its "mithāl is playable" check
-// are not repeated here: LexiconTests and AppModelTests have them.
+// CHOICE: smoke.mjs's "mithāl is playable" check is not repeated here:
+// AppModelTests has it.
 //
 // Words are compared scalar by scalar, with the expected word in NFC as the JS
 // compares it: Swift's `String ==` treats two orders of a letter's marks as equal.
@@ -191,6 +191,14 @@ struct MithalEngineTests {
     }
 
     // MARK: From smoke.mjs
+
+    /// A weak fāʾ makes a root mithāl, even with a hamza beside it. The hamza of
+    /// ي ء س is the bare one, as the lexicon stores it.
+    @Test func classifyingAMithalRoot() {
+        #expect(LexiconService.classify(Radicals(fa: "و", ayn: "ع", lam: "د")) == .mithalWaw)
+        #expect(LexiconService.classify(Radicals(fa: "ي", ayn: "ق", lam: "ن")) == .mithalYa)
+        #expect(LexiconService.classify(Radicals(fa: "ي", ayn: "\u{0621}", lam: "س")) == .mithalYa)
+    }
 
     @Test func theWawDropsForAKasraOnTheAyn() throws {
         #expect(smokeWords.count == 4)
