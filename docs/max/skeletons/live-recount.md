@@ -305,8 +305,9 @@ Its tests, in the app:
   the agents' simulator, and `agent-app-test.sh` has no time bound, so one hang holds the simulator from every other
   agent. So the model's tests never await `runningRecount?.value` directly. They await each recount through
   `HeldRecount.ended(_:within:)`, which starts two tasks, one awaiting the recount and one sleeping for the limit, and
-  answers with whichever finishes first. A passing test never waits for the sleep. With one continuation per plan,
-  the three-tap test then fails in about five seconds.
+  answers with whichever finishes first. With one continuation per plan, the three-tap test then fails in about five
+  seconds. The guard has its own test, because a timer that answered true would let a lost recount pass every test.
+  Only that test waits for the sleep, for 100 ms.
 - `PracticeModelRecountTests`, each test `@MainActor` and `async`:
   - the first count is there before any tap: the first-open plan, `.words(1400)`;
   - after a tap, the old count is shown until the new one lands;
@@ -316,6 +317,9 @@ Its tests, in the app:
   - a tap and a tap back: the first plan's count is shown, whichever lands first;
   - a tap, a tap back and a tap again: both recounts of the one plan end, and its count is shown. With one
     continuation per plan, it must fail, not hang;
+  - a tap whose recount is never let through: `ended(runningRecount, within: .milliseconds(100))` is false. Let it
+    through, and `ended(runningRecount)` is true and its count is shown. With the guard's timer answering true, it
+    must fail;
   - a length tap recounts, and the count's plan has the new length;
   - a setting holds a picked type back: `recountIfOutOfDate()` recounts, and once that count lands a second call
     starts nothing;
@@ -559,6 +563,9 @@ rename or a reshape, never a migration. But S5.2–5.3, S5.4–5.5 and S5.6 are 
   - Then with the held recount noting cancels, and `HeldRecount.ended(_:within:)`. With the cancel deleted from the
     model, the two-tap test failed: the older recount was not cancelled. With the plan check deleted, it still failed.
     With one continuation per plan, the three-tap test failed after five seconds, where before it hung.
+  - Then with the guard's own test: a recount never let through had not ended after 100 ms, and had once let
+    through. With the guard's timer answering true, that test failed. The three-tap test did not, even with one
+    continuation per plan as well.
 - **Alternatives.**
   - (a) Real recounts only, awaiting the task after each tap. The last count is checked, but never an older count
     landing late.
