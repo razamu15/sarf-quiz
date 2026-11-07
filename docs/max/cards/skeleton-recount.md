@@ -117,7 +117,161 @@ count was timed on the simulator or a phone; the simulator numbers on the page a
 
 ## Checker found
 
-*Written by the checker, not the writer.*
+*By the checker, first pass at `53d2fe6`, 2026-11-07. I changed no code. Everything below is reported, not fixed.*
+
+**Status before the first break:** `git status --short` was empty. It was empty again after every break, and before
+this commit.
+
+**Verdict: one fix round.** Three findings are medium: two breaks no test catches, and a test plan on the page that
+would not pin decision 6. Six are low. Nothing is high. The types, their fields and the files are right, and every
+stored name is pinned.
+
+| # | severity | finding | state |
+|---|---|---|---|
+| 1 | medium | gate 2: B8 passes every test (`isEmpty` read off the pool's word count) | open |
+| 2 | medium | gate 2: B9 passes every test (the plan's length is always `.fixed(10)`) | open |
+| 3 | medium | the planned `HeldRecount` test doesn't test decision 6, and the probe didn't either | open |
+| 4 | low | decisions 13–15 have no JS way and no spec way | open |
+| 5 | low | the approachable-concurrency line in section e names the wrong module | open |
+| 6 | low | `runningRecount`'s doc says "or nil", but the body never clears it | open |
+| 7 | low | "one `CheckedContinuation` per plan" can't hold two recounts of one plan | open |
+| 8 | low, for the owner | decision 11 re-answers the pool skeleton's question 21, which D6 settled | open |
+| 9 | low | three citations are off by a line | open |
+
+**1. Medium, gate 2: nothing tests the second half of `isEmpty`.** The doc says a setup is empty when "its pool has no
+word, or nothing in it is worth asking". If `isEmpty` becomes `pool.wordCount == 0`, all 206 tests still pass. Every
+empty count in the tests also has an empty pool, so only the first half is tested. Add a count with words and a zero
+count, for example the first-open cells (1,400), `.parseCard(live: [], retired: …)` and `.words(0)`, and expect it to be
+empty. Today's rules seldom reach that case: the doer row varies in every real chart. But the doc names it, and
+decision 11 rests on it.
+
+**2. Medium, gate 2: nothing tests that `plan` keeps the pool's length.** If `plan` builds the pool's plan with
+`length: .fixed(10)`, all 206 tests still pass. Every plan in both test files has length `.fixed(10)`, so
+`itsPlanIsItsPools` can't tell the pool's length from a default. Decision 10, Start and *Same setup again* all need the
+count's plan to carry the length the student picked. A count made from a plan of `.endless` or `.fixed(20)` would
+catch it. The writer's own length break was caught only because it changed the length to something other than 10.
+
+**3. Medium: the planned held-recount test would pass without decision 6's check.** Section e has `HeldRecount.recount`
+wait "until the test lets this plan through, then count it". The writer's probe does that with `try await
+counter.recount(plan)`. I copied the probe to my scratch folder and deleted the line `guard landed.plan == self.plan
+else { return }`. `olderLandingLateIsDropped` still passed. The older task was cancelled by the second change, so once
+it was let through, `recount` saw that and threw. The older count never landed, and the cancellation dropped it, not
+the plan check. Then I made `Held` count with `counter.count(plan)` after it is let through. With the guard deleted, the
+test fails ("(model.counted.plan → Plan(n: 1)) == Plan(n: 2)"). With the guard put back, it passes. A held recount
+must not look at cancellation at all, not even once on the way in. The test's two taps run one after the other on the
+main actor, so the older task is cancelled before it starts. A check on the way in throws there too, and with the
+guard deleted the test still passed. In the app, a walk that has started runs to its end (decision 5), so the plan
+check is the only thing that drops it. Section e and decision 9 should say a held recount stands for a walk already
+under way: it waits, then counts with `count(_:)`, and never looks at cancellation. `SetupCounterCountTests` already
+tests a recount cancelled before it starts. The card's Proof line "the older, landing after it, is dropped" and
+decision 9's last bullet say more than the probe showed. Without this change, S5.2–5.3's gate 2 break "drop the plan
+check" will pass every test.
+
+**4. Low: decisions 13–15 have no JS way and no spec way.** The brief asks for both in each decision. 13 could show
+the JS names (`relevance(pool)`, `possibleQuestions`, `lastCount`). 14 could say the JS has no init. 15 could quote
+`platform.md:63`, "The walk must run **off the main actor**". Decision 15 departs from that line for the first count,
+and the decision should quote it. *Needs the owner* already raises it. The pool skeleton's checker raised the same
+gap for its decisions 11–20, and the writer filled them in.
+
+**5. Low: the approachable-concurrency line names the wrong module.** Section e says `@concurrent` "keeps it so if the
+app ever turns on Xcode's *approachable concurrency*". A function runs where the settings of the module that declares
+it say. `recount` is declared in SarfQuiz, so the app's setting can't change it. Only SarfQuiz's `Package.swift`
+turning on `NonisolatedNonsendingByDefault` would. The app's setting would change the app's own parts: the model's
+`recount` function type and `HeldRecount.recount`. Neither breaks anything, because the `@concurrent` function they
+wrap still leaves the main actor. Both projects are Swift 6.0 with neither setting today (`project.pbxproj`,
+`Package.swift`).
+
+**6. Low, checklist 1: `runningRecount` is never set back to nil.** Its doc says "The recount running now, or nil".
+The `recountDraft()` body on the page never clears it. After a count lands it holds a finished task, so nil means only
+"nothing has changed yet". Either the task clears it when it ends, but only while it is still the model's latest task,
+or the doc says "the last recount started".
+
+**7. Low: one continuation per plan.** The page's `HeldRecount` holds "one `CheckedContinuation` per plan". Tap majhūl,
+tap it again, then tap it a third time before any recount is let through. That holds two recounts of the + majhūl plan
+at once. The second overwrites the first continuation, the first task never ends, and `await runningRecount?.value`
+hangs. None of the listed tests does this. One line in section e would warn S5.2–5.3.
+
+**8. Low, for the owner: decision 11 re-answers a question D6 settled.** The pool skeleton's question 21 answers "Is
+nothing live?" with `liveCategories.isEmpty`, for "Nothing — widen the selection" (`03-practice.md:76`, `:174`). D6 says
+that skeleton stands as written. Here the line follows `isEmpty`, which is true when the count is zero. The two agree
+whenever nothing is live. They differ for Write the word with no tense ticked. The JS prints "✓ Write the word" and a
+zero count there, and this skeleton prints "Nothing — widen the selection" and no tick. The case in decision 11 is
+good, because the design's `SetupBarAsks.canStart` would otherwise enable Start. But the page should say that it
+changes the pool skeleton's answer, and *Needs the owner* should list it.
+
+**9. Low: three citations are off by a line.** Decision 15 cites `platform.md:57` for the draft lasting while the app is
+open, but that line is `:56`. Question 14 cites `practice-classic.js:137` for the "Nothing" line, but that line is
+`:138`. Question 1's `:73` and `:83` are the toggles, and their `onChange` is on the next line. Every other citation I
+checked is right: `practice-classic.js:52–163`, `practice.js:30–54`, `practice-summary.js:46–55`,
+`practice-wizard.js:156–157`, `state.js:53`, `:66–72`, `dom.js:26`, `relevance.js:107`, `:143–147`, `quiz-run.js:59–60`,
+`03-practice.md:58–94`, `:113`, `:116`, `:127`, `:133`, `:143`, `:147`, `:170–178`, `platform.md:63`,
+`IOS_PORT_PLAN.md:159`, `:279`, `MAX_UTILISATION_PLAN.md:334–335`, and the pool skeleton's questions 21 and 31.
+
+**Gate 2: 14 breaks, one at a time.** Each was made in the worktree, tested with `swift test` on SarfQuiz, and put back
+with `git checkout --`. The runner and every log are in
+`/private/tmp/claude-501/-Users-saad-Desktop-sarf-quiz-app/9607a014-bca3-4a76-9b6a-f35fff3915d8/scratchpad/skeleton-recount/`
+(`breaks.py`, `B1.log` … `B14.log`). The app tests had finished before the first break, so no break reached the app
+build. Ten of the 14 fail a test.
+
+| # | break | caught by |
+|---|---|---|
+| B1 | `CountedSetup.pool` renamed `wordPool`, the init's label kept | `CountedSetupTests` stops building |
+| B2 | `CountedSetup.relevance` renamed `poolRelevance` | `CountedSetupTests` stops building |
+| B3 | `CountedSetup.questionCount` renamed `count` | `CountedSetupTests` stops building |
+| B4 | `SetupCounter.lexicon` renamed `lexiconService` | `SetupCounterTests` stops building |
+| B5 | `SetupCounter.conjugation` renamed `service` | `SetupCounterTests` stops building |
+| B6 | `CountedSetup` not `Sendable` | `CountedSetupTests` stops building (`aCountComesBackFromAnotherTask`) |
+| B7 | `SetupCounter` not `Sendable` | `SetupCounterTests` stops building (`aCounterCanBeHandedToAnotherTask`) |
+| B8 | `isEmpty` is `pool.wordCount == 0` | **nothing**: finding 1 |
+| B9 | `plan`'s length is always `.fixed(10)` | **nothing**: finding 2 |
+| B10 | the init drops the relevance it is handed | `aCountKeepsWhatItWasMadeWith`, `aCountOfNoQuestionsIsEmptyThoughAKindIsLive` |
+| B11 | `isEmpty` is never true for `.questions` | `aCountOfNoQuestionsIsEmptyThoughAKindIsLive` |
+| B12 | `plan` loses its verb types | `itsPlanIsItsPools`, `aCountComesBackFromAnotherTask` |
+| B13 | `SetupCounter.init` made internal | **nothing**: every SarfQuiz test uses `@testable import`. The app is the first client that needs it public, so S5.2–5.3 finds out at its first build. Every SarfQuiz type has the same gap, so I ask no fix here. |
+| B14 | `CountedSetup.isEmpty` made internal | **nothing**, as B13 |
+
+There is no raw value, `Codable` key or enum case in this unit, so the skeleton breaks the brief names come down to
+the five renames, B1 to B5.
+
+**Gates, re-run by the checker at `53d2fe6`:**
+
+- **SarfQuiz:** 206 tests in 34 suites passed, with the base's one known issue (`FixtureTests`). No `warning:` lines.
+  `9321bd5` alone, exported to scratch and built cold: 203 tests in 33 suites. Both match the card.
+- **SarfCore:** 362 tests in 75 suites passed, with the base's one known issue.
+- **App:** `agent-app-test.sh`: 437 tests in 63 suites passed, `** TEST SUCCEEDED **`, no `warning:` lines. The log is
+  `app-test.log` in `$TMPDIR/sprint-skeleton-recount-checker/`.
+- **JS:** `smoke.mjs` 502 passed, 0 failed. `export-content.mjs --check` says up to date. No JS changed.
+- **Gate 6:** `unit-files.sh <worktree> d7e102e` lists the page, the two types, their two test files and this card. All
+  six are new files, and there is no `wiring:` commit. They are the brief's files: one type per file in
+  `SarfQuiz/Recount/`, tests beside them, the page in `docs/max/skeletons/`, and the card.
+- **The section e signatures against the real types.** The card says these were not checked. I added
+  `SetupCounter+Count.swift` with stand-in bodies to a scratch copy of the packages, plus a test file holding the
+  page's `PracticeModel` and `HeldRecount`. The only other change was a macOS platform, so that `@Observable` builds on
+  the Mac. It builds with no warnings under Swift 6.3.3 and the package's tools version 6.0. `@concurrent`,
+  `throws(CancellationError)`, `recount: counter.recount` and `recount: held.recount` all compile, and two tests pass.
+- **The timings.** I re-ran the writer's `RecountTimingProbe` on a copy of S3.1's walk. First open: 2.8–2.9 ms release,
+  6.7–7.2 ms debug. Every chart: 10.9–12.7 and 25.3–25.7 ms. The widest: 84.7–90.3 and 299.7–460.5 ms. These are
+  close to the page's numbers. The debug widest range is wider than the page's because other agents shared the Mac.
+  No default depends on it.
+
+**Checklist, item by item, on the diff:** 1 (finding 6), 2, 3, 4 (`plan` and `isEmpty` are read off the object that
+has them), 5, 6 and 7 (nothing authored, no walkers), 11 (one type per file, 55 and 31 lines), 12 (no SwiftUI; the
+section in section e takes the count, not a service), 15 (the model only calls `draft.plan(playableTypes:)`), 16
+(`counted` for a `CountedSetup` doesn't follow its type's name, but `AppModel.tables` doesn't either, so I ask no
+change), 17 (every stored name is pinned: B1–B5), 18, 19 and 21 (each file's first line, `Used by:` on both types and on
+`plan` and `isEmpty`), 20 (no plan or decision ids in the Swift; the tests name `word-pool.js` and `relevance.js` as the
+source of their values, which rule 20 allows), 22 (each `CHOICE:` and the `ACCEPTED TRADE-OFF` match a card row), 23
+(no `FUTURE FIX` needed), 24, 25 (findings 1 and 2), 27 and 28 (four commits, each with only its own files), 29, 30, 31.
+Items 8, 9, 10, 13, 14 and 32 don't apply: there are no tables, no views and no engine.
+
+**Against the spec and the JS.** Section a covers the brief's three consumers. Section f covers the five decisions
+the brief names: what a recount takes and gives (1–3), cancellation and staleness (5, 6), where it lives and on which
+actor (4), what the bar shows (7) and how the tests drive it (9). The concurrency table says which Swift feature each
+part uses. The page follows the spec on running the walk off the main actor (`03-practice.md:170`), keeping the old
+count until the new one lands (`platform.md:63`), and disabling Start at zero (`:147`). It departs from the JS in
+three places, each a decision with the JS way given: Start plays the counted pool and doesn't walk again (2), the
+first count runs at once (7, 15), and Write the word with no words is empty (11). The card matches the diff: its file
+table, its 9 new tests, its own breaks, and the fifteen decisions.
 
 ## Wiring
 
