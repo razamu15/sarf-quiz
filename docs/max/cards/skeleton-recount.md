@@ -53,7 +53,7 @@ concurrency feature each part uses, and the decisions.
 |---|---|---|
 | `SarfQuiz/Sources/SarfQuiz/Recount/CountedSetup.swift` | one count: its pool, what it asks, how many; its plan and `isEmpty`, read off them | the Practice model, the setup bar, Start |
 | `SarfQuiz/Sources/SarfQuiz/Recount/SetupCounter.swift` | what counts a setup: the lexicon and the service | the Practice model |
-| `SarfQuiz/Tests/SarfQuizTests/CountedSetupTests.swift` | 10 tests: every field by name; the plan read off the pool, in every field and with the length picked; empty or not, in both units, not empty at one question, and empty with words that ask nothing; crossing to another task | gates 1, 2 |
+| `SarfQuiz/Tests/SarfQuizTests/CountedSetupTests.swift` | 11 tests: every field by name, and a count of questions keeps its unit; the plan read off the pool, in every field and with the length picked; empty or not, in both units, not empty at one question or one word, and empty with words that ask nothing; crossing to another task | gates 1, 2 |
 | `SarfQuiz/Tests/SarfQuizTests/SetupCounterTests.swift` | 3 tests: the lexicon and the service kept; crossing to another task | gates 1, 2 |
 | `docs/max/skeletons/live-recount.md` | the reading page | you, S5.2–5.3, S5.4–5.5, S5.6 |
 
@@ -78,7 +78,7 @@ concurrency feature each part uses, and the decisions.
 | The bar shows the last count that landed, with no spinner or dimming; the first count is made at once, so there is always one | dim it; a spinner; an optional count and a "no count yet" bar | yes — S5.2–5.3, S5.4–5.5 | page decision 7 |
 | Start looks as the count shown says; a tap waits for the draft's count and plays its pool if it isn't empty | disable Start while a recount runs; play a stale count | yes — S5.6 | page decision 8, `currentCount()` |
 | The model takes its recount as a function; tests hand it a `HeldRecount` actor that holds every recount of a plan until the test lets it through, notes whether it was cancelled, then counts with `count(_:)` and never stops for a cancel. So only the plan check drops a late count, and the test still sees the cancel | real recounts only; a protocol; sleeps; a held recount that calls `recount(_:)`; one that never reads `Task.isCancelled` | yes — S5.2–5.3 | page decision 9, section e |
-| The model's tests await a recount through `HeldRecount.ended(_:within:)`, which gives up after five seconds, so a lost continuation fails the test instead of hanging it | await `runningRecount?.value` directly; `@Test(.timeLimit)`, which can't end the hang | yes — S5.2–5.3 | page section e |
+| The model's tests await a recount through `HeldRecount.ended(_:within:)`, which gives up after five seconds, so a lost continuation fails the test instead of hanging it. The guard has its own test: a recount never let through has not ended after 100 ms | await `runningRecount?.value` directly; `@Test(.timeLimit)`, which can't end the hang; a guard with no test of its own | yes — S5.2–5.3 | page section e |
 | Every change recounts, the length too, so the counted pool's plan has the length Start runs | skip the walk on a length tap | yes — S5.2–5.3 | page decision 10 |
 | `isEmpty` is read off the count, not the live kinds, and the bar's "Nothing" line follows it, not the pool skeleton's `liveCategories.isEmpty` | empty when nothing is live, as the pool skeleton's question 21; the JS's tick over a zero count | yes — S5.4–5.5, S5.6 | `CountedSetup.isEmpty`, decision 11 |
 | A setting that changes what is playable is caught on the screen's appearing, by `recountIfOutOfDate()` | `AppModel` recounts Practice; recount on every appearing | yes — S5.2–5.3, S5.6 | page decision 12 |
@@ -88,16 +88,17 @@ concurrency feature each part uses, and the decisions.
 
 ## Proof
 
-- **SarfQuiz:** `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **210 tests in 34 suites passed** (197
-  in 32 at the base; 13 new in 2), with the base's one known issue (`FixtureTests`). No warnings. After fix round 2;
-  it was 208 after round 1, and 206 before it.
+- **SarfQuiz:** `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **211 tests in 34 suites passed** (197
+  in 32 at the base; 14 new in 2), with the base's one known issue (`FixtureTests`). No warnings. After fix round 3;
+  it was 210 after round 2, 208 after round 1, and 206 before it.
 - **Each commit alone**, its tree exported to scratch: `9321bd5` 203 tests in 33 suites; `d79c32a` 206 in 34;
-  `830d759` 207 in 34; `2c8e4c4` 208 in 34; `2ebdf18` 209 in 34; `95bb026` 210 in 34, the full run above.
-  `16c7282`, `9307aba`, `08dd29b`, `ac7bfe8` and `bfe63cd` are the page only.
+  `830d759` 207 in 34; `2c8e4c4` 208 in 34; `2ebdf18` 209 in 34; `95bb026` 210 in 34; `5cfe079` 210 in 34;
+  `f85bb10` 210 in 34; `d6376ef` 211 in 34, the full run above. `16c7282`, `9307aba`, `08dd29b`, `ac7bfe8`,
+  `bfe63cd` and `2cfefd1` are the page only.
 - **SarfCore:** 362 tests in 75 suites passed, with the base's one known issue. Untouched.
 - **App:** `ios/tools/agent-app-test.sh`: **437 tests in 63 suites passed**, `** TEST SUCCEEDED **`, re-run after
-  fix round 2 with no `warning:` lines. Unchanged, because the app doesn't use these types yet. Log:
-  `$TMPDIR/sprint-skeleton-recount/round2/app-test.log`.
+  fix round 3 with no `warning:` lines, and again at `2cfefd1`. Unchanged, because the app doesn't use these types
+  yet. Logs: `$TMPDIR/sprint-skeleton-recount/round3/app-test.log` and `round3-retry/app-test.log`.
 - **JS untouched.** Run anyway: `smoke.mjs` 502 passed, 0 failed; `export-content.mjs --check` up to date. No engine or
   JS change, so no parity snapshot.
 - **Files:** `unit-files.sh <worktree> d7e102e` lists the page, the two types and their two test files, then this card.
@@ -129,13 +130,25 @@ concurrency feature each part uses, and the decisions.
   | P2: the model no longer cancels the older recount | `olderLandingLateIsDropped`, both cases: `cancelledRecounts(of:)` is 0, not 1 |
   | P3: the held recount keeps one continuation per plan | `twoRecountsOfOnePlanBothEnd` fails after 5.3 s, `ended(first)` false. It hung before |
   | P4: the held recount throws when cancelled | `olderLandingLateIsDropped(checksPlan: false)`: "Known issue was not recorded" |
+- **The hang guard's own test, after fix round 3, scratch-tested** in `$TMPDIR/sprint-skeleton-recount/probe-round3/`,
+  a copy of `probe-round2` with one more test, `aRecountNeverLetThroughHasNotEnded`. A recount never let through
+  has not ended within 100 ms, and has once it is let through. Seven tests pass, with the one known issue. Every
+  break, each in a copy (`probe-round3-breaks/`, compared with `probe-round3` by `diff -r` after), run by
+  `round3/probe-breaks.py`:
+
+  | break | caught by |
+  |---|---|
+  | P1, P2, P3, P4 again | as above, each by the same test |
+  | P5: the guard's timer answers true | `aRecountNeverLetThroughHasNotEnded` |
+  | P5 with P3 | `aRecountNeverLetThroughHasNotEnded`. `twoRecountsOfOnePlanBothEnd` passes, as the checker found |
 - **The timings**, from S3.1's walk in a scratch copy of its branch (`$TMPDIR/sprint-skeleton-recount/s3-1-copy/`, the
   test `RecountTimingProbe`), five walks each on the Mac: first open 2.8–2.9 ms release, 6.9–7.2 ms debug; sound
   verbs in every chart 10.6–10.8 ms and 25.3–25.7 ms; the widest pool, 54,566 cells, 82.3–83.4 ms and 268.5–282.4 ms.
-- **Fourteen breaks of my own.** The first five in a scratch copy (`$TMPDIR/sprint-skeleton-recount/breaks/`), put
+- **Sixteen breaks of my own.** The first five in a scratch copy (`$TMPDIR/sprint-skeleton-recount/breaks/`), put
   back and checked with `cmp`. The rest in the worktree, after their tests were written, each put back from a copy:
   the checker's B8 and B9 in round 1, with `git status` clean after; N1–N4 and three more of N1's kind in round 2, by
-  `round2/breaks/run.py`, checked with `filecmp`. The checker's gate 2 is separate.
+  `round2/breaks/run.py`; N5, N6 and N2 again in round 3, by `round3/breaks/run.py`, each against every SarfQuiz test.
+  Both runners check the file with `filecmp`. The checker's gate 2 is separate.
 
   | break | caught by |
   |---|---|
@@ -147,15 +160,19 @@ concurrency feature each part uses, and the decisions.
   | `isEmpty` is `pool.wordCount == 0` (B8) | `aCountOfWordsThatAsksNothingIsEmpty` |
   | `plan`'s length is always `.fixed(10)` (B9) | `itsPlanKeepsTheLengthPicked`, both cases |
   | `plan`'s quiz type is always `.identify` (N1) | `itsPlanIsItsPoolsInEveryField` |
-  | `isEmpty` is `count < 2` (N2) | `aCountOfOneQuestionIsNotEmpty` |
+  | `isEmpty` is `count < 2` (N2) | `aCountOfOneQuestionIsNotEmpty`; after round 3, `aCountOfOneWordIsNotEmpty` too |
   | `plan`'s moods are always `[.raf]` (N3) | `itsPlanIsItsPoolsInEveryField` |
   | `plan`'s tenses are always `[.madi, .mudari]` (N4) | `itsPlanIsItsPoolsInEveryField` |
   | `plan`'s voices, forms or verb types are always the first-open plan's (three breaks) | `itsPlanIsItsPoolsInEveryField`, each |
+  | `isEmpty` is `count < 2` for `.words` only (N5) | `aCountOfOneWordIsNotEmpty` |
+  | the init stores a `.questions(n)` count as `.words(n)` (N6) | `aCountWithWordsIsNotEmpty` |
 
 **Not checked:** The probe ran on the Mac only, not the iOS simulator. I compiled the section e signatures only as
-the probe's stand-ins of the same shape, `cancelledRecounts(of:)` and `ended(_:within:)` included. The checker
-compiled the round-1 signatures against the real types in a scratch copy, with stand-in bodies. That
-`@Test(.timeLimit)` doesn't end a hung recount is the checker's measurement; I did not run it again. No count was timed on the simulator or a phone; the simulator numbers on the page are S3.1's.
+the probe's stand-ins of the same shape, `cancelledRecounts(of:)` and `ended(_:within:)` included. So the planned
+tests, the guard's own test among them, have run only in the probe; their app copies are S5.2–5.3's to write. The
+checker compiled the round-1 signatures against the real types in a scratch copy, with stand-in bodies. That
+`@Test(.timeLimit)` doesn't end a hung recount is the checker's measurement; I did not run it again. No count was
+timed on the simulator or a phone; the simulator numbers on the page are S3.1's.
 **Access levels** (the checker's B13, B14): a `public` member made internal passes every SarfQuiz test, because each
 test file uses `@testable import`. A headless check needs a test target that imports SarfQuiz plainly, which is a
 change to `Package.swift`, a shared file. The app is the first plain client, so S5.2–5.3's first build is the first
@@ -513,7 +530,8 @@ None.
   Its held recount counts with `count(_:)`, keeps every waiting recount of a plan, and notes each cancel, so that its
   gate 2 breaks "drop the plan check" and "drop the cancel" each fail a test. Its tests await recounts through
   `HeldRecount.ended(_:within:)`, so a lost continuation fails in five seconds and doesn't hold the agents'
-  simulator. Its first build is also the first check that this unit's `public` members are public.
+  simulator, and the guard has its own test, so a guard that answers true fails too. Its first build is also the
+  first check that this unit's `public` members are public.
 - **`agent-app-test.sh` has no time bound**, so any app test that hangs holds the agents' simulator until someone
   stops it. The script is a sprint tool, so a bound there is the owner's.
 - **S5.4–5.5** writes `PlanDraft+Applies.swift` and the sections. Its setup bar section reads `isEmpty` for the
