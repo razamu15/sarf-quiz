@@ -189,8 +189,8 @@ them building:
 - `QuizRunTests`: a run keeps each of its ten fields, its recorder and its clock; another file of SarfQuiz can set
   each field an intent changes; its plan is its pool's; the question on screen is the one at its index; a question
   has an answer only once checked; a set length has a total and endless has none; the misses of an endless session
-  have a set length, though their plan says endless (decision 4); another question follows until the last; the
-  score counts words; the rows dropped are the source's own, and a given run drops none.
+  have a set length, though their plan says endless (decision 4); another question follows until the last; an
+  endless run has a next only once its check drew one (decision 5); the score counts words; the rows dropped are the source's own, and a given run drops none.
 - `QuizRunObservationTests`: a view that read a field an intent changes is told when it changes. That is the five
   public fields, and the source through `droppedForSession`, which is how the app reads it.
 - `RunPublicAccessTests`, with a plain `import SarfQuiz`, as the app has: it reads every field of a run and all
@@ -565,6 +565,8 @@ rename or a reshape, never a migration. But S4.6–4.7, S4.9, S4.10, S6.1 and S7
   recorded, because only answers are.
   - Practice for 10: ten questions in `questions` from the start, `total` 10.
   - Practice endless: one question; after its check, two; `total` nil.
+  - Practice endless when the pool runs dry: after the check, still one, so no next and *See results*, as the JS
+    (`quiz-run.js:124`). `anEndlessRunHasANextOnlyOnceItIsDrawn` fails if every endless run has a next.
 - **Alternatives.**
   - (a) Draw every question when it is reached, a set length too. A pool that gives 7 then reads "of 10", and a
     *Next* can lead to Results.
