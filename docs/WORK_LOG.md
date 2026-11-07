@@ -14,8 +14,8 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
   (D4). Checklist rule 32 carries D5 to every engine.
 - **`max` now holds all of Wave 1.** Mahmūz's last fix round had been left off at the first merge; it is in now.
 - **The merge windows run again**, at about 12:30 and 6:30.
-- **Wave 2 is set up and paused**: fifteen worktrees made from `max` (or made by the unit each waits for) and every
-  brief written. No agent runs until you say go.
+- **Wave 2 is set up and paused**: fifteen units, every brief written. Twelve worktrees are made from `max`; the
+  other three are made by the unit each waits for. No agent runs until you say go.
 
 ## 2026-11-05 — Wave 1
 
