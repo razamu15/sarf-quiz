@@ -6,6 +6,8 @@
 import Foundation
 import SarfCore
 import Testing
+// CHOICE: SarfQuiz's internal inits, reached through @testable import, so each answer
+// is a typed value rather than hand-written JSON.
 @testable import SarfQuiz
 
 /// Three answered questions: a parse card, a which-noun choice and a written word.

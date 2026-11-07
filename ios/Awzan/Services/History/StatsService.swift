@@ -34,6 +34,8 @@ import SwiftData
     ///
     /// Used by: Home's stat strip, Results' streak line.
     func dayStreak(asOf now: Date) throws -> Int {
+        // CHOICE: a local day is keyed by the instant it starts, `calendar.startOfDay(for:)`,
+        // not by its year, month and day.
         let answeredDays = Set(try context.fetch(FetchDescriptor<SavedVerdict>()).map {
             calendar.startOfDay(for: $0.answeredAt)
         })
@@ -109,6 +111,8 @@ import SwiftData
             sortBy: [SortDescriptor(\.startedAt, order: .reverse)])
         latest.fetchLimit = 1
         guard let session = try context.fetch(latest).first else { return nil }
+        // CHOICE: read back through `SessionKind`, the one reader of a stored kind; an id
+        // fetched as a drill's that isn't one stops the app.
         guard case .preset(let drill) = SessionKind(rawValue: session.sessionKind) else {
             preconditionFailure("\(session.sessionKind) was fetched as a drill's id")
         }
@@ -123,6 +127,8 @@ import SwiftData
         try context.fetchCount(FetchDescriptor<SavedVerdict>())
     }
 
+    // CHOICE: a step is a calendar day from the start of today, not 86 400 s, so a
+    // day the clocks change is still one day.
     /// The start of the local day `offset` days from `now`'s: 0 today, -1 yesterday.
     ///
     /// Used by: dayStreak, answersThisWeek.

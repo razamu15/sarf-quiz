@@ -69,7 +69,8 @@ import SwiftData
     ///
     /// Used by: More's Delete my history.
     func deleteAllHistory() throws {
-        // One by one: the store's batch delete can't clear the links between the records.
+        // CHOICE: deleted record by record. The batch delete, `delete(model:)`, throws
+        // on the links between these records.
         for verdict in try context.fetch(FetchDescriptor<SavedVerdict>()) {
             context.delete(verdict)
         }
