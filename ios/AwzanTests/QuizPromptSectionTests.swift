@@ -1,4 +1,4 @@
-// The prompt section draws, for each prompt kind at each size, the card that kind maps to.
+// The prompt section draws, for each prompt kind at each size, the card that kind maps to, from its own view.
 
 import SarfCore
 import SarfQuiz
@@ -19,6 +19,20 @@ struct QuizPromptSectionTests {
         let drawn = try RenderedView(section.frame(width: 360))
         let card = try RenderedView(PromptCard(content, size: section.size).frame(width: 360))
         return try drawn.difference(from: card).area == 0
+    }
+
+    // CHOICE: a word and a derived word draw one layout, so no drawing tells their two
+    // views apart. Which view the switch picked is read off the section's body instead.
+
+    /// Whether the section's body holds a view of this type, searched for through the
+    /// values the body stores.
+    ///
+    /// Used by: aWordAndADerivedWordAreDrawnByTheirOwnViews.
+    private func holds<Card: View>(_ section: QuizPromptSection, _ card: Card.Type) -> Bool {
+        func search(_ value: Any) -> Bool {
+            value is Card || Mirror(reflecting: value).children.contains { search($0.value) }
+        }
+        return search(section.body)
     }
 
     @Test func aWordPromptDrawsTheWordCard() throws {
@@ -77,6 +91,19 @@ struct QuizPromptSectionTests {
                 prompt: .derivedWord(text: "اِسْتِظْلَال", gloss: "to seek shade"), wordSpec: wordSpec, size: size)
             #expect(try drawsTheCard(section, .derivedWord(text: "اِسْتِظْلَال", gloss: "“to seek shade”")), "\(size)")
         }
+    }
+
+    /// The two look-alike cards each come from their own kind's view.
+    @Test func aWordAndADerivedWordAreDrawnByTheirOwnViews() throws {
+        let cell = try QuizPromptWords.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
+        let noun = try QuizPromptWords.wordSpec("ظلل", .x, .derivedNoun(type: .masdar))
+        let word = QuizPromptSection(prompt: .word(text: "تَنْصُرُ", gloss: "to help"), wordSpec: cell, size: .full)
+        let derivedWord = QuizPromptSection(
+            prompt: .derivedWord(text: "اِسْتِظْلَال", gloss: "to seek shade"), wordSpec: noun, size: .full)
+        #expect(holds(word, QuizWordPrompt.self))
+        #expect(!holds(word, QuizDerivedWordPrompt.self))
+        #expect(holds(derivedWord, QuizDerivedWordPrompt.self))
+        #expect(!holds(derivedWord, QuizWordPrompt.self))
     }
 
     /// The comparison sees a one-word change, so a match above means something.
