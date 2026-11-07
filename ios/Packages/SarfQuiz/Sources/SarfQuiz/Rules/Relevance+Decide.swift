@@ -3,6 +3,7 @@
 extension Relevance {
     /// What this pool is worth asking: its parse rows or kinds of question, live
     /// or retired. A row in `droppedForSession` is retired with noWordFitsEveryRow.
+    /// Only a live row of a parse session can be dropped; dropping any other stops.
     ///
     ///     sound verbs · I, II, X · madi, mudari · malum, majhul · raf, parsed
     ///       nothing dropped   live form · tense · voice · doer    retired mood, with its sentence
