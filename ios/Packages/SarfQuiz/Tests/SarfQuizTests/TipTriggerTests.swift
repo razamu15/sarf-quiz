@@ -1,0 +1,213 @@
+// Each kind of trigger, firing and silent, on a wrong verdict of a real word.
+//
+// What each case tests is the JS's `when` of the tips that use it
+// (web-prototype/js/tips/tips.js).
+
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+private typealias Samples = QuestionSamples
+
+@Suite("Tip triggers")
+struct TipTriggerTests {
+    /// The parse sample, تَنْصُرُ: present active marfūʿ, she.
+    private let card: Question
+
+    init() throws {
+        card = try Samples.parseCard()
+    }
+
+    @Test func alwaysFiresOnAnyMiss() {
+        #expect(TipTrigger.always.fires(on: Self.keys(.form, picked: [.form(.iii)], wanted: [.form(.i)]), in: card))
+    }
+
+    @Test func missedNeedsTheKeyRightAndUnpicked() {
+        let trigger = TipTrigger.missed(.tense(.mudari))
+        #expect(trigger.fires(on: Self.keys(.tense, picked: [.tense(.madi)], wanted: [.tense(.mudari)]), in: card))
+        #expect(!trigger.fires(on: Self.keys(.tense, picked: [.tense(.mudari)], wanted: [.tense(.madi)]), in: card))
+        #expect(!trigger.fires(on: Self.keys(.tense, picked: [.tense(.amr)], wanted: [.tense(.madi)]), in: card))
+    }
+
+    @Test func wantedNeedsTheKeyRightPickedOrNot() {
+        let trigger = TipTrigger.wanted(.irabState(.jazm))
+        let nasbForJazm = Self.keys(.mood, picked: [.irabState(.nasb)], wanted: [.irabState(.jazm)])
+        #expect(trigger.fires(on: nasbForJazm, in: card))
+        let halfOfBoth = Self.keys(.mood, picked: [.irabState(.jazm)], wanted: [.irabState(.nasb), .irabState(.jazm)])
+        #expect(trigger.fires(on: halfOfBoth, in: card))
+        #expect(!trigger.fires(on: Self.keys(.mood, picked: [.irabState(.jazm)], wanted: [.irabState(.raf)]), in: card))
+    }
+
+    @Test func pickedWronglyNeedsTheKeyPickedAndNotRight() {
+        let trigger = TipTrigger.pickedWrongly(.irabState(.raf))
+        #expect(trigger.fires(on: Self.keys(.mood, picked: [.irabState(.raf)], wanted: [.irabState(.nasb)]), in: card))
+        let rafWasRight = Self.keys(.mood, picked: [.irabState(.raf), .irabState(.nasb)], wanted: [.irabState(.raf)])
+        #expect(!trigger.fires(on: rafWasRight, in: card))
+        #expect(!trigger.fires(on: Self.keys(.mood, picked: [.irabState(.jazm)], wanted: [.irabState(.nasb)]), in: card))
+    }
+
+    /// هِيَ for أَنْتَ and أَنْتَ for هِيَ both fire; هُوَ for either does not.
+    @Test func confusedFiresEitherWayRound() {
+        let trigger = TipTrigger.confused(.pronounSlot(.p3fs), .pronounSlot(.p2ms))
+        #expect(trigger.fires(on: Self.keys(.doer, picked: [.pronounSlot(.p3fs)], wanted: [.pronounSlot(.p2ms)]), in: card))
+        #expect(trigger.fires(on: Self.keys(.doer, picked: [.pronounSlot(.p2ms)], wanted: [.pronounSlot(.p3fs)]), in: card))
+        #expect(!trigger.fires(on: Self.keys(.doer, picked: [.pronounSlot(.p3ms)], wanted: [.pronounSlot(.p3fs)]), in: card))
+    }
+
+    @Test func touchesFiresOnAKeyPickedOrRight() {
+        let trigger = TipTrigger.touches([.pronounSlot(.p3fp), .pronounSlot(.p2fp)])
+        #expect(trigger.fires(on: Self.keys(.doer, picked: [.pronounSlot(.p3fp)], wanted: [.pronounSlot(.p3ms)]), in: card))
+        #expect(trigger.fires(on: Self.keys(.doer, picked: [.pronounSlot(.p3ms)], wanted: [.pronounSlot(.p2fp)]), in: card))
+        #expect(!trigger.fires(on: Self.keys(.doer, picked: [.pronounSlot(.p3ms)], wanted: [.pronounSlot(.p3fs)]), in: card))
+    }
+
+    /// On تَنْصُرُ, a muḍāriʿ: maʿrūf picked for majhūl fires only the muḍāriʿ's
+    /// trigger, and the opposite pick neither.
+    @Test func pickedOnTenseReadsTheWordsTense() {
+        let malumForMajhul = Self.keys(.voice, picked: [.voice(.malum)], wanted: [.voice(.majhul)])
+        let onMudari = TipTrigger.pickedOnTense(.mudari, picked: .voice(.malum), wanted: .voice(.majhul))
+        let onMadi = TipTrigger.pickedOnTense(.madi, picked: .voice(.malum), wanted: .voice(.majhul))
+        #expect(onMudari.fires(on: malumForMajhul, in: card))
+        #expect(!onMadi.fires(on: malumForMajhul, in: card))
+        let majhulForMalum = Self.keys(.voice, picked: [.voice(.majhul)], wanted: [.voice(.malum)])
+        #expect(!onMudari.fires(on: majhulForMalum, in: card))
+    }
+
+    @Test func severalRightCountsTheRightKeys() {
+        let both = Self.keys(.voice, picked: [.voice(.malum)], wanted: [.voice(.malum), .voice(.majhul)])
+        #expect(TipTrigger.severalRight.fires(on: both, in: card))
+        #expect(!TipTrigger.severalRight.fires(on: Self.keys(.voice, picked: [], wanted: [.voice(.malum)]), in: card))
+    }
+
+    /// One of هِيَ and أَنْتَ fires; both and a wrong one does not, nor a miss with
+    /// one right answer.
+    @Test func severalRightFewerPickedNeedsFewerPicksThanRightKeys() {
+        let trigger = TipTrigger.severalRightFewerPicked
+        let wanted: [OptionKey] = [.pronounSlot(.p3fs), .pronounSlot(.p2ms)]
+        #expect(trigger.fires(on: Self.keys(.doer, picked: [.pronounSlot(.p3fs)], wanted: wanted), in: card))
+        let tooMany: [OptionKey] = [.pronounSlot(.p3fs), .pronounSlot(.p2ms), .pronounSlot(.p3ms)]
+        #expect(!trigger.fires(on: Self.keys(.doer, picked: tooMany, wanted: wanted), in: card))
+        #expect(!trigger.fires(on: Self.keys(.doer, picked: [], wanted: [.pronounSlot(.p3fs)]), in: card))
+    }
+
+    /// يَنْصُرْنَ, 3fp, wants mabnī; تَنْصُرُ, 3fs, is not on the slots.
+    @Test func wantedOnSlotsReadsTheWordsSlot() throws {
+        let trigger = TipTrigger.wantedOnSlots(.irabState(.mabni), [.p3fp, .p2fp])
+        let mabniMissed = Self.keys(.mood, picked: [.irabState(.raf)], wanted: [.irabState(.mabni)])
+        #expect(trigger.fires(on: mabniMissed, in: try Self.card(drawnAt: .p3fp)))
+        #expect(!trigger.fires(on: mabniMissed, in: card))
+        let rafMissed = Self.keys(.mood, picked: [.irabState(.mabni)], wanted: [.irabState(.raf)])
+        #expect(!trigger.fires(on: rafMissed, in: try Self.card(drawnAt: .p3fp)))
+    }
+
+    /// The meaning sample's word is manṣūb; the parse sample's is marfūʿ; a
+    /// derived noun has no mood.
+    @Test func drawnInMoodsReadsTheWordsMood() throws {
+        let trigger = TipTrigger.drawnInMoods([.nasb, .jazm])
+        let miss = Self.keys(.fromMeaning, picked: [.word("تَنْصُرْ")], wanted: [.word("تُنْصَرَ")])
+        #expect(trigger.fires(on: miss, in: try Samples.fromMeaning()))
+        #expect(!trigger.fires(on: miss, in: card))
+        #expect(!trigger.fires(on: miss, in: try Samples.derivedPick()))
+    }
+
+    @Test func sameLettersOtherVowelsComparesTheWordPickedOrTyped() throws {
+        let trigger = TipTrigger.sameLettersOtherVowels
+        let pick = try Samples.derivedPick()
+        let nearMiss = Self.keys(.derivedPick, picked: [.word("مُسْتَخْرِج")], wanted: [.word("مُسْتَخْرَج")])
+        #expect(trigger.fires(on: nearMiss, in: pick))
+        let farMiss = Self.keys(.derivedPick, picked: [.word("مُخْرَج")], wanted: [.word("مُسْتَخْرَج")])
+        #expect(!trigger.fires(on: farMiss, in: pick))
+        #expect(!trigger.fires(on: Self.keys(.derivedPick, picked: [], wanted: [.word("مُسْتَخْرَج")]), in: pick))
+        // The right word itself, picked first beside another, is no near miss.
+        let rightAndAnother = Self.keys(.derivedPick, picked: [.word("مُسْتَخْرَج"), .word("مُخْرَج")],
+                                        wanted: [.word("مُسْتَخْرَج")])
+        #expect(!trigger.fires(on: rightAndAnother, in: pick))
+        let produce = try Samples.produce()
+        #expect(trigger.fires(on: Self.typed("يَنْصُرُ", divergeAt: 3), in: produce))
+        #expect(!trigger.fires(on: Self.typed("يَكْتُبَ", divergeAt: 1), in: produce))
+        // Every mark off is still the same letters.
+        #expect(trigger.fires(on: Self.typed("ينصر", divergeAt: 0), in: produce))
+        // Two runs of marks alone share no letters.
+        let marksAlone = Self.keys(.derivedPick, picked: [.word("\u{064E}")], wanted: [.word("\u{064F}")])
+        #expect(!trigger.fires(on: marksAlone, in: pick))
+    }
+
+    /// The tanwīns, the vowels, the shadda, the sukūn and the superscript alif are
+    /// all marks, so words that differ only in them have the same letters.
+    @Test func everyTashkeelMarkIsTakenOff() throws {
+        let pick = try Samples.derivedPick()
+        let pairs = [("كِتَابً", "كِتَابٌ"), ("كِتَابٍ", "كِتَابُ"), ("مُدَّ", "مُدْ"), ("عَلَىٰ", "عَلَى")]
+        for (picked, wanted) in pairs {
+            let miss = Self.keys(.derivedPick, picked: [.word(picked)], wanted: [.word(wanted)])
+            #expect(TipTrigger.sameLettersOtherVowels.fires(on: miss, in: pick), "\(picked) · \(wanted)")
+        }
+    }
+
+    @Test func otherLettersIsTheTypedWordsLettersDiffering() throws {
+        let produce = try Samples.produce()
+        #expect(TipTrigger.otherLetters.fires(on: Self.typed("يَكْتُبَ", divergeAt: 1), in: produce))
+        #expect(TipTrigger.otherLetters.fires(on: Self.typed("يَنْصُ", divergeAt: 3), in: produce))
+        #expect(!TipTrigger.otherLetters.fires(on: Self.typed("يُنْصُرَ", divergeAt: 0), in: produce))
+    }
+
+    /// يَنْصُرَ has four letters, so the last is at 3.
+    @Test func divergesAtLastLetterCountsLettersWithTheirMarks() throws {
+        let produce = try Samples.produce()
+        #expect(TipTrigger.divergesAtLastLetter.fires(on: Self.typed("يَنْصُرُ", divergeAt: 3), in: produce))
+        #expect(!TipTrigger.divergesAtLastLetter.fires(on: Self.typed("يَنْصَرَ", divergeAt: 2), in: produce))
+        #expect(!TipTrigger.divergesAtLastLetter.fires(on: Self.typed("يَنْصُرَ", divergeAt: nil), in: produce))
+    }
+
+    // The iOS simulator has no exit tests, so these run only under `swift test` on the Mac.
+    #if os(macOS)
+    /// A trigger on keys read against a typed word is a mistake in the table,
+    /// and stops.
+    @Test func aKeyTriggerOnATypedWordStops() async {
+        await #expect(processExitsWith: .failure) {
+            _ = TipTrigger.missed(.tense(.mudari)).fires(on: Self.typed("يَنْصُرُ", divergeAt: 3), in: try Samples.produce())
+        }
+    }
+
+    @Test func aTypedTriggerOnKeysStops() async {
+        await #expect(processExitsWith: .failure) {
+            let miss = Self.keys(.tense, picked: [.tense(.madi)], wanted: [.tense(.mudari)])
+            _ = TipTrigger.divergesAtLastLetter.fires(on: miss, in: try Samples.parseCard())
+        }
+    }
+
+    @Test func comparingTheLettersOfChipsStops() async {
+        await #expect(processExitsWith: .failure) {
+            let miss = Self.keys(.tense, picked: [.tense(.madi)], wanted: [.tense(.mudari)])
+            _ = TipTrigger.sameLettersOtherVowels.fires(on: miss, in: try Samples.parseCard())
+        }
+    }
+    #endif
+
+    // MARK: Building the verdicts
+
+    /// Used by: the tests above.
+    private static func keys(_ category: JudgementCategory, picked: [OptionKey], wanted: [OptionKey]) -> Confusion {
+        .keys(category: category, picked: picked, wanted: wanted)
+    }
+
+    /// A typed miss of the produce sample's يَنْصُرَ.
+    ///
+    /// Used by: the tests above.
+    private static func typed(_ text: String, divergeAt: Int?) -> Confusion {
+        .typed(category: .produce, text: text, acceptedWord: "يَنْصُرَ", divergeAt: divergeAt)
+    }
+
+    /// The parse sample as if drawn at another slot of the same chart. A trigger
+    /// reads only the word drawn.
+    ///
+    /// Used by: wantedOnSlotsReadsTheWordsSlot().
+    private static func card(drawnAt slot: PronounSlot) throws -> Question {
+        let sample = try Samples.parseCard()
+        let root = try #require(try LexiconService.load().root(forKey: sample.wordSpec.rootKey))
+        let shape = try #require(sample.wordSpec.shape)
+        return Question(category: sample.category,
+                        wordSpec: WordSpec(root: root, form: sample.wordSpec.form,
+                                           position: .chartCell(shape: shape, slot: slot)),
+                        prompt: sample.prompt, response: sample.response, feedback: sample.feedback)
+    }
+}
