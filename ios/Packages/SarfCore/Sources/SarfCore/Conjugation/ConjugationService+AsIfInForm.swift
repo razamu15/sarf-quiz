@@ -33,11 +33,14 @@ extension ConjugationService {
     ///
     ///     خرج (I, II, IV, V, X)  as if in Form III  →  خرج (I, II, III, IV, V, X)
     ///
-    /// Used by: derivedNoun(_:asIfInForm:type:).
+    /// Used by: derivedNoun(_:asIfInForm:type:), its tests (the made-up form's
+    /// facts, and the stop on a form the root is used in).
     static func root(_ root: Root, asIfInForm form: VerbForm) -> Root {
         precondition(root.forms[form] == nil, "\(root.key) is used in Form \(form.rawValue); ask for its own noun")
         var forms = root.forms
-        // The made-up form has no meaning, so its gloss is empty. Nothing reads it.
+        // ACCEPTED TRADE-OFF: RootForm needs a gloss and the made-up form has no
+        // meaning, so its gloss is "". Only derivedNoun reads this root, and no
+        // noun reads a gloss; a caller that shows meanings must not be handed it.
         forms[form] = RootForm(bab: nil, isTransitive: true, masdar: nil, faaDrops: nil, gloss: "", english: nil)
         return Root(radicals: root.radicals, verbType: root.verbType, forms: forms)
     }
