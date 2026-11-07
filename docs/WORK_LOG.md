@@ -7,6 +7,16 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-07 — Wave 1 into `max`; Wave 2 set up
+
+- **You read** the three skeletons, the R2 files and the ledger, and decided: engines keep naming sālim's tables (D5);
+  the skeletons stand as written, every default included (D6); no veto on rows 1–46 (D7). Fix rounds stop at three
+  (D4). Checklist rule 32 carries D5 to every engine.
+- **`max` now holds all of Wave 1.** Mahmūz's last fix round had been left off at the first merge; it is in now.
+- **The merge windows run again**, at about 12:30 and 6:30.
+- **Wave 2 is set up and paused**: fifteen worktrees made from `max` (or made by the unit each waits for) and every
+  brief written. No agent runs until you say go.
+
 ## 2026-11-05 — Wave 1
 
 - **Ten units and two skeletons built in parallel**, each written, checked with deliberate breaks, fixed and
