@@ -177,11 +177,99 @@ timed on the simulator or a phone; the simulator numbers on the page are S3.1's.
 test file uses `@testable import`. A headless check needs a test target that imports SarfQuiz plainly, which is a
 change to `Package.swift`, a shared file. The app is the first plain client, so S5.2–5.3's first build is the first
 check. This gap is the whole package's, not only this unit's.
+**Named by the checker after the last round (ledger D4).** Three breaks pass every test. N8: the init drops a
+`.questionKinds` relevance's retired rules, because no test reads a retired kind back (finding 18). N10: `isEmpty`
+reads the pool's word count for a count of questions, because no test has words and zero questions; no setup reaches
+that today (finding 19). P8, in the probe: the guard's timer ignores its limit, and the guard's own test passes five seconds
+slower, with the right answer (finding 20).
+Findings 18 and 19 each have a one-test fix, tested in scratch, under *Checker found*.
 
 ## Checker found
 
-*By the checker. First pass at `53d2fe6`; round 1 recheck at `06e70c5`; round 2 recheck at `eadcaf3`, 2026-11-07. I
-changed no code. Everything below is reported, not fixed.*
+*By the checker. First pass at `53d2fe6`; round 1 recheck at `06e70c5`; round 2 recheck at `eadcaf3`; round 3
+recheck, the last (ledger D4), at `34ad852`, 2026-11-07. I changed no code. Everything below is reported, not fixed.*
+
+### Round 3 recheck, the last, at `34ad852`
+
+**Status before the first break:** `git status --short` was empty. It was empty after every break, and before this
+commit.
+
+**Verdict: ready to merge.** Findings 14 to 17 are fixed. Nothing high or medium is open. Three new breaks, each one
+part over from a fixed one, pass every test: N8, N10 and P8. They are two lows and a nit. This is the last round, so
+under ledger D4 I named each under *Not checked*, with its reason, and the unit merges. **Still open:** findings 18,
+19 and 20, and B13 and B14 as before (named under *Not checked* by the writer).
+
+| # | severity | finding | final state |
+|---|---|---|---|
+| 1–13 | | the earlier findings | as in the round 2 table below: 1–7 and 9–13 **fixed**, 8 **answered** (the owner's) |
+| 14 | low | gate 2: a count of one word is never tested; N5 passes | **fixed**: `aCountOfOneWordIsNotEmpty` catches N5 |
+| 15 | low | gate 2: a count's unit is read back only as `.words`; N6 passes | **fixed**: `aCountWithWordsIsNotEmpty` reads `.questions(423)` back, and catches N6 |
+| 16 | low | the page's hang guard is untested itself; P5 passes | **fixed**: the page plans the guard's own test. In the writer's `probe-round3` it catches P5, and P5 with P3 |
+| 17 | nit | `aCountOfOneQuestionIsNotEmpty`'s doc says "one verb" | **fixed**: "the summary holds one cell" |
+| 18 | low (new) | gate 2: a count's retired kinds are never read back; N8 passes | **open**, named under *Not checked* |
+| 19 | low (new) | gate 2: `isEmpty`'s second half is tested in the words unit only; N10 passes | **open**, named under *Not checked* |
+| 20 | nit (new) | the guard's limit is not pinned; P8 passes, five seconds slower | **open**, named under *Not checked* |
+
+**18. Low, gate 2: a count's retired kinds are never read back.** `aCountKeepsWhatItWasMadeWith` reads the whole
+relevance back, but only the first-open parse card's. Every `.questionKinds` relevance in the tests has `retired: []`,
+and is read back only through `liveCategories`. With the init dropping a `.questionKinds` relevance's retired rules
+(N8), all 211 tests pass. A real setup reaches it: sound verbs in Form I, as derived nouns, retire "Which form it is
+from". `word-pool.js` and `relevance.js` find 63 nouns, two kinds live and 126 questions. The setup bar would lose its
+"only one form selected" line. This is finding 15's gap in the next field. The fix, tested in a scratch copy of
+`34ad852`: make that count, and expect `counted.relevance` to equal the relevance it was made with. It passes clean (213
+tests, with finding 19's) and fails with N8.
+
+**19. Low, gate 2: a count of questions with words and nothing to ask is never tested.** Finding 1's test,
+`aCountOfWordsThatAsksNothingIsEmpty`, counts in words. With `isEmpty` reading `pool.wordCount == 0` for `.questions`
+only (N10), all 211 tests pass. It costs nothing today. I ran all 68 one-form, one-type derived pools through
+`word-pool.js`: each has at least two noun types, so each asks something, and Write the word and meaning never retire.
+But the doc says "or nothing in it is worth asking" for both units. The fix, tested in the same copy: 63 nouns, every
+kind retired, `.questions(0)`, expected empty. It fails with N10.
+
+**20. Nit: the guard's limit is not pinned.** In a copy of the writer's `probe-round3`, I made the guard's timer sleep
+five seconds whatever limit it is given (P8). All seven tests pass. The guard's own test takes 5.06 s instead of
+0.11 s, and still answers false. So the cost is test time, never a lost recount. I ask for no test.
+
+**Gate 2, round 3, one break at a time.** The N breaks were made in the worktree, tested with `swift test` on
+SarfQuiz, and put back with `git checkout --`, each checked against a copy with `filecmp`. The P breaks were made in
+copies of the writer's `probe-round3`, each with an outer bound of 240 s. The runners and every log are in
+`/private/tmp/claude-501/-Users-saad-Desktop-sarf-quiz-app/9607a014-bca3-4a76-9b6a-f35fff3915d8/scratchpad/skeleton-recount/round3/`
+(`breaks.py`, `probe-breaks.py`, `fix-check.py`, `pool-derived-i.mjs`, `derived-min-kinds.mjs`, one `.log` per
+break). The app tests had finished before the first break.
+
+| # | break | caught by |
+|---|---|---|
+| N5 again | `isEmpty` is `count < 2` for `.words` only | `aCountOfOneWordIsNotEmpty` |
+| N6 again | the init stores a `.questions(n)` count as `.words(n)` | `aCountWithWordsIsNotEmpty`: "`.words(423)` == `.questions(423)`" |
+| N2 again | `isEmpty` is `count < 2` | `aCountOfOneQuestionIsNotEmpty`, `aCountOfOneWordIsNotEmpty` |
+| P5 again | `ended(_:within:)` answers true when its limit runs out | `aRecountNeverLetThroughHasNotEnded` |
+| P5 with P3 | that, and one continuation per plan | `aRecountNeverLetThroughHasNotEnded`. `twoRecountsOfOnePlanBothEnd` still passes, after 5.3 s |
+| P3 again | one continuation per plan | `twoRecountsOfOnePlanBothEnd` fails after 5.3 s: `ended(first)` is false |
+| N8, new | the init drops a `.questionKinds` relevance's retired rules | **nothing**: finding 18 |
+| N9, new | the init stores a `.words(n)` count as `.questions(n)` | `aCountKeepsWhatItWasMadeWith`, `aCountComesBackFromAnotherTask` |
+| N10, new | `isEmpty` for `.questions` is `pool.wordCount == 0` | **nothing**: finding 19 |
+| P9, new | `letThrough` no longer marks its plan let through, so a recount that starts after it waits forever | `olderLandingLateIsDropped`, both cases, and `twoRecountsOfOnePlanBothEnd`: each fails after 5.2 s (`ended(newer)`, `ended(back)` false). The guard catches a second kind of lost recount |
+| P8, new | the guard's timer sleeps five seconds whatever limit it is given | **nothing**: finding 20 |
+
+**Gates, re-run by the checker at `34ad852`:**
+
+- **SarfQuiz:** 211 tests in 34 suites passed, with the base's one known issue (`FixtureTests`). No `warning:` lines.
+  `5cfe079` alone, exported to scratch and built cold: 210 tests in 34 suites. Both match the card.
+- **SarfCore:** 362 tests in 75 suites passed, with the base's one known issue. No `warning:` lines.
+- **App:** `agent-app-test.sh`: 437 tests in 63 suites passed, `** TEST SUCCEEDED **`, no `warning:` lines. The log is
+  `app-test.log` in the round 3 scratch folder above.
+- **JS:** `smoke.mjs` 502 passed, 0 failed. `export-content.mjs --check` says up to date. No JS changed.
+- **Gate 6:** `unit-files.sh <worktree> d7e102e` lists the same six files, and there is no `wiring:` commit. The
+  round's five commits touch only `CountedSetupTests.swift` (`5cfe079`, `f85bb10`, `d6376ef`), the page (`2cfefd1`)
+  and the card. Each is one idea, in reading order, with the trailer.
+- **The probe:** the writer's `probe-round3`, copied to scratch, passes its seven tests with the one known issue it
+  builds in. Only the guard's own test waits for its sleep (0.11 s; the rest 0.001 s), as section e says. The page's
+  section e, its planned tests and decision 9 match the probe.
+- **The card matches the diff:** 11 and 3 tests, 197 + 14 = 211; sixteen breaks of the writer's own, each in its
+  table; the round 3 probe table as I ran it.
+- **Checklist, on this round's diff:** 19 (the new test's doc; `firstOpenCells`' `Used by:` names it), 20 (no plan or
+  decision ids), 21 (finding 17; each "made by hand" note is one line), 24, 25 (findings 18–20), 27 and 28 (files
+  staged by name, each commit its own file). The rest are as in the first pass.
 
 ### Round 2 recheck, at `eadcaf3`
 
