@@ -18,7 +18,7 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 - **Two skeletons to read:** question builders and quiz run. The tracker lists the decisions to read first, and the
   questions the cards leave for you.
 - **Walkthrough 1 can start**, now that grading is in.
-- **The live-recount skeleton** was in its last fix round when the usage limit stopped it again. It resumes.
+- **The live-recount skeleton** passed its last fix round after the others, and was merged later the same evening.
 
 ## 2026-11-07 (noon) — Wave 2 paused by the usage limit, then resumed
 

@@ -4,13 +4,13 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-**Three skeletons to read**; two are on `max`. Read section f of each first. The units that build on them start in Wave 3.
+**Three skeletons to read**, all on `max`. Read section f of each first. The units that build on them start in Wave 3.
 
 | Read | Where | First |
 |---|---|---|
 | Question builders | `docs/max/skeletons/question-builders.md` | Decisions 6–8. Decision 7 keeps Form I as a wrong form for a root with no Form I, which goes against `IOS_PORT_PLAN.md:447`. Decision 8 lets a parse sheet list every reading the card grades right: up to six, twelve at most. The alternative is only the doer's, three at most. |
 | Quiz run | `docs/max/skeletons/quiz-run.md` | Decisions 1, 3, 6 and 7. **Decision 7 replaces a default you approved (D6):** a parse row is dropped only where the JS gives up, not at the first failed draw. Decision 6 makes a repeat the same kind about the same cell. Decision 1 adds `.macOS(.v14)` to SarfQuiz's `Package.swift` (merged as its wiring). |
-| Live recount | `.claude/worktrees/u-skeleton-recount/docs/max/skeletons/live-recount.md` (on `max` at the next merge) | Decisions 2, 5, 6 and 11. **Decision 11 changes a default you approved (D6):** the "Nothing — widen the selection" line follows the count being empty, not the live kinds. Decision 7 runs the first count on the main thread at launch, about 3 ms. |
+| Live recount | `docs/max/skeletons/live-recount.md` | Decisions 2, 5, 6 and 11. **Decision 11 changes a default you approved (D6):** the "Nothing — widen the selection" line follows the count being empty, not the live kinds. Decision 7 runs the first count on the main thread at launch, about 3 ms. |
 
 **Walkthrough 1 can start.** Grading is in. The names check opens it: `docs/max/walkthroughs/wave-1-names.md`.
 
@@ -64,9 +64,7 @@ All ten units and both skeletons are on `max`. You read the three skeletons and 
 Gates on `max` (2026-11-07): SarfCore 362 tests, SarfQuiz 176, the app 437, JS smoke 502 / 502, the corpus up to
 date. Sālim, mahmūz, muḍāʿaf and ajwaf come from their engines; mithāl and nāqiṣ still come from the corpus.
 
-## Wave 2 · The quiz core — merged 2026-11-07, but for the live recount
-
-The live-recount skeleton passed its last check after the merge. It goes onto `max` at the next window.
+## Wave 2 · The quiz core — merged 2026-11-07
 
 Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `max` at `7266046`. The three
 marked "after" make theirs from the unit they wait for.
@@ -82,14 +80,14 @@ marked "after" make theirs from the unit they wait for.
 | S3.3 | `s3-3` | relevance | S3.2 | merged 2026-11-07 |
 | S2.2–2.3 | `s2-2-2-3` | Question, Answer and grading | — | merged 2026-11-07 |
 | S5.1 | `s5-1` | the Practice draft | — | merged 2026-11-07 |
-| Skeleton: recount | `skeleton-recount` | the live recount (S5.2) | S5.1 | passed; merges at the next window |
+| Skeleton: recount | `skeleton-recount` | the live recount (S5.2) | S5.1 | merged 2026-11-07 |
 | S7.1 + 7.3 | `s7-1-7-3` | saved records, stats | — | merged 2026-11-07 |
 | S4.8 | `s4-8` | tips | — | merged 2026-11-07 |
 | S4.11 | `s4-11` | the prompt-card sections | — | merged 2026-11-07 |
 | R2 fix | `r2-d5` | muḍāʿaf names sālim's stems (D5) | — | merged 2026-11-07 |
 | Names | `names-1` | every Wave 1 name side by side, before Walkthrough 1 | — | merged 2026-11-07 |
 
-Gates on `max` (2026-11-07): SarfCore 460 tests, SarfQuiz 437, the app 523, JS smoke 502 / 502, the corpus and
+Gates on `max` (2026-11-07): SarfCore 460 tests, SarfQuiz 451, the app 523, JS smoke 502 / 502, the corpus and
 every generated fixture up to date. Every verb type but lafīf comes from its own engine.
 
 ## Waves 3–5
@@ -113,7 +111,7 @@ every generated fixture up to date. Every verb type but lafīf comes from its ow
 | Saved records | end of Wave 1 | S7.1 + 7.3 | read and approved (D6) |
 | Question-builder shape | end of Wave 2 | S4.2–4.5 | written: `docs/max/skeletons/question-builders.md` |
 | Quiz run | end of Wave 2 | S4.6–4.7 | written: `docs/max/skeletons/quiz-run.md` |
-| Live recount | end of Wave 2 | S5.2–5.3 | `skeleton-recount`, passed; read it on its branch |
+| Live recount | end of Wave 2 | S5.2–5.3 | written: `docs/max/skeletons/live-recount.md` |
 | Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | — |
 
 ## Walkthroughs

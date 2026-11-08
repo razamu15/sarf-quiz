@@ -139,6 +139,11 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `WordPool+Walk.swift` · 70 — Making a pool from a plan: one walk over its verbs, counting every real word and the values they take.
 - `WordPool.swift` · 61 — Every word a plan admits, found in one walk: which verbs, how many words, and the values they take.
 
+**Recount/**
+
+- `CountedSetup.swift` · 55 — One count of a Practice setup: the words its plan admits, what they are worth asking, and how many questions that makes.
+- `SetupCounter.swift` · 31 — What counts a Practice setup: it walks the plan's pool and decides what the pool asks, tied to no actor.
+
 **Rules/**
 
 - `ChartCellFact.swift` · 11 — Which of a pool's chart-cell facts a rule counts.
@@ -400,6 +405,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ChoiceRuleTests.swift` · 49 — The four choice kinds' rules: one pick each, and how many wrong options, as the JS builders count them.
 - `ConfusionTests.swift` · 93 — An answer's wrong verdicts as the tips read them: one per wrong parse row in card order, or the whole question's.
 - `ConjugationServiceDerivedNounsTests.swift` · 61 — The derived nouns a verb makes: in type order, each one the service's, none it doesn't have.
+- `CountedSetupTests.swift` · 228 — A count as the counter will hand it out: its pool, what it asks, how many, the plan it counted, and whether it gives nothing.
 - `DerivedNounSummaryTests.swift` · 18 — A pool's derived nouns, summed up: how many, which kinds, and which forms they come from.
 - `DerivedNounTests.swift` · 17 — A derived noun: which noun it is, and the word.
 - `DrawRequirementTests.swift` · 103 — What a parse row needs of the drawn word: the other voice exists, and another slot is spelt differently.
@@ -457,6 +463,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `SendableTests.swift` · 39 — Every pool and rule value is safe to hand to another thread: the pool and relevance are made off the main one.
 - `SessionKindTests.swift` · 67 — The saved names of what starts a session, and of Home's three drills, typed out.
 - `SessionRecorderTests.swift` · 26 — What a run can tell a recorder, by name, and the recorder that keeps none of it.
+- `SetupCounterTests.swift` · 38 — A counter keeps the lexicon and the service it walks with, and can be handed to another task.
 - `SingleCorrectTests.swift` · 128 — singleCorrect: one right option among wrong ones, each offered once in a shuffled order, answered with one tap.
 - `StandardError.swift` · 16 — What a process an exit test stopped wrote to standard error, as text.
 - `SteppingRandomSource.swift` · 19 — A random source for tests that steps through a fixed sequence, so every run gets the same numbers.
@@ -572,4 +579,4 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `VerdictMarkTests.swift` · 19 — The ✓ and ✕: which symbol each draws, in which colour, and what VoiceOver says.
 - `WeakestCategoryTests.swift` · 92 — The weakest category: the lowest accuracy among the categories with enough answers, compared exactly.
 
-*455 files.*
+*459 files.*
