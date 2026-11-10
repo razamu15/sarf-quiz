@@ -57,6 +57,8 @@ extension QuestionStream {
             // A row with no requirement narrows no draw, so leaving it out lets no word through.
             guard row.drawRequirement != nil else { continue }
             let othersRequirements = live.filter { $0.axis != row.axis }.compactMap(\.drawRequirement)
+            // CHOICE: each probe is one draw, of the pool's 80 tries. A probe that misses
+            // by chance moves on to the next row.
             if pool.draw(meeting: othersRequirements, using: &random) != nil { return row.axis }
         }
         return nil

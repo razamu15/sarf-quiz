@@ -15,6 +15,8 @@ extension QuizRun {
         switch (currentQuestion.response, submission) {
         case (.choice(let selectionRule, _), .choice(let picked)):
             submission = .choice(picked: picking(key, by: selectionRule, in: picked))
+        // CHOICE: a submission in another mode than its question's stops with its own
+        // message. No intent makes one, but the switch names every pair.
         case (.choice, .typed), (.choice, .parse):
             preconditionFailure("the submission is not in the choice question's mode: \(submission)")
         case (.typed, _), (.parse, _):
@@ -39,6 +41,7 @@ extension QuizRun {
             // written one way: with no entry, as before its first tap.
             picked[axis] = rowPicked.isEmpty ? nil : rowPicked
             submission = .parse(picked: picked)
+        // CHOICE: a submission in another mode stops with its own message, as in pick(_:).
         case (.parse, .choice), (.parse, .typed):
             preconditionFailure("the submission is not in the parse card's mode: \(submission)")
         case (.choice, _), (.typed, _):
@@ -54,6 +57,7 @@ extension QuizRun {
         switch (currentQuestion.response, submission) {
         case (.typed, .typed):
             submission = .typed(text: text)
+        // CHOICE: a submission in another mode stops with its own message, as in pick(_:).
         case (.typed, .choice), (.typed, .parse):
             preconditionFailure("the submission is not in the typed question's mode: \(submission)")
         case (.choice, _), (.parse, _):
