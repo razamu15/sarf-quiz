@@ -106,6 +106,21 @@ struct ParseReadingsTests {
         #expect(try readings(of: yuktabu, in: formIAloneBothVoices) == ["he is being written / will be written"])
     }
 
+    /// A Tense row the card doesn't ask keeps the drawn tense: تَكَاتَبُوا is past
+    /// هُمْ and command أَنْتُمْ, but in a pool of the past alone a doer row of
+    /// هُمْ ✓ أَنْتُمْ ✓ reads it as past alone. No row a rule builds does this.
+    @Test func aTenseRowTheCardDoesNotAskAddsNoReading() throws {
+        let takatabu = try drawn("كتب", .vi, .madi, .malum, nil, .p3mp)
+        let pool = WordPool(plan: parsePlan(tenses: [.madi], voices: [.malum], moods: [.raf], forms: [.vi],
+                                            verbTypes: [.salim]),
+                            lexicon: lexicon, conjugation: conjugation)
+        let doer = AxisRow(axis: .doer, selectionRule: .many, options: [
+            AnswerOption(key: .pronounSlot(.p3mp), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .pronounSlot(.p2mp), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        #expect(parseReadings(of: takatabu, rows: [doer], in: pool) == ["they (m, 3+) wrote to one another"])
+    }
+
     /// A card with no rows reads the drawn cell alone.
     @Test func noRowsReadTheDrawnCellAlone() throws {
         let tansuru = try drawn("نصر", .i, .mudari, .malum, .raf, .p3fs)
