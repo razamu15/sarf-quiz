@@ -147,6 +147,50 @@ struct CountedSetupTests {
         #expect(counted.isEmpty == false)
     }
 
+    /// A count of question kinds keeps what it retired, with its sentence, so
+    /// the setup bar can say why. Sound verbs in Form I, as derived nouns: the
+    /// 63 nouns, two kinds live and 126 questions are what `word-pool.js` and
+    /// `relevance.js` find.
+    @Test func aCountOfQuestionKindsKeepsWhatItRetired() throws {
+        let formI = QuizPlan(
+            quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
+            forms: [.i], verbTypes: [.salim], length: .fixed(10))
+        let nouns = DerivedNounSummary(count: 63, derivedNounTypes: [.ismFail, .ismMaful, .masdar], forms: [.i])
+        let relevance = Relevance.questionKinds(
+            live: QuestionRule.all.filter { [.derivedPick, .derivedKind].contains($0.category) },
+            retired: [RetiredRule(judgementCategory: .derivedForm,
+                                  reason: .fewerThanTwoAnswers("only one form selected"))])
+        let counted = CountedSetup(
+            pool: try pool(formI, holding: .derivedNouns(nouns)),
+            relevance: relevance,
+            questionCount: .questions(126))
+        #expect(counted.relevance == relevance)
+        #expect(counted.relevance.retired == [
+            RetiredRule(judgementCategory: .derivedForm, reason: .fewerThanTwoAnswers("only one form selected")),
+        ])
+        #expect(counted.isEmpty == false)
+    }
+
+    /// Words, but no kind worth asking, give no question in the questions unit
+    /// too. Made by hand: no real setup reaches it.
+    @Test func aCountOfNounsThatAsksNothingIsEmpty() throws {
+        let formI = QuizPlan(
+            quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
+            forms: [.i], verbTypes: [.salim], length: .fixed(10))
+        let oneKind = DerivedNounSummary(count: 63, derivedNounTypes: [.masdar], forms: [.i])
+        let counted = CountedSetup(
+            pool: try pool(formI, holding: .derivedNouns(oneKind)),
+            relevance: .questionKinds(live: [], retired: [
+                RetiredRule(judgementCategory: .derivedPick, reason: .fewerThanTwoAnswers("nothing to choose between")),
+                RetiredRule(judgementCategory: .derivedKind,
+                            reason: .fewerThanTwoAnswers("only one kind of derivative in scope")),
+                RetiredRule(judgementCategory: .derivedForm, reason: .fewerThanTwoAnswers("only one form selected")),
+            ]),
+            questionCount: .questions(0))
+        #expect(counted.pool.wordCount == 63)
+        #expect(counted.isEmpty)
+    }
+
     /// One question is enough to start. Made by hand: the summary holds one
     /// cell; no real setup counts one.
     @Test func aCountOfOneQuestionIsNotEmpty() throws {
