@@ -94,8 +94,15 @@ extension QuizModel {
 extension QuizModel {
     /// Whether the question on screen has been answered.
     ///
-    /// Used by: the card's size, the ask, Check, and every option's look.
+    /// Used by: the card's size, the ask, Check, and every option's look; the Quiz
+    /// screen, which raises the sheet and scrolls to the answers when it turns true.
     var isChecked: Bool { run.currentAnswer != nil }
+
+    /// Which question of the run is on screen, counted from 0.
+    ///
+    /// Used by: the Quiz screen, to start each question scrolled to the top, with
+    /// the answer field focused on a typed one.
+    var questionIndex: Int { run.currentIndex }
 
     /// What the prompt card shows.
     ///

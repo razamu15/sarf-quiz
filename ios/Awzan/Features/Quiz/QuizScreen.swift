@@ -1,0 +1,262 @@
+// The Quiz screen: one question at a time, from the bar to the answer sheet, inside the quiz cover.
+
+import SarfCore
+import SarfQuiz
+import SwiftUI
+
+// CHOICE: once checked, the prompt card is a pinned header, so the answers scroll
+// under it and the word never leaves the screen; before Check it scrolls with them.
+// CHOICE: the peek's model is made when Full table is tapped and dropped when the peek
+// closes, so the chart's words are looked up only when asked for.
+/// One run's questions, one at a time: the bar, the prompt card, the ask, the
+/// answers and Check; once checked, the answer sheet docked at the bottom as an
+/// inset, so the word and its answers stay on screen above it. The sections draw
+/// and the model decides; this puts them in order and holds what only the screen
+/// keeps: the open peek, the Quit alert and the answer field's focus.
+///
+///     ✕  ━━ ━━ ── ── ──  3 of 5
+///     تَنْصُرُ  “to help”
+///     Parse this word · Answer every row.
+///     Form · Tense · ┃ Iʿrāb · Voice · Who the doer can be
+///     [ Check ]
+///
+/// A checked parse card scrolls to its first missed row. The sheet rises in 260ms
+/// and the peek with it; reduced motion drops both.
+///
+/// Used by: QuizCoverScreen, on the cover's quiz page.
+struct QuizScreen: View {
+    /// Made once from the page's run. A replay is a new run, and so a new screen.
+    @State private var model: QuizModel
+    /// The Full table peek while it is open; nil when closed.
+    @State private var peek: QuizPeekModel?
+    @State private var isAskingToQuit = false
+    @FocusState private var isTyping: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// The quiz cover's finish: See results on the last question, and End quiz.
+    private let finish: @MainActor () -> Void
+    /// The quiz cover's quit: ✕, once Quit is confirmed or with nothing answered.
+    private let quit: @MainActor () -> Void
+    /// The two services the peek's model is handed.
+    private let lexicon: LexiconService
+    private let conjugation: ConjugationService
+
+    /// The top of the scrolled content, where each new question starts.
+    private static let topAnchor = "top"
+    /// The answers under the ask, which a checked question scrolls to.
+    private static let answersAnchor = "answers"
+
+    /// Used by: QuizCoverScreen, and the previews below.
+    init(run: QuizRun, finish: @escaping @MainActor () -> Void, quit: @escaping @MainActor () -> Void,
+         lexicon: LexiconService, conjugation: ConjugationService) {
+        _model = State(initialValue: QuizModel(run: run))
+        self.finish = finish
+        self.quit = quit
+        self.lexicon = lexicon
+        self.conjugation = conjugation
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            QuizBarSection(progress: model.barProgress, droppedRows: model.droppedRows,
+                           quit: tapQuit, endQuiz: finish)
+                .padding(.horizontal, Midad.space4)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: Midad.space4,
+                               pinnedViews: model.isChecked ? [.sectionHeaders] : []) {
+                        Section {
+                            if let ask = model.ask {
+                                QuizAskSection(ask: ask)
+                            }
+                            answers
+                                .id(Self.answersAnchor)
+                        } header: {
+                            QuizPromptSection(prompt: model.prompt, wordSpec: model.promptWordSpec,
+                                              size: model.promptCardSize)
+                                .padding(.bottom, Midad.space2)
+                                .background(Midad.ground)
+                                .id(Self.topAnchor)
+                        }
+                    }
+                    .padding(.horizontal, Midad.space4)
+                    .padding(.top, Midad.space2)
+                    .padding(.bottom, Midad.space6)
+                }
+                .scrollDismissesKeyboard(.interactively)
+                .safeAreaInset(edge: .bottom, spacing: 0) { dock }
+                .onChange(of: model.isChecked) { _, isChecked in
+                    if isChecked { showTheAnswer(scrolling: proxy) }
+                }
+                .onChange(of: model.questionIndex, initial: true) { _, _ in
+                    startTheQuestion(scrolling: proxy)
+                }
+            }
+        }
+        .background(Midad.ground)
+        .overlay { peekLayer }
+        .alert(QuizCopy.quitAlertTitle, isPresented: $isAskingToQuit) {
+            Button(QuizCopy.quit, role: .destructive) { quit() }
+            Button(QuizCopy.cancel, role: .cancel) {}
+        }
+        .sensoryFeedback(trigger: model.answerSheet?.isCorrect) { _, isCorrect in
+            isCorrect.map { $0 ? .success : .error }
+        }
+    }
+
+    // MARK: - The regions
+
+    /// The answers, in the question's own mode.
+    ///
+    /// Used by: the body, under the ask.
+    @ViewBuilder
+    private var answers: some View {
+        switch model.answerArea {
+        case .choice(let picking, let options):
+            QuizChoiceAnswers(picking: picking, options: options) { model.tapOption($0) }
+        case .typed(let text, let isCorrect):
+            QuizTypedAnswer(text: text, isCorrect: isCorrect, isFocused: $isTyping,
+                            enter: { model.enterText($0) }, submit: { model.check() })
+        case .parse(let rows):
+            QuizParseAnswers(rows: rows) { model.tapChip($0, in: $1) }
+        }
+    }
+
+    /// What sits at the bottom: Check while there is something to pick or type,
+    /// the answer sheet once checked, nothing for a one-pick question not yet tapped.
+    ///
+    /// Used by: the body, as the scroll view's bottom inset.
+    private var dock: some View {
+        ZStack(alignment: .bottom) {
+            if let sheet = model.answerSheet {
+                QuizAnswerSheetSection(sheet: sheet, openFullTable: openPeek) { continueOn(sheet.continueStep) }
+                    .transition(.move(edge: .bottom))
+            } else {
+                switch model.checkButton {
+                case .hidden:
+                    EmptyView()
+                case .disabled:
+                    checkButton.disabled(true)
+                case .enabled:
+                    checkButton
+                }
+            }
+        }
+        .animation(riseMotion, value: model.isChecked)
+    }
+
+    /// Check, full width under the thumb.
+    ///
+    /// Used by: dock.
+    private var checkButton: some View {
+        Button(QuizCopy.check) { model.check() }
+            .buttonStyle(.midadPrimary)
+            .padding(.horizontal, Midad.space4)
+            .padding(.vertical, Midad.space2)
+            .background(Midad.ground)
+    }
+
+    /// The Full table peek over everything, while it is open.
+    ///
+    /// Used by: the body, as its overlay.
+    private var peekLayer: some View {
+        ZStack {
+            if let peek {
+                FullTablePeek(citation: peek.citation, chartLabel: peek.chartLabel, layout: peek.layout,
+                              cells: peek.cells, columnHeads: QuizCopy.peekColumnHeads,
+                              backLabel: QuizCopy.backToTheQuestion) { self.peek = nil }
+                    .transition(.move(edge: .bottom))
+            }
+        }
+        .animation(riseMotion, value: peek == nil)
+    }
+
+    // MARK: - What the screen does
+
+    /// How the sheet and the peek rise: 260ms, easing out as the design's do. None
+    /// under reduced motion.
+    ///
+    /// Used by: dock and peekLayer.
+    private var riseMotion: Animation? {
+        reduceMotion ? nil : .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)
+    }
+
+    /// ✕: asks first once something is answered; with nothing answered it just leaves.
+    ///
+    /// Used by: the bar's ✕.
+    private func tapQuit() {
+        if model.quitAsksFirst {
+            isAskingToQuit = true
+        } else {
+            quit()
+        }
+    }
+
+    /// The sheet's one button: the next question, or Results after the last.
+    ///
+    /// Used by: the sheet's Continue.
+    private func continueOn(_ step: QuizModel.ContinueStep) {
+        switch step {
+        case .nextQuestion: model.advance()
+        case .seeResults:   finish()
+        }
+    }
+
+    /// Opens the peek on the sheet's chart.
+    ///
+    /// Used by: the sheet's Full table.
+    private func openPeek(_ chart: QuizModel.FullTableChart) {
+        peek = QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
+    }
+
+    /// Once checked: the sheet is announced, and the answers scroll into view; a
+    /// parse card's first missed row, so the sheet never covers the row it explains.
+    ///
+    /// Used by: the body, as a question is checked.
+    private func showTheAnswer(scrolling proxy: ScrollViewProxy) {
+        if let sheet = model.answerSheet {
+            AccessibilityNotification.Announcement(sheet.verdictWord).post()
+        }
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.26)) {
+            if let axis = model.firstMissedAxis {
+                proxy.scrollTo(axis, anchor: .center)
+            } else {
+                proxy.scrollTo(Self.answersAnchor, anchor: .bottom)
+            }
+        }
+    }
+
+    /// A new question starts at the top, with the keyboard up for a typed one.
+    ///
+    /// Used by: the body, as each question shows.
+    private func startTheQuestion(scrolling proxy: ScrollViewProxy) {
+        proxy.scrollTo(Self.topAnchor, anchor: .top)
+        if case .typed = model.answerArea {
+            isTyping = true
+        }
+    }
+}
+
+#if DEBUG
+/// A five-question quiz of `quizType` over Practice's first-open verbs, keeping no history.
+///
+/// Used by: the previews below.
+@MainActor private func previewScreen(_ quizType: QuizType) -> some View {
+    let lexicon = try! LexiconService.load()
+    let conjugation = try! ConjugationService.load()
+    var draft = PlanDraft.firstOpen(length: .fixed(5))
+    draft.quizType = quizType
+    let pool = WordPool(plan: draft.plan(playableTypes: [.salim]), lexicon: lexicon, conjugation: conjugation)
+    let run = QuizRun.start(drawingFrom: pool, as: .custom, recorder: NoHistoryRecorder(),
+                            random: SystemRandomNumberGenerator(), now: Date.init)!
+    return QuizScreen(run: run, finish: {}, quit: {}, lexicon: lexicon, conjugation: conjugation)
+}
+
+#Preview("QuizScreen · Parse the word") { previewScreen(.identify) }
+
+#Preview("QuizScreen · Write the word, Night") {
+    previewScreen(.produce).preferredColorScheme(.dark)
+}
+
+#Preview("QuizScreen · Match the meaning") { previewScreen(.fromMeaning) }
+#endif
