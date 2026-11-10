@@ -1720,6 +1720,12 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
     'the explanation names both participles');
   check(masdar.length > 0 && masdar.every((q) => q.response.correct.join() === 'masdar'),
     'its maṣdar, اِشْتِقَاق, has one right kind');
+  // A choice that declares no pick is a builder's mistake: grading it would
+  // have to guess one pick or many.
+  const undeclared = { ...qs[0], response: { ...qs[0].response, select: undefined } };
+  let threw = false;
+  try { grade(undeclared, ['ismFail']); } catch { threw = true; }
+  check(threw, 'grade() throws for a choice that declares no pick');
 }
 
 // The order a derived maker draws its random numbers in: its noun type from the
