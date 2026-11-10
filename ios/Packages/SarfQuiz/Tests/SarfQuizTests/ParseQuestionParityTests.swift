@@ -133,8 +133,8 @@ struct ParseQuestionParityTests {
     /// Each word the JS drew gets the JS's card: the same prompt, the same rows
     /// with the same right chips, the drawn cell's reading first and the JS's
     /// explanation. The doer row's wrong slots are sampled, so only how many
-    /// there are is compared; the other rows' chips are compared as sets, since
-    /// Swift offers them in case order.
+    /// there are is compared; the other rows' chips are compared in the order
+    /// shown, case order in both.
     @Test func everyDrawnWordGetsTheJSsCard() throws {
         var differ: [String] = []
         for block in dump.plans {
@@ -178,7 +178,7 @@ struct ParseQuestionParityTests {
                     case .doer:
                         if row.options.count != jsOptions.count { differ.append("\(label): doer chip count") }
                     case .form, .tense, .mood, .voice:
-                        if Set(row.options.map(\.key)) != Set(jsOptions) { differ.append("\(label): \(row.axis) chips") }
+                        if row.options.map(\.key) != jsOptions { differ.append("\(label): \(row.axis) chips") }
                     }
                 }
                 if question.feedback.readings.first != card.meaning { differ.append("\(label): reading") }
