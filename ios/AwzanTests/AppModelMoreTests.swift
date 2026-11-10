@@ -1,7 +1,9 @@
-// How the app makes the More tab's model: from its own settings, so what More
-// saves is what the rest of the app reads. Nothing here draws anything.
+// How the app makes the More tab's models: from its own settings and its own
+// history, so what More saves or deletes is what the rest of the app reads.
+// Nothing here draws anything.
 
 import Foundation
+import SwiftData
 import SwiftUI
 import Testing
 @testable import Awzan
@@ -30,5 +32,26 @@ final class AppModelMoreTests {
         let appearance = try #require(more.settingRows.first { $0.id == .appearance })
         more.choose(SettingOption(Appearance.night), for: appearance)
         #expect(app.settings[.appearance].colorScheme == .dark)
+    }
+
+    /// An answer a run saves through the app's history service shows on Delete my
+    /// history, and Delete removes it from the app's store.
+    @Test func theMoreTabDeletesTheAppsHistory() throws {
+        let app = try AppModel.load(settings: Settings(defaults: try #require(UserDefaults(suiteName: storageName))),
+                                    historyStore: ModelConfiguration(isStoredInMemoryOnly: true))
+        // Stops here, before anything is saved, if the store handed in was not the one opened.
+        try #require(app.historyContainer.configurations.map(\.isStoredInMemoryOnly) == [true])
+        let session = try app.history.openSession(.custom, plan: HistoryContainer.practicePlan(),
+                                                  startedAt: HistoryContainer.answeredAt)
+        try app.history.record(try SampleAnswers.parseAnswer(at: HistoryContainer.answeredAt), in: session)
+
+        app.moreHistory.refresh()
+        #expect(app.moreHistory.storedHistory == .stored(answerCount: 5))
+        app.moreHistory.askToDelete()
+        app.moreHistory.confirmDelete()
+        #expect(app.moreHistory.storedHistory == .nothingStored)
+        let fresh = ModelContext(app.historyContainer)
+        #expect(try fresh.fetchCount(FetchDescriptor<SavedSession>()) == 0)
+        #expect(try fresh.fetchCount(FetchDescriptor<SavedVerdict>()) == 0)
     }
 }
