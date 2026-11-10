@@ -1,0 +1,167 @@
+// The Practice tab's draft, the last count of it that landed, each control's change to the draft, and the count Start plays.
+
+import Observation
+import SarfCore
+import SarfQuiz
+
+// CHOICE: one file. The draft, the count and the running recount can be set
+// only here, so every control goes through an intent below, and every intent
+// recounts.
+/// The Practice tab's draft, and the last count of it that landed. Every change
+/// to the draft starts a recount off the main actor, and cancels the one before.
+///
+///     model.counted.questionCount     words(1400), on first open
+///     model.toggle(Voice.majhul)      // a recount starts; the bar keeps 1,400
+///     model.counted.questionCount     words(2548), once it lands
+///
+/// Used by: AppModel (makes one at launch, so the draft lasts while the app is
+/// open), the Practice screen.
+@MainActor @Observable
+final class PracticeModel {
+    /// The student's choices. Each intent changes it, then recounts.
+    private(set) var draft: PlanDraft
+    /// The last count that landed. The setup bar shows it while a newer one runs.
+    private(set) var counted: CountedSetup
+    /// The last recount started, or nil before the first change. It is kept after
+    /// it ends. A newer change cancels it; tests await it.
+    private(set) var runningRecount: Task<Void, Never>?
+    /// A function and not a list, because a setting can change it while the app is open.
+    let playableTypes: @MainActor () -> [VerbType]
+    /// Counts a plan off the main actor: the counter's `recount` in the app, and
+    /// one the test holds in the model's tests.
+    let recount: @Sendable (QuizPlan) async throws(CancellationError) -> CountedSetup
+
+    // CHOICE: Start waits on a continuation that the next count of the draft to
+    // land resumes, so a waiting Start never holds the main actor.
+    /// Each Start waiting for a count of the draft, in the order they asked.
+    @ObservationIgnored private var startsWaiting: [CheckedContinuation<CountedSetup, Never>] = []
+
+    /// Counts the draft once, at once, with `counter.count`.
+    ///
+    /// Used by: AppModel, at launch; the Practice model tests.
+    init(draft: PlanDraft, counter: SetupCounter,
+         playableTypes: @escaping @MainActor () -> [VerbType],
+         recount: @escaping @Sendable (QuizPlan) async throws(CancellationError) -> CountedSetup) {
+        self.draft = draft
+        self.playableTypes = playableTypes
+        self.recount = recount
+        // ACCEPTED TRADE-OFF: the first count runs on the main thread, at launch,
+        // so the setup bar always has a count to show. The first-open plan walks
+        // in about 3 ms (7 ms in a debug build); every later count leaves the main actor.
+        counted = counter.count(draft.plan(playableTypes: playableTypes()))
+    }
+
+    // MARK: The controls
+
+    /// Picks the kind of question.
+    ///
+    /// Used by: the Practice screen's quiz-type cards.
+    func choose(_ quizType: QuizType) {
+        draft.quizType = quizType
+        recountDraft()
+    }
+
+    /// Ticks a tense, or unticks it.
+    ///
+    /// Used by: the Practice screen's tense chips.
+    func toggle(_ tense: Tense) {
+        draft.toggle(tense)
+        recountDraft()
+    }
+
+    /// Ticks a voice, or unticks it.
+    ///
+    /// Used by: the Practice screen's voice chips.
+    func toggle(_ voice: Voice) {
+        draft.toggle(voice)
+        recountDraft()
+    }
+
+    /// Ticks a mood, or unticks it.
+    ///
+    /// Used by: the Practice screen's iʿrāb chips.
+    func toggle(_ mood: Mood) {
+        draft.toggle(mood)
+        recountDraft()
+    }
+
+    /// Ticks a form, or unticks it.
+    ///
+    /// Used by: the Practice screen's form chips.
+    func toggle(_ form: VerbForm) {
+        draft.toggle(form)
+        recountDraft()
+    }
+
+    /// Picks a group of verb types, or drops it: its playable types all go in,
+    /// or all come out.
+    ///
+    ///     toggle(.ajwaf)    salim   →   salim, ajwafWaw, ajwafYa
+    ///
+    /// Used by: the Practice screen's verb-type chips.
+    func toggle(_ group: VerbTypeGroup) {
+        draft.toggle(group, playableTypes: playableTypes())
+        recountDraft()
+    }
+
+    /// Picks how many questions. It changes nothing about the pool, but Start
+    /// plays the counted pool's plan, so that plan must have this length.
+    ///
+    /// Used by: the setup bar's length row.
+    func choose(_ length: QuizPlan.Length) {
+        draft.length = length
+        recountDraft()
+    }
+
+    // MARK: The recount
+
+    /// Cancels the running recount, and starts one for the draft's plan as it is
+    /// now. When it lands, it is shown only if its plan is still the draft's, and
+    /// every Start waiting gets it.
+    ///
+    ///     tap majhūl, tap it again    the first recount lands, is not the draft's, and is dropped
+    ///
+    /// Used by: every intent; recountIfOutOfDate(); currentCount().
+    func recountDraft() {
+        runningRecount?.cancel()
+        let plan = draft.plan(playableTypes: playableTypes())
+        runningRecount = Task {
+            // Cancelled before its walk began: a newer change has its own recount.
+            guard let landed = try? await recount(plan) else { return }
+            // The draft moved on, or a setting changed what is playable, while it walked.
+            guard landed.plan == draft.plan(playableTypes: playableTypes()) else { return }
+            counted = landed
+            let waiting = startsWaiting
+            startsWaiting = []
+            for start in waiting { start.resume(returning: landed) }
+        }
+    }
+
+    // ACCEPTED TRADE-OFF: the model doesn't keep which plan its running recount is
+    // of, so this also restarts one already counting the draft. That costs one walk.
+    /// Recounts only when the count shown is not of the draft's plan, as after a
+    /// setting changed what is playable.
+    ///
+    ///     mahmūz picked, then held back in More    the count shown still has it; this recounts
+    ///
+    /// Used by: the Practice screen, each time it appears.
+    func recountIfOutOfDate() {
+        guard counted.plan != draft.plan(playableTypes: playableTypes()) else { return }
+        recountDraft()
+    }
+
+    // CHOICE: when the count shown is not the draft's, Start recounts the draft
+    // itself, since a setting may have changed it with no recount under way. A
+    // recount already walking the draft still lands first and ends the wait.
+    /// The count of the draft's plan as it is now: the one shown, if it is the
+    /// draft's, or the next one to land.
+    ///
+    ///     untick every tense, tap Start at once    waits for words(0), and Start plays nothing
+    ///
+    /// Used by: Start, which plays its pool, and starts nothing when it is empty.
+    func currentCount() async -> CountedSetup {
+        guard counted.plan != draft.plan(playableTypes: playableTypes()) else { return counted }
+        recountDraft()
+        return await withCheckedContinuation { startsWaiting.append($0) }
+    }
+}
