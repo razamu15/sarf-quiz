@@ -5,7 +5,8 @@ at merge)*
 
 ## Needs the owner
 
-1. **Six files outside my list.** D33 can't hold without them.
+1. **Seven files outside my list, changed, not only named.** D33 can't hold without the first six, and the seventh
+   stops its test run on a seed that draws مُشْتَقّ. Each is yours to keep or send back.
    - `Grading.swift`, `GradingTests.swift`, `grading.js`, `question.js`. What I found in `grade()` at the base: a
      choice was right only when its picks were exactly the right options (`isCorrect: picked == correctKeys`), and a
      one-pick choice takes exactly one pick. So a one-pick question with two right options could never be answered
@@ -15,17 +16,36 @@ at merge)*
      set. The JS's choice response now declares its pick (`select`), as Swift's and a parse row already do.
    - `ChoiceRule.swift`, `ChoiceRuleTests.swift`. `ChoiceRule.derivedKind`'s wrong-option range is `1...2`, not
      `2...2`. مُشْتَقّ has one wrong type, the maṣdar, and the maker stops when the count is outside the range.
-2. **`Grading.swift` and `grading.js` are D32's files too.** D32's unit (the Form row, either form right) changes the
-   parse row's `judge()`. This unit changes only the choice case, and leaves `judge()` as it was. The two edits sit in
-   different functions, so the merge needs to keep both. The earlier writer of this unit had left a `FUTURE FIX` on
-   `judge()` for the one-pick Form row. I took it out, because D32 already settles that row.
+   - `TipSweepTests.swift` (fix round 1). Its right answer to a choice was every right option at once. A one-pick
+     مُشْتَقّ question has two, so `grade()` stopped the test run (D13). Seed 31's 300 questions miss مُشْتَقّ;
+     seed 1's don't. It now answers a one-pick choice once per right option, and asks مُشْتَقّ on its own.
+2. **Files other units change too.** The merge needs to keep both sides of each:
+   - `Grading.swift` and `grading.js`: D32's unit (parse-fixes, the Form row, either form right) changes the parse
+     row's `judge()`. This unit changes only the choice case and leaves `judge()` as it was. The two edits are in
+     different functions. The earlier writer of this unit had left a `FUTURE FIX` on `judge()` for the one-pick
+     Form row. I took it out, because D32 already settles that row.
+   - `smoke.mjs`'s tip sweep: parse-fixes changes `rightJudgements`' parse branch to its `rightPicks(q)`; this unit
+     adds a one-pick choice branch just below it and a count of right answers graded wrong. tip-fix (D34) adds
+     part-right sweeps beside them. `TipSweepTests.swift`: tip-fix adds two sweeps and changes
+     `theTipsAreTheSameAskedTwice`; this unit changes `rightAnswer(to:)` (now `everyRightAnswer(to:)`) and
+     `noTipFollowsARightAnswer`, and adds one test. parse-fixes answers a one-pick *row* with its first right chip;
+     this unit answers a one-pick *choice* with each right option (choice 13).
 3. **Ledger rows 93 and 94 change.** Row 93 (sets over 200 draws, 600 seeds) is replaced by choice 6 below. Row 94
    still holds, but its `withFirstPick` is now `pickingFirst`, and the number it picks with is written down with the
    others.
 4. **D39 says every twin replays the JS's numbers. The parse twin still doesn't.** `ParseQuestionParityTests` checks
    the doer row's wrong chips by count only (its `CHOICE`). That twin is outside this brief.
-5. **A skeleton line is now history.** `docs/max/skeletons/question-builders.md:391` says the JS counts its pick:
-   "multi-select when two options are right". Skeletons are fixed, so I left it.
+5. **Two skeleton lines are now history.** `docs/max/skeletons/question-builders.md:391` says the JS counts its pick:
+   "multi-select when two options are right". `:399` gives `derivedKind`'s range as `2...2`, beside "Every kind is
+   one pick, which is what `singleCorrect` makes"; the range is now `1...2`, and the kind maker makes its options
+   without `singleCorrect` (choice 3). Skeletons are fixed, so I left both.
+6. **A decision record says the old rule.** `product-spec/DECISIONS.md:165` (D-60) says "`isMultiSelect` stays
+   *derived* for grading". The JS's grading now reads the declared `select`. The screen spec's line saying the same
+   is changed in `wiring: derived-fixes` (the second); the decision record is yours, so I left it.
+7. **`singleCorrect`'s *Used by*** (`Models/SingleCorrect.swift`, outside my list) reads "the from-meaning and
+   derived builders". Two of the three derived makers still call it; the which-derivative maker no longer does. If
+   you want the callers named, it is one line: `fromMeaningQuestion`, `derivedPickQuestion`,
+   `derivedFormQuestion`.
 
 ## What it is
 
@@ -54,9 +74,9 @@ Two rulings on the derived builder, made in Swift and the JS alike.
  D33  which derivative is مُشْتَقّ ?
    derivedKindQuestion(about:in:using:)            derivativeKindQuestion(root, formId)          (the JS)
      noun ← nouns.randomElement                      kind ← rand(kinds)
-     rightTypes ← every noun spelt as noun.word      rightKinds ← every kind spelt as word
+     rightNounTypes ← every noun spelt as noun.word  rightKinds ← every kind spelt as word
      options: the three types, right if in           choiceResponse('one', shuffle([kind, …others]),
-       rightTypes; shuffled; .choice(.one, …)          rightKinds)
+       rightNounTypes; shuffled; .choice(.one, …)      rightKinds)
      ChoiceRule.derivedKind  one · 1...2 wrong
             │
             ▼
@@ -91,7 +111,7 @@ the Question and Answer skeleton: `Response.choice(selectionRule:options:)`, `Se
 |---|---|---|
 | `SarfQuiz/Sources/SarfQuiz/Grading/Grading.swift` (outside my list) | the choice case judges by the pick: one is right when it is a right option; the doc says so | the quiz run |
 | `SarfQuiz/Sources/SarfQuiz/Builders/ChoiceRule.swift` (outside my list) | `derivedKind`'s range `1...2`, and its table line | the kind maker |
-| `SarfQuiz/Sources/SarfQuiz/Builders/DerivedKindQuestion.swift` | every type spelt as the noun is right; the options in one pick; the explanation names each right type | dispatch |
+| `SarfQuiz/Sources/SarfQuiz/Builders/DerivedKindQuestion.swift` | every type spelt as the noun is right (`rightNounTypes`); the options in one pick; the explanation names each right type | dispatch |
 | `SarfQuiz/Sources/SarfQuiz/Builders/DerivedPickQuestion.swift`, `DerivedFormQuestion.swift` | one line each: the forms shuffled from the end | dispatch |
 | `SarfQuiz/Sources/SarfQuiz/Builders/Array+ShuffledFromTheEnd.swift` (new, 22) | `shuffledFromTheEnd(using:)` | the pick and form makers |
 | `web-prototype/js/quiz/grading.js`, `question.js` (outside my list) | `CHOICE_JUDGES`; `choiceResponse(select, options, correct)`; `isMultiSelect` reads `select` | every JS choice |
@@ -106,15 +126,17 @@ the Question and Answer skeleton: `Response.choice(selectionRule:options:)`, `Se
 | `SarfQuiz/Tests/SarfQuizTests/DerivedKindQuestionTests.swift` | `mushtaqqIsBothParticiples`; the walk takes every type spelt alike | gate 1 |
 | `SarfQuiz/Tests/SarfQuizTests/DerivedFormQuestionTests.swift` | `wrongFormsOffered` looks over 96 seeds, not 48 | gate 1 |
 | `SarfQuiz/Tests/SarfQuizTests/DerivedQuestionSmokeTests.swift` | the ports of the six new smoke checks | gate 1 |
-| `web-prototype/test/smoke.mjs` | four checks for D33, two for D39 | gate 4 |
+| `SarfQuiz/Tests/SarfQuizTests/TipSweepTests.swift` (outside my list, fix round 1) | `everyRightAnswer(to:)`: a one-pick choice answered once per right option; `noTipFollowsEitherParticipleOfMushtaqq` | gate 1 |
+| `web-prototype/test/smoke.mjs` | four checks for D33, two for D39; in fix round 1, the tip sweep's right answers and a count of any graded wrong, مُشْتَقّ swept on its own, and the throw for a choice with no `select` | gate 4 |
 | `docs/ARCHITECTURE.md` (`wiring: derived-fixes`) | the choice response's `select` | you |
+| `product-spec/screens/02-quiz.md` (the second `wiring: derived-fixes`) | grading reads the declared `select` | you |
 | `docs/max/cards/derived-fixes.md` (new) | this card | you |
 
 ## Read these first
 
 1. **`grade()`'s choice case** (`Grading.swift`), and the JS's `CHOICE_JUDGES` (`grading.js`). This is the one
    judgement D33 needed: a one-pick choice takes any right option. A parse row is judged as before.
-2. **`derivedKindQuestion(about:in:using:)`.** `rightTypes` is every noun type spelt as the drawn one. The options
+2. **`derivedKindQuestion(about:in:using:)`.** `rightNounTypes` is every noun type spelt as the drawn one. The options
    and the explanation follow from it. The precondition is why `ChoiceRule.derivedKind` is `1...2`.
 3. **`Array.shuffledFromTheEnd(using:)`** and its two calls. This is the one order Swift changed to match the JS's.
 4. **`dump-derived-questions.mjs`: `pickingFirst`, `recorded`, `linesFor`.** How a noun type is chosen and every
@@ -132,7 +154,7 @@ the Question and Answer skeleton: `Response.choice(selectionRule:options:)`, `Se
 | read how `grade()` judges a one-pick choice with two right options | it graded every pick wrong: an exact set match, in both. The JS also showed tick boxes for two right options (*Needs the owner* 1) |
 | D39: Swift, handed the JS's numbers, picks the very same options | yes, for every maker and every entry. Each place Swift drew in another order is in the table above |
 | keep the coverage (D40): the same 107 verbs, every verb type's give-ups | yes: 107 verbs, 609 lines (443 with a question), the widest pool's 57 give-ups, and `aMakerGivesUpOnlyWhereTheJSDoes` as built. `everyVerbKindAndNounTypeHasALine` now counts the 107 |
-| a test that fails without each change | see the self-check under *Proof*. Every break below fails a test |
+| a test that fails without each change | see the self-checks under *Proof*. Every break there fails a test but JB3, a count that guards the sweep itself |
 | smoke.mjs, a check per ruling | D33: four checks. D39: two (the order a maker draws in). All six are ported to `DerivedQuestionSmokeTests` |
 | a fixture regenerated by its own script | `node tools/dump-derived-questions.mjs`, twice: for D33 (حجج III's two which-derivative lines) and for D39 |
 | exit tests stay Mac-only | no exit test was added. The kind maker's stop has none, as before |
@@ -153,27 +175,35 @@ the Question and Answer skeleton: `Response.choice(selectionRule:options:)`, `Se
 | 10 · `ReplayedRandomNumbers` is a shared test helper in its own file, with a `FUTURE FIX` for the meaning twin's private copy | private to the parity test, as the meaning twin's is | no | `ReplayedRandomNumbers.swift` (`CHOICE`) |
 | 11 · The D39 smoke checks hand each maker ⅙ (the ism fāʿil) and then ½ for every shuffle: خرج X offers Form I's خَارِج, and نَاصِر is asked against II, III and VII | random numbers from a seed; a check per maker | no | `smoke.mjs`, `theOrderAMakerDrawsItsNumbersIn`, each `CHOICE` |
 | 12 · `wrongFormsOffered` looks over 96 seeds, not 48. On the new shuffle 48 gave نصر I only ten ism fāʿil questions, and Form II never came up | pick seeds that happen to pass | no | `DerivedFormQuestionTests.wrongFormsOffered` (`CHOICE`) |
+| 13 · The tip sweeps answer a one-pick choice once per right option, so each of مُشْتَقّ's participles is graded and checked for tips. مُشْتَقّ is also asked on its own, twelve draws, since the stream meets it only now and then | its first right option alone, as parse-fixes's `rightPicks` answers a one-pick row; add a hand-made مُشْتَقّ question to the swept stream | no | `TipSweepTests.everyRightAnswer(to:)`, `smoke.mjs` `rightJudgements` (`CHOICE`) |
 
 ## Proof
 
-- **SarfQuiz:** `swift test`: 700 tests in 107 suites passed, 8 known issues (the quiz cover's stop messages, as at
-  the base). The brief gives 692 at the base. The eight new tests: `eitherOfTwoRightOptionsIsRightInOnePick`,
+*After fix round 1, at `wiring: derived-fixes` (the second); logs in `$TMPDIR/sprint-derived-fixes/round-1/`.*
+
+- **SarfQuiz:** `swift test`: 701 tests in 107 suites passed, 8 known issues (the quiz cover's stop messages, as at
+  the base). The brief gives 692 at the base. The nine new tests: `eitherOfTwoRightOptionsIsRightInOnePick`,
   `mushtaqqIsBothParticiples`, `aNounSpeltAsBothParticiples`, `theOrderAMakerDrawsItsNumbersIn`, three in
-  `ShuffledFromTheEndTests`, and `eachEntryDrawIsTheJSsQuestion`. `everyQuestionIsTheJSs` is now
-  `eachDrawIsTheJSsQuestion`. The parity suite takes about 4 s, down from about 11 s.
+  `ShuffledFromTheEndTests`, `eachEntryDrawIsTheJSsQuestion`, and in fix round 1
+  `noTipFollowsEitherParticipleOfMushtaqq`. `everyQuestionIsTheJSs` is now `eachDrawIsTheJSsQuestion`. The parity
+  suite takes about 4 s, down from about 11 s.
 - **SarfCore:** `swift test`: 463 tests in 91 suites passed, 2 known issues, the brief's count. No SarfCore file
   changed.
-- **App:** `ios/tools/agent-app-test.sh` (Awzan Agents), at the last code commit: 559 tests in 84 suites passed,
-  `** TEST SUCCEEDED **`, exit 0, the brief's count. Log: `$TMPDIR/sprint-derived-fixes/app-test-final.log`.
-- **JS smoke:** `node web-prototype/test/smoke.mjs`: 517 passed, 0 failed (511 at the base, plus 4 and 2); v1-parity
-  112 passed.
+- **App:** `ios/tools/agent-app-test.sh` (Awzan Agents), at the last commit: 559 tests in 84 suites passed,
+  `** TEST SUCCEEDED **`, exit 0, the brief's count. Log: `$TMPDIR/sprint-derived-fixes/round-1/app-test.log`.
+- **JS smoke:** `node web-prototype/test/smoke.mjs`: 520 passed, 0 failed (511 at the base, plus 4 and 2, and 3 in
+  fix round 1); v1-parity 112 passed. Two of round 1's three are ported to `TipSweepTests`: "every right answer the
+  sweep gives grades right" is `noTipFollowsARightAnswer`'s first `#expect`, and "either participle of مُشْتَقّ,
+  picked alone, is a right answer with no tip" is `noTipFollowsEitherParticipleOfMushtaqq`. The third, "grade()
+  throws for a choice that declares no pick", has no port: Swift can't make a `Response.choice` without a
+  `SelectionRule`.
 - **Corpus:** `node web-prototype/tools/export-content.mjs --check`: up to date.
 - **Every dump:** `--check` on all nine `web-prototype/tools/dump-*.mjs`: each up to date. The derived dump says: 2
   plans and 57 give-ups of the widest pool, 107 verbs × 3 kinds: 609 lines, 443 with a question, each drawn 4 times;
   120 entry draws.
 - **Parity snapshot** (`ARCHITECTURE.md` §10, with `derivedNounMeaning` added to each noun line): the base's
-  `web-prototype`, from `git archive 8992601`, and this branch's. 76,616 lines each, zero diff. Script and dumps in
-  `$TMPDIR/sprint-derived-fixes/`.
+  `web-prototype`, from `git archive 8992601`, and this branch's. 76,616 lines each, zero diff, again after fix
+  round 1. Script in `$TMPDIR/sprint-derived-fixes/scripts/`, dumps in `$TMPDIR/sprint-derived-fixes/round-1/`.
 - **The twin (gate 3):** every draw replayed: 609 lines × 4 draws (one for a refusal) and 120 entry draws, each
   using exactly the JS's numbers.
 - **A self-check of thirteen Swift breaks**, each made alone, the grading, choice-rule, derived and shuffle suites
@@ -208,7 +238,23 @@ the Question and Answer skeleton: `Response.choice(selectionRule:options:)`, `Se
 | J5 | the explanation names only the drawn kind | smoke: "the explanation names both participles"; the dump's `--check` |
 | J6 | the dump hands out even numbers | the dump's `--check` |
 
-- **Comments:** each of the twelve choices has a `CHOICE:` comment where it applies; the ones the code commits left
+- **Fix round 1's breaks**, each made alone, the suite run, then put back byte for byte; `git status` showed only
+  the round's own edits after each. Swift: `swift test --filter TipSweepTests`, logs
+  `$TMPDIR/sprint-derived-fixes/round-1/break-*.log`. JS: smoke, script
+  `$TMPDIR/sprint-derived-fixes/round-1/scripts/js-breaks.py`, results in `round-1/js-breaks.log`. A probe with
+  seed 1 in the sweep's place, the seed the checker found stops the run, now passes.
+
+| # | break | caught by |
+|---|---|---|
+| T1 | the Swift sweep answers a one-pick choice with every right option at once, as before | `noTipFollowsEitherParticipleOfMushtaqq`: `grade()` stops the run, "the question takes one pick, not 2" |
+| T2 | the Swift sweep answers a one-pick choice with its first right option only | `noTipFollowsEitherParticipleOfMushtaqq`: one answer, not two |
+| JB1 | the JS sweep answers a one-pick choice with every right option at once, as before | smoke: "either participle of مُشْتَقّ, picked alone, is a right answer with no tip" |
+| JB2 | the JS sweep answers a one-pick choice with its first right option only | the same check |
+| JB3 | a right answer graded wrong is skipped again, not counted | **nothing**, and nothing should: the count is the sweep's own guard, and with JB1 or JB2 left out no right answer grades wrong. Made with JB1, the مُشْتَقّ check still fails |
+| JB4 | a choice with no `select` judged as one pick (`?? CHOICE_JUDGES.one`; the checker's J2) | smoke: "grade() throws for a choice that declares no pick" |
+| JB5 | a choice with no `select` judged as many picks | the same check |
+
+- **Comments:** each of the thirteen choices has a `CHOICE:` comment where it applies; the ones the code commits left
   out are in `derived-fixes — each choice on the card is named where it applies`, comments only. New doc comments end
   with `Used by:`. No Swift code comment names a unit, a decision or the JS; the tests say where an expected value
   came from.
@@ -219,7 +265,10 @@ the Question and Answer skeleton: `Response.choice(selectionRule:options:)`, `Se
 a pick, in Swift or the JS (the web preview is not started in a unit). The order the options are shown in is not
 compared with the JS's: the last shuffle differs (choice 5). Six of the seven nouns spelt as both participles are
 not in the twin's 107 verbs. Only حجج III's مُحَاجّ is replayed; the rest are covered by
-`DerivedKindQuestionTests.everyQuestionHoldsTogether` over the widest pool. A release build was not run.
+`DerivedKindQuestionTests.everyQuestionHoldsTogether` over the widest pool. A release build was not run. The JS
+tip sweep's stream is not seeded, so whether it meets مُشْتَقّ changes from run to run; the check that asks مُشْتَقّ
+on its own covers it every run. The checker's S13 (which form keeping a form that writes the same word) is still
+caught by nothing: no verb in today's lexicon reaches that condition, and it is s4-4's code, not this unit's.
 
 ## Checker found
 
@@ -262,12 +311,16 @@ nouns spelt as both participles are in the widest pool, as the card says: ردد
    owner's call, not a fix. Also, `ChoiceRule.derivedKind`'s `2...2` is the builders skeleton's own value
    (`question-builders.md:399`), next to "Every kind is one pick, which is what `singleCorrect` makes". *Needs the
    owner* 5 names only `:391`.
+   Writer: agreed it is your call; the files stay changed because D33 can't hold without them, *Needs the owner* 1
+   now names all seven (the tip sweep is the seventh), and *Needs the owner* 5 names `:399` too.
 4. **Low. The spec line `02-quiz.md:110`, "Grading's 'multi' stays derived", no longer holds.** The JS's `grade()`
    now reads the declared `select`. The wiring commit updates `ARCHITECTURE.md` but not the spec, and the card doesn't
    say so.
 5. **Low. A name and a *Used by*.** `rightTypes` in `derivedKindQuestion(about:in:using:)` would stand alone as
    `rightNounTypes` (checklist 16). `singleCorrect`'s *Used by* still reads "the from-meaning and derived builders",
    but the which-derivative maker no longer calls it.
+   Writer: `rightTypes` is now `rightNounTypes`. I left `singleCorrect`'s line: the pick and form makers still call
+   it, so it still holds, and `SingleCorrect.swift` is outside my list; *Needs the owner* 7 gives the one-line change.
 
 **Deliberate breaks.** There were 25, each made alone and put back by writing the file's original bytes, with the
 status checked clean after each. For a Swift break the grading, choice-rule, derived and shuffle suites ran (78
@@ -333,6 +386,15 @@ and the order the options are shown in, which the twin leaves out by design (cho
 +derivative is this?* has two right options and still takes one pick. One pick
 +is right when it is any right option; many must be exactly the right set.
 ````
+
+The second `wiring: derived-fixes` (fix round 1), `product-spec/screens/02-quiz.md`:
+
+```diff
+ 🔒 **D-60** `select: 'one' | 'many'` is declared on the **axis** (for a parse card) or on the **kind** (for the other three types).
+-Grading's "multi" stays *derived* — a different fact, and it keeps grading's single owner.
++Grading reads the same declared `select`, never the count of right options: one pick is right when it is any right
++option (مُشْتَقّ is both participles, so either answers *Which derivative is this?*), and many must match the right set.
+```
 
 ## Leaves for later
 
