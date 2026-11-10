@@ -5,8 +5,9 @@
 //   rootsHash   the hash golden-corpus.json carries, so the Swift test can tell
 //               a stale dump from a wrong question before it compares anything.
 //   plans       three of the six standard plans of product-spec/screens/03-practice.md:
-//               the first-open plan, the widest one, and the amr alone; and the
-//               present in Forms I and IV, whose passive is one word in both.
+//               the first-open plan, the widest one, and the amr alone; the
+//               present in Forms I and IV, whose passive is one word in both; and
+//               the past and the command in Form VI, which spell some words alike.
 //               For each: its name, the plan, relevance's live rows, and the
 //               questions.
 //   questions   one line per card parseQuestion() built from that pool: the
@@ -81,7 +82,7 @@ const QUESTIONS_PER_PLAN = 200;
 /**
  * The first-open plan, the widest standard plan and the amr alone, on sound
  * verbs in forms I, II and X, as dump-pool.mjs writes them; then the present in
- * Forms I and IV.
+ * Forms I and IV, and the past and the command in Form VI.
  *
  * CHOICE: the amr alone is here because the widest plan never draws a command:
  * with both voices live a word needs a passive, and a command has none.
@@ -89,6 +90,11 @@ const QUESTIONS_PER_PLAN = 200;
  * as another does, so the Form row's right chips are always one there. In I and
  * IV the present passive is one word, يُكْتَبُ, and every mood is in, so a
  * mabnī يُكْتَبْنَ is spelt alike in two forms and three moods.
+ * CHOICE: Form VI's past and command are here because no word of the plans
+ * above is spelt alike in two tenses, so their Tense rows have one right chip.
+ * In Form VI تَكَاتَبُوا is past هُمْ and command أَنْتُمْ. Form VI alone, not V
+ * and VI: the JS offers forms as its walk meets them, VI before V, and the
+ * Swift test compares a Form row's chips in the order shown.
  *
  * Used by: the loop below.
  */
@@ -99,11 +105,15 @@ const PLANS = [
     tenses: ['madi', 'mudari', 'amr'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb', 'jazm'],
     forms: ['I', 'II', 'X'],
   },
-  // These two last, so the cards of the plans above stay those of a dump without them.
+  // These last, so the cards of the plans above stay those of a dump without them.
   { name: 'amr only', tenses: ['amr'], voices: ['malum'], moods: ['raf'], forms: ['I', 'II', 'X'] },
   {
     name: 'forms I and IV, the present',
     tenses: ['mudari'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb', 'jazm'], forms: ['I', 'IV'],
+  },
+  {
+    name: 'form VI, the past and the command',
+    tenses: ['madi', 'amr'], voices: ['malum'], moods: ['raf'], forms: ['VI'],
   },
 ];
 
