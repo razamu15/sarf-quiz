@@ -52,7 +52,8 @@ func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
     guard wrongOptions.count >= ChoiceRule.derivedPick.wrongOptionRange.lowerBound else { return nil }
 
     let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)
-    // A verb with a name has its past he-form: the name is that and its present.
+    // CHOICE: a verb with a name has its past he-form, since the name is that and
+    // its present, so a verb without one stops the app rather than asking nothing.
     guard let pastHeForm = pool.conjugation.conjugate(
         ConjugationSpec(root: verb.root, form: verb.form, shape: .madiMalum), slot: .p3ms) else {
         preconditionFailure("\(verb.root.key) in \(verb.form.name) has a name but no past he-form")
@@ -65,5 +66,7 @@ func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
         response: singleCorrect(right, among: Array(wrongOptions), using: &random),
         feedback: Feedback(
             readings: parts.readings,
+            // CHOICE: the same sentence as derivedKindQuestion(about:in:using:)'s,
+            // written in each builder's file.
             explanation: "\(noun.word) is the \(noun.derivedNounType.term.arabic) of \(parts.citation)."))
 }

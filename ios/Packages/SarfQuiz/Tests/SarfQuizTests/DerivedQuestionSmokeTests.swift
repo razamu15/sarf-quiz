@@ -15,6 +15,9 @@ struct DerivedQuestionSmokeTests {
         samples = try DerivedQuestionSamples()
     }
 
+    // CHOICE: the quiz is made here, from relevance's live kinds and the three
+    // entries, as the JS's buildQuiz makes it, so these checks run before
+    // dispatch exists.
     // FUTURE FIX, smoke's buildQuiz: these checks make their quiz from the three
     // entries, one live kind picked at random for each question. Once dispatch
     // and the quiz run exist, they should take the run's questions instead.

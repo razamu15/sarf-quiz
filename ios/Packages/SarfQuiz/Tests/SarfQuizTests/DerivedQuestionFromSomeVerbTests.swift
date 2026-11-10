@@ -74,6 +74,9 @@ struct DerivedQuestionFromSomeVerbTests {
         #expect(Set(asked).count > 10, "60 picks from 50 verbs land on more than ten of them")
     }
 
+    // FUTURE FIX, a verb with no nouns: a lafīf pool asks nothing only while
+    // lafīf has no engine. When it gets one, this test needs another pool whose
+    // verbs have no nouns, or the three entries' nil on such a pool has no test.
     /// Lafīf has no engine yet, so its verbs have no nouns, and none of the three
     /// kinds can be asked of a pool of them.
     @Test func aPoolOfVerbsWithNoNounsAsksNoKind() {

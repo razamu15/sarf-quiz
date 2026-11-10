@@ -6,7 +6,7 @@ import SarfCore
 /// question. Nil when none can.
 ///
 ///     derivedQuestionFromSomeVerb(in: pool, using: &random, asking: derivedPickQuestion(about:in:using:))
-///       ولي I   nil: lafīf has no engine yet, so no nouns; another verb is picked
+///       صوم I   nil: too few wrong words; another verb is picked
 ///       خرج X   Which is the doer noun (ism fāʿil) of this verb?   اِسْتَخْرَجَ
 ///
 /// A derived noun has no chart and no pronoun slot, so it picks a verb, not a

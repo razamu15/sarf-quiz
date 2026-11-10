@@ -4,6 +4,8 @@ import SarfCore
 import Testing
 @testable import SarfQuiz
 
+// CHOICE: one helper for the derived-noun builders' tests, and only theirs: the
+// other builders' tests make their own pools.
 /// The bundled lexicon and service, the derived-noun pools made from them, and
 /// a verb or a run of questions picked out of a pool.
 ///
@@ -11,9 +13,9 @@ import Testing
 ///     try samples.verb("خرج", .x, in: pool)        خرج in Form X
 ///     samples.questions(about: verb, in: pool, seeds: 0..<8, asking: derivedKindQuestion(about:in:using:))
 ///
-/// Used by: DerivedQuestionFromSomeVerbTests, DerivedPickQuestionTests,
-/// DerivedKindQuestionTests, DerivedFormQuestionTests, DerivedQuestionSmokeTests,
-/// DerivedQuestionParityTests.
+/// Used by: DerivedQuestionPartsTests, DerivedQuestionFromSomeVerbTests,
+/// DerivedPickQuestionTests, DerivedKindQuestionTests, DerivedFormQuestionTests,
+/// DerivedQuestionSmokeTests, DerivedQuestionParityTests.
 struct DerivedQuestionSamples {
     let lexicon: LexiconService
     let conjugation: ConjugationService
@@ -26,7 +28,9 @@ struct DerivedQuestionSamples {
     /// A derived-noun pool of these verb types and forms. Its chart chips are the
     /// first-open ones; a derived noun reads none of them.
     ///
-    /// Used by: widestPool, and the tests that want a narrower one.
+    /// Used by: widestPool; DerivedQuestionFromSomeVerbTests and
+    /// DerivedQuestionSmokeTests, for every pool they ask about; the pick, kind
+    /// and form tests' entry tests.
     func pool(verbTypes: Set<VerbType>, forms: Set<VerbForm>) -> WordPool {
         WordPool(plan: QuizPlan(quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
                                 forms: forms, verbTypes: verbTypes, length: .fixed(10)),
@@ -35,14 +39,18 @@ struct DerivedQuestionSamples {
 
     /// Every verb type in every form: the widest pool the derived quiz can make.
     ///
-    /// Used by: the property tests, which ask about each of its verbs.
+    /// Used by: DerivedQuestionPartsTests, DerivedPickQuestionTests,
+    /// DerivedKindQuestionTests, DerivedFormQuestionTests and
+    /// DerivedQuestionParityTests, which find their verbs in it.
     var widestPool: WordPool {
         pool(verbTypes: Set(VerbType.allCases), forms: Set(VerbForm.allCases))
     }
 
     /// The verb in this form among the pool's candidates, or the test fails.
     ///
-    /// Used by: the example tests.
+    /// Used by: DerivedQuestionPartsTests, DerivedPickQuestionTests,
+    /// DerivedKindQuestionTests, DerivedFormQuestionTests, and
+    /// DerivedQuestionParityTests for each verb the dump names.
     func verb(_ rootKey: String, _ form: VerbForm, in pool: WordPool,
               sourceLocation: SourceLocation = #_sourceLocation) throws -> RootInForm {
         try #require(pool.candidates.first { $0.root.key == rootKey && $0.form == form },
@@ -51,7 +59,8 @@ struct DerivedQuestionSamples {
 
     /// The root a question's word spec names, or the test fails.
     ///
-    /// Used by: the property tests, to ask the service about an option.
+    /// Used by: DerivedPickQuestionTests.everyQuestionHoldsTogether, to ask the
+    /// service about a wrong option's word.
     func root(of wordSpec: WordSpec, sourceLocation: SourceLocation = #_sourceLocation) throws -> Root {
         try #require(lexicon.root(forKey: wordSpec.rootKey), "\(wordSpec.rootKey) is not in the lexicon",
                      sourceLocation: sourceLocation)
@@ -59,7 +68,8 @@ struct DerivedQuestionSamples {
 
     /// What a maker gives for one verb, once per seed: nil where it makes none.
     ///
-    /// Used by: the example and property tests.
+    /// Used by: DerivedPickQuestionTests, DerivedKindQuestionTests,
+    /// DerivedFormQuestionTests, DerivedQuestionParityTests.
     func questions(about verb: RootInForm, in pool: WordPool, seeds: Range<UInt64>,
                    asking make: (RootInForm, WordPool, inout SeededRandomSource) -> Question?) -> [Question?] {
         seeds.map { seed in
@@ -72,7 +82,8 @@ struct DerivedQuestionSamples {
     ///
     ///     try #require(DerivedQuestionSamples.oneTapOptions(of: question))
     ///
-    /// Used by: the derived-noun builders' tests.
+    /// Used by: DerivedPickQuestionTests, DerivedKindQuestionTests,
+    /// DerivedFormQuestionTests, DerivedQuestionSmokeTests, DerivedQuestionParityTests.
     static func oneTapOptions(of question: Question) -> [AnswerOption]? {
         guard case .choice(.one, let options) = question.response else { return nil }
         return options
