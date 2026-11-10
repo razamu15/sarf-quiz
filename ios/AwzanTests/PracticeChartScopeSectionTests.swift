@@ -1,7 +1,8 @@
-// The chart scope's three axes from the draft: labels, notes and the amr's hint, which axes apply, chips in each axis's order keeping their choice, each tapping its own value; the chart count read off the draft; and no scope for Derived nouns.
+// The chart scope's three axes from the draft: labels, notes and the amr's hint, which axes apply, chips in each axis's order keeping their choice, each tapping its own value; the chart count read off the draft; each axis drawn in its place; and no scope for Derived nouns.
 
 import SarfCore
 import SarfQuiz
+import SwiftUI
 import Testing
 @testable import Awzan
 
@@ -126,6 +127,33 @@ struct PracticeChartScopeSectionTests {
         model.toggle(Tense.amr)
         #expect(PracticeChartScopeSection.chartCount(of: model) == "1 of 9")
         #expect(model.counted.plan.charts.count == 2)
+        #expect(await HeldRecount.ended(model.runningRecount))
+    }
+
+    // CHOICE: the section is checked against a ChartScope drawn from axes and words
+    // given here, pixel for pixel, not read through Mirror, which would lean on the
+    // component's private field names.
+    /// The section draws each axis in its own place, Iʿrāb under Tense and Voice last,
+    /// and the draft's chart count: the amr alone reads 1 of 9 before its recount lands.
+    @Test func theSectionDrawsEachAxisInItsPlaceAndTheDraftsCount() async throws {
+        let rig = try PracticeRig()
+        let model = rig.model(recount: rig.counter.recount)
+        model.toggle(Tense.madi)
+        model.toggle(Tense.mudari)
+        model.toggle(Tense.amr)
+        let draft = model.draft
+        func scope(count: String) -> some View {
+            ChartScope(tense: PracticeChartScopeSection.tenseAxis(draft) { _ in },
+                       mood: PracticeChartScopeSection.moodAxis(draft) { _ in },
+                       voice: PracticeChartScopeSection.voiceAxis(draft) { _ in },
+                       count: count, countLabel: "charts in scope")
+                .frame(width: 358)
+        }
+        let drawn = try RenderedView(PracticeChartScopeSection(model: model).frame(width: 358))
+        #expect(model.counted.plan.charts.count == 2)
+        #expect(try drawn.difference(from: RenderedView(scope(count: "1 of 9"))).area == 0)
+        // The comparison sees the count shown's charts, so a match above means something.
+        #expect(try drawn.difference(from: RenderedView(scope(count: "2 of 9"))).area > 0)
         #expect(await HeldRecount.ended(model.runningRecount))
     }
 

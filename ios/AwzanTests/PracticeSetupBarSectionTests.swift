@@ -1,4 +1,4 @@
-// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, each retired kind with its rule's reason, the lengths, and the length row's reads and taps.
+// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, each retired kind with its rule's reason, the lengths, the length row's reads and taps, and each word drawn in its place.
 //
 // The counts and kinds are relevance.js's for the same plans (product-spec/screens/03-practice.md's table, and
 // Fixtures/plan-pools.json in SarfQuiz's tests).
@@ -148,5 +148,32 @@ struct PracticeSetupBarSectionTests {
         PracticeSetupBarSection.length(model.draft, choose: model.choose).wrappedValue = .endless
         #expect(model.draft.length == .endless)
         #expect(await HeldRecount.ended(model.runningRecount))
+    }
+
+    // CHOICE: the section is checked against a SetupBar drawn from words given here,
+    // pixel for pixel, not read through Mirror, which would lean on the component's
+    // private field names.
+    /// On first open the section draws the bar with each word in its own place: the
+    /// figure before its unit, the labels, the kinds and their reasons, and the length.
+    @Test func onFirstOpenTheSectionDrawsEachWordInItsPlace() throws {
+        let model = rig.model(recount: rig.counter.recount)
+        func bar(count: String, countLabel: String) -> some View {
+            SetupBar(heading: "This setup asks", count: count, countLabel: countLabel,
+                     asks: .liveKinds(["Form", "Tense", "Who the doer can be"]),
+                     retired: [
+                         RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
+                         RetiredQuestionKind("Voice", reason: "only one voice reachable"),
+                     ],
+                     lengthLabel: "How many",
+                     lengths: [Segment(QuizPlan.Length.fixed(5), english: "5"), Segment(.fixed(10), english: "10"),
+                               Segment(.fixed(20), english: "20"), Segment(.endless, english: "∞")],
+                     length: .constant(.fixed(10)),
+                     startLabel: "Start") {}
+                .frame(width: 390)
+        }
+        let drawn = try RenderedView(PracticeSetupBarSection(model: model, start: {}).frame(width: 390))
+        #expect(try drawn.difference(from: RenderedView(bar(count: "≈ 1,400", countLabel: "words"))).area == 0)
+        // The comparison sees the figure and its unit swapped, so a match above means something.
+        #expect(try drawn.difference(from: RenderedView(bar(count: "words", countLabel: "≈ 1,400"))).area > 0)
     }
 }
