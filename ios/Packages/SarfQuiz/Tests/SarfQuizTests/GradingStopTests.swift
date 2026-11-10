@@ -1,4 +1,4 @@
-// grade() stops the app on a submission the screen can't send: another mode, a pick never offered, a blank row or question, two picks where one is asked, a blank word.
+// grade() stops the app on a submission the screen can't send: one exit test per stop.
 
 import Foundation
 import Testing
