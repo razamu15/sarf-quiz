@@ -4,9 +4,14 @@ import Foundation
 import os
 import SarfQuiz
 
-// CHOICE: a save that fails is logged and the run goes on, as if it had been
-// saved. The student isn't told. Nothing is rolled back, so what failed to save
-// stays in the context and the next save tries it again.
+// ACCEPTED TRADE-OFF: a save that fails is logged and the run goes on, as if it
+// had been saved. The student isn't told. Nothing is rolled back, so what failed
+// to save stays in the context and the next save tries it again. The cost: until
+// a save goes through, the app's one context holds answers that aren't on disk,
+// so a read through it counts them, and a relaunch takes them away.
+// FUTURE FIX, reads after a failed save: the first fetch through a context whose
+// saves failed returns each failed save's rows again (300 rows for a run of 40),
+// rolled back or not. Home could read through a context of its own.
 /// Saves one run's history through the history service, as the run tells it.
 /// A new one for each run.
 ///
@@ -17,6 +22,8 @@ import SarfQuiz
 /// Used by: the quiz cover's run starter, which makes one for each run it
 /// starts; HistoryRecorderTests.
 @MainActor final class HistoryRecorder: SessionRecorder {
+    // CHOICE: three cases, not a `SavedSession?`, so "not opened yet" and
+    // "couldn't be opened" are not both nil.
     /// Where this run's session stands in the store.
     private enum SessionState {
         /// The run has not opened its session yet.
@@ -43,6 +50,8 @@ import SarfQuiz
     ///
     /// Used by: QuizRun, as it starts.
     func open(_ sessionKind: SessionKind, plan: QuizPlan, startedAt: Date) {
+        // CHOICE: this stop, and record's and close's before an open, stop the app
+        // rather than log: a run always opens first, and each run gets a new recorder.
         guard case .notOpenedYet = sessionState else {
             preconditionFailure("a history recorder was opened twice: each run gets its own")
         }
