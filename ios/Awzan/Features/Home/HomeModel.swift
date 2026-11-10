@@ -6,15 +6,17 @@ import SarfCore
 import SarfQuiz
 
 /// Home's numbers, its drill in front and its quotation, read again each time
-/// Home is shown and after a quiz closes over it. Nothing is read until then.
+/// Home is shown and after a quiz closes over it; and each drill's words,
+/// found off the main thread, which a drill's Start puts up as a quiz.
 ///
 ///     model.refresh()
 ///     model.historyStats    .numbers(dayStreak: .read(5), answersThisWeek: .read(86), …)
 ///     model.heroDrill       .lastPlayed(.mutall)
 ///     model.otherDrills     [.salim, .mazeed]
+///     await model.start(.mutall)    // openQuiz(pool, .preset(.mutall))
 ///
 /// Used by: the Home screen (makes one, once, in its state, and refreshes it),
-/// AppModel.makeHomeModel, HomeModelTests.
+/// AppModel.makeHomeModel, HomeModelTests, HomeModelDrillTests.
 @MainActor @Observable
 final class HomeModel {
     /// The stat strip's numbers as last read; nil until Home is first shown.
@@ -24,19 +26,48 @@ final class HomeModel {
     /// The quotation under the drills, picked again each time Home is shown; nil
     /// until it first is.
     private(set) var quote: HomeQuote?
+    /// Why a drill can't start. A drill missing here can, or will once its words
+    /// are found.
+    private(set) var cannotStart: [DrillPreset: CannotStartReason] = [:]
 
     @ObservationIgnored private let statsReads: HomeStatsReads
+    @ObservationIgnored private let lexicon: LexiconService
+    @ObservationIgnored private let conjugation: ConjugationService
+    /// A function and not a list, because a setting can change it while the app is open.
+    @ObservationIgnored private let playableTypes: @MainActor () -> [VerbType]
+    @ObservationIgnored private let openQuiz: @MainActor (WordPool, SessionKind) -> Bool
     @ObservationIgnored private let quotes: [HomeQuote]
     @ObservationIgnored private let now: () -> Date
 
-    // CHOICE: the init reads nothing. The Home screen makes a model each time it
-    // is drawn and SwiftUI keeps only the first, so the reads wait for refresh().
+    /// One drill's words being found, or found, for the plan they are of.
+    private struct DrillWalk {
+        let plan: QuizPlan
+        let pool: Task<WordPool, Never>
+    }
+
+    /// Each drill's latest walk. A walk whose plan is no longer the drill's is replaced.
+    @ObservationIgnored private var drillWalks: [DrillPreset: DrillWalk] = [:]
+    /// Whether a Start is waiting for its words, so a second tap does nothing.
+    @ObservationIgnored private var isStarting = false
+
+    // CHOICE: the init reads and walks nothing. The Home screen makes a model each
+    // time it is drawn and SwiftUI keeps only the first, so the work waits for refresh().
     /// - Parameters:
     ///   - statsReads: the reads of saved history.
+    ///   - lexicon, conjugation: what each drill's words are found in.
+    ///   - playableTypes: the verb types a drill may draw from, as they are now.
+    ///   - openQuiz: puts a quiz drawn from a pool up over the tabs; false when it gives no question.
     ///   - quotes: the quotations to pick from.
     ///   - now: the clock the day streak and this week are read by.
-    init(statsReads: HomeStatsReads, quotes: [HomeQuote], now: @escaping () -> Date) {
+    init(statsReads: HomeStatsReads, lexicon: LexiconService, conjugation: ConjugationService,
+         playableTypes: @escaping @MainActor () -> [VerbType],
+         openQuiz: @escaping @MainActor (WordPool, SessionKind) -> Bool,
+         quotes: [HomeQuote], now: @escaping () -> Date) {
         self.statsReads = statsReads
+        self.lexicon = lexicon
+        self.conjugation = conjugation
+        self.playableTypes = playableTypes
+        self.openQuiz = openQuiz
         self.quotes = quotes
         self.now = now
     }
@@ -56,7 +87,9 @@ final class HomeModel {
         return DrillPreset.allCases.filter { $0 != heroDrill.drillPreset }
     }
 
-    /// Reads the numbers and the last drill again, and picks a quotation.
+    /// Reads the numbers and the last drill again, picks a quotation, and starts
+    /// finding the words of any drill whose plan has changed, as when a setting
+    /// releases a verb type.
     ///
     /// Used by: the Home screen, each time it appears and when a quiz cover over
     /// it closes.
@@ -64,6 +97,71 @@ final class HomeModel {
         historyStats = readHistoryStats(asOf: now())
         heroDrill = readHeroDrill()
         quote = quotes.randomElement()
+        for drill in DrillPreset.allCases {
+            _ = currentWalk(of: drill)
+        }
+    }
+
+    /// A drill's plan as it is now: five words to parse, from its verb types
+    /// that are playable.
+    ///
+    ///     .salim    identify · madi, mudari · malum · raf · I · salim, mudaaf · fixed(5)
+    ///
+    /// Used by: the hero and list sections (its pills), currentWalk(of:).
+    func plan(of drill: DrillPreset) -> QuizPlan {
+        drill.plan(playableTypes: playableTypes())
+    }
+
+    /// Puts the drill up as a quiz, once its words are found. A drill whose plan
+    /// admits no word, or whose words give no question, starts nothing and says why.
+    ///
+    /// Used by: the hero's Start and each list row's tap.
+    func start(_ drill: DrillPreset) async {
+        guard !isStarting else { return }
+        isStarting = true
+        defer { isStarting = false }
+        let pool = await currentWalk(of: drill).value
+        // The walk has already said why.
+        guard pool.wordCount > 0 else { return }
+        if !openQuiz(pool, .preset(drill)) {
+            cannotStart[drill] = .gaveNoQuestion
+        }
+    }
+
+    /// The walk of the drill's words for its plan as it is now: the one under way
+    /// or done, or a new one off the main thread. A walk that finds no word says so
+    /// in `cannotStart`.
+    ///
+    /// Used by: refresh(), start(_:).
+    private func currentWalk(of drill: DrillPreset) -> Task<WordPool, Never> {
+        let plan = plan(of: drill)
+        if let walk = drillWalks[drill], walk.plan == plan {
+            return walk.pool
+        }
+        cannotStart[drill] = nil
+        let lexicon = lexicon
+        let conjugation = conjugation
+        let pool = Task {
+            let walked = await Self.walk(plan, lexicon: lexicon, conjugation: conjugation)
+            // Only the latest walk says whether the drill can start.
+            if walked.wordCount == 0, drillWalks[drill]?.plan == plan {
+                cannotStart[drill] = .noWords
+            }
+            return walked
+        }
+        drillWalks[drill] = DrillWalk(plan: plan, pool: pool)
+        return pool
+    }
+
+    // ACCEPTED TRADE-OFF: the three walks run at once when Home first appears.
+    // Mazīd fīhi's is the widest, 11,312 words; a Start tapped before it ends waits for it.
+    /// Every word a plan admits, found off the main actor.
+    ///
+    /// Used by: currentWalk(of:).
+    @concurrent
+    private nonisolated static func walk(_ plan: QuizPlan, lexicon: LexiconService,
+                                         conjugation: ConjugationService) async -> WordPool {
+        WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
     }
 
     /// The stat strip's numbers. "No drills yet" only when the accuracy read

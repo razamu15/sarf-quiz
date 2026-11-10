@@ -8,25 +8,24 @@ import Testing
 @MainActor
 @Suite("Home's model")
 struct HomeModelTests {
-    private let history: HandBuiltHistory
-    /// 4 Nov 2026, 21:31 in UTC, the day every answer below is given.
-    private let today = HistoryContainer.answeredAt
+    private let rig: HomeRig
+    private var history: HandBuiltHistory { rig.history }
+    /// The day every answer below is given, and the models' clock.
+    private let today = HomeRig.today
 
     init() throws {
-        history = try HandBuiltHistory()
+        rig = try HomeRig()
     }
 
     private struct StoreFailure: Error {}
 
-    /// The stats service's reads over this store, read in UTC.
     private func reads() throws -> HomeStatsReads {
-        HomeStatsReads(stats: history.stats(try LocalClock.calendar(LocalClock.utc)))
+        try rig.reads()
     }
 
-    /// A model over these reads, its clock stopped at `today`, picking from two quotations.
+    /// A model over these reads whose drills have no playable type, so no words are walked.
     private func model(_ reads: HomeStatsReads) -> HomeModel {
-        let today = today
-        return HomeModel(statsReads: reads, quotes: Array(HomeQuote.bundled.prefix(2)), now: { today })
+        rig.model(reads: reads)
     }
 
     /// A Weak verbs drill of five parse cards, the doer row wrong on the first.

@@ -1,0 +1,103 @@
+// Home's drills over the real lexicon: each Start opens its drill's own pool as that drill, a drill with no word or no question says why and opens nothing, a second tap waits, and a setting that changes the plan walks again.
+
+import Foundation
+import SarfCore
+import SarfQuiz
+import Testing
+@testable import Awzan
+
+@MainActor
+@Suite("Home's drills")
+struct HomeModelDrillTests {
+    private let rig: HomeRig
+
+    init() throws {
+        rig = try HomeRig()
+    }
+
+    /// Each quiz a model opened: the pool it drew from, and what started it.
+    @MainActor
+    private final class OpenedQuizzes {
+        var opened: [(pool: WordPool, sessionKind: SessionKind)] = []
+        /// What each open answers: true puts the quiz up.
+        var givesAQuestion = true
+
+        func open(_ pool: WordPool, _ sessionKind: SessionKind) -> Bool {
+            opened.append((pool, sessionKind))
+            return givesAQuestion
+        }
+    }
+
+    /// Each drill's Start opens a quiz drawn from that drill's own plan, as that drill.
+    @Test(arguments: DrillPreset.allCases)
+    func aStartOpensTheDrillsPool(_ drill: DrillPreset) async throws {
+        let quizzes = OpenedQuizzes()
+        let shipped = rig.shippedTypes
+        let model = rig.model(reads: try rig.reads(), playableTypes: { shipped }, openQuiz: quizzes.open)
+        model.refresh()
+        await model.start(drill)
+        try #require(quizzes.opened.count == 1)
+        #expect(quizzes.opened[0].sessionKind == .preset(drill))
+        #expect(quizzes.opened[0].pool.plan == drill.plan(playableTypes: shipped))
+        #expect(quizzes.opened[0].pool.wordCount > 0)
+        #expect(model.cannotStart[drill] == nil)
+    }
+
+    /// The pills read the plan: five words to parse.
+    @Test func aDrillsPlanIsFiveWordsToParse() throws {
+        let shipped = rig.shippedTypes
+        let model = rig.model(reads: try rig.reads(), playableTypes: { shipped })
+        #expect(model.plan(of: .mutall).length == .fixed(5))
+        #expect(model.plan(of: .mutall).quizType == .identify)
+    }
+
+    /// With no type playable, no drill has a word: Start opens nothing and says why.
+    @Test func aDrillWithNoWordCannotStart() async throws {
+        let model = rig.model(reads: try rig.reads())
+        model.refresh()
+        await model.start(.salim)
+        #expect(model.cannotStart[.salim] == .noWords)
+    }
+
+    /// Words that give no question: nothing goes up, and the drill says so.
+    @Test func aStartThatGivesNoQuestionSaysSo() async throws {
+        let quizzes = OpenedQuizzes()
+        quizzes.givesAQuestion = false
+        let shipped = rig.shippedTypes
+        let model = rig.model(reads: try rig.reads(), playableTypes: { shipped }, openQuiz: quizzes.open)
+        model.refresh()
+        await model.start(.salim)
+        #expect(quizzes.opened.count == 1)
+        #expect(model.cannotStart[.salim] == .gaveNoQuestion)
+    }
+
+    /// A tap while a Start waits for its words does nothing, so one quiz opens.
+    @Test func aSecondTapWhileStartingDoesNothing() async throws {
+        let quizzes = OpenedQuizzes()
+        let shipped = rig.shippedTypes
+        let model = rig.model(reads: try rig.reads(), playableTypes: { shipped }, openQuiz: quizzes.open)
+        model.refresh()
+        let first = Task { await model.start(.mazeed) }
+        let second = Task { await model.start(.salim) }
+        await first.value
+        await second.value
+        #expect(quizzes.opened.count == 1)
+    }
+
+    /// Releasing a verb type changes a drill's plan: the next refresh walks it again, and it can start.
+    @Test func aChangedPlanIsWalkedAgain() async throws {
+        let quizzes = OpenedQuizzes()
+        let shipped = rig.shippedTypes
+        var playable: [VerbType] = []
+        let model = rig.model(reads: try rig.reads(), playableTypes: { playable }, openQuiz: quizzes.open)
+        model.refresh()
+        await model.start(.salim)
+        #expect(model.cannotStart[.salim] == .noWords)
+
+        playable = shipped
+        model.refresh()
+        #expect(model.cannotStart[.salim] == nil)
+        await model.start(.salim)
+        #expect(quizzes.opened.map(\.sessionKind) == [.preset(.salim)])
+    }
+}
