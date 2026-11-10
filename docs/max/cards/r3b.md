@@ -161,6 +161,97 @@ made separately: the six parity tests and `everyCellMatchesTheCorpus` compare ev
 
 ## Checker found
 
+*Checker, first pass, at `9ddca56`. `git status --short` was empty before the first break and is empty after the
+last.*
+
+**Verdict: one fix, then it merges.** The fix does what D17 asks, in both engines, and only the eight cells move.
+One break in the JS goes uncaught (finding 1). It is a one-line test, and what it pins depends on the owner's answer
+to *Needs the owner* 1.
+
+### Findings
+
+| # | how bad | where | what | state |
+|---|---|---|---|---|
+| 1 | medium | `smoke.mjs:1362–1365` | **Gate 2: a break nothing catches.** Making the JS drop the yāʾ seat for a kasra hamza (`&& own !== KASRA`) leaves smoke at 506 passed and every `--check` up to date. The JS pins the ḍamma case (يَجِيئُونَ) but not the kasra case. Swift pins both (`مَجِيئِهِ` in `aDammaOrKasraHamzaKeepsItsYaSeatAfterALongI`), so the twins can drift on this row. Fix: one smoke check, `seatHamzas('مَجِيءِهِ')` → `مَجِيئِهِ`, beside the ḍamma one. If the owner picks fatḥa only, both checks flip instead. | open |
+| 2 | low | `hamza-seating.js:17–22` | The header still says "Nothing else calls it and nothing else should". The new `FUTURE FIX` two lines below says two more conjugators call it. So the file contradicts itself. The file is on the brief's list, and fixing the `Called by:` line is a one-line doc change (checklist 19). The card lists this as a choice to veto. I'd fix it now and drop the `FUTURE FIX`. | open (the owner's call) |
+| 3 | low | the card, *Proof*, "Between commits" | "The JS commit `045df49` is green by itself" is true for smoke only. At `045df49`, `export-content.mjs --check` and `dump-derived-nouns-as-if-in-form.mjs --check` both say *Regenerate*. That is expected, because the brief puts the corpus in the `wiring:` commit, but the line should say "smoke is green". | open |
+
+### The gates, re-run
+
+- **JS smoke:** 506 passed, 0 failed. **`export-content.mjs --check`:** up to date (56,162 words, roots.json
+  `sha256:893a17…`). **All five `dump-*.mjs --check`:** up to date.
+- **Parity snapshot, my own:** the base's `web-prototype` came from `git archive 5e54cc3`, and both dumps are in
+  `$TMPDIR/sprint-r3b-checker/`. **76,616 lines** on both sides. The diff is **exactly the card's eight lines**: six
+  `WORD يءس I amr` cells and two `DERV يءس IV/X masdar`. Meanings are unchanged. A scan of the new dump finds only two
+  other hamzas after a long ī, تَبْرِيء and تَهْنِيء, both final and bare, as before.
+- **Corpus and fixture, compared value by value:** the corpus moves in 8 values (the six commands and the IV and X
+  masdars), and `derived-nouns-as-if-in-form.json` in 2 (IV and X masdar). Nothing else changes.
+- **SarfCore:** 463 tests in 91 suites passed, with 1 known issue. Every parity suite passes, and so does
+  `everyCellMatchesTheCorpus`. **SarfQuiz:** 451 tests in 71 suites, 1 known issue. **App**
+  (`agent-app-test.sh`): 523 tests in 79 suites, `TEST SUCCEEDED`.
+- **Chart audits:** `AWZAN_WRITE_AUDIT=1 … --filter ChartAuditTests` gave 16 tests in 6 suites and rewrote nothing.
+  The committed audits are what the engines write.
+- **Unit files** (`unit-files.sh <worktree> 5e54cc3`): the unit's commits touch `hamza-seating.js`, `smoke.mjs`,
+  `HamzaSeating.swift`, `HamzaSeatingTests.swift`, `mithal-charts.md` and the card. `wiring: r3b` touches
+  `golden-corpus.json` and `derived-nouns-as-if-in-form.json`. That matches the brief. The one extra file is a
+  generated fixture. It went in the `wiring:` commit, and the card says so (*Needs the owner* 3). `roots.json`,
+  the lexicon and `KNOWN_CONJUGATION_ERRORS.md` are untouched. That doc doesn't name these cells.
+- **Swift rows against the JS:** I ran every input in the three new Swift tests, and the يَيْأَسُ control, through
+  the JS `seatHamzas`. All 15 match.
+
+### Deliberate breaks
+
+Each break was made alone, run, then copied back from a saved original, and the diff was checked empty.
+
+| # | break | caught by |
+|---|---|---|
+| J1 | JS `keepsYaSeat = false` (the fix undone) | smoke: اِيئَسْ, إِيئَاس, the ḍamma check; `export-content --check` |
+| J2 | JS drop `!isFinal` | smoke: تَبْرِيء; `export-content --check` |
+| J3 | JS add `&& own === FATHA` | smoke: the ḍamma check |
+| J4 | JS `carrier !== BARE` (keep any seat inside the word) | smoke: سءل VI تَسَاءَلَ; `export-content --check` |
+| J5 | JS inverted, `&& isFinal` | smoke: 4 checks; `export-content --check` |
+| J6 | JS `isFinal = i === parts.length - 2` | smoke: 8+ seating checks; `export-content --check` |
+| J7 | JS rule 1 reads `false` for `isFinal` | smoke: قرأ muḍāriʿ, "a final hamza reads only what is BEHIND it"; `export-content --check` |
+| **J8** | **JS add `&& own !== KASRA`** | **nothing: finding 1** |
+| S1 | Swift `keepsYaSeat = false` | `aHamzaInsideTheWordKeepsItsYaSeatAfterALongI`, `aDammaOrKasra…`, the two corpus-seating tests, `everyMithalRootFormMatchesTheCorpus`, `everyCellMatchesTheCorpus`, `theMithalAuditIsWhatTheEngineMakes`, `aTypeOnItsEngineGivesTheMadeUpRootsNoun` |
+| S2 | Swift drop `!isLast` | `aLastHamzaAfterALongIIsBare`, `aCarrierThatRepeatsTheLongVowelIsDropped`, `everyDerivedNounIsAlreadySeated`, mahmūz parity and audit |
+| S3 | Swift add `&& own == .vowel(.fatha)` | `aDammaOrKasraHamzaKeepsItsYaSeatAfterALongI` |
+| S4 | Swift `carrier != bare` | `aCarrierThatRepeatsTheLongVowelIsDropped`, `theLongVowelVotesWithItsHaraka`, mahmūz and mithāl parity |
+| S5 | Swift inverted, `&& isLast` | 4 `LongVowelInFrontTests`, mahmūz and mithāl parity, both corpus-seating tests |
+| S6 | Swift `isLast = index == parts.count - 2` | 12+ tests, 38 issues |
+| S7 | Swift rule 1 `if false` for `isLast` | `aLastHamzaReadsOnlyTheLetterBeforeIt`, `aFinalHamzaReadsOnlyWhatIsBehindIt`, mahmūz parity and audit |
+| S8 | Swift add `&& own != .vowel(.kasra)` | `aDammaOrKasraHamzaKeepsItsYaSeatAfterALongI` |
+| D1 | corpus: the 2ms command back to اِيءَسْ | `everyMithalRootFormMatchesTheCorpus`, `everyCellMatchesTheCorpus`, `everyChartWordIsAlreadySeated`; `export-content --check` |
+| D2 | as-if fixture: IV masdar back to إِيءَاس | `aTypeOnItsEngineGivesTheMadeUpRootsNoun`; `dump-derived-nouns-as-if-in-form --check` |
+| D3 | mithāl audit: X masdar back to اِسْتِيءَاس | `theMithalAuditIsWhatTheEngineMakes` |
+
+19 breaks: 18 caught, 1 not (J8).
+
+### Checklist, item by item
+
+- **Checked, nothing found:** 1, 2, 3 and 4 (no default, no nil stand-in; `keepsYaSeat` is read beside the shape
+  test, which is what says the letter in front is a long ī). 6 (no authored data touched). 7, 8 and 10 (one
+  condition, no walker; the table alternative is on the card as a choice). 9. 11 (173, 214 and 249 lines). 14 (the
+  Swift line is a literal port of the JS line). 16 (`isFinal` in JS and `isLast` in Swift each follow their own
+  file's existing words, "FINAL" and "Last in the word"). 18. 21 (each `CHOICE:` is two lines). 22 (`CHOICE:` in both
+  engines and both test files, rows on the card). 23. 24. 26 (no dump in the repo). 27 to 30 (generated files only
+  through their generators: every `--check` is up to date, and the audit rewrite is a no-op).
+- **Checked, finding:** 19 and 20 (finding 2: the JS `Called by:` contradicts itself). 25 (finding 1).
+- **Not applicable:** 5, 12, 13, 15, 17, 31, 32.
+
+### Against the spec and D17
+
+The eight new spellings are D17's own examples: اِيئَسْ and إِيئَاس, with اِيئَسَا، اِيئَسُوا، اِيئَسِي، اِيئَسْنَ and
+اِسْتِيئَاس by the same rule. The wider reading (any vowel, not only fatḥa) goes further than D17's words. It
+changes no cell today, and it matches the usual school rule for a medial hamza after a sākin yāʾ (مَجِيئِه،
+بَرِيئُون). Side note for *Needs the owner* 2: that same school rule is what gives هَيْئَة and would give يَيْئَسُ.
+So answering "wider" to 1 and "keep the alif" to 2 means following the handouts after a long ī and the
+dictionaries after a līn yāʾ. That is defensible, because D17 names only the long ī, but it is a mixed stance.
+`KNOWN_CONJUGATION_ERRORS.md` never listed these cells, so it doesn't need to change.
+
+**Not checked:** the spellings against a paper chart. I didn't drive the app either: no screen changed, and the app
+tests pass.
+
 ## Wiring
 
 `wiring: r3b` (`9b35a91`), generated files only, both from their generators:
