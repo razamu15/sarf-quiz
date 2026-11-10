@@ -8,6 +8,8 @@ import SarfQuiz
 // CHOICE: the values come ready to draw: the design system's own types (AnswerState,
 // ChipLabel, AxisLevel, AnswerPicking, PromptCardSize, VerdictMark) and finished
 // strings, so the screen and its sections map nothing.
+// CHOICE: a right answer is `isCorrect` in every value here, as SarfQuiz names it.
+// Only the design system's AnswerState.graded(isPicked:isRight:) keeps its own word.
 extension QuizModel {
     /// What the bar shows after the ✕.
     ///
@@ -229,6 +231,8 @@ extension QuizModel {
         var label: String { QuizCopy.chartLabel(form: wordSpec.form, shape: shape) }
     }
 
+    // CHOICE: the letter and its note are plain values, not optionals: a typed miss
+    // always differs somewhere, and typedMiss(in:) stops if grade() ever says otherwise.
     /// A typed answer that missed: what was typed over the right word, and where
     /// they first differ.
     ///

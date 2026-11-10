@@ -61,6 +61,8 @@ enum QuizCopy {
     /// Used by: QuizCopyTests. Built for the Quiz screen's bar.
     static let endQuiz = "End quiz"
 
+    // CHOICE: one word for ✕ and the alert's destructive button, as both say the
+    // same thing: leave the quiz.
     /// What VoiceOver says for the bar's ✕, and the Quit alert's button that quits.
     ///
     /// Used by: QuizCopyTests. Built for the Quiz screen's bar and its Quit alert.
