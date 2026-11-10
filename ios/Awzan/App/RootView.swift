@@ -28,7 +28,7 @@ struct RootView: View {
         .preferredColorScheme(model.settings[.appearance].colorScheme)
     }
 
-    /// Each tab's screen. A tab with no screen yet shows its name.
+    /// Each tab's screen.
     @ViewBuilder
     private func screen(for tab: AppTab) -> some View {
         switch tab {
@@ -37,24 +37,6 @@ struct RootView: View {
         case .tables: TablesScreen(model: model.tables)
         case .more: MoreScreen(model: model.more, history: model.moreHistory)
         }
-    }
-}
-
-/// Stands in for a tab's screen until it is built.
-private struct EmptyTab: View {
-    let title: String
-
-    var body: some View {
-        VStack(spacing: Midad.space2) {
-            Text(title)
-                .typeStyle(.screenTitle)
-                .foregroundStyle(Midad.ink)
-            Text("Not built yet")
-                .typeStyle(.caption)
-                .foregroundStyle(Midad.inkFaint)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Midad.ground)
     }
 }
 
