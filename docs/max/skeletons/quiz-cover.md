@@ -315,6 +315,9 @@ them, and decisions 4 and 5 reach S4.10 and S6.1.
   `QuizCover` object, `Identifiable` by itself. A replay changes the cover's page, never the cover, so SwiftUI keeps
   it up.
   - Same setup again: the cover's `id` is the same before and after; its page goes from `results(A)` to `quiz(B)`.
+  - The `id` is Swift's own for any object, read from no actor. An `id` worked out from the page does not build: in
+    Swift 6 it is on the main actor, and the build stops with "conformance of 'QuizCover' to protocol
+    'Identifiable' crosses into main actor-isolated code" (measured, in this unit's own break run).
 - **Alternatives.**
   - (a) The item is the `QuizRun`. A replay is a new run, so a new item: SwiftUI takes the cover down and puts a new
     one up. The student would see it slide down and back up between rounds.
