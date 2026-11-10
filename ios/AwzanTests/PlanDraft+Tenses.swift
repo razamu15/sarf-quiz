@@ -9,8 +9,7 @@ extension PlanDraft {
     ///
     ///     .firstOpen(ticking: [.amr])     identify · amr · malum · raf · I, II, X · salim · 10
     ///
-    /// Used by: PlanDraftAppliesTests, PracticeChartScopeSectionTests,
-    /// PracticeSetupBarSectionTests.
+    /// Used by: PracticeChartScopeSectionTests, PracticeSetupBarSectionTests.
     static func firstOpen(ticking tenses: Set<Tense>) -> PlanDraft {
         var draft = PlanDraft.firstOpen(length: .fixed(10))
         for tense in Tense.allCases where draft.tenses.contains(tense) != tenses.contains(tense) {

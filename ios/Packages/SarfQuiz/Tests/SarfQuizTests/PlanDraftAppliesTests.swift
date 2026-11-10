@@ -1,13 +1,24 @@
 // Which chart rows can apply to a Practice draft: voice while a tense other than the amr is ticked, iʿrāb with the muḍāriʿ, the chart scope for every type but Derived nouns.
 //
 // The rules are practice-classic.js's: `hasVoiced` (:68), `hasMudari` (:77), and the derived check (:56).
+// SarfQuiz is imported without @testable, so these read the rules as the app does.
 
 import SarfCore
 import SarfQuiz
 import Testing
-@testable import Awzan
 
 struct PlanDraftAppliesTests {
+    /// The first-open draft, ten questions, with only these tenses ticked.
+    ///
+    /// Used by: the tests below.
+    private static func firstOpen(ticking tenses: Set<Tense>) -> PlanDraft {
+        var draft = PlanDraft.firstOpen(length: .fixed(10))
+        for tense in Tense.allCases where draft.tenses.contains(tense) != tenses.contains(tense) {
+            draft.toggle(tense)
+        }
+        return draft
+    }
+
     @Test func onFirstOpenEveryChartRowApplies() {
         let draft = PlanDraft.firstOpen(length: .fixed(10))
         #expect(draft.voiceApplies)
@@ -23,7 +34,7 @@ struct PlanDraftAppliesTests {
     /// Voice applies while any tense but the amr is ticked.
     @Test(arguments: zip(tenseChoices, [true, true, false, true, true, true, false]))
     func voiceAppliesWhileATenseOtherThanTheAmrIsTicked(tenses: Set<Tense>, applies: Bool) {
-        let draft = PlanDraft.firstOpen(ticking: tenses)
+        let draft = Self.firstOpen(ticking: tenses)
         #expect(draft.tenses == tenses)
         #expect(draft.voiceApplies == applies)
     }
@@ -31,7 +42,9 @@ struct PlanDraftAppliesTests {
     /// Iʿrāb applies only with the muḍāriʿ.
     @Test(arguments: zip(tenseChoices, [false, true, false, false, true, true, false]))
     func moodAppliesOnlyWithTheMudari(tenses: Set<Tense>, applies: Bool) {
-        #expect(PlanDraft.firstOpen(ticking: tenses).moodApplies == applies)
+        let draft = Self.firstOpen(ticking: tenses)
+        #expect(draft.tenses == tenses)
+        #expect(draft.moodApplies == applies)
     }
 
     /// Unticking the muḍāriʿ stops the iʿrāb row applying, and keeps its choice.
