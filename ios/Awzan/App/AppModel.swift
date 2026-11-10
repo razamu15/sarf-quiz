@@ -62,7 +62,8 @@ final class AppModel {
 
     // CHOICE: the store is a parameter, so a test can save without touching the
     // simulator's store. The default says it is never synced, though with no
-    // iCloud entitlement it couldn't be.
+    // iCloud entitlement it couldn't be. Its file is SwiftData's own default,
+    // `default.store` in Application Support: a stored name, pinned by a test.
     /// Loads the lexicon, then the conjugation service, from what is bundled,
     /// and opens the store of saved history that `historyStore` describes: the
     /// one on this device, unless a test hands in one in memory. Fails if either
