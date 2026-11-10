@@ -1,0 +1,82 @@
+// The Quiz screen's own words: the bar's count, the rows-missed line, the diff's note, a quoted reading, a tip's line, and the button words.
+
+import Testing
+@testable import Awzan
+@testable import SarfQuiz
+
+/// The tip of that name in the table, or the test fails.
+///
+/// Used by: the tip tests below.
+private func tip(_ id: String) throws -> Tip {
+    try #require(Tip.all.first { $0.id == id }, "no tip \(id)")
+}
+
+struct QuizCopyTests {
+    // MARK: The bar
+
+    /// The count reads from 1: the first of five is 1 of 5, the last 5 of 5.
+    @Test func theCountReadsFromOne() {
+        #expect(QuizCopy.count(now: 0, total: 5) == "1 of 5")
+        #expect(QuizCopy.count(now: 2, total: 10) == "3 of 10")
+        #expect(QuizCopy.count(now: 4, total: 5) == "5 of 5")
+    }
+
+    @Test func aDroppedRowsReason() {
+        #expect(QuizCopy.droppedRowReason == "no word fits every row")
+    }
+
+    // MARK: The rows missed
+
+    /// The rows right in words, then the rows missed, joined as a list is in English.
+    @Test(arguments: [
+        (4, ["Who the doer can be"], "Four rows right · Who the doer can be missed."),
+        (3, ["Tense", "Who the doer can be"], "Three rows right · Tense and Who the doer can be missed."),
+        (2, ["Form", "Iʿrāb", "Voice"], "Two rows right · Form, Iʿrāb and Voice missed."),
+        (1, ["Tense"], "One row right · Tense missed."),
+        (0, ["Form", "Tense"], "No rows right · Form and Tense missed."),
+    ])
+    func theRowsMissedLine(rightCount: Int, missedLabels: [String], line: String) {
+        #expect(QuizCopy.rowsMissed(rightCount: rightCount, missedLabels: missedLabels) == line)
+    }
+
+    // MARK: The diff
+
+    /// The note counts letters from 1, where divergeAt counts from 0.
+    @Test func theDiffNoteCountsFromOne() {
+        #expect(QuizCopy.divergesAt(0) == "It diverges at letter 1.")
+        #expect(QuizCopy.divergesAt(3) == "It diverges at letter 4.")
+    }
+
+    // MARK: The sheet's text
+
+    @Test func aReadingIsInCurlyQuotationMarks() {
+        #expect(QuizCopy.quotedReading("she helps / will help") == "\u{201C}she helps / will help\u{201D}")
+    }
+
+    /// A tip with an example prints it after a space; one without prints the rule alone.
+    @Test func aTipsLine() throws {
+        let withExample = try tip("mudari-prefix-letters")
+        #expect(QuizCopy.tipLine(withExample) == """
+            Every muḍāriʿ opens with one of أ ن ي ت, and the four are remembered as one word. A verb starting \
+            with any other letter cannot be a muḍāriʿ, whatever else it looks like. أَنَيْتُ
+            """)
+        let withoutExample = try tip("madi-carries-its-pronoun-behind")
+        #expect(QuizCopy.tipLine(withoutExample) == withoutExample.english)
+    }
+
+    // MARK: The words on the buttons
+
+    /// Each word as the design writes it.
+    @Test func theButtonWords() {
+        #expect(QuizCopy.endQuiz == "End quiz")
+        #expect(QuizCopy.quit == "Quit")
+        #expect(QuizCopy.check == "Check")
+        #expect(QuizCopy.correct == "Correct")
+        #expect(QuizCopy.notQuite == "Not quite")
+        #expect(QuizCopy.typedLabel == "You wrote")
+        #expect(QuizCopy.expectedLabel == "Correct")
+        #expect(QuizCopy.fullTable == "Full table")
+        #expect(QuizCopy.continueToNextQuestion == "Continue")
+        #expect(QuizCopy.seeResults == "See results")
+    }
+}
