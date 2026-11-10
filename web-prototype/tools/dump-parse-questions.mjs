@@ -4,9 +4,9 @@
 //
 //   rootsHash   the hash golden-corpus.json carries, so the Swift test can tell
 //               a stale dump from a wrong question before it compares anything.
-//   plans       two of the six standard plans of product-spec/screens/03-practice.md:
-//               the first-open plan and the widest one. For each: its name, the
-//               plan, relevance's live rows, and the questions.
+//   plans       three of the six standard plans of product-spec/screens/03-practice.md:
+//               the first-open plan, the widest one, and the amr alone. For each:
+//               its name, the plan, relevance's live rows, and the questions.
 //   questions   one line per card parseQuestion() built from that pool: the
 //               word drawn, the prompt's text and gloss, each row's select,
 //               option values in the order shown and right values, the
@@ -77,8 +77,11 @@ const J = JSON.stringify;
 const QUESTIONS_PER_PLAN = 200;
 
 /**
- * The first-open plan and the widest standard plan, on sound verbs in forms I,
- * II and X, as dump-pool.mjs writes them.
+ * The first-open plan, the widest standard plan and the amr alone, on sound
+ * verbs in forms I, II and X, as dump-pool.mjs writes them.
+ *
+ * CHOICE: the amr alone is here because the widest plan never draws a command:
+ * with both voices live a word needs a passive, and a command has none.
  *
  * Used by: the loop below.
  */
@@ -88,6 +91,8 @@ const PLANS = [
     name: 'every tense, both voices, all moods',
     tenses: ['madi', 'mudari', 'amr'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb', 'jazm'],
   },
+  // Last, so the cards of the two above stay those of a dump without it.
+  { name: 'amr only', tenses: ['amr'], voices: ['malum'], moods: ['raf'] },
 ];
 
 /** What both plans share. */

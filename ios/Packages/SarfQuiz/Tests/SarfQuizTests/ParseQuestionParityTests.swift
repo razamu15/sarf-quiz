@@ -103,12 +103,16 @@ struct ParseQuestionParityTests {
                 "stale: regenerate with node web-prototype/tools/dump-parse-questions.mjs")
     }
 
-    /// The dump holds the first-open plan and the widest standard plan, 200
-    /// cards each, and between them reaches every row and every collapse.
-    @Test func theDumpReachesEveryRowAndEveryCollapse() {
-        #expect(dump.plans.map(\.name) == ["first open", "every tense, both voices, all moods"])
+    /// The dump holds the first-open plan, the widest standard plan and the amr
+    /// alone, 200 cards each. Between them they reach every row, every tense,
+    /// and the iʿrāb and doer collapses. The voice never collapses on a sound
+    /// verb, so يُرَادُّ in the maker's tests is the voice collapse's only check.
+    @Test func theDumpReachesEveryRowEveryTenseAndTwoCollapses() {
+        #expect(dump.plans.map(\.name) == ["first open", "every tense, both voices, all moods", "amr only"])
         #expect(dump.plans.allSatisfy { $0.questions.count == 200 })
-        let rows = dump.plans.flatMap(\.questions).flatMap(\.rows)
+        let questions = dump.plans.flatMap(\.questions)
+        #expect(Set(questions.map(\.word.tense)) == Set(Tense.allCases))
+        let rows = questions.flatMap(\.rows)
         #expect(Set(rows.map(\.axis)) == Set(ParseAxis.allCases))
         #expect(Set(rows.filter { $0.correct.count > 1 }.map(\.axis)) == [.mood, .doer])
         #expect(rows.contains { $0.axis == .mood && $0.correct == ["mabni"] })
@@ -169,6 +173,8 @@ struct ParseQuestionParityTests {
                     if row.selectionRule != jsRow.select { differ.append("\(label): \(row.axis) select") }
                     if Set(row.correctKeys) != Set(jsCorrect) { differ.append("\(label): \(row.axis) right chips") }
                     switch row.axis {
+                    // CHOICE: the doer row is compared by its right chips and its count;
+                    // its wrong slots are a random sample in both, so they can't match.
                     case .doer:
                         if row.options.count != jsOptions.count { differ.append("\(label): doer chip count") }
                     case .form, .tense, .mood, .voice:
