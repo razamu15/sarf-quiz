@@ -42,8 +42,8 @@ func produceQuestion(about drawn: DrawnWord, in pool: WordPool) -> Question {
         category: .produce,
         wordSpec: drawn.wordSpec,
         prompt: .spec(gloss: gloss),
-        // The engine's own string. Nothing else is accepted: the final ḥaraka is
-        // the lesson, so "close" is not a pass.
+        // The engine's own string is the one answer: the final ḥaraka is the
+        // lesson, so "close" is not a pass.
         response: .typed(acceptedWord: drawn.word),
         feedback: Feedback(
             // A word with no English reading has none on the sheet, never an empty one.
