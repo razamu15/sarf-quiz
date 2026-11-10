@@ -23,7 +23,8 @@ public enum QuestionCategory: String, CaseIterable, Codable, Sendable {
     // exactly one quiz type.
     /// The quiz type a session asks this kind of question in.
     ///
-    /// Used by: Question.quizType, and through it the saved answers' index.
+    /// Used by: Question.quizType, and through it the saved answers' index;
+    /// relevance (`Relevance(of:droppedForSession:)`), for the kinds a session asks.
     public var quizType: QuizType {
         switch self {
         case .parse:                                   return .identify
