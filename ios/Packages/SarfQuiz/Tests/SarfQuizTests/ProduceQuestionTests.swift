@@ -86,6 +86,7 @@ struct ProduceQuestionTests {
 
     /// A verb with no English parts has no reading, so the sheet lists none,
     /// never an empty one. No lexicon verb lacks them, so this نصر is built here.
+    /// Its sentence is from produce.js; its empty readings are EnglishVerb's, not the JS's.
     @Test func aWordWithNoEnglishReadingHasNoneOnTheSheet() throws {
         let nasr = try #require(lexicon.root(forKey: "نصر"))
         let formI = try #require(nasr.forms[.i])
