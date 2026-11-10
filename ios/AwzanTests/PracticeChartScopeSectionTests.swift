@@ -44,14 +44,15 @@ struct PracticeChartScopeSectionTests {
         #expect(axis.chips.map(\.isSelected) == [true, false])
     }
 
-    /// The amr alone: Iʿrāb needs the muḍāriʿ, Voice says the amr is one chart, and
-    /// both keep their chips' choice, disabled in place.
+    /// The amr alone: Iʿrāb needs the muḍāriʿ, Voice says the amr is one chart (the
+    /// hint is under Voice only), and both keep their chips' choice, disabled in place.
     @Test func theAmrAloneDisablesIrabAndVoiceAndSaysWhy() {
         let amr = PlanDraft.firstOpen(ticking: [.amr])
         let mood = PracticeChartScopeSection.moodAxis(amr) { _ in }
         let voice = PracticeChartScopeSection.voiceAxis(amr) { _ in }
         #expect(!mood.applies)
         #expect(mood.note == "needs the muḍāriʿ")
+        #expect(mood.hint == nil)
         #expect(mood.chips.map(\.isSelected) == [true, false, false])
         #expect(!voice.applies)
         #expect(voice.note == nil)
@@ -66,7 +67,9 @@ struct PracticeChartScopeSectionTests {
         #expect(!voice.applies)
         #expect(voice.note == "needs the māḍī or the muḍāriʿ")
         #expect(voice.hint == nil)
-        #expect(PracticeChartScopeSection.moodAxis(none) { _ in }.note == "needs the muḍāriʿ")
+        let mood = PracticeChartScopeSection.moodAxis(none) { _ in }
+        #expect(mood.note == "needs the muḍāriʿ")
+        #expect(mood.hint == nil)
     }
 
     /// The māḍī with the amr: Voice applies, with no hint, and Iʿrāb needs the muḍāriʿ.

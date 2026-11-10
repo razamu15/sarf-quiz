@@ -1,4 +1,4 @@
-// The setup bar from a real count: the count in its unit, the live kinds or the line to widen, each retired kind with its rule's reason, the lengths, and the length row's reads and taps.
+// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, each retired kind with its rule's reason, the lengths, and the length row's reads and taps.
 //
 // The counts and kinds are relevance.js's for the same plans (product-spec/screens/03-practice.md's table, and
 // Fixtures/plan-pools.json in SarfQuiz's tests).
@@ -63,6 +63,21 @@ struct PracticeSetupBarSectionTests {
             RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
             RetiredQuestionKind("Voice", reason: "only one voice reachable"),
         ])
+    }
+
+    /// Every tense, both voices and every mood: all five kinds live, in the rules'
+    /// order, and none retired.
+    @Test func theWidestSetupAsksAllFiveKindsInTheRulesOrder() {
+        var draft = PlanDraft.firstOpen(length: .fixed(10))
+        draft.toggle(Tense.amr)
+        draft.toggle(Voice.majhul)
+        draft.toggle(Mood.nasb)
+        draft.toggle(Mood.jazm)
+        let counted = counted(draft)
+        #expect(PracticeSetupBarSection.count(of: counted).figure == "≈ 5,396")
+        #expect(PracticeSetupBarSection.asks(counted)
+            == .liveKinds(["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be"]))
+        #expect(PracticeSetupBarSection.retired(counted.relevance).isEmpty)
     }
 
     /// Derived nouns count questions, one per noun for each live kind.
