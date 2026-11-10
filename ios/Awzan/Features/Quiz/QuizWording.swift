@@ -222,4 +222,16 @@ enum QuizCopy {
     ///
     /// Used by: QuizCopyTests. Built for the Full table peek.
     static let backToTheQuestion = "Back to the question"
+
+    // MARK: The typed answer
+
+    /// What VoiceOver calls the field a word is typed into.
+    ///
+    /// Used by: QuizTypedAnswer.
+    static let typedFieldLabel = "Your answer"
+
+    /// The faint text in the empty field.
+    ///
+    /// Used by: QuizTypedAnswer.
+    static let typedFieldPlaceholder = "…"
 }
