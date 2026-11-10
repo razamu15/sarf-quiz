@@ -214,7 +214,9 @@ struct QuizModelTests {
     }
 
     /// Each question of a set length puts its own card on screen: its prompt, the word its root tiles and pills
-    /// are read off, its ask, and its own options or chips, never the first question's.
+    /// are read off, its ask, and its own options or chips, never the first question's. Before Check nothing on it
+    /// is judged, and once checked its sheet is its own. The questions are answered wrong and right in turn, so a
+    /// verdict, a missed row or a chart left over from the question before would show.
     @Test(arguments: QuizType.allCases)
     func eachQuestionShowsItsOwnCard(quizType: QuizType) throws {
         let model = QuizModel(run: try QuizModelRuns.drawn(quizType, length: .fixed(5)))
@@ -222,12 +224,35 @@ struct QuizModelTests {
         // More than one word is asked, so a card stuck on one of them would show.
         #expect(Set(questions.map(\.wordSpec)).count > 1)
         for (index, question) in questions.enumerated() {
-            #expect(model.prompt == question.prompt, "question \(index + 1)")
-            #expect(model.promptWordSpec == question.wordSpec, "question \(index + 1)")
-            #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.category.hint),
-                    "question \(index + 1)")
-            #expect(shownKeys(model.answerArea) == optionKeys(question.response), "question \(index + 1)")
-            QuizModelAnswers.right(model)
+            let place: Comment = "question \(index + 1)"
+            #expect(model.prompt == question.prompt, place)
+            #expect(model.promptWordSpec == question.wordSpec, place)
+            #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.category.hint), place)
+            #expect(shownKeys(model.answerArea) == optionKeys(question.response), place)
+            // Before Check: no verdict, no missed row, no sheet, every answer untouched.
+            #expect(model.answerSheet == nil, place)
+            #expect(model.firstMissedAxis == nil, place)
+            #expect(everyAnswer(model).allSatisfy { $0.state == .untouched }, place)
+            switch model.answerArea {
+            case .choice:
+                break
+            case .typed(let text, let isCorrect):
+                #expect(text.isEmpty, place)
+                #expect(isCorrect == nil, place)
+            case .parse(let rows):
+                #expect(rows.allSatisfy { $0.isCorrect == nil && $0.verdict == nil }, place)
+            }
+            // The first, third and fifth answered wrong; the second and fourth right.
+            let answersRight = !index.isMultiple(of: 2)
+            if answersRight { QuizModelAnswers.right(model) } else { try QuizModelAnswers.wrong(model) }
+            let sheet = try #require(model.answerSheet, place)
+            #expect(sheet.isCorrect == answersRight, place)
+            #expect(sheet.explanation == question.feedback.explanation, place)
+            #expect(sheet.readings == question.feedback.readings.map(QuizCopy.quotedReading), place)
+            switch question.wordSpec.position {
+            case .chartCell:   #expect(sheet.fullTable?.wordSpec == question.wordSpec, place)
+            case .derivedNoun: #expect(sheet.fullTable == nil, place)
+            }
             if model.run.hasNext { model.advance() }
         }
     }

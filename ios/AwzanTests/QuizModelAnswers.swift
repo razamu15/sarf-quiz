@@ -41,7 +41,7 @@ enum QuizModelAnswers {
     /// first row's first wrong chip, every other row right; a typed word with its
     /// last character, a mark or a letter, left off.
     ///
-    /// Used by: the tests of a wrong answer.
+    /// Used by: the tests of a wrong answer, and eachQuestionShowsItsOwnCard, for every other question.
     static func wrong(_ model: QuizModel) throws {
         switch model.run.currentQuestion.response {
         case .choice(let selectionRule, let options):
