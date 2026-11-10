@@ -9,7 +9,7 @@ extension ResultsModel {
     ///
     ///     تَنْصُرُ   “she helps / will help” · “you (m) help / will help”
     ///     parse: the doer row, picked [she], right [she, you (m)]
-    ///     tip taa-serves-hiya-and-anta · has a chart
+    ///     tip taa-serves-hiya-and-anta · chart: muḍāriʿ maʿrūf marfūʿ, she outlined
     ///
     /// Used by: ResultsModel.misses, the miss cards.
     struct Miss: Hashable {
@@ -32,16 +32,25 @@ extension ResultsModel {
         let wordSpec: WordSpec
 
         // FUTURE FIX, one chart rule: the quiz sheet's Full table button shows by
-        // this same rule. When the quiz model draws it, the two read one rule in
-        // SarfQuiz, on WordPosition.
-        /// Whether *See the table* has a chart to open: a conjugated word has one,
-        /// a derived noun has none.
+        // this same rule. The two belong in one rule in SarfQuiz, on WordPosition.
+        // FUTURE FIX, one peek: the chart and the peek's model are the quiz's own
+        // (QuizModel.FullTableChart, QuizPeekModel). Both screens open the peek, so
+        // the two belong in a file the screens share.
+        // CHOICE: the word's own cell is outlined, where the quiz's Full table
+        // outlines every cell a parse card's doer row grades right.
+        /// The chart *See the table* opens, with the word's own cell outlined. Nil
+        /// for a derived noun, which sits in no chart, so the card has no link.
         ///
-        /// Used by: the miss cards (the link is drawn only when there is one).
-        var hasChart: Bool {
+        ///     تَنْصُرُ (she)   muḍāriʿ maʿrūf marfūʿ · she outlined
+        ///     مُسْتَخْرَج      nil
+        ///
+        /// Used by: the miss cards (the link, and the peek it opens).
+        var chart: QuizModel.FullTableChart? {
             switch wordSpec.position {
-            case .chartCell:   return true
-            case .derivedNoun: return false
+            case .chartCell(let shape, let slot):
+                return QuizModel.FullTableChart(wordSpec: wordSpec, shape: shape, outlinedSlots: [slot])
+            case .derivedNoun:
+                return nil
             }
         }
     }

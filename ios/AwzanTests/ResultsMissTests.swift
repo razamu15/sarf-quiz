@@ -1,4 +1,4 @@
-// A Results miss, from answers built by hand: the word each kind of question was about, what was said beside what was right, the tip, and whether there is a chart.
+// A Results miss, from answers built by hand: the word each kind of question was about, what was said beside what was right, the tip, and the chart See the table opens.
 
 import SarfCore
 @testable import SarfQuiz
@@ -122,14 +122,17 @@ struct ResultsMissTests {
         #expect(try onlyMiss(of: [tenseMissed], quizType: .identify).tip == Tip.shown(for: tenseMissed).first)
     }
 
-    /// A conjugated word has a chart to open; a derived noun has none.
+    /// A conjugated word has a chart to open, its own cell outlined, though the
+    /// card grades another cell right too; a derived noun has none.
     @Test func onlyAConjugatedWordHasAChart() throws {
         let parse = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
-        #expect(try onlyMiss(of: [parse], quizType: .identify).hasChart)
-        #expect(try onlyMiss(of: [try ResultsAnswers.written(right: false)], quizType: .produce).hasChart)
+        #expect(try onlyMiss(of: [parse], quizType: .identify).chart
+                == QuizModel.FullTableChart(wordSpec: parse.question.wordSpec, shape: .mudariMalumRaf,
+                                            outlinedSlots: [.p3fs]))
+        #expect(try onlyMiss(of: [try ResultsAnswers.written(right: false)], quizType: .produce).chart != nil)
         let derived = ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), picked: .derivedNounType(.masdar))
         let derivedMiss = try onlyMiss(of: [derived], quizType: .derived)
-        #expect(!derivedMiss.hasChart)
+        #expect(derivedMiss.chart == nil)
         #expect(derivedMiss.wordSpec == derived.question.wordSpec)
     }
 

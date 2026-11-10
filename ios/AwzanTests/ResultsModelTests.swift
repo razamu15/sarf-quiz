@@ -60,7 +60,7 @@ struct ResultsModelTests {
             // The word is the right option, behind its particle when one governs it.
             #expect(miss.word == [right.governingParticle, rightWord].compactMap { $0 }.joined(separator: " "))
             #expect(miss.readings == question.feedback.readings)
-            #expect(miss.hasChart)
+            #expect(miss.chart != nil)
         }
     }
 
@@ -92,7 +92,7 @@ struct ResultsModelTests {
                 continue
             }
             #expect(miss.word == text)
-            #expect(miss.hasChart)
+            #expect(miss.chart != nil)
         }
 
         let rowsPerCard = try run.questions.map { question -> [ParseAxis] in
@@ -129,7 +129,7 @@ struct ResultsModelTests {
             #expect(miss.whatWasSaid == .typed(text: String(acceptedWord.dropLast()), divergeAt: divergeAt))
             #expect(text == String(acceptedWord.dropLast()))
             #expect(divergeAt != nil)
-            #expect(miss.hasChart)
+            #expect(miss.chart != nil)
         }
     }
 
