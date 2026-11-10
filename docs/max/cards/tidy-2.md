@@ -18,7 +18,9 @@
    - **Leave them as they are**: the wiring split stays visible, and one commit in the history doesn't build.
 
 The checker's first pass raised only these two for you. On 1 it picks what I did, keep; on 2 it says squash if every
-commit must build. Fix round 1 (`d855ce7`, `f1ddbce`) changes neither question.
+commit must build. Fix round 1 (`d855ce7`, `f1ddbce`) changes neither question. Its second pass keeps both open, with
+the same picks, and confirms 2 with a build: with `ConjugationServiceTests` as it is on the base, SarfCore's tests
+stop at `call can throw but is not marked with 'try'` (its break 13).
 
 ## What it is
 
@@ -157,10 +159,23 @@ skipped.
   `QuizPromptPreview.swift:16–24`, in `QuizPromptSectionTests`' size loops, and as `.full` and `.compact` in the
   gallery bench. Each was found by grep and read at the call site.
 
+**After the checker's second pass** (`42c5d76`). It found nothing to fix: its new note, that every dumped plan is
+sālim-only, is under *Leaves for later*. No code changed, only this card. The gates, re-run on `42c5d76`:
+
+- **SarfCore:** **460 tests in 91 suites passed**, 1 known issue, no warnings. The log is
+  `$TMPDIR/sprint-tidy-2/r1b-sarfcore.log`.
+- **SarfQuiz:** **451 tests in 71 suites passed**, 1 known issue, no warnings. The log is
+  `$TMPDIR/sprint-tidy-2/r1b-sarfquiz.log`.
+- **App:** `agent-app-test.sh`: **523 tests in 79 suites passed**, `** TEST SUCCEEDED **`. The count is
+  unchanged. The log is `$TMPDIR/sprint-tidy-2/r1b-app.log`.
+- **JS smoke:** **502 passed, 0 failed**. `export-content.mjs --check`: up to date.
+- **The new note, checked:** all 24 pools in `plan-pools.json` (six plans, each under the four quiz types) have
+  `types: ["salim"]`.
+
 **Not checked:** I didn't build each commit on its own. `c8d903b` is known not to build SarfCore's tests until
-`2806257` lands (*Needs the owner* 2). A caller reached only through a key path, a protocol or a generic could be
-missing from a `Used by:` line, because grep looks for names. I took no screenshots and opened no previews: only
-comments changed in the app.
+`2806257` lands (*Needs the owner* 2); the checker's second pass confirmed it with a build. A caller reached only
+through a key path, a protocol or a generic could be missing from a `Used by:` line, because grep looks for names. I
+took no screenshots and opened no previews: only comments changed in the app.
 
 ## Checker found
 
@@ -436,4 +451,8 @@ Problems I saw on the way. None of them is in this brief, so I left each line al
   line: it adds `SetupCounterCountTests` and keeps the `FUTURE FIX`. The merged line should name all four readers,
   `PoolParityTests`, `ParseAxisLiveParityTests`, `RelevanceParityTests` and `SetupCounterCountTests`, and drop the
   `FUTURE FIX`.
+- **No dumped plan has two verb types** (the checker's second-pass note). All six standard plans in
+  `plan-pools.json` are `types: ["salim"]`, so a `DumpedPlan` that kept only a plan's first verb type would pass every
+  parity test. A plan that ticks two types, sālim and ajwaf say, in `dump-pool.mjs` would pin it. The script and the
+  fixture are shared files, so that is the owner's change.
 - **`FUTURE FIX` closed:** *one plan decoder* (`DumpedPlan.swift`). None added.
