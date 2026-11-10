@@ -237,7 +237,83 @@ no engine builds either word today, because no engine writes a noun's case endin
 the ī (يَجِئْ، جِئْ). The app was not driven, and no screen changed. A Swift parity dump of every engine was not
 made separately: the six parity tests and `everyCellMatchesTheCorpus` compare every cell with the new corpus.
 
+*Added by the checker, recheck 4, under ledger D4 (finding 7):* a last hamza after a long ā or ū with an ending. Swift
+pins only ā (جَاءَ), and the JS pins neither, so keeping أ or ؤ there (جَاأَ، يَسُوؤُ) passes in the JS, and for ū in
+Swift too. No engine builds such a word today: the corpus's long-vowel-then-last-hamza words are nouns with no ending
+(مَقْرُوء، إِنْشَاء), and the verbs that would bring one (جاء، ساء) are ajwaf, which doesn't run the pass. This is
+r3a's rule, and this unit leaves it unchanged.
+
 ## Checker found
+
+### Recheck 4, at `c517336`
+
+*Fix round 3 is `65e8618` (smoke.mjs) and `f231c9b` (HamzaSeatingTests.swift), test rows only, then the card.
+`git status --short` was empty before the first break and is empty after the last. Scratch:
+`$TMPDIR/sprint-r3b-checker/r4/`.*
+
+**Verdict: it merges.** Finding 6 is fixed: all four of its breaks, re-made, now fail a test in their own engine. I
+made three new breaks one part over, each in both engines. The suffix one is caught in both. The other two are an
+older gap in r3a's tests, outside this unit's change, and I rate it low (finding 7). The writer used all three fix
+rounds, so under ledger D4 I named finding 7 under *Not checked* and *Leaves for later*, marked as mine.
+
+**Every finding, final state.**
+
+| # | from | how bad | what | final state |
+|---|---|---|---|---|
+| 1 | first pass | medium | The kasra row in smoke.mjs. | **fixed** |
+| 2 | first pass | low | The JS `Called by:` contradicted itself. | **fixed** |
+| 3 | first pass | low | The card's "Between commits" line. | **fixed** |
+| 4 | recheck 1 | medium | N3 passed every JS check. | **fixed** |
+| 5 | recheck 1 | low | The JS header's wording on who calls the pass. | **fixed** |
+| 6 | recheck 3 | medium | No suite pinned a kasra or sukūn ending on a last hamza after a long ī. Each suite now has `مَجِيءِ` → `مَجِيءِ` and `بَرِيءْ` → `بَرِيءْ` (`smoke.mjs:1376–1379`, `HamzaSeatingTests.swift:148–149`). B1, B2, B4 and B5, re-made as R1 to R4, each fail on that row. | **fixed** |
+| 7 | recheck 4 | low | **Gate 2: a gap one part over, older than this unit.** Rule 2 also drops the carrier after a long ā or ū at the last letter. Only Swift pins that with an ending, and only for ā (جَاءَ in `aCarrierThatRepeatsTheLongVowelIsDropped`). No suite pins ū with an ending, and the JS doesn't pin ā with one. So N1, N1s and N2 pass. N1 and N2 also pass every smoke check at the base `5e54cc3` (502 passed), so the gap comes from r3a's tests. Why low: this unit doesn't change the ā or ū drop, and no cell moves. Every corpus word with a long vowel before its last hamza is a noun with no ending (مَقْرُوء، إِنْشَاء). The verbs that would bring one (جاء، ساء) are ajwaf, and ajwaf doesn't run the pass. The fix, for later: smoke rows `seatHamzas('جَاءَ')` → `جَاءَ` and `seatHamzas('يَسُوءُ')` → `يَسُوءُ`, and the يَسُوءُ row in Swift. | **open**, named under *Not checked* (ledger D4) |
+
+**Breaks, recheck 4.** Each was made alone, run, then copied back from a saved original, and `git status` was checked
+empty each time. Every JS break was also run through `export-content --check` and all five `dump-*.mjs --check`.
+
+| # | break | caught by |
+|---|---|---|
+| R1 | B1 re-made: JS `keepsYaSeat` with `(!isFinal \|\| own === KASRA)` | smoke: "and مَجِيءِ with a kasra one" (510 passed, 1 failed). **Caught now.** |
+| R2 | B2 re-made: Swift `(!isLast \|\| own == .vowel(.kasra))` | `aLastHamzaAfterALongIIsBare`, at `:148` (مَجِيءِ). **Caught now.** |
+| R3 | B4 re-made: JS `(!isFinal \|\| own === SUKUN)` | smoke: "and بَرِيءْ with a sukūn" (510 passed, 1 failed). **Caught now.** |
+| R4 | B5 re-made: Swift `(!isLast \|\| own == .sukun)` | `aLastHamzaAfterALongIIsBare`, at `:149` (بَرِيءْ). **Caught now.** |
+| N1 | JS: after a long ū, a last hamza with an ending keeps ؤ (`&& !(carrier === 'ؤ' && isFinal && own !== '')` on rule 2's drop): يَسُوءُ → يَسُوؤُ، مَقْرُوءِ → مَقْرُوؤِ | **nothing: finding 7** (511 passed, every `--check` up to date) |
+| N1s | Swift: the same (`!(carrier == "ؤ" && isLast && own != .unmarked)`) | **nothing: finding 7** (463 tests passed) |
+| N2 | JS: the same after a long ā, keeping أ: جَاءَ → جَاأَ، سَمَاءِ → سَمَاأِ | **nothing: finding 7** (511 passed, every `--check` up to date) |
+| N2s | Swift: the same after a long ā | `aCarrierThatRepeatsTheLongVowelIsDropped` (جَاءَ، جَاأَ) |
+| N3 | JS: a hamza counts as last when only a long vowel follows it (`isFinal` also true at `parts.length - 2` before ا، و، ي): تَقْرَئِي → تَقْرَأِي، بَرِيئَا → بَرِيءَا | `export-content --check` (*Regenerate*), and `dump-pool --check` (stale export). Smoke itself passes. |
+| N3s | Swift: the same, on `isLast` | `everyMahmuzRootFormMatchesTheCorpus`, `everyCellMatchesTheCorpus`, `everyChartWordIsAlreadySeated`, `theMahmuzAuditIsWhatTheEngineMakes`, `theEngineTriedAnswersItsGroupAndNothingElseChanges` |
+
+10 breaks: 7 caught, 3 not (N1, N1s and N2, all finding 7).
+
+**The gates, re-run at `c517336`.**
+
+- JS smoke: **511 passed, 0 failed** (v1-parity 112). `export-content.mjs --check`: up to date (`sha256:893a17…`).
+  All five `dump-*.mjs --check`: up to date.
+- Parity snapshot, from a fresh `git archive 5e54cc3`: 76,616 lines on each side. The diff is exactly the card's
+  eight lines, with the meanings unchanged. The head dump is byte-identical to recheck 3's.
+- `golden-corpus.json`, the as-if fixture, `docs/audit` and `web-prototype/data` are unchanged since `wiring: r3b`.
+  The lexicon is untouched.
+- SarfCore: **463 tests in 91 suites** passed, 1 known issue. Chart audits (`AWZAN_WRITE_AUDIT=1`): 16 tests in 6
+  suites, nothing rewritten. SarfQuiz: **451 tests in 71 suites**, 1 known issue. App (`agent-app-test.sh`, Awzan
+  Agents): **523 tests in 79 suites**, `TEST SUCCEEDED`.
+- `unit-files.sh <worktree> 5e54cc3`: the same files as recheck 3. Fix round 3's commits touch one file each, and
+  each message ends with the co-author line.
+- The card matches the diff: smoke at 511, the line counts 173, 2179, 214, 251 and 1186, and the line references
+  `smoke.mjs:1357–1379, :1362` and `HamzaSeatingTests.swift:92–151, :123, :137, :138, :144`. The two new inputs give
+  themselves back through the JS `seatHamzas`, as the card says. The writer left *Checker found* untouched.
+
+**Checklist, recheck 4** (fix round 3's lines): 19 to 21 (no new comment; "whatever its ending" in both suites is now
+true of what they pin), 24 (the rows sit in the existing test and block), 25 (finding 7), 27 and 28 (one file per
+commit, all on the list). Nothing else found.
+
+**Questions for the owner**, the two from recheck 2 unchanged:
+
+1. *Needs the owner* 1, how far D17 reaches: wider (built) or fatḥa only. Recommend wider.
+2. *Needs the owner* 2, the līn yāʾ: keep يَيْأَسُ on an alif. Recommend keeping the alif.
+
+Recheck 3's question 3 is answered: fix round 3 ran. Finding 7 needs no decision for this merge. Its three rows can
+go in with the next unit that touches hamza seating, or with the first hamzated ajwaf root.
 
 ### Recheck 3, at `495555a`
 
@@ -561,3 +637,6 @@ line), two values:
   regeneration and would also turn smoke.mjs's يَيْأَسُ control around.
 - The smoke count (511) in `CLAUDE.md` and `docs/max/BRIEF.md`, at merge.
 - No `FUTURE FIX` is left by this unit: the one first logged (`stale callers`) was fixed in fix round 1.
+- *From the checker, recheck 4 (finding 7):* r3a's ā and ū drop at the last letter needs three test rows. They are
+  `seatHamzas('جَاءَ')` → `جَاءَ` and `seatHamzas('يَسُوءُ')` → `يَسُوءُ` in smoke.mjs, and the يَسُوءُ row in Swift's
+  `aCarrierThatRepeatsTheLongVowelIsDropped`. They are due before a hamzated ajwaf root (جاء، ساء) runs the pass.
