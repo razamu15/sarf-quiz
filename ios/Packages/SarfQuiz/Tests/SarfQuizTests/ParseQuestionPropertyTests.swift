@@ -28,6 +28,7 @@ private let plans: [QuizPlan] = [
              forms: [.i, .iii], verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], length: .fixed(10)),
     QuizPlan(quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i],
              verbTypes: [.salim], length: .fixed(10)),
+    // CHOICE: sālim, muḍāʿaf and mithāl wāw, the three types with the most roots spelt alike in I and IV.
     QuizPlan(quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
              forms: [.i, .iv], verbTypes: [.salim, .mudaaf, .mithalWaw], length: .fixed(10)),
 ]

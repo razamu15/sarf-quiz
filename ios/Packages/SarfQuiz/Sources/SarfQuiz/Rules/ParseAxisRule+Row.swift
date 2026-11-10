@@ -34,6 +34,8 @@ extension ParseAxisRule {
             options = VerbForm.allCases.filter { cells.forms.contains($0) }.map { form in
                 // Every form that writes this cell alike is right, and the row stays one-pick:
                 // يُكْتَبُ is Form I's present passive and Form IV's.
+                // CHOICE: a form counts only where the service writes the word, not where its
+                // pattern would: يُنْصَرُ stays Form I alone, since نصر has no Form IV.
                 let formSpec = ConjugationSpec(root: spec.root, form: form, shape: spec.shape)
                 return AnswerOption(key: .form(form), wordSpec: nil,
                                     isCorrect: pool.conjugation.conjugate(formSpec, slot: drawn.slot) == drawn.word,

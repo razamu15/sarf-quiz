@@ -88,6 +88,9 @@ export const PARSE_AXES = [
      * the drawn form alone; but Form I's and Form IV's present passive are one
      * word — يُكْتَبُ is كتب in both — so both are right, and the row stays
      * one-pick: either chip answers it.
+     *
+     * CHOICE: a form counts only where the service writes the word, not where
+     * its pattern would: يُنْصَرُ stays Form I alone, since نصر has no Form IV.
      */
     correctKeys: (pool, drawn) => [...pool.varies.forms].filter(
       (f) => conjugate({ ...drawn.spec, formId: f }, drawn.slot) === drawn.word,

@@ -87,6 +87,8 @@ const glossOf = (spec) => spec.root.forms[spec.formId]?.gloss ?? '';
  *
  * CHOICE: with no iʿrāb row no chip names the other moods, so a mabnī muḍāriʿ
  * keeps its drawn chart's: يَنْصُرْنَ in a naṣb-only quiz is "will not help".
+ *
+ * Used by: parseQuestion(), for the sheet's meaning.
  */
 function readingSpec(spec, slot, word, rows) {
   const moodRow = rows.find((r) => r.axis === 'mood');
@@ -95,6 +97,8 @@ function readingSpec(spec, slot, word, rows) {
   // CHOICE: a row offering no mood throws rather than read the drawn chart's. The
   // row is asked only of a pool with two moods or more, so this is a bug.
   if (!offered.length) throw new Error(`parseQuestion: ${word} is a mabnī present on an iʿrāb row that offers no mood`);
+  // CHOICE: the first mood the row offers leads, in case order: with naṣb and
+  // jazm alone, يَنْصُرْنَ reads "will not help".
   return { ...spec, mood: offered[0] };
 }
 
@@ -113,7 +117,9 @@ function explain(spec, slot, word, rows) {
     TENSE_LABELS[spec.tense].ar,
     spec.tense === 'amr' ? null : VOICE_LABELS[spec.voice].ar,
     // Nūn al-niswa fixes a muḍāriʿ's ending, so يَنْصُرْنَ is مَبْنِيّ whichever
-    // mood's chart it was drawn from, as its iʿrāb row grades it.
+    // mood's chart it was drawn from, as its iʿrāb row grades it. CHOICE: it
+    // says مَبْنِيّ on a card that doesn't ask the iʿrāb too, so تَنْصُرْنَ in a
+    // rafʿ-only quiz is مَبْنِيّ, not مَرْفُوع.
     spec.mood ? MOOD_LABELS[SEEGAH_TYPES.mudari[slot] === 'mabni' ? 'mabni' : spec.mood].ar : null,
     PRONOUNS[slot].ar,
   ].filter(Boolean).join(' · ');

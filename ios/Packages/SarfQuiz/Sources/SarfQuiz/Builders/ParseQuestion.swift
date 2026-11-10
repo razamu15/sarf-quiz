@@ -67,6 +67,8 @@ private func parseExplanation(of drawn: DrawnWord, rows: [AxisRow], in pool: Wor
     }
     // Only the present has a mood. Nūn al-niswa fixes its ending, so يَنْصُرْنَ is
     // مَبْنِيّ whichever mood's chart it was drawn from, as its iʿrāb row grades it.
+    // CHOICE: it says مَبْنِيّ on a card that doesn't ask the iʿrāb too, so
+    // تَنْصُرْنَ in a rafʿ-only quiz is مَبْنِيّ, not مَرْفُوع.
     if let mood = spec.mood {
         switch drawn.slot.mudariEndingClass {
         case .murab: parse.append(mood.term.arabic)

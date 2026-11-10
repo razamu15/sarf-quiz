@@ -28,6 +28,8 @@ func rowJudgements(of answer: Answer) -> [AxisJudgement]? {
 /// GradingStopTests, which then change one row; ParseQuestionSmokeTests,
 /// QuizRunAnsweringTests and TipSweepTests.
 func rightPicks(for rows: [AxisRow]) -> [ParseAxis: Set<OptionKey>] {
+    // CHOICE: a one-pick row gets its first right chip, as a tap would, since
+    // grade() stops on two picks there.
     Dictionary(uniqueKeysWithValues: rows.map { row in
         switch row.selectionRule {
         case .one:  (row.axis, Set(row.correctKeys.prefix(1)))

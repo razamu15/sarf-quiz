@@ -2114,6 +2114,10 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
    * A parse card answered right, as the screen can send it: a one-pick row
    * takes its first right chip (يُكْتَبُ's Form row is I and IV alike), a
    * many-pick row every right chip.
+   *
+   * CHOICE: the first right chip, where any one of them would do.
+   *
+   * Used by: wrongJudgements() and rightJudgements() below.
    */
   const rightPicks = (q) => Object.fromEntries(q.response.axes.map(
     (r) => [r.axis, r.select === 'one' ? r.correct.slice(0, 1) : [...r.correct]]));

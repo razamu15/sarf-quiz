@@ -7,12 +7,13 @@
 // recordAnswer(). One function, one output, and that output is the record.
 //
 // Grading keys on the RESPONSE MODE, not the quiz type. Nine of the ten question
-// kinds grade identically (an exact set match on value keys) and exactly one,
-// produce, uses input mode — so four type-keyed implementations would be four
-// copies of the same comparison. The two axes are also already known to come
-// apart: a "choose the correct spelling" question is a produce-style prompt with
-// a choice response, and it is stated outright in docs/ARCHITECTURE.md §2 —
-// "grading lives with the response, not the quiz type".
+// kinds grade by a match on value keys (a parse card row by row, by the pick
+// each row declares) and exactly one, produce, uses input mode — so four
+// type-keyed implementations would be four copies of the same comparison. The
+// two axes are also already known to come apart: a "choose the correct
+// spelling" question is a produce-style prompt with a choice response, and it
+// is stated outright in docs/ARCHITECTURE.md §2 — "grading lives with the
+// response, not the quiz type".
 //
 // Called by: QuizRun.answer(), and nothing else. Screens render an Answer; they
 // never compute one.
@@ -28,8 +29,11 @@ const nowISO = () => new Date().toISOString();
  * correct option plus a wrong one. When one written form serves several
  * pronouns, all of them must be picked — the ambiguity is the lesson (D-20).
  *
- * ONE rule, and a parse card applies it to every many-pick row. That is what
- * keeps `parse` from being a third way to judge an answer.
+ * The rule for a choice question and for a many-pick parse row, so `parse`
+ * is no third way to judge several picks. A one-pick parse row takes any one
+ * right chip instead (ROW_JUDGES below).
+ *
+ * Used by: grade(), for a choice question; ROW_JUDGES, for a many-pick row.
  */
 const matches = (given, expected) =>
   given.length === expected.length && given.every((v) => expected.includes(v));
@@ -39,6 +43,9 @@ const matches = (given, expected) =>
  * a one-pick row replaces its pick, so its one pick is right when it is any
  * right chip: يُكْتَبُ is Form I's and Form IV's present passive alike, and
  * either answers its Form row. A many-pick row must match its set.
+ *
+ * CHOICE: a table keyed by the declared pick, so a row that declares neither
+ * throws in judgeRow() rather than be judged one way by default.
  *
  * Used by: judgeRow().
  */

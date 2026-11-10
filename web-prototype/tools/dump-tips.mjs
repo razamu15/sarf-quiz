@@ -145,8 +145,8 @@ function typedWrongs(accepted) {
 function submissionsOf(q) {
   if (q.response.mode === 'parse') {
     const rows = q.response.axes;
-    // A one-row is answered right with one chip: يُكْتَبُ's Form row is I and IV
-    // alike, and the screen sends one of them.
+    // CHOICE: a one-pick row is answered right with its first right chip:
+    // يُكْتَبُ's Form row is I and IV alike, and the screen sends one of them.
     const right = Object.fromEntries(rows.map((r) => [
       r.axis, r.select === 'one' ? r.correct.slice(0, 1) : [...r.correct],
     ]));

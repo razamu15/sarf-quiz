@@ -61,7 +61,10 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
                         let offered = Mood.allCases.filter { mood in
                             row.options.contains { $0.key == .irabState(IrabState(mood)) }
                         }
-                        // A row is asked only of a pool with two moods or more, and every mood has a present.
+                        // CHOICE: the first mood the row offers leads, in case order: with naṣb
+                        // and jazm alone, يَنْصُرْنَ reads "will not help" first.
+                        // CHOICE: a row offering no mood stops, rather than read the drawn chart's.
+                        // It is asked only of a pool with two moods or more, and every mood has a present.
                         guard let first = offered.first,
                               let firstShape = ChartShape(tense: .mudari, voice: spec.voice, mood: first) else {
                             preconditionFailure("\(drawn.word) is a mabnī present on an iʿrāb row that offers no mood")
