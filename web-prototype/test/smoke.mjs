@@ -1719,6 +1719,13 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   // is what grades both participles at once, or nothing picked, wrong.
   check(both.every((q) => !grade(q, ['ismFail', 'ismMaful']).correct && !grade(q, []).correct),
     'one pick for مُشْتَقّ: both participles at once grade wrong, and so does nothing picked');
+  // The many-pick judge has no stop either, and no builder asks for many picks
+  // today, so مُشْتَقّ is asked with tick boxes here: only the whole right set is right.
+  const withTickBoxes = both.map((q) => ({ ...q, response: { ...q.response, select: 'many' } }));
+  check(withTickBoxes.length > 0 && withTickBoxes.every((q) => grade(q, ['ismMaful', 'ismFail']).correct
+      && !grade(q, ['ismFail']).correct && !grade(q, []).correct
+      && !grade(q, ['ismFail', 'masdar']).correct && !grade(q, ['ismFail', 'ismMaful', 'masdar']).correct),
+    'many picks for مُشْتَقّ: both participles grade right; one of them, nothing, or a set with the maṣdar grade wrong');
   check(both.every((q) => q.feedback.explanation
       === 'مُشْتَقّ is the اسْم فَاعِل and the اسْم مَفْعُول of اِشْتَقَّ يَشْتَقُّ.'),
     'the explanation names both participles');
