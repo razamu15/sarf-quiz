@@ -236,6 +236,19 @@ struct FromMeaningQuestionTests {
         #expect(Set(try options(question).map(\.key)) == [.word("قَتَلَ"), .word("تَقَاتَلَ"), .word("قَتَلَا")])
     }
 
+    /// A wrong option never reads the prompt: asked about تَقَاتَلَ, "he fought
+    /// one another", the maker skips اِقْتَتَلَ, which reads the same, so the
+    /// question has one right answer.
+    @Test func aWrongOptionWithThePromptsReadingIsSkipped() throws {
+        let taqatala = try drawn("قتل", .vi, .madi, .malum, nil, .p3ms)
+        let past = pool(tenses: [.madi], voices: [.malum], moods: [.raf])
+        // قتل's forms are I, II, III, VI, VIII and X. Try 1 picks VIII, try 2
+        // Form I's they two (m); every other try finds قَتَلَ.
+        var random = ScriptedPicks([0: ScriptedPicks.picking(4, of: 6), 5: ScriptedPicks.picking(1, of: 14)])
+        let question = try #require(fromMeaningQuestion(about: taqatala, in: past, using: &random))
+        #expect(Set(try options(question).map(\.key)) == [.word("تَقَاتَلَ"), .word("قَتَلَا"), .word("قَتَلَ")])
+    }
+
     // MARK: When it stops
 
     // The iOS simulator has no exit tests, so this runs only under `swift test` on the Mac.
