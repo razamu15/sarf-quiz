@@ -1,0 +1,160 @@
+// What the Quiz screen shows, read off one quiz run, and the five things a student does to it.
+
+import Observation
+import SarfQuiz
+
+// CHOICE: the model keeps the run and nothing else. Every value it gives is worked
+// out from the run each time the screen reads it, so nothing on screen can drift
+// from what the run holds.
+/// What the Quiz screen shows, read off one run, and what a student does to it.
+/// Nothing is stored here: the bar, each option's look, Check and the answer
+/// sheet are worked out from the run each time the screen draws.
+///
+///     model.barProgress            .fixedLength(now: 2, total: 10, count: "3 of 10")
+///     model.answerArea             .parse(rows: Form · Tense · Iʿrāb · Voice · Who the doer can be)
+///     model.tapChip(.pronounSlot(.p3fs), in: .doer)
+///     model.checkButton            .enabled once every row has a chip
+///     model.check()
+///     model.answerSheet?.verdictNote   "Four rows right · Who the doer can be missed."
+///
+/// It never ends the session. End quiz, Quit and See results go to the quiz cover,
+/// which ends the run.
+///
+/// Used by: QuizModelTests and the other QuizModel tests. Built for the Quiz screen,
+/// which makes one from its run, once, and keeps it in @State.
+@MainActor @Observable
+final class QuizModel {
+    /// The session on screen. The model reads it and calls its intents; it never
+    /// ends it.
+    let run: QuizRun
+
+    init(run: QuizRun) {
+        self.run = run
+    }
+}
+
+// MARK: - What the student does
+
+extension QuizModel {
+    /// A tap on an option of the choice question on screen. On a one-pick question
+    /// the tap answers: the option is picked and checked at once. On a many-pick
+    /// question it ticks or unticks, and Check answers.
+    ///
+    ///     Which verb says this? “she will not be helped”   tapOption(.word("تُنْصَرَ"))   →   checked
+    ///
+    /// Used by: the Quiz screen's options, as one is tapped.
+    func tapOption(_ key: OptionKey) {
+        guard case .choice(let selectionRule, _) = run.currentQuestion.response else {
+            preconditionFailure("an option was tapped on a \(run.currentQuestion.category) question, which has none")
+        }
+        run.pick(key)
+        switch selectionRule {
+        // One tap answers: there is no Check to press.
+        case .one:  run.check()
+        case .many: break
+        }
+    }
+
+    /// A tap on a chip in one row of the parse card on screen. A one-pick row
+    /// replaces its pick; a many-pick row ticks or unticks.
+    ///
+    /// Used by: the Quiz screen's parse rows, as a chip is tapped.
+    func tapChip(_ key: OptionKey, in axis: ParseAxis) {
+        run.pick(key, in: axis)
+    }
+
+    /// What is in the answer field of the typed question on screen, as typed.
+    ///
+    /// Used by: the Quiz screen's answer field, as it changes.
+    func enterText(_ text: String) {
+        run.enterText(text)
+    }
+
+    /// Grades what is picked or typed. The answer sheet then shows.
+    ///
+    /// Used by: the Quiz screen's Check, and Return in the answer field.
+    func check() {
+        run.check()
+    }
+
+    /// To the next question, with nothing picked.
+    ///
+    /// Used by: the answer sheet's Continue, while `answerSheet?.continueStep` is
+    /// `.nextQuestion`.
+    func advance() {
+        run.advance()
+    }
+}
+
+// MARK: - The question on screen
+
+extension QuizModel {
+    /// Whether the question on screen has been answered.
+    ///
+    /// Used by: the card's size, the ask, Check, and every option's look.
+    var isChecked: Bool { run.currentAnswer != nil }
+
+    /// What the prompt card shows.
+    ///
+    /// Used by: the Quiz screen's prompt card.
+    var prompt: Prompt { run.currentQuestion.prompt }
+
+    /// The word the question is about. Three cards read their tiles or pills off it.
+    ///
+    /// Used by: the Quiz screen's prompt card.
+    var promptWordSpec: WordSpec { run.currentQuestion.wordSpec }
+
+    /// Full while the question is asked; compact once it is answered, so the
+    /// answers and the sheet fit under it.
+    ///
+    /// Used by: the Quiz screen's prompt card.
+    var promptCardSize: PromptCardSize { isChecked ? .compact : .full }
+
+    /// The question in one sentence, and how to answer it, under the card. Nil
+    /// once it is answered: the sheet needs the room, and the answers already say
+    /// what was asked.
+    ///
+    ///     parse     Parse this word · Answer every row.
+    ///     produce   Write this verb · Fully vowelled — the final ḥaraka counts.
+    ///
+    /// Used by: the Quiz screen, under the card.
+    var ask: Ask? {
+        if isChecked { return nil }
+        let question = run.currentQuestion
+        return Ask(sentence: question.ask, hint: question.category.hint)
+    }
+
+    /// Whether the Check button is there, and whether it takes a tap. A one-pick
+    /// question has none, because a tap answers it; an answered question has none,
+    /// because the sheet's Continue has taken its place.
+    ///
+    ///     parse card, the doer row blank       disabled
+    ///     parse card, every row picked         enabled
+    ///     a one-pick choice                    hidden
+    ///     typed, the field only spaces         disabled
+    ///
+    /// Used by: the Quiz screen's Check.
+    var checkButton: CheckButton {
+        if isChecked { return .hidden }
+        switch (run.currentQuestion.response, run.submission) {
+        case (.choice(.one, _), .choice):
+            return .hidden
+        case (.choice(.many, _), .choice(let picked)):
+            return picked.isEmpty ? .disabled : .enabled
+        case (.typed, .typed(let text)):
+            return TypedAnswerField.canCheck(text) ? .enabled : .disabled
+        case (.parse(let rows), .parse(let picked)):
+            // Every row the card asks needs a chip: a blank row is unanswered, not wrong.
+            let everyRowPicked = rows.allSatisfy { picked[$0.axis]?.isEmpty == false }
+            return everyRowPicked ? .enabled : .disabled
+        case (.choice, _), (.typed, _), (.parse, _):
+            preconditionFailure("the submission is not in the \(run.currentQuestion.category) question's mode")
+        }
+    }
+
+    /// Whether ✕ asks "Quit this quiz?" before leaving: only once something has
+    /// been answered. With nothing answered it just leaves.
+    ///
+    /// Used by: the Quiz screen's ✕.
+    var quitAsksFirst: Bool { !run.answers.isEmpty }
+}

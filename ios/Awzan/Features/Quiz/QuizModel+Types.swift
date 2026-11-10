@@ -1,0 +1,219 @@
+// The values the Quiz model hands to its screen: the bar, the ask, the answers, Check and the answer sheet.
+
+import SarfCore
+import SarfQuiz
+
+extension QuizModel {
+    /// What the bar shows after the ✕.
+    ///
+    ///     Practice for 10, on its third     fixedLength(now: 2, total: 10, count: "3 of 10")
+    ///     endless, 7 right and 3 wrong      endless(right: 7, wrong: 3)
+    ///
+    /// Used by: QuizModel.barProgress, which the Quiz screen's bar draws, adding
+    /// End quiz to an endless one.
+    enum BarProgress: Equatable {
+        /// A tick per question; `now` is the one on screen, counted from 0.
+        case fixedLength(now: Int, total: Int, count: String)
+        /// No total, so no ticks: the words right and wrong so far.
+        case endless(right: Int, wrong: Int)
+    }
+
+    /// A parse row the session stopped asking, because no word fitted it and every
+    /// other row. The bar says so, as Practice's setup bar names a retired row.
+    ///
+    ///     Voice — no word fits every row
+    ///
+    /// Used by: QuizModel.droppedRows, which the Quiz screen prints under the bar.
+    struct DroppedRow: Equatable, Identifiable {
+        let axis: ParseAxis
+
+        var id: ParseAxis { axis }
+
+        /// The row's name, as Practice's setup bar names it: `Voice`.
+        var label: String { JudgementCategory(axis).label }
+
+        /// Why it is not asked: `no word fits every row`.
+        var reason: String { QuizCopy.droppedRowReason }
+    }
+
+    /// The question in one sentence, and how to answer it.
+    ///
+    ///     Parse this word · Answer every row.
+    ///     Which derivative is this? · no hint
+    ///
+    /// Used by: QuizModel.ask, which the Quiz screen draws under the card.
+    struct Ask: Equatable {
+        let sentence: String
+        /// Nil where the sentence says enough.
+        let hint: String?
+    }
+
+    /// The answers under the ask, in the question's own mode.
+    ///
+    /// Used by: QuizModel.answerArea, which the Quiz screen switches over.
+    enum AnswerArea: Equatable {
+        /// Full-width options, in the order the question shows them.
+        case choice(picking: AnswerPicking, options: [ShownOption])
+        /// The answer field: what is typed, and nil until checked, then whether it was right.
+        case typed(text: String, isRight: Bool?)
+        /// The parse card's rows, in card order.
+        case parse(rows: [ShownParseRow])
+    }
+
+    /// One option of a choice question, as the screen draws it.
+    ///
+    ///     لَنْ تُنْصَرَ    english nil · arabic تُنْصَرَ · particle لَنْ · correct
+    ///     ism fāʿil      english ism fāʿil · arabic اسْم فَاعِل · rest
+    ///
+    /// Used by: AnswerArea.choice; the Quiz screen draws each as an answer option.
+    struct ShownOption: Equatable, Identifiable {
+        /// What a tap picks.
+        let key: OptionKey
+        /// Nil for an option that is Arabic alone, where English would give the answer away.
+        let english: String?
+        let arabic: String
+        /// لَنْ or لَمْ before the word, nil where nothing governs it.
+        let governingParticle: String?
+        /// Picked or not before Check; right, missed, wrong or at rest after it.
+        let state: AnswerState
+
+        var id: OptionKey { key }
+    }
+
+    /// One row of the parse card, as the screen draws it.
+    ///
+    ///     Who the doer can be · select all that apply · top · many · he she you (m) you (f) · ✕
+    ///
+    /// Used by: AnswerArea.parse; the Quiz screen draws each as a parse row.
+    struct ShownParseRow: Equatable, Identifiable {
+        let axis: ParseAxis
+        /// `Tense`, `Who the doer can be`.
+        let label: String
+        /// `select all that apply` on a many-pick row; nil on a one-pick row.
+        let note: String?
+        /// Iʿrāb sits under Tense; every other row stands on its own.
+        let level: AxisLevel
+        let picking: AnswerPicking
+        /// The chips in the order the card shows them.
+        let chips: [ShownChip]
+        /// Nil until the card is checked, then whether the row was right.
+        let isRight: Bool?
+
+        var id: ParseAxis { axis }
+
+        /// The ✓ or ✕ at the row's label once checked; nil before.
+        var verdict: VerdictMark? {
+            isRight.map { $0 ? .tick : .cross }
+        }
+    }
+
+    /// One chip of a parse row, as the screen draws it.
+    ///
+    ///     she هِيَ   correct
+    ///
+    /// Used by: ShownParseRow; the Quiz screen draws each as a chip.
+    struct ShownChip: Equatable, Identifiable {
+        /// What a tap picks.
+        let key: OptionKey
+        let label: ChipLabel
+        /// Picked or not before Check; right, missed, wrong or at rest after it.
+        let state: AnswerState
+
+        var id: OptionKey { key }
+    }
+
+    /// Whether Check is on screen, and whether it takes a tap.
+    ///
+    /// Used by: QuizModel.checkButton.
+    enum CheckButton: Equatable {
+        /// No Check: a one-pick question is answered by its tap, an answered one has the sheet.
+        case hidden
+        /// On screen, but something is still to pick or type.
+        case disabled
+        case enabled
+    }
+
+    /// What the sheet's one button does.
+    ///
+    /// Used by: AnswerSheetContent.
+    enum ContinueStep: Equatable {
+        /// Another question follows: the model's advance().
+        case nextQuestion
+        /// That was the last: the quiz cover ends the run and shows Results.
+        case seeResults
+    }
+
+    /// The answer sheet: the verdict, what the word means, a typed miss, the
+    /// explanation, the tips, and the one button.
+    ///
+    ///     ✕ Not quite · Four rows right · Who the doer can be missed.
+    ///     “she helps / will help” · “you (m) help / will help”          Full table
+    ///     تَنْصُرُ is فِعْل مُضَارِع …
+    ///     The تـ prefix serves هِيَ and أَنْتَ alike — …
+    ///     Continue
+    ///
+    /// Used by: QuizModel.answerSheet, which the Quiz screen docks at the bottom.
+    struct AnswerSheetContent: Equatable {
+        /// The verdict on the whole question. A parse card is right only if every row is.
+        let isCorrect: Bool
+        /// On a wrong parse card, which rows were missed; nil otherwise.
+        let verdictNote: String?
+        /// Each reading the word's spelling admits, in quotation marks. Empty when it has none.
+        let readings: [String]
+        /// The chart the Full table button opens; nil when the word sits in no chart.
+        let fullTable: FullTableChart?
+        /// A typed answer that missed; nil otherwise.
+        let typedMiss: TypedMiss?
+        let explanation: String
+        /// Two at most, each a rule and its example. None after a right answer.
+        let tips: [String]
+        let continueStep: ContinueStep
+
+        /// ✓ or ✕.
+        var verdict: VerdictMark { isCorrect ? .tick : .cross }
+
+        /// `Correct` or `Not quite`.
+        var verdictWord: String { isCorrect ? QuizCopy.correct : QuizCopy.notQuite }
+
+        /// `Continue`, or `See results` on the last question.
+        var continueLabel: String {
+            switch continueStep {
+            case .nextQuestion: return QuizCopy.continueToNextQuestion
+            case .seeResults:   return QuizCopy.seeResults
+            }
+        }
+    }
+
+    // FUTURE FIX, the peek's words: the chart's words and the verb's citation need the
+    // lexicon and the conjugation service, and the model holds only the run. Whatever
+    // draws the peek needs a model that holds them.
+    /// The chart behind the sheet's Full table: the word's verb and chart, and the
+    /// cells to outline.
+    ///
+    ///     تَنْصُرُ on a parse card   نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined she, you (m)
+    ///
+    /// Used by: AnswerSheetContent.fullTable; the Quiz screen's Full table peek.
+    struct FullTableChart: Equatable {
+        /// The word the question is about: its root and form name the verb.
+        let wordSpec: WordSpec
+        let shape: ChartShape
+        /// Every slot the card grades right for this spelling, or the word's own slot.
+        let outlinedSlots: Set<PronounSlot>
+    }
+
+    /// A typed answer that missed: what was typed over the right word, and where
+    /// they first differ.
+    ///
+    ///     يَنْصُرُ over يَنْصُرَ · divergeAt 3 · It diverges at letter 4.
+    ///
+    /// Used by: AnswerSheetContent.typedMiss; the Quiz screen draws it as the diff.
+    struct TypedMiss: Equatable {
+        /// What was typed, as graded: normalised and trimmed.
+        let typed: String
+        let expected: String
+        /// The first letter, with its marks, where the two differ, counted from 0.
+        let divergeAt: Int?
+        /// The line under the two words; nil when there is no letter to name.
+        let note: String?
+    }
+}
