@@ -1,6 +1,7 @@
 // What the whole app shares: the verbs, the settings, saved history, the selected
 // tab, and each tab's own state.
 
+import Foundation
 import Observation
 import SarfCore
 import SarfQuiz
@@ -28,6 +29,14 @@ final class AppModel {
     /// The one writer of saved history. Each quiz run's recorder saves through it.
     let history: HistoryService
 
+    /// Every number Home, Results and More read from saved history, counted from
+    /// the same store's rows, in the phone's calendar.
+    let stats: StatsService
+
+    /// What starts every quiz run: a new history recorder for each, the system's
+    /// random source and clock. Each cover is handed it, for its replays.
+    let quizRunStarter: QuizRunStarter
+
     /// The Tables tab's choices. They last as long as the app is open.
     let tables: TablesModel
 
@@ -48,7 +57,11 @@ final class AppModel {
         self.lexicon = lexicon
         self.conjugation = conjugation
         self.historyContainer = historyContainer
-        history = HistoryService(context: historyContainer.mainContext)
+        let history = HistoryService(context: historyContainer.mainContext)
+        self.history = history
+        stats = StatsService(context: historyContainer.mainContext, calendar: .current)
+        quizRunStarter = QuizRunStarter(makeRecorder: { HistoryRecorder(history: history) },
+                                        random: SystemRandomNumberGenerator(), now: Date.init)
         tables = TablesModel(lexicon: lexicon, conjugation: conjugation) {
             Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation)
         }

@@ -2,8 +2,8 @@
 
 import SwiftUI
 
-/// The tab bar and what each tab shows. Also applies the appearance setting, so
-/// every screen below follows it.
+/// The tab bar and what each tab shows, and the quiz cover over them when one is
+/// up. Also applies the appearance setting, so every screen below follows it.
 ///
 /// Used by: AppRoot.
 struct RootView: View {
@@ -21,6 +21,10 @@ struct RootView: View {
             }
         }
         .tint(Midad.ink)
+        // The one quiz cover, over every tab and with no tab bar. The cover takes itself down.
+        .fullScreenCover(item: $model.quizCover) { cover in
+            QuizCoverScreen(cover: cover, lexicon: model.lexicon, conjugation: model.conjugation)
+        }
         .preferredColorScheme(model.settings[.appearance].colorScheme)
     }
 

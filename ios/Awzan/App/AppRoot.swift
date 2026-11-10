@@ -1,12 +1,14 @@
 // The first thing on screen: the app, or why it could not start.
 
 import SarfCore
+import SarfQuiz
 import SwiftUI
 
 /// Shows the tabs once the verbs have loaded, and the reason if they did not.
 ///
 /// In a debug build, setting `AWZAN_GALLERY` shows the design-system gallery
-/// instead (see DesignSystemGallery), and `AWZAN_TAB` opens the app on a tab.
+/// instead (see DesignSystemGallery), `AWZAN_TAB` opens the app on a tab, and
+/// `AWZAN_QUIZ` opens a quiz over it.
 ///
 /// Used by: AwzanApp.
 struct AppRoot: View {
@@ -17,7 +19,10 @@ struct AppRoot: View {
         if ProcessInfo.processInfo.environment["AWZAN_GALLERY"] != nil {
             DesignSystemGallery()
         } else {
-            content.onAppear { openLaunchTab(environment: ProcessInfo.processInfo.environment) }
+            content.onAppear {
+                openLaunchTab(environment: ProcessInfo.processInfo.environment)
+                openLaunchQuiz(environment: ProcessInfo.processInfo.environment)
+            }
         }
         #else
         content
@@ -75,6 +80,41 @@ struct AppRoot: View {
             fatalError("AWZAN_TAB=\(name) is not one of \(AppTab.allCases.map(Self.launchName(of:)))")
         }
         model.selectedTab = tab
+    }
+
+    // FUTURE FIX, the debug quiz: once Practice's Start and Home's drills open
+    // quizzes, this switch is for screenshots only, and can go if they need none.
+    // CHOICE: the value is a quiz type's saved id, so one switch opens each kind of
+    // question over the same first-open verbs and charts.
+
+    /// Opens a quiz over the tabs when `AWZAN_QUIZ` names a quiz type by its saved
+    /// id, for taking screenshots from the command line: the Practice draft's
+    /// first-open plan, asked as that type, at the default length.
+    ///
+    /// ```
+    /// SIMCTL_CHILD_AWZAN_QUIZ=identify xcrun simctl launch "Awzan Agents" com.awzan.Awzan
+    /// ```
+    ///
+    /// A name that is no quiz type's, or a plan that gives no question, stops the app.
+    ///
+    /// Used by: body (with the app's own environment), and AppRootLaunchQuizTests.
+    func openLaunchQuiz(environment: [String: String]) {
+        guard let name = environment["AWZAN_QUIZ"], case .success(let model) = startup else { return }
+        guard let quizType = QuizType(rawValue: name) else {
+            fatalError("AWZAN_QUIZ=\(name) is not one of \(QuizType.allCases.map(\.rawValue))")
+        }
+        var draft = model.practice.draft
+        draft.quizType = quizType
+        let plan = draft.plan(playableTypes: model.playableTypes)
+        let sessionKind: SessionKind
+        switch plan.length {
+        case .fixed:   sessionKind = .custom
+        case .endless: sessionKind = .endless
+        }
+        let pool = WordPool(plan: plan, lexicon: model.lexicon, conjugation: model.conjugation)
+        guard model.openQuiz(drawingFrom: pool, as: sessionKind) else {
+            fatalError("AWZAN_QUIZ=\(name): the first-open plan gave no question")
+        }
     }
     #endif
 }
