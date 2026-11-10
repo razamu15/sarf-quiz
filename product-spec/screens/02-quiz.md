@@ -108,7 +108,8 @@ asked in that shape.
 ## Answering — the interaction is declared, never inferred from the draw
 
 🔒 **D-60** `select: 'one' | 'many'` is declared on the **axis** (for a parse card) or on the **kind** (for the other three types).
-Grading's "multi" stays *derived* — a different fact, and it keeps grading's single owner.
+Grading reads the same declared `select`, never the count of right options: one pick is right when it is any right
+option (مُشْتَقّ is both participles, so either answers *Which derivative is this?*), and many must match the right set.
 
 | Question | Interaction | Button |
 |---|---|---|
