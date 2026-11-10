@@ -10,15 +10,11 @@ struct MoreStudySection: View {
     let model: MoreModel
 
     var body: some View {
-        let rows = model.settingRows
         VStack(alignment: .leading, spacing: Midad.space1) {
             SectionLabel(MoreCopy.studySection)
-            MoreGroup {
-                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+            ListGroup {
+                ForEach(model.settingRows) { row in
                     Row(model: model, row: row)
-                    if index < rows.count - 1 {
-                        Divider().overlay(Midad.line)
-                    }
                 }
             }
         }

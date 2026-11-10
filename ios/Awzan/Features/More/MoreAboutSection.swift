@@ -8,46 +8,21 @@ import SwiftUI
 struct MoreAboutSection: View {
     let model: MoreModel
 
+    /// Whether the licences page is pushed. Set by the Licences row's tap.
+    @State private var showsLicences = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space1) {
             SectionLabel(MoreCopy.aboutSection)
-            MoreGroup {
-                NavigationLink {
-                    MoreLicencesPage(model: model)
-                } label: {
-                    LicencesRow(subtitle: MoreCopy.licencesSubtitle(model.licences))
+            ListGroup {
+                ListRow(MoreCopy.licencesRow, subtitle: MoreCopy.licencesSubtitle(model.licences)) {
+                    showsLicences = true
                 }
-                .buttonStyle(.plain)
-                Divider().overlay(Midad.line)
                 VersionRow(value: MoreCopy.versionValue(model.version))
             }
         }
-    }
-
-    /// Title and subtitle on the left, a chevron on the right, as Home's rows are.
-    private struct LicencesRow: View {
-        let subtitle: String
-
-        var body: some View {
-            HStack(spacing: Midad.space3) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(MoreCopy.licencesRow)
-                        .typeStyle(.headline)
-                        .foregroundStyle(Midad.ink)
-                    Text(subtitle)
-                        .typeStyle(.caption)
-                        .foregroundStyle(Midad.inkMuted)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(Midad.inkFaint)
-            }
-            .padding(.horizontal, Midad.space4)
-            .padding(.vertical, Midad.space3)
-            .frame(minHeight: Midad.tapTarget)
-            .contentShape(Rectangle())
-            .accessibilityElement(children: .combine)
+        .navigationDestination(isPresented: $showsLicences) {
+            MoreLicencesPage(model: model)
         }
     }
 
