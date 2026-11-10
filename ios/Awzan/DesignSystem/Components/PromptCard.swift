@@ -67,9 +67,9 @@ public enum PromptCardContent: Equatable, Sendable {
 ///
 /// CHOICE: it lives beside PromptCard, the one view that reads it, as RootTileSize does.
 ///
-/// Used by: PromptCard; QuizPromptSection and the five Quiz prompt views, which pass it
-/// on; QuizPromptPreview, which draws every size; PromptCardTests and QuizPromptSectionTests;
-/// and the gallery's QuizComponentsBench.
+/// Used by: PromptCard; QuizModel.promptCardSize, which picks it; QuizPromptSection and
+/// the five Quiz prompt views, which pass it on; QuizPromptPreview, which draws every size;
+/// PromptCardTests and QuizPromptSectionTests; and the gallery's QuizComponentsBench.
 public enum PromptCardSize: CaseIterable, Sendable {
     case full
     case compact

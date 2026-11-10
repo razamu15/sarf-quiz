@@ -7,8 +7,10 @@ extension Tense {
     /// madi   māḍī     مَاضٍ
     /// ```
     ///
-    /// Used by: the Tables tense row and chart line, the write-the-word pills
-    /// (QuizSpecPrompt.pills), Results' miss sentences (past (māḍī)).
+    /// Used by: the Tables tense row and chart line, Practice's chart scope, the
+    /// write-the-word pills (QuizSpecPrompt.pills), the parse card's tense chips
+    /// (QuizModel.answerArea), the Full table peek's chart label (QuizCopy.chartLabel),
+    /// Results' miss sentences (past (māḍī)).
     public var term: Term {
         switch self {
         case .madi:   return Term("māḍī", "مَاضٍ")
@@ -34,8 +36,10 @@ extension Tense {
 }
 
 extension Voice {
-    /// Used by: the Tables voice row and chart line, the write-the-word pills
-    /// (QuizSpecPrompt.pills), Results' miss sentences.
+    /// Used by: the Tables voice row and chart line, Practice's chart scope, the
+    /// write-the-word pills (QuizSpecPrompt.pills), the parse card's voice chips
+    /// (QuizModel.answerArea), the Full table peek's chart label (QuizCopy.chartLabel),
+    /// Results' miss sentences.
     public var term: Term {
         switch self {
         case .malum:  return Term("maʿrūf", "مَعْرُوف")
@@ -45,8 +49,9 @@ extension Voice {
 }
 
 extension Mood {
-    /// Used by: the Tables iʿrāb row and chart line, the write-the-word pills
-    /// (QuizSpecPrompt.pills).
+    /// Used by: the Tables iʿrāb row and chart line, Practice's chart scope, the
+    /// write-the-word pills (QuizSpecPrompt.pills), the Full table peek's chart label
+    /// (QuizCopy.chartLabel).
     public var term: Term {
         switch self {
         case .raf:  return Term("marfūʿ", "مَرْفُوع")
@@ -85,7 +90,8 @@ extension PronounSlot {
     ///
     /// Used by: the Tables rows, the write-the-word pills (QuizSpecPrompt.pills),
     /// MeaningService.verbMeaning (the subject of each reading), the Full table
-    /// peek's cells (QuizPeekModel), Results' miss sentences (she, you (m)).
+    /// peek's cells (QuizPeekModel), the parse card's doer chips (QuizModel.answerArea),
+    /// Results' miss sentences (she, you (m)).
     public var term: Term {
         switch self {
         case .p3ms: return Term("he", "هُوَ")

@@ -11,7 +11,8 @@ import SwiftUI
 /// Used by: AnswerState and ChipRole, for a graded option's or chip's mark;
 /// SectionLabel and AxisGroup, for a parse row's verdict; Pill, for its tick;
 /// QuizBar, for the endless score; AnswerSheet, for its verdict; AnswerDiff, for
-/// its lines' labels.
+/// its lines' labels; QuizModel.ShownParseRow.verdict and
+/// QuizModel.AnswerSheetContent.verdict, which pick it.
 public enum VerdictMark: CaseIterable, Sendable {
     /// ✓, in `correct`: a right answer, picked or missed.
     case tick

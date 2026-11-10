@@ -80,8 +80,8 @@ public struct TypedAnswerField: View {
     ///
     /// CHOICE: public, so the quiz screen's Check uses the same rule as Return.
     ///
-    /// Used by: the body, for Return; TypedAnswerFieldTests. Built for the quiz
-    /// screen's Check, which stays disabled until it is true.
+    /// Used by: the body, for Return; QuizModel.checkButton, which keeps the quiz
+    /// screen's Check disabled until it is true; TypedAnswerFieldTests.
     public static func canCheck(_ typed: String) -> Bool {
         !typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }

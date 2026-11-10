@@ -8,6 +8,10 @@ import SwiftUI
 /// What a chip says: a form numeral, an English word and an Arabic word, all
 /// optional. They are kept as separate parts so each can be isolated from the
 /// others (see BidiText).
+///
+/// Used by: Chip, ParseChip and ChartScopeChip, which take one; QuizModel.ShownChip,
+/// for the parse card's chips; Tables' FormChipsSection; Practice's PracticeChip
+/// and the sections that make its chips.
 public struct ChipLabel: Equatable, Sendable {
     /// The form numeral: `I`, `VIII`.
     public let numeral: String?

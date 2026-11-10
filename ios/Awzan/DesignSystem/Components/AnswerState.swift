@@ -29,8 +29,8 @@ public enum AnswerSurface: CaseIterable, Sendable {
 ///
 /// Used by: AnswerOptionButton and the answering Chip (through ChipRole), which draw
 /// it; ParseChip, which works it out for a parse row's chip; TickBox, AnswerPicking
-/// and AnswerCrossFade, which read it; and the gallery's AnswerStateSwatch. Built
-/// for the quiz model too, which works it out with `graded(isPicked:isRight:)`.
+/// and AnswerCrossFade, which read it; QuizModel.answerArea, which works it out
+/// for each option and chip; and the gallery's AnswerStateSwatch.
 public enum AnswerState: CaseIterable, Sendable {
     // CHOICE: the state with nothing done to it is `untouched`, not `none`, so it can
     // never be read as `Optional.none`.
@@ -51,6 +51,9 @@ public enum AnswerState: CaseIterable, Sendable {
     // MARK: - Working it out
 
     /// The state before grading.
+    ///
+    /// Used by: ParseChip, for its state; QuizModel.answerArea, for each answer
+    /// before Check; AnswerStateTests.
     public static func ungraded(isPicked: Bool) -> AnswerState {
         isPicked ? .picked : .untouched
     }
@@ -60,6 +63,8 @@ public enum AnswerState: CaseIterable, Sendable {
     ///
     /// CHOICE: the table from right-and-picked to a state lives here, beside the looks,
     /// so the quiz model calls it rather than writing the four cases again.
+    ///
+    /// Used by: QuizModel.answerArea, for each answer once checked; AnswerStateTests.
     public static func graded(isPicked: Bool, isRight: Bool) -> AnswerState {
         switch (isRight, isPicked) {
         case (true, true): .correct

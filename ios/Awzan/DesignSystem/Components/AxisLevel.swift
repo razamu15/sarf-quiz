@@ -11,8 +11,8 @@
 /// CHOICE: an enum every group must give, not an `isUnder` flag that defaults to
 /// false, so no group sits where it does by leaving something out.
 ///
-/// Used by: AxisGroup, which indents an `under` group; ParseRow; AxisGroupTests
-/// and ParseAxesTests.
+/// Used by: AxisGroup, which indents an `under` group; ParseRow; QuizModel.ShownParseRow,
+/// each row's level on the parse card; AxisGroupTests and ParseAxesTests.
 public enum AxisLevel: CaseIterable, Sendable {
     /// A group of its own: Form, Tense, Voice, Who the doer can be.
     case top

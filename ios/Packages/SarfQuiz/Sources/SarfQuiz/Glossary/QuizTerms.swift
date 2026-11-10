@@ -90,7 +90,8 @@ extension JudgementCategory {
     ///     derivedKind   Which derivative it is
     ///
     /// Used by: Results' By question, Home's weakest question, Practice's setup
-    /// bar (each live and retired kind).
+    /// bar (each live and retired kind), the quiz bar's line naming a dropped row
+    /// (QuizModel.DroppedRow.label).
     public var label: String {
         switch self {
         case .form:        return "Form"
@@ -114,7 +115,7 @@ extension QuestionCategory {
     ///     parse     Answer every row.
     ///     produce   Fully vowelled — the final ḥaraka counts.
     ///
-    /// Used by: the Quiz screen, under the ask.
+    /// Used by: QuizModel.ask, for the second line the Quiz screen draws under the card.
     public var hint: String? {
         switch self {
         case .parse:       return "Answer every row."
@@ -137,7 +138,7 @@ extension Question {
     ///
     /// A pick-the-derivative ask names the noun its word spec is.
     ///
-    /// Used by: the Quiz screen.
+    /// Used by: QuizModel.ask, which the Quiz screen draws under the card.
     public var ask: String {
         switch category {
         case .parse:
