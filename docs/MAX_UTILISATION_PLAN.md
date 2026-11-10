@@ -472,7 +472,7 @@ Only I edit these, at merge. An agent's `wiring:` commit proposes the change.
 |---|---|
 | Engines | `EngineBacking.swift` · `ConjugationService.swift` · `ConjugationService+Load.swift` · `SharedGrammar.swift` · `GrammarTypes.swift` · `Templates.swift` · `SalimGrammar.swift` |
 | Engine tests | `AvailabilityTests` · `CorpusLoaderTests` · `ConjugationServiceTests` · `StandInTests` · `ChartAuditTests` · `SalimParityTests` |
-| Generated | `roots.json` · `golden-corpus.json` · the token files, colour assets and `generate-tokens.mjs` · the test fixtures `web-prototype/tools/dump-*.mjs` writes (`meanings.json`, `plan-pools.json`, `tips.json`, `draft-plans.json`, `derived-nouns-as-if-in-form.json`, `produce-questions.json`, `parse-questions.json`); each script's `--check` runs at every merge |
+| Generated | `roots.json` · `golden-corpus.json` · the token files, colour assets and `generate-tokens.mjs` · the test fixtures `web-prototype/tools/dump-*.mjs` writes (`meanings.json`, `plan-pools.json`, `tips.json`, `draft-plans.json`, `derived-nouns-as-if-in-form.json`, `produce-questions.json`, `from-meaning-questions.json`, `derived-questions.json`, `parse-questions.json`); each script's `--check` runs at every merge |
 | App wiring | `AppModel.swift` · `RootView.swift` · `AwzanApp.swift` · `AppRoot.swift` · the settings files · `DesignSystemGallery.swift` |
 | Build | `project.pbxproj` · both `Package.swift` files |
 | Sprint tools | everything in `ios/tools/` · `docs/max/MAP.md`, `TRACKER.md`, `LEDGER.md` |
