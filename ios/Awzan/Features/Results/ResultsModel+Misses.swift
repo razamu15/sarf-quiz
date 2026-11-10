@@ -30,6 +30,8 @@ extension ResultsModel {
         }
     }
 
+    // CHOICE: anything but one right word option stops the app, and a particle
+    // is joined to its word by one space, as a meaning option prints it.
     /// The one right option of a choice question whose options are words, with
     /// its particle before it when one governs it.
     ///

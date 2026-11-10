@@ -22,8 +22,8 @@ extension ResultsModel {
 }
 
 extension SessionKind {
-    // CHOICE: a replay and a drill of the misses are named after the button that
-    // started them; the docs name only a drill, custom and endless.
+    // CHOICE: a replay is "Same setup again" and a drill of the misses "Your
+    // misses again", named after the buttons that start them.
     /// What started a session, as the setup label names it.
     ///
     ///     replay           Same setup again

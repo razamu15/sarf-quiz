@@ -31,6 +31,9 @@ extension ResultsModel {
         /// and the cell in it.
         let wordSpec: WordSpec
 
+        // FUTURE FIX, one chart rule: the quiz sheet's Full table button shows by
+        // this same rule. When the quiz model draws it, the two read one rule in
+        // SarfQuiz, on WordPosition.
         /// Whether *See the table* has a chart to open: a conjugated word has one,
         /// a derived noun has none.
         ///
@@ -73,7 +76,8 @@ extension ResultsModel {
     /// Used by: WhatWasSaid.parse, the miss cards (one line per row).
     struct MissedRow: Hashable {
         let axis: ParseAxis
-        /// The chips picked, in the order the row showed them. Empty when none was.
+        /// The chips picked, in the order the row showed them. Never empty: a
+        /// blank row can't be checked.
         let picked: [AnswerOption]
         /// The right chips, in the order the row showed them.
         let right: [AnswerOption]

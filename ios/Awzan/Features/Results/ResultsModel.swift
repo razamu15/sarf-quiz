@@ -35,6 +35,8 @@ struct ResultsModel {
     /// One for each wrong answer, in the order asked.
     let misses: [Miss]
 
+    // CHOICE: the rows are the app's CategoryAccuracy, the type Home's weakest
+    // question row reads, not a Results type holding the same three facts.
     /// Each category the session judged, right out of answered, worst first. A
     /// parse card counts once in each of its rows.
     let byQuestion: [CategoryAccuracy]
@@ -111,7 +113,8 @@ struct ResultsModel {
     }
 
     /// What makes two vocabulary words one entry: the root, and the pronoun slot.
-    /// A derived noun has no slot, so a root's derived nouns share one entry.
+    /// The form is not in it, so تَنْصُرُونَ and تَسْتَنْصِرُونَ are one entry; a
+    /// derived noun has no slot, so مُسْتَخْرِج and اِسْتِخْرَاج are one too.
     ///
     /// Used by: vocabulary(of:).
     private struct VocabularyKey: Hashable {
@@ -129,6 +132,8 @@ struct ResultsModel {
     private static func vocabulary(of answers: [Answer]) -> [VocabularyEntry] {
         var keysInOrder: [VocabularyKey] = []
         var entries: [VocabularyKey: VocabularyEntry] = [:]
+        // CHOICE: a word with no reading has no entry and takes no place, since
+        // the section lists each word beside its reading.
         for answer in answers where !answer.question.feedback.readings.isEmpty {
             let wordSpec = answer.question.wordSpec
             let key = VocabularyKey(rootKey: wordSpec.rootKey, slot: wordSpec.slot)
