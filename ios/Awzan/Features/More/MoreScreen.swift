@@ -2,8 +2,9 @@
 
 import SwiftUI
 
-/// The student's settings, then About. The sections do the drawing and the
-/// model does the reading and saving; this only puts them in order.
+/// The student's settings, then their stored history, then About. The sections
+/// do the drawing and the models do the reading and saving; this only puts
+/// them in order.
 ///
 /// It is a navigation stack so the Licences row can open its page; the stack's
 /// own bar is hidden here, where the title is drawn like the other tabs'.
@@ -11,6 +12,7 @@ import SwiftUI
 /// Used by: RootView (the More tab).
 struct MoreScreen: View {
     let model: MoreModel
+    let history: MoreHistoryModel
 
     var body: some View {
         NavigationStack {
@@ -21,6 +23,7 @@ struct MoreScreen: View {
                         .foregroundStyle(Midad.ink)
                         .accessibilityAddTraits(.isHeader)
                     MoreStudySection(model: model)
+                    MoreYourDataSection(history: history)
                     MoreAboutSection(model: model)
                 }
                 .padding(.horizontal, Midad.space4)
@@ -35,11 +38,13 @@ struct MoreScreen: View {
 
 #if DEBUG
 #Preview("MoreScreen · Paper") {
-    MoreScreen(model: MoreModel(settings: Settings(), bundle: .main))
+    MoreScreen(model: MoreModel(settings: Settings(), bundle: .main),
+               history: MoreHistoryModel(countStoredAnswers: { 2341 }, deleteAllHistory: {}))
 }
 
 #Preview("MoreScreen · Night") {
-    MoreScreen(model: MoreModel(settings: Settings(), bundle: .main))
+    MoreScreen(model: MoreModel(settings: Settings(), bundle: .main),
+               history: MoreHistoryModel(countStoredAnswers: { 2341 }, deleteAllHistory: {}))
         .preferredColorScheme(.dark)
 }
 #endif
