@@ -1,8 +1,9 @@
-// The write-the-word builder: two questions typed out, the entry's draw, and what every question it makes holds.
+// The write-the-word builder: three questions typed out, the entry's draw, and what every question it makes holds.
 //
 // Expected values are from web-prototype/js/quiz/builders/produce.js, run on the same words.
 
-import SarfCore
+// Testable, so a test can build a root with no English parts.
+@testable import SarfCore
 import Testing
 @testable import SarfQuiz
 
@@ -57,7 +58,7 @@ struct ProduceQuestionTests {
         return (ConjugationSpec(root: root, form: wordSpec.form, shape: shape), try #require(wordSpec.slot))
     }
 
-    // MARK: Two questions, written out
+    // MARK: Three questions, written out
 
     /// تَنْصُرُ: the card's gloss, the engine's word as the one answer, and the
     /// sheet's reading and sentence.
@@ -81,6 +82,23 @@ struct ProduceQuestionTests {
         #expect(question.response == .typed(acceptedWord: "يَنْصُرَ"))
         #expect(question.feedback == Feedback(readings: ["he will not help"],
                                               explanation: #"يَنْصُرَ — نَصَرَ يَنْصُرُ, "to help"."#))
+    }
+
+    /// A verb with no English parts has no reading, so the sheet lists none,
+    /// never an empty one. No lexicon verb lacks them, so this نصر is built here.
+    @Test func aWordWithNoEnglishReadingHasNoneOnTheSheet() throws {
+        let nasr = try #require(lexicon.root(forKey: "نصر"))
+        let formI = try #require(nasr.forms[.i])
+        let withoutEnglish = Root(radicals: nasr.radicals, verbType: nasr.verbType, forms: [.i: RootForm(
+            bab: formI.bab, isTransitive: formI.isTransitive, masdar: formI.masdar, faaDrops: formI.faaDrops,
+            gloss: formI.gloss, english: nil)])
+        let spec = ConjugationSpec(root: withoutEnglish, form: .i, shape: .mudariMalumRaf)
+        let word = try #require(conjugation.conjugate(spec, slot: .p3fs))
+        try #require(MeaningService.verbMeaning(spec, slot: .p3fs) == nil, "نصر I without English still has a reading")
+        let question = produceQuestion(about: DrawnWord(conjugationSpec: spec, slot: .p3fs, word: word),
+                                       in: pool(firstOpen))
+        #expect(question.feedback == Feedback(readings: [],
+                                              explanation: #"تَنْصُرُ — نَصَرَ يَنْصُرُ, "to help"."#))
     }
 
     // MARK: The entry
