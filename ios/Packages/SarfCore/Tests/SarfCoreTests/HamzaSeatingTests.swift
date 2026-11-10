@@ -91,7 +91,8 @@ struct SeatTests {
 
 @Suite("Hamza seating: a long vowel in front")
 struct LongVowelInFrontTests {
-    /// ا + أ, و + ؤ, ي + ئ would be the same letter twice.
+    /// ا + أ, و + ؤ, ي + ئ would be the same letter twice. ي + ئ drops only at the
+    /// end of the word.
     @Test func aCarrierThatRepeatsTheLongVowelIsDropped() {
         #expect(seated("جَاءَ") == scalars("جَاءَ"))
         #expect(seated("جَاأَ") == scalars("جَاءَ"))
@@ -115,6 +116,35 @@ struct LongVowelInFrontTests {
     /// A yāʾ with a sukūn is a consonant, so the hamza after it reads a sukūn.
     @Test func aMarkedLetterIsNotALongVowel() {
         #expect(seated("يَيْءَسُ") == scalars("يَيْأَسُ"))
+    }
+
+    /// After a long ī, a hamza inside the word keeps its yāʾ seat. The six Form I
+    /// commands and the two masdars are the corpus's يءس words.
+    @Test func aHamzaInsideTheWordKeepsItsYaSeatAfterALongI() {
+        #expect(seated("اِيءَسْ") == scalars("اِيئَسْ"))
+        #expect(seated("اِيءَسَا") == scalars("اِيئَسَا"))
+        #expect(seated("اِيءَسُوا") == scalars("اِيئَسُوا"))
+        #expect(seated("اِيءَسِي") == scalars("اِيئَسِي"))
+        #expect(seated("اِيءَسْنَ") == scalars("اِيئَسْنَ"))
+        #expect(seated("إِيءَاس") == scalars("إِيئَاس"))
+        #expect(seated("اِسْتِيءَاس") == scalars("اِسْتِيئَاس"))
+        #expect(seated("خَطِيءَة") == scalars("خَطِيئَة"))
+    }
+
+    /// The hamza's own vowel doesn't matter there: a ḍamma or a kasra keeps the
+    /// yāʾ seat too.
+    ///
+    /// CHOICE: no corpus word has one; these pin the rule as written.
+    @Test func aDammaOrKasraHamzaKeepsItsYaSeatAfterALongI() {
+        #expect(seated("يَجِيءُونَ") == scalars("يَجِيئُونَ"))
+        #expect(seated("مَجِيءِهِ") == scalars("مَجِيئِهِ"))
+    }
+
+    /// At the end of the word a hamza after a long ī is bare, whatever its ending.
+    @Test func aLastHamzaAfterALongIIsBare() {
+        #expect(seated("تَبْرِيء") == scalars("تَبْرِيء"))
+        #expect(seated("تَهْنِيئ") == scalars("تَهْنِيء"))
+        #expect(seated("يَجِيءَ") == scalars("يَجِيءَ"))
     }
 }
 

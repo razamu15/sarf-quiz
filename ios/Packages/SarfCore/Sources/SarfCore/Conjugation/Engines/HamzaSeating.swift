@@ -55,8 +55,9 @@ enum HamzaSeating {
                 let previous = parts[index - 1]
                 // A long vowel in front counts as its ḥaraka: ا is a long fatḥa.
                 let before = longVowel(of: previous).map(Vocalization.vowel) ?? haraka(of: previous)
+                let isLast = index == parts.count - 1
                 let deciding: Vocalization
-                if index == parts.count - 1 {
+                if isLast {
                     // Last in the word, its own ḥaraka is the mood ending and gets
                     // no vote: يَقْرَأُ، يَقْرَأَ، يَقْرَأْ.
                     deciding = before
@@ -66,7 +67,10 @@ enum HamzaSeating {
                 carrier = seat(for: deciding)
                 // A carrier that would repeat the long vowel in front is not
                 // written: جَاءَ، مَقْرُوء، يَجِيءُ. A stronger own ḥaraka still wins: سَائِل.
-                if let shape = carrierShape[carrier], shape == longLetter(of: previous) { carrier = bare }
+                // CHOICE: after a long ī, a yāʾ seat inside the word is kept, whatever
+                // the hamza's own vowel: اِيئَسْ، إِيئَاس، يَجِيئُونَ. Only the last one drops.
+                let keepsYaSeat = carrier == "ئ" && !isLast
+                if let shape = carrierShape[carrier], shape == longLetter(of: previous), !keepsYaSeat { carrier = bare }
             }
             parts[index] = [carrier] + parts[index].dropFirst()
         }
