@@ -1,0 +1,93 @@
+// Which derivative it is: a derived noun on the card, and the three noun types to choose from.
+
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+@Suite("Which derivative it is")
+struct DerivedKindQuestionTests {
+    private let samples: DerivedQuestionSamples
+
+    init() throws {
+        samples = try DerivedQuestionSamples()
+    }
+
+    /// مُسْتَخْرَج is اِسْتَخْرَجَ's ism mafʿūl, offered beside the other two noun types.
+    @Test func mustakhrajIsAnIsmMaful() throws {
+        let pool = samples.widestPool
+        let verb = try samples.verb("خرج", .x, in: pool)
+        let asked = samples.questions(about: verb, in: pool, seeds: 0..<16, asking: derivedKindQuestion(about:in:using:))
+            .compactMap { $0 }.filter { $0.wordSpec.derivedNounType == .ismMaful }
+        #expect(!asked.isEmpty)
+        for question in asked {
+            #expect(question.category == .derivedKind)
+            #expect(question.wordSpec == WordSpec(root: verb.root, form: .x, position: .derivedNoun(type: .ismMaful)))
+            #expect(question.prompt == .derivedWord(text: "مُسْتَخْرَج", gloss: "to extract"))
+            #expect(question.feedback == Feedback(
+                readings: ["that which is extracted"],
+                explanation: "مُسْتَخْرَج is the اسْم مَفْعُول of اِسْتَخْرَجَ يَسْتَخْرِجُ."))
+            let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
+            #expect(Set(options) == [
+                AnswerOption(key: .derivedNounType(.ismFail), wordSpec: nil, isCorrect: false, governingParticle: nil),
+                AnswerOption(key: .derivedNounType(.ismMaful), wordSpec: nil, isCorrect: true, governingParticle: nil),
+                AnswerOption(key: .derivedNounType(.masdar), wordSpec: nil, isCorrect: false, governingParticle: nil),
+            ])
+        }
+    }
+
+    /// خَرَجَ takes no object, so it has no ism mafʿūl; the ism mafʿūl is still
+    /// offered as a wrong noun type.
+    @Test func aNounTypeTheVerbLacksIsStillOffered() throws {
+        let pool = samples.widestPool
+        let verb = try samples.verb("خرج", .i, in: pool)
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<8, asking: derivedKindQuestion(about:in:using:))
+        for question in made.compactMap({ $0 }) {
+            #expect(question.wordSpec.derivedNounType != .ismMaful)
+            let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
+            #expect(options.contains { $0.key == .derivedNounType(.ismMaful) && !$0.isCorrect })
+        }
+    }
+
+    /// Every verb in the widest pool, four seeds each: a verb is asked about
+    /// exactly when it has a noun; the card shows the noun at the question's word
+    /// spec; the options are the three noun types, the word spec's the right one;
+    /// and the wrong ones are as many as `ChoiceRule.derivedKind` allows.
+    @Test func everyQuestionHoldsTogether() throws {
+        let pool = samples.widestPool
+        for verb in pool.candidates {
+            let label = Comment(rawValue: "\(verb.root.key) \(verb.form.name)")
+            let hasNouns = !pool.conjugation.derivedNouns(of: verb).isEmpty
+            for made in samples.questions(about: verb, in: pool, seeds: 0..<4, asking: derivedKindQuestion(about:in:using:)) {
+                #expect((made != nil) == hasNouns, label)
+                guard let question = made else { continue }
+                let nounType = try #require(question.wordSpec.derivedNounType, label)
+                #expect(question.category == .derivedKind, label)
+                #expect(question.wordSpec == WordSpec(root: verb.root, form: verb.form,
+                                                      position: .derivedNoun(type: nounType)), label)
+                let word = try #require(pool.conjugation.derivedNoun(verb.root, form: verb.form, type: nounType), label)
+                let gloss = try #require(verb.root.forms[verb.form]?.gloss, label)
+                #expect(question.prompt == .derivedWord(text: word, gloss: gloss), label)
+                guard case .choice(let selectionRule, let options) = question.response else {
+                    Issue.record("not a choice, \(label.rawValue)")
+                    continue
+                }
+                #expect(selectionRule == ChoiceRule.derivedKind.selectionRule, label)
+                #expect(Set(options.map(\.key)) == Set(DerivedNounType.allCases.map(OptionKey.derivedNounType)), label)
+                #expect(options.filter(\.isCorrect).map(\.key) == [.derivedNounType(nounType)], label)
+                #expect(ChoiceRule.derivedKind.wrongOptionRange.contains(options.count { !$0.isCorrect }), label)
+                #expect(options.allSatisfy { $0.wordSpec == nil && $0.governingParticle == nil }, label)
+            }
+        }
+    }
+
+    /// The entry asks about some verb of the pool.
+    @Test func theEntryAsksAboutAVerbOfThePool() throws {
+        let pool = samples.pool(verbTypes: [.salim], forms: [.i, .ii, .x])
+        for seed: UInt64 in 0..<8 {
+            var random = SeededRandomSource(seed: seed)
+            let question = try #require(derivedKindQuestion(from: pool, using: &random))
+            #expect(question.category == .derivedKind)
+            #expect(pool.candidates.contains { $0.root.key == question.wordSpec.rootKey && $0.form == question.wordSpec.form })
+        }
+    }
+}
