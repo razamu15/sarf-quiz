@@ -146,6 +146,36 @@ struct QuizRunTests {
         #expect(run.score == QuizScore(correct: 1, answered: 2))
     }
 
+    /// The question on screen is the one at the index, not the last drawn: the first of two, before Next.
+    @Test func theQuestionOnScreenIsNotTheLastDrawn() throws {
+        let questions = [try QuestionSamples.parseCard(), try QuestionSamples.produce()]
+        let run = try QuizRunSamples.handMadeRun(source: .drawnAtStart(droppedForSession: []), questions: questions)
+        #expect(run.currentQuestion == questions[0])
+    }
+
+    /// The score counts what was answered, not what was drawn: one answer of two questions is one answered.
+    @Test func theScoreCountsAnswersNotQuestions() throws {
+        let questions = [try QuizRunSamples.doerMissed().question, try QuestionSamples.produce()]
+        let run = try QuizRunSamples.handMadeRun(source: .drawnAtStart(droppedForSession: []), questions: questions,
+                                                 answers: [try QuizRunSamples.doerMissed()])
+        #expect(run.score == QuizScore(correct: 0, answered: 1))
+    }
+
+    /// A run drawn at the start ends with its last question drawn, not at its plan's count: a pool that gave
+    /// two of the ten asked has no next once the second is on screen.
+    @Test func aRunDrawnAtTheStartHasNoNextAfterItsLast() throws {
+        let questions = [try QuestionSamples.parseCard(), try QuestionSamples.produce()]
+        let missed = try QuizRunSamples.doerMissed()
+        let onTheFirst = try QuizRunSamples.handMadeRun(source: .drawnAtStart(droppedForSession: []),
+                                                        questions: questions, answers: [missed])
+        let onTheLast = try QuizRunSamples.handMadeRun(source: .drawnAtStart(droppedForSession: []),
+                                                       questions: questions, currentIndex: 1,
+                                                       answers: [missed, try QuizRunSamples.typedRight()])
+        #expect(onTheLast.plan.length == .fixed(10))
+        #expect(onTheFirst.hasNext)
+        #expect(!onTheLast.hasNext)
+    }
+
     /// The rows the session stopped asking come from where its questions came from; a given run drops none.
     @Test func theRowsDroppedAreTheSourcesOwn() throws {
         let card = [try QuestionSamples.parseCard()]
