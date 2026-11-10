@@ -2009,6 +2009,11 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   let wrongWithoutTip = 0;
   let tipsAfterCorrect = 0;
   let impure = 0;
+  // A many-pick row answered part right, counted apart for each way it can be.
+  const partRight = {
+    beside: { answers: 0, withoutTip: 0 },
+    leftOut: { answers: 0, withoutTip: 0 },
+  };
 
   /**
    * Every JUDGEMENT one question can produce by being answered wrongly.
@@ -2036,6 +2041,24 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
         .filter((k) => !q.response.correct.includes(k)).map((k) => [k])
       : [['خطأ']];
     return wrongs.map((given) => grade(q, given));
+  };
+
+  /**
+   * The part-right JUDGEMENTS of a parse card's many-pick rows, the other rows
+   * right: each row's right chips with one wrong chip beside them, and, where a
+   * row has several right chips, each one left out. None for other questions.
+   */
+  const partRightJudgements = (q) => {
+    if (q.response.mode !== 'parse') return { beside: [], leftOut: [] };
+    const right = Object.fromEntries(q.response.axes.map((r) => [r.axis, [...r.correct]]));
+    const judged = (row, keys) => grade(q, { ...right, [row.axis]: keys }).parts.find((p) => p.axis === row.axis);
+    const many = q.response.axes.filter((r) => r.select === 'many');
+    return {
+      beside: many.flatMap((row) => row.options.map((o) => o.valueKey)
+        .filter((k) => !row.correct.includes(k)).map((k) => judged(row, [...row.correct, k]))),
+      leftOut: many.filter((row) => row.correct.length > 1).flatMap((row) =>
+        row.correct.map((k) => judged(row, row.correct.filter((c) => c !== k)))),
+    };
   };
 
   /** Everything a fully-correct answer produces — an Answer, or its five parts. */
@@ -2067,6 +2090,13 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
       for (const judgement of rightJudgements(q)) {
         if (judgement.correct && tipsFor(q, judgement).length) tipsAfterCorrect++;
       }
+
+      for (const [way, judgements] of Object.entries(partRightJudgements(q))) {
+        for (const judgement of judgements) {
+          partRight[way].answers++;
+          if (!tipsFor(q, judgement).length) partRight[way].withoutTip++;
+        }
+      }
     }
   }
 
@@ -2088,6 +2118,41 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   check(wrongAnswers > 500, `the tip sweep exercised a real stream — ${wrongAnswers} wrong answers`);
   check(wrongWithoutTip === 0,
     `every wrong answer gets a tip — ${wrongWithoutTip} of ${wrongAnswers} got none`);
+
+  // A many-pick row answered part right gets a tip too, each way round.
+  const { beside, leftOut } = partRight;
+  check(beside.answers > 0 && beside.withoutTip === 0,
+    'every many-pick row answered with its right chips and a wrong one beside them gets a tip'
+    + ` — ${beside.withoutTip} of ${beside.answers} got none`);
+  check(leftOut.answers > 0 && leftOut.withoutTip === 0,
+    `every many-pick row answered with a right chip left out gets a tip — ${leftOut.withoutTip} of ${leftOut.answers} got none`);
+}
+
+// A part-right iʿrāb row gets its own tip, each way round, on a real card. The
+// sweep above meets a word both marfūʿ and manṣūb only now and then, so these
+// draw from a pool full of them: يَنْسَى and يُرْمَى, whose alif takes no fatḥa.
+{
+  const pool = wordPool(quizPlan({
+    quizType: 'identify', tenses: ['mudari'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb'],
+    forms: ['I'], types: ['salim', 'naqis_ya'], count: 10,
+  }), PLAYABLE);
+  /** The tips of the first card whose iʿrāb row wants `wanted`, picked as `picked`; null if none is drawn. */
+  const irabTips = (wanted, picked) => {
+    let n = 0;
+    for (const q of questionStream(pool)) {
+      if (++n > 300) break;
+      const row = q.response.axes.find((r) => r.axis === 'mood');
+      if (!row || row.correct.join() !== wanted.join()) continue;
+      const right = Object.fromEntries(q.response.axes.map((r) => [r.axis, [...r.correct]]));
+      const a = grade(q, { ...right, mood: picked });
+      return tipsFor(q, a.parts.find((p) => p.axis === 'mood')).map((t) => t.id).join();
+    }
+    return null;
+  };
+  check(irabTips(['raf'], ['raf', 'nasb']) === 'one-ending-one-irab',
+    'a marfūʿ word picked marfūʿ and manṣūb gets the tip for a wrong state beside the right one');
+  check(irabTips(['raf', 'nasb'], ['raf']) === 'select-every-matching-irab',
+    'a word both marfūʿ and manṣūb picked marfūʿ alone gets the tip for a right state left out');
 }
 
 // ---------------------------------------------------------------------------
