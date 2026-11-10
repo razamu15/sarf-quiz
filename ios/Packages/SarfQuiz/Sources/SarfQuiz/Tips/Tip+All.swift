@@ -188,6 +188,27 @@ extension Tip {
                 ending is ـْنَ, read the last ḥaraka — or the presence of the nūn — and pick a state.
                 """,
             arabicExample: nil),
+        // The row answered part right: a wrong state beside the right ones, or a right one left out.
+        // CHOICE: these two come last, so a miss an earlier row already answers keeps the tips it had.
+        Tip(
+            id: "one-ending-one-irab", category: .mood,
+            trigger: .everyRightPickedAndMore,
+            english: """
+                An ending names ONE iʿrāb, unless the sign that tells two apart cannot show on it — as when the \
+                nūn drops in both naṣb and jazm. Pick only the states the ending can be. Mabnī means none of \
+                them, so it is always picked alone.
+                """,
+            arabicExample: "يَكْتُبُ · لَنْ يَكْتُبَ · لَمْ يَكْتُبْ"),
+        Tip(
+            id: "select-every-matching-irab", category: .mood,
+            trigger: .severalRightFewerPicked,
+            english: """
+                This ending is the same in more than one iʿrāb, so every state it can be is right and each had \
+                to be selected. It happens where the sign that would tell them apart cannot show — a nūn dropped \
+                in naṣb and jazm alike, an alif that takes no fatḥa, or a doubled letter that cannot rest on a \
+                sukūn.
+                """,
+            arabicExample: "يَنْسَى · لَنْ يَنْسَى"),
 
         // MARK: Form
 

@@ -117,6 +117,51 @@ struct TipTests {
         #expect(Tip.shown(for: answer).map(\.id) == ["mudari-prefix-letters", "raf-is-the-default"])
     }
 
+    // MARK: An iʿrāb row answered part right
+
+    /// تَنْصُرُ picked marfūʿ and manṣūb, or marfūʿ and majzūm: the tip for a wrong
+    /// state beside the right one, and no other.
+    @Test func aRightStateWithAWrongOneBesideIt() throws {
+        let card = try Samples.parseCard()
+        for wrong in [IrabState.nasb, .jazm] {
+            let answer = Self.answer(card, rows: [.mood: [.irabState(.raf), .irabState(wrong)]], isCorrect: false)
+            #expect(Tip.shown(for: answer).map(\.id) == ["one-ending-one-irab"], "\(wrong)")
+        }
+    }
+
+    /// A mabnī word picked mabnī and a state, as نَصَرَ picked mabnī and manṣūb:
+    /// the same tip. Only the row's picks are read here.
+    @Test func mabniWithAStateBesideIt() throws {
+        let card = try Samples.parseCard()
+        for state in [IrabState.nasb, .jazm] {
+            let miss = Self.irab(picked: [.mabni, state], wanted: [.mabni])
+            #expect(Tip.fitting(miss, in: card).map(\.id) == ["one-ending-one-irab"], "\(state)")
+        }
+    }
+
+    /// يَنْسَى is marfūʿ and manṣūb alike. Picked marfūʿ alone, it gets the tip
+    /// asking for every state the ending can be, and no other.
+    @Test func aRightStateLeftOut() throws {
+        let miss = Self.irab(picked: [.raf], wanted: [.raf, .nasb])
+        #expect(Tip.fitting(miss, in: try Samples.parseCard()).map(\.id) == ["select-every-matching-irab"])
+    }
+
+    /// يَكْتُبَا, manṣūb and majzūm: where the older tips fire, they come first,
+    /// so the sheet shows the two it showed before.
+    @Test func theOlderIrabTipsComeFirst() throws {
+        let card = try Samples.parseCard()
+        let marfuBeside = Self.irab(picked: [.nasb, .jazm, .raf], wanted: [.nasb, .jazm])
+        #expect(Tip.fitting(marfuBeside, in: card).map(\.id) == [
+            "lam-is-jussive-in-form-past-in-meaning", "raf-keeps-the-nun", "nasb-against-jazm-is-the-last-haraka",
+            "one-ending-one-irab",
+        ])
+        let jazmLeftOut = Self.irab(picked: [.nasb], wanted: [.nasb, .jazm])
+        #expect(Tip.fitting(jazmLeftOut, in: card).map(\.id) == [
+            "lam-is-jussive-in-form-past-in-meaning", "nasb-against-jazm-is-the-last-haraka",
+            "select-every-matching-irab",
+        ])
+    }
+
     /// يَنْصُرُ for يَنْصُرَ: one ḥaraka off, the last one.
     @Test func aTypedWordWrongOnlyInItsLastVowel() throws {
         let answer = Self.answer(try Samples.produce(), .typed(text: "يَنْصُرُ", divergeAt: 3), isCorrect: false)
@@ -163,6 +208,14 @@ struct TipTests {
     /// Used by: the tests above.
     private static func answer(_ question: Question, _ given: GivenAnswer, isCorrect: Bool) -> Answer {
         Answer(question: question, given: given, isCorrect: isCorrect, answeredAt: Date(timeIntervalSince1970: 0))
+    }
+
+    /// A wrong verdict of the iʿrāb row: the states picked against those that
+    /// were right.
+    ///
+    /// Used by: the part-right iʿrāb tests above.
+    private static func irab(picked: [IrabState], wanted: [IrabState]) -> Confusion {
+        .keys(category: .mood, picked: picked.map { .irabState($0) }, wanted: wanted.map { .irabState($0) })
     }
 
     /// The parse sample answered right on every row but those in `wrong`, which
