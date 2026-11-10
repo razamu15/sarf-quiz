@@ -445,8 +445,9 @@ Features/Tables/
   `radicals.ayn` is reading the grammar, and "exactly three" is enforced once at decode. If it reads as too
   clever in the engines, `[Unicode.Scalar]` is a one-file revert.
 - **`DEFAULT_BAB` is not ported.** `quiz/builders/derived.js:105` fills a missing bāb with `au` when it builds a
-  decoy — a guess that can pass for a real form, which is exactly what the rules forbid. S4's derived builder
-  must treat a missing bāb as "no decoy from this form", and the JS gets the same fix when that chunk lands.
+  decoy. Swift needs no bāb for it: the noun a root would have in a form it isn't used in is made with no bāb,
+  because no derived noun's pattern reads one (`ConjugationService+AsIfInForm.swift`). So Form I is offered as a
+  wrong form for a root with no Form I, as the JS does (ledger D8), and nothing guesses `au`.
 - **The stored field `derivedKind`** (product-spec, ARCHITECTURE) names a value of type `DerivedNounType`. Settled
   in 2.1: the Swift field is `derivedNounType`, and `TECHNICAL_PLAN` says so. `product-spec/reference/history-and-stats.md`
   and `ARCHITECTURE.md` still say `derivedKind`; they describe the prototype and the spec, and are left as they are.

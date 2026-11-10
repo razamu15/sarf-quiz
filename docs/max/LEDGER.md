@@ -41,6 +41,21 @@ Your decisions. Every agent brief carries these.
 | D25 | Each page's screen makes its Quiz or Results model from the page's run once, in `@State` (cover decision 7, as built). | 2026-11-09 |
 | D26 | The cover doesn't store the tab it started from (cover decision 6, as built). | 2026-11-09 |
 | D27 | A start that gives no question answers `false` and nothing moves; the caller decides what the student sees (cover decision 9, as built). | 2026-11-09 |
+| D28 | The answer sheets name the active voice **مَعْرُوف**, the glossary's word, on the meaning and parse cards alike. The spec's example at `02-quiz.md:198` changes to match. | 2026-11-10 |
+| D29 | The tense on a sheet reads **فِعْل مُضَارِع**, and each builder keeps joining فِعْل to the glossary's tense name, as built. No glossary term for the phrase. | 2026-11-10 |
+| D30 | A mabnī muḍāriʿ's sheet lists every mood the mabnī chip names (يَنْصُرْنَ: "help / will help" · "will not help" · "did not help"), and its parse line says مَبْنِيّ. Closes the two mabnī `FUTURE FIX`es in the parse builder. | 2026-11-10 |
+| D31 | The parse card's explanation keeps the JS's wording, with the bāb line and the line on what collapses. The spec's example changes to it. | 2026-11-10 |
+| D32 | Where two forms spell a word alike, the Form row grades either right: Form I's and IV's present passive يُكْتَبُ. The row stays one-pick. A change to S3.2's Form rule. | 2026-11-10 |
+| D33 | "Which derivative is this?" grades either type right for a noun spelt the same as both participles, e.g. مُشْتَقّ (شقق VIII). It stays one-pick. Your words: "lets just make it so either answer is correct". | 2026-11-10 |
+| D34 | A part-right iʿrāb row gets a tip (يَكْتُبَا picked as manṣūb, majzūm and marfūʿ), and the tip sweep takes part-right picks too. | 2026-11-10 |
+| D35 | A stative verb's command reading oddly (اُقْدُمْنَ "old / ancient!") is logged as a known issue and fixed in a content pass. Nothing changes now. | 2026-11-10 |
+| D36 | D17 reaches every hamza inside the word after a long ī, whatever its vowel (يَجِيئُونَ، مَجِيئِهِ), as built. | 2026-11-10 |
+| D37 | After the līn yāʾ, يءس keeps its alif (يَيْأَسُ، أَيْأَسَ، اِسْتَيْأَسَ), as built. | 2026-11-10 |
+| D38 | Half a citation (a past with no present) is decided later, in SarfCore. The write-the-word builder's stop and its `FUTURE FIX` stay. | 2026-11-10 |
+| D39 | Every question builder's JS twin replays the JS's random numbers, and Swift must pick the very same options. The derived builder's twin, which compares sets over 200 draws, is converted. | 2026-11-10 |
+| D40 | The derived twin keeps its coverage as built: 107 verbs, with every verb type's give-ups compared. | 2026-11-10 |
+| D41 | Everything else on the Wave 3 cards stands as built: the quiz cover's decisions 16–19, the Practice model in one file with Start waiting on a continuation, one SarfQuiz test importing SarfCore `@testable`, and the tidy-up's extra *Used by* lines, with its two commits left apart. | 2026-11-10 |
+| D42 | No veto on rows 93–108. | 2026-11-10 |
 
 ## Choices
 

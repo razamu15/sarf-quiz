@@ -4,12 +4,13 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-Nothing. You answered every Wave 2 question on 2026-11-09 (ledger D8–D20). Walkthroughs 1 and 2 happen when you have
-time; nothing waits on them.
+Nothing. You answered the Wave 3 questions here on 2026-11-10 (ledger D28–D42). Walkthroughs 1 and 2 happen when you
+have time; nothing waits on them.
 
-**Mine, at the next merge:** the eleven *Used by* lines S4.11 left without a caller; `tips.json`, `plan-pools.json`
-and their dump scripts in Appendix A's *Generated* row; `Rig.stub` force-unwrapping in `ServiceFixtures.swift`; the
-made-up root in `Root.init`'s *Used by*; the app's model container, when the first screen reads history.
+**Next, from your answers:** five small fixes go to units: the mabnī sheet (D30), either form right where two spell a
+word alike (D32), either participle right in which-derivative (D33), a tip for a part-right iʿrāb row (D34), and the
+derived twin replaying the JS (D39). With them, a tidy-up of the *Used by* lines and notes the Wave 3 cards left in
+files outside their own.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -72,37 +73,41 @@ marked "after" make theirs from the unit they wait for.
 Gates on `max` (2026-11-07): SarfCore 460 tests, SarfQuiz 451, the app 523, JS smoke 502 / 502, the corpus and
 every generated fixture up to date. Every verb type but lafīf comes from its own engine.
 
-## Wave 3 · Builders and the run — running since 2026-11-09
+## Wave 3 · Builders and the run — ten of fifteen merged 2026-11-10
 
-The usage limit stopped it once, partway through the first checks. It resumed from where each unit stopped.
+The usage limit stopped it twice. Each time it resumed from where each unit stopped.
 
 Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `max` at `5e54cc3`. Units marked
 "after" make theirs from the unit they wait for; dispatch and the run merge all four builders into theirs.
 
 | Unit | Slug | What | Waits for | State |
 |---|---|---|---|---|
-| Skeleton: quiz cover | `skeleton-cover` | the app's first full-screen cover (S4.13): who opens it, what it holds, how it closes | — | answered (D21–D27); being checked |
-| S4.2 | `s4-2` | the produce builder | — | running |
-| S4.3 | `s4-3` | the from-meaning builder | — | running |
-| S4.4 | `s4-4` | the derived builder | — | running |
-| S4.5 | `s4-5` | the parse builder (D9) | — | running |
-| S4.6–4.7 | `s4-6-4-7` | dispatch and the quiz run; the repeat key on the word shown (D10) | S4.2–4.5 | after the builders |
-| S4.9 | `s4-9` | the drills behind Home | S4.6–4.7 | after the run |
-| S4.10 | `s4-10` | the Quiz model | S4.6–4.7 | after the run |
-| S7.2 | `s7-2` | the history service, hooked to the run | S4.6–4.7 | after the run |
+| Skeleton: quiz cover | `skeleton-cover` | the app's first full-screen cover (S4.13): who opens it, what it holds, how it closes | — | merged 2026-11-10 |
+| S4.2 | `s4-2` | the produce builder | — | merged 2026-11-10 |
+| S4.3 | `s4-3` | the from-meaning builder | — | merged 2026-11-10 |
+| S4.4 | `s4-4` | the derived builder | — | merged 2026-11-10 |
+| S4.5 | `s4-5` | the parse builder (D9) | — | merged 2026-11-10 |
+| S4.6–4.7 | `s4-6-4-7` | dispatch and the quiz run; the repeat key on the word shown (D10) | S4.2–4.5 | merged 2026-11-10 |
+| S4.9 | `s4-9` | the drills behind Home | S4.6–4.7 | running |
+| S4.10 | `s4-10` | the Quiz model | S4.6–4.7 | running |
+| S7.2 | `s7-2` | the history service, hooked to the run | S4.6–4.7 | running |
 | S6.1 | `s6-1` | the Results model | S7.2 | after S7.2 |
-| S5.2–5.3 | `s5-2-5-3` | the live recount and the Practice model (D12) | — | running |
-| S5.4–5.5 | `s5-4-5-5` | the Practice sections and the setup bar (D15) | S5.2–5.3 | after S5.2–5.3 |
-| R3b | `r3b` | the yāʾ-seat hamza, in the JS and Swift (D17) | — | running |
-| S2 fix | `s2-d13` | grading stops on an answer the screen can't make (D13) | — | running |
-| Tidy | `tidy-2` | the comment and test-helper lows left on the Wave 1 and 2 cards | — | running |
+| S5.2–5.3 | `s5-2-5-3` | the live recount and the Practice model (D12) | — | merged 2026-11-10 |
+| S5.4–5.5 | `s5-4-5-5` | the Practice sections and the setup bar (D15) | S5.2–5.3 | being rechecked |
+| R3b | `r3b` | the yāʾ-seat hamza, in the JS and Swift (D17) | — | merged 2026-11-10 |
+| S2 fix | `s2-d13` | grading stops on an answer the screen can't make (D13) | — | merged 2026-11-10 |
+| Tidy | `tidy-2` | the comment and test-helper lows left on the Wave 1 and 2 cards | — | merged 2026-11-10 |
+
+Gates on `max` after the ten (2026-11-10): SarfCore 463 tests, SarfQuiz 692, the app 559, JS smoke 511 / 511, the
+corpus and every generated fixture up to date. SarfQuiz's 8 known issues are the cover's stop messages, until S4.13
+writes the bodies.
 
 ## Waves 4–5
 
 | Unit | Wave | What |
 |---|---|---|
 | S4.12–4.13 · S6.2–6.3 · S5.6 · S7.4–7.5 · S8b | 4 | the screens |
-| Fixes · R7-JS · R7-Swift · the doc pass | 5 | play it, fix it; lafīf (one chip, D19) if there is time and you type the charts |
+| Fixes · R7-JS · R7-Swift · the doc pass | 5 | play it, fix it; a stative verb's command glosses (D35); lafīf (one chip, D19) if there is time and you type the charts |
 
 ## Skeletons
 
@@ -114,7 +119,7 @@ Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut 
 | Question-builder shape | end of Wave 2 | S4.2–4.5 | answered (D8–D12) |
 | Quiz run | end of Wave 2 | S4.6–4.7 | answered (D8–D12) |
 | Live recount | end of Wave 2 | S5.2–5.3 | answered (D8–D12) |
-| Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | answered (D21–D27) |
+| Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | answered (D21–D27, D41) |
 
 ## Walkthroughs
 

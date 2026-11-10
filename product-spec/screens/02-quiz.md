@@ -195,7 +195,7 @@ Rises in **260ms**. The graded options scroll into view automatically.
 |---|---|---|
 | 1 | **Head** | **Verdict** — icon + word: ✓ **Correct** / ✕ **Not quite** (icon + word + colour: three channels, because one fails for someone). On a parse card, a line under it **names the rows that went wrong**: *Four rows right · **Who the doer can be** missed one.* Then **the reading**, serif italic. **Full table** — small button at the right (SF `square.grid.2x2`). |
 | 2 | **Diff** | *Typed answers only, on a miss.* See below. |
-| 3 | **Explanation** | Prose, with **every Arabic run bidi-isolated** (D-62). On a parse card it reads the word out on every axis at once — `تَنْصُرُ is فِعْل مُضَارِع مَعْلُوم مَرْفُوع, Form I, from نَصَرَ يَنْصُرُ` — **and it is where the bāb now lives** (D-76). |
+| 3 | **Explanation** | Prose, with **every Arabic run bidi-isolated** (D-62). On a parse card it reads the word out on every axis at once — `تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ, from نَصَرَ يَنْصُرُ. It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.` (owner, 2026-11-10) — **and it is where the bāb now lives** (D-76). |
 | 4 | **Tips** | ≤ **2**, **wrong answers only**. On a parse card a tip is matched **per wrong axis** and the first two of the card are shown — so a card missing two rows can still only spend two lines. The lightbulb mark (SF `lightbulb`) is on the **first tip only**. Empty list → renders nothing, never filler. |
 | — | **Continue** | The **only** action: full width, primary, under the thumb. Reads **See results** on the last question. |
 

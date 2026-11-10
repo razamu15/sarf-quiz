@@ -14,8 +14,8 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ConjugationSpec.swift` · 25 — What to conjugate: a root, one of its forms, and one of the nine charts.
 - `GrammarTypes.swift` · 64 — The shapes the grammar tables are written in.
 - `Marks.swift` · 14 — The marks a vowelled word is written with.
-- `Root.swift` · 116 — A root as the lexicon holds it, and a root paired with one of its forms.
-- `RootForm.swift` · 89 — How one form of a root behaves: its meaning, and the few facts the engines can't work out from the letters alone.
+- `Root.swift` · 117 — A root as the lexicon holds it, and a root paired with one of its forms.
+- `RootForm.swift` · 90 — How one form of a root behaves: its meaning, and the few facts the engines can't work out from the letters alone.
 - `VerbType.swift` · 54 — Verb types, at two levels:
 - `Vocabulary.swift` · 62 — The small fixed sets the rest of the code is built from: pronoun slots, verb forms (I–X) and the three derived nouns.
 
@@ -27,7 +27,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 - `Classification.swift` · 35 — Works out a root's verb type from its letters.
 - `ContentGate.swift` · 37 — Which verb types a student can drill.
-- `LexiconService.swift` · 108 — Loads roots.json, checks it, and answers questions about the roots.
+- `LexiconService.swift` · 109 — Loads roots.json, checks it, and answers questions about the roots.
 
 **Grammar/**
 
@@ -61,7 +61,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 **Conjugation/Engines/**
 
 - `AjwafConjugator.swift` · 114 — The engine for hollow (ajwaf) verbs.
-- `HamzaSeating.swift` · 210 — The pass that seats each hamza of a finished word on its carrier.
+- `HamzaSeating.swift` · 214 — The pass that seats each hamza of a finished word on its carrier.
 - `MahmuzConjugator.swift` · 77 — The engine for mahmūz verbs, whose one irregular radical is a hamza.
 - `MithalConjugator.swift` · 144 — The engine for mithāl verbs, whose fāʾ is و or ي.
 - `MudaafConjugator.swift` · 82 — The engine for doubled (muḍāʿaf) verbs.
@@ -89,7 +89,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `PlanDraft.swift` · 125 — The Practice screen's choices before Start: what each control changes, and the one call that makes them a plan.
 - `Prompt.swift` · 35 — What the card above the answers shows: one of five kinds.
 - `Question.swift` · 51 — One question exactly as it was asked: its kind, its word, what it showed, how it is answered.
-- `QuestionCategory.swift` · 35 — The six kinds of question the quiz asks; each one's id is saved with every answer.
+- `QuestionCategory.swift` · 36 — The six kinds of question the quiz asks; each one's id is saved with every answer.
 - `QuizPlan+Restore.swift` · 93 — Reading a saved plan back, for "run this setup again".
 - `QuizPlan.swift` · 131 — What a session draws its words from, and for how long.
 - `QuizType.swift` · 17 — The four kinds of quiz.
@@ -99,7 +99,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `SelectionRule.swift` · 16 — Whether a question takes one pick or several.
 - `SessionKind.swift` · 62 — What started a session; it is saved with the session as one string.
 - `SingleCorrect.swift` · 19 — The response most choice questions take: one right option among wrong ones, shuffled together.
-- `Submission.swift` · 19 — What the quiz run hands grade(): the student's picks or text, before they are judged.
+- `Submission.swift` · 22 — What the quiz run hands grade(): the student's picks or text, before they are judged.
 - `SystemRandomNumberGenerator+RandomSource.swift` · 10 — The app's random source: the system's own generator.
 - `WordSpec.swift` · 76 — Which word a question is about, written as keys so it stays true after the lexicon changes.
 
@@ -107,16 +107,31 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 - `QuizTerms.swift` · 158 — The words the quiz gives its own ids: quiz types, parse rows, iʿrāb chips, verdict categories, asks and hints.
 - `Term.swift` · 19 — A grammar word as the app writes it: in Latin letters and in Arabic.
-- `Terms.swift` · 225 — The names of the grammar ideas the screens label things with.
+- `Terms.swift` · 230 — The names of the grammar ideas the screens label things with.
 
 **Builders/**
 
 - `ChoiceRule.swift` · 41 — How each kind of choice question offers its options: one pick or several, and how many wrong ones.
+- `DerivedFormQuestion.swift` · 52 — Which form it is from: a derived noun shown, and which form of its root it is made in.
+- `DerivedKindQuestion.swift` · 46 — Which derivative it is: a derived noun shown, and which of the three noun types it is.
+- `DerivedPickQuestion.swift` · 72 — Pick the derivative: a verb and the derived noun wanted, and the noun picked from up to four words.
+- `DerivedQuestionFromSomeVerb.swift` · 26 — The draw the three derived-noun questions share: verbs picked from the pool until one can carry the question.
+- `DerivedQuestionParts.swift` · 44 — What the three derived-noun questions say alike about their noun: its word spec, its verb's gloss and name, its English.
+- `FromMeaningQuestion.swift` · 96 — The match-the-meaning question: an English reading, and four words of one root to pick the one that says it.
+- `ParseQuestion.swift` · 99 — The parse card: one drawn word, every live parse row asked of it at once, and the sheet's sentence about it.
+- `ParseReadings.swift` · 84 — The readings a parse card's sheet lists: the English of every cell its right chips name that is spelt as the word.
+- `ProduceQuestion.swift` · 52 — The write-the-word question: a chart cell described on the card, and the engine's own spelling the one answer.
+
+**Cover/**
+
+- `QuizCover.swift` · 108 — One showing of the quiz cover over the tabs, from Start to Done: the page it shows, and every way it moves on.
+- `QuizCoverPage.swift` · 29 — Which page the quiz cover shows: a run's questions, or the Results of a run that has ended.
+- `QuizRunStarter.swift` · 59 — What every quiz run the app starts is handed: a new recorder for each, the random source and the clock.
 
 **Grading/**
 
 - `Answer+Verdicts.swift` · 26 — Each right-or-wrong verdict in one answer, and the category it counts toward.
-- `Grading.swift` · 89 — The one judge of an answer: what the student did, matched to the question's right answers, as a dated Answer.
+- `Grading.swift` · 118 — The one judge of an answer: what the student did, matched to the question's right answers, as a dated Answer.
 
 **Meaning/**
 
@@ -142,6 +157,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 **Recount/**
 
 - `CountedSetup.swift` · 55 — One count of a Practice setup: the words its plan admits, what they are worth asking, and how many questions that makes.
+- `SetupCounter+Count.swift` · 32 — Counting a Practice setup: one walk of its pool, then what the pool asks and how many questions it gives.
 - `SetupCounter.swift` · 31 — What counts a Practice setup: it walks the plan's pool and decides what the pool asks, tied to no actor.
 
 **Rules/**
@@ -163,13 +179,19 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 **Run/**
 
+- `CardWord.swift` · 20 — The word a card is about, for telling a repeat: the spelling it shows, or the cell it describes.
 - `NoHistoryRecorder.swift` · 15 — A recorder that keeps nothing a run tells it: for tests and previews.
+- `QuestionDispatch.swift` · 40 — Which builder makes the next question: the parse card with every live row, or one live kind at random.
 - `QuestionSource.swift` · 27 — How a run gets its questions: all drawn at the start, drawn one at a time, or given.
+- `QuestionStream+Next.swift` · 66 — Drawing a session's next question: one not asked lately, with a parse row dropped when no word fits them all.
 - `QuestionStream.swift` · 41 — Where a run draws its questions from, one at a time: what the session stopped asking, what it asked lately, and its random source.
+- `QuizRun+Answering.swift` · 135 — What the student does to a run: pick or type, check, go on, and end the session.
+- `QuizRun+Start.swift` · 96 — The two ways a session begins: drawing its questions from a pool, or asking the questions it is given.
 - `QuizRun.swift` · 159 — One quiz session from its first question to its last answer: what it asks, what was answered, and what started it.
 - `QuizScore.swift` · 16 — How many words a run got right, out of how many it answered.
-- `RecentQuestion.swift` · 26 — One question the stream asked lately, as what makes another question the same one.
+- `RecentQuestion.swift` · 31 — One question the stream asked lately, as what makes another question the same one: its kind and its word.
 - `SessionRecorder.swift` · 29 — What a run tells as it goes: that a session began, each answer the moment it is given, and that the session ended.
+- `Submission+Blank.swift` · 18 — What a question's answer holds before the student picks or types anything.
 
 **Tips/**
 
@@ -203,7 +225,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `AnswerPicking.swift` · 50 — Whether a set of answers takes one pick or several, and so whether each answer shows a tick box.
 - `AnswerSheet.swift` · 269 — The feedback that rises from the bottom once a question is graded: the verdict, the word explained, and Continue.
 - `AnswerState+VerdictText.swift` · 19 — How an answer's verdict word is printed: after the label before it, or on its own.
-- `AnswerState.swift` · 192 — The six states an answer option or an answer chip can be in, and the look of each.
+- `AnswerState.swift` · 195 — The six states an answer option or an answer chip can be in, and the look of each.
 - `AxisGroup.swift` · 124 — One axis of a chart or a parse: its label, its chips in a wrapping row, and an optional hint.
 - `AxisLevel.swift` · 21 — Whether a group of chips stands on its own, or belongs to the group above it.
 - `AxisStack.swift` · 32 — The column of axis groups that both the chart scope and the parse card are.
@@ -213,28 +235,28 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `Chip.swift` · 187 — The chip: a bilingual button in a wrapping row, for choosing from a set where every option stays visible, or for answering one row of a parse card.
 - `ChipRole.swift` · 177 — What a chip is doing, choosing from a set or answering a question, and the look each gives it.
 - `DrillCard.swift` · 127 — The card for one drill: what it is, how long, what it asks, and the button that starts it.
-- `FlowLayout.swift` · 70 — A layout that places items left to right and wraps onto the next line when the line is full.
+- `FlowLayout.swift` · 71 — A layout that places items left to right and wraps onto the next line when the line is full.
 - `FullTablePeek.swift` · 121 — The whole chart, peeked at over the quiz from the answer sheet, and closed back to the question.
-- `Hint.swift` · 61 — The muted line under a control that says why it is the way it is.
+- `Hint.swift` · 62 — The muted line under a control that says why it is the way it is.
 - `ListGroup.swift` · 69 — A bordered group of list rows on the raised surface, with a hairline between each row.
 - `ListRow.swift` · 95 — One tappable row of a list group: a title with an optional Arabic name, a line under it, and a chevron.
 - `Meter.swift` · 86 — A thin bar that fills from 0 to 1: an accuracy beside its number.
-- `MidadButton.swift` · 179 — The button styles. Use one primary button per screen.
+- `MidadButton.swift` · 180 — The button styles. Use one primary button per screen.
 - `ParadigmGrid.swift` · 304 — A whole conjugation chart at a glance: three columns read right to left, a cell per pronoun.
 - `ParadigmList.swift` · 97 — The conjugation table as a vertical list: one row per pronoun, with the word on the right.
 - `ParseAxes.swift` · 66 — The parse card's answer area: one labelled row of answer chips per axis, before Check.
 - `ParseChip.swift` · 31 — One chip of a parse row before Check: what it says, whether it is picked, and what a tap does.
 - `ParseRow.swift` · 32 — One row of the parse card as drawn: its label, its note, where it sits, how it is picked, and its chips.
 - `Pill.swift` · 89 — A read-only capsule naming one fact: a step of a recipe, a question kind, a count.
-- `PromptCard.swift` · 233 — The raised card at the top of a question: the subject being asked about, in one of five layouts.
+- `PromptCard.swift` · 241 — The raised card at the top of a question: the subject being asked about, in one of five layouts.
 - `QuizBar.swift` · 169 — The bar above a quiz: the way out, where you are, and how many.
 - `Quote.swift` · 89 — A short quotation set as type alone: the Arabic, its translation, and where it comes from.
 - `RetiredQuestionKind.swift` · 20 — A question kind a Practice setup no longer asks, and the reason, both in the rule's own words.
-- `RootTiles.swift` · 116 — A root shown as three separate letter tiles, with the first letter on the right.
+- `RootTiles.swift` · 117 — A root shown as three separate letter tiles, with the first letter on the right.
 - `RunningText.swift` · 139 — An English sentence with Arabic words inside it, each Arabic run isolated and set in the Arabic face.
 - `ScreenTitle.swift` · 65 — A tab's title in the serif, with an optional Arabic name beside it.
-- `SectionLabel.swift` · 79 — The small muted label above a group of controls ("Form", "Tense", "Voice").
-- `SegmentedRow.swift` · 211 — A row of segments where exactly one is selected, for choosing between a few fixed options (tense, voice, mood).
+- `SectionLabel.swift` · 81 — The small muted label above a group of controls ("Form", "Tense", "Voice").
+- `SegmentedRow.swift` · 212 — A row of segments where exactly one is selected, for choosing between a few fixed options (tense, voice, mood).
 - `SetupBar.swift` · 179 — Practice's pinned bar: what this setup asks and how much of it there is, how many to play, and Start.
 - `SetupBarAsks.swift` · 28 — What a Practice setup will ask: the question kinds that are live, or a line saying none is.
 - `SheetSurface.swift` · 63 — The raised panel that rises from the bottom of the quiz: the answer sheet's and the table peek's.
@@ -246,7 +268,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `TypedAnswerBox.swift` · 41 — The typed answer's box: the Arabic centred, right to left, in one of the field's four looks.
 - `TypedAnswerField.swift` · 111 — The field a student types a fully vowelled Arabic word into, and its verdict once checked.
 - `TypedAnswerLook.swift` · 77 — The four looks of the typed-answer field: idle, focused, and right or wrong once checked.
-- `VerdictMark.swift` · 72 — The ✓ and ✕ that say right or wrong, each in its own colour.
+- `VerdictMark.swift` · 75 — The ✓ and ✕ that say right or wrong, each in its own colour.
 - `WeakestQuestion.swift` · 30 — The stat strip's second row: the question a student gets wrong most, and how often they get it right.
 - `WordBar.swift` · 130 — The bar at the top of Tables. It is either a search field, or shows the chosen verb.
 
@@ -272,7 +294,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 **App/**
 
-- `AppModel.swift` · 64 — What the whole app shares: the verbs, the settings, the selected tab, and each tab's own state.
+- `AppModel.swift` · 80 — What the whole app shares: the verbs, the settings, the selected tab, and each tab's own state.
 - `AppRoot.swift` · 109 — The first thing on screen: the app, or why it could not start.
 - `AppTab.swift` · 30 — The app's four tabs.
 - `Appearance+ColorScheme.swift` · 18 — How the appearance setting becomes a colour scheme.
@@ -296,8 +318,14 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `VerbResultsSection.swift` · 84 — The list of verbs under the search field.
 - `WordBarSection.swift` · 63 — The bar under the title: a search field, or the verb that was chosen.
 
+**Features/Practice/**
+
+- `PracticeModel.swift` · 171 — The Practice tab's draft, the last count of it that landed, each control's change to the draft, and the count Start plays.
+- `QuizLengthChoice+PlanLength.swift` · 22 — The quiz length a Settings choice stands for, as a plan holds it.
+
 **Features/Quiz/**
 
+- `AppModel+Quiz.swift` · 21 — How a tab puts the quiz cover up: a run is started first, so the cover never opens empty.
 - `QuizDerivedRequestPrompt.swift` · 72 — The prompt card of a pick-the-derivative question: the verb, its gloss, and the noun wanted as pills.
 - `QuizDerivedWordPrompt.swift` · 37 — The prompt card of a which-derivative or which-form question: the derived noun, and its gloss.
 - `QuizMeaningPrompt.swift` · 52 — The prompt card of a match-the-meaning question: the English reading, and the root's tiles.
@@ -312,12 +340,12 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `AppModel+More.swift` · 16 — The More tab's model, as the app makes it from its own settings.
 - `MoreAboutSection.swift` · 84 — About the app: the fonts' licences and the version.
 - `MoreGroup.swift` · 29 — The box a More section's rows sit in, drawn the way Home lists its drills.
-- `MoreLicencesPage.swift` · 69 — The licence texts of the bundled fonts, opened from More's Licences row.
+- `MoreLicencesPage.swift` · 71 — The licence texts of the bundled fonts, opened from More's Licences row.
 - `MoreModel+Types.swift` · 72 — The values the More model hands to its screen.
 - `MoreModel.swift` · 62 — What the More tab shows: the student's settings, the fonts' licences and the app's version.
 - `MoreScreen.swift` · 45 — The More tab.
 - `MoreStudySection.swift` · 61 — The student's settings: one row each, with its choices.
-- `MoreWording.swift` · 59 — The words the More sections write, kept apart from the views so they can be tested without drawing anything.
+- `MoreWording.swift` · 61 — The words the More sections write, kept apart from the views so they can be tested without drawing anything.
 
 **Models/**
 
@@ -342,7 +370,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 **SarfCoreTests/**
 
-- `AjwafChartAuditTests.swift` · 167 — The ajwaf chart audit: first where the ajwaf engine's words differ from the sālim engine's on the same letters, then every chart on real hollow roots. Rendered by the engine into docs/audit/ajwaf-charts.md, and checked against it.
+- `AjwafChartAuditTests.swift` · 169 — The ajwaf chart audit: first where the ajwaf engine's words differ from the sālim engine's on the same letters, then every chart on real hollow roots. Rendered by the engine into docs/audit/ajwaf-charts.md, and checked against it.
 - `AjwafEngineTests.swift` · 307 — The ajwaf engine, through the service. The first words are the ajwaf ones from the JS smoke test (test/smoke.mjs: the قول rows of `cases`, the ajwaf rows of `weakDerivedCases`, and the قول and نوم checks on charts and routing), typed there independently of the template constants, and ported unchanged. The rest pin the recorded decisions in docs/KNOWN_CONJUGATION_ERRORS.md.
 - `AjwafGrammarTests.swift` · 287 — The ajwaf tables, read directly: the shapes every contracting stem must have, the forms and endings that are sālim's, and the noun templates. The scalar checks are typed from the rows of ajwaf-grammar.js.
 - `AjwafParityTests.swift` · 52 — The ajwaf engine against the golden corpus, which is what the JS engine produced for the same lexicon. The exit for the ajwaf unit: zero difference.
@@ -351,7 +379,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `AvailabilityTests.swift` · 86 — Tests for what is playable: where each group's words come from, the content gates, and which verb types the app offers.
 - `ChartAuditTests.swift` · 106 — The chart audit: every chart of a verb type's patterns, written out as tables a person can read against a madrasa chart. It lives in docs/audit/ and is rendered by the engine, so it can't drift from it: the test fails when the file and the engine disagree.
 - `ChartSelectionTests.swift` · 46 — Which stems and which endings each of the nine charts reads.
-- `CitationAndWaznTests.swift` · 162 — Tests for citations and the reference-root patterns. Conjugators are stand-ins, so the marker words show which chart and root each call reached.
+- `CitationAndWaznTests.swift` · 172 — Tests for citations and the reference-root patterns. Conjugators are stand-ins, so the marker words show which chart and root each call reached.
 - `ConjugationService+WithEngine.swift` · 36 — A service with one engine the app doesn't use yet, so a test can run it before its group is switched on.
 - `ConjugationServiceTests.swift` · 345 — Tests for the conjugation service: what it sends to a conjugator, what it stops before one, and that its checks agree with the exported corpus.
 - `CorpusComparison.swift` · 82 — What a service answers, compared with the golden corpus word by word. Shared by the engine parity tests.
@@ -362,7 +390,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ExportedVocabularyTests.swift` · 139 — Checks the vocabulary enums against the two JSON files: every type, form, bab, chart shape, slot and derived-noun key in the files must decode into an enum, and no enum case may go unused by the data.
 - `GoverningParticleTests.swift` · 32 — The governing particles: each one's Arabic and the mood it forces, typed out from meaning-service.js.
 - `GrammarTypesTests.swift` · 65 — The marks, and the shapes the grammar tables are written in.
-- `HamzaSeatingTests.swift` · 219 — Tests for HamzaSeating. Each input is a word as an engine builds it, with its hamza bare; each expected word is what the JS seatHamzas gives for that input. Words are compared scalar by scalar.
+- `HamzaSeatingTests.swift` · 251 — Tests for HamzaSeating. Each input is a word as an engine builds it, with its hamza bare; each expected word is what the JS seatHamzas gives for that input. Words are compared scalar by scalar.
 - `LexiconTests.swift` · 217 — Tests for the lexicon: classify, the real roots.json, and the loader's refusals.
 - `MahmuzChartAuditTests.swift` · 229 — The mahmūz chart audit: where mahmūz differs from sālim, then every chart of every mahmūz root-form. It lives in docs/audit/ and is rendered by the engine, so it can't drift from it. Rewrite it with
 - `MahmuzEngineTests.swift` · 267 — The mahmūz engine, through the service. The hand-typed words are the mahmūz ones from the JS smoke test (test/smoke.mjs, "Mahmūz parity suite"), typed there from the paper tables, and ported unchanged, plus one command of a root the lexicon doesn't have. Every stem is sālim's, so every word here is really a test of where the hamza sat.
@@ -386,7 +414,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `SalimEngineTests.swift` · 223 — The sālim engine, through the public service. The hand-typed words are the sālim ones from the JS smoke test (test/smoke.mjs, the `cases` list), typed there independently of the template constants, and ported unchanged.
 - `SalimGrammarTests.swift` · 203 — The sālim tables, read directly. The stem checks are the ones in the JS smoke test (test/smoke.mjs, "The two seams every future conjugator will lean on"), ported one for one.
 - `SalimParityTests.swift` · 59 — The sālim engine against the golden corpus, which is what the JS engine produced for the same lexicon. The exit for the sālim unit: zero difference.
-- `ServiceFixtures.swift` · 108 — Shared by the conjugation tests: a stand-in conjugator, a service built from stand-ins, and small roots made in code.
+- `ServiceFixtures.swift` · 118 — Shared by the conjugation tests: a stand-in conjugator, a service built from stand-ins, and small roots made in code.
 - `StandInTests.swift` · 160 — The service built by `load()`, checked against the bundled corpus: every cell the JS service answered is answered the same way here. Then the stand-in itself, tried as each group's engine, against the same cells.
 - `TemplatesTests.swift` · 229 — The steps every engine takes on a word. Expected words are typed out here as scalars (the marks in order), so a mark in the wrong place shows.
 - `TestResources.swift` · 36 — Shared by the tests that read the bundled JSON files.
@@ -400,14 +428,23 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 **SarfQuizTests/**
 
 - `AnswerStorageTests.swift` · 132 — How an answer is saved, one sample per response mode, with its question embedded whole.
-- `AnswerVerdictsTests.swift` · 121 — An answer's verdicts: one per parse row, filed under its axis, or one for the whole question, filed under its category.
+- `AnswerVerdictsTests.swift` · 122 — An answer's verdicts: one per parse row, filed under its axis, or one for the whole question, filed under its category.
 - `ChartCellSummaryTests.swift` · 22 — A pool's chart cells, summed up: how many, and every value each fact takes.
 - `ChoiceRuleTests.swift` · 49 — The four choice kinds' rules: one pick each, and how many wrong options, as the JS builders count them.
 - `ConfusionTests.swift` · 93 — An answer's wrong verdicts as the tips read them: one per wrong parse row in card order, or the whole question's.
 - `ConjugationServiceDerivedNounsTests.swift` · 61 — The derived nouns a verb makes: in type order, each one the service's, none it doesn't have.
-- `CountedSetupTests.swift` · 228 — A count as the counter will hand it out: its pool, what it asks, how many, the plan it counted, and whether it gives nothing.
+- `CountedSetupTests.swift` · 272 — A count as the counter will hand it out: its pool, what it asks, how many, the plan it counted, and whether it gives nothing.
+- `CoverPublicAccessTests.swift` · 44 — What the app makes, reads and calls of the quiz cover, through a plain import: one made internal, or renamed, stops this building.
+- `DerivedFormQuestionTests.swift` · 134 — Which form it is from: a derived noun on the card, and forms that would write a different noun to choose from.
+- `DerivedKindQuestionTests.swift` · 97 — Which derivative it is: a derived noun on the card, and the three noun types to choose from.
 - `DerivedNounSummaryTests.swift` · 18 — A pool's derived nouns, summed up: how many, which kinds, and which forms they come from.
 - `DerivedNounTests.swift` · 17 — A derived noun: which noun it is, and the word.
+- `DerivedPickQuestionTests.swift` · 175 — Pick the derivative: the verb and the noun wanted on the card, the noun among up to three near misses.
+- `DerivedQuestionFromSomeVerbTests.swift` · 92 — The derived-noun questions' shared draw: verbs from the pool, up to 60, until one carries the question.
+- `DerivedQuestionParityTests.swift` · 290 — The three derived-noun questions about every verb of two standard plans, and where they give up, are the JS's (Fixtures/derived-questions.json).
+- `DerivedQuestionPartsTests.swift` · 54 — What the derived-noun questions say alike about their noun: its word spec, its verb's gloss and name, its English.
+- `DerivedQuestionSamples.swift` · 91 — The pools, verbs and questions the derived-noun builders' tests ask about.
+- `DerivedQuestionSmokeTests.swift` · 87 — The derived-noun questions' assertions from web-prototype/test/smoke.mjs, ported as they are.
 - `DrawRequirementTests.swift` · 103 — What a parse row needs of the drawn word: the other voice exists, and another slot is spelt differently.
 - `DrawnWordTests.swift` · 44 — A drawn word: its chart cell, the word the engine wrote, and the same cell as keys.
 - `DumpedPlan.swift` · 28 — One plan in Fixtures/plan-pools.json, under the JS's own names, and the QuizPlan it stands for.
@@ -415,62 +452,91 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `EnglishVerbTests.swift` · 89 — How a form's gloss and English parts become the pieces a reading is built from.
 - `Fixture.swift` · 21 — Reads the JS dumps in Fixtures/, for the tests that check SarfQuiz against them.
 - `FixtureTests.swift` · 24 — The Fixtures folder reaches the test bundle, and asking for a file that is not there fails the test.
+- `FromMeaningQuestionParityTests.swift` · 261 — The match-the-meaning question is the JS's (Fixtures/from-meaning-questions.json), handed the JS's random numbers.
+- `FromMeaningQuestionPropertyTests.swift` · 154 — What holds for every match-the-meaning question, over many seeded draws from many plans.
+- `FromMeaningQuestionSmokeTests.swift` · 169 — The match-the-meaning assertions from web-prototype/test/smoke.mjs, ported as they are.
+- `FromMeaningQuestionTests.swift` · 277 — The match-the-meaning maker on words chosen here: its prompt, its options, its sentence, and when it makes none.
 - `GradingSmokeTests.swift` · 157 — smoke.mjs's grading assertions, ported with their own words: strict typed grading, and a parse card judged row by row.
-- `GradingStopTests.swift` · 62 — grade() stops the app on a programming error: a submission in another mode, or a pick the question never offered.
-- `GradingTests.swift` · 158 — grade() on picks: a choice, and each parse row, is right for exactly its right set; picks are saved in the order shown.
-- `GradingTypedTests.swift` · 150 — grade() on a typed word: surrounding space and Unicode form don't count, every letter and ḥaraka does, and divergeAt says where.
+- `GradingStopTests.swift` · 128 — grade() stops the app on a submission the screen can't send: one exit test per stop.
+- `GradingTests.swift` · 197 — grade() on picks: a choice, and each parse row, is right for exactly its right set; picks are saved in the order shown.
+- `GradingTypedTests.swift` · 143 — grade() on a typed word: surrounding space and Unicode form don't count, every letter and ḥaraka does, and divergeAt says where.
 - `LiveRulePoolTests.swift` · 116 — A live rule over a pool: always live, or live while its own fact takes two values; asked of the wrong pool, it stops.
 - `MeaningParityTests.swift` · 140 — Every English reading the JS gives (Fixtures/meanings.json) is the one MeaningService gives, for every word there is.
 - `MeaningServiceTests.swift` · 182 — The English readings and the governing particles, with smoke.mjs's meaning cases ported as they are.
 - `OptionKeyTests.swift` · 64 — How an option key is saved: one field named after its case, for each of the seven.
-- `ParseAxisLiveParityTests.swift` · 129 — The parse rows live and retired in each standard plan, with each one's reason, are the JS's (Fixtures/plan-pools.json).
+- `ParseAxisLiveParityTests.swift` · 112 — The parse rows live and retired in each standard plan, with each one's reason, are the JS's (Fixtures/plan-pools.json).
 - `ParseAxisRuleRowPropertyTests.swift` · 146 — What holds for every parse row of every drawn word: a right chip, chips of its own kind, and the right readings.
 - `ParseAxisRuleRowTests.swift` · 307 — Each parse row asked of one word, typed out: its chips in order and which are right.
 - `ParseAxisRuleTests.swift` · 47 — The five parse rows as rules, typed out: their order, how each is picked, when each is live, and what each needs of the draw.
 - `ParseAxisSmokeTests.swift` · 135 — The parse rows' assertions from web-prototype/test/smoke.mjs, ported as they are: the doer, voice and iʿrāb rows.
+- `ParseQuestionParityTests.swift` · 194 — The parse card Swift makes for each word the JS drew (Fixtures/parse-questions.json) is the JS's card.
+- `ParseQuestionPropertyTests.swift` · 190 — What holds for every parse card the entry draws: every live row, a right chip on each, the doer's spelling, every reading.
+- `ParseQuestionSmokeTests.swift` · 240 — The parse card's assertions from web-prototype/test/smoke.mjs, ported as they are: what every built card carries.
+- `ParseQuestionTests.swift` · 239 — The parse card for chosen words, typed out: its prompt, rows and explanation; and what its entry draws.
+- `ParseReadingsTests.swift` · 178 — The readings a parse card's sheet lists, for chosen words: every reading the card grades right, the drawn cell's first.
 - `ParseRows.swift` · 29 — What the grading tests read off a parse card: its rows, its answer's row judgements, and the picks that get every row right.
 - `PlanDraftParityTests.swift` · 143 — The Swift draft against the JS one (Fixtures/draft-plans.json): the plan on first open, and after each chip of the Practice screen is tapped once.
 - `PlanDraftTests.swift` · 192 — The Practice draft: where it starts, what each control changes, and the plan it makes.
 - `PlanRestoreTests.swift` · 122 — A saved plan coming back: what is kept, what is left out and reported, and what can't be read at all.
-- `PoolParityTests.swift` · 146 — The pool the walk makes for each standard plan is the JS's (Fixtures/plan-pools.json): as many verbs, as many words, and every value they take.
+- `PoolParityTests.swift` · 129 — The pool the walk makes for each standard plan is the JS's (Fixtures/plan-pools.json): as many verbs, as many words, and every value they take.
+- `ProduceQuestionParityTests.swift` · 131 — The write-the-word question the maker asks about each word the JS drew is the JS's (Fixtures/produce-questions.json).
+- `ProduceQuestionSmokeTests.swift` · 113 — The write-the-word assertions from web-prototype/test/smoke.mjs, ported as they are, asked of the questions the builder makes.
+- `ProduceQuestionStopTests.swift` · 43 — Write the word stops the app on a word no draw can give: one from a form its root isn't used in, or of a verb with no citation.
+- `ProduceQuestionTests.swift` · 195 — The write-the-word builder: three questions typed out, the entry's draw, and what every question it makes holds.
 - `QuestionCountPoolTests.swift` · 80 — A pool's question count: words for a parse session, words × live kinds otherwise, and zero when nothing is live.
 - `QuestionCountTests.swift` · 14 — How many questions a pool can give, and the unit the setup bar names.
+- `QuestionDispatchTests.swift` · 130 — Dispatch asks the parse builder with every live row, or one live kind's own builder, and decides nothing itself.
 - `QuestionRuleTests.swift` · 63 — The kinds of question outside the parse card as rules, typed out: one per kind, and when each is live.
-- `QuestionSamples.swift` · 235 — Five sample questions, one per prompt kind and covering every response mode, with the JSON each is saved as.
+- `QuestionSamples.swift` · 255 — Five sample questions, one per prompt kind and covering every response mode, with the JSON each is saved as.
 - `QuestionSourceTests.swift` · 29 — The three ways a run gets its questions, each keeping what it was made with.
 - `QuestionStorageTests.swift` · 104 — How a question is saved, one sample per prompt kind, typed out key by key.
+- `QuestionStreamNextTests.swift` · 136 — A stream's next question: none of the last 30 again, dry after 250 failures, and a parse row dropped only where no word fits.
+- `QuestionStreamSmokeTests.swift` · 36 — The stream checks from web-prototype/test/smoke.mjs, ported as they are: a set length is drawn whole, an endless stream keeps going, and every card is complete.
 - `QuestionStreamTests.swift` · 29 — What a stream remembers between questions, by name, and its two numbers, from quiz-run.js.
 - `QuestionVocabularyTests.swift` · 89 — The saved ids of the question vocabulary, typed out, and how they map onto each other.
+- `QuizCoverPageTests.swift` · 31 — Each page of the quiz cover keeps the run it shows, and says which screen it is.
+- `QuizCoverSamples.swift` · 88 — What the quiz cover's tests share: two runs made by hand, a starter whose runs keep nothing, and a cover on each page.
+- `QuizCoverStopTests.swift` · 82 — The quiz cover stops the app on an intent it can't do: one for the other page, a finish with a question left, a drill of no misses.
+- `QuizCoverTests.swift` · 83 — A new quiz cover shows the questions of the run it was given, keeps its starter, and is one showing, told apart by itself.
 - `QuizPlanTests.swift` · 156 — A plan's charts, and how a plan is saved.
+- `QuizRunAnsweringTests.swift` · 212 — Picking, typing, checking, going on and ending: each intent changes what it should, and history hears each answer at once.
 - `QuizRunObservationTests.swift` · 36 — A view that read the run is told when an intent changes what it read: every field an intent changes is observed.
-- `QuizRunSamples.swift` · 86 — What the quiz run's tests share: two plans, a pool, a run made by hand, a clock, and two answers.
-- `QuizRunTests.swift` · 162 — A run made by hand keeps every field it was made with, and what the screens read is read off them.
+- `QuizRunSamples.swift` · 112 — What the quiz run's tests share: two plans, a pool, a run made by hand, a clock, two answers, and the right picks.
+- `QuizRunStartTests.swift` · 194 — The two starts: a set length drawn at once, endless one at a time, given questions as they were, and the session opened.
+- `QuizRunStarterTests.swift` · 41 — A run starter keeps the three things every run is handed (how to make its recorder, the random source, the clock), and has two starts.
+- `QuizRunStopTests.swift` · 304 — A mistake in the code that drives a run stops the app, each with its own message; none of the stops is an assertion.
+- `QuizRunTests.swift` · 192 — A run made by hand keeps every field it was made with, and what the screens read is read off them.
 - `QuizScoreTests.swift` · 20 — A run's score: words right out of words answered, and the ones wrong read off them.
 - `QuizTermsTests.swift` · 105 — The words the quiz gives its own ids, typed out from the spec (03-practice.md, questions.md, 02-quiz.md).
 - `QuizTypeTests.swift` · 18 — The four quiz types' ids are saved in every answer, so each is typed out here.
 - `RandomSourceTests.swift` · 47 — What every random source must be: a generator the standard shuffles take, and safe to hand to another thread.
-- `RecentQuestionTests.swift` · 53 — What makes two questions the same for the stream: the same kind about the same cell.
-- `RecorderKeepingALog.swift` · 26 — A recorder for tests that keeps a line for each thing a run tells it.
+- `RecentQuestionTests.swift` · 87 — What makes two questions the same for the stream: the same kind showing the same word.
+- `RecorderKeepingALog.swift` · 42 — A recorder for tests that keeps a line for each thing a run tells it, and what it was told.
 - `RelevanceDecideTests.swift` · 253 — Relevance decided from a pool: which parse rows or kinds are live, which retire and why, and what stops it.
 - `RelevanceParityTests.swift` · 145 — Relevance and the count are the JS's (Fixtures/plan-pools.json): every rule of both registries, and each standard plan's verdicts.
 - `RelevanceSmokeTests.swift` · 153 — Relevance's and the count's assertions from web-prototype/test/smoke.mjs, ported as they are.
 - `RelevanceTests.swift` · 79 — What a pool is worth asking, as the setup bar reads it: the same shape for a parse card and for the other kinds.
 - `RulesStopsTests.swift` · 37 — A stop in Sources/SarfQuiz/Rules is a preconditionFailure or a fatalError, never an assertion, which a release build drops.
 - `RunConcurrencyTests.swift` · 50 — Where the run's types may live: the run is observed on the main actor, so is every recorder, and the rest can go to another thread.
+- `RunPools.swift` · 108 — The pools the run's drawing tests draw from: plans walked over the bundled lexicon, and three pools made by hand.
 - `RunPublicAccessTests.swift` · 47 — What the app reads and makes of a run, through a plain import: a read or an init made internal stops this building.
 - `SavedJSON.swift` · 28 — How the storage tests write and read a saved value: sorted keys and readable dates, so the same value is always the same text.
 - `SeededRandomSourceTests.swift` · 41 — The seeded source: SplitMix64's own numbers, the same for the same seed, different for another.
 - `SendableTests.swift` · 39 — Every pool and rule value is safe to hand to another thread: the pool and relevance are made off the main one.
 - `SessionKindTests.swift` · 67 — The saved names of what starts a session, and of Home's three drills, typed out.
 - `SessionRecorderTests.swift` · 26 — What a run can tell a recorder, by name, and the recorder that keeps none of it.
+- `SetupCounterCountTests.swift` · 132 — A counter's counts: each standard plan's is the JS's, a recount gives what a count gives, and a recount replaced before it starts gives nothing.
+- `SetupCounterSmokeTests.swift` · 72 — The Practice count's assertions from web-prototype/test/smoke.mjs, ported as they are, through the counter.
 - `SetupCounterTests.swift` · 38 — A counter keeps the lexicon and the service it walks with, and can be handed to another task.
 - `SingleCorrectTests.swift` · 128 — singleCorrect: one right option among wrong ones, each offered once in a shuffled order, answered with one tap.
 - `StandardError.swift` · 16 — What a process an exit test stopped wrote to standard error, as text.
 - `SteppingRandomSource.swift` · 19 — A random source for tests that steps through a fixed sequence, so every run gets the same numbers.
+- `SubmissionBlankTests.swift` · 15 — A question comes on screen with nothing picked or typed, in its own response mode.
 - `SubmissionTests.swift` · 27 — What the quiz run hands grade(): the picks as sets, so the order of taps is not part of them.
 - `SystemRandomNumberGeneratorTests.swift` · 24 — The app's random source: the system's generator is one, and the standard shuffles take it.
 - `TermsTests.swift` · 205 — The names the screens label things with. Each is typed out here from the design, the spec or glossary.js, so a changed word shows.
 - `TipParityTests.swift` · 310 — The tip table and the tips it picks (Fixtures/tips.json) are the JS's, row for row and answer for answer.
+- `TipSweepTests.swift` · 128 — Every builder's questions, answered wrong as smoke.mjs answers them: each wrong answer gets a tip, no right one does.
 - `TipTests.swift` · 179 — The tip table's shape, and the two tips the answer sheet shows for an answer.
 - `TipTriggerTests.swift` · 221 — Each kind of trigger, firing and silent, on a wrong verdict of a real word.
 - `WordPoolDrawTests.swift` · 154 — The draw: a real cell of the pool, meeting every requirement it was asked for, the same for the same seed.
@@ -494,6 +560,8 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `AnswerStateVerdictTextTests.swift` · 18 — How an answer's verdict word is printed: `· missed` after a label, `missed` alone.
 - `AnswersThisWeekTests.swift` · 71 — This week: the rows answered on today's local day or the six before it, by the reader's calendar.
 - `AppModelMoreTests.swift` · 34 — How the app makes the More tab's model: from its own settings, so what More saves is what the rest of the app reads. Nothing here draws anything.
+- `AppModelPracticeTests.swift` · 60 — How the app makes the Practice tab's model: the first-open draft at the settings' length, the app's playable types, and the counter's recount.
+- `AppModelQuizTests.swift` · 55 — The app model holds the quiz cover on screen, at launch there is none, other files set it, a change to it is seen, and a tab opens one with a pool and a kind.
 - `AppModelTests.swift` · 138 — The app's shared model: the verbs it loads, which types are playable, and the tabs. Nothing here draws anything.
 - `AppRootLaunchTabTests.swift` · 53 — The names AWZAN_TAB accepts, and the tab each opens. Nothing here draws anything.
 - `AxisGroupTests.swift` · 66 — What an axis group draws: an `under` group sits 22pt in, behind a 2pt rule in `line` 8pt from the edge; a graded row's mark; a hint under the chips.
@@ -506,6 +574,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `FullTablePeekTests.swift` · 27 — The table peek: its heading, the citation then which chart, and the dimmed quiz that goes back when tapped.
 - `HandBuiltAnswer.swift` · 28 — One answer of a hand-built history: when it was given, and the verdict of each of its rows.
 - `HandBuiltHistory.swift` · 76 — A saved history built by hand in an in-memory store, through the records' own inits, so a stat reads exactly the rows a test names.
+- `HeldRecount.swift` · 102 — A recount a test lets through plan by plan, so it chooses which count lands first, and guards that stop a lost recount or a Start left waiting from hanging a test.
 - `HistoryContainer.swift` · 72 — An empty saved history in memory, and the words its tests file verdicts under.
 - `HistoryRoundTripTests.swift` · 69 — What the writer saves is what the stats count: Home and More after one card, and again after Delete my history.
 - `HistorySchemaTests.swift` · 112 — The saved history's stored names: its version, its entities, every column and every link, typed out.
@@ -529,12 +598,16 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `PillTests.swift` · 18 — The pill's height: 30pt with its Arabic or without, so a row of pills is even.
 - `PixelShare.swift` · 64 — How much of a drawn view, or of one part of it, is one colour, for looks whose colour a blended text edge can also make.
 - `PracticeHomeBenchTests.swift` · 15 — The Practice and Home components' gallery pages: the names scripts pass to show each one alone.
+- `PracticeModelRecountTests.swift` · 263 — The Practice model's recounts: the count shown until a newer one lands, an older one dropped, a cancel, a setting caught, and Start's count.
+- `PracticeModelTests.swift` · 142 — Each Practice control changes the draft as PlanDraft does, then recounts it with the counter, as the app does.
+- `PracticeRig.swift` · 50 — Practice models built on the real lexicon and the bundled corpus, as AppModel makes one, for the Practice tests.
 - `PromptCardTests.swift` · 92 — The prompt card's two sizes, the derived verb's and the root tiles' sizes, and the rule that no letter on it is the sign's red.
 - `QuizBarTests.swift` · 103 — What the quiz bar draws: the ticks in their fills, left to right, the count, no right or wrong; the endless score; its height.
 - `QuizBarTickTests.swift` · 40 — The quiz bar's ticks: done, now and upcoming by place, never right or wrong.
 - `QuizComponentsBenchTests.swift` · 27 — The quiz components' gallery pages: the names scripts pass to show each one alone.
 - `QuizDerivedRequestPromptTests.swift` · 42 — A pick-the-derivative question's prompt card: the verb, the gloss quoted, and the noun wanted as pills.
 - `QuizDerivedWordPromptTests.swift` · 13 — A which-derivative or which-form question's prompt card: the noun as it is, and its gloss quoted.
+- `QuizLengthChoicePlanLengthTests.swift` · 24 — Each Settings quiz length, as the plan's length it stands for.
 - `QuizMeaningPromptTests.swift` · 17 — A match-the-meaning question's prompt card: the reading quoted, and the root's tiles.
 - `QuizPromptSectionTests.swift` · 116 — The prompt section draws, for each prompt kind at each size, the card that kind maps to, from its own view.
 - `QuizPromptWords.swift` · 27 — The words the Quiz prompt tests are about, on roots of the bundled lexicon.
@@ -542,8 +615,8 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `QuizWordPromptTests.swift` · 13 — A parse question's prompt card: the word as it is, and its gloss quoted.
 - `QuizWordingTests.swift` · 35 — The words the Quiz sections write that the glossary lacks: a quoted meaning, and a root's letters.
 - `QuoteTests.swift` · 131 — What a quote draws: the Arabic, then its translation between curly quotation marks, then the source's kind and the source, centred, with no box.
-- `RenderedView.swift` · 85 — A view drawn offscreen, for the few tests that check what a view draws.
-- `RenderedViewArea.swift` · 35 — How much of a drawn view is one colour, for finding a filled box or a line of faint text.
+- `RenderedView.swift` · 91 — A view drawn offscreen, for the few tests that check what a view draws.
+- `RenderedViewArea.swift` · 37 — How much of a drawn view is one colour, for finding a filled box or a line of faint text.
 - `RenderedViewBounds.swift` · 43 — Where one colour sits in a drawn view, for finding which side a part is on and how far it reaches.
 - `RenderedViewDifference.swift` · 40 — Where two drawings of one view differ, for finding where a part is drawn and that it is drawn at all.
 - `RenderedViewRuns.swift` · 36 — The longest unbroken stretch of one colour across a drawn view, for finding a struck line.
@@ -579,4 +652,4 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `VerdictMarkTests.swift` · 19 — The ✓ and ✕: which symbol each draws, in which colour, and what VoiceOver says.
 - `WeakestCategoryTests.swift` · 92 — The weakest category: the lowest accuracy among the categories with enough answers, compared exactly.
 
-*459 files.*
+*526 files.*

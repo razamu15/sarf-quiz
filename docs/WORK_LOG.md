@@ -7,6 +7,18 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-10 — ten Wave 3 units into `max`; their questions answered
+
+- **Ten units merged**: the four question builders, dispatch and the quiz run, the quiz-cover skeleton, the live
+  recount and Practice model, the yāʾ-seat hamza fix, grading's stops, and a tidy-up. All gates pass.
+- **The usage limit stopped the wave a second time.** The drills, the Quiz model and the history service hadn't
+  started; the Practice sections were mid-recheck. One leftover break was undone, and those four resumed.
+- **You answered the cards' questions** here (ledger D28–D42). Five need small fixes: the mabnī sheet, either form
+  right where two spell a word alike, either participle right in which-derivative, a tip for a part-right iʿrāb row,
+  and the derived twin replaying the JS.
+- **Doc edits:** the spec's parse explanation example, a stale `DEFAULT_BAB` note in the port plan, the smoke count
+  (511), and the four builders' fixtures in the plan's *Generated* row.
+
 ## 2026-11-09 (night) — the quiz cover answered; Wave 3 resumed
 
 - **You answered the quiz-cover skeleton's seven questions** here (ledger D21–D27). All stand as built but one: the
