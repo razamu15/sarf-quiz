@@ -14,7 +14,8 @@ import SwiftUI
 /// because SarfQuiz's AxisRow is a parse row's question, and a test that imports
 /// both could not say either name.
 ///
-/// Used by: ParseAxes; ChartScope, with choosing chips; the gallery's AnswerBench;
+/// Used by: ParseAxes; QuizParseAnswers, before and after Check; ChartScope, with
+/// choosing chips; the gallery's AnswerBench;
 /// and AxisGroupTests.
 public struct AxisGroup<Chips: View>: View {
     private let label: String

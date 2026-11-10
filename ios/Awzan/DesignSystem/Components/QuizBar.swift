@@ -49,7 +49,7 @@ public enum QuizBarTick: CaseIterable, Sendable {
 /// CHOICE: it lives beside QuizBar, the one view that takes it, as ChipLabel lives
 /// beside Chip.
 ///
-/// Used by: QuizBar, QuizBarTests, and the gallery's QuizComponentsBench.
+/// Used by: QuizBar, QuizBarSection, QuizBarTests, and the gallery's QuizComponentsBench.
 public enum QuizBarProgress {
     /// A session of a fixed length: a tick per question, `now` the one on screen
     /// (counted from 0), and the count as written (`2 of 5`).
@@ -67,7 +67,7 @@ public enum QuizBarProgress {
 ///
 ///     QuizBar(.fixedLength(now: 1, total: 5, count: "2 of 5"), quitLabel: "Quit") { quit() }
 ///
-/// Used by: the gallery's QuizComponentsBench. Built for the quiz screen's top bar.
+/// Used by: QuizBarSection, the quiz screen's top bar; the gallery's QuizComponentsBench.
 public struct QuizBar: View {
     private let progress: QuizBarProgress
     private let quitLabel: String

@@ -13,8 +13,8 @@ import SwiftUI
 /// CHOICE: the screen owns the focus, through `isFocused`, so the quiz screen raises
 /// the keyboard as the question shows and nothing else has to.
 ///
-/// Used by: the gallery's TypedAnswerSample, which AnswerBench and
-/// TypedAnswerFieldTests draw. Built for the quiz's Write the word question.
+/// Used by: QuizTypedAnswer, the quiz's Write the word question; the gallery's
+/// TypedAnswerSample, which AnswerBench and TypedAnswerFieldTests draw.
 public struct TypedAnswerField: View {
     private let label: String
     private let placeholder: String

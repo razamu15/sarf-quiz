@@ -13,7 +13,7 @@ extension WordPool {
     /// It reads nothing global and is tied to no actor, so it can run off the
     /// main thread.
     ///
-    /// Used by: the live recount, starting a quiz, the drills.
+    /// Used by: the live recount, starting a quiz, the drills, AppRoot's debug quiz launch.
     public init(plan: QuizPlan, lexicon: LexiconService, conjugation: ConjugationService) {
         // Form IX is in the lexicon but has no words.
         let candidates = lexicon.candidates(types: plan.verbTypes, forms: plan.forms)

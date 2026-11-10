@@ -27,7 +27,8 @@ extension Tense {
     /// The rows of this tense's table: all 14, except the command (amr), which
     /// only exists for "you" and has 6.
     ///
-    /// Used by: ConjugationService, every engine, the Tables screen.
+    /// Used by: ConjugationService, every engine, the Tables screen, the quiz's Full
+    /// table peek (QuizPeekModel).
     public var slots: [PronounSlot] {
         switch self {
         case .madi, .mudari:

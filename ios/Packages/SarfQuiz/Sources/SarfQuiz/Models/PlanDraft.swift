@@ -108,7 +108,8 @@ public struct PlanDraft: Hashable, Sendable {
     /// The plan these choices make, leaving out any verb type that is no longer
     /// playable. No Practice screen builds a plan any other way.
     ///
-    /// Used by: the Practice screen's model, for the setup bar's count and for Start.
+    /// Used by: the Practice screen's model, for the setup bar's count and for Start;
+    /// AppRoot's debug quiz launch, from the draft at launch.
     public func plan(playableTypes: [VerbType]) -> QuizPlan {
         QuizPlan(quizType: quizType, tenses: tenses, voices: voices, moods: moods, forms: forms,
                  verbTypes: verbTypes.intersection(playableTypes), length: length)

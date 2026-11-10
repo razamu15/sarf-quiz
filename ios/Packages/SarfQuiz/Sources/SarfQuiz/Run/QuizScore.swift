@@ -4,7 +4,7 @@
 /// right only if every row is right.
 ///
 /// Used by: QuizRun.score, the quiz bar of an endless run (✓ 7 ✕ 3), Results'
-/// score (7 / 10).
+/// score (7 / 10), and its stand-in ResultsPagePlaceholder.
 public struct QuizScore: Hashable, Sendable {
     public let correct: Int
     public let answered: Int

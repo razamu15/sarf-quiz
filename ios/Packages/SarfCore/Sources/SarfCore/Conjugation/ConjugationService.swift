@@ -95,7 +95,7 @@ public struct ConjugationService: Sendable {
     /// The whole chart, one word per pronoun slot, or nil if it has no words.
     /// Keys are in no order; walk `spec.tense.slots` to get rows in order.
     ///
-    /// Used by: the Tables screen.
+    /// Used by: the Tables screen, the quiz's Full table peek (QuizPeekModel).
     public func fullTable(_ spec: ConjugationSpec) -> [PronounSlot: String]? {
         guard chartExists(spec),
               let table = conjugator(for: spec.root)?.conjugateTable(spec),

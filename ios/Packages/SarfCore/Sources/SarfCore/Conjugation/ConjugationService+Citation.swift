@@ -10,7 +10,7 @@ extension ConjugationService {
     /// verb has no name: the root doesn't use the form, or there is no engine.
     ///
     /// Used by: quiz explanations ("from كَتَبَ يَكْتُبُ"), the bāb question, the
-    /// Tables title.
+    /// Tables title, the quiz's Full table peek (QuizPeekModel).
     public func citation(_ root: Root, form: VerbForm) -> String? {
         guard root.forms[form] != nil else { return nil }
         guard conjugates(form) else { return recognitionCitation(root, form: form) }

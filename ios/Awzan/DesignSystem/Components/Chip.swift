@@ -32,8 +32,8 @@ public struct ChipLabel: Equatable, Sendable {
 /// Its slots always run numeral, English, Arabic, left to right; an answer adds a
 /// tick box before them and its verdict after them.
 ///
-/// Used by: Tables' FormChipsSection, ParseAxes, ChartScope, the gallery's benches,
-/// and ChipTests.
+/// Used by: Tables' FormChipsSection, ParseAxes, QuizParseAnswers, ChartScope, the
+/// gallery's benches, and ChipTests.
 public struct Chip: View {
     private let label: ChipLabel
     private let role: ChipRole

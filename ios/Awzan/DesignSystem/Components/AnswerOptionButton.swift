@@ -23,8 +23,8 @@ import SwiftUI
 /// FUTURE FIX, spelled Arabic for VoiceOver: the spec wants an Arabic answer
 /// readable letter by letter; VoiceOver reads it only as a word.
 ///
-/// Used by: the gallery's AnswerBench, and AnswerOptionButtonTests. Built for the
-/// quiz's choice questions.
+/// Used by: QuizChoiceAnswers, the quiz's choice questions; the gallery's AnswerBench,
+/// and AnswerOptionButtonTests.
 public struct AnswerOptionButton: View {
     private let english: String?
     private let arabic: String

@@ -84,7 +84,8 @@ public struct LexiconService: Sendable {
     /// happen for a root saved in history that has since been removed.
     ///
     /// Used by: history replay, the Tables screen, the quiz prompt's previews and
-    /// tests (QuizPromptPreview, QuizPromptWords), each finding a sample word's root.
+    /// tests (QuizPromptPreview, QuizPromptWords), each finding a sample word's root;
+    /// the quiz's Full table peek (QuizPeekModel), for the root of the word met.
     public func root(forKey key: String) -> Root? {
         rootsByKey[key]
     }

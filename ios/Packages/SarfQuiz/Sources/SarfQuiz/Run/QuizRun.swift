@@ -111,7 +111,8 @@ extension QuizRun {
 
     /// Whether the run goes on until the student ends it.
     ///
-    /// Used by: the Quiz screen's model (the bar shows the score and End quiz).
+    /// Used by: the Quiz screen's model (the bar shows the score and End quiz), the
+    /// quiz cover's finish() (only an endless run ends early).
     public var isEndless: Bool {
         switch source {
         case .drawnAtStart, .given: return false

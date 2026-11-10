@@ -7,7 +7,8 @@ import SwiftUI
 /// CHOICE: it lives beside ParadigmGrid, the one view that takes it, as ChipLabel lives
 /// beside Chip.
 ///
-/// Used by: ParadigmGrid, and FullTablePeek, which passes them through.
+/// Used by: ParadigmGrid, and FullTablePeek, which passes them through; QuizPeekModel,
+/// which makes them.
 public struct ParadigmGridCell: Equatable, Sendable {
     /// The Arabic pronoun: `هِيَ`.
     public let pronoun: String
@@ -32,7 +33,8 @@ public struct ParadigmGridCell: Equatable, Sendable {
 ///
 /// CHOICE: it lives beside ParadigmGrid, the one view that draws it.
 ///
-/// Used by: ParadigmGrid, and FullTablePeek, which passes them through.
+/// Used by: ParadigmGrid, and FullTablePeek, which passes them through;
+/// QuizCopy.peekColumnHeads.
 public struct ParadigmGridColumnHead: Equatable, Sendable {
     public let arabic: String
     public let english: String
@@ -72,7 +74,7 @@ struct ParadigmGridRow: Equatable, Sendable {
 ///
 /// CHOICE: it lives beside ParadigmGrid, the one view that reads it, as RootTileSize does.
 ///
-/// Used by: ParadigmGrid, FullTablePeek, and ParadigmGridLayoutTests.
+/// Used by: ParadigmGrid, FullTablePeek, QuizPeekModel, and ParadigmGridLayoutTests.
 public enum ParadigmGridLayout: CaseIterable, Sendable {
     /// The māḍī and the muḍāriʿ: 14 cells in five rows.
     case fullChart

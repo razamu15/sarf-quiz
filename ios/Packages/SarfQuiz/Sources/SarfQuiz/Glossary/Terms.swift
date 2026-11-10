@@ -84,7 +84,8 @@ extension PronounSlot {
     /// them apart.
     ///
     /// Used by: the Tables rows, the write-the-word pills (QuizSpecPrompt.pills),
-    /// MeaningService.verbMeaning (the subject of each reading).
+    /// MeaningService.verbMeaning (the subject of each reading), the Full table
+    /// peek's cells (QuizPeekModel).
     public var term: Term {
         switch self {
         case .p3ms: return Term("he", "هُوَ")

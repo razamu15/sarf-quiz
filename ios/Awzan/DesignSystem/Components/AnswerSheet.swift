@@ -7,7 +7,7 @@ import SwiftUI
 /// CHOICE: it lives beside AnswerSheet, which takes it, so an optional button is one
 /// optional value rather than a label and an action that must both be there or not.
 ///
-/// Used by: AnswerSheet's Full table and Continue buttons.
+/// Used by: AnswerSheet's Full table and Continue buttons, which QuizAnswerSheetSection makes.
 public struct AnswerSheetButton {
     public let label: String
     public let action: () -> Void
@@ -51,7 +51,8 @@ public struct AnswerSheetTip: Equatable, Sendable {
 /// CHOICE: the diff slot takes an AnswerDiff, not any view, so a typed answer's miss is
 /// the one thing it can hold.
 ///
-/// Used by: the gallery's QuizComponentsBench. Built for the quiz screen's bottom inset.
+/// Used by: QuizAnswerSheetSection, the quiz screen's bottom inset; the gallery's
+/// QuizComponentsBench.
 public struct AnswerSheet: View {
     private let verdict: VerdictMark
     private let verdictWord: String

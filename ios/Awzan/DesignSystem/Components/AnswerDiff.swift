@@ -10,8 +10,8 @@ import SwiftUI
 ///     ✓ Correct     يَظْهَرُ        (رُ marked)
 ///     It diverges at letter 4.
 ///
-/// Used by: the gallery's QuizComponentsBench, and AnswerSheet's diff slot. Built for
-/// a typed miss.
+/// Used by: QuizAnswerSheetSection, for a typed miss in AnswerSheet's diff slot; the
+/// gallery's QuizComponentsBench.
 public struct AnswerDiff: View {
     private let typed: String
     private let typedLabel: String
