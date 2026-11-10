@@ -2159,6 +2159,7 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   let wrongAnswers = 0;
   let wrongWithoutTip = 0;
   let tipsAfterCorrect = 0;
+  let rightGradedWrong = 0;
   let impure = 0;
   // A many-pick row answered part right, counted apart for each way it can be.
   const partRight = {
@@ -2173,7 +2174,7 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
    *
    * CHOICE: the first right chip, where any one of them would do.
    *
-   * Used by: wrongJudgements() and rightJudgements() below.
+   * Used by: wrongJudgements(), partRightJudgements() and rightJudgements() below.
    */
   const rightPicks = (q) => Object.fromEntries(q.response.axes.map(
     (r) => [r.axis, r.select === 'one' ? r.correct.slice(0, 1) : [...r.correct]]));
@@ -2213,8 +2214,7 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
    */
   const partRightJudgements = (q) => {
     if (q.response.mode !== 'parse') return { beside: [], leftOut: [] };
-    const right = Object.fromEntries(q.response.axes.map((r) => [r.axis, [...r.correct]]));
-    const judged = (row, keys) => grade(q, { ...right, [row.axis]: keys }).parts.find((p) => p.axis === row.axis);
+    const judged = (row, keys) => grade(q, { ...rightPicks(q), [row.axis]: keys }).parts.find((p) => p.axis === row.axis);
     const many = q.response.axes.filter((r) => r.select === 'many');
     return {
       beside: many.flatMap((row) => row.options.map((o) => o.valueKey)
@@ -2224,11 +2224,19 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
     };
   };
 
-  /** Everything a fully-correct answer produces — an Answer, or its five parts. */
+  /**
+   * Everything a fully-correct answer produces — an Answer, or its five parts.
+   * A one-pick choice is answered once per right option: مُشْتَقّ by each
+   * participle alone.
+   */
+  // CHOICE: every right option of a one-pick choice is swept, not only the first.
   const rightJudgements = (q) => {
     if (q.response.mode === 'parse') {
       const a = grade(q, rightPicks(q));
       return [a, ...a.parts];
+    }
+    if (q.response.mode === 'choice' && q.response.select === 'one') {
+      return q.response.correct.map((key) => grade(q, [key]));
     }
     return [grade(q, q.response.mode === 'choice'
       ? [...q.response.correct] : [q.response.accepted[0]])];
@@ -2251,7 +2259,8 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
       }
 
       for (const judgement of rightJudgements(q)) {
-        if (judgement.correct && tipsFor(q, judgement).length) tipsAfterCorrect++;
+        if (!judgement.correct) rightGradedWrong++;
+        else if (tipsFor(q, judgement).length) tipsAfterCorrect++;
       }
 
       for (const [way, judgements] of Object.entries(partRightJudgements(q))) {
@@ -2266,6 +2275,18 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   // EXIT CRITERION 2 — no tip fires on a correct answer, ever.
   check(tipsAfterCorrect === 0,
     `no tip fires on a correct answer — ${tipsAfterCorrect} did`);
+  check(rightGradedWrong === 0,
+    `every right answer the sweep gives grades right — ${rightGradedWrong} did not`);
+
+  // مُشْتَقّ is both the ism fāʿil and the ism mafʿūl of اِشْتَقَّ, and the
+  // stream draws it only now and then, so it is answered right here too: each
+  // participle alone.
+  const mushtaqq = Array.from({ length: 12 }, () => derivativeKindQuestion(byRoot('شقق'), 'VIII'))
+    .filter((q) => q.prompt.text === 'مُشْتَقّ');
+  const mushtaqqRight = mushtaqq.flatMap((q) => rightJudgements(q).map((judgement) => ({ q, judgement })));
+  check(mushtaqq.length > 0 && mushtaqqRight.length === 2 * mushtaqq.length
+      && mushtaqqRight.every(({ q, judgement }) => judgement.correct && !tipsFor(q, judgement).length),
+    'either participle of مُشْتَقّ, picked alone, is a right answer with no tip');
 
   // EXIT CRITERION 3 — pure functions of (question, answer): no clock, no
   // randomness, no network. Called twice, they answer the same.

@@ -7,7 +7,7 @@ import Testing
 /// The four plans `smoke.mjs`'s tip sweep drives, one of each quiz type. Every verb type in them is playable
 /// under the shipped gate.
 ///
-/// Used by: TipSweepTests.init.
+/// Used by: TipSweepTests.init; TipSweepTests.noTipFollowsEitherParticipleOfMushtaqq, for the derived plan's pool.
 private let sweptPlans: [QuizPlan] = [
     QuizPlan(quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul],
              moods: [.raf, .nasb, .jazm], forms: [.i, .ii, .iv, .viii, .x],
@@ -89,18 +89,29 @@ private func answersWithARightChipLeftOut(to question: Question) -> [Answer] {
     }
 }
 
-/// The question answered right: every right option, every row's right chips, or the accepted word.
+// CHOICE: a one-pick choice is answered right once per right option, so each of
+// مُشْتَقّ's two participles is swept, not only the first.
+/// Every way the question can be answered right, each graded: a one-pick choice
+/// by each right option alone, tick boxes by every right option at once, every
+/// row's right chips, or the accepted word.
 ///
-/// Used by: TipSweepTests.init.
-private func rightAnswer(to question: Question) -> Answer {
+///     مُشْتَقّ   [ism fāʿil] · [ism mafʿūl]
+///
+/// Used by: TipSweepTests.noTipFollowsARightAnswer and
+/// TipSweepTests.noTipFollowsEitherParticipleOfMushtaqq.
+private func everyRightAnswer(to question: Question) -> [Answer] {
     let answeredAt = QuizRunSamples.nineThirty
     switch question.response {
     case .parse(let rows):
-        return grade(question, .parse(picked: rightPicks(for: rows)), answeredAt: answeredAt)
-    case .choice(_, let options):
-        return grade(question, .choice(picked: Set(options.filter(\.isCorrect).map(\.key))), answeredAt: answeredAt)
+        return [grade(question, .parse(picked: rightPicks(for: rows)), answeredAt: answeredAt)]
+    case .choice(.one, let options):
+        return options.filter(\.isCorrect).map { option in
+            grade(question, .choice(picked: [option.key]), answeredAt: answeredAt)
+        }
+    case .choice(.many, let options):
+        return [grade(question, .choice(picked: Set(options.filter(\.isCorrect).map(\.key))), answeredAt: answeredAt)]
     case .typed(let acceptedWord):
-        return grade(question, .typed(text: acceptedWord), answeredAt: answeredAt)
+        return [grade(question, .typed(text: acceptedWord), answeredAt: answeredAt)]
     }
 }
 
@@ -174,9 +185,32 @@ struct TipSweepTests {
     /// No tip follows a right answer.
     @Test func noTipFollowsARightAnswer() {
         for question in questions {
-            let answer = rightAnswer(to: question)
-            #expect(answer.isCorrect)
-            #expect(Tip.shown(for: answer).isEmpty, "a tip after a right \(question.category) answer")
+            for answer in everyRightAnswer(to: question) {
+                #expect(answer.isCorrect, "a right \(question.category) answer graded wrong, given \(answer.given)")
+                #expect(Tip.shown(for: answer).isEmpty, "a tip after a right \(question.category) answer")
+            }
+        }
+    }
+
+    /// مُشْتَقّ is both the ism fāʿil and the ism mafʿūl of اِشْتَقَّ, and the stream
+    /// draws it only now and then, so it is asked here: each participle, picked
+    /// alone, is right and gets no tip.
+    @Test func noTipFollowsEitherParticipleOfMushtaqq() throws {
+        let plan = try #require(sweptPlans.first { $0.quizType == .derived })
+        let pool = try RunPools.walked(plan)
+        let shaqqa = try #require(pool.candidates.first { $0.root.key == "شقق" && $0.form == .viii })
+        let asked = (0..<12 as Range<UInt64>).compactMap { seed -> Question? in
+            var random = SeededRandomSource(seed: seed)
+            return derivedKindQuestion(about: shaqqa, in: pool, using: &random)
+        }.filter { $0.prompt == .derivedWord(text: "مُشْتَقّ", gloss: "to derive") }
+        #expect(!asked.isEmpty)
+        for question in asked {
+            let answers = everyRightAnswer(to: question)
+            #expect(answers.count == 2)
+            for answer in answers {
+                #expect(answer.isCorrect, "given \(answer.given)")
+                #expect(Tip.shown(for: answer).isEmpty, "a tip after \(answer.given)")
+            }
         }
     }
 
