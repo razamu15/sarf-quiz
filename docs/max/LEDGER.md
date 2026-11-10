@@ -34,6 +34,13 @@ Your decisions. Every agent brief carries these.
 | D18 | `main` moves to `max` now; the walkthroughs happen later, and nothing waits on them. | 2026-11-09 |
 | D19 | Lafīf gets one chip when it ships, as Swift's single `lafif` group has it. | 2026-11-09 |
 | D20 | Everything else on the three Wave 2 skeleton pages and the Wave 2 cards stands as built: no veto on rows 47–92. | 2026-11-09 |
+| D21 | The quiz cover is the one caller of a run's `end()`: End quiz runs `finish()`, Quit runs `quit()`. The Quiz model doesn't forward it (cover decision 4). The quiz-run page changes to match. | 2026-11-09 |
+| D22 | The cover starts every replay through one `QuizRunStarter` on `AppModel`. Practice and Home call `openQuiz`; the Results model starts no run (cover decision 5). The quiz-run page changes to match. | 2026-11-09 |
+| D23 | `QuizCover`, `QuizCoverPage` and `QuizRunStarter` live in `SarfQuiz/Cover/`, so each stop gets an exit test. Only `AppModel.quizCover` and `openQuiz` stay in the app (cover decision 8). | 2026-11-09 |
+| D24 | `AppModel.quizCover` owns "a quiz is showing", with one `.fullScreenCover(item:)` on `RootView` (cover decision 1, as built). | 2026-11-09 |
+| D25 | Each page's screen makes its Quiz or Results model from the page's run once, in `@State` (cover decision 7, as built). | 2026-11-09 |
+| D26 | The cover doesn't store the tab it started from (cover decision 6, as built). | 2026-11-09 |
+| D27 | A start that gives no question answers `false` and nothing moves; the caller decides what the student sees (cover decision 9, as built). | 2026-11-09 |
 
 ## Choices
 

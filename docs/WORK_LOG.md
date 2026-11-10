@@ -7,6 +7,13 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-09 (night) — the quiz cover answered; Wave 3 resumed
+
+- **You answered the quiz-cover skeleton's seven questions** here (ledger D21–D27). All stand as built but one: the
+  cover's three types move into SarfQuiz, so their stops can be tested.
+- **Wave 3 hit the usage limit** partway through the first checks, and resumed. Two leftovers were undone first: a
+  test break in the Practice model, and a half-written recheck.
+
 ## 2026-11-09 — Wave 2 questions answered
 
 - **You answered every open question** here, instead of reading the pages (ledger D8–D20). Three change what was

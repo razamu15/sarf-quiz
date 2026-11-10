@@ -74,12 +74,14 @@ every generated fixture up to date. Every verb type but lafīf comes from its ow
 
 ## Wave 3 · Builders and the run — running since 2026-11-09
 
+The usage limit stopped it once, partway through the first checks. It resumed from where each unit stopped.
+
 Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `max` at `5e54cc3`. Units marked
 "after" make theirs from the unit they wait for; dispatch and the run merge all four builders into theirs.
 
 | Unit | Slug | What | Waits for | State |
 |---|---|---|---|---|
-| Skeleton: quiz cover | `skeleton-cover` | the app's first full-screen cover (S4.13): who opens it, what it holds, how it closes | — | running |
+| Skeleton: quiz cover | `skeleton-cover` | the app's first full-screen cover (S4.13): who opens it, what it holds, how it closes | — | answered (D21–D27); being checked |
 | S4.2 | `s4-2` | the produce builder | — | running |
 | S4.3 | `s4-3` | the from-meaning builder | — | running |
 | S4.4 | `s4-4` | the derived builder | — | running |
@@ -112,7 +114,7 @@ Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut 
 | Question-builder shape | end of Wave 2 | S4.2–4.5 | answered (D8–D12) |
 | Quiz run | end of Wave 2 | S4.6–4.7 | answered (D8–D12) |
 | Live recount | end of Wave 2 | S5.2–5.3 | answered (D8–D12) |
-| Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | `skeleton-cover`, being written |
+| Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | answered (D21–D27) |
 
 ## Walkthroughs
 
