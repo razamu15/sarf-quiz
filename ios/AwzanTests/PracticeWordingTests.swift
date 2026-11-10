@@ -1,4 +1,4 @@
-// Practice's own words: the section and bar labels, the sentence naming the verb types that come later, the setup bar's count, and the chart count.
+// Practice's own words: the title, the section and bar labels, the sentence naming the verb types that come later, the setup bar's count, the chart count, the line for a start that draws nothing, and the Arabic keyboard sheet.
 //
 // The expected sentences are the spec's (product-spec/screens/03-practice.md) and the design's mock.
 
@@ -10,6 +10,7 @@ import Testing
 struct PracticeWordingTests {
     /// The sections' and the setup bar's labels, as the spec and the design word them.
     @Test func theSectionsAndTheBarAreLabelled() {
+        #expect(PracticeWording.screenTitle == "Practice")
         #expect(PracticeWording.quizTypeLabel == "What kind of question")
         #expect(PracticeWording.verbTypeLabel == "Verb type")
         #expect(PracticeWording.formLabel == "Form")
@@ -68,5 +69,21 @@ struct PracticeWordingTests {
         #expect(PracticeWording.moodOfTheMudari == "of the muḍāriʿ")
         #expect(PracticeWording.moodNeedsTheMudari == "needs the muḍāriʿ")
         #expect(PracticeWording.amrIsOneChart == "The amr has neither voice nor iʿrāb — it is one chart on its own.")
+    }
+
+    @Test func aStartThatDrawsNothingSaysToWiden() {
+        #expect(PracticeWording.noQuestionDrawn == "No question could be drawn — widen the selection")
+    }
+
+    /// The sheet's title, path and buttons, as product-spec/screens/02-quiz.md words them,
+    /// and the one line on why.
+    @Test func theArabicKeyboardSheetsWords() {
+        #expect(PracticeWording.keyboardSheetTitle == "Add the Arabic keyboard")
+        #expect(PracticeWording.keyboardSheetReason
+            == "Write the word is answered in Arabic, and this phone has no Arabic keyboard yet.")
+        #expect(PracticeWording.keyboardSheetPath
+            == "Settings → General → Keyboard → Keyboards → Add New Keyboard → Arabic")
+        #expect(PracticeWording.openSettings == "Open Settings")
+        #expect(PracticeWording.notNow == "Not now")
     }
 }

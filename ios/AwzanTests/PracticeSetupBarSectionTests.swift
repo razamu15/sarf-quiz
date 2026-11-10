@@ -1,4 +1,4 @@
-// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, each retired kind with its rule's reason, the lengths, the length row's reads and taps, each word drawn in its place, and the drawn bar's length row and Start tapped.
+// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, the line for a start that drew no question, each retired kind with its rule's reason, the lengths, the length row's reads and taps, each word drawn in its place, and the drawn bar's length row and Start tapped.
 //
 // The counts and kinds are relevance.js's for the same plans (product-spec/screens/03-practice.md's table, and
 // Fixtures/plan-pools.json in SarfQuiz's tests).
@@ -121,6 +121,21 @@ struct PracticeSetupBarSectionTests {
         #expect(PracticeSetupBarSection.count(of: counted).figure == "Nothing")
         #expect(PracticeSetupBarSection.asks(counted) == .nothing("Nothing — widen the selection"))
         #expect(!PracticeSetupBarSection.asks(counted).canStart)
+    }
+
+    /// After a Start that drew no question, the bar says so in place of the live kinds
+    /// and Start is off; an empty count keeps its own line; with no such Start the bar
+    /// asks as the count does.
+    @Test func aStartThatDrewNoQuestionSaysSoAndTurnsStartOff() {
+        let counted = counted(.firstOpen(length: .fixed(10)))
+        let asks = PracticeSetupBarSection.asks(counted, startGaveNoQuestion: true)
+        #expect(asks == .nothing("No question could be drawn — widen the selection"))
+        #expect(!asks.canStart)
+        #expect(PracticeSetupBarSection.asks(counted, startGaveNoQuestion: false)
+            == .liveKinds(["Form", "Tense", "Who the doer can be"]))
+        let empty = self.counted(.firstOpen(ticking: []))
+        #expect(PracticeSetupBarSection.asks(empty, startGaveNoQuestion: true)
+            == .nothing("Nothing — widen the selection"))
     }
 
     @Test func theLengthsAreFiveTenTwentyAndEndless() {

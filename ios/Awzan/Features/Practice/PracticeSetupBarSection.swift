@@ -7,7 +7,8 @@ import SwiftUI
 /// The setup bar, from the last count that landed: its count, the kinds it asks,
 /// each kind retired with its rule's own reason, the length row, and Start. A setup
 /// that gives no question says "Nothing — widen the selection", and Start is off,
-/// even with a kind still live.
+/// even with a kind still live. So does a Start that drew no question, in its own
+/// words, until the draft changes.
 ///
 ///     This setup asks                               ≈ 1,400 words
 ///     ✓ Form  ✓ Tense  ✓ Who the doer can be
@@ -16,8 +17,8 @@ import SwiftUI
 ///     How many                                   5  10  20  ∞
 ///     [ Start ]
 ///
-/// Used by: the previews below. Built for the Practice screen, which pins it above the
-/// tab bar and says what Start does.
+/// Used by: PracticeScreen, which pins it above the tab bar and says what Start does;
+/// the previews below.
 struct PracticeSetupBarSection: View {
     let model: PracticeModel
     // CHOICE: the screen says what Start does; the bar starts nothing itself.
@@ -31,7 +32,7 @@ struct PracticeSetupBarSection: View {
             heading: PracticeWording.setupBarHeading,
             count: count.figure,
             countLabel: count.unit,
-            asks: Self.asks(counted),
+            asks: Self.asks(counted, startGaveNoQuestion: model.startGaveNoQuestion),
             retired: Self.retired(counted.relevance),
             lengthLabel: PracticeWording.lengthLabel,
             lengths: Self.lengths,
@@ -59,10 +60,22 @@ struct PracticeSetupBarSection: View {
     /// The kinds the setup asks, by the glossary's label, in the rules' order; or,
     /// when it gives no question, the line that says to widen it. Start follows.
     ///
-    /// Used by: the body; PracticeSetupBarSectionTests.
+    /// Used by: asks(_:startGaveNoQuestion:); PracticeSetupBarSectionTests.
     static func asks(_ counted: CountedSetup) -> SetupBarAsks {
         guard !counted.isEmpty else { return .nothing(PracticeWording.widenTheSelection) }
         return .liveKinds(counted.relevance.liveCategories.map(\.label))
+    }
+
+    /// What the bar asks once Start has been tried: as the count asks, unless the
+    /// last Start drew no question from the draft as it is, when one line says so and
+    /// Start is off. An empty count's own line comes first.
+    ///
+    ///     words(12), a Start drew nothing    No question could be drawn — widen the selection
+    ///
+    /// Used by: the body; PracticeSetupBarSectionTests.
+    static func asks(_ counted: CountedSetup, startGaveNoQuestion: Bool) -> SetupBarAsks {
+        guard startGaveNoQuestion, !counted.isEmpty else { return asks(counted) }
+        return .nothing(PracticeWording.noQuestionDrawn)
     }
 
     // FUTURE FIX, reasons on an empty pool: with no tense ticked every row retires,

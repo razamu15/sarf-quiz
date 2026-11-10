@@ -5,13 +5,15 @@ import SarfCore
 import SarfQuiz
 
 /// Practice's own words: its section and axis labels, the chart scope's notes,
-/// hint and count, the verb-type row's sentence, and the setup bar's words. The
-/// names of grammar ideas (māḍī, Hollow, Parse the word) are the glossary's.
+/// hint and count, the verb-type row's sentence, the setup bar's words, and the
+/// Arabic keyboard sheet's. The names of grammar ideas (māḍī, Hollow, Parse the
+/// word) are the glossary's.
 ///
-/// Used by: the Practice sections.
+/// Used by: the Practice sections, the Practice screen's title, the Arabic keyboard sheet.
 enum PracticeWording {
     // MARK: The sections
 
+    static let screenTitle = "Practice"
     static let quizTypeLabel = "What kind of question"
     static let verbTypeLabel = "Verb type"
     static let formLabel = "Form"
@@ -101,4 +103,31 @@ enum PracticeWording {
     private static func approximately(_ count: Int) -> String {
         "≈ " + count.formatted(.number.locale(Locale(identifier: "en_US")))
     }
+
+    // MARK: Start
+
+    // CHOICE: in place of the live kinds, as the empty setup's line is, so the bar
+    // says why in one line and Start turns off, never an alert.
+    /// In place of the live kinds after a Start drew no question from the draft as it is.
+    static let noQuestionDrawn = "No question could be drawn — widen the selection"
+
+    // MARK: The Arabic keyboard sheet
+
+    static let keyboardSheetTitle = "Add the Arabic keyboard"
+
+    // CHOICE: one line on why, between the title and the path; the spec words only
+    // the title, the path and the two buttons.
+    /// Why the sheet is up, naming the quiz type by the glossary's name.
+    ///
+    ///     Write the word is answered in Arabic, and this phone has no Arabic keyboard yet.
+    ///
+    /// Used by: the Arabic keyboard sheet.
+    static var keyboardSheetReason: String {
+        "\(QuizType.produce.term.english) is answered in Arabic, and this phone has no Arabic keyboard yet."
+    }
+
+    /// Where the keyboard is added. An app can't open that page itself.
+    static let keyboardSheetPath = "Settings → General → Keyboard → Keyboards → Add New Keyboard → Arabic"
+    static let openSettings = "Open Settings"
+    static let notNow = "Not now"
 }
