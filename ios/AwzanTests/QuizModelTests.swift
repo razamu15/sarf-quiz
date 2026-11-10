@@ -41,6 +41,28 @@ private func everyAnswer(_ model: QuizModel) -> [(key: OptionKey, isCorrect: Boo
     }
 }
 
+/// The keys a question offers, its options' or every row's chips', in the order it shows them. None for a typed one.
+///
+/// Used by: eachQuestionShowsItsOwnCard.
+private func optionKeys(_ response: Response) -> [OptionKey] {
+    switch response {
+    case .choice(_, let options): return options.map(\.key)
+    case .typed:                  return []
+    case .parse(let rows):        return rows.flatMap { $0.options.map(\.key) }
+    }
+}
+
+/// The keys the answer area shows, its options' or every row's chips', in order. None for the answer field.
+///
+/// Used by: eachQuestionShowsItsOwnCard.
+private func shownKeys(_ answerArea: QuizModel.AnswerArea) -> [OptionKey] {
+    switch answerArea {
+    case .choice(_, let options): return options.map(\.key)
+    case .typed:                  return []
+    case .parse(let rows):        return rows.flatMap { $0.chips.map(\.key) }
+    }
+}
+
 @Suite("The Quiz model, a question of each kind") @MainActor
 struct QuizModelTests {
     // MARK: Before Check
@@ -191,8 +213,8 @@ struct QuizModelTests {
         #expect(model.checkButton == .disabled)
     }
 
-    /// Each question of a set length puts its own card on screen: its prompt, and the word its root tiles and pills
-    /// are read off, never the first question's.
+    /// Each question of a set length puts its own card on screen: its prompt, the word its root tiles and pills
+    /// are read off, its ask, and its own options or chips, never the first question's.
     @Test(arguments: QuizType.allCases)
     func eachQuestionShowsItsOwnCard(quizType: QuizType) throws {
         let model = QuizModel(run: try QuizModelRuns.drawn(quizType, length: .fixed(5)))
@@ -202,6 +224,9 @@ struct QuizModelTests {
         for (index, question) in questions.enumerated() {
             #expect(model.prompt == question.prompt, "question \(index + 1)")
             #expect(model.promptWordSpec == question.wordSpec, "question \(index + 1)")
+            #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.category.hint),
+                    "question \(index + 1)")
+            #expect(shownKeys(model.answerArea) == optionKeys(question.response), "question \(index + 1)")
             QuizModelAnswers.right(model)
             if model.run.hasNext { model.advance() }
         }
