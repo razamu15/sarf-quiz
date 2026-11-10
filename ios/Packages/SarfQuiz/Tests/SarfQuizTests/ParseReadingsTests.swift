@@ -28,6 +28,9 @@ private let doubledBothVoices = parsePlan(tenses: [.madi, .mudari], voices: [.ma
 /// Doubled verbs, maʿrūf alone, so the Voice row is retired. Used by: the tests below.
 private let doubledActiveOnly = parsePlan(tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
                                           forms: [.i, .iii], verbTypes: [.mudaaf])
+/// Sound verbs in Form I alone, both voices, so the Form row is retired. Used by: the tests below.
+private let formIAloneBothVoices = parsePlan(tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf],
+                                             forms: [.i], verbTypes: [.salim])
 
 @Suite("The readings on a parse card's sheet")
 struct ParseReadingsTests {
@@ -94,6 +97,13 @@ struct ParseReadingsTests {
     @Test func aRowTheCardDoesNotAskAddsNoReading() throws {
         let yuraddu = try drawn("ردد", .iii, .mudari, .malum, .raf, .p3ms)
         #expect(try readings(of: yuraddu, in: doubledActiveOnly) == ["he gives back / will give back"])
+    }
+
+    /// A Form row the card doesn't ask keeps the drawn form: يُكْتَبُ is spelt
+    /// alike in Forms I and IV, but in a pool of Form I alone it reads as Form I.
+    @Test func aFormRowTheCardDoesNotAskAddsNoReading() throws {
+        let yuktabu = try drawn("كتب", .i, .mudari, .majhul, .raf, .p3ms)
+        #expect(try readings(of: yuktabu, in: formIAloneBothVoices) == ["he is being written / will be written"])
     }
 
     /// A card with no rows reads the drawn cell alone.

@@ -12,7 +12,8 @@ private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>)
              verbTypes: [.salim], length: .fixed(10))
 }
 
-/// The six standard plans, and one whose verbs spell both voices alike.
+/// The six standard plans, one whose verbs spell both voices alike, and one of
+/// Form I alone, where no Form row is asked though Form IV spells some words alike.
 ///
 /// Used by: the tests below.
 private let plans: [QuizPlan] = [
@@ -24,6 +25,8 @@ private let plans: [QuizPlan] = [
     soundPlan(tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm]),
     QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb],
              forms: [.i, .iii], verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], length: .fixed(10)),
+    QuizPlan(quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i],
+             verbTypes: [.salim], length: .fixed(10)),
 ]
 
 @Suite("Parse cards for every drawn word")
@@ -123,8 +126,8 @@ struct ParseQuestionPropertyTests {
         }
     }
 
-    /// Every reading is the English of a cell of the same verb spelt as the
-    /// word, in one of the pool's charts.
+    /// Every reading is the English of a cell of the same verb and form spelt
+    /// as the word, in one of the pool's charts.
     @Test func everyReadingIsACellSpeltAsTheWord() {
         for card in cards {
             let spec = card.drawn.conjugationSpec
