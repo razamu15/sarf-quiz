@@ -116,14 +116,27 @@ struct ParseQuestionPropertyTests {
         }
     }
 
-    /// The readings start with the drawn cell's and repeat none.
-    @Test func theReadingsStartWithTheDrawnCellsAndRepeatNone() {
+    /// The readings start with the drawn cell's and repeat none. A mabnī
+    /// present on a card asking its iʿrāb starts with the first mood the row
+    /// offers instead, since its drawn chart is no fact about it.
+    @Test func theReadingsStartWithTheDrawnCellsAndRepeatNone() throws {
+        var mabniLeads = 0
         for card in cards {
             let readings = card.question.feedback.readings
-            #expect(readings.first == MeaningService.verbMeaning(card.drawn.conjugationSpec, slot: card.drawn.slot),
-                    "\(card.drawn.word)")
+            let spec = card.drawn.conjugationSpec
+            var leading = spec
+            if let mood = card.rows.first(where: { $0.axis == .mood }), mood.correctKeys == [.irabState(.mabni)],
+               spec.tense == .mudari {
+                let firstMood = try #require(Mood.allCases.first { mood.options.map(\.key).contains(.irabState(IrabState($0))) })
+                let shape = try #require(ChartShape(tense: .mudari, voice: spec.voice, mood: firstMood))
+                leading = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+                if leading != spec { mabniLeads += 1 }
+            }
+            #expect(readings.first == MeaningService.verbMeaning(leading, slot: card.drawn.slot), "\(card.drawn.word)")
             #expect(Set(readings).count == readings.count, "\(card.drawn.word): \(readings)")
         }
+        // Mabnī presents drawn from the manṣūb or majzūm chart are among the cards.
+        #expect(mabniLeads > 0)
     }
 
     /// Every reading is the English of a cell of the same verb and form spelt
@@ -161,7 +174,16 @@ struct ParseQuestionPropertyTests {
                         case .raf:   mood = .raf
                         case .nasb:  mood = .nasb
                         case .jazm:  mood = .jazm
-                        case .mabni: continue
+                        // A mabnī present is read in every mood its row offers; a past or command has none.
+                        case .mabni:
+                            guard spec.tense == .mudari else { continue }
+                            for offered in Mood.allCases where row.options.map(\.key).contains(.irabState(IrabState(offered))) {
+                                let shape = try #require(ChartShape(tense: .mudari, voice: spec.voice, mood: offered))
+                                let moodSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+                                let reading = try #require(MeaningService.verbMeaning(moodSpec, slot: card.drawn.slot))
+                                #expect(readings.contains(reading), "\(card.drawn.word): mabnī reads \(reading)")
+                            }
+                            continue
                         }
                         let shape = try #require(ChartShape(tense: spec.tense, voice: spec.voice, mood: mood))
                         cell.spec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)

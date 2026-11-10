@@ -163,14 +163,27 @@ struct ParseQuestionTests {
             == "نَصَرَ — Form I · فِعْل مَاضٍ · مَعْرُوف · هُوَ, from نَصَرَ يَنْصُرُ. It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
     }
 
-    /// FUTURE FIX, mabnī parse line: يَنْصُرْنَ, drawn from the manṣūb chart, names مَنْصُوب though the card
-    /// grades it mabnī, as the JS does. This pins it until the fix.
-    @Test func aMabniPresentNamesItsDrawnChartsMood() throws {
+    /// يَنْصُرْنَ, drawn from the manṣūb chart, is graded mabnī, and its line says
+    /// مَبْنِيّ; its sheet reads every mood the mabnī chip names, rafʿ first.
+    @Test func aMabniPresentIsMabniOnItsLineAndReadsInEveryMood() throws {
         let question = try card(try drawn("نصر", .i, .mudari, .malum, .nasb, .p3fp), in: pool(everyChart))
         let mood = try #require(try rows(of: question).first { $0.axis == .mood })
         #expect(mood.correctKeys == [.irabState(.mabni)])
+        #expect(question.feedback.readings == [
+            "they (f, 3+) help / will help", "they (f, 3+) will not help", "they (f, 3+) did not help",
+        ])
         #expect(question.feedback.explanation
-            == "يَنْصُرْنَ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَنْصُوب · هُنَّ, from نَصَرَ يَنْصُرُ. "
+            == "يَنْصُرْنَ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَبْنِيّ · هُنَّ, from نَصَرَ يَنْصُرُ. "
+             + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+    }
+
+    /// The line says مَبْنِيّ though the card doesn't ask the iʿrāb: with rafʿ
+    /// alone the row is retired, and تَنْصُرْنَ is mabnī all the same.
+    @Test func aMabniPresentIsMabniOnItsLineWithNoIrabRow() throws {
+        let question = try card(try drawn("نصر", .i, .mudari, .malum, .raf, .p2fp), in: pool(firstOpen))
+        #expect(try rows(of: question).allSatisfy { $0.axis != .mood })
+        #expect(question.feedback.explanation
+            == "تَنْصُرْنَ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَبْنِيّ · أَنْتُنَّ, from نَصَرَ يَنْصُرُ. "
              + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
     }
 

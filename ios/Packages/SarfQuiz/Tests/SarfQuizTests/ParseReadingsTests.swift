@@ -1,6 +1,6 @@
 // The readings a parse card's sheet lists, for chosen words: every reading the card grades right, the drawn cell's first.
 //
-// The drawn cell's reading is what web-prototype/js/quiz/builders/parse.js gives; the others are the English of the
+// The reading that leads is what web-prototype/js/quiz/builders/parse.js gives; the others are the English of the
 // cells its right chips name, from MeaningService.
 
 import SarfCore
@@ -31,6 +31,12 @@ private let doubledActiveOnly = parsePlan(tenses: [.madi, .mudari], voices: [.ma
 /// Sound verbs in Form I alone, both voices, so the Form row is retired. Used by: the tests below.
 private let formIAloneBothVoices = parsePlan(tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf],
                                              forms: [.i], verbTypes: [.salim])
+/// The present in naṣb and jazm alone. Used by: the tests below.
+private let nasbAndJazm = parsePlan(tenses: [.mudari], voices: [.malum], moods: [.nasb, .jazm], forms: [.i, .ii, .x],
+                                    verbTypes: [.salim])
+/// The present in naṣb alone, so the Iʿrāb row is retired. Used by: the tests below.
+private let nasbOnly = parsePlan(tenses: [.mudari], voices: [.malum], moods: [.nasb], forms: [.i, .ii, .x],
+                                 verbTypes: [.salim])
 
 @Suite("The readings on a parse card's sheet")
 struct ParseReadingsTests {
@@ -234,30 +240,56 @@ struct ParseReadingsTests {
         #expect(try readings(of: futihtuma, in: everyChart) == ["you two (m) were opened", "you two (f) were opened"])
     }
 
-    /// FUTURE FIX, mabnī reading: يَنْصُرْنَ drawn from the manṣūb chart reads
-    /// "will not help" alone, with no لَنْ on the card, as the JS reads it. This
-    /// pins it until the fix.
-    @Test func aMabniPresentReadsThroughItsDrawnChartsParticle() throws {
+    /// يَنْصُرْنَ, drawn from the manṣūb chart, is mabnī: its chip names every
+    /// mood the row offers, so the sheet reads all three, rafʿ first, with no
+    /// لَنْ the card never showed leading.
+    @Test func aMabniPresentReadsInEveryMoodItsChipNames() throws {
         let yansurna = try drawn("نصر", .i, .mudari, .malum, .nasb, .p3fp)
-        #expect(try readings(of: yansurna, in: everyChart) == ["they (f, 3+) will not help"])
+        #expect(try readings(of: yansurna, in: everyChart) == [
+            "they (f, 3+) help / will help", "they (f, 3+) will not help", "they (f, 3+) did not help",
+        ])
     }
 
-    /// FUTURE FIX, mabnī reading: the mabnī chip keeps the drawn chart's mood for
-    /// every cell the card's chips name, not only the drawn one. يُكْتَبْنَ from the
-    /// manṣūb chart, with a Form row of I ✓ and IV ✓, reads "will not" in both.
-    @Test func aMabniChipKeepsTheDrawnChartsMoodForEveryCell() throws {
-        let yuktabna = try drawn("كتب", .i, .mudari, .majhul, .nasb, .p3fp)
-        let pool = WordPool(plan: parsePlan(tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
-                                            forms: [.i, .iv], verbTypes: [.salim]),
-                            lexicon: lexicon, conjugation: conjugation)
-        let form = AxisRow(axis: .form, selectionRule: .one, options: [
-            AnswerOption(key: .form(.i), wordSpec: nil, isCorrect: true, governingParticle: nil),
-            AnswerOption(key: .form(.iv), wordSpec: nil, isCorrect: true, governingParticle: nil),
-        ])
-        let mood = AxisRow(axis: .mood, selectionRule: .many, options: [
-            AnswerOption(key: .irabState(.mabni), wordSpec: nil, isCorrect: true, governingParticle: nil),
-        ])
-        #expect(parseReadings(of: yuktabna, rows: [form, mood], in: pool)
-            == ["they (f, 3+) will not be written", "they (f, 3+) will not be dictated to"])
+    /// The chip names the moods its row offers and no others: with naṣb and jazm
+    /// alone, تَنْصُرْنَ drawn from the majzūm chart leads in naṣb.
+    @Test func aMabniPresentLeadsInTheFirstMoodItsRowOffers() throws {
+        let tansurna = try drawn("نصر", .i, .mudari, .malum, .jazm, .p2fp)
+        #expect(try readings(of: tansurna, in: nasbAndJazm)
+            == ["you (f, 3+) will not help", "you (f, 3+) did not help"])
     }
+
+    /// With one mood in the pool the Iʿrāb row is retired, so no chip names the
+    /// others: يَنْصُرْنَ from the manṣūb chart keeps its drawn chart's reading.
+    @Test func aMabniPresentWithNoIrabRowKeepsItsChartsReading() throws {
+        let yansurna = try drawn("نصر", .i, .mudari, .malum, .nasb, .p3fp)
+        #expect(try readings(of: yansurna, in: nasbOnly) == ["they (f, 3+) will not help"])
+    }
+
+    /// Nothing changes for the past: نَصَرْنَ's mabnī chip names no mood.
+    @Test func aMabniPastReadsAsItself() throws {
+        let nasarna = try drawn("نصر", .i, .madi, .malum, nil, .p3fp)
+        #expect(try readings(of: nasarna, in: everyChart) == ["they (f, 3+) helped"])
+    }
+
+    // The iOS simulator has no exit tests, so this runs only under `swift test` on the Mac.
+    #if os(macOS)
+    /// A mabnī present on an iʿrāb row that offers no mood is a mistake in the
+    /// code: the row is asked only of a pool with two moods or more.
+    @Test func aMabniPresentOnARowOfferingNoMoodStops() async {
+        let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            let lexicon = try LexiconService.load()
+            let conjugation = try ConjugationService.load()
+            let root = try #require(lexicon.root(forKey: "نصر"))
+            let spec = ConjugationSpec(root: root, form: .i, shape: .mudariMalumRaf)
+            let yansurna = DrawnWord(conjugationSpec: spec, slot: .p3fp,
+                                     word: try #require(conjugation.conjugate(spec, slot: .p3fp)))
+            let mabniAlone = AxisRow(axis: .mood, selectionRule: .many, options: [
+                AnswerOption(key: .irabState(.mabni), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            ])
+            _ = parseReadings(of: yansurna, rows: [mabniAlone],
+                              in: WordPool(plan: firstOpen, lexicon: lexicon, conjugation: conjugation))
+        }
+        #expect(standardError(result).contains("is a mabnī present on an iʿrāb row that offers no mood"))
+    }
+    #endif
 }

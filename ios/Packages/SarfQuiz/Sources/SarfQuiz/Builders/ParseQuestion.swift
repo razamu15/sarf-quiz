@@ -65,10 +65,14 @@ private func parseExplanation(of drawn: DrawnWord, rows: [AxisRow], in pool: Wor
     // The command has one voice, so it isn't named.
     case .amr:           break
     }
-    // Only the present has a mood.
-    // FUTURE FIX, mabnī parse line: a mabnī present names its drawn chart's mood,
-    // so يَنْصُرْنَ from the manṣūb chart reads مَنْصُوب though the card grades it mabnī.
-    if let mood = spec.mood { parse.append(mood.term.arabic) }
+    // Only the present has a mood. Nūn al-niswa fixes its ending, so يَنْصُرْنَ is
+    // مَبْنِيّ whichever mood's chart it was drawn from, as its iʿrāb row grades it.
+    if let mood = spec.mood {
+        switch drawn.slot.mudariEndingClass {
+        case .murab: parse.append(mood.term.arabic)
+        case .mabni: parse.append(IrabState.mabni.term.arabic)
+        }
+    }
     parse.append(drawn.slot.term.arabic)
 
     // CHOICE: the bāb line is chosen by the form, not by whether a bāb is

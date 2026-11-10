@@ -8,6 +8,10 @@ import SarfCore
 ///
 ///     تَنْصُرُ, doer she ✓ you (m) ✓          →   she helps / will help · you (m) help / will help
 ///     يَكْتُبَا, iʿrāb manṣūb ✓ majzūm ✓      →   they two (m) will not write · they two (m) did not write
+///     يَنْصُرْنَ from the manṣūb chart, mabnī ✓  →   they (f, 3+) help / will help · … will not help · … did not help
+///
+/// A mabnī present's chip names every mood its row offers, so the chart it was
+/// drawn from is no fact about it: it leads in the first of those moods.
 ///
 /// A row the card doesn't ask keeps the drawn word's value, so a pool with one
 /// voice never adds a reading by voice. Empty when the word has no English
@@ -23,6 +27,8 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
     var moods: [Mood?] = [spec.mood]
     var voices = [spec.voice]
     var slots = [drawn.slot]
+    // The chart of the reading that leads: the drawn one, but for a mabnī present's.
+    var leadingShape = spec.shape
     for row in rows {
         switch row.axis {
         case .form:
@@ -36,16 +42,31 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
                 return tense
             }
         case .mood:
-            moods = row.correctKeys.map { key in
+            moods = []
+            for key in row.correctKeys {
                 guard case .irabState(let state) = key else { preconditionFailure("the mood row has a \(key) chip") }
                 switch state {
-                case .raf:   return .raf
-                case .nasb:  return .nasb
-                case .jazm:  return .jazm
-                // FUTURE FIX, mabnī reading: a mabnī word keeps its drawn chart's
-                // mood, so يَنْصُرْنَ drawn from the manṣūb chart reads "they (f, 3+)
-                // will not help" with no لَنْ on the card.
-                case .mabni: return spec.mood
+                case .raf:   moods.append(.raf)
+                case .nasb:  moods.append(.nasb)
+                case .jazm:  moods.append(.jazm)
+                case .mabni:
+                    switch spec.tense {
+                    // A past or a command has no mood.
+                    case .madi, .amr:
+                        moods.append(nil)
+                    // Nūn al-niswa spells every mood alike, so the chip names each the row offers.
+                    case .mudari:
+                        let offered = Mood.allCases.filter { mood in
+                            row.options.contains { $0.key == .irabState(IrabState(mood)) }
+                        }
+                        // A row is asked only of a pool with two moods or more, and every mood has a present.
+                        guard let first = offered.first,
+                              let firstShape = ChartShape(tense: .mudari, voice: spec.voice, mood: first) else {
+                            preconditionFailure("\(drawn.word) is a mabnī present on an iʿrāb row that offers no mood")
+                        }
+                        moods.append(contentsOf: offered)
+                        leadingShape = firstShape
+                    }
                 }
             }
         case .voice:
@@ -62,8 +83,9 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
     }
 
     var readings: [String] = []
-    if let drawnReading = MeaningService.verbMeaning(spec, slot: drawn.slot) {
-        readings.append(drawnReading)
+    let leadingSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: leadingShape)
+    if let leadingReading = MeaningService.verbMeaning(leadingSpec, slot: drawn.slot) {
+        readings.append(leadingReading)
     }
     // Chart order: form, then chart as Tables shows them, then slot.
     for form in VerbForm.allCases where forms.contains(form) {
