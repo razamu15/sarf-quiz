@@ -23,6 +23,8 @@ enum BundledCorpus {
     // from beside this one, where SwiftPM writes every package's resources. A move
     // of SwiftPM's build folder fails here, loudly.
     /// The hash golden-corpus.json carries.
+    ///
+    /// Used by: DrillPresetPlanParityTests.theDumpIsOfTheBundledLexicon.
     static func rootsHash(sourceLocation: SourceLocation = #_sourceLocation) throws -> String {
         let sarfCoreBundle = try #require(Bundle(url: Bundle.module.bundleURL
             .deletingLastPathComponent().appending(path: "SarfCore_SarfCore.bundle")),

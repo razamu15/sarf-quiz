@@ -7,7 +7,8 @@ extension DrillPreset {
     // its plan, and reads the number of words off the plan's length.
     /// How many words a drill asks about, one parse card each.
     ///
-    /// Used by: plan(playableTypes:), as the plan's length.
+    /// Used by: plan(playableTypes:), as the plan's length; DrillPresetPlanSmokeTests
+    /// (aDrillIsFiveParseCards, aMazidDrillOnOneFormDealsThatForm), as the cards a drill deals.
     static let wordsPerDrill = 5
 
     /// The verb types this drill draws from, before they are narrowed to the

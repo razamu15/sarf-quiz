@@ -13,6 +13,9 @@ struct DrillPresetPlanSmokeTests {
     private let lexicon: LexiconService
     private let conjugation: ConjugationService
     /// smoke.mjs's `PLAYABLE`: the types playable under the shipped gate.
+    ///
+    /// Used by: presetAvailable(_:), mazeedPresetPlan(_:), theDoerRowMarksEveryMatchingPronoun,
+    /// aDrillIsFiveParseCards.
     private let playable: [VerbType]
 
     init() throws {
