@@ -153,8 +153,15 @@ extension QuizModel {
     }
 
     /// Whether ✕ asks "Quit this quiz?" before leaving: only once something has
-    /// been answered. With nothing answered it just leaves.
+    /// been answered, on any question so far. With nothing answered it just leaves.
     ///
     /// Used by: the Quiz screen's ✕.
     var quitAsksFirst: Bool { !run.answers.isEmpty }
+
+    /// Where End quiz goes: to Results once something has been answered; straight
+    /// out with nothing answered, as there is nothing to show. Ending the run is the
+    /// quiz cover's either way.
+    ///
+    /// Used by: the Quiz screen's End quiz, on an endless run's bar.
+    var endQuizStep: EndQuizStep { run.answers.isEmpty ? .leave : .seeResults }
 }

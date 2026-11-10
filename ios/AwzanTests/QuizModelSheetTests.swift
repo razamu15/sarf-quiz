@@ -49,6 +49,7 @@ struct QuizModelSheetTests {
         #expect(model.answerSheet?.verdict == .cross)
         #expect(model.answerSheet?.verdictWord == "Not quite")
         #expect(model.answerSheet?.continueLabel == "See results")
+        #expect(model.answerSheet?.fullTable?.label == "Form I · muḍāriʿ · maʿrūf · marfūʿ")
     }
 
     /// Two rows missed are both named, in card order.
@@ -126,7 +127,8 @@ struct QuizModelSheetTests {
 
     // MARK: Choice questions
 
-    /// A meaning question answered wrong: no note and no diff; the chart outlines the drawn cell.
+    /// A meaning question answered wrong: no note and no diff; the chart outlines the drawn cell, and names its chart
+    /// as the peek's head does.
     @Test func aMeaningMiss() throws {
         let model = try modelAsking([try QuizModelQuestions.tunsara(.one)])
         model.tapOption(.word("نُصِرَتْ"))
@@ -136,6 +138,7 @@ struct QuizModelSheetTests {
         #expect(sheet.typedMiss == nil)
         #expect(sheet.fullTable?.outlinedSlots == [.p3fs])
         #expect(sheet.fullTable?.shape == ChartShape(tense: .mudari, voice: .majhul, mood: .nasb))
+        #expect(sheet.fullTable?.label == "Form I · muḍāriʿ · majhūl · manṣūb")
     }
 
     /// A derived noun sits in no chart, so its sheet has no Full table, and a noun with no reading has no reading line.

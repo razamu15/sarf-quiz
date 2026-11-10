@@ -1,5 +1,6 @@
-// The Quiz screen's own words: the bar's count, the rows-missed line, the diff's note, a quoted reading, a tip's line, and the button words.
+// The Quiz screen's own words: the bar's count, the rows-missed line, the diff's note, a quoted reading, a tip's line, the chart's label, and the button and alert words.
 
+import SarfCore
 import Testing
 @testable import Awzan
 @testable import SarfQuiz
@@ -64,12 +65,30 @@ struct QuizCopyTests {
         #expect(QuizCopy.tipLine(withoutExample) == withoutExample.english)
     }
 
+    // MARK: The Full table peek
+
+    /// The chart in words: the past names its voice, the present its voice and mood, the command neither.
+    @Test(arguments: [
+        (VerbForm.i, ChartShape(tense: .madi, voice: .malum, mood: nil), "Form I · māḍī · maʿrūf"),
+        (VerbForm.i, ChartShape(tense: .madi, voice: .majhul, mood: nil), "Form I · māḍī · majhūl"),
+        (VerbForm.i, ChartShape(tense: .mudari, voice: .majhul, mood: .nasb), "Form I · muḍāriʿ · majhūl · manṣūb"),
+        (VerbForm.x, ChartShape(tense: .mudari, voice: .malum, mood: .jazm), "Form X · muḍāriʿ · maʿrūf · majzūm"),
+        (VerbForm.ii, ChartShape(tense: .amr, voice: .malum, mood: nil), "Form II · amr"),
+    ])
+    func theChartsLabel(form: VerbForm, shape: ChartShape?, label: String) throws {
+        let shape = try #require(shape)
+        #expect(QuizCopy.chartLabel(form: form, shape: shape) == label)
+    }
+
     // MARK: The words on the buttons
 
     /// Each word as the design writes it.
     @Test func theButtonWords() {
         #expect(QuizCopy.endQuiz == "End quiz")
         #expect(QuizCopy.quit == "Quit")
+        #expect(QuizCopy.quitAlertTitle == "Quit this quiz?")
+        #expect(QuizCopy.cancel == "Cancel")
+        #expect(QuizCopy.backToTheQuestion == "Back to the question")
         #expect(QuizCopy.check == "Check")
         #expect(QuizCopy.correct == "Correct")
         #expect(QuizCopy.notQuite == "Not quite")

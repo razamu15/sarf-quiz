@@ -133,6 +133,16 @@ extension QuizModel {
         case enabled
     }
 
+    /// Where End quiz goes. The quiz cover ends the run either way.
+    ///
+    /// Used by: QuizModel.endQuizStep.
+    enum EndQuizStep: Equatable {
+        /// Something was answered: Results shows it.
+        case seeResults
+        /// Nothing was answered: there is nothing to show, so the quiz just closes.
+        case leave
+    }
+
     /// What the sheet's one button does.
     ///
     /// Used by: AnswerSheetContent.
@@ -199,6 +209,12 @@ extension QuizModel {
         let shape: ChartShape
         /// Every slot the card grades right for this spelling, or the word's own slot.
         let outlinedSlots: Set<PronounSlot>
+
+        /// The chart in words, after the citation in the peek's head:
+        /// `Form I · muḍāriʿ · maʿrūf · marfūʿ`.
+        ///
+        /// Used by: QuizModelSheetTests. Built for the Full table peek's head.
+        var label: String { QuizCopy.chartLabel(form: wordSpec.form, shape: shape) }
     }
 
     /// A typed answer that missed: what was typed over the right word, and where

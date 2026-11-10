@@ -1,6 +1,7 @@
 // The words the Quiz screen, its sections and its model write that the glossary doesn't
 // have, kept apart from the views so they can be tested without drawing anything.
 
+import SarfCore
 import SarfQuiz
 
 extension String {
@@ -41,8 +42,9 @@ extension WordSpec {
 ///                                                               Four rows right · Who the doer can be missed.
 ///     divergesAt(3)                                             It diverges at letter 4.
 ///
-/// Used by: QuizModel (the bar, the dropped rows, the answer sheet), QuizCopyTests.
-/// Its button words are built for the Quiz screen's bar, Check and sheet.
+/// Used by: QuizModel (the bar, the dropped rows, the answer sheet, the chart's
+/// label), QuizCopyTests. Its button and alert words are built for the Quiz screen's
+/// bar, its Quit alert, Check, the sheet and the Full table peek.
 enum QuizCopy {
     // MARK: The bar
 
@@ -60,10 +62,20 @@ enum QuizCopy {
     /// Used by: QuizCopyTests. Built for the Quiz screen's bar.
     static let endQuiz = "End quiz"
 
-    /// What VoiceOver says for the bar's ✕.
+    /// What VoiceOver says for the bar's ✕, and the Quit alert's button that quits.
     ///
-    /// Used by: QuizCopyTests. Built for the Quiz screen's bar.
+    /// Used by: QuizCopyTests. Built for the Quiz screen's bar and its Quit alert.
     static let quit = "Quit"
+
+    /// The alert ✕ shows once something is answered.
+    ///
+    /// Used by: QuizCopyTests. Built for the Quiz screen's Quit alert.
+    static let quitAlertTitle = "Quit this quiz?"
+
+    /// The Quit alert's button that stays in the quiz.
+    ///
+    /// Used by: QuizCopyTests. Built for the Quiz screen's Quit alert.
+    static let cancel = "Cancel"
 
     /// Why a parse row the session dropped is not asked, after the row's name:
     /// `Voice — no word fits every row`.
@@ -178,4 +190,34 @@ enum QuizCopy {
         guard let arabicExample = tip.arabicExample else { return tip.english }
         return "\(tip.english) \(arabicExample)"
     }
+
+    // MARK: The Full table peek
+
+    // FUTURE FIX, one chart label: Tables' `ChartLine.title` names a chart the same
+    // way. The two belong in one file the screens share.
+    /// The chart the Full table opens, in words. The present adds its mood; the
+    /// command has one voice, so it names none.
+    ///
+    ///     .i, past maʿrūf             Form I · māḍī · maʿrūf
+    ///     .i, present majhūl manṣūb   Form I · muḍāriʿ · majhūl · manṣūb
+    ///     .ii, command                Form II · amr
+    ///
+    /// Used by: QuizModel.FullTableChart.label.
+    static func chartLabel(form: VerbForm, shape: ChartShape) -> String {
+        switch shape.tense {
+        case .madi:
+            return [form.name, shape.tense.term.english, shape.voice.term.english].joined(separator: " · ")
+        case .mudari:
+            guard let mood = shape.mood else { preconditionFailure("a muḍāriʿ chart has a mood") }
+            return [form.name, shape.tense.term.english, shape.voice.term.english, mood.term.english]
+                .joined(separator: " · ")
+        case .amr:
+            return [form.name, shape.tense.term.english].joined(separator: " · ")
+        }
+    }
+
+    /// The Full table peek's one button, which closes it.
+    ///
+    /// Used by: QuizCopyTests. Built for the Full table peek.
+    static let backToTheQuestion = "Back to the question"
 }
