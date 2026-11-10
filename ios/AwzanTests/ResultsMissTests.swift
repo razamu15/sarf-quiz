@@ -1,0 +1,133 @@
+// A Results miss, from answers built by hand: the word each kind of question was about, what was said beside what was right, the tip, and whether there is a chart.
+
+import SarfCore
+@testable import SarfQuiz
+import Testing
+@testable import Awzan
+
+@MainActor
+@Suite("A Results miss")
+struct ResultsMissTests {
+    /// The one miss of a run made of `answers`.
+    private func onlyMiss(of answers: [Answer], quizType: QuizType) throws -> ResultsModel.Miss {
+        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: quizType))
+        try #require(model.misses.count == 1, "one of the answers is wrong")
+        return model.misses[0]
+    }
+
+    // MARK: The word
+
+    /// A parse card's word is the word on the card, with every reading it has.
+    @Test func aParseCardsWordIsTheWordOnTheCard() throws {
+        let miss = try onlyMiss(of: [ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])],
+                                quizType: .identify)
+        #expect(miss.word == "تَنْصُرُ")
+        #expect(miss.readings == ["she helps / will help", "you (m) help / will help"])
+    }
+
+    /// Which derivative and which form: the noun on the card.
+    @Test func aDerivedNounOnTheCardIsTheWord() throws {
+        let whichNoun = ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), picked: .derivedNounType(.ismFail))
+        #expect(try onlyMiss(of: [whichNoun], quizType: .derived).word == "مُسْتَخْرَج")
+        let whichForm = ResultsAnswers.choice(try ResultsAnswers.whichFormCard(), picked: .form(.iv))
+        #expect(try onlyMiss(of: [whichForm], quizType: .derived).word == "مُسْتَخْرَج")
+    }
+
+    /// Pick the derivative shows the verb, so the word is the right option.
+    @Test func pickTheDerivativesWordIsTheRightOption() throws {
+        let answer = ResultsAnswers.choice(try ResultsAnswers.pickTheDoerNounCard(), picked: .word("مُسْتَخْرَج"))
+        let miss = try onlyMiss(of: [answer], quizType: .derived)
+        #expect(miss.word == "مُسْتَخْرِج")
+        #expect(miss.readings == ["one who extracts"])
+    }
+
+    /// Match the meaning shows a reading, so the word is the right option, behind
+    /// its particle when one governs it.
+    @Test func aMeaningsWordIsTheRightOptionWithItsParticle() throws {
+        let governed = ResultsAnswers.choice(try ResultsAnswers.meaningCard(), picked: .word("يَنْصُرَ"))
+        #expect(try onlyMiss(of: [governed], quizType: .fromMeaning).word == "لَمْ يَنْصُرْ")
+        let bare = ResultsAnswers.choice(try ResultsAnswers.meaningCard(governed: false), picked: .word("يَنْصُرَ"))
+        #expect(try onlyMiss(of: [bare], quizType: .fromMeaning).word == "يَنْصُرُ")
+    }
+
+    /// Write the word describes it, so the word is the accepted spelling, not what
+    /// was typed.
+    @Test func aWrittenWordsWordIsTheAcceptedSpelling() throws {
+        let miss = try onlyMiss(of: [try ResultsAnswers.written(right: false)], quizType: .produce)
+        #expect(miss.word == "يَنْصُرَ")
+    }
+
+    // MARK: What was said
+
+    /// A parse card lists only the rows answered wrong, in card order, each with
+    /// the chips picked and the right ones as the row showed them.
+    @Test func aParseMissListsOnlyTheRowsAnsweredWrong() throws {
+        let card = try ResultsAnswers.taNsuruCard()
+        let chip = ResultsAnswers.chip
+        let doerOnly = try onlyMiss(of: [ResultsAnswers.parse(card, wrong: [.doer])], quizType: .identify)
+        #expect(doerOnly.whatWasSaid == .parse(rowsMissed: [
+            ResultsModel.MissedRow(axis: .doer, picked: [chip(.pronounSlot(.p3fs), true)],
+                                   right: [chip(.pronounSlot(.p3fs), true), chip(.pronounSlot(.p2ms), true)]),
+        ]))
+
+        let miss = try onlyMiss(of: [ResultsAnswers.parse(card, wrong: [.doer, .tense])], quizType: .identify)
+        #expect(miss.whatWasSaid == .parse(rowsMissed: [
+            ResultsModel.MissedRow(axis: .tense, picked: [chip(.tense(.madi), false)],
+                                   right: [chip(.tense(.mudari), true)]),
+            ResultsModel.MissedRow(axis: .doer, picked: [chip(.pronounSlot(.p3fs), true)],
+                                   right: [chip(.pronounSlot(.p3fs), true), chip(.pronounSlot(.p2ms), true)]),
+        ]))
+    }
+
+    /// A choice miss gives the option picked and the right one, whole, so a
+    /// meaning option keeps its particle.
+    @Test func aChoiceMissGivesThePickedAndTheRightOptions() throws {
+        let answer = ResultsAnswers.choice(try ResultsAnswers.meaningCard(), picked: .word("يَنْصُرَ"))
+        let miss = try onlyMiss(of: [answer], quizType: .fromMeaning)
+        #expect(miss.whatWasSaid == .choice(picked: [ResultsAnswers.wordOption("يَنْصُرَ", false, particle: "لَنْ")],
+                                            right: [ResultsAnswers.wordOption("يَنْصُرْ", true, particle: "لَمْ")]))
+    }
+
+    /// A written miss keeps what was typed and the letter it first differs at.
+    @Test func aWrittenMissKeepsTheTextAndWhereItDiffers() throws {
+        let miss = try onlyMiss(of: [try ResultsAnswers.written(right: false)], quizType: .produce)
+        #expect(miss.whatWasSaid == .typed(text: "يَنْصُرُ", divergeAt: 3))
+    }
+
+    // MARK: The tip and the chart
+
+    /// The tip is the first one the answer sheet showed, and none when no tip fits.
+    @Test func theTipIsTheSheetsFirst() throws {
+        let doerMissed = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
+        let shown = Tip.shown(for: doerMissed)
+        try #require(!shown.isEmpty, "a tip follows she picked where she and you (m) were right")
+        #expect(try onlyMiss(of: [doerMissed], quizType: .identify).tip == shown.first)
+
+        let tenseMissed = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.tense])
+        #expect(try onlyMiss(of: [tenseMissed], quizType: .identify).tip == Tip.shown(for: tenseMissed).first)
+    }
+
+    /// A conjugated word has a chart to open; a derived noun has none.
+    @Test func onlyAConjugatedWordHasAChart() throws {
+        let parse = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
+        #expect(try onlyMiss(of: [parse], quizType: .identify).hasChart)
+        #expect(try onlyMiss(of: [try ResultsAnswers.written(right: false)], quizType: .produce).hasChart)
+        let derived = ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), picked: .derivedNounType(.masdar))
+        let derivedMiss = try onlyMiss(of: [derived], quizType: .derived)
+        #expect(!derivedMiss.hasChart)
+        #expect(derivedMiss.wordSpec == derived.question.wordSpec)
+    }
+
+    /// Only wrong answers are misses, in the order asked.
+    @Test func onlyWrongAnswersAreMissesInTheOrderAsked() throws {
+        let answers = [
+            try ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), right: true),
+            try ResultsAnswers.choice(try ResultsAnswers.pickTheDoerNounCard(), right: false),
+            try ResultsAnswers.choice(try ResultsAnswers.whichFormCard(), right: true),
+            try ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), right: false),
+        ]
+        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: .derived))
+        #expect(model.misses.map(\.word) == ["مُسْتَخْرِج", "مُسْتَخْرَج"])
+        #expect(model.exits.first == .drillTheMisses([answers[1].question, answers[3].question]))
+    }
+}
