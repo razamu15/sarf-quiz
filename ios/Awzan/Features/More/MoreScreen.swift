@@ -2,9 +2,9 @@
 
 import SwiftUI
 
-/// The student's settings, then their stored history, then About. The sections
-/// do the drawing and the models do the reading and saving; this only puts
-/// them in order.
+/// The student's settings, then their stored history, then About, and in a
+/// debug build the way to the debug page. The sections do the drawing and the
+/// models do the reading and saving; this only puts them in order.
 ///
 /// It is a navigation stack so the Licences row can open its page; the stack's
 /// own bar is hidden here, where the title is drawn like the other tabs'.
@@ -25,6 +25,9 @@ struct MoreScreen: View {
                     MoreStudySection(model: model)
                     MoreYourDataSection(history: history)
                     MoreAboutSection(model: model)
+                    #if DEBUG
+                    MoreDebugSection(model: model)
+                    #endif
                 }
                 .padding(.horizontal, Midad.space4)
                 .padding(.top, Midad.space6)

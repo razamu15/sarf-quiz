@@ -8,7 +8,7 @@ import SwiftUI
 /// A setting's name, then a segmented control with the value now set selected.
 /// A tap is saved through the caller's binding.
 ///
-/// Used by: the Study section.
+/// Used by: the Study section, and the debug page's levers.
 struct MoreSettingRow: View {
     let row: MoreModel.SettingRow
     let selection: Binding<SettingOption>
