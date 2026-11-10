@@ -42,13 +42,13 @@ final class AppModelQuizTests {
         } onChange: {
             changed.withLock { $0 = true }
         }
-        // Nil to nil, because a test here can't make a run until the starts are written.
+        // Nil to nil is enough: the change is what is watched, not what it holds.
         app.quizCover = nil
         #expect(changed.withLock { $0 })
     }
 
-    /// openQuiz by name and type. The closure is made and never called, because the body stops until it
-    /// is written. Practice's Start and Home's drills call it, so a changed label stops this building.
+    /// openQuiz by name and type. The closure is made and never called; AppModelOpenQuizTests calls it.
+    /// Practice's Start and Home's drills call it, so a changed label stops this building.
     @Test func aTabOpensAQuizWithAPoolAndAKind() {
         let _: @MainActor (AppModel, WordPool, SessionKind) -> Bool = { $0.openQuiz(drawingFrom: $1, as: $2) }
     }
