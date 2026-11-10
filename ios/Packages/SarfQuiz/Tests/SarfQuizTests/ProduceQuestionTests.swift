@@ -150,9 +150,10 @@ struct ProduceQuestionTests {
         }
     }
 
-    /// The maker stops on a verb with no citation, so every verb a word can be
-    /// drawn from must have one: every verb type, every form that conjugates.
-    @Test func everyVerbAWordCanBeDrawnFromHasACitation() {
+    /// The maker stops on a verb with no citation and shows the form's gloss as
+    /// it is, so every verb a word can be drawn from must have a citation and a
+    /// gloss that isn't empty: every verb type, every form that conjugates.
+    @Test func everyVerbAWordCanBeDrawnFromHasAGlossAndACitation() {
         let verbs = lexicon.candidates(types: Set(VerbType.allCases), forms: Set(VerbForm.allCases))
             .filter { conjugation.conjugates($0.form) }
         var drawable = 0
@@ -163,6 +164,8 @@ struct ProduceQuestionTests {
             }
             guard hasAWord else { continue }
             drawable += 1
+            #expect(verb.root.forms[verb.form]?.gloss.isEmpty == false,
+                    "\(verb.root.key) \(verb.form.rawValue) has an empty gloss")
             #expect(conjugation.citation(verb.root, form: verb.form) != nil, "\(verb.root.key) \(verb.form.rawValue)")
         }
         // 573 of the lexicon's 626 verbs, as in the JS: lafīf has no engine, and

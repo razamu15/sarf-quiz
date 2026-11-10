@@ -24,9 +24,10 @@ func produceQuestion(from pool: WordPool, using random: inout some RandomSource)
 /// Used by: produceQuestion(from:using:), its tests.
 func produceQuestion(about drawn: DrawnWord, in pool: WordPool) -> Question {
     let spec = drawn.conjugationSpec
-    // CHOICE: a word with no gloss or no citation stops the app, because the
-    // maker always makes a question and an empty gloss or a missing name would
-    // be a stand-in. Every verb a word can be drawn from has both today.
+    // CHOICE: a word from a form its root isn't used in, or of a verb with no
+    // citation, stops the app, because the maker always makes a question and an
+    // empty gloss or a missing name would be a stand-in. The tests check that
+    // every verb a word can be drawn from has a gloss that isn't empty and a citation.
 
     // A word is only drawn from a form its root is used in.
     guard let gloss = spec.root.forms[spec.form]?.gloss else {
