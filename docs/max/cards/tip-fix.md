@@ -286,6 +286,72 @@ owner (choices 3 and 4), so it isn't a missing test.
 Its totals at the base, 258 of 805 and 6 of 190, are the ones s4-6-4-7's checker measured, and the new zeros are what
 the two sweep tests assert. I did not run the Swift tests at each commit in between.
 
+### Recheck, round 1
+
+*2026-11-10, at `424a241` (fix commits `41d887f` and `e806327`). Status before the first break: clean. After the
+last: clean. Each break was put back with `git checkout -- <file>`, and the status was checked after each one. The
+checker changed no code. Logs and probes are in `$TMPDIR/sprint-tip-fix/checker/round1/`.*
+
+**Gates, re-run.** SarfQuiz: 702 tests in 106 suites passed, 8 known issues (seven in `QuizCoverStopTests`, and
+`aMissingFixtureFailsTheTest`), no `warning:` lines. That is the base's 692 plus the 10 new `@Test`s. SarfCore: 463
+in 91 suites passed, 2 known issues. App, `agent-app-test.sh` on the agents' simulator: 559 tests in 84 suites
+passed, `** TEST SUCCEEDED **`. JS smoke: 516 passed, 0 failed, in four runs; 511 at the base, from a fresh
+`git archive 8992601`. `export-content.mjs --check`: up to date. All nine `dump-*.mjs --check`: up to date. Parity
+snapshot, base against tip: 76,616 lines each, sorted, zero diff. The fix round touched only files already on the
+brief's list, and no shared file. Each of its two commits holds only those files and ends with the trailer.
+
+**The findings, final state.**
+
+| # | finding | state | how |
+|---|---|---|---|
+| 1 | Medium · no JS check pins the trigger's every-right-key test | **fixed** | `e806327` adds a smoke check: a marfūʿ word picked manṣūb and mabnī gets `raf-is-the-default,mudari-is-murab` and nothing more. I made break 14 again: smoke gives 515 passed, 1 failed, on that check. That pool's iʿrāb row has the chips rafʿ, naṣb and mabnī, so the answer is one the screen can make (choice 9). `aWrongStateBesideAnotherWrongOne` holds the same answer in Swift |
+| 2 | Low · four comments lean on history | **fixed** | `41d887f`: each says it about the table now ("these two come after the other iʿrāb tips, so where one of those fires, it is shown first"). The test is now `thePartRightTipsComeAfterTheOtherIrabTips`. `TipSweepTests` says "the iʿrāb rows the part-right tips are for". No old name or "older"/"before" is left in the unit's lines |
+| 3 | Low · two choices without a `CHOICE:` | **fixed** | Choice 3 at `Tip+All.swift:193` and `tips.js:195`. Choice 6 at `Tip+All.swift:203` and `tips.js:203`. Choice 4 has its mark at `tips.js:189`, and choice 5 now has one at `tips.js:193` too. The card's *where* column points at each |
+| 4 | Low · the spec's tip count isn't named on the card | **fixed** | *Needs the owner* 3 names `questions.md:175` and also `ARCHITECTURE.md:134`, which says 29 too. Both lines say 29 |
+| 5 | Low · in the JS, `some` for `every` in the trigger is caught by nothing (break 20, new) | **open** | below |
+
+**Breaks re-made.** Break 14 (the trigger without its `every`) is now caught by the smoke check above. Break 15 (`>`
+as `>=`) still changes nothing: smoke 516, `dump-tips --check` up to date. `tipsFor` returns `[]` for a right row
+before it reads any `when`, and every right key picked with no more is a right row. So no test is missing. Breaks
+1–13 and 16–19 were not made again. Since `4c0260e` the code they touch has changed only in comments, and every test
+that caught them is still there (`theOlderIrabTipsComeFirst` under its new name).
+
+**New breaks**, one part over from the fixed ones (7):
+
+| # | break | caught by |
+|---|---|---|
+| 20 | JS: `one-ending-one-irab`'s `every` as `some`, so any right key picked is enough on a word with two | **nothing** (finding 5) |
+| 21 | JS: the left-out row's `<` as `<=` | `dump-tips --check` says regenerate: its "last right chip swapped for a wrong one" answers have as many picks as right states. Smoke passes |
+| 22 | JS: the left-out row only where every pick is right (choice 6's alternative), so it no longer fires on one wrong state | `dump-tips --check` says regenerate. Smoke passes |
+| 23 | JS: `one-ending-one-irab` skips a mabnī word (choice 3 undone) | smoke's wrong-chip sweep (124 of 1,848 with no tip). `dump-tips --check` says regenerate |
+| 24 | Swift: `everyRightPickedAndMore` skips a mabnī word | `mabniWithAStateBesideIt`, `aWrongChipBesideTheRightOnesGetsATip`, `everyWrongVerdictGetsTheJSTips` |
+| 25 | Swift: `severalRightFewerPicked`, on the iʿrāb row only, fires only where every pick is right | `everyWrongVerdictGetsTheJSTips` |
+| 26 | Swift: break 5 again, `contains(where:)` for `allSatisfy` (break 20's twin) | `everyRightPickedAndMoreNeedsEveryRightKeyAndAnother` |
+
+**Finding 5 (new) · Low · in the JS, nothing tells `every` from `some` (break 20).** The new smoke check uses a word
+with one right state. There `some` and `every` are the same test, so it can't tell them apart. They differ only on a
+word with two right states, picked with one of them left out and two wrong ones beside it: يَكْتُبَا picked
+manṣūb, marfūʿ and mabnī. Neither the smoke's sweeps nor the dump answer a row that way. The Swift twin is pinned
+(break 26). The parity test can't see the JS drift, for the same reason as finding 1. It is low, not medium, because
+no sheet would show the drift. I probed 2,964 such answers on the sweep's first plan and an all-muḍāriʿ plan
+(`probe-some.mjs`, read-only, run from the scratch folder). The table gave at least two other tips for every one, so
+the extra tip would come third or later, and a sheet shows the first two. Only `tipsFor`'s list would differ.
+There are three ways to close it:
+
+- a smoke check that يَكْتُبَا picked manṣūb, marfūʿ and mabnī gets no `one-ending-one-irab`. The sweep's first plan
+  has all four chips.
+- a `dump-tips.mjs` judgement of that shape (the first right chip and every wrong one), so the Swift is compared
+  there too. This regenerates `tips.json` in a `wiring:` commit.
+- or a line under *Not checked* that says why: no sheet shows the difference, and the Swift is pinned.
+
+**Checklist items checked this round,** on the fix commits: 18–23 (the new comments and `CHOICE:`s; no history, no
+decision ids), 24 and 25 (the new test sits in `TipTests`, and the new smoke check fails without its change), 26,
+27 and 28 (no stray file in either commit, no shared file), and 29–31. The card's line counts, line references and numbers
+match the tree.
+
+**Not checked by me this round:** breaks 1–13 and 16–19 at this tip (reason above). The Swift tests at `41d887f` on
+its own. No tip was looked at on screen, since no screen changed and the brief rules out the web preview.
+
 ## Wiring
 
 `wiring: tip-fix` (`00088e8`): one generated file, `tips.json`, from `node tools/dump-tips.mjs`. The diff has 88 hunks:
