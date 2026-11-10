@@ -21,7 +21,7 @@ struct PracticeVerbTypeSectionTests {
         #expect(PracticeVerbTypeSection.offeredGroups(playableTypes: shipped)
             == [.salim, .mudaaf, .mithal, .ajwaf, .naqis])
         #expect(PracticeVerbTypeSection.heldBackGroups(playableTypes: shipped) == [.mahmuz, .lafif])
-        #expect(PracticeWording.arriveLater(PracticeVerbTypeSection.heldBackGroups(playableTypes: shipped))
+        #expect(PracticeVerbTypeSection.arriveLaterSentence(playableTypes: shipped)
             == "Hamzated and lafīf verbs arrive in a later version.")
     }
 
@@ -33,6 +33,14 @@ struct PracticeVerbTypeSectionTests {
         #expect(PracticeVerbTypeSection.offeredGroups(playableTypes: released)
             == [.salim, .mahmuz, .mudaaf, .mithal, .ajwaf, .naqis])
         #expect(PracticeVerbTypeSection.heldBackGroups(playableTypes: released) == [.lafif])
+        #expect(PracticeVerbTypeSection.arriveLaterSentence(playableTypes: released)
+            == "Lafīf verbs arrive in a later version.")
+    }
+
+    /// With every type playable, every group has a chip and there is no sentence.
+    @Test func everyGroupPlayableHasNoSentence() {
+        #expect(PracticeVerbTypeSection.offeredGroups(playableTypes: VerbType.allCases) == VerbTypeGroup.allCases)
+        #expect(PracticeVerbTypeSection.arriveLaterSentence(playableTypes: VerbType.allCases) == nil)
     }
 
     /// One playable type is enough for its group's chip.

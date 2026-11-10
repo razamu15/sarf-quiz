@@ -26,7 +26,7 @@ struct PracticeVerbTypeSection: View {
                     Chip(chips[index].label, isSelected: chips[index].isSelected, action: chips[index].action)
                 }
             }
-            Hint(PracticeWording.arriveLater(Self.heldBackGroups(playableTypes: playableTypes)))
+            Hint(Self.arriveLaterSentence(playableTypes: playableTypes))
         }
     }
 
@@ -46,10 +46,20 @@ struct PracticeVerbTypeSection: View {
     ///
     ///     as shipped   mahmuz, lafif
     ///
-    /// Used by: the body, for the sentence under the row; PracticeVerbTypeSectionTests.
+    /// Used by: arriveLaterSentence(playableTypes:); PracticeVerbTypeSectionTests.
     static func heldBackGroups(playableTypes: [VerbType]) -> [VerbTypeGroup] {
         let offered = offeredGroups(playableTypes: playableTypes)
         return VerbTypeGroup.allCases.filter { !offered.contains($0) }
+    }
+
+    /// The sentence under the row, naming the groups that get no chip; nil when
+    /// every group can be played.
+    ///
+    ///     as shipped   Hamzated and lafīf verbs arrive in a later version.
+    ///
+    /// Used by: the body; PracticeVerbTypeSectionTests.
+    static func arriveLaterSentence(playableTypes: [VerbType]) -> String? {
+        PracticeWording.arriveLater(heldBackGroups(playableTypes: playableTypes))
     }
 
     /// A chip for each offered group: the glossary's name and Arabic, picked when
