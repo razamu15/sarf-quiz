@@ -1,0 +1,52 @@
+// The quiz cover's one view: the Quiz screen or Results, as the cover's page says.
+
+import SarfCore
+import SarfQuiz
+import SwiftUI
+
+// CHOICE: it is handed the lexicon and the conjugation service beside the cover, for
+// the Full table peek's model, which the Quiz screen makes when the peek opens.
+// CHOICE: the two pages cross-fade in 260ms; reduced motion drops it.
+/// The quiz cover's one view: the Quiz screen while the run goes on, Results once
+/// it has ended. Each run's page has its own identity, so a replay starts with a
+/// fresh Quiz screen and model.
+///
+///     quiz(A)      QuizScreen of A
+///     results(A)   Results of A
+///     quiz(B)      a new QuizScreen, of the replay B
+///
+/// Used by: RootView's full-screen cover.
+struct QuizCoverScreen: View {
+    let cover: QuizCover
+    let lexicon: LexiconService
+    let conjugation: ConjugationService
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            switch cover.page {
+            case .quiz(let run):
+                QuizScreen(run: run, finish: cover.finish, quit: cover.quit,
+                           lexicon: lexicon, conjugation: conjugation)
+                    .id(ObjectIdentifier(run))
+                    .transition(.opacity)
+            case .results(let run):
+                // FUTURE FIX, Results: the Results screen replaces this stand-in.
+                ResultsPagePlaceholder(score: run.score, done: cover.close)
+                    .id(ObjectIdentifier(run))
+                    .transition(.opacity)
+            }
+        }
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.26), value: isOnResults)
+    }
+
+    /// Whether Results is up. Every page change flips it: the quiz only ever gives
+    /// way to Results, and Results only to a new run's quiz.
+    private var isOnResults: Bool {
+        switch cover.page {
+        case .quiz:    return false
+        case .results: return true
+        }
+    }
+}
