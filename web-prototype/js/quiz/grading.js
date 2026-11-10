@@ -28,11 +28,24 @@ const nowISO = () => new Date().toISOString();
  * correct option plus a wrong one. When one written form serves several
  * pronouns, all of them must be picked — the ambiguity is the lesson (D-20).
  *
- * ONE rule, and a parse card applies it once per axis row. That is what keeps
- * `parse` from being a third way to judge an answer.
+ * ONE rule, and a parse card applies it to every many-pick row. That is what
+ * keeps `parse` from being a third way to judge an answer.
  */
 const matches = (given, expected) =>
   given.length === expected.length && given.every((v) => expected.includes(v));
+
+/**
+ * How a parse row's picks are judged, by the pick the row declares. A tap on
+ * a one-pick row replaces its pick, so its one pick is right when it is any
+ * right chip: يُكْتَبُ is Form I's and Form IV's present passive alike, and
+ * either answers its Form row. A many-pick row must match its set.
+ *
+ * Used by: judgeRow().
+ */
+const ROW_JUDGES = {
+  one: (given, expected) => given.length === 1 && expected.includes(given[0]),
+  many: matches,
+};
 
 /**
  * One axis row of a parse card, judged. 🔒 D-77.
@@ -41,12 +54,16 @@ const matches = (given, expected) =>
  * has, so tipsFor()'s helpers — wanted(), picked(), confused() — and all 29
  * tips' `when` clauses work on a part without a single content change.
  */
-const judgeRow = (row, picked) => ({
-  axis: row.axis,
-  given: [...picked],
-  expected: [...row.correct],
-  correct: matches(picked, row.correct),
-});
+const judgeRow = (row, picked) => {
+  const judge = ROW_JUDGES[row.select];
+  if (!judge) throw new Error(`grade: the ${row.axis} row must declare one pick or many, not ${row.select}`);
+  return {
+    axis: row.axis,
+    given: [...picked],
+    expected: [...row.correct],
+    correct: judge(picked, row.correct),
+  };
+};
 
 /**
  * @param  {object} question  the Question that was asked

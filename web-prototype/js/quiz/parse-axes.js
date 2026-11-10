@@ -83,7 +83,15 @@ export const PARSE_AXES = [
     // axis existed (PARSE_CARD_PLAN F9). It is the reader it was missing.
     options: (pool) => [...pool.varies.forms]
       .map((f) => chip(f, f, FORM_NAMES[f].name)),
-    correctKeys: (pool, drawn) => [drawn.spec.formId],
+    /**
+     * Every form the card offers that writes this cell alike. Almost always
+     * the drawn form alone; but Form I's and Form IV's present passive are one
+     * word — يُكْتَبُ is كتب in both — so both are right, and the row stays
+     * one-pick: either chip answers it.
+     */
+    correctKeys: (pool, drawn) => [...pool.varies.forms].filter(
+      (f) => conjugate({ ...drawn.spec, formId: f }, drawn.slot) === drawn.word,
+    ),
   },
 
   // -- tense ----------------------------------------------------------------

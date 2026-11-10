@@ -667,6 +667,45 @@ check(availableCharts(qala, 'I').length === 9,
     'and it is the voice the word was drawn in');
 }
 
+// A word written alike in two forms marks BOTH forms correct, and the Form row
+// stays one-pick, so either chip alone answers it. Form I's and Form IV's
+// present passive are one word: يُكْتَبُ is كتب in both. Only forms the card
+// offers count, and a word whose forms differ keeps its own alone.
+{
+  const iAndIv = poolOf({
+    quizType: 'identify', tenses: ['mudari'], voices: ['malum', 'majhul'],
+    moods: ['raf'], forms: ['I', 'IV'], types: ['salim'],
+  });
+  const iAndIi = poolOf({
+    quizType: 'identify', tenses: ['mudari'], voices: ['malum', 'majhul'],
+    moods: ['raf'], forms: ['I', 'II'], types: ['salim'],
+  });
+  const formAxis = axisById('form');
+  const drawnAs = (formId, voice) => {
+    const spec = { root: kataba, formId, tense: 'mudari', voice, mood: 'raf' };
+    return { spec, slot: '3ms', word: conjugateSpec(spec, '3ms') };
+  };
+  const yuktabu = drawnAs('I', 'majhul');
+  const bothForms = formAxis.correctKeys(iAndIv, yuktabu);
+  check(yuktabu.word === 'يُكْتَبُ' && bothForms.length === 2 && bothForms.includes('I') && bothForms.includes('IV'),
+    'يُكْتَبُ is Form I and Form IV alike, so both forms are correct');
+  const yuktabuFromIv = drawnAs('IV', 'majhul');
+  check(yuktabuFromIv.word === yuktabu.word && formAxis.correctKeys(iAndIv, yuktabuFromIv).join() === bothForms.join(),
+    'and so whichever of the two forms it was drawn from');
+  check(formAxis.correctKeys(iAndIi, yuktabu).join() === 'I',
+    'only the forms the card offers count: with I and II, يُكْتَبُ is Form I alone');
+  check(formAxis.correctKeys(iAndIv, drawnAs('I', 'malum')).join() === 'I',
+    'يَكْتُبُ is spelt differently in Form IV, so it keeps Form I alone');
+  check(formAxis.select === 'one', 'the Form row stays one-pick');
+
+  const formRow = { axis: 'form', select: 'one', options: formAxis.options(iAndIv), correct: bothForms };
+  const card = { response: { mode: 'parse', axes: [formRow] } };
+  check(grade(card, { form: ['IV'] }).parts[0].correct && grade(card, { form: ['I'] }).parts[0].correct,
+    'either form alone grades the Form row right');
+  check(!grade(card, { form: ['I', 'IV'] }).parts[0].correct,
+    'and both at once is no answer: a one-pick row takes one chip');
+}
+
 // The iʿrāb row's mabnī chip — 🔒 D-75. Four cells in ten take no iʿrāb at all,
 // and before the parse card those cells simply could not be asked about.
 {
@@ -2041,6 +2080,14 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   };
 
   /**
+   * A parse card answered right, as the screen can send it: a one-pick row
+   * takes its first right chip (يُكْتَبُ's Form row is I and IV alike), a
+   * many-pick row every right chip.
+   */
+  const rightPicks = (q) => Object.fromEntries(q.response.axes.map(
+    (r) => [r.axis, r.select === 'one' ? r.correct.slice(0, 1) : [...r.correct]]));
+
+  /**
    * Every JUDGEMENT one question can produce by being answered wrongly.
    *
    * A parse card yields one per axis per wrong option: the card is asked five
@@ -2050,7 +2097,7 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
    */
   const wrongJudgements = (q) => {
     if (q.response.mode === 'parse') {
-      const right = Object.fromEntries(q.response.axes.map((r) => [r.axis, [...r.correct]]));
+      const right = rightPicks(q);
       const out = [];
       for (const row of q.response.axes) {
         for (const o of row.options) {
@@ -2089,7 +2136,7 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   /** Everything a fully-correct answer produces — an Answer, or its five parts. */
   const rightJudgements = (q) => {
     if (q.response.mode === 'parse') {
-      const a = grade(q, Object.fromEntries(q.response.axes.map((r) => [r.axis, [...r.correct]])));
+      const a = grade(q, rightPicks(q));
       return [a, ...a.parts];
     }
     return [grade(q, q.response.mode === 'choice'

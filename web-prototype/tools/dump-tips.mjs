@@ -145,7 +145,11 @@ function typedWrongs(accepted) {
 function submissionsOf(q) {
   if (q.response.mode === 'parse') {
     const rows = q.response.axes;
-    const right = Object.fromEntries(rows.map((r) => [r.axis, [...r.correct]]));
+    // A one-row is answered right with one chip: يُكْتَبُ's Form row is I and IV
+    // alike, and the screen sends one of them.
+    const right = Object.fromEntries(rows.map((r) => [
+      r.axis, r.select === 'one' ? r.correct.slice(0, 1) : [...r.correct],
+    ]));
     const wrongKeys = (row) => row.options.map((o) => o.valueKey).filter((k) => !row.correct.includes(k));
     const out = [];
     for (const row of rows) {
