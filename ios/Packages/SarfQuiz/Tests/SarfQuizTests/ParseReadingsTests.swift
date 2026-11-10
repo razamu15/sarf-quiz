@@ -103,6 +103,35 @@ struct ParseReadingsTests {
         #expect(parseReadings(of: tansuru, rows: [], in: pool) == ["she helps / will help"])
     }
 
+    /// A right chip naming a cell spelt differently adds no reading: هُوَ's cell
+    /// is يَنْصُرُ, so a doer row with هُوَ ✓ and هِيَ ✓ reads تَنْصُرُ as she alone.
+    /// No row a rule builds does this; the readings check the spelling all the same.
+    @Test func aChipNamingACellSpeltDifferentlyAddsNoReading() throws {
+        let tansuru = try drawn("نصر", .i, .mudari, .malum, .raf, .p3fs)
+        let pool = WordPool(plan: firstOpen, lexicon: lexicon, conjugation: conjugation)
+        let doer = AxisRow(axis: .doer, selectionRule: .many, options: [
+            AnswerOption(key: .pronounSlot(.p3ms), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .pronounSlot(.p3fs), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        #expect(parseReadings(of: tansuru, rows: [doer], in: pool) == ["she helps / will help"])
+    }
+
+    /// The Form row's right chips are read like any other row's: يُكْتَبُ is
+    /// spelt alike in Forms I and IV, so a Form row with both ✓ reads both.
+    /// The Form rule marks only the drawn form; this hands the row in.
+    @Test func everyRightFormChipIsRead() throws {
+        let yuktabu = try drawn("كتب", .i, .mudari, .majhul, .raf, .p3ms)
+        let pool = WordPool(plan: parsePlan(tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf],
+                                            forms: [.i, .iv], verbTypes: [.salim]),
+                            lexicon: lexicon, conjugation: conjugation)
+        let form = AxisRow(axis: .form, selectionRule: .one, options: [
+            AnswerOption(key: .form(.i), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .form(.iv), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        #expect(parseReadings(of: yuktabu, rows: [form], in: pool)
+            == ["he is being written / will be written", "he is being dictated to / will be dictated to"])
+    }
+
     /// تَنْصُرَا, manṣūb, collapses the doer three ways and the iʿrāb two: six
     /// readings, each once, the drawn one first.
     @Test func tansuraReadsEveryCellItsChipsName() throws {
@@ -126,5 +155,24 @@ struct ParseReadingsTests {
     @Test func aMabniPresentReadsThroughItsDrawnChartsParticle() throws {
         let yansurna = try drawn("نصر", .i, .mudari, .malum, .nasb, .p3fp)
         #expect(try readings(of: yansurna, in: everyChart) == ["they (f, 3+) will not help"])
+    }
+
+    /// FUTURE FIX, mabnī reading: the mabnī chip keeps the drawn chart's mood for
+    /// every cell the card's chips name, not only the drawn one. يُكْتَبْنَ from the
+    /// manṣūb chart, with a Form row of I ✓ and IV ✓, reads "will not" in both.
+    @Test func aMabniChipKeepsTheDrawnChartsMoodForEveryCell() throws {
+        let yuktabna = try drawn("كتب", .i, .mudari, .majhul, .nasb, .p3fp)
+        let pool = WordPool(plan: parsePlan(tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
+                                            forms: [.i, .iv], verbTypes: [.salim]),
+                            lexicon: lexicon, conjugation: conjugation)
+        let form = AxisRow(axis: .form, selectionRule: .one, options: [
+            AnswerOption(key: .form(.i), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .form(.iv), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        let mood = AxisRow(axis: .mood, selectionRule: .many, options: [
+            AnswerOption(key: .irabState(.mabni), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        #expect(parseReadings(of: yuktabna, rows: [form, mood], in: pool)
+            == ["they (f, 3+) will not be written", "they (f, 3+) will not be dictated to"])
     }
 }
