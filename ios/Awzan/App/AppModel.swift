@@ -3,6 +3,7 @@
 
 import Observation
 import SarfCore
+import SarfQuiz
 
 /// Holds the one lexicon, the one conjugation service and the one `Settings`,
 /// and answers which verb types can be drilled.
