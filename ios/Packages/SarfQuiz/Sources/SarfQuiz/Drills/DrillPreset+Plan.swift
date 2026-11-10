@@ -3,6 +3,8 @@
 import SarfCore
 
 extension DrillPreset {
+    // CHOICE: internal, like the two properties below. Home asks a drill only for
+    // its plan, and reads the number of words off the plan's length.
     /// How many words a drill asks about, one parse card each.
     ///
     /// Used by: plan(playableTypes:), as the plan's length.
