@@ -245,7 +245,7 @@ struct HistoryRecorderTests {
 
     /// In a store that refuses every save, a run is still played to its end: every answer is graded and
     /// kept on the run, and it ends. Nothing is saved, and nothing is rolled back: the service's context
-    /// still holds all of it, for a later save to try again.
+    /// still holds all of it, its session's end included, for a later save to try again.
     @Test func aSaveThatFailsLeavesTheRunGoingOn() throws {
         let readOnly = try ReadOnlyHistory.make()
         let context = readOnly.container.mainContext
@@ -259,6 +259,8 @@ struct HistoryRecorderTests {
         #expect(try savedCounts(in: readOnly.container) == [0, 0, 0])
         // Nothing rolled back: the session, its ten answers and their forty rows wait in the context.
         #expect(context.insertedModelsArray.count == 1 + 10 + 40)
+        // The session's end was tried after the failed answers, so it waits there too.
+        #expect(context.insertedModelsArray.compactMap { $0 as? SavedSession }.map(\.endedAt) == [run.endedAt])
         try readOnly.remove()
     }
 }
