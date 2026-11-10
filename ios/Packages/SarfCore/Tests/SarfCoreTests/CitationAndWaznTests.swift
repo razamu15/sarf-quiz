@@ -27,6 +27,7 @@ struct CitationTests {
         let rig = try Rig(recognition: [.salim: "اِحْمَرَّ يَحْمَرُّ"])
         #expect(rig.service.citation(katab, form: .ix) == "اِحْمَرَّ يَحْمَرُّ")
         #expect(try rig.stub(.salim).calls == ["recognition"])
+        #expect(rig.allCalls == ["recognition"])
     }
 
     /// Only the sālim conjugator has Form IX stems.
