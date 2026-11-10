@@ -1,6 +1,7 @@
-// The parse rows' assertions from web-prototype/test/smoke.mjs, ported as they are: the doer, voice and iʿrāb rows.
+// The parse rows' assertions from web-prototype/test/smoke.mjs, ported as they are: the voice and iʿrāb rows.
 //
-// Each check keeps its smoke.mjs message. The JS reads a row's `correct`; here it is `correctKeys`.
+// Each check keeps its smoke.mjs message. The JS reads a row's `correct`; here it is `correctKeys`. Its check on the
+// doer row reads a drill's cards, so it is in DrillPresetPlanSmokeTests.
 
 import SarfCore
 import Testing
@@ -36,42 +37,6 @@ struct ParseAxisSmokeTests {
         var random = SeededRandomSource(seed: 0)
         return rule.row(for: DrawnWord(conjugationSpec: spec, slot: slot, word: word), in: pool, using: &random)
             .correctKeys
-    }
-
-    /// The doer ROW of a parse card must mark every matching pronoun correct, and
-    /// its options must carry value keys. The JS reads the rows of the sound-verbs
-    /// drill's five cards; here each card is a draw from that drill's pool, meeting
-    /// what its live rows need, and its doer row.
-    @Test func theDoerRowMarksEveryMatchingPronoun() throws {
-        // The sound-verbs drill: sālim and muḍāʿaf (mahmūz is not playable), Form I, past and present, maʿrūf, marfūʿ.
-        let drillPool = poolOf(tenses: [.madi, .mudari], voices: [.malum], moods: [.raf], forms: [.i],
-                               verbTypes: [.salim, .mudaaf])
-        let doerRule = try #require(ParseAxisRule.all.first { $0.axis == .doer })
-        let requirements = ParseAxisRule.all.filter { $0.liveRule.isLive(in: drillPool.contents) }
-            .compactMap(\.drawRequirement)
-        var random = SeededRandomSource(seed: 0)
-        var sawMulti = false
-        var allConsistent = true
-        var drill = 0
-        while drill < 40 && !sawMulti {
-            for _ in 0..<5 {
-                let drawn = try #require(drillPool.draw(meeting: requirements, using: &random))
-                let row = doerRule.row(for: drawn, in: drillPool, using: &random)
-                let consistent = row.correctKeys.allSatisfy { key in
-                    guard case .pronounSlot(let slot) = key else { return false }
-                    return conjugation.conjugate(drawn.conjugationSpec, slot: slot) == drawn.word
-                }
-                let everyOptionIsASlot = row.options.allSatisfy { option in
-                    if case .pronounSlot = option.key { return true }
-                    return false
-                }
-                allConsistent = allConsistent && consistent && row.correctKeys.count >= 1 && everyOptionIsASlot
-                if row.correctKeys.count > 1 { sawMulti = true }
-            }
-            drill += 1
-        }
-        #expect(allConsistent, "every doer correct option really conjugates to the shown word")
-        #expect(sawMulti, "multi-answer doer rows occur (identical forms become extra answers)")
     }
 
     /// Voice questions where both voices render the SAME word must mark BOTH

@@ -2,9 +2,9 @@
 //
 // Each check keeps its smoke.mjs message.
 //
-// CHOICE: smoke.mjs builds its cards through the quiz run (`buildQuiz`, `buildDrill`); here each card is the parse
-// entry's, asking relevance's live rows, from a seeded source. What the run adds, the count and the recent-question
-// window, is the run's to check. The drills are written out as pools.
+// CHOICE: smoke.mjs builds its cards through the quiz run (`buildQuiz`); here each card is the parse entry's, asking
+// relevance's live rows, from a seeded source. What the run adds, the count and the recent-question window, is the
+// run's to check. smoke.mjs's drill checks are in DrillPresetPlanSmokeTests, drawn from each drill's own plan.
 
 import Foundation
 import SarfCore
@@ -12,12 +12,6 @@ import Testing
 @testable import SarfQuiz
 
 private let answeredAt = Date(timeIntervalSince1970: 1_793_784_600)   // 2026-11-04 09:30 UTC
-
-/// The playable types under smoke.mjs's shipped gate: every type but mahmūz and lafīf.
-///
-/// Used by: the drill tests below.
-private let playableTypes: [VerbType] = [.salim, .mudaaf, .mithalWaw, .mithalYa, .ajwafWaw, .ajwafYa,
-                                         .naqisWaw, .naqisYa]
 
 @Suite("Parse cards, as smoke.mjs checks them")
 struct ParseQuestionSmokeTests {
@@ -206,37 +200,5 @@ struct ParseQuestionSmokeTests {
                 "and the rows that were right are still recorded right")
         #expect(rowJudgements(of: partial)?.first { $0.axis == oneOff.axis }?.picked == [badKey],
                 #"the wrong row remembers what was actually picked — "you said X, it is Y" needs it"#)
-    }
-
-    // MARK: Drill shape
-
-    /// N words, one card each. smoke.mjs's drills, written out as pools: past and
-    /// present, maʿrūf, marfūʿ, and each drill's verbs and forms.
-    @Test(arguments: [
-        ("salim", [VerbType.salim, .mudaaf], [VerbForm.i]),
-        ("mutall", [VerbType.mithalWaw, .mithalYa, .ajwafWaw, .ajwafYa, .naqisWaw, .naqisYa], [VerbForm.i]),
-        ("mazeed", playableTypes, VerbForm.allCases.filter { $0 != .i }),
-    ])
-    func aDrillIsFiveParseCards(preset: String, verbTypes: [VerbType], forms: [VerbForm]) throws {
-        let quiz = try cards(5, from: poolOf(tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                                             forms: Set(forms), verbTypes: Set(verbTypes)))
-        let shapeOk = quiz.count == 5 && quiz.allSatisfy { q in
-            guard case .word(_, let gloss) = q.prompt, let rows = parseRows(of: q) else { return false }
-            return !gloss.isEmpty && !q.feedback.readings.isEmpty && !q.wordSpec.rootKey.isEmpty
-                && !rows.isEmpty && rows.allSatisfy { !$0.correctKeys.isEmpty }
-        }
-        #expect(shapeOk, "drill \(preset): exactly 5 parse cards")
-        // A question has no tag to say which word of the drill it is.
-        #expect(quiz.allSatisfy { !Mirror(reflecting: $0).children.contains { $0.label == "tag" } },
-                "drill \(preset): no bundle tag — one word is one card (D-80)")
-    }
-
-    /// A mazīd drill on one form deals cards of that form alone.
-    @Test("mazeed drill", arguments: VerbForm.allCases.filter { $0 != .i && $0 != .ix })
-    func aMazidDrillOnOneFormDealsThatForm(form: VerbForm) throws {
-        let pool = poolOf(tenses: [.madi, .mudari], voices: [.malum], moods: [.raf], forms: [form],
-                          verbTypes: Set(playableTypes))
-        let quiz = try cards(5, from: pool)
-        #expect(quiz.count == 5 && quiz.allSatisfy { $0.wordSpec.form == form }, "mazeed drill \(form.rawValue)")
     }
 }

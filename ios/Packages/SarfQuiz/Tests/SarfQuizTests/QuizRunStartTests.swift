@@ -104,7 +104,7 @@ struct QuizRunStartTests {
 
     /// A drill is drawn like any set length, and never shows a word twice: over many drills, five words each.
     @Test func aDrillNeverShowsAWordTwice() throws {
-        let pool = try RunPools.walked(RunPools.drillPlan)
+        let pool = try RunPools.walked(RunPools.drillPlan())
         for seed in UInt64(0)..<200 {
             let run = try #require(drawnRun(from: pool, as: .preset(.salim), seed: seed))
             let words = run.questions.compactMap { question -> String? in

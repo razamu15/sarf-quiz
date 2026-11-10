@@ -25,13 +25,15 @@ enum RunPools {
         return WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
     }
 
-    /// A Home drill's shape: five parse cards of sound Form I verbs, past and
-    /// present active marfūʿ.
+    /// The Sound verbs drill's plan, as Home plans it under the shipped gate: five
+    /// parse cards of sālim and muḍāʿaf Form I verbs, past and present active marfūʿ.
     ///
     /// Used by: QuizRunStartTests (a drill never shows a word twice).
-    static let drillPlan = QuizPlan(
-        quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-        forms: [.i], verbTypes: [.salim, .mudaaf], length: .fixed(5))
+    static func drillPlan() throws -> QuizPlan {
+        let (lexicon, conjugation) = try bundled.get()
+        let playable = lexicon.availableTypes(gate: ContentGate(mahmuz: false, lafif: false), conjugation: conjugation)
+        return DrillPreset.salim.plan(playableTypes: playable)
+    }
 
     /// Practice's first-open plan asked another way: `quizType` over the same
     /// verbs and charts, of this length.
