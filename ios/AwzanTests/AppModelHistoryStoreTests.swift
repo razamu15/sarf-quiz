@@ -1,4 +1,4 @@
-// The app model's store of saved history: one store, kept on the device in `Application Support/default.store` and saved to, of history's first schema, and the store its history service saves into.
+// The app model's store of saved history: one store, kept on the device in `Application Support/default.store` and saved to, of history's first schema, the store its history service saves into, and a store that can't be opened stopping the startup.
 
 import Foundation
 import SarfCore
@@ -45,6 +45,22 @@ final class AppModelHistoryStoreTests {
         let configuration = try #require(model.historyContainer.configurations.first)
         #expect(configuration.url == URL.applicationSupportDirectory.appending(path: "default.store"))
         #expect(FileManager.default.fileExists(atPath: configuration.url.path(percentEncoded: false)))
+    }
+
+    /// A store that can't be opened stops the startup: loading the app model
+    /// throws, so the app shows its startup failure rather than keep no history.
+    @Test func aStoreThatCantBeOpenedStopsTheStartup() throws {
+        let folder = FileManager.default.temporaryDirectory
+            .appending(path: "AppModelHistoryStoreTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        // A file that is not a store, where the store should be.
+        let url = folder.appending(path: "history.store")
+        try Data("not a store".utf8).write(to: url)
+        #expect(throws: (any Error).self) {
+            try AppModel.load(settings: Settings(defaults: self.defaults),
+                              historyStore: ModelConfiguration(url: url, cloudKitDatabase: .none))
+        }
     }
 
     /// The store is of history's schema, version 1.0.0, with its three records.
