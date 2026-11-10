@@ -71,7 +71,7 @@ const EXPORT_SCRIPT = fileURLToPath(new URL('./export-content.mjs', import.meta.
 
 const J = JSON.stringify;
 
-/** How many times each line's question is made. */
+/** How many times each line's question is made. Used by: linesFor and the summary line below. */
 const DRAWS = 200;
 
 /**
@@ -101,7 +101,11 @@ const WIDEST_PLAN = quizPlan({
   forms: FORM_IDS, types: VERB_TYPE_IDS, count: 10,
 });
 
-/** Each question kind, by its category, and the JS maker that asks it. */
+/**
+ * Each question kind, by its category, and the JS maker that asks it.
+ *
+ * Used by: someMakerGivesUpOn and the questions list below.
+ */
 const MAKERS = [
   ['derivedPick', derivativePickQuestion],
   ['derivedKind', derivativeKindQuestion],
@@ -112,7 +116,7 @@ const MAKERS = [
  * A seeded source of numbers in [0, 1): mulberry32. The same seed gives the
  * same numbers on every run, so the file is the same on every run.
  *
- * Used by: lineFor below.
+ * Used by: linesFor and someMakerGivesUpOn below.
  */
 function seededRandom(seed) {
   let state = seed >>> 0;
@@ -130,7 +134,7 @@ function seededRandom(seed) {
  * of `count`, every later one is the seeded source's. Says whether the first
  * pick was asked for at all.
  *
- * Used by: lineFor below.
+ * Used by: linesFor and someMakerGivesUpOn below.
  */
 function withFirstPick(pick, count, next, make) {
   const real = Math.random;
@@ -147,7 +151,7 @@ function withFirstPick(pick, count, next, make) {
   }
 }
 
-/** The order wrong options are written in. Used by: lineFor below. */
+/** The order wrong options are written in. Used by: linesFor below. */
 const ORDER = {
   derivedPick: (a, b) => (a < b ? -1 : a > b ? 1 : 0),
   derivedKind: (a, b) => DERIVED_NOUN_TYPE_IDS.indexOf(a) - DERIVED_NOUN_TYPE_IDS.indexOf(b),
