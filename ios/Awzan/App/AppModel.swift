@@ -1,12 +1,13 @@
-// What the whole app shares: the verbs, the settings, the selected tab, and each
-// tab's own state.
+// What the whole app shares: the verbs, the settings, saved history, the selected
+// tab, and each tab's own state.
 
 import Observation
 import SarfCore
 import SarfQuiz
+import SwiftData
 
-/// Holds the one lexicon, the one conjugation service and the one `Settings`,
-/// and answers which verb types can be drilled.
+/// Holds the one lexicon, the one conjugation service, the one `Settings` and
+/// the one store of saved history, and answers which verb types can be drilled.
 ///
 ///     let model = try AppModel.load()
 ///     model.playableTypes        // sālim, muḍāʿaf, mithāl, ajwaf, nāqiṣ, until mahmūz is released
@@ -17,6 +18,13 @@ final class AppModel {
     let settings: Settings
     let lexicon: LexiconService
     let conjugation: ConjugationService
+
+    /// The one store of saved history, kept on this device only. Held for as
+    /// long as the app runs, since the history service's context needs it.
+    let historyContainer: ModelContainer
+
+    /// The one writer of saved history. Each quiz run's recorder saves through it.
+    let history: HistoryService
 
     /// The Tables tab's choices. They last as long as the app is open.
     let tables: TablesModel
@@ -32,10 +40,13 @@ final class AppModel {
     /// one up; the cover takes itself down, at Done or Quit.
     var quizCover: QuizCover?
 
-    private init(settings: Settings, lexicon: LexiconService, conjugation: ConjugationService) {
+    private init(settings: Settings, lexicon: LexiconService, conjugation: ConjugationService,
+                 historyContainer: ModelContainer) {
         self.settings = settings
         self.lexicon = lexicon
         self.conjugation = conjugation
+        self.historyContainer = historyContainer
+        history = HistoryService(context: historyContainer.mainContext)
         tables = TablesModel(lexicon: lexicon, conjugation: conjugation) {
             Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation)
         }
@@ -47,9 +58,10 @@ final class AppModel {
             recount: counter.recount)
     }
 
-    /// Loads the lexicon, then the conjugation service, from what is bundled.
-    /// Fails if either file is wrong, or if the service's corpus was not made
-    /// from the lexicon.
+    /// Loads the lexicon, then the conjugation service, from what is bundled,
+    /// and opens the store of saved history. Fails if either file is wrong, if
+    /// the service's corpus was not made from the lexicon, or if the store can't
+    /// be opened.
     ///
     /// Takes about 0.15 s (a debug build), on the main thread, before the first
     /// screen, and about 7 ms more for the Practice tab's first count.
@@ -57,7 +69,13 @@ final class AppModel {
     static func load(settings: Settings = Settings()) throws -> AppModel {
         let lexicon = try LexiconService.load()
         let conjugation = try ConjugationService.load()
-        return AppModel(settings: settings, lexicon: lexicon, conjugation: conjugation)
+        // CHOICE: the store says it is never synced, though with no iCloud
+        // entitlement it couldn't be. A store that can't be opened stops the
+        // startup, as a broken lexicon does, rather than show no history.
+        let historyContainer = try ModelContainer(for: Schema(versionedSchema: HistorySchemaV1.self),
+                                                  configurations: ModelConfiguration(cloudKitDatabase: .none))
+        return AppModel(settings: settings, lexicon: lexicon, conjugation: conjugation,
+                        historyContainer: historyContainer)
     }
 
     /// The verb types a student can drill: stocked in the lexicon, with an
