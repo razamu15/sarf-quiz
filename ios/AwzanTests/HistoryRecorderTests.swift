@@ -259,7 +259,7 @@ struct HistoryRecorderTests {
         #expect(try savedCounts(in: readOnly.container) == [0, 0, 0])
         // Nothing rolled back: the session, its ten answers and their forty rows wait in the context.
         #expect(context.insertedModelsArray.count == 1 + 10 + 40)
-        // The session's end was tried after the failed answers, so it waits there too.
+        // The session's end was set after the failed answers, so it waits there too.
         #expect(context.insertedModelsArray.compactMap { $0 as? SavedSession }.map(\.endedAt) == [run.endedAt])
         try readOnly.remove()
     }
