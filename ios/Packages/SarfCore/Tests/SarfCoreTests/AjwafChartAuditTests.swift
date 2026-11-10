@@ -25,7 +25,8 @@ extension ChartAudit {
         let mergeRoots = try AjwafRecordedDecision.mergedTaaForms.keys.sorted().map {
             try #require(lexicon.root(forKey: $0), "\($0)")
         }
-        // The fatḥa-ʿayn command is in every bāb aa root, not only خوف (نَمْ نَلْ).
+        // CHOICE: every other bāb aa root is found by rule, because the fatḥa-ʿayn
+        // command is in all of them, not only خوف (نَمْ نَلْ).
         let fathaAynRoots = lexicon.roots
             .filter { $0.verbType.group == .ajwaf && $0.bab(for: .i) == .aa && !ajwafBabRoots.contains($0.key) }
             .sorted { $0.key < $1.key }
@@ -100,8 +101,9 @@ extension ChartAudit {
         let salim = SalimConjugator()
         func cell(_ shape: ChartShape, _ slot: PronounSlot) -> String? {
             let spec = ConjugationSpec(root: root, form: form, shape: shape)
-            // A chart the root doesn't have (قول X has no passive), or a row the
-            // chart doesn't have, is blank: sālim is not asked.
+            // CHOICE: a chart the root doesn't have (قول X has no passive), or a row the
+            // chart doesn't have, is blank: sālim is not asked. A cell only sālim fills
+            // says "no word".
             guard service.chartExists(spec), shape.tense.slots.contains(slot) else { return nil }
             let word = service.conjugate(spec, slot: slot)
             let decision = AjwafRecordedDecision.of(root, form, shape, slot)
