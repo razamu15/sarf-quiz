@@ -187,22 +187,83 @@ made separately: the six parity tests and `everyCellMatchesTheCorpus` compare ev
 
 ## Checker found
 
-*Checker, first pass, at `9ddca56`. `git status --short` was empty before the first break and is empty after the
-last.*
+### Recheck 1, at `468dc89`
+
+*`git status --short` was empty before the first break and is empty after the last. Scratch:
+`$TMPDIR/sprint-r3b-checker/r1/`.*
+
+**Verdict: one more one-line test, then it merges.** All three first-pass findings are fixed, and J8 now fails
+smoke. I made three new breaks one part over, in both engines. Five of the six are caught. The sixth, N3, passes every
+JS check, and Swift catches it. It is the same kind of gap as finding 1, at the last letter instead of inside the
+word (finding 4).
+
+| # | how bad | where | what | final state |
+|---|---|---|---|---|
+| 1 | medium | `smoke.mjs:1366–1367` | The kasra row is in: `seatHamzas('مَجِيءِهِ')` → `مَجِيئِهِ`, the Swift test's input (`3370e17`). J8 re-made now fails it: 506 passed, 1 failed, "and so does a kasra one — got مَجِيءِهِ". | **fixed** |
+| 2 | low | `hamza-seating.js:17–21` | `Called by:` names all three conjugators, and the `FUTURE FIX` is gone (`7a56298`, doc lines only). `grep seatHamzas` finds exactly those three callers, each from `conjugate()` and `derivedNoun()`. The owner's question 3 is answered by the fix; it was my recommendation. | **fixed** |
+| 3 | low | the card, *Proof*, "Between commits" | It now says smoke is green at `045df49`, and that `export-content --check` and `dump-derived-nouns-as-if-in-form --check` say *Regenerate*. | **fixed** |
+| 4 | medium | `smoke.mjs:1368–1370` | **Gate 2: a break nothing catches.** The JS pins only a last hamza with no vowel after a long ī (تَبْرِيء). Break N3 keeps ئ on a last hamza with a ḍamma or fatḥa ending. It leaves smoke at 507 passed and every `--check` up to date. Swift fails it twice: يَجِيءُ in `aCarrierThatRepeatsTheLongVowelIsDropped`, and يَجِيءَ in `aLastHamzaAfterALongIIsBare`. So the twins can drift on this row. يَجِيءُ is the card's own example of the rule. Fix: one smoke check, `seatHamzas('يَجِيءُ')` → `يَجِيءُ`, beside تَبْرِيء, and `يَجِيءَ` too if you want both of Swift's rows. Owner question 1 doesn't affect it, because both readings leave a last hamza bare. | **open** |
+| 5 | low | `hamza-seating.js:18–19` | "the last two for their roots with a hamza radical" reads as if mithāl and nāqiṣ call the pass only for يءس and أدي. They call it on every word (`mithal-conjugator.js:215, :234`, `naqis-conjugator.js:372, :391`), and it changes only those roots' words. Swift's header says "on every word and derived noun they build". Optional: fold the wording into the fix round. | open (optional) |
+
+**Breaks, recheck 1.** Each was made alone, run, and then copied back from a saved original, and each time the diff
+was checked to be empty.
+
+| # | break | caught by |
+|---|---|---|
+| J8 | JS `keepsYaSeat` with `&& own !== KASRA` (re-made) | smoke: "and so does a kasra one". **Caught now.** |
+| N1 | JS: a wāw seat inside the word is kept too (`carrier === 'ئ' \|\| carrier === 'ؤ'`) | `export-content --check` and `dump-derived-nouns-as-if-in-form --check`: 43 يءس IV cells move (مُوءَس → مُوؤَس, the jussive passive تُوءَسْ → تُوؤَسْ …). Smoke itself doesn't fail. |
+| N2 | JS: a sākin yāʾ in front counts as a long ī (the līn case, owner question 2) | smoke: "يَيْأَسُ, not يَيْئَسُ"; `export-content --check` |
+| **N3** | **JS: a last hamza with a ḍamma or fatḥa ending keeps ئ** | **nothing: finding 4** |
+| N1s | Swift, the same as N1 | `theLongVowelVotesWithItsHaraka` (مُرُوءَة), `everyMithalRootFormMatchesTheCorpus`, `everyCellMatchesTheCorpus`, both corpus-seating tests, `theMithalAuditIsWhatTheEngineMakes`, `aTypeOnItsEngineGivesTheMadeUpRootsNoun`, `theEngineTriedAnswersItsGroupAndNothingElseChanges` |
+| N2s | Swift, the same as N2 | `aMarkedLetterIsNotALongVowel`, `yaisaSeatsItsHamza`, `aLastHamzaReadsOnlyTheLetterBeforeIt`, mithāl parity, `everyCellMatchesTheCorpus`, `everyChartWordIsAlreadySeated`, the mithāl audit |
+| N3s | Swift, the same as N3 | `aCarrierThatRepeatsTheLongVowelIsDropped`, `aLastHamzaAfterALongIIsBare` |
+
+7 breaks: 6 caught, 1 not (N3). Every first-pass break other than J8 was caught then, and the fix round changed
+neither engine's code, so I didn't re-make them.
+
+**The gates, re-run at `468dc89`.**
+
+- JS smoke: **507 passed, 0 failed** (v1-parity 112). `export-content.mjs --check`: up to date. All five
+  `dump-*.mjs --check`: up to date.
+- Parity snapshot (my first-pass script): 76,616 lines. **0 changed** against my first-pass after dump, and
+  exactly the 8 cells against the base.
+- SarfCore: **463 tests in 91 suites** passed, 1 known issue. Every "against the corpus" suite passes, and so does
+  `everyCellMatchesTheCorpus`. SarfQuiz: **451 tests in 71 suites**, 1 known issue. App (`agent-app-test.sh`):
+  **523 tests in 79 suites**, `TEST SUCCEEDED`. Chart audits (`AWZAN_WRITE_AUDIT=1`): 16 tests in 6 suites, nothing
+  rewritten.
+- `unit-files.sh <worktree> 5e54cc3`: the same files as the first pass. The fix round's commits touch one file each:
+  `3370e17` smoke.mjs, `7a56298` the JS header, `468dc89` the card. The writer left *Checker found* untouched.
+- The card matches the diff: smoke at 507, and the line counts 172, 2170, 214, 249 and 1186. Its claim that the
+  only lexicon roots with a hamza radical are the 15 mahmūz ones, يءس and أدي, holds (`grep` over `lexicon/roots/`).
+
+**Checklist, recheck 1:** 19 and 20 (the header is consistent now, and it has no history; see finding 5 for one
+phrase), 22 (the smoke `CHOICE:` now says "ḍamma or kasra"), 25 (finding 4), 27 and 28 (one file per commit, all on
+the list).
+
+**Questions for the owner**, unchanged from the first pass plus one:
+
+1. *Needs the owner* 1, how far D17 reaches: wider (built) or fatḥa only. Recommend wider.
+2. *Needs the owner* 2, the līn yāʾ: keep يَيْأَسُ on an alif. Recommend keeping the alif.
+3. New: finding 4. Either a second fix round for one smoke check (recommended, a couple of minutes), or merge now
+   with N3 named under *Not checked*.
+
+### First pass, at `9ddca56`
+
+*`git status --short` was empty before the first break and is empty after the last.*
 
 **Verdict: one fix, then it merges.** The fix does what D17 asks, in both engines, and only the eight cells move.
 One break in the JS goes uncaught (finding 1). It is a one-line test, and what it pins depends on the owner's answer
 to *Needs the owner* 1.
 
-### Findings
+#### Findings
 
 | # | how bad | where | what | state |
 |---|---|---|---|---|
-| 1 | medium | `smoke.mjs:1362–1365` | **Gate 2: a break nothing catches.** Making the JS drop the yāʾ seat for a kasra hamza (`&& own !== KASRA`) leaves smoke at 506 passed and every `--check` up to date. The JS pins the ḍamma case (يَجِيئُونَ) but not the kasra case. Swift pins both (`مَجِيئِهِ` in `aDammaOrKasraHamzaKeepsItsYaSeatAfterALongI`), so the twins can drift on this row. Fix: one smoke check, `seatHamzas('مَجِيءِهِ')` → `مَجِيئِهِ`, beside the ḍamma one. If the owner picks fatḥa only, both checks flip instead. | open |
-| 2 | low | `hamza-seating.js:17–22` | The header still says "Nothing else calls it and nothing else should". The new `FUTURE FIX` two lines below says two more conjugators call it. So the file contradicts itself. The file is on the brief's list, and fixing the `Called by:` line is a one-line doc change (checklist 19). The card lists this as a choice to veto. I'd fix it now and drop the `FUTURE FIX`. | open (the owner's call) |
-| 3 | low | the card, *Proof*, "Between commits" | "The JS commit `045df49` is green by itself" is true for smoke only. At `045df49`, `export-content.mjs --check` and `dump-derived-nouns-as-if-in-form.mjs --check` both say *Regenerate*. That is expected, because the brief puts the corpus in the `wiring:` commit, but the line should say "smoke is green". | open |
+| 1 | medium | `smoke.mjs:1362–1365` | **Gate 2: a break nothing catches.** Making the JS drop the yāʾ seat for a kasra hamza (`&& own !== KASRA`) leaves smoke at 506 passed and every `--check` up to date. The JS pins the ḍamma case (يَجِيئُونَ) but not the kasra case. Swift pins both (`مَجِيئِهِ` in `aDammaOrKasraHamzaKeepsItsYaSeatAfterALongI`), so the twins can drift on this row. Fix: one smoke check, `seatHamzas('مَجِيءِهِ')` → `مَجِيئِهِ`, beside the ḍamma one. If the owner picks fatḥa only, both checks flip instead. | fixed (recheck 1) |
+| 2 | low | `hamza-seating.js:17–22` | The header still says "Nothing else calls it and nothing else should". The new `FUTURE FIX` two lines below says two more conjugators call it. So the file contradicts itself. The file is on the brief's list, and fixing the `Called by:` line is a one-line doc change (checklist 19). The card lists this as a choice to veto. I'd fix it now and drop the `FUTURE FIX`. | fixed (recheck 1) |
+| 3 | low | the card, *Proof*, "Between commits" | "The JS commit `045df49` is green by itself" is true for smoke only. At `045df49`, `export-content.mjs --check` and `dump-derived-nouns-as-if-in-form.mjs --check` both say *Regenerate*. That is expected, because the brief puts the corpus in the `wiring:` commit, but the line should say "smoke is green". | fixed (recheck 1) |
 
-### The gates, re-run
+#### The gates, re-run
 
 - **JS smoke:** 506 passed, 0 failed. **`export-content.mjs --check`:** up to date (56,162 words, roots.json
   `sha256:893a17…`). **All five `dump-*.mjs --check`:** up to date.
@@ -225,7 +286,7 @@ to *Needs the owner* 1.
 - **Swift rows against the JS:** I ran every input in the three new Swift tests, and the يَيْأَسُ control, through
   the JS `seatHamzas`. All 15 match.
 
-### Deliberate breaks
+#### Deliberate breaks
 
 Each break was made alone, run, then copied back from a saved original, and the diff was checked empty.
 
@@ -253,7 +314,7 @@ Each break was made alone, run, then copied back from a saved original, and the 
 
 19 breaks: 18 caught, 1 not (J8).
 
-### Checklist, item by item
+#### Checklist, item by item
 
 - **Checked, nothing found:** 1, 2, 3 and 4 (no default, no nil stand-in; `keepsYaSeat` is read beside the shape
   test, which is what says the letter in front is a long ī). 6 (no authored data touched). 7, 8 and 10 (one
@@ -265,7 +326,7 @@ Each break was made alone, run, then copied back from a saved original, and the 
 - **Checked, finding:** 19 and 20 (finding 2: the JS `Called by:` contradicts itself). 25 (finding 1).
 - **Not applicable:** 5, 12, 13, 15, 17, 31, 32.
 
-### Against the spec and D17
+#### Against the spec and D17
 
 The eight new spellings are D17's own examples: اِيئَسْ and إِيئَاس, with اِيئَسَا، اِيئَسُوا، اِيئَسِي، اِيئَسْنَ and
 اِسْتِيئَاس by the same rule. The wider reading (any vowel, not only fatḥa) goes further than D17's words. It
