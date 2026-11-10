@@ -317,6 +317,15 @@ const check = (ok, label) => {
   if (ok) { pass++; } else { fail++; console.log(`FAIL: ${label}`); }
 };
 
+/**
+ * The message a call throws, or null if it returns.
+ *
+ * Used by: the parse checks, for a row grade() or parseQuestion() must refuse.
+ */
+const errorOf = (fn) => {
+  try { fn(); return null; } catch (e) { return e.message; }
+};
+
 // ---------------------------------------------------------------------------
 // The two seams every future conjugator will lean on.
 //
@@ -758,6 +767,13 @@ check(availableCharts(qala, 'I').length === 9,
   const nasarna = cardFor('madi', null, '3fp');
   check(nasarna.feedback.meaning === 'they (f, 3+) helped' && !nasarna.feedback.explanation.includes('مَبْنِيّ'),
     'nothing changes for the māḍī: its line names no iʿrāb');
+  // The row is asked only of a pool with two moods, so one offering no mood is a bug.
+  const mabniAlone = { ...moodAxis, options: (pool) => moodAxis.options(pool).filter((o) => o.valueKey === 'mabni') };
+  const spec = { root: byRoot('نصر'), formId: 'I', tense: 'mudari', voice: 'malum', mood: 'raf' };
+  const drawYansurna = () => ({ spec, slot: '3fp', word: conjugateSpec(spec, '3fp') });
+  check(errorOf(() => parseQuestion({ ...moodPool, draw: drawYansurna }, [mabniAlone]))
+    ?.includes('يَنْصُرْنَ is a mabnī present on an iʿrāb row that offers no mood'),
+  'a mabnī muḍāriʿ on an iʿrāb row that offers no mood throws');
 }
 
 // Drill shape: N words, ONE CARD EACH — 🔒 D-80. It used to be N words × the

@@ -70,7 +70,7 @@ export function parseQuestion(pool, axes) {
     identity: wordSpecOf(spec, slot),
     prompt: wordPrompt('Parse the word.', word, glossOf(spec)),
     response: parseResponse(rows),
-    feedback: feedbackOf(verbMeaning(readingSpec(spec, slot, rows), slot), explain(spec, slot, word, rows)),
+    feedback: feedbackOf(verbMeaning(readingSpec(spec, slot, word, rows), slot), explain(spec, slot, word, rows)),
   });
 }
 
@@ -88,10 +88,13 @@ const glossOf = (spec) => spec.root.forms[spec.formId]?.gloss ?? '';
  * CHOICE: with no iʿrāb row no chip names the other moods, so a mabnī muḍāriʿ
  * keeps its drawn chart's: يَنْصُرْنَ in a naṣb-only quiz is "will not help".
  */
-function readingSpec(spec, slot, rows) {
+function readingSpec(spec, slot, word, rows) {
   const moodRow = rows.find((r) => r.axis === 'mood');
   if (spec.tense !== 'mudari' || SEEGAH_TYPES.mudari[slot] !== 'mabni' || !moodRow) return spec;
   const offered = MOODS.filter((m) => moodRow.options.some((o) => o.valueKey === m));
+  // CHOICE: a row offering no mood throws rather than read the drawn chart's. The
+  // row is asked only of a pool with two moods or more, so this is a bug.
+  if (!offered.length) throw new Error(`parseQuestion: ${word} is a mabnī present on an iʿrāb row that offers no mood`);
   return { ...spec, mood: offered[0] };
 }
 
