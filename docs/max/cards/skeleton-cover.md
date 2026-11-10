@@ -244,13 +244,14 @@ listed here. Fix rounds 2 and 3 add no choice: their pins and the `Used by:` lin
 
 ## Checker found
 
-*By the checker. First pass at `36ccb62`, recheck 1 at `0b798ed`, recheck 2 at `065d981`, all 2026-11-10. I
-changed no code. Everything below is reported, not fixed.*
+*By the checker. First pass at `36ccb62`, recheck 1 at `0b798ed`, recheck 2 at `065d981`, recheck 3 at `19229fa`,
+all 2026-11-10. I changed no code. Everything below is reported, not fixed.*
 
-**Now, after recheck 2: not ready to merge.** Findings 1–5 and 7–9 are fixed, and 6 is answered. Nothing high or
-medium is open. But two of recheck 2's three new breaks pass every test, and *Not checked* doesn't name them
-(findings 10 and 11, both low). Each needs one test, or one line under *Not checked*. The next fix round is the third
-and last (D4). Recheck 2 is at the end of this section.
+**Now, after recheck 3, the last (D4): ready to merge.** Findings 1–5 and 7–11 are fixed, and 6 is answered. Nothing
+high or medium is open. One new low is open, finding 12: the reason the new observation test sets nil to nil isn't
+true, because an app test can put a real cover up today. It leaves no break uncaught. Two of recheck 3's three new
+breaks pass every test, and *Not checked* names both. Recheck 3 is at the end of this section, with what is still
+open at merge.
 
 **Status before the first break:** `git status --short` was empty. It was empty after every batch of breaks, and
 before this commit.
@@ -261,19 +262,20 @@ quiz-run page is untouched, as the brief says: changing it is s4-6-4-7's job.
 
 ### Findings
 
-| # | finding | severity | after recheck 1 | after recheck 2 |
-|---|---|---|---|---|
-| 1 | D23: the cover's three types are not yet in `SarfQuiz/Cover` | **high** | fixed | fixed |
-| 2 | gate 2: no test pins the intents', the starts' or `openQuiz`'s signatures; breaks 14–16 pass | medium | fixed | fixed |
-| 3 | the `closeCover` `CHOICE:` has no row under *Choices to veto* and no decision on the page | low | fixed | fixed |
-| 4 | sections a and d disagree on question 5 | low | fixed | fixed |
-| 5 | `QuizCoverSamples`' `CHOICE:` depends on build order: "before the starts are written" | low | fixed | fixed |
-| 6 | a page commit lands after the `wiring:` commit | low | answered | answered |
-| 7 | recheck 1, gate 2: the drawing start's pin passes a start that never answers nil (break N1) | low | open | fixed |
-| 8 | recheck 1, gate 2: nothing pins `quizCover`'s setter (break N3) | low | open | fixed |
-| 9 | recheck 1, checklist 19: `starterKeepingNothing()`'s `Used by:` names a suite that doesn't call it | low | open | fixed |
-| 10 | recheck 2, gate 2: nothing pins that a cover always has a run (break B1) | low | — | open |
-| 11 | recheck 2, gate 2: nothing pins that `quizCover` is observed (break B3) | low | — | open |
+| # | finding | severity | after recheck 1 | after recheck 2 | after recheck 3, final |
+|---|---|---|---|---|---|
+| 1 | D23: the cover's three types are not yet in `SarfQuiz/Cover` | **high** | fixed | fixed | fixed |
+| 2 | gate 2: no test pins the intents', the starts' or `openQuiz`'s signatures; breaks 14–16 pass | medium | fixed | fixed | fixed |
+| 3 | the `closeCover` `CHOICE:` has no row under *Choices to veto* and no decision on the page | low | fixed | fixed | fixed |
+| 4 | sections a and d disagree on question 5 | low | fixed | fixed | fixed |
+| 5 | `QuizCoverSamples`' `CHOICE:` depends on build order: "before the starts are written" | low | fixed | fixed | fixed |
+| 6 | a page commit lands after the `wiring:` commit | low | answered | answered | answered |
+| 7 | recheck 1, gate 2: the drawing start's pin passes a start that never answers nil (break N1) | low | open | fixed | fixed |
+| 8 | recheck 1, gate 2: nothing pins `quizCover`'s setter (break N3) | low | open | fixed | fixed |
+| 9 | recheck 1, checklist 19: `starterKeepingNothing()`'s `Used by:` names a suite that doesn't call it | low | open | fixed | fixed |
+| 10 | recheck 2, gate 2: nothing pins that a cover always has a run (break B1) | low | — | open | fixed |
+| 11 | recheck 2, gate 2: nothing pins that `quizCover` is observed (break B3) | low | — | open | fixed |
+| 12 | recheck 3, checklist 20 and the card: "can't make a run" isn't true; an app test can put a real cover up today | low | — | — | **open** |
 
 **1. High: D23: the cover's three types are not yet in `SarfQuiz/Cover`.** D23 (2026-11-09) says
 `QuizCover`, `QuizCoverPage` and `QuizRunStarter` go in `SarfQuiz/Cover/`, with their tests in SarfQuiz's tests and
@@ -595,6 +597,83 @@ Commits `6b02a91` to `cc673ec`, then this card. I changed none of the checker's 
   sets it to nil, and expects the change. B3 now fails it. It sets nil to nil because the app's tests can't make a
   run yet; *Not checked* says so. The app has 527 tests.
 - `cc673ec` says in the page's section c what the two new pins catch.
+
+### Recheck 3, by the checker
+
+*At `19229fa`, 2026-11-10. This is the last check (D4). I changed no code. Scratch:
+`$TMPDIR/sprint-skeleton-cover/checker/recheck3/`, with `quiz-breaks.py`, `app-breaks.py`, `probe-real-cover.py`,
+and a log for each.*
+
+**Status:** `git status --short` was empty before the first break, after each batch, after the probe, and before
+this commit. HEAD stayed at `19229fa`.
+
+**Recheck 2's findings, each with its final state**
+
+| # | final state | what I checked |
+|---|---|---|
+| 10 | fixed | I made B1 again, and B1b, with `QuizCoverPage.run` and `QuizCover.run` both optional. B1 stops the build at `CoverPublicAccessTests.swift:22`, and B1b at `:21` and `:22`: "value of optional type 'QuizRun?' must be unwrapped to a value of type 'QuizRun'". The unbroken tree builds, and the cover's suites pass 19 of 19 with the 7 known issues, so the pin isn't too tight. |
+| 11 | fixed | I made B3 again, through `agent-app-test.sh -only-testing:AwzanTests/AppModelQuizTests`. `aChangeToTheCoverIsSeenByWhoeverReadIt` fails at `AppModelQuizTests.swift:47`: "Expectation failed: changed.withLock { $0 }". The other 3 pass. |
+
+**12. Low: the reason for nil to nil isn't true.** The new test's inline comment says "a test here can't make a run
+until the starts are written". *Not checked* says "The app's tests can't make a run: `QuizRun`'s init is internal to
+SarfQuiz". But the app's tests already reach SarfQuiz's internal inits: `SampleAnswers.swift` uses `@testable import
+SarfQuiz` (ledger row 51). I checked with a probe test, added to `AppModelQuizTests` and then removed
+(`probe-real-cover.py`). It walks the first-open pool, makes a `QuizRun` with its internal init and
+`SampleAnswers.parseCard()`, makes a cover through the public init, and sets `app.quizCover` from nil to that cover.
+It builds and the change is seen: 5 of 5 pass. So the test could put a real cover up today. Nil to nil still catches
+B3, so no break is left uncaught. But the comment and the card give a reason that is false, and "until the starts
+are written" goes out of date when S4.7 merges, as finding 5's line did. *Not checked* also leaves "a real cover
+going up is seen" to `AppModelOpenQuizTests`, but the page's section e describes that test as covering only the
+false case. To fix at merge: correct the comment and the *Not checked* line, or set a real cover in the test.
+
+**Gate 2, recheck 3: 6 breaks, one at a time, each put back.** The SarfQuiz breaks ran through `swift test --filter
+"QuizCover|QuizRunStarter|CoverPublicAccess"`, and all of them finished before any app build. The app break ran
+through `agent-app-test.sh -only-testing:AwzanTests/AppModelQuizTests` on the agents' simulator. After each break,
+every file it touched was written back from `git show HEAD:` and checked with `cmp`.
+
+| # | break | caught by |
+|---|---|---|
+| B1 | `QuizCover.run` answers `QuizRun?` (recheck 2's, made again) | build: `CoverPublicAccessTests.swift:22` |
+| B1b | `QuizCoverPage.run` and `QuizCover.run` both answer `QuizRun?` | build: `CoverPublicAccessTests.swift:21`, `:22` |
+| B3 | `quizCover` marked `@ObservationIgnored` (recheck 2's, made again) | `aChangeToTheCoverIsSeenByWhoeverReadIt`, `AppModelQuizTests.swift:47` |
+| C1 | `QuizCover.page` marked `@ObservationIgnored`, so the cover's screen would never see Results | **nothing**: 19 of 19 pass, with the 7 known issues. *Not checked* names it: "Whether a change to `page` tells a view that read it." No test can move `page` today: its setter is private, and every intent is a stub. |
+| C2 | `sameSetupAgain()` answers `Bool?`, so a failed replay might say nothing | build: `CoverPublicAccessTests.swift:36`, "value of optional type 'Bool?' must be unwrapped to a value of type 'Bool'" |
+| C3 | the cover keeps its first run beside the page, and `run` answers that | **nothing**: 19 of 19 pass, with the 7 known issues. The two differ only after a move, and *Not checked* says none of the cover's moves is tested. S4.13's replay test catches it if it reads `cover.run`, not only `cover.page`. |
+
+C1 is one step on from finding 11: the same kind of observation, on the cover's page instead of the app model's
+field. C2 and C3 are one step on from finding 10. C2 is a quiet optional on the replay's answer. In C3 the cover's run
+is read from somewhere other than its page, against `QuizCoverPage`'s `CHOICE:`. I did not add a third page case.
+The page's section e says the cover's screen switches on `cover.page` with no `default`, so S4.13's screen would stop
+building on it.
+
+**The gates, re-run at `19229fa`**
+
+- **App:** `agent-app-test.sh`: **527 tests in 80 suites passed**, `** TEST SUCCEEDED **`, as the card says. The one
+  compiler warning is the base's, `ChartPickersSection.swift:43`, compiled again after B3 touched `AppModel.swift`.
+  The other two `warning:` lines are `appintentsmetadataprocessor`'s.
+- **SarfQuiz:** **470 tests in 76 suites passed, with 8 known issues**. No `warning:` lines.
+- **SarfCore:** 460 tests in 91 suites passed, with 1 known issue.
+- **JS, not touched:** `smoke.mjs` 502 passed, 0 failed. `export-content.mjs --check` says up to date.
+- **Gate 6:** `unit-files.sh <worktree> 5e54cc3` lists the same files as at recheck 2, and only `AppModel.swift`
+  under `wiring:`. The net diff is still 14 files. Fix round 3 touched only `CoverPublicAccessTests`,
+  `AppModelQuizTests`, the page and the card.
+- **The card against the diff:** these match: 4 tests in `AppModelQuizTests` and 2 in `CoverPublicAccessTests`, the
+  build-stop and failure lines under *Proof* (`:21`, `:22`, `:47`), and "no new choice". No `CHOICE:` line was
+  added. Every fix-round commit ends with the `Co-Authored-By` line. The one claim that doesn't hold is finding 12's.
+
+**Checklist items checked:** 18 (the new first line of `AppModelQuizTests`), 19 and 20 (the new doc comments; finding
+12), 21 (the two new inline lines, one sentence each), 22 (no new choice), 24, 25 (C1 and C3, both named under *Not
+checked*), 27, 28 (no shared file this round), 29 (my app runs were on the agents' simulator), 31.
+
+**Not checked:** I did not build each fix-round commit on its own. The probe ran only on the unbroken tree, so I did
+not check that a real-cover test also catches B3.
+
+**Still open at merge.** Finding 12 (low): one comment and one *Not checked* line. Then the gaps *Not checked*
+already names, which pass every test today and wait for S4.12–4.13:
+- `openQuiz`'s stop for a cover already up has no exit test, because the app's tests run on the simulator.
+- No intent has a body, so no move of the cover is tested. That covers C3, `run` following the page across a move.
+- Nothing checks that a change to `page` is seen (C1).
+- The seven stop messages: each check is a known issue until the bodies are written.
 
 ## Wiring
 
