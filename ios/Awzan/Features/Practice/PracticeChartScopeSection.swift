@@ -14,7 +14,7 @@ import SwiftUI
 ///     Voice            maʿrūf   majhūl
 ///     2 of 9 charts in scope
 ///
-/// Used by: the previews below. Built for the Practice screen, which lays out the sections.
+/// Used by: PracticeScreen, which lays out the sections; the previews below.
 struct PracticeChartScopeSection: View {
     let model: PracticeModel
 

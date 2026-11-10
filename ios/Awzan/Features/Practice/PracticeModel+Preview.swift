@@ -11,7 +11,7 @@ extension PracticeModel {
     ///
     ///     .preview { draft, _ in draft.toggle(Tense.madi) }
     ///
-    /// Used by: the Practice section previews.
+    /// Used by: the Practice section and screen previews.
     static func preview(
         gate: ContentGate = ContentGate(mahmuz: false, lafif: false),
         _ change: (inout PlanDraft, _ playableTypes: [VerbType]) -> Void = { _, _ in }

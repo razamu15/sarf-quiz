@@ -12,7 +12,7 @@ import SwiftUI
 ///     Sound سَالِم   Doubled مُضَاعَف   Assimilated مِثَال   Hollow أَجْوَف   Defective نَاقِص
 ///     Hamzated and lafīf verbs arrive in a later version.
 ///
-/// Used by: the previews below. Built for the Practice screen, which lays out the sections.
+/// Used by: PracticeScreen, which lays out the sections; the previews below.
 struct PracticeVerbTypeSection: View {
     let model: PracticeModel
 

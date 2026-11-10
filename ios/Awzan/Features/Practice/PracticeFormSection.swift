@@ -9,7 +9,7 @@ import SwiftUI
 ///
 ///     I مُجَرَّد   II فَعَّلَ   III فَاعَلَ   …   VIII اِفْتَعَلَ   X اِسْتَفْعَلَ
 ///
-/// Used by: the previews below. Built for the Practice screen, which lays out the sections.
+/// Used by: PracticeScreen, which lays out the sections; the previews below.
 struct PracticeFormSection: View {
     let model: PracticeModel
 

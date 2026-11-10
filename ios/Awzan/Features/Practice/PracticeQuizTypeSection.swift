@@ -9,7 +9,7 @@ import SwiftUI
 ///     Parse the word     Write the word
 ///     Derived nouns      Match the meaning
 ///
-/// Used by: the previews below. Built for the Practice screen, which lays out the sections.
+/// Used by: PracticeScreen, which lays out the sections; the previews below.
 struct PracticeQuizTypeSection: View {
     let model: PracticeModel
 
