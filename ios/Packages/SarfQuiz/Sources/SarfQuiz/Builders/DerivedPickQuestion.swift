@@ -34,7 +34,7 @@ func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
                      isCorrect: false, governingParticle: nil)
     }
     let otherForms = VerbForm.allCases.filter { $0 != verb.form && verb.root.forms[$0] != nil }
-        .shuffled(using: &random)
+        .shuffledFromTheEnd(using: &random)
     let sameNounInOtherForms = otherForms.compactMap { form in
         pool.conjugation.derivedNoun(verb.root, form: form, type: noun.derivedNounType).map { word in
             AnswerOption(key: .word(word),

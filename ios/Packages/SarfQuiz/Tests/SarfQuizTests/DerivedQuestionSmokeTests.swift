@@ -114,4 +114,34 @@ struct DerivedQuestionSmokeTests {
             DerivedQuestionSamples.oneTapOptions(of: $0)?.filter(\.isCorrect).map(\.key) == [.derivedNounType(.masdar)]
         }, "its maṣdar, اِشْتِقَاق, has one right kind")
     }
+
+    /// The order a derived maker draws its random numbers in: its noun type from
+    /// the first, then the forms it picks from, shuffled from the last position
+    /// down, then the options. Handed the same numbers, it offers the same
+    /// options, which is what a replay of its numbers rests on. Each is handed ⅙,
+    /// so it picks the first of three noun types, the ism fāʿil, then ½ for every
+    /// shuffle.
+    @Test func theOrderAMakerDrawsItsNumbersIn() throws {
+        let firstOfThree: UInt32 = 0x2AAA_AAAB
+        let half: UInt32 = 0x8000_0001
+        let pool = samples.widestPool
+        /// Whether the question's right option and wrong options are these.
+        func offers(_ question: Question?, _ right: OptionKey, _ wrong: Set<OptionKey>) -> Bool {
+            guard let question, let options = DerivedQuestionSamples.oneTapOptions(of: question) else { return false }
+            return options.filter(\.isCorrect).map(\.key) == [right]
+                && Set(options.filter { !$0.isCorrect }.map(\.key)) == wrong && options.count == wrong.count + 1
+        }
+
+        var pickRandom = ReplayedRandomNumbers([firstOfThree] + Array(repeating: half, count: 6))
+        let pick = derivedPickQuestion(about: try samples.verb("خرج", .x, in: pool), in: pool, using: &pickRandom)
+        #expect(pickRandom.used == 7 && !pickRandom.ranOut
+                    && offers(pick, .word("مُسْتَخْرِج"), [.word("مُسْتَخْرَج"), .word("اِسْتِخْرَاج"), .word("خَارِج")]),
+                "pick the derivative, handed ½ for each shuffle, offers Form I's خَارِج against مُسْتَخْرِج")
+
+        var formRandom = ReplayedRandomNumbers([firstOfThree] + Array(repeating: half, count: 10))
+        let form = derivedFormQuestion(about: try samples.verb("نصر", .i, in: pool), in: pool, using: &formRandom)
+        #expect(formRandom.used == 11 && !formRandom.ranOut
+                    && offers(form, .form(.i), [.form(.ii), .form(.iii), .form(.vii)]),
+                "which form, handed ½ for each shuffle, offers II, III and VII against نَاصِر")
+    }
 }

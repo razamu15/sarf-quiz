@@ -40,7 +40,9 @@ import { relevance, possibleQuestions } from '../js/quiz/relevance.js';
 import { questionStream } from '../js/quiz/quiz-run.js';
 import { grade } from '../js/quiz/grading.js';
 import { isMultiSelect } from '../js/quiz/question.js';
-import { derivativeKindQuestion } from '../js/quiz/builders/derived.js';
+import {
+  derivativePickQuestion, derivativeKindQuestion, derivativeFormQuestion,
+} from '../js/quiz/builders/derived.js';
 import { PARSE_AXES, PARSE_AXIS_IDS, axisById } from '../js/quiz/parse-axes.js';
 import { parseQuestion } from '../js/quiz/builders/parse.js';
 import { seatHamzas } from '../js/conjugation/hamza-seating.js';
@@ -1718,6 +1720,37 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
     'the explanation names both participles');
   check(masdar.length > 0 && masdar.every((q) => q.response.correct.join() === 'masdar'),
     'its maṣdar, اِشْتِقَاق, has one right kind');
+}
+
+// The order a derived maker draws its random numbers in: its noun type from the
+// first, then the forms it picks from, shuffled from the last position down,
+// then the options. Handed the same numbers, it offers the same options, which
+// is what a replay of its numbers rests on. Each is handed ⅙, so it picks the
+// first of three noun types, the ism fāʿil, then ½ for every shuffle.
+{
+  const FIRST_OF_THREE = 0x2AAAAAAB;
+  const HALF = 0x80000001;
+  const replaying = (numbers, make) => {
+    const real = Math.random;
+    let used = 0;
+    Math.random = () => numbers[used++] / 2 ** 32;
+    try {
+      return { question: make(), used };
+    } finally {
+      Math.random = real;
+    }
+  };
+  const offers = (q, right, wrong) => q.response.correct.join() === right
+    && q.response.options.length === wrong.length + 1
+    && wrong.every((key) => q.response.options.some((o) => o.valueKey === key));
+  const pick = replaying([FIRST_OF_THREE, ...Array(6).fill(HALF)],
+    () => derivativePickQuestion(byRoot('خرج'), 'X'));
+  check(pick.used === 7 && offers(pick.question, 'مُسْتَخْرِج', ['مُسْتَخْرَج', 'اِسْتِخْرَاج', 'خَارِج']),
+    'pick the derivative, handed ½ for each shuffle, offers Form I\'s خَارِج against مُسْتَخْرِج');
+  const form = replaying([FIRST_OF_THREE, ...Array(10).fill(HALF)],
+    () => derivativeFormQuestion(byRoot('نصر'), 'I'));
+  check(form.used === 11 && offers(form.question, 'I', ['II', 'III', 'VII']),
+    'which form, handed ½ for each shuffle, offers II, III and VII against نَاصِر');
 }
 
 // ---------------------------------------------------------------------------

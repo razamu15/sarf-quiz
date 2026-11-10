@@ -27,7 +27,7 @@ func derivedFormQuestion(about verb: RootInForm, in pool: WordPool,
     // A wrong form must write a different word for this noun type, or the
     // question has two right answers.
     let wrongForms = VerbForm.allCases.filter { $0 != verb.form && pool.conjugation.conjugates($0) }
-        .shuffled(using: &random)
+        .shuffledFromTheEnd(using: &random)
         .filter { form in
             guard let word = pool.conjugation.derivedNoun(verb.root, asIfInForm: form,
                                                           type: noun.derivedNounType) else { return false }

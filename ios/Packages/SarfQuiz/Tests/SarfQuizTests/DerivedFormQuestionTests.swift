@@ -14,11 +14,13 @@ struct DerivedFormQuestionTests {
         samples = try DerivedQuestionSamples()
     }
 
-    /// The wrong forms one verb's questions about one noun type offer, over these seeds.
+    /// The wrong forms one verb's questions about one noun type offer, over these
+    /// seeds: some thirty questions about the noun type, so each of eight forms
+    /// is all but sure to come up.
     ///
     /// Used by: the example tests below.
     private func wrongFormsOffered(_ rootKey: String, _ form: VerbForm, _ nounType: DerivedNounType,
-                                   seeds: Range<UInt64> = 0..<48) throws -> Set<VerbForm> {
+                                   seeds: Range<UInt64> = 0..<96) throws -> Set<VerbForm> {
         let pool = samples.widestPool
         let verb = try samples.verb(rootKey, form, in: pool)
         let asked = samples.questions(about: verb, in: pool, seeds: seeds,
