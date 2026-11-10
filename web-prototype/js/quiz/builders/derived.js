@@ -17,7 +17,7 @@ import { derivedNounMeaning } from '../../meaning-service.js';
 import { derivativesOf } from '../word-pool.js';
 import { derivedSpecOf } from '../word-spec.js';
 import {
-  question, derivedRequestPrompt, derivedWordPrompt, singleCorrect,
+  question, derivedRequestPrompt, derivedWordPrompt, singleCorrect, choiceResponse,
   feedbackOf, shuffle, rand,
 } from '../question.js';
 
@@ -66,24 +66,30 @@ export function derivativePickQuestion(root, formId) {
   });
 }
 
-/** 3b, first half: given a derived noun, which of the three kinds is it? */
+/**
+ * 3b, first half: given a derived noun, which of the three kinds is it? Every
+ * kind the verb spells as this word is right, and one pick still answers it:
+ * مُشْتَقّ is both the ism fāʿil and the ism mafʿūl of اِشْتَقَّ, so either is.
+ */
 export function derivativeKindQuestion(root, formId) {
   const mine = derivativesOf(root, formId);
   const kinds = Object.keys(mine);
   if (!kinds.length) return null;
   const kind = rand(kinds);
   const word = mine[kind];
+  const rightKinds = kinds.filter((k) => mine[k] === word);
   const p = partsOf(root, formId, kind, word);
   return question({
     quizType: p.quizType, category: 'derivedKind', identity: p.identity,
     prompt: derivedWordPrompt('Which derivative is this?', word, p.gloss),
-    response: singleCorrect(
-      { ...NOUN_KIND_LABELS[kind], valueKey: kind },
-      DERIVED_NOUN_TYPE_IDS.filter((k) => k !== kind)
+    // The noun's own kind first, then the others, as singleCorrect lays them out.
+    response: choiceResponse('one',
+      shuffle([kind, ...DERIVED_NOUN_TYPE_IDS.filter((k) => k !== kind)])
         .map((k) => ({ ...NOUN_KIND_LABELS[k], valueKey: k })),
-    ),
+      rightKinds),
     feedback: feedbackOf(p.meaning,
-      `${word} is the ${NOUN_KIND_LABELS[kind].ar} of ${citation(root, formId)}.`),
+      `${word} is the ${rightKinds.map((k) => NOUN_KIND_LABELS[k].ar).join(' and the ')} `
+      + `of ${citation(root, formId)}.`),
   });
 }
 

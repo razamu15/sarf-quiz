@@ -38,6 +38,38 @@ struct DerivedKindQuestionTests {
         }
     }
 
+    /// مُشْتَقّ is both the ism fāʿil and the ism mafʿūl of اِشْتَقَّ. Drawn as
+    /// either, both are right, one pick answers it, either pick grades right and
+    /// the maṣdar wrong, and the explanation names both. Its maṣdar, اِشْتِقَاق,
+    /// has one right noun type.
+    @Test func mushtaqqIsBothParticiples() throws {
+        let pool = samples.widestPool
+        let verb = try samples.verb("شقق", .viii, in: pool)
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<24, asking: derivedKindQuestion(about:in:using:))
+            .compactMap { $0 }
+        let both = made.filter { $0.prompt == .derivedWord(text: "مُشْتَقّ", gloss: "to derive") }
+        #expect(Set(both.compactMap(\.wordSpec.derivedNounType)) == [.ismFail, .ismMaful])
+        let answeredAt = Date(timeIntervalSince1970: 1_793_784_600)
+        for question in both {
+            let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
+            #expect(Set(options.filter(\.isCorrect).map(\.key))
+                    == [.derivedNounType(.ismFail), .derivedNounType(.ismMaful)])
+            #expect(Set(options.map(\.key)) == Set(DerivedNounType.allCases.map(OptionKey.derivedNounType)))
+            #expect(grade(question, .choice(picked: [.derivedNounType(.ismFail)]), answeredAt: answeredAt).isCorrect)
+            #expect(grade(question, .choice(picked: [.derivedNounType(.ismMaful)]), answeredAt: answeredAt).isCorrect)
+            #expect(!grade(question, .choice(picked: [.derivedNounType(.masdar)]), answeredAt: answeredAt).isCorrect)
+            #expect(question.feedback.explanation
+                    == "مُشْتَقّ is the اسْم فَاعِل and the اسْم مَفْعُول of اِشْتَقَّ يَشْتَقُّ.")
+        }
+        let masdar = made.filter { $0.wordSpec.derivedNounType == .masdar }
+        #expect(!masdar.isEmpty)
+        for question in masdar {
+            let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
+            #expect(options.filter(\.isCorrect).map(\.key) == [.derivedNounType(.masdar)])
+            #expect(question.feedback.explanation == "اِشْتِقَاق is the مَصْدَر of اِشْتَقَّ يَشْتَقُّ.")
+        }
+    }
+
     /// خَرَجَ takes no object, so it has no ism mafʿūl; the ism mafʿūl is still
     /// offered as a wrong noun type.
     @Test func aNounTypeTheVerbLacksIsStillOffered() throws {
@@ -76,8 +108,9 @@ struct DerivedKindQuestionTests {
 
     /// Every verb in the widest pool, four seeds each: a verb is asked about
     /// exactly when it has a noun; the card shows the noun at the question's word
-    /// spec; the options are the three noun types, the word spec's the right one;
-    /// and the wrong ones are as many as `ChoiceRule.derivedKind` allows.
+    /// spec; the options are the three noun types, the right ones every type the
+    /// verb spells as that noun; and the wrong ones are as many as
+    /// `ChoiceRule.derivedKind` allows.
     @Test func everyQuestionHoldsTogether() throws {
         let pool = samples.widestPool
         for verb in pool.candidates {
@@ -100,7 +133,10 @@ struct DerivedKindQuestionTests {
                 }
                 #expect(selectionRule == ChoiceRule.derivedKind.selectionRule, label)
                 #expect(Set(options.map(\.key)) == Set(DerivedNounType.allCases.map(OptionKey.derivedNounType)), label)
-                #expect(options.filter(\.isCorrect).map(\.key) == [.derivedNounType(nounType)], label)
+                let spelledAlike = pool.conjugation.derivedNouns(of: verb).filter { $0.word == word }
+                #expect(Set(options.filter(\.isCorrect).map(\.key))
+                        == Set(spelledAlike.map { OptionKey.derivedNounType($0.derivedNounType) }), label)
+                #expect(spelledAlike.contains { $0.derivedNounType == nounType }, label)
                 #expect(ChoiceRule.derivedKind.wrongOptionRange.contains(options.count { !$0.isCorrect }), label)
                 #expect(options.allSatisfy { $0.wordSpec == nil && $0.governingParticle == nil }, label)
             }

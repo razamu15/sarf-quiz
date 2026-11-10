@@ -277,7 +277,8 @@ struct DerivedQuestionParityTests {
         }
 
         let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question), label)
-        #expect(options.filter(\.isCorrect).map { valueKey(of: $0.key) } == js.correct, label)
+        // As sets: a noun spelt as both participles has two right options.
+        #expect(Set(options.filter(\.isCorrect).map { valueKey(of: $0.key) }) == Set(js.correct), label)
         let wrong = try wrongValueKeys(of: question)
         #expect(wrong.count == js.wrongCount, label)
         #expect(wrong.isSuperset(of: js.wrongInEveryDraw) && wrong.isSubset(of: js.wrongInAnyDraw), label)

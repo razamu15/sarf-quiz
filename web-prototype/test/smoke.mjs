@@ -40,6 +40,7 @@ import { relevance, possibleQuestions } from '../js/quiz/relevance.js';
 import { questionStream } from '../js/quiz/quiz-run.js';
 import { grade } from '../js/quiz/grading.js';
 import { isMultiSelect } from '../js/quiz/question.js';
+import { derivativeKindQuestion } from '../js/quiz/builders/derived.js';
 import { PARSE_AXES, PARSE_AXIS_IDS, axisById } from '../js/quiz/parse-axes.js';
 import { parseQuestion } from '../js/quiz/builders/parse.js';
 import { seatHamzas } from '../js/conjugation/hamza-seating.js';
@@ -1696,6 +1697,27 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   check(forms.every((q) => q.response.correct.length === 1), '3b form question has exactly one answer');
   check(qs.every((q) => q.identity.derivedKind && q.identity.slot === null),
     'a derived identity names its kind and pins no ṣīghah');
+}
+
+// Which derivative, for a noun spelt as both participles. مُشْتَقّ is the ism
+// fāʿil and the ism mafʿūl of اِشْتَقَّ, so either pick is right. It stays one
+// pick: tick boxes would tell the student there are two answers.
+{
+  const shaqqa = byRoot('شقق');
+  const qs = Array.from({ length: 40 }, () => derivativeKindQuestion(shaqqa, 'VIII'));
+  const both = qs.filter((q) => q.prompt.text === 'مُشْتَقّ');
+  const masdar = qs.filter((q) => q.prompt.text === 'اِشْتِقَاق');
+  check(both.length > 0 && both.every((q) => q.response.correct.join() === 'ismFail,ismMaful'
+      && q.response.options.length === 3 && !isMultiSelect(q)),
+    'مُشْتَقّ asks which derivative with both participles right, in one pick');
+  check(both.every((q) => grade(q, ['ismFail']).correct && grade(q, ['ismMaful']).correct
+      && !grade(q, ['masdar']).correct),
+    'either participle grades right for مُشْتَقّ, the maṣdar wrong');
+  check(both.every((q) => q.feedback.explanation
+      === 'مُشْتَقّ is the اسْم فَاعِل and the اسْم مَفْعُول of اِشْتَقَّ يَشْتَقُّ.'),
+    'the explanation names both participles');
+  check(masdar.length > 0 && masdar.every((q) => q.response.correct.join() === 'masdar'),
+    'its maṣdar, اِشْتِقَاق, has one right kind');
 }
 
 // ---------------------------------------------------------------------------

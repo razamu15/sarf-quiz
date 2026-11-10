@@ -10,9 +10,11 @@ func derivedKindQuestion(from pool: WordPool, using random: inout some RandomSou
 }
 
 /// Which noun type one of this verb's nouns is, the noun picked at random. The
-/// options are the three noun types.
+/// options are the three noun types; each one the verb spells as this noun is
+/// right, and one pick answers it.
 ///
 ///     مُسْتَخْرِج "to extract"   →   ism fāʿil ✓ · ism mafʿūl · maṣdar
+///     مُشْتَقّ "to derive"       →   ism fāʿil ✓ · ism mafʿūl ✓ · maṣdar
 ///
 /// Nil when the verb has none.
 ///
@@ -22,25 +24,32 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
     let nouns = pool.conjugation.derivedNouns(of: verb)
     guard let noun = nouns.randomElement(using: &random) else { return nil }
 
+    // Two noun types spelt alike are both right: مُشْتَقّ is the ism fāʿil and the
+    // ism mafʿūl of اِشْتَقَّ.
+    let rightTypes = nouns.filter { $0.word == noun.word }.map(\.derivedNounType)
     let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)
-    let right = AnswerOption(key: .derivedNounType(noun.derivedNounType), wordSpec: nil,
-                             isCorrect: true, governingParticle: nil)
-    // Every other noun type, even one this verb has no noun of.
-    let wrongOptions = DerivedNounType.allCases.filter { $0 != noun.derivedNounType }.map { other in
-        AnswerOption(key: .derivedNounType(other), wordSpec: nil, isCorrect: false, governingParticle: nil)
-    }
-    // CHOICE: every other noun type is offered, not cut to the row's most, so a
+    // The noun's own type first, then every other one, even one this verb has
+    // no noun of.
+    let options = ([noun.derivedNounType] + DerivedNounType.allCases.filter { $0 != noun.derivedNounType })
+        .map { nounType in
+            AnswerOption(key: .derivedNounType(nounType), wordSpec: nil,
+                         isCorrect: rightTypes.contains(nounType), governingParticle: nil)
+        }
+    let wrongOptionCount = options.count { !$0.isCorrect }
+    // CHOICE: every wrong noun type is offered, not cut to the row's most, so a
     // count outside ChoiceRule.derivedKind's range stops the app instead.
-    precondition(ChoiceRule.derivedKind.wrongOptionRange.contains(wrongOptions.count),
-                 "\(wrongOptions.count) other noun types, outside ChoiceRule.derivedKind's range")
+    precondition(ChoiceRule.derivedKind.wrongOptionRange.contains(wrongOptionCount),
+                 "\(wrongOptionCount) wrong noun types, outside ChoiceRule.derivedKind's range")
     return Question(
         category: .derivedKind,
         wordSpec: parts.wordSpec,
         prompt: .derivedWord(text: noun.word, gloss: parts.gloss),
-        response: singleCorrect(right, among: wrongOptions, using: &random),
+        response: .choice(selectionRule: ChoiceRule.derivedKind.selectionRule,
+                          options: options.shuffled(using: &random)),
         feedback: Feedback(
             readings: parts.readings,
             // CHOICE: the same sentence as derivedPickQuestion(about:in:using:)'s,
-            // written in each builder's file.
-            explanation: "\(noun.word) is the \(noun.derivedNounType.term.arabic) of \(parts.citation)."))
+            // written in each builder's file, naming every right noun type.
+            explanation: "\(noun.word) is the \(rightTypes.map(\.term.arabic).joined(separator: " and the "))"
+                + " of \(parts.citation)."))
 }

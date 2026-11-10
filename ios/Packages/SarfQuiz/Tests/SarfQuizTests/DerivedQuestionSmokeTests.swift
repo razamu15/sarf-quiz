@@ -3,6 +3,7 @@
 // Each check keeps its smoke.mjs message. Where the JS reads an option's English or Arabic label, this reads its
 // key: an option saves no label, and a word option's key is the Arabic word itself.
 
+import Foundation
 import SarfCore
 import Testing
 @testable import SarfQuiz
@@ -83,5 +84,34 @@ struct DerivedQuestionSmokeTests {
                 "3b form question has exactly one answer")
         #expect(qs.allSatisfy { $0.wordSpec.derivedNounType != nil && $0.wordSpec.slot == nil },
                 "a derived identity names its kind and pins no ṣīghah")
+    }
+
+    /// Which derivative, for a noun spelt as both participles. مُشْتَقّ is the ism
+    /// fāʿil and the ism mafʿūl of اِشْتَقَّ, so either pick is right. It stays one
+    /// pick: tick boxes would tell the student there are two answers.
+    @Test func aNounSpeltAsBothParticiples() throws {
+        let pool = samples.widestPool
+        let verb = try samples.verb("شقق", .viii, in: pool)
+        let qs = samples.questions(about: verb, in: pool, seeds: 0..<40, asking: derivedKindQuestion(about:in:using:))
+            .compactMap { $0 }
+        let both = qs.filter { $0.prompt == .derivedWord(text: "مُشْتَقّ", gloss: "to derive") }
+        let masdar = qs.filter { $0.prompt == .derivedWord(text: "اِشْتِقَاق", gloss: "to derive") }
+        let participles: Set<OptionKey> = [.derivedNounType(.ismFail), .derivedNounType(.ismMaful)]
+        let answeredAt = Date(timeIntervalSince1970: 1_793_784_600)
+        #expect(!both.isEmpty && both.allSatisfy { question in
+            guard let options = DerivedQuestionSamples.oneTapOptions(of: question) else { return false }
+            return Set(options.filter(\.isCorrect).map(\.key)) == participles && options.count == 3
+        }, "مُشْتَقّ asks which derivative with both participles right, in one pick")
+        #expect(both.allSatisfy { question in
+            grade(question, .choice(picked: [.derivedNounType(.ismFail)]), answeredAt: answeredAt).isCorrect
+                && grade(question, .choice(picked: [.derivedNounType(.ismMaful)]), answeredAt: answeredAt).isCorrect
+                && !grade(question, .choice(picked: [.derivedNounType(.masdar)]), answeredAt: answeredAt).isCorrect
+        }, "either participle grades right for مُشْتَقّ, the maṣdar wrong")
+        #expect(both.allSatisfy {
+            $0.feedback.explanation == "مُشْتَقّ is the اسْم فَاعِل and the اسْم مَفْعُول of اِشْتَقَّ يَشْتَقُّ."
+        }, "the explanation names both participles")
+        #expect(!masdar.isEmpty && masdar.allSatisfy {
+            DerivedQuestionSamples.oneTapOptions(of: $0)?.filter(\.isCorrect).map(\.key) == [.derivedNounType(.masdar)]
+        }, "its maṣdar, اِشْتِقَاق, has one right kind")
     }
 }

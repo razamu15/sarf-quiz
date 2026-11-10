@@ -9,7 +9,7 @@
 /// named after it:
 ///
 ///     derivedPick   one   2 or 3 wrong   the verb's other nouns, then the same noun from its other forms
-///     derivedKind   one   2 wrong        the other two noun types
+///     derivedKind   one   1 or 2 wrong   the noun types it isn't: one when it is spelt as both participles
 ///     derivedForm   one   2 or 3 wrong   other forms that write a different word
 ///     fromMeaning   one   2 or 3 wrong   other cells of the same root, each read differently
 ///
@@ -32,8 +32,9 @@ struct ChoiceRule: Hashable, Sendable {
 extension ChoiceRule {
     static let derivedPick = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...3)
 
-    // Always the other two of the three noun types.
-    static let derivedKind = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...2)
+    // The other two of the three noun types, or only the maṣdar for a noun spelt
+    // as both participles, such as مُشْتَقّ.
+    static let derivedKind = ChoiceRule(selectionRule: .one, wrongOptionRange: 1...2)
 
     static let derivedForm = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...3)
 
