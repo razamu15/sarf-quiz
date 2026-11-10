@@ -1,6 +1,7 @@
 // The small muted label above a group of controls ("Form", "Tense", "Voice").
 //
-// Used by: Tables' pickers; later Practice's setup sections and the parse card's rows.
+// Used by: Tables' pickers, More's sections, the parse card's rows, Practice's setup
+// bar and Home's stat strip.
 
 import SwiftUI
 
@@ -10,8 +11,9 @@ import SwiftUI
 ///     SectionLabel("Voice", note: "select all that apply")
 ///     SectionLabel("Who the doer can be", mark: .cross)   // a parse row with a miss
 ///
-/// Used by: Tables' pickers and form chips, the gallery's SharedPiecesBench, and
-/// SectionLabelTests. Built for the parse card's rows.
+/// Used by: Tables' pickers and form chips; More's Study and About sections and its
+/// licences page; AxisGroup, for a parse row's label; SetupBar and StatStrip, for
+/// their headings; the gallery's SharedPiecesBench; and SectionLabelTests.
 public struct SectionLabel: View {
     private let text: String
     private let note: String?

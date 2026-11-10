@@ -32,8 +32,8 @@ public enum MeterWeight: CaseIterable, Sendable {
 /// A track in `fill`, filled from the leading edge by `fraction`. Never `sign` or
 /// `wrong`: a low score is information, not a rebuke.
 ///
-/// Used by: the gallery's SharedPiecesBench. Built for Home's stat strip and the
-/// Results rows.
+/// Used by: StatStrip, for the weakest question's accuracy, and the gallery's
+/// SharedPiecesBench. Built for the Results rows too.
 public struct Meter: View {
     private let fraction: Double
     private let weight: MeterWeight

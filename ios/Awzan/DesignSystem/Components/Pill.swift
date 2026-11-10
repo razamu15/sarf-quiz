@@ -5,8 +5,8 @@ import SwiftUI
 /// A label in a capsule, never tappable. English first, then an optional Arabic
 /// half in its own isolated slot: `present مُضَارِع`, `Form I`, `5 words`.
 ///
-/// Used by: the gallery's SharedPiecesBench. Built for the prompt card's recipe and
-/// the drill card's facts.
+/// Used by: PromptCard, for its recipe; DrillCard, for the drill's facts; SetupBar,
+/// for the live kinds; the gallery's SharedPiecesBench; and PillTests.
 public struct Pill: View {
     private let english: String
     private let arabic: String?

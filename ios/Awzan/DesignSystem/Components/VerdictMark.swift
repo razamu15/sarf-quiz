@@ -8,8 +8,10 @@ import SwiftUI
 /// CHOICE: one type for every ✓ and ✕ in the app, carrying its own colour, so a
 /// tick can never be drawn in `wrong`.
 ///
-/// Used by: AnswerState, for a graded option's or chip's mark; SectionLabel, for a
-/// parse row's verdict; Pill, for its tick.
+/// Used by: AnswerState and ChipRole, for a graded option's or chip's mark;
+/// SectionLabel and AxisGroup, for a parse row's verdict; Pill, for its tick;
+/// QuizBar, for the endless score; AnswerSheet, for its verdict; AnswerDiff, for
+/// its lines' labels.
 public enum VerdictMark: CaseIterable, Sendable {
     /// ✓, in `correct`: a right answer, picked or missed.
     case tick
@@ -41,7 +43,8 @@ public enum VerdictMark: CaseIterable, Sendable {
 
     /// The mark at a size in points. The caller scales the size with Dynamic Type.
     ///
-    /// Used by: SectionLabel, Pill, and the gallery's AnswerStateSwatch.
+    /// Used by: SectionLabel, Pill, Chip, AnswerOptionButton, QuizBar, AnswerSheet,
+    /// AnswerDiff, and the gallery's AnswerStateSwatch.
     public func image(size: CGFloat) -> some View {
         Image(systemName: symbolName)
             .font(.system(size: size, weight: .bold))

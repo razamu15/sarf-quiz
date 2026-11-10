@@ -4,7 +4,8 @@
 // This replaces `Picker(.segmented)`, which can't disable a single segment (with
 // a reason) or show an English and an Arabic label together.
 //
-// Used by: Tables' tense, voice and mood rows; later Practice's quiz length.
+// Used by: Tables' tense, voice and mood rows, More's Study rows, and Practice's
+// quiz length.
 
 import SwiftUI
 
@@ -93,8 +94,8 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
 /// the font's own line at 19pt is taller than `arabicLabel`'s 30pt line. Laying an
 /// Arabic style out at its line height, as CSS does, belongs in TypeStyle.
 ///
-/// Used by: Tables' tense, voice and mood rows, the gallery's benches, and
-/// SegmentedRowTests.
+/// Used by: Tables' tense, voice and mood rows; More's Study rows; SetupBar, for
+/// the quiz length; the gallery's benches; and SegmentedRowTests.
 public struct SegmentedRow<Value: Hashable>: View {
     private let segments: [Segment<Value>]
     @Binding private var selection: Value

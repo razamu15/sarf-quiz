@@ -9,7 +9,9 @@ import SwiftUI
 /// CHOICE: it lives beside AnswerState, the one type that reads it, as
 /// RootTileSize lives beside RootTiles.
 ///
-/// Used by: AnswerState's look, and the gallery's AnswerStateSwatch.
+/// Used by: AnswerState's look, which AnswerOptionButton reads on `option` and
+/// ChipRole on `chip`; TickBox, for its size and colours; and the gallery's
+/// AnswerStateSwatch.
 public enum AnswerSurface: CaseIterable, Sendable {
     /// A full-width answer option: `فِعْل مَاضٍ`, English leading, Arabic trailing.
     case option
@@ -25,9 +27,10 @@ public enum AnswerSurface: CaseIterable, Sendable {
 /// تَنْصُرُ is هِيَ and أَنْتَ. Pick only هِيَ and Check: هِيَ is `correct`, أَنْتَ is
 /// `missed`, and هُوَ is `rest`.
 ///
-/// Used by: the gallery's AnswerStateSwatch. Built for the answer option and the
-/// parse card's chips, which draw it, and for the quiz model, which works it out
-/// with `graded(isPicked:isRight:)`.
+/// Used by: AnswerOptionButton and the answering Chip (through ChipRole), which draw
+/// it; ParseChip, which works it out for a parse row's chip; TickBox, AnswerPicking
+/// and AnswerCrossFade, which read it; and the gallery's AnswerStateSwatch. Built
+/// for the quiz model too, which works it out with `graded(isPicked:isRight:)`.
 public enum AnswerState: CaseIterable, Sendable {
     // CHOICE: the state with nothing done to it is `untouched`, not `none`, so it can
     // never be read as `Optional.none`.

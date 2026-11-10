@@ -2,7 +2,8 @@
 //
 // The letters are separate tiles, not a joined word, because a root isn't a word.
 //
-// Used by: Tables' search rows and header; later the quiz and meaning cards.
+// Used by: the prompt card's spec and meaning layouts (PromptCard), and the Tables
+// bench.
 
 import SwiftUI
 
