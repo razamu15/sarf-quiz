@@ -95,7 +95,11 @@ const PLANS = [
   { name: 'amr only', tenses: ['amr'], voices: ['malum'], moods: ['raf'] },
 ];
 
-/** What both plans share. */
+/**
+ * What every plan above shares: sound verbs in Forms I, II and X.
+ *
+ * Used by: planBlock().
+ */
 const SOUND_VERBS = { quizType: 'identify', forms: ['I', 'II', 'X'], types: ['salim'], count: 10 };
 
 /**

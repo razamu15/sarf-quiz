@@ -142,7 +142,8 @@ struct ParseQuestionSmokeTests {
             guard let rows = parseRows(of: revived.question) else { return false }
             return !rows.isEmpty && rows.allSatisfy { !$0.correctKeys.isEmpty }
         }, "every stored axis row keeps its answer key — a Set would serialise to {}")
-        // The answer saves its question, one judgement per row, its verdict and its time, and no list beside them.
+        // CHOICE: "no flat given/expected" is read as: the answer saves its question, one judgement per row, its
+        // verdict and its time, and no list beside them.
         let savedFields = try stored.map { stored in
             let json = Data(try SavedJSON.encode(stored.answer).utf8)
             return try #require(JSONSerialization.jsonObject(with: json) as? [String: Any]).keys.sorted()
@@ -150,7 +151,8 @@ struct ParseQuestionSmokeTests {
         #expect(stored.allSatisfy { rowJudgements(of: $0.revived)?.count == parseRows(of: $0.answer.question)?.count }
                 && savedFields.allSatisfy { $0 == ["answeredAt", "given", "isCorrect", "question"] },
                 "a parse Answer stores no flat given/expected — the answer is per row, and one flat list would be a second source of truth")
-        // The ask is the glossary's, read off the category, so the category and the prompt are what say it.
+        // CHOICE: "still knows what it asked" is read off the category and the prompt: the ask is the glossary's,
+        // read off the category.
         #expect(stored.allSatisfy { answer, revived in
             guard case .word = revived.question.prompt else { return false }
             return revived.question.category == .parse && revived.question.prompt == answer.question.prompt
