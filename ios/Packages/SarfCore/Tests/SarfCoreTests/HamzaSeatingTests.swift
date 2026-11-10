@@ -145,6 +145,8 @@ struct LongVowelInFrontTests {
         #expect(seated("تَبْرِيء") == scalars("تَبْرِيء"))
         #expect(seated("تَهْنِيئ") == scalars("تَهْنِيء"))
         #expect(seated("يَجِيءَ") == scalars("يَجِيءَ"))
+        #expect(seated("مَجِيءِ") == scalars("مَجِيءِ"))
+        #expect(seated("بَرِيءْ") == scalars("بَرِيءْ"))
     }
 }
 
