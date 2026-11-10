@@ -438,6 +438,59 @@ diffs.
 **Ready to merge: no.** Nothing high or medium is open. Finding 6 is a break nothing catches, and the card doesn't
 name it under *Not checked*. A smoke check, or a line under *Not checked*, would close it.
 
+### Recheck 2
+
+*At `c01e2f0`. `git status --short` was empty before the first break and after the last. Logs and scripts:
+`$TMPDIR/sprint-derived-fixes/checker-r2/` (`scripts/breaks.py`, `breaks.log`, `scripts/many-probe.mjs`).*
+
+**The gates, re-run by the checker.**
+
+- SarfCore: 463 tests in 91 suites passed, 2 known issues.
+- SarfQuiz: 701 tests in 107 suites passed, 8 known issues (the quiz cover's stop messages).
+- App (`ios/tools/agent-app-test.sh`, Awzan Agents): 559 tests in 84 suites passed, `** TEST SUCCEEDED **`, exit 0.
+- JS smoke: 521 passed, 0 failed; v1-parity 112 passed.
+- `export-content.mjs --check`: up to date. All nine `dump-*.mjs --check`: up to date.
+- Parity snapshot (`ARCHITECTURE.md` §10, with `derivedNounMeaning` on each noun line): the base from `git archive
+  8992601` against this branch, 76,616 lines each, zero diff.
+
+The card's numbers match these.
+
+**Each finding, final state.**
+
+| # | finding | state | how it was checked |
+|---|---|---|---|
+| 1 | medium: the tip sweeps answer a one-pick مُشْتَقّ question with both right options | **fixed** | As in recheck 1. Fix round 2 didn't touch either sweep, and both still pass |
+| 2 | low: no test of the JS throw for a choice with no `select` | **fixed** | As in recheck 1 |
+| 3 | low: files and a skeleton value outside the brief | **answered** | The owner's call. *Needs the owner* 1 names all seven files, and 5 names `question-builders.md:391` and `:399` |
+| 4 | low: `02-quiz.md:110` still said grading's "multi" is derived | **fixed** | As in recheck 1. *Needs the owner* 6 names `DECISIONS.md:165` (D-60) |
+| 5 | low: `rightTypes`; `singleCorrect`'s *Used by* | **fixed** | As in recheck 1 |
+| 6 | low: nothing tests the JS one-pick judge's count | **fixed** | `404a3db` adds the smoke check. N3 made again (`one: (given, expected) => given.every((v) => expected.includes(v))`): smoke fails "one pick for مُشْتَقّ: both participles at once grade wrong, and so does nothing picked". All nine dumps' `--check` pass with it, so the new check is what catches it |
+| 7 | **new, low:** nothing tests the JS many-pick judge | **open** | N5 below. With `CHOICE_JUDGES.many` reduced to `given.every((v) => expected.includes(v))`, a many-pick choice grades one of two right options right, and nothing picked right too. Smoke, the corpus check and all nine dumps pass, because no JS builder declares a `'many'` choice today. Swift's `.many` case has its test (`oneOfTwoRightOptionsIsWrongWithTickBoxes`). A probe on a scratch copy (`scripts/many-probe.mjs`) checked the fix: مُشْتَقّ's question with `select: 'many'` grades `['ismFail']` and `[]` wrong and both participles right. With N5, the first two grade right. So one smoke check would close it, e.g. `!grade(q, ['ismFail']).correct && !grade(q, []).correct && grade(q, ['ismFail', 'ismMaful']).correct` on that question. A line under *Not checked* would also close it |
+
+The S13 break from the first pass is still caught by nothing. *Not checked* names it, with the reason: no verb in
+today's lexicon reaches that condition, and the code is s4-4's.
+
+**New breaks, one part over from the fixed ones.** I made each one alone and put it back by writing the file's
+original bytes, then checked that the status was clean. The JS breaks ran smoke and all nine dumps' `--check`. The
+Swift break ran `GradingTests` and `GradingStopTests` (20 tests).
+
+| # | break | caught by |
+|---|---|---|
+| N5 | the JS `CHOICE_JUDGES.many` loses its count: `given.every((v) => expected.includes(v))` | **nothing** (finding 7) |
+| N6 | the JS `matches()` loses its length check, for each parse row and for many picks | `dump-tips.mjs --check`, which stops: `parse: {"form":[], …} graded right`. Smoke passes. The same break passes smoke at the base too (a probe on `git archive 8992601`), so that gap was already there before this unit |
+| N7 | Swift's `checkPickCount` loses its blank stop (`precondition(!picked.isEmpty, …)`) | `GradingStopTests.aChoiceWithNothingPickedStops`, `aRowLeftOutStops`, `aRowPickedEmptyStops` |
+
+**Gate 6, the fix round.** `ios/tools/unit-files.sh` lists the same 22 files in the unit's own commits as in recheck 1,
+plus `docs/ARCHITECTURE.md` and `product-spec/screens/02-quiz.md` in the wiring commits. Fix round 2 changed four lines
+of `smoke.mjs` (a two-line comment and one check) and the card. Checked against the checklist: 20 and 21 (the comment
+says why the check exists, plainly, with no unit or decision), 25 (N3 now fails a test). Both of the round's commits end
+with the co-author line. The card's *Proof* matches the code. Fix round 2 changed no Swift. Its claim that Swift's
+`grade()` stops on two picks and on none before judging holds: recheck 1's N4 and this round's N7 each fail a stop test.
+
+**Ready to merge: no.** Nothing high or medium is open. Finding 7 is a break nothing catches, and the card doesn't
+name it under *Not checked*. One smoke check, or one line under *Not checked*, would close it. The unit has one fix
+round left (D4). After it, any break still uncaught is named under *Not checked* and the unit merges.
+
 ## Wiring
 
 `wiring: derived-fixes`, `docs/ARCHITECTURE.md`:
