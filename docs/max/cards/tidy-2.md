@@ -372,6 +372,77 @@ two lines where break 18's issues land.
 **Verdict:** findings 3 and 4 are fixed and 5 and 6 are answered. The unit is ready to merge once you answer
 findings 1 and 2. Both are low, and neither needs another fix round.
 
+### Recheck 1, 2026-11-10, on `98246f2`
+
+**Status.** `git status --short` was empty before the first break and is empty after the last. Each break was put
+back with `git checkout -- <file>`. The one probe file I added was deleted. No stash, no commit of a break.
+
+**What changed since the second pass.** Only this card (`98246f2`). `git diff --stat 8bcd400 98246f2` lists the card
+and nothing else. The writer added a note under *Needs the owner*, the re-run gates under *Proof*, a clause in
+*Not checked*, and the sālim-only plans under *Leaves for later*. It left *Checker found* alone. The new lines are
+right: the writer's logs give the counts it states, all 24 pools in `plan-pools.json` are `types: ["salim"]`, and
+`dump-pool.mjs` is the script that writes the fixture.
+
+**Gates, re-run by me on `98246f2`.** SarfCore: **460 tests in 91 suites passed**, 1 known issue, no warnings.
+SarfQuiz: **451 in 71 suites passed**, 1 known issue, no warnings. App, through `agent-app-test.sh` on the clean tree:
+**523 tests in 79 suites passed**, `** TEST SUCCEEDED **`. `smoke.mjs`: **502 passed, 0 failed**.
+`export-content.mjs --check`: up to date. `unit-files.sh <worktree> 5e54cc3` lists the same files as before: the card,
+32 files in the unit's own commits, and `ConjugationServiceTests.swift` in `wiring: tidy-2`.
+
+**The three breaks nothing caught, made again.**
+
+| # | break | now |
+|---|---|---|
+| 3 | `DumpedPlan` keeps only a plan's first verb type | still **nothing**: all 451 pass. The card names it, with its reason, under *Leaves for later*, not under *Not checked* |
+| 7 | break 6 with `f1ddbce` undone | still **nothing** fails differently. Both issues land at `ServiceFixtures.swift:86:13`. **The second pass's reason doesn't hold.** It said `Rig.init` can't make a `Rig` with a missing stub. But lafīf is `.unbuilt` today, so `try rig.stub(.lafif)` is a missing stub on every `Rig`. I wrote a ten-line probe test: `try withKnownIssue { _ = try rig.stub(.lafif) } matching: { $0.sourceLocation?.line == line }`. It passed with the fix (`known issue at ZZCheckerProbeTests.swift:11:29`). It failed with `f1ddbce` undone (`ServiceFixtures.swift:86:13`, then `Known issue was not recorded`). I deleted the probe. So this break is a missing test (finding 8) |
+| 11 | `ParseAxisLiveParityTests`' private `DumpedPlan` put back from the base | still **nothing**: all 451 pass. The copy is identical, so no test can tell them apart. This is not a missing test, but the card doesn't name it under *Not checked* |
+
+**Gate 2, new breaks next to the fixed ones.**
+
+| # | break | caught by |
+|---|---|---|
+| 14 | `Rig.allCalls` always gives `[]`. It sits beside `stub(_:)` (finding 4) | **nothing**: all 460 pass. `allCalls` is read only by eight `.isEmpty` checks, six in `ConjugationServiceTests` and two in `CitationAndWaznTests`, so no test ever sees it non-empty. With this break in, a service that asked a conjugator before answering `nil` would pass all eight. This is a missing test (finding 9) |
+| 15 | `Rig.init` builds a stub for every group, the unbuilt one too. This is the other half of the contract `stub(_:)`'s doc states | 51 tests in 11 suites. Every `Rig()` throws `group lafif is declared unbuilt but has a conjugator` |
+| 16 | `QuizSpecPrompt.pills` drops the Arabic half of the pronoun pill. This is one of the makers that `PromptPill`'s new line names (finding 3) | 7 app tests with 18 issues: `aSpecPromptDrawsTheSpecCard` (`QuizPromptSectionTests`, at both sizes) and six in `QuizSpecPromptTests`, including `thePillsAreTheWordSpecsFormAndCell` and `theCommandHasNoVoiceOrMoodPill`. So two readers the line names do read the pills |
+
+The logs are in `$TMPDIR/sprint-tidy-2-check3/`: `r03.log`, `r07.log`, `r11.log`, `probe-fix.log`,
+`probe-undone.log`, `n1.log`, `n2.log` and `n3-app.log`, with `core.log`, `quiz.log`, `app.log` and `smoke.log`
+for the clean gates.
+
+**Each finding, its final state.**
+
+1. **Open, for the owner** (low). Nothing changed. My pick is still keep `dea9ae2`.
+2. **Open, for the owner** (low). Nothing changed. Squash `c8d903b` with `2806257` at merge if every commit has to
+   build.
+3. **Fixed** in `d855ce7`. Break 16 shows that two of the readers the new `PromptPill` line names do read it.
+4. **Fixed** in `f1ddbce`. The probe under break 7 shows the issue on the line that asked.
+5. **Answered** under *Leaves for later*. It still applies until `u/s5-2-5-3` reaches `max`.
+6. **Answered** under *Leaves for later*.
+7. **Answered.** The sālim-only plans are now under *Leaves for later* (`98246f2`).
+
+**New this round.**
+
+8. **Low · item 25.** Break 7 can be caught after all. A test in the unit's own test folder could pin it:
+   `rig.stub(.lafif)` inside `withKnownIssue`, matched on the issue's line, as the probe above did. The cost is
+   that the test leans on lafīf being unbuilt. When lafīf's engine lands, the test fails loudly with
+   `Known issue was not recorded`. Either add the test, or name break 7 under *Not checked* with that reason.
+9. **Low · item 25. Not code this unit changed, but it is in one of its files.** Break 14: `Rig.allCalls` is never
+   read positively, so the eight checks that nothing reached a conjugator rest on a helper that no test checks.
+   This is the same kind of gap as finding 6. One positive read pins it, for example `#expect(rig.allCalls ==
+   ["conjugate"])` in `aWordThatCanExistReachesTheConjugator`. Either add it, or name it under *Leaves for later*
+   and *Not checked*.
+10. **Low · gate 2 (ledger D4).** *Not checked* doesn't name the breaks that nothing catches. Break 3 is under
+    *Leaves for later*. Breaks 7, 11 and 14 are named only here, in *Checker found*. Each needs a test that catches
+    it (7 and 14 can have one) or a line under *Not checked* with its reason. Card lines are enough to close this.
+
+**Checklist items checked this round:** 24, 25 (gate 2 above), 26–29, 31, and the card against `98246f2`. Nothing
+else changed.
+
+**Verdict:** not ready to merge yet. Nothing high or medium is open. Findings 1 and 2 wait on you, and neither
+needs a fix round. But four breaks are still uncaught, 3, 7, 11 and 14, and none is named under *Not checked*. Two
+of them, 7 and 14, could be caught by a test. One more round closes it, with two small tests or four card lines
+(findings 8–10).
+
 ## Wiring
 
 `wiring: tidy-2` (`2806257`) changes one shared file, `ConjugationServiceTests.swift`:
