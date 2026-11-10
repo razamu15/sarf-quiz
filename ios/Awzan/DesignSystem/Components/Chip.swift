@@ -1,7 +1,7 @@
 // The chip: a bilingual button in a wrapping row, for choosing from a set where
 // every option stays visible, or for answering one row of a parse card.
 //
-// Used by: Tables' form chips and the parse card's rows; later Practice's filters.
+// Used by: Tables' form chips, the parse card's rows and Practice's chart scope.
 
 import SwiftUI
 
@@ -32,8 +32,8 @@ public struct ChipLabel: Equatable, Sendable {
 /// Its slots always run numeral, English, Arabic, left to right; an answer adds a
 /// tick box before them and its verdict after them.
 ///
-/// Used by: Tables' FormChipsSection, ParseAxes, the gallery's benches, and
-/// ChipTests.
+/// Used by: Tables' FormChipsSection, ParseAxes, ChartScope, the gallery's benches,
+/// and ChipTests.
 public struct Chip: View {
     private let label: ChipLabel
     private let role: ChipRole

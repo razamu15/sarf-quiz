@@ -14,8 +14,8 @@ import SwiftUI
 /// CHOICE: its own small view, not a VStack each caller writes, so the parse card
 /// and the chart scope keep one spacing.
 ///
-/// Used by: ParseAxes, AxisGroup's previews and the gallery's AnswerBench; through
-/// ParseAxes, ParseAxesTests. Built for Practice's chart scope too.
+/// Used by: ParseAxes, ChartScope, AxisGroup's previews and the gallery's AnswerBench;
+/// through them, ParseAxesTests and ChartScopeTests.
 public struct AxisStack<Groups: View>: View {
     private let groups: Groups
 

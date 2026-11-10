@@ -10,7 +10,9 @@ extension RenderedView {
     ///     #expect(try RenderedView(option).area(of: Midad.select) > 300)
     ///
     /// Used by: AnswerOptionButtonTests, to find a ticked box; ParseAxesTests, to find
-    /// a row's faint note; AxisGroupTests, to find a row's ✕.
+    /// a row's faint note; AxisGroupTests, to find a row's ✕; ChartScopeTests,
+    /// SetupBarTests, StatStripTests, DrillCardTests, QuoteTests, ListRowTests and
+    /// ScreenTitleTests, to measure how much of a colour a part adds.
     func area(of color: Color, tolerance: Int = 8) -> CGFloat {
         var environment = EnvironmentValues()
         environment.colorScheme = .light

@@ -3,8 +3,9 @@
 //
 // An HStack can't wrap, and a grid makes every item the same width.
 //
-// Used by: Tables' form chips; later Practice's chip rows and the parse card's
-// answer rows.
+// Used by: Tables' form chips; AxisGroup, for the chips of the parse card and
+// Practice's chart scope; the prompt card's pills; the setup bar's live kinds; the
+// drill card's facts.
 
 import SwiftUI
 
