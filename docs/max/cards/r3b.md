@@ -212,7 +212,68 @@ made separately: the six parity tests and `everyCellMatchesTheCorpus` compare ev
 
 ## Checker found
 
-### Recheck 2, at `e9bc475` (final)
+### Recheck 3, at `495555a`
+
+*No writer commit came after recheck 2. `495555a` is recheck 2's own card commit, so the code is `e9bc475`'s.
+`git status --short` was empty before the first break and is empty after the last. Scratch:
+`$TMPDIR/sprint-r3b-checker/r3/`.*
+
+**Verdict: one more pair of test rows, then it merges.** This replaces recheck 2's verdict. Findings 1 to 5 stay
+fixed, and J8 and N3, the two breaks that once went uncaught, still fail smoke. I made five new breaks one part over
+from finding 4. The corpus one is caught. The other four are one gap, the same in both engines (finding 6).
+
+**Every finding, final state.**
+
+| # | from | how bad | what | final state |
+|---|---|---|---|---|
+| 1 | first pass | medium | The kasra row in smoke.mjs. J8 re-made (R1) still fails it. | **fixed** |
+| 2 | first pass | low | The JS `Called by:` contradicted itself. | **fixed** |
+| 3 | first pass | low | The card's "Between commits" line. | **fixed** |
+| 4 | recheck 1 | medium | N3 passed every JS check. N3 re-made (R2) fails the يَجِيءُ and يَجِيءَ checks. | **fixed** |
+| 5 | recheck 1 | low | The JS header's wording on who calls the pass. | **fixed** |
+| 6 | recheck 3 | medium | `smoke.mjs:1368–1375`, `HamzaSeatingTests.swift:143–148`. **Gate 2: a break nothing catches, in either engine.** Both suites say a last hamza after a long ī is bare "whatever its ending". They pin three endings: none (تَبْرِيء), ḍamma (يَجِيءُ) and fatḥa (يَجِيءَ). Neither suite pins a kasra or a sukūn ending. Keeping ئ for either (B1, B2, B4, B5) leaves smoke at 509 passed, every `--check` up to date, and SarfCore at 463 passed. The breaks do change words: `seatHamzas('مَجِيءِ')` gives مَجِيئِ, and `seatHamzas('يَجِيءْ')` gives يَجِيئْ. No engine builds either kind of word today, so no cell moves: no engine writes a noun's case ending, and a jussive or command shortens the ī (يَجِئْ، جِئْ). It is the same kind of gap as findings 1 and 4, one ending over. Fix: in each suite, beside يَجِيءَ, one row per ending: `مَجِيءِ` → `مَجِيءِ` (the genitive, as in بَعْدَ مَجِيءِ) and `بَرِيءْ` → `بَرِيءْ` (بَرِيء in pause). The JS gives both today. Or name the two endings under *Not checked*, with that reason. | **open** |
+
+**Breaks, recheck 3.** Each was made alone, run, then copied back from a saved original, and `git status` was checked
+empty each time. Every JS break was also run through `export-content --check` and all five `dump-*.mjs --check`.
+
+| # | break | caught by |
+|---|---|---|
+| R1 | JS J8 re-made: `keepsYaSeat` with `&& own !== KASRA` | smoke: "and so does a kasra one" (508 passed, 1 failed) |
+| R2 | JS N3 re-made: `(!isFinal \|\| own === DAMMA \|\| own === FATHA)` | smoke: يَجِيءُ and يَجِيءَ (507 passed, 2 failed) |
+| B1 | JS: a last hamza with a kasra ending keeps ئ (`\|\| own === KASRA`) | **nothing: finding 6** (509 passed, every `--check` up to date) |
+| B2 | Swift: the same (`\|\| own == .vowel(.kasra)`) | **nothing: finding 6** (463 tests passed) |
+| B3 | corpus: the IV masdar back to إِيءَاس, in the derived nouns (recheck 2's E1 was a chart cell) | `everyMithalRootFormMatchesTheCorpus`, `everyDerivedNounIsAlreadySeated`, `everyCellMatchesTheCorpus`, `theEngineTriedAnswersItsGroupAndNothingElseChanges`; `export-content --check` |
+| B4 | JS: a last hamza with a sukūn ending keeps ئ (`\|\| own === SUKUN`) | **nothing: finding 6** (509 passed, every `--check` up to date) |
+| B5 | Swift: the same (`\|\| own == .sukun`) | **nothing: finding 6** (463 tests passed) |
+
+7 breaks: 3 caught, 4 not (B1, B2, B4 and B5, all finding 6).
+
+**The gates, re-run at `495555a`.**
+
+- JS smoke: **509 passed, 0 failed** (v1-parity 112). `export-content.mjs --check`: up to date (`sha256:893a17…`).
+  All five `dump-*.mjs --check`: up to date.
+- Parity snapshot, from a fresh `git archive 5e54cc3`: 76,616 lines on each side. The diff is exactly the card's
+  eight lines. The meanings and citations are unchanged. The head dump is byte-identical to recheck 2's.
+- Corpus and as-if fixture, value by value against the base: 8 values and 2, the card's. `roots.json` and
+  `web-prototype/data` are unchanged.
+- SarfCore: **463 tests in 91 suites** passed, 1 known issue. All six "against the corpus" suites,
+  `everyCellMatchesTheCorpus`, the corpus seating tests and the six audit tests pass. Chart audits
+  (`AWZAN_WRITE_AUDIT=1`): 16 tests in 6 suites, nothing rewritten. SarfQuiz: **451 tests in 71 suites**, 1 known
+  issue. App (`agent-app-test.sh`, Awzan Agents): **523 tests in 79 suites**, `TEST SUCCEEDED`.
+- `unit-files.sh <worktree> 5e54cc3`: the same files as recheck 2.
+
+**Checklist, recheck 3:** 25 (finding 6). 19 and 21 hold: "whatever its ending" is true of the code, because
+`!isFinal` reads no ending. The gap is only in what the tests pin. No code changed since recheck 2.
+
+**Questions for the owner**, the two from recheck 2 unchanged, plus one:
+
+1. *Needs the owner* 1, how far D17 reaches: wider (built) or fatḥa only. Recommend wider.
+2. *Needs the owner* 2, the līn yāʾ: keep يَيْأَسُ on an alif. Recommend keeping the alif.
+3. New: finding 6. Either fix round 3, the last one under ledger D4, for two rows in each suite (recommended, a few
+   minutes; the rows would be مَجِيءِ and بَرِيءْ), or merge now with the two endings named under *Not checked*
+   ("a kasra or sukūn ending on a last hamza after a long ī: no engine builds one").
+
+### Recheck 2, at `e9bc475`
 
 *`git status --short` was empty before the first break and is empty after the last. Scratch:
 `$TMPDIR/sprint-r3b-checker/r2/`.*
