@@ -1,4 +1,4 @@
-// The three derived-noun questions about every verb of two standard plans are the JS's (Fixtures/derived-questions.json).
+// The three derived-noun questions about every verb of two standard plans, and where they give up, are the JS's (Fixtures/derived-questions.json).
 
 import Foundation
 import SarfCore
@@ -12,6 +12,7 @@ struct DerivedQuestionParityTests {
     private struct Dump: Decodable {
         let rootsHash: String
         let plans: [DumpedPlanVerbs]
+        let widestPoolGiveUps: DumpedGiveUps
         let questions: [DumpedLine]
     }
 
@@ -22,7 +23,15 @@ struct DerivedQuestionParityTests {
         let verbs: [DumpedVerb]
     }
 
-    /// A root and one of its forms, under the JS's names. Used by: DumpedPlanVerbs, DumpedLine.
+    /// The widest derived-noun plan, and the verbs of its pool that some JS maker
+    /// makes no question about, for one noun type or at all, in pool order.
+    /// Used by: Dump.
+    private struct DumpedGiveUps: Decodable {
+        let plan: DumpedPlan
+        let verbs: [DumpedVerb]
+    }
+
+    /// A root and one of its forms, under the JS's names. Used by: DumpedPlanVerbs, DumpedGiveUps, DumpedLine.
     private struct DumpedVerb: Decodable, Hashable {
         let root: String
         let formId: VerbForm
@@ -128,13 +137,40 @@ struct DerivedQuestionParityTests {
         }
     }
 
-    /// The dump has a line for every verb of the two plans, every kind, and every
-    /// noun type the verb has here, or one line with none for a verb the JS
-    /// refuses outright.
+    /// The give-ups are of the widest pool this package makes, every verb type in
+    /// every form, and in its order.
+    @Test func theGiveUpsAreOfTheWidestPool() throws {
+        let pool = samples.widestPool
+        #expect(dump.widestPoolGiveUps.plan.quizPlan == pool.plan)
+        let poolVerbs = pool.candidates.map { DumpedVerb(root: $0.root.key, formId: $0.form) }
+        let givenUp = Set(dump.widestPoolGiveUps.verbs)
+        #expect(poolVerbs.filter(givenUp.contains) == dump.widestPoolGiveUps.verbs)
+    }
+
+    /// Every verb of the widest pool the JS never gives up on gets a question from
+    /// each of the three makers, on every seed. Where the JS does give up, the
+    /// give-up's lines are compared in everyQuestionIsTheJSs.
+    @Test func aMakerGivesUpOnlyWhereTheJSDoes() {
+        let pool = samples.widestPool
+        let givenUp = Set(dump.widestPoolGiveUps.verbs)
+        for verb in pool.candidates where !givenUp.contains(DumpedVerb(root: verb.root.key, formId: verb.form)) {
+            for category in [QuestionCategory.derivedPick, .derivedKind, .derivedForm] {
+                let made = samples.questions(about: verb, in: pool, seeds: 0..<4, asking: maker(of: category))
+                #expect(made.allSatisfy { $0 != nil },
+                        Comment(rawValue: "\(verb.root.key) \(verb.form.name) \(category): the JS always asks"))
+            }
+        }
+    }
+
+    /// The dump has a line for every verb of the two plans and of the give-ups,
+    /// every kind, and every noun type the verb has here, or one line with none
+    /// for a verb the JS refuses outright.
     @Test func everyVerbKindAndNounTypeHasALine() throws {
         let pool = samples.widestPool
         var verbs: [DumpedVerb] = []
-        for dumped in dump.plans { for verb in dumped.verbs where !verbs.contains(verb) { verbs.append(verb) } }
+        for verb in dump.plans.flatMap(\.verbs) + dump.widestPoolGiveUps.verbs where !verbs.contains(verb) {
+            verbs.append(verb)
+        }
         for verb in verbs {
             let candidate = try samples.verb(verb.root, verb.formId, in: pool)
             let nounTypes = pool.conjugation.derivedNouns(of: candidate).map(\.derivedNounType)
@@ -185,7 +221,7 @@ struct DerivedQuestionParityTests {
         }
     }
 
-    /// The Swift maker of a kind of question. Used by: everyQuestionIsTheJSs.
+    /// The Swift maker of a kind of question. Used by: everyQuestionIsTheJSs, aMakerGivesUpOnlyWhereTheJSDoes.
     private func maker(of category: QuestionCategory)
         -> (RootInForm, WordPool, inout SeededRandomSource) -> Question? {
         switch category {

@@ -7,14 +7,24 @@
 //   plans       the first-open plan and the widest standard plan of
 //               product-spec/screens/03-practice.md, as derived-noun quizzes:
 //               each plan, and every verb its pool draws from, in pool order.
+//   widestPoolGiveUps
+//               the widest derived-noun plan (every verb type, every form), and
+//               the verbs of its pool that some maker makes no question about,
+//               for one noun type or at all, in pool order.
 //   questions   one line per verb, question kind and noun type, for every verb
-//               of either plan: what builders/derived.js makes when it picks
-//               that noun type.
+//               of either plan or of widestPoolGiveUps: what builders/derived.js
+//               makes when it picks that noun type.
 //
 // THE RULES THE FORMAT FOLLOWS
 //   CHOICE: every verb the pools draw from, not a sample: the two pools hold
 //   the same 50, because a derived noun has no chart and the two plans differ
 //   only in their chart chips.
+//   CHOICE: the widest pool's verbs are written only where a maker gives up on
+//   them, so where each maker gives up is compared for every verb type without
+//   writing the questions of all 626 verbs. A verb is a give-up when one draw
+//   per kind and noun type makes none: whether a maker gives up hangs on the
+//   verb and the noun type, not on its shuffles, and a give-up's 200 draws a
+//   line check that for it.
 //   · The noun type is chosen, not drawn: a maker's first random pick is its
 //     noun type, so the script answers that pick itself, once for each type the
 //     verb has, and stops if the question that comes back is about another one.
@@ -51,7 +61,7 @@ import { wordPool, derivativesOf } from '../js/quiz/word-pool.js';
 import {
   derivativePickQuestion, derivativeKindQuestion, derivativeFormQuestion,
 } from '../js/quiz/builders/derived.js';
-import { FORM_IDS, DERIVED_NOUN_TYPE_IDS } from '../js/vocabulary.js';
+import { FORM_IDS, DERIVED_NOUN_TYPE_IDS, VERB_TYPE_IDS } from '../js/vocabulary.js';
 
 const OUT_FILE = fileURLToPath(
   new URL('../../ios/Packages/SarfQuiz/Tests/SarfQuizTests/Fixtures/derived-questions.json', import.meta.url));
@@ -79,6 +89,17 @@ const PLANS = [
 ].map(({ name, ...charts }) => ({
   name, plan: quizPlan({ quizType: 'derived', ...charts, forms: ['I', 'II', 'X'], types: ['salim'], count: 10 }),
 }));
+
+/**
+ * Every verb type in every form, on the first-open chart chips: the widest pool
+ * a derived-noun quiz can draw from.
+ *
+ * Used by: the widestPoolGiveUps list below.
+ */
+const WIDEST_PLAN = quizPlan({
+  quizType: 'derived', tenses: ['madi', 'mudari'], voices: ['malum'], moods: ['raf'],
+  forms: FORM_IDS, types: VERB_TYPE_IDS, count: 10,
+});
 
 /** Each question kind, by its category, and the JS maker that asks it. */
 const MAKERS = [
@@ -177,6 +198,20 @@ function linesFor({ root, formId }, category, make, seed) {
   });
 }
 
+/**
+ * Whether some maker makes no question about this verb, for one of its noun
+ * types or before it picks one: one draw for each kind and noun type.
+ *
+ * Used by: the widestPoolGiveUps list below.
+ */
+function someMakerGivesUpOn({ root, formId }) {
+  const kinds = Object.keys(derivativesOf(root, formId));
+  const next = seededRandom(0);
+  return MAKERS.some(([, make]) => Array.from({ length: Math.max(kinds.length, 1) }, (_, pick) =>
+    withFirstPick(pick, Math.max(kinds.length, 1), next, () => make(root, formId)).question)
+    .some((question) => question === null));
+}
+
 try {
   execFileSync(process.execPath, [EXPORT_SCRIPT, '--check'], { stdio: ['ignore', 'ignore', 'pipe'] });
 } catch (failure) {
@@ -187,8 +222,9 @@ try {
 const { rootsHash } = JSON.parse(readFileSync(CORPUS_FILE, 'utf8'));
 
 const pools = PLANS.map(({ name, plan }) => ({ name, plan, candidates: wordPool(plan).candidates }));
+const giveUps = wordPool(WIDEST_PLAN).candidates.filter(someMakerGivesUpOn);
 const verbs = [];
-for (const { candidates } of pools) {
+for (const candidates of [...pools.map((pool) => pool.candidates), giveUps]) {
   for (const c of candidates) {
     if (!verbs.some((v) => v.root === c.root && v.formId === c.formId)) verbs.push(c);
   }
@@ -197,15 +233,16 @@ for (const { candidates } of pools) {
 const questions = verbs.flatMap((verb, v) => MAKERS.flatMap(([category, make], m) =>
   linesFor(verb, category, make, 1 + v * MAKERS.length + m)));
 
-const planLine = ({ name, plan, candidates }) => `    ${J({
-  name, plan, verbs: candidates.map((c) => ({ root: c.root.root.join(''), formId: c.formId })),
-})}`;
+const verbLine = (c) => ({ root: c.root.root.join(''), formId: c.formId });
+const planLine = ({ name, plan, candidates }) => `    ${J({ name, plan, verbs: candidates.map(verbLine) })}`;
 const text = `{\n  "rootsHash": ${J(rootsHash)},\n`
   + `  "plans": [\n${pools.map(planLine).join(',\n')}\n  ],\n`
+  + `  "widestPoolGiveUps": ${J({ plan: WIDEST_PLAN, verbs: giveUps.map(verbLine) })},\n`
   + `  "questions": [\n    ${questions.map((line) => J(line)).join(',\n    ')}\n  ]\n}\n`;
 
 const asked = questions.filter((line) => line.question !== null).length;
-console.error(`derived-questions.json  ${pools.length} plans, ${verbs.length} verbs × ${MAKERS.length} kinds: `
+console.error(`derived-questions.json  ${pools.length} plans and ${giveUps.length} give-ups of the widest pool, `
+  + `${verbs.length} verbs × ${MAKERS.length} kinds: `
   + `${questions.length} lines, ${asked} with a question, each made ${DRAWS} times`);
 
 if (process.argv.includes('--check')) {
