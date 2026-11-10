@@ -79,7 +79,11 @@ const PLANS = [
   },
 ];
 
-/** What both plans share. */
+/**
+ * What both plans share.
+ *
+ * Used by: planBlock below.
+ */
 const SOUND_VERBS = { forms: ['I', 'II', 'X'], types: ['salim'], count: 10 };
 
 /**
@@ -98,7 +102,11 @@ function seededNumbers(seed) {
 }
 
 const nextNumber = seededNumbers(SEED);
-/** The numbers handed out since the last `record()`, or null when nothing is listening. */
+/**
+ * The numbers handed out since the last `record()`, or null when nothing is listening.
+ *
+ * Used by: Math.random and record below.
+ */
 let tape = null;
 Math.random = () => {
   const number = nextNumber();
@@ -146,6 +154,11 @@ function drawLine(pool) {
   });
 }
 
+/**
+ * How many draws made a question and how many made none, for the summary line.
+ *
+ * Used by: planBlock, and the summary line below.
+ */
 const tally = { questions: 0, none: 0 };
 
 /**

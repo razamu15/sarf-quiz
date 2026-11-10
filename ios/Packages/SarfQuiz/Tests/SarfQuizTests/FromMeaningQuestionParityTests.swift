@@ -35,6 +35,8 @@ private struct JSRandomNumbers: RandomSource {
 struct FromMeaningQuestionParityTests {
     /// from-meaning-questions.json as `web-prototype/tools/dump-from-meaning-questions.mjs`
     /// writes it.
+    ///
+    /// Used by: init, and every test below.
     private struct Dump: Decodable {
         let rootsHash: String
         let plans: [PlanDraws]
