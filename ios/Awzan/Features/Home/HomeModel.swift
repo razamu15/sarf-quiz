@@ -107,7 +107,7 @@ final class HomeModel {
     ///
     ///     .salim    identify · madi, mudari · malum · raf · I · salim, mudaaf · fixed(5)
     ///
-    /// Used by: the hero and list sections (its pills), currentWalk(of:).
+    /// Used by: the Home screen (the hero's pills), currentWalk(of:), HomeModelDrillTests.
     func plan(of drill: DrillPreset) -> QuizPlan {
         drill.plan(playableTypes: playableTypes())
     }

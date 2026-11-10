@@ -34,7 +34,7 @@ enum HomeWording {
 
     /// A count as the strip writes it, with a thousands comma: `1,204`.
     ///
-    /// Used by: HistoryRead's figure.
+    /// Used by: HistoryRead's figure, weakestAccuracyText(_:).
     static func count(_ count: Int) -> String {
         count.formatted(.number.locale(Locale(identifier: "en_US")))
     }
