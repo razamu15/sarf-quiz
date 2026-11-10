@@ -5,8 +5,10 @@
 //   rootsHash   the hash golden-corpus.json carries, so the Swift test can tell
 //               a stale dump from a wrong question before it compares anything.
 //   plans       three of the six standard plans of product-spec/screens/03-practice.md:
-//               the first-open plan, the widest one, and the amr alone. For each:
-//               its name, the plan, relevance's live rows, and the questions.
+//               the first-open plan, the widest one, and the amr alone; and the
+//               present in Forms I and IV, whose passive is one word in both.
+//               For each: its name, the plan, relevance's live rows, and the
+//               questions.
 //   questions   one line per card parseQuestion() built from that pool: the
 //               word drawn, the prompt's text and gloss, each row's select,
 //               option values in the order shown and right values, the
@@ -78,29 +80,39 @@ const QUESTIONS_PER_PLAN = 200;
 
 /**
  * The first-open plan, the widest standard plan and the amr alone, on sound
- * verbs in forms I, II and X, as dump-pool.mjs writes them.
+ * verbs in forms I, II and X, as dump-pool.mjs writes them; then the present in
+ * Forms I and IV.
  *
  * CHOICE: the amr alone is here because the widest plan never draws a command:
  * with both voices live a word needs a passive, and a command has none.
+ * CHOICE: Forms I and IV are here because no form of I, II and X spells a word
+ * as another does, so the Form row's right chips are always one there. In I and
+ * IV the present passive is one word, يُكْتَبُ, and every mood is in, so a
+ * mabnī يُكْتَبْنَ is spelt alike in two forms and three moods.
  *
  * Used by: the loop below.
  */
 const PLANS = [
-  { name: 'first open', tenses: ['madi', 'mudari'], voices: ['malum'], moods: ['raf'] },
+  { name: 'first open', tenses: ['madi', 'mudari'], voices: ['malum'], moods: ['raf'], forms: ['I', 'II', 'X'] },
   {
     name: 'every tense, both voices, all moods',
     tenses: ['madi', 'mudari', 'amr'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb', 'jazm'],
+    forms: ['I', 'II', 'X'],
   },
-  // Last, so the cards of the two above stay those of a dump without it.
-  { name: 'amr only', tenses: ['amr'], voices: ['malum'], moods: ['raf'] },
+  // These two last, so the cards of the plans above stay those of a dump without them.
+  { name: 'amr only', tenses: ['amr'], voices: ['malum'], moods: ['raf'], forms: ['I', 'II', 'X'] },
+  {
+    name: 'forms I and IV, the present',
+    tenses: ['mudari'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb', 'jazm'], forms: ['I', 'IV'],
+  },
 ];
 
 /**
- * What every plan above shares: sound verbs in Forms I, II and X.
+ * What every plan above shares: sound verbs, ten cards.
  *
  * Used by: planBlock().
  */
-const SOUND_VERBS = { quizType: 'identify', forms: ['I', 'II', 'X'], types: ['salim'], count: 10 };
+const SOUND_VERBS = { quizType: 'identify', types: ['salim'], count: 10 };
 
 /**
  * One card, written on one line: the word drawn as keys, what the prompt shows,
@@ -127,8 +139,8 @@ function questionLine(q) {
  *
  * Used by: the text below.
  */
-function planBlock({ name, tenses, voices, moods }) {
-  const plan = quizPlan({ tenses, voices, moods, ...SOUND_VERBS });
+function planBlock({ name, tenses, voices, moods, forms }) {
+  const plan = quizPlan({ tenses, voices, moods, forms, ...SOUND_VERBS });
   const pool = wordPool(plan);
   const { live } = relevance(pool);
   const lines = [];
