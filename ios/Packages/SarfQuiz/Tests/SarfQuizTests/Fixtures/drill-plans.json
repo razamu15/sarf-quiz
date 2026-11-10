@@ -1,0 +1,46 @@
+{
+  "rootsHash": "sha256:893a1703b4cae49ec7cd60c5a5ddac64f78418e6d03f4a14fdbc749808308ec2",
+  "wordsPerDrill": 5,
+  "cases": [
+    {
+      "name": "the shipped gate",
+      "gate": {"mahmuz":false,"lafif":false},
+      "playableTypes": ["salim","mudaaf","mithal_waw","mithal_ya","ajwaf_waw","ajwaf_ya","naqis_waw","naqis_ya"],
+      "drills": [
+        { "preset": "salim", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I"],"types":["salim","mudaaf"],"count":10}, "available": true, "cells": 1484 },
+        { "preset": "mutall", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I"],"types":["ajwaf_waw","ajwaf_ya","naqis_waw","naqis_ya","mithal_waw","mithal_ya"],"count":10}, "available": true, "cells": 2184 },
+        { "preset": "mazeed", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["II","III","IV","V","VI","VII","VIII","IX","X"],"types":["salim","mudaaf","mithal_waw","mithal_ya","ajwaf_waw","ajwaf_ya","naqis_waw","naqis_ya"],"count":10}, "available": true, "cells": 11312 }
+      ]
+    },
+    {
+      "name": "mahmūz released",
+      "gate": {"mahmuz":true,"lafif":false},
+      "playableTypes": ["salim","mahmuz","mudaaf","mithal_waw","mithal_ya","ajwaf_waw","ajwaf_ya","naqis_waw","naqis_ya"],
+      "drills": [
+        { "preset": "salim", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I"],"types":["salim","mudaaf","mahmuz"],"count":10}, "available": true, "cells": 1904 },
+        { "preset": "mutall", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I"],"types":["ajwaf_waw","ajwaf_ya","naqis_waw","naqis_ya","mithal_waw","mithal_ya"],"count":10}, "available": true, "cells": 2184 },
+        { "preset": "mazeed", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["II","III","IV","V","VI","VII","VIII","IX","X"],"types":["salim","mahmuz","mudaaf","mithal_waw","mithal_ya","ajwaf_waw","ajwaf_ya","naqis_waw","naqis_ya"],"count":10}, "available": true, "cells": 11956 }
+      ]
+    },
+    {
+      "name": "every verb type",
+      "gate": null,
+      "playableTypes": ["salim","mahmuz","mudaaf","mithal_waw","mithal_ya","ajwaf_waw","ajwaf_ya","naqis_waw","naqis_ya","lafif_mafruq","lafif_maqrun"],
+      "drills": [
+        { "preset": "salim", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I"],"types":["salim","mudaaf","mahmuz"],"count":10}, "available": true, "cells": 1904 },
+        { "preset": "mutall", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I"],"types":["ajwaf_waw","ajwaf_ya","naqis_waw","naqis_ya","mithal_waw","mithal_ya","lafif_mafruq","lafif_maqrun"],"count":10}, "available": true, "cells": 2184 },
+        { "preset": "mazeed", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["II","III","IV","V","VI","VII","VIII","IX","X"],"types":["salim","mahmuz","mudaaf","mithal_waw","mithal_ya","ajwaf_waw","ajwaf_ya","naqis_waw","naqis_ya","lafif_mafruq","lafif_maqrun"],"count":10}, "available": true, "cells": 11956 }
+      ]
+    },
+    {
+      "name": "sālim alone",
+      "gate": null,
+      "playableTypes": ["salim"],
+      "drills": [
+        { "preset": "salim", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I"],"types":["salim"],"count":10}, "available": true, "cells": 644 },
+        { "preset": "mutall", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["I"],"types":[],"count":10}, "available": true, "cells": 644 },
+        { "preset": "mazeed", "plan": {"quizType":"identify","tenses":["madi","mudari"],"voices":["malum"],"moods":["raf"],"forms":["II","III","IV","V","VI","VII","VIII","IX","X"],"types":["salim"],"count":10}, "available": true, "cells": 2520 }
+      ]
+    }
+  ]
+}
