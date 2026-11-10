@@ -1365,9 +1365,14 @@ check(derivedNoun(akhadha, 'VIII', 'ismFail') == null,
     `a ḍamma hamza after a long ī keeps its yāʾ too — got ${seatHamzas('يَجِيءُونَ')}`);
   check(nfc(seatHamzas('مَجِيءِهِ')) === nfc('مَجِيئِهِ'),
     `and so does a kasra one — got ${seatHamzas('مَجِيءِهِ')}`);
-  // The control: at the end of the word the hamza after a long ī is bare.
+  // The control: at the end of the word the hamza after a long ī is bare,
+  // whatever its ending.
   check(nfc(derivedNoun(byRoot('برء'), 'II', 'masdar')) === nfc('تَبْرِيء'),
     `تَبْرِيء, not تَبْرِيئ — got ${derivedNoun(byRoot('برء'), 'II', 'masdar')}`);
+  check(nfc(seatHamzas('يَجِيءُ')) === nfc('يَجِيءُ'),
+    `يَجِيءُ with a ḍamma ending, not يَجِيئُ — got ${seatHamzas('يَجِيءُ')}`);
+  check(nfc(seatHamzas('يَجِيءَ')) === nfc('يَجِيءَ'),
+    `and يَجِيءَ with a fatḥa one, not يَجِيئَ — got ${seatHamzas('يَجِيءَ')}`);
 }
 
 // THE GENERAL INVARIANT, and the one that catches the next يءس before a student
