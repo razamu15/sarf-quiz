@@ -2,6 +2,9 @@
 
 import SwiftUI
 
+// CHOICE: `body`, with `arabicBody` for an Arabic answer, as the sheet's tips are set;
+// the design's 13pt sentence has no type style. A term is made semibold with
+// `fontWeight` inside the one Text, as SetupBar's kinds are.
 /// One sentence of a miss card, from its phrases: the sentence's own words
 /// muted; an answer named in English in ink and semibold; an Arabic answer in
 /// ink, isolated and in the Arabic face, never bold.

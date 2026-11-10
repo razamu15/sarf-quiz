@@ -23,6 +23,7 @@ struct ResultsMissCard: View {
         VStack(alignment: .leading, spacing: Midad.space2) {
             wordAndReading
             said
+            // CHOICE: the tip is a muted line of its own under the sentences.
             if let tipLine = miss.tipLine {
                 RunningText(tipLine, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
                     .foregroundStyle(Midad.inkMuted)
@@ -61,6 +62,8 @@ struct ResultsMissCard: View {
         .environment(\.layoutDirection, .leftToRight)
     }
 
+    // CHOICE: a typed miss says "You wrote" and the word, marked as the quiz's diff
+    // marks it; the tip under it says why, with no sentence of the card's own.
     /// What was said: the typed word with its differing letter marked, as the
     /// quiz marked it; otherwise the miss's sentences.
     ///

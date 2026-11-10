@@ -52,6 +52,8 @@ enum ResultsCopy {
     /// Used by: ResultsButtonsSection.
     static let sameSetupGaveNothing = "This setup gave no question this time."
 
+    // CHOICE: spelled out in English whatever the phone's language, as the rest of
+    // Results' words are.
     /// A count written out in English words, as the misses heading and the streak
     /// line say it.
     ///

@@ -69,6 +69,7 @@ export function renderResults() {
 
   // The recap reads the embedded question, which is why a stored session could
   // reproduce this screen — the meaning is on the record, not only in memory.
+  // CHOICE: each entry lists its word beside its meaning, as the design's recap does.
   const vocab = vocabularyOf(run.answers);
   if (vocab.length) {
     const list = el('<div class="review"></div>');

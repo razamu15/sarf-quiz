@@ -33,6 +33,7 @@ extension ResultsModel {
     ///     [she helps / will help, you (m) help / will help]   “she helps / will help” · “you (m) help / will help”
     ///
     /// Used by: Miss.readingLine, VocabularyEntry.readingLine.
+    // CHOICE: every reading is shown, each quoted, joined by a dot.
     // Off the main actor, since a Miss and a VocabularyEntry, which aren't on it, read it.
     nonisolated static func readingLine(of readings: [String]) -> String {
         readings.map(QuizCopy.quotedReading).joined(separator: " · ")

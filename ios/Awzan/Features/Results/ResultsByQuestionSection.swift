@@ -15,8 +15,9 @@ import SwiftUI
 struct ResultsByQuestionSection: View {
     let rows: [CategoryAccuracy]
 
-    /// The meter's column and the count's, at the design's widths, so every row's
-    /// meter starts at the same place.
+    // CHOICE: fixed columns at the design's widths, which no spacing token holds,
+    // so every row's meter starts at the same place.
+    /// The meter's column and the count's.
     private static let meterWidth: CGFloat = 54
     private static let countWidth: CGFloat = 34
 
