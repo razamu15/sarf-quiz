@@ -77,12 +77,13 @@ struct Rig {
     }
 
     /// The stub standing in for a group's engine. A group with no stub (its backing
-    /// is `.unbuilt`) fails the test that asks, naming the group, and the run goes on.
+    /// is `.unbuilt`) fails the test that asks, on the line that asked, naming the
+    /// group, and the run goes on.
     ///
     /// Used by: CitationAndWaznTests and ConjugationServiceTests, to see which
     /// conjugator a call reached and what it was asked.
-    func stub(_ group: VerbTypeGroup) throws -> StubConjugator {
-        try #require(stubs[group], "\(group) has no stub: its backing is .unbuilt")
+    func stub(_ group: VerbTypeGroup, sourceLocation: SourceLocation = #_sourceLocation) throws -> StubConjugator {
+        try #require(stubs[group], "\(group) has no stub: its backing is .unbuilt", sourceLocation: sourceLocation)
     }
 
     /// Every call made to any stub.
