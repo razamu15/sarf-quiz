@@ -29,6 +29,8 @@ private let plans: [QuizPlan] = [
 @Suite("Parse cards for every drawn word")
 struct ParseQuestionPropertyTests {
     /// One card the entry drew, with the pool and the rows it was asked.
+    ///
+    /// Used by: init, which draws them, and every test below.
     private struct DrawnCard {
         let pool: WordPool
         let live: [ParseAxisRule]
@@ -79,7 +81,7 @@ struct ParseQuestionPropertyTests {
         }
     }
 
-    /// Every row has a right chip, and every right chip was offered.
+    /// Every row has a right chip.
     @Test func everyRowHasARightChip() {
         for card in cards {
             #expect(card.rows.allSatisfy { !$0.correctKeys.isEmpty }, "\(card.drawn.word)")

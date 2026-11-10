@@ -87,7 +87,7 @@ struct ParseQuestionTests {
         #expect(question.wordSpec == tansuru.wordSpec)
         #expect(question.prompt == .word(text: "تَنْصُرُ", gloss: "to help"))
         let rows = try rows(of: question)
-        #expect(rows.map(\.axis) == [.form, .tense, .doer])
+        try #require(rows.map(\.axis) == [.form, .tense, .doer])
         #expect(rows.map(\.selectionRule) == [.one, .one, .many])
         #expect(rows[0].correctKeys == [.form(.i)])
         #expect(rows[1].correctKeys == [.tense(.mudari)])
