@@ -1,4 +1,4 @@
-// Practice's own words: the sentence naming the verb types that come later, the setup bar's count, and the chart count.
+// Practice's own words: the section and bar labels, the sentence naming the verb types that come later, the setup bar's count, and the chart count.
 //
 // The expected sentences are the spec's (product-spec/screens/03-practice.md) and the design's mock.
 
@@ -8,6 +8,16 @@ import Testing
 @testable import Awzan
 
 struct PracticeWordingTests {
+    /// The sections' and the setup bar's labels, as the spec and the design word them.
+    @Test func theSectionsAndTheBarAreLabelled() {
+        #expect(PracticeWording.quizTypeLabel == "What kind of question")
+        #expect(PracticeWording.verbTypeLabel == "Verb type")
+        #expect(PracticeWording.formLabel == "Form")
+        #expect(PracticeWording.setupBarHeading == "This setup asks")
+        #expect(PracticeWording.lengthLabel == "How many")
+        #expect(PracticeWording.startLabel == "Start")
+    }
+
     @Test func theTwoHeldBackGroupsAreNamedInOneSentence() {
         #expect(PracticeWording.arriveLater([.mahmuz, .lafif])
             == "Hamzated and lafīf verbs arrive in a later version.")
