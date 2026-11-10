@@ -1,4 +1,4 @@
-// Every builder's question from a real stream, answered every wrong way: each wrong answer gets a tip, and no right one does.
+// Every builder's questions, answered wrong as smoke.mjs answers them: each wrong answer gets a tip, no right one does.
 
 import SarfCore
 import Testing
@@ -91,7 +91,7 @@ struct TipSweepTests {
         #expect(questions.flatMap(everyWrongAnswer(to:)).count > 500)
     }
 
-    /// Each wrong answer the screen can give gets at least one tip.
+    /// Each wrong answer `smoke.mjs` gives gets at least one tip. Part-right picks on a many-pick row are not swept.
     @Test func everyWrongAnswerGetsATip() {
         for question in questions {
             for answer in everyWrongAnswer(to: question) {
