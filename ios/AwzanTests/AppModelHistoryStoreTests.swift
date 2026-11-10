@@ -38,7 +38,8 @@ final class AppModelHistoryStoreTests {
 
     /// The store's file is a stored name: moved or renamed once the app ships, an
     /// update would leave every student's history behind. It is `default.store`
-    /// in the app's Application Support folder, and opening the app model makes it.
+    /// in the app's Application Support folder, and the file is there once the
+    /// app model is loaded.
     @Test func theStoreIsDefaultStoreInApplicationSupport() throws {
         let model = try AppModel.load(settings: Settings(defaults: defaults))
         let configuration = try #require(model.historyContainer.configurations.first)
