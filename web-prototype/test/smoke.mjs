@@ -2131,13 +2131,18 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
 // A part-right iʿrāb row gets its own tip, each way round, on a real card. The
 // sweep above meets a word both marfūʿ and manṣūb only now and then, so these
 // draw from a pool full of them: يَنْسَى and يُرْمَى, whose alif takes no fatḥa.
+// A second pool asks jazm, for a dual like يَكْتُبَا, manṣūb and majzūm alike.
 {
-  const pool = wordPool(quizPlan({
+  const naqisPool = wordPool(quizPlan({
     quizType: 'identify', tenses: ['mudari'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb'],
     forms: ['I'], types: ['salim', 'naqis_ya'], count: 10,
   }), PLAYABLE);
-  /** The tips of the first card whose iʿrāb row wants `wanted`, picked as `picked`; null if none is drawn. */
-  const irabTips = (wanted, picked) => {
+  const jazmPool = wordPool(quizPlan({
+    quizType: 'identify', tenses: ['mudari'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb', 'jazm'],
+    forms: ['I'], types: ['salim'], count: 10,
+  }), PLAYABLE);
+  /** The tips of the pool's first card whose iʿrāb row wants `wanted`, picked as `picked`; null if none is drawn. */
+  const irabTips = (pool, wanted, picked) => {
     let n = 0;
     for (const q of questionStream(pool)) {
       if (++n > 300) break;
@@ -2149,13 +2154,17 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
     }
     return null;
   };
-  check(irabTips(['raf'], ['raf', 'nasb']) === 'one-ending-one-irab',
+  check(irabTips(naqisPool, ['raf'], ['raf', 'nasb']) === 'one-ending-one-irab',
     'a marfūʿ word picked marfūʿ and manṣūb gets the tip for a wrong state beside the right one');
-  check(irabTips(['raf', 'nasb'], ['raf']) === 'select-every-matching-irab',
+  check(irabTips(naqisPool, ['raf', 'nasb'], ['raf']) === 'select-every-matching-irab',
     'a word both marfūʿ and manṣūb picked marfūʿ alone gets the tip for a right state left out');
   // More picks than right states is not enough: the right one must be among them.
-  check(irabTips(['raf'], ['nasb', 'mabni']) === 'raf-is-the-default,mudari-is-murab',
+  check(irabTips(naqisPool, ['raf'], ['nasb', 'mabni']) === 'raf-is-the-default,mudari-is-murab',
     'a marfūʿ word picked manṣūb and mabnī gets no tip for a wrong state beside the right one');
+  // Nor is one right state of two: majzūm is left out here.
+  check(irabTips(jazmPool, ['nasb', 'jazm'], ['nasb', 'raf', 'mabni'])
+    === 'lam-is-jussive-in-form-past-in-meaning,raf-keeps-the-nun,nasb-against-jazm-is-the-last-haraka,mudari-is-murab',
+    'a word both manṣūb and majzūm picked manṣūb, marfūʿ and mabnī gets no tip for a wrong state beside the right ones');
 }
 
 // ---------------------------------------------------------------------------
