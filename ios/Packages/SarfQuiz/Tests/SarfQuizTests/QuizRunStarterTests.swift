@@ -1,4 +1,4 @@
-// A run starter keeps the three things every run is handed: how to make its recorder, the random source and the clock.
+// A run starter keeps the three things every run is handed (how to make its recorder, the random source, the clock), and has two starts.
 
 import Foundation
 import Testing
@@ -31,5 +31,11 @@ struct QuizRunStarterTests {
         var kept = starter.random
         var seven = SeededRandomSource(seed: 7)
         #expect(kept.next() == seven.next())
+    }
+
+    /// The cover's start for Drill these again, by name and type. The closure is made and never called,
+    /// because the body stops until it is written. The app's start is pinned in CoverPublicAccessTests.
+    @Test func theCoverStartsARunOfGivenQuestions() {
+        let _: @MainActor (QuizRunStarter, [Question], WordPool) -> QuizRun = { $0.start(asking: $1, from: $2) }
     }
 }

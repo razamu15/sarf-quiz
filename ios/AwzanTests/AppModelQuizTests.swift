@@ -1,6 +1,7 @@
-// The app model holds the quiz cover on screen, and at launch there is none.
+// The app model holds the quiz cover on screen, at launch there is none, and a tab opens one with a pool and a kind.
 
 import Foundation
+import SarfQuiz
 import Testing
 @testable import Awzan
 
@@ -20,6 +21,13 @@ final class AppModelQuizTests {
 
     /// The app opens on its tabs: no quiz is up until a tab starts one.
     @Test func noQuizIsUpAtLaunch() {
-        #expect(app.quizCover == nil)
+        let shown: QuizCover? = app.quizCover
+        #expect(shown == nil)
+    }
+
+    /// openQuiz by name and type. The closure is made and never called, because the body stops until it
+    /// is written. Practice's Start and Home's drills call it, so a changed label stops this building.
+    @Test func aTabOpensAQuizWithAPoolAndAKind() {
+        let _: @MainActor (AppModel, WordPool, SessionKind) -> Bool = { $0.openQuiz(drawingFrom: $1, as: $2) }
     }
 }

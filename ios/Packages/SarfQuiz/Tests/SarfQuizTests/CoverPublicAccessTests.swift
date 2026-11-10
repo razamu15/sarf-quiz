@@ -1,4 +1,4 @@
-// What the app makes and reads of the quiz cover, through a plain import: an init or a read made internal stops this building.
+// What the app makes, reads and calls of the quiz cover, through a plain import: one made internal, or renamed, stops this building.
 
 import SarfQuiz   // not @testable: this file sees SarfQuiz as the app does
 import Testing
@@ -20,5 +20,17 @@ struct CoverPublicAccessTests {
         #expect(cover.page.run === run)
         #expect(cover.run === run)
         #expect(cover.id == ObjectIdentifier(cover))
+    }
+
+    /// The five intents the screens call and the start the app model calls, by name and type. Each closure
+    /// is made and never called, because every body stops until it is written. A renamed intent, a changed
+    /// label or a lost answer stops this building.
+    @Test func theAppCallsTheIntentsAndTheStart() {
+        let _: @MainActor (QuizCover) -> Void = { $0.finish() }
+        let _: @MainActor (QuizCover) -> Void = { $0.quit() }
+        let _: @MainActor (QuizCover) -> Void = { $0.close() }
+        let _: @MainActor (QuizCover) -> Bool = { $0.sameSetupAgain() }
+        let _: @MainActor (QuizCover, [Question]) -> Void = { $0.drillAgain($1) }
+        let _: @MainActor (QuizRunStarter, WordPool, SessionKind) -> QuizRun? = { $0.start(drawingFrom: $1, as: $2) }
     }
 }
