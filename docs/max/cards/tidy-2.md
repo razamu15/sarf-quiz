@@ -21,15 +21,16 @@ The checker's first pass raised only these two for you. On 1 it picks what I did
 commit must build. Fix round 1 (`d855ce7`, `f1ddbce`) changes neither question. Its second pass keeps both open, with
 the same picks, and confirms 2 with a build: with `ConjugationServiceTests` as it is on the base, SarfCore's tests
 stop at `call can throw but is not marked with 'try'` (its break 13). Fix round 2 (`2381aaa`) changes neither
-question either.
+question either, and nor does fix round 3 (`c67b35e`, `7ce859d`, `e8acf62`): all three come after `2806257`.
 
 ## What it is
 
 The lows that twelve Wave 1 and 2 cards left in files that weren't theirs. Most are comments: 44 `Used by:` lines
 that missed a caller, and three missing `CHOICE:` comments. Two touch test code: the pool and parse-row parity tests
 now read the shared `DumpedPlan`, and `Rig.stub(_:)` fails the test that asks for a missing stub instead of crashing
-the whole SarfCore run. One citation test also reads `Rig.allCalls` positively, so that helper is pinned. Nothing
-the app does changes, and every test count is the same as before.
+the whole SarfCore run. Two citation tests read `Rig.allCalls` positively, one where sālim's stub answers and one
+where muḍāʿaf's does, and a third asks for lafīf's missing stub, so the issue and the line it lands on are pinned.
+Nothing the app does changes, and every test count is the same as before.
 
 ## Picture
 
@@ -45,6 +46,9 @@ brief item                 card it came from                      commit    file
                                                                   2806257   ConjugationServiceTests (wiring)
                                                                   f1ddbce   ServiceFixtures (fix round 1: the caller's line)
                                                                   2381aaa   CitationAndWaznTests (fix round 2: allCalls read)
+                                                                  c67b35e   CitationAndWaznTests (fix round 3: allCalls, muḍāʿaf)
+                                                                  7ce859d   CitationAndWaznTests (fix round 3: lafīf's stub)
+                                                                  e8acf62   ServiceFixtures (fix round 3: stub's Used by)
 6  VerbForm.name CHOICE    s4-1 · finding 8                       843d27e   Terms
    two Used by lines       s8a · finding 10                       423d521   MoreLicencesPage · MoreWording
    CHOICE prefixes         r5 · finding 9                         b5db1f5   AjwafChartAuditTests
@@ -68,8 +72,8 @@ r6, s4-1, s8a, d3-0, d3a, d3b and d3c.
 | SarfQuiz tests `DumpedPlan.swift` | its `Used by:` names all three readers; `FUTURE FIX, one plan decoder` is closed | `PoolParityTests`, `ParseAxisLiveParityTests`, `RelevanceParityTests` |
 | SarfQuiz tests `PoolParityTests.swift`, `ParseAxisLiveParityTests.swift` | each loses its private `DumpedPlan` (17 lines) | gate 3 |
 | SarfQuiz tests `QuestionSamples.swift` | the type's and each sample's `Used by:` list every test that reads them | the comments only |
-| SarfCore tests `ServiceFixtures.swift` | `Rig.stub(_:sourceLocation:)` throws through `#require`, naming the group, on the calling line; a doc comment with `Used by:` | `CitationAndWaznTests`, `ConjugationServiceTests` |
-| SarfCore tests `CitationAndWaznTests.swift` | `try` on its five `stub(_:)` calls; `formIXAsksTheConjugatorForItsName` checks `allCalls` is the one recognition call | |
+| SarfCore tests `ServiceFixtures.swift` | `Rig.stub(_:sourceLocation:)` throws through `#require`, naming the group, on the calling line; a doc comment with `Used by:`, which also names `aTypeWithNoEngineHasNone` | `CitationAndWaznTests`, `ConjugationServiceTests` |
+| SarfCore tests `CitationAndWaznTests.swift` | `try` on its six `stub(_:)` calls; `formIXAsksTheConjugatorForItsName` (sālim) and `formIXIsNilWhereTheConjugatorHasNoStems` (muḍāʿaf) check `allCalls` is the one recognition call; `aTypeWithNoEngineHasNone` asks for lafīf's stub inside `withKnownIssue`, matched on the message and on this file | |
 | SarfCore tests `ConjugationServiceTests.swift` *(wiring)* | `try` on its eight `stub(_:)` calls; six tests now `throws` | |
 | SarfCore tests `AjwafChartAuditTests.swift` | the two plain comments are `CHOICE:`s that say the choice | the comments only |
 | `Features/More/MoreLicencesPage.swift`, `MoreWording.swift` | `LicenceText` and `licenceUnreadable(_:)` have `Used by:` | the comments only |
@@ -82,7 +86,8 @@ r6, s4-1, s8a, d3-0, d3a, d3b and d3c.
 
 - `Rig.stub(_:sourceLocation:)` (`ServiceFixtures.swift`). This is the one change to how a test runs. A missing stub
   is now a recorded issue with its cause, `.naqis has no stub: its backing is .unbuilt`, on the test line that asked,
-  and the run goes on.
+  and the run goes on. `aTypeWithNoEngineHasNone` pins that, in the way `FixtureTests.aMissingFixtureFailsTheTest`
+  pins SarfQuiz's `Fixture.data(named:)`.
 - `DumpedPlan` (`SarfQuiz/Tests/…/DumpedPlan.swift`). The two copies it replaces were identical to it, field for field
   and line for line in `quizPlan`.
 - `QuestionSamples`. Each sample's `Used by:` names only the tests that read that sample. I worked them out with grep,
@@ -104,7 +109,7 @@ skipped.
 | 2 | `PoolParityTests` and `ParseAxisLiveParityTests` keep private `DumpedPlan`s | s3-3 | fixed. Both read the shared one, and the `FUTURE FIX` is closed |
 | 3 | `Root.init(radicals:verbType:forms:)`, `RootForm.init(bab:…)` miss the made-up root | skeleton-builders | fixed |
 | 4 | `QuestionSamples`' lines name only the storage tests | skeleton-run | fixed. That card named 7 run tests; the lines also missed 10 grading, tip and glossary tests, now named |
-| 5 | `Rig.stub(_:)` force-unwraps | r6 | fixed, as the card suggested, and in fix round 1 the issue lands on the calling line. Proven by re-making r6's break 18 (*Proof*). In fix round 2, `Rig.allCalls`, beside it, gets a positive read |
+| 5 | `Rig.stub(_:)` force-unwraps | r6 | fixed, as the card suggested, and in fix round 1 the issue lands on the calling line. Proven by re-making r6's break 18 (*Proof*). In fix round 2, `Rig.allCalls`, beside it, gets a positive read. In fix round 3 it gets a second, on muḍāʿaf's stub, and a test asks for lafīf's missing stub, which pins the issue and its line |
 | 6 | no `CHOICE:` on `VerbForm.name` | s4-1 | fixed |
 | 6 | no `Used by:` on `MoreLicencesPage.LicenceText`, `MoreCopy.licenceUnreadable(_:)` | s8a | fixed |
 | 6 | `Pill`'s `Used by:` leaves out `PillTests` | d3-0 | fixed, together with its new callers |
@@ -122,8 +127,8 @@ skipped.
 | r5's two comments are reworded to say the choice, not only given a `CHOICE:` prefix | the prefix alone, as the checker suggested | no | `AjwafChartAuditTests.swift` |
 | `RootTiles`' header no longer says "Tables' search rows and header", because only the Tables bench draws it | keep the Tables screen in the line | no | `RootTiles.swift` |
 | `stub(_:)` takes `sourceLocation: SourceLocation = #_sourceLocation` and hands it to `#require`, so the issue lands on the test line that asked (checker finding 4) | leave the issue at `ServiceFixtures.swift:85`, where the message and the test's name still give the cause | no | `ServiceFixtures.swift` (`f1ddbce`) |
-| `Rig.allCalls` gets its positive read in `formIXAsksTheConjugatorForItsName`: one line in the unit's own file, no new test (checker finding 9) | the line the checker suggested, in `aWordThatCanExistReachesTheConjugator`, which is in a shared file and would need a second `wiring:` commit; or no line, with break 14 under *Not checked* | no | `CitationAndWaznTests.swift` (`2381aaa`) |
-| Break 7 is named under *Not checked*, with no test (checker finding 8) | a `RigTests.swift` with one test that asks for an unbuilt group's stub inside `withKnownIssue` and matches the issue's line. SarfCore goes to 461 tests, and the test has to change when the last unbuilt group gets its engine (lafīf, the one today) | no | this card |
+| `Rig.allCalls` gets its positive reads in `formIXAsksTheConjugatorForItsName` (fix round 2) and `formIXIsNilWhereTheConjugatorHasNoStems` (fix round 3), one line each in the unit's own file, no new test (checker findings 9 and 11) | the line the checker first suggested, in `aWordThatCanExistReachesTheConjugator`, which is in a shared file and would need a second `wiring:` commit; or no line, with breaks 14 and 17 under *Not checked* | no | `CitationAndWaznTests.swift` (`2381aaa`, `c67b35e`) |
+| A missing stub is pinned inside the existing `aTypeWithNoEngineHasNone`: `withKnownIssue` around `try rig.stub(.lafif)`, matched on the message (`lafif has no stub`) and on the file the issue lands in, as `FixtureTests.aMissingFixtureFailsTheTest` does (checker findings 8 and 12). SarfCore stays at 460 tests and now reports **2 known issues**, not 1. The test already rests on lafīf having no engine, through its citation check, so when lafīf's engine lands it changes anyway: the new lines then fail with `Known issue was not recorded` | a test of its own (a `RigTests.swift`, or a seventh citation test): SarfCore goes to 461, against the brief's unchanged counts; match the issue's exact line, as the checker's probe did, which needs a `#line` taken above the call, where the file alone already tells the test's line from the helper's; or no test, with breaks 7 and 19 under *Not checked*, as fix round 2 did for 7 | no | `CitationAndWaznTests.swift` (`7ce859d`) |
 | Fix round 1 completes all four prompt-card lines, not only the two the checker named: `PromptCardContent` gains `QuizPromptSectionTests`, and `PromptCardSize` gains it, `QuizPromptPreview` and the gallery bench | fix `PromptCard` and `PromptPill` only, and leave the other two for later | no | `PromptCard.swift` (`d855ce7`) |
 
 ## Proof
@@ -193,19 +198,46 @@ sālim-only, is under *Leaves for later*. No code changed, only this card. The g
   ["recognition"]`. In the checker's recheck, the same break passed all 460. The break was put back and the tree is clean. The log is
   `$TMPDIR/sprint-tidy-2/r2-break14.log`.
 
+**Fix round 3** (`c67b35e`, `7ce859d`, `e8acf62`), on the final tree:
+
+- **The change:** `formIXIsNilWhereTheConjugatorHasNoStems` gains `#expect(rig.allCalls == ["recognition"])`, read
+  where muḍāʿaf's stub is asked (checker finding 11). `aTypeWithNoEngineHasNone` gains a `withKnownIssue` around
+  `try rig.stub(.lafif)`, matched on the message and on the file (finding 12). `stub(_:)`'s `Used by:` names that
+  test. No test is added, so every count stays the same.
+- **SarfCore:** **460 tests in 91 suites passed**, **2 known issues**, no warnings. The new known issue is the
+  one asked for: `aTypeWithNoEngineHasNone` at `CitationAndWaznTests.swift:60:29`, `.lafif has no stub: its backing
+  is .unbuilt`. The other is the one there before (`aRootFormMissingFromTheCorpusFailsTheTest`). The log is
+  `$TMPDIR/sprint-tidy-2/r3-sarfcore-final.log`.
+- **SarfQuiz:** **451 tests in 71 suites passed**, 1 known issue, no warnings. The log is
+  `$TMPDIR/sprint-tidy-2/r3-sarfquiz.log`.
+- **App:** `agent-app-test.sh` on `7ce859d`: **523 tests in 79 suites passed**, `** TEST SUCCEEDED **`, no compiler
+  warnings. `e8acf62` came after it and changes one comment in a SarfCore test file, which the app doesn't build.
+  The log is `$TMPDIR/sprint-tidy-2/r3-app.log`.
+- **JS smoke:** **502 passed, 0 failed**. `export-content.mjs --check`: up to date.
+- **`unit-files.sh <worktree> 5e54cc3`:** the same files as before: the card, 32 files in the unit's own commits, and
+  `ConjugationServiceTests.swift` in `wiring: tidy-2`.
+- **The checker's breaks, made again, one at a time, each put back with `git checkout -- <file>`:**
+  - **Break 17**, `allCalls` gathering only sālim's stub: `formIXIsNilWhereTheConjugatorHasNoStems` fails at
+    `CitationAndWaznTests.swift:38:9`, `(rig.allCalls → []) == ["recognition"]`. Log `r3-break17.log`.
+  - **Break 19**, `stub(_:)` handing back a fresh `StubConjugator` for a missing group, with no issue:
+    `aTypeWithNoEngineHasNone` fails at `CitationAndWaznTests.swift:59:28`, `Known issue was not recorded`. Log
+    `r3-break19.log`.
+  - **Break 7**, `stub(_:)` no longer handing `sourceLocation` to `#require`: `aTypeWithNoEngineHasNone` fails
+    twice, once with the issue at `ServiceFixtures.swift:86:13` (the line before `e8acf62` moved it to 87), which
+    no longer matches, and once with `Known issue was not recorded`. Log `r3-break7.log`.
+
+  The tree was clean after each.
+
 **Not checked:**
 
-- **Three breaks no test catches**, from the checker's passes (finding 10):
+- **Two breaks no test catches**, from the checker's passes (finding 10):
   - **Break 3**, `DumpedPlan` keeping only a plan's first verb type. Every dumped plan is `types: ["salim"]`, so the
     break changes no plan. Pinning it needs a two-type plan in `dump-pool.mjs`, a shared file (*Leaves for later*).
-  - **Break 7**, `stub(_:)` no longer handing `sourceLocation` to `#require`. Only the line the issue lands on moves;
-    the issue still fails its test, names the group and carries the test's name. A test could pin it, as the
-    checker's probe did: ask for lafīf's stub inside `withKnownIssue` and match the issue's line. I left it out
-    because the brief keeps SarfCore at 460 tests and the unit to the lines it names, and the test would rest on
-    lafīf being unbuilt (*Choices to veto*).
   - **Break 11**, a private `DumpedPlan` put back in one parity test. No test can catch it, because the copy is the
     same code as the shared one. Only the diff shows which decoder a file reads.
-- **Break 14** (`allCalls` always `[]`) is now caught, by the line above.
+- **Breaks 7, 14, 17 and 19 are now caught**, by the lines above. Breaks 17 and 18 made together still get past
+  both `allCalls` reads, because with every conjugator asked, sālim's stub alone holds the one call each read
+  expects. `theEngineTriedAnswersItsGroupAndNothingElseChanges` catches that pair. I didn't run it again.
 - I didn't build each commit on its own. `c8d903b` is known not to build SarfCore's tests until `2806257` lands
   (*Needs the owner* 2); the checker's second pass confirmed it with a build.
 - A caller reached only through a key path, a protocol or a generic could be missing from a `Used by:` line, because
@@ -646,4 +678,6 @@ Problems I saw on the way. None of them is in this brief, so I left each line al
   `plan-pools.json` are `types: ["salim"]`, so a `DumpedPlan` that kept only a plan's first verb type would pass every
   parity test. A plan that ticks two types, sālim and ajwaf say, in `dump-pool.mjs` would pin it. The script and the
   fixture are shared files, so that is the owner's change.
+- **The rest of `ServiceFixtures.swift` has no `Used by:`**: `StubConjugator`, `Rig`, `Rig.allCalls`, `testRoot`
+  and `Shapes`. Only `stub(_:)` was in this brief.
 - **`FUTURE FIX` closed:** *one plan decoder* (`DumpedPlan.swift`). None added.
