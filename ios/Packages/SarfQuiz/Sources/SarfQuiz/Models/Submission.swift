@@ -9,7 +9,9 @@
 ///     typed    text "يَنْصُرُ "          as typed: not yet normalised or trimmed
 ///     parse    picked [doer: [p3fs], tense: [mudari], …]
 ///
-/// A parse row with no entry was left blank, and grades wrong.
+/// grade() takes only what Check lets the screen send: a pick on every row the
+/// card asks, exactly one where one is asked, a word that isn't blank. It stops
+/// on anything else.
 ///
 /// Used by: the quiz run (builds it from the screen's picks), grade().
 public enum Submission: Hashable, Sendable {

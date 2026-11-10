@@ -12,8 +12,11 @@ import SarfCore
 ///     typed      NFC, trimmed, then equal to the accepted word, final ḥaraka included
 ///
 /// Picking one of two right options is wrong, and so is a right one with a wrong
-/// one: تَنْصُرُ's doer row wants هِيَ and أَنْتَ both. A submission in another
-/// mode than the question's is a programming error, and stops the app.
+/// one: تَنْصُرُ's doer row wants هِيَ and أَنْتَ both.
+///
+/// A submission the screen can't send is a programming error, and stops the
+/// app: one in another mode than the question's, a pick that wasn't offered, a
+/// blank row or question, two picks where one is asked, or a blank word.
 ///
 /// Used by: the quiz run.
 public func grade(_ question: Question, _ submission: Submission, answeredAt: Date) -> Answer {
@@ -26,17 +29,24 @@ public func grade(_ question: Question, _ submission: Submission, answeredAt: Da
         // pick for a row the card doesn't ask stops the app.
         let unasked = Set(picked.keys).subtracting(rows.map(\.axis))
         precondition(unasked.isEmpty, "picks for rows the card doesn't ask: \(unasked.map(\.rawValue).sorted())")
-        // No entry means the row was left blank: nothing was picked, so it grades wrong.
-        let judgements = rows.map { judge($0, picked: picked[$0.axis] ?? []) }
+        let judgements = rows.map { row in
+            // No entry means the row was left blank, the same as an empty pick.
+            let rowPicks = picked[row.axis] ?? []
+            checkPickCount(rowPicks, by: row.selectionRule, on: "the \(row.axis.rawValue) row")
+            return judge(row, picked: rowPicks)
+        }
         // ACCEPTED TRADE-OFF: four right rows and one wrong make a wrong card. The
         // session counts cards; each row keeps its own verdict for the stats.
         return Answer(question: question, given: .parse(rows: judgements),
                       isCorrect: judgements.allSatisfy(\.isCorrect), answeredAt: answeredAt)
 
-    case .choice(_, let options):
+    case .choice(let selectionRule, let options):
         guard case .choice(let picked) = submission else {
             preconditionFailure("a choice question is answered by picking, not with \(submission)")
         }
+        // CHOICE: a choice with nothing picked stops, as a blank row does. Check
+        // stays off until something is picked.
+        checkPickCount(picked, by: selectionRule, on: "the question")
         let correctKeys = Set(options.filter(\.isCorrect).map(\.key))
         // CHOICE: the exact set match is written out at its two uses, here and in judge().
         return Answer(question: question, given: .choice(picked: pickedInShownOrder(picked, of: options)),
@@ -51,6 +61,8 @@ public func grade(_ question: Question, _ submission: Submission, answeredAt: Da
         // CHOICE: trimmed of Foundation's spaces and newlines. A byte-order mark,
         // U+FEFF, is not one of them.
         let typed = text.precomposedStringWithCanonicalMapping.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Check stays off for a word of only spaces, so one here is the screen's mistake.
+        precondition(!typed.isEmpty, "the typed word is blank")
         // CHOICE: Swift's ==, which compares by meaning; between two NFC words it
         // is the same as comparing them scalar by scalar.
         if typed == acceptedWord {
@@ -62,6 +74,22 @@ public func grade(_ question: Question, _ submission: Submission, answeredAt: Da
         return Answer(question: question,
                       given: .typed(text: typed, divergeAt: ArabicText.firstDifferingCluster(typed, acceptedWord)),
                       isCorrect: false, answeredAt: answeredAt)
+    }
+}
+
+// CHOICE: one function for both checks, so a choice and each parse row stop on
+// the same rule.
+/// Stops on picks the screen can't send. Check stays off until something is
+/// picked, and a tap on a one-pick row or question replaces its pick.
+///
+///     tense row, one, picked [madi, mudari]    stops: the tense row takes one pick, not 2
+///
+/// Used by: grade(), for a choice question and for each parse row.
+private func checkPickCount(_ picked: Set<OptionKey>, by rule: SelectionRule, on asked: String) {
+    precondition(!picked.isEmpty, "\(asked) was left blank")
+    switch rule {
+    case .one: precondition(picked.count == 1, "\(asked) takes one pick, not \(picked.count)")
+    case .many: break
     }
 }
 
