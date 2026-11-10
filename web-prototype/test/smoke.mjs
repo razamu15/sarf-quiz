@@ -1715,6 +1715,10 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   check(both.every((q) => grade(q, ['ismFail']).correct && grade(q, ['ismMaful']).correct
       && !grade(q, ['masdar']).correct),
     'either participle grades right for مُشْتَقّ, the maṣdar wrong');
+  // The JS has no stop for a wrong count of picks, so the one-pick judge's count
+  // is what grades both participles at once, or nothing picked, wrong.
+  check(both.every((q) => !grade(q, ['ismFail', 'ismMaful']).correct && !grade(q, []).correct),
+    'one pick for مُشْتَقّ: both participles at once grade wrong, and so does nothing picked');
   check(both.every((q) => q.feedback.explanation
       === 'مُشْتَقّ is the اسْم فَاعِل and the اسْم مَفْعُول of اِشْتَقَّ يَشْتَقُّ.'),
     'the explanation names both participles');
