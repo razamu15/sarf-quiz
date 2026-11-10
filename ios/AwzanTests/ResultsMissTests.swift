@@ -88,6 +88,21 @@ struct ResultsMissTests {
                                             right: [ResultsAnswers.wordOption("يَنْصُرْ", true, particle: "لَمْ")]))
     }
 
+    /// The option picked is the one picked, not the first wrong one: the maṣdar,
+    /// shown after the ism fāʿil, and the bare يَنْصُرُ, shown after لَنْ يَنْصُرَ.
+    @Test func aChoiceMissGivesTheOptionPickedNotTheFirstWrongOne() throws {
+        let chip = ResultsAnswers.chip
+        let masdar = ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), picked: .derivedNounType(.masdar))
+        #expect(try onlyMiss(of: [masdar], quizType: .derived).whatWasSaid
+                == .choice(picked: [chip(.derivedNounType(.masdar), false)],
+                           right: [chip(.derivedNounType(.ismMaful), true)]))
+
+        let bare = ResultsAnswers.choice(try ResultsAnswers.meaningCard(), picked: .word("يَنْصُرُ"))
+        #expect(try onlyMiss(of: [bare], quizType: .fromMeaning).whatWasSaid
+                == .choice(picked: [ResultsAnswers.wordOption("يَنْصُرُ", false)],
+                           right: [ResultsAnswers.wordOption("يَنْصُرْ", true, particle: "لَمْ")]))
+    }
+
     /// A written miss keeps what was typed and the letter it first differs at.
     @Test func aWrittenMissKeepsTheTextAndWhereItDiffers() throws {
         let miss = try onlyMiss(of: [try ResultsAnswers.written(right: false)], quizType: .produce)
