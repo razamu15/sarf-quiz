@@ -1,5 +1,5 @@
 // The words and options the More sections write: the labels, a row's segments,
-// the Licences subtitle and the version.
+// the Licences subtitle, the version, and Delete my history's row and question.
 
 import Foundation
 import Testing
@@ -27,7 +27,42 @@ final class MoreWordingTests {
     /// Sentence case, never spaced capitals.
     @Test func theSectionLabelsAreInSentenceCase() {
         #expect(MoreCopy.studySection == "Study")
+        #expect(MoreCopy.yourDataSection == "Your data")
         #expect(MoreCopy.aboutSection == "About")
+    }
+
+    // MARK: Delete my history
+
+    @Test func theDeleteRowSaysWhatIsStored() {
+        #expect(MoreCopy.deleteHistoryRow == "Delete my history")
+        #expect(MoreHistoryModel.StoredHistory.nothingStored.subtitle == "Nothing stored yet")
+        #expect(MoreHistoryModel.StoredHistory.stored(answerCount: 1).subtitle == "1 answer stored on this device")
+        #expect(MoreHistoryModel.StoredHistory.stored(answerCount: 2341).subtitle
+            == "2,341 answers stored on this device")
+    }
+
+    /// A failure says so, with the reason, and never reads as nothing stored.
+    @Test func aFailedCountOrDeleteSaysWhy() {
+        #expect(MoreHistoryModel.StoredHistory.countFailed(reason: "The disk is full.").subtitle
+            == "The stored answers could not be counted. The disk is full.")
+        #expect(MoreHistoryModel.StoredHistory.deleteFailed(reason: "The disk is full.").subtitle
+            == "Your history could not be deleted. The disk is full.")
+    }
+
+    /// The spec's own example, and one answer.
+    @Test func theQuestionGivesTheCount() {
+        #expect(MoreHistoryModel.DeleteConfirmation(answerCount: 2341).title == "Delete all 2,341 stored answers?")
+        #expect(MoreHistoryModel.DeleteConfirmation(answerCount: 1).title == "Delete 1 stored answer?")
+        #expect(MoreCopy.deleteCannotBeUndone == "This cannot be undone.")
+        #expect(MoreCopy.delete == "Delete")
+        #expect(MoreCopy.cancel == "Cancel")
+    }
+
+    /// Grouped with a comma, whatever the phone's region.
+    @Test func aCountIsGroupedAsEnglishWritesIt() {
+        #expect(MoreCopy.figure(5) == "5")
+        #expect(MoreCopy.figure(2341) == "2,341")
+        #expect(MoreCopy.figure(1_200_000) == "1,200,000")
     }
 
     /// Each segment is one option, labelled as the setting labels it.

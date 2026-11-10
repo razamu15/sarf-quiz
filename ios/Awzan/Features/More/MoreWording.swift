@@ -1,6 +1,8 @@
 // The words the More sections write, kept apart from the views so they can be
 // tested without drawing anything.
 
+import Foundation
+
 extension MoreModel.SettingRow {
     /// The row's options as the segmented control takes them.
     ///
@@ -21,6 +23,34 @@ extension MoreModel.AppVersion {
     var text: String { "\(marketingVersion) (\(buildNumber))" }
 }
 
+extension MoreHistoryModel.StoredHistory {
+    /// What the Delete my history row says under its title.
+    ///
+    ///     2,341 answers stored on this device
+    ///
+    /// Used by: the Your data section.
+    var subtitle: String {
+        switch self {
+        case .nothingStored: MoreCopy.nothingStored
+        case .stored(1): "1 answer stored on this device"
+        case .stored(let answerCount): "\(MoreCopy.figure(answerCount)) answers stored on this device"
+        case .countFailed(let reason): "The stored answers could not be counted. \(reason)"
+        case .deleteFailed(let reason): "Your history could not be deleted. \(reason)"
+        }
+    }
+}
+
+extension MoreHistoryModel.DeleteConfirmation {
+    // CHOICE: one answer is "Delete 1 stored answer?", not "all 1".
+
+    /// The alert's title: "Delete all 2,341 stored answers?"
+    ///
+    /// Used by: the Your data section's alert.
+    var title: String {
+        answerCount == 1 ? "Delete 1 stored answer?" : "Delete all \(MoreCopy.figure(answerCount)) stored answers?"
+    }
+}
+
 /// The sentences and names with nothing of the student's in them.
 ///
 /// Used by: the More screen, its sections and the licences page.
@@ -30,6 +60,13 @@ enum MoreCopy {
     // Section labels are in sentence case: the design never uses spaced capitals.
     static let studySection = "Study"
     static let aboutSection = "About"
+
+    static let yourDataSection = "Your data"
+    static let deleteHistoryRow = "Delete my history"
+    static let nothingStored = "Nothing stored yet"
+    static let deleteCannotBeUndone = "This cannot be undone."
+    static let delete = "Delete"
+    static let cancel = "Cancel"
 
     static let licencesRow = "Licences"
     static let versionRow = "Version"
@@ -49,6 +86,16 @@ enum MoreCopy {
     ///     Scheherazade New · Newsreader
     static func licencesSubtitle(_ licences: [MoreModel.FontLicence]) -> String {
         licences.map(\.family).joined(separator: " · ")
+    }
+
+    // CHOICE: grouped as English writes it (2,341), whatever the phone's region,
+    // because every word around the number is English.
+
+    /// A count of answers as the row and its alert write it: 2,341.
+    ///
+    /// Used by: the Delete my history row's subtitle and its alert's title.
+    static func figure(_ answerCount: Int) -> String {
+        answerCount.formatted(.number.locale(Locale(identifier: "en_US")))
     }
 
     // CHOICE: with no version recorded the row stays and says so, rather than
