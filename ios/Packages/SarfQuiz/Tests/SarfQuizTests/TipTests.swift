@@ -47,7 +47,7 @@ struct TipTests {
             case .otherLetters, .divergesAtLastLetter:
                 #expect(tip.category == .produce, "\(tip.id)")
             case .missed, .wanted, .pickedWrongly, .confused, .touches, .pickedOnTense, .severalRight,
-                 .severalRightFewerPicked, .wantedOnSlots:
+                 .severalRightFewerPicked, .everyRightPickedAndMore, .wantedOnSlots:
                 #expect(tip.category != .produce, "\(tip.id)")
             }
         }

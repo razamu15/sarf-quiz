@@ -45,6 +45,12 @@ enum TipTrigger: Hashable, Sendable {
     /// More than one key was right, and fewer were picked.
     case severalRightFewerPicked
 
+    // CHOICE: every right key and more, not a count of picks against right keys,
+    // so it fires only where the one mistake is the key picked beside them.
+    /// Every right key was picked, and another beside them: يَنْصُرُ picked
+    /// marfūʿ and manṣūb.
+    case everyRightPickedAndMore
+
     /// The key was right, and the word drawn is in one of these slots.
     case wantedOnSlots(OptionKey, [PronounSlot])
 
@@ -104,6 +110,9 @@ extension TipTrigger {
         case (.severalRightFewerPicked, .keys(_, let picked, let wanted)):
             return wanted.count > 1 && picked.count < wanted.count
 
+        case (.everyRightPickedAndMore, .keys(_, let picked, let wanted)):
+            return wanted.allSatisfy(picked.contains) && picked.count > wanted.count
+
         case (.wantedOnSlots(let key, let slots), .keys(_, _, let wanted)):
             guard let slot = question.wordSpec.slot else { return false }
             return wanted.contains(key) && slots.contains(slot)
@@ -129,7 +138,7 @@ extension TipTrigger {
 
         case (.missed, .typed), (.wanted, .typed), (.pickedWrongly, .typed), (.confused, .typed),
              (.touches, .typed), (.pickedOnTense, .typed), (.severalRight, .typed),
-             (.severalRightFewerPicked, .typed), (.wantedOnSlots, .typed):
+             (.severalRightFewerPicked, .typed), (.everyRightPickedAndMore, .typed), (.wantedOnSlots, .typed):
             preconditionFailure("\(self) reads the keys picked, and a typed answer has none")
 
         case (.otherLetters, .keys), (.divergesAtLastLetter, .keys):

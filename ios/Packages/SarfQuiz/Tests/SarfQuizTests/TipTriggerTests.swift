@@ -93,6 +93,22 @@ struct TipTriggerTests {
         #expect(!trigger.fires(on: Self.keys(.doer, picked: [], wanted: [.pronounSlot(.p3fs)]), in: card))
     }
 
+    /// Marfūʿ and manṣūb picked for a marfūʿ word fires, and so does يَكْتُبَا's
+    /// pair with marfūʿ beside it. A right state left out does not, with a wrong
+    /// one picked or without, nor wrong states alone, nor the right one alone.
+    @Test func everyRightPickedAndMoreNeedsEveryRightKeyAndAnother() {
+        let trigger = TipTrigger.everyRightPickedAndMore
+        let raf = OptionKey.irabState(.raf), nasb = OptionKey.irabState(.nasb)
+        let jazm = OptionKey.irabState(.jazm), mabni = OptionKey.irabState(.mabni)
+        #expect(trigger.fires(on: Self.keys(.mood, picked: [raf, nasb], wanted: [raf]), in: card))
+        #expect(trigger.fires(on: Self.keys(.mood, picked: [nasb, jazm, raf], wanted: [nasb, jazm]), in: card))
+        #expect(!trigger.fires(on: Self.keys(.mood, picked: [nasb, raf, mabni], wanted: [nasb, jazm]), in: card))
+        #expect(!trigger.fires(on: Self.keys(.mood, picked: [nasb, jazm], wanted: [raf]), in: card))
+        #expect(!trigger.fires(on: Self.keys(.mood, picked: [nasb], wanted: [nasb, jazm]), in: card))
+        #expect(!trigger.fires(on: Self.keys(.mood, picked: [nasb], wanted: [raf]), in: card))
+        #expect(!trigger.fires(on: Self.keys(.mood, picked: [raf], wanted: [raf]), in: card))
+    }
+
     /// يَنْصُرْنَ, 3fp, wants mabnī; تَنْصُرُ, 3fs, is not on the slots; a
     /// derived noun has no slot.
     @Test func wantedOnSlotsReadsTheWordsSlot() throws {
@@ -173,6 +189,13 @@ struct TipTriggerTests {
     @Test func aKeyTriggerOnATypedWordStops() async {
         await #expect(processExitsWith: .failure) {
             _ = TipTrigger.missed(.tense(.mudari)).fires(on: Self.typed("يَنْصُرُ", divergeAt: 3), in: try Samples.produce())
+        }
+    }
+
+    @Test func everyRightPickedAndMoreOnATypedWordStops() async {
+        await #expect(processExitsWith: .failure) {
+            let miss = Self.typed("يَنْصُرُ", divergeAt: 3)
+            _ = TipTrigger.everyRightPickedAndMore.fires(on: miss, in: try Samples.produce())
         }
     }
 
