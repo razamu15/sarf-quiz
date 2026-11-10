@@ -184,7 +184,8 @@ struct QuizRunAnsweringTests {
             drawingFrom: try RunPools.nasaraInThePast(length: .endless), as: .endless, recorder: NoHistoryRecorder(),
             random: SeededRandomSource(seed: 1), now: { QuizRunSamples.nineThirty }))
         var checked = 0
-        while true {
+        // Bounded, so a run that never runs dry fails here instead of hanging every test behind it.
+        for _ in 0..<20 {
             QuizRunSamples.answerRight(run)
             run.check()
             checked += 1
