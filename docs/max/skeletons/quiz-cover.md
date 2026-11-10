@@ -180,14 +180,17 @@ rename stops them building:
   name and type.
 - `CoverPublicAccessTests`, through a plain `import SarfQuiz`, as the app sees it: the app makes a starter and a
   cover and reads the page and its run; the five intents and the drawing start by name and type. Each signature is
-  pinned by a closure the test makes and never calls, because every body stops until it is written.
+  pinned by a closure the test makes and never calls, because every body stops until it is written. The drawing
+  start's answer is bound with a `guard let`, so a start that can't answer nil stops the build: Swift would quietly
+  make a plain `QuizRun` optional to fit the closure.
 - `QuizCoverStopTests`, on the Mac only: one exit test for each of the seven stops in section e. Each checks the
   stop's own message. While the bodies are stubs, that check is a known issue (decision 19).
 - What they share: `QuizCoverSamples`, two runs made by hand through `@testable import SarfQuiz` (the parse card for
   تَنْصُرُ on a walked first-open pool, going on or ended), a starter whose runs keep nothing, and a cover on each page.
 
-In the app's tests, `ios/AwzanTests/`: `AppModelQuizTests`, no cover is up at launch, and `openQuiz` by name and type.
-It lands after the first `wiring:` commit, which it needs.
+In the app's tests, `ios/AwzanTests/`: `AppModelQuizTests`, no cover is up at launch; `quizCover` is set from another
+file, so a private setter stops the build; and `openQuiz` by name and type. It lands after the first `wiring:` commit,
+which it needs.
 
 ---
 
