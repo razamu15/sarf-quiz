@@ -7,8 +7,8 @@ import SwiftUI
 ///
 ///     ScreenTitle("Sarf Quiz", arabic: "الصَّرْف")
 ///
-/// Used by: PracticeScreen, the Results screen's Done, the gallery's
-/// PracticeHomeBench, and ScreenTitleTests. Built for Home too.
+/// Used by: HomeScreen, PracticeScreen, the Results screen's Done, the gallery's
+/// PracticeHomeBench, and ScreenTitleTests.
 public struct ScreenTitle: View {
     private let title: String
     private let arabic: String?

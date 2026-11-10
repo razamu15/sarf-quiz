@@ -15,7 +15,8 @@ import SwiftUI
 /// CHOICE: two inits over one internal state, so the empty strip cannot carry a
 /// weakest row or a number.
 ///
-/// Used by: the gallery's PracticeHomeBench, and StatStripTests. Built for Home.
+/// Used by: HomeStatsSection (Home's stats), the gallery's PracticeHomeBench, and
+/// StatStripTests.
 public struct StatStrip: View {
     /// The state the init made: history, or none yet.
     ///

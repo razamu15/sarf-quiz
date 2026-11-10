@@ -5,8 +5,8 @@
 ///
 ///     StatFigure("71%", label: "accuracy")
 ///
-/// Used by: StatStrip, which draws three; the gallery's PracticeHomeBench; and
-/// StatStripTests.
+/// Used by: StatStrip, which draws three; HomeStatsSection, which makes Home's;
+/// the gallery's PracticeHomeBench; and StatStripTests.
 public struct StatFigure: Equatable, Sendable {
     /// The number as shown: `5`, `86`, `71%`.
     public let figure: String

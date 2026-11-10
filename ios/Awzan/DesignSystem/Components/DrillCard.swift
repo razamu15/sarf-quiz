@@ -11,8 +11,8 @@ import SwiftUI
 ///               length: "5 words", quizType: "Parse the word",
 ///               startLabel: "Start", startDisabledReason: nil) { … }
 ///
-/// Used by: the gallery's PracticeHomeBench, and DrillCardTests. Built for Home's
-/// hero drill.
+/// Used by: HomeHeroSection (Home's drill in front), the gallery's
+/// PracticeHomeBench, and DrillCardTests.
 public struct DrillCard: View {
     private let kicker: String
     private let title: String

@@ -6,7 +6,8 @@ extension QuizType {
     ///     identify   Parse the word   تَحْلِيل صَرْفِي
     ///
     /// Used by: Practice's quiz-type cards, its setup bar and its Arabic keyboard sheet,
-    /// and Results' setup label (ResultsModel.setupLabel).
+    /// Home's drill card (its second pill), and Results' setup label
+    /// (ResultsModel.setupLabel).
     public var term: Term {
         switch self {
         case .identify:    return Term("Parse the word", "تَحْلِيل صَرْفِي")

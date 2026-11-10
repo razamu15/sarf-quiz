@@ -7,7 +7,8 @@
 /// The Arabic has its vowels. A screen chooses which half to show: Tables'
 /// tense row shows both, its voice row only the Latin.
 ///
-/// Used by: the Tables pickers, chart line and search rows.
+/// Used by: the Tables pickers, chart line and search rows; Home's drill names
+/// (`DrillPreset.term`, in the app).
 public struct Term: Equatable, Sendable {
     public let english: String
     public let arabic: String

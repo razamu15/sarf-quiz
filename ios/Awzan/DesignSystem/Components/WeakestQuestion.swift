@@ -10,7 +10,8 @@
 /// CHOICE: the screen passes the accuracy twice, as words and as a fraction, both
 /// worked out from the same counts; the strip formats nothing.
 ///
-/// Used by: StatStrip; the gallery's PracticeHomeBench; and StatStripTests.
+/// Used by: StatStrip; HomeStatsSection, which makes Home's; the gallery's
+/// PracticeHomeBench; and StatStripTests, HomeStatsSectionTests.
 public struct WeakestQuestion: Equatable, Sendable {
     /// The row's heading: `Weakest question`.
     public let heading: String

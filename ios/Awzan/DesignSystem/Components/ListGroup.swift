@@ -16,8 +16,8 @@ import SwiftUI
 /// Swap them for a ListGroup once ListRow can lead with an Arabic title, as a verb
 /// result does.
 ///
-/// Used by: More's sections and its debug page, the gallery's PracticeHomeBench,
-/// and ListGroupTests. Built for Home's other drills too.
+/// Used by: More's sections and its debug page, HomeDrillListSection (Home's
+/// other drills), the gallery's PracticeHomeBench, and ListGroupTests.
 public struct ListGroup<Rows: View>: View {
     private let rows: Rows
 

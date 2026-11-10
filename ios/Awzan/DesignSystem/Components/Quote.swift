@@ -9,7 +9,8 @@ import SwiftUI
 ///           translation: "And say: My Lord, increase me in knowledge.",
 ///           sourceKind: "Qurʾān", source: "Sūrat Ṭāhā 20:114")
 ///
-/// Used by: the gallery's PracticeHomeBench, and QuoteTests. Built for Home.
+/// Used by: HomeQuoteSection (Home's quotation), the gallery's PracticeHomeBench,
+/// and QuoteTests.
 public struct Quote: View {
     private let arabic: String
     private let translation: String

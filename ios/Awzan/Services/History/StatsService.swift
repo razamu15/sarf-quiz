@@ -17,8 +17,9 @@ import SwiftData
 /// 3 Nov in New York counts for 3 Nov there, and for 4 Nov once read in London.
 ///
 /// Used by: AppModel (makes the one, beside the history service, and hands its
-/// count to More's history model), HomeModel, ResultsModel (the streak line), the
-/// stats tests, AppModelOpenQuizTests.
+/// count to More's history model), HomeStatsReads (Home's five reads, which
+/// HomeModel makes), ResultsModel (the streak line), the stats tests,
+/// AppModelOpenQuizTests.
 @MainActor struct StatsService {
     private let context: ModelContext
     private let calendar: Calendar
