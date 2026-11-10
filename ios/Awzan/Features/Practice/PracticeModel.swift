@@ -33,6 +33,10 @@ final class PracticeModel {
 
     // CHOICE: Start waits on a continuation that the next count of the draft to
     // land resumes, so a waiting Start never holds the main actor.
+    // ACCEPTED TRADE-OFF: if a setting changes what is playable while a Start
+    // waits, the count landing then is dropped and resumes no one. The Start
+    // waits for the next recount of the draft, at the latest when the screen
+    // appears again. Settings are on another tab, so this needs a tab switch mid-wait.
     /// Each Start waiting for a count of the draft, in the order they asked.
     @ObservationIgnored private var startsWaiting: [CheckedContinuation<CountedSetup, Never>] = []
 
