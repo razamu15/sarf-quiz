@@ -136,6 +136,110 @@ comments changed in the app.
 
 ## Checker found
 
+*Written by the checker, not the writer.* First pass, 2026-11-09, on `5f2903a`.
+
+**Status.** `git status --short` was empty before the first break and is empty after the last. Each break was made
+in one or two files, tested, and put back with `git checkout -- <file>`. No stash, no commit of a break.
+
+**Gates, re-run by me.** SarfCore **460 tests in 91 suites passed**, 1 known issue, no warnings. SarfQuiz **451 in 71
+suites passed**, 1 known issue, no warnings. App, through `agent-app-test.sh` on the clean tree after
+the package breaks: **523 tests in 79 suites passed**, `** TEST SUCCEEDED **`. `smoke.mjs` **502 passed, 0 failed**;
+`export-content.mjs --check` says up to date. Every count is the one the brief gives.
+
+**Gate 6, the files.** `unit-files.sh <worktree> 5e54cc3` lists the card and 32 files in the unit's own commits, and
+`ConjugationServiceTests.swift` in `wiring: tidy-2`. That is the card's *Files* table, file for file.
+`ConjugationServiceTests.swift` is a shared file (engine tests), and it is alone in the `wiring:` commit. Items 1 to 5,
+and the s4-1, s8a and r5 lines of item 6, touch only the lines their cards name. `c292784` holds the lines on ten of
+d3-0's own files. `dea9ae2` holds five lines in files that are not d3-0's (finding 1). `max` is the base plus two
+docs commits, so no line was already right there. There are 13 commits, in reading order, and each ends with the
+attribution line.
+
+**Every new `Used by:` line, against its callers.** I grepped each symbol over `ios/Awzan`, `ios/AwzanTests` and the
+package sources and tests, leaving comment lines out, and read the call sites. Every name in every new line is a
+real caller. Every caller the source cards named is there.
+
+- s4-11's eleven lines. The four `term`s are read in `QuizSpecPrompt.pills`, and `PronounSlot.term` is also read in
+  `MeaningService.verbMeaning`. Each of the five Quiz prompt views builds a `PromptCard` and its own `content`, and
+  `QuizPromptSection` passes `PromptCardSize` on. `root(forKey:)` is called in `QuizPromptPreview` and
+  `QuizPromptWords`. `RenderedView` is read by exactly the 24 test files its line names, and `difference(from:)` by
+  exactly its 7.
+- `QuestionSamples`. The type is read by the 19 files its line names. Each sample's list is exactly the files that
+  read that sample, counting the `Samples` alias: 17, 14, 9, 8 and 9 files.
+- The design system's pieces: `VerdictMark` and `image(size:)`, `AnswerSurface`, `AnswerState`, `SignStyle`,
+  `SignText`, `Hint`, `Meter`, `Pill`, `SectionLabel`, `SegmentedRow`, `MidadButton`'s header, `RootTiles`' header,
+  `Chip`, `FlowLayout`, `AxisStack`, `AxisGroup`, and `area(of:)` (exactly its 10 files). Only `PromptCard` and the
+  Tables bench draw `RootTiles`, so taking the Tables screen out of its header is right.
+- `quizType`: relevance reads `rule.category.quizType` (`Relevance+Decide.swift:68`). The two inits: the made-up
+  root is built at `ConjugationService+AsIfInForm.swift:44–45`. `LicenceText` is drawn by the page's body.
+  `licenceUnreadable(_:)` is called by `LicenceText` and `MoreWordingTests`.
+
+**Gate 2: 12 breaks, 11 caught.** Items 1, 3, 4, 6 and the first half of 2 change comments only. No test can see a
+comment, so the caller check above is how they were checked. The breaks go where code runs: the shared `DumpedPlan`
+and `Rig.stub(_:)`.
+
+| # | break | caught by |
+|---|---|---|
+| 1 | the shared `DumpedPlan.quizPlan` reads every plan as maʿlūm only | `eachPoolIsTheJSPool`, `theDumpHoldsTheSixStandardPlansAsEveryQuizType` (pools); `eachStandardPlansRowsAreTheJSs`, `theSpecsTableOfLiveRows` (parse rows); `eachStandardPlansVerdictsAreTheJSs` (relevance) |
+| 2 | the decoded key `types` renamed `verbTypes` | 12 tests in all three files, each with `keyNotFound` |
+| 3 | only the plan's first form kept | the same five tests as break 1 |
+| 4 | the length is `count + 1` | `theDumpHoldsTheSixStandardPlansAsEveryQuizType` |
+| 5 | r6's break 18, `engineBacking(.naqis)` → `.unbuilt`, with the fix in place | the run finishes: 460 tests, 47 fail. `eachGroupsBacking` says `.unbuilt` where it expects `.engine`, and both `formVIIIWithATaaSwallowingFirstLetterIsNil` tests say `.naqis has no stub: its backing is .unbuilt` |
+| 6 | **the fix undone**: break 5 again, with `stubs[group]!` put back | the run crashes at `ServiceFixtures.swift:85` (`Unexpectedly found nil`), with no summary line. So the fix is what keeps the report |
+| 7 | `stub(.naqis)` hands back sālim's stub | `formVIIIWithATaaSwallowingFirstLetterIsNil` (`ConjugationServiceTests`) |
+| 8 | `stub(.ajwaf)` hands back sālim's stub | `bothTypesOfAGroupGoToTheSameConjugator` |
+| 9 | `stub(.salim)` hands back nāqiṣ's stub | 7 tests: `buildsTheChartInOneCall`, `aTableWithNoWordsIsNil`, `goToTheSalimConjugatorOnTheReferenceRoot`, `formIPassesTheBabOn`, `aWordThatCanExistReachesTheConjugator`, `aPassiveOfAVerbWithoutAnObjectIsNil`, `formIXAsksTheConjugatorForItsName` |
+| 10 | every mood, whatever the plan says | the same five tests as break 1 |
+| 11 | every plan read as a parse plan (`quizType: .identify`) | `eachStandardPlansVerdictsAreTheJSs`, `onlyAParsePlanGivesAParseCard`, `theDumpHoldsTheSixStandardPlansAsEveryQuizType`, `eachPoolIsTheJSPool` |
+| 12 | **the fix undone**: `PoolParityTests`' private `DumpedPlan` put back as it is on the base | **nothing**: all 451 pass. This is expected, not a missing test. The copy was identical, so no test can tell the two apart. Breaks 1, 2, 3 and 10 failing in all three files show that each one reads the shared decoder |
+
+The logs are `$TMPDIR/sprint-tidy-2-check/b01.log` to `b12.log`, in the order above.
+
+**Findings**
+
+1. **Low, for the owner · item 28.** `dea9ae2` edits five lines that the brief doesn't name. Brief item 6 says
+   "d3-0's stale `Used by` lines". `Chip`, `FlowLayout`, `AxisStack`, `AxisGroup` and `RenderedViewArea` are not in
+   d3-0's file list, and the brief says any other problem goes under *Leaves for later*. The writer didn't decide
+   this alone: it is *Needs the owner* 1, with both options. Every line in the commit is right; I checked each
+   caller. d3a's *Needs the owner* 4 also lists `FlowLayout` among "D3-0's `Used by:` lines", so one of the five was
+   flagged under that name.
+   - **Keep `dea9ae2`** (the writer's pick, and mine): five comment lines, all correct. Dropping them means a later
+     tidy edits the same five lines again.
+   - **Drop it**: the unit keeps to the letter of its brief, and the five lines go under *Leaves for later*.
+2. **Low, for the owner.** `c8d903b` doesn't build SarfCore's tests on its own. `stub(_:)` throws from that commit,
+   and the eight calls in `ConjugationServiceTests` only get their `try` in `2806257`. Before that they sit in tests
+   that don't throw. I confirmed this by reading the code; I didn't build the commit. The rules cause it, because a
+   shared file has to go in its own `wiring:` commit. It is *Needs the owner* 2. If every commit has to build,
+   squash the two at merge.
+3. **Low · item 19.** Two of the new prompt-card lines leave out tests that read them. The unit's other lines name
+   their tests, and `Pill`'s whole low was a missing `PillTests`.
+   - `PromptCard`: `QuizPromptSectionTests` draws one directly (`QuizPromptSectionTests.swift:20`).
+   - `PromptPill`: `PromptCardTests`, `QuizSpecPromptTests`, `QuizDerivedRequestPromptTests` and
+     `QuizPromptSectionTests` all build them.
+
+   Each is a one-line fix. It doesn't block the merge.
+4. **Low, a suggestion.** A missing stub's issue is recorded at `ServiceFixtures.swift:85`, not on the test line that
+   asked. The cause is still clear: the issue carries the test's name, and its message names the group. If `stub(_:)` took
+   `sourceLocation: SourceLocation = #_sourceLocation` and handed it to `#require`, the issue would land on the
+   calling line. This is optional.
+5. **Informational, for the merge.** `u/s5-2-5-3` (Wave 3) also edits `DumpedPlan.swift`'s `Used by:` line. It adds
+   `SetupCounterCountTests` and still carries the `FUTURE FIX`, so the two branches will conflict on that comment.
+   The merged line should name all four readers and drop the `FUTURE FIX`.
+6. **Informational, not this unit's.** Four of the thirteen `stub(_:)` reads are negative checks (`calls.isEmpty`,
+   `!calls.contains("recognition")`). They pass whichever stub answers, so they don't pin which conjugator a call
+   reached. Breaks 7 and 9 got past them, and other checks caught both breaks. For *Leaves for later*.
+
+**The card against the diff.** *Picture*, *Files* and *Wiring* match the commits line for line: 13 commits, 15 lines
+in `c292784`, 6 in `dea9ae2`, and 8 `try`s and 6 `throws` in the wiring. Every *Proof* number is one I got too.
+*Leaves for later* is accurate. `MidadShadow.swift` is generated. `root(forKey:)` still names "history replay, the
+Tables screen", and no app code calls it for either. Only the tests do: `TablesRig`, `HistoryContainer` and
+`AppModelTests`.
+
+**Checklist items checked:** 1, 2, 4, 8, 11, 12, 16, 18–23, 25 (gate 2 above), 26–30. The diff gives the rest
+nothing to check: it changes no domain, engine, screen or stored-name code. No JS was touched, so there is no literal
+port to read against, and no spec line applies.
+
+**Verdict:** ready to merge once you answer findings 1 and 2. Findings 3 and 4 are optional one-line fixes.
+
 ## Wiring
 
 `wiring: tidy-2` (`2806257`) changes one shared file, `ConjugationServiceTests.swift`:
