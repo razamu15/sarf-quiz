@@ -14,12 +14,11 @@
 // tables, and it is the same shape of pass: one walk, at the end, over a
 // finished word.
 //
-// Called by: MahmuzConjugator, from the tail of conjugate() and derivedNoun().
-// Nothing else calls it and nothing else should — a root with no hamza radical
-// has nothing to reseat, and every other engine's Form IV أ is already written
-// in its final shape.
-// FUTURE FIX, stale callers: MithalConjugator and NaqisConjugator call it too,
-// for يءس and أدي.
+// Called by: MahmuzConjugator, MithalConjugator and NaqisConjugator, from the
+// tail of conjugate() and derivedNoun(); the last two for their roots with a
+// hamza radical (يءس، أدي). No other engine calls it — a root with no hamza
+// radical has nothing to reseat, and every other engine's Form IV أ is already
+// written in its final shape.
 //
 // ---------------------------------------------------------------------------
 // THE RULES, in the order the code applies them
