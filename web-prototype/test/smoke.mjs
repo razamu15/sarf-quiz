@@ -1721,6 +1721,7 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
     'one pick for مُشْتَقّ: both participles at once grade wrong, and so does nothing picked');
   // The many-pick judge has no stop either, and no builder asks for many picks
   // today, so مُشْتَقّ is asked with tick boxes here: only the whole right set is right.
+  // CHOICE: مُشْتَقّ's own question with its pick changed, not a choice question made by hand.
   const withTickBoxes = both.map((q) => ({ ...q, response: { ...q.response, select: 'many' } }));
   check(withTickBoxes.length > 0 && withTickBoxes.every((q) => grade(q, ['ismMaful', 'ismFail']).correct
       && !grade(q, ['ismFail']).correct && !grade(q, []).correct
