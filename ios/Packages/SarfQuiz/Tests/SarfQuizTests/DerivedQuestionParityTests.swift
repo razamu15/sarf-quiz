@@ -1,4 +1,4 @@
-// The three derived-noun questions about every verb of two standard plans, and where they give up, are the JS's (Fixtures/derived-questions.json).
+// The three derived-noun questions about every verb of two standard plans, and where they give up, are the JS's (Fixtures/derived-questions.json), handed the JS's random numbers.
 
 import Foundation
 import SarfCore
@@ -13,6 +13,7 @@ struct DerivedQuestionParityTests {
         let rootsHash: String
         let plans: [DumpedPlanVerbs]
         let widestPoolGiveUps: DumpedGiveUps
+        let entries: [DumpedEntryDraw]
         let questions: [DumpedLine]
     }
 
@@ -37,27 +38,42 @@ struct DerivedQuestionParityTests {
         let formId: VerbForm
     }
 
-    /// What the JS maker of one kind makes when it picks this noun type: nil when
-    /// it makes none. A nil noun type is a verb the maker refuses before picking.
-    /// Used by: Dump.
+    /// One draw of a kind's entry from a plan's pool: the numbers it used, and
+    /// the question it made with its options, nil when it made none. Used by: Dump.
+    private struct DumpedEntryDraw: Decodable {
+        let plan: String
+        let category: QuestionCategory
+        let random: [UInt32]
+        let question: DumpedQuestion?
+        let options: [String]?
+    }
+
+    /// What the JS maker of one kind makes when it picks this noun type, nil when
+    /// it makes none, and its draws. A nil noun type is a verb the maker refuses
+    /// before picking. Used by: Dump.
     private struct DumpedLine: Decodable {
         let root: String
         let formId: VerbForm
         let category: QuestionCategory
         let derivedKind: DerivedNounType?
         let question: DumpedQuestion?
+        let draws: [DumpedDraw]
 
         var verb: DumpedVerb { DumpedVerb(root: root, formId: formId) }
     }
 
-    /// The JS question, with the wrong options found over its 200 draws. Used by: DumpedLine.
+    /// One draw of a line: the numbers the maker used, and the options it
+    /// offered in its shuffled order, nil when it made none. Used by: DumpedLine.
+    private struct DumpedDraw: Decodable {
+        let random: [UInt32]
+        let options: [String]?
+    }
+
+    /// What a JS question says that no draw changes. Used by: DumpedLine, DumpedEntryDraw.
     private struct DumpedQuestion: Decodable {
         let identity: DumpedIdentity
         let prompt: DumpedPrompt
         let correct: [String]
-        let wrongCount: Int
-        let wrongInEveryDraw: [String]
-        let wrongInAnyDraw: [String]
         let meaning: String?
         let explanation: String
     }
@@ -97,10 +113,6 @@ struct DerivedQuestionParityTests {
     private struct CorpusHash: Decodable {
         let rootsHash: String
     }
-
-    /// How many seeds each verb's maker is run with. A verb has at most three
-    /// nouns, so each is asked about some 200 times, as the JS was.
-    private static let seeds: Range<UInt64> = 0..<600
 
     private let dump: Dump
     private let samples: DerivedQuestionSamples
@@ -149,7 +161,7 @@ struct DerivedQuestionParityTests {
 
     /// Every verb of the widest pool the JS never gives up on gets a question from
     /// each of the three makers, on every seed. Where the JS does give up, the
-    /// give-up's lines are compared in everyQuestionIsTheJSs.
+    /// give-up's lines are replayed in eachDrawIsTheJSsQuestion.
     @Test func aMakerGivesUpOnlyWhereTheJSDoes() {
         let pool = samples.widestPool
         let givenUp = Set(dump.widestPoolGiveUps.verbs)
@@ -164,66 +176,80 @@ struct DerivedQuestionParityTests {
 
     /// The dump has a line for every verb of the two plans and of the give-ups,
     /// every kind, and every noun type the verb has here, or one line with none
-    /// for a verb the JS refuses outright.
+    /// for a verb the JS refuses outright. A noun type's line has four draws; a
+    /// refusal's one draw used no numbers.
     @Test func everyVerbKindAndNounTypeHasALine() throws {
         let pool = samples.widestPool
         var verbs: [DumpedVerb] = []
         for verb in dump.plans.flatMap(\.verbs) + dump.widestPoolGiveUps.verbs where !verbs.contains(verb) {
             verbs.append(verb)
         }
+        #expect(verbs.count == 107)
         for verb in verbs {
             let candidate = try samples.verb(verb.root, verb.formId, in: pool)
             let nounTypes = pool.conjugation.derivedNouns(of: candidate).map(\.derivedNounType)
             for category in [QuestionCategory.derivedPick, .derivedKind, .derivedForm] {
                 let lines = dump.questions.filter { $0.verb == verb && $0.category == category }
                 let label = Comment(rawValue: "\(verb.root) \(verb.formId.name) \(category)")
-                if lines.map(\.derivedKind) == [nil] { continue }
-                #expect(lines.map(\.derivedKind) == nounTypes, label)
-            }
-        }
-    }
-
-    /// For every line: each question the Swift maker makes about that noun type is
-    /// the JS's, its word spec, card, right answer, readings and explanation; its
-    /// wrong options are among the JS's, include every one the JS always offers,
-    /// and are as many. Over 600 seeds, the Swift maker offers every wrong option
-    /// the JS did, asks about every noun type the JS can, and none it can't.
-    @Test func everyQuestionIsTheJSs() throws {
-        let pool = samples.widestPool
-        let lines = Dictionary(grouping: dump.questions) { "\($0.root) \($0.formId.rawValue) \($0.category)" }
-        for (key, verbLines) in lines {
-            let first = try #require(verbLines.first)
-            let verb = try samples.verb(first.root, first.formId, in: pool)
-            let made = samples.questions(about: verb, in: pool, seeds: Self.seeds, asking: maker(of: first.category))
-            if verbLines.map(\.derivedKind) == [nil] {
-                #expect(made.allSatisfy { $0 == nil }, Comment(rawValue: "\(key): the JS refuses this verb"))
-                continue
-            }
-            var wrongOffered: [DerivedNounType: Set<String>] = [:]
-            for question in made.compactMap({ $0 }) {
-                let nounType = try #require(question.wordSpec.derivedNounType)
-                let label = Comment(rawValue: "\(key) \(nounType)")
-                let line = try #require(verbLines.first { $0.derivedKind == nounType }, label)
-                let js = try #require(line.question, Comment(rawValue: "\(label.rawValue): the JS makes none"))
-                try expectSameQuestion(question, as: js, label: label)
-                let wrong = try wrongValueKeys(of: question)
-                wrongOffered[nounType, default: []].formUnion(wrong)
-            }
-            for line in verbLines {
-                let nounType = try #require(line.derivedKind)
-                let label = Comment(rawValue: "\(key) \(nounType)")
-                if let js = line.question {
-                    #expect(wrongOffered[nounType] == Set(js.wrongInAnyDraw), label)
-                } else {
-                    #expect(wrongOffered[nounType] == nil, Comment(rawValue: "\(label.rawValue): the JS makes none"))
+                if lines.map(\.derivedKind) == [nil] {
+                    #expect(lines.flatMap(\.draws).map(\.random) == [[]], label)
+                    continue
                 }
+                #expect(lines.map(\.derivedKind) == nounTypes, label)
+                #expect(lines.allSatisfy { $0.draws.count == 4 }, label)
             }
         }
     }
 
-    /// The Swift maker of a kind of question. Used by: everyQuestionIsTheJSs, aMakerGivesUpOnlyWhereTheJSDoes.
-    private func maker(of category: QuestionCategory)
-        -> (RootInForm, WordPool, inout SeededRandomSource) -> Question? {
+    /// Every draw of every line, replayed: the Swift maker, handed the numbers
+    /// the JS maker used, uses every one of them and no more, and makes the JS's
+    /// question, about the same noun type, with the very same options; or none
+    /// where the JS made none.
+    @Test func eachDrawIsTheJSsQuestion() throws {
+        let pool = samples.widestPool
+        for line in dump.questions {
+            let verb = try samples.verb(line.root, line.formId, in: pool)
+            for (index, draw) in line.draws.enumerated() {
+                let label = Comment(rawValue: "\(line.root) \(line.formId.rawValue) \(line.category) "
+                    + "\(line.derivedKind.map(\.rawValue) ?? "refused") #\(index)")
+                var random = ReplayedRandomNumbers(draw.random)
+                let question = maker(of: line.category)(verb, pool, &random)
+                expectEveryNumberUsed(random, label)
+                guard let js = line.question, let jsOptions = draw.options else {
+                    #expect(question == nil, Comment(rawValue: "\(label.rawValue): the JS makes none"))
+                    continue
+                }
+                let made = try #require(question, Comment(rawValue: "\(label.rawValue): the JS makes one"))
+                #expect(made.wordSpec.derivedNounType == line.derivedKind, label)
+                try expectSameQuestion(made, as: js, offering: jsOptions, label: label)
+            }
+        }
+    }
+
+    // CHOICE: the entries are replayed as well as the makers, so the verb each
+    // picks, and every verb it tries before one can carry the question, is the JS's.
+    /// Every entry draw, replayed: each kind's entry, handed the numbers the JS's
+    /// used, from the same plan's pool, uses every one of them and asks the JS's
+    /// question with the very same options.
+    @Test func eachEntryDrawIsTheJSsQuestion() throws {
+        #expect(dump.entries.count == 120)
+        for (index, draw) in dump.entries.enumerated() {
+            let label = Comment(rawValue: "\(draw.plan) \(draw.category) #\(index)")
+            let dumped = try #require(dump.plans.first { $0.name == draw.plan }, label)
+            let pool = WordPool(plan: dumped.plan.quizPlan, lexicon: samples.lexicon, conjugation: samples.conjugation)
+            var random = ReplayedRandomNumbers(draw.random)
+            let question = entry(of: draw.category)(pool, &random)
+            expectEveryNumberUsed(random, label)
+            let js = try #require(draw.question, Comment(rawValue: "\(label.rawValue): a plan's entry made none"))
+            let jsOptions = try #require(draw.options, label)
+            let made = try #require(question, Comment(rawValue: "\(label.rawValue): the JS makes one"))
+            try expectSameQuestion(made, as: js, offering: jsOptions, label: label)
+        }
+    }
+
+    /// The Swift maker of a kind of question. Used by: eachDrawIsTheJSsQuestion, aMakerGivesUpOnlyWhereTheJSDoes.
+    private func maker<Source: RandomSource>(of category: QuestionCategory)
+        -> (RootInForm, WordPool, inout Source) -> Question? {
         switch category {
         case .derivedPick: return derivedPickQuestion(about:in:using:)
         case .derivedKind: return derivedKindQuestion(about:in:using:)
@@ -232,8 +258,31 @@ struct DerivedQuestionParityTests {
         }
     }
 
+    /// The Swift entry of a kind of question. Used by: eachEntryDrawIsTheJSsQuestion.
+    private func entry(of category: QuestionCategory)
+        -> (WordPool, inout ReplayedRandomNumbers) -> Question? {
+        switch category {
+        case .derivedPick: return derivedPickQuestion(from:using:)
+        case .derivedKind: return derivedKindQuestion(from:using:)
+        case .derivedForm: return derivedFormQuestion(from:using:)
+        case .parse, .produce, .fromMeaning: preconditionFailure("the dump holds derived-noun questions only")
+        }
+    }
+
+    /// Swift took exactly the numbers the JS did: none past the end, none left over.
+    ///
+    /// Used by: eachDrawIsTheJSsQuestion, eachEntryDrawIsTheJSsQuestion.
+    private func expectEveryNumberUsed(_ random: ReplayedRandomNumbers, _ label: Comment,
+                                       sourceLocation: SourceLocation = #_sourceLocation) {
+        #expect(!random.ranOut, "\(label.rawValue): Swift asked for more numbers than the JS used",
+                sourceLocation: sourceLocation)
+        #expect(random.used == random.numbers.count,
+                "\(label.rawValue): Swift used \(random.used) of the JS's \(random.numbers.count) numbers",
+                sourceLocation: sourceLocation)
+    }
+
     /// An option's key as the JS writes its value key: the word, the noun type's
-    /// id or the form's id. Used by: the checks below.
+    /// id or the form's id. Used by: expectSameQuestion.
     private func valueKey(of key: OptionKey) -> String? {
         switch key {
         case .word(let word):                       return word
@@ -243,16 +292,14 @@ struct DerivedQuestionParityTests {
         }
     }
 
-    /// The value keys of a question's wrong options. Used by: everyQuestionIsTheJSs, expectSameQuestion.
-    private func wrongValueKeys(of question: Question) throws -> Set<String> {
-        let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
-        return Set(try options.filter { !$0.isCorrect }.map { try #require(valueKey(of: $0.key)) })
-    }
-
-    /// One Swift question against the JS's for the same verb, kind and noun type.
+    /// One Swift question against the JS's, made with the same numbers: its word
+    /// spec, card, right answers, readings and explanation, and the options it
+    /// offered. The options are compared as a set: the last shuffle, which only
+    /// orders them, is the one thing the two don't share.
     ///
-    /// Used by: everyQuestionIsTheJSs.
-    private func expectSameQuestion(_ question: Question, as js: DumpedQuestion, label: Comment) throws {
+    /// Used by: eachDrawIsTheJSsQuestion, eachEntryDrawIsTheJSsQuestion.
+    private func expectSameQuestion(_ question: Question, as js: DumpedQuestion, offering jsOptions: [String],
+                                    label: Comment) throws {
         let spec = question.wordSpec
         #expect(spec.rootKey == js.identity.rootKey && spec.form == js.identity.formId, label)
         #expect(spec.verbType == js.identity.verbType && spec.bab == js.identity.bab, label)
@@ -277,11 +324,10 @@ struct DerivedQuestionParityTests {
         }
 
         let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question), label)
+        let offered = try options.map { try #require(valueKey(of: $0.key), label) }
+        #expect(Set(offered) == Set(jsOptions) && offered.count == jsOptions.count, label)
         // As sets: a noun spelt as both participles has two right options.
         #expect(Set(options.filter(\.isCorrect).map { valueKey(of: $0.key) }) == Set(js.correct), label)
-        let wrong = try wrongValueKeys(of: question)
-        #expect(wrong.count == js.wrongCount, label)
-        #expect(wrong.isSuperset(of: js.wrongInEveryDraw) && wrong.isSubset(of: js.wrongInAnyDraw), label)
 
         // The JS says "no reading" with null or an empty string; Swift with no readings.
         let jsReadings = js.meaning.map { $0.isEmpty ? [] : [$0] } ?? []

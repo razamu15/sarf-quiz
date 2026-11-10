@@ -12,7 +12,8 @@
 ///     var random = ReplayedRandomNumbers([0x8000_0001])     ½
 ///     ["a", "b"].randomElement(using: &random)             "b"
 ///
-/// Used by: DerivedQuestionSmokeTests, for the order a maker draws in;
+/// Used by: DerivedQuestionParityTests, handing each maker and entry the JS's
+/// numbers; DerivedQuestionSmokeTests, for the order a maker draws in;
 /// ShuffledFromTheEndTests.
 struct ReplayedRandomNumbers: RandomSource {
     let numbers: [UInt32]
