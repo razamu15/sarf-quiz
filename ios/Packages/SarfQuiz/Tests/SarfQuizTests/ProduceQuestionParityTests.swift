@@ -75,7 +75,8 @@ struct ProduceQuestionParityTests {
     }
 
     /// The first-open plan and the widest, as write-the-word quizzes on sound
-    /// verbs in forms I, II and X, a hundred questions each.
+    /// verbs in forms I, II and X, a hundred questions each, spread over more
+    /// than ninety cells, so the twin compares many words and not a few.
     @Test func theDumpHoldsTheTwoPlans() {
         let plans: [String: (tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>)] = [
             "first open": ([.madi, .mudari], [.malum], [.raf]),
@@ -88,6 +89,7 @@ struct ProduceQuestionParityTests {
                 quizType: .produce, tenses: axes.tenses, voices: axes.voices, moods: axes.moods,
                 forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10)), "\(dumped.name)")
             #expect(dumped.questions.count == 100, "\(dumped.name)")
+            #expect(Set(dumped.questions.map { "\($0.identity)" }).count > 90, "\(dumped.name)")
         }
     }
 
