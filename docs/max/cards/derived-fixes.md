@@ -510,6 +510,76 @@ with the co-author line. The card's *Proof* matches the code. Fix round 2 change
 name it under *Not checked*. One smoke check, or one line under *Not checked*, would close it. The unit has one fix
 round left (D4). After it, any break still uncaught is named under *Not checked* and the unit merges.
 
+### Recheck 3 (the last, D4)
+
+*At `2bc99dd`. `git status --short` was empty before the first break and after the last. Logs and scripts:
+`$TMPDIR/sprint-derived-fixes/checker-r3/` (`scripts/breaks.py`, `breaks.log`, `scripts/dup-probe.mjs`).*
+
+**The gates, re-run by the checker.**
+
+- SarfCore: 463 tests in 91 suites passed, 2 known issues.
+- SarfQuiz: 701 tests in 107 suites passed, 8 known issues (the quiz cover's stop messages).
+- App (`ios/tools/agent-app-test.sh`, Awzan Agents): 559 tests in 84 suites passed, `** TEST SUCCEEDED **`, exit 0.
+- JS smoke: 522 passed, 0 failed; v1-parity 112 passed.
+- `export-content.mjs --check`: up to date. All nine `dump-*.mjs --check`: up to date.
+- Parity snapshot (`ARCHITECTURE.md` §10, with `derivedNounMeaning` on each noun line): the base from `git archive
+  8992601` against this branch, 76,616 lines each, zero diff.
+
+The card's numbers match these.
+
+**Each finding, final state.**
+
+| # | finding | state | how it was checked |
+|---|---|---|---|
+| 1 | medium: the tip sweeps answer a one-pick مُشْتَقّ question with both right options | **fixed** | As in recheck 1. Fix round 3 didn't touch either sweep, and both still pass |
+| 2 | low: no test of the JS throw for a choice with no `select` | **fixed** | As in recheck 1 |
+| 3 | low: files and a skeleton value outside the brief | **answered** | The owner's call. *Needs the owner* 1 names all seven files, and 5 names `question-builders.md:391` and `:399` |
+| 4 | low: `02-quiz.md:110` still said grading's "multi" is derived | **fixed** | As in recheck 1. *Needs the owner* 6 names `DECISIONS.md:165` (D-60) |
+| 5 | low: `rightTypes`; `singleCorrect`'s *Used by* | **fixed** | As in recheck 1 |
+| 6 | low: nothing tests the JS one-pick judge's count | **fixed** | As in recheck 2 |
+| 7 | low: nothing tests the JS many-pick judge | **fixed** | `0102300` adds the smoke check, on مُشْتَقّ's own question with `select: 'many'`. N5 made again: smoke fails "many picks for مُشْتَقّ: both participles grade right; one of them, nothing, or a set with the maṣdar grade wrong". All nine dumps' `--check` pass with it, so the new check is what catches it. The writer's R3b and R3c, made again, fail the same check |
+
+**Breaks made again.** Every break an earlier pass found uncaught, and two of the writer's, to check the card.
+
+| # | break | caught by |
+|---|---|---|
+| N5 | the JS `CHOICE_JUDGES.many` loses its count (finding 7) | smoke: "many picks for مُشْتَقّ: …" |
+| N6 | the JS `matches()` loses its length check (recheck 2) | smoke: the same check, now; `dump-tips.mjs --check` stops, as before |
+| R3b | the JS many judge checks the count only | smoke: the same check |
+| R3c | the JS many judge takes every right option and anything besides | smoke: the same check |
+| S13 | which form keeps a form that writes the same word (`return true`), whole SarfQuiz suite | **nothing**, as before. *Not checked* names it, with the reason: no verb in today's lexicon reaches that condition, and the code is s4-4's |
+| JB3 | the JS sweep skips a right answer graded wrong instead of counting it | **nothing**, as the card's *Proof* says. It breaks one of smoke's own counters, not the unit's code, so no test is owed for it |
+
+**New breaks, one part over from the fixed one.** Each made alone and put back by writing the file's original bytes,
+with the status checked clean after each. JS breaks ran smoke and all nine dumps' `--check`. The Swift break ran the
+whole SarfQuiz suite.
+
+| # | break | caught by |
+|---|---|---|
+| N8 | the JS `judgeRow()`, `matches()`'s other caller, loses its count: `picked.every((v) => row.correct.includes(v))` | `dump-tips.mjs --check`, which stops: `parse: {"form":[],"tense":["mudari"],…,"doer":["3fd","2md","2fd"]} graded right`. Smoke passes, and passes at the base too (511, a probe on `git archive 8992601`), so that smoke gap was there before this unit. The dump check runs at every merge |
+| N9 | Swift's `.many` right when the picks hold every right option, and anything besides: `correctKeys.isSubset(of: picked)` | `GradingTests.aChoiceIsRightByItsSelectionRule`, `aRightOptionWithAWrongOneIsWrong` |
+| N10 | the JS `matches()` compares in order: `given.join() === expected.join()` | smoke: "many picks for مُشْتَقّ: …" only, since it picks `['ismMaful', 'ismFail']`, the reverse of `correct`. Every dump passes |
+
+**Seen, not a finding.** The JS `matches()` grades a repeated pick as the whole right set: `['ismFail', 'ismFail']` on
+a many-pick مُشْتَقّ question grades right (`scripts/dup-probe.mjs`). It did so at the base too. No screen can send it:
+`quiz.js` keeps picks in a `Set`, and Swift's picks are a `Set`.
+
+**Gate 6, the fix round.** `ios/tools/unit-files.sh` lists the same 22 files in the unit's own commits as in rechecks
+1 and 2, plus `docs/ARCHITECTURE.md` and `product-spec/screens/02-quiz.md` in the wiring commits. Fix round 3 changed
+eight lines of `smoke.mjs` (a three-line comment, the last with choice 14's `CHOICE:`, the tick-box question, and
+one check) and the card. Checked
+against the checklist: 20 and 21 (the comment says plainly why the check exists, with no unit or decision), 22 (choice
+14 is on the card and named where it applies), 25 (N5 now fails a test). All three of the round's commits end with the
+co-author line. Fix round 3 changed no Swift, and the card's claim that Swift's many case needs no new port holds: N9
+fails `aChoiceIsRightByItsSelectionRule`, which grades every set of picks on `bothParticiples(by: .many)`.
+
+**Ready to merge: yes.** Nothing high or medium is open, and every finding is fixed or answered. Two breaks are still
+caught by nothing: S13, named under *Not checked* (s4-4's code; no verb reaches it), and JB3, a break to smoke's own
+counter. What stays open is the owner's: *Needs the owner* 1–7, among them the seven files changed outside the brief,
+the two skeleton lines, `DECISIONS.md:165`, `singleCorrect`'s *Used by*, and the parse twin, which doesn't replay the
+JS's numbers yet (D39). Before this unit too, smoke alone misses a parse row's lost count (N8); `dump-tips.mjs --check`
+catches it.
+
 ## Wiring
 
 `wiring: derived-fixes`, `docs/ARCHITECTURE.md`:
