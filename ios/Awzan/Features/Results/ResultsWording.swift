@@ -20,6 +20,24 @@ extension ResultsModel {
     /// Used by: the score line.
     var scoreFraction: String { "\(score.correct) / \(score.answered)" }
 
+    /// A row of By question's count, right over answered, with no spaces.
+    ///
+    ///     1 of 1   →   1/1
+    ///
+    /// Used by: ResultsByQuestionSection, beside each row's meter.
+    static func rowCount(_ accuracy: Accuracy) -> String { "\(accuracy.correct)/\(accuracy.answered)" }
+
+    /// A word's readings as Results prints them beside it: each quoted, as the
+    /// answer sheet quotes one, joined by a dot.
+    ///
+    ///     [she helps / will help, you (m) help / will help]   “she helps / will help” · “you (m) help / will help”
+    ///
+    /// Used by: Miss.readingLine, VocabularyEntry.readingLine.
+    // Off the main actor, since a Miss and a VocabularyEntry, which aren't on it, read it.
+    nonisolated static func readingLine(of readings: [String]) -> String {
+        readings.map(QuizCopy.quotedReading).joined(separator: " · ")
+    }
+
     /// The label over the miss cards, counting them in words.
     ///
     ///     2 misses   Two to look at again
@@ -46,6 +64,21 @@ extension ResultsModel {
         let days = dayStreak == 1 ? "day" : "days"
         return "Added to your streak — \(ResultsCopy.inWords(dayStreak)) \(days)."
     }
+}
+
+extension ResultsModel.Miss {
+    /// The word's readings beside it on the card. Nil when it has none, as some
+    /// derived nouns don't.
+    ///
+    /// Used by: ResultsMissCard.
+    var readingLine: String? { readings.isEmpty ? nil : ResultsModel.readingLine(of: readings) }
+}
+
+extension ResultsModel.VocabularyEntry {
+    /// The word's readings beside it in the vocabulary.
+    ///
+    /// Used by: ResultsVocabularySection.
+    var readingLine: String { ResultsModel.readingLine(of: readings) }
 }
 
 extension SessionKind {
