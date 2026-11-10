@@ -38,8 +38,9 @@ struct DerivedQuestionSamples {
     /// bundled one, or a test's own few roots. Its chart chips are the first-open
     /// ones; a derived noun reads none of them.
     ///
-    /// Used by: pool(verbTypes:forms:); DerivedPickQuestionTests and
-    /// DerivedQuestionPartsTests, for a verb no bundled root is.
+    /// Used by: pool(verbTypes:forms:); DerivedPickQuestionTests,
+    /// DerivedFormQuestionTests and DerivedQuestionPartsTests, for a verb no
+    /// bundled root is.
     func pool(of lexicon: LexiconService, verbTypes: Set<VerbType>, forms: Set<VerbForm>) -> WordPool {
         WordPool(plan: QuizPlan(quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
                                 forms: forms, verbTypes: verbTypes, length: .fixed(10)),

@@ -1,6 +1,8 @@
 // Which form it is from: a derived noun on the card, and forms that would write a different noun to choose from.
 
-import SarfCore
+import Foundation
+// CHOICE: SarfCore is imported @testable, so a test can load its own few roots.
+@testable import SarfCore
 import Testing
 @testable import SarfQuiz
 
@@ -72,6 +74,58 @@ struct DerivedFormQuestionTests {
     @Test func formIIsAWrongFormForARootWithNoFormI() throws {
         #expect(try wrongFormsOffered("حمر", .ii, .ismFail).contains(.i))
         #expect(!(try wrongFormsOffered("حمر", .ii, .masdar).contains(.i)))
+    }
+
+    /// فعل used in every form but IX, and taking an object only in Forms I and II:
+    /// asked for Form I's ism mafʿūl, مَفْعُول, only Form II writes one, too few
+    /// wrong forms to ask with. Its ism fāʿil, which every form writes, is asked.
+    /// No bundled root is like it, so the test loads its own.
+    @Test func aNounOnlyOneOtherFormWritesIsNotAsked() throws {
+        let lexicon = try LexiconService.load(from: Data("""
+            {"roots": [{"root": ["ف","ع","ل"], "type": "salim",
+                        "forms": {"I": {"bab": "au", "trans": true, "gloss": "to do"},
+                                  "II": {"trans": true, "gloss": "to do"},
+                                  "III": {"trans": false, "gloss": "to do"},
+                                  "IV": {"trans": false, "gloss": "to do"},
+                                  "V": {"trans": false, "gloss": "to do"},
+                                  "VI": {"trans": false, "gloss": "to do"},
+                                  "VII": {"trans": false, "gloss": "to do"},
+                                  "VIII": {"trans": false, "gloss": "to do"},
+                                  "X": {"trans": false, "gloss": "to do"}}}]}
+            """.utf8))
+        let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: Set(VerbForm.allCases))
+        let verb = try samples.verb("فعل", .i, in: pool)
+        #expect(pool.conjugation.derivedNouns(of: verb).map(\.derivedNounType) == [.ismFail, .ismMaful])
+        #expect(VerbForm.allCases.filter { $0 != .i && pool.conjugation.conjugates($0) }
+                    .compactMap { pool.conjugation.derivedNoun(verb.root, asIfInForm: $0, type: .ismMaful) }
+                == ["مُفَعَّل"])
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<16, asking: derivedFormQuestion(about:in:using:))
+        #expect(made.contains { $0 == nil })
+        #expect(made.compactMap { $0?.wordSpec.derivedNounType }.allSatisfy { $0 == .ismFail })
+        #expect(made.contains { $0 != nil })
+    }
+
+    /// فعل with تَفْعِيل recorded as its Form I maṣdar: Form I writes the same
+    /// maṣdar as Form II, so asked for Form II's, Form I is never offered, or the
+    /// question would have two right answers. No bundled root is like it, so the
+    /// test loads its own.
+    @Test func aFormThatWritesTheSameNounIsNeverOffered() throws {
+        let lexicon = try LexiconService.load(from: Data("""
+            {"roots": [{"root": ["ف","ع","ل"], "type": "salim",
+                        "forms": {"I": {"bab": "au", "trans": true, "masdar": "تَفْعِيل", "gloss": "to do"},
+                                  "II": {"trans": true, "gloss": "to do"}}}]}
+            """.utf8))
+        let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: [.i, .ii])
+        let verb = try samples.verb("فعل", .ii, in: pool)
+        #expect(pool.conjugation.derivedNoun(verb.root, form: .ii, type: .masdar) == "تَفْعِيل")
+        let aboutTheMasdar = samples.questions(about: verb, in: pool, seeds: 0..<48,
+                                               asking: derivedFormQuestion(about:in:using:))
+            .compactMap { $0 }.filter { $0.wordSpec.derivedNounType == .masdar }
+        #expect(!aboutTheMasdar.isEmpty)
+        for question in aboutTheMasdar {
+            let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
+            #expect(!options.contains { $0.key == .form(.i) })
+        }
     }
 
     /// Every verb in the widest pool, four seeds each: a verb is asked about
