@@ -10,7 +10,7 @@ extension QuizModel {
     ///
     ///     a one-pick choice, before    choice(one, [4 options, untouched])
     ///     the parse card, checked      parse([Form ✓, Tense ✓, Iʿrāb ✓, Voice ✓, Who the doer can be ✕])
-    ///     typed, before                typed("يَنْصُ", isRight: nil)
+    ///     typed, before                typed("يَنْصُ", isCorrect: nil)
     ///
     /// Used by: the Quiz screen, under the ask.
     var answerArea: AnswerArea {
@@ -22,7 +22,7 @@ extension QuizModel {
                                    governingParticle: option.governingParticle, state: state(of: option, picked: picked))
             })
         case (.typed, .typed(let text)):
-            return .typed(text: text, isRight: run.currentAnswer?.isCorrect)
+            return .typed(text: text, isCorrect: run.currentAnswer?.isCorrect)
         case (.parse(let rows), .parse(let picked)):
             let axes = rows.map(\.axis)
             return .parse(rows: rows.map { row in
@@ -33,7 +33,7 @@ extension QuizModel {
                     level: Self.level(of: row.axis, onCardAsking: axes), picking: Self.picking(row.selectionRule),
                     chips: row.options.map { ShownChip(key: $0.key, label: Self.chipLabel($0.key),
                                                        state: state(of: $0, picked: rowPicked)) },
-                    isRight: isRight(row.axis))
+                    isCorrect: isCorrect(row.axis))
             })
         case (.choice, _), (.typed, _), (.parse, _):
             preconditionFailure("the submission is not in the \(run.currentQuestion.category) question's mode")
@@ -65,7 +65,7 @@ extension QuizModel {
     /// Nil before Check.
     ///
     /// Used by: answerArea, for each parse row.
-    private func isRight(_ axis: ParseAxis) -> Bool? {
+    private func isCorrect(_ axis: ParseAxis) -> Bool? {
         guard let answer = run.currentAnswer else { return nil }
         guard case .parse(let judgements) = answer.given, let judgement = judgements.first(where: { $0.axis == axis })
         else { preconditionFailure("a checked parse card has a verdict for its \(axis) row") }

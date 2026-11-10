@@ -25,13 +25,13 @@ private func modelAsking(_ category: QuestionCategory) throws -> QuizModel {
 ///
 /// Used by: the tests below.
 @MainActor
-private func everyAnswer(_ model: QuizModel) -> [(key: OptionKey, isRight: Bool, state: AnswerState)] {
+private func everyAnswer(_ model: QuizModel) -> [(key: OptionKey, isCorrect: Bool, state: AnswerState)] {
     switch (model.run.currentQuestion.response, model.answerArea) {
     case (.choice(_, let options), .choice(_, let shown)):
-        return zip(options, shown).map { (key: $1.key, isRight: $0.isCorrect, state: $1.state) }
+        return zip(options, shown).map { (key: $1.key, isCorrect: $0.isCorrect, state: $1.state) }
     case (.parse(let rows), .parse(let shownRows)):
         return zip(rows, shownRows).flatMap { row, shownRow in
-            zip(row.options, shownRow.chips).map { (key: $1.key, isRight: $0.isCorrect, state: $1.state) }
+            zip(row.options, shownRow.chips).map { (key: $1.key, isCorrect: $0.isCorrect, state: $1.state) }
         }
     case (.typed, .typed):
         return []
@@ -65,13 +65,13 @@ struct QuizModelTests {
             #expect(picking == .one)
             #expect(shown.map(\.key) == options.map(\.key))
             #expect(model.checkButton == .hidden)
-        case (.typed, .typed(let text, let isRight)):
+        case (.typed, .typed(let text, let isCorrect)):
             #expect(text.isEmpty)
-            #expect(isRight == nil)
+            #expect(isCorrect == nil)
             #expect(model.checkButton == .disabled)
         case (.parse(let rows), .parse(let shownRows)):
             #expect(shownRows.map(\.axis) == rows.map(\.axis))
-            #expect(shownRows.allSatisfy { $0.isRight == nil && $0.verdict == nil })
+            #expect(shownRows.allSatisfy { $0.isCorrect == nil && $0.verdict == nil })
             #expect(model.checkButton == .disabled)
         default:
             Issue.record("the answer area is not in the question's mode: \(model.answerArea)")
@@ -93,11 +93,11 @@ struct QuizModelTests {
         #expect(model.checkButton == .hidden)
         #expect(model.firstMissedAxis == nil)
         for answer in everyAnswer(model) {
-            #expect(answer.state == (answer.isRight ? .correct : .rest), "\(answer.key)")
+            #expect(answer.state == (answer.isCorrect ? .correct : .rest), "\(answer.key)")
         }
-        if case .typed(_, let isRight) = model.answerArea { #expect(isRight == true) }
+        if case .typed(_, let isCorrect) = model.answerArea { #expect(isCorrect == true) }
         if case .parse(let rows) = model.answerArea {
-            #expect(rows.allSatisfy { $0.isRight == true && $0.verdict == .tick })
+            #expect(rows.allSatisfy { $0.isCorrect == true && $0.verdict == .tick })
         }
         let sheet = try #require(model.answerSheet)
         #expect(sheet.isCorrect)
@@ -137,7 +137,7 @@ struct QuizModelTests {
         case (.choice, .choice(let picked)):
             for shown in everyAnswer(model) {
                 let isPicked = picked.contains(shown.key)
-                let expected: AnswerState = shown.isRight ? (isPicked ? .correct : .missed) : (isPicked ? .wrong : .rest)
+                let expected: AnswerState = shown.isCorrect ? (isPicked ? .correct : .missed) : (isPicked ? .wrong : .rest)
                 #expect(shown.state == expected, "\(shown.key)")
             }
             #expect(sheet.verdictNote == nil)
@@ -147,7 +147,7 @@ struct QuizModelTests {
                 Issue.record("not a typed submission")
                 return
             }
-            #expect(model.answerArea == .typed(text: typedSoFar, isRight: false))
+            #expect(model.answerArea == .typed(text: typedSoFar, isCorrect: false))
             let divergeAt = try #require(divergeAt)
             #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: text, expected: acceptedWord, divergeAt: divergeAt,
                                                            note: "It diverges at letter \(divergeAt + 1)."))
@@ -157,7 +157,7 @@ struct QuizModelTests {
                 return
             }
             let firstRow = try #require(rows.first)
-            #expect(shownRows.map(\.isRight) == [false] + Array(repeating: true, count: rows.count - 1))
+            #expect(shownRows.map(\.isCorrect) == [false] + Array(repeating: true, count: rows.count - 1))
             #expect(shownRows.first?.verdict == .cross)
             #expect(model.firstMissedAxis == firstRow.axis)
             #expect(sheet.verdictNote == QuizCopy.rowsMissed(rightCount: rows.count - 1,

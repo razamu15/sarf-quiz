@@ -57,7 +57,7 @@ struct QuizModelAnswerAreaTests {
             [ChipLabel(english: "he", arabic: "هُوَ"), ChipLabel(english: "she", arabic: "هِيَ"),
              ChipLabel(english: "you (m)", arabic: "أَنْتَ"), ChipLabel(english: "you (f)", arabic: "أَنْتِ")],
         ])
-        #expect(rows.allSatisfy { $0.isRight == nil })
+        #expect(rows.allSatisfy { $0.isCorrect == nil })
     }
 
     /// A card of the present alone asks Iʿrāb with no Tense row above it, so Iʿrāb stands on its own.
@@ -104,7 +104,7 @@ struct QuizModelAnswerAreaTests {
         let model = try modelAsking(try QuizModelQuestions.taNsuru())
         QuizModelAnswers.taNsuru(model, wrong: [.doer])
         let rows = try rows(model)
-        #expect(rows.map(\.isRight) == [true, true, true, true, false])
+        #expect(rows.map(\.isCorrect) == [true, true, true, true, false])
         #expect(rows.map(\.verdict) == [.tick, .tick, .tick, .tick, .cross])
         #expect(rows[0].chips.map(\.state) == [.correct, .rest, .rest])
         #expect(rows[1].chips.map(\.state) == [.rest, .correct, .rest])
@@ -121,7 +121,7 @@ struct QuizModelAnswerAreaTests {
         QuizModelAnswers.taNsuru(model, wrong: [.tense, .doer])
         let rows = try rows(model)
         #expect(rows[1].chips.map(\.state) == [.wrong, .missed, .rest])
-        #expect(rows.map(\.isRight) == [true, false, true, true, false])
+        #expect(rows.map(\.isCorrect) == [true, false, true, true, false])
         #expect(model.firstMissedAxis == .tense)
     }
 
@@ -129,7 +129,7 @@ struct QuizModelAnswerAreaTests {
     @Test func everyRowRight() throws {
         let model = try modelAsking(try QuizModelQuestions.taNsuru())
         QuizModelAnswers.taNsuru(model, wrong: [])
-        #expect(try rows(model).allSatisfy { $0.isRight == true })
+        #expect(try rows(model).allSatisfy { $0.isCorrect == true })
         #expect(model.firstMissedAxis == nil)
     }
 
@@ -195,15 +195,15 @@ struct QuizModelAnswerAreaTests {
     /// word was right.
     @Test func theAnswerFieldAndItsCheck() throws {
         let model = try modelAsking(try QuizModelQuestions.yansura())
-        #expect(model.answerArea == .typed(text: "", isRight: nil))
+        #expect(model.answerArea == .typed(text: "", isCorrect: nil))
         #expect(model.checkButton == .disabled)
         model.enterText("  ")
         #expect(model.checkButton == .disabled)
         model.enterText("يَنْصُرَ ")
-        #expect(model.answerArea == .typed(text: "يَنْصُرَ ", isRight: nil))
+        #expect(model.answerArea == .typed(text: "يَنْصُرَ ", isCorrect: nil))
         #expect(model.checkButton == .enabled)
         model.check()
-        #expect(model.answerArea == .typed(text: "يَنْصُرَ ", isRight: true))
+        #expect(model.answerArea == .typed(text: "يَنْصُرَ ", isCorrect: true))
         #expect(model.checkButton == .hidden)
     }
 }

@@ -55,7 +55,7 @@ extension QuizModel {
         /// Full-width options, in the order the question shows them.
         case choice(picking: AnswerPicking, options: [ShownOption])
         /// The answer field: what is typed, and nil until checked, then whether it was right.
-        case typed(text: String, isRight: Bool?)
+        case typed(text: String, isCorrect: Bool?)
         /// The parse card's rows, in card order.
         case parse(rows: [ShownParseRow])
     }
@@ -97,13 +97,13 @@ extension QuizModel {
         /// The chips in the order the card shows them.
         let chips: [ShownChip]
         /// Nil until the card is checked, then whether the row was right.
-        let isRight: Bool?
+        let isCorrect: Bool?
 
         var id: ParseAxis { axis }
 
         /// The ✓ or ✕ at the row's label once checked; nil before.
         var verdict: VerdictMark? {
-            isRight.map { $0 ? .tick : .cross }
+            isCorrect.map { $0 ? .tick : .cross }
         }
     }
 
