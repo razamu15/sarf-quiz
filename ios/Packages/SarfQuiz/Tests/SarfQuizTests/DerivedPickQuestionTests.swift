@@ -17,7 +17,8 @@ struct DerivedPickQuestionTests {
     @Test func istakhrajaItsIsmFail() throws {
         let pool = samples.widestPool
         let verb = try samples.verb("خرج", .x, in: pool)
-        let asked = samples.questions(about: verb, in: pool, seeds: 0..<32, asking: derivedPickQuestion(about:in:using:))
+        let asked = samples.questions(about: verb, in: pool, seeds: 0..<32,
+                                      asking: derivedPickQuestion(about:in:using:))
             .compactMap { $0 }.filter { $0.wordSpec.derivedNounType == .ismFail }
         #expect(!asked.isEmpty)
         let root = verb.root
@@ -34,10 +35,12 @@ struct DerivedPickQuestionTests {
             let wrong = options.filter { !$0.isCorrect }
             #expect(wrong.count == 3)
             #expect(wrong.contains(AnswerOption(
-                key: .word("مُسْتَخْرَج"), wordSpec: WordSpec(root: root, form: .x, position: .derivedNoun(type: .ismMaful)),
+                key: .word("مُسْتَخْرَج"),
+                wordSpec: WordSpec(root: root, form: .x, position: .derivedNoun(type: .ismMaful)),
                 isCorrect: false, governingParticle: nil)))
             #expect(wrong.contains(AnswerOption(
-                key: .word("اِسْتِخْرَاج"), wordSpec: WordSpec(root: root, form: .x, position: .derivedNoun(type: .masdar)),
+                key: .word("اِسْتِخْرَاج"),
+                wordSpec: WordSpec(root: root, form: .x, position: .derivedNoun(type: .masdar)),
                 isCorrect: false, governingParticle: nil)))
             let fromOtherForms: [OptionKey: VerbForm] = [
                 .word("خَارِج"): .i, .word("مُخَرِّج"): .ii, .word("مُخْرِج"): .iv, .word("مُتَخَرِّج"): .v,
@@ -134,7 +137,9 @@ struct DerivedPickQuestionTests {
             var random = SeededRandomSource(seed: seed)
             let question = try #require(derivedPickQuestion(from: pool, using: &random))
             #expect(question.category == .derivedPick)
-            #expect(pool.candidates.contains { $0.root.key == question.wordSpec.rootKey && $0.form == question.wordSpec.form })
+            #expect(pool.candidates.contains {
+                $0.root.key == question.wordSpec.rootKey && $0.form == question.wordSpec.form
+            })
         }
     }
 }

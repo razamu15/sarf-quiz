@@ -22,10 +22,7 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
     let nouns = pool.conjugation.derivedNouns(of: verb)
     guard let noun = nouns.randomElement(using: &random) else { return nil }
 
-    let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType)
-    guard let citation = pool.conjugation.citation(verb.root, form: verb.form) else {
-        preconditionFailure("\(verb.root.key) in \(verb.form.name) has nouns but no name")
-    }
+    let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)
     let right = AnswerOption(key: .derivedNounType(noun.derivedNounType), wordSpec: nil,
                              isCorrect: true, governingParticle: nil)
     // Every other noun type, even one this verb has no noun of.
@@ -41,5 +38,5 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
         response: singleCorrect(right, among: wrongOptions, using: &random),
         feedback: Feedback(
             readings: parts.readings,
-            explanation: "\(noun.word) is the \(noun.derivedNounType.term.arabic) of \(citation)."))
+            explanation: "\(noun.word) is the \(noun.derivedNounType.term.arabic) of \(parts.citation)."))
 }

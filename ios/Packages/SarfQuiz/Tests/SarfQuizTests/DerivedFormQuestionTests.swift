@@ -19,7 +19,8 @@ struct DerivedFormQuestionTests {
                                    seeds: Range<UInt64> = 0..<48) throws -> Set<VerbForm> {
         let pool = samples.widestPool
         let verb = try samples.verb(rootKey, form, in: pool)
-        let asked = samples.questions(about: verb, in: pool, seeds: seeds, asking: derivedFormQuestion(about:in:using:))
+        let asked = samples.questions(about: verb, in: pool, seeds: seeds,
+                                      asking: derivedFormQuestion(about:in:using:))
             .compactMap { $0 }.filter { $0.wordSpec.derivedNounType == nounType }
         #expect(!asked.isEmpty)
         var offered = Set<VerbForm>()
@@ -40,7 +41,8 @@ struct DerivedFormQuestionTests {
     @Test func nasirIsFromFormI() throws {
         let pool = samples.widestPool
         let verb = try samples.verb("نصر", .i, in: pool)
-        let asked = samples.questions(about: verb, in: pool, seeds: 0..<16, asking: derivedFormQuestion(about:in:using:))
+        let asked = samples.questions(about: verb, in: pool, seeds: 0..<16,
+                                      asking: derivedFormQuestion(about:in:using:))
             .compactMap { $0 }.filter { $0.wordSpec.derivedNounType == .ismFail }
         #expect(!asked.isEmpty)
         for question in asked {
@@ -83,7 +85,8 @@ struct DerivedFormQuestionTests {
         for verb in pool.candidates {
             let label = Comment(rawValue: "\(verb.root.key) \(verb.form.name)")
             let hasNouns = !pool.conjugation.derivedNouns(of: verb).isEmpty
-            for made in samples.questions(about: verb, in: pool, seeds: 0..<4, asking: derivedFormQuestion(about:in:using:)) {
+            for made in samples.questions(about: verb, in: pool, seeds: 0..<4,
+                                          asking: derivedFormQuestion(about:in:using:)) {
                 #expect((made != nil) == hasNouns, label)
                 guard let question = made else { continue }
                 let nounType = try #require(question.wordSpec.derivedNounType, label)
@@ -123,7 +126,9 @@ struct DerivedFormQuestionTests {
             var random = SeededRandomSource(seed: seed)
             let question = try #require(derivedFormQuestion(from: pool, using: &random))
             #expect(question.category == .derivedForm)
-            #expect(pool.candidates.contains { $0.root.key == question.wordSpec.rootKey && $0.form == question.wordSpec.form })
+            #expect(pool.candidates.contains {
+                $0.root.key == question.wordSpec.rootKey && $0.form == question.wordSpec.form
+            })
         }
     }
 }

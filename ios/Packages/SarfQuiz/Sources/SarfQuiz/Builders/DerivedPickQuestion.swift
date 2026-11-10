@@ -51,11 +51,11 @@ func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
         .prefix(ChoiceRule.derivedPick.wrongOptionRange.upperBound)
     guard wrongOptions.count >= ChoiceRule.derivedPick.wrongOptionRange.lowerBound else { return nil }
 
-    let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType)
-    let pastHeForm = pool.conjugation.conjugate(
-        ConjugationSpec(root: verb.root, form: verb.form, shape: .madiMalum), slot: .p3ms)
-    guard let pastHeForm, let citation = pool.conjugation.citation(verb.root, form: verb.form) else {
-        preconditionFailure("\(verb.root.key) in \(verb.form.name) has nouns but no name")
+    let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)
+    // A verb with a name has its past he-form: the name is that and its present.
+    guard let pastHeForm = pool.conjugation.conjugate(
+        ConjugationSpec(root: verb.root, form: verb.form, shape: .madiMalum), slot: .p3ms) else {
+        preconditionFailure("\(verb.root.key) in \(verb.form.name) has a name but no past he-form")
     }
     let right = AnswerOption(key: .word(noun.word), wordSpec: parts.wordSpec, isCorrect: true, governingParticle: nil)
     return Question(
@@ -65,5 +65,5 @@ func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
         response: singleCorrect(right, among: Array(wrongOptions), using: &random),
         feedback: Feedback(
             readings: parts.readings,
-            explanation: "\(noun.word) is the \(noun.derivedNounType.term.arabic) of \(citation)."))
+            explanation: "\(noun.word) is the \(noun.derivedNounType.term.arabic) of \(parts.citation)."))
 }

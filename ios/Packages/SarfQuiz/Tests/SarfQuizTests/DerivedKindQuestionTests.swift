@@ -16,7 +16,8 @@ struct DerivedKindQuestionTests {
     @Test func mustakhrajIsAnIsmMaful() throws {
         let pool = samples.widestPool
         let verb = try samples.verb("خرج", .x, in: pool)
-        let asked = samples.questions(about: verb, in: pool, seeds: 0..<16, asking: derivedKindQuestion(about:in:using:))
+        let asked = samples.questions(about: verb, in: pool, seeds: 0..<16,
+                                      asking: derivedKindQuestion(about:in:using:))
             .compactMap { $0 }.filter { $0.wordSpec.derivedNounType == .ismMaful }
         #expect(!asked.isEmpty)
         for question in asked {
@@ -57,7 +58,8 @@ struct DerivedKindQuestionTests {
         for verb in pool.candidates {
             let label = Comment(rawValue: "\(verb.root.key) \(verb.form.name)")
             let hasNouns = !pool.conjugation.derivedNouns(of: verb).isEmpty
-            for made in samples.questions(about: verb, in: pool, seeds: 0..<4, asking: derivedKindQuestion(about:in:using:)) {
+            for made in samples.questions(about: verb, in: pool, seeds: 0..<4,
+                                          asking: derivedKindQuestion(about:in:using:)) {
                 #expect((made != nil) == hasNouns, label)
                 guard let question = made else { continue }
                 let nounType = try #require(question.wordSpec.derivedNounType, label)
@@ -87,7 +89,9 @@ struct DerivedKindQuestionTests {
             var random = SeededRandomSource(seed: seed)
             let question = try #require(derivedKindQuestion(from: pool, using: &random))
             #expect(question.category == .derivedKind)
-            #expect(pool.candidates.contains { $0.root.key == question.wordSpec.rootKey && $0.form == question.wordSpec.form })
+            #expect(pool.candidates.contains {
+                $0.root.key == question.wordSpec.rootKey && $0.form == question.wordSpec.form
+            })
         }
     }
 }

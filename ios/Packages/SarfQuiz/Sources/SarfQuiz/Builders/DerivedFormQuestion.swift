@@ -36,10 +36,7 @@ func derivedFormQuestion(about verb: RootInForm, in pool: WordPool,
         .prefix(ChoiceRule.derivedForm.wrongOptionRange.upperBound)
     guard wrongForms.count >= ChoiceRule.derivedForm.wrongOptionRange.lowerBound else { return nil }
 
-    let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType)
-    guard let citation = pool.conjugation.citation(verb.root, form: verb.form) else {
-        preconditionFailure("\(verb.root.key) in \(verb.form.name) has nouns but no name")
-    }
+    let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)
     let right = AnswerOption(key: .form(verb.form), wordSpec: nil, isCorrect: true, governingParticle: nil)
     let wrongOptions = wrongForms.map { form in
         AnswerOption(key: .form(form), wordSpec: nil, isCorrect: false, governingParticle: nil)
@@ -51,5 +48,5 @@ func derivedFormQuestion(about verb: RootInForm, in pool: WordPool,
         response: singleCorrect(right, among: wrongOptions, using: &random),
         feedback: Feedback(
             readings: parts.readings,
-            explanation: "\(noun.word) is on the pattern of \(verb.form.fullName.arabic) — \(citation)."))
+            explanation: "\(noun.word) is on the pattern of \(verb.form.fullName.arabic) — \(parts.citation)."))
 }
