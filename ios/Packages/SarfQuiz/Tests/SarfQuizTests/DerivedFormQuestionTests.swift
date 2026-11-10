@@ -1,0 +1,129 @@
+// Which form it is from: a derived noun on the card, and forms that would write a different noun to choose from.
+
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+@Suite("Which form it is from")
+struct DerivedFormQuestionTests {
+    private let samples: DerivedQuestionSamples
+
+    init() throws {
+        samples = try DerivedQuestionSamples()
+    }
+
+    /// The wrong forms one verb's questions about one noun type offer, over these seeds.
+    ///
+    /// Used by: the example tests below.
+    private func wrongFormsOffered(_ rootKey: String, _ form: VerbForm, _ nounType: DerivedNounType,
+                                   seeds: Range<UInt64> = 0..<48) throws -> Set<VerbForm> {
+        let pool = samples.widestPool
+        let verb = try samples.verb(rootKey, form, in: pool)
+        let asked = samples.questions(about: verb, in: pool, seeds: seeds, asking: derivedFormQuestion(about:in:using:))
+            .compactMap { $0 }.filter { $0.wordSpec.derivedNounType == nounType }
+        #expect(!asked.isEmpty)
+        var offered = Set<VerbForm>()
+        for question in asked {
+            for option in try #require(DerivedQuestionSamples.oneTapOptions(of: question)) where !option.isCorrect {
+                guard case .form(let wrongForm) = option.key else {
+                    Issue.record("a wrong option that is not a form: \(option.key)")
+                    continue
+                }
+                offered.insert(wrongForm)
+            }
+        }
+        return offered
+    }
+
+    /// نَاصِر is from Form I. Every other form but IX writes a different ism
+    /// fāʿil from نصر, its own or made up, so any of them may be offered.
+    @Test func nasirIsFromFormI() throws {
+        let pool = samples.widestPool
+        let verb = try samples.verb("نصر", .i, in: pool)
+        let asked = samples.questions(about: verb, in: pool, seeds: 0..<16, asking: derivedFormQuestion(about:in:using:))
+            .compactMap { $0 }.filter { $0.wordSpec.derivedNounType == .ismFail }
+        #expect(!asked.isEmpty)
+        for question in asked {
+            #expect(question.category == .derivedForm)
+            #expect(question.prompt == .derivedWord(text: "نَاصِر", gloss: "to help"))
+            #expect(question.feedback == Feedback(
+                readings: ["one who helps"],
+                explanation: "نَاصِر is on the pattern of الثلاثي المجرد — نَصَرَ يَنْصُرُ."))
+            let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
+            #expect(options.filter(\.isCorrect) == [
+                AnswerOption(key: .form(.i), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            ])
+            #expect(options.count { !$0.isCorrect } == 3)
+        }
+        #expect(try wrongFormsOffered("نصر", .i, .ismFail) == [.ii, .iii, .iv, .v, .vi, .vii, .viii, .x])
+    }
+
+    /// مَنْصُور is never asked against VI or VIII, where نصر takes no object, nor
+    /// VII, which has no passive: none of them has an ism mafʿūl.
+    @Test func mansurIsNeverAskedAgainstAFormWithNoIsmMaful() throws {
+        #expect(try wrongFormsOffered("نصر", .i, .ismMaful) == [.ii, .iii, .iv, .v, .x])
+    }
+
+    /// حمر has no Form I. Form I is still a wrong form, as if حمر were used in
+    /// it, wherever it writes a noun: حَامِر for the ism fāʿil, and no maṣdar,
+    /// since a Form I maṣdar is a root's own record.
+    @Test func formIIsAWrongFormForARootWithNoFormI() throws {
+        #expect(try wrongFormsOffered("حمر", .ii, .ismFail).contains(.i))
+        #expect(!(try wrongFormsOffered("حمر", .ii, .masdar).contains(.i)))
+    }
+
+    /// Every verb in the widest pool, four seeds each: a verb is asked about
+    /// exactly when it has a noun, since every one has at least two forms that
+    /// write a different noun; the card shows the noun at the question's word
+    /// spec; the right form is the verb's; each wrong form is another, never IX,
+    /// that writes a different noun of the same type; and there are as many as
+    /// `ChoiceRule.derivedForm` allows.
+    @Test func everyQuestionHoldsTogether() throws {
+        let pool = samples.widestPool
+        for verb in pool.candidates {
+            let label = Comment(rawValue: "\(verb.root.key) \(verb.form.name)")
+            let hasNouns = !pool.conjugation.derivedNouns(of: verb).isEmpty
+            for made in samples.questions(about: verb, in: pool, seeds: 0..<4, asking: derivedFormQuestion(about:in:using:)) {
+                #expect((made != nil) == hasNouns, label)
+                guard let question = made else { continue }
+                let nounType = try #require(question.wordSpec.derivedNounType, label)
+                #expect(question.category == .derivedForm, label)
+                #expect(question.wordSpec == WordSpec(root: verb.root, form: verb.form,
+                                                      position: .derivedNoun(type: nounType)), label)
+                let word = try #require(pool.conjugation.derivedNoun(verb.root, form: verb.form, type: nounType), label)
+                let gloss = try #require(verb.root.forms[verb.form]?.gloss, label)
+                #expect(question.prompt == .derivedWord(text: word, gloss: gloss), label)
+                guard case .choice(let selectionRule, let options) = question.response else {
+                    Issue.record("not a choice, \(label.rawValue)")
+                    continue
+                }
+                #expect(selectionRule == ChoiceRule.derivedForm.selectionRule, label)
+                #expect(options.filter(\.isCorrect).map(\.key) == [.form(verb.form)], label)
+                #expect(options.allSatisfy { $0.wordSpec == nil && $0.governingParticle == nil }, label)
+                let wrong = options.filter { !$0.isCorrect }
+                #expect(ChoiceRule.derivedForm.wrongOptionRange.contains(wrong.count), label)
+                #expect(Set(wrong.map(\.key)).count == wrong.count, label)
+                for option in wrong {
+                    guard case .form(let wrongForm) = option.key else {
+                        Issue.record("a wrong option that is not a form: \(option.key), \(label.rawValue)")
+                        continue
+                    }
+                    #expect(wrongForm != .ix && wrongForm != verb.form, label)
+                    let wrongWord = pool.conjugation.derivedNoun(verb.root, asIfInForm: wrongForm, type: nounType)
+                    #expect(wrongWord != nil && wrongWord != word, label)
+                }
+            }
+        }
+    }
+
+    /// The entry asks about some verb of the pool.
+    @Test func theEntryAsksAboutAVerbOfThePool() throws {
+        let pool = samples.pool(verbTypes: [.salim], forms: [.i, .ii, .x])
+        for seed: UInt64 in 0..<8 {
+            var random = SeededRandomSource(seed: seed)
+            let question = try #require(derivedFormQuestion(from: pool, using: &random))
+            #expect(question.category == .derivedForm)
+            #expect(pool.candidates.contains { $0.root.key == question.wordSpec.rootKey && $0.form == question.wordSpec.form })
+        }
+    }
+}
