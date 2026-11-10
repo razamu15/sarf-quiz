@@ -20,9 +20,9 @@ import Observation
 /// Only grade() judges an answer. The run tells its recorder each answer the
 /// moment it is graded, and knows nothing of how history is kept.
 ///
-/// Used by: Practice's Start, Home's drills and Results' two buttons (each
-/// starts one), the Quiz screen's model (drives it), Results' model (reads it
-/// when it is over).
+/// Used by: the quiz cover's run starter (starts one for Practice's Start, Home's
+/// drills and Results' two buttons), the quiz cover (ends it), the Quiz screen's
+/// model (drives it), Results' model (reads it when it is over).
 @MainActor @Observable
 public final class QuizRun {
     /// What started the session. Results names the setup by it.
