@@ -8,7 +8,8 @@ import SarfCore
 ///
 ///     { "quizType": "identify", "forms": ["I", "II", "X"], "types": ["salim"], "count": 10, … }
 ///
-/// Used by: RelevanceParityTests (each standard plan's pool).
+/// Used by: RelevanceParityTests (each standard plan's pool), SetupCounterCountTests
+/// (each standard plan's count).
 ///
 /// FUTURE FIX, one plan decoder: PoolParityTests and ParseAxisLiveParityTests
 /// each keep a private copy of this; they should read this one.
