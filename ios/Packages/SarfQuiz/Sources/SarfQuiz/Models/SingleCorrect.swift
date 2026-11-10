@@ -8,7 +8,8 @@
 /// never where it sat. A right option marked wrong, a wrong one marked right, or
 /// a key offered twice is a mistake in the builder, and stops the app.
 ///
-/// Used by: the from-meaning and derived builders.
+/// Used by: fromMeaningQuestion, derivedPickQuestion and derivedFormQuestion, each
+/// question's maker; SingleCorrectTests.
 func singleCorrect(_ right: AnswerOption, among wrong: [AnswerOption],
                    using random: inout some RandomSource) -> Response {
     precondition(right.isCorrect, "the right option \(right.key) is marked wrong")
