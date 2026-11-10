@@ -5,6 +5,8 @@ import SarfQuiz
 extension AppModel {
     // CHOICE: false when the start gives no question, and the caller says what
     // the student sees; never a stop, since a pool with words can still give none.
+    // ACCEPTED TRADE-OFF: the stop for a cover already up has no exit test. The
+    // app's tests run on the simulator, which has none.
     /// Starts a run drawn from `pool` and puts the quiz cover up over the tabs.
     /// False, with nothing shown, when the pool gives no question. Stops if a
     /// cover is already up: no tab can be tapped under one.
