@@ -1,4 +1,4 @@
-// The Practice tab's draft, the last count of it that landed, each control's change to the draft, and the count Start plays.
+// The Practice tab's draft, the last count of it that landed, each control's change to the draft, and Start, which plays the draft's count.
 
 import Observation
 import SarfCore
@@ -39,6 +39,13 @@ final class PracticeModel {
     // appears again. Settings are on another tab, so this needs a tab switch mid-wait.
     /// Each Start waiting for a count of the draft, in the order they asked.
     @ObservationIgnored private var startsWaiting: [CheckedContinuation<CountedSetup, Never>] = []
+
+    /// The plan of the last Start that drew no question, or nil when none has.
+    /// The bar says so while it is still the draft's plan.
+    private(set) var planThatGaveNoQuestion: QuizPlan?
+    /// Whether a Start is waiting for its count. Only one quiz cover can go up, so
+    /// a second tap meanwhile does nothing.
+    @ObservationIgnored private var startUnderWay = false
 
     /// Counts the draft once, at once, with `counter.count`.
     ///
@@ -162,10 +169,55 @@ final class PracticeModel {
     ///
     ///     untick every tense, tap Start at once    waits for words(0), and Start plays nothing
     ///
-    /// Used by: Start, which plays its pool, and starts nothing when it is empty.
+    /// Used by: start(installedKeyboardLanguages:openQuiz:), which plays its pool, and
+    /// starts nothing when it is empty.
     func currentCount() async -> CountedSetup {
         guard counted.plan != draft.plan(playableTypes: playableTypes()) else { return counted }
         recountDraft()
         return await withCheckedContinuation { startsWaiting.append($0) }
+    }
+
+    // MARK: Start
+
+    // CHOICE: the keyboard is checked against the type of the count Start plays, not
+    // the draft's at the tap, since the draft can change while Start waits.
+    /// Start: waits for the draft's count, then plays its pool through `openQuiz`,
+    /// saved as custom, or as endless for the ∞ length. Write the word with no
+    /// Arabic keyboard starts nothing and answers so. A count that gives no
+    /// question starts nothing, and the bar says so until the draft changes.
+    ///
+    ///     first open, 10                       openQuiz(pool, .custom)    started
+    ///     Write the word, no Arabic keyboard   nothing opened             needsArabicKeyboard
+    ///     a pool that draws no question        nothing opened             gaveNoQuestion
+    ///
+    /// Used by: the Practice screen's Start, with the app model's openQuiz.
+    func start(installedKeyboardLanguages: [String],
+               openQuiz: @MainActor (WordPool, SessionKind) -> Bool) async -> PracticeStartOutcome {
+        guard !startUnderWay else { return .anotherStartUnderWay }
+        startUnderWay = true
+        defer { startUnderWay = false }
+        let count = await currentCount()
+        if Self.needsArabicKeyboard(count.plan.quizType, installedKeyboardLanguages: installedKeyboardLanguages) {
+            return .needsArabicKeyboard
+        }
+        let sessionKind: SessionKind = switch count.plan.length {
+        case .fixed:   .custom
+        case .endless: .endless
+        }
+        guard !count.isEmpty, openQuiz(count.pool, sessionKind) else {
+            planThatGaveNoQuestion = count.plan
+            return .gaveNoQuestion
+        }
+        return .started
+    }
+
+    /// Whether the last Start drew no question from the draft as it is now. Any
+    /// change to the draft clears it.
+    ///
+    ///     a Start draws nothing, then majhūl is ticked    false, in the frame of the tap
+    ///
+    /// Used by: the setup bar, which then says so and turns Start off.
+    var startGaveNoQuestion: Bool {
+        planThatGaveNoQuestion == draft.plan(playableTypes: playableTypes())
     }
 }
