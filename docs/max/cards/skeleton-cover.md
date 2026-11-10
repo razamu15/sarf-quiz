@@ -70,9 +70,9 @@ card) and `standardError(_:)`.
 | `…/SarfQuizTests/QuizCoverTests.swift` | 6 tests: the new cover's page and run; one made on Results; its starter; making one closes nothing; told apart by itself; observed, on the main actor | gates 1, 2 |
 | `…/SarfQuizTests/QuizCoverPageTests.swift` | 2 tests: each page keeps its run; the two cases by name | gates 1, 2 |
 | `…/SarfQuizTests/QuizRunStarterTests.swift` | 2 tests: the three fields by name, the recorder made only when asked; the asking start by name and type | gates 1, 2 |
-| `…/SarfQuizTests/CoverPublicAccessTests.swift` | 2 tests, through a plain import: the app makes a starter and a cover and reads them; the five intents and the drawing start by name and type, the start's answer bound with a `guard let` so it must be optional | gates 1, 2 |
+| `…/SarfQuizTests/CoverPublicAccessTests.swift` | 2 tests, through a plain import: the app makes a starter and a cover and reads them, the cover's run and the page's each into a plain `QuizRun`; the five intents and the drawing start by name and type, the start's answer bound with a `guard let` so it must be optional | gates 1, 2 |
 | `…/SarfQuizTests/QuizCoverStopTests.swift` | 7 exit tests, Mac only, one for each stop; the message check a known issue, with a `FUTURE FIX` | gates 1, 2 |
-| `ios/AwzanTests/AppModelQuizTests.swift` | 3 tests: no cover is up at launch, and `quizCover`'s type; `quizCover` is set from another file, so its setter can't be private; `openQuiz` by name and type | gates 1, 2 |
+| `ios/AwzanTests/AppModelQuizTests.swift` | 4 tests: no cover is up at launch, and `quizCover`'s type; `quizCover` is set from another file, so its setter can't be private; a change to `quizCover` is seen by whoever read it; `openQuiz` by name and type | gates 1, 2 |
 | `docs/max/skeletons/quiz-cover.md` | the reading page | you, S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5, S4.10, S6.1 |
 | `ios/Awzan/App/AppModel.swift` *(wiring)* | `var quizCover: QuizCover?`, and `import SarfQuiz` | `RootView`'s binding, `openQuiz`, each cover's close |
 
@@ -90,7 +90,7 @@ their samples) moved to SarfQuiz in `aaa1309`. `unit-files.sh` still lists them,
 ## Choices to veto
 
 You ruled on decisions 1, 2, 4, 5, 6, 7 and 9 as built (D21, D22, D24–D27), and on 8 as changed (D23). They are not
-listed here. Fix round 2 adds no choice: its two pins and its `Used by:` line follow what the page already says.
+listed here. Fix rounds 2 and 3 add no choice: their pins and the `Used by:` line follow what the page already says.
 
 | the choice | instead it could | built on? | where |
 |---|---|---|---|
@@ -108,6 +108,30 @@ listed here. Fix round 2 adds no choice: its two pins and its `Used by:` line fo
 | The cover's tests have their own samples (plan, clock, runs), beside `QuizRunSamples` | build on `QuizRunSamples.handMadeRun` | no | `QuizCoverSamples` |
 
 ## Proof
+
+**After fix round 3, at `cc673ec`.** Scratch is `$TMPDIR/sprint-skeleton-cover/round3/`.
+
+- **SarfQuiz:** **470 tests in 76 suites passed, with 8 known issues**, as after round 2: the round adds two typed
+  reads to a test, and no test. No `warning:` lines. The cover's suites alone: 19 tests in 5 suites, with 7 known
+  issues. Logs: `sarfquiz.log`, `cover-suites.log`.
+- **App:** `agent-app-test.sh`: **527 tests in 80 suites passed**, `** TEST SUCCEEDED **`. One more than round 2:
+  `aChangeToTheCoverIsSeenByWhoeverReadIt`. The one compiler warning is the base's, in `ChartPickersSection.swift:43`,
+  compiled again after break B3 touched `AppModel.swift`. The other two `warning:` lines are
+  `appintentsmetadataprocessor`'s. Log: `app-test.log`. `AppModelQuizTests` alone, before the break: 4 of 4 passed
+  (`app-quiz-unbroken.log`).
+- **SarfCore:** 460 tests in 91 suites passed, with the base's one known issue. Untouched.
+- **JS untouched.** Run anyway: `smoke.mjs` 502 passed, 0 failed; `export-content.mjs --check` up to date.
+- **Files:** `unit-files.sh <worktree> 5e54cc3` lists the same files as after round 2. The net diff is still 14 files.
+- **The checker's two uncaught breaks, made again**, one at a time, in the worktree, each put back from a copy of
+  `HEAD`'s file. `git status --short` showed only this round's own edits after each.
+
+  | break | caught by |
+  |---|---|
+  | B1 `QuizCover.run` answers `QuizRun?` (`b1.log`) | build: `CoverPublicAccessTests.swift:22`, "value of optional type 'QuizRun?' must be unwrapped to a value of type 'QuizRun'" |
+  | B1b `QuizCoverPage.run` answers `QuizRun?`, and `QuizCover.run` too, so the source still builds (`b1c.log`) | build: `CoverPublicAccessTests.swift:21` and `:22`, the same message |
+  | B3 `quizCover` marked `@ObservationIgnored` (`app-round3.sh`, through `agent-app-test.sh -only-testing:AwzanTests/AppModelQuizTests`; `app-b3.log`) | `aChangeToTheCoverIsSeenByWhoeverReadIt`: "Expectation failed: changed.withLock { $0 }" at `AppModelQuizTests.swift:47` |
+
+  `QuizCoverPage.run` made optional on its own stops the build in `QuizCover.swift:58`, before any test (`b1b.log`).
 
 **After fix round 2, at `5a4109f`.** Scratch is `$TMPDIR/sprint-skeleton-cover/round2/`.
 
@@ -207,8 +231,13 @@ listed here. Fix round 2 adds no choice: its two pins and its `Used by:` line fo
   and its message check is a known issue. The probe with written bodies is scratch, and is not committed.
 - Whether a change to `page` tells a view that read it. Only the intents change `page`, and they are stubs. S4.13's
   flow tests move it.
+- `aChangeToTheCoverIsSeenByWhoeverReadIt` sets `quizCover` from nil to nil. The app's tests can't make a run:
+  `QuizRun`'s init is internal to SarfQuiz, and its starts stop until S4.7 writes them. Nil to nil is seen, so the
+  test catches a field the model doesn't watch. Whether a real cover going up is seen is left to S4.13's
+  `AppModelOpenQuizTests`.
 - For SarfQuiz, each commit alone ran the cover's suites, not the whole package. Fix round 2's commits were not
-  built one by one. Each changes one test file, a comment or the page.
+  built one by one. Each changes one test file, a comment or the page. Fix round 3's two test commits were each
+  tested as committed: `6b02a91` by the cover's suites, `ab49e52` by the app's whole suite.
 - The first attempt's commits were not built one by one, as its card said.
 - Not measured: whether `fullScreenCover(isPresented:)` slides down empty (decision 2 b), and whether Home reads its
   numbers again when the cover comes down. No screenshot: nothing is drawn.
@@ -552,6 +581,20 @@ bind both. The observation probe is a Mac file with its own class, not `AppModel
 
 **To merge:** findings 10 and 11 each need one test, or one line under *Not checked*. This is the last fix round. After
 it, D4 says an uncaught break is named under *Not checked* and the unit merges.
+
+### Fix round 3, by the writer
+
+Commits `6b02a91` to `cc673ec`, then this card. I changed none of the checker's text above. This is the last round
+(D4).
+
+- Writer: 10 fixed in `6b02a91`. `theAppMakesACoverAndReadsIt` binds `cover.page.run` and `cover.run` each to a plain
+  `QuizRun`, as you suggested, with one inline line saying why. B1 now stops the build at
+  `CoverPublicAccessTests.swift:22`. Both made optional together stop it at `:21` and `:22` (*Proof*).
+- Writer: 11 fixed in `ab49e52`. A new test, `aChangeToTheCoverIsSeenByWhoeverReadIt`, follows
+  `AppModelTests.aChangeToTheListIsSeenByWhoeverReadIt`: it reads `app.quizCover` inside `withObservationTracking`,
+  sets it to nil, and expects the change. B3 now fails it. It sets nil to nil because the app's tests can't make a
+  run yet; *Not checked* says so. The app has 527 tests.
+- `cc673ec` says in the page's section c what the two new pins catch.
 
 ## Wiring
 
