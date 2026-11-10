@@ -32,9 +32,10 @@ struct RootView: View {
     @ViewBuilder
     private func screen(for tab: AppTab) -> some View {
         switch tab {
+        case .practice: PracticeScreen(model: model.practice, openQuiz: model.openQuiz)
         case .tables: TablesScreen(model: model.tables)
         case .more: MoreScreen(model: model.more, history: model.moreHistory)
-        case .home, .practice: EmptyTab(title: tab.title)
+        case .home: EmptyTab(title: tab.title)
         }
     }
 }
