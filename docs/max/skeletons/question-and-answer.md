@@ -275,8 +275,9 @@ Signatures only. S2.2–2.3 write the bodies.
 public func grade(_ question: Question, _ submission: Submission, answeredAt: Date) -> Answer
 ```
 Choice and each parse row: the picked set must equal the right set. Typed: NFC, trim, then equal to `acceptedWord`,
-with `divergeAt` from `ArabicText.firstDifferingCluster`. A submission in another mode than the question is a
-programming error, and stops.
+with `divergeAt` from `ArabicText.firstDifferingCluster`. A submission the screen can't send is a programming error,
+and stops: one in another mode than the question, a pick it never offered or for a row it doesn't ask, a blank row
+or choice, two picks where one is asked, or a word that is blank once trimmed.
 
 ```swift
 /// One right option among wrong ones, shuffled together; a tap answers it.
