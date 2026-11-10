@@ -220,8 +220,18 @@ enum QuizCopy {
 
     /// The Full table peek's one button, which closes it.
     ///
-    /// Used by: QuizCopyTests. Built for the Full table peek.
+    /// Used by: the Quiz screen's Full table peek, QuizCopyTests.
     static let backToTheQuestion = "Back to the question"
+
+    /// The peek grid's three column heads, as the grid reads them, right to left:
+    /// one, two, three or more.
+    ///
+    /// Used by: the Quiz screen's Full table peek.
+    static let peekColumnHeads = [
+        ParadigmGridColumnHead(arabic: "مُفْرَد", english: "one"),
+        ParadigmGridColumnHead(arabic: "مُثَنًّى", english: "two"),
+        ParadigmGridColumnHead(arabic: "جَمْع", english: "three +"),
+    ]
 
     // MARK: The typed answer
 

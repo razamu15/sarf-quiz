@@ -1,0 +1,63 @@
+// What the Full table peek shows over the quiz: the verb's name, the chart in words, and every cell of the chart, the ones met outlined.
+
+import SarfCore
+import SarfQuiz
+
+// CHOICE: a struct worked out once in its init. The screen makes one when Full
+// table is tapped and drops it when the peek closes; nothing in it changes.
+/// The whole chart a question's word sits in, as the Full table peek shows it:
+/// the verb's citation, the chart's label, and one cell per pronoun in chart
+/// order, every cell the question grades right outlined.
+///
+///     تَنْصُرُ on a parse card   نَصَرَ يَنْصُرُ · Form I · muḍāriʿ · maʿrūf · marfūʿ
+///                               fourteen cells, she and you (m) outlined
+///
+/// Used by: the Quiz screen, which makes one when Full table is tapped and keeps
+/// it while the peek is open; QuizPeekModelTests.
+@MainActor
+struct QuizPeekModel {
+    /// The verb, past and present: `نَصَرَ يَنْصُرُ`.
+    let citation: String
+    /// The chart in words: `Form I · muḍāriʿ · maʿrūf · marfūʿ`.
+    let chartLabel: String
+    /// Five rows of three for the past and present; two for the command.
+    let layout: ParadigmGridLayout
+    /// One cell per pronoun of the chart's tense, in chart order: he, they two,
+    /// they; she, …; I, we.
+    let cells: [ParadigmGridCell]
+
+    /// Used by: the Quiz screen's Full table, and QuizPeekModelTests.
+    init(chart: QuizModel.FullTableChart, lexicon: LexiconService, conjugation: ConjugationService) {
+        // The question's word was drawn from this lexicon, so its root is there.
+        guard let root = lexicon.root(forKey: chart.wordSpec.rootKey) else {
+            preconditionFailure("the peek's root \(chart.wordSpec.rootKey) is in the lexicon its question came from")
+        }
+        let form = chart.wordSpec.form
+        guard let words = conjugation.fullTable(ConjugationSpec(root: root, form: form, shape: chart.shape)) else {
+            preconditionFailure("the chart a question's word came from has words: \(root.key) \(form) \(chart.shape)")
+        }
+        // FUTURE FIX, half a citation: a verb with a past and no present has no
+        // citation, and the peek stops, as the write-the-word builder does. No root
+        // has one today.
+        guard let citation = conjugation.citation(root, form: form) else {
+            preconditionFailure("the peek's verb \(root.key) \(form) has a past and a present to be named by")
+        }
+        self.citation = citation
+        chartLabel = chart.label
+        layout = Self.layout(of: chart.shape.tense)
+        cells = chart.shape.tense.slots.map { slot in
+            // A slot the chart has no word for keeps nil, and the grid draws a dash.
+            ParadigmGridCell(pronoun: slot.term.arabic, word: words[slot], isHit: chart.outlinedSlots.contains(slot))
+        }
+    }
+
+    /// The grid's shape for a tense: the command has only "you".
+    ///
+    /// Used by: init.
+    private static func layout(of tense: Tense) -> ParadigmGridLayout {
+        switch tense {
+        case .madi, .mudari: return .fullChart
+        case .amr:           return .command
+        }
+    }
+}

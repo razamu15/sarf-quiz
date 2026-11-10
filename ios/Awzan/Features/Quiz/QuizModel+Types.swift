@@ -208,15 +208,15 @@ extension QuizModel {
         }
     }
 
-    // FUTURE FIX, the peek's words: the chart's words and the verb's citation need the
-    // lexicon and the conjugation service, and the model holds only the run. Whatever
-    // draws the peek needs a model that holds them.
+    // CHOICE: the chart is named here and its words are not: they need the lexicon
+    // and the conjugation service, which QuizPeekModel is handed when Full table is tapped.
     /// The chart behind the sheet's Full table: the word's verb and chart, and the
     /// cells to outline.
     ///
     ///     تَنْصُرُ on a parse card   نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined she, you (m)
     ///
-    /// Used by: AnswerSheetContent.fullTable; the Quiz screen's Full table peek.
+    /// Used by: AnswerSheetContent.fullTable; QuizPeekModel, which the Quiz screen
+    /// makes from it when Full table is tapped.
     struct FullTableChart: Equatable {
         /// The word the question is about: its root and form name the verb.
         let wordSpec: WordSpec
@@ -227,7 +227,7 @@ extension QuizModel {
         /// The chart in words, after the citation in the peek's head:
         /// `Form I · muḍāriʿ · maʿrūf · marfūʿ`.
         ///
-        /// Used by: QuizModelSheetTests. Built for the Full table peek's head.
+        /// Used by: QuizPeekModel, for the peek's head; QuizModelSheetTests.
         var label: String { QuizCopy.chartLabel(form: wordSpec.form, shape: shape) }
     }
 
