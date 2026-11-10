@@ -13,6 +13,7 @@ import Testing
 /// Used by: FromMeaningQuestionParityTests.
 private struct JSRandomNumbers: RandomSource {
     let numbers: [UInt32]
+    /// How many numbers have been handed out, so a test can see they all were.
     private(set) var used = 0
     /// Set when the Swift asks for more numbers than the JS used.
     private(set) var ranOut = false
@@ -178,6 +179,8 @@ struct FromMeaningQuestionParityTests {
                 var random = JSRandomNumbers(draw.build)
                 let question = fromMeaningQuestion(about: drawn, in: pool, using: &random)
                 #expect(!random.ranOut, "\(label.rawValue): the maker asked for more random numbers than the JS used")
+                #expect(random.used == draw.build.count,
+                        "\(label.rawValue): the maker asked for fewer random numbers than the JS used")
                 try expect(question, isTheJS: draw.question, label)
             }
         }
@@ -195,6 +198,8 @@ struct FromMeaningQuestionParityTests {
                 var random = JSRandomNumbers(draw.draw + draw.build)
                 let question = fromMeaningQuestion(from: pool, using: &random)
                 #expect(!random.ranOut, "\(label.rawValue): the entry asked for more random numbers than the JS used")
+                #expect(random.used == draw.draw.count + draw.build.count,
+                        "\(label.rawValue): the entry asked for fewer random numbers than the JS used")
                 #expect(question?.wordSpec == (try drawnWord(draw.drawn)).wordSpec, label)
                 try expect(question, isTheJS: draw.question, label)
             }
