@@ -1360,9 +1360,11 @@ check(derivedNoun(akhadha, 'VIII', 'ismFail') == null,
   check(nfc(derivedNoun(yaisa, 'IV', 'masdar')) === nfc('إِيئَاس'),
     `إِيئَاس, not إِيءَاس — got ${derivedNoun(yaisa, 'IV', 'masdar')}`);
   // CHOICE: the hamza's own vowel doesn't matter there. No lexicon word has a
-  // ḍamma one yet, so the pass is asked directly.
+  // ḍamma or kasra one yet, so the pass is asked directly.
   check(nfc(seatHamzas('يَجِيءُونَ')) === nfc('يَجِيئُونَ'),
     `a ḍamma hamza after a long ī keeps its yāʾ too — got ${seatHamzas('يَجِيءُونَ')}`);
+  check(nfc(seatHamzas('مَجِيءِهِ')) === nfc('مَجِيئِهِ'),
+    `and so does a kasra one — got ${seatHamzas('مَجِيءِهِ')}`);
   // The control: at the end of the word the hamza after a long ī is bare.
   check(nfc(derivedNoun(byRoot('برء'), 'II', 'masdar')) === nfc('تَبْرِيء'),
     `تَبْرِيء, not تَبْرِيئ — got ${derivedNoun(byRoot('برء'), 'II', 'masdar')}`);
