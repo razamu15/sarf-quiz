@@ -6,7 +6,8 @@ import Testing
 @Suite("What the app sees of the quiz cover") @MainActor
 struct CoverPublicAccessTests {
     /// The app makes the one starter at launch and a cover for each run it starts, then reads the page and
-    /// its run. The run is made in a file that can name its source; this one can't.
+    /// its run. A cover always has a run, so a run read as optional stops this building. The run is made in
+    /// a file that can name its source; this one can't.
     @Test func theAppMakesACoverAndReadsIt() throws {
         let run = try QuizCoverSamples.runGoingOn()
         let starter = QuizRunStarter(makeRecorder: { NoHistoryRecorder() }, random: SeededRandomSource(seed: 7),
@@ -16,9 +17,12 @@ struct CoverPublicAccessTests {
             Issue.record("a new cover does not show the quiz")
             return
         }
+        // Typed reads, because === would quietly take a QuizRun? on either side.
+        let onThePage: QuizRun = cover.page.run
+        let onScreen: QuizRun = cover.run
         #expect(shown === run)
-        #expect(cover.page.run === run)
-        #expect(cover.run === run)
+        #expect(onThePage === run)
+        #expect(onScreen === run)
         #expect(cover.id == ObjectIdentifier(cover))
     }
 
