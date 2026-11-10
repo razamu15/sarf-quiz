@@ -64,7 +64,7 @@ enum QuizCoverSamples {
 
     /// A starter whose runs keep no history, draw from seed 7 and read 09:30.
     ///
-    /// Used by: QuizCoverTests, CoverPublicAccessTests, the two covers below.
+    /// Used by: QuizCoverTests, the two covers below.
     static func starterKeepingNothing() -> QuizRunStarter {
         QuizRunStarter(makeRecorder: { NoHistoryRecorder() }, random: SeededRandomSource(seed: 7),
                        now: { nineThirty })
