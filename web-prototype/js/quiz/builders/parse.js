@@ -84,6 +84,9 @@ const glossOf = (spec) => spec.root.forms[spec.formId]?.gloss ?? '';
  * يَنْصُرْنَ, drawn from the manṣūb chart, is "they (f, 3+) help / will help".
  *
  * Nothing changes for the māḍī or the amr, which have no mood to read.
+ *
+ * CHOICE: with no iʿrāb row no chip names the other moods, so a mabnī muḍāriʿ
+ * keeps its drawn chart's: يَنْصُرْنَ in a naṣb-only quiz is "will not help".
  */
 function readingSpec(spec, slot, rows) {
   const moodRow = rows.find((r) => r.axis === 'mood');

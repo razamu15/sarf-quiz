@@ -88,7 +88,7 @@ struct ParseAxisRuleRowPropertyTests {
     }
 
     /// Form and Tense: the pool's values in case order, and the word's own is
-    /// the one right chip.
+    /// the one right chip. No two forms of these pools spell a cell alike.
     @Test func formAndTenseOfferThePoolsValuesAndTheWordsOwnIsRight() throws {
         for draw in draws {
             let spec = draw.drawn.conjugationSpec

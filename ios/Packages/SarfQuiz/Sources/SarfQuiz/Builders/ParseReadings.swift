@@ -20,10 +20,12 @@ import SarfCore
 /// Used by: parseQuestion(asking:about:in:using:), for the sheet's readings.
 func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [String] {
     let spec = drawn.conjugationSpec
-    // CHOICE: every row's right chips are read the same way, Form and Tense too,
-    // though each of those has one: the drawn word's own.
+    // CHOICE: every row's right chips are read the same way, Tense too, though
+    // it has one: the drawn word's own.
     var forms = [spec.form]
     var tenses = [spec.tense]
+    // CHOICE: with no iʿrāb row no chip names the other moods, so a mabnī present
+    // keeps its drawn chart's: يَنْصُرْنَ in a naṣb-only quiz is "will not help".
     var moods: [Mood?] = [spec.mood]
     var voices = [spec.voice]
     var slots = [drawn.slot]
