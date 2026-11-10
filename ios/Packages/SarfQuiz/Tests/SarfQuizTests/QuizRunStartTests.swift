@@ -160,6 +160,15 @@ struct QuizRunStartTests {
         #expect(first.questions == second.questions)
     }
 
+    /// The same seed starts the same run twice when a row is dropped, so the draw again takes the same source.
+    @Test func aSeededRunThatDropsARowGivesTheSameQuestionsTwice() throws {
+        let pool = try RunPools.voiceNoWordHas(length: .fixed(13), tenses: [.madi])
+        let first = try #require(drawnRun(from: pool, as: .custom, seed: 22))
+        let second = try #require(drawnRun(from: pool, as: .custom, seed: 22))
+        #expect(first.droppedForSession == [.voice])
+        #expect(first.questions == second.questions)
+    }
+
     /// Drill these again asks the questions given, as they were, saved as such with the pool's plan.
     @Test func askingStartsWithTheQuestionsGiven() throws {
         let questions = [try QuestionSamples.parseCard(), try QuestionSamples.produce()]
