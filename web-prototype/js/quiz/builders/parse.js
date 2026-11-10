@@ -13,6 +13,7 @@
 // Called by: relevance.js, which is the only importer any builder has.
 
 import { babOf } from '../../lexicon/root.js';
+import { MOODS, SEEGAH_TYPES } from '../../vocabulary.js';
 import {
   TENSE_LABELS, VOICE_LABELS, MOOD_LABELS, FORM_NAMES, PRONOUNS, ABWAB_LABELS,
 } from '../../glossary.js';
@@ -69,11 +70,27 @@ export function parseQuestion(pool, axes) {
     identity: wordSpecOf(spec, slot),
     prompt: wordPrompt('Parse the word.', word, glossOf(spec)),
     response: parseResponse(rows),
-    feedback: feedbackOf(verbMeaning(spec, slot), explain(spec, slot, word, rows)),
+    feedback: feedbackOf(verbMeaning(readingSpec(spec, slot, rows), slot), explain(spec, slot, word, rows)),
   });
 }
 
 const glossOf = (spec) => spec.root.forms[spec.formId]?.gloss ?? '';
+
+/**
+ * The cell the sheet reads the word as: the drawn one, except a mabnī
+ * muḍāriʿ on a card that asks its iʿrāb. Its mabnī chip names every mood the
+ * row offers, since nūn al-niswa spells them all alike, so the chart it was
+ * drawn from says nothing about it and it reads as the first of those moods:
+ * يَنْصُرْنَ, drawn from the manṣūb chart, is "they (f, 3+) help / will help".
+ *
+ * Nothing changes for the māḍī or the amr, which have no mood to read.
+ */
+function readingSpec(spec, slot, rows) {
+  const moodRow = rows.find((r) => r.axis === 'mood');
+  if (spec.tense !== 'mudari' || SEEGAH_TYPES.mudari[slot] !== 'mabni' || !moodRow) return spec;
+  const offered = MOODS.filter((m) => moodRow.options.some((o) => o.valueKey === m));
+  return { ...spec, mood: offered[0] };
+}
 
 /**
  * The answer sheet's sentence: the whole parse, its citation, and its bāb.
@@ -89,7 +106,9 @@ function explain(spec, slot, word, rows) {
     `Form ${spec.formId}`,
     TENSE_LABELS[spec.tense].ar,
     spec.tense === 'amr' ? null : VOICE_LABELS[spec.voice].ar,
-    spec.mood ? MOOD_LABELS[spec.mood].ar : null,
+    // Nūn al-niswa fixes a muḍāriʿ's ending, so يَنْصُرْنَ is مَبْنِيّ whichever
+    // mood's chart it was drawn from, as its iʿrāb row grades it.
+    spec.mood ? MOOD_LABELS[SEEGAH_TYPES.mudari[slot] === 'mabni' ? 'mabni' : spec.mood].ar : null,
     PRONOUNS[slot].ar,
   ].filter(Boolean).join(' · ');
 

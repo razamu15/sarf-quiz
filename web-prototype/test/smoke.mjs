@@ -41,6 +41,7 @@ import { questionStream } from '../js/quiz/quiz-run.js';
 import { grade } from '../js/quiz/grading.js';
 import { isMultiSelect } from '../js/quiz/question.js';
 import { PARSE_AXES, PARSE_AXIS_IDS, axisById } from '../js/quiz/parse-axes.js';
+import { parseQuestion } from '../js/quiz/builders/parse.js';
 import { seatHamzas } from '../js/conjugation/hamza-seating.js';
 import { recordAnswer, startSession, rows as historyRows, deleteAll } from '../js/history/store.js';
 import { TIPS, tipsFor } from '../js/tips/tips.js';
@@ -694,6 +695,30 @@ check(availableCharts(qala, 'I').length === 9,
     'a dual spells naṣb and jazm alike, so both are correct');
   check(moodAxis.options(moodPool).some((o) => o.valueKey === 'mabni'),
     'the mabnī chip is always offered — any cell may turn out to take no iʿrāb');
+
+  // A mabnī muḍāriʿ's sheet: its mabnī chip names every mood the row offers,
+  // so the chart it was drawn from is no fact about it. يَنْصُرْنَ drawn from
+  // the manṣūb chart reads as the first of them, rafʿ, with no لَنْ to explain,
+  // and its parse line says مَبْنِيّ. The pool hands parseQuestion the word.
+  const live = relevance(moodPool).live;
+  const cardFor = (tense, mood, slot) => {
+    const spec = { root: byRoot('نصر'), formId: 'I', tense, voice: 'malum', mood };
+    return parseQuestion({ ...moodPool, draw: () => ({ spec, slot, word: conjugateSpec(spec, slot) }) }, live);
+  };
+  const yansurna = cardFor('mudari', 'nasb', '3fp');
+  check(live.some((a) => a.id === 'mood')
+    && yansurna.response.axes.find((r) => r.axis === 'mood').correct.join() === 'mabni',
+  'يَنْصُرْنَ is asked its iʿrāb, and it is mabnī');
+  check(yansurna.feedback.meaning === 'they (f, 3+) help / will help',
+    `a mabnī muḍāriʿ from the manṣūb chart reads in the first mood its chip names — ${yansurna.feedback.meaning}`);
+  check(yansurna.feedback.explanation.includes('· مَعْلُوم · مَبْنِيّ · هُنَّ,'),
+    `and its parse line says مَبْنِيّ, not مَنْصُوب — ${yansurna.feedback.explanation}`);
+  const yansura = cardFor('mudari', 'nasb', '3ms');
+  check(yansura.feedback.meaning === 'he will not help' && yansura.feedback.explanation.includes('· مَنْصُوب · هُوَ,'),
+    'a muʿrab muḍāriʿ still reads and names its own mood');
+  const nasarna = cardFor('madi', null, '3fp');
+  check(nasarna.feedback.meaning === 'they (f, 3+) helped' && !nasarna.feedback.explanation.includes('مَبْنِيّ'),
+    'nothing changes for the māḍī: its line names no iʿrāb');
 }
 
 // Drill shape: N words, ONE CARD EACH — 🔒 D-80. It used to be N words × the
