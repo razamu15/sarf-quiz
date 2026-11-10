@@ -1,8 +1,10 @@
 // The match-the-meaning assertions from web-prototype/test/smoke.mjs, ported as they are.
 //
-// Each check keeps its smoke.mjs message. The JS builds a quiz through the question stream; here the builder's entry
-// is called as many times, with a seeded source, so the stream's repeat rule plays no part. An option's `ar` is its
-// particle and word; its `valueKey` is its key.
+// Each check keeps its smoke.mjs message. An option's `ar` is its particle and word; its `valueKey` is its key.
+//
+// CHOICE: smoke.mjs builds a quiz through the question stream; here the builder's entry is called as many times, with
+// a seeded source, so the stream's repeat rule plays no part and "delivers the requested count" checks that each call
+// makes a question.
 //
 // FUTURE FIX, the particle's containment: smoke.mjs also checks that no parse card and no write-the-word question
 // shows a particle. Those two checks port with the parse and produce builders.

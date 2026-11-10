@@ -60,6 +60,8 @@ const CORPUS_FILE = fileURLToPath(
 const EXPORT_SCRIPT = fileURLToPath(new URL('./export-content.mjs', import.meta.url));
 
 const J = JSON.stringify;
+// CHOICE: 60 draws per plan, 120 in all (about 154 KB): each plan draws every
+// one of its charts and forms, and the file stays small enough to read in a diff.
 const QUESTIONS_PER_PLAN = 60;
 const SEED = 0x5eed;
 

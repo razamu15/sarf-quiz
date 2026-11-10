@@ -4,6 +4,7 @@ import SarfCore
 import Testing
 @testable import SarfQuiz
 
+// CHOICE: private to this file, so no other builder's tests depend on it.
 /// A source that picks the first of every list, except at the positions it is
 /// told, where it picks the index given. A pick is one number, so a wrong-option
 /// try reads three: its form, its chart and its slot.

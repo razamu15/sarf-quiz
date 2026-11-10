@@ -5,6 +5,7 @@ import SarfCore
 import Testing
 @testable import SarfQuiz
 
+// CHOICE: private to this file, so no other builder's tests depend on it.
 /// The JS's random numbers, handed out in the order it used them. Each is a
 /// whole number below 2^32 that the JS read as a fraction of 2^32; moved to the
 /// top of a UInt64, it makes `randomElement` pick the index the JS picked.
@@ -180,6 +181,8 @@ struct FromMeaningQuestionParityTests {
         }
     }
 
+    // CHOICE: the entry is replayed as well as the maker, so a break between
+    // the draw and the maker, such as a fresh source, fails here.
     /// The entry, handed every number the JS used for the draw and the
     /// question, draws the JS's word and asks the JS's question about it.
     @Test func theEntryDrawsTheJSWordAndAsksTheJSQuestion() throws {
