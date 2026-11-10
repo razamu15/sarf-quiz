@@ -1,4 +1,4 @@
-// The chart scope's three axes from the draft: labels, notes and the amr's hint, which axes apply, chips in each axis's order keeping their choice, each tapping its own value; the chart count read off the draft; each axis drawn in its place; and no scope for Derived nouns.
+// The chart scope's three axes from the draft: labels, notes and the amr's hint, which axes apply, chips in each axis's order keeping their choice, each tapping its own value; the chart count read off the draft; each axis drawn in its place, its chips tapping through to the draft; and no scope for Derived nouns.
 
 import SarfCore
 import SarfQuiz
@@ -154,6 +154,24 @@ struct PracticeChartScopeSectionTests {
         #expect(try drawn.difference(from: RenderedView(scope(count: "1 of 9"))).area == 0)
         // The comparison sees the count shown's charts, so a match above means something.
         #expect(try drawn.difference(from: RenderedView(scope(count: "2 of 9"))).area > 0)
+        #expect(await HeldRecount.ended(model.runningRecount))
+    }
+
+    // CHOICE: a drawing can't see a tap, so the axes the section hands ChartScope are
+    // found in its body by their type, never by a private field's name, and tapped.
+    /// Each axis the section draws taps through to the model: the amr, manṣūb and
+    /// majhūl, one chip on each row, each reach the draft.
+    @Test func eachAxisTheSectionDrawsTogglesTheDraft() async throws {
+        let rig = try PracticeRig()
+        let model = rig.model(recount: rig.counter.recount)
+        let axes = StoredValues.all(ChartScopeAxis.self, in: PracticeChartScopeSection(model: model).body)
+        try #require(axes.map(\.label) == ["Tense", "Iʿrāb", "Voice"])
+        axes[0].chips[2].action()
+        axes[1].chips[1].action()
+        axes[2].chips[1].action()
+        #expect(model.draft.tenses == [.madi, .mudari, .amr])
+        #expect(model.draft.moods == [.raf, .nasb])
+        #expect(model.draft.voices == [.malum, .majhul])
         #expect(await HeldRecount.ended(model.runningRecount))
     }
 

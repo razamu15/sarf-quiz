@@ -1,4 +1,4 @@
-// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, each retired kind with its rule's reason, the lengths, the length row's reads and taps, and each word drawn in its place.
+// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, each retired kind with its rule's reason, the lengths, the length row's reads and taps, each word drawn in its place, and the drawn bar's length row and Start tapped.
 //
 // The counts and kinds are relevance.js's for the same plans (product-spec/screens/03-practice.md's table, and
 // Fixtures/plan-pools.json in SarfQuiz's tests).
@@ -175,5 +175,25 @@ struct PracticeSetupBarSectionTests {
         #expect(try drawn.difference(from: RenderedView(bar(count: "≈ 1,400", countLabel: "words"))).area == 0)
         // The comparison sees the figure and its unit swapped, so a match above means something.
         #expect(try drawn.difference(from: RenderedView(bar(count: "words", countLabel: "≈ 1,400"))).area > 0)
+    }
+
+    // CHOICE: a drawing can't see a tap, so the length row's binding and Start are
+    // found in the bar the section draws by their type, never by a private field's
+    // name, and tapped.
+    /// The bar the section draws chooses through the model and starts through the
+    /// screen: a length tap reaches the draft, and Start runs the screen's closure.
+    @Test func theBarTheSectionDrawsChoosesALengthAndStarts() async throws {
+        let model = rig.model(recount: rig.counter.recount)
+        var starts = 0
+        let bar = PracticeSetupBarSection(model: model) { starts += 1 }.body
+        let lengthRows = StoredValues.all(Binding<QuizPlan.Length>.self, in: bar)
+        try #require(lengthRows.count == 1)
+        lengthRows[0].wrappedValue = .endless
+        #expect(model.draft.length == .endless)
+        let startActions = StoredValues.all((() -> Void).self, in: bar)
+        try #require(startActions.count == 1)
+        startActions[0]()
+        #expect(starts == 1)
+        #expect(await HeldRecount.ended(model.runningRecount))
     }
 }
