@@ -268,6 +268,95 @@ port to read against, and no spec line applies.
 
 **Verdict:** ready to merge once you answer findings 1 and 2. Findings 3 and 4 are optional one-line fixes.
 
+### Second pass, 2026-11-10, on `8bcd400`
+
+**Status.** `git status --short` was empty before the first break and is empty after the last. Each break was put
+back with `git checkout -- <file>`. No stash, no commit of a break.
+
+**What fix round 1 changed.** Two code commits and the card. `d855ce7` changes four `Used by:` lines in
+`PromptCard.swift`, and nothing else. `f1ddbce` gives `Rig.stub(_:)` a `sourceLocation` parameter that it passes
+to `#require`, and adds "on the line that asked" to its doc comment. `8bcd400` changes the card only, and leaves *Checker found*
+as I wrote it.
+
+**Gates, re-run by me on `8bcd400`.** SarfCore: **460 tests in 91 suites passed**, 1 known issue, no warnings.
+SarfQuiz: **451 in 71 suites passed**, 1 known issue, no warnings. App, through `agent-app-test.sh`: **523 tests in
+79 suites passed**, `** TEST SUCCEEDED **`. `smoke.mjs`: **502 passed, 0 failed**. `export-content.mjs --check`:
+up to date. Each count is the same as on `max`.
+
+**Gate 6.** `unit-files.sh <worktree> 5e54cc3` lists the same files as on the first pass: the card and 32 files in
+the unit's own commits, plus `ConjugationServiceTests.swift` in `wiring: tidy-2`. The fix round touches two files,
+`PromptCard.swift` (brief item 1) and `ServiceFixtures.swift` (item 5), and both are already on the list. Every
+commit in the fix round ends with the attribution line. Since the base, `max` has changed docs only (ledger
+D21–D27, the tracker, the work log), so every line the brief names was still wrong there. None of D21–D27 touches
+this unit.
+
+**The four prompt-card lines, against their callers.** I grepped each type over `ios/Awzan`, `ios/AwzanTests` and
+the packages, leaving out comment lines. Every name in each line is a real caller, and every caller is named.
+
+- `PromptPill` is built in `QuizSpecPrompt`, `QuizDerivedRequestPrompt`, the bench, and the four test files the line
+  names.
+- `PromptCardContent` is read in the five prompt views, the bench, `PromptCardTests` and `QuizPromptSectionTests`.
+- `PromptCardSize` is read in the five views, `QuizPromptSection`, `QuizPromptPreview` (`ForEach(PromptCardSize
+  .allCases…)`), both test files, and the bench, as `.full` and `.compact`.
+- `PromptCard(` is called by the five views, the bench, `PromptCardTests` and `QuizPromptSectionTests.swift:20`.
+
+I also re-counted three of the long lines from the first pass. `RenderedView` is read by exactly the 24 test files
+its line names, `area(of:)` by exactly its 10, and `difference(from:)` by exactly its 7. `QuestionSamples` is
+read by 19 files, and its five samples by 17, 14, 9, 8 and 9 files, the `Samples` alias counted. Each list
+matches its line.
+
+**Gate 2: 13 breaks.** Ten fail a test, the run or the build. Three fail nothing, and none of the three is a
+missing test. Break 3 changes no plan on this fixture. Break 7 only moves where an issue lands. Break 11 puts back
+a private decoder identical to the shared one.
+
+| # | break | caught by |
+|---|---|---|
+| 1 | the shared `DumpedPlan` hands every plan every voice | `eachPoolIsTheJSPool`, `theDumpHoldsTheSixStandardPlansAsEveryQuizType` (pools); `eachStandardPlansRowsAreTheJSs`, `theSpecsTableOfLiveRows` (parse rows); `eachStandardPlansVerdictsAreTheJSs` (relevance) |
+| 2 | only a plan's first tense kept | the same five tests |
+| 3 | only a plan's first verb type kept | **nothing**, and no test is missing. Every plan in `plan-pools.json` is `types: ["salim"]`, so this break changes no plan. Break 4 pins the field |
+| 4 | every plan read as `mithalWaw` | `eachPoolIsTheJSPool`, `theDumpHoldsTheSixStandardPlansAsEveryQuizType`, `eachStandardPlansVerdictsAreTheJSs` |
+| 5 | the decoded key `moods` renamed `mood` | 12 tests in all three files, each with `keyNotFound` for `mood` |
+| 6 | r6's break 18 (`engineBacking(.naqis)` → `.unbuilt`), with the fix | the run finishes all 460 tests and fails. `eachGroupsBacking` gets `.unbuilt` where it expects `.engine`. The two missing-stub issues land on `ConjugationServiceTests.swift:107` and `CitationAndWaznTests.swift:49`, each saying `.naqis has no stub: its backing is .unbuilt`. No issue lands in `ServiceFixtures.swift` |
+| 7 | **`f1ddbce` undone**: break 6, with `sourceLocation` no longer handed to `#require` | no test fails differently. Both issues move to `ServiceFixtures.swift:86:13`, which shows the fix is what moves them. Where a helper's issue lands is only seen in the report. To pin it, a test would need a `Rig` with a missing stub, and `Rig.init` can't make one. I don't count it as a missing test |
+| 8 | **the whole fix undone**: break 6, with `stubs[group]!` put back | the run crashes at `ServiceFixtures.swift:86` (`Unexpectedly found nil`), with signal code 5 and no summary line |
+| 9 | `stub(_:)` hands back a fresh `StubConjugator` that the service never calls (the card's vetoable alternative) | 9 tests, among them `aWordThatCanExistReachesTheConjugator`, `bothTypesOfAGroupGoToTheSameConjugator`, `buildsTheChartInOneCall`, `formIPassesTheBabOn` and `goToTheSalimConjugatorOnTheReferenceRoot` |
+| 10 | nāqiṣ's and ajwaf's stubs swapped | `bothTypesOfAGroupGoToTheSameConjugator` (`:146`) and the service file's `formVIIIWithATaaSwallowingFirstLetterIsNil` (`:107`). The citation file's test of the same name passes, which is first-pass finding 6 again |
+| 11 | **`6a31cb9` undone in `ParseAxisLiveParityTests`**: its private `DumpedPlan` put back from the base | **nothing**: all 451 pass. This is expected, because the copy is identical (the first pass did the same for `PoolParityTests`) |
+| 12 | break 11 and break 1 together | pools and relevance fail; the parse-row tests now pass. So on the unit's tree, the parse-row tests failing under breaks 1 and 2 shows that they read the shared decoder |
+| 13 | `ConjugationServiceTests.swift` put back as it is on the base, the state at `c8d903b` | the SarfCore test build fails: `call can throw but is not marked with 'try'`. This confirms finding 2 with a build. The first pass only read the code |
+
+The logs are `$TMPDIR/sprint-tidy-2-check2/b01.log` to `b13.log`, in the order above, with `core.log`, `quiz.log`
+and `app.log` for the clean gates.
+
+**Each first-pass finding, its final state.**
+
+1. **Open, for the owner.** The fix round didn't change `dea9ae2`. The question is still *Needs the owner* 1. My
+   pick is still keep.
+2. **Open, for the owner.** Break 13 confirms it: SarfCore's tests don't build at `c8d903b`. *Needs the owner* 2
+   now has both options. Squash `c8d903b` with `2806257` at merge if every commit has to build.
+3. **Fixed** in `d855ce7`. `PromptCard` and `PromptPill` now name the tests that read them. The writer also brought
+   `PromptCardContent` and `PromptCardSize` up to their callers (a new row under *Choices to veto*). I checked all
+   four lines above.
+4. **Fixed** in `f1ddbce`. Breaks 6 and 7 show each issue on its calling line, and back in the helper when the fix
+   is undone.
+5. **Answered.** It is under *Leaves for later*, with the merged line written out. It still applies, because
+   `u/s5-2-5-3` hasn't reached `max` and `max`'s `DumpedPlan.swift` is still the base's.
+6. **Answered.** It is under *Leaves for later*. Break 10 shows it again.
+
+**New this pass.** One informational note, nothing to fix. The six standard plans in `plan-pools.json` all hold one
+verb type, `salim` (break 3). So no parity test has a plan with two verb types. The fixture is generated and its
+dump script is a shared file, so this isn't the unit's to change.
+
+**The card against the diff.** The fix round's rows in *Picture*, *Files*, *For this kind of unit*, *Choices to veto*
+and *Proof* match `d855ce7` and `f1ddbce`. Every *Proof* number for the fix round is one I got too, and so are the
+two lines where break 18's issues land.
+
+**Checklist items checked on the fix round:** 11, 18, 19, 20, 21, 22 (the new rows under *Choices to veto*), 24,
+25 (gate 2 above), 26–29, 31. The fix round has nothing for the rest to check.
+
+**Verdict:** findings 3 and 4 are fixed and 5 and 6 are answered. The unit is ready to merge once you answer
+findings 1 and 2. Both are low, and neither needs another fix round.
+
 ## Wiring
 
 `wiring: tidy-2` (`2806257`) changes one shared file, `ConjugationServiceTests.swift`:
