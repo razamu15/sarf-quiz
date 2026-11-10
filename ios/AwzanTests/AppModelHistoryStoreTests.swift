@@ -1,4 +1,4 @@
-// The app model's store of saved history: one store, kept on the device and saved to, of history's first schema, and the store its history service saves into.
+// The app model's store of saved history: one store, kept on the device in `Application Support/default.store` and saved to, of history's first schema, and the store its history service saves into.
 
 import Foundation
 import SarfCore
@@ -34,6 +34,16 @@ final class AppModelHistoryStoreTests {
         let neverSynced = String(describing: ModelConfiguration.CloudKitDatabase.none)
         #expect(neverSynced != String(describing: ModelConfiguration.CloudKitDatabase.automatic))
         #expect(String(describing: configuration.cloudKitDatabase) == neverSynced)
+    }
+
+    /// The store's file is a stored name: moved or renamed once the app ships, an
+    /// update would leave every student's history behind. It is `default.store`
+    /// in the app's Application Support folder, and opening the app model makes it.
+    @Test func theStoreIsDefaultStoreInApplicationSupport() throws {
+        let model = try AppModel.load(settings: Settings(defaults: defaults))
+        let configuration = try #require(model.historyContainer.configurations.first)
+        #expect(configuration.url == URL.applicationSupportDirectory.appending(path: "default.store"))
+        #expect(FileManager.default.fileExists(atPath: configuration.url.path(percentEncoded: false)))
     }
 
     /// The store is of history's schema, version 1.0.0, with its three records.
