@@ -1,0 +1,251 @@
+# parse-fixes · the parse card's two rulings: the mabnī sheet (D30) and either form right (D32)
+
+*Branch `u/parse-fixes` · base `8992601` · kind: Fix (for s4-5, the parse builder, and s3-2, the Form row's rule) ·
+merged at `<commit>` (I fill this in at merge)*
+
+## Needs the owner
+
+1. **D32 needed `grade()`, which is outside my file list. I changed it, in its own commits.** `grade()` judged every
+   parse row by an exact set match. A one-pick row takes one chip, so a Form row with I ✓ IV ✓ could never be
+   answered right: I alone is wrong, IV alone is wrong, and both at once stops the app (D13). So "either right" can't
+   be built in the row's rule alone.
+   - **(a) built:** a one-pick row is right when its pick is any of its right chips. A many-pick row still needs its
+     whole set, so تَنْصُرُ's doer row still wants هِيَ and أَنْتَ. Swift: `judge(_:picked:)` in `Grading.swift`, with
+     `GradingTests.eitherRightChipAnswersAOnePickRow` (`25db552`). JS: `ROW_JUDGES` in `grading.js` (`2b0f8da`).
+   - (b) make the Form row many-pick (tick boxes) wherever two forms collide. That goes against D32's "stays one-pick",
+     and the row would then show tick boxes on some words only, which tells the student the answer.
+   - (c) keep marking only the drawn form. That is D32's opposite.
+   - **Recommend (a).** If you veto it, drop `25db552` and the grading half of `2b0f8da`. The rule and the sheet still
+     mark I and IV, but every Form answer on those words is then graded wrong.
+2. **At merge, `u/derived-fixes` changes the same three files** (`Grading.swift`, `grading.js`, `GradingTests.swift`).
+   It makes the same rule for a one-pick *choice* (D33, مُشْتَقّ), and it leaves a `FUTURE FIX, a one-pick row with two
+   right chips` above `judge()` and in the doc of `matches`. This unit is that fix. How I'd resolve it:
+   - **Swift:** keep both switches, theirs in the choice case and mine in `judge()`. Both branches change the
+     `CHOICE:` line in the choice case to the same words ("the set match is written out at its two uses, here and in
+     judge()"). Drop their `FUTURE FIX`. The doc's table becomes
+     `choice  one pick: it must be a right option; many: exactly the right options` and
+     `parse row  the same rule, once per row; the card is right only if every row is`.
+   - **JS:** their `CHOICE_JUDGES` and my `ROW_JUDGES` are the same table: `{ one: given.length === 1 &&
+     expected.includes(given[0]), many: matches }`. Keep one, under one name (`PICK_JUDGES`), read by `grade()` for a
+     choice and by `judgeRow()`, and drop their `FUTURE FIX` from `matches`' doc.
+   - **`tips.json`** also changes in `u/tip-fix`. Regenerate it with `node web-prototype/tools/dump-tips.mjs` after
+     both are in. This unit changes the Form row and `dump-tips.mjs`; tip-fix changes `tips.js`.
+   - **`smoke.mjs`:** all three units add checks in different blocks.
+3. **One spec line now says less than the code does.** `product-spec/screens/02-quiz.md:123` reads "A row is
+   all-or-nothing — an exact set match. Picking one of a pair is not picking the pair". That is still true of a
+   many-pick row. A one-pick row now takes either right chip. A clause to add: *"A one-pick row with two right chips
+   takes either: يُكْتَبُ is Form I and Form IV (owner, 2026-11-10)."* It is a shared doc, so I left it.
+4. **For the merge, nothing to decide:** the smoke count is now **523** (511 at the base). `CLAUDE.md:32` and
+   `docs/max/BRIEF.md:38` say 511. Both are shared docs, so I left them.
+
+## What it is
+
+Two rulings on the parse card, built JS first and then Swift, so the prototype stays the reference.
+
+- **D30:** a mabnī muḍāriʿ on a card that asks its iʿrāb is read in every mood its mabnī chip names, the first of them
+  leading. Its parse line says مَبْنِيّ, whichever chart it was drawn from.
+- **D32:** the Form row marks right every form the card offers that writes the drawn cell the same way. Today that is
+  only Form I's and IV's present passive. The row stays one-pick, and `grade()` takes either chip.
+
+The sheet reads the other form too (D9). The explanation names the Form row among the rows whose spelling allows more
+than one answer. The two `FUTURE FIX`es the brief names are closed.
+
+## Picture
+
+```
+ parseQuestion(asking:about:in:using:)                                 parse.js parseQuestion(pool, axes)
+ ├ rows ── ParseAxisRule.row(for:in:using:)                            PARSE_AXES[…].correctKeys(pool, drawn)
+ │         form   ✓ = every form f the pool holds where                 [...pool.varies.forms].filter(f =>
+ │                    conjugate(root, f, drawn shape, slot) == word        conjugate({...spec, formId: f}, slot) === word)
+ │                    يُكْتَبُ in I + IV  →  I ✓ IV ✓          (D32)        يُنْصَرُ (نصر has no IV)  →  I ✓ IV
+ │
+ ├ readings ── parseReadings(of:rows:in:)                              readingSpec(spec, slot, rows) → verbMeaning
+ │         iʿrāb row, mabnī ✓, a present (D30):
+ │           moods   = every mood the row offers                        (the JS has one meaning: the leading one)
+ │           leading = the first of them, in case order
+ │           يَنْصُرْنَ from the manṣūb chart → help / will help · will not help · did not help
+ │         form row I ✓ IV ✓ → both forms read, the drawn one first
+ │
+ ├ explanation ── parseExplanation: a mood is named only for a present
+ │           slot.mudariEndingClass  .murab → its mood · .mabni → مَبْنِيّ        explain(): MOOD_LABELS['mabni'] for 3fp, 2fp
+ │
+ └ grade(_:_:answeredAt:) ── judge(row, picked:)                       judgeRow(row, picked) ── ROW_JUDGES[row.select]
+           .one   the one pick ∈ the right chips  (new)                  one: given.length === 1 && expected.includes(given[0])
+           .many  picks == the right chips        (as before)            many: matches
+```
+
+## Builds on
+
+- From s4-5: `parseQuestion(asking:about:in:using:)`, `parseReadings(of:rows:in:)`, `parseExplanation`, their tests,
+  `dump-parse-questions.mjs` and `ParseQuestionParityTests`.
+- From s3-2: `ParseAxisRule`, `ParseAxisRule.row(for:in:using:)`, `ParseAxisRuleRowTests`,
+  `ParseAxisRuleRowPropertyTests`.
+- From s2-2-2-3 and s2-d13: `grade(_:_:answeredAt:)`, `judge(_:picked:)`, `checkPickCount`, `GradingTests`,
+  `rightPicks(for:)`.
+- From s4-8: `dump-tips.mjs` and `TipSweepTests`.
+- From prep-engines: `PronounSlot.mudariEndingClass`.
+- From the Question and Answer skeleton: `AxisRow`, `SelectionRule`, `IrabState`.
+
+## Files
+
+| file | owns | used by |
+|---|---|---|
+| `web-prototype/js/quiz/builders/parse.js` (111 → 133) | `readingSpec()` (`:91`), with its `CHOICE:`: the cell the sheet reads, which is the drawn one except for a mabnī muḍāriʿ on a card asking its iʿrāb. `explain()`'s mood line (`:114`): مَبْنِيّ for 3fp and 2fp | relevance.js |
+| `web-prototype/js/quiz/parse-axes.js` (209 → 217) | the Form row's `correctKeys` (`:92`): every offered form that writes the cell alike | relevance.js, parse.js |
+| `web-prototype/js/quiz/grading.js` (134 → 151) | `ROW_JUDGES` (`:45`) and `judgeRow()` reading it: one pick is right when it is any right chip, many must match. **Outside my list**, *Needs the owner* 1 | `grade()` |
+| `web-prototype/test/smoke.mjs` (2179 → 2251) | D32: 7 checks after the voice-collapse block (`:670`). D30: 5 checks in the mabnī block (`:738`). The tip sweep's `rightPicks` (`:2082`): a one-pick row takes its first right chip | `node test/smoke.mjs` |
+| `web-prototype/tools/dump-tips.mjs` (270 → 274) | `submissionsOf()`: a one-pick row is answered right with one chip | `tips.json` |
+| `web-prototype/tools/dump-parse-questions.mjs` (160 → 172) | a fourth plan, the present in Forms I and IV, with its `CHOICE:`. Forms are now set per plan | `parse-questions.json` |
+| `SarfQuiz/Sources/SarfQuiz/Builders/ParseReadings.swift` (84 → 108) | the mabnī case of the mood row (`:54–73`), `leadingShape` (`:33`, `:88`), and two `CHOICE:`s (`:23`, `:27`). The precondition for an iʿrāb row that offers no mood (`:67`) | `parseQuestion(asking:about:in:using:)` |
+| `SarfQuiz/Sources/SarfQuiz/Builders/ParseQuestion.swift` (99 → 103) | the parse line's mood (`:68–75`): `mudariEndingClass` `.mabni` names مَبْنِيّ | the same |
+| `SarfQuiz/Sources/SarfQuiz/Rules/ParseAxisRule+Row.swift` (96 → 104) | the Form row's right chips (`:32–41`) and the يُكْتَبُ example in the doc | the parse builder |
+| `SarfQuiz/Sources/SarfQuiz/Rules/ParseAxisRule.swift` (66 → 67) | one line: why the Form row stays `.one` | relevance |
+| `SarfQuiz/Sources/SarfQuiz/Grading/Grading.swift` (118 → 127) | `judge(_:picked:)`: `.one` takes any right chip, `.many` the exact set. The doc's table and paragraph. **Outside my list**, *Needs the owner* 1 | the quiz run |
+| `SarfQuiz/Tests/SarfQuizTests/GradingTests.swift` (197 → 239) | `yuktabuCard()`, `eitherRightChipAnswersAOnePickRow`. **Outside my list**, with `Grading.swift` | gate 1 |
+| `SarfQuiz/Tests/SarfQuizTests/ParseReadingsTests.swift` (178 → 221) | the two FUTURE FIX pins turned into tests of the fix, three new mabnī tests, one exit test, and `bothFormsOfYuktabuAreRead` where a Form row was handed in | gate 1 |
+| `SarfQuiz/Tests/SarfQuizTests/ParseQuestionTests.swift` (239 → 270) | the mabnī line, with and without an iʿrāb row, and the يُكْتَبُ card | gate 1 |
+| `SarfQuiz/Tests/SarfQuizTests/ParseAxisRuleRowTests.swift` (307 → 345) | three Form row tests | gate 1 |
+| `SarfQuiz/Tests/SarfQuizTests/ParseQuestionPropertyTests.swift` (190 → 244) | a Forms I and IV plan; the leading reading of a mabnī present; `theFormRowsRightChipsAreTheFormsSpeltLikeTheWord`; every right Form chip and every mabnī mood read | gate 1 |
+| `SarfQuiz/Tests/SarfQuizTests/ParseAxisRuleRowPropertyTests.swift` (146 → 146) | one doc line: why its Form row has one right chip | gate 1 |
+| `SarfQuiz/Tests/SarfQuizTests/ParseQuestionParityTests.swift` (194 → 202) | four plans; the form collapse; a mabnī present drawn from a chart that isn't marfūʿ | gate 3 |
+| `SarfQuiz/Tests/SarfQuizTests/ParseRows.swift` (29 → 37) | `rightPicks(for:)`: a one-pick row's first right chip | the grading, tip and run tests |
+| `parse-questions.json`, `tips.json`, one doc line of `SharedGrammar.swift` | in `wiring: parse-fixes` | the twins; `mudariEndingClass`'s `Used by:` |
+| `docs/max/cards/parse-fixes.md` (new) | this card | you |
+
+## Read these first
+
+1. **The mood row's `.mabni` case in `parseReadings(of:rows:in:)`** (`ParseReadings.swift:54`). It is where D30
+   happens. A past or a command keeps no mood. A present takes every mood the row offers and leads with the first.
+2. **The `.form` case of `ParseAxisRule.row(for:in:using:)`** (`ParseAxisRule+Row.swift:32`) and the Form row's
+   `correctKeys` in `parse-axes.js:92`. It is the same rule in both: ask the service for the cell in each offered form,
+   and compare. A form the root isn't used in writes nothing, so it never counts.
+3. **`judge(_:picked:)`** (`Grading.swift:106`) and `ROW_JUDGES` (`grading.js:45`). This is the change outside my list.
+   The one-pick case can be `isSubset` because `checkPickCount` has already stopped on any count but one.
+4. **`readingSpec()`** (`parse.js:91`). The JS sheet has one meaning, so D30 there is only the leading reading. The
+   twin compares it with Swift's first reading.
+5. **`ParseReadingsTests.aMabniPresentInTwoFormsReadsEveryFormInEveryMood`.** Both rulings on one word: يُكْتَبْنَ from
+   the manṣūb chart, in Forms I and IV, gives six readings.
+
+## For this kind of unit
+
+- **Fix:** what the brief asked, and what was done.
+
+| asked | done |
+|---|---|
+| D30: يَنْصُرْنَ from the manṣūb chart reads "they (f, 3+) help / will help" · "they (f, 3+) will not help" · "they (f, 3+) did not help" | yes, exactly: `ParseQuestionTests.aMabniPresentIsMabniOnItsLineAndReadsInEveryMood`, `ParseReadingsTests.aMabniPresentReadsInEveryMoodItsChipNames`. The JS reads the first of them (smoke) |
+| D30: its line reads … · مَعْرُوف · مَبْنِيّ · هُنَّ | yes: `يَنْصُرْنَ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَبْنِيّ · هُنَّ, from نَصَرَ يَنْصُرُ.` (the JS writes مَعْلُوم, mapped in the twin as before) |
+| closes `FUTURE FIX, mabnī reading` and `FUTURE FIX, mabnī parse line` | both gone. The three tests that pinned them now pin the fix |
+| nothing changes for the māḍī or the amr | `aMabniPastReadsAsItself`, the smoke māḍī check, and the twin's `amr only` plan, whose cards are unchanged |
+| D32: Form I's and IV's present passive يُكْتَبُ graded either right, one-pick | yes: the rule marks both (drawn from I or IV), `grade()` takes either, and two picks still stop |
+| only forms the card offers count | `onlyAFormTheCardOffersCounts`, and smoke: with I and II, يُكْتَبُ is Form I alone |
+| as D9, the sheet lists the other form's reading | `bothFormsOfYuktabuAreRead`: "he is being written / will be written" · "he is being dictated to / will be dictated to", the drawn form first |
+| a test that fails without each change; exit tests Mac only | yes, 7 breaks in Swift and 7 in the JS below, each caught. One exit test, under `#if os(macOS)` |
+| smoke.mjs, a check per ruling | 5 for D30, 7 for D32 |
+| a fixture whose `--check` fails is regenerated by its own script | `parse-questions.json` and `tips.json`, both by their scripts, in `wiring:` |
+
+**Where two forms spell a cell alike, in the whole lexicon.** I wrote a scratch script that walks every root, form,
+chart and slot. Only one pair collides: Form I's and IV's present passive. That is 1,260 cells in 30 roots: sālim 8
+(336 cells), muḍāʿaf 7 (294), mithāl wāw 6 (252), ajwaf wāw 3 (126), ajwaf yāʾ 2 (84), mahmūz 2 (84), nāqiṣ yāʾ 2 (84).
+
+## Choices to veto
+
+| the choice | instead it could | built on? | where |
+|---|---|---|---|
+| 1 · With one mood in the pool, the iʿrāb row is retired and no chip names the other moods. So a mabnī present keeps its drawn chart's reading: يَنْصُرْنَ in a naṣb-only quiz is "will not help" | read it in every mood anyway, or in rafʿ alone | no | `ParseReadings.swift:27` and `parse.js` `readingSpec()` (`CHOICE`) |
+| 2 · The parse line says مَبْنِيّ for a mabnī present even on a card that doesn't ask its iʿrāb. On the first-open plan تَنْصُرْنَ now reads … · مَبْنِيّ · …, not مَرْفُوع (12 of that plan's 200 twin cards) | name the drawn chart's mood when no iʿrāb row is asked. D30's words don't make it depend on the row | no | `ParseQuestion.swift:68`, `parse.js` `explain()` |
+| 3 · A mabnī present leads with the first mood its row offers, in case order (rafʿ, naṣb, jazm). With only naṣb and jazm, naṣb leads | lead with the drawn chart's mood, then the others in order | no | `ParseReadings.swift`, `parse.js` `readingSpec()` |
+| 4 · A form counts only where the service writes the word. A root not used in a form writes nothing there, so يُنْصَرُ stays Form I alone (نصر has no Form IV) | count the pattern, so يُنْصَرُ would be Form IV too, a verb the lexicon doesn't have | no | the Form row's rule, both twins |
+| 5 · The JS judges a parse row through a table keyed by the row's declared pick (`ROW_JUDGES`), and throws on a row that declares neither. It is the same shape as derived-fixes' `CHOICE_JUDGES`, so the merge makes one table | a ternary on `row.select` | no | `grading.js:45` |
+| 6 · The parse twin gets a fourth plan: the present in Forms I and IV, both voices, every mood. It comes last, so the first three plans draw the same words | change the forms of an existing plan. Then every card of that plan is drawn again | no | `dump-parse-questions.mjs` (`CHOICE`) |
+| 7 · The property tests' I and IV plan draws sālim, muḍāʿaf and mithāl wāw verbs, the three types with the most collisions | sālim only | no | `ParseQuestionPropertyTests.swift` |
+| 8 · A mabnī present on an iʿrāb row that offers no mood stops the app. The row is asked only of a pool with two moods, so this is a bug in the code | fall back to the drawn chart's mood | no | `ParseReadings.swift:67`, with an exit test |
+| 9 · The test helper `rightPicks(for:)`, the smoke tip sweep and `dump-tips.mjs` answer a one-pick row right with its first right chip, as the screen would | send every right chip, which `grade()` stops on for a one-pick row | no | `ParseRows.swift`, `smoke.mjs:2082`, `dump-tips.mjs` |
+| 10 · The two regenerated fixtures are in `wiring:`, because Appendix A lists them as shared generated files, though the brief lists them as mine | commit each with its dump script | no | `wiring: parse-fixes` |
+
+## Proof
+
+Logs and scratch scripts are in `$TMPDIR/sprint-parse-fixes/`. Every number below is from the final commit `66ad5af`.
+
+- **SarfQuiz:** `swift test`: 703 tests in 106 suites passed, 8 known issues (the quiz cover's stop messages, as at
+  the base). The base had 692, so 11 tests are new.
+- **SarfCore:** `swift test`: 463 tests in 91 suites passed, 2 known issues, the same as the base. Only a doc line
+  changed.
+- **App:** `ios/tools/agent-app-test.sh` on Awzan Agents: 559 tests in 84 suites passed, `** TEST SUCCEEDED **`,
+  exit 0, the same count as the base. The new tests are package tests, and the exit test is Mac only, so none of them
+  runs here. Log: `app-test-final.log`.
+- **JS smoke:** 523 passed, 0 failed. The base had 511, run from a `git archive` of `8992601`.
+- **Corpus:** `node tools/export-content.mjs --check`: up to date (`sha256:893a17…`).
+- **Every dump's `--check`:** up to date, for all nine: derived-nouns-as-if-in-form, derived-questions, draft-plans,
+  from-meaning-questions, meanings, parse-questions, pool, produce-questions, tips.
+- **Parity snapshot** (`ARCHITECTURE.md` §10, `snapshot-parity.mjs` in scratch, run on the base's archive and on the
+  worktree): 76,616 lines each, sorted, `diff` prints nothing. No word, noun, citation or meaning moved.
+- **What the fixtures changed:**
+  - `parse-questions.json`: the first three plans draw the same words and rows. *First open*: 12 explanations
+    (مَرْفُوع → مَبْنِيّ on 3fp and 2fp). *Every tense, both voices, all moods*: 14 readings and 16 explanations.
+    *Amr only*: nothing. *Forms I and IV, the present*: new, rows form · mood · voice · doer.
+  - `tips.json`: the tip table is the same. 75 Form judgements are gone (they wanted I alone, IV among the wrong picks)
+    and 124 are added (they want I and IV). 28 of the 751 sheets changed. A Form row of يُكْتَبُ picked as II now gets
+    `form-ii-against-iv` as well (*Leaves for later*).
+- **My own breaks, one at a time, each put back:**
+
+  | break | caught by |
+  |---|---|
+  | Swift Form row marks only the drawn form | `aWordWrittenAlikeInTwoFormsIsBothForms`, `…NamesTheFormRow`, `bothFormsOfYuktabuAreRead`, `theFormRowsRightChips…`, `everyDrawnWordGetsTheJSsCard`, and 1 more |
+  | `judge()` `.one` back to the exact set | `eitherRightChipAnswersAOnePickRow`, `noTipFollowsARightAnswer` |
+  | the parse line names the drawn mood for a mabnī present | both `aMabniPresentIsMabniOnItsLine…`, `everyDrawnWordGetsTheJSsCard` |
+  | `leadingShape` never set | five mabnī tests, `theReadingsStartWithTheDrawnCells…`, the twin |
+  | the mabnī chip names only the drawn mood | three mabnī tests, `everyRightChipIsRead` |
+  | the last offered mood leads | four mabnī tests, `theReadingsStart…`, the twin |
+  | a mabnī past reads every mood | `aPastDualReadsAsBothDoers`, `everyRightChipIsRead` |
+  | JS `correctKeys` back to `[drawn.spec.formId]` | 3 smoke checks; the parse and tips dumps' `--check` |
+  | JS `ROW_JUDGES.one = matches` | 2 smoke checks; the tips dump's `--check` |
+  | JS `ROW_JUDGES.one` ignores the pick count | smoke: "both at once is no answer" |
+  | JS `readingSpec` off | smoke; the parse dump's `--check` |
+  | JS `explain()` names the drawn mood | smoke; the parse dump's `--check` |
+  | JS the last offered mood leads | smoke; the parse dump's `--check` |
+  | `dump-tips.mjs` sends every right chip on a one-pick row | the tips dump's `--check` |
+
+**Not checked:**
+
+- No screen shows a parse card yet, so there is no screenshot. The web preview was not started, as the brief says.
+- I did not merge this branch with `u/derived-fixes` or `u/tip-fix` to test the combination (*Needs the owner* 2).
+- The commits before `wiring:` don't each pass every test alone: the twin tests need the regenerated fixtures. I ran
+  smoke on the D30-only JS (516 passed), and the parse, grading and tip tests on the D30-only Swift (116 passed),
+  before committing those two.
+
+## Checker found
+
+*Written by the checker, not the writer.*
+
+## Wiring
+
+`wiring: parse-fixes` changes three shared files.
+
+```diff
+--- a/ios/Packages/SarfCore/Sources/SarfCore/Grammar/SharedGrammar.swift
++++ b/ios/Packages/SarfCore/Sources/SarfCore/Grammar/SharedGrammar.swift
+@@ -199,7 +199,7 @@ extension PronounSlot {
+     /// Used by: the muḍāʿaf engine, to pick a present or command stem; the parse
+-    /// card's iʿrāb row, in SarfQuiz, to tell a mabnī muḍāriʿ.
++    /// card's iʿrāb row and its sheet's parse line, in SarfQuiz, to tell a mabnī muḍāriʿ.
+```
+
+- `ios/Packages/SarfQuiz/Tests/SarfQuizTests/Fixtures/parse-questions.json`: +235 −28. Regenerate with
+  `node web-prototype/tools/dump-parse-questions.mjs`.
+- `ios/Packages/SarfQuiz/Tests/SarfQuizTests/Fixtures/tips.json`: +152 −103. Regenerate with
+  `node web-prototype/tools/dump-tips.mjs`.
+- Neither was edited by hand. Both scripts' `--check` say up to date.
+
+## Leaves for later
+
+- **Closed:** `FUTURE FIX, mabnī reading` (`ParseReadings.swift`) and `FUTURE FIX, mabnī parse line`
+  (`ParseQuestion.swift`). At merge, this unit also closes derived-fixes' `FUTURE FIX, a one-pick row with two right
+  chips`. No `FUTURE FIX` is added.
+- **`AxisRow.correctKeys`' `Used by:`** says "grade() (the set a row must match)". For a one-pick row it is now the
+  set the pick must come from. `AxisRow.swift` is skeleton-qa's and outside my list. A tidy-up can say so.
+- **The II-against-IV tip on يُكْتَبُ.** A Form row of يُكْتَبُ picked as II now wants I and IV, so
+  `form-ii-against-iv` fires next to `form-is-the-pattern-not-the-root`. Its point about the shadda helps here. Its
+  "Form IV puts a hamza in front" can't be seen in a present passive. That is for a tip-wording pass, if you want one.
+  No code changes.
+- **Results' miss card** for a Form row of يُكْتَبُ will name both forms, as it names both doers of تَنْصُرُ. That is
+  for the Results screen's unit to check when it draws one.
