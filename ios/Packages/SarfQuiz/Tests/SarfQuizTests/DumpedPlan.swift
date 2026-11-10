@@ -8,11 +8,10 @@ import SarfCore
 ///
 ///     { "quizType": "identify", "forms": ["I", "II", "X"], "types": ["salim"], "count": 10, … }
 ///
-/// Used by: RelevanceParityTests (each standard plan's pool), SetupCounterCountTests
-/// (each standard plan's count).
-///
-/// FUTURE FIX, one plan decoder: PoolParityTests and ParseAxisLiveParityTests
-/// each keep a private copy of this; they should read this one.
+/// Used by: PoolParityTests, ParseAxisLiveParityTests and RelevanceParityTests (each
+/// standard plan's pool); SetupCounterCountTests (each standard plan's count);
+/// ProduceQuestionParityTests, FromMeaningQuestionParityTests, DerivedQuestionParityTests
+/// and ParseQuestionParityTests (the plan each dumped question was drawn from).
 struct DumpedPlan: Decodable {
     let quizType: QuizType
     let tenses: [Tense]

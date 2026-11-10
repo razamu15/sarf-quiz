@@ -26,23 +26,6 @@ struct PoolParityTests {
         let varies: Varies
     }
 
-    /// `quizPlan()` as the JS writes it: `types` for verb types, `count` for a
-    /// fixed length. Used by: DumpedPool.
-    private struct DumpedPlan: Decodable {
-        let quizType: QuizType
-        let tenses: [Tense]
-        let voices: [Voice]
-        let moods: [Mood]
-        let forms: [VerbForm]
-        let types: [VerbType]
-        let count: Int
-
-        var quizPlan: QuizPlan {
-            QuizPlan(quizType: quizType, tenses: Set(tenses), voices: Set(voices), moods: Set(moods),
-                     forms: Set(forms), verbTypes: Set(types), length: .fixed(count))
-        }
-    }
-
     /// The JS's seven sets, in the order its walk met each value. A chart walk
     /// fills the first five, a derived walk the last two. Used by: DumpedPool.
     private struct Varies: Decodable {
