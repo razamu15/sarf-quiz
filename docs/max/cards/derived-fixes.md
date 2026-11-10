@@ -223,6 +223,99 @@ not in the twin's 107 verbs. Only حجج III's مُحَاجّ is replayed; the r
 
 ## Checker found
 
+*First pass, at `d94a9be`. `git status --short` was empty before the first break and is empty after the last.*
+
+**The gates, re-run by the checker.**
+
+- SarfCore: 463 tests in 91 suites passed, 2 known issues.
+- SarfQuiz: 700 tests in 107 suites passed, 8 known issues (the quiz cover's stop messages).
+- App (`ios/tools/agent-app-test.sh`, Awzan Agents): 559 tests in 84 suites passed, `** TEST SUCCEEDED **`, exit 0.
+- JS smoke: 517 passed, 0 failed.
+- `export-content.mjs --check`: up to date. All nine `dump-*.mjs --check`: up to date. The derived dump: 107 verbs,
+  609 lines, 443 with a question, 57 give-ups, 120 entry draws.
+- Parity snapshot (`ARCHITECTURE.md` §10, with `derivedNounMeaning` on each noun line): the base from `git archive
+  8992601` against this branch, 76,616 lines each, zero diff.
+- Logs and scripts: `$TMPDIR/sprint-derived-fixes/checker/`.
+
+**What `grade()` did at the base**, checked against the card: Swift graded a choice as `picked == correctKeys`, and
+one pick takes exactly one key, so a one-pick choice with two right options could never be right. The JS's
+`matches()` was the same exact match, and `isMultiSelect` was `correct.length > 1`. The card is right. The seven
+nouns spelt as both participles are in the widest pool, as the card says: ردد III and VI, حبب VI, مسس III, حجج III,
+شقق VIII, بيع VIII.
+
+**Findings**
+
+1. **Medium. The Swift tip sweep stops the test process if it draws مُشْتَقّ.** `TipSweepTests.rightAnswer(to:)`
+   answers a choice with every right option. A one-pick مُشْتَقّ question now has two, so `grade()` stops at
+   `checkPickCount`. The sweep's derived plan (sālim and muḍāʿaf, forms I, II, IV, VIII and X) holds شقق VIII. Seed 31
+   happens not to draw مُشْتَقّ in its 300 questions. A probe with seed 1 in its place stopped
+   `swift test --filter TipSweepTests` with "Grading.swift:100: Precondition failed: the question takes one pick,
+   not 2". The probe was put back. Any change to the stream, such as a lexicon edit or an engine switch, can bring it
+   back. The JS has the same gap. `smoke.mjs`'s tip sweep (`rightJudgements`) grades both right keys as one
+   answer. `CHOICE_JUDGES.one` now grades that wrong, so "no tip fires on a correct answer" skips مُشْتَقّ
+   silently. `TipSweepTests.swift` is outside the brief's list, and the card doesn't mention it. The right answer
+   to a one-pick choice should be one right option.
+2. **Low. Nothing tests that a JS choice with no `select` makes `grade()` throw** (break J2). Choice 2 rests on that
+   throw.
+3. **Low. Files and a skeleton value outside the brief.** The six files in *Needs the owner* 1 were changed, not only
+   named. BRIEF.md asks for such a change to be named and left. D33 can't hold without them, so this is the
+   owner's call, not a fix. Also, `ChoiceRule.derivedKind`'s `2...2` is the builders skeleton's own value
+   (`question-builders.md:399`), next to "Every kind is one pick, which is what `singleCorrect` makes". *Needs the
+   owner* 5 names only `:391`.
+4. **Low. The spec line `02-quiz.md:110`, "Grading's 'multi' stays derived", no longer holds.** The JS's `grade()`
+   now reads the declared `select`. The wiring commit updates `ARCHITECTURE.md` but not the spec, and the card doesn't
+   say so.
+5. **Low. A name and a *Used by*.** `rightTypes` in `derivedKindQuestion(about:in:using:)` would stand alone as
+   `rightNounTypes` (checklist 16). `singleCorrect`'s *Used by* still reads "the from-meaning and derived builders",
+   but the which-derivative maker no longer calls it.
+
+**Deliberate breaks.** There were 25, each made alone and put back by writing the file's original bytes, with the
+status checked clean after each. For a Swift break the grading, choice-rule, derived and shuffle suites ran (78
+tests). For a JS break, smoke and the derived dump's `--check` ran. Script:
+`$TMPDIR/sprint-derived-fixes/checker/scripts/breaks.py`. Results: `breaks.log`.
+
+| # | break | caught by |
+|---|---|---|
+| S1 | `grade()`'s one and many cases swapped | `aChoiceIsRightByItsSelectionRule`, `eitherOfTwoRightOptionsIsRightInOnePick`, `oneOfTwoRightOptionsIsWrongWithTickBoxes`, `mushtaqqIsBothParticiples`, `aNounSpeltAsBothParticiples` |
+| S2 | one pick right for any pick when two options are right (`correctKeys.count > 1 \|\|`) | the same, less the tick-box test |
+| S3 | the explanation names the right types in reverse order | `mushtaqqIsBothParticiples`, `aNounSpeltAsBothParticiples`, `eachDrawIsTheJSsQuestion` |
+| S4 | the explanation joins them with " and " | the same three |
+| S5 | which derivative shuffles its options twice | `eachDrawIsTheJSsQuestion`, `eachEntryDrawIsTheJSsQuestion` |
+| S6 | which derivative picks its noun from the reversed list | both replays |
+| S7 | only the first type spelt alike is right (`prefix(1)`) | `mushtaqqIsBothParticiples`, `aNounSpeltAsBothParticiples`, `everyQuestionHoldsTogether`, `eachDrawIsTheJSsQuestion` |
+| S8 | `ChoiceRule.derivedKind` is `0...2` | `theDerivedKindsWrongOptionRanges` |
+| S9 | the shuffle also visits position 0, asking for one number more | `itAsksForOneNumberFewerThanItHasElements`, `itGivesThePrototypesOrder`, `theOrderAMakerDrawsItsNumbersIn`, both replays |
+| S10 | each position swaps with any position (`0..<count`) | `itGivesThePrototypesOrder`, `theOrderAMakerDrawsItsNumbersIn`, both replays |
+| S11 | pick the derivative shuffles every form, not only the root's own | `theOrderAMakerDrawsItsNumbersIn`, both replays |
+| S12 | which form offers two wrong forms at most | `nasirIsFromFormI`, `theOrderAMakerDrawsItsNumbersIn`, both replays |
+| S13 | which form keeps a form that writes the same word (`return true`) | **nothing.** No verb today hits this condition: in the widest pool, no other form writes any verb's noun of the same type (0 of 11,888 comparisons, a JS probe). This is s4-4's code, not this unit's, and only a made-up root could test it |
+| S14 | an entry tries one verb, not 60 | `itGivesUpAfter60Verbs`, `eachVerbIsOneOfThePoolsPickedAtRandom`, `theFirstQuestionMadeIsGivenBack` |
+| S15 | pick the derivative puts the other forms' words before the verb's own nouns | `istakhrajaItsIsmFail`, `theOrderAMakerDrawsItsNumbersIn`, both replays |
+| J1 | one pick right only when it is the first right option | smoke: "either participle grades right for مُشْتَقّ, the maṣdar wrong" |
+| J2 | a choice with no `select` is judged as one pick (`?? CHOICE_JUDGES.one`) | **nothing** (finding 2) |
+| J3 | `singleCorrect` declares many | smoke: "fromMeaning has exactly one right answer" |
+| J4 | `isMultiSelect` reads `'one'` | smoke: the one-pick مُشْتَقّ check, and "fromMeaning has exactly one right answer" |
+| J5 | the right kinds reversed | smoke: two D33 checks; the dump's `--check` |
+| J6 | which derivative's options not shuffled | the dump's `--check` only; smoke passes |
+| J7 | pick the derivative doesn't shuffle the forms | smoke: the D39 pick check; the dump's `--check` |
+| J8 | which form keeps two wrong forms | smoke: the D39 form check; the dump's `--check` |
+| J9 | the dump's first number is `pick / count`, without the half | the dump's `--check`, which stops |
+| J10 | which derivative declares many | smoke: two D33 checks |
+
+**Gate 6.** `ios/tools/unit-files.sh` lists 21 files in the unit's own commits and `docs/ARCHITECTURE.md` in
+`wiring: derived-fixes`. The brief's list covers all but the six files in *Needs the owner* 1 (finding 3).
+`Array+ShuffledFromTheEnd.swift`, `ReplayedRandomNumbers.swift` and `ShuffledFromTheEndTests.swift` are new files in
+the folders the brief names. The card matches the diff: the files and their line counts, the fixture's 625 KB, the
+eight new tests, the twelve `CHOICE:` comments, the two `FUTURE FIX`es and the wiring diff. Every commit ends with
+the co-author line. The comments-only commit changes comments only. The Swift kind maker is a literal port of the
+new JS one. The pick and form makers' shuffles now follow `question.js`'s `shuffle()`.
+
+**Checklist items checked:** 1–4, 6–8, 10–12, 14, 16–24, 26–28 and 30. Items 5, 9, 13, 15 and 32 don't apply to
+this diff. Items 29 and 31 were followed in the checker's own runs.
+
+**Not checked by the checker:** the full SarfQuiz suite for each break (only the 78 tests named above), any screen,
+and the order the options are shown in, which the twin leaves out by design (choices 5 and 9).
+
 ## Wiring
 
 `wiring: derived-fixes`, `docs/ARCHITECTURE.md`:
