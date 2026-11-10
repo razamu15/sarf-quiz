@@ -14,6 +14,7 @@ struct DerivedFormQuestionTests {
         samples = try DerivedQuestionSamples()
     }
 
+    // CHOICE: 96 seeds by default, enough that no one seed's luck decides the check.
     /// The wrong forms one verb's questions about one noun type offer, over these
     /// seeds: some thirty questions about the noun type, so each of eight forms
     /// is all but sure to come up.

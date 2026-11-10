@@ -1727,6 +1727,7 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
 // then the options. Handed the same numbers, it offers the same options, which
 // is what a replay of its numbers rests on. Each is handed ⅙, so it picks the
 // first of three noun types, the ism fāʿil, then ½ for every shuffle.
+// CHOICE: ⅙ and ½, not a seed's numbers, so each option can be worked out by hand.
 {
   const FIRST_OF_THREE = 0x2AAAAAAB;
   const HALF = 0x80000001;

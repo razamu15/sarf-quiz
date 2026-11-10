@@ -115,6 +115,7 @@ struct DerivedQuestionSmokeTests {
         }, "its maṣdar, اِشْتِقَاق, has one right kind")
     }
 
+    // CHOICE: ⅙ and ½, not a seed's numbers, so each option can be worked out by hand.
     /// The order a derived maker draws its random numbers in: its noun type from
     /// the first, then the forms it picks from, shuffled from the last position
     /// down, then the options. Handed the same numbers, it offers the same

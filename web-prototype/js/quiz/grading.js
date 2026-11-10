@@ -36,6 +36,8 @@ const nowISO = () => new Date().toISOString();
 const matches = (given, expected) =>
   given.length === expected.length && given.every((v) => expected.includes(v));
 
+// CHOICE: every one-pick choice takes any right option, not only which
+// derivative it is.
 /**
  * How picks are judged, by the pick a choice question or a parse row declares.
  * A tap replaces a one-pick answer, so its one pick is right when it is any

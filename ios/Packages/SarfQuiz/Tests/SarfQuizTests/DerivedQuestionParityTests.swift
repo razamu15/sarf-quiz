@@ -269,6 +269,8 @@ struct DerivedQuestionParityTests {
         }
     }
 
+    // CHOICE: none left over too, not only none past the end, so a maker that
+    // skips a shuffle fails here.
     /// Swift took exactly the numbers the JS did: none past the end, none left over.
     ///
     /// Used by: eachDrawIsTheJSsQuestion, eachEntryDrawIsTheJSsQuestion.
@@ -325,6 +327,7 @@ struct DerivedQuestionParityTests {
 
         let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question), label)
         let offered = try options.map { try #require(valueKey(of: $0.key), label) }
+        // CHOICE: as a set, with the count, since the last shuffle is not the JS's.
         #expect(Set(offered) == Set(jsOptions) && offered.count == jsOptions.count, label)
         // As sets: a noun spelt as both participles has two right options.
         #expect(Set(options.filter(\.isCorrect).map { valueKey(of: $0.key) }) == Set(js.correct), label)

@@ -53,7 +53,8 @@ public func grade(_ question: Question, _ submission: Submission, answeredAt: Da
         let correctKeys = Set(options.filter(\.isCorrect).map(\.key))
         // CHOICE: the set match is written out at its two uses, here and in judge().
         let isCorrect = switch selectionRule {
-        // A tap answers it, so its one pick only has to be right.
+        // CHOICE: every one-pick choice takes any right option, not only which
+        // derivative it is. A tap answers it, so its one pick only has to be right.
         case .one:  picked.isSubset(of: correctKeys)
         case .many: picked == correctKeys
         }

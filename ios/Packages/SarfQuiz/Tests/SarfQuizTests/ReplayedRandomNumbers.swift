@@ -2,6 +2,7 @@
 
 @testable import SarfQuiz
 
+// CHOICE: one source for every test that replays numbers, in its own file.
 // FUTURE FIX, one replaying source: FromMeaningQuestionParityTests keeps a
 // private copy of this, JSRandomNumbers. It should use this one.
 /// Recorded random numbers, handed out in the order they were used. Each is a

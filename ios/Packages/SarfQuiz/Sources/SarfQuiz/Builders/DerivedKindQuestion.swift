@@ -28,8 +28,9 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
     // ism mafʿūl of اِشْتَقَّ.
     let rightTypes = nouns.filter { $0.word == noun.word }.map(\.derivedNounType)
     let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)
-    // The noun's own type first, then every other one, even one this verb has
-    // no noun of.
+    // CHOICE: the options are made here, not by singleCorrect, which takes one
+    // right option. The noun's own type first, then every other one, even one
+    // this verb has no noun of.
     let options = ([noun.derivedNounType] + DerivedNounType.allCases.filter { $0 != noun.derivedNounType })
         .map { nounType in
             AnswerOption(key: .derivedNounType(nounType), wordSpec: nil,

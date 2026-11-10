@@ -103,6 +103,8 @@ export const derivedWordPrompt = (ask, text, gloss) => ({ kind: 'derivedWord', a
 // from the screen has a different shape: one set of picks per axis, not one.
 // ---------------------------------------------------------------------------
 
+// CHOICE: `select` comes first and has no default, so a builder that leaves
+// it out makes grade() throw rather than guess.
 /**
  * Multiple choice. `correct` holds VALUE KEYS, never indices.
  *
