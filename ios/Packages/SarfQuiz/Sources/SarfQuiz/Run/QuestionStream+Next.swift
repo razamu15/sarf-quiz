@@ -3,7 +3,8 @@
 extension QuestionStream {
     /// A stream that has asked nothing and dropped nothing.
     ///
-    /// Used by: QuizRun's drawing start.
+    /// Used by: QuizRun's drawing start; the tests that draw a quiz as smoke.mjs
+    /// does (the three builders' smoke tests, QuestionStreamSmokeTests, TipSweepTests).
     init(random: some RandomSource) {
         self.init(droppedForSession: [], recentQuestions: [], random: random)
     }
@@ -14,7 +15,9 @@ extension QuestionStream {
     ///     first-open pool   →   تَنْصُرُ, then كَتَبْنَا, …   no card showing a word one of the 30 before showed
     ///     no word fits Voice and the doer together   →   250 draws find none, Voice is dropped, and drawing goes on
     ///
-    /// Used by: QuizRun's drawing start (a set length), QuizRun.check() (an endless run's next).
+    /// Used by: QuizRun's drawing start (a set length), QuizRun.check() (an endless run's next);
+    /// the tests that draw a quiz as smoke.mjs does (the three builders' smoke tests,
+    /// QuestionStreamSmokeTests, TipSweepTests).
     mutating func next(from pool: WordPool) -> Question? {
         var failures = 0
         // Whether every failure so far found no question at all, and none was a repeat.

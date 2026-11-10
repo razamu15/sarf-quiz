@@ -48,7 +48,8 @@ extension DrillPreset {
     /// has no words, and starts one with
     /// `QuizRun.start(drawingFrom: pool, as: .preset(drill), …)`.
     ///
-    /// Used by: Home (each drill's pool, its Start and the hero).
+    /// Used by: Home (each drill's pool, its Start and the hero); RunPools.drillPlan,
+    /// the run tests' drill.
     public func plan(playableTypes: [VerbType]) -> QuizPlan {
         // A type that is held back or has no engine adds nothing; the rest of the drill still plays.
         let verbTypes: [VerbType]
