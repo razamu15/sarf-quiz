@@ -2,7 +2,6 @@
 
 import Observation
 import Testing
-@testable import Awzan
 @testable import SarfQuiz
 
 /// Counts the times a cover asked to be taken down.
@@ -27,7 +26,7 @@ private func requireSendable<Value: Sendable>(_: Value.Type) {}
 struct QuizCoverTests {
     /// A cover opens on the questions of the run it is given, and reads its run off the page.
     @Test func aNewCoverShowsTheQuizOfItsRun() throws {
-        let run = try QuizCoverSamples.handMadeRun()
+        let run = try QuizCoverSamples.runGoingOn()
         let cover = QuizCover(run: run, starter: QuizCoverSamples.starterKeepingNothing(), closeCover: {})
         guard case .quiz(let shown) = cover.page else {
             Issue.record("a new cover does not show the quiz")
@@ -39,7 +38,7 @@ struct QuizCoverTests {
 
     /// The cover keeps the starter it was given, for the runs it starts after the first.
     @Test func aCoverKeepsItsStarter() throws {
-        let cover = QuizCover(run: try QuizCoverSamples.handMadeRun(),
+        let cover = QuizCover(run: try QuizCoverSamples.runGoingOn(),
                               starter: QuizCoverSamples.starterKeepingNothing(), closeCover: {})
         #expect(cover.starter.now() == QuizCoverSamples.nineThirty)
         #expect(cover.starter.makeRecorder() is NoHistoryRecorder)
@@ -48,7 +47,7 @@ struct QuizCoverTests {
     /// Making a cover takes nothing down.
     @Test func makingACoverClosesNothing() throws {
         let closes = CoverCloses()
-        _ = QuizCover(run: try QuizCoverSamples.handMadeRun(), starter: QuizCoverSamples.starterKeepingNothing(),
+        _ = QuizCover(run: try QuizCoverSamples.runGoingOn(), starter: QuizCoverSamples.starterKeepingNothing(),
                       closeCover: { closes.count += 1 })
         #expect(closes.count == 0)
     }
@@ -56,7 +55,7 @@ struct QuizCoverTests {
     /// A cover is one showing: told apart by itself, never by its run, so a replay can swap the run
     /// and the cover stays up.
     @Test func aCoverIsToldApartByItself() throws {
-        let run = try QuizCoverSamples.handMadeRun()
+        let run = try QuizCoverSamples.runGoingOn()
         let first = QuizCover(run: run, starter: QuizCoverSamples.starterKeepingNothing(), closeCover: {})
         let second = QuizCover(run: run, starter: QuizCoverSamples.starterKeepingNothing(), closeCover: {})
         #expect(first.id == ObjectIdentifier(first))

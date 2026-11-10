@@ -2,7 +2,6 @@
 
 import Foundation
 import Testing
-@testable import Awzan
 @testable import SarfQuiz
 
 /// Counts the recorders a starter has made.

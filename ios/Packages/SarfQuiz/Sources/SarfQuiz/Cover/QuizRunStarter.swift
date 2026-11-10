@@ -1,7 +1,6 @@
 // What every quiz run the app starts is handed: a new recorder for each, the random source and the clock.
 
 import Foundation
-import SarfQuiz
 
 // CHOICE: one value, made once at launch, handed to the app model and to every
 // cover, so a run from Practice, Home or Results starts the same way.
@@ -13,7 +12,7 @@ import SarfQuiz
 ///
 /// Used by: AppModel (opens the cover with it), QuizCover (Same setup again,
 /// Drill these again).
-struct QuizRunStarter {
+public struct QuizRunStarter {
     /// Makes the recorder for one run. Each run gets its own, which opens that
     /// run's session and closes it.
     let makeRecorder: @MainActor () -> any SessionRecorder
@@ -25,6 +24,14 @@ struct QuizRunStarter {
 
     /// The clock each run reads its dates from.
     let now: () -> Date
+
+    /// Used by: AppModel (the one starter, made at launch), the tests.
+    public init(makeRecorder: @escaping @MainActor () -> any SessionRecorder, random: any RandomSource,
+                now: @escaping () -> Date) {
+        self.makeRecorder = makeRecorder
+        self.random = random
+        self.now = now
+    }
 }
 
 extension QuizRunStarter {
@@ -37,7 +44,7 @@ extension QuizRunStarter {
     /// Used by: AppModel.openQuiz (Practice's Start, Home's drills),
     /// QuizCover.sameSetupAgain.
     @MainActor
-    func start(drawingFrom pool: WordPool, as sessionKind: SessionKind) -> QuizRun? {
+    public func start(drawingFrom pool: WordPool, as sessionKind: SessionKind) -> QuizRun? {
         preconditionFailure("written in S4.12–4.13")
     }
 

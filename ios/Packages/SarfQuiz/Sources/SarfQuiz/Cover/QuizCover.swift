@@ -1,7 +1,6 @@
 // One showing of the quiz cover over the tabs, from Start to Done: the page it shows, and every way it moves on.
 
 import Observation
-import SarfQuiz
 
 // CHOICE: one object for each showing, from Start to Done. Its identity is what
 // keeps the cover up while a replay swaps the run inside it.
@@ -22,23 +21,23 @@ import SarfQuiz
 /// Used by: AppModel (holds the one on screen), RootView (presents it), the
 /// cover's screen, the Quiz and Results screens (their buttons call it).
 @MainActor @Observable
-final class QuizCover: Identifiable {
+public final class QuizCover: Identifiable {
     /// What the cover shows now. Only the cover's own intents change it.
-    private(set) var page: QuizCoverPage
+    public private(set) var page: QuizCoverPage
 
     /// What every run the cover starts is handed. Same setup again and Drill
     /// these again start theirs with it.
     let starter: QuizRunStarter
 
-    // CHOICE: the owner hands in how to take the cover down, so the cover's
-    // intents end the run and close it in one call.
+    // CHOICE: the app model hands in how to take the cover down, so the cover's
+    // intents end the run and close it in one call, and nothing else can close it.
     /// Takes the cover off the screen: the app model sets its cover to nil.
     private let closeCover: @MainActor () -> Void
 
     /// A cover showing the questions of `run`, which has just started.
     ///
     /// Used by: AppModel.openQuiz, and the tests.
-    init(run: QuizRun, starter: QuizRunStarter, closeCover: @escaping @MainActor () -> Void) {
+    public init(run: QuizRun, starter: QuizRunStarter, closeCover: @escaping @MainActor () -> Void) {
         page = .quiz(run)
         self.starter = starter
         self.closeCover = closeCover
@@ -47,7 +46,7 @@ final class QuizCover: Identifiable {
     /// The run on the page: going on, or ended and shown in Results.
     ///
     /// Used by: the cover's screen, the Quiz and Results screens.
-    var run: QuizRun { page.run }
+    public var run: QuizRun { page.run }
 }
 
 // What the Quiz and Results screens' buttons do. Each is for one page, and stops
@@ -57,7 +56,7 @@ extension QuizCover {
     /// answered the cover closes, and nothing was saved.
     ///
     /// Used by: the Quiz screen (See results on the last question, End quiz).
-    func finish() {
+    public func finish() {
         preconditionFailure("written in S4.12–4.13")
     }
 
@@ -66,14 +65,14 @@ extension QuizCover {
     ///
     /// Used by: the Quiz screen's ✕, once Quit is confirmed or when nothing was
     /// answered.
-    func quit() {
+    public func quit() {
         preconditionFailure("written in S4.12–4.13")
     }
 
     /// Closes the cover from Results. The run ended when Results appeared.
     ///
     /// Used by: Results' Done.
-    func close() {
+    public func close() {
         preconditionFailure("written in S4.12–4.13")
     }
 
@@ -83,7 +82,7 @@ extension QuizCover {
     /// `openQuiz` answers.
     ///
     /// Used by: Results' Same setup again.
-    func sameSetupAgain() -> Bool {
+    public func sameSetupAgain() -> Bool {
         preconditionFailure("written in S4.12–4.13")
     }
 
@@ -93,7 +92,7 @@ extension QuizCover {
     /// run's pool, and shows its questions in this cover.
     ///
     /// Used by: Results' Drill these N again.
-    func drillAgain(_ misses: [Question]) {
+    public func drillAgain(_ misses: [Question]) {
         preconditionFailure("written in S4.12–4.13")
     }
 }
