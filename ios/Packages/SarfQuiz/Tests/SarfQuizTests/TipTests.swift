@@ -120,13 +120,16 @@ struct TipTests {
     // MARK: An iʿrāb row answered part right
 
     /// تَنْصُرُ picked marfūʿ and manṣūb, or marfūʿ and majzūm: the tip for a wrong
-    /// state beside the right one, and no other.
+    /// state beside the right one, and no other. Picked marfūʿ and mabnī, the same
+    /// tip, after the one saying a muḍāriʿ is muʿrab.
     @Test func aRightStateWithAWrongOneBesideIt() throws {
         let card = try Samples.parseCard()
         for wrong in [IrabState.nasb, .jazm] {
             let answer = Self.answer(card, rows: [.mood: [.irabState(.raf), .irabState(wrong)]], isCorrect: false)
             #expect(Tip.shown(for: answer).map(\.id) == ["one-ending-one-irab"], "\(wrong)")
         }
+        #expect(Tip.fitting(Self.irab(picked: [.raf, .mabni], wanted: [.raf]), in: card).map(\.id)
+            == ["mudari-is-murab", "one-ending-one-irab"])
     }
 
     /// A mabnī word picked mabnī and a state, as نَصَرَ picked mabnī and manṣūb:
@@ -140,10 +143,14 @@ struct TipTests {
     }
 
     /// يَنْسَى is marfūʿ and manṣūb alike. Picked marfūʿ alone, it gets the tip
-    /// asking for every state the ending can be, and no other.
+    /// asking for every state the ending can be, and no other. Picked manṣūb
+    /// alone, the same tip, after the one saying rafʿ is the default.
     @Test func aRightStateLeftOut() throws {
+        let card = try Samples.parseCard()
         let miss = Self.irab(picked: [.raf], wanted: [.raf, .nasb])
-        #expect(Tip.fitting(miss, in: try Samples.parseCard()).map(\.id) == ["select-every-matching-irab"])
+        #expect(Tip.fitting(miss, in: card).map(\.id) == ["select-every-matching-irab"])
+        #expect(Tip.fitting(Self.irab(picked: [.nasb], wanted: [.raf, .nasb]), in: card).map(\.id)
+            == ["raf-is-the-default", "select-every-matching-irab"])
     }
 
     /// يَنْصُرُ picked manṣūb and mabnī: the right state is not among the picks, so
