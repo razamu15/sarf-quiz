@@ -72,9 +72,9 @@ struct PreconditionTests {
         rig.service.conjugate(spec(root, form, shape), slot: slot)
     }
 
-    @Test func aWordThatCanExistReachesTheConjugator() {
+    @Test func aWordThatCanExistReachesTheConjugator() throws {
         #expect(asks(katab, .i, Shapes.madiActive) == "salim:I:madi:malum:3ms")
-        #expect(rig.stub(.salim).calls == ["conjugate"])
+        #expect(try rig.stub(.salim).calls == ["conjugate"])
     }
 
     @Test func aFormTheRootDoesNotUseIsNil() {
@@ -87,11 +87,11 @@ struct PreconditionTests {
         #expect(rig.allCalls.isEmpty)
     }
 
-    @Test func aPassiveOfAVerbWithoutAnObjectIsNil() {
+    @Test func aPassiveOfAVerbWithoutAnObjectIsNil() throws {
         #expect(asks(kharaj, .i, Shapes.madiPassive) == nil)
         #expect(asks(kharaj, .i, Shapes.mudariPassiveRaf) == nil)
         #expect(asks(kharaj, .i, Shapes.madiActive) != nil)
-        #expect(rig.stub(.salim).calls == ["conjugate"])
+        #expect(try rig.stub(.salim).calls == ["conjugate"])
     }
 
     @Test func aPassiveInFormVIIIsNil() {
@@ -101,10 +101,10 @@ struct PreconditionTests {
     }
 
     /// دعو in Form VIII would be اِدَّعَى; no engine writes that yet.
-    @Test func formVIIIWithATaaSwallowingFirstLetterIsNil() {
+    @Test func formVIIIWithATaaSwallowingFirstLetterIsNil() throws {
         #expect(asks(daa, .viii, Shapes.madiActive) == nil)
         #expect(asks(daa, .i, Shapes.madiActive) != nil)
-        #expect(rig.stub(.naqis).calls == ["conjugate"])
+        #expect(try rig.stub(.naqis).calls == ["conjugate"])
     }
 
     @Test func formVIIIWithAnotherFirstLetterGoesThrough() {
@@ -140,10 +140,10 @@ struct RoutingTests {
     }
 
     /// One conjugator serves both weak letters.
-    @Test func bothTypesOfAGroupGoToTheSameConjugator() {
+    @Test func bothTypesOfAGroupGoToTheSameConjugator() throws {
         #expect(answer(qaal) == "ajwaf:I:madi:malum:3ms")
         #expect(answer(baa) == "ajwaf:I:madi:malum:3ms")
-        #expect(rig.stub(.ajwaf).calls == ["conjugate", "conjugate"])
+        #expect(try rig.stub(.ajwaf).calls == ["conjugate", "conjugate"])
     }
 
     @Test func aGroupWithNoEngineAnswersNilEverywhere() {
@@ -169,7 +169,7 @@ struct FullTableTests {
         let rig = try Rig()
         let table = try #require(rig.service.fullTable(spec(katab, .i, Shapes.madiActive)))
         #expect(Set(table.keys) == Set(Tense.madi.slots))
-        #expect(rig.stub(.salim).calls == ["table"])
+        #expect(try rig.stub(.salim).calls == ["table"])
     }
 
     @Test func theCommandTableHasSixRows() throws {
@@ -188,7 +188,7 @@ struct FullTableTests {
     @Test func aTableWithNoWordsIsNil() throws {
         let rig = try Rig(emptyTables: [.salim])
         #expect(rig.service.fullTable(spec(katab, .i, Shapes.madiActive)) == nil)
-        #expect(rig.stub(.salim).calls == ["table"])
+        #expect(try rig.stub(.salim).calls == ["table"])
     }
 
     /// The default builds the table from `conjugate`, one slot at a time, and
@@ -224,17 +224,17 @@ struct DerivedNounTests {
     }
 
     /// A Form I masdar is the one the lexicon recorded, so the conjugator isn't asked.
-    @Test func aFormIMasdarIsTheRecordedOne() {
+    @Test func aFormIMasdarIsTheRecordedOne() throws {
         #expect(rig.service.derivedNoun(katab, form: .i, type: .masdar) == "مَصْدَر")
-        #expect(rig.stub(.salim).calls.isEmpty)
+        #expect(try rig.stub(.salim).calls.isEmpty)
     }
 
-    @Test func aFormIMasdarThatWasNotRecordedIsNil() {
+    @Test func aFormIMasdarThatWasNotRecordedIsNil() throws {
         let root = Root(
             radicals: katab.radicals, verbType: .salim,
             forms: [.i: RootForm(bab: .au, isTransitive: true, masdar: nil, faaDrops: nil, gloss: "x", english: nil)])
         #expect(rig.service.derivedNoun(root, form: .i, type: .masdar) == nil)
-        #expect(rig.stub(.salim).calls.isEmpty)
+        #expect(try rig.stub(.salim).calls.isEmpty)
     }
 
     @Test func aMazeedMasdarComesFromTheConjugator() {
