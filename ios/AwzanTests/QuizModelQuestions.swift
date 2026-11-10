@@ -16,6 +16,7 @@ import Testing
 ///     taNsuru()        تَنْصُرُ on a parse card: five rows, she and you (m) both right
 ///     presentOnly()    a card of the present alone: Iʿrāb with no Tense row
 ///     yansura()        write يَنْصُرَ
+///     yastakhriju()    write يَسْتَخْرِجُ, a Form X word in a chart
 ///     tunsara(.one)    “she will not be helped”, four options, two with a particle
 ///     whichNoun()      مُسْتَخْرَج, which derivative
 ///     whichForm()      مُسْتَخْرَج, which form
@@ -115,6 +116,20 @@ enum QuizModelQuestions {
             prompt: .spec(gloss: "to help"),
             response: .typed(acceptedWord: "يَنْصُرَ"),
             feedback: Feedback(readings: ["he will not help"], explanation: #"يَنْصُرَ — نَصَرَ يَنْصُرُ, "to help"."#))
+    }
+
+    /// Write يَسْتَخْرِجُ: Form X of خرج, present active marfūʿ, he.
+    ///
+    /// Used by: QuizModelSheetTests (the chart's label names its form).
+    static func yastakhriju() throws -> Question {
+        let shape = try #require(ChartShape(tense: .mudari, voice: .malum, mood: .raf))
+        return Question(
+            category: .produce,
+            wordSpec: try wordSpec("خرج", .x, .chartCell(shape: shape, slot: .p3ms)),
+            prompt: .spec(gloss: "to extract"),
+            response: .typed(acceptedWord: "يَسْتَخْرِجُ"),
+            feedback: Feedback(readings: ["he extracts / will extract"],
+                               explanation: #"يَسْتَخْرِجُ — اِسْتَخْرَجَ يَسْتَخْرِجُ, "to extract"."#))
     }
 
     /// “she will not be helped”: لَنْ تُنْصَرَ, among three near misses, two of the

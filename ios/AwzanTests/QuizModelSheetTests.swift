@@ -125,6 +125,18 @@ struct QuizModelSheetTests {
         #expect(model.answerSheet?.typedMiss == nil)
     }
 
+    /// A Form X word's chart is Form X's, and the peek's head names it so.
+    @Test func aChartOutsideFormINamesItsForm() throws {
+        let question = try QuizModelQuestions.yastakhriju()
+        let model = try modelAsking([question])
+        model.enterText("يَسْتَخْرِجُ")
+        model.check()
+        let chart = try #require(model.answerSheet?.fullTable)
+        #expect(chart == QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
+                                                  outlinedSlots: [.p3ms]))
+        #expect(chart.label == "Form X · muḍāriʿ · maʿrūf · marfūʿ")
+    }
+
     // MARK: Choice questions
 
     /// A meaning question answered wrong: no note and no diff; the chart outlines the drawn cell, and names its chart
