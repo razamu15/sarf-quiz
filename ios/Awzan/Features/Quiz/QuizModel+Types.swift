@@ -212,8 +212,8 @@ extension QuizModel {
         let typed: String
         let expected: String
         /// The first letter, with its marks, where the two differ, counted from 0.
-        let divergeAt: Int?
-        /// The line under the two words; nil when there is no letter to name.
-        let note: String?
+        let divergeAt: Int
+        /// The line under the two words, naming that letter.
+        let note: String
     }
 }

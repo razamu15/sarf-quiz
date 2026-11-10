@@ -48,8 +48,12 @@ extension QuizModel {
         switch (answer.question.response, answer.given) {
         case (.typed(let acceptedWord), .typed(let text, let divergeAt)):
             if answer.isCorrect { return nil }
+            // grade() gives no letter only when the two words are the same.
+            guard let divergeAt else {
+                preconditionFailure("a typed miss differs from the right word at some letter")
+            }
             return TypedMiss(typed: text, expected: acceptedWord, divergeAt: divergeAt,
-                             note: divergeAt.map(QuizCopy.divergesAt))
+                             note: QuizCopy.divergesAt(divergeAt))
         case (.choice, .choice), (.parse, .parse):
             return nil
         case (.choice, _), (.typed, _), (.parse, _):
