@@ -93,7 +93,7 @@ itself for the majhūl (نائب الفاعل, not a doer).
 never indices**:
 
 ```js
-| { mode: 'choice', options: [{ar, en, valueKey}], correct: [valueKey] }
+| { mode: 'choice', select, options: [{ar, en, valueKey}], correct: [valueKey] }
 | { mode: 'input',  accepted: [string] }
 | { mode: 'parse',  axes: [{axis, label, select, options, correct}] }   // D-72
 ```
@@ -109,7 +109,10 @@ An array rather than a `Set` for a concrete reason: an Answer embeds its
 Question and is stored unchanged, and `JSON.stringify(new Set(['3fs']))` is
 `{}` — every replayed session would have shown no correct option. Set semantics
 are guaranteed by construction in `choiceResponse()` instead.
-`multiSelect` is derived (`correct.length > 1`), never stored.
+A choice's `select` is **declared** by its builder too, never counted off
+`correct`: مُشْتَقّ is both the ism fāʿil and the ism mafʿūl, so *Which
+derivative is this?* has two right options and still takes one pick. One pick
+is right when it is any right option; many must be exactly the right set.
 
 ### Answer — and it is the history row
 
