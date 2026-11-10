@@ -1,12 +1,7 @@
-// The write-the-word assertions from web-prototype/test/smoke.mjs, ported as they are, asked of the questions the builder makes.
+// The write-the-word assertions from web-prototype/test/smoke.mjs, ported as they are, asked of the questions the stream deals.
 //
 // Each check keeps its smoke.mjs message. The JS's `wordOf` is the service's
 // word at the question's word spec.
-//
-// CHOICE: smoke.mjs takes its questions from the quiz stream; here they come
-// from the builder's entry, which is what the stream will call for this kind.
-// FUTURE FIX, the stream's count: once the stream hands out questions, ask it
-// for the ten, as smoke.mjs does.
 
 import Foundation
 import SarfCore
@@ -33,10 +28,11 @@ struct ProduceQuestionSmokeTests {
                  lexicon: lexicon, conjugation: conjugation)
     }
 
-    /// This many questions from the entry, from a seeded source. Used by: the tests below.
+    /// This many questions as the quiz stream deals them, from a seeded source; fewer
+    /// if the pool runs dry. Used by: the tests below.
     private func buildQuiz(_ pool: WordPool, count: Int) -> [Question] {
-        var random = SeededRandomSource(seed: 0)
-        return (0..<count).compactMap { _ in produceQuestion(from: pool, using: &random) }
+        var stream = QuestionStream(random: SeededRandomSource(seed: 0))
+        return (0..<count).compactMap { _ in stream.next(from: pool) }
     }
 
     /// The engine's own word for a question's identity. Used by: the tests below.

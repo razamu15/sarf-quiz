@@ -2,12 +2,9 @@
 //
 // Each check keeps its smoke.mjs message. An option's `ar` is its particle and word; its `valueKey` is its key.
 //
-// CHOICE: smoke.mjs builds a quiz through the question stream; here the builder's entry is called as many times, with
-// a seeded source, so the stream's repeat rule plays no part and "delivers the requested count" checks that each call
-// makes a question.
-//
-// FUTURE FIX, the particle's containment: smoke.mjs also checks that no parse card and no write-the-word question
-// shows a particle. Those two checks port with the parse and produce builders.
+// Each quiz is dealt by the question stream, as smoke.mjs builds one, from a seeded source. smoke.mjs's checks that no
+// parse card and no write-the-word question shows a particle are in ParseQuestionSmokeTests and
+// ProduceQuestionSmokeTests.
 
 import SarfCore
 import Testing
@@ -24,7 +21,8 @@ struct FromMeaningQuestionSmokeTests {
     }
 
     /// `count` questions from the meaning plan with these charts on sound verbs,
-    /// each from the builder's entry; nil in place of a draw that made none.
+    /// as the quiz stream deals them; nil in place of each the stream had no
+    /// question for, once the pool ran dry.
     ///
     /// Used by: the tests below.
     private func buildQuiz(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>, forms: Set<VerbForm>,
@@ -32,8 +30,8 @@ struct FromMeaningQuestionSmokeTests {
         let pool = WordPool(plan: QuizPlan(quizType: .fromMeaning, tenses: tenses, voices: voices, moods: moods,
                                            forms: forms, verbTypes: [.salim], length: .fixed(count)),
                             lexicon: lexicon, conjugation: conjugation)
-        var random = SeededRandomSource(seed: 60)
-        return (0..<count).map { _ in fromMeaningQuestion(from: pool, using: &random) }
+        var stream = QuestionStream(random: SeededRandomSource(seed: 60))
+        return (0..<count).map { _ in stream.next(from: pool) }
     }
 
     /// The options of a choice question. Used by: the tests below.
