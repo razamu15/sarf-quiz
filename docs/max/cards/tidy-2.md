@@ -595,6 +595,88 @@ round. Breaks 17 and 19 fail nothing, and the card doesn't name them. The next r
 D4): one line in `CitationAndWaznTests.swift` and one card line close both. After it, any break still uncaught is
 named under *Not checked* and the unit merges.
 
+### Recheck 3, 2026-11-10, on `b58c8a7`
+
+**Status.** `git status --short` was empty before the first break and is empty after the last. Each break was put
+back with `git checkout -- <file>`. I added no probe file this time. No stash, no commit of a break.
+
+**What changed since recheck 2.** Three code commits and the card. `c67b35e` adds one line to
+`formIXIsNilWhereTheConjugatorHasNoStems`: `#expect(rig.allCalls == ["recognition"])`, the line finding 11 asked for.
+`7ce859d` gives `aTypeWithNoEngineHasNone` a two-line doc comment and a `withKnownIssue` around `try rig.stub(.lafif)`,
+matched on the message (`lafif has no stub`) and on the issue's file. `e8acf62` names that test in `stub(_:)`'s
+`Used by:`. `b58c8a7` changes the card only, and leaves *Checker found* alone. All four end with the attribution
+line. Both test files are the unit's own, so the unit still has one `wiring:` commit.
+
+**Gates, re-run by me on `b58c8a7`.** SarfCore: **460 tests in 91 suites passed**, **2 known issues**: the new one at
+`CitationAndWaznTests.swift:60:29`, with `.lafif has no stub: its backing is .unbuilt`, and the old one in
+`aRootFormMissingFromTheCorpusFailsTheTest`. I rebuilt both changed test files to see the compiler's output: no
+warnings. SarfQuiz: **451 in 71 suites passed**, 1 known issue. App, through `agent-app-test.sh`: **523 tests in 79
+suites passed**, `** TEST SUCCEEDED **`, no compiler warnings in the log. `smoke.mjs`: **502 passed, 0 failed**.
+`export-content.mjs --check`: up to date. `unit-files.sh <worktree> 5e54cc3`: the card, the same 32 files in the
+unit's own commits, and `ConjugationServiceTests.swift` in `wiring: tidy-2`. Each number is the one the card's *Proof*
+gives for fix round 3.
+
+**The breaks nothing caught, made again.**
+
+| # | break | now |
+|---|---|---|
+| 17 | `allCalls` gathers only sālim's stub (`stubs[.salim]?.calls ?? []`) | **caught**: `formIXIsNilWhereTheConjugatorHasNoStems` at `CitationAndWaznTests.swift:38:9`, with `(rig.allCalls → []) == ["recognition"]` |
+| 19 | `stub(_:)` hands back a fresh `StubConjugator` for a missing group, with no issue | **caught**: `aTypeWithNoEngineHasNone` at `:59:28`, `Known issue was not recorded` |
+| 7 | `stub(_:)` no longer hands `sourceLocation` to `#require` | **caught**: `aTypeWithNoEngineHasNone` fails twice. The issue lands at `ServiceFixtures.swift:87:13`, which the matcher doesn't take, and then `:59:28` says `Known issue was not recorded` |
+| 18 | `recognitionCitation(_:form:)` asks every conjugator and keeps the root's group's answer | caught three times: both `allCalls` reads (`:30:9` and `:38:9`, six `"recognition"`s each) and `theEngineTriedAnswersItsGroupAndNothingElseChanges` (`WithEngineTests.swift:73:9`) |
+| 17 + 18 | the two together | only `theEngineTriedAnswersItsGroupAndNothingElseChanges` (`:73:9`), as *Not checked* says. The writer didn't run it again; I did |
+| 3 | `DumpedPlan` keeps only a plan's first verb type | still nothing: all 451 pass. Named under *Not checked*, with its reason |
+| 11 | `ParseAxisLiveParityTests`' private `DumpedPlan` put back from the base | still nothing: all 451 pass. Named under *Not checked*, with its reason |
+
+**Gate 2, new breaks next to the fixed ones.**
+
+| # | break | caught by |
+|---|---|---|
+| 20 | Form IX's name falls back to sālim's conjugator when the root's own says `nil` (`?? conjugators[.salim]?.recognitionCitation(…)`). That is the silent default the house rules forbid. It is next to finding 11's line | `formIXIsNilWhereTheConjugatorHasNoStems` at `:38:9`, with two `"recognition"`s: the line `c67b35e` added. Also `CorpusLoaderTests.aNullCitationIsNoCitation` (`:122`), which gets `اِكْتَبَّ يَكْتَبُّ` where it expects `nil` |
+| 21 | Form IX's name always asks sālim's conjugator, whatever the root's group | not the new line: one recognition call is made, so `allCalls` is still `["recognition"]`. `CorpusLoaderTests` catches it twice, in `formIXIsNamedByTheCorpus` (`:114`) and `aNullCitationIsNoCitation` (`:122`). So `allCalls` pins how many calls were made, not which stub took them, and the corpus tests pin the routing |
+| 22 | the missing-stub issue drops the group's name (`"no stub: its backing is .unbuilt"`). It is next to finding 12's test | `aTypeWithNoEngineHasNone`: the issue lands at `:60:29` but doesn't match the message, so it is a plain failure, and then `:59:28` says `Known issue was not recorded` |
+
+The logs are in `$TMPDIR/sprint-tidy-2-check5/`: `r17.log`, `r19.log`, `r07.log`, `r18.log`, `r17r18.log`, `r03.log`,
+`r11.log`, `n1.log` (break 20), `n2.log` (21) and `n3.log` (22), with `core.log`, `core-build.log`, `quiz.log`,
+`app.log`, `smoke.log` and `unit-files.txt` for the clean gates.
+
+**The card against the diff.** The fix round's rows in *Picture*, *Files*, *For this kind of unit*, *Choices to veto*
+and *Proof* match `c67b35e`, `7ce859d` and `e8acf62`. Every *Proof* number for fix round 3 is one I got too, and so
+are the lines where breaks 17, 19 and 7 land. Break 7's issue is at `:87:13` on this tree, and the writer's log has
+`:86:13` because it was taken before `e8acf62`, as the card says.
+
+**Each finding, its final state.**
+
+1. **Open, for the owner** (low). Nothing changed. `dea9ae2` is still *Needs the owner* 1. My pick is still keep.
+2. **Open, for the owner** (low). Nothing changed. Squash `c8d903b` with `2806257` at merge if every commit has to
+   build.
+3. to 10. As recheck 2 left them: 3, 4, 9 and 10 fixed; 5, 6, 7 and 8 answered. Nothing this round touches them.
+   Finding 8 was answered with a card line; the test it offered is now in, under finding 12.
+11. **Fixed** in `c67b35e`. Break 17 now fails `:38:9`, and break 20 shows the same line catching a fallback call.
+12. **Fixed** in `7ce859d`. Breaks 19, 7 and 22 each fail `aTypeWithNoEngineHasNone`: a silent stand-in, an issue in
+    the helper's file, and an issue without the group's name. `e8acf62` names the test in `stub(_:)`'s `Used by:`.
+
+**New this round.**
+
+13. **Low · item 22.** The matcher in `aTypeWithNoEngineHasNone` reads the issue's file, not its line
+    (`CitationAndWaznTests.swift:61–63`). That is a choice the writer made against the line match the checker's
+    probes used. It has a row under *Choices to veto*, but no `CHOICE:` comment where it applies, which item 22 also
+    asks for. It is one comment line, and it changes nothing a test checks. There is no fix round left (ledger D4),
+    so it can go in at merge or wait for a later tidy.
+
+**Checklist items checked this round:** 11, 18, 19, 20, 21, 22 (finding 13), 24, 25 (gate 2 above), 26–29, 31, and
+the card against `b58c8a7`. Nothing else changed.
+
+**Verdict:** ready to merge. This was the last check (ledger D4). Nothing high or medium is open. Breaks 7, 17 and 19 are
+caught now, and so are the three new ones. Still open when it merges:
+
+- Findings 1 and 2, both low, both yours: keep or drop `dea9ae2`, and squash `c8d903b` with `2806257` or not. My
+  picks: keep, and squash if every commit has to build.
+- Finding 13, low: one `CHOICE:` comment on the matcher.
+- Breaks 3 and 11 still fail no test. *Not checked* names both, with their reasons: no dumped plan has two verb
+  types, and an identical private decoder can't be told apart from the shared one. Breaks 17 and 18 made together
+  get past both `allCalls` reads, and only `WithEngineTests` catches the pair, as *Not checked* says.
+
 ## Wiring
 
 `wiring: tidy-2` (`2806257`) changes one shared file, `ConjugationServiceTests.swift`:
