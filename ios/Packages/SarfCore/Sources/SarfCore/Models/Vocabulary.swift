@@ -28,7 +28,7 @@ extension Tense {
     /// only exists for "you" and has 6.
     ///
     /// Used by: ConjugationService, every engine, the Tables screen, the quiz's Full
-    /// table peek (QuizPeekModel).
+    /// table peek (QuizPeekModel), the parse card's rows and readings.
     public var slots: [PronounSlot] {
         switch self {
         case .madi, .mudari:
