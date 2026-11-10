@@ -95,8 +95,9 @@ asked in that shape.
   yet". *Named exception to rule 5; the reason is the empty state, not the set.*
 - Each chip keeps its halves in **fixed slots**, English or numeral first, Arabic after, each isolated — the rule that stops
   `I` + `الثلاثي المجرد` rendering as `الثلاثي المجرد I`.
-- Chips within a row are **shuffled**; selection and grading are by **value key**, never by position (architecture invariant —
-  `ARCHITECTURE.md` §9).
+- Chips within a row keep **their axis's order** (Form I II III…, Tense māḍī · muḍāriʿ · amr); only the doer row is
+  **shuffled** (owner, 2026-11-09). Selection and grading are by **value key**, never by position (architecture
+  invariant — `ARCHITECTURE.md` §9).
 - **Rows with `select: 'many'` show a tick box from the first render** and carry *select all that apply* on the label. That is
   a property of the axis, never of the draw, so it leaks nothing (D-60, D-70, D-74).
 - The **other three quiz types keep `AnswerOption`** exactly as before — one question, one stack, 60pt minimum. `Match the

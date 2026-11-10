@@ -7,6 +7,15 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-09 — Wave 2 questions answered
+
+- **You answered every open question** here, instead of reading the pages (ledger D8–D20). Three change what was
+  built: a repeat is now keyed on the word shown, `grade()` stops on an answer the screen can't make, and the يءس
+  hamza gets fixed in both engines. Those go into Wave 3.
+- **Doc edits:** the spec's chip-order line; the Form V count in `KNOWN_CONJUGATION_ERRORS.md` (42, not 28);
+  muḍāʿaf's noun copies are now an accepted trade-off.
+- **`main` moved to `max`**, at your word. The walkthroughs come later.
+
 ## 2026-11-07 (evening) — Wave 2 into `max`
 
 - **Thirteen units merged**, each written, checked with deliberate breaks, and fixed until its checker passed it. Two

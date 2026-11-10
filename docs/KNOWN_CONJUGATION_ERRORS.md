@@ -293,8 +293,8 @@ at index 0 (skipped by the same function), Forms III and IV have no shadda in
 that position, and the muḍāriʿ majhūl (`يُتَفَعَّلُ`) puts the fāʾ after a
 fatḥa, not a ḍamma, so the guard never fires there either.
 
-Affected: **28 cells** — the two mithāl-wāw roots that declare Form V as
-transitive (وقع، وعد — the other 8 mithāl-wāw roots declaring Form V are
+Affected: **42 cells** — the three mithāl-wāw roots that declare Form V as
+transitive (وقع، وجه، وعد — the other mithāl-wāw roots declaring Form V are
 `trans: false`, so no majhūl chart exists to compare). The equivalent
 mithāl-yāʾ cells (`تَيَقَّنَ`) are currently *unobserved* rather than clean:
 every mithāl-yāʾ root declaring Form V today is intransitive, so the chart

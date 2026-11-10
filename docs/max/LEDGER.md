@@ -21,6 +21,19 @@ Your decisions. Every agent brief carries these.
 | D5 | An engine names sālim's tables for what it shares with sālim: `SalimGrammar.stems(for:)` and `SalimGrammar.ending(_:_:)`. It never copies them. Muḍāʿaf's copied stems switch to naming sālim's. | 2026-11-07 |
 | D6 | The Question and Answer, pool and saved-records skeletons stand as written, every default included. That settles: the Home drills port the JS as it is; the Form row shows every form in the pool, as the JS does; the iʿrāb row counts moods, not mabnī (pool 15); chips in case order (pool 18); a verb's derived nouns sit on `ConjugationService` from SarfQuiz (pool 1c); *Same setup again* saves `replay` (records 4); `endedAt` is kept (records 20). | 2026-11-07 |
 | D7 | No veto on ledger rows 1–46. | 2026-11-07 |
+| D8 | Which-form questions offer Form I as a wrong form for a root with no Form I, as the JS does (builders decision 7). `IOS_PORT_PLAN.md:447` is overruled. | 2026-11-09 |
+| D9 | A parse card's sheet lists every reading the card grades right, the drawn cell's first (builders decision 8). | 2026-11-09 |
+| D10 | A repeat is the same kind showing the same word: the word for the two prompts that show one, the cell for the other three (quiz-run decision 6, option c). So a drill never repeats a word. | 2026-11-09 |
+| D11 | A parse row is dropped for the session only where the JS gives up: 250 misses in a row (quiz-run decision 7, as built). This replaces D6's first-failed-draw default. | 2026-11-09 |
+| D12 | A setup with no question shows *Nothing — widen the selection* and turns Start off, even with a kind ticked (live-recount decision 11, as built). This replaces D6's answer for that one case. | 2026-11-09 |
+| D13 | `grade()` stops the app on a submission the screen can't make: a blank parse row, two picks on a one-pick row, a word of only spaces. | 2026-11-09 |
+| D14 | Relevance stops the app when asked to drop a row that can't be dropped (S3.3's two stops, as built). | 2026-11-09 |
+| D15 | Chips keep their axis's order; only the doer row is shuffled. The spec line (`02-quiz.md:98`) is changed to say so. | 2026-11-09 |
+| D16 | D5 covers verb stems only. Muḍāʿaf's noun templates stay written out, as an ACCEPTED TRADE-OFF. | 2026-11-09 |
+| D17 | The يءس hamza is fixed in both engines: a fatḥa hamza after a long ī sits on a yāʾ seat (اِيئَسْ, إِيئَاس). | 2026-11-09 |
+| D18 | `main` moves to `max` now; the walkthroughs happen later, and nothing waits on them. | 2026-11-09 |
+| D19 | Lafīf gets one chip when it ships, as Swift's single `lafif` group has it. | 2026-11-09 |
+| D20 | Everything else on the three Wave 2 skeleton pages and the Wave 2 cards stands as built: no veto on rows 47–92. | 2026-11-09 |
 
 ## Choices
 
