@@ -69,16 +69,11 @@ export function renderResults() {
 
   // The recap reads the embedded question, which is why a stored session could
   // reproduce this screen — the meaning is on the record, not only in memory.
-  const vocab = new Map();
-  for (const a of run.answers) {
-    if (a.question.feedback.meaning) {
-      vocab.set(a.question.identity.rootKey + a.question.identity.slot, a.question.feedback.meaning);
-    }
-  }
-  if (vocab.size) {
+  const vocab = vocabularyOf(run.answers);
+  if (vocab.length) {
     const list = el('<div class="review"></div>');
-    for (const meaning of vocab.values()) {
-      list.append(el(`<div class="item vocab">“${meaning}”</div>`));
+    for (const { word, meaning } of vocab) {
+      list.append(el(`<div class="item vocab"><span class="ar" lang="ar">${word}</span> “${meaning}”</div>`));
     }
     app.append(el('<div class="section-label">Vocab from this quiz</div>'), list);
   }
@@ -104,4 +99,53 @@ export function renderResults() {
   const home = el('<button class="btn ghost">Back to home</button>');
   home.onclick = () => onExit();
   app.append(home);
+}
+
+/**
+ * The word a question was about, as Results writes it. A question has no word
+ * field: the word is on the card when the card shows it, and is the answer when
+ * the card describes it — the right option, with its particle (لَمْ يُعَلِّمَا),
+ * or the accepted spelling.
+ *
+ * Used by: vocabularyOf, below.
+ */
+export function wordOf(question) {
+  const { prompt, response } = question;
+  switch (prompt.kind) {
+    case 'word':
+    case 'derivedWord':
+      return prompt.text;
+    case 'spec':
+      return response.accepted[0];
+    case 'meaning':
+    case 'derivedRequest': {
+      const right = response.options.filter((o) => response.correct.includes(o.valueKey));
+      if (right.length !== 1) {
+        throw new Error(`a question that describes its word has one right option, not ${right.length}`);
+      }
+      return right[0].ar;
+    }
+    default:
+      throw new Error(`no word for a ${prompt.kind} prompt`);
+  }
+}
+
+/**
+ * The session's vocabulary: one entry per root and written word, in the order
+ * first asked, each beside its meaning. So each written word is listed once and
+ * none is dropped: تَنْصُرُونَ (Form I) and تَسْتَنْصِرُونَ (Form X) are two
+ * entries, تَنْصُرُ asked as she and again as you (m) is one. A word asked again
+ * keeps its first place and takes the later meaning; a question with no meaning
+ * is left out.
+ *
+ * Used by: renderResults, the smoke test.
+ */
+export function vocabularyOf(answers) {
+  const vocab = new Map();
+  for (const a of answers) {
+    if (!a.question.feedback.meaning) continue;
+    const word = wordOf(a.question);
+    vocab.set(`${a.question.identity.rootKey} ${word}`, { word, meaning: a.question.feedback.meaning });
+  }
+  return [...vocab.values()];
 }

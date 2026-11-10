@@ -35,6 +35,7 @@ import { quizPlan, planCharts } from '../js/quiz/quiz-plan.js';
 import { SETTINGS_SPEC, contentGate } from '../js/settings/settings.js';
 import { state, resetPracticeFlow } from '../js/ui/state.js';
 import { WIZARD_STEPS } from '../js/screens/practice-wizard.js';
+import { vocabularyOf } from '../js/screens/results.js';
 import { wordPool } from '../js/quiz/word-pool.js';
 import { relevance, possibleQuestions } from '../js/quiz/relevance.js';
 import { questionStream } from '../js/quiz/quiz-run.js';
@@ -2522,6 +2523,32 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   }
   check(differed,
     'one question answered two different wrong ways can yield different tips');
+}
+
+// Results' vocabulary is keyed on the root and the word as shown, so each
+// written word is listed once and none is dropped (ledger D48): تَنْصُرُونَ (I)
+// and تَسْتَنْصِرُونَ (X) are two entries; تَنْصُرُ as she and as you (m) is one,
+// in its first place with the later reading.
+{
+  const pool = poolOf({
+    quizType: 'identify', tenses: ['mudari'], voices: ['malum'], moods: ['raf'],
+    forms: ['I', 'X'], types: ['salim'],
+  });
+  const live = relevance(pool).live;
+  const answered = (formId, slot) => {
+    const spec = { root: byRoot('نصر'), formId, tense: 'mudari', voice: 'malum', mood: 'raf' };
+    const q = parseQuestion({ ...pool, draw: () => ({ spec, slot, word: conjugateSpec(spec, slot) }) }, live);
+    return grade(q, Object.fromEntries(q.response.axes.map((r) => [r.axis, [...r.correct]])));
+  };
+  const youMen = answered('I', '2mp');
+  const youMenSeek = answered('X', '2mp');
+  const she = answered('I', '3fs');
+  const you = answered('I', '2ms');
+  const vocab = vocabularyOf([youMen, youMenSeek, she, you]);
+  check(vocab.map((v) => v.word).join(' ') === 'تَنْصُرُونَ تَسْتَنْصِرُونَ تَنْصُرُ',
+    `the vocabulary lists each written word once, another form its own — ${vocab.map((v) => v.word).join(' ')}`);
+  check(vocab[2].meaning === you.question.feedback.meaning && she.question.prompt.text === you.question.prompt.text,
+    'the same word asked again keeps its first place and takes the later meaning');
 }
 
 console.log(`\nTOTAL: ${pass} passed, ${fail} failed`);
