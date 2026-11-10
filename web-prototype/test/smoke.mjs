@@ -721,6 +721,73 @@ check(availableCharts(qala, 'I').length === 9,
     'a parse row that declares neither pick throws, rather than be judged one way or the other');
 }
 
+// A word written alike in two tenses marks BOTH tenses correct, and the Tense
+// row stays one-pick, so either chip alone answers it: تَكَاتَبُوا (كتب VI) is
+// past هُمْ and command أَنْتُمْ. Only tenses the card offers count, in any chart
+// of theirs the pool holds. The doer row names every reading's pronoun, so it
+// wants هُمْ and أَنْتُمْ both.
+{
+  const pastAndCommand = poolOf({
+    quizType: 'identify', tenses: ['madi', 'amr'], voices: ['malum'], moods: ['raf'], forms: ['VI'], types: ['salim'],
+  });
+  const pastAndPresent = poolOf({
+    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum'], moods: ['raf'], forms: ['VI'], types: ['salim'],
+  });
+  const tenseAxis = axisById('tense');
+  const doerAxis = axisById('doer');
+  const drawnAs = (formId, tense, voice, mood, slot) => {
+    const spec = { root: kataba, formId, tense, voice, mood };
+    return { spec, slot, word: conjugateSpec(spec, slot) };
+  };
+  const takatabuPast = drawnAs('VI', 'madi', 'malum', null, '3mp');
+  const takatabuCommand = drawnAs('VI', 'amr', 'malum', null, '2mp');
+  const bothTenses = tenseAxis.correctKeys(pastAndCommand, takatabuPast);
+  check(takatabuPast.word === 'تَكَاتَبُوا' && takatabuCommand.word === takatabuPast.word
+    && bothTenses.join() === 'madi,amr' && tenseAxis.correctKeys(pastAndCommand, takatabuCommand).join() === 'madi,amr',
+  'تَكَاتَبُوا is past and command alike, so both tenses are correct, whichever it was drawn as');
+  check(tenseAxis.correctKeys(pastAndPresent, takatabuPast).join() === 'madi',
+    'only the tenses the card offers count: with past and present, تَكَاتَبُوا is past alone');
+  check(tenseAxis.correctKeys(pastAndCommand, drawnAs('VI', 'madi', 'malum', null, '3ms')).join() === 'madi',
+    'تَكَاتَبَ is spelt differently in the command, so it keeps the past alone');
+  // Any chart of the other tense counts: أُكْتِبَ, past passive هُوَ, is the
+  // present active manṣūb أَنَا, but not in a quiz without naṣb.
+  const ukItiba = drawnAs('IV', 'madi', 'majhul', null, '3ms');
+  const withNasb = poolOf({
+    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'],
+    moods: ['raf', 'nasb'], forms: ['IV'], types: ['salim'],
+  });
+  const rafOnly = poolOf({
+    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'],
+    moods: ['raf'], forms: ['IV'], types: ['salim'],
+  });
+  check(ukItiba.word === 'أُكْتِبَ' && tenseAxis.correctKeys(withNasb, ukItiba).join() === 'madi,mudari'
+    && tenseAxis.correctKeys(rafOnly, ukItiba).join() === 'madi',
+  'a past passive spelt as a present active manṣūb is both tenses, but only where the card has naṣb');
+  check(tenseAxis.select === 'one', 'the Tense row stays one-pick');
+
+  const tenseRow = { axis: 'tense', select: 'one', options: tenseAxis.options(pastAndCommand), correct: bothTenses };
+  const tenseCard = { response: { mode: 'parse', axes: [tenseRow] } };
+  check(grade(tenseCard, { tense: ['madi'] }).parts[0].correct && grade(tenseCard, { tense: ['amr'] }).parts[0].correct
+    && !grade(tenseCard, { tense: ['madi', 'amr'] }).parts[0].correct,
+  'either tense alone grades the Tense row right, and both at once is no answer');
+
+  // CHOICE (the doer): every reading names its pronoun, so the row wants both.
+  const doerPast = doerAxis.correctKeys(pastAndCommand, takatabuPast);
+  const doerCommand = doerAxis.correctKeys(pastAndCommand, takatabuCommand);
+  check(doerPast.join() === '3mp,2mp' && doerCommand.join() === '2mp,3mp'
+    && doerAxis.correctKeys(withNasb, ukItiba).join() === '3ms,1s',
+  'the doer row names every tense\'s pronoun: تَكَاتَبُوا is هُمْ and أَنْتُمْ, أُكْتِبَ is هُوَ and أَنَا');
+  const commandChips = doerAxis.options(pastAndCommand, takatabuCommand).map((o) => o.valueKey);
+  check(commandChips.length === 4 && commandChips.includes('3mp') && commandChips.includes('2mp'),
+    'drawn as the command, the doer row offers هُمْ, which the command has no cell for, among four chips');
+
+  const live = relevance(pastAndCommand).live;
+  const card = parseQuestion({ ...pastAndCommand, draw: () => takatabuPast }, live);
+  check(card.feedback.meaning === 'they (m, 3+) wrote to one another'
+    && card.feedback.explanation.endsWith('One written form, several readings: tense and who the doer is.'),
+  `the sheet reads the drawn cell and names the Tense row as collapsed — ${card.feedback.explanation}`);
+}
+
 // The iʿrāb row's mabnī chip — 🔒 D-75. Four cells in ten take no iʿrāb at all,
 // and before the parse card those cells simply could not be asked about.
 {

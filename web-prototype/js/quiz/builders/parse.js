@@ -131,7 +131,8 @@ function explain(spec, slot, word, rows) {
 
   // Name any row where the written form serves more than one answer, because
   // that is the lesson on this card — تَكْتُبُ is "she" and "you (m)", يُمَاسُّ
-  // is both voices, and a muḍāriʿ can spell two iʿrāb states the same way.
+  // is both voices, تَكَاتَبُوا is past and command, and a muḍāriʿ can spell two
+  // iʿrāb states the same way.
   const collapsed = rows.filter((r) => r.correct.length > 1)
     .map((r) => r.label.toLowerCase());
   const collapseLine = collapsed.length

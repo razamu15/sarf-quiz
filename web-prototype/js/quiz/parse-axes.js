@@ -60,6 +60,35 @@ const renderedSlots = (spec) => {
 };
 
 /**
+ * The cells of another tense that write this word, as {chart, slot}, in the
+ * charts the pool holds: تَكَاتَبُوا, drawn as past هُمْ, is the command's
+ * أَنْتُمْ too. Any chart of that tense counts, whatever its voice or mood:
+ * أُكْتِبَ, past passive هُوَ, is the present active manṣūb أَنَا.
+ *
+ * Used by: the tense row's correctKeys, doerSlots().
+ */
+const otherTenseCells = (pool, drawn) => pool.charts
+  .filter((chart) => chart.tense !== drawn.spec.tense)
+  .flatMap((chart) => slotsFor(chart.tense)
+    .filter((slot) => conjugate({ ...drawn.spec, ...chart }, slot) === drawn.word)
+    .map((slot) => ({ chart, slot })));
+
+/**
+ * Every pronoun this word can be: the slots of its own chart that write it,
+ * then those of another tense's chart.
+ *
+ * CHOICE: every reading the word admits names its doer, another tense's too,
+ * so تَكَاتَبُوا is هُمْ (past) and أَنْتُمْ (command), and the row wants both.
+ *
+ * Used by: the doer row's options and correctKeys.
+ */
+const doerSlots = (pool, drawn) => {
+  const rendered = renderedSlots(drawn.spec);
+  const own = [...rendered.keys()].filter((s) => rendered.get(s) === drawn.word);
+  return [...new Set([...own, ...otherTenseCells(pool, drawn).map((cell) => cell.slot)])];
+};
+
+/**
  * Does this word bear iʿrāb at all?
  *
  * INVENTS NOTHING. vocabulary.js already says the māḍī and the amr carry
@@ -104,7 +133,15 @@ export const PARSE_AXES = [
     distinctAnswers: (pool) => pool.varies.tenses.size,
     options: (pool) => [...pool.varies.tenses]
       .map((t) => chip(t, TENSE_NAMES[t], TENSE_LABELS[t].ar)),
-    correctKeys: (pool, drawn) => [drawn.spec.tense],
+    /**
+     * Every tense the card offers that writes this word. Almost always the
+     * drawn tense alone; but تَكَاتَبُوا is past هُمْ and command أَنْتُمْ, so
+     * both are right, and the row stays one-pick: either chip answers it.
+     */
+    correctKeys: (pool, drawn) => {
+      const others = otherTenseCells(pool, drawn).map((cell) => cell.chart.tense);
+      return [...pool.varies.tenses].filter((t) => t === drawn.spec.tense || others.includes(t));
+    },
   },
 
   // -- iʿrāb ----------------------------------------------------------------
@@ -178,23 +215,21 @@ export const PARSE_AXES = [
     reason: 'only one pronoun reachable',
     distinctAnswers: (pool) => pool.varies.slots.size,
     /**
-     * The slots that render this word, plus enough that do not to make a
-     * choice. Sampled rather than showing all fourteen: the row is a question,
-     * not the paradigm, and the whole chart is one tap away under *Full table*.
+     * The slots that render this word, plus enough of its chart's that do not
+     * to make a choice. Sampled rather than showing all fourteen: the row is a
+     * question, not the paradigm, and the whole chart is one tap away under
+     * *Full table*.
      */
     options: (pool, drawn) => {
       const rendered = renderedSlots(drawn.spec);
-      const correct = [...rendered.keys()].filter((s) => rendered.get(s) === drawn.word);
+      const correct = doerSlots(pool, drawn);
       const wrong = shuffle(
-        [...rendered.keys()].filter((s) => rendered.get(s) && rendered.get(s) !== drawn.word),
+        [...rendered.keys()].filter((s) => rendered.get(s) && !correct.includes(s)),
       ).slice(0, Math.max(1, 4 - correct.length));
       return shuffle([...correct, ...wrong])
         .map((s) => chip(s, PRONOUNS[s].en, PRONOUNS[s].ar));
     },
-    correctKeys: (pool, drawn) => {
-      const rendered = renderedSlots(drawn.spec);
-      return [...rendered.keys()].filter((s) => rendered.get(s) === drawn.word);
-    },
+    correctKeys: (pool, drawn) => doerSlots(pool, drawn),
     /**
      * At least one slot must render differently, or there is nothing to
      * discriminate and the row is a free point.
