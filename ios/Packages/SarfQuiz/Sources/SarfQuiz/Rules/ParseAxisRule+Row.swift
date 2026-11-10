@@ -16,6 +16,10 @@ extension ParseAxisRule {
     ///     يُكْتَبُ, from كتب I, in a pool of forms I and IV
     ///       form    I ✓ · IV ✓
     ///
+    ///     تَكَاتَبُوا, from كتب VI, drawn as past هُمْ, in a pool of the past and the command
+    ///       tense   madi ✓ · amr ✓
+    ///       doer    they (m, 3+) ✓ · you (m, 3+) ✓ and two others, shuffled
+    ///
     /// The first four offer the pool's values in case order. The doer row
     /// offers every slot spelt like the word, and enough others to make four.
     ///
@@ -43,8 +47,12 @@ extension ParseAxisRule {
             }
 
         case .tense:
+            // Every tense that writes this word is right, and the row stays one-pick:
+            // تَكَاتَبُوا is past هُمْ and command أَنْتُمْ.
+            let otherTenses = cellsOfAnotherTense(spelling: drawn, in: pool).map(\.shape.tense)
             options = Tense.allCases.filter { cells.tenses.contains($0) }.map { tense in
-                AnswerOption(key: .tense(tense), wordSpec: nil, isCorrect: tense == spec.tense, governingParticle: nil)
+                AnswerOption(key: .tense(tense), wordSpec: nil,
+                             isCorrect: tense == spec.tense || otherTenses.contains(tense), governingParticle: nil)
             }
 
         case .mood:
@@ -90,9 +98,14 @@ extension ParseAxisRule {
             let words = spec.tense.slots.map { slot in
                 (slot: slot, word: pool.conjugation.conjugate(spec, slot: slot))
             }
-            let rightSlots = words.filter { $0.word == drawn.word }.map(\.slot)
+            var rightSlots = words.filter { $0.word == drawn.word }.map(\.slot)
+            // CHOICE: every reading the word admits names its doer, another tense's too, so
+            // تَكَاتَبُوا is هُمْ (past) and أَنْتُمْ (command), and the row wants both.
+            for cell in cellsOfAnotherTense(spelling: drawn, in: pool) where !rightSlots.contains(cell.slot) {
+                rightSlots.append(cell.slot)
+            }
             // Sampled, not all fourteen: the row is a question, and the whole chart is one tap away.
-            let wrongSlots = words.filter { $0.word != nil && $0.word != drawn.word }.map(\.slot)
+            let wrongSlots = words.filter { $0.word != nil && !rightSlots.contains($0.slot) }.map(\.slot)
                 .shuffled(using: &random)
                 .prefix(max(1, 4 - rightSlots.count))
             options = (rightSlots + wrongSlots).shuffled(using: &random).map { slot in
@@ -103,4 +116,23 @@ extension ParseAxisRule {
 
         return AxisRow(axis: axis, selectionRule: selectionRule, options: options)
     }
+}
+
+/// The cells of another tense that write this word, in the charts the pool
+/// holds: تَكَاتَبُوا, drawn as past هُمْ, is the command's أَنْتُمْ too. Any chart
+/// of that tense counts, whatever its voice or mood: أُكْتِبَ, past passive هُوَ,
+/// is the present active manṣūb أَنَا.
+///
+/// Used by: row(for:in:using:), for the Tense and doer rows.
+private func cellsOfAnotherTense(spelling drawn: DrawnWord, in pool: WordPool)
+    -> [(shape: ChartShape, slot: PronounSlot)] {
+    let spec = drawn.conjugationSpec
+    var cells: [(shape: ChartShape, slot: PronounSlot)] = []
+    for shape in pool.charts where shape.tense != spec.tense {
+        let cellSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+        for slot in shape.tense.slots where pool.conjugation.conjugate(cellSpec, slot: slot) == drawn.word {
+            cells.append((shape: shape, slot: slot))
+        }
+    }
+    return cells
 }

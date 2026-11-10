@@ -12,7 +12,8 @@ private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>)
              verbTypes: [.salim], length: .fixed(10))
 }
 
-/// The six standard plans, and one whose verbs spell both voices alike.
+/// The six standard plans, one whose verbs spell both voices alike, and the
+/// past and the command in Forms V and VI, where تَكَاتَبُوا is both.
 ///
 /// Used by: the tests below.
 private let plans: [QuizPlan] = [
@@ -24,6 +25,8 @@ private let plans: [QuizPlan] = [
     soundPlan(tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm]),
     QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb],
              forms: [.i, .iii], verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], length: .fixed(10)),
+    QuizPlan(quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.v, .vi],
+             verbTypes: [.salim], length: .fixed(10)),
 ]
 
 @Suite("Parse rows for every drawn word")
@@ -88,7 +91,7 @@ struct ParseAxisRuleRowPropertyTests {
     }
 
     /// Form and Tense: the pool's values in case order, and the word's own is
-    /// the one right chip. No two forms of these pools spell a cell alike.
+    /// right. No two forms of these pools spell a cell alike, so it is the Form row's one.
     @Test func formAndTenseOfferThePoolsValuesAndTheWordsOwnIsRight() throws {
         for draw in draws {
             let spec = draw.drawn.conjugationSpec
@@ -97,8 +100,29 @@ struct ParseAxisRuleRowPropertyTests {
             #expect(form.correctKeys == [.form(spec.form)])
             let tense = try row(.tense, of: draw.rows)
             #expect(tense.options.map(\.key) == Tense.allCases.filter(draw.cells.tenses.contains).map { .tense($0) })
-            #expect(tense.correctKeys == [.tense(spec.tense)])
+            #expect(tense.correctKeys.contains(.tense(spec.tense)))
         }
+    }
+
+    /// The Tense row's right chips are exactly the tenses offered that spell the
+    /// word in a chart of the pool, in any slot: تَكَاتَبُوا is past and command.
+    @Test func theTenseRowsRightChipsAreTheTensesThatSpellTheWord() throws {
+        var twoTenses = 0
+        for draw in draws {
+            let spec = draw.drawn.conjugationSpec
+            let tense = try row(.tense, of: draw.rows)
+            let speltAlike = tense.options.map(\.key).filter { key in
+                guard case .tense(let offered) = key else { return false }
+                return draw.pool.charts.contains { shape in
+                    let table = conjugation.fullTable(ConjugationSpec(root: spec.root, form: spec.form, shape: shape))
+                    return shape.tense == offered && table?.values.contains(draw.drawn.word) == true
+                }
+            }
+            #expect(tense.correctKeys == speltAlike, "\(draw.drawn.word)")
+            if tense.correctKeys.count > 1 { twoTenses += 1 }
+        }
+        // تَكَاتَبُوا-shaped words are among the draws.
+        #expect(twoTenses > 0)
     }
 
     /// Iʿrāb: mabnī for a māḍī, an amr and nūn al-niswa, and only for them. A
@@ -128,14 +152,20 @@ struct ParseAxisRuleRowPropertyTests {
         }
     }
 
-    /// The doer's right chips are exactly the slots whose word in the full chart
-    /// is the drawn word, and every wrong chip is a slot with another word.
+    /// The doer's right chips are exactly the slots whose word in the full chart,
+    /// or in a chart of another tense the pool holds, is the drawn word, and
+    /// every wrong chip is a slot of the drawn chart with another word.
     @Test func theDoersRightChipsAreExactlyTheSlotsSpeltLikeTheWord() throws {
         for draw in draws {
-            let table = try #require(conjugation.fullTable(draw.drawn.conjugationSpec))
+            let spec = draw.drawn.conjugationSpec
+            let table = try #require(conjugation.fullTable(spec))
             let doer = try row(.doer, of: draw.rows)
-            let spelledAlike = table.filter { $0.value == draw.drawn.word }.map { OptionKey.pronounSlot($0.key) }
-            #expect(Set(doer.correctKeys) == Set(spelledAlike), "\(draw.drawn.word)")
+            var spelledAlike = Set(table.filter { $0.value == draw.drawn.word }.map { OptionKey.pronounSlot($0.key) })
+            for shape in draw.pool.charts where shape.tense != spec.tense {
+                let other = conjugation.fullTable(ConjugationSpec(root: spec.root, form: spec.form, shape: shape)) ?? [:]
+                spelledAlike.formUnion(other.filter { $0.value == draw.drawn.word }.map { OptionKey.pronounSlot($0.key) })
+            }
+            #expect(Set(doer.correctKeys) == spelledAlike, "\(draw.drawn.word)")
             for option in doer.options where !option.isCorrect {
                 guard case .pronounSlot(let slot) = option.key else { continue }
                 let word = try #require(table[slot], "\(draw.drawn.word): a wrong chip with no word")

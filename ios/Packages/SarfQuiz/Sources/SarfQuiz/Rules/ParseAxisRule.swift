@@ -42,6 +42,7 @@ extension ParseAxisRule {
             axis: .form, selectionRule: .one,
             liveRule: .whileChartCellsVary(.forms, reason: "only one form selected"),
             drawRequirement: nil),
+        // One, though تَكَاتَبُوا is past and command alike: either chip answers it.
         ParseAxisRule(
             axis: .tense, selectionRule: .one,
             liveRule: .whileChartCellsVary(.tenses, reason: "only one tense selected"),

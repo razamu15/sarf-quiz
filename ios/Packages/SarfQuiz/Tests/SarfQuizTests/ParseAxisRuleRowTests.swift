@@ -36,6 +36,18 @@ private let formsIAndIV = QuizPlan(
 private let formsIAndII = QuizPlan(
     quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .ii],
     verbTypes: [.salim], length: .fixed(10))
+/// The past and the command in Form VI, where تَكَاتَبُوا is both. Used by: the tests below.
+private let pastAndCommandVI = QuizPlan(
+    quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.vi],
+    verbTypes: [.salim], length: .fixed(10))
+/// Form IV's past and present, both voices, rafʿ and naṣb: أُكْتِبَ is both. Used by: the tests below.
+private let formIVWithNasb = QuizPlan(
+    quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb], forms: [.iv],
+    verbTypes: [.salim], length: .fixed(10))
+/// The same with rafʿ alone, where it is past alone. Used by: the tests below.
+private let formIVRafOnly = QuizPlan(
+    quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.iv],
+    verbTypes: [.salim], length: .fixed(10))
 
 @Suite("Parse rows for one word")
 struct ParseAxisRuleRowTests {
@@ -142,6 +154,30 @@ struct ParseAxisRuleRowTests {
         let oneTense = try row(.tense, for: unsur, in: pool(amrOnly))
         #expect(oneTense.options.map(\.key) == [.tense(.amr)])
         #expect(oneTense.correctKeys == [.tense(.amr)])
+    }
+
+    /// تَكَاتَبُوا is past هُمْ and command أَنْتُمْ, so both chips are right,
+    /// whichever it was drawn as, and the row stays one-pick. تَكَاتَبَ is spelt
+    /// differently in the command, so it keeps its own.
+    @Test func aWordWrittenAlikeInTwoTensesIsBothTenses() throws {
+        let both = pool(pastAndCommandVI)
+        for (tense, slot) in [(Tense.madi, PronounSlot.p3mp), (.amr, .p2mp)] {
+            let row = try row(.tense, for: try drawn("كتب", .vi, tense, .malum, nil, slot), in: both)
+            #expect(row.selectionRule == .one)
+            #expect(row.correctKeys == [.tense(.madi), .tense(.amr)], "drawn as \(tense)")
+        }
+        let takataba = try drawn("كتب", .vi, .madi, .malum, nil, .p3ms)
+        #expect(try row(.tense, for: takataba, in: both).correctKeys == [.tense(.madi)])
+    }
+
+    /// Only a chart the card offers counts, whatever its voice or mood: أُكْتِبَ,
+    /// past passive هُوَ, is the present active manṣūb أَنَا, so it is both tenses
+    /// where naṣb is in, and past alone where it isn't.
+    @Test func anotherTenseCountsInAnyChartThePoolHolds() throws {
+        let ukItiba = try drawn("كتب", .iv, .madi, .majhul, nil, .p3ms)
+        #expect(ukItiba.word == "أُكْتِبَ")
+        #expect(try row(.tense, for: ukItiba, in: pool(formIVWithNasb)).correctKeys == [.tense(.madi), .tense(.mudari)])
+        #expect(try row(.tense, for: ukItiba, in: pool(formIVRafOnly)).correctKeys == [.tense(.madi)])
     }
 
     // MARK: Iʿrāb
@@ -256,6 +292,24 @@ struct ParseAxisRuleRowTests {
             for seed in UInt64(0)..<10 {
                 let doer = try row(.doer, for: word, in: every, seed: seed)
                 #expect(Set(doer.correctKeys) == Set(right.map { OptionKey.pronounSlot($0) }), "\(word.word)")
+            }
+        }
+    }
+
+    /// The doer row names every tense's pronoun: تَكَاتَبُوا is هُمْ and أَنْتُمْ,
+    /// whichever it was drawn as, and أُكْتِبَ is هُوَ and أَنَا. Drawn as the
+    /// command, the row offers هُمْ, which the command has no cell for.
+    @Test func theDoerRowNamesEveryTensesPronoun() throws {
+        let cases: [(DrawnWord, WordPool, Set<PronounSlot>)] = [
+            (try drawn("كتب", .vi, .madi, .malum, nil, .p3mp), pool(pastAndCommandVI), [.p3mp, .p2mp]),
+            (try drawn("كتب", .vi, .amr, .malum, nil, .p2mp), pool(pastAndCommandVI), [.p2mp, .p3mp]),
+            (try drawn("كتب", .iv, .madi, .majhul, nil, .p3ms), pool(formIVWithNasb), [.p3ms, .p1s]),
+        ]
+        for (word, wordPool, right) in cases {
+            for seed in UInt64(0)..<10 {
+                let doer = try row(.doer, for: word, in: wordPool, seed: seed)
+                #expect(Set(doer.correctKeys) == Set(right.map { OptionKey.pronounSlot($0) }), "\(word.word)")
+                #expect(doer.options.count == 4, "\(word.word)")
             }
         }
     }
