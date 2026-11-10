@@ -212,6 +212,82 @@ made separately: the six parity tests and `everyCellMatchesTheCorpus` compare ev
 
 ## Checker found
 
+### Recheck 2, at `e9bc475` (final)
+
+*`git status --short` was empty before the first break and is empty after the last. Scratch:
+`$TMPDIR/sprint-r3b-checker/r2/`.*
+
+**Verdict: it merges.** Both recheck-1 findings are fixed. N3 now fails smoke, and so does each half of it, on the
+row the card names. I made 18 breaks across both engines and the three generated files, and every one fails a test.
+No new finding. Two of the three fix rounds were used (ledger D4).
+
+**Every finding, final state.**
+
+| # | from | how bad | what | final state |
+|---|---|---|---|---|
+| 1 | first pass | medium | The kasra row in smoke.mjs (`3370e17`). K7 below re-makes J8 and it still fails. | **fixed** |
+| 2 | first pass | low | The JS `Called by:` contradicted itself (`7a56298`). | **fixed** |
+| 3 | first pass | low | The card's "Between commits" line. | **fixed** |
+| 4 | recheck 1 | medium | N3 passed every JS check. Two smoke checks are in (`1e954c4`): `seatHamzas('يَجِيءُ')` and `seatHamzas('يَجِيءَ')` stay bare, the inputs of Swift's two last-letter tests. N3 re-made (K2): 507 passed, 2 failed. Its ḍamma half (K3) fails the يَجِيءُ check, its fatḥa half (K4) the يَجِيءَ one. | **fixed** |
+| 5 | recheck 1 | low | The JS header now says the three conjugators call the pass on every word and derived noun they build, and that in mithāl and nāqiṣ it changes only يءس and أدي (`5fec71d`, doc lines only). `grep seatHamzas` agrees: `mahmuz-conjugator.js:117, :140`, `mithal-conjugator.js:215, :234`, `naqis-conjugator.js:372, :391`, none behind a root check. The only lexicon roots with a hamza radical are the 15 mahmūz ones, يءس and أدي. | **fixed** |
+
+**Breaks, recheck 2.** Each was made alone, run, then copied back from a saved original, and `git status` was checked
+empty each time. Every JS break was also run through `export-content --check` and all five `dump-*.mjs --check`.
+
+| # | break | caught by |
+|---|---|---|
+| K1 | JS `keepsYaSeat = false` (the fix undone, re-made) | smoke: اِيئَسْ، إِيئَاس، the ḍamma and the kasra checks (505 passed, 4 failed); `export-content --check`, `dump-derived-nouns-as-if-in-form --check` |
+| K2 | JS N3 re-made: a last hamza with a ḍamma or fatḥa ending keeps ئ | smoke: يَجِيءُ and يَجِيءَ (507 passed, 2 failed). **Caught now.** |
+| K3 | JS N3, the ḍamma ending only | smoke: يَجِيءُ |
+| K4 | JS N3, the fatḥa ending only | smoke: يَجِيءَ |
+| K5 | JS a last hamza with no ending keeps ئ (`\|\| own === ''`) | smoke: تَبْرِيء; both `--check` |
+| K6 | JS `CARRIER_SHAPE` draws ئ on ى, so the drop never fires after ī | smoke: تَبْرِيء، يَجِيءُ، يَجِيءَ; both `--check` |
+| K7 | JS J8 re-made: a kasra hamza inside the word drops | smoke: the kasra check |
+| K8 | JS a ḍamma hamza inside the word drops | smoke: the ḍamma check |
+| K9 | JS off by one: `keepsYaSeat` reads `i < parts.length - 2` | smoke: اِيئَسْ and the kasra check; `export-content --check` |
+| T1 | Swift `keepsYaSeat = false` (re-made) | `aHamzaInsideTheWordKeepsItsYaSeatAfterALongI`, `aDammaOrKasraHamzaKeepsItsYaSeatAfterALongI`, `everyMithalRootFormMatchesTheCorpus`, `everyCellMatchesTheCorpus`, `everyChartWordIsAlreadySeated`, `everyDerivedNounIsAlreadySeated`, `theMithalAuditIsWhatTheEngineMakes`, `aTypeOnItsEngineGivesTheMadeUpRootsNoun`, `theEngineTriedAnswersItsGroupAndNothingElseChanges` |
+| T2 | Swift N3 re-made | `aCarrierThatRepeatsTheLongVowelIsDropped`, `aLastHamzaAfterALongIIsBare` |
+| T3 | Swift a last hamza with no ending keeps ئ (`\|\| own == .unmarked`) | `aLastHamzaAfterALongIIsBare`, `everyMahmuzRootFormMatchesTheCorpus`, `everyCellMatchesTheCorpus`, `everyDerivedNounIsAlreadySeated`, `theMahmuzAuditIsWhatTheEngineMakes`, `aTypeOnItsEngineGivesTheMadeUpRootsNoun`, `theEngineTriedAnswersItsGroupAndNothingElseChanges` |
+| T4 | Swift `carrierShape` draws ئ on ى | `aCarrierThatRepeatsTheLongVowelIsDropped`, `aLastHamzaAfterALongIIsBare`, mahmūz parity and audit, `everyCellMatchesTheCorpus`, `everyDerivedNounIsAlreadySeated`, `aTypeOnItsEngineGivesTheMadeUpRootsNoun`, `theEngineTriedAnswersItsGroupAndNothingElseChanges` |
+| T5 | Swift off by one: `index < parts.count - 2` | `aHamzaInsideTheWordKeepsItsYaSeatAfterALongI`, `aDammaOrKasraHamzaKeepsItsYaSeatAfterALongI`, mithāl parity and audit, `everyCellMatchesTheCorpus`, `everyChartWordIsAlreadySeated`, `theEngineTriedAnswersItsGroupAndNothingElseChanges` |
+| T6 | Swift a ḍamma hamza inside the word drops | `aDammaOrKasraHamzaKeepsItsYaSeatAfterALongI` |
+| E1 | corpus: the 2fp command back to اِيءَسْنَ | `everyMithalRootFormMatchesTheCorpus`, `everyCellMatchesTheCorpus`, `everyChartWordIsAlreadySeated`, `theEngineTriedAnswersItsGroupAndNothingElseChanges`; `export-content --check` |
+| E2 | as-if fixture: the X masdar back to اِسْتِيءَاس | `aTypeOnItsEngineGivesTheMadeUpRootsNoun`; `dump-derived-nouns-as-if-in-form --check` |
+| E3 | mithāl audit: the full chart's 2mp command (`:696` only) back to اِيءَسُوا | `theMithalAuditIsWhatTheEngineMakes` |
+
+18 breaks: 18 caught.
+
+**The gates, re-run at `e9bc475`.**
+
+- JS smoke: **509 passed, 0 failed** (v1-parity 112). `export-content.mjs --check`: up to date (`sha256:893a17…`).
+  All five `dump-*.mjs --check`: up to date.
+- Parity snapshot, from a fresh `git archive 5e54cc3`: 76,616 lines on each side. The diff is exactly the card's
+  eight lines, with the meanings unchanged. It is byte-identical to my recheck-1 dump of the head.
+- Corpus and as-if fixture, value by value against the base: 8 values and 2, the card's. `roots.json` and
+  `web-prototype/data` are unchanged.
+- SarfCore: **463 tests in 91 suites** passed, 1 known issue. All six "against the corpus" suites,
+  `everyCellMatchesTheCorpus` and the six audit tests pass. SarfQuiz: **451 tests in 71 suites**, 1 known issue. App
+  (`agent-app-test.sh`): **523 tests in 79 suites**, `TEST SUCCEEDED`. Chart audits (`AWZAN_WRITE_AUDIT=1`): 16 tests
+  in 6 suites, nothing rewritten.
+- `unit-files.sh <worktree> 5e54cc3`: the brief's five files and the card in the unit's commits, `golden-corpus.json`
+  and `derived-nouns-as-if-in-form.json` in `wiring: r3b`. Fix round 2's commits touch one file each: `1e954c4`
+  smoke.mjs, `5fec71d` the JS header, `e9bc475` the card. No Swift file changed after the first pass.
+- The card matches the diff: smoke at 509, the line counts 173, 2175, 214, 249 and 1186, and the line references I
+  checked (`smoke.mjs:1357–1375, :1362`, `HamzaSeatingTests.swift:123, :137, :138, :144`, the audit's six hunks). The
+  writer left *Checker found* untouched.
+
+**Checklist, recheck 2** (fix round 2's lines): 19 and 20 (the header's `Called by:` now matches the code and
+Swift's `Used by:`, with no history), 21 (the new smoke comment is one line), 25 (18 of 18 caught), 27 and 28 (one
+file per commit, all on the list). Nothing found.
+
+**Questions for the owner**, two left:
+
+1. *Needs the owner* 1, how far D17 reaches: wider (built) or fatḥa only. Recommend wider. Neither moves a cell
+   today.
+2. *Needs the owner* 2, the līn yāʾ: keep يَيْأَسُ on an alif. Recommend keeping the alif.
+
+Recheck 1's question 3 (another fix round, or merge now) is answered: fix round 2 ran.
+
 ### Recheck 1, at `468dc89`
 
 *`git status --short` was empty before the first break and is empty after the last. Scratch:
@@ -227,8 +303,8 @@ word (finding 4).
 | 1 | medium | `smoke.mjs:1366–1367` | The kasra row is in: `seatHamzas('مَجِيءِهِ')` → `مَجِيئِهِ`, the Swift test's input (`3370e17`). J8 re-made now fails it: 506 passed, 1 failed, "and so does a kasra one — got مَجِيءِهِ". | **fixed** |
 | 2 | low | `hamza-seating.js:17–21` | `Called by:` names all three conjugators, and the `FUTURE FIX` is gone (`7a56298`, doc lines only). `grep seatHamzas` finds exactly those three callers, each from `conjugate()` and `derivedNoun()`. The owner's question 3 is answered by the fix; it was my recommendation. | **fixed** |
 | 3 | low | the card, *Proof*, "Between commits" | It now says smoke is green at `045df49`, and that `export-content --check` and `dump-derived-nouns-as-if-in-form --check` say *Regenerate*. | **fixed** |
-| 4 | medium | `smoke.mjs:1368–1370` | **Gate 2: a break nothing catches.** The JS pins only a last hamza with no vowel after a long ī (تَبْرِيء). Break N3 keeps ئ on a last hamza with a ḍamma or fatḥa ending. It leaves smoke at 507 passed and every `--check` up to date. Swift fails it twice: يَجِيءُ in `aCarrierThatRepeatsTheLongVowelIsDropped`, and يَجِيءَ in `aLastHamzaAfterALongIIsBare`. So the twins can drift on this row. يَجِيءُ is the card's own example of the rule. Fix: one smoke check, `seatHamzas('يَجِيءُ')` → `يَجِيءُ`, beside تَبْرِيء, and `يَجِيءَ` too if you want both of Swift's rows. Owner question 1 doesn't affect it, because both readings leave a last hamza bare. | **open** |
-| 5 | low | `hamza-seating.js:18–19` | "the last two for their roots with a hamza radical" reads as if mithāl and nāqiṣ call the pass only for يءس and أدي. They call it on every word (`mithal-conjugator.js:215, :234`, `naqis-conjugator.js:372, :391`), and it changes only those roots' words. Swift's header says "on every word and derived noun they build". Optional: fold the wording into the fix round. | open (optional) |
+| 4 | medium | `smoke.mjs:1368–1370` | **Gate 2: a break nothing catches.** The JS pins only a last hamza with no vowel after a long ī (تَبْرِيء). Break N3 keeps ئ on a last hamza with a ḍamma or fatḥa ending. It leaves smoke at 507 passed and every `--check` up to date. Swift fails it twice: يَجِيءُ in `aCarrierThatRepeatsTheLongVowelIsDropped`, and يَجِيءَ in `aLastHamzaAfterALongIIsBare`. So the twins can drift on this row. يَجِيءُ is the card's own example of the rule. Fix: one smoke check, `seatHamzas('يَجِيءُ')` → `يَجِيءُ`, beside تَبْرِيء, and `يَجِيءَ` too if you want both of Swift's rows. Owner question 1 doesn't affect it, because both readings leave a last hamza bare. | fixed (recheck 2) |
+| 5 | low | `hamza-seating.js:18–19` | "the last two for their roots with a hamza radical" reads as if mithāl and nāqiṣ call the pass only for يءس and أدي. They call it on every word (`mithal-conjugator.js:215, :234`, `naqis-conjugator.js:372, :391`), and it changes only those roots' words. Swift's header says "on every word and derived noun they build". Optional: fold the wording into the fix round. | fixed (recheck 2) |
 
 **Breaks, recheck 1.** Each was made alone, run, and then copied back from a saved original, and each time the diff
 was checked to be empty.
