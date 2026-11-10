@@ -14,7 +14,8 @@
    - *Side note:* جاء is the root that would bring يَجِيئُونَ. It is ajwaf, and ajwaf doesn't run this pass today.
    - **Recommend: keep the wider reading.** Either way it is a one-line change, and parity is unaffected. Both
      test suites now pin both rows (smoke.mjs gained the kasra one in fix round 1). On "fatḥa only", those two
-     checks in each suite flip.
+     checks in each suite flip. The last-letter rows (يَجِيءُ، يَجِيءَ، تَبْرِيء) stay as they are: both readings
+     leave a last hamza bare.
 2. **The sākin yāʾ: يَيْأَسُ stays on an alif.** That yāʾ has a sukūn on it, so it is a consonant (a *līn* letter),
    not a long ī. D17 doesn't reach it, and `smoke.mjs` pins it ("يَيْأَسُ, not يَيْئَسُ"). Some handouts follow the
    textbook line "a fatḥa hamza after any sākin yāʾ goes on a yāʾ" (هَيْئَة). They would write يَيْئَسُ، أَيْئَسَ،
@@ -25,9 +26,10 @@
    It holds the same two masdars, so `dump-derived-nouns-as-if-in-form.mjs --check` went stale. I regenerated it in
    the `wiring:` commit with the corpus.
 4. **The JS header's `Called by:` line: fixed in fix round 1, the checker's recommendation** (its question 3). It
-   now names all three callers, and the `FUTURE FIX, stale callers` is gone (`7a56298`, doc lines only). Say
-   "revert" if you'd rather keep the `FUTURE FIX` for later.
-5. **For the merge, nothing to decide:** the smoke count is now **507** (502 at the base), and `CLAUDE.md` and
+   now names all three callers, and the `FUTURE FIX, stale callers` is gone (`7a56298`, doc lines only). Fix round 2
+   reworded it to say they call the pass on every word they build, as Swift's header does (`5fec71d`). Say "revert"
+   if you'd rather keep the `FUTURE FIX` for later.
+5. **For the merge, nothing to decide:** the smoke count is now **509** (502 at the base), and `CLAUDE.md` and
    `docs/max/BRIEF.md` say 502. They are shared docs, so I left them. `KNOWN_CONJUGATION_ERRORS.md` doesn't name
    these cells (§1.1 lists only يَئِسَ، يَيْأَسُ، يَائِس), so it is unchanged.
 
@@ -69,8 +71,8 @@ From r3a: `HamzaSeating.seatHamzas(_:)` and its tests. From r4: `MithalConjugato
 
 | file | owns | used by |
 |---|---|---|
-| `web-prototype/js/conjugation/hamza-seating.js` (165 → 172) | `isFinal` and `keepsYaSeat` in rule 2 (`:153`, `:162–165`, `CHOICE:`); rule 2's header lines; the header's `Called by:`, now all three callers (`:17–21`) | the three JS conjugators |
-| `web-prototype/test/smoke.mjs` (2156 → 2170) | five checks in the يءس block (`:1357–1370`): اِيئَسْ, إِيئَاس, a ḍamma and a kasra hamza (`CHOICE:`), and the last-letter control تَبْرِيء | `node test/smoke.mjs` |
+| `web-prototype/js/conjugation/hamza-seating.js` (165 → 173) | `isFinal` and `keepsYaSeat` in rule 2 (`:154`, `:163–166`, `CHOICE:`); rule 2's header lines; the header's `Called by:`, now all three callers, on every word they build (`:17–22`) | the three JS conjugators |
+| `web-prototype/test/smoke.mjs` (2156 → 2175) | seven checks in the يءس block (`:1357–1375`): اِيئَسْ, إِيئَاس, a ḍamma and a kasra hamza (`CHOICE:`), and three last-letter controls: تَبْرِيء, يَجِيءُ and يَجِيءَ | `node test/smoke.mjs` |
 | `ios/Packages/SarfCore/Sources/SarfCore/Conjugation/Engines/HamzaSeating.swift` (210 → 214) | the same `isLast` and `keepsYaSeat` (`:58`, `:70–73`, `CHOICE:`) | the three Swift conjugators |
 | `ios/Packages/SarfCore/Tests/SarfCoreTests/HamzaSeatingTests.swift` (219 → 249) | three tests in *a long vowel in front*: the eight words and خَطِيئَة (`:123`), ḍamma and kasra (`:138`, `CHOICE:`), three last-letter ones (`:144`) | `swift test` |
 | `docs/audit/mithal-charts.md` (1186 → 1186) | regenerated: 16 lines, the eight cells in both sections | you |
@@ -80,14 +82,15 @@ From r3a: `HamzaSeating.seatHamzas(_:)` and its tests. From r4: `MithalConjugato
 
 ## Read these first
 
-1. **`seatHamzas`, rule 2** (`hamza-seating.js:159–165`, `HamzaSeating.swift:68–73`). Three lines in each: the
+1. **`seatHamzas`, rule 2** (`hamza-seating.js:160–166`, `HamzaSeating.swift:68–73`). Three lines in each: the
    `CHOICE:` and `keepsYaSeat`.
-2. **`isFinal` / `isLast`** (`hamza-seating.js:153`, `HamzaSeating.swift:58`). Named once now, because rule 1's
+2. **`isFinal` / `isLast`** (`hamza-seating.js:154`, `HamzaSeating.swift:58`). Named once now, because rule 1's
    "the last letter's ending gets no vote" and the new drop both read it.
 3. **`LongVowelInFrontTests`** (`HamzaSeatingTests.swift:92–149`). The eight words, the ḍamma and kasra rows, and the
    last-letter rows. Each expected word was checked against the JS `seatHamzas` by script.
-4. **The يءس block in smoke.mjs** (`:1340–1371`). The new checks sit beside the existing يَيْأَسُ control. The ḍamma
-   and kasra rows are the same two inputs the Swift tests use, so the twins pin the same rule.
+4. **The يءس block in smoke.mjs** (`:1340–1376`). The new checks sit beside the existing يَيْأَسُ control. The ḍamma
+   and kasra rows, and the last-letter يَجِيءُ and يَجِيءَ, are the same inputs the Swift tests use, so the twins pin
+   the same rule.
 
 ## For this kind of unit
 
@@ -99,17 +102,17 @@ From r3a: `HamzaSeating.seatHamzas(_:)` and its tests. From r4: `MithalConjugato
 
 | the choice | instead it could | built on? | where |
 |---|---|---|---|
-| Every hamza inside the word after a long ī keeps ئ, whatever its vowel (*Needs the owner* 1) | only a fatḥa one, D17's words. Same eight cells today. | no | `hamza-seating.js:162`, `HamzaSeating.swift:70`, `smoke.mjs:1362`, `HamzaSeatingTests.swift:137` |
+| Every hamza inside the word after a long ī keeps ئ, whatever its vowel (*Needs the owner* 1) | only a fatḥa one, D17's words. Same eight cells today. | no | `hamza-seating.js:163`, `HamzaSeating.swift:70`, `smoke.mjs:1362`, `HamzaSeatingTests.swift:137` |
 | The test is `carrier === 'ئ' && !isFinal`, inside rule 2's existing line | a table of long letters and where each drops (anywhere / last letter only): more structure for one case | no | rule 2 |
-| `isFinal` / `isLast` is a named constant, and rule 1's condition reads it too | repeat `i === parts.length - 1` in the new line | no | `hamza-seating.js:153`, `HamzaSeating.swift:58` |
-| smoke.mjs gets five checks, not two: a ḍamma and a kasra hamza through `seatHamzas` directly (no lexicon word has one), and تَبْرِيء as the last-letter control | only the two words the brief asked for. Then a fatḥa-only break, a kasra-only drop, or dropping `!isFinal`, passes the JS suite | no | `smoke.mjs:1362–1370` |
+| `isFinal` / `isLast` is a named constant, and rule 1's condition reads it too | repeat `i === parts.length - 1` in the new line | no | `hamza-seating.js:154`, `HamzaSeating.swift:58` |
+| smoke.mjs gets seven checks, not two: a ḍamma and a kasra hamza through `seatHamzas` directly (no lexicon word has one), and three last-letter controls, تَبْرِيء from the lexicon and يَجِيءُ، يَجِيءَ through `seatHamzas` | only the two words the brief asked for. Then a fatḥa-only break, a kasra-only drop, dropping `!isFinal`, or keeping ئ on a last hamza with an ending, passes the JS suite | no | `smoke.mjs:1362–1375` |
 | The Swift rows include made-up inputs (خَطِيءَة، يَجِيءُونَ، مَجِيءِهِ، تَهْنِيئ، يَجِيءَ), each checked against the JS | corpus words only, which can't pin the ḍamma, kasra or last-fatḥa cases | no | `HamzaSeatingTests.swift:123–148` |
-| The JS header's `Called by:` now names all three callers, fixed here in fix round 1 (*Needs the owner* 4) | leave it as a `FUTURE FIX`, as first built | no | `hamza-seating.js:17–21` |
+| The JS header's `Called by:` now names all three callers, fixed here in fix rounds 1 and 2 (*Needs the owner* 4) | leave it as a `FUTURE FIX`, as first built | no | `hamza-seating.js:17–22` |
 
 ## Proof
 
-The first pass is at `9b35a91` (the code and the wiring; only the card came after). Fix round 1 is below. Logs and
-dumps are in `$TMPDIR/sprint-r3b/`.
+The first pass is at `9b35a91` (the code and the wiring; only the card came after). Fix rounds 1 and 2 are below.
+Logs and dumps are in `$TMPDIR/sprint-r3b/`.
 
 - **JS parity snapshot** (the `ARCHITECTURE.md` §10 recipe, `snapshot-parity.mjs` in the scratch folder): **76,616
   lines**, sorted, before and after. `diff` prints exactly **8 changed lines**:
@@ -176,6 +179,28 @@ dumps are in `$TMPDIR/sprint-r3b/`.
     the before dump.
   - SarfCore: **463 tests in 91 suites** passed, 1 known issue. Every parity suite and `everyCellMatchesTheCorpus`
     pass. Chart audits (`AWZAN_WRITE_AUDIT=1`): 16 tests in 6 suites, nothing rewritten.
+  - SarfQuiz: **451 tests in 71 suites** passed, 1 known issue.
+  - App (`agent-app-test.sh`): **523 tests in 79 suites**, `TEST SUCCEEDED`.
+  - `unit-files.sh <worktree> 5e54cc3`: the same files as the first pass.
+
+**Fix round 2** (`1e954c4`, `5fec71d`; the card after). Logs are `*-4.log` in the scratch folder.
+
+- **Two last-letter rows in smoke.mjs** (finding 4): `seatHamzas('يَجِيءُ')` → `يَجِيءُ` and `seatHamzas('يَجِيءَ')` →
+  `يَجِيءَ`, beside تَبْرِيء. They are the inputs of Swift's `aCarrierThatRepeatsTheLongVowelIsDropped` and
+  `aLastHamzaAfterALongIIsBare`. The checker's break N3 (JS `keepsYaSeat` with `|| own === DAMMA || own === FATHA`)
+  now fails both: 507 passed, 2 failed. With only `own === DAMMA` it fails the يَجِيءُ check, and with only
+  `own === FATHA` the يَجِيءَ one (508 passed, 1 failed each). Each was put back; `git status` clean after.
+- **The header's `Called by:`** (finding 5): doc lines only. It now says the three conjugators call the pass on every
+  word and derived noun they build, and that in mithāl and nāqiṣ it changes only يءس and أدي. `grep seatHamzas`
+  finds the calls at `mithal-conjugator.js:215, :234` and `naqis-conjugator.js:372, :391`, with no root check.
+- **Gates, re-run at `5fec71d`:**
+  - JS smoke: **509 passed, 0 failed** (502 at the base, plus 7). v1-parity 112 passed.
+  - `export-content.mjs --check`: up to date (`sha256:893a17…`). All five dump tools' `--check`: up to date.
+  - Parity snapshot: 76,616 lines, **0 changed** against fix round 1's dump, and still the same 8 against the before
+    dump.
+  - SarfCore: **463 tests in 91 suites** passed, 1 known issue. Every "against the corpus" suite (sālim, muḍāʿaf,
+    mahmūz, mithāl, ajwaf, nāqiṣ) and `everyCellMatchesTheCorpus` pass. Chart audits (`AWZAN_WRITE_AUDIT=1`): 16 tests
+    in 6 suites, nothing rewritten.
   - SarfQuiz: **451 tests in 71 suites** passed, 1 known issue.
   - App (`agent-app-test.sh`): **523 tests in 79 suites**, `TEST SUCCEEDED`.
   - `unit-files.sh <worktree> 5e54cc3`: the same files as the first pass.
@@ -370,5 +395,5 @@ line), two values:
 - The two owner questions above (1 and 2). If either goes the other way, it is a one-line change in each engine.
   "Fatḥa only" flips the ḍamma and kasra checks in both suites and moves no cell. The sākin-yāʾ one needs a
   regeneration and would also turn smoke.mjs's يَيْأَسُ control around.
-- The smoke count (507) in `CLAUDE.md` and `docs/max/BRIEF.md`, at merge.
+- The smoke count (509) in `CLAUDE.md` and `docs/max/BRIEF.md`, at merge.
 - No `FUTURE FIX` is left by this unit: the one first logged (`stale callers`) was fixed in fix round 1.
