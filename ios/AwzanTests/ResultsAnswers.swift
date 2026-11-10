@@ -16,7 +16,7 @@ private let nineThirty = Date(timeIntervalSince1970: 1_793_827_800)
 /// Questions of every kind, answered right or wrong, and a finished run that
 /// holds them.
 ///
-/// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests.
+/// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests.
 @MainActor
 enum ResultsAnswers {
     /// A word of a root in the bundled lexicon, or the test fails.
@@ -29,14 +29,14 @@ enum ResultsAnswers {
 
     /// An option with no word of its own: a chip, a noun type or a form.
     ///
-    /// Used by: the questions below.
+    /// Used by: the questions below, ResultsMissTests.
     static func chip(_ key: OptionKey, _ isCorrect: Bool) -> AnswerOption {
         AnswerOption(key: key, wordSpec: nil, isCorrect: isCorrect, governingParticle: nil)
     }
 
     /// A word option, with the particle a meaning option prints before it.
     ///
-    /// Used by: the questions below.
+    /// Used by: the questions below, ResultsMissTests.
     static func wordOption(_ word: String, _ isCorrect: Bool, particle: String? = nil) -> AnswerOption {
         AnswerOption(key: .word(word), wordSpec: nil, isCorrect: isCorrect, governingParticle: particle)
     }
@@ -48,7 +48,7 @@ enum ResultsAnswers {
     ///
     ///     تَنْصُرُ   tense: past · present ✓ · command   doer: he · she ✓ · you (m) ✓ · you (f)
     ///
-    /// Used by: the parse answers below, ResultsVocabularyTests.
+    /// Used by: taNsuruCard(), ResultsVocabularyTests.
     static func parseCard(_ text: String, form: VerbForm = .i, shape: ChartShape, slot: PronounSlot,
                           readings: [String], rightTense: Tense, rightSlots: Set<PronounSlot>) throws -> Question {
         Question(
@@ -68,7 +68,7 @@ enum ResultsAnswers {
 
     /// تَنْصُرُ on a parse card: present, she or you (m), read both ways.
     ///
-    /// Used by: the parse answers below.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests.
     static func taNsuruCard() throws -> Question {
         try parseCard("تَنْصُرُ", shape: .mudariMalumRaf, slot: .p3fs,
                       readings: ["she helps / will help", "you (m) help / will help"],
@@ -77,7 +77,7 @@ enum ResultsAnswers {
 
     /// مُسْتَخْرَج, which derivative it is: the ism mafʿūl.
     ///
-    /// Used by: the derived answers below, ResultsVocabularyTests.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests.
     static func whichNounCard(readings: [String] = ["extracted"]) throws -> Question {
         Question(
             category: .derivedKind,
@@ -92,7 +92,7 @@ enum ResultsAnswers {
 
     /// The ism fāʿil of اِسْتَخْرَجَ, picked from three words.
     ///
-    /// Used by: the derived answers below, ResultsVocabularyTests.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests.
     static func pickTheDoerNounCard() throws -> Question {
         Question(
             category: .derivedPick,
@@ -106,7 +106,7 @@ enum ResultsAnswers {
 
     /// مُسْتَخْرَج, which form it is from: Form X.
     ///
-    /// Used by: the derived answers below.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests.
     static func whichFormCard() throws -> Question {
         Question(
             category: .derivedForm,
@@ -121,7 +121,7 @@ enum ResultsAnswers {
     /// "he did not help": the right verb behind لَمْ, or with `governed` false,
     /// "he helps", whose right verb stands bare.
     ///
-    /// Used by: the meaning answers below, ResultsVocabularyTests.
+    /// Used by: ResultsMissTests, ResultsVocabularyTests.
     static func meaningCard(governed: Bool = true) throws -> Question {
         let mood: Mood = governed ? .jazm : .raf
         let shape = try #require(ChartShape(tense: .mudari, voice: .malum, mood: mood))
@@ -141,7 +141,7 @@ enum ResultsAnswers {
 
     /// Write يَنْصُرَ: Form I, present active manṣūb, he.
     ///
-    /// Used by: the written answers below.
+    /// Used by: written(right:).
     static func writeCard() throws -> Question {
         let shape = try #require(ChartShape(tense: .mudari, voice: .malum, mood: .nasb))
         return Question(
@@ -157,7 +157,7 @@ enum ResultsAnswers {
     /// A parse card answered with the rows in `wrong` wrong. A right row picked
     /// its right chips. A wrong tense picked past; a wrong doer only she.
     ///
-    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests.
     static func parse(_ question: Question, wrong: Set<ParseAxis> = []) -> Answer {
         guard case .parse(let rows) = question.response else { preconditionFailure("a parse card has rows") }
         let judgements = rows.map { row in
@@ -177,7 +177,7 @@ enum ResultsAnswers {
     /// A choice question answered with `picked`, judged by whether it is the
     /// right option.
     ///
-    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests.
+    /// Used by: choice(_:right:), ResultsMissTests.
     static func choice(_ question: Question, picked: OptionKey) -> Answer {
         guard case .choice(_, let options) = question.response else { preconditionFailure("a choice question") }
         let isCorrect = options.first { $0.key == picked }?.isCorrect == true
@@ -187,7 +187,7 @@ enum ResultsAnswers {
 
     /// A choice question answered right, or with its first wrong option.
     ///
-    /// Used by: ResultsByQuestionTests, ResultsVocabularyTests.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests.
     static func choice(_ question: Question, right: Bool) throws -> Answer {
         guard case .choice(_, let options) = question.response else { preconditionFailure("a choice question") }
         let picked = try #require(options.first { $0.isCorrect == right })
@@ -207,7 +207,7 @@ enum ResultsAnswers {
     /// A run that asked `answers`' questions, answered them, and ended. Its pool
     /// is a small one of `quizType`'s: Results reads only its plan's quiz type.
     ///
-    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests.
     static func finishedRun(of answers: [Answer], quizType: QuizType,
                             as sessionKind: SessionKind = .custom) throws -> QuizRun {
         let last = try #require(answers.last, "a hand-built run has an answer")
