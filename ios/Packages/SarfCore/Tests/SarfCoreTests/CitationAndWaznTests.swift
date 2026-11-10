@@ -51,9 +51,17 @@ struct CitationTests {
         #expect(try !rig.stub(.naqis).calls.contains("recognition"))
     }
 
+    /// Lafīf has no engine yet, so it has no citation, and no stub: asking for one
+    /// fails on the line that asked, naming the group.
     @Test func aTypeWithNoEngineHasNone() throws {
         let rig = try Rig()
         #expect(rig.service.citation(testRoot("وقي", .lafifMafruq, forms: [.i: true]), form: .i) == nil)
+        try withKnownIssue {
+            _ = try rig.stub(.lafif)
+        } matching: { issue in
+            issue.comments.contains { $0.rawValue.contains("lafif has no stub") }
+                && issue.sourceLocation?.fileName == "CitationAndWaznTests.swift"
+        }
     }
 }
 
