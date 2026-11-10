@@ -16,6 +16,9 @@ extension AppModel {
     ///
     /// Used by: Practice's Start, Home's drills, the debug launch that opens a quiz.
     func openQuiz(drawingFrom pool: WordPool, as sessionKind: SessionKind) -> Bool {
-        preconditionFailure("written in S4.12–4.13")
+        guard quizCover == nil else { preconditionFailure("openQuiz with a cover already up") }
+        guard let run = quizRunStarter.start(drawingFrom: pool, as: sessionKind) else { return false }
+        quizCover = QuizCover(run: run, starter: quizRunStarter, closeCover: { [weak self] in self?.quizCover = nil })
+        return true
     }
 }
