@@ -13,6 +13,12 @@
 2. **`c8d903b` doesn't build SarfCore's tests on its own.** `Rig.stub(_:)` now throws. The `try`s in
    `ConjugationServiceTests` (a shared file) are in the `wiring:` commit that follows, so the tree builds again at
    `2806257`. d3-0 had the same gap (its finding 9). Squash the two at merge if every commit has to build.
+   - **Squash `c8d903b` and `2806257` at merge**: every commit builds, but the one shared file's change is no longer
+     in a `wiring:` commit of its own.
+   - **Leave them as they are**: the wiring split stays visible, and one commit in the history doesn't build.
+
+The checker's first pass raised only these two for you. On 1 it picks what I did, keep; on 2 it says squash if every
+commit must build. Fix round 1 (`d855ce7`, `f1ddbce`) changes neither question.
 
 ## What it is
 
@@ -26,12 +32,14 @@ the whole SarfCore run. Nothing the app does changes, and every test count is th
 ```
 brief item                 card it came from                      commit    files
 1  eleven Used by lines    s4-11 · Needs the owner 1              42bcba0   Terms · PromptCard · LexiconService · RenderedView(+Difference)
+                                                                  d855ce7   PromptCard (fix round 1: the tests that read it)
 2  quizType's Used by      s3-3 · Needs the owner                 7106c4c   QuestionCategory
    one DumpedPlan          s3-3 · FUTURE FIX, one plan decoder    6a31cb9   DumpedPlan · PoolParityTests · ParseAxisLiveParityTests
 3  the made-up root        skeleton-builders · Needs the owner    78c0715   Root · RootForm
 4  QuestionSamples         skeleton-run · Needs the owner         d05bd15   QuestionSamples
 5  Rig.stub crash          r6 · finding 5                         c8d903b   ServiceFixtures · CitationAndWaznTests
                                                                   2806257   ConjugationServiceTests (wiring)
+                                                                  f1ddbce   ServiceFixtures (fix round 1: the caller's line)
 6  VerbForm.name CHOICE    s4-1 · finding 8                       843d27e   Terms
    two Used by lines       s8a · finding 10                       423d521   MoreLicencesPage · MoreWording
    CHOICE prefixes         r5 · finding 9                         b5db1f5   AjwafChartAuditTests
@@ -55,20 +63,21 @@ r6, s4-1, s8a, d3-0, d3a, d3b and d3c.
 | SarfQuiz tests `DumpedPlan.swift` | its `Used by:` names all three readers; `FUTURE FIX, one plan decoder` is closed | `PoolParityTests`, `ParseAxisLiveParityTests`, `RelevanceParityTests` |
 | SarfQuiz tests `PoolParityTests.swift`, `ParseAxisLiveParityTests.swift` | each loses its private `DumpedPlan` (17 lines) | gate 3 |
 | SarfQuiz tests `QuestionSamples.swift` | the type's and each sample's `Used by:` list every test that reads them | the comments only |
-| SarfCore tests `ServiceFixtures.swift` | `Rig.stub(_:)` throws through `#require`, naming the group; a doc comment with `Used by:` | `CitationAndWaznTests`, `ConjugationServiceTests` |
+| SarfCore tests `ServiceFixtures.swift` | `Rig.stub(_:sourceLocation:)` throws through `#require`, naming the group, on the calling line; a doc comment with `Used by:` | `CitationAndWaznTests`, `ConjugationServiceTests` |
 | SarfCore tests `CitationAndWaznTests.swift` | `try` on its five `stub(_:)` calls | |
 | SarfCore tests `ConjugationServiceTests.swift` *(wiring)* | `try` on its eight `stub(_:)` calls; six tests now `throws` | |
 | SarfCore tests `AjwafChartAuditTests.swift` | the two plain comments are `CHOICE:`s that say the choice | the comments only |
 | `Features/More/MoreLicencesPage.swift`, `MoreWording.swift` | `LicenceText` and `licenceUnreadable(_:)` have `Used by:` | the comments only |
-| `DesignSystem/Components/PromptCard.swift` | `PromptCard`, `PromptCardContent`, `PromptCardSize`, `PromptPill` name the Quiz prompt views | the comments only |
+| `DesignSystem/Components/PromptCard.swift` | `PromptCard`, `PromptCardContent`, `PromptCardSize`, `PromptPill` name the Quiz prompt views, and the tests and preview frame that read them | the comments only |
 | `DesignSystem/Components/` `VerdictMark`, `AnswerState`, `Pill`, `Meter`, `SignText`, `Hint`, `SectionLabel`, `MidadButton`, `SegmentedRow`, `RootTiles` | d3-0's pieces: 15 `Used by:` lines brought up to their callers | the comments only |
 | `DesignSystem/Components/` `Chip`, `FlowLayout`, `AxisStack`, `AxisGroup` | 5 `Used by:` lines d3c's checker named | the comments only |
 | `AwzanTests/RenderedView.swift`, `RenderedViewDifference.swift`, `RenderedViewArea.swift` | `Used by:` lines list every test that draws through them | the comments only |
 
 ## Read these first
 
-- `Rig.stub(_:)` (`ServiceFixtures.swift`). This is the one change to how a test runs. A missing stub is now a recorded
-  issue with its cause, `.naqis has no stub: its backing is .unbuilt`, and the run goes on.
+- `Rig.stub(_:sourceLocation:)` (`ServiceFixtures.swift`). This is the one change to how a test runs. A missing stub
+  is now a recorded issue with its cause, `.naqis has no stub: its backing is .unbuilt`, on the test line that asked,
+  and the run goes on.
 - `DumpedPlan` (`SarfQuiz/Tests/…/DumpedPlan.swift`). The two copies it replaces were identical to it, field for field
   and line for line in `quizPlan`.
 - `QuestionSamples`. Each sample's `Used by:` names only the tests that read that sample. I worked them out with grep,
@@ -82,7 +91,7 @@ skipped.
 | # | the low | from | state |
 |---|---|---|---|
 | 1 | `Tense.term`, `Voice.term`, `Mood.term`, `PronounSlot.term` miss `QuizSpecPrompt.pills` | s4-11 | fixed. `PronounSlot.term` also missed `MeaningService.verbMeaning`, now named |
-| 1 | `PromptCard`, `PromptCardContent`, `PromptCardSize`, `PromptPill` miss the five Quiz views and `QuizPromptSection` | s4-11 | fixed. `PromptCard` loses "Built for the quiz's prompt section" |
+| 1 | `PromptCard`, `PromptCardContent`, `PromptCardSize`, `PromptPill` miss the five Quiz views and `QuizPromptSection` | s4-11 | fixed. `PromptCard` loses "Built for the quiz's prompt section". In fix round 1 all four also name the tests that read them, and `PromptCardSize` names `QuizPromptPreview` and the gallery bench |
 | 1 | `LexiconService.root(forKey:)` misses `QuizPromptWords`, `QuizPromptPreview` | s4-11 | fixed (see *Leaves for later* on its other two names) |
 | 1 | `RenderedView` misses `QuizPromptSectionTests` | s4-11 | fixed. It now lists all 24 test files that draw through it, which closes d3b's and d3c's rows for it too |
 | 1 | `RenderedView.difference(from:)` misses `QuizPromptSectionTests` | s4-11 | fixed |
@@ -90,7 +99,7 @@ skipped.
 | 2 | `PoolParityTests` and `ParseAxisLiveParityTests` keep private `DumpedPlan`s | s3-3 | fixed. Both read the shared one, and the `FUTURE FIX` is closed |
 | 3 | `Root.init(radicals:verbType:forms:)`, `RootForm.init(bab:…)` miss the made-up root | skeleton-builders | fixed |
 | 4 | `QuestionSamples`' lines name only the storage tests | skeleton-run | fixed. That card named 7 run tests; the lines also missed 10 grading, tip and glossary tests, now named |
-| 5 | `Rig.stub(_:)` force-unwraps | r6 | fixed, as the card suggested. Proven by re-making r6's break 18 (*Proof*) |
+| 5 | `Rig.stub(_:)` force-unwraps | r6 | fixed, as the card suggested, and in fix round 1 the issue lands on the calling line. Proven by re-making r6's break 18 (*Proof*) |
 | 6 | no `CHOICE:` on `VerbForm.name` | s4-1 | fixed |
 | 6 | no `Used by:` on `MoreLicencesPage.LicenceText`, `MoreCopy.licenceUnreadable(_:)` | s8a | fixed |
 | 6 | `Pill`'s `Used by:` leaves out `PillTests` | d3-0 | fixed, together with its new callers |
@@ -107,6 +116,8 @@ skipped.
 | A helper read by many tests (`RenderedView`, `QuestionSamples`, `area(of:)`) names every caller, grouped by area | "every drawing test" or "the grading tests", with no names | no | those doc comments |
 | r5's two comments are reworded to say the choice, not only given a `CHOICE:` prefix | the prefix alone, as the checker suggested | no | `AjwafChartAuditTests.swift` |
 | `RootTiles`' header no longer says "Tables' search rows and header", because only the Tables bench draws it | keep the Tables screen in the line | no | `RootTiles.swift` |
+| `stub(_:)` takes `sourceLocation: SourceLocation = #_sourceLocation` and hands it to `#require`, so the issue lands on the test line that asked (checker finding 4) | leave the issue at `ServiceFixtures.swift:85`, where the message and the test's name still give the cause | no | `ServiceFixtures.swift` (`f1ddbce`) |
+| Fix round 1 completes all four prompt-card lines, not only the two the checker named: `PromptCardContent` gains `QuizPromptSectionTests`, and `PromptCardSize` gains it, `QuizPromptPreview` and the gallery bench | fix `PromptCard` and `PromptPill` only, and leave the other two for later | no | `PromptCard.swift` (`d855ce7`) |
 
 ## Proof
 
@@ -128,6 +139,23 @@ skipped.
   is `$TMPDIR/sprint-tidy-2/break18.log`.
 - **Callers:** every new `Used by:` was worked out by grep over `ios/Awzan`, `ios/AwzanTests` and the package sources
   and tests, skipping comment lines, and then read at each call site.
+
+**Fix round 1** (`d855ce7`, `f1ddbce`), on the final tree:
+
+- **SarfCore:** **460 tests in 91 suites passed**, 1 known issue, no warnings.
+- **SarfQuiz:** **451 tests in 71 suites passed**, 1 known issue, no warnings.
+- **App:** `agent-app-test.sh`: **523 tests in 79 suites passed**, `** TEST SUCCEEDED **`. The count is unchanged.
+  The log is `$TMPDIR/sprint-tidy-2/r1-app-final.log`.
+- **JS smoke:** **502 passed, 0 failed**. `export-content.mjs --check`: up to date.
+- **r6's break 18, made again:** the run finishes with 460 tests and fails, as it should. The two missing-stub issues
+  now land on the lines that asked, `CitationAndWaznTests.swift:49` and `ConjugationServiceTests.swift:107`, each
+  with `.naqis has no stub: its backing is .unbuilt`. No issue is recorded in `ServiceFixtures.swift`. The break was
+  put back and the tree is clean. The log is `$TMPDIR/sprint-tidy-2/r1-break18.log`.
+- **The prompt card's lines:** `PromptCard(` is built in `QuizPromptSectionTests.swift:20`. `PromptPill` is built in
+  `PromptCardTests`, `QuizSpecPromptTests`, `QuizDerivedRequestPromptTests` and `QuizPromptSectionTests`.
+  `PromptCardContent` is read in `QuizPromptSectionTests.swift:18`. `PromptCardSize` is read in
+  `QuizPromptPreview.swift:16–24`, in `QuizPromptSectionTests`' size loops, and as `.full` and `.compact` in the
+  gallery bench. Each was found by grep and read at the call site.
 
 **Not checked:** I didn't build each commit on its own. `c8d903b` is known not to build SarfCore's tests until
 `2806257` lands (*Needs the owner* 2). A caller reached only through a key path, a protocol or a generic could be
@@ -310,4 +338,13 @@ Problems I saw on the way. None of them is in this brief, so I left each line al
   `Pill` (d3-0's checker) and the `Mirror` test in `QuizPromptSectionTests` (s4-11's finding 6).
 - **A Swift warning that was already there:** `ChartPickersSection.swift:43` passes a non-`Sendable` `write` to a
   `@Sendable` closure.
+- **Four `stub(_:)` reads that pin nothing** (checker finding 6). `aConjugableFormNeverAsksForStems`, the citation
+  file's `formVIIIWithATaaSwallowingFirstLetterIsNil`, `aFormIMasdarIsTheRecordedOne` and
+  `aFormIMasdarThatWasNotRecordedIsNil` check `calls.isEmpty` or `!calls.contains("recognition")`. They pass
+  whichever stub answers, so they don't show which conjugator a call reached. Other checks in those files caught
+  the checker's breaks 7 and 9. Pinning them means asserting on the stub that should answer as well.
+- **For the merge with `u/s5-2-5-3`** (checker finding 5). That branch also edits `DumpedPlan.swift`'s `Used by:`
+  line: it adds `SetupCounterCountTests` and keeps the `FUTURE FIX`. The merged line should name all four readers,
+  `PoolParityTests`, `ParseAxisLiveParityTests`, `RelevanceParityTests` and `SetupCounterCountTests`, and drop the
+  `FUTURE FIX`.
 - **`FUTURE FIX` closed:** *one plan decoder* (`DumpedPlan.swift`). None added.
