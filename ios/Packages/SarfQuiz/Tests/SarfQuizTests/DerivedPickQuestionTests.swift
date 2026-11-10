@@ -51,6 +51,33 @@ struct DerivedPickQuestionTests {
         }
     }
 
+    /// مُمَاسّ is both the ism fāʿil and the ism mafʿūl of مَاسَّ. Asked for either,
+    /// it is never a wrong word too, and the other forms' nouns of that type fill
+    /// in (مَاسّ and مُتَمَاسّ; مَمْسُوس). Asked for the maṣdar, it is offered once,
+    /// as the first of the two, the ism fāʿil.
+    @Test func mumassIsTwoOfItsVerbsNouns() throws {
+        let pool = samples.widestPool
+        let verb = try samples.verb("مسس", .iii, in: pool)
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<24, asking: derivedPickQuestion(about:in:using:))
+            .compactMap { $0 }
+        let mumass = OptionKey.word("مُمَاسّ")
+        for question in made {
+            let nounType = try #require(question.wordSpec.derivedNounType)
+            let wrong = try #require(DerivedQuestionSamples.oneTapOptions(of: question)).filter { !$0.isCorrect }
+            switch nounType {
+            case .ismFail:
+                #expect(Set(wrong.map(\.key)) == [.word("مُمَاسَّة"), .word("مَاسّ"), .word("مُتَمَاسّ")])
+            case .ismMaful:
+                #expect(Set(wrong.map(\.key)) == [.word("مُمَاسَّة"), .word("مَمْسُوس")])
+            case .masdar:
+                #expect(wrong.filter { $0.key == mumass }.map(\.wordSpec) == [
+                    WordSpec(root: verb.root, form: .iii, position: .derivedNoun(type: .ismFail)),
+                ])
+            }
+        }
+        #expect(Set(made.compactMap(\.wordSpec.derivedNounType)) == Set(DerivedNounType.allCases))
+    }
+
     /// صَامَ is used in Form I alone and takes no object: its two nouns leave one
     /// wrong word, too few to ask with.
     @Test func samaHasTooFewWrongWords() throws {
