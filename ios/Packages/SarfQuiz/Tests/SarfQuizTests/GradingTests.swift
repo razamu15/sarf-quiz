@@ -53,29 +53,59 @@ private func withTickBoxes(_ question: Question) throws -> Question {
              feedback: question.feedback)
 }
 
+// CHOICE: a real word with two right answers, so picking one of them is tested
+// wrong. Every other choice sample has one right option.
+/// مُشْتَقّ, from اِشْتَقَّ "to derive", asked with tick boxes: it is both the
+/// ism fāʿil and the ism mafʿūl, so two options are right.
+///
+/// Used by: the choice tests below.
+private func bothParticiples() throws -> Question {
+    let root = try #require(try LexiconService.load().root(forKey: "شقق"), "شقق is not in the lexicon")
+    return Question(
+        category: .derivedKind,
+        // Drawn as the ism fāʿil; the ism mafʿūl is spelled the same.
+        wordSpec: WordSpec(root: root, form: .viii, position: .derivedNoun(type: .ismFail)),
+        prompt: .derivedWord(text: "مُشْتَقّ", gloss: "to derive"),
+        response: .choice(selectionRule: .many, options: [
+            AnswerOption(key: .derivedNounType(.masdar), wordSpec: nil, isCorrect: false, governingParticle: nil),
+            AnswerOption(key: .derivedNounType(.ismFail), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .derivedNounType(.ismMaful), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ]),
+        feedback: Feedback(readings: ["one who derives", "that which is derived"],
+                           explanation: "مُشْتَقّ is the اسْم فَاعِل and the اسْم مَفْعُول of اِشْتَقَّ يَشْتَقُّ."))
+}
+
 @Suite("Grading picks")
 struct GradingTests {
     // MARK: A choice
 
     /// Every pick the screen can send from every sample's options, one at a time
-    /// and with tick boxes: right only for exactly the right set, and saved in
-    /// the order the options were shown.
+    /// and with tick boxes, and from مُشْتَقّ's: right only for exactly the right
+    /// set, and saved in the order the options were shown.
     @Test func aChoiceIsRightForExactlyItsRightSet() throws {
-        for sample in try choiceSamples() {
-            for question in [sample, try withTickBoxes(sample)] {
-                guard case .choice(let rule, let options) = question.response else {
-                    Issue.record("a choice sample is a choice"); continue
-                }
-                let right = Set(options.filter(\.isCorrect).map(\.key))
-                for pick in everyPick(of: options, by: rule) {
-                    let answer = grade(question, .choice(picked: pick), answeredAt: answeredAt)
-                    #expect(answer.isCorrect == (pick == right), "\(question.category) \(rule) \(pick)")
-                    #expect(answer.given == .choice(picked: options.map(\.key).filter(pick.contains)))
-                    #expect(answer.question == question)
-                    #expect(answer.answeredAt == answeredAt)
-                }
+        let questions = try choiceSamples().flatMap { [$0, try withTickBoxes($0)] } + [try bothParticiples()]
+        for question in questions {
+            guard case .choice(let rule, let options) = question.response else {
+                Issue.record("a choice sample is a choice"); continue
+            }
+            let right = Set(options.filter(\.isCorrect).map(\.key))
+            for pick in everyPick(of: options, by: rule) {
+                let answer = grade(question, .choice(picked: pick), answeredAt: answeredAt)
+                #expect(answer.isCorrect == (pick == right), "\(question.category) \(rule) \(pick)")
+                #expect(answer.given == .choice(picked: options.map(\.key).filter(pick.contains)))
+                #expect(answer.question == question)
+                #expect(answer.answeredAt == answeredAt)
             }
         }
+    }
+
+    /// مُشْتَقّ is both participles. Either one alone is wrong; both are right.
+    @Test func oneOfTwoRightOptionsIsWrong() throws {
+        let question = try bothParticiples()
+        #expect(!grade(question, .choice(picked: [.derivedNounType(.ismFail)]), answeredAt: answeredAt).isCorrect)
+        #expect(!grade(question, .choice(picked: [.derivedNounType(.ismMaful)]), answeredAt: answeredAt).isCorrect)
+        let both: Set<OptionKey> = [.derivedNounType(.ismFail), .derivedNounType(.ismMaful)]
+        #expect(grade(question, .choice(picked: both), answeredAt: answeredAt).isCorrect)
     }
 
     /// The meaning sample, with tick boxes, shows تَنْصُرْ, نُصِرَتْ, تُنْصَرَ,
