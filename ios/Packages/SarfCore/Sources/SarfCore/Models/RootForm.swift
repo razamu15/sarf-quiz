@@ -35,7 +35,8 @@ public struct RootForm: Hashable, Sendable, Decodable {
     /// "to be ..." glosses. (`en` in roots.json.)
     public let english: EnglishForms?
 
-    /// For forms built in code (the reference root, test roots).
+    /// For forms built in code (the reference root, the made-up root of
+    /// `ConjugationService.root(_:asIfInForm:)`, test roots).
     init(bab: Bab?, isTransitive: Bool, masdar: String?, faaDrops: Bool?, gloss: String, english: EnglishForms?) {
         self.bab = bab
         self.isTransitive = isTransitive
