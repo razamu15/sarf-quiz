@@ -38,6 +38,8 @@ enum MoreCopy {
 
     /// What the licences page says for a file that is there but can't be read,
     /// with the reason, so the file can be named from a screenshot.
+    ///
+    /// Used by: the licences page's LicenceText, and MoreWordingTests.
     static func licenceUnreadable(_ error: Error) -> String {
         "The licence text in this build could not be read. \(error.localizedDescription)"
     }

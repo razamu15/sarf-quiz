@@ -36,6 +36,8 @@ struct MoreLicencesPage: View {
     }
 
     /// The text as it ships, or the sentence saying why there is none.
+    ///
+    /// Used by: the page's body, once per licence.
     private struct LicenceText: View {
         /// Nil when the file is missing; an error when it is there but unreadable.
         let text: Result<String?, Error>
