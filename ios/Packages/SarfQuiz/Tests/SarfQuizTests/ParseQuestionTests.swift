@@ -1,0 +1,239 @@
+// The parse card for chosen words, typed out: its prompt, rows and explanation; and what its entry draws.
+//
+// Expected values are what web-prototype/js/quiz/builders/parse.js builds for the same cells, with the glossary's
+// two words where the JS has its own: مَعْرُوف for مَعْلُوم, and "who the doer can be" for "who the doer is".
+
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+/// A parse plan on sound verbs in forms I, II and X, with these chips.
+///
+/// Used by: the plans below.
+private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>) -> QuizPlan {
+    QuizPlan(quizType: .identify, tenses: tenses, voices: voices, moods: moods, forms: [.i, .ii, .x],
+             verbTypes: [.salim], length: .fixed(10))
+}
+
+/// Practice's first-open plan: past and present, maʿrūf, marfūʿ. Used by: the tests below.
+private let firstOpen = soundPlan(tenses: [.madi, .mudari], voices: [.malum], moods: [.raf])
+/// Every chart there is. Used by: the tests below.
+private let everyChart = soundPlan(
+    tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm])
+/// Doubled verbs in forms I and III, both voices, where يُرَادُّ is both. Used by: the tests below.
+private let doubledBothVoices = QuizPlan(
+    quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .iii],
+    verbTypes: [.mudaaf], length: .fixed(10))
+
+@Suite("The parse card for one word")
+struct ParseQuestionTests {
+    private let lexicon: LexiconService
+    private let conjugation: ConjugationService
+
+    init() throws {
+        lexicon = try LexiconService.load()
+        conjugation = try ConjugationService.load()
+    }
+
+    /// The pool the walk makes for this plan. Used by: the tests below.
+    private func pool(_ plan: QuizPlan) -> WordPool {
+        WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
+    }
+
+    /// The rows relevance says the pool asks. Used by: the tests below.
+    private func liveRows(of pool: WordPool) throws -> [ParseAxisRule] {
+        guard case .parseCard(let live, _) = Relevance(of: pool, droppedForSession: []) else {
+            Issue.record("a parse plan's relevance is a parse card's")
+            return []
+        }
+        return live
+    }
+
+    /// The word the service writes for this cell, as a drawn word. Used by: the tests below.
+    private func drawn(_ key: String, _ form: VerbForm, _ tense: Tense, _ voice: Voice, _ mood: Mood?,
+                       _ slot: PronounSlot) throws -> DrawnWord {
+        let root = try #require(lexicon.root(forKey: key), "\(key) is not in the lexicon")
+        let shape = try #require(ChartShape(tense: tense, voice: voice, mood: mood))
+        let spec = ConjugationSpec(root: root, form: form, shape: shape)
+        let word = try #require(conjugation.conjugate(spec, slot: slot), "\(key) \(form.rawValue) has no such word")
+        return DrawnWord(conjugationSpec: spec, slot: slot, word: word)
+    }
+
+    /// The card the maker builds for this word, asking the pool's live rows, from a seeded source.
+    /// Used by: the tests below.
+    private func card(_ drawn: DrawnWord, in pool: WordPool, seed: UInt64 = 0) throws -> Question {
+        var random = SeededRandomSource(seed: seed)
+        return parseQuestion(asking: try liveRows(of: pool), about: drawn, in: pool, using: &random)
+    }
+
+    /// A card's rows. Used by: the tests below.
+    private func rows(of question: Question) throws -> [AxisRow] {
+        guard case .parse(let rows) = question.response else {
+            Issue.record("a parse card's response is its rows")
+            return []
+        }
+        return rows
+    }
+
+    // MARK: The maker
+
+    /// تَنْصُرُ, in the first-open pool: Form, Tense and the doer, two of whom are right.
+    @Test func theCardForTansuru() throws {
+        let firstOpenPool = pool(firstOpen)
+        let tansuru = try drawn("نصر", .i, .mudari, .malum, .raf, .p3fs)
+        #expect(tansuru.word == "تَنْصُرُ")
+        let question = try card(tansuru, in: firstOpenPool)
+        #expect(question.category == .parse)
+        #expect(question.wordSpec == tansuru.wordSpec)
+        #expect(question.prompt == .word(text: "تَنْصُرُ", gloss: "to help"))
+        let rows = try rows(of: question)
+        #expect(rows.map(\.axis) == [.form, .tense, .doer])
+        #expect(rows.map(\.selectionRule) == [.one, .one, .many])
+        #expect(rows[0].correctKeys == [.form(.i)])
+        #expect(rows[1].correctKeys == [.tense(.mudari)])
+        #expect(Set(rows[2].correctKeys) == [.pronounSlot(.p3fs), .pronounSlot(.p2ms)])
+        #expect(question.feedback.readings == ["she helps / will help", "you (m) help / will help"])
+        #expect(question.feedback.explanation
+            == "تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ, from نَصَرَ يَنْصُرُ. "
+             + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma. One written form, several readings: who the doer can be.")
+    }
+
+    /// Each row is the rule's own row for the word: the maker adds nothing to it.
+    @Test func eachRowIsItsRulesRowForTheWord() throws {
+        let everyChartPool = pool(everyChart)
+        let tansura = try drawn("نصر", .i, .mudari, .malum, .nasb, .p2md)
+        let live = try liveRows(of: everyChartPool)
+        var forCard = SeededRandomSource(seed: 3)
+        let question = parseQuestion(asking: live, about: tansura, in: everyChartPool, using: &forCard)
+        var forRows = SeededRandomSource(seed: 3)
+        let expected = live.map { $0.row(for: tansura, in: everyChartPool, using: &forRows) }
+        #expect(try rows(of: question) == expected)
+    }
+
+    /// The rows come in the order they are handed in, one each.
+    @Test func theRowsComeInTheOrderGiven() throws {
+        let everyChartPool = pool(everyChart)
+        let reversed = Array(try liveRows(of: everyChartPool).reversed())
+        var random = SeededRandomSource(seed: 0)
+        let question = parseQuestion(asking: reversed, about: try drawn("نصر", .i, .madi, .malum, nil, .p3ms),
+                                     in: everyChartPool, using: &random)
+        #expect(try rows(of: question).map(\.axis) == [.doer, .voice, .mood, .tense, .form])
+    }
+
+    // MARK: The explanation
+
+    /// A mazīd form has no bāb, and says so with its full name.
+    @Test func aMazidFormTakesNoBab() throws {
+        let question = try card(try drawn("كتب", .ii, .madi, .malum, nil, .p3ms), in: pool(firstOpen))
+        #expect(question.feedback.explanation
+            == "كَتَّبَ — Form II · فِعْل مَاضٍ · مَعْرُوف · هُوَ, from كَتَّبَ يُكَتِّبُ. Form II (tafʿīl) takes no bāb.")
+    }
+
+    /// A command names no voice and no mood; a past names its voice and no mood.
+    @Test func theCommandNamesNoVoiceAndThePastNoMood() throws {
+        let everyChartPool = pool(everyChart)
+        let unsur = try card(try drawn("نصر", .i, .amr, .malum, nil, .p2ms), in: everyChartPool)
+        #expect(unsur.feedback.explanation
+            == "اُنْصُرْ — Form I · فِعْل أَمْر · أَنْتَ, from نَصَرَ يَنْصُرُ. It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+        let nusirat = try card(try drawn("نصر", .i, .madi, .majhul, nil, .p3fs), in: everyChartPool)
+        #expect(nusirat.feedback.explanation
+            == "نُصِرَتْ — Form I · فِعْل مَاضٍ · مَجْهُول · هِيَ, from نَصَرَ يَنْصُرُ. It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+    }
+
+    /// تَنْصُرَا collapses two rows, named in card order and joined with "and".
+    @Test func twoCollapsedRowsAreNamedTogether() throws {
+        let question = try card(try drawn("نصر", .i, .mudari, .malum, .nasb, .p2md), in: pool(everyChart))
+        #expect(question.feedback.explanation
+            == "تَنْصُرَا — Form I · فِعْل مُضَارِع · مَعْرُوف · مَنْصُوب · أَنْتُمَا, from نَصَرَ يَنْصُرُ. "
+             + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma. One written form, several readings: iʿrāb and who the doer can be.")
+    }
+
+    /// يُرَادُّ is both voices, and the line says so.
+    @Test func aWordWrittenAlikeInBothVoicesNamesTheVoiceRow() throws {
+        let question = try card(try drawn("ردد", .iii, .mudari, .malum, .raf, .p3ms), in: pool(doubledBothVoices))
+        #expect(question.feedback.explanation
+            == "يُرَادُّ — Form III · فِعْل مُضَارِع · مَعْرُوف · مَرْفُوع · هُوَ, from رَادَّ يُرَادُّ. "
+             + "Form III (mufāʿala) takes no bāb. One written form, several readings: voice.")
+    }
+
+    /// A word no row collapses has no last line.
+    @Test func aWordNoRowCollapsesHasNoCollapseLine() throws {
+        let question = try card(try drawn("نصر", .i, .madi, .malum, nil, .p3ms), in: pool(firstOpen))
+        #expect(question.feedback.explanation
+            == "نَصَرَ — Form I · فِعْل مَاضٍ · مَعْرُوف · هُوَ, from نَصَرَ يَنْصُرُ. It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+    }
+
+    /// FUTURE FIX, mabnī parse line: يَنْصُرْنَ, drawn from the manṣūb chart, names مَنْصُوب though the card
+    /// grades it mabnī, as the JS does. This pins it until the fix.
+    @Test func aMabniPresentNamesItsDrawnChartsMood() throws {
+        let question = try card(try drawn("نصر", .i, .mudari, .malum, .nasb, .p3fp), in: pool(everyChart))
+        let mood = try #require(try rows(of: question).first { $0.axis == .mood })
+        #expect(mood.correctKeys == [.irabState(.mabni)])
+        #expect(question.feedback.explanation
+            == "يَنْصُرْنَ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَنْصُوب · هُنَّ, from نَصَرَ يَنْصُرُ. "
+             + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+    }
+
+    // MARK: The entry
+
+    /// The entry draws a word that meets every row's requirement at once: with
+    /// Voice live, every word has its other voice.
+    @Test func theEntryDrawsAWordMeetingEveryRow() throws {
+        let everyChartPool = pool(everyChart)
+        let live = try liveRows(of: everyChartPool)
+        #expect(live.contains { $0.axis == .voice } && live.contains { $0.axis == .doer })
+        var random = SeededRandomSource(seed: 5)
+        for _ in 0..<100 {
+            let question = try #require(parseQuestion(asking: live, from: everyChartPool, using: &random))
+            guard case .chartCell(let shape, let slot) = question.wordSpec.position,
+                  case .word(let text, _) = question.prompt else {
+                Issue.record("a parse card is about a chart cell and shows its word")
+                continue
+            }
+            let root = try #require(lexicon.root(forKey: question.wordSpec.rootKey))
+            let drawn = DrawnWord(conjugationSpec: ConjugationSpec(root: root, form: question.wordSpec.form, shape: shape),
+                                  slot: slot, word: text)
+            #expect(DrawRequirement.oppositeVoiceExists.isMet(by: drawn, conjugation: conjugation), "\(text)")
+            #expect(DrawRequirement.anotherSlotIsSpeltDifferently.isMet(by: drawn, conjugation: conjugation), "\(text)")
+        }
+    }
+
+    /// خَرَجَ has no passive, so a pool of it alone can't give the Voice row a word.
+    @Test func theEntryIsNilWhenNoWordMeetsEveryRow() throws {
+        let walked = pool(soundPlan(tenses: [.madi], voices: [.malum], moods: []))
+        let kharaja = walked.candidates.filter { $0.root.key == "خرج" && $0.form == .i }
+        try #require(kharaja.count == 1)
+        let onlyKharaja = WordPool(plan: walked.plan, candidates: kharaja, contents: walked.contents,
+                                   conjugation: conjugation)
+        let voice = try #require(ParseAxisRule.all.first { $0.axis == .voice })
+        var random = SeededRandomSource(seed: 0)
+        #expect(parseQuestion(asking: [voice], from: onlyKharaja, using: &random) == nil)
+        // The same pool asked the doer alone has a word.
+        let doer = try #require(ParseAxisRule.all.first { $0.axis == .doer })
+        #expect(parseQuestion(asking: [doer], from: onlyKharaja, using: &random) != nil)
+    }
+
+    /// A pool with no verbs draws nothing: Form IX has no words.
+    @Test func theEntryIsNilFromAPoolWithNoVerbs() throws {
+        let formIX = pool(QuizPlan(quizType: .identify, tenses: [.madi], voices: [.malum], moods: [], forms: [.ix],
+                                   verbTypes: [.salim], length: .fixed(10)))
+        #expect(formIX.candidates.isEmpty)
+        let doer = try #require(ParseAxisRule.all.first { $0.axis == .doer })
+        var random = SeededRandomSource(seed: 0)
+        #expect(parseQuestion(asking: [doer], from: formIX, using: &random) == nil)
+    }
+
+    // The iOS simulator has no exit tests, so this runs only under `swift test` on the Mac.
+    #if os(macOS)
+    /// No rows is a mistake in the code: relevance with none counts no question.
+    @Test func noRowsStops() async {
+        let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            let firstOpenPool = WordPool(plan: firstOpen, lexicon: try LexiconService.load(),
+                                         conjugation: try ConjugationService.load())
+            var random = SeededRandomSource(seed: 0)
+            _ = parseQuestion(asking: [], from: firstOpenPool, using: &random)
+        }
+        #expect(standardError(result).contains("a parse card was asked with no rows"))
+    }
+    #endif
+}
