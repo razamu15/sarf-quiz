@@ -86,6 +86,17 @@ struct FromMeaningQuestionPropertyTests {
         }
     }
 
+    /// The options are shuffled: over the 840 questions the right one sits in
+    /// each of the four places.
+    @Test func theRightOptionSitsInEachPlace() throws {
+        var places: Set<Int> = []
+        for (question, _) in try questions() {
+            let place = options(question).firstIndex { $0.isCorrect }
+            places.insert(try #require(place))
+        }
+        #expect(places == [0, 1, 2, 3])
+    }
+
     /// Two or three wrong options, one pick: the meaning kind's rule.
     @Test func theCountAndThePickAreTheMeaningKindsRule() throws {
         for (question, _) in try questions() {
