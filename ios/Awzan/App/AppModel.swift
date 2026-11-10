@@ -21,6 +21,10 @@ final class AppModel {
     /// The Tables tab's choices. They last as long as the app is open.
     let tables: TablesModel
 
+    /// The Practice tab's draft and its count. They last as long as the app is
+    /// open; the draft starts at the default quiz length of launch.
+    let practice: PracticeModel
+
     /// The tab on screen. It lasts as long as the app is open.
     var selectedTab: AppTab = .home
 
@@ -35,6 +39,12 @@ final class AppModel {
         tables = TablesModel(lexicon: lexicon, conjugation: conjugation) {
             Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation)
         }
+        let counter = SetupCounter(lexicon: lexicon, conjugation: conjugation)
+        practice = PracticeModel(
+            draft: .firstOpen(length: settings[.defaultQuizLength].planLength),
+            counter: counter,
+            playableTypes: { Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation) },
+            recount: counter.recount)
     }
 
     /// Loads the lexicon, then the conjugation service, from what is bundled.
@@ -42,7 +52,8 @@ final class AppModel {
     /// from the lexicon.
     ///
     /// Takes about 0.15 s (a debug build), on the main thread, before the first
-    /// screen. Used by: AwzanApp, and the tests (with their own `Settings`).
+    /// screen, and about 7 ms more for the Practice tab's first count.
+    /// Used by: AwzanApp, and the tests (with their own `Settings`).
     static func load(settings: Settings = Settings()) throws -> AppModel {
         let lexicon = try LexiconService.load()
         let conjugation = try ConjugationService.load()
