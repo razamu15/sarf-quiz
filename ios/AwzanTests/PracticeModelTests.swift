@@ -73,6 +73,23 @@ struct PracticeModelTests {
         #expect(model.counted.plan.forms == [.i, .x])
     }
 
+    /// Each chip of a row ticks its own value, not one value for the whole row.
+    @Test(arguments: VerbForm.allCases)
+    func eachFormChipTogglesItsOwnForm(_ form: VerbForm) async {
+        var expected = PlanDraft.firstOpen(length: .fixed(10))
+        model.toggle(form)
+        expected.toggle(form)
+        await expectRecounted(expected)
+    }
+
+    @Test(arguments: Voice.allCases)
+    func eachVoiceChipTogglesItsOwnVoice(_ voice: Voice) async {
+        var expected = PlanDraft.firstOpen(length: .fixed(10))
+        model.toggle(voice)
+        expected.toggle(voice)
+        await expectRecounted(expected)
+    }
+
     /// A group's playable types go in together, as the app's playable types say.
     @Test func aVerbTypeChipRecounts() async {
         var expected = PlanDraft.firstOpen(length: .fixed(10))
