@@ -234,4 +234,30 @@ struct FromMeaningQuestionTests {
         let question = try #require(fromMeaningQuestion(about: qatala, in: past, using: &random))
         #expect(Set(try options(question).map(\.key)) == [.word("قَتَلَ"), .word("تَقَاتَلَ"), .word("قَتَلَا")])
     }
+
+    // MARK: When it stops
+
+    // The iOS simulator has no exit tests, so this runs only under `swift test` on the Mac.
+    #if os(macOS)
+    /// A pool with no charts has no cell to offer as a wrong option, so handing
+    /// it a word stops the app: a plan with no tenses, and تُنْصَرَ.
+    @Test func aPoolWithNoChartsStops() async {
+        let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            let lexicon = try LexiconService.load()
+            let conjugation = try ConjugationService.load()
+            let noCharts = WordPool(plan: QuizPlan(quizType: .fromMeaning, tenses: [], voices: [.malum, .majhul],
+                                                   moods: [.raf, .nasb, .jazm], forms: [.i], verbTypes: [.salim],
+                                                   length: .fixed(10)),
+                                    lexicon: lexicon, conjugation: conjugation)
+            let root = try #require(lexicon.root(forKey: "نصر"))
+            let spec = ConjugationSpec(root: root, form: .i,
+                                       shape: try #require(ChartShape(tense: .mudari, voice: .majhul, mood: .nasb)))
+            let tunsara = DrawnWord(conjugationSpec: spec, slot: .p3fs,
+                                    word: try #require(conjugation.conjugate(spec, slot: .p3fs)))
+            var random = SeededRandomSource(seed: 1)
+            _ = fromMeaningQuestion(about: tunsara, in: noCharts, using: &random)
+        }
+        #expect(standardError(result).contains("a meaning question needs a root with a form and a pool with a chart"))
+    }
+    #endif
 }
