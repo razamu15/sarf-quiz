@@ -179,7 +179,8 @@ rename stops them building:
 - `QuizRunStarterTests`: a starter keeps its three fields; it makes a recorder only when asked; the asking start by
   name and type.
 - `CoverPublicAccessTests`, through a plain `import SarfQuiz`, as the app sees it: the app makes a starter and a
-  cover and reads the page and its run; the five intents and the drawing start by name and type. Each signature is
+  cover and reads the page and its run, each into a plain `QuizRun`, so a run that might be missing stops the build:
+  `===` takes an optional on either side; the five intents and the drawing start by name and type. Each signature is
   pinned by a closure the test makes and never calls, because every body stops until it is written. The drawing
   start's answer is bound with a `guard let`, so a start that can't answer nil stops the build: Swift would quietly
   make a plain `QuizRun` optional to fit the closure.
@@ -189,8 +190,9 @@ rename stops them building:
   تَنْصُرُ on a walked first-open pool, going on or ended), a starter whose runs keep nothing, and a cover on each page.
 
 In the app's tests, `ios/AwzanTests/`: `AppModelQuizTests`, no cover is up at launch; `quizCover` is set from another
-file, so a private setter stops the build; and `openQuiz` by name and type. It lands after the first `wiring:` commit,
-which it needs.
+file, so a private setter stops the build; a change to `quizCover` is seen by whoever read it, so a field the model
+doesn't watch fails, as `RootView` would never put that cover up; and `openQuiz` by name and type. It lands after the
+first `wiring:` commit, which it needs.
 
 ---
 
