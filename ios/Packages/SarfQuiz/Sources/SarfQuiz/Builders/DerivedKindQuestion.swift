@@ -26,7 +26,7 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
 
     // Two noun types spelt alike are both right: مُشْتَقّ is the ism fāʿil and the
     // ism mafʿūl of اِشْتَقَّ.
-    let rightTypes = nouns.filter { $0.word == noun.word }.map(\.derivedNounType)
+    let rightNounTypes = nouns.filter { $0.word == noun.word }.map(\.derivedNounType)
     let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)
     // CHOICE: the options are made here, not by singleCorrect, which takes one
     // right option. The noun's own type first, then every other one, even one
@@ -34,7 +34,7 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
     let options = ([noun.derivedNounType] + DerivedNounType.allCases.filter { $0 != noun.derivedNounType })
         .map { nounType in
             AnswerOption(key: .derivedNounType(nounType), wordSpec: nil,
-                         isCorrect: rightTypes.contains(nounType), governingParticle: nil)
+                         isCorrect: rightNounTypes.contains(nounType), governingParticle: nil)
         }
     let wrongOptionCount = options.count { !$0.isCorrect }
     // CHOICE: every wrong noun type is offered, not cut to the row's most, so a
@@ -51,6 +51,6 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
             readings: parts.readings,
             // CHOICE: the same sentence as derivedPickQuestion(about:in:using:)'s,
             // written in each builder's file, naming every right noun type.
-            explanation: "\(noun.word) is the \(rightTypes.map(\.term.arabic).joined(separator: " and the "))"
+            explanation: "\(noun.word) is the \(rightNounTypes.map(\.term.arabic).joined(separator: " and the "))"
                 + " of \(parts.citation)."))
 }
