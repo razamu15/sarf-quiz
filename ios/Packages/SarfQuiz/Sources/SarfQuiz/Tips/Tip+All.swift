@@ -189,7 +189,8 @@ extension Tip {
                 """,
             arabicExample: nil),
         // The row answered part right: a wrong state beside the right ones, or a right one left out.
-        // CHOICE: these two come last, so a miss an earlier row already answers keeps the tips it had.
+        // CHOICE: these two come after the other iʿrāb tips, so where one of those fires, it is shown first.
+        // CHOICE: one row, which also covers a state picked beside mabnī, in its last sentence.
         Tip(
             id: "one-ending-one-irab", category: .mood,
             trigger: .everyRightPickedAndMore,
@@ -199,6 +200,8 @@ extension Tip {
                 them, so it is always picked alone.
                 """,
             arabicExample: "يَكْتُبُ · لَنْ يَكْتُبَ · لَمْ يَكْتُبْ"),
+        // CHOICE: the doer row's trigger, so this also fires on one wrong state picked for a word with two, where
+        // two other tips fire first.
         Tip(
             id: "select-every-matching-irab", category: .mood,
             trigger: .severalRightFewerPicked,

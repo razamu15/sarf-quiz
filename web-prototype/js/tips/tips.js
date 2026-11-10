@@ -185,16 +185,23 @@ export const TIPS = [
     en: 'This one IS inflected. The muḍāriʿ is muʿrab everywhere except nūn al-niswa, so unless the ending is ـْنَ, read the last ḥaraka — or the presence of the nūn — and pick a state.',
   },
   // The row answered part right: a wrong state beside the right ones, or a
-  // right one left out. These two come last, so a miss an earlier row already
-  // answers keeps the tips it had.
+  // right one left out.
+  // CHOICE: these two come after the other iʿrāb tips, so where one of those
+  // fires, it is shown first.
   {
     id: 'one-ending-one-irab', category: 'mood',
+    // CHOICE: every right state and more, not a count of picks against right
+    // states, so it fires only where the one mistake is the state beside them.
+    // CHOICE: one row, which also covers a state picked beside mabnī, in its
+    // last sentence.
     when: (q, a) => a.expected.every((k) => picked(a, k)) && a.given.length > a.expected.length,
     en: 'An ending names ONE iʿrāb, unless the sign that tells two apart cannot show on it — as when the nūn drops in both naṣb and jazm. Pick only the states the ending can be. Mabnī means none of them, so it is always picked alone.',
     ar: 'يَكْتُبُ · لَنْ يَكْتُبَ · لَمْ يَكْتُبْ',
   },
   {
     id: 'select-every-matching-irab', category: 'mood',
+    // CHOICE: the doer row's test, so this also fires on one wrong state picked
+    // for a word with two, where two other tips fire first.
     when: (q, a) => a.expected.length > 1 && a.given.length < a.expected.length,
     en: 'This ending is the same in more than one iʿrāb, so every state it can be is right and each had to be selected. It happens where the sign that would tell them apart cannot show — a nūn dropped in naṣb and jazm alike, an alif that takes no fatḥa, or a doubled letter that cannot rest on a sukūn.',
     ar: 'يَنْسَى · لَنْ يَنْسَى',

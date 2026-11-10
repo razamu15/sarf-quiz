@@ -146,9 +146,9 @@ struct TipTests {
         #expect(Tip.fitting(miss, in: try Samples.parseCard()).map(\.id) == ["select-every-matching-irab"])
     }
 
-    /// يَكْتُبَا, manṣūb and majzūm: where the older tips fire, they come first,
-    /// so the sheet shows the two it showed before.
-    @Test func theOlderIrabTipsComeFirst() throws {
+    /// يَكْتُبَا, manṣūb and majzūm: the part-right tips come after the other
+    /// iʿrāb tips, so where one of those fires, it is shown first.
+    @Test func thePartRightTipsComeAfterTheOtherIrabTips() throws {
         let card = try Samples.parseCard()
         let marfuBeside = Self.irab(picked: [.nasb, .jazm, .raf], wanted: [.nasb, .jazm])
         #expect(Tip.fitting(marfuBeside, in: card).map(\.id) == [

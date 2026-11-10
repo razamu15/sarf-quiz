@@ -162,8 +162,8 @@ struct TipSweepTests {
         }
     }
 
-    /// The part-right sweeps reach the iʿrāb rows the older tips left bare: a marfūʿ word and a mabnī one with a
-    /// state beside the right one, and a word both marfūʿ and manṣūb with one of the two left out.
+    /// The part-right sweeps reach the iʿrāb rows the part-right tips are for: a marfūʿ word and a mabnī one with
+    /// a state beside the right one, and a word both marfūʿ and manṣūb with one of the two left out.
     @Test func thePartRightSweepsReachTheIrabRowsThatNeedTheirOwnTips() {
         let beside = Set(questions.flatMap(answersWithAWrongChipBesideTheRightOnes(to:)).flatMap(Self.irabWanted))
         #expect(beside.isSuperset(of: [[.irabState(.raf)], [.irabState(.mabni)]]))
