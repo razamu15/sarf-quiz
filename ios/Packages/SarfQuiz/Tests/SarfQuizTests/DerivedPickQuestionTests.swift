@@ -1,0 +1,140 @@
+// Pick the derivative: the verb and the noun wanted on the card, the noun among up to three near misses.
+
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+@Suite("Pick the derivative")
+struct DerivedPickQuestionTests {
+    private let samples: DerivedQuestionSamples
+
+    init() throws {
+        samples = try DerivedQuestionSamples()
+    }
+
+    /// اِسْتَخْرَجَ asked for its ism fāʿil: مُسْتَخْرِج, beside its own other two
+    /// nouns and the ism fāʿil of one of خرج's other forms.
+    @Test func istakhrajaItsIsmFail() throws {
+        let pool = samples.widestPool
+        let verb = try samples.verb("خرج", .x, in: pool)
+        let asked = samples.questions(about: verb, in: pool, seeds: 0..<32, asking: derivedPickQuestion(about:in:using:))
+            .compactMap { $0 }.filter { $0.wordSpec.derivedNounType == .ismFail }
+        #expect(!asked.isEmpty)
+        let root = verb.root
+        for question in asked {
+            #expect(question.category == .derivedPick)
+            #expect(question.wordSpec == WordSpec(root: root, form: .x, position: .derivedNoun(type: .ismFail)))
+            #expect(question.prompt == .derivedRequest(verb: "اِسْتَخْرَجَ", gloss: "to extract"))
+            #expect(question.ask == "Which is the doer noun (ism fāʿil) of this verb?")
+            #expect(question.feedback == Feedback(
+                readings: ["one who extracts"],
+                explanation: "مُسْتَخْرِج is the اسْم فَاعِل of اِسْتَخْرَجَ يَسْتَخْرِجُ."))
+            let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
+            #expect(options.filter(\.isCorrect).map(\.key) == [.word("مُسْتَخْرِج")])
+            let wrong = options.filter { !$0.isCorrect }
+            #expect(wrong.count == 3)
+            #expect(wrong.contains(AnswerOption(
+                key: .word("مُسْتَخْرَج"), wordSpec: WordSpec(root: root, form: .x, position: .derivedNoun(type: .ismMaful)),
+                isCorrect: false, governingParticle: nil)))
+            #expect(wrong.contains(AnswerOption(
+                key: .word("اِسْتِخْرَاج"), wordSpec: WordSpec(root: root, form: .x, position: .derivedNoun(type: .masdar)),
+                isCorrect: false, governingParticle: nil)))
+            let fromOtherForms: [OptionKey: VerbForm] = [
+                .word("خَارِج"): .i, .word("مُخَرِّج"): .ii, .word("مُخْرِج"): .iv, .word("مُتَخَرِّج"): .v,
+            ]
+            let third = try #require(wrong.first { fromOtherForms[$0.key] != nil })
+            #expect(third.wordSpec == WordSpec(root: root, form: try #require(fromOtherForms[third.key]),
+                                               position: .derivedNoun(type: .ismFail)))
+        }
+    }
+
+    /// صَامَ is used in Form I alone and takes no object: its two nouns leave one
+    /// wrong word, too few to ask with.
+    @Test func samaHasTooFewWrongWords() throws {
+        let pool = samples.widestPool
+        let verb = try samples.verb("صوم", .i, in: pool)
+        #expect(pool.conjugation.derivedNouns(of: verb).count == 2)
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<16, asking: derivedPickQuestion(about:in:using:))
+        #expect(made.allSatisfy { $0 == nil })
+    }
+
+    /// A lafīf verb has no nouns yet, so nothing to choose between.
+    @Test func aVerbWithNoNounsIsNotAsked() throws {
+        let pool = samples.widestPool
+        let verb = try samples.verb("ولي", .i, in: pool)
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<8, asking: derivedPickQuestion(about:in:using:))
+        #expect(made.allSatisfy { $0 == nil })
+    }
+
+    /// Every verb in the widest pool, four seeds each: the right word is the noun
+    /// at the question's word spec; each wrong word is another noun of the same
+    /// root, written as its own word spec says, either the verb's own of another
+    /// type or the same type from another form; every word is offered once; and
+    /// there are as many wrong words as `ChoiceRule.derivedPick` allows.
+    @Test func everyQuestionHoldsTogether() throws {
+        let pool = samples.widestPool
+        for verb in pool.candidates {
+            for question in samples.questions(about: verb, in: pool, seeds: 0..<4,
+                                              asking: derivedPickQuestion(about:in:using:)).compactMap({ $0 }) {
+                let label = Comment(rawValue: "\(verb.root.key) \(verb.form.name)")
+                let nounType = try #require(question.wordSpec.derivedNounType, label)
+                #expect(question.category == .derivedPick, label)
+                #expect(question.wordSpec == WordSpec(root: verb.root, form: verb.form,
+                                                      position: .derivedNoun(type: nounType)), label)
+                guard case .choice(let selectionRule, let options) = question.response else {
+                    Issue.record("not a choice, \(label.rawValue)")
+                    continue
+                }
+                #expect(selectionRule == ChoiceRule.derivedPick.selectionRule, label)
+                let right = options.filter(\.isCorrect)
+                #expect(right.count == 1, label)
+                let rightWord = pool.conjugation.derivedNoun(verb.root, form: verb.form, type: nounType)
+                #expect(right.first?.key == rightWord.map(OptionKey.word), label)
+                #expect(right.first?.wordSpec == question.wordSpec, label)
+                #expect(Set(options.map(\.key)).count == options.count, label)
+                #expect(options.allSatisfy { $0.governingParticle == nil }, label)
+                let wrong = options.filter { !$0.isCorrect }
+                #expect(ChoiceRule.derivedPick.wrongOptionRange.contains(wrong.count), label)
+                for option in wrong {
+                    let spec = try #require(option.wordSpec, label)
+                    let type = try #require(spec.derivedNounType, label)
+                    #expect(spec.rootKey == verb.root.key, label)
+                    #expect((spec.form == verb.form) != (type == nounType), label)
+                    let word = pool.conjugation.derivedNoun(try samples.root(of: spec), form: spec.form, type: type)
+                    #expect(option.key == word.map(OptionKey.word), label)
+                }
+            }
+        }
+    }
+
+    /// The card's verb is the past he-form, and the gloss and readings are the
+    /// verb's own: the citation's first word, its form's gloss, the noun's English.
+    @Test func theCardShowsThePastHeForm() throws {
+        let pool = samples.widestPool
+        for verb in pool.candidates {
+            for question in samples.questions(about: verb, in: pool, seeds: 0..<2,
+                                              asking: derivedPickQuestion(about:in:using:)).compactMap({ $0 }) {
+                let label = Comment(rawValue: "\(verb.root.key) \(verb.form.name)")
+                let citation = try #require(pool.conjugation.citation(verb.root, form: verb.form), label)
+                let gloss = try #require(verb.root.forms[verb.form]?.gloss, label)
+                let pastHeForm = String(try #require(citation.split(separator: " ").first, label))
+                #expect(question.prompt == .derivedRequest(verb: pastHeForm, gloss: gloss), label)
+                #expect(!gloss.isEmpty, label)
+                let nounType = try #require(question.wordSpec.derivedNounType, label)
+                let reading = MeaningService.derivedNounMeaning(verb.root, form: verb.form, type: nounType)
+                #expect(question.feedback.readings == (reading.map { [$0] } ?? []), label)
+            }
+        }
+    }
+
+    /// The entry asks about some verb of the pool.
+    @Test func theEntryAsksAboutAVerbOfThePool() throws {
+        let pool = samples.pool(verbTypes: [.salim], forms: [.i, .ii, .x])
+        for seed: UInt64 in 0..<8 {
+            var random = SeededRandomSource(seed: seed)
+            let question = try #require(derivedPickQuestion(from: pool, using: &random))
+            #expect(question.category == .derivedPick)
+            #expect(pool.candidates.contains { $0.root.key == question.wordSpec.rootKey && $0.form == question.wordSpec.form })
+        }
+    }
+}

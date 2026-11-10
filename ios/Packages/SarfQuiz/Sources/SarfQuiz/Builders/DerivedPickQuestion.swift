@@ -1,0 +1,69 @@
+// Pick the derivative: a verb and the derived noun wanted, and the noun picked from up to four words.
+
+import SarfCore
+
+/// A pick-the-derivative question about some verb in the pool.
+/// derivedKindQuestion(from:using:) and derivedFormQuestion(from:using:) are the
+/// same, each with its own maker.
+///
+/// Used by: dispatch.
+func derivedPickQuestion(from pool: WordPool, using random: inout some RandomSource) -> Question? {
+    derivedQuestionFromSomeVerb(in: pool, using: &random, asking: derivedPickQuestion(about:in:using:))
+}
+
+/// Which of up to four words is this verb's N, the noun picked at random. The
+/// wrong words are the verb's other nouns, then the same noun from the root's
+/// other forms, so each is a near miss.
+///
+///     اِسْتَخْرَجَ "to extract", Form X, ism fāʿil
+///       right مُسْتَخْرِج · wrong مُسْتَخْرَج, اِسْتِخْرَاج, and one of خَارِج, مُخَرِّج, …
+///
+/// Nil when the verb has fewer than two nouns, or fewer than two wrong words.
+///
+/// Used by: derivedPickQuestion(from:using:), its tests.
+func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
+                         using random: inout some RandomSource) -> Question? {
+    let nouns = pool.conjugation.derivedNouns(of: verb)
+    // Fewer than two and there is nothing to choose between.
+    guard nouns.count >= 2, let noun = nouns.randomElement(using: &random) else { return nil }
+
+    let nounsOfOtherTypes = nouns.filter { $0.derivedNounType != noun.derivedNounType }.map { other in
+        AnswerOption(key: .word(other.word),
+                     wordSpec: WordSpec(root: verb.root, form: verb.form,
+                                        position: .derivedNoun(type: other.derivedNounType)),
+                     isCorrect: false, governingParticle: nil)
+    }
+    let otherForms = VerbForm.allCases.filter { $0 != verb.form && verb.root.forms[$0] != nil }
+        .shuffled(using: &random)
+    let sameNounInOtherForms = otherForms.compactMap { form in
+        pool.conjugation.derivedNoun(verb.root, form: form, type: noun.derivedNounType).map { word in
+            AnswerOption(key: .word(word),
+                         wordSpec: WordSpec(root: verb.root, form: form,
+                                            position: .derivedNoun(type: noun.derivedNounType)),
+                         isCorrect: false, governingParticle: nil)
+        }
+    }
+    // CHOICE: a word two nouns share is offered once, as the first of them: the
+    // verb's own noun before another form's. The right word is never a wrong one.
+    var offeredKeys: Set<OptionKey> = [.word(noun.word)]
+    let wrongOptions = (nounsOfOtherTypes + sameNounInOtherForms)
+        .filter { offeredKeys.insert($0.key).inserted }
+        .prefix(ChoiceRule.derivedPick.wrongOptionRange.upperBound)
+    guard wrongOptions.count >= ChoiceRule.derivedPick.wrongOptionRange.lowerBound else { return nil }
+
+    let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType)
+    let pastHeForm = pool.conjugation.conjugate(
+        ConjugationSpec(root: verb.root, form: verb.form, shape: .madiMalum), slot: .p3ms)
+    guard let pastHeForm, let citation = pool.conjugation.citation(verb.root, form: verb.form) else {
+        preconditionFailure("\(verb.root.key) in \(verb.form.name) has nouns but no name")
+    }
+    let right = AnswerOption(key: .word(noun.word), wordSpec: parts.wordSpec, isCorrect: true, governingParticle: nil)
+    return Question(
+        category: .derivedPick,
+        wordSpec: parts.wordSpec,
+        prompt: .derivedRequest(verb: pastHeForm, gloss: parts.gloss),
+        response: singleCorrect(right, among: Array(wrongOptions), using: &random),
+        feedback: Feedback(
+            readings: parts.readings,
+            explanation: "\(noun.word) is the \(noun.derivedNounType.term.arabic) of \(citation)."))
+}
