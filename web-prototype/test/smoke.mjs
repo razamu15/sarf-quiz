@@ -2479,6 +2479,12 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
     'and the rows that were right are still recorded right');
   check(partial.parts.find((p) => p.axis === oneOff.axis).given.join() === badKey,
     'the wrong row remembers what was actually picked — "you said X, it is Y" needs it');
+  // A row left blank is an empty pick: wrong, never judged as its right chips.
+  const { [oneOff.axis]: _leftBlank, ...everyOtherRow } = right;
+  const blank = grade(q, everyOtherRow);
+  const blankRow = blank.parts.find((p) => p.axis === oneOff.axis);
+  check(!blank.correct && !blankRow.correct && blankRow.given.length === 0,
+    'a row left blank is graded wrong, with nothing picked, and so is its card');
 
   // D-78 — ONE CARD, ONE ROW PER AXIS IN HISTORY. The fan-out is invisible until
   // the stats screens ship and is the step most likely to be "simplified" away;
