@@ -70,6 +70,17 @@ struct QuestionStreamNextTests {
         #expect(stream.droppedForSession.isEmpty)
     }
 
+    /// A repeat is one failure of the 250, so the 13-word pool gives all 13, whatever the seed. Once 12 are out
+    /// about one draw in 14 finds the last, so 20 repeats in a row come about once in four seeds, 50 about once
+    /// in a hundred, and 250 next to never.
+    @Test func aPoolOfRepeatsGivesEveryWordWhateverTheSeed() throws {
+        let pool = try RunPools.nasaraInThePast(length: .endless)
+        for seed in UInt64(0)..<100 {
+            var stream = QuestionStream(random: SeededRandomSource(seed: seed))
+            #expect(drawn(13, from: pool, by: &stream).count == 13, "seed \(seed) ran dry early")
+        }
+    }
+
     /// No word fits Voice and the doer together: after 250 draws Voice is dropped, the card asks the rest,
     /// and relevance retires Voice for the session.
     @Test func aRowNoWordFitsIsDroppedAndTheCardAsksTheRest() throws {
