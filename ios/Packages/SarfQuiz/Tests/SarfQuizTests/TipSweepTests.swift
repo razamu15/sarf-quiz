@@ -1,4 +1,4 @@
-// Every builder's questions, answered wrong as smoke.mjs answers them: each wrong answer gets a tip, no right one does.
+// Every builder's questions answered wrong, part right included, as smoke.mjs does: each gets a tip, a right one none.
 
 import SarfCore
 import Testing
@@ -22,8 +22,8 @@ private let sweptPlans: [QuizPlan] = [
 
 // CHOICE: the wrong ways are smoke.mjs's: each wrong chip alone in one row, the
 // other rows right; each wrong option alone; one wrong word typed. A blank row is
-// not a submission the screen can make, and a many-pick row's partial picks are
-// left out, as the smoke leaves them.
+// not a submission the screen can make. A many-pick row answered part right is
+// swept by the two functions after this one, as the smoke sweeps it.
 /// Every wrong answer one question can be given, the way `smoke.mjs` gives them,
 /// each graded.
 ///
@@ -50,6 +50,42 @@ private func everyWrongAnswer(to question: Question) -> [Answer] {
         }
     case .typed:
         return [grade(question, .typed(text: "خطأ"), answeredAt: answeredAt)]
+    }
+}
+
+/// A parse card's many-pick rows, each answered with its right chips and one wrong chip beside them, the other
+/// rows right, each graded. None for a choice or typed question.
+///
+///     تَنْصُرُ   mood [raf, nasb] · mood [raf, jazm] · mood [raf, mabni] · voice [malum, majhul] · doer …
+///
+/// Used by: TipSweepTests.
+private func answersWithAWrongChipBesideTheRightOnes(to question: Question) -> [Answer] {
+    guard case .parse(let rows) = question.response else { return [] }
+    let right = rightPicks(for: rows)
+    return rows.filter { $0.selectionRule == .many }.flatMap { row in
+        row.options.filter { !$0.isCorrect }.map { option in
+            var picked = right
+            picked[row.axis, default: []].insert(option.key)
+            return grade(question, .parse(picked: picked), answeredAt: QuizRunSamples.nineThirty)
+        }
+    }
+}
+
+/// A parse card's many-pick rows with several right chips, each answered with one of them left out, the other
+/// rows right, each graded. None for a choice or typed question.
+///
+///     يُرْمَى   mood [nasb] · mood [raf]
+///
+/// Used by: TipSweepTests.
+private func answersWithARightChipLeftOut(to question: Question) -> [Answer] {
+    guard case .parse(let rows) = question.response else { return [] }
+    let right = rightPicks(for: rows)
+    return rows.filter { $0.selectionRule == .many && $0.correctKeys.count > 1 }.flatMap { row in
+        row.correctKeys.map { key in
+            var picked = right
+            picked[row.axis]?.remove(key)
+            return grade(question, .parse(picked: picked), answeredAt: QuizRunSamples.nineThirty)
+        }
     }
 }
 
@@ -91,7 +127,8 @@ struct TipSweepTests {
         #expect(questions.flatMap(everyWrongAnswer(to:)).count > 500)
     }
 
-    /// Each wrong answer `smoke.mjs` gives gets at least one tip. Part-right picks on a many-pick row are not swept.
+    /// Each wrong answer `smoke.mjs` gives, one wrong chip alone in a row, gets at least one tip. The part-right
+    /// picks are the next two tests.
     @Test func everyWrongAnswerGetsATip() {
         for question in questions {
             for answer in everyWrongAnswer(to: question) {
@@ -100,6 +137,38 @@ struct TipSweepTests {
                         "no tip for \(question.category) \(question.wordSpec.rootKey) given \(answer.given)")
             }
         }
+    }
+
+    /// A many-pick row answered with its right chips and a wrong one beside them gets a tip: تَنْصُرُ picked
+    /// marfūʿ and manṣūb.
+    @Test func aWrongChipBesideTheRightOnesGetsATip() {
+        for question in questions {
+            for answer in answersWithAWrongChipBesideTheRightOnes(to: question) {
+                #expect(!answer.isCorrect)
+                #expect(!Tip.shown(for: answer).isEmpty,
+                        "no tip for \(question.wordSpec.rootKey) given \(answer.given)")
+            }
+        }
+    }
+
+    /// A many-pick row answered with one of its right chips left out gets a tip: يُرْمَى picked marfūʿ alone.
+    @Test func aRightChipLeftOutGetsATip() {
+        for question in questions {
+            for answer in answersWithARightChipLeftOut(to: question) {
+                #expect(!answer.isCorrect)
+                #expect(!Tip.shown(for: answer).isEmpty,
+                        "no tip for \(question.wordSpec.rootKey) given \(answer.given)")
+            }
+        }
+    }
+
+    /// The part-right sweeps reach the iʿrāb rows the older tips left bare: a marfūʿ word and a mabnī one with a
+    /// state beside the right one, and a word both marfūʿ and manṣūb with one of the two left out.
+    @Test func thePartRightSweepsReachTheIrabRowsThatNeedTheirOwnTips() {
+        let beside = Set(questions.flatMap(answersWithAWrongChipBesideTheRightOnes(to:)).flatMap(Self.irabWanted))
+        #expect(beside.isSuperset(of: [[.irabState(.raf)], [.irabState(.mabni)]]))
+        let leftOut = Set(questions.flatMap(answersWithARightChipLeftOut(to:)).flatMap(Self.irabWanted))
+        #expect(leftOut.contains([.irabState(.raf), .irabState(.nasb)]))
     }
 
     /// No tip follows a right answer.
@@ -114,7 +183,9 @@ struct TipSweepTests {
     /// The tips are a function of the answer: asked twice, they are the same.
     @Test func theTipsAreTheSameAskedTwice() {
         for question in questions {
-            for answer in everyWrongAnswer(to: question) {
+            let answers = everyWrongAnswer(to: question) + answersWithAWrongChipBesideTheRightOnes(to: question)
+                + answersWithARightChipLeftOut(to: question)
+            for answer in answers {
                 #expect(Tip.shown(for: answer) == Tip.shown(for: answer))
             }
         }
@@ -124,5 +195,15 @@ struct TipSweepTests {
     @Test func everyCategoryFiresATip() {
         let fired = Set(questions.flatMap(everyWrongAnswer(to:)).flatMap(Tip.shown(for:)).map(\.category))
         #expect(fired == Set(JudgementCategory.allCases))
+    }
+
+    /// The right chips of each wrong iʿrāb row in an answer.
+    ///
+    /// Used by: thePartRightSweepsReachTheIrabRowsThatNeedTheirOwnTips().
+    private static func irabWanted(_ answer: Answer) -> [[OptionKey]] {
+        Confusion.all(in: answer).compactMap { confusion in
+            guard case .keys(.mood, _, let wanted) = confusion else { return nil }
+            return wanted
+        }
     }
 }
