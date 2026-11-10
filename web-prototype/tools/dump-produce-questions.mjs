@@ -19,9 +19,9 @@
 // THE RULES THE FORMAT FOLLOWS
 //   · The JS's own names and values, as dump-pool.mjs writes them, so any
 //     mapping sits in the Swift test beside the assertion.
-//   · The prompt's chips are left out. The Swift question has none: the app
-//     makes the card's pills from the word spec.
-//   · Absence is null: a feedback with no reading ('' in the JS).
+//   · CHOICE: the prompt's chips are left out. The Swift question has none:
+//     the app makes the card's pills from the word spec.
+//   · CHOICE: absence is null: a feedback with no reading ('' in the JS).
 //   · One line per question, so a changed fact is a one-line diff.
 //
 //   node tools/dump-produce-questions.mjs            write the file
