@@ -61,7 +61,7 @@ extension VerbTypeGroup {
     ///
     ///     ajwaf   Hollow   أَجْوَف
     ///
-    /// Used by: the Tables search rows.
+    /// Used by: the Tables search rows, the app's debug page (each verb type's engine).
     public var term: Term {
         switch self {
         case .salim:  return Term("Sound", "سَالِم")

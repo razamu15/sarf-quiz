@@ -16,8 +16,9 @@ import SwiftData
 /// A day is a local day of `calendar`, worked out when a number is read: 23:30 on
 /// 3 Nov in New York counts for 3 Nov there, and for 4 Nov once read in London.
 ///
-/// Used by: AppModel (makes the one, beside the history service), HomeModel,
-/// ResultsModel (the streak line), MoreModel, the stats tests, AppModelOpenQuizTests.
+/// Used by: AppModel (makes the one, beside the history service, and hands its
+/// count to More's history model), HomeModel, ResultsModel (the streak line), the
+/// stats tests, AppModelOpenQuizTests.
 @MainActor struct StatsService {
     private let context: ModelContext
     private let calendar: Calendar

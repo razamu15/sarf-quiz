@@ -11,7 +11,7 @@ import SwiftUI
 ///     SectionLabel("Voice", note: "select all that apply")
 ///     SectionLabel("Who the doer can be", mark: .cross)   // a parse row with a miss
 ///
-/// Used by: Tables' pickers and form chips; More's Study and About sections and its
+/// Used by: Tables' pickers and form chips; More's sections, its debug page and its
 /// licences page; AxisGroup, for a parse row's label; SetupBar and StatStrip, for
 /// their headings; the gallery's SharedPiecesBench; and SectionLabelTests.
 public struct SectionLabel: View {
