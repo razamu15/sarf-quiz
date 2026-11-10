@@ -26,11 +26,13 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
     let right = AnswerOption(key: .derivedNounType(noun.derivedNounType), wordSpec: nil,
                              isCorrect: true, governingParticle: nil)
     // Every other noun type, even one this verb has no noun of.
-    // CHOICE: that is always the two ChoiceRule.derivedKind counts, so its range
-    // is not read here; the tests check the two agree.
     let wrongOptions = DerivedNounType.allCases.filter { $0 != noun.derivedNounType }.map { other in
         AnswerOption(key: .derivedNounType(other), wordSpec: nil, isCorrect: false, governingParticle: nil)
     }
+    // CHOICE: every other noun type is offered, not cut to the row's most, so a
+    // count outside ChoiceRule.derivedKind's range stops the app instead.
+    precondition(ChoiceRule.derivedKind.wrongOptionRange.contains(wrongOptions.count),
+                 "\(wrongOptions.count) other noun types, outside ChoiceRule.derivedKind's range")
     return Question(
         category: .derivedKind,
         wordSpec: parts.wordSpec,
