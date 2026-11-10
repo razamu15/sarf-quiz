@@ -89,11 +89,15 @@ struct QuizModelBarTests {
 
     // MARK: Quitting
 
-    /// ✕ just leaves while nothing is answered, and asks first once something is.
+    /// ✕ just leaves while nothing is answered, and asks first once something is, on the next question too.
     @Test func quitAsksFirstOnceSomethingIsAnswered() throws {
         let model = QuizModel(run: try QuizModelRuns.drawn(.fromMeaning, length: .fixed(5)))
         #expect(!model.quitAsksFirst)
         QuizModelAnswers.right(model)
+        #expect(model.quitAsksFirst)
+        // The next question is blank, but one answer is saved.
+        model.advance()
+        #expect(!model.isChecked)
         #expect(model.quitAsksFirst)
     }
 }

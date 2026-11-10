@@ -186,8 +186,25 @@ struct QuizModelTests {
         #expect(model.answerSheet == nil)
         #expect(model.promptCardSize == .full)
         #expect(model.prompt == model.run.questions[1].prompt)
+        #expect(model.promptWordSpec == model.run.questions[1].wordSpec)
         #expect(everyAnswer(model).allSatisfy { $0.state == .untouched })
         #expect(model.checkButton == .disabled)
+    }
+
+    /// Each question of a set length puts its own card on screen: its prompt, and the word its root tiles and pills
+    /// are read off, never the first question's.
+    @Test(arguments: QuizType.allCases)
+    func eachQuestionShowsItsOwnCard(quizType: QuizType) throws {
+        let model = QuizModel(run: try QuizModelRuns.drawn(quizType, length: .fixed(5)))
+        let questions = model.run.questions
+        // More than one word is asked, so a card stuck on one of them would show.
+        #expect(Set(questions.map(\.wordSpec)).count > 1)
+        for (index, question) in questions.enumerated() {
+            #expect(model.prompt == question.prompt, "question \(index + 1)")
+            #expect(model.promptWordSpec == question.wordSpec, "question \(index + 1)")
+            QuizModelAnswers.right(model)
+            if model.run.hasNext { model.advance() }
+        }
     }
 
     /// The model reads the run each time: a view that read Check is told when a chip is tapped.
