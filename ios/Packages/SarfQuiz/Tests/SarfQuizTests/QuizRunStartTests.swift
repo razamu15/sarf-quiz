@@ -169,6 +169,23 @@ struct QuizRunStartTests {
         #expect(first.questions == second.questions)
     }
 
+    /// The same seed starts the same endless run twice, and it goes on the same: the stream it keeps draws from
+    /// the source it is handed.
+    @Test func aSeededEndlessRunGivesTheSameQuestionsTwice() throws {
+        let pool = try RunPools.walked(QuizRunSamples.endlessPlan)
+        let first = try #require(drawnRun(from: pool, as: .endless, seed: 23))
+        let second = try #require(drawnRun(from: pool, as: .endless, seed: 23))
+        for run in [first, second] {
+            for _ in 0..<5 {
+                QuizRunSamples.answerRight(run)
+                run.check()
+                run.advance()
+            }
+        }
+        #expect(first.questions.count == 6)
+        #expect(first.questions == second.questions)
+    }
+
     /// Drill these again asks the questions given, as they were, saved as such with the pool's plan.
     @Test func askingStartsWithTheQuestionsGiven() throws {
         let questions = [try QuestionSamples.parseCard(), try QuestionSamples.produce()]
