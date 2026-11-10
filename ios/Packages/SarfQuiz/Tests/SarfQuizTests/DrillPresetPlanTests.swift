@@ -75,7 +75,8 @@ struct DrillPresetPlanTests {
 
     /// The startup guard the Home spec asks for: every drill, under v1's gate and
     /// with every engine type released, has words, and a seeded drill of it is five
-    /// parse cards with no word twice.
+    /// parse cards with no word twice. These pools are large, so a repeat is rare
+    /// here; DrillPresetNoWordTwiceTests pins the rule on a pool of one verb.
     @Test(arguments: DrillPreset.allCases, [shippedGate, ContentGate(mahmuz: true, lafif: true)])
     func aSeededDrillIsFiveParseCardsWithNoWordTwice(drill: DrillPreset, gate: ContentGate) throws {
         let pool = try pool(of: drill, playableTypes: try playableTypes(gate))
