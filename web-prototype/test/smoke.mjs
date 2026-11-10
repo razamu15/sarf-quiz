@@ -713,6 +713,9 @@ check(availableCharts(qala, 'I').length === 9,
     'either form alone grades the Form row right');
   check(!grade(card, { form: ['I', 'IV'] }).parts[0].correct,
     'and both at once is no answer: a one-pick row takes one chip');
+  const undeclared = { response: { mode: 'parse', axes: [{ ...formRow, select: undefined }] } };
+  check(errorOf(() => grade(undeclared, { form: ['I'] }))?.includes('the form row must declare one pick or many'),
+    'a parse row that declares neither pick throws, rather than be judged one way or the other');
 }
 
 // The iʿrāb row's mabnī chip — 🔒 D-75. Four cells in ten take no iʿrāb at all,
