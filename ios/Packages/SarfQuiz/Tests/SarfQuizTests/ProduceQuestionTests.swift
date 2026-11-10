@@ -2,7 +2,7 @@
 //
 // Expected values are from web-prototype/js/quiz/builders/produce.js, run on the same words.
 
-// Testable, so a test can build a root with no English parts.
+// CHOICE: testable, so a test can build a root with no English parts; the lexicon has none.
 @testable import SarfCore
 import Testing
 @testable import SarfQuiz
