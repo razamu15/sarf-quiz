@@ -15,8 +15,9 @@ import SarfCore
 /// one: تَنْصُرُ's doer row wants هِيَ and أَنْتَ both.
 ///
 /// A submission the screen can't send is a programming error, and stops the
-/// app: one in another mode than the question's, a pick that wasn't offered, a
-/// blank row or question, two picks where one is asked, or a blank word.
+/// app: one in another mode than the question's, a pick it never offered or for
+/// a row it doesn't ask, a blank row or choice, two picks where one is asked, or
+/// a word that is blank once trimmed.
 ///
 /// Used by: the quiz run.
 public func grade(_ question: Question, _ submission: Submission, answeredAt: Date) -> Answer {
