@@ -106,6 +106,70 @@ struct ParseQuestionSmokeTests {
                 "no identify question shows a particle — it would give the iʿrāb away")
     }
 
+    // MARK: Storage round trip
+
+    /// smoke.mjs's twelve cards, past and present, maʿrūf, marfūʿ, Forms I and II, each answered with every
+    /// row's right chips, and each answer as it reads back from its saved JSON.
+    /// Used by: the two storage tests below.
+    private func storedAnswers() throws -> [(answer: Answer, revived: Answer)] {
+        let qs = try cards(12, from: poolOf(tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
+                                            forms: [.i, .ii], verbTypes: [.salim]))
+        return try qs.map { q in
+            let answer = grade(q, .parse(picked: rightPicks(for: try #require(parseRows(of: q)))),
+                               answeredAt: answeredAt)
+            return (answer, try SavedJSON.decode(Answer.self, from: try SavedJSON.encode(answer)))
+        }
+    }
+
+    @Test("answering every row correctly grades the card correct")
+    func answeringEveryBuiltRowRightGradesTheCardRight() throws {
+        let stored = try storedAnswers()
+        #expect(stored.count == 12 && stored.allSatisfy(\.answer.isCorrect),
+                "answering every row correctly grades the card correct")
+    }
+
+    /// An answer holds its whole question and is saved as it is, so every field must survive JSON.
+    @Test("a parse Answer survives the round trip to storage WITH its per-axis parts")
+    func aBuiltCardsAnswerSurvivesTheRoundTrip() throws {
+        let stored = try storedAnswers()
+        // A row's wanted chips are its question row's right chips; the judgement doesn't repeat them.
+        #expect(stored.allSatisfy { answer, revived in
+            revived.isCorrect == answer.isCorrect && rowJudgements(of: revived) == rowJudgements(of: answer)
+                && parseRows(of: revived.question)?.map(\.correctKeys)
+                    == parseRows(of: answer.question)?.map(\.correctKeys)
+        }, "a parse Answer survives the round trip to storage WITH its per-axis parts")
+        #expect(stored.allSatisfy { _, revived in
+            guard let rows = parseRows(of: revived.question) else { return false }
+            return !rows.isEmpty && rows.allSatisfy { !$0.correctKeys.isEmpty }
+        }, "every stored axis row keeps its answer key — a Set would serialise to {}")
+        // The answer saves its question, one judgement per row, its verdict and its time, and no list beside them.
+        let savedFields = try stored.map { stored in
+            let json = Data(try SavedJSON.encode(stored.answer).utf8)
+            return try #require(JSONSerialization.jsonObject(with: json) as? [String: Any]).keys.sorted()
+        }
+        #expect(stored.allSatisfy { rowJudgements(of: $0.revived)?.count == parseRows(of: $0.answer.question)?.count }
+                && savedFields.allSatisfy { $0 == ["answeredAt", "given", "isCorrect", "question"] },
+                "a parse Answer stores no flat given/expected — the answer is per row, and one flat list would be a second source of truth")
+        // The ask is the glossary's, read off the category, so the category and the prompt are what say it.
+        #expect(stored.allSatisfy { answer, revived in
+            guard case .word = revived.question.prompt else { return false }
+            return revived.question.category == .parse && revived.question.prompt == answer.question.prompt
+        }, "a stored question still knows what card it was and what it asked")
+        #expect(stored.allSatisfy { answer, revived in
+            guard let rows = parseRows(of: revived.question) else { return false }
+            return rows.allSatisfy { !$0.options.isEmpty }
+                && rows.map(\.options) == parseRows(of: answer.question)?.map(\.options)
+        }, "a stored card still carries the options every row offered — Q21 needs them")
+        #expect(stored.allSatisfy { answer, revived in
+            parseRows(of: revived.question)?.map(\.selectionRule)
+                == parseRows(of: answer.question)?.map(\.selectionRule)
+        }, "and each row still says whether it was one-of or all-that-apply")
+        // Root, form, verb type, bāb, chart and slot: the columns the stats slice by.
+        #expect(stored.allSatisfy { answer, revived in
+            revived.question.wordSpec == answer.question.wordSpec && revived.question.wordSpec.slot != nil
+        }, "a stored identity carries every column the stats queries group by")
+    }
+
     // MARK: The parse card's load-bearing invariants
 
     /// The plan the JS's invariants block draws its 60 cards from. Used by: the tests below.
