@@ -216,7 +216,7 @@ struct QuizModelTests {
     /// Each question of a set length puts its own card on screen: its prompt, the word its root tiles and pills
     /// are read off, its ask, and its own options or chips, never the first question's. Before Check nothing on it
     /// is judged, and once checked its sheet is its own. The questions are answered wrong and right in turn, so a
-    /// verdict, a missed row or a chart left over from the question before would show.
+    /// verdict, a missed row, a typed miss, a tip or a chart left over from the question before would show.
     @Test(arguments: QuizType.allCases)
     func eachQuestionShowsItsOwnCard(quizType: QuizType) throws {
         let model = QuizModel(run: try QuizModelRuns.drawn(quizType, length: .fixed(5)))
@@ -249,6 +249,11 @@ struct QuizModelTests {
             #expect(sheet.isCorrect == answersRight, place)
             #expect(sheet.explanation == question.feedback.explanation, place)
             #expect(sheet.readings == question.feedback.readings.map(QuizCopy.quotedReading), place)
+            if answersRight {
+                #expect(sheet.verdictNote == nil, place)
+                #expect(sheet.typedMiss == nil, place)
+                #expect(sheet.tips.isEmpty, place)
+            }
             switch question.wordSpec.position {
             case .chartCell:   #expect(sheet.fullTable?.wordSpec == question.wordSpec, place)
             case .derivedNoun: #expect(sheet.fullTable == nil, place)
