@@ -173,7 +173,103 @@ was swept.
 
 ## Checker found
 
-*Written by the checker.*
+*First pass, 2026-11-10, at `4c0260e`. Status before the first break: clean. After the last: clean. Each break was
+put back with `git checkout -- <file>`, and the status was checked after each one. The checker changed no code.*
+
+**Gates, re-run.** SarfQuiz: 701 tests in 106 suites passed, 8 known issues (seven in `QuizCoverStopTests`, one in
+`FixtureTests`), no `warning:` lines. That is the base's 692 plus the 9 `@Test`s the diff adds. SarfCore: 463 in 91
+suites passed, 2 known issues. App, `agent-app-test.sh` on the agents' simulator: 559 tests in 84 suites passed,
+`** TEST SUCCEEDED **`. JS smoke: 515 passed, 0 failed, in four runs at the tip; 511 at the base, run from
+`git archive 8992601`. `export-content.mjs --check`: up to date. All nine `dump-*.mjs --check`: up to date. Parity
+snapshot (the `ARCHITECTURE.md` §10 recipe, my own script): base and tip have 76,616 lines each, sorted, and the
+diff is zero. Logs and scripts are in `$TMPDIR/sprint-tip-fix/checker/`.
+
+**Gate 6.** `unit-files.sh` lists eight files from the unit's own commits: the card, `Tip+All.swift`,
+`TipTrigger.swift`, `TipSweepTests`, `TipTests`, `TipTriggerTests`, `tips.js` and `smoke.mjs`. It lists `tips.json`
+from `wiring: tip-fix`. That is the brief's list. `dump-tips.mjs` did not need to change. The commits come in reading
+order, JS first, each with its trailer. The two Swift rows are the JS rows: the same ids, category, place, sentence and
+example. `everyRightPickedAndMore` is the JS's `a.expected.every(…) && a.given.length > a.expected.length`, and
+`severalRightFewerPicked` is the left-out row's `a.expected.length > 1 && a.given.length < a.expected.length`. I
+recounted the fixture change with a script. It has 34 tips (32 + 2), 4,526 judgements and 751 sheets. Only the `tips`
+arrays of 167 judgements moved: 26 went from none to one, 44 from one to two, and 97 gained one after the tips they
+had. Each gained one new id, at the end. No sheet changed. The 112 judgements with no tip are all blank rows. The diff
+has 88 hunks. The card's line counts and line references hold. The second tip's reasons hold in the engine: يَنْسَى is
+the same in rafʿ and naṣb, and يَمُدَّ is the same in naṣb and jazm. The smoke's nāqiṣ-pool check is not seeded. Over
+300 runs of its stream, a word both marfūʿ and manṣūb came within 107 draws every time (18 on average), so its
+300-draw limit doesn't make it flaky. `theOlderIrabTipsComeFirst` passes, so يَكْتُبَا did already get two tips each
+way at the base, as *Needs the owner* 2 says.
+
+**Checklist items checked:** 1–4, 7, 8, 10–12, 14, 16–30. Items 5 and 6 hold: the tests and the smoke use granular
+types (`naqisYa`, `naqis_ya`), and no authored data is touched. Item 17 holds because nothing new is saved. `TipTrigger`
+is not `Codable`, and the tip ids are pinned against `tips.json`. Items 9, 13, 15, 31 and 32 don't apply: there is no
+grammar file, no view, no plan and no engine here. SarfQuiz imports no SwiftUI. The new exit test sits inside
+`#if os(macOS)` with the others. Every new helper has a `Used by:` line.
+
+**Breaks** (19). Each Swift break was applied alone, the whole SarfQuiz suite run, then put back. Each JS break was
+applied alone, `smoke.mjs` and `dump-tips.mjs --check` run, then put back.
+
+| # | break | caught by |
+|---|---|---|
+| 1 | Swift: the `one-ending-one-irab` row dropped | `aRightStateWithAWrongOneBesideIt`, `mabniWithAStateBesideIt`, `theOlderIrabTipsComeFirst`, `aWrongChipBesideTheRightOnesGetsATip`, `theTableIsTheJSTableRowForRow`, `everyWrongVerdictGetsTheJSTips` |
+| 2 | Swift: the `select-every-matching-irab` row dropped | `aRightStateLeftOut`, `aRightChipLeftOutGetsATip`, `theOlderIrabTipsComeFirst`, `theTableIsTheJSTableRowForRow`, `everyWrongVerdictGetsTheJSTips` |
+| 3 | Swift: the two new rows swapped | `theTableIsTheJSTableRowForRow` |
+| 4 | Swift: the two new rows moved first among the mood tips | `theOlderIrabTipsComeFirst`, `theTableIsTheJSTableRowForRow`, `everyWrongVerdictGetsTheJSTips` |
+| 5 | Swift trigger: any right key picked, not every one (`contains(where:)` for `allSatisfy`) | `everyRightPickedAndMoreNeedsEveryRightKeyAndAnother` |
+| 6 | Swift: the left-out row on `.severalRight` | `theOlderIrabTipsComeFirst`, `everyWrongVerdictGetsTheJSTips` |
+| 7 | Swift: one word of `one-ending-one-irab`'s sentence changed | `theTableIsTheJSTableRowForRow` |
+| 8 | Swift: `select-every-matching-irab`'s example set to `nil` | `theTableIsTheJSTableRowForRow` |
+| 9 | Swift: `one-ending-one-irab` in the doer category | break 1's six tests, and `everyTipFiresAndIsSilentSomewhere` |
+| 10 | Swift trigger: answers `false` on a typed word instead of stopping | `everyRightPickedAndMoreOnATypedWordStops` |
+| 11 | Swift: `tips.json` put back to the base's, with the new rows in place | `theTableIsTheJSTableRowForRow`, `everyWrongVerdictGetsTheJSTips`, `everyTipFiresAndIsSilentSomewhere` |
+| 12 | JS: the `one-ending-one-irab` row dropped | smoke's wrong-chip sweep (240 of 1,861 with no tip) and its card check. `dump-tips --check` says regenerate |
+| 13 | JS: the `select-every-matching-irab` row dropped | smoke's left-out sweep (7 of 401) and its card check. `dump-tips --check` says regenerate |
+| 14 | JS: the wrong-state-beside trigger without its `every`, so more picks than right keys is enough | **nothing** (finding 1) |
+| 15 | JS: that trigger's `>` as `>=` | nothing, and nothing can. With every right key picked and no more, the row is right, and `tipsFor` returns before any trigger is read. The change makes no difference, so no test is missing |
+| 16 | JS: one word of `select-every-matching-irab`'s sentence changed | `dump-tips --check` says regenerate. Smoke passes |
+| 17 | JS: `one-ending-one-irab` in the doer category | smoke's wrong-chip sweep (244 of 1,885) and its card check. `dump-tips --check` says regenerate |
+| 18 | JS: the left-out row without `a.expected.length > 1` | `dump-tips --check` says regenerate, because the dump's blank rows now get the tip. Smoke passes |
+| 19 | JS: the two new rows moved first among the mood tips | `dump-tips --check` says regenerate. Smoke passes |
+
+Breaks 1, 2, 12 and 13 undo the fix's rows in each twin. Breaks 5 and 14 undo the new trigger's every-right-key test
+in each twin.
+
+**Findings** (first pass).
+
+1. **Medium · in the JS, no check pins the new trigger's every-right-key test (break 14).** Take
+   `a.expected.every((k) => picked(a, k))` out of `one-ending-one-irab`'s `when` (`tips.js:191`) and every gate stays
+   green: smoke 515, `dump-tips --check` up to date. The tip then fires on any row with more picks than right keys,
+   such as يَنْصُرُ picked manṣūb and majzūm, which choice 5 rules out. The Swift twin is pinned (break 5,
+   `everyRightPickedAndMoreNeedsEveryRightKeyAndAnother`). The parity test can't see the JS drift, though, because the
+   dump never answers a row with more chips than are right while one right chip is missing. The card says so under
+   *Proof*, but only for the Swift breaks. The brief asks for a test that fails without each change. Two ways to fix
+   it: a smoke check that a marfūʿ word picked manṣūb and majzūm doesn't get `one-ending-one-irab` (the `irabTips`
+   helper already draws one), or a `dump-tips.mjs` judgement of that shape, so `everyWrongVerdictGetsTheJSTips`
+   compares the twins there too. The second changes `tips.json` again, in the `wiring:` commit.
+2. **Low · four comments lean on history (checklist 20).** The `CHOICE:` at `Tip+All.swift:192` and the comment at
+   `tips.js:188–189` say the rows come last "so a miss an earlier row already answers keeps the tips it had".
+   `TipTests.swift:149–150` says the sheet "shows the two it showed before", and the test is named
+   `theOlderIrabTipsComeFirst`. `TipSweepTests.swift:165` says "the iʿrāb rows the older tips left bare". A reader
+   who wasn't here has no "before", and can't tell which tips are the older ones. Each comment can say it about the
+   table instead: these rows come after the other mood tips, so where one of those fires, it is shown first.
+3. **Low · two choices have no `CHOICE:` comment (checklist 22).** Choice 6 is at `Tip+All.swift:204` with no
+   comment: the left-out row reuses the doer row's `severalRightFewerPicked`, so it also fires, third, on a single
+   wrong state picked for a word with two. Choice 3 (one row for a state beside the right ones, mabnī included, in its
+   last sentence) has none at `:194`. The `CHOICE:` at `:192` is choice 4's, about where the rows sit. Also, the card
+   names `tips.js:187` as where choice 4 is. The comment there gives the reason, but without the `CHOICE:` mark the
+   Swift has.
+4. **Low · the spec's tip count is out of date, and the card doesn't say so.** `product-spec/reference/questions.md:175`
+   says "29 tips in the prototype". The base had 32, and there are now 34. The spec is a shared file, so the unit is
+   right to leave it. But *Needs the owner* 3 lists the other out-of-date counts (`BRIEF.md`'s 511, `CLAUDE.md`'s 502),
+   so it should name this one too.
+
+Checked and fine: the two new triggers can never both fire, since one needs more picks than right keys and the other
+fewer. *Leaves for later*'s note holds: نَصَرَ picked mabnī and marfūʿ shows `raf-keeps-the-nun` first and the new tip
+second. `mabniWithAStateBesideIt` tries only naṣb and jazm beside mabnī. That leaves the order of those two tips to the
+owner (choices 3 and 4), so it isn't a missing test.
+
+**Not checked by me:** the breakdown in *Needs the owner* 2 (134 of 201, 124 of 276, 6 of 12) was not measured again.
+Its totals at the base, 258 of 805 and 6 of 190, are the ones s4-6-4-7's checker measured, and the new zeros are what
+the two sweep tests assert. I did not run the Swift tests at each commit in between.
 
 ## Wiring
 
