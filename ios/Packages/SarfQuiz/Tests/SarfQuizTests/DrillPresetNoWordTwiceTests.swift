@@ -3,6 +3,7 @@
 import Foundation
 import SarfCore
 import Testing
+// CHOICE: @testable, in a file of its own, to narrow a drill's pool to one verb with WordPool's internal init.
 @testable import SarfQuiz
 
 @Suite("A Home drill never shows a word twice") @MainActor

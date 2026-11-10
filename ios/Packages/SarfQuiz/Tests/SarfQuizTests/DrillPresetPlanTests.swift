@@ -2,7 +2,8 @@
 
 import Foundation
 import SarfCore
-import SarfQuiz   // not @testable: Home starts a drill with what this file can see
+// CHOICE: not @testable, so every call below is one Home can make.
+import SarfQuiz
 import Testing
 
 /// The bundled lexicon and service, loaded once for every test below.

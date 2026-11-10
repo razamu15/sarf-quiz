@@ -3,6 +3,7 @@
 import Foundation
 import Testing
 
+// CHOICE: one shared reader of the hash for the parity tests, not a copy inside each test.
 /// What the parity tests read of SarfCore's bundled corpus: the hash of the
 /// roots.json it was exported from, which a dump writes beside what it dumped.
 ///

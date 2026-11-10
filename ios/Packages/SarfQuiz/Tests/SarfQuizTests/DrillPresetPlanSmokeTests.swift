@@ -114,7 +114,8 @@ struct DrillPresetPlanSmokeTests {
     /// A mazīd drill on one form deals cards of that form alone.
     @Test func aMazidDrillOnOneFormDealsThatForm() throws {
         let forms = Self.mazeedForms.filter(mazeedPresetAvailable)
-        // Not in smoke.mjs: the loop checks every mazīd form but IX, so it can't pass by checking none.
+        // CHOICE: one check smoke.mjs lacks. The loop checks every mazīd form but IX,
+        // so it can't pass by checking none.
         #expect(forms.count == 8)
         for form in forms {
             let quiz = try buildDrill(pool(mazeedPresetPlan(form)), as: .mazeed, seed: 0)
