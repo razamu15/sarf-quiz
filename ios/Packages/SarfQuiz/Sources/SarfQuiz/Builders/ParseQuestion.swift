@@ -57,6 +57,8 @@ func parseQuestion(asking live: [ParseAxisRule], about drawn: DrawnWord, in pool
 /// Used by: parseQuestion(asking:about:in:using:).
 private func parseExplanation(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> String {
     let spec = drawn.conjugationSpec
+    // FUTURE FIX, tense phrase: the glossary has the tense's name, not the whole
+    // phrase فِعْل مُضَارِع, so it is put together here; the meaning card says it too.
     var parse = [spec.form.name, "فِعْل \(spec.tense.term.arabic)"]
     switch spec.tense {
     case .madi, .mudari: parse.append(spec.voice.term.arabic)
