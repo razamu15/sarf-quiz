@@ -369,6 +369,60 @@ this diff. Items 29 and 31 were followed in the checker's own runs.
 **Not checked by the checker:** the full SarfQuiz suite for each break (only the 78 tests named above), any screen,
 and the order the options are shown in, which the twin leaves out by design (choices 5 and 9).
 
+### Recheck 1
+
+*At `9c94638`. `git status --short` was empty before the first break and after the last. Logs and the script:
+`$TMPDIR/sprint-derived-fixes/checker-r1/` (`scripts/breaks.py`, `breaks.log`, `swift-breaks.out`).*
+
+**The gates, re-run by the checker.**
+
+- SarfCore: 463 tests in 91 suites passed, 2 known issues.
+- SarfQuiz: 701 tests in 107 suites passed, 8 known issues (the quiz cover's stop messages).
+- App (`ios/tools/agent-app-test.sh`, Awzan Agents): 559 tests in 84 suites passed, `** TEST SUCCEEDED **`, exit 0.
+- JS smoke: 520 passed, 0 failed; v1-parity 112 passed.
+- `export-content.mjs --check`: up to date. All nine `dump-*.mjs --check`: up to date.
+- Parity snapshot (`ARCHITECTURE.md` §10, with `derivedNounMeaning` on each noun line): the base from `git archive
+  8992601` against this branch, 76,616 lines each, zero diff.
+
+The card's numbers match these.
+
+**Each finding, final state.**
+
+| # | finding | state | how it was checked |
+|---|---|---|---|
+| 1 | medium: the tip sweeps answer a one-pick مُشْتَقّ question with both right options | **fixed** | The seed-1 probe now passes (`TipSweepTests`, 6 tests). The old answer put back in `everyRightAnswer(to:)` (F1S) stops the run at `grade()`'s "the question takes one pick, not 2". Run alone, `noTipFollowsEitherParticipleOfMushtaqq` is the test that stops. `noTipFollowsARightAnswer` alone passes on seed 31, so the new test is what catches it. The JS sweep's one-pick branch dropped (F1J) fails smoke: "either participle of مُشْتَقّ, picked alone, is a right answer with no tip" |
+| 2 | low: no test of the JS throw for a choice with no `select` | **fixed** | J2 made again (`?? CHOICE_JUDGES.one`): smoke fails "grade() throws for a choice that declares no pick" |
+| 3 | low: files and a skeleton value outside the brief | **answered** | The owner's call. *Needs the owner* 1 names all seven files, and 5 names `question-builders.md:391` and `:399` |
+| 4 | low: `02-quiz.md:110` still said grading's "multi" is derived | **fixed** | `wiring: derived-fixes` (`4671846`) rewrites the line. `DECISIONS.md:165` (D-60) still says the old rule, and *Needs the owner* 6 names it |
+| 5 | low: `rightTypes`; `singleCorrect`'s *Used by* | **fixed** | The name is now `rightNounTypes`, and nothing named `rightTypes` is left. The *Used by* line is answered: the pick and form makers still call `singleCorrect`, so "the derived builders" still holds, and *Needs the owner* 7 gives the one-line change |
+| 6 | **new, low:** nothing tests the JS one-pick judge's count | **open** | N3 below. `CHOICE_JUDGES.one` without `given.length === 1` grades two right picks (`['ismFail', 'ismMaful']` on مُشْتَقّ) and an empty pick right, and smoke and the dump's `--check` still pass. Swift stops on both (`checkPickCount`, tested by `GradingStopTests`). The JS has no stop, so the judge's count is its only guard. One smoke check would close it, e.g. `!grade(q, ['ismFail', 'ismMaful']).correct && !grade(q, []).correct` on مُشْتَقّ |
+
+The S13 break from the first pass is still caught by nothing. It is named under *Not checked*, with the reason: no
+verb in today's lexicon reaches that condition, and the code is s4-4's.
+
+**New breaks, one part over from the fixed ones.** Each was made alone and put back by writing the file's original
+bytes back, with the status checked clean after each. Swift breaks ran the whole SarfQuiz suite (701 tests). JS
+breaks ran smoke and the derived dump's `--check`.
+
+| # | break | caught by |
+|---|---|---|
+| N1 | `Confusion.all(in:)`: a right choice has no confusion only when it has one right option (`answer.isCorrect && options.count(where: \.isCorrect) == 1`) | `noTipFollowsEitherParticipleOfMushtaqq` only |
+| N2 | the JS `tipsFor()`: a right answer gets no tip unless it is a choice with two right options | smoke: "either participle of مُشْتَقّ, picked alone, is a right answer with no tip". In that run the unseeded sweep also met مُشْتَقّ ("no tip fires on a correct answer — 2 did") |
+| N3 | the JS `CHOICE_JUDGES.one` loses its count: `given.every((v) => expected.includes(v))` | **nothing** (finding 6) |
+| N4 | Swift's `checkPickCount`: `case .one: break`, so two picks on a one-pick question or row no longer stop | `GradingStopTests.twoPicksOnAOnePickQuestionStops`, `twoPicksOnAOnePickRowStops` |
+
+**Gate 6, the fix round.** `ios/tools/unit-files.sh` lists 22 files in the unit's own commits, the first pass's 21
+and `TipSweepTests.swift`, and `docs/ARCHITECTURE.md` and `product-spec/screens/02-quiz.md` in the wiring
+commits. The round changed `TipSweepTests.swift`, `smoke.mjs`, `DerivedKindQuestion.swift` (the rename only) and the
+spec line. Checked against the checklist: 16 (the rename), 19 (`everyRightAnswer(to:)` and `sweptPlans` name their
+callers), 20–22 (choice 13 has a `CHOICE:` comment in both sweeps), 24 and 28 (`TipSweepTests.swift` is outside the
+list and named under *Needs the owner* 1). Every commit ends with the co-author line. One note for the merge: the unit
+now has two `wiring: derived-fixes` commits (`2888b98` and `4671846`), not one. The card's *Wiring* section gives both
+diffs.
+
+**Ready to merge: no.** Nothing high or medium is open. Finding 6 is a break nothing catches, and the card doesn't
+name it under *Not checked*. A smoke check, or a line under *Not checked*, would close it.
+
 ## Wiring
 
 `wiring: derived-fixes`, `docs/ARCHITECTURE.md`:
