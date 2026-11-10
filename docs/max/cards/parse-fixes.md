@@ -215,7 +215,115 @@ Logs and scratch scripts are in `$TMPDIR/sprint-parse-fixes/`. Every number belo
 
 ## Checker found
 
-*Written by the checker, not the writer.*
+*Written by the checker, first pass at `13ac00d`.* `git status --short` was empty before the first break, empty after
+each of the 25 breaks (the scripts check it), and empty before this card was edited. Nothing in the code was changed.
+
+**Verdict:** ready to merge once the owner rules on *Needs the owner* 1. Both rulings are built as the brief asks, in
+Swift and in the JS, and every gate holds at `13ac00d`. One finding is medium: four files outside the brief's list, three
+of them on the card and needed for D32, and those three conflict with `u/derived-fixes` at merge. Two JS breaks fail no
+test (findings 3 and 4). The rest are low.
+
+### Findings
+
+| # | sev | checklist | where | finding |
+|---|---|---|---|---|
+| 1 | medium | 28 | `Grading.swift`, `GradingTests.swift`, `grading.js`, `ParseRows.swift` | Outside the brief's list. The first three are on the card (*Needs the owner* 1) with three ways and a pick, and the reason holds: under the base's exact set match a one-pick row with I ✓ IV ✓ can't be answered right (one pick is wrong, two stop the app, D13). `ParseRows.swift` (the test helper `rightPicks(for:)`, read by seven suites) is outside too, and the Files table doesn't say so. `git merge-tree` with `u/derived-fixes` conflicts in exactly the three files *Needs the owner* 2 names; with `u/tip-fix`, only in `tips.json`. `smoke.mjs` merges clean with both. |
+| 2 | low | 22 | `ParseQuestion.swift:68`, `ParseReadings.swift:54–73`, `parse.js` `explain()` and `readingSpec()` | Choices 2, 3 and 8 are domain choices with no `CHOICE:` comment where they apply: مَبْنِيّ on the line when no iʿrāb row is asked; the first offered mood leads (naṣb, with naṣb and jazm); the stop on a row that offers no mood. Choices 4, 5, 7 and 9 have none either, but they are closer to the rulings' own words or to the tests' shape. |
+| 3 | low | 25 | `grading.js` `judgeRow()` | Break J4 fails nothing: drop the throw on a row that declares neither pick (`ROW_JUDGES[row.select] ?? matches`). Every row in `PARSE_AXES` declares one, so either a smoke check that a row with no `select` throws, or no throw. Swift has no twin of it: `SelectionRule` is an enum. |
+| 4 | low | 25 | `parse.js` `readingSpec()` | Break J12 fails nothing: choice 1 undone in the JS, so with no iʿrāb row a mabnī present still leads in rafʿ. Smoke has no one-mood check, and no parse-dump plan draws a mabnī present from a chart that isn't marfūʿ with the iʿrāb row retired (*first open* is rafʿ only). Swift's `aMabniPresentWithNoIrabRowKeepsItsChartsReading` catches the same break (S13). So the reference could drift from Swift here and the twin wouldn't see it. A smoke check like Swift's test closes it. |
+| 5 | low | 2 | `parse.js` `readingSpec()` | On an iʿrāb row that offered no mood, `offered[0]` is `undefined`, and `verbMeaning` reads that as rafʿ without a word ("they (f, 3+) help / will help", probed). Swift stops on the same case (choice 8). Unreachable, since the row is asked only of a pool with two moods, but the twins disagree on it. |
+| 6 | low | BRIEF: one idea per commit | `2b0f8da` | The JS Form rule and the JS grading change are one commit; Swift has them apart (`94330a3`, `25db552`). So a veto of *Needs the owner* 1(a) drops a Swift commit but has to cut `2b0f8da` in half, as the card says. |
+| 7 | low | — | `grading.js:9–11`, `:31–32` | Two comments are now untrue. The header says nine of ten kinds grade by "an exact set match". `matches`' doc says applying it to every many-pick row "is what keeps `parse` from being a third way to judge an answer", but a one-pick row is now judged by `ROW_JUDGES.one`. The merge's `PICK_JUDGES` (*Needs the owner* 2) is the place to reword both. |
+| 8 | low | 19 | `parse.js` `readingSpec()` | No `Used by:` line. `ROW_JUDGES` has one. (`explain()` beside it has none either, at the base.) |
+| 9 | low | 23 | `docs/max/skeletons/question-builders.md:291` | It still describes `FUTURE FIX, mabnī reading`, now closed. It is a shared doc, so not the writer's to change, but *Needs the owner* 3 names only the spec line. |
+| 10 | low | 21 | `dump-tips.mjs:148` | "A one-row is answered right with one chip": the word is "one-pick row". |
+
+### Breaks
+
+Twenty-five, made one at a time. For each Swift break the whole SarfQuiz suite ran (703 tests). For each JS break,
+smoke ran, then the parse and tips dumps' `--check`. Each break was put back with `git checkout -- <file>`, and the
+status checked empty. Scripts, break texts and logs: `brk-swift.sh`, `brk-js.sh`, `apply.py`, `breaks/`,
+`swift-breaks.txt` in `/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-parse-fixes/checker/`. "Undoes" marks a
+break that takes the fix out of one of the places it was made.
+
+| # | break | caught by |
+|---|---|---|
+| S1 | undoes D32's rule: the Form row marks only the drawn form (`isCorrect: form == spec.form`) | `aWordWrittenAlikeInTwoFormsIsBothForms`, `aWordWrittenAlikeInTwoFormsNamesTheFormRow`, `bothFormsOfYuktabuAreRead`, `aMabniPresentInTwoFormsReadsEveryFormInEveryMood`, `theFormRowsRightChipsAreTheFormsSpeltLikeTheWord`, `everyDrawnWordGetsTheJSsCard` |
+| S2 | undoes D32's grading: `judge()` `.one` back to the exact set | `eitherRightChipAnswersAOnePickRow`, `noTipFollowsARightAnswer` |
+| S3 | `judge()` `.many` takes any one right chip | `theDoerRowWantsEveryReading`, `eachParseRowIsRightForExactlyItsRightChips`, `aParseCardIsRightOnlyWhenEveryRowIs` |
+| S4 | undoes D30's line: the parse line names the drawn chart's mood for a mabnī present | `aMabniPresentIsMabniOnItsLineAndReadsInEveryMood`, `aMabniPresentIsMabniOnItsLineWithNoIrabRow`, `everyDrawnWordGetsTheJSsCard` |
+| S5 | undoes D30's reading: a mabnī present keeps its drawn chart's mood, as before the fix | `aMabniPresentReadsInEveryMoodItsChipNames`, `aMabniPresentLeadsInTheFirstMoodItsRowOffers`, `aMabniPresentIsMabniOnItsLineAndReadsInEveryMood`, `aMabniPresentInTwoFormsReadsEveryFormInEveryMood`, `everyRightChipIsRead`, `theReadingsStartWithTheDrawnCellsAndRepeatNone`, `everyDrawnWordGetsTheJSsCard` |
+| S6 | `leadingShape` never set | the same, but `everyRightChipIsRead` |
+| S7 | the last offered mood leads (`offered.last`) | the same six as S6 |
+| S8 | the chip names every mood, not the row's (`Mood.allCases`) | `aMabniPresentLeadsInTheFirstMoodItsRowOffers`, `aMabniPresentOnARowOfferingNoMoodStops`, `everyReadingIsACellSpeltAsTheWord` |
+| S9 | no stop on a row offering no mood: the drawn chart's mood instead | `aMabniPresentOnARowOfferingNoMoodStops` |
+| S10 | the Form row many-pick, in `ParseAxisRule.all` | `eachRowsSelectionRule`, `theCardForTansuru`, `aWordWrittenAlikeInTwoFormsIsBothForms`, `aWordWrittenAlikeInTwoFormsNamesTheFormRow`, `everyDrawnWordGetsTheJSsCard` |
+| S11 | a form counts where it writes any word (`!= nil`), not this one | `onlyAFormTheCardOffersCounts`, `aWordSpeltDifferentlyInTheOtherFormKeepsItsOwn`, `formAndTenseOfferThePoolsValuesAndTheWordsOwnIsRight`, `theCardForTansuru`, `everyRightChipIsRead`, `everyDrawnWordGetsTheJSsCard`, and 5 more |
+| S12 | a mabnī past or command reads every mood | `aPastDualReadsAsBothDoers`, `everyRightChipIsRead` |
+| S13 | choice 1 undone: with no iʿrāb row a mabnī present leads in rafʿ | `aMabniPresentWithNoIrabRowKeepsItsChartsReading` |
+| J1 | undoes D32's rule: `correctKeys` back to `[drawn.spec.formId]` | 3 smoke checks (يُكْتَبُ is Form I and IV; whichever it was drawn from; either alone is right); the parse and tips dumps' `--check` |
+| J2 | undoes D32's grading: `ROW_JUDGES.one = matches` | 2 smoke checks (either form alone; both at once is no answer); the tips dump's `--check` |
+| J3 | `ROW_JUDGES.many` takes any one right chip | smoke "answering every row correctly grades the card correct"; the tips dump throws |
+| J4 | the throw on an undeclared pick dropped (`?? matches`) | **nothing** (finding 3) |
+| J5 | undoes D30's reading: the sheet reads the drawn chart (`readingSpec` skipped) | smoke "reads in the first mood its chip names"; the parse dump's `--check` |
+| J6 | the last offered mood leads | the same |
+| J7 | undoes D30's line: `explain()` names the drawn mood | smoke "its parse line says مَبْنِيّ"; the parse dump's `--check` |
+| J8 | `readingSpec` drops `spec.tense !== 'mudari'` | nothing, and nothing can: `verbMeaning` reads no mood for a past or a command (نَصَرْنَ and اُنْصُرْنَ read the same with `mood: 'raf'`, probed). Not a missing test |
+| J9 | `dump-tips.mjs` answers a one-pick row with its last right chip | nothing, and nothing can: either right chip grades right, and a right row draws no tip. Not a missing test |
+| J10 | the Form axis `select: 'many'` | smoke "the Form row stays one-pick"; both dumps' `--check` |
+| J11 | the parse dump without its Forms I and IV plan | the parse dump's `--check` |
+| J12 | choice 1 undone: with no iʿrāb row a mabnī present leads in rafʿ | **nothing** (finding 4) |
+
+### Gates, re-run by me at `13ac00d`
+
+- **SarfQuiz:** 703 tests in 106 suites passed, 8 known issues (the quiz cover's stop messages). The base had 692. I
+  count 11 new `@Test`s in the diff, the exit test among them, and it ran.
+- **SarfCore:** 463 tests in 91 suites passed, 2 known issues.
+- **App:** `ios/tools/agent-app-test.sh` on Awzan Agents, before the first break: 559 tests in 84 suites passed,
+  `** TEST SUCCEEDED **`, exit 0. Log: `app-test-head.log` in the folder above.
+- **JS smoke:** 523 passed, 0 failed. A `git archive` of `8992601` gives 511.
+- **Corpus:** `export-content.mjs --check` is up to date (`sha256:893a17…`). **All nine dumps' `--check`:** up to date.
+- **Parity snapshot:** my own copy of `ARCHITECTURE.md` §10's script, on the base's archive and the worktree: 76,616
+  lines each, sorted, `diff` prints nothing.
+- **Gate 3:** `ParseQuestionParityTests` passes on four plans. The new plan has 51 Form collapses in its 200 cards.
+- **Gate 6:** `unit-files.sh` lists 20 files in the unit's own commits, and 3 in `wiring: parse-fixes`:
+  `SharedGrammar.swift` (one doc line) and the two fixtures, all shared files in Appendix A. Against the brief, see
+  finding 1.
+
+### The card against the diff
+
+- All 19 line counts in *Files* match `git show` at `8992601` and `13ac00d`.
+- The fixture changes are as the card says. I compared the two `parse-questions.json`s plan by plan: *first open*, 12
+  explanations; *every tense*, 14 readings and 16 explanations; *amr only*, nothing; and the new plan. No drawn word
+  or row moved in the first three.
+- The collision count holds. I counted again across the lexicon: 1,260 cells in 30 roots, all Form I's and IV's
+  present passive (sālim 8, muḍāʿaf 7, mithāl wāw 6, ajwaf wāw 3, ajwaf yāʾ 2, mahmūz 2, nāqiṣ yāʾ 2).
+- Smoke gained 7 + 5 = 12 checks: 511 to 523.
+- The brief's two examples are in the tests word for word: يَنْصُرْنَ's three readings and its line
+  `… · مَعْرُوف · مَبْنِيّ · هُنَّ`.
+- *Needs the owner* 2 is right about the merge (finding 1). *Not checked* says the early commits don't pass alone, and
+  I didn't run them.
+
+### Against the spec and the JS
+
+- `02-quiz.md:123` ("an exact set match") is now true only of a many-pick row, as *Needs the owner* 3 says. D-74 and the
+  ⚠️ rule that the reading lists every valid reading hold: the sheet reads both forms and every mood.
+- The Swift is the JS's rule line for line. The Form row: the offered forms filtered by "conjugates to this word". The
+  line: مَبْنِيّ when the present's slot is mabnī. The leading reading: the first offered mood when the iʿrāb row is
+  asked. The JS's one meaning is Swift's first reading, which is what the twin compares. The one-pick judge is the same,
+  but for two picks, where the JS answers wrong and Swift stops (D13), as at the base.
+- The JS was committed before the Swift for each ruling (`7460841` before `7783be4`, `2b0f8da` before `25db552`).
+
+### Checklist items checked
+
+1 and 2 (finding 5); 3 (the judgement stays in `grade()`); 4 (mabnī is read off the slot, `mudariEndingClass` and
+`SEEGAH_TYPES`); 5 (the property plan stores `.mithalWaw`); 6 (no lexicon file in the diff; snapshot zero); 7; 10
+(`ROW_JUDGES`); 11 (every Swift file under 400 lines; `smoke.mjs` long as at the base); 12; 14 (JS first); 16; 17 (no raw
+value, `Codable` key or setting in the diff); 18; 19 (finding 8); 20 (no new Swift comment names a decision, a plan or
+the JS; the tests name `parse.js` as a source, which 20 allows); 21 (finding 10); 22 (finding 2); 23 (both `FUTURE FIX`es
+gone; `git grep` finds them only in older cards and the skeleton page, finding 9; none added); 24; 26; 27; 28 (finding
+1); 29 (the exit test is under `#if os(macOS)`); 30 (both fixtures through their scripts); 31. Not applicable: 8, 9, 13,
+15, 32.
 
 ## Wiring
 
