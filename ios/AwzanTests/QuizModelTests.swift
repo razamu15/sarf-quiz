@@ -1,0 +1,218 @@
+// The Quiz model over a seeded question of every kind: what it shows before Check, after a right answer and after a wrong one.
+
+import Foundation
+import SarfCore
+import Synchronization
+import Testing
+@testable import Awzan
+@testable import SarfQuiz
+
+/// Every kind of question, so every prompt kind is driven: word (parse), spec
+/// (produce), meaning (fromMeaning), derivedRequest (derivedPick) and derivedWord
+/// (derivedKind, derivedForm).
+private let everyCategory = QuestionCategory.allCases
+
+/// A model over a run that asks one question of `category`, drawn by a seeded run
+/// from Practice's first-open verbs.
+///
+/// Used by: the tests below.
+@MainActor
+private func modelAsking(_ category: QuestionCategory) throws -> QuizModel {
+    QuizModel(run: try QuizModelRuns.asking([try QuizModelRuns.question(category)]))
+}
+
+/// Every option's or chip's state, in the order shown, with its key and whether it is right.
+///
+/// Used by: the tests below.
+@MainActor
+private func everyAnswer(_ model: QuizModel) -> [(key: OptionKey, isRight: Bool, state: AnswerState)] {
+    switch (model.run.currentQuestion.response, model.answerArea) {
+    case (.choice(_, let options), .choice(_, let shown)):
+        return zip(options, shown).map { (key: $1.key, isRight: $0.isCorrect, state: $1.state) }
+    case (.parse(let rows), .parse(let shownRows)):
+        return zip(rows, shownRows).flatMap { row, shownRow in
+            zip(row.options, shownRow.chips).map { (key: $1.key, isRight: $0.isCorrect, state: $1.state) }
+        }
+    case (.typed, .typed):
+        return []
+    default:
+        Issue.record("the answer area is not in the question's mode: \(model.answerArea)")
+        return []
+    }
+}
+
+@Suite("The Quiz model, a question of each kind") @MainActor
+struct QuizModelTests {
+    // MARK: Before Check
+
+    /// The card, full size, with its ask and hint under it; every answer untouched; no sheet.
+    @Test(arguments: everyCategory)
+    func beforeCheckTheCardIsFullAndNothingIsPicked(category: QuestionCategory) throws {
+        let model = try modelAsking(category)
+        let question = model.run.currentQuestion
+        #expect(!model.isChecked)
+        #expect(model.prompt == question.prompt)
+        #expect(model.promptWordSpec == question.wordSpec)
+        #expect(model.promptCardSize == .full)
+        #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.category.hint))
+        #expect(model.answerSheet == nil)
+        #expect(model.firstMissedAxis == nil)
+        #expect(model.barProgress == .fixedLength(now: 0, total: 1, count: "1 of 1"))
+        #expect(everyAnswer(model).allSatisfy { $0.state == .untouched })
+        // The answers are the question's own, in the order it shows them.
+        switch (question.response, model.answerArea) {
+        case (.choice(_, let options), .choice(let picking, let shown)):
+            #expect(picking == .one)
+            #expect(shown.map(\.key) == options.map(\.key))
+            #expect(model.checkButton == .hidden)
+        case (.typed, .typed(let text, let isRight)):
+            #expect(text.isEmpty)
+            #expect(isRight == nil)
+            #expect(model.checkButton == .disabled)
+        case (.parse(let rows), .parse(let shownRows)):
+            #expect(shownRows.map(\.axis) == rows.map(\.axis))
+            #expect(shownRows.allSatisfy { $0.isRight == nil && $0.verdict == nil })
+            #expect(model.checkButton == .disabled)
+        default:
+            Issue.record("the answer area is not in the question's mode: \(model.answerArea)")
+        }
+    }
+
+    // MARK: A right answer
+
+    /// Right: the card compacts and the ask goes; every right answer is correct and the rest at rest; the sheet
+    /// says Correct, with no note, miss or tip, and See results on the last question.
+    @Test(arguments: everyCategory)
+    func aRightAnswer(category: QuestionCategory) throws {
+        let model = try modelAsking(category)
+        QuizModelAnswers.right(model)
+        let question = model.run.currentQuestion
+        #expect(model.isChecked)
+        #expect(model.promptCardSize == .compact)
+        #expect(model.ask == nil)
+        #expect(model.checkButton == .hidden)
+        #expect(model.firstMissedAxis == nil)
+        for answer in everyAnswer(model) {
+            #expect(answer.state == (answer.isRight ? .correct : .rest), "\(answer.key)")
+        }
+        if case .typed(_, let isRight) = model.answerArea { #expect(isRight == true) }
+        if case .parse(let rows) = model.answerArea {
+            #expect(rows.allSatisfy { $0.isRight == true && $0.verdict == .tick })
+        }
+        let sheet = try #require(model.answerSheet)
+        #expect(sheet.isCorrect)
+        #expect(sheet.verdict == .tick)
+        #expect(sheet.verdictWord == "Correct")
+        #expect(sheet.verdictNote == nil)
+        #expect(sheet.typedMiss == nil)
+        #expect(sheet.tips.isEmpty)
+        #expect(sheet.explanation == question.feedback.explanation)
+        #expect(sheet.readings == question.feedback.readings.map { "“\($0)”" })
+        #expect(sheet.continueStep == .seeResults)
+        #expect(sheet.continueLabel == "See results")
+        // Only a word in a chart has a Full table.
+        switch question.wordSpec.position {
+        case .chartCell(let shape, _): #expect(sheet.fullTable?.shape == shape)
+        case .derivedNoun:             #expect(sheet.fullTable == nil)
+        }
+    }
+
+    // MARK: A wrong answer
+
+    /// Wrong: the pick is wrong, the right answer it should have been is missed, the rest at rest; the sheet says
+    /// Not quite, a parse card names its missed row, a typed word shows where it went wrong, and the tips are the
+    /// first two for the miss.
+    @Test(arguments: everyCategory)
+    func aWrongAnswer(category: QuestionCategory) throws {
+        let model = try modelAsking(category)
+        try QuizModelAnswers.wrong(model)
+        let answer = try #require(model.run.currentAnswer)
+        let sheet = try #require(model.answerSheet)
+        #expect(!sheet.isCorrect)
+        #expect(sheet.verdict == .cross)
+        #expect(sheet.verdictWord == "Not quite")
+        #expect(sheet.tips == Tip.shown(for: answer).map(QuizCopy.tipLine))
+        #expect(sheet.tips.count <= 2)
+        switch (answer.question.response, answer.given) {
+        case (.choice, .choice(let picked)):
+            for shown in everyAnswer(model) {
+                let isPicked = picked.contains(shown.key)
+                let expected: AnswerState = shown.isRight ? (isPicked ? .correct : .missed) : (isPicked ? .wrong : .rest)
+                #expect(shown.state == expected, "\(shown.key)")
+            }
+            #expect(sheet.verdictNote == nil)
+            #expect(sheet.typedMiss == nil)
+        case (.typed(let acceptedWord), .typed(let text, let divergeAt)):
+            guard case .typed(let typedSoFar) = model.run.submission else {
+                Issue.record("not a typed submission")
+                return
+            }
+            #expect(model.answerArea == .typed(text: typedSoFar, isRight: false))
+            let divergeAt = try #require(divergeAt)
+            #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: text, expected: acceptedWord, divergeAt: divergeAt,
+                                                           note: "It diverges at letter \(divergeAt + 1)."))
+        case (.parse(let rows), .parse):
+            guard case .parse(let shownRows) = model.answerArea else {
+                Issue.record("not a parse card")
+                return
+            }
+            let firstRow = try #require(rows.first)
+            #expect(shownRows.map(\.isRight) == [false] + Array(repeating: true, count: rows.count - 1))
+            #expect(shownRows.first?.verdict == .cross)
+            #expect(model.firstMissedAxis == firstRow.axis)
+            #expect(sheet.verdictNote == QuizCopy.rowsMissed(rightCount: rows.count - 1,
+                                                              missedLabels: [firstRow.axis.label]))
+            // The first wrong chip was picked alone: it is wrong and the right one missed.
+            let firstChips = try #require(shownRows.first?.chips)
+            #expect(firstChips.filter { $0.state == .wrong }.count == 1)
+            #expect(firstChips.filter { $0.state == .missed }.map(\.key) == firstRow.correctKeys)
+            #expect(sheet.typedMiss == nil)
+        default:
+            Issue.record("the answer is not in its question's mode")
+        }
+    }
+
+    // MARK: Going on
+
+    /// Continue reads Continue while another question follows, and advancing puts it on screen blank and full size.
+    @Test func continueGoesToTheNextQuestionBlank() throws {
+        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)))
+        QuizModelAnswers.right(model)
+        let sheet = try #require(model.answerSheet)
+        #expect(sheet.continueStep == .nextQuestion)
+        #expect(sheet.continueLabel == "Continue")
+        model.advance()
+        #expect(!model.isChecked)
+        #expect(model.answerSheet == nil)
+        #expect(model.promptCardSize == .full)
+        #expect(model.prompt == model.run.questions[1].prompt)
+        #expect(everyAnswer(model).allSatisfy { $0.state == .untouched })
+        #expect(model.checkButton == .disabled)
+    }
+
+    /// The model reads the run each time: a view that read Check is told when a chip is tapped.
+    @Test func aViewThatReadCheckIsToldWhenAChipIsTapped() throws {
+        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)))
+        guard case .parse(let rows) = model.run.currentQuestion.response, let row = rows.first,
+              let key = row.correctKeys.first else {
+            Issue.record("not a parse card")
+            return
+        }
+        let changed = Mutex(false)
+        withObservationTracking {
+            _ = model.checkButton
+        } onChange: {
+            changed.withLock { $0 = true }
+        }
+        model.tapChip(key, in: row.axis)
+        #expect(changed.withLock { $0 })
+    }
+
+    /// The model never ends the session: after See results, End quiz or Quit, ending it is the quiz cover's.
+    @Test func theModelLeavesTheSessionOpen() throws {
+        let model = try modelAsking(.parse)
+        QuizModelAnswers.right(model)
+        #expect(model.answerSheet?.continueStep == .seeResults)
+        #expect(model.run.endedAt == nil)
+    }
+}
