@@ -1,26 +1,31 @@
-// One question the stream asked lately, as what makes another question the same one.
+// One question the stream asked lately, as what makes another question the same one: its kind and its word.
 
-// CHOICE: the same question is the same kind of question about the same word,
-// drawn from the same cell: its category and its WordSpec.
-// ACCEPTED TRADE-OFF: a spelling that is two cells is two questions, so تَنْصُرُ
-// drawn as she and then as you (m) can come back within 30.
 /// What makes two questions the same, for the rule that no question comes back
-/// within the last 30 asked: its kind, and the word it is about.
+/// within the last 30 asked: its kind, and the word the card is about. A card
+/// that shows a word is about its spelling, so a drill never shows one twice.
 ///
-///     parse         نصر · Form I · present active marfūʿ · 3fs
-///     derivedKind   خرج · Form X · ism mafʿūl
-///     derivedForm   خرج · Form X · ism mafʿūl     another question on the same noun
+///     parse         shown تَنْصُرُ        drawn as she or as you (m), the same question
+///     derivedKind   shown مُسْتَخْرَج
+///     derivedForm   shown مُسْتَخْرَج     another kind on the same noun, another question
+///     produce       described نصر · I · present active marfūʿ · 3fs
 ///
 /// Used by: QuestionStream (its recent questions).
 struct RecentQuestion: Hashable, Sendable {
     let category: QuestionCategory
-    let wordSpec: WordSpec
+    let cardWord: CardWord
 
     /// The question as the stream remembers it.
     ///
     /// Used by: QuestionStream, for each question it hands out.
     init(_ question: Question) {
         category = question.category
-        wordSpec = question.wordSpec
+        switch question.prompt {
+        // The card shows the word, so the same spelling from another cell reads as the same card.
+        case .word(let text, _), .derivedWord(let text, _):
+            cardWord = .shown(text)
+        // The card shows no word to repeat: a description, a reading, or the verb a noun is asked of.
+        case .spec, .meaning, .derivedRequest:
+            cardWord = .described(question.wordSpec)
+        }
     }
 }

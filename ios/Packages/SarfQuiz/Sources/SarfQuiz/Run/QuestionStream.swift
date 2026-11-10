@@ -5,7 +5,7 @@
 /// lately so none comes back too soon, and the source of every random pick.
 ///
 ///     droppedForSession   []                    nothing dropped
-///     recentQuestions     parse · نصر I present active marfūʿ 3fs, …   at most 30, oldest first
+///     recentQuestions     parse · shown تَنْصُرُ, …   at most 30, oldest first
 ///     random              the system's generator; a seeded one in tests
 ///
 /// It holds values only, so the drawing can move off the main thread with the
