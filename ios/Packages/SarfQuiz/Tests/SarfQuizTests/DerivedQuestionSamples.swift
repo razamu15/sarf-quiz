@@ -25,13 +25,22 @@ struct DerivedQuestionSamples {
         conjugation = try ConjugationService.load()
     }
 
-    /// A derived-noun pool of these verb types and forms. Its chart chips are the
-    /// first-open ones; a derived noun reads none of them.
+    /// A derived-noun pool of these verb types and forms, from the bundled lexicon.
     ///
     /// Used by: widestPool; DerivedQuestionFromSomeVerbTests and
     /// DerivedQuestionSmokeTests, for every pool they ask about; the pick, kind
     /// and form tests' entry tests.
     func pool(verbTypes: Set<VerbType>, forms: Set<VerbForm>) -> WordPool {
+        pool(of: lexicon, verbTypes: verbTypes, forms: forms)
+    }
+
+    /// A derived-noun pool of these verb types and forms, from this lexicon: the
+    /// bundled one, or a test's own few roots. Its chart chips are the first-open
+    /// ones; a derived noun reads none of them.
+    ///
+    /// Used by: pool(verbTypes:forms:); DerivedPickQuestionTests and
+    /// DerivedQuestionPartsTests, for a verb no bundled root is.
+    func pool(of lexicon: LexiconService, verbTypes: Set<VerbType>, forms: Set<VerbForm>) -> WordPool {
         WordPool(plan: QuizPlan(quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
                                 forms: forms, verbTypes: verbTypes, length: .fixed(10)),
                  lexicon: lexicon, conjugation: conjugation)

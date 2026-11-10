@@ -1,6 +1,8 @@
 // Pick the derivative: the verb and the noun wanted on the card, the noun among up to three near misses.
 
-import SarfCore
+import Foundation
+// CHOICE: SarfCore is imported @testable, so a test can load its own few roots.
+@testable import SarfCore
 import Testing
 @testable import SarfQuiz
 
@@ -88,9 +90,27 @@ struct DerivedPickQuestionTests {
         #expect(made.allSatisfy { $0 == nil })
     }
 
+    /// كَرُمَ with no maṣdar recorded, and no object, has one noun, كَارِم: nothing
+    /// to choose between, though Forms II and IV would give two wrong words. No
+    /// bundled root has one noun, so the test loads its own.
+    @Test func aVerbWithOneNounIsNotAsked() throws {
+        let lexicon = try LexiconService.load(from: Data("""
+            {"roots": [{"root": ["ك","ر","م"], "type": "salim",
+                        "forms": {"I": {"bab": "uu", "trans": false, "gloss": "to be noble"},
+                                  "II": {"trans": true, "gloss": "to honour"},
+                                  "IV": {"trans": true, "gloss": "to honor"}}}]}
+            """.utf8))
+        let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: [.i, .ii, .iv])
+        let verb = try samples.verb("كرم", .i, in: pool)
+        #expect(pool.conjugation.derivedNouns(of: verb) == [DerivedNoun(derivedNounType: .ismFail, word: "كَارِم")])
+        #expect([VerbForm.ii, .iv].compactMap { pool.conjugation.derivedNoun(verb.root, form: $0, type: .ismFail) }
+                == ["مُكَرِّم", "مُكْرِم"])
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<8, asking: derivedPickQuestion(about:in:using:))
+        #expect(made.allSatisfy { $0 == nil })
+    }
+
     // FUTURE FIX, a verb with no nouns: ولي has none only while lafīf has no
-    // engine. When it gets one, this test needs another verb with fewer than two
-    // nouns, or the guard it checks has no test.
+    // engine. When it gets one, this test needs another verb with no nouns.
     /// A lafīf verb has no nouns yet, so nothing to choose between.
     @Test func aVerbWithNoNounsIsNotAsked() throws {
         let pool = samples.widestPool
