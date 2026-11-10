@@ -1,0 +1,188 @@
+// What holds for every parse card the entry draws: every live row, a right chip on each, the doer's spelling, every reading.
+
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+/// A parse plan on sound verbs in forms I, II and X, with these chips.
+///
+/// Used by: the plans below.
+private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>) -> QuizPlan {
+    QuizPlan(quizType: .identify, tenses: tenses, voices: voices, moods: moods, forms: [.i, .ii, .x],
+             verbTypes: [.salim], length: .fixed(10))
+}
+
+/// The six standard plans, and one whose verbs spell both voices alike.
+///
+/// Used by: the tests below.
+private let plans: [QuizPlan] = [
+    soundPlan(tenses: [.madi, .mudari], voices: [.malum], moods: [.raf]),
+    soundPlan(tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf]),
+    soundPlan(tenses: [.mudari], voices: [.malum], moods: [.raf]),
+    soundPlan(tenses: [.mudari], voices: [.malum], moods: [.raf, .nasb, .jazm]),
+    soundPlan(tenses: [.amr], voices: [.malum], moods: [.raf]),
+    soundPlan(tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm]),
+    QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb],
+             forms: [.i, .iii], verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], length: .fixed(10)),
+]
+
+@Suite("Parse cards for every drawn word")
+struct ParseQuestionPropertyTests {
+    /// One card the entry drew, with the pool and the rows it was asked.
+    private struct DrawnCard {
+        let pool: WordPool
+        let live: [ParseAxisRule]
+        let question: Question
+        let drawn: DrawnWord
+        let rows: [AxisRow]
+    }
+
+    /// Each plan's pool, and 100 cards drawn from it asking its live rows, from a seeded source.
+    private let cards: [DrawnCard]
+    private let conjugation: ConjugationService
+
+    init() throws {
+        let lexicon = try LexiconService.load()
+        conjugation = try ConjugationService.load()
+        var cards: [DrawnCard] = []
+        for plan in plans {
+            let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
+            guard case .parseCard(let live, _) = Relevance(of: pool, droppedForSession: []) else {
+                throw NotAParseCard()
+            }
+            var random = SeededRandomSource(seed: 17)
+            for _ in 0..<100 {
+                let question = try #require(parseQuestion(asking: live, from: pool, using: &random))
+                guard case .chartCell(let shape, let slot) = question.wordSpec.position,
+                      case .word(let text, _) = question.prompt,
+                      case .parse(let rows) = question.response else { throw NotAParseCard() }
+                let root = try #require(lexicon.root(forKey: question.wordSpec.rootKey))
+                let drawn = DrawnWord(conjugationSpec: ConjugationSpec(root: root, form: question.wordSpec.form,
+                                                                       shape: shape),
+                                      slot: slot, word: text)
+                cards.append(DrawnCard(pool: pool, live: live, question: question, drawn: drawn, rows: rows))
+            }
+        }
+        self.cards = cards
+    }
+
+    /// A parse plan made something other than a parse card. Used by: init.
+    private struct NotAParseCard: Error {}
+
+    /// A card never ships missing a live row: every one, in card order, each
+    /// picked as its rule says.
+    @Test func everyCardAsksEveryLiveRowInCardOrder() {
+        #expect(cards.count == plans.count * 100)
+        for card in cards {
+            #expect(card.rows.map(\.axis) == card.live.map(\.axis), "\(card.drawn.word)")
+            #expect(card.rows.map(\.selectionRule) == card.live.map(\.selectionRule), "\(card.drawn.word)")
+        }
+    }
+
+    /// Every row has a right chip, and every right chip was offered.
+    @Test func everyRowHasARightChip() {
+        for card in cards {
+            #expect(card.rows.allSatisfy { !$0.correctKeys.isEmpty }, "\(card.drawn.word)")
+        }
+    }
+
+    /// The doer's right chips are exactly the slots of the chart spelt like the word.
+    @Test func theDoersRightChipsAreTheSlotsSpeltLikeTheWord() {
+        for card in cards {
+            guard let doer = card.rows.first(where: { $0.axis == .doer }) else { continue }
+            let spec = card.drawn.conjugationSpec
+            let speltAlike = spec.tense.slots.filter { conjugation.conjugate(spec, slot: $0) == card.drawn.word }
+            #expect(Set(doer.correctKeys) == Set(speltAlike.map(OptionKey.pronounSlot)), "\(card.drawn.word)")
+        }
+    }
+
+    /// The card shows the word the service writes at its word spec, with its
+    /// form's gloss, and that word meets every live row's draw requirement.
+    @Test func theCardShowsItsDrawnWord() throws {
+        for card in cards {
+            let spec = card.drawn.conjugationSpec
+            let rootForm = try #require(spec.root.forms[spec.form])
+            #expect(conjugation.conjugate(spec, slot: card.drawn.slot) == card.drawn.word)
+            #expect(card.question.prompt == .word(text: card.drawn.word, gloss: rootForm.gloss))
+            #expect(card.question.category == .parse)
+            for requirement in card.live.compactMap(\.drawRequirement) {
+                #expect(requirement.isMet(by: card.drawn, conjugation: conjugation), "\(card.drawn.word) \(requirement)")
+            }
+        }
+    }
+
+    /// The readings start with the drawn cell's and repeat none.
+    @Test func theReadingsStartWithTheDrawnCellsAndRepeatNone() {
+        for card in cards {
+            let readings = card.question.feedback.readings
+            #expect(readings.first == MeaningService.verbMeaning(card.drawn.conjugationSpec, slot: card.drawn.slot),
+                    "\(card.drawn.word)")
+            #expect(Set(readings).count == readings.count, "\(card.drawn.word): \(readings)")
+        }
+    }
+
+    /// Every reading is the English of a cell of the same verb spelt as the
+    /// word, in one of the pool's charts.
+    @Test func everyReadingIsACellSpeltAsTheWord() {
+        for card in cards {
+            let spec = card.drawn.conjugationSpec
+            var speltAlike: Set<String> = []
+            for shape in card.pool.charts {
+                let cellSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+                for slot in shape.tense.slots where conjugation.conjugate(cellSpec, slot: slot) == card.drawn.word {
+                    if let reading = MeaningService.verbMeaning(cellSpec, slot: slot) { speltAlike.insert(reading) }
+                }
+            }
+            #expect(Set(card.question.feedback.readings).isSubset(of: speltAlike), "\(card.drawn.word)")
+        }
+    }
+
+    /// Every right chip is read: the drawn cell with one row's value changed to
+    /// another right chip of that row is on the sheet.
+    @Test func everyRightChipIsRead() throws {
+        for card in cards {
+            let spec = card.drawn.conjugationSpec
+            let readings = card.question.feedback.readings
+            for row in card.rows {
+                for key in row.correctKeys {
+                    var cell = (spec: spec, slot: card.drawn.slot)
+                    switch key {
+                    case .voice(let voice):
+                        let shape = try #require(ChartShape(tense: spec.tense, voice: voice, mood: spec.mood))
+                        cell.spec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+                    case .irabState(let state):
+                        let mood: Mood
+                        switch state {
+                        case .raf:   mood = .raf
+                        case .nasb:  mood = .nasb
+                        case .jazm:  mood = .jazm
+                        case .mabni: continue
+                        }
+                        let shape = try #require(ChartShape(tense: spec.tense, voice: spec.voice, mood: mood))
+                        cell.spec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+                    case .pronounSlot(let slot):
+                        cell.slot = slot
+                    case .form, .tense:
+                        continue
+                    case .derivedNounType, .word:
+                        Issue.record("\(card.drawn.word): a parse row's right chip is \(key)")
+                        continue
+                    }
+                    let reading = try #require(MeaningService.verbMeaning(cell.spec, slot: cell.slot))
+                    #expect(readings.contains(reading), "\(card.drawn.word): \(key) reads \(reading)")
+                }
+            }
+        }
+    }
+
+    /// The explanation opens with the word and its form, and names its citation.
+    @Test func theExplanationNamesTheWordItsFormAndItsCitation() throws {
+        for card in cards {
+            let spec = card.drawn.conjugationSpec
+            let citation = try #require(conjugation.citation(spec.root, form: spec.form))
+            let explanation = card.question.feedback.explanation
+            #expect(explanation.hasPrefix("\(card.drawn.word) — \(spec.form.name) · "), "\(explanation)")
+            #expect(explanation.contains(", from \(citation). "), "\(explanation)")
+        }
+    }
+}
