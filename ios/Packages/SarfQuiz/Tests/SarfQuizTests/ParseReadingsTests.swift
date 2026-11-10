@@ -126,6 +126,25 @@ struct ParseReadingsTests {
         #expect(parseReadings(of: tansuru, rows: [doer], in: pool) == ["she helps / will help"])
     }
 
+    /// A right chip naming another form or chart spelt differently adds no
+    /// reading: Form III ✓ names تُنَاصِرُ and naṣb ✓ names تَنْصُرَ, so تَنْصُرُ
+    /// still reads as itself alone. No row a rule builds does this.
+    @Test func aChipNamingAnotherFormOrChartSpeltDifferentlyAddsNoReading() throws {
+        let tansuru = try drawn("نصر", .i, .mudari, .malum, .raf, .p3fs)
+        let pool = WordPool(plan: parsePlan(tenses: [.mudari], voices: [.malum], moods: [.raf, .nasb],
+                                            forms: [.i, .iii], verbTypes: [.salim]),
+                            lexicon: lexicon, conjugation: conjugation)
+        let form = AxisRow(axis: .form, selectionRule: .one, options: [
+            AnswerOption(key: .form(.i), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .form(.iii), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        let mood = AxisRow(axis: .mood, selectionRule: .many, options: [
+            AnswerOption(key: .irabState(.raf), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .irabState(.nasb), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        #expect(parseReadings(of: tansuru, rows: [form, mood], in: pool) == ["she helps / will help"])
+    }
+
     /// The Form row's right chips are read like any other row's: يُكْتَبُ is
     /// spelt alike in Forms I and IV, so a Form row with both ✓ reads both.
     /// The Form rule marks only the drawn form; this hands the row in.
@@ -140,6 +159,47 @@ struct ParseReadingsTests {
         ])
         #expect(parseReadings(of: yuktabu, rows: [form], in: pool)
             == ["he is being written / will be written", "he is being dictated to / will be dictated to"])
+    }
+
+    /// Forms are read in case order: يُكْتَبَا with Form I ✓ IV ✓ and naṣb ✓
+    /// jazm ✓ reads Form I's two moods, then Form IV's.
+    @Test func theFormsAreReadInCaseOrder() throws {
+        let yuktaba = try drawn("كتب", .i, .mudari, .majhul, .nasb, .p3md)
+        let pool = WordPool(plan: parsePlan(tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
+                                            forms: [.i, .iv], verbTypes: [.salim]),
+                            lexicon: lexicon, conjugation: conjugation)
+        let form = AxisRow(axis: .form, selectionRule: .one, options: [
+            AnswerOption(key: .form(.i), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .form(.iv), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        let mood = AxisRow(axis: .mood, selectionRule: .many, options: [
+            AnswerOption(key: .irabState(.nasb), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .irabState(.jazm), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        #expect(parseReadings(of: yuktaba, rows: [form, mood], in: pool) == [
+            "they two (m) will not be written", "they two (m) were not written",
+            "they two (m) will not be dictated to", "they two (m) were not dictated to",
+        ])
+    }
+
+    /// The Tense row's right chips are read like any other row's: تَكَاتَبُوا is
+    /// past هُمْ and command أَنْتُمْ, so rows of past ✓ command ✓ and هُمْ ✓
+    /// أَنْتُمْ ✓ read both. The Tense rule marks only the drawn tense; this hands the rows in.
+    @Test func everyRightTenseChipIsRead() throws {
+        let takatabu = try drawn("كتب", .vi, .madi, .malum, nil, .p3mp)
+        let pool = WordPool(plan: parsePlan(tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.vi],
+                                            verbTypes: [.salim]),
+                            lexicon: lexicon, conjugation: conjugation)
+        let tense = AxisRow(axis: .tense, selectionRule: .one, options: [
+            AnswerOption(key: .tense(.madi), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .tense(.amr), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        let doer = AxisRow(axis: .doer, selectionRule: .many, options: [
+            AnswerOption(key: .pronounSlot(.p3mp), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            AnswerOption(key: .pronounSlot(.p2mp), wordSpec: nil, isCorrect: true, governingParticle: nil),
+        ])
+        #expect(parseReadings(of: takatabu, rows: [tense, doer], in: pool)
+            == ["they (m, 3+) wrote to one another", "write to one another! (you (m, 3+))"])
     }
 
     /// تَنْصُرَا, manṣūb, collapses the doer three ways and the iʿrāb two: six
