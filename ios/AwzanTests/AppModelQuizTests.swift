@@ -1,4 +1,4 @@
-// The app model holds the quiz cover on screen, at launch there is none, and a tab opens one with a pool and a kind.
+// The app model holds the quiz cover on screen, at launch there is none, other files set it, and a tab opens one with a pool and a kind.
 
 import Foundation
 import SarfQuiz
@@ -23,6 +23,12 @@ final class AppModelQuizTests {
     @Test func noQuizIsUpAtLaunch() {
         let shown: QuizCover? = app.quizCover
         #expect(shown == nil)
+    }
+
+    /// RootView's binding and each cover's close set quizCover from outside AppModel's file, so its setter
+    /// is as open as the field. A private setter stops this building.
+    @Test func quizCoverIsSetFromOtherFiles() {
+        app.quizCover = nil
     }
 
     /// openQuiz by name and type. The closure is made and never called, because the body stops until it
