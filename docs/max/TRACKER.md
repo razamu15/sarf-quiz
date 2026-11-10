@@ -7,11 +7,11 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 Nothing. You answered the Wave 3 questions here on 2026-11-10 (ledger D28–D54). Walkthroughs 1 and 2 happen when you
 have time; nothing waits on them.
 
-**Next, from your answers:** the Tense row taking either tense (D43); the vocabulary keyed on the word as shown (D48),
+**Running: Wave 4, with lighter testing (D55).** It also carries three small pieces: the Tense row taking either tense (D43); the vocabulary keyed on the word as shown (D48),
 in Swift and the JS; and a tidy-up: the *applies* rules into SarfQuiz (D46), the skeleton lines D54 names, the *Used
 by* lines and notes the Wave 3 cards left in files outside their own, and the low findings last checks left for merge
-(cover 12, s4-2 11, s4-4 6, s5-4-5-5 14–15, s4-10 19–20, s7-2 13, parse-fixes 11, tip-fix 7–8). Then Wave 4, whose
-briefs carry the peek model (D47) and the streak (D49).
+(cover 12, s4-2 11, s4-4 6, s5-4-5-5 14–15, s4-10 19–20, s7-2 13, parse-fixes 11, tip-fix 7–8). The screen briefs carry
+the peek model (D47) and the streak (D49).
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -118,11 +118,27 @@ Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut 
 it: a one-pick choice or row is right when its pick is any right option. At the merge the JS's two tables became one,
 `PICK_JUDGES`.
 
-## Waves 4–5
+## Wave 4 · The screens — running since 2026-11-10
+
+Lighter testing (D55): each writer builds its unit and runs only its own tests; no checker or fix rounds. Each stage
+merges onto `merge-1` with every gate run once. Thorough testing comes once, after the last stage: every gate, a
+simulator pass over every screen's acceptance checklist, a code review, then one fix round. Worktrees are cut from
+`merge-1`: stage 1 at `6ac41a8` and the D55 commit, stage 2 after stage 1 merges.
+
+| Unit | Slug | What | Stage | State |
+|---|---|---|---|---|
+| S4.12–4.13 | `s4-12-4-13` | the answer sheets, the Quiz screen in the cover, the cover's intents, the peek model (D47) | 1 | running |
+| S8b | `s8b` | More: delete my history, and each verb type's engine and read state | 1 | running |
+| Tense row | `tense-row` | either tense right where two spell a word alike (D43), Swift and the JS | 1 | running |
+| S6.2–6.3 | `s6-2-6-3` | Results as the cover's last page; the vocabulary key (D48) and the streak (D49) | 2 | waits for stage 1 |
+| S5.6 | `s5-6` | the Practice screen, the Arabic keyboard check; the *applies* rules into SarfQuiz (D46) | 2 | waits for stage 1 |
+| S7.4–7.5 | `s7-4-7-5` | the Home screen | 2 | waits for stage 1 |
+| Tidy | `tidy-3` | *Used by* lines, the skeleton lines (D54), the low findings left for merge | 2 | waits for stage 1 |
+
+## Wave 5
 
 | Unit | Wave | What |
 |---|---|---|
-| S4.12–4.13 · S6.2–6.3 · S5.6 · S7.4–7.5 · S8b | 4 | the screens |
 | Fixes · R7-JS · R7-Swift · the doc pass | 5 | play it, fix it; a stative verb's command glosses (D35); `DECISIONS.md`'s D-60 to the one-pick rule (D32, D33); lafīf (one chip, D19) if there is time and you type the charts |
 
 ## Skeletons

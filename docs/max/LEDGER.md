@@ -68,6 +68,7 @@ Your decisions. Every agent brief carries these.
 | D52 | The two part-right iʿrāb tips keep their words, in Swift and the JS (D34). | 2026-11-10 |
 | D53 | A history store that can't be opened at launch stops the startup, as a broken lexicon does, as built. | 2026-11-10 |
 | D54 | The tidy-up fixes the skeleton lines the Wave 3 fixes left untrue: `question-builders.md:291–293` (D30), `:391` and `:399` (D33), and `HistoryContainer.practicePlan()`'s doc (a drawn card asks four rows). | 2026-11-10 |
+| D55 | From Wave 4 on, testing is light while units are built and thorough once at the end. A unit's writer builds it and runs only the tests for what it changed, once; a comment- or doc-only change needs none. No checker, no deliberate breaks, no fix rounds (this replaces D4 from Wave 4). Each stage merges with every gate run once. After Wave 4 is assembled: every gate, a simulator pass over every screen's acceptance checklist, and one code review, then one fix round. Your words: "do lighter testing in each intermediate … and then only do proper thorough testing after things have been assembled at the end". | 2026-11-10 |
 
 ## Choices
 
