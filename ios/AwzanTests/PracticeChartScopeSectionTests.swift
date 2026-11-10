@@ -48,6 +48,7 @@ struct PracticeChartScopeSectionTests {
     /// hint is under Voice only), and both keep their chips' choice, disabled in place.
     @Test func theAmrAloneDisablesIrabAndVoiceAndSaysWhy() {
         let amr = PlanDraft.firstOpen(ticking: [.amr])
+        #expect(PracticeChartScopeSection.tenseAxis(amr) { _ in }.hint == nil)
         let mood = PracticeChartScopeSection.moodAxis(amr) { _ in }
         let voice = PracticeChartScopeSection.voiceAxis(amr) { _ in }
         #expect(!mood.applies)
@@ -72,14 +73,17 @@ struct PracticeChartScopeSectionTests {
         #expect(mood.hint == nil)
     }
 
-    /// The māḍī with the amr: Voice applies, with no hint, and Iʿrāb needs the muḍāriʿ.
+    /// The māḍī with the amr: Voice applies, with no hint, while Iʿrāb still can't and
+    /// says it needs the muḍāriʿ.
     @Test func theMadiWithTheAmrKeepsVoice() {
         let madiAndAmr = PlanDraft.firstOpen(ticking: [.madi, .amr])
         let voice = PracticeChartScopeSection.voiceAxis(madiAndAmr) { _ in }
         #expect(voice.applies)
         #expect(voice.note == nil)
         #expect(voice.hint == nil)
-        #expect(!PracticeChartScopeSection.moodAxis(madiAndAmr) { _ in }.applies)
+        let mood = PracticeChartScopeSection.moodAxis(madiAndAmr) { _ in }
+        #expect(!mood.applies)
+        #expect(mood.note == "needs the muḍāriʿ")
     }
 
     @Test func eachChipTapsItsOwnValue() {
