@@ -19,7 +19,8 @@ extension MoreModel {
         /// One row per setting for `audience`, in the order the settings table
         /// lists them, each showing what is saved now.
         ///
-        /// Used by: MoreModel.settingRows (the user ones).
+        /// Used by: MoreModel.settingRows (the user ones), MoreDebugModel.leverRows
+        /// (the dev ones).
         @MainActor static func rows(for audience: SettingAudience, in settings: Settings) -> [SettingRow] {
             Settings.entries.filter { $0.audience == audience }.map { entry in
                 SettingRow(entry: entry, options: entry.options, selectedOption: entry.currentOption(in: settings))
