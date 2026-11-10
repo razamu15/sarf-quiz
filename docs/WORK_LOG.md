@@ -7,6 +7,18 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-10 (evening) — Wave 3 complete; the three fixes in; eight more answers
+
+- **Merged:** the Quiz model, the history service and the Results model, so all fifteen Wave 3 units are on `max`.
+  Also the three fix units from your answers: the mabnī sheet and either form right (D30, D32), either participle
+  right and the derived twin replaying the JS (D33, D39), and the part-right iʿrāb tips (D34).
+- **At the merge**, the two fixes that changed grading were joined into one rule for a single pick: any right option
+  is right. All gates pass (SarfCore 463, SarfQuiz 756, app 708, JS 544).
+- **You answered eight questions** here (ledger D47–D54): a peek model for *Full table*, vocabulary keyed on the word
+  as shown, Results reading the streak itself, the no-bāb stop kept, the Mac's `default.store` not yours, the two tip
+  wordings kept, a bad history store stopping the startup, and the skeleton lines fixed in the tidy-up.
+- **Doc edits:** the spec's parse-row and vocabulary lines, the smoke count (544), the tip count (34).
+
 ## 2026-11-10 (later) — two more Wave 3 units; four more answers
 
 - **Merged:** the drills behind Home and the Practice sections, plus extra check rounds on the builders and the run.

@@ -122,7 +122,7 @@ option (مُشْتَقّ is both participles, so either answers *Which derivativ
   أَنْتَ; `خِفْتَ` is maʿrūf **and** majhūl; a dual muḍāriʿ conflates manṣūb and majzūm. D-20's doer rule is now **the rule of
   the screen**, not a special case.
 - **A row is all-or-nothing** — an exact set match. Picking one of a pair is not picking the pair; a correct chip plus a wrong
-  one is wrong.
+  one is wrong. A one-pick row with two right chips takes either: يُكْتَبُ is Form I and Form IV (owner, 2026-11-10).
 - 🔒 **D-77 · The card is right only if every row is.** The session counts **words**, `7 / 10`. Four-of-five scores nothing —
   and still records four correct axes (D-78), so nothing is lost but the point.
 - 🔒 **D-75 · The iʿrāb row is always shown when live**, with a **`mabnī — no iʿrāb`** chip for a māḍī or amr. A row that

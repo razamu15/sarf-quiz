@@ -134,8 +134,8 @@ Part { axis, given: [string], expected: [string], correct: boolean }
 **Exactly one of `given` or `parts` is present, and `response.mode` says which**
 — carried, never inferred from shape, the same rule the tagged `prompt.kind`
 already enforces. A `Part` has the same `{given, expected, correct, axis}` shape
-an `Answer` does, which is why `tipsFor()` takes either and all 29 tips' `when`
-clauses work on both.
+an `Answer` does, which is why `tipsFor()` takes either and every tip's `when`
+clause works on both.
 
 **Two denominators, and they are both right** (D-77): the session score counts
 **cards** — four right rows and one wrong is a wrong card — while history counts

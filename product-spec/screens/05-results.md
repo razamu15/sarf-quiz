@@ -57,7 +57,7 @@ A session has **one quiz type** (D-13), so the list is only that type's kinds.
 
 ## Vocabulary
 
-Each word **beside its reading**, deduplicated by root + pronoun slot: `شَرِبَتْ “she drank”`. The Arabic is *the word the question was about* — a word question's `prompt.text`; for **Match the meaning** the **correct option** (particle included: `لَمْ يُعَلِّمَا “they two (m) did not teach”`); for **Write the word** the accepted answer.
+Each word **beside its reading**, deduplicated by root + the word as shown, so each written word appears once and none is dropped: `شَرِبَتْ “she drank”`. تَنْصُرُونَ (Form I) and تَسْتَنْصِرُونَ (Form X) are two entries (owner, 2026-11-10). The Arabic is *the word the question was about* — a word question's `prompt.text`; for **Match the meaning** the **correct option** (particle included: `لَمْ يُعَلِّمَا “they two (m) did not teach”`); for **Write the word** the accepted answer.
 (A question has **no `word` field** by design — the word lives wherever the question put it — so the recap extracts it.)
 
 ## The streak line

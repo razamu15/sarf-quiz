@@ -4,14 +4,14 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-Nothing. You answered the Wave 3 questions here on 2026-11-10 (ledger D28–D46). Walkthroughs 1 and 2 happen when you
+Nothing. You answered the Wave 3 questions here on 2026-11-10 (ledger D28–D54). Walkthroughs 1 and 2 happen when you
 have time; nothing waits on them.
 
-**Running, from your answers:** three fix units (Wave 3 fixes below), each in Swift and the JS.
-
-**After the wave:** the Tense row taking either tense (D43), and a tidy-up: the *applies* rules into SarfQuiz (D46),
-the *Used by* lines and notes the Wave 3 cards left in files outside their own, and the low findings four last checks
-left for merge (cover 12, s4-2 11, s4-4 6, s5-4-5-5 14–15).
+**Next, from your answers:** the Tense row taking either tense (D43); the vocabulary keyed on the word as shown (D48),
+in Swift and the JS; and a tidy-up: the *applies* rules into SarfQuiz (D46), the skeleton lines D54 names, the *Used
+by* lines and notes the Wave 3 cards left in files outside their own, and the low findings last checks left for merge
+(cover 12, s4-2 11, s4-4 6, s5-4-5-5 14–15, s4-10 19–20, s7-2 13, parse-fixes 11, tip-fix 7–8). Then Wave 4, whose
+briefs carry the peek model (D47) and the streak (D49).
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -74,7 +74,7 @@ marked "after" make theirs from the unit they wait for.
 Gates on `max` (2026-11-07): SarfCore 460 tests, SarfQuiz 451, the app 523, JS smoke 502 / 502, the corpus and
 every generated fixture up to date. Every verb type but lafīf comes from its own engine.
 
-## Wave 3 · Builders and the run — twelve of fifteen merged 2026-11-10
+## Wave 3 · Builders and the run — merged 2026-11-10
 
 The usage limit stopped it three times. Resuming the workflow ran some finished units' checks again, so the builders
 and the run got extra rounds; those merged too.
@@ -91,35 +91,39 @@ Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut 
 | S4.5 | `s4-5` | the parse builder (D9) | — | merged 2026-11-10 |
 | S4.6–4.7 | `s4-6-4-7` | dispatch and the quiz run; the repeat key on the word shown (D10) | S4.2–4.5 | merged 2026-11-10 |
 | S4.9 | `s4-9` | the drills behind Home | S4.6–4.7 | merged 2026-11-10 |
-| S4.10 | `s4-10` | the Quiz model | S4.6–4.7 | being rechecked |
-| S7.2 | `s7-2` | the history service, hooked to the run | S4.6–4.7 | last recheck |
-| S6.1 | `s6-1` | the Results model | S7.2 | after S7.2 |
+| S4.10 | `s4-10` | the Quiz model | S4.6–4.7 | merged 2026-11-10 |
+| S7.2 | `s7-2` | the history service, hooked to the run | S4.6–4.7 | merged 2026-11-10 |
+| S6.1 | `s6-1` | the Results model | S7.2 | merged 2026-11-10 |
 | S5.2–5.3 | `s5-2-5-3` | the live recount and the Practice model (D12) | — | merged 2026-11-10 |
 | S5.4–5.5 | `s5-4-5-5` | the Practice sections and the setup bar (D15) | S5.2–5.3 | merged 2026-11-10 |
 | R3b | `r3b` | the yāʾ-seat hamza, in the JS and Swift (D17) | — | merged 2026-11-10 |
 | S2 fix | `s2-d13` | grading stops on an answer the screen can't make (D13) | — | merged 2026-11-10 |
 | Tidy | `tidy-2` | the comment and test-helper lows left on the Wave 1 and 2 cards | — | merged 2026-11-10 |
 
-Gates on `max` after the twelve (2026-11-10): SarfCore 463 tests, SarfQuiz 725, the app 618, JS smoke 511 / 511,
-the corpus and every generated fixture up to date. SarfQuiz's 8 known issues are the cover's stop messages, until S4.13
+Gates on `max` with all fifteen and the three fixes (2026-11-10): SarfCore 463 tests, SarfQuiz 756, the app 708, JS
+smoke 544 / 544, the corpus and every generated fixture up to date. SarfQuiz's 8 known issues are the cover's stop messages, until S4.13
 writes the bodies.
 
-## Wave 3 fixes · your Wave 3 answers — running since 2026-11-10
+## Wave 3 fixes · your Wave 3 answers — merged 2026-11-10
 
 Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `max` at `8992601`.
 
 | Unit | Slug | What | State |
 |---|---|---|---|
-| Parse card | `parse-fixes` | a mabnī sheet lists every mood (D30); either form right where two spell a word alike (D32) | running |
-| Derived | `derived-fixes` | either participle right in which-derivative (D33); the twin replays the JS (D39) | running |
-| Tips | `tip-fix` | a tip for a part-right iʿrāb row (D34) | running |
+| Parse card | `parse-fixes` | a mabnī sheet lists every mood (D30); either form right where two spell a word alike (D32) | merged 2026-11-10 |
+| Derived | `derived-fixes` | either participle right in which-derivative (D33); the twin replays the JS (D39) | merged 2026-11-10 |
+| Tips | `tip-fix` | a tip for a part-right iʿrāb row (D34) | merged 2026-11-10 |
+
+`parse-fixes` and `derived-fixes` both changed `grade()` outside their briefs, because D32 and D33 can't hold without
+it: a one-pick choice or row is right when its pick is any right option. At the merge the JS's two tables became one,
+`PICK_JUDGES`.
 
 ## Waves 4–5
 
 | Unit | Wave | What |
 |---|---|---|
 | S4.12–4.13 · S6.2–6.3 · S5.6 · S7.4–7.5 · S8b | 4 | the screens |
-| Fixes · R7-JS · R7-Swift · the doc pass | 5 | play it, fix it; a stative verb's command glosses (D35); lafīf (one chip, D19) if there is time and you type the charts |
+| Fixes · R7-JS · R7-Swift · the doc pass | 5 | play it, fix it; a stative verb's command glosses (D35); `DECISIONS.md`'s D-60 to the one-pick rule (D32, D33); lafīf (one chip, D19) if there is time and you type the charts |
 
 ## Skeletons
 
