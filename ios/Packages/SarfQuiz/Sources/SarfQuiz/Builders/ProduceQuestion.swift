@@ -33,6 +33,8 @@ func produceQuestion(about drawn: DrawnWord, in pool: WordPool) -> Question {
     guard let gloss = spec.root.forms[spec.form]?.gloss else {
         preconditionFailure("\(spec.root.key) is not used in \(spec.form.name), so no word is drawn from it")
     }
+    // FUTURE FIX, half a citation: a verb with a past but no present has no
+    // citation, so it stops here; naming it by its past alone is SarfCore's call.
     guard let citation = pool.conjugation.citation(spec.root, form: spec.form) else {
         preconditionFailure("\(spec.root.key) in \(spec.form.name) has a word but no citation")
     }
