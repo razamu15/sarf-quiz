@@ -363,6 +363,77 @@ match the tree.
 **Not checked by me this round:** breaks 1–13 and 16–19 at this tip (reason above). The Swift tests at `41d887f` on
 its own. No tip was looked at on screen, since no screen changed and the brief rules out the web preview.
 
+### Recheck, round 2
+
+*2026-11-10, at `1616980` (fix commit `a575bfe`). Status before the first break: clean. After the last: clean. Each
+break was put back with `git checkout -- <file>`, and the status was checked after each one. The checker changed no
+code. Logs and probes are in `$TMPDIR/sprint-tip-fix/checker/round2/`.*
+
+**Gates, re-run.** SarfQuiz: 703 tests in 106 suites passed, 8 known issues (seven in `QuizCoverStopTests`, and
+`aMissingFixtureFailsTheTest`), no `warning:` lines. That is round 1's 702 plus `oneRightStateOfTwoWithWrongOnesBesideIt`.
+SarfCore: 463 in 91 suites passed, 2 known issues. App, `agent-app-test.sh` on the agents' simulator: 559 tests in 84
+suites passed, `** TEST SUCCEEDED **`. JS smoke: 517 passed, 0 failed, in 57 runs at the tip (5 in the worktree, 52
+from `git archive HEAD`). `export-content.mjs --check`: up to date. All nine `dump-*.mjs --check`: up to date. Parity
+snapshot, a fresh `git archive 8992601` against the tip: 76,616 lines each, sorted, zero diff. `unit-files.sh` lists
+the same eight files and `tips.json`. The fix commit holds `smoke.mjs` and `TipTests.swift` only, no shared file, and
+ends with the trailer.
+
+**The findings, final state.**
+
+| # | finding | state | how |
+|---|---|---|---|
+| 1 | Medium · no JS check pins the trigger's every-right-key test | **fixed** | round 1 |
+| 2 | Low · four comments lean on history | **fixed** | round 1 |
+| 3 | Low · two choices without a `CHOICE:` | **fixed** | round 1 |
+| 4 | Low · the spec's tip count isn't named on the card | **fixed** | round 1 |
+| 5 | Low · in the JS, `some` for `every` in the trigger is caught by nothing (break 20) | **fixed** | `a575bfe` adds a smoke check on a second pool, sālim with jazm asked: a word both manṣūb and majzūm picked manṣūb, marfūʿ and mabnī gets the four other iʿrāb tips and not `one-ending-one-irab`. I made break 20 again: smoke gives 516 passed, 1 failed, on that check. That pool's iʿrāb row has all four chips, so the screen can make the answer. The check is not seeded. Over 300 runs of its stream, the word came within 16 draws every time (2.8 on average), against a limit of 300. A run that drew none would fail the check, not pass it. Break 26, the Swift twin, now also fails `oneRightStateOfTwoWithWrongOnesBesideIt` |
+| 6 | Low · in both twins, a trigger that reads only the last right state is caught by nothing (breaks 27 and 28, new) | **open** | below |
+
+**Breaks re-made.** Break 20 is caught now (finding 5). Break 26 fails `everyRightPickedAndMoreNeedsEveryRightKeyAndAnother`
+and `oneRightStateOfTwoWithWrongOnesBesideIt`. Break 15 (`>` as `>=`) still changes nothing: smoke 517,
+`dump-tips --check` up to date. A row with every right key picked and no more is right, and `tipsFor` returns `[]`
+for it before it reads any `when`. So no test is missing. Breaks 1–14, 16–19 and 21–25 were not made again. Since
+`b210bb5` only `smoke.mjs` and `TipTests.swift` have changed, and only by additions. Every test that caught those
+breaks is still there.
+
+**New breaks**, one part over from the fixed ones (5):
+
+| # | break | caught by |
+|---|---|---|
+| 27 | JS: `one-ending-one-irab`'s `every` reads only the last right state, `picked(a, a.expected[a.expected.length - 1])` | **nothing** (finding 6). Smoke 517, `dump-tips --check` up to date |
+| 28 | Swift: `everyRightPickedAndMore` reads only the last right key, `wanted.last.map(picked.contains) == true` (break 27's twin) | **nothing** (finding 6). 703 passed |
+| 29 | JS: the left-out row (`tips.js:205` only) fires on any right state left out, not on fewer picks | smoke's new check (516 passed, 1 failed). `dump-tips --check` says regenerate |
+| 30 | Swift: `severalRightFewerPicked`, on the iʿrāb row only, fires on any right key left out (break 29's twin) | `oneRightStateOfTwoWithWrongOnesBesideIt`, `everyWrongVerdictGetsTheJSTips` |
+| 31 | JS: `one-ending-one-irab`'s `every` reads only the first right state, `picked(a, a.expected[0])` | smoke's new check (516 passed, 1 failed). `dump-tips --check` up to date |
+
+**Finding 6 (new) · Low · in both twins, nothing tells "every right state" from "the last right state" (breaks 27
+and 28).** Each test answer that leaves one of two right states out, with more picks than right states, leaves out
+the second: majzūm of manṣūb and majzūm, in the smoke's new check, `oneRightStateOfTwoWithWrongOnesBesideIt` and
+`everyRightPickedAndMoreNeedsEveryRightKeyAndAnother`. There a trigger that reads only the last key gives the same
+answer as `every`. They differ only where the second is picked and the first left out, with more picks than right
+states: يَكْتُبَا picked majzūm, marfūʿ and mabnī. No test, sweep or dump answer has that shape, so the parity test
+can't see it either. It is low for the same reason as finding 5: no sheet would show it. I probed 1,393 such answers
+on the two plans of round 1's probe (`probe-last-only.mjs`, read-only). Each already gets at least three other tips,
+so the extra tip would come fourth or later. Three ways to close it:
+
+- the reversed answer, يَكْتُبَا picked majzūm, marfūʿ and mabnī, as one more smoke check on the jazm pool, and as
+  one more `#expect` in `everyRightPickedAndMoreNeedsEveryRightKeyAndAnother` or a `TipTests` test.
+- a `dump-tips.mjs` judgement of that shape, so `everyWrongVerdictGetsTheJSTips` compares the twins there. This
+  regenerates `tips.json` in a `wiring:` commit.
+- or a line under *Not checked* that gives this reason: no sheet shows the difference.
+
+**Checklist items checked this round,** on `a575bfe`: 18–22 (the new comments are one plain line each, with no
+history and no decision ids), 24 and 25 (the new test sits in `TipTests`, and the new smoke check fails without the
+trigger's `every`), 26, 27 and 28 (two files staged by name, no shared file), and 29–31. The card's line counts
+(`smoke.mjs` 2,256, `TipTests.swift` 251), line references (`smoke.mjs:2131–2168`, `:2140–2143`, `:2161–2167`,
+`TipTests.swift:151`, `:160`, `:170`) and gate numbers match the tree. The card says the jazm pool's word came within
+15 draws over 300 runs. In my 300 it came within 16. Both are far under the limit.
+
+**Not checked by me this round:** breaks 1–14, 16–19 and 21–25 at this tip (reason above). At the base, one of 56
+smoke runs gave 510 passed and 1 failed. I didn't keep that log, so I can't name the check. The other 55 gave 511, and
+all 57 runs at the tip gave 517. No tip was looked at on screen, since no screen changed and the brief rules out the
+web preview.
+
 ## Wiring
 
 `wiring: tip-fix` (`00088e8`): one generated file, `tips.json`, from `node tools/dump-tips.mjs`. The diff has 88 hunks:
