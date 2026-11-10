@@ -8,7 +8,7 @@ extension Tense {
     /// ```
     ///
     /// Used by: the Tables tense row and chart line, the write-the-word pills
-    /// (QuizSpecPrompt.pills).
+    /// (QuizSpecPrompt.pills), Results' miss sentences (past (māḍī)).
     public var term: Term {
         switch self {
         case .madi:   return Term("māḍī", "مَاضٍ")
@@ -23,7 +23,7 @@ extension Tense {
     /// letters: past for māḍī.
     ///
     /// Used by: the parse card's tense chips and the write-the-word pills, beside
-    /// the term's Arabic (past مَاضٍ).
+    /// the term's Arabic (past مَاضٍ); Results' miss sentences, before it (past (māḍī)).
     public var translation: String {
         switch self {
         case .madi:   return "past"
@@ -35,7 +35,7 @@ extension Tense {
 
 extension Voice {
     /// Used by: the Tables voice row and chart line, the write-the-word pills
-    /// (QuizSpecPrompt.pills).
+    /// (QuizSpecPrompt.pills), Results' miss sentences.
     public var term: Term {
         switch self {
         case .malum:  return Term("maʿrūf", "مَعْرُوف")
@@ -85,7 +85,7 @@ extension PronounSlot {
     ///
     /// Used by: the Tables rows, the write-the-word pills (QuizSpecPrompt.pills),
     /// MeaningService.verbMeaning (the subject of each reading), the Full table
-    /// peek's cells (QuizPeekModel).
+    /// peek's cells (QuizPeekModel), Results' miss sentences (she, you (m)).
     public var term: Term {
         switch self {
         case .p3ms: return Term("he", "هُوَ")
@@ -141,7 +141,7 @@ extension VerbForm {
     ///
     /// Used by: the write-the-word and pick-the-derivative pills, the which-form
     /// options (beside fullName's Arabic), the parse card's explanation, the
-    /// answer sheet's chart label, the Tables chart line.
+    /// answer sheet's chart label, the Tables chart line, Results' miss sentences.
     public var name: String {
         switch self {
         case .i:    return "Form I"
@@ -188,7 +188,7 @@ extension DerivedNounType {
     /// ```
     ///
     /// Used by: the which-derivative options, the pick-the-derivative pill and
-    /// ask, the derived questions' explanations.
+    /// ask, the derived questions' explanations, Results' miss sentences.
     public var term: Term {
         switch self {
         case .ismFail:  return Term("ism fāʿil", "اسْم فَاعِل")
@@ -201,7 +201,8 @@ extension DerivedNounType {
     // and the term.
     /// The noun said in English: doer noun for ism fāʿil.
     ///
-    /// Used by: the pick-the-derivative ask and pill.
+    /// Used by: the pick-the-derivative ask and pill, Results' miss sentences
+    /// (doer noun (ism fāʿil)).
     public var translation: String {
         switch self {
         case .ismFail:  return "doer noun"

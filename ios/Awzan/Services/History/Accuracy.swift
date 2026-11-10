@@ -4,7 +4,7 @@
 /// with no answers there is no accuracy, never a 0.
 ///
 /// Used by: StatsService (overall and per category), CategoryAccuracy, Home's stat
-/// strip.
+/// strip, ResultsModel.byQuestion (a run's own answers), ResultsModel.rowCount.
 struct Accuracy: Hashable, Sendable {
     let correct: Int
     let answered: Int

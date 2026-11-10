@@ -9,8 +9,9 @@ import SwiftUI
 ///     Hint("خَرَجَ is intransitive — it has no majhūl.")
 ///
 /// Used by: Tables' tense, voice and mood pickers (still as `SegmentHint`) and the
-/// Tables bench; AxisGroup, for a row's hint; DrillCard, for why Start is off; and
-/// the gallery's SharedPiecesBench.
+/// Tables bench; AxisGroup, for a row's hint; DrillCard, for why Start is off;
+/// Results' buttons, when Same setup again drew nothing; and the gallery's
+/// SharedPiecesBench.
 public struct Hint: View {
     private let text: String?
 

@@ -25,7 +25,8 @@ public struct RunningTextRun: Equatable, Sendable {
 /// diff's note and the peek's heading isolate their runs the same way.
 ///
 /// Used by: AnswerSheet, for the explanation, the verdict note and the tips; AnswerDiff,
-/// for its note; FullTablePeek, for its citation and chart label; the gallery's
+/// for its note; FullTablePeek, for its citation and chart label; ResultsMissCard, for
+/// a miss's tip; ResultsMissSentence, for an Arabic answer; the gallery's
 /// QuizComponentsBench, for its captions.
 public struct RunningText: View {
     private let text: String
@@ -54,7 +55,8 @@ public struct RunningText: View {
     /// The text as drawn: each Arabic run wrapped in an isolate (FSI … PDI), in the
     /// Arabic face and `arabicInk`; the English left to the style around it.
     ///
-    /// Used by: the body, and RunningTextTests.
+    /// Used by: the body; ResultsMissSentence, which sets an Arabic answer in a
+    /// sentence of its own; and RunningTextTests.
     var attributed: AttributedString {
         var whole = AttributedString()
         for run in Self.runs(of: text) {

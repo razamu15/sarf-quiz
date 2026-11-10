@@ -43,7 +43,8 @@ extension WordSpec {
 ///
 /// Used by: QuizModel (the bar, the dropped rows, the answer sheet, the chart's
 /// label); the Quiz screen and its sections (the bar, the Quit alert, Check, the
-/// sheet, the typed field and the Full table peek); QuizCopyTests.
+/// sheet, the typed field and the Full table peek); QuizCopyTests; Results, where
+/// it shows what the quiz showed (a reading's marks, a tip's line, the peek's heads).
 enum QuizCopy {
     // MARK: The bar
 
@@ -175,7 +176,8 @@ enum QuizCopy {
     ///
     ///     she helps / will help   →   “she helps / will help”
     ///
-    /// Used by: QuizModel.answerSheet, for each reading.
+    /// Used by: QuizModel.answerSheet, for each reading; ResultsModel.readingLine(of:),
+    /// for the readings beside a miss's word and a vocabulary word.
     static func quotedReading(_ reading: String) -> String {
         "“\(reading)”"
     }
@@ -187,7 +189,8 @@ enum QuizCopy {
     ///
     ///     mudari-prefix-letters   Every muḍāriʿ opens with one of أ ن ي ت, … whatever else it looks like. أَنَيْتُ
     ///
-    /// Used by: QuizModel.answerSheet, for each tip.
+    /// Used by: QuizModel.answerSheet, for each tip; ResultsModel.Miss.tipLine, for a
+    /// miss card's tip; ResultsSaidTests.
     static func tipLine(_ tip: Tip) -> String {
         guard let arabicExample = tip.arabicExample else { return tip.english }
         return "\(tip.english) \(arabicExample)"
@@ -226,7 +229,7 @@ enum QuizCopy {
     /// The peek grid's three column heads, as the grid reads them, right to left:
     /// one, two, three or more.
     ///
-    /// Used by: the Quiz screen's Full table peek.
+    /// Used by: the Quiz screen's Full table peek, and the Results screen's.
     static let peekColumnHeads = [
         ParadigmGridColumnHead(arabic: "مُفْرَد", english: "one"),
         ParadigmGridColumnHead(arabic: "مُثَنًّى", english: "two"),

@@ -7,7 +7,7 @@ import SwiftUI
 /// CHOICE: the tint is a style SignText draws, so the typed-answer diff does not
 /// draw its own highlight. It lives beside SignText, the one view that reads it.
 ///
-/// Used by: SignText, and AnswerDiff, which asks for `lettersOnTint`.
+/// Used by: SignText, and AnswerDiff and ResultsMissCard, which ask for `lettersOnTint`.
 public enum SignStyle: CaseIterable, Sendable {
     /// The letters turn `sign`: the governing particle in a meaning option, لَمْ.
     case letters

@@ -217,7 +217,8 @@ extension QuizModel {
     ///     تَنْصُرُ on a parse card   نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined she, you (m)
     ///
     /// Used by: AnswerSheetContent.fullTable; QuizPeekModel, which the Quiz screen
-    /// makes from it when Full table is tapped.
+    /// makes from it when Full table is tapped; ResultsModel.Miss.chart, which the
+    /// Results screen opens the peek on from See the table; ResultsMissTests.
     struct FullTableChart: Equatable {
         /// The word the question is about: its root and form name the verb.
         let wordSpec: WordSpec

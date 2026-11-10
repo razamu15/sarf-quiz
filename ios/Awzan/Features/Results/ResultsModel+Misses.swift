@@ -14,7 +14,8 @@ extension ResultsModel {
     ///     fromMeaning   لَمْ يُعَلِّمَا     the right option, behind its particle
     ///     produce       يَنْصُرَ          the accepted spelling
     ///
-    /// Used by: Miss (the card's word), vocabulary(of:).
+    /// Used by: Miss (the card's word), vocabulary(of:), ResultsModelTests (the
+    /// words an endless run's vocabulary lists).
     nonisolated static func word(of question: Question) -> String {
         switch (question.prompt, question.response) {
         // The card shows the word.

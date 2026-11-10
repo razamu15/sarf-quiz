@@ -1,7 +1,8 @@
 // The button styles. Use one primary button per screen.
 //
 // Used by: Tables' "View the table" button, the answer sheet, the quiz bar, the
-// full-table peek, Practice's setup bar and Home's drill card; later every screen.
+// full-table peek, Practice's setup bar, Home's drill card, and Results' buttons and
+// See the table; later every screen.
 // The label text is written where the button is used.
 
 import SwiftUI

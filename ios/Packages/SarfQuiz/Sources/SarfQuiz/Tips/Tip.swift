@@ -10,7 +10,8 @@
 /// already says what is true of this word, and the tip says the rule behind
 /// the miss. It never follows a right answer.
 ///
-/// Used by: Tip.all (the table), the answer sheet (through the quiz model).
+/// Used by: Tip.all (the table), the answer sheet (through the quiz model),
+/// Results' miss cards (ResultsModel.Miss.tip).
 public struct Tip: Hashable, Sendable {
     // CHOICE: a name in a string, not an enum of every tip: nothing saves it, and
     // the table is the one list of tips.
@@ -60,7 +61,8 @@ extension Tip {
     /// A card wrong on three rows still shows two tips: the rows themselves say
     /// which three were missed.
     ///
-    /// Used by: the quiz model, for the answer sheet's tips.
+    /// Used by: the quiz model, for the answer sheet's tips; ResultsModel.Miss.init,
+    /// for a miss card's tip.
     public static func shown(for answer: Answer) -> [Tip] {
         Array(Confusion.all(in: answer).flatMap { fitting($0, in: answer.question) }.prefix(2))
     }

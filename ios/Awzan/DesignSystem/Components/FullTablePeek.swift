@@ -15,7 +15,8 @@ import SwiftUI
 /// CHOICE: the quiz screen raises it and drops the motion when Reduce Motion is on; the
 /// peek only draws.
 ///
-/// Used by: the Quiz screen's Full table; the gallery's QuizComponentsBench.
+/// Used by: the Quiz screen's Full table; the Results screen's See the table, over
+/// Results; the gallery's QuizComponentsBench.
 public struct FullTablePeek: View {
     private let citation: String
     private let chartLabel: String

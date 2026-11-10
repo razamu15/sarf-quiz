@@ -13,7 +13,8 @@ import SarfQuiz
 ///                               fourteen cells, she and you (m) outlined
 ///
 /// Used by: the Quiz screen, which makes one when Full table is tapped and keeps
-/// it while the peek is open; QuizPeekModelTests.
+/// it while the peek is open; the Results screen, the same from See the table;
+/// QuizPeekModelTests.
 @MainActor
 struct QuizPeekModel {
     /// The verb, past and present: `نَصَرَ يَنْصُرُ`.
@@ -26,7 +27,8 @@ struct QuizPeekModel {
     /// they; she, …; I, we.
     let cells: [ParadigmGridCell]
 
-    /// Used by: the Quiz screen's Full table, and QuizPeekModelTests.
+    /// Used by: the Quiz screen's Full table, the Results screen's See the table,
+    /// and QuizPeekModelTests.
     init(chart: QuizModel.FullTableChart, lexicon: LexiconService, conjugation: ConjugationService) {
         // The question's word was drawn from this lexicon, so its root is there.
         guard let root = lexicon.root(forKey: chart.wordSpec.rootKey) else {
