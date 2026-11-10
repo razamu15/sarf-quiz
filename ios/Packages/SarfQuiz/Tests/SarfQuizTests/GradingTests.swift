@@ -1,4 +1,4 @@
-// grade() on picks: a choice, and each parse row, is right for exactly its right set; picks are saved in the order shown.
+// grade() on picks: a choice or a many-pick row is right for exactly its right set, a one-pick row for any right chip.
 
 import Foundation
 import SarfCore
@@ -73,6 +73,33 @@ private func bothParticiples() throws -> Question {
         ]),
         feedback: Feedback(readings: ["one who derives", "that which is derived"],
                            explanation: "مُشْتَقّ is the اسْم فَاعِل and the اسْم مَفْعُول of اِشْتَقَّ يَشْتَقُّ."))
+}
+
+/// يُكْتَبُ, which Form I and Form IV spell alike, so its one-pick Form row
+/// marks both; and its Voice row, which many picks answer.
+///
+/// Used by: the one-pick row test below.
+private func yuktabuCard() throws -> Question {
+    let root = try #require(try LexiconService.load().root(forKey: "كتب"), "كتب is not in the lexicon")
+    let shape = try #require(ChartShape(tense: .mudari, voice: .majhul, mood: .raf))
+    return Question(
+        category: .parse,
+        wordSpec: WordSpec(root: root, form: .i, position: .chartCell(shape: shape, slot: .p3ms)),
+        prompt: .word(text: "يُكْتَبُ", gloss: "to write"),
+        response: .parse(rows: [
+            AxisRow(axis: .form, selectionRule: .one, options: [
+                AnswerOption(key: .form(.i), wordSpec: nil, isCorrect: true, governingParticle: nil),
+                AnswerOption(key: .form(.ii), wordSpec: nil, isCorrect: false, governingParticle: nil),
+                AnswerOption(key: .form(.iv), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            ]),
+            AxisRow(axis: .voice, selectionRule: .many, options: [
+                AnswerOption(key: .voice(.malum), wordSpec: nil, isCorrect: false, governingParticle: nil),
+                AnswerOption(key: .voice(.majhul), wordSpec: nil, isCorrect: true, governingParticle: nil),
+            ]),
+        ]),
+        feedback: Feedback(readings: ["he is being written / will be written",
+                                      "he is being dictated to / will be dictated to"],
+                           explanation: "يُكْتَبُ — Form I · فِعْل مُضَارِع · مَجْهُول · مَرْفُوع · هُوَ, from كَتَبَ يَكْتُبُ."))
 }
 
 @Suite("Grading picks")
@@ -178,6 +205,21 @@ struct GradingTests {
             }
         }
         #expect(wrongVerdicts == 0)
+    }
+
+    /// يُكْتَبُ's Form row takes one pick and marks I and IV: either alone is
+    /// right, saved as picked; a wrong form is wrong.
+    @Test func eitherRightChipAnswersAOnePickRow() throws {
+        let card = try yuktabuCard()
+        for form in [VerbForm.i, .iv] {
+            let answer = grade(card, .parse(picked: [.form: [.form(form)], .voice: [.voice(.majhul)]]),
+                               answeredAt: answeredAt)
+            #expect(rowJudgements(of: answer)?.first == AxisJudgement(axis: .form, picked: [.form(form)], isCorrect: true))
+            #expect(answer.isCorrect, "\(form.name)")
+        }
+        let formII = grade(card, .parse(picked: [.form: [.form(.ii)], .voice: [.voice(.majhul)]]), answeredAt: answeredAt)
+        #expect(rowJudgements(of: formII)?.first == AxisJudgement(axis: .form, picked: [.form(.ii)], isCorrect: false))
+        #expect(!formII.isCorrect)
     }
 
     /// تَنْصُرُ's doer row wants هِيَ and أَنْتَ. One of them alone is wrong; both,

@@ -8,11 +8,13 @@ import SarfCore
 /// type.
 ///
 ///     choice     the picks must be exactly the right options
-///     parse row  the same rule, once per row; the card is right only if every row is
+///     parse row  many picks: the same rule; one pick: any one of its right chips.
+///                The card is right only if every row is
 ///     typed      NFC, trimmed, then equal to the accepted word, final ḥaraka included
 ///
-/// Picking one of two right options is wrong, and so is a right one with a wrong
-/// one: تَنْصُرُ's doer row wants هِيَ and أَنْتَ both.
+/// Where many are picked, one of two right options is wrong, and so is a right
+/// one with a wrong one: تَنْصُرُ's doer row wants هِيَ and أَنْتَ both. Where one
+/// is picked, either right chip answers: يُكْتَبُ is Form I and Form IV.
 ///
 /// A submission the screen can't send is a programming error, and stops the
 /// app: one in another mode than the question's, a pick it never offered or for
@@ -49,7 +51,7 @@ public func grade(_ question: Question, _ submission: Submission, answeredAt: Da
         // stays off until something is picked.
         checkPickCount(picked, by: selectionRule, on: "the question")
         let correctKeys = Set(options.filter(\.isCorrect).map(\.key))
-        // CHOICE: the exact set match is written out at its two uses, here and in judge().
+        // CHOICE: the set match is written out at its two uses, here and in judge().
         return Answer(question: question, given: .choice(picked: pickedInShownOrder(picked, of: options)),
                       isCorrect: picked == correctKeys, answeredAt: answeredAt)
 
@@ -94,14 +96,21 @@ private func checkPickCount(_ picked: Set<OptionKey>, by rule: SelectionRule, on
     }
 }
 
-/// One parse row, judged: right only when the picks are exactly its right chips.
+/// One parse row, judged. A many-pick row is right only when the picks are
+/// exactly its right chips; a one-pick row when its pick is one of them.
 ///
-///     doer, picked هِيَ    wrong: the row wants هِيَ and أَنْتَ
+///     doer, picked هِيَ       wrong: the row wants هِيَ and أَنْتَ
+///     form of يُكْتَبُ, picked IV   right: I and IV both write it
 ///
 /// Used by: grade(), once per row of a parse card.
 private func judge(_ row: AxisRow, picked: Set<OptionKey>) -> AxisJudgement {
-    AxisJudgement(axis: row.axis, picked: pickedInShownOrder(picked, of: row.options),
-                  isCorrect: picked == Set(row.correctKeys))
+    let isCorrect: Bool
+    switch row.selectionRule {
+    // grade() has already stopped on any count but one.
+    case .one:  isCorrect = picked.isSubset(of: row.correctKeys)
+    case .many: isCorrect = picked == Set(row.correctKeys)
+    }
+    return AxisJudgement(axis: row.axis, picked: pickedInShownOrder(picked, of: row.options), isCorrect: isCorrect)
 }
 
 // CHOICE: a pick the question didn't offer stops the app. The screen can only
