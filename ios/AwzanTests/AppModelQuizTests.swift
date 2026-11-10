@@ -1,7 +1,9 @@
-// The app model holds the quiz cover on screen, at launch there is none, other files set it, and a tab opens one with a pool and a kind.
+// The app model holds the quiz cover on screen, at launch there is none, other files set it, a change to it is seen, and a tab opens one with a pool and a kind.
 
 import Foundation
+import Observation
 import SarfQuiz
+import Synchronization
 import Testing
 @testable import Awzan
 
@@ -29,6 +31,20 @@ final class AppModelQuizTests {
     /// is as open as the field. A private setter stops this building.
     @Test func quizCoverIsSetFromOtherFiles() {
         app.quizCover = nil
+    }
+
+    /// RootView puts the cover up when quizCover changes, so a change is seen by whoever read it. A field
+    /// the model doesn't watch fails this.
+    @Test func aChangeToTheCoverIsSeenByWhoeverReadIt() {
+        let changed = Mutex(false)
+        withObservationTracking {
+            _ = app.quizCover
+        } onChange: {
+            changed.withLock { $0 = true }
+        }
+        // Nil to nil, because a test here can't make a run until the starts are written.
+        app.quizCover = nil
+        #expect(changed.withLock { $0 })
     }
 
     /// openQuiz by name and type. The closure is made and never called, because the body stops until it
