@@ -1,7 +1,8 @@
 // Pick the derivative: the verb and the noun wanted on the card, the noun among up to three near misses.
 
 import Foundation
-// CHOICE: SarfCore is imported @testable, so a test can load its own few roots.
+// CHOICE: SarfCore is imported @testable, so a test can load its own few roots
+// and hand the maker a verb in a form the pool never offers.
 @testable import SarfCore
 import Testing
 @testable import SarfQuiz
@@ -179,6 +180,22 @@ struct DerivedPickQuestionTests {
             }
         }
     }
+
+    // The iOS simulator has no exit tests, so this runs only under `swift test` on the Mac.
+    #if os(macOS)
+    /// اِحْمَرَّ has a name, built from Form IX's stems, but no chart to give its
+    /// past he-form, so asking about it stops the app. The pool never offers Form IX.
+    @Test func aVerbWithANameAndNoPastHeFormStops() async {
+        let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            let samples = try DerivedQuestionSamples()
+            let pool = samples.widestPool
+            let root = try samples.verb("حمر", .ii, in: pool).root
+            var random = SeededRandomSource(seed: 0)
+            _ = derivedPickQuestion(about: RootInForm(root: root, form: .ix), in: pool, using: &random)
+        }
+        #expect(standardError(result).contains("حمر in Form IX has a name but no past he-form"))
+    }
+    #endif
 
     /// The entry asks about some verb of the pool.
     @Test func theEntryAsksAboutAVerbOfThePool() throws {

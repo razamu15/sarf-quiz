@@ -1,6 +1,9 @@
 // What the derived-noun questions say alike about their noun: its word spec, its verb's gloss and name, its English.
 
-import SarfCore
+import Foundation
+// CHOICE: SarfCore is imported @testable, so a test can load its own few roots
+// and make a verb in a form its root isn't used in.
+@testable import SarfCore
 import Testing
 @testable import SarfQuiz
 
@@ -51,4 +54,35 @@ struct DerivedQuestionPartsTests {
             }
         }
     }
+
+    // The iOS simulator has no exit tests, so these run only under `swift test` on the Mac.
+    #if os(macOS)
+    /// خرج is not used in Form III, so a question about it there stops the app.
+    @Test func aVerbNotUsedInItsFormStops() async {
+        let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            let samples = try DerivedQuestionSamples()
+            let pool = samples.widestPool
+            let root = try samples.verb("خرج", .x, in: pool).root
+            _ = DerivedQuestionParts(verb: RootInForm(root: root, form: .iii), derivedNounType: .ismFail, in: pool)
+        }
+        #expect(standardError(result).contains("خرج is not used in Form III"))
+    }
+
+    /// كَتَبَ with no bāb, which the lexicon allows in Form I, has its nouns
+    /// (كَاتِب) but no name, so a question about it stops the app. No bundled root
+    /// lacks one, so the test loads its own.
+    @Test func aVerbWithNounsAndNoNameStops() async {
+        let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            let samples = try DerivedQuestionSamples()
+            let lexicon = try LexiconService.load(from: Data("""
+                {"roots": [{"root": ["ك","ت","ب"], "type": "salim",
+                            "forms": {"I": {"trans": true, "gloss": "to write"}}}]}
+                """.utf8))
+            let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: [.i])
+            let verb = try samples.verb("كتب", .i, in: pool)
+            _ = DerivedQuestionParts(verb: verb, derivedNounType: .ismFail, in: pool)
+        }
+        #expect(standardError(result).contains("كتب in Form I has nouns but no name"))
+    }
+    #endif
 }

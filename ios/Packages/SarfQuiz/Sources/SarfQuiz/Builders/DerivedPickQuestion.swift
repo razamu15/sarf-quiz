@@ -52,8 +52,9 @@ func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
     guard wrongOptions.count >= ChoiceRule.derivedPick.wrongOptionRange.lowerBound else { return nil }
 
     let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)
-    // CHOICE: a verb with a name has its past he-form, since the name is that and
-    // its present, so a verb without one stops the app rather than asking nothing.
+    // CHOICE: a verb the pool offers with a name has its past he-form, since the
+    // name is that and its present, so one without stops the app rather than
+    // asking nothing. Only Form IX, which the pool leaves out, has a name and no chart.
     guard let pastHeForm = pool.conjugation.conjugate(
         ConjugationSpec(root: verb.root, form: verb.form, shape: .madiMalum), slot: .p3ms) else {
         preconditionFailure("\(verb.root.key) in \(verb.form.name) has a name but no past he-form")

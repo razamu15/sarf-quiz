@@ -11,7 +11,8 @@ import SarfCore
 ///                           citation اِسْتَخْرَجَ يَسْتَخْرِجُ · readings ["one who extracts"]
 ///     مسس III, ism mafʿūl   readings []: a stative's ism mafʿūl has no English
 ///
-/// A verb with nouns always has a name, so one without stops the app.
+/// A verb with nouns and no name stops the app: a Form I with no bāb would be
+/// one, and no root has that today.
 ///
 /// Used by: derivedPickQuestion(about:in:using:), derivedKindQuestion(about:in:using:),
 /// derivedFormQuestion(about:in:using:).
