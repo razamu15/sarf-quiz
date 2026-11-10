@@ -14,8 +14,9 @@
 /// A replay and a drill of the misses save the plan they came from. Neither says
 /// which drill, if any, that plan first came from.
 ///
-/// Used by: the quiz run (is given it), SavedSession (saves it), Home's hero,
-/// Results' setup label, the session list.
+/// Used by: the quiz run (is given it), SavedSession (saves it), Practice's Start
+/// (custom, or endless for the ∞ length), Home's hero, Results' setup label, the
+/// session list.
 public enum SessionKind: Hashable, Sendable {
     case preset(DrillPreset)
     case custom
