@@ -4,7 +4,9 @@
 
 /// A card's rows, or nil if it isn't a parse card.
 ///
-/// Used by: GradingTests, GradingSmokeTests, AnswerVerdictsTests, GradingStopTests.
+/// Used by: GradingTests, GradingSmokeTests, AnswerVerdictsTests, GradingStopTests;
+/// ParseQuestionSmokeTests; QuizRunAnsweringTests; DrillPresetPlanSmokeTests and
+/// DrillPresetNoWordTwiceTests, which read a drill's doer rows.
 func parseRows(of question: Question) -> [AxisRow]? {
     guard case .parse(let rows) = question.response else { return nil }
     return rows
@@ -12,7 +14,7 @@ func parseRows(of question: Question) -> [AxisRow]? {
 
 /// An answer's row judgements, or nil if it isn't a parse answer.
 ///
-/// Used by: GradingTests, GradingSmokeTests.
+/// Used by: GradingTests, GradingSmokeTests, ParseQuestionSmokeTests.
 func rowJudgements(of answer: Answer) -> [AxisJudgement]? {
     guard case .parse(let judgements) = answer.given else { return nil }
     return judgements

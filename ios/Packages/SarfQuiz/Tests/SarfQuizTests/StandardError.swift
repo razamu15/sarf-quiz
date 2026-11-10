@@ -9,7 +9,10 @@ import Testing
 /// What a stopped child process wrote to standard error, as text, so a test can
 /// check the app stopped for the reason it expected.
 ///
-/// Used by: GradingStopTests, AnswerVerdictsTests, SingleCorrectTests.
+/// Used by: the stop tests of grading (GradingStopTests, AnswerVerdictsTests), the
+/// builders (SingleCorrectTests, ProduceQuestionStopTests, FromMeaningQuestionTests,
+/// DerivedPickQuestionTests, DerivedQuestionPartsTests, ParseQuestionTests,
+/// ParseReadingsTests), the run (QuizRunStopTests) and the cover (QuizCoverStopTests).
 func standardError(_ result: ExitTest.Result?) -> String {
     String(decoding: result?.standardErrorContent ?? [], as: UTF8.self)
 }

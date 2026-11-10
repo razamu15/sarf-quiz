@@ -13,9 +13,11 @@ import Testing
 /// Used by: the saved shape's tests (QuestionStorageTests, AnswerStorageTests),
 /// grading's (GradingTests, GradingTypedTests, GradingStopTests, GradingSmokeTests,
 /// SingleCorrectTests, AnswerVerdictsTests), the tips' (TipTests, TipTriggerTests,
-/// ConfusionTests), the glossary's (QuizTermsTests) and the run's (QuizRunSamples,
-/// QuizRunTests, QuizRunObservationTests, QuestionSourceTests, QuestionStreamTests,
-/// RecentQuestionTests, RunPublicAccessTests).
+/// ConfusionTests), the glossary's (QuizTermsTests), the run's (QuizRunSamples,
+/// QuizRunTests, QuizRunStartTests, QuizRunAnsweringTests, QuizRunStopTests,
+/// QuizRunObservationTests, QuestionSourceTests, QuestionStreamTests,
+/// RecentQuestionTests, SubmissionBlankTests, RunPublicAccessTests) and the cover's
+/// (QuizCoverSamples, QuizCoverStopTests, QuizCoverFlowTests, QuizRunStarterStartTests).
 enum QuestionSamples {
     // MARK: The words
 
@@ -76,10 +78,12 @@ enum QuestionSamples {
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
     /// (AnswerVerdictsTests, GradingTests, GradingStopTests, GradingSmokeTests), the
-    /// tips (TipTests, TipTriggerTests, ConfusionTests), the glossary (QuizTermsTests)
-    /// and the run (QuizRunSamples, QuizRunTests, QuizRunObservationTests,
-    /// QuestionSourceTests, QuestionStreamTests, RecentQuestionTests,
-    /// RunPublicAccessTests).
+    /// tips (TipTests, TipTriggerTests, ConfusionTests), the glossary (QuizTermsTests),
+    /// the run (QuizRunSamples, QuizRunTests, QuizRunStartTests, QuizRunAnsweringTests,
+    /// QuizRunStopTests, QuizRunObservationTests, QuestionSourceTests,
+    /// QuestionStreamTests, RecentQuestionTests, SubmissionBlankTests,
+    /// RunPublicAccessTests) and the cover (QuizCoverSamples, QuizCoverStopTests,
+    /// QuizCoverFlowTests, QuizRunStarterStartTests).
     static func parseCard() throws -> Question {
         Question(
             category: .parse,
@@ -128,8 +132,9 @@ enum QuestionSamples {
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
     /// (AnswerVerdictsTests, GradingTypedTests, GradingStopTests), the tips (TipTests,
     /// TipTriggerTests, ConfusionTests), the glossary (QuizTermsTests) and the run
-    /// (QuizRunSamples, QuizRunTests, QuizRunObservationTests, QuestionStreamTests,
-    /// RunPublicAccessTests).
+    /// (QuizRunSamples, QuizRunTests, QuizRunStartTests, QuizRunAnsweringTests,
+    /// QuizRunStopTests, QuizRunObservationTests, QuestionStreamTests,
+    /// RecentQuestionTests, SubmissionBlankTests, RunPublicAccessTests).
     static func produce() throws -> Question {
         Question(
             category: .produce,
@@ -152,7 +157,9 @@ enum QuestionSamples {
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
     /// (AnswerVerdictsTests, GradingTests, GradingStopTests, SingleCorrectTests), the
-    /// tips (TipTests, TipTriggerTests) and the glossary (QuizTermsTests).
+    /// tips (TipTests, TipTriggerTests), the glossary (QuizTermsTests) and the run
+    /// (QuizRunAnsweringTests, QuizRunStopTests, RecentQuestionTests,
+    /// SubmissionBlankTests).
     static func fromMeaning() throws -> Question {
         let drawn = try cell("نصر", .i, .mudari, .majhul, .nasb, .p3fs)
         return Question(
@@ -190,7 +197,7 @@ enum QuestionSamples {
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
     /// (AnswerVerdictsTests, GradingTests), the tips (TipTests, TipTriggerTests,
-    /// ConfusionTests) and the glossary (QuizTermsTests).
+    /// ConfusionTests), the glossary (QuizTermsTests) and the run (RecentQuestionTests).
     static func derivedPick() throws -> Question {
         let drawn = try derivedNoun("خرج", .x, .ismMaful)
         return Question(
@@ -228,7 +235,8 @@ enum QuestionSamples {
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
     /// (AnswerVerdictsTests, GradingTests, GradingStopTests), the tips (TipTests,
-    /// ConfusionTests), the glossary (QuizTermsTests) and the run (RecentQuestionTests).
+    /// ConfusionTests), the glossary (QuizTermsTests) and the run (RecentQuestionTests,
+    /// SubmissionBlankTests).
     static func derivedKind() throws -> Question {
         Question(
             category: .derivedKind,
