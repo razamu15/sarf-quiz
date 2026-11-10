@@ -18,6 +18,8 @@
 // Nothing else calls it and nothing else should — a root with no hamza radical
 // has nothing to reseat, and every other engine's Form IV أ is already written
 // in its final shape.
+// FUTURE FIX, stale callers: MithalConjugator and NaqisConjugator call it too,
+// for يءس and أدي.
 //
 // ---------------------------------------------------------------------------
 // THE RULES, in the order the code applies them
@@ -53,6 +55,8 @@
 //       جَاءَ  (ا + أ)   مَقْرُوء  (و + ؤ)   يَجِيءُ  (ي + ئ)
 //     A stronger own-vowel still wins and keeps its seat, which is why it is
 //     سَائِل and not سَاءِل — the kasra beats the alif's fatḥa.
+//     After a long ī the yāʾ seat drops only at the end of the word. Inside it
+//     the hamza keeps its ئ, as handouts write it: اِيئَسْ، إِيئَاس، خَطِيئَة.
 //
 // 3 · أ + fatḥa + ا CONTRACTS to آ. Written last because steps 0 and 1 are what
 //     produce the pair: قَرَآ، يَقْرَآنِ، تَآمَرَ، آخِذ.
@@ -147,15 +151,19 @@ export function seatHamzas(word) {
       carrier = own === KASRA ? 'إ' : 'أ';
     } else {
       const before = longVowelOf(prev) || harakaOf(prev);
+      const isFinal = i === parts.length - 1;
       // FINAL — the iʿrāb ending on the last letter gets no vote (يَقْرَأُ).
-      const deciding = i === parts.length - 1
+      const deciding = isFinal
         ? before
         : (STRENGTH[own] >= STRENGTH[before] ? own : before);
       carrier = SEAT[deciding] ?? BARE;
       // 2 · the same letter twice is not written twice. Compared as LETTERS —
       // `longVowelOf` answers a ḥaraka, and a ḥaraka never equals a carrier's
       // shape, so this silently never fired until it was written this way.
-      if (CARRIER_SHAPE[carrier] === longLetterOf(prev)) carrier = BARE;
+      // CHOICE: a yāʾ seat inside the word is kept after a long ī, whatever the
+      // hamza's own vowel (اِيئَسْ، يَجِيئُونَ); at the end it drops (يَجِيءُ).
+      const keepsYaSeat = carrier === 'ئ' && !isFinal;
+      if (CARRIER_SHAPE[carrier] === longLetterOf(prev) && !keepsYaSeat) carrier = BARE;
     }
     parts[i] = carrier + marks;
   }

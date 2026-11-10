@@ -1354,6 +1354,18 @@ check(derivedNoun(akhadha, 'VIII', 'ismFail') == null,
     `يَيْأَسُ, not يَيْئَسُ — got ${conjugateChart(yaisa, 'I', 'mudari_malum_raf', '3ms')}`);
   check(nfc(derivedNoun(yaisa, 'I', 'ismFail')) === nfc('يَائِس'),
     'the derived nouns are seated with it');
+  // After a long ī — a madd, not a līn — a hamza inside the word sits on a yāʾ.
+  check(nfc(conjugateChart(yaisa, 'I', 'amr_malum', '2ms')) === nfc('اِيئَسْ'),
+    `اِيئَسْ, not اِيءَسْ — got ${conjugateChart(yaisa, 'I', 'amr_malum', '2ms')}`);
+  check(nfc(derivedNoun(yaisa, 'IV', 'masdar')) === nfc('إِيئَاس'),
+    `إِيئَاس, not إِيءَاس — got ${derivedNoun(yaisa, 'IV', 'masdar')}`);
+  // CHOICE: the hamza's own vowel doesn't matter there. No lexicon word has a
+  // ḍamma one yet, so the pass is asked directly.
+  check(nfc(seatHamzas('يَجِيءُونَ')) === nfc('يَجِيئُونَ'),
+    `a ḍamma hamza after a long ī keeps its yāʾ too — got ${seatHamzas('يَجِيءُونَ')}`);
+  // The control: at the end of the word the hamza after a long ī is bare.
+  check(nfc(derivedNoun(byRoot('برء'), 'II', 'masdar')) === nfc('تَبْرِيء'),
+    `تَبْرِيء, not تَبْرِيئ — got ${derivedNoun(byRoot('برء'), 'II', 'masdar')}`);
 }
 
 // THE GENERAL INVARIANT, and the one that catches the next يءس before a student
