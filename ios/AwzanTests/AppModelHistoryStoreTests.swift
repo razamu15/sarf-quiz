@@ -48,6 +48,8 @@ final class AppModelHistoryStoreTests {
     @Test func whatTheHistoryServiceSavesIsInTheAppsStore() throws {
         let model = try AppModel.load(settings: Settings(defaults: defaults),
                                       historyStore: ModelConfiguration(isStoredInMemoryOnly: true))
+        // Stops here, before anything is saved, if the store handed in was not the one opened.
+        try #require(model.historyContainer.configurations.map(\.isStoredInMemoryOnly) == [true])
         let plan = QuizPlan(quizType: .identify, tenses: [.mudari], voices: [.malum], moods: [.raf],
                             forms: [.i], verbTypes: [.salim], length: .fixed(1))
         let pool = WordPool(plan: plan, lexicon: model.lexicon, conjugation: model.conjugation)
