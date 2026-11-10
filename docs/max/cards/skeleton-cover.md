@@ -5,144 +5,191 @@ at merge)*
 
 ## Needs the owner
 
-Read these first, in this order. Each names the page's decision, what is built, and the one alternative worth
-weighing. **1 and 2 change two lines of the quiz-run page's section e**, so S4.10 and S6.1 need your answer before
-they are briefed.
+You answered the page's section f on 2026-11-09 (ledger D21–D27). Decisions 1, 2, 4, 5, 6, 7 and 9 stand as built.
+Fix round 1 made decision 8's move (D23): the three types are now in `SarfQuiz/Cover/`. These still need you:
 
-1. **Decision 4 · who calls the run's `end()`.** Built: the cover. *See results* and *End quiz* call
-   `cover.finish()`, ✕ then Quit calls `cover.quit()`; each ends the run and moves the cover in one call. The run
-   page said the Quiz model is `end()`'s one caller. Instead: the Quiz model calls `end()`, as the run page says, and
-   the screen then tells the cover (`quizModel.end()`, then `cover.showResults()`), and the cover stops if the run
-   hasn't ended.
-2. **Decision 5 · who starts a run.** Built: one `QuizRunStarter` (a new recorder for each run, the random source,
-   the clock), held by `AppModel` and handed to each cover. Practice and Home call `appModel.openQuiz(drawingFrom:as:)`;
-   Results calls `cover.sameSetupAgain()` and `cover.drillAgain(misses)`. So the Results model (S6.1) starts no run,
-   where the run page said it calls the two starts. Instead: the Results model holds a starter, starts the run
-   itself, and hands it over with `cover.play(run)`.
-3. **Decision 8 · where the cover's three types live.** Built: `ios/Awzan/Features/Quiz/`, as my brief allows. The
-   cost: app tests run on the simulator, which has no exit tests, so none of S4.13's stops (Done on the quiz page, a
-   finish with cards left) can be tested, and a checker's break that removes one passes. Instead: SarfQuiz, in a
-   `Cover/` folder. The three types use no SwiftUI; their tests would run on the Mac in seconds, each stop with an
-   exit test. Only `AppModel.quizCover` and `openQuiz` stay in the app. That folder is outside my brief, so I did not.
-4. **Decision 7 · where the Quiz and Results models live.** Built: each page carries its run; each page's screen
-   makes its model from it once and keeps it in `@State`, and a replay gives the page a new identity, so a new model.
-   Instead: the page carries the models, `.quiz(QuizModel)` and `.results(ResultsModel)`, made by the cover. Then
-   S4.13 changes the page's two cases once S4.10 and S6.1 merge, and the cover also holds the stats service the
-   Results model needs.
-5. **Decision 1 · who owns "a quiz is showing".** Built: `AppModel.quizCover: QuizCover?`, presented once by
-   `RootView` with `.fullScreenCover(item:)`, the cover object as the item. Instead: each tab's model holds its own
-   cover. Done would need nothing to land on the right tab, but `PracticeModel`'s fixed init has no history service
-   to start a run with.
-6. **Decision 6 · a tab switch while a quiz is up.** Built: nothing stores the tab. Nothing can switch it while the
-   cover is up (the tab bar is under it, the peeks stay inside it), so Done lands where the quiz started (D-09).
-   Instead: store `startedFrom: AppTab` on the cover.
-7. **Decision 9 · a start that gives no question.** Built: `openQuiz` and `sameSetupAgain()` answer false, and
-   nothing moves; the caller says what the student sees. Instead: stop the app.
+1. **Four new decisions on the page, 16 to 19.** The move and the checker's first pass raised them. Each has its
+   alternatives, with an example on each side.
+   - **16 · how the cover comes down.** Built: `openQuiz` hands each cover a closure, `closeCover`, which the cover
+     keeps private. Instead: an `isClosed` flag that the app model watches. The other two ways don't work. SarfQuiz
+     can't see `AppModel`, and SwiftUI's `dismiss` would leave the run going.
+   - **17 · what is public.** Built: only what the app makes, reads or calls. Instead: everything public, as all of it
+     was to the app while it was one module.
+   - **18 · how a test opens a cover on Results.** Built: an internal `init(page:starter:closeCover:)`. Instead:
+     `page` as `public internal(set)`, as `QuizRun`'s fields are.
+   - **19 · exit tests before the bodies.** Built: section e names each stop's message, and `QuizCoverStopTests`
+     already has the seven exit tests. Each checks the stop now. Its message check is a known issue while the body is
+     a stub, so **SarfQuiz's known issues go from 1 to 8** until S4.12–4.13 writes the bodies. Instead: leave the tests
+     to S4.12–4.13, as the run and pool pages did. Or write them now, switched off with `.disabled`.
+2. **Decision 3 and the shorter ones, 10 to 15, have no ruling yet.** They are under *Choices to veto*.
+3. **Not this unit's files.** `QuestionSamples`' `Used by:` lines leave out `QuizCoverSamples` and
+   `QuizCoverStopTests`, which use its parse card. `standardError(_:)`'s line leaves out `QuizCoverStopTests`. I left
+   both alone, because s4-6-4-7 is writing tests beside them now.
 
 ## What it is
 
-The shape of the quiz cover, as three Swift types and one `AppModel` intent with doc comments, and no logic: every
-body that needs one stops with "written in S4.12–4.13". `QuizCover` is one showing of the full-screen cover, from
-Start to Done; `QuizCoverPage` is what it shows, the quiz or Results, each with its run; `QuizRunStarter` is what
-every run the app starts is handed. **The page to read is
+The shape of the quiz cover, as three SarfQuiz types in `SarfQuiz/Cover/` and one `AppModel` intent in the app, each
+with doc comments and no logic. Every body that needs one stops with "written in S4.12–4.13". `QuizCover` is one
+showing of the full-screen cover, from Start to Done. `QuizCoverPage` is what it shows: the quiz or Results, each with
+its run. `QuizRunStarter` is what every run the app starts is handed. **The page to read is
 [`docs/max/skeletons/quiz-cover.md`](../skeletons/quiz-cover.md)**: what asks these types, the picture, every field
 traced to a question, what each later unit writes, and the decisions.
 
 ## Picture
 
 ```
+ the app
  Practice's Start, a Home drill ─▶ AppModel.openQuiz(drawingFrom: pool, as: kind) ─▶ Bool
                                      starter.start(…) ─▶ QuizRun?  ─▶ quizCover = QuizCover(run:, starter:, closeCover:)
  RootView ─▶ .fullScreenCover(item: $model.quizCover)
 
+ SarfQuiz/Cover
  QuizCover   page: .quiz(run) ─ finish() ─▶ .results(run) ─ sameSetupAgain() / drillAgain(_:) ─▶ .quiz(new run)
                         └─ quit() ─▶ down              └─ close() ─▶ down          the cover stays up between rounds
              starter: QuizRunStarter (makeRecorder · random · now)      closeCover: private
+             each intent on the wrong page stops the app: seven stops, seven exit tests on the Mac
 ```
 
 ## Builds on
 
-From the run skeleton: `QuizRun`, `SessionRecorder`, `NoHistoryRecorder`, and in signatures only S4.7's two starts.
-From the saved-records skeleton: `SessionKind`. From the pool skeleton: `WordPool`. From the Question and Answer
-skeleton: `Question`, `RandomSource`, `SeededRandomSource`. From the app: `AppModel`. In the tests: `SampleAnswers`
-(the تَنْصُرُ parse card).
+From the run skeleton: `QuizRun` (its internal init, in the samples), `SessionRecorder`, `NoHistoryRecorder`, and in
+signatures only S4.7's two starts. From the saved-records skeleton: `SessionKind`. From the pool skeleton: `WordPool`
+and its walk. From the Question and Answer skeleton: `Question`, `Answer`, `AxisJudgement`, `RandomSource`,
+`SeededRandomSource`. From the app: `AppModel`. In SarfQuiz's tests: `QuestionSamples.parseCard()` (the تَنْصُرُ
+card) and `standardError(_:)`.
 
 ## Files
 
 | file | owns | used by |
 |---|---|---|
-| `ios/Awzan/Features/Quiz/QuizCover.swift` | one showing of the cover: its page, its starter, its private close; `finish`, `quit`, `close`, `sameSetupAgain`, `drillAgain`, stubbed | `AppModel`, `RootView`, the cover's screen, the Quiz and Results screens |
-| `ios/Awzan/Features/Quiz/QuizCoverPage.swift` | `.quiz(QuizRun)`, `.results(QuizRun)`, and the run read off either | `QuizCover`, the cover's screen |
-| `ios/Awzan/Features/Quiz/QuizRunStarter.swift` | `makeRecorder`, `random`, `now`; the two starts, stubbed | `AppModel`, `QuizCover` |
-| `ios/Awzan/Features/Quiz/AppModel+Quiz.swift` | `openQuiz(drawingFrom:as:)`, stubbed | Practice's Start, Home's drills, the debug launch |
-| `ios/AwzanTests/QuizCoverSamples.swift` | a run made by hand on a walked first-open pool; a starter whose runs keep nothing | the three suites below |
-| `ios/AwzanTests/QuizCoverTests.swift` | 5 tests: the new cover's page and run; its starter; making one closes nothing; told apart by itself; observed, on the main actor | gates 1, 2 |
-| `ios/AwzanTests/QuizCoverPageTests.swift` | 2 tests: each page keeps its run; the two cases by name | gates 1, 2 |
-| `ios/AwzanTests/QuizRunStarterTests.swift` | 1 test: the three fields by name, the recorder made only when asked | gates 1, 2 |
-| `ios/AwzanTests/AppModelQuizTests.swift` | 1 test: no cover is up at launch | gates 1, 2 |
+| `ios/Packages/SarfQuiz/Sources/SarfQuiz/Cover/QuizCover.swift` | one showing of the cover: its page, its starter, its private close; a public init on the quiz and an internal one on any page; `finish`, `quit`, `close`, `sameSetupAgain`, `drillAgain`, stubbed | `AppModel`, `RootView`, the cover's screen, the Quiz and Results screens |
+| `ios/Packages/SarfQuiz/Sources/SarfQuiz/Cover/QuizCoverPage.swift` | `.quiz(QuizRun)`, `.results(QuizRun)`, and the run read off either | `QuizCover`, the cover's screen |
+| `ios/Packages/SarfQuiz/Sources/SarfQuiz/Cover/QuizRunStarter.swift` | `makeRecorder`, `random`, `now`, a public init; the two starts, stubbed | `AppModel`, `QuizCover` |
+| `ios/Awzan/Features/Quiz/AppModel+Quiz.swift` | `openQuiz(drawingFrom:as:)`, stubbed; its stop's `ACCEPTED TRADE-OFF` | Practice's Start, Home's drills, the debug launch |
+| `ios/Packages/SarfQuiz/Tests/SarfQuizTests/QuizCoverSamples.swift` | two runs made by hand on a walked first-open pool, going on and ended; a starter whose runs keep nothing; a cover on each page | the five suites below |
+| `…/SarfQuizTests/QuizCoverTests.swift` | 6 tests: the new cover's page and run; one made on Results; its starter; making one closes nothing; told apart by itself; observed, on the main actor | gates 1, 2 |
+| `…/SarfQuizTests/QuizCoverPageTests.swift` | 2 tests: each page keeps its run; the two cases by name | gates 1, 2 |
+| `…/SarfQuizTests/QuizRunStarterTests.swift` | 2 tests: the three fields by name, the recorder made only when asked; the asking start by name and type | gates 1, 2 |
+| `…/SarfQuizTests/CoverPublicAccessTests.swift` | 2 tests, through a plain import: the app makes a starter and a cover and reads them; the five intents and the drawing start by name and type | gates 1, 2 |
+| `…/SarfQuizTests/QuizCoverStopTests.swift` | 7 exit tests, Mac only, one for each stop; the message check a known issue, with a `FUTURE FIX` | gates 1, 2 |
+| `ios/AwzanTests/AppModelQuizTests.swift` | 2 tests: no cover is up at launch, and `quizCover`'s type; `openQuiz` by name and type | gates 1, 2 |
 | `docs/max/skeletons/quiz-cover.md` | the reading page | you, S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5, S4.10, S6.1 |
-| `ios/Awzan/App/AppModel.swift` *(wiring)* | `var quizCover: QuizCover?` | `RootView`'s binding, `openQuiz`, each cover's close |
+| `ios/Awzan/App/AppModel.swift` *(wiring)* | `var quizCover: QuizCover?`, and `import SarfQuiz` | `RootView`'s binding, `openQuiz`, each cover's close |
+
+The first attempt's files in `ios/Awzan/Features/Quiz/` and `ios/AwzanTests/` (the three types, their three suites and
+their samples) moved to SarfQuiz in `aaa1309`. `unit-files.sh` still lists them, as files the unit's commits touched.
 
 ## Read these first
 
-1. **The page, section f**: eight decisions, then seven shorter ones, each with the JS, the spec and an example.
-   Decisions 4 and 5 are the two that change the run page.
-2. **The page's decision 4 table**: every way the cover comes down, and what each saves.
-3. **`QuizCover`'s doc comment**: the cover as the one caller of `end()`, and why Done lands on the right tab.
-4. **The page's section e, its first table**: which unit writes which body, and every shared file each touches.
+1. **The page, section f, decisions 16 to 19.** They are new, and the only ones you haven't seen.
+2. **The page, decision 8**: what the move changed, and the one stop left without an exit test.
+3. **The page, section e, the table of stops**: each stop's message and its exit test, for S4.12–4.13 to match.
+4. **`QuizCoverStopTests.expectStopped(saying:in:)`**: the one known-issue wrapper that S4.12–4.13 takes off.
+5. **`QuizCover`'s doc comment**: the cover as the one caller of `end()`, and why Done lands on the right tab.
 
 ## Choices to veto
 
+You ruled on decisions 1, 2, 4, 5, 6, 7 and 9 as built (D21, D22, D24–D27), and on 8 as changed (D23). They are not
+listed here.
+
 | the choice | instead it could | built on? | where |
 |---|---|---|---|
-| `AppModel` owns the cover on screen, `quizCover: QuizCover?`; a run is started before the cover goes up | a router object; each tab's model; the run itself on `AppModel`; a value the cover's screen starts | yes — S4.13, S5.6, S6.3, S7.5 | page decision 1, the wiring |
-| `.fullScreenCover(item:)` on `RootView`, once; the item is the cover object, told apart by itself | the run as the item; `isPresented:`; a `UUID` item; drawn in place of the `TabView`; a `NavigationStack` push | yes — S4.13 | `QuizCover`, decision 2 |
 | Results is a page of the same cover: `QuizCoverPage.results(run)` | a push inside the cover; a second cover; the page without its run | yes — S4.13, S6.3 | `QuizCoverPage`, decision 3 |
-| The cover is the one caller of `end()`: `finish()` and `quit()` end the run and move the cover in one call | the Quiz model calls `end()` (the run page), and the cover checks; the cover ends a run still going when told to close | yes — S4.10, S4.13 | `QuizCover`, decision 4 |
-| One `QuizRunStarter`, on `AppModel` and each cover; the cover starts its own replays; Practice, Home and Results start nothing | the Results model starts and hands over (the run page); close and reopen; no starter type | yes — S4.13, S6.1, S6.3 | `QuizRunStarter`, decision 5 |
-| Nothing stores the tab the quiz started from | `startedFrom` on the cover; close on a tab change; refuse a tab change | yes — S4.13 | decision 6 |
-| Each page's screen makes its model from the page's run once, in `@State`; a replay gives the page a new identity | the page carries the models; a new model on every draw | yes — S4.13, S6.3 | decision 7 |
-| The files are in `Features/Quiz/` | `App/`; SarfQuiz, where the stops could be tested | yes | decision 8 |
-| `openQuiz` and `sameSetupAgain()` answer false when the start gives nothing | stop; an alert | yes — S5.6, S6.3, S7.5 | decision 9 |
 | `drillAgain(_:)` takes the misses Results lists | the cover works them out | yes — S6.3 | decision 10 |
 | The starter keeps one random source for every run | a function that makes one per run | yes — S4.13 | `QuizRunStarter.random`, decision 11 |
 | The starter's two starts wrap `QuizRun`'s two | callers pass the three tools themselves | yes — S4.13 | decision 12 |
-| `page` is `private(set)`; the intents sit in `QuizCover.swift` with bodies S4.13 writes | intents in their own file, `page` settable | yes — S4.13 | decision 13 |
+| `page`'s setter is private; the intents sit in `QuizCover.swift` with bodies S4.13 writes | intents in their own file, `page` settable in SarfQuiz | yes — S4.13 | decision 13 |
 | `openQuiz` stops if a cover is already up | put the new one up over it | yes — S4.13 | decision 14 |
 | The names `QuizCover`, `QuizCoverPage` (`.quiz`, `.results`), `QuizRunStarter`, `quizCover`, `openQuiz`, `finish`, `quit`, `close`, `sameSetupAgain`, `drillAgain` | `QuizSession`, `QuizRouter`; `.answering`; `endQuiz`, `done` | yes | decision 15 |
+| The cover comes down through a private closure the app model hands in, `closeCover` | the cover holds `AppModel` (can't, from SarfQuiz); SwiftUI's `dismiss` (leaves the run going); an `isClosed` flag the app model watches | yes — S4.13 | `QuizCover.closeCover`, decision 16 |
+| Public is only what the app makes, reads or calls: the starter's fields, `cover.starter` and `start(asking:from:)` are internal | everything public | yes — S4.13 | section c, decision 17 |
+| A test opens a cover on Results with an internal `init(page:starter:closeCover:)`; the public init opens on the quiz | `page` as `public internal(set)` | yes — the stop tests, S4.13's flow tests | `QuizCover.init(page:…)`, decision 18 |
+| Each stop's message is named now, and its exit test written now, the message check a known issue until the body exists | check the stop only; leave the tests to S4.13; `.disabled` until then | yes — S4.13 | `QuizCoverStopTests`, page section e, decision 19 |
+| The cover's tests have their own samples (plan, clock, runs), beside `QuizRunSamples` | build on `QuizRunSamples.handMadeRun` | no | `QuizCoverSamples` |
 
 ## Proof
 
-- **App:** `ios/tools/agent-app-test.sh`: **532 tests in 83 suites passed**, `** TEST SUCCEEDED **` (523 at the base;
-  9 new in 4 suites), with the code as committed. No `warning:` lines (the build was incremental, so the base's known
-  warning in `ChartPickersSection.swift:43`, not this unit's file, was not compiled again; the first, failed run
-  showed it). Log: `$TMPDIR/sprint-skeleton-cover/app-test-2.log`. The first run failed to build: `QuizCoverSamples`
-  lacked `@testable import Awzan`; fixed before any commit.
-- **SarfQuiz:** 451 tests in 71 suites passed, with the base's one known issue. **SarfCore:** 460 tests in 91 suites
-  passed, with the base's one known issue. Both untouched; run anyway.
+After fix round 1, at `5e3761d`. Scratch is `$TMPDIR/sprint-skeleton-cover/round1/`.
+
+- **SarfQuiz:** `swift test --package-path <worktree>/ios/Packages/SarfQuiz`: **470 tests in 76 suites passed, with 8
+  known issues.** The base had 451 tests in 71 suites, with 1 known issue (`FixtureTests`). The 19 new tests are in 5
+  suites, and the 7 new known issues are the stop tests' message checks. No `warning:` lines. Log: `sarfquiz.log`.
+  The cover's suites alone, at each commit: `aaa1309` 9 tests in 4 suites; `a2dc0e4` 17 in 5, with 7 known issues;
+  `7d437a0` 19 in 5, with 7 known issues.
+- **App:** `ios/tools/agent-app-test.sh`: **525 tests in 80 suites passed**, `** TEST SUCCEEDED **`. There were 532
+  before the move. 8 tests in 3 suites moved to SarfQuiz, and 1 is new (`aTabOpensAQuizWithAPoolAndAKind`). The one
+  compiler warning is the base's, in `ChartPickersSection.swift:43`, compiled again because `AppModel.swift` changed.
+  The other two `warning:` lines are `appintentsmetadataprocessor`'s. Log: `app-test-head.log`.
+  - Each app commit alone, its tree exported to scratch: `d842016`, the wiring, 532 tests in 83 suites passed;
+    `aaa1309`, the move, 524 in 80. `a2dc0e4` changes no app file. `7d437a0` and `5115888` are in the run above.
+- **SarfCore:** 460 tests in 91 suites passed, with the base's one known issue. Untouched.
 - **JS untouched.** Run anyway: `smoke.mjs` 502 passed, 0 failed; `export-content.mjs --check` up to date. No engine or
   JS change, so no parity snapshot.
-- **Files:** `unit-files.sh <worktree> 5e54cc3` lists the page, the four Swift files and five test files under the
-  unit's own commits, and `AppModel.swift` under the `wiring:` commit. Nothing else.
-- **Three breaks of my own**, together in one run of the two cover suites (`-only-testing`), each aimed at its own
-  test, by `$TMPDIR/sprint-skeleton-cover/breaks/run.sh`, which put the file back and checked it with `cmp`:
+- **Files:** `unit-files.sh <worktree> 5e54cc3`. The unit's own commits list the card, the page, the three SarfQuiz
+  sources and six SarfQuiz test files, and the app files the first attempt made: four in `Features/Quiz/` and five
+  in `AwzanTests/`. Seven of those nine moved to SarfQuiz in `aaa1309`. The `wiring:` commits list only
+  `AppModel.swift`. The net diff, `5e54cc3..HEAD`, is 14 files.
+- **The stop tests, probed** in a scratch copy of both packages (`probe/`). Each intent's body was written as section
+  e says, with a stand-in for the run's `end()` (S4.7 writes it) that stops when called twice.
+  - With the known-issue wrapper off, all 7 pass.
+  - With it on, as committed, all 7 fail: "Known issue was not recorded".
+  - With one check taken out at a time (`probe-breaks.py`), each fails its own test and no other:
 
-  | break, in `QuizCover.swift` | caught by |
+  | break, in the probe's bodies | caught by |
   |---|---|
-  | a new cover opens on `.results(run)` | `aNewCoverShowsTheQuizOfItsRun` |
-  | the init calls `closeCover()` | `makingACoverClosesNothing` |
-  | every cover has the same `id` | `aCoverIsToldApartByItself`, both expectations |
+  | B1 `finish()` without its page check | `finishingOnResultsStops`: it stops at the second `end()`, with the wrong message |
+  | B2 `finish()` without its set-length check | `finishingWithAQuestionLeftStops` |
+  | B3 `quit()` without its page check | `quittingOnResultsStops`: the second `end()` again |
+  | B4 `close()` without its page check | `closingOnTheQuizStops` |
+  | B5 `sameSetupAgain()` without its page check | `sameSetupAgainOnTheQuizStops` |
+  | B6 `drillAgain(_:)` without its page check | `drillingAgainOnTheQuizStops` |
+  | B7 `drillAgain(_:)` without its empty check | `drillingNoMissesStops` |
+- **The signature pins, probed** in a scratch copy (`probe2/`, `pin-breaks.py`). Each break stops the tests building:
 
-  A first try at the third break, an `id` read off the page, did not build: Swift 6 puts it on the main actor, and
-  the `Identifiable` conformance then "crosses into main actor-isolated code". The page's decision 2 now says so.
+  | break | the build stops at |
+  |---|---|
+  | S1 `finish()` → `endQuiz()` (the checker's 14) | `CoverPublicAccessTests.swift:29`, and the two finish stop tests |
+  | S2 `sameSetupAgain()` returns nothing (the checker's 16) | `CoverPublicAccessTests.swift:32`: "cannot convert value of type '()' to closure result type 'Bool'" |
+  | S3 `quit()` → `leave()` | `CoverPublicAccessTests.swift:30`, `QuizCoverStopTests.swift:44` |
+  | S4 `close()` → `done()` | `CoverPublicAccessTests.swift:31`, `QuizCoverStopTests.swift:52` |
+  | S5 `drillAgain(_:)` → `drillAgain(misses:)` | `CoverPublicAccessTests.swift:33`, and the two drill stop tests |
+  | S6 `start(drawingFrom:as:)` → `start(from:as:)` | `CoverPublicAccessTests.swift:34` |
+  | S7 `start(asking:from:)` → `start(questions:from:)` | `QuizRunStarterTests.swift:39` |
+  | S8 `start(drawingFrom:as:)` made internal | `CoverPublicAccessTests.swift:34`: "inaccessible due to 'internal' protection level" |
+  | S9 the cover's public init made internal | `CoverPublicAccessTests.swift:14` |
+  | S10 `QuizCoverPage.run` made internal | `CoverPublicAccessTests.swift:20` |
+  | S11 `QuizCover.page` made internal | `CoverPublicAccessTests.swift:15`, `:20` |
+  | S12 `QuizRunStarter`'s init made internal | `CoverPublicAccessTests.swift:12` |
+  | S13 `finish()` made internal | `CoverPublicAccessTests.swift:29` |
+- **The checker's breaks 1–4, 12 and 13, again after the move**, in `probe2/` (`cover-breaks.py`). Each is still
+  caught: a new cover on `.results(run)` by `aNewCoverShowsTheQuizOfItsRun` and `theAppMakesACoverAndReadsIt`; the
+  init calling `closeCover()` by `makingACoverClosesNothing`; an `id` of its run's by `aCoverIsToldApartByItself` and
+  `theAppMakesACoverAndReadsIt`; a copy of the starter on the system clock by `aCoverKeepsItsStarter`; no
+  `@Observable` and no `@MainActor` stop the build at `QuizCoverTests.swift:80` and `:81`.
+- **Three app breaks**, in the worktree (`app-breaks.py`), each through `agent-app-test.sh
+  -only-testing:AwzanTests/AppModelQuizTests`, then put back from `HEAD` and compared. `git status --short` was clean
+  after.
 
-**Not checked:** Each commit alone was not built: the app build needs the agents' simulator, and the queue for it was
-long. The order was planned so each builds (the samples and both page suites land with the starter; the app model test
-after the `wiring:` commit). No intent has a body, so nothing about the cover's moves is tested here; that is
-S4.12–4.13's, with S4.7's starts. Not measured: whether `fullScreenCover(isPresented:)` slides down empty (decision 2
-b), and whether Home is told to read its numbers again when the cover comes down. No screenshot: nothing is drawn. The
-two checks in `aCoverIsObservedOnTheMainActor`, `Observable` and `Sendable`, stop the build rather than fail a test, so no
-break of them was run.
+  | break | the build stops at |
+  |---|---|
+  | A1 `openQuiz(drawingFrom:as:)` → `openQuiz(_:kind:)` (the checker's 15) | `AppModelQuizTests.swift:31`: "incorrect argument labels in call" |
+  | A2 `openQuiz` returns nothing | `AppModelQuizTests.swift:31`: "cannot convert value of type '()' to closure result type 'Bool'" |
+  | A3 `quizCover` holds a `QuizRun?` | `AppModelQuizTests.swift:24`: "cannot assign value of type 'QuizRun?' to type 'QuizCover?'" |
+- **Decision 2's measured line, again in SarfQuiz:** an `id` worked out from the page still stops the build with
+  "conformance of 'QuizCover' to protocol 'Identifiable' crosses into main actor-isolated code".
+
+**Not checked:**
+- **`openQuiz`'s stop, for a cover already up, has no exit test.** It stays in the app (D23). The app's tests run on
+  the simulator, where Swift Testing has no exit tests, so a break that drops this stop passes every test.
+  `AppModel+Quiz.swift` says so, as an `ACCEPTED TRADE-OFF`.
+- No intent has a body, so none of the cover's moves is tested. Today each stop test passes because its stub stops,
+  and its message check is a known issue. The probe with written bodies is scratch, and is not committed.
+- Whether a change to `page` tells a view that read it. Only the intents change `page`, and they are stubs. S4.13's
+  flow tests move it.
+- For SarfQuiz, each commit alone ran the cover's suites, not the whole package.
+- The first attempt's commits were not built one by one, as its card said.
+- Not measured: whether `fullScreenCover(isPresented:)` slides down empty (decision 2 b), and whether Home reads its
+  numbers again when the cover comes down. No screenshot: nothing is drawn.
 
 ## Checker found
 
@@ -277,9 +324,34 @@ on the agents' simulator.
 app. The page's unmeasured claims (decision 2(b)'s empty slide, and Home reading its numbers again) are still
 unmeasured.
 
+### Fix round 1, by the writer
+
+Commits `d842016` to `5e3761d`, then this card. I changed none of the checker's text above.
+
+- Writer: 1 fixed. `aaa1309` moves the three types to `SarfQuiz/Cover/`, and their tests and samples to SarfQuiz's
+  tests. `a2dc0e4` gives each of the seven stops its exit test, on the Mac. `5115888` names `openQuiz`'s stop as the
+  one left without, as an `ACCEPTED TRADE-OFF`, and the page and *Not checked* say so too. `5e3761d` rewrites the
+  page's header, section c, section e and decision 8. This card's *Needs the owner*, *Files*, *Choices to veto* and
+  *Leaves for later* are rewritten.
+- Writer: 2 fixed in `7d437a0`. Your breaks 14, 15 and 16 now stop the build: S1, A1 and S2 under *Proof*. So do ten
+  more renames and hidden members, S3–S13 and A2–A3.
+- Writer: 3 fixed. *Choices to veto* has a row, and the page has decision 16, with the three alternatives. The
+  `CHOICE:` now says "the app model hands in", not "the owner", which could be read as you.
+- Writer: 4 fixed in `5e3761d`. Section d traces question 5 to `finish()`, and its "no field" line says 5 is half
+  here.
+- Writer: 5 fixed in `aaa1309`. The `CHOICE:` about build order is gone. In SarfQuiz's tests every sample run is made
+  with `QuizRun`'s internal init, so that is no longer a choice. The samples' one `CHOICE:` now says why they are the
+  cover's own.
+- Writer: 6 answered. A fix round doesn't rewrite history, so `e71c8e7` stays after `be7ceb7`. This round's `wiring:`
+  commit, `d842016`, also comes before the code, against the brief's order. `AppModel.swift` has to import SarfQuiz
+  before `QuizCover` moves there, or the app doesn't build between the two commits. With the wiring first, every
+  commit of this round builds: `d842016` passes 532 tests, and `aaa1309` passes 524.
+
 ## Wiring
 
-The `wiring: skeleton-cover` commit, `ios/Awzan/App/AppModel.swift`:
+Two `wiring: skeleton-cover` commits, both in `ios/Awzan/App/AppModel.swift`.
+
+`be7ceb7`, the first attempt:
 
 ```diff
      /// The tab on screen. It lasts as long as the app is open.
@@ -290,17 +362,30 @@ The `wiring: skeleton-cover` commit, `ios/Awzan/App/AppModel.swift`:
 +    var quizCover: QuizCover?
 ```
 
+`d842016`, fix round 1, so the field can name SarfQuiz's `QuizCover`:
+
+```diff
+ import Observation
+ import SarfCore
++import SarfQuiz
+```
+
 ## Leaves for later
 
-- **S4.12–4.13** writes every body marked "written in S4.12–4.13", in `QuizCover.swift`, `QuizRunStarter.swift` and
-  `AppModel+Quiz.swift`, and nothing else in them. It creates `QuizCoverScreen.swift`, whose `.results` page is a
-  stand-in until S6.3, and the flow tests the page's section e lists, which need S4.7's real starts. Its `wiring:`
-  commit gives `AppModel` its `quizRunStarter` (and the history service and model container, if no unit has made
-  them), puts the one `.fullScreenCover` on `RootView`'s `TabView`, and adds the debug launch to `AppRoot`.
-- **S4.10** builds the Quiz model without forwarding `end()`, if decision 4 stands. **S6.1** builds the Results model
-  without the two starts, if decision 5 stands.
-- **S6.2–6.3** swaps S4.13's stand-in for `ResultsScreen` in `QuizCoverScreen.swift` (one line its brief must name),
-  says what Results shows when `sameSetupAgain()` answers false, and does the keyboard check before Same setup again.
-- **S5.6** and **S7.4–7.5** each take `openQuiz` from `RootView` and say what they show when it answers false. S7.5
+- **S4.12–4.13** writes every body marked "written in S4.12–4.13": in SarfQuiz's `Cover/QuizCover.swift` and
+  `Cover/QuizRunStarter.swift`, and in the app's `AppModel+Quiz.swift`. It writes nothing else in them. Each stop
+  says the message in the page's section e. It takes the known-issue wrapper off `QuizCoverStopTests` (the `FUTURE
+  FIX` there). Left on, all seven tests fail. It creates the app's `QuizCoverScreen.swift`, whose `.results` page is a
+  stand-in until S6.3. It also writes the flow tests in the page's section e, which need S4.7's real starts. They go in
+  SarfQuiz's tests, except `AppModelOpenQuizTests`, which is the app's. Its `wiring:` commit gives `AppModel` its
+  `quizRunStarter` (and the history service and model container, if no unit has made them). It puts the one
+  `.fullScreenCover` on `RootView`'s `TabView`, and adds the debug launch to `AppRoot`.
+- **s4-6-4-7** changes the run page's two lines (D21, D22): the Quiz model doesn't forward `end()`, and the Results
+  model starts no run. **S4.10** and **S6.1** are built to match.
+- **S6.2–6.3** swaps S4.13's stand-in for `ResultsScreen` in `QuizCoverScreen.swift` (one line its brief must name).
+  It says what Results shows when `sameSetupAgain()` answers false, and does the keyboard check before Same setup
+  again.
+- **S5.6** and **S7.4–7.5** each take `openQuiz` from `RootView`, and say what they show when it answers false. S7.5
   checks on the simulator that Home's numbers are read again after Done.
-- **No `FUTURE FIX` was added.**
+- **One `FUTURE FIX` added:** *the stop messages*, in `QuizCoverStopTests.swift`. Take the known-issue wrapper off
+  once the bodies are written.
