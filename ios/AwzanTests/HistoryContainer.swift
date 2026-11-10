@@ -10,13 +10,13 @@ import Testing
 /// A store of the history schema held in memory, so each test starts empty and
 /// leaves nothing behind; and the sample facts the history tests write into it.
 ///
-/// Used by: HistoryStoreTests, SavedVerdictTests, SavedSessionTests, the writer's
-/// and the stats' tests, HandBuiltHistory, SampleAnswers.
+/// Used by: HistoryStoreTests, SavedVerdictTests, SavedSessionTests, the writer's,
+/// the recorder's and the stats' tests, HandBuiltHistory, SampleAnswers.
 enum HistoryContainer {
     /// A new, empty store. Keep the container for as long as its context is used.
     ///
     /// Used by: HistoryStoreTests, HistoryServiceTests, SavedAnswerReadTests,
-    /// HistoryRoundTripTests, HandBuiltHistory.
+    /// HistoryRoundTripTests, HistoryRecorderTests, HandBuiltHistory.
     static func inMemory() throws -> ModelContainer {
         try ModelContainer(
             for: Schema(versionedSchema: HistorySchemaV1.self),
@@ -64,7 +64,7 @@ enum HistoryContainer {
     /// past and present, ten questions.
     ///
     /// Used by: HistoryStoreTests, HistoryServiceTests, SavedAnswerReadTests,
-    /// HandBuiltHistory.
+    /// HistoryRecorderTests (the run it plays), HandBuiltHistory.
     static func practicePlan() -> QuizPlan {
         QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf],
                  forms: [.i, .x], verbTypes: [.salim], length: .fixed(10))
