@@ -14,7 +14,8 @@ private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>)
 
 /// The six standard plans, one whose verbs spell both voices alike, one of
 /// Form I alone, where no Form row is asked though Form IV spells some words
-/// alike, and the present in Forms I and IV, whose passive is one word in both.
+/// alike, the present in Forms I and IV, whose passive is one word in both, and
+/// the past and the command in Forms V and VI, where تَكَاتَبُوا is both tenses.
 ///
 /// Used by: the tests below.
 private let plans: [QuizPlan] = [
@@ -31,6 +32,8 @@ private let plans: [QuizPlan] = [
     // CHOICE: sālim, muḍāʿaf and mithāl wāw, the three types with the most roots spelt alike in I and IV.
     QuizPlan(quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
              forms: [.i, .iv], verbTypes: [.salim, .mudaaf, .mithalWaw], length: .fixed(10)),
+    QuizPlan(quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.v, .vi],
+             verbTypes: [.salim], length: .fixed(10)),
 ]
 
 @Suite("Parse cards for every drawn word")
@@ -95,14 +98,24 @@ struct ParseQuestionPropertyTests {
         }
     }
 
-    /// The doer's right chips are exactly the slots of the chart spelt like the word.
+    /// The doer's right chips are exactly the slots spelt like the word, in its
+    /// chart or in a chart of another tense the pool holds.
     @Test func theDoersRightChipsAreTheSlotsSpeltLikeTheWord() {
+        var otherTenses = 0
         for card in cards {
             guard let doer = card.rows.first(where: { $0.axis == .doer }) else { continue }
             let spec = card.drawn.conjugationSpec
-            let speltAlike = spec.tense.slots.filter { conjugation.conjugate(spec, slot: $0) == card.drawn.word }
+            var speltAlike = Set(spec.tense.slots.filter { conjugation.conjugate(spec, slot: $0) == card.drawn.word })
+            let ownChart = speltAlike
+            for shape in card.pool.charts where shape.tense != spec.tense {
+                let cellSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+                speltAlike.formUnion(shape.tense.slots.filter { conjugation.conjugate(cellSpec, slot: $0) == card.drawn.word })
+            }
             #expect(Set(doer.correctKeys) == Set(speltAlike.map(OptionKey.pronounSlot)), "\(card.drawn.word)")
+            if speltAlike != ownChart { otherTenses += 1 }
         }
+        // تَكَاتَبُوا-shaped words, whose doer is named by another tense too, are among the cards.
+        #expect(otherTenses > 0)
     }
 
     /// The card shows the word the service writes at its word spec, with its
@@ -187,11 +200,22 @@ struct ParseQuestionPropertyTests {
     }
 
     /// Every right chip is read: the drawn cell with one row's value changed to
-    /// another right chip of that row is on the sheet.
+    /// another right chip of that row is on the sheet. A tense, or a doer, that
+    /// only another tense spells is read in some chart of that tense the pool holds.
     @Test func everyRightChipIsRead() throws {
         for card in cards {
             let spec = card.drawn.conjugationSpec
             let readings = card.question.feedback.readings
+            // The readings of the cells of another tense spelt as the word, by tense and slot.
+            var otherTenseReadings: [(tense: Tense, slot: PronounSlot, reading: String)] = []
+            for shape in card.pool.charts where shape.tense != spec.tense {
+                let cellSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+                for slot in shape.tense.slots where conjugation.conjugate(cellSpec, slot: slot) == card.drawn.word {
+                    if let reading = MeaningService.verbMeaning(cellSpec, slot: slot) {
+                        otherTenseReadings.append((shape.tense, slot, reading))
+                    }
+                }
+            }
             for row in card.rows {
                 for key in row.correctKeys {
                     var cell = (spec: spec, slot: card.drawn.slot)
@@ -219,10 +243,18 @@ struct ParseQuestionPropertyTests {
                         let shape = try #require(ChartShape(tense: spec.tense, voice: spec.voice, mood: mood))
                         cell.spec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
                     case .pronounSlot(let slot):
+                        guard conjugation.conjugate(spec, slot: slot) == card.drawn.word else {
+                            #expect(otherTenseReadings.contains { $0.slot == slot && readings.contains($0.reading) },
+                                    "\(card.drawn.word): \(key) is read in no tense")
+                            continue
+                        }
                         cell.slot = slot
                     case .form(let form):
                         cell.spec = ConjugationSpec(root: spec.root, form: form, shape: spec.shape)
-                    case .tense:
+                    case .tense(let tense):
+                        guard tense != spec.tense else { continue }
+                        #expect(otherTenseReadings.contains { $0.tense == tense && readings.contains($0.reading) },
+                                "\(card.drawn.word): \(key) is not read")
                         continue
                     case .derivedNounType, .word:
                         Issue.record("\(card.drawn.word): a parse row's right chip is \(key)")

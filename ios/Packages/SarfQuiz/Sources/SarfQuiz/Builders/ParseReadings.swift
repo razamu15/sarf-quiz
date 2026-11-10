@@ -9,6 +9,7 @@ import SarfCore
 ///     تَنْصُرُ, doer she ✓ you (m) ✓          →   she helps / will help · you (m) help / will help
 ///     يَكْتُبَا, iʿrāb manṣūb ✓ majzūm ✓      →   they two (m) will not write · they two (m) did not write
 ///     يَنْصُرْنَ from the manṣūb chart, mabnī ✓  →   they (f, 3+) help / will help · … will not help · … did not help
+///     تَكَاتَبُوا, tense past ✓ command ✓       →   they (m, 3+) wrote to one another · write to one another! (you (m, 3+))
 ///
 /// A mabnī present's chip names every mood its row offers, so the chart it was
 /// drawn from is no fact about it: it leads in the first of those moods.
@@ -20,8 +21,6 @@ import SarfCore
 /// Used by: parseQuestion(asking:about:in:using:), for the sheet's readings.
 func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [String] {
     let spec = drawn.conjugationSpec
-    // CHOICE: every row's right chips are read the same way, Tense too, though
-    // it has one: the drawn word's own.
     var forms = [spec.form]
     var tenses = [spec.tense]
     // CHOICE: with no iʿrāb row no chip names the other moods, so a mabnī present
@@ -94,8 +93,14 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
     }
     // Chart order: form, then chart as Tables shows them, then slot.
     for form in VerbForm.allCases where forms.contains(form) {
-        for shape in ChartShape.all
-        where tenses.contains(shape.tense) && moods.contains(shape.mood) && voices.contains(shape.voice) {
+        for shape in ChartShape.all where tenses.contains(shape.tense) {
+            // CHOICE: the Voice and Iʿrāb rows judge the drawn tense alone, so another tense
+            // the Tense row marks is read in every chart of it the pool holds: أُكْتِبَ, past
+            // passive, reads as the present active manṣūb too.
+            let chipsNameTheChart = shape.tense == spec.tense
+                ? moods.contains(shape.mood) && voices.contains(shape.voice)
+                : pool.charts.contains(shape)
+            guard chipsNameTheChart else { continue }
             let cellSpec = ConjugationSpec(root: spec.root, form: form, shape: shape)
             for slot in shape.tense.slots where slots.contains(slot) {
                 // A named cell spelt differently is not this word: هِيَ's and أَنْتَ's are, هُوَ's is not.

@@ -40,6 +40,16 @@ private let nasbAndJazm = parsePlan(tenses: [.mudari], voices: [.malum], moods: 
 /// The present in naṣb alone, so the Iʿrāb row is retired. Used by: the tests below.
 private let nasbOnly = parsePlan(tenses: [.mudari], voices: [.malum], moods: [.nasb], forms: [.i, .ii, .x],
                                  verbTypes: [.salim])
+/// The past and the command in Form VI: تَكَاتَبُوا is both. Used by: the tests below.
+private let pastAndCommandVI = parsePlan(tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.vi],
+                                         verbTypes: [.salim])
+/// The past and the present in Form IV, both voices, rafʿ and naṣb: أُكْتِبَ is both tenses.
+/// Used by: the tests below.
+private let formIVWithNasb = parsePlan(tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb],
+                                       forms: [.iv], verbTypes: [.salim])
+/// Doubled verbs' past and command, both voices: مُدَّ is both tenses. Used by: the tests below.
+private let doubledPastAndCommand = parsePlan(tenses: [.madi, .amr], voices: [.malum, .majhul], moods: [.raf],
+                                              forms: [.i], verbTypes: [.mudaaf])
 
 @Suite("The readings on a parse card's sheet")
 struct ParseReadingsTests {
@@ -202,24 +212,27 @@ struct ParseReadingsTests {
         ])
     }
 
-    /// The Tense row's right chips are read like any other row's: تَكَاتَبُوا is
-    /// past هُمْ and command أَنْتُمْ, so rows of past ✓ command ✓ and هُمْ ✓
-    /// أَنْتُمْ ✓ read both. The Tense rule marks only the drawn tense; this hands the rows in.
+    /// تَكَاتَبُوا is past هُمْ and command أَنْتُمْ, so its Tense and doer rows
+    /// mark both and the sheet reads both, the drawn one first.
     @Test func everyRightTenseChipIsRead() throws {
-        let takatabu = try drawn("كتب", .vi, .madi, .malum, nil, .p3mp)
-        let pool = WordPool(plan: parsePlan(tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.vi],
-                                            verbTypes: [.salim]),
-                            lexicon: lexicon, conjugation: conjugation)
-        let tense = AxisRow(axis: .tense, selectionRule: .one, options: [
-            AnswerOption(key: .tense(.madi), wordSpec: nil, isCorrect: true, governingParticle: nil),
-            AnswerOption(key: .tense(.amr), wordSpec: nil, isCorrect: true, governingParticle: nil),
-        ])
-        let doer = AxisRow(axis: .doer, selectionRule: .many, options: [
-            AnswerOption(key: .pronounSlot(.p3mp), wordSpec: nil, isCorrect: true, governingParticle: nil),
-            AnswerOption(key: .pronounSlot(.p2mp), wordSpec: nil, isCorrect: true, governingParticle: nil),
-        ])
-        #expect(parseReadings(of: takatabu, rows: [tense, doer], in: pool)
+        let past = try drawn("كتب", .vi, .madi, .malum, nil, .p3mp)
+        #expect(try readings(of: past, in: pastAndCommandVI)
             == ["they (m, 3+) wrote to one another", "write to one another! (you (m, 3+))"])
+        let command = try drawn("كتب", .vi, .amr, .malum, nil, .p2mp)
+        #expect(try readings(of: command, in: pastAndCommandVI)
+            == ["write to one another! (you (m, 3+))", "they (m, 3+) wrote to one another"])
+    }
+
+    /// The Voice and Iʿrāb rows judge the drawn tense alone, so the other tense is
+    /// read in whichever chart spells the word: أُكْتِبَ is past passive and present
+    /// active manṣūb, and مُدَّ past passive and the command, though each card's
+    /// Voice row marks majhūl alone.
+    @Test func anotherTenseIsReadInWhicheverChartSpellsTheWord() throws {
+        let ukItiba = try drawn("كتب", .iv, .madi, .majhul, nil, .p3ms)
+        #expect(try readings(of: ukItiba, in: formIVWithNasb) == ["he was dictated to", "I will not dictate to"])
+        let mudda = try drawn("مدد", .i, .madi, .majhul, nil, .p3ms)
+        #expect(mudda.word == "مُدَّ")
+        #expect(try readings(of: mudda, in: doubledPastAndCommand) == ["he was stretched out", "stretch out! (you (m))"])
     }
 
     /// تَنْصُرَا, manṣūb, collapses the doer three ways and the iʿrāb two: six

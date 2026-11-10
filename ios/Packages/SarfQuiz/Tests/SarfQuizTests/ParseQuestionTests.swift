@@ -28,6 +28,10 @@ private let doubledBothVoices = QuizPlan(
 private let formsIAndIV = QuizPlan(
     quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .iv],
     verbTypes: [.salim], length: .fixed(10))
+/// The past and the command in Form VI, where تَكَاتَبُوا is both tenses. Used by: the tests below.
+private let pastAndCommandVI = QuizPlan(
+    quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.vi],
+    verbTypes: [.salim], length: .fixed(10))
 
 @Suite("The parse card for one word")
 struct ParseQuestionTests {
@@ -203,6 +207,23 @@ struct ParseQuestionTests {
         #expect(question.feedback.explanation
             == "يُكْتَبُ — Form I · فِعْل مُضَارِع · مَجْهُول · مَرْفُوع · هُوَ, from كَتَبَ يَكْتُبُ. "
              + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma. One written form, several readings: form.")
+    }
+
+    /// تَكَاتَبُوا is past هُمْ and command أَنْتُمْ: the Tense row marks both and
+    /// stays one-pick, the doer row wants both pronouns, the sheet reads both,
+    /// and the line names the two rows as collapsed.
+    @Test func aWordWrittenAlikeInTwoTensesNamesTheTenseRow() throws {
+        let question = try card(try drawn("كتب", .vi, .madi, .malum, nil, .p3mp), in: pool(pastAndCommandVI))
+        let rows = try rows(of: question)
+        try #require(rows.map(\.axis) == [.tense, .doer])
+        #expect(rows[0].selectionRule == .one)
+        #expect(rows[0].correctKeys == [.tense(.madi), .tense(.amr)])
+        #expect(Set(rows[1].correctKeys) == [.pronounSlot(.p3mp), .pronounSlot(.p2mp)])
+        #expect(question.feedback.readings
+            == ["they (m, 3+) wrote to one another", "write to one another! (you (m, 3+))"])
+        #expect(question.feedback.explanation
+            == "تَكَاتَبُوا — Form VI · فِعْل مَاضٍ · مَعْرُوف · هُمْ, from تَكَاتَبَ يَتَكَاتَبُ. "
+             + "Form VI (tafāʿul) takes no bāb. One written form, several readings: tense and who the doer can be.")
     }
 
     // MARK: The entry
