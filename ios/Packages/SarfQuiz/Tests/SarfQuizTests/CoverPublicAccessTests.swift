@@ -24,13 +24,17 @@ struct CoverPublicAccessTests {
 
     /// The five intents the screens call and the start the app model calls, by name and type. Each closure
     /// is made and never called, because every body stops until it is written. A renamed intent, a changed
-    /// label or a lost answer stops this building.
+    /// label, a lost answer, or a start that can't answer nil stops this building.
     @Test func theAppCallsTheIntentsAndTheStart() {
         let _: @MainActor (QuizCover) -> Void = { $0.finish() }
         let _: @MainActor (QuizCover) -> Void = { $0.quit() }
         let _: @MainActor (QuizCover) -> Void = { $0.close() }
         let _: @MainActor (QuizCover) -> Bool = { $0.sameSetupAgain() }
         let _: @MainActor (QuizCover, [Question]) -> Void = { $0.drillAgain($1) }
-        let _: @MainActor (QuizRunStarter, WordPool, SessionKind) -> QuizRun? = { $0.start(drawingFrom: $1, as: $2) }
+        // A guard let, because Swift would quietly make a plain QuizRun optional to fit the closure's type.
+        let _: @MainActor (QuizRunStarter, WordPool, SessionKind) -> QuizRun? = {
+            guard let run = $0.start(drawingFrom: $1, as: $2) else { return nil }
+            return run
+        }
     }
 }
