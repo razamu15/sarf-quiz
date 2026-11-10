@@ -41,8 +41,8 @@ struct ResultsModel {
     /// parse card counts once in each of its rows.
     let byQuestion: [CategoryAccuracy]
 
-    /// The words the session asked about, one per root and pronoun slot, in the
-    /// order first asked.
+    /// The words the session asked about, each written word once, in the order
+    /// first asked.
     let vocabulary: [VocabularyEntry]
 
     /// The ways out, in the order the screen offers them.
@@ -112,21 +112,22 @@ struct ResultsModel {
         return caseOrder.firstIndex(of: one.judgementCategory)! < caseOrder.firstIndex(of: other.judgementCategory)!
     }
 
-    /// What makes two vocabulary words one entry: the root, and the pronoun slot.
-    /// The form is not in it, so تَنْصُرُونَ and تَسْتَنْصِرُونَ are one entry; a
-    /// derived noun has no slot, so مُسْتَخْرِج and اِسْتِخْرَاج are one too.
+    /// What makes two vocabulary words one entry: the root, and the word as
+    /// Results writes it. So each written word is listed once and none is
+    /// dropped: تَنْصُرُونَ (Form I) and تَسْتَنْصِرُونَ (Form X) are two entries,
+    /// and تَنْصُرُ asked as she and again as you (m) is one.
     ///
     /// Used by: vocabulary(of:).
     private struct VocabularyKey: Hashable {
         let rootKey: String
-        let slot: PronounSlot?
+        let word: String
     }
 
-    /// One entry per root and pronoun slot, in the order first asked: the word
+    /// One entry per root and written word, in the order first asked: the word
     /// the question was about, beside its readings. A word with no reading is
     /// left out.
     ///
-    ///     تَنْصُرُ (she), يَنْصُرُ (he), then نَصَرَتْ (she)   →   نَصَرَتْ · يَنْصُرُ
+    ///     تَنْصُرُ (she), يَنْصُرُ (he), then تَنْصُرُ (you m)   →   تَنْصُرُ · يَنْصُرُ
     ///
     /// Used by: init(finished:).
     private static func vocabulary(of answers: [Answer]) -> [VocabularyEntry] {
@@ -135,13 +136,12 @@ struct ResultsModel {
         // CHOICE: a word with no reading has no entry and takes no place, since
         // the section lists each word beside its reading.
         for answer in answers where !answer.question.feedback.readings.isEmpty {
-            let wordSpec = answer.question.wordSpec
-            let key = VocabularyKey(rootKey: wordSpec.rootKey, slot: wordSpec.slot)
+            let word = word(of: answer.question)
+            let key = VocabularyKey(rootKey: answer.question.wordSpec.rootKey, word: word)
             if entries[key] == nil { keysInOrder.append(key) }
-            // CHOICE: a later word of the same root and slot takes the earlier one's
-            // place, as a map keyed on the two does.
-            entries[key] = VocabularyEntry(word: word(of: answer.question),
-                                           readings: answer.question.feedback.readings)
+            // CHOICE: the same word asked again keeps its first place and takes the
+            // later question's readings, as a map keyed on the two does.
+            entries[key] = VocabularyEntry(word: word, readings: answer.question.feedback.readings)
         }
         return keysInOrder.compactMap { entries[$0] }
     }

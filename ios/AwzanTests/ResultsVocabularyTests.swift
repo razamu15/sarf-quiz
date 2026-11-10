@@ -1,4 +1,4 @@
-// Results' vocabulary, from answers built by hand: one entry per root and slot, the later word in the earlier's place, derived nouns sharing one, and no entry without a reading.
+// Results' vocabulary, from answers built by hand: one entry per root and written word, another form or derived noun its own entry, and no entry without a reading.
 
 import SarfCore
 @testable import SarfQuiz
@@ -26,9 +26,9 @@ struct ResultsVocabularyTests {
                 == ["تَنْصُرُ “she helps / will help” “you (m) help / will help”"])
     }
 
-    /// تَنْصُرُ (she), then يَنْصُرُ (he), then نَصَرَتْ (she): نَصَرَتْ shares تَنْصُرُ's
-    /// root and slot, so it takes its place.
-    @Test func aLaterWordOfTheSameRootAndSlotTakesTheEarliersPlace() throws {
+    /// Each written word is its own entry: تَنْصُرُ (she), يَنْصُرُ (he) and نَصَرَتْ
+    /// (she) are three, though نَصَرَتْ shares تَنْصُرُ's root and slot.
+    @Test func eachWrittenWordIsItsOwnEntry() throws {
         let yansuru = try ResultsAnswers.parseCard("يَنْصُرُ", shape: .mudariMalumRaf, slot: .p3ms,
                                                     readings: ["he helps / will help"],
                                                     rightTense: .mudari, rightSlots: [.p3ms])
@@ -37,27 +37,51 @@ struct ResultsVocabularyTests {
         let answers = [ResultsAnswers.parse(try ResultsAnswers.taNsuruCard()),
                        ResultsAnswers.parse(yansuru), ResultsAnswers.parse(nasarat)]
         #expect(try entries(of: answers, quizType: .identify)
-                == ["نَصَرَتْ “she helped”", "يَنْصُرُ “he helps / will help”"])
+                == ["تَنْصُرُ “she helps / will help” “you (m) help / will help”",
+                    "يَنْصُرُ “he helps / will help”", "نَصَرَتْ “she helped”"])
     }
 
-    /// The form is not part of the key: تَنْصُرُ (Form I, she) and اِنْتَصَرَتْ (Form
-    /// VIII, she) are one entry.
-    @Test func anotherFormOfTheSameRootAndSlotIsTheSameEntry() throws {
-        let intasarat = try ResultsAnswers.parseCard("اِنْتَصَرَتْ", form: .viii, shape: .madiMalum, slot: .p3fs,
-                                                      readings: ["she triumphed"], rightTense: .madi,
-                                                      rightSlots: [.p3fs])
-        let answers = [ResultsAnswers.parse(try ResultsAnswers.taNsuruCard()), ResultsAnswers.parse(intasarat)]
-        #expect(try entries(of: answers, quizType: .identify) == ["اِنْتَصَرَتْ “she triumphed”"])
+    /// The same word asked again is one entry, in the place it was first asked,
+    /// with the later question's readings: تَنْصُرُ as she, then يَنْصُرُ, then
+    /// تَنْصُرُ as you (m).
+    @Test func theSameWordAskedAgainIsOneEntry() throws {
+        let tansuruShe = try ResultsAnswers.parseCard("تَنْصُرُ", shape: .mudariMalumRaf, slot: .p3fs,
+                                                       readings: ["she helps / will help"],
+                                                       rightTense: .mudari, rightSlots: [.p3fs])
+        let yansuru = try ResultsAnswers.parseCard("يَنْصُرُ", shape: .mudariMalumRaf, slot: .p3ms,
+                                                    readings: ["he helps / will help"],
+                                                    rightTense: .mudari, rightSlots: [.p3ms])
+        let tansuruYou = try ResultsAnswers.parseCard("تَنْصُرُ", shape: .mudariMalumRaf, slot: .p2ms,
+                                                       readings: ["you (m) help / will help"],
+                                                       rightTense: .mudari, rightSlots: [.p2ms])
+        let answers = [ResultsAnswers.parse(tansuruShe), ResultsAnswers.parse(yansuru), ResultsAnswers.parse(tansuruYou)]
+        #expect(try entries(of: answers, quizType: .identify)
+                == ["تَنْصُرُ “you (m) help / will help”", "يَنْصُرُ “he helps / will help”"])
     }
 
-    /// A derived noun has no slot, so a root's derived nouns are one entry: the
-    /// last asked.
-    @Test func aRootsDerivedNounsAreOneEntry() throws {
+    /// Another form of the same root and slot is another entry: تَنْصُرُونَ (Form
+    /// I) and تَسْتَنْصِرُونَ (Form X), both you (m pl).
+    @Test func anotherFormIsAnotherEntry() throws {
+        let tansuruna = try ResultsAnswers.parseCard("تَنْصُرُونَ", shape: .mudariMalumRaf, slot: .p2mp,
+                                                      readings: ["you (m, 3+) help / will help"],
+                                                      rightTense: .mudari, rightSlots: [.p2mp])
+        let tastansiruna = try ResultsAnswers.parseCard("تَسْتَنْصِرُونَ", form: .x, shape: .mudariMalumRaf,
+                                                         slot: .p2mp, readings: ["you (m, 3+) seek help"],
+                                                         rightTense: .mudari, rightSlots: [.p2mp])
+        let answers = [ResultsAnswers.parse(tansuruna), ResultsAnswers.parse(tastansiruna)]
+        #expect(try entries(of: answers, quizType: .identify)
+                == ["تَنْصُرُونَ “you (m, 3+) help / will help”", "تَسْتَنْصِرُونَ “you (m, 3+) seek help”"])
+    }
+
+    /// A root's derived nouns are an entry each: مُسْتَخْرَج on its card, then
+    /// مُسْتَخْرِج picked from three.
+    @Test func aRootsDerivedNounsAreAnEntryEach() throws {
         let answers = [
             try ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), right: true),
             try ResultsAnswers.choice(try ResultsAnswers.pickTheDoerNounCard(), right: false),
         ]
-        #expect(try entries(of: answers, quizType: .derived) == ["مُسْتَخْرِج “one who extracts”"])
+        #expect(try entries(of: answers, quizType: .derived)
+                == ["مُسْتَخْرَج “extracted”", "مُسْتَخْرِج “one who extracts”"])
     }
 
     /// A meaning question's word keeps its particle.
@@ -66,8 +90,8 @@ struct ResultsVocabularyTests {
         #expect(try entries(of: answers, quizType: .fromMeaning) == ["لَمْ يَنْصُرْ “he did not help”"])
     }
 
-    /// A word with no reading has no entry, and takes no place: a word of the
-    /// same root and slot asked later, with a reading, comes where it was asked.
+    /// A word with no reading has no entry, and takes no place: the same word
+    /// asked later, with a reading, comes where it was asked.
     @Test func aWordWithNoReadingHasNoEntry() throws {
         let unread = try ResultsAnswers.parseCard("تَنْصُرُ", shape: .mudariMalumRaf, slot: .p3fs, readings: [],
                                                    rightTense: .mudari, rightSlots: [.p3fs, .p2ms])

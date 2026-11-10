@@ -44,14 +44,17 @@ enum ResultsAnswers {
     // MARK: Questions
 
     /// A parse card for a word of نصر, in Form I unless `form` says another, with
-    /// a tense row and a doer row.
+    /// a tense row and a doer row. The doer row offers he, she, you (m) and you
+    /// (f), then any other right slot.
     ///
     ///     تَنْصُرُ   tense: past · present ✓ · command   doer: he · she ✓ · you (m) ✓ · you (f)
     ///
     /// Used by: taNsuruCard(), ResultsVocabularyTests.
     static func parseCard(_ text: String, form: VerbForm = .i, shape: ChartShape, slot: PronounSlot,
                           readings: [String], rightTense: Tense, rightSlots: Set<PronounSlot>) throws -> Question {
-        Question(
+        let offeredSlots: [PronounSlot] = [.p3ms, .p3fs, .p2ms, .p2fs]
+        let doerChips = offeredSlots + PronounSlot.allCases.filter { rightSlots.contains($0) && !offeredSlots.contains($0) }
+        return Question(
             category: .parse,
             wordSpec: try wordSpec("نصر", form, .chartCell(shape: shape, slot: slot)),
             prompt: .word(text: text, gloss: "to help"),
@@ -59,7 +62,7 @@ enum ResultsAnswers {
                 AxisRow(axis: .tense, selectionRule: .one, options: Tense.allCases.map {
                     chip(.tense($0), $0 == rightTense)
                 }),
-                AxisRow(axis: .doer, selectionRule: .many, options: [PronounSlot.p3ms, .p3fs, .p2ms, .p2fs].map {
+                AxisRow(axis: .doer, selectionRule: .many, options: doerChips.map {
                     chip(.pronounSlot($0), rightSlots.contains($0))
                 }),
             ]),

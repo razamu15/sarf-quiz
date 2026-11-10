@@ -155,8 +155,8 @@ struct ResultsModelTests {
         #expect(model.exits == [.drillTheMisses(missed), .sameSetupAgain, .done])
         let verdictCount = run.answers.map(\.verdicts.count).reduce(0, +)
         #expect(model.byQuestion.map(\.accuracy.answered).reduce(0, +) == verdictCount)
-        let answeredKeys = Set(run.answers.map { "\($0.question.wordSpec.rootKey) \(String(describing: $0.question.wordSpec.slot))" })
-        #expect(model.vocabulary.count == answeredKeys.count)
+        let answeredWords = Set(run.answers.map { "\($0.question.wordSpec.rootKey) \(ResultsModel.word(of: $0.question))" })
+        #expect(model.vocabulary.count == answeredWords.count)
     }
 
     /// A run quit before its first check: no score to speak of, nothing missed,
