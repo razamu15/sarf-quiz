@@ -76,6 +76,30 @@ struct DerivedFormQuestionTests {
         #expect(!(try wrongFormsOffered("حمر", .ii, .masdar).contains(.i)))
     }
 
+    /// كَرُمَ with no maṣdar recorded, and no object, has one noun, كَارِم. It is
+    /// still asked which form it is from, against three other forms, its own or
+    /// made up: only a verb with no noun is not. No bundled root has one noun, so
+    /// the test loads its own.
+    @Test func aVerbWithOneNounIsAsked() throws {
+        let lexicon = try LexiconService.load(from: Data("""
+            {"roots": [{"root": ["ك","ر","م"], "type": "salim",
+                        "forms": {"I": {"bab": "uu", "trans": false, "gloss": "to be noble"},
+                                  "II": {"trans": true, "gloss": "to honour"},
+                                  "IV": {"trans": true, "gloss": "to honor"}}}]}
+            """.utf8))
+        let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: [.i, .ii, .iv])
+        let verb = try samples.verb("كرم", .i, in: pool)
+        #expect(pool.conjugation.derivedNouns(of: verb) == [DerivedNoun(derivedNounType: .ismFail, word: "كَارِم")])
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<8, asking: derivedFormQuestion(about:in:using:))
+        #expect(made.allSatisfy { $0 != nil })
+        for question in made.compactMap({ $0 }) {
+            #expect(question.prompt == .derivedWord(text: "كَارِم", gloss: "to be noble"))
+            let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
+            #expect(options.filter(\.isCorrect).map(\.key) == [.form(.i)])
+            #expect(options.count { !$0.isCorrect } == 3)
+        }
+    }
+
     /// فعل used in every form but IX, and taking an object only in Forms I and II:
     /// asked for Form I's ism mafʿūl, مَفْعُول, only Form II writes one, too few
     /// wrong forms to ask with. Its ism fāʿil, which every form writes, is asked.

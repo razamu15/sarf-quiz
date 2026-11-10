@@ -1,6 +1,8 @@
 // Which derivative it is: a derived noun on the card, and the three noun types to choose from.
 
-import SarfCore
+import Foundation
+// CHOICE: SarfCore is imported @testable, so a test can load its own few roots.
+@testable import SarfCore
 import Testing
 @testable import SarfQuiz
 
@@ -46,6 +48,29 @@ struct DerivedKindQuestionTests {
             #expect(question.wordSpec.derivedNounType != .ismMaful)
             let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
             #expect(options.contains { $0.key == .derivedNounType(.ismMaful) && !$0.isCorrect })
+        }
+    }
+
+    /// كَرُمَ with no maṣdar recorded, and no object, has one noun, كَارِم. It is
+    /// still asked which derivative it is: only a verb with no noun is not. No
+    /// bundled root has one noun, so the test loads its own.
+    @Test func aVerbWithOneNounIsAsked() throws {
+        let lexicon = try LexiconService.load(from: Data("""
+            {"roots": [{"root": ["ك","ر","م"], "type": "salim",
+                        "forms": {"I": {"bab": "uu", "trans": false, "gloss": "to be noble"},
+                                  "II": {"trans": true, "gloss": "to honour"},
+                                  "IV": {"trans": true, "gloss": "to honor"}}}]}
+            """.utf8))
+        let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: [.i, .ii, .iv])
+        let verb = try samples.verb("كرم", .i, in: pool)
+        #expect(pool.conjugation.derivedNouns(of: verb) == [DerivedNoun(derivedNounType: .ismFail, word: "كَارِم")])
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<8, asking: derivedKindQuestion(about:in:using:))
+        #expect(made.allSatisfy { $0 != nil })
+        for question in made.compactMap({ $0 }) {
+            #expect(question.prompt == .derivedWord(text: "كَارِم", gloss: "to be noble"))
+            let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
+            #expect(options.filter(\.isCorrect).map(\.key) == [.derivedNounType(.ismFail)])
+            #expect(options.count { !$0.isCorrect } == 2)
         }
     }
 

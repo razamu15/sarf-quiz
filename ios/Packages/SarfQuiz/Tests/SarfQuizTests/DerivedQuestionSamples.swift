@@ -39,8 +39,8 @@ struct DerivedQuestionSamples {
     /// ones; a derived noun reads none of them.
     ///
     /// Used by: pool(verbTypes:forms:); DerivedPickQuestionTests,
-    /// DerivedFormQuestionTests and DerivedQuestionPartsTests, for a verb no
-    /// bundled root is.
+    /// DerivedKindQuestionTests, DerivedFormQuestionTests and
+    /// DerivedQuestionPartsTests, for a verb no bundled root is.
     func pool(of lexicon: LexiconService, verbTypes: Set<VerbType>, forms: Set<VerbForm>) -> WordPool {
         WordPool(plan: QuizPlan(quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
                                 forms: forms, verbTypes: verbTypes, length: .fixed(10)),
