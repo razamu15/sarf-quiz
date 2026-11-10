@@ -7,14 +7,14 @@ import SarfCore
 /// response, and dates it. It switches on the response mode, never the quiz
 /// type.
 ///
-///     choice     the picks must be exactly the right options
-///     parse row  many picks: the same rule; one pick: any one of its right chips.
-///                The card is right only if every row is
+///     choice     one pick: it must be a right option; many: exactly the right options
+///     parse row  the same rule, once per row; the card is right only if every row is
 ///     typed      NFC, trimmed, then equal to the accepted word, final ḥaraka included
 ///
-/// Where many are picked, one of two right options is wrong, and so is a right
-/// one with a wrong one: تَنْصُرُ's doer row wants هِيَ and أَنْتَ both. Where one
-/// is picked, either right chip answers: يُكْتَبُ is Form I and Form IV.
+/// Where many picks are asked, one of two right options is wrong, and so is a
+/// right one with a wrong one: تَنْصُرُ's doer row wants هِيَ and أَنْتَ both.
+/// Where one is asked, either right option is right: مُشْتَقّ is both the ism
+/// fāʿil and the ism mafʿūl, and يُكْتَبُ is Form I and Form IV.
 ///
 /// A submission the screen can't send is a programming error, and stops the
 /// app: one in another mode than the question's, a pick it never offered or for
@@ -52,8 +52,13 @@ public func grade(_ question: Question, _ submission: Submission, answeredAt: Da
         checkPickCount(picked, by: selectionRule, on: "the question")
         let correctKeys = Set(options.filter(\.isCorrect).map(\.key))
         // CHOICE: the set match is written out at its two uses, here and in judge().
+        let isCorrect = switch selectionRule {
+        // A tap answers it, so its one pick only has to be right.
+        case .one:  picked.isSubset(of: correctKeys)
+        case .many: picked == correctKeys
+        }
         return Answer(question: question, given: .choice(picked: pickedInShownOrder(picked, of: options)),
-                      isCorrect: picked == correctKeys, answeredAt: answeredAt)
+                      isCorrect: isCorrect, answeredAt: answeredAt)
 
     case .typed(let acceptedWord):
         guard case .typed(let text) = submission else {

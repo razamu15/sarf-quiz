@@ -7,13 +7,12 @@
 // recordAnswer(). One function, one output, and that output is the record.
 //
 // Grading keys on the RESPONSE MODE, not the quiz type. Nine of the ten question
-// kinds grade by a match on value keys (a parse card row by row, by the pick
-// each row declares) and exactly one, produce, uses input mode — so four
-// type-keyed implementations would be four copies of the same comparison. The
-// two axes are also already known to come apart: a "choose the correct
-// spelling" question is a produce-style prompt with a choice response, and it
-// is stated outright in docs/ARCHITECTURE.md §2 — "grading lives with the
-// response, not the quiz type".
+// kinds grade by a match on value keys, by the pick each question or parse row
+// declares, and exactly one, produce, uses input mode — so four type-keyed
+// implementations would be four copies of the same comparison. The two axes are
+// also already known to come apart: a "choose the correct spelling" question is
+// a produce-style prompt with a choice response, and it is stated outright in
+// docs/ARCHITECTURE.md §2 — "grading lives with the response, not the quiz type".
 //
 // Called by: QuizRun.answer(), and nothing else. Screens render an Answer; they
 // never compute one.
@@ -29,27 +28,27 @@ const nowISO = () => new Date().toISOString();
  * correct option plus a wrong one. When one written form serves several
  * pronouns, all of them must be picked — the ambiguity is the lesson (D-20).
  *
- * The rule for a choice question and for a many-pick parse row, so `parse`
- * is no third way to judge several picks. A one-pick parse row takes any one
- * right chip instead (ROW_JUDGES below).
+ * The rule for several picks, a choice's and a parse row's alike. One pick
+ * takes any one right option (PICK_JUDGES below).
  *
- * Used by: grade(), for a choice question; ROW_JUDGES, for a many-pick row.
+ * Used by: PICK_JUDGES, for a many-pick choice or parse row.
  */
 const matches = (given, expected) =>
   given.length === expected.length && given.every((v) => expected.includes(v));
 
 /**
- * How a parse row's picks are judged, by the pick the row declares. A tap on
- * a one-pick row replaces its pick, so its one pick is right when it is any
- * right chip: يُكْتَبُ is Form I's and Form IV's present passive alike, and
- * either answers its Form row. A many-pick row must match its set.
+ * How picks are judged, by the pick a choice question or a parse row declares.
+ * A tap replaces a one-pick answer, so its one pick is right when it is any
+ * right option: مُشْتَقّ is both participles, and either answers "which
+ * derivative is this?"; يُكْتَبُ is Form I's and Form IV's present passive
+ * alike, and either answers its Form row. Several picks must match the set.
  *
- * CHOICE: a table keyed by the declared pick, so a row that declares neither
- * throws in judgeRow() rather than be judged one way by default.
+ * CHOICE: a table keyed by the declared pick, so a question or row that
+ * declares neither throws rather than be judged one way by default.
  *
- * Used by: judgeRow().
+ * Used by: grade(), for a choice question; judgeRow(), for a parse row.
  */
-const ROW_JUDGES = {
+const PICK_JUDGES = {
   one: (given, expected) => given.length === 1 && expected.includes(given[0]),
   many: matches,
 };
@@ -62,7 +61,7 @@ const ROW_JUDGES = {
  * tips' `when` clauses work on a part without a single content change.
  */
 const judgeRow = (row, picked) => {
-  const judge = ROW_JUDGES[row.select];
+  const judge = PICK_JUDGES[row.select];
   if (!judge) throw new Error(`grade: the ${row.axis} row must declare one pick or many, not ${row.select}`);
   return {
     axis: row.axis,
@@ -111,11 +110,13 @@ export function grade(question, given) {
 
   if (question.response.mode === 'choice') {
     const expected = [...question.response.correct];
+    const judge = PICK_JUDGES[question.response.select];
+    if (!judge) throw new Error(`grade: a choice question must declare one pick or many, not ${question.response.select}`);
     return {
       ...base,
       given,
       expected,
-      correct: matches(given, expected),
+      correct: judge(given, expected),
       // An absence, not a 0 and not a -1: "diverged at position zero" and
       // "divergence does not apply here" must not read the same.
       divergeAt: null,

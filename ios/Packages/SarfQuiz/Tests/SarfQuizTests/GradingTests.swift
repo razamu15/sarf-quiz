@@ -1,4 +1,4 @@
-// grade() on picks: a choice or a many-pick row is right for exactly its right set, a one-pick row for any right chip.
+// grade() on picks: one pick takes any right option, many picks exactly the right set, for a choice and a parse row alike; picks are saved in the order shown.
 
 import Foundation
 import SarfCore
@@ -54,19 +54,19 @@ private func withTickBoxes(_ question: Question) throws -> Question {
 }
 
 // CHOICE: a real word with two right answers, so picking one of them is tested
-// wrong. Every other choice sample has one right option.
-/// مُشْتَقّ, from اِشْتَقَّ "to derive", asked with tick boxes: it is both the
-/// ism fāʿil and the ism mafʿūl, so two options are right.
+// both ways. Every other choice sample has one right option.
+/// مُشْتَقّ, from اِشْتَقَّ "to derive", asked with one pick or with tick boxes:
+/// it is both the ism fāʿil and the ism mafʿūl, so two options are right.
 ///
 /// Used by: the choice tests below.
-private func bothParticiples() throws -> Question {
+private func bothParticiples(by selectionRule: SelectionRule) throws -> Question {
     let root = try #require(try LexiconService.load().root(forKey: "شقق"), "شقق is not in the lexicon")
     return Question(
         category: .derivedKind,
         // Drawn as the ism fāʿil; the ism mafʿūl is spelled the same.
         wordSpec: WordSpec(root: root, form: .viii, position: .derivedNoun(type: .ismFail)),
         prompt: .derivedWord(text: "مُشْتَقّ", gloss: "to derive"),
-        response: .choice(selectionRule: .many, options: [
+        response: .choice(selectionRule: selectionRule, options: [
             AnswerOption(key: .derivedNounType(.masdar), wordSpec: nil, isCorrect: false, governingParticle: nil),
             AnswerOption(key: .derivedNounType(.ismFail), wordSpec: nil, isCorrect: true, governingParticle: nil),
             AnswerOption(key: .derivedNounType(.ismMaful), wordSpec: nil, isCorrect: true, governingParticle: nil),
@@ -107,10 +107,12 @@ struct GradingTests {
     // MARK: A choice
 
     /// Every pick the screen can send from every sample's options, one at a time
-    /// and with tick boxes, and from مُشْتَقّ's: right only for exactly the right
-    /// set, and saved in the order the options were shown.
-    @Test func aChoiceIsRightForExactlyItsRightSet() throws {
-        let questions = try choiceSamples().flatMap { [$0, try withTickBoxes($0)] } + [try bothParticiples()]
+    /// and with tick boxes, and from مُشْتَقّ's both ways: one pick is right when
+    /// it is a right option, tick boxes only for exactly the right set, and each
+    /// is saved in the order the options were shown.
+    @Test func aChoiceIsRightByItsSelectionRule() throws {
+        let questions = try choiceSamples().flatMap { [$0, try withTickBoxes($0)] }
+            + [try bothParticiples(by: .one), try bothParticiples(by: .many)]
         for question in questions {
             guard case .choice(let rule, let options) = question.response else {
                 Issue.record("a choice sample is a choice"); continue
@@ -118,7 +120,11 @@ struct GradingTests {
             let right = Set(options.filter(\.isCorrect).map(\.key))
             for pick in everyPick(of: options, by: rule) {
                 let answer = grade(question, .choice(picked: pick), answeredAt: answeredAt)
-                #expect(answer.isCorrect == (pick == right), "\(question.category) \(rule) \(pick)")
+                let isRight = switch rule {
+                case .one:  right.isSuperset(of: pick)
+                case .many: pick == right
+                }
+                #expect(answer.isCorrect == isRight, "\(question.category) \(rule) \(pick)")
                 #expect(answer.given == .choice(picked: options.map(\.key).filter(pick.contains)))
                 #expect(answer.question == question)
                 #expect(answer.answeredAt == answeredAt)
@@ -126,13 +132,23 @@ struct GradingTests {
         }
     }
 
-    /// مُشْتَقّ is both participles. Either one alone is wrong; both are right.
-    @Test func oneOfTwoRightOptionsIsWrong() throws {
-        let question = try bothParticiples()
+    /// مُشْتَقّ is both participles. With tick boxes, either one alone is wrong;
+    /// both are right.
+    @Test func oneOfTwoRightOptionsIsWrongWithTickBoxes() throws {
+        let question = try bothParticiples(by: .many)
         #expect(!grade(question, .choice(picked: [.derivedNounType(.ismFail)]), answeredAt: answeredAt).isCorrect)
         #expect(!grade(question, .choice(picked: [.derivedNounType(.ismMaful)]), answeredAt: answeredAt).isCorrect)
         let both: Set<OptionKey> = [.derivedNounType(.ismFail), .derivedNounType(.ismMaful)]
         #expect(grade(question, .choice(picked: both), answeredAt: answeredAt).isCorrect)
+    }
+
+    /// مُشْتَقّ is both participles. Asked with one pick, either one is right and
+    /// the maṣdar is wrong.
+    @Test func eitherOfTwoRightOptionsIsRightInOnePick() throws {
+        let question = try bothParticiples(by: .one)
+        #expect(grade(question, .choice(picked: [.derivedNounType(.ismFail)]), answeredAt: answeredAt).isCorrect)
+        #expect(grade(question, .choice(picked: [.derivedNounType(.ismMaful)]), answeredAt: answeredAt).isCorrect)
+        #expect(!grade(question, .choice(picked: [.derivedNounType(.masdar)]), answeredAt: answeredAt).isCorrect)
     }
 
     /// The meaning sample, with tick boxes, shows تَنْصُرْ, نُصِرَتْ, تُنْصَرَ,

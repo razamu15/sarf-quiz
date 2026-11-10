@@ -117,10 +117,13 @@ export const derivedWordPrompt = (ask, text, gloss) => ({ kind: 'derivedWord', a
  * correct option. Set semantics are guaranteed here instead, by construction:
  * duplicates are removed once, at the only place a response is built.
  *
- * `multiSelect` is derived (`correct.length > 1`), not stored: one fact, one place.
+ * `select` is `'one'` or `'many'`, DECLARED by the builder, as an axis row's
+ * is, and never counted off `correct`: مُشْتَقّ is both the ism fāʿil and the
+ * ism mafʿūl, so "which derivative is this?" has two right options and still
+ * takes one pick, and either is right (grading.js).
  */
-export const choiceResponse = (options, correctKeys) =>
-  ({ mode: 'choice', options, correct: [...new Set(correctKeys)] });
+export const choiceResponse = (select, options, correctKeys) =>
+  ({ mode: 'choice', select, options, correct: [...new Set(correctKeys)] });
 
 /** Typed Arabic, graded strictly against the engine's own NFC string. */
 export const inputResponse = (accepted) => ({ mode: 'input', accepted });
@@ -155,7 +158,7 @@ export const axisRow = (axis, label, select, options, correctKeys) =>
 export const parseResponse = (axes) => ({ mode: 'parse', axes });
 
 /** Does this choice question need "select all that apply" and a Check button? */
-export const isMultiSelect = (q) => q.response.mode === 'choice' && q.response.correct.length > 1;
+export const isMultiSelect = (q) => q.response.mode === 'choice' && q.response.select === 'many';
 
 /**
  * The common case: one correct option among distractors, shuffled together.
@@ -163,7 +166,7 @@ export const isMultiSelect = (q) => q.response.mode === 'choice' && q.response.c
  * recorded as WHAT WAS PICKED rather than which button position.
  */
 export const singleCorrect = (correct, others) =>
-  choiceResponse(shuffle([correct, ...others]), [correct.valueKey]);
+  choiceResponse('one', shuffle([correct, ...others]), [correct.valueKey]);
 
 /** What is shown after answering. Tips are computed separately, from the Answer. */
 export const feedbackOf = (meaning, explanation) => ({ meaning, explanation });
