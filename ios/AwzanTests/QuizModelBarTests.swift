@@ -1,4 +1,4 @@
-// The Quiz model's bar: ticks and a count for a set length, the score for endless, the rows the session dropped, whether ✕ asks first, and where End quiz goes.
+// The Quiz model's bar: ticks and a count for a set length, the score for endless, the rows the session dropped, and whether ✕ asks first.
 
 import Testing
 @testable import Awzan
@@ -99,17 +99,5 @@ struct QuizModelBarTests {
         model.advance()
         #expect(!model.isChecked)
         #expect(model.quitAsksFirst)
-    }
-
-    /// End quiz leaves straight away while nothing is answered, and goes to Results once something is, on the next
-    /// question too.
-    @Test func endQuizGoesToResultsOnceSomethingIsAnswered() throws {
-        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .endless))
-        #expect(model.endQuizStep == .leave)
-        try QuizModelAnswers.wrong(model)
-        #expect(model.endQuizStep == .seeResults)
-        model.advance()
-        #expect(!model.isChecked)
-        #expect(model.endQuizStep == .seeResults)
     }
 }

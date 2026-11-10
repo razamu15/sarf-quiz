@@ -149,16 +149,6 @@ extension QuizModel {
         case enabled
     }
 
-    /// Where End quiz goes. The quiz cover ends the run either way.
-    ///
-    /// Used by: QuizModel.endQuizStep.
-    enum EndQuizStep: Equatable {
-        /// Something was answered: Results shows it.
-        case seeResults
-        /// Nothing was answered: there is nothing to show, so the quiz just closes.
-        case leave
-    }
-
     /// What the sheet's one button does.
     ///
     /// Used by: AnswerSheetContent.
