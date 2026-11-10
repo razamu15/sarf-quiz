@@ -23,7 +23,7 @@ struct RootView: View {
         .tint(Midad.ink)
         // The one quiz cover, over every tab and with no tab bar. The cover takes itself down.
         .fullScreenCover(item: $model.quizCover) { cover in
-            QuizCoverScreen(cover: cover, lexicon: model.lexicon, conjugation: model.conjugation)
+            QuizCoverScreen(cover: cover, lexicon: model.lexicon, conjugation: model.conjugation, stats: model.stats)
         }
         .preferredColorScheme(model.settings[.appearance].colorScheme)
     }
