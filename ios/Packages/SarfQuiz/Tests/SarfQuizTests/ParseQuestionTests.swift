@@ -24,6 +24,10 @@ private let everyChart = soundPlan(
 private let doubledBothVoices = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .iii],
     verbTypes: [.mudaaf], length: .fixed(10))
+/// The present in Forms I and IV, both voices, where يُكْتَبُ is both forms. Used by: the tests below.
+private let formsIAndIV = QuizPlan(
+    quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .iv],
+    verbTypes: [.salim], length: .fixed(10))
 
 @Suite("The parse card for one word")
 struct ParseQuestionTests {
@@ -185,6 +189,20 @@ struct ParseQuestionTests {
         #expect(question.feedback.explanation
             == "تَنْصُرْنَ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَبْنِيّ · أَنْتُنَّ, from نَصَرَ يَنْصُرُ. "
              + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+    }
+
+    /// يُكْتَبُ is Form I's present passive and Form IV's: the Form row marks
+    /// both, the sheet reads both, and the line names the Form row as collapsed.
+    @Test func aWordWrittenAlikeInTwoFormsNamesTheFormRow() throws {
+        let question = try card(try drawn("كتب", .i, .mudari, .majhul, .raf, .p3ms), in: pool(formsIAndIV))
+        let form = try #require(try rows(of: question).first { $0.axis == .form })
+        #expect(form.selectionRule == .one)
+        #expect(form.correctKeys == [.form(.i), .form(.iv)])
+        #expect(question.feedback.readings
+            == ["he is being written / will be written", "he is being dictated to / will be dictated to"])
+        #expect(question.feedback.explanation
+            == "يُكْتَبُ — Form I · فِعْل مُضَارِع · مَجْهُول · مَرْفُوع · هُوَ, from كَتَبَ يَكْتُبُ. "
+             + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma. One written form, several readings: form.")
     }
 
     // MARK: The entry

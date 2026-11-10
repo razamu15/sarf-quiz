@@ -28,6 +28,14 @@ private let rafAndNasb = soundPlan(tenses: [.mudari], voices: [.malum], moods: [
 private let bothVoices = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .iii],
     verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], length: .fixed(10))
+/// The present in Forms I and IV, both voices, where يُكْتَبُ is both forms. Used by: the tests below.
+private let formsIAndIV = QuizPlan(
+    quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .iv],
+    verbTypes: [.salim], length: .fixed(10))
+/// The same, in Forms I and II, where nothing is spelt alike. Used by: the tests below.
+private let formsIAndII = QuizPlan(
+    quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .ii],
+    verbTypes: [.salim], length: .fixed(10))
 
 @Suite("Parse rows for one word")
 struct ParseAxisRuleRowTests {
@@ -84,6 +92,36 @@ struct ParseAxisRuleRowTests {
         let form = try row(.form, for: kattaba, in: mazeed)
         #expect(form.options.map(\.key) == [.ii, .iii, .iv, .v, .vi, .vii, .viii, .x].map { OptionKey.form($0) })
         #expect(form.correctKeys == [.form(.ii)])
+    }
+
+    /// يُكْتَبُ is Form I's present passive and Form IV's, so both chips are
+    /// right, whichever form it was drawn from. The row stays one-pick.
+    @Test func aWordWrittenAlikeInTwoFormsIsBothForms() throws {
+        let iAndIV = pool(formsIAndIV)
+        for form in [VerbForm.i, .iv] {
+            let yuktabu = try drawn("كتب", form, .mudari, .majhul, .raf, .p3ms)
+            #expect(yuktabu.word == "يُكْتَبُ")
+            let row = try row(.form, for: yuktabu, in: iAndIV)
+            #expect(row.selectionRule == .one)
+            #expect(row.options.map(\.key) == [.form(.i), .form(.iv)])
+            #expect(row.correctKeys == [.form(.i), .form(.iv)], "drawn in \(form.name)")
+        }
+    }
+
+    /// Only a form the card offers counts: with I and II, يُكْتَبُ is Form I alone.
+    @Test func onlyAFormTheCardOffersCounts() throws {
+        let yuktabu = try drawn("كتب", .i, .mudari, .majhul, .raf, .p3ms)
+        #expect(try row(.form, for: yuktabu, in: pool(formsIAndII)).correctKeys == [.form(.i)])
+    }
+
+    /// A word spelt differently in the other form keeps its own: يَكْتُبُ is
+    /// يُكْتِبُ in Form IV. And نصر has no Form IV, so يُنْصَرُ is Form I alone.
+    @Test func aWordSpeltDifferentlyInTheOtherFormKeepsItsOwn() throws {
+        let iAndIV = pool(formsIAndIV)
+        let yaktubu = try drawn("كتب", .i, .mudari, .malum, .raf, .p3ms)
+        #expect(try row(.form, for: yaktubu, in: iAndIV).correctKeys == [.form(.i)])
+        let yunsaru = try drawn("نصر", .i, .mudari, .majhul, .raf, .p3ms)
+        #expect(try row(.form, for: yunsaru, in: iAndIV).correctKeys == [.form(.i)])
     }
 
     // MARK: Tense

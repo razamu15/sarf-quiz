@@ -31,6 +31,9 @@ private let doubledActiveOnly = parsePlan(tenses: [.madi, .mudari], voices: [.ma
 /// Sound verbs in Form I alone, both voices, so the Form row is retired. Used by: the tests below.
 private let formIAloneBothVoices = parsePlan(tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf],
                                              forms: [.i], verbTypes: [.salim])
+/// The present in Forms I and IV, both voices, every mood: يُكْتَبُ is both forms' passive. Used by: the tests below.
+private let formsIAndIV = parsePlan(tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
+                                    forms: [.i, .iv], verbTypes: [.salim])
 /// The present in naṣb and jazm alone. Used by: the tests below.
 private let nasbAndJazm = parsePlan(tenses: [.mudari], voices: [.malum], moods: [.nasb, .jazm], forms: [.i, .ii, .x],
                                     verbTypes: [.salim])
@@ -166,20 +169,16 @@ struct ParseReadingsTests {
         #expect(parseReadings(of: tansuru, rows: [form, mood], in: pool) == ["she helps / will help"])
     }
 
-    /// The Form row's right chips are read like any other row's: يُكْتَبُ is
-    /// spelt alike in Forms I and IV, so a Form row with both ✓ reads both.
-    /// The Form rule marks only the drawn form; this hands the row in.
-    @Test func everyRightFormChipIsRead() throws {
+    /// يُكْتَبُ is spelt alike in Forms I and IV, so its Form row marks both and
+    /// the sheet reads both, the drawn form first.
+    @Test func bothFormsOfYuktabuAreRead() throws {
         let yuktabu = try drawn("كتب", .i, .mudari, .majhul, .raf, .p3ms)
-        let pool = WordPool(plan: parsePlan(tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf],
-                                            forms: [.i, .iv], verbTypes: [.salim]),
-                            lexicon: lexicon, conjugation: conjugation)
-        let form = AxisRow(axis: .form, selectionRule: .one, options: [
-            AnswerOption(key: .form(.i), wordSpec: nil, isCorrect: true, governingParticle: nil),
-            AnswerOption(key: .form(.iv), wordSpec: nil, isCorrect: true, governingParticle: nil),
-        ])
-        #expect(parseReadings(of: yuktabu, rows: [form], in: pool)
+        #expect(try readings(of: yuktabu, in: formsIAndIV)
             == ["he is being written / will be written", "he is being dictated to / will be dictated to"])
+        let drawnInIV = try drawn("كتب", .iv, .mudari, .majhul, .raf, .p3ms)
+        #expect(drawnInIV.word == yuktabu.word)
+        #expect(try readings(of: drawnInIV, in: formsIAndIV)
+            == ["he is being dictated to / will be dictated to", "he is being written / will be written"])
     }
 
     /// Forms are read in case order: يُكْتَبَا with Form I ✓ IV ✓ and naṣb ✓
@@ -269,6 +268,18 @@ struct ParseReadingsTests {
     @Test func aMabniPastReadsAsItself() throws {
         let nasarna = try drawn("نصر", .i, .madi, .malum, nil, .p3fp)
         #expect(try readings(of: nasarna, in: everyChart) == ["they (f, 3+) helped"])
+    }
+
+    /// يُكْتَبْنَ, from the manṣūb chart in Forms I and IV, is spelt alike in two
+    /// forms and three moods: six readings, the drawn form's rafʿ first.
+    @Test func aMabniPresentInTwoFormsReadsEveryFormInEveryMood() throws {
+        let yuktabna = try drawn("كتب", .i, .mudari, .majhul, .nasb, .p3fp)
+        #expect(try readings(of: yuktabna, in: formsIAndIV) == [
+            "they (f, 3+) are being written / will be written",
+            "they (f, 3+) will not be written", "they (f, 3+) were not written",
+            "they (f, 3+) are being dictated to / will be dictated to",
+            "they (f, 3+) will not be dictated to", "they (f, 3+) were not dictated to",
+        ])
     }
 
     // The iOS simulator has no exit tests, so this runs only under `swift test` on the Mac.

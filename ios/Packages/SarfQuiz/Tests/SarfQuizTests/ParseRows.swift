@@ -18,12 +18,20 @@ func rowJudgements(of answer: Answer) -> [AxisJudgement]? {
     return judgements
 }
 
-/// The picks that answer every row of a card right: each row's right chips.
+/// The picks that answer every row of a card right, as the screen sends them:
+/// a many-pick row's right chips, a one-pick row's first right chip.
 ///
 ///     تَنْصُرُ    form [i] · tense [mudari] · mood [raf] · voice [malum] · doer [p3fs, p2ms]
+///     يُكْتَبُ    form [i], though IV is right too
 ///
 /// Used by: GradingTests, GradingSmokeTests, AnswerVerdictsTests and
-/// GradingStopTests, which then change one row.
+/// GradingStopTests, which then change one row; ParseQuestionSmokeTests,
+/// QuizRunAnsweringTests and TipSweepTests.
 func rightPicks(for rows: [AxisRow]) -> [ParseAxis: Set<OptionKey>] {
-    Dictionary(uniqueKeysWithValues: rows.map { ($0.axis, Set($0.correctKeys)) })
+    Dictionary(uniqueKeysWithValues: rows.map { row in
+        switch row.selectionRule {
+        case .one:  (row.axis, Set(row.correctKeys.prefix(1)))
+        case .many: (row.axis, Set(row.correctKeys))
+        }
+    })
 }

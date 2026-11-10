@@ -37,6 +37,7 @@ extension ParseAxisRule {
     ///
     /// Used by: relevance.
     public static let all: [ParseAxisRule] = [
+        // One, though يُكْتَبُ is Form I and Form IV alike: either chip answers it.
         ParseAxisRule(
             axis: .form, selectionRule: .one,
             liveRule: .whileChartCellsVary(.forms, reason: "only one form selected"),

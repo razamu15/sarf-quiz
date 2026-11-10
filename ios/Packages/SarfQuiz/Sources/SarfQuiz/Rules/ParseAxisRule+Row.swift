@@ -13,6 +13,9 @@ extension ParseAxisRule {
     ///       voice   malum ✓ · majhul
     ///       doer    she ✓ · you (m) ✓ and two others, shuffled
     ///
+    ///     يُكْتَبُ, from كتب I, in a pool of forms I and IV
+    ///       form    I ✓ · IV ✓
+    ///
     /// The first four offer the pool's values in case order. The doer row
     /// offers every slot spelt like the word, and enough others to make four.
     ///
@@ -29,7 +32,12 @@ extension ParseAxisRule {
         case .form:
             // Every form the pool holds, however many: the mazīd drill offers eight.
             options = VerbForm.allCases.filter { cells.forms.contains($0) }.map { form in
-                AnswerOption(key: .form(form), wordSpec: nil, isCorrect: form == spec.form, governingParticle: nil)
+                // Every form that writes this cell alike is right, and the row stays one-pick:
+                // يُكْتَبُ is Form I's present passive and Form IV's.
+                let formSpec = ConjugationSpec(root: spec.root, form: form, shape: spec.shape)
+                return AnswerOption(key: .form(form), wordSpec: nil,
+                                    isCorrect: pool.conjugation.conjugate(formSpec, slot: drawn.slot) == drawn.word,
+                                    governingParticle: nil)
             }
 
         case .tense:

@@ -12,8 +12,9 @@ private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>)
              verbTypes: [.salim], length: .fixed(10))
 }
 
-/// The six standard plans, one whose verbs spell both voices alike, and one of
-/// Form I alone, where no Form row is asked though Form IV spells some words alike.
+/// The six standard plans, one whose verbs spell both voices alike, one of
+/// Form I alone, where no Form row is asked though Form IV spells some words
+/// alike, and the present in Forms I and IV, whose passive is one word in both.
 ///
 /// Used by: the tests below.
 private let plans: [QuizPlan] = [
@@ -27,6 +28,8 @@ private let plans: [QuizPlan] = [
              forms: [.i, .iii], verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], length: .fixed(10)),
     QuizPlan(quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i],
              verbTypes: [.salim], length: .fixed(10)),
+    QuizPlan(quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
+             forms: [.i, .iv], verbTypes: [.salim, .mudaaf, .mithalWaw], length: .fixed(10)),
 ]
 
 @Suite("Parse cards for every drawn word")
@@ -139,20 +142,47 @@ struct ParseQuestionPropertyTests {
         #expect(mabniLeads > 0)
     }
 
-    /// Every reading is the English of a cell of the same verb and form spelt
-    /// as the word, in one of the pool's charts.
+    /// Every reading is the English of a cell of the same root spelt as the
+    /// word, in one of the pool's charts and one of the forms its Form row marks
+    /// right (the drawn form, where no Form row is asked).
     @Test func everyReadingIsACellSpeltAsTheWord() {
         for card in cards {
             let spec = card.drawn.conjugationSpec
+            let forms = card.rows.first { $0.axis == .form }?.correctKeys.compactMap { key -> VerbForm? in
+                guard case .form(let form) = key else { return nil }
+                return form
+            } ?? [spec.form]
             var speltAlike: Set<String> = []
-            for shape in card.pool.charts {
-                let cellSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
-                for slot in shape.tense.slots where conjugation.conjugate(cellSpec, slot: slot) == card.drawn.word {
-                    if let reading = MeaningService.verbMeaning(cellSpec, slot: slot) { speltAlike.insert(reading) }
+            for form in forms {
+                for shape in card.pool.charts {
+                    let cellSpec = ConjugationSpec(root: spec.root, form: form, shape: shape)
+                    for slot in shape.tense.slots where conjugation.conjugate(cellSpec, slot: slot) == card.drawn.word {
+                        if let reading = MeaningService.verbMeaning(cellSpec, slot: slot) { speltAlike.insert(reading) }
+                    }
                 }
             }
             #expect(Set(card.question.feedback.readings).isSubset(of: speltAlike), "\(card.drawn.word)")
         }
+    }
+
+    /// The Form row's right chips are exactly the forms the card offers that
+    /// write this cell alike: the drawn form, and Form IV's يُكْتَبُ beside Form I's.
+    @Test func theFormRowsRightChipsAreTheFormsSpeltLikeTheWord() {
+        var twoForms = 0
+        for card in cards {
+            guard let form = card.rows.first(where: { $0.axis == .form }) else { continue }
+            let spec = card.drawn.conjugationSpec
+            let speltAlike = form.options.map(\.key).filter { key in
+                guard case .form(let offered) = key else { return false }
+                let cellSpec = ConjugationSpec(root: spec.root, form: offered, shape: spec.shape)
+                return conjugation.conjugate(cellSpec, slot: card.drawn.slot) == card.drawn.word
+            }
+            #expect(form.correctKeys == speltAlike, "\(card.drawn.word)")
+            #expect(form.correctKeys.contains(.form(spec.form)), "\(card.drawn.word)")
+            if form.correctKeys.count > 1 { twoForms += 1 }
+        }
+        // يُكْتَبُ-shaped words are among the cards.
+        #expect(twoForms > 0)
     }
 
     /// Every right chip is read: the drawn cell with one row's value changed to
@@ -189,7 +219,9 @@ struct ParseQuestionPropertyTests {
                         cell.spec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
                     case .pronounSlot(let slot):
                         cell.slot = slot
-                    case .form, .tense:
+                    case .form(let form):
+                        cell.spec = ConjugationSpec(root: spec.root, form: form, shape: spec.shape)
+                    case .tense:
                         continue
                     case .derivedNounType, .word:
                         Issue.record("\(card.drawn.word): a parse row's right chip is \(key)")
