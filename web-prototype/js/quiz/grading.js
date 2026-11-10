@@ -59,8 +59,8 @@ const PICK_JUDGES = {
  * One axis row of a parse card, judged. 🔒 D-77.
  *
  * The shape is deliberately the same `{given, expected, correct}` an Answer
- * has, so tipsFor()'s helpers — wanted(), picked(), confused() — and all 29
- * tips' `when` clauses work on a part without a single content change.
+ * has, so tipsFor()'s helpers — wanted(), picked(), confused() — and every
+ * tip's `when` clause work on a part without a single content change.
  */
 const judgeRow = (row, picked) => {
   const judge = PICK_JUDGES[row.select];
