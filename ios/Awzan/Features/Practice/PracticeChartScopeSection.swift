@@ -49,6 +49,9 @@ struct PracticeChartScopeSection: View {
         PracticeWording.chartCount(model.chartsInScope.count)
     }
 
+    // CHOICE: each axis takes the draft and the intent, not the model, so a test
+    // reads it with no model and no recount.
+    // CHOICE: the Arabic on the Tense chips only, as the design and Tables draw them.
     /// Tense always applies. Each chip carries the tense's Arabic.
     ///
     /// Used by: scope(of:); PracticeChartScopeSectionTests.

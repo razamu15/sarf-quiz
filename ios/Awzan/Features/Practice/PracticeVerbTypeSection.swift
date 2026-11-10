@@ -30,6 +30,8 @@ struct PracticeVerbTypeSection: View {
         }
     }
 
+    // CHOICE: one playable type is enough for a chip (ajwafYa alone), since the
+    // draft's toggle puts in only a group's playable types.
     /// The groups with at least one playable type, in the order the groups are listed.
     ///
     ///     as shipped   salim, mudaaf, mithal, ajwaf, naqis
@@ -62,6 +64,8 @@ struct PracticeVerbTypeSection: View {
         PracticeWording.arriveLater(heldBackGroups(playableTypes: playableTypes))
     }
 
+    // CHOICE: takes the draft and the intent, not the model, so a test reads the
+    // mapping with no model and no recount.
     /// A chip for each offered group: the glossary's name and Arabic, picked when
     /// any of its types is in the draft, and toggling its own group when tapped.
     ///

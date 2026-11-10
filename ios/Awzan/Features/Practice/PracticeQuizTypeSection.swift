@@ -29,6 +29,8 @@ struct PracticeQuizTypeSection: View {
         }
     }
 
+    // CHOICE: takes the draft and the intent, not the model, so a test reads the
+    // mapping with no model and no recount.
     /// The cards, two to a row, in the order the quiz types are listed: each the
     /// glossary's name, Arabic and line, chosen when it is the draft's type, and
     /// choosing its own type when tapped.

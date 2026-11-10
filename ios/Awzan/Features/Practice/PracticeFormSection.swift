@@ -33,6 +33,8 @@ struct PracticeFormSection: View {
     /// Used by: chips(_:toggle:); PracticeFormSectionTests.
     static let offeredForms: [VerbForm] = [.i, .ii, .iii, .iv, .v, .vi, .vii, .viii, .x]
 
+    // CHOICE: takes the draft and the intent, not the model, so a test reads the
+    // mapping with no model and no recount.
     /// A chip for each offered form: the glossary's numeral and wazn, ticked when the
     /// form is in the draft, and toggling its own form when tapped.
     ///

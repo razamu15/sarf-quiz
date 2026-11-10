@@ -20,6 +20,7 @@ import SwiftUI
 /// tab bar and says what Start does.
 struct PracticeSetupBarSection: View {
     let model: PracticeModel
+    // CHOICE: the screen says what Start does; the bar starts nothing itself.
     /// What Start does: the screen's.
     let start: () -> Void
 
@@ -53,6 +54,8 @@ struct PracticeSetupBarSection: View {
 
     // CHOICE: the line reads whether the count is empty, not whether a kind is live:
     // Write the word with no tense ticked has a live kind and no word to write.
+    // CHOICE: no line saying Match the meaning reads a governed mood through its
+    // particle; the design's bar has none.
     /// The kinds the setup asks, by the glossary's label, in the rules' order; or,
     /// when it gives no question, the line that says to widen it. Start follows.
     ///
@@ -92,6 +95,8 @@ struct PracticeSetupBarSection: View {
         QuizLengthChoice.allCases.map { Segment($0.planLength, english: $0.choiceLabel) }
     }
 
+    // CHOICE: takes the draft it was drawn with and the intent, not the model, as
+    // More's rows do, so a test reads it with no model and no recount.
     /// The length row shows the draft's length, and a tap chooses through the model.
     ///
     /// Used by: the body; PracticeSetupBarSectionTests.

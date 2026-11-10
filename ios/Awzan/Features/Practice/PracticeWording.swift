@@ -16,6 +16,8 @@ enum PracticeWording {
     static let verbTypeLabel = "Verb type"
     static let formLabel = "Form"
 
+    // CHOICE: built from the groups held back, not one fixed sentence, so a group
+    // released drops out of it.
     /// The sentence under the verb-type chips, naming the groups v1 can't play.
     /// Nil when every group can be played.
     ///
@@ -45,7 +47,7 @@ enum PracticeWording {
     /// After the Iʿrāb label while it can't apply.
     static let moodNeedsTheMudari = "needs the muḍāriʿ"
     // CHOICE: Voice says what it needs when no tense is ticked, as Iʿrāb does
-    // without the muḍāriʿ. The spec words only the amr's case.
+    // without the muḍāriʿ, so a disabled row always says why.
     /// After the Voice label while no tense is ticked.
     static let voiceNeedsATense = "needs the māḍī or the muḍāriʿ"
     /// Under the Voice chips when the amr is the only tense.
@@ -70,9 +72,11 @@ enum PracticeWording {
 
     /// In place of the live kinds when the setup gives no question.
     static let widenTheSelection = "Nothing — widen the selection"
+    // CHOICE: "Nothing in scope", as the design draws an empty setup, not "≈ 0 words".
     /// The count of a setup that gives no question, and the words after it.
     static let nothingInScope = (figure: "Nothing", unit: "in scope")
 
+    // CHOICE: one is singular: ≈ 1 word.
     /// A count that is not zero, as the setup bar says it: about how many, and of what.
     ///
     ///     words(1400)       ≈ 1,400   words
@@ -91,6 +95,9 @@ enum PracticeWording {
 
     // CHOICE: grouped as English writes it (1,400), whatever the phone's region,
     // because every word around the number is English.
+    /// A count as the setup bar writes it: `≈ 1,400`.
+    ///
+    /// Used by: count(_:).
     private static func approximately(_ count: Int) -> String {
         "≈ " + count.formatted(.number.locale(Locale(identifier: "en_US")))
     }
