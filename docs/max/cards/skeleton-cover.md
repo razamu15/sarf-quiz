@@ -231,10 +231,10 @@ listed here. Fix rounds 2 and 3 add no choice: their pins and the `Used by:` lin
   and its message check is a known issue. The probe with written bodies is scratch, and is not committed.
 - Whether a change to `page` tells a view that read it. Only the intents change `page`, and they are stubs. S4.13's
   flow tests move it.
-- `aChangeToTheCoverIsSeenByWhoeverReadIt` sets `quizCover` from nil to nil. The app's tests can't make a run:
-  `QuizRun`'s init is internal to SarfQuiz, and its starts stop until S4.7 writes them. Nil to nil is seen, so the
-  test catches a field the model doesn't watch. Whether a real cover going up is seen is left to S4.13's
-  `AppModelOpenQuizTests`.
+- `aChangeToTheCoverIsSeenByWhoeverReadIt` sets `quizCover` from nil to nil. The change is what is watched, not what
+  it holds, so nil to nil catches a field the model doesn't watch. The app's tests could put a real cover up (they
+  reach SarfQuiz's internal inits, ledger row 51); `AppModelOpenQuizTests.aPoolWithWordsPutsTheCoverUpOnItsQuiz`
+  does. *(Corrected by tidy-3, the checker's finding 12.)*
 - For SarfQuiz, each commit alone ran the cover's suites, not the whole package. Fix round 2's commits were not
   built one by one. Each changes one test file, a comment or the page. Fix round 3's two test commits were each
   tested as committed: `6b02a91` by the cover's suites, `ab49e52` by the app's whole suite.

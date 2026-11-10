@@ -222,7 +222,9 @@ get no fix round. The code is right today. Only a regression would go unseen.
   `mudari-is-murab` always does. So `one-ending-one-irab` could stop firing on يَنْصُرُ picked marfūʿ and mabnī,
   and nothing would catch it.
 
-*Checker found*, recheck 3, gives the two test lines in each twin that catch all four breaks.
+*Checker found*, recheck 3, gives the two test lines in each twin that catch all four breaks. *(Closed by tidy-3: the
+lines are in `TipTests.aRightStateLeftOut` and `aRightStateWithAWrongOneBesideIt`, and in `smoke.mjs`'s part-right
+iʿrāb block.)*
 
 ## Checker found
 
