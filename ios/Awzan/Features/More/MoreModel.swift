@@ -39,9 +39,7 @@ struct MoreModel {
     /// One row per `user` setting, in the order the settings table lists them.
     /// A new user setting is a new row here with no change to the screen.
     var settingRows: [SettingRow] {
-        Settings.entries.filter { $0.audience == .user }.map { entry in
-            SettingRow(entry: entry, options: entry.options, selectedOption: entry.currentOption(in: settings))
-        }
+        SettingRow.rows(for: .user, in: settings)
     }
 
     /// Saves a row's new value. Appearance takes effect at once: RootView reads
