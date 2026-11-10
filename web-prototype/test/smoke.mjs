@@ -1373,6 +1373,10 @@ check(derivedNoun(akhadha, 'VIII', 'ismFail') == null,
     `يَجِيءُ with a ḍamma ending, not يَجِيئُ — got ${seatHamzas('يَجِيءُ')}`);
   check(nfc(seatHamzas('يَجِيءَ')) === nfc('يَجِيءَ'),
     `and يَجِيءَ with a fatḥa one, not يَجِيئَ — got ${seatHamzas('يَجِيءَ')}`);
+  check(nfc(seatHamzas('مَجِيءِ')) === nfc('مَجِيءِ'),
+    `and مَجِيءِ with a kasra one, not مَجِيئِ — got ${seatHamzas('مَجِيءِ')}`);
+  check(nfc(seatHamzas('بَرِيءْ')) === nfc('بَرِيءْ'),
+    `and بَرِيءْ with a sukūn, not بَرِيئْ — got ${seatHamzas('بَرِيءْ')}`);
 }
 
 // THE GENERAL INVARIANT, and the one that catches the next يءس before a student
