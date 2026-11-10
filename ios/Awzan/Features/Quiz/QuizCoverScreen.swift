@@ -5,7 +5,8 @@ import SarfQuiz
 import SwiftUI
 
 // CHOICE: it is handed the lexicon and the conjugation service beside the cover, for
-// the Full table peek's model, which the Quiz screen makes when the peek opens.
+// the Full table peek's model, which the Quiz and Results screens make when the peek
+// opens; and the stats, which Results reads the streak from.
 // CHOICE: the two pages cross-fade in 260ms; reduced motion drops it.
 /// The quiz cover's one view: the Quiz screen while the run goes on, Results once
 /// it has ended. Each run's page has its own identity, so a replay starts with a
@@ -20,6 +21,7 @@ struct QuizCoverScreen: View {
     let cover: QuizCover
     let lexicon: LexiconService
     let conjugation: ConjugationService
+    let stats: StatsService
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -32,8 +34,8 @@ struct QuizCoverScreen: View {
                     .id(ObjectIdentifier(run))
                     .transition(.opacity)
             case .results(let run):
-                // FUTURE FIX, Results: the Results screen replaces this stand-in.
-                ResultsPagePlaceholder(score: run.score, done: cover.close)
+                ResultsScreen(run: run, stats: stats, done: cover.close, sameSetupAgain: cover.sameSetupAgain,
+                              drillAgain: cover.drillAgain, lexicon: lexicon, conjugation: conjugation)
                     .id(ObjectIdentifier(run))
                     .transition(.opacity)
             }
