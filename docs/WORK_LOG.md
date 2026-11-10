@@ -7,6 +7,15 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-10 (later) — two more Wave 3 units; four more answers
+
+- **Merged:** the drills behind Home and the Practice sections, plus extra check rounds on the builders and the run.
+- **The usage limit stopped the work a third time**: two rechecks (the Quiz model, history) and all three fix units'
+  writers. Resuming re-ran finished agents, so what was left now runs in a small workflow of its own.
+- **You answered four more questions** here (ledger D43–D46): either tense right where two spell a word alike;
+  Voice's note with no tense; Practice's Form row stays without IX, and the spec says so; the *applies* rules move
+  to SarfQuiz.
+
 ## 2026-11-10 — ten Wave 3 units into `max`; their questions answered
 
 - **Ten units merged**: the four question builders, dispatch and the quiz run, the quiz-cover skeleton, the live

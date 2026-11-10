@@ -56,6 +56,10 @@ Your decisions. Every agent brief carries these.
 | D40 | The derived twin keeps its coverage as built: 107 verbs, with every verb type's give-ups compared. | 2026-11-10 |
 | D41 | Everything else on the Wave 3 cards stands as built: the quiz cover's decisions 16–19, the Practice model in one file with Start waiting on a continuation, one SarfQuiz test importing SarfCore `@testable`, and the tidy-up's extra *Used by* lines, with its two commits left apart. | 2026-11-10 |
 | D42 | No veto on rows 93–108. | 2026-11-10 |
+| D43 | Where two tenses spell a word alike, the Tense row grades either right: تَكَاتَبُوا is past هُمْ and command أَنْتُمْ (564 words in the widest pool). The row stays one-pick, as D32's Form row. | 2026-11-10 |
+| D44 | On Practice, Voice with no tense ticked is disabled and says what it needs ("needs the māḍī or the muḍāriʿ"), as built. | 2026-11-10 |
+| D45 | Practice's Form row offers I–VIII and X, as built; the spec's anatomy line (`03-practice.md:28`) now says "without IX". | 2026-11-10 |
+| D46 | `voiceApplies`, `moodApplies` and `chartAxesApply` move to SarfQuiz, public and tested there, as the recount skeleton put them; the screen only reads them. | 2026-11-10 |
 
 ## Choices
 
@@ -171,4 +175,5 @@ Your decisions. Every agent brief carries these.
 | 108 | s5-2-5-3 | A stale `currentCount()` always recounts the draft, since a setting may have changed it with no recount under way; a recount already walking it still lands first | wait on the running recount only, and leave a settings change to `recountIfOutOfDate()` | yes — S5.6 | `PracticeModel.currentCount()` (`CHOICE`) | |
 
 **On their cards, built on by nothing:** prep-engines 1 · prep-app 6 · prep-design 13 · r3a 4 · r3 6 · r2 10 · r5 12 ·
-s4-1 17 · s8a 17 · d3-0 16 · d3a 16 · d3b 25 · d3c 28 · r4 13 · r6 15 · r2-d5 6 · s2-2-2-3 8 · s3-1 3 · s3-2 3 · s3-3 6 · s4-8 8 · s4-11 12 · s5-1 10 · s7-1-7-3 7 · skeleton-builders 3 · skeleton-run 3 · s4-2 6 · s4-3 12 · s4-4 8 · s4-5 10 · s4-6-4-7 12 · skeleton-cover 1 · s5-2-5-3 11 · r3b 6 · s2-d13 6 · tidy-2 9.
+s4-1 17 · s8a 17 · d3-0 16 · d3a 16 · d3b 25 · d3c 28 · r4 13 · r6 15 · r2-d5 6 · s2-2-2-3 8 · s3-1 3 · s3-2 3 · s3-3 6 · s4-8 8 · s4-11 12 · s5-1 10 · s7-1-7-3 7 · skeleton-builders 3 · skeleton-run 3 · s4-2 6 · s4-3 12 · s4-4 9 · s4-5 10 · s4-6-4-7 14 · skeleton-cover 1 · s5-2-5-3 11 · r3b 6 · s2-d13 6 · tidy-2 9 · s4-9 13 ·
+s5-4-5-5 26.

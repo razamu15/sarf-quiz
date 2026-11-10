@@ -4,11 +4,14 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-Nothing. You answered the Wave 3 questions here on 2026-11-10 (ledger D28–D42). Walkthroughs 1 and 2 happen when you
+Nothing. You answered the Wave 3 questions here on 2026-11-10 (ledger D28–D46). Walkthroughs 1 and 2 happen when you
 have time; nothing waits on them.
 
-**Running, from your answers:** three fix units (Wave 3 fixes below), each in Swift and the JS. A tidy-up of the
-*Used by* lines and notes the Wave 3 cards left in files outside their own comes after the wave.
+**Running, from your answers:** three fix units (Wave 3 fixes below), each in Swift and the JS.
+
+**After the wave:** the Tense row taking either tense (D43), and a tidy-up: the *applies* rules into SarfQuiz (D46),
+the *Used by* lines and notes the Wave 3 cards left in files outside their own, and the low findings four last checks
+left for merge (cover 12, s4-2 11, s4-4 6, s5-4-5-5 14–15).
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -71,9 +74,10 @@ marked "after" make theirs from the unit they wait for.
 Gates on `max` (2026-11-07): SarfCore 460 tests, SarfQuiz 451, the app 523, JS smoke 502 / 502, the corpus and
 every generated fixture up to date. Every verb type but lafīf comes from its own engine.
 
-## Wave 3 · Builders and the run — ten of fifteen merged 2026-11-10
+## Wave 3 · Builders and the run — twelve of fifteen merged 2026-11-10
 
-The usage limit stopped it twice. Each time it resumed from where each unit stopped.
+The usage limit stopped it three times. Resuming the workflow ran some finished units' checks again, so the builders
+and the run got extra rounds; those merged too.
 
 Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `max` at `5e54cc3`. Units marked
 "after" make theirs from the unit they wait for; dispatch and the run merge all four builders into theirs.
@@ -86,18 +90,18 @@ Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut 
 | S4.4 | `s4-4` | the derived builder | — | merged 2026-11-10 |
 | S4.5 | `s4-5` | the parse builder (D9) | — | merged 2026-11-10 |
 | S4.6–4.7 | `s4-6-4-7` | dispatch and the quiz run; the repeat key on the word shown (D10) | S4.2–4.5 | merged 2026-11-10 |
-| S4.9 | `s4-9` | the drills behind Home | S4.6–4.7 | running |
-| S4.10 | `s4-10` | the Quiz model | S4.6–4.7 | running |
-| S7.2 | `s7-2` | the history service, hooked to the run | S4.6–4.7 | running |
+| S4.9 | `s4-9` | the drills behind Home | S4.6–4.7 | merged 2026-11-10 |
+| S4.10 | `s4-10` | the Quiz model | S4.6–4.7 | being rechecked |
+| S7.2 | `s7-2` | the history service, hooked to the run | S4.6–4.7 | last recheck |
 | S6.1 | `s6-1` | the Results model | S7.2 | after S7.2 |
 | S5.2–5.3 | `s5-2-5-3` | the live recount and the Practice model (D12) | — | merged 2026-11-10 |
-| S5.4–5.5 | `s5-4-5-5` | the Practice sections and the setup bar (D15) | S5.2–5.3 | being rechecked |
+| S5.4–5.5 | `s5-4-5-5` | the Practice sections and the setup bar (D15) | S5.2–5.3 | merged 2026-11-10 |
 | R3b | `r3b` | the yāʾ-seat hamza, in the JS and Swift (D17) | — | merged 2026-11-10 |
 | S2 fix | `s2-d13` | grading stops on an answer the screen can't make (D13) | — | merged 2026-11-10 |
 | Tidy | `tidy-2` | the comment and test-helper lows left on the Wave 1 and 2 cards | — | merged 2026-11-10 |
 
-Gates on `max` after the ten (2026-11-10): SarfCore 463 tests, SarfQuiz 692, the app 559, JS smoke 511 / 511, the
-corpus and every generated fixture up to date. SarfQuiz's 8 known issues are the cover's stop messages, until S4.13
+Gates on `max` after the twelve (2026-11-10): SarfCore 463 tests, SarfQuiz 725, the app 618, JS smoke 511 / 511,
+the corpus and every generated fixture up to date. SarfQuiz's 8 known issues are the cover's stop messages, until S4.13
 writes the bodies.
 
 ## Wave 3 fixes · your Wave 3 answers — running since 2026-11-10
