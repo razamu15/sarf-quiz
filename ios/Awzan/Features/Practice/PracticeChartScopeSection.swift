@@ -27,7 +27,6 @@ struct PracticeChartScopeSection: View {
     // CHOICE: the section decides whether it shows, so the screen lays it out for
     // every quiz type.
     /// The scope of the model's draft, or nil when the chart axes don't apply.
-    /// The count is read off the draft at once, not off the last count that landed.
     ///
     /// Used by: the body; PracticeChartScopeSectionTests.
     static func scope(of model: PracticeModel) -> ChartScope? {
@@ -36,8 +35,18 @@ struct PracticeChartScopeSection: View {
             tense: tenseAxis(model.draft, toggle: model.toggle),
             mood: moodAxis(model.draft, toggle: model.toggle),
             voice: voiceAxis(model.draft, toggle: model.toggle),
-            count: PracticeWording.chartCount(model.chartsInScope.count),
+            count: chartCount(of: model),
             countLabel: PracticeWording.chartCountLabel)
+    }
+
+    /// The count under the axes, read off the draft at once and not off the last
+    /// count that landed, so it moves in the frame of the tap.
+    ///
+    ///     amr alone, before its recount lands   1 of 9
+    ///
+    /// Used by: scope(of:); PracticeChartScopeSectionTests.
+    static func chartCount(of model: PracticeModel) -> String {
+        PracticeWording.chartCount(model.chartsInScope.count)
     }
 
     /// Tense always applies. Each chip carries the tense's Arabic.

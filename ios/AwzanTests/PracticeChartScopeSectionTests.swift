@@ -1,4 +1,4 @@
-// The chart scope's three axes from the draft: labels, notes and the amr's hint, which axes apply, chips in each axis's order keeping their choice, each tapping its own value; and no scope for Derived nouns.
+// The chart scope's three axes from the draft: labels, notes and the amr's hint, which axes apply, chips in each axis's order keeping their choice, each tapping its own value; the chart count read off the draft; and no scope for Derived nouns.
 
 import SarfCore
 import SarfQuiz
@@ -106,6 +106,20 @@ struct PracticeChartScopeSectionTests {
         #expect(PracticeChartScopeSection.tenseAxis(draft) { _ in }.chips.map(\.isSelected) == [false, false, true])
         #expect(PracticeChartScopeSection.moodAxis(draft) { _ in }.chips.map(\.isSelected) == [false, true, false])
         #expect(PracticeChartScopeSection.voiceAxis(draft) { _ in }.chips.map(\.isSelected) == [false, true])
+    }
+
+    /// The count under the axes is the draft's: the amr alone reads 1 of 9 while the
+    /// count shown is still the first-open one, of two charts.
+    @Test func theChartCountMovesBeforeTheRecountLands() async throws {
+        let rig = try PracticeRig()
+        let model = rig.model(recount: rig.counter.recount)
+        #expect(PracticeChartScopeSection.chartCount(of: model) == "2 of 9")
+        model.toggle(Tense.madi)
+        model.toggle(Tense.mudari)
+        model.toggle(Tense.amr)
+        #expect(PracticeChartScopeSection.chartCount(of: model) == "1 of 9")
+        #expect(model.counted.plan.charts.count == 2)
+        #expect(await HeldRecount.ended(model.runningRecount))
     }
 
     /// Derived nouns have no chart scope; the other three types do. The draft keeps
