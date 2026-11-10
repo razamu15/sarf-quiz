@@ -288,9 +288,8 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
 
 A row the card doesn't ask keeps the drawn word's value. Tests owe: a card carries every live row, in card order; the
 doer's right chips are exactly the slots spelt like the word; the readings start with the drawn cell's and repeat none.
-`parseReadings` carries a `FUTURE FIX, mabnī reading` comment: a mabnī muḍāriʿ is read through its drawn chart's
-particle, as the JS reads it, so يَنْصُرْنَ drawn from the manṣūb chart reads "they (f, 3+) will not help" with no لَنْ on
-the card.
+A mabnī present on a card asking its iʿrāb reads in every mood the row offers, the first leading: يَنْصُرْنَ from the
+manṣūb chart is "they (f, 3+) help / will help" first (owner, 2026-11-10).
 
 **Already owned, and called by the builders.**
 
@@ -388,7 +387,8 @@ here is saved, so each is a rename or a reshape. But four units are written agai
 
 ### 5 · The choice kinds declare their pick and their option count
 
-- **JS.** The pick is counted: multi-select when two options are right (`question.js:158`). The counts are numbers in
+- **JS.** The pick is declared on each choice response (`choiceResponse(select, …)`, `question.js:127`), as Swift's
+  is, and a one-pick choice with two right options takes either (owner, 2026-11-10). The counts are numbers in
   the code: `OPTION_COUNT = 4` (`from-meaning.js:42`), `.slice(0, 3)` and `< 2` (`derived.js:51–52`, `:113–114`).
 - **Spec.** `select` is declared on the kind (`02-quiz.md:109`, D-60), and the table gives each kind's options: up to
   4, 3, up to 4 forms, up to 4 (`questions.md:85–91`). `Response.choice` says its rule is "the kind's, copied when the
@@ -396,12 +396,13 @@ here is saved, so each is a rename or a reshape. But four units are written agai
 - **Built.** `ChoiceRule`, one row per choice kind, named after it. A builder reads its own row by name, so a row
   carries no category:
   ```swift
-  static let derivedKind = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...2)
+  static let derivedKind = ChoiceRule(selectionRule: .one, wrongOptionRange: 1...2)
   static let fromMeaning = ChoiceRule(selectionRule: .one, wrongOptionRange: 2...3)
   ```
   A builder reads `ChoiceRule.fromMeaning.wrongOptionRange`: it looks for three wrong options and gives up below two.
-  Every kind is one pick, which is what `singleCorrect` makes. Each builder's tests check its question carries its
-  rule.
+  Every kind is one pick. `singleCorrect` makes the options of three of them. Which derivative makes its own, since a
+  noun spelt as both participles, such as مُشْتَقّ, has two right types and only the maṣdar wrong. Each builder's tests
+  check its question carries its rule.
 - **Alternatives.**
   - (a) Numbers in each builder, as the JS has them. One fewer type. The owner checks four files against the spec's
     table instead of one.

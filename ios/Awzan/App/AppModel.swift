@@ -63,7 +63,7 @@ final class AppModel {
         self.historyContainer = historyContainer
         let history = HistoryService(context: historyContainer.mainContext)
         self.history = history
-        let stats = StatsService(context: historyContainer.mainContext, calendar: .current)
+        let stats = StatsService(context: historyContainer.mainContext, calendar: .autoupdatingCurrent)
         self.stats = stats
         quizRunStarter = QuizRunStarter(makeRecorder: { HistoryRecorder(history: history) },
                                         random: SystemRandomNumberGenerator(), now: Date.init)
@@ -86,14 +86,14 @@ final class AppModel {
     // `default.store` in Application Support: a stored name, pinned by a test.
     /// Loads the lexicon, then the conjugation service, from what is bundled,
     /// and opens the store of saved history that `historyStore` describes: the
-    /// one on this device, unless a test hands in one in memory. Fails if either
-    /// file is wrong, if the service's corpus was not made from the lexicon, or
-    /// if the store can't be opened.
+    /// one on this device, unless a test hands in another, in memory or in a
+    /// file of its own. Fails if either file is wrong, if the service's corpus was
+    /// not made from the lexicon, or if the store can't be opened.
     ///
     /// Takes about 0.15 s (a debug build), on the main thread, before the first
     /// screen, and about 7 ms more for the Practice tab's first count.
     /// Used by: AwzanApp, and the tests (with their own `Settings`, and some
-    /// with a store in memory).
+    /// with a store of their own).
     static func load(
         settings: Settings = Settings(),
         historyStore: ModelConfiguration = ModelConfiguration(cloudKitDatabase: .none)
