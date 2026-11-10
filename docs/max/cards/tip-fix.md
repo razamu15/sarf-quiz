@@ -210,6 +210,20 @@ out the web preview. The sweeps drive the smoke's four plans. The dump's two ext
 JS, and every part-right pick the dump makes there gets a tip (its 112 tip-less lines are all blank rows). No other plan
 was swept.
 
+**Not checked, named by the checker on the last check (ledger D4).** Two gaps were found after fix round 3, so they
+get no fix round. The code is right today. Only a regression would go unseen.
+
+- **A right state left out, when it is the first of the two** (breaks 33 and 34, finding 7). Every left-out answer
+  in the tests leaves out the last right state. So a left-out row that also asked for the last right state to be
+  left out would pass every gate, in either twin. يَنْسَى picked manṣūb alone would then show only
+  `raf-is-the-default`.
+- **Mabnī picked beside a muʿrab word's right states** (breaks 35 and 36, finding 8). The dump puts only the first
+  wrong chip beside the right ones, and none of its answers puts mabnī there. The sweeps check only that some tip follows, and
+  `mudari-is-murab` always does. So `one-ending-one-irab` could stop firing on يَنْصُرُ picked marfūʿ and mabnī,
+  and nothing would catch it.
+
+*Checker found*, recheck 3, gives the two test lines in each twin that catch all four breaks.
+
 ## Checker found
 
 *First pass, 2026-11-10, at `4c0260e`. Status before the first break: clean. After the last: clean. Each break was
@@ -446,6 +460,106 @@ trigger's `every`), 26, 27 and 28 (two files staged by name, no shared file), an
 smoke runs gave 510 passed and 1 failed. I didn't keep that log, so I can't name the check. The other 55 gave 511, and
 all 57 runs at the tip gave 517. No tip was looked at on screen, since no screen changed and the brief rules out the
 web preview.
+
+### Recheck 3, at `befaefd`: the last (ledger D4)
+
+*2026-11-10, fix commit `ec4d235`. `git status --short` was empty before the first break and is empty after the
+last. Each break was put back with `git checkout -- <file>`, and the status was checked after each one. One probe
+test file was added for two runs and then deleted. The checker changed no code. Logs and probes are in
+`$TMPDIR/sprint-tip-fix/checker/round3/`.*
+
+**Gates, re-run.** SarfQuiz: 703 tests in 106 suites passed, 8 known issues (seven in `QuizCoverStopTests`, and
+`aMissingFixtureFailsTheTest`), no `warning:` lines. That is round 2's 703: the round adds expectations, not tests.
+SarfCore: 463 in 91 suites passed, 2 known issues. App, `agent-app-test.sh` on the agents' simulator: 559 tests in 84
+suites passed, `** TEST SUCCEEDED **`. JS smoke: 518 passed, 0 failed, in six runs. `export-content.mjs --check`: up
+to date. All nine `dump-*.mjs --check`: up to date. Parity snapshot, a fresh `git archive 8992601` against the tip:
+76,616 lines each, sorted, zero diff. `unit-files.sh` lists the same eight files and `tips.json`. The fix commit
+holds `smoke.mjs`, `TipTests.swift` and `TipTriggerTests.swift`, all on the brief's list. It touches no shared file
+and ends with the trailer.
+
+**The findings, final state.**
+
+| # | finding | state | how |
+|---|---|---|---|
+| 1 | Medium · no JS check pins the trigger's every-right-key test | **fixed** | round 1 |
+| 2 | Low · four comments lean on history | **fixed** | round 1 |
+| 3 | Low · two choices without a `CHOICE:` | **fixed** | round 1 |
+| 4 | Low · the spec's tip count isn't named on the card | **fixed** | round 1 |
+| 5 | Low · in the JS, `some` for `every` in the trigger is caught by nothing | **fixed** | round 2 |
+| 6 | Low · in both twins, a trigger that reads only the last right state is caught by nothing (breaks 27 and 28) | **fixed** | `ec4d235` adds the reversed answer, يَكْتُبَا picked majzūm, marfūʿ and mabnī, in each twin: one smoke check on the jazm pool, one `#expect` in `everyRightPickedAndMoreNeedsEveryRightKeyAndAnother`, and a second answer in `oneRightStateOfTwoWithWrongOnesBesideIt`. Breaks 27 and 28, re-made, are now caught (below) |
+| 7 | Low · in both twins, a left-out row that fires only when the last right state is left out is caught by nothing (breaks 33 and 34, new) | **open, named under *Not checked*** | below |
+| 8 | Low · in both twins, a wrong-state-beside row that skips mabnī picked beside a muʿrab word is caught by nothing (breaks 35 and 36, new) | **open, named under *Not checked*** | below |
+
+**The breaks nothing caught before, re-made.**
+
+| # | break | now |
+|---|---|---|
+| 27 | JS: `one-ending-one-irab` reads only the last right state, `picked(a, a.expected[a.expected.length - 1])` | caught: smoke 517 passed, 1 failed, on *"a word both manṣūb and majzūm picked majzūm, marfūʿ and mabnī gets no tip for a wrong state beside the right ones"*. `dump-tips --check` still says up to date |
+| 28 | Swift: `everyRightPickedAndMore` reads only the last right key, `wanted.last.map(picked.contains) == true` | caught: `everyRightPickedAndMoreNeedsEveryRightKeyAndAnother` (`TipTriggerTests.swift:107`) and `oneRightStateOfTwoWithWrongOnesBesideIt` (`TipTests.swift:165`, the majzūm answer) |
+| 31 | JS: only the first right state, `picked(a, a.expected[0])` | still caught: smoke 517 passed, 1 failed, on round 2's manṣūb check |
+
+**New breaks**, one part over from the fixed ones (5):
+
+| # | break | caught by |
+|---|---|---|
+| 32 | Swift: `everyRightPickedAndMore` reads only the first right key, `wanted.first.map(picked.contains) == true` (break 31's twin, which the card says was not made) | `everyRightPickedAndMoreNeedsEveryRightKeyAndAnother` (`TipTriggerTests.swift:106`) and `oneRightStateOfTwoWithWrongOnesBesideIt` (the manṣūb answer) |
+| 33 | JS: the left-out row (`tips.js:205` only) also needs the last right state left out: `&& !picked(a, a.expected[a.expected.length - 1])` | **nothing** (finding 7). Smoke 518 in five runs, `dump-tips --check` up to date |
+| 34 | Swift: `severalRightFewerPicked`, on the iʿrāb row only, also needs the last right key left out (break 33's twin) | **nothing** (finding 7). 703 passed |
+| 35 | JS: `one-ending-one-irab` skips mabnī picked beside a muʿrab word: `&& (wanted(a, 'mabni') \|\| !picked(a, 'mabni'))` | **nothing** (finding 8). Smoke 518 in two runs, `dump-tips --check` up to date |
+| 36 | Swift: `everyRightPickedAndMore` skips the same answers (break 35's twin) | **nothing** (finding 8). 703 passed |
+
+**Finding 7 (new) · Low · nothing tells "fewer picks" from "fewer picks, the last right state among those left
+out" (breaks 33 and 34).** This is finding 6 again, on the other new row. Every left-out answer the tests give
+leaves out the last right state: the smoke's يَنْسَى picked marfūʿ alone, `aRightStateLeftOut`, the manṣūb answer
+in `thePartRightTipsComeAfterTheOtherIrabTips`, and the dump's "only its first right chip". Both sweeps check only
+that some tip follows. Unlike finding 6, a sheet would show this drift. With only the iʿrāb row wrong, يَنْسَى
+picked manṣūb alone shows `raf-is-the-default` and `select-every-matching-irab`. Under the break it shows only the
+first. A read-only probe (`probe-left-out-first.mjs`, on round 1's two plans) found 1,379 answers that leave out
+the first right state and pick the last. The break takes a shown tip from 136 of them, the words both marfūʿ and
+manṣūb. On the other 1,243 the tip is third, behind `lam-is-jussive…` and `nasb-against-jazm…`. I count it low
+because every part of the row's real test is pinned (breaks 18, 21, 22, 29 and 30 are caught), the break adds a
+condition the row never had, and every such answer still gets a tip, so D34 holds.
+
+**Finding 8 (new) · Low · nothing pins the wrong-state-beside tip on mabnī picked beside a muʿrab word (breaks 35
+and 36).** The tip's last sentence is for this answer: *"Mabnī means none of them, so it is always picked alone."*
+But the dump puts only the first wrong chip beside the right ones, such as manṣūb for a marfūʿ word. None of its 394
+iʿrāb judgements has mabnī beside a muʿrab word's right states. Both sweeps put mabnī there, but they check only that some tip follows, and `mudari-is-murab` always
+does. A sheet would show this drift too. يَنْصُرُ picked marfūʿ and mabnī shows `mudari-is-murab` and
+`one-ending-one-irab`, and under the break only the first. The probe (`probe-mabni-beside.mjs`) found 3,031 such
+answers, and the break takes a shown tip from 1,354 of them. I count it low because the tip that stays,
+`mudari-is-murab`, already says the word is inflected and a state must be picked. That is the same correction.
+
+**The lines that catch all four** (a probe, run and then deleted). In Swift, in `TipTests`:
+
+```swift
+#expect(Tip.fitting(Self.irab(picked: [.nasb], wanted: [.raf, .nasb]), in: card).map(\.id)
+    == ["raf-is-the-default", "select-every-matching-irab"])
+#expect(Tip.fitting(Self.irab(picked: [.raf, .mabni], wanted: [.raf]), in: card).map(\.id)
+    == ["mudari-is-murab", "one-ending-one-irab"])
+```
+
+The first fails under break 34, the second under break 36, and both pass on the tip. In the JS, the smoke's
+`irabTips` gives the same lists on the nāqiṣ pool: `irabTips(naqisPool, ['raf', 'nasb'], ['nasb'])` is
+`raf-is-the-default,select-every-matching-irab`, and `irabTips(naqisPool, ['raf'], ['raf', 'mabni'])` is
+`mudari-is-murab,one-ending-one-irab`. Under break 33 the probe gives the first as `raf-is-the-default`, and under
+break 35 the second as `mudari-is-murab`. Ledger D4 gives these no fourth round, so I named both under *Not
+checked*.
+
+**Checklist items checked this round,** on `ec4d235`: 18–22 (the new doc comments and the smoke's comment are one
+plain line or two, with no history and no decision ids), 24 and 25 (the new expectations sit in `TipTests` and
+`TipTriggerTests`, and each fails without the trigger's `every`, as breaks 27, 28 and 32 show), 26, 27 and 28 (three
+files staged by name, all on the list, no shared file), and 29–31. The card's line counts (`smoke.mjs` 2,259,
+`TipTests.swift` 255, `TipTriggerTests.swift` 246), line references (`smoke.mjs:2131–2171`, `:2161–2170`,
+`TipTests.swift:151`, `:161`, `TipTriggerTests.swift:106–108`) and gate numbers match the tree.
+
+**Not checked by me this round:** breaks 1–26, 29 and 30 at this tip. Since `5829625` only three test files have
+changed, and every test that caught those breaks is still there. Break 15 (`>` as `>=`) changed nothing in rounds 1
+and 2, and the trigger is the same. No tip was looked at on screen, since no
+screen changed and the brief rules out the web preview.
+
+**Where it stands.** This was the last check. Findings 1–6 are fixed. Findings 7 and 8 are open, both low, and named
+under *Not checked*. Nothing high or medium is open. Every break is caught, changes nothing (break 15), or is named
+under *Not checked* (breaks 33–36).
 
 ## Wiring
 
