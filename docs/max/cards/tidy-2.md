@@ -478,6 +478,91 @@ needs a fix round. But four breaks are still uncaught, 3, 7, 11 and 14, and none
 of them, 7 and 14, could be caught by a test. One more round closes it, with two small tests or four card lines
 (findings 8–10).
 
+### Recheck 2, 2026-11-10, on `6dc7063`
+
+**Status.** `git status --short` was empty before the first break and is empty after the last. Each break was put
+back with `git checkout -- <file>`. The probe file I added was deleted. No stash, no commit of a break.
+
+**What changed since recheck 1.** `2381aaa` adds one line to `formIXAsksTheConjugatorForItsName`:
+`#expect(rig.allCalls == ["recognition"])`. It is the one read of `allCalls` that is not `.isEmpty`; the other
+eight are. `6dc7063` changes the card only: the fix round's rows in *Picture*, *Files*, *For this kind of unit*,
+*Choices to veto* and *Proof*, and a *Not checked* that names breaks 3, 7 and 11, each with a reason. It leaves
+*Checker found* alone. Both commits end with the attribution line. The new line sits in the unit's own file, not in
+the shared `ConjugationServiceTests`, so the unit still has one `wiring:` commit.
+
+**Gates, re-run by me on `6dc7063`.** SarfCore: **460 tests in 91 suites passed**, 1 known issue, no warnings.
+SarfQuiz: **451 in 71 suites passed**, 1 known issue, no warnings. App, through `agent-app-test.sh`: **523 tests in
+79 suites passed**, `** TEST SUCCEEDED **`. That build had nothing to compile, because the fix round touched no file
+the app builds. `smoke.mjs`: **502 passed, 0 failed**. `export-content.mjs --check`: up to date.
+`unit-files.sh <worktree> 5e54cc3` lists the same files as before: the card, 32 files in the unit's own commits, and
+`ConjugationServiceTests.swift` in `wiring: tidy-2`. The writer's fix-round logs give the numbers its *Proof* states.
+
+**The four breaks nothing caught, made again.**
+
+| # | break | now |
+|---|---|---|
+| 14 | `Rig.allCalls` always gives `[]` | **caught**: `formIXAsksTheConjugatorForItsName`, at `CitationAndWaznTests.swift:30:9`, with `(rig.allCalls → []) == ["recognition"]` |
+| 3 | `DumpedPlan` keeps only a plan's first verb type | still nothing: all 451 pass. Named under *Not checked*, with its reason |
+| 7 | `stub(_:)` no longer hands `sourceLocation` to `#require` | still nothing: all 460 pass. Named under *Not checked*, with its reason. The test it could have is a row under *Choices to veto* |
+| 11 | `ParseAxisLiveParityTests`' private `DumpedPlan` put back from the base | still nothing: all 451 pass. Named under *Not checked*, with its reason |
+
+**Gate 2, new breaks next to the fixed ones.**
+
+| # | break | caught by |
+|---|---|---|
+| 17 | `allCalls` gathers only sālim's stub (`stubs[.salim]?.calls ?? []`). It is next to finding 9's fix | **nothing**: all 460 pass. The one positive read is a sālim call, so it pins "not always empty", not "every stub's calls". With break 18 in as well, the new line passes, and only `theEngineTriedAnswersItsGroupAndNothingElseChanges` (`WithEngineTests.swift:73`) fails (finding 11) |
+| 18 | the service's `recognitionCitation(_:form:)` asks every conjugator and keeps the root's group's answer, so every answer stays the same | `formIXAsksTheConjugatorForItsName` at `:30:9`, with six `"recognition"`s where it expects one, and `theEngineTriedAnswersItsGroupAndNothingElseChanges`. The sālim stub's own read passes. So the new line sees a call the stub read can't |
+| 19 | `stub(_:)` hands back a fresh `StubConjugator` for a missing group, with no issue. It is next to break 7, which the card names | **nothing**: all 460 pass. With nāqiṣ made unbuilt as well (r6's break 18), the run still fails, with 820 issues. But no issue says `has no stub`, and the citation file's `formVIIIWithATaaSwallowingFirstLetterIsNil`, which asks for nāqiṣ's stub, passes (finding 12) |
+
+**Two probes, deleted after.** I put one test file with two tests in SarfCore's test folder.
+
+- After a mudaaf root's Form IX citation, as `formIXIsNilWhereTheConjugatorHasNoStems` asks it,
+  `#expect(rig.allCalls == ["recognition"])`. It passes on the clean tree and fails under break 17 with
+  `(rig.allCalls → []) == ["recognition"]`.
+- Recheck 1's probe: `try withKnownIssue { _ = try rig.stub(.lafif) } matching: { $0.sourceLocation?.line == line }`.
+  It passes on the clean tree and fails under break 19 with `Known issue was not recorded`.
+
+The logs are in `$TMPDIR/sprint-tidy-2-check4/`: `r14.log`, `r03.log`, `r07.log`, `r11.log`, `n1.log` (break 17),
+`n2.log` (18), `n1n2.log` (17 and 18), `n3.log` (19), `n3b18.log` (19 with nāqiṣ unbuilt), and `probe-clean.log`,
+`probe-n1.log`, `probe-n3.log`, with `core.log`, `quiz.log`, `app.log`, `smoke.log` and `unit-files.txt` for the
+clean gates.
+
+**Each finding, its final state.**
+
+1. **Open, for the owner** (low). Nothing changed. My pick is still keep `dea9ae2`.
+2. **Open, for the owner** (low). Nothing changed. Squash `c8d903b` with `2806257` at merge if every commit has to
+   build.
+3. to 7. As recheck 1 left them: 3 and 4 fixed; 5, 6 and 7 answered. Nothing this round touches them.
+8. **Answered.** The writer took the card line. Break 7 is under *Not checked* with its reason: the brief's test
+   count, and a test that leans on lafīf being unbuilt. The test it declined is a row under *Choices to veto*. Break
+   7, made again, still fails nothing, as the line says. See finding 12.
+9. **Fixed** in `2381aaa`. Break 14 now fails a test, and break 18 shows the line catching a stray call that the
+   stub read misses. See finding 11.
+10. **Fixed** in `6dc7063`. *Not checked* names breaks 3, 7 and 11, each with its reason, and says break 14 is caught.
+    Breaks 3 and 11, made again, still fail nothing, as named.
+
+**New this round.**
+
+11. **Low · item 25.** Break 17: the new read pins only half of `allCalls`. It reads a sālim call, so an `allCalls`
+    that gathers sālim's stub alone passes all 460, and with that in, break 18 gets past the new line. *What it is*
+    says the helper "is pinned", which says more than the test does. One more line pins the rest, in the unit's own
+    file and with no new test: `#expect(rig.allCalls == ["recognition"])` in
+    `formIXIsNilWhereTheConjugatorHasNoStems`, where the mudaaf stub is asked. The first probe shows it catches
+    break 17. Or name break 17 under *Not checked*.
+12. **Low · item 25.** Break 19: no test pins that a missing stub is an issue at all, not only where the issue lands.
+    Break 7's line under *Not checked* says "the issue still fails its test, names the group", but a silent stand-in
+    passes all 460, so that rests on the same untested path. The test the writer declined catches breaks 7 and 19
+    both (the second probe). Either add it, or widen break 7's line to say that no test asks for a missing stub, so
+    neither the issue's line nor the issue itself is pinned.
+
+**Checklist items checked this round:** 19, 20, 21, 24, 25 (gate 2 above), 26–29, 31, and the card against
+`6dc7063`. Nothing else changed.
+
+**Verdict:** not ready to merge yet. Nothing high or medium is open. Findings 1 and 2 wait on you and need no fix
+round. Breaks 17 and 19 fail nothing, and the card doesn't name them. The next round is the third and last (ledger
+D4): one line in `CitationAndWaznTests.swift` and one card line close both. After it, any break still uncaught is
+named under *Not checked* and the unit merges.
+
 ## Wiring
 
 `wiring: tidy-2` (`2806257`) changes one shared file, `ConjugationServiceTests.swift`:
