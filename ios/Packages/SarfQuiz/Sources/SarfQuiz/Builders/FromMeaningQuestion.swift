@@ -66,6 +66,8 @@ func fromMeaningQuestion(about drawn: DrawnWord, in pool: WordPool,
     }
     // A governed muḍāriʿ is named through its particle, so the sentence shows
     // why the ending is what it is.
+    // CHOICE: the particle that forces the mood, behind the marfūʿ check, though
+    // no particle forces the marfūʿ.
     let particle: GoverningParticle? = if let mood = spec.mood, mood != .raf {
         MeaningService.particle(forcing: mood)
     } else {
