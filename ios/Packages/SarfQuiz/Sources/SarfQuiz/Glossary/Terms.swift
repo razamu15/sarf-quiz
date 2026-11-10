@@ -7,7 +7,8 @@ extension Tense {
     /// madi   māḍī     مَاضٍ
     /// ```
     ///
-    /// Used by: the Tables tense row and chart line.
+    /// Used by: the Tables tense row and chart line, the write-the-word pills
+    /// (QuizSpecPrompt.pills).
     public var term: Term {
         switch self {
         case .madi:   return Term("māḍī", "مَاضٍ")
@@ -33,7 +34,8 @@ extension Tense {
 }
 
 extension Voice {
-    /// Used by: the Tables voice row and chart line.
+    /// Used by: the Tables voice row and chart line, the write-the-word pills
+    /// (QuizSpecPrompt.pills).
     public var term: Term {
         switch self {
         case .malum:  return Term("maʿrūf", "مَعْرُوف")
@@ -43,7 +45,8 @@ extension Voice {
 }
 
 extension Mood {
-    /// Used by: the Tables iʿrāb row and chart line.
+    /// Used by: the Tables iʿrāb row and chart line, the write-the-word pills
+    /// (QuizSpecPrompt.pills).
     public var term: Term {
         switch self {
         case .raf:  return Term("marfūʿ", "مَرْفُوع")
@@ -80,7 +83,8 @@ extension PronounSlot {
     /// The two duals of a person share their Arabic (`هُمَا`), and the English tells
     /// them apart.
     ///
-    /// Used by: the Tables rows.
+    /// Used by: the Tables rows, the write-the-word pills (QuizSpecPrompt.pills),
+    /// MeaningService.verbMeaning (the subject of each reading).
     public var term: Term {
         switch self {
         case .p3ms: return Term("he", "هُوَ")

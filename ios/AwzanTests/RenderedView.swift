@@ -11,8 +11,14 @@ import Testing
 ///     let label = try RenderedView(SectionLabel("Tense", mark: .tick))
 ///     #expect(label.contains(Midad.correct))
 ///
-/// Used by: SegmentedRowTests, for the selected segment's shadow;
-/// SectionLabelTests, for the verdict mark; and PillTests, for the pill's height.
+/// Used by: every test that checks what a view draws. The design system's:
+/// AnswerDiffTests, AnswerOptionButtonTests, AnswerSheetTests, AxisGroupTests,
+/// ChartScopeTests, ChipTests, DrillCardTests, ListGroupTests, ListRowTests,
+/// ParadigmGridTests, ParseAxesTests, PillTests, PromptCardTests, QuizBarTests,
+/// QuoteTests, RunningTextTests, ScreenTitleTests, SectionLabelTests,
+/// SegmentedRowTests, SetupBarTests, StatStripTests, TickBoxTests and
+/// TypedAnswerFieldTests. The Quiz screen's: QuizPromptSectionTests. And
+/// `swatch(_:)`, which draws one colour to compare a pixel with.
 @MainActor
 struct RenderedView {
     /// One pixel, each channel 0 to 255, premultiplied by its alpha.

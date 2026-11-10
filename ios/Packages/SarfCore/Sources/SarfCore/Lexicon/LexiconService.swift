@@ -83,7 +83,8 @@ public struct LexiconService: Sendable {
     /// The root with these letters ("كتب"), or nil if there isn't one. Nil can
     /// happen for a root saved in history that has since been removed.
     ///
-    /// Used by: history replay, the Tables screen.
+    /// Used by: history replay, the Tables screen, the quiz prompt's previews and
+    /// tests (QuizPromptPreview, QuizPromptWords), each finding a sample word's root.
     public func root(forKey key: String) -> Root? {
         rootsByKey[key]
     }

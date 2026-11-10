@@ -17,7 +17,7 @@ extension RenderedView {
     ///
     /// Used by: ChartScopeTests, SetupBarTests, StatStripTests, DrillCardTests, QuoteTests
     /// and ListRowTests, to find where a part is drawn, and that a disabled chip shows
-    /// its choice.
+    /// its choice; QuizPromptSectionTests, to see that a section draws its kind's card.
     func difference(from other: RenderedView) throws -> (area: CGFloat, bounds: CGRect?) {
         try #require(size == other.size, "two drawings of different sizes: \(size) and \(other.size)")
         // FUTURE FIX, one pixel scan: `area(of:)`, `bounds(of:)`, `span(of:)` and

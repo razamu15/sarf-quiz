@@ -8,7 +8,9 @@ import SwiftUI
 /// CHOICE: it lives beside PromptCard, the one view that takes it, as ChipLabel lives
 /// beside Chip.
 ///
-/// Used by: PromptCardContent's `spec` and `derivedRequest`, which PromptCard draws as Pills.
+/// Used by: PromptCardContent's `spec` and `derivedRequest`, which PromptCard draws as Pills;
+/// QuizSpecPrompt.pills and QuizDerivedRequestPrompt.pills, which make them; and the
+/// gallery's QuizComponentsBench.
 public struct PromptPill: Equatable, Sendable {
     public let english: String
     public let arabic: String?
@@ -37,8 +39,10 @@ public struct PromptPill: Equatable, Sendable {
 /// CHOICE: it lives beside PromptCard, the one view that takes it, as ChipLabel lives
 /// beside Chip.
 ///
-/// Used by: PromptCard, which switches over every case; PromptCardTests; and the
-/// gallery's QuizComponentsBench.
+/// Used by: PromptCard, which switches over every case; the five Quiz prompt views
+/// (QuizWordPrompt, QuizSpecPrompt, QuizMeaningPrompt, QuizDerivedRequestPrompt,
+/// QuizDerivedWordPrompt), each making its own case in `content`; PromptCardTests; and
+/// the gallery's QuizComponentsBench.
 public enum PromptCardContent: Equatable, Sendable {
     /// A conjugated word to parse, and its gloss.
     case word(text: String, gloss: String)
@@ -62,7 +66,8 @@ public enum PromptCardContent: Equatable, Sendable {
 ///
 /// CHOICE: it lives beside PromptCard, the one view that reads it, as RootTileSize does.
 ///
-/// Used by: PromptCard, and PromptCardTests.
+/// Used by: PromptCard; QuizPromptSection and the five Quiz prompt views, which pass it
+/// on; and PromptCardTests.
 public enum PromptCardSize: CaseIterable, Sendable {
     case full
     case compact
@@ -107,8 +112,9 @@ public enum PromptCardSize: CaseIterable, Sendable {
 ///
 /// The ask under the card is not part of it.
 ///
-/// Used by: the gallery's QuizComponentsBench. Built for the quiz's prompt section, which
-/// turns each question's prompt into a PromptCardContent.
+/// Used by: the five Quiz prompt views (QuizWordPrompt, QuizSpecPrompt, QuizMeaningPrompt,
+/// QuizDerivedRequestPrompt, QuizDerivedWordPrompt), which QuizPromptSection picks
+/// between; PromptCardTests; and the gallery's QuizComponentsBench.
 public struct PromptCard: View {
     private let content: PromptCardContent
     private let size: PromptCardSize
