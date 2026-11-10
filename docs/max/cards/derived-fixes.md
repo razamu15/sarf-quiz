@@ -127,7 +127,7 @@ the Question and Answer skeleton: `Response.choice(selectionRule:options:)`, `Se
 | `SarfQuiz/Tests/SarfQuizTests/DerivedFormQuestionTests.swift` | `wrongFormsOffered` looks over 96 seeds, not 48 | gate 1 |
 | `SarfQuiz/Tests/SarfQuizTests/DerivedQuestionSmokeTests.swift` | the ports of the six new smoke checks | gate 1 |
 | `SarfQuiz/Tests/SarfQuizTests/TipSweepTests.swift` (outside my list, fix round 1) | `everyRightAnswer(to:)`: a one-pick choice answered once per right option; `noTipFollowsEitherParticipleOfMushtaqq` | gate 1 |
-| `web-prototype/test/smoke.mjs` | four checks for D33, two for D39; in fix round 1, the tip sweep's right answers and a count of any graded wrong, مُشْتَقّ swept on its own, and the throw for a choice with no `select` | gate 4 |
+| `web-prototype/test/smoke.mjs` | four checks for D33, two for D39; in fix round 1, the tip sweep's right answers and a count of any graded wrong, مُشْتَقّ swept on its own, and the throw for a choice with no `select`; in fix round 2, two picks or none on مُشْتَقّ grade wrong | gate 4 |
 | `docs/ARCHITECTURE.md` (`wiring: derived-fixes`) | the choice response's `select` | you |
 | `product-spec/screens/02-quiz.md` (the second `wiring: derived-fixes`) | grading reads the declared `select` | you |
 | `docs/max/cards/derived-fixes.md` (new) | this card | you |
@@ -179,31 +179,36 @@ the Question and Answer skeleton: `Response.choice(selectionRule:options:)`, `Se
 
 ## Proof
 
-*After fix round 1, at `wiring: derived-fixes` (the second); logs in `$TMPDIR/sprint-derived-fixes/round-1/`.*
+*After fix round 2, at `derived-fixes — smoke: two picks, or none, on a one-pick choice grade wrong`; logs in
+`$TMPDIR/sprint-derived-fixes/round-2/` (round 1's in `round-1/`).*
 
 - **SarfQuiz:** `swift test`: 701 tests in 107 suites passed, 8 known issues (the quiz cover's stop messages, as at
-  the base). The brief gives 692 at the base. The nine new tests: `eitherOfTwoRightOptionsIsRightInOnePick`,
-  `mushtaqqIsBothParticiples`, `aNounSpeltAsBothParticiples`, `theOrderAMakerDrawsItsNumbersIn`, three in
-  `ShuffledFromTheEndTests`, `eachEntryDrawIsTheJSsQuestion`, and in fix round 1
-  `noTipFollowsEitherParticipleOfMushtaqq`. `everyQuestionIsTheJSs` is now `eachDrawIsTheJSsQuestion`. The parity
-  suite takes about 4 s, down from about 11 s.
+  the base), again after fix round 2, which changed no Swift. The brief gives 692 at the base. The nine new tests:
+  `eitherOfTwoRightOptionsIsRightInOnePick`, `mushtaqqIsBothParticiples`, `aNounSpeltAsBothParticiples`,
+  `theOrderAMakerDrawsItsNumbersIn`, three in `ShuffledFromTheEndTests`, `eachEntryDrawIsTheJSsQuestion`, and in fix
+  round 1 `noTipFollowsEitherParticipleOfMushtaqq`. `everyQuestionIsTheJSs` is now `eachDrawIsTheJSsQuestion`. The
+  parity suite takes about 4 s, down from about 11 s.
 - **SarfCore:** `swift test`: 463 tests in 91 suites passed, 2 known issues, the brief's count. No SarfCore file
   changed.
-- **App:** `ios/tools/agent-app-test.sh` (Awzan Agents), at the last commit: 559 tests in 84 suites passed,
-  `** TEST SUCCEEDED **`, exit 0, the brief's count. Log: `$TMPDIR/sprint-derived-fixes/round-1/app-test.log`.
-- **JS smoke:** `node web-prototype/test/smoke.mjs`: 520 passed, 0 failed (511 at the base, plus 4 and 2, and 3 in
-  fix round 1); v1-parity 112 passed. Two of round 1's three are ported to `TipSweepTests`: "every right answer the
-  sweep gives grades right" is `noTipFollowsARightAnswer`'s first `#expect`, and "either participle of مُشْتَقّ,
-  picked alone, is a right answer with no tip" is `noTipFollowsEitherParticipleOfMushtaqq`. The third, "grade()
-  throws for a choice that declares no pick", has no port: Swift can't make a `Response.choice` without a
+- **App:** `ios/tools/agent-app-test.sh` (Awzan Agents), at the last code commit: 559 tests in 84 suites passed,
+  `** TEST SUCCEEDED **`, exit 0, the brief's count. Log: `$TMPDIR/sprint-derived-fixes/round-2/app-test.log`.
+- **JS smoke:** `node web-prototype/test/smoke.mjs`: 521 passed, 0 failed (511 at the base, plus 4 and 2, 3 in fix
+  round 1, and 1 in fix round 2); v1-parity 112 passed. Fix round 2's check, "one pick for مُشْتَقّ: both
+  participles at once grade wrong, and so does nothing picked", has no Swift port: Swift's `grade()` stops on both
+  before it judges (`checkPickCount`), and `GradingStopTests.twoPicksOnAOnePickQuestionStops` and
+  `aChoiceWithNothingPickedStops` test those stops. Two of round 1's three are ported to `TipSweepTests`: "every
+  right answer the sweep gives grades right" is `noTipFollowsARightAnswer`'s first `#expect`, and "either participle
+  of مُشْتَقّ, picked alone, is a right answer with no tip" is `noTipFollowsEitherParticipleOfMushtaqq`. The third,
+  "grade() throws for a choice that declares no pick", has no port: Swift can't make a `Response.choice` without a
   `SelectionRule`.
-- **Corpus:** `node web-prototype/tools/export-content.mjs --check`: up to date.
-- **Every dump:** `--check` on all nine `web-prototype/tools/dump-*.mjs`: each up to date. The derived dump says: 2
-  plans and 57 give-ups of the widest pool, 107 verbs × 3 kinds: 609 lines, 443 with a question, each drawn 4 times;
-  120 entry draws.
+- **Corpus:** `node web-prototype/tools/export-content.mjs --check`: up to date, in both fix rounds too.
+- **Every dump:** `--check` on all nine `web-prototype/tools/dump-*.mjs`: each up to date, in fix round 2 too. The
+  derived dump says: 2 plans and 57 give-ups of the widest pool, 107 verbs × 3 kinds: 609 lines, 443 with a
+  question, each drawn 4 times; 120 entry draws.
 - **Parity snapshot** (`ARCHITECTURE.md` §10, with `derivedNounMeaning` added to each noun line): the base's
   `web-prototype`, from `git archive 8992601`, and this branch's. 76,616 lines each, zero diff, again after fix
   round 1. Script in `$TMPDIR/sprint-derived-fixes/scripts/`, dumps in `$TMPDIR/sprint-derived-fixes/round-1/`.
+  Fix round 2 changed only `smoke.mjs`, which the snapshot doesn't read, so it was not run again.
 - **The twin (gate 3):** every draw replayed: 609 lines × 4 draws (one for a refusal) and 120 entry draws, each
   using exactly the JS's numbers.
 - **A self-check of thirteen Swift breaks**, each made alone, the grading, choice-rule, derived and shuffle suites
@@ -253,6 +258,16 @@ the Question and Answer skeleton: `Response.choice(selectionRule:options:)`, `Se
 | JB3 | a right answer graded wrong is skipped again, not counted | **nothing**, and nothing should: the count is the sweep's own guard, and with JB1 or JB2 left out no right answer grades wrong. Made with JB1, the مُشْتَقّ check still fails |
 | JB4 | a choice with no `select` judged as one pick (`?? CHOICE_JUDGES.one`; the checker's J2) | smoke: "grade() throws for a choice that declares no pick" |
 | JB5 | a choice with no `select` judged as many picks | the same check |
+
+- **Fix round 2's breaks**, each made alone in `grading.js`'s `CHOICE_JUDGES.one`, smoke run, then put back byte for
+  byte; `git status` showed only the round's own edit after the last. Script
+  `$TMPDIR/sprint-derived-fixes/round-2/scripts/js-breaks.py`, results in `round-2/js-breaks.log`.
+
+| # | break | caught by |
+|---|---|---|
+| N3 | the judge loses its count: `given.every((v) => expected.includes(v))` (the checker's) | smoke: "one pick for مُشْتَقّ: both participles at once grade wrong, and so does nothing picked" |
+| R2a | one pick or none: `given.length <= 1 && …`, so nothing picked grades right | the same check |
+| R2b | one pick or more: `given.length >= 1 && …`, so both participles grade right | the same check |
 
 - **Comments:** each of the thirteen choices has a `CHOICE:` comment where it applies; the ones the code commits left
   out are in `derived-fixes — each choice on the card is named where it applies`, comments only. New doc comments end
