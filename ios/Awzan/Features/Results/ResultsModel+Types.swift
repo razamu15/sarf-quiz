@@ -1,4 +1,4 @@
-// The values the Results model hands its screen: a miss, what was said in it, a vocabulary entry and a way out.
+// The values the Results model hands its screen: a miss, what was said in it and how its sentence reads, a vocabulary entry and a way out.
 
 import SarfCore
 import SarfQuiz
@@ -90,6 +90,23 @@ extension ResultsModel {
         let picked: [AnswerOption]
         /// The right chips, in the order the row showed them.
         let right: [AnswerOption]
+    }
+
+    /// One stretch of a miss card's sentence: the sentence's own words, or an
+    /// answer it names, which the card sets apart.
+    ///
+    ///     You said · ism fāʿil · — it is · ism mafʿūl · .
+    ///     plain      term         plain     term         plain
+    ///
+    /// Used by: Miss.saidSentences, ResultsMissSentence.
+    enum SaidPhrase: Hashable {
+        /// The sentence's own words: `You said `, ` — it is `, ` and `.
+        case plain(String)
+        /// An answer named in English: `she`, `past (māḍī)`. Set in ink and bold.
+        case term(String)
+        /// An answer that is an Arabic word: `لَمْ يَنْصُرْ`. Set in ink, in the
+        /// Arabic face, never bold.
+        case word(String)
     }
 
     /// One word of the session's vocabulary, beside its readings.

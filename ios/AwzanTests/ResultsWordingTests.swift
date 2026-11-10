@@ -1,4 +1,4 @@
-// What Results writes that the glossary doesn't: the setup label for every kind of session, the score, and each way out's button.
+// What Results writes that the glossary doesn't: the setup label for every kind of session, the score, the misses heading, the streak line, and each way out's button.
 
 @testable import SarfQuiz
 import Testing
@@ -34,6 +34,33 @@ struct ResultsWordingTests {
         #expect(model.scoreFraction == "2 / 3")
     }
 
+    /// The misses heading counts the cards in words.
+    @Test func theMissesHeadingCountsInWords() throws {
+        let card = try ResultsAnswers.taNsuruCard()
+        let twoMissed = [ResultsAnswers.parse(card, wrong: [.doer]), ResultsAnswers.parse(card),
+                         ResultsAnswers.parse(card, wrong: [.tense])]
+        let two = ResultsModel(finished: try ResultsAnswers.finishedRun(of: twoMissed, quizType: .identify),
+                               readDayStreak: { 0 })
+        #expect(two.missesHeading == "Two to look at again")
+        let oneMissed = [ResultsAnswers.parse(card, wrong: [.doer])]
+        let one = ResultsModel(finished: try ResultsAnswers.finishedRun(of: oneMissed, quizType: .identify),
+                               readDayStreak: { 0 })
+        #expect(one.missesHeading == "One to look at again")
+    }
+
+    /// The streak line says the days in words, one in the singular; a streak of
+    /// 0, or one that couldn't be read, has no line.
+    @Test func theStreakLineSaysTheDaysInWords() throws {
+        let run = try ResultsAnswers.finishedRun(of: [ResultsAnswers.parse(try ResultsAnswers.taNsuruCard())],
+                                                 quizType: .identify)
+        #expect(ResultsModel(finished: run, readDayStreak: { 5 }).streakLine == "Added to your streak — five days.")
+        #expect(ResultsModel(finished: run, readDayStreak: { 1 }).streakLine == "Added to your streak — one day.")
+        #expect(ResultsModel(finished: run, readDayStreak: { 21 }).streakLine
+                == "Added to your streak — twenty-one days.")
+        #expect(ResultsModel(finished: run, readDayStreak: { 0 }).streakLine == nil)
+        #expect(ResultsModel(finished: run, readDayStreak: { throw StreakReadFailure() }).streakLine == nil)
+    }
+
     /// Drill these again counts what it asks; one miss reads as one.
     @Test func eachWayOutHasItsButton() throws {
         let card = try ResultsAnswers.taNsuruCard()
@@ -43,4 +70,7 @@ struct ResultsWordingTests {
         #expect(ResultsModel.Exit.sameSetupAgain.label == "Same setup again")
         #expect(ResultsModel.Exit.done.label == "Done")
     }
+
+    /// Stands in for a history store that can't be read.
+    private struct StreakReadFailure: Error {}
 }

@@ -30,10 +30,9 @@ extension ResultsModel {
         }
     }
 
-    // CHOICE: anything but one right word option stops the app, and a particle
-    // is joined to its word by one space, as a meaning option prints it.
-    /// The one right option of a choice question whose options are words, with
-    /// its particle before it when one governs it.
+    // CHOICE: anything but one right word option stops the app.
+    /// The one right option of a choice question whose options are words, as
+    /// Results writes it.
     ///
     ///     لَمْ · يُعَلِّمَا   →   لَمْ يُعَلِّمَا
     ///     مُسْتَخْرِج         →   مُسْتَخْرِج
@@ -44,7 +43,20 @@ extension ResultsModel {
         guard right.count == 1, let option = right.first, case .word(let word) = option.key else {
             preconditionFailure("a question that describes its word has one right word option, not \(right.map(\.key))")
         }
-        guard let particle = option.governingParticle else { return word }
+        return writtenWord(word, behind: option.governingParticle)
+    }
+
+    // CHOICE: a particle is joined to its word by one space, as a meaning option
+    // prints it.
+    /// A word option's word as Results writes it, behind the particle that
+    /// governs it, if one does.
+    ///
+    ///     يُعَلِّمَا, لَمْ   →   لَمْ يُعَلِّمَا
+    ///     مُسْتَخْرِج, nil   →   مُسْتَخْرِج
+    ///
+    /// Used by: rightWord(among:), the miss sentences (a word picked or right).
+    nonisolated static func writtenWord(_ word: String, behind particle: String?) -> String {
+        guard let particle else { return word }
         return "\(particle) \(word)"
     }
 }

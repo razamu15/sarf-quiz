@@ -17,7 +17,7 @@ private let nineThirty = Date(timeIntervalSince1970: 1_793_827_800)
 /// holds them.
 ///
 /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests,
-/// ResultsStreakTests.
+/// ResultsStreakTests, ResultsSaidTests.
 @MainActor
 enum ResultsAnswers {
     /// A word of a root in the bundled lexicon, or the test fails.
@@ -73,7 +73,7 @@ enum ResultsAnswers {
     /// تَنْصُرُ on a parse card: present, she or you (m), read both ways.
     ///
     /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests,
-    /// ResultsStreakTests.
+    /// ResultsStreakTests, ResultsSaidTests.
     static func taNsuruCard() throws -> Question {
         try parseCard("تَنْصُرُ", shape: .mudariMalumRaf, slot: .p3fs,
                       readings: ["she helps / will help", "you (m) help / will help"],
@@ -82,7 +82,7 @@ enum ResultsAnswers {
 
     /// مُسْتَخْرَج, which derivative it is: the ism mafʿūl.
     ///
-    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsSaidTests.
     static func whichNounCard(readings: [String] = ["extracted"]) throws -> Question {
         Question(
             category: .derivedKind,
@@ -111,7 +111,7 @@ enum ResultsAnswers {
 
     /// مُسْتَخْرَج, which form it is from: Form X.
     ///
-    /// Used by: ResultsMissTests, ResultsByQuestionTests.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsSaidTests.
     static func whichFormCard() throws -> Question {
         Question(
             category: .derivedForm,
@@ -126,7 +126,7 @@ enum ResultsAnswers {
     /// "he did not help": the right verb behind لَمْ, or with `governed` false,
     /// "he helps", whose right verb stands bare.
     ///
-    /// Used by: ResultsMissTests, ResultsVocabularyTests.
+    /// Used by: ResultsMissTests, ResultsVocabularyTests, ResultsSaidTests.
     static func meaningCard(governed: Bool = true) throws -> Question {
         let mood: Mood = governed ? .jazm : .raf
         let shape = try #require(ChartShape(tense: .mudari, voice: .malum, mood: mood))
@@ -163,7 +163,7 @@ enum ResultsAnswers {
     /// its right chips. A wrong tense picked past; a wrong doer only she.
     ///
     /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests,
-    /// ResultsStreakTests.
+    /// ResultsStreakTests, ResultsSaidTests.
     static func parse(_ question: Question, wrong: Set<ParseAxis> = []) -> Answer {
         guard case .parse(let rows) = question.response else { preconditionFailure("a parse card has rows") }
         let judgements = rows.map { row in
@@ -183,7 +183,7 @@ enum ResultsAnswers {
     /// A choice question answered with `picked`, judged by whether it is the
     /// right option.
     ///
-    /// Used by: choice(_:right:), ResultsMissTests.
+    /// Used by: choice(_:right:), ResultsMissTests, ResultsSaidTests.
     static func choice(_ question: Question, picked: OptionKey) -> Answer {
         guard case .choice(_, let options) = question.response else { preconditionFailure("a choice question") }
         let isCorrect = options.first { $0.key == picked }?.isCorrect == true
@@ -202,7 +202,7 @@ enum ResultsAnswers {
 
     /// Write يَنْصُرَ answered right, or as يَنْصُرُ, whose last vowel is wrong.
     ///
-    /// Used by: ResultsMissTests.
+    /// Used by: ResultsMissTests, ResultsSaidTests.
     static func written(right: Bool) throws -> Answer {
         let given: GivenAnswer = right ? .typed(text: "يَنْصُرَ", divergeAt: nil) : .typed(text: "يَنْصُرُ", divergeAt: 3)
         return Answer(question: try writeCard(), given: given, isCorrect: right, answeredAt: nineThirty)
@@ -214,7 +214,7 @@ enum ResultsAnswers {
     /// is a small one of `quizType`'s: Results reads only its plan's quiz type.
     ///
     /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests,
-    /// ResultsStreakTests.
+    /// ResultsStreakTests, ResultsSaidTests.
     static func finishedRun(of answers: [Answer], quizType: QuizType,
                             as sessionKind: SessionKind = .custom) throws -> QuizRun {
         let last = try #require(answers.last, "a hand-built run has an answer")
