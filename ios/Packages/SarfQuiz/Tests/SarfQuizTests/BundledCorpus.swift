@@ -10,9 +10,9 @@ import Testing
 ///
 /// Used by: DrillPresetPlanParityTests (the dump is of the bundled lexicon).
 ///
-/// FUTURE FIX, one corpus hash reader: PoolParityTests, ParseQuestionParityTests
-/// and DerivedQuestionParityTests each read the hash themselves; they should read
-/// this one.
+/// FUTURE FIX, one corpus hash reader: PoolParityTests, ParseQuestionParityTests,
+/// DerivedQuestionParityTests and FromMeaningQuestionParityTests each read the hash
+/// themselves; they should read this one.
 enum BundledCorpus {
     /// The one field read from golden-corpus.json. Used by: rootsHash().
     private struct CorpusHash: Decodable {
