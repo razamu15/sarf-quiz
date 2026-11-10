@@ -35,6 +35,7 @@ struct CitationTests {
         let rig = try Rig()
         let root = testRoot("مدد", .mudaaf, forms: [.i: true, .ix: true])
         #expect(rig.service.citation(root, form: .ix) == nil)
+        #expect(rig.allCalls == ["recognition"])
     }
 
     @Test func aConjugableFormNeverAsksForStems() throws {
