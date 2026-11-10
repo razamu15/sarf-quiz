@@ -7,10 +7,8 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 Nothing. You answered the Wave 3 questions here on 2026-11-10 (ledger D28–D42). Walkthroughs 1 and 2 happen when you
 have time; nothing waits on them.
 
-**Next, from your answers:** five small fixes go to units: the mabnī sheet (D30), either form right where two spell a
-word alike (D32), either participle right in which-derivative (D33), a tip for a part-right iʿrāb row (D34), and the
-derived twin replaying the JS (D39). With them, a tidy-up of the *Used by* lines and notes the Wave 3 cards left in
-files outside their own.
+**Running, from your answers:** three fix units (Wave 3 fixes below), each in Swift and the JS. A tidy-up of the
+*Used by* lines and notes the Wave 3 cards left in files outside their own comes after the wave.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -101,6 +99,16 @@ Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut 
 Gates on `max` after the ten (2026-11-10): SarfCore 463 tests, SarfQuiz 692, the app 559, JS smoke 511 / 511, the
 corpus and every generated fixture up to date. SarfQuiz's 8 known issues are the cover's stop messages, until S4.13
 writes the bodies.
+
+## Wave 3 fixes · your Wave 3 answers — running since 2026-11-10
+
+Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `max` at `8992601`.
+
+| Unit | Slug | What | State |
+|---|---|---|---|
+| Parse card | `parse-fixes` | a mabnī sheet lists every mood (D30); either form right where two spell a word alike (D32) | running |
+| Derived | `derived-fixes` | either participle right in which-derivative (D33); the twin replays the JS (D39) | running |
+| Tips | `tip-fix` | a tip for a part-right iʿrāb row (D34) | running |
 
 ## Waves 4–5
 
