@@ -1,0 +1,137 @@
+// The setup bar from a real count: the count in its unit, the live kinds or the line to widen, each retired kind with its rule's reason, the lengths, and the length row's reads and taps.
+//
+// The counts and kinds are relevance.js's for the same plans (product-spec/screens/03-practice.md's table, and
+// Fixtures/plan-pools.json in SarfQuiz's tests).
+
+import SarfCore
+import SarfQuiz
+import SwiftUI
+import Testing
+@testable import Awzan
+
+@MainActor
+struct PracticeSetupBarSectionTests {
+    let rig: PracticeRig
+    /// The types the app plays as it ships: mahmūz and lafīf held back.
+    let shipped: [VerbType]
+
+    init() throws {
+        rig = try PracticeRig()
+        shipped = rig.lexicon.availableTypes(gate: ContentGate(mahmuz: false, lafif: false),
+                                             conjugation: rig.conjugation)
+    }
+
+    /// The draft counted as the Practice model counts it.
+    private func counted(_ draft: PlanDraft) -> CountedSetup {
+        rig.counter.count(draft.plan(playableTypes: shipped))
+    }
+
+    @Test func onFirstOpenTheBarAsksThreeRowsOfFourteenHundredWords() {
+        let counted = counted(.firstOpen(length: .fixed(10)))
+        let count = PracticeSetupBarSection.count(of: counted)
+        #expect(count.figure == "≈ 1,400")
+        #expect(count.unit == "words")
+        #expect(PracticeSetupBarSection.asks(counted) == .liveKinds(["Form", "Tense", "Who the doer can be"]))
+        #expect(PracticeSetupBarSection.asks(counted).canStart)
+        #expect(PracticeSetupBarSection.retired(counted.relevance) == [
+            RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
+            RetiredQuestionKind("Voice", reason: "only one voice reachable"),
+        ])
+    }
+
+    /// Majhūl brings the Voice row back, and it leaves the retired lines.
+    @Test func addingMajhulAsksVoice() {
+        var draft = PlanDraft.firstOpen(length: .fixed(10))
+        draft.toggle(Voice.majhul)
+        let counted = counted(draft)
+        #expect(PracticeSetupBarSection.count(of: counted).figure == "≈ 2,548")
+        #expect(PracticeSetupBarSection.asks(counted) == .liveKinds(["Form", "Tense", "Voice", "Who the doer can be"]))
+        #expect(PracticeSetupBarSection.retired(counted.relevance) == [
+            RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
+        ])
+    }
+
+    /// Dropping the māḍī retires Tense too, after Form in the rules' order.
+    @Test func droppingTheMadiRetiresTense() {
+        var draft = PlanDraft.firstOpen(length: .fixed(10))
+        draft.toggle(Tense.madi)
+        let counted = counted(draft)
+        #expect(PracticeSetupBarSection.count(of: counted).figure == "≈ 700")
+        #expect(PracticeSetupBarSection.asks(counted) == .liveKinds(["Form", "Who the doer can be"]))
+        #expect(PracticeSetupBarSection.retired(counted.relevance) == [
+            RetiredQuestionKind("Tense", reason: "only one tense selected"),
+            RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
+            RetiredQuestionKind("Voice", reason: "only one voice reachable"),
+        ])
+    }
+
+    /// Derived nouns count questions, one per noun for each live kind.
+    @Test func derivedNounsCountQuestions() {
+        var draft = PlanDraft.firstOpen(length: .fixed(10))
+        draft.quizType = .derived
+        let counted = counted(draft)
+        let count = PracticeSetupBarSection.count(of: counted)
+        #expect(count.figure == "≈ 423")
+        #expect(count.unit == "questions")
+        #expect(PracticeSetupBarSection.asks(counted)
+            == .liveKinds(["Pick the derivative", "Which derivative it is", "Which form it is from"]))
+        #expect(PracticeSetupBarSection.retired(counted.relevance).isEmpty)
+    }
+
+    /// No tense ticked gives a parse session nothing: the line, every row's reason,
+    /// and Start off.
+    @Test func aSetupWithNoWordSaysNothingAndListsEveryReason() {
+        let counted = counted(.firstOpen(ticking: []))
+        let count = PracticeSetupBarSection.count(of: counted)
+        #expect(count.figure == "Nothing")
+        #expect(count.unit == "in scope")
+        #expect(PracticeSetupBarSection.asks(counted) == .nothing("Nothing — widen the selection"))
+        #expect(!PracticeSetupBarSection.asks(counted).canStart)
+        #expect(PracticeSetupBarSection.retired(counted.relevance) == [
+            RetiredQuestionKind("Form", reason: "only one form selected"),
+            RetiredQuestionKind("Tense", reason: "only one tense selected"),
+            RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
+            RetiredQuestionKind("Voice", reason: "only one voice reachable"),
+            RetiredQuestionKind("Who the doer can be", reason: "only one pronoun reachable"),
+        ])
+    }
+
+    /// Write the word is always live, yet with no tense there is no word to write:
+    /// the bar says Nothing, with no tick, and Start is off.
+    @Test func aSetupWithNoQuestionSaysNothingThoughAKindIsLive() {
+        var draft = PlanDraft.firstOpen(ticking: [])
+        draft.quizType = .produce
+        let counted = counted(draft)
+        #expect(counted.relevance.liveCategories == [.produce])
+        #expect(PracticeSetupBarSection.count(of: counted).figure == "Nothing")
+        #expect(PracticeSetupBarSection.asks(counted) == .nothing("Nothing — widen the selection"))
+        #expect(!PracticeSetupBarSection.asks(counted).canStart)
+    }
+
+    @Test func theLengthsAreFiveTenTwentyAndEndless() {
+        let lengths = PracticeSetupBarSection.lengths
+        #expect(lengths.map(\.value) == [.fixed(5), .fixed(10), .fixed(20), .endless])
+        #expect(lengths.map(\.english) == ["5", "10", "20", "∞"])
+        #expect(lengths.allSatisfy { $0.arabic == nil && $0.isEnabled })
+    }
+
+    /// The length row shows the draft's length, and a tap chooses the one tapped.
+    @Test func theLengthRowReadsTheDraftAndChoosesTheTap() {
+        let chosen = TapRecorder<QuizPlan.Length>()
+        var draft = PlanDraft.firstOpen(length: .fixed(10))
+        draft.length = .fixed(20)
+        let length = PracticeSetupBarSection.length(draft, choose: chosen.record)
+        #expect(length.wrappedValue == .fixed(20))
+        length.wrappedValue = .endless
+        length.wrappedValue = .fixed(5)
+        #expect(chosen.values == [.endless, .fixed(5)])
+    }
+
+    /// Through the model: a tap on the length row changes the draft's length.
+    @Test func aLengthTapReachesTheDraft() async {
+        let model = rig.model(recount: rig.counter.recount)
+        PracticeSetupBarSection.length(model.draft, choose: model.choose).wrappedValue = .endless
+        #expect(model.draft.length == .endless)
+        #expect(await HeldRecount.ended(model.runningRecount))
+    }
+}
