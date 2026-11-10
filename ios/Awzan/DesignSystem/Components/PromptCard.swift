@@ -9,7 +9,8 @@ import SwiftUI
 /// beside Chip.
 ///
 /// Used by: PromptCardContent's `spec` and `derivedRequest`, which PromptCard draws as Pills;
-/// QuizSpecPrompt.pills and QuizDerivedRequestPrompt.pills, which make them; and the
+/// QuizSpecPrompt.pills and QuizDerivedRequestPrompt.pills, which make them; PromptCardTests,
+/// QuizSpecPromptTests, QuizDerivedRequestPromptTests and QuizPromptSectionTests; and the
 /// gallery's QuizComponentsBench.
 public struct PromptPill: Equatable, Sendable {
     public let english: String
@@ -41,8 +42,8 @@ public struct PromptPill: Equatable, Sendable {
 ///
 /// Used by: PromptCard, which switches over every case; the five Quiz prompt views
 /// (QuizWordPrompt, QuizSpecPrompt, QuizMeaningPrompt, QuizDerivedRequestPrompt,
-/// QuizDerivedWordPrompt), each making its own case in `content`; PromptCardTests; and
-/// the gallery's QuizComponentsBench.
+/// QuizDerivedWordPrompt), each making its own case in `content`; PromptCardTests and
+/// QuizPromptSectionTests; and the gallery's QuizComponentsBench.
 public enum PromptCardContent: Equatable, Sendable {
     /// A conjugated word to parse, and its gloss.
     case word(text: String, gloss: String)
@@ -67,7 +68,8 @@ public enum PromptCardContent: Equatable, Sendable {
 /// CHOICE: it lives beside PromptCard, the one view that reads it, as RootTileSize does.
 ///
 /// Used by: PromptCard; QuizPromptSection and the five Quiz prompt views, which pass it
-/// on; and PromptCardTests.
+/// on; QuizPromptPreview, which draws every size; PromptCardTests and QuizPromptSectionTests;
+/// and the gallery's QuizComponentsBench.
 public enum PromptCardSize: CaseIterable, Sendable {
     case full
     case compact
@@ -114,7 +116,7 @@ public enum PromptCardSize: CaseIterable, Sendable {
 ///
 /// Used by: the five Quiz prompt views (QuizWordPrompt, QuizSpecPrompt, QuizMeaningPrompt,
 /// QuizDerivedRequestPrompt, QuizDerivedWordPrompt), which QuizPromptSection picks
-/// between; PromptCardTests; and the gallery's QuizComponentsBench.
+/// between; PromptCardTests and QuizPromptSectionTests; and the gallery's QuizComponentsBench.
 public struct PromptCard: View {
     private let content: PromptCardContent
     private let size: PromptCardSize
