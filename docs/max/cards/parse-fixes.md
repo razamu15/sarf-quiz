@@ -364,6 +364,75 @@ gone; `git grep` finds them only in older cards and the skeleton page, finding 9
 1); 29 (the exit test is under `#if os(macOS)`); 30 (both fixtures through their scripts); 31. Not applicable: 8, 9, 13,
 15, 32.
 
+### Round 1 recheck, at `951ac0a`
+
+*Written by the checker after fix round 1.* The fix round is `003a1e3`, `5888adf`, `c75f953`, `e0845e9` and the card,
+`951ac0a`. `e0845e9` changes comments only: no `+` or `-` line in it is code. `git status --short` was empty before the
+first break, empty after each of the 12 below (the scripts check it), and empty before this section was written.
+Nothing in the code was changed.
+
+**Verdict:** ready to merge once the owner rules on *Needs the owner* 1, as before. Nothing high or medium is open:
+finding 1 is answered, the owner's ruling being a decision rather than a defect. Findings 2–5, 7, 8 and 10 are fixed,
+and 6 and 9 are answered. The two breaks nothing caught (J4, J12) now fail a smoke check. One new low finding (11) is a
+gap at the base, on a line the unit did not touch.
+
+#### Final state of each finding
+
+| # | sev | state | note |
+|---|---|---|---|
+| 1 | medium | answered | *Needs the owner* 1 now names all four files, and the Files table marks `ParseRows.swift` outside the list. The reason holds. `git merge-tree` at `951ac0a` gives the same result: with `u/derived-fixes` (`9c94638`) it conflicts in `Grading.swift`, `GradingTests.swift` and `grading.js`; with `u/tip-fix` (`ec4d235`), only in `tips.json`. What stays open is the owner's ruling on (a). |
+| 2 | low | fixed | A `CHOICE:` now sits where choices 2, 3, 4, 5, 7, 8 and 9 apply, in Swift and in the JS, at the lines the card's *where* column gives (`ParseReadings.swift:64`, `:66`; `ParseQuestion.swift:70`; `ParseAxisRule+Row.swift:37`; `parse-axes.js:92`; `grading.js:47`; `parse.js:97`, `:100`, `:120`; `ParseQuestionPropertyTests.swift:28`; `ParseRows.swift:31`; `smoke.mjs:2113`; `dump-tips.mjs:148`). |
+| 3 | low | fixed | J4 re-made: smoke fails "a parse row that declares neither pick throws, rather than be judged one way or the other" (`c75f953`). |
+| 4 | low | fixed | J12 re-made: smoke fails "with no iʿrāb row a mabnī muḍāriʿ keeps its drawn chart's reading" (`5888adf`). |
+| 5 | low | fixed | `readingSpec()` now throws on an iʿrāb row that offers no mood, as Swift stops (`003a1e3`). Break F5, the throw dropped, fails smoke "a mabnī muḍāriʿ on an iʿrāb row that offers no mood throws". |
+| 6 | low | answered | `2b0f8da` stays whole, since a fix round adds commits. *Needs the owner* 1 now says what its grading half is, file by file. That matches `git show 2b0f8da`: `grading.js` and smoke's two grading checks are the grading half. `parse-axes.js` and the other smoke checks are the rule, and the one-chip answer in `dump-tips.mjs` stays under any ruling (choice 9). |
+| 7 | low | fixed | `grading.js`'s header now says the kinds grade "by a match on value keys (a parse card row by row, by the pick each row declares)". `matches`' doc says it is the rule for a choice and a many-pick row, and points to `ROW_JUDGES` for one pick. Both are true. |
+| 8 | low | fixed | `readingSpec()` has `Used by: parseQuestion(), for the sheet's meaning.` |
+| 9 | low | answered | *Needs the owner* 3 now names `question-builders.md:291` with a sentence to put there. It is a shared doc, so it stays for the owner. |
+| 10 | low | fixed | `dump-tips.mjs:148` says "a one-pick row". |
+| 11 | low | open, new | Break N1 below fails nothing: in `grade()`'s parse branch, a row left blank (`given[row.axis] ?? []`) judged as its right chips (`?? row.correct`). The same break passes all 511 smoke checks on the base's archive, so the gap is older than this unit, and the line is not in its diff. Swift stops on a blank row (D13) and has an exit test for it. A smoke check that a blank row grades wrong belongs with whoever next touches `grading.js`, such as the `PICK_JUDGES` merge (*Needs the owner* 2). It doesn't hold this unit. |
+
+#### Breaks
+
+The JS breaks ran smoke, then the parse and tips dumps' `--check`. The Swift breaks ran the whole SarfQuiz suite. Each
+was put back with `git checkout -- <file>`, and the status was checked empty. Scripts, break texts and logs are in
+`/var/folders/73/p0sv8n114w3czqth95rrxp9h0000gn/T/sprint-parse-fixes/recheck1/`.
+
+Re-made, the breaks the first pass found uncaught, and the one finding 5 asked for:
+
+| # | break | caught by |
+|---|---|---|
+| J4 | `ROW_JUDGES[row.select] ?? matches`, the throw dropped | smoke "a parse row that declares neither pick throws, rather than be judged one way or the other" |
+| J12 | choice 1 undone: with no iʿrāb row a mabnī present leads in rafʿ | smoke "with no iʿrāb row a mabnī muḍāriʿ keeps its drawn chart's reading" |
+| F5 | `readingSpec()`'s throw on a row offering no mood dropped | smoke "a mabnī muḍāriʿ on an iʿrāb row that offers no mood throws" |
+| J8 | `readingSpec()` drops `spec.tense !== 'mudari'` | nothing, and still nothing can: a past's or a command's iʿrāb row always offers moods, so the new throw isn't reached, and `verbMeaning` reads no mood for them. An equivalent change, not a missing test |
+| J9 | `dump-tips.mjs` answers a one-pick row with its last right chip | nothing, and still nothing can: either right chip grades right and draws no tip. An equivalent change, not a missing test |
+
+New, one part over from the fixed ones:
+
+| # | break | caught by |
+|---|---|---|
+| N1 | next to J4, `judgeRow()`'s input: a blank parse row is judged as its right chips (`given[row.axis] ?? row.correct`) | **nothing**, at the base as well (finding 11) |
+| N2 | next to J12, `readingSpec()`'s guard: the mabnī condition dropped, so every present on a card asking its iʿrāb reads in the first offered mood | smoke "a muʿrab muḍāriʿ still reads and names its own mood"; the parse dump's `--check` |
+| N3 | next to choice 4's `CHOICE:`: the Form row's `correctKeys` counts every form the root has, not the card's (`Object.keys(drawn.spec.root.forms)`) | smoke "only the forms the card offers count: with I and II, يُكْتَبُ is Form I alone"; the parse dump's `--check` |
+| N4 | next to choice 2's new `CHOICE:`, in Swift: the parse line names the drawn mood when no iʿrāb row is asked | `aMabniPresentIsMabniOnItsLineWithNoIrabRow`, `everyDrawnWordGetsTheJSsCard` |
+| N5 | the same in the JS's `explain()` | the parse dump's `--check` (the *first open* plan's 12 مَبْنِيّ lines). No smoke check, but the dump's `--check` runs at every merge |
+| N6 | next to choice 3's new `CHOICE:`: a mabnī present reads only the mood that leads (`moods.append(first)`) | `aMabniPresentReadsInEveryMoodItsChipNames`, `aMabniPresentLeadsInTheFirstMoodItsRowOffers`, `aMabniPresentIsMabniOnItsLineAndReadsInEveryMood`, `aMabniPresentInTwoFormsReadsEveryFormInEveryMood`, `everyRightChipIsRead` |
+| N7 | next to the `.one` judge's `isSubset`: `checkPickCount` no longer stops two picks on a one-pick row, so I and IV together would pass as right | `twoPicksOnAOnePickRowStops`, `twoPicksOnAOnePickQuestionStops` |
+
+#### Gates, re-run by me at `951ac0a`, before the first break
+
+- **SarfQuiz:** 703 tests in 106 suites passed, 8 known issues.
+- **SarfCore:** 463 tests in 91 suites passed, 2 known issues.
+- **App:** `ios/tools/agent-app-test.sh` on Awzan Agents: 559 tests in 84 suites passed, `** TEST SUCCEEDED **`,
+  exit 0.
+- **JS smoke:** 526 passed, 0 failed. The base's archive gives 511. Archives of the fix round's commits give 524
+  (`003a1e3`), 525 (`5888adf`), 526 (`c75f953`) and 526 (`e0845e9`), as the card says.
+- **Corpus:** `export-content.mjs --check` is up to date (`sha256:893a17…`). **All nine dumps' `--check`:** up to date.
+- **Parity snapshot:** the base's archive and the worktree, 76,616 lines each, sorted, `diff` prints nothing.
+- **Gate 6:** `unit-files.sh` lists the same 20 files in the unit's own commits and 3 in `wiring: parse-fixes`. The fix
+  round added no file. The line counts and line numbers in *Files* match the worktree.
+
 ## Wiring
 
 `wiring: parse-fixes` changes three shared files.
