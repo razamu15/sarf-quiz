@@ -1,7 +1,10 @@
 // Where each verb group's words come from.
 
 /// How a verb group gets its words.
-enum EngineBacking: Hashable, Sendable {
+///
+/// Used by: engineBacking(for:), ConjugationService (checks its engines against
+/// it), load, and the app's debug page, which shows each group's.
+public enum EngineBacking: Hashable, Sendable {
     /// Built by the group's own engine.
     case engine
     /// Looked up in the exported corpus (golden-corpus.json).
@@ -20,8 +23,9 @@ enum EngineBacking: Hashable, Sendable {
 ///
 /// A switch with no default, so a new group can't be left out.
 ///
-/// Used by: ConjugationService (checks its engines against this), load.
-func engineBacking(for group: VerbTypeGroup) -> EngineBacking {
+/// Used by: ConjugationService (checks its engines against this), load, and the
+/// app's debug page (MoreDebugModel.verbTypeRows), which shows each group's.
+public func engineBacking(for group: VerbTypeGroup) -> EngineBacking {
     switch group {
     case .salim:   return .engine
     case .mahmuz:  return .engine

@@ -44,6 +44,10 @@ final class AppModel {
     /// open; the draft starts at the default quiz length of launch.
     let practice: PracticeModel
 
+    /// The More tab's Your data: how much history is stored, and deleting it.
+    /// It lasts as long as the app is open.
+    let moreHistory: MoreHistoryModel
+
     /// The tab on screen. It lasts as long as the app is open.
     var selectedTab: AppTab = .home
 
@@ -59,9 +63,12 @@ final class AppModel {
         self.historyContainer = historyContainer
         let history = HistoryService(context: historyContainer.mainContext)
         self.history = history
-        stats = StatsService(context: historyContainer.mainContext, calendar: .current)
+        let stats = StatsService(context: historyContainer.mainContext, calendar: .current)
+        self.stats = stats
         quizRunStarter = QuizRunStarter(makeRecorder: { HistoryRecorder(history: history) },
                                         random: SystemRandomNumberGenerator(), now: Date.init)
+        moreHistory = MoreHistoryModel(countStoredAnswers: stats.storedAnswerCount,
+                                       deleteAllHistory: history.deleteAllHistory)
         tables = TablesModel(lexicon: lexicon, conjugation: conjugation) {
             Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation)
         }

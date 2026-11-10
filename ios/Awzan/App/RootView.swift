@@ -33,7 +33,7 @@ struct RootView: View {
     private func screen(for tab: AppTab) -> some View {
         switch tab {
         case .tables: TablesScreen(model: model.tables)
-        case .more: MoreScreen(model: model.more)
+        case .more: MoreScreen(model: model.more, history: model.moreHistory)
         case .home, .practice: EmptyTab(title: tab.title)
         }
     }

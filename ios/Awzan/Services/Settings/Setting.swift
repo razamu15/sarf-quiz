@@ -56,7 +56,8 @@ extension Bool: SettingChoice {
 /// different kinds of value can sit in one list, and a screen can show and
 /// change them without knowing their types.
 ///
-/// Used by: Settings.entries, and the More tab, which lists the `user` ones.
+/// Used by: Settings.entries, the More tab, which lists the `user` ones, and its
+/// debug page, which lists the `dev` ones.
 protocol SettingEntry: Sendable {
     var id: SettingID { get }
     var audience: SettingAudience { get }
