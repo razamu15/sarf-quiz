@@ -22,8 +22,8 @@ import SarfQuiz
 /// It never ends the session. End quiz, Quit and See results go to the quiz cover,
 /// which ends the run.
 ///
-/// Used by: QuizModelTests and the other QuizModel tests. Built for the Quiz screen,
-/// which makes one from its run, once, and keeps it in @State.
+/// Used by: the Quiz screen, which makes one from its run, once, and keeps it in
+/// @State; AppModelOpenQuizTests; QuizModelTests and the other QuizModel tests.
 @MainActor @Observable
 final class QuizModel {
     /// The session on screen. The model reads it and calls its intents; it never

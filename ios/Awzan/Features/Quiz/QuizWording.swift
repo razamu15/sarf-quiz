@@ -42,8 +42,8 @@ extension WordSpec {
 ///     divergesAt(3)                                             It diverges at letter 4.
 ///
 /// Used by: QuizModel (the bar, the dropped rows, the answer sheet, the chart's
-/// label), QuizCopyTests. Its button and alert words are built for the Quiz screen's
-/// bar, its Quit alert, Check, the sheet and the Full table peek.
+/// label); the Quiz screen and its sections (the bar, the Quit alert, Check, the
+/// sheet, the typed field and the Full table peek); QuizCopyTests.
 enum QuizCopy {
     // MARK: The bar
 
@@ -58,24 +58,24 @@ enum QuizCopy {
 
     /// The small button on an endless run's bar.
     ///
-    /// Used by: QuizCopyTests. Built for the Quiz screen's bar.
+    /// Used by: QuizBarSection, QuizCopyTests.
     static let endQuiz = "End quiz"
 
     // CHOICE: one word for ✕ and the alert's destructive button, as both say the
     // same thing: leave the quiz.
     /// What VoiceOver says for the bar's ✕, and the Quit alert's button that quits.
     ///
-    /// Used by: QuizCopyTests. Built for the Quiz screen's bar and its Quit alert.
+    /// Used by: QuizBarSection, the Quiz screen's Quit alert, QuizCopyTests.
     static let quit = "Quit"
 
     /// The alert ✕ shows once something is answered.
     ///
-    /// Used by: QuizCopyTests. Built for the Quiz screen's Quit alert.
+    /// Used by: the Quiz screen's Quit alert, QuizCopyTests.
     static let quitAlertTitle = "Quit this quiz?"
 
     /// The Quit alert's button that stays in the quiz.
     ///
-    /// Used by: QuizCopyTests. Built for the Quiz screen's Quit alert.
+    /// Used by: the Quiz screen's Quit alert, QuizCopyTests.
     static let cancel = "Cancel"
 
     /// Why a parse row the session dropped is not asked, after the row's name:
@@ -88,7 +88,7 @@ enum QuizCopy {
 
     /// The button that grades a parse card, a typed word or a many-pick choice.
     ///
-    /// Used by: QuizCopyTests. Built for the Quiz screen's Check.
+    /// Used by: the Quiz screen's Check, QuizCopyTests.
     static let check = "Check"
 
     // MARK: The answer sheet
@@ -135,12 +135,12 @@ enum QuizCopy {
 
     /// The label of the typed word in a typed miss.
     ///
-    /// Used by: QuizCopyTests. Built for the Quiz screen's diff.
+    /// Used by: QuizAnswerSheetSection, for the diff; QuizCopyTests.
     static let typedLabel = "You wrote"
 
     /// The label of the right word in a typed miss.
     ///
-    /// Used by: QuizCopyTests. Built for the Quiz screen's diff.
+    /// Used by: QuizAnswerSheetSection, for the diff; QuizCopyTests.
     static let expectedLabel = "Correct"
 
     // FUTURE FIX, the diff names the marks: when the two letters differ in one ḥaraka
@@ -158,7 +158,7 @@ enum QuizCopy {
 
     /// The small button in the sheet's head that opens the chart.
     ///
-    /// Used by: QuizCopyTests. Built for the Quiz screen's sheet.
+    /// Used by: QuizAnswerSheetSection, QuizCopyTests.
     static let fullTable = "Full table"
 
     /// The sheet's button while another question follows.

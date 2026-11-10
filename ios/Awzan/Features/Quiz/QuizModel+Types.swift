@@ -40,12 +40,12 @@ extension QuizModel {
 
         /// The row's name, as Practice's setup bar names it: `Voice`.
         ///
-        /// Used by: QuizModelBarTests. Built for the Quiz screen's line under the bar.
+        /// Used by: QuizBarSection, for the line under the bar; QuizModelBarTests.
         var label: String { JudgementCategory(axis).label }
 
         /// Why it is not asked: `no word fits every row`.
         ///
-        /// Used by: QuizModelBarTests. Built for the Quiz screen's line under the bar.
+        /// Used by: QuizBarSection, for the line under the bar; QuizModelBarTests.
         var reason: String { QuizCopy.droppedRowReason }
     }
 
@@ -116,8 +116,8 @@ extension QuizModel {
 
         /// The ✓ or ✕ at the row's label once checked; nil before.
         ///
-        /// Used by: QuizModelTests, QuizModelAnswerAreaTests. Built for the Quiz
-        /// screen's row labels.
+        /// Used by: QuizParseAnswers, for each row's label; QuizModelTests,
+        /// QuizModelAnswerAreaTests.
         var verdict: VerdictMark? {
             isCorrect.map { $0 ? .tick : .cross }
         }
@@ -189,17 +189,18 @@ extension QuizModel {
 
         /// ✓ or ✕.
         ///
-        /// Used by: QuizModelTests, QuizModelSheetTests. Built for the sheet's verdict.
+        /// Used by: QuizAnswerSheetSection, for the verdict; QuizModelTests, QuizModelSheetTests.
         var verdict: VerdictMark { isCorrect ? .tick : .cross }
 
         /// `Correct` or `Not quite`.
         ///
-        /// Used by: QuizModelTests, QuizModelSheetTests. Built for the sheet's verdict.
+        /// Used by: QuizAnswerSheetSection, for the verdict; the Quiz screen, which
+        /// announces it; QuizModelTests, QuizModelSheetTests.
         var verdictWord: String { isCorrect ? QuizCopy.correct : QuizCopy.notQuite }
 
         /// `Continue`, or `See results` on the last question.
         ///
-        /// Used by: QuizModelTests, QuizModelSheetTests. Built for the sheet's button.
+        /// Used by: QuizAnswerSheetSection, for Continue; QuizModelTests, QuizModelSheetTests.
         var continueLabel: String {
             switch continueStep {
             case .nextQuestion: return QuizCopy.continueToNextQuestion

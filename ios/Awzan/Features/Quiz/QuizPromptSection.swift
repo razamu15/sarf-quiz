@@ -21,8 +21,8 @@ import SwiftUI
 ///     derivedRequest(اِسْتَمَدَّ, …)    QuizDerivedRequestPrompt: pills from the word spec
 ///     derivedWord(اِسْتِظْلَال, …)      QuizDerivedWordPrompt
 ///
-/// Used by: QuizPromptSectionTests. Built for the Quiz screen, which draws it above
-/// the ask.
+/// Used by: the Quiz screen, which draws it above the ask and pins it once checked;
+/// QuizPromptSectionTests.
 struct QuizPromptSection: View {
     let prompt: Prompt
     /// The word the question is about.
