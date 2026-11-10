@@ -133,6 +133,7 @@ extension VerbForm {
         }
     }
 
+    // CHOICE: each name is typed out, not built from the saved id as "Form \(rawValue)".
     /// A form named by its numeral, in English only.
     ///
     ///     ii   Form II
