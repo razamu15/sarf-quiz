@@ -67,7 +67,17 @@ extension QuizCover {
     ///
     /// Used by: the Quiz screen (See results on the last question, End quiz).
     public func finish() {
-        preconditionFailure("written in S4.12–4.13")
+        guard case .quiz(let run) = page else { preconditionFailure("finish() is for the quiz page") }
+        if !run.isEndless, run.answers.count < run.questions.count {
+            preconditionFailure("finish() with a question left in a run of a set length")
+        }
+        run.end()
+        // A session with nothing answered has no Results to show.
+        if run.answers.isEmpty {
+            closeCover()
+        } else {
+            page = .results(run)
+        }
     }
 
     /// Ends the run and closes the cover, without Results. The answers given
@@ -76,14 +86,17 @@ extension QuizCover {
     /// Used by: the Quiz screen's ✕, once Quit is confirmed or when nothing was
     /// answered.
     public func quit() {
-        preconditionFailure("written in S4.12–4.13")
+        guard case .quiz(let run) = page else { preconditionFailure("quit() is for the quiz page") }
+        run.end()
+        closeCover()
     }
 
     /// Closes the cover from Results. The run ended when Results appeared.
     ///
     /// Used by: Results' Done.
     public func close() {
-        preconditionFailure("written in S4.12–4.13")
+        guard case .results = page else { preconditionFailure("close() is for Results") }
+        closeCover()
     }
 
     /// Starts a fresh draw from the finished run's pool, saved as a replay, and
@@ -93,7 +106,10 @@ extension QuizCover {
     ///
     /// Used by: Results' Same setup again.
     public func sameSetupAgain() -> Bool {
-        preconditionFailure("written in S4.12–4.13")
+        guard case .results(let run) = page else { preconditionFailure("sameSetupAgain() is for Results") }
+        guard let replay = starter.start(drawingFrom: run.pool, as: .replay) else { return false }
+        page = .quiz(replay)
+        return true
     }
 
     // CHOICE: Results hands in the misses it lists, so what counts as a miss is
@@ -103,6 +119,8 @@ extension QuizCover {
     ///
     /// Used by: Results' Drill these N again.
     public func drillAgain(_ misses: [Question]) {
-        preconditionFailure("written in S4.12–4.13")
+        guard case .results(let run) = page else { preconditionFailure("drillAgain(_:) is for Results") }
+        guard !misses.isEmpty else { preconditionFailure("drillAgain(_:) with no misses") }
+        page = .quiz(starter.start(asking: misses, from: run.pool))
     }
 }

@@ -6,17 +6,12 @@ import Testing
 // The iOS simulator has no exit tests, so these run only under `swift test` on the Mac.
 #if os(macOS)
 
-// FUTURE FIX, the stop messages: every intent's body is still a stub, which stops
-// with its own message, so each message check is a known issue. Take the wrapper
-// off once the bodies are written; left on, it fails, as the issue is gone.
 /// Expects a process the test stopped to have said `message` as it stopped.
 ///
 /// Used by: the tests below.
 private func expectStopped(saying message: String, in result: ExitTest.Result?,
                            sourceLocation: SourceLocation = #_sourceLocation) {
-    withKnownIssue("the intent's body is still a stub") {
-        #expect(standardError(result).contains(message), sourceLocation: sourceLocation)
-    }
+    #expect(standardError(result).contains(message), sourceLocation: sourceLocation)
 }
 
 @Suite("The quiz cover stops on an intent it can't do")

@@ -33,8 +33,8 @@ struct QuizRunStarterTests {
         #expect(kept.next() == seven.next())
     }
 
-    /// The cover's start for Drill these again, by name and type. The closure is made and never called,
-    /// because the body stops until it is written. The app's start is pinned in CoverPublicAccessTests.
+    /// The cover's start for Drill these again, by name and type. The closure is made and never called;
+    /// QuizRunStarterStartTests calls it. The app's start is pinned in CoverPublicAccessTests.
     @Test func theCoverStartsARunOfGivenQuestions() {
         let _: @MainActor (QuizRunStarter, [Question], WordPool) -> QuizRun = { $0.start(asking: $1, from: $2) }
     }

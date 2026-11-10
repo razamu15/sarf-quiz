@@ -45,7 +45,9 @@ extension QuizRunStarter {
     /// QuizCover.sameSetupAgain.
     @MainActor
     public func start(drawingFrom pool: WordPool, as sessionKind: SessionKind) -> QuizRun? {
-        preconditionFailure("written in S4.12–4.13")
+        // Read into a local first: Swift opens the existential for the run's generic start only from a local.
+        let random = self.random
+        return QuizRun.start(drawingFrom: pool, as: sessionKind, recorder: makeRecorder(), random: random, now: now)
     }
 
     /// A run of these questions, asked exactly as they were, with a recorder of
@@ -54,6 +56,6 @@ extension QuizRunStarter {
     /// Used by: QuizCover.drillAgain.
     @MainActor
     func start(asking questions: [Question], from pool: WordPool) -> QuizRun {
-        preconditionFailure("written in S4.12–4.13")
+        QuizRun.start(asking: questions, from: pool, recorder: makeRecorder(), now: now)
     }
 }

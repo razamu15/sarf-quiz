@@ -27,8 +27,8 @@ struct CoverPublicAccessTests {
     }
 
     /// The five intents the screens call and the start the app model calls, by name and type. Each closure
-    /// is made and never called, because every body stops until it is written. A renamed intent, a changed
-    /// label, a lost answer, or a start that can't answer nil stops this building.
+    /// is made and never called; QuizCoverFlowTests calls them. A renamed intent, a changed label, a lost
+    /// answer, or a start that can't answer nil stops this building.
     @Test func theAppCallsTheIntentsAndTheStart() {
         let _: @MainActor (QuizCover) -> Void = { $0.finish() }
         let _: @MainActor (QuizCover) -> Void = { $0.quit() }
