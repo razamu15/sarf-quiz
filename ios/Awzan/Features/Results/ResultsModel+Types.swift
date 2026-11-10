@@ -1,0 +1,112 @@
+// The values the Results model hands its screen: a miss, what was said in it, a vocabulary entry and a way out.
+
+import SarfCore
+import SarfQuiz
+
+extension ResultsModel {
+    /// One wrong answer, as its miss card shows it: the word, its readings, what
+    /// was said, and the tip that says why.
+    ///
+    ///     تَنْصُرُ   “she helps / will help” · “you (m) help / will help”
+    ///     parse: the doer row, picked [she], right [she, you (m)]
+    ///     tip taa-serves-hiya-and-anta · has a chart
+    ///
+    /// Used by: ResultsModel.misses, the miss cards.
+    struct Miss: Hashable {
+        /// The word the question was about, as Results writes it: لَمْ يُعَلِّمَا
+        /// for a meaning question.
+        let word: String
+
+        /// Every English reading of the word, in the question's order. Empty when
+        /// it has none, as some derived nouns don't.
+        let readings: [String]
+
+        let whatWasSaid: WhatWasSaid
+
+        /// The first tip the answer sheet showed under this answer. Nil when no
+        /// tip fits.
+        let tip: Tip?
+
+        /// Which word the question was about: the chart *See the table* opens,
+        /// and the cell in it.
+        let wordSpec: WordSpec
+
+        /// Whether *See the table* has a chart to open: a conjugated word has one,
+        /// a derived noun has none.
+        ///
+        /// Used by: the miss cards (the link is drawn only when there is one).
+        var hasChart: Bool {
+            switch wordSpec.position {
+            case .chartCell:   return true
+            case .derivedNoun: return false
+            }
+        }
+    }
+
+    // CHOICE: the options themselves, not their labels: the glossary names a key,
+    // and a meaning option keeps its particle apart.
+    /// What the student gave in a miss, beside what was right, one case for each
+    /// way of answering.
+    ///
+    ///     choice   picked [ism fāʿil] · right [ism mafʿūl]
+    ///     typed    يَنْصُ, differing from the fourth letter
+    ///     parse    only the rows that went wrong: doer, picked [she] · right [she, you (m)]
+    ///
+    /// Used by: Miss, the miss cards ("You said …", "You wrote …").
+    enum WhatWasSaid: Hashable {
+        /// The options picked and the right ones, each in the order shown.
+        case choice(picked: [AnswerOption], right: [AnswerOption])
+
+        /// The word as typed, and where it first differs from the accepted word:
+        /// the index of a letter with its marks.
+        case typed(text: String, divergeAt: Int?)
+
+        /// The rows answered wrong, in card order. The rows answered right are not
+        /// here: they are not why the card is a miss.
+        case parse(rowsMissed: [MissedRow])
+    }
+
+    /// One parse row answered wrong: the chips picked, and the right ones.
+    ///
+    ///     doer   picked [she]   right [she, you (m)]
+    ///
+    /// Used by: WhatWasSaid.parse, the miss cards (one line per row).
+    struct MissedRow: Hashable {
+        let axis: ParseAxis
+        /// The chips picked, in the order the row showed them. Empty when none was.
+        let picked: [AnswerOption]
+        /// The right chips, in the order the row showed them.
+        let right: [AnswerOption]
+    }
+
+    /// One word of the session's vocabulary, beside its readings.
+    ///
+    ///     شَرِبَتْ   “she drank”
+    ///     لَمْ يُعَلِّمَا   “they two (m) did not teach”
+    ///
+    /// Used by: ResultsModel.vocabulary, the vocabulary section.
+    struct VocabularyEntry: Hashable {
+        let word: String
+        /// Never empty: a word with no reading has no entry.
+        let readings: [String]
+    }
+
+    // CHOICE: the model lists which ways out are open and what each hands the
+    // quiz cover. It starts no run: the cover starts both new rounds.
+    /// One way to leave Results. Same setup again starts from the run's own pool,
+    /// so it carries nothing.
+    ///
+    ///     drillTheMisses   the questions missed, in the order asked   Drill these 2 again
+    ///     sameSetupAgain                                              Same setup again
+    ///     done                                                        Done
+    ///
+    /// Used by: ResultsModel.exits, the buttons, the quiz cover (each one's intent).
+    enum Exit: Hashable {
+        /// Ask every question missed again, exactly as it was asked.
+        case drillTheMisses([Question])
+        /// The same plan, a fresh draw.
+        case sameSetupAgain
+        /// Close the quiz.
+        case done
+    }
+}
