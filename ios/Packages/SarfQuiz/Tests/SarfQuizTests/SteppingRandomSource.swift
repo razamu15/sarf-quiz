@@ -8,7 +8,7 @@
 /// A source that steps through a fixed sequence: the same numbers on every run.
 ///
 /// Used by: QuizRunTests, QuestionSourceTests, QuestionStreamTests (each makes a
-/// stream with it).
+/// stream with it), QuestionStreamNextTests (a new stream draws from it).
 struct SteppingRandomSource: RandomSource {
     var state: UInt64 = 0
 

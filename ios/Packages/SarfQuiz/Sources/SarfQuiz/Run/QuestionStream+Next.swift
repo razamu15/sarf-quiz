@@ -1,0 +1,64 @@
+// Drawing a session's next question: one not asked lately, with a parse row dropped when no word fits them all.
+
+extension QuestionStream {
+    /// A stream that has asked nothing and dropped nothing.
+    ///
+    /// Used by: QuizRun's drawing start.
+    init(random: some RandomSource) {
+        self.init(droppedForSession: [], recentQuestions: [], random: random)
+    }
+
+    /// The next question from the pool that is not one of the last 30, or nil
+    /// when the pool is dry. It may drop a parse row for the session.
+    ///
+    ///     first-open pool   →   تَنْصُرُ, then كَتَبْنَا, …   no card showing a word one of the 30 before showed
+    ///     no word fits Voice and the doer together   →   250 draws find none, Voice is dropped, and drawing goes on
+    ///
+    /// Used by: QuizRun's drawing start (a set length), QuizRun.check() (an endless run's next).
+    mutating func next(from pool: WordPool) -> Question? {
+        var failures = 0
+        // Whether every failure so far found no question at all, and none was a repeat.
+        var everyFailureFoundNoQuestion = true
+        while failures < Self.failuresBeforeGivingUp {
+            let relevance = Relevance(of: pool, droppedForSession: droppedForSession)
+            guard let question = QuestionDispatch.question(from: pool, asking: relevance, using: &random) else {
+                failures += 1
+                continue
+            }
+            let recent = RecentQuestion(question)
+            if recentQuestions.contains(recent) {
+                failures += 1
+                everyFailureFoundNoQuestion = false
+                continue
+            }
+            recentQuestions.append(recent)
+            if recentQuestions.count > Self.recentQuestionLimit { recentQuestions.removeFirst() }
+            return question
+        }
+        // Repeats mean the pool is dry. A draw that kept finding no word may find one asking a row less.
+        guard everyFailureFoundNoQuestion, let row = rowToDrop(from: pool) else { return nil }
+        droppedForSession.insert(row)
+        return next(from: pool)
+    }
+
+    /// The first live parse row, in card order, whose draw requirement left out
+    /// lets a word through. Nil when no one row's does, or the session asks no
+    /// parse card.
+    ///
+    ///     live form · tense · voice · doer, no word with both requirements
+    ///       without Voice's: a word   →   voice
+    ///
+    /// Used by: next(from:), after 250 draws in a row found no word.
+    private mutating func rowToDrop(from pool: WordPool) -> ParseAxis? {
+        guard case .parseCard(let live, _) = Relevance(of: pool, droppedForSession: droppedForSession) else {
+            return nil
+        }
+        for row in live {
+            // A row with no requirement narrows no draw, so leaving it out lets no word through.
+            guard row.drawRequirement != nil else { continue }
+            let othersRequirements = live.filter { $0.axis != row.axis }.compactMap(\.drawRequirement)
+            if pool.draw(meeting: othersRequirements, using: &random) != nil { return row.axis }
+        }
+        return nil
+    }
+}
