@@ -767,6 +767,18 @@ check(availableCharts(qala, 'I').length === 9,
   const nasarna = cardFor('madi', null, '3fp');
   check(nasarna.feedback.meaning === 'they (f, 3+) helped' && !nasarna.feedback.explanation.includes('مَبْنِيّ'),
     'nothing changes for the māḍī: its line names no iʿrāb');
+  // With one mood the iʿrāb row is retired and no chip names the others, so
+  // يَنْصُرْنَ in a naṣb-only quiz keeps its drawn chart's reading.
+  const nasbOnly = poolOf({
+    quizType: 'identify', tenses: ['mudari'], voices: ['malum'],
+    moods: ['nasb'], forms: ['I'], types: ['salim'],
+  });
+  const nasbLive = relevance(nasbOnly).live;
+  const nasbSpec = { root: byRoot('نصر'), formId: 'I', tense: 'mudari', voice: 'malum', mood: 'nasb' };
+  const yansurnaNasbOnly = parseQuestion(
+    { ...nasbOnly, draw: () => ({ spec: nasbSpec, slot: '3fp', word: conjugateSpec(nasbSpec, '3fp') }) }, nasbLive);
+  check(!nasbLive.some((a) => a.id === 'mood') && yansurnaNasbOnly.feedback.meaning === 'they (f, 3+) will not help',
+    `with no iʿrāb row a mabnī muḍāriʿ keeps its drawn chart's reading — ${yansurnaNasbOnly.feedback.meaning}`);
   // The row is asked only of a pool with two moods, so one offering no mood is a bug.
   const mabniAlone = { ...moodAxis, options: (pool) => moodAxis.options(pool).filter((o) => o.valueKey === 'mabni') };
   const spec = { root: byRoot('نصر'), formId: 'I', tense: 'mudari', voice: 'malum', mood: 'raf' };
