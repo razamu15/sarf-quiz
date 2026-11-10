@@ -72,17 +72,35 @@ marked "after" make theirs from the unit they wait for.
 Gates on `max` (2026-11-07): SarfCore 460 tests, SarfQuiz 451, the app 523, JS smoke 502 / 502, the corpus and
 every generated fixture up to date. Every verb type but lafīf comes from its own engine.
 
-## Waves 3–5
+## Wave 3 · Builders and the run — running since 2026-11-09
 
+Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `max` at `5e54cc3`. Units marked
+"after" make theirs from the unit they wait for; dispatch and the run merge all four builders into theirs.
+
+| Unit | Slug | What | Waits for | State |
+|---|---|---|---|---|
+| Skeleton: quiz cover | `skeleton-cover` | the app's first full-screen cover (S4.13): who opens it, what it holds, how it closes | — | running |
+| S4.2 | `s4-2` | the produce builder | — | running |
+| S4.3 | `s4-3` | the from-meaning builder | — | running |
+| S4.4 | `s4-4` | the derived builder | — | running |
+| S4.5 | `s4-5` | the parse builder (D9) | — | running |
+| S4.6–4.7 | `s4-6-4-7` | dispatch and the quiz run; the repeat key on the word shown (D10) | S4.2–4.5 | after the builders |
+| S4.9 | `s4-9` | the drills behind Home | S4.6–4.7 | after the run |
+| S4.10 | `s4-10` | the Quiz model | S4.6–4.7 | after the run |
+| S7.2 | `s7-2` | the history service, hooked to the run | S4.6–4.7 | after the run |
+| S6.1 | `s6-1` | the Results model | S7.2 | after S7.2 |
+| S5.2–5.3 | `s5-2-5-3` | the live recount and the Practice model (D12) | — | running |
+| S5.4–5.5 | `s5-4-5-5` | the Practice sections and the setup bar (D15) | S5.2–5.3 | after S5.2–5.3 |
+| R3b | `r3b` | the yāʾ-seat hamza, in the JS and Swift (D17) | — | running |
+| S2 fix | `s2-d13` | grading stops on an answer the screen can't make (D13) | — | running |
+| Tidy | `tidy-2` | the comment and test-helper lows left on the Wave 1 and 2 cards | — | running |
+
+## Waves 4–5
 
 | Unit | Wave | What |
 |---|---|---|
-| S4.2 · S4.3 · S4.4 · S4.5 | 3 | the four question builders |
-| S5.2–5.3 · S5.4–5.5 | 3 | live recount, the Practice model, its sections |
-| S4.6–4.7 · S4.9 · S4.10 | 3 | dispatch and the quiz run, drills, the Quiz model |
-| S7.2 · S6.1 | 3 | the history service, the Results model |
 | S4.12–4.13 · S6.2–6.3 · S5.6 · S7.4–7.5 · S8b | 4 | the screens |
-| Fixes · R7-JS · R7-Swift · the doc pass | 5 | play it, fix it; lafīf if there is time and you type the charts |
+| Fixes · R7-JS · R7-Swift · the doc pass | 5 | play it, fix it; lafīf (one chip, D19) if there is time and you type the charts |
 
 ## Skeletons
 
@@ -94,7 +112,7 @@ every generated fixture up to date. Every verb type but lafīf comes from its ow
 | Question-builder shape | end of Wave 2 | S4.2–4.5 | answered (D8–D12) |
 | Quiz run | end of Wave 2 | S4.6–4.7 | answered (D8–D12) |
 | Live recount | end of Wave 2 | S5.2–5.3 | answered (D8–D12) |
-| Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | — |
+| Quiz cover | end of Wave 3 | S4.12–4.13, S5.6, S6.2–6.3, S7.4–7.5 | `skeleton-cover`, being written |
 
 ## Walkthroughs
 

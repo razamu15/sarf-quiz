@@ -15,6 +15,9 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 - **Doc edits:** the spec's chip-order line; the Form V count in `KNOWN_CONJUGATION_ERRORS.md` (42, not 28);
   muḍāʿaf's noun copies are now an accepted trade-off.
 - **`main` moved to `max`**, at your word. The walkthroughs come later.
+- **Wave 3 started:** fifteen units. The four builders, then dispatch and the run, then drills, the Quiz model,
+  history and Results; the live recount, the Practice model and its sections; the hamza fix, grading's stops, a
+  tidy-up, and the quiz-cover skeleton for you to read.
 
 ## 2026-11-07 (evening) — Wave 2 into `max`
 
