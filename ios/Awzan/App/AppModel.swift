@@ -23,6 +23,10 @@ final class AppModel {
     /// The tab on screen. It lasts as long as the app is open.
     var selectedTab: AppTab = .home
 
+    /// The quiz cover over the tabs, or nil when none is up. `openQuiz` puts
+    /// one up; the cover takes itself down, at Done or Quit.
+    var quizCover: QuizCover?
+
     private init(settings: Settings, lexicon: LexiconService, conjugation: ConjugationService) {
         self.settings = settings
         self.lexicon = lexicon
