@@ -215,12 +215,13 @@ listed here. Fix round 2 adds no choice: its two pins and its `Used by:` line fo
 
 ## Checker found
 
-*By the checker. First pass at `36ccb62`, recheck 1 at `0b798ed`, both 2026-11-10. I changed no code. Everything
-below is reported, not fixed.*
+*By the checker. First pass at `36ccb62`, recheck 1 at `0b798ed`, recheck 2 at `065d981`, all 2026-11-10. I
+changed no code. Everything below is reported, not fixed.*
 
-**Now, after recheck 1: not ready to merge.** Findings 1–5 are fixed and 6 is answered, so nothing high or medium is
-open. But two of the recheck's new breaks pass every test, and *Not checked* doesn't name them (findings 7 and 8).
-Finding 9 is a low. The recheck is at the end of this section.
+**Now, after recheck 2: not ready to merge.** Findings 1–5 and 7–9 are fixed, and 6 is answered. Nothing high or
+medium is open. But two of recheck 2's three new breaks pass every test, and *Not checked* doesn't name them
+(findings 10 and 11, both low). Each needs one test, or one line under *Not checked*. The next fix round is the third
+and last (D4). Recheck 2 is at the end of this section.
 
 **Status before the first break:** `git status --short` was empty. It was empty after every batch of breaks, and
 before this commit.
@@ -231,17 +232,19 @@ quiz-run page is untouched, as the brief says: changing it is s4-6-4-7's job.
 
 ### Findings
 
-| # | finding | severity | state after recheck 1 |
-|---|---|---|---|
-| 1 | D23: the cover's three types are not yet in `SarfQuiz/Cover` | **high** | fixed |
-| 2 | gate 2: no test pins the intents', the starts' or `openQuiz`'s signatures; breaks 14–16 pass | medium | fixed |
-| 3 | the `closeCover` `CHOICE:` has no row under *Choices to veto* and no decision on the page | low | fixed |
-| 4 | sections a and d disagree on question 5 | low | fixed |
-| 5 | `QuizCoverSamples`' `CHOICE:` depends on build order: "before the starts are written" | low | fixed |
-| 6 | a page commit lands after the `wiring:` commit | low | answered |
-| 7 | recheck 1, gate 2: the drawing start's pin passes a start that never answers nil (break N1) | low | open |
-| 8 | recheck 1, gate 2: nothing pins `quizCover`'s setter (break N3) | low | open |
-| 9 | recheck 1, checklist 19: `starterKeepingNothing()`'s `Used by:` names a suite that doesn't call it | low | open |
+| # | finding | severity | after recheck 1 | after recheck 2 |
+|---|---|---|---|---|
+| 1 | D23: the cover's three types are not yet in `SarfQuiz/Cover` | **high** | fixed | fixed |
+| 2 | gate 2: no test pins the intents', the starts' or `openQuiz`'s signatures; breaks 14–16 pass | medium | fixed | fixed |
+| 3 | the `closeCover` `CHOICE:` has no row under *Choices to veto* and no decision on the page | low | fixed | fixed |
+| 4 | sections a and d disagree on question 5 | low | fixed | fixed |
+| 5 | `QuizCoverSamples`' `CHOICE:` depends on build order: "before the starts are written" | low | fixed | fixed |
+| 6 | a page commit lands after the `wiring:` commit | low | answered | answered |
+| 7 | recheck 1, gate 2: the drawing start's pin passes a start that never answers nil (break N1) | low | open | fixed |
+| 8 | recheck 1, gate 2: nothing pins `quizCover`'s setter (break N3) | low | open | fixed |
+| 9 | recheck 1, checklist 19: `starterKeepingNothing()`'s `Used by:` names a suite that doesn't call it | low | open | fixed |
+| 10 | recheck 2, gate 2: nothing pins that a cover always has a run (break B1) | low | — | open |
+| 11 | recheck 2, gate 2: nothing pins that `quizCover` is observed (break B3) | low | — | open |
 
 **1. High: D23: the cover's three types are not yet in `SarfQuiz/Cover`.** D23 (2026-11-09) says
 `QuizCover`, `QuizCoverPage` and `QuizRunStarter` go in `SarfQuiz/Cover/`, with their tests in SarfQuiz's tests and
@@ -472,6 +475,83 @@ Commits `e9d6297` to `5a4109f`, then this card. I changed none of the checker's 
 - Writer: 9 fixed in `5017c0f`. `starterKeepingNothing()`'s `Used by:` is `QuizCoverTests` and the two covers. I read
   the file's other eight `Used by:` lines against their callers, and each is right.
 - `5a4109f` says in the page's section c what the two new pins catch.
+
+### Recheck 2, by the checker
+
+*At `065d981`, 2026-11-10. I changed no code. Scratch: `$TMPDIR/sprint-skeleton-cover/checker/recheck2/`, with
+`quiz-breaks.py`, `app-breaks.py`, a log for each break, and `obsprobe/`.*
+
+**Status:** `git status --short` was empty before the first break, after each batch, and before this commit. HEAD
+stayed at `065d981`.
+
+**Recheck 1's findings, each with its final state**
+
+| # | final state | what I checked |
+|---|---|---|
+| 7 | fixed | I made N1 again in the worktree. The build stops at `CoverPublicAccessTests.swift:36`: "initializer for conditional binding must have Optional type, not 'QuizRun'". The unbroken tree builds, so the pin isn't too tight. |
+| 8 | fixed | I made N3 again in the worktree, through `agent-app-test.sh -only-testing:AwzanTests/AppModelQuizTests`. The build stops at `AppModelQuizTests.swift:31`: "cannot assign to property: 'quizCover' setter is inaccessible". |
+| 9 | fixed | `starterKeepingNothing()`'s `Used by:` is now `QuizCoverTests` and the two covers, which are its only callers. I also checked the file's other eight `Used by:` lines against a grep of every `QuizCoverSamples.` call. Each one is right. |
+
+**10. Low: gate 2, break B1.** This is finding 7's gap, on the cover's run instead of the start. Make
+`QuizCover.run` answer `QuizRun?` and everything still builds: Swift turns `page.run` into an optional without being
+asked. All 19 tests pass, with the 7 known issues. Every test reads the run with `===`, and `===` takes optionals on
+both sides (`CoverPublicAccessTests.swift:20–21`, `QuizCoverTests.swift:36`, `:49`, `QuizCoverPageTests.swift:12–13`).
+But a cover always has a run. Row 6 of section a ("which run is on screen?") is answered by `run`, and a run that might
+be missing breaks checklist 1. A plain-typed binding pins it: `let read: QuizRun = cover.run` in
+`theAppMakesACoverAndReadsIt`, and the same for `cover.page.run`. B2 below shows what Swift says when an optional
+reaches a plain `QuizRun`. The other way to settle it is one line under *Not checked*.
+
+**11. Low: gate 2, break B3.** This is finding 8's gap, one step on. Finding 8 pinned `quizCover`'s setter for
+`RootView`'s binding. The binding also needs the field to be observed. Mark it `@ObservationIgnored` and the app
+builds, and `AppModelQuizTests` passes 3 of 3. Section e puts the cover up through
+`.fullScreenCover(item: $model.quizCover)`, so with that break `openQuiz` would set a cover that never shows. The app
+already has a test of this kind: `AppModelTests.aChangeToTheListIsSeenByWhoeverReadIt`, a `withObservationTracking`
+with a `Mutex`. The same test would work here: read `app.quizCover`, set it to nil, and expect the change to be seen.
+I checked this in a scratch file, `obsprobe/main.swift`, with an `@Observable` class holding an optional class field.
+Setting it from nil to nil reaches the observer. With `@ObservationIgnored`, it doesn't. The other way to settle it is
+one line under *Not checked*.
+
+**Gate 2, recheck 2: 5 breaks, one at a time, each put back.** The SarfQuiz breaks ran through `swift test --filter
+"QuizCover|QuizRunStarter|CoverPublicAccess"`. The app breaks ran through `agent-app-test.sh
+-only-testing:AwzanTests/AppModelQuizTests` on the agents' simulator. After each break, the file was written back from
+`git show HEAD:` and checked with `cmp`.
+
+| # | break | caught by |
+|---|---|---|
+| N1 | `start(drawingFrom:as:)` answers `QuizRun`, never nil (recheck 1's, made again) | build: `CoverPublicAccessTests.swift:36` |
+| N3 | `quizCover`'s setter made private (recheck 1's, made again) | build: `AppModelQuizTests.swift:31` |
+| B1 | `QuizCover.run` answers `QuizRun?` | **nothing**: 19 of 19 pass, with the 7 known issues (finding 10) |
+| B2 | `start(asking:from:)` answers `QuizRun?`, so Drill these again might get no run | build: `QuizRunStarterTests.swift:39`, "value of optional type 'QuizRun?' must be unwrapped to a value of type 'QuizRun'" |
+| B3 | `quizCover` marked `@ObservationIgnored` | **nothing**: 3 of 3 pass (finding 11) |
+
+B1 and B2 are one step on from finding 7, where Swift's quiet optionals sit on the two other reads of a run: the
+cover's run and the asking start. B3 is one step on from finding 8.
+
+**The gates, re-run at `065d981`**
+
+- **App:** `agent-app-test.sh`: **526 tests in 80 suites passed**, `** TEST SUCCEEDED **`, as the card says. The one
+  compiler warning is the base's, `ChartPickersSection.swift:43`, compiled again after the breaks touched
+  `AppModel.swift`. The other two `warning:` lines are `appintentsmetadataprocessor`'s.
+- **SarfQuiz:** **470 tests in 76 suites passed, with 8 known issues**. No `warning:` lines.
+- **SarfCore:** 460 tests in 91 suites passed, with 1 known issue.
+- **JS, not touched:** `smoke.mjs` 502 passed, 0 failed. `export-content.mjs --check` says up to date.
+- **Gate 6:** `unit-files.sh <worktree> 5e54cc3` lists the same files as at recheck 1, and only `AppModel.swift`
+  under `wiring:`. The net diff is still 14 files. Fix round 2 touched only `CoverPublicAccessTests`,
+  `AppModelQuizTests`, `QuizCoverSamples`, the page and the card.
+- **The card against the diff:** these all match: the test counts in *Files* (3 in `AppModelQuizTests`, 2 in
+  `CoverPublicAccessTests`), the build-stop lines under *Proof*, and "no new choice". No `CHOICE:` line was added. Every
+  fix-round commit ends with the `Co-Authored-By` line.
+
+**Checklist items checked:** 18 (the new first line of `AppModelQuizTests`), 19 (finding 9), 20 and 21 (the new doc
+comments, and the one inline line about the `guard let`), 22, 24, 25 (findings 10 and 11), 27, 28, 31. Item 29: my app
+runs were on the agents' simulator.
+
+**Not checked:** I did not build each fix-round commit on its own. I only ran B1 on `QuizCover.run`. If
+`QuizCoverPage.run` were also made optional, the same `===` reads would let it through, so the pin in finding 10 should
+bind both. The observation probe is a Mac file with its own class, not `AppModel`.
+
+**To merge:** findings 10 and 11 each need one test, or one line under *Not checked*. This is the last fix round. After
+it, D4 says an uncaught break is named under *Not checked* and the unit merges.
 
 ## Wiring
 
