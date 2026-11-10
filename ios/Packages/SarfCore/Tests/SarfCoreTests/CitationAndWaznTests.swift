@@ -26,7 +26,7 @@ struct CitationTests {
     @Test func formIXAsksTheConjugatorForItsName() throws {
         let rig = try Rig(recognition: [.salim: "اِحْمَرَّ يَحْمَرُّ"])
         #expect(rig.service.citation(katab, form: .ix) == "اِحْمَرَّ يَحْمَرُّ")
-        #expect(rig.stub(.salim).calls == ["recognition"])
+        #expect(try rig.stub(.salim).calls == ["recognition"])
     }
 
     /// Only the sālim conjugator has Form IX stems.
@@ -39,14 +39,14 @@ struct CitationTests {
     @Test func aConjugableFormNeverAsksForStems() throws {
         let rig = try Rig(recognition: [.salim: "unused"])
         _ = rig.service.citation(katab, form: .i)
-        #expect(!rig.stub(.salim).calls.contains("recognition"))
+        #expect(try !rig.stub(.salim).calls.contains("recognition"))
     }
 
     /// دعو in Form VIII has no chart yet, and Form VIII is not a recognition form.
     @Test func formVIIIWithATaaSwallowingFirstLetterIsNil() throws {
         let rig = try Rig(recognition: [.naqis: "unused"])
         #expect(rig.service.citation(daa, form: .viii) == nil)
-        #expect(!rig.stub(.naqis).calls.contains("recognition"))
+        #expect(try !rig.stub(.naqis).calls.contains("recognition"))
     }
 
     @Test func aTypeWithNoEngineHasNone() throws {
@@ -98,14 +98,14 @@ struct WaznTests {
     @Test func goToTheSalimConjugatorOnTheReferenceRoot() throws {
         let word = rig.service.waznOf(form: .x, shape: Shapes.mudariActiveRaf, slot: .p3ms, bab: nil)
         #expect(word == "salim:X:mudari:malum:3ms")
-        let used = try #require(rig.stub(.salim).lastSpec)
+        let used = try #require(try rig.stub(.salim).lastSpec)
         #expect(used.root.key == "فعل")
         #expect(used.form == .x)
     }
 
     @Test func formIPassesTheBabOn() throws {
         _ = rig.service.waznOf(form: .i, shape: Shapes.madiActive, slot: .p3ms, bab: .ai)
-        #expect(try #require(rig.stub(.salim).lastSpec).root.bab(for: .i) == .ai)
+        #expect(try #require(try rig.stub(.salim).lastSpec).root.bab(for: .i) == .ai)
     }
 
     /// The same checks apply: Form VII has no passive.

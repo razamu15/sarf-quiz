@@ -2,6 +2,7 @@
 // stand-ins, and small roots made in code.
 
 import Foundation
+import Testing
 @testable import SarfCore
 
 /// Answers with a marker word that says who answered, and records what it was
@@ -75,7 +76,14 @@ struct Rig {
         service = try ConjugationService(conjugators: stubs)
     }
 
-    func stub(_ group: VerbTypeGroup) -> StubConjugator { stubs[group]! }
+    /// The stub standing in for a group's engine. A group with no stub (its backing
+    /// is `.unbuilt`) fails the test that asks, naming the group, and the run goes on.
+    ///
+    /// Used by: CitationAndWaznTests and ConjugationServiceTests, to see which
+    /// conjugator a call reached and what it was asked.
+    func stub(_ group: VerbTypeGroup) throws -> StubConjugator {
+        try #require(stubs[group], "\(group) has no stub: its backing is .unbuilt")
+    }
 
     /// Every call made to any stub.
     var allCalls: [String] { stubs.values.flatMap(\.calls) }
