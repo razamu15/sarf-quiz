@@ -146,6 +146,137 @@ break of them was run.
 
 ## Checker found
 
+*By the checker, first pass at `36ccb62`, 2026-11-10. I changed no code. Everything below is reported, not fixed.*
+
+**Status before the first break:** `git status --short` was empty. It was empty after every batch of breaks, and
+before this commit.
+
+**Verdict: not ready to merge.** The owner's D23 move has not been made yet (finding 1). Besides that there is one
+medium (three breaks no test catches) and four lows. D21, D22 and D24–D27 are what is built. The quiz-run page is
+untouched, as the brief says: changing it is s4-6-4-7's job.
+
+### Findings
+
+| # | finding | severity | state |
+|---|---|---|---|
+| 1 | D23: the cover's three types are not yet in `SarfQuiz/Cover` | **high** | open |
+| 2 | gate 2: no test pins the intents', the starts' or `openQuiz`'s signatures; breaks 14–16 pass | medium | open |
+| 3 | the `closeCover` `CHOICE:` has no row under *Choices to veto* and no decision on the page | low | open |
+| 4 | sections a and d disagree on question 5 | low | open |
+| 5 | `QuizCoverSamples`' `CHOICE:` depends on build order: "before the starts are written" | low | open |
+| 6 | a page commit lands after the `wiring:` commit | low | open |
+
+**1. High: D23: the cover's three types are not yet in `SarfQuiz/Cover`.** D23 (2026-11-09) says
+`QuizCover`, `QuizCoverPage` and `QuizRunStarter` go in `SarfQuiz/Cover/`, with their tests in SarfQuiz's tests and
+a Mac-only exit test for each stop, as `QuizRun`'s stops have. Only `AppModel.quizCover` and `openQuiz` stay in the
+app. Today all three types are in `ios/Awzan/Features/Quiz/`, and `QuizCoverTests`, `QuizCoverPageTests`,
+`QuizRunStarterTests` and `QuizCoverSamples` are in `ios/AwzanTests/`. Where they sit now also breaks checklist 12.
+Neither type is an `XModel`, yet `QuizCover` calls SarfQuiz (`run.end()`), and so does `QuizRunStarter`
+(`QuizRun.start`). The move fixes that. The types already import only `Foundation`, `Observation` and `SarfQuiz`, so
+SarfQuiz still imports no SwiftUI. Text that still describes the app folder:
+- the page's header (`:5`, `:12`), section c (`:140`), section e (`:240–241`, "can't be tested there"), and decision 8;
+- the card's *Needs the owner* 3, *Files*, *Choices to veto* row 8, and *Leaves for later*.
+
+Section e names seven stops in the cover's intents. Each needs its exit test: `finish()` on Results; `finish()` with a
+question of a set length unanswered; `quit()` on Results; `close()` on the quiz; `sameSetupAgain()` and
+`drillAgain(_:)` on the quiz; and `drillAgain([])`. One stop, `openQuiz` with a cover already up, stays in the app
+after the move, so it still has no exit test. The page should say so, and the card should name it under *Not
+checked*.
+
+**2. Medium: gate 2. Breaks 14, 15 and 16 pass every test.** The tests read every stored field by name. Nothing
+names an intent or a start. I renamed `finish()` to `endQuiz()`, relabelled `openQuiz(drawingFrom:as:)` to
+`openQuiz(_:kind:)`, and took the `Bool` off `sameSetupAgain()`. Each time the app built and all 9 tests passed. These
+signatures are the skeleton's contract: decision 15 names them, D27 is the owner's ruling on that `Bool`, and S4.13,
+S5.6, S6.3 and S7.5 are written against them. A test can pin a signature without running its stub, through a
+closure it makes and never calls. In a scratch package, `let _: (Cover) -> Bool = { $0.sameSetupAgain() }` builds.
+After a rename the build stops with *"value of type 'Cover' has no member …"*. One test, for the five intents, the
+two starts and `openQuiz`, would catch all three breaks.
+
+**3. Low: checklist 22. The `closeCover` choice has no row.** `QuizCover.swift:33` has `CHOICE: the owner hands in
+how to take the cover down`. *Choices to veto* has no row for it, and section f has no decision with alternatives.
+Section c and section e each mention the closure in passing. The alternatives:
+- The cover holds `unowned let app: AppModel` and sets `app.quizCover = nil`. D23 rules this out, because SarfQuiz
+  can't see `AppModel`.
+- The cover's screen calls SwiftUI's `dismiss`, which sets the binding to nil with the run still going. Section e
+  rules this out.
+- The cover sets an `isClosed` flag that `AppModel` watches.
+
+After the move, the closure is the only one of these that works. One row should say so.
+
+**4. Low: question 5.** Section a answers it with "`finish()` closes the session before Results shows". Section d
+lists 5 among "Questions 3, 5, 12, 13, 21 and 24 [that] need no field". Either move 5 to `finish()`'s row in d, or
+mark it "not here" in a.
+
+**5. Low: checklist 20.** `QuizCoverSamples.swift:7–8` says the internal init is used "so a test can make a run
+before the starts are written". That stops being true once S4.7 merges. Say instead what will always be true: a
+test makes a run with exactly the fields it needs.
+
+**6. Low: commit order.** `e71c8e7`, a page change, lands after `be7ceb7 wiring:`. `BRIEF.md` puts code and tests in
+reading order first, then the wiring, then the card. `fa996ae` (`AppModelQuizTests`) also comes after the wiring.
+That one has to, because it needs the new field, and the page says why.
+
+### Gate 2: 16 breaks, one at a time, each put back
+
+Each break ran alone against the four cover suites (`-only-testing`) through `agent-app-test.sh`, on the agents'
+simulator. The 16 ran in four batches, and each batch took the simulator lock once. After each break the five files
+were restored from `git show HEAD:` and checked with `cmp`. Nothing here is saved, so there are no raw values and no
+`Codable` keys. The breaks rename stored names, drop a case, and change what the init keeps. Thirteen fail. Three
+pass every test (finding 2).
+
+| # | break | caught by |
+|---|---|---|
+| 1 | a new cover opens on `.results(run)` | `aNewCoverShowsTheQuizOfItsRun` |
+| 2 | the init calls `closeCover()` | `makingACoverClosesNothing` |
+| 3 | the cover's `id` is its run's, `ObjectIdentifier(run)` (decision 2's alternative a) | `aCoverIsToldApartByItself`, both expectations |
+| 4 | the cover keeps a copy of the starter on the system clock, in place of the one handed in | `aCoverKeepsItsStarter` |
+| 5 | `QuizCoverPage.quiz` → `.answering` | build: `QuizCoverPageTests.swift:11`, `:18`; `QuizCoverTests.swift:32` |
+| 6 | drop `QuizCoverPage.results` | build: `QuizCoverPageTests.swift:12`, `:22` |
+| 7 | `QuizRunStarter.makeRecorder` → `recorder` | build: `QuizCoverSamples.swift:47`, `QuizCoverTests.swift:45`, `QuizRunStarterTests.swift:22` |
+| 8 | `QuizRunStarter.now` → `clock` | build: `QuizCoverSamples.swift:47`, `QuizCoverTests.swift:44`, `QuizRunStarterTests.swift:22` |
+| 9 | `QuizRunStarter.random` → `randomSource` | build: `QuizCoverSamples.swift:47`, `QuizRunStarterTests.swift:22` |
+| 10 | `QuizCover.starter` → `runStarter` | build: `QuizCoverTests.swift:44`, `:45` |
+| 11 | `AppModel.quizCover` → `cover` (the wiring line) | build: `AppModelQuizTests.swift:23` |
+| 12 | `QuizCover` without `@Observable` | build: `QuizCoverTests.swift:68`, `requireObservable` |
+| 13 | `QuizCover` without `@MainActor` | build: `QuizCoverTests.swift:69`, "does not conform to the 'Sendable' protocol" |
+| 14 | `finish()` → `endQuiz()` | **nothing**: 9 of 9 pass (finding 2) |
+| 15 | `openQuiz(drawingFrom:as:)` → `openQuiz(_:kind:)` | **nothing**: 9 of 9 pass (finding 2) |
+| 16 | `sameSetupAgain()` returns nothing, where D27 says it returns `false` | **nothing**: 9 of 9 pass (finding 2) |
+
+Breaks 12 and 13 are the two the card left unrun. Both stop the build. Not run: `page` without `private(set)`, and
+`closeCover` made internal. A test that uses `@testable` can't see an access level, so neither is a missing test.
+
+### The gates, re-run
+
+- **App:** `agent-app-test.sh`: **532 tests in 83 suites passed**, `** TEST SUCCEEDED **`, as the card says. The only
+  two `warning:` lines come from `appintentsmetadataprocessor`. Neither is a compiler warning.
+- **SarfQuiz:** 451 tests in 71 suites passed, with one known issue. **SarfCore:** 460 tests in 91 suites passed,
+  with one known issue. Neither package was touched.
+- **JS:** not touched. `smoke.mjs` gave 502 passed, 0 failed, and `export-content.mjs --check` said "up to date".
+- **Gate 6, the files:** `unit-files.sh <worktree> 5e54cc3` lists the card, the page, the four Swift files and the five
+  test files under the unit's own commits, and only `AppModel.swift` under `wiring:`. That matches the brief: its
+  two folders, the app's test folder, and the skeleton page. `RootView.swift` and `AppRoot.swift` are untouched. Under
+  D23 the three types and their tests now sit in the wrong place (finding 1).
+- **The card against the diff:** the *Files* table, the page's line counts (99, 31, 52, 19) and "9 new in 4 suites"
+  all match. The *Wiring* diff is `be7ceb7` exactly. Every commit ends with the `Co-Authored-By` line.
+- **The spec:** I read every line the page cites, and each one says what the page says. In `02-quiz.md` that is
+  `:4`, `:40`, `:224`, `:275`, `:284`, `:289` and `:292`. In `05-results.md`, `:4`, `:71–73`, `:79–80`, `:84`, `:91`
+  and `:110`. Also `03-practice.md:144`, `:147`; `01-home.md:89`, `:90`, `:108`; `platform.md:53–56`;
+  `history-and-stats.md:49`; Q-03 ("a killed app ends the run"); D-09; `IOS_PORT_PLAN.md:269`; and
+  `TECHNICAL_PLAN.md:160–161`. I also checked decision 1(b)'s claim against the live-recount page's `PracticeModel`
+  init, and it has no history service.
+- **The JS:** I read every line the page cites, and each one is right. In `main.js` that is `:3–4`, `:62–65`, `:73–78`
+  and `:76`. In `quiz.js`, `:57–61`, `:142–143`, `:162–170` and `:277–287`. In `results.js`, `:25–35` and `:99–105`.
+  Also `practice.js:29–56`, `home.js:81–96`, `state.js:47–48` and `store.js:94`, `:117`. The cover has no JS twin, so
+  there is no literal-port check. Section d's table covers each JS route the cover replaces.
+
+**Checklist items checked:** 1, 2, 4, 11, 12 (finding 1), 15, 16, 17, 18, 19, 20 (finding 5), 21, 22 (finding 3), 23,
+24, 25 (finding 2), 27, 28, 31. They don't apply here: 3, 5–10, 13, 14 (no JS twin), 26, 30, 32. Item 29: my runs were
+on the agents' simulator.
+
+**Not checked:** I did not build any commit on its own. I only read the stub bodies, because running one stops the
+app. The page's unmeasured claims (decision 2(b)'s empty slide, and Home reading its numbers again) are still
+unmeasured.
+
 ## Wiring
 
 The `wiring: skeleton-cover` commit, `ios/Awzan/App/AppModel.swift`:
