@@ -81,7 +81,8 @@ struct Rig {
     /// group, and the run goes on.
     ///
     /// Used by: CitationAndWaznTests and ConjugationServiceTests, to see which
-    /// conjugator a call reached and what it was asked.
+    /// conjugator a call reached and what it was asked. `aTypeWithNoEngineHasNone`
+    /// also asks for lafīf's, to see a missing stub fail.
     func stub(_ group: VerbTypeGroup, sourceLocation: SourceLocation = #_sourceLocation) throws -> StubConjugator {
         try #require(stubs[group], "\(group) has no stub: its backing is .unbuilt", sourceLocation: sourceLocation)
     }
