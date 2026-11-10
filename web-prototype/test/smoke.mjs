@@ -2161,10 +2161,13 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   // More picks than right states is not enough: the right one must be among them.
   check(irabTips(naqisPool, ['raf'], ['nasb', 'mabni']) === 'raf-is-the-default,mudari-is-murab',
     'a marfūʿ word picked manṣūb and mabnī gets no tip for a wrong state beside the right one');
-  // Nor is one right state of two: majzūm is left out here.
-  check(irabTips(jazmPool, ['nasb', 'jazm'], ['nasb', 'raf', 'mabni'])
-    === 'lam-is-jussive-in-form-past-in-meaning,raf-keeps-the-nun,nasb-against-jazm-is-the-last-haraka,mudari-is-murab',
+  // Nor is one right state of two, whichever of them is left out.
+  const tipsForOneRightStateOfTwo =
+    'lam-is-jussive-in-form-past-in-meaning,raf-keeps-the-nun,nasb-against-jazm-is-the-last-haraka,mudari-is-murab';
+  check(irabTips(jazmPool, ['nasb', 'jazm'], ['nasb', 'raf', 'mabni']) === tipsForOneRightStateOfTwo,
     'a word both manṣūb and majzūm picked manṣūb, marfūʿ and mabnī gets no tip for a wrong state beside the right ones');
+  check(irabTips(jazmPool, ['nasb', 'jazm'], ['jazm', 'raf', 'mabni']) === tipsForOneRightStateOfTwo,
+    'a word both manṣūb and majzūm picked majzūm, marfūʿ and mabnī gets no tip for a wrong state beside the right ones');
 }
 
 // ---------------------------------------------------------------------------

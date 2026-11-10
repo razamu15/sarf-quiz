@@ -94,8 +94,9 @@ struct TipTriggerTests {
     }
 
     /// Marfūʿ and manṣūb picked for a marfūʿ word fires, and so does يَكْتُبَا's
-    /// pair with marfūʿ beside it. A right state left out does not, with a wrong
-    /// one picked or without, nor wrong states alone, nor the right one alone.
+    /// pair with marfūʿ beside it. A right state left out does not, whichever of
+    /// the pair it is, with a wrong one picked or without, nor wrong states alone,
+    /// nor the right one alone.
     @Test func everyRightPickedAndMoreNeedsEveryRightKeyAndAnother() {
         let trigger = TipTrigger.everyRightPickedAndMore
         let raf = OptionKey.irabState(.raf), nasb = OptionKey.irabState(.nasb)
@@ -103,6 +104,7 @@ struct TipTriggerTests {
         #expect(trigger.fires(on: Self.keys(.mood, picked: [raf, nasb], wanted: [raf]), in: card))
         #expect(trigger.fires(on: Self.keys(.mood, picked: [nasb, jazm, raf], wanted: [nasb, jazm]), in: card))
         #expect(!trigger.fires(on: Self.keys(.mood, picked: [nasb, raf, mabni], wanted: [nasb, jazm]), in: card))
+        #expect(!trigger.fires(on: Self.keys(.mood, picked: [jazm, raf, mabni], wanted: [nasb, jazm]), in: card))
         #expect(!trigger.fires(on: Self.keys(.mood, picked: [nasb, jazm], wanted: [raf]), in: card))
         #expect(!trigger.fires(on: Self.keys(.mood, picked: [nasb], wanted: [nasb, jazm]), in: card))
         #expect(!trigger.fires(on: Self.keys(.mood, picked: [nasb], wanted: [raf]), in: card))

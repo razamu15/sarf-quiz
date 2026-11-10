@@ -155,14 +155,18 @@ struct TipTests {
         ])
     }
 
-    /// يَكْتُبَا picked manṣūb, marfūʿ and mabnī: majzūm is left out, so one right
-    /// state of two is not enough for the tip for a wrong state beside the right ones.
+    /// يَكْتُبَا picked marfūʿ and mabnī beside manṣūb, or beside majzūm: one right
+    /// state of two is not enough for the tip for a wrong state beside the right ones,
+    /// whichever is left out.
     @Test func oneRightStateOfTwoWithWrongOnesBesideIt() throws {
-        let miss = Self.irab(picked: [.nasb, .raf, .mabni], wanted: [.nasb, .jazm])
-        #expect(Tip.fitting(miss, in: try Samples.parseCard()).map(\.id) == [
-            "lam-is-jussive-in-form-past-in-meaning", "raf-keeps-the-nun", "nasb-against-jazm-is-the-last-haraka",
-            "mudari-is-murab",
-        ])
+        let card = try Samples.parseCard()
+        for right in [IrabState.nasb, .jazm] {
+            let miss = Self.irab(picked: [right, .raf, .mabni], wanted: [.nasb, .jazm])
+            #expect(Tip.fitting(miss, in: card).map(\.id) == [
+                "lam-is-jussive-in-form-past-in-meaning", "raf-keeps-the-nun", "nasb-against-jazm-is-the-last-haraka",
+                "mudari-is-murab",
+            ], "\(right)")
+        }
     }
 
     /// يَكْتُبَا, manṣūb and majzūm: the part-right tips come after the other
