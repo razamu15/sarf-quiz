@@ -2153,6 +2153,9 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
     'a marfūʿ word picked marfūʿ and manṣūb gets the tip for a wrong state beside the right one');
   check(irabTips(['raf', 'nasb'], ['raf']) === 'select-every-matching-irab',
     'a word both marfūʿ and manṣūb picked marfūʿ alone gets the tip for a right state left out');
+  // More picks than right states is not enough: the right one must be among them.
+  check(irabTips(['raf'], ['nasb', 'mabni']) === 'raf-is-the-default,mudari-is-murab',
+    'a marfūʿ word picked manṣūb and mabnī gets no tip for a wrong state beside the right one');
 }
 
 // ---------------------------------------------------------------------------

@@ -146,6 +146,15 @@ struct TipTests {
         #expect(Tip.fitting(miss, in: try Samples.parseCard()).map(\.id) == ["select-every-matching-irab"])
     }
 
+    /// يَنْصُرُ picked manṣūb and mabnī: the right state is not among the picks, so
+    /// the tip for a wrong state beside the right ones does not follow.
+    @Test func aWrongStateBesideAnotherWrongOne() throws {
+        let miss = Self.irab(picked: [.nasb, .mabni], wanted: [.raf])
+        #expect(Tip.fitting(miss, in: try Samples.parseCard()).map(\.id) == [
+            "raf-is-the-default", "mudari-is-murab",
+        ])
+    }
+
     /// يَكْتُبَا, manṣūb and majzūm: the part-right tips come after the other
     /// iʿrāb tips, so where one of those fires, it is shown first.
     @Test func thePartRightTipsComeAfterTheOtherIrabTips() throws {
@@ -213,7 +222,7 @@ struct TipTests {
     /// A wrong verdict of the iʿrāb row: the states picked against those that
     /// were right.
     ///
-    /// Used by: the part-right iʿrāb tests above.
+    /// Used by: the iʿrāb row tests above.
     private static func irab(picked: [IrabState], wanted: [IrabState]) -> Confusion {
         .keys(category: .mood, picked: picked.map { .irabState($0) }, wanted: wanted.map { .irabState($0) })
     }
