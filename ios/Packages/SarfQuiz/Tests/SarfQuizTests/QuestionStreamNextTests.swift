@@ -92,10 +92,11 @@ struct QuestionStreamNextTests {
         #expect(afterTheDrop.retired.contains(RetiredRule(judgementCategory: .voice, reason: .noWordFitsEveryRow)))
     }
 
-    /// A draw that fails only now and then drops nothing: only 250 failures in a row do. In this pool about
-    /// half of all draws find no word that fits every row.
+    /// Draws that fail only now and then drop nothing: only 250 failures in a row do. In this pool about one
+    /// draw in 15 finds a word that fits every row, so 20 failures in a row come about once in four questions,
+    /// and 250 next to never.
     @Test func aRowIsKeptWhileSomeDrawsStillFindAWord() throws {
-        let pool = try RunPools.voiceNoWordHas(length: .endless, nasaraEvery: 116)
+        let pool = try RunPools.voiceNoWordHas(length: .endless, nasaraEvery: 1_200)
         var stream = QuestionStream(random: SeededRandomSource(seed: 9))
         let questions = drawn(20, from: pool, by: &stream)
         #expect(questions.count == 20)

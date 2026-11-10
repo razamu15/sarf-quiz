@@ -76,8 +76,8 @@ enum RunPools {
     /// voices are there: Voice is live, but no word can be asked it.
     /// `nasaraEvery` puts نصر I among every that many verbs, so some words can.
     ///
-    ///     voiceNoWordHas(length: .fixed(5))                  no word fits Voice and the doer
-    ///     voiceNoWordHas(length: .fixed(5), nasaraEvery: 116)  about half the draws find one
+    ///     voiceNoWordHas(length: .fixed(5))                    no word fits Voice and the doer
+    ///     voiceNoWordHas(length: .fixed(5), nasaraEvery: 1_200)  about one draw in 15 finds one
     ///
     /// Used by: the tests of a row dropped for the session, and of one kept.
     static func voiceNoWordHas(length: QuizPlan.Length, tenses: Set<Tense> = [.madi, .mudari],
