@@ -10,7 +10,12 @@ import Testing
 
 /// The five sample questions, and the JSON each is saved as.
 ///
-/// Used by: QuestionStorageTests, AnswerStorageTests.
+/// Used by: the saved shape's tests (QuestionStorageTests, AnswerStorageTests),
+/// grading's (GradingTests, GradingTypedTests, GradingStopTests, GradingSmokeTests,
+/// SingleCorrectTests, AnswerVerdictsTests), the tips' (TipTests, TipTriggerTests,
+/// ConfusionTests), the glossary's (QuizTermsTests) and the run's (QuizRunSamples,
+/// QuizRunTests, QuizRunObservationTests, QuestionSourceTests, QuestionStreamTests,
+/// RecentQuestionTests, RunPublicAccessTests).
 enum QuestionSamples {
     // MARK: The words
 
@@ -69,7 +74,12 @@ enum QuestionSamples {
 
     /// تَنْصُرُ: she helps, or you (m) help. The doer row has two right chips.
     ///
-    /// Used by: QuestionStorageTests, AnswerStorageTests.
+    /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
+    /// (AnswerVerdictsTests, GradingTests, GradingStopTests, GradingSmokeTests), the
+    /// tips (TipTests, TipTriggerTests, ConfusionTests), the glossary (QuizTermsTests)
+    /// and the run (QuizRunSamples, QuizRunTests, QuizRunObservationTests,
+    /// QuestionSourceTests, QuestionStreamTests, RecentQuestionTests,
+    /// RunPublicAccessTests).
     static func parseCard() throws -> Question {
         Question(
             category: .parse,
@@ -115,7 +125,11 @@ enum QuestionSamples {
 
     /// Write يَنْصُرَ: Form I, present active manṣūb, he.
     ///
-    /// Used by: QuestionStorageTests, AnswerStorageTests.
+    /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
+    /// (AnswerVerdictsTests, GradingTypedTests, GradingStopTests), the tips (TipTests,
+    /// TipTriggerTests, ConfusionTests), the glossary (QuizTermsTests) and the run
+    /// (QuizRunSamples, QuizRunTests, QuizRunObservationTests, QuestionStreamTests,
+    /// RunPublicAccessTests).
     static func produce() throws -> Question {
         Question(
             category: .produce,
@@ -136,7 +150,9 @@ enum QuestionSamples {
 
     /// "she will not be helped": لَنْ تُنْصَرَ. Two options carry a particle.
     ///
-    /// Used by: QuestionStorageTests, AnswerStorageTests.
+    /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
+    /// (AnswerVerdictsTests, GradingTests, GradingStopTests, SingleCorrectTests), the
+    /// tips (TipTests, TipTriggerTests) and the glossary (QuizTermsTests).
     static func fromMeaning() throws -> Question {
         let drawn = try cell("نصر", .i, .mudari, .majhul, .nasb, .p3fs)
         return Question(
@@ -172,7 +188,9 @@ enum QuestionSamples {
 
     /// The ism mafʿūl of اِسْتَخْرَجَ: مُسْتَخْرَج, one vowel from its ism fāʿil.
     ///
-    /// Used by: QuestionStorageTests, AnswerStorageTests.
+    /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
+    /// (AnswerVerdictsTests, GradingTests), the tips (TipTests, TipTriggerTests,
+    /// ConfusionTests) and the glossary (QuizTermsTests).
     static func derivedPick() throws -> Question {
         let drawn = try derivedNoun("خرج", .x, .ismMaful)
         return Question(
@@ -208,7 +226,9 @@ enum QuestionSamples {
 
     /// نَاصِر: which derivative is it? The ism fāʿil.
     ///
-    /// Used by: QuestionStorageTests, AnswerStorageTests.
+    /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
+    /// (AnswerVerdictsTests, GradingTests, GradingStopTests), the tips (TipTests,
+    /// ConfusionTests), the glossary (QuizTermsTests) and the run (RecentQuestionTests).
     static func derivedKind() throws -> Question {
         Question(
             category: .derivedKind,
