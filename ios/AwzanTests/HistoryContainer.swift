@@ -60,11 +60,12 @@ enum HistoryContainer {
                  forms: [.i], verbTypes: [.salim, .mudaaf], length: .fixed(5))
     }
 
-    /// A Practice setup whose cards ask all five rows: Forms I and X, both voices,
-    /// past and present, ten questions.
+    /// A Practice setup over both voices, past and present, Forms I and X, ten
+    /// questions. A hand-built card asks all five rows; a drawn one asks four, as
+    /// marfūʿ is its one mood.
     ///
     /// Used by: HistoryStoreTests, HistoryServiceTests, SavedAnswerReadTests,
-    /// HistoryRecorderTests (the run it plays), HandBuiltHistory.
+    /// HistoryRecorderTests (the run it plays), HandBuiltHistory, AppModelMoreTests.
     static func practicePlan() -> QuizPlan {
         QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf],
                  forms: [.i, .x], verbTypes: [.salim], length: .fixed(10))
