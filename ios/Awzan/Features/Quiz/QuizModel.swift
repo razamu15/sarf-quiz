@@ -6,6 +6,8 @@ import SarfQuiz
 // CHOICE: the model keeps the run and nothing else. Every value it gives is worked
 // out from the run each time the screen reads it, so nothing on screen can drift
 // from what the run holds.
+// CHOICE: @Observable though it stores nothing observed, so the screen holds it in
+// @State. The views are told of a change through the run they read by way of it.
 /// What the Quiz screen shows, read off one run, and what a student does to it.
 /// Nothing is stored here: the bar, each option's look, Check and the answer
 /// sheet are worked out from the run each time the screen draws.
@@ -36,6 +38,8 @@ final class QuizModel {
 // MARK: - What the student does
 
 extension QuizModel {
+    // CHOICE: the model checks a one-pick question on its tap, so one tap answers
+    // and the screen has no Check to call for it.
     /// A tap on an option of the choice question on screen. On a one-pick question
     /// the tap answers: the option is picked and checked at once. On a many-pick
     /// question it ticks or unticks, and Check answers.
@@ -49,7 +53,6 @@ extension QuizModel {
         }
         run.pick(key)
         switch selectionRule {
-        // One tap answers: there is no Check to press.
         case .one:  run.check()
         case .many: break
         }
@@ -110,6 +113,8 @@ extension QuizModel {
     /// Used by: the Quiz screen's prompt card.
     var promptCardSize: PromptCardSize { isChecked ? .compact : .full }
 
+    // CHOICE: the ask and its hint go once any kind of question is answered, as they
+    // do on a checked meaning question in the design.
     /// The question in one sentence, and how to answer it, under the card. Nil
     /// once it is answered: the sheet needs the room, and the answers already say
     /// what was asked.

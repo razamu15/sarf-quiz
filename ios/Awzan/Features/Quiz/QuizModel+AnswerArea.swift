@@ -40,6 +40,8 @@ extension QuizModel {
         }
     }
 
+    // CHOICE: the model names the row to scroll to, so the screen doesn't work it
+    // out from the rows.
     /// The first row of the checked parse card that was missed: the card opens
     /// scrolled to it. Nil before Check, when every row was right, and on any
     /// other kind of question.
@@ -117,6 +119,8 @@ extension QuizModel {
         }
     }
 
+    // CHOICE: a which-derivative option is the glossary's term, `ism fāʿil` over
+    // اسْم فَاعِل, as the term's own doc and the question's spec name it.
     /// A choice option's two halves, as the glossary names its key. A word is its
     /// own label, Arabic alone.
     ///

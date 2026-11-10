@@ -1,5 +1,4 @@
-// The words the Quiz screen, its sections and its model write that the glossary doesn't
-// have, kept apart from the views so they can be tested without drawing anything.
+// The words the Quiz screen, its sections and its model write that the glossary doesn't have.
 
 import SarfCore
 import SarfQuiz
@@ -102,9 +101,8 @@ enum QuizCopy {
     /// Used by: QuizModel.AnswerSheetContent.verdictWord.
     static let notQuite = "Not quite"
 
-    // CHOICE: the rows missed are named, and the line ends "missed". The design's
-    // sample, "… Who the doer can be missed one.", counts the one right chip left
-    // unpicked; a row can also be missed by a wrong pick, which "one" would misname.
+    // CHOICE: the line names each row missed and ends "missed". A row is missed by a
+    // wrong pick as well as by a right chip left out, and the line reads the same for both.
     /// The line under ✕ on a parse card: how many rows were right, in words, and
     /// the labels of the rows missed, in card order.
     ///
@@ -180,6 +178,8 @@ enum QuizCopy {
         "“\(reading)”"
     }
 
+    // CHOICE: a tip's line is its rule and its example joined by one space, with
+    // nothing added between them.
     /// One tip as the sheet prints it: the rule, then its Arabic example after a
     /// space when it has one.
     ///

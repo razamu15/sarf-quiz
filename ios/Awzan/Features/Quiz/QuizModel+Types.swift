@@ -3,6 +3,11 @@
 import SarfCore
 import SarfQuiz
 
+// CHOICE: the model's nested types share this one file, as TablesModel's do; each is
+// a few lines of plain values.
+// CHOICE: the values come ready to draw: the design system's own types (AnswerState,
+// ChipLabel, AxisLevel, AnswerPicking, PromptCardSize, VerdictMark) and finished
+// strings, so the screen and its sections map nothing.
 extension QuizModel {
     /// What the bar shows after the ✕.
     ///
@@ -18,6 +23,8 @@ extension QuizModel {
         case endless(right: Int, wrong: Int)
     }
 
+    // CHOICE: the row's name and the reason come apart, so the screen can set the
+    // name in the heavier weight, as Practice's setup bar does.
     /// A parse row the session stopped asking, because no word fitted it and every
     /// other row. The bar says so, as Practice's setup bar names a retired row.
     ///
@@ -30,9 +37,13 @@ extension QuizModel {
         var id: ParseAxis { axis }
 
         /// The row's name, as Practice's setup bar names it: `Voice`.
+        ///
+        /// Used by: QuizModelBarTests. Built for the Quiz screen's line under the bar.
         var label: String { JudgementCategory(axis).label }
 
         /// Why it is not asked: `no word fits every row`.
+        ///
+        /// Used by: QuizModelBarTests. Built for the Quiz screen's line under the bar.
         var reason: String { QuizCopy.droppedRowReason }
     }
 
@@ -102,6 +113,9 @@ extension QuizModel {
         var id: ParseAxis { axis }
 
         /// The ✓ or ✕ at the row's label once checked; nil before.
+        ///
+        /// Used by: QuizModelTests, QuizModelAnswerAreaTests. Built for the Quiz
+        /// screen's row labels.
         var verdict: VerdictMark? {
             isCorrect.map { $0 ? .tick : .cross }
         }
@@ -122,6 +136,8 @@ extension QuizModel {
         var id: OptionKey { key }
     }
 
+    // CHOICE: one three-case value, so "hidden" and "disabled" can never both be
+    // said, and the screen reads one fact.
     /// Whether Check is on screen, and whether it takes a tap.
     ///
     /// Used by: QuizModel.checkButton.
@@ -180,12 +196,18 @@ extension QuizModel {
         let continueStep: ContinueStep
 
         /// ✓ or ✕.
+        ///
+        /// Used by: QuizModelTests, QuizModelSheetTests. Built for the sheet's verdict.
         var verdict: VerdictMark { isCorrect ? .tick : .cross }
 
         /// `Correct` or `Not quite`.
+        ///
+        /// Used by: QuizModelTests, QuizModelSheetTests. Built for the sheet's verdict.
         var verdictWord: String { isCorrect ? QuizCopy.correct : QuizCopy.notQuite }
 
         /// `Continue`, or `See results` on the last question.
+        ///
+        /// Used by: QuizModelTests, QuizModelSheetTests. Built for the sheet's button.
         var continueLabel: String {
             switch continueStep {
             case .nextQuestion: return QuizCopy.continueToNextQuestion

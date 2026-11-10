@@ -38,6 +38,8 @@ extension QuizModel {
                                    missedLabels: judgements.filter { !$0.isCorrect }.map(\.axis.label))
     }
 
+    // CHOICE: the typed word is shown as graded, normalised and trimmed, because
+    // divergeAt counts letters of that text and the mark must sit on the right one.
     /// What was typed over the right word, on a typed answer that missed. Nil on a
     /// right one and on any other kind of question.
     ///

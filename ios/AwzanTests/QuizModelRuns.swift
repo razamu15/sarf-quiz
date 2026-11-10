@@ -109,6 +109,8 @@ enum QuizModelRuns {
                                           random: SeededRandomSource(seed: 1), now: { nineThirty }))
     }
 
+    // CHOICE: a run made by hand, because no pool on hand drops two rows. Its cards
+    // still ask the rows its source names, which only the bar's line reads.
     /// The first-open parse cards in a run made by hand, whose source says these rows
     /// were dropped. The cards still ask every row: only what the bar reads off the
     /// source is under test.
