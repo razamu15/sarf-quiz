@@ -49,7 +49,7 @@ struct AnswerVerdictsTests {
     @Test func everyOtherAnswerHasOneVerdict() throws {
         let rightAndWrong: [(Question, Submission, Submission)] = [
             (try Samples.fromMeaning(), .choice(picked: [.word("تُنْصَرَ")]), .choice(picked: [.word("تُنْصَرُ")])),
-            (try Samples.derivedPick(), .choice(picked: [.word("مُسْتَخْرَج")]), .choice(picked: [])),
+            (try Samples.derivedPick(), .choice(picked: [.word("مُسْتَخْرَج")]), .choice(picked: [.word("مُسْتَخْرِج")])),
             (try Samples.derivedKind(), .choice(picked: [.derivedNounType(.ismFail)]),
              .choice(picked: [.derivedNounType(.masdar)])),
             (try Samples.produce(), .typed(text: "يَنْصُرَ"), .typed(text: "يَنْصُرُ")),
@@ -69,7 +69,8 @@ struct AnswerVerdictsTests {
     @Test func eachVerdictIsFiledUnderItsOwnId() throws {
         let card = try #require(try everyRightOrWrongCard().first)
         #expect(card.verdicts.map(\.category.rawValue) == ParseAxis.allCases.map(\.rawValue))
-        let derivedKind = grade(try Samples.derivedKind(), .choice(picked: []), answeredAt: answeredAt)
+        let derivedKind = grade(try Samples.derivedKind(), .choice(picked: [.derivedNounType(.masdar)]),
+                                answeredAt: answeredAt)
         #expect(derivedKind.verdicts.map(\.category.rawValue) == ["derivedKind"])
     }
 

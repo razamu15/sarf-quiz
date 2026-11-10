@@ -4,7 +4,7 @@
 
 /// A card's rows, or nil if it isn't a parse card.
 ///
-/// Used by: GradingTests, GradingSmokeTests, AnswerVerdictsTests.
+/// Used by: GradingTests, GradingSmokeTests, AnswerVerdictsTests, GradingStopTests.
 func parseRows(of question: Question) -> [AxisRow]? {
     guard case .parse(let rows) = question.response else { return nil }
     return rows
@@ -22,8 +22,8 @@ func rowJudgements(of answer: Answer) -> [AxisJudgement]? {
 ///
 ///     تَنْصُرُ    form [i] · tense [mudari] · mood [raf] · voice [malum] · doer [p3fs, p2ms]
 ///
-/// Used by: GradingTests, GradingSmokeTests and AnswerVerdictsTests, which then
-/// change one row.
+/// Used by: GradingTests, GradingSmokeTests, AnswerVerdictsTests and
+/// GradingStopTests, which then change one row.
 func rightPicks(for rows: [AxisRow]) -> [ParseAxis: Set<OptionKey>] {
     Dictionary(uniqueKeysWithValues: rows.map { ($0.axis, Set($0.correctKeys)) })
 }

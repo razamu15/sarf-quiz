@@ -9,13 +9,20 @@ private typealias Samples = QuestionSamples
 
 private let answeredAt = Date(timeIntervalSince1970: 1_793_784_600)   // 2026-11-04 09:30 UTC
 
-/// Every set of keys a student could pick from these options, the empty one
-/// included: 16 sets from four options.
+/// Every set of keys the screen can send from these options: each one alone
+/// where one pick is asked, every set but the empty one where many are. Four
+/// options give 4 and 15.
 ///
 /// Used by: the tests below, to grade every pick there is.
-private func everyPick(of options: [AnswerOption]) -> [Set<OptionKey>] {
-    options.reduce(into: [Set<OptionKey>()]) { picks, option in
-        picks += picks.map { $0.union([option.key]) }
+private func everyPick(of options: [AnswerOption], by rule: SelectionRule) -> [Set<OptionKey>] {
+    switch rule {
+    case .one:
+        return options.map { [$0.key] }
+    case .many:
+        let everySet = options.reduce(into: [Set<OptionKey>()]) { picks, option in
+            picks += picks.map { $0.union([option.key]) }
+        }
+        return everySet.filter { !$0.isEmpty }
     }
 }
 
@@ -34,54 +41,72 @@ private func choiceOptions(of question: Question) -> [AnswerOption]? {
     return options
 }
 
+// CHOICE: a choice's exact set match and shown order are tested on several
+// picks too, which a one-pick question can't be sent.
+/// The same question asked with tick boxes. No kind is asked that way today,
+/// but the screen and grade() both take it.
+///
+/// Used by: the choice tests below, for picks of more than one option.
+private func withTickBoxes(_ question: Question) throws -> Question {
+    Question(category: question.category, wordSpec: question.wordSpec, prompt: question.prompt,
+             response: .choice(selectionRule: .many, options: try #require(choiceOptions(of: question))),
+             feedback: question.feedback)
+}
+
 @Suite("Grading picks")
 struct GradingTests {
     // MARK: A choice
 
-    /// Every pick from every sample's options: right only for exactly the right
-    /// set, and saved in the order the options were shown.
+    /// Every pick the screen can send from every sample's options, one at a time
+    /// and with tick boxes: right only for exactly the right set, and saved in
+    /// the order the options were shown.
     @Test func aChoiceIsRightForExactlyItsRightSet() throws {
-        for question in try choiceSamples() {
-            let options = try #require(choiceOptions(of: question))
-            let right = Set(options.filter(\.isCorrect).map(\.key))
-            for pick in everyPick(of: options) {
-                let answer = grade(question, .choice(picked: pick), answeredAt: answeredAt)
-                #expect(answer.isCorrect == (pick == right), "\(question.category) \(pick)")
-                #expect(answer.given == .choice(picked: options.map(\.key).filter(pick.contains)))
-                #expect(answer.question == question)
-                #expect(answer.answeredAt == answeredAt)
+        for sample in try choiceSamples() {
+            for question in [sample, try withTickBoxes(sample)] {
+                guard case .choice(let rule, let options) = question.response else {
+                    Issue.record("a choice sample is a choice"); continue
+                }
+                let right = Set(options.filter(\.isCorrect).map(\.key))
+                for pick in everyPick(of: options, by: rule) {
+                    let answer = grade(question, .choice(picked: pick), answeredAt: answeredAt)
+                    #expect(answer.isCorrect == (pick == right), "\(question.category) \(rule) \(pick)")
+                    #expect(answer.given == .choice(picked: options.map(\.key).filter(pick.contains)))
+                    #expect(answer.question == question)
+                    #expect(answer.answeredAt == answeredAt)
+                }
             }
         }
     }
 
-    /// The meaning sample shows تَنْصُرْ, نُصِرَتْ, تُنْصَرَ, تُنْصَرُ. Picked in any
-    /// order, two of them are saved as shown.
+    /// The meaning sample, with tick boxes, shows تَنْصُرْ, نُصِرَتْ, تُنْصَرَ,
+    /// تُنْصَرُ. Picked in any order, two of them are saved as shown.
     @Test func aChoiceSavesItsPicksInTheOrderShown() throws {
-        let answer = grade(try Samples.fromMeaning(),
+        let answer = grade(try withTickBoxes(try Samples.fromMeaning()),
                            .choice(picked: [.word("تُنْصَرُ"), .word("نُصِرَتْ")]), answeredAt: answeredAt)
         #expect(answer.given == .choice(picked: [.word("نُصِرَتْ"), .word("تُنْصَرُ")]))
         #expect(!answer.isCorrect)
     }
 
-    /// The right option with a wrong one is wrong, and so is nothing at all.
+    /// With tick boxes, the right option with a wrong one is wrong. One at a
+    /// time, a wrong option is wrong and the right one is right.
     @Test func aRightOptionWithAWrongOneIsWrong() throws {
         let question = try Samples.derivedKind()
         let rightAndWrong: Set<OptionKey> = [.derivedNounType(.ismFail), .derivedNounType(.masdar)]
-        #expect(!grade(question, .choice(picked: rightAndWrong), answeredAt: answeredAt).isCorrect)
-        #expect(!grade(question, .choice(picked: []), answeredAt: answeredAt).isCorrect)
+        #expect(!grade(try withTickBoxes(question), .choice(picked: rightAndWrong), answeredAt: answeredAt).isCorrect)
+        #expect(!grade(question, .choice(picked: [.derivedNounType(.masdar)]), answeredAt: answeredAt).isCorrect)
         #expect(grade(question, .choice(picked: [.derivedNounType(.ismFail)]), answeredAt: answeredAt).isCorrect)
     }
 
     // MARK: A parse card
 
-    /// Every pick in each row, the other rows right: the row is right for exactly
-    /// its right chips, the others stay right, and the card goes with the row.
-    /// Each answer keeps the card and the time it was given.
+    /// Every pick the screen can send in each row, the other rows right: the row
+    /// is right for exactly its right chips, the others stay right, and the card
+    /// goes with the row. Each answer keeps the card and the time it was given.
     @Test func eachParseRowIsRightForExactlyItsRightChips() throws {
         let card = try Samples.parseCard()
         let rows = try #require(parseRows(of: card))
         for row in rows {
-            for pick in everyPick(of: row.options) {
+            for pick in everyPick(of: row.options, by: row.selectionRule) {
                 var picked = rightPicks(for: rows)
                 picked[row.axis] = pick
                 let answer = grade(card, .parse(picked: picked), answeredAt: answeredAt)
@@ -98,17 +123,18 @@ struct GradingTests {
         }
     }
 
-    /// Every pick in every row at once, 65,536 cards: one judgement per row in
-    /// card order, each right for exactly its chips and saved as shown, and the
-    /// card right only when every row is.
+    /// Every pick the screen can send in every row at once, 6,075 cards: one
+    /// judgement per row in card order, each right for exactly its chips and
+    /// saved as shown, and the card right only when every row is.
     @Test func aParseCardIsRightOnlyWhenEveryRowIs() throws {
         let card = try Samples.parseCard()
         let rows = try #require(parseRows(of: card))
         // One pick per row, in card order, for every way of answering the card.
         let cards = rows.reduce(into: [[Set<OptionKey>]]([[]])) { cards, row in
-            cards = cards.flatMap { picks in everyPick(of: row.options).map { picks + [$0] } }
+            cards = cards.flatMap { picks in everyPick(of: row.options, by: row.selectionRule).map { picks + [$0] } }
         }
-        #expect(cards.count == 65_536)
+        // form 3 · tense 3 · mood 15 · voice 3 · doer 15
+        #expect(cards.count == 6_075)
         var wrongVerdicts = 0
         for picks in cards {
             let picked = Dictionary(uniqueKeysWithValues: zip(rows.map(\.axis), picks))
@@ -122,23 +148,6 @@ struct GradingTests {
             }
         }
         #expect(wrongVerdicts == 0)
-    }
-
-    /// A row with no entry was left blank: it is saved with nothing picked, and
-    /// grades wrong, the same as an empty pick.
-    @Test func aBlankRowGradesWrong() throws {
-        let card = try Samples.parseCard()
-        let rows = try #require(parseRows(of: card))
-        var blankDoer = rightPicks(for: rows)
-        blankDoer[.doer] = nil
-        var emptyDoer = rightPicks(for: rows)
-        emptyDoer[.doer] = []
-        for picked in [blankDoer, emptyDoer] {
-            let answer = grade(card, .parse(picked: picked), answeredAt: answeredAt)
-            let doer = try #require(rowJudgements(of: answer)?.last)
-            #expect(doer == AxisJudgement(axis: .doer, picked: [], isCorrect: false))
-            #expect(!answer.isCorrect)
-        }
     }
 
     /// تَنْصُرُ's doer row wants هِيَ and أَنْتَ. One of them alone is wrong; both,

@@ -140,11 +140,4 @@ struct GradingTypedTests {
         #expect(!answer.isCorrect)
         #expect(answer.question == question && answer.answeredAt == answeredAt)
     }
-
-    /// Nothing but space is an empty answer: wrong at the first letter.
-    @Test func onlySpaceIsWrongAtTheFirstLetter() throws {
-        let answer = grade(try QuestionSamples.produce(), .typed(text: " \n "), answeredAt: answeredAt)
-        #expect(answer.given == .typed(text: "", divergeAt: 0))
-        #expect(!answer.isCorrect)
-    }
 }
