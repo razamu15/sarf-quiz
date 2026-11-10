@@ -8,6 +8,7 @@ import Testing
 @Suite("Write the word matches the JS")
 struct ProduceQuestionParityTests {
     /// produce-questions.json as `web-prototype/tools/dump-produce-questions.mjs` writes it.
+    /// Used by: init(), which decodes the fixture.
     private struct Dump: Decodable {
         let plans: [DumpedPlanQuestions]
     }
