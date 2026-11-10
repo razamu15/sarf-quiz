@@ -104,7 +104,8 @@ struct ProduceQuestionTests {
 
     // MARK: The entry
 
-    /// The entry draws a word with no requirement and asks about it.
+    /// The entry draws a word with no requirement and asks about it, moving the
+    /// caller's source as the draw does, so the next call asks about the next word.
     @Test func theEntryAsksAboutTheWordItDraws() throws {
         let pool = pool(everyChart)
         for seed in UInt64(0)..<200 {
@@ -112,6 +113,7 @@ struct ProduceQuestionTests {
             var drawSource = SeededRandomSource(seed: seed)
             let drawn = try #require(pool.draw(meeting: [], using: &drawSource))
             #expect(produceQuestion(from: pool, using: &entrySource) == produceQuestion(about: drawn, in: pool))
+            #expect(entrySource.next() == drawSource.next(), "seed \(seed): the entry left the source elsewhere")
         }
     }
 
