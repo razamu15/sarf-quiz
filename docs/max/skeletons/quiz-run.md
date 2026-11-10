@@ -337,15 +337,15 @@ extension QuizRun {
     /// A session that draws its questions from `pool`: all of them now for a set
     /// length, or one at a time for endless. It tells the recorder it has begun.
     /// Nil when the pool gives no question.
-    /// Used by: Practice's Start (custom, endless), Home's drills (preset), Results'
-    /// Same setup again (replay).
+    /// Used by: the quiz cover's run starter, for Practice's Start (custom,
+    /// endless), Home's drills (preset) and Same setup again (replay).
     public static func start(drawingFrom pool: WordPool, as sessionKind: SessionKind,
                              recorder: any SessionRecorder, random: some RandomSource,
                              now: @escaping () -> Date) -> QuizRun?
 
     /// A session of the questions given, asked exactly as they were, saved as
     /// drillTheMisses with the pool's plan. It tells the recorder it has begun.
-    /// Used by: Results' Drill these again.
+    /// Used by: the quiz cover's Drill these again, through its run starter.
     public static func start(asking questions: [Question], from pool: WordPool,
                              recorder: any SessionRecorder, now: @escaping () -> Date) -> QuizRun
 }
@@ -438,7 +438,7 @@ starts none. For Practice's Start it starts
 ```swift
 // ios/Awzan/Services/HistoryRecorder.swift
 /// Saves one run's history through the history service, as the run tells it.
-/// Used by: whoever starts a run in the app: Practice, Home, Results.
+/// Used by: the quiz cover's run starter, which makes one for each run it starts.
 @MainActor final class HistoryRecorder: SessionRecorder {
     init(history: HistoryService)
 }
@@ -737,8 +737,8 @@ rename or a reshape, never a migration. But S4.6–4.7, S4.9, S4.10, S6.1 and S7
   `currentAnswer` on every draw.
 - **The bar's sentence for a dropped row** is the Quiz model's wording. Its label is the glossary's, by
   `JudgementCategory(axis)`.
-- **Which screen holds the run while the cover is up, and how Results swaps it for a new one**, is the quiz cover
-  skeleton's.
+- **Which screen holds the run while the cover is up, and how the cover swaps it for a new one from Results' two
+  buttons**, is the quiz cover skeleton's.
 - **The Arabic keyboard check** before a *Write the word* run starts (`02-quiz.md:274`) is the Practice screen's
   (S5.6), and Results' for Same setup again.
 - **Whether a change of length alone walks the pool again** is the live recount skeleton's. The run reads its length
