@@ -23,6 +23,8 @@ final class AppModel {
     /// long as the app runs, since the history service's context needs it.
     let historyContainer: ModelContainer
 
+    // CHOICE: the app model holds the history service as well as its store, so
+    // every run's recorder saves through the same one.
     /// The one writer of saved history. Each quiz run's recorder saves through it.
     let history: HistoryService
 
@@ -58,22 +60,29 @@ final class AppModel {
             recount: counter.recount)
     }
 
+    // CHOICE: the store is a parameter, so a test can save without touching the
+    // simulator's store. The default says it is never synced, though with no
+    // iCloud entitlement it couldn't be.
     /// Loads the lexicon, then the conjugation service, from what is bundled,
-    /// and opens the store of saved history. Fails if either file is wrong, if
-    /// the service's corpus was not made from the lexicon, or if the store can't
-    /// be opened.
+    /// and opens the store of saved history that `historyStore` describes: the
+    /// one on this device, unless a test hands in one in memory. Fails if either
+    /// file is wrong, if the service's corpus was not made from the lexicon, or
+    /// if the store can't be opened.
     ///
     /// Takes about 0.15 s (a debug build), on the main thread, before the first
     /// screen, and about 7 ms more for the Practice tab's first count.
-    /// Used by: AwzanApp, and the tests (with their own `Settings`).
-    static func load(settings: Settings = Settings()) throws -> AppModel {
+    /// Used by: AwzanApp, and the tests (with their own `Settings`, and some
+    /// with a store in memory).
+    static func load(
+        settings: Settings = Settings(),
+        historyStore: ModelConfiguration = ModelConfiguration(cloudKitDatabase: .none)
+    ) throws -> AppModel {
         let lexicon = try LexiconService.load()
         let conjugation = try ConjugationService.load()
-        // CHOICE: the store says it is never synced, though with no iCloud
-        // entitlement it couldn't be. A store that can't be opened stops the
-        // startup, as a broken lexicon does, rather than show no history.
+        // CHOICE: a store that can't be opened stops the startup, as a broken
+        // lexicon does, rather than show no history.
         let historyContainer = try ModelContainer(for: Schema(versionedSchema: HistorySchemaV1.self),
-                                                  configurations: ModelConfiguration(cloudKitDatabase: .none))
+                                                  configurations: historyStore)
         return AppModel(settings: settings, lexicon: lexicon, conjugation: conjugation,
                         historyContainer: historyContainer)
     }
