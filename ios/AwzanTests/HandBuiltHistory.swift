@@ -14,7 +14,7 @@ import SwiftData
 ///     try history.saveSession(.preset(.salim), startedAt: t, answers: [.parseCard(at: t, wrong: [.doer])])
 ///     try history.stats(calendar).storedAnswerCount()        // 5
 ///
-/// Used by: the stats tests, SavedAnswerReadTests.
+/// Used by: the stats tests, SavedAnswerReadTests, ResultsStreakTests.
 @MainActor
 final class HandBuiltHistory {
     /// Kept for as long as the history is read: the context lives in it.
@@ -34,7 +34,7 @@ final class HandBuiltHistory {
     /// The stats over this history, with days read in `calendar`'s time zone. Keep
     /// the history while they are read: the store goes with it.
     ///
-    /// Used by: every stats test.
+    /// Used by: every stats test, ResultsStreakTests.
     func stats(_ calendar: Calendar) -> StatsService {
         StatsService(context: context, calendar: calendar)
     }

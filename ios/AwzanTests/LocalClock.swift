@@ -7,7 +7,7 @@ import Testing
 ///
 ///     LocalClock.time(LocalClock.newYork, 11, 3, 23, 30)    3 Nov 2026 23:30 in New York, 04:30 on 4 Nov in UTC
 ///
-/// Used by: the stats tests, HistoryRoundTripTests.
+/// Used by: the stats tests, HistoryRoundTripTests, ResultsStreakTests.
 enum LocalClock {
     static let newYork = "America/New_York"
     static let london = "Europe/London"

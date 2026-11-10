@@ -16,7 +16,8 @@ private let nineThirty = Date(timeIntervalSince1970: 1_793_827_800)
 /// Questions of every kind, answered right or wrong, and a finished run that
 /// holds them.
 ///
-/// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests.
+/// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests,
+/// ResultsStreakTests.
 @MainActor
 enum ResultsAnswers {
     /// A word of a root in the bundled lexicon, or the test fails.
@@ -71,7 +72,8 @@ enum ResultsAnswers {
 
     /// تَنْصُرُ on a parse card: present, she or you (m), read both ways.
     ///
-    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests,
+    /// ResultsStreakTests.
     static func taNsuruCard() throws -> Question {
         try parseCard("تَنْصُرُ", shape: .mudariMalumRaf, slot: .p3fs,
                       readings: ["she helps / will help", "you (m) help / will help"],
@@ -160,7 +162,8 @@ enum ResultsAnswers {
     /// A parse card answered with the rows in `wrong` wrong. A right row picked
     /// its right chips. A wrong tense picked past; a wrong doer only she.
     ///
-    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests,
+    /// ResultsStreakTests.
     static func parse(_ question: Question, wrong: Set<ParseAxis> = []) -> Answer {
         guard case .parse(let rows) = question.response else { preconditionFailure("a parse card has rows") }
         let judgements = rows.map { row in
@@ -210,7 +213,8 @@ enum ResultsAnswers {
     /// A run that asked `answers`' questions, answered them, and ended. Its pool
     /// is a small one of `quizType`'s: Results reads only its plan's quiz type.
     ///
-    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests.
+    /// Used by: ResultsMissTests, ResultsByQuestionTests, ResultsVocabularyTests, ResultsWordingTests,
+    /// ResultsStreakTests.
     static func finishedRun(of answers: [Answer], quizType: QuizType,
                             as sessionKind: SessionKind = .custom) throws -> QuizRun {
         let last = try #require(answers.last, "a hand-built run has an answer")

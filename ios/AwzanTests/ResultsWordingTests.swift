@@ -10,7 +10,8 @@ struct ResultsWordingTests {
     /// The model of a run with one right parse card, started as `sessionKind`.
     private func model(as sessionKind: SessionKind, quizType: QuizType = .identify) throws -> ResultsModel {
         let answer = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard())
-        return ResultsModel(finished: try ResultsAnswers.finishedRun(of: [answer], quizType: quizType, as: sessionKind))
+        let run = try ResultsAnswers.finishedRun(of: [answer], quizType: quizType, as: sessionKind)
+        return ResultsModel(finished: run, readDayStreak: { 0 })
     }
 
     /// The setup label names what started the session, then its quiz type.
@@ -29,7 +30,7 @@ struct ResultsWordingTests {
         let card = try ResultsAnswers.taNsuruCard()
         let answers = [ResultsAnswers.parse(card), ResultsAnswers.parse(card, wrong: [.doer]),
                        ResultsAnswers.parse(card)]
-        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: .identify))
+        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: .identify), readDayStreak: { 0 })
         #expect(model.scoreFraction == "2 / 3")
     }
 

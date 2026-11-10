@@ -10,7 +10,7 @@ import Testing
 struct ResultsVocabularyTests {
     /// The vocabulary of a run made of `answers`, each entry as `word “reading” · …`.
     private func entries(of answers: [Answer], quizType: QuizType) throws -> [String] {
-        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: quizType))
+        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: quizType), readDayStreak: { 0 })
         return model.vocabulary.map { entry in
             ([entry.word] + entry.readings.map { "“\($0)”" }).joined(separator: " ")
         }

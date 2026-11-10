@@ -13,7 +13,7 @@ struct HandBuiltAnswer {
 
     /// A parse card asking all five rows, the rows in `wrong` judged wrong.
     ///
-    /// Used by: the stats tests.
+    /// Used by: the stats tests, ResultsStreakTests.
     static func parseCard(at answeredAt: Date, wrong: Set<ParseAxis> = []) -> HandBuiltAnswer {
         HandBuiltAnswer(answeredAt: answeredAt,
                         verdicts: ParseAxis.allCases.map { (JudgementCategory($0), !wrong.contains($0)) })

@@ -10,7 +10,7 @@ import Testing
 struct ResultsMissTests {
     /// The one miss of a run made of `answers`.
     private func onlyMiss(of answers: [Answer], quizType: QuizType) throws -> ResultsModel.Miss {
-        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: quizType))
+        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: quizType), readDayStreak: { 0 })
         try #require(model.misses.count == 1, "one of the answers is wrong")
         return model.misses[0]
     }
@@ -141,7 +141,7 @@ struct ResultsMissTests {
             try ResultsAnswers.choice(try ResultsAnswers.whichFormCard(), right: true),
             try ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), right: false),
         ]
-        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: .derived))
+        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: .derived), readDayStreak: { 0 })
         #expect(model.misses.map(\.word) == ["مُسْتَخْرِج", "مُسْتَخْرَج"])
         #expect(model.exits.first == .drillTheMisses([answers[1].question, answers[3].question]))
     }

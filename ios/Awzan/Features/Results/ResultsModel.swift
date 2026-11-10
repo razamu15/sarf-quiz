@@ -1,5 +1,6 @@
-// What Results shows of a finished quiz run: the score, the misses, By question, the vocabulary and the ways out.
+// What Results shows of a finished quiz run: the score, the misses, By question, the vocabulary, the streak and the ways out.
 
+import Foundation
 import SarfCore
 import SarfQuiz
 
@@ -13,6 +14,7 @@ import SarfQuiz
 ///     misses                   تَنْصُرُ, كَتَبْنَا, نُصِرَ       in the order asked
 ///     byQuestion               doer 7/10 · form 9/10 · …     worst first
 ///     vocabulary               تَنْصُرُ “she helps / will help” · …
+///     dayStreak                5 days, read once the session is saved
 ///     exits                    drill these 3 again · same setup again · done
 ///
 /// It starts no run. The quiz cover starts Same setup again from the run's pool,
@@ -45,17 +47,37 @@ struct ResultsModel {
     /// first asked.
     let vocabulary: [VocabularyEntry]
 
+    /// Local days in a row with an answer, today's included, read once when
+    /// Results is made. Nil when the read failed, so the streak line is left out
+    /// rather than showing a made-up number.
+    let dayStreak: Int?
+
     /// The ways out, in the order the screen offers them.
     let exits: [Exit]
+
+    /// Results for a run once it is over, with the streak read from saved history
+    /// as of `now`. Every answer is saved as it is given, so the session's own
+    /// answers already count.
+    ///
+    ///     ResultsModel(finished: run, stats: appModel.stats, now: .now).dayStreak   5
+    ///
+    /// Used by: the Results screen, once, in its state; the streak tests.
+    init(finished run: QuizRun, stats: StatsService, now: Date) {
+        self.init(finished: run, readDayStreak: { try stats.dayStreak(asOf: now) })
+    }
 
     // CHOICE: the model reads whatever answers the run has, and checks neither
     // that it ended nor that it has one: the quiz cover decides when Results
     // appears.
+    // CHOICE: the streak's read is handed in as a function, so a test can make it
+    // fail.
     /// Results for a run once it is over. Only its answers are read, so the next
-    /// question an endless run drew and never asked is left out.
+    /// question an endless run drew and never asked is left out. The streak is
+    /// read once, and is nil if the read throws.
     ///
-    /// Used by: the Results screen, once, in its state.
-    init(finished run: QuizRun) {
+    /// Used by: init(finished:stats:now:); the Results model's tests, which hand
+    /// in a streak or a read that fails.
+    init(finished run: QuizRun, readDayStreak: () throws -> Int) {
         sessionKind = run.sessionKind
         quizType = run.plan.quizType
         score = run.score
@@ -63,6 +85,7 @@ struct ResultsModel {
         misses = wrongAnswers.map(Miss.init)
         byQuestion = Self.byQuestion(of: run.answers)
         vocabulary = Self.vocabulary(of: run.answers)
+        dayStreak = try? readDayStreak()
         exits = Self.exits(missing: wrongAnswers.map(\.question))
     }
 

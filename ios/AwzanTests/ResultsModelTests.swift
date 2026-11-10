@@ -13,7 +13,7 @@ struct ResultsModelTests {
     @Test func aRunAllRightHasNothingToLookAtAgain() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.parsePlan(.fixed(5)), as: .preset(.salim), seed: 1)
         try ResultsRuns.play(run) { _ in true }
-        let model = ResultsModel(finished: run)
+        let model = ResultsModel(finished: run, readDayStreak: { 0 })
 
         #expect(model.sessionKind == .preset(.salim))
         #expect(model.quizType == .identify)
@@ -34,7 +34,7 @@ struct ResultsModelTests {
     @Test func aRunAllWrongMissesEveryQuestionInTheOrderAsked() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.meaningPlan(.fixed(5)), as: .custom, seed: 2)
         try ResultsRuns.play(run) { _ in false }
-        let model = ResultsModel(finished: run)
+        let model = ResultsModel(finished: run, readDayStreak: { 0 })
 
         #expect(model.quizType == .fromMeaning)
         #expect(model.score.correct == 0)
@@ -70,7 +70,7 @@ struct ResultsModelTests {
     @Test func aParseSessionListsOnlyTheRowsMissed() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.parsePlan(.fixed(6)), as: .custom, seed: 3)
         try ResultsRuns.play(run) { !$0.isMultiple(of: 2) }
-        let model = ResultsModel(finished: run)
+        let model = ResultsModel(finished: run, readDayStreak: { 0 })
         let missed = [run.questions[0], run.questions[2], run.questions[4]]
 
         #expect(model.score.correct == 3)
@@ -115,7 +115,7 @@ struct ResultsModelTests {
     @Test func aWrittenWordsMissKeepsWhatWasTyped() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.writePlan(.fixed(4)), as: .custom, seed: 4)
         try ResultsRuns.play(run) { _ in false }
-        let model = ResultsModel(finished: run)
+        let model = ResultsModel(finished: run, readDayStreak: { 0 })
 
         #expect(model.misses.count == 4)
         #expect(model.byQuestion.map(\.judgementCategory) == [.produce])
@@ -145,7 +145,7 @@ struct ResultsModelTests {
         try ResultsRuns.answer(run, right: false)
         run.end()
         try #require(run.questions.count == 4, "the third check drew a fourth card")
-        let model = ResultsModel(finished: run)
+        let model = ResultsModel(finished: run, readDayStreak: { 0 })
 
         #expect(model.sessionKind == .endless)
         #expect(model.score.correct == 1)
@@ -164,7 +164,7 @@ struct ResultsModelTests {
     @Test func aRunWithNoAnswersHasNothingInIt() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.parsePlan(.fixed(3)), as: .custom, seed: 6)
         run.end()
-        let model = ResultsModel(finished: run)
+        let model = ResultsModel(finished: run, readDayStreak: { 0 })
 
         #expect(model.sessionKind == .custom)
         #expect(model.score.correct == 0)
