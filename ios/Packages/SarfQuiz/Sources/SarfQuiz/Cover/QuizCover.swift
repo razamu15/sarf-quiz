@@ -37,8 +37,17 @@ public final class QuizCover: Identifiable {
     /// A cover showing the questions of `run`, which has just started.
     ///
     /// Used by: AppModel.openQuiz, and the tests.
-    public init(run: QuizRun, starter: QuizRunStarter, closeCover: @escaping @MainActor () -> Void) {
-        page = .quiz(run)
+    public convenience init(run: QuizRun, starter: QuizRunStarter, closeCover: @escaping @MainActor () -> Void) {
+        self.init(page: .quiz(run), starter: starter, closeCover: closeCover)
+    }
+
+    // CHOICE: internal. The app opens every cover on its quiz; a test opens one
+    // on either page.
+    /// A cover showing `page`.
+    ///
+    /// Used by: the init above, the tests (a cover already on Results).
+    init(page: QuizCoverPage, starter: QuizRunStarter, closeCover: @escaping @MainActor () -> Void) {
+        self.page = page
         self.starter = starter
         self.closeCover = closeCover
     }
@@ -53,7 +62,8 @@ public final class QuizCover: Identifiable {
 // the app if called on the other.
 extension QuizCover {
     /// Ends the run. Results shows it if anything was answered; with nothing
-    /// answered the cover closes, and nothing was saved.
+    /// answered the cover closes, and nothing was saved. Stops if a run of a set
+    /// length still has a question left: only an endless run ends early.
     ///
     /// Used by: the Quiz screen (See results on the last question, End quiz).
     public func finish() {
@@ -89,7 +99,7 @@ extension QuizCover {
     // CHOICE: Results hands in the misses it lists, so what counts as a miss is
     // worked out in one place.
     /// Starts a run of `misses`, asked exactly as they were, from the finished
-    /// run's pool, and shows its questions in this cover.
+    /// run's pool, and shows its questions in this cover. Stops on no misses.
     ///
     /// Used by: Results' Drill these N again.
     public func drillAgain(_ misses: [Question]) {

@@ -1,4 +1,4 @@
-// What the quiz cover's tests share: two runs made by hand, and a starter whose runs keep nothing.
+// What the quiz cover's tests share: two runs made by hand, a starter whose runs keep nothing, and a cover on each page.
 
 import Foundation
 import SarfCore
@@ -10,7 +10,7 @@ import Testing
 /// The pieces a quiz cover is made of in the tests, each made by hand.
 ///
 /// Used by: QuizCoverTests, QuizCoverPageTests, QuizRunStarterTests,
-/// CoverPublicAccessTests.
+/// CoverPublicAccessTests, QuizCoverStopTests.
 enum QuizCoverSamples {
     /// Practice's first-open plan for ten questions: sound verbs in forms I, II
     /// and X, past and present active marfūʿ, parsed.
@@ -43,7 +43,7 @@ enum QuizCoverSamples {
     /// The run on the quiz page: the تَنْصُرُ card on screen, nothing answered,
     /// not ended. A set length of one, with its one question left.
     ///
-    /// Used by: QuizCoverTests, QuizCoverPageTests, CoverPublicAccessTests.
+    /// Used by: QuizCoverTests, QuizCoverPageTests, CoverPublicAccessTests, coverOnTheQuiz below.
     @MainActor
     static func runGoingOn() throws -> QuizRun {
         try run(answers: [], endedAt: nil)
@@ -52,7 +52,7 @@ enum QuizCoverSamples {
     /// The run Results shows: the تَنْصُرُ card answered with the doer row
     /// wrong, ended at 09:30.
     ///
-    /// Used by: QuizCoverPageTests.
+    /// Used by: QuizCoverTests, QuizCoverPageTests, coverOnResults below.
     @MainActor
     static func runEnded() throws -> QuizRun {
         let missed = Answer(
@@ -64,9 +64,25 @@ enum QuizCoverSamples {
 
     /// A starter whose runs keep no history, draw from seed 7 and read 09:30.
     ///
-    /// Used by: QuizCoverTests, CoverPublicAccessTests.
+    /// Used by: QuizCoverTests, CoverPublicAccessTests, the two covers below.
     static func starterKeepingNothing() -> QuizRunStarter {
         QuizRunStarter(makeRecorder: { NoHistoryRecorder() }, random: SeededRandomSource(seed: 7),
                        now: { nineThirty })
+    }
+
+    /// A cover on the quiz page of runGoingOn, as the app opens one. Closing it does nothing.
+    ///
+    /// Used by: QuizCoverStopTests (each intent that is for Results, and a finish with its question left).
+    @MainActor
+    static func coverOnTheQuiz() throws -> QuizCover {
+        QuizCover(run: try runGoingOn(), starter: starterKeepingNothing(), closeCover: {})
+    }
+
+    /// A cover on the Results page of runEnded, made with the tests' init. Closing it does nothing.
+    ///
+    /// Used by: QuizCoverStopTests (each intent that is for the quiz, and a drill of no misses).
+    @MainActor
+    static func coverOnResults() throws -> QuizCover {
+        QuizCover(page: .results(try runEnded()), starter: starterKeepingNothing(), closeCover: {})
     }
 }

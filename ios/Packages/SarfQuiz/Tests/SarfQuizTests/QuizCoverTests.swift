@@ -36,6 +36,19 @@ struct QuizCoverTests {
         #expect(cover.run === run)
     }
 
+    /// The tests' init opens a cover on the page it is given: here Results, of a run that has ended.
+    @Test func aCoverMadeOnResultsShowsResults() throws {
+        let ended = try QuizCoverSamples.runEnded()
+        let cover = QuizCover(page: .results(ended), starter: QuizCoverSamples.starterKeepingNothing(),
+                              closeCover: {})
+        guard case .results(let shown) = cover.page else {
+            Issue.record("a cover made on Results does not show Results")
+            return
+        }
+        #expect(shown === ended)
+        #expect(cover.run === ended)
+    }
+
     /// The cover keeps the starter it was given, for the runs it starts after the first.
     @Test func aCoverKeepsItsStarter() throws {
         let cover = QuizCover(run: try QuizCoverSamples.runGoingOn(),
