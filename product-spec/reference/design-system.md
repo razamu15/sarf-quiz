@@ -95,14 +95,14 @@ Every text token meets **4.5:1** on the grounds its usage note names, in every t
 | **PromptCard** | six prompt kinds | Quiz | exhaustive `switch`; Prompt as an enum |
 | **RootTiles** | three radicals as separate sorts, first on the right | cue card, meaning card, search, table header | `--sm` rows, `--lg` cue; `data-slot` prints ف ع ل under each tile the **first time a root appears on a screen** |
 | **AnswerOption** | one answer, fixed slots, six states | Quiz — `produce`, `derived`, `fromMeaning` | `Button` + `RoundedRectangle`, **60pt min height** |
-| **ParseAxes** 🆕 | the parse card's five labelled chip rows; iʿrāb indented under Tense | Quiz — `identify` | the `ChartScope` stack, with `Chip`s that answer instead of configure |
+| **ParseAxes** 🆕 | the parse card's five labelled chip rows; iʿrāb indented under Tense | Quiz — `identify` | the `ChartScope` stack, with `Chip`s that answer instead of configure. In Swift there is no `ParseAxes` view (retired, ledger D60): the Quiz screen's `QuizParseAnswers` draws the rows from `AxisStack`, `AxisGroup` and `Chip` |
 | **Chip**, as an answer 🆕 | the same chip, plus a tick box for `many` rows and **the six `AnswerOption` states** | Quiz — `identify` | one correctness vocabulary on the screen, not two |
 | **AnswerSheet** | the bottom inset | Quiz | `.safeAreaInset(edge: .bottom)` — **not `.sheet`** |
 | **SignText** | the red cluster / particle | Quiz, Results | colour only; whole clusters |
 | **ParadigmGrid** | 3-column peek | Quiz, Results | falls back to the 14-row list at the largest Dynamic Type |
 | **SetupBar** | asks panel + count + length + Start | Practice | pinned inset above the tab bar |
 | **ChartScope** | three axis groups + count | Practice | three `FlowLayout`s; the nested group is the same stack with a leading `Divider()` |
-| | | | **`ParseAxes` is this component doing the other half of its job** — a student configures a pool in this shape and is then asked in it. Build the stack once. |
+| | | | **`ParseAxes` is this component doing the other half of its job** — a student configures a pool in this shape and is then asked in it. Build the stack once: in Swift, `AxisStack` and `AxisGroup` serve both. |
 | **WordBar** | search ↔ chosen verb | Tables | `.searchable`, chosen verb in the title area |
 
 Icons are **SF Symbols**: `xmark`, `checkmark`, `chevron.right`, `lightbulb`, `house`, `slider.horizontal.3`, `tablecells`, `square.grid.2x2`, `ellipsis.circle`, `magnifyingglass`. The previews draw stand-ins — *approximations, not assets*. **There is no logo and no app icon** (D-66); the wordmark is set in the serif.

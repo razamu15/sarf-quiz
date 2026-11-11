@@ -4,10 +4,10 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-Nothing. You answered Wave 4's questions here on 2026-11-11 (ledger D56–D67). Walkthroughs 1 and 2 happen when you
-have time; nothing waits on them.
+Nothing. You answered the Wave 4 fixes' questions here on 2026-11-11 (ledger D68–D71). Walkthroughs 1 and 2 happen
+when you have time; nothing waits on them.
 
-**Running: the fixes from those answers**, with D55's light testing (below, *Wave 4 fixes*).
+**Running: the two tips** (D69, D70), one small unit, `tips-2`.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -143,16 +143,21 @@ Gates on `merge-1` at `35f9d9f`: SarfCore 463 tests (2 known issues), SarfQuiz 7
 558 / 558, the corpus and every generated fixture up to date. The cover's seven stop messages are written, so their
 known issues are gone.
 
-## Wave 4 fixes · your Wave 4 answers — running since 2026-11-11
+## Wave 4 fixes · your Wave 4 answers — merged 2026-11-11
 
-Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `merge-1` after the answers were
-recorded. They merge with every gate run once, then the agents' simulator looks at the answer sheet and the parse card.
+Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `merge-1` at `ac2715d`, after the
+answers were recorded. They merged with no conflict and every gate run once; then the agents' simulator checked the
+answer sheet, the parse card and the Delete row. It found one medium (five passives in the lexicon read wrong in English) and two lows; one fix
+commit corrected a doc line.
 
 | Unit | Slug | What | State |
 |---|---|---|---|
-| Two tenses | `two-tense-rows` | Voice and Iʿrāb name every reading's value, as the doer row does (D56), Swift and the JS, with the parse dumps | running |
-| Answer sheet | `sheet-heights` | two heights (D65), the note and readings in the design's column (D66), bold axis names (D64), the parse gallery pieces retired (D60) | running |
-| Small things | `tidy-4` | the Delete row in the sign red (D67), the build warning in `HomeModelDrillTests`, and tidy-3's two notes | running |
+| Two tenses | `two-tense-rows` | Voice and Iʿrāb name every reading's value, as the doer row does (D56), Swift and the JS, with the parse dumps | merged 2026-11-11 |
+| Answer sheet | `sheet-heights` | two heights (D65), the note and readings in the design's column (D66), bold axis names (D64), the parse gallery pieces retired (D60) | merged 2026-11-11 |
+| Small things | `tidy-4` | the Delete row in the sign red (D67), the build warning in `HomeModelDrillTests`, and tidy-3's two notes | merged 2026-11-11 |
+
+Gates on `merge-1` at `55615a4`: SarfCore 463 tests (2 known issues), SarfQuiz 787 (1 known), the app 804, JS smoke
+566 / 566, the corpus and every generated fixture up to date.
 
 ## Wave 5
 

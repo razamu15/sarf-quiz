@@ -81,6 +81,10 @@ Your decisions. Every agent brief carries these.
 | D65 | The answer sheet has two heights: it opens short (verdict, note, Continue), so the card and its rows stay in view, and is dragged or tapped up to read the explanation and tips, up to most of the screen. Replaces the fix round's half-height cap. | 2026-11-11 |
 | D66 | The note and the readings go back to the design's column beside Full table. Replaces the fix round's full width. | 2026-11-11 |
 | D67 | The Delete my history title is drawn in `Midad.sign`, Midād's red, while it can delete. Replaces the fix round's ink. | 2026-11-11 |
+| D68 | The five transitive forms with no English past participle (ظهر I, ردد VI, حبب VI, وجه V, يمن I) are left as they are, and the passive keeps borrowing the past (the accepted trade-off in `EnglishVerb.swift` and `meaning-service.js`). | 2026-11-11 |
+| D69 | A row whose readings span two tenses shows one tip of its own, and the six one-tense tips stay off it: "These letters spell a word in another tense too, so this row takes what BOTH readings need.", with أُكْتِبَ · لَنْ أُكْتِبَ. In Swift and the JS. | 2026-11-11 |
+| D70 | `malum-prefix-is-fatha` shows only on Forms I and V–X. Forms II–IV get a tip of their own: "In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last letter tells them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.", with يُكْتِبُ · يُكْتَبُ. In Swift and the JS. | 2026-11-11 |
+| D71 | The short answer sheet stays as built: the verdict, the note, Full table and Continue; the readings wait for the tall sheet with the explanation (sheet-heights choice 2). | 2026-11-11 |
 
 ## Choices
 
@@ -222,8 +226,9 @@ Your decisions. Every agent brief carries these.
 | 134 | fix round | `openQuiz` says how it went (`QuizOpening`: opened, gave no question, another quiz showing), so a Start that lands under another tab's quiz does nothing | a `Bool`, and a stop when a cover is up | yes — Home, Practice | `QuizOpening.swift` | |
 | 135 | fix round | The Arabic keyboard check is `QuizType.needsArabicKeyboard(installedKeyboardLanguages:)` and its sheet `QuizArabicKeyboardSheet`, both in `Features/Quiz`; Same setup again and Drill these again check too | Practice's own check and sheet, with no check on a replay | yes — Practice, Results | `QuizType+ArabicKeyboard.swift`, `QuizArabicKeyboardSheet.swift` | |
 | 136 | fix round | A drill's title has one home, `DrillPreset.term` in the SarfQuiz glossary | Home's wording file, with Results writing it again | yes — Home, Results' setup label | `QuizTerms.swift` | |
+| 137 | two-tense-rows | The parse dump gains a sixth plan, placed last: Form IV's past and present, both voices, rafʿ and naṣb, so the twin compares D56's rows (6 of its 200 cards) | no new plan, and no twin check of a D56 row | yes — `parse-questions.json`, the twin | `dump-parse-questions.mjs` (`PLANS`) | |
 
 **On their cards, built on by nothing:** prep-engines 1 · prep-app 6 · prep-design 13 · r3a 4 · r3 6 · r2 10 · r5 12 ·
 s4-1 17 · s8a 17 · d3-0 16 · d3a 16 · d3b 25 · d3c 28 · r4 13 · r6 15 · r2-d5 6 · s2-2-2-3 8 · s3-1 3 · s3-2 3 · s3-3 6 · s4-8 8 · s4-11 12 · s5-1 10 · s7-1-7-3 7 · skeleton-builders 3 · skeleton-run 3 · s4-2 6 · s4-3 12 · s4-4 9 · s4-5 10 · s4-6-4-7 14 · skeleton-cover 1 · s5-2-5-3 11 · r3b 6 · s2-d13 6 · tidy-2 9 · s4-9 13 ·
 s5-4-5-5 26 · s4-10 12 · s7-2 8 · s6-1 9 · parse-fixes 10 · derived-fixes 13 · tip-fix 9 · s4-12-4-13 11 · s8b 17 ·
-tense-row 3 · s6-2-6-3 15 · s5-6 8 · s7-4-7-5 12 · tidy-3 8.
+tense-row 3 · s6-2-6-3 15 · s5-6 8 · s7-4-7-5 12 · tidy-3 8 · two-tense-rows 2 · sheet-heights 9 · tidy-4 5.

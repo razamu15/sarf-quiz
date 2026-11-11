@@ -7,6 +7,19 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-11 — the fixes from your Wave 4 answers
+
+- **Merged:** Voice and Iʿrāb name both readings of a two-tense word (D56); the answer sheet opens short and is dragged
+  or tapped open, with the note and readings in the design's column and the axis names bold (D64–D66); the parse
+  gallery pieces retired (D60); the Delete row in red (D67); two build warnings gone. All gates pass (SarfCore 463,
+  SarfQuiz 787, app 804, JS 566).
+- **A short simulator check** found the sheet working in Paper and Night. It also found five transitive forms whose
+  passive reads wrong in English ("he was appeared"), which is lexicon content.
+- **You answered four more** here (ledger D68–D71): the five forms stay as they are; a two-tense row gets a tip of its
+  own; the prefix tip is limited to Forms I and V–X, with a new tip for II–IV; the short sheet stays as built. The two
+  tips are running as one small unit.
+- **Doc edits:** the design-system spec's `ParseAxes` row, the smoke count (566).
+
 ## 2026-11-10 (night) — Wave 4: every screen built, then one thorough pass
 
 - **Lighter testing from now on, at your word (D55):** each unit ran only its own tests; the checking came once, at

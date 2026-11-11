@@ -35,7 +35,7 @@ in places. Read the docs your brief names, and no others.
 | App tests | `<worktree>/ios/tools/agent-app-test.sh <worktree>`. **Run it in the background** and wait for it: it waits its turn for the agents' simulator, up to 25 minutes. A cold build and test takes about 80 s. |
 | A chart audit | `AWZAN_WRITE_AUDIT=1 swift test --package-path <worktree>/ios/Packages/SarfCore --filter ChartAuditTests` |
 | A gallery screenshot | `<worktree>/ios/tools/agent-gallery-shot.sh <worktree> <out.png> [light\|dark] [page]`, in the background like the app tests |
-| JS smoke | `node <worktree>/web-prototype/test/smoke.mjs`: 0 failed (558 today) |
+| JS smoke | `node <worktree>/web-prototype/test/smoke.mjs`: 0 failed (566 today) |
 | Corpus up to date | `node <worktree>/web-prototype/tools/export-content.mjs --check`: "up to date" |
 | Parity snapshot | the recipe in `docs/ARCHITECTURE.md` §10, with the script and both dumps in your scratch folder |
 
