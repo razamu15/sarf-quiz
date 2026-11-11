@@ -199,7 +199,8 @@ extension PronounSlot {
     /// It depends on the pronoun and nothing else.
     ///
     /// Used by: the muḍāʿaf engine, to pick a present or command stem; the parse
-    /// card's iʿrāb row and its sheet's parse line, in SarfQuiz, to tell a mabnī muḍāriʿ.
+    /// card's iʿrāb row, its sheet's parse line and its readings, in SarfQuiz, to
+    /// tell a mabnī muḍāriʿ.
     public var mudariEndingClass: MudariEndingClass {
         switch self {
         case .p3ms: return .murab
