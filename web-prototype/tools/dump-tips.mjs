@@ -29,8 +29,8 @@
 //     changed, its first letter's vowel changed, every mark taken off, its
 //     last letter dropped, and an alif added after its last letter.
 //   CHOICE: a judgement is dumped once: two with the same category, the same
-//   drawn form, tense, mood and slot, the same picks or text, and the same
-//   Tense row, are one line, as first met. Those are all a tip can read.
+//   drawn verb type, form, tense, mood and slot, the same picks or text, and
+//   the same Tense row, are one line, as first met. Those are all a tip can read.
 //
 // THE RULES THE FORMAT FOLLOWS
 //   · Value keys are the JS's own strings; the Swift test reads each one as the
@@ -214,9 +214,11 @@ const seenSheets = new Set();
  * Used by: the loop below.
  */
 function judgementLine(q, j) {
-  const { formId, tense, mood, slot } = q.identity;
+  const { verbType, formId, tense, mood, slot } = q.identity;
   const tenseRow = q.response.mode === 'parse' ? tenseRowWanted(q) : null;
-  const signature = J([q.category, j.axis, formId, tense, mood, slot, j.given, j.expected, j.divergeAt, tenseRow]);
+  const signature = J([
+    q.category, j.axis, verbType, formId, tense, mood, slot, j.given, j.expected, j.divergeAt, tenseRow,
+  ]);
   if (seenJudgements.has(signature)) return null;
   seenJudgements.add(signature);
   const category = j.axis ?? q.category;
@@ -240,7 +242,7 @@ function judgementLine(q, j) {
 function sheetLine(q, a) {
   const rows = a.parts.map((p) => ({ axis: p.axis, wanted: p.expected, picked: p.given, isCorrect: p.correct }));
   const word = wordOf(q);
-  const signature = J([word.form, word.tense, word.mood, word.slot, rows]);
+  const signature = J([q.identity.verbType, word.form, word.tense, word.mood, word.slot, rows]);
   if (seenSheets.has(signature)) return null;
   seenSheets.add(signature);
   const shown = a.parts.flatMap((p) => tipsFor(q, p)).slice(0, 2).map((t) => t.id);
