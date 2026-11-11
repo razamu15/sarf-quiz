@@ -20,6 +20,12 @@ struct QuizTermsTests {
         #expect(QuizType.fromMeaning.summary == "You read an English meaning — choose the Arabic word that says it.")
     }
 
+    /// Word for word as `01-home.md` writes them.
+    @Test func drillNames() {
+        #expect(DrillPreset.allCases.map(\.term) == [Term("Sound verbs", "سَالِم"), Term("Weak verbs", "مُعْتَلّ"),
+                                                     Term("Mazīd fīhi", "مَزِيد فِيه")])
+    }
+
     @Test func parseRowLabels() {
         #expect(ParseAxis.allCases.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be"])
     }

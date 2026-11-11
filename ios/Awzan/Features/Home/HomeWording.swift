@@ -115,19 +115,6 @@ extension HomeModel.CannotStartReason {
 }
 
 extension DrillPreset {
-    /// The drill's name, in English and in Arabic.
-    ///
-    ///     salim   Sound verbs   سَالِم
-    ///
-    /// Used by: the Home hero and drill list sections.
-    var term: Term {
-        switch self {
-        case .salim:  Term("Sound verbs", "سَالِم")
-        case .mutall: Term("Weak verbs", "مُعْتَلّ")
-        case .mazeed: Term("Mazīd fīhi", "مَزِيد فِيه")
-        }
-    }
-
     // Weak verbs names no doubly-weak verb: lafīf is held back, and a line must
     // not promise words the app lacks.
     /// One line saying what the drill holds.

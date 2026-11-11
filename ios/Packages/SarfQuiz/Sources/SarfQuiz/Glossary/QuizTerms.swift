@@ -1,4 +1,4 @@
-// The words the quiz gives its own ids: quiz types, parse rows, iʿrāb chips, verdict categories, asks and hints.
+// The words the quiz gives its own ids: quiz types, Home's drills, parse rows, iʿrāb chips, verdict categories, asks and hints.
 
 extension QuizType {
     /// A quiz type's name, as Practice's card shows it.
@@ -26,6 +26,22 @@ extension QuizType {
         case .produce:     return "You're given the grammar — type the Arabic."
         case .derived:     return "From a verb, pick its ism fāʿil, ism mafʿūl or maṣdar."
         case .fromMeaning: return "You read an English meaning — choose the Arabic word that says it."
+        }
+    }
+}
+
+extension DrillPreset {
+    /// A Home drill's name, in English and in Arabic.
+    ///
+    ///     salim   Sound verbs   سَالِم
+    ///
+    /// Used by: Home's hero and drill list, and Results' setup label
+    /// (ResultsModel.setupLabel).
+    public var term: Term {
+        switch self {
+        case .salim:  return Term("Sound verbs", "سَالِم")
+        case .mutall: return Term("Weak verbs", "مُعْتَلّ")
+        case .mazeed: return Term("Mazīd fīhi", "مَزِيد فِيه")
         }
     }
 }

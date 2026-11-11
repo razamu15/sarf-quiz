@@ -1,8 +1,8 @@
 // Home's three drills, by the id a session saves when one starts it.
 
 // CHOICE: only the ids live here, so a session can say which drill started it.
-// Each drill's plan is in DrillPreset+Plan.swift; its title and description are
-// Home's drills'.
+// Each drill's plan is in DrillPreset+Plan.swift; its title is in the glossary,
+// since Home and Results both print it; its one-line description is Home's.
 /// Home's three drills. A session started from one saves its id.
 ///
 ///     salim    Sound verbs   سَالِم

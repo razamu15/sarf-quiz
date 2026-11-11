@@ -93,28 +93,11 @@ extension SessionKind {
     /// Used by: ResultsModel.setupLabel.
     fileprivate var setupName: String {
         switch self {
-        case .preset(let drill): return drill.setupName
+        case .preset(let drill): return drill.term.english
         case .custom:            return "Custom setup"
         case .endless:           return "Endless"
         case .replay:            return "Same setup again"
         case .drillTheMisses:    return "Your misses again"
-        }
-    }
-}
-
-extension DrillPreset {
-    // FUTURE FIX, one drill title: Home's drills own each drill's title. The
-    // setup label should read it from there once Home's drill list exists.
-    /// A Home drill, as the setup label names it.
-    ///
-    ///     salim   Sound verbs
-    ///
-    /// Used by: SessionKind.setupName.
-    fileprivate var setupName: String {
-        switch self {
-        case .salim:  return "Sound verbs"
-        case .mutall: return "Weak verbs"
-        case .mazeed: return "Mazīd fīhi"
         }
     }
 }

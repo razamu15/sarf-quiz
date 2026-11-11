@@ -8,9 +8,8 @@ import Testing
 @Suite("Home's words")
 struct HomeWordingTests {
     /// Word for word as `01-home.md` writes them; Weak verbs names no doubly-weak verb.
-    @Test func theDrillsNamesAndLines() {
-        #expect(DrillPreset.allCases.map(\.term) == [Term("Sound verbs", "سَالِم"), Term("Weak verbs", "مُعْتَلّ"),
-                                                     Term("Mazīd fīhi", "مَزِيد فِيه")])
+    /// The drills' names are the glossary's, pinned in SarfQuiz's QuizTermsTests.
+    @Test func theDrillsLines() {
         #expect(DrillPreset.allCases.map(\.summary) == ["No weak letters — the foundation.",
                                                         "Hollow, defective and assimilated, mixed.",
                                                         "The derived forms II–X, shuffled."])
