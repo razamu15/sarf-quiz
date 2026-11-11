@@ -69,6 +69,18 @@ Your decisions. Every agent brief carries these.
 | D53 | A history store that can't be opened at launch stops the startup, as a broken lexicon does, as built. | 2026-11-10 |
 | D54 | The tidy-up fixes the skeleton lines the Wave 3 fixes left untrue: `question-builders.md:291–293` (D30), `:391` and `:399` (D33), and `HistoryContainer.practicePlan()`'s doc (a drawn card asks four rows). | 2026-11-10 |
 | D55 | From Wave 4 on, testing is light while units are built and thorough once at the end. A unit's writer builds it and runs only the tests for what it changed, once; a comment- or doc-only change needs none. No checker, no deliberate breaks, no fix rounds (this replaces D4 from Wave 4). Each stage merges with every gate run once. After Wave 4 is assembled: every gate, a simulator pass over every screen's acceptance checklist, and one code review, then one fix round. Your words: "do lighter testing in each intermediate … and then only do proper thorough testing after things have been assembled at the end". | 2026-11-10 |
+| D56 | A word spelt alike in two tenses: the Voice and Iʿrāb rows take either reading's value too, as Tense and doer do. أُكْتِبَ's Voice takes majhūl or maʿrūf, its Iʿrāb mabnī or manṣūb, so either whole reading scores the card. Rows are still judged one at a time, so a mixed answer passes as well. In Swift and the JS, with the parse dumps. Replaces tense-row's choice 3. | 2026-11-11 |
+| D57 | خَافَ, نَامَ, نَالَ and هَابَ keep bāb `aa`: the bāb names the surface vowels (خَافَ يَخَافُ), and the sheet keeps "fatḥa / fatḥa". | 2026-11-11 |
+| D58 | The checked parse card stays as built: each right row on one line (label, chip, ✓), a missed row open, the word above the answers. This closes plan Appendix B's D3a. | 2026-11-11 |
+| D59 | Tables keeps the root's own Form I wazn (I فَعِلَ for سَمِعَ, 04-tables.md:62); Practice and the parse card say I مُجَرَّد, because Practice spans every bāb and the card would give the bāb away. No code change; `03-practice.md`'s Form row says so. (Asked twice: the first question left out that Tables follows the root.) | 2026-11-11 |
+| D60 | `ParseAxes`, `ParseRow` and `ParseChip` are retired, with their gallery bench. | 2026-11-11 |
+| D61 | More's engine read state is right as built: sālim read, muḍāʿaf a calibration read, the rest not recorded. | 2026-11-11 |
+| D62 | The table peek stays in the Quiz files, and Results keeps reading them (`FUTURE FIX, one peek` stays). | 2026-11-11 |
+| D63 | Home's `quotes.json` stays a hand copy of the prototype's (`FUTURE FIX, one quotes file` stays). | 2026-11-11 |
+| D64 | The verdict note keeps its words ("Four rows right · Who the doer can be missed.") and sets the axis names in bold, so the sheet takes the note as styled runs. | 2026-11-11 |
+| D65 | The answer sheet has two heights: it opens short (verdict, note, Continue), so the card and its rows stay in view, and is dragged or tapped up to read the explanation and tips, up to most of the screen. Replaces the fix round's half-height cap. | 2026-11-11 |
+| D66 | The note and the readings go back to the design's column beside Full table. Replaces the fix round's full width. | 2026-11-11 |
+| D67 | The Delete my history title is drawn in `Midad.sign`, Midād's red, while it can delete. Replaces the fix round's ink. | 2026-11-11 |
 
 ## Choices
 

@@ -25,7 +25,7 @@
 | 1 | **Title** | serif screen title "Practice" | |
 | 2 | **What kind of question** | four **cards**, two by two, single-select | Arabic term beside the English, one-line explanation each (D-35). |
 | 3 | **Verb type** | chips, multi-select | Sound · Doubled · Assimilated · Hollow · Defective, each with its Arabic. Then one sentence: *"Hamzated and lafīf verbs arrive in a later version."* |
-| 4 | **Form** | chips, multi-select | Numeral + **wazn** (`II فَعَّلَ`). **Same label, control and chips as the Tables screen's, without IX**, which has no charts to drill (owner, 2026-11-10) — the second place a student picks a form. |
+| 4 | **Form** | chips, multi-select | Numeral + **wazn** (`II فَعَّلَ`). **Same label, control and chips as the Tables screen's, without IX**, which has no charts to drill (owner, 2026-11-10), **and with Form I as `I مُجَرَّد`**, because Practice spans every bāb where Tables shows one root's (owner, 2026-11-11) — the second place a student picks a form. |
 | 5 | **Tense** | chips, multi-select | māḍī · muḍāriʿ · amr, each with its Arabic. |
 | 6 | **Iʿrāb** *of the muḍāriʿ* | chips, multi-select | Directly under Tense, indented behind a rule. marfūʿ · manṣūb · majzūm. |
 | 7 | **Voice** | chips, multi-select | maʿrūf · majhūl. |

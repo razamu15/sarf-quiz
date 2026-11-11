@@ -4,10 +4,10 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-**Wave 4's questions, asked in chat (2026-11-10).** Two-tense words' Voice and Iʿrāb rows, the bāb of خَافَ and three
-other hollow verbs, the checked parse card's look, the Form I chip's label, the parse gallery pieces, which engines
-you have read, a shared home for the table peek, and the app's copy of the quotes. Walkthroughs 1 and 2 happen when
-you have time; nothing waits on them.
+Nothing. You answered Wave 4's questions here on 2026-11-11 (ledger D56–D67). Walkthroughs 1 and 2 happen when you
+have time; nothing waits on them.
+
+**Running: the fixes from those answers**, with D55's light testing (below, *Wave 4 fixes*).
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -142,6 +142,17 @@ text sizes, VoiceOver, a Release build.
 Gates on `merge-1` at `35f9d9f`: SarfCore 463 tests (2 known issues), SarfQuiz 779 (1 known), the app 802, JS smoke
 558 / 558, the corpus and every generated fixture up to date. The cover's seven stop messages are written, so their
 known issues are gone.
+
+## Wave 4 fixes · your Wave 4 answers — running since 2026-11-11
+
+Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut from `merge-1` after the answers were
+recorded. They merge with every gate run once, then the agents' simulator looks at the answer sheet and the parse card.
+
+| Unit | Slug | What | State |
+|---|---|---|---|
+| Two tenses | `two-tense-rows` | Voice and Iʿrāb take either reading's value (D56), Swift and the JS, with the parse dumps | running |
+| Answer sheet | `sheet-heights` | two heights (D65), the note and readings in the design's column (D66), bold axis names (D64), the parse gallery pieces retired (D60) | running |
+| Small things | `tidy-4` | the Delete row in the sign red (D67), the build warning in `HomeModelDrillTests`, and tidy-3's two notes | running |
 
 ## Wave 5
 

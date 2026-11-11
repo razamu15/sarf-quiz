@@ -120,7 +120,8 @@ option (مُشْتَقّ is both participles, so either answers *Which derivativ
 
 - 🔒 **D-74 · Every row is answered for the written form, and every reading it admits is correct.** `تَنْصُرُ` is هِيَ **and**
   أَنْتَ; `خِفْتَ` is maʿrūf **and** majhūl; a dual muḍāriʿ conflates manṣūb and majzūm; `تَكَاتَبُوا` is past هُمْ **and**
-  command أَنْتُمْ, so its Tense and doer rows want both (owner, 2026-11-10). D-20's doer rule is now **the rule of the
+  command أَنْتُمْ, so its Tense and doer rows want both (owner, 2026-11-10); أُكْتِبَ is past passive هُوَ and present
+  active manṣūb أَنَا, so its Voice and Iʿrāb rows take either reading's value too (owner, 2026-11-11). D-20's doer rule is now **the rule of the
   screen**, not a special case.
 - **A row is all-or-nothing** — an exact set match. Picking one of a pair is not picking the pair; a correct chip plus a wrong
   one is wrong. A one-pick row with two right chips takes either: يُكْتَبُ is Form I and Form IV (owner, 2026-11-10).
@@ -189,7 +190,9 @@ Later, once the engine returns prefix/stem/suffix, the affixes of the word itsel
 
 🎨 **D-64** The sheet **docks to the bottom**; the word and options stay on screen and scrollable above it. Build it as a
 **bottom safe-area inset** (`.safeAreaInset(edge: .bottom)`), **not** a modal sheet — a modal dims and blocks the thing the learner is meant to look at.
-Rises in **260ms**. The graded options scroll into view automatically.
+Rises in **260ms**. The graded options scroll into view automatically. **Two heights** (owner, 2026-11-11): it opens
+short, with the head and **Continue**, so the card and the rows it grades stay in view; drag or tap it up to read the
+explanation and tips, up to most of the screen.
 
 **Four blocks and one action** (screenshots 03, 06, 07, 08):
 
@@ -308,7 +311,7 @@ the checklist exposes each option as a toggle with its state; the sheet is annou
 ## Mock-up caveats
 
 - **Screenshots 03, 06, 07, 08 show the bidi bug D-62 fixes** — e.g. in 03 `فِعْل مُضَارِع – يُكْتَبُوا from كَتَبَ يَكْتُبُ.` renders its runs out of order. The isolate rule removes it; **do not reproduce the ordering**.
-- The grab handle on the sheet is decorative in the mock; the inset is not draggable (assumed).
+- The grab handle on the sheet is real: it opens the sheet to its tall height (owner, 2026-11-11).
 - Screenshot 08 shows the chip `maʿrūf مَعْلُوم` — a transliteration that does not match the word beside it (Q-14).
 - The four screens are four different questions of one 4-question mock session ("1 of 4" … "4 of 4"); a real Home drill groups ticks by word.
 

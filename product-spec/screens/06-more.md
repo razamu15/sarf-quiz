@@ -25,7 +25,7 @@ title on the left, current value or a one-line description beneath, chevron or c
 | **Study** | **Appearance** | System · Paper · Night | Default **System**. The app follows the system appearance; Paper = `midad`, Night = `midad-night` (D-58). |
 | | **Default quiz length** | 5 · 10 · 20 · ∞ | Default **10**. Seeds Practice's length control; a choice made in Practice is per-session and does not write back. |
 | | **Arabic text size** | *see Q-15* | Prototype default `large`, currently a read-only row. |
-| **Your data** | **Delete my history** | destructive row | Subtitle: **"N answers stored on this device"**, or **"Nothing stored yet"**. |
+| **Your data** | **Delete my history** | destructive row, its title in Midād's sign red (owner, 2026-11-11) | Subtitle: **"N answers stored on this device"**, or **"Nothing stored yet"**. |
 | **About** | **Privacy policy** | link | Required by the App Store. |
 | | **Licences** | link | The bundled fonts are **SIL OFL** — the licence text has to ship with them (D-59). |
 | | **Version** | value | |
