@@ -24,10 +24,11 @@ import SwiftUI
 ///     Form · Tense · ┃ Iʿrāb · Voice · Who the doer can be
 ///     [ Check ]
 ///
-/// A checked parse card opens on its first missed row, just under the card. The
-/// sheet rises in 260ms and the peek with it; reduced motion drops both. The sheet
-/// opens short, and its handle opens it tall and back, sliding as it rises, or at
-/// once under reduced motion. Each new question opens it short again.
+/// A checked parse card opens on its first missed row, as near the card as the
+/// rows can scroll. The sheet rises in 260ms and the peek with it; reduced motion
+/// drops both. The sheet opens short, and its handle opens it tall and back,
+/// sliding as it rises, or at once under reduced motion. Each new question opens
+/// it short again.
 ///
 /// Used by: QuizCoverScreen, on the cover's quiz page.
 struct QuizScreen: View {
@@ -268,9 +269,15 @@ struct QuizScreen: View {
     }
 
     /// Once checked: the sheet is announced, and the answers scroll to what the
-    /// sheet explains. A parse card's first missed row goes just under the card;
-    /// a choice question's right option sits just over the sheet, the options
-    /// before it above; any other answer starts just under the card.
+    /// sheet explains. A parse card's first missed row goes just under the card,
+    /// or as near as the rows can scroll; a choice question's right option sits
+    /// just over the sheet, the options before it above; any other answer starts
+    /// just under the card.
+    ///
+    /// FUTURE FIX, missed row under the card: with too little below it, the first
+    /// missed row can't reach the card. The scroll stops at the rows' end, and a
+    /// right row above it can sit half cut under the card (يُضَرَّبُ's Tense). Room
+    /// under the rows, as much as that row needs, would put it just under the card.
     ///
     /// Used by: the body, as a question is checked.
     private func showTheAnswer(scrolling proxy: ScrollViewProxy) {
