@@ -23,19 +23,19 @@ final class AppModelOpenQuizTests {
         UserDefaults.standard.removePersistentDomain(forName: storageName)
     }
 
-    /// A plan of no verb types walks to a pool with no words: the start gives nothing, openQuiz answers
-    /// false, and no cover goes up.
+    /// A plan of no verb types walks to a pool with no words: the start gives nothing, openQuiz says
+    /// so, and no cover goes up.
     @Test func aPoolThatGivesNothingPutsNothingUp() {
         let plan = QuizPlan(quizType: .produce, tenses: [.madi], voices: [.malum], moods: [.raf],
                             forms: [.i], verbTypes: [], length: .fixed(5))
         let pool = WordPool(plan: plan, lexicon: app.lexicon, conjugation: app.conjugation)
-        #expect(!app.openQuiz(drawingFrom: pool, as: .custom))
+        #expect(app.openQuiz(drawingFrom: pool, as: .custom) == .gaveNoQuestion)
         #expect(app.quizCover == nil)
     }
 
     /// Practice's Start: the counted pool, as custom. The cover is up on the run's first question.
     @Test func aPoolWithWordsPutsTheCoverUpOnItsQuiz() throws {
-        #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .custom))
+        #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .custom) == .opened)
         let cover = try #require(app.quizCover)
         guard case .quiz(let run) = cover.page else { Issue.record("the quiz is not showing"); return }
         #expect(run.sessionKind == .custom)
@@ -43,10 +43,20 @@ final class AppModelOpenQuizTests {
         #expect(run.answers.isEmpty)
     }
 
+    /// A Start that lands while another tab's quiz is up is stale: nothing new starts, and the
+    /// cover up stays on its own run.
+    @Test func aSecondOpenWhileACoverIsUpDoesNothing() throws {
+        #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .custom) == .opened)
+        let cover = try #require(app.quizCover)
+        #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .preset(.salim)) == .anotherQuizShowing)
+        #expect(app.quizCover === cover)
+        #expect(cover.run.sessionKind == .custom)
+    }
+
     /// The run's recorder saves through the app's history: a parse card answered, then ✕ and Quit, takes
     /// the cover down and leaves a row per judged axis this week.
     @Test func anAnswerIsSavedAndQuitTakesTheCoverDown() throws {
-        #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .custom))
+        #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .custom) == .opened)
         let cover = try #require(app.quizCover)
         let model = QuizModel(run: cover.run)
         guard case .parse(let rows) = model.answerArea else { Issue.record("not a parse card"); return }

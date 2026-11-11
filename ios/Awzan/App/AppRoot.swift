@@ -112,7 +112,7 @@ struct AppRoot: View {
         case .endless: sessionKind = .endless
         }
         let pool = WordPool(plan: plan, lexicon: model.lexicon, conjugation: model.conjugation)
-        guard model.openQuiz(drawingFrom: pool, as: sessionKind) else {
+        guard model.openQuiz(drawingFrom: pool, as: sessionKind) == .opened else {
             fatalError("AWZAN_QUIZ=\(name): the first-open plan gave no question")
         }
     }

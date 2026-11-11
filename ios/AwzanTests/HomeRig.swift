@@ -54,9 +54,9 @@ struct HomeRig {
     func model(
         reads: HomeStatsReads,
         playableTypes: @escaping @MainActor () -> [VerbType] = { [] },
-        openQuiz: @escaping @MainActor (WordPool, SessionKind) -> Bool = { _, sessionKind in
+        openQuiz: @escaping @MainActor (WordPool, SessionKind) -> QuizOpening = { _, sessionKind in
             Issue.record("a quiz was opened as \(sessionKind)")
-            return false
+            return .gaveNoQuestion
         }
     ) -> HomeModel {
         let today = Self.today

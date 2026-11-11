@@ -19,9 +19,9 @@ import UIKit
 /// Used by: RootView (the Practice tab).
 struct PracticeScreen: View {
     let model: PracticeModel
-    /// Puts the quiz cover up on a run drawn from the pool, or answers false and
-    /// shows nothing: the app model's openQuiz.
-    let openQuiz: @MainActor (WordPool, SessionKind) -> Bool
+    /// Puts the quiz cover up on a run drawn from the pool, and says what came of
+    /// it: the app model's openQuiz.
+    let openQuiz: @MainActor (WordPool, SessionKind) -> QuizOpening
 
     /// Whether the sheet asking for the Arabic keyboard is up.
     @State private var asksForArabicKeyboard = false
@@ -87,7 +87,7 @@ struct PracticeScreen: View {
 
 #if DEBUG
 #Preview("PracticeScreen · first open, Paper") {
-    PracticeScreen(model: .preview(), openQuiz: { _, _ in false })
+    PracticeScreen(model: .preview(), openQuiz: { _, _ in .gaveNoQuestion })
 }
 
 #Preview("PracticeScreen · the amr alone, Night") {
@@ -95,7 +95,7 @@ struct PracticeScreen: View {
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
         draft.toggle(Tense.amr)
-    }, openQuiz: { _, _ in false })
+    }, openQuiz: { _, _ in .gaveNoQuestion })
     .preferredColorScheme(.dark)
 }
 #endif

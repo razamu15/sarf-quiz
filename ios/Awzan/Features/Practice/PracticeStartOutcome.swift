@@ -17,4 +17,7 @@ enum PracticeStartOutcome: Equatable {
     case gaveNoQuestion
     /// Another Start was still waiting for its count: this tap does nothing.
     case anotherStartUnderWay
+    /// Another tab's Start put the quiz cover up while this one waited for its
+    /// count: this Start is stale, and does nothing.
+    case anotherQuizShowing
 }

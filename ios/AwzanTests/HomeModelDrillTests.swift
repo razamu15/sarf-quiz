@@ -19,12 +19,12 @@ struct HomeModelDrillTests {
     @MainActor
     private final class OpenedQuizzes {
         var opened: [(pool: WordPool, sessionKind: SessionKind)] = []
-        /// What each open answers: true puts the quiz up.
-        var givesAQuestion = true
+        /// What each open answers.
+        var opening = QuizOpening.opened
 
-        func open(_ pool: WordPool, _ sessionKind: SessionKind) -> Bool {
+        func open(_ pool: WordPool, _ sessionKind: SessionKind) -> QuizOpening {
             opened.append((pool, sessionKind))
-            return givesAQuestion
+            return opening
         }
     }
 
@@ -62,13 +62,26 @@ struct HomeModelDrillTests {
     /// Words that give no question: nothing goes up, and the drill says so.
     @Test func aStartThatGivesNoQuestionSaysSo() async throws {
         let quizzes = OpenedQuizzes()
-        quizzes.givesAQuestion = false
+        quizzes.opening = .gaveNoQuestion
         let shipped = rig.shippedTypes
         let model = rig.model(reads: try rig.reads(), playableTypes: { shipped }, openQuiz: quizzes.open)
         model.refresh()
         await model.start(.salim)
         #expect(quizzes.opened.count == 1)
         #expect(model.cannotStart[.salim] == .gaveNoQuestion)
+    }
+
+    /// A Start whose words land after another tab's Start put a quiz up is stale: it
+    /// does nothing, and the drill says nothing is wrong with it.
+    @Test func aStartThatLandsUnderAnotherQuizDoesNothing() async throws {
+        let quizzes = OpenedQuizzes()
+        quizzes.opening = .anotherQuizShowing
+        let shipped = rig.shippedTypes
+        let model = rig.model(reads: try rig.reads(), playableTypes: { shipped }, openQuiz: quizzes.open)
+        model.refresh()
+        await model.start(.salim)
+        #expect(quizzes.opened.count == 1)
+        #expect(model.cannotStart[.salim] == nil)
     }
 
     /// A tap while a Start waits for its words does nothing, so one quiz opens.

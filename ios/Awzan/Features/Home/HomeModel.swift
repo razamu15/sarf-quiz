@@ -35,7 +35,7 @@ final class HomeModel {
     @ObservationIgnored private let conjugation: ConjugationService
     /// A function and not a list, because a setting can change it while the app is open.
     @ObservationIgnored private let playableTypes: @MainActor () -> [VerbType]
-    @ObservationIgnored private let openQuiz: @MainActor (WordPool, SessionKind) -> Bool
+    @ObservationIgnored private let openQuiz: @MainActor (WordPool, SessionKind) -> QuizOpening
     @ObservationIgnored private let quotes: [HomeQuote]
     @ObservationIgnored private let now: () -> Date
 
@@ -56,12 +56,12 @@ final class HomeModel {
     ///   - statsReads: the reads of saved history.
     ///   - lexicon, conjugation: what each drill's words are found in.
     ///   - playableTypes: the verb types a drill may draw from, as they are now.
-    ///   - openQuiz: puts a quiz drawn from a pool up over the tabs; false when it gives no question.
+    ///   - openQuiz: puts a quiz drawn from a pool up over the tabs, and says what came of it.
     ///   - quotes: the quotations to pick from.
     ///   - now: the clock the day streak and this week are read by.
     init(statsReads: HomeStatsReads, lexicon: LexiconService, conjugation: ConjugationService,
          playableTypes: @escaping @MainActor () -> [VerbType],
-         openQuiz: @escaping @MainActor (WordPool, SessionKind) -> Bool,
+         openQuiz: @escaping @MainActor (WordPool, SessionKind) -> QuizOpening,
          quotes: [HomeQuote], now: @escaping () -> Date) {
         self.statsReads = statsReads
         self.lexicon = lexicon
@@ -123,8 +123,10 @@ final class HomeModel {
         let pool = await currentWalk(of: drill).value
         // The walk has already said why.
         guard pool.wordCount > 0 else { return }
-        if !openQuiz(pool, .preset(drill)) {
-            cannotStart[drill] = .gaveNoQuestion
+        switch openQuiz(pool, .preset(drill)) {
+        // A cover another tab put up while the walk ran: this Start is stale.
+        case .opened, .anotherQuizShowing: break
+        case .gaveNoQuestion:              cannotStart[drill] = .gaveNoQuestion
         }
     }
 

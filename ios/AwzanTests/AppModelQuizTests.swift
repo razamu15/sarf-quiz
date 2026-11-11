@@ -50,6 +50,6 @@ final class AppModelQuizTests {
     /// openQuiz by name and type. The closure is made and never called; AppModelOpenQuizTests calls it.
     /// Practice's Start and Home's drills call it, so a changed label stops this building.
     @Test func aTabOpensAQuizWithAPoolAndAKind() {
-        let _: @MainActor (AppModel, WordPool, SessionKind) -> Bool = { $0.openQuiz(drawingFrom: $1, as: $2) }
+        let _: @MainActor (AppModel, WordPool, SessionKind) -> QuizOpening = { $0.openQuiz(drawingFrom: $1, as: $2) }
     }
 }

@@ -189,10 +189,11 @@ final class PracticeModel {
     ///     first open, 10                       openQuiz(pool, .custom)    started
     ///     Write the word, no Arabic keyboard   nothing opened             needsArabicKeyboard
     ///     a pool that draws no question        nothing opened             gaveNoQuestion
+    ///     Home's drill went up while it waited nothing opened             anotherQuizShowing
     ///
     /// Used by: the Practice screen's Start, with the app model's openQuiz.
     func start(installedKeyboardLanguages: [String],
-               openQuiz: @MainActor (WordPool, SessionKind) -> Bool) async -> PracticeStartOutcome {
+               openQuiz: @MainActor (WordPool, SessionKind) -> QuizOpening) async -> PracticeStartOutcome {
         guard !startUnderWay else { return .anotherStartUnderWay }
         startUnderWay = true
         defer { startUnderWay = false }
@@ -204,11 +205,19 @@ final class PracticeModel {
         case .fixed:   .custom
         case .endless: .endless
         }
-        guard !count.isEmpty, openQuiz(count.pool, sessionKind) else {
+        guard !count.isEmpty else {
             planThatGaveNoQuestion = count.plan
             return .gaveNoQuestion
         }
-        return .started
+        switch openQuiz(count.pool, sessionKind) {
+        case .opened:
+            return .started
+        case .gaveNoQuestion:
+            planThatGaveNoQuestion = count.plan
+            return .gaveNoQuestion
+        case .anotherQuizShowing:
+            return .anotherQuizShowing
+        }
     }
 
     /// Whether the last Start drew no question from the draft as it is now. Any
