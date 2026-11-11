@@ -28,6 +28,14 @@ struct HomeModelDrillTests {
         }
     }
 
+    /// The types a model may play, which a test changes partway through.
+    ///
+    /// Used by: aChangedPlanIsWalkedAgain.
+    @MainActor
+    private final class PlayableTypes {
+        var types: [VerbType] = []
+    }
+
     /// Each drill's Start opens a quiz drawn from that drill's own plan, as that drill.
     @Test(arguments: DrillPreset.allCases)
     func aStartOpensTheDrillsPool(_ drill: DrillPreset) async throws {
@@ -101,13 +109,13 @@ struct HomeModelDrillTests {
     @Test func aChangedPlanIsWalkedAgain() async throws {
         let quizzes = OpenedQuizzes()
         let shipped = rig.shippedTypes
-        var playable: [VerbType] = []
-        let model = rig.model(reads: try rig.reads(), playableTypes: { playable }, openQuiz: quizzes.open)
+        let playable = PlayableTypes()
+        let model = rig.model(reads: try rig.reads(), playableTypes: { playable.types }, openQuiz: quizzes.open)
         model.refresh()
         await model.start(.salim)
         #expect(model.cannotStart[.salim] == .noWords)
 
-        playable = shipped
+        playable.types = shipped
         model.refresh()
         #expect(model.cannotStart[.salim] == nil)
         await model.start(.salim)
