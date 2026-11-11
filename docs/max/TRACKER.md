@@ -150,7 +150,7 @@ recorded. They merge with every gate run once, then the agents' simulator looks 
 
 | Unit | Slug | What | State |
 |---|---|---|---|
-| Two tenses | `two-tense-rows` | Voice and Iʿrāb take either reading's value (D56), Swift and the JS, with the parse dumps | running |
+| Two tenses | `two-tense-rows` | Voice and Iʿrāb name every reading's value, as the doer row does (D56), Swift and the JS, with the parse dumps | running |
 | Answer sheet | `sheet-heights` | two heights (D65), the note and readings in the design's column (D66), bold axis names (D64), the parse gallery pieces retired (D60) | running |
 | Small things | `tidy-4` | the Delete row in the sign red (D67), the build warning in `HomeModelDrillTests`, and tidy-3's two notes | running |
 

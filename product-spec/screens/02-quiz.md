@@ -121,7 +121,7 @@ option (مُشْتَقّ is both participles, so either answers *Which derivativ
 - 🔒 **D-74 · Every row is answered for the written form, and every reading it admits is correct.** `تَنْصُرُ` is هِيَ **and**
   أَنْتَ; `خِفْتَ` is maʿrūf **and** majhūl; a dual muḍāriʿ conflates manṣūb and majzūm; `تَكَاتَبُوا` is past هُمْ **and**
   command أَنْتُمْ, so its Tense and doer rows want both (owner, 2026-11-10); أُكْتِبَ is past passive هُوَ and present
-  active manṣūb أَنَا, so its Voice and Iʿrāb rows take either reading's value too (owner, 2026-11-11). D-20's doer rule is now **the rule of the
+  active manṣūb أَنَا, so its Voice row wants maʿrūf and majhūl and its Iʿrāb row mabnī and manṣūb (owner, 2026-11-11). D-20's doer rule is now **the rule of the
   screen**, not a special case.
 - **A row is all-or-nothing** — an exact set match. Picking one of a pair is not picking the pair; a correct chip plus a wrong
   one is wrong. A one-pick row with two right chips takes either: يُكْتَبُ is Form I and Form IV (owner, 2026-11-10).

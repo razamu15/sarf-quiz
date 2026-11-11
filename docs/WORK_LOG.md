@@ -17,8 +17,8 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 - **The end-of-wave pass** drove every screen on the simulator and reviewed the whole wave: 22 findings. One fix round
   fixed fifteen of them, among them the answer sheet covering the card, a crash on a second tap, and a failed delete
   reading as no history. All gates pass (SarfCore 463, SarfQuiz 779, app 802, JS 558).
-- **You answered twelve questions** here (ledger D56–D67). Four need code: Voice and Iʿrāb taking either tense's
-  reading, an answer sheet with two heights and the design's column, bold axis names, the parse gallery pieces retired,
+- **You answered twelve questions** here (ledger D56–D67). Four need code: Voice and Iʿrāb naming both tenses'
+  readings, an answer sheet with two heights and the design's column, bold axis names, the parse gallery pieces retired,
   and the Delete row in red. Those are running as three small fix units. Not yet seen by anyone: a typed answer, the
   smallest phone, large text, VoiceOver.
 - **Doc edits:** the spec's two-tense examples, the sheet's two heights, Practice's Form I chip, More's Delete row, the
