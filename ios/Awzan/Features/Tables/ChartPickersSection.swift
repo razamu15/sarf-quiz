@@ -39,7 +39,8 @@ struct ChartPickersSection: View {
     }
 
     /// A picker reads the model and writes through its `select` method.
-    private func binding<Value>(_ read: KeyPath<TablesModel, Value>, _ write: @escaping (Value) -> Void) -> Binding<Value> {
+    private func binding<Value>(_ read: KeyPath<TablesModel, Value>,
+                                _ write: @escaping @MainActor (Value) -> Void) -> Binding<Value> {
         Binding(get: { model[keyPath: read] }, set: write)
     }
 }
