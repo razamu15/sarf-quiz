@@ -37,6 +37,9 @@ struct QuizScreen: View {
     /// The height under the bar, which the sheet takes at most half of. Nil until
     /// the screen is first laid out.
     @State private var heightUnderTheBar: CGFloat?
+    /// Whether the run has been handed back to the cover, by See results, End quiz
+    /// or Quit, while this screen fades out.
+    @State private var hasLeft = false
     @FocusState private var isTyping: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -66,7 +69,7 @@ struct QuizScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             QuizBarSection(progress: model.barProgress, droppedRows: model.droppedRows,
-                           quit: tapQuit, endQuiz: finish)
+                           quit: tapQuit, endQuiz: { leave(by: finish) })
                 .padding(.horizontal, Midad.space4)
             VStack(spacing: 0) {
                 if model.isChecked {
@@ -106,7 +109,7 @@ struct QuizScreen: View {
         .background(Midad.ground)
         .overlay { peekLayer }
         .alert(QuizCopy.quitAlertTitle, isPresented: $isAskingToQuit) {
-            Button(QuizCopy.quit, role: .destructive) { quit() }
+            Button(QuizCopy.quit, role: .destructive) { leave(by: quit) }
             Button(QuizCopy.cancel, role: .cancel) {}
         }
         .sensoryFeedback(trigger: model.answerSheet?.isCorrect) { _, isCorrect in
@@ -133,7 +136,7 @@ struct QuizScreen: View {
             QuizChoiceAnswers(picking: picking, options: options) { model.tapOption($0) }
         case .typed(let text, let isCorrect):
             QuizTypedAnswer(text: text, isCorrect: isCorrect, isFocused: $isTyping,
-                            enter: { model.enterText($0) }, submit: { model.check() })
+                            enter: { model.enterText($0) }, submit: check)
         case .parse(let rows):
             QuizParseAnswers(rows: rows) { model.tapChip($0, in: $1) }
         }
@@ -146,10 +149,13 @@ struct QuizScreen: View {
     private var dock: some View {
         ZStack(alignment: .bottom) {
             if let sheet = model.answerSheet {
-                QuizAnswerSheetSection(sheet: sheet, openFullTable: openPeek) { continueOn(sheet.continueStep) }
-                    // On the bottom edge, so its fill runs on under the home indicator.
-                    .frame(maxHeight: heightUnderTheBar.map { $0 / 2 }, alignment: .bottom)
-                    .transition(.move(edge: .bottom))
+                let questionIndex = model.questionIndex
+                QuizAnswerSheetSection(sheet: sheet, openFullTable: openPeek) {
+                    continueOn(sheet.continueStep, from: questionIndex)
+                }
+                // On the bottom edge, so its fill runs on under the home indicator.
+                .frame(maxHeight: heightUnderTheBar.map { $0 / 2 }, alignment: .bottom)
+                .transition(.move(edge: .bottom))
             } else {
                 switch model.checkButton {
                 case .hidden:
@@ -168,7 +174,7 @@ struct QuizScreen: View {
     ///
     /// Used by: dock.
     private var checkButton: some View {
-        Button(QuizCopy.check) { model.check() }
+        Button(QuizCopy.check, action: check)
             .buttonStyle(.midadPrimary)
             .padding(.horizontal, Midad.space4)
             .padding(.vertical, Midad.space2)
@@ -207,18 +213,42 @@ struct QuizScreen: View {
         if model.quitAsksFirst {
             isAskingToQuit = true
         } else {
-            quit()
+            leave(by: quit)
         }
     }
 
-    /// The sheet's one button: the next question, or Results after the last.
+    // CHOICE: a stale tap is caught here, where the transitions are, and the run's
+    // and the cover's stops stay for a call no tap could make.
+    /// The sheet's one button: the next question, or Results after the last. A
+    /// second tap, on the sheet of a question already left as it slides out, does
+    /// nothing.
     ///
-    /// Used by: the sheet's Continue.
-    private func continueOn(_ step: QuizModel.ContinueStep) {
+    /// Used by: the sheet's Continue, with the question it was drawn for.
+    private func continueOn(_ step: QuizModel.ContinueStep, from questionIndex: Int) {
+        guard questionIndex == model.questionIndex, model.isChecked else { return }
         switch step {
         case .nextQuestion: model.advance()
-        case .seeResults:   finish()
+        case .seeResults:   leave(by: finish)
         }
+    }
+
+    /// Check: grades the question. A second tap, on the button as the sheet
+    /// replaces it, does nothing.
+    ///
+    /// Used by: the Check button, and Return in the answer field.
+    private func check() {
+        guard !model.isChecked else { return }
+        model.check()
+    }
+
+    /// Hands the run back to the cover once: See results, End quiz or Quit. A
+    /// second tap while the screen fades out does nothing.
+    ///
+    /// Used by: continueOn(_:from:), the bar's End quiz and ✕, the Quit alert.
+    private func leave(by exit: @MainActor () -> Void) {
+        guard !hasLeft else { return }
+        hasLeft = true
+        exit()
     }
 
     /// Opens the peek on the sheet's chart.

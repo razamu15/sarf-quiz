@@ -33,6 +33,8 @@ struct ResultsScreen: View {
     @State private var peek: QuizPeekModel?
     /// Whether the last Same setup again drew no question.
     @State private var sameSetupGaveNothing = false
+    /// Whether a way out has handed Results back to the cover, while it fades out.
+    @State private var hasLeft = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The quiz cover's close: Done.
@@ -107,15 +109,24 @@ struct ResultsScreen: View {
         peek = QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
     }
 
-    /// Hands a way out to the quiz cover. Same setup again that drew no question
-    /// leaves Results up and says so.
+    /// Hands a way out to the quiz cover, once. Same setup again that drew no
+    /// question leaves Results up and says so. A second tap while Results fades
+    /// out does nothing.
     ///
     /// Used by: the buttons.
     private func leave(_ exit: ResultsModel.Exit) {
+        guard !hasLeft else { return }
         switch exit {
-        case .drillTheMisses(let questions): drillAgain(questions)
-        case .sameSetupAgain:                sameSetupGaveNothing = !sameSetupAgain()
-        case .done:                          done()
+        case .drillTheMisses(let questions):
+            hasLeft = true
+            drillAgain(questions)
+        case .sameSetupAgain:
+            let started = sameSetupAgain()
+            hasLeft = started
+            sameSetupGaveNothing = !started
+        case .done:
+            hasLeft = true
+            done()
         }
     }
 }
