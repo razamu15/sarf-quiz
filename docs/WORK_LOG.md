@@ -19,7 +19,9 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
   own; the prefix tip is limited to Forms I and V–X, with a new tip for II–IV; the short sheet stays as built.
 - **Merged `tips-2`:** those two tips, in Swift and the JS (38 tips now; JS 573, SarfQuiz 798). Its writer found a
   third false tip (a Form VII–X past opens on a kasra, not a fatḥa). You answered its three questions here (D72–D74),
-  and the follow-up is running on the same branch.
+  and the follow-up is merged too (39 tips; JS 576, SarfQuiz 803).
+- **Two more voice tips** were false on hollow, doubled and defective words (26 of 114 in the dump). You answered
+  here (D75–D76): they step aside there, and a hollow tip and a doubled tip show instead. Running on the same branch.
 - **Doc edits:** the design-system spec's `ParseAxes` row, the smoke count (566).
 
 ## 2026-11-10 (night) — Wave 4: every screen built, then one thorough pass

@@ -4,10 +4,10 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-Nothing. You answered `tips-2`'s three questions here on 2026-11-11 (ledger D72–D74). Walkthroughs 1 and 2 happen
+Nothing. You answered the voice tips' questions here on 2026-11-11 (ledger D75–D76). Walkthroughs 1 and 2 happen
 when you have time; nothing waits on them.
 
-**Running: `tips-2`'s follow-up** (D72–D74), on the same branch.
+**Running: the voice tips** (D75, D76), on `tips-2`'s branch.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -155,13 +155,13 @@ commit corrected a doc line.
 | Two tenses | `two-tense-rows` | Voice and Iʿrāb name every reading's value, as the doer row does (D56), Swift and the JS, with the parse dumps | merged 2026-11-11 |
 | Answer sheet | `sheet-heights` | two heights (D65), the note and readings in the design's column (D66), bold axis names (D64), the parse gallery pieces retired (D60) | merged 2026-11-11 |
 | Small things | `tidy-4` | the Delete row in the sign red (D67), the build warning in `HomeModelDrillTests`, and tidy-3's two notes | merged 2026-11-11 |
-| Tips | `tips-2` | a two-tense row's own tip (D69); the prefix tip kept to Forms I and V–X, with a II–IV tip (D70) | merged 2026-11-11 |
+| Tips | `tips-2` | a two-tense row's own tip (D69); the prefix tip kept to Forms I and V–X, with a II–IV tip (D70); then the 4 cells named (D72), the II–IV tip both ways (D73), and the past tip kept to Forms I–VI, with a VII–X tip (D74) | merged 2026-11-11 |
 
 Gates on `merge-1` at `55615a4`: SarfCore 463 tests (2 known issues), SarfQuiz 787 (1 known), the app 804, JS smoke
 566 / 566, the corpus and every generated fixture up to date.
 
-`tips-2` was cut from `386cbb8`, once these three had merged. Gates on `merge-1` with it: SarfCore 463, SarfQuiz 798 (1 known), the app 804, JS smoke 573 / 573, every
-fixture up to date. 38 tips.
+`tips-2` was cut from `386cbb8`, once these three had merged. Gates on `merge-1` with it and its follow-up: SarfCore 463, SarfQuiz 803 (1 known), the app 804, JS smoke 576 / 576,
+every fixture up to date. 39 tips.
 
 ## Wave 5
 

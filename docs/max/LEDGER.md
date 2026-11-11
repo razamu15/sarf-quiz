@@ -88,6 +88,8 @@ Your decisions. Every agent brief carries these.
 | D72 | The two-tense test stays read off the card's Tense row, and the 4 cells where it differs from the exact test (بِعْنَ, زِدْنَ: their Voice row shows the two-tense tip, not `voice-collapses-in-writing`) are an accepted trade-off named in the code. No new field on `AxisRow`. | 2026-11-11 |
 | D73 | The Forms II–IV tip also shows on the reverse mistake, a majhūl II–IV muḍāriʿ answered maʿlūm, leading `majhul-mudari-shows-twice`. | 2026-11-11 |
 | D74 | `malum-madi-opens-on-a-fatha` shows only on Forms I–VI. Forms VII–X get a tip of their own: "In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.", with اِكْتَتَبَ · اُكْتُتِبَ. In Swift and the JS. | 2026-11-11 |
+| D75 | `majhul-madi-first-and-last` and `malum-madi-opens-on-a-fatha` show only on words whose two voices carry the marks they name. They stay off Form I hollow words (زُرْتِ · زِرْتِ, بَاعُوا · بِيعُوا), merged doubled cells (حَبَّ · حُبَّ) and defective plurals (اُقْتُضُوا): 26 of the 114 past words they fired on in the tips dump. (Asked twice: the first two answers pulled against each other.) | 2026-11-11 |
+| D76 | Where those step aside, two new tips. Hollow: "In a hollow verb the first vowel decides: the majhūl opens on a kasra, the maʿlūm on a fatḥa or a ḍamma.", with قَالَ · قِيلَ, only where the two voices are spelled differently (قُلْتُ · قِلْتُ, not بِعْتُ). Doubled: "In a doubled verb the kasra hides in the shadda, so the ḍamma on the first letter is the majhūl's one sign.", with مَدَّ · مُدَّ, on the merged cells only (مُدَّ, not مُدِدْتُ). A defective plural gets neither. In Swift and the JS. | 2026-11-11 |
 
 ## Choices
 
@@ -234,8 +236,11 @@ Your decisions. Every agent brief carries these.
 | 139 | tips-2 | D69's tip is three tips with the same words, one per row type (Voice, Iʿrāb, doer), because a tip has one category | one tip with a list of categories | yes — `tips.json`'s table | `tips.js`, `Tip+All.swift` | |
 | 140 | tips-2 | The form lists are written out: `malum-prefix-is-fatha` on I and V–X, `forms-ii-to-iv-damma-in-both-voices` on II, III and IV, placed after it | "not II–IV" | yes — `tips.json` | `drawnInForms(_:_:)`, both tip tables | |
 | 141 | tips-2 | The tips dump gets a seventh plan (Form IV's past and present, both voices, rafʿ and naṣb, sound and doubled), and its dedupe counts the form and the Tense row | no plan, so no two-tense Voice or Iʿrāb line reaches the twin | yes — `tips.json`, the twin | `dump-tips.mjs` | |
+| 142 | tips-2 | The whole Forms II–IV tip stays off a two-tense row, both ways round, so أُكْتِبَ drawn as the present and answered majhūl shows the two-tense tip alone | keep only the reverse case off those rows | yes — `tips.json` | `tips.js`, `Tip+All.swift` | |
+| 143 | tips-2 | The Forms II–IV tip sits just after the two-tense tip, ahead of `majhul-mudari-shows-twice` | leave it where it was and move `majhul-mudari-shows-twice` after it | yes — `tips.json` | both tip tables | |
+| 144 | tips-2 | The Forms VII–X tip sits after `malum-madi-opens-on-a-fatha` and stays off a two-tense row; the form lists are written out (`FATHA_OPENING_PAST_FORMS`, `KASRA_OPENING_PAST_FORMS`) | another place or id | yes — `tips.json` | both tip tables | |
 
 **On their cards, built on by nothing:** prep-engines 1 · prep-app 6 · prep-design 13 · r3a 4 · r3 6 · r2 10 · r5 12 ·
 s4-1 17 · s8a 17 · d3-0 16 · d3a 16 · d3b 25 · d3c 28 · r4 13 · r6 15 · r2-d5 6 · s2-2-2-3 8 · s3-1 3 · s3-2 3 · s3-3 6 · s4-8 8 · s4-11 12 · s5-1 10 · s7-1-7-3 7 · skeleton-builders 3 · skeleton-run 3 · s4-2 6 · s4-3 12 · s4-4 9 · s4-5 10 · s4-6-4-7 14 · skeleton-cover 1 · s5-2-5-3 11 · r3b 6 · s2-d13 6 · tidy-2 9 · s4-9 13 ·
 s5-4-5-5 26 · s4-10 12 · s7-2 8 · s6-1 9 · parse-fixes 10 · derived-fixes 13 · tip-fix 9 · s4-12-4-13 11 · s8b 17 ·
-tense-row 3 · s6-2-6-3 15 · s5-6 8 · s7-4-7-5 12 · tidy-3 8 · two-tense-rows 2 · sheet-heights 9 · tidy-4 5 · tips-2 4.
+tense-row 3 · s6-2-6-3 15 · s5-6 8 · s7-4-7-5 12 · tidy-3 8 · two-tense-rows 2 · sheet-heights 9 · tidy-4 5 · tips-2 6.
