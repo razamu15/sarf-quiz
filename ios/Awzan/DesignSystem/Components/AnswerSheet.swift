@@ -22,7 +22,8 @@ public struct AnswerSheetButton {
 ///
 /// CHOICE: it lives beside AnswerSheet, which builds it.
 ///
-/// Used by: AnswerSheet, and AnswerSheetTests.
+/// Used by: AnswerSheet, which builds it; AnswerSheetDetails, which draws it; and
+/// AnswerSheetTests.
 public struct AnswerSheetTip: Equatable, Sendable {
     public let text: String
     public let hasLightbulb: Bool
@@ -43,7 +44,8 @@ public struct AnswerSheetTip: Equatable, Sendable {
 /// explanation and the tips is isolated.
 ///
 /// Given less height than it needs, the head and Continue stay put and the diff,
-/// the explanation and the tips scroll between them.
+/// the explanation and the tips scroll between them. Given more, it is as tall
+/// as its blocks.
 ///
 /// CHOICE: the quiz screen docks it as a bottom inset, raises it, caps its height,
 /// and plays the success or error haptic; the sheet only draws.
@@ -72,7 +74,9 @@ public struct AnswerSheet: View {
     private let continueButton: AnswerSheetButton
 
     @ScaledMetric(relativeTo: .title3) private var verdictMarkSize: CGFloat = 20
-    @ScaledMetric(relativeTo: .body) private var lightbulbSize: CGFloat = 15
+    /// The details' own height, which their scroll view keeps to. Nil until they are
+    /// first laid out.
+    @State private var detailsHeight: CGFloat?
 
     /// - Parameters:
     ///   - verdict: ✓ for a right answer, ✕ for a wrong one. Its colour is the verdict's.
@@ -137,12 +141,13 @@ public struct AnswerSheet: View {
     public var body: some View {
         SheetSurface {
             head
-            // Offered what the head and Continue leave, after them.
-            ViewThatFits(in: .vertical) {
-                details
-                ScrollView { details }
+            ScrollView {
+                AnswerSheetDetails(diff: diff, explanation: explanation, tips: tips)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { detailsHeight = $0 }
             }
-            .layoutPriority(-1)
+            .scrollBounceBehavior(.basedOnSize)
+            // As tall as the details, or as much as the head and Continue leave.
+            .frame(idealHeight: detailsHeight, maxHeight: detailsHeight)
             Button(continueButton.label, action: continueButton.action)
                 .buttonStyle(.midadPrimary)
                 .padding(.top, Midad.space1)
@@ -184,39 +189,6 @@ public struct AnswerSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-    }
-
-    /// The blocks between the head and Continue: a typed miss's diff, the
-    /// explanation, the tips. They scroll when the sheet is short of room.
-    private var details: some View {
-        VStack(alignment: .leading, spacing: Midad.space3) {
-            if let diff { diff }
-            RunningText(explanation, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
-                .foregroundStyle(Midad.ink)
-            if !tips.isEmpty { tipList }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private var tipList: some View {
-        VStack(alignment: .leading, spacing: Midad.space2) {
-            ForEach(Array(tips.enumerated()), id: \.offset) { _, tip in
-                HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
-                    // The second tip keeps the lightbulb's column, so both line up.
-                    Image(systemName: "lightbulb")
-                        .font(.system(size: lightbulbSize))
-                        .foregroundStyle(Midad.inkMuted)
-                        .opacity(tip.hasLightbulb ? 1 : 0)
-                        .accessibilityHidden(true)
-                    // CHOICE: `body` (15/22); the design's tip is 14/21, which no style holds.
-                    RunningText(tip.text, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
-                        .foregroundStyle(Midad.inkMuted)
-                }
-            }
-        }
-        .padding(.top, Midad.space3)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(alignment: .top) { Rectangle().fill(Midad.line).frame(height: 1) }
     }
 }
 

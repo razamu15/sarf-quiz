@@ -44,25 +44,28 @@ struct AnswerSheetTests {
     /// CHOICE: a test reads one part of a drawing by leaving every other text empty, or by
     /// comparing two drawings that differ only in that part, since a test cannot read what
     /// SwiftUI drew as a tree of views.
-    private func bareSheet(
-        _ verdict: VerdictMark, fullTable: AnswerSheetButton? = nil, tips: [String] = []
-    ) throws -> RenderedView {
+    private func bareSheet(_ verdict: VerdictMark, fullTable: AnswerSheetButton? = nil) throws -> RenderedView {
         try RenderedView(
             AnswerSheet(
                 verdict: verdict, verdictWord: "", verdictNote: nil, readings: [], fullTable: fullTable, diff: nil,
-                explanation: "", tips: tips, continueButton: AnswerSheetButton("") {}
+                explanation: "", tips: [], continueButton: AnswerSheetButton("") {}
             )
             .frame(width: 390)
         )
     }
 
-    /// How many points of a sheet with these tips are `inkMuted`. Every text is empty and
-    /// the verdict is ✓, so what `inkMuted` the tips add is a lightbulb.
+    /// How many points of the sheet's details with these tips are `inkMuted`. Every text
+    /// is empty, so what `inkMuted` the tips add is a lightbulb. The details are drawn on
+    /// their own: in the sheet they sit in a scroll view, which an offscreen drawing
+    /// leaves blank.
     private func lightbulbPoints(tips: [String]) throws -> Double {
-        try bareSheet(.tick, tips: tips).points(of: Midad.inkMuted)
+        try RenderedView(
+            AnswerSheetDetails(diff: nil, explanation: "", tips: AnswerSheet.drawnTips(tips))
+                .frame(width: 350)
+        ).points(of: Midad.inkMuted)
     }
 
-    /// The sheet draws the lightbulb only where the tip has it: a second tip adds no
+    /// The details draw the lightbulb only where the tip has it: a second tip adds no
     /// second lightbulb.
     @Test func theSheetDrawsOneLightbulbForTwoTips() throws {
         let none = try lightbulbPoints(tips: [])
@@ -139,15 +142,12 @@ struct AnswerSheetTests {
     /// The diff slot draws the diff it is given: its marked letters and the tint behind them.
     @Test func theDiffSlotDrawsTheDiff() throws {
         let withDiff = try RenderedView(
-            AnswerSheet(
-                verdict: .cross, verdictWord: "Not quite", verdictNote: nil,
-                readings: [], fullTable: nil,
+            AnswerSheetDetails(
                 diff: AnswerDiff(typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ",
                                  expectedLabel: "Correct", divergeAt: 3, note: nil),
-                explanation: "يَظْهَرُ is فِعْل مُضَارِع مَرْفُوع.",
-                tips: [], continueButton: AnswerSheetButton("Continue") {}
+                explanation: "يَظْهَرُ is فِعْل مُضَارِع مَرْفُوع.", tips: []
             )
-            .frame(width: 390)
+            .frame(width: 350)
         )
         #expect(withDiff.contains(Midad.sign))
         #expect(withDiff.share(of: Midad.signSoft) > 0.003)
