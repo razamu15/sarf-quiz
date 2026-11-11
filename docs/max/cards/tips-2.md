@@ -185,3 +185,90 @@ parse line gains `tenseRowWanted`, and the seventh plan and the form in the dedu
 
 - `FUTURE FIX, hollow passives`, at `majhul-madi-first-and-last` in both tables.
 - `FUTURE FIX, kasra-opening pasts` is closed.
+
+## Follow-up (D75–D76)
+
+*Base `c1b4922`.*
+
+**What changed:**
+
+- **A new helper, `pastVoiceSigns`.** It is `tips/past-voice-signs.js` in the JS and `PastVoiceSigns` in Swift. It sorts
+  a past word by how its two voices differ, using the verb type, the form, and the slot's past ending class (the
+  doubled engine's merged and unfolded slots):
+  - `dammaFirstKasraBeforeLast`: كَتَبَ · كُتِبَ, a ḍamma first and a kasra before the last letter;
+  - `hollowFirstVowel`: Form I hollow, قَالَ · قِيلَ;
+  - `doubledKasraInShadda`: a merged cell of a doubled verb in Form I or VIII (مُدَّ, اُمْتُدَّ);
+  - `defectivePluralNoKasra`: a defective plural, رَمَوْا · رُمُوا.
+- `majhul-madi-first-and-last` and `malum-madi-opens-on-a-fatha` now show only on the first class.
+- **Two new tips, in the owner's words:**
+  - `hollow-past-first-vowel-decides` fires either way round, only where the Voice row takes one voice, so the two
+    voices are spelled apart;
+  - `doubled-past-damma-is-the-one-sign` fires either way round, on merged cells in Forms I–VI.
+
+  Both stay off two-tense rows.
+- `FUTURE FIX, hollow passives` is gone.
+
+**The exact check.** Over every past cell with both voices, all gates on (4,760 cells), each class matches what the
+two spellings carry. Smoke checks this, and so does `PastVoiceSignsTests`; the kasra test is "a kasra on any letter
+after the first". Your `past-vowels.mjs` prints 26 lines on the old `tips.json` and none on the new one.
+
+**The cells that change, by class:**
+
+| class | cells | what they get now |
+|---|---|---|
+| Form I hollow, voices spelled apart | 95 (زُرْتِ · زِرْتِ, قَالَ · قِيلَ, بَاعُوا · بِيعُوا, لُمْنَا · لِمْنَا, ذُقْتِ · ذِقْتِ) | the hollow tip, either way round |
+| Form I hollow, spelled alike | 45 (بِعْتَ, زِدْنَا, خِفْنَ, هِبْتُم, نِلْتُ) | `voice-collapses-in-writing` alone |
+| Form I merged doubled | 90 (حَبَّ · حُبَّ, حَلَّتْ, رَدَّا, شَدَّتَا, هَمَّ, مَسَّتْ, بَثَّتَا, ضَمَّا, شَقُّوا) | the doubled tip, either way round |
+| Form VIII merged doubled | 5 (اِشْتَقَّ · اُشْتُقَّ) | the Forms VII–X tip when maʿlūm is answered majhūl; nothing the other way (*Needs the owner* 1) |
+| defective plural | 71 (رَمَوْا · رُمُوا, اِقْتَضَوْا · اُقْتُضُوا) | nothing, but the Forms VII–X tip on a VIII or X maʿlūm answered majhūl |
+
+All 25 of the dump's words are among these.
+
+### Needs the owner
+
+1. **Some wrong Voice rows now get no tip.** The suites required a tip on every wrong answer. Two cases now get
+   none:
+   - a defective plural's Voice row, which is your decision (D76);
+   - Form VIII's merged doubled majhūl answered maʿlūm (اُشْتُقَّ). The doubled tip keeps to Forms I–VI, because
+     VIII's maʿlūm opens on a kasra and its tāʾ changes vowel too, so "one sign" isn't true there.
+
+   Smoke and `TipSweepTests` now count these Voice rows apart, named in the test, so the rest still have to get a
+   tip. **Would you like either of these instead?**
+   - The Forms VII–X tip both ways round. It is true for every VII–X pair, and would cover اُشْتُقَّ and اُقْتُضُوا.
+   - Words for a Forms I–VI defective-plural tip.
+2. **`wiring: tips-2 (MadiEndingClass is public)`.** `SharedGrammar.swift`, an engine file, makes `MadiEndingClass`
+   and `PronounSlot.madiEndingClass` public, as `mudariEndingClass` already is. It comes before the Swift commit,
+   which needs it.
+3. **For the merge:**
+   - smoke is **583** (576) and there are **41 tips** (39), with the same three doc lines out of date;
+   - `PastVoiceSignsTests` (2 tests) isn't matched by `--filter 'Tip|Confusion|Parse'`, so I ran it on its own.
+
+### Choices to veto
+
+| # | the choice | instead it could | built on? | where |
+|---|---|---|---|---|
+| 1 | The classes come from what the grammar declares (verb type, form, past ending class), not from the two spellings. A tip has the answer, not the conjugation service | give the tips the conjugation service, which changes `Tip.shown`'s signature | no | `pastVoiceSigns`, `PastVoiceSigns` |
+| 2 | The doubled forms that hide the kasra are written out: I and VIII. IV and X move it back (أُمِدَّ), III and VI don't merge in the majhūl (مُودِدَ) | — | no | the same |
+| 3 | A defective plural is 3mp alone. The majhūl keeps its kasra in 3fs and 3fd (رُمِيَتْ). The naqis engine's past dropping slots are 3mp, 3fs and 3fd, but that list is about the maʿlūm | use the engine's list | no | the same |
+| 4 | The lafīf types count as defective plurals too, by their weak lām, though no engine writes them yet | leave them out until an engine does | no | the same |
+| 5 | The doubled tip keeps to Forms I–VI (in practice Form I) | include VIII | no | both tables |
+| 6 | "Spelled apart" is read off the Voice row taking one voice, with a new trigger case `oneKeyRight(_:)` | test the spellings | no | `TipTrigger.swift` |
+| 7 | Two moves to keep files under 400 lines: `readingsSpanTwoTenses` to `tips/readings-span-two-tenses.js`, and `Tip.questionKindTips` to `Tip+QuestionKinds.swift`, word for word | let the files run long | no | refactor commits |
+| 8 | The tips dump's dedupe now counts the verb type | — | yes: `tips.json` | `dump-tips.mjs` |
+
+### Proof
+
+- Smoke: **583 passed, 0 failed**. That includes 6 worked-word checks and the check over every past cell.
+- Every `dump-*.mjs --check` and `export-content.mjs --check`: **up to date**.
+- `swift test --filter 'Tip|Confusion|Parse'`: **223 tests in 37 suites passed**. `--filter PastVoiceSigns`: **3 tests
+  in 2 suites passed**.
+- `tips.json`: **41 tips**, 12,214 judgements and 1,095 cards. Only 2 lines with a pick get no tip, both اُقْتُضُوا
+  answered maʿlūm.
+
+**Not checked:** the app tests, the whole SarfQuiz package and the simulator. The wiring changes only an access
+level in SarfCore.
+
+### Leaves for later
+
+- *Needs the owner* 1.
+- `FUTURE FIX, hollow passives` is closed.
