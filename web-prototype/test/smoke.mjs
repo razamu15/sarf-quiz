@@ -2679,6 +2679,57 @@ const rowTips = (q, axis, picks) => {
   'رُمُوا · رَمَوْا, a defective plural, get no past voice tip either way round');
 }
 
+// Over every past cell with both voices, every verb type, pastVoiceSigns() says
+// what the two spellings carry. A sound word's maʿlūm opens on a fatḥa (Forms
+// I–VI) or a kasra (VII–X) and its majhūl on a ḍamma, with a kasra after; a
+// hollow word's majhūl opens on a kasra and, spelled apart, its maʿlūm on a
+// fatḥa or a ḍamma; a Forms I–VI merged doubled cell opens fatḥa · ḍamma with no
+// kasra; every other class lacks one of the sound marks. The kasra test is a
+// kasra on any letter after the first.
+{
+  const MARK = /[ً-ْٰ]/;
+  const letterGroups = (w) => [...w].reduce((out, ch) => {
+    if (MARK.test(ch) && out.length) out[out.length - 1] += ch; else out.push(ch);
+    return out;
+  }, []);
+  const firstVowel = (w) => {
+    const first = letterGroups(w)[0];
+    if (first.startsWith('آ') || first.includes('َ')) return 'a';
+    if (first.includes('ُ')) return 'u';
+    return first.includes('ِ') ? 'i' : '-';
+  };
+  const kasraAfterFirst = (w) => letterGroups(w).slice(1).some((g) => g.includes('ِ'));
+  const fathaForms = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+  const allTypes = new Set(availableTypes({ mahmuz: true, lafif: true }));
+  let checked = 0;
+  const wrong = [];
+  for (const root of LEXICON.filter((r) => allTypes.has(r.type))) {
+    for (const formId of Object.keys(root.forms ?? {})) {
+      for (const slot of slotsForTense('madi')) {
+        const spec = (voice) => ({ root, formId, tense: 'madi', voice, mood: null });
+        const malum = conjugateSpec(spec('malum'), slot);
+        const majhul = conjugateSpec(spec('majhul'), slot);
+        if (!malum || !majhul) continue;
+        checked++;
+        const signs = pastVoiceSigns({ verbType: root.type, formId, tense: 'madi', slot });
+        const soundMarks = firstVowel(malum) === (fathaForms.includes(formId) ? 'a' : 'i')
+          && firstVowel(majhul) === 'u' && kasraAfterFirst(majhul);
+        const holds = {
+          dammaFirstKasraBeforeLast: soundMarks,
+          hollowFirstVowel: !soundMarks && firstVowel(majhul) === 'i'
+            && (malum === majhul || ['a', 'u'].includes(firstVowel(malum))),
+          doubledKasraInShadda: !soundMarks && firstVowel(majhul) === 'u' && !kasraAfterFirst(majhul)
+            && (!fathaForms.includes(formId) || firstVowel(malum) === 'a'),
+          defectivePluralNoKasra: !soundMarks,
+        }[signs];
+        if (!holds) wrong.push(`${root.root.join('')} ${formId} ${slot} ${signs}: ${malum} · ${majhul}`);
+      }
+    }
+  }
+  check(checked > 4000 && wrong.length === 0,
+    `every past word's voice signs match its spellings — ${wrong.length} of ${checked} differ: ${wrong.slice(0, 3).join(' | ')}`);
+}
+
 // ---------------------------------------------------------------------------
 // The parse card's three load-bearing invariants — 🔒 D-72, D-74, D-77, D-78.
 //
