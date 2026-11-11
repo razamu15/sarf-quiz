@@ -60,6 +60,8 @@ enum TipTrigger: Hashable, Sendable {
     // CHOICE: the row must take more than one key. تَعَلَّمُوا is past and command,
     // both maʿrūf, so its Voice row takes maʿrūf alone, and the one-tense tips are
     // true of it.
+    // ACCEPTED TRADE-OFF: read off the Tense row, so on بِعْنَ and زِدْنَ (4 cells) the
+    // Voice row shows the two-tense tip, not voice-collapses-in-writing; both are true.
     /// The row's right keys come from readings in two tenses: it takes more than
     /// one key, and the card's Tense row takes another tense besides the word's
     /// own. أُكْتِبَ is past majhūl هُوَ and present maʿrūf manṣūb أَنَا, so its

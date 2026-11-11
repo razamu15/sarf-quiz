@@ -74,6 +74,9 @@ const DAMMA_PREFIX_FORMS = ['II', 'III', 'IV'];
  * both maʿlūm, so its Voice row takes maʿlūm alone and the one-tense tips are
  * true of it.
  *
+ * ACCEPTED TRADE-OFF: read off the Tense row, so on بِعْنَ and زِدْنَ (4 cells) the
+ * Voice row shows the two-tense tip, not voice-collapses-in-writing; both are true.
+ *
  * Used by: the three two-tense tips, and the six one-tense tips kept off such a row.
  */
 const readingsSpanTwoTenses = (q, a) => {
