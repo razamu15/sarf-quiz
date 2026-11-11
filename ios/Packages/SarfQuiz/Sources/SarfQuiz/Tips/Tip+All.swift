@@ -67,6 +67,8 @@ extension Tip {
                 before the last. Check both ends of the word, not just one.
                 """,
             arabicExample: "يُكْتَبُ · يَكْتُبُ"),
+        // FUTURE FIX, hollow passives: a Form I hollow majhūl opens on a kasra (قِيلَ, بِيعَ), so this,
+        // and malum-madi-opens-on-a-fatha's second sentence, are false there.
         Tip(
             id: "majhul-madi-first-and-last", category: .voice,
             trigger: .pickedOnTense(.madi, picked: .voice(.malum), wanted: .voice(.majhul)),

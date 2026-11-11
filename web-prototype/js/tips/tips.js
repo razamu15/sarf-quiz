@@ -140,6 +140,8 @@ export const TIPS = [
     en: 'A majhūl muḍāriʿ marks itself twice — a ḍamma on the أ ن ي ت prefix, and a fatḥa on the letter before the last. Check both ends of the word, not just one.',
     ar: 'يُكْتَبُ · يَكْتُبُ',
   },
+  // FUTURE FIX, hollow passives: a Form I hollow majhūl opens on a kasra (قِيلَ,
+  // بِيعَ), so this, and malum-madi-opens-on-a-fatha's second sentence, are false there.
   {
     id: 'majhul-madi-first-and-last', category: 'voice',
     when: (q, a) => q.identity.tense === 'madi' && wanted(a, 'majhul') && picked(a, 'malum'),
