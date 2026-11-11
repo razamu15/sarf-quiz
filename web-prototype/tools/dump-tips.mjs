@@ -6,15 +6,18 @@
 //               en, and ar (null when the tip has no Arabic example).
 //   judgements  one line per distinct wrong judgement: its category, the word
 //               drawn, what was picked or typed against what was wanted, and
-//               tipsFor() of it, in order.
+//               tipsFor() of it, in order. A parse row's line also carries its
+//               card's Tense row's right chips, or null on a card that asks no
+//               tense, since the two-tense tips read them.
 //   sheets      one line per parse card answered wrong on more than one row:
 //               each row's picks and verdict, and the two tips the answer sheet
 //               shows.
 //
 // WHERE THE ANSWERS COME FROM
-//   CHOICE: the four plans the smoke test's tip sweep drives, and two more that
-//   reach the amr and a word written alike in both voices. 300 questions a
-//   plan, from a seeded Math.random, so the file is the same on every run.
+//   CHOICE: the four plans the smoke test's tip sweep drives, and three more
+//   that reach the amr, a word written alike in both voices, and a word spelt
+//   alike in two tenses. 300 questions a plan, from a seeded Math.random, so
+//   the file is the same on every run.
 //   CHOICE: each question is answered every way the sweep answers it, and a few
 //   more, so triggers the sweep never reaches are compared too:
 //   · a parse card: each row with each wrong chip, the rest right (the sweep);
@@ -26,8 +29,8 @@
 //     changed, its first letter's vowel changed, every mark taken off, its
 //     last letter dropped, and an alif added after its last letter.
 //   CHOICE: a judgement is dumped once: two with the same category, the same
-//   drawn tense, mood and slot, and the same picks or text, are one line, as
-//   first met. Those are all a tip can read.
+//   drawn tense, mood and slot, the same picks or text, and the same Tense row,
+//   are one line, as first met. Those are all a tip can read.
 //
 // THE RULES THE FORMAT FOLLOWS
 //   · Value keys are the JS's own strings; the Swift test reads each one as the
@@ -96,6 +99,9 @@ const PLANS = [
   // Hollow māḍīs, where بِعْتَ is both voices.
   { quizType: 'identify', tenses: ['madi'], voices: ['malum', 'majhul'], moods: ['raf'],
     forms: ['I'], types: ['ajwaf_ya', 'ajwaf_waw', 'mudaaf'], count: 10 },
+  // Form IV's past and present, where أُكْتِبَ is past majhūl and present maʿlūm manṣūb.
+  { quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb'],
+    forms: ['IV'], types: ['salim', 'mudaaf'], count: 10 },
 ];
 
 // Every tashkeel mark, as tips.js strips them, and the two vowels a changed
@@ -186,6 +192,17 @@ function wordOf(q) {
   return { rootKey, form: formId, tense, voice, mood, slot, derivedNounType: derivedKind };
 }
 
+/**
+ * The right chips of a parse card's Tense row: madi and mudari for أُكْتِبَ.
+ * Null on a card that asks no tense.
+ *
+ * Used by: judgementLine().
+ */
+function tenseRowWanted(q) {
+  const row = q.response.axes.find((r) => r.axis === 'tense');
+  return row ? row.correct : null;
+}
+
 // What has been dumped so far, by what the tips can read of it.
 const seenJudgements = new Set();
 const seenSheets = new Set();
@@ -198,13 +215,17 @@ const seenSheets = new Set();
  */
 function judgementLine(q, j) {
   const { tense, mood, slot } = q.identity;
-  const signature = J([q.category, j.axis, tense, mood, slot, j.given, j.expected, j.divergeAt]);
+  const tenseRow = q.response.mode === 'parse' ? tenseRowWanted(q) : null;
+  const signature = J([q.category, j.axis, tense, mood, slot, j.given, j.expected, j.divergeAt, tenseRow]);
   if (seenJudgements.has(signature)) return null;
   seenJudgements.add(signature);
   const category = j.axis ?? q.category;
   const tips = tipsFor(q, j).map((t) => t.id);
   if (q.response.mode === 'input') {
     return J({ category, word: wordOf(q), typed: j.given[0], acceptedWord: j.expected[0], divergeAt: j.divergeAt, tips });
+  }
+  if (q.response.mode === 'parse') {
+    return J({ category, word: wordOf(q), picked: j.given, wanted: j.expected, tenseRowWanted: tenseRow, tips });
   }
   return J({ category, word: wordOf(q), picked: j.given, wanted: j.expected, tips });
 }

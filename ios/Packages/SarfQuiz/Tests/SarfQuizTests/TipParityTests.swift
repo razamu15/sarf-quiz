@@ -34,12 +34,14 @@ struct TipParityTests {
     }
 
     /// One wrong verdict and the tips the JS gives it: keys picked against keys
-    /// wanted, or a typed word against the accepted one.
+    /// wanted, or a typed word against the accepted one. A parse row's also has
+    /// its card's Tense row's right chips, nil where the card asks no tense.
     private struct Judgement: Decodable {
         let category: JudgementCategory
         let word: Word
         let picked: [String]?
         let wanted: [String]?
+        let tenseRowWanted: [String]?
         let typed: String?
         let acceptedWord: String?
         let divergeAt: Int?
@@ -154,7 +156,8 @@ struct TipParityTests {
     private static let notReadByTips = "not read by the tips"
 
     /// A wrong answer whose one wrong verdict is the dumped one: a parse card of
-    /// that row alone, or the whole choice or typed question.
+    /// that row, after its Tense row where it has one, or the whole choice or
+    /// typed question.
     ///
     /// Used by: everyWrongVerdictGetsTheJSTips().
     private func wrongAnswer(_ judgement: Judgement) throws -> Answer {
@@ -187,9 +190,14 @@ struct TipParityTests {
         let wanted = try Self.keys(try #require(judgement.wanted), as: category)
         let picked = try Self.keys(given, as: category)
         if let axis = Self.axis(of: category) {
+            var rows = [try Self.row(axis, wanted: wanted, picked: picked)]
+            // The card's Tense row, unjudged, which says whether another tense spells the word.
+            if let tenseRowWanted = judgement.tenseRowWanted, axis != .tense {
+                rows.insert(try Self.row(.tense, wanted: try Self.keys(tenseRowWanted, as: .tense), picked: []), at: 0)
+            }
             let question = Question(
                 category: .parse, wordSpec: wordSpec, prompt: .word(text: Self.notReadByTips, gloss: Self.notReadByTips),
-                response: .parse(rows: [try Self.row(axis, wanted: wanted, picked: picked)]), feedback: Self.feedback)
+                response: .parse(rows: rows), feedback: Self.feedback)
             return Self.answer(question, .parse(rows: [AxisJudgement(axis: axis, picked: picked, isCorrect: isCorrect)]),
                                isCorrect)
         }
