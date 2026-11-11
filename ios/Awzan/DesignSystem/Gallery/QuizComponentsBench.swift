@@ -139,26 +139,39 @@ struct QuizComponentsBench: View {
 
     private var sheet: some View {
         Group {
-            caption("a parse card with one row missed: a note, two readings, two tips")
-            AnswerSheet(
-                verdict: .cross, verdictWord: "Not quite",
-                verdictNote: [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")],
-                readings: ["“she helps / will help”", "“you (m) help / will help”"],
-                fullTable: AnswerSheetButton("Full table") {},
-                diff: nil,
-                explanation: "تَنْصُرُ is فِعْل مُضَارِع مَعْلُوم مَرْفُوع, Form I, from نَصَرَ يَنْصُرُ — and it serves هِيَ and أَنْتَ alike. One written form, two pronouns.",
-                tips: [
-                    "The تـ prefix serves both هِيَ and أَنْتَ — only context separates them.",
-                    "Every muḍāriʿ opens with one of أ ن ي ت, remembered as one word: أَنَيْتُ.",
-                ],
-                continueButton: AnswerSheetButton("Continue") {}
-            )
+            caption("a parse card with one row missed, short: the verdict, the note and the handle")
+            parseMissSheet(.short(room: 120, open: AnswerSheetButton("Show the explanation") {}))
+            caption("the same, tall: two readings, the explanation and two tips")
+            parseMissSheet(Self.tall)
         }
     }
 
+    /// تَنْصُرُ with the doer row missed, at the height given.
+    ///
+    /// Used by: the sheet page, short and tall.
+    private func parseMissSheet(_ height: AnswerSheetHeight) -> some View {
+        AnswerSheet(
+            verdict: .cross, verdictWord: "Not quite",
+            verdictNote: [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")],
+            readings: ["“she helps / will help”", "“you (m) help / will help”"],
+            fullTable: AnswerSheetButton("Full table") {},
+            diff: nil,
+            explanation: "تَنْصُرُ is فِعْل مُضَارِع مَعْلُوم مَرْفُوع, Form I, from نَصَرَ يَنْصُرُ — and it serves هِيَ and أَنْتَ alike. One written form, two pronouns.",
+            tips: [
+                "The تـ prefix serves both هِيَ and أَنْتَ — only context separates them.",
+                "Every muḍāriʿ opens with one of أ ن ي ت, remembered as one word: أَنَيْتُ.",
+            ],
+            continueButton: AnswerSheetButton("Continue") {},
+            height: height
+        )
+    }
+
+    /// The tall height, its handle closing nothing here.
+    private static let tall = AnswerSheetHeight.tall(close: AnswerSheetButton("Hide the explanation") {})
+
     private var sheetTyped: some View {
         Group {
-            caption("the diff one ḥaraka off, no tips, See results")
+            caption("tall: the diff one ḥaraka off, no tips, See results")
             AnswerSheet(
                 verdict: .cross, verdictWord: "Not quite",
                 verdictNote: nil,
@@ -167,14 +180,15 @@ struct QuizComponentsBench: View {
                 diff: Self.diffOneHarakaOff,
                 explanation: "يَظْهَرُ is فِعْل مُضَارِع مَرْفُوع, Form I, from ظَهَرَ يَظْهَرُ.",
                 tips: [],
-                continueButton: AnswerSheetButton("See results") {}
+                continueButton: AnswerSheetButton("See results") {},
+                height: Self.tall
             )
         }
     }
 
     private var sheetRight: some View {
         Group {
-            caption("right, no chart: no readings, no Full table")
+            caption("right, no chart, short: every block fits, so no handle")
             AnswerSheet(
                 verdict: .tick, verdictWord: "Correct",
                 verdictNote: nil,
@@ -183,7 +197,8 @@ struct QuizComponentsBench: View {
                 diff: nil,
                 explanation: "مُسْتَمِدّ is the اسْم فَاعِل of اِسْتَمَدَّ, Form X.",
                 tips: [],
-                continueButton: AnswerSheetButton("Continue") {}
+                continueButton: AnswerSheetButton("Continue") {},
+                height: .short(room: 400, open: AnswerSheetButton("Show the explanation") {})
             )
             caption("diff: the typed word stops short, so only the right one is marked")
             AnswerDiff(typed: "نَصَرَ", typedLabel: "You wrote", expected: "نَصَرَتْ", expectedLabel: "Correct",

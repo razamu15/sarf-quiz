@@ -7,16 +7,16 @@ import SwiftUI
 // CHOICE: once checked, the prompt card leaves the scroll and sits above it, so the
 // answers scroll under it and the word never leaves the screen; before Check it
 // scrolls with them.
-// CHOICE: the answer sheet is at most half the height under the bar, as the design
-// draws it; past that its explanation and tips scroll inside it, so the card and the
-// rows it explains keep the other half.
+// CHOICE: a short sheet draws every block, with no handle, when they fit in a third
+// of the height under the bar, so a short right answer has nothing to open. A tall
+// sheet may take all the room under the card.
 // CHOICE: the peek's model is made when Full table is tapped and dropped when the peek
 // closes, so the chart's words are looked up only when asked for.
 /// One run's questions, one at a time: the bar, the prompt card, the ask, the
 /// answers and Check; once checked, the answer sheet docked at the bottom as an
 /// inset, so the word and its answers stay on screen above it. The sections draw
 /// and the model decides; this puts them in order and holds what only the screen
-/// keeps: the open peek, the Quit alert and the answer field's focus.
+/// keeps: the open peek, the sheet's height, the Quit alert and the answer field's focus.
 ///
 ///     ✕  ━━ ━━ ── ── ──  3 of 5
 ///     تَنْصُرُ  “to help”
@@ -25,7 +25,9 @@ import SwiftUI
 ///     [ Check ]
 ///
 /// A checked parse card opens on its first missed row, just under the card. The
-/// sheet rises in 260ms and the peek with it; reduced motion drops both.
+/// sheet rises in 260ms and the peek with it; reduced motion drops both. The sheet
+/// opens short, and its handle opens it tall and back, sliding as it rises, or at
+/// once under reduced motion. Each new question opens it short again.
 ///
 /// Used by: QuizCoverScreen, on the cover's quiz page.
 struct QuizScreen: View {
@@ -34,8 +36,11 @@ struct QuizScreen: View {
     /// The Full table peek while it is open; nil when closed.
     @State private var peek: QuizPeekModel?
     @State private var isAskingToQuit = false
-    /// The height under the bar, which the sheet takes at most half of. Nil until
-    /// the screen is first laid out.
+    /// Whether the answer sheet stands tall, with its explanation and tips; the
+    /// handle sets it.
+    @State private var isSheetTall = false
+    /// The height under the bar, a third of which a short sheet may take and still
+    /// draw every block. Nil until the screen is first laid out.
     @State private var heightUnderTheBar: CGFloat?
     /// Whether the run has been handed back to the cover, by See results, End quiz
     /// or Quit, while this screen fades out.
@@ -55,6 +60,9 @@ struct QuizScreen: View {
     private static let topAnchor = "top"
     /// The answers under the ask, which a checked question scrolls to.
     private static let answersAnchor = "answers"
+    /// The share of the height under the bar a short sheet may take and still draw
+    /// every block.
+    private static let shortSheetShare: CGFloat = 1.0 / 3
 
     /// Used by: QuizCoverScreen, and the previews below.
     init(run: QuizRun, finish: @escaping @MainActor () -> Void, quit: @escaping @MainActor () -> Void,
@@ -150,11 +158,11 @@ struct QuizScreen: View {
         ZStack(alignment: .bottom) {
             if let sheet = model.answerSheet {
                 let questionIndex = model.questionIndex
-                QuizAnswerSheetSection(sheet: sheet, openFullTable: openPeek) {
+                QuizAnswerSheetSection(sheet: sheet, isTall: $isSheetTall,
+                                       shortRoom: heightUnderTheBar.map { $0 * Self.shortSheetShare },
+                                       openFullTable: openPeek) {
                     continueOn(sheet.continueStep, from: questionIndex)
                 }
-                // On the bottom edge, so its fill runs on under the home indicator.
-                .frame(maxHeight: heightUnderTheBar.map { $0 / 2 }, alignment: .bottom)
                 .transition(.move(edge: .bottom))
             } else {
                 switch model.checkButton {
@@ -168,6 +176,7 @@ struct QuizScreen: View {
             }
         }
         .animation(riseMotion, value: model.isChecked)
+        .animation(riseMotion, value: isSheetTall)
     }
 
     /// Check, full width under the thumb.
@@ -198,8 +207,8 @@ struct QuizScreen: View {
 
     // MARK: - What the screen does
 
-    /// How the sheet and the peek rise: 260ms, easing out as the design's do. None
-    /// under reduced motion.
+    /// How the sheet and the peek rise, and the sheet opens and closes: 260ms, easing
+    /// out as the design's do. None under reduced motion.
     ///
     /// Used by: dock and peekLayer.
     private var riseMotion: Animation? {
@@ -285,11 +294,13 @@ struct QuizScreen: View {
         }
     }
 
-    /// A new question starts at the top, with the keyboard up for a typed one.
+    /// A new question starts at the top, its sheet short, with the keyboard up for a
+    /// typed one.
     ///
     /// Used by: the body, as each question shows.
     private func startTheQuestion(scrolling proxy: ScrollViewProxy) {
         proxy.scrollTo(Self.topAnchor, anchor: .top)
+        isSheetTall = false
         if case .typed = model.answerArea {
             isTyping = true
         }

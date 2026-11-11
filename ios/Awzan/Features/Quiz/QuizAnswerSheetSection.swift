@@ -1,10 +1,10 @@
-// The answer sheet once a question is checked: the model's verdict, readings, typed diff, explanation and tips, with Full table and Continue.
+// The answer sheet once a question is checked: the model's verdict, readings, typed diff, explanation and tips, with Full table, Continue and the handle between its two heights.
 
 import SwiftUI
 
 /// The answer sheet, as the model words it: the verdict and the line under it,
 /// the readings, Full table when the word sits in a chart, a typed miss's diff,
-/// the explanation, the tips, and Continue.
+/// the explanation, the tips, and Continue; short or tall, as the student left it.
 ///
 ///     ✕ Not quite · Four rows right · **Who the doer can be** missed.     [Full table]
 ///     “she helps / will help” · “you (m) help / will help”
@@ -14,6 +14,11 @@ import SwiftUI
 /// Used by: the Quiz screen's bottom inset, once the question is checked.
 struct QuizAnswerSheetSection: View {
     let sheet: QuizModel.AnswerSheetContent
+    /// Whether the student has opened the sheet to its tall height; the handle sets it.
+    @Binding var isTall: Bool
+    /// The most a short sheet may take and still draw every block; nil until the
+    /// screen is measured.
+    let shortRoom: CGFloat?
     /// What Full table does with the sheet's chart: open the peek.
     let openFullTable: (QuizModel.FullTableChart) -> Void
     /// What Continue does: the next question, or Results.
@@ -35,6 +40,9 @@ struct QuizAnswerSheetSection: View {
             },
             explanation: sheet.explanation,
             tips: sheet.tips,
-            continueButton: AnswerSheetButton(sheet.continueLabel, action: continueOn))
+            continueButton: AnswerSheetButton(sheet.continueLabel, action: continueOn),
+            height: isTall
+                ? .tall(close: AnswerSheetButton(QuizCopy.hideTheExplanation) { isTall = false })
+                : .short(room: shortRoom, open: AnswerSheetButton(QuizCopy.showTheExplanation) { isTall = true }))
     }
 }

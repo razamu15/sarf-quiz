@@ -1,4 +1,4 @@
-// The answer sheet: the readings line, the note's semibold names, the tips and their one lightbulb, the verdict's mark and colour, Full table, the diff slot.
+// The answer sheet: the readings line, the note's semibold names, the tips and their one lightbulb, the verdict's mark and colour, Full table, the diff slot, and its two heights.
 
 import SwiftUI
 import Testing
@@ -6,6 +6,11 @@ import Testing
 
 @MainActor
 struct AnswerSheetTests {
+    /// The tall height, which draws every block, so the drawings below show them all.
+    private let tall = AnswerSheetHeight.tall(close: AnswerSheetButton("") {})
+    /// The short height before the screen is measured, which keeps the handle.
+    private let shortUnmeasured = AnswerSheetHeight.short(room: nil, open: AnswerSheetButton("") {})
+
     // MARK: The readings
 
     @Test func noReadingsIsNoLine() {
@@ -66,7 +71,7 @@ struct AnswerSheetTests {
         try RenderedView(
             AnswerSheet(
                 verdict: verdict, verdictWord: "", verdictNote: nil, readings: [], fullTable: fullTable, diff: nil,
-                explanation: "", tips: [], continueButton: AnswerSheetButton("") {}
+                explanation: "", tips: [], continueButton: AnswerSheetButton("") {}, height: tall
             )
             .frame(width: 390)
         )
@@ -101,7 +106,7 @@ struct AnswerSheetTests {
             verdict: verdict, verdictWord: word, verdictNote: nil,
             readings: ["“she drank”"], fullTable: nil, diff: nil,
             explanation: "شَرِبَتْ is فِعْل مَاضٍ, Form I, from شَرِبَ يَشْرَبُ.",
-            tips: [], continueButton: AnswerSheetButton("Continue") {}
+            tips: [], continueButton: AnswerSheetButton("Continue") {}, height: tall
         )
         .frame(width: 390)
     }
@@ -139,17 +144,56 @@ struct AnswerSheetTests {
         #expect(withTable.points(of: Midad.ink) > withoutTable.points(of: Midad.ink) + 30)
     }
 
-    // MARK: Short of room
+    // MARK: The two heights
 
-    /// Given less height than it needs, the sheet keeps Continue at its foot and
+    /// A tall sheet draws every block; a short one draws them all only once they are
+    /// measured to fit its room, and until then keeps its handle.
+    @Test func whenTheSheetDrawsEveryBlock() {
+        let open = AnswerSheetButton("") {}
+        #expect(AnswerSheet.drawsEveryBlock(at: tall, everyBlockHeight: 900))
+        #expect(AnswerSheet.drawsEveryBlock(at: .short(room: 240, open: open), everyBlockHeight: 190))
+        #expect(AnswerSheet.drawsEveryBlock(at: .short(room: 240, open: open), everyBlockHeight: 240))
+        #expect(!AnswerSheet.drawsEveryBlock(at: .short(room: 240, open: open), everyBlockHeight: 410))
+        #expect(!AnswerSheet.drawsEveryBlock(at: .short(room: nil, open: open), everyBlockHeight: 190))
+        #expect(!AnswerSheet.drawsEveryBlock(at: .short(room: 240, open: open), everyBlockHeight: nil))
+    }
+
+    /// A sheet at this height, with these readings and this explanation.
+    private func drawnSheet(_ height: AnswerSheetHeight, readings: [String], explanation: String) throws -> RenderedView {
+        try RenderedView(
+            AnswerSheet(
+                verdict: .cross, verdictWord: "Not quite", verdictNote: nil, readings: readings, fullTable: nil,
+                diff: nil, explanation: explanation, tips: [], continueButton: AnswerSheetButton("") {},
+                height: height
+            )
+            .frame(width: 390)
+        )
+    }
+
+    /// A short sheet is the verdict and Continue: its readings and explanation wait for
+    /// the tall one, so two short sheets that differ only in those draw the same.
+    @Test func aShortSheetLeavesTheReadingsAndTheExplanationToTheTallOne() throws {
+        let one = try drawnSheet(shortUnmeasured, readings: ["“she drank”"], explanation: "شَرِبَتْ is فِعْل مَاضٍ.")
+        let other = try drawnSheet(shortUnmeasured, readings: [], explanation: "نَصَرَ is فِعْل مَاضٍ, Form I.")
+        #expect(try one.difference(from: other).area == 0)
+    }
+
+    /// The handle is drawn on a short sheet with more to show, and on a tall one: the
+    /// only `lineStrong` in a sheet with no Full table is its bar.
+    @Test func aShortSheetAndATallOneDrawTheirHandle() throws {
+        #expect(try drawnSheet(shortUnmeasured, readings: [], explanation: "").contains(Midad.lineStrong))
+        #expect(try drawnSheet(tall, readings: [], explanation: "").contains(Midad.lineStrong))
+    }
+
+    /// Given less height than it needs, a tall sheet keeps Continue at its foot and
     /// scrolls the explanation above it. Continue's empty ink fill sits 20pt up from the
     /// bottom of a 260pt sheet whose explanation alone runs past 260pt.
-    @Test func aSheetShortOfRoomKeepsContinueAtItsFoot() throws {
+    @Test func aTallSheetShortOfRoomKeepsContinueAtItsFoot() throws {
         let explanation = String(repeating: "تَنْصُرُ is فِعْل مُضَارِع, Form I, from نَصَرَ يَنْصُرُ. ", count: 8)
         let drawn = try RenderedView(
             AnswerSheet(
                 verdict: .tick, verdictWord: "Correct", verdictNote: nil, readings: [], fullTable: nil, diff: nil,
-                explanation: explanation, tips: [], continueButton: AnswerSheetButton("") {}
+                explanation: explanation, tips: [], continueButton: AnswerSheetButton("") {}, height: tall
             )
             .frame(width: 390, height: 260)
         )

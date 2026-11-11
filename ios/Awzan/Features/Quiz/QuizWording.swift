@@ -165,6 +165,17 @@ enum QuizCopy {
     /// Used by: QuizAnswerSheetSection, QuizCopyTests.
     static let fullTable = "Full table"
 
+    /// What VoiceOver calls the short sheet's handle, which opens it to the
+    /// explanation and the tips.
+    ///
+    /// Used by: QuizAnswerSheetSection, QuizCopyTests.
+    static let showTheExplanation = "Show the explanation"
+
+    /// What VoiceOver calls the tall sheet's handle, which closes it again.
+    ///
+    /// Used by: QuizAnswerSheetSection, QuizCopyTests.
+    static let hideTheExplanation = "Hide the explanation"
+
     /// The sheet's button while another question follows.
     ///
     /// Used by: QuizModel.AnswerSheetContent.continueLabel.

@@ -106,6 +106,12 @@ struct QuizCopyTests {
         #expect(QuizCopy.seeResults == "See results")
     }
 
+    /// The sheet's handle is a button VoiceOver names for what it does.
+    @Test func theHandlesNames() {
+        #expect(QuizCopy.showTheExplanation == "Show the explanation")
+        #expect(QuizCopy.hideTheExplanation == "Hide the explanation")
+    }
+
     /// The sheet's title, path and buttons, as product-spec/screens/02-quiz.md words them,
     /// and the one line on why.
     @Test func theArabicKeyboardSheetsWords() {
