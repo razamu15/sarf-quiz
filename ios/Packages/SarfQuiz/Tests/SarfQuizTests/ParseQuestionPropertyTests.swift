@@ -14,8 +14,9 @@ private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>)
 
 /// The six standard plans, one whose verbs spell both voices alike, one of
 /// Form I alone, where no Form row is asked though Form IV spells some words
-/// alike, the present in Forms I and IV, whose passive is one word in both, and
-/// the past and the command in Forms V and VI, where تَكَاتَبُوا is both tenses.
+/// alike, the present in Forms I and IV, whose passive is one word in both, the
+/// past and the command in Forms V and VI, where تَكَاتَبُوا is both tenses, and
+/// Form IV's past and present, where أُكْتِبَ is past majhūl and present maʿrūf manṣūb.
 ///
 /// Used by: the tests below.
 private let plans: [QuizPlan] = [
@@ -34,6 +35,8 @@ private let plans: [QuizPlan] = [
              forms: [.i, .iv], verbTypes: [.salim, .mudaaf, .mithalWaw], length: .fixed(10)),
     QuizPlan(quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.v, .vi],
              verbTypes: [.salim], length: .fixed(10)),
+    QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb],
+             forms: [.iv], verbTypes: [.salim, .mudaaf], length: .fixed(10)),
 ]
 
 @Suite("Parse cards for every drawn word")
@@ -142,8 +145,8 @@ struct ParseQuestionPropertyTests {
             let readings = card.question.feedback.readings
             let spec = card.drawn.conjugationSpec
             var leading = spec
-            if let mood = card.rows.first(where: { $0.axis == .mood }), mood.correctKeys == [.irabState(.mabni)],
-               spec.tense == .mudari {
+            if let mood = card.rows.first(where: { $0.axis == .mood }), spec.tense == .mudari,
+               card.drawn.slot.mudariEndingClass == .mabni {
                 let firstMood = try #require(Mood.allCases.first { mood.options.map(\.key).contains(.irabState(IrabState($0))) })
                 let shape = try #require(ChartShape(tense: .mudari, voice: spec.voice, mood: firstMood))
                 leading = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
@@ -200,19 +203,27 @@ struct ParseQuestionPropertyTests {
     }
 
     /// Every right chip is read: the drawn cell with one row's value changed to
-    /// another right chip of that row is on the sheet. A tense, or a doer, that
-    /// only another tense spells is read in some chart of that tense the pool holds.
+    /// another right chip of that row is on the sheet. A tense, a doer, a voice or
+    /// an iʿrāb that only another tense spells is read in some chart of that tense
+    /// the pool holds: أُكْتِبَ's maʿrūf and manṣūb are its present.
     @Test func everyRightChipIsRead() throws {
+        var namedByAnotherTense = 0
         for card in cards {
             let spec = card.drawn.conjugationSpec
             let readings = card.question.feedback.readings
-            // The readings of the cells of another tense spelt as the word, by tense and slot.
-            var otherTenseReadings: [(tense: Tense, slot: PronounSlot, reading: String)] = []
+            // The readings of the cells of another tense spelt as the word, by tense, voice, iʿrāb and slot.
+            var otherTenseReadings: [(tense: Tense, voice: Voice, state: IrabState, slot: PronounSlot,
+                                      reading: String)] = []
             for shape in card.pool.charts where shape.tense != spec.tense {
                 let cellSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
                 for slot in shape.tense.slots where conjugation.conjugate(cellSpec, slot: slot) == card.drawn.word {
+                    // A past, a command and nūn al-niswa are mabnī; a muʿrab present takes its chart's mood.
+                    var state = IrabState.mabni
+                    if shape.tense == .mudari, slot.mudariEndingClass == .murab, let mood = shape.mood {
+                        state = IrabState(mood)
+                    }
                     if let reading = MeaningService.verbMeaning(cellSpec, slot: slot) {
-                        otherTenseReadings.append((shape.tense, slot, reading))
+                        otherTenseReadings.append((shape.tense, shape.voice, state, slot, reading))
                     }
                 }
             }
@@ -221,17 +232,32 @@ struct ParseQuestionPropertyTests {
                     var cell = (spec: spec, slot: card.drawn.slot)
                     switch key {
                     case .voice(let voice):
-                        let shape = try #require(ChartShape(tense: spec.tense, voice: voice, mood: spec.mood))
+                        guard let shape = ChartShape(tense: spec.tense, voice: voice, mood: spec.mood),
+                              conjugation.conjugate(ConjugationSpec(root: spec.root, form: spec.form, shape: shape),
+                                                    slot: card.drawn.slot) == card.drawn.word else {
+                            #expect(otherTenseReadings.contains { $0.voice == voice && readings.contains($0.reading) },
+                                    "\(card.drawn.word): \(key) is read in no tense")
+                            namedByAnotherTense += 1
+                            continue
+                        }
                         cell.spec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
                     case .irabState(let state):
                         let mood: Mood
-                        switch state {
-                        case .raf:   mood = .raf
-                        case .nasb:  mood = .nasb
-                        case .jazm:  mood = .jazm
-                        // A mabnī present is read in every mood its row offers; a past or command has none.
-                        case .mabni:
-                            guard spec.tense == .mudari else { continue }
+                        switch (state, spec.tense, card.drawn.slot.mudariEndingClass) {
+                        case (.raf, _, _):   mood = .raf
+                        case (.nasb, _, _):  mood = .nasb
+                        case (.jazm, _, _):  mood = .jazm
+                        // A past or command is mabnī itself, and its own reading leads.
+                        case (.mabni, .madi, _), (.mabni, .amr, _):
+                            continue
+                        // A muʿrab present's mabnī chip is another tense's reading: أُكْتِبَ's past.
+                        case (.mabni, .mudari, .murab):
+                            #expect(otherTenseReadings.contains { $0.state == .mabni && readings.contains($0.reading) },
+                                    "\(card.drawn.word): \(key) is read in no tense")
+                            namedByAnotherTense += 1
+                            continue
+                        // A mabnī present is read in every mood its row offers.
+                        case (.mabni, .mudari, .mabni):
                             for offered in Mood.allCases where row.options.map(\.key).contains(.irabState(IrabState(offered))) {
                                 let shape = try #require(ChartShape(tense: .mudari, voice: spec.voice, mood: offered))
                                 let moodSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
@@ -240,7 +266,13 @@ struct ParseQuestionPropertyTests {
                             }
                             continue
                         }
-                        let shape = try #require(ChartShape(tense: spec.tense, voice: spec.voice, mood: mood))
+                        // A past has no mood, so its manṣūb chip is another tense's: أُكْتِبَ's present.
+                        guard let shape = ChartShape(tense: spec.tense, voice: spec.voice, mood: mood) else {
+                            #expect(otherTenseReadings.contains { $0.state == state && readings.contains($0.reading) },
+                                    "\(card.drawn.word): \(key) is read in no tense")
+                            namedByAnotherTense += 1
+                            continue
+                        }
                         cell.spec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
                     case .pronounSlot(let slot):
                         guard conjugation.conjugate(spec, slot: slot) == card.drawn.word else {
@@ -265,6 +297,8 @@ struct ParseQuestionPropertyTests {
                 }
             }
         }
+        // أُكْتِبَ-shaped words, whose voice and iʿrāb another tense names, are among the cards.
+        #expect(namedByAnotherTense > 0)
     }
 
     /// The explanation opens with the word and its form, and names its citation.

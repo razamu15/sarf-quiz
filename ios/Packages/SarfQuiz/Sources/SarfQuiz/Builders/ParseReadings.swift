@@ -10,6 +10,7 @@ import SarfCore
 ///     يَكْتُبَا, iʿrāb manṣūb ✓ majzūm ✓      →   they two (m) will not write · they two (m) did not write
 ///     يَنْصُرْنَ from the manṣūb chart, mabnī ✓  →   they (f, 3+) help / will help · … will not help · … did not help
 ///     تَكَاتَبُوا, tense past ✓ command ✓       →   they (m, 3+) wrote to one another · write to one another! (you (m, 3+))
+///     أُكْتِبَ, drawn as present manṣūb أَنَا      →   I will not dictate to · he was dictated to
 ///
 /// A mabnī present's chip names every mood its row offers, so the chart it was
 /// drawn from is no fact about it: it leads in the first of those moods.
@@ -51,12 +52,13 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
                 case .nasb:  moods.append(.nasb)
                 case .jazm:  moods.append(.jazm)
                 case .mabni:
-                    switch spec.tense {
-                    // A past or a command has no mood.
-                    case .madi, .amr:
+                    switch (spec.tense, drawn.slot.mudariEndingClass) {
+                    // A past or a command has no mood. Nor has another tense's reading of a muʿrab
+                    // present, which the loop below reads by its chart: أُكْتِبَ, manṣūb, is a past too.
+                    case (.madi, _), (.amr, _), (.mudari, .murab):
                         moods.append(nil)
                     // Nūn al-niswa spells every mood alike, so the chip names each the row offers.
-                    case .mudari:
+                    case (.mudari, .mabni):
                         let offered = Mood.allCases.filter { mood in
                             row.options.contains { $0.key == .irabState(IrabState(mood)) }
                         }
@@ -94,9 +96,9 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
     // Chart order: form, then chart as Tables shows them, then slot.
     for form in VerbForm.allCases where forms.contains(form) {
         for shape in ChartShape.all where tenses.contains(shape.tense) {
-            // CHOICE: the Voice and Iʿrāb rows judge the drawn tense alone, so another tense
-            // the Tense row marks is read in every chart of it the pool holds: أُكْتِبَ, past
-            // passive, reads as the present active manṣūb too.
+            // CHOICE: another tense the Tense row marks is read in every chart of it the pool
+            // holds, whichever rows the card asks: in a quiz of naṣb alone, which asks no iʿrāb,
+            // أُكْتِبَ, past passive, reads as the present active manṣūb too.
             let chipsNameTheChart = shape.tense == spec.tense
                 ? moods.contains(shape.mood) && voices.contains(shape.voice)
                 : pool.charts.contains(shape)

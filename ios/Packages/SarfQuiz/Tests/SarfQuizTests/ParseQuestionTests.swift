@@ -32,6 +32,11 @@ private let formsIAndIV = QuizPlan(
 private let pastAndCommandVI = QuizPlan(
     quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.vi],
     verbTypes: [.salim], length: .fixed(10))
+/// Form IV's past and present, both voices, rafʿ and naṣb, where أُكْتِبَ is both
+/// tenses. Used by: the tests below.
+private let formIVWithNasb = QuizPlan(
+    quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb], forms: [.iv],
+    verbTypes: [.salim], length: .fixed(10))
 
 @Suite("The parse card for one word")
 struct ParseQuestionTests {
@@ -224,6 +229,23 @@ struct ParseQuestionTests {
         #expect(question.feedback.explanation
             == "تَكَاتَبُوا — Form VI · فِعْل مَاضٍ · مَعْرُوف · هُمْ, from تَكَاتَبَ يَتَكَاتَبُ. "
              + "Form VI (tafāʿul) takes no bāb. One written form, several readings: tense and who the doer can be.")
+    }
+
+    /// أُكْتِبَ, drawn as present maʿrūf manṣūb أَنَا, is past majhūl هُوَ too: every
+    /// row names both readings, the sheet reads both, the drawn one first, and the
+    /// line names four rows as collapsed.
+    @Test func aWordWhoseTwoTensesDifferInVoiceAndIrabNamesBoth() throws {
+        let question = try card(try drawn("كتب", .iv, .mudari, .malum, .nasb, .p1s), in: pool(formIVWithNasb))
+        let rows = try rows(of: question)
+        try #require(rows.map(\.axis) == [.tense, .mood, .voice, .doer])
+        #expect(rows[0].correctKeys == [.tense(.madi), .tense(.mudari)])
+        #expect(rows[1].correctKeys == [.irabState(.nasb), .irabState(.mabni)])
+        #expect(rows[2].correctKeys == [.voice(.malum), .voice(.majhul)])
+        #expect(Set(rows[3].correctKeys) == [.pronounSlot(.p1s), .pronounSlot(.p3ms)])
+        #expect(question.feedback.readings == ["I will not dictate to", "he was dictated to"])
+        #expect(question.feedback.explanation
+            == "أُكْتِبَ — Form IV · فِعْل مُضَارِع · مَعْرُوف · مَنْصُوب · أَنَا, from أَكْتَبَ يُكْتِبُ. Form IV (ifʿāl) "
+             + "takes no bāb. One written form, several readings: tense and iʿrāb and voice and who the doer can be.")
     }
 
     // MARK: The entry

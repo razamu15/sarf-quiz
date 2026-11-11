@@ -223,13 +223,15 @@ struct ParseReadingsTests {
             == ["write to one another! (you (m, 3+))", "they (m, 3+) wrote to one another"])
     }
 
-    /// The Voice and Iʿrāb rows judge the drawn tense alone, so the other tense is
-    /// read in whichever chart spells the word: أُكْتِبَ is past passive and present
-    /// active manṣūb, and مُدَّ past passive and the command, though each card's
-    /// Voice row marks majhūl alone.
+    /// The other tense is read in whichever chart spells the word: أُكْتِبَ is past
+    /// passive and present active manṣūb, and مُدَّ past passive and the command.
+    /// Drawn as the present, أُكْتِبَ's mabnī chip names the past, so the present
+    /// leads in its own mood.
     @Test func anotherTenseIsReadInWhicheverChartSpellsTheWord() throws {
         let ukItiba = try drawn("كتب", .iv, .madi, .majhul, nil, .p3ms)
         #expect(try readings(of: ukItiba, in: formIVWithNasb) == ["he was dictated to", "I will not dictate to"])
+        let ukItibaPresent = try drawn("كتب", .iv, .mudari, .malum, .nasb, .p1s)
+        #expect(try readings(of: ukItibaPresent, in: formIVWithNasb) == ["I will not dictate to", "he was dictated to"])
         let mudda = try drawn("مدد", .i, .madi, .majhul, nil, .p3ms)
         #expect(mudda.word == "مُدَّ")
         #expect(try readings(of: mudda, in: doubledPastAndCommand) == ["he was stretched out", "stretch out! (you (m))"])
