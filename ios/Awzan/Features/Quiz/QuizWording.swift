@@ -247,4 +247,23 @@ enum QuizCopy {
     ///
     /// Used by: QuizTypedAnswer.
     static let typedFieldPlaceholder = "…"
+
+    // MARK: The Arabic keyboard sheet
+
+    /// Used by: QuizArabicKeyboardSheet, as each of these below is.
+    static let keyboardSheetTitle = "Add the Arabic keyboard"
+
+    // CHOICE: one line on why, between the title and the path; the spec words only
+    // the title, the path and the two buttons.
+    /// Why the sheet is up, naming the quiz type by the glossary's name.
+    ///
+    ///     Write the word is answered in Arabic, and this phone has no Arabic keyboard yet.
+    static var keyboardSheetReason: String {
+        "\(QuizType.produce.term.english) is answered in Arabic, and this phone has no Arabic keyboard yet."
+    }
+
+    /// Where the keyboard is added. An app can't open that page itself.
+    static let keyboardSheetPath = "Settings → General → Keyboard → Keyboards → Add New Keyboard → Arabic"
+    static let openSettings = "Open Settings"
+    static let notNow = "Not now"
 }

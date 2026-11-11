@@ -198,7 +198,7 @@ final class PracticeModel {
         startUnderWay = true
         defer { startUnderWay = false }
         let count = await currentCount()
-        if Self.needsArabicKeyboard(count.plan.quizType, installedKeyboardLanguages: installedKeyboardLanguages) {
+        if count.plan.quizType.needsArabicKeyboard(installedKeyboardLanguages: installedKeyboardLanguages) {
             return .needsArabicKeyboard
         }
         let sessionKind: SessionKind = switch count.plan.length {

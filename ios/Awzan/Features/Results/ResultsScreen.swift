@@ -4,6 +4,7 @@ import SarfCore
 import SarfQuiz
 import SwiftData
 import SwiftUI
+import UIKit
 
 // CHOICE: the buttons are docked under the scroll, as the design draws them, so a
 // way out is always in reach however many misses there are.
@@ -12,7 +13,8 @@ import SwiftUI
 /// the streak line; and the ways out docked at the bottom. *See the table*
 /// raises the quiz's Full table peek over Results. The sections draw and the
 /// model decides; this puts them in order and holds what only the screen keeps:
-/// the open peek, and whether Same setup again drew nothing.
+/// the open peek, whether Same setup again drew nothing, and the sheet asking
+/// for the Arabic keyboard before a Write the word replay.
 ///
 ///     Done
 ///     2 / 4  Sound verbs · Parse the word
@@ -35,6 +37,8 @@ struct ResultsScreen: View {
     @State private var sameSetupGaveNothing = false
     /// Whether a way out has handed Results back to the cover, while it fades out.
     @State private var hasLeft = false
+    /// Whether the sheet asking for the Arabic keyboard is up.
+    @State private var asksForArabicKeyboard = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The quiz cover's close: Done.
@@ -84,6 +88,7 @@ struct ResultsScreen: View {
         }
         .background(Midad.ground)
         .overlay { peekLayer }
+        .arabicKeyboardSheet(isPresented: $asksForArabicKeyboard)
     }
 
     /// The Full table peek over everything, while it is open.
@@ -110,12 +115,23 @@ struct ResultsScreen: View {
     }
 
     /// Hands a way out to the quiz cover, once. Same setup again that drew no
-    /// question leaves Results up and says so. A second tap while Results fades
-    /// out does nothing.
+    /// question leaves Results up and says so. A Write the word replay on a phone
+    /// with no Arabic keyboard starts nothing and asks for it, as Practice's Start
+    /// does. A second tap while Results fades out does nothing.
     ///
     /// Used by: the buttons.
     private func leave(_ exit: ResultsModel.Exit) {
         guard !hasLeft else { return }
+        switch exit {
+        case .drillTheMisses, .sameSetupAgain:
+            let installedKeyboardLanguages = UITextInputMode.activeInputModes.compactMap(\.primaryLanguage)
+            if model.quizType.needsArabicKeyboard(installedKeyboardLanguages: installedKeyboardLanguages) {
+                asksForArabicKeyboard = true
+                return
+            }
+        case .done:
+            break
+        }
         switch exit {
         case .drillTheMisses(let questions):
             hasLeft = true

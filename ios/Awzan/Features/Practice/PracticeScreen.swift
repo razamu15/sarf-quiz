@@ -25,7 +25,6 @@ struct PracticeScreen: View {
 
     /// Whether the sheet asking for the Arabic keyboard is up.
     @State private var asksForArabicKeyboard = false
-    @Environment(\.openURL) private var openURL
 
     var body: some View {
         ScrollView {
@@ -50,12 +49,7 @@ struct PracticeScreen: View {
         }
         // A setting changed on another tab can change what the draft plays.
         .onAppear { model.recountIfOutOfDate() }
-        .sheet(isPresented: $asksForArabicKeyboard) {
-            PracticeArabicKeyboardSheet(openSettings: openSettings, notNow: { asksForArabicKeyboard = false })
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)
-                .presentationBackground(Midad.raised)
-        }
+        .arabicKeyboardSheet(isPresented: $asksForArabicKeyboard)
     }
 
     /// Hands the model the languages of the keyboards the student has added, and
@@ -69,20 +63,6 @@ struct PracticeScreen: View {
         if outcome == .needsArabicKeyboard {
             asksForArabicKeyboard = true
         }
-    }
-
-    // CHOICE: Open Settings closes the sheet too, so the student comes back to
-    // Practice and taps Start again once the keyboard is added.
-    /// Opens this app's page in Settings, the nearest page an app can open, and
-    /// closes the sheet.
-    ///
-    /// Used by: the Arabic keyboard sheet's Open Settings.
-    private func openSettings() {
-        asksForArabicKeyboard = false
-        guard let settings = URL(string: UIApplication.openSettingsURLString) else {
-            preconditionFailure("the system's Settings URL doesn't parse")
-        }
-        openURL(settings)
     }
 }
 

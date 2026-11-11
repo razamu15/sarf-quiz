@@ -1,8 +1,8 @@
-// Whether Practice's Start must ask for the Arabic keyboard first: Write the word, on a phone with no Arabic keyboard.
+// Whether a quiz of a type must wait for the Arabic keyboard: Write the word, on a phone with no Arabic keyboard.
 
 import SarfQuiz
 
-extension PracticeModel {
+extension QuizType {
     // CHOICE: a switch over every quiz type, so a new one has to say whether it is
     // answered by typing Arabic.
     /// Whether a session of this type must wait for the Arabic keyboard: it is Write
@@ -14,9 +14,11 @@ extension PracticeModel {
     ///     produce,   ["en-US", "ar"]       false
     ///     identify,  ["en-US"]             false
     ///
-    /// Used by: start(installedKeyboardLanguages:openQuiz:); PracticeModelArabicKeyboardTests.
-    static func needsArabicKeyboard(_ quizType: QuizType, installedKeyboardLanguages: [String]) -> Bool {
-        switch quizType {
+    /// Used by: PracticeModel.start(installedKeyboardLanguages:openQuiz:), Practice's
+    /// Start; the Results screen, for Same setup again and Drill these again;
+    /// QuizTypeArabicKeyboardTests.
+    func needsArabicKeyboard(installedKeyboardLanguages: [String]) -> Bool {
+        switch self {
         case .produce:
             return !installedKeyboardLanguages.contains { $0.hasPrefix("ar") }
         case .identify, .derived, .fromMeaning:

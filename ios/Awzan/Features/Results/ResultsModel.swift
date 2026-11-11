@@ -27,7 +27,8 @@ struct ResultsModel {
     /// What started the session. The setup label names it.
     let sessionKind: SessionKind
 
-    /// The quiz type the session asked. The setup label names it.
+    /// The quiz type the session asked. The setup label names it, and a replay of
+    /// Write the word waits for the Arabic keyboard.
     let quizType: QuizType
 
     /// The words right out of the words answered. A parse card counts as one

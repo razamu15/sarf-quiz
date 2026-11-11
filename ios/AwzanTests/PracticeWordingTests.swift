@@ -74,16 +74,4 @@ struct PracticeWordingTests {
     @Test func aStartThatDrawsNothingSaysToWiden() {
         #expect(PracticeWording.noQuestionDrawn == "No question could be drawn — widen the selection")
     }
-
-    /// The sheet's title, path and buttons, as product-spec/screens/02-quiz.md words them,
-    /// and the one line on why.
-    @Test func theArabicKeyboardSheetsWords() {
-        #expect(PracticeWording.keyboardSheetTitle == "Add the Arabic keyboard")
-        #expect(PracticeWording.keyboardSheetReason
-            == "Write the word is answered in Arabic, and this phone has no Arabic keyboard yet.")
-        #expect(PracticeWording.keyboardSheetPath
-            == "Settings → General → Keyboard → Keyboards → Add New Keyboard → Arabic")
-        #expect(PracticeWording.openSettings == "Open Settings")
-        #expect(PracticeWording.notNow == "Not now")
-    }
 }

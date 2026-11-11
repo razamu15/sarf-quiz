@@ -13,22 +13,22 @@ private let noArabic: [[String]] = [[], ["en-US"], ["en-US", "emoji"], ["en-GB",
 private let withArabic: [[String]] = [["ar"], ["en-US", "ar"], ["ar-SA", "emoji"]]
 
 @MainActor
-struct PracticeModelArabicKeyboardTests {
+struct QuizTypeArabicKeyboardTests {
     @Test(arguments: noArabic)
     func writeTheWordWaitsForTheArabicKeyboard(installed: [String]) {
-        #expect(PracticeModel.needsArabicKeyboard(.produce, installedKeyboardLanguages: installed))
+        #expect(QuizType.produce.needsArabicKeyboard(installedKeyboardLanguages: installed))
     }
 
     @Test(arguments: withArabic)
     func anArabicKeyboardLetsWriteTheWordStart(installed: [String]) {
-        #expect(!PracticeModel.needsArabicKeyboard(.produce, installedKeyboardLanguages: installed))
+        #expect(!QuizType.produce.needsArabicKeyboard(installedKeyboardLanguages: installed))
     }
 
     /// The other three types are answered by tapping, so no keyboard is needed.
     @Test(arguments: [QuizType.identify, .derived, .fromMeaning])
     func noOtherTypeWaitsForAKeyboard(quizType: QuizType) {
         for installed in noArabic {
-            #expect(!PracticeModel.needsArabicKeyboard(quizType, installedKeyboardLanguages: installed))
+            #expect(!quizType.needsArabicKeyboard(installedKeyboardLanguages: installed))
         }
     }
 }

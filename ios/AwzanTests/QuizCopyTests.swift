@@ -98,4 +98,16 @@ struct QuizCopyTests {
         #expect(QuizCopy.continueToNextQuestion == "Continue")
         #expect(QuizCopy.seeResults == "See results")
     }
+
+    /// The sheet's title, path and buttons, as product-spec/screens/02-quiz.md words them,
+    /// and the one line on why.
+    @Test func theArabicKeyboardSheetsWords() {
+        #expect(QuizCopy.keyboardSheetTitle == "Add the Arabic keyboard")
+        #expect(QuizCopy.keyboardSheetReason
+            == "Write the word is answered in Arabic, and this phone has no Arabic keyboard yet.")
+        #expect(QuizCopy.keyboardSheetPath
+            == "Settings → General → Keyboard → Keyboards → Add New Keyboard → Arabic")
+        #expect(QuizCopy.openSettings == "Open Settings")
+        #expect(QuizCopy.notNow == "Not now")
+    }
 }
