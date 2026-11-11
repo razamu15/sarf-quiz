@@ -126,9 +126,8 @@ struct ResultsModelTests {
                 continue
             }
             #expect(miss.word == acceptedWord)
-            #expect(miss.whatWasSaid == .typed(text: String(acceptedWord.dropLast()), divergeAt: divergeAt))
+            #expect(miss.whatWasSaid == .typed(text: String(acceptedWord.dropLast()), divergeAt: try #require(divergeAt)))
             #expect(text == String(acceptedWord.dropLast()))
-            #expect(divergeAt != nil)
             #expect(miss.chart != nil)
         }
     }

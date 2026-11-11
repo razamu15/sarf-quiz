@@ -88,6 +88,10 @@ extension ResultsModel.Miss {
         case (.choice(_, let options), .choice(let picked)):
             return .choice(picked: options.filter { picked.contains($0.key) }, right: options.filter(\.isCorrect))
         case (.typed, .typed(let text, let divergeAt)):
+            // grade() gives no letter only when the two words are the same, which is no miss.
+            guard let divergeAt else {
+                preconditionFailure("a typed miss differs from the accepted word at some letter")
+            }
             return .typed(text: text, divergeAt: divergeAt)
         case (.parse(let rows), .parse(let judgements)):
             return .parse(rowsMissed: judgements.filter { !$0.isCorrect }.map { judgement in

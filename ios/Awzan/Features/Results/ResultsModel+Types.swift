@@ -60,8 +60,8 @@ extension ResultsModel {
         case choice(picked: [AnswerOption], right: [AnswerOption])
 
         /// The word as typed, and where it first differs from the accepted word:
-        /// the index of a letter with its marks.
-        case typed(text: String, divergeAt: Int?)
+        /// the index of a letter with its marks. A miss always differs somewhere.
+        case typed(text: String, divergeAt: Int)
 
         /// The rows answered wrong, in card order. The rows answered right are not
         /// here: they are not why the card is a miss.

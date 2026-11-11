@@ -4,8 +4,9 @@ import SwiftUI
 
 /// One wrong answer as a card: the word, large, at left, and its reading at
 /// right; what you said beside what it is, a line per row missed on a parse
-/// card, or the word as you wrote it with the letter that differs marked; the
-/// tip that says why; and *See the table* when the word sits in a chart.
+/// card, or the word as you wrote it, the letter that differs marked in it and in
+/// the right word; the tip that says why; and *See the table* when the word sits
+/// in a chart.
 ///
 ///     شَرِبَتْ                                   “she drank”
 ///     You said command (amr) — it is past (māḍī).
@@ -46,8 +47,7 @@ struct ResultsMissCard: View {
     /// Used by: the body, at the top.
     private var wordAndReading: some View {
         HStack(alignment: .firstTextBaseline, spacing: Midad.space3) {
-            Text(miss.word.bidiIsolated)
-                .typeStyle(.arabicTitle)
+            word
                 .foregroundStyle(Midad.ink)
                 .fixedSize()
             Spacer(minLength: 0)
@@ -60,6 +60,23 @@ struct ResultsMissCard: View {
             }
         }
         .environment(\.layoutDirection, .leftToRight)
+    }
+
+    /// The word, large. A typed miss marks the letter where what was written first
+    /// differs, as the quiz's diff marks it on the right word's line.
+    ///
+    ///     يَنْصُرُ, يَنْصُ typed   →   رُ marked
+    ///
+    /// Used by: wordAndReading.
+    @ViewBuilder
+    private var word: some View {
+        switch miss.whatWasSaid {
+        case .typed(_, let divergeAt):
+            SignText(miss.word, marking: [divergeAt], style: .arabicTitle, signStyle: .lettersOnTint)
+        case .choice, .parse:
+            Text(miss.word.bidiIsolated)
+                .typeStyle(.arabicTitle)
+        }
     }
 
     // CHOICE: a typed miss says "You wrote" and the word, marked as the quiz's diff
@@ -76,8 +93,9 @@ struct ResultsMissCard: View {
                 Text(ResultsCopy.youWrote)
                     .typeStyle(.body)
                     .foregroundStyle(Midad.inkMuted)
-                // A typed answer with nothing differing marks nothing.
-                SignText(text, marking: divergeAt.map { [$0] } ?? [], style: .arabicBody, signStyle: .lettersOnTint)
+                // A word typed shorter than the differing letter shows no mark here; the
+                // right word above marks it.
+                SignText(text, marking: [divergeAt], style: .arabicBody, signStyle: .lettersOnTint)
                     .foregroundStyle(Midad.ink)
             }
             .environment(\.layoutDirection, .leftToRight)

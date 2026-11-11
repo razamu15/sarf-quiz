@@ -208,6 +208,14 @@ enum ResultsAnswers {
         return Answer(question: try writeCard(), given: given, isCorrect: right, answeredAt: nineThirty)
     }
 
+    /// Write يَنْصُرَ answered as `typed`, which first differs from it at `divergeAt`.
+    ///
+    /// Used by: ResultsMissCardTests.
+    static func written(as typed: String, divergeAt: Int) throws -> Answer {
+        Answer(question: try writeCard(), given: .typed(text: typed, divergeAt: divergeAt), isCorrect: false,
+               answeredAt: nineThirty)
+    }
+
     // MARK: A finished run
 
     /// A run that asked `answers`' questions, answered them, and ended. Its pool
