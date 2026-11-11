@@ -77,6 +77,9 @@ export const TIPS = [
   },
 
   // -- voice ----------------------------------------------------------------
+  // FUTURE FIX, two-tense tips: a word spelt alike in two tenses gets one tense's reason.
+  // أُكْتِبَ is past majhūl and present maʿlūm: drawn as the past and picked majhūl, it is told
+  // a maʿlūm māḍī opens on a fatḥa, and the last row here blames an idghām or a dropped ʿayn.
   {
     id: 'majhul-mudari-shows-twice', category: 'voice',
     when: (q, a) => q.identity.tense === 'mudari' && wanted(a, 'majhul') && picked(a, 'malum'),
@@ -140,6 +143,9 @@ export const TIPS = [
   },
 
   // -- mood (iʿrāb) ---------------------------------------------------------
+  // FUTURE FIX, two-tense tips: أُكْتِبَ's row wants mabnī for its past and manṣūb for its
+  // present, but one-ending-one-irab says mabnī is always picked alone, and mabni-takes-no-irab
+  // and select-every-matching-irab give one tense's reason.
   {
     id: 'lam-is-jussive-in-form-past-in-meaning', category: 'mood',
     when: (q, a) => wanted(a, 'jazm'),

@@ -39,6 +39,9 @@ extension Tip {
 
         // MARK: Voice
 
+        // FUTURE FIX, two-tense tips: a word spelt alike in two tenses gets one tense's reason.
+        // أُكْتِبَ is past majhūl and present maʿrūf: drawn as the past and picked majhūl, it is told
+        // a maʿrūf māḍī opens on a fatḥa, and the last row here blames an idghām or a dropped ʿayn.
         Tip(
             id: "majhul-mudari-shows-twice", category: .voice,
             trigger: .pickedOnTense(.mudari, picked: .voice(.malum), wanted: .voice(.majhul)),
@@ -126,6 +129,9 @@ extension Tip {
 
         // MARK: Iʿrāb
 
+        // FUTURE FIX, two-tense tips: أُكْتِبَ's row wants mabnī for its past and manṣūb for its
+        // present, but one-ending-one-irab says mabnī is always picked alone, and mabni-takes-no-irab
+        // and select-every-matching-irab give one tense's reason.
         Tip(
             id: "lam-is-jussive-in-form-past-in-meaning", category: .mood,
             trigger: .wanted(.irabState(.jazm)),
