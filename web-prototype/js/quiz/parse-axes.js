@@ -65,7 +65,7 @@ const renderedSlots = (spec) => {
  * أَنْتُمْ too. Any chart of that tense counts, whatever its voice or mood:
  * أُكْتِبَ, past passive هُوَ, is the present active manṣūb أَنَا.
  *
- * Used by: the tense row's correctKeys, doerSlots().
+ * Used by: the tense, iʿrāb and voice rows' correctKeys, doerSlots().
  */
 const otherTenseCells = (pool, drawn) => pool.charts
   .filter((chart) => chart.tense !== drawn.spec.tense)
@@ -166,14 +166,20 @@ export const PARSE_AXES = [
      * Multi-select says it instead, which is the same thing doer has always
      * done with تَكْتُبُ serving "she" and "you (m)": the collapse IS the lesson
      * (D-20).
+     *
+     * Every reading names its state, another tense's too: أُكْتِبَ is past هُوَ,
+     * mabnī, and present manṣūb أَنَا, so the row wants both.
      */
     correctKeys: (pool, drawn) => {
-      if (isMabni(drawn.spec, drawn.slot)) return ['mabni'];
-      // Only the moods the PLAN selected. A jazm reading is not an answer in a
-      // rafʿ/naṣb quiz — it is a state the student was never shown.
-      return [...pool.varies.moods].filter(
-        (m) => conjugate({ ...drawn.spec, mood: m }, drawn.slot) === drawn.word,
-      );
+      const states = new Set(isMabni(drawn.spec, drawn.slot)
+        ? ['mabni']
+        // Only the moods the PLAN selected. A jazm reading is not an answer in a
+        // rafʿ/naṣb quiz — it is a state the student was never shown.
+        : [...pool.varies.moods].filter((m) => conjugate({ ...drawn.spec, mood: m }, drawn.slot) === drawn.word));
+      for (const { chart, slot } of otherTenseCells(pool, drawn)) {
+        states.add(isMabni({ ...drawn.spec, ...chart }, slot) ? 'mabni' : chart.mood);
+      }
+      return [...pool.varies.moods, 'mabni'].filter((s) => states.has(s));
     },
   },
 
@@ -190,10 +196,16 @@ export const PARSE_AXES = [
      * ʿayn vowel that carries the voice (يُمَاسُّ is Form III maʿlūm AND
      * majhūl), and the ajwaf's māḍī drops the ʿayn entirely, leaving the same
      * compensating kasra either way (خِفْتَ, بِعْتَ).
+     *
+     * Every reading names its voice, another tense's too: أُكْتِبَ is past
+     * majhūl هُوَ and present maʿlūm أَنَا, so the row wants both.
      */
-    correctKeys: (pool, drawn) => ['malum', 'majhul'].filter(
-      (v) => conjugate({ ...drawn.spec, voice: v }, drawn.slot) === drawn.word,
-    ),
+    correctKeys: (pool, drawn) => {
+      const others = otherTenseCells(pool, drawn).map((cell) => cell.chart.voice);
+      return ['malum', 'majhul'].filter(
+        (v) => conjugate({ ...drawn.spec, voice: v }, drawn.slot) === drawn.word || others.includes(v),
+      );
+    },
     /**
      * THE ONE AXIS THAT CONSTRAINS THE DRAW. Both answers must be reachable or
      * the choice of chart gives the voice away — a word with no opposite voice

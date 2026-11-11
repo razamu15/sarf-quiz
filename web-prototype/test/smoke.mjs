@@ -789,6 +789,63 @@ check(availableCharts(qala, 'I').length === 9,
   `the sheet reads the drawn cell and names the Tense row as collapsed — ${card.feedback.explanation}`);
 }
 
+// A word spelt alike in two tenses: the Voice and Iʿrāb rows name every
+// reading's value, as the doer row does. أُكْتِبَ (كتب IV) is past majhūl هُوَ,
+// mabnī, and present maʿlūm manṣūb أَنَا, so its Voice wants both voices and its
+// Iʿrāb mabnī and manṣūb. مُدَّ (مدد I) is past majhūl هُوَ and the command
+// أَنْتَ, so its Voice wants both. Both rows stay select-all.
+{
+  const formIv = poolOf({
+    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'],
+    moods: ['raf', 'nasb'], forms: ['IV'], types: ['salim'],
+  });
+  const formIvRafOnly = poolOf({
+    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'],
+    moods: ['raf'], forms: ['IV'], types: ['salim'],
+  });
+  const doubled = poolOf({
+    quizType: 'identify', tenses: ['madi', 'amr'], voices: ['malum', 'majhul'], moods: ['raf'], forms: ['I'],
+    types: ['mudaaf'],
+  });
+  const voiceAxis = axisById('voice');
+  const moodAxis = axisById('mood');
+  const drawnAs = (root, formId, tense, voice, mood, slot) => {
+    const spec = { root, formId, tense, voice, mood };
+    return { spec, slot, word: conjugateSpec(spec, slot) };
+  };
+  const ukItibaPast = drawnAs(kataba, 'IV', 'madi', 'majhul', null, '3ms');
+  const ukItibaPresent = drawnAs(kataba, 'IV', 'mudari', 'malum', 'nasb', '1s');
+  check(ukItibaPast.word === 'أُكْتِبَ' && ukItibaPresent.word === ukItibaPast.word
+    && [ukItibaPast, ukItibaPresent].every((d) => voiceAxis.correctKeys(formIv, d).join() === 'malum,majhul'),
+  'أُكْتِبَ is past majhūl and present maʿlūm, so its Voice row wants both, whichever it was drawn as');
+  check([ukItibaPast, ukItibaPresent].every((d) => moodAxis.correctKeys(formIv, d).join() === 'nasb,mabni'),
+    'and its Iʿrāb row wants manṣūb and mabnī, whichever it was drawn as');
+  check(voiceAxis.correctKeys(formIvRafOnly, ukItibaPast).join() === 'majhul'
+    && moodAxis.correctKeys(formIvRafOnly, ukItibaPast).join() === 'mabni',
+  'only a reading the card offers counts: in a quiz without naṣb, أُكْتِبَ is majhūl and mabnī alone');
+  const madda = byRoot('مدد');
+  const muddaPast = drawnAs(madda, 'I', 'madi', 'majhul', null, '3ms');
+  const muddaCommand = drawnAs(madda, 'I', 'amr', 'malum', null, '2ms');
+  check(muddaPast.word === 'مُدَّ' && muddaCommand.word === muddaPast.word
+    && [muddaPast, muddaCommand].every((d) => voiceAxis.correctKeys(doubled, d).join() === 'malum,majhul'
+      && moodAxis.correctKeys(doubled, d).join() === 'mabni'),
+  'مُدَّ is past majhūl and the command, so its Voice row wants both, and its Iʿrāb mabnī alone');
+  check(voiceAxis.select === 'many' && moodAxis.select === 'many', 'the Voice and Iʿrāb rows stay select-all');
+
+  const live = relevance(formIv).live;
+  const card = parseQuestion({ ...formIv, draw: () => ukItibaPresent }, live);
+  const rowOf = (axis) => card.response.axes.find((r) => r.axis === axis);
+  check(rowOf('tense').correct.join() === 'madi,mudari' && rowOf('mood').correct.join() === 'nasb,mabni'
+    && rowOf('voice').correct.join() === 'malum,majhul' && rowOf('doer').correct.join() === '1s,3ms',
+  'the four rows agree on أُكْتِبَ\'s two readings: past or present, manṣūb and mabnī, both voices, أَنَا and هُوَ');
+  check(card.feedback.meaning === 'I will not dictate to'
+    && card.feedback.explanation.endsWith('One written form, several readings: tense and iʿrāb and voice and who the doer is.'),
+  `the sheet reads the drawn cell and names four rows as collapsed — ${card.feedback.explanation}`);
+  check(!grade(card, { tense: ['madi'], mood: ['mabni'], voice: ['majhul'], doer: ['3ms'] }).correct
+    && grade(card, { tense: ['madi'], mood: ['nasb', 'mabni'], voice: ['malum', 'majhul'], doer: ['3ms', '1s'] }).correct,
+  'the past reading alone scores nothing: the card is right where every reading is picked');
+}
+
 // The iʿrāb row's mabnī chip — 🔒 D-75. Four cells in ten take no iʿrāb at all,
 // and before the parse card those cells simply could not be asked about.
 {
