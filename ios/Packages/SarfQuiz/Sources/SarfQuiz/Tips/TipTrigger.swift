@@ -39,6 +39,10 @@ enum TipTrigger: Hashable, Sendable {
     /// right.
     case pickedOnTense(Tense, picked: OptionKey, wanted: OptionKey)
 
+    /// The word drawn is in this tense, and one key of the pair was picked where
+    /// the other was right, either way round.
+    case confusedOnTense(Tense, OptionKey, OptionKey)
+
     /// More than one key was right.
     case severalRight
 
@@ -142,6 +146,10 @@ extension TipTrigger {
         case (.pickedOnTense(let tense, let pickedKey, let wantedKey), .keys(_, let picked, let wanted)):
             return question.wordSpec.tense == tense && wanted.contains(wantedKey) && picked.contains(pickedKey)
 
+        case (.confusedOnTense(let tense, let one, let other), .keys(_, let picked, let wanted)):
+            return question.wordSpec.tense == tense
+                && ((picked.contains(one) && wanted.contains(other)) || (picked.contains(other) && wanted.contains(one)))
+
         case (.severalRight, .keys(_, _, let wanted)):
             return wanted.count > 1
 
@@ -175,7 +183,7 @@ extension TipTrigger {
             return divergeAt == ArabicText.clusters(acceptedWord).count - 1
 
         case (.missed, .typed), (.wanted, .typed), (.pickedWrongly, .typed), (.confused, .typed),
-             (.touches, .typed), (.pickedOnTense, .typed), (.severalRight, .typed),
+             (.touches, .typed), (.pickedOnTense, .typed), (.confusedOnTense, .typed), (.severalRight, .typed),
              (.severalRightFewerPicked, .typed), (.everyRightPickedAndMore, .typed), (.wantedOnSlots, .typed),
              (.readingsSpanTwoTenses, .typed):
             preconditionFailure("\(self) reads the keys picked, and a typed answer has none")

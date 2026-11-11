@@ -46,8 +46,19 @@ extension Tip {
             trigger: .readingsSpanTwoTenses,
             english: "These letters spell a word in another tense too, so this row takes what BOTH readings need.",
             arabicExample: "أُكْتِبَ · لَنْ أُكْتِبَ"),
-        // This one, malum-madi-opens-on-a-fatha and voice-collapses-in-writing give one tense's reason,
-        // so they stay off a two-tense row: أُكْتِبَ's maʿrūf reading is the present, and its majhūl the past.
+        // A tip below whose trigger is readingsInOneTense gives one tense's reason, so it stays off a
+        // two-tense row: أُكْتِبَ's maʿrūf reading is the present, and its majhūl the past.
+        // CHOICE: the Forms II–IV tip fires either way round, and leads, since in those forms the prefix
+        // tells the voices nothing. The forms where both voices open on a ḍamma: يُكْتِبُ · يُكْتَبُ.
+        Tip(
+            id: "forms-ii-to-iv-damma-in-both-voices", category: .voice,
+            trigger: .readingsInOneTense(.drawnInForms([.ii, .iii, .iv],
+                                                       .confusedOnTense(.mudari, .voice(.malum), .voice(.majhul)))),
+            english: """
+                In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last letter tells \
+                them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.
+                """,
+            arabicExample: "يُكْتِبُ · يُكْتَبُ"),
         Tip(
             id: "majhul-mudari-shows-twice", category: .voice,
             trigger: .readingsInOneTense(.pickedOnTense(.mudari, picked: .voice(.malum), wanted: .voice(.majhul))),
@@ -84,16 +95,6 @@ extension Tip {
                 vowel settles this before you have read to the end of the word.
                 """,
             arabicExample: "يَكْتُبُ · يُكْتَبُ"),
-        // The forms where both voices open on a ḍamma: يُكْتِبُ · يُكْتَبُ.
-        Tip(
-            id: "forms-ii-to-iv-damma-in-both-voices", category: .voice,
-            trigger: .drawnInForms([.ii, .iii, .iv],
-                                   .pickedOnTense(.mudari, picked: .voice(.majhul), wanted: .voice(.malum))),
-            english: """
-                In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last letter tells \
-                them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.
-                """,
-            arabicExample: "يُكْتِبُ · يُكْتَبُ"),
         Tip(
             id: "voice-collapses-in-writing", category: .voice,
             trigger: .readingsInOneTense(.severalRight),

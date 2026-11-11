@@ -230,7 +230,7 @@ struct TipTests {
             break
         case .otherLetters, .divergesAtLastLetter:
             #expect(tip.category == .produce, "\(tip.id)")
-        case .missed, .wanted, .pickedWrongly, .confused, .touches, .pickedOnTense, .severalRight,
+        case .missed, .wanted, .pickedWrongly, .confused, .touches, .pickedOnTense, .confusedOnTense, .severalRight,
              .severalRightFewerPicked, .everyRightPickedAndMore, .wantedOnSlots:
             #expect(tip.category != .produce, "\(tip.id)")
         // It reads a parse card's Tense row, so it sits in a parse row's category.

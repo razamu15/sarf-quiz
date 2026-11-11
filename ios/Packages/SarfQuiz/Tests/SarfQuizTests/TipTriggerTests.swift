@@ -74,6 +74,20 @@ struct TipTriggerTests {
         #expect(!onMudari.fires(on: majhulForMalum, in: card))
     }
 
+    /// On تَنْصُرُ, a muḍāriʿ: majhūl picked for maʿrūf and maʿrūf for majhūl both
+    /// fire; on the past, neither does; nor maʿrūf picked for maʿrūf beside majhūl.
+    @Test func confusedOnTenseFiresEitherWayRoundOnTheWordsTense() {
+        let onMudari = TipTrigger.confusedOnTense(.mudari, .voice(.malum), .voice(.majhul))
+        let onMadi = TipTrigger.confusedOnTense(.madi, .voice(.malum), .voice(.majhul))
+        let majhulForMalum = Self.keys(.voice, picked: [.voice(.majhul)], wanted: [.voice(.malum)])
+        let malumForMajhul = Self.keys(.voice, picked: [.voice(.malum)], wanted: [.voice(.majhul)])
+        #expect(onMudari.fires(on: majhulForMalum, in: card))
+        #expect(onMudari.fires(on: malumForMajhul, in: card))
+        #expect(!onMadi.fires(on: majhulForMalum, in: card))
+        let malumLeftAlone = Self.keys(.voice, picked: [.voice(.malum)], wanted: [.voice(.malum)])
+        #expect(!onMudari.fires(on: malumLeftAlone, in: card))
+    }
+
     @Test func severalRightCountsTheRightKeys() {
         let both = Self.keys(.voice, picked: [.voice(.malum)], wanted: [.voice(.malum), .voice(.majhul)])
         #expect(TipTrigger.severalRight.fires(on: both, in: card))
