@@ -71,8 +71,9 @@ extension QuizModel {
     ///     write يَنْصُرَ               muḍāriʿ maʿrūf manṣūb · he
     ///     نَاصِر, which derivative?   nil
     ///
-    /// Used by: answerSheet.
-    private static func fullTableChart(of question: Question) -> FullTableChart? {
+    /// Used by: answerSheet; ResultsModel.Miss, for See the table, so the two peeks
+    /// outline the same cells.
+    nonisolated static func fullTableChart(of question: Question) -> FullTableChart? {
         switch question.wordSpec.position {
         case .derivedNoun:
             return nil
@@ -85,7 +86,7 @@ extension QuizModel {
     /// The cells the Full table outlines for a word in a chart.
     ///
     /// Used by: fullTableChart(of:).
-    private static func outlinedSlots(of question: Question, drawnSlot: PronounSlot) -> Set<PronounSlot> {
+    private nonisolated static func outlinedSlots(of question: Question, drawnSlot: PronounSlot) -> Set<PronounSlot> {
         switch question.response {
         case .choice, .typed:
             return [drawnSlot]

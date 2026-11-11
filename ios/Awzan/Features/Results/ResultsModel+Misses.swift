@@ -74,6 +74,7 @@ extension ResultsModel.Miss {
         // teaches the same rule the quiz did.
         tip = Tip.shown(for: answer).first
         wordSpec = answer.question.wordSpec
+        chart = QuizModel.fullTableChart(of: answer.question)
     }
 
     /// What was given beside what was right, as options. A parse card keeps

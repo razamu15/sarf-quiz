@@ -122,13 +122,14 @@ struct ResultsMissTests {
         #expect(try onlyMiss(of: [tenseMissed], quizType: .identify).tip == Tip.shown(for: tenseMissed).first)
     }
 
-    /// A conjugated word has a chart to open, its own cell outlined, though the
-    /// card grades another cell right too; a derived noun has none.
+    /// A conjugated word has a chart to open, outlined as the quiz's Full table
+    /// outlines it: on a parse card every cell the doer row grades right, she and
+    /// you (m) for تَنْصُرُ, the one missed among them. A derived noun has none.
     @Test func onlyAConjugatedWordHasAChart() throws {
         let parse = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
         #expect(try onlyMiss(of: [parse], quizType: .identify).chart
                 == QuizModel.FullTableChart(wordSpec: parse.question.wordSpec, shape: .mudariMalumRaf,
-                                            outlinedSlots: [.p3fs]))
+                                            outlinedSlots: [.p3fs, .p2ms]))
         #expect(try onlyMiss(of: [try ResultsAnswers.written(right: false)], quizType: .produce).chart != nil)
         let derived = ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), picked: .derivedNounType(.masdar))
         let derivedMiss = try onlyMiss(of: [derived], quizType: .derived)

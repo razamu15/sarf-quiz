@@ -219,7 +219,7 @@ extension QuizModel {
     /// Used by: AnswerSheetContent.fullTable; QuizPeekModel, which the Quiz screen
     /// makes from it when Full table is tapped; ResultsModel.Miss.chart, which the
     /// Results screen opens the peek on from See the table; ResultsMissTests.
-    struct FullTableChart: Equatable {
+    struct FullTableChart: Hashable {
         /// The word the question is about: its root and form name the verb.
         let wordSpec: WordSpec
         let shape: ChartShape

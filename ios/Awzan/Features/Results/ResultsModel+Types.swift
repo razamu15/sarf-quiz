@@ -31,28 +31,18 @@ extension ResultsModel {
         /// and the cell in it.
         let wordSpec: WordSpec
 
-        // FUTURE FIX, one chart rule: the quiz sheet's Full table button shows by
-        // this same rule. The two belong in one rule in SarfQuiz, on WordPosition.
         // FUTURE FIX, one peek: the chart and the peek's model are the quiz's own
         // (QuizModel.FullTableChart, QuizPeekModel). Both screens open the peek, so
         // the two belong in a file the screens share.
-        // CHOICE: the word's own cell is outlined, where the quiz's Full table
-        // outlines every cell a parse card's doer row grades right.
-        /// The chart *See the table* opens, with the word's own cell outlined. Nil
-        /// for a derived noun, which sits in no chart, so the card has no link.
+        /// The chart *See the table* opens, with the cells the quiz's Full table
+        /// outlines: on a parse card every slot its doer row grades right. Nil for a
+        /// derived noun, which sits in no chart, so the card has no link.
         ///
-        ///     تَنْصُرُ (she)   muḍāriʿ maʿrūf marfūʿ · she outlined
-        ///     مُسْتَخْرَج      nil
+        ///     تَنْصُرُ (she), the doer row missed   muḍāriʿ maʿrūf marfūʿ · she, you (m) outlined
+        ///     مُسْتَخْرَج                            nil
         ///
         /// Used by: the miss cards (the link, and the peek it opens).
-        var chart: QuizModel.FullTableChart? {
-            switch wordSpec.position {
-            case .chartCell(let shape, let slot):
-                return QuizModel.FullTableChart(wordSpec: wordSpec, shape: shape, outlinedSlots: [slot])
-            case .derivedNoun:
-                return nil
-            }
-        }
+        let chart: QuizModel.FullTableChart?
     }
 
     // CHOICE: the options themselves, not their labels: the glossary names a key,
