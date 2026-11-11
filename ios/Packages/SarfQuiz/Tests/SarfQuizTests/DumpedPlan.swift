@@ -11,7 +11,8 @@ import SarfCore
 /// Used by: PoolParityTests, ParseAxisLiveParityTests and RelevanceParityTests (each
 /// standard plan's pool); SetupCounterCountTests (each standard plan's count);
 /// ProduceQuestionParityTests, FromMeaningQuestionParityTests, DerivedQuestionParityTests
-/// and ParseQuestionParityTests (the plan each dumped question was drawn from).
+/// and ParseQuestionParityTests (the plan each dumped question was drawn from);
+/// DrillPresetPlanParityTests (each drill's plan).
 struct DumpedPlan: Decodable {
     let quizType: QuizType
     let tenses: [Tense]
