@@ -80,6 +80,14 @@ enum TipTrigger: Hashable, Sendable {
     /// in Form IV.
     indirect case drawnInForms([VerbForm], TipTrigger)
 
+    /// The trigger holds, and the word drawn is a past whose voices differ by
+    /// one of these signs: قَالَ · قِيلَ by the first vowel alone.
+    indirect case drawnWithPastVoiceSigns([PastVoiceSigns], TipTrigger)
+
+    /// The trigger holds, and one key was right: زُرْتِ's Voice row takes maʿrūf
+    /// alone, where بِعْتَ's takes both.
+    indirect case oneKeyRight(TipTrigger)
+
     /// The word picked first, or the word typed, has the right word's letters
     /// with other vowels.
     case sameLettersOtherVowels
@@ -127,6 +135,13 @@ extension TipTrigger {
         case (.drawnInForms(let forms, let trigger), _):
             return forms.contains(question.wordSpec.form) && trigger.fires(on: confusion, in: question)
 
+        case (.drawnWithPastVoiceSigns(let signs, let trigger), _):
+            guard let wordsSigns = PastVoiceSigns(of: question.wordSpec) else { return false }
+            return signs.contains(wordsSigns) && trigger.fires(on: confusion, in: question)
+
+        case (.oneKeyRight(let trigger), .keys(_, _, let wanted)):
+            return wanted.count == 1 && trigger.fires(on: confusion, in: question)
+
         case (.missed(let key), .keys(_, let picked, let wanted)):
             return wanted.contains(key) && !picked.contains(key)
 
@@ -148,7 +163,8 @@ extension TipTrigger {
 
         case (.confusedOnTense(let tense, let one, let other), .keys(_, let picked, let wanted)):
             return question.wordSpec.tense == tense
-                && ((picked.contains(one) && wanted.contains(other)) || (picked.contains(other) && wanted.contains(one)))
+                && ((picked.contains(one) && wanted.contains(other))
+                    || (picked.contains(other) && wanted.contains(one)))
 
         case (.severalRight, .keys(_, _, let wanted)):
             return wanted.count > 1
@@ -185,7 +201,7 @@ extension TipTrigger {
         case (.missed, .typed), (.wanted, .typed), (.pickedWrongly, .typed), (.confused, .typed),
              (.touches, .typed), (.pickedOnTense, .typed), (.confusedOnTense, .typed), (.severalRight, .typed),
              (.severalRightFewerPicked, .typed), (.everyRightPickedAndMore, .typed), (.wantedOnSlots, .typed),
-             (.readingsSpanTwoTenses, .typed):
+             (.readingsSpanTwoTenses, .typed), (.oneKeyRight, .typed):
             preconditionFailure("\(self) reads the keys picked, and a typed answer has none")
 
         case (.otherLetters, .keys), (.divergesAtLastLetter, .keys):

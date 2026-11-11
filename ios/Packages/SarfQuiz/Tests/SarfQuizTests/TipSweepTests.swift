@@ -138,11 +138,11 @@ struct TipSweepTests {
         #expect(questions.flatMap(everyWrongAnswer(to:)).count > 500)
     }
 
-    /// Each wrong answer `smoke.mjs` gives, one wrong chip alone in a row, gets at least one tip. The part-right
-    /// picks are the next two tests.
+    /// Each wrong answer `smoke.mjs` gives, one wrong chip alone in a row, gets at least one tip, but for the
+    /// Voice rows left without one on purpose. The part-right picks are the next two tests.
     @Test func everyWrongAnswerGetsATip() {
         for question in questions {
-            for answer in everyWrongAnswer(to: question) {
+            for answer in everyWrongAnswer(to: question) where !Self.isAVoiceRowLeftWithoutATip(answer) {
                 #expect(!answer.isCorrect)
                 #expect(!Tip.shown(for: answer).isEmpty,
                         "no tip for \(question.category) \(question.wordSpec.rootKey) given \(answer.given)")
@@ -154,7 +154,8 @@ struct TipSweepTests {
     /// marfūʿ and manṣūb.
     @Test func aWrongChipBesideTheRightOnesGetsATip() {
         for question in questions {
-            for answer in answersWithAWrongChipBesideTheRightOnes(to: question) {
+            for answer in answersWithAWrongChipBesideTheRightOnes(to: question)
+            where !Self.isAVoiceRowLeftWithoutATip(answer) {
                 #expect(!answer.isCorrect)
                 #expect(!Tip.shown(for: answer).isEmpty,
                         "no tip for \(question.wordSpec.rootKey) given \(answer.given)")
@@ -229,6 +230,21 @@ struct TipSweepTests {
     @Test func everyCategoryFiresATip() {
         let fired = Set(questions.flatMap(everyWrongAnswer(to:)).flatMap(Tip.shown(for:)).map(\.category))
         #expect(fired == Set(JudgementCategory.allCases))
+    }
+
+    /// An answer wrong on its Voice row alone, where the owner left that row without a tip: a defective plural
+    /// (رَمَوْا · رُمُوا), which gets neither past tip, and Form VIII's merged doubled past (اُشْتُقَّ), which the
+    /// doubled tip doesn't cover.
+    ///
+    /// Used by: everyWrongAnswerGetsATip(), aWrongChipBesideTheRightOnesGetsATip().
+    private static func isAVoiceRowLeftWithoutATip(_ answer: Answer) -> Bool {
+        guard Confusion.all(in: answer).map(\.category) == [.voice],
+              let signs = PastVoiceSigns(of: answer.question.wordSpec) else { return false }
+        switch signs {
+        case .defectivePluralNoKasra:                      return true
+        case .doubledKasraInShadda:                        return answer.question.wordSpec.form == .viii
+        case .dammaFirstKasraBeforeLast, .hollowFirstVowel: return false
+        }
     }
 
     /// The right chips of each wrong iʿrāb row in an answer.

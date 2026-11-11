@@ -239,7 +239,10 @@ struct TipTests {
         case .readingsInOneTense(let inner):
             expectReadable(.readingsSpanTwoTenses, in: tip)
             expectReadable(inner, in: tip)
-        case .drawnInForms(_, let inner):
+        case .drawnInForms(_, let inner), .drawnWithPastVoiceSigns(_, let inner):
+            expectReadable(inner, in: tip)
+        case .oneKeyRight(let inner):
+            #expect(tip.category != .produce, "\(tip.id)")
             expectReadable(inner, in: tip)
         }
     }

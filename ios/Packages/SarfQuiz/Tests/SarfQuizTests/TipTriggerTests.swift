@@ -177,6 +177,23 @@ struct TipTriggerTests {
         #expect(!TipTrigger.drawnInForms([.i], inner).fires(on: Self.bothVoices, in: card))
     }
 
+    /// قُلْتُ, a Form I hollow past, fires the hollow signs; نَصَرْتُ and the sample,
+    /// a present, don't.
+    @Test func drawnWithPastVoiceSignsReadsTheWordsSigns() throws {
+        let hollow = TipTrigger.drawnWithPastVoiceSigns([.hollowFirstVowel],
+                                                        .confused(.voice(.malum), .voice(.majhul)))
+        #expect(hollow.fires(on: Self.malumAlone, in: try Self.card(pastOf: "قول", .p1s)))
+        #expect(!hollow.fires(on: Self.malumAlone, in: try Self.card(pastOf: "نصر", .p1s)))
+        #expect(!hollow.fires(on: Self.malumAlone, in: card))
+    }
+
+    /// One right key fires; two, as on a Voice row spelled alike in both voices, don't.
+    @Test func oneKeyRightNeedsOneRightKey() {
+        let trigger = TipTrigger.oneKeyRight(.confused(.voice(.malum), .voice(.majhul)))
+        #expect(trigger.fires(on: Self.malumAlone, in: card))
+        #expect(!trigger.fires(on: Self.bothVoices, in: card))
+    }
+
     @Test func sameLettersOtherVowelsComparesTheWordPickedOrTyped() throws {
         let trigger = TipTrigger.sameLettersOtherVowels
         let pick = try Samples.derivedPick()
@@ -285,7 +302,7 @@ struct TipTriggerTests {
 
     /// A Voice row wanting both voices, picked maʿrūf; and one wanting maʿrūf, picked majhūl.
     ///
-    /// Used by: the two-tense and form trigger tests above.
+    /// Used by: the two-tense, form, past-sign and one-key trigger tests above.
     private static let bothVoices = keys(.voice, picked: [.voice(.malum)], wanted: [.voice(.malum), .voice(.majhul)])
     private static let malumAlone = keys(.voice, picked: [.voice(.majhul)], wanted: [.voice(.malum)])
 
@@ -318,6 +335,19 @@ struct TipTriggerTests {
             return []
         }
         return rows.filter { $0.axis != .tense }
+    }
+
+    /// The parse sample as if drawn as this root's Form I past maʿrūf, at this
+    /// slot. A trigger reads only the rows and the word drawn.
+    ///
+    /// Used by: drawnWithPastVoiceSignsReadsTheWordsSigns().
+    private static func card(pastOf key: String, _ slot: PronounSlot) throws -> Question {
+        let sample = try Samples.parseCard()
+        let root = try #require(try LexiconService.load().root(forKey: key))
+        let shape = try #require(ChartShape(tense: .madi, voice: .malum, mood: nil))
+        return Question(category: sample.category,
+                        wordSpec: WordSpec(root: root, form: .i, position: .chartCell(shape: shape, slot: slot)),
+                        prompt: sample.prompt, response: sample.response, feedback: sample.feedback)
     }
 
     /// The parse sample as if drawn at another slot of the same chart. A trigger

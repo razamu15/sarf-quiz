@@ -68,11 +68,13 @@ extension Tip {
                 before the last. Check both ends of the word, not just one.
                 """,
             arabicExample: "يُكْتَبُ · يَكْتُبُ"),
-        // FUTURE FIX, hollow passives: a Form I hollow majhūl opens on a kasra (قِيلَ, بِيعَ), so this,
-        // and malum-madi-opens-on-a-fatha's second sentence, are false there.
+        // This tip and the next keep to a past whose voices carry the marks they name: not قِيلَ, مُدَّ or
+        // رُمُوا, which the hollow and doubled tips below answer.
         Tip(
             id: "majhul-madi-first-and-last", category: .voice,
-            trigger: .pickedOnTense(.madi, picked: .voice(.malum), wanted: .voice(.majhul)),
+            trigger: .drawnWithPastVoiceSigns(
+                [.dammaFirstKasraBeforeLast],
+                .pickedOnTense(.madi, picked: .voice(.malum), wanted: .voice(.majhul))),
             english: """
                 A majhūl māḍī takes a ḍamma on the first letter and a kasra before the last. Both marks move \
                 together, so either one confirms it.
@@ -83,7 +85,9 @@ extension Tip {
             id: "malum-madi-opens-on-a-fatha", category: .voice,
             trigger: .readingsInOneTense(.drawnInForms(
                 [.i, .ii, .iii, .iv, .v, .vi],
-                .pickedOnTense(.madi, picked: .voice(.majhul), wanted: .voice(.malum)))),
+                .drawnWithPastVoiceSigns(
+                    [.dammaFirstKasraBeforeLast],
+                    .pickedOnTense(.madi, picked: .voice(.majhul), wanted: .voice(.malum))))),
             english: """
                 A maʿlūm māḍī opens on a fatḥa. The majhūl’s ḍamma-then-kasra shows on the very first letter, so \
                 this one is decided before the ending.
@@ -97,6 +101,29 @@ extension Tip {
                 .pickedOnTense(.madi, picked: .voice(.majhul), wanted: .voice(.malum)))),
             english: "In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.",
             arabicExample: "اِكْتَتَبَ · اُكْتُتِبَ"),
+        // Only where the voices are spelled apart: بِعْتُ is both, and the row takes both.
+        Tip(
+            id: "hollow-past-first-vowel-decides", category: .voice,
+            trigger: .readingsInOneTense(.drawnWithPastVoiceSigns(
+                [.hollowFirstVowel],
+                .oneKeyRight(.confused(.voice(.malum), .voice(.majhul))))),
+            english: """
+                In a hollow verb the first vowel decides: the majhūl opens on a kasra, the maʿlūm on a fatḥa or a \
+                ḍamma.
+                """,
+            arabicExample: "قَالَ · قِيلَ"),
+        // CHOICE: Forms I–VI, where the maʿrūf opens on a fatḥa: اُمْتُدَّ (VIII) also turns its tāʾ's fatḥa to a
+        // ḍamma.
+        Tip(
+            id: "doubled-past-damma-is-the-one-sign", category: .voice,
+            trigger: .readingsInOneTense(.drawnInForms(
+                [.i, .ii, .iii, .iv, .v, .vi],
+                .drawnWithPastVoiceSigns([.doubledKasraInShadda], .confused(.voice(.malum), .voice(.majhul))))),
+            english: """
+                In a doubled verb the kasra hides in the shadda, so the ḍamma on the first letter is the majhūl's \
+                one sign.
+                """,
+            arabicExample: "مَدَّ · مُدَّ"),
         // The forms whose maʿrūf muḍāriʿ opens on a fatḥa: يَكْتُبُ · يَتَفَعَّلُ · يَسْتَفْعِلُ.
         Tip(
             id: "malum-prefix-is-fatha", category: .voice,
