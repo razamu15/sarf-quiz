@@ -90,6 +90,7 @@ Your decisions. Every agent brief carries these.
 | D74 | `malum-madi-opens-on-a-fatha` shows only on Forms I–VI. Forms VII–X get a tip of their own: "In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.", with اِكْتَتَبَ · اُكْتُتِبَ. In Swift and the JS. | 2026-11-11 |
 | D75 | `majhul-madi-first-and-last` and `malum-madi-opens-on-a-fatha` show only on words whose two voices carry the marks they name. They stay off Form I hollow words (زُرْتِ · زِرْتِ, بَاعُوا · بِيعُوا), merged doubled cells (حَبَّ · حُبَّ) and defective plurals (اُقْتُضُوا): 26 of the 114 past words they fired on in the tips dump. (Asked twice: the first two answers pulled against each other.) | 2026-11-11 |
 | D76 | Where those step aside, two new tips. Hollow: "In a hollow verb the first vowel decides: the majhūl opens on a kasra, the maʿlūm on a fatḥa or a ḍamma.", with قَالَ · قِيلَ, only where the two voices are spelled differently (قُلْتُ · قِلْتُ, not بِعْتُ). Doubled: "In a doubled verb the kasra hides in the shadda, so the ḍamma on the first letter is the majhūl's one sign.", with مَدَّ · مُدَّ, on the merged cells only (مُدَّ, not مُدِدْتُ). A defective plural gets neither. In Swift and the JS. | 2026-11-11 |
+| D77 | Two wrong Voice answers stay without a tip: a defective plural (دَعَوْا · دُعُوا, اُقْتُضُوا) and Form VIII's merged doubled majhūl answered maʿlūm (اُشْتُقَّ). The every-wrong-answer-gets-a-tip check names them as its exceptions. (Offered and declined: the Forms VII–X tip firing both ways, and a defective-plural tip.) | 2026-11-11 |
 
 ## Choices
 
@@ -239,8 +240,9 @@ Your decisions. Every agent brief carries these.
 | 142 | tips-2 | The whole Forms II–IV tip stays off a two-tense row, both ways round, so أُكْتِبَ drawn as the present and answered majhūl shows the two-tense tip alone | keep only the reverse case off those rows | yes — `tips.json` | `tips.js`, `Tip+All.swift` | |
 | 143 | tips-2 | The Forms II–IV tip sits just after the two-tense tip, ahead of `majhul-mudari-shows-twice` | leave it where it was and move `majhul-mudari-shows-twice` after it | yes — `tips.json` | both tip tables | |
 | 144 | tips-2 | The Forms VII–X tip sits after `malum-madi-opens-on-a-fatha` and stays off a two-tense row; the form lists are written out (`FATHA_OPENING_PAST_FORMS`, `KASRA_OPENING_PAST_FORMS`) | another place or id | yes — `tips.json` | both tip tables | |
+| 145 | tips-2 | A past word's voice signs come from what the grammar declares (verb type, form, the doubled engine's past ending class), in one helper per language (`pastVoiceSigns`, `PastVoiceSigns`); the tips dump's dedupe counts the verb type | reading both voices' spellings | yes — `tips.json` | `tips/past-voice-signs.js`, `PastVoiceSigns.swift`, `dump-tips.mjs` | |
 
 **On their cards, built on by nothing:** prep-engines 1 · prep-app 6 · prep-design 13 · r3a 4 · r3 6 · r2 10 · r5 12 ·
 s4-1 17 · s8a 17 · d3-0 16 · d3a 16 · d3b 25 · d3c 28 · r4 13 · r6 15 · r2-d5 6 · s2-2-2-3 8 · s3-1 3 · s3-2 3 · s3-3 6 · s4-8 8 · s4-11 12 · s5-1 10 · s7-1-7-3 7 · skeleton-builders 3 · skeleton-run 3 · s4-2 6 · s4-3 12 · s4-4 9 · s4-5 10 · s4-6-4-7 14 · skeleton-cover 1 · s5-2-5-3 11 · r3b 6 · s2-d13 6 · tidy-2 9 · s4-9 13 ·
 s5-4-5-5 26 · s4-10 12 · s7-2 8 · s6-1 9 · parse-fixes 10 · derived-fixes 13 · tip-fix 9 · s4-12-4-13 11 · s8b 17 ·
-tense-row 3 · s6-2-6-3 15 · s5-6 8 · s7-4-7-5 12 · tidy-3 8 · two-tense-rows 2 · sheet-heights 9 · tidy-4 5 · tips-2 6.
+tense-row 3 · s6-2-6-3 15 · s5-6 8 · s7-4-7-5 12 · tidy-3 8 · two-tense-rows 2 · sheet-heights 9 · tidy-4 5 · tips-2 13.

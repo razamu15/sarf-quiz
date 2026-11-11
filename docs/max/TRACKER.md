@@ -4,10 +4,10 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-Nothing. You answered the voice tips' questions here on 2026-11-11 (ledger D75–D76). Walkthroughs 1 and 2 happen
-when you have time; nothing waits on them.
+Nothing. You answered every question so far here (ledger D1–D77). Nothing is running.
 
-**Running: the voice tips** (D75, D76), on `tips-2`'s branch.
+**Next is Wave 5**, which starts with you playing the app: the fixes come from what you find. Walkthroughs 1 and 2
+happen when you have time.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -155,13 +155,13 @@ commit corrected a doc line.
 | Two tenses | `two-tense-rows` | Voice and Iʿrāb name every reading's value, as the doer row does (D56), Swift and the JS, with the parse dumps | merged 2026-11-11 |
 | Answer sheet | `sheet-heights` | two heights (D65), the note and readings in the design's column (D66), bold axis names (D64), the parse gallery pieces retired (D60) | merged 2026-11-11 |
 | Small things | `tidy-4` | the Delete row in the sign red (D67), the build warning in `HomeModelDrillTests`, and tidy-3's two notes | merged 2026-11-11 |
-| Tips | `tips-2` | a two-tense row's own tip (D69); the prefix tip kept to Forms I and V–X, with a II–IV tip (D70); then the 4 cells named (D72), the II–IV tip both ways (D73), and the past tip kept to Forms I–VI, with a VII–X tip (D74) | merged 2026-11-11 |
+| Tips | `tips-2` | a two-tense row's own tip (D69); the prefix tip kept to Forms I and V–X, with a II–IV tip (D70); then the 4 cells named (D72), the II–IV tip both ways (D73), and the past tip kept to Forms I–VI, with a VII–X tip (D74); then the two past voice tips kept to words that carry their marks, with a hollow and a doubled tip (D75–D77) | merged 2026-11-11 |
 
 Gates on `merge-1` at `55615a4`: SarfCore 463 tests (2 known issues), SarfQuiz 787 (1 known), the app 804, JS smoke
 566 / 566, the corpus and every generated fixture up to date.
 
-`tips-2` was cut from `386cbb8`, once these three had merged. Gates on `merge-1` with it and its follow-up: SarfCore 463, SarfQuiz 803 (1 known), the app 804, JS smoke 576 / 576,
-every fixture up to date. 39 tips.
+`tips-2` was cut from `386cbb8`, once these three had merged. Gates on `merge-1` with it and both follow-ups, at `07aa932`: SarfCore 463, SarfQuiz 810 (1 known), the app 804, JS
+smoke 583 / 583, every fixture up to date. 41 tips.
 
 ## Wave 5
 
