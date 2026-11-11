@@ -36,7 +36,8 @@ struct TipTwoTenseRowTests {
         ])
         #expect(tips.map(\.category) == [.voice, .doer, .mood])
         for tip in tips {
-            #expect(tip.english == "These letters spell a word in another tense too, so this row takes what BOTH readings need.")
+            #expect(tip.english
+                == "These letters spell a word in another tense too, so this row takes what BOTH readings need.")
             #expect(tip.arabicExample == "أُكْتِبَ · لَنْ أُكْتِبَ")
         }
     }

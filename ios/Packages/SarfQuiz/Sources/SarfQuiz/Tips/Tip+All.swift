@@ -72,14 +72,26 @@ extension Tip {
                 this one is decided before the ending.
                 """,
             arabicExample: "كَتَبَ · كُتِبَ"),
+        // The forms whose maʿrūf muḍāriʿ opens on a fatḥa: يَكْتُبُ · يَتَفَعَّلُ · يَسْتَفْعِلُ.
         Tip(
             id: "malum-prefix-is-fatha", category: .voice,
-            trigger: .pickedOnTense(.mudari, picked: .voice(.majhul), wanted: .voice(.malum)),
+            trigger: .drawnInForms([.i, .v, .vi, .vii, .viii, .ix, .x],
+                                   .pickedOnTense(.mudari, picked: .voice(.majhul), wanted: .voice(.malum))),
             english: """
                 A maʿlūm muḍāriʿ takes a FATḤA on its prefix; the ḍamma there belongs to the majhūl. The prefix \
                 vowel settles this before you have read to the end of the word.
                 """,
             arabicExample: "يَكْتُبُ · يُكْتَبُ"),
+        // The forms where both voices open on a ḍamma: يُكْتِبُ · يُكْتَبُ.
+        Tip(
+            id: "forms-ii-to-iv-damma-in-both-voices", category: .voice,
+            trigger: .drawnInForms([.ii, .iii, .iv],
+                                   .pickedOnTense(.mudari, picked: .voice(.majhul), wanted: .voice(.malum))),
+            english: """
+                In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last letter tells \
+                them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.
+                """,
+            arabicExample: "يُكْتِبُ · يُكْتَبُ"),
         Tip(
             id: "voice-collapses-in-writing", category: .voice,
             trigger: .readingsInOneTense(.severalRight),

@@ -153,6 +153,16 @@ struct TipTriggerTests {
         #expect(!trigger.fires(on: Self.malumAlone, in: card))
     }
 
+    /// The sample is Form I: a trigger inside fires in a list naming Form I, and
+    /// not in one that leaves it out, nor where the trigger inside is silent.
+    @Test func drawnInFormsReadsTheWordsForm() {
+        let inner = TipTrigger.pickedOnTense(.mudari, picked: .voice(.majhul), wanted: .voice(.malum))
+        let majhulForMalum = Self.keys(.voice, picked: [.voice(.majhul)], wanted: [.voice(.malum)])
+        #expect(TipTrigger.drawnInForms([.i, .v], inner).fires(on: majhulForMalum, in: card))
+        #expect(!TipTrigger.drawnInForms([.ii, .iii, .iv], inner).fires(on: majhulForMalum, in: card))
+        #expect(!TipTrigger.drawnInForms([.i], inner).fires(on: Self.bothVoices, in: card))
+    }
+
     @Test func sameLettersOtherVowelsComparesTheWordPickedOrTyped() throws {
         let trigger = TipTrigger.sameLettersOtherVowels
         let pick = try Samples.derivedPick()
@@ -261,7 +271,7 @@ struct TipTriggerTests {
 
     /// A Voice row wanting both voices, picked maʿrūf; and one wanting maʿrūf, picked majhūl.
     ///
-    /// Used by: the two-tense trigger tests above.
+    /// Used by: the two-tense and form trigger tests above.
     private static let bothVoices = keys(.voice, picked: [.voice(.malum)], wanted: [.voice(.malum), .voice(.majhul)])
     private static let malumAlone = keys(.voice, picked: [.voice(.majhul)], wanted: [.voice(.malum)])
 

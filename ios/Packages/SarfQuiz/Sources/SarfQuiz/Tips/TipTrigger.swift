@@ -70,6 +70,10 @@ enum TipTrigger: Hashable, Sendable {
     /// one tense's reason.
     indirect case readingsInOneTense(TipTrigger)
 
+    /// The trigger holds, and the word drawn is in one of these forms: يُكْتِبُ is
+    /// in Form IV.
+    indirect case drawnInForms([VerbForm], TipTrigger)
+
     /// The word picked first, or the word typed, has the right word's letters
     /// with other vowels.
     case sameLettersOtherVowels
@@ -113,6 +117,9 @@ extension TipTrigger {
         case (.readingsInOneTense(let trigger), _):
             return !TipTrigger.readingsSpanTwoTenses.fires(on: confusion, in: question)
                 && trigger.fires(on: confusion, in: question)
+
+        case (.drawnInForms(let forms, let trigger), _):
+            return forms.contains(question.wordSpec.form) && trigger.fires(on: confusion, in: question)
 
         case (.missed(let key), .keys(_, let picked, let wanted)):
             return wanted.contains(key) && !picked.contains(key)

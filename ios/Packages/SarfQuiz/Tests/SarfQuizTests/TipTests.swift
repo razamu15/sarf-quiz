@@ -38,21 +38,10 @@ struct TipTests {
 
     /// A trigger on keys sits in a category answered with keys, and one on a
     /// typed word in the category answered by typing, so no trigger is read
-    /// against an answer it can't read.
+    /// against an answer it can't read. A trigger holding another is read for both.
     @Test func everyTriggerReadsWhatItsCategoryIsAnsweredWith() {
         for tip in Tip.all {
-            switch tip.trigger {
-            case .always, .drawnInMoods, .sameLettersOtherVowels:
-                break
-            case .otherLetters, .divergesAtLastLetter:
-                #expect(tip.category == .produce, "\(tip.id)")
-            case .missed, .wanted, .pickedWrongly, .confused, .touches, .pickedOnTense, .severalRight,
-                 .severalRightFewerPicked, .everyRightPickedAndMore, .wantedOnSlots:
-                #expect(tip.category != .produce, "\(tip.id)")
-            // These read a parse card's Tense row, so they sit in a parse row's category.
-            case .readingsSpanTwoTenses, .readingsInOneTense:
-                #expect(ParseAxisRule.all.map(\.judgementCategory).contains(tip.category), "\(tip.id)")
-            }
+            Self.expectReadable(tip.trigger, in: tip)
         }
         let comparesWords = Tip.all.filter { $0.trigger == .sameLettersOtherVowels }.map(\.category)
         #expect(Set(comparesWords).isSubset(of: [.derivedPick, .produce]))
@@ -232,6 +221,27 @@ struct TipTests {
         let answer = Self.answer(try Samples.fromMeaning(), .choice(picked: [.word("تَنْصُرْ")]), isCorrect: false)
         #expect(Tip.shown(for: answer).map(\.id) == ["the-particle-names-the-irab", "all-four-share-the-root"])
         #expect(Tip.shown(for: answer).first?.arabicExample == "لَنْ يَكْتُبَ · لَمْ يَكْتُبْ")
+    }
+
+    /// Used by: everyTriggerReadsWhatItsCategoryIsAnsweredWith().
+    private static func expectReadable(_ trigger: TipTrigger, in tip: Tip) {
+        switch trigger {
+        case .always, .drawnInMoods, .sameLettersOtherVowels:
+            break
+        case .otherLetters, .divergesAtLastLetter:
+            #expect(tip.category == .produce, "\(tip.id)")
+        case .missed, .wanted, .pickedWrongly, .confused, .touches, .pickedOnTense, .severalRight,
+             .severalRightFewerPicked, .everyRightPickedAndMore, .wantedOnSlots:
+            #expect(tip.category != .produce, "\(tip.id)")
+        // It reads a parse card's Tense row, so it sits in a parse row's category.
+        case .readingsSpanTwoTenses:
+            #expect(ParseAxisRule.all.map(\.judgementCategory).contains(tip.category), "\(tip.id)")
+        case .readingsInOneTense(let inner):
+            expectReadable(.readingsSpanTwoTenses, in: tip)
+            expectReadable(inner, in: tip)
+        case .drawnInForms(_, let inner):
+            expectReadable(inner, in: tip)
+        }
     }
 
     // MARK: Building the answers
