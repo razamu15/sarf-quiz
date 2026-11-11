@@ -155,13 +155,12 @@ commit corrected a doc line.
 | Two tenses | `two-tense-rows` | Voice and Iʿrāb name every reading's value, as the doer row does (D56), Swift and the JS, with the parse dumps | merged 2026-11-11 |
 | Answer sheet | `sheet-heights` | two heights (D65), the note and readings in the design's column (D66), bold axis names (D64), the parse gallery pieces retired (D60) | merged 2026-11-11 |
 | Small things | `tidy-4` | the Delete row in the sign red (D67), the build warning in `HomeModelDrillTests`, and tidy-3's two notes | merged 2026-11-11 |
+| Tips | `tips-2` | a two-tense row's own tip (D69); the prefix tip kept to Forms I and V–X, with a II–IV tip (D70) | merged 2026-11-11 |
 
 Gates on `merge-1` at `55615a4`: SarfCore 463 tests (2 known issues), SarfQuiz 787 (1 known), the app 804, JS smoke
 566 / 566, the corpus and every generated fixture up to date.
 
-| Tips | `tips-2` | a two-tense row's own tip (D69); the prefix tip kept to Forms I and V–X, with a II–IV tip (D70) | merged 2026-11-11 |
-
-Gates on `merge-1` with `tips-2`: SarfCore 463, SarfQuiz 798 (1 known), the app 804, JS smoke 573 / 573, every
+`tips-2` was cut from `386cbb8`, once these three had merged. Gates on `merge-1` with it: SarfCore 463, SarfQuiz 798 (1 known), the app 804, JS smoke 573 / 573, every
 fixture up to date. 38 tips.
 
 ## Wave 5
