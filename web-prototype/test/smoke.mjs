@@ -49,6 +49,7 @@ import { parseQuestion } from '../js/quiz/builders/parse.js';
 import { seatHamzas } from '../js/conjugation/hamza-seating.js';
 import { recordAnswer, startSession, rows as historyRows, deleteAll } from '../js/history/store.js';
 import { TIPS, tipsFor } from '../js/tips/tips.js';
+import { pastVoiceSigns } from '../js/tips/past-voice-signs.js';
 import { QUESTION_RULES } from '../js/quiz/relevance.js';
 import { clusters } from '../js/arabic-text.js';
 import {
@@ -2301,6 +2302,7 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   const seenByCategory = {};
   let wrongAnswers = 0;
   let wrongWithoutTip = 0;
+  let leftWithoutTip = 0;
   let tipsAfterCorrect = 0;
   let rightGradedWrong = 0;
   let impure = 0;
@@ -2309,6 +2311,17 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
     beside: { answers: 0, withoutTip: 0 },
     leftOut: { answers: 0, withoutTip: 0 },
   };
+
+  /**
+   * A wrong Voice row the owner left without a tip: a defective plural
+   * (رَمَوْا · رُمُوا), which gets neither past tip, and Form VIII's merged doubled
+   * majhūl (اُشْتُقَّ), which the doubled tip doesn't cover.
+   *
+   * Used by: the sweep below, which counts these apart.
+   */
+  const noTipDecided = (q, judgement) => judgement.axis === 'voice'
+    && (pastVoiceSigns(q.identity) === 'defectivePluralNoKasra'
+      || (pastVoiceSigns(q.identity) === 'doubledKasraInShadda' && q.identity.formId === 'VIII'));
 
   /**
    * A parse card answered right, as the screen can send it: a one-pick row
@@ -2394,7 +2407,8 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
       for (const judgement of wrongJudgements(q)) {
         const tips = tipsFor(q, judgement);
         wrongAnswers++;
-        if (!tips.length) wrongWithoutTip++;
+        if (!tips.length && noTipDecided(q, judgement)) leftWithoutTip++;
+        else if (!tips.length) wrongWithoutTip++;
         for (const t of tips) seenByCategory[t.category] = true;
         // Pure: the same pair must answer the same list, every time.
         if (JSON.stringify(tips.map((t) => t.id))
@@ -2409,7 +2423,7 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
       for (const [way, judgements] of Object.entries(partRightJudgements(q))) {
         for (const judgement of judgements) {
           partRight[way].answers++;
-          if (!tipsFor(q, judgement).length) partRight[way].withoutTip++;
+          if (!tipsFor(q, judgement).length && !noTipDecided(q, judgement)) partRight[way].withoutTip++;
         }
       }
     }
@@ -2444,7 +2458,8 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
   // design, but it should stay rare enough to notice if it regresses.
   check(wrongAnswers > 500, `the tip sweep exercised a real stream — ${wrongAnswers} wrong answers`);
   check(wrongWithoutTip === 0,
-    `every wrong answer gets a tip — ${wrongWithoutTip} of ${wrongAnswers} got none`);
+    `every wrong answer gets a tip — ${wrongWithoutTip} of ${wrongAnswers} got none,`
+    + ` besides ${leftWithoutTip} Voice rows left without one on purpose`);
 
   // A many-pick row answered part right gets a tip too, each way round.
   const { beside, leftOut } = partRight;
@@ -2615,6 +2630,53 @@ const rowTips = (q, axis, picks) => {
   'اِنْتَظَرَ (Form VIII) answered majhūl gets the Forms VII–X tip, not the fatḥa one');
   check(katabaFormI.prompt.text === 'كَتَبَ' && rowTips(katabaFormI, 'voice', ['majhul']) === 'malum-madi-opens-on-a-fatha',
     'كَتَبَ (Form I) answered majhūl still gets the fatḥa tip');
+}
+
+// The two past tips keep to words whose voices carry the marks they name. A Form
+// I hollow word gets its own tip where its voices are spelled apart, a merged
+// doubled cell gets its own, and a defective plural gets neither.
+{
+  const past = poolOf({
+    quizType: 'identify', tenses: ['madi'], voices: ['malum', 'majhul'], moods: ['raf'], forms: ['I'],
+    types: ['salim', 'ajwaf_waw', 'ajwaf_ya', 'mudaaf', 'naqis_ya'],
+  });
+  const cardOf = (letters, voice, slot) => {
+    const spec = { root: byRoot(letters), formId: 'I', tense: 'madi', voice, mood: null };
+    return parseQuestion({ ...past, draw: () => ({ spec, slot, word: conjugateSpec(spec, slot) }) },
+      relevance(past).live);
+  };
+  const tipOf = (id) => TIPS.find((t) => t.id === id);
+  const hollowTip = tipOf('hollow-past-first-vowel-decides');
+  const doubledTip = tipOf('doubled-past-damma-is-the-one-sign');
+  check(hollowTip.category === 'voice' && hollowTip.ar === 'قَالَ · قِيلَ'
+    && hollowTip.en === 'In a hollow verb the first vowel decides: the majhūl opens on a kasra, the maʿlūm on a fatḥa or a ḍamma.'
+    && doubledTip.category === 'voice' && doubledTip.ar === 'مَدَّ · مُدَّ'
+    && doubledTip.en === "In a doubled verb the kasra hides in the shadda, so the ḍamma on the first letter is the majhūl's one sign.",
+  'the hollow and doubled past tips are voice tips, in the owner\'s words');
+  const zurti = cardOf('زور', 'malum', '2fs');
+  const zirti = cardOf('زور', 'majhul', '2fs');
+  check(zurti.prompt.text === 'زُرْتِ' && zirti.prompt.text === 'زِرْتِ'
+    && rowTips(zurti, 'voice', ['majhul']) === 'hollow-past-first-vowel-decides'
+    && rowTips(zirti, 'voice', ['malum']) === 'hollow-past-first-vowel-decides',
+  'زُرْتِ · زِرْتِ answered the wrong way round get the hollow tip, not the ḍamma-and-kasra ones');
+  const bita = cardOf('بيع', 'malum', '2ms');
+  check(bita.prompt.text === 'بِعْتَ' && rowTips(bita, 'voice', ['majhul']) === 'voice-collapses-in-writing',
+    'بِعْتَ, spelled alike in both voices, gets the collapse tip and not the hollow one');
+  const habba = cardOf('حبب', 'malum', '3ms');
+  const hubba = cardOf('حبب', 'majhul', '3ms');
+  const hubibtu = cardOf('حبب', 'majhul', '1s');
+  check(habba.prompt.text === 'حَبَّ' && hubba.prompt.text === 'حُبَّ'
+    && rowTips(habba, 'voice', ['majhul']) === 'doubled-past-damma-is-the-one-sign'
+    && rowTips(hubba, 'voice', ['malum']) === 'doubled-past-damma-is-the-one-sign'
+    && hubibtu.prompt.text === 'حُبِبْتُ' && rowTips(hubibtu, 'voice', ['malum']) === 'majhul-madi-first-and-last',
+  'حَبَّ · حُبَّ get the doubled tip; حُبِبْتُ, unfolded, keeps the majhūl past\'s tip');
+  const kutiba = cardOf('كتب', 'majhul', '3ms');
+  check(kutiba.prompt.text === 'كُتِبَ' && rowTips(kutiba, 'voice', ['malum']) === 'majhul-madi-first-and-last',
+    'كُتِبَ answered maʿlūm still gets the majhūl past\'s tip');
+  const rumu = cardOf('رمي', 'majhul', '3mp');
+  check(rumu.prompt.text === 'رُمُوا' && rowTips(rumu, 'voice', ['malum']) === ''
+    && rowTips(cardOf('رمي', 'malum', '3mp'), 'voice', ['majhul']) === '',
+  'رُمُوا · رَمَوْا, a defective plural, get no past voice tip either way round');
 }
 
 // ---------------------------------------------------------------------------

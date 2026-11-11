@@ -32,6 +32,7 @@
 
 import { clusters } from '../arabic-text.js';
 import { readingsSpanTwoTenses } from './readings-span-two-tenses.js';
+import { pastVoiceSigns } from './past-voice-signs.js';
 
 // Every tashkeel mark: tanwīn through sukūn, plus the superscript alif. Local to
 // this file on purpose — arabic-text.js is for rules TWO layers need, and so far
@@ -115,18 +116,19 @@ export const TIPS = [
     en: 'A majhūl muḍāriʿ marks itself twice — a ḍamma on the أ ن ي ت prefix, and a fatḥa on the letter before the last. Check both ends of the word, not just one.',
     ar: 'يُكْتَبُ · يَكْتُبُ',
   },
-  // FUTURE FIX, hollow passives: a Form I hollow majhūl opens on a kasra (قِيلَ,
-  // بِيعَ), so this, and malum-madi-opens-on-a-fatha's second sentence, are false there.
+  // This tip and the next keep to a past whose voices carry the marks they name:
+  // not قِيلَ, مُدَّ or رُمُوا, which the hollow and doubled tips below answer.
   {
     id: 'majhul-madi-first-and-last', category: 'voice',
-    when: (q, a) => q.identity.tense === 'madi' && wanted(a, 'majhul') && picked(a, 'malum'),
+    when: (q, a) => pastVoiceSigns(q.identity) === 'dammaFirstKasraBeforeLast'
+      && wanted(a, 'majhul') && picked(a, 'malum'),
     en: 'A majhūl māḍī takes a ḍamma on the first letter and a kasra before the last. Both marks move together, so either one confirms it.',
     ar: 'كُتِبَ · كَتَبَ',
   },
   {
     id: 'malum-madi-opens-on-a-fatha', category: 'voice',
     when: (q, a) => !readingsSpanTwoTenses(q, a) && FATHA_OPENING_PAST_FORMS.includes(q.identity.formId)
-      && q.identity.tense === 'madi' && wanted(a, 'malum') && picked(a, 'majhul'),
+      && pastVoiceSigns(q.identity) === 'dammaFirstKasraBeforeLast' && wanted(a, 'malum') && picked(a, 'majhul'),
     en: 'A maʿlūm māḍī opens on a fatḥa. The majhūl’s ḍamma-then-kasra shows on the very first letter, so this one is decided before the ending.',
     ar: 'كَتَبَ · كُتِبَ',
   },
@@ -136,6 +138,22 @@ export const TIPS = [
       && q.identity.tense === 'madi' && wanted(a, 'malum') && picked(a, 'majhul'),
     en: 'In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.',
     ar: 'اِكْتَتَبَ · اُكْتُتِبَ',
+  },
+  // Only where the voices are spelled apart: بِعْتُ is both, and the row takes both.
+  {
+    id: 'hollow-past-first-vowel-decides', category: 'voice',
+    when: (q, a) => !readingsSpanTwoTenses(q, a) && pastVoiceSigns(q.identity) === 'hollowFirstVowel'
+      && a.expected.length === 1 && confused(a, 'malum', 'majhul'),
+    en: 'In a hollow verb the first vowel decides: the majhūl opens on a kasra, the maʿlūm on a fatḥa or a ḍamma.',
+    ar: 'قَالَ · قِيلَ',
+  },
+  // CHOICE: Forms I–VI, where the maʿlūm opens on a fatḥa: اُمْتُدَّ (VIII) also turns its tāʾ's fatḥa to a ḍamma.
+  {
+    id: 'doubled-past-damma-is-the-one-sign', category: 'voice',
+    when: (q, a) => !readingsSpanTwoTenses(q, a) && FATHA_OPENING_PAST_FORMS.includes(q.identity.formId)
+      && pastVoiceSigns(q.identity) === 'doubledKasraInShadda' && confused(a, 'malum', 'majhul'),
+    en: "In a doubled verb the kasra hides in the shadda, so the ḍamma on the first letter is the majhūl's one sign.",
+    ar: 'مَدَّ · مُدَّ',
   },
   {
     id: 'malum-prefix-is-fatha', category: 'voice',
