@@ -12,8 +12,9 @@ private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>)
              verbTypes: [.salim], length: .fixed(10))
 }
 
-/// The six standard plans, one whose verbs spell both voices alike, and the
-/// past and the command in Forms V and VI, where تَكَاتَبُوا is both.
+/// The six standard plans, one whose verbs spell both voices alike, the past
+/// and the command in Forms V and VI, where تَكَاتَبُوا is both, and Form IV's
+/// past and present, where أُكْتِبَ is past majhūl and present maʿrūf manṣūb.
 ///
 /// Used by: the tests below.
 private let plans: [QuizPlan] = [
@@ -27,6 +28,8 @@ private let plans: [QuizPlan] = [
              forms: [.i, .iii], verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], length: .fixed(10)),
     QuizPlan(quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.v, .vi],
              verbTypes: [.salim], length: .fixed(10)),
+    QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
+             forms: [.iv], verbTypes: [.salim, .mudaaf], length: .fixed(10)),
 ]
 
 @Suite("Parse rows for every drawn word")
@@ -59,6 +62,16 @@ struct ParseAxisRuleRowPropertyTests {
     /// The row for this axis, of one draw. Used by: the tests below.
     private func row(_ axis: ParseAxis, of rows: [AxisRow]) throws -> AxisRow {
         try #require(rows.first { $0.axis == axis })
+    }
+
+    /// The cells of another tense the pool holds that write the drawn word, read
+    /// off the full tables. Used by: the Iʿrāb and Voice tests below.
+    private func cellsOfAnotherTense(_ drawn: DrawnWord, in pool: WordPool) -> [(shape: ChartShape, slot: PronounSlot)] {
+        let spec = drawn.conjugationSpec
+        return pool.charts.filter { $0.tense != spec.tense }.flatMap { shape in
+            let table = conjugation.fullTable(ConjugationSpec(root: spec.root, form: spec.form, shape: shape)) ?? [:]
+            return table.filter { $0.value == drawn.word }.map { (shape: shape, slot: $0.key) }
+        }
     }
 
     /// Every row can be answered right: it has at least one right chip.
@@ -125,31 +138,60 @@ struct ParseAxisRuleRowPropertyTests {
         #expect(twoTenses > 0)
     }
 
-    /// Iʿrāb: mabnī for a māḍī, an amr and nūn al-niswa, and only for them. A
-    /// muʿrab word's own mood is always right.
-    @Test func theIrabRowIsMabniForAMadiAnAmrAndNunAlNiswa() throws {
+    /// Iʿrāb: exactly every reading's state. Mabnī for a māḍī, an amr and nūn
+    /// al-niswa; a muʿrab word's own mood, and every other of the pool's that
+    /// spells it; and the state of each cell of another tense that writes it:
+    /// أُكْتِبَ, past هُوَ and present manṣūb أَنَا, is mabnī and manṣūb.
+    @Test func theIrabRowsRightChipsAreEveryReadingsState() throws {
+        var namedByAnotherTense = 0
         for draw in draws {
             let spec = draw.drawn.conjugationSpec
             let mood = try row(.mood, of: draw.rows)
             #expect(mood.options.last?.key == .irabState(.mabni))
-            let takesNoIrab = spec.tense != .mudari || [.p3fp, .p2fp].contains(draw.drawn.slot)
-            if takesNoIrab {
-                #expect(mood.correctKeys == [.irabState(.mabni)], "\(draw.drawn.word)")
-            } else {
-                let ownMood = try #require(spec.mood)
-                #expect(mood.correctKeys.contains(.irabState(IrabState(ownMood))), "\(draw.drawn.word)")
-                #expect(!mood.correctKeys.contains(.irabState(.mabni)), "\(draw.drawn.word)")
+            var states = Set<OptionKey>()
+            let readings = [(shape: spec.shape, slot: draw.drawn.slot)]
+                + cellsOfAnotherTense(draw.drawn, in: draw.pool)
+            for reading in readings {
+                if reading.shape.tense != .mudari || [.p3fp, .p2fp].contains(reading.slot) {
+                    states.insert(.irabState(.mabni))
+                    continue
+                }
+                for poolMood in Mood.allCases where draw.cells.moods.contains(poolMood) {
+                    let shape = try #require(ChartShape(tense: .mudari, voice: reading.shape.voice, mood: poolMood))
+                    let table = conjugation.fullTable(ConjugationSpec(root: spec.root, form: spec.form, shape: shape))
+                    if table?[reading.slot] == draw.drawn.word { states.insert(.irabState(IrabState(poolMood))) }
+                }
             }
+            #expect(Set(mood.correctKeys) == states, "\(draw.drawn.word)")
+            if readings.count > 1 && mood.correctKeys.count > 1 { namedByAnotherTense += 1 }
         }
+        // أُكْتِبَ-shaped words, whose iʿrāb is named by another tense too, are among the draws.
+        #expect(namedByAnotherTense > 0)
     }
 
-    /// Voice: the pool's voices, and the word's own voice is always right.
-    @Test func theWordsOwnVoiceIsAlwaysRight() throws {
+    /// Voice: the pool's voices. The right ones are exactly every voice that
+    /// writes the drawn cell, and the voice of each cell of another tense that
+    /// writes the word: خِفْتَ is both, and so is أُكْتِبَ, past majhūl and present maʿrūf.
+    @Test func theVoiceRowsRightChipsAreEveryReadingsVoice() throws {
+        var namedByAnotherTense = 0
         for draw in draws {
+            let spec = draw.drawn.conjugationSpec
             let voice = try row(.voice, of: draw.rows)
-            #expect(voice.options.map(\.key) == Voice.allCases.filter(draw.cells.voices.contains).map { .voice($0) })
-            #expect(voice.correctKeys.contains(.voice(draw.drawn.conjugationSpec.voice)), "\(draw.drawn.word)")
+            let offered = Voice.allCases.filter(draw.cells.voices.contains)
+            #expect(voice.options.map(\.key) == offered.map { .voice($0) })
+            let otherTenses = cellsOfAnotherTense(draw.drawn, in: draw.pool)
+            let voices = offered.filter { candidate in
+                if otherTenses.contains(where: { $0.shape.voice == candidate }) { return true }
+                guard let shape = ChartShape(tense: spec.tense, voice: candidate, mood: spec.mood) else { return false }
+                let table = conjugation.fullTable(ConjugationSpec(root: spec.root, form: spec.form, shape: shape))
+                return table?[draw.drawn.slot] == draw.drawn.word
+            }
+            #expect(voice.correctKeys == voices.map { .voice($0) }, "\(draw.drawn.word)")
+            #expect(voice.correctKeys.contains(.voice(spec.voice)), "\(draw.drawn.word)")
+            if otherTenses.contains(where: { $0.shape.voice != spec.voice }) { namedByAnotherTense += 1 }
         }
+        // أُكْتِبَ-shaped words, whose voice is named by another tense too, are among the draws.
+        #expect(namedByAnotherTense > 0)
     }
 
     /// The doer's right chips are exactly the slots whose word in the full chart,

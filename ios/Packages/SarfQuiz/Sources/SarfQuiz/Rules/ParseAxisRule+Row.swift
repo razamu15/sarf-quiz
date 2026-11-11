@@ -20,6 +20,13 @@ extension ParseAxisRule {
     ///       tense   madi ✓ · amr ✓
     ///       doer    they (m, 3+) ✓ · you (m, 3+) ✓ and two others, shuffled
     ///
+    ///     أُكْتِبَ, from كتب IV, drawn as past passive هُوَ, in a pool of the past and
+    ///     the present, both voices, rafʿ and naṣb
+    ///       tense   madi ✓ · mudari ✓
+    ///       mood    raf · nasb ✓ · mabni ✓
+    ///       voice   malum ✓ · majhul ✓
+    ///       doer    he ✓ · I ✓ and two others, shuffled
+    ///
     /// The first four offer the pool's values in case order. The doer row
     /// offers every slot spelt like the word, and enough others to make four.
     ///
@@ -58,13 +65,14 @@ extension ParseAxisRule {
         case .mood:
             let moods = Mood.allCases.filter { cells.moods.contains($0) }
             // The māḍī and the amr take no iʿrāb, and nūn al-niswa fixes a muḍāriʿ's ending: يَنْصُرْنَ.
-            let isMabni: Bool
-            switch spec.tense {
-            case .madi, .amr: isMabni = true
-            case .mudari:     isMabni = drawn.slot.mudariEndingClass == .mabni
+            func isMabni(_ tense: Tense, _ slot: PronounSlot) -> Bool {
+                switch tense {
+                case .madi, .amr: return true
+                case .mudari:     return slot.mudariEndingClass == .mabni
+                }
             }
-            let rightStates: [IrabState]
-            if isMabni {
+            var rightStates: [IrabState]
+            if isMabni(spec.tense, drawn.slot) {
                 rightStates = [.mabni]
             } else {
                 // Only the pool's moods: a jazm reading is no answer in a quiz of rafʿ and naṣb.
@@ -74,6 +82,19 @@ extension ParseAxisRule {
                     return pool.conjugation.conjugate(moodSpec, slot: drawn.slot) == drawn.word
                 }.map { IrabState($0) }
             }
+            // Every reading names its state, another tense's too: أُكْتِبَ is past هُوَ,
+            // mabnī, and present manṣūb أَنَا, so the row wants both.
+            for cell in cellsOfAnotherTense(spelling: drawn, in: pool) {
+                if isMabni(cell.shape.tense, cell.slot) {
+                    rightStates.append(.mabni)
+                } else {
+                    // A muʿrab cell is a present's, and every present chart has a mood.
+                    guard let mood = cell.shape.mood else {
+                        preconditionFailure("\(drawn.word) is a muʿrab \(cell.shape.tense) with no mood")
+                    }
+                    rightStates.append(IrabState(mood))
+                }
+            }
             // Mabnī is always offered: any word of the pool may be one.
             options = (moods.map { IrabState($0) } + [.mabni]).map { state in
                 AnswerOption(key: .irabState(state), wordSpec: nil, isCorrect: rightStates.contains(state),
@@ -82,11 +103,16 @@ extension ParseAxisRule {
 
         case .voice:
             // Every voice that writes this word: خِفْتَ is both.
-            let rightVoices = Voice.allCases.filter { voice in
+            var rightVoices = Voice.allCases.filter { voice in
                 // The command has no passive chart.
                 guard let shape = ChartShape(tense: spec.tense, voice: voice, mood: spec.mood) else { return false }
                 let voiceSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
                 return pool.conjugation.conjugate(voiceSpec, slot: drawn.slot) == drawn.word
+            }
+            // Every reading names its voice, another tense's too: أُكْتِبَ is past majhūl هُوَ
+            // and present maʿrūf أَنَا, so the row wants both.
+            for cell in cellsOfAnotherTense(spelling: drawn, in: pool) where !rightVoices.contains(cell.shape.voice) {
+                rightVoices.append(cell.shape.voice)
             }
             // Only the pool's voices are offered, so a voice it lacks is not right.
             options = Voice.allCases.filter { cells.voices.contains($0) }.map { voice in
@@ -123,7 +149,7 @@ extension ParseAxisRule {
 /// of that tense counts, whatever its voice or mood: أُكْتِبَ, past passive هُوَ,
 /// is the present active manṣūb أَنَا.
 ///
-/// Used by: row(for:in:using:), for the Tense and doer rows.
+/// Used by: row(for:in:using:), for the Tense, Iʿrāb, Voice and doer rows.
 private func cellsOfAnotherTense(spelling drawn: DrawnWord, in pool: WordPool)
     -> [(shape: ChartShape, slot: PronounSlot)] {
     let spec = drawn.conjugationSpec
