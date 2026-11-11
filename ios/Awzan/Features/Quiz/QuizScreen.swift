@@ -24,8 +24,8 @@ import SwiftUI
 ///     Form · Tense · ┃ Iʿrāb · Voice · Who the doer can be
 ///     [ Check ]
 ///
-/// A checked parse card scrolls to its first missed row. The sheet rises in 260ms
-/// and the peek with it; reduced motion drops both.
+/// A checked parse card opens on its first missed row, just under the card. The
+/// sheet rises in 260ms and the peek with it; reduced motion drops both.
 ///
 /// Used by: QuizCoverScreen, on the cover's quiz page.
 struct QuizScreen: View {
@@ -227,19 +227,25 @@ struct QuizScreen: View {
         peek = QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
     }
 
-    /// Once checked: the sheet is announced, and the answers scroll into view; a
-    /// parse card's first missed row, so the sheet never covers the row it explains.
+    /// Once checked: the sheet is announced, and the answers scroll to the top,
+    /// just under the card; a parse card's first missed row, so the sheet never
+    /// covers the row it explains.
     ///
     /// Used by: the body, as a question is checked.
     private func showTheAnswer(scrolling proxy: ScrollViewProxy) {
         if let sheet = model.answerSheet {
             AccessibilityNotification.Announcement(sheet.verdictWord).post()
         }
-        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.26)) {
-            if let axis = model.firstMissedAxis {
-                proxy.scrollTo(axis, anchor: .center)
-            } else {
-                proxy.scrollTo(Self.answersAnchor, anchor: .bottom)
+        let missedAxis = model.firstMissedAxis
+        // On the next turn, once the card has left the scroll and the right rows have
+        // collapsed, so the scroll lands on where the row now is.
+        Task { @MainActor in
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.26)) {
+                if let missedAxis {
+                    proxy.scrollTo(missedAxis, anchor: .top)
+                } else {
+                    proxy.scrollTo(Self.answersAnchor, anchor: .top)
+                }
             }
         }
     }
