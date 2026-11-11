@@ -16,7 +16,6 @@ struct DesignSystemGallery: View {
         GalleryBench(id: "answer-options", title: "Answer options") { AnswerBench.options },
         GalleryBench(id: "answer-options-arabic", title: "Answer options · Arabic only") { AnswerBench.arabicOptions },
         GalleryBench(id: "answer-chips", title: "Answer chips · axis groups") { AnswerBench.chips },
-        GalleryBench(id: "parse-axes", title: "The parse card") { AnswerBench.parseCard },
         GalleryBench(id: "typed-answer", title: "The typed answer") { AnswerBench.typedAnswer },
         GalleryBench(id: "chart-scope", title: "Practice · chart scope") { PracticeHomeBench.chartScopePage },
         GalleryBench(id: "setup-bar", title: "Practice · setup bar") { PracticeHomeBench.setupBarPage },
