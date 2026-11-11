@@ -2593,6 +2593,30 @@ const rowTips = (q, axis, picks) => {
   'يُخْرَجُ (Form IV majhūl) answered maʿlūm gets the Forms II–IV tip first, then the majhūl muḍāriʿ\'s');
 }
 
+// A maʿlūm māḍī answered majhūl: in Forms VII–X it opens on a kasra, so the tip
+// there says the first vowel decides, and the fatḥa tip keeps to Forms I–VI.
+// اِنْتَظَرَ (نظر VIII), since كتب has no Form VIII passive here.
+{
+  const past = poolOf({
+    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'], moods: ['raf'],
+    forms: ['I', 'VIII'], types: ['salim'],
+  });
+  const cardOf = (root, formId) => {
+    const spec = { root, formId, tense: 'madi', voice: 'malum', mood: null };
+    return parseQuestion({ ...past, draw: () => ({ spec, slot: '3ms', word: conjugateSpec(spec, '3ms') }) },
+      relevance(past).live);
+  };
+  const intazara = cardOf(byRoot('نظر'), 'VIII');
+  const katabaFormI = cardOf(kataba, 'I');
+  const kasraTip = TIPS.find((t) => t.id === 'forms-vii-to-x-past-opens-on-a-kasra');
+  check(intazara.prompt.text === 'اِنْتَظَرَ' && rowTips(intazara, 'voice', ['majhul']) === 'forms-vii-to-x-past-opens-on-a-kasra'
+    && kasraTip.category === 'voice' && kasraTip.ar === 'اِكْتَتَبَ · اُكْتُتِبَ'
+    && kasraTip.en === 'In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.',
+  'اِنْتَظَرَ (Form VIII) answered majhūl gets the Forms VII–X tip, not the fatḥa one');
+  check(katabaFormI.prompt.text === 'كَتَبَ' && rowTips(katabaFormI, 'voice', ['majhul']) === 'malum-madi-opens-on-a-fatha',
+    'كَتَبَ (Form I) answered majhūl still gets the fatḥa tip');
+}
+
 // ---------------------------------------------------------------------------
 // The parse card's three load-bearing invariants — 🔒 D-72, D-74, D-77, D-78.
 //

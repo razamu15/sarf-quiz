@@ -61,6 +61,11 @@ const FEM_PLURAL_SLOTS = ['3fp', '2fp'];
 const FATHA_PREFIX_FORMS = ['I', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const DAMMA_PREFIX_FORMS = ['II', 'III', 'IV'];
 
+// The forms whose maʿlūm māḍī opens on a fatḥa, كَتَبَ · أَكْتَبَ · تَكَاتَبَ, and
+// those whose opens on a kasra, اِكْتَتَبَ · اِسْتَكْتَبَ.
+const FATHA_OPENING_PAST_FORMS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const KASRA_OPENING_PAST_FORMS = ['VII', 'VIII', 'IX', 'X'];
+
 /**
  * A parse row whose right chips come from readings in two tenses: it takes more
  * than one chip, and the card's Tense row takes another tense besides the word's
@@ -141,14 +146,19 @@ export const TIPS = [
     en: 'A majhūl māḍī takes a ḍamma on the first letter and a kasra before the last. Both marks move together, so either one confirms it.',
     ar: 'كُتِبَ · كَتَبَ',
   },
-  // FUTURE FIX, kasra-opening pasts: a maʿlūm māḍī in Forms VII–X opens on a
-  // kasra (اِكْتَتَبَ, اِسْتَكْتَبَ), so this is false there. It should keep to Forms I–VI.
   {
     id: 'malum-madi-opens-on-a-fatha', category: 'voice',
-    when: (q, a) => !readingsSpanTwoTenses(q, a)
+    when: (q, a) => !readingsSpanTwoTenses(q, a) && FATHA_OPENING_PAST_FORMS.includes(q.identity.formId)
       && q.identity.tense === 'madi' && wanted(a, 'malum') && picked(a, 'majhul'),
     en: 'A maʿlūm māḍī opens on a fatḥa. The majhūl’s ḍamma-then-kasra shows on the very first letter, so this one is decided before the ending.',
     ar: 'كَتَبَ · كُتِبَ',
+  },
+  {
+    id: 'forms-vii-to-x-past-opens-on-a-kasra', category: 'voice',
+    when: (q, a) => !readingsSpanTwoTenses(q, a) && KASRA_OPENING_PAST_FORMS.includes(q.identity.formId)
+      && q.identity.tense === 'madi' && wanted(a, 'malum') && picked(a, 'majhul'),
+    en: 'In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.',
+    ar: 'اِكْتَتَبَ · اُكْتُتِبَ',
   },
   {
     id: 'malum-prefix-is-fatha', category: 'voice',
