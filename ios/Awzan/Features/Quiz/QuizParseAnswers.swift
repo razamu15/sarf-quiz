@@ -3,17 +3,17 @@
 import SarfQuiz
 import SwiftUI
 
-// CHOICE: one row of a right answer is its label, the chip picked and ✓, as the spec
-// collapses it, not the design's one Arabic line shared by every right row. The
-// owner has not picked between the two.
+// CHOICE: a row answered right is one line of its own, its label, the chip picked and
+// ✓, as the spec collapses it, not the design's one Arabic line shared by every right
+// row. The owner has not picked between the two.
 // CHOICE: the rows are drawn from AxisStack, AxisGroup and Chip, before Check and
 // after it alike, in the look the model gives each chip. ParseAxes takes only picked
 // or not, so it can't draw the graded card.
 /// The parse card's answer area: one labelled row of chips per axis, Iʿrāb under
 /// Tense behind a rule, in the shape Practice's chart scope has. Before Check a
 /// `many` row shows its tick boxes. Once checked, each row's label takes its ✓ or
-/// ✕; a right row keeps only the chip it was answered with, and a row with a miss
-/// keeps every chip, each in its state.
+/// ✕; a right row collapses to one line, keeping only the chip it was answered
+/// with, and a row with a miss keeps every chip, each in its state.
 ///
 ///     before   Form I II X · Tense past present · ┃ Iʿrāb ☐ marfūʿ … · Voice · Who the doer can be ☐ he ☐ she …
 ///     checked  Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Who the doer can be ✕ (every chip)
@@ -30,7 +30,8 @@ struct QuizParseAnswers: View {
         AxisStack {
             ForEach(rows) { row in
                 // The note says how to answer, so it goes once the row is answered.
-                AxisGroup(row.label, note: row.isCorrect == nil ? row.note : nil, mark: row.verdict, level: row.level) {
+                AxisGroup(row.label, note: row.isCorrect == nil ? row.note : nil, mark: row.verdict, level: row.level,
+                          isCollapsed: row.isCorrect == true) {
                     ForEach(Self.chipsShown(in: row)) { chip in
                         Chip(chip.label, answer: chip.state, picking: row.picking) { tap(chip.key, row.axis) }
                     }

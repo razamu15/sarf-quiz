@@ -63,4 +63,15 @@ struct AxisGroupTests {
         })
         #expect(hinted.size.height > plain.size.height)
     }
+
+    /// A collapsed group is one line, its label beside the chip, so it is as tall as the
+    /// chip: the label's 18pt line and the 8pt under it go.
+    @Test func aCollapsedGroupIsOneLine() throws {
+        func tense(isCollapsed: Bool) throws -> RenderedView {
+            try RenderedView(AxisGroup("Tense", mark: .tick, level: .top, isCollapsed: isCollapsed) {
+                Chip(ChipLabel(english: "present", arabic: "مُضَارِع"), answer: .correct, picking: .one) {}
+            }.frame(width: 360))
+        }
+        #expect(try tense(isCollapsed: true).size.height < tense(isCollapsed: false).size.height - 20)
+    }
 }
