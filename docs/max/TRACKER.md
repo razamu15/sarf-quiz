@@ -4,14 +4,10 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-Nothing. You answered the Wave 3 questions here on 2026-11-10 (ledger D28–D54). Walkthroughs 1 and 2 happen when you
-have time; nothing waits on them.
-
-**Running: Wave 4, with lighter testing (D55).** It also carries three small pieces: the Tense row taking either tense (D43); the vocabulary keyed on the word as shown (D48),
-in Swift and the JS; and a tidy-up: the *applies* rules into SarfQuiz (D46), the skeleton lines D54 names, the *Used
-by* lines and notes the Wave 3 cards left in files outside their own, and the low findings last checks left for merge
-(cover 12, s4-2 11, s4-4 6, s5-4-5-5 14–15, s4-10 19–20, s7-2 13, parse-fixes 11, tip-fix 7–8). The screen briefs carry
-the peek model (D47) and the streak (D49).
+**Wave 4's questions, asked in chat (2026-11-10).** Two-tense words' Voice and Iʿrāb rows, the bāb of خَافَ and three
+other hollow verbs, the checked parse card's look, the Form I chip's label, the parse gallery pieces, which engines
+you have read, a shared home for the table peek, and the app's copy of the quotes. Walkthroughs 1 and 2 happen when
+you have time; nothing waits on them.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -118,22 +114,34 @@ Each unit has a worktree `.claude/worktrees/u-<slug>` on branch `u/<slug>`, cut 
 it: a one-pick choice or row is right when its pick is any right option. At the merge the JS's two tables became one,
 `PICK_JUDGES`.
 
-## Wave 4 · The screens — running since 2026-11-10
+## Wave 4 · The screens — merged 2026-11-10
 
 Lighter testing (D55): each writer builds its unit and runs only its own tests; no checker or fix rounds. Each stage
 merges onto `merge-1` with every gate run once. Thorough testing comes once, after the last stage: every gate, a
-simulator pass over every screen's acceptance checklist, a code review, then one fix round. Worktrees are cut from
-`merge-1`: stage 1 at `6ac41a8` and the D55 commit, stage 2 after stage 1 merges.
+simulator pass over every screen's acceptance checklist, a code review, then one fix round. Worktrees were cut from
+`merge-1`: stage 1 at `6ac41a8` and the D55 commit, stage 2 at `13f740a`, once stage 1 had merged.
 
 | Unit | Slug | What | Stage | State |
 |---|---|---|---|---|
-| S4.12–4.13 | `s4-12-4-13` | the answer sheets, the Quiz screen in the cover, the cover's intents, the peek model (D47) | 1 | running |
-| S8b | `s8b` | More: delete my history, and each verb type's engine and read state | 1 | running |
-| Tense row | `tense-row` | either tense right where two spell a word alike (D43), Swift and the JS | 1 | running |
-| S6.2–6.3 | `s6-2-6-3` | Results as the cover's last page; the vocabulary key (D48) and the streak (D49) | 2 | waits for stage 1 |
-| S5.6 | `s5-6` | the Practice screen, the Arabic keyboard check; the *applies* rules into SarfQuiz (D46) | 2 | waits for stage 1 |
-| S7.4–7.5 | `s7-4-7-5` | the Home screen | 2 | waits for stage 1 |
-| Tidy | `tidy-3` | *Used by* lines, the skeleton lines (D54), the low findings left for merge | 2 | waits for stage 1 |
+| S4.12–4.13 | `s4-12-4-13` | the answer sheets, the Quiz screen in the cover, the cover's intents, the peek model (D47) | 1 | merged 2026-11-10 |
+| S8b | `s8b` | More: delete my history, and each verb type's engine and read state | 1 | merged 2026-11-10 |
+| Tense row | `tense-row` | either tense right where two spell a word alike (D43), Swift and the JS | 1 | merged 2026-11-10 |
+| S6.2–6.3 | `s6-2-6-3` | Results as the cover's last page; the vocabulary key (D48) and the streak (D49) | 2 | merged 2026-11-10 |
+| S5.6 | `s5-6` | the Practice screen, the Arabic keyboard check; the *applies* rules into SarfQuiz (D46) | 2 | merged 2026-11-10 |
+| S7.4–7.5 | `s7-4-7-5` | the Home screen | 2 | merged 2026-11-10 |
+| Tidy | `tidy-3` | *Used by* lines, the skeleton lines (D54), the low findings left for merge | 2 | merged 2026-11-10 |
+| Fix round | — | the end-of-wave pass's findings: the answer sheet covered the card, the scroll after Check, a cut-off explanation, the peek's cells, the keyboard check on a replay, a stale or second tap stopping the app, a failed delete reading as no history | — | merged 2026-11-10 |
+
+**The end-of-wave pass** drove every screen on the agents' simulator, in Paper and Night, and a code review read the
+whole wave. It found 22 things: 3 high, 7 medium, 12 low. The fix round fixed fifteen and re-drove the app. What it
+left is either for you (the questions above) or already logged: the empty-pool reasons in Practice, the Privacy
+policy and Arabic text size rows (no privacy address yet; Q-15), and the licence text's line breaks (an accepted
+trade-off). Not seen by anyone: a typed answer (the simulator has no Arabic keyboard), the smallest phone, the largest
+text sizes, VoiceOver, a Release build.
+
+Gates on `merge-1` at `35f9d9f`: SarfCore 463 tests (2 known issues), SarfQuiz 779 (1 known), the app 802, JS smoke
+558 / 558, the corpus and every generated fixture up to date. The cover's seven stop messages are written, so their
+known issues are gone.
 
 ## Wave 5
 

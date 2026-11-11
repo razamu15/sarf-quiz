@@ -7,6 +7,20 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-10 (night) — Wave 4: every screen built, then one thorough pass
+
+- **Lighter testing from now on, at your word (D55):** each unit ran only its own tests; the checking came once, at
+  the end.
+- **Built and merged:** the Quiz screen with its answer sheets and the cover; More's Delete my history and engine
+  page; the Tense row taking either tense; Results; Practice with the Arabic keyboard check; Home; and a tidy-up. Every
+  tab now has its screen.
+- **The end-of-wave pass** drove every screen on the simulator and reviewed the whole wave: 22 findings. One fix round
+  fixed fifteen of them, among them the answer sheet covering the card, a crash on a second tap, and a failed delete
+  reading as no history. All gates pass (SarfCore 463, SarfQuiz 779, app 802, JS 558).
+- **Left for you:** eight questions, asked here. Not yet seen by anyone: a typed answer, the smallest phone, large
+  text, VoiceOver.
+- **Doc edits:** the spec's two-tense example (تَكَاتَبُوا), the smoke count (558).
+
 ## 2026-11-10 (evening) — Wave 3 complete; the three fixes in; eight more answers
 
 - **Merged:** the Quiz model, the history service and the Results model, so all fifteen Wave 3 units are on `max`.
