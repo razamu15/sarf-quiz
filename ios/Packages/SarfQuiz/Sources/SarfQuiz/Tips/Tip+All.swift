@@ -39,12 +39,18 @@ extension Tip {
 
         // MARK: Voice
 
-        // FUTURE FIX, two-tense tips: a word spelt alike in two tenses gets one tense's reason.
-        // أُكْتِبَ is past majhūl and present maʿrūf: drawn as the past and picked majhūl, it is told
-        // a maʿrūf māḍī opens on a fatḥa, and the last row here blames an idghām or a dropped ʿayn.
+        // CHOICE: each two-tense tip leads its row's tips, since a second reading is what the row's
+        // chips turn on.
+        Tip(
+            id: "two-tense-voice-row-takes-both", category: .voice,
+            trigger: .readingsSpanTwoTenses,
+            english: "These letters spell a word in another tense too, so this row takes what BOTH readings need.",
+            arabicExample: "أُكْتِبَ · لَنْ أُكْتِبَ"),
+        // This one, malum-madi-opens-on-a-fatha and voice-collapses-in-writing give one tense's reason,
+        // so they stay off a two-tense row: أُكْتِبَ's maʿrūf reading is the present, and its majhūl the past.
         Tip(
             id: "majhul-mudari-shows-twice", category: .voice,
-            trigger: .pickedOnTense(.mudari, picked: .voice(.malum), wanted: .voice(.majhul)),
+            trigger: .readingsInOneTense(.pickedOnTense(.mudari, picked: .voice(.malum), wanted: .voice(.majhul))),
             english: """
                 A majhūl muḍāriʿ marks itself twice — a ḍamma on the أ ن ي ت prefix, and a fatḥa on the letter \
                 before the last. Check both ends of the word, not just one.
@@ -60,7 +66,7 @@ extension Tip {
             arabicExample: "كُتِبَ · كَتَبَ"),
         Tip(
             id: "malum-madi-opens-on-a-fatha", category: .voice,
-            trigger: .pickedOnTense(.madi, picked: .voice(.majhul), wanted: .voice(.malum)),
+            trigger: .readingsInOneTense(.pickedOnTense(.madi, picked: .voice(.majhul), wanted: .voice(.malum))),
             english: """
                 A maʿlūm māḍī opens on a fatḥa. The majhūl’s ḍamma-then-kasra shows on the very first letter, so \
                 this one is decided before the ending.
@@ -76,7 +82,7 @@ extension Tip {
             arabicExample: "يَكْتُبُ · يُكْتَبُ"),
         Tip(
             id: "voice-collapses-in-writing", category: .voice,
-            trigger: .severalRight,
+            trigger: .readingsInOneTense(.severalRight),
             english: """
                 This word is written the same in both voices, so both answers are right and both had to be \
                 selected. It happens where the vowel that would tell them apart has been swallowed — by an \
@@ -86,6 +92,11 @@ extension Tip {
 
         // MARK: Who the doer can be
 
+        Tip(
+            id: "two-tense-doer-row-takes-both", category: .doer,
+            trigger: .readingsSpanTwoTenses,
+            english: "These letters spell a word in another tense too, so this row takes what BOTH readings need.",
+            arabicExample: "أُكْتِبَ · لَنْ أُكْتِبَ"),
         Tip(
             id: "taa-serves-hiya-and-anta", category: .doer,
             trigger: .confused(.pronounSlot(.p3fs), .pronounSlot(.p2ms)),
@@ -129,9 +140,11 @@ extension Tip {
 
         // MARK: Iʿrāb
 
-        // FUTURE FIX, two-tense tips: أُكْتِبَ's row wants mabnī for its past and manṣūb for its
-        // present, but one-ending-one-irab says mabnī is always picked alone, and mabni-takes-no-irab
-        // and select-every-matching-irab give one tense's reason.
+        Tip(
+            id: "two-tense-irab-row-takes-both", category: .mood,
+            trigger: .readingsSpanTwoTenses,
+            english: "These letters spell a word in another tense too, so this row takes what BOTH readings need.",
+            arabicExample: "أُكْتِبَ · لَنْ أُكْتِبَ"),
         Tip(
             id: "lam-is-jussive-in-form-past-in-meaning", category: .mood,
             trigger: .wanted(.irabState(.jazm)),
@@ -166,9 +179,11 @@ extension Tip {
                 """,
             arabicExample: "لَنْ يَكْتُبَ · لَمْ يَكْتُبْ"),
         // Four cells in ten take no iʿrāb: every māḍī and amr, and nūn al-niswa.
+        // This one and the two part-right tips below stay off a two-tense row: أُكْتِبَ's row wants
+        // mabnī for its past and manṣūb for its present.
         Tip(
             id: "mabni-takes-no-irab", category: .mood,
-            trigger: .missed(.irabState(.mabni)),
+            trigger: .readingsInOneTense(.missed(.irabState(.mabni))),
             english: """
                 This word is mabnī: its ending is fixed and no particle in front of it can change it. Only the \
                 muḍāriʿ is muʿrab — a māḍī and an amr never are — so before choosing between rafʿ, naṣb and \
@@ -199,7 +214,7 @@ extension Tip {
         // CHOICE: one row, which also covers a state picked beside mabnī, in its last sentence.
         Tip(
             id: "one-ending-one-irab", category: .mood,
-            trigger: .everyRightPickedAndMore,
+            trigger: .readingsInOneTense(.everyRightPickedAndMore),
             english: """
                 An ending names ONE iʿrāb, unless the sign that tells two apart cannot show on it — as when the \
                 nūn drops in both naṣb and jazm. Pick only the states the ending can be. Mabnī means none of \
@@ -210,7 +225,7 @@ extension Tip {
         // two other tips fire first.
         Tip(
             id: "select-every-matching-irab", category: .mood,
-            trigger: .severalRightFewerPicked,
+            trigger: .readingsInOneTense(.severalRightFewerPicked),
             english: """
                 This ending is the same in more than one iʿrāb, so every state it can be is right and each had \
                 to be selected. It happens where the sign that would tell them apart cannot show — a nūn dropped \

@@ -133,6 +133,26 @@ struct TipTriggerTests {
         #expect(!trigger.fires(on: miss, in: try Samples.derivedPick()))
     }
 
+    /// A row with two right keys, on a card whose Tense row takes another tense
+    /// besides the word's own, fires. One right key does not, nor a Tense row of
+    /// the word's tense alone, as on the sample, nor a card with no Tense row.
+    @Test func readingsSpanTwoTensesReadsTheRowAndTheCardsTenseRow() throws {
+        let trigger = TipTrigger.readingsSpanTwoTenses
+        let twoTenses = try Self.card(tenseRowRight: [.madi, .mudari])
+        #expect(trigger.fires(on: Self.bothVoices, in: twoTenses))
+        #expect(!trigger.fires(on: Self.malumAlone, in: twoTenses))
+        #expect(!trigger.fires(on: Self.bothVoices, in: card))
+        #expect(!trigger.fires(on: Self.bothVoices, in: try Self.cardWithNoTenseRow()))
+    }
+
+    /// The trigger inside fires, except on a row whose readings span two tenses.
+    @Test func readingsInOneTenseKeepsItsTriggerOffATwoTenseRow() throws {
+        let trigger = TipTrigger.readingsInOneTense(.severalRight)
+        #expect(trigger.fires(on: Self.bothVoices, in: card))
+        #expect(!trigger.fires(on: Self.bothVoices, in: try Self.card(tenseRowRight: [.madi, .mudari])))
+        #expect(!trigger.fires(on: Self.malumAlone, in: card))
+    }
+
     @Test func sameLettersOtherVowelsComparesTheWordPickedOrTyped() throws {
         let trigger = TipTrigger.sameLettersOtherVowels
         let pick = try Samples.derivedPick()
@@ -214,6 +234,15 @@ struct TipTriggerTests {
             _ = TipTrigger.sameLettersOtherVowels.fires(on: miss, in: try Samples.parseCard())
         }
     }
+
+    /// A choice question has no Tense row to read.
+    @Test func readingTheTenseRowOfAChoiceQuestionStops() async {
+        await #expect(processExitsWith: .failure) {
+            let miss = Self.keys(.derivedKind, picked: [.derivedNounType(.ismMaful), .derivedNounType(.masdar)],
+                                 wanted: [.derivedNounType(.ismFail), .derivedNounType(.ismMaful)])
+            _ = TipTrigger.readingsSpanTwoTenses.fires(on: miss, in: try Samples.derivedKind())
+        }
+    }
     #endif
 
     // MARK: Building the verdicts
@@ -228,6 +257,43 @@ struct TipTriggerTests {
     /// Used by: the tests above.
     private static func typed(_ text: String, divergeAt: Int?) -> Confusion {
         .typed(category: .produce, text: text, acceptedWord: "يَنْصُرَ", divergeAt: divergeAt)
+    }
+
+    /// A Voice row wanting both voices, picked maʿrūf; and one wanting maʿrūf, picked majhūl.
+    ///
+    /// Used by: the two-tense trigger tests above.
+    private static let bothVoices = keys(.voice, picked: [.voice(.malum)], wanted: [.voice(.malum), .voice(.majhul)])
+    private static let malumAlone = keys(.voice, picked: [.voice(.majhul)], wanted: [.voice(.malum)])
+
+    /// The parse sample with its Tense row's right chips these tenses. A trigger
+    /// reads only the rows and the word drawn.
+    ///
+    /// Used by: the two-tense trigger tests above.
+    private static func card(tenseRowRight right: [Tense]) throws -> Question {
+        let sample = try Samples.parseCard()
+        let tenseRow = AxisRow(axis: .tense, selectionRule: .one, options: Tense.allCases.map {
+            AnswerOption(key: .tense($0), wordSpec: nil, isCorrect: right.contains($0), governingParticle: nil)
+        })
+        return Question(category: sample.category, wordSpec: sample.wordSpec, prompt: sample.prompt,
+                        response: .parse(rows: [tenseRow] + otherRowsThanTense(of: sample)), feedback: sample.feedback)
+    }
+
+    /// The parse sample without its Tense row, as a card drawn from one tense.
+    ///
+    /// Used by: readingsSpanTwoTensesReadsTheRowAndTheCardsTenseRow().
+    private static func cardWithNoTenseRow() throws -> Question {
+        let sample = try Samples.parseCard()
+        return Question(category: sample.category, wordSpec: sample.wordSpec, prompt: sample.prompt,
+                        response: .parse(rows: otherRowsThanTense(of: sample)), feedback: sample.feedback)
+    }
+
+    /// Used by: card(tenseRowRight:), cardWithNoTenseRow().
+    private static func otherRowsThanTense(of card: Question) -> [AxisRow] {
+        guard case .parse(let rows) = card.response else {
+            Issue.record("the parse sample is a parse card")
+            return []
+        }
+        return rows.filter { $0.axis != .tense }
     }
 
     /// The parse sample as if drawn at another slot of the same chart. A trigger

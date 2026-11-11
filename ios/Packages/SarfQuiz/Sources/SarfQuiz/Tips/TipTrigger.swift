@@ -57,6 +57,19 @@ enum TipTrigger: Hashable, Sendable {
     /// The word drawn is in one of these moods.
     case drawnInMoods([Mood])
 
+    // CHOICE: the row must take more than one key. تَعَلَّمُوا is past and command,
+    // both maʿrūf, so its Voice row takes maʿrūf alone, and the one-tense tips are
+    // true of it.
+    /// The row's right keys come from readings in two tenses: it takes more than
+    /// one key, and the card's Tense row takes another tense besides the word's
+    /// own. أُكْتِبَ is past majhūl هُوَ and present maʿrūf manṣūb أَنَا, so its
+    /// Voice row takes both voices.
+    case readingsSpanTwoTenses
+
+    /// The trigger holds, and the row's readings are in one tense: a tip giving
+    /// one tense's reason.
+    indirect case readingsInOneTense(TipTrigger)
+
     /// The word picked first, or the word typed, has the right word's letters
     /// with other vowels.
     case sameLettersOtherVowels
@@ -84,6 +97,22 @@ extension TipTrigger {
         case (.drawnInMoods(let moods), _):
             guard let mood = question.wordSpec.mood else { return false }
             return moods.contains(mood)
+
+        case (.readingsSpanTwoTenses, .keys(_, _, let wanted)):
+            guard case .parse(let rows) = question.response else {
+                preconditionFailure("\(self) reads a parse card's Tense row, and this is a \(question.category) card")
+            }
+            // A card with no Tense row is drawn from one tense, so no other tense spells its word.
+            guard let tenseRow = rows.first(where: { $0.axis == .tense }) else { return false }
+            guard let drawnTense = question.wordSpec.tense else {
+                preconditionFailure("a parse card's word is a chart cell, so it has a tense")
+            }
+            // The Tense row's right chips are the tenses whose charts in the pool spell the word.
+            return wanted.count > 1 && tenseRow.correctKeys.contains { $0 != .tense(drawnTense) }
+
+        case (.readingsInOneTense(let trigger), _):
+            return !TipTrigger.readingsSpanTwoTenses.fires(on: confusion, in: question)
+                && trigger.fires(on: confusion, in: question)
 
         case (.missed(let key), .keys(_, let picked, let wanted)):
             return wanted.contains(key) && !picked.contains(key)
@@ -138,7 +167,8 @@ extension TipTrigger {
 
         case (.missed, .typed), (.wanted, .typed), (.pickedWrongly, .typed), (.confused, .typed),
              (.touches, .typed), (.pickedOnTense, .typed), (.severalRight, .typed),
-             (.severalRightFewerPicked, .typed), (.everyRightPickedAndMore, .typed), (.wantedOnSlots, .typed):
+             (.severalRightFewerPicked, .typed), (.everyRightPickedAndMore, .typed), (.wantedOnSlots, .typed),
+             (.readingsSpanTwoTenses, .typed):
             preconditionFailure("\(self) reads the keys picked, and a typed answer has none")
 
         case (.otherLetters, .keys), (.divergesAtLastLetter, .keys):

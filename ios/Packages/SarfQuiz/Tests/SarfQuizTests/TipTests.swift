@@ -49,6 +49,9 @@ struct TipTests {
             case .missed, .wanted, .pickedWrongly, .confused, .touches, .pickedOnTense, .severalRight,
                  .severalRightFewerPicked, .everyRightPickedAndMore, .wantedOnSlots:
                 #expect(tip.category != .produce, "\(tip.id)")
+            // These read a parse card's Tense row, so they sit in a parse row's category.
+            case .readingsSpanTwoTenses, .readingsInOneTense:
+                #expect(ParseAxisRule.all.map(\.judgementCategory).contains(tip.category), "\(tip.id)")
             }
         }
         let comparesWords = Tip.all.filter { $0.trigger == .sameLettersOtherVowels }.map(\.category)
