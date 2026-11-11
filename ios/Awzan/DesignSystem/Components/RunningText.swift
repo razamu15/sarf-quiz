@@ -24,7 +24,7 @@ public struct RunningTextRun: Equatable, Sendable {
 /// CHOICE: one view for every English sentence with Arabic in it, so the sheet, the
 /// diff's note and the peek's heading isolate their runs the same way.
 ///
-/// Used by: AnswerSheet, for the explanation, the verdict note and the tips; AnswerDiff,
+/// Used by: AnswerSheetDetails, for the explanation and the tips; AnswerDiff,
 /// for its note; FullTablePeek, for its citation and chart label; ResultsMissCard, for
 /// a miss's tip; ResultsMissSentence, for an Arabic answer; the gallery's
 /// QuizComponentsBench, for its captions.

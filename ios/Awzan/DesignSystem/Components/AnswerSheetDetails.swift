@@ -14,7 +14,8 @@ import SwiftUI
 /// Continue, and a test can draw it outside the scroll view, which an offscreen
 /// drawing leaves blank.
 ///
-/// Used by: AnswerSheet, inside its scroll view; AnswerSheetTests.
+/// Used by: AnswerSheet, inside its scroll view and in the unseen copy it measures;
+/// AnswerSheetTests.
 struct AnswerSheetDetails: View {
     let diff: AnswerDiff?
     let explanation: String
