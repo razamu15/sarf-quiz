@@ -116,9 +116,18 @@ export const TIPS = [
     en: 'These letters spell a word in another tense too, so this row takes what BOTH readings need.',
     ar: 'أُكْتِبَ · لَنْ أُكْتِبَ',
   },
-  // This one, malum-madi-opens-on-a-fatha and voice-collapses-in-writing give one
-  // tense's reason, so they stay off a two-tense row: أُكْتِبَ's maʿlūm reading is
-  // the present, and its majhūl reading the past.
+  // A tip below that opens on !readingsSpanTwoTenses gives one tense's reason, so it
+  // stays off a two-tense row: أُكْتِبَ's maʿlūm reading is the present, and its
+  // majhūl the past.
+  // CHOICE: the Forms II–IV tip fires either way round, and leads, since in those
+  // forms the prefix tells the voices nothing.
+  {
+    id: 'forms-ii-to-iv-damma-in-both-voices', category: 'voice',
+    when: (q, a) => !readingsSpanTwoTenses(q, a) && DAMMA_PREFIX_FORMS.includes(q.identity.formId)
+      && q.identity.tense === 'mudari' && confused(a, 'malum', 'majhul'),
+    en: 'In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last letter tells them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.',
+    ar: 'يُكْتِبُ · يُكْتَبُ',
+  },
   {
     id: 'majhul-mudari-shows-twice', category: 'voice',
     when: (q, a) => !readingsSpanTwoTenses(q, a)
@@ -147,13 +156,6 @@ export const TIPS = [
       && q.identity.tense === 'mudari' && wanted(a, 'malum') && picked(a, 'majhul'),
     en: 'A maʿlūm muḍāriʿ takes a FATḤA on its prefix; the ḍamma there belongs to the majhūl. The prefix vowel settles this before you have read to the end of the word.',
     ar: 'يَكْتُبُ · يُكْتَبُ',
-  },
-  {
-    id: 'forms-ii-to-iv-damma-in-both-voices', category: 'voice',
-    when: (q, a) => DAMMA_PREFIX_FORMS.includes(q.identity.formId)
-      && q.identity.tense === 'mudari' && wanted(a, 'malum') && picked(a, 'majhul'),
-    en: 'In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last letter tells them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.',
-    ar: 'يُكْتِبُ · يُكْتَبُ',
   },
   {
     id: 'voice-collapses-in-writing', category: 'voice',

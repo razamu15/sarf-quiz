@@ -2562,7 +2562,8 @@ const rowTips = (q, axis, picks) => {
 
 // A maʿlūm muḍāriʿ answered majhūl: in Forms II–IV both voices take a ḍamma on
 // the prefix, so the tip there points to the vowel before the last letter, and
-// the fatḥa-prefix tip keeps to Forms I and V–X.
+// the fatḥa-prefix tip keeps to Forms I and V–X. A majhūl answered maʿlūm in
+// II–IV gets the same tip, ahead of the majhūl muḍāriʿ's.
 {
   const present = poolOf({
     quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'], moods: ['raf'],
@@ -2582,6 +2583,14 @@ const rowTips = (q, axis, picks) => {
   check(yaktubu.prompt.text === 'يَكْتُبُ' && rowTips(yaktubu, 'voice', ['majhul']) === 'malum-prefix-is-fatha'
     && yastaktibu.prompt.text === 'يَسْتَكْتِبُ' && rowTips(yastaktibu, 'voice', ['majhul']) === 'malum-prefix-is-fatha',
   'يَكْتُبُ (Form I) and يَسْتَكْتِبُ (Form X) answered majhūl still get the fatḥa-prefix tip');
+  // خرج has no Form I passive, so يُخْرَجُ is Form IV alone.
+  const passive = { root: byRoot('خرج'), formId: 'IV', tense: 'mudari', voice: 'majhul', mood: 'raf' };
+  const yukhraju = parseQuestion(
+    { ...present, draw: () => ({ spec: passive, slot: '3ms', word: conjugateSpec(passive, '3ms') }) },
+    relevance(present).live);
+  check(yukhraju.prompt.text === 'يُخْرَجُ'
+    && rowTips(yukhraju, 'voice', ['malum']) === 'forms-ii-to-iv-damma-in-both-voices,majhul-mudari-shows-twice',
+  'يُخْرَجُ (Form IV majhūl) answered maʿlūm gets the Forms II–IV tip first, then the majhūl muḍāriʿ\'s');
 }
 
 // ---------------------------------------------------------------------------
