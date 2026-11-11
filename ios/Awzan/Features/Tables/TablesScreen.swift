@@ -43,6 +43,7 @@ struct TablesScreen: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Midad.ground)
+            .groundBehindTheStatusBar()
             .onChange(of: model.isTableOpen) { _, isOpen in
                 if isOpen {
                     withAnimation { proxy.scrollTo(Self.chartAnchor, anchor: .top) }

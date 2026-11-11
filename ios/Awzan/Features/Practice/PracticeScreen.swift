@@ -41,6 +41,7 @@ struct PracticeScreen: View {
             .padding(.bottom, Midad.space6)
         }
         .background(Midad.ground)
+        .groundBehindTheStatusBar()
         // The setup scrolls under the bar, and its last row clears it.
         .safeAreaInset(edge: .bottom, spacing: 0) {
             PracticeSetupBarSection(model: model) {

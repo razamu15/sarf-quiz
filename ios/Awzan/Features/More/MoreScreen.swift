@@ -34,6 +34,7 @@ struct MoreScreen: View {
                 .padding(.bottom, Midad.space10)
             }
             .background(Midad.ground)
+            .groundBehindTheStatusBar()
             .toolbar(.hidden, for: .navigationBar)
         }
     }

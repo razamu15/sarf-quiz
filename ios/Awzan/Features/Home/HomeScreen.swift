@@ -42,6 +42,7 @@ struct HomeScreen: View {
             .padding(.bottom, Midad.space10)
         }
         .background(Midad.ground)
+        .groundBehindTheStatusBar()
         .onAppear { model.refresh() }
         // A quiz over Home has closed: its answers change the numbers and the drill in front.
         .onChange(of: app.quizCover == nil) { _, isClosed in
