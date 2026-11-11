@@ -104,22 +104,25 @@ struct ParseQuestionParityTests {
     }
 
     /// The dump holds the first-open plan, the widest standard plan, the amr
-    /// alone, the present in Forms I and IV, and the past and the command in
-    /// Form VI, 200 cards each. Between them they reach every row, every
-    /// tense, and the form, tense, iʿrāb and doer collapses, and a mabnī present
+    /// alone, the present in Forms I and IV, the past and the command in Form
+    /// VI, and Form IV's past and present, 200 cards each. Between them they
+    /// reach every row, every tense, and every row's collapse, and a mabnī present
     /// drawn from a chart that isn't marfūʿ, on a card asking its iʿrāb, whose
-    /// reading leads in rafʿ. The voice never collapses on a sound verb, so
-    /// يُرَادُّ in the maker's tests is the voice collapse's only check.
-    @Test func theDumpReachesEveryRowEveryTenseAndFourCollapses() {
+    /// reading leads in rafʿ. The voice collapses on a sound verb only where
+    /// another tense names the other voice, as أُكْتِبَ's does, so يُرَادُّ in the
+    /// maker's tests is the check of a voice collapse within one tense.
+    @Test func theDumpReachesEveryRowEveryTenseAndEveryCollapse() {
         #expect(dump.plans.map(\.name)
             == ["first open", "every tense, both voices, all moods", "amr only", "forms I and IV, the present",
-                "form VI, the past and the command"])
+                "form VI, the past and the command", "form IV, the past and the present"])
         #expect(dump.plans.allSatisfy { $0.questions.count == 200 })
         let questions = dump.plans.flatMap(\.questions)
         #expect(Set(questions.map(\.word.tense)) == Set(Tense.allCases))
         let rows = questions.flatMap(\.rows)
         #expect(Set(rows.map(\.axis)) == Set(ParseAxis.allCases))
-        #expect(Set(rows.filter { $0.correct.count > 1 }.map(\.axis)) == [.form, .tense, .mood, .doer])
+        #expect(Set(rows.filter { $0.correct.count > 1 }.map(\.axis)) == Set(ParseAxis.allCases))
+        // أُكْتِبَ's Iʿrāb row names its past reading's mabnī beside its present's manṣūb.
+        #expect(rows.contains { $0.axis == .mood && $0.correct == ["nasb", "mabni"] })
         #expect(rows.contains { $0.axis == .mood && $0.correct == ["mabni"] })
         #expect(questions.contains { card in
             card.word.tense == .mudari && card.word.mood != .raf
