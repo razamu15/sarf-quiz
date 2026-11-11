@@ -36,7 +36,7 @@ struct QuizModelSheetTests {
         let question = try QuizModelQuestions.taNsuru()
         let expected = QuizModel.AnswerSheetContent(
             isCorrect: false,
-            verdictNote: "Four rows right · Who the doer can be missed.",
+            verdictNote: [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")],
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
                                                 outlinedSlots: [.p3fs, .p2ms]),
@@ -56,7 +56,8 @@ struct QuizModelSheetTests {
     @Test func twoRowsMissedAreBothNamed() throws {
         let model = try modelAsking([try QuizModelQuestions.taNsuru()])
         QuizModelAnswers.taNsuru(model, wrong: [.tense, .doer])
-        #expect(model.answerSheet?.verdictNote == "Three rows right · Tense and Who the doer can be missed.")
+        #expect(model.answerSheet?.verdictNote == [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "),
+                                                   .axisName("Who the doer can be"), .plain(" missed.")])
         #expect(model.answerSheet?.tips.count == 2)
     }
 

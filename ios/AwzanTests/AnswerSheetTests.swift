@@ -1,4 +1,4 @@
-// The answer sheet: the readings line, the tips and their one lightbulb, the verdict's mark and colour, Full table, the diff slot.
+// The answer sheet: the readings line, the note's semibold names, the tips and their one lightbulb, the verdict's mark and colour, Full table, the diff slot.
 
 import SwiftUI
 import Testing
@@ -20,6 +20,24 @@ struct AnswerSheetTests {
     @Test func everyReadingIsShownJoinedByAMiddleDot() {
         #expect(AnswerSheet.readingLine(["“she helps / will help”", "“you (m) help / will help”"])
             == "“she helps / will help” · “you (m) help / will help”")
+    }
+
+    // MARK: The note
+
+    /// Each axis name in the note is semibold: the same words draw more ink with the name
+    /// set apart than with every word plain.
+    @Test func theNoteSetsEachAxisNameInSemibold() throws {
+        func drawn(_ parts: [AnswerSheetNotePart]) throws -> RenderedView {
+            try RenderedView(
+                AnswerSheet.noteText(parts)
+                    .typeStyle(.body)
+                    .foregroundStyle(Midad.ink)
+                    .frame(width: 350, alignment: .leading)
+            )
+        }
+        let named = try drawn([.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")])
+        let plain = try drawn([.plain("Four rows right · Who the doer can be missed.")])
+        #expect(named.area(of: Midad.ink) > plain.area(of: Midad.ink) + 5)
     }
 
     // MARK: The tips

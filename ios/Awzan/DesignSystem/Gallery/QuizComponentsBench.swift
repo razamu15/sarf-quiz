@@ -142,7 +142,7 @@ struct QuizComponentsBench: View {
             caption("a parse card with one row missed: a note, two readings, two tips")
             AnswerSheet(
                 verdict: .cross, verdictWord: "Not quite",
-                verdictNote: "Four rows right · Who the doer can be missed one.",
+                verdictNote: [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")],
                 readings: ["“she helps / will help”", "“you (m) help / will help”"],
                 fullTable: AnswerSheetButton("Full table") {},
                 diff: nil,

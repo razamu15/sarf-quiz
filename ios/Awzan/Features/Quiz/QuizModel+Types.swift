@@ -164,7 +164,7 @@ extension QuizModel {
     /// The answer sheet: the verdict, what the word means, a typed miss, the
     /// explanation, the tips, and the one button.
     ///
-    ///     ✕ Not quite · Four rows right · Who the doer can be missed.
+    ///     ✕ Not quite · Four rows right · **Who the doer can be** missed.
     ///     “she helps / will help” · “you (m) help / will help”          Full table
     ///     تَنْصُرُ is فِعْل مُضَارِع …
     ///     The تـ prefix serves هِيَ and أَنْتَ alike — …
@@ -174,8 +174,9 @@ extension QuizModel {
     struct AnswerSheetContent: Equatable {
         /// The verdict on the whole question. A parse card is right only if every row is.
         let isCorrect: Bool
-        /// On a wrong parse card, which rows were missed; nil otherwise.
-        let verdictNote: String?
+        /// On a wrong parse card, which rows were missed, each row's name a part of its
+        /// own; nil otherwise.
+        let verdictNote: [AnswerSheetNotePart]?
         /// Each reading the word's spelling admits, in quotation marks. Empty when it has none.
         let readings: [String]
         /// The chart the Full table button opens; nil when the word sits in no chart.

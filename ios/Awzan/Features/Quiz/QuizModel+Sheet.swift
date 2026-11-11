@@ -7,7 +7,7 @@ extension QuizModel {
     /// The sheet that docks at the bottom once the question on screen is
     /// checked. Nil before Check.
     ///
-    ///     تَنْصُرُ, the doer row missed    ✕ Not quite · Four rows right · Who the doer can be missed.
+    ///     تَنْصُرُ, the doer row missed    ✕ Not quite · Four rows right · **Who the doer can be** missed.
     ///                                    two readings · Full table · two tips · Continue
     ///
     /// Used by: the Quiz screen's bottom inset.
@@ -29,10 +29,10 @@ extension QuizModel {
     /// right, and which were missed. Nil on a right card and on any other kind of
     /// question, which has one verdict and nothing more to say.
     ///
-    ///     the doer row wrong   Four rows right · Who the doer can be missed.
+    ///     the doer row wrong   Four rows right · **Who the doer can be** missed.
     ///
     /// Used by: answerSheet.
-    private static func rowsMissed(in answer: Answer) -> String? {
+    private static func rowsMissed(in answer: Answer) -> [AnswerSheetNotePart]? {
         guard !answer.isCorrect, case .parse(let judgements) = answer.given else { return nil }
         return QuizCopy.rowsMissed(rightCount: judgements.count(where: \.isCorrect),
                                    missedLabels: judgements.filter { !$0.isCorrect }.map(\.axis.label))

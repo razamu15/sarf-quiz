@@ -33,7 +33,7 @@ public struct AnswerSheetTip: Equatable, Sendable {
 /// bottom.
 ///
 ///     ✕ Not quite                                   [▦ Full table]
-///     Four rows right · Who the doer can be missed one.
+///     Four rows right · **Who the doer can be** missed.
 ///     “she helps / will help” · “you (m) help / will help”
 ///     (a typed answer's diff, on a miss)
 ///     تَنْصُرُ is فِعْل مُضَارِع مَعْلُوم مَرْفُوع, Form I, from نَصَرَ يَنْصُرُ.
@@ -65,7 +65,7 @@ public struct AnswerSheetTip: Equatable, Sendable {
 public struct AnswerSheet: View {
     private let verdict: VerdictMark
     private let verdictWord: String
-    private let verdictNote: String?
+    private let verdictNote: [AnswerSheetNotePart]?
     private let readings: [String]
     private let fullTable: AnswerSheetButton?
     private let diff: AnswerDiff?
@@ -81,8 +81,8 @@ public struct AnswerSheet: View {
     /// - Parameters:
     ///   - verdict: ✓ for a right answer, ✕ for a wrong one. Its colour is the verdict's.
     ///   - verdictWord: `Correct` or `Not quite`.
-    ///   - verdictNote: the line under the verdict, such as which parse rows were missed;
-    ///     nil for none.
+    ///   - verdictNote: the line under the verdict, such as which parse rows were missed,
+    ///     in parts so each axis name can be set in semibold; nil for none.
     ///   - readings: the word's English, once for each reading its spelling admits; empty
     ///     draws no line.
     ///   - fullTable: the small button that opens the table; nil when the question names
@@ -95,7 +95,7 @@ public struct AnswerSheet: View {
     public init(
         verdict: VerdictMark,
         verdictWord: String,
-        verdictNote: String?,
+        verdictNote: [AnswerSheetNotePart]?,
         readings: [String],
         fullTable: AnswerSheetButton?,
         diff: AnswerDiff?,
@@ -122,6 +122,22 @@ public struct AnswerSheet: View {
     /// Used by: the body, and AnswerSheetTests.
     nonisolated static func readingLine(_ readings: [String]) -> String? {
         readings.isEmpty ? nil : readings.joined(separator: " · ")
+    }
+
+    /// The note as one paragraph: its words plain, each axis name in semibold. The
+    /// head sets its type style and ink.
+    ///
+    ///     [.plain("Three rows right · "), .axisName("Form"), .plain(" and "), .axisName("Tense"), .plain(" missed.")]
+    ///         →  Three rows right · **Form** and **Tense** missed.
+    ///
+    /// Used by: the head, and AnswerSheetTests.
+    static func noteText(_ parts: [AnswerSheetNotePart]) -> Text {
+        parts.reduce(Text(verbatim: "")) { note, part in
+            switch part {
+            case .plain(let words): Text("\(note)\(Text(verbatim: words))")
+            case .axisName(let name): Text("\(note)\(Text(verbatim: name).fontWeight(.semibold))")
+            }
+        }
     }
 
     /// The tips as drawn: the lightbulb beside the first only, so two tips read as one
@@ -177,10 +193,10 @@ public struct AnswerSheet: View {
                 }
             }
             if let verdictNote {
-                // CHOICE: the note is plain. The design sets the missed row's name in
-                // bold, which a plain string can't carry.
-                RunningText(verdictNote, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
+                Self.noteText(verdictNote)
+                    .typeStyle(.body)
                     .foregroundStyle(Midad.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if let readingLine = Self.readingLine(readings) {
                 Text(readingLine)
@@ -200,7 +216,7 @@ public struct AnswerSheet: View {
     static func parseMiss() -> AnswerSheet {
         AnswerSheet(
             verdict: .cross, verdictWord: "Not quite",
-            verdictNote: "Four rows right · Who the doer can be missed one.",
+            verdictNote: [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")],
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,

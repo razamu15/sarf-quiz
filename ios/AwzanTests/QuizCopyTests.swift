@@ -28,15 +28,22 @@ struct QuizCopyTests {
 
     // MARK: The rows missed
 
-    /// The rows right in words, then the rows missed, joined as a list is in English.
+    /// The rows right in words, then the rows missed, joined as a list is in English, each
+    /// row's name a part of its own so the sheet can set it in semibold.
     @Test(arguments: [
-        (4, ["Who the doer can be"], "Four rows right · Who the doer can be missed."),
-        (3, ["Tense", "Who the doer can be"], "Three rows right · Tense and Who the doer can be missed."),
-        (2, ["Form", "Iʿrāb", "Voice"], "Two rows right · Form, Iʿrāb and Voice missed."),
-        (1, ["Tense"], "One row right · Tense missed."),
-        (0, ["Form", "Tense"], "No rows right · Form and Tense missed."),
-    ])
-    func theRowsMissedLine(rightCount: Int, missedLabels: [String], line: String) {
+        (4, ["Who the doer can be"],
+         [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")]),
+        (3, ["Tense", "Who the doer can be"],
+         [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "), .axisName("Who the doer can be"),
+          .plain(" missed.")]),
+        (2, ["Form", "Iʿrāb", "Voice"],
+         [.plain("Two rows right · "), .axisName("Form"), .plain(", "), .axisName("Iʿrāb"), .plain(" and "),
+          .axisName("Voice"), .plain(" missed.")]),
+        (1, ["Tense"], [.plain("One row right · "), .axisName("Tense"), .plain(" missed.")]),
+        (0, ["Form", "Tense"], [.plain("No rows right · "), .axisName("Form"), .plain(" and "), .axisName("Tense"),
+                                .plain(" missed.")]),
+    ] as [(Int, [String], [AnswerSheetNotePart])])
+    func theRowsMissedLine(rightCount: Int, missedLabels: [String], line: [AnswerSheetNotePart]) {
         #expect(QuizCopy.rowsMissed(rightCount: rightCount, missedLabels: missedLabels) == line)
     }
 

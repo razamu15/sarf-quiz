@@ -38,7 +38,7 @@ extension WordSpec {
 ///
 ///     count(now: 2, total: 10)                                  3 of 10
 ///     rowsMissed(rightCount: 4, missedLabels: ["Who the doer can be"])
-///                                                               Four rows right · Who the doer can be missed.
+///                                                               Four rows right · **Who the doer can be** missed.
 ///     divergesAt(3)                                             It diverges at letter 4.
 ///
 /// Used by: QuizModel (the bar, the dropped rows, the answer sheet, the chart's
@@ -107,14 +107,15 @@ enum QuizCopy {
     // CHOICE: the line names each row missed and ends "missed". A row is missed by a
     // wrong pick as well as by a right chip left out, and the line reads the same for both.
     /// The line under ✕ on a parse card: how many rows were right, in words, and
-    /// the labels of the rows missed, in card order.
+    /// the labels of the rows missed, in card order. Each label is its own part, so
+    /// the sheet can set it in semibold.
     ///
-    ///     4, [Who the doer can be]          Four rows right · Who the doer can be missed.
-    ///     3, [Tense, Who the doer can be]   Three rows right · Tense and Who the doer can be missed.
-    ///     0, [Form, Tense, Voice]           No rows right · Form, Tense and Voice missed.
+    ///     4, [Who the doer can be]          Four rows right · **Who the doer can be** missed.
+    ///     3, [Tense, Who the doer can be]   Three rows right · **Tense** and **Who the doer can be** missed.
+    ///     0, [Form, Tense, Voice]           No rows right · **Form**, **Tense** and **Voice** missed.
     ///
-    /// Used by: QuizModel.answerSheet.
-    static func rowsMissed(rightCount: Int, missedLabels: [String]) -> String {
+    /// Used by: QuizModel.answerSheet; QuizCopyTests.
+    static func rowsMissed(rightCount: Int, missedLabels: [String]) -> [AnswerSheetNotePart] {
         guard let lastMissed = missedLabels.last else {
             preconditionFailure("a card with no row missed has no line naming the rows missed")
         }
@@ -128,10 +129,12 @@ enum QuizCopy {
         case 4: rowsRight = "Four rows right"
         default: preconditionFailure("a parse card has five rows at most, so a wrong one has at most four right, not \(rightCount)")
         }
-        let missed = missedLabels.count == 1
-            ? lastMissed
-            : missedLabels.dropLast().joined(separator: ", ") + " and " + lastMissed
-        return "\(rowsRight) · \(missed) missed."
+        // Each label but the last is followed by ", ", and the one before the last by " and ".
+        var line: [AnswerSheetNotePart] = [.plain("\(rowsRight) · ")]
+        for (index, label) in missedLabels.dropLast().enumerated() {
+            line += [.axisName(label), .plain(index == missedLabels.count - 2 ? " and " : ", ")]
+        }
+        return line + [.axisName(lastMissed), .plain(" missed.")]
     }
 
     /// The label of the typed word in a typed miss.

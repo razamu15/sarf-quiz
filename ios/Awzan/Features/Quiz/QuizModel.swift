@@ -17,7 +17,7 @@ import SarfQuiz
 ///     model.tapChip(.pronounSlot(.p3fs), in: .doer)
 ///     model.checkButton            .enabled once every row has a chip
 ///     model.check()
-///     model.answerSheet?.verdictNote   "Four rows right · Who the doer can be missed."
+///     model.answerSheet?.verdictNote   Four rows right · **Who the doer can be** missed.
 ///
 /// It never ends the session. End quiz, Quit and See results go to the quiz cover,
 /// which ends the run.
