@@ -33,9 +33,9 @@ struct MoreYourDataSection: View {
         Binding(get: { history.deleteConfirmation != nil }, set: { if !$0 { history.cancelDelete() } })
     }
 
-    // CHOICE: the title is in ink while the row can delete, and faint when it can't.
-    // Midād keeps red for the sign and `wrong` for graded answers, so the warning is
-    // the alert's destructive Delete. No chevron: it opens no page.
+    // CHOICE: the title is in Midād's sign red while the row can delete, and faint when
+    // it can't. It is the one use of the sign outside the grammar's letters. No
+    // chevron: it opens no page.
 
     /// The title, and what is stored under it. A button only while there is
     /// something to delete.
@@ -56,7 +56,7 @@ struct MoreYourDataSection: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(MoreCopy.deleteHistoryRow)
                     .typeStyle(.headline)
-                    .foregroundStyle(storedHistory.canBeDeleted ? Midad.ink : Midad.inkFaint)
+                    .foregroundStyle(storedHistory.canBeDeleted ? Midad.sign : Midad.inkFaint)
                 Text(storedHistory.subtitle)
                     .typeStyle(.caption)
                     .foregroundStyle(Midad.inkMuted)
