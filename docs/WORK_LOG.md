@@ -23,6 +23,8 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 - **Two more voice tips** were false on hollow, doubled and defective words (26 of 114 in the dump). You answered
   here (D75–D76): they step aside there, and a hollow tip and a doubled tip show instead. Merged too (41 tips; JS 583, SarfQuiz
   810). Two wrong Voice answers stay without a tip, at your word (D77).
+- **The app compiles for a real iPhone** (an unsigned device build).
+- **`main` moved to `max`**, at your word (D78), so the Desktop folder has the full app to put on your phone.
 - **Nothing is running now.** Wave 5 starts with you playing the app.
 - **Doc edits:** the design-system spec's `ParseAxes` row, the smoke count (566).
 

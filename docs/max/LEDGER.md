@@ -91,6 +91,7 @@ Your decisions. Every agent brief carries these.
 | D75 | `majhul-madi-first-and-last` and `malum-madi-opens-on-a-fatha` show only on words whose two voices carry the marks they name. They stay off Form I hollow words (زُرْتِ · زِرْتِ, بَاعُوا · بِيعُوا), merged doubled cells (حَبَّ · حُبَّ) and defective plurals (اُقْتُضُوا): 26 of the 114 past words they fired on in the tips dump. (Asked twice: the first two answers pulled against each other.) | 2026-11-11 |
 | D76 | Where those step aside, two new tips. Hollow: "In a hollow verb the first vowel decides: the majhūl opens on a kasra, the maʿlūm on a fatḥa or a ḍamma.", with قَالَ · قِيلَ, only where the two voices are spelled differently (قُلْتُ · قِلْتُ, not بِعْتُ). Doubled: "In a doubled verb the kasra hides in the shadda, so the ḍamma on the first letter is the majhūl's one sign.", with مَدَّ · مُدَّ, on the merged cells only (مُدَّ, not مُدِدْتُ). A defective plural gets neither. In Swift and the JS. | 2026-11-11 |
 | D77 | Two wrong Voice answers stay without a tip: a defective plural (دَعَوْا · دُعُوا, اُقْتُضُوا) and Form VIII's merged doubled majhūl answered maʿlūm (اُشْتُقَّ). The every-wrong-answer-gets-a-tip check names them as its exceptions. (Offered and declined: the Forms VII–X tip firing both ways, and a defective-plural tip.) | 2026-11-11 |
+| D78 | `main` moves to `max` (Waves 3 and 4 and their fixes), so the Desktop folder has the full app for the first test on a real phone. Your words: "Yes, move main". Walkthroughs still come later. | 2026-11-11 |
 
 ## Choices
 

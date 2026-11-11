@@ -6,8 +6,10 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 Nothing. You answered every question so far here (ledger D1–D77). Nothing is running.
 
-**Next is Wave 5**, which starts with you playing the app: the fixes come from what you find. Walkthroughs 1 and 2
-happen when you have time.
+**`main` moved to `max` on 2026-11-11** (D78), so the Desktop folder's `ios/Awzan.xcodeproj` is the full app.
+
+**Next is Wave 5**, which starts with you playing the app on your phone: the fixes come from what you find.
+Walkthroughs 1 and 2 happen when you have time.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
