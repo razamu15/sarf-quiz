@@ -258,9 +258,10 @@ struct QuizScreen: View {
         peek = QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
     }
 
-    /// Once checked: the sheet is announced, and the answers scroll to the top,
-    /// just under the card; a parse card's first missed row, so the sheet never
-    /// covers the row it explains.
+    /// Once checked: the sheet is announced, and the answers scroll to what the
+    /// sheet explains. A parse card's first missed row goes just under the card;
+    /// a choice question's right option sits just over the sheet, the options
+    /// before it above; any other answer starts just under the card.
     ///
     /// Used by: the body, as a question is checked.
     private func showTheAnswer(scrolling proxy: ScrollViewProxy) {
@@ -268,12 +269,15 @@ struct QuizScreen: View {
             AccessibilityNotification.Announcement(sheet.verdictWord).post()
         }
         let missedAxis = model.firstMissedAxis
+        let rightOption = model.firstRightOption
         // On the next turn, once the card has left the scroll and the right rows have
         // collapsed, so the scroll lands on where the row now is.
         Task { @MainActor in
             withAnimation(reduceMotion ? nil : .easeOut(duration: 0.26)) {
                 if let missedAxis {
                     proxy.scrollTo(missedAxis, anchor: .top)
+                } else if let rightOption {
+                    proxy.scrollTo(rightOption, anchor: .bottom)
                 } else {
                     proxy.scrollTo(Self.answersAnchor, anchor: .top)
                 }

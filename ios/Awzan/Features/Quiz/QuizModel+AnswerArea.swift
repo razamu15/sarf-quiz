@@ -52,6 +52,18 @@ extension QuizModel {
         return judgements.first { !$0.isCorrect }?.axis
     }
 
+    /// The first right option of the checked choice question: the answers scroll
+    /// to it, so the right answer shows above the sheet whichever was picked. Nil
+    /// before Check, and on a parse card or a typed question.
+    ///
+    ///     they two (m) hear, the first option picked   يَسْمَعَانِ, the fourth
+    ///
+    /// Used by: the Quiz screen, to scroll the graded options.
+    var firstRightOption: OptionKey? {
+        guard isChecked, case .choice(_, let options) = run.currentQuestion.response else { return nil }
+        return options.first(where: \.isCorrect)?.key
+    }
+
     /// An option's or chip's look: picked or not before Check; after it, from
     /// whether it was picked and whether it is right.
     ///

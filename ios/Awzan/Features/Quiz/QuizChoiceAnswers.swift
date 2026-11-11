@@ -5,7 +5,8 @@ import SwiftUI
 
 /// A choice question's options, in the order the question shows them. A `many`
 /// question shows its tick boxes from the first draw. Each option's look is the
-/// model's; a tap only says which option.
+/// model's; a tap only says which option. Each option carries its key as its id,
+/// so the screen can scroll to the right one.
 ///
 ///     Which verb says this? “they two (f) did not hit”   four Arabic options; one tap answers
 ///
@@ -23,6 +24,7 @@ struct QuizChoiceAnswers: View {
                     english: option.english, arabic: option.arabic, governingParticle: option.governingParticle,
                     state: option.state, picking: picking
                 ) { tap(option.key) }
+                .id(option.key)
             }
         }
     }

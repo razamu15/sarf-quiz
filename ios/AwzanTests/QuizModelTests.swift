@@ -100,6 +100,13 @@ struct QuizModelTests {
         }
     }
 
+    /// The first right option of a choice question, as the question holds it; nil for
+    /// a typed question or a parse card, which scroll otherwise.
+    private func firstRightOption(of response: Response) -> OptionKey? {
+        guard case .choice(_, let options) = response else { return nil }
+        return options.first(where: \.isCorrect)?.key
+    }
+
     // MARK: A right answer
 
     /// Right: the card compacts and the ask goes; every right answer is correct and the rest at rest; the sheet
@@ -114,6 +121,7 @@ struct QuizModelTests {
         #expect(model.ask == nil)
         #expect(model.checkButton == .hidden)
         #expect(model.firstMissedAxis == nil)
+        #expect(model.firstRightOption == firstRightOption(of: question.response))
         for answer in everyAnswer(model) {
             #expect(answer.state == (answer.isCorrect ? .correct : .rest), "\(answer.key)")
         }
@@ -164,6 +172,9 @@ struct QuizModelTests {
             }
             #expect(sheet.verdictNote == nil)
             #expect(sheet.typedMiss == nil)
+            // The right answer is scrolled to, whichever was picked.
+            #expect(model.firstRightOption == firstRightOption(of: answer.question.response))
+            #expect(model.firstRightOption != nil)
         case (.typed(let acceptedWord), .typed(let text, let divergeAt)):
             guard case .typed(let typedSoFar) = model.run.submission else {
                 Issue.record("not a typed submission")
@@ -232,6 +243,7 @@ struct QuizModelTests {
             // Before Check: no verdict, no missed row, no sheet, every answer untouched.
             #expect(model.answerSheet == nil, place)
             #expect(model.firstMissedAxis == nil, place)
+            #expect(model.firstRightOption == nil, place)
             #expect(everyAnswer(model).allSatisfy { $0.state == .untouched }, place)
             switch model.answerArea {
             case .choice:
