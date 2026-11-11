@@ -11,7 +11,8 @@ import SwiftUI
 /// An axis that cannot apply stays where it is with its chips disabled, so nothing
 /// under a tap moves.
 ///
-/// Used by: the gallery's PracticeHomeBench, and ChartScopeTests. Built for Practice.
+/// Used by: PracticeChartScopeSection, on the Practice screen; the gallery's
+/// PracticeHomeBench; and ChartScopeTests.
 public struct ChartScope: View {
     private let tense: ChartScopeAxis
     private let mood: ChartScopeAxis

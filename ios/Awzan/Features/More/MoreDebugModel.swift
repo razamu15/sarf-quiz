@@ -20,18 +20,24 @@ struct MoreDebugModel {
     let settings: Settings
 
     /// One row per `dev` setting, in the order the settings table lists them.
+    ///
+    /// Used by: the debug page, one lever row each; MoreDebugModelTests.
     var leverRows: [MoreModel.SettingRow] {
         MoreModel.SettingRow.rows(for: .dev, in: settings)
     }
 
     /// Saves a lever's new value. A verb lever changes what can be drilled at
     /// once: the app reads it each time it asks.
+    ///
+    /// Used by: the debug page, as a lever's segment is tapped; MoreDebugModelTests.
     func choose(_ option: SettingOption, for row: MoreModel.SettingRow) {
         row.entry.choose(option, in: settings)
     }
 
     /// Every verb type group in its own order, with where its words come from
     /// and what is recorded of its engine's read.
+    ///
+    /// Used by: the debug page, one verb type row each; MoreDebugModelTests.
     var verbTypeRows: [VerbTypeRow] {
         VerbTypeGroup.allCases.map { group in
             VerbTypeRow(group: group, term: group.term, engineBacking: engineBacking(for: group),

@@ -21,6 +21,8 @@ struct HomeStatsReads {
     var lastDrillPreset: @MainActor () throws -> DrillPreset?
 
     /// The stats service's own reads.
+    ///
+    /// Used by: AppModel.makeHomeModel(); HomeRig, over a test's history.
     init(stats: StatsService) {
         dayStreak = stats.dayStreak(asOf:)
         answersThisWeek = stats.answersThisWeek(asOf:)

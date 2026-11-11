@@ -13,8 +13,8 @@ import SwiftUI
 ///              lengthLabel: "How many", lengths: […], length: $length,
 ///              startLabel: "Start") { … }
 ///
-/// Used by: the gallery's PracticeHomeBench, and SetupBarTests. Built for Practice,
-/// pinned above the tab bar.
+/// Used by: PracticeSetupBarSection, pinned above the tab bar; the gallery's
+/// PracticeHomeBench; and SetupBarTests.
 public struct SetupBar<Length: Hashable>: View {
     private let heading: String
     private let count: String

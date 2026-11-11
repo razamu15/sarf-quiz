@@ -20,6 +20,8 @@ extension MoreHistoryModel {
         // there is no true count to confirm.
 
         /// Whether the row can be tapped to delete. Only when answers are counted.
+        ///
+        /// Used by: the Your data section's Delete row; MoreHistoryModelTests.
         var canBeDeleted: Bool {
             switch self {
             case .stored: true
