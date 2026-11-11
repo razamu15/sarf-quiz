@@ -83,13 +83,24 @@ struct RunningTextTests {
             == "\u{2068}يُكْتَبُوا\u{2069} — \u{2068}فِعْل مُضَارِع\u{2069}")
     }
 
-    /// The Arabic takes `arabicInk`; the English takes the colour around it.
+    /// The Arabic takes `arabicInk`; the English, and the isolate marks around the
+    /// Arabic, take the colour around it.
     @MainActor @Test func onlyTheArabicTakesTheArabicInk() {
         let text = drawn("The تـ prefix")
         let pieces = text.runs.map { String(text[$0.range].characters) }
-        #expect(pieces == ["The ", "\u{2068}تـ\u{2069}", " prefix"])
+        #expect(pieces == ["The \u{2068}", "تـ", "\u{2069} prefix"])
         #expect(text.runs.map { $0[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] }
             == [nil, Midad.sign, nil])
+    }
+
+    /// The isolate marks stay out of the Arabic face, which measures them wider than it
+    /// draws them: a last line that only just fits would be cut short with "…".
+    @MainActor @Test func theIsolateMarksAreNotInTheArabicFace() {
+        let text = drawn("from خَافَ يَخَافُ. It follows فَتَحَ يَفْتَحُ — fatḥa / fatḥa.")
+        for run in text.runs where run[AttributeScopes.SwiftUIAttributes.FontAttribute.self] != nil {
+            let piece = String(text[run.range].characters)
+            #expect(!piece.contains("\u{2068}") && !piece.contains("\u{2069}"), "\(piece) carries an isolate mark")
+        }
     }
 
     /// The Arabic takes the Arabic style's size, not the English one's: the same sentence

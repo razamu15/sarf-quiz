@@ -55,6 +55,10 @@ public struct RunningText: View {
     /// The text as drawn: each Arabic run wrapped in an isolate (FSI … PDI), in the
     /// Arabic face and `arabicInk`; the English left to the style around it.
     ///
+    /// The two isolate marks stay in the English face. Set in the Arabic face they
+    /// are measured wider than they are drawn, and a last line that only just fits is
+    /// cut short with "…" (… It follows فَتَحَ يَفْتَحُ — fatḥa / fatḥ…).
+    ///
     /// Used by: the body; ResultsMissSentence, which sets an Arabic answer in a
     /// sentence of its own; and RunningTextTests.
     var attributed: AttributedString {
@@ -64,15 +68,19 @@ public struct RunningText: View {
                 whole += AttributedString(run.text)
                 continue
             }
-            var piece = AttributedString(run.text.bidiIsolated)
+            var piece = AttributedString(run.text)
             // FUTURE FIX, TypeStyle font for a run: TypeStyle keeps its font private, so the
             // face is named here, as RootTiles names it. A run's font belongs in TypeStyle.
             piece.font = .custom("ScheherazadeNew-Regular", size: arabicStyle.size, relativeTo: arabicStyle.ramp)
             piece.foregroundColor = arabicInk
-            whole += piece
+            whole += AttributedString(Self.firstStrongIsolate) + piece + AttributedString(Self.popDirectionalIsolate)
         }
         return whole
     }
+
+    /// FSI and PDI, the two marks `bidiIsolated` wraps a string in.
+    private static let firstStrongIsolate = "\u{2068}"
+    private static let popDirectionalIsolate = "\u{2069}"
 
     /// The text cut into Arabic and not-Arabic runs. The spaces between two Arabic words
     /// stay inside the run, so فِعْل مُضَارِع is one run, not two.
