@@ -14,23 +14,6 @@ struct PlanDraftParityTests {
         let taps: [DumpedTap]
     }
 
-    /// A plan as the JS writes it: lists in the order they were ticked, `types`
-    /// and `count` under the JS names.
-    private struct DumpedPlan: Decodable {
-        let quizType: QuizType
-        let tenses: [Tense]
-        let voices: [Voice]
-        let moods: [Mood]
-        let forms: [VerbForm]
-        let types: [VerbType]
-        let count: QuizPlan.Length
-
-        var plan: QuizPlan {
-            QuizPlan(quizType: quizType, tenses: Set(tenses), voices: Set(voices), moods: Set(moods),
-                     forms: Set(forms), verbTypes: Set(types), length: count)
-        }
-    }
-
     /// One chip tapped on the first-open draft, and the plan after it.
     private struct DumpedTap: Decodable {
         let tap: Tap
@@ -107,15 +90,15 @@ struct PlanDraftParityTests {
 
     @Test func firstOpenMatches() {
         #expect(PlanDraft.firstOpen(length: Self.defaultLength).plan(playableTypes: dump.playableTypes)
-            == dump.firstOpen.plan)
+            == dump.firstOpen.quizPlan)
     }
 
     @Test func everyTapMatches() throws {
         var mismatches: [String] = []
         for dumped in dump.taps {
             let plan = try draft(after: dumped.tap).plan(playableTypes: dump.playableTypes)
-            if plan != dumped.plan.plan {
-                mismatches.append("\(dumped.tap): JS \(dumped.plan.plan), Swift \(plan)")
+            if plan != dumped.plan.quizPlan {
+                mismatches.append("\(dumped.tap): JS \(dumped.plan.quizPlan), Swift \(plan)")
             }
         }
         #expect(mismatches.isEmpty, "\(mismatches.count) of \(dump.taps.count) differ: \(mismatches)")
