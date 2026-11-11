@@ -4,8 +4,12 @@ import SarfCore
 import SarfQuiz
 import SwiftUI
 
-// CHOICE: once checked, the prompt card is a pinned header, so the answers scroll
-// under it and the word never leaves the screen; before Check it scrolls with them.
+// CHOICE: once checked, the prompt card leaves the scroll and sits above it, so the
+// answers scroll under it and the word never leaves the screen; before Check it
+// scrolls with them.
+// CHOICE: the answer sheet is at most half the height under the bar, as the design
+// draws it; past that its explanation and tips scroll inside it, so the card and the
+// rows it explains keep the other half.
 // CHOICE: the peek's model is made when Full table is tapped and dropped when the peek
 // closes, so the chart's words are looked up only when asked for.
 /// One run's questions, one at a time: the bar, the prompt card, the ask, the
@@ -30,6 +34,9 @@ struct QuizScreen: View {
     /// The Full table peek while it is open; nil when closed.
     @State private var peek: QuizPeekModel?
     @State private var isAskingToQuit = false
+    /// The height under the bar, which the sheet takes at most half of. Nil until
+    /// the screen is first laid out.
+    @State private var heightUnderTheBar: CGFloat?
     @FocusState private var isTyping: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -61,37 +68,40 @@ struct QuizScreen: View {
             QuizBarSection(progress: model.barProgress, droppedRows: model.droppedRows,
                            quit: tapQuit, endQuiz: finish)
                 .padding(.horizontal, Midad.space4)
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: Midad.space4,
-                               pinnedViews: model.isChecked ? [.sectionHeaders] : []) {
-                        Section {
+            VStack(spacing: 0) {
+                if model.isChecked {
+                    promptCard
+                        .padding(.horizontal, Midad.space4)
+                        .padding(.vertical, Midad.space2)
+                }
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: Midad.space4) {
+                            if !model.isChecked {
+                                promptCard
+                                    .id(Self.topAnchor)
+                            }
                             if let ask = model.ask {
                                 QuizAskSection(ask: ask)
                             }
                             answers
                                 .id(Self.answersAnchor)
-                        } header: {
-                            QuizPromptSection(prompt: model.prompt, wordSpec: model.promptWordSpec,
-                                              size: model.promptCardSize)
-                                .padding(.bottom, Midad.space2)
-                                .background(Midad.ground)
-                                .id(Self.topAnchor)
                         }
+                        .padding(.horizontal, Midad.space4)
+                        .padding(.top, model.isChecked ? 0 : Midad.space2)
+                        .padding(.bottom, Midad.space6)
                     }
-                    .padding(.horizontal, Midad.space4)
-                    .padding(.top, Midad.space2)
-                    .padding(.bottom, Midad.space6)
-                }
-                .scrollDismissesKeyboard(.interactively)
-                .safeAreaInset(edge: .bottom, spacing: 0) { dock }
-                .onChange(of: model.isChecked) { _, isChecked in
-                    if isChecked { showTheAnswer(scrolling: proxy) }
-                }
-                .onChange(of: model.questionIndex, initial: true) { _, _ in
-                    startTheQuestion(scrolling: proxy)
+                    .scrollDismissesKeyboard(.interactively)
+                    .safeAreaInset(edge: .bottom, spacing: 0) { dock }
+                    .onChange(of: model.isChecked) { _, isChecked in
+                        if isChecked { showTheAnswer(scrolling: proxy) }
+                    }
+                    .onChange(of: model.questionIndex, initial: true) { _, _ in
+                        startTheQuestion(scrolling: proxy)
+                    }
                 }
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heightUnderTheBar = $0 }
         }
         .background(Midad.ground)
         .overlay { peekLayer }
@@ -105,6 +115,13 @@ struct QuizScreen: View {
     }
 
     // MARK: - The regions
+
+    /// The card the question is about: full while asked, compact once checked.
+    ///
+    /// Used by: the body, in the scroll before Check and above it after.
+    private var promptCard: some View {
+        QuizPromptSection(prompt: model.prompt, wordSpec: model.promptWordSpec, size: model.promptCardSize)
+    }
 
     /// The answers, in the question's own mode.
     ///
@@ -130,6 +147,7 @@ struct QuizScreen: View {
         ZStack(alignment: .bottom) {
             if let sheet = model.answerSheet {
                 QuizAnswerSheetSection(sheet: sheet, openFullTable: openPeek) { continueOn(sheet.continueStep) }
+                    .frame(maxHeight: heightUnderTheBar.map { $0 / 2 })
                     .transition(.move(edge: .bottom))
             } else {
                 switch model.checkButton {

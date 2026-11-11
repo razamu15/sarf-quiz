@@ -42,8 +42,15 @@ public struct AnswerSheetTip: Equatable, Sendable {
 /// The verdict is a mark, a word and a colour together. Every Arabic run in the
 /// explanation and the tips is isolated.
 ///
-/// CHOICE: the quiz screen docks it as a bottom inset, raises it, and plays the success
-/// or error haptic; the sheet only draws.
+/// Given less height than it needs, the head and Continue stay put and the diff,
+/// the explanation and the tips scroll between them.
+///
+/// CHOICE: the quiz screen docks it as a bottom inset, raises it, caps its height,
+/// and plays the success or error haptic; the sheet only draws.
+///
+/// CHOICE: the note and the readings run the sheet's full width under the verdict
+/// and Full table, where the design keeps them in a column beside the button: three
+/// readings in that column ran to four lines.
 ///
 /// CHOICE: the verdict is a VerdictMark, which carries its own colour, so a ✓ can't be
 /// drawn in `wrong`. The texts come as shown: each reading with its quotation marks.
@@ -130,10 +137,12 @@ public struct AnswerSheet: View {
     public var body: some View {
         SheetSurface {
             head
-            if let diff { diff }
-            RunningText(explanation, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
-                .foregroundStyle(Midad.ink)
-            if !tips.isEmpty { tipList }
+            // Offered what the head and Continue leave, after them.
+            ViewThatFits(in: .vertical) {
+                details
+                ScrollView { details }
+            }
+            .layoutPriority(-1)
             Button(continueButton.label, action: continueButton.action)
                 .buttonStyle(.midadPrimary)
                 .padding(.top, Midad.space1)
@@ -142,8 +151,8 @@ public struct AnswerSheet: View {
     }
 
     private var head: some View {
-        HStack(alignment: .top, spacing: Midad.space3) {
-            VStack(alignment: .leading, spacing: 1) {
+        VStack(alignment: .leading, spacing: 1) {
+            HStack(alignment: .center, spacing: Midad.space3) {
                 HStack(spacing: Midad.space2) {
                     verdict.image(size: verdictMarkSize)
                     Text(verdictWord)
@@ -151,30 +160,42 @@ public struct AnswerSheet: View {
                         .foregroundStyle(verdict.color)
                 }
                 .accessibilityElement(children: .combine)
-                if let verdictNote {
-                    // CHOICE: the note is plain. The design sets the missed row's name in
-                    // bold, which a plain string can't carry.
-                    RunningText(verdictNote, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
-                        .foregroundStyle(Midad.inkMuted)
-                }
-                if let readingLine = Self.readingLine(readings) {
-                    Text(readingLine)
-                        .typeStyle(.reading)
-                        .foregroundStyle(Midad.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                if let fullTable {
+                    // CHOICE: the small outlined button, the one small-button look. The
+                    // design draws this one as a capsule, a shape it keeps for read-only pills.
+                    Button(action: fullTable.action) {
+                        Label(fullTable.label, systemImage: "square.grid.2x2")
+                    }
+                    .buttonStyle(.midadSmall)
+                    .fixedSize()
                 }
             }
-            Spacer(minLength: 0)
-            if let fullTable {
-                // CHOICE: the small outlined button, the one small-button look. The
-                // design draws this one as a capsule, a shape it keeps for read-only pills.
-                Button(action: fullTable.action) {
-                    Label(fullTable.label, systemImage: "square.grid.2x2")
-                }
-                .buttonStyle(.midadSmall)
-                .fixedSize()
+            if let verdictNote {
+                // CHOICE: the note is plain. The design sets the missed row's name in
+                // bold, which a plain string can't carry.
+                RunningText(verdictNote, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
+                    .foregroundStyle(Midad.inkMuted)
+            }
+            if let readingLine = Self.readingLine(readings) {
+                Text(readingLine)
+                    .typeStyle(.reading)
+                    .foregroundStyle(Midad.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+
+    /// The blocks between the head and Continue: a typed miss's diff, the
+    /// explanation, the tips. They scroll when the sheet is short of room.
+    private var details: some View {
+        VStack(alignment: .leading, spacing: Midad.space3) {
+            if let diff { diff }
+            RunningText(explanation, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
+                .foregroundStyle(Midad.ink)
+            if !tips.isEmpty { tipList }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var tipList: some View {

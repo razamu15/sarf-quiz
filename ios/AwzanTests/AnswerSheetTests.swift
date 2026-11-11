@@ -118,6 +118,24 @@ struct AnswerSheetTests {
         #expect(withTable.points(of: Midad.ink) > withoutTable.points(of: Midad.ink) + 30)
     }
 
+    // MARK: Short of room
+
+    /// Given less height than it needs, the sheet keeps Continue at its foot and
+    /// scrolls the explanation above it. Continue's empty ink fill sits 20pt up from the
+    /// bottom of a 260pt sheet whose explanation alone runs past 260pt.
+    @Test func aSheetShortOfRoomKeepsContinueAtItsFoot() throws {
+        let explanation = String(repeating: "تَنْصُرُ is فِعْل مُضَارِع, Form I, from نَصَرَ يَنْصُرُ. ", count: 8)
+        let drawn = try RenderedView(
+            AnswerSheet(
+                verdict: .tick, verdictWord: "Correct", verdictNote: nil, readings: [], fullTable: nil, diff: nil,
+                explanation: explanation, tips: [], continueButton: AnswerSheetButton("") {}
+            )
+            .frame(width: 390, height: 260)
+        )
+        // The button is 52pt tall, its foot 20pt from the sheet's.
+        #expect(drawn.share(of: Midad.ink, in: CGRect(x: 60, y: 200, width: 270, height: 28)) > 0.9)
+    }
+
     /// The diff slot draws the diff it is given: its marked letters and the tint behind them.
     @Test func theDiffSlotDrawsTheDiff() throws {
         let withDiff = try RenderedView(
