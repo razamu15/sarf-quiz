@@ -73,11 +73,11 @@ struct TipTwoTenseRowTests {
     }
 
     /// تَعَلَّمُوا's Voice row takes maʿrūf alone, both readings agreeing, so it
-    /// keeps the maʿrūf māḍī's tip. Its doer row takes هُمْ and أَنْتُمْ.
+    /// keeps the maʿrūf māḍī's tip. Its doer row takes هُمْ and أَنْتُمْ, picked هُمْ alone here.
     @Test func aOneChipRowOfATwoTenseWordKeepsItsOneTenseTip() throws {
         let taallamu = try card("علم", .v, .madi, .malum, nil, .p3mp, in: formVPastAndCommand)
         #expect(try tips(taallamu, .voice, [.voice(.majhul)]) == ["malum-madi-opens-on-a-fatha"])
-        #expect(try tips(taallamu, .doer, [.pronounSlot(.p3ms)]).first == "two-tense-doer-row-takes-both")
+        #expect(try tips(taallamu, .doer, [.pronounSlot(.p3mp)]).first == "two-tense-doer-row-takes-both")
     }
 
     // MARK: Building the cards

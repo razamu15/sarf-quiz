@@ -2556,7 +2556,7 @@ const rowTips = (q, axis, picks) => {
   check(taallamu.prompt.text === 'تَعَلَّمُوا'
     && taallamu.response.axes.find((r) => r.axis === 'tense').correct.join() === 'madi,amr'
     && rowTips(taallamu, 'voice', ['majhul']) === 'malum-madi-opens-on-a-fatha'
-    && rowTips(taallamu, 'doer', ['3ms']).startsWith('two-tense-doer-row-takes-both,'),
+    && rowTips(taallamu, 'doer', ['3mp']).startsWith('two-tense-doer-row-takes-both,'),
   'تَعَلَّمُوا\'s Voice row takes maʿlūm alone, both readings agreeing, so it keeps the tip of a maʿlūm māḍī');
 }
 
