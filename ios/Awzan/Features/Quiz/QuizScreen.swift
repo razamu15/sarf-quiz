@@ -147,7 +147,8 @@ struct QuizScreen: View {
         ZStack(alignment: .bottom) {
             if let sheet = model.answerSheet {
                 QuizAnswerSheetSection(sheet: sheet, openFullTable: openPeek) { continueOn(sheet.continueStep) }
-                    .frame(maxHeight: heightUnderTheBar.map { $0 / 2 })
+                    // On the bottom edge, so its fill runs on under the home indicator.
+                    .frame(maxHeight: heightUnderTheBar.map { $0 / 2 }, alignment: .bottom)
                     .transition(.move(edge: .bottom))
             } else {
                 switch model.checkButton {
