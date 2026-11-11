@@ -2560,6 +2560,30 @@ const rowTips = (q, axis, picks) => {
   'تَعَلَّمُوا\'s Voice row takes maʿlūm alone, both readings agreeing, so it keeps the tip of a maʿlūm māḍī');
 }
 
+// A maʿlūm muḍāriʿ answered majhūl: in Forms II–IV both voices take a ḍamma on
+// the prefix, so the tip there points to the vowel before the last letter, and
+// the fatḥa-prefix tip keeps to Forms I and V–X.
+{
+  const present = poolOf({
+    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'], moods: ['raf'],
+    forms: ['I', 'IV', 'X'], types: ['salim'],
+  });
+  const cardOf = (formId) => {
+    const spec = { root: kataba, formId, tense: 'mudari', voice: 'malum', mood: 'raf' };
+    return parseQuestion({ ...present, draw: () => ({ spec, slot: '3ms', word: conjugateSpec(spec, '3ms') }) },
+      relevance(present).live);
+  };
+  const [yaktubu, yuktibu, yastaktibu] = ['I', 'IV', 'X'].map(cardOf);
+  const formsTip = TIPS.find((t) => t.id === 'forms-ii-to-iv-damma-in-both-voices');
+  check(yuktibu.prompt.text === 'يُكْتِبُ' && rowTips(yuktibu, 'voice', ['majhul']) === 'forms-ii-to-iv-damma-in-both-voices'
+    && formsTip.category === 'voice' && formsTip.ar === 'يُكْتِبُ · يُكْتَبُ'
+    && formsTip.en === 'In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last letter tells them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.',
+  'يُكْتِبُ (Form IV) answered majhūl gets the Forms II–IV tip, not the fatḥa-prefix one');
+  check(yaktubu.prompt.text === 'يَكْتُبُ' && rowTips(yaktubu, 'voice', ['majhul']) === 'malum-prefix-is-fatha'
+    && yastaktibu.prompt.text === 'يَسْتَكْتِبُ' && rowTips(yastaktibu, 'voice', ['majhul']) === 'malum-prefix-is-fatha',
+  'يَكْتُبُ (Form I) and يَسْتَكْتِبُ (Form X) answered majhūl still get the fatḥa-prefix tip');
+}
+
 // ---------------------------------------------------------------------------
 // The parse card's three load-bearing invariants — 🔒 D-72, D-74, D-77, D-78.
 //

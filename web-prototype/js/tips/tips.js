@@ -56,6 +56,11 @@ const touches = (answer, slots) =>
 const DUAL_SLOTS = ['3md', '3fd', '2md', '2fd'];
 const FEM_PLURAL_SLOTS = ['3fp', '2fp'];
 
+// The forms whose maʿlūm muḍāriʿ opens on a fatḥa, يَكْتُبُ · يَتَفَعَّلُ · يَسْتَفْعِلُ,
+// and those where both voices open on a ḍamma, يُكْتِبُ · يُكْتَبُ.
+const FATHA_PREFIX_FORMS = ['I', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const DAMMA_PREFIX_FORMS = ['II', 'III', 'IV'];
+
 /**
  * A parse row whose right chips come from readings in two tenses: it takes more
  * than one chip, and the card's Tense row takes another tense besides the word's
@@ -133,9 +138,17 @@ export const TIPS = [
   },
   {
     id: 'malum-prefix-is-fatha', category: 'voice',
-    when: (q, a) => q.identity.tense === 'mudari' && wanted(a, 'malum') && picked(a, 'majhul'),
+    when: (q, a) => FATHA_PREFIX_FORMS.includes(q.identity.formId)
+      && q.identity.tense === 'mudari' && wanted(a, 'malum') && picked(a, 'majhul'),
     en: 'A maʿlūm muḍāriʿ takes a FATḤA on its prefix; the ḍamma there belongs to the majhūl. The prefix vowel settles this before you have read to the end of the word.',
     ar: 'يَكْتُبُ · يُكْتَبُ',
+  },
+  {
+    id: 'forms-ii-to-iv-damma-in-both-voices', category: 'voice',
+    when: (q, a) => DAMMA_PREFIX_FORMS.includes(q.identity.formId)
+      && q.identity.tense === 'mudari' && wanted(a, 'malum') && picked(a, 'majhul'),
+    en: 'In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last letter tells them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.',
+    ar: 'يُكْتِبُ · يُكْتَبُ',
   },
   {
     id: 'voice-collapses-in-writing', category: 'voice',
