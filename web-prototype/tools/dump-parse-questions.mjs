@@ -6,8 +6,9 @@
 //               a stale dump from a wrong question before it compares anything.
 //   plans       three of the six standard plans of product-spec/screens/03-practice.md:
 //               the first-open plan, the widest one, and the amr alone; the
-//               present in Forms I and IV, whose passive is one word in both; and
-//               the past and the command in Form VI, which spell some words alike.
+//               present in Forms I and IV, whose passive is one word in both; the
+//               past and the command in Form VI, which spell some words alike; and
+//               Form IV's past and present, whose readings differ in voice and iʿrāb.
 //               For each: its name, the plan, relevance's live rows, and the
 //               questions.
 //   questions   one line per card parseQuestion() built from that pool: the
@@ -82,7 +83,8 @@ const QUESTIONS_PER_PLAN = 200;
 /**
  * The first-open plan, the widest standard plan and the amr alone, on sound
  * verbs in forms I, II and X, as dump-pool.mjs writes them; then the present in
- * Forms I and IV, and the past and the command in Form VI.
+ * Forms I and IV, the past and the command in Form VI, and Form IV's past and
+ * present.
  *
  * CHOICE: the amr alone is here because the widest plan never draws a command:
  * with both voices live a word needs a passive, and a command has none.
@@ -95,6 +97,10 @@ const QUESTIONS_PER_PLAN = 200;
  * In Form VI تَكَاتَبُوا is past هُمْ and command أَنْتُمْ. Form VI alone, not V
  * and VI: the JS offers forms as its walk meets them, VI before V, and the
  * Swift test compares a Form row's chips in the order shown.
+ * CHOICE: Form IV's past and present, both voices, rafʿ and naṣb, are here
+ * because the Form VI plan has one voice and no mood, so no Voice or Iʿrāb row
+ * there names another tense's reading. In Form IV أُكْتِبَ is past majhūl هُوَ
+ * and present maʿlūm manṣūb أَنَا.
  *
  * Used by: the loop below.
  */
@@ -114,6 +120,10 @@ const PLANS = [
   {
     name: 'form VI, the past and the command',
     tenses: ['madi', 'amr'], voices: ['malum'], moods: ['raf'], forms: ['VI'],
+  },
+  {
+    name: 'form IV, the past and the present',
+    tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb'], forms: ['IV'],
   },
 ];
 
