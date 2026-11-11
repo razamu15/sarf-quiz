@@ -32,9 +32,11 @@ public struct AnswerSheetTip: Equatable, Sendable {
 /// The answer sheet: four blocks and one action, on the raised panel docked to the
 /// bottom.
 ///
-///     ✕ Not quite                                   [▦ Full table]
-///     Four rows right · **Who the doer can be** missed.
-///     “she helps / will help” · “you (m) help / will help”
+///     ✕ Not quite                              [▦ Full table]
+///     Four rows right · **Who the doer can be**
+///     missed.
+///     “she helps / will help” · “you (m)
+///     help / will help”
 ///     (a typed answer's diff, on a miss)
 ///     تَنْصُرُ is فِعْل مُضَارِع مَعْلُوم مَرْفُوع, Form I, from نَصَرَ يَنْصُرُ.
 ///     💡 The تـ prefix serves both هِيَ and أَنْتَ.
@@ -50,9 +52,9 @@ public struct AnswerSheetTip: Equatable, Sendable {
 /// CHOICE: the quiz screen docks it as a bottom inset, raises it, caps its height,
 /// and plays the success or error haptic; the sheet only draws.
 ///
-/// CHOICE: the note and the readings run the sheet's full width under the verdict
-/// and Full table, where the design keeps them in a column beside the button: three
-/// readings in that column ran to four lines.
+/// The verdict, the note and the readings stand in one column beside Full table, as
+/// the design draws them. ACCEPTED TRADE-OFF: three readings in that column run to
+/// four lines.
 ///
 /// CHOICE: the verdict is a VerdictMark, which carries its own colour, so a ✓ can't be
 /// drawn in `wrong`. The texts come as shown: each reading with its quotation marks.
@@ -171,9 +173,13 @@ public struct AnswerSheet: View {
         .environment(\.layoutDirection, .leftToRight)
     }
 
+    /// The verdict, the note and the readings in one column, and Full table beside it,
+    /// level with the verdict's top.
+    ///
+    /// Used by: the body.
     private var head: some View {
-        VStack(alignment: .leading, spacing: 1) {
-            HStack(alignment: .center, spacing: Midad.space3) {
+        HStack(alignment: .top, spacing: Midad.space3) {
+            VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: Midad.space2) {
                     verdict.image(size: verdictMarkSize)
                     Text(verdictWord)
@@ -181,28 +187,28 @@ public struct AnswerSheet: View {
                         .foregroundStyle(verdict.color)
                 }
                 .accessibilityElement(children: .combine)
-                Spacer(minLength: 0)
-                if let fullTable {
-                    // CHOICE: the small outlined button, the one small-button look. The
-                    // design draws this one as a capsule, a shape it keeps for read-only pills.
-                    Button(action: fullTable.action) {
-                        Label(fullTable.label, systemImage: "square.grid.2x2")
-                    }
-                    .buttonStyle(.midadSmall)
-                    .fixedSize()
+                if let verdictNote {
+                    Self.noteText(verdictNote)
+                        .typeStyle(.body)
+                        .foregroundStyle(Midad.inkMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let readingLine = Self.readingLine(readings) {
+                    Text(readingLine)
+                        .typeStyle(.reading)
+                        .foregroundStyle(Midad.inkMuted)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            if let verdictNote {
-                Self.noteText(verdictNote)
-                    .typeStyle(.body)
-                    .foregroundStyle(Midad.inkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            if let readingLine = Self.readingLine(readings) {
-                Text(readingLine)
-                    .typeStyle(.reading)
-                    .foregroundStyle(Midad.inkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if let fullTable {
+                // CHOICE: the small outlined button, the one small-button look. The
+                // design draws this one as a capsule, a shape it keeps for read-only pills.
+                Button(action: fullTable.action) {
+                    Label(fullTable.label, systemImage: "square.grid.2x2")
+                }
+                .buttonStyle(.midadSmall)
+                .fixedSize()
             }
         }
     }
