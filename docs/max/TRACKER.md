@@ -4,10 +4,10 @@ Every unit and where it stands. I update it at each merge. The plan is `docs/MAX
 
 ## Waiting on you
 
-Nothing. You answered the Wave 4 fixes' questions here on 2026-11-11 (ledger D68–D71). Walkthroughs 1 and 2 happen
+Nothing. You answered `tips-2`'s three questions here on 2026-11-11 (ledger D72–D74). Walkthroughs 1 and 2 happen
 when you have time; nothing waits on them.
 
-**Running: the two tips** (D69, D70), one small unit, `tips-2`.
+**Running: `tips-2`'s follow-up** (D72–D74), on the same branch.
 
 ## Wave 0 · Set up — merged 2026-11-04
 
@@ -158,6 +158,11 @@ commit corrected a doc line.
 
 Gates on `merge-1` at `55615a4`: SarfCore 463 tests (2 known issues), SarfQuiz 787 (1 known), the app 804, JS smoke
 566 / 566, the corpus and every generated fixture up to date.
+
+| Tips | `tips-2` | a two-tense row's own tip (D69); the prefix tip kept to Forms I and V–X, with a II–IV tip (D70) | merged 2026-11-11 |
+
+Gates on `merge-1` with `tips-2`: SarfCore 463, SarfQuiz 798 (1 known), the app 804, JS smoke 573 / 573, every
+fixture up to date. 38 tips.
 
 ## Wave 5
 

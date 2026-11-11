@@ -29,7 +29,7 @@ thing that was still true went. Do not rebuild them.
 ## Working here
 
 ```bash
-cd web-prototype && node test/smoke.mjs     # 566 assertions; the first 112 are engine parity
+cd web-prototype && node test/smoke.mjs     # 573 assertions; the first 112 are engine parity
 ```
 
 **Run the app** with the `sarf-quiz-web` config in `.claude/launch.json`

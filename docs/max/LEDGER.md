@@ -85,6 +85,9 @@ Your decisions. Every agent brief carries these.
 | D69 | A row whose readings span two tenses shows one tip of its own, and the six one-tense tips stay off it: "These letters spell a word in another tense too, so this row takes what BOTH readings need.", with أُكْتِبَ · لَنْ أُكْتِبَ. In Swift and the JS. | 2026-11-11 |
 | D70 | `malum-prefix-is-fatha` shows only on Forms I and V–X. Forms II–IV get a tip of their own: "In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last letter tells them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.", with يُكْتِبُ · يُكْتَبُ. In Swift and the JS. | 2026-11-11 |
 | D71 | The short answer sheet stays as built: the verdict, the note, Full table and Continue; the readings wait for the tall sheet with the explanation (sheet-heights choice 2). | 2026-11-11 |
+| D72 | The two-tense test stays read off the card's Tense row, and the 4 cells where it differs from the exact test (بِعْنَ, زِدْنَ: their Voice row shows the two-tense tip, not `voice-collapses-in-writing`) are an accepted trade-off named in the code. No new field on `AxisRow`. | 2026-11-11 |
+| D73 | The Forms II–IV tip also shows on the reverse mistake, a majhūl II–IV muḍāriʿ answered maʿlūm, leading `majhul-mudari-shows-twice`. | 2026-11-11 |
+| D74 | `malum-madi-opens-on-a-fatha` shows only on Forms I–VI. Forms VII–X get a tip of their own: "In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.", with اِكْتَتَبَ · اُكْتُتِبَ. In Swift and the JS. | 2026-11-11 |
 
 ## Choices
 
@@ -227,8 +230,12 @@ Your decisions. Every agent brief carries these.
 | 135 | fix round | The Arabic keyboard check is `QuizType.needsArabicKeyboard(installedKeyboardLanguages:)` and its sheet `QuizArabicKeyboardSheet`, both in `Features/Quiz`; Same setup again and Drill these again check too | Practice's own check and sheet, with no check on a replay | yes — Practice, Results | `QuizType+ArabicKeyboard.swift`, `QuizArabicKeyboardSheet.swift` | |
 | 136 | fix round | A drill's title has one home, `DrillPreset.term` in the SarfQuiz glossary | Home's wording file, with Results writing it again | yes — Home, Results' setup label | `QuizTerms.swift` | |
 | 137 | two-tense-rows | The parse dump gains a sixth plan, placed last: Form IV's past and present, both voices, rafʿ and naṣb, so the twin compares D56's rows (6 of its 200 cards) | no new plan, and no twin check of a D56 row | yes — `parse-questions.json`, the twin | `dump-parse-questions.mjs` (`PLANS`) | |
+| 138 | tips-2 | A row counts as two-tense when it takes more than one chip and the card's Tense row takes another tense, read off that Tense row; a card with no Tense row counts as one tense (4 cells of 50,978 differ from the exact test: بِعْنَ, زِدْنَ) | a field on `AxisRow` saying which chips another tense added | yes — `tenseRowWanted` in `tips.json` | `readingsSpanTwoTenses` (`tips.js`, `TipTrigger.swift`) | |
+| 139 | tips-2 | D69's tip is three tips with the same words, one per row type (Voice, Iʿrāb, doer), because a tip has one category | one tip with a list of categories | yes — `tips.json`'s table | `tips.js`, `Tip+All.swift` | |
+| 140 | tips-2 | The form lists are written out: `malum-prefix-is-fatha` on I and V–X, `forms-ii-to-iv-damma-in-both-voices` on II, III and IV, placed after it | "not II–IV" | yes — `tips.json` | `drawnInForms(_:_:)`, both tip tables | |
+| 141 | tips-2 | The tips dump gets a seventh plan (Form IV's past and present, both voices, rafʿ and naṣb, sound and doubled), and its dedupe counts the form and the Tense row | no plan, so no two-tense Voice or Iʿrāb line reaches the twin | yes — `tips.json`, the twin | `dump-tips.mjs` | |
 
 **On their cards, built on by nothing:** prep-engines 1 · prep-app 6 · prep-design 13 · r3a 4 · r3 6 · r2 10 · r5 12 ·
 s4-1 17 · s8a 17 · d3-0 16 · d3a 16 · d3b 25 · d3c 28 · r4 13 · r6 15 · r2-d5 6 · s2-2-2-3 8 · s3-1 3 · s3-2 3 · s3-3 6 · s4-8 8 · s4-11 12 · s5-1 10 · s7-1-7-3 7 · skeleton-builders 3 · skeleton-run 3 · s4-2 6 · s4-3 12 · s4-4 9 · s4-5 10 · s4-6-4-7 14 · skeleton-cover 1 · s5-2-5-3 11 · r3b 6 · s2-d13 6 · tidy-2 9 · s4-9 13 ·
 s5-4-5-5 26 · s4-10 12 · s7-2 8 · s6-1 9 · parse-fixes 10 · derived-fixes 13 · tip-fix 9 · s4-12-4-13 11 · s8b 17 ·
-tense-row 3 · s6-2-6-3 15 · s5-6 8 · s7-4-7-5 12 · tidy-3 8 · two-tense-rows 2 · sheet-heights 9 · tidy-4 5.
+tense-row 3 · s6-2-6-3 15 · s5-6 8 · s7-4-7-5 12 · tidy-3 8 · two-tense-rows 2 · sheet-heights 9 · tidy-4 5 · tips-2 4.

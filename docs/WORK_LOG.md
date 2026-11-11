@@ -16,8 +16,10 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 - **A short simulator check** found the sheet working in Paper and Night. It also found five transitive forms whose
   passive reads wrong in English ("he was appeared"), which is lexicon content.
 - **You answered four more** here (ledger D68–D71): the five forms stay as they are; a two-tense row gets a tip of its
-  own; the prefix tip is limited to Forms I and V–X, with a new tip for II–IV; the short sheet stays as built. The two
-  tips are running as one small unit.
+  own; the prefix tip is limited to Forms I and V–X, with a new tip for II–IV; the short sheet stays as built.
+- **Merged `tips-2`:** those two tips, in Swift and the JS (38 tips now; JS 573, SarfQuiz 798). Its writer found a
+  third false tip (a Form VII–X past opens on a kasra, not a fatḥa). You answered its three questions here (D72–D74),
+  and the follow-up is running on the same branch.
 - **Doc edits:** the design-system spec's `ParseAxes` row, the smoke count (566).
 
 ## 2026-11-10 (night) — Wave 4: every screen built, then one thorough pass

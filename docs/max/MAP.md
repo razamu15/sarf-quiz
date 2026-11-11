@@ -203,9 +203,9 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 **Tips/**
 
 - `Confusion.swift` · 75 — One wrong verdict as the tips read it: what was given, against what was wanted.
-- `Tip+All.swift` · 348 — The recognition tips, one row each: the category, the trigger, and the rule in English with its Arabic example.
+- `Tip+All.swift` · 377 — The recognition tips, one row each: the category, the trigger, and the rule in English with its Arabic example.
 - `Tip.swift` · 69 — One recognition tip: the rule behind a wrong answer, in a sentence or two, and the confusion it answers.
-- `TipTrigger.swift` · 170 — When a tip is shown: one test of a wrong verdict, held in the table as a value.
+- `TipTrigger.swift` · 207 — When a tip is shown: one test of a wrong verdict, held in the table as a value.
 
 ## Awzan — the app
 
@@ -626,10 +626,12 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `SubmissionTests.swift` · 27 — What the quiz run hands grade(): the picks as sets, so the order of taps is not part of them.
 - `SystemRandomNumberGeneratorTests.swift` · 24 — The app's random source: the system's generator is one, and the standard shuffles take it.
 - `TermsTests.swift` · 205 — The names the screens label things with. Each is typed out here from the design, the spec or glossary.js, so a changed word shows.
-- `TipParityTests.swift` · 310 — The tip table and the tips it picks (Fixtures/tips.json) are the JS's, row for row and answer for answer.
+- `TipParityTests.swift` · 318 — The tip table and the tips it picks (Fixtures/tips.json) are the JS's, row for row and answer for answer.
+- `TipPrefixVowelTests.swift` · 89 — A maʿrūf muḍāriʿ answered majhūl: the prefix's fatḥa in Forms I and V–X, the vowel before the last in II–IV.
 - `TipSweepTests.swift` · 243 — Every builder's questions answered wrong, part right included, as smoke.mjs does: each gets a tip, a right one none.
-- `TipTests.swift` · 262 — The tip table's shape, and the two tips the answer sheet shows for an answer.
-- `TipTriggerTests.swift` · 246 — Each kind of trigger, firing and silent, on a wrong verdict of a real word.
+- `TipTests.swift` · 275 — The tip table's shape, and the two tips the answer sheet shows for an answer.
+- `TipTriggerTests.swift` · 322 — Each kind of trigger, firing and silent, on a wrong verdict of a real word.
+- `TipTwoTenseRowTests.swift` · 119 — The tips on a row whose readings span two tenses: its own tip, and none that gives one tense's reason.
 - `WordPoolDrawTests.swift` · 154 — The draw: a real cell of the pool, meeting every requirement it was asked for, the same for the same seed.
 - `WordPoolTests.swift` · 84 — A pool as the walk will hand it out: its plan, its verbs, what it holds, its service and how many words.
 - `WordPoolWalkTests.swift` · 151 — The walk: which verbs a plan admits, how many real words they make, and which values those words take.
@@ -789,4 +791,4 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `VerdictMarkTests.swift` · 19 — The ✓ and ✕: which symbol each draws, in which colour, and what VoiceOver says.
 - `WeakestCategoryTests.swift` · 92 — The weakest category: the lowest accuracy among the categories with enough answers, compared exactly.
 
-*654 files.*
+*656 files.*
