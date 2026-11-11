@@ -2502,6 +2502,64 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
     'a word both manṣūb and majzūm picked majzūm, marfūʿ and mabnī gets no tip for a wrong state beside the right ones');
 }
 
+/**
+ * The tips one row of a card gets, picked as given and every other row right,
+ * as their ids joined.
+ *
+ * Used by: the two-tense tip and prefix tip checks below.
+ */
+const rowTips = (q, axis, picks) => {
+  const right = Object.fromEntries(q.response.axes.map(
+    (r) => [r.axis, r.select === 'one' ? r.correct.slice(0, 1) : [...r.correct]]));
+  const part = grade(q, { ...right, [axis]: picks }).parts.find((p) => p.axis === axis);
+  return tipsFor(q, part).map((t) => t.id).join();
+};
+
+// A row whose readings span two tenses gets a tip of its own, and the six tips
+// that give one tense's reason stay off it. أُكْتِبَ (كتب IV) is past majhūl هُوَ
+// and present maʿlūm manṣūb أَنَا, so its Voice, Iʿrāb and doer rows each take
+// both readings' values. تَعَلَّمُوا (علم V) is past and command, both maʿlūm, so
+// its Voice row takes maʿlūm alone and keeps the one-tense tip.
+{
+  const formIv = poolOf({
+    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'],
+    moods: ['raf', 'nasb'], forms: ['IV'], types: ['salim'],
+  });
+  const cardOf = (pool, root, formId, tense, voice, mood, slot) => {
+    const spec = { root, formId, tense, voice, mood };
+    return parseQuestion({ ...pool, draw: () => ({ spec, slot, word: conjugateSpec(spec, slot) }) }, relevance(pool).live);
+  };
+  const past = cardOf(formIv, kataba, 'IV', 'madi', 'majhul', null, '3ms');
+  const present = cardOf(formIv, kataba, 'IV', 'mudari', 'malum', 'nasb', '1s');
+  const twoTenseTips = TIPS.filter((t) => t.id.startsWith('two-tense-'));
+  check(past.prompt.text === 'أُكْتِبَ' && present.prompt.text === 'أُكْتِبَ'
+    && twoTenseTips.map((t) => `${t.id}:${t.category}`).join()
+      === 'two-tense-voice-row-takes-both:voice,two-tense-doer-row-takes-both:doer,two-tense-irab-row-takes-both:mood'
+    && twoTenseTips.every((t) => t.en === 'These letters spell a word in another tense too, so this row takes what BOTH readings need.'
+      && t.ar === 'أُكْتِبَ · لَنْ أُكْتِبَ'),
+  'a two-tense tip for each row that names every reading, Voice, doer and Iʿrāb, in the same words');
+  check(rowTips(past, 'voice', ['majhul']) === 'two-tense-voice-row-takes-both'
+    && rowTips(past, 'voice', ['malum']) === 'two-tense-voice-row-takes-both,majhul-madi-first-and-last'
+    && rowTips(present, 'voice', ['malum']) === 'two-tense-voice-row-takes-both',
+  'أُكْتِبَ\'s Voice row gets its two-tense tip, and no tip of a maʿlūm māḍī, a majhūl muḍāriʿ or an idghām');
+  check(rowTips(past, 'mood', ['nasb']) === 'two-tense-irab-row-takes-both'
+    && rowTips(present, 'mood', ['mabni']) === 'two-tense-irab-row-takes-both'
+    && rowTips(past, 'mood', ['nasb', 'mabni', 'raf']) === 'two-tense-irab-row-takes-both,raf-keeps-the-nun',
+  'its Iʿrāb row gets its two-tense tip, and no tip saying it is mabnī alone or one ending among several');
+  check(rowTips(past, 'doer', ['3ms']) === 'two-tense-doer-row-takes-both,select-every-matching-pronoun,read-both-ends-of-the-word',
+    'its doer row gets its two-tense tip first, then the doer tips');
+  const fiveAndCommand = poolOf({
+    quizType: 'identify', tenses: ['madi', 'amr'], voices: ['malum', 'majhul'], moods: ['raf'], forms: ['V'],
+    types: ['salim'],
+  });
+  const taallamu = cardOf(fiveAndCommand, byRoot('علم'), 'V', 'madi', 'malum', null, '3mp');
+  check(taallamu.prompt.text === 'تَعَلَّمُوا'
+    && taallamu.response.axes.find((r) => r.axis === 'tense').correct.join() === 'madi,amr'
+    && rowTips(taallamu, 'voice', ['majhul']) === 'malum-madi-opens-on-a-fatha'
+    && rowTips(taallamu, 'doer', ['3ms']).startsWith('two-tense-doer-row-takes-both,'),
+  'تَعَلَّمُوا\'s Voice row takes maʿlūm alone, both readings agreeing, so it keeps the tip of a maʿlūm māḍī');
+}
+
 // ---------------------------------------------------------------------------
 // The parse card's three load-bearing invariants — 🔒 D-72, D-74, D-77, D-78.
 //

@@ -56,6 +56,29 @@ const touches = (answer, slots) =>
 const DUAL_SLOTS = ['3md', '3fd', '2md', '2fd'];
 const FEM_PLURAL_SLOTS = ['3fp', '2fp'];
 
+/**
+ * A parse row whose right chips come from readings in two tenses: it takes more
+ * than one chip, and the card's Tense row takes another tense besides the word's
+ * own. أُكْتِبَ is past majhūl هُوَ and present maʿlūm manṣūb أَنَا, so its Voice
+ * row takes both voices, its Iʿrāb row mabnī and manṣūb, its doer row هُوَ and أَنَا.
+ *
+ * The Tense row's right chips are the tenses whose charts in the pool spell the
+ * word, the same readings the other rows' right chips come from.
+ *
+ * CHOICE: the row must take more than one chip. تَعَلَّمُوا is past and command,
+ * both maʿlūm, so its Voice row takes maʿlūm alone and the one-tense tips are
+ * true of it.
+ *
+ * Used by: the three two-tense tips, and the six one-tense tips kept off such a row.
+ */
+const readingsSpanTwoTenses = (q, a) => {
+  if (q.response.mode !== 'parse') throw new Error(`tips: ${q.category} is not a parse card, so it has no Tense row`);
+  const tenseRow = q.response.axes.find((r) => r.axis === 'tense');
+  // A card with no Tense row is drawn from one tense, so no other tense spells its word.
+  if (!tenseRow) return false;
+  return a.expected.length > 1 && tenseRow.correct.some((t) => t !== q.identity.tense);
+};
+
 export const TIPS = [
   // -- tense ----------------------------------------------------------------
   {
@@ -77,12 +100,21 @@ export const TIPS = [
   },
 
   // -- voice ----------------------------------------------------------------
-  // FUTURE FIX, two-tense tips: a word spelt alike in two tenses gets one tense's reason.
-  // أُكْتِبَ is past majhūl and present maʿlūm: drawn as the past and picked majhūl, it is told
-  // a maʿlūm māḍī opens on a fatḥa, and the last row here blames an idghām or a dropped ʿayn.
+  // CHOICE: each two-tense tip leads its row's tips, since a second reading is
+  // what the row's chips turn on.
+  {
+    id: 'two-tense-voice-row-takes-both', category: 'voice',
+    when: (q, a) => readingsSpanTwoTenses(q, a),
+    en: 'These letters spell a word in another tense too, so this row takes what BOTH readings need.',
+    ar: 'أُكْتِبَ · لَنْ أُكْتِبَ',
+  },
+  // This one, malum-madi-opens-on-a-fatha and voice-collapses-in-writing give one
+  // tense's reason, so they stay off a two-tense row: أُكْتِبَ's maʿlūm reading is
+  // the present, and its majhūl reading the past.
   {
     id: 'majhul-mudari-shows-twice', category: 'voice',
-    when: (q, a) => q.identity.tense === 'mudari' && wanted(a, 'majhul') && picked(a, 'malum'),
+    when: (q, a) => !readingsSpanTwoTenses(q, a)
+      && q.identity.tense === 'mudari' && wanted(a, 'majhul') && picked(a, 'malum'),
     en: 'A majhūl muḍāriʿ marks itself twice — a ḍamma on the أ ن ي ت prefix, and a fatḥa on the letter before the last. Check both ends of the word, not just one.',
     ar: 'يُكْتَبُ · يَكْتُبُ',
   },
@@ -94,7 +126,8 @@ export const TIPS = [
   },
   {
     id: 'malum-madi-opens-on-a-fatha', category: 'voice',
-    when: (q, a) => q.identity.tense === 'madi' && wanted(a, 'malum') && picked(a, 'majhul'),
+    when: (q, a) => !readingsSpanTwoTenses(q, a)
+      && q.identity.tense === 'madi' && wanted(a, 'malum') && picked(a, 'majhul'),
     en: 'A maʿlūm māḍī opens on a fatḥa. The majhūl’s ḍamma-then-kasra shows on the very first letter, so this one is decided before the ending.',
     ar: 'كَتَبَ · كُتِبَ',
   },
@@ -106,11 +139,17 @@ export const TIPS = [
   },
   {
     id: 'voice-collapses-in-writing', category: 'voice',
-    when: (q, a) => a.expected.length > 1,
+    when: (q, a) => !readingsSpanTwoTenses(q, a) && a.expected.length > 1,
     en: 'This word is written the same in both voices, so both answers are right and both had to be selected. It happens where the vowel that would tell them apart has been swallowed — by an idghām, or by a dropped ʿayn.',
   },
 
   // -- doer -----------------------------------------------------------------
+  {
+    id: 'two-tense-doer-row-takes-both', category: 'doer',
+    when: (q, a) => readingsSpanTwoTenses(q, a),
+    en: 'These letters spell a word in another tense too, so this row takes what BOTH readings need.',
+    ar: 'أُكْتِبَ · لَنْ أُكْتِبَ',
+  },
   {
     id: 'taa-serves-hiya-and-anta', category: 'doer',
     when: (q, a) => confused(a, '3fs', '2ms'),
@@ -143,9 +182,12 @@ export const TIPS = [
   },
 
   // -- mood (iʿrāb) ---------------------------------------------------------
-  // FUTURE FIX, two-tense tips: أُكْتِبَ's row wants mabnī for its past and manṣūb for its
-  // present, but one-ending-one-irab says mabnī is always picked alone, and mabni-takes-no-irab
-  // and select-every-matching-irab give one tense's reason.
+  {
+    id: 'two-tense-irab-row-takes-both', category: 'mood',
+    when: (q, a) => readingsSpanTwoTenses(q, a),
+    en: 'These letters spell a word in another tense too, so this row takes what BOTH readings need.',
+    ar: 'أُكْتِبَ · لَنْ أُكْتِبَ',
+  },
   {
     id: 'lam-is-jussive-in-form-past-in-meaning', category: 'mood',
     when: (q, a) => wanted(a, 'jazm'),
@@ -171,9 +213,11 @@ export const TIPS = [
   // NEW WITH D-75's mabnī chip. Four cells in ten take no iʿrāb at all, and
   // until the parse card the iʿrāb question could not be asked about any of
   // them — so neither confusion below had anywhere to fire.
+  // This one, and the two part-right tips below, stay off a two-tense row:
+  // أُكْتِبَ's row wants mabnī for its past and manṣūb for its present.
   {
     id: 'mabni-takes-no-irab', category: 'mood',
-    when: (q, a) => wanted(a, 'mabni') && !picked(a, 'mabni'),
+    when: (q, a) => !readingsSpanTwoTenses(q, a) && wanted(a, 'mabni') && !picked(a, 'mabni'),
     en: 'This word is mabnī: its ending is fixed and no particle in front of it can change it. Only the muḍāriʿ is muʿrab — a māḍī and an amr never are — so before choosing between rafʿ, naṣb and jazm, check that the word can be inflected at all.',
     ar: 'نَصَرَ · اُنْصُرْ',
   },
@@ -200,7 +244,8 @@ export const TIPS = [
     // states, so it fires only where the one mistake is the state beside them.
     // CHOICE: one row, which also covers a state picked beside mabnī, in its
     // last sentence.
-    when: (q, a) => a.expected.every((k) => picked(a, k)) && a.given.length > a.expected.length,
+    when: (q, a) => !readingsSpanTwoTenses(q, a)
+      && a.expected.every((k) => picked(a, k)) && a.given.length > a.expected.length,
     en: 'An ending names ONE iʿrāb, unless the sign that tells two apart cannot show on it — as when the nūn drops in both naṣb and jazm. Pick only the states the ending can be. Mabnī means none of them, so it is always picked alone.',
     ar: 'يَكْتُبُ · لَنْ يَكْتُبَ · لَمْ يَكْتُبْ',
   },
@@ -208,7 +253,7 @@ export const TIPS = [
     id: 'select-every-matching-irab', category: 'mood',
     // CHOICE: the doer row's test, so this also fires on one wrong state picked
     // for a word with two, where two other tips fire first.
-    when: (q, a) => a.expected.length > 1 && a.given.length < a.expected.length,
+    when: (q, a) => !readingsSpanTwoTenses(q, a) && a.expected.length > 1 && a.given.length < a.expected.length,
     en: 'This ending is the same in more than one iʿrāb, so every state it can be is right and each had to be selected. It happens where the sign that would tell them apart cannot show — a nūn dropped in naṣb and jazm alike, an alif that takes no fatḥa, or a doubled letter that cannot rest on a sukūn.',
     ar: 'يَنْسَى · لَنْ يَنْسَى',
   },
