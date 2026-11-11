@@ -12,8 +12,8 @@ import SwiftUI
 ///     one    Tense                  a tap picks, no box
 ///     many   Who the doer can be    ☐ he هُوَ   ☑ she هِيَ   and Check
 ///
-/// Used by: Chip's answer role, AnswerOptionButton and ParseRow, which draw the tick
-/// box and tell VoiceOver from it; QuizModel.AnswerArea.choice and ShownParseRow,
+/// Used by: Chip's answer role and AnswerOptionButton, which draw the tick box and
+/// tell VoiceOver from it; QuizModel.AnswerArea.choice and ShownParseRow,
 /// which map a question's SelectionRule onto it; AnswerPickingTests.
 public enum AnswerPicking: CaseIterable, Sendable {
     /// One answer: a tap answers, or replaces the pick in a parse row.

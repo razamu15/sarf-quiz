@@ -28,9 +28,9 @@ public enum AnswerSurface: CaseIterable, Sendable {
 /// `missed`, and هُوَ is `rest`.
 ///
 /// Used by: AnswerOptionButton and the answering Chip (through ChipRole), which draw
-/// it; ParseChip, which works it out for a parse row's chip; TickBox, AnswerPicking
-/// and AnswerCrossFade, which read it; QuizModel.answerArea, which works it out
-/// for each option and chip; and the gallery's AnswerStateSwatch.
+/// it; TickBox, AnswerPicking and AnswerCrossFade, which read it;
+/// QuizModel.answerArea, which works it out for each option and chip; and the
+/// gallery's AnswerStateSwatch.
 public enum AnswerState: CaseIterable, Sendable {
     // CHOICE: the state with nothing done to it is `untouched`, not `none`, so it can
     // never be read as `Optional.none`.
@@ -52,8 +52,7 @@ public enum AnswerState: CaseIterable, Sendable {
 
     /// The state before grading.
     ///
-    /// Used by: ParseChip, for its state; QuizModel.answerArea, for each answer
-    /// before Check; AnswerStateTests.
+    /// Used by: QuizModel.answerArea, for each answer before Check; AnswerStateTests.
     public static func ungraded(isPicked: Bool) -> AnswerState {
         isPicked ? .picked : .untouched
     }

@@ -14,7 +14,7 @@ import Testing
 /// Used by: every test that checks what a view draws. The design system's:
 /// AnswerDiffTests, AnswerOptionButtonTests, AnswerSheetTests, AxisGroupTests,
 /// ChartScopeTests, ChipTests, DrillCardTests, ListGroupTests, ListRowTests,
-/// ParadigmGridTests, ParseAxesTests, PillTests, PromptCardTests, QuizBarTests,
+/// ParadigmGridTests, PillTests, PromptCardTests, QuizBarTests,
 /// QuoteTests, RunningTextTests, ScreenTitleTests, SectionLabelTests,
 /// SegmentedRowTests, SetupBarTests, StatStripTests, TickBoxTests and
 /// TypedAnswerFieldTests. The Quiz screen's: QuizPromptSectionTests. And

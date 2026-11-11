@@ -9,7 +9,7 @@ import SwiftUI
 /// optional. They are kept as separate parts so each can be isolated from the
 /// others (see BidiText).
 ///
-/// Used by: Chip, ParseChip and ChartScopeChip, which take one; QuizModel.ShownChip,
+/// Used by: Chip and ChartScopeChip, which take one; QuizModel.ShownChip,
 /// for the parse card's chips; Tables' FormChipsSection; Practice's PracticeChip
 /// and the sections that make its chips.
 public struct ChipLabel: Equatable, Sendable {
@@ -36,8 +36,8 @@ public struct ChipLabel: Equatable, Sendable {
 /// Its slots always run numeral, English, Arabic, left to right; an answer adds a
 /// tick box before them and its verdict after them.
 ///
-/// Used by: Tables' FormChipsSection, ParseAxes, QuizParseAnswers, ChartScope, the
-/// gallery's benches, and ChipTests.
+/// Used by: Tables' FormChipsSection, QuizParseAnswers, ChartScope, the gallery's
+/// benches, and ChipTests.
 public struct Chip: View {
     private let label: ChipLabel
     private let role: ChipRole

@@ -1,17 +1,17 @@
-// The gallery's pages for the answer components: options, chips and axis groups, the parse card, the typed answer.
+// The gallery's pages for the answer components: options, chips and axis groups, the typed answer.
 
 import SwiftUI
 
-/// Every answer component in every state, on five gallery pages, each packed to fit
+/// Every answer component in every state, on four gallery pages, each packed to fit
 /// one screen so a screenshot shows all of it. The words are the design previews'.
 ///
-/// CHOICE: five pages, not one, because the options alone fill a screen and a
+/// CHOICE: four pages, not one, because the options alone fill a screen and a
 /// screenshot does not scroll. Their ids are `answer-options`,
-/// `answer-options-arabic`, `answer-chips`, `parse-axes` and `typed-answer`;
-/// AnswerBenchTests pins them.
+/// `answer-options-arabic`, `answer-chips` and `typed-answer`; AnswerBenchTests pins
+/// them.
 ///
-/// Used by: DesignSystemGallery, as those five benches; the previews of
-/// AnswerOptionButton, ParseAxes and TypedAnswerField, for their samples.
+/// Used by: DesignSystemGallery, as those four benches; the previews of
+/// AnswerOptionButton and TypedAnswerField, for their samples.
 enum AnswerBench {
     // MARK: - Options
 
@@ -113,56 +113,6 @@ enum AnswerBench {
                 }
             }
         }
-    }
-
-    // MARK: - The parse card
-
-    /// تَنْصُرُ's card before Check, with Form I, present, marfūʿ and she picked.
-    ///
-    /// Used by: the parse-axes page.
-    @MainActor static var parseCard: some View {
-        ParseAxes(parseRows(picks: ["I", "present", "marfu", "she"]))
-    }
-
-    /// تَنْصُرُ's five rows, from the design's ParseAxes preview. `picks` names the
-    /// chips picked so far: `I`, `present`, `marfu`, `she`.
-    ///
-    /// Used by: `parseCard`, and ParseAxes' previews.
-    @MainActor static func parseRows(picks: Set<String>) -> [ParseRow] {
-        func chips(_ labels: [(String, ChipLabel)]) -> [ParseChip] {
-            labels.map { id, label in ParseChip(label, isPicked: picks.contains(id)) {} }
-        }
-        let manyNote = "select all that apply"
-        return [
-            ParseRow("Form", note: nil, level: .top, picking: .one, chips: chips([
-                ("I", ChipLabel(numeral: "I", arabic: "مُجَرَّد")),
-                ("III", ChipLabel(numeral: "III", arabic: "فَاعَلَ")),
-                ("VIII", ChipLabel(numeral: "VIII", arabic: "اِفْتَعَلَ")),
-                ("X", ChipLabel(numeral: "X", arabic: "اِسْتَفْعَلَ")),
-            ])),
-            ParseRow("Tense", note: nil, level: .top, picking: .one, chips: chips([
-                ("past", ChipLabel(english: "past", arabic: "مَاضٍ")),
-                ("present", ChipLabel(english: "present", arabic: "مُضَارِع")),
-                ("command", ChipLabel(english: "command", arabic: "أَمْر")),
-            ])),
-            ParseRow("Iʿrāb", note: manyNote, level: .under, picking: .many, chips: chips([
-                ("marfu", ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع")),
-                ("mansub", ChipLabel(english: "manṣūb", arabic: "مَنْصُوب")),
-                ("majzum", ChipLabel(english: "majzūm", arabic: "مَجْزُوم")),
-                ("mabni", ChipLabel(english: "mabnī — no iʿrāb", arabic: "مَبْنِيّ")),
-            ])),
-            ParseRow("Voice", note: manyNote, level: .top, picking: .many, chips: chips([
-                ("malum", ChipLabel(english: "maʿrūf", arabic: "مَعْلُوم")),
-                ("majhul", ChipLabel(english: "majhūl", arabic: "مَجْهُول")),
-            ])),
-            ParseRow("Who the doer can be", note: manyNote, level: .top, picking: .many, chips: chips([
-                ("he", ChipLabel(english: "he", arabic: "هُوَ")),
-                ("she", ChipLabel(english: "she", arabic: "هِيَ")),
-                ("you-m", ChipLabel(english: "you (m)", arabic: "أَنْتَ")),
-                ("you-f", ChipLabel(english: "you (f)", arabic: "أَنْتِ")),
-                ("we", ChipLabel(english: "we", arabic: "نَحْنُ")),
-            ])),
-        ]
     }
 
     // MARK: - The typed answer

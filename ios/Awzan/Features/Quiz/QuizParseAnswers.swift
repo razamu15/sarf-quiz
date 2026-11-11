@@ -7,8 +7,7 @@ import SwiftUI
 // ✓, as the spec collapses it, not the design's one Arabic line shared by every right
 // row. The owner has not picked between the two.
 // CHOICE: the rows are drawn from AxisStack, AxisGroup and Chip, before Check and
-// after it alike, in the look the model gives each chip. ParseAxes takes only picked
-// or not, so it can't draw the graded card.
+// after it alike, in the look the model gives each chip.
 /// The parse card's answer area: one labelled row of chips per axis, Iʿrāb under
 /// Tense behind a rule, in the shape Practice's chart scope has. Before Check a
 /// `many` row shows its tick boxes. Once checked, each row's label takes its ✓ or
