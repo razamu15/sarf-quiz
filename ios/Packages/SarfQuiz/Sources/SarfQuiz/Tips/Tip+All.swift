@@ -75,16 +75,25 @@ extension Tip {
                 together, so either one confirms it.
                 """,
             arabicExample: "كُتِبَ · كَتَبَ"),
-        // FUTURE FIX, kasra-opening pasts: a maʿrūf māḍī in Forms VII–X opens on a kasra (اِكْتَتَبَ,
-        // اِسْتَكْتَبَ), so this is false there. It should keep to Forms I–VI.
+        // The forms whose maʿrūf māḍī opens on a fatḥa: كَتَبَ · أَكْتَبَ · تَكَاتَبَ.
         Tip(
             id: "malum-madi-opens-on-a-fatha", category: .voice,
-            trigger: .readingsInOneTense(.pickedOnTense(.madi, picked: .voice(.majhul), wanted: .voice(.malum))),
+            trigger: .readingsInOneTense(.drawnInForms(
+                [.i, .ii, .iii, .iv, .v, .vi],
+                .pickedOnTense(.madi, picked: .voice(.majhul), wanted: .voice(.malum)))),
             english: """
                 A maʿlūm māḍī opens on a fatḥa. The majhūl’s ḍamma-then-kasra shows on the very first letter, so \
                 this one is decided before the ending.
                 """,
             arabicExample: "كَتَبَ · كُتِبَ"),
+        // The forms whose maʿrūf māḍī opens on a kasra: اِكْتَتَبَ · اِسْتَكْتَبَ.
+        Tip(
+            id: "forms-vii-to-x-past-opens-on-a-kasra", category: .voice,
+            trigger: .readingsInOneTense(.drawnInForms(
+                [.vii, .viii, .ix, .x],
+                .pickedOnTense(.madi, picked: .voice(.majhul), wanted: .voice(.malum)))),
+            english: "In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.",
+            arabicExample: "اِكْتَتَبَ · اُكْتُتِبَ"),
         // The forms whose maʿrūf muḍāriʿ opens on a fatḥa: يَكْتُبُ · يَتَفَعَّلُ · يَسْتَفْعِلُ.
         Tip(
             id: "malum-prefix-is-fatha", category: .voice,
