@@ -44,13 +44,28 @@ struct QuizPeekModel {
         guard let citation = conjugation.citation(root, form: form) else {
             preconditionFailure("the peek's verb \(root.key) \(form) has a past and a present to be named by")
         }
+        guard let drawnSlot = chart.wordSpec.slot, let drawnWord = words[drawnSlot] else {
+            preconditionFailure("the peek's word sits in a cell of its chart: \(root.key) \(form) \(chart.shape)")
+        }
         self.citation = citation
         chartLabel = chart.label
         layout = Self.layout(of: chart.shape.tense)
         cells = chart.shape.tense.slots.map { slot in
             // A slot the chart has no word for keeps nil, and the grid draws a dash.
-            ParadigmGridCell(pronoun: slot.term.arabic, word: words[slot], isHit: chart.outlinedSlots.contains(slot))
+            ParadigmGridCell(pronoun: slot.term.arabic, word: words[slot],
+                             isHit: Self.isHit(slot, outlining: chart.outlinedSlots, words: words, drawnWord: drawnWord))
         }
+    }
+
+    /// Whether a cell is outlined: its slot is one the question grades right, and it
+    /// spells the word met. A doer row also grades right another tense's pronoun,
+    /// which this chart spells otherwise: تَكَاتَبُوا is the command's أَنْتُمْ too, and
+    /// the past's أَنْتُمْ is تَكَاتَبْتُمْ.
+    ///
+    /// Used by: init.
+    private static func isHit(_ slot: PronounSlot, outlining outlinedSlots: Set<PronounSlot>,
+                              words: [PronounSlot: String], drawnWord: String) -> Bool {
+        outlinedSlots.contains(slot) && words[slot] == drawnWord
     }
 
     /// The grid's shape for a tense: the command has only "you".

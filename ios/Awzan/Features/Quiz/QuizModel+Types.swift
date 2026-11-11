@@ -224,6 +224,7 @@ extension QuizModel {
         let wordSpec: WordSpec
         let shape: ChartShape
         /// Every slot the card grades right for this spelling, or the word's own slot.
+        /// The peek outlines those of them whose cell in this chart spells the word.
         let outlinedSlots: Set<PronounSlot>
 
         /// The chart in words, after the citation in the peek's head:

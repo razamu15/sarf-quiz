@@ -35,6 +35,16 @@ struct QuizPeekModelTests {
         #expect(peek.cells.filter(\.isHit).map(\.word) == ["تَنْصُرُ", "تَنْصُرُ"])
     }
 
+    /// A doer row can grade right another tense's pronoun that spells the word: تَكَاتَبُوا
+    /// is past هُمْ and command أَنْتُمْ. Handed such a slot, the peek outlines only the
+    /// cells of its chart that spell the word met: نَصَرُوا's هُمْ, not أَنْتُمْ, which the
+    /// past spells نَصَرْتُمْ.
+    @Test func aRightDoerOfAnotherTenseIsNotOutlinedHere() throws {
+        let peek = try peek(.madiMalum, at: .p3mp, outlined: [.p3mp, .p2mp])
+        #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["هُمْ"])
+        #expect(peek.cells.filter(\.isHit).map(\.word) == ["نَصَرُوا"])
+    }
+
     /// Every word is the chart's own, slot by slot.
     @Test func eachCellIsTheChartsWord() throws {
         let (lexicon, conjugation) = try Self.bundled.get()
