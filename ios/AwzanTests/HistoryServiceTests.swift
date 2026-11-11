@@ -229,6 +229,35 @@ struct HistoryServiceTests {
         #expect(try savedCounts() == [0, 0, 0])
     }
 
+    /// A delete whose save fails changes nothing: the service's context still counts
+    /// every record, so no read after it says the history is gone. The store is
+    /// written, then opened again with saving turned off, so the delete's save throws.
+    @Test func aFailedDeleteIsUndoneInItsContext() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "HistoryServiceTests-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: "history.store")
+        let schema = Schema(versionedSchema: HistorySchemaV1.self)
+        do {
+            let writable = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, url: url))
+            let writer = HistoryService(context: writable.mainContext)
+            let session = try writer.openSession(.custom, plan: HistoryContainer.practicePlan(), startedAt: answeredAt)
+            try writer.record(try SampleAnswers.parseAnswer(at: answeredAt), in: session)
+        }
+        let readOnly = try ModelContainer(
+            for: schema, configurations: ModelConfiguration(schema: schema, url: url, allowsSave: false))
+        let context = readOnly.mainContext
+        let counts = { [try context.fetchCount(FetchDescriptor<SavedSession>()),
+                        try context.fetchCount(FetchDescriptor<SavedAnswer>()),
+                        try context.fetchCount(FetchDescriptor<SavedVerdict>())] }
+        let before = try counts()
+        #expect(before[1] == 1)
+
+        #expect(throws: (any Error).self) { try HistoryService(context: context).deleteAllHistory() }
+        let after = try counts()
+        #expect(after == before)
+    }
+
     /// After a delete, the next session is saved as the first one was.
     @Test func historyIsKeptAgainAfterADelete() throws {
         let first = try history.openSession(.custom, plan: HistoryContainer.practicePlan(), startedAt: answeredAt)

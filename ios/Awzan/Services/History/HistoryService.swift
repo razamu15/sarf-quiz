@@ -65,21 +65,27 @@ import SwiftData
 
     // CHOICE: each type is deleted by its type, though the sessions' cascades would
     // reach the rest, so a row whose link broke can't outlive the delete.
+    // CHOICE: the delete runs in a context of its own, saved or dropped whole, so a
+    // save that fails leaves nothing marked deleted in the shared context, where every
+    // read would find the history gone and the next save would delete it.
     /// Deletes every saved session, answer and verdict. Settings are not touched.
+    /// A delete that fails changes nothing: every read after it still finds what
+    /// is stored.
     ///
     /// Used by: More's Delete my history.
     func deleteAllHistory() throws {
+        let deleting = ModelContext(context.container)
         // CHOICE: deleted record by record. The batch delete, `delete(model:)`, throws
         // on the links between these records.
-        for verdict in try context.fetch(FetchDescriptor<SavedVerdict>()) {
-            context.delete(verdict)
+        for verdict in try deleting.fetch(FetchDescriptor<SavedVerdict>()) {
+            deleting.delete(verdict)
         }
-        for answer in try context.fetch(FetchDescriptor<SavedAnswer>()) {
-            context.delete(answer)
+        for answer in try deleting.fetch(FetchDescriptor<SavedAnswer>()) {
+            deleting.delete(answer)
         }
-        for session in try context.fetch(FetchDescriptor<SavedSession>()) {
-            context.delete(session)
+        for session in try deleting.fetch(FetchDescriptor<SavedSession>()) {
+            deleting.delete(session)
         }
-        try context.save()
+        try deleting.save()
     }
 }

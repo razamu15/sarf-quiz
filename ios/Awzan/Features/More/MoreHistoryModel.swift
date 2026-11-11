@@ -36,10 +36,6 @@ final class MoreHistoryModel {
     ///
     /// Used by: the Your data section, each time it appears; askToDelete.
     func refresh() {
-        // FUTURE FIX, a failed delete: the history service leaves a failed delete's
-        // records marked deleted in its context, so a count after one reads 0 while
-        // every answer is still stored. Until it undoes them, the failure is kept.
-        if case .deleteFailed = storedHistory { return }
         storedHistory = Self.count(by: countStoredAnswers)
     }
 

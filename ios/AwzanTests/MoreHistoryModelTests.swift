@@ -135,25 +135,26 @@ struct MoreHistoryModelTests {
         #expect(model.deleteConfirmation == nil)
     }
 
-    /// A delete whose save fails leaves its records marked deleted in the context,
-    /// so the count reads 0. The row keeps saying the delete failed, never "Nothing
-    /// stored yet", while every answer is still stored.
-    @Test func aFailedDeleteNeverShowsAnEmptyHistory() throws {
+    /// A delete that fails says so on the row. A failed delete leaves the history
+    /// service's context as it was, as this one does, so the next count reads every
+    /// answer still stored, never "Nothing stored yet".
+    @Test func aFailedDeleteSaysSoThenCountsWhatIsStillStored() throws {
         try saveElevenRows()
         let stats = history.stats(try LocalClock.calendar(LocalClock.utc))
         let context = history.context
+        let stored = try stats.storedAnswerCount()
         let model = MoreHistoryModel(countStoredAnswers: stats.storedAnswerCount, deleteAllHistory: {
             for verdict in try context.fetch(FetchDescriptor<SavedVerdict>()) {
                 context.delete(verdict)
             }
+            context.rollback()
             throw StoreFailure()
         })
         model.askToDelete()
         model.confirmDelete()
-        #expect(try stats.storedAnswerCount() == 0)
-        #expect(model.storedHistory == .deleteFailed(reason: "The store is not writable."))
-        model.refresh()
         #expect(model.storedHistory == .deleteFailed(reason: "The store is not writable."))
         #expect(!model.storedHistory.canBeDeleted)
+        model.refresh()
+        #expect(model.storedHistory == .stored(answerCount: stored))
     }
 }
