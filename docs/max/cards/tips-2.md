@@ -120,3 +120,68 @@ parse line gains `tenseRowWanted`, and the seventh plan and the form in the dedu
 - `FUTURE FIX, kasra-opening pasts`, in `tips.js` and `Tip+All.swift` at `malum-madi-opens-on-a-fatha` (*Needs the
   owner* 3).
 - This closes `FUTURE FIX, two-tense tips` from two-tense-rows.
+
+## Follow-up (D72–D74)
+
+*Base `8137ca1`. The owner's answers to Needs the owner 1, 2 and 3 above.*
+
+**What changed:**
+
+- **D72.** I added an `ACCEPTED TRADE-OFF` comment beside `readingsSpanTwoTenses`, in `tips.js` and in
+  `TipTrigger.swift`. It names the 4 cells, بِعْنَ and زِدْنَ. `AxisRow` is unchanged.
+- **D73.** `forms-ii-to-iv-damma-in-both-voices` now fires either way round on a II–IV muḍāriʿ. It comes right after
+  the two-tense tip, so on the reverse mistake it leads `majhul-mudari-shows-twice`, as the two tips the sheet shows.
+  In the dump that is 116 lines.
+- **D74.** `malum-madi-opens-on-a-fatha` now shows only on Forms I–VI. The new `forms-vii-to-x-past-opens-on-a-kasra`
+  has the owner's words. The `FUTURE FIX, kasra-opening pasts` comment is gone.
+  - **Where it can fire:** VIII and X only (12 dump lines). Form VII has 13 roots and none has a passive. Form IX has
+    no roots in the lexicon. So VII and IX never get a Voice row.
+  - **The reverse case:** a majhūl VII–X past answered maʿlūm gets `majhul-madi-first-and-last`. It says "a ḍamma on
+    the first letter and a kasra before the last", which is true in VII–X (اُنْتُظِرَ). It makes no fatḥa argument,
+    so I left it.
+
+**Files:**
+
+- The tip rows changed in `tips.js` and `Tip+All.swift`.
+- `TipTrigger.swift` gains `confusedOnTense(_:_:_:)`.
+- `TipPastOpeningVowelTests` is new: اِنْتَظَرَ, اُنْتُظِرَ and كَتَبَ.
+- `TipPrefixVowelTests` gains يُخْرَجُ, and `TipTriggerTests` and `TipTests` cover the new case.
+- `smoke.mjs` gains 3 checks.
+- `tips.json` is regenerated (`wiring: tips-2 (follow-up)`).
+
+### Needs the owner
+
+1. **`FUTURE FIX, hollow passives`.** Two tips are false for a Form I hollow majhūl, which opens on a kasra (قِيلَ,
+   بِيعَ, خِيفَ):
+   - `majhul-madi-first-and-last` says a majhūl māḍī takes a ḍamma on its first letter;
+   - the second sentence of `malum-madi-opens-on-a-fatha` says the majhūl's ḍamma-then-kasra shows on the first
+     letter.
+
+   7 dump lines hit this (بيع, زيد, خوف). I named it in both tables and didn't fix it.
+2. **For the merge:** smoke is **576** (573). There are **39 tips** (38). The same three lines as above still have the
+   old numbers.
+
+### Choices to veto
+
+| # | the choice | instead it could | built on? | where |
+|---|---|---|---|---|
+| 1 | The whole Forms II–IV tip stays off a two-tense row, both ways round. So أُكْتِبَ drawn as the present and picked majhūl now shows the two-tense tip alone, where it showed that tip and the Forms II–IV tip | keep only the reverse case off | yes: `tips.json` | both tables |
+| 2 | A new trigger case, `confusedOnTense(tense, a, b)`: the pair confused either way round, on the word's tense | two tips with the same words, or a general "either" wrapper | no | `TipTrigger.swift` |
+| 3 | The Forms II–IV tip moves up to just after the two-tense tip. Nothing else fires beside it on the forward mistake, so the forward results don't change | leave it where it was and move `majhul-mudari-shows-twice` after it | yes: `tips.json` | both tables |
+| 4 | The new tip sits after `malum-madi-opens-on-a-fatha` and stays off a two-tense row like it. The lists are written out: `FATHA_OPENING_PAST_FORMS` and `KASRA_OPENING_PAST_FORMS` in the JS, inline in Swift | another id or place | yes: `tips.json` | both tables |
+| 5 | The worked word is اِنْتَظَرَ, not اِكْتَتَبَ. كتب has no Form VIII passive here, so اِكْتَتَبَ can't be drawn while the Voice row is asked. The tip's example stays the owner's اِكْتَتَبَ · اُكْتُتِبَ | — | no | smoke, `TipPastOpeningVowelTests` |
+
+### Proof
+
+- `node web-prototype/test/smoke.mjs`: **576 passed, 0 failed**.
+- Every `dump-*.mjs --check` and `export-content.mjs --check`: **up to date**.
+- `swift test --filter 'Tip|Confusion|Parse'`: **218 tests in 37 suites passed**.
+- `tips.json`: **39 tips**, 8,428 judgements and 1,011 cards. The counts are unchanged and 130 lines moved. The 325
+  lines with no tip are still all blank rows.
+
+**Not checked:** the app tests, the simulator (D55) and the whole SarfQuiz package.
+
+### Leaves for later
+
+- `FUTURE FIX, hollow passives`, at `majhul-madi-first-and-last` in both tables.
+- `FUTURE FIX, kasra-opening pasts` is closed.
