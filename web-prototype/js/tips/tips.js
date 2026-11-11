@@ -31,6 +31,7 @@
 // than a bespoke panel.
 
 import { clusters } from '../arabic-text.js';
+import { readingsSpanTwoTenses } from './readings-span-two-tenses.js';
 
 // Every tashkeel mark: tanwīn through sukūn, plus the superscript alif. Local to
 // this file on purpose — arabic-text.js is for rules TWO layers need, and so far
@@ -65,32 +66,6 @@ const DAMMA_PREFIX_FORMS = ['II', 'III', 'IV'];
 // those whose opens on a kasra, اِكْتَتَبَ · اِسْتَكْتَبَ.
 const FATHA_OPENING_PAST_FORMS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const KASRA_OPENING_PAST_FORMS = ['VII', 'VIII', 'IX', 'X'];
-
-/**
- * A parse row whose right chips come from readings in two tenses: it takes more
- * than one chip, and the card's Tense row takes another tense besides the word's
- * own. أُكْتِبَ is past majhūl هُوَ and present maʿlūm manṣūb أَنَا, so its Voice
- * row takes both voices, its Iʿrāb row mabnī and manṣūb, its doer row هُوَ and أَنَا.
- *
- * The Tense row's right chips are the tenses whose charts in the pool spell the
- * word, the same readings the other rows' right chips come from.
- *
- * CHOICE: the row must take more than one chip. تَعَلَّمُوا is past and command,
- * both maʿlūm, so its Voice row takes maʿlūm alone and the one-tense tips are
- * true of it.
- *
- * ACCEPTED TRADE-OFF: read off the Tense row, so on بِعْنَ and زِدْنَ (4 cells) the
- * Voice row shows the two-tense tip, not voice-collapses-in-writing; both are true.
- *
- * Used by: the three two-tense tips, and the six one-tense tips kept off such a row.
- */
-const readingsSpanTwoTenses = (q, a) => {
-  if (q.response.mode !== 'parse') throw new Error(`tips: ${q.category} is not a parse card, so it has no Tense row`);
-  const tenseRow = q.response.axes.find((r) => r.axis === 'tense');
-  // A card with no Tense row is drawn from one tense, so no other tense spells its word.
-  if (!tenseRow) return false;
-  return a.expected.length > 1 && tenseRow.correct.some((t) => t !== q.identity.tense);
-};
 
 export const TIPS = [
   // -- tense ----------------------------------------------------------------
