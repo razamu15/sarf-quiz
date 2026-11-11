@@ -129,6 +129,8 @@ export const TIPS = [
     en: 'A majhūl māḍī takes a ḍamma on the first letter and a kasra before the last. Both marks move together, so either one confirms it.',
     ar: 'كُتِبَ · كَتَبَ',
   },
+  // FUTURE FIX, kasra-opening pasts: a maʿlūm māḍī in Forms VII–X opens on a
+  // kasra (اِكْتَتَبَ, اِسْتَكْتَبَ), so this is false there. It should keep to Forms I–VI.
   {
     id: 'malum-madi-opens-on-a-fatha', category: 'voice',
     when: (q, a) => !readingsSpanTwoTenses(q, a)

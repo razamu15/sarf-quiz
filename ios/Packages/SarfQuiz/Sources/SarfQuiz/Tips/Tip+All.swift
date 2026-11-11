@@ -64,6 +64,8 @@ extension Tip {
                 together, so either one confirms it.
                 """,
             arabicExample: "كُتِبَ · كَتَبَ"),
+        // FUTURE FIX, kasra-opening pasts: a maʿrūf māḍī in Forms VII–X opens on a kasra (اِكْتَتَبَ,
+        // اِسْتَكْتَبَ), so this is false there. It should keep to Forms I–VI.
         Tip(
             id: "malum-madi-opens-on-a-fatha", category: .voice,
             trigger: .readingsInOneTense(.pickedOnTense(.madi, picked: .voice(.majhul), wanted: .voice(.malum))),
