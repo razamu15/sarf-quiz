@@ -4,6 +4,14 @@
 //
 // Record shape, engine routing and the trans/bab/masdar conventions are
 // documented once in the barrel, ../roots.js — read that first.
+//
+// Bāb ii (فَعِلَ يَفْعِلُ) has one sound root here, حسب, because the language has
+// almost no others: the bāb lives in mithāl (وَرِثَ يَرِثُ) and lafīf (وَلِيَ يَلِي).
+// The near-misses, and why they are not ii:
+//   نعم   نَعِمَ يَنْعَمُ; يَنْعِمُ is called شاذّ (Lisān, Ṣiḥāḥ)
+//   قنط   قَنَطَ يَقْنِطُ or قَنِطَ يَقْنَطُ; قَنِطَ يَقْنِطُ is a blend of the two (al-Akhfash)
+//   نتن   نَتَنَ يَنْتِنُ or نَتِنَ يَنْتَنُ; no dictionary pairs نَتِنَ with يَنْتِنُ
+//   عقم   عَقِمَ يَعْقَمُ; يَعْقِمُ belongs to the transitive عَقَمَ
 
 export const SALIM_ROOTS = [
   {
