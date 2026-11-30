@@ -109,14 +109,16 @@ struct AnswerOptionButtonTests {
         }
     }
 
-    /// A picked answer on a `many` set ticks its box, a 22pt square of `select`.
+    /// A picked answer on a `many` set ticks its box, a 22pt square of `select` inside
+    /// its `selectLine` edge.
     @Test func aPickedManyOptionTicksItsBox() throws {
         func selectArea(_ state: AnswerState, _ picking: AnswerPicking) throws -> CGFloat {
             try RenderedView(option("she", "هِيَ", particle: nil, state, picking)).area(of: Midad.select)
         }
-        // Paper's `select` is the ink of the Arabic, so the box is found by difference.
-        // A `many` option is also 34pt wider, and its 1pt `select` border adds a strip.
-        #expect(try selectArea(.picked, .many) - selectArea(.picked, .one) > 300)
+        // Found by difference, as a `many` option is also 34pt wider. The gold inside the
+        // 1.5pt edge, less the tick, is a little under 300 square points.
+        let tickedBoxArea = try selectArea(.picked, .many) - selectArea(.picked, .one)
+        #expect(tickedBoxArea > 200)
         #expect(try abs(selectArea(.untouched, .many) - selectArea(.untouched, .one)) < 10)
     }
 

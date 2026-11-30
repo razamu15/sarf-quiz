@@ -1,4 +1,4 @@
-// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, the line for a start that drew no question, each retired kind with its rule's reason, the lengths, the length row's reads and taps, each word drawn in its place, and the drawn bar's length row and Start tapped.
+// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, the line for a start that drew no question, each retired kind with its rule's reason, the closed line each of those gives, the lengths, the length row's reads and taps, each word drawn in its place, and the drawn bar's length row and Start tapped.
 //
 // The counts and kinds are relevance.js's for the same plans (product-spec/screens/03-practice.md's table, and
 // Fixtures/plan-pools.json in SarfQuiz's tests).
@@ -22,8 +22,8 @@ struct PracticeSetupBarSectionTests {
     }
 
     /// The draft counted as the Practice model counts it.
-    private func counted(_ draft: PlanDraft) -> CountedSetup {
-        rig.counter.count(draft.plan(playableTypes: shipped))
+    private func counted(_ draft: PlanDraft, doerQuestionStyle: DoerQuestionStyle = .pronoun) -> CountedSetup {
+        rig.counter.count(draft.plan(playableTypes: shipped), doerQuestionStyle: doerQuestionStyle)
     }
 
     @Test func onFirstOpenTheBarAsksThreeRowsOfFourteenHundredWords() {
@@ -31,12 +31,25 @@ struct PracticeSetupBarSectionTests {
         let count = PracticeSetupBarSection.count(of: counted)
         #expect(count.figure == "≈ 1,400")
         #expect(count.unit == "words")
-        #expect(PracticeSetupBarSection.asks(counted) == .liveKinds(["Form", "Tense", "Who the doer can be"]))
+        #expect(PracticeSetupBarSection.asks(counted) == .liveKinds([.form, .tense, .doer]))
         #expect(PracticeSetupBarSection.asks(counted).canStart)
         #expect(PracticeSetupBarSection.retired(counted.relevance) == [
             RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
             RetiredQuestionKind("Voice", reason: "only one voice reachable"),
         ])
+    }
+
+    /// With the doer asked by gender, person and number, the bar ticks those three in
+    /// place of the doer, and the closed line says so in short labels.
+    @Test func withTheSplitStyleTheBarAsksGenderPersonAndNumber() {
+        let counted = counted(.firstOpen(length: .fixed(10)), doerQuestionStyle: .genderPersonNumber)
+        #expect(PracticeSetupBarSection.count(of: counted).figure == "≈ 1,400")
+        #expect(PracticeSetupBarSection.asks(counted) == .liveKinds([.form, .tense, .gender, .person, .number]))
+        #expect(PracticeSetupBarSection.retired(counted.relevance) == [
+            RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
+            RetiredQuestionKind("Voice", reason: "only one voice reachable"),
+        ])
+        #expect(closedLine(counted).line == "≈ 1,400 words · Form · Tense · Gender · Person · Number")
     }
 
     /// Majhūl brings the Voice row back, and it leaves the retired lines.
@@ -45,7 +58,7 @@ struct PracticeSetupBarSectionTests {
         draft.toggle(Voice.majhul)
         let counted = counted(draft)
         #expect(PracticeSetupBarSection.count(of: counted).figure == "≈ 2,548")
-        #expect(PracticeSetupBarSection.asks(counted) == .liveKinds(["Form", "Tense", "Voice", "Who the doer can be"]))
+        #expect(PracticeSetupBarSection.asks(counted) == .liveKinds([.form, .tense, .voice, .doer]))
         #expect(PracticeSetupBarSection.retired(counted.relevance) == [
             RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
         ])
@@ -57,7 +70,7 @@ struct PracticeSetupBarSectionTests {
         draft.toggle(Tense.madi)
         let counted = counted(draft)
         #expect(PracticeSetupBarSection.count(of: counted).figure == "≈ 700")
-        #expect(PracticeSetupBarSection.asks(counted) == .liveKinds(["Form", "Who the doer can be"]))
+        #expect(PracticeSetupBarSection.asks(counted) == .liveKinds([.form, .doer]))
         #expect(PracticeSetupBarSection.retired(counted.relevance) == [
             RetiredQuestionKind("Tense", reason: "only one tense selected"),
             RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
@@ -76,7 +89,7 @@ struct PracticeSetupBarSectionTests {
         let counted = counted(draft)
         #expect(PracticeSetupBarSection.count(of: counted).figure == "≈ 5,396")
         #expect(PracticeSetupBarSection.asks(counted)
-            == .liveKinds(["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be"]))
+            == .liveKinds([.form, .tense, .mood, .voice, .doer]))
         #expect(PracticeSetupBarSection.retired(counted.relevance).isEmpty)
     }
 
@@ -89,7 +102,7 @@ struct PracticeSetupBarSectionTests {
         #expect(count.figure == "≈ 423")
         #expect(count.unit == "questions")
         #expect(PracticeSetupBarSection.asks(counted)
-            == .liveKinds(["Pick the derivative", "Which derivative it is", "Which form it is from"]))
+            == .liveKinds([.derivedPick, .derivedKind, .derivedForm]))
         #expect(PracticeSetupBarSection.retired(counted.relevance).isEmpty)
     }
 
@@ -132,10 +145,57 @@ struct PracticeSetupBarSectionTests {
         #expect(asks == .nothing("No question could be drawn — widen the selection"))
         #expect(!asks.canStart)
         #expect(PracticeSetupBarSection.asks(counted, startGaveNoQuestion: false)
-            == .liveKinds(["Form", "Tense", "Who the doer can be"]))
+            == .liveKinds([.form, .tense, .doer]))
         let empty = self.counted(.firstOpen(ticking: []))
         #expect(PracticeSetupBarSection.asks(empty, startGaveNoQuestion: true)
             == .nothing("Nothing — widen the selection"))
+    }
+
+    /// The closed line the section's words give for a count, with the note for what is retired.
+    private func closedLine(_ counted: CountedSetup, startGaveNoQuestion: Bool = false) -> SetupBarSummary {
+        let count = PracticeSetupBarSection.count(of: counted)
+        return SetupBarSummary(
+            count: count.figure, countLabel: count.unit,
+            asks: PracticeSetupBarSection.asks(counted, startGaveNoQuestion: startGaveNoQuestion),
+            notAsked: PracticeWording.notAsked(PracticeSetupBarSection.retired(counted.relevance).count))
+    }
+
+    /// First open: the count, three kinds and a note that two are not asked.
+    @Test func theClosedLineOfTheFirstOpenNamesTheKindsAndWhatIsNotAsked() {
+        let line = closedLine(counted(.firstOpen(length: .fixed(10))))
+        #expect(line.line == "≈ 1,400 words · Form · Tense · Doer")
+        #expect(line.noteText == "· 2 not asked")
+    }
+
+    /// Every kind live: no note.
+    @Test func theClosedLineOfTheWidestSetupHasNoNote() {
+        var draft = PlanDraft.firstOpen(length: .fixed(10))
+        draft.toggle(Tense.amr)
+        draft.toggle(Voice.majhul)
+        draft.toggle(Mood.nasb)
+        draft.toggle(Mood.jazm)
+        let line = closedLine(counted(draft))
+        #expect(line.line == "≈ 5,396 words · Form · Tense · Iʿrāb · Voice · Doer")
+        #expect(line.noteText == nil)
+    }
+
+    /// A setup that gives no question: its line alone, though every kind is retired.
+    @Test func theClosedLineOfAnEmptySetupIsTheWidenLine() {
+        let line = closedLine(counted(.firstOpen(ticking: [])))
+        #expect(line == .blocked(line: "Nothing — widen the selection"))
+        #expect(line.noteText == nil)
+    }
+
+    /// A Start that drew no question: the count's own line is replaced by the one saying so.
+    @Test func theClosedLineAfterAStartThatDrewNothingIsThatLine() {
+        let line = closedLine(counted(.firstOpen(length: .fixed(10))), startGaveNoQuestion: true)
+        #expect(line == .blocked(line: "No question could be drawn — widen the selection"))
+    }
+
+    @Test func theNotAskedNoteCountsTheRetiredKinds() {
+        #expect(PracticeWording.notAsked(0) == nil)
+        #expect(PracticeWording.notAsked(1) == "1 not asked")
+        #expect(PracticeWording.notAsked(3) == "3 not asked")
     }
 
     @Test func theLengthsAreFiveTenTwentyAndEndless() {
@@ -168,17 +228,22 @@ struct PracticeSetupBarSectionTests {
     // CHOICE: the section is checked against a SetupBar drawn from words given here,
     // pixel for pixel, not read through Mirror, which would lean on the component's
     // private field names.
-    /// On first open the section draws the bar with each word in its own place: the
-    /// figure before its unit, the labels, the kinds and their reasons, and the length.
+    /// On first open the section draws the closed bar with each word in its own place: the
+    /// figure before its unit, the kinds, the note, and the length.
     @Test func onFirstOpenTheSectionDrawsEachWordInItsPlace() throws {
         let model = rig.model(recount: rig.counter.recount)
         func bar(count: String, countLabel: String) -> some View {
             SetupBar(heading: "This setup asks", count: count, countLabel: countLabel,
-                     asks: .liveKinds(["Form", "Tense", "Who the doer can be"]),
+                     asks: .liveKinds([.form, .tense, .doer]),
                      retired: [
                          RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
                          RetiredQuestionKind("Voice", reason: "only one voice reachable"),
                      ],
+                     notAsked: "2 not asked",
+                     disclosure: SetupBarDisclosureWords(
+                        expanded: "Expanded", collapsed: "Collapsed",
+                        hint: "Shows or hides each kind, and why some are not asked"),
+                     isExpanded: .constant(false),
                      lengthLabel: "How many",
                      lengths: [Segment(QuizPlan.Length.fixed(5), english: "5"), Segment(.fixed(10), english: "10"),
                                Segment(.fixed(20), english: "20"), Segment(.endless, english: "∞")],
@@ -200,7 +265,11 @@ struct PracticeSetupBarSectionTests {
     @Test func theBarTheSectionDrawsChoosesALengthAndStarts() async throws {
         let model = rig.model(recount: rig.counter.recount)
         var starts = 0
-        let bar = PracticeSetupBarSection(model: model) { starts += 1 }.body
+        // The one SetupBar the section hands over; the closures beside it, such as the
+        // screen-appearance reset, are not Start.
+        let bars = StoredValues.all(SetupBar<QuizPlan.Length>.self, in: PracticeSetupBarSection(model: model) { starts += 1 }.body)
+        try #require(bars.count == 1)
+        let bar = bars[0]
         let lengthRows = StoredValues.all(Binding<QuizPlan.Length>.self, in: bar)
         try #require(lengthRows.count == 1)
         lengthRows[0].wrappedValue = .endless

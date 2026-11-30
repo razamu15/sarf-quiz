@@ -28,7 +28,7 @@ struct HistoryStoreTests {
         context.insert(answer)
         session.savedAnswers.append(answer)
         let spec = try HistoryContainer.presentActiveShe()
-        for axis in ParseAxis.allCases {
+        for axis in ParseAxisRule.all.map(\.axis) {
             let verdict = SavedVerdict(wordSpec: spec, quizType: .identify, judgementCategory: JudgementCategory(axis),
                                        isCorrect: axis != .doer, answeredAt: HistoryContainer.answeredAt)
             context.insert(verdict)

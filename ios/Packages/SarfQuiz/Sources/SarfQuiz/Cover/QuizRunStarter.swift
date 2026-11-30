@@ -35,27 +35,32 @@ public struct QuizRunStarter {
 }
 
 extension QuizRunStarter {
-    /// A run drawn from `pool`, saved as `sessionKind`, with a recorder of its
-    /// own. Nil when the pool gives no question.
+    /// A run drawn from `pool`, saved as `sessionKind`, its parse cards asking the
+    /// doer as `doerQuestionStyle` says, with a recorder of its own. Nil when the
+    /// pool gives no question.
     ///
-    ///     start(drawingFrom: counted.pool, as: .endless)   Practice's Start, length ∞
-    ///     start(drawingFrom: run.pool, as: .replay)        Same setup again
+    ///     start(drawingFrom: counted.pool, as: .endless, doerQuestionStyle: .pronoun)   Practice's Start, length ∞
+    ///     start(drawingFrom: run.pool, as: .replay, doerQuestionStyle: run.doerQuestionStyle)   Same setup again
     ///
     /// Used by: AppModel.openQuiz (Practice's Start, Home's drills),
     /// QuizCover.sameSetupAgain.
     @MainActor
-    public func start(drawingFrom pool: WordPool, as sessionKind: SessionKind) -> QuizRun? {
+    public func start(drawingFrom pool: WordPool, as sessionKind: SessionKind,
+                      doerQuestionStyle: DoerQuestionStyle) -> QuizRun? {
         // Read into a local first: Swift opens the existential for the run's generic start only from a local.
         let random = self.random
-        return QuizRun.start(drawingFrom: pool, as: sessionKind, recorder: makeRecorder(), random: random, now: now)
+        return QuizRun.start(drawingFrom: pool, as: sessionKind, doerQuestionStyle: doerQuestionStyle,
+                             recorder: makeRecorder(), random: random, now: now)
     }
 
     /// A run of these questions, asked exactly as they were, with a recorder of
-    /// its own. It is saved as drillTheMisses, with the pool's plan.
+    /// its own. It is saved as drillTheMisses, with the pool's plan, and keeps the
+    /// doer style of the session they came from.
     ///
     /// Used by: QuizCover.drillAgain.
     @MainActor
-    func start(asking questions: [Question], from pool: WordPool) -> QuizRun {
-        QuizRun.start(asking: questions, from: pool, recorder: makeRecorder(), now: now)
+    func start(asking questions: [Question], from pool: WordPool, doerQuestionStyle: DoerQuestionStyle) -> QuizRun {
+        QuizRun.start(asking: questions, from: pool, doerQuestionStyle: doerQuestionStyle,
+                      recorder: makeRecorder(), now: now)
     }
 }

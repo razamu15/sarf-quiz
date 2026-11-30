@@ -27,13 +27,14 @@ actor HeldRecount {
     }
 
     /// The model's recount: waits until the test lets this plan through, notes
-    /// whether its task was cancelled, then counts it with `counter.count(_:)`.
+    /// whether its task was cancelled, then counts it with `counter.count(_:doerQuestionStyle:)`.
     /// It never throws.
     ///
     /// Used by: the model, as its recount, in PracticeModelRecountTests.
-    nonisolated func recount(_ plan: QuizPlan) async throws(CancellationError) -> CountedSetup {
+    nonisolated func recount(_ plan: QuizPlan, _ doerQuestionStyle: DoerQuestionStyle)
+        async throws(CancellationError) -> CountedSetup {
         await waitUntilLetThrough(plan)
-        return counter.count(plan)
+        return counter.count(plan, doerQuestionStyle: doerQuestionStyle)
     }
 
     /// Holds a recount until its plan is let through, then notes a cancel.

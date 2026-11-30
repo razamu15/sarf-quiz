@@ -72,7 +72,7 @@ struct HistoryServiceTests {
     @Test func oneParseCardWritesOneRowPerAxis() throws {
         let session = try history.openSession(.custom, plan: HistoryContainer.practicePlan(), startedAt: answeredAt)
         try history.record(try SampleAnswers.parseAnswer(at: answeredAt), in: session)
-        #expect(try savedVerdicts().count == ParseAxis.allCases.count)
+        #expect(try savedVerdicts().count == ParseAxisRule.all.count)
     }
 
     /// smoke.mjs: each row is filed under its own axis, not under the card. A row
@@ -91,7 +91,7 @@ struct HistoryServiceTests {
         let session = try history.openSession(.custom, plan: HistoryContainer.practicePlan(), startedAt: answeredAt)
         try history.record(try SampleAnswers.parseAnswer(wrong: [.doer], at: answeredAt), in: session)
         let verdicts = try savedVerdicts()
-        #expect(verdicts.filter(\.isCorrect).count == ParseAxis.allCases.count - 1)
+        #expect(verdicts.filter(\.isCorrect).count == ParseAxisRule.all.count - 1)
         #expect(verdicts.filter { !$0.isCorrect }.map(\.judgementCategory) == ["doer"])
     }
 
@@ -100,7 +100,7 @@ struct HistoryServiceTests {
         let session = try history.openSession(.custom, plan: HistoryContainer.practicePlan(), startedAt: answeredAt)
         try history.record(try SampleAnswers.parseAnswer(at: answeredAt), in: session)
         let verdicts = try savedVerdicts()
-        #expect(verdicts.count == ParseAxis.allCases.count)
+        #expect(verdicts.count == ParseAxisRule.all.count)
         for verdict in verdicts {
             #expect(verdict.rootKey == "نصر")
             #expect(verdict.quizType == "identify")

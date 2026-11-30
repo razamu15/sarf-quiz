@@ -24,10 +24,10 @@ struct TickBoxTests {
         }
     }
 
-    /// An option's ticked box is `select` with an `onSelect` tick.
+    /// An option's ticked box is `select` with an `onSelect` tick and a `selectLine` edge.
     @Test func aTickedOptionBoxIsSelectWithAnOnSelectTick() {
         #expect(TickBox.fill(isTicked: true, on: .option) == Midad.select)
-        #expect(TickBox.border(isTicked: true, on: .option) == Midad.select)
+        #expect(TickBox.border(isTicked: true, on: .option) == Midad.selectLine)
         #expect(TickBox.tickInk(on: .option) == Midad.onSelect)
     }
 

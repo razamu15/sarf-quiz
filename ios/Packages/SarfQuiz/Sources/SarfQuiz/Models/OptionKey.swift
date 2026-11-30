@@ -2,7 +2,7 @@
 
 import SarfCore
 
-// CHOICE: a key is a typed value of seven kinds, not a string. An option saves no
+// CHOICE: a key is a typed value of ten kinds, not a string. An option saves no
 // label: the glossary names each key, so a relabel shows in old answers too.
 /// What one option means. Grading compares these, never positions, and an
 /// answer saves them.
@@ -12,6 +12,9 @@ import SarfCore
 ///     an Iʿrāb chip           irabState(.mabni)
 ///     a Voice chip            voice(.majhul)
 ///     a doer chip             pronounSlot(.p3fs)
+///     a Gender chip           grammaticalGender(.feminine)
+///     a Person chip           grammaticalPerson(.third)
+///     a Number chip           grammaticalNumber(.dual)
 ///     a which-derivative      derivedNounType(.ismFail)
 ///     a derived-noun option   word("مُسْتَخْرَج")
 ///     a meaning option        word("تُنْصَرَ")   the bare verb; its لَنْ is on the option
@@ -27,6 +30,9 @@ public enum OptionKey: Hashable, Sendable {
     case irabState(IrabState)
     case voice(Voice)
     case pronounSlot(PronounSlot)
+    case grammaticalGender(GrammaticalGender)
+    case grammaticalPerson(GrammaticalPerson)
+    case grammaticalNumber(GrammaticalNumber)
     case derivedNounType(DerivedNounType)
     /// An Arabic word exactly as the engine wrote it: one word, never empty,
     /// never with its particle joined on.
@@ -37,7 +43,8 @@ public enum OptionKey: Hashable, Sendable {
 // written by hand because Swift's own coding would save {"tense":{"_0":"madi"}}.
 extension OptionKey: Codable {
     private enum CodingKeys: String, CodingKey {
-        case form, tense, irabState, voice, pronounSlot, derivedNounType, word
+        case form, tense, irabState, voice, pronounSlot, grammaticalGender, grammaticalPerson, grammaticalNumber
+        case derivedNounType, word
     }
 
     /// Any field name at all, so a saved key's unknown fields are counted, not
@@ -65,6 +72,9 @@ extension OptionKey: Codable {
         case .irabState:       self = .irabState(try container.decode(IrabState.self, forKey: field))
         case .voice:           self = .voice(try container.decode(Voice.self, forKey: field))
         case .pronounSlot:     self = .pronounSlot(try container.decode(PronounSlot.self, forKey: field))
+        case .grammaticalGender: self = .grammaticalGender(try container.decode(GrammaticalGender.self, forKey: field))
+        case .grammaticalPerson: self = .grammaticalPerson(try container.decode(GrammaticalPerson.self, forKey: field))
+        case .grammaticalNumber: self = .grammaticalNumber(try container.decode(GrammaticalNumber.self, forKey: field))
         case .derivedNounType: self = .derivedNounType(try container.decode(DerivedNounType.self, forKey: field))
         case .word:
             let word = try container.decode(String.self, forKey: field)
@@ -86,6 +96,9 @@ extension OptionKey: Codable {
         case .irabState(let state):     try container.encode(state, forKey: .irabState)
         case .voice(let voice):         try container.encode(voice, forKey: .voice)
         case .pronounSlot(let slot):    try container.encode(slot, forKey: .pronounSlot)
+        case .grammaticalGender(let gender): try container.encode(gender, forKey: .grammaticalGender)
+        case .grammaticalPerson(let person): try container.encode(person, forKey: .grammaticalPerson)
+        case .grammaticalNumber(let number): try container.encode(number, forKey: .grammaticalNumber)
         case .derivedNounType(let type): try container.encode(type, forKey: .derivedNounType)
         case .word(let word):           try container.encode(word, forKey: .word)
         }

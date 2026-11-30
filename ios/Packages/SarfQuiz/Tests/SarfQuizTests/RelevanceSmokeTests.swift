@@ -71,7 +71,7 @@ struct RelevanceSmokeTests {
         let wide = poolOf(.identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb],
                           forms: [.i, .ii], verbTypes: [.salim])
         let ids = Relevance(of: wide, droppedForSession: []).liveCategories
-        let parseAxisIds = ParseAxis.allCases.map(JudgementCategory.init)
+        let parseAxisIds = ParseAxisRule.all.map(\.axis).map(JudgementCategory.init)
         #expect(parseAxisIds.allSatisfy { ids.contains($0) },
                 "a wide plan asks all five axes — form, tense, iʿrāb, voice and doer")
         #expect(ids == parseAxisIds, "and in card order, which is the order a word is read in")

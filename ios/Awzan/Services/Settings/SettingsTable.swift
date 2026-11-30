@@ -2,6 +2,8 @@
 // a row here, and a line in `Settings.entries`. A `user` one then shows on the
 // More tab, with its value type's choices, and no edit to the screen.
 
+import SarfQuiz
+
 extension Setting where Value == Bool {
     // Developer levers. All off in this version, except compareCharts.
 
@@ -45,5 +47,14 @@ extension Setting where Value == Appearance {
 extension Setting where Value == QuizLengthChoice {
     static var defaultQuizLength: Self {
         Setting(id: .defaultQuizLength, audience: .user, initial: .ten, label: "Default quiz length")
+    }
+}
+
+extension Setting where Value == DoerQuestionStyle {
+    /// How a parse card asks the doer: one row of pronouns, or three rows of its
+    /// gender, person and number. Read when a quiz starts; a quiz going on keeps
+    /// the way it started with.
+    static var doerQuestionStyle: Self {
+        Setting(id: .doerQuestionStyle, audience: .user, initial: .pronoun, label: "Ask the doer by")
     }
 }

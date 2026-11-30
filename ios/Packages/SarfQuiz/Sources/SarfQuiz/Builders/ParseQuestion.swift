@@ -52,6 +52,9 @@ func parseQuestion(asking live: [ParseAxisRule], about drawn: DrawnWord, in pool
 ///     تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ, from نَصَرَ يَنْصُرُ.
 ///     It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma. One written form, several readings: who the doer can be.
 ///
+/// Asked by gender, person and number, the last line names "gender and person";
+/// أَنْصُرُ's names none, though its Gender row takes both.
+///
 /// The bāb is taught here and never asked: one word doesn't show it, its citation does.
 ///
 /// Used by: parseQuestion(asking:about:in:using:).
@@ -97,7 +100,18 @@ private func parseExplanation(of drawn: DrawnWord, rows: [AxisRow], in pool: Wor
     var explanation = "\(drawn.word) — \(parse.joined(separator: " · ")), from \(citation). \(babSentence)"
 
     // A row with several right chips is the card's lesson: تَنْصُرُ is she and you (m).
-    let collapsed = rows.filter { $0.correctKeys.count > 1 }.map { $0.axis.label.lowercased() }
+    let collapsed = rows.filter { row in
+        switch row.axis {
+        case .form, .tense, .mood, .voice, .doer, .person:
+            return row.correctKeys.count > 1
+        // One reading can take two chips here: أَنَا is both genders.
+        // So the row is named only when the readings differ in it.
+        case .gender:
+            return Set(readingSlots(of: drawn, in: pool).map(\.gender)).count > 1
+        case .number:
+            return Set(readingSlots(of: drawn, in: pool).map(\.number)).count > 1
+        }
+    }.map { $0.axis.label.lowercased() }
     if !collapsed.isEmpty {
         explanation += " One written form, several readings: \(collapsed.joined(separator: " and "))."
     }

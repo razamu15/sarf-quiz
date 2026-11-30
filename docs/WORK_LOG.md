@@ -7,6 +7,29 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-11-30 — the fixes from your first phone test
+
+- **The two quiz panels follow the finger.** The Full table peek drags down to close; the answer sheet tracks the drag
+  both ways, its explanation and tips sliding out of sight above Continue (D79).
+- **Practice's bar is two rows** (112pt, from about 250): one line that opens the full panel on a tap, then the length
+  and Start side by side (D80).
+- **A gold accent** on primary buttons and chosen chips, `#be9d60` in both themes with dark labels; a new `select-line`
+  token outlines chosen things (`#74571d` on Paper). `select-soft` is a faint gold, no longer `wrong-soft`'s hex (D81).
+- **"Ask the doer by"**, a setting on More: Pronoun, or Gender · Person · Number as three rows (D82–D83).
+- **Left as they are, at your word:** the Iʿrāb row mirrors the moods ticked in Practice (D84); the draw stays weighted
+  by the lexicon, which has few Form III verbs (D85).
+- **Stale now:** `design/midad/screenshots`, its README and `product-spec/reference/design-system.md` still show ink
+  buttons; `ARCHITECTURE.md` still says five parse axes.
+- **The bar's closed line uses short names** ("Doer"), and follows the doer setting (Gender · Person · Number).
+- Nothing is committed. All gates pass (SarfCore 468, SarfQuiz 869, app 859, JS 583), and each change was checked in
+  the simulator.
+
+## 2026-11-29 — bāb ii in sālim
+
+- **Looked for more sound bāb ii roots** (a research workflow, each candidate checked against the classical
+  dictionaries). None is standard: نعم and قنط are anomalous or blended readings, نتن and عقم are not ii at all.
+- **Added none, at your word.** `salim.js` now says why حسب is the only one, and lists the four near-misses.
+
 ## 2026-11-11 — the fixes from your Wave 4 answers
 
 - **Merged:** Voice and Iʿrāb name both readings of a two-tense word (D56); the answer sheet opens short and is dragged

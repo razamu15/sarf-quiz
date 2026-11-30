@@ -2,6 +2,7 @@
 
 import Foundation
 import Observation
+import SarfQuiz
 
 /// Reads and writes settings, and keeps what was changed.
 ///
@@ -24,6 +25,7 @@ final class Settings {
         Setting<Bool>.lafifVerbs,
         Setting<Appearance>.appearance,
         Setting<QuizLengthChoice>.defaultQuizLength,
+        Setting<DoerQuestionStyle>.doerQuestionStyle,
     ]
 
     private static let storageKey = "settings.v1"

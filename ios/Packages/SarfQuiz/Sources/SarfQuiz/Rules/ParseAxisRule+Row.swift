@@ -27,8 +27,13 @@ extension ParseAxisRule {
     ///       voice   malum ✓ · majhul ✓
     ///       doer    he ✓ · I ✓ and two others, shuffled
     ///
-    /// The first four offer the pool's values in case order. The doer row
-    /// offers every slot spelt like the word, and enough others to make four.
+    ///     تَنْصُرُ again, its doer asked by gender, person and number
+    ///       gender  masculine ✓ · feminine ✓
+    ///       person  1st · 2nd ✓ · 3rd ✓
+    ///       number  singular ✓ · dual · plural
+    ///
+    /// Every row but the doer offers the pool's values in case order. The doer
+    /// row offers every slot spelt like the word, and enough others to make four.
     ///
     /// Used by: the parse builder, once for each live row.
     func row(for drawn: DrawnWord, in pool: WordPool, using random: inout some RandomSource) -> AxisRow {
@@ -121,21 +126,38 @@ extension ParseAxisRule {
             }
 
         case .doer:
-            let words = spec.tense.slots.map { slot in
-                (slot: slot, word: pool.conjugation.conjugate(spec, slot: slot))
-            }
-            var rightSlots = words.filter { $0.word == drawn.word }.map(\.slot)
-            // CHOICE: every reading the word admits names its doer, another tense's too, so
-            // تَكَاتَبُوا is هُمْ (past) and أَنْتُمْ (command), and the row wants both.
-            for cell in cellsOfAnotherTense(spelling: drawn, in: pool) where !rightSlots.contains(cell.slot) {
-                rightSlots.append(cell.slot)
-            }
+            let rightSlots = readingSlots(of: drawn, in: pool)
             // Sampled, not all fourteen: the row is a question, and the whole chart is one tap away.
-            let wrongSlots = words.filter { $0.word != nil && !rightSlots.contains($0.slot) }.map(\.slot)
+            let wrongSlots = spec.tense.slots
+                .filter { pool.conjugation.conjugate(spec, slot: $0) != nil && !rightSlots.contains($0) }
                 .shuffled(using: &random)
                 .prefix(max(1, 4 - rightSlots.count))
             options = (rightSlots + wrongSlots).shuffled(using: &random).map { slot in
                 AnswerOption(key: .pronounSlot(slot), wordSpec: nil, isCorrect: rightSlots.contains(slot),
+                             governingParticle: nil)
+            }
+
+        case .gender:
+            // A common slot is right for both: أَنَا is said by a man and a woman alike.
+            let rightGenders = Set(readingSlots(of: drawn, in: pool).flatMap(\.gender.grammaticalGenders))
+            let offered = Set(cells.pronounGenders.flatMap(\.grammaticalGenders))
+            options = GrammaticalGender.allCases.filter(offered.contains).map { gender in
+                AnswerOption(key: .grammaticalGender(gender), wordSpec: nil, isCorrect: rightGenders.contains(gender),
+                             governingParticle: nil)
+            }
+
+        case .person:
+            let rightPersons = Set(readingSlots(of: drawn, in: pool).map(\.person))
+            options = GrammaticalPerson.allCases.filter(cells.pronounPersons.contains).map { person in
+                AnswerOption(key: .grammaticalPerson(person), wordSpec: nil, isCorrect: rightPersons.contains(person),
+                             governingParticle: nil)
+            }
+
+        case .number:
+            let rightNumbers = Set(readingSlots(of: drawn, in: pool).flatMap(\.number.grammaticalNumbers))
+            let offered = Set(cells.pronounNumbers.flatMap(\.grammaticalNumbers))
+            options = GrammaticalNumber.allCases.filter(offered.contains).map { number in
+                AnswerOption(key: .grammaticalNumber(number), wordSpec: nil, isCorrect: rightNumbers.contains(number),
                              governingParticle: nil)
             }
         }
@@ -144,12 +166,32 @@ extension ParseAxisRule {
     }
 }
 
+// CHOICE: every reading the word admits names its doer, another tense's too, so
+// تَكَاتَبُوا is هُمْ (past) and أَنْتُمْ (command), and the doer row wants both.
+/// The slots of every reading the word's spelling admits: each slot of the drawn
+/// chart spelt like it, in chart order, then each slot of another tense's cells
+/// spelt like it, once.
+///
+///     تَنْصُرُ, present active marfūʿ, drawn as she   →   she, you (m)
+///     تَكَاتَبُوا, past, in a pool of the past and the command   →   they (m, 3+), you (m, 3+)
+///
+/// Used by: row(for:in:using:), for the doer, Gender, Person and Number rows;
+/// the parse card's explanation (whether the readings differ in gender or number).
+func readingSlots(of drawn: DrawnWord, in pool: WordPool) -> [PronounSlot] {
+    let spec = drawn.conjugationSpec
+    var slots = spec.tense.slots.filter { pool.conjugation.conjugate(spec, slot: $0) == drawn.word }
+    for cell in cellsOfAnotherTense(spelling: drawn, in: pool) where !slots.contains(cell.slot) {
+        slots.append(cell.slot)
+    }
+    return slots
+}
+
 /// The cells of another tense that write this word, in the charts the pool
 /// holds: تَكَاتَبُوا, drawn as past هُمْ, is the command's أَنْتُمْ too. Any chart
 /// of that tense counts, whatever its voice or mood: أُكْتِبَ, past passive هُوَ,
 /// is the present active manṣūb أَنَا.
 ///
-/// Used by: row(for:in:using:), for the Tense, Iʿrāb, Voice and doer rows.
+/// Used by: row(for:in:using:), for the Tense, Iʿrāb and Voice rows; readingSlots(of:in:).
 private func cellsOfAnotherTense(spelling drawn: DrawnWord, in pool: WordPool)
     -> [(shape: ChartShape, slot: PronounSlot)] {
     let spec = drawn.conjugationSpec

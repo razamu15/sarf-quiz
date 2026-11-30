@@ -90,13 +90,14 @@ public struct TickBox: View {
         }
     }
 
-    /// The box's border, the same colour as its fill once ticked.
+    /// The box's border once ticked: `selectLine` round the gold box on an option, so
+    /// its edge shows on the picked option's tint; `onSelect` on a chip, like its fill.
     ///
     /// Used by: the body, and TickBoxTests.
     static func border(isTicked: Bool, on surface: AnswerSurface) -> Color {
         switch (isTicked, surface) {
         case (false, _): Midad.lineStrong
-        case (true, .option): Midad.select
+        case (true, .option): Midad.selectLine
         case (true, .chip): Midad.onSelect
         }
     }

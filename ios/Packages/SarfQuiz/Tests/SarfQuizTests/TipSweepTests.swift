@@ -229,7 +229,8 @@ struct TipSweepTests {
     /// Every category a verdict counts in fires a tip on some real wrong answer.
     @Test func everyCategoryFiresATip() {
         let fired = Set(questions.flatMap(everyWrongAnswer(to:)).flatMap(Tip.shown(for:)).map(\.category))
-        #expect(fired == Set(JudgementCategory.allCases))
+        // Gender, Person and Number have no tips, and these cards ask the doer by pronoun.
+        #expect(fired == Set(JudgementCategory.allCases).subtracting([.gender, .person, .number]))
     }
 
     /// An answer wrong on its Voice row alone, where the owner left that row without a tip: a defective plural

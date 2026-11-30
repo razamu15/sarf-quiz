@@ -133,7 +133,8 @@ struct TipParityTests {
         #expect(dump.judgements.count > 500)
         #expect(dump.sheets.count > 50)
         let fired = Set(dump.judgements.filter { !$0.tips.isEmpty }.map(\.category))
-        #expect(fired == Set(JudgementCategory.allCases))
+        // Gender, Person and Number have no tips, and the JS asks the doer by pronoun.
+        #expect(fired == Set(JudgementCategory.allCases).subtracting([.gender, .person, .number]))
     }
 
     /// Every tip fires somewhere in the dump, and every tip that is not shown on
@@ -308,6 +309,12 @@ struct TipParityTests {
             case .mood:                     return .irabState(try #require(IrabState(rawValue: valueKey), "\(valueKey)"))
             case .voice:                    return .voice(try #require(Voice(rawValue: valueKey), "\(valueKey)"))
             case .doer:                     return .pronounSlot(try #require(PronounSlot(rawValue: valueKey), "\(valueKey)"))
+            case .gender:
+                return .grammaticalGender(try #require(GrammaticalGender(rawValue: valueKey), "\(valueKey)"))
+            case .person:
+                return .grammaticalPerson(try #require(GrammaticalPerson(rawValue: valueKey), "\(valueKey)"))
+            case .number:
+                return .grammaticalNumber(try #require(GrammaticalNumber(rawValue: valueKey), "\(valueKey)"))
             case .derivedKind:
                 return .derivedNounType(try #require(DerivedNounType(rawValue: valueKey), "\(valueKey)"))
             case .derivedPick, .fromMeaning: return .word(valueKey)

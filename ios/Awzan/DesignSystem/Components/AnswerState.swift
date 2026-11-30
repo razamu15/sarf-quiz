@@ -102,12 +102,12 @@ public enum AnswerState: CaseIterable, Sendable {
         }
     }
 
-    /// The border's colour: `select` while picked, `correct` or `wrong` once graded,
+    /// The border's colour: `selectLine` while picked, `correct` or `wrong` once graded,
     /// the faint `line` at rest.
     public var borderColor: Color {
         switch self {
         case .untouched: Midad.lineStrong
-        case .picked: Midad.select
+        case .picked: Midad.selectLine
         case .correct, .missed: Midad.correct
         case .wrong: Midad.wrong
         case .rest: Midad.line

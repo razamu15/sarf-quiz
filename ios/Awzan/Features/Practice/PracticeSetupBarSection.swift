@@ -5,17 +5,14 @@ import SarfQuiz
 import SwiftUI
 
 /// The setup bar, from the last count that landed: its count, the kinds it asks,
-/// each kind retired with its rule's own reason, the length row, and Start. A setup
+/// each kind retired with its rule's own reason, the length row, and Start. Closed
+/// it is a line and a row; a tap on the line opens each kind and its reason. A setup
 /// that gives no question says "Nothing — widen the selection", and Start is off,
 /// even with a kind still live. So does a Start that drew no question, in its own
 /// words, until the draft changes.
 ///
-///     This setup asks                               ≈ 1,400 words
-///     ✓ Form  ✓ Tense  ✓ Who the doer can be
-///     Iʿrāb — iʿrāb needs the muḍāriʿ in more than one state
-///     Voice — only one voice reachable
-///     How many                                   5  10  20  ∞
-///     [ Start ]
+///     ≈ 1,400 words · Form · Tense · Who the doer can be · 2 not asked     ⌃
+///     [ 5 | 10 | 20 | ∞ ]                          [      Start      ]
 ///
 /// Used by: PracticeScreen, which pins it above the tab bar and says what Start does;
 /// the previews below.
@@ -25,20 +22,30 @@ struct PracticeSetupBarSection: View {
     /// What Start does: the screen's.
     let start: () -> Void
 
+    // CHOICE: the open panel is the bar's own view state, not the model's, and it is
+    // closed again each time the screen appears.
+    /// Whether the bar's panel is open.
+    @State private var isExpanded = false
+
     var body: some View {
         let counted = model.counted
         let count = Self.count(of: counted)
+        let retired = Self.retired(counted.relevance)
         SetupBar(
             heading: PracticeWording.setupBarHeading,
             count: count.figure,
             countLabel: count.unit,
             asks: Self.asks(counted, startGaveNoQuestion: model.startGaveNoQuestion),
-            retired: Self.retired(counted.relevance),
+            retired: retired,
+            notAsked: PracticeWording.notAsked(retired.count),
+            disclosure: PracticeWording.setupBarDisclosure,
+            isExpanded: $isExpanded,
             lengthLabel: PracticeWording.lengthLabel,
             lengths: Self.lengths,
             length: Self.length(model.draft, choose: model.choose),
             startLabel: PracticeWording.startLabel,
             start: start)
+        .onAppear { isExpanded = false }
     }
 
     /// How much the setup gives, and in what: words for a parse session, questions
@@ -57,13 +64,15 @@ struct PracticeSetupBarSection: View {
     // Write the word with no tense ticked has a live kind and no word to write.
     // CHOICE: no line saying Match the meaning reads a governed mood through its
     // particle; the design's bar has none.
-    /// The kinds the setup asks, by the glossary's label, in the rules' order; or,
+    /// The kinds the setup asks, by the glossary's labels, in the rules' order; or,
     /// when it gives no question, the line that says to widen it. Start follows.
     ///
     /// Used by: asks(_:startGaveNoQuestion:); PracticeSetupBarSectionTests.
     static func asks(_ counted: CountedSetup) -> SetupBarAsks {
         guard !counted.isEmpty else { return .nothing(PracticeWording.widenTheSelection) }
-        return .liveKinds(counted.relevance.liveCategories.map(\.label))
+        return .liveKinds(counted.relevance.liveCategories.map {
+            SetupBarAsks.Kind(label: $0.label, shortLabel: $0.shortLabel)
+        })
     }
 
     /// What the bar asks once Start has been tried: as the count asks, unless the

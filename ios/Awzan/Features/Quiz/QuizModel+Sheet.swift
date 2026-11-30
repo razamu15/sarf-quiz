@@ -64,10 +64,11 @@ extension QuizModel {
     }
 
     /// The chart the Full table opens, with the cells to outline: on a parse card
-    /// every slot its doer row grades right, otherwise the word's own slot. Nil for
-    /// a derived noun, which sits in no chart.
+    /// every slot its rows mark right together, otherwise the word's own slot. Nil
+    /// for a derived noun, which sits in no chart.
     ///
     ///     تَنْصُرُ on a parse card    muḍāriʿ maʿrūf marfūʿ · she, you (m)
+    ///     the same, by gender, person and number   · he, she, you (m), you (f): the peek outlines she and you (m)
     ///     write يَنْصُرَ               muḍāriʿ maʿrūf manṣūb · he
     ///     نَاصِر, which derivative?   nil
     ///
@@ -93,13 +94,9 @@ extension QuizModel {
         case .parse(let rows):
             // CHOICE: a card whose doer row was dropped outlines the drawn cell alone,
             // as a question with no doer row says nothing of the others.
-            guard let doerRow = rows.first(where: { $0.axis == .doer }) else { return [drawnSlot] }
-            return Set(doerRow.correctKeys.map { key in
-                guard case .pronounSlot(let slot) = key else {
-                    preconditionFailure("the doer row's chips are pronoun slots, not \(key)")
-                }
-                return slot
-            })
+            // The peek outlines only the slots that also spell the word, so Gender,
+            // Person and Number outline the same cells the doer row would.
+            return doerSlotsMarkedRight(by: rows, drawnSlot: drawnSlot)
         }
     }
 }

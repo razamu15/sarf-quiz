@@ -75,6 +75,9 @@ struct ParseQuestionParityTests {
         case .mood:  return IrabState(rawValue: value).map(OptionKey.irabState)
         case .voice: return Voice(rawValue: value).map(OptionKey.voice)
         case .doer:  return PronounSlot(rawValue: value).map(OptionKey.pronounSlot)
+        case .gender: return GrammaticalGender(rawValue: value).map(OptionKey.grammaticalGender)
+        case .person: return GrammaticalPerson(rawValue: value).map(OptionKey.grammaticalPerson)
+        case .number: return GrammaticalNumber(rawValue: value).map(OptionKey.grammaticalNumber)
         }
     }
 
@@ -119,8 +122,8 @@ struct ParseQuestionParityTests {
         let questions = dump.plans.flatMap(\.questions)
         #expect(Set(questions.map(\.word.tense)) == Set(Tense.allCases))
         let rows = questions.flatMap(\.rows)
-        #expect(Set(rows.map(\.axis)) == Set(ParseAxis.allCases))
-        #expect(Set(rows.filter { $0.correct.count > 1 }.map(\.axis)) == Set(ParseAxis.allCases))
+        #expect(Set(rows.map(\.axis)) == Set(ParseAxisRule.all.map(\.axis)))
+        #expect(Set(rows.filter { $0.correct.count > 1 }.map(\.axis)) == Set(ParseAxisRule.all.map(\.axis)))
         // أُكْتِبَ's Iʿrāb row names its past reading's mabnī beside its present's manṣūb.
         #expect(rows.contains { $0.axis == .mood && $0.correct == ["nasb", "mabni"] })
         #expect(rows.contains { $0.axis == .mood && $0.correct == ["mabni"] })
@@ -189,7 +192,7 @@ struct ParseQuestionParityTests {
                     // its wrong slots are a random sample in both, so they can't match.
                     case .doer:
                         if row.options.count != jsOptions.count { differ.append("\(label): doer chip count") }
-                    case .form, .tense, .mood, .voice:
+                    case .form, .tense, .mood, .voice, .gender, .person, .number:
                         if row.options.map(\.key) != jsOptions { differ.append("\(label): \(row.axis) chips") }
                     }
                 }

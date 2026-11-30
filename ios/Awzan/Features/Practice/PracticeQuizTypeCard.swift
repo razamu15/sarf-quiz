@@ -55,7 +55,7 @@ struct PracticeQuizTypeCard: View {
             // Fills its cell, so the two cards of a row are one height.
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(isSelected ? Midad.select : Midad.raised)
-            .overlay(shape.strokeBorder(isSelected ? Midad.select : Midad.lineStrong, lineWidth: 1))
+            .overlay(shape.strokeBorder(isSelected ? Midad.selectLine : Midad.lineStrong, lineWidth: 1))
             .clipShape(shape)
             .contentShape(shape)
         }

@@ -32,7 +32,7 @@ final class SettingsTests {
     @Test func storedNamesArePinned() {
         #expect(SettingID.allCases.map(\.rawValue) == [
             "aiExplain", "detailedStats", "compareCharts", "monetization",
-            "mahmuzVerbs", "lafifVerbs", "appearance", "defaultQuizLength",
+            "mahmuzVerbs", "lafifVerbs", "appearance", "defaultQuizLength", "doerQuestionStyle",
         ])
         #expect(Appearance.allCases.map(\.rawValue) == ["system", "paper", "night"])
         #expect(QuizLengthChoice.allCases.map(\.rawValue) == ["five", "ten", "twenty", "endless"])
@@ -44,8 +44,9 @@ final class SettingsTests {
     }
 
     /// Settings lists the `user` ones and nothing else.
-    @Test func twoAreForUsersTheRestAreLevers() {
-        #expect(Settings.entries.filter { $0.audience == .user }.map(\.id) == [.appearance, .defaultQuizLength])
+    @Test func threeAreForUsersTheRestAreLevers() {
+        #expect(Settings.entries.filter { $0.audience == .user }.map(\.id)
+            == [.appearance, .defaultQuizLength, .doerQuestionStyle])
         #expect(Settings.entries.filter { $0.audience == .dev }.map(\.id) == [
             .aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs,
         ])

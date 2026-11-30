@@ -9,7 +9,7 @@ extension RenderedView {
     ///
     /// CHOICE: a share, not `contains`, where one blended pixel at the edge of a hairline
     /// or a letter can match the colour by chance: a `line` hairline over `raised` blends
-    /// to within two levels of `selectSoft`.
+    /// to within two levels of `wrongSoft`.
     ///
     ///     #expect(try RenderedView(gridWithAHit).share(of: Midad.selectSoft) > 0.03)
     ///

@@ -27,7 +27,8 @@ struct QuizTermsTests {
     }
 
     @Test func parseRowLabels() {
-        #expect(ParseAxis.allCases.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be"])
+        #expect(ParseAxis.allCases.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be",
+                                                   "Gender", "Person", "Number"])
     }
 
     @Test func irabChips() {
@@ -52,10 +53,22 @@ struct QuizTermsTests {
 
     @Test func verdictLabels() {
         #expect(JudgementCategory.allCases.map(\.label) == [
-            "Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be",
+            "Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be", "Gender", "Person", "Number",
             "Pick the derivative", "Which derivative it is", "Which form it is from",
             "Write the word", "Pick the verb from its meaning",
         ])
+    }
+
+    @Test func verdictShortLabels() {
+        #expect(JudgementCategory.allCases.map(\.shortLabel) == [
+            "Form", "Tense", "Iʿrāb", "Voice", "Doer", "Gender", "Person", "Number",
+            "Derivative", "Kind", "Source form", "Write", "Meaning",
+        ])
+    }
+
+    /// The collapsed line lists short labels side by side, so two alike would read as one kind twice.
+    @Test func noTwoVerdictsShareAShortLabel() {
+        #expect(Set(JudgementCategory.allCases.map(\.shortLabel)).count == JudgementCategory.allCases.count)
     }
 
     /// A parse row and the verdict it counts as have one name: By question says

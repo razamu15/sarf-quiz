@@ -81,43 +81,60 @@ enum PracticeHomeBench {
 
     // MARK: - Setup bar
 
-    /// The bar asking three kinds, and the bar with nothing to ask.
+    /// The bar asking three kinds closed and open, then the bar with nothing to ask
+    /// closed: its line says why Start is off.
     ///
     /// Used by: the setup-bar page.
     @MainActor static var setupBarPage: some View {
         VStack(spacing: Midad.space8) {
             setupBarAsking
+            setupBarAskingOpen
             setupBarWithNothing
         }
     }
 
     /// Sound verbs, forms I, II and X, māḍī and muḍāriʿ, maʿrūf, marfūʿ: three kinds
-    /// live, two retired.
+    /// live, two retired. Closed.
     ///
     /// Used by: the setup-bar page, and SetupBar's previews.
     @MainActor static var setupBarAsking: some View {
         setupBar(count: "≈ 1,400", countLabel: "words",
-                 asks: .liveKinds(["Form", "Tense", "Who the doer is"]),
-                 retired: [
-                     RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
-                     RetiredQuestionKind("Voice", reason: "only one voice reachable"),
-                 ])
+                 asks: askingThreeKinds, retired: twoRetired)
     }
 
-    /// The same setup with the māḍī dropped: two kinds left, three reasons.
+    /// The same bar open: the heading and count, each kind ticked, each reason.
+    ///
+    /// Used by: the setup-bar page, and SetupBar's previews.
+    @MainActor static var setupBarAskingOpen: some View {
+        setupBar(count: "≈ 1,400", countLabel: "words",
+                 asks: askingThreeKinds, retired: twoRetired, isExpanded: true)
+    }
+
+    private static let askingThreeKinds = SetupBarAsks.liveKinds([form, tense, doer])
+
+    private static let form = SetupBarAsks.Kind(label: "Form", shortLabel: "Form")
+    private static let tense = SetupBarAsks.Kind(label: "Tense", shortLabel: "Tense")
+    private static let doer = SetupBarAsks.Kind(label: "Who the doer can be", shortLabel: "Doer")
+
+    private static let twoRetired = [
+        RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
+        RetiredQuestionKind("Voice", reason: "only one voice reachable"),
+    ]
+
+    /// The same setup with the māḍī dropped: two kinds left, three reasons. Open.
     ///
     /// Used by: SetupBar's previews.
     @MainActor static var setupBarNarrowed: some View {
         setupBar(count: "≈ 700", countLabel: "words",
-                 asks: .liveKinds(["Form", "Who the doer is"]),
+                 asks: .liveKinds([form, doer]),
                  retired: [
                      RetiredQuestionKind("Tense", reason: "only one tense selected"),
                      RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
                      RetiredQuestionKind("Voice", reason: "only one voice reachable"),
-                 ])
+                 ], isExpanded: true)
     }
 
-    /// Nothing left to ask: the line, every reason, and Start disabled.
+    /// Nothing left to ask: the line in place of the kinds, and Start disabled. Closed.
     ///
     /// Used by: the setup-bar page, and SetupBar's previews.
     @MainActor static var setupBarWithNothing: some View {
@@ -126,7 +143,7 @@ enum PracticeHomeBench {
                  retired: [
                      RetiredQuestionKind("Form", reason: "only one form selected"),
                      RetiredQuestionKind("Tense", reason: "only one tense selected"),
-                     RetiredQuestionKind("Who the doer is", reason: "only one pronoun reachable"),
+                     RetiredQuestionKind("Who the doer can be", reason: "only one pronoun reachable"),
                  ])
     }
 
@@ -134,10 +151,15 @@ enum PracticeHomeBench {
         count: String,
         countLabel: String,
         asks: SetupBarAsks,
-        retired: [RetiredQuestionKind]
+        retired: [RetiredQuestionKind],
+        isExpanded: Bool = false
     ) -> some View {
         SetupBar(heading: "This setup asks", count: count, countLabel: countLabel,
                  asks: asks, retired: retired,
+                 notAsked: retired.isEmpty ? nil : "\(retired.count) not asked",
+                 disclosure: SetupBarDisclosureWords(expanded: "Expanded", collapsed: "Collapsed",
+                                                     hint: "Shows or hides each kind, and why some are not asked"),
+                 isExpanded: .constant(isExpanded),
                  lengthLabel: "How many", lengths: lengths, length: .constant("10"),
                  startLabel: "Start") {}
     }

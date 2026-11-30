@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awzan iOS: the map</title>
+<style>
+:root{
+  --ground:#f6f2ea;--raised:#fffdf8;--fill:#ece6da;--line:#e0d8ca;--line-strong:#8f8474;
+  --ink:#1d1a16;--ink-muted:#5f574c;--ink-faint:#9a9084;--sign:#b02e1c;--sign-soft:#f7e3da;
+  --correct:#16705d;--correct-soft:#dcefe7;
+  --core:#16705d;--core-soft:#dcefe7;--quiz:#8a5a12;--quiz-soft:#f4e8d2;--app:#3d4f86;--app-soft:#e2e6f2;
+  --font-serif:Newsreader,"Iowan Old Style",Georgia,serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#171512;--raised:#211e1a;--fill:#2a2621;--line:#332e28;--line-strong:#7c7266;
+  --ink:#eee7db;--ink-muted:#ada395;--ink-faint:#6f675c;--sign:#f47a5f;--sign-soft:#3a221c;
+  --correct:#62cfb1;--correct-soft:#15302a;
+  --core:#62cfb1;--core-soft:#15302a;--quiz:#e0b36a;--quiz-soft:#33281a;--app:#9fb1ea;--app-soft:#1f2538;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:32px 16px 64px}
+h1{font-family:var(--font-serif);font-weight:500;font-size:34px;margin:0 0 4px}
+h2{font-family:var(--font-serif);font-weight:500;font-size:24px;margin:44px 0 6px}
+h3{margin:0 0 6px;font-size:16px}
+p{margin:6px 0}
+.lede{color:var(--ink-muted);max-width:720px}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--fill);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.note{border-left:3px solid var(--line-strong);background:var(--fill);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;color:var(--ink-muted)}
+.note b{color:var(--ink)}
+.q{border-left-color:var(--sign);background:var(--sign-soft)}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--fill);color:var(--ink-muted);margin-right:4px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--font-sans);fill:var(--ink)}
+.layer h3 .tag{font-size:12px;font-weight:500;padding:1px 8px;border-radius:999px;margin-left:6px}
+.core{border-top:4px solid var(--core)} .core .tag{background:var(--core-soft);color:var(--core)}
+.quiz{border-top:4px solid var(--quiz)} .quiz .tag{background:var(--quiz-soft);color:var(--quiz)}
+.app{border-top:4px solid var(--app)} .app .tag{background:var(--app-soft);color:var(--app)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap;font-family:var(--font-mono);font-size:13px;color:var(--ink-muted);width:1%}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--ground);display:grid;place-items:center;font-weight:600;font-size:14px}
+.steps .who{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-faint)}
+.deep{font-size:13px;color:var(--ink-faint);margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Awzan iOS: the map</h1>
+<p class="lede">The whole iOS app in three layers, how it starts up, and the folders inside each layer. Point at any section you want to go deeper into.</p>
+
+<!-- ============ 1. LAYERS ============ -->
+<h2 id="layers">1 · Three layers, one direction</h2>
+<p class="lede">Everything under <code>ios/</code> is one of three things. Each layer only knows about the layers below it.</p>
+
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="layers-t">
+  <title id="layers-t">The app depends on SarfQuiz, which depends on SarfCore</title>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--line-strong)"/></marker></defs>
+
+  <g id="n-app"><title>Awzan: the app target</title>
+    <rect x="40" y="16" width="560" height="84" rx="14" fill="var(--app-soft)" stroke="var(--app)" stroke-width="1.5"/>
+    <text x="64" y="50" font-size="20" font-weight="600" style="fill:var(--app)">Awzan  ·  the app</text>
+    <text x="64" y="76" font-size="14" style="fill:var(--ink-muted)">screens, design system, saved history, settings</text>
+  </g>
+  <g id="n-quiz"><title>SarfQuiz: Swift package</title>
+    <rect x="40" y="128" width="560" height="84" rx="14" fill="var(--quiz-soft)" stroke="var(--quiz)" stroke-width="1.5"/>
+    <text x="64" y="162" font-size="20" font-weight="600" style="fill:var(--quiz)">SarfQuiz  ·  quiz rules</text>
+    <text x="64" y="188" font-size="14" style="fill:var(--ink-muted)">which words, which questions, is it right, which tip</text>
+  </g>
+  <g id="n-core"><title>SarfCore: Swift package</title>
+    <rect x="40" y="240" width="560" height="84" rx="14" fill="var(--core-soft)" stroke="var(--core)" stroke-width="1.5"/>
+    <text x="64" y="274" font-size="20" font-weight="600" style="fill:var(--core)">SarfCore  ·  morphology</text>
+    <text x="64" y="300" font-size="14" style="fill:var(--ink-muted)">roots, grammar tables, conjugation engines</text>
+  </g>
+  <path d="M320 100 V126" stroke="var(--line-strong)" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M320 212 V238" stroke="var(--line-strong)" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M600 58 H640 V282 H604" fill="none" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arr)"/>
+  <text x="652" y="176" font-size="13" style="fill:var(--ink-faint)">also uses directly</text>
+
+  <g id="n-data"><title>Bundled data files</title>
+    <rect x="700" y="240" width="170" height="84" rx="14" fill="var(--raised)" stroke="var(--line-strong)" stroke-dasharray="4 4"/>
+    <text x="716" y="268" font-size="13" font-weight="600">bundled data</text>
+    <text x="716" y="290" font-size="12.5" style="fill:var(--ink-muted)">roots.json · 100 KB</text>
+    <text x="716" y="310" font-size="12.5" style="fill:var(--ink-muted)">golden-corpus.json · 2 MB</text>
+  </g>
+  <path d="M700 282 H604" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="40" y="12" font-size="11" style="fill:var(--ink-faint)">ARROW = "imports"</text>
+</svg>
+
+<div class="grid" style="margin-top:14px">
+  <div class="card layer core"><h3>SarfCore <span class="tag">package · 41 files · ~4.7k lines</span></h3>
+    <p>The Arabic. It knows roots, verb types, forms I–X, and how to build every word of every chart. It knows nothing about quizzes or screens.</p>
+    <p class="deep"><code>ios/Packages/SarfCore/</code> · 50 test files</p></div>
+  <div class="card layer quiz"><h3>SarfQuiz <span class="tag">package · 100 files · ~5.7k lines</span></h3>
+    <p>The teaching. It picks words, builds questions, grades answers, and picks the tip after a miss. It is plain Swift with no UI, so it is all testable.</p>
+    <p class="deep"><code>ios/Packages/SarfQuiz/</code> · 131 test files</p></div>
+  <div class="card layer app"><h3>Awzan <span class="tag">app target · 191 files · ~16.4k lines</span></h3>
+    <p>The iPhone app. It holds the SwiftUI screens, the Midad look, and saving your history on the phone. Logic stays in the packages, so this layer only shows things and stores them.</p>
+    <p class="deep"><code>ios/Awzan/</code> · 147 test files in <code>ios/AwzanTests/</code></p></div>
+</div>
+
+<div class="note"><b>Why the app is the biggest layer:</b> about a third of its lines (5.6k) are the 54 design-system components, the cards, chips, sheets and rows drawn from <code>design/midad/</code>. The screens themselves are thin.</div>
+<div class="note"><b>Side note, how this matches the JS:</b> the web prototype in <code>web-prototype/</code> has the same split. Its engines correspond to SarfCore, its quiz logic to SarfQuiz, and its screens to Awzan. The Swift was ported from it, and tests check that both give the same answers.</div>
+
+<!-- ============ 2. STARTUP ============ -->
+<h2 id="startup">2 · How the app starts up</h2>
+<p class="lede">The entry point is <code>ios/Awzan/App/AwzanApp.swift</code>, a 26-line file marked <code>@main</code>. Startup takes about 0.15 s in a debug build, all before the first screen.</p>
+
+<svg viewBox="0 0 900 250" role="img" aria-labelledby="st-t">
+  <title id="st-t">Startup: AwzanApp loads AppModel, then AppRoot shows the tabs or a failure screen</title>
+  <defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--line-strong)"/></marker></defs>
+  <g id="s-launch"><title>iOS launches the app</title>
+    <rect x="10" y="80" width="130" height="70" rx="12" fill="var(--raised)" stroke="var(--line-strong)"/>
+    <text x="75" y="111" font-size="14" font-weight="600" text-anchor="middle">iOS</text>
+    <text x="75" y="131" font-size="12" text-anchor="middle" style="fill:var(--ink-muted)">taps the icon</text></g>
+  <g id="s-app"><title>AwzanApp</title>
+    <rect x="175" y="80" width="150" height="70" rx="12" fill="var(--app-soft)" stroke="var(--app)"/>
+    <text x="250" y="111" font-size="14" font-weight="600" text-anchor="middle" style="fill:var(--app)">AwzanApp</text>
+    <text x="250" y="131" font-size="12" text-anchor="middle" style="fill:var(--ink-muted)">@main</text></g>
+  <g id="s-load"><title>AppModel.load</title>
+    <rect x="360" y="20" width="230" height="190" rx="12" fill="var(--app-soft)" stroke="var(--app)"/>
+    <text x="475" y="46" font-size="14" font-weight="600" text-anchor="middle" style="fill:var(--app)">AppModel.load()</text>
+    <rect x="378" y="60" width="194" height="40" rx="8" fill="var(--core-soft)" stroke="var(--core)"/>
+    <text x="475" y="85" font-size="12.5" text-anchor="middle">lexicon ← roots.json</text>
+    <rect x="378" y="108" width="194" height="40" rx="8" fill="var(--core-soft)" stroke="var(--core)"/>
+    <text x="475" y="133" font-size="12.5" text-anchor="middle">conjugation ← engines</text>
+    <rect x="378" y="156" width="194" height="40" rx="8" fill="var(--raised)" stroke="var(--line-strong)"/>
+    <text x="475" y="181" font-size="12.5" text-anchor="middle">history store (on phone)</text></g>
+  <g id="s-ok"><title>Success: the four tabs</title>
+    <rect x="640" y="20" width="250" height="80" rx="12" fill="var(--correct-soft)" stroke="var(--correct)"/>
+    <text x="765" y="52" font-size="14" font-weight="600" text-anchor="middle" style="fill:var(--correct)">RootView</text>
+    <text x="765" y="74" font-size="12" text-anchor="middle" style="fill:var(--ink-muted)">Home · Practice · Tables · More</text></g>
+  <g id="s-fail"><title>Failure screen</title>
+    <rect x="640" y="130" width="250" height="80" rx="12" fill="var(--sign-soft)" stroke="var(--sign)"/>
+    <text x="765" y="162" font-size="14" font-weight="600" text-anchor="middle" style="fill:var(--sign)">"The verbs did not load"</text>
+    <text x="765" y="184" font-size="12" text-anchor="middle" style="fill:var(--ink-muted)">shows the error text</text></g>
+  <path d="M140 115 H172" stroke="var(--line-strong)" stroke-width="2" marker-end="url(#arr2)"/>
+  <path d="M325 115 H357" stroke="var(--line-strong)" stroke-width="2" marker-end="url(#arr2)"/>
+  <path d="M590 90 H612 V60 H637" fill="none" stroke="var(--line-strong)" stroke-width="2" marker-end="url(#arr2)"/>
+  <path d="M590 140 H612 V170 H637" fill="none" stroke="var(--line-strong)" stroke-width="2" marker-end="url(#arr2)"/>
+  <text x="600" y="240" font-size="12" text-anchor="middle" style="fill:var(--ink-faint)">AppRoot decides which one</text>
+</svg>
+
+<div class="card" style="margin-top:12px">
+<ol class="steps">
+  <li><b>iOS starts <code>AwzanApp</code>.</b> In debug builds it first checks that the bundled Arabic fonts registered. A missing font would quietly fall back to Helvetica, so this catches it.
+    <div class="who">Awzan/App/AwzanApp.swift</div></li>
+  <li><b>It calls <code>AppModel.load()</code></b>, which builds the one shared object the whole app runs on. It does three things, in order:
+    <ul style="margin:6px 0 0;padding-left:18px">
+      <li><b>Lexicon:</b> reads <code>roots.json</code> (every root, its forms and meanings) and validates it.</li>
+      <li><b>Conjugation:</b> reads <code>golden-corpus.json</code>, refuses to start if it wasn't made from this exact <code>roots.json</code>, then connects each verb type to its engine. Six types have engines. Lafīf has none, so it has no words.</li>
+      <li><b>History:</b> opens the SwiftData store of past answers. It lives on the phone only, with no iCloud.</li>
+    </ul>
+    <div class="who">Awzan/App/AppModel.swift → SarfCore LexiconService.load, ConjugationService.load</div></li>
+  <li><b>The model wires up everything that lasts while the app is open:</b> the history writer, the stats reader, the thing that starts each quiz run, and each tab's own state (Tables' choices, the Practice draft, More's data count).
+    <div class="who">AppModel.init</div></li>
+  <li><b>If any step fails</b> (a broken lexicon, a stale corpus, a store that won't open), the app does not limp along with empty data. It shows <i>"The verbs did not load"</i> with the error text, so a screenshot names the bad file.
+    <div class="who">Awzan/App/AppRoot.swift → StartupFailureView</div></li>
+  <li><b>If everything loads</b>, <code>RootView</code> draws the four tabs and applies the Paper/Night setting. A quiz is never a tab. It is one full-screen cover laid over the tabs, opened from Home or Practice, and it closes itself at Done or Quit.
+    <div class="who">Awzan/App/RootView.swift, AppTab.swift</div></li>
+</ol>
+</div>
+
+<div class="note"><b>Side note, debug-only switches:</b> in a debug build, launch variables can open the app straight into the design gallery (<code>AWZAN_GALLERY</code>), a tab (<code>AWZAN_TAB=more</code>), or a quiz (<code>AWZAN_QUIZ=identify</code>). The agents used these for screenshots. They are compiled out of a release build.</div>
+<div class="note"><b>Side note, a rule this shows:</b> SarfQuiz never sees your settings. <code>AppModel.playableTypes</code> is the one place that combines settings, lexicon and engines into "which verb types can be drilled", and the quiz is just handed that list. This is the "validate once, at a boundary" rule from CLAUDE.md.</div>
+<div class="note q"><b>Worth questioning:</b> every verb type now has an engine or is unbuilt, so nothing reads words from the 2 MB corpus anymore. Startup still loads and decodes it, only for the "made from this roots.json" check. It's harmless at 0.15 s, but you may want it gone from the shipped app. The sprint plan already says to keep the corpus until R7 (lafīf) is done or dropped.</div>
+
+<!-- ============ 3. INSIDE EACH LAYER ============ -->
+<h2 id="inside">3 · What's inside each layer</h2>
+<p class="lede">Folders, not files, roughly in reading order. Pick any row to go deeper.</p>
+
+<div class="grid">
+<div class="card layer core"><h3>SarfCore <span class="tag">morphology</span></h3>
+<table>
+<tr><td>Models</td><td>The vocabulary: root, verb type, form, bāb, chart (tense × voice × mood), pronoun slots</td></tr>
+<tr><td>Lexicon</td><td>Loads <code>roots.json</code> and works out each root's verb type from its letters</td></tr>
+<tr><td>Grammar</td><td>The tables of stems, endings and noun patterns, one file per verb type. This is the biggest folder (2.2k lines), and it is data more than code</td></tr>
+<tr><td>Conjugation</td><td><code>ConjugationService</code>, the one way to get a word in. It checks every request</td></tr>
+<tr><td>…/Engines</td><td>One conjugator per verb type (sālim, mahmūz, muḍāʿaf, mithāl, ajwaf, nāqiṣ)</td></tr>
+<tr><td>…/Corpus</td><td>The stand-in that looked words up instead of building them, and the answer key the tests check against</td></tr>
+<tr><td>Text</td><td>Small Arabic string helpers</td></tr>
+</table></div>
+
+<div class="card layer quiz"><h3>SarfQuiz <span class="tag">quiz rules</span></h3>
+<table>
+<tr><td>Models</td><td>Question, Answer, QuizPlan, WordSpec: the shapes everything else passes around</td></tr>
+<tr><td>Pool</td><td>Which words a plan can draw from, and the random sources</td></tr>
+<tr><td>Rules</td><td>Declarative tables: which questions apply to which words</td></tr>
+<tr><td>Builders</td><td>Turn a word into a question: produce, from-meaning, derived, parse</td></tr>
+<tr><td>Run</td><td>A quiz in progress: next question, repeats, end</td></tr>
+<tr><td>Grading</td><td><code>grade()</code>, the only judge of right and wrong</td></tr>
+<tr><td>Tips</td><td>The 41 explanations shown after a miss</td></tr>
+<tr><td>Glossary · Meaning</td><td>Term names and English glosses</td></tr>
+<tr><td>Recount</td><td>Practice's live "how many questions this setup gives"</td></tr>
+<tr><td>Drills · Cover</td><td>Home's ready-made drills, and what the quiz cover is opened with</td></tr>
+</table></div>
+
+<div class="card layer app"><h3>Awzan <span class="tag">the app</span></h3>
+<table>
+<tr><td>App</td><td>Startup (section 2)</td></tr>
+<tr><td>Features</td><td>One folder per screen: Home, Practice, Quiz, Results, Tables, More. Quiz is the largest (2.4k)</td></tr>
+<tr><td>DesignSystem</td><td>Midad tokens (colour, type, spacing), 54 shared components, and a gallery that shows them all</td></tr>
+<tr><td>Services</td><td>History (saving answers, stats for Home/Results) and Settings (the declarative settings table)</td></tr>
+<tr><td>Models</td><td>The saved-history records and their SwiftData schema</td></tr>
+<tr><td>Resources</td><td>Fonts, icons, Info.plist</td></tr>
+</table></div>
+</div>
+
+<div class="note"><b>Also under <code>ios/</code>:</b> <code>tools/</code> holds scripts, not app code. <code>map.mjs</code> writes <code>docs/max/MAP.md</code> (one line per Swift file, by layer), and the rest are the agents' simulator and screenshot scripts. If you want a file-level view of any folder, MAP.md is that view.</div>
+
+<!-- ============ 4. ENGINE READING ORDER ============ -->
+<h2 id="engines">4 · Reviewing the engines: where to start, in what order</h2>
+<p class="lede">All engine code is in SarfCore, under <code>ios/Packages/SarfCore/Sources/SarfCore/</code>. Each verb type is <b>two files</b>: a <i>grammar</i> file (tables of stems, endings and noun patterns, mostly data) and a <i>conjugator</i> (the short code that puts a word together from those tables). Every weak type borrows from sālim's tables, so sālim is the base you read everything else against.</p>
+
+<div class="note"><b>Side note, what's already recorded as read</b> (<code>Awzan/Features/More/EngineReadState.swift</code>, shown on More's debug page): <b>sālim: read</b> · <b>muḍāʿaf: first pass</b> (the grammar, plus the start of its conjugator) · everything else: not recorded. When you finish a type, change its line there to mark it read.</div>
+
+<svg viewBox="0 0 900 200" role="img" aria-labelledby="ord-t">
+  <title id="ord-t">Reading order: foundations, then sālim, then each weak type</title>
+  <defs><marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--line-strong)"/></marker></defs>
+  <g id="o-found"><title>Foundations</title><rect x="10" y="20" width="200" height="160" rx="12" fill="var(--raised)" stroke="var(--line-strong)"/>
+    <text x="110" y="48" font-size="14" font-weight="600" text-anchor="middle">A · Foundations</text>
+    <text x="110" y="76" font-size="12" text-anchor="middle" style="fill:var(--ink-muted)">the vocabulary</text>
+    <text x="110" y="96" font-size="12" text-anchor="middle" style="fill:var(--ink-muted)">the one door</text>
+    <text x="110" y="116" font-size="12" text-anchor="middle" style="fill:var(--ink-muted)">shared machinery</text>
+    <text x="110" y="160" font-size="11" text-anchor="middle" style="fill:var(--ink-faint)">~1.4k lines · skim if fresh</text></g>
+  <g id="o-salim"><title>Sālim</title><rect x="240" y="20" width="130" height="160" rx="12" fill="var(--core-soft)" stroke="var(--core)"/>
+    <text x="305" y="48" font-size="14" font-weight="600" text-anchor="middle" style="fill:var(--core)">B · sālim</text>
+    <text x="305" y="76" font-size="12" text-anchor="middle" style="fill:var(--ink-muted)">the base</text>
+    <text x="305" y="96" font-size="12" text-anchor="middle" style="fill:var(--ink-muted)">376 lines</text>
+    <text x="305" y="160" font-size="11" text-anchor="middle" style="fill:var(--correct)">✓ read</text></g>
+  <g id="o-weak"><title>The weak types, in build order</title>
+    <rect x="400" y="20" width="490" height="160" rx="12" fill="var(--raised)" stroke="var(--line-strong)"/>
+    <text x="645" y="48" font-size="14" font-weight="600" text-anchor="middle">C · the weak types, in the order they were built</text>
+    <g font-size="12.5">
+      <rect x="414" y="66" width="82" height="62" rx="8" fill="var(--quiz-soft)" stroke="var(--quiz)"/><text x="455" y="92" text-anchor="middle">muḍāʿaf</text><text x="455" y="112" text-anchor="middle" font-size="11" style="fill:var(--ink-muted)">475</text>
+      <rect x="510" y="66" width="82" height="62" rx="8" fill="var(--fill)" stroke="var(--line-strong)"/><text x="551" y="92" text-anchor="middle">hamza</text><text x="551" y="112" text-anchor="middle" font-size="11" style="fill:var(--ink-muted)">214 · shared</text>
+      <rect x="606" y="66" width="82" height="62" rx="8" fill="var(--raised)" stroke="var(--line-strong)"/><text x="647" y="92" text-anchor="middle">mahmūz</text><text x="647" y="112" text-anchor="middle" font-size="11" style="fill:var(--ink-muted)">175</text>
+      <rect x="702" y="66" width="82" height="62" rx="8" fill="var(--raised)" stroke="var(--line-strong)"/><text x="743" y="92" text-anchor="middle">mithāl</text><text x="743" y="112" text-anchor="middle" font-size="11" style="fill:var(--ink-muted)">394</text>
+      <rect x="798" y="66" width="82" height="62" rx="8" fill="var(--raised)" stroke="var(--line-strong)"/><text x="839" y="92" text-anchor="middle">ajwaf</text><text x="839" y="112" text-anchor="middle" font-size="11" style="fill:var(--ink-muted)">399</text>
+    </g>
+    <rect x="606" y="138" width="274" height="32" rx="8" fill="var(--raised)" stroke="var(--line-strong)"/><text x="743" y="159" font-size="12.5" text-anchor="middle">nāqiṣ · 801 · last, the hardest</text>
+    <text x="455" y="160" font-size="11" text-anchor="middle" style="fill:var(--quiz)">◐ half read</text></g>
+  <path d="M210 100 H237" stroke="var(--line-strong)" stroke-width="2" marker-end="url(#arr3)"/>
+  <path d="M370 100 H397" stroke="var(--line-strong)" stroke-width="2" marker-end="url(#arr3)"/>
+</svg>
+
+<div class="card" style="margin-top:12px">
+<h3>A · Foundations: read once, before any verb type</h3>
+<table>
+<tr><td>1 · the vocabulary</td><td><code>Models/</code>: <code>VerbType</code> (the two layers: <code>ajwaf_waw</code> routes the engine, <code>ajwaf</code> is what a student picks), <code>Bab</code>, <code>ChartShape</code> (the nine charts), <code>Root</code> / <code>RootForm</code>, <code>ConjugationSpec</code> (root + form + chart), <code>Vocabulary</code> (pronoun slots, forms I–X), <code>GrammarTypes</code> (the shapes every grammar table is written in)</td></tr>
+<tr><td>2 · the one door</td><td><code>Conjugation/ConjugationService.swift</code> is where every precondition is checked (does this form have a passive, does this root have that form). <code>VerbTypeConjugator.swift</code> is the 4-method contract every engine fills in. <code>EngineBacking.swift</code> + <code>ConjugationService+Load.swift</code> decide which engine answers for which type</td></tr>
+<tr><td>3 · shared machinery</td><td><code>Engines/Templates.swift</code> (fill <code>1َ2َ3</code> with the root, join stem and ending, the hamzat al-waṣl of the command, NFC). <code>Grammar/SharedGrammar.swift</code> (facts true for every type: the muḍāriʿ prefix, which ending set each chart uses). <code>Grammar/GoverningParticle.swift</code></td></tr>
+</table>
+<p class="deep">Since you've read sālim, these will mostly be familiar. Skim them to refresh, then move on.</p>
+</div>
+
+<div class="card" style="margin-top:12px">
+<h3>For each verb type, the same five steps</h3>
+<ol class="steps">
+  <li><b>Grammar file first</b>: <code>Grammar/&lt;Type&gt;Grammar.swift</code>. Check its tables against your paper chart. Look for where it says "same as sālim" and where it differs. The differences are the verb type.</li>
+  <li><b>Then the conjugator</b>: <code>Conjugation/Engines/&lt;Type&gt;Conjugator.swift</code>. It's short, and its doc comment opens with a worked Arabic example.</li>
+  <li><b>Then its tests, as a checklist</b> in <code>ios/Packages/SarfCore/Tests/SarfCoreTests/</code>. <code>&lt;Type&gt;GrammarTests</code> checks the tables, <code>&lt;Type&gt;EngineTests</code> checks hand-picked words, <code>&lt;Type&gt;ChartAuditTests</code> checks whole charts, and <code>&lt;Type&gt;ParityTests</code> checks for zero difference from the JS corpus.</li>
+  <li><b>Then the recorded decisions</b> for that type in <code>docs/KNOWN_CONJUGATION_ERRORS.md</code>. "Real errors" is empty today. The "Recorded decisions" are the places the output differs from libqutrub on purpose, so read them before calling something a bug.</li>
+  <li><b>Mark it read</b> by changing its line in <code>EngineReadState.swift</code>.</li>
+</ol>
+<p class="deep">The JS twin is always beside it: <code>web-prototype/js/grammar/&lt;type&gt;-grammar.js</code> and <code>web-prototype/js/conjugation/&lt;type&gt;-conjugator.js</code>. The Swift was ported literally, so you can read them line against line.</p>
+</div>
+
+<div class="card" style="margin-top:12px">
+<h3>C · The order, and why</h3>
+<table>
+<tr><td>1 · muḍāʿaf</td><td><b>Finish what you started.</b> It needs no hamza handling, and its grammar names sālim's stems wherever they're the same (your D5). The new idea is the merge: مَدَّ, not مَدَدَ. <code>MudaafGrammar.swift</code> (393, the biggest table) · <code>MudaafConjugator.swift</code> (82)</td></tr>
+<tr><td>2 · hamza seating</td><td><b>Not a verb type, but a pass three engines run on every finished word</b> (mahmūz, mithāl, nāqiṣ). It puts each hamza on its carrier: يَ + سْءَلُ → يَسْأَلُ. Read it once here so it isn't a surprise later. <code>Engines/HamzaSeating.swift</code> (214)</td></tr>
+<tr><td>3 · mahmūz</td><td><b>The smallest:</b> sālim's tables plus the seating pass, and two small tables of its own. <code>MahmuzGrammar.swift</code> (98) · <code>MahmuzConjugator.swift</code> (77)</td></tr>
+<tr><td>4 · mithāl</td><td>A weak fāʾ (وَعَدَ → يَعِدُ). It's mostly sālim with the fāʾ dropped or changed, plus the long-vowel clean-up in <code>Templates.unmarkMaddLetters</code>. <code>MithalGrammar.swift</code> (250) · <code>MithalConjugator.swift</code> (144)</td></tr>
+<tr><td>5 · ajwaf</td><td>A weak middle letter (قَالَ، قُلْتُ). Mostly its own stems, so you're reading new tables, not differences from sālim. <code>AjwafGrammar.swift</code> (285) · <code>AjwafConjugator.swift</code> (114)</td></tr>
+<tr><td>6 · nāqiṣ</td><td><b>Last, because it is the largest and the hardest:</b> a weak final letter that changes the endings too (دَعَا، دَعَوْا، يَدْعُونَ). It's split over three grammar files, and its conjugator has the most logic of any. <code>NaqisGrammar.swift</code> (317) · <code>+Endings</code> (106) · <code>+Nouns</code> (115) · <code>NaqisConjugator.swift</code> (263)</td></tr>
+<tr><td>— lafīf</td><td>Nothing to read. It has no engine yet (R7).</td></tr>
+</table>
+<p class="deep">This is the order the engines were built in during the sprint (R2–R6), so each one only leans on what came before it. If you'd rather start with the easiest, swap in mahmūz (after hamza seating) ahead of muḍāʿaf. Nothing else changes.</p>
+</div>
+
+<div class="note"><b>Side note, how big this is:</b> about 2.6k lines for the six types plus hamza seating, on top of the ~1.4k foundations. Roughly 60% of that is tables, so it reads faster than the line count suggests. Nāqiṣ alone is about a third.</div>
+
+<h2>Where to go next</h2>
+<p class="lede">Tell me which section to open up. Here are some natural next steps:</p>
+<div class="grid">
+  <div class="card"><span class="pill">flow</span><b>One question, end to end</b><p>From Practice's Start to the plan, pool, builder, run, grade, tip, history and Results. This is what Walkthrough 1 covers.</p></div>
+  <div class="card"><span class="pill">SarfCore</span><b>How a word is built</b><p>ConjugationService → the engine → grammar tables, for one verb like كَتَبَ.</p></div>
+  <div class="card"><span class="pill">Awzan</span><b>How a screen is built</b><p>Screen → its model → the design components, taking Practice or Quiz as the example.</p></div>
+</div>
+
+</main>
+</body>
+</html>

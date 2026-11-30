@@ -25,8 +25,9 @@ struct QuestionVocabularyTests {
     }
 
     /// The case order is the card's order, top to bottom.
-    @Test func theFiveAxesSavedIdsInCardOrder() {
-        #expect(ParseAxis.allCases.map(\.rawValue) == ["form", "tense", "mood", "voice", "doer"])
+    @Test func theEightAxesSavedIdsInCardOrder() {
+        #expect(ParseAxis.allCases.map(\.rawValue) == ["form", "tense", "mood", "voice", "doer",
+                                                      "gender", "person", "number"])
     }
 
     @Test func theIrabRowsFourAnswers() {
@@ -37,9 +38,9 @@ struct QuestionVocabularyTests {
         #expect(SelectionRule.allCases.map(\.rawValue) == ["one", "many"])
     }
 
-    @Test func theTenJudgementCategoriesSavedIds() {
+    @Test func theThirteenJudgementCategoriesSavedIds() {
         #expect(JudgementCategory.allCases.map(\.rawValue) == [
-            "form", "tense", "mood", "voice", "doer",
+            "form", "tense", "mood", "voice", "doer", "gender", "person", "number",
             "derivedPick", "derivedKind", "derivedForm", "produce", "fromMeaning",
         ])
     }

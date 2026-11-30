@@ -28,6 +28,10 @@ extension LiveRule {
             case .moods:        return cells.moods.count > 1
             case .voices:       return cells.voices.count > 1
             case .pronounSlots: return cells.pronounSlots.count > 1
+            // Common counts as a gender of its own: أَنَا beside هُوَ is still a question.
+            case .pronounGenders: return cells.pronounGenders.count > 1
+            case .pronounPersons: return cells.pronounPersons.count > 1
+            case .pronounNumbers: return cells.pronounNumbers.count > 1
             }
 
         case .whileDerivedNounsVary(let fact, _):

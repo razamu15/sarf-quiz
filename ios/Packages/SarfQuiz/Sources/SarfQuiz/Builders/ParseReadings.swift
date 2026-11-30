@@ -7,6 +7,7 @@ import SarfCore
 /// each reading once.
 ///
 ///     تَنْصُرُ, doer she ✓ you (m) ✓          →   she helps / will help · you (m) help / will help
+///     تَنْصُرُ, gender m f · person 2nd 3rd · singular   →   the same two
 ///     يَكْتُبَا, iʿrāb manṣūb ✓ majzūm ✓      →   they two (m) will not write · they two (m) did not write
 ///     يَنْصُرْنَ from the manṣūb chart, mabnī ✓  →   they (f, 3+) help / will help · … will not help · … did not help
 ///     تَكَاتَبُوا, tense past ✓ command ✓       →   they (m, 3+) wrote to one another · write to one another! (you (m, 3+))
@@ -28,7 +29,7 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
     // keeps its drawn chart's: يَنْصُرْنَ in a naṣb-only quiz is "will not help".
     var moods: [Mood?] = [spec.mood]
     var voices = [spec.voice]
-    var slots = [drawn.slot]
+    let slots = doerSlotsMarkedRight(by: rows, drawnSlot: drawn.slot)
     // The chart of the reading that leads: the drawn one, but for a mabnī present's.
     var leadingShape = spec.shape
     for row in rows {
@@ -80,11 +81,9 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
                 guard case .voice(let voice) = key else { preconditionFailure("the voice row has a \(key) chip") }
                 return voice
             }
-        case .doer:
-            slots = row.correctKeys.map { key in
-                guard case .pronounSlot(let slot) = key else { preconditionFailure("the doer row has a \(key) chip") }
-                return slot
-            }
+        // Named together above.
+        case .doer, .gender, .person, .number:
+            continue
         }
     }
 

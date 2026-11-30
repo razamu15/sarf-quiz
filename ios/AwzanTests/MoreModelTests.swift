@@ -34,9 +34,9 @@ final class MoreModelTests {
 
     /// The rows are the table's `user` settings, in its order, and no lever.
     @Test func theRowsAreTheUserSettingsInTableOrder() {
-        #expect(model.settingRows.map(\.id) == [.appearance, .defaultQuizLength])
+        #expect(model.settingRows.map(\.id) == [.appearance, .defaultQuizLength, .doerQuestionStyle])
         #expect(model.settingRows.map(\.id) == Settings.entries.filter { $0.audience == .user }.map(\.id))
-        #expect(model.settingRows.map(\.title) == ["Appearance", "Default quiz length"])
+        #expect(model.settingRows.map(\.title) == ["Appearance", "Default quiz length", "Ask the doer by"])
     }
 
     @Test func eachRowOffersItsSettingsChoices() throws {
@@ -54,7 +54,7 @@ final class MoreModelTests {
         settings[.appearance] = .night
         settings[.defaultQuizLength] = .twenty
         let reopened = MoreModel(settings: Settings(defaults: defaults), bundle: .main)
-        #expect(reopened.settingRows.map(\.selectedOption.label) == ["Night", "20"])
+        #expect(reopened.settingRows.map(\.selectedOption.label) == ["Night", "20", "Pronoun"])
     }
 
     // MARK: Choosing

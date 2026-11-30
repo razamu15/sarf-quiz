@@ -15,7 +15,7 @@ public struct ParadigmGridCell: Equatable, Sendable {
     /// The conjugated word: `تَنْصُرُ`. Nil when the chart has no word here; the cell
     /// then shows a dash on `ground`.
     public let word: String?
-    /// Outlined in `select`: the cell the question came from, or every cell its word
+    /// Outlined in `selectLine`: the cell the question came from, or every cell its word
     /// could be (تَنْصُرُ is هِيَ and أَنْتَ).
     public let isHit: Bool
 
@@ -128,7 +128,7 @@ public enum ParadigmGridLayout: CaseIterable, Sendable {
 
 /// The paradigm as a grid: columns one, two and three-or-more, read right to left, and
 /// a row per person, with a heavier rule where the person changes. The hit cells are
-/// outlined in `select`, never in `sign`, which belongs to letters.
+/// outlined in `selectLine`, never in `sign`, which belongs to letters.
 ///
 ///     ParadigmGrid(.fullChart, cells: fourteenCells, columnHeads: heads)
 ///
@@ -232,7 +232,7 @@ public struct ParadigmGrid: View {
         // In right-to-left, trailing is the cell's left edge.
         .overlay(alignment: .trailing) { if hasRuleAfter { Rectangle().fill(Midad.line).frame(width: 1) } }
         .overlay(alignment: .top) { if opensPerson { hairline(Midad.lineStrong, height: 1.5) } }
-        .overlay { if cell.isHit { Rectangle().strokeBorder(Midad.select, lineWidth: 2) } }
+        .overlay { if cell.isHit { Rectangle().strokeBorder(Midad.selectLine, lineWidth: 2) } }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(cell.isHit ? .isSelected : [])
     }

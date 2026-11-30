@@ -8,14 +8,15 @@ import Observation
 /// One session of the quiz, from its first question to its last answer. The
 /// Quiz screen's model reads it and calls it; Results reads it once it is over.
 ///
-///     sessionKind    custom
-///     pool           sound verbs · I, II, X · past and present active marfūʿ · 1,400 cells · 10 asked
-///     source         drawnAtStart: all ten drawn when it began, nothing dropped
-///     questions      تَنْصُرُ, كَتَبْنَا, … ten parse cards
-///     currentIndex   2
-///     submission     parse: form I · tense present; the doer not picked yet
-///     answers        تَنْصُرُ ✕, كَتَبْنَا ✓
-///     endedAt        nil
+///     sessionKind         custom
+///     pool                sound verbs · I, II, X · past and present active marfūʿ · 1,400 cells · 10 asked
+///     doerQuestionStyle   pronoun
+///     source              drawnAtStart: all ten drawn when it began, nothing dropped
+///     questions           تَنْصُرُ, كَتَبْنَا, … ten parse cards
+///     currentIndex        2
+///     submission          parse: form I · tense present; the doer not picked yet
+///     answers             تَنْصُرُ ✕, كَتَبْنَا ✓
+///     endedAt             nil
 ///
 /// Only grade() judges an answer. The run tells its recorder each answer the
 /// moment it is graded, and knows nothing of how history is kept.
@@ -32,6 +33,10 @@ public final class QuizRun {
     /// The words the session draws from, and through it the plan. Same setup
     /// again starts from the same pool.
     public let pool: WordPool
+
+    /// How the session's parse cards ask the doer, decided when it started.
+    /// Same setup again and Drill these again ask it the same way.
+    public let doerQuestionStyle: DoerQuestionStyle
 
     // CHOICE: every field an intent changes has an internal setter, so the
     // run's starts and intents, each in its own file of SarfQuiz, can set it.
@@ -72,12 +77,13 @@ public final class QuizRun {
     // CHOICE: internal. A run is started from a pool or from given questions;
     // tests make one by hand.
     init(
-        sessionKind: SessionKind, pool: WordPool, source: QuestionSource, questions: [Question],
-        currentIndex: Int, submission: Submission, answers: [Answer], endedAt: Date?,
+        sessionKind: SessionKind, pool: WordPool, doerQuestionStyle: DoerQuestionStyle, source: QuestionSource,
+        questions: [Question], currentIndex: Int, submission: Submission, answers: [Answer], endedAt: Date?,
         recorder: any SessionRecorder, now: @escaping () -> Date
     ) {
         self.sessionKind = sessionKind
         self.pool = pool
+        self.doerQuestionStyle = doerQuestionStyle
         self.source = source
         self.questions = questions
         self.currentIndex = currentIndex

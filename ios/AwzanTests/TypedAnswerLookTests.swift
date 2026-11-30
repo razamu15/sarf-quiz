@@ -32,7 +32,7 @@ struct TypedAnswerLookTests {
 
     @Test func eachLookHasItsBorder() {
         #expect(TypedAnswerLook.idle.borderColor == Midad.lineStrong)
-        #expect(TypedAnswerLook.focused.borderColor == Midad.select)
+        #expect(TypedAnswerLook.focused.borderColor == Midad.selectLine)
         #expect(TypedAnswerLook.correct.borderColor == Midad.correct)
         #expect(TypedAnswerLook.wrong.borderColor == Midad.wrong)
     }

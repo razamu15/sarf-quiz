@@ -57,4 +57,36 @@ final class AppModelPracticeTests {
         #expect(app.practice.counted.plan.voices == [.malum, .majhul])
         #expect(app.practice.counted.questionCount == .words(2548))
     }
+
+    /// The doer style the Practice model counts with is the one the next quiz opens
+    /// with: the app's single accessor, which reads the setting.
+    @Test func thePracticeTabCountsWithTheDoerStyleTheNextQuizUses() throws {
+        let app = try AppModel.load(settings: settings)
+        #expect(app.practice.doerQuestionStyle() == app.doerQuestionStyle)
+        #expect(app.practice.doerQuestionStyle() == .pronoun)
+        settings[.doerQuestionStyle] = .genderPersonNumber
+        #expect(app.doerQuestionStyle == .genderPersonNumber)
+        #expect(app.practice.doerQuestionStyle() == .genderPersonNumber)
+    }
+
+    /// The setting set before launch: the first count already ticks Gender, Person
+    /// and Number, not the doer.
+    @Test func withTheSplitStyleOnTheFirstCountTicksGenderPersonAndNumber() throws {
+        settings[.doerQuestionStyle] = .genderPersonNumber
+        let app = try AppModel.load(settings: settings)
+        #expect(app.practice.counted.relevance.liveCategories == [.form, .tense, .gender, .person, .number])
+        #expect(app.practice.counted.questionCount == .words(1400))
+    }
+
+    /// The setting changed while the app is open: the count shown still ticks the doer
+    /// until the Practice tab appears, then it is recounted with the new rows.
+    @Test func aStyleChangedInMoreReachesTheBarWhenPracticeAppears() async throws {
+        let app = try AppModel.load(settings: settings)
+        #expect(app.practice.counted.relevance.liveCategories == [.form, .tense, .doer])
+        settings[.doerQuestionStyle] = .genderPersonNumber
+        #expect(app.practice.counted.relevance.liveCategories == [.form, .tense, .doer])
+        app.practice.recountIfOutOfDate()
+        #expect(await HeldRecount.ended(app.practice.runningRecount))
+        #expect(app.practice.counted.relevance.liveCategories == [.form, .tense, .gender, .person, .number])
+    }
 }

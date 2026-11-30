@@ -8,7 +8,7 @@
 import SwiftUI
 
 public extension ButtonStyle where Self == MidadButtonStyle {
-    /// The screen's main action, filled with the `action` colour (ink).
+    /// The screen's main action, filled with the `action` colour (gold).
     static var midadPrimary: MidadButtonStyle { MidadButtonStyle(kind: .primary) }
 
     /// A second action: outlined, with the same height as the primary.

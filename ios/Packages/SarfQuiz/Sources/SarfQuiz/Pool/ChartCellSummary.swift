@@ -15,7 +15,7 @@ import SarfCore
 /// majhūl whose verbs are all intransitive still has one voice.
 ///
 /// Used by: PoolContents, relevance (fewer than two values retires a row), the
-/// parse rows (the Form, Tense, Iʿrāb and Voice chips).
+/// parse rows (the Form, Tense, Iʿrāb, Voice, Gender, Person and Number chips).
 public struct ChartCellSummary: Hashable, Sendable {
     /// How many real cells: words, one per parse card.
     public let count: Int
@@ -25,4 +25,24 @@ public struct ChartCellSummary: Hashable, Sendable {
     public let moods: Set<Mood>
     public let voices: Set<Voice>
     public let pronounSlots: Set<PronounSlot>
+}
+
+// CHOICE: read off the slots each time, never stored beside them: each slot
+// states its own gender, person and number.
+extension ChartCellSummary {
+    /// The genders the cells' slots are said in: masculine, feminine and common
+    /// for a chart of all fourteen.
+    ///
+    /// Used by: relevance (the Gender row retires on one), the Gender row's chips.
+    public var pronounGenders: Set<PronounGender> { Set(pronounSlots.map(\.gender)) }
+
+    /// The persons the cells' slots are said in: the second alone for the command.
+    ///
+    /// Used by: relevance (the Person row retires on one), the Person row's chips.
+    public var pronounPersons: Set<GrammaticalPerson> { Set(pronounSlots.map(\.person)) }
+
+    /// The numbers the cells' slots are said in.
+    ///
+    /// Used by: relevance (the Number row retires on one), the Number row's chips.
+    public var pronounNumbers: Set<PronounNumber> { Set(pronounSlots.map(\.number)) }
 }

@@ -78,7 +78,7 @@ extension QuizRun {
         recorder.record(answer)
         // An endless run draws its next question once the last one drawn is answered.
         if case .drawnOneAtATime(var stream) = source, currentIndex == questions.count - 1 {
-            if let next = stream.next(from: pool) { questions.append(next) }
+            if let next = stream.next(from: pool, doerQuestionStyle: doerQuestionStyle) { questions.append(next) }
             source = .drawnOneAtATime(stream)
         }
         return answer

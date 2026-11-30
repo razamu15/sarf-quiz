@@ -71,7 +71,7 @@ final class MoreWordingTests {
         #expect(appearance.segments.map(\.value) == appearance.options)
         #expect(appearance.segments.map(\.english) == ["System", "Paper", "Night"])
 
-        let length = try #require(model.settingRows.last)
+        let length = try #require(model.settingRows.first { $0.id == .defaultQuizLength })
         #expect(length.segments.map(\.value) == length.options)
         #expect(length.segments.map(\.english) == ["5", "10", "20", "∞"])
     }

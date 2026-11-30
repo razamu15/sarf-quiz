@@ -62,6 +62,7 @@ extension ResultsModel.Miss {
     ///     derivedNounType(.ismFail)   doer noun (ism fāʿil)
     ///     form(.ii)                   Form II
     ///     pronounSlot(.p2ms)          you (m)
+    ///     grammaticalPerson(.third)   3rd
     ///     word, behind لَمْ             لَمْ يَنْصُرْ
     ///
     /// Used by: phrases(naming:).
@@ -74,6 +75,9 @@ extension ResultsModel.Miss {
         case .irabState(let state):      return .term(state.term.english)
         case .voice(let voice):          return .term(voice.term.english)
         case .pronounSlot(let slot):     return .term(slot.term.english)
+        case .grammaticalGender(let gender): return .term(gender.term.english)
+        case .grammaticalPerson(let person): return .term(person.term.english)
+        case .grammaticalNumber(let number): return .term(number.term.english)
         }
     }
 }

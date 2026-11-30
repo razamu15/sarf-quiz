@@ -178,6 +178,35 @@ struct AnswerSheetTests {
         #expect(try one.difference(from: other).area == 0)
     }
 
+    /// Beside Full table, a one-line verdict ends above the button's foot, so the short
+    /// sheet reaches past the verdict's column. The readings that start there stay out of
+    /// sight until the sheet opens.
+    @Test func aShortSheetBesideFullTableKeepsItsReadingsOutOfSight() throws {
+        func drawn(readings: [String]) throws -> RenderedView {
+            try RenderedView(
+                AnswerSheet(
+                    verdict: .cross, verdictWord: "Not quite", verdictNote: nil, readings: readings,
+                    fullTable: AnswerSheetButton("Full table") {}, diff: nil, explanation: "", tips: [],
+                    continueButton: AnswerSheetButton("") {}, height: shortUnmeasured
+                )
+                .frame(width: 390)
+            )
+        }
+        let withReadings = try drawn(readings: ["“he appears / will appear”"])
+        let without = try drawn(readings: [])
+        #expect(withReadings.size == without.size)
+        #expect(try withReadings.difference(from: without).area == 0)
+    }
+
+    /// A short sheet is shorter than a tall one by the readings and the details it keeps
+    /// out of sight.
+    @Test func aShortSheetIsShorterThanATallOne() throws {
+        let explanation = "شَرِبَتْ is فِعْل مَاضٍ, Form I, from شَرِبَ يَشْرَبُ."
+        let shortSheet = try drawnSheet(shortUnmeasured, readings: ["“she drank”"], explanation: explanation)
+        let tallSheet = try drawnSheet(tall, readings: ["“she drank”"], explanation: explanation)
+        #expect(tallSheet.size.height > shortSheet.size.height + 40)
+    }
+
     /// The handle is drawn on a short sheet with more to show, and on a tall one: the
     /// only `lineStrong` in a sheet with no Full table is its bar.
     @Test func aShortSheetAndATallOneDrawTheirHandle() throws {
@@ -186,7 +215,7 @@ struct AnswerSheetTests {
     }
 
     /// Given less height than it needs, a tall sheet keeps Continue at its foot and
-    /// scrolls the explanation above it. Continue's empty ink fill sits 20pt up from the
+    /// scrolls the explanation above it. Continue's empty action fill sits 20pt up from the
     /// bottom of a 260pt sheet whose explanation alone runs past 260pt.
     @Test func aTallSheetShortOfRoomKeepsContinueAtItsFoot() throws {
         let explanation = String(repeating: "تَنْصُرُ is فِعْل مُضَارِع, Form I, from نَصَرَ يَنْصُرُ. ", count: 8)
@@ -198,7 +227,7 @@ struct AnswerSheetTests {
             .frame(width: 390, height: 260)
         )
         // The button is 52pt tall, its foot 20pt from the sheet's.
-        #expect(drawn.share(of: Midad.ink, in: CGRect(x: 60, y: 200, width: 270, height: 28)) > 0.9)
+        #expect(drawn.share(of: Midad.action, in: CGRect(x: 60, y: 200, width: 270, height: 28)) > 0.9)
     }
 
     /// The diff slot draws the diff it is given: its marked letters and the tint behind them.

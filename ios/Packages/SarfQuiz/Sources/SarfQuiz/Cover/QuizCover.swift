@@ -99,6 +99,8 @@ extension QuizCover {
         closeCover()
     }
 
+    // CHOICE: a replay asks the doer as its run did, not as the setting says now:
+    // it is the same setup.
     /// Starts a fresh draw from the finished run's pool, saved as a replay, and
     /// shows its questions in this cover. An endless run's replay is endless.
     /// False, with Results still showing, when the pool gives no question, as
@@ -107,7 +109,8 @@ extension QuizCover {
     /// Used by: Results' Same setup again.
     public func sameSetupAgain() -> Bool {
         guard case .results(let run) = page else { preconditionFailure("sameSetupAgain() is for Results") }
-        guard let replay = starter.start(drawingFrom: run.pool, as: .replay) else { return false }
+        guard let replay = starter.start(drawingFrom: run.pool, as: .replay,
+                                         doerQuestionStyle: run.doerQuestionStyle) else { return false }
         page = .quiz(replay)
         return true
     }
@@ -121,6 +124,6 @@ extension QuizCover {
     public func drillAgain(_ misses: [Question]) {
         guard case .results(let run) = page else { preconditionFailure("drillAgain(_:) is for Results") }
         guard !misses.isEmpty else { preconditionFailure("drillAgain(_:) with no misses") }
-        page = .quiz(starter.start(asking: misses, from: run.pool))
+        page = .quiz(starter.start(asking: misses, from: run.pool, doerQuestionStyle: run.doerQuestionStyle))
     }
 }

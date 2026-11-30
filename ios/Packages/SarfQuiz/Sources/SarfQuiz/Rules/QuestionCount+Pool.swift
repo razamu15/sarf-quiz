@@ -12,7 +12,10 @@ extension QuestionCount {
     public init(of pool: WordPool) {
         // CHOICE: the unit is read off which case relevance is, so whether this is
         // a parse session is decided in one place.
-        switch Relevance(of: pool, droppedForSession: []) {
+        // CHOICE: counted on the card that asks the doer by pronoun. A pool whose slots
+        // differ asks the doer row, or at least one of Gender, Person and Number, so
+        // the count is the same either way.
+        switch Relevance(of: pool, droppedForSession: [], doerQuestionStyle: .pronoun) {
         case .parseCard(let live, _):
             // A card with no rows asks nothing.
             guard !live.isEmpty else {

@@ -64,7 +64,7 @@ function generateColors(files) {
   }
 
   const header = [
-    banner('The twenty semantic colours, as one namespace over Assets.xcassets/Colors.'),
+    banner('The semantic colours, as one namespace over Assets.xcassets/Colors.'),
     'import SwiftUI',
     '',
     '/// The app\'s colours. Every colour comes from here (`Midad.ink`), and each has a',

@@ -79,7 +79,7 @@ struct QuestionStorageTests {
         guard case .parse(let rows) = try Samples.parseCard().response else {
             Issue.record("the parse card has a parse response"); return
         }
-        #expect(rows.map(\.axis) == ParseAxis.allCases)
+        #expect(rows.map(\.axis) == ParseAxisRule.all.map(\.axis))
         #expect(rows.last?.correctKeys == [.pronounSlot(.p3fs), .pronounSlot(.p2ms)])
         #expect(rows.first?.correctKeys == [.form(.i)])
     }

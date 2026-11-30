@@ -72,6 +72,25 @@ enum PracticeWording {
     static let lengthLabel = "How many"
     static let startLabel = "Start"
 
+    // CHOICE: the count is the number of kinds, so "1 not asked" is the same words.
+    /// The collapsed line's note for the kinds the setup does not ask. Nil when none
+    /// is retired.
+    ///
+    ///     2   →   2 not asked
+    ///     0   →   nil
+    ///
+    /// Used by: the Practice setup bar.
+    static func notAsked(_ retiredCount: Int) -> String? {
+        retiredCount == 0 ? nil : "\(retiredCount) not asked"
+    }
+
+    /// What a screen reader says for the setup bar's first line being open or closed.
+    ///
+    /// Used by: the Practice setup bar.
+    static let setupBarDisclosure = SetupBarDisclosureWords(
+        expanded: "Expanded", collapsed: "Collapsed",
+        hint: "Shows or hides each kind, and why some are not asked")
+
     /// In place of the live kinds when the setup gives no question.
     static let widenTheSelection = "Nothing — widen the selection"
     // CHOICE: "Nothing in scope", as the design draws an empty setup, not "≈ 0 words".

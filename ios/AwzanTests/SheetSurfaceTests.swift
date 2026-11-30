@@ -9,7 +9,7 @@ struct SheetSurfaceTests {
     /// A 390pt panel with this bar over one clear 40pt block.
     private func panel(_ grabBar: SheetGrabBar?) throws -> RenderedView {
         try RenderedView(
-            SheetSurface(grabBar: grabBar) { Color.clear.frame(height: 40) }
+            SheetSurface(grabBar: grabBar, drag: nil) { Color.clear.frame(height: 40) }
                 .frame(width: 390)
         )
     }
@@ -17,7 +17,7 @@ struct SheetSurfaceTests {
     /// A handle looks as the still bar does: the same bar in the same place.
     @Test func aHandleIsDrawnAsTheStillBarIs() throws {
         let still = try panel(.drawn)
-        let handle = try panel(.handle(label: "Show the explanation", dragTowards: .top) {})
+        let handle = try panel(.handle(label: "Show the explanation") {})
         #expect(still.contains(Midad.lineStrong))
         #expect(try still.difference(from: handle).area == 0)
     }

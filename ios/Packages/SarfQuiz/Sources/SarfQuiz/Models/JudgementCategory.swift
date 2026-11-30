@@ -6,15 +6,16 @@
 /// and each counts as its axis. Every other question has one verdict, and it
 /// counts as the question's category. So there is no `parse` here.
 ///
-///     تَنْصُرُ on a parse card     five verdicts   form · tense · mood · voice · doer
-///     نَاصِر, which derivative?    one verdict     derivedKind
+///     تَنْصُرُ on a parse card     five verdicts    form · tense · mood · voice · doer
+///     its doer asked in three    seven verdicts   form · tense · mood · voice · gender · person · number
+///     نَاصِر, which derivative?    one verdict      derivedKind
 ///
 /// The raw values are the axes' and the categories' own.
 ///
 /// Used by: the saved answers' index (the stats bucket), the tips (which verdict
 /// a tip is about), Results' By question, Home's weakest question.
 public enum JudgementCategory: String, CaseIterable, Codable, Sendable {
-    case form, tense, mood, voice, doer
+    case form, tense, mood, voice, doer, gender, person, number
     case derivedPick, derivedKind, derivedForm, produce, fromMeaning
 
     /// A parse row's verdict counts as its axis.
@@ -23,11 +24,14 @@ public enum JudgementCategory: String, CaseIterable, Codable, Sendable {
     /// saved answers' index, the tips and Results' By question.
     public init(_ axis: ParseAxis) {
         switch axis {
-        case .form:  self = .form
-        case .tense: self = .tense
-        case .mood:  self = .mood
-        case .voice: self = .voice
-        case .doer:  self = .doer
+        case .form:   self = .form
+        case .tense:  self = .tense
+        case .mood:   self = .mood
+        case .voice:  self = .voice
+        case .doer:   self = .doer
+        case .gender: self = .gender
+        case .person: self = .person
+        case .number: self = .number
         }
     }
 

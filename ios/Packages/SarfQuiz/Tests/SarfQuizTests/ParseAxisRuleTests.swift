@@ -10,7 +10,8 @@ struct ParseAxisRuleTests {
     /// Top to bottom: Form, Tense, Iʿrāb, Voice, Doer.
     @Test func theFiveRowsInCardOrder() {
         #expect(ParseAxisRule.all.map(\.axis) == [.form, .tense, .mood, .voice, .doer])
-        #expect(ParseAxisRule.all.map(\.axis) == ParseAxis.allCases)
+        #expect(Set(ParseAxisRule.all.map(\.axis) + ParseAxisRule.allSplittingTheDoer.map(\.axis))
+            == Set(ParseAxis.allCases))
     }
 
     /// Form and Tense take one chip; the three rows a spelling can collapse take many.

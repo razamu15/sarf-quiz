@@ -46,11 +46,11 @@ struct ParadigmGridTests {
         #expect(try amr(hits: []).share(of: Midad.selectSoft) < 0.01)
     }
 
-    /// The outline is `select`, which in Paper is the ink of the letters, so it shows as
-    /// more of that colour than the same grid with no hit.
-    @Test func aHitCellIsOutlinedInSelect() throws {
-        let outlined = try amr(hits: ["أَنْتَ"]).share(of: Midad.select)
-        let plain = try amr(hits: []).share(of: Midad.select)
+    /// The outline is `selectLine`, so it shows as more of that colour than the same
+    /// grid with no hit.
+    @Test func aHitCellIsOutlinedInSelectLine() throws {
+        let outlined = try amr(hits: ["أَنْتَ"]).share(of: Midad.selectLine)
+        let plain = try amr(hits: []).share(of: Midad.selectLine)
         #expect(outlined > plain + 0.005)
     }
 

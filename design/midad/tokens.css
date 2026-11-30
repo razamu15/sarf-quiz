@@ -9,19 +9,20 @@
   --ink-faint: #9a9084;
   --sign: #b02e1c;
   --sign-soft: #f7e3da;
-  --select: #1d1a16;
-  --select-soft: #e9e2d5;
-  --on-select: #fffdf8;
-  --action: #1d1a16;
-  --on-action: #fffdf8;
+  --select: #be9d60;
+  --select-line: #74571d;
+  --select-soft: #ece1cb;
+  --on-select: #1d1a16;
+  --action: #be9d60;
+  --on-action: #1d1a16;
   --correct: #16705d;
   --correct-soft: #dcefe7;
   --wrong: #4f473e;
   --wrong-soft: #e9e2d5;
-  --focus: #1d1a16;
+  --focus: #74571d;
   --shadow-raised: 0 1px 2px #1d1a160f;
   --shadow-sheet: 0 -1px 0 #e0d8ca, 0 -10px 30px #1d1a1614;
-  --focus-ring: 0 0 0 2px #f6f2ea, 0 0 0 4px #1d1a16;
+  --focus-ring: 0 0 0 2px #f6f2ea, 0 0 0 4px #74571d;
 }
 [data-theme="midad-night"] {
   --ground: #171512;
@@ -34,19 +35,20 @@
   --ink-faint: #6f675c;
   --sign: #f47a5f;
   --sign-soft: #3a221c;
-  --select: #eee7db;
-  --select-soft: #2f2a24;
+  --select: #be9d60;
+  --select-line: #be9d60;
+  --select-soft: #322b1e;
   --on-select: #171512;
-  --action: #eee7db;
+  --action: #be9d60;
   --on-action: #171512;
   --correct: #62cfb1;
   --correct-soft: #15302a;
   --wrong: #c2b8a9;
   --wrong-soft: #2f2a24;
-  --focus: #eee7db;
+  --focus: #be9d60;
   --shadow-raised: 0 1px 0 #00000059;
   --shadow-sheet: 0 -1px 0 #332e28, 0 -10px 30px #00000080;
-  --focus-ring: 0 0 0 2px #171512, 0 0 0 4px #eee7db;
+  --focus-ring: 0 0 0 2px #171512, 0 0 0 4px #be9d60;
 }
 :root {
   --space-1: 4px;

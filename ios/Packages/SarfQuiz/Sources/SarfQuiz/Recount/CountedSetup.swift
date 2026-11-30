@@ -17,15 +17,20 @@
 public struct CountedSetup: Sendable {
     /// The words the plan admits, found in one walk.
     public let pool: WordPool
-    /// What the pool is worth asking, with nothing dropped.
+    /// How the card this count read asks the doer: one pronoun row, or Gender,
+    /// Person and Number.
+    public let doerQuestionStyle: DoerQuestionStyle
+    /// What the pool is worth asking, with nothing dropped, for a card that asks
+    /// the doer as `doerQuestionStyle` says.
     public let relevance: Relevance
     /// How many questions the pool gives, in the unit the setup bar names.
     public let questionCount: QuestionCount
 
     // CHOICE: internal. The counter makes a count from the pool it walked; tests
     // make one by hand.
-    init(pool: WordPool, relevance: Relevance, questionCount: QuestionCount) {
+    init(pool: WordPool, doerQuestionStyle: DoerQuestionStyle, relevance: Relevance, questionCount: QuestionCount) {
         self.pool = pool
+        self.doerQuestionStyle = doerQuestionStyle
         self.relevance = relevance
         self.questionCount = questionCount
     }

@@ -195,6 +195,7 @@ struct DesignSystemGallery: View {
         .init(name: "sign", color: Midad.sign),
         .init(name: "signSoft", color: Midad.signSoft),
         .init(name: "select", color: Midad.select),
+        .init(name: "selectLine", color: Midad.selectLine),
         .init(name: "selectSoft", color: Midad.selectSoft),
         .init(name: "onSelect", color: Midad.onSelect),
         .init(name: "action", color: Midad.action),

@@ -146,6 +146,11 @@ extension Tip {
 
         // MARK: Who the doer can be
 
+        // CHOICE: the Gender, Person and Number rows have no tips, so a miss on one
+        // shows none: a tip follows only the verdicts of its own category.
+        // FUTURE FIX, tips for Gender, Person and Number: read-both-ends-of-the-word,
+        // dual-is-alif-plus-nun and the two-tense tip would each serve them, as rows
+        // of their own categories once the owner words them.
         Tip(
             id: "two-tense-doer-row-takes-both", category: .doer,
             trigger: .readingsSpanTwoTenses,

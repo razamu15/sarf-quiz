@@ -73,19 +73,19 @@ public extension MidadShadow {
 
     /// Keyboard focus: a 2px ground-coloured gap, then 2px of focus. A box-shadow, so it follows the radius.
     ///
-    /// Paper `0 0 0 2px #f6f2ea, 0 0 0 4px #1d1a16` · Night `0 0 0 2px #171512, 0 0 0 4px #eee7db`
+    /// Paper `0 0 0 2px #f6f2ea, 0 0 0 4px #74571d` · Night `0 0 0 2px #171512, 0 0 0 4px #be9d60`
     static let focusRing = MidadShadow(
         paper: [
             Layer(x: 0, y: 0, blur: 0, spread: 2,
                   color: Color(.sRGB, red: 0xF6 / 255, green: 0xF2 / 255, blue: 0xEA / 255, opacity: 1.000)),
             Layer(x: 0, y: 0, blur: 0, spread: 4,
-                  color: Color(.sRGB, red: 0x1D / 255, green: 0x1A / 255, blue: 0x16 / 255, opacity: 1.000)),
+                  color: Color(.sRGB, red: 0x74 / 255, green: 0x57 / 255, blue: 0x1D / 255, opacity: 1.000)),
         ],
         night: [
             Layer(x: 0, y: 0, blur: 0, spread: 2,
                   color: Color(.sRGB, red: 0x17 / 255, green: 0x15 / 255, blue: 0x12 / 255, opacity: 1.000)),
             Layer(x: 0, y: 0, blur: 0, spread: 4,
-                  color: Color(.sRGB, red: 0xEE / 255, green: 0xE7 / 255, blue: 0xDB / 255, opacity: 1.000)),
+                  color: Color(.sRGB, red: 0xBE / 255, green: 0x9D / 255, blue: 0x60 / 255, opacity: 1.000)),
         ]
     )
 }

@@ -31,7 +31,7 @@ struct AnswerStateTests {
 
     @Test func eachStateHasItsBorder() {
         #expect(AnswerState.untouched.borderColor == Midad.lineStrong)
-        #expect(AnswerState.picked.borderColor == Midad.select)
+        #expect(AnswerState.picked.borderColor == Midad.selectLine)
         #expect(AnswerState.correct.borderColor == Midad.correct)
         #expect(AnswerState.missed.borderColor == Midad.correct)
         #expect(AnswerState.wrong.borderColor == Midad.wrong)

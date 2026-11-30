@@ -290,7 +290,8 @@ struct DerivedQuestionParityTests {
         case .word(let word):                       return word
         case .derivedNounType(let derivedNounType): return derivedNounType.rawValue
         case .form(let form):                       return form.rawValue
-        case .tense, .irabState, .voice, .pronounSlot: return nil
+        case .tense, .irabState, .voice, .pronounSlot, .grammaticalGender, .grammaticalPerson, .grammaticalNumber:
+            return nil
         }
     }
 

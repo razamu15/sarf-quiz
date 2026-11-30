@@ -101,12 +101,13 @@ extension QuizModel {
     /// Where a row sits: Iʿrāb belongs to the muḍāriʿ, so it sits under Tense.
     ///
     ///     Form · Tense · ┃ Iʿrāb · Voice · Who the doer can be
+    ///     Form · Tense · ┃ Iʿrāb · Voice · Gender · Person · Number
     ///
     /// Used by: answerArea, for each parse row.
     private static func level(of axis: ParseAxis, onCardAsking axes: [ParseAxis]) -> AxisLevel {
         switch axis {
-        case .form, .tense, .voice, .doer: return .top
-        case .mood:                         return axes.contains(.tense) ? .under : .top
+        case .form, .tense, .voice, .doer, .gender, .person, .number: return .top
+        case .mood: return axes.contains(.tense) ? .under : .top
         }
     }
 
@@ -117,6 +118,7 @@ extension QuizModel {
     ///     irabState(.mabni)     mabnī — no iʿrāb مَبْنِيّ
     ///     voice(.malum)         maʿrūf مَعْرُوف
     ///     pronounSlot(.p3fs)    she هِيَ
+    ///     grammaticalPerson(.first)   1st مُتَكَلِّم
     ///
     /// Used by: answerArea, for each chip.
     private static func chipLabel(_ key: OptionKey) -> ChipLabel {
@@ -126,6 +128,9 @@ extension QuizModel {
         case .irabState(let state):    return ChipLabel(english: state.term.english, arabic: state.term.arabic)
         case .voice(let voice):        return ChipLabel(english: voice.term.english, arabic: voice.term.arabic)
         case .pronounSlot(let slot):   return ChipLabel(english: slot.term.english, arabic: slot.term.arabic)
+        case .grammaticalGender(let gender): return ChipLabel(english: gender.term.english, arabic: gender.term.arabic)
+        case .grammaticalPerson(let person): return ChipLabel(english: person.term.english, arabic: person.term.arabic)
+        case .grammaticalNumber(let number): return ChipLabel(english: number.term.english, arabic: number.term.arabic)
         case .derivedNounType, .word:
             preconditionFailure("a parse row's chip is a form, tense, iʿrāb state, voice or doer, not \(key)")
         }
@@ -146,7 +151,7 @@ extension QuizModel {
         case .word(let word):            return (nil, word)
         case .derivedNounType(let type): return (type.term.english, type.term.arabic)
         case .form(let form):            return (form.name, form.fullName.arabic)
-        case .tense, .irabState, .voice, .pronounSlot:
+        case .tense, .irabState, .voice, .pronounSlot, .grammaticalGender, .grammaticalPerson, .grammaticalNumber:
             preconditionFailure("a choice option is a word, a derived noun type or a form, not \(key)")
         }
     }

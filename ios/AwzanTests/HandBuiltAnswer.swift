@@ -16,7 +16,7 @@ struct HandBuiltAnswer {
     /// Used by: the stats tests, ResultsStreakTests.
     static func parseCard(at answeredAt: Date, wrong: Set<ParseAxis> = []) -> HandBuiltAnswer {
         HandBuiltAnswer(answeredAt: answeredAt,
-                        verdicts: ParseAxis.allCases.map { (JudgementCategory($0), !wrong.contains($0)) })
+                        verdicts: ParseAxisRule.all.map(\.axis).map { (JudgementCategory($0), !wrong.contains($0)) })
     }
 
     /// An answer with one verdict: a question judged as a whole, or one row alone.

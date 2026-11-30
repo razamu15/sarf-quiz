@@ -45,8 +45,8 @@ public struct WordPool: Sendable {
     /// The charts a word is drawn from: the plan's.
     ///
     /// Used by: the draw, the from-meaning builder (its wrong options come from
-    /// these charts too), the parse card's Tense, Iʿrāb, Voice and doer rows and
-    /// its readings (the cells of another tense).
+    /// these charts too), the parse card's Tense, Iʿrāb, Voice, doer, Gender,
+    /// Person and Number rows and its readings (the cells of another tense).
     public var charts: [ChartShape] { plan.charts }
 
     /// How many words the pool holds: real chart cells, or derived nouns for the

@@ -33,7 +33,8 @@ struct TipTests {
     @Test func everyCategoryAVerdictCountsInHasATipAndNoOtherDoes() {
         let categories = Set(ParseAxisRule.all.map(\.judgementCategory) + QuestionRule.all.map(\.judgementCategory))
         #expect(Set(Tip.all.map(\.category)) == categories)
-        #expect(categories == Set(JudgementCategory.allCases))
+        // Gender, Person and Number have no tips.
+        #expect(categories == Set(JudgementCategory.allCases).subtracting([.gender, .person, .number]))
     }
 
     /// A trigger on keys sits in a category answered with keys, and one on a

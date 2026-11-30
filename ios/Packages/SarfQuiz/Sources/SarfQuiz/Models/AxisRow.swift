@@ -10,8 +10,8 @@
 /// Only SarfQuiz makes one.
 ///
 /// Used by: Response.parse, the parse builder, the parse answer sheet, grade(),
-/// the tips, Results' miss cards, the full-table peek (the doer row's right
-/// slots are outlined).
+/// the tips, Results' miss cards, the full-table peek (through
+/// doerSlotsMarkedRight, the slots the card's rows mark right are outlined).
 public struct AxisRow: Hashable, Sendable, Codable {
     public let axis: ParseAxis
 
@@ -29,9 +29,9 @@ public struct AxisRow: Hashable, Sendable, Codable {
 
     /// The right chips' keys, in the order shown.
     ///
-    /// Used by: grade() (the set a row must match), the full-table peek (the
-    /// doer row's slots outlined), Results' miss cards ("it is she and you (m)"),
-    /// the tips and the confusion pairs (what was wanted).
+    /// Used by: grade() (the set a row must match), doerSlotsMarkedRight (the
+    /// slots the readings and the full-table peek name), Results' miss cards ("it
+    /// is she and you (m)"), the tips and the confusion pairs (what was wanted).
     public var correctKeys: [OptionKey] {
         options.filter(\.isCorrect).map(\.key)
     }

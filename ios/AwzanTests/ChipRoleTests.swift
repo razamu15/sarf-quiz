@@ -13,7 +13,7 @@ struct ChipRoleTests {
         #expect(role.fill == Midad.select)
         #expect(role.englishInk == Midad.onSelect)
         #expect(role.arabicInk == Midad.onSelect)
-        #expect(role.borderColor == Midad.select)
+        #expect(role.borderColor == Midad.selectLine)
         #expect(role.borderStyle == StrokeStyle(lineWidth: 1))
     }
 
@@ -38,14 +38,14 @@ struct ChipRoleTests {
     }
 
     /// Practice's iʿrāb group keeps its choice while greyed out: the chosen chip is
-    /// faint and unfilled like the others, but its dashed border stays `select`, as
+    /// faint and unfilled like the others, but its dashed border stays `selectLine`, as
     /// bundle.css's `.sq-chip:disabled` leaves the chosen chip's border colour.
     @Test func aChosenChipThatIsDisabledKeepsOnlyItsBorder() {
         let role = ChipRole.choosing(isSelected: true, isEnabled: false)
         #expect(role.fill == Midad.raised)
         #expect(role.englishInk == Midad.inkFaint)
         #expect(role.arabicInk == Midad.inkFaint)
-        #expect(role.borderColor == Midad.select)
+        #expect(role.borderColor == Midad.selectLine)
         #expect(role.borderStyle == StrokeStyle(lineWidth: 1, dash: [4, 3]))
     }
 

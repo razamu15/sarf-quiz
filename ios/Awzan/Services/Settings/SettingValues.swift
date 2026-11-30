@@ -1,5 +1,7 @@
 // The kinds of value a setting holds, other than on/off.
 
+import SarfQuiz
+
 /// Whether the app follows the phone's light or dark setting, or is always
 /// Paper (light) or Night (dark).
 ///
@@ -46,6 +48,22 @@ enum QuizLengthChoice: String, CaseIterable, SettingChoice {
         case .ten:     return "10"
         case .twenty:  return "20"
         case .endless: return "∞"
+        }
+    }
+}
+
+// CHOICE: the quiz's own value is the setting's, so what is saved is the value a
+// run is handed, with no second enum to map from.
+/// How a parse card asks the doer, as the More tab offers it.
+///
+///     .genderPersonNumber   →   Gender, person, number
+///
+/// Used by: the doer question setting.
+extension DoerQuestionStyle: SettingChoice {
+    var choiceLabel: String {
+        switch self {
+        case .pronoun:            return "Pronoun"
+        case .genderPersonNumber: return "Gender, person, number"
         }
     }
 }

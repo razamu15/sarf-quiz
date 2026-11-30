@@ -113,6 +113,7 @@ enum QuizCopy {
     ///     4, [Who the doer can be]          Four rows right · **Who the doer can be** missed.
     ///     3, [Tense, Who the doer can be]   Three rows right · **Tense** and **Who the doer can be** missed.
     ///     0, [Form, Tense, Voice]           No rows right · **Form**, **Tense** and **Voice** missed.
+    ///     6, [Number]                       Six rows right · **Number** missed.
     ///
     /// Used by: QuizModel.answerSheet; QuizCopyTests.
     static func rowsMissed(rightCount: Int, missedLabels: [String]) -> [AnswerSheetNotePart] {
@@ -120,14 +121,16 @@ enum QuizCopy {
             preconditionFailure("a card with no row missed has no line naming the rows missed")
         }
         let rowsRight: String
-        // A wrong card has at most four of its five rows right.
+        // A wrong card has at most six of its seven rows right: its doer asked by gender, person and number.
         switch rightCount {
         case 0: rowsRight = "No rows right"
         case 1: rowsRight = "One row right"
         case 2: rowsRight = "Two rows right"
         case 3: rowsRight = "Three rows right"
         case 4: rowsRight = "Four rows right"
-        default: preconditionFailure("a parse card has five rows at most, so a wrong one has at most four right, not \(rightCount)")
+        case 5: rowsRight = "Five rows right"
+        case 6: rowsRight = "Six rows right"
+        default: preconditionFailure("a parse card has seven rows at most, so a wrong one has at most six right, not \(rightCount)")
         }
         // Each label but the last is followed by ", ", and the one before the last by " and ".
         var line: [AnswerSheetNotePart] = [.plain("\(rowsRight) · ")]

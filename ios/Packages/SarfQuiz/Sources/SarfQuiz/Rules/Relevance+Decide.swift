@@ -8,14 +8,18 @@ extension Relevance {
     ///     sound verbs · I, II, X · madi, mudari · malum, majhul · raf, parsed
     ///       nothing dropped   live form · tense · voice · doer    retired mood, with its sentence
     ///       voice dropped     live form · tense · doer            retired mood, then voice noWordFitsEveryRow
+    ///       the doer asked by gender, person and number
+    ///                         live form · tense · voice · gender · person · number
     ///
-    /// A parse session reads the parse rows; any other reads the kinds of its own
-    /// quiz type. Both list what they retire in the registry's order.
+    /// A parse session reads the parse rows its doer style asks; any other reads
+    /// the kinds of its own quiz type, and its doer style plays no part. Both
+    /// list what they retire in the registry's order.
     ///
-    /// Used by: the live recount (the setup bar), dispatch, the quiz run.
-    public init(of pool: WordPool, droppedForSession: Set<ParseAxis>) {
+    /// Used by: the live recount (the setup bar), the question count, the quiz
+    /// run's stream (dispatch, and the row it drops).
+    public init(of pool: WordPool, droppedForSession: Set<ParseAxis>, doerQuestionStyle: DoerQuestionStyle) {
         self.init(of: pool, droppedForSession: droppedForSession,
-                  parseAxisRules: ParseAxisRule.all, questionRules: QuestionRule.all)
+                  parseAxisRules: ParseAxisRule.rows(for: doerQuestionStyle), questionRules: QuestionRule.all)
     }
 
     // CHOICE: the registries are handed in here, so a test can hand relevance a

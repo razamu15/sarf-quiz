@@ -4,26 +4,29 @@ import SwiftUI
 
 /// A panel docked to the bottom edge: `raised`, its top corners rounded, the sheet
 /// shadow above it, and a grab bar at the top, still or a handle. Its fill runs on
-/// under the home indicator.
+/// under the home indicator. A drag, when it has one, starts on its bar or anywhere
+/// on it.
 ///
 /// CHOICE: one panel for both, as the design draws both with one class (`sq-sheet`).
 ///
 /// CHOICE: a panel with no bar keeps 20pt above its first block, as at its sides,
 /// where the bar's 29pt would leave an empty band.
 ///
+/// CHOICE: the drag beats the buttons in the panel once the finger has moved 10pt, so
+/// a drag that starts on Continue moves the panel; a tap still reaches them.
+///
 /// Used by: AnswerSheet and FullTablePeek, which put their blocks in it.
 public struct SheetSurface<Content: View>: View {
     private let grabBar: SheetGrabBar?
+    private let drag: SheetDrag?
     private let content: Content
 
-    /// A panel whose bar is drawn and still, as the table peek's is.
-    public init(@ViewBuilder content: () -> Content) {
-        self.init(grabBar: .drawn, content: content)
-    }
-
-    /// - Parameter grabBar: the bar at the top, drawn or a handle; nil for none.
-    public init(grabBar: SheetGrabBar?, @ViewBuilder content: () -> Content) {
+    /// - Parameters:
+    ///   - grabBar: the bar at the top, drawn or a handle; nil for none.
+    ///   - drag: what a drag on the panel follows, and where it can start; nil for none.
+    public init(grabBar: SheetGrabBar?, drag: SheetDrag?, @ViewBuilder content: () -> Content) {
         self.grabBar = grabBar
+        self.drag = drag
         self.content = content()
     }
 
@@ -33,6 +36,7 @@ public struct SheetSurface<Content: View>: View {
         )
         VStack(alignment: .leading, spacing: 0) {
             topOfThePanel
+                .highPriorityGesture(dragGesture, including: drag?.reach == .barAlone ? .all : .subviews)
             VStack(alignment: .leading, spacing: Midad.space3) {
                 content
             }
@@ -41,28 +45,34 @@ public struct SheetSurface<Content: View>: View {
         .padding(.bottom, Midad.space5)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background { shape.fill(Midad.raised).ignoresSafeArea(edges: .bottom) }
+        .highPriorityGesture(dragGesture, including: drag?.reach == .wholePanel ? .all : .subviews)
         .midadShadow(.sheet, in: shape)
     }
 
+    /// The drag's gesture. With no drag, one that is never switched on, so the panel's
+    /// views keep their places whether it has a drag or not.
+    ///
+    /// Used by: the body, on the bar and on the whole panel.
+    private var dragGesture: AnyGesture<Void> {
+        drag?.gesture ?? AnyGesture(DragGesture().map { _ in })
+    }
+
     /// The bar and the room around it, the whole width of the panel; a handle takes a
-    /// tap or a drag anywhere in that strip. With no bar, the panel's top padding.
+    /// tap anywhere in that strip. With no bar, the panel's top padding.
     ///
     /// Used by: the body.
     @ViewBuilder
     private var topOfThePanel: some View {
         switch grabBar {
         case .drawn?:
-            barStrip.accessibilityHidden(true)
-        case .handle(let label, let edge, let action)?:
+            barStrip
+                .contentShape(Rectangle())
+                .accessibilityHidden(true)
+        case .handle(let label, let action)?:
             Button(action: action) {
                 barStrip.contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            // A drag the other way, or one too short to count, does nothing.
-            .highPriorityGesture(DragGesture(minimumDistance: Self.dragDistance).onEnded { drag in
-                let draggedUp = drag.translation.height < 0
-                if draggedUp == (edge == .top) { action() }
-            })
             .accessibilityLabel(label)
         case nil:
             Color.clear.frame(height: Midad.space5)
@@ -82,9 +92,6 @@ public struct SheetSurface<Content: View>: View {
             .padding(.top, Midad.space2)
             .padding(.bottom, Midad.space1 + Midad.space3)
     }
-
-    /// How far a finger must move on the handle before it is a drag and not a tap.
-    private static var dragDistance: CGFloat { 10 }
 }
 
 // MARK: - Previews
@@ -92,14 +99,14 @@ public struct SheetSurface<Content: View>: View {
 @MainActor private func surfaceSample() -> some View {
     VStack(spacing: Midad.space6) {
         Spacer(minLength: 60)
-        SheetSurface {
+        SheetSurface(grabBar: .drawn, drag: nil) {
             Text("A drawn bar").typeStyle(.body).foregroundStyle(Midad.ink)
             Text("Another block").typeStyle(.body).foregroundStyle(Midad.inkMuted)
         }
-        SheetSurface(grabBar: .handle(label: "Show more", dragTowards: .top) {}) {
+        SheetSurface(grabBar: .handle(label: "Show more") {}, drag: nil) {
             Text("A handle").typeStyle(.body).foregroundStyle(Midad.ink)
         }
-        SheetSurface(grabBar: nil) {
+        SheetSurface(grabBar: nil, drag: nil) {
             Text("No bar").typeStyle(.body).foregroundStyle(Midad.ink)
         }
     }

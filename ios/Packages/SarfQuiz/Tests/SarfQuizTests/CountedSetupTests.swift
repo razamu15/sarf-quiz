@@ -54,6 +54,7 @@ private func pool(_ plan: QuizPlan, holding contents: PoolContents) throws -> Wo
 private func firstOpenCount() throws -> CountedSetup {
     CountedSetup(
         pool: try pool(firstOpenPlan, holding: .chartCells(firstOpenCells)),
+        doerQuestionStyle: .pronoun,
         relevance: firstOpenRelevance,
         questionCount: .words(1400))
 }
@@ -66,6 +67,7 @@ private func noTenseCount() throws -> CountedSetup {
     let noCells = ChartCellSummary(count: 0, forms: [], tenses: [], moods: [], voices: [], pronounSlots: [])
     return CountedSetup(
         pool: try pool(noTensePlan, holding: .chartCells(noCells)),
+        doerQuestionStyle: .pronoun,
         relevance: .questionKinds(live: QuestionRule.all.filter { $0.category == .produce }, retired: []),
         questionCount: .questions(0))
 }
@@ -97,6 +99,7 @@ struct CountedSetupTests {
             forms: [.i, .ii, .x], verbTypes: [.salim], length: length)
         let counted = CountedSetup(
             pool: try pool(picked, holding: .chartCells(firstOpenCells)),
+            doerQuestionStyle: .pronoun,
             relevance: firstOpenRelevance,
             questionCount: .words(1400))
         #expect(counted.plan == picked)
@@ -124,6 +127,7 @@ struct CountedSetupTests {
             pronounSlots: Set(PronounSlot.allCases))
         let counted = CountedSetup(
             pool: try pool(unlike, holding: .chartCells(cells)),
+            doerQuestionStyle: .pronoun,
             relevance: .questionKinds(live: QuestionRule.all.filter { $0.category == .produce }, retired: []),
             questionCount: .questions(448))
         #expect(counted.plan == unlike)
@@ -140,6 +144,7 @@ struct CountedSetupTests {
             count: 141, derivedNounTypes: [.ismFail, .ismMaful, .masdar], forms: [.i, .ii, .x])
         let counted = CountedSetup(
             pool: try pool(derived, holding: .derivedNouns(nouns)),
+            doerQuestionStyle: .pronoun,
             relevance: .questionKinds(live: QuestionRule.all.filter { $0.category.quizType == .derived },
                                       retired: []),
             questionCount: .questions(423))
@@ -162,6 +167,7 @@ struct CountedSetupTests {
                                   reason: .fewerThanTwoAnswers("only one form selected"))])
         let counted = CountedSetup(
             pool: try pool(formI, holding: .derivedNouns(nouns)),
+            doerQuestionStyle: .pronoun,
             relevance: relevance,
             questionCount: .questions(126))
         #expect(counted.relevance == relevance)
@@ -180,6 +186,7 @@ struct CountedSetupTests {
         let oneKind = DerivedNounSummary(count: 63, derivedNounTypes: [.masdar], forms: [.i])
         let counted = CountedSetup(
             pool: try pool(formI, holding: .derivedNouns(oneKind)),
+            doerQuestionStyle: .pronoun,
             relevance: .questionKinds(live: [], retired: [
                 RetiredRule(judgementCategory: .derivedPick, reason: .fewerThanTwoAnswers("nothing to choose between")),
                 RetiredRule(judgementCategory: .derivedKind,
@@ -201,6 +208,7 @@ struct CountedSetupTests {
             count: 1, forms: [.i], tenses: [.madi], moods: [], voices: [.malum], pronounSlots: [.p3ms])
         let counted = CountedSetup(
             pool: try pool(oneCell, holding: .chartCells(cell)),
+            doerQuestionStyle: .pronoun,
             relevance: .questionKinds(live: QuestionRule.all.filter { $0.category == .produce }, retired: []),
             questionCount: .questions(1))
         #expect(counted.isEmpty == false)
@@ -211,6 +219,7 @@ struct CountedSetupTests {
     @Test func aCountOfOneWordIsNotEmpty() throws {
         let counted = CountedSetup(
             pool: try pool(firstOpenPlan, holding: .chartCells(firstOpenCells)),
+            doerQuestionStyle: .pronoun,
             relevance: firstOpenRelevance,
             questionCount: .words(1))
         #expect(counted.isEmpty == false)
@@ -235,6 +244,7 @@ struct CountedSetupTests {
             count: 25, forms: [.i], tenses: [.madi], moods: [], voices: [.malum], pronounSlots: [.p3ms])
         let counted = CountedSetup(
             pool: try pool(narrow, holding: .chartCells(oneDoer)),
+            doerQuestionStyle: .pronoun,
             relevance: .parseCard(live: [], retired: [
                 RetiredRule(judgementCategory: .form, reason: .fewerThanTwoAnswers("only one form selected")),
                 RetiredRule(judgementCategory: .tense, reason: .fewerThanTwoAnswers("only one tense selected")),
@@ -256,6 +266,7 @@ struct CountedSetupTests {
             forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
         let counted = CountedSetup(
             pool: try pool(noTenseParse, holding: .chartCells(noCells)),
+            doerQuestionStyle: .pronoun,
             relevance: .parseCard(live: [], retired: []),
             questionCount: .words(0))
         #expect(counted.isEmpty)

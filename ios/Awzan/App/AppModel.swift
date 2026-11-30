@@ -77,6 +77,7 @@ final class AppModel {
             draft: .firstOpen(length: settings[.defaultQuizLength].planLength),
             counter: counter,
             playableTypes: { Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation) },
+            doerQuestionStyle: { Self.doerQuestionStyle(settings: settings) },
             recount: counter.recount)
     }
 

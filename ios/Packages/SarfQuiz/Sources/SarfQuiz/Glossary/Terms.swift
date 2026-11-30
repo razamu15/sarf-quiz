@@ -112,6 +112,56 @@ extension PronounSlot {
     }
 }
 
+// CHOICE: the chips of the Gender, Person and Number rows say the value in English
+// beside its Arabic name, as the doer chips say the pronoun.
+extension GrammaticalGender {
+    /// ```
+    /// masculine   مُذَكَّر
+    /// ```
+    ///
+    /// Used by: the parse card's Gender chips (QuizModel.answerArea), Results' miss
+    /// sentences.
+    public var term: Term {
+        switch self {
+        case .masculine: return Term("masculine", "مُذَكَّر")
+        case .feminine:  return Term("feminine", "مُؤَنَّث")
+        }
+    }
+}
+
+extension GrammaticalPerson {
+    /// ```
+    /// first   1st   مُتَكَلِّم
+    /// ```
+    ///
+    /// Used by: the parse card's Person chips (QuizModel.answerArea), Results' miss
+    /// sentences.
+    public var term: Term {
+        switch self {
+        case .first:  return Term("1st", "مُتَكَلِّم")
+        case .second: return Term("2nd", "مُخَاطَب")
+        case .third:  return Term("3rd", "غَائِب")
+        }
+    }
+}
+
+// CHOICE: مُثَنًّى with its tanwīn, as the Full table's column head writes it.
+extension GrammaticalNumber {
+    /// ```
+    /// dual   مُثَنًّى
+    /// ```
+    ///
+    /// Used by: the parse card's Number chips (QuizModel.answerArea), Results' miss
+    /// sentences.
+    public var term: Term {
+        switch self {
+        case .singular: return Term("singular", "مُفْرَد")
+        case .dual:     return Term("dual", "مُثَنًّى")
+        case .plural:   return Term("plural", "جَمْع")
+        }
+    }
+}
+
 extension VerbForm {
     // CHOICE: II–X are typed out with their wazn, not read from the engine's
     // waznName; a test keeps the two the same.

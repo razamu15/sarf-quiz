@@ -7,7 +7,7 @@ import SwiftUI
 /// its verdict whatever its focus.
 ///
 ///     idle      raised, `lineStrong` border
-///     focused   raised, `select` border and the focus ring
+///     focused   raised, `selectLine` border and the focus ring
 ///     correct   `correctSoft`, `correct` border
 ///     wrong     `wrongSoft`, `wrong` border
 ///
@@ -59,7 +59,7 @@ public enum TypedAnswerLook: CaseIterable, Sendable {
     public var borderColor: Color {
         switch self {
         case .idle: Midad.lineStrong
-        case .focused: Midad.select
+        case .focused: Midad.selectLine
         case .correct: Midad.correct
         case .wrong: Midad.wrong
         }

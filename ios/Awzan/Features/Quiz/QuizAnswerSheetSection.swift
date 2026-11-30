@@ -14,7 +14,8 @@ import SwiftUI
 /// Used by: the Quiz screen's bottom inset, once the question is checked.
 struct QuizAnswerSheetSection: View {
     let sheet: QuizModel.AnswerSheetContent
-    /// Whether the student has opened the sheet to its tall height; the handle sets it.
+    /// Whether the student has opened the sheet to its tall height; a drag on the sheet
+    /// or its handle sets it.
     @Binding var isTall: Bool
     /// The most a short sheet may take and still draw every block; nil until the
     /// screen is measured.

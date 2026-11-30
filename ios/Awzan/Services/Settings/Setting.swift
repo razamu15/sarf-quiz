@@ -10,6 +10,7 @@ enum SettingID: String, CaseIterable, Sendable {
     case lafifVerbs
     case appearance
     case defaultQuizLength
+    case doerQuestionStyle
 }
 
 /// Who a setting is for. `dev` levers are flipped by us and never shown in

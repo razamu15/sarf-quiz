@@ -68,7 +68,7 @@ struct AnswerVerdictsTests {
     /// the question's otherwise.
     @Test func eachVerdictIsFiledUnderItsOwnId() throws {
         let card = try #require(try everyRightOrWrongCard().first)
-        #expect(card.verdicts.map(\.category.rawValue) == ParseAxis.allCases.map(\.rawValue))
+        #expect(card.verdicts.map(\.category.rawValue) == ParseAxisRule.all.map(\.axis.rawValue))
         let derivedKind = grade(try Samples.derivedKind(), .choice(picked: [.derivedNounType(.masdar)]),
                                 answeredAt: answeredAt)
         #expect(derivedKind.verdicts.map(\.category.rawValue) == ["derivedKind"])

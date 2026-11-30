@@ -26,8 +26,8 @@ import SwiftUI
 ///
 /// A checked parse card opens on its first missed row, as near the card as the
 /// rows can scroll. The sheet rises in 260ms and the peek with it; reduced motion
-/// drops both. The sheet opens short, and its handle opens it tall and back,
-/// sliding as it rises, or at once under reduced motion. Each new question opens
+/// drops both. The sheet opens short; a drag on it, or a tap on its handle, moves
+/// it tall and back, and the sheet animates that itself. Each new question opens
 /// it short again.
 ///
 /// Used by: QuizCoverScreen, on the cover's quiz page.
@@ -37,8 +37,8 @@ struct QuizScreen: View {
     /// The Full table peek while it is open; nil when closed.
     @State private var peek: QuizPeekModel?
     @State private var isAskingToQuit = false
-    /// Whether the answer sheet stands tall, with its explanation and tips; the
-    /// handle sets it.
+    /// Whether the answer sheet stands tall, with its explanation and tips; a drag
+    /// on the sheet or its handle sets it.
     @State private var isSheetTall = false
     /// The height under the bar, a third of which a short sheet may take and still
     /// draw every block. Nil until the screen is first laid out.
@@ -177,7 +177,6 @@ struct QuizScreen: View {
             }
         }
         .animation(riseMotion, value: model.isChecked)
-        .animation(riseMotion, value: isSheetTall)
     }
 
     /// Check, full width under the thumb.
@@ -208,8 +207,8 @@ struct QuizScreen: View {
 
     // MARK: - What the screen does
 
-    /// How the sheet and the peek rise, and the sheet opens and closes: 260ms, easing
-    /// out as the design's do. None under reduced motion.
+    /// How the sheet and the peek rise and fall: 260ms, easing out as the design's do.
+    /// None under reduced motion.
     ///
     /// Used by: dock and peekLayer.
     private var riseMotion: Animation? {

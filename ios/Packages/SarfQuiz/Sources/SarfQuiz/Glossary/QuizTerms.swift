@@ -55,11 +55,14 @@ extension ParseAxis {
     /// missed, Results' miss card.
     public var label: String {
         switch self {
-        case .form:  return "Form"
-        case .tense: return "Tense"
-        case .mood:  return "Iʿrāb"
-        case .voice: return "Voice"
-        case .doer:  return "Who the doer can be"
+        case .form:   return "Form"
+        case .tense:  return "Tense"
+        case .mood:   return "Iʿrāb"
+        case .voice:  return "Voice"
+        case .doer:   return "Who the doer can be"
+        case .gender: return "Gender"
+        case .person: return "Person"
+        case .number: return "Number"
         }
     }
 }
@@ -103,6 +106,7 @@ extension JudgementCategory {
     /// What a verdict counts toward, by name. A parse row's is its row's label.
     ///
     ///     doer          Who the doer can be
+    ///     person        Person
     ///     derivedKind   Which derivative it is
     ///
     /// Used by: Results' By question, Home's weakest question, Practice's setup
@@ -115,11 +119,39 @@ extension JudgementCategory {
         case .mood:        return "Iʿrāb"
         case .voice:       return "Voice"
         case .doer:        return "Who the doer can be"
+        case .gender:      return "Gender"
+        case .person:      return "Person"
+        case .number:      return "Number"
         case .derivedPick: return "Pick the derivative"
         case .derivedKind: return "Which derivative it is"
         case .derivedForm: return "Which form it is from"
         case .produce:     return "Write the word"
         case .fromMeaning: return "Pick the verb from its meaning"
+        }
+    }
+
+    /// A short name for a kind, for a line with little room. Each reads on its
+    /// own in a list of kinds.
+    ///
+    ///     doer          Doer
+    ///     derivedForm   Source form
+    ///
+    /// Used by: Practice's setup bar, on its collapsed line only.
+    public var shortLabel: String {
+        switch self {
+        case .form:        return "Form"
+        case .tense:       return "Tense"
+        case .mood:        return "Iʿrāb"
+        case .voice:       return "Voice"
+        case .doer:        return "Doer"
+        case .gender:      return "Gender"
+        case .person:      return "Person"
+        case .number:      return "Number"
+        case .derivedPick: return "Derivative"
+        case .derivedKind: return "Kind"
+        case .derivedForm: return "Source form"
+        case .produce:     return "Write"
+        case .fromMeaning: return "Meaning"
         }
     }
 }

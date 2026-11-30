@@ -291,6 +291,10 @@ struct ParseQuestionPropertyTests {
                     case .derivedNounType, .word:
                         Issue.record("\(card.drawn.word): a parse row's right chip is \(key)")
                         continue
+                    // These cards ask the doer by pronoun.
+                    case .grammaticalGender, .grammaticalPerson, .grammaticalNumber:
+                        Issue.record("\(card.drawn.word): a pronoun card's right chip is \(key)")
+                        continue
                     }
                     let reading = try #require(MeaningService.verbMeaning(cell.spec, slot: cell.slot))
                     #expect(readings.contains(reading), "\(card.drawn.word): \(key) reads \(reading)")
