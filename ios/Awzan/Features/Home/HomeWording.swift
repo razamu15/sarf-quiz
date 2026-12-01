@@ -8,8 +8,7 @@ import SarfQuiz
 ///
 /// Used by: the Home screen and its sections; HomeWordingTests.
 enum HomeWording {
-    static let screenTitle = "Sarf Quiz"
-    static let screenTitleArabic = "الصَّرْف"
+    static let screenTitle = "Abwab"
 
     // MARK: The stat strip
 

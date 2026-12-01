@@ -26,11 +26,18 @@ struct HomeScreen: View {
         _model = State(initialValue: app.makeHomeModel())
     }
 
+    @ScaledMetric(relativeTo: .largeTitle) private var wordmarkWidth: CGFloat = 156
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Midad.space4) {
-                    ScreenTitle(HomeWording.screenTitle, arabic: HomeWording.screenTitleArabic)
+                    Image(.abwabWordmark)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: wordmarkWidth)
+                        .accessibilityLabel(HomeWording.screenTitle)
+                        .accessibilityAddTraits(.isHeader)
                     if let historyStats = model.historyStats {
                         HomeStatsSection(historyStats: historyStats, opensStatsAndHistory: opensStatsAndHistory)
                     }
