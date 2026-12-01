@@ -12,6 +12,7 @@ import SwiftUI
 /// Used by: RootView (the Home tab).
 struct HomeScreen: View {
     let app: AppModel
+    @ScaledMetric(relativeTo: .largeTitle) private var wordmarkWidth: CGFloat = 156
     @State private var model: HomeModel
 
     init(app: AppModel) {
@@ -23,7 +24,12 @@ struct HomeScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Midad.space4) {
-                ScreenTitle(HomeWording.screenTitle, arabic: HomeWording.screenTitleArabic)
+                Image(.abwabWordmark)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: wordmarkWidth)
+                    .accessibilityLabel(HomeWording.screenTitle)
+                    .accessibilityAddTraits(.isHeader)
                 if let historyStats = model.historyStats {
                     HomeStatsSection(historyStats: historyStats)
                 }
