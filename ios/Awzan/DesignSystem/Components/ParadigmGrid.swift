@@ -128,7 +128,8 @@ public enum ParadigmGridLayout: CaseIterable, Sendable {
 
 /// The paradigm as a grid: columns one, two and three-or-more, read right to left, and
 /// a row per person, with a heavier rule where the person changes. The hit cells are
-/// outlined in `selectLine`, never in `sign`, which belongs to letters.
+/// outlined in `selectLine`, never in `sign`, which belongs to letters; two that touch
+/// share one line between them (see ParadigmGridHitOutline).
 ///
 ///     ParadigmGrid(.fullChart, cells: fourteenCells, columnHeads: heads)
 ///
@@ -155,31 +156,63 @@ public struct ParadigmGrid: View {
 
     public var body: some View {
         let shape = RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous)
+        grid(.cells)
+            .background(Midad.raised)
+            .clipShape(shape)
+            .overlay(shape.strokeBorder(Midad.line, lineWidth: 1))
+            // The hit outlines, on an unseen copy of the grid laid over it, so a line on an
+            // edge lies over the cells on both sides of it.
+            .overlay {
+                grid(.hitOutlines)
+                    .clipShape(shape)
+                    .accessibilityHidden(true)
+            }
+            // Singular on the right, plural on the left.
+            .environment(\.layoutDirection, .rightToLeft)
+    }
+
+    /// What one copy of the grid draws: the cells, or only the hit cells' outlines.
+    private enum Layer {
+        case cells
+        case hitOutlines
+    }
+
+    /// The grid's heads and rows, each cell as the layer draws it. Both layers lay out the
+    /// same texts, so their cells fall in the same places.
+    ///
+    /// Used by: the body, once for each layer.
+    private func grid(_ layer: Layer) -> some View {
         let rows = layout.rows
         let indices = layout.cellIndicesByRow
-        Grid(horizontalSpacing: 0, verticalSpacing: 0) {
+        return Grid(horizontalSpacing: 0, verticalSpacing: 0) {
             GridRow {
                 ForEach(Array(columnHeads.enumerated()), id: \.offset) { _, head in
                     headCell(head)
+                        .opacity(layer == .cells ? 1 : 0)
                 }
             }
             ForEach(rows.indices, id: \.self) { r in
                 GridRow {
                     ForEach(Array(indices[r].enumerated()), id: \.offset) { position, cellIndex in
-                        cell(cells[cellIndex],
-                             hasRuleBelow: r < rows.count - 1,
-                             hasRuleAfter: !rows[r].reachesLastColumn(cell: position),
-                             opensPerson: rows[r].opensPerson)
-                            .gridCellColumns(rows[r].columnSpans[position])
+                        Group {
+                            switch layer {
+                            case .cells:
+                                cell(cells[cellIndex],
+                                     hasRuleBelow: r < rows.count - 1,
+                                     hasRuleAfter: !rows[r].reachesLastColumn(cell: position),
+                                     opensPerson: rows[r].opensPerson)
+                            case .hitOutlines:
+                                hitOutline(cells[cellIndex],
+                                           onGridEdge: (leading: position == 0,
+                                                        trailing: rows[r].reachesLastColumn(cell: position),
+                                                        bottom: r == rows.count - 1))
+                            }
+                        }
+                        .gridCellColumns(rows[r].columnSpans[position])
                     }
                 }
             }
         }
-        .background(Midad.raised)
-        .clipShape(shape)
-        .overlay(shape.strokeBorder(Midad.line, lineWidth: 1))
-        // Singular on the right, plural on the left.
-        .environment(\.layoutDirection, .rightToLeft)
     }
 
     private func headCell(_ head: ParadigmGridColumnHead) -> some View {
@@ -204,6 +237,36 @@ public struct ParadigmGrid: View {
     }
 
     private func cell(_ cell: ParadigmGridCell, hasRuleBelow: Bool, hasRuleAfter: Bool, opensPerson: Bool) -> some View {
+        cellTexts(cell)
+            .background(Self.fill(of: cell))
+            .overlay(alignment: .bottom) { if hasRuleBelow { hairline(Midad.line, height: 1) } }
+            // In right-to-left, trailing is the cell's left edge.
+            .overlay(alignment: .trailing) { if hasRuleAfter { Rectangle().fill(Midad.line).frame(width: 1) } }
+            // A hit cell's outline takes the rule's place along its top.
+            .overlay(alignment: .top) { if opensPerson && !cell.isHit { hairline(Midad.lineStrong, height: 1.5) } }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(cell.isHit ? .isSelected : [])
+    }
+
+    /// A cell's place in the outline copy: its texts unseen, for its size, and its outline
+    /// when it is hit.
+    ///
+    /// Used by: grid(_:), for the outline layer.
+    private func hitOutline(_ cell: ParadigmGridCell, onGridEdge: (leading: Bool, trailing: Bool, bottom: Bool)) -> some View {
+        cellTexts(cell)
+            .hidden()
+            .overlay {
+                if cell.isHit {
+                    ParadigmGridHitOutline(onGridEdge: onGridEdge, gridCornerRadius: Midad.radiusMd)
+                        .stroke(Midad.selectLine, lineWidth: ParadigmGridHitOutline.lineWidth)
+                }
+            }
+    }
+
+    /// The pronoun over its word, at the cell's padding and full width.
+    ///
+    /// Used by: cell(_:hasRuleBelow:hasRuleAfter:opensPerson:) and hitOutline(_:onGridEdge:).
+    private func cellTexts(_ cell: ParadigmGridCell) -> some View {
         VStack(spacing: 0) {
             Text(cell.pronoun)
                 // CHOICE: `arabicLabel` (19/30); the design's pronoun, 15/22, has no style.
@@ -227,14 +290,6 @@ public struct ParadigmGrid: View {
         .padding(.horizontal, 2)
         .padding(.bottom, 6)
         .frame(maxWidth: .infinity)
-        .background(Self.fill(of: cell))
-        .overlay(alignment: .bottom) { if hasRuleBelow { hairline(Midad.line, height: 1) } }
-        // In right-to-left, trailing is the cell's left edge.
-        .overlay(alignment: .trailing) { if hasRuleAfter { Rectangle().fill(Midad.line).frame(width: 1) } }
-        .overlay(alignment: .top) { if opensPerson { hairline(Midad.lineStrong, height: 1.5) } }
-        .overlay { if cell.isHit { Rectangle().strokeBorder(Midad.selectLine, lineWidth: 2) } }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(cell.isHit ? .isSelected : [])
     }
 
     private func hairline(_ color: Color, height: CGFloat) -> some View {

@@ -35,7 +35,7 @@ struct RootView: View {
         case .home: HomeScreen(app: model)
         case .practice: PracticeScreen(model: model.practice, openQuiz: model.openQuiz)
         case .tables: TablesScreen(model: model.tables)
-        case .more: MoreScreen(model: model.more, history: model.moreHistory)
+        case .more: MoreScreen(app: model, model: model.more, history: model.moreHistory)
         }
     }
 }

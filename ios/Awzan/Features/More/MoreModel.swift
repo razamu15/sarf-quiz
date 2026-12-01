@@ -27,6 +27,13 @@ struct MoreModel {
     /// Where the licence texts are read from.
     private let bundle: Bundle
 
+    #if DEBUG
+    /// What the debug section's Seed history row writes through. Nil where there is no history to write to.
+    ///
+    /// Used by: MoreDebugSection; set by AppModel.more.
+    var historySeeding: DebugHistorySeeding?
+    #endif
+
     init(settings: Settings, bundle: Bundle) {
         self.settings = settings
         self.bundle = bundle

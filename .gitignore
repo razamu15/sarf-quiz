@@ -10,3 +10,7 @@ ios/DerivedData/
 
 # Worktrees made by Claude sessions and sprint agents.
 .claude/worktrees/
+
+# AI Explain model comparison: the OpenRouter key and the generated reports.
+tools/explain-eval/.env
+tools/explain-eval/out/

@@ -102,7 +102,7 @@ struct ResultsMissCard: View {
             .accessibilityElement(children: .combine)
         case .choice, .parse:
             ForEach(Array(miss.saidSentences.enumerated()), id: \.offset) { _, phrases in
-                ResultsMissSentence(phrases: phrases)
+                SaidSentence(phrases: phrases)
             }
         }
     }

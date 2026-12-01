@@ -17,6 +17,21 @@ extension QuizType {
         }
     }
 
+    /// A quiz type's one-word name, for a control with little room.
+    ///
+    ///     identify   Parse
+    ///     produce    Write
+    ///
+    /// Used by: the Stats screen's scope control, which has the four side by side.
+    public var shortLabel: String {
+        switch self {
+        case .identify:    return "Parse"
+        case .produce:     return "Write"
+        case .derived:     return "Derived"
+        case .fromMeaning: return "Meaning"
+        }
+    }
+
     /// One line saying what a question of this type looks like.
     ///
     /// Used by: Practice's quiz-type cards.

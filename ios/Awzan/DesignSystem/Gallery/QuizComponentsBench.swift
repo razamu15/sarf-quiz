@@ -140,7 +140,7 @@ struct QuizComponentsBench: View {
     private var sheet: some View {
         Group {
             caption("a parse card with one row missed, short: the verdict, the note and the handle")
-            parseMissSheet(.short(room: 120, open: AnswerSheetButton("Show the explanation") {}))
+            parseMissSheet(.short(open: AnswerSheetButton("Show the explanation") {}))
             caption("the same, tall: two readings, the explanation and two tips")
             parseMissSheet(Self.tall)
         }
@@ -162,12 +162,17 @@ struct QuizComponentsBench: View {
                 "Every muḍāriʿ opens with one of أ ن ي ت, remembered as one word: أَنَيْتُ.",
             ],
             continueButton: AnswerSheetButton("Continue") {},
-            height: height
+            height: height,
+            room: Self.room
         )
     }
 
     /// The tall height, its handle closing nothing here.
     private static let tall = AnswerSheetHeight.tall(close: AnswerSheetButton("Hide the explanation") {})
+
+    /// Too little short room for the parse card's every block, and no limit when tall, so
+    /// the bench shows every block.
+    private static let room = AnswerSheetRoom(short: 120, tall: nil)
 
     private var sheetTyped: some View {
         Group {
@@ -181,7 +186,8 @@ struct QuizComponentsBench: View {
                 explanation: "يَظْهَرُ is فِعْل مُضَارِع مَرْفُوع, Form I, from ظَهَرَ يَظْهَرُ.",
                 tips: [],
                 continueButton: AnswerSheetButton("See results") {},
-                height: Self.tall
+                height: Self.tall,
+                room: Self.room
             )
         }
     }
@@ -198,7 +204,8 @@ struct QuizComponentsBench: View {
                 explanation: "مُسْتَمِدّ is the اسْم فَاعِل of اِسْتَمَدَّ, Form X.",
                 tips: [],
                 continueButton: AnswerSheetButton("Continue") {},
-                height: .short(room: 400, open: AnswerSheetButton("Show the explanation") {})
+                height: .short(open: AnswerSheetButton("Show the explanation") {}),
+                room: AnswerSheetRoom(short: 400, tall: nil)
             )
             caption("diff: the typed word stops short, so only the right one is marked")
             AnswerDiff(typed: "نَصَرَ", typedLabel: "You wrote", expected: "نَصَرَتْ", expectedLabel: "Correct",

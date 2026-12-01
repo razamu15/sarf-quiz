@@ -11,7 +11,8 @@ import SarfQuiz
 ///     QuizModelAnswers.wrong(model)   one wrong option; a parse card's first row wrong; a word cut short
 ///     QuizModelAnswers.taNsuru(model, wrong: [.doer])   تَنْصُرُ with she alone picked
 ///
-/// Used by: QuizModelTests, QuizModelBarTests, QuizModelAnswerAreaTests, QuizModelSheetTests.
+/// Used by: QuizModelTests, QuizModelBarTests, QuizModelAnswerAreaTests, QuizModelSheetTests,
+/// QuizModelFieldLetGoTests.
 @MainActor
 enum QuizModelAnswers {
     /// Picks every right option or chip, or types the accepted word, and checks.

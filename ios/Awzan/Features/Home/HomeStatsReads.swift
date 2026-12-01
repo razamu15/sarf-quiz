@@ -15,7 +15,7 @@ import SarfQuiz
 @MainActor
 struct HomeStatsReads {
     var dayStreak: @MainActor (Date) throws -> Int
-    var answersThisWeek: @MainActor (Date) throws -> Int
+    var questionsThisWeek: @MainActor (Date) throws -> Int
     var overallAccuracy: @MainActor () throws -> Accuracy?
     var weakestCategory: @MainActor (_ minimumAnswers: Int) throws -> CategoryAccuracy?
     var lastDrillPreset: @MainActor () throws -> DrillPreset?
@@ -25,7 +25,7 @@ struct HomeStatsReads {
     /// Used by: AppModel.makeHomeModel(); HomeRig, over a test's history.
     init(stats: StatsService) {
         dayStreak = stats.dayStreak(asOf:)
-        answersThisWeek = stats.answersThisWeek(asOf:)
+        questionsThisWeek = stats.questionsThisWeek(asOf:)
         overallAccuracy = stats.overallAccuracy
         weakestCategory = stats.weakestCategory(minimumAnswers:)
         lastDrillPreset = stats.lastDrillPreset

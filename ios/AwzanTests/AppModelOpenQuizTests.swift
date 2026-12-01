@@ -67,6 +67,7 @@ final class AppModelOpenQuizTests {
         cover.quit()
 
         #expect(app.quizCover == nil)
-        #expect(try app.stats.answersThisWeek(asOf: .now) == rows.count)
+        #expect(try app.stats.questionsThisWeek(asOf: .now) == 1)
+        #expect(try app.stats.overallAccuracy()?.answered == rows.count)
     }
 }

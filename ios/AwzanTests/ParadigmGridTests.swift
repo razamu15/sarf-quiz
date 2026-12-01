@@ -158,6 +158,102 @@ struct ParadigmGridTests {
         #expect(grid.share(of: Midad.ink, in: column(1, of: grid)) == 0)
     }
 
+    // MARK: The outline round the hit cells
+
+    /// نصر's māḍī with the cells at these places, in chart order, outlined: 3 is هِيَ, 6
+    /// أَنْتَ, 7 the first أَنْتُمَا, 11 أَنْتُنَّ, 12 أَنَا, 13 نَحْنُ.
+    private func madi(hitAt places: Set<Int>) throws -> RenderedView {
+        let words = [("هُوَ", "نَصَرَ"), ("هُمَا", "نَصَرَا"), ("هُمْ", "نَصَرُوا"),
+                     ("هِيَ", "نَصَرَتْ"), ("هُمَا", "نَصَرَتَا"), ("هُنَّ", "نَصَرْنَ"),
+                     ("أَنْتَ", "نَصَرْتَ"), ("أَنْتُمَا", "نَصَرْتُمَا"), ("أَنْتُمْ", "نَصَرْتُمْ"),
+                     ("أَنْتِ", "نَصَرْتِ"), ("أَنْتُمَا", "نَصَرْتُمَا"), ("أَنْتُنَّ", "نَصَرْتُنَّ"),
+                     ("أَنَا", "نَصَرْتُ"), ("نَحْنُ", "نَصَرْنَا")]
+        let cells = words.enumerated().map { place, word in
+            ParadigmGridCell(pronoun: word.0, word: word.1, isHit: places.contains(place))
+        }
+        return try RenderedView(ParadigmGrid(.fullChart, cells: cells, columnHeads: Self.heads).frame(width: 358))
+    }
+
+    /// How thick each outline line is, met going down the grid at `x` or across it at `y`.
+    private func weights(_ grid: RenderedView, downAt x: CGFloat) -> [CGFloat] {
+        grid.runs(of: Midad.selectLine, downAt: x).map { $0.upperBound - $0.lowerBound }
+    }
+
+    private func weights(_ grid: RenderedView, acrossAt y: CGFloat) -> [CGFloat] {
+        grid.runs(of: Midad.selectLine, acrossAt: y).map { $0.upperBound - $0.lowerBound }
+    }
+
+    /// One line at the outline's 2pt, give or take a blended pixel at each side. Two lines
+    /// side by side are about 4.
+    private func isOneLine(_ weight: CGFloat) -> Bool {
+        weight > 1.3 && weight < 2.7
+    }
+
+    /// هِيَ over أَنْتَ in the singular column: three lines down it, the one between them
+    /// as heavy as the other two.
+    @Test func twoHitCellsOneAboveTheOtherShareOneLine() throws {
+        let grid = try madi(hitAt: [3, 6])
+        let lines = weights(grid, downAt: grid.size.width - 8)
+        #expect(lines.count == 3)
+        #expect(lines.allSatisfy(isOneLine))
+    }
+
+    /// The rule that opens أَنْتَ's person gives way to the outline on a hit cell, so the
+    /// line between هِيَ and أَنْتَ has no `lineStrong` under it. The rule above أَنَا stays.
+    @Test func aPersonRuleGivesWayToTheOutline() throws {
+        let grid = try madi(hitAt: [3, 6])
+        #expect(grid.runs(of: Midad.lineStrong, downAt: grid.size.width - 8).count == 1)
+    }
+
+    /// قول's amr with أَنْتَ and أَنْتُمَا side by side: three lines across their row.
+    @Test func twoHitCellsSideBySideShareOneLine() throws {
+        let grid = try amr(hits: ["أَنْتَ", "أَنْتُمَا"])
+        let rowTop = try #require(grid.runs(of: Midad.selectLine, downAt: grid.size.width - 8).first)
+        let lines = weights(grid, acrossAt: rowTop.upperBound + 1.5)
+        #expect(lines.count == 3)
+        #expect(lines.allSatisfy(isOneLine))
+    }
+
+    /// The dual column's four cells from هُمَا down to the second أَنْتُمَا, all hit: five
+    /// lines down it, each one line.
+    @Test func fourHitCellsInAColumnDrawFiveLines() throws {
+        let grid = try madi(hitAt: [1, 4, 7, 10])
+        let lines = weights(grid, downAt: grid.size.width / 3 + 8)
+        #expect(lines.count == 5)
+        #expect(lines.allSatisfy(isOneLine))
+    }
+
+    /// هِيَ, أَنْتَ and the أَنْتُمَا beside it make an L: every line down and across it is one.
+    @Test func anLShapeOfHitCellsDrawsOneLineAtEachEdge() throws {
+        let grid = try madi(hitAt: [3, 6, 7])
+        let singular = weights(grid, downAt: grid.size.width - 8)
+        let dual = weights(grid, downAt: grid.size.width / 3 + 8)
+        #expect(singular.count == 3)
+        #expect(dual.count == 2)
+        let youRow = try #require(grid.runs(of: Midad.selectLine, downAt: grid.size.width / 3 + 8).first)
+        let across = weights(grid, acrossAt: youRow.upperBound + 1.5)
+        #expect(across.count == 3)
+        #expect((singular + dual + across).allSatisfy(isOneLine))
+    }
+
+    /// نَحْنُ spans two columns: beside a hit أَنَا they share one line, and under a hit
+    /// أَنْتُنَّ they share one too, while the half of نَحْنُ under the unhit أَنْتُمَا has
+    /// only its own two.
+    @Test func theWideCellSharesOneLineWithEachHitNeighbour() throws {
+        let besideI = try madi(hitAt: [12, 13])
+        let bottomRow = try #require(besideI.runs(of: Midad.selectLine, downAt: besideI.size.width - 8).first)
+        let across = weights(besideI, acrossAt: bottomRow.upperBound + 1.5)
+        #expect(across.count == 3)
+        #expect(across.allSatisfy(isOneLine))
+
+        let underYou = try madi(hitAt: [11, 13])
+        let plural = weights(underYou, downAt: 20)
+        let dual = weights(underYou, downAt: underYou.size.width / 2)
+        #expect(plural.count == 3)
+        #expect(dual.count == 2)
+        #expect((plural + dual).allSatisfy(isOneLine))
+    }
+
     /// A cell with no word shows a dash in the word's `ink`. Every other text here is empty,
     /// so the dashes are the only ink.
     @Test func aCellWithNoWordShowsADashInInk() throws {

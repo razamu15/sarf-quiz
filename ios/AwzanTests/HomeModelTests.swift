@@ -59,12 +59,12 @@ struct HomeModelTests {
 
     // MARK: After a session
 
-    /// Five cards of five rows: one day, 25 rows this week, 24 right, no question at 20 answers yet.
+    /// Five cards of five rows: one day, 5 questions this week over 25 rows, 24 right, no question at 20 answers yet.
     @Test func aSessionShowsItsNumbersAndPutsItsDrillInFront() throws {
         try saveWeakVerbsDrill()
         let model = model(try reads())
         model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .read(1), answersThisWeek: .read(25),
+        #expect(model.historyStats == .numbers(dayStreak: .read(1), questionsThisWeek: .read(5),
                                                accuracy: .read(Accuracy(correct: 24, answered: 25)),
                                                weakest: .read(nil)))
         #expect(model.heroDrill == .lastPlayed(.mutall))
@@ -79,7 +79,7 @@ struct HomeModelTests {
         #expect(model.historyStats == .noHistory)
         model.refresh()
         #expect(model.heroDrill == .lastPlayed(.mutall))
-        #expect(model.historyStats == .numbers(dayStreak: .read(1), answersThisWeek: .read(25),
+        #expect(model.historyStats == .numbers(dayStreak: .read(1), questionsThisWeek: .read(5),
                                                accuracy: .read(Accuracy(correct: 24, answered: 25)),
                                                weakest: .read(nil)))
     }
@@ -90,13 +90,13 @@ struct HomeModelTests {
         try history.saveTally(.produce, correct: 11, wrong: 8, at: today)
         let model = model(try reads())
         model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .read(1), answersThisWeek: .read(44),
+        #expect(model.historyStats == .numbers(dayStreak: .read(1), questionsThisWeek: .read(24),
                                                accuracy: .read(Accuracy(correct: 35, answered: 44)),
                                                weakest: .read(nil)))
         try history.saveTally(.produce, correct: 1, wrong: 0, at: today)
         model.refresh()
         let produce = CategoryAccuracy(judgementCategory: .produce, accuracy: Accuracy(correct: 12, answered: 20))
-        #expect(model.historyStats == .numbers(dayStreak: .read(1), answersThisWeek: .read(45),
+        #expect(model.historyStats == .numbers(dayStreak: .read(1), questionsThisWeek: .read(25),
                                                accuracy: .read(Accuracy(correct: 36, answered: 45)),
                                                weakest: .read(produce)))
     }
@@ -110,7 +110,7 @@ struct HomeModelTests {
         reads.dayStreak = { _ in throw StoreFailure() }
         let model = model(reads)
         model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .failed, answersThisWeek: .read(25),
+        #expect(model.historyStats == .numbers(dayStreak: .failed, questionsThisWeek: .read(5),
                                                accuracy: .read(Accuracy(correct: 24, answered: 25)),
                                                weakest: .read(nil)))
         #expect(model.heroDrill == .lastPlayed(.mutall))
@@ -122,7 +122,7 @@ struct HomeModelTests {
         reads.overallAccuracy = { throw StoreFailure() }
         let model = model(reads)
         model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .read(0), answersThisWeek: .read(0),
+        #expect(model.historyStats == .numbers(dayStreak: .read(0), questionsThisWeek: .read(0),
                                                accuracy: .failed, weakest: .read(nil)))
     }
 
@@ -131,13 +131,13 @@ struct HomeModelTests {
         try saveWeakVerbsDrill()
         var reads = try reads()
         reads.dayStreak = { _ in throw StoreFailure() }
-        reads.answersThisWeek = { _ in throw StoreFailure() }
+        reads.questionsThisWeek = { _ in throw StoreFailure() }
         reads.overallAccuracy = { throw StoreFailure() }
         reads.weakestCategory = { _ in throw StoreFailure() }
         reads.lastDrillPreset = { throw StoreFailure() }
         let model = model(reads)
         model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .failed, answersThisWeek: .failed,
+        #expect(model.historyStats == .numbers(dayStreak: .failed, questionsThisWeek: .failed,
                                                accuracy: .failed, weakest: .failed))
         #expect(model.heroDrill == .lastDrillUnread)
         #expect(model.heroDrill?.drillPreset == .salim)

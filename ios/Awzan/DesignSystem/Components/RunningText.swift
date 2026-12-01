@@ -26,7 +26,7 @@ public struct RunningTextRun: Equatable, Sendable {
 ///
 /// Used by: AnswerSheetDetails, for the explanation and the tips; AnswerDiff,
 /// for its note; FullTablePeek, for its citation and chart label; ResultsMissCard, for
-/// a miss's tip; ResultsMissSentence, for an Arabic answer; the gallery's
+/// a miss's tip; SaidSentence, for an Arabic answer; the gallery's
 /// QuizComponentsBench, for its captions.
 public struct RunningText: View {
     private let text: String
@@ -59,7 +59,7 @@ public struct RunningText: View {
     /// are measured wider than they are drawn, and a last line that only just fits is
     /// cut short with "…" (… It follows فَتَحَ يَفْتَحُ — fatḥa / fatḥ…).
     ///
-    /// Used by: the body; ResultsMissSentence, which sets an Arabic answer in a
+    /// Used by: the body; SaidSentence, which sets an Arabic answer in a
     /// sentence of its own; and RunningTextTests.
     var attributed: AttributedString {
         var whole = AttributedString()

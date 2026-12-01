@@ -10,7 +10,8 @@ import Foundation
 /// Used by: QuizRunTests (a run keeps the recorder it was given),
 /// SessionRecorderTests (the three calls, in order), RunConcurrencyTests (a
 /// recorder is on the main actor), QuizRunStartTests (a start opens the session),
-/// QuizRunAnsweringTests (each answer recorded at once, the session closed).
+/// QuizRunAnsweringTests (each answer recorded at once, the session closed),
+/// WeakSpotDrillTests (a weak spot's drill opens as drillTheWeakSpot).
 final class RecorderKeepingALog: SessionRecorder {
     private(set) var log: [String] = []
 

@@ -21,7 +21,8 @@ import SwiftUI
                 "Every muḍāriʿ opens with one of أ ن ي ت, remembered as one word: أَنَيْتُ.",
             ],
             continueButton: AnswerSheetButton("Continue") {},
-            height: height
+            height: height,
+            room: Self.room
         )
     }
 
@@ -36,7 +37,8 @@ import SwiftUI
             explanation: "يَظْهَرُ is فِعْل مُضَارِع مَرْفُوع, Form I, from ظَهَرَ يَظْهَرُ.",
             tips: [],
             continueButton: AnswerSheetButton("See results") {},
-            height: Self.tall
+            height: Self.tall,
+            room: Self.room
         )
     }
 
@@ -50,13 +52,16 @@ import SwiftUI
             explanation: "مُسْتَمِدّ is the اسْم فَاعِل of اِسْتَمَدَّ, Form X.",
             tips: [],
             continueButton: AnswerSheetButton("Continue") {},
-            height: .short(room: 400, open: AnswerSheetButton("Show the explanation") {})
+            height: .short(open: AnswerSheetButton("Show the explanation") {}),
+            room: AnswerSheetRoom(short: 400, tall: nil)
         )
     }
 
-    /// Short with too little room for every block, so the head and Continue.
-    static let short = AnswerSheetHeight.short(room: 100, open: AnswerSheetButton("Show the explanation") {})
+    static let short = AnswerSheetHeight.short(open: AnswerSheetButton("Show the explanation") {})
     static let tall = AnswerSheetHeight.tall(close: AnswerSheetButton("Hide the explanation") {})
+    /// Too little short room for every block, so a short sheet is the head and Continue;
+    /// no limit when tall, so a tall one shows every block.
+    static let room = AnswerSheetRoom(short: 100, tall: nil)
 }
 
 @MainActor private func sheetSamples() -> some View {

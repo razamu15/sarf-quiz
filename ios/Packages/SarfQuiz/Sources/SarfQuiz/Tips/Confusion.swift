@@ -10,8 +10,9 @@
 ///
 /// A right verdict has no confusion, so no tip can follow it.
 ///
-/// Used by: Tip.shown(for:), Tip.fitting(_:in:), TipTrigger.
-enum Confusion: Hashable, Sendable {
+/// Used by: Tip.shown(for:), Tip.fitting(_:in:), TipTrigger; the app's confusion
+/// pairs, which count the same mistakes across saved answers.
+public enum Confusion: Hashable, Sendable {
     /// Chips or options: the keys picked, and the keys that were right, each in
     /// the order shown.
     case keys(category: JudgementCategory, picked: [OptionKey], wanted: [OptionKey])
@@ -38,8 +39,8 @@ enum Confusion: Hashable, Sendable {
     ///
     ///     تَنْصُرُ, wrong on Tense and on Who the doer can be   →   the tense row's, then the doer row's
     ///
-    /// Used by: Tip.shown(for:).
-    static func all(in answer: Answer) -> [Confusion] {
+    /// Used by: Tip.shown(for:); the app's confusion pairs.
+    public static func all(in answer: Answer) -> [Confusion] {
         let question = answer.question
         switch (question.response, answer.given) {
         case (.parse(let rows), .parse(let judgements)):

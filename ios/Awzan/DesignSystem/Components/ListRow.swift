@@ -7,7 +7,7 @@ import SwiftUI
 ///
 ///     ListRow("Sound verbs", arabic: "سَالِم", subtitle: "No weak letters — the foundation.") { … }
 ///
-/// Used by: More's Licences and Debug rows, HomeDrillListSection (Home's other
+/// Used by: More's Licences, Debug and Stats and history rows, HomeDrillListSection (Home's other
 /// drills, inside a ListGroup), the gallery's PracticeHomeBench, and ListRowTests
 /// and ListGroupTests.
 public struct ListRow: View {

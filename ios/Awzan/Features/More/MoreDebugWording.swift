@@ -38,5 +38,28 @@ enum MoreDebugCopy {
     static let leversSection = "Developer levers"
     static let verbTypesSection = "Verb types"
     static let verbTypesNote = "where its words come from · its read"
+
+    static let seedHistoryRow = "Seed history"
+    static let seedHistoryIdle = "Adds about 40 sessions over the last 5 weeks. Each tap adds another batch."
+}
+
+extension SeedHistoryState {
+    /// What the Seed history row says under its title.
+    ///
+    ///     Adding sessions, 12 of 40
+    ///     Added 40 sessions and 468 questions. Each tap adds another batch.
+    ///
+    /// Used by: the debug section's Seed history row.
+    var subtitle: String {
+        switch self {
+        case .idle: MoreDebugCopy.seedHistoryIdle
+        case .running(let done, let total): "Adding sessions, \(done) of \(total)"
+        case .finished(let summary):
+            "Added \(summary.sessions) sessions and \(summary.questions) questions"
+                + (summary.skippedSessions == 0 ? "" : ", \(summary.skippedSessions) skipped for want of words")
+                + ". Each tap adds another batch."
+        case .failed(let reason): "Seeding stopped. \(reason)"
+        }
+    }
 }
 #endif

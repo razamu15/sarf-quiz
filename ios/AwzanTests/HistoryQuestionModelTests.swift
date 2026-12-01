@@ -1,0 +1,140 @@
+// A saved question shown exactly as offered: every chip or option in its saved order, what was picked and what was right, the sheet's words, and the cells Full table outlines.
+
+import Foundation
+import SarfCore
+import SarfQuiz
+import Testing
+@testable import Awzan
+
+@MainActor
+@Suite("A History question")
+struct HistoryQuestionModelTests {
+    private let at = HistoryContainer.answeredAt
+
+    private func model(of answer: Answer) throws -> HistoryQuestionModel {
+        HistoryQuestionModel(HistoryQuestion(position: 3, answer: answer), fullTables: try HistoryRig.fullTables())
+    }
+
+    /// A parse card's rows, as the quiz draws them once checked.
+    private func parseRows(of model: HistoryQuestionModel) -> [QuizModel.ShownParseRow] {
+        guard case .parse(let rows) = model.answerArea else {
+            Issue.record("a parse card's answers are its rows")
+            return []
+        }
+        return rows
+    }
+
+    /// تَنْصُرُ with the doer row missed: every row's chips in their saved order,
+    /// each picked or not and right or not, and grade()'s verdict per row.
+    @Test func aParseCardShowsEveryChipInItsSavedOrder() throws {
+        let answer = try SampleAnswers.parseAnswer(wrong: [.doer], at: at)
+        let model = try model(of: answer)
+        let rows = parseRows(of: model)
+        #expect(rows.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be"])
+        #expect(rows.map(\.isCorrect) == [true, true, true, true, false])
+        #expect(rows.map(\.level) == [.top, .top, .under, .top, .top])
+        #expect(rows.map { $0.chips.map(\.key) } == [
+            [.form(.i), .form(.iii), .form(.viii)],
+            [.tense(.madi), .tense(.mudari), .tense(.amr)],
+            [.irabState(.raf), .irabState(.nasb), .irabState(.jazm), .irabState(.mabni)],
+            [.voice(.malum), .voice(.majhul)],
+            [.pronounSlot(.p3ms), .pronounSlot(.p3fs), .pronounSlot(.p2ms), .pronounSlot(.p2fs)],
+        ])
+        #expect(rows.map { $0.chips.map(\.state) } == [
+            [.correct, .rest, .rest],
+            [.rest, .correct, .rest],
+            [.correct, .rest, .rest, .rest],
+            [.correct, .rest],
+            [.rest, .correct, .missed, .rest],
+        ])
+        #expect(model.verdict == .cross)
+        #expect(model.verdictWord == QuizCopy.notQuite)
+        #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 4, missedLabels: ["Who the doer can be"]))
+        #expect(model.readings == ["“she helps / will help”", "“you (m) help / will help”"])
+        #expect(model.typedMiss == nil)
+        #expect(model.ask == QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.category.hint))
+        #expect(model.position == 3)
+    }
+
+    /// The same card with its doer asked as Gender, Person and Number: each of the
+    /// three rows with its chips in order, picked and right.
+    @Test func aSplitDoerCardShowsItsGenderPersonAndNumberRows() throws {
+        let model = try model(of: try SampleAnswers.splitDoerParseAnswer(wrong: [.gender, .person], at: at))
+        let rows = parseRows(of: model)
+        #expect(rows.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Gender", "Person", "Number"])
+        #expect(rows.map(\.isCorrect) == [true, true, true, true, false, false, true])
+        let doerRows = Array(rows.suffix(3))
+        #expect(doerRows.map { $0.chips.map(\.key) } == [
+            [.grammaticalGender(.masculine), .grammaticalGender(.feminine)],
+            [.grammaticalPerson(.first), .grammaticalPerson(.second), .grammaticalPerson(.third)],
+            [.grammaticalNumber(.singular), .grammaticalNumber(.dual), .grammaticalNumber(.plural)],
+        ])
+        #expect(doerRows.map { $0.chips.map(\.state) } == [
+            [.missed, .correct],
+            [.rest, .missed, .correct],
+            [.correct, .rest, .rest],
+        ])
+        #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 5, missedLabels: ["Gender", "Person"]))
+    }
+
+    /// A choice miss: the options in order, the one picked wrong, the right one
+    /// missed; a derived noun has no chart.
+    @Test func aChoiceMissShowsItsOptionsInOrder() throws {
+        let model = try model(of: try SampleAnswers.whichNounAnswer(isCorrect: false, at: at))
+        guard case .choice(let picking, let options) = model.answerArea else {
+            Issue.record("a choice question's answers are its options")
+            return
+        }
+        #expect(picking == .one)
+        #expect(options.map(\.key) == [.derivedNounType(.ismFail), .derivedNounType(.ismMaful), .derivedNounType(.masdar)])
+        #expect(options.map(\.state) == [.wrong, .missed, .rest])
+        #expect(options.map(\.english) == [DerivedNounType.ismFail.term.english, DerivedNounType.ismMaful.term.english,
+                                           DerivedNounType.masdar.term.english])
+        #expect(model.verdictNote == nil)
+        #expect(model.fullTable == .noChart)
+    }
+
+    /// A typed miss: the word as typed in the checked field, and the diff against
+    /// the accepted word at the letter grade() found.
+    @Test func aTypedMissShowsTheDiff() throws {
+        let model = try model(of: try SampleAnswers.produceAnswer(isCorrect: false, at: at))
+        #expect(model.answerArea == .typed(text: "يَنْصُرُ", isCorrect: false))
+        #expect(model.typedMiss == QuizModel.TypedMiss(typed: "يَنْصُرُ", expected: "يَنْصُرَ", divergeAt: 3,
+                                                       note: QuizCopy.divergesAt(3)))
+        #expect(model.verdict == .cross)
+    }
+
+    /// A typed answer that was right: no diff, and the field right.
+    @Test func aRightTypedAnswerHasNoDiff() throws {
+        let model = try model(of: try SampleAnswers.produceAnswer(isCorrect: true, at: at))
+        #expect(model.answerArea == .typed(text: "يَنْصُرَ", isCorrect: true))
+        #expect(model.typedMiss == nil)
+        #expect(model.verdictWord == QuizCopy.correct)
+        #expect(model.tips.isEmpty)
+    }
+
+    /// Full table outlines the cells Results' See the table would: on تَنْصُرُ's card,
+    /// she and you (m).
+    @Test func fullTableOutlinesTheCellsTheCardGradesRight() throws {
+        let answer = try SampleAnswers.parseAnswer(wrong: [.doer], at: at)
+        let model = try model(of: answer)
+        guard case .drawable(let chart) = model.fullTable else {
+            Issue.record("تَنْصُرُ sits in a chart this version draws")
+            return
+        }
+        #expect(chart == ResultsModel.Miss(answer).chart)
+        let peek = try HistoryRig.fullTables().peek(chart)
+        #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["هِيَ", "أَنْتَ"])
+    }
+
+    /// Write يَنْصُرَ outlines its own cell alone.
+    @Test func fullTableOfAWrittenWordOutlinesItsCell() throws {
+        let model = try model(of: try SampleAnswers.produceAnswer(isCorrect: false, at: at))
+        guard case .drawable(let chart) = model.fullTable else {
+            Issue.record("يَنْصُرَ sits in a chart this version draws")
+            return
+        }
+        let peek = try HistoryRig.fullTables().peek(chart)
+        #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["هُوَ"])
+    }
+}

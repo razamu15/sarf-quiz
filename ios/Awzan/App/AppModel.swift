@@ -33,6 +33,10 @@ final class AppModel {
     /// the same store's rows, in the phone's calendar.
     let stats: StatsService
 
+    /// When the student last reset weak spots, kept on this device. Delete my
+    /// history clears it.
+    let weakSpotsReset: WeakSpotsReset
+
     /// What starts every quiz run: a new history recorder for each, the system's
     /// random source and clock. Each cover is handed it, for its replays.
     let quizRunStarter: QuizRunStarter
@@ -56,7 +60,7 @@ final class AppModel {
     var quizCover: QuizCover?
 
     private init(settings: Settings, lexicon: LexiconService, conjugation: ConjugationService,
-                 historyContainer: ModelContainer) {
+                 historyContainer: ModelContainer, weakSpotsReset: WeakSpotsReset) {
         self.settings = settings
         self.lexicon = lexicon
         self.conjugation = conjugation
@@ -65,10 +69,12 @@ final class AppModel {
         self.history = history
         let stats = StatsService(context: historyContainer.mainContext, calendar: .autoupdatingCurrent)
         self.stats = stats
+        self.weakSpotsReset = weakSpotsReset
         quizRunStarter = QuizRunStarter(makeRecorder: { HistoryRecorder(history: history) },
                                         random: SystemRandomNumberGenerator(), now: Date.init)
-        moreHistory = MoreHistoryModel(countStoredAnswers: stats.storedAnswerCount,
-                                       deleteAllHistory: history.deleteAllHistory)
+        // The date weak spots count from goes with the answers it dated, once they are gone.
+        moreHistory = MoreHistoryModel(countStoredQuestions: stats.storedQuestionCount,
+                                       deleteAllHistory: { try history.deleteAllHistory(); weakSpotsReset.clear() })
         tables = TablesModel(lexicon: lexicon, conjugation: conjugation) {
             Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation)
         }
@@ -77,7 +83,7 @@ final class AppModel {
             draft: .firstOpen(length: settings[.defaultQuizLength].planLength),
             counter: counter,
             playableTypes: { Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation) },
-            doerQuestionStyle: { Self.doerQuestionStyle(settings: settings) },
+            doerQuestionStyle: { Self.doerQuestionStyle(settings: settings, drilling: nil) },
             recount: counter.recount)
     }
 
@@ -85,6 +91,8 @@ final class AppModel {
     // simulator's store. The default says it is never synced, though with no
     // iCloud entitlement it couldn't be. Its file is SwiftData's own default,
     // `default.store` in Application Support: a stored name, pinned by a test.
+    // The weak spots' reset date is kept in the app's UserDefaults, unless a test
+    // hands in a store of its own.
     /// Loads the lexicon, then the conjugation service, from what is bundled,
     /// and opens the store of saved history that `historyStore` describes: the
     /// one on this device, unless a test hands in another, in memory or in a
@@ -97,7 +105,8 @@ final class AppModel {
     /// with a store of their own).
     static func load(
         settings: Settings = Settings(),
-        historyStore: ModelConfiguration = ModelConfiguration(cloudKitDatabase: .none)
+        historyStore: ModelConfiguration = ModelConfiguration(cloudKitDatabase: .none),
+        weakSpotsResetStore: any WeakSpotsResetStore = UserDefaults.standard
     ) throws -> AppModel {
         let lexicon = try LexiconService.load()
         let conjugation = try ConjugationService.load()
@@ -106,14 +115,15 @@ final class AppModel {
         let historyContainer = try ModelContainer(for: Schema(versionedSchema: HistorySchemaV1.self),
                                                   configurations: historyStore)
         return AppModel(settings: settings, lexicon: lexicon, conjugation: conjugation,
-                        historyContainer: historyContainer)
+                        historyContainer: historyContainer, weakSpotsReset: WeakSpotsReset(store: weakSpotsResetStore))
     }
 
     /// The verb types a student can drill: stocked in the lexicon, with an
     /// engine, and not held back by a setting. The quiz is handed this list and
     /// never sees the settings.
     ///
-    /// Used by: Tables' search, Practice's setup, Home's drills.
+    /// Used by: Tables' search, Practice's setup, Home's drills, the stats
+    /// segment's Drill these now.
     var playableTypes: [VerbType] {
         Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation)
     }

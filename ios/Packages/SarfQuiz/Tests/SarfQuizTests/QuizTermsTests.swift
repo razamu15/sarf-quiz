@@ -13,6 +13,15 @@ struct QuizTermsTests {
         #expect(QuizType.fromMeaning.term == Term("Match the meaning", "مِنَ المَعْنَى"))
     }
 
+    @Test func quizTypeShortLabels() {
+        #expect(QuizType.allCases.map(\.shortLabel) == ["Parse", "Write", "Derived", "Meaning"])
+    }
+
+    /// Four short names side by side must not read as one name twice.
+    @Test func noTwoQuizTypesShareAShortLabel() {
+        #expect(Set(QuizType.allCases.map(\.shortLabel)).count == QuizType.allCases.count)
+    }
+
     @Test func quizTypeSummaries() {
         #expect(QuizType.identify.summary == "You see a word — name its form, tense, iʿrāb, voice and doer.")
         #expect(QuizType.produce.summary == "You're given the grammar — type the Arabic.")

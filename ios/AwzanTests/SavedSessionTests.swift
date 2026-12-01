@@ -14,6 +14,7 @@ struct SavedSessionTests {
         let saved: [(SessionKind, String)] = [
             (.preset(.salim), "salim"), (.preset(.mutall), "mutall"), (.preset(.mazeed), "mazeed"),
             (.custom, "custom"), (.endless, "endless"), (.replay, "replay"), (.drillTheMisses, "drillTheMisses"),
+            (.drillTheWeakSpot, "drillTheWeakSpot"),
         ]
         for (kind, name) in saved {
             let session = SavedSession(sessionKind: kind, plan: plan, startedAt: HistoryContainer.answeredAt)

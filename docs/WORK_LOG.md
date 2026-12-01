@@ -7,6 +7,27 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-01 — stats, history and weak-spot drills
+
+- **Planned on a review page** (`.lavish/stats-history-plan.html`): what existed, the 24 queries against the Swift code,
+  mock-ups, the build steps. You answered eight decisions there and here (ledger D86–D90).
+- **Built behind `detailedStats`:** the read queries over saved history; a Stats page (tiles, 30-day trend, weak spots
+  with Drill these now and Reset, breakdown bars by quiz type, most common mistakes); a History page (sessions by
+  day, a session with every question as it was asked, Same setup again); the two ways in, from Home and More.
+- **A debug lever, Seed history,** writes 40 varied sessions through the real quiz, so the pages can be seen with data.
+- **Speed:** the Stats page reads its rows once, off the main thread: about 0.7 s on 20,000 rows, the main thread held
+  2 ms. A 30-session History page takes 9 ms.
+- **An old crash fixed:** quitting a Write the word quiz with the field in focus stopped the app (since 2026-11-10).
+- **Nothing in the saved records changed shape.** One date, for Reset weak spots, is kept outside the history store.
+- **All gates pass** (SarfCore 468, SarfQuiz 888, app 1,094, JS 583) and a Release build compiles. Nothing is committed.
+- **Counts shown are questions now** (the Stats tile, Home's this week, More's delete count); percentages still count
+  each row of a card (D92).
+- **The answer card's drag, again, from your recording:** the whole card now drags for every question kind, docked
+  to the bottom with Continue fixed; the Full table no longer flashes a dark bar as it closes; two outlined cells
+  that touch share one line (D93). App tests 1,117.
+- **Left:** Home still makes four reads on the main thread; the three split-doer rows have no tips; choices built
+  on but not yet confirmed are ledger D91.
+
 ## 2026-11-30 — the fixes from your first phone test
 
 - **The two quiz panels follow the finger.** The Full table peek drags down to close; the answer sheet tracks the drag

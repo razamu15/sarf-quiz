@@ -50,4 +50,22 @@ public enum JudgementCategory: String, CaseIterable, Codable, Sendable {
         case .fromMeaning: self = .fromMeaning
         }
     }
+
+    /// The kind of question this verdict comes from: every parse row's is the
+    /// parse card. Its quiz type is the question's.
+    ///
+    ///     voice     parse         identify
+    ///     produce   produce       produce
+    ///
+    /// Used by: the weak-spot drill (its quiz type).
+    public var questionCategory: QuestionCategory {
+        switch self {
+        case .form, .tense, .mood, .voice, .doer, .gender, .person, .number: return .parse
+        case .derivedPick: return .derivedPick
+        case .derivedKind: return .derivedKind
+        case .derivedForm: return .derivedForm
+        case .produce:     return .produce
+        case .fromMeaning: return .fromMeaning
+        }
+    }
 }

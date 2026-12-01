@@ -8,7 +8,8 @@ extension SavedAnswer {
     /// version can't decode it: a later shape, or a verb type no longer known.
     /// No stat reads it, so an unreadable answer still counts through its rows.
     ///
-    /// Used by: the session detail, confusion pairs, the distractor profile.
+    /// Used by: HistoryBrowser.sessionDetail, StatsService.confusionPairs; the
+    /// distractor profile, when it comes.
     func read() -> SavedAnswerReading {
         do {
             return .readable(try JSONDecoder().decode(Answer.self, from: answer))

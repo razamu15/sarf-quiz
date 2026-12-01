@@ -46,7 +46,7 @@ final class AppModelMoreTests {
         try app.history.record(try SampleAnswers.parseAnswer(at: HistoryContainer.answeredAt), in: session)
 
         app.moreHistory.refresh()
-        #expect(app.moreHistory.storedHistory == .stored(answerCount: 5))
+        #expect(app.moreHistory.storedHistory == .stored(questionCount: 1))
         app.moreHistory.askToDelete()
         app.moreHistory.confirmDelete()
         #expect(app.moreHistory.storedHistory == .nothingStored)

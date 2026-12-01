@@ -8,8 +8,11 @@ import Testing
 struct AnswerSheetTests {
     /// The tall height, which draws every block, so the drawings below show them all.
     private let tall = AnswerSheetHeight.tall(close: AnswerSheetButton("") {})
-    /// The short height before the screen is measured, which keeps the handle.
-    private let shortUnmeasured = AnswerSheetHeight.short(room: nil, open: AnswerSheetButton("") {})
+    /// The short height, which keeps the handle before the screen is measured.
+    private let short = AnswerSheetHeight.short(open: AnswerSheetButton("") {})
+    /// The room before the screen is measured: a short sheet keeps its handle, a tall one
+    /// shows every block.
+    private let unmeasured = AnswerSheetRoom(short: nil, tall: nil)
 
     // MARK: The readings
 
@@ -71,7 +74,8 @@ struct AnswerSheetTests {
         try RenderedView(
             AnswerSheet(
                 verdict: verdict, verdictWord: "", verdictNote: nil, readings: [], fullTable: fullTable, diff: nil,
-                explanation: "", tips: [], continueButton: AnswerSheetButton("") {}, height: tall
+                explanation: "", tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
+                room: unmeasured
             )
             .frame(width: 390)
         )
@@ -106,7 +110,7 @@ struct AnswerSheetTests {
             verdict: verdict, verdictWord: word, verdictNote: nil,
             readings: ["“she drank”"], fullTable: nil, diff: nil,
             explanation: "شَرِبَتْ is فِعْل مَاضٍ, Form I, from شَرِبَ يَشْرَبُ.",
-            tips: [], continueButton: AnswerSheetButton("Continue") {}, height: tall
+            tips: [], continueButton: AnswerSheetButton("Continue") {}, height: tall, room: unmeasured
         )
         .frame(width: 390)
     }
@@ -147,15 +151,14 @@ struct AnswerSheetTests {
     // MARK: The two heights
 
     /// A tall sheet draws every block; a short one draws them all only once they are
-    /// measured to fit its room, and until then keeps its handle.
+    /// measured to fit its short room, and until then keeps its handle.
     @Test func whenTheSheetDrawsEveryBlock() {
-        let open = AnswerSheetButton("") {}
-        #expect(AnswerSheet.drawsEveryBlock(at: tall, everyBlockHeight: 900))
-        #expect(AnswerSheet.drawsEveryBlock(at: .short(room: 240, open: open), everyBlockHeight: 190))
-        #expect(AnswerSheet.drawsEveryBlock(at: .short(room: 240, open: open), everyBlockHeight: 240))
-        #expect(!AnswerSheet.drawsEveryBlock(at: .short(room: 240, open: open), everyBlockHeight: 410))
-        #expect(!AnswerSheet.drawsEveryBlock(at: .short(room: nil, open: open), everyBlockHeight: 190))
-        #expect(!AnswerSheet.drawsEveryBlock(at: .short(room: 240, open: open), everyBlockHeight: nil))
+        #expect(AnswerSheet.drawsEveryBlock(at: tall, shortRoom: nil, everyBlockHeight: 900))
+        #expect(AnswerSheet.drawsEveryBlock(at: short, shortRoom: 240, everyBlockHeight: 190))
+        #expect(AnswerSheet.drawsEveryBlock(at: short, shortRoom: 240, everyBlockHeight: 240))
+        #expect(!AnswerSheet.drawsEveryBlock(at: short, shortRoom: 240, everyBlockHeight: 410))
+        #expect(!AnswerSheet.drawsEveryBlock(at: short, shortRoom: nil, everyBlockHeight: 190))
+        #expect(!AnswerSheet.drawsEveryBlock(at: short, shortRoom: 240, everyBlockHeight: nil))
     }
 
     /// A sheet at this height, with these readings and this explanation.
@@ -164,7 +167,7 @@ struct AnswerSheetTests {
             AnswerSheet(
                 verdict: .cross, verdictWord: "Not quite", verdictNote: nil, readings: readings, fullTable: nil,
                 diff: nil, explanation: explanation, tips: [], continueButton: AnswerSheetButton("") {},
-                height: height
+                height: height, room: unmeasured
             )
             .frame(width: 390)
         )
@@ -173,8 +176,8 @@ struct AnswerSheetTests {
     /// A short sheet is the verdict and Continue: its readings and explanation wait for
     /// the tall one, so two short sheets that differ only in those draw the same.
     @Test func aShortSheetLeavesTheReadingsAndTheExplanationToTheTallOne() throws {
-        let one = try drawnSheet(shortUnmeasured, readings: ["“she drank”"], explanation: "شَرِبَتْ is فِعْل مَاضٍ.")
-        let other = try drawnSheet(shortUnmeasured, readings: [], explanation: "نَصَرَ is فِعْل مَاضٍ, Form I.")
+        let one = try drawnSheet(short, readings: ["“she drank”"], explanation: "شَرِبَتْ is فِعْل مَاضٍ.")
+        let other = try drawnSheet(short, readings: [], explanation: "نَصَرَ is فِعْل مَاضٍ, Form I.")
         #expect(try one.difference(from: other).area == 0)
     }
 
@@ -187,7 +190,7 @@ struct AnswerSheetTests {
                 AnswerSheet(
                     verdict: .cross, verdictWord: "Not quite", verdictNote: nil, readings: readings,
                     fullTable: AnswerSheetButton("Full table") {}, diff: nil, explanation: "", tips: [],
-                    continueButton: AnswerSheetButton("") {}, height: shortUnmeasured
+                    continueButton: AnswerSheetButton("") {}, height: short, room: unmeasured
                 )
                 .frame(width: 390)
             )
@@ -202,7 +205,7 @@ struct AnswerSheetTests {
     /// out of sight.
     @Test func aShortSheetIsShorterThanATallOne() throws {
         let explanation = "شَرِبَتْ is فِعْل مَاضٍ, Form I, from شَرِبَ يَشْرَبُ."
-        let shortSheet = try drawnSheet(shortUnmeasured, readings: ["“she drank”"], explanation: explanation)
+        let shortSheet = try drawnSheet(short, readings: ["“she drank”"], explanation: explanation)
         let tallSheet = try drawnSheet(tall, readings: ["“she drank”"], explanation: explanation)
         #expect(tallSheet.size.height > shortSheet.size.height + 40)
     }
@@ -210,22 +213,25 @@ struct AnswerSheetTests {
     /// The handle is drawn on a short sheet with more to show, and on a tall one: the
     /// only `lineStrong` in a sheet with no Full table is its bar.
     @Test func aShortSheetAndATallOneDrawTheirHandle() throws {
-        #expect(try drawnSheet(shortUnmeasured, readings: [], explanation: "").contains(Midad.lineStrong))
+        #expect(try drawnSheet(short, readings: [], explanation: "").contains(Midad.lineStrong))
         #expect(try drawnSheet(tall, readings: [], explanation: "").contains(Midad.lineStrong))
     }
 
-    /// Given less height than it needs, a tall sheet keeps Continue at its foot and
-    /// scrolls the explanation above it. Continue's empty action fill sits 20pt up from the
-    /// bottom of a 260pt sheet whose explanation alone runs past 260pt.
+    /// With less tall room than it needs, a tall sheet stands as tall as its room, keeps
+    /// Continue at its foot and scrolls the explanation above it. Continue's empty action
+    /// fill sits 20pt up from the bottom of a 260pt room whose explanation alone runs past
+    /// 260pt.
     @Test func aTallSheetShortOfRoomKeepsContinueAtItsFoot() throws {
         let explanation = String(repeating: "تَنْصُرُ is فِعْل مُضَارِع, Form I, from نَصَرَ يَنْصُرُ. ", count: 8)
         let drawn = try RenderedView(
             AnswerSheet(
                 verdict: .tick, verdictWord: "Correct", verdictNote: nil, readings: [], fullTable: nil, diff: nil,
-                explanation: explanation, tips: [], continueButton: AnswerSheetButton("") {}, height: tall
+                explanation: explanation, tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
+                room: AnswerSheetRoom(short: nil, tall: 260)
             )
-            .frame(width: 390, height: 260)
+            .frame(width: 390)
         )
+        #expect(abs(drawn.size.height - 260) < 0.5)
         // The button is 52pt tall, its foot 20pt from the sheet's.
         #expect(drawn.share(of: Midad.action, in: CGRect(x: 60, y: 200, width: 270, height: 28)) > 0.9)
     }

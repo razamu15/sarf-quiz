@@ -6,7 +6,8 @@
 ///
 /// Used by: GradingTests, GradingSmokeTests, AnswerVerdictsTests, GradingStopTests;
 /// ParseQuestionSmokeTests; QuizRunAnsweringTests; DrillPresetPlanSmokeTests and
-/// DrillPresetNoWordTwiceTests, which read a drill's doer rows.
+/// DrillPresetNoWordTwiceTests, which read a drill's doer rows; WeakSpotDrillTests,
+/// which counts the cards asking a spot's row.
 func parseRows(of question: Question) -> [AxisRow]? {
     guard case .parse(let rows) = question.response else { return nil }
     return rows

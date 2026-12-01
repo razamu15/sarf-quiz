@@ -110,30 +110,7 @@ struct ResultsModel {
         return tallies.map { category, tally in
             CategoryAccuracy(judgementCategory: category,
                              accuracy: Accuracy(correct: tally.correct, answered: tally.answered))
-        }.sorted(by: isWeaker)
-    }
-
-    // FUTURE FIX, one weaker rule: StatsService orders Home's weakest question by
-    // this same comparison, in a private function of its own. The two belong in
-    // one place, on CategoryAccuracy.
-    /// Whether `one` did worse than `other`: the lower share right, compared by
-    /// cross multiplying; at a tie the one answered more often; then the category
-    /// first in case order.
-    ///
-    ///     doer 0/2 · form 0/1 · tense 1/2 · voice 1/2   in that order
-    ///
-    /// Used by: byQuestion(of:).
-    private static func isWeaker(_ one: CategoryAccuracy, _ other: CategoryAccuracy) -> Bool {
-        let oneRight = one.accuracy.correct * other.accuracy.answered
-        let otherRight = other.accuracy.correct * one.accuracy.answered
-        if oneRight != otherRight {
-            return oneRight < otherRight
-        }
-        if one.accuracy.answered != other.accuracy.answered {
-            return one.accuracy.answered > other.accuracy.answered
-        }
-        let caseOrder = JudgementCategory.allCases
-        return caseOrder.firstIndex(of: one.judgementCategory)! < caseOrder.firstIndex(of: other.judgementCategory)!
+        }.sorted(by: CategoryAccuracy.isWeaker)
     }
 
     /// What makes two vocabulary words one entry: the root, and the word as

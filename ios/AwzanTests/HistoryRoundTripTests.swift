@@ -33,16 +33,16 @@ struct HistoryRoundTripTests {
         try history.closeSession(session, endedAt: now)
     }
 
-    /// After one card: streak 1, this week 5, accuracy 4 of 5, no weakest row, 5
-    /// stored, and the hero is Sound verbs.
+    /// After one card: streak 1, this week 1 question, accuracy 4 of 5 rows, no
+    /// weakest row, 1 stored, and the hero is Sound verbs.
     @Test func homeAndMoreAfterOneCard() throws {
         try playOneCard()
         #expect(try stats.dayStreak(asOf: now) == 1)
-        #expect(try stats.answersThisWeek(asOf: now) == 5)
+        #expect(try stats.questionsThisWeek(asOf: now) == 1)
         #expect(try stats.overallAccuracy() == Accuracy(correct: 4, answered: 5))
         #expect(try stats.weakestCategory(minimumAnswers: 20) == nil)
         #expect(try stats.lastDrillPreset() == .salim)
-        #expect(try stats.storedAnswerCount() == 5)
+        #expect(try stats.storedQuestionCount() == 1)
     }
 
     /// After Delete my history every number is back to a fresh install's, with nothing cached to clear.
@@ -50,11 +50,11 @@ struct HistoryRoundTripTests {
         try playOneCard()
         try history.deleteAllHistory()
         #expect(try stats.dayStreak(asOf: now) == 0)
-        #expect(try stats.answersThisWeek(asOf: now) == 0)
+        #expect(try stats.questionsThisWeek(asOf: now) == 0)
         #expect(try stats.overallAccuracy() == nil)
         #expect(try stats.weakestCategory(minimumAnswers: 20) == nil)
         #expect(try stats.lastDrillPreset() == nil)
-        #expect(try stats.storedAnswerCount() == 0)
+        #expect(try stats.storedQuestionCount() == 0)
     }
 
     /// A session opened and quit before its first answer changes no number.
@@ -63,7 +63,7 @@ struct HistoryRoundTripTests {
                                               startedAt: answeredAt)
         try history.closeSession(session, endedAt: now)
         #expect(try stats.lastDrillPreset() == nil)
-        #expect(try stats.storedAnswerCount() == 0)
+        #expect(try stats.storedQuestionCount() == 0)
         #expect(try stats.overallAccuracy() == nil)
     }
 }

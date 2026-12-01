@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stats and history plan</title>
+<style>
+:root{--ground:#f6f2ea;--raised:#fffdf8;--fill:#ece6da;--line:#e0d8ca;--line-strong:#8f8474;--ink:#1d1a16;--muted:#5f574c;--faint:#9a9084;--gold:#be9d60;--gold-line:#74571d;--gold-soft:#ece1cb;--ok:#16705d;--ok-soft:#dcefe7;--sign:#b02e1c;--sign-soft:#f7e3da}
+@media (prefers-color-scheme:dark){:root{--ground:#171512;--raised:#211e1a;--fill:#2a2621;--line:#332e28;--line-strong:#7c7266;--ink:#eee7db;--muted:#ada395;--faint:#6f675c;--gold:#be9d60;--gold-line:#be9d60;--gold-soft:#322b1e;--ok:#62cfb1;--ok-soft:#15302a;--sign:#f47a5f;--sign-soft:#3a221c}}
+*{box-sizing:border-box}
+html{background:var(--ground)}
+body{margin:0 auto;max-width:1080px;padding:32px 20px 80px;background:var(--ground);color:var(--ink);font:16px/1.55 -apple-system,"SF Pro Text",system-ui,sans-serif}
+h1{font:600 34px/1.15 "Newsreader",Georgia,serif;margin:0 0 6px}
+h2{font:600 24px/1.2 "Newsreader",Georgia,serif;margin:44px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:6px 0}.lede{color:var(--muted);max-width:70ch}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--fill);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.stat b{display:block;font:600 28px/1.1 "Newsreader",Georgia,serif}.stat span{color:var(--muted);font-size:14px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--raised)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;background:var(--fill)}tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.have{background:var(--ok-soft);color:var(--ok)}.part{background:var(--gold-soft);color:var(--gold-line)}.gap{background:var(--sign-soft);color:var(--sign)}.model{background:var(--fill);color:var(--muted)}
+.note{border-left:3px solid var(--gold);background:var(--raised);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.phones{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:14px}
+.phone{background:var(--ground);border:1px solid var(--line-strong);border-radius:26px;padding:16px 14px;min-width:0;font-size:13px}
+.phone h4{font:600 20px/1.2 "Newsreader",Georgia,serif;margin:2px 0 10px}
+.phone .lab{color:var(--muted);font-size:12px;margin:12px 0 5px}
+.pc{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tiles b{display:block;font:600 19px "Newsreader",Georgia,serif}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:3px;gap:2px}.seg span{flex:1;text-align:center;padding:4px 2px;border-radius:7px;color:var(--muted);font-size:12px}.seg .on{background:var(--raised);border:1px solid var(--line-strong);color:var(--ink)}
+.bar{display:grid;grid-template-columns:74px 1fr 34px;gap:8px;align-items:center;margin:6px 0}.bar i{display:block;height:8px;border-radius:9px;background:var(--fill);overflow:hidden}.bar i u{display:block;height:100%;background:var(--gold)}.bar small{color:var(--muted);text-align:right}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row small{color:var(--muted);display:block}
+.btn{display:block;text-align:center;background:var(--gold);color:#1d1a16;font-weight:600;border-radius:11px;padding:9px;margin-top:8px}
+.ar{font-family:"Scheherazade New","Geeza Pro",serif;font-size:18px}
+svg{display:block;width:100%;height:auto}
+form.q{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+form.q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+form.q label small{display:block;color:var(--muted);margin-left:24px}
+form.q button{margin-top:8px;background:var(--gold);color:#1d1a16;border:0;border-radius:10px;padding:8px 16px;font:600 14px inherit;cursor:pointer}
+ol.steps{padding-left:20px}ol.steps li{margin:8px 0}
+</style>
+</head>
+<body>
+<h1>Detailed stats, history browser, weak-spot drills</h1>
+<p class="lede">The plan for the feature set behind the <code>detailedStats</code> flag. Annotate anything; the four decisions at the bottom are the ones I need before building.</p>
+
+<h2>1 · What exists today (measured this session)</h2>
+<div class="grid">
+  <div class="card stat"><b>3 of 24</b><span>catalogue queries built in Swift (Home's)</span></div>
+  <div class="card stat"><b>0</b><span>stats or history screens, in Swift or in the design</span></div>
+  <div class="card stat"><b>0</b><span>stored fields missing for the 24 queries, bar one (below)</span></div>
+  <div class="card stat"><b>2,196</b><span>tests passing: SarfCore 468 · SarfQuiz 869 · app 859</span></div>
+</div>
+<div class="wrap" style="margin-top:14px"><table>
+<tr><th>Piece</th><th>State</th><th>Where</th></tr>
+<tr><td>Saved records: session → answer (whole question embedded) → one verdict row per parse row</td><td><span class="tag have">built</span></td><td><code>ios/Awzan/Models/Saved*.swift</code></td></tr>
+<tr><td>Writing each answer as it is given; delete all</td><td><span class="tag have">built</span></td><td><code>Services/History/HistoryService.swift</code></td></tr>
+<tr><td>Home's numbers: streak, this week, accuracy, weakest category, last preset</td><td><span class="tag have">built</span></td><td><code>Services/History/StatsService.swift</code> (162 lines)</td></tr>
+<tr><td>Reading a saved answer back as the question it was</td><td><span class="tag have">built</span></td><td><code>SavedAnswer.read()</code>, unused so far</td></tr>
+<tr><td>Restoring a saved plan, dropping what no longer exists</td><td><span class="tag have">built</span></td><td><code>QuizPlan+Restore.swift</code></td></tr>
+<tr><td>The doer style a session was asked in</td><td><span class="tag gap">not saved</span></td><td>a logged future fix in <code>QuizRun+Start.swift</code></td></tr>
+<tr><td>Web prototype: a stats page</td><td><span class="tag part">thin</span></td><td><code>screens/stats.js</code>, 88 lines: bars, mistakes, recent sessions. 6 query functions. No drill, no session detail.</td></tr>
+<tr><td>Design for any of these screens</td><td><span class="tag gap">none</span></td><td><code>design/midad/previews</code> has 25 pages, none for stats</td></tr>
+<tr><td>A way to see the screens with data</td><td><span class="tag gap">none</span></td><td>a fresh install has no history; needs a debug "seed history" lever</td></tr>
+</table></div>
+<div class="note"><b>The organizing fact:</b> the storage was built for this from day one, so this is a read-side feature. No stored record changes shape except one optional column (decision A). Every number is a query over verdict rows, never a stored summary.</div>
+
+<h2>2 · The 24 queries against the Swift code</h2>
+<p class="lede">The catalogue in <code>product-spec/reference/history-and-stats.md</code> is closed. This is each one's state in Swift. "Rows" means it reads the verdict index only; "decode" means it opens the embedded answer.</p>
+<div class="wrap"><table>
+<tr><th>#</th><th>Query</th><th>Screen</th><th>Reads</th><th>Swift today</th></tr>
+<tr><td>Q1–Q3</td><td>accuracy · day streak · answers this week</td><td>Home, Overview</td><td>rows</td><td><span class="tag have">built</span> (Q3 as one total, not per day)</td></tr>
+<tr><td>Q4–Q6</td><td>total sessions · total answers · best streak</td><td>Overview</td><td>rows, sessions</td><td><span class="tag gap">to build</span></td></tr>
+<tr><td>Q7–Q13</td><td>accuracy by category · form · verb type · voice/tense/mood · pronoun · bāb · root</td><td>Breakdown bars</td><td>rows</td><td><span class="tag part">Q7 partly</span> inside Home's weakest; the rest to build as one grouped query</td></tr>
+<tr><td>Q14–Q15</td><td>by quiz type; every bar scoped to one quiz type</td><td>the scope control</td><td>rows</td><td><span class="tag gap">to build</span></td></tr>
+<tr><td>Q16–Q17</td><td>accuracy per day (30) · sessions per week</td><td>Trend</td><td>rows, sessions</td><td><span class="tag gap">to build</span></td></tr>
+<tr><td>Q18</td><td>weak spots: bottom category × form cells over a minimum sample</td><td>Weak spots</td><td>rows</td><td><span class="tag gap">to build</span></td></tr>
+<tr><td>Q19</td><td>a plan from a weak spot</td><td>Drill these now</td><td>—</td><td><span class="tag gap">to build</span> in SarfQuiz; approximate by decision (narrows the pool, not the question)</td></tr>
+<tr><td>Q20</td><td>confusion pairs: expected → given</td><td>Most common mistakes</td><td>decode</td><td><span class="tag gap">to build</span></td></tr>
+<tr><td>Q21</td><td>distractor profile: near miss or far</td><td>—</td><td>decode</td><td><span class="tag model">leave out</span> no screen in the spec shows it</td></tr>
+<tr><td>Q22</td><td>session list: date · kind · score</td><td>History</td><td>sessions, rows</td><td><span class="tag gap">to build</span></td></tr>
+<tr><td>Q23</td><td>a session as it was asked</td><td>Session detail</td><td>decode</td><td><span class="tag gap">to build</span>; reuses Results' question rows</td></tr>
+<tr><td>Q24</td><td>run this setup again</td><td>Session detail</td><td>plan</td><td><span class="tag part">soft</span> the plan restores, the doer style does not (decision A)</td></tr>
+</table></div>
+<div class="note"><b>Two denominators, kept apart.</b> Accuracy and counts on these screens count verdicts (a parse card is up to seven). A session's score counts cards. The Overview labels them "answers" and "questions" and never mixes them.</div>
+
+<h2>3 · The screens</h2>
+<p class="lede">No design exists, so these mock-ups are the proposal, drawn with the app's own tokens and components. Annotate them directly.</p>
+<div class="phones">
+  <div class="phone"><h4>Stats</h4>
+    <div class="tiles"><div class="pc"><b>41</b>quizzes</div><div class="pc"><b>2,341</b>answers</div><div class="pc"><b>78%</b>accuracy</div><div class="pc"><b>6 days</b>streak · best 14</div></div>
+    <div class="lab">Last 30 days</div>
+    <div class="pc"><svg viewBox="0 0 220 70"><polyline fill="none" stroke="var(--gold-line)" stroke-width="2" points="0,48 20,44 40,50 60,38 80,40"/><polyline fill="none" stroke="var(--gold-line)" stroke-width="2" points="110,34 130,30 150,36 170,24 190,26 220,18"/><line x1="0" y1="62" x2="220" y2="62" stroke="var(--line)"/></svg><small style="color:var(--muted)">A day with no answers leaves a gap, never 0%.</small></div>
+    <div class="lab">Weak spots</div>
+    <div class="pc"><div class="row"><span>Voice · Form VII<small>12 of 31 right</small></span><b>39%</b></div><div class="row"><span>Iʿrāb · Form II<small>21 of 40 right</small></span><b>53%</b></div><span class="btn">Drill these now</span></div>
+    <div class="lab">History</div>
+    <div class="pc"><div class="row"><span>Sound verbs<small>Today · 4 of 5</small></span><span>›</span></div><div class="row"><span>All sessions</span><span>›</span></div></div>
+  </div>
+  <div class="phone"><h4>Stats · breakdown</h4>
+    <div class="seg"><span class="on">Parse</span><span>Write</span><span>Derived</span><span>Meaning</span></div>
+    <small style="color:var(--muted)">Reading and writing are never merged into one number.</small>
+    <div class="lab">By question</div>
+    <div class="pc"><div class="bar"><span>Form</span><i><u style="width:91%"></u></i><small>91%</small></div><div class="bar"><span>Tense</span><i><u style="width:88%"></u></i><small>88%</small></div><div class="bar"><span>Doer</span><i><u style="width:74%"></u></i><small>74%</small></div><div class="bar"><span>Voice</span><i><u style="width:61%"></u></i><small>61%</small></div></div>
+    <div class="lab">By form</div>
+    <div class="pc"><div class="bar"><span>I</span><i><u style="width:86%"></u></i><small>86%</small></div><div class="bar"><span>II</span><i><u style="width:72%"></u></i><small>72%</small></div><div class="bar"><span>VII</span><i><u style="width:48%"></u></i><small>48%</small></div></div>
+    <div class="lab">Also: by verb type · voice · tense · iʿrāb · pronoun · bāb · verb</div>
+    <div class="lab">Most common mistakes</div>
+    <div class="pc"><div class="row"><span>Doer: picked <span class="ar">أَنْتَ</span>, was <span class="ar">هِيَ</span></span><b>14×</b></div><div class="row"><span>Voice: picked maʿrūf, was majhūl</span><b>9×</b></div></div>
+  </div>
+  <div class="phone"><h4>History</h4>
+    <div class="pc"><div class="row"><span>Sound verbs<small>Today 21:30 · Parse the word</small></span><b>4 of 5</b></div><div class="row"><span>Custom<small>Yesterday · Write the word</small></span><b>7 of 10</b></div><div class="row"><span>Endless<small>Mon · Parse the word · stopped</small></span><b>23 of 31</b></div><div class="row"><span>Drill the misses<small>Sun · Parse the word</small></span><b>3 of 3</b></div></div>
+    <div class="lab">Grouped by day, newest first. Loaded a page at a time.</div>
+  </div>
+  <div class="phone"><h4>A session</h4>
+    <div class="pc"><b style="font:600 19px Georgia,serif">4 of 5</b> · Sound verbs · 4 min<br><small style="color:var(--muted)">Parse the word · māḍī, muḍāriʿ · Form I</small><span class="btn">Same setup again</span></div>
+    <div class="lab">Every question, as it was asked</div>
+    <div class="pc"><div class="row"><span><span class="ar">تَنْصُرُ</span><small>Doer missed · picked he, was she and you (m)</small></span><span>✕</span></div><div class="row"><span><span class="ar">كَتَبْنَا</span><small>All five rows right</small></span><span>✓</span></div><div class="row"><span>An answer this version can't read<small>21:31 · kept in its place</small></span><span>–</span></div></div>
+    <div class="lab">A row opens the question with its chips in their order, and the Full table.</div>
+  </div>
+</div>
+<div class="note"><b>Ways in</b> (only while <code>detailedStats</code> is on): Home's stat strip becomes tappable, and More gets a "Stats and history" row. With the flag off neither exists, as today. <b>Trend chart:</b> Apple's Swift Charts, styled with the tokens.</div>
+
+<h2>4 · How it gets built</h2>
+<p class="lede">Tracks are split by the files they touch, so the ones marked parallel cannot collide. Your engine read is in <code>SarfCore/Conjugation</code> and <code>SarfCore/Grammar</code>; nothing here opens those.</p>
+<div class="wrap"><table>
+<tr><th>#</th><th>Step</th><th>Owns</th><th>Waits for</th><th>Agent</th><th>Done when</th></tr>
+<tr><td>1</td><td><b>Query layer.</b> Q4–Q18, Q20, Q22, Q23 and their value types (an accuracy bar, a trend day, a weak spot, a confusion pair, a session summary).</td><td><code>Services/History/Stats*</code>, new files</td><td>—</td><td>Opus</td><td>Each query tested on hand-built history, including: a gap day is nil, local-day boundaries, an unknown saved id is left out and counted, a split-doer session.</td></tr>
+<tr><td>2</td><td><b>Doer style on the session</b> (if decision A is yes): schema version 2, one optional column, a migration test from a version 1 store.</td><td><code>Models/HistorySchemaV2</code>, recorder, SarfQuiz's recorder protocol</td><td>—</td><td>Opus</td><td>A version 1 store opens with every session intact and the style absent.</td></tr>
+<tr><td>3</td><td><b>Components:</b> stat tile grid, accuracy bar row, trend chart, session row. In the gallery, Paper and Night.</td><td><code>DesignSystem/Components</code>, new files</td><td>—</td><td>Sonnet</td><td>Gallery shots in both themes; largest text size does not clip.</td></tr>
+<tr><td>4</td><td><b>Seed history</b>, a debug lever on More: writes a few weeks of varied sessions through the real writer.</td><td><code>Features/More</code> debug files</td><td>—</td><td>Sonnet</td><td>Home's numbers move after seeding; Delete clears it.</td></tr>
+<tr><td>5</td><td><b>Weak-spot plan</b> (Q19) in SarfQuiz, and a session kind for it.</td><td><code>SarfQuiz/Drills</code>, <code>SessionKind</code></td><td>decision B</td><td>Opus</td><td>For every category × form the lexicon can give, the plan has words and asks that category.</td></tr>
+<tr><td>6</td><td><b>Stats screen:</b> overview, trend, scope control, breakdown bars, mistakes, weak spots with Drill these now.</td><td><code>Features/Stats</code></td><td>1, 3, 5</td><td>Opus</td><td>Model tests; drawn from seeded history in the simulator.</td></tr>
+<tr><td>7</td><td><b>History browser:</b> session list, session detail, Same setup again.</td><td><code>Features/History</code></td><td>1, 2, 3</td><td>Opus</td><td>A seeded session shows every question as asked; an unreadable answer keeps its place; replay starts a quiz.</td></tr>
+<tr><td>8</td><td><b>Ways in and the flag:</b> Home's strip, More's row.</td><td><code>Features/Home</code>, <code>Features/More</code></td><td>6, 7</td><td>Sonnet</td><td>Flag off: no way in, and a test proves the writer still reads no setting.</td></tr>
+<tr><td>9</td><td><b>End pass:</b> every suite, a simulator walk in Paper and Night with seeded and with empty history, the docs.</td><td>—</td><td>8</td><td>me</td><td>All suites pass; every existing test unchanged.</td></tr>
+</table></div>
+<p>Steps 1–5 run together. 6 and 7 run together after them. Roughly three rounds of agents.</p>
+<h3 style="margin-top:18px">Defaults I will build unless you object</h3>
+<ol class="steps">
+<li><b>Verb types fold to the group a student knows</b> on the bars (hollow, not hollow-wāw), though storage stays granular.</li>
+<li><b>No cap on an endless session's stored answers.</b> The list shows the count; the detail loads a page at a time.</li>
+<li><b>Q21, the distractor profile, is not built.</b> No screen in the spec shows it.</li>
+<li><b>Empty states are worded, never zero:</b> no history says so; a bar group with nothing in the chosen scope says so.</li>
+<li><b>Nothing is gated as Pro yet.</b> The whole set sits behind the one flag until the subscription exists.</li>
+<li><b>The Debug section and the seed lever are compiled out of Release builds</b> (I will check whether Debug already is).</li>
+</ol>
+<h3>Risks</h3>
+<ol class="steps">
+<li><b>Speed on a long history.</b> Queries fetch verdict rows and count in memory, as Home's do. Not measured beyond a few hundred rows; step 9 times them on a seeded 20,000-row store and adds an index only if the numbers ask for one.</li>
+<li><b>Old answers this version can't decode</b> still count in every bar (rows) but show as a placeholder in a session.</li>
+<li><b>Step 3 is the one with no visible payoff</b> until 6 lands; it is small and has gallery shots as its proof.</li>
+</ol>
+
+<h2>5 · Decided</h2>
+<div class="wrap"><table>
+<tr><th></th><th>Decision</th><th>What it means for the build</th></tr>
+<tr><td>A</td><td>The doer style is <b>not</b> saved with a session.</td><td>No schema change; step 2 is dropped. "Same setup again" from history asks the doer the way the setting says at that moment.</td></tr>
+<tr><td>B</td><td>"Drill these now" drills <b>the worst spot alone, wide open</b>.</td><td>One button. Its form, the spot's quiz type, every tense, voice and mood, 10 words.</td></tr>
+<tr><td>C</td><td>A cell needs <b>10 answers</b> to be a weak spot.</td><td>The screen passes 10; the query has no default.</td></tr>
+<tr><td>D</td><td><b>Two segments at the top: Stats | History.</b></td><td>A departure from the spec's "one dashboard", to be recorded in the decisions.</td></tr>
+<tr><td>E</td><td><b>Reset all weak spots at once</b>, by one date.</td><td>A "Reset weak spots" button stores the moment it was pressed; the list then counts only answers given after it, for every cell. No answer is deleted and no other number changes. Delete my history clears the date too.</td></tr>
+</table></div>
+
+
+</body>
+</html>

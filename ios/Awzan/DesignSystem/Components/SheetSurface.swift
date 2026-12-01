@@ -4,8 +4,7 @@ import SwiftUI
 
 /// A panel docked to the bottom edge: `raised`, its top corners rounded, the sheet
 /// shadow above it, and a grab bar at the top, still or a handle. Its fill runs on
-/// under the home indicator. A drag, when it has one, starts on its bar or anywhere
-/// on it.
+/// under the home indicator. A drag, when it has one, starts anywhere on it.
 ///
 /// CHOICE: one panel for both, as the design draws both with one class (`sq-sheet`).
 ///
@@ -13,9 +12,10 @@ import SwiftUI
 /// where the bar's 29pt would leave an empty band.
 ///
 /// CHOICE: the drag beats the buttons in the panel once the finger has moved 10pt, so
-/// a drag that starts on Continue moves the panel; a tap still reaches them.
+/// a drag that starts on Back moves the panel; a tap still reaches them.
 ///
-/// Used by: AnswerSheet and FullTablePeek, which put their blocks in it.
+/// Used by: AnswerSheet, which drags it with its own AnswerSheetPan, and FullTablePeek,
+/// which drags it with a SheetDrag; both put their blocks in it.
 public struct SheetSurface<Content: View>: View {
     private let grabBar: SheetGrabBar?
     private let drag: SheetDrag?
@@ -23,7 +23,7 @@ public struct SheetSurface<Content: View>: View {
 
     /// - Parameters:
     ///   - grabBar: the bar at the top, drawn or a handle; nil for none.
-    ///   - drag: what a drag on the panel follows, and where it can start; nil for none.
+    ///   - drag: what a drag on the panel follows; nil for none.
     public init(grabBar: SheetGrabBar?, drag: SheetDrag?, @ViewBuilder content: () -> Content) {
         self.grabBar = grabBar
         self.drag = drag
@@ -36,7 +36,6 @@ public struct SheetSurface<Content: View>: View {
         )
         VStack(alignment: .leading, spacing: 0) {
             topOfThePanel
-                .highPriorityGesture(dragGesture, including: drag?.reach == .barAlone ? .all : .subviews)
             VStack(alignment: .leading, spacing: Midad.space3) {
                 content
             }
@@ -45,14 +44,14 @@ public struct SheetSurface<Content: View>: View {
         .padding(.bottom, Midad.space5)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background { shape.fill(Midad.raised).ignoresSafeArea(edges: .bottom) }
-        .highPriorityGesture(dragGesture, including: drag?.reach == .wholePanel ? .all : .subviews)
+        .highPriorityGesture(dragGesture, including: drag == nil ? .subviews : .all)
         .midadShadow(.sheet, in: shape)
     }
 
     /// The drag's gesture. With no drag, one that is never switched on, so the panel's
     /// views keep their places whether it has a drag or not.
     ///
-    /// Used by: the body, on the bar and on the whole panel.
+    /// Used by: the body, on the whole panel.
     private var dragGesture: AnyGesture<Void> {
         drag?.gesture ?? AnyGesture(DragGesture().map { _ in })
     }

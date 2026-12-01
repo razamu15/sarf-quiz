@@ -36,4 +36,12 @@ struct SendableTests {
         requireSendable(RetirementReason.self)
         requireSendable(QuestionCount.self)
     }
+
+    /// A weak spot's drill is walked off the main thread, so it and its parts must be able to come back.
+    @Test func aWeakSpotsDrillCanBeHandedToAnotherThread() {
+        requireSendable(JudgementCategoryInForm.self)
+        requireSendable(WeakSpotDrillPlan.self)
+        requireSendable(WeakSpotDrill.self)
+        requireSendable(WeakSpotCannotDrillReason.self)
+    }
 }

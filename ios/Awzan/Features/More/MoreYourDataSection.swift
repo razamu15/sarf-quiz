@@ -73,8 +73,8 @@ struct MoreYourDataSection: View {
 #if DEBUG
 #Preview("MoreYourDataSection · stored, nothing stored", traits: .sizeThatFitsLayout) {
     VStack(spacing: Midad.space6) {
-        MoreYourDataSection(history: MoreHistoryModel(countStoredAnswers: { 2341 }, deleteAllHistory: {}))
-        MoreYourDataSection(history: MoreHistoryModel(countStoredAnswers: { 0 }, deleteAllHistory: {}))
+        MoreYourDataSection(history: MoreHistoryModel(countStoredQuestions: { 2341 }, deleteAllHistory: {}))
+        MoreYourDataSection(history: MoreHistoryModel(countStoredQuestions: { 0 }, deleteAllHistory: {}))
     }
     .padding(Midad.space4)
     .background(Midad.ground)

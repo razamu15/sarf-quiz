@@ -8,8 +8,10 @@ import SwiftData
 extension HistorySchemaV1 {
     // CHOICE: one row per verdict, each pointing at one saved answer, so a parse card
     // writes five rows and its answer once.
-    // ACCEPTED TRADE-OFF: a count over these rows counts verdicts. A parse card is five
-    // in this week, accuracy and the delete count, and one in Results' score.
+    // ACCEPTED TRADE-OFF, two units: accuracy and every grouping count these rows, so a
+    // parse card is up to seven answers there. A count shown to the student (this week,
+    // the stats tile, the delete count) counts SavedAnswers, and Results' score counts
+    // questions: a parse card is one.
     // CHOICE: no typed accessors here. Reading a column back as its type is the query's,
     // since only it knows what an id this version no longer has should mean.
     // CHOICE: no #Index until a measurement asks for one.
@@ -27,8 +29,8 @@ extension HistorySchemaV1 {
     ///
     /// Only HistoryService makes one.
     ///
-    /// Used by: SavedAnswer, HistoryService (makes them), StatsService (Home's
-    /// numbers, Delete my history's count), and the stats screens later.
+    /// Used by: SavedAnswer, HistoryService (makes them), StatsService (accuracy,
+    /// the weakest question), and the stats segment (every grouping).
     @Model
     final class SavedVerdict {
         // The word, copied from the question's WordSpec.

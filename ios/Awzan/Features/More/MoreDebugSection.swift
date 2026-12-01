@@ -3,7 +3,7 @@
 #if DEBUG
 import SwiftUI
 
-/// "Debug", then one row that opens the debug page.
+/// "Debug", then one row that opens the debug page, and one that seeds history.
 ///
 /// Used by: the More screen, below About.
 struct MoreDebugSection: View {
@@ -18,6 +18,10 @@ struct MoreDebugSection: View {
             ListGroup {
                 ListRow(MoreDebugCopy.row, subtitle: MoreDebugCopy.rowSubtitle) {
                     showsDebugPage = true
+                }
+                // Absent in a model made without a history to write to, as in previews.
+                if let historySeeding = model.historySeeding {
+                    SeedHistoryRow(seeding: historySeeding)
                 }
             }
         }

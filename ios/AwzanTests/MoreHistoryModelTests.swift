@@ -21,11 +21,11 @@ struct MoreHistoryModelTests {
     private func model() throws -> MoreHistoryModel {
         let stats = history.stats(try LocalClock.calendar(LocalClock.utc))
         let writer = HistoryService(context: history.context)
-        return MoreHistoryModel(countStoredAnswers: stats.storedAnswerCount, deleteAllHistory: writer.deleteAllHistory)
+        return MoreHistoryModel(countStoredQuestions: stats.storedQuestionCount, deleteAllHistory: writer.deleteAllHistory)
     }
 
-    /// Two parse cards and a written word: eleven rows over two sessions.
-    private func saveElevenRows() throws {
+    /// Two parse cards and a written word: three questions, eleven rows, over two sessions.
+    private func saveThreeQuestions() throws {
         try history.saveSession(.preset(.salim), startedAt: answeredAt, answers: [
             .parseCard(at: answeredAt, wrong: [.doer]), .parseCard(at: answeredAt + 30),
         ])
@@ -51,39 +51,39 @@ struct MoreHistoryModelTests {
         #expect(!model.storedHistory.canBeDeleted)
     }
 
-    @Test func theRowCountsEveryStoredRow() throws {
-        try saveElevenRows()
+    @Test func theRowCountsEveryStoredQuestion() throws {
+        try saveThreeQuestions()
         let model = try model()
-        #expect(model.storedHistory == .stored(answerCount: 11))
+        #expect(model.storedHistory == .stored(questionCount: 3))
         #expect(model.storedHistory.canBeDeleted)
     }
 
-    /// Answers saved after the tab was first drawn show once it appears again.
-    @Test func answersSavedSinceShowOnRefresh() throws {
+    /// Questions saved after the tab was first drawn show once it appears again.
+    @Test func questionsSavedSinceShowOnRefresh() throws {
         let model = try model()
-        try saveElevenRows()
+        try saveThreeQuestions()
         #expect(model.storedHistory == .nothingStored)
         model.refresh()
-        #expect(model.storedHistory == .stored(answerCount: 11))
+        #expect(model.storedHistory == .stored(questionCount: 3))
     }
 
     // MARK: Asking
 
     @Test func askingShowsTheTrueCount() throws {
-        try saveElevenRows()
+        try saveThreeQuestions()
         let model = try model()
         model.askToDelete()
-        #expect(model.deleteConfirmation == MoreHistoryModel.DeleteConfirmation(answerCount: 11))
+        #expect(model.deleteConfirmation == MoreHistoryModel.DeleteConfirmation(questionCount: 3))
     }
 
     /// The count is read again at the tap, not taken from the row as last drawn.
     @Test func theCountIsReadAgainWhenAsked() throws {
-        try saveElevenRows()
+        try saveThreeQuestions()
         let model = try model()
         try history.saveSession(.custom, startedAt: answeredAt + 7200, answers: [.parseCard(at: answeredAt + 7200)])
         model.askToDelete()
-        #expect(model.deleteConfirmation?.answerCount == 16)
-        #expect(model.storedHistory == .stored(answerCount: 16))
+        #expect(model.deleteConfirmation?.questionCount == 4)
+        #expect(model.storedHistory == .stored(questionCount: 4))
     }
 
     @Test func withNothingStoredNothingIsAsked() throws {
@@ -93,19 +93,19 @@ struct MoreHistoryModelTests {
     }
 
     @Test func cancelDeletesNothing() throws {
-        try saveElevenRows()
+        try saveThreeQuestions()
         let model = try model()
         model.askToDelete()
         model.cancelDelete()
         #expect(model.deleteConfirmation == nil)
-        #expect(model.storedHistory == .stored(answerCount: 11))
+        #expect(model.storedHistory == .stored(questionCount: 3))
         #expect(try storedRecords() == (sessions: 2, answers: 3, verdicts: 11))
     }
 
     // MARK: Deleting
 
     @Test func deleteRemovesEverySessionAndAnswer() throws {
-        try saveElevenRows()
+        try saveThreeQuestions()
         let model = try model()
         model.askToDelete()
         model.confirmDelete()
@@ -114,21 +114,21 @@ struct MoreHistoryModelTests {
         #expect(model.deleteConfirmation == nil)
     }
 
-    /// After a delete, the next answers are counted as before.
-    @Test func answersAfterADeleteAreCounted() throws {
-        try saveElevenRows()
+    /// After a delete, the next questions are counted as before.
+    @Test func questionsAfterADeleteAreCounted() throws {
+        try saveThreeQuestions()
         let model = try model()
         model.askToDelete()
         model.confirmDelete()
         try history.saveSession(.custom, startedAt: answeredAt + 7200, answers: [.parseCard(at: answeredAt + 7200)])
         model.refresh()
-        #expect(model.storedHistory == .stored(answerCount: 5))
+        #expect(model.storedHistory == .stored(questionCount: 1))
     }
 
     // MARK: Failing
 
     @Test func aFailedCountSaysSoAndAsksNothing() {
-        let model = MoreHistoryModel(countStoredAnswers: { throw StoreFailure() }, deleteAllHistory: {})
+        let model = MoreHistoryModel(countStoredQuestions: { throw StoreFailure() }, deleteAllHistory: {})
         #expect(model.storedHistory == .countFailed(reason: "The store is not writable."))
         #expect(!model.storedHistory.canBeDeleted)
         model.askToDelete()
@@ -137,13 +137,13 @@ struct MoreHistoryModelTests {
 
     /// A delete that fails says so on the row. A failed delete leaves the history
     /// service's context as it was, as this one does, so the next count reads every
-    /// answer still stored, never "Nothing stored yet".
+    /// question still stored, never "Nothing stored yet".
     @Test func aFailedDeleteSaysSoThenCountsWhatIsStillStored() throws {
-        try saveElevenRows()
+        try saveThreeQuestions()
         let stats = history.stats(try LocalClock.calendar(LocalClock.utc))
         let context = history.context
-        let stored = try stats.storedAnswerCount()
-        let model = MoreHistoryModel(countStoredAnswers: stats.storedAnswerCount, deleteAllHistory: {
+        let stored = try stats.storedQuestionCount()
+        let model = MoreHistoryModel(countStoredQuestions: stats.storedQuestionCount, deleteAllHistory: {
             for verdict in try context.fetch(FetchDescriptor<SavedVerdict>()) {
                 context.delete(verdict)
             }
@@ -155,6 +155,6 @@ struct MoreHistoryModelTests {
         #expect(model.storedHistory == .deleteFailed(reason: "The store is not writable."))
         #expect(!model.storedHistory.canBeDeleted)
         model.refresh()
-        #expect(model.storedHistory == .stored(answerCount: stored))
+        #expect(model.storedHistory == .stored(questionCount: stored))
     }
 }

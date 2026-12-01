@@ -1,4 +1,4 @@
-// The values the Results model hands its screen: a miss, what was said in it and how its sentence reads, a vocabulary entry and a way out.
+// The values the Results model hands its screen: a miss, its names for what was said in it, a vocabulary entry and a way out.
 
 import SarfCore
 import SarfQuiz
@@ -45,59 +45,22 @@ extension ResultsModel {
         let chart: QuizModel.FullTableChart?
     }
 
-    // CHOICE: the options themselves, not their labels: the glossary names a key,
-    // and a meaning option keeps its particle apart.
-    /// What the student gave in a miss, beside what was right, one case for each
-    /// way of answering.
+    // CHOICE: what a miss said is History's too, so its types live in Features/Shared;
+    // Results keeps its own names for them.
+    /// What the student gave in a miss, beside what was right: the shared WhatWasSaid.
     ///
-    ///     choice   picked [ism fāʿil] · right [ism mafʿūl]
-    ///     typed    يَنْصُ, differing from the fourth letter
-    ///     parse    only the rows that went wrong: doer, picked [she] · right [she, you (m)]
-    ///
-    /// Used by: Miss, the miss cards ("You said …", "You wrote …").
-    enum WhatWasSaid: Hashable {
-        /// The options picked and the right ones, each in the order shown.
-        case choice(picked: [AnswerOption], right: [AnswerOption])
+    /// Used by: Miss, the miss cards.
+    typealias WhatWasSaid = Awzan.WhatWasSaid
 
-        /// The word as typed, and where it first differs from the accepted word:
-        /// the index of a letter with its marks. A miss always differs somewhere.
-        case typed(text: String, divergeAt: Int)
-
-        /// The rows answered wrong, in card order. The rows answered right are not
-        /// here: they are not why the card is a miss.
-        case parse(rowsMissed: [MissedRow])
-    }
-
-    /// One parse row answered wrong: the chips picked, and the right ones.
-    ///
-    ///     doer   picked [she]   right [she, you (m)]
+    /// One parse row answered wrong: the shared MissedRow.
     ///
     /// Used by: WhatWasSaid.parse, the miss cards (one line per row).
-    struct MissedRow: Hashable {
-        let axis: ParseAxis
-        /// The chips picked, in the order the row showed them. Never empty: a
-        /// blank row can't be checked.
-        let picked: [AnswerOption]
-        /// The right chips, in the order the row showed them.
-        let right: [AnswerOption]
-    }
+    typealias MissedRow = Awzan.MissedRow
 
-    /// One stretch of a miss card's sentence: the sentence's own words, or an
-    /// answer it names, which the card sets apart.
+    /// One stretch of a miss card's sentence: the shared SaidPhrase.
     ///
-    ///     You said · ism fāʿil · — it is · ism mafʿūl · .
-    ///     plain      term         plain     term         plain
-    ///
-    /// Used by: Miss.saidSentences, ResultsMissSentence.
-    enum SaidPhrase: Hashable {
-        /// The sentence's own words: `You said `, ` — it is `, ` and `.
-        case plain(String)
-        /// An answer named in English: `she`, `past (māḍī)`. Set in ink and bold.
-        case term(String)
-        /// An answer that is an Arabic word: `لَمْ يَنْصُرْ`. Set in ink, in the
-        /// Arabic face, never bold.
-        case word(String)
-    }
+    /// Used by: Miss.saidSentences, SaidSentence.
+    typealias SaidPhrase = Awzan.SaidPhrase
 
     /// One word of the session's vocabulary, beside its readings.
     ///

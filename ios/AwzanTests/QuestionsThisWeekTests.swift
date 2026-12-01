@@ -1,4 +1,4 @@
-// This week: the rows answered on today's local day or the six before it, by the reader's calendar.
+// This week: the questions answered on today's local day or the six before it, by the reader's calendar.
 
 import Foundation
 import SarfQuiz
@@ -7,10 +7,10 @@ import Testing
 
 @MainActor
 @Suite("This week")
-struct AnswersThisWeekTests {
+struct QuestionsThisWeekTests {
     private let newYork = LocalClock.newYork
 
-    /// One answer of one row at each of these times.
+    /// One question of one row at each of these times.
     ///
     /// Used by: the tests below.
     private func history(answeredAt times: [Date]) throws -> HandBuiltHistory {
@@ -24,10 +24,10 @@ struct AnswersThisWeekTests {
     ///
     /// Used by: the tests below.
     private func week(_ history: HandBuiltHistory, in zone: String, asOf now: Date) throws -> Int {
-        try history.stats(try LocalClock.calendar(zone)).answersThisWeek(asOf: now)
+        try history.stats(try LocalClock.calendar(zone)).questionsThisWeek(asOf: now)
     }
 
-    @Test func noHistoryIsNoAnswers() throws {
+    @Test func noHistoryIsNoQuestions() throws {
         #expect(try week(try HandBuiltHistory(), in: newYork, asOf: try LocalClock.time(newYork, 11, 4, 12, 0)) == 0)
     }
 
@@ -43,14 +43,14 @@ struct AnswersThisWeekTests {
         #expect(try week(history, in: newYork, asOf: try LocalClock.time(newYork, 11, 4, 12, 0)) == 3)
     }
 
-    /// A parse card is five rows, so five answers this week.
-    @Test func aParseCardIsFive() throws {
+    /// A parse card is five rows and one question, so two cards are two questions this week.
+    @Test func aParseCardIsOne() throws {
         let history = try HandBuiltHistory()
         let time = try LocalClock.time(newYork, 11, 4, 9, 0)
         try history.saveSession(.preset(.salim), startedAt: time, answers: [
             .parseCard(at: time, wrong: [.doer]), .parseCard(at: time + 30),
         ])
-        #expect(try week(history, in: newYork, asOf: try LocalClock.time(newYork, 11, 4, 12, 0)) == 10)
+        #expect(try week(history, in: newYork, asOf: try LocalClock.time(newYork, 11, 4, 12, 0)) == 2)
     }
 
     /// The clocks went back on 1 Nov, so this week is 169 hours long: 00:30 on

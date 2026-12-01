@@ -9,7 +9,8 @@ import SwiftUI
 // scrolls with them.
 // CHOICE: a short sheet draws every block, with no handle, when they fit in a third
 // of the height under the bar, so a short right answer has nothing to open. A tall
-// sheet may take all the room under the card.
+// sheet may take all the room under the card: the height of the answers' scroll view,
+// which the sheet is docked in.
 // CHOICE: the peek's model is made when Full table is tapped and dropped when the peek
 // closes, so the chart's words are looked up only when asked for.
 /// One run's questions, one at a time: the bar, the prompt card, the ask, the
@@ -27,8 +28,8 @@ import SwiftUI
 /// A checked parse card opens on its first missed row, as near the card as the
 /// rows can scroll. The sheet rises in 260ms and the peek with it; reduced motion
 /// drops both. The sheet opens short; a drag on it, or a tap on its handle, moves
-/// it tall and back, and the sheet animates that itself. Each new question opens
-/// it short again.
+/// it tall and back, and the sheet animates that itself, docked to the bottom.
+/// Each new question opens it short again.
 ///
 /// Used by: QuizCoverScreen, on the cover's quiz page.
 struct QuizScreen: View {
@@ -43,6 +44,9 @@ struct QuizScreen: View {
     /// The height under the bar, a third of which a short sheet may take and still
     /// draw every block. Nil until the screen is first laid out.
     @State private var heightUnderTheBar: CGFloat?
+    /// The height of the answers' scroll view, under the card once checked: the most the
+    /// sheet docked in it may take. Nil until the screen is first laid out.
+    @State private var heightOfTheAnswers: CGFloat?
     /// Whether the run has been handed back to the cover, by See results, End quiz
     /// or Quit, while this screen fades out.
     @State private var hasLeft = false
@@ -105,6 +109,7 @@ struct QuizScreen: View {
                     }
                     .scrollDismissesKeyboard(.interactively)
                     .safeAreaInset(edge: .bottom, spacing: 0) { dock }
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heightOfTheAnswers = $0 }
                     .onChange(of: model.isChecked) { _, isChecked in
                         if isChecked { showTheAnswer(scrolling: proxy) }
                     }
@@ -160,7 +165,8 @@ struct QuizScreen: View {
             if let sheet = model.answerSheet {
                 let questionIndex = model.questionIndex
                 QuizAnswerSheetSection(sheet: sheet, isTall: $isSheetTall,
-                                       shortRoom: heightUnderTheBar.map { $0 * Self.shortSheetShare },
+                                       room: AnswerSheetRoom(short: heightUnderTheBar.map { $0 * Self.shortSheetShare },
+                                                             tall: heightOfTheAnswers),
                                        openFullTable: openPeek) {
                     continueOn(sheet.continueStep, from: questionIndex)
                 }
@@ -195,22 +201,21 @@ struct QuizScreen: View {
     /// Used by: the body, as its overlay.
     private var peekLayer: some View {
         ZStack {
+            // The peek rises and goes back down itself, so it comes in and out with no transition.
             if let peek {
                 FullTablePeek(citation: peek.citation, chartLabel: peek.chartLabel, layout: peek.layout,
                               cells: peek.cells, columnHeads: QuizCopy.peekColumnHeads,
                               backLabel: QuizCopy.backToTheQuestion) { self.peek = nil }
-                    .transition(.move(edge: .bottom))
             }
         }
-        .animation(riseMotion, value: peek == nil)
     }
 
     // MARK: - What the screen does
 
-    /// How the sheet and the peek rise and fall: 260ms, easing out as the design's do.
-    /// None under reduced motion.
+    /// How the sheet rises and falls: 260ms, easing out as the design's does, as the peek
+    /// does too. None under reduced motion.
     ///
-    /// Used by: dock and peekLayer.
+    /// Used by: dock.
     private var riseMotion: Animation? {
         reduceMotion ? nil : .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)
     }

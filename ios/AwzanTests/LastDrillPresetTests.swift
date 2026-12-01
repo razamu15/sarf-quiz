@@ -36,7 +36,7 @@ struct LastDrillPresetTests {
     }
 
     @Test func onlyPracticeIsNoDrill() throws {
-        #expect(try lastDrill(try history([.custom, .endless, .replay, .drillTheMisses])) == nil)
+        #expect(try lastDrill(try history([.custom, .endless, .replay, .drillTheMisses, .drillTheWeakSpot])) == nil)
     }
 
     /// The latest by when it started, not by when it was saved.
@@ -48,9 +48,11 @@ struct LastDrillPresetTests {
         #expect(try lastDrill(history) == .mazeed)
     }
 
-    /// Practice, a replay and a drill of the misses after a drill leave the drill as the last one.
+    /// Practice, a replay, a drill of the misses and a drill of the weak spot after a drill leave the drill as
+    /// the last one.
     @Test func sessionsThatAreNotDrillsAreSkipped() throws {
-        let history = try history([.preset(.mutall), .preset(.salim), .custom, .endless, .replay, .drillTheMisses])
+        let history = try history([.preset(.mutall), .preset(.salim), .custom, .endless, .replay, .drillTheMisses,
+                                   .drillTheWeakSpot])
         #expect(try lastDrill(history) == .salim)
     }
 

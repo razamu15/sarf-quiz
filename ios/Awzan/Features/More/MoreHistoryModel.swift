@@ -1,12 +1,12 @@
-// More's Your data: how many answers this device stores, and deleting them all.
+// More's Your data: how many questions this device stores, and deleting them all.
 
 import Observation
 
-/// How many answers this device stores, and the one way to be rid of them: the
-/// row is tapped, the count is confirmed, then every session and answer goes.
+/// How many questions this device stores, and the one way to be rid of them: the
+/// row is tapped, the count is confirmed, then every session and question goes.
 ///
-///     model.storedHistory     →   .stored(answerCount: 2341)
-///     model.askToDelete()     // deleteConfirmation asks about 2,341 answers
+///     model.storedHistory     →   .stored(questionCount: 2341)
+///     model.askToDelete()     // deleteConfirmation asks about 2,341 questions
 ///     model.confirmDelete()   // storedHistory is .nothingStored
 ///
 /// Settings are not touched.
@@ -21,22 +21,22 @@ final class MoreHistoryModel {
 
     // CHOICE: the count and the delete are handed in as functions, as the app's
     // stats and history services give them, so a test can make either fail.
-    private let countStoredAnswers: @MainActor () throws -> Int
+    private let countStoredQuestions: @MainActor () throws -> Int
     private let deleteAllHistory: @MainActor () throws -> Void
 
     /// Counts what is stored at once, so the row always has something true to say.
-    init(countStoredAnswers: @escaping @MainActor () throws -> Int,
+    init(countStoredQuestions: @escaping @MainActor () throws -> Int,
          deleteAllHistory: @escaping @MainActor () throws -> Void) {
-        self.countStoredAnswers = countStoredAnswers
+        self.countStoredQuestions = countStoredQuestions
         self.deleteAllHistory = deleteAllHistory
-        storedHistory = Self.count(by: countStoredAnswers)
+        storedHistory = Self.count(by: countStoredQuestions)
     }
 
-    /// Counts again, so answers saved since the last count show.
+    /// Counts again, so questions saved since the last count show.
     ///
     /// Used by: the Your data section, each time it appears; askToDelete.
     func refresh() {
-        storedHistory = Self.count(by: countStoredAnswers)
+        storedHistory = Self.count(by: countStoredQuestions)
     }
 
     /// The row's tap: counts again and asks with that count. With nothing
@@ -45,8 +45,8 @@ final class MoreHistoryModel {
     /// Used by: the Delete my history row.
     func askToDelete() {
         refresh()
-        guard case .stored(let answerCount) = storedHistory else { return }
-        deleteConfirmation = DeleteConfirmation(answerCount: answerCount)
+        guard case .stored(let questionCount) = storedHistory else { return }
+        deleteConfirmation = DeleteConfirmation(questionCount: questionCount)
     }
 
     /// Cancel, or the question going away unanswered.
@@ -56,7 +56,7 @@ final class MoreHistoryModel {
         deleteConfirmation = nil
     }
 
-    /// Delete: every session and answer is removed, then counted again. A delete
+    /// Delete: every session and question is removed, then counted again. A delete
     /// that fails says so on the row.
     ///
     /// Used by: the confirmation alert's Delete button.
@@ -68,19 +68,19 @@ final class MoreHistoryModel {
             storedHistory = .deleteFailed(reason: error.localizedDescription)
             return
         }
-        storedHistory = Self.count(by: countStoredAnswers)
+        storedHistory = Self.count(by: countStoredQuestions)
     }
 
     /// What the count says, or why there is none.
     ///
     /// Used by: init, refresh, confirmDelete.
-    private static func count(by countStoredAnswers: () throws -> Int) -> StoredHistory {
-        let answerCount: Int
+    private static func count(by countStoredQuestions: () throws -> Int) -> StoredHistory {
+        let questionCount: Int
         do {
-            answerCount = try countStoredAnswers()
+            questionCount = try countStoredQuestions()
         } catch {
             return .countFailed(reason: error.localizedDescription)
         }
-        return answerCount == 0 ? .nothingStored : .stored(answerCount: answerCount)
+        return questionCount == 0 ? .nothingStored : .stored(questionCount: questionCount)
     }
 }

@@ -60,7 +60,7 @@ struct SavedAnswerReadTests {
             return
         }
         let stats = history.stats(try LocalClock.calendar(LocalClock.utc))
-        #expect(try stats.storedAnswerCount() == 5)
+        #expect(try stats.storedQuestionCount() == 1)
         #expect(try stats.overallAccuracy() == Accuracy(correct: 4, answered: 5))
     }
 }

@@ -36,23 +36,23 @@ final class MoreWordingTests {
     @Test func theDeleteRowSaysWhatIsStored() {
         #expect(MoreCopy.deleteHistoryRow == "Delete my history")
         #expect(MoreHistoryModel.StoredHistory.nothingStored.subtitle == "Nothing stored yet")
-        #expect(MoreHistoryModel.StoredHistory.stored(answerCount: 1).subtitle == "1 answer stored on this device")
-        #expect(MoreHistoryModel.StoredHistory.stored(answerCount: 2341).subtitle
-            == "2,341 answers stored on this device")
+        #expect(MoreHistoryModel.StoredHistory.stored(questionCount: 1).subtitle == "1 question stored on this device")
+        #expect(MoreHistoryModel.StoredHistory.stored(questionCount: 2341).subtitle
+            == "2,341 questions stored on this device")
     }
 
     /// A failure says so, with the reason, and never reads as nothing stored.
     @Test func aFailedCountOrDeleteSaysWhy() {
         #expect(MoreHistoryModel.StoredHistory.countFailed(reason: "The disk is full.").subtitle
-            == "The stored answers could not be counted. The disk is full.")
+            == "The stored questions could not be counted. The disk is full.")
         #expect(MoreHistoryModel.StoredHistory.deleteFailed(reason: "The disk is full.").subtitle
             == "Your history could not be deleted. The disk is full.")
     }
 
     /// The spec's own example, and one answer.
     @Test func theQuestionGivesTheCount() {
-        #expect(MoreHistoryModel.DeleteConfirmation(answerCount: 2341).title == "Delete all 2,341 stored answers?")
-        #expect(MoreHistoryModel.DeleteConfirmation(answerCount: 1).title == "Delete 1 stored answer?")
+        #expect(MoreHistoryModel.DeleteConfirmation(questionCount: 2341).title == "Delete all 2,341 stored questions?")
+        #expect(MoreHistoryModel.DeleteConfirmation(questionCount: 1).title == "Delete 1 stored question?")
         #expect(MoreCopy.deleteCannotBeUndone == "This cannot be undone.")
         #expect(MoreCopy.delete == "Delete")
         #expect(MoreCopy.cancel == "Cancel")

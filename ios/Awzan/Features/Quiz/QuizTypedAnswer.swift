@@ -17,7 +17,8 @@ struct QuizTypedAnswer: View {
     let isCorrect: Bool?
     /// The screen's focus for the field, so the keyboard rises as the question shows.
     let isFocused: FocusState<Bool>.Binding
-    /// What a change to the text does: the model's enterText.
+    /// What a change to the text does: the model's enterText. The field also calls
+    /// it as it lets go of the keyboard, with the text unchanged.
     let enter: (String) -> Void
     /// What Return does: the model's check.
     let submit: () -> Void

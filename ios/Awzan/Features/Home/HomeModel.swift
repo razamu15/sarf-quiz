@@ -10,7 +10,7 @@ import SarfQuiz
 /// found off the main thread, which a drill's Start puts up as a quiz.
 ///
 ///     model.refresh()
-///     model.historyStats    .numbers(dayStreak: .read(5), answersThisWeek: .read(86), …)
+///     model.historyStats    .numbers(dayStreak: .read(5), questionsThisWeek: .read(86), …)
 ///     model.heroDrill       .lastPlayed(.mutall)
 ///     model.otherDrills     [.salim, .mazeed]
 ///     await model.start(.mutall)    // openQuiz(pool, .preset(.mutall))
@@ -181,7 +181,7 @@ final class HomeModel {
         // word and writing one are mixed; telling them apart is the detailed stats screen's.
         return .numbers(
             dayStreak: HistoryRead { try statsReads.dayStreak(now) },
-            answersThisWeek: HistoryRead { try statsReads.answersThisWeek(now) },
+            questionsThisWeek: HistoryRead { try statsReads.questionsThisWeek(now) },
             accuracy: accuracy,
             weakest: HistoryRead { try statsReads.weakestCategory(Self.weakestMinimumAnswers) })
     }

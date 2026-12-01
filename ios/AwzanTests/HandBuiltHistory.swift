@@ -7,12 +7,13 @@ import SwiftData
 @testable import Awzan
 
 /// A saved history in memory, written straight through the records' inits. Every
-/// row is of تَنْصُرُ; only the session's kind and start, each answer's time and
-/// each row's category and verdict vary.
+/// row `saveSession` writes is of تَنْصُرُ; only the session's kind and start, each
+/// answer's time and each row's category and verdict vary. `saveRows` writes rows of
+/// any word and quiz type.
 ///
 ///     let history = try HandBuiltHistory()
 ///     try history.saveSession(.preset(.salim), startedAt: t, answers: [.parseCard(at: t, wrong: [.doer])])
-///     try history.stats(calendar).storedAnswerCount()        // 5
+///     try history.stats(calendar).storedQuestionCount()        // 1
 ///
 /// Used by: the stats tests, SavedAnswerReadTests, ResultsStreakTests.
 @MainActor
@@ -32,7 +33,8 @@ final class HandBuiltHistory {
     var context: ModelContext { container.mainContext }
 
     /// The stats over this history, with days read in `calendar`'s time zone. Keep
-    /// the history while they are read: the store goes with it.
+    /// the history in a local while they are read: the store goes with it, and a
+    /// read after that stops the test process.
     ///
     /// Used by: every stats test, ResultsStreakTests.
     func stats(_ calendar: Calendar) -> StatsService {
@@ -62,6 +64,28 @@ final class HandBuiltHistory {
         }
         try context.save()
         return session
+    }
+
+    /// Saves one Practice session of these rows, each an answer of its own, of its
+    /// own word and quiz type.
+    ///
+    /// Used by: the breakdown, weak spot and quiz type tests.
+    func saveRows(_ rows: [HandBuiltRow], startedAt: Date) throws {
+        let session = SavedSession(sessionKind: .custom,
+                                   plan: try JSONEncoder().encode(HistoryContainer.practicePlan()),
+                                   startedAt: startedAt)
+        context.insert(session)
+        for row in rows {
+            let savedAnswer = SavedAnswer(answer: Self.answerBytes, answeredAt: row.answeredAt)
+            context.insert(savedAnswer)
+            session.savedAnswers.append(savedAnswer)
+            let savedVerdict = SavedVerdict(wordSpec: row.wordSpec, quizType: row.quizType,
+                                            judgementCategory: row.judgementCategory, isCorrect: row.isCorrect,
+                                            answeredAt: row.answeredAt)
+            context.insert(savedVerdict)
+            savedAnswer.savedVerdicts.append(savedVerdict)
+        }
+        try context.save()
     }
 
     /// Saves one Practice session of `correct + wrong` answers of one row each, all

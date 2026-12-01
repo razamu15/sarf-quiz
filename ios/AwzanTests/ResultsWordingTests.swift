@@ -23,6 +23,7 @@ struct ResultsWordingTests {
         #expect(try model(as: .endless, quizType: .derived).setupLabel == "Endless · Derived nouns")
         #expect(try model(as: .replay, quizType: .fromMeaning).setupLabel == "Same setup again · Match the meaning")
         #expect(try model(as: .drillTheMisses).setupLabel == "Your misses again · Parse the word")
+        #expect(try model(as: .drillTheWeakSpot).setupLabel == "Weak spot drill · Parse the word")
     }
 
     /// The score is a plain fraction of words.

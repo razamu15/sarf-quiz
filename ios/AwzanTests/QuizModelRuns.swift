@@ -17,7 +17,7 @@ import Testing
 ///     QuizModelRuns.saying(dropped: [.doer, .voice])          five cards, its source naming two rows dropped
 ///
 /// Used by: QuizModelTests, QuizModelBarTests, QuizModelAnswerAreaTests, QuizModelSheetTests,
-/// QuizModelQuestions.
+/// QuizModelFieldLetGoTests, QuizModelQuestions.
 @MainActor
 enum QuizModelRuns {
     /// The bundled lexicon and service, loaded once for every test that walks a pool.
@@ -52,8 +52,8 @@ enum QuizModelRuns {
     /// A run drawn from the first-open pool asked as `quizType`, with a seeded source.
     /// Practice starts it: custom for a set length, endless for endless.
     ///
-    /// Used by: question(_:seed:), saying(dropped:), QuizModelBarTests, and QuizModelTests'
-    /// tests that go on to a second question.
+    /// Used by: question(_:seed:), saying(dropped:), QuizModelBarTests, QuizModelTests'
+    /// tests that go on to a second question, and QuizModelFieldLetGoTests' covers.
     static func drawn(_ quizType: QuizType, length: QuizPlan.Length, seed: UInt64 = 1) throws -> QuizRun {
         let sessionKind: SessionKind
         switch length {

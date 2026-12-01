@@ -12,5 +12,14 @@ extension AppModel {
     /// time; it holds no state.
     ///
     /// Used by: RootView (the More tab), and AppModelMoreTests.
-    var more: MoreModel { MoreModel(settings: settings, bundle: .main) }
+    var more: MoreModel {
+        var model = MoreModel(settings: settings, bundle: .main)
+        #if DEBUG
+        model.historySeeding = DebugHistorySeeding(
+            seeder: DebugHistorySeeder(lexicon: lexicon, conjugation: conjugation, history: history,
+                                       playableTypes: { [self] in playableTypes }, calendar: .autoupdatingCurrent),
+            storedHistoryChanged: { [moreHistory] in moreHistory.refresh() })
+        #endif
+        return model
+    }
 }

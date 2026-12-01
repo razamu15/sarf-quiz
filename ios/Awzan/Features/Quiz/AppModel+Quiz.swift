@@ -3,25 +3,43 @@
 import SarfQuiz
 
 extension AppModel {
-    // CHOICE: the one place a session's doer style is decided. Today it is the
-    // setting's; a rule that picks it from how many rows the card asks would
-    // replace this read and nothing else.
-    /// How the next quiz's parse cards ask the doer.
+    /// How the next quiz of a plan asks the doer: the setting's. A weak spot's
+    /// drill asks it as `openWeakSpotDrill` decides.
     ///
     ///     Ask the doer by: Gender · Person · Number    .genderPersonNumber
     ///
-    /// Used by: openQuiz(drawingFrom:as:); Practice's setup bar, through the Practice
-    /// model's recount.
+    /// Used by: openQuiz(drawingFrom:as:); AppModelPracticeTests, beside Practice's count.
     var doerQuestionStyle: DoerQuestionStyle {
-        Self.doerQuestionStyle(settings: settings)
+        Self.doerQuestionStyle(settings: settings, drilling: nil)
     }
 
-    /// The same, from the settings alone: a static function so `init` can hand it to
-    /// the Practice model before `self` exists.
+    // CHOICE: the one place a session's doer style is decided, and the one reader of
+    // the setting. A rule that picks it from how many rows the card asks would
+    // replace this and nothing else.
+    // CHOICE, the doer style follows the weak spot: a Gender, Person or Number spot
+    // is asked only by the split card, and a "Who the doer can be" spot only by the
+    // pronoun card, so its drill asks the doer that way whatever the setting says.
+    // Every other spot is asked the same either way, and follows the setting.
+    /// How a quiz asks the doer: as the setting says, unless it drills a weak spot
+    /// that is one of the doer's own rows.
     ///
-    /// Used by: doerQuestionStyle; AppModel's init, for the Practice model.
-    static func doerQuestionStyle(settings: Settings) -> DoerQuestionStyle {
-        settings[.doerQuestionStyle]
+    ///     drilling nil             the setting
+    ///     drilling gender · II     .genderPersonNumber
+    ///     drilling doer · I        .pronoun
+    ///     drilling voice · VII     the setting
+    ///
+    /// Used by: doerQuestionStyle, openWeakSpotDrill; AppModel's init, for the
+    /// Practice model (which drills no weak spot); AppModelWeakSpotDrillTests.
+    static func doerQuestionStyle(settings: Settings, drilling weakSpot: JudgementCategoryInForm?) -> DoerQuestionStyle {
+        guard let weakSpot else { return settings[.doerQuestionStyle] }
+        switch weakSpot.judgementCategory {
+        case .gender, .person, .number:
+            return .genderPersonNumber
+        case .doer:
+            return .pronoun
+        case .form, .tense, .mood, .voice, .derivedPick, .derivedKind, .derivedForm, .produce, .fromMeaning:
+            return settings[.doerQuestionStyle]
+        }
     }
 
     // CHOICE: gaveNoQuestion when the start gives none, and the caller says what
@@ -35,10 +53,33 @@ extension AppModel {
     ///     openQuiz(drawingFrom: counted.pool, as: .custom)              Practice's Start, for 10
     ///     openQuiz(drawingFrom: soundVerbs.pool, as: .preset(.salim))   Home's Sound verbs drill
     ///
+    /// A weak spot's drill opens through `openWeakSpotDrill`, which knows its spot.
+    ///
     /// Used by: Practice's Start, Home's drills, the debug launch that opens a quiz.
     func openQuiz(drawingFrom pool: WordPool, as sessionKind: SessionKind) -> QuizOpening {
+        precondition(sessionKind != .drillTheWeakSpot, "a weak spot's drill opens through openWeakSpotDrill")
+        return openCover(drawingFrom: pool, as: sessionKind, doerQuestionStyle: doerQuestionStyle)
+    }
+
+    /// Starts a weak spot's drill from its pool, saved as `drillTheWeakSpot` with
+    /// no spot, the doer asked as the spot needs, and puts the cover up as
+    /// `openQuiz` does.
+    ///
+    ///     openWeakSpotDrill(drawingFrom: pool, drilling: gender · II)   split doer rows, whatever the setting
+    ///
+    /// Used by: the stats segment's Drill these now; AppModelWeakSpotDrillTests.
+    func openWeakSpotDrill(drawingFrom pool: WordPool, drilling weakSpot: JudgementCategoryInForm) -> QuizOpening {
+        openCover(drawingFrom: pool, as: .drillTheWeakSpot,
+                  doerQuestionStyle: Self.doerQuestionStyle(settings: settings, drilling: weakSpot))
+    }
+
+    /// Starts the run and puts the cover up over it; nothing when a cover is up or
+    /// the pool gives no question.
+    ///
+    /// Used by: openQuiz(drawingFrom:as:), openWeakSpotDrill(drawingFrom:drilling:).
+    private func openCover(drawingFrom pool: WordPool, as sessionKind: SessionKind,
+                           doerQuestionStyle: DoerQuestionStyle) -> QuizOpening {
         guard quizCover == nil else { return .anotherQuizShowing }
-        let doerQuestionStyle = doerQuestionStyle
         guard let run = quizRunStarter.start(drawingFrom: pool, as: sessionKind, doerQuestionStyle: doerQuestionStyle)
         else { return .gaveNoQuestion }
         quizCover = QuizCover(run: run, starter: quizRunStarter, closeCover: { [weak self] in self?.quizCover = nil })

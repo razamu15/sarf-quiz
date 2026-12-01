@@ -22,7 +22,8 @@ extension HistorySchemaV1 {
     final class SavedSession {
         // CHOICE: a SessionKind's raw value, a plain string, so a query can compare it.
         /// What started the session, as `SessionKind`'s raw value: "salim", "custom",
-        /// "endless", "replay", "drillTheMisses". `SessionKind(rawValue:)` reads it back.
+        /// "endless", "replay", "drillTheMisses", "drillTheWeakSpot". `SessionKind(rawValue:)`
+        /// reads it back.
         var sessionKind: String
 
         // CHOICE: the plan's own JSON, read back only through QuizPlan.restore, which

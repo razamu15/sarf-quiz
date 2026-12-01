@@ -26,18 +26,12 @@ extension PlanDraft {
         tenses.contains(.mudari)
     }
 
-    // CHOICE: a switch over every quiz type, so a new one has to say whether it has charts.
-    /// Whether the chart axes apply: every quiz type but Derived nouns, which
-    /// have no chart.
+    /// Whether the chart axes apply: the draft's quiz type asks about words that
+    /// sit in charts, as every type but Derived nouns does.
     ///
     /// Used by: Practice's chart scope, which draws nothing when they don't;
     /// PlanDraftAppliesTests.
     public var chartAxesApply: Bool {
-        switch quizType {
-        case .identify:    return true
-        case .produce:     return true
-        case .derived:     return false
-        case .fromMeaning: return true
-        }
+        quizType.wordsSitInCharts
     }
 }

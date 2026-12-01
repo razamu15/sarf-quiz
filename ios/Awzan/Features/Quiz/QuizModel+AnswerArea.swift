@@ -88,8 +88,9 @@ extension QuizModel {
 
     /// The design system's one-or-many for a question's or row's rule.
     ///
-    /// Used by: answerArea, for a choice question and each parse row.
-    private static func picking(_ selectionRule: SelectionRule) -> AnswerPicking {
+    /// Used by: answerArea, for a choice question and each parse row; History's
+    /// question screen, which draws a saved answer as the quiz drew it.
+    static func picking(_ selectionRule: SelectionRule) -> AnswerPicking {
         switch selectionRule {
         case .one:  return .one
         case .many: return .many
@@ -103,8 +104,8 @@ extension QuizModel {
     ///     Form · Tense · ┃ Iʿrāb · Voice · Who the doer can be
     ///     Form · Tense · ┃ Iʿrāb · Voice · Gender · Person · Number
     ///
-    /// Used by: answerArea, for each parse row.
-    private static func level(of axis: ParseAxis, onCardAsking axes: [ParseAxis]) -> AxisLevel {
+    /// Used by: answerArea, for each parse row; History's question screen.
+    static func level(of axis: ParseAxis, onCardAsking axes: [ParseAxis]) -> AxisLevel {
         switch axis {
         case .form, .tense, .voice, .doer, .gender, .person, .number: return .top
         case .mood: return axes.contains(.tense) ? .under : .top
@@ -120,8 +121,8 @@ extension QuizModel {
     ///     pronounSlot(.p3fs)    she هِيَ
     ///     grammaticalPerson(.first)   1st مُتَكَلِّم
     ///
-    /// Used by: answerArea, for each chip.
-    private static func chipLabel(_ key: OptionKey) -> ChipLabel {
+    /// Used by: answerArea, for each chip; History's question screen.
+    static func chipLabel(_ key: OptionKey) -> ChipLabel {
         switch key {
         case .form(let form):          return ChipLabel(numeral: form.term.english, arabic: form.term.arabic)
         case .tense(let tense):        return ChipLabel(english: tense.translation, arabic: tense.term.arabic)
@@ -145,8 +146,8 @@ extension QuizModel {
     ///     derivedNounType(.ismFail)     ism fāʿil · اسْم فَاعِل
     ///     form(.ii)                     Form II · بَابُ التَّفْعِيل
     ///
-    /// Used by: answerArea, for each option.
-    private static func optionLabel(_ key: OptionKey) -> (english: String?, arabic: String) {
+    /// Used by: answerArea, for each option; History's question screen.
+    static func optionLabel(_ key: OptionKey) -> (english: String?, arabic: String) {
         switch key {
         case .word(let word):            return (nil, word)
         case .derivedNounType(let type): return (type.term.english, type.term.arabic)

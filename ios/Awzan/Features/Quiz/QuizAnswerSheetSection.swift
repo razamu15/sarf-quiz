@@ -17,9 +17,8 @@ struct QuizAnswerSheetSection: View {
     /// Whether the student has opened the sheet to its tall height; a drag on the sheet
     /// or its handle sets it.
     @Binding var isTall: Bool
-    /// The most a short sheet may take and still draw every block; nil until the
-    /// screen is measured.
-    let shortRoom: CGFloat?
+    /// How much of the screen the sheet may take, as the screen measures it.
+    let room: AnswerSheetRoom
     /// What Full table does with the sheet's chart: open the peek.
     let openFullTable: (QuizModel.FullTableChart) -> Void
     /// What Continue does: the next question, or Results.
@@ -44,6 +43,7 @@ struct QuizAnswerSheetSection: View {
             continueButton: AnswerSheetButton(sheet.continueLabel, action: continueOn),
             height: isTall
                 ? .tall(close: AnswerSheetButton(QuizCopy.hideTheExplanation) { isTall = false })
-                : .short(room: shortRoom, open: AnswerSheetButton(QuizCopy.showTheExplanation) { isTall = true }))
+                : .short(open: AnswerSheetButton(QuizCopy.showTheExplanation) { isTall = true }),
+            room: room)
     }
 }

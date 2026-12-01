@@ -48,11 +48,11 @@ final class AppModelHomeTests {
 
         home.refresh()
         #expect(home.heroDrill == .lastPlayed(.mutall))
-        guard case .numbers(let dayStreak, let answersThisWeek, .read, .read(nil)) = home.historyStats else {
+        guard case .numbers(let dayStreak, let questionsThisWeek, .read, .read(nil)) = home.historyStats else {
             Issue.record("not the numbers of one card: \(String(describing: home.historyStats))")
             return
         }
         #expect(dayStreak == .read(1))
-        #expect(answersThisWeek == .read(rows.count))
+        #expect(questionsThisWeek == .read(1))
     }
 }

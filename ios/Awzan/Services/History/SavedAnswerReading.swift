@@ -10,8 +10,8 @@ import SarfQuiz
 ///     readable(the parse card for تَنْصُرُ, and what was picked)
 ///     unreadable(answeredAt: 2026-11-04 21:31:07)    "This answer can't be shown in this version"
 ///
-/// Used by: SavedAnswer.read(), and through it the session detail, confusion
-/// pairs and the distractor profile.
+/// Used by: SavedAnswer.read(), and through it SessionDetail's answers and
+/// StatsService.confusionPairs.
 enum SavedAnswerReading {
     case readable(Answer)
     case unreadable(answeredAt: Date)

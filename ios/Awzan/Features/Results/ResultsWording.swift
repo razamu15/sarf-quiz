@@ -4,7 +4,7 @@ import SarfQuiz
 
 extension ResultsModel {
     /// The setup the score came from, written beside it: what started the
-    /// session, then its quiz type.
+    /// session (SessionKind.setupName, shared with History), then its quiz type.
     ///
     ///     preset(.salim) · identify   Sound verbs · Parse the word
     ///     custom · produce            Custom setup · Write the word
@@ -80,26 +80,6 @@ extension ResultsModel.VocabularyEntry {
     ///
     /// Used by: ResultsVocabularySection.
     var readingLine: String { ResultsModel.readingLine(of: readings) }
-}
-
-extension SessionKind {
-    // CHOICE: a replay is "Same setup again" and a drill of the misses "Your
-    // misses again", named after the buttons that start them.
-    /// What started a session, as the setup label names it.
-    ///
-    ///     replay           Same setup again
-    ///     drillTheMisses   Your misses again
-    ///
-    /// Used by: ResultsModel.setupLabel.
-    fileprivate var setupName: String {
-        switch self {
-        case .preset(let drill): return drill.term.english
-        case .custom:            return "Custom setup"
-        case .endless:           return "Endless"
-        case .replay:            return "Same setup again"
-        case .drillTheMisses:    return "Your misses again"
-        }
-    }
 }
 
 extension ResultsModel.Exit {

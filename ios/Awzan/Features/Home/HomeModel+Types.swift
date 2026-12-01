@@ -29,7 +29,7 @@ extension HomeModel {
     /// What the stat strip shows, as last read.
     ///
     ///     no answer stored     .noHistory                                   No drills yet
-    ///     25 answers today     .numbers(.read(1), .read(25), .read(24 of 25), .read(nil))
+    ///     25 questions today   .numbers(.read(1), .read(25), .read(24 of 25), .read(nil))
     ///
     /// Used by: HomeModel.historyStats, the Home stats section.
     enum HistoryStats: Equatable {
@@ -37,9 +37,9 @@ extension HomeModel {
         case noHistory
         // CHOICE: a failed accuracy read still draws the numbers, its own left out,
         // since only a read that found no answer can say there is no history.
-        /// Some answers, or none known: each number as read. `weakest` reads nil while
+        /// Some questions, or none known: each number as read. `weakest` reads nil while
         /// no question has enough answers to say; the row is then not drawn.
-        case numbers(dayStreak: HistoryRead<Int>, answersThisWeek: HistoryRead<Int>,
+        case numbers(dayStreak: HistoryRead<Int>, questionsThisWeek: HistoryRead<Int>,
                      accuracy: HistoryRead<Accuracy>, weakest: HistoryRead<CategoryAccuracy?>)
     }
 

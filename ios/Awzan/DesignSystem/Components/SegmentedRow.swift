@@ -18,15 +18,20 @@ public struct Segment<Value: Hashable>: Identifiable {
     public let english: String
     public let arabic: String?
     public let disabledReason: String?
+    /// What a screen reader says in place of the label, for a label cut short to fit:
+    /// `Parse` is read as `Parse the word`. Nil reads the label as drawn.
+    public let spokenName: String?
 
     public var id: Value { value }
     public var isEnabled: Bool { disabledReason == nil }
 
-    public init(_ value: Value, english: String, arabic: String? = nil, disabledReason: String? = nil) {
+    public init(_ value: Value, english: String, arabic: String? = nil, disabledReason: String? = nil,
+                spokenName: String? = nil) {
         self.value = value
         self.english = english
         self.arabic = arabic
         self.disabledReason = disabledReason
+        self.spokenName = spokenName
     }
 }
 
@@ -86,16 +91,17 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
 /// the screen owns the one selected value. The selected segment is raised on its
 /// track.
 ///
-/// FUTURE FIX, segment accessibility label: a segment is read by its English, so
-/// `∞` is read as "infinity" where the design says "Endless". Give `Segment` a
-/// spoken name.
+/// FUTURE FIX, segment accessibility label: the quiz length's `∞` is read as
+/// "infinity" where the design says "Endless". Give it a `spokenName`, as the
+/// Stats scope control's short names have.
 ///
 /// FUTURE FIX, Arabic line height: a segment with Arabic is 39pt, not 38, because
 /// the font's own line at 19pt is taller than `arabicLabel`'s 30pt line. Laying an
 /// Arabic style out at its line height, as CSS does, belongs in TypeStyle.
 ///
 /// Used by: Tables' tense, voice and mood rows; More's setting rows (Study, and the
-/// debug page's levers); SetupBar, for the quiz length; the gallery's benches; and
+/// debug page's levers); SetupBar, for the quiz length; the Stats | History page's
+/// control and the Stats breakdown's scope; the gallery's benches; and
 /// SegmentedRowTests.
 public struct SegmentedRow<Value: Hashable>: View {
     private let segments: [Segment<Value>]
@@ -138,6 +144,7 @@ public struct SegmentedRow<Value: Hashable>: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!segment.isEnabled)
+                .spokenAs(segment.spokenName)
                 .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                 .accessibilityHint(segment.disabledReason ?? "")
             }
@@ -152,6 +159,19 @@ public struct SegmentedRow<Value: Hashable>: View {
     private func foreground(for segment: Segment<Value>) -> Color {
         if !segment.isEnabled { return Midad.inkFaint }
         return segment.value == selection ? Midad.ink : Midad.inkMuted
+    }
+}
+
+private extension View {
+    /// A screen reader's name for the view, when it has one; otherwise the view as drawn.
+    ///
+    /// Used by: SegmentedRow, for a segment with a spoken name.
+    @ViewBuilder func spokenAs(_ name: String?) -> some View {
+        if let name {
+            accessibilityLabel(name)
+        } else {
+            self
+        }
     }
 }
 

@@ -4,8 +4,9 @@ import SwiftUI
 import UIKit
 
 // CHOICE: drawn here from the Midad tokens: the design has no keyboard sheet.
-// CHOICE: one sheet for every place a Write the word session starts, Practice's Start
-// and Results' replays, so it lives with the quiz they start.
+// CHOICE: one sheet for every place a Write the word session starts, Practice's Start,
+// Results' replays, History's Same setup again and Stats' Drill these now, so it lives
+// with the quiz they start.
 // CHOICE: Open Settings closes the sheet too, so the student comes back to where they
 // tapped and taps again once the keyboard is added.
 /// Put up when a Write the word session would start on a phone with no Arabic
@@ -19,7 +20,7 @@ import UIKit
 ///     [ Open Settings ]
 ///          Not now
 ///
-/// Used by: PracticeScreen and ResultsScreen, as a sheet.
+/// Used by: PracticeScreen, ResultsScreen, HistorySessionScreen and StatsSegment, as a sheet.
 struct QuizArabicKeyboardSheet: View {
     /// Takes the sheet down: the screen's.
     let close: () -> Void
@@ -64,10 +65,10 @@ struct QuizArabicKeyboardSheet: View {
 }
 
 extension View {
-    /// The Arabic keyboard sheet, up while `isPresented` is true, as Practice and
-    /// Results both present it.
+    /// The Arabic keyboard sheet, up while `isPresented` is true, as every place a
+    /// Write the word session starts presents it.
     ///
-    /// Used by: PracticeScreen, ResultsScreen.
+    /// Used by: PracticeScreen, ResultsScreen, HistorySessionScreen, StatsSegment.
     func arabicKeyboardSheet(isPresented: Binding<Bool>) -> some View {
         sheet(isPresented: isPresented) {
             QuizArabicKeyboardSheet { isPresented.wrappedValue = false }

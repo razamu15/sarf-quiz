@@ -39,7 +39,6 @@ struct ResultsScreen: View {
     @State private var hasLeft = false
     /// Whether the sheet asking for the Arabic keyboard is up.
     @State private var asksForArabicKeyboard = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The quiz cover's close: Done.
     private let done: @MainActor () -> Void
@@ -96,15 +95,13 @@ struct ResultsScreen: View {
     /// Used by: the body, as its overlay.
     private var peekLayer: some View {
         ZStack {
+            // The peek rises and goes back down itself, so it comes in and out with no transition.
             if let peek {
                 FullTablePeek(citation: peek.citation, chartLabel: peek.chartLabel, layout: peek.layout,
                               cells: peek.cells, columnHeads: QuizCopy.peekColumnHeads,
                               backLabel: ResultsCopy.backToResults) { self.peek = nil }
-                    .transition(.move(edge: .bottom))
             }
         }
-        // The peek rises in 260ms, easing out as the quiz's does; none under reduced motion.
-        .animation(reduceMotion ? nil : .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26), value: peek == nil)
     }
 
     /// Opens the peek on a miss's chart.

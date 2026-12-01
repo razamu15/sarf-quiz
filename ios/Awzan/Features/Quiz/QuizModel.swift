@@ -66,10 +66,19 @@ extension QuizModel {
         run.pick(key, in: axis)
     }
 
+    // CHOICE: the field's last write is dropped here, beside the one intent it reaches,
+    // and the run's stop on typing after Check or the end stays for every other caller.
     /// What is in the answer field of the typed question on screen, as typed.
+    /// The field writes its text once more as it lets go of the keyboard, and that
+    /// can come after the question stopped taking typing: Quit and End quiz end the
+    /// run before the cover closes or Results takes the page. A write once the run
+    /// has ended, or once the question is checked, is not typing and does nothing.
     ///
-    /// Used by: the Quiz screen's answer field, as it changes.
+    ///     يَنْصُ typed, ✕   →   the run ends; the field writes يَنْصُ as the cover closes; nothing changes
+    ///
+    /// Used by: the Quiz screen's answer field, as it changes and as it lets go.
     func enterText(_ text: String) {
+        guard run.endedAt == nil, !isChecked else { return }
         run.enterText(text)
     }
 

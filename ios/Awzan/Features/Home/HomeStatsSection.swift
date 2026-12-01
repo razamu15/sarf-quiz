@@ -3,21 +3,46 @@
 import SarfQuiz
 import SwiftUI
 
+// CHOICE: the strip is wrapped in a plain button here, not given an action of its
+// own: StatStrip stays a card that only shows, and the way in is Home's.
 /// The stat strip, from the numbers as last read. A number whose read failed is
 /// a dash; the weakest row is drawn only when a question has enough answers.
-/// Nothing in it takes a tap.
+/// With a way to the Stats | History page the whole strip is a button, with a
+/// chevron at its top right; without one nothing in it takes a tap.
 ///
 /// Used by: the Home screen.
 struct HomeStatsSection: View {
     let historyStats: HomeModel.HistoryStats
+    /// Opens the Stats | History page; nil while it is not offered.
+    let opensStatsAndHistory: (() -> Void)?
+
+    @ScaledMetric(relativeTo: .body) private var chevronSize: CGFloat = 14
 
     var body: some View {
+        if let opensStatsAndHistory {
+            Button(action: opensStatsAndHistory) {
+                strip.overlay(alignment: .topTrailing) {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: chevronSize, weight: .semibold))
+                        .foregroundStyle(Midad.inkFaint)
+                        .padding(Midad.space4)
+                        .accessibilityHidden(true)
+                }
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(StatsAndHistoryCopy.stripHint)
+        } else {
+            strip
+        }
+    }
+
+    @ViewBuilder private var strip: some View {
         switch historyStats {
         case .noHistory:
             StatStrip(noHistory: HomeWording.noDrillsYet, explanation: HomeWording.noDrillsYetExplanation)
-        case .numbers(let dayStreak, let answersThisWeek, let accuracy, let weakest):
+        case .numbers(let dayStreak, let questionsThisWeek, let accuracy, let weakest):
             StatStrip(streak: StatFigure(dayStreak.figure, label: HomeWording.dayStreakLabel),
-                      thisWeek: StatFigure(answersThisWeek.figure, label: HomeWording.thisWeekLabel),
+                      thisWeek: StatFigure(questionsThisWeek.figure, label: HomeWording.thisWeekLabel),
                       accuracy: StatFigure(accuracy.figure, label: HomeWording.accuracyLabel),
                       weakest: Self.weakestQuestion(weakest))
         }

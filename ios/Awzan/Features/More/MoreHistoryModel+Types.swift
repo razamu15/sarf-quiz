@@ -3,14 +3,14 @@
 extension MoreHistoryModel {
     /// What this device stores, as the Delete my history row tells it.
     ///
-    ///     .stored(answerCount: 2341)   →   2,341 answers stored on this device
+    ///     .stored(questionCount: 2341)   →   2,341 questions stored on this device
     ///
     /// Used by: MoreHistoryModel, the Your data section.
     enum StoredHistory: Equatable {
-        /// No answer is stored.
+        /// No question is stored.
         case nothingStored
-        /// One row per verdict, so a parse card is five. Never 0.
-        case stored(answerCount: Int)
+        /// One per saved answer, so a parse card is one question. Never 0.
+        case stored(questionCount: Int)
         /// The count could not be read.
         case countFailed(reason: String)
         /// The last delete failed.
@@ -19,7 +19,7 @@ extension MoreHistoryModel {
         // CHOICE: with no count, or after a failed delete, the row can't be tapped:
         // there is no true count to confirm.
 
-        /// Whether the row can be tapped to delete. Only when answers are counted.
+        /// Whether the row can be tapped to delete. Only when questions are counted.
         ///
         /// Used by: the Your data section's Delete row; MoreHistoryModelTests.
         var canBeDeleted: Bool {
@@ -32,10 +32,10 @@ extension MoreHistoryModel {
 
     /// The question before a delete, with the count read as the row was tapped.
     ///
-    ///     Delete all 2,341 stored answers?   This cannot be undone.
+    ///     Delete all 2,341 stored questions?   This cannot be undone.
     ///
     /// Used by: MoreHistoryModel, the Your data section's alert.
     struct DeleteConfirmation: Equatable {
-        let answerCount: Int
+        let questionCount: Int
     }
 }

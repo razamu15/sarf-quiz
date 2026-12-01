@@ -26,28 +26,28 @@ extension MoreModel.AppVersion {
 extension MoreHistoryModel.StoredHistory {
     /// What the Delete my history row says under its title.
     ///
-    ///     2,341 answers stored on this device
+    ///     2,341 questions stored on this device
     ///
     /// Used by: the Your data section.
     var subtitle: String {
         switch self {
         case .nothingStored: MoreCopy.nothingStored
-        case .stored(1): "1 answer stored on this device"
-        case .stored(let answerCount): "\(MoreCopy.figure(answerCount)) answers stored on this device"
-        case .countFailed(let reason): "The stored answers could not be counted. \(reason)"
+        case .stored(1): "1 question stored on this device"
+        case .stored(let questionCount): "\(MoreCopy.figure(questionCount)) questions stored on this device"
+        case .countFailed(let reason): "The stored questions could not be counted. \(reason)"
         case .deleteFailed(let reason): "Your history could not be deleted. \(reason)"
         }
     }
 }
 
 extension MoreHistoryModel.DeleteConfirmation {
-    // CHOICE: one answer is "Delete 1 stored answer?", not "all 1".
+    // CHOICE: one question is "Delete 1 stored question?", not "all 1".
 
-    /// The alert's title: "Delete all 2,341 stored answers?"
+    /// The alert's title: "Delete all 2,341 stored questions?"
     ///
     /// Used by: the Your data section's alert.
     var title: String {
-        answerCount == 1 ? "Delete 1 stored answer?" : "Delete all \(MoreCopy.figure(answerCount)) stored answers?"
+        questionCount == 1 ? "Delete 1 stored question?" : "Delete all \(MoreCopy.figure(questionCount)) stored questions?"
     }
 }
 
@@ -91,11 +91,11 @@ enum MoreCopy {
     // CHOICE: grouped as English writes it (2,341), whatever the phone's region,
     // because every word around the number is English.
 
-    /// A count of answers as the row and its alert write it: 2,341.
+    /// A count of questions as the row and its alert write it: 2,341.
     ///
     /// Used by: the Delete my history row's subtitle and its alert's title.
-    static func figure(_ answerCount: Int) -> String {
-        answerCount.formatted(.number.locale(Locale(identifier: "en_US")))
+    static func figure(_ count: Int) -> String {
+        count.formatted(.number.locale(Locale(identifier: "en_US")))
     }
 
     // CHOICE: with no version recorded the row stays and says so, rather than

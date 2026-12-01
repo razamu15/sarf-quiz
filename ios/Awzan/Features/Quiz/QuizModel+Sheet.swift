@@ -31,8 +31,8 @@ extension QuizModel {
     ///
     ///     the doer row wrong   Four rows right · **Who the doer can be** missed.
     ///
-    /// Used by: answerSheet.
-    private static func rowsMissed(in answer: Answer) -> [AnswerSheetNotePart]? {
+    /// Used by: answerSheet; History's question screen, for a saved answer's note.
+    static func rowsMissed(in answer: Answer) -> [AnswerSheetNotePart]? {
         guard !answer.isCorrect, case .parse(let judgements) = answer.given else { return nil }
         return QuizCopy.rowsMissed(rightCount: judgements.count(where: \.isCorrect),
                                    missedLabels: judgements.filter { !$0.isCorrect }.map(\.axis.label))
@@ -45,8 +45,8 @@ extension QuizModel {
     ///
     ///     يَنْصُرُ typed for يَنْصُرَ   →   divergeAt 3 · It diverges at letter 4.
     ///
-    /// Used by: answerSheet.
-    private static func typedMiss(in answer: Answer) -> TypedMiss? {
+    /// Used by: answerSheet; History's question screen, for a saved typed miss.
+    static func typedMiss(in answer: Answer) -> TypedMiss? {
         switch (answer.question.response, answer.given) {
         case (.typed(let acceptedWord), .typed(let text, let divergeAt)):
             if answer.isCorrect { return nil }

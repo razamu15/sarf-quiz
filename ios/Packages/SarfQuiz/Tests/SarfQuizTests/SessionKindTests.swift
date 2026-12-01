@@ -5,12 +5,13 @@ import Testing
 
 @Suite("Session kinds")
 struct SessionKindTests {
-    /// The four kinds that are not a drill, written out by hand.
+    /// The five kinds that are not a Home drill, written out by hand.
     ///
     /// Used by: everyKind.
-    private static let kindsThatAreNoDrill: [SessionKind] = [.custom, .endless, .replay, .drillTheMisses]
+    private static let kindsThatAreNoDrill: [SessionKind] = [.custom, .endless, .replay, .drillTheMisses,
+                                                             .drillTheWeakSpot]
 
-    /// Every kind there is: one per drill in `DrillPreset.allCases`, so a new drill is walked too, then the four.
+    /// Every kind there is: one per drill in `DrillPreset.allCases`, so a new drill is walked too, then the five.
     ///
     /// Used by: every test below that walks the kinds.
     private static let everyKind: [SessionKind] = DrillPreset.allCases.map(SessionKind.preset) + kindsThatAreNoDrill
@@ -31,6 +32,8 @@ struct SessionKindTests {
             if case .replay = other { return true }
         case .drillTheMisses:
             if case .drillTheMisses = other { return true }
+        case .drillTheWeakSpot:
+            if case .drillTheWeakSpot = other { return true }
         }
         return false
     }
@@ -43,7 +46,7 @@ struct SessionKindTests {
     @Test func eachKindIsSavedLikeThis() {
         #expect(Self.everyKind.map(\.rawValue) == [
             "salim", "mutall", "mazeed",
-            "custom", "endless", "replay", "drillTheMisses",
+            "custom", "endless", "replay", "drillTheMisses", "drillTheWeakSpot",
         ])
     }
 
