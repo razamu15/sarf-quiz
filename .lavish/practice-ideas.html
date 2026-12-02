@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice tab: four calmer layouts</title>
+<style>
+:root {
+  --ground: #f6f2ea;
+  --raised: #fffdf8;
+  --fill: #ece6da;
+  --line: #e0d8ca;
+  --line-strong: #8f8474;
+  --ink: #1d1a16;
+  --ink-muted: #5f574c;
+  --ink-faint: #9a9084;
+  --sign: #b02e1c;
+  --sign-soft: #f7e3da;
+  --select: #be9d60;
+  --select-line: #74571d;
+  --select-soft: #ece1cb;
+  --on-select: #1d1a16;
+  --action: #be9d60;
+  --on-action: #1d1a16;
+  --correct: #16705d;
+  --correct-soft: #dcefe7;
+  --wrong: #4f473e;
+  --wrong-soft: #e9e2d5;
+  --focus: #74571d;
+  --shadow-raised: 0 1px 2px #1d1a160f;
+  --shadow-sheet: 0 -1px 0 #e0d8ca, 0 -10px 30px #1d1a1614;
+  --focus-ring: 0 0 0 2px #f6f2ea, 0 0 0 4px #74571d;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  --tap-target: 44px;
+  --option-height: 60px;
+  --setup-bar-height: 76px;
+  --font-arabic: "Scheherazade New", "Noto Naskh Arabic", "Geeza Pro", serif;
+  --font-serif: Newsreader, "Iowan Old Style", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+  --ground: #171512;
+  --raised: #211e1a;
+  --fill: #2a2621;
+  --line: #332e28;
+  --line-strong: #7c7266;
+  --ink: #eee7db;
+  --ink-muted: #ada395;
+  --ink-faint: #6f675c;
+  --sign: #f47a5f;
+  --sign-soft: #3a221c;
+  --select: #be9d60;
+  --select-line: #be9d60;
+  --select-soft: #322b1e;
+  --on-select: #171512;
+  --action: #be9d60;
+  --on-action: #171512;
+  --correct: #62cfb1;
+  --correct-soft: #15302a;
+  --wrong: #c2b8a9;
+  --wrong-soft: #2f2a24;
+  --focus: #be9d60;
+  --shadow-raised: 0 1px 0 #00000059;
+  --shadow-sheet: 0 -1px 0 #332e28, 0 -10px 30px #00000080;
+  --focus-ring: 0 0 0 2px #171512, 0 0 0 4px #be9d60;
+  }
+}
+
+/* ---------------------------------------------------------------- base --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); color-scheme: light dark; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font-family: var(--font-sans); font-size: 15px; line-height: 22px;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+button, input { font: inherit; color: inherit; }
+:where(button, a, input, [tabindex]):focus-visible { outline: 2px solid transparent; box-shadow: var(--focus-ring); }
+.sq-icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* An Arabic run: isolated from the English around it, right-to-left, never
+   bold (weight changes break joining mid-word), never letter-spaced. */
+.sq-ar { font-family: var(--font-arabic); direction: rtl; unicode-bidi: isolate; font-weight: 400; letter-spacing: 0; }
+/* A meaning, a gloss, a translation: the serif italic. */
+.sq-gloss { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--ink-muted); }
+/* The sign: letters only, and only after the answer. */
+.sq-sign { color: var(--sign); }
+
+.sq-title { margin: 0; font: 500 30px/36px var(--font-serif); letter-spacing: -0.01em; }
+.sq-title .sq-ar { font-size: 30px; color: var(--ink-muted); margin-inline-start: var(--space-2); }
+.sq-label { margin: 0; font: 600 13px/18px var(--font-sans); color: var(--ink-muted); }
+.sq-label small { font-weight: 500; color: var(--ink-faint); }
+.sq-hint { margin: 0; font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.sq-section { display: flex; flex-direction: column; gap: var(--space-3); }
+.sq-row-between { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+
+/* ------------------------------------------------------------- Button --- */
+.sq-btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--tap-target); padding: 0 var(--space-5);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+  background: var(--raised); color: var(--ink);
+  font: 600 17px/22px var(--font-sans); cursor: pointer; white-space: nowrap;
+  transition: transform 80ms ease-out, background-color 120ms ease-out;
+}
+.sq-btn--primary { min-height: 52px; background: var(--action); border-color: var(--action); color: var(--on-action); }
+.sq-btn--quiet { background: transparent; border-color: transparent; color: var(--ink-muted); padding: 0 var(--space-3); }
+.sq-btn--small { min-height: 36px; padding: 0 var(--space-3); font-size: 15px; border-radius: var(--radius-sm); }
+.sq-btn--block { display: flex; width: 100%; }
+.sq-btn:active:not(:disabled) { transform: translateY(1px); }
+.sq-btn:disabled { cursor: not-allowed; background: transparent; color: var(--ink-faint); border-style: dashed; border-color: var(--line-strong); }
+.sq-btn--primary:disabled { background: var(--fill); border: 1px solid var(--fill); color: var(--ink-muted); }
+/* Links are ink with an underline: the accent is not spent on navigation. */
+.sq-link {
+  font: 600 15px/20px var(--font-sans); color: var(--ink); cursor: pointer; background: none; border: 0; padding: 0;
+  text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; text-decoration-thickness: 1.5px;
+}
+
+/* --------------------------------------------------------------- Chip --- */
+/* A bilingual chip keeps its halves in FIXED slots: numeral or English first,
+   Arabic after, each isolated. Before this, "I الثلاثي المجرد" rendered as
+   "الثلاثي المجرد I" because the bidi algorithm reordered one mixed run. */
+.sq-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sq-chip {
+  appearance: none; display: inline-flex; align-items: center; gap: var(--space-2); direction: ltr;
+  min-height: 40px; padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  background: var(--raised); color: var(--ink);
+  font: 600 14px/18px var(--font-sans); cursor: pointer;
+}
+.sq-chip > * { unicode-bidi: isolate; }
+.sq-chip__num { font-variant-numeric: tabular-nums; font-weight: 700; }
+.sq-chip__ar { font-family: var(--font-arabic); font-size: 19px; line-height: 30px; font-weight: 400; direction: rtl; color: var(--ink-muted); }
+.sq-chip[aria-pressed="true"] { background: var(--select); border-color: var(--select-line); color: var(--on-select); }
+.sq-chip[aria-pressed="true"] .sq-chip__ar { color: var(--on-select); }
+.sq-chip:disabled { cursor: not-allowed; background: transparent; border-style: dashed; color: var(--ink-faint); }
+.sq-chip:disabled .sq-chip__ar { color: var(--ink-faint); }
+
+/* Segmented: one value of a fixed set (a Tables axis, quiz length). A sibling
+   of the chip, not a variant: tapping it replaces, tapping a chip adds. */
+.sq-seg { display: flex; gap: 2px; padding: 3px; border-radius: var(--radius-sm); background: var(--fill); direction: ltr; }
+.sq-seg > button {
+  appearance: none; flex: 1; min-width: 0; min-height: 38px; padding: 0 var(--space-2);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--ink-muted);
+  font: 600 13px/16px var(--font-sans); cursor: pointer; white-space: nowrap;
+}
+.sq-seg > button .sq-ar { font-size: 17px; line-height: 26px; }
+.sq-seg > button[aria-pressed="true"] { background: var(--raised); border-color: var(--line-strong); color: var(--ink); box-shadow: var(--shadow-raised); }
+.sq-seg > button:disabled { color: var(--ink-faint); cursor: not-allowed; }
+/* The secondary size: a short set of values beside a label, not a control the
+   screen is built around. Sized to its content, never stretched. */
+.sq-seg--sm { flex: none; padding: 2px; }
+.sq-seg--sm > button { min-height: 30px; padding: 0 11px; font-size: 14px; border-radius: 7px; }
+
+/* Read-only pill: a recipe chip on a cue card, a question kind. Never tappable. */
+.sq-pill {
+  display: inline-flex; align-items: center; gap: 6px; direction: ltr; height: 30px; padding: 0 10px;
+  border-radius: var(--radius-full); background: var(--fill); color: var(--ink);
+  font: 600 13px/16px var(--font-sans); white-space: nowrap;
+}
+.sq-pill > * { unicode-bidi: isolate; }
+.sq-pill .sq-ar { font-size: 18px; line-height: 28px; color: var(--ink-muted); }
+/* -------------------------------------------------------- AnswerSheet --- */
+/* Feedback rises from the bottom instead of being appended below the options,
+   so the word stays on screen and Continue sits under the thumb.
+   Four blocks and no more: the verdict (with the reading under it), the
+   explanation, the tips, Continue. The table is a small button in the head, so
+   the only full-width action in the sheet is the one that moves you on. */
+.sq-sheet {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-2) var(--space-5) var(--space-5);
+  background: var(--raised); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet);
+}
+.sq-sheet__grab { align-self: center; width: 36px; height: 5px; border-radius: 3px; background: var(--line-strong); margin-bottom: var(--space-1); }
+.sq-sheet__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.sq-sheet__head > div { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.sq-sheet__peek {
+  appearance: none; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-full);
+  background: var(--raised); color: var(--ink-muted); font: 600 13px/16px var(--font-sans); cursor: pointer;
+}
+.sq-sheet__peek .sq-icon { width: 17px; height: 17px; }
+.sq-sheet__verdict { display: flex; align-items: center; gap: var(--space-2); margin: 0; font: 700 20px/26px var(--font-sans); }
+.sq-sheet__verdict .sq-icon { width: 24px; height: 24px; stroke-width: 2.25; }
+.sq-sheet[data-verdict="correct"] .sq-sheet__verdict { color: var(--correct); }
+.sq-sheet[data-verdict="wrong"] .sq-sheet__verdict { color: var(--wrong); }
+.sq-sheet__answer { margin: 0; font: 500 15px/22px var(--font-sans); color: var(--ink-muted); }
+.sq-sheet__answer .sq-ar { font-size: 21px; color: var(--ink); }
+.sq-sheet__reading { margin: 0; font: italic 400 16px/22px var(--font-serif); color: var(--ink-muted); }
+.sq-sheet__explain { margin: 0; font: 400 15px/26px var(--font-sans); color: var(--ink); }
+.sq-sheet__explain .sq-ar, .sq-tip .sq-ar { font-size: 21px; line-height: 26px; }
+.sq-tips { list-style: none; margin: 0; padding: var(--space-3) 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--space-2); }
+/* The mark is on the first tip only — the column keeps the rest aligned under
+   it, so two tips read as one note instead of two competing bullets. */
+.sq-tip { display: grid; grid-template-columns: 18px 1fr; gap: var(--space-2); font: 400 14px/21px var(--font-sans); color: var(--ink-muted); }
+.sq-tip .sq-icon { width: 18px; height: 18px; margin-top: 2px; color: var(--ink-muted); }
+.sq-tip .sq-ar { color: var(--ink); }
+.sq-sheet__actions { display: flex; align-items: center; gap: var(--space-4); padding-top: var(--space-1); }
+.sq-sheet__actions .sq-btn--primary { flex: 1; }
+
+/* --------------------------------------------------------- ChartScope --- */
+/* One axis, one control, each with its own label — and one line saying what
+   they add up to. The matrix this replaces was fewer pixels and told the whole
+   truth at once, but it asked the reader to learn a grid before they could
+   change one thing; three labelled groups ask nothing of them. What the grid
+   carried for free is kept in two places: the iʿrāb group, indented under the
+   rule and placed DIRECTLY under the tense it belongs to, where it greys out in
+   place when the muḍāriʿ goes (a control that vanishes moves everything under
+   it, and its own label carries the reason instead); and the count, which is
+   what a plan really is — whole charts out of the nine that exist
+   (CHART_SHAPES). Cells were never selectable and there are none now: "māḍī
+   majhūl plus muḍāriʿ maʿrūf" is not expressible in a QuizPlan and should not
+   look as if it is. */
+.sq-scope { display: flex; flex-direction: column; gap: var(--space-4); }
+.sq-scope__group { display: flex; flex-direction: column; gap: var(--space-2); }
+.sq-scope__group--under { margin-inline-start: 8px; padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--line); }
+.sq-scope__count { margin: 0; font: 700 14px/20px var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sq-scope__count small { font-weight: 500; font-size: 13px; color: var(--ink-muted); }
+
+/* -------------------------------------------------------------- TabBar --- */
+/* The native tab bar, drawn: SwiftUI's TabView gives this for free. */
+.sq-tabbar { display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px var(--space-2) 22px; background: var(--raised); border-top: 1px solid var(--line); }
+.sq-tab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; color: var(--ink-muted); font: 500 10px/12px var(--font-sans); text-decoration: none; cursor: pointer; }
+.sq-tab .sq-icon { width: 25px; height: 25px; stroke-width: 1.6; }
+.sq-tab[aria-current="page"] { color: var(--ink); }
+.sq-tab[aria-current="page"] .sq-icon { stroke-width: 2.1; }
+
+/* ------------------------------------------------- screen mock-ups only --- */
+/* The reference phone for showcase pages. Not a component of the app. */
+.sq-phone { position: relative; width: 390px; height: 844px; flex: none; display: flex; flex-direction: column; overflow: hidden; background: var(--ground); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 48px; box-shadow: 0 1px 0 var(--line), 0 20px 40px -24px #00000059; }
+.sq-status { flex: none; height: 50px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 30px 8px 34px; font: 600 15px/18px var(--font-sans); color: var(--ink); }
+.sq-status i { display: inline-block; width: 26px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; position: relative; opacity: .9; }
+.sq-status i::after { content: ""; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: currentColor; border-radius: 1.5px; }
+.sq-topbar { flex: none; padding: 0 var(--space-4); }
+.sq-screen { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-2) var(--space-4) var(--space-6); scrollbar-width: none; }
+/* A screen scrolls; its sections never squash to make room. */
+.sq-screen > * { flex: 0 0 auto; }
+.sq-screen::-webkit-scrollbar { display: none; }
+.sq-dock { flex: none; }
+.sq-overlay { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; transform: translateY(105%); transition: transform 260ms cubic-bezier(.2, .8, .2, 1); }
+.sq-overlay[data-open] { transform: none; }
+.sq-scrim { position: absolute; inset: 0; z-index: 2; background: #0000; transition: background-color 260ms ease-out; pointer-events: none; }
+.sq-scrim[data-open] { background: #00000024; pointer-events: auto; }
+.sq-caption { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--ink-muted); }
+.sq-stage { display: flex; gap: 28px; align-items: flex-start; padding: 20px; }
+.sq-stage__col { display: flex; flex-direction: column; gap: 10px; width: 390px; flex: none; }
+@media (prefers-reduced-motion: reduce) { .sq-overlay, .sq-scrim, .sq-option, .sq-btn { transition: none; } }
+
+/* ------------------------------------------------ page chrome (review page only) --- */
+body { max-width: 1320px; margin: 0 auto; padding: 36px 28px 110px; font: 16px/1.55 var(--font-sans); }
+h1 { margin: 0 0 8px; font: 500 38px/1.15 var(--font-serif); letter-spacing: -0.01em; }
+h2 { margin: 56px 0 6px; padding-top: 22px; border-top: 1px solid var(--line); font: 500 28px/1.2 var(--font-serif); display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+h2 .n { font: 700 12px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--select-line); background: var(--select-soft); padding: 5px 9px; border-radius: 999px; }
+h3 { margin: 0 0 8px; font: 700 12px/16px var(--font-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-muted); }
+p { margin: 8px 0; }
+.lede { max-width: 70ch; color: var(--ink-muted); font-size: 17px; }
+.pitch { max-width: 70ch; font: italic 400 19px/1.45 var(--font-serif); margin: 4px 0 22px; }
+blockquote.said { margin: 18px 0 8px; padding: 14px 18px; border-inline-start: 3px solid var(--select); background: var(--raised); border-radius: 0 12px 12px 0; font: italic 400 19px/1.45 var(--font-serif); max-width: 70ch; }
+code { font: 13px ui-monospace, Menlo, monospace; background: var(--fill); padding: 1px 5px; border-radius: 5px; }
+.row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.ph { width: 390px; max-width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.ph .sq-phone { width: 100%; max-width: 390px; }
+.ph-cap { margin: 0; font: 600 14px/20px var(--font-sans); display: flex; gap: 8px; align-items: baseline; }
+.ph-cap i { font: 700 12px/1 var(--font-sans); font-style: normal; color: var(--on-select); background: var(--select); border-radius: 999px; padding: 3px 8px; }
+.ph-meta { margin: 0; font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.ph-meta b { color: var(--ink); font-weight: 600; }
+.side { flex: 1 1 340px; min-width: min(100%, 300px); display: flex; flex-direction: column; gap: 18px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.stat b { display: block; font: 600 34px/1.1 var(--font-serif); font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 4px; font: 400 12.5px/17px var(--font-sans); color: var(--ink-muted); }
+.stat small { display: block; margin-top: 4px; font: 500 12px/16px var(--font-sans); color: var(--ink-faint); }
+.detail { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 22px 30px; }
+.detail ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.detail li { font: 400 14.5px/21px var(--font-sans); padding-inline-start: 16px; position: relative; }
+.detail li::before { content: ""; position: absolute; inset-inline-start: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+.detail .pro li::before { background: var(--correct); }
+.detail .con li::before { background: var(--sign); }
+.detail li b { font-weight: 600; }
+.detail .stats { margin-top: 2px; }
+.callout-box { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 14.5px; line-height: 21px; }
+.callout-box b { font-weight: 600; }
+.sq-ar { white-space: nowrap; }
+.tablewrap { margin-top: 18px; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.cmp th, .cmp td { padding: 11px 12px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cmp thead th { font: 700 12px/16px var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1px solid var(--line-strong); }
+.cmp tbody th { font-weight: 600; width: 16%; color: var(--ink); }
+.cmp td b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cmp td small { display: block; color: var(--ink-muted); font-size: 12.5px; line-height: 17px; }
+.foot { margin-top: 30px; color: var(--ink-muted); font-size: 13.5px; max-width: 80ch; }
+
+@media (max-width: 760px) {
+  .cmp thead { display: none; }
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
+  .cmp tr { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; padding: 4px 0; }
+  .cmp tbody th { width: auto; font: 600 17px/24px var(--font-serif); padding: 10px 14px 4px; border: 0; }
+  .cmp td { border: 0; padding: 5px 14px 5px calc(11em + 24px); position: relative; }
+  .cmp td::before { content: attr(data-label); position: absolute; left: 14px; width: 11em; white-space: nowrap; font: 600 12px/20px var(--font-sans); color: var(--ink-muted); }
+}
+@media (max-width: 480px) {
+  body { padding: 20px 12px 80px; }
+  h1 { font-size: 30px; }
+  .row { gap: 22px; }
+}
+
+/* ------------------------------------------------ app pieces used by the mocks --- */
+.sq-screen { gap: var(--space-4); padding-top: var(--space-3); }
+.sq-screen .sq-seg > button { min-height: 40px; }
+.sq-chip { max-width: 100%; }
+.sq-chip > .sq-chip__en { white-space: nowrap; }
+.sq-chip .sq-chip__ar { font-size: 18px; }
+.sq-hint, .sq-label { margin: 0; }
+.sq-label.big { font: 600 15px/20px var(--font-sans); color: var(--ink); }
+.intro { margin: 0; font: 400 15px/21px var(--font-sans); color: var(--ink-muted); }
+
+/* Today's quiz-type cards (from design/midad/previews/PracticeScreen.html) */
+.types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.type { display: flex; flex-direction: column; gap: 6px; text-align: start; padding: 12px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius-md); cursor: pointer; align-items: stretch; }
+.type[aria-pressed="true"] { background: var(--select); border-color: var(--select-line); color: var(--on-select); }
+.type b { font: 600 14px/19px var(--font-sans); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.type b .sq-ar { font-size: 17px; line-height: 26px; color: var(--ink-muted); white-space: normal; text-align: end; }
+.type[aria-pressed="true"] b .sq-ar { color: var(--on-select); }
+.type small { font: 400 12.5px/17px var(--font-sans); color: var(--ink-muted); }
+.type[aria-pressed="true"] small { color: var(--on-select); }
+
+/* the 3 x 3 chart map */
+.scopecount { display: flex; align-items: center; gap: 12px; }
+.cmap { display: grid; grid-template-columns: repeat(3, 14px); gap: 3px; flex: none; }
+.cmap i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line-strong); background: transparent; }
+.cmap i[data-on] { background: var(--select); border-color: var(--select-line); }
+.scope-note { font: 500 12px/16px var(--font-sans); color: var(--ink-muted); }
+.scope-lab { display: flex; align-items: baseline; gap: 8px; }
+
+/* setup bar, collapsed, as on the phone */
+.bar { background: var(--raised); box-shadow: var(--shadow-sheet); padding: 6px 16px 14px; display: flex; flex-direction: column; gap: 4px; }
+.bar__toggle { appearance: none; background: none; border: 0; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: start; cursor: pointer; width: 100%; }
+.bar__txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 500 13px/20px var(--font-sans); color: var(--ink-muted); }
+.bar__txt b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar .sq-icon { width: 20px; height: 20px; color: var(--ink); }
+.bar__go { display: flex; align-items: center; gap: 12px; }
+.bar__go .sq-seg { padding: 3px; }
+.bar__go .sq-seg > button { min-height: 36px; padding: 0 13px; font-size: 15px; }
+.bar__go .sq-btn--primary { flex: 1; min-height: 52px; font-size: 18px; border-radius: 16px; }
+
+/* tab bar sits under the bar */
+.sq-tabbar { padding-bottom: 20px; }
+
+/* sheets over a dimmed phone */
+.scrim { position: absolute; inset: 0; z-index: 2; background: #00000047; }
+.sheetpos { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+.sheetpos .sq-sheet { padding-bottom: 28px; gap: var(--space-3); }
+.sheet-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sheet-h h4 { margin: 0; font: 600 20px/26px var(--font-serif); }
+.sheet-explain { margin: 0; font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
+.sheet-explain .sq-ar { font-size: 19px; color: var(--ink); }
+.sq-sheet .sq-btn--primary { min-height: 48px; }
+
+/* Idea 1: the sentence */
+.callout { display: flex; align-items: flex-start; gap: 10px; background: var(--fill); border-radius: 12px; padding: 10px 6px 10px 14px; font: 500 14px/20px var(--font-sans); }
+.callout span { flex: 1; padding-top: 3px; }
+.callout button { appearance: none; border: 0; background: none; width: 30px; height: 30px; display: grid; place-items: center; color: var(--ink-muted); cursor: pointer; flex: none; }
+.callout .sq-icon { width: 16px; height: 16px; }
+.sentence { background: var(--raised); border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px 22px; font: 400 25px/44px var(--font-serif); color: var(--ink); text-wrap: pretty; }
+.blank { display: inline; font: inherit; font-weight: 500; color: var(--ink); background: var(--select-soft); border: 0; padding: 1px 6px 2px; margin: 0 -1px; border-radius: 7px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--select); text-decoration-thickness: 2.5px; text-underline-offset: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-align: start; }
+.blank[data-active] { background: var(--select); color: var(--on-select); text-decoration-color: var(--select-line); }
+.sentence-sub { margin: 0; padding: 0 4px; font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
+
+/* Idea 2: three questions */
+.acc { background: var(--raised); border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden; }
+.acc[data-open] { border: 1.5px solid var(--select-line); }
+.acc__head { appearance: none; width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px; background: none; border: 0; text-align: start; cursor: pointer; color: var(--ink); }
+.acc__n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--fill); font: 700 14px/28px var(--font-sans); text-align: center; }
+.acc[data-open] .acc__n { background: var(--select); color: var(--on-select); }
+.acc__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.acc__q { font: 600 12.5px/17px var(--font-sans); color: var(--ink-muted); }
+.acc__a { font: 600 16px/22px var(--font-sans); }
+.acc__head .sq-icon { width: 20px; height: 20px; color: var(--ink-muted); }
+.acc__body { display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 16px; border-top: 1px solid var(--line); }
+
+/* Idea 3: levels */
+.lvl { appearance: none; display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: start; padding: 13px 14px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 14px; color: var(--ink); cursor: pointer; }
+.lvl b { font: 600 17px/23px var(--font-sans); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lvl small { font: 400 13.5px/19px var(--font-sans); color: var(--ink-muted); }
+.lvl[aria-pressed="true"] { background: var(--select); border-color: var(--select-line); }
+.lvl[aria-pressed="true"] small { color: var(--on-select); }
+.lvl .sq-icon { width: 20px; height: 20px; stroke-width: 2.5; }
+.lvl[data-dim] { opacity: .55; }
+.lvlhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.badge { font: 700 12px/1 var(--font-sans); letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; background: var(--fill); color: var(--ink); border: 1px solid var(--line-strong); }
+.badge[data-custom] { background: var(--select-soft); border-color: var(--select-line); }
+.more { appearance: none; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 4px; background: none; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 600 15px/20px var(--font-sans); color: var(--ink); text-align: start; cursor: pointer; }
+.more small { display: block; font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.more .sq-icon { width: 20px; height: 20px; color: var(--ink-muted); }
+.detailsec { display: flex; flex-direction: column; gap: 18px; padding-top: 4px; }
+
+/* Idea 4: calmer cards */
+.panel { background: var(--raised); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.panel__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.panel__head h4 { margin: 0; font: 600 18px/24px var(--font-serif); }
+.qbtn { appearance: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; font: 600 14px/1 var(--font-sans); color: var(--ink-muted); cursor: pointer; display: grid; place-items: center; }
+.qbtn[aria-expanded="true"] { background: var(--select); border-color: var(--select-line); color: var(--on-select); }
+.explain { background: var(--select-soft); border-radius: 10px; padding: 10px 12px; font: 400 13.5px/20px var(--font-sans); color: var(--ink); }
+.explain .sq-ar { font-size: 18px; }
+.explain b { font-weight: 600; }
+.fresh { margin-inline: -8px; padding: 8px; border-radius: 12px; background: var(--select-soft); outline: 1.5px dashed var(--select-line); }
+.fresh .tag { font: 700 11px/14px var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--select-line); }
+.sq-seg.four > button, .sq-seg.three > button { padding: 0 4px; }
+
+/* ------------------------------------------------ Round 2 ------------------------------------------------ */
+h1.roundh { margin: 64px 0 6px; font: 500 46px/1.1 var(--font-serif); letter-spacing: -0.015em; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+h1.roundh small { font: 400 16px/1.4 var(--font-sans); color: var(--ink-muted); letter-spacing: 0; }
+.pagenav { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; }
+.pagenav a { font: 600 14px/20px var(--font-sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+blockquote.said + blockquote.said { margin-top: 10px; }
+.proposal { background: var(--select-soft); border: 1px dashed var(--select-line); border-radius: 14px; padding: 12px 16px; font-size: 14.5px; line-height: 21px; max-width: 80ch; margin: 18px 0 0; }
+.proposal b { font-weight: 700; }
+.extra { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px 30px; }
+.extra ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.extra li { font: 400 14px/20px var(--font-sans); padding-inline-start: 16px; position: relative; }
+.extra li::before { content: ""; position: absolute; inset-inline-start: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+.extra li b { font-weight: 600; }
+.extra q { font-style: italic; quotes: "“" "”"; }
+.cmp.wide { font-size: 13px; line-height: 18px; }
+.cmp.wide th, .cmp.wide td { padding: 10px 8px; }
+.cmp.wide tbody th { width: 11%; }
+@media (max-width: 760px) {
+  .cmp.wide tbody th { width: auto; padding: 10px 14px 4px; border: 0; }
+  .cmp.wide td { border: 0; padding: 5px 14px 5px calc(12em + 24px); font-size: 13.5px; }
+  .cmp.wide td::before { width: 12em; }
+}
+
+/* pills: the current answer, as the app's read-only pill in gold */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.ecard .sq-pill { background: var(--select-soft); height: 32px; font-size: 14px; }
+.ecard .sq-pill .sq-ar { font-size: 18px; }
+
+/* Ideas 5 and 6: an explained card */
+.ecard { background: var(--raised); border: 1px solid var(--line-strong); border-radius: 18px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; }
+.sq-screen:has(.ecard) { gap: 12px; }
+.ecard[data-open] { border: 1.5px solid var(--select-line); }
+.ecard__top { display: flex; align-items: center; gap: 12px; }
+.ecard__n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--select-soft); color: var(--select-line); font: 700 14px/28px var(--font-sans); text-align: center; }
+.ecard[data-open] .ecard__n { background: var(--select); color: var(--on-select); }
+.ecard__t { flex: 1; min-width: 0; }
+.ecard__t b { display: block; font: 600 17px/24px var(--font-sans); }
+.ecard__s { margin: -3px 0 0; font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.ecard__detail { margin: 0; font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.chg { appearance: none; flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink); font: 600 13.5px/1 var(--font-sans); cursor: pointer; }
+.chg .sq-icon { width: 14px; height: 14px; stroke-width: 2.25; }
+.chg.done { background: var(--select); border-color: var(--select-line); color: var(--on-select); }
+.ecard[data-compact] .ecard__s, .ecard[data-compact] .ecard__detail { display: none; }
+
+.ecard__body { display: flex; flex-direction: column; gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.gl { margin: 0; font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.gl .sq-ar { font-size: 17px; line-height: 1.7; color: var(--ink); }
+.vlist { display: flex; flex-direction: column; }
+.vrow { appearance: none; display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 10px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: start; color: var(--ink); cursor: pointer; }
+.vrow:first-child { border-top: 0; padding-top: 2px; }
+.vrow .box { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 6px; border: 1.5px solid var(--line-strong); display: grid; place-items: center; }
+.vrow[aria-pressed="true"] .box { background: var(--select); border-color: var(--select-line); }
+.vrow .box .sq-icon { width: 14px; height: 14px; stroke-width: 3; color: var(--on-select); opacity: 0; }
+.vrow[aria-pressed="true"] .box .sq-icon { opacity: 1; }
+.vrow b { display: flex; align-items: baseline; gap: 8px; font: 600 15px/22px var(--font-sans); }
+.vrow b .sq-ar { font-size: 18px; color: var(--ink-muted); font-weight: 400; }
+.vrow small { display: block; font: 400 13px/20px var(--font-sans); color: var(--ink-muted); }
+.vrow small .sq-ar { font-size: 17px; line-height: 1.7; color: var(--ink); }
+
+/* Idea 6: the starting-point strip */
+.lv3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lv3 button { appearance: none; min-height: 52px; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--raised); color: var(--ink); font: 600 14px/18px var(--font-sans); text-align: start; cursor: pointer; display: flex; align-items: center; }
+.lv3 button[aria-pressed="true"] { background: var(--select); border-color: var(--select-line); color: var(--on-select); }
+.lv3[data-dim] button { opacity: .6; }
+.lvline { margin: 0; font: 500 13.5px/19px var(--font-sans); color: var(--ink); }
+
+/* Idea 7: the wizard */
+.wiz-head { display: flex; align-items: center; gap: 10px; }
+.wiz-head .back { appearance: none; background: none; border: 0; padding: 0 6px 0 0; font: 400 28px/1 var(--font-sans); color: var(--ink-muted); cursor: pointer; }
+.wiz-head .back[data-off] { opacity: .3; }
+.stepbar { flex: 1; display: flex; gap: 4px; }
+.stepbar i { flex: 1; height: 4px; border-radius: 2px; background: var(--fill); display: block; }
+.stepbar i.done { background: var(--select); }
+.stepbar i.now { background: var(--select); box-shadow: 0 0 0 2px var(--select-soft); }
+.stepbar i.gone { background: repeating-linear-gradient(90deg, var(--line-strong) 0 3px, transparent 3px 6px); }
+.wiz-head .of { font: 500 11px/1 var(--font-sans); color: var(--ink-muted); letter-spacing: .04em; white-space: nowrap; }
+.wiz-title { margin: 6px 0 0; font: 500 27px/32px var(--font-serif); letter-spacing: -0.01em; }
+.wiz-why { margin: 0; font: 400 13.5px/20px var(--font-sans); color: var(--ink-muted); }
+.wiz-why .sq-ar { font-size: 17px; color: var(--ink); }
+.wtype { appearance: none; display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: start; padding: 13px 15px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius-md); color: var(--ink); cursor: pointer; }
+.wtype[aria-pressed="true"] { background: var(--select); border-color: var(--select-line); color: var(--on-select); }
+.wtype b { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 600 15.5px/21px var(--font-sans); }
+.wtype b .sq-ar { font-size: 19px; color: var(--ink-muted); font-weight: 400; }
+.wtype[aria-pressed="true"] b .sq-ar, .wtype[aria-pressed="true"] small { color: var(--on-select); }
+.wtype small { font: 400 12.5px/18px var(--font-sans); color: var(--ink-muted); }
+.wfoot { background: var(--raised); box-shadow: var(--shadow-sheet); padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.wfoot .cnt { margin: 0; text-align: center; font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.wfoot .cnt b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.wfoot .btns { display: flex; gap: 10px; }
+.wfoot .btns .sq-btn { flex: 1; min-height: 50px; font-size: 16.5px; border-radius: 14px; }
+.wfoot .btns .sq-btn:first-child:not(:only-child) { flex: 0 0 84px; }
+.sample { border: 1px solid var(--line-strong); border-radius: 20px; overflow: hidden; background: var(--raised); }
+.sample .rib { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); background: var(--select-soft); }
+.sample .rib span { font: 700 10px/14px var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--select-line); }
+.sample .rib button { appearance: none; background: none; border: 0; width: 32px; height: 32px; font: 400 16px/1 var(--font-sans); color: var(--ink-muted); cursor: pointer; }
+.sample .inert { padding: 14px 16px 6px; text-align: center; }
+.sample .inert .word { font-family: var(--font-arabic); font-size: 44px; line-height: 1.7; direction: rtl; }
+.sample .inert .gloss { color: var(--ink-muted); font: italic 400 14px/20px var(--font-serif); }
+.sample .inert .cat { display: inline-block; margin-top: 8px; font: 600 11px/14px var(--font-sans); color: var(--select-line); background: var(--select-soft); padding: 3px 9px; border-radius: 999px; }
+.sample .ask { font: 600 14.5px/20px var(--font-sans); text-align: center; padding: 8px 16px 8px; }
+.sample .box { margin: 0 14px 8px; border: 1px dashed var(--line-strong); border-radius: 14px; padding: 6px; text-align: center; font: 400 24px/1.4 var(--font-arabic); color: var(--ink-faint); }
+.sample .foot { font: 400 11.5px/16px var(--font-sans); color: var(--ink-muted); text-align: center; padding: 0 14px 12px; }
+.cfg { border: 1px solid var(--line-strong); background: var(--raised); border-radius: 14px; overflow: hidden; }
+.cfg > .hd { font: 700 10.5px/14px var(--font-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); padding: 6px 8px 6px 13px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+.cfg .edit { appearance: none; background: none; border: 1px solid var(--line-strong); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: 700 11.5px/1 var(--font-sans); cursor: pointer; text-transform: none; letter-spacing: .02em; }
+.cfg dl { margin: 0; display: grid; grid-template-columns: 58px 1fr; gap: 6px 10px; padding: 11px 13px; align-items: start; }
+.cfg dt { font: 600 11px/22px var(--font-sans); color: var(--ink-muted); text-transform: uppercase; letter-spacing: .05em; }
+.cfg dd { margin: 0; display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.vchip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line-strong); background: var(--fill); border-radius: 999px; padding: 2px 10px; font: 500 12.5px/20px var(--font-sans); }
+.vchip .sq-ar { font-size: 15px; color: var(--ink-muted); }
+.cfg .asks { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border-top: 1px solid var(--line); font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.cfg .asks b { color: var(--ink); font: 700 11px/14px var(--font-sans); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px; }
+.cfg .asks .tick { color: var(--correct); }
+.sq-tabbar { padding-bottom: 20px; }
+
+/* ------------------------------------------------ Round 3 ------------------------------------------------ */
+.sq-screen:has(.rcard) { gap: 12px; }
+.rcard { appearance: none; display: flex; flex-direction: column; gap: 9px; width: 100%; text-align: start; padding: 12px 14px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 18px; color: var(--ink); cursor: pointer; font: inherit; }
+div.rcard { cursor: default; }
+div.rcard[data-open] { border: 1.5px solid var(--select-line); }
+.rcard__top { appearance: none; background: none; border: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--ink); text-align: start; cursor: pointer; font: inherit; }
+.rcard__top b { font: 600 18px/24px var(--font-sans); }
+.rcard__top .sq-icon { width: 20px; height: 20px; color: var(--ink-muted); }
+.rcard__s { display: block; margin: -2px 0 0; font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.rcard .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.rcard .sq-pill { background: var(--select-soft); height: 32px; font-size: 14px; }
+.rcard .sq-pill .sq-ar { font-size: 18px; }
+.rcard__body { display: flex; flex-direction: column; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.qlist { display: flex; flex-direction: column; }
+.qrow { appearance: none; display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 11px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: start; color: var(--ink); cursor: pointer; }
+.qrow:first-child { border-top: 0; padding-top: 2px; }
+.qrow .radio { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; }
+.qrow[aria-pressed="true"] .radio { border-color: var(--select-line); background: radial-gradient(circle, var(--on-select) 0 4px, var(--select) 4.5px); }
+.qrow .qt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.qrow b { display: flex; align-items: baseline; gap: 8px; font: 600 15.5px/22px var(--font-sans); }
+.qrow b .sq-ar { font-size: 18px; color: var(--ink-muted); font-weight: 400; }
+.qrow small { font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+
+/* the Round 3 bar: length left, a larger Start, the count inside it */
+.bar3 { gap: 10px; padding: 12px 16px 14px; }
+.bar3 .bar__go .sq-seg > button { min-height: 40px; padding: 0 15px; font-size: 16px; }
+.bar3 .bigstart { flex: 1; flex-direction: column; gap: 0; min-height: 62px; padding: 0 8px; font-size: 20px; line-height: 1.1; border-radius: 18px; }
+.bigstart .sc { display: block; margin-top: 3px; font: 500 12px/14px var(--font-sans); opacity: .72; font-variant-numeric: tabular-nums; }
+.bar__why { margin: 0; font: 600 13.5px/18px var(--font-sans); color: var(--wrong); }
+.bar__count { margin: 0; text-align: right; font: 500 13px/18px var(--font-sans); color: var(--ink-muted); }
+.bar__count b { color: var(--ink); font-weight: 700; }
+.bar3 .bar__toggle { padding: 2px 0 0; }
+
+/* cropped strips */
+.strip { width: 390px; max-width: 100%; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--ground); overflow: hidden; }
+.strip__body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.strip--bar .strip__body { padding: 0; }
+.strip .bar { box-shadow: none; }
+.strips { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 22px; }
+.strips .ph { gap: 8px; }
+.lgroup { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.lrow { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
+.lrow:first-child { border-top: 0; }
+.lrow b { font: 600 17px/24px var(--font-sans); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lrow[data-new] { background: var(--select-soft); }
+.newtag { font: 700 11px/1 var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--select-line); }
+.lrow .sq-seg > button { min-height: 36px; padding: 0 6px; }
+.audit { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 6px 28px; }
+.audit li { font: 400 13.5px/19px var(--font-sans); padding-inline-start: 16px; position: relative; }
+.audit li::before { content: ""; position: absolute; inset-inline-start: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--correct); }
+.audit li.out::before { background: var(--sign); }
+.audit li q { font-style: italic; quotes: "“" "”"; }
+.build { margin: 10px 0 0; padding-inline-start: 20px; max-width: 90ch; }
+.build li { margin: 7px 0; font-size: 15px; line-height: 22px; }
+.build li b { font-weight: 600; }
+.build ul { margin: 4px 0 0; padding-inline-start: 18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Practice tab: layout ideas, three rounds</h1>
+  <p class="lede">Design mock-ups only; nothing here is built. Each phone is drawn at 390 wide with the app's real tokens, chips and setup bar. Scroll inside a phone to see the part below the fold. Every idea keeps the same choices reachable (question type, verb types, forms, tenses, iʿrāb, voices, length) and keeps the live count and Start on screen.</p>
+  <blockquote class="said">“The Practice tab is really busy. It's hard for someone who's just opening the app to figure out what's going on, what the Practice tab even is, what it means. There are too many options on the page.”</blockquote>
+  <nav class="pagenav"><a href="#round3">Round 3: Idea 5, calmer</a><a href="#round2">Round 2: Ideas 5 to 7</a><a href="#round1">Round 1: Today and Ideas 1 to 4</a></nav>
+</header>
+
+<section id="round3">
+  <h1 class="roundh">Round 3 <small>Idea 5, made calmer</small></h1>
+  <blockquote class="said">Idea 5 is the right idea, but “a little bit too busy… too overstimulating right now… I want to find a balance, making it a little less busy.” Each individual thing doesn’t need an explanation; tell the person about the <em>app</em> (“select this, do that”), not the language.</blockquote>
+  <p class="lede">Two density variants of Idea 5, 5A and 5B, then the bar and setting they share. Quick check of the rules he set, against every string drawn:</p>
+  <ul class="audit">
+    <li><q>Pick how each word is asked.</q> · <q>Tick the verb types and forms to include.</q> · <q>Tick the tenses, voices and iʿrāb to include.</q> (5A): instructions about what to do on the card.</li>
+    <li><q>Tap a card to change it, then Start.</q> (5B): an instruction about the page.</li>
+    <li><q>You see a word — name its form, tense, iʿrāb, voice and doer.</q> (5A, selected type only): an app fact, what the app will ask. It uses grammar words, but it describes the question, not the grammar.</li>
+    <li><q>Hamzated and lafīf verbs arrive in a later version.</q>: an app fact, shown in the open Verbs card.</li>
+    <li><q>Tick muḍāriʿ to choose iʿrāb.</q>: an app instruction, shown only while the iʿrāb row is absent.</li>
+    <li><q>Nothing — widen the selection</q> and <q>≈ 1,400 words</q>: app facts in the bar.</li>
+    <li class="out">Removed: every gloss on verb types, tense, iʿrāb, voice and form; “Form I is the plain three-letter verb…”; “2 of 9 charts in scope”; the “Change” button text; the number badges.</li>
+  </ul>
+  <div id="ideas3"></div>
+  <section id="r3shared"></section>
+
+  <h2 id="r3num"><span class="n">Numbers</span>5A and 5B beside Round 2’s Idea 5</h2>
+  <div class="tablewrap" id="r3cmp"></div>
+  <p class="foot">Measured from the drawn first screens as before. The reduction is in words (and one fewer control: the summary toggle is off by default and the length row has three options, not four). Pill count does not change: the answers are still shown.</p>
+
+  <h2 id="r3count"><span class="n">Decision</span>Where the live count went</h2>
+  <p class="lede" style="color:var(--ink)">I put it <b>inside the Start button</b>, as a small muted second line (“Start” over “≈ 1,400 words”). The count is a consequence of the choices on the page and a promise of what Start will draw from, so it belongs on the button the finger is already going to; it also makes Start taller and bigger without adding a row to the bar. The alternative is a small right-aligned line above the length row, drawn in the strips. It reads as a caption and keeps the Start label clean, but it brings back a line of text above the controls, which is the thing he asked to lose. When the summary setting is on, the count lives in the summary line instead and Start goes back to a single label, so the number never shows twice.</p>
+
+  <h2 id="r3lose"><span class="n">Trade-off</span>What each loses</h2>
+  <div class="detail" style="margin-top:12px">
+    <div><h3>5A</h3><ul>
+      <li>All per-term help, as asked; a newcomer gets only the instruction line on each card.</li>
+      <li>“Parse the word” is described only inside its open card.</li>
+      <li>The chart count (“2 of 9”) has gone from the cards; it lives only in the live word count.</li>
+    </ul></div>
+    <div><h3>5B</h3><ul>
+      <li>Everything 5A loses, plus the card-specific line: “Which charts” is only a title until you open it.</li>
+      <li>The question-type description is dropped, so Practice never says what “Parse the word” is.</li>
+      <li>Its one line says how to use the page but not what the cards are for.</li>
+    </ul></div>
+  </div>
+
+  <h2 id="r3rec"><span class="n">Recommendation</span>5A or 5B</h2>
+  <p class="lede" style="color:var(--ink)"><b>I would build 5A.</b> His own rule is “tell them things about the app: select this, do that”, and 5A does that per card, in words specific to the card, at a cost of about twenty words and a muted line each. 5B is calmer, but its single line is generic (the chevron already says a card can be opened), and it drops the only sentence that says what Parse the word asks. If 5A still reads as busy once it is on a phone, the cheapest step toward 5B is to keep 5A and delete the card-2 and card-3 lines, leaving only the question-type line; that is a copy change, not a layout change.</p>
+
+  <h2 id="r3build"><span class="n">What gets built</span>A list a developer could work from</h2>
+  <ol class="build">
+    <li><b>Layout (left open until he picks 5A or 5B).</b> Replace Practice’s four sections with three one-at-a-time cards (question type · verbs and forms · tense, iʿrāb and voice). Whole card is the button; chevron down/up; the open card shows labelled chip groups only. 5A adds one instruction line per collapsed card and the selected type’s description in the open question-type card; 5B adds a single line under the title. Cards still only edit the draft; nothing builds a plan.</li>
+    <li><b>The bar.</b> Remove the collapsed summary line and chevron from the default bar. Row: length (5 · 15 · ∞) on the left, a larger Start taking the rest. The count shows inside Start as a second line. When the setup gives no question the “Nothing — widen the selection” line stays visible above the row with the setting off, and Start is disabled.</li>
+    <li><b>New setting.</b> A user setting, proposed label <b>“Show what a setup asks”</b>, Off · On, <b>default off</b>, in More → Study after “Ask the doer by”, in the existing segmented-row style. On: the bar shows today’s summary line and chevron above the same length-and-Start row, and Start goes back to a single label (the count moves into the summary line).</li>
+    <li><b>Quiz length 5 · 15 · ∞.</b> The Practice bar takes its options from <code>QuizLengthChoice</code>, which also drives the “Default quiz length” setting on More. That setting offers 5 · 10 · 20 · ∞ today and defaults to 10, so it must change with the bar. <b>He has to say the new default: 5 or 15.</b> Any saved value of 10 or 20 needs mapping to one of the new options.</li>
+    <li><b>Arabic on Iʿrāb and Voice chips in Practice.</b> The app already has the terms: <code>Mood.term</code> marfūʿ مَرْفُوع · manṣūb مَنْصُوب · majzūm مَجْزُوم and <code>Voice.term</code> maʿrūf مَعْرُوف · majhūl مَجْهُول (in <code>Glossary/Terms.swift</code>); Practice’s chart scope currently passes only the Arabic of the tense chips. The prototype’s glossary spells the active voice مَعْلُوم; the app uses مَعْرُوف, which is what is drawn. <b>Open question:</b> Tables’ voice and iʿrāb rows and Stats’ voice and iʿrāb bars also show Latin only; they should probably follow so one term looks the same on every screen, but that is his call.</li>
+  </ol>
+</section>
+
+<section id="round2">
+  <h1 class="roundh">Round 2 <small>from the owner’s feedback on Round 1</small></h1>
+  <blockquote class="said">“Easy to understand, plain English — the first three starting options” (Idea 3). He likes Idea 2 and sees 2 and 4 as similar, but its collapsed state “doesn’t look that good, doesn’t look appealing — if someone doesn’t take the time to understand, they’d think this is kind of useless.” He wants “a slight explanation of things along with the options to check off”, like today’s question-type cards, “so people have a bit more to go by”, and the wizard from the web prototype drawn, “to compare everything”.</blockquote>
+  <p class="lede">Three new options: Idea 5 puts Idea 2’s rows into explained cards; Idea 6 puts Idea 3’s starting points on top of them; Idea 7 is the prototype’s wizard, redrawn. The table and recommendation at the end of this round cover all of Today and Ideas 1 to 7.</p>
+  <div id="ideas2"></div>
+  <h2 id="compare2"><span class="n">Compare</span>All seven side by side</h2>
+  <div class="tablewrap" id="cmp2"></div>
+  <p class="foot">Controls, words and page length are measured from the drawn first screens (the scroll area plus the pinned bar, not the tab bar). For the wizard they are page 1, with the five-page total beside them. Bar counts other than the default ≈ 1,400 words are illustrative. “Taps to Start” assumes the default setup is selected when the tab opens; the app’s real first-open setup is Forms I, II and X.</p>
+  <h2 id="rec2"><span class="n">Recommendation</span>What I would build now</h2>
+  <div id="recbox2"></div>
+</section>
+
+<section id="round1">
+  <h1 class="roundh">Round 1 <small>unchanged</small></h1>
+  <h2 id="today"><span class="n">Today</span>The page as it ships</h2>
+  <p class="lede">A faithful redraw of the screen in the app (the first-open setup: Parse the word, Sound, Forms I, II and X, māḍī and muḍāriʿ, marfūʿ, maʿrūf). Everything is on one scroll.</p>
+  <div class="row" id="today-row"></div>
+
+  <main id="ideas"></main>
+
+  <section id="compare">
+  <h2><span class="n">Compare</span>The five side by side</h2>
+  <div class="tablewrap" id="cmp"></div>
+  <p class="foot">Controls, explanatory words and page length are measured from the drawn first screens (everything in the scroll area plus the pinned bar, not the tab bar). Word counts on the bar for anything other than the default (≈ 1,400 words, the real figure for the first-open setup) are illustrative, not engine counts. The app's real first-open setup ticks Forms I, II and X, so the mocks show that; Idea 3's “Just starting” is Form I alone, as the brief asks, which would change the first-open default.</p>
+  <h2 id="rec"><span class="n">Recommendation</span>What I would build</h2>
+  <div id="recbox"></div>
+  </section>
+</section>
+
+<script>
+/* ---------- tiny kit: every mock is built from these ---------- */
+const ICONS = {
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  up: '<path d="M6 14.5l6-6 6 6"/>', down: '<path d="M6 9.5l6 6 6-6"/>', right: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>',
+  home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/>',
+  practice: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  tables: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 11h16M12 5v14"/>',
+  more: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>'
+};
+const icon = (n) => `<svg class="sq-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const ar = (s) => `<bdi class="sq-ar" lang="ar">${s}</bdi>`;
+const ex = (s, tag = 'p', cls = '') => `<${tag} class="${cls}" data-explain>${s}</${tag}>`;   // explanatory text, counted
+
+const VERB_TYPES = [['Sound', 'سَالِم'], ['Doubled', 'مُضَاعَف'], ['Assimilated', 'مِثَال'], ['Hollow', 'أَجْوَف'], ['Defective', 'نَاقِص']];
+const FORMS = [['I', 'مُجَرَّد'], ['II', 'فَعَّلَ'], ['III', 'فَاعَلَ'], ['IV', 'أَفْعَلَ'], ['V', 'تَفَعَّلَ'], ['VI', 'تَفَاعَلَ'], ['VII', 'اِنْفَعَلَ'], ['VIII', 'اِفْتَعَلَ'], ['X', 'اِسْتَفْعَلَ']];
+const TENSES = [['māḍī', 'مَاضٍ'], ['muḍāriʿ', 'مُضَارِع'], ['amr', 'أَمْر']];
+const MOODS = ['marfūʿ', 'manṣūb', 'majzūm'];
+const VOICES = ['maʿrūf', 'majhūl'];
+const QUIZ_TYPES = [
+  ['Parse the word', 'تَحْلِيل صَرْفِي', 'You see a word — name its form, tense, iʿrāb, voice and doer.'],
+  ['Write the word', 'صِيَاغَة', "You're given the grammar — type the Arabic."],
+  ['Derived nouns', 'المُشْتَقَّات', 'From a verb, pick its ism fāʿil, ism mafʿūl or maṣdar.'],
+  ['Match the meaning', 'مِنَ المَعْنَى', 'You read an English meaning — choose the Arabic word that says it.']];
+const HINT_LATER = 'Hamzated and lafīf verbs arrive in a later version.';
+const DEFAULT = { type: 0, verbs: ['Sound'], forms: ['I', 'II', 'X'], tenses: ['māḍī', 'muḍāriʿ'], moods: ['marfūʿ'], voices: ['maʿrūf'] };
+
+const chip = (en, a, on, o = {}) => `<button class="sq-chip" aria-pressed="${!!on}"${o.disabled ? ' disabled' : ''}>${o.num ? `<span class="sq-chip__num">${en}</span>` : `<span class="sq-chip__en">${en}</span>`}${a ? `<bdi class="sq-ar sq-chip__ar" lang="ar">${a}</bdi>` : ''}</button>`;
+const verbChips = (sel) => `<div class="sq-chips">${VERB_TYPES.map(([e, a]) => chip(e, a, sel.includes(e))).join('')}</div>`;
+const formChips = (sel) => `<div class="sq-chips">${FORMS.map(([e, a]) => chip(e, a, sel.includes(e), { num: true })).join('')}</div>`;
+const tenseChips = (sel) => `<div class="sq-chips">${TENSES.map(([e, a]) => chip(e, a, sel.includes(e))).join('')}</div>`;
+const moodChips = (sel, disabled) => `<div class="sq-chips">${MOODS.map((e) => chip(e, '', sel.includes(e), { disabled })).join('')}</div>`;
+const voiceChips = (sel) => `<div class="sq-chips">${VOICES.map((e) => chip(e, '', sel.includes(e))).join('')}</div>`;
+const seg = (labels, on, cls = '') => `<div class="sq-seg ${cls}">${labels.map((l, i) => `<button aria-pressed="${i === on}">${l}</button>`).join('')}</div>`;
+
+/* the 3 x 3 chart map: rows muḍāriʿ maʿrūf, muḍāriʿ majhūl, then māḍī maʿrūf / māḍī majhūl / amr */
+const cmap = (s) => {
+  const mud = (v) => MOODS.map((m) => s.tenses.includes('muḍāriʿ') && s.voices.includes(v) && s.moods.includes(m));
+  const cells = [...mud('maʿrūf'), ...mud('majhūl'),
+    s.tenses.includes('māḍī') && s.voices.includes('maʿrūf'), s.tenses.includes('māḍī') && s.voices.includes('majhūl'), s.tenses.includes('amr')];
+  return `<div class="cmap" aria-hidden="true">${cells.map((c) => `<i${c ? ' data-on' : ''}></i>`).join('')}</div>`;
+};
+const chartsIn = (s) => (s.tenses.includes('māḍī') ? s.voices.length : 0) + (s.tenses.includes('muḍāriʿ') ? s.voices.length * s.moods.length : 0) + (s.tenses.includes('amr') ? 1 : 0);
+
+/* the chart scope as Today draws it (axis groups, iʿrāb indented under the tense, map + count) */
+const scopeToday = (s) => `<div class="sq-scope" data-sec>
+  <div class="sq-scope__group"><p class="sq-label">Tense</p>${tenseChips(s.tenses)}</div>
+  <div class="sq-scope__group sq-scope__group--under"><div class="scope-lab"><p class="sq-label">Iʿrāb</p>${ex(s.tenses.includes('muḍāriʿ') ? 'of the muḍāriʿ' : 'needs the muḍāriʿ', 'span', 'scope-note')}</div>${moodChips(s.moods, !s.tenses.includes('muḍāriʿ'))}</div>
+  <div class="sq-scope__group"><p class="sq-label">Voice</p>${voiceChips(s.voices)}</div>
+  <div class="scopecount">${cmap(s)}<p class="sq-scope__count" data-explain>${chartsIn(s)} of 9 <small>charts in scope</small></p></div>
+</div>`;
+
+const BAR_LINE = 'Form · Tense · Doer · 2 not asked';
+const bar = (count = '≈ 1,400', unit = 'words', len = 1) => `<div class="sq-dock"><div class="bar">
+  <button class="bar__toggle" aria-expanded="false"><span class="bar__txt"><b>${count} ${unit}</b> · ${BAR_LINE}</span>${icon('up')}</button>
+  <div class="bar__go"><div class="sq-seg sq-seg--sm">${['5', '10', '20', '∞'].map((l, i) => `<button aria-pressed="${i === len}">${l}</button>`).join('')}</div><button class="sq-btn sq-btn--primary">Start</button></div></div></div>`;
+const tabbar = `<nav class="sq-tabbar" aria-label="Tabs">${[['home', 'Home'], ['practice', 'Practice'], ['tables', 'Tables'], ['more', 'More']].map(([i, l]) => `<a class="sq-tab"${l === 'Practice' ? ' aria-current="page"' : ''}>${icon(i)}${l}</a>`).join('')}</nav>`;
+
+/* a phone. screen = html, scroll = px to pre-scroll, overlay = html over the whole phone, first = measured for the numbers */
+const phone = ({ id, n, name, screen, count, unit, len, scroll = 0, scrollTo = '', overlay = '', note = '', first = false, noBar = false, dockHtml = '', wiz = false }) => `
+<figure class="ph" style="margin:0" ${first ? `data-first="${id.split('-')[0]}"` : ''}${wiz ? ' data-wiz' : ''}>
+  <p class="ph-cap"><i>${n}</i>${name}</p>
+  <div class="sq-phone" id="${id}" data-scroll="${scroll}" data-scroll-to="${scrollTo}">
+    <div class="sq-status"><span>9:41</span><i></i></div>
+    <div class="sq-screen">${screen}</div>
+    ${dockHtml || (noBar ? '' : bar(count, unit, len))}${tabbar}${overlay}
+  </div>
+  <p class="ph-meta" data-meta="${id}">${note}</p>
+</figure>`;
+
+const title = '<h1 class="sq-title">Practice</h1>';
+
+/* ---------- Today ---------- */
+const todayScreen = (s = DEFAULT) => `${title}
+  <div class="sq-section" data-sec><p class="sq-label">What kind of question</p><div class="types">${QUIZ_TYPES.map(([e, a, d], i) => `<button class="type" aria-pressed="${i === s.type}"><b><span>${e}</span>${ar(a)}</b>${ex(d, 'small')}</button>`).join('')}</div></div>
+  <div class="sq-section" data-sec><p class="sq-label">Verb type</p>${verbChips(s.verbs)}${ex(HINT_LATER, 'p', 'sq-hint')}</div>
+  <div class="sq-section" data-sec><p class="sq-label">Form</p>${formChips(s.forms)}</div>
+  ${scopeToday(s)}`;
+
+/* ---------- Idea 1: a sentence you fill in ---------- */
+const blank = (t, active) => `<span role="button" tabindex="0" class="blank"${active ? ' data-active' : ''}>${t}</span>\u2060`;
+const sentence = (o) => `<div class="sentence" data-sec>Quiz me on ${blank(o.type, o.active === 'type')} from ${blank(o.verbs, o.active === 'verbs')} in ${blank(o.forms, o.active === 'forms')}, in the ${blank(o.tenses, o.active === 'tenses')}, in ${blank(o.voices, o.active === 'voices')}.</div>`;
+const explainer = `<div class="callout"><span data-explain>Build your own quiz. Change any gold word.</span><button aria-label="Dismiss">${icon('x')}</button></div>`;
+const s1rest = { type: 'parsing words', verbs: 'sound verbs', forms: 'Forms I, II and X', tenses: 'past and present (marfūʿ)', voices: 'the active voice' };
+const s1wide = { type: 'parsing words', verbs: 'sound and hollow verbs', forms: 'Forms I–III', tenses: 'past, present (all three moods) and command', voices: 'both voices' };
+const idea1Screen = (o) => `${title}${explainer}${sentence(o)}${ex(QUIZ_TYPES[0][2], 'p', 'sentence-sub')}`;
+const sheet1 = `<div class="scrim"></div><div class="sheetpos"><div class="sq-sheet">
+  <div class="sq-sheet__grab"></div>
+  <div class="sheet-h"><h4>Which verbs?</h4><button class="sq-btn sq-btn--quiet sq-btn--small">Done</button></div>
+  ${verbChips(['Sound'])}
+  ${ex(`<b>Sound</b> — no weak or doubled letter, like ${ar('كَتَبَ')}.`, 'p', 'sheet-explain')}
+  ${ex(HINT_LATER, 'p', 'sq-hint')}
+</div></div>`;
+
+/* ---------- Idea 2: three questions ---------- */
+const acc = (n, q, a, body, meta = '') => `<div class="acc"${body ? ' data-open' : ''} data-sec><button class="acc__head" aria-expanded="${!!body}"><span class="acc__n">${n}</span><span class="acc__txt"><span class="acc__q">${q}</span><span class="acc__a">${a}</span>${meta ? `<span class="acc__q">${meta}</span>` : ''}</span>${icon(body ? 'up' : 'down')}</button>${body ? `<div class="acc__body">${body}</div>` : ''}</div>`;
+const A1 = (o) => acc(1, 'What kind of question?', 'Parse the word', o);
+const A2 = (o) => acc(2, 'Which verbs?', 'Sound · Forms I, II, X', o);
+const A3 = (o) => acc(3, 'Which charts?', 'Past, present · active', o, '2 of 9 charts');
+const intro2 = ex('Three questions, then Start.', 'p', 'intro');
+const body2 = `<div class="sq-section"><p class="sq-label">Verb type</p>${verbChips(DEFAULT.verbs)}${ex(HINT_LATER, 'p', 'sq-hint')}</div><div class="sq-section"><p class="sq-label">Form</p>${formChips(DEFAULT.forms)}</div>`;
+const body3 = `<div class="sq-scope" style="gap:14px">
+  <div class="sq-scope__group"><p class="sq-label">Tense</p>${tenseChips(DEFAULT.tenses)}</div>
+  <div class="sq-scope__group sq-scope__group--under"><div class="scope-lab"><p class="sq-label">Iʿrāb</p>${ex('of the muḍāriʿ', 'span', 'scope-note')}</div>${moodChips(DEFAULT.moods)}</div>
+  <div class="sq-scope__group"><p class="sq-label">Voice</p>${voiceChips(DEFAULT.voices)}</div>
+  <div class="scopecount">${cmap(DEFAULT)}<p class="sq-scope__count" data-explain>2 of 9 <small>charts in scope</small></p></div></div>`;
+
+/* ---------- Idea 3: start simple, go further ---------- */
+const LEVELS = [
+  ['Just starting', 'Sound verbs, Form I, past and present, active voice.'],
+  ['Getting comfortable', 'Adds doubled and hollow verbs, Forms II–IV, the command, and manṣūb and majzūm.'],
+  ['Everything', 'All verb types, all forms, every tense and iʿrāb, both voices.']];
+const levels = (on, dim) => `<div class="sq-section" data-sec>
+  <div class="lvlhead"><p class="sq-label big">Where are you?</p>${on < 0 ? '<span class="badge" data-custom>Custom</span>' : ''}</div>
+  ${on >= 0 ? ex('Pick one — it fills in the setup for you.', 'p', 'sq-hint') : ex('Your changes no longer match a level.', 'p', 'sq-hint')}
+  <div style="display:flex;flex-direction:column;gap:8px">${LEVELS.map(([n, d], i) => `<button class="lvl" aria-pressed="${i === on}"${dim ? ' data-dim' : ''}><b><span>${n}</span>${i === on ? icon('check') : ''}</b>${ex(d, 'small')}</button>`).join('')}</div></div>`;
+const levelsCompact = (on) => `<div class="sq-section" data-sec><div class="lvlhead"><p class="sq-label big">Level</p>${on < 0 ? '<span class="badge" data-custom>Custom</span>' : ''}</div>${seg(['Just starting', 'Comfortable', 'Everything'], on, 'three')}</div>`;
+const typeSeg = `<div class="sq-section" data-sec><p class="sq-label">Question type</p>${seg(['Parse', 'Write', 'Derived', 'Meaning'], 0, 'four')}</div>`;
+const more = (open) => `<div data-sec><button class="more" aria-expanded="${open}"><span>Customise<small>Verb types, forms, tenses, voices</small></span>${icon(open ? 'up' : 'down')}</button></div>`;
+const detail3 = (s) => `<div class="detailsec"><div class="sq-section"><p class="sq-label">Verb type</p>${verbChips(s.verbs)}${ex(HINT_LATER, 'p', 'sq-hint')}</div><div class="sq-section"><p class="sq-label">Form</p>${formChips(s.forms)}</div>${scopeToday(s)}</div>`;
+const JUST = { verbs: ['Sound'], forms: ['I'], tenses: ['māḍī', 'muḍāriʿ'], moods: ['marfūʿ'], voices: ['maʿrūf'] };
+const CUSTOM = { ...JUST, verbs: ['Sound', 'Hollow'] };
+
+/* ---------- Idea 4: same page, calmer ---------- */
+const panel = (name, q, inner, help) => `<div class="panel" data-sec><div class="panel__head"><h4>${name}</h4><button class="qbtn" aria-label="What is this?" aria-expanded="${!!help}">?</button></div>${help ? `<div class="explain" data-explain>${help}</div>` : ''}${inner}</div>`;
+const HELP_VERBS = `<b>Verb type</b> is what kind of root the verb has — whether it has a weak letter or a doubled one, like ${ar('كَتَبَ')} (sound) or ${ar('قَالَ')} (hollow). <b>Form</b> is the pattern it is built on: Form I is the plain three-letter verb, and each higher form adds letters and a meaning. Tick as many as you like.`;
+const verbsInner = (s) => `<div class="sq-section"><p class="sq-label">Type</p>${verbChips(s.verbs)}</div><div class="sq-section"><p class="sq-label">Form</p>${formChips(s.forms)}</div>${ex(HINT_LATER, 'p', 'sq-hint')}`;
+const chartsInner = (s, fresh) => `<div class="sq-scope" style="gap:14px">
+  <div class="sq-scope__group"><p class="sq-label">Tense</p>${tenseChips(s.tenses)}</div>
+  ${s.tenses.includes('muḍāriʿ') ? `<div class="sq-scope__group sq-scope__group--under${fresh ? ' fresh' : ''}">${fresh ? '<span class="tag">Just appeared</span>' : ''}<p class="sq-label">Iʿrāb</p>${moodChips(s.moods)}</div>` : ''}
+  <div class="sq-scope__group"><p class="sq-label">Voice</p>${voiceChips(s.voices)}</div>
+  <p class="sq-scope__count" data-explain>${chartsIn(s)} of 9 <small>charts in scope</small></p></div>`;
+const idea4Screen = (o = {}) => `${title}${ex('Choose what to be quizzed on, then Start.', 'p', 'intro')}
+  <div class="sq-section" data-sec>${seg(['Parse', 'Write', 'Derived', 'Meaning'], 0, 'four')}${ex(QUIZ_TYPES[0][2], 'p', 'sq-hint')}</div>
+  ${panel('Verbs', 'v', verbsInner(DEFAULT), o.helpVerbs ? HELP_VERBS : '')}
+  ${panel('Charts', 'c', chartsInner(o.charts || DEFAULT, o.fresh), '')}`;
+
+/* ---------- compose the page ---------- */
+const stat = (key, label, sub = '') => `<div class="stat"><b data-stat="${key}">–</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+const statsRow = (k) => `<div class="stats">${stat(k + ':sec', 'sections visible without scrolling', '')}${stat(k + ':taps', 'tappable controls on the page', '')}${stat(k + ':words', 'words of explanatory text', '')}</div>`;
+const lst = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+
+const IDEAS = [
+  {
+    id: 'idea1', n: 'Idea 1', name: 'A sentence you fill in',
+    pitch: 'The whole setup reads as one plain English sentence; every gold word opens a small sheet with just that one choice and a line saying what it means.',
+    phones: [
+      phone({ id: 'idea1-a', n: 1, name: 'At rest', first: true, screen: idea1Screen({ ...s1rest }) }),
+      phone({ id: 'idea1-b', n: 2, name: '“sound verbs” tapped', screen: idea1Screen({ ...s1rest, active: 'verbs' }), overlay: sheet1 }),
+      phone({ id: 'idea1-c', n: 3, name: 'A wider selection', screen: idea1Screen({ ...s1wide }), count: '≈ 7,900', note: 'Count is illustrative.' })],
+    changes: ['Sections become five blanks in one sentence; each blank opens a one-choice sheet', 'A first-time line explains the sentence and can be dismissed', 'The question-type description shows under the sentence for the chosen type only', 'Iʿrāb moves inside the tense blank’s sheet, shown in the sentence as “(marfūʿ)”'],
+    stays: ['Every draft choice and its toggle; the sheets reuse today’s chip rows', 'The pinned bar: count, what is asked, length, Start', 'Derived nouns drop the tense and voice clauses, as today the chart scope hides'],
+    pros: ['Reads as English: a newcomer sees what the quiz will be without learning any layout', 'Each choice gets room for a one-line explanation, where the jargon (sound, hollow, iʿrāb) can be unpacked', 'Smallest first screen of the five'],
+    cons: ['Large build: sentence wording for every combination (plurals, “and”, “all three moods”, the amr having no voice, Derived nouns having no tense)', 'Changing one thing is three taps (blank, chip, Done), and the long sentence reads clumsily', 'The middle of the screen is empty at rest, and a blank is not obviously tappable the first time']
+  },
+  {
+    id: 'idea2', n: 'Idea 2', name: 'Three questions, then start',
+    pitch: 'Today’s sections become three one-line rows that each show their current answer; only the row you open shows its chips.',
+    phones: [
+      phone({ id: 'idea2-a', n: 1, name: 'All collapsed', first: true, screen: `${title}${intro2}${A1()}${A2()}${A3()}` }),
+      phone({ id: 'idea2-b', n: 2, name: 'Row 2 open', screen: `${title}${intro2}${A1()}${A2(body2)}${A3()}` }),
+      phone({ id: 'idea2-c', n: 3, name: 'Row 3 open', screen: `${title}${intro2}${A1()}${A2()}${A3(body3)}` })],
+    changes: ['Verb type and Form share one row (“Which verbs?”); tense, iʿrāb and voice share another', 'One row open at a time; the summary of each row is the current answer', 'An intro line says what the page is'],
+    stays: ['The section views themselves: the chips, notes and chart count render unchanged inside the rows', 'The pinned bar, length row and Start', 'The question-type cards, now inside row 1'],
+    pros: ['The whole setup is readable at a glance, in three lines', 'Never more than one group of chips at a time, so the page cannot get busy', 'Low risk: the existing sections drop into the rows'],
+    cons: ['Summaries are compressed (“Past, present · active”); they tell you the answer, not what the question means', 'Row 2 is the longest block on any idea (verb types and all nine forms together) and scrolls', 'Nothing in the closed state says what a form or a chart is']
+  },
+  {
+    id: 'idea3', n: 'Idea 3', name: 'Start simple, go further',
+    pitch: 'A learner-sized choice first: pick a level and the whole setup is filled in; the detailed controls wait behind “Customise”.',
+    phones: [
+      phone({ id: 'idea3-a', n: 1, name: 'Level picker, “Just starting”', first: true, count: '≈ 600', screen: `${title}${levels(0)}${typeSeg}${more(false)}`, note: 'Count is illustrative.' }),
+      phone({ id: 'idea3-b', n: 2, name: '“Customise” open', count: '≈ 600', screen: `${title}${levelsCompact(0)}${typeSeg}${more(true)}${detail3(JUST)}`, note: 'The ticks are the level’s choices. Count is illustrative.' }),
+      phone({ id: 'idea3-c', n: 3, name: 'Hollow added: the level reads “Custom”', count: '≈ 1,100', screen: `${title}${levelsCompact(-1)}${typeSeg}${more(true)}${detail3(CUSTOM)}`, note: 'Hollow ticked by hand. Count is illustrative.' })],
+    changes: ['A level picker is the first thing on the page, three plain-language options', 'The detailed sections are hidden behind “Customise” and open with the level’s choices ticked', 'Quiz type becomes a compact four-segment row; with Customise open the level cards fold into one row so the detail starts higher', 'Touching any chip sets the level to “Custom”'],
+    stays: ['Every detailed control, exactly as today, one tap deeper', 'The pinned bar and Start', 'The draft: a level is only a way to fill it'],
+    pros: ['The first question is one a learner can answer without knowing any grammar words', 'One tap to a sensible quiz; the first screen has under half of today’s controls and fits without scrolling', 'Gives the tab a clear purpose: it fits what you can do now'],
+    cons: ['Needs a product decision on what each level contains, and that content has to be maintained; it overlaps Home’s preset drills', '“Custom” needs a comparison of the draft against each level, a new state to get right', 'Customise open is as busy as today; and Form I alone is not today’s first-open default (I, II, X)']
+  },
+  {
+    id: 'idea4', n: 'Idea 4', name: 'Same page, calmer',
+    pitch: 'No new structure: quiz type shrinks to one segmented row, verbs and charts each get one card, and what does not apply is hidden rather than greyed.',
+    phones: [
+      phone({ id: 'idea4-a', n: 1, name: 'The calmer page', first: true, screen: idea4Screen() }),
+      phone({ id: 'idea4-b', n: 2, name: '“?” open on Verbs', screen: idea4Screen({ helpVerbs: true }) }),
+      phone({ id: 'idea4-c', n: 3, name: 'Muḍāriʿ ticked: iʿrāb appears', scrollTo: '.panel:last-child', screen: idea4Screen({ fresh: true }), count: '≈ 1,400', note: 'Scrolled to the Charts card. Before the tap (māḍī only) the Iʿrāb group was not on the page.' })],
+    changes: ['Four quiz-type cards become a segmented row with one line for the chosen type', 'Verb type and Form share a Verbs card; Tense, Iʿrāb and Voice share a Charts card', 'Iʿrāb is hidden until the muḍāriʿ is ticked; the 3 × 3 map becomes “2 of 9 charts”', 'Each card has a “?” that opens a one-paragraph explanation; a one-line intro sits under the title'],
+    stays: ['One scrolling page, same order, same chips (Form chips still carry their Arabic patterns)', 'The pinned bar, length row and Start', 'The draft and every toggle'],
+    pros: ['Smallest build: restyling and hiding, no new navigation or state', 'Nothing to relearn; a returning student sees the same page, quieter', 'The “disabled with a note” states disappear'],
+    cons: ['Still a scrolling page of a couple dozen controls; Form chips with their Arabic are the bulk and are untouched', 'Explanations sit behind a “?”, so a newcomer who does not tap learns nothing new', 'Does not say what the tab is for beyond the intro line']
+  }
+];
+
+const idea = (d) => `<section id="${d.id}">
+  <h2><span class="n">${d.n}</span>${d.name}</h2>
+  <p class="pitch">${d.pitch}</p>
+  <div class="row">${d.phones.join('')}</div>
+  ${d.extra || ''}
+  <div class="detail">
+    <div><h3>What changes</h3>${lst(d.changes)}<h3 style="margin-top:16px">What stays</h3>${lst(d.stays)}</div>
+    <div><h3>First screen, measured</h3>${statsRow(d.id)}<p class="ph-meta" style="margin-top:10px" data-len="${d.id}"></p></div>
+    <div class="pro"><h3>Pros</h3>${lst(d.pros)}</div>
+    <div class="con"><h3>Cons</h3>${lst(d.cons)}</div>
+  </div>
+</section>`;
+
+document.getElementById('ideas').innerHTML = IDEAS.map(idea).join('');
+document.getElementById('today-row').innerHTML = phone({ id: 'today-a', n: 'Today', name: 'The Practice tab', first: true, screen: todayScreen() }) + `
+<div class="side">
+  ${statsRow('today')}
+  <p class="ph-meta" data-len="today"></p>
+  <div class="callout-box"><b>Why it feels busy.</b> The first screen carries two full sections (four cards with a sentence each, then five verb-type chips) and the third is cut off. The chart scope is below the fold and is the densest part: three axes, a note on two of them, and a 3 × 3 map. The page never says what it is for, and each section is jargon before a newcomer has met the words.</div>
+  <div class="callout-box"><b>How the numbers are counted.</b> Taps: 4 question cards + 5 verb types + 9 forms + 3 tenses + 3 iʿrāb + 2 voices + 4 lengths + Start + the bar’s toggle. Words: card descriptions, notes, hints and the chart count line, not labels or chips.</div>
+</div>`;
+
+/* ---------- comparison + recommendation (static text; numbers filled in by measure()) ---------- */
+const cell = (l, h) => `<td data-label="${l}">${h}</td>`;
+const ROWS = [
+  ['Controls on first screen', (k) => `<b data-stat="${k}:taps">–</b>`],
+  ['Taps from opening the tab to Start (default setup)', () => '<b>1</b><small>Start is already lit</small>'],
+  ['Taps to add hollow verbs', ['<b>1</b><small>chip is on the first screen</small>', '<b>3</b><small>blank, Hollow, Done</small>', '<b>2</b><small>open row 2, Hollow</small>', '<b>2</b><small>Customise, Hollow; level flips to Custom</small>', '<b>1</b><small>chip is on the first screen</small>']],
+  ['Can a newcomer tell what the page is for?', ['Poorly: a wall of grammar words, no sentence that says what Practice is', 'Best: it reads as “quiz me on…” in English', 'Fairly: an intro line and three plain questions; the jargon is one tap away', 'Well, for a learner: “where are you?” is answerable; “Parse” is still unexplained', 'Somewhat: intro line and a “?”, but still a long form']],
+  ['Words of explanatory text', (k) => `<b data-stat="${k}:words">–</b>`],
+  ['Page length (screens)', (k) => `<b data-len-n="${k}">–</b>`],
+  ['Build work', ['–', '<b>Large</b><small>sentence wording for every combination, six sheets</small>', '<b>Medium</b><small>accordion shell and summary lines; sections reused</small>', '<b>Medium</b><small>level content, Custom detection, one new section</small>', '<b>Small</b><small>restyle, hide, add “?” copy</small>']]
+];
+const KEYS = ['today', 'idea1', 'idea2', 'idea3', 'idea4'];
+document.getElementById('cmp').innerHTML = `<table class="cmp"><thead><tr><th></th><th>Today</th><th>1 · Sentence</th><th>2 · Three questions</th><th>3 · Levels</th><th>4 · Calmer</th></tr></thead><tbody>${ROWS.map(([l, f]) => `<tr><th scope="row">${l}</th>${KEYS.map((k, i) => cell(['Today', '1 · Sentence', '2 · Three questions', '3 · Levels', '4 · Calmer'][i], typeof f === 'function' ? f(k) : f[i])).join('')}</tr>`).join('')}</tbody></table>`;
+
+document.getElementById('recbox').innerHTML = `
+<p class="lede" style="color:var(--ink)"><b>Build Idea 2, with Idea 4’s decluttering inside its rows.</b> The complaint is a page with too much on it at once and no sentence saying what it is. Idea 2 fixes the first directly (never more than one group of chips on screen, the whole setup readable in three lines) and, with the intro line, starts on the second. It is also the cheapest of the structural ideas, because the existing section views move into the rows untouched. Then borrow from Idea 4: one “Verbs” block for verb type and form, iʿrāb hidden until the muḍāriʿ is ticked, and the 3 × 3 map replaced by “2 of 9 charts”. Together that makes row 2 shorter and the open states calmer.</p>
+<p class="lede">Two combinations are cheap later. <b>Idea 4 inside any of the others</b> (it is only restyling). And <b>Idea 1’s sentence as the summary line of Idea 2</b>: the three collapsed rows could read as “Parsing words from sound verbs in Forms I, II and X · past and present, active”, which gets most of the sentence’s clarity without its build cost. Idea 3 is the best answer for a true beginner but needs a decision on what each level contains and duplicates Home’s preset drills; if Home’s presets turn out not to be enough, a three-level strip fits above row 2.</p>
+<p class="lede">What drawing them showed: Idea 1 looks good at rest and clumsy once the selection widens (six lines of sentence); Idea 2’s collapsed state is the calmest but leaves most of the screen empty; Idea 3 fits its first screen on one page but its “Customise” view is as busy as today; Idea 4 saves only a fraction of the page length.</p>`;
+
+/* =====================================================================================
+   ROUND 2: Ideas 5, 6 and 7
+   ===================================================================================== */
+const pill = (en, a) => `<span class="sq-pill"><span>${en}</span>${a ? `<bdi class="sq-ar" lang="ar">${a}</bdi>` : ''}</span>`;
+const GLOSS = {
+  Sound: ['سَالِم', `No weak letter and no repeated letter, like ${ar('كَتَبَ')}.`],
+  Doubled: ['مُضَاعَف', `The last two root letters are the same, like ${ar('مَدَّ')}.`],
+  Assimilated: ['مِثَال', `Starts with a weak letter, like ${ar('وَصَلَ')}.`],
+  Hollow: ['أَجْوَف', `A weak middle letter, like ${ar('قَالَ')}.`],
+  Defective: ['نَاقِص', `A weak last letter, like ${ar('رَمَى')}.`]
+};
+const vrows = (sel) => `<div class="vlist">${Object.entries(GLOSS).map(([en, [a, g]]) => `<button class="vrow" aria-pressed="${sel.includes(en)}"><span class="box">${icon('check')}</span><span><b>${en}${ar(a)}</b>${ex(g, 'small')}</span></button>`).join('')}</div>`;
+
+const ecard = ({ n, title, sentence, pills, detail = '', open = false, compact = false, body = '' }) => `<div class="ecard" data-sec${open ? ' data-open' : ''}${compact ? ' data-compact' : ''}>
+  <div class="ecard__top"><span class="ecard__n">${n}</span><div class="ecard__t"><b>${title}</b></div><button class="chg${open ? ' done' : ''}">${open ? 'Done' : `Change${icon('right')}`}</button></div>
+  ${ex(sentence, 'p', 'ecard__s')}
+  ${open ? `<div class="ecard__body">${body}</div>` : `<div class="pills">${pills}</div>${detail ? ex(detail, 'p', 'ecard__detail') : ''}`}
+</div>`;
+
+const SENT = ['How you’ll be tested on each word.', 'The verb families and patterns the words come from.', 'The tenses, voices and endings you’ll meet.'];
+const C1 = (o = {}) => ecard({ n: 1, title: 'What kind of question', sentence: SENT[0], pills: pill('Parse the word', 'تَحْلِيل صَرْفِي'), detail: QUIZ_TYPES[0][2], ...o });
+const C2 = (pills, o = {}) => ecard({ n: 2, title: 'Which verbs', sentence: SENT[1], pills, ...o });
+const C3 = (pills, detail, o = {}) => ecard({ n: 3, title: 'Which charts', sentence: SENT[2], pills, detail, ...o });
+
+const body5verbs = (sel, forms) => `<div class="sq-section"><p class="sq-label">Verb type</p>${vrows(sel)}${ex(HINT_LATER, 'p', 'sq-hint')}</div>
+  <div class="sq-section"><p class="sq-label">Form</p>${formChips(forms)}${ex('Form I is the plain three-letter verb; each higher form adds letters and a meaning.', 'p', 'gl')}</div>`;
+const body5charts = `<div class="sq-section"><p class="sq-label">Tense</p>${tenseChips(['māḍī', 'muḍāriʿ'])}${ex('māḍī is the past, muḍāriʿ the present and future, amr the command.', 'p', 'gl')}</div>
+  <div class="sq-section"><p class="sq-label">Iʿrāb <span class="scope-note" data-explain>of the muḍāriʿ</span></p>${moodChips(['marfūʿ'])}${ex(`The ending the present takes: marfūʿ on its own, manṣūb after ${ar('لَنْ')}, majzūm after ${ar('لَمْ')}.`, 'p', 'gl')}</div>
+  <div class="sq-section"><p class="sq-label">Voice</p>${voiceChips(['maʿrūf'])}${ex('maʿrūf: the doer is known. majhūl: it is not.', 'p', 'gl')}</div>
+  <p class="sq-scope__count" data-explain>2 of 9 <small>charts in scope</small></p>`;
+const intro5 = ex('Build your own quiz in three steps.', 'p', 'intro');
+
+/* ---------- Idea 5 ---------- */
+const idea5 = {
+  id: 'idea5', n: 'Idea 5', name: 'Three explained cards',
+  pitch: 'Idea 2’s three questions, but each one is a card that sells itself: a plain title, one sentence on why it matters, the current answer as pills, and a clear Change button.',
+  phones: [
+    phone({ id: 'idea5-a', n: 1, name: 'All collapsed', first: true, screen: `${title}${intro5}${C1()}${C2(pill('Sound', 'سَالِم') + pill('Forms I, II, X'))}${C3(pill('past') + pill('present') + pill('active') + pill('marfūʿ'), '2 of 9 charts in scope')}` }),
+    phone({ id: 'idea5-b', n: 2, name: 'Card 2 open', screen: `${title}${C1({ compact: true })}${C2('', { open: true, body: body5verbs(['Sound'], ['I', 'II', 'X']) })}${C3(pill('past') + pill('present') + pill('active') + pill('marfūʿ'), '', { compact: true })}` }),
+    phone({ id: 'idea5-c', n: 3, name: 'Card 3 open', screen: `${title}${C1({ compact: true })}${C2(pill('Sound', 'سَالِم') + pill('Forms I, II, X'), { compact: true })}${C3('', '', { open: true, body: body5charts })}` })],
+  changes: ['Each of Idea 2’s rows becomes a card with a title, one sentence, the answer as pills and a Change button', 'Verb type becomes a short list with one line per type (what it is, with an example); tense, iʿrāb and voice get one gloss line each', 'Iʿrāb is hidden until the present (muḍāriʿ) is ticked', 'Cards not being edited shrink to title and pills, so the open card has room', 'The 3 × 3 chart map is replaced by “2 of 9 charts in scope”'],
+  stays: ['One card open at a time; Done closes it', 'Every choice and its chips (forms still carry their patterns)', 'The pinned bar with count, length and Start', 'Question-type descriptions as written today'],
+  pros: ['The collapsed page reads as a finished page: each card says what the choice is and shows the answer', 'The explanation is there before any tap, as today’s quiz-type cards do, so a newcomer has something to go on', 'The cards reuse today’s section views and glossary strings, so it is built from what exists'],
+  cons: ['The collapsed page is nearly a full screen of text on its own, so it is not “quiet”', 'The open verb list is long (five rows with a line each, then nine form chips) and scrolls', 'Glosses are new copy that must be right for every term; five verb types, tenses, moods, voices']
+};
+
+/* ---------- Idea 6 ---------- */
+const LV_NAMES = ['Just starting', 'Getting comfortable', 'Everything'];
+const LV_LINE = ['Sound verbs · Form I · past and present · active · marfūʿ', 'Adds doubled and hollow verbs, Forms I–IV, the command, and manṣūb and majzūm.', 'All five verb types · all forms · both voices · all moods.'];
+const strip = (on) => `<div class="sq-section" data-sec><div class="lvlhead"><p class="sq-label big">Starting point</p>${on < 0 ? '<span class="badge" data-custom>Custom</span>' : ''}</div>
+  <div class="lv3"${on < 0 ? ' data-dim' : ''}>${LV_NAMES.map((n, i) => `<button aria-pressed="${i === on}">${n}</button>`).join('')}</div>
+  ${ex(on >= 0 ? LV_LINE[on] : 'You changed it, so it no longer matches a starting point.', 'p', 'lvline')}</div>`;
+const SETUP6 = [
+  { verbs: pill('Sound', 'سَالِم'), forms: pill('Form I'), charts: pill('past') + pill('present') + pill('active') + pill('marfūʿ'), n: '2 of 9 charts' },
+  { verbs: pill('Sound') + pill('Doubled') + pill('Hollow'), forms: pill('Forms I–IV'), charts: pill('past') + pill('present') + pill('command') + pill('active') + pill('marfūʿ') + pill('manṣūb') + pill('majzūm'), n: '4 of 9 charts' },
+  { verbs: pill('All five verb types'), forms: pill('All forms'), charts: pill('past') + pill('present') + pill('command') + pill('both voices') + pill('all moods'), n: '9 of 9 charts' }
+];
+const cards6 = (i, o = {}) => { const s = SETUP6[i]; return `${C1({ compact: true })}${C2(s.verbs + s.forms, { compact: true, ...(o.open === 2 ? { open: true, body: o.body } : {}) })}${C3(s.charts, '', { compact: true })}`; };
+const cardsCustom = `${C1({ compact: true })}${C2('', { open: true, body: body5verbs(['Sound', 'Hollow'], ['I']) })}${C3(pill('past') + pill('present') + pill('active') + pill('marfūʿ'), '', { compact: true })}`;
+const idea6 = {
+  id: 'idea6', n: 'Idea 6', name: 'Pick a starting point, then adjust',
+  pitch: 'Three plain-English starting points on top fill in Idea 5’s three cards below; the cards stay visible and editable, and the starting point reads “Custom” once you change anything.',
+  phones: [
+    phone({ id: 'idea6-a', n: 1, name: '“Just starting” chosen', first: true, count: '≈ 600', note: 'Count is illustrative.', screen: `${title}${strip(0)}${cards6(0)}` }),
+    phone({ id: 'idea6-b', n: 2, name: 'Card 2 edited: “Custom”', count: '≈ 1,100', note: 'Hollow ticked by hand. Count is illustrative.', screen: `${title}${strip(-1)}${cardsCustom}` }),
+    phone({ id: 'idea6-c', n: 3, name: '“Everything” chosen', count: '≈ 9,500', note: 'Count is illustrative.', screen: `${title}${strip(2)}${cards6(2)}` })],
+  extra: `<div class="proposal"><b>Proposal, not a decision.</b> The three starting points and what they contain are my suggestion; the owner has to confirm the contents. Just starting: sound verbs · Form I · past and present · active · marfūʿ. Getting comfortable: adds doubled and hollow verbs · Forms I–IV · the command · manṣūb and majzūm. Everything: all five verb types · all forms · both voices · all moods.</div>
+  <div class="extra">
+    <div><h3>Things the owner should know</h3><ul>
+      <li><b>It changes the default.</b> The app’s first-open setup today is Forms I, II and X (about 1,400 words). “Just starting” is Form I alone, so choosing it as the default shrinks the first quiz.</li>
+      <li><b>It reverses a locked decision.</b> D-37 says “No presets in Practice — the chips express any preset in two taps.” A starting point is a preset.</li>
+    </ul></div>
+    <div><h3>How it overlaps Home’s three drills</h3><ul>
+      <li><b>Overlap:</b> “Just starting” is nearly Home’s Sound verbs drill (that one also includes doubled verbs). Home’s Weak verbs (hollow, defective, assimilated; Form I) and Mazīd fīhi (Forms II–X) drills have no starting point of their own: only Everything covers them, and Getting comfortable covers part of each.</li>
+      <li><b>Home</b> starts a five-word Parse the word drill at once, and is tied to a verb family or to the derived forms. <b>This</b> fills an editable setup for any quiz type and length, and a level cuts across verb type, form and tense together.</li>
+    </ul></div>
+  </div>`,
+  changes: ['Idea 5’s three cards sit under a three-way starting-point strip with one line saying what the chosen one contains', 'Cards drop their sentence line while the strip is shown (compact), so all of it fits on the first screen', 'Choosing a starting point rewrites the whole draft; any edit flips the strip to “Custom”', 'Full sets read as “All five verb types”, “All forms”, “both voices”, “all moods”'],
+  stays: ['Idea 5’s cards, glosses and one-open-at-a-time behaviour', 'Every choice reachable; the pinned bar and Start', 'Question type is still card 1, so a starting point does not decide it'],
+  pros: ['One tap puts a sensible quiz on screen, and it is explained in plain English', 'The three cards below show what the choice did, so it teaches while it fills in', 'Idea 5 is the whole of the work underneath; the strip is an add-on'],
+  cons: ['Needs three level definitions the owner must agree and keep maintained; the app shows no other presets in Practice', 'It overlaps Home’s drills and reverses D-37; a newcomer may ask which to use', 'Dense: strip plus three compact cards fill the first screen, and “Everything” has eight pills for the charts alone']
+};
+
+/* ---------- Idea 7: the wizard from the web prototype ---------- */
+const wHead = (i) => `<div class="wiz-head"><button class="back"${i === 0 ? ' data-off' : ''} aria-label="Back">‹</button><div class="stepbar">${[0, 1, 2, 3, 4].map((k) => `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join('')}</div><span class="of">${i + 1} / 5</span></div>`;
+const wTitle = (t, why) => `<h1 class="wiz-title">${t}</h1>${why ? ex(why, 'p', 'wiz-why') : ''}`;
+const wFoot = (i, count = '≈ 1,400 words') => `<div class="sq-dock"><div class="wfoot"><p class="cnt"><b>${count.split(' ').slice(0, 2).join(' ')}</b> ${count.split(' ').slice(2).join(' ')}</p><div class="btns">${i > 0 ? '<button class="sq-btn">‹ Back</button>' : ''}<button class="sq-btn sq-btn--primary">${i === 4 ? 'Start · 10' : 'Next ›'}</button></div></div></div>`;
+const wtypes = `<div class="sq-section" data-sec style="gap:8px">${QUIZ_TYPES.map(([e, a, d], i) => `<button class="wtype" aria-pressed="${i === 0}"><b><span>${e}</span>${ar(a)}</b>${ex(d, 'small')}</button>`).join('')}</div>`;
+const W_STEPS = [
+  { t: 'What do you want to practise?', why: 'One type per session — the results screen must not average recognition and production into one number.', body: wtypes },
+  { t: 'Which verbs?', why: 'Which roots the questions are drawn from, and which forms of them.', body: `<div class="sq-section" data-sec><p class="sq-label">Verb types</p>${verbChips(['Sound'])}${ex(HINT_LATER, 'p', 'sq-hint')}</div><div class="sq-section" data-sec><p class="sq-label">Abwāb / forms</p>${formChips(['I', 'II', 'X'])}</div>` },
+  { t: 'Which charts?', why: 'Pick more than one tense and the app can ask which tense a word is; pick one and it cannot.', body: `<div class="sq-section" data-sec><p class="sq-label">Tense</p>${tenseChips(['māḍī', 'muḍāriʿ'])}</div><div class="sq-section" data-sec><p class="sq-label">Voice</p>${voiceChips(['maʿrūf'])}</div><div class="sq-section" data-sec><p class="sq-label">Iʿrāb</p>${moodChips(['marfūʿ'])}${ex(`Governed states are read through their particle — ${ar('لَنْ')} for manṣūb, ${ar('لَمْ')} for majzūm — so “he did not help” and “he will not help” are separate answers.`, 'p', 'wiz-why')}</div>` },
+  { t: 'How many questions?', why: '', body: `<div class="sq-section" data-sec><div class="sq-chips">${['5', '10', '20', '∞ endless'].map((l, i) => `<button class="sq-chip" aria-pressed="${i === 1}"><span class="sq-chip__en">${l}</span></button>`).join('')}</div></div>` },
+  { t: 'Ready', why: 'Here is one of the questions this setup produces.', body: `<div class="sample" data-sec><div class="rib"><span>Sample question</span><button aria-label="Show another">↻</button></div><div class="inert"><div class="word">${ar('يَكْتُبُ')}</div><div class="gloss">“he writes”</div><span class="cat">parse</span></div><div class="ask">Parse the word.</div><div class="box">…</div><div class="foot">You type it, fully vowelled — the final ḥaraka counts.</div></div>
+    <div class="cfg" data-sec><div class="hd"><span>Your setup</span><button class="edit">Edit</button></div><dl><dt>Quiz</dt><dd><span class="vchip">Parse the word${ar('تَحْلِيل صَرْفِي')}</span></dd><dt>Verbs</dt><dd><span class="vchip">Sound${ar('سَالِم')}</span></dd><dt>Forms</dt><dd><span class="vchip">I</span><span class="vchip">II</span><span class="vchip">X</span></dd><dt>Charts</dt><dd><span class="vchip">past</span><span class="vchip">present</span><span class="vchip">maʿrūf</span><span class="vchip">marfūʿ</span></dd><dt>Length</dt><dd><span class="vchip">10 questions</span></dd></dl>
+    <div class="asks"><b>and it asks</b><span class="tick">✓ Form</span><span class="tick">✓ Tense</span><span class="tick">✓ Who the doer is</span><span>Voice — only one voice reachable</span><span>Iʿrāb — iʿrāb needs the muḍāriʿ in more than one state</span></div></div>` }
+];
+const wPhone = (i) => phone({ id: `idea7-${'abcde'[i]}`, n: i + 1, name: `Page ${i + 1} of 5 · ${['Type', 'Verbs', 'Charts', 'Length', 'Ready'][i]}`, first: i === 0, dockHtml: wFoot(i), screen: `${wHead(i)}${wTitle(W_STEPS[i].t, W_STEPS[i].why)}${W_STEPS[i].body}`, wiz: true });
+const idea7 = {
+  id: 'idea7', n: 'Idea 7', name: 'The wizard (from the web prototype)',
+  pitch: 'Five pages, one group of decisions each, with a running count, Back and Next, and a last “Ready” page that shows a sample question and your setup. Drawn from practice-wizard.js, in today’s look.',
+  phones: [0, 1, 2, 3, 4].map(wPhone),
+  extra: `<p class="ph-meta" style="margin-top:12px">Across all five pages: <b data-sum="idea7:taps">–</b> tappable controls and <b data-sum="idea7:words">–</b> words of explanatory text. Opening the tab to Start with the default setup is <b>5 taps</b> (four Next, then Start).</p>
+  <div class="extra">
+    <div><h3>What differs from the prototype’s wizard, as drawn</h3><ul>
+      <li><b>Quiz type name.</b> The prototype’s wizard still says “Name the grammar · تَمْيِيز”, “say its tense, voice, doer, iʿrāb or bāb”. The app is “Parse the word · تَحْلِيل صَرْفِي” (D-79); drawn with the app’s names and lines.</li>
+      <li><b>Page 2.</b> The prototype labels “Verb types” and “Abwāb / forms”, and shows a “content coming” chip for groups it cannot play. The app labels “Verb type” and “Form”, shows the form’s pattern, and says one sentence instead of a dead chip. Drawn the app’s way.</li>
+      <li><b>Page 3.</b> Same order as the prototype (tense, voice, iʿrāb). Voice and iʿrāb are absent rows, not greyed, as in the prototype; there is no chart count or map.</li>
+      <li><b>Footer.</b> In the prototype it follows the content at the end of the page; drawn pinned so Next is always on screen. After a tap it also writes a delta line (“↑ from 1,400 — now asking …”); not drawn.</li>
+      <li><b>Ready page.</b> The sample card in the prototype was written before the parse card (D-72): for Parse the word it draws the dashed typed-answer box and the line “You type it, fully vowelled”, which no longer describes the question. Drawn as the prototype’s code draws it. The sample word is illustrative.</li>
+      <li><b>Page 4</b> holds one row of four chips and no helper text, as in the prototype.</li>
+      <li><b>Look.</b> The prototype is dark blue; redrawn in the app’s tokens and gold accent.</li>
+    </ul></div>
+    <div><h3>Why it was explored, and why the single screen won</h3><ul>
+      <li><b>Explored (D-42).</b> The file says it was “built beside practice-classic.js, not instead of it”: both write the same plan, both are lived with for a while, and “the loser is deleted with no migration”.</li>
+      <li><b>Its own recorded cost.</b> It chose five pages, not one per field, and notes “the cost is real”: voice and iʿrāb are absent rows rather than absent steps, so picking the amr never visibly shortens it.</li>
+      <li><b>Chosen against (D-69, Q-01).</b> “Practice is the design’s single screen — one scrolling screen with a pinned setup bar. iOS ships no <code>practiceFlow</code> setting; neither the frozen classic nor the five-page wizard is built.” That retires D-42, and the sample question and delta line went with it. The docs record that this was the owner’s answer to Q-01; they do not record a reason beyond it.</li>
+    </ul></div>
+  </div>`,
+  changes: ['A pager: one group of decisions per page, with Back, Next and a five-segment progress bar', 'A running “≈ 1,400 words” line on every page', 'A Ready page with a sample question and a read-back of the setup before Start', 'Always opens at page 1; Edit on the Ready page walks it again from page 1'],
+  stays: ['The same choices and the same draft; the pager never builds a plan', 'The four quiz types, verb types, forms, tenses, voices, iʿrāb and lengths', 'Derived nouns skip the charts page (its progress segment shows as a dash)'],
+  pros: ['Only one decision group at a time, with a helper sentence that says why it matters (“pick more than one tense and the app can ask which tense a word is”)', 'The Ready page shows what the quiz will feel like and reads the setup back in one card', 'No page is busy; a first-time user is led rather than faced with options'],
+  cons: ['Five taps to Start with the default, and it always opens at page 1, so a returning student walks it every time', 'Changing one thing means finding the right page; there is no jump to a page', 'Page 4 is one row of chips on an otherwise empty screen, the sample card’s parse view is out of date, and building it reverses D-69']
+};
+document.getElementById('ideas2').innerHTML = [idea5, idea6, idea7].map(idea).join('');
+
+/* ---------- the combined comparison and the Round 2 recommendation ---------- */
+const COLS2 = ['Today', '1 · Sentence', '2 · Three rows', '3 · Levels', '4 · Calmer', '5 · Explained cards', '6 · Start point + cards', '7 · Wizard'];
+const KEYS2 = ['today', 'idea1', 'idea2', 'idea3', 'idea4', 'idea5', 'idea6', 'idea7'];
+const ROWS2 = [
+  ['Controls on first screen', (k) => `<b data-stat="${k}:taps">–</b>${k === 'idea7' ? '<small>page 1; <span data-sum="idea7:taps">–</span> across five pages</small>' : ''}`],
+  ['Taps from opening the tab to Start (default setup)', ['<b>1</b>', '<b>1</b>', '<b>1</b>', '<b>1</b>', '<b>1</b>', '<b>1</b>', '<b>1</b>', '<b>5</b><small>four Next, then Start</small>']],
+  ['Taps to add hollow verbs', ['<b>1</b>', '<b>3</b><small>blank, Hollow, Done</small>', '<b>2</b><small>open row, Hollow</small>', '<b>2</b><small>Customise, Hollow</small>', '<b>1</b>', '<b>2</b><small>Change, Hollow</small>', '<b>2</b><small>Change, Hollow; reads Custom</small>', '<b>2</b><small>Next, Hollow; then 3 Next and Start</small>']],
+  ['Explains itself to a newcomer?', ['Poorly: grammar words, no line on what Practice is', 'Best: reads as “quiz me on…” in English', 'Little when collapsed: three bare answers', 'Well for a learner; “Parse” unexplained', 'Somewhat: intro line and a “?”', 'Well: a sentence per choice and a gloss per term, before any tap', 'Well: plain starting points over the same cards; busier', 'Well, page by page, with helper lines; the point of the tab only shows at the end']],
+  ['Words of explanatory text', (k) => `<b data-stat="${k}:words">–</b>${k === 'idea7' ? '<small>page 1; <span data-sum="idea7:words">–</span> across five pages</small>' : ''}`],
+  ['Page length (screens)', (k) => `<b data-len-n="${k}">–</b>`],
+  ['Build work', ['–', '<b>Large</b><small>sentence for every combination, six sheets</small>', '<b>Medium</b><small>accordion shell, summary lines</small>', '<b>Medium</b><small>level content, Custom detection</small>', '<b>Small</b><small>restyle, hide, “?” copy</small>', '<b>Medium</b><small>card shell, one-open rule, about twenty gloss strings</small>', '<b>Medium–large</b><small>Idea 5 plus level content and Custom detection</small>', '<b>Large</b><small>pager, per-page footer, Ready page; reverses D-69</small>']]
+];
+document.getElementById('cmp2').innerHTML = `<table class="cmp wide"><thead><tr><th></th>${COLS2.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${ROWS2.map(([l, f]) => `<tr><th scope="row">${l}</th>${KEYS2.map((k, i) => cell(COLS2[i], typeof f === 'function' ? f(k) : f[i])).join('')}</tr>`).join('')}</tbody></table>`;
+
+document.getElementById('recbox2').innerHTML = `
+<p class="lede" style="color:var(--ink)"><b>Build Idea 5, the three explained cards.</b> It answers the feedback directly: the collapsed page now has a sentence, pills and a Change button on every card, so it looks finished and says something to someone who never opens a card. It keeps the one-open-at-a-time calm of Idea 2, it is assembled from today’s section views and glossary lines, and it needs no locked decision reversed.</p>
+<p class="lede"><b>Idea 6 is Idea 5 plus a strip, so build it second, if at all.</b> The three plain-English starting points are what he liked in Idea 3, and they sit on top of the cards. But they are a preset inside Practice (D-37 says there are none), they overlap Home’s drills, and “Just starting” is Form I where today’s first-open setup is Forms I, II and X. None of that blocks Idea 5, and adding the strip later changes nothing underneath.</p>
+<p class="lede"><b>Do not build the wizard (Idea 7).</b> It is the best at leading a first-time user and its helper lines are good, but it is five taps to Start with the default, it always opens at page 1, one of its five pages is a single row of chips, and building it reopens D-69. Borrow its parts instead: its “why” sentences for the card sentences (the charts one, “pick more than one tense and the app can ask which tense a word is”, is better than my sentence), and its sample question as an optional preview card under the three cards, which the Practice spec already lists as an addition rather than a layout.</p>
+<p class="lede"><b>From the others:</b> Idea 4’s rules inside the cards (iʿrāb hidden until the present is ticked, “2 of 9 charts” in place of the map); Idea 1’s sentence is what the pills already do, so there is nothing to add.</p>
+<p class="lede"><b>What drawing them showed.</b> Idea 5’s collapsed page nearly fills the screen with copy (three sentences, a type description and pills), and the open verb list, with a line under each type, is the tallest open card of any idea and scrolls. Idea 6 only fits on one screen because the cards drop their sentences, so it loses the very explanation Idea 5 added; “Everything” also needs a shorthand (“All five verb types”) or its pills run to several rows. In the wizard, page 4 is one row of chips on an empty screen, and the prototype’s sample card describes a typed answer that the parse card no longer has.</p>
+<p class="lede"><b>What he still has to decide.</b></p>
+<ul class="lede" style="margin-top:0">
+<li>If Idea 6: what each starting point contains. The contents on this page are my proposal: for example, whether “Getting comfortable” should add the passive voice as well as the command and manṣūb/majzūm, and whether “Everything” should grow when mahmūz and lafīf ship.</li>
+<li>Whether Practice’s default changes from Forms I, II and X to Form I, and so which quiz the first tap on Start runs.</li>
+<li>Whether D-37 (“no presets in Practice”) is reversed, now that Home has drills and a starting-point strip would be a second kind of preset.</li>
+<li>Whether he is happy with about a screen of explanatory copy on the collapsed Practice page, and who checks the glosses (the five verb-type lines, tenses, iʿrāb and voices).</li>
+</ul>`;
+
+/* =====================================================================================
+   ROUND 3: Idea 5, calmer (5A and 5B)
+   ===================================================================================== */
+const MOODS_AR = [['marfūʿ', 'مَرْفُوع'], ['manṣūb', 'مَنْصُوب'], ['majzūm', 'مَجْزُوم']];
+const VOICES_AR = [['maʿrūf', 'مَعْرُوف'], ['majhūl', 'مَجْهُول']];
+const moodChipsAr = (sel) => `<div class="sq-chips">${MOODS_AR.map(([e, a]) => chip(e, a, sel.includes(e))).join('')}</div>`;
+const voiceChipsAr = (sel) => `<div class="sq-chips">${VOICES_AR.map(([e, a]) => chip(e, a, sel.includes(e))).join('')}</div>`;
+
+const rc = ({ title, line = '', pills = '', open = false, body = '' }) => open
+  ? `<div class="rcard" data-sec data-open><button class="rcard__top"><b>${title}</b>${icon('up')}</button><div class="rcard__body">${body}</div></div>`
+  : `<button class="rcard" data-sec><span class="rcard__top"><b>${title}</b>${icon('down')}</span>${line ? ex(line, 'span', 'rcard__s') : ''}<span class="pills">${pills}</span></button>`;
+
+const R_TITLES = ['What kind of question', 'Which verbs', 'Which charts'];
+const R_LINES = ['Pick how each word is asked.', 'Tick the verb types and forms to include.', 'Tick the tenses, voices and iʿrāb to include.'];
+const R_PILLS = [pill('Parse the word', 'تَحْلِيل صَرْفِي'), pill('Sound', 'سَالِم') + pill('Forms I, II, X'), pill('māḍī') + pill('muḍāriʿ') + pill('maʿrūf') + pill('marfūʿ')];
+const qrows = (withLine) => `<div class="qlist">${QUIZ_TYPES.map(([e, a, d], i) => `<button class="qrow" aria-pressed="${i === 0}"><span class="radio"></span><span class="qt"><b>${e}${ar(a)}</b>${withLine && i === 0 ? ex(d, 'small') : ''}</span></button>`).join('')}</div>`;
+const rbodyVerbs = `<div class="sq-section"><p class="sq-label">Verb type</p>${verbChips(['Sound'])}${ex(HINT_LATER, 'p', 'sq-hint')}</div><div class="sq-section"><p class="sq-label">Form</p>${formChips(['I', 'II', 'X'])}</div>`;
+const rbodyCharts = (tenses) => `<div class="sq-section"><p class="sq-label">Tense</p>${tenseChips(tenses)}${tenses.includes('muḍāriʿ') ? '' : ex('Tick muḍāriʿ to choose iʿrāb.', 'p', 'sq-hint')}</div>
+  ${tenses.includes('muḍāriʿ') ? `<div class="sq-section"><p class="sq-label">Iʿrāb</p>${moodChipsAr(['marfūʿ'])}</div>` : ''}
+  <div class="sq-section"><p class="sq-label">Voice</p>${voiceChipsAr(['maʿrūf'])}</div>`;
+const R_BODIES = (withLine) => [qrows(withLine), rbodyVerbs, rbodyCharts(['māḍī', 'muḍāriʿ'])];
+const cards3 = (variant, openIdx) => [0, 1, 2].map((i) => rc({ title: R_TITLES[i], line: variant === 'A' && openIdx < 0 ? R_LINES[i] : '', pills: R_PILLS[i], open: openIdx === i, body: R_BODIES(variant === 'A')[i] })).join('');
+const screen3 = (variant, openIdx = -1) => `${title}${variant === 'B' ? ex('Tap a card to change it, then Start.', 'p', 'intro') : ''}${cards3(variant, openIdx)}`;
+
+/* the bar: length left, a larger Start, the count inside it (setting off) */
+const bar3 = ({ count = '≈ 1,400', unit = 'words', len = 1, mode = 'inside', summary = false, empty = false } = {}) => {
+  const line = summary ? `<button class="bar__toggle" aria-expanded="false"><span class="bar__txt"><b>${count} ${unit}</b> · ${BAR_LINE}</span>${icon('up')}</button>`
+    : empty ? ex('Nothing — widen the selection', 'p', 'bar__why')
+    : mode === 'above' ? `<p class="bar__count"><b>${count}</b> ${unit}</p>` : '';
+  const label = !summary && !empty && mode === 'inside' ? `Start<span class="sc">${count} ${unit}</span>` : 'Start';
+  return `<div class="sq-dock"><div class="bar bar3">${line}<div class="bar__go"><div class="sq-seg sq-seg--sm">${['5', '15', '∞'].map((l, i) => `<button aria-pressed="${i === len}">${l}</button>`).join('')}</div><button class="sq-btn sq-btn--primary bigstart"${empty ? ' disabled' : ''}>${label}</button></div></div></div>`;
+};
+
+const mk3 = (v) => [
+  phone({ id: `idea5${v.toLowerCase()}-a`, n: 1, name: 'All collapsed', first: true, dockHtml: bar3(), screen: screen3(v) }),
+  phone({ id: `idea5${v.toLowerCase()}-b`, n: 2, name: '“Which verbs” open', dockHtml: bar3(), screen: screen3(v, 1) }),
+  phone({ id: `idea5${v.toLowerCase()}-c`, n: 3, name: '“Which charts” open, muḍāriʿ ticked', dockHtml: bar3(), screen: screen3(v, 2) })];
+const xstrip = (cap, body, cls = '') => `<figure class="ph" style="margin:0"><p class="ph-cap">${cap}</p><div class="strip ${cls}"><div class="strip__body">${body}</div></div></figure>`;
+const barStrip = (cap, html, note = '') => `<figure class="ph" style="margin:0"><p class="ph-cap">${cap}</p><div class="strip strip--bar"><div class="strip__body">${html}</div></div>${note ? `<p class="ph-meta">${note}</p>` : ''}</figure>`;
+const quizStrip = (withLine, cap) => xstrip(cap, `<div class="rcard" data-open style="border:1.5px solid var(--select-line)"><button class="rcard__top"><b>${R_TITLES[0]}</b>${icon('up')}</button><div class="rcard__body">${qrows(withLine)}</div></div>`);
+
+const idea5a = {
+  id: 'idea5a', n: 'Idea 5A', name: 'One line each',
+  pitch: 'Idea 5, calmer: each card is a title, one short instruction about the app, and the current answer as pills. The whole card is the button; the chevron is the only affordance.',
+  phones: mk3('A'),
+  extra: `<div class="strips">${quizStrip(true, 'The question-type card, open (the selected type keeps its one-line description)')}</div>`,
+  changes: ['Per-term glosses are gone (verb types, tenses, iʿrāb, voices, forms), and so is every grammar explanation', 'Each collapsed card keeps one instruction of at most eight words; “Change” and the numbered badges are gone, so a chevron and the whole card tap do the work', 'The open card is labels and chips only; the one app fact (“Tick muḍāriʿ to choose iʿrāb.”) appears only when the row is absent', 'Iʿrāb and Voice chips carry Arabic like tense and form', 'The bar is rebuilt (see below)'],
+  stays: ['Three cards, one open at a time', 'Every choice and every chip; the hint that hamzated and lafīf verbs come later', 'The question-type description, now for the selected type only and shown when its card is open'],
+  pros: ['Each card says what to do in its own words, so a newcomer is told how to use every card, not only that cards exist', 'Still quiet: about two dozen words and seven pills on the whole first screen', 'Question-type description is kept where it describes what the app will ask'],
+  cons: ['Three lines of copy repeat “tick … to include”, which can read as filler', '“Parse the word” is only explained after the card is opened', 'The “2 of 9 charts in scope” count is gone from the cards']
+};
+const idea5b = {
+  id: 'idea5b', n: 'Idea 5B', name: 'Titles and answers only',
+  pitch: 'No sentence on the cards at all: title, answer pills and a chevron, with one instruction line under the screen title doing all the explaining.',
+  phones: mk3('B'),
+  extra: `<div class="strips">${quizStrip(false, 'The question-type card, open (no descriptions at all)')}</div>`,
+  changes: ['One line under “Practice” (“Tap a card to change it, then Start.”) replaces every per-card line', 'Collapsed cards are title, pills and chevron', 'The question-type description is dropped everywhere; the four types appear as bare names with their Arabic', 'Everything else as 5A'],
+  stays: ['Three cards, one open at a time; the same chips with Arabic on Iʿrāb and Voice', 'The hint that hamzated and lafīf verbs come later', 'The bar as in 5A'],
+  pros: ['The calmest option: one line of copy on the screen and the cards read as plain answers', 'A returning student never reads the same instruction three times', 'Smallest screen to read at a glance'],
+  cons: ['Nothing says what a card contains until you open it; “Which charts” is only a title', '“Parse the word” is never explained anywhere on Practice', 'The one line explains how to use the page, not what each card is for']
+};
+document.getElementById('ideas3').innerHTML = [idea5a, idea5b].map(idea).join('');
+
+/* shared: the bar, the setting, the iʿrāb rule */
+const moreStrip = `<h1 class="sq-title" style="font-size:30px;line-height:36px">More</h1><p class="sq-label">Study</p><div class="lgroup">
+  <div class="lrow"><b>Appearance</b>${seg(['System', 'Paper', 'Night'], 0)}</div>
+  <div class="lrow"><b>Default quiz length</b>${seg(['5', '15', '∞'], 1)}</div>
+  <div class="lrow"><b>Ask the doer by</b>${seg(['Pronoun', 'Gender, person, number'], 0)}</div>
+  <div class="lrow" data-new><b>Show what a setup asks <span class="newtag">New</span></b>${seg(['Off', 'On'], 0)}</div></div>`;
+document.getElementById('r3shared').innerHTML = `<h2 id="r3bar"><span class="n">Shared</span>The bar, the setting, and the iʿrāb row</h2>
+  <p class="lede">Both variants use the same bar and the same open cards. The summary line that used to sit above the length row is now a setting, off by default.</p>
+  <div class="strips">
+    ${barStrip('The bar as drawn in the phones (setting off): count inside Start', bar3())}
+    ${barStrip('Alternative: count in a small line above the row', bar3({ mode: 'above' }))}
+    ${barStrip('The setup gives no question: Start is off and says why', bar3({ empty: true }), 'The reason line shows even with the setting off, or Start would be dead with no explanation.')}
+    ${barStrip('Setting on: today’s summary line and chevron come back', bar3({ summary: true }), 'The count moves into the summary line, so Start goes back to a single label.')}
+    ${xstrip('“Which charts” open with only māḍī ticked: the iʿrāb row is absent, and says how to bring it', `<div class="rcard" data-open style="border:1.5px solid var(--select-line)"><button class="rcard__top"><b>${R_TITLES[2]}</b>${icon('up')}</button><div class="rcard__body">${rbodyCharts(['māḍī'])}</div></div>`)}
+    ${xstrip('More tab, Study group: where the setting lives (cropped)', moreStrip)}
+  </div>`;
+
+/* comparison of the three, beside Round 2's Idea 5 */
+const r3row = (label, key) => `<tr><th scope="row">${label}</th>${['idea5', 'idea5a', 'idea5b'].map((k, i) => cell(['Idea 5 (round 2)', '5A · One line each', '5B · Titles and answers'][i], `<b data-stat="${k}:${key}">–</b>`)).join('')}</tr>`;
+document.getElementById('r3cmp').innerHTML = `<table class="cmp"><thead><tr><th></th><th>Idea 5 (round 2)</th><th>5A · One line each</th><th>5B · Titles and answers</th></tr></thead><tbody>
+  ${r3row('Sections visible without scrolling', 'sec')}${r3row('Tappable controls on first screen', 'taps')}${r3row('Words of explanatory text', 'words')}${r3row('Pills on first screen', 'pills')}
+  <tr><th scope="row">Page length (screens)</th>${['idea5', 'idea5a', 'idea5b'].map((k, i) => cell(['Idea 5 (round 2)', '5A · One line each', '5B · Titles and answers'][i], `<b data-len-n="${k}">–</b>`)).join('')}</tr></tbody></table>`;
+
+/* ---------- measure the drawn first screens ---------- */
+function measure() {
+  const words = (el) => (el.textContent.match(/[\p{L}\p{N}ʿʾ’']+/gu) || []).length;
+  const out = {};
+  document.querySelectorAll('[data-first]').forEach((fig) => {
+    const key = fig.dataset.first;
+    const ph = fig.querySelector('.sq-phone');
+    const scr = ph.querySelector('.sq-screen');
+    const sr = scr.getBoundingClientRect();
+    const secs = [...scr.querySelectorAll('[data-sec]')];
+    const full = secs.filter((s) => { const r = s.getBoundingClientRect(); return r.top >= sr.top - 1 && r.bottom <= sr.bottom + 1; }).length;
+    const part = secs.filter((s) => { const r = s.getBoundingClientRect(); return r.top < sr.bottom && r.bottom > sr.bottom + 1; }).length;
+    const taps = ph.querySelectorAll('.sq-screen button, .sq-screen [role=button], .sq-dock button').length;
+    const w = [...scr.querySelectorAll('[data-explain]')].reduce((a, e) => a + words(e), 0);
+    const screens = scr.scrollHeight / scr.clientHeight;
+    const pills = scr.querySelectorAll('.sq-pill').length;
+    out[key] = { full, part, taps, w, pills, screens, over: scr.scrollHeight - scr.clientHeight };
+    document.querySelectorAll(`[data-stat="${key}:pills"]`).forEach((e) => (e.textContent = pills));
+    document.querySelectorAll(`[data-stat="${key}:sec"]`).forEach((e) => { e.textContent = full; if (part) e.parentElement.insertAdjacentHTML('beforeend', `<small>+${part} partly visible</small>`); });
+    document.querySelectorAll(`[data-stat="${key}:taps"]`).forEach((e) => (e.textContent = taps));
+    document.querySelectorAll(`[data-stat="${key}:words"]`).forEach((e) => (e.textContent = w));
+    document.querySelectorAll(`[data-len="${key}"]`).forEach((e) => (e.innerHTML = key === 'idea7' ? 'Page 1 fits on one screen; the Ready page scrolls.' : screens > 1.02 ? `The page is <b>${screens.toFixed(1)} screens</b> long (${Math.round(sr.height)} px of screen, ${Math.round(scr.scrollHeight)} px of content).` : `The whole setup fits on one screen.`));
+    document.querySelectorAll(`[data-len-n="${key}"]`).forEach((e) => (e.textContent = screens > 1.02 ? screens.toFixed(1) : '1.0'));
+  });
+  const wizPhones = [...document.querySelectorAll('[data-wiz] .sq-phone')];
+  const wt = wizPhones.reduce((a, ph) => a + ph.querySelectorAll('.sq-screen button, .sq-dock button').length, 0);
+  const ww = wizPhones.reduce((a, ph) => a + [...ph.querySelectorAll('.sq-screen [data-explain]')].reduce((b, e) => b + words(e), 0), 0);
+  document.querySelectorAll('[data-sum="idea7:taps"]').forEach((e) => (e.textContent = wt));
+  document.querySelectorAll('[data-sum="idea7:words"]').forEach((e) => (e.textContent = ww));
+  out.wizardTotal = { taps: wt, words: ww };
+  window.__measure = out;
+}
+/* pre-scroll the states that are drawn scrolled; say so on every phone that scrolls */
+let settled = false;
+function settle() {
+  if (settled) return;
+  settled = true;
+  document.querySelectorAll('.sq-phone').forEach((ph) => {
+    const scr = ph.querySelector('.sq-screen');
+    const meta = document.querySelector(`[data-meta="${ph.id}"]`);
+    if (scr.scrollHeight > scr.clientHeight + 6 && !/Scrolled/.test(meta.textContent)) meta.insertAdjacentHTML('afterbegin', `<b>Scrolls</b> (${Math.round(scr.scrollHeight - scr.clientHeight)} px below the fold). `);
+  });
+  measure();
+  document.querySelectorAll('.sq-phone').forEach((ph) => { const scr = ph.querySelector('.sq-screen'); const t = ph.dataset.scrollTo && scr.querySelector(ph.dataset.scrollTo); scr.scrollTop = t ? scr.scrollTop + t.getBoundingClientRect().top - scr.getBoundingClientRect().top - 8 : (+ph.dataset.scroll || 0); });
+}
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(settle));
+setTimeout(settle, 700);
+</script>
+</body>
+</html>

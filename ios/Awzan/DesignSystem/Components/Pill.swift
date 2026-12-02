@@ -6,7 +6,8 @@ import SwiftUI
 /// half in its own isolated slot: `present مُضَارِع`, `Form I`, `5 words`.
 ///
 /// Used by: PromptCard, for its recipe; DrillCard, for the drill's facts; SetupBar,
-/// for the live kinds; the gallery's SharedPiecesBench; and PillTests.
+/// for the live kinds; DisclosureCard, for a card's answer; the gallery's
+/// SharedPiecesBench; and PillTests.
 public struct Pill: View {
     private let english: String
     private let arabic: String?
@@ -27,17 +28,39 @@ public struct Pill: View {
         self.isTicked = isTicked
     }
 
+    /// A pill from its words worked out ahead: `PillLabel("Sound", arabic: "سَالِم")`.
+    public init(_ label: PillLabel) {
+        self.init(label.english, arabic: label.arabic)
+    }
+
     public var body: some View {
-        HStack(spacing: 6) {
-            if isTicked {
-                // CHOICE: the tick is the verdict tick, in `correct`, as the design
-                // ticks the kinds a setup asks.
-                VerdictMark.tick.image(size: tickSize)
-                    .accessibilityHidden(true)
+        // CHOICE: a pill too wide for its line, as at the accessibility text sizes, puts
+        // its Arabic under its English and wraps its words, rather than run past the edge.
+        ViewThatFits(in: .horizontal) {
+            capsule(halves: AnyLayout(HStackLayout(spacing: 6)), wraps: false)
+            capsule(halves: AnyLayout(VStackLayout(alignment: .leading, spacing: 2)), wraps: true)
+        }
+        // The halves always run English first, Arabic second.
+        .environment(\.layoutDirection, .leftToRight)
+        .accessibilityElement(children: .combine)
+        // The tick says the fact is in, not that an answer was right.
+        .accessibilityAddTraits(isTicked ? .isSelected : [])
+    }
+
+    /// The pill with its halves side by side on one line, or stacked and free to wrap.
+    private func capsule(halves: AnyLayout, wraps: Bool) -> some View {
+        halves {
+            HStack(spacing: 6) {
+                if isTicked {
+                    // CHOICE: the tick is the verdict tick, in `correct`, as the design
+                    // ticks the kinds a setup asks.
+                    VerdictMark.tick.image(size: tickSize)
+                        .accessibilityHidden(true)
+                }
+                Text(english.bidiIsolated)
+                    .typeStyle(.label)
+                    .foregroundStyle(Midad.ink)
             }
-            Text(english.bidiIsolated)
-                .typeStyle(.label)
-                .foregroundStyle(Midad.ink)
             if let arabic {
                 Text(arabic.bidiIsolated)
                     // CHOICE: `arabicLabel` (19/30), the style for a pill's Arabic.
@@ -46,19 +69,19 @@ public struct Pill: View {
                     .foregroundStyle(Midad.inkMuted)
             }
         }
-        .lineLimit(1)
-        .padding(.horizontal, 10)
+        .lineLimit(wraps ? nil : 1)
+        .multilineTextAlignment(.leading)
+        .padding(.horizontal, wraps ? Midad.space3 : 10)
+        .padding(.vertical, wraps ? Midad.space1 : 0)
         // CHOICE: every pill is 30pt high, with Arabic or without, so a row of them is
         // even. The Arabic's own line is taller (39pt in this font) and is centred on
         // the pill; a low mark, as under مَاضٍ, can reach just past the edge.
         .fixedSize(horizontal: false, vertical: true)
-        .frame(height: height)
-        .background(Midad.fill, in: Capsule())
-        // The halves always run English first, Arabic second.
-        .environment(\.layoutDirection, .leftToRight)
-        .accessibilityElement(children: .combine)
-        // The tick says the fact is in, not that an answer was right.
-        .accessibilityAddTraits(isTicked ? .isSelected : [])
+        .frame(minHeight: height, maxHeight: wraps ? nil : height)
+        // A stacked pill has rounded corners, not round ends, so its second line is not
+        // cut by the curve.
+        .background(Midad.fill, in: wraps ? AnyShape(RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous))
+                                          : AnyShape(Capsule()))
     }
 }
 

@@ -31,7 +31,8 @@ final class AppModelTests {
     @Test func fourTabsInTheOrderTheBarShowsThem() {
         #expect(AppTab.allCases == [.home, .practice, .tables, .more])
         #expect(AppTab.allCases.map(\.title) == ["Home", "Practice", "Tables", "More"])
-        #expect(AppTab.allCases.map(\.systemImage) == ["house", "slider.horizontal.3", "tablecells", "ellipsis.circle"])
+        #expect(AppTab.allCases.map(\.systemImage)
+                == ["house.fill", "slider.horizontal.3", "tablecells.fill", "ellipsis.circle.fill"])
     }
 
     @Test func startsOnHome() throws {

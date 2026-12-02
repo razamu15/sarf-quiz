@@ -96,8 +96,7 @@ enum AnswerBench {
                     Chip(ChipLabel(english: "manṣūb"), isSelected: false, isEnabled: false) {}
                     Chip(ChipLabel(english: "majzūm"), isSelected: false, isEnabled: false) {}
                 }
-                AxisGroup("Voice", hint: "The amr has neither voice nor iʿrāb — it is one chart on its own.",
-                          level: .top) {
+                AxisGroup("Voice", level: .top) {
                     Chip(ChipLabel(english: "maʿrūf"), isSelected: true, isEnabled: false) {}
                     Chip(ChipLabel(english: "majhūl"), isSelected: false, isEnabled: false) {}
                 }

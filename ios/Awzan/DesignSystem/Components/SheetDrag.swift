@@ -62,11 +62,56 @@ public struct SheetDrag {
         return carried / otherStop > 0.5
     }
 
+    /// The spring the answer sheet settles with between its heights: 0.3s, a tenth of bounce.
+    ///
+    /// Used by: settleMotion(reduceMotion:), settleSpring(travel:); SheetDragTests.
+    static let settleSpring = Spring(duration: 0.3, bounce: 0.1)
+
+    /// How far the answer sheet typically moves between short and tall, in points: the
+    /// distance at which `settleSpring` is as long as it is.
+    ///
+    /// Used by: settleSpring(travel:); SheetDragTests.
+    static let referenceTravel: CGFloat = 300
+
+    /// The longest a panel's spring runs, however far it goes.
+    ///
+    /// Used by: settleSpring(travel:); SheetDragTests.
+    static let longestSettleDuration: TimeInterval = 0.55
+
+    /// The sheet's spring stretched for a panel that goes farther, so it keeps the same
+    /// feel at a longer way: the duration grows with the square root of the distance over
+    /// `referenceTravel`, and never runs shorter than the sheet's, nor longer than
+    /// `longestSettleDuration`.
+    ///
+    ///     travel 300 (the sheet)   0.30s
+    ///     travel 760 (the table)   0.48s
+    ///
+    /// Used by: settleMotion(reduceMotion:velocity:travel:); SheetDragTests.
+    static func settleSpring(travel: CGFloat) -> Spring {
+        let ratio = max(1, Double(travel / referenceTravel))
+        let duration = min(longestSettleDuration, settleSpring.duration * ratio.squareRoot())
+        return Spring(duration: duration, bounce: settleSpring.bounce)
+    }
+
     /// How a released panel settles, and how a tap on a handle moves it: a spring, or
     /// at once under Reduce Motion.
     ///
-    /// Used by: AnswerSheet and FullTablePeek; SheetDragTests.
+    /// Used by: AnswerSheet; SheetDragTests.
     static func settleMotion(reduceMotion: Bool) -> Animation? {
-        reduceMotion ? nil : .spring(duration: 0.3, bounce: 0.1)
+        reduceMotion ? nil : .spring(duration: settleSpring.duration, bounce: settleSpring.bounce)
+    }
+
+    /// The spring for a panel that goes `travel` points, starting at the speed the finger
+    /// let go at so a flick carries on without slowing at the release; at once under
+    /// Reduce Motion. `velocity` is a fraction of the way to go, a second: 800pt to go,
+    /// let go at 1600pt a second, is 2. A nil `travel`, not yet measured, is the sheet's
+    /// own spring.
+    ///
+    /// Used by: FullTablePeek, for how it rises, goes back down and springs back up;
+    /// SheetDragTests.
+    static func settleMotion(reduceMotion: Bool, velocity: Double, travel: CGFloat?) -> Animation? {
+        guard !reduceMotion else { return nil }
+        let spring = travel.map { settleSpring(travel: $0) } ?? settleSpring
+        return .interpolatingSpring(spring, initialVelocity: velocity)
     }
 }

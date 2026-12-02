@@ -25,8 +25,8 @@ final class SettingOptionsTests {
     @Test func theChoicesAndTheirLabelsArePinned() {
         #expect(Appearance.choices == [.system, .paper, .night])
         #expect(Appearance.choices.map(\.choiceLabel) == ["System", "Paper", "Night"])
-        #expect(QuizLengthChoice.choices == [.five, .ten, .twenty, .endless])
-        #expect(QuizLengthChoice.choices.map(\.choiceLabel) == ["5", "10", "20", "∞"])
+        #expect(QuizLengthChoice.choices == [.five, .fifteen, .endless])
+        #expect(QuizLengthChoice.choices.map(\.choiceLabel) == ["5", "15", "∞"])
         #expect(Bool.choices == [false, true])
         #expect(Bool.choices.map(\.choiceLabel) == ["Off", "On"])
     }

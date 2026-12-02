@@ -1,4 +1,4 @@
-// What the setup bar draws: the one collapsed line and its note, the open panel (a tick per live kind or the nothing line, a semibold label and a lighter reason per retired kind), the small length row beside Start, and their order.
+// What the setup bar draws. With the count on Start: one row, the count as Start's second line, and the widen line above the row with Start off. With the asks line: the one collapsed line and its note, the open panel (a tick per live kind or the nothing line, a semibold label and a lighter reason per retired kind), the small length row beside Start, their order, and the count shown once.
 
 import SwiftUI
 import Testing
@@ -11,7 +11,16 @@ struct SetupBarTests {
     private static let tense = RetiredQuestionKind("Tense", reason: "only one tense selected")
     private static let live = SetupBarAsks.liveKinds(named: ["Form", "Tense", "Who the doer can be"])
     private static let nothing = SetupBarAsks.nothing("Nothing — widen the selection")
+    private static let words = DisclosureWords(expanded: "Expanded", collapsed: "Collapsed", hint: "Hint")
 
+    /// The asks-line layout, open or closed.
+    private static func asksLine(heading: String = "This setup asks", retired: [RetiredQuestionKind],
+                                 notAsked: String?, isExpanded: Bool) -> SetupBarMode {
+        .asksLine(SetupBarAsksLine(heading: heading, retired: retired, notAsked: notAsked,
+                                   disclosure: words, isExpanded: .constant(isExpanded)))
+    }
+
+    /// A bar with the asks line, open unless asked otherwise.
     private func bar(
         heading: String = "This setup asks",
         count: String = "≈ 1,400",
@@ -25,18 +34,112 @@ struct SetupBarTests {
         startLabel: String = "Start",
         width: CGFloat = 390
     ) throws -> RenderedView {
+        try drawn(count: count, countLabel: countLabel, asks: asks,
+                  mode: Self.asksLine(heading: heading, retired: retired, notAsked: notAsked, isExpanded: isExpanded),
+                  length: length, startLabel: startLabel, width: width)
+    }
+
+    /// A bar with the count on Start.
+    private func countOnStart(count: String = "≈ 1,400", countLabel: String = "words",
+                              asks: SetupBarAsks = SetupBarTests.live, length: Int = 10,
+                              startLabel: String = "Start") throws -> RenderedView {
+        try drawn(count: count, countLabel: countLabel, asks: asks, mode: .countOnStart, length: length,
+                  startLabel: startLabel)
+    }
+
+    private func drawn(count: String, countLabel: String, asks: SetupBarAsks, mode: SetupBarMode, length: Int,
+                       startLabel: String, width: CGFloat = 390) throws -> RenderedView {
         try RenderedView(
-            SetupBar(heading: heading, count: count, countLabel: countLabel,
-                     asks: asks, retired: retired, notAsked: notAsked,
-                     disclosure: SetupBarDisclosureWords(expanded: "Expanded", collapsed: "Collapsed", hint: "Hint"),
-                     isExpanded: .constant(isExpanded),
-                     lengthLabel: lengthLabel,
+            SetupBar(count: count, countLabel: countLabel, asks: asks, mode: mode, lengthLabel: "How many",
                      lengths: [Segment(5, english: "5"), Segment(10, english: "10")],
-                     length: .constant(length),
-                     startLabel: startLabel) {}
+                     length: .constant(length), startLabel: startLabel) {}
                 .frame(width: width)
         )
     }
+
+    // MARK: The count on Start, as words
+
+    /// With the count on Start, Start carries the count while the setup can start, and
+    /// nothing above the row; with nothing to ask, Start carries no count and the line
+    /// says why.
+    @Test func withTheCountOnStartStartCarriesItWhileTheSetupCanStart() {
+        let mode = SetupBarMode.countOnStart
+        #expect(mode.startCount(count: "≈ 1,400", countLabel: "words", asks: Self.live) == "≈ 1,400 words")
+        #expect(mode.reasonAboveTheRow(asks: Self.live) == nil)
+        #expect(mode.startCount(count: "Nothing", countLabel: "in scope", asks: Self.nothing) == nil)
+        #expect(mode.reasonAboveTheRow(asks: Self.nothing) == "Nothing — widen the selection")
+    }
+
+    /// With the asks line, Start never carries the count and nothing is said above the
+    /// row: the line says both.
+    @Test func withTheAsksLineStartIsOneLabel() {
+        for isExpanded in [false, true] {
+            let mode = Self.asksLine(retired: [], notAsked: nil, isExpanded: isExpanded)
+            #expect(mode.startCount(count: "≈ 1,400", countLabel: "words", asks: Self.live) == nil)
+            #expect(mode.reasonAboveTheRow(asks: Self.nothing) == nil)
+        }
+    }
+
+    // MARK: The count on Start, drawn
+
+    /// One row: 12pt, the 64pt Start, 12pt. No chevron, no line.
+    @Test func withTheCountOnStartTheBarIsOneRow() throws {
+        let drawn = try countOnStart()
+        #expect(abs(drawn.size.height - (12 + 64 + 12)) < 0.5, "\(drawn.size)")
+        let start = try #require(drawn.bounds(of: Midad.action, tolerance: 2))
+        #expect(abs(start.height - 64) < 1, "\(start)")
+    }
+
+    /// The count sits inside Start, under its label, to the right of the length row.
+    @Test func theCountSitsUnderStartsLabel() throws {
+        let drawn = try countOnStart()
+        let chosen = try #require(drawn.bounds(of: Midad.lineStrong, tolerance: 2))
+        // Every letter changed, so each line is found whole, centred as it is drawn.
+        let label = try #require(drawn.difference(from: countOnStart(startLabel: "Begin")).bounds)
+        let count = try #require(drawn.difference(from: countOnStart(count: "Twelve", countLabel: "items")).bounds)
+        #expect(count.minX > chosen.maxX, "\(chosen) \(count)")
+        #expect(count.minY > label.maxY - 1, "under the label: \(label) \(count)")
+        #expect(abs(count.midX - label.midX) < 4, "centred under it: \(label) \(count)")
+        // Both inside Start's gold box.
+        let start = try #require(drawn.bounds(of: Midad.action, tolerance: 2))
+        #expect(start.contains(count) && start.contains(label), "\(start) \(label) \(count)")
+    }
+
+    /// With nothing to ask, the widen line is above the row in `wrong`, Start is off,
+    /// and Start carries no count: changing the count draws nothing new.
+    @Test func withNothingTheReasonIsAboveTheRowAndStartIsOff() throws {
+        let asking = try countOnStart()
+        let empty = try countOnStart(count: "Nothing", countLabel: "in scope", asks: Self.nothing)
+        let wrongInk = empty.area(of: Midad.wrong, tolerance: 2) - asking.area(of: Midad.wrong, tolerance: 2)
+        #expect(wrongInk > 20, "\(wrongInk)")
+        #expect(asking.area(of: Midad.action) - empty.area(of: Midad.action) > 6_000)
+        let reason = try #require(empty.bounds(of: Midad.wrong, tolerance: 2))
+        let chosen = try #require(empty.bounds(of: Midad.lineStrong, tolerance: 2))
+        #expect(reason.maxY < chosen.minY, "\(reason) \(chosen)")
+        #expect(abs(reason.minX - 16) < 2, "\(reason)")
+        #expect(try empty.difference(from: countOnStart(count: "≈ 9", countLabel: "words", asks: Self.nothing)).area == 0)
+        // One line taller than the bar that can start.
+        #expect(empty.size.height > asking.size.height + 15, "\(asking.size) \(empty.size)")
+    }
+
+    /// Start keeps its height whether it carries the count or not, so the row does not jump.
+    @Test func startIsAsTallWithOrWithoutTheCount() throws {
+        let asking = try countOnStart()
+        let asksLine = try bar(isExpanded: false)
+        // The asks-line bar is the line's 44pt and 4pt above it more, with the same Start row.
+        #expect(abs(asksLine.size.height - asking.size.height - (44 + 4 - 12)) < 0.5,
+                "\(asking.size) \(asksLine.size)")
+    }
+
+    /// The count is shown once: with the asks line it changes the line, not Start.
+    @Test func withTheAsksLineTheCountIsInTheLineOnly() throws {
+        let drawn = try bar(isExpanded: false)
+        let count = try #require(drawn.difference(from: bar(count: "≈ 1,500", isExpanded: false)).bounds)
+        let chosen = try #require(drawn.bounds(of: Midad.lineStrong, tolerance: 2))
+        #expect(count.maxY < chosen.minY, "\(count) \(chosen)")
+    }
+
+    // MARK: The asks line
 
     /// Each live kind has its own tick in `correct`; with nothing live there is no tick,
     /// and the line is in `wrong`.
@@ -67,7 +170,7 @@ struct SetupBarTests {
         #expect(kinds[0].minX < kinds[1].minX && kinds[1].minX < kinds[2].minX, "\(kinds)")
     }
 
-    /// Start is a 52pt box of `action` beside the length row while something is live, and
+    /// Start is a 64pt box of `action` beside the length row while something is live, and
     /// `fill` when nothing is. (Paper's `action` is also the count's ink.)
     @Test func startIsDisabledWhenNothingIsLive() throws {
         let asking = try bar(asks: Self.live)
@@ -193,13 +296,13 @@ struct SetupBarTests {
 
     // MARK: Collapsed
 
-    /// Closed, the bar is a 44pt line and a 52pt Start row, and well under half what the
+    /// Closed, the bar is a 44pt line and a 64pt Start row, and well under half what the
     /// open panel takes; open, it grows by the kinds and reasons.
     @Test func closedTheBarIsTwoRows() throws {
         let closed = try bar(isExpanded: false)
         let open = try bar(isExpanded: true)
-        // 4 above, 44 for the line, 52 for Start, 12 below.
-        #expect(abs(closed.size.height - 112) < 0.5, "\(closed.size)")
+        // 4 above, 44 for the line, 64 for Start, 12 below.
+        #expect(abs(closed.size.height - 124) < 0.5, "\(closed.size)")
         #expect(open.size.height > closed.size.height + 60, "\(closed.size) \(open.size)")
     }
 
@@ -264,22 +367,20 @@ struct SetupBarTests {
         #expect(line.maxY < chosen.minY, "\(line) \(chosen)")
     }
 
-    /// At the largest text size the length row and Start stack, and nothing is clipped
-    /// off the right edge.
-    @Test func atTheLargestTextSizeTheControlsStack() throws {
+    /// At the largest text size the length row and Start stack, in either layout.
+    @Test(arguments: [false, true])
+    func atTheLargestTextSizeTheControlsStack(withTheAsksLine: Bool) throws {
         func drawn(_ size: DynamicTypeSize) throws -> RenderedView {
-            try RenderedView(
-                SetupBar(heading: "This setup asks", count: "≈ 1,400", countLabel: "words", asks: Self.live,
-                         retired: [Self.voice], notAsked: "1 not asked",
-                         disclosure: SetupBarDisclosureWords(expanded: "E", collapsed: "C", hint: "H"),
-                         isExpanded: .constant(false), lengthLabel: "How many",
-                         lengths: [Segment(5, english: "5"), Segment(10, english: "10"),
-                                   Segment(20, english: "20"), Segment(0, english: "∞")],
-                         length: .constant(10), startLabel: "Start") {}
+            let mode = withTheAsksLine ? Self.asksLine(retired: [Self.voice], notAsked: "1 not asked", isExpanded: false)
+                                       : .countOnStart
+            return try RenderedView(
+                SetupBar(count: "≈ 1,400", countLabel: "words", asks: Self.live, mode: mode, lengthLabel: "How many",
+                         lengths: [Segment(5, english: "5"), Segment(15, english: "15"), Segment(0, english: "∞")],
+                         length: .constant(15), startLabel: "Start") {}
                     .frame(width: 390).environment(\.dynamicTypeSize, size))
         }
         let normal = try drawn(.large)
         let huge = try drawn(.accessibility5)
-        #expect(huge.size.height > normal.size.height + 52, "\(normal.size) \(huge.size)")
+        #expect(huge.size.height > normal.size.height + 60, "\(normal.size) \(huge.size)")
     }
 }

@@ -34,27 +34,32 @@ final class MoreModelTests {
 
     /// The rows are the table's `user` settings, in its order, and no lever.
     @Test func theRowsAreTheUserSettingsInTableOrder() {
-        #expect(model.settingRows.map(\.id) == [.appearance, .defaultQuizLength, .doerQuestionStyle])
+        #expect(model.settingRows.map(\.id)
+            == [.appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks])
         #expect(model.settingRows.map(\.id) == Settings.entries.filter { $0.audience == .user }.map(\.id))
-        #expect(model.settingRows.map(\.title) == ["Appearance", "Default quiz length", "Ask the doer by"])
+        #expect(model.settingRows.map(\.title)
+            == ["Appearance", "Default quiz length", "Ask the doer by", "Show what a setup asks"])
     }
 
     @Test func eachRowOffersItsSettingsChoices() throws {
         #expect(try row(.appearance).options.map(\.label) == ["System", "Paper", "Night"])
-        #expect(try row(.defaultQuizLength).options.map(\.label) == ["5", "10", "20", "∞"])
+        #expect(try row(.defaultQuizLength).options.map(\.label) == ["5", "15", "∞"])
+        #expect(try row(.showWhatASetupAsks).options.map(\.label) == ["Off", "On"])
     }
 
     @Test func aRowShowsWhatIsSetAsShipped() throws {
         #expect(try row(.appearance).selectedOption == SettingOption(Appearance.system))
-        #expect(try row(.defaultQuizLength).selectedOption == SettingOption(QuizLengthChoice.ten))
+        #expect(try row(.defaultQuizLength).selectedOption == SettingOption(QuizLengthChoice.fifteen))
+        #expect(try row(.showWhatASetupAsks).selectedOption.label == "Off")
     }
 
     /// A value saved before the screen opened is the one it shows.
     @Test func aRowShowsWhatWasSaved() throws {
         settings[.appearance] = .night
-        settings[.defaultQuizLength] = .twenty
+        settings[.defaultQuizLength] = .five
+        settings[.showWhatASetupAsks] = true
         let reopened = MoreModel(settings: Settings(defaults: defaults), bundle: .main)
-        #expect(reopened.settingRows.map(\.selectedOption.label) == ["Night", "20", "Pronoun"])
+        #expect(reopened.settingRows.map(\.selectedOption.label) == ["Night", "5", "Pronoun", "On"])
     }
 
     // MARK: Choosing
@@ -65,7 +70,7 @@ final class MoreModelTests {
         model.choose(appearance.options[2], for: appearance)
         #expect(settings[.appearance] == .night)
         #expect(try row(.appearance).selectedOption.label == "Night")
-        #expect(settings[.defaultQuizLength] == .ten)
+        #expect(settings[.defaultQuizLength] == .fifteen)
     }
 
     /// Tapping Paper, then System, on the Appearance row.

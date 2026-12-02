@@ -12,21 +12,17 @@ import SwiftUI
 ///     Sound سَالِم   Doubled مُضَاعَف   Assimilated مِثَال   Hollow أَجْوَف   Defective نَاقِص
 ///     Hamzated and lafīf verbs arrive in a later version.
 ///
-/// Used by: PracticeScreen, which lays out the sections; the previews below.
+/// Used by: PracticeScreen, in the Which verbs card; the previews below.
 struct PracticeVerbTypeSection: View {
     let model: PracticeModel
 
     var body: some View {
         let playableTypes = model.playableTypes()
         let chips = Self.chips(model.draft, playableTypes: playableTypes, toggle: model.toggle)
-        VStack(alignment: .leading, spacing: Midad.space3) {
-            SectionLabel(PracticeWording.verbTypeLabel)
-            FlowLayout {
-                ForEach(chips.indices, id: \.self) { index in
-                    Chip(chips[index].label, isSelected: chips[index].isSelected, action: chips[index].action)
-                }
+        ChipGroup(PracticeWording.verbTypeLabel, hint: Self.arriveLaterSentence(playableTypes: playableTypes)) {
+            ForEach(chips.indices, id: \.self) { index in
+                Chip(chips[index].label, isSelected: chips[index].isSelected, action: chips[index].action)
             }
-            Hint(Self.arriveLaterSentence(playableTypes: playableTypes))
         }
     }
 
@@ -37,8 +33,8 @@ struct PracticeVerbTypeSection: View {
     ///     as shipped   salim, mudaaf, mithal, ajwaf, naqis
     ///
     /// Used by: chips(_:playableTypes:toggle:), heldBackGroups(playableTypes:);
-    /// PracticeVerbTypeSectionTests.
-    static func offeredGroups(playableTypes: [VerbType]) -> [VerbTypeGroup] {
+    /// PracticeCardAnswers, for the Which verbs card's answer; PracticeVerbTypeSectionTests.
+    nonisolated static func offeredGroups(playableTypes: [VerbType]) -> [VerbTypeGroup] {
         VerbTypeGroup.allCases.filter { group in
             group.verbTypes.contains { playableTypes.contains($0) }
         }

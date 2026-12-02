@@ -40,4 +40,17 @@ final class SavedPlanReplayTests {
         #expect(released.plan.verbTypes == [.salim, .mahmuz])
         #expect(released.dropped.isEmpty)
     }
+
+    /// A plan saved at 10 or 20 questions, lengths no longer offered, restores with its
+    /// own length: a plan holds a number, not a Settings choice.
+    @Test(arguments: [10, 20])
+    func aSavedLengthIsRestoredAsSaved(_ questions: Int) throws {
+        let model = try AppModel.load(settings: Settings(defaults: defaults))
+        let saved = try JSONEncoder().encode(QuizPlan(
+            quizType: .identify, tenses: [.madi], voices: [.malum], moods: [],
+            forms: [.i], verbTypes: [.salim], length: .fixed(questions)))
+        let restored = try QuizPlan.restore(from: saved, playableTypes: model.playableTypes)
+        #expect(restored.plan.length == .fixed(questions))
+        #expect(restored.dropped.isEmpty)
+    }
 }

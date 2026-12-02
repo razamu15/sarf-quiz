@@ -45,8 +45,9 @@ extension Setting where Value == Appearance {
 }
 
 extension Setting where Value == QuizLengthChoice {
+    // CHOICE: 15 until the owner picks between 5 and 15; this initial is the one line to change.
     static var defaultQuizLength: Self {
-        Setting(id: .defaultQuizLength, audience: .user, initial: .ten, label: "Default quiz length")
+        Setting(id: .defaultQuizLength, audience: .user, initial: .fifteen, label: "Default quiz length")
     }
 }
 
@@ -56,5 +57,13 @@ extension Setting where Value == DoerQuestionStyle {
     /// the way it started with.
     static var doerQuestionStyle: Self {
         Setting(id: .doerQuestionStyle, audience: .user, initial: .pronoun, label: "Ask the doer by")
+    }
+}
+
+extension Setting where Value == Bool {
+    /// Whether Practice's setup bar shows the line saying what a setup asks, which
+    /// opens to each kind and why some are not asked. Off, the count sits on Start.
+    static var showWhatASetupAsks: Self {
+        Setting(id: .showWhatASetupAsks, audience: .user, initial: false, label: "Show what a setup asks")
     }
 }

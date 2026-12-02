@@ -9,18 +9,15 @@ import SwiftUI
 ///
 ///     I مُجَرَّد   II فَعَّلَ   III فَاعَلَ   …   VIII اِفْتَعَلَ   X اِسْتَفْعَلَ
 ///
-/// Used by: PracticeScreen, which lays out the sections; the previews below.
+/// Used by: PracticeScreen, in the Which verbs card; the previews below.
 struct PracticeFormSection: View {
     let model: PracticeModel
 
     var body: some View {
         let chips = Self.chips(model.draft, toggle: model.toggle)
-        VStack(alignment: .leading, spacing: Midad.space3) {
-            SectionLabel(PracticeWording.formLabel)
-            FlowLayout {
-                ForEach(chips.indices, id: \.self) { index in
-                    Chip(chips[index].label, isSelected: chips[index].isSelected, action: chips[index].action)
-                }
+        ChipGroup(PracticeWording.formLabel, hint: nil) {
+            ForEach(chips.indices, id: \.self) { index in
+                Chip(chips[index].label, isSelected: chips[index].isSelected, action: chips[index].action)
             }
         }
     }
@@ -30,8 +27,9 @@ struct PracticeFormSection: View {
     // chip. A test keeps this list the same as the conjugation service's.
     /// The forms a student can pick.
     ///
-    /// Used by: chips(_:toggle:); PracticeFormSectionTests.
-    static let offeredForms: [VerbForm] = [.i, .ii, .iii, .iv, .v, .vi, .vii, .viii, .x]
+    /// Used by: chips(_:toggle:); PracticeCardAnswers, for the Which verbs card's
+    /// answer; PracticeFormSectionTests.
+    nonisolated static let offeredForms: [VerbForm] = [.i, .ii, .iii, .iv, .v, .vi, .vii, .viii, .x]
 
     // CHOICE: takes the draft and the intent, not the model, so a test reads the
     // mapping with no model and no recount.

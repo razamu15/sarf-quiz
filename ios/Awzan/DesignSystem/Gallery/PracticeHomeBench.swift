@@ -1,63 +1,77 @@
-// The gallery's pages for the Practice and Home components: chart scope, setup bar, stats, drills, list rows, quote, titles.
+// The gallery's pages for the Practice and Home components: chart scope, disclosure cards, setup bar, stats, drills, list rows, quote, titles.
 
 import SwiftUI
 
-/// Every Practice and Home component in every state, on five gallery pages, each
+/// Every Practice and Home component in every state, on six gallery pages, each
 /// packed to fit one screen so a screenshot shows all of it. The words and numbers are
 /// the design previews' and the spec's; the stats are sample history.
 ///
-/// CHOICE: five pages, not one, because the components fill five screens and a
-/// screenshot does not scroll. Their ids are `chart-scope`, `setup-bar`, `stat-strip`,
-/// `drill-card` and `list-and-quote`; PracticeHomeBenchTests pins them.
+/// CHOICE: six pages, not one, because the components fill six screens and a
+/// screenshot does not scroll. Their ids are `chart-scope`, `disclosure-card`,
+/// `setup-bar`, `stat-strip`, `drill-card` and `list-and-quote`; PracticeHomeBenchTests
+/// pins them.
 ///
 /// CHOICE: the components' previews draw these samples too, so each sample is
 /// written once.
 ///
-/// Used by: DesignSystemGallery, as those five benches; the previews of ChartScope,
-/// SetupBar, StatStrip, DrillCard, ListRow, ListGroup and Quote, for their samples.
+/// Used by: DesignSystemGallery, as those six benches; the previews of ChartScope,
+/// DisclosureCard, SetupBar, StatStrip, DrillCard, ListRow, ListGroup and Quote, for
+/// their samples.
 enum PracticeHomeBench {
     // MARK: - Chart scope
 
-    /// Practice's title, then the chart scope of the default setup and of the amr alone.
+    /// Practice's title, then the chart scope of the default setup, of the māḍī alone
+    /// and of the amr alone.
     ///
     /// Used by: the chart-scope page.
     @MainActor static var chartScopePage: some View {
         VStack(alignment: .leading, spacing: Midad.space6) {
             ScreenTitle("Practice")
             scopeOfTheDefaultSetup
+            scopeOfTheMadiAlone
             scopeOfTheAmrAlone
         }
     }
 
-    /// māḍī and muḍāriʿ, marfūʿ, maʿrūf: two charts, every axis applying.
+    /// māḍī and muḍāriʿ, marfūʿ, maʿrūf: every axis applying.
     ///
     /// Used by: the chart-scope page, and ChartScope's previews.
     @MainActor static var scopeOfTheDefaultSetup: some View {
         ChartScope(
-            tense: tenseAxis(madi: true, mudari: true, amr: false),
-            mood: ChartScopeAxis("Iʿrāb", note: "of the muḍāriʿ", hint: nil, applies: true, chips: moodChips),
-            voice: ChartScopeAxis("Voice", note: nil, hint: nil, applies: true, chips: voiceChips),
-            count: "2 of 9", countLabel: "charts in scope"
+            tense: tenseAxis(madi: true, mudari: true, amr: false, hint: nil),
+            mood: ChartScopeAxis("Iʿrāb", hint: nil, applies: true, chips: moodChips),
+            voice: ChartScopeAxis("Voice", hint: nil, applies: true, chips: voiceChips)
         )
     }
 
-    /// The amr alone: Iʿrāb and Voice cannot apply, so their chips are disabled in
-    /// place with their choices kept and shown, and Voice says why.
+    /// The māḍī alone: no Iʿrāb row, and a line under Tense saying how to bring it.
+    ///
+    /// Used by: the chart-scope page, and the previews of ChartScope and ChipGroup.
+    @MainActor static var scopeOfTheMadiAlone: some View {
+        ChartScope(
+            tense: tenseAxis(madi: true, mudari: false, amr: false, hint: tickMudariForIrab),
+            mood: nil,
+            voice: ChartScopeAxis("Voice", hint: nil, applies: true, chips: voiceChips)
+        )
+    }
+
+    /// The amr alone: no Iʿrāb row, and Voice cannot apply, so its chips are disabled
+    /// in place with their choices kept, and a line says how to bring it.
     ///
     /// Used by: the chart-scope page, and ChartScope's previews.
     @MainActor static var scopeOfTheAmrAlone: some View {
         ChartScope(
-            tense: tenseAxis(madi: false, mudari: false, amr: true),
-            mood: ChartScopeAxis("Iʿrāb", note: "needs the muḍāriʿ", hint: nil, applies: false, chips: moodChips),
-            voice: ChartScopeAxis("Voice", note: nil,
-                                  hint: "The amr has neither voice nor iʿrāb — it is one chart on its own.",
-                                  applies: false, chips: voiceChips),
-            count: "1 of 9", countLabel: "charts in scope"
+            tense: tenseAxis(madi: false, mudari: false, amr: true, hint: tickMudariForIrab),
+            mood: nil,
+            voice: ChartScopeAxis("Voice", hint: "Tick māḍī or muḍāriʿ to choose a voice.",
+                                  applies: false, chips: voiceChips)
         )
     }
 
-    private static func tenseAxis(madi: Bool, mudari: Bool, amr: Bool) -> ChartScopeAxis {
-        ChartScopeAxis("Tense", note: nil, hint: nil, applies: true, chips: [
+    private static let tickMudariForIrab = "Tick muḍāriʿ to choose iʿrāb."
+
+    private static func tenseAxis(madi: Bool, mudari: Bool, amr: Bool, hint: String?) -> ChartScopeAxis {
+        ChartScopeAxis("Tense", hint: hint, applies: true, chips: [
             ChartScopeChip(ChipLabel(english: "māḍī", arabic: "مَاضٍ"), isSelected: madi) {},
             ChartScopeChip(ChipLabel(english: "muḍāriʿ", arabic: "مُضَارِع"), isSelected: mudari) {},
             ChartScopeChip(ChipLabel(english: "amr", arabic: "أَمْر"), isSelected: amr) {},
@@ -66,48 +80,105 @@ enum PracticeHomeBench {
 
     private static var moodChips: [ChartScopeChip] {
         [
-            ChartScopeChip(ChipLabel(english: "marfūʿ"), isSelected: true) {},
-            ChartScopeChip(ChipLabel(english: "manṣūb"), isSelected: false) {},
-            ChartScopeChip(ChipLabel(english: "majzūm"), isSelected: false) {},
+            ChartScopeChip(ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع"), isSelected: true) {},
+            ChartScopeChip(ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"), isSelected: false) {},
+            ChartScopeChip(ChipLabel(english: "majzūm", arabic: "مَجْزُوم"), isSelected: false) {},
         ]
     }
 
     private static var voiceChips: [ChartScopeChip] {
         [
-            ChartScopeChip(ChipLabel(english: "maʿrūf"), isSelected: true) {},
-            ChartScopeChip(ChipLabel(english: "majhūl"), isSelected: false) {},
+            ChartScopeChip(ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف"), isSelected: true) {},
+            ChartScopeChip(ChipLabel(english: "majhūl", arabic: "مَجْهُول"), isSelected: false) {},
         ]
     }
 
+    // MARK: - Disclosure cards
+
+    /// Two cards closed, with their lines and answers, one saying a row has nothing
+    /// ticked; then the verbs card open on its two chip groups.
+    ///
+    /// Used by: the disclosure-card page, and DisclosureCard's previews.
+    @MainActor static var disclosureCards: some View {
+        VStack(spacing: Midad.space5) {
+            DisclosureCard("What kind of question", line: "Pick how each word is asked.",
+                           answer: [PillLabel("Parse the word", arabic: "تَحْلِيل صَرْفِي")],
+                           isExpanded: false, disclosure: cardWords, toggle: {}) { EmptyView() }
+            DisclosureCard("Which charts", line: "Choose which tenses, voices and iʿrāb to include.",
+                           answer: [PillLabel("No tense ticked")],
+                           isExpanded: false, disclosure: cardWords, toggle: {}) { EmptyView() }
+            DisclosureCard("Which verbs", line: nil,
+                           answer: [PillLabel("Sound", arabic: "سَالِم"), PillLabel("Forms I, II, X")],
+                           isExpanded: true, disclosure: cardWords, toggle: {}) { verbGroups }
+        }
+        .padding(.horizontal, Midad.space4)
+    }
+
+    /// Verb type with its line, and Form: two chip groups in their stack.
+    @MainActor private static var verbGroups: some View {
+        ChipGroupStack {
+            ChipGroup("Verb type", hint: "Hamzated and lafīf verbs arrive in a later version.") {
+                Chip(ChipLabel(english: "Sound", arabic: "سَالِم"), isSelected: true) {}
+                Chip(ChipLabel(english: "Doubled", arabic: "مُضَاعَف"), isSelected: false) {}
+                Chip(ChipLabel(english: "Hollow", arabic: "أَجْوَف"), isSelected: false) {}
+            }
+            ChipGroup("Form", hint: nil) {
+                Chip(ChipLabel(numeral: "I", arabic: "مُجَرَّد"), isSelected: true) {}
+                Chip(ChipLabel(numeral: "II", arabic: "فَعَّلَ"), isSelected: true) {}
+                Chip(ChipLabel(numeral: "III", arabic: "فَاعَلَ"), isSelected: false) {}
+                Chip(ChipLabel(numeral: "X", arabic: "اِسْتَفْعَلَ"), isSelected: true) {}
+            }
+        }
+    }
+
+    private static let cardWords = DisclosureWords(expanded: "Expanded", collapsed: "Collapsed",
+                                                   hint: "Shows or hides this card's choices")
+
     // MARK: - Setup bar
 
-    /// The bar asking three kinds closed and open, then the bar with nothing to ask
-    /// closed: its line says why Start is off.
+    /// The bar with the count on Start, asking and with nothing to ask; then the asks
+    /// line closed and open.
     ///
     /// Used by: the setup-bar page.
     @MainActor static var setupBarPage: some View {
         VStack(spacing: Midad.space8) {
+            setupBarCountOnStart
+            setupBarCountOnStartWithNothing
             setupBarAsking
             setupBarAskingOpen
-            setupBarWithNothing
         }
     }
 
-    /// Sound verbs, forms I, II and X, māḍī and muḍāriʿ, maʿrūf, marfūʿ: three kinds
-    /// live, two retired. Closed.
+    /// Sound verbs, forms I, II and X, māḍī and muḍāriʿ, maʿrūf, marfūʿ, with the count
+    /// as Start's second line.
+    ///
+    /// Used by: the setup-bar page, and SetupBar's previews.
+    @MainActor static var setupBarCountOnStart: some View {
+        setupBar(count: "≈ 1,400", countLabel: "words", asks: askingThreeKinds, mode: .countOnStart)
+    }
+
+    /// Nothing left to ask: the line above the row says why, and Start is off with no count.
+    ///
+    /// Used by: the setup-bar page, and SetupBar's previews.
+    @MainActor static var setupBarCountOnStartWithNothing: some View {
+        setupBar(count: "Nothing", countLabel: "in scope", asks: .nothing("Nothing — widen the selection"),
+                 mode: .countOnStart)
+    }
+
+    /// The same setup with the asks line: three kinds live, two retired. Closed.
     ///
     /// Used by: the setup-bar page, and SetupBar's previews.
     @MainActor static var setupBarAsking: some View {
-        setupBar(count: "≈ 1,400", countLabel: "words",
-                 asks: askingThreeKinds, retired: twoRetired)
+        setupBar(count: "≈ 1,400", countLabel: "words", asks: askingThreeKinds,
+                 mode: asksLine(retired: twoRetired, isExpanded: false))
     }
 
     /// The same bar open: the heading and count, each kind ticked, each reason.
     ///
     /// Used by: the setup-bar page, and SetupBar's previews.
     @MainActor static var setupBarAskingOpen: some View {
-        setupBar(count: "≈ 1,400", countLabel: "words",
-                 asks: askingThreeKinds, retired: twoRetired, isExpanded: true)
+        setupBar(count: "≈ 1,400", countLabel: "words", asks: askingThreeKinds,
+                 mode: asksLine(retired: twoRetired, isExpanded: true))
     }
 
     private static let askingThreeKinds = SetupBarAsks.liveKinds([form, tense, doer])
@@ -121,54 +192,26 @@ enum PracticeHomeBench {
         RetiredQuestionKind("Voice", reason: "only one voice reachable"),
     ]
 
-    /// The same setup with the māḍī dropped: two kinds left, three reasons. Open.
-    ///
-    /// Used by: SetupBar's previews.
-    @MainActor static var setupBarNarrowed: some View {
-        setupBar(count: "≈ 700", countLabel: "words",
-                 asks: .liveKinds([form, doer]),
-                 retired: [
-                     RetiredQuestionKind("Tense", reason: "only one tense selected"),
-                     RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
-                     RetiredQuestionKind("Voice", reason: "only one voice reachable"),
-                 ], isExpanded: true)
+    private static func asksLine(retired: [RetiredQuestionKind], isExpanded: Bool) -> SetupBarMode {
+        .asksLine(SetupBarAsksLine(
+            heading: "This setup asks", retired: retired,
+            notAsked: retired.isEmpty ? nil : "\(retired.count) not asked",
+            disclosure: DisclosureWords(expanded: "Expanded", collapsed: "Collapsed",
+                                        hint: "Shows or hides each kind, and why some are not asked"),
+            isExpanded: .constant(isExpanded)))
     }
 
-    /// Nothing left to ask: the line in place of the kinds, and Start disabled. Closed.
-    ///
-    /// Used by: the setup-bar page, and SetupBar's previews.
-    @MainActor static var setupBarWithNothing: some View {
-        setupBar(count: "Nothing", countLabel: "in scope",
-                 asks: .nothing("Nothing — widen the selection"),
-                 retired: [
-                     RetiredQuestionKind("Form", reason: "only one form selected"),
-                     RetiredQuestionKind("Tense", reason: "only one tense selected"),
-                     RetiredQuestionKind("Who the doer can be", reason: "only one pronoun reachable"),
-                 ])
-    }
-
-    @MainActor private static func setupBar(
-        count: String,
-        countLabel: String,
-        asks: SetupBarAsks,
-        retired: [RetiredQuestionKind],
-        isExpanded: Bool = false
-    ) -> some View {
-        SetupBar(heading: "This setup asks", count: count, countLabel: countLabel,
-                 asks: asks, retired: retired,
-                 notAsked: retired.isEmpty ? nil : "\(retired.count) not asked",
-                 disclosure: SetupBarDisclosureWords(expanded: "Expanded", collapsed: "Collapsed",
-                                                     hint: "Shows or hides each kind, and why some are not asked"),
-                 isExpanded: .constant(isExpanded),
-                 lengthLabel: "How many", lengths: lengths, length: .constant("10"),
+    @MainActor private static func setupBar(count: String, countLabel: String, asks: SetupBarAsks,
+                                            mode: SetupBarMode) -> some View {
+        SetupBar(count: count, countLabel: countLabel, asks: asks, mode: mode,
+                 lengthLabel: "How many", lengths: lengths, length: .constant("15"),
                  startLabel: "Start") {}
     }
 
     private static var lengths: [Segment<String>] {
         [
             Segment("5", english: "5"),
-            Segment("10", english: "10"),
-            Segment("20", english: "20"),
+            Segment("15", english: "15"),
             Segment("endless", english: "∞"),
         ]
     }
@@ -292,7 +335,7 @@ enum PracticeHomeBench {
                 ListRow("Mazīd fīhi", arabic: "مَزِيد فِيه", subtitle: "The derived forms II–X, shuffled.") {}
             }
             ListGroup {
-                ListRow("Default quiz length", subtitle: "10") {}
+                ListRow("Default quiz length", subtitle: "15") {}
             }
         }
     }

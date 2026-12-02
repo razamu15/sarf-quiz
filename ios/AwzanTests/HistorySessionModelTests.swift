@@ -209,6 +209,23 @@ struct HistorySessionModelTests {
         #expect(rig.door.opened.first?.plan == HistoryContainer.soundVerbsPlan())
     }
 
+    /// A session saved when 10 and 20 were lengths to choose replays with its own
+    /// length, though neither is a choice now.
+    @Test(arguments: [10, 20])
+    func aReplayKeepsTheSavedLength(_ questions: Int) async throws {
+        let saved = HistoryContainer.soundVerbsPlan()
+        let plan = QuizPlan(quizType: saved.quizType, tenses: saved.tenses, voices: saved.voices, moods: saved.moods,
+                            forms: saved.forms, verbTypes: saved.verbTypes, length: .fixed(questions))
+        let history = try RecordedHistory()
+        let session = try history.play(.custom, plan: plan, startedAt: at,
+                                       answers: [try SampleAnswers.parseAnswer(wrong: [], at: at + 10)], endedAt: nil)
+        let rig = try HistoryRig(history: history, calendar: LocalClock.calendar(LocalClock.utc), now: at)
+        let model = rig.sessionModel(session.persistentModelID)
+        model.open()
+        #expect(await model.startSameSetupAgain(installedKeyboardLanguages: ["ar"]) == .started)
+        #expect(rig.door.opened.first?.plan.length == .fixed(questions))
+    }
+
     /// A restored plan with a verb type left out replays what is left.
     @Test func aReplayDrawsFromWhatIsLeft() async throws {
         let history = try RecordedHistory()

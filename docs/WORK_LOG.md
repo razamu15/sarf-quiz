@@ -7,6 +7,20 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-02 — from your second phone test
+
+- **The Full table opens and closes more slowly:** one shared spring whose length grows with the distance moved
+  (about 0.36 s to leave, from 0.11); the answer card's own timing is unchanged.
+- **Swipe between the four tabs.** They page sideways under the same system tab bar; a half-seen tab is a still that
+  loads when the swipe lands; paging is off while a page is pushed, and under VoiceOver.
+- **Practice redesign, mock-ups only** (`.lavish/practice-ideas.html`): today beside seven ideas in two rounds,
+  the prototype's wizard among them. Waiting on your pick.
+- **Practice rebuilt as three cards**, one open at a time, each with a line about the app and its answer as pills
+  (your pick, 5A, with more space in and between the cards). "This setup asks" is a setting on More, off by default;
+  lengths are 5 · 15 · ∞ with 15 the default (my call); Iʿrāb and Voice chips carry their Arabic. The nine-chart
+  map is gone.
+- Not committed. The tab work ran the full app suite (1,153); the Full table change ran its four suites.
+
 ## 2026-12-01 — stats, history and weak-spot drills
 
 - **Planned on a review page** (`.lavish/stats-history-plan.html`): what existed, the 24 queries against the Swift code,

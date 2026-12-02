@@ -22,7 +22,7 @@ extension PracticeModel {
             let playableTypes: @MainActor () -> [VerbType] = {
                 lexicon.availableTypes(gate: gate, conjugation: conjugation)
             }
-            var draft = PlanDraft.firstOpen(length: .fixed(10))
+            var draft = PlanDraft.firstOpen(length: .fixed(15))
             change(&draft, playableTypes())
             let counter = SetupCounter(lexicon: lexicon, conjugation: conjugation)
             return PracticeModel(draft: draft, counter: counter, playableTypes: playableTypes,

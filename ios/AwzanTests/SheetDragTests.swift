@@ -73,4 +73,46 @@ struct SheetDragTests {
         #expect(SheetDrag.settleMotion(reduceMotion: false) != nil)
         #expect(SheetDrag.settleMotion(reduceMotion: true) == nil)
     }
+
+    /// The answer sheet's spring stays 0.3s with a tenth of bounce, so its feel does not move.
+    @Test func theSheetsSpringIsThreeTenthsOfASecondWithATenthOfBounce() {
+        #expect(SheetDrag.settleSpring.duration == 0.3)
+        #expect(abs(SheetDrag.settleSpring.bounce - 0.1) < 1e-9)
+    }
+
+    /// At the sheet's own distance, or less, the stretched spring is the sheet's.
+    @Test func aShortWayKeepsTheSheetsSpring() {
+        #expect(SheetDrag.settleSpring(travel: SheetDrag.referenceTravel).duration == 0.3)
+        #expect(SheetDrag.settleSpring(travel: 100).duration == 0.3)
+        #expect(SheetDrag.settleSpring(travel: 0).duration == 0.3)
+    }
+
+    /// A longer way takes longer, by the square root of the distance: 2.25 times the way, 1.5 times the time.
+    @Test func aLongerWayTakesLongerBySquareRoot() {
+        let stretched = SheetDrag.settleSpring(travel: SheetDrag.referenceTravel * 2.25).duration
+        #expect(abs(stretched - 0.45) < 1e-9)
+        let table = SheetDrag.settleSpring(travel: 760).duration
+        #expect(table > 0.3 && table < SheetDrag.longestSettleDuration)
+        var last = 0.0
+        for travel in stride(from: CGFloat(0), through: 2000, by: 50) {
+            let duration = SheetDrag.settleSpring(travel: travel).duration
+            #expect(duration >= last)
+            last = duration
+        }
+    }
+
+    /// However far it goes, the spring stops at its cap, with the sheet's bounce.
+    @Test func theStretchedSpringIsCappedAndKeepsTheBounce() {
+        let far = SheetDrag.settleSpring(travel: 5000)
+        #expect(far.duration == SheetDrag.longestSettleDuration)
+        #expect(abs(far.bounce - SheetDrag.settleSpring.bounce) < 1e-9)
+    }
+
+    /// A panel with a way to go springs, and the finger's speed carries in; Reduce Motion
+    /// has none, and a way not yet measured is the sheet's spring.
+    @Test func aPanelWithAWayToGoSpringsOrIsAtOnceUnderReduceMotion() {
+        #expect(SheetDrag.settleMotion(reduceMotion: false, velocity: 2, travel: 760) != nil)
+        #expect(SheetDrag.settleMotion(reduceMotion: false, velocity: 0, travel: nil) != nil)
+        #expect(SheetDrag.settleMotion(reduceMotion: true, velocity: 2, travel: 760) == nil)
+    }
 }

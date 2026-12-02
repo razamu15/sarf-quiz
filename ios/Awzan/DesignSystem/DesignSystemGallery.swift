@@ -18,6 +18,7 @@ struct DesignSystemGallery: View {
         GalleryBench(id: "answer-chips", title: "Answer chips · axis groups") { AnswerBench.chips },
         GalleryBench(id: "typed-answer", title: "The typed answer") { AnswerBench.typedAnswer },
         GalleryBench(id: "chart-scope", title: "Practice · chart scope") { PracticeHomeBench.chartScopePage },
+        GalleryBench(id: "disclosure-card", title: "Practice · disclosure cards") { PracticeHomeBench.disclosureCards },
         GalleryBench(id: "setup-bar", title: "Practice · setup bar") { PracticeHomeBench.setupBarPage },
         GalleryBench(id: "stat-strip", title: "Home · stat strip") { PracticeHomeBench.statStripPage },
         GalleryBench(id: "drill-card", title: "Home · drill cards") { PracticeHomeBench.drillCardPage },

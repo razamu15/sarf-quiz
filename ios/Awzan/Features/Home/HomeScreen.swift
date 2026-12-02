@@ -11,14 +11,13 @@ import SwiftUI
 ///
 /// It is a navigation stack so the stat strip can open the Stats | History page,
 /// while the setting offers it; the stack's own bar is hidden here, where the title
-/// is drawn like the other tabs'.
+/// is drawn like the other tabs'. Whether the page is pushed is the app's tab
+/// stacks', so the tab bar and the pager know when Home is at its root.
 ///
 /// Used by: RootView (the Home tab).
 struct HomeScreen: View {
     let app: AppModel
     @State private var model: HomeModel
-    /// Whether the Stats | History page is pushed. Set by the stat strip's tap.
-    @State private var showsStatsAndHistory = false
 
     init(app: AppModel) {
         self.app = app
@@ -58,7 +57,10 @@ struct HomeScreen: View {
             .background(Midad.ground)
             .groundBehindTheStatusBar()
             .toolbar(.hidden, for: .navigationBar)
-            .statsAndHistoryDestination(isPresented: $showsStatsAndHistory, app: app)
+            .statsAndHistoryDestination(isPresented: app.tabStacks.homeShowsStatsAndHistory, app: app)
+            // FUTURE FIX, Home's reads on the main thread: refresh() reads five history
+            // figures at once on the main thread, about 45 ms with 366 answers saved. A
+            // swipe never waits on it, but a tap on Home or a swipe settling on it does.
             .onAppear { model.refresh() }
             // A quiz over Home has closed: its answers change the numbers and the drill in front.
             .onChange(of: app.quizCover == nil) { _, isClosed in
@@ -72,7 +74,7 @@ struct HomeScreen: View {
     ///
     /// Used by: the body, for the stat strip.
     private var opensStatsAndHistory: (() -> Void)? {
-        app.settings.showsStatsAndHistory ? { showsStatsAndHistory = true } : nil
+        app.settings.showsStatsAndHistory ? { app.tabStacks.home = .statsAndHistory } : nil
     }
 
     private func start(_ drill: DrillPreset) {

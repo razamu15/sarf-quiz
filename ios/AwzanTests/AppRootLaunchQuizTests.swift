@@ -30,7 +30,7 @@ final class AppRootLaunchQuizTests {
         #expect(run.plan.quizType == .produce)
         #expect(run.plan.forms == [.i, .ii, .x])
         #expect(run.sessionKind == .custom)
-        #expect(run.total == 10)
+        #expect(run.total == 15)
     }
 
     @Test func withoutTheSwitchNoQuizIsUp() throws {

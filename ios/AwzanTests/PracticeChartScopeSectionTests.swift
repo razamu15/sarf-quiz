@@ -1,4 +1,4 @@
-// The chart scope's three axes from the draft: labels, notes and the amr's hint, which axes apply, chips in each axis's order keeping their choice, each tapping its own value; the chart count read off the draft; each axis drawn in its place, its chips tapping through to the draft; and no scope for Derived nouns.
+// The charts card's three axes from the draft: labels, the Arabic on every chip, Iʿrāb only with the muḍāriʿ and the line that says so, Voice's applies rule and its line, chips in each axis's order keeping their choice, each tapping its own value; each axis drawn in its place, its chips tapping through to the draft; and no scope for Derived nouns.
 
 import SarfCore
 import SarfQuiz
@@ -9,9 +9,8 @@ import Testing
 @MainActor
 struct PracticeChartScopeSectionTests {
     @Test func theTenseAxisAlwaysAppliesAndCarriesTheArabic() {
-        let axis = PracticeChartScopeSection.tenseAxis(.firstOpen(length: .fixed(10))) { _ in }
+        let axis = PracticeChartScopeSection.tenseAxis(.firstOpen(length: .fixed(15))) { _ in }
         #expect(axis.label == "Tense")
-        #expect(axis.note == nil)
         #expect(axis.hint == nil)
         #expect(axis.applies)
         #expect(axis.chips.map(\.label) == [
@@ -23,137 +22,129 @@ struct PracticeChartScopeSectionTests {
         #expect(PracticeChartScopeSection.tenseAxis(PlanDraft.firstOpen(ticking: [])) { _ in }.applies)
     }
 
-    @Test func onFirstOpenIrabIsOfTheMudari() {
-        let axis = PracticeChartScopeSection.moodAxis(.firstOpen(length: .fixed(10))) { _ in }
+    /// Iʿrāb's chips carry the glossary's Arabic beside the Latin, as Tense's do.
+    @Test func onFirstOpenIrabShowsWithItsArabic() throws {
+        let axis = try #require(PracticeChartScopeSection.moodAxis(.firstOpen(length: .fixed(15))) { _ in })
         #expect(axis.label == "Iʿrāb")
-        #expect(axis.note == "of the muḍāriʿ")
         #expect(axis.hint == nil)
         #expect(axis.applies)
         #expect(axis.chips.map(\.label) == [
-            ChipLabel(english: "marfūʿ"), ChipLabel(english: "manṣūb"), ChipLabel(english: "majzūm"),
+            ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع"),
+            ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"),
+            ChipLabel(english: "majzūm", arabic: "مَجْزُوم"),
         ])
+        #expect(axis.chips.map(\.label) == Mood.allCases.map { ChipLabel(english: $0.term.english, arabic: $0.term.arabic) })
         #expect(axis.chips.map(\.isSelected) == [true, false, false])
     }
 
-    @Test func onFirstOpenVoiceAppliesWithNothingToSay() {
-        let axis = PracticeChartScopeSection.voiceAxis(.firstOpen(length: .fixed(10))) { _ in }
+    /// Voice's chips carry the glossary's Arabic beside the Latin.
+    @Test func onFirstOpenVoiceAppliesWithItsArabicAndNothingToSay() {
+        let axis = PracticeChartScopeSection.voiceAxis(.firstOpen(length: .fixed(15))) { _ in }
         #expect(axis.label == "Voice")
-        #expect(axis.note == nil)
         #expect(axis.hint == nil)
         #expect(axis.applies)
-        #expect(axis.chips.map(\.label) == [ChipLabel(english: "maʿrūf"), ChipLabel(english: "majhūl")])
+        #expect(axis.chips.map(\.label) == [
+            ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف"),
+            ChipLabel(english: "majhūl", arabic: "مَجْهُول"),
+        ])
+        #expect(axis.chips.map(\.label) == Voice.allCases.map { ChipLabel(english: $0.term.english, arabic: $0.term.arabic) })
         #expect(axis.chips.map(\.isSelected) == [true, false])
     }
 
-    /// The amr alone: Iʿrāb needs the muḍāriʿ, Voice says the amr is one chart (the
-    /// hint is under Voice only), and both keep their chips' choice, disabled in place.
-    @Test func theAmrAloneDisablesIrabAndVoiceAndSaysWhy() {
+    /// Without the muḍāriʿ there is no Iʿrāb row, and the line under Tense says how
+    /// to bring it; with it, the row is back and the line goes.
+    @Test(arguments: [[Tense.madi], [.amr], [.madi, .amr], []])
+    func withoutTheMudariIrabIsHiddenAndTenseSaysHowToBringIt(_ tenses: [Tense]) {
+        let draft = PlanDraft.firstOpen(ticking: Set(tenses))
+        #expect(PracticeChartScopeSection.moodAxis(draft) { _ in } == nil)
+        #expect(PracticeChartScopeSection.tenseAxis(draft) { _ in }.hint == "Tick muḍāriʿ to choose iʿrāb.")
+    }
+
+    @Test(arguments: [[Tense.mudari], [.madi, .mudari], [.mudari, .amr]])
+    func withTheMudariIrabShowsAndTenseSaysNothing(_ tenses: [Tense]) {
+        let draft = PlanDraft.firstOpen(ticking: Set(tenses))
+        #expect(PracticeChartScopeSection.moodAxis(draft) { _ in } != nil)
+        #expect(PracticeChartScopeSection.tenseAxis(draft) { _ in }.hint == nil)
+    }
+
+    /// The amr alone: Voice keeps its chips' choice, disabled in place, and its line
+    /// says how to bring it back.
+    @Test func theAmrAloneDisablesVoiceAndSaysHowToBringItBack() {
         let amr = PlanDraft.firstOpen(ticking: [.amr])
-        #expect(PracticeChartScopeSection.tenseAxis(amr) { _ in }.hint == nil)
-        let mood = PracticeChartScopeSection.moodAxis(amr) { _ in }
         let voice = PracticeChartScopeSection.voiceAxis(amr) { _ in }
-        #expect(!mood.applies)
-        #expect(mood.note == "needs the muḍāriʿ")
-        #expect(mood.hint == nil)
-        #expect(mood.chips.map(\.isSelected) == [true, false, false])
         #expect(!voice.applies)
-        #expect(voice.note == nil)
-        #expect(voice.hint == "The amr has neither voice nor iʿrāb — it is one chart on its own.")
+        #expect(voice.applies == amr.voiceApplies)
+        #expect(voice.hint == "Tick māḍī or muḍāriʿ to choose a voice.")
         #expect(voice.chips.map(\.isSelected) == [true, false])
     }
 
-    /// With no tense ticked, Voice can't apply either, and says what it needs.
-    @Test func noTenseDisablesVoiceAndSaysWhatItNeeds() {
-        let none = PlanDraft.firstOpen(ticking: [])
-        let voice = PracticeChartScopeSection.voiceAxis(none) { _ in }
+    /// With no tense ticked, Voice can't apply either, and says the same.
+    @Test func noTenseDisablesVoiceAndSaysHowToBringItBack() {
+        let voice = PracticeChartScopeSection.voiceAxis(PlanDraft.firstOpen(ticking: [])) { _ in }
         #expect(!voice.applies)
-        #expect(voice.note == "needs the māḍī or the muḍāriʿ")
-        #expect(voice.hint == nil)
-        let mood = PracticeChartScopeSection.moodAxis(none) { _ in }
-        #expect(mood.note == "needs the muḍāriʿ")
-        #expect(mood.hint == nil)
+        #expect(voice.hint == "Tick māḍī or muḍāriʿ to choose a voice.")
     }
 
-    /// The māḍī with the amr: Voice applies, with no hint, while Iʿrāb still can't and
-    /// says it needs the muḍāriʿ.
+    /// The māḍī with the amr: Voice applies, with no line.
     @Test func theMadiWithTheAmrKeepsVoice() {
-        let madiAndAmr = PlanDraft.firstOpen(ticking: [.madi, .amr])
-        let voice = PracticeChartScopeSection.voiceAxis(madiAndAmr) { _ in }
+        let voice = PracticeChartScopeSection.voiceAxis(PlanDraft.firstOpen(ticking: [.madi, .amr])) { _ in }
         #expect(voice.applies)
-        #expect(voice.note == nil)
         #expect(voice.hint == nil)
-        let mood = PracticeChartScopeSection.moodAxis(madiAndAmr) { _ in }
-        #expect(!mood.applies)
-        #expect(mood.note == "needs the muḍāriʿ")
     }
 
-    @Test func eachChipTapsItsOwnValue() {
-        let draft = PlanDraft.firstOpen(length: .fixed(10))
+    @Test func eachChipTapsItsOwnValue() throws {
+        let draft = PlanDraft.firstOpen(length: .fixed(15))
         let tenses = TapRecorder<Tense>()
         let moods = TapRecorder<Mood>()
         let voices = TapRecorder<Voice>()
         PracticeChartScopeSection.tenseAxis(draft, toggle: tenses.record).chips.forEach { $0.action() }
-        PracticeChartScopeSection.moodAxis(draft, toggle: moods.record).chips.forEach { $0.action() }
+        try #require(PracticeChartScopeSection.moodAxis(draft, toggle: moods.record)).chips.forEach { $0.action() }
         PracticeChartScopeSection.voiceAxis(draft, toggle: voices.record).chips.forEach { $0.action() }
         #expect(tenses.values == [.madi, .mudari, .amr])
         #expect(moods.values == [.raf, .nasb, .jazm])
         #expect(voices.values == [.malum, .majhul])
     }
 
-    /// Each chip shows its own value's choice: majhūl, manṣūb and the amr ticked
+    /// Each chip shows its own value's choice: majhūl, manṣūb and the muḍāriʿ ticked
     /// alone on their rows.
-    @Test func eachChipShowsItsOwnValuesChoice() {
-        var draft = PlanDraft.firstOpen(length: .fixed(10))
+    @Test func eachChipShowsItsOwnValuesChoice() throws {
+        var draft = PlanDraft.firstOpen(length: .fixed(15))
         draft.toggle(Voice.malum)
         draft.toggle(Voice.majhul)
         draft.toggle(Mood.raf)
         draft.toggle(Mood.nasb)
         draft.toggle(Tense.madi)
-        draft.toggle(Tense.mudari)
-        draft.toggle(Tense.amr)
-        #expect(PracticeChartScopeSection.tenseAxis(draft) { _ in }.chips.map(\.isSelected) == [false, false, true])
-        #expect(PracticeChartScopeSection.moodAxis(draft) { _ in }.chips.map(\.isSelected) == [false, true, false])
+        #expect(PracticeChartScopeSection.tenseAxis(draft) { _ in }.chips.map(\.isSelected) == [false, true, false])
+        #expect(try #require(PracticeChartScopeSection.moodAxis(draft) { _ in }).chips.map(\.isSelected)
+            == [false, true, false])
         #expect(PracticeChartScopeSection.voiceAxis(draft) { _ in }.chips.map(\.isSelected) == [false, true])
     }
 
-    /// The count under the axes is the draft's: the amr alone reads 1 of 9 while the
-    /// count shown is still the first-open one, of two charts.
-    @Test func theChartCountMovesBeforeTheRecountLands() async throws {
+    // CHOICE: the section is checked against a ChartScope drawn from axes given here,
+    // pixel for pixel, not read through Mirror, which would lean on the component's
+    // private field names.
+    /// The section draws each axis in its own place: with the māḍī alone, Tense with
+    /// its line, no Iʿrāb, and Voice.
+    @Test func theSectionDrawsEachAxisInItsPlace() async throws {
         let rig = try PracticeRig()
         let model = rig.model(recount: rig.counter.recount)
-        #expect(PracticeChartScopeSection.chartCount(of: model) == "2 of 9")
-        model.toggle(Tense.madi)
         model.toggle(Tense.mudari)
-        model.toggle(Tense.amr)
-        #expect(PracticeChartScopeSection.chartCount(of: model) == "1 of 9")
-        #expect(model.counted.plan.charts.count == 2)
-        #expect(await HeldRecount.ended(model.runningRecount))
-    }
-
-    // CHOICE: the section is checked against a ChartScope drawn from axes and words
-    // given here, pixel for pixel, not read through Mirror, which would lean on the
-    // component's private field names.
-    /// The section draws each axis in its own place, Iʿrāb under Tense and Voice last,
-    /// and the draft's chart count: the amr alone reads 1 of 9 before its recount lands.
-    @Test func theSectionDrawsEachAxisInItsPlaceAndTheDraftsCount() async throws {
-        let rig = try PracticeRig()
-        let model = rig.model(recount: rig.counter.recount)
-        model.toggle(Tense.madi)
-        model.toggle(Tense.mudari)
-        model.toggle(Tense.amr)
         let draft = model.draft
-        func scope(count: String) -> some View {
-            ChartScope(tense: PracticeChartScopeSection.tenseAxis(draft) { _ in },
-                       mood: PracticeChartScopeSection.moodAxis(draft) { _ in },
-                       voice: PracticeChartScopeSection.voiceAxis(draft) { _ in },
-                       count: count, countLabel: "charts in scope")
-                .frame(width: 358)
-        }
         let drawn = try RenderedView(PracticeChartScopeSection(model: model).frame(width: 358))
-        #expect(model.counted.plan.charts.count == 2)
-        #expect(try drawn.difference(from: RenderedView(scope(count: "1 of 9"))).area == 0)
-        // The comparison sees the count shown's charts, so a match above means something.
-        #expect(try drawn.difference(from: RenderedView(scope(count: "2 of 9"))).area > 0)
+        let expected = try RenderedView(
+            ChartScope(tense: PracticeChartScopeSection.tenseAxis(draft) { _ in }, mood: nil,
+                       voice: PracticeChartScopeSection.voiceAxis(draft) { _ in })
+                .frame(width: 358))
+        #expect(try drawn.difference(from: expected).area == 0)
+        // The comparison sees the Iʿrāb row, so a match above means something.
+        var withMudari = draft
+        withMudari.toggle(Tense.mudari)
+        let withIrab = try RenderedView(
+            ChartScope(tense: PracticeChartScopeSection.tenseAxis(withMudari) { _ in },
+                       mood: PracticeChartScopeSection.moodAxis(withMudari) { _ in },
+                       voice: PracticeChartScopeSection.voiceAxis(withMudari) { _ in })
+                .frame(width: 358))
+        #expect(drawn.size.height < withIrab.size.height, "\(drawn.size) \(withIrab.size)")
         #expect(await HeldRecount.ended(model.runningRecount))
     }
 

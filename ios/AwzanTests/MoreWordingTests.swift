@@ -73,7 +73,7 @@ final class MoreWordingTests {
 
         let length = try #require(model.settingRows.first { $0.id == .defaultQuizLength })
         #expect(length.segments.map(\.value) == length.options)
-        #expect(length.segments.map(\.english) == ["5", "10", "20", "∞"])
+        #expect(length.segments.map(\.english) == ["5", "15", "∞"])
     }
 
     /// No row offers a segment it switches off ("Soon"), and none has Arabic.

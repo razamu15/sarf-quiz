@@ -1,51 +1,67 @@
-// The pinned setup bar: what the last count asks and how much of it there is, how many to play, and Start.
+// The pinned setup bar: how many to play, Start with the count on it, or the line saying what the last count asks.
 
 import SarfCore
 import SarfQuiz
 import SwiftUI
 
-/// The setup bar, from the last count that landed: its count, the kinds it asks,
-/// each kind retired with its rule's own reason, the length row, and Start. Closed
-/// it is a line and a row; a tap on the line opens each kind and its reason. A setup
-/// that gives no question says "Nothing — widen the selection", and Start is off,
-/// even with a kind still live. So does a Start that drew no question, in its own
-/// words, until the draft changes.
+/// The setup bar, from the last count that landed. With the setting off, it is the
+/// length row and Start, the count under Start's label. With "Show what a setup asks"
+/// on, a line above the row gives the count and the kinds it asks, and a tap opens each
+/// kind and each retired kind's reason. A setup that gives no question says "Nothing —
+/// widen the selection" above the row, and Start is off, in either layout. So does a
+/// Start that drew no question, in its own words, until the draft changes.
 ///
-///     ≈ 1,400 words · Form · Tense · Who the doer can be · 2 not asked     ⌃
-///     [ 5 | 10 | 20 | ∞ ]                          [      Start      ]
+///     [ 5 | 15 | ∞ ]   [   Start   ]
+///                      [ ≈ 1,400 words ]
 ///
-/// Used by: PracticeScreen, which pins it above the tab bar and says what Start does;
-/// the previews below.
+/// Used by: PracticeScreen, which pins it above the tab bar, reads the setting and says
+/// what Start does; the previews below.
 struct PracticeSetupBarSection: View {
     let model: PracticeModel
+    /// The "Show what a setup asks" setting, as the screen read it.
+    let showsWhatASetupAsks: Bool
     // CHOICE: the screen says what Start does; the bar starts nothing itself.
     /// What Start does: the screen's.
     let start: () -> Void
 
     // CHOICE: the open panel is the bar's own view state, not the model's, and it is
     // closed again each time the screen appears.
-    /// Whether the bar's panel is open.
+    /// Whether the asks line's panel is open.
     @State private var isExpanded = false
 
     var body: some View {
         let counted = model.counted
         let count = Self.count(of: counted)
-        let retired = Self.retired(counted.relevance)
         SetupBar(
-            heading: PracticeWording.setupBarHeading,
             count: count.figure,
             countLabel: count.unit,
             asks: Self.asks(counted, startGaveNoQuestion: model.startGaveNoQuestion),
-            retired: retired,
-            notAsked: PracticeWording.notAsked(retired.count),
-            disclosure: PracticeWording.setupBarDisclosure,
-            isExpanded: $isExpanded,
+            mode: Self.mode(showsWhatASetupAsks: showsWhatASetupAsks, retired: Self.retired(counted.relevance),
+                            isExpanded: $isExpanded),
             lengthLabel: PracticeWording.lengthLabel,
             lengths: Self.lengths,
             length: Self.length(model.draft, choose: model.choose),
             startLabel: PracticeWording.startLabel,
             start: start)
         .onAppear { isExpanded = false }
+    }
+
+    /// The bar's layout, as the setting says: the count on Start, or the asks line with
+    /// the retired kinds and their note.
+    ///
+    ///     off   countOnStart
+    ///     on    asksLine(This setup asks, 2 not asked, …)
+    ///
+    /// Used by: the body; PracticeSetupBarSectionTests.
+    static func mode(showsWhatASetupAsks: Bool, retired: [RetiredQuestionKind],
+                     isExpanded: Binding<Bool>) -> SetupBarMode {
+        guard showsWhatASetupAsks else { return .countOnStart }
+        return .asksLine(SetupBarAsksLine(
+            heading: PracticeWording.setupBarHeading,
+            retired: retired,
+            notAsked: PracticeWording.notAsked(retired.count),
+            disclosure: PracticeWording.setupBarDisclosure,
+            isExpanded: isExpanded))
     }
 
     /// How much the setup gives, and in what: words for a parse session, questions
@@ -110,7 +126,7 @@ struct PracticeSetupBarSection: View {
 
     // CHOICE: the lengths Settings offers as the default, so the first-open length
     // is always one of them.
-    /// The length row's values, 5, 10, 20 and ∞, as a plan holds them.
+    /// The length row's values, 5, 15 and ∞, as a plan holds them.
     ///
     /// Used by: the body; PracticeSetupBarSectionTests.
     static var lengths: [Segment<QuizPlan.Length>] {
@@ -130,7 +146,14 @@ struct PracticeSetupBarSection: View {
 
 #if DEBUG
 #Preview("PracticeSetupBarSection · first open, Paper", traits: .sizeThatFitsLayout) {
-    PracticeSetupBarSection(model: .preview(), start: {})
+    PracticeSetupBarSection(model: .preview(), showsWhatASetupAsks: false, start: {})
+        .frame(width: 390)
+        .padding(.vertical, Midad.space6)
+        .background(Midad.ground)
+}
+
+#Preview("PracticeSetupBarSection · asks line, Paper", traits: .sizeThatFitsLayout) {
+    PracticeSetupBarSection(model: .preview(), showsWhatASetupAsks: true, start: {})
         .frame(width: 390)
         .padding(.vertical, Midad.space6)
         .background(Midad.ground)
@@ -140,7 +163,7 @@ struct PracticeSetupBarSection: View {
     PracticeSetupBarSection(model: .preview { draft, _ in
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
-    }, start: {})
+    }, showsWhatASetupAsks: false, start: {})
     .frame(width: 390)
     .padding(.vertical, Midad.space6)
     .background(Midad.ground)

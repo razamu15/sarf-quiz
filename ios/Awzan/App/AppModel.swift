@@ -1,5 +1,5 @@
 // What the whole app shares: the verbs, the settings, saved history, the selected
-// tab, and each tab's own state.
+// tab, what each tab has pushed, and each tab's own state.
 
 import Foundation
 import Observation
@@ -52,8 +52,14 @@ final class AppModel {
     /// It lasts as long as the app is open.
     let moreHistory: MoreHistoryModel
 
-    /// The tab on screen. It lasts as long as the app is open.
+    /// The tab on screen, or the one a sideways swipe is settling on. The tab bar,
+    /// the pager and the launch switch all go through it. It lasts as long as the
+    /// app is open.
     var selectedTab: AppTab = .home
+
+    /// What Home and More have pushed over their screens. A tab pages sideways
+    /// only while it is at its root.
+    let tabStacks: TabStacks
 
     /// The quiz cover over the tabs, or nil when none is up. `openQuiz` puts
     /// one up; the cover takes itself down, at Done or Quit.
@@ -70,6 +76,7 @@ final class AppModel {
         let stats = StatsService(context: historyContainer.mainContext, calendar: .autoupdatingCurrent)
         self.stats = stats
         self.weakSpotsReset = weakSpotsReset
+        tabStacks = TabStacks(settings: settings)
         quizRunStarter = QuizRunStarter(makeRecorder: { HistoryRecorder(history: history) },
                                         random: SystemRandomNumberGenerator(), now: Date.init)
         // The date weak spots count from goes with the answers it dated, once they are gone.

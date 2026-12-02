@@ -33,9 +33,10 @@ final class SettingsTests {
         #expect(SettingID.allCases.map(\.rawValue) == [
             "aiExplain", "detailedStats", "compareCharts", "monetization",
             "mahmuzVerbs", "lafifVerbs", "appearance", "defaultQuizLength", "doerQuestionStyle",
+            "showWhatASetupAsks",
         ])
         #expect(Appearance.allCases.map(\.rawValue) == ["system", "paper", "night"])
-        #expect(QuizLengthChoice.allCases.map(\.rawValue) == ["five", "ten", "twenty", "endless"])
+        #expect(QuizLengthChoice.allCases.map(\.rawValue) == ["five", "fifteen", "endless"])
     }
 
     @Test func everySettingIsListedOnce() {
@@ -43,10 +44,10 @@ final class SettingsTests {
         #expect(Settings.entries.allSatisfy { !$0.label.isEmpty })
     }
 
-    /// Settings lists the `user` ones and nothing else.
-    @Test func threeAreForUsersTheRestAreLevers() {
+    /// Settings lists the `user` ones and nothing else, Show what a setup asks last.
+    @Test func fourAreForUsersTheRestAreLevers() {
         #expect(Settings.entries.filter { $0.audience == .user }.map(\.id)
-            == [.appearance, .defaultQuizLength, .doerQuestionStyle])
+            == [.appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks])
         #expect(Settings.entries.filter { $0.audience == .dev }.map(\.id) == [
             .aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs,
         ])
@@ -64,14 +65,43 @@ final class SettingsTests {
         #expect(settings[.mahmuzVerbs] == false)
         #expect(settings[.lafifVerbs] == false)
         #expect(settings[.appearance] == .system)
-        #expect(settings[.defaultQuizLength] == .ten)
+        #expect(settings[.defaultQuizLength] == .fifteen)
+        #expect(settings[.doerQuestionStyle] == .pronoun)
+        #expect(settings[.showWhatASetupAsks] == false)
+    }
+
+    /// The new setting is labelled as More shows it, and offers Off then On.
+    @Test func showWhatASetupAsksIsAnOffOnRow() {
+        let setting = Setting<Bool>.showWhatASetupAsks
+        #expect(setting.label == "Show what a setup asks")
+        #expect(setting.audience == .user)
+        #expect(setting.options.map(\.label) == ["Off", "On"])
     }
 
     @Test func quizLengthsCountQuestions() {
         #expect(QuizLengthChoice.five.questionCount == 5)
-        #expect(QuizLengthChoice.ten.questionCount == 10)
-        #expect(QuizLengthChoice.twenty.questionCount == 20)
+        #expect(QuizLengthChoice.fifteen.questionCount == 15)
         #expect(QuizLengthChoice.endless.questionCount == nil)
+    }
+
+    /// 10 and 20 were choices once. A saved one reads as the default, 15, and stays
+    /// saved as it was until the student picks a length; any other setting saved
+    /// meanwhile keeps it too.
+    @Test(arguments: ["ten", "twenty"])
+    func aSavedLengthThatIsNoLongerAChoiceReadsAsTheDefault(stored: String) {
+        defaults.set(["defaultQuizLength": stored], forKey: "settings.v1")
+        let settings = Settings(defaults: defaults)
+        #expect(settings[.defaultQuizLength] == .fifteen)
+        #expect(Setting<QuizLengthChoice>.defaultQuizLength.currentOption(in: settings)
+            == SettingOption(QuizLengthChoice.fifteen))
+        #expect(onDisk() == ["defaultQuizLength": stored])
+
+        settings[.appearance] = .night
+        #expect(onDisk() == ["defaultQuizLength": stored, "appearance": "night"])
+        #expect(Settings(defaults: defaults)[.defaultQuizLength] == .fifteen)
+
+        settings[.defaultQuizLength] = .five
+        #expect(onDisk() == ["defaultQuizLength": "five", "appearance": "night"])
     }
 
     // MARK: Saving

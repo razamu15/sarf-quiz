@@ -2,8 +2,9 @@
 
 import SwiftUI
 
-/// The tab bar and what each tab shows, and the quiz cover over them when one is
-/// up. Also applies the appearance setting, so every screen below follows it.
+/// The tab bar and what each tab shows, swiped between or picked from the bar,
+/// and the quiz cover over them when one is up. Also applies the appearance
+/// setting, so every screen below follows it.
 ///
 /// Used by: AppRoot.
 struct RootView: View {
@@ -11,16 +12,16 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var model = model
-        TabView(selection: $model.selectedTab) {
-            ForEach(AppTab.allCases, id: \.self) { tab in
-                Tab(tab.title, systemImage: tab.systemImage, value: tab) {
-                    screen(for: tab)
-                        .toolbarBackground(Midad.raised, for: .tabBar)
-                        .toolbarBackgroundVisibility(.visible, for: .tabBar)
-                }
-            }
+        TabPager(selectedTab: model.selectedTab,
+                 tabsAtRoot: model.tabStacks.tabsAtRoot,
+                 layoutSettings: TabLayoutSettings(showsWhatASetupAsks: model.settings[.showWhatASetupAsks]),
+                 select: { model.selectedTab = $0 },
+                 popToRoot: { model.tabStacks.popToRoot($0) }) { tab in
+            screen(for: tab)
+                .tint(Midad.ink)
         }
-        .tint(Midad.ink)
+        // The pager places the tab bar itself, and gives each screen the safe area above it.
+        .ignoresSafeArea()
         // The one quiz cover, over every tab and with no tab bar. The cover takes itself down.
         .fullScreenCover(item: $model.quizCover) { cover in
             QuizCoverScreen(cover: cover, lexicon: model.lexicon, conjugation: model.conjugation, stats: model.stats)
@@ -33,7 +34,10 @@ struct RootView: View {
     private func screen(for tab: AppTab) -> some View {
         switch tab {
         case .home: HomeScreen(app: model)
-        case .practice: PracticeScreen(model: model.practice, openQuiz: model.openQuiz)
+        case .practice:
+            PracticeScreen(model: model.practice,
+                           showsWhatASetupAsks: { model.settings[.showWhatASetupAsks] },
+                           openQuiz: model.openQuiz)
         case .tables: TablesScreen(model: model.tables)
         case .more: MoreScreen(app: model, model: model.more, history: model.moreHistory)
         }

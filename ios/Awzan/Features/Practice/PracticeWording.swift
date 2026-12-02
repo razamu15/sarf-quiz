@@ -1,20 +1,106 @@
-// The words the Practice sections write that the glossary doesn't have, kept apart from the views so they can be tested without drawing anything.
+// The words the Practice screen writes that the glossary doesn't have, kept apart from the views so they can be tested without drawing anything.
 
 import Foundation
 import SarfCore
 import SarfQuiz
 
-/// Practice's own words: its section and axis labels, the chart scope's notes,
-/// hint and count, the verb-type row's sentence, the setup bar's words, and the
-/// Arabic keyboard sheet's. The names of grammar ideas (māḍī, Hollow, Parse the
-/// word) are the glossary's.
+/// Practice's own words: the cards' titles and lines, the answers' words, the row
+/// labels, the lines saying how to bring a row back, and the setup bar's words. Every
+/// sentence here is about the app: what a tap does, what Start does. The names of
+/// grammar ideas (māḍī, Hollow, Parse the word) are the glossary's.
 ///
-/// Used by: the Practice sections, the Practice screen's title, the Arabic keyboard sheet.
+/// Used by: the Practice screen, its sections and its setup bar; PracticeCardAnswers.
 enum PracticeWording {
-    // MARK: The sections
-
     static let screenTitle = "Practice"
-    static let quizTypeLabel = "What kind of question"
+
+    // MARK: The cards
+
+    /// A card's title.
+    ///
+    /// Used by: the Practice screen.
+    static func title(of card: PracticeCard) -> String {
+        switch card {
+        case .quizType: return "What kind of question"
+        case .verbs:    return "Which verbs"
+        case .charts:   return "Which charts"
+        }
+    }
+
+    // CHOICE: each line opens with a different word, so three cards don't read
+    // "Tick … to include" three times.
+    /// The line under a closed card's title: what to do on the card.
+    ///
+    /// Used by: the Practice screen.
+    static func line(of card: PracticeCard) -> String {
+        switch card {
+        case .quizType: return "Pick how each word is asked."
+        case .verbs:    return "Tick one or more verb types and forms."
+        case .charts:   return "Choose which tenses, voices and iʿrāb to include."
+        }
+    }
+
+    /// What a screen reader says for a card being open or closed.
+    ///
+    /// Used by: the Practice screen's cards.
+    static let cardDisclosure = DisclosureWords(
+        expanded: "Expanded", collapsed: "Collapsed", hint: "Shows or hides this card's choices")
+
+    // MARK: The answers
+
+    /// A row with nothing ticked, said on its card's answer, since that is why Start
+    /// gives nothing.
+    static let noVerbTypeTicked = "No verb type ticked"
+    static let noFormTicked = "No form ticked"
+    static let noTenseTicked = "No tense ticked"
+    static let noVoiceTicked = "No voice ticked"
+    static let noMoodTicked = "No iʿrāb ticked"
+    static let allForms = "All forms"
+
+    // CHOICE: the number spelled out, as the design writes it, since every word
+    // around it is English.
+    /// Every verb type the app offers, ticked.
+    ///
+    ///     5   →   All five verb types
+    ///
+    /// Used by: PracticeCardAnswers.verbs(_:playableTypes:).
+    static func allVerbTypes(_ offeredCount: Int) -> String {
+        let english = NumberFormatter()
+        english.locale = Locale(identifier: "en_US")
+        english.numberStyle = .spellOut
+        // A formatter that can't spell it leaves the figure, which says the same.
+        return "All \(english.string(from: offeredCount as NSNumber) ?? String(offeredCount)) verb types"
+    }
+
+    // CHOICE: a run of three or more forms is shortened (I–IV); two side by side are
+    // listed (I, II), as the design writes them. Form IX gets no chip, so VIII and X
+    // are not a run.
+    /// The ticked forms, in form order, with runs shortened.
+    ///
+    ///     I, II, X          Forms I, II, X
+    ///     I, II, III, IV    Forms I–IV
+    ///     VII               Form VII
+    ///
+    /// Used by: PracticeCardAnswers.verbs(_:playableTypes:).
+    static func forms(_ ticked: Set<VerbForm>) -> String {
+        let positions = VerbForm.allCases.indices.filter { ticked.contains(VerbForm.allCases[$0]) }
+        var runs: [[Int]] = []
+        for position in positions {
+            if let last = runs.last?.last, last == position - 1 {
+                runs[runs.count - 1].append(position)
+            } else {
+                runs.append([position])
+            }
+        }
+        let numeral = { (position: Int) in VerbForm.allCases[position].term.english }
+        let parts = runs.flatMap { run -> [String] in
+            guard let first = run.first, let last = run.last, run.count >= 3 else { return run.map(numeral) }
+            return [numeral(first) + "–" + numeral(last)]
+        }
+        return (positions.count == 1 ? "Form " : "Forms ") + parts.joined(separator: ", ")
+    }
+
+    // MARK: The verbs card
+
     static let verbTypeLabel = "Verb type"
     static let formLabel = "Form"
 
@@ -38,33 +124,16 @@ enum PracticeWording {
         return "\(names) verbs arrive in a later version."
     }
 
-    // MARK: The chart scope
+    // MARK: The charts card
 
     static let tenseLabel = "Tense"
     static let moodLabel = "Iʿrāb"
     static let voiceLabel = "Voice"
 
-    /// After the Iʿrāb label while the muḍāriʿ is ticked.
-    static let moodOfTheMudari = "of the muḍāriʿ"
-    /// After the Iʿrāb label while it can't apply.
-    static let moodNeedsTheMudari = "needs the muḍāriʿ"
-    // CHOICE: Voice says what it needs when no tense is ticked, as Iʿrāb does
-    // without the muḍāriʿ, so a disabled row always says why.
-    /// After the Voice label while no tense is ticked.
-    static let voiceNeedsATense = "needs the māḍī or the muḍāriʿ"
-    /// Under the Voice chips when the amr is the only tense.
-    static let amrIsOneChart = "The amr has neither voice nor iʿrāb — it is one chart on its own."
-
-    /// The charts in scope out of all there are.
-    ///
-    ///     2   →   2 of 9
-    ///
-    /// Used by: the Practice chart scope's count.
-    static func chartCount(_ chartsInScope: Int) -> String {
-        "\(chartsInScope) of \(ChartShape.all.count)"
-    }
-
-    static let chartCountLabel = "charts in scope"
+    /// Under the Tense chips while the Iʿrāb row is hidden.
+    static let tickMudariForMood = "Tick muḍāriʿ to choose iʿrāb."
+    /// Under the Voice chips while they are off: the amr alone, or no tense.
+    static let tickMadiOrMudariForVoice = "Tick māḍī or muḍāriʿ to choose a voice."
 
     // MARK: The setup bar
 
@@ -73,8 +142,8 @@ enum PracticeWording {
     static let startLabel = "Start"
 
     // CHOICE: the count is the number of kinds, so "1 not asked" is the same words.
-    /// The collapsed line's note for the kinds the setup does not ask. Nil when none
-    /// is retired.
+    /// The asks line's note for the kinds the setup does not ask. Nil when none is
+    /// retired.
     ///
     ///     2   →   2 not asked
     ///     0   →   nil
@@ -84,10 +153,10 @@ enum PracticeWording {
         retiredCount == 0 ? nil : "\(retiredCount) not asked"
     }
 
-    /// What a screen reader says for the setup bar's first line being open or closed.
+    /// What a screen reader says for the asks line being open or closed.
     ///
     /// Used by: the Practice setup bar.
-    static let setupBarDisclosure = SetupBarDisclosureWords(
+    static let setupBarDisclosure = DisclosureWords(
         expanded: "Expanded", collapsed: "Collapsed",
         hint: "Shows or hides each kind, and why some are not asked")
 

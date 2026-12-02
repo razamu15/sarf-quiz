@@ -11,6 +11,7 @@ enum SettingID: String, CaseIterable, Sendable {
     case appearance
     case defaultQuizLength
     case doerQuestionStyle
+    case showWhatASetupAsks
 }
 
 /// Who a setting is for. `dev` levers are flipped by us and never shown in
@@ -44,8 +45,7 @@ extension SettingChoice where Self: CaseIterable {
     static var choices: [Self] { Array(allCases) }
 }
 
-// CHOICE: a lever offers Off and On, though no screen shows them yet, as every
-// kind of value labels its values.
+/// Off and On, as More's rows and the debug page offer an on/off setting.
 extension Bool: SettingChoice {
     init?(stored: String) { self.init(stored) }
     var stored: String { description }

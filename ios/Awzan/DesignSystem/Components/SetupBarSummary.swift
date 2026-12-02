@@ -1,4 +1,4 @@
-// What the setup bar's one collapsed line says, and the words its expand and collapse state is read in.
+// What the setup bar's one collapsed line says.
 
 /// The bar's collapsed first line, as words: the count and the live kinds, or the one
 /// line that says why Start is off. Pure, so a test reads it without drawing the bar.
@@ -87,24 +87,5 @@ enum SetupBarSummary: Equatable {
         case .blocked(let line):
             return line
         }
-    }
-}
-
-/// The words a screen reader hears for the first line's open and closed state.
-///
-///     SetupBarDisclosureWords(expanded: "Expanded", collapsed: "Collapsed",
-///                             hint: "Shows or hides each kind and why some are not asked")
-///
-/// Used by: SetupBar, for the first-line button's value and hint; PracticeSetupBarSection,
-/// which passes Practice's words; the gallery's PracticeHomeBench.
-public struct SetupBarDisclosureWords: Equatable, Sendable {
-    public let expanded: String
-    public let collapsed: String
-    public let hint: String
-
-    public init(expanded: String, collapsed: String, hint: String) {
-        self.expanded = expanded
-        self.collapsed = collapsed
-        self.hint = hint
     }
 }

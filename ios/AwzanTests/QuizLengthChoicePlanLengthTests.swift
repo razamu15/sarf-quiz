@@ -8,8 +8,7 @@ struct QuizLengthChoicePlanLengthTests {
     /// Every choice, written out: a set number of questions, or endless.
     @Test func eachChoiceIsItsPlansLength() {
         #expect(QuizLengthChoice.five.planLength == .fixed(5))
-        #expect(QuizLengthChoice.ten.planLength == .fixed(10))
-        #expect(QuizLengthChoice.twenty.planLength == .fixed(20))
+        #expect(QuizLengthChoice.fifteen.planLength == .fixed(15))
         #expect(QuizLengthChoice.endless.planLength == .endless)
     }
 

@@ -20,22 +20,32 @@ final class AppModelPracticeTests {
         UserDefaults.standard.removePersistentDomain(forName: storageName)
     }
 
-    /// On first open the draft is the spec's, ten questions long by default,
+    /// On first open the draft is the spec's, fifteen questions long by default,
     /// and it is already counted: 1,400 words.
     @Test func thePracticeTabOpensOnTheFirstOpenDraft() throws {
         let app = try AppModel.load(settings: settings)
-        #expect(app.practice.draft == .firstOpen(length: .fixed(10)))
+        #expect(app.practice.draft == .firstOpen(length: .fixed(15)))
         #expect(app.practice.counted.plan == app.practice.draft.plan(playableTypes: app.playableTypes))
         #expect(app.practice.counted.questionCount == .words(1400))
     }
 
     /// The first-open length is the student's default quiz length.
-    @Test(arguments: [(QuizLengthChoice.five, QuizPlan.Length.fixed(5)), (.twenty, .fixed(20)), (.endless, .endless)])
+    @Test(arguments: [(QuizLengthChoice.five, QuizPlan.Length.fixed(5)), (.fifteen, .fixed(15)), (.endless, .endless)])
     func theFirstOpenLengthIsTheDefaultQuizLength(choice: QuizLengthChoice, length: QuizPlan.Length) throws {
         settings[.defaultQuizLength] = choice
         let app = try AppModel.load(settings: settings)
         #expect(app.practice.draft.length == length)
         #expect(app.practice.counted.plan.length == length)
+    }
+
+    /// A default of 10 or 20 saved before those stopped being choices opens Practice
+    /// at the new default, 15.
+    @Test(arguments: ["ten", "twenty"])
+    func aSavedLengthThatIsNoLongerAChoiceOpensAtFifteen(stored: String) throws {
+        let storage = try #require(UserDefaults(suiteName: storageName))
+        storage.set(["defaultQuizLength": stored], forKey: "settings.v1")
+        let app = try AppModel.load(settings: Settings(defaults: storage))
+        #expect(app.practice.draft.length == .fixed(15))
     }
 
     /// The Practice model reads the app's playable types each time, so a

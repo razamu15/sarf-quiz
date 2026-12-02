@@ -1,4 +1,4 @@
-// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, the line for a start that drew no question, each retired kind with its rule's reason, the closed line each of those gives, the lengths, the length row's reads and taps, each word drawn in its place, and the drawn bar's length row and Start tapped.
+// The setup bar from a real count: the count in its unit, the live kinds in the rules' order or the line to widen, the line for a start that drew no question, each retired kind with its rule's reason, the closed line each of those gives, the layout the setting picks, the lengths, the length row's reads and taps, each word drawn in its place in both layouts, and the drawn bar's length row and Start tapped.
 //
 // The counts and kinds are relevance.js's for the same plans (product-spec/screens/03-practice.md's table, and
 // Fixtures/plan-pools.json in SarfQuiz's tests).
@@ -198,10 +198,10 @@ struct PracticeSetupBarSectionTests {
         #expect(PracticeWording.notAsked(3) == "3 not asked")
     }
 
-    @Test func theLengthsAreFiveTenTwentyAndEndless() {
+    @Test func theLengthsAreFiveFifteenAndEndless() {
         let lengths = PracticeSetupBarSection.lengths
-        #expect(lengths.map(\.value) == [.fixed(5), .fixed(10), .fixed(20), .endless])
-        #expect(lengths.map(\.english) == ["5", "10", "20", "∞"])
+        #expect(lengths.map(\.value) == [.fixed(5), .fixed(15), .endless])
+        #expect(lengths.map(\.english) == ["5", "15", "∞"])
         #expect(lengths.allSatisfy { $0.arabic == nil && $0.isEnabled })
     }
 
@@ -225,36 +225,106 @@ struct PracticeSetupBarSectionTests {
         #expect(await HeldRecount.ended(model.runningRecount))
     }
 
+    // MARK: The layout the setting picks
+
+    /// Off: the count on Start, with nothing else to carry.
+    @Test func withTheSettingOffTheCountIsOnStart() {
+        let mode = PracticeSetupBarSection.mode(showsWhatASetupAsks: false, retired: [Self.voice],
+                                                isExpanded: .constant(false))
+        guard case .countOnStart = mode else {
+            Issue.record("the setting off gives the count on Start")
+            return
+        }
+    }
+
+    /// On: the asks line, with Practice's heading, the retired kinds, their note, and
+    /// the panel's state as the section holds it.
+    @Test func withTheSettingOnTheBarHasTheAsksLine() throws {
+        var isExpanded = true
+        let mode = PracticeSetupBarSection.mode(
+            showsWhatASetupAsks: true, retired: [Self.voice, Self.mood],
+            isExpanded: Binding(get: { isExpanded }, set: { isExpanded = $0 }))
+        guard case .asksLine(let line) = mode else {
+            Issue.record("the setting on gives the asks line")
+            return
+        }
+        #expect(line.heading == "This setup asks")
+        #expect(line.retired == [Self.voice, Self.mood])
+        #expect(line.notAsked == "2 not asked")
+        #expect(line.disclosure == PracticeWording.setupBarDisclosure)
+        #expect(line.isExpanded.wrappedValue)
+        line.isExpanded.wrappedValue = false
+        #expect(!isExpanded)
+    }
+
+    private static let voice = RetiredQuestionKind("Voice", reason: "only one voice reachable")
+    private static let mood = RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state")
+
+    // MARK: Drawn
+
+    /// The lengths as the section offers them, written out.
+    private static let drawnLengths = [Segment(QuizPlan.Length.fixed(5), english: "5"),
+                                       Segment(.fixed(15), english: "15"), Segment(.endless, english: "∞")]
+
+    /// A bar drawn from words given here, in either layout, at 390pt.
+    private func bar(count: String, countLabel: String, asks: SetupBarAsks = .liveKinds([.form, .tense, .doer]),
+                     asksLine: Bool) -> some View {
+        let mode: SetupBarMode = asksLine
+            ? .asksLine(SetupBarAsksLine(
+                heading: "This setup asks", retired: [Self.mood, Self.voice], notAsked: "2 not asked",
+                disclosure: DisclosureWords(expanded: "Expanded", collapsed: "Collapsed",
+                                            hint: "Shows or hides each kind, and why some are not asked"),
+                isExpanded: .constant(false)))
+            : .countOnStart
+        return SetupBar(count: count, countLabel: countLabel, asks: asks, mode: mode,
+                        lengthLabel: "How many", lengths: Self.drawnLengths, length: .constant(.fixed(10)),
+                        startLabel: "Start") {}
+            .frame(width: 390)
+    }
+
     // CHOICE: the section is checked against a SetupBar drawn from words given here,
     // pixel for pixel, not read through Mirror, which would lean on the component's
     // private field names.
-    /// On first open the section draws the closed bar with each word in its own place: the
-    /// figure before its unit, the kinds, the note, and the length.
-    @Test func onFirstOpenTheSectionDrawsEachWordInItsPlace() throws {
+    /// On first open, setting off, the section draws the count on Start: the figure
+    /// before its unit, and the length.
+    @Test func onFirstOpenTheSectionDrawsTheCountOnStart() throws {
         let model = rig.model(recount: rig.counter.recount)
-        func bar(count: String, countLabel: String) -> some View {
-            SetupBar(heading: "This setup asks", count: count, countLabel: countLabel,
-                     asks: .liveKinds([.form, .tense, .doer]),
-                     retired: [
-                         RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
-                         RetiredQuestionKind("Voice", reason: "only one voice reachable"),
-                     ],
-                     notAsked: "2 not asked",
-                     disclosure: SetupBarDisclosureWords(
-                        expanded: "Expanded", collapsed: "Collapsed",
-                        hint: "Shows or hides each kind, and why some are not asked"),
-                     isExpanded: .constant(false),
-                     lengthLabel: "How many",
-                     lengths: [Segment(QuizPlan.Length.fixed(5), english: "5"), Segment(.fixed(10), english: "10"),
-                               Segment(.fixed(20), english: "20"), Segment(.endless, english: "∞")],
-                     length: .constant(.fixed(10)),
-                     startLabel: "Start") {}
-                .frame(width: 390)
-        }
-        let drawn = try RenderedView(PracticeSetupBarSection(model: model, start: {}).frame(width: 390))
-        #expect(try drawn.difference(from: RenderedView(bar(count: "≈ 1,400", countLabel: "words"))).area == 0)
+        let drawn = try RenderedView(PracticeSetupBarSection(model: model, showsWhatASetupAsks: false, start: {})
+            .frame(width: 390))
+        #expect(try drawn.difference(from: RenderedView(bar(count: "≈ 1,400", countLabel: "words",
+                                                            asksLine: false))).area == 0)
         // The comparison sees the figure and its unit swapped, so a match above means something.
-        #expect(try drawn.difference(from: RenderedView(bar(count: "words", countLabel: "≈ 1,400"))).area > 0)
+        #expect(try drawn.difference(from: RenderedView(bar(count: "words", countLabel: "≈ 1,400",
+                                                            asksLine: false))).area > 0)
+        // The other layout is a line taller.
+        #expect(try RenderedView(bar(count: "≈ 1,400", countLabel: "words", asksLine: true)).size.height
+            > drawn.size.height + 30)
+    }
+
+    /// With the setting on, the section draws the closed asks line with each word in
+    /// its place: the figure before its unit, the kinds, the note, and the length.
+    @Test func withTheSettingOnTheSectionDrawsTheAsksLine() throws {
+        let model = rig.model(recount: rig.counter.recount)
+        let drawn = try RenderedView(PracticeSetupBarSection(model: model, showsWhatASetupAsks: true, start: {})
+            .frame(width: 390))
+        #expect(try drawn.difference(from: RenderedView(bar(count: "≈ 1,400", countLabel: "words",
+                                                            asksLine: true))).area == 0)
+        #expect(try drawn.difference(from: RenderedView(bar(count: "words", countLabel: "≈ 1,400",
+                                                            asksLine: true))).area > 0)
+    }
+
+    /// A setup that gives no question, setting off: the widen line above the row and
+    /// Start off, as the bar draws them from those words.
+    @Test func withNothingInScopeTheSectionSaysWhyAboveTheRow() async throws {
+        let model = rig.model(recount: rig.counter.recount)
+        model.toggle(Tense.madi)
+        model.toggle(Tense.mudari)
+        #expect(await HeldRecount.ended(model.runningRecount))
+        let drawn = try RenderedView(PracticeSetupBarSection(model: model, showsWhatASetupAsks: false, start: {})
+            .frame(width: 390))
+        #expect(try drawn.difference(from: RenderedView(bar(
+            count: "Nothing", countLabel: "in scope", asks: .nothing("Nothing — widen the selection"),
+            asksLine: false))).area == 0)
     }
 
     // CHOICE: a drawing can't see a tap, so the length row's binding and Start are
@@ -267,7 +337,8 @@ struct PracticeSetupBarSectionTests {
         var starts = 0
         // The one SetupBar the section hands over; the closures beside it, such as the
         // screen-appearance reset, are not Start.
-        let bars = StoredValues.all(SetupBar<QuizPlan.Length>.self, in: PracticeSetupBarSection(model: model) { starts += 1 }.body)
+        let section = PracticeSetupBarSection(model: model, showsWhatASetupAsks: false) { starts += 1 }
+        let bars = StoredValues.all(SetupBar<QuizPlan.Length>.self, in: section.body)
         try #require(bars.count == 1)
         let bar = bars[0]
         let lengthRows = StoredValues.all(Binding<QuizPlan.Length>.self, in: bar)

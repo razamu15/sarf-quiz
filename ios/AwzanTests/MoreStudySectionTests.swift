@@ -26,11 +26,14 @@ final class MoreStudySectionTests {
     }
 
     @Test func eachControlShowsItsRowsValue() throws {
-        settings[.defaultQuizLength] = .twenty
+        settings[.defaultQuizLength] = .five
+        settings[.showWhatASetupAsks] = true
         #expect(MoreStudySection.selection(of: try row(.appearance), in: model).wrappedValue
             == SettingOption(Appearance.system))
         #expect(MoreStudySection.selection(of: try row(.defaultQuizLength), in: model).wrappedValue
-            == SettingOption(QuizLengthChoice.twenty))
+            == SettingOption(QuizLengthChoice.five))
+        #expect(MoreStudySection.selection(of: try row(.showWhatASetupAsks), in: model).wrappedValue
+            == SettingOption(true))
     }
 
     /// Tapping Night on the Appearance control saves it, and the row drawn next
@@ -41,6 +44,15 @@ final class MoreStudySectionTests {
         #expect(settings[.appearance] == .night)
         #expect(MoreStudySection.selection(of: try row(.appearance), in: model).wrappedValue
             == SettingOption(Appearance.night))
+    }
+
+    /// Tapping On for Show what a setup asks saves it, and nothing else.
+    @Test func tappingOnShowsWhatASetupAsks() throws {
+        let asks = MoreStudySection.selection(of: try row(.showWhatASetupAsks), in: model)
+        #expect(asks.wrappedValue == SettingOption(false))
+        asks.wrappedValue = SettingOption(true)
+        #expect(settings[.showWhatASetupAsks] == true)
+        #expect(settings[.defaultQuizLength] == .fifteen)
     }
 
     /// Tapping ∞ on the length control saves only the length.

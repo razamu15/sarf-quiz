@@ -3,9 +3,9 @@
 //
 // An HStack can't wrap, and a grid makes every item the same width.
 //
-// Used by: Tables' form chips; AxisGroup, for the chips of the parse card and
-// Practice's chart scope; the prompt card's pills; the setup bar's live kinds; the
-// drill card's facts.
+// Used by: Tables' form chips; AxisGroup, for the chips of the parse card; ChipGroup,
+// for Practice's chips; DisclosureCard, for a card's answer; the prompt card's pills;
+// the setup bar's live kinds; the drill card's facts.
 
 import SwiftUI
 
@@ -32,7 +32,7 @@ public struct FlowLayout: Layout {
         for row in rows(width: bounds.width, subviews: subviews) {
             var x = bounds.minX
             for index in row.indices {
-                let size = subviews[index].sizeThatFits(.unspecified)
+                let size = fittedSize(of: subviews[index], width: bounds.width)
                 subviews[index].place(
                     at: CGPoint(x: x, y: y + (row.height - size.height) / 2),
                     proposal: ProposedViewSize(size)
@@ -41,6 +41,17 @@ public struct FlowLayout: Layout {
             }
             y += row.height + lineSpacing
         }
+    }
+
+    // CHOICE: an item wider than the whole line is offered the line's width, so it
+    // wraps or shortens inside the line, as a pill does at the largest text sizes,
+    // rather than running past the edge.
+    /// An item's own size, or, when that is wider than the line, its size at the
+    /// line's width.
+    private func fittedSize(of subview: LayoutSubview, width limit: CGFloat) -> CGSize {
+        let ideal = subview.sizeThatFits(.unspecified)
+        guard ideal.width > limit else { return ideal }
+        return subview.sizeThatFits(ProposedViewSize(width: limit, height: nil))
     }
 
     private struct Row {
@@ -53,7 +64,7 @@ public struct FlowLayout: Layout {
         var rows: [Row] = []
         var row = Row()
         for index in subviews.indices {
-            let size = subviews[index].sizeThatFits(.unspecified)
+            let size = fittedSize(of: subviews[index], width: limit)
             let needed = row.indices.isEmpty ? size.width : row.width + spacing + size.width
             // Start a new row when this item doesn't fit. An item wider than the
             // whole line still gets a row of its own.

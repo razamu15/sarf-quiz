@@ -9,7 +9,8 @@ import SwiftUI
 ///
 /// It is a navigation stack so the Licences row and the Stats and history row
 /// can open their pages; the stack's own bar is hidden here, where the title is
-/// drawn like the other tabs'.
+/// drawn like the other tabs'. Which page is pushed is the app's tab stacks', so
+/// the tab bar and the pager know when More is at its root.
 ///
 /// Used by: RootView (the More tab).
 struct MoreScreen: View {
@@ -17,10 +18,8 @@ struct MoreScreen: View {
     let model: MoreModel
     let history: MoreHistoryModel
 
-    /// Whether the Stats | History page is pushed. Set by the Stats and history row's tap.
-    @State private var showsStatsAndHistory = false
-
     var body: some View {
+        let stacks = app.tabStacks
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Midad.space6) {
@@ -28,11 +27,11 @@ struct MoreScreen: View {
                         .typeStyle(.screenTitle)
                         .foregroundStyle(Midad.ink)
                         .accessibilityAddTraits(.isHeader)
-                    MoreStudySection(model: model, openStatsAndHistory: { showsStatsAndHistory = true })
+                    MoreStudySection(model: model, openStatsAndHistory: { stacks.more = .statsAndHistory })
                     MoreYourDataSection(history: history)
-                    MoreAboutSection(model: model)
+                    MoreAboutSection(model: model, showsLicences: stacks.moreShows(.licences))
                     #if DEBUG
-                    MoreDebugSection(model: model)
+                    MoreDebugSection(model: model, showsDebugPage: stacks.moreShows(.debug))
                     #endif
                 }
                 .padding(.horizontal, Midad.space4)
@@ -42,7 +41,7 @@ struct MoreScreen: View {
             .background(Midad.ground)
             .groundBehindTheStatusBar()
             .toolbar(.hidden, for: .navigationBar)
-            .statsAndHistoryDestination(isPresented: $showsStatsAndHistory, app: app)
+            .statsAndHistoryDestination(isPresented: stacks.moreShows(.statsAndHistory), app: app)
         }
     }
 }

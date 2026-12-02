@@ -26,6 +26,7 @@ final class Settings {
         Setting<Appearance>.appearance,
         Setting<QuizLengthChoice>.defaultQuizLength,
         Setting<DoerQuestionStyle>.doerQuestionStyle,
+        Setting<Bool>.showWhatASetupAsks,
     ]
 
     private static let storageKey = "settings.v1"

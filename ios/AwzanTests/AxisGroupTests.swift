@@ -1,5 +1,5 @@
 // What an axis group draws: an `under` group sits 22pt in, behind a 2pt rule in `line` 8pt
-// from the edge; a graded row's mark; a hint under the chips.
+// from the edge; a graded row's mark.
 
 import SwiftUI
 import Testing
@@ -52,16 +52,6 @@ struct AxisGroupTests {
         // A chip's light text on its dark fill passes near `wrong` at its edges, so
         // the ✕ is found by the area it adds.
         #expect(try voice(.cross).area(of: Midad.wrong) - unmarked.area(of: Midad.wrong) > 10)
-    }
-
-    @Test func aHintAddsALineUnderTheChips() throws {
-        let plain = try RenderedView(AxisGroup("Voice", level: .top) {
-            Chip(ChipLabel(english: "maʿrūf"), isSelected: true) {}
-        })
-        let hinted = try RenderedView(AxisGroup("Voice", hint: "The amr has neither voice nor iʿrāb.", level: .top) {
-            Chip(ChipLabel(english: "maʿrūf"), isSelected: true) {}
-        })
-        #expect(hinted.size.height > plain.size.height)
     }
 
     /// A collapsed group is one line, its label beside the chip, so it is as tall as the

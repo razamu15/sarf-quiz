@@ -26,10 +26,10 @@ import SwiftUI
 ///     [ Check ]
 ///
 /// A checked parse card opens on its first missed row, as near the card as the
-/// rows can scroll. The sheet rises in 260ms and the peek with it; reduced motion
-/// drops both. The sheet opens short; a drag on it, or a tap on its handle, moves
-/// it tall and back, and the sheet animates that itself, docked to the bottom.
-/// Each new question opens it short again.
+/// rows can scroll. The sheet rises in 260ms and the peek rises and goes back with the
+/// sheet's settle spring; reduced motion drops both. The sheet opens short; a drag on
+/// it, or a tap on its handle, moves it tall and back, and the sheet animates that
+/// itself, docked to the bottom. Each new question opens it short again.
 ///
 /// Used by: QuizCoverScreen, on the cover's quiz page.
 struct QuizScreen: View {
@@ -212,8 +212,8 @@ struct QuizScreen: View {
 
     // MARK: - What the screen does
 
-    /// How the sheet rises and falls: 260ms, easing out as the design's does, as the peek
-    /// does too. None under reduced motion.
+    /// How the sheet rises and falls: 260ms, easing out as the design's does. None under
+    /// reduced motion.
     ///
     /// Used by: dock.
     private var riseMotion: Animation? {

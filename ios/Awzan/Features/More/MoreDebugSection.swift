@@ -8,9 +8,9 @@ import SwiftUI
 /// Used by: the More screen, below About.
 struct MoreDebugSection: View {
     let model: MoreModel
-
-    /// Whether the debug page is pushed. Set by the row's tap.
-    @State private var showsDebugPage = false
+    /// Whether the debug page is pushed. Set by the row's tap, and held by the
+    /// app's tab stacks.
+    @Binding var showsDebugPage: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space1) {

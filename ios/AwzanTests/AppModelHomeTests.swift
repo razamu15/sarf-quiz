@@ -22,6 +22,18 @@ final class AppModelHomeTests {
         UserDefaults.standard.removePersistentDomain(forName: storageName)
     }
 
+    /// Home's drills are five words each, whatever the default quiz length says.
+    @Test(arguments: QuizLengthChoice.allCases)
+    func homesDrillsKeepTheirOwnLength(_ choice: QuizLengthChoice) throws {
+        let settings = Settings(defaults: try #require(UserDefaults(suiteName: storageName)))
+        settings[.defaultQuizLength] = choice
+        let app = try AppModel.load(settings: settings, historyStore: ModelConfiguration(isStoredInMemoryOnly: true))
+        let home = app.makeHomeModel()
+        for drill in DrillPreset.allCases {
+            #expect(home.plan(of: drill).length == .fixed(5), "\(drill)")
+        }
+    }
+
     @Test func aFreshAppHasNoDrillsYet() {
         let home = app.makeHomeModel()
         home.refresh()

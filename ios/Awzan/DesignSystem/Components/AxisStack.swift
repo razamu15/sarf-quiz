@@ -1,21 +1,18 @@
-// The column of axis groups that both the chart scope and the parse card are.
+// The column of axis groups a parse card is.
 
 import SwiftUI
 
-/// Axis groups one under another, 16pt apart, on one left edge. Practice's chart
-/// scope and the parse card are both this stack, so a student is asked a word in
-/// the shape they chose its chart in.
+/// Axis groups one under another, 16pt apart, on one left edge: the parse card's rows.
 ///
 ///     AxisStack {
 ///         AxisGroup("Tense", level: .top) { … }
 ///         AxisGroup("Iʿrāb", note: "select all that apply", level: .under) { … }
 ///     }
 ///
-/// CHOICE: its own small view, not a VStack each caller writes, so the parse card
-/// and the chart scope keep one spacing.
+/// CHOICE: its own small view, not a VStack each caller writes, so every parse card
+/// keeps one spacing.
 ///
-/// Used by: QuizParseAnswers, ChartScope, AxisGroup's previews and the gallery's
-/// AnswerBench; through ChartScope, ChartScopeTests.
+/// Used by: QuizParseAnswers, AxisGroup's previews and the gallery's AnswerBench.
 public struct AxisStack<Groups: View>: View {
     private let groups: Groups
 

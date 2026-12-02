@@ -14,10 +14,11 @@ import SwiftUI
 ///
 /// It fills the space it is given: lay it over the whole quiz.
 ///
-/// CHOICE: the peek rises as it appears and goes back down itself, in 260ms easing out
-/// as the answer sheet does, and calls `onBack` once it is gone; the screen only puts it
-/// in and takes it out, with no transition of its own. As it comes and goes the dimming
-/// fades where it is and only the panel slides, all the way below the screen with its
+/// CHOICE: the peek rises as it appears and goes back down itself, with the answer sheet's
+/// spring stretched for the longer way it goes, and calls `onBack` once that motion is done; the screen only
+/// puts it in and takes it out, with no transition of its own. A drag that sends it back
+/// carries on at the finger's speed. As it comes and goes the dimming fades where it is,
+/// as long as the panel slides, and the panel goes all the way below the screen with its
 /// shadow, so no band of dimming is left at the foot. Under Reduce Motion it comes and
 /// goes at once, and a drag springs back at once.
 ///
@@ -42,6 +43,12 @@ public struct FullTablePeek: View {
     /// How far down the panel was let go when the drag sent it back, which holds it
     /// there as it slides away; nil while it is open.
     @State private var closedAt: CGFloat?
+    /// The finger's speed as a drag sent the panel back, as a fraction of the way out a
+    /// second, down positive; 0 for any other way back.
+    @State private var closeVelocity: Double = 0
+    /// How far the motion now under way carries the panel: the way back up or the way
+    /// out, from where the finger let go. Nil for the whole way in or out.
+    @State private var settleTravel: CGFloat?
     /// Whether the peek has risen and is not going back: the quiz dimmed and the panel up.
     /// False as it first appears and once it starts back down.
     @State private var isUp = false
@@ -84,12 +91,13 @@ public struct FullTablePeek: View {
             ZStack(alignment: .bottom) {
                 // FUTURE FIX, scrim token: the design dims the quiz with black at 14% in both
                 // themes, and no colour token holds it. The one literal colour outside the tokens.
-                Color.black.opacity(0.14)
+                // Faded by its colour, not hidden, so it keeps catching taps while the peek goes back
+                // down and none reach the quiz under it.
+                Color.black.opacity(isUp ? 0.14 : 0)
                     .ignoresSafeArea()
-                    .opacity(isUp ? 1 : 0)
                     .contentShape(Rectangle())
                     // CHOICE: a tap on the dimmed quiz goes back too, as the design's preview does.
-                    .onTapGesture(perform: goBack)
+                    .onTapGesture { goBack() }
                     .accessibilityHidden(true)
                 SheetSurface(grabBar: .drawn,
                              drag: SheetDrag(translation: $dragTranslation, ended: release)) {
@@ -99,41 +107,60 @@ public struct FullTablePeek: View {
                                 style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
                         .foregroundStyle(Midad.inkMuted)
                     ParadigmGrid(layout, cells: cells, columnHeads: columnHeads)
-                    Button(backLabel, action: goBack)
+                    Button(backLabel) { goBack() }
                         .buttonStyle(.midadPrimary)
                 }
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { panelHeight = $0 }
-                // Up, it follows the finger down, never up. Gone, it sits the whole screen's
-                // height lower than where it was let go, so its top and its shadow are off
-                // the screen.
+                // Up, it follows the finger down, never up. Gone, it sits lower by its own height
+                // and its shadow, so its top and its shadow are off the screen.
                 .offset(y: isUp
                         ? max(0, dragTranslation)
-                        : (closedAt ?? 0) + screen.size.height + screen.safeAreaInsets.top + screen.safeAreaInsets.bottom)
-                // Once the finger lifts, short of going back, the panel springs back up.
-                .animation(SheetDrag.settleMotion(reduceMotion: reduceMotion), value: dragTranslation == 0)
+                        : max(closedAt ?? 0, goneOffset(in: screen)))
+                // Once the finger lifts, the panel springs back up, or on out at the finger's speed.
+                .animation(motion, value: dragTranslation == 0)
                 .environment(\.layoutDirection, .leftToRight)
                 .accessibilityAddTraits(.isModal)
             }
             .frame(width: screen.size.width, height: screen.size.height)
         }
-        .onAppear { withAnimation(riseMotion) { isUp = true } }
+        .onAppear { withAnimation(motion) { isUp = true } }
     }
 
-    /// How the peek rises and goes back down: 260ms, easing out as the answer sheet does.
-    /// None under Reduce Motion.
+    /// The tallest the panel's shadow reaches above its top: the sheet shadow's 10pt lift
+    /// and its 30pt blur.
     ///
-    /// Used by: the body, as it appears; goBack().
-    private var riseMotion: Animation? {
-        reduceMotion ? nil : .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)
+    /// Used by: goneOffset(in:) and release(translation:velocity:).
+    private static let shadowReach: CGFloat = 40
+
+    /// How far down the panel sits once it is gone: its height and its shadow. Until the
+    /// panel is measured, the screen's height, which is more than enough.
+    ///
+    /// Used by: the body, for the panel's offset.
+    private func goneOffset(in screen: GeometryProxy) -> CGFloat {
+        if let panelHeight { return panelHeight + Self.shadowReach }
+        return screen.size.height + screen.safeAreaInsets.top + screen.safeAreaInsets.bottom
     }
 
-    /// Lowers the peek from wherever the panel stands, then tells the screen it is gone.
-    /// A second tap while it goes down does nothing.
+    /// How the peek rises, goes back down and springs back up: the answer sheet's spring,
+    /// stretched for the way the panel goes and starting at the finger's speed when a drag
+    /// sent it back. None under Reduce Motion.
+    ///
+    /// Used by: the body, as it appears and on the panel's offset; goBack().
+    private var motion: Animation? {
+        SheetDrag.settleMotion(reduceMotion: reduceMotion, velocity: closeVelocity,
+                               travel: settleTravel ?? panelHeight.map { $0 + Self.shadowReach })
+    }
+
+    /// Lowers the peek from wherever the panel stands, then tells the screen it is gone
+    /// once the motion is done. A second tap while it goes down does nothing. A drag
+    /// that sent it passes the way left to go and the finger's speed down it.
     ///
     /// Used by: Back, the dimmed quiz's tap, and release(translation:velocity:).
-    private func goBack() {
+    private func goBack(distanceLeft: CGFloat? = nil, velocity: Double = 0) {
         guard isUp else { return }
-        withAnimation(riseMotion) {
+        settleTravel = distanceLeft
+        closeVelocity = velocity
+        withAnimation(motion) {
             isUp = false
         } completion: {
             onBack()
@@ -146,10 +173,16 @@ public struct FullTablePeek: View {
     /// Used by: the panel's drag, when the finger lifts.
     private func release(translation: CGFloat, velocity: CGFloat) {
         guard let panelHeight else { return }
-        if SheetDrag.settlesAtOtherStop(translation: translation, velocity: velocity, otherStop: panelHeight) {
-            closedAt = max(0, translation)
-            goBack()
+        let dragged = max(0, translation)
+        guard SheetDrag.settlesAtOtherStop(translation: translation, velocity: velocity, otherStop: panelHeight) else {
+            settleTravel = dragged
+            return
         }
+        closedAt = dragged
+        let distanceLeft = panelHeight + Self.shadowReach - dragged
+        // Down only: a finger rising as it lets go does not send the panel up first.
+        goBack(distanceLeft: max(0, distanceLeft),
+               velocity: distanceLeft > 0 ? Double(max(0, velocity) / distanceLeft) : 0)
     }
 }
 

@@ -20,24 +20,25 @@ enum Appearance: String, CaseIterable, SettingChoice {
     }
 }
 
-/// The quiz lengths Settings offers.
+// ACCEPTED TRADE-OFF: "ten" and "twenty" were choices once. A saved one names no
+// case now, so it reads as the setting's initial and stays saved until the student
+// picks a length again. A saved plan keeps its own length; it never holds a choice.
+/// The quiz lengths Settings and Practice's length row offer.
 ///
-///     .twenty   →   20 questions
+///     .fifteen  →   15 questions
 ///     .endless  →   no end
 ///
-/// Used by: the default quiz length setting.
+/// Used by: the default quiz length setting; Practice's length row.
 enum QuizLengthChoice: String, CaseIterable, SettingChoice {
     case five
-    case ten
-    case twenty
+    case fifteen
     case endless
 
     /// How many questions. Nil when it never ends.
     var questionCount: Int? {
         switch self {
         case .five:    return 5
-        case .ten:     return 10
-        case .twenty:  return 20
+        case .fifteen: return 15
         case .endless: return nil
         }
     }
@@ -45,8 +46,7 @@ enum QuizLengthChoice: String, CaseIterable, SettingChoice {
     var choiceLabel: String {
         switch self {
         case .five:    return "5"
-        case .ten:     return "10"
-        case .twenty:  return "20"
+        case .fifteen: return "15"
         case .endless: return "∞"
         }
     }

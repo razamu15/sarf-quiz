@@ -7,9 +7,9 @@ import SwiftUI
 /// Used by: the More screen.
 struct MoreAboutSection: View {
     let model: MoreModel
-
-    /// Whether the licences page is pushed. Set by the Licences row's tap.
-    @State private var showsLicences = false
+    /// Whether the licences page is pushed. Set by the Licences row's tap, and
+    /// held by the app's tab stacks.
+    @Binding var showsLicences: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space1) {
@@ -51,7 +51,7 @@ struct MoreAboutSection: View {
 #if DEBUG
 #Preview("MoreAboutSection", traits: .sizeThatFitsLayout) {
     NavigationStack {
-        MoreAboutSection(model: MoreModel(settings: Settings(), bundle: .main))
+        MoreAboutSection(model: MoreModel(settings: Settings(), bundle: .main), showsLicences: .constant(false))
             .padding(Midad.space4)
             .background(Midad.ground)
     }
