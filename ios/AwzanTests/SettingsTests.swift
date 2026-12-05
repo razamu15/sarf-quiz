@@ -33,7 +33,7 @@ final class SettingsTests {
         #expect(SettingID.allCases.map(\.rawValue) == [
             "aiExplain", "detailedStats", "compareCharts", "monetization",
             "mahmuzVerbs", "lafifVerbs", "appearance", "defaultQuizLength", "doerQuestionStyle",
-            "showWhatASetupAsks",
+            "showWhatASetupAsks", "fullTablePersonLabels", "fullTableLabelLanguage", "fullTableGenderMark",
         ])
         #expect(Appearance.allCases.map(\.rawValue) == ["system", "paper", "night"])
         #expect(QuizLengthChoice.allCases.map(\.rawValue) == ["five", "fifteen", "endless"])
@@ -44,10 +44,12 @@ final class SettingsTests {
         #expect(Settings.entries.allSatisfy { !$0.label.isEmpty })
     }
 
-    /// Settings lists the `user` ones and nothing else, Show what a setup asks last.
-    @Test func fourAreForUsersTheRestAreLevers() {
-        #expect(Settings.entries.filter { $0.audience == .user }.map(\.id)
-            == [.appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks])
+    /// Settings lists the `user` ones and nothing else, the Full table ones last.
+    @Test func sevenAreForUsersTheRestAreLevers() {
+        #expect(Settings.entries.filter { $0.audience == .user }.map(\.id) == [
+            .appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks,
+            .fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark,
+        ])
         #expect(Settings.entries.filter { $0.audience == .dev }.map(\.id) == [
             .aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs,
         ])
@@ -68,6 +70,9 @@ final class SettingsTests {
         #expect(settings[.defaultQuizLength] == .fifteen)
         #expect(settings[.doerQuestionStyle] == .pronoun)
         #expect(settings[.showWhatASetupAsks] == false)
+        #expect(settings[.fullTablePersonLabels] == .right)
+        #expect(settings[.fullTableLabelLanguage] == .arabicOverEnglish)
+        #expect(settings[.fullTableGenderMark] == .text)
     }
 
     /// The new setting is labelled as More shows it, and offers Off then On.

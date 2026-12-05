@@ -37,7 +37,7 @@ extension RenderedView {
     ///
     ///     grid.share(of: Midad.selectSoft, in: rightThird)
     ///
-    /// Used by: ParadigmGridTests, for which side the singular column and its head are on,
+    /// Used by: ParadigmGridTests and ParadigmGridLabellingTests, for which side the singular column and its head are on,
     /// the span of نَحْنُ, and the rules between rows and columns; QuizBarTests, for which
     /// way the bar reads; AnswerDiffTests, for which line each mark labels; and `share(of:)`.
     func share(of color: Color, in area: CGRect, tolerance: Int = 6) -> Double {

@@ -49,6 +49,23 @@ struct SavedAnswerReadTests {
         }
     }
 
+    /// An answer saved when feedback was one sentence has no word, citation or facts, so it is
+    /// unreadable, not a crash and not an answer with the pieces made up.
+    @Test func anAnswerSavedWithOneSentenceOfFeedbackIsUnreadable() throws {
+        let bytes = try JSONEncoder().encode(try SampleAnswers.parseAnswer(at: HistoryContainer.answeredAt))
+        var json = try #require(try JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+        var question = try #require(json["question"] as? [String: Any])
+        question["feedback"] = ["explanation": "تَنْصُرُ — Form I, from نَصَرَ يَنْصُرُ.", "readings": ["she helps"]]
+        json["question"] = question
+        let saved = SavedAnswer(answer: try JSONSerialization.data(withJSONObject: json),
+                                answeredAt: HistoryContainer.answeredAt)
+        guard case .unreadable(let answeredAt) = saved.read() else {
+            Issue.record("a one-sentence feedback was read back")
+            return
+        }
+        #expect(answeredAt == HistoryContainer.answeredAt)
+    }
+
     /// An answer that can't be read still counts in every number, through its rows.
     @Test func anUnreadableAnswerStillCounts() throws {
         let history = try HandBuiltHistory()

@@ -49,17 +49,20 @@ struct ResultsScreen: View {
     /// The two services the peek's model is handed.
     private let lexicon: LexiconService
     private let conjugation: ConjugationService
+    /// How the peek's grid labels its rows.
+    private let fullTableLabelling: ParadigmGridLabelling
 
     /// Used by: QuizCoverScreen, and the preview below.
     init(run: QuizRun, stats: StatsService, done: @escaping @MainActor () -> Void,
          sameSetupAgain: @escaping @MainActor () -> Bool, drillAgain: @escaping @MainActor ([Question]) -> Void,
-         lexicon: LexiconService, conjugation: ConjugationService) {
+         lexicon: LexiconService, conjugation: ConjugationService, fullTableLabelling: ParadigmGridLabelling) {
         _model = State(initialValue: ResultsModel(finished: run, stats: stats, now: .now))
         self.done = done
         self.sameSetupAgain = sameSetupAgain
         self.drillAgain = drillAgain
         self.lexicon = lexicon
         self.conjugation = conjugation
+        self.fullTableLabelling = fullTableLabelling
     }
 
     var body: some View {
@@ -99,6 +102,8 @@ struct ResultsScreen: View {
             if let peek {
                 FullTablePeek(citation: peek.citation, chartLabel: peek.chartLabel, layout: peek.layout,
                               cells: peek.cells, columnHeads: QuizCopy.peekColumnHeads,
+                              rowHeads: QuizCopy.peekRowHeads,
+                              labelling: fullTableLabelling,
                               backLabel: ResultsCopy.backToResults) { self.peek = nil }
             }
         }
@@ -168,7 +173,7 @@ struct ResultsScreen: View {
     run.end()
     return ResultsScreen(run: run, stats: StatsService(context: history.mainContext, calendar: .current),
                          done: {}, sameSetupAgain: { false }, drillAgain: { _ in },
-                         lexicon: lexicon, conjugation: conjugation)
+                         lexicon: lexicon, conjugation: conjugation, fullTableLabelling: Settings().fullTableLabelling)
 }
 
 #Preview("ResultsScreen") { previewResults() }

@@ -6,10 +6,10 @@ import Foundation
 // CHOICE: a struct with no state, made again each time the More tab draws, not
 // an observable class. It becomes one when the tab has state to keep.
 
-/// The settings rows, read from the settings table, and the one way to change
+/// The settings rows of each section, read from the settings table, and the one way to change
 /// them; the licences and the version, read from the app's bundle.
 ///
-///     model.settingRows.map(\.title)              →   ["Appearance", "Default quiz length"]
+///     model.settingRows(in: .study).map(\.title)   →   ["Appearance", "Default quiz length", …]
 ///     model.choose(night, for: appearanceRow)     // settings[.appearance] is now .night
 ///     model.version                               →   0.1 (1)
 ///
@@ -40,13 +40,12 @@ struct MoreModel {
         version = AppVersion(infoDictionary: bundle.infoDictionary)
     }
 
-    // CHOICE: every user setting is a Study row. A setting that belongs in
-    // another section would say so on its entry.
-
-    /// One row per `user` setting, in the order the settings table lists them.
-    /// A new user setting is a new row here with no change to the screen.
-    var settingRows: [SettingRow] {
-        SettingRow.rows(for: .user, in: settings)
+    /// One row per setting in `section`, in the order the settings table lists
+    /// them. A new setting is a new row here with no change to the screen.
+    ///
+    /// Used by: the Study and Full table sections, each for its own rows.
+    func settingRows(in section: SettingSection) -> [SettingRow] {
+        SettingRow.rows(in: section, of: settings)
     }
 
     /// Saves a row's new value. Appearance takes effect at once: RootView reads

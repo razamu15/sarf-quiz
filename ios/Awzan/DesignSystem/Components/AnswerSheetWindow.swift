@@ -9,7 +9,7 @@ import SwiftUI
 /// window closes.
 ///
 ///     openness 0     ✕ Not quite · the note             the window ends under the head
-///     openness 1     … the readings, the explanation and the tips too
+///     openness 1     … the readings, the facts and the tips too
 ///
 /// Its two subviews, in order: the blocks (the head with its readings, then the
 /// details), and the short head, unseen, whose height is the closed window's.

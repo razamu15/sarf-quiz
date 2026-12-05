@@ -6,8 +6,8 @@
 ///     taa-serves-hiya-and-anta   doer   confused(she, you (m))
 ///       "The تـ prefix serves هِيَ and أَنْتَ alike — …"   تَكْتُبُ
 ///
-/// A tip is about the confusion, never the word: the sheet's explanation
-/// already says what is true of this word, and the tip says the rule behind
+/// A tip is about the confusion, never the word: the sheet's facts
+/// already say what is true of this word, and the tip says the rule behind
 /// the miss. It never follows a right answer.
 ///
 /// Used by: Tip.all (the table), the answer sheet (through the quiz model),

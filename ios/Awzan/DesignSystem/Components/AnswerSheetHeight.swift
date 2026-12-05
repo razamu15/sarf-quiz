@@ -5,7 +5,7 @@ import CoreGraphics
 /// Where the answer sheet rests, and what its handle does there.
 ///
 ///     short   ✕ Not quite · the note · [Full table] · Continue         a tap or a drag up opens it
-///     tall    … the readings, a typed miss's diff, the explanation, the tips      a tap or a drag down closes it
+///     tall    … the readings, a typed miss's diff, the facts, the tips      a tap or a drag down closes it
 ///
 /// Used by: AnswerSheet, which draws the blocks of its height; QuizAnswerSheetSection,
 /// which picks it from whether the student opened the sheet; the gallery's

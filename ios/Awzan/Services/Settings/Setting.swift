@@ -12,6 +12,9 @@ enum SettingID: String, CaseIterable, Sendable {
     case defaultQuizLength
     case doerQuestionStyle
     case showWhatASetupAsks
+    case fullTablePersonLabels
+    case fullTableLabelLanguage
+    case fullTableGenderMark
 }
 
 /// Who a setting is for. `dev` levers are flipped by us and never shown in
@@ -19,6 +22,20 @@ enum SettingID: String, CaseIterable, Sendable {
 enum SettingAudience: Sendable {
     case dev
     case user
+}
+
+/// Where a setting is listed. Every setting states one.
+///
+///     .study       →   More's Study group
+///     .fullTable   →   More's Full table group
+///     .developer   →   the debug page
+///
+/// Used by: SettingEntry, SettingsTable, and the More tab, which draws one group
+/// per section.
+enum SettingSection: CaseIterable, Sendable {
+    case study
+    case fullTable
+    case developer
 }
 
 // CHOICE: a value's label belongs to its type, so every setting holding that
@@ -57,11 +74,13 @@ extension Bool: SettingChoice {
 /// different kinds of value can sit in one list, and a screen can show and
 /// change them without knowing their types.
 ///
-/// Used by: Settings.entries, the More tab, which lists the `user` ones, and its
-/// debug page, which lists the `dev` ones.
+/// Used by: Settings.entries, the More tab, which lists each section's settings
+/// (the `user` ones), and its debug page, which lists the developer section's.
 protocol SettingEntry: Sendable {
     var id: SettingID { get }
     var audience: SettingAudience { get }
+    /// Where it is listed.
+    var section: SettingSection { get }
     var label: String { get }
     /// Every value it can take, in the order a screen offers them.
     var options: [SettingOption] { get }
@@ -74,12 +93,14 @@ protocol SettingEntry: Sendable {
 /// One setting. Read and written as `settings[.compareCharts]`, which has the
 /// type of the setting's value.
 ///
-///     Setting(id: .appearance, audience: .user, initial: Appearance.system, label: "Appearance")
+///     Setting(id: .appearance, audience: .user, section: .study, initial: Appearance.system, label: "Appearance")
 ///
 /// Used by: Settings, and SettingsTable (which declares them all).
 struct Setting<Value: SettingChoice>: SettingEntry {
     let id: SettingID
     let audience: SettingAudience
+    /// Which group of the More tab (or the debug page) lists it.
+    let section: SettingSection
     /// What it reads as until it is changed.
     let initial: Value
     /// The name the Settings screen (`user`) or the debug screen (`dev`) shows.

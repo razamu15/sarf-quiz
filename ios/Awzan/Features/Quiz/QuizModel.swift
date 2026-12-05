@@ -131,18 +131,18 @@ extension QuizModel {
 
     // CHOICE: the ask and its hint go once any kind of question is answered, as they
     // do on a checked meaning question in the design.
-    /// The question in one sentence, and how to answer it, under the card. Nil
-    /// once it is answered: the sheet needs the room, and the answers already say
-    /// what was asked.
+    /// The question in one sentence above the card, and how to answer it under the
+    /// card. Nil once it is answered: the sheet needs the room, and the answers
+    /// already say what was asked.
     ///
-    ///     parse     Parse this word · Answer every row.
-    ///     produce   Write this verb · Fully vowelled — the final ḥaraka counts.
+    ///     parse     Parse this word · Pick an answer in every row, then tap Check.
+    ///     produce   Write this verb · Type the word with complete ḥarakāt.
     ///
-    /// Used by: the Quiz screen, under the card.
+    /// Used by: the Quiz screen, above and under the card.
     var ask: Ask? {
         if isChecked { return nil }
         let question = run.currentQuestion
-        return Ask(sentence: question.ask, hint: question.category.hint)
+        return Ask(sentence: question.ask, hint: question.hint)
     }
 
     /// Whether the Check button is there, and whether it takes a tap. A one-pick

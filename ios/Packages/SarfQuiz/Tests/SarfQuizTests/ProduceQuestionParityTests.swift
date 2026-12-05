@@ -126,7 +126,7 @@ struct ProduceQuestionParityTests {
                 #expect(question.response == .typed(acceptedWord: word), label)
 
                 #expect(question.feedback.readings == js.feedback.meaning.map { [$0] } ?? [], label)
-                #expect(question.feedback.explanation == js.feedback.explanation, label)
+                #expect(question.feedback.sentence(for: question.category) == js.feedback.explanation, label)
             }
         }
     }

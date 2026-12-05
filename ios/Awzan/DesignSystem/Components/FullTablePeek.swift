@@ -25,13 +25,15 @@ import SwiftUI
 /// CHOICE: a drag starts anywhere on the panel, since nothing in it scrolls.
 ///
 /// Used by: the Quiz screen's Full table; the Results screen's See the table, over
-/// Results; the gallery's QuizComponentsBench.
+/// Results; the History question's Full table; the gallery's QuizComponentsBench.
 public struct FullTablePeek: View {
     private let citation: String
     private let chartLabel: String
     private let layout: ParadigmGridLayout
     private let cells: [ParadigmGridCell]
     private let columnHeads: [ParadigmGridColumnHead]
+    private let rowHeads: ParadigmGridRowHeads
+    private let labelling: ParadigmGridLabelling
     private let backLabel: String
     private let onBack: () -> Void
 
@@ -57,7 +59,7 @@ public struct FullTablePeek: View {
     /// - Parameters:
     ///   - citation: the verb, past and present: `كَتَبَ يَكْتُبُ`.
     ///   - chartLabel: which chart: `Form I · muḍāriʿ · majhūl · manṣūb`.
-    ///   - layout, cells, columnHeads: the grid, as ParadigmGrid takes it.
+    ///   - layout, cells, columnHeads, rowHeads, labelling: the grid, as ParadigmGrid takes it.
     ///   - backLabel: the button's label: `Back to the question`.
     ///   - onBack: what the screen does once the peek has gone back down: take it out.
     public init(
@@ -66,6 +68,8 @@ public struct FullTablePeek: View {
         layout: ParadigmGridLayout,
         cells: [ParadigmGridCell],
         columnHeads: [ParadigmGridColumnHead],
+        rowHeads: ParadigmGridRowHeads,
+        labelling: ParadigmGridLabelling,
         backLabel: String,
         onBack: @escaping () -> Void
     ) {
@@ -74,6 +78,8 @@ public struct FullTablePeek: View {
         self.layout = layout
         self.cells = cells
         self.columnHeads = columnHeads
+        self.rowHeads = rowHeads
+        self.labelling = labelling
         self.backLabel = backLabel
         self.onBack = onBack
     }
@@ -106,7 +112,7 @@ public struct FullTablePeek: View {
                     RunningText(Self.heading(citation: citation, chartLabel: chartLabel),
                                 style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
                         .foregroundStyle(Midad.inkMuted)
-                    ParadigmGrid(layout, cells: cells, columnHeads: columnHeads)
+                    ParadigmGrid(layout, cells: cells, columnHeads: columnHeads, rowHeads: rowHeads, labelling: labelling)
                     Button(backLabel) { goBack() }
                         .buttonStyle(.midadPrimary)
                 }
@@ -189,11 +195,6 @@ public struct FullTablePeek: View {
 // MARK: - Previews
 
 @MainActor private func peekSample() -> some View {
-    let heads = [
-        ParadigmGridColumnHead(arabic: "مُفْرَد", english: "one"),
-        ParadigmGridColumnHead(arabic: "مُثَنًّى", english: "two"),
-        ParadigmGridColumnHead(arabic: "جَمْع", english: "three +"),
-    ]
     // كتب, Form I, muḍāriʿ, majhūl, manṣūb, met at هُمْ.
     let cells: [ParadigmGridCell] = [
         ("هُوَ", "يُكْتَبَ"), ("هُمَا", "يُكْتَبَا"), ("هُمْ", "يُكْتَبُوا"),
@@ -212,7 +213,8 @@ public struct FullTablePeek: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Midad.ground)
         FullTablePeek(citation: "كَتَبَ يَكْتُبُ", chartLabel: "Form I · muḍāriʿ · majhūl · manṣūb",
-                      layout: .fullChart, cells: cells, columnHeads: heads,
+                      layout: .fullChart, cells: cells, columnHeads: ParadigmGridSamples.columnHeads,
+                      rowHeads: ParadigmGridSamples.rowHeads, labelling: ParadigmGridSamples.standardLabelling,
                       backLabel: "Back to the question") {}
     }
 }

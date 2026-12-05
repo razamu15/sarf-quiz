@@ -51,14 +51,16 @@ extension QuizModel {
 
     /// The question in one sentence, and how to answer it.
     ///
-    ///     Parse this word · Answer every row.
-    ///     Which derivative is this? · no hint
+    ///     Parse this word · Pick an answer in every row, then tap Check.
+    ///     Which derivative is this? · Select the type of derived noun that this word is.
     ///
-    /// Used by: QuizModel.ask, which the Quiz screen draws under the card.
+    /// Used by: QuizModel.ask, which the Quiz screen draws as a heading above the card and
+    /// a hint under it; HistoryQuestionModel.ask.
     struct Ask: Equatable {
+        /// The heading above the card.
         let sentence: String
-        /// Nil where the sentence says enough.
-        let hint: String?
+        /// The line under the card; every question type has one.
+        let hint: String
     }
 
     /// The answers under the ask, in the question's own mode.
@@ -162,11 +164,11 @@ extension QuizModel {
     }
 
     /// The answer sheet: the verdict, what the word means, a typed miss, the
-    /// explanation, the tips, and the one button.
+    /// word's facts, the tips, and the one button.
     ///
     ///     ✕ Not quite · Four rows right · **Who the doer can be** missed.
     ///     “she helps / will help” · “you (m) help / will help”          Full table
-    ///     تَنْصُرُ is فِعْل مُضَارِع …
+    ///     تَنْصُرُ  from نَصَرَ يَنْصُرُ · Form I  ·  مُضَارِع present · …
     ///     The تـ prefix serves هِيَ and أَنْتَ alike — …
     ///     Continue
     ///
@@ -183,7 +185,8 @@ extension QuizModel {
         let fullTable: FullTableChart?
         /// A typed answer that missed; nil otherwise.
         let typedMiss: TypedMiss?
-        let explanation: String
+        /// The word, where it is from, its facts in one line, and its notes.
+        let facts: AnswerSheetFacts
         /// Two at most, each a rule and its example. None after a right answer.
         let tips: [String]
         let continueStep: ContinueStep

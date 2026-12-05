@@ -78,7 +78,7 @@ struct ConfusionTests {
         await #expect(processExitsWith: .failure) {
             let card = Question(category: .parse, wordSpec: try Samples.parseCard().wordSpec,
                                 prompt: .word(text: "تَنْصُرُ", gloss: "to help"), response: .parse(rows: []),
-                                feedback: Feedback(readings: [], explanation: "…"))
+                                feedback: Feedback(readings: [], word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ", facts: [], notes: []))
             let answer = Self.answer(card, .parse(rows: [AxisJudgement(axis: .voice, picked: [], isCorrect: false)]),
                                      isCorrect: false)
             _ = Confusion.all(in: answer)

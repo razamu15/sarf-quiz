@@ -32,6 +32,8 @@ enum HistoryFullTable: Equatable {
 struct HistoryFullTables {
     let lexicon: LexiconService
     let conjugation: ConjugationService
+    /// How the peek's grid labels its rows, from the Full table settings.
+    let labelling: ParadigmGridLabelling
 
     /// A question's Full table, as this version can draw it. The cells outlined
     /// are the ones Results' See the table outlines.

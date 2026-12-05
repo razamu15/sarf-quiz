@@ -26,9 +26,9 @@ struct DerivedKindQuestionTests {
             #expect(question.category == .derivedKind)
             #expect(question.wordSpec == WordSpec(root: verb.root, form: .x, position: .derivedNoun(type: .ismMaful)))
             #expect(question.prompt == .derivedWord(text: "مُسْتَخْرَج", gloss: "to extract"))
-            #expect(question.feedback == Feedback(
-                readings: ["that which is extracted"],
-                explanation: "مُسْتَخْرَج is the اسْم مَفْعُول of اِسْتَخْرَجَ يَسْتَخْرِجُ."))
+            #expect(question.feedback.readings == ["that which is extracted"])
+            expectFeedback(question.feedback, word: "مُسْتَخْرَج", citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ",
+                           facts: [.formX, .ismMaful])
             let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
             #expect(Set(options) == [
                 AnswerOption(key: .derivedNounType(.ismFail), wordSpec: nil, isCorrect: false, governingParticle: nil),
@@ -40,7 +40,7 @@ struct DerivedKindQuestionTests {
 
     /// مُشْتَقّ is both the ism fāʿil and the ism mafʿūl of اِشْتَقَّ. Drawn as
     /// either, both are right, one pick answers it, either pick grades right and
-    /// the maṣdar wrong, and the explanation names both. Its maṣdar, اِشْتِقَاق,
+    /// the maṣdar wrong, and the feedback names both. Its maṣdar, اِشْتِقَاق,
     /// has one right noun type.
     @Test func mushtaqqIsBothParticiples() throws {
         let pool = samples.widestPool
@@ -58,15 +58,16 @@ struct DerivedKindQuestionTests {
             #expect(grade(question, .choice(picked: [.derivedNounType(.ismFail)]), answeredAt: answeredAt).isCorrect)
             #expect(grade(question, .choice(picked: [.derivedNounType(.ismMaful)]), answeredAt: answeredAt).isCorrect)
             #expect(!grade(question, .choice(picked: [.derivedNounType(.masdar)]), answeredAt: answeredAt).isCorrect)
-            #expect(question.feedback.explanation
-                    == "مُشْتَقّ is the اسْم فَاعِل and the اسْم مَفْعُول of اِشْتَقَّ يَشْتَقُّ.")
+            expectFeedback(question.feedback, word: "مُشْتَقّ", citation: "اِشْتَقَّ يَشْتَقُّ",
+                           facts: [.formVIII, .ismFail, .ismMaful])
         }
         let masdar = made.filter { $0.wordSpec.derivedNounType == .masdar }
         #expect(!masdar.isEmpty)
         for question in masdar {
             let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
             #expect(options.filter(\.isCorrect).map(\.key) == [.derivedNounType(.masdar)])
-            #expect(question.feedback.explanation == "اِشْتِقَاق is the مَصْدَر of اِشْتَقَّ يَشْتَقُّ.")
+            expectFeedback(question.feedback, word: "اِشْتِقَاق", citation: "اِشْتَقَّ يَشْتَقُّ",
+                           facts: [.formVIII, .masdar])
         }
     }
 

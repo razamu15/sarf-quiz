@@ -163,6 +163,25 @@ enum QuizCopy {
         "It diverges at letter \(divergeAt + 1)."
     }
 
+    /// Which verb the sheet's word is from, and its form when it has one.
+    ///
+    ///     نَصَرَ يَنْصُرُ, Form I   →   from نَصَرَ يَنْصُرُ · Form I
+    ///
+    /// Used by: QuizModel.answerSheetFacts(of:).
+    static func sourceLine(citation: String, formName: String?) -> String {
+        guard let formName else { return "from \(citation)" }
+        return "from \(citation) · \(formName)"
+    }
+
+    /// The note naming a Form I verb's bāb, by a verb that has its vowels.
+    ///
+    ///     نَصَرَ يَنْصُرُ, fatḥa / ḍamma   →   It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
+    ///
+    /// Used by: QuizModel.answerSheetFacts(of:).
+    static func itFollows(babVerb: String, vowels: String) -> String {
+        "It follows \(babVerb), \(vowels)."
+    }
+
     /// The small button in the sheet's head that opens the chart.
     ///
     /// Used by: QuizAnswerSheetSection, QuizCopyTests.
@@ -252,6 +271,19 @@ enum QuizCopy {
         ParadigmGridColumnHead(arabic: "مُثَنًّى", english: "two"),
         ParadigmGridColumnHead(arabic: "جَمْع", english: "three +"),
     ]
+
+    /// The peek grid's words beside its rows: a label for each person, in Arabic and
+    /// English, and `m` and `f` for the genders. The marks stay English in every label
+    /// language.
+    ///
+    /// Used by: the Quiz screen's Full table peek, and the Results and History screens'.
+    static let peekRowHeads = ParadigmGridRowHeads(
+        third: ParadigmGridPersonLabel(arabic: "غَائِب", english: "3rd"),
+        second: ParadigmGridPersonLabel(arabic: "مُخَاطَب", english: "2nd"),
+        first: ParadigmGridPersonLabel(arabic: "مُتَكَلِّم", english: "1st"),
+        masculine: ParadigmGridGenderLabel(mark: "m", spoken: "masculine"),
+        feminine: ParadigmGridGenderLabel(mark: "f", spoken: "feminine")
+    )
 
     // MARK: The typed answer
 

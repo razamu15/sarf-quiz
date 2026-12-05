@@ -20,6 +20,10 @@
   --wrong: #4f473e;
   --wrong-soft: #e9e2d5;
   --focus: #74571d;
+  --gender-masculine-soft: #e6edf2;
+  --gender-feminine-soft: #f4e6ea;
+  --gender-masculine-line: #5f7f96;
+  --gender-feminine-line: #a0657a;
   --shadow-raised: 0 1px 2px #1d1a160f;
   --shadow-sheet: 0 -1px 0 #e0d8ca, 0 -10px 30px #1d1a1614;
   --focus-ring: 0 0 0 2px #f6f2ea, 0 0 0 4px #74571d;
@@ -46,6 +50,10 @@
   --wrong: #c2b8a9;
   --wrong-soft: #2f2a24;
   --focus: #be9d60;
+  --gender-masculine-soft: #1d2730;
+  --gender-feminine-soft: #2e1f24;
+  --gender-masculine-line: #8fb0c6;
+  --gender-feminine-line: #d79aae;
   --shadow-raised: 0 1px 0 #00000059;
   --shadow-sheet: 0 -1px 0 #332e28, 0 -10px 30px #00000080;
   --focus-ring: 0 0 0 2px #171512, 0 0 0 4px #be9d60;

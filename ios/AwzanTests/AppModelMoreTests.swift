@@ -29,7 +29,7 @@ final class AppModelMoreTests {
     /// Night tapped on More is the scheme RootView applies to every tab.
     @Test func nightChosenOnMoreIsWhatTheAppDraws() throws {
         let more = app.more
-        let appearance = try #require(more.settingRows.first { $0.id == .appearance })
+        let appearance = try #require(more.settingRows(in: .study).first { $0.id == .appearance })
         more.choose(SettingOption(Appearance.night), for: appearance)
         #expect(app.settings[.appearance].colorScheme == .dark)
     }

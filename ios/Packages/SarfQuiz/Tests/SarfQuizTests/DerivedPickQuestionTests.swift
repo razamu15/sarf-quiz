@@ -30,9 +30,9 @@ struct DerivedPickQuestionTests {
             #expect(question.wordSpec == WordSpec(root: root, form: .x, position: .derivedNoun(type: .ismFail)))
             #expect(question.prompt == .derivedRequest(verb: "اِسْتَخْرَجَ", gloss: "to extract"))
             #expect(question.ask == "Which is the doer noun (ism fāʿil) of this verb?")
-            #expect(question.feedback == Feedback(
-                readings: ["one who extracts"],
-                explanation: "مُسْتَخْرِج is the اسْم فَاعِل of اِسْتَخْرَجَ يَسْتَخْرِجُ."))
+            #expect(question.feedback.readings == ["one who extracts"])
+            expectFeedback(question.feedback, word: "مُسْتَخْرِج", citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ",
+                           facts: [.formX, .ismFail])
             let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
             #expect(options.filter(\.isCorrect).map(\.key) == [.word("مُسْتَخْرِج")])
             let wrong = options.filter { !$0.isCorrect }

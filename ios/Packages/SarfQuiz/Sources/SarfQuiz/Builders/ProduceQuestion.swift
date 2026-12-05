@@ -48,5 +48,8 @@ func produceQuestion(about drawn: DrawnWord, in pool: WordPool) -> Question {
         feedback: Feedback(
             // A word with no English reading has none on the sheet, never an empty one.
             readings: MeaningService.verbMeaning(spec, slot: drawn.slot).map { [$0] } ?? [],
-            explanation: "\(drawn.word) — \(citation), \"\(gloss)\"."))
+            word: drawn.word,
+            citation: citation,
+            facts: [FeedbackFact(form: spec.form), FeedbackFact(verbMeaning: gloss)],
+            notes: []))
 }

@@ -45,7 +45,8 @@ extension SampleAnswers {
                 ]),
             ]),
             feedback: Feedback(readings: ["she helps / will help", "you (m) help / will help"],
-                               explanation: "تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْلُوم · مَرْفُوع, from نَصَرَ يَنْصُرُ."))
+                               word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .present, .maruf, .marfu, .she, .fathaDamma], notes: []))
     }
 
     /// The split-doer card answered with the rows in `wrong` wrong. A right row

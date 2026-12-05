@@ -73,14 +73,14 @@ struct ParseQuestionSmokeTests {
                 "a one-form muḍāriʿ-only quiz asks the doer row and nothing else")
     }
 
-    /// The bāb is no longer drilled: every parse card's explanation names it.
-    @Test("the bāb is taught in every parse card explanation instead")
-    func theBabIsTaughtInEveryExplanation() throws {
+    /// The bāb is no longer drilled: every parse card's feedback names it.
+    @Test("the bāb is taught in every parse card's feedback instead")
+    func theBabIsTaughtInEveryFeedback() throws {
         let card = try cards(6, from: poolOf(tenses: [.madi], voices: [.malum], moods: [], forms: [.i],
                                              verbTypes: [.salim]))
         #expect(card.allSatisfy {
-            $0.feedback.explanation.contains("follows") || $0.feedback.explanation.contains("takes no bāb")
-        }, "the bāb is taught in every parse card explanation instead")
+            $0.feedback.facts.contains { $0.kind == .bab } || $0.feedback.notes.contains { $0.hasSuffix("takes no bāb.") }
+        }, "the bāb is taught in every parse card's feedback instead")
     }
 
     // MARK: No particle on the card

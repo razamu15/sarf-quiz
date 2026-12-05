@@ -27,6 +27,9 @@ final class Settings {
         Setting<QuizLengthChoice>.defaultQuizLength,
         Setting<DoerQuestionStyle>.doerQuestionStyle,
         Setting<Bool>.showWhatASetupAsks,
+        Setting<FullTablePersonLabels>.fullTablePersonLabels,
+        Setting<FullTableLabelLanguage>.fullTableLabelLanguage,
+        Setting<FullTableGenderMark>.fullTableGenderMark,
     ]
 
     private static let storageKey = "settings.v1"

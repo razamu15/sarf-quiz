@@ -260,7 +260,7 @@ struct FromMeaningQuestionParityTests {
 
         #expect(question.feedback.readings == [js.feedback.meaning], label)
         // The JS writes maʿlūm as مَعْلُوم; the glossary writes مَعْرُوف, as every chip does.
-        #expect(question.feedback.explanation
+        #expect(question.feedback.sentence(for: question.category)
                     == js.feedback.explanation.replacingOccurrences(of: "مَعْلُوم", with: "مَعْرُوف"), label)
     }
 }

@@ -67,7 +67,7 @@ private func shownKeys(_ answerArea: QuizModel.AnswerArea) -> [OptionKey] {
 struct QuizModelTests {
     // MARK: Before Check
 
-    /// The card, full size, with its ask and hint under it; every answer untouched; no sheet.
+    /// The card, full size, with its ask above it and hint under it; every answer untouched; no sheet.
     @Test(arguments: everyCategory)
     func beforeCheckTheCardIsFullAndNothingIsPicked(category: QuestionCategory) throws {
         let model = try modelAsking(category)
@@ -76,7 +76,7 @@ struct QuizModelTests {
         #expect(model.prompt == question.prompt)
         #expect(model.promptWordSpec == question.wordSpec)
         #expect(model.promptCardSize == .full)
-        #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.category.hint))
+        #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint))
         #expect(model.answerSheet == nil)
         #expect(model.firstMissedAxis == nil)
         #expect(model.barProgress == .fixedLength(now: 0, total: 1, count: "1 of 1"))
@@ -97,6 +97,23 @@ struct QuizModelTests {
             #expect(model.checkButton == .disabled)
         default:
             Issue.record("the answer area is not in the question's mode: \(model.answerArea)")
+        }
+    }
+
+    /// A one-pick choice is answered by its tap, so its hint doesn't send the student to Check;
+    /// a parse card, which needs Check, says so.
+    @Test(arguments: everyCategory)
+    func theHintMentionsCheckOnlyWhereATapDoesNotAnswer(category: QuestionCategory) throws {
+        let model = try modelAsking(category)
+        let hint = try #require(model.ask).hint
+        switch model.answerArea {
+        case .choice(let picking, _):
+            #expect(picking == .one)
+            #expect(!hint.contains("Check"))
+        case .parse:
+            #expect(hint.contains("Check"))
+        case .typed:
+            break
         }
     }
 
@@ -136,7 +153,7 @@ struct QuizModelTests {
         #expect(sheet.verdictNote == nil)
         #expect(sheet.typedMiss == nil)
         #expect(sheet.tips.isEmpty)
-        #expect(sheet.explanation == question.feedback.explanation)
+        #expect(sheet.facts == QuizModel.answerSheetFacts(of: question.feedback))
         #expect(sheet.readings == question.feedback.readings.map { "“\($0)”" })
         #expect(sheet.continueStep == .seeResults)
         #expect(sheet.continueLabel == "See results")
@@ -238,7 +255,7 @@ struct QuizModelTests {
             let place: Comment = "question \(index + 1)"
             #expect(model.prompt == question.prompt, place)
             #expect(model.promptWordSpec == question.wordSpec, place)
-            #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.category.hint), place)
+            #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint), place)
             #expect(shownKeys(model.answerArea) == optionKeys(question.response), place)
             // Before Check: no verdict, no missed row, no sheet, every answer untouched.
             #expect(model.answerSheet == nil, place)
@@ -259,7 +276,7 @@ struct QuizModelTests {
             if answersRight { QuizModelAnswers.right(model) } else { try QuizModelAnswers.wrong(model) }
             let sheet = try #require(model.answerSheet, place)
             #expect(sheet.isCorrect == answersRight, place)
-            #expect(sheet.explanation == question.feedback.explanation, place)
+            #expect(sheet.facts == QuizModel.answerSheetFacts(of: question.feedback), place)
             #expect(sheet.readings == question.feedback.readings.map(QuizCopy.quotedReading), place)
             if answersRight {
                 #expect(sheet.verdictNote == nil, place)

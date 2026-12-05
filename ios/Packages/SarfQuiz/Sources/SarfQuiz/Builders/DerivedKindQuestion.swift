@@ -49,8 +49,9 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
                           options: options.shuffled(using: &random)),
         feedback: Feedback(
             readings: parts.readings,
-            // CHOICE: the same sentence as derivedPickQuestion(about:in:using:)'s,
-            // written in each builder's file, naming every right noun type.
-            explanation: "\(noun.word) is the \(rightNounTypes.map(\.term.arabic).joined(separator: " and the "))"
-                + " of \(parts.citation)."))
+            word: noun.word,
+            citation: parts.citation,
+            // Every right noun type is a fact: مُشْتَقّ is two.
+            facts: [FeedbackFact(form: verb.form)] + rightNounTypes.map { FeedbackFact(derivedNounType: $0) },
+            notes: []))
 }

@@ -67,7 +67,8 @@ func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
         response: singleCorrect(right, among: Array(wrongOptions), using: &random),
         feedback: Feedback(
             readings: parts.readings,
-            // CHOICE: the same sentence as derivedKindQuestion(about:in:using:)'s,
-            // written in each builder's file.
-            explanation: "\(noun.word) is the \(noun.derivedNounType.term.arabic) of \(parts.citation)."))
+            word: noun.word,
+            citation: parts.citation,
+            facts: [FeedbackFact(form: verb.form), FeedbackFact(derivedNounType: noun.derivedNounType)],
+            notes: []))
 }

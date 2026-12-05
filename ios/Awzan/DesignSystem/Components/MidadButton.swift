@@ -14,6 +14,10 @@ public extension ButtonStyle where Self == MidadButtonStyle {
     /// A second action: outlined, with the same height as the primary.
     static var midadSecondary: MidadButtonStyle { MidadButtonStyle(kind: .secondary) }
 
+    /// The secondary look at the primary's height, sized to its label, for an action
+    /// beside the primary in one row: `Quit` beside `Check`.
+    static var midadSecondaryNarrow: MidadButtonStyle { MidadButtonStyle(kind: .secondaryNarrow) }
+
     /// No box, for a minor action.
     static var midadQuiet: MidadButtonStyle { MidadButtonStyle(kind: .quiet) }
 
@@ -27,7 +31,7 @@ public extension ButtonStyle where Self == MidadButtonStyle {
 }
 
 public struct MidadButtonStyle: ButtonStyle {
-    /// The five looks, and each one's size and colours.
+    /// The six looks, and each one's size and colours.
     ///
     /// CHOICE: the colours are functions here, beside the sizes, so tests read them
     /// without drawing a button.
@@ -35,13 +39,17 @@ public struct MidadButtonStyle: ButtonStyle {
     /// CHOICE: small is a look of its own (the outlined button, 36pt high), not a
     /// size every look can take.
     ///
+    /// CHOICE: the narrow secondary is a look of its own, with the secondary's colours
+    /// and border, so a row of Quit and Check keeps one height and the secondary stays
+    /// full width everywhere else.
+    ///
     /// Used by: MidadButtonStyle, and MidadButtonStyleTests.
     public enum Kind: CaseIterable, Sendable {
-        case primary, secondary, quiet, small, link
+        case primary, secondary, quiet, small, link, secondaryNarrow
 
         var minHeight: CGFloat {
             switch self {
-            case .primary: 52
+            case .primary, .secondaryNarrow: 52
             case .secondary, .quiet: Midad.tapTarget
             case .small: 36
             // CHOICE: the link draws no box, but still takes a full-size tap.
@@ -53,7 +61,7 @@ public struct MidadButtonStyle: ButtonStyle {
             switch self {
             // FUTURE FIX, quiet button padding: the design pads a quiet button
             // 12pt a side, not 20.
-            case .primary, .secondary, .quiet: Midad.space5
+            case .primary, .secondary, .quiet, .secondaryNarrow: Midad.space5
             case .small: Midad.space3
             case .link: 0
             }
@@ -62,7 +70,7 @@ public struct MidadButtonStyle: ButtonStyle {
         /// The corner radius of the box. A quiet button and a link draw no box.
         var cornerRadius: CGFloat {
             switch self {
-            case .primary, .secondary, .quiet, .link: Midad.radiusMd
+            case .primary, .secondary, .quiet, .link, .secondaryNarrow: Midad.radiusMd
             case .small: Midad.radiusSm
             }
         }
@@ -70,7 +78,7 @@ public struct MidadButtonStyle: ButtonStyle {
         var fillsWidth: Bool {
             switch self {
             case .primary, .secondary: true
-            case .quiet, .small, .link: false
+            case .quiet, .small, .link, .secondaryNarrow: false
             }
         }
 
@@ -85,9 +93,10 @@ public struct MidadButtonStyle: ButtonStyle {
             case (.primary, true): Midad.onAction
             // A disabled primary keeps a readable label on its grey fill.
             case (.primary, false): Midad.inkMuted
-            case (.secondary, true), (.small, true), (.link, true): Midad.ink
+            case (.secondary, true), (.small, true), (.link, true), (.secondaryNarrow, true): Midad.ink
             case (.quiet, true): Midad.inkMuted
-            case (.secondary, false), (.quiet, false), (.small, false), (.link, false): Midad.inkFaint
+            case (.secondary, false), (.quiet, false), (.small, false), (.link, false),
+                 (.secondaryNarrow, false): Midad.inkFaint
             }
         }
 
@@ -98,8 +107,8 @@ public struct MidadButtonStyle: ButtonStyle {
             case (.primary, true): Midad.action
             // A disabled primary keeps its shape but loses its fill.
             case (.primary, false): Midad.fill
-            case (.secondary, true), (.small, true): Midad.raised
-            case (.secondary, false), (.small, false), (.quiet, _), (.link, _): .clear
+            case (.secondary, true), (.small, true), (.secondaryNarrow, true): Midad.raised
+            case (.secondary, false), (.small, false), (.secondaryNarrow, false), (.quiet, _), (.link, _): .clear
             }
         }
 
@@ -109,9 +118,11 @@ public struct MidadButtonStyle: ButtonStyle {
             case (.quiet, _), (.link, _): nil
             case (.primary, true): (Midad.action, StrokeStyle(lineWidth: 1))
             case (.primary, false): (Midad.fill, StrokeStyle(lineWidth: 1))
-            case (.secondary, true), (.small, true): (Midad.lineStrong, StrokeStyle(lineWidth: 1))
+            case (.secondary, true), (.small, true), (.secondaryNarrow, true):
+                (Midad.lineStrong, StrokeStyle(lineWidth: 1))
             // A dashed border (not a faded button) reads as "not available".
-            case (.secondary, false), (.small, false): (Midad.lineStrong, StrokeStyle(lineWidth: 1, dash: [4, 3]))
+            case (.secondary, false), (.small, false), (.secondaryNarrow, false):
+                (Midad.lineStrong, StrokeStyle(lineWidth: 1, dash: [4, 3]))
             }
         }
     }
@@ -155,6 +166,10 @@ public struct MidadButtonStyle: ButtonStyle {
         Button("Check") {}.buttonStyle(.midadPrimary).disabled(true)
         Button("Compare charts") {}.buttonStyle(.midadSecondary)
         Button("Compare charts") {}.buttonStyle(.midadSecondary).disabled(true)
+        HStack(spacing: Midad.space3) {
+            Button("Quit") {}.buttonStyle(.midadSecondaryNarrow)
+            Button("Check") {}.buttonStyle(.midadPrimary)
+        }
         Button("Not now") {}.buttonStyle(.midadQuiet)
         HStack(spacing: Midad.space3) {
             Button("Edit") {}.buttonStyle(.midadSmall)

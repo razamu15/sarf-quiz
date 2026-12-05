@@ -171,37 +171,17 @@ extension JudgementCategory {
     }
 }
 
-extension QuestionCategory {
-    /// How to answer, on a second line under the ask. Nil where the ask says
-    /// enough.
-    ///
-    ///     parse     Answer every row.
-    ///     produce   Fully vowelled — the final ḥaraka counts.
-    ///
-    /// Used by: QuizModel.ask, for the second line the Quiz screen draws under the card.
-    public var hint: String? {
-        switch self {
-        case .parse:       return "Answer every row."
-        case .derivedPick: return nil
-        case .derivedKind: return nil
-        case .derivedForm: return nil
-        case .produce:     return "Fully vowelled — the final ḥaraka counts."
-        case .fromMeaning: return nil
-        }
-    }
-}
-
 extension Question {
-    // CHOICE: the ask is on Question, not on QuestionCategory with the hint,
-    // because pick-the-derivative names its noun from the word spec.
-    /// The question in one sentence, above the options.
+    // CHOICE: the ask and the hint are on Question, not on QuestionCategory, because
+    // pick-the-derivative names its noun from the word spec.
+    /// The question in one sentence, as the heading above the card.
     ///
     ///     parse         Parse this word
     ///     derivedPick   Which is the doer noun (ism fāʿil) of this verb?
     ///
     /// A pick-the-derivative ask names the noun its word spec is.
     ///
-    /// Used by: QuizModel.ask, which the Quiz screen draws under the card.
+    /// Used by: QuizModel.ask, which the Quiz screen draws above the card.
     public var ask: String {
         switch category {
         case .parse:
@@ -219,6 +199,37 @@ extension Question {
             return "Write this verb"
         case .fromMeaning:
             return "Which verb says this?"
+        }
+    }
+
+    // The four choice kinds all take one pick (ChoiceRule), so a tap answers them and
+    // none needs "then tap Check". Only the parse card's rows take several, and its hint
+    // says so.
+    /// How to answer, in one sentence, under the card.
+    ///
+    ///     parse         Pick an answer in every row, then tap Check.
+    ///     derivedPick   Tap the correct ism fāʿil.
+    ///
+    /// A pick-the-derivative hint names the noun its word spec is, as its ask does.
+    ///
+    /// Used by: QuizModel.ask, which the Quiz screen draws under the card.
+    public var hint: String {
+        switch category {
+        case .parse:
+            return "Pick an answer in every row, then tap Check."
+        case .derivedPick:
+            guard let nounType = wordSpec.derivedNounType else {
+                preconditionFailure("a pick-the-derivative question is about a derived noun")
+            }
+            return "Tap the correct \(nounType.term.english)."
+        case .derivedKind:
+            return "Select the type of derived noun that this word is."
+        case .derivedForm:
+            return "Select the verb form it's built on."
+        case .produce:
+            return "Type the word with complete ḥarakāt."
+        case .fromMeaning:
+            return "Tap the Arabic verb that has this meaning."
         }
     }
 }

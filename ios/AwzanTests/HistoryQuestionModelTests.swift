@@ -52,7 +52,7 @@ struct HistoryQuestionModelTests {
         #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 4, missedLabels: ["Who the doer can be"]))
         #expect(model.readings == ["“she helps / will help”", "“you (m) help / will help”"])
         #expect(model.typedMiss == nil)
-        #expect(model.ask == QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.category.hint))
+        #expect(model.ask == QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint))
         #expect(model.position == 3)
     }
 

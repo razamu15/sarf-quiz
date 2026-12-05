@@ -43,7 +43,7 @@ Ends in **Results** (inside the same cover). ✕ or *Done* returns to the **tab 
 
 ## Anatomy (screenshot 02)
 
-Top to bottom: **QuizBar** · **PromptCard** · **ask** (+ optional **hint**) · **options** · primary action *(only when needed)*.
+Top to bottom: **QuizBar** · **heading** · **PromptCard** · **hint** · **options** · **Quit** with the primary action beside it *(the primary only when needed)* (D94, D95).
 
 ### QuizBar — where you are, and the way out
 
@@ -77,9 +77,11 @@ After grading the card **compacts** (word 60px → 42px) so the axes and the she
 
 ### The ask
 
-One question in one sentence, as a **headline outside the card** (the card is the subject, the ask is the question). Anything about
-*how* to answer goes on a **second line, the hint**. The parse card asks **“Parse this word”** with the hint **“Answer every row.”**;
-the typed question's hint is *Fully vowelled — the final ḥaraka counts.* Exact sentences: `reference/questions.md`.
+🔒 **D94** One question in one sentence, as a **heading above the card**, so it is read before the word. *How* to answer is
+the **hint, under the card**, and every question type has one. The parse card asks **“Parse this word”** with the hint
+**“Pick an answer in every row, then tap Check.”**; pick-the-derivative names the noun its heading asks (*Tap the correct
+ism fāʿil.*). Only the parse card takes several picks, so only its hint mentions Check. Exact sentences:
+`QuizTerms.swift` (`Question.ask`, `Question.hint`). History shows the heading but not the hint.
 
 After grading, the ask is **hidden** — the row labels have taken over saying what was asked, and the sheet needs the room.
 
@@ -200,9 +202,9 @@ explanation and tips, up to most of the screen.
 |---|---|---|
 | 1 | **Head** | **Verdict** — icon + word: ✓ **Correct** / ✕ **Not quite** (icon + word + colour: three channels, because one fails for someone). On a parse card, a line under it **names the rows that went wrong**: *Four rows right · **Who the doer can be** missed.* (owner, 2026-11-11). Then **the reading**, serif italic, which shows once the sheet is opened tall (owner, 2026-11-11). **Full table** — small button at the right (SF `square.grid.2x2`). |
 | 2 | **Diff** | *Typed answers only, on a miss.* See below. |
-| 3 | **Explanation** | Prose, with **every Arabic run bidi-isolated** (D-62). On a parse card it reads the word out on every axis at once — `تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ, from نَصَرَ يَنْصُرُ. It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.` (owner, 2026-11-10) — **and it is where the bāb now lives** (D-76). |
+| 3 | **The word's facts** | 🔒 **D96** No longer a sentence. The word large, with **from <citation> · Form N**; then **one right-to-left line** of Arabic facts with the English under each, as the chips word them (`مُضَارِع` present · `مَعْرُوف` maʿrūf · `مَرْفُوع` marfūʿ · `هِيَ` she), wrapping rather than shrinking; then short **notes**: the bāb (*It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.*), several readings, the particle. Every Arabic run is isolated (D-62). Same shape for all six question types. |
 | 4 | **Tips** | ≤ **2**, **wrong answers only**. On a parse card a tip is matched **per wrong axis** and the first two of the card are shown — so a card missing two rows can still only spend two lines. The lightbulb mark (SF `lightbulb`) is on the **first tip only**. Empty list → renders nothing, never filler. |
-| — | **Continue** | The **only** action: full width, primary, under the thumb. Reads **See results** on the last question. |
+| — | **Continue** | The one forward action: primary, under the thumb, with an outlined **Quit** to its left (D95) — the same row as Quit and Check while answering. Reads **See results** on the last question. |
 
 **Why one action.** *Full table* is a small button in the head, not a second button beside Continue: two buttons on one line make you choose before you have read
 anything, and only one of them moves the session on. The reading and the verdict share a block because they are one thought — what you said, and what the word meant.
@@ -239,6 +241,7 @@ The verdict is a **word, an icon, a colour and a haptic** — four channels for 
   A heavier rule starts each person group. The **amr** grid is two rows (2nd person only). Each cell: the pronoun small above the word (`arabic-cell` 24px).
 - **The hit** is outlined in `select` — **not** `sign`, which belongs to letters. From `identity.slot`; **every correct slot of the doer row is outlined** — that is the lesson (تَنْصُرُ is هِيَ *and* أَنْتَ), and on a parse card it is always shown because the doer row is always there.
 - **Only for questions that name a chart** (a tense and a slot). A **parse card always names one**, so the peek is always there — it is the type that benefits most from it. Derived-noun questions have no chart → the button is not shown. *(The bāb question, the other chartless one, is gone — D-76.)*
+- 🔒 **D98** **Row labels**, chosen on More → **Full table**: the person (غَائِب / مُخَاطَب / مُتَكَلِّم over 3rd / 2nd / 1st) spanning its rows, on the right (default), the left or off; and each row's gender as **m / f** (default), a tint, a stripe, or nothing. The I / we row has no gender. The asked-about cell keeps its gold over a tint (D99). The same labels in Results' and History's full tables.
 - **Largest accessibility text sizes:** three columns of vowelled Arabic cannot fit → the peek falls back to the **14-row list** Tables uses.
 
 </td>

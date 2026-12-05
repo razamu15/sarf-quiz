@@ -336,6 +336,6 @@ struct DerivedQuestionParityTests {
         // The JS says "no reading" with null or an empty string; Swift with no readings.
         let jsReadings = js.meaning.map { $0.isEmpty ? [] : [$0] } ?? []
         #expect(question.feedback.readings == jsReadings, label)
-        #expect(question.feedback.explanation == js.explanation, label)
+        #expect(question.feedback.sentence(for: question.category) == js.explanation, label)
     }
 }

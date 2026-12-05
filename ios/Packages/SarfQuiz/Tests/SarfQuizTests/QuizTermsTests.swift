@@ -93,13 +93,32 @@ struct QuizTermsTests {
         #expect(Set(JudgementCategory.allCases.map(\.label)).count == JudgementCategory.allCases.count)
     }
 
-    @Test func hints() {
-        #expect(QuestionCategory.parse.hint == "Answer every row.")
-        #expect(QuestionCategory.derivedPick.hint == nil)
-        #expect(QuestionCategory.derivedKind.hint == nil)
-        #expect(QuestionCategory.derivedForm.hint == nil)
-        #expect(QuestionCategory.produce.hint == "Fully vowelled — the final ḥaraka counts.")
-        #expect(QuestionCategory.fromMeaning.hint == nil)
+    @Test func hints() throws {
+        #expect(try QuestionSamples.parseCard().hint == "Pick an answer in every row, then tap Check.")
+        #expect(try QuestionSamples.produce().hint == "Type the word with complete ḥarakāt.")
+        #expect(try QuestionSamples.derivedKind().hint == "Select the type of derived noun that this word is.")
+        #expect(try question(.derivedForm, about: .ismFail).hint == "Select the verb form it's built on.")
+        #expect(try QuestionSamples.fromMeaning().hint == "Tap the Arabic verb that has this meaning.")
+    }
+
+    /// The pick-the-derivative hint names the noun the question is about, as its ask does.
+    @Test func aPickTheDerivativeHintNamesItsNoun() throws {
+        #expect(try QuestionSamples.derivedPick().hint == "Tap the correct ism mafʿūl.")
+        #expect(try question(.derivedPick, about: .ismFail).hint == "Tap the correct ism fāʿil.")
+        #expect(try question(.derivedPick, about: .masdar).hint == "Tap the correct maṣdar.")
+    }
+
+    /// Only a hint that sends the student to Check says so, and the choice hints don't:
+    /// every choice kind takes one pick, which a tap answers.
+    @Test func onlyTheHintsOfQuestionsThatNeedCheckMentionIt() throws {
+        for rule in [ChoiceRule.derivedPick, .derivedKind, .derivedForm, .fromMeaning] {
+            #expect(rule.selectionRule == .one)
+        }
+        #expect(try QuestionSamples.derivedPick().hint.contains("Check") == false)
+        #expect(try QuestionSamples.derivedKind().hint.contains("Check") == false)
+        #expect(try question(.derivedForm, about: .ismFail).hint.contains("Check") == false)
+        #expect(try QuestionSamples.fromMeaning().hint.contains("Check") == false)
+        #expect(try QuestionSamples.parseCard().hint.contains("Check"))
     }
 
     @Test func asks() throws {
@@ -118,9 +137,10 @@ struct QuizTermsTests {
     }
 
     /// A question about a derived noun of نصر, Form I: only its category and word
-    /// spec matter to the ask.
+    /// spec matter to the ask and the hint.
     ///
-    /// Used by: asks, aPickTheDerivativeAskNamesItsNoun.
+    /// Used by: asks, aPickTheDerivativeAskNamesItsNoun, hints, aPickTheDerivativeHintNamesItsNoun,
+    /// onlyTheHintsOfQuestionsThatNeedCheckMentionIt.
     private func question(_ category: QuestionCategory, about type: DerivedNounType) throws -> Question {
         let root = try #require(try LexiconService.load().root(forKey: "نصر"))
         return Question(
@@ -128,6 +148,6 @@ struct QuizTermsTests {
             wordSpec: WordSpec(root: root, form: .i, position: .derivedNoun(type: type)),
             prompt: .derivedWord(text: "نَاصِر", gloss: "to help"),
             response: .choice(selectionRule: .one, options: []),
-            feedback: Feedback(readings: [], explanation: ""))
+            feedback: Feedback(readings: [], word: "نَاصِر", citation: "نَصَرَ يَنْصُرُ", facts: [], notes: []))
     }
 }

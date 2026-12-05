@@ -7,6 +7,20 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-05 — the question screen, the answer card and the Full table
+
+- **Reviewed in Lavish first** (`.lavish/quiz-feedback/quiz-feedback.html`): today's screens beside mockups, your
+  picks, then follow-ups. Decisions D94–D100 in the ledger.
+- **Instructions:** a heading above the card and a hint under it, with your wording, for every question type.
+- **Quit at the bottom:** an outlined Quit left of Check, and left of Continue on the answer card.
+- **The answer card's facts:** the one-sentence explanation is now structured data in SarfQuiz, laid out as one
+  Arabic line with English under each fact, for all six types. Older saved answers show as unreadable in History.
+- **Full table row labels:** person labels and gender marks, every variant built, chosen in a new More → Full table
+  section; four new gender colour tokens.
+- **Built by four Sonnet agents** in worktrees, merged in `.claude/worktrees/u-qf-merge` (uncommitted). SarfQuiz 893
+  and app 1,271 tests pass. **Night not seen:** the agents' simulator renders light whatever the appearance.
+- **Worktrees:** the 32 sprint worktrees were removed on 2026-11-11 at your word; every branch was kept.
+
 ## 2026-12-02 — from your second phone test
 
 - **The Full table opens and closes more slowly:** one shared spring whose length grows with the distance moved

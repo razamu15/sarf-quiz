@@ -66,22 +66,22 @@ struct SplitDoerCardTests {
         #expect(split.feedback.readings == pronoun.feedback.readings)
     }
 
-    // MARK: The sheet's sentence
+    // MARK: The sheet's notes
 
     /// تَنْصُرُ's readings differ in gender and person.
-    @Test func theSentenceNamesTheRowsTheReadingsDifferIn() throws {
+    @Test func theNotesNameTheRowsTheReadingsDifferIn() throws {
         let card = try Samples.card(for: try Samples.drawn("نصر", .i, .mudari, .malum, .raf, .p3fs),
                                     in: try Samples.pool(Samples.firstOpen), .genderPersonNumber)
-        #expect(card.feedback.explanation.hasSuffix(" One written form, several readings: gender and person."))
+        #expect(card.feedback.notes == ["One written form, several readings: gender and person."])
     }
 
-    /// أَنْصُرُ and نَنْصُرُ take two chips on a row from one reading, so the sentence names nothing.
+    /// أَنْصُرُ and نَنْصُرُ take two chips on a row from one reading, so no note names a row.
     @Test func oneReadingIsNotSeveral() throws {
         let pool = try Samples.pool(Samples.firstOpen)
         for slot in [PronounSlot.p1s, .p1p] {
             let card = try Samples.card(for: try Samples.drawn("نصر", .i, .mudari, .malum, .raf, slot), in: pool,
                                         .genderPersonNumber)
-            #expect(!card.feedback.explanation.contains("several readings"), "\(slot)")
+            #expect(card.feedback.notes.isEmpty, "\(slot)")
         }
     }
 
@@ -89,23 +89,26 @@ struct SplitDoerCardTests {
     @Test func twoNumbersAreSeveralReadings() throws {
         let card = try Samples.card(for: try Samples.drawn("رمي", .i, .mudari, .malum, .raf, .p2fs),
                                     in: try Samples.pool(Samples.defectivePresent), .genderPersonNumber)
-        #expect(card.feedback.explanation.hasSuffix(" One written form, several readings: number."))
+        #expect(card.feedback.notes == ["One written form, several readings: number."])
     }
 
     /// تَكَاتَبُوا's readings differ in tense and person.
     @Test func twoTensesAndTwoPersons() throws {
         let card = try Samples.card(for: try Samples.drawn("كتب", .vi, .madi, .malum, nil, .p3mp),
                                     in: try Samples.pool(Samples.pastAndCommandVI), .genderPersonNumber)
-        #expect(card.feedback.explanation.hasSuffix(" One written form, several readings: tense and person."))
+        // Form VI has no bāb, so its note comes first.
+        #expect(card.feedback.notes == ["Form VI (tafāʿul) takes no bāb.",
+                                        "One written form, several readings: tense and person."])
     }
 
-    /// Up to the last sentence, the sheet says the same of a word either way.
-    @Test func theRestOfTheSentenceIsTheSame() throws {
+    /// Apart from its notes, the sheet says the same of a word either way.
+    @Test func theFactsAreTheSame() throws {
         let pool = try Samples.pool(Samples.firstOpen)
         let drawn = try Samples.drawn("نصر", .i, .mudari, .malum, .raf, .p3fs)
-        let split = try Samples.card(for: drawn, in: pool, .genderPersonNumber).feedback.explanation
-        let pronoun = try Samples.card(for: drawn, in: pool, .pronoun).feedback.explanation
-        let lesson = " One written form, several readings"
-        #expect(split.components(separatedBy: lesson).first == pronoun.components(separatedBy: lesson).first)
+        let split = try Samples.card(for: drawn, in: pool, .genderPersonNumber).feedback
+        let pronoun = try Samples.card(for: drawn, in: pool, .pronoun).feedback
+        #expect(split.word == pronoun.word)
+        #expect(split.citation == pronoun.citation)
+        #expect(split.facts == pronoun.facts)
     }
 }

@@ -31,7 +31,7 @@ private func theProducePlansQuestions() throws -> [(question: Question, answer: 
                 category: .produce,
                 wordSpec: WordSpec(root: root, form: .i, position: .chartCell(shape: .mudariMalumRaf, slot: slot)),
                 prompt: .spec(gloss: rootForm.gloss), response: .typed(acceptedWord: answer),
-                feedback: Feedback(readings: [], explanation: answer)), answer))
+                feedback: Feedback(readings: [], word: answer, citation: "نَصَرَ يَنْصُرُ", facts: [], notes: [])), answer))
         }
     }
     return questions

@@ -9,7 +9,7 @@
 ///     wordSpec  نصر · Form I · present active marfūʿ · 3fs
 ///     prompt    word(تَنْصُرُ, "to help")
 ///     response  parse: form · tense · mood · voice · doer
-///     feedback  two readings and an explanation
+///     feedback  two readings, the word, its facts and notes
 ///
 /// The word itself has no field. It is wherever the question put it: on the
 /// prompt when it is shown, in the response when it is the answer.

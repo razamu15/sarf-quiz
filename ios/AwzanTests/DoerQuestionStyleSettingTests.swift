@@ -24,7 +24,7 @@ final class DoerQuestionStyleSettingTests {
 
     /// The setting's row on More.
     private func row(in model: MoreModel) throws -> MoreModel.SettingRow {
-        try #require(model.settingRows.first { $0.id == .doerQuestionStyle }, "More has no row for the doer style")
+        try #require(model.settingRows(in: .study).first { $0.id == .doerQuestionStyle }, "More has no row for the doer style")
     }
 
     /// Written to storage, so pinned as literals.

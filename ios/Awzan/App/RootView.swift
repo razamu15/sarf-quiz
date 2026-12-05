@@ -24,7 +24,8 @@ struct RootView: View {
         .ignoresSafeArea()
         // The one quiz cover, over every tab and with no tab bar. The cover takes itself down.
         .fullScreenCover(item: $model.quizCover) { cover in
-            QuizCoverScreen(cover: cover, lexicon: model.lexicon, conjugation: model.conjugation, stats: model.stats)
+            QuizCoverScreen(cover: cover, lexicon: model.lexicon, conjugation: model.conjugation, stats: model.stats,
+                            fullTableLabelling: model.settings.fullTableLabelling)
         }
         .preferredColorScheme(model.settings[.appearance].colorScheme)
     }

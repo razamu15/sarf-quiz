@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en" data-theme="midad" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz screen · four changes from phone testing</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="bundle.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+  *{box-sizing:border-box}
+  html{background:var(--ground)}
+  body{margin:0 auto;max-width:1180px;padding:32px 20px 96px;background:var(--ground);color:var(--ink);font:16px/1.55 var(--font-sans)}
+  h1{font:600 36px/1.15 var(--font-serif);margin:0 0 8px}
+  h2{font:600 26px/1.2 var(--font-serif);margin:56px 0 4px;padding-top:20px;border-top:1px solid var(--line)}
+  h2 .num{color:var(--ink-faint);margin-right:6px}
+  h3{font:600 15px/1.3 var(--font-sans);margin:0 0 8px}
+  p{margin:6px 0}
+  .lede{color:var(--ink-muted);max-width:72ch}
+  .quote{border-left:3px solid var(--select);background:var(--raised);padding:8px 14px;border-radius:0 10px 10px 0;margin:10px 0;color:var(--ink-muted);font-style:italic;max-width:80ch}
+  code{font:13px ui-monospace,Menlo,monospace;background:var(--fill);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+  .ar{font-family:var(--font-arabic);direction:rtl;unicode-bidi:isolate}
+  .muted{color:var(--ink-muted)}
+  .small{font-size:13px}
+
+  /* summary */
+  .summary{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:20px}
+  .sumcard{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+  .sumcard b{display:block;font:600 18px/1.25 var(--font-serif);margin-bottom:4px}
+  .sumcard a{color:inherit;text-decoration:none}
+  .rec{display:inline-block;font:600 11px/16px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--select-line);background:var(--select-soft);border-radius:99px;padding:1px 8px}
+  .tag{display:inline-block;font:600 11px/16px var(--font-sans);border-radius:99px;padding:1px 8px;background:var(--fill);color:var(--ink-muted)}
+
+  /* columns of phones / panels */
+  .cols{display:grid;gap:18px;margin-top:16px;align-items:start}
+  .cols-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+  .cols-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+  .cols-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+  .col{min-width:0}
+  .col > .cap{margin:0 0 8px}
+  .cap b{display:block;font-size:14px}
+  .cap span{display:block;font-size:13px;color:var(--ink-muted)}
+  .col.is-rec{outline:2px solid var(--select-line);outline-offset:8px;border-radius:14px}
+  .shot{display:block;width:100%;max-width:260px;border:1px solid var(--line-strong);border-radius:28px}
+  .scale{overflow:hidden}
+  .z60{zoom:.6}.z66{zoom:.66}.z72{zoom:.72}.z80{zoom:.8}
+
+  /* a frame for part of a screen */
+  .frame{width:390px;background:var(--ground);border:1px solid var(--line-strong);border-radius:28px;overflow:hidden;position:relative}
+  .frame .sq-sheet{border-radius:24px 24px 0 0}
+  .frame-pad{padding:16px}
+
+  /* proposed: the instruction */
+  .mk-ask{display:flex;flex-direction:column;gap:2px}
+  .mk-ask__title{margin:0;font:500 24px/30px var(--font-serif);color:var(--ink)}
+  .mk-ask__hint{margin:0;font:400 15px/22px var(--font-sans);color:var(--ink-muted)}
+  .mk-ask__hint b{color:var(--ink);font-weight:600}
+  .mk-ask--under{text-align:center}
+  .mk-ask--under .mk-ask__title{font:600 20px/26px var(--font-sans)}
+  .mk-hintbar{text-align:center;font:500 14px/20px var(--font-sans);color:var(--ink-muted);margin:0 0 8px}
+  .mk-quit{display:block;margin:6px auto 0;background:none;border:0;font:500 15px/22px var(--font-sans);color:var(--ink-muted);padding:8px 16px}
+  .callout{position:absolute;border:2px dashed var(--sign);border-radius:12px;pointer-events:none}
+
+  /* proposed: the details card */
+  .mk-facts{display:flex;flex-direction:column;gap:10px}
+  .mk-facts__head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .mk-facts__word{font-family:var(--font-arabic);font-size:30px;line-height:44px;direction:rtl}
+  .mk-facts__from{font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+  .mk-facts__from .ar{font-size:20px;color:var(--ink)}
+  .mk-dl{display:grid;grid-template-columns:auto 1fr;margin:0;border-top:1px solid var(--line)}
+  .mk-dl dt,.mk-dl dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+  .mk-dl dt{font:600 13px/18px var(--font-sans);color:var(--ink-muted);padding-right:16px}
+  .mk-dl dd{justify-content:space-between}
+  .mk-dl dd .ar{font-size:21px;line-height:28px;color:var(--ink)}
+  .mk-dl dd .en{font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+  .mk-note{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+  .mk-note b{color:var(--ink);font-weight:600}
+  .mk-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .mk-tags span{border:1px solid var(--line-strong);border-radius:99px;padding:2px 10px;font:500 14px/22px var(--font-sans);background:var(--raised)}
+  .mk-tags .ar{font-size:19px}
+  .mk-line{display:flex;justify-content:space-between;direction:rtl;gap:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+  .mk-line div{display:flex;flex-direction:column;align-items:center;min-width:0}
+  .mk-line .ar{font-size:20px;line-height:28px}
+  .mk-line small{font:400 12px/16px var(--font-sans);color:var(--ink-muted);direction:ltr}
+
+  /* proposed: the labelled grid */
+  .lg{display:grid;direction:rtl;background:var(--raised);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;width:100%}
+  .lg > div{min-width:0}
+  .lg .hd{padding:8px 4px;text-align:center;background:var(--ground);border-bottom:1px solid var(--line)}
+  .lg .hd .ar{display:block;font-size:17px;line-height:26px}
+  .lg .hd small{display:block;font:500 11px/14px var(--font-sans);color:var(--ink-muted);direction:ltr}
+  .lg .corner{background:var(--ground);border-bottom:1px solid var(--line)}
+  .lg .cl{display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+  .lg .cl .p{font-family:var(--font-arabic);font-size:15px;line-height:22px;color:var(--ink-muted)}
+  .lg .cl .w{font-family:var(--font-arabic);font-size:22px;line-height:38px;white-space:nowrap}
+  .lg .cl.hit{background:var(--select-soft);box-shadow:inset 0 0 0 2px var(--select-line)}
+  .lg .band{border-top:1.5px solid var(--line-strong)}
+  .lg .last{border-bottom:0}
+  .lg .nl{border-left:0}
+  .lg .pl{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--ground);border-bottom:1px solid var(--line);padding:4px 2px;text-align:center}
+  .lg .pl .ar{font-size:15px;line-height:20px;color:var(--ink)}
+  .lg .pl small{font:600 11px/14px var(--font-sans);color:var(--ink-muted);direction:ltr}
+  .lg .gl{display:flex;align-items:center;justify-content:center;background:var(--ground);border-bottom:1px solid var(--line);font:600 11px/14px var(--font-sans);color:var(--ink-muted);direction:ltr}
+  .lg.side-right .pl,.lg.side-right .gl{border-left:1px solid var(--line)}
+  .lg.side-left .pl,.lg.side-left .gl{border-right:1px solid var(--line)}
+  .lg.g-tint .row-m{background:#e6edf2}
+  .lg.g-tint .row-f{background:#f4e6ea}
+  .lg.g-tint .cl.hit{background:var(--select-soft)}
+  .lg.g-stripe.side-right .row-m.edge{box-shadow:inset -3px 0 0 #5f7f96}
+  .lg.g-stripe.side-right .row-f.edge{box-shadow:inset -3px 0 0 #a0657a}
+  .lg.g-stripe.side-left .row-m.edge{box-shadow:inset 3px 0 0 #5f7f96}
+  .lg.g-stripe.side-left .row-f.edge{box-shadow:inset 3px 0 0 #a0657a}
+
+  /* option cards + forms */
+  .opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:14px}
+  .opt{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+  .opt.is-rec{border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+  .opt h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .opt ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+  .opt li{margin:3px 0}
+  .pro{color:var(--correct)}.con{color:var(--wrong)}
+  form.q{background:var(--raised);border:1px solid var(--line-strong);border-radius:14px;padding:14px 16px;margin:18px 0 0}
+  form.q fieldset{border:0;padding:0;margin:0 0 12px}
+  form.q legend{font:600 14px/20px var(--font-sans);margin-bottom:6px;padding:0}
+  form.q .choices{display:flex;flex-wrap:wrap;gap:8px}
+  form.q label.c{display:flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--line-strong);border-radius:10px;cursor:pointer;font-size:14px;background:var(--ground)}
+  form.q label.c:has(input:checked){background:var(--select-soft);border-color:var(--select-line)}
+  form.q textarea,form.q input[type=text]{width:100%;font:14px/1.4 var(--font-sans);padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--ground);color:var(--ink)}
+  form.q .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  form.q button[type=submit]{background:var(--action);color:var(--on-action);border:0;border-radius:10px;padding:9px 18px;font:600 14px var(--font-sans);cursor:pointer}
+  form.q .queued{font-size:13px;color:var(--correct);display:none}
+  form.q.is-queued .queued{display:inline}
+
+  /* tables */
+  .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--raised);margin-top:12px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--ink-muted);font-weight:600;background:var(--fill)}
+  tr:last-child td{border-bottom:0}
+  td input[type=text]{width:100%;min-width:200px;font:14px var(--font-sans);padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--ground);color:var(--ink)}
+  .note{border-left:3px solid var(--select);background:var(--raised);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+  .risk{border-left-color:var(--sign)}
+  pre{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;margin:10px 0}
+  .final{margin-top:40px;background:var(--raised);border:1px solid var(--line-strong);border-radius:14px;padding:16px}
+  .final button{background:var(--fill);border:1px solid var(--line-strong);border-radius:10px;padding:8px 14px;font:600 14px var(--font-sans);cursor:pointer;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<style>
+  .decided{display:inline-block;font:600 11px/16px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--correct);background:var(--correct-soft);border-radius:99px;padding:1px 8px}
+  .ask{display:inline-block;font:600 11px/16px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--sign);background:var(--sign-soft);border-radius:99px;padding:1px 8px}
+  .mk-row{display:flex;gap:12px;align-items:stretch}
+  .mk-row .sq-btn--primary{flex:1}
+  .mk-outline{flex:none;min-height:52px;padding:0 20px;border:1px solid var(--line-strong);background:var(--raised);color:var(--ink);border-radius:var(--radius-md);font:600 17px/22px var(--font-sans)}
+  .mk-hint-under{margin:0;text-align:center;font:400 15px/22px var(--font-sans);color:var(--ink-muted)}
+  .mk-hint-under b{color:var(--ink);font-weight:600}
+  .set-group{background:var(--raised);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden}
+  .set-row{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .set-row:last-child{border-bottom:0}
+  .set-row p{margin:0 0 8px;font:500 16px/22px var(--font-sans)}
+  .set-seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+  .set-seg label{flex:1;text-align:center;padding:5px 2px;border-radius:7px;font:500 13px/18px var(--font-sans);color:var(--ink-muted);cursor:pointer;border:1px solid transparent}
+  .set-seg label:has(input:checked){background:var(--raised);border-color:var(--line-strong);color:var(--ink)}
+  .set-seg input{position:absolute;opacity:0;pointer-events:none}
+  .sec-label{margin:18px 0 6px;font:600 13px/18px var(--font-sans);color:var(--ink-muted);text-transform:uppercase;letter-spacing:.04em}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:10px}
+  .sw{display:flex;gap:10px;align-items:center;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px}
+  .sw i{display:block;width:34px;height:34px;border-radius:8px;border:1px solid var(--line)}
+  .sw code{font-size:12px}
+  .night{background:#171512;color:#eee7db}
+</style>
+
+<h1>Quiz screen: your decisions, ready to build</h1>
+<p class="lede">I've updated this page with what you picked. Things you decided are marked <span class="decided">decided</span>. A few of your answers raised a follow-up, marked <span class="ask">needs you</span>, and each has its own box. Once those are answered, press <b>Approve and build</b> at the bottom and I'll start the Sonnet agents.</p>
+
+<div class="summary">
+  <div class="sumcard"><a href="#s1"><b>1 · Instructions</b></a><span class="muted small">Heading above the word, hint under the card, with your wording. <span class="ask">2 wording checks</span></span></div>
+  <div class="sumcard"><a href="#s2"><b>2 · Quit</b></a><span class="muted small">An outlined Quit button to the left of Check, and the same button to the left of Continue. <span class="decided">decided</span></span></div>
+  <div class="sumcard"><a href="#s3"><b>3 · Details card</b></a><span class="muted small">C: one Arabic line with English under, for all six types. Old History answers dropped. <span class="decided">decided</span></span></div>
+  <div class="sumcard"><a href="#s4"><b>4 · Full table + settings</b></a><span class="muted small">Every variant built, chosen in a new More → Full table section. <span class="ask">who sees it · colours</span></span></div>
+</div>
+
+<!-- ───────────────────────── 1 ───────────────────────── -->
+<h2 id="s1"><span class="num">1</span>Instructions <span class="decided">decided</span></h2>
+<p class="quote">Your note: “the heading should be above the word, but the hint should be below the word card.”</p>
+
+<div class="cols cols-3">
+  <div class="col">
+    <p class="cap"><b>Today</b><span>Both lines under the card, small</span></p>
+    <img class="shot" src="quiz-identify.png" alt="Today's parse question">
+  </div>
+  <div class="col is-rec">
+    <p class="cap"><b>Decided</b><span>Heading above the card, hint under it, Quit beside Check</span></p>
+    <div class="scale"><div class="z66">
+      <div class="sq-phone">
+        <div class="sq-status"><span>9:41</span><i></i></div>
+        <div class="sq-topbar"><div class="sq-quizbar"><button class="sq-iconbtn" aria-label="Quit"><svg class="sq-icon" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><div class="sq-progress"><span class="sq-progress__word"><i class="sq-progress__tick" data-at="now"></i></span><span class="sq-progress__word"><i class="sq-progress__tick"></i></span><span class="sq-progress__word"><i class="sq-progress__tick"></i></span><span class="sq-progress__word"><i class="sq-progress__tick"></i></span></div><span class="sq-quizbar__count">1 of 15</span></div></div>
+        <div class="sq-screen">
+          <div class="mk-ask"><p class="mk-ask__title">Parse this word</p></div>
+          <div class="sq-prompt"><p class="sq-prompt__word" lang="ar">يَسْمَعُ</p><p class="sq-prompt__gloss">“to hear”</p></div>
+          <p class="mk-hint-under">Pick an answer in every row, then tap <b>Check</b>.</p>
+          <div class="sq-axes" data-axes></div>
+        </div>
+        <div class="sq-dock" style="padding:0 var(--space-4) var(--space-4)"><div class="mk-row"><button class="mk-outline">Quit</button><button class="sq-btn sq-btn--primary" disabled>Check</button></div></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>A one-pick question, decided</b><span>No Check button here: a tap answers it, so Quit sits alone</span></p>
+    <div class="scale"><div class="z66">
+      <div class="sq-phone">
+        <div class="sq-status"><span>9:41</span><i></i></div>
+        <div class="sq-topbar"><div class="sq-quizbar"><button class="sq-iconbtn" aria-label="Quit"><svg class="sq-icon" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><div class="sq-progress"><span class="sq-progress__word"><i class="sq-progress__tick" data-at="done"></i></span><span class="sq-progress__word"><i class="sq-progress__tick" data-at="now"></i></span><span class="sq-progress__word"><i class="sq-progress__tick"></i></span><span class="sq-progress__word"><i class="sq-progress__tick"></i></span></div><span class="sq-quizbar__count">2 of 15</span></div></div>
+        <div class="sq-screen">
+          <div class="mk-ask"><p class="mk-ask__title">Which verb says this?</p></div>
+          <div class="sq-prompt"><p class="sq-prompt__gloss" style="font-size:24px;line-height:32px;padding:24px 0">“she will help”</p></div>
+          <p class="mk-hint-under">Tap the Arabic verb that has this meaning.</p>
+          <div class="sq-options" data-options></div>
+        </div>
+        <div class="sq-dock" style="padding:0 var(--space-4) var(--space-4)"><div class="mk-row"><button class="mk-outline">Quit</button></div></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<h3 style="margin-top:22px">Your wording</h3>
+<div class="wrap"><table>
+  <tr><th>Question type</th><th>Heading (above the card)</th><th>Hint (under the card)</th><th></th></tr>
+  <tr><td>Parse</td><td>Parse this word</td><td>Pick an answer in every row, then tap Check.</td><td></td></tr>
+  <tr><td>Write the verb</td><td>Write this verb</td><td>Type the word with complete ḥarakāt.</td><td></td></tr>
+  <tr><td>Pick the derivative</td><td>Which is the doer noun (ism fāʿil) of this verb?</td><td>Tap the correct ism fāʿil.</td><td><span class="ask">needs you</span></td></tr>
+  <tr><td>Which derivative</td><td>Which derivative is this?</td><td>Select the type of derived noun that this word is.</td><td></td></tr>
+  <tr><td>Source form</td><td>Which form is this derivative from?</td><td>Select the mazīd verb form it's built on.</td><td><span class="ask">needs you</span></td></tr>
+  <tr><td>From the meaning</td><td>Which verb says this?</td><td>Tap the Arabic verb that has this meaning.</td><td></td></tr>
+</table></div>
+<p class="small muted">On a question that takes several picks, the hint ends with “then tap Check”. On a one-pick question, a tap answers it, so there's no Check to mention.</p>
+
+<form class="q" data-lavish-question="wording" id="f1">
+  <fieldset><legend><span class="ask">needs you</span> Pick the derivative: this question asks about more than the ism fāʿil</legend>
+  <p class="small muted" style="margin:0 0 8px">The same question type also asks for the ism mafʿūl and the other derived nouns (the heading names whichever it asked). “Tap the correct ism fāʿil” would be wrong on those questions.</p>
+  <div class="choices">
+    <label class="c"><input type="radio" name="derivedPick" value="name the asked noun: “Tap the correct ism fāʿil / ism mafʿūl / …”" checked> Fill in the noun asked: “Tap the correct <i>ism mafʿūl</i>.”</label>
+    <label class="c"><input type="radio" name="derivedPick" value="generic: “Tap the correct derived noun.”"> Generic: “Tap the correct derived noun.”</label>
+  </div></fieldset>
+  <fieldset><legend><span class="ask">needs you</span> Source form: the answer can be Form I, which isn't mazīd</legend>
+  <p class="small muted" style="margin:0 0 8px">From the code: <span class="ar" style="font-size:18px">نَاصِر</span> “to help” → <b>I ✓</b>, with II, III, IV as the wrong options. Saying “mazīd” would hint that Form I can't be the answer.</p>
+  <div class="choices">
+    <label class="c"><input type="radio" name="derivedForm" value="“Select the verb form it's built on.”" checked> “Select the verb form it's built on.”</label>
+    <label class="c"><input type="radio" name="derivedForm" value="keep “mazīd” and stop asking Form I in this question type"> Keep “mazīd” and stop offering Form I as an answer</label>
+  </div></fieldset>
+  <div class="actions"><button type="submit">Queue answer</button><span class="queued">Queued.</span></div>
+</form>
+
+<!-- ───────────────────────── 2 ───────────────────────── -->
+<h2 id="s2"><span class="num">2</span>Quit <span class="decided">decided</span></h2>
+<p class="quote">Your note: “Quit button in both places, but the one while answering should be the same format as the one after answering: the small Quit button to the left of the bigger Check button. Also give it an outline, because it doesn't look like a button right now.”</p>
+<div class="cols cols-3">
+  <div class="col">
+    <p class="cap"><b>While answering</b><span>Outlined Quit, then Check filling the rest</span></p>
+    <div class="scale"><div class="z72"><div class="frame frame-pad"><div class="sq-axes" data-axes-short></div><div class="mk-row" style="margin-top:16px"><button class="mk-outline">Quit</button><button class="sq-btn sq-btn--primary">Check</button></div></div></div></div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>After answering</b><span>The same button, to the left of Continue</span></p>
+    <div class="scale"><div class="z72">
+      <div class="frame" style="padding-top:40px">
+        <div class="sq-sheet" data-verdict="correct"><span class="sq-sheet__grab"></span>
+          <div class="sq-sheet__head"><div><p class="sq-sheet__verdict"><svg class="sq-icon" viewBox="0 0 24 24"><path d="M5 12.5l5 5 9-11"/></svg>Correct</p><p class="sq-sheet__answer">All five rows right.</p></div><button class="sq-sheet__peek"><svg class="sq-icon" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Full table</button></div>
+          <div class="mk-row"><button class="mk-outline">Quit</button><button class="sq-btn sq-btn--primary">Continue</button></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>How it's built</b></p>
+    <ul class="small" style="padding-left:18px;margin:0">
+      <li>Both buttons call the same quit as ✕, including the “Quit this quiz?” question once anything is answered. The ✕ stays at the top.</li>
+      <li>The outline uses the existing <b>secondary</b> look (raised fill, <code>line-strong</code> border) at Check's 52pt height. Today that style stretches to full width, so it gets a narrow variant that keeps the same border and fill.</li>
+      <li>One shared “Quit + main button” row is used in both places, so the two can't drift apart.</li>
+      <li>On a one-pick question (no Check button), Quit sits alone in the same spot.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ───────────────────────── 3 ───────────────────────── -->
+<h2 id="s3"><span class="num">3</span>Details card <span class="decided">decided</span></h2>
+<p class="lede">Layout <b>C</b>, for <b>all six</b> question types. Answers saved before the change will show as unreadable in History (Stats still count them).</p>
+<div class="cols cols-3">
+  <div class="col">
+    <p class="cap"><b>Parse</b><span>Form sits in the headline; the bāb goes in a short note</span></p>
+    <div class="scale"><div class="z72">
+      <div class="frame" style="padding-top:30px">
+        <div class="sq-sheet" data-verdict="wrong"><span class="sq-sheet__grab"></span>
+          <div class="sq-sheet__head"><div><p class="sq-sheet__verdict"><svg class="sq-icon" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>Not quite</p><p class="sq-sheet__answer">Four rows right · <b>Who the doer can be</b> missed.</p><p class="sq-sheet__reading">“she writes / will write” · “you (m) write / will write”</p></div><button class="sq-sheet__peek"><svg class="sq-icon" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Full table</button></div>
+          <div class="mk-facts">
+            <div class="mk-facts__head"><span class="mk-facts__word">تَكْتُبُ</span><span class="mk-facts__from">from <span class="ar">كَتَبَ يَكْتُبُ</span> · Form I</span></div>
+            <div class="mk-line"><div><span class="ar">مُضَارِع</span><small>present</small></div><div><span class="ar">مَعْرُوف</span><small>maʿrūf</small></div><div><span class="ar">مَرْفُوع</span><small>marfūʿ</small></div><div><span class="ar">هِيَ</span><small>she</small></div></div>
+            <p class="mk-note">It follows <span class="ar" style="font-size:19px;color:var(--ink)">نَصَرَ يَنْصُرُ</span>, fatḥa / ḍamma. One written form, several readings: <b>doer</b>.</p>
+          </div>
+          <div class="mk-row"><button class="mk-outline">Quit</button><button class="sq-btn sq-btn--primary">Continue</button></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>From the meaning</b><span>The particle line stays as a note</span></p>
+    <div class="scale"><div class="z72">
+      <div class="frame" style="padding-top:30px">
+        <div class="sq-sheet" data-verdict="correct"><span class="sq-sheet__grab"></span>
+          <div class="sq-sheet__head"><div><p class="sq-sheet__verdict"><svg class="sq-icon" viewBox="0 0 24 24"><path d="M5 12.5l5 5 9-11"/></svg>Correct</p><p class="sq-sheet__reading">“so that she helps”</p></div><button class="sq-sheet__peek"><svg class="sq-icon" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Full table</button></div>
+          <div class="mk-facts">
+            <div class="mk-facts__head"><span class="mk-facts__word">تَنْصُرَ</span><span class="mk-facts__from">from <span class="ar">نَصَرَ يَنْصُرُ</span> · Form I</span></div>
+            <div class="mk-line"><div><span class="ar">مُضَارِع</span><small>present</small></div><div><span class="ar">مَعْرُوف</span><small>maʿrūf</small></div><div><span class="ar">مَنْصُوب</span><small>manṣūb</small></div><div><span class="ar">هِيَ</span><small>she</small></div></div>
+            <p class="mk-note">As in <span class="ar" style="font-size:19px;color:var(--ink)">لِتَنْصُرَ</span>: the particle sets the manṣūb ending.</p>
+          </div>
+          <div class="mk-row"><button class="mk-outline">Quit</button><button class="sq-btn sq-btn--primary">Continue</button></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>Derived nouns and Write the verb</b><span>Fewer facts, same shape</span></p>
+    <div class="scale"><div class="z72">
+      <div class="frame" style="padding-top:30px">
+        <div class="sq-sheet" data-verdict="correct"><span class="sq-sheet__grab"></span>
+          <div class="sq-sheet__head"><div><p class="sq-sheet__verdict"><svg class="sq-icon" viewBox="0 0 24 24"><path d="M5 12.5l5 5 9-11"/></svg>Correct</p><p class="sq-sheet__reading">“helper”</p></div></div>
+          <div class="mk-facts">
+            <div class="mk-facts__head"><span class="mk-facts__word">نَاصِر</span><span class="mk-facts__from">from <span class="ar">نَصَرَ يَنْصُرُ</span> · Form I</span></div>
+            <div class="mk-line" style="justify-content:center"><div><span class="ar">اِسْم فَاعِل</span><small>doer noun</small></div></div>
+          </div>
+          <div class="mk-row"><button class="mk-outline">Quit</button><button class="sq-btn sq-btn--primary">Continue</button></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div>
+<p class="small muted" style="margin-top:10px">The example particle sentence and the derived-noun gloss above are illustrative. The real text comes from the quiz package, as today. Underneath, <code>Feedback</code> carries the word, its citation, an ordered list of facts (each tagged with what it is: tense, voice, iʿrāb, doer, form, bāb, derived-noun type, meaning…), and notes. The card lays the facts out as the one line.</p>
+
+<!-- ───────────────────────── 4 ───────────────────────── -->
+<h2 id="s4"><span class="num">4</span>Full table, with a settings section</h2>
+<p class="quote">Your note: “Actually create all of these and make this configurable in the settings. There should be a section in settings for the full table card, where we can toggle these things the way you've built them here.”</p>
+<p class="lede">Every variant gets built. A new <b>Full table</b> section on the More tab holds three settings, and both full tables (Quiz and Results) read them. The left mock is that section, and it's live: change a setting and the table on the right redraws.</p>
+
+<div class="cols cols-2">
+  <div class="col">
+    <p class="cap"><b>More → Full table</b><span>Three settings, as segmented rows like the rest of More</span></p>
+    <div class="frame frame-pad" style="width:100%;max-width:400px">
+      <p class="sec-label" style="margin-top:0">Full table</p>
+      <div class="set-group">
+        <div class="set-row"><p>Person labels</p><div class="set-seg">
+          <label><input type="radio" name="tside" value="right" checked>Right</label>
+          <label><input type="radio" name="tside" value="left">Left</label>
+          <label><input type="radio" name="tside" value="off">Off</label></div></div>
+        <div class="set-row"><p>Label language</p><div class="set-seg">
+          <label><input type="radio" name="tlang" value="both" checked>Both</label>
+          <label><input type="radio" name="tlang" value="en">English</label>
+          <label><input type="radio" name="tlang" value="ar">Arabic</label></div></div>
+        <div class="set-row"><p>Gender</p><div class="set-seg">
+          <label><input type="radio" name="tgender" value="text" checked>m / f</label>
+          <label><input type="radio" name="tgender" value="tint">Colour</label>
+          <label><input type="radio" name="tgender" value="stripe">Stripe</label>
+          <label><input type="radio" name="tgender" value="none">None</label></div></div>
+      </div>
+      <p class="small muted" style="margin:8px 4px 0">Defaults are your picks: Right · Both · m / f.</p>
+    </div>
+  </div>
+  <div class="col">
+    <p class="cap"><b>The table those settings draw</b><span>naṣara, muḍāriʿ, marfūʿ, with هِيَ and أَنْتَ outlined</span></p>
+    <div class="frame frame-pad" style="width:100%;max-width:420px"><div id="try-grid"></div></div>
+  </div>
+</div>
+
+<h3 style="margin-top:22px">What the settings need underneath</h3>
+<ul class="small" style="padding-left:18px">
+  <li><b>Settings get a section.</b> Today every student setting is listed under one “Study” heading. Each setting would say which section it belongs to (<code>section: .study</code> or <code>.fullTable</code>), and More draws one group per section. Adding a setting to a section stays one row in the settings table.</li>
+  <li><b>Three new settings,</b> each with its own choice type: <code>FullTablePersonLabels</code> (right / left / off), <code>FullTableLabelLanguage</code> (both / English / Arabic), <code>FullTableGenderMark</code> (m / f / colour / stripe / none).</li>
+  <li><b>The grid takes them as one value</b> (<code>ParadigmGridLabelling</code>), passed in by the Quiz and Results screens. The grid stays a design-system piece that knows nothing about settings.</li>
+  <li><b>The asked-about cell always wins.</b> On a coloured row, the gold outline and fill of the asked-about cell are drawn over the gender colour.</li>
+  <li><b>The m / f marks stay English</b> in every language setting. Arabic abbreviations for gender aren't standard enough to put in a 24pt column. Label language only changes the person labels.</li>
+  <li>With person labels <b>off</b>, the gender marks still get their own narrow column if gender is set to m / f. Colour and stripe need no column.</li>
+</ul>
+
+<form class="q" data-lavish-question="settings-audience" id="f2">
+  <fieldset><legend><span class="ask">needs you</span> Who sees the Full table section?</legend>
+  <p class="small muted" style="margin:0 0 8px">Settings in this app have two audiences: <b>student</b> (shown on More, e.g. Appearance, Default quiz length) and <b>developer</b> (only on the debug page, e.g. Compare charts, Mahmūz verbs).</p>
+  <div class="opts" style="margin-top:0">
+    <div class="opt is-rec"><h3>Developer for now <span class="rec">recommended</span></h3><ul><li class="pro">You can compare every variant on your phone without students seeing half-designed options.</li><li class="pro">The colour options use placeholder colours until they're designed.</li><li class="con">Students get your defaults with no choice, until you promote some settings to student.</li></ul></div>
+    <div class="opt"><h3>Student</h3><ul><li class="pro">Students can switch to English-only labels or turn labels off.</li><li class="con">The colour options would ship with placeholder colours, or have to wait for real ones.</li></ul></div>
+  </div>
+  <div class="choices" style="margin-top:10px">
+    <label class="c"><input type="radio" name="audience" value="developer (debug page) for now" checked> Developer for now</label>
+    <label class="c"><input type="radio" name="audience" value="student (More tab)"> Student (More tab)</label>
+    <label class="c"><input type="radio" name="audience" value="student for labels and language, developer for the gender colour options"> Split: labels for students, colour options developer-only</label>
+  </div></fieldset>
+  <fieldset><legend><span class="ask">needs you</span> Colours for the colour and stripe options</legend>
+  <p class="small muted" style="margin:0 0 8px">Midād has no colour free for gender, so these become four new tokens, each with a Paper and a Night value. Proposed, muted to sit under the gold:</p>
+  <div class="swatches">
+    <div class="sw"><i style="background:#e6edf2"></i><i style="background:#1d2730"></i><span><code>gender-masculine-soft</code><br>row colour, he / you (m)</span></div>
+    <div class="sw"><i style="background:#f4e6ea"></i><i style="background:#2e1f24"></i><span><code>gender-feminine-soft</code><br>row colour, she / you (f)</span></div>
+    <div class="sw"><i style="background:#5f7f96"></i><i style="background:#8fb0c6"></i><span><code>gender-masculine-line</code><br>stripe</span></div>
+    <div class="sw"><i style="background:#a0657a"></i><i style="background:#d79aae"></i><span><code>gender-feminine-line</code><br>stripe</span></div>
+  </div>
+  <div class="choices" style="margin-top:10px">
+    <label class="c"><input type="radio" name="colours" value="use the proposed four tokens" checked> Use these</label>
+    <label class="c"><input type="radio" name="colours" value="different colours (see notes)"> Different colours (say which in the notes)</label>
+  </div></fieldset>
+  <textarea name="notes" rows="2" placeholder="Anything else about the settings or the table (optional)"></textarea>
+  <div class="actions" style="margin-top:10px"><button type="submit">Queue answer</button><span class="queued">Queued.</span></div>
+</form>
+
+<!-- ───────────────────────── build ───────────────────────── -->
+<h2 id="build"><span class="num">5</span>The build</h2>
+<p class="lede">Four Sonnet subagents, each in its own git worktree. Three start at once. The settings agent starts once the grid agent is done, because it passes the grid's new value through. I merge them in order and resolve the overlaps.</p>
+<div class="wrap"><table>
+  <tr><th>Agent</th><th>Builds</th><th>Main files</th><th>Starts</th></tr>
+  <tr><td><b>1 · Grid</b></td><td>Person labels (right / left / off), label language, gender marks (m / f, colour, stripe, none), the four colour tokens</td><td><code>ParadigmGrid.swift</code> (likely split: it's at 362 lines), <code>FullTablePeek.swift</code>, <code>design/midad/tokens.json</code> → generated Swift tokens, grid tests, gallery bench with every variant</td><td>at once</td></tr>
+  <tr><td><b>2 · Settings</b></td><td>The three settings, a section on each setting, More's Full table section, passing the value to both full tables</td><td><code>SettingsTable.swift</code>, <code>SettingID</code>, <code>Settings.entries</code>, <code>MoreModel</code> / <code>MoreStudySection</code> (+ a new section view), <code>QuizScreen.swift</code> / <code>ResultsScreen.swift</code> (peek call), tests</td><td>after 1</td></tr>
+  <tr><td><b>3 · Question page</b></td><td>Heading above the card and hint under it, the six hints, the shared Quit + main button row</td><td><code>QuizTerms.swift</code>, <code>QuizAskSection.swift</code>, <code>QuizScreen.swift</code>, <code>AnswerSheet.swift</code> (actions row), <code>MidadButton.swift</code> (narrow outlined), tests</td><td>at once</td></tr>
+  <tr><td><b>4 · Details card</b></td><td>Structured <code>Feedback</code>, all six builders, the one-line layout, Results and History</td><td><code>Feedback.swift</code> + six builders in SarfQuiz, <code>AnswerSheetDetails.swift</code>, <code>AnswerSheet.swift</code> (init), Quiz / Results / History callers, tests</td><td>at once</td></tr>
+</table></div>
+<p class="small muted">Merge order: 1 → 2 → 3 → 4. Agents 2 and 3 both touch <code>QuizScreen.swift</code>, and 3 and 4 both touch <code>AnswerSheet.swift</code>. Those are small, separate edits that I merge by hand.</p>
+<div class="note">After merging: the SarfQuiz tests and the app's tests once, then simulator screenshots of each changed screen and every Full table variant, in Paper and Night, brought back here for your sign-off. Then decisions D94 onward in <code>docs/max/LEDGER.md</code>, <code>product-spec/screens/02-quiz.md</code> and <code>06-more.md</code> updated, and a <code>docs/WORK_LOG.md</code> entry. Nothing is committed until you say so.</div>
+<div class="note risk"><b>Risks.</b> (1) The quiz package's sentence tests change on purpose, so a change there is an expected diff, not zero. No conjugation output changes, so the engine parity snapshot is untouched. (2) Heading above the card plus hint under it pushes a 5-row parse card down. Agent 3 checks the first row is still visible on the smallest phone. (3) The colour tokens are added to <code>tokens.json</code> by hand, since the design system's generator isn't in the repo.</div>
+
+<form class="q" data-lavish-question="approve" id="f3" style="border-color:var(--select-line)">
+  <fieldset><legend>Ready?</legend><div class="choices">
+    <label class="c"><input type="radio" name="go" value="Approved: build it with the answers above" checked> Approve and build</label>
+    <label class="c"><input type="radio" name="go" value="Not yet: revise the page first (see notes)"> Not yet, revise first</label>
+  </div></fieldset>
+  <textarea name="notes" rows="2" placeholder="Anything to change before building (optional)"></textarea>
+  <div class="actions" style="margin-top:10px"><button type="submit">Queue answer</button><span class="queued">Queued. Press Send to Agent when you're done.</span></div>
+</form>
+
+<div class="final">
+  <p style="margin:0">Queue the boxes in sections 1 and 4 and the last one, then press <i>Send to Agent</i>.</p>
+</div>
+<script>
+// Parse-card rows for the phone mocks.
+const chip = (en, ar, box) => `<button class="sq-chip" aria-pressed="false">${box ? '<span class="sq-chip__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12.5l5 5 9-11"/></svg></span>' : ''}<span class="sq-chip__en">${en}</span><span class="sq-chip__ar" lang="ar">${ar}</span></button>`;
+const num = (n, ar) => `<button class="sq-chip" aria-pressed="false"><span class="sq-chip__num">${n}</span><span class="sq-chip__ar" lang="ar">${ar}</span></button>`;
+const axis = (label, chips, many) => `<div class="sq-axis"><div class="sq-axis__head"><p class="sq-label">${label}${many ? ' <small>select all that apply</small>' : ''}</p></div><div class="sq-chips">${chips}</div></div>`;
+const formRow = axis('Form', num('I', 'مُجَرَّد') + num('II', 'فَعَّلَ') + num('X', 'اِسْتَفْعَلَ'));
+const tenseRow = axis('Tense', chip('past', 'مَاضٍ') + chip('present', 'مُضَارِع'));
+const doerRow = axis('Who the doer can be', chip('I', 'أَنَا', 1) + chip('you (f, 3+)', 'أَنْتُنَّ', 1) + chip('he', 'هُوَ', 1) + chip('you two (f)', 'أَنْتُمَا', 1), true);
+document.querySelectorAll('[data-axes]').forEach(el => el.innerHTML = formRow + tenseRow + doerRow);
+document.querySelectorAll('[data-options]').forEach(el => el.innerHTML = ['تَنْصُرُ','يَنْصُرُ','تَنْصُرِينَ','نَنْصُرُ'].map(w => `<button class="sq-option sq-option--ar-only"><span lang="ar" class="ar" style="font-size:26px">${w}</span></button>`).join(''));
+document.querySelectorAll('[data-axes-short]').forEach(el => el.innerHTML = tenseRow + doerRow);
+
+// The labelled grid: naṣara, muḍāriʿ, marfūʿ, with هِيَ and أَنْتَ outlined.
+const rows = [
+  { person: 'third', gender: 'm', cells: [['هُوَ','يَنْصُرُ'],['هُمَا','يَنْصُرَانِ'],['هُمْ','يَنْصُرُونَ']] },
+  { person: 'third', gender: 'f', cells: [['هِيَ','تَنْصُرُ',1],['هُمَا','تَنْصُرَانِ'],['هُنَّ','يَنْصُرْنَ']] },
+  { person: 'second', gender: 'm', cells: [['أَنْتَ','تَنْصُرُ',1],['أَنْتُمَا','تَنْصُرَانِ'],['أَنْتُمْ','تَنْصُرُونَ']] },
+  { person: 'second', gender: 'f', cells: [['أَنْتِ','تَنْصُرِينَ'],['أَنْتُمَا','تَنْصُرَانِ'],['أَنْتُنَّ','تَنْصُرْنَ']] },
+  { person: 'first', gender: null, cells: [['أَنَا','أَنْصُرُ'],['نَحْنُ','نَنْصُرُ',0,2]] },
+];
+const personLabel = { third: ['غَائِب','3rd'], second: ['مُخَاطَب','2nd'], first: ['مُتَكَلِّم','1st'] };
+function drawGrid(side, gender, lang) {
+  const showMark = gender === 'text';
+  const labels = side !== 'off';
+  if (!labels) side = 'right';
+  // Columns in RTL order: index 1 is rightmost.
+  const labelCols = labels ? (showMark ? ['54px','24px'] : ['58px']) : (showMark ? ['24px'] : []);
+  const cols = side === 'right' ? [...labelCols, '1fr','1fr','1fr'] : ['1fr','1fr','1fr', ...labelCols.slice().reverse()];
+  const n = labelCols.length;
+  const wordStart = side === 'right' ? n + 1 : 1;
+  const personCol = side === 'right' ? 1 : 4 + (n - 1);
+  const markCol = labels ? (side === 'right' ? 2 : 4) : 1;
+  let h = '';
+  // head row
+  if (n) h += `<div class="corner" style="grid-row:1;grid-column:${side==='right' ? 1 : 4} / span ${n}"></div>`;
+  [['مُفْرَد','one'],['مُثَنًّى','two'],['جَمْع','three +']].forEach((c, i) => {
+    h += `<div class="hd" style="grid-row:1;grid-column:${wordStart + i}"><span class="ar">${c[0]}</span><small>${c[1]}</small></div>`;
+  });
+  rows.forEach((r, ri) => {
+    const gr = ri + 2;
+    const band = ri > 0 && rows[ri - 1].person !== r.person ? ' band' : '';
+    const last = ri === rows.length - 1 ? ' last' : '';
+    const gcls = r.gender ? ` row-${r.gender}` : '';
+    // person label spans its rows
+    if (labels && (ri === 0 || rows[ri - 1].person !== r.person)) {
+      const span = rows.filter(x => x.person === r.person).length;
+      const [ar, en] = personLabel[r.person];
+      const txt = lang === 'en' ? `<small style="font-size:13px;color:var(--ink)">${en}</small>` : lang === 'ar' ? `<span class="ar">${ar}</span>` : `<span class="ar">${ar}</span><small>${en}</small>`;
+      h += `<div class="pl${band}${ri + span - 1 === rows.length - 1 ? ' last' : ''}" style="grid-row:${gr} / span ${span};grid-column:${personCol}">${txt}</div>`;
+    }
+    if (showMark) {
+      h += `<div class="gl${band}${last}" style="grid-row:${gr};grid-column:${markCol}">${r.gender ?? ''}</div>`;
+    }
+    let col = wordStart;
+    r.cells.forEach((c, ci) => {
+      const span = c[3] || 1;
+      const reachesEnd = col + span - 1 === wordStart + 2;
+      const edge = (side === 'right' && ci === 0) || (side === 'left' && reachesEnd) ? ' edge' : '';
+      const nl = reachesEnd && side === 'right' ? ' nl' : '';
+      h += `<div class="cl${c[2] ? ' hit' : ''}${band}${last}${nl}${gender !== 'text' && gender !== 'none' ? gcls : ''}${edge}" style="grid-row:${gr};grid-column:${col} / span ${span}"><span class="p">${c[0]}</span><span class="w">${c[1]}</span></div>`;
+      col += span;
+    });
+  });
+  const el = document.getElementById('try-grid');
+  el.innerHTML = `<div class="lg side-${side} g-${gender}" style="grid-template-columns:${cols.join(' ')}">${h}</div>`;
+}
+function redraw() {
+  const side = document.querySelector('input[name=tside]:checked').value;
+  const gender = document.querySelector('input[name=tgender]:checked').value;
+  const lang = document.querySelector('input[name=tlang]:checked').value;
+  drawGrid(side, gender, lang);
+}
+document.querySelectorAll('input[name=tside], input[name=tgender], input[name=tlang]').forEach(i => i.addEventListener('change', redraw));
+redraw();
+
+// One queued prompt per question, replaced if re-queued.
+function wire(id, summarise) {
+  const f = document.getElementById(id);
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(f).entries());
+    const text = summarise(data);
+    if (window.lavish && window.lavish.queuePrompt) {
+      window.lavish.queuePrompt(text, { tag: 'choice', text, element: f, queueKey: id, data: { question: f.dataset.lavishQuestion, answer: data } });
+    }
+    f.classList.add('is-queued');
+  });
+}
+const extra = d => d.notes && d.notes.trim() ? ` Notes: ${d.notes.trim()}` : '';
+wire('f1', d => `Wording follow-ups: derivedPick hint ${d.derivedPick}; derivedForm hint ${d.derivedForm}.`);
+wire('f2', d => `Full table settings: audience ${d.audience}; colours: ${d.colours}.${extra(d)}`);
+wire('f3', d => `${d.go}.${extra(d)}`);
+</script>
+</body>
+</html>

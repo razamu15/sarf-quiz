@@ -50,7 +50,8 @@ enum SampleAnswers {
                 ]),
             ]),
             feedback: Feedback(readings: ["she helps / will help", "you (m) help / will help"],
-                               explanation: "تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْلُوم · مَرْفُوع, from نَصَرَ يَنْصُرُ."))
+                               word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .present, .maruf, .marfu, .she, .fathaDamma], notes: []))
     }
 
     /// The parse card answered with the rows in `wrong` wrong. A right row picked
@@ -87,7 +88,8 @@ enum SampleAnswers {
                 option(.derivedNounType(.ismFail), false), option(.derivedNounType(.ismMaful), true),
                 option(.derivedNounType(.masdar), false),
             ]),
-            feedback: Feedback(readings: ["extracted"], explanation: "مُسْتَخْرَج — the ism mafʿūl of اِسْتَخْرَجَ."))
+            feedback: Feedback(readings: ["extracted"], word: "مُسْتَخْرَج", citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ",
+                               facts: [.formX, .ismMaful], notes: []))
         let picked: OptionKey = isCorrect ? .derivedNounType(.ismMaful) : .derivedNounType(.ismFail)
         return Answer(question: question, given: .choice(picked: [picked]), isCorrect: isCorrect,
                       answeredAt: answeredAt)
@@ -104,7 +106,8 @@ enum SampleAnswers {
             wordSpec: try HistoryContainer.wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms)),
             prompt: .spec(gloss: "to help"),
             response: .typed(acceptedWord: "يَنْصُرَ"),
-            feedback: Feedback(readings: ["he will not help"], explanation: #"يَنْصُرَ — نَصَرَ يَنْصُرُ, "to help"."#))
+            feedback: Feedback(readings: ["he will not help"], word: "يَنْصُرَ", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .meaning("to help")], notes: []))
         let given: GivenAnswer = isCorrect ? .typed(text: "يَنْصُرَ", divergeAt: nil) : .typed(text: "يَنْصُرُ", divergeAt: 3)
         return Answer(question: question, given: given, isCorrect: isCorrect, answeredAt: answeredAt)
     }

@@ -1,15 +1,15 @@
-// The answer sheet once a question is checked: the model's verdict, readings, typed diff, explanation and tips, with Full table, Continue and the handle between its two heights.
+// The answer sheet once a question is checked: the model's verdict, readings, typed diff, facts and tips, with Full table, Quit, Continue and the handle between its two heights.
 
 import SwiftUI
 
 /// The answer sheet, as the model words it: the verdict and the line under it,
 /// the readings, Full table when the word sits in a chart, a typed miss's diff,
-/// the explanation, the tips, and Continue; short or tall, as the student left it.
+/// the word's facts, the tips, and Quit and Continue; short or tall, as the student left it.
 ///
 ///     ✕ Not quite · Four rows right · **Who the doer can be** missed.     [Full table]
 ///     “she helps / will help” · “you (m) help / will help”
-///     تَنْصُرُ — Form I · فِعْل مُضَارِع · …
-///     [ Continue ]
+///     تَنْصُرُ   from نَصَرَ يَنْصُرُ · Form I   ·   مُضَارِع present · …
+///     [ Quit ][ Continue ]
 ///
 /// Used by: the Quiz screen's bottom inset, once the question is checked.
 struct QuizAnswerSheetSection: View {
@@ -23,6 +23,8 @@ struct QuizAnswerSheetSection: View {
     let openFullTable: (QuizModel.FullTableChart) -> Void
     /// What Continue does: the next question, or Results.
     let continueOn: () -> Void
+    /// What Quit, left of Continue, does: what the bar's ✕ does.
+    let quit: () -> Void
 
     var body: some View {
         AnswerSheet(
@@ -38,9 +40,10 @@ struct QuizAnswerSheetSection: View {
                            expected: miss.expected, expectedLabel: QuizCopy.expectedLabel,
                            divergeAt: miss.divergeAt, note: miss.note)
             },
-            explanation: sheet.explanation,
+            facts: sheet.facts,
             tips: sheet.tips,
             continueButton: AnswerSheetButton(sheet.continueLabel, action: continueOn),
+            quitButton: AnswerSheetButton(QuizCopy.quit, action: quit),
             height: isTall
                 ? .tall(close: AnswerSheetButton(QuizCopy.hideTheExplanation) { isTall = false })
                 : .short(open: AnswerSheetButton(QuizCopy.showTheExplanation) { isTall = true }),

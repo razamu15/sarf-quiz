@@ -11,17 +11,19 @@ import SwiftUI
 ///     “she helps / will help” · “you (m)
 ///     help / will help”
 ///     (a typed answer's diff, on a miss)
-///     تَنْصُرُ is فِعْل مُضَارِع مَعْلُوم مَرْفُوع, Form I, from نَصَرَ يَنْصُرُ.
+///     تَنْصُرُ                               from نَصَرَ يَنْصُرُ · Form I
+///     هِيَ       مَرْفُوع      مَعْرُوف      مُضَارِع
+///     she        marfūʿ       maʿrūf       present
 ///     💡 The تـ prefix serves both هِيَ and أَنْتَ.
 ///     [            Continue            ]
 ///
 /// The verdict is a mark, a word and a colour together. Every Arabic run in the
-/// explanation and the tips is isolated.
+/// facts, notes and tips is isolated.
 ///
 /// It stands at one of two heights. Short, it shows the verdict, the note, Full table
 /// and Continue; a short sheet whose every block fits its short room shows them all and
 /// has no handle. Tall, it shows every block; with less tall room than it needs, the
-/// head and Continue stay put and the diff, the explanation and the tips scroll between
+/// head and Continue stay put and the diff, the facts and the tips scroll between
 /// them.
 ///
 /// A drag anywhere on it moves it between the two, as a system sheet's does: its foot and
@@ -38,7 +40,7 @@ import SwiftUI
 /// it rests at and measures its room, and plays the success or error haptic; the sheet
 /// draws the height it is given, and follows a drag between the two itself.
 ///
-/// CHOICE: a short sheet leaves its readings to the tall one, with the explanation,
+/// CHOICE: a short sheet leaves its readings to the tall one, with the facts,
 /// so the short head is the verdict, the note and Full table.
 ///
 /// The verdict, the note and the readings stand in one column beside Full table, as
@@ -60,9 +62,10 @@ public struct AnswerSheet: View {
     private let readings: [String]
     private let fullTable: AnswerSheetButton?
     private let diff: AnswerDiff?
-    private let explanation: String
+    private let facts: AnswerSheetFacts
     private let tips: [AnswerSheetTip]
     private let continueButton: AnswerSheetButton
+    private let quitButton: AnswerSheetButton?
     private let height: AnswerSheetHeight
     private let room: AnswerSheetRoom
 
@@ -97,10 +100,12 @@ public struct AnswerSheet: View {
     ///   - fullTable: the small button that opens the table; nil when the question names
     ///     no chart, as a derived noun's doesn't.
     ///   - diff: a typed answer's miss; nil otherwise.
-    ///   - explanation: the paragraph about the word, with its Arabic in it.
+    ///   - facts: the word, where it is from, its facts in one line, and its notes.
     ///   - tips: two at most, already chosen; empty draws nothing.
     ///   - continueButton: the one full-width action: `Continue`, or `See results` on
     ///     the last question.
+    ///   - quitButton: Quit, left of Continue, while a quiz is running; nil draws none, as
+    ///     on a sheet drawn outside a quiz. Left out, it is nil.
     ///   - height: short or tall, with what the handle does there.
     ///   - room: how much of the screen the sheet may take.
     public init(
@@ -110,9 +115,12 @@ public struct AnswerSheet: View {
         readings: [String],
         fullTable: AnswerSheetButton?,
         diff: AnswerDiff?,
-        explanation: String,
+        facts: AnswerSheetFacts,
         tips: [String],
         continueButton: AnswerSheetButton,
+        // CHOICE: Quit defaults to none, so the sheets drawn outside a quiz stay as they
+        // are and only the quiz names it.
+        quitButton: AnswerSheetButton? = nil,
         height: AnswerSheetHeight,
         room: AnswerSheetRoom
     ) {
@@ -122,9 +130,10 @@ public struct AnswerSheet: View {
         self.readings = readings
         self.fullTable = fullTable
         self.diff = diff
-        self.explanation = explanation
+        self.facts = facts
         self.tips = Self.drawnTips(tips)
         self.continueButton = continueButton
+        self.quitButton = quitButton
         self.height = height
         self.room = room
     }
@@ -302,20 +311,22 @@ public struct AnswerSheet: View {
         }
     }
 
-    /// A typed miss's diff, the explanation and the tips.
+    /// A typed miss's diff, the facts and the tips.
     ///
     /// Used by: blocks, in its scroll view; measured.
     private var details: some View {
-        AnswerSheetDetails(diff: diff, explanation: explanation, tips: tips)
+        AnswerSheetDetails(diff: diff, facts: facts, tips: tips)
     }
 
-    /// Continue, full width under the thumb.
+    /// Continue under the thumb, with Quit to its left while a quiz is running.
     ///
     /// Used by: the body, under the window; measured.
     private var continueAction: some View {
-        Button(continueButton.label, action: continueButton.action)
-            .buttonStyle(.midadPrimary)
-            .padding(.top, Midad.space1)
+        QuitActionRow(quit: quitButton) {
+            Button(continueButton.label, action: continueButton.action)
+                .buttonStyle(.midadPrimary)
+        }
+        .padding(.top, Midad.space1)
     }
 
     /// The verdict, the note and the readings in one column, and Full table beside it,

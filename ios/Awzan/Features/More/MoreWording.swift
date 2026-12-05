@@ -8,7 +8,7 @@ extension MoreModel.SettingRow {
     ///
     ///     System · Paper · Night
     ///
-    /// Used by: the Study section.
+    /// Used by: the Study and Full table sections.
     var segments: [Segment<SettingOption>] {
         options.map { Segment($0, english: $0.label) }
     }
@@ -59,6 +59,7 @@ enum MoreCopy {
 
     // Section labels are in sentence case: the design never uses spaced capitals.
     static let studySection = "Study"
+    static let fullTableSection = "Full table"
     static let aboutSection = "About"
 
     static let yourDataSection = "Your data"

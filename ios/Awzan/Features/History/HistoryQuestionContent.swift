@@ -1,20 +1,22 @@
-// What a saved question's screen scrolls: the card, the ask, the graded answers, the verdict and the sheet's details.
+// What a saved question's screen scrolls: the ask, the card, the graded answers, the verdict and the sheet's details.
 
 import SwiftUI
 
 // CHOICE: drawn with the quiz's own views in their graded look, which take no taps:
-// the prompt card, the ask, the parse rows, the options or the answer field, and the
-// sheet's details.
+// the ask heading, the prompt card, the parse rows, the options or the answer field,
+// and the sheet's details.
+// CHOICE: the ask's hint is not drawn: it tells a student how to answer, and this
+// question is already answered.
 // CHOICE: the card as it was offered, full size, since nothing docks under it here.
 // CHOICE: a view of its own, so the screen scrolls it and a test can draw it
 // outside the scroll view, which an offscreen drawing leaves blank.
-/// One saved question exactly as it was offered: the card and the ask; every
+/// One saved question exactly as it was offered: the ask and the card; every
 /// option or chip in its saved order, each picked or not and right or not, as
 /// the quiz drew it once checked; then the verdict, the rows missed, the
-/// readings and Full table; a typed miss's diff, the explanation and the tips.
+/// readings and Full table; a typed miss's diff, the facts and the tips.
 ///
+///     Parse this word
 ///     تَنْصُرُ  “to help”
-///     Parse this word · Answer every row.
 ///     Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Who the doer can be ✕ (every chip)
 ///     ✕ Not quite · Four rows right · Who the doer can be missed.          [Full table]
 ///     تَنْصُرُ — Form I · فِعْل مُضَارِع · …
@@ -29,8 +31,8 @@ struct HistoryQuestionContent: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space4) {
+            QuizAskSection(sentence: model.ask.sentence)
             QuizPromptSection(prompt: model.prompt, wordSpec: model.wordSpec, size: .full)
-            QuizAskSection(ask: model.ask)
             answers
             HistoryVerdictSection(model: model, openFullTable: openFullTable)
             AnswerSheetDetails(
@@ -39,14 +41,14 @@ struct HistoryQuestionContent: View {
                                expected: miss.expected, expectedLabel: QuizCopy.expectedLabel,
                                divergeAt: miss.divergeAt, note: miss.note)
                 },
-                explanation: model.explanation,
+                facts: model.facts,
                 tips: AnswerSheet.drawnTips(model.tips))
         }
     }
 
     /// The answers in the question's own mode, graded; a tap on one does nothing.
     ///
-    /// Used by: the body, under the ask.
+    /// Used by: the body, under the card.
     @ViewBuilder
     private var answers: some View {
         switch model.answerArea {

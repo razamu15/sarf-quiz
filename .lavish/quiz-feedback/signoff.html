@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="midad" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built: quiz screen changes, for sign-off</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+  *{box-sizing:border-box}
+  html{background:var(--ground)}
+  body{margin:0 auto;max-width:1180px;padding:32px 20px 96px;background:var(--ground);color:var(--ink);font:16px/1.55 var(--font-sans)}
+  h1{font:600 36px/1.15 var(--font-serif);margin:0 0 8px}
+  h2{font:600 26px/1.2 var(--font-serif);margin:48px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+  p{margin:6px 0}.lede{color:var(--ink-muted);max-width:75ch}
+  code{font:13px ui-monospace,Menlo,monospace;background:var(--fill);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+  .stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:18px}
+  .stat{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+  .stat b{display:block;font:600 26px/1.1 var(--font-serif)}.stat span{color:var(--ink-muted);font-size:14px}
+  .shots{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:14px;align-items:start}
+  figure{margin:0;min-width:0}
+  figure img{display:block;width:100%;max-width:260px;border:1px solid var(--line-strong);border-radius:24px}
+  figcaption{font-size:13px;color:var(--ink-muted);margin-top:6px;max-width:260px}
+  figcaption b{color:var(--ink)}
+  .note{border-left:3px solid var(--select);background:var(--raised);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+  .risk{border-left-color:var(--sign)}
+  form.q{background:var(--raised);border:1px solid var(--line-strong);border-radius:14px;padding:14px 16px;margin:16px 0 0}
+  form.q fieldset{border:0;padding:0;margin:0 0 12px}
+  form.q legend{font:600 15px/20px var(--font-sans);margin-bottom:8px;padding:0}
+  .veto{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .veto:last-of-type{border-bottom:0}
+  .veto .id{font:600 12px/20px ui-monospace,Menlo,monospace;color:var(--ink-muted)}
+  .veto select{font:14px var(--font-sans);padding:4px 6px;border-radius:8px;border:1px solid var(--line-strong);background:var(--ground);color:var(--ink)}
+  .choices{display:flex;flex-wrap:wrap;gap:8px}
+  label.c{display:flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--line-strong);border-radius:10px;cursor:pointer;font-size:14px;background:var(--ground)}
+  label.c:has(input:checked){background:var(--select-soft);border-color:var(--select-line)}
+  textarea{width:100%;font:14px/1.4 var(--font-sans);padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--ground);color:var(--ink)}
+  button[type=submit]{background:var(--action);color:var(--on-action);border:0;border-radius:10px;padding:9px 18px;font:600 14px var(--font-sans);cursor:pointer}
+  .queued{font-size:13px;color:var(--correct);display:none;margin-left:10px}
+  form.is-queued .queued{display:inline}
+  .rec{display:inline-block;font:600 11px/16px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--select-line);background:var(--select-soft);border-radius:99px;padding:1px 8px}
+</style>
+</head>
+<body>
+<h1>Built: the quiz screen changes, for your sign-off</h1>
+<p class="lede">Everything you approved is built and merged, uncommitted, in <code>.claude/worktrees/u-qf-merge</code>. Your <code>main</code> folder is untouched. The screenshots below are the merged app on the simulator, in Paper. Annotate anything that looks wrong. At the bottom: the agents' judgement calls for you to keep or change, and where the code should go next.</p>
+
+<div class="stats">
+  <div class="stat"><b>4</b><span>Sonnet agents, one worktree each, merged with one doc-comment conflict</span></div>
+  <div class="stat"><b>138</b><span>files changed (+3,290 / −725)</span></div>
+  <div class="stat"><b>893 · 1,271</b><span>SarfQuiz and app tests, all passing on the merge</span></div>
+  <div class="stat"><b>D94–D100</b><span>new ledger rows; quiz and More specs and the work log updated</span></div>
+</div>
+
+<h2>1 · Instructions and Quit</h2>
+<div class="shots">
+  <figure><img src="after/quiz-identify-light.png" alt=""><figcaption><b>Parse card.</b> Heading above, hint under the card, outlined Quit left of Check. The first row (Form) is visible without scrolling.</figcaption></figure>
+  <figure><img src="after/quiz-meaning-light.png" alt=""><figcaption><b>One-tap question.</b> No Check, so Quit stands alone.</figcaption></figure>
+  <figure><img src="after/quiz-produce-light.png" alt=""><figcaption><b>Write the verb.</b> Your hint: "Type the word with complete ḥarakāt."</figcaption></figure>
+  <figure><img src="after/quiz-sheet-light.png" alt=""><figcaption><b>Answer card.</b> Quit left of Continue (top), and the new facts layout when tall (bottom).</figcaption></figure>
+</div>
+
+<h2>2 · The answer card's facts</h2>
+<div class="shots">
+  <figure><img src="after/quiz-sheet-light.png" alt=""><figcaption><b>Parse.</b> Word, "from نَصَرَ يَنْصُرُ · Form I", the fact line with English under, then the bāb and several-readings notes.</figcaption></figure>
+  <figure><img src="after/quiz-sheet-right-light.png" alt=""><figcaption><b>Derived noun.</b> "from اِسْتَمَدَّ يَسْتَمِدُّ · Form X", one fact: اِسْم فَاعِل, doer noun.</figcaption></figure>
+  <figure><img src="after/quiz-sheet-typed-light.png" alt=""><figcaption><b>A typed miss.</b> The diff, then the facts.</figcaption></figure>
+</div>
+
+<h2>3 · The Full table and its settings</h2>
+<div class="shots">
+  <figure><img src="after/quiz-grid-light.png" alt=""><figcaption><b>Defaults:</b> labels right, Arabic over English, m / f.</figcaption></figure>
+  <figure><img src="after/quiz-grid-left-light.png" alt=""><figcaption><b>Labels left, gender as colour.</b> The asked-about cells keep their gold.</figcaption></figure>
+  <figure><img src="after/quiz-grid-off-light.png" alt=""><figcaption><b>Labels off</b>, with the stripe.</figcaption></figure>
+  <figure><img src="after/quiz-grid-command-light.png" alt=""><figcaption><b>The amr's grid</b>, labelled 2nd person.</figcaption></figure>
+  <figure><img src="after/quiz-peek-light.png" alt=""><figcaption><b>The peek over the quiz</b>, as a student opens it.</figcaption></figure>
+  <figure><img src="after/more-light.png" alt=""><figcaption><b>More → Full table.</b> Under Study; Label language and Gender are a short scroll down.</figcaption></figure>
+</div>
+
+<div class="note risk"><b>Night is not checked by eye.</b> The agents' simulator draws the app light whatever the appearance: system dark mode and the app's own Night setting both came out light, though the status bar did turn dark. The new Night colours are generated the same way as every other token, but nobody has seen them. Check Night on your phone, or I can fix the screenshot tool as a follow-up (<code>FUTURE FIX, dark screenshots</code>).</div>
+
+<h2>4 · The agents' judgement calls</h2>
+<p class="lede">Keep is the default. Change any you disagree with, then queue.</p>
+<form class="q" data-lavish-question="vetoes" id="fv">
+  <div class="veto"><span class="id">V1</span><span><b>Settings sections.</b> Every setting declares a section (<code>study</code>, <code>fullTable</code>, <code>developer</code>), so the old <code>audience</code> field now says the same as <code>section == developer</code>. A test keeps them in step.</span><select name="V1 settings sections"><option>keep both fields for now</option><option>drop audience as a follow-up</option></select></div>
+  <div class="veto"><span class="id">V2</span><span><b>Heading size.</b> 30pt screen-title style, larger than the mock's 24pt (no 24pt serif style exists).</span><select name="V2 heading size"><option>keep 30pt</option><option>add a 24pt style</option></select></div>
+  <div class="veto"><span class="id">V3</span><span><b>Write-the-verb hint</b> doesn't mention Check, though a typed answer needs it.</span><select name="V3 produce hint"><option>keep as written</option><option>add ", then tap Check."</option></select></div>
+  <div class="veto"><span class="id">V4</span><span><b>Fact line spacing.</b> Packed from the right with fixed gaps; the mock spread it across the width.</span><select name="V4 fact line"><option>keep packed</option><option>spread across the width</option></select></div>
+  <div class="veto"><span class="id">V5</span><span><b>History</b> shows the heading above a saved question, not the hint ("tap Check" on an answered question would mislead).</span><select name="V5 history hint"><option>keep, no hint</option><option>show the hint too</option></select></div>
+  <div class="veto"><span class="id">V6</span><span><b>Tense fact</b> reads <code>مُضَارِع</code> / present, not <code>فِعْل مُضَارِع</code>, to match the chips.</span><select name="V6 tense wording"><option>keep مُضَارِع</option><option>use فِعْل مُضَارِع</option></select></div>
+  <div class="veto"><span class="id">V7</span><span><b>Forms II–X</b> keep "Form II (tafʿīl) takes no bāb." as a note.</span><select name="V7 no-bab note"><option>keep the note</option><option>drop it</option></select></div>
+  <div class="veto"><span class="id">V8</span><span><b>Label column widths:</b> person 56pt, m / f 24pt.</span><select name="V8 widths"><option>keep</option><option>narrower (say in notes)</option></select></div>
+  <fieldset style="margin-top:14px"><legend>Where should the code go now?</legend><div class="choices">
+    <label class="c"><input type="radio" name="next" value="copy it into the main folder, uncommitted, so I can run it on my phone" checked> Into the main folder, uncommitted <span class="rec">recommended</span></label>
+    <label class="c"><input type="radio" name="next" value="commit it on main"> Commit it on main</label>
+    <label class="c"><input type="radio" name="next" value="leave it in the merge worktree for now"> Leave it in the worktree</label>
+  </div></fieldset>
+  <textarea name="notes" rows="2" placeholder="Anything else (optional)"></textarea>
+  <div style="margin-top:10px"><button type="submit">Queue answer</button><span class="queued">Queued. Press Send to Agent.</span></div>
+</form>
+<p class="lede" style="margin-top:12px">Also noticed, not touched: the More spec's Study rows (5 · 10 · 20 length, Arabic text size) were already out of date before this round.</p>
+
+<script>
+const f = document.getElementById('fv');
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f).entries());
+  const text = Object.entries(d).filter(([k, v]) => v && v.trim()).map(([k, v]) => `${k}: ${v}`).join('; ');
+  if (window.lavish && window.lavish.queuePrompt) window.lavish.queuePrompt('Sign-off: ' + text, { tag: 'choice', text: 'Sign-off', element: f, queueKey: 'signoff', data: d });
+  f.classList.add('is-queued');
+});
+</script>
+</body>
+</html>

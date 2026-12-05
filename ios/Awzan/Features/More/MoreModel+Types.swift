@@ -5,7 +5,7 @@ extension MoreModel {
     ///
     ///     Appearance   System · Paper · Night   (System)
     ///
-    /// Used by: the Study section.
+    /// Used by: the Study and Full table sections.
     struct SettingRow: Identifiable {
         let entry: any SettingEntry
         /// In the order the row offers them.
@@ -16,13 +16,13 @@ extension MoreModel {
         var id: SettingID { entry.id }
         var title: String { entry.label }
 
-        /// One row per setting for `audience`, in the order the settings table
+        /// One row per setting in `section`, in the order the settings table
         /// lists them, each showing what is saved now.
         ///
-        /// Used by: MoreModel.settingRows (the user ones), MoreDebugModel.leverRows
-        /// (the dev ones).
-        @MainActor static func rows(for audience: SettingAudience, in settings: Settings) -> [SettingRow] {
-            Settings.entries.filter { $0.audience == audience }.map { entry in
+        /// Used by: MoreModel.settingRows(in:), MoreDebugModel.leverRows (the
+        /// developer section).
+        @MainActor static func rows(in section: SettingSection, of settings: Settings) -> [SettingRow] {
+            Settings.entries.filter { $0.section == section }.map { entry in
                 SettingRow(entry: entry, options: entry.options, selectedOption: entry.currentOption(in: settings))
             }
         }

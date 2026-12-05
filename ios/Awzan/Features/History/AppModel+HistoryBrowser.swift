@@ -38,7 +38,8 @@ extension AppModel {
             readAnswers: { try browser.sessionAnswers(sessionID, offset: $0, limit: $1) },
             walk: { plan in await Self.walkForReplay(plan, lexicon: lexicon, conjugation: conjugation) },
             openQuiz: { self.openQuiz(drawingFrom: $0, as: $1) },
-            fullTables: HistoryFullTables(lexicon: lexicon, conjugation: conjugation),
+            fullTables: HistoryFullTables(lexicon: lexicon, conjugation: conjugation,
+                                          labelling: settings.fullTableLabelling),
             calendar: .autoupdatingCurrent, now: Date.init)
     }
 

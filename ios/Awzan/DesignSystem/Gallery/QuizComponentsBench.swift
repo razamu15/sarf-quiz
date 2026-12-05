@@ -24,6 +24,8 @@ struct QuizComponentsBench: View {
         case sheetTyped = "quiz-sheet-typed"
         case sheetRight = "quiz-sheet-right"
         case grid = "quiz-grid"
+        case gridLeft = "quiz-grid-left"
+        case gridOff = "quiz-grid-off"
         case gridCommand = "quiz-grid-command"
         case peek = "quiz-peek"
 
@@ -40,6 +42,8 @@ struct QuizComponentsBench: View {
             case .sheetTyped: "Quiz · a typed miss"
             case .sheetRight: "Quiz · right, and diffs"
             case .grid: "Quiz · paradigm grid"
+            case .gridLeft: "Quiz · grid, labels left"
+            case .gridOff: "Quiz · grid, no labels"
             case .gridCommand: "Quiz · the amr's grid"
             case .peek: "Quiz · the table peek"
             }
@@ -68,6 +72,8 @@ struct QuizComponentsBench: View {
             case .sheetTyped: sheetTyped
             case .sheetRight: sheetRight
             case .grid: grid
+            case .gridLeft: gridLeft
+            case .gridOff: gridOff
             case .gridCommand: gridCommand
             case .peek: peek
             }
@@ -139,9 +145,9 @@ struct QuizComponentsBench: View {
 
     private var sheet: some View {
         Group {
-            caption("a parse card with one row missed, short: the verdict, the note and the handle")
+            caption("a parse card with one row missed, short: the verdict, the note, the handle, Quit and Continue")
             parseMissSheet(.short(open: AnswerSheetButton("Show the explanation") {}))
-            caption("the same, tall: two readings, the explanation and two tips")
+            caption("the same, tall: two readings, the facts and two tips")
             parseMissSheet(Self.tall)
         }
     }
@@ -156,12 +162,24 @@ struct QuizComponentsBench: View {
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,
-            explanation: "تَنْصُرُ is فِعْل مُضَارِع مَعْلُوم مَرْفُوع, Form I, from نَصَرَ يَنْصُرُ — and it serves هِيَ and أَنْتَ alike. One written form, two pronouns.",
+            facts: AnswerSheetFacts(
+                word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I",
+                line: [
+                    AnswerSheetFact(arabic: "مُضَارِع", english: "present"),
+                    AnswerSheetFact(arabic: "مَعْرُوف", english: "maʿrūf"),
+                    AnswerSheetFact(arabic: "مَرْفُوع", english: "marfūʿ"),
+                    AnswerSheetFact(arabic: "هِيَ", english: "she"),
+                ],
+                notes: [
+                    "It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.",
+                    "One written form, several readings: who the doer can be.",
+                ]),
             tips: [
                 "The تـ prefix serves both هِيَ and أَنْتَ — only context separates them.",
                 "Every muḍāriʿ opens with one of أ ن ي ت, remembered as one word: أَنَيْتُ.",
             ],
             continueButton: AnswerSheetButton("Continue") {},
+            quitButton: AnswerSheetButton("Quit") {},
             height: height,
             room: Self.room
         )
@@ -183,7 +201,10 @@ struct QuizComponentsBench: View {
                 readings: ["“he appears / will appear”"],
                 fullTable: AnswerSheetButton("Full table") {},
                 diff: Self.diffOneHarakaOff,
-                explanation: "يَظْهَرُ is فِعْل مُضَارِع مَرْفُوع, Form I, from ظَهَرَ يَظْهَرُ.",
+                facts: AnswerSheetFacts(
+                    word: "يَظْهَرُ", source: "from ظَهَرَ يَظْهَرُ · Form I",
+                    line: [AnswerSheetFact(arabic: nil, english: "to appear")],
+                    notes: []),
                 tips: [],
                 continueButton: AnswerSheetButton("See results") {},
                 height: Self.tall,
@@ -201,7 +222,10 @@ struct QuizComponentsBench: View {
                 readings: [],
                 fullTable: nil,
                 diff: nil,
-                explanation: "مُسْتَمِدّ is the اسْم فَاعِل of اِسْتَمَدَّ, Form X.",
+                facts: AnswerSheetFacts(
+                    word: "مُسْتَمِدّ", source: "from اِسْتَمَدَّ يَسْتَمِدُّ · Form X",
+                    line: [AnswerSheetFact(arabic: "اسْم فَاعِل", english: "doer noun")],
+                    notes: []),
                 tips: [],
                 continueButton: AnswerSheetButton("Continue") {},
                 height: .short(open: AnswerSheetButton("Show the explanation") {}),
@@ -223,20 +247,53 @@ struct QuizComponentsBench: View {
 
     // MARK: - The grid and the peek
 
+    /// A grid of the full chart or the command, drawn with a labelling.
+    ///
+    /// Used by: every grid page.
+    private func labelled(_ layout: ParadigmGridLayout, _ cells: [ParadigmGridCell],
+                          _ labelling: ParadigmGridLabelling) -> some View {
+        ParadigmGrid(layout, cells: cells, columnHeads: ParadigmGridSamples.columnHeads,
+                     rowHeads: ParadigmGridSamples.rowHeads, labelling: labelling)
+    }
+
     private var grid: some View {
         Group {
-            caption("نصر, Form I, muḍāriʿ, maʿrūf, marfūʿ: تَنْصُرُ is هِيَ and أَنْتَ, both outlined")
-            ParadigmGrid(.fullChart, cells: Self.mudari, columnHeads: Self.heads)
+            caption("نصر, Form I, muḍāriʿ, maʿrūf, marfūʿ: تَنْصُرُ is هِيَ and أَنْتَ, both outlined. Labels right, Arabic over English, m / f")
+            labelled(.fullChart, Self.mudari, ParadigmGridSamples.standardLabelling)
+            caption("the amr: labels right, English only, gender as colour; the met cell keeps its gold")
+            labelled(.command, Self.amr, ParadigmGridLabelling(personLabels: .right, language: .english, genderMark: .colour))
+        }
+    }
+
+    private var gridLeft: some View {
+        Group {
+            caption("labels left, Arabic over English, gender as colour: the met cells keep their gold over the tint")
+            labelled(.fullChart, Self.mudari, ParadigmGridLabelling(personLabels: .left, language: .arabicOverEnglish, genderMark: .colour))
+            caption("the amr: labels left, Arabic only, m / f")
+            labelled(.command, Self.amr, ParadigmGridLabelling(personLabels: .left, language: .arabic, genderMark: .text))
+        }
+    }
+
+    private var gridOff: some View {
+        Group {
+            caption("no person labels, gender as a stripe on the right edge")
+            labelled(.fullChart, Self.mudari, ParadigmGridLabelling(personLabels: .off, language: .arabicOverEnglish, genderMark: .stripe))
+            caption("the amr: labels right, nothing shows gender")
+            labelled(.command, Self.amr, ParadigmGridLabelling(personLabels: .right, language: .arabicOverEnglish, genderMark: .none))
+            caption("the amr: no person labels, m / f alone on the right")
+            labelled(.command, Self.amr, ParadigmGridLabelling(personLabels: .off, language: .arabicOverEnglish, genderMark: .text))
         }
     }
 
     private var gridCommand: some View {
         Group {
-            caption("قول, Form I, amr, met at أَنْتَ")
-            ParadigmGrid(.command, cells: Self.amr, columnHeads: Self.heads)
+            caption("قول, Form I, amr, met at أَنْتَ: the second-person label over both rows, with m and f")
+            labelled(.command, Self.amr, ParadigmGridSamples.standardLabelling)
             caption("the same with its last word taken out, to show a cell with no word (made up)")
-            ParadigmGrid(.command, cells: Array(Self.amr.dropLast())
-                + [ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: false)], columnHeads: Self.heads)
+            labelled(.command, Array(Self.amr.dropLast())
+                + [ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: false)], ParadigmGridSamples.standardLabelling)
+            caption("labels left, gender as a stripe on the left edge")
+            labelled(.command, Self.amr, ParadigmGridLabelling(personLabels: .left, language: .arabicOverEnglish, genderMark: .stripe))
         }
     }
 
@@ -252,18 +309,13 @@ struct QuizComponentsBench: View {
             // peek is FullTablePeek's preview.
             FullTablePeek(
                 citation: "قَالَ يَقُولُ", chartLabel: "Form I · amr",
-                layout: .command, cells: Self.amr, columnHeads: Self.heads,
+                layout: .command, cells: Self.amr, columnHeads: ParadigmGridSamples.columnHeads,
+                rowHeads: ParadigmGridSamples.rowHeads, labelling: ParadigmGridSamples.standardLabelling,
                 backLabel: "Back to the question"
             ) {}
         }
         .frame(height: 690)
     }
-
-    private static let heads = [
-        ParadigmGridColumnHead(arabic: "مُفْرَد", english: "one"),
-        ParadigmGridColumnHead(arabic: "مُثَنًّى", english: "two"),
-        ParadigmGridColumnHead(arabic: "جَمْع", english: "three +"),
-    ]
 
     /// نصر, Form I, muḍāriʿ, maʿrūf, marfūʿ, from the corpus.
     private static let mudari: [ParadigmGridCell] = [

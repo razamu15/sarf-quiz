@@ -6,7 +6,8 @@ import SwiftUI
 
 // CHOICE: it is handed the lexicon and the conjugation service beside the cover, for
 // the Full table peek's model, which the Quiz and Results screens make when the peek
-// opens; and the stats, which Results reads the streak from.
+// opens; the stats, which Results reads the streak from; and how the Full table labels
+// its rows, read from the settings.
 // CHOICE: the two pages cross-fade in 260ms; reduced motion drops it.
 /// The quiz cover's one view: the Quiz screen while the run goes on, Results once
 /// it has ended. Each run's page has its own identity, so a replay starts with a
@@ -22,6 +23,8 @@ struct QuizCoverScreen: View {
     let lexicon: LexiconService
     let conjugation: ConjugationService
     let stats: StatsService
+    /// How the Full table labels its rows, from the Full table settings.
+    let fullTableLabelling: ParadigmGridLabelling
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -30,12 +33,13 @@ struct QuizCoverScreen: View {
             switch cover.page {
             case .quiz(let run):
                 QuizScreen(run: run, finish: cover.finish, quit: cover.quit,
-                           lexicon: lexicon, conjugation: conjugation)
+                           lexicon: lexicon, conjugation: conjugation, fullTableLabelling: fullTableLabelling)
                     .id(ObjectIdentifier(run))
                     .transition(.opacity)
             case .results(let run):
                 ResultsScreen(run: run, stats: stats, done: cover.close, sameSetupAgain: cover.sameSetupAgain,
-                              drillAgain: cover.drillAgain, lexicon: lexicon, conjugation: conjugation)
+                              drillAgain: cover.drillAgain, lexicon: lexicon, conjugation: conjugation,
+                              fullTableLabelling: fullTableLabelling)
                     .id(ObjectIdentifier(run))
                     .transition(.opacity)
             }

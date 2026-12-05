@@ -53,9 +53,9 @@ struct DerivedFormQuestionTests {
         for question in asked {
             #expect(question.category == .derivedForm)
             #expect(question.prompt == .derivedWord(text: "نَاصِر", gloss: "to help"))
-            #expect(question.feedback == Feedback(
-                readings: ["one who helps"],
-                explanation: "نَاصِر is on the pattern of الثلاثي المجرد — نَصَرَ يَنْصُرُ."))
+            #expect(question.feedback.readings == ["one who helps"])
+            expectFeedback(question.feedback, word: "نَاصِر", citation: "نَصَرَ يَنْصُرُ",
+                           facts: [.formI, .ismFail])
             let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
             #expect(options.filter(\.isCorrect) == [
                 AnswerOption(key: .form(.i), wordSpec: nil, isCorrect: true, governingParticle: nil),

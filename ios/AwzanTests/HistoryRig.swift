@@ -60,7 +60,7 @@ struct HistoryRig {
     /// The Full tables of the bundled lexicon and service.
     static func fullTables() throws -> HistoryFullTables {
         let (lexicon, conjugation) = try bundled.get()
-        return HistoryFullTables(lexicon: lexicon, conjugation: conjugation)
+        return HistoryFullTables(lexicon: lexicon, conjugation: conjugation, labelling: ParadigmGridLabelling(personLabels: .right, language: .arabicOverEnglish, genderMark: .text))
     }
 
     /// A list model whose rows open sessionModel(_:).

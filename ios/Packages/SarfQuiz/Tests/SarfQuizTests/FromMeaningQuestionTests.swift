@@ -122,30 +122,35 @@ struct FromMeaningQuestionTests {
         }
     }
 
-    // MARK: The sentence
+    // MARK: The facts and notes
 
     /// A governed muḍāriʿ names its particle and what the particle does.
-    @Test func aMansubSentenceNamesLan() throws {
+    @Test func aMansubNamesLanInANote() throws {
         var random = SeededRandomSource(seed: 3)
         let question = try #require(fromMeaningQuestion(
             about: try drawn("نصر", .i, .mudari, .majhul, .nasb, .p3fs), in: everyChart, using: &random))
-        #expect(question.feedback.explanation == #"تُنْصَرَ — "she will not be helped": فِعْل مُضَارِع مَجْهُول مَنْصُوب, هِيَ (she), as in لَنْ تُنْصَرَ — لَنْ negates the future. From نَصَرَ يَنْصُرُ."#)
+        expectFeedback(question.feedback, word: "تُنْصَرَ", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .present, .majhul, .mansub, .doer("هِيَ", "she")],
+                       notes: ["As in لَنْ تُنْصَرَ — لَنْ negates the future."])
     }
 
-    /// A majzūm reads "did not", and its sentence names لَمْ.
-    @Test func aMajzumSentenceNamesLam() throws {
+    /// A majzūm reads "did not", and its note names لَمْ.
+    @Test func aMajzumNamesLamInANote() throws {
         var random = SeededRandomSource(seed: 3)
         let question = try #require(fromMeaningQuestion(
             about: try drawn("نصر", .i, .mudari, .malum, .jazm, .p3ms), in: everyChart, using: &random))
-        #expect(question.feedback.explanation == #"يَنْصُرْ — "he did not help": فِعْل مُضَارِع مَعْرُوف مَجْزُوم, هُوَ (he), as in لَمْ يَنْصُرْ — لَمْ negates the past, despite the jussive form. From نَصَرَ يَنْصُرُ."#)
+        expectFeedback(question.feedback, word: "يَنْصُرْ", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .present, .maruf, .majzum, .doer("هُوَ", "he")],
+                       notes: ["As in لَمْ يَنْصُرْ — لَمْ negates the past, despite the jussive form."])
     }
 
     /// A marfūʿ names its mood and no particle.
-    @Test func aMarfuSentenceHasNoParticle() throws {
+    @Test func aMarfuHasNoParticleNote() throws {
         var random = SeededRandomSource(seed: 3)
         let question = try #require(fromMeaningQuestion(
             about: try drawn("نصر", .i, .mudari, .malum, .raf, .p2ms), in: everyChart, using: &random))
-        #expect(question.feedback.explanation == #"تَنْصُرُ — "you (m) help / will help": فِعْل مُضَارِع مَعْرُوف مَرْفُوع, أَنْتَ (you (m)). From نَصَرَ يَنْصُرُ."#)
+        expectFeedback(question.feedback, word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .present, .maruf, .marfu, .doer("أَنْتَ", "you (m)")])
     }
 
     /// A māḍī and an amr have no mood to name.
@@ -153,10 +158,12 @@ struct FromMeaningQuestionTests {
         var random = SeededRandomSource(seed: 3)
         let madi = try #require(fromMeaningQuestion(
             about: try drawn("نصر", .i, .madi, .malum, nil, .p1p), in: everyChart, using: &random))
-        #expect(madi.feedback.explanation == #"نَصَرْنَا — "we helped": فِعْل مَاضٍ مَعْرُوف, نَحْنُ (we). From نَصَرَ يَنْصُرُ."#)
+        expectFeedback(madi.feedback, word: "نَصَرْنَا", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .past, .maruf, .doer("نَحْنُ", "we")])
         let amr = try #require(fromMeaningQuestion(
             about: try drawn("نصر", .i, .amr, .malum, nil, .p2fs), in: everyChart, using: &random))
-        #expect(amr.feedback.explanation == #"اُنْصُرِي — "help! (you (f))": فِعْل أَمْر مَعْرُوف, أَنْتِ (you (f)). From نَصَرَ يَنْصُرُ."#)
+        expectFeedback(amr.feedback, word: "اُنْصُرِي", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .command, .maruf, .doer("أَنْتِ", "you (f)")])
     }
 
     // MARK: When it makes none

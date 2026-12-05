@@ -9,19 +9,24 @@ struct ParadigmGridTests {
     // MARK: A cell's fill
 
     @Test func aHitCellIsTintedSelectSoft() {
-        #expect(ParadigmGrid.fill(of: ParadigmGridCell(pronoun: "هِيَ", word: "تَنْصُرُ", isHit: true)) == Midad.selectSoft)
+        #expect(fill(ParadigmGridCell(pronoun: "هِيَ", word: "تَنْصُرُ", isHit: true)) == Midad.selectSoft)
     }
 
     @Test func aCellWithNoWordSitsOnGround() {
-        #expect(ParadigmGrid.fill(of: ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: false)) == Midad.ground)
+        #expect(fill(ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: false)) == Midad.ground)
     }
 
     @Test func anyOtherCellIsRaised() {
-        #expect(ParadigmGrid.fill(of: ParadigmGridCell(pronoun: "هُوَ", word: "يَنْصُرُ", isHit: false)) == Midad.raised)
+        #expect(fill(ParadigmGridCell(pronoun: "هُوَ", word: "يَنْصُرُ", isHit: false)) == Midad.raised)
     }
 
     @Test func aHitWinsOverAGap() {
-        #expect(ParadigmGrid.fill(of: ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: true)) == Midad.selectSoft)
+        #expect(fill(ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: true)) == Midad.selectSoft)
+    }
+
+    /// A cell's fill with no gender shown.
+    private func fill(_ cell: ParadigmGridCell) -> Color {
+        ParadigmGrid.fill(of: cell, rowGender: .masculine, genderMark: .none)
     }
 
     // MARK: What the grid draws
@@ -32,12 +37,23 @@ struct ParadigmGridTests {
         ParadigmGridColumnHead(arabic: "جَمْع", english: "three +"),
     ]
 
+    /// No person labels and no gender mark, so the grid is its three columns of words.
+    private static let unlabelled = ParadigmGridLabelling(personLabels: .off, language: .arabicOverEnglish, genderMark: .none)
+
+    /// A grid with no labels, as the tests below read it.
+    private func rendered(_ layout: ParadigmGridLayout, _ cells: [ParadigmGridCell],
+                      heads: [ParadigmGridColumnHead]? = nil) throws -> RenderedView {
+        try RenderedView(ParadigmGrid(layout, cells: cells, columnHeads: heads ?? Self.heads,
+                                      rowHeads: ParadigmGridSamples.rowHeads, labelling: Self.unlabelled)
+            .frame(width: 358))
+    }
+
     /// قول, Form I, amr, from the corpus, with the cells in `hits` outlined.
     private func amr(hits: Set<String>) throws -> RenderedView {
         let words = [("أَنْتَ", "قُلْ"), ("أَنْتُمَا", "قُولَا"), ("أَنْتُمْ", "قُولُوا"),
                      ("أَنْتِ", "قُولِي"), ("أَنْتُمَا", "قُولَا"), ("أَنْتُنَّ", "قُلْنَ")]
         let cells = words.map { ParadigmGridCell(pronoun: $0.0, word: $0.1, isHit: hits.contains($0.0)) }
-        return try RenderedView(ParadigmGrid(.command, cells: cells, columnHeads: Self.heads).frame(width: 358))
+        return try rendered(.command, cells)
     }
 
     /// One cell is a sixth of the grid's rows, so its tint is a fair share of the grid.
@@ -80,7 +96,7 @@ struct ParadigmGridTests {
                      ("أَنْتِ", "نَصَرْتِ"), ("أَنْتُمَا", "نَصَرْتُمَا"), ("أَنْتُنَّ", "نَصَرْتُنَّ"),
                      ("أَنَا", "نَصَرْتُ"), ("نَحْنُ", "نَصَرْنَا")]
         let cells = words.map { ParadigmGridCell(pronoun: $0.0, word: $0.1, isHit: hits.contains($0.0)) }
-        return try RenderedView(ParadigmGrid(.fullChart, cells: cells, columnHeads: Self.heads).frame(width: 358))
+        return try rendered(.fullChart, cells)
     }
 
     /// One of the grid's three columns, the whole grid's height: 0 is the left one.
@@ -152,7 +168,7 @@ struct ParadigmGridTests {
             ParadigmGridColumnHead(arabic: "", english: ""),
         ]
         let cells = (0..<6).map { _ in ParadigmGridCell(pronoun: "", word: "", isHit: false) }
-        let grid = try RenderedView(ParadigmGrid(.command, cells: cells, columnHeads: heads).frame(width: 358))
+        let grid = try rendered(.command, cells, heads: heads)
         #expect(grid.share(of: Midad.ink, in: column(2, of: grid)) > 0.001)
         #expect(grid.share(of: Midad.ink, in: column(0, of: grid)) == 0)
         #expect(grid.share(of: Midad.ink, in: column(1, of: grid)) == 0)
@@ -171,7 +187,7 @@ struct ParadigmGridTests {
         let cells = words.enumerated().map { place, word in
             ParadigmGridCell(pronoun: word.0, word: word.1, isHit: places.contains(place))
         }
-        return try RenderedView(ParadigmGrid(.fullChart, cells: cells, columnHeads: Self.heads).frame(width: 358))
+        return try rendered(.fullChart, cells)
     }
 
     /// How thick each outline line is, met going down the grid at `x` or across it at `y`.
@@ -259,7 +275,7 @@ struct ParadigmGridTests {
     @Test func aCellWithNoWordShowsADashInInk() throws {
         let heads = (0..<3).map { _ in ParadigmGridColumnHead(arabic: "", english: "") }
         let cells = (0..<6).map { _ in ParadigmGridCell(pronoun: "", word: nil, isHit: false) }
-        let grid = try RenderedView(ParadigmGrid(.command, cells: cells, columnHeads: heads).frame(width: 358))
+        let grid = try rendered(.command, cells, heads: heads)
         #expect(grid.contains(Midad.ink))
     }
 }

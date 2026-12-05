@@ -110,11 +110,13 @@ enum QuestionSamples {
             ]),
             feedback: Feedback(
                 readings: ["she helps / will help", "you (m) help / will help"],
-                explanation: "تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْلُوم · مَرْفُوع, from نَصَرَ يَنْصُرُ. One written form, several readings: who the doer can be."))
+                word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
+                facts: [.formI, .present, .maruf, .marfu, .doer("هِيَ", "she"), .fathaDamma],
+                notes: ["One written form, several readings: who the doer can be."]))
     }
 
     static let parseCardJSON = #"{"category":"parse","#
-        + #""feedback":{"explanation":"تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْلُوم · مَرْفُوع, from نَصَرَ يَنْصُرُ. One written form, several readings: who the doer can be.","readings":["she helps / will help","you (m) help / will help"]},"#
+        + #""feedback":{"citation":"نَصَرَ يَنْصُرُ","facts":[{"arabic":"الثلاثي المجرد","english":"Form I","kind":"form"},{"arabic":"مُضَارِع","english":"present","kind":"tense"},{"arabic":"مَعْرُوف","english":"maʿrūf","kind":"voice"},{"arabic":"مَرْفُوع","english":"marfūʿ","kind":"irabState"},{"arabic":"هِيَ","english":"she","kind":"doer"},{"arabic":"نَصَرَ يَنْصُرُ","english":"fatḥa / ḍamma","kind":"bab"}],"notes":["One written form, several readings: who the doer can be."],"readings":["she helps / will help","you (m) help / will help"],"word":"تَنْصُرُ"},"#
         + #""prompt":{"word":{"gloss":"to help","text":"تَنْصُرُ"}},"#
         + #""response":{"parse":{"rows":["#
         + #"{"axis":"form","options":[{"isCorrect":true,"key":{"form":"I"}},{"isCorrect":false,"key":{"form":"III"}},{"isCorrect":false,"key":{"form":"VIII"}}],"selectionRule":"one"},"#
@@ -142,11 +144,12 @@ enum QuestionSamples {
             prompt: .spec(gloss: "to help"),
             response: .typed(acceptedWord: "يَنْصُرَ"),
             feedback: Feedback(readings: ["he will not help"],
-                               explanation: #"يَنْصُرَ — نَصَرَ يَنْصُرُ, "to help"."#))
+                               word: "يَنْصُرَ", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .meaning("to help")], notes: []))
     }
 
     static let produceJSON = #"{"category":"produce","#
-        + #""feedback":{"explanation":"يَنْصُرَ — نَصَرَ يَنْصُرُ, \"to help\".","readings":["he will not help"]},"#
+        + #""feedback":{"citation":"نَصَرَ يَنْصُرُ","facts":[{"arabic":"الثلاثي المجرد","english":"Form I","kind":"form"},{"english":"to help","kind":"meaning"}],"notes":[],"readings":["he will not help"],"word":"يَنْصُرَ"},"#
         + #""prompt":{"spec":{"gloss":"to help"}},"#
         + #""response":{"typed":{"acceptedWord":"يَنْصُرَ"}},"#
         + #""wordSpec":{"bab":"au","form":"I","position":{"chartCell":{"shape":{"mood":"nasb","tense":"mudari","voice":"malum"},"slot":"3ms"}},"rootKey":"نصر","verbType":"salim"}}"#
@@ -173,11 +176,13 @@ enum QuestionSamples {
                 word("تُنْصَرُ", false, from: try cell("نصر", .i, .mudari, .majhul, .raf, .p3fs)),
             ]),
             feedback: Feedback(readings: ["she will not be helped"],
-                               explanation: #"تُنْصَرَ — "she will not be helped": فِعْل مُضَارِع مَجْهُول مَنْصُوب, هِيَ (she), as in لَنْ تُنْصَرَ — لَنْ negates the future. From نَصَرَ يَنْصُرُ."#))
+                               word: "تُنْصَرَ", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .present, .majhul, .mansub, .doer("هِيَ", "she")],
+                               notes: ["As in لَنْ تُنْصَرَ — لَنْ negates the future."]))
     }
 
     static let fromMeaningJSON = #"{"category":"fromMeaning","#
-        + #""feedback":{"explanation":"تُنْصَرَ — \"she will not be helped\": فِعْل مُضَارِع مَجْهُول مَنْصُوب, هِيَ (she), as in لَنْ تُنْصَرَ — لَنْ negates the future. From نَصَرَ يَنْصُرُ.","readings":["she will not be helped"]},"#
+        + #""feedback":{"citation":"نَصَرَ يَنْصُرُ","facts":[{"arabic":"الثلاثي المجرد","english":"Form I","kind":"form"},{"arabic":"مُضَارِع","english":"present","kind":"tense"},{"arabic":"مَجْهُول","english":"majhūl","kind":"voice"},{"arabic":"مَنْصُوب","english":"manṣūb","kind":"irabState"},{"arabic":"هِيَ","english":"she","kind":"doer"}],"notes":["As in لَنْ تُنْصَرَ — لَنْ negates the future."],"readings":["she will not be helped"],"word":"تُنْصَرَ"},"#
         + #""prompt":{"meaning":{"reading":"she will not be helped"}},"#
         + #""response":{"choice":{"options":["#
         + #"{"governingParticle":"لَمْ","isCorrect":false,"key":{"word":"تَنْصُرْ"},"#
@@ -211,11 +216,12 @@ enum QuestionSamples {
                 word("مُخْرَج", false, from: try derivedNoun("خرج", .iv, .ismMaful)),
             ]),
             feedback: Feedback(readings: ["that which is extracted"],
-                               explanation: "مُسْتَخْرَج is the اسْم مَفْعُول of اِسْتَخْرَجَ يَسْتَخْرِجُ."))
+                               word: "مُسْتَخْرَج", citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ",
+                               facts: [.formX, .ismMaful], notes: []))
     }
 
     static let derivedPickJSON = #"{"category":"derivedPick","#
-        + #""feedback":{"explanation":"مُسْتَخْرَج is the اسْم مَفْعُول of اِسْتَخْرَجَ يَسْتَخْرِجُ.","readings":["that which is extracted"]},"#
+        + #""feedback":{"citation":"اِسْتَخْرَجَ يَسْتَخْرِجُ","facts":[{"arabic":"بَابُ الاسْتِفْعَال","english":"Form X","kind":"form"},{"arabic":"اسْم مَفْعُول","english":"receiver noun","kind":"derivedNounType"}],"notes":[],"readings":["that which is extracted"],"word":"مُسْتَخْرَج"},"#
         + #""prompt":{"derivedRequest":{"gloss":"to extract","verb":"اِسْتَخْرَجَ"}},"#
         + #""response":{"choice":{"options":["#
         + #"{"isCorrect":false,"key":{"word":"مُسْتَخْرِج"},"#
@@ -248,11 +254,12 @@ enum QuestionSamples {
                 option(.derivedNounType(.ismMaful), false),
             ]),
             feedback: Feedback(readings: ["one who helps"],
-                               explanation: "نَاصِر is the اسْم فَاعِل of نَصَرَ يَنْصُرُ."))
+                               word: "نَاصِر", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .ismFail], notes: []))
     }
 
     static let derivedKindJSON = #"{"category":"derivedKind","#
-        + #""feedback":{"explanation":"نَاصِر is the اسْم فَاعِل of نَصَرَ يَنْصُرُ.","readings":["one who helps"]},"#
+        + #""feedback":{"citation":"نَصَرَ يَنْصُرُ","facts":[{"arabic":"الثلاثي المجرد","english":"Form I","kind":"form"},{"arabic":"اسْم فَاعِل","english":"doer noun","kind":"derivedNounType"}],"notes":[],"readings":["one who helps"],"word":"نَاصِر"},"#
         + #""prompt":{"derivedWord":{"gloss":"to help","text":"نَاصِر"}},"#
         + #""response":{"choice":{"options":["#
         + #"{"isCorrect":false,"key":{"derivedNounType":"masdar"}},"#

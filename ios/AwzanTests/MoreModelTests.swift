@@ -27,18 +27,34 @@ final class MoreModelTests {
     }
 
     private func row(_ id: SettingID) throws -> MoreModel.SettingRow {
-        try #require(model.settingRows.first { $0.id == id }, "no row for \(id)")
+        try #require(SettingSection.allCases.flatMap { model.settingRows(in: $0) }.first { $0.id == id }, "no row for \(id)")
     }
 
     // MARK: The rows
 
-    /// The rows are the table's `user` settings, in its order, and no lever.
-    @Test func theRowsAreTheUserSettingsInTableOrder() {
-        #expect(model.settingRows.map(\.id)
+    /// Each section's rows are the table's settings of that section, in its order.
+    @Test func theRowsOfASectionAreItsSettingsInTableOrder() {
+        #expect(model.settingRows(in: .study).map(\.id)
             == [.appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks])
-        #expect(model.settingRows.map(\.id) == Settings.entries.filter { $0.audience == .user }.map(\.id))
-        #expect(model.settingRows.map(\.title)
+        #expect(model.settingRows(in: .study).map(\.title)
             == ["Appearance", "Default quiz length", "Ask the doer by", "Show what a setup asks"])
+        #expect(model.settingRows(in: .fullTable).map(\.id)
+            == [.fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark])
+        #expect(model.settingRows(in: .fullTable).map(\.title) == ["Person labels", "Label language", "Gender"])
+    }
+
+    /// More lists every `user` setting, once, in Study then Full table, and no lever.
+    @Test func everyUserSettingIsInOneOfMoresSections() {
+        let listed = [SettingSection.study, .fullTable].flatMap { model.settingRows(in: $0) }.map(\.id)
+        #expect(listed == Settings.entries.filter { $0.audience == .user }.map(\.id))
+    }
+
+    /// The Full table section's rows offer the choices, with the shipped value set.
+    @Test func theFullTableRowsOfferTheirChoices() throws {
+        #expect(try row(.fullTablePersonLabels).options.map(\.label) == ["Right", "Left", "Off"])
+        #expect(try row(.fullTableLabelLanguage).options.map(\.label) == ["Both", "English", "Arabic"])
+        #expect(try row(.fullTableGenderMark).options.map(\.label) == ["m / f", "Colour", "Stripe", "None"])
+        #expect(model.settingRows(in: .fullTable).map(\.selectedOption.label) == ["Right", "Both", "m / f"])
     }
 
     @Test func eachRowOffersItsSettingsChoices() throws {
@@ -59,7 +75,7 @@ final class MoreModelTests {
         settings[.defaultQuizLength] = .five
         settings[.showWhatASetupAsks] = true
         let reopened = MoreModel(settings: Settings(defaults: defaults), bundle: .main)
-        #expect(reopened.settingRows.map(\.selectedOption.label) == ["Night", "5", "Pronoun", "On"])
+        #expect(reopened.settingRows(in: .study).map(\.selectedOption.label) == ["Night", "5", "Pronoun", "On"])
     }
 
     // MARK: Choosing
@@ -108,7 +124,7 @@ final class MoreModelTests {
     @Test func theRowsAreRedrawnWhenAChoiceIsMade() throws {
         let changed = Mutex(false)
         withObservationTracking {
-            _ = model.settingRows
+            _ = model.settingRows(in: .study)
         } onChange: {
             changed.withLock { $0 = true }
         }

@@ -80,7 +80,9 @@ enum QuizModelQuestions {
             ]),
             feedback: Feedback(
                 readings: ["she helps / will help", "you (m) help / will help"],
-                explanation: "تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْلُوم · مَرْفُوع, from نَصَرَ يَنْصُرُ."))
+                word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
+                facts: [.formI, .present, .maruf, .marfu, .she, .fathaDamma],
+                notes: ["One written form, several readings: who the doer can be."]))
     }
 
     /// يَنْصُرَ on a card of the present alone: Form, Iʿrāb and the doer, with no Tense
@@ -103,7 +105,8 @@ enum QuizModelQuestions {
                 ]),
             ]),
             feedback: Feedback(readings: ["he will not help"],
-                               explanation: "يَنْصُرَ — Form I · فِعْل مُضَارِع · مَعْلُوم · مَنْصُوب."))
+                               word: "يَنْصُرَ", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .present, .maruf, .mansub, .he], notes: []))
     }
 
     /// Write يَنْصُرَ: Form I, present active manṣūb, he.
@@ -115,7 +118,8 @@ enum QuizModelQuestions {
             wordSpec: try nasara(.mudari, .malum, .nasb, .p3ms),
             prompt: .spec(gloss: "to help"),
             response: .typed(acceptedWord: "يَنْصُرَ"),
-            feedback: Feedback(readings: ["he will not help"], explanation: #"يَنْصُرَ — نَصَرَ يَنْصُرُ, "to help"."#))
+            feedback: Feedback(readings: ["he will not help"], word: "يَنْصُرَ", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .meaning("to help")], notes: []))
     }
 
     /// Write يَسْتَخْرِجُ: Form X of خرج, present active marfūʿ, he.
@@ -129,7 +133,8 @@ enum QuizModelQuestions {
             prompt: .spec(gloss: "to extract"),
             response: .typed(acceptedWord: "يَسْتَخْرِجُ"),
             feedback: Feedback(readings: ["he extracts / will extract"],
-                               explanation: #"يَسْتَخْرِجُ — اِسْتَخْرَجَ يَسْتَخْرِجُ, "to extract"."#))
+                               word: "يَسْتَخْرِجُ", citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ",
+                               facts: [.formX, .meaning("to extract")], notes: []))
     }
 
     /// “she will not be helped”: لَنْ تُنْصَرَ, among three near misses, two of the
@@ -152,7 +157,9 @@ enum QuizModelQuestions {
                              isCorrect: false, governingParticle: nil),
             ]),
             feedback: Feedback(readings: ["she will not be helped"],
-                               explanation: "تُنْصَرَ — فِعْل مُضَارِع مَجْهُول مَنْصُوب, as in لَنْ تُنْصَرَ."))
+                               word: "تُنْصَرَ", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .present, FeedbackFact(.voice, arabic: "مَجْهُول", english: "majhūl"), .mansub, .she],
+                               notes: ["As in لَنْ تُنْصَرَ — لَنْ negates the future."]))
     }
 
     /// مُسْتَخْرَج, which derivative it is: ism mafʿūl.
@@ -167,7 +174,8 @@ enum QuizModelQuestions {
                 option(.derivedNounType(.ismFail), false), option(.derivedNounType(.ismMaful), true),
                 option(.derivedNounType(.masdar), false),
             ]),
-            feedback: Feedback(readings: [], explanation: "مُسْتَخْرَج is the اسْم مَفْعُول of اِسْتَخْرَجَ."))
+            feedback: Feedback(readings: [], word: "مُسْتَخْرَج", citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ",
+                               facts: [.formX, .ismMaful], notes: []))
     }
 
     /// مُسْتَخْرَج, which form it is from: Form X.
@@ -181,6 +189,7 @@ enum QuizModelQuestions {
             response: .choice(selectionRule: .one, options: [
                 option(.form(.ii), false), option(.form(.x), true), option(.form(.iv), false),
             ]),
-            feedback: Feedback(readings: [], explanation: "مُسْتَخْرَج is on the pattern of بَابُ الاسْتِفْعَال."))
+            feedback: Feedback(readings: [], word: "مُسْتَخْرَج", citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ",
+                               facts: [.formX, .ismMaful], notes: []))
     }
 }

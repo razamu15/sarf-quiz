@@ -10,7 +10,7 @@ import SarfQuiz
 // are QuizModel's, read here too; they belong in a home the two screens share.
 /// One saved answer, exactly as it was offered and judged: the card, the ask,
 /// every option or chip in the order shown with what was picked and what was
-/// right, and the answer sheet's verdict, readings, typed diff, explanation and
+/// right, and the answer sheet's verdict, readings, typed diff, facts and
 /// tips. Worked out once, when the question screen opens.
 ///
 ///     تَنْصُرُ, the doer row missed   parse(Form ✓ I · Tense ✓ present · … · Who the doer can be ✕ he she ✓ you (m) missed …)
@@ -38,7 +38,7 @@ struct HistoryQuestionModel {
     let fullTable: HistoryFullTable
     /// A typed answer that missed; nil otherwise.
     let typedMiss: QuizModel.TypedMiss?
-    let explanation: String
+    let facts: AnswerSheetFacts
     /// The tips the sheet showed, two at most. None after a right answer.
     let tips: [String]
 
@@ -48,14 +48,14 @@ struct HistoryQuestionModel {
         position = question.position
         prompt = answer.question.prompt
         wordSpec = answer.question.wordSpec
-        ask = QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.category.hint)
+        ask = QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint)
         answerArea = Self.gradedAnswerArea(of: answer)
         isCorrect = answer.isCorrect
         verdictNote = QuizModel.rowsMissed(in: answer)
         readings = answer.question.feedback.readings.map(QuizCopy.quotedReading)
         fullTable = fullTables.fullTable(of: answer.question)
         typedMiss = QuizModel.typedMiss(in: answer)
-        explanation = answer.question.feedback.explanation
+        facts = QuizModel.answerSheetFacts(of: answer.question.feedback)
         tips = Tip.shown(for: answer).map(QuizCopy.tipLine)
     }
 

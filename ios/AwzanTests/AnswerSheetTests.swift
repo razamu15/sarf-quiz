@@ -65,6 +65,16 @@ struct AnswerSheetTests {
         #expect(AnswerSheet.drawnTips(["first", "second"]).map(\.text) == ["first", "second"])
     }
 
+    /// A word with nothing to say about it, so what a test reads is the one part it gives.
+    private static let noFacts = AnswerSheetFacts(word: "", source: "", line: [], notes: [])
+
+    /// شَرِبَتْ with four facts and one note.
+    private static let sharibat = AnswerSheetFacts(
+        word: "شَرِبَتْ", source: "from شَرِبَ يَشْرَبُ · Form I",
+        line: [AnswerSheetFact(arabic: "مَاضٍ", english: "past"), AnswerSheetFact(arabic: "مَعْرُوف", english: "maʿrūf"),
+               AnswerSheetFact(arabic: "هِيَ", english: "she")],
+        notes: ["It follows سَمِعَ يَسْمَعُ, kasra / fatḥa."])
+
     /// A sheet with every text empty, so what a test reads is the one part it gives.
     ///
     /// CHOICE: a test reads one part of a drawing by leaving every other text empty, or by
@@ -74,7 +84,7 @@ struct AnswerSheetTests {
         try RenderedView(
             AnswerSheet(
                 verdict: verdict, verdictWord: "", verdictNote: nil, readings: [], fullTable: fullTable, diff: nil,
-                explanation: "", tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
+                facts: Self.noFacts, tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
                 room: unmeasured
             )
             .frame(width: 390)
@@ -87,7 +97,7 @@ struct AnswerSheetTests {
     /// leaves blank.
     private func lightbulbPoints(tips: [String]) throws -> Double {
         try RenderedView(
-            AnswerSheetDetails(diff: nil, explanation: "", tips: AnswerSheet.drawnTips(tips))
+            AnswerSheetDetails(diff: nil, facts: Self.noFacts, tips: AnswerSheet.drawnTips(tips))
                 .frame(width: 350)
         ).points(of: Midad.inkMuted)
     }
@@ -109,7 +119,7 @@ struct AnswerSheetTests {
         AnswerSheet(
             verdict: verdict, verdictWord: word, verdictNote: nil,
             readings: ["“she drank”"], fullTable: nil, diff: nil,
-            explanation: "شَرِبَتْ is فِعْل مَاضٍ, Form I, from شَرِبَ يَشْرَبُ.",
+            facts: Self.sharibat,
             tips: [], continueButton: AnswerSheetButton("Continue") {}, height: tall, room: unmeasured
         )
         .frame(width: 390)
@@ -161,23 +171,23 @@ struct AnswerSheetTests {
         #expect(!AnswerSheet.drawsEveryBlock(at: short, shortRoom: 240, everyBlockHeight: nil))
     }
 
-    /// A sheet at this height, with these readings and this explanation.
-    private func drawnSheet(_ height: AnswerSheetHeight, readings: [String], explanation: String) throws -> RenderedView {
+    /// A sheet at this height, with these readings and these facts.
+    private func drawnSheet(_ height: AnswerSheetHeight, readings: [String], facts: AnswerSheetFacts) throws -> RenderedView {
         try RenderedView(
             AnswerSheet(
                 verdict: .cross, verdictWord: "Not quite", verdictNote: nil, readings: readings, fullTable: nil,
-                diff: nil, explanation: explanation, tips: [], continueButton: AnswerSheetButton("") {},
+                diff: nil, facts: facts, tips: [], continueButton: AnswerSheetButton("") {},
                 height: height, room: unmeasured
             )
             .frame(width: 390)
         )
     }
 
-    /// A short sheet is the verdict and Continue: its readings and explanation wait for
+    /// A short sheet is the verdict and Continue: its readings and facts wait for
     /// the tall one, so two short sheets that differ only in those draw the same.
-    @Test func aShortSheetLeavesTheReadingsAndTheExplanationToTheTallOne() throws {
-        let one = try drawnSheet(short, readings: ["“she drank”"], explanation: "شَرِبَتْ is فِعْل مَاضٍ.")
-        let other = try drawnSheet(short, readings: [], explanation: "نَصَرَ is فِعْل مَاضٍ, Form I.")
+    @Test func aShortSheetLeavesTheReadingsAndTheFactsToTheTallOne() throws {
+        let one = try drawnSheet(short, readings: ["“she drank”"], facts: Self.sharibat)
+        let other = try drawnSheet(short, readings: [], facts: Self.noFacts)
         #expect(try one.difference(from: other).area == 0)
     }
 
@@ -189,7 +199,7 @@ struct AnswerSheetTests {
             try RenderedView(
                 AnswerSheet(
                     verdict: .cross, verdictWord: "Not quite", verdictNote: nil, readings: readings,
-                    fullTable: AnswerSheetButton("Full table") {}, diff: nil, explanation: "", tips: [],
+                    fullTable: AnswerSheetButton("Full table") {}, diff: nil, facts: Self.noFacts, tips: [],
                     continueButton: AnswerSheetButton("") {}, height: short, room: unmeasured
                 )
                 .frame(width: 390)
@@ -204,29 +214,30 @@ struct AnswerSheetTests {
     /// A short sheet is shorter than a tall one by the readings and the details it keeps
     /// out of sight.
     @Test func aShortSheetIsShorterThanATallOne() throws {
-        let explanation = "شَرِبَتْ is فِعْل مَاضٍ, Form I, from شَرِبَ يَشْرَبُ."
-        let shortSheet = try drawnSheet(short, readings: ["“she drank”"], explanation: explanation)
-        let tallSheet = try drawnSheet(tall, readings: ["“she drank”"], explanation: explanation)
+        let shortSheet = try drawnSheet(short, readings: ["“she drank”"], facts: Self.sharibat)
+        let tallSheet = try drawnSheet(tall, readings: ["“she drank”"], facts: Self.sharibat)
         #expect(tallSheet.size.height > shortSheet.size.height + 40)
     }
 
     /// The handle is drawn on a short sheet with more to show, and on a tall one: the
     /// only `lineStrong` in a sheet with no Full table is its bar.
     @Test func aShortSheetAndATallOneDrawTheirHandle() throws {
-        #expect(try drawnSheet(short, readings: [], explanation: "").contains(Midad.lineStrong))
-        #expect(try drawnSheet(tall, readings: [], explanation: "").contains(Midad.lineStrong))
+        #expect(try drawnSheet(short, readings: [], facts: Self.noFacts).contains(Midad.lineStrong))
+        #expect(try drawnSheet(tall, readings: [], facts: Self.noFacts).contains(Midad.lineStrong))
     }
 
     /// With less tall room than it needs, a tall sheet stands as tall as its room, keeps
-    /// Continue at its foot and scrolls the explanation above it. Continue's empty action
-    /// fill sits 20pt up from the bottom of a 260pt room whose explanation alone runs past
+    /// Continue at its foot and scrolls the facts above it. Continue's empty action
+    /// fill sits 20pt up from the bottom of a 260pt room whose facts alone run past
     /// 260pt.
     @Test func aTallSheetShortOfRoomKeepsContinueAtItsFoot() throws {
-        let explanation = String(repeating: "تَنْصُرُ is فِعْل مُضَارِع, Form I, from نَصَرَ يَنْصُرُ. ", count: 8)
+        let notes = Array(repeating: "It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma. One written form, several readings: doer.",
+                          count: 8)
         let drawn = try RenderedView(
             AnswerSheet(
                 verdict: .tick, verdictWord: "Correct", verdictNote: nil, readings: [], fullTable: nil, diff: nil,
-                explanation: explanation, tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
+                facts: AnswerSheetFacts(word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I", line: [], notes: notes),
+                tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
                 room: AnswerSheetRoom(short: nil, tall: 260)
             )
             .frame(width: 390)
@@ -242,11 +253,50 @@ struct AnswerSheetTests {
             AnswerSheetDetails(
                 diff: AnswerDiff(typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ",
                                  expectedLabel: "Correct", divergeAt: 3, note: nil),
-                explanation: "يَظْهَرُ is فِعْل مُضَارِع مَرْفُوع.", tips: []
+                facts: Self.sharibat, tips: []
             )
             .frame(width: 350)
         )
         #expect(withDiff.contains(Midad.sign))
         #expect(withDiff.share(of: Midad.signSoft) > 0.003)
+    }
+
+    // MARK: The facts
+
+    /// The details drawn on their own at this width.
+    private func detailsHeight(_ facts: AnswerSheetFacts, width: CGFloat = 350) throws -> CGFloat {
+        try RenderedView(AnswerSheetDetails(diff: nil, facts: facts, tips: []).frame(width: width)).size.height
+    }
+
+    /// The fact line wraps to a second line when its facts don't fit, and does not shrink them.
+    @Test func theFactLineWrapsWhenItIsFull() throws {
+        func facts(_ count: Int) -> AnswerSheetFacts {
+            AnswerSheetFacts(word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I",
+                             line: Array(repeating: AnswerSheetFact(arabic: "مُضَارِع", english: "present"), count: count),
+                             notes: [])
+        }
+        let oneLine = try detailsHeight(facts(3))
+        let wrapped = try detailsHeight(facts(8))
+        #expect(wrapped > oneLine + 40)
+    }
+
+    /// A fact with no Arabic, or no English, still draws.
+    @Test func aFactWithOneHalfDraws() throws {
+        let cell = { (fact: AnswerSheetFact) in
+            try RenderedView(AnswerSheetFactCell(fact: fact).frame(width: 100)).size.height
+        }
+        let both = try cell(AnswerSheetFact(arabic: "مَرْفُوع", english: "marfūʿ"))
+        let arabicOnly = try cell(AnswerSheetFact(arabic: "مَرْفُوع", english: nil))
+        let englishOnly = try cell(AnswerSheetFact(arabic: nil, english: "to help"))
+        #expect(arabicOnly > 0 && englishOnly > 0)
+        #expect(both > arabicOnly && both > englishOnly)
+    }
+
+    /// The notes and the headline add to the details.
+    @Test func theNotesAreDrawnUnderTheLine() throws {
+        let withNote = try detailsHeight(Self.sharibat)
+        let without = try detailsHeight(AnswerSheetFacts(word: Self.sharibat.word, source: Self.sharibat.source,
+                                                         line: Self.sharibat.line, notes: []))
+        #expect(withNote > without + 10)
     }
 }

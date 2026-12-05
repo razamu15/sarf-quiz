@@ -30,7 +30,7 @@ struct HistorySmokeTests {
         let seeded = try await seeder.seed(seed: 7, now: now, progress: { _, _ in })
 
         let rig = HistoryRig(browser: HistoryBrowser(context: container.mainContext), calendar: utc, now: now,
-                             playableTypes: playable, fullTables: HistoryFullTables(lexicon: lexicon, conjugation: conjugation))
+                             playableTypes: playable, fullTables: HistoryFullTables(lexicon: lexicon, conjugation: conjugation, labelling: ParadigmGridLabelling(personLabels: .right, language: .arabicOverEnglish, genderMark: .text)))
         let list = rig.listModel()
         list.reload()
         while case .sessions(_, .mayFollow) = list.content { list.readOlder() }

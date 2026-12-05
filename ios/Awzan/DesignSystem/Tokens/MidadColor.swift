@@ -117,4 +117,24 @@ public enum Midad {
     ///
     /// Paper `#74571d` · Night `#be9d60`
     public static let focus = Color(.focus)
+
+    /// Row tint for the masculine rows of the Full table (he, you m), when gender is shown as colour. Under ink; the met cell keeps select-soft over it.
+    ///
+    /// Paper `#e6edf2` · Night `#1d2730`
+    public static let genderMasculineSoft = Color(.genderMasculineSoft)
+
+    /// Row tint for the feminine rows of the Full table (she, you f), when gender is shown as colour. Under ink; the met cell keeps select-soft over it.
+    ///
+    /// Paper `#f4e6ea` · Night `#2e1f24`
+    public static let genderFeminineSoft = Color(.genderFeminineSoft)
+
+    /// The 3pt stripe along a masculine row of the Full table, when gender is shown as a stripe.
+    ///
+    /// Paper `#5f7f96` · Night `#8fb0c6`
+    public static let genderMasculineLine = Color(.genderMasculineLine)
+
+    /// The 3pt stripe along a feminine row of the Full table, when gender is shown as a stripe.
+    ///
+    /// Paper `#a0657a` · Night `#d79aae`
+    public static let genderFeminineLine = Color(.genderFeminineLine)
 }

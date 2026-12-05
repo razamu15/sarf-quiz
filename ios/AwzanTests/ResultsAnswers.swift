@@ -67,7 +67,7 @@ enum ResultsAnswers {
                     chip(.pronounSlot($0), rightSlots.contains($0))
                 }),
             ]),
-            feedback: Feedback(readings: readings, explanation: "\(text) — \(form.name), of نصر."))
+            feedback: Feedback(readings: readings, word: text, citation: "نَصَرَ يَنْصُرُ", facts: [], notes: []))
     }
 
     /// تَنْصُرُ on a parse card: present, she or you (m), read both ways.
@@ -92,7 +92,8 @@ enum ResultsAnswers {
                 chip(.derivedNounType(.ismFail), false), chip(.derivedNounType(.ismMaful), true),
                 chip(.derivedNounType(.masdar), false),
             ]),
-            feedback: Feedback(readings: readings, explanation: "مُسْتَخْرَج — the ism mafʿūl of اِسْتَخْرَجَ."))
+            feedback: Feedback(readings: readings, word: "مُسْتَخْرَج", citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ",
+                               facts: [.formX, .ismMaful], notes: []))
     }
 
     /// The ism fāʿil of اِسْتَخْرَجَ, picked from three words.
@@ -106,7 +107,8 @@ enum ResultsAnswers {
             response: .choice(selectionRule: .one, options: [
                 wordOption("مُسْتَخْرَج", false), wordOption("مُسْتَخْرِج", true), wordOption("اِسْتِخْرَاج", false),
             ]),
-            feedback: Feedback(readings: ["one who extracts"], explanation: "مُسْتَخْرِج — the ism fāʿil of اِسْتَخْرَجَ."))
+            feedback: Feedback(readings: ["one who extracts"], word: "مُسْتَخْرِج",
+                               citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ", facts: [.formX, .ismFail], notes: []))
     }
 
     /// مُسْتَخْرَج, which form it is from: Form X.
@@ -120,7 +122,8 @@ enum ResultsAnswers {
             response: .choice(selectionRule: .one, options: [
                 chip(.form(.iv), false), chip(.form(.x), true), chip(.form(.i), false),
             ]),
-            feedback: Feedback(readings: ["extracted"], explanation: "مُسْتَخْرَج — from Form X."))
+            feedback: Feedback(readings: ["extracted"], word: "مُسْتَخْرَج", citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ",
+                               facts: [.formX, .ismMaful], notes: []))
     }
 
     /// "he did not help": the right verb behind لَمْ, or with `governed` false,
@@ -141,7 +144,7 @@ enum ResultsAnswers {
             wordSpec: try wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms)),
             prompt: .meaning(reading: reading),
             response: .choice(selectionRule: .one, options: options),
-            feedback: Feedback(readings: [reading], explanation: "نَصَرَ يَنْصُرُ, \"to help\"."))
+            feedback: Feedback(readings: [reading], word: "نَصَرَ", citation: "نَصَرَ يَنْصُرُ", facts: [.formI], notes: []))
     }
 
     /// Write يَنْصُرَ: Form I, present active manṣūb, he.
@@ -154,7 +157,8 @@ enum ResultsAnswers {
             wordSpec: try wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms)),
             prompt: .spec(gloss: "to help"),
             response: .typed(acceptedWord: "يَنْصُرَ"),
-            feedback: Feedback(readings: ["he will not help"], explanation: #"يَنْصُرَ — نَصَرَ يَنْصُرُ, "to help"."#))
+            feedback: Feedback(readings: ["he will not help"], word: "يَنْصُرَ", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .meaning("to help")], notes: []))
     }
 
     // MARK: Answers

@@ -5,7 +5,7 @@ import SarfQuiz
 
 extension SavedAnswer {
     /// The answer as it was saved, or `.unreadable` with its time when this
-    /// version can't decode it: a later shape, or a verb type no longer known.
+    /// version can't decode it: an older or later shape, or a verb type no longer known.
     /// No stat reads it, so an unreadable answer still counts through its rows.
     ///
     /// Used by: HistoryBrowser.sessionDetail, StatsService.confusionPairs; the

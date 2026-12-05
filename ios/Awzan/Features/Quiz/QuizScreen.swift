@@ -13,17 +13,18 @@ import SwiftUI
 // which the sheet is docked in.
 // CHOICE: the peek's model is made when Full table is tapped and dropped when the peek
 // closes, so the chart's words are looked up only when asked for.
-/// One run's questions, one at a time: the bar, the prompt card, the ask, the
-/// answers and Check; once checked, the answer sheet docked at the bottom as an
+/// One run's questions, one at a time: the bar, the ask and the prompt card, the hint,
+/// the answers, and Quit and Check; once checked, the answer sheet docked at the bottom as an
 /// inset, so the word and its answers stay on screen above it. The sections draw
 /// and the model decides; this puts them in order and holds what only the screen
 /// keeps: the open peek, the sheet's height, the Quit alert and the answer field's focus.
 ///
 ///     ✕  ━━ ━━ ── ── ──  3 of 5
+///     Parse this word
 ///     تَنْصُرُ  “to help”
-///     Parse this word · Answer every row.
+///     Pick an answer in every row, then tap Check.
 ///     Form · Tense · ┃ Iʿrāb · Voice · Who the doer can be
-///     [ Check ]
+///     [ Quit ][ Check ]
 ///
 /// A checked parse card opens on its first missed row, as near the card as the
 /// rows can scroll. The sheet rises in 260ms and the peek rises and goes back with the
@@ -38,7 +39,7 @@ struct QuizScreen: View {
     /// The Full table peek while it is open; nil when closed.
     @State private var peek: QuizPeekModel?
     @State private var isAskingToQuit = false
-    /// Whether the answer sheet stands tall, with its explanation and tips; a drag
+    /// Whether the answer sheet stands tall, with its facts and tips; a drag
     /// on the sheet or its handle sets it.
     @State private var isSheetTall = false
     /// The height under the bar, a third of which a short sheet may take and still
@@ -60,10 +61,12 @@ struct QuizScreen: View {
     /// The two services the peek's model is handed.
     private let lexicon: LexiconService
     private let conjugation: ConjugationService
+    /// How the peek's grid labels its rows.
+    private let fullTableLabelling: ParadigmGridLabelling
 
     /// The top of the scrolled content, where each new question starts.
     private static let topAnchor = "top"
-    /// The answers under the ask, which a checked question scrolls to.
+    /// The answers under the hint, which a checked question scrolls to.
     private static let answersAnchor = "answers"
     /// The share of the height under the bar a short sheet may take and still draw
     /// every block.
@@ -71,12 +74,13 @@ struct QuizScreen: View {
 
     /// Used by: QuizCoverScreen, and the previews below.
     init(run: QuizRun, finish: @escaping @MainActor () -> Void, quit: @escaping @MainActor () -> Void,
-         lexicon: LexiconService, conjugation: ConjugationService) {
+         lexicon: LexiconService, conjugation: ConjugationService, fullTableLabelling: ParadigmGridLabelling) {
         _model = State(initialValue: QuizModel(run: run))
         self.finish = finish
         self.quit = quit
         self.lexicon = lexicon
         self.conjugation = conjugation
+        self.fullTableLabelling = fullTableLabelling
     }
 
     var body: some View {
@@ -94,11 +98,16 @@ struct QuizScreen: View {
                     ScrollView {
                         VStack(alignment: .leading, spacing: Midad.space4) {
                             if !model.isChecked {
-                                promptCard
-                                    .id(Self.topAnchor)
+                                VStack(alignment: .leading, spacing: Midad.space3) {
+                                    if let ask = model.ask {
+                                        QuizAskSection(sentence: ask.sentence)
+                                    }
+                                    promptCard
+                                }
+                                .id(Self.topAnchor)
                             }
                             if let ask = model.ask {
-                                QuizAskSection(ask: ask)
+                                QuizAskHintSection(hint: ask.hint)
                             }
                             answers
                                 .id(Self.answersAnchor)
@@ -142,7 +151,7 @@ struct QuizScreen: View {
 
     /// The answers, in the question's own mode.
     ///
-    /// Used by: the body, under the ask.
+    /// Used by: the body, under the hint.
     @ViewBuilder
     private var answers: some View {
         switch model.answerArea {
@@ -156,8 +165,8 @@ struct QuizScreen: View {
         }
     }
 
-    /// What sits at the bottom: Check while there is something to pick or type,
-    /// the answer sheet once checked, nothing for a one-pick question not yet tapped.
+    /// What sits at the bottom: Quit and Check while there is something to pick or type,
+    /// the answer sheet once checked, Quit alone for a one-pick question not yet tapped.
     ///
     /// Used by: the body, as the scroll view's bottom inset.
     private var dock: some View {
@@ -167,33 +176,43 @@ struct QuizScreen: View {
                 QuizAnswerSheetSection(sheet: sheet, isTall: $isSheetTall,
                                        room: AnswerSheetRoom(short: heightUnderTheBar.map { $0 * Self.shortSheetShare },
                                                              tall: heightOfTheAnswers),
-                                       openFullTable: openPeek) {
+                                       openFullTable: openPeek, continueOn: {
                     continueOn(sheet.continueStep, from: questionIndex)
-                }
+                }, quit: tapQuit)
                 .transition(.move(edge: .bottom))
             } else {
-                switch model.checkButton {
-                case .hidden:
-                    EmptyView()
-                case .disabled:
-                    checkButton.disabled(true)
-                case .enabled:
-                    checkButton
-                }
+                checkRow
             }
         }
         .animation(riseMotion, value: model.isChecked)
     }
 
-    /// Check, full width under the thumb.
+    /// Quit at the left, and Check taking the rest under the thumb. A one-pick question
+    /// has no Check, so Quit stands alone.
     ///
     /// Used by: dock.
+    private var checkRow: some View {
+        QuitActionRow(quit: AnswerSheetButton(QuizCopy.quit, action: tapQuit)) {
+            switch model.checkButton {
+            case .hidden:
+                EmptyView()
+            case .disabled:
+                checkButton.disabled(true)
+            case .enabled:
+                checkButton
+            }
+        }
+        .padding(.horizontal, Midad.space4)
+        .padding(.vertical, Midad.space2)
+        .background(Midad.ground)
+    }
+
+    /// Check, filling the row beside Quit.
+    ///
+    /// Used by: checkRow.
     private var checkButton: some View {
         Button(QuizCopy.check, action: check)
             .buttonStyle(.midadPrimary)
-            .padding(.horizontal, Midad.space4)
-            .padding(.vertical, Midad.space2)
-            .background(Midad.ground)
     }
 
     /// The Full table peek over everything, while it is open.
@@ -205,6 +224,8 @@ struct QuizScreen: View {
             if let peek {
                 FullTablePeek(citation: peek.citation, chartLabel: peek.chartLabel, layout: peek.layout,
                               cells: peek.cells, columnHeads: QuizCopy.peekColumnHeads,
+                              rowHeads: QuizCopy.peekRowHeads,
+                              labelling: fullTableLabelling,
                               backLabel: QuizCopy.backToTheQuestion) { self.peek = nil }
             }
         }
@@ -220,9 +241,9 @@ struct QuizScreen: View {
         reduceMotion ? nil : .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)
     }
 
-    /// ✕: asks first once something is answered; with nothing answered it just leaves.
+    /// ✕ and Quit: asks first once something is answered; with nothing answered it just leaves.
     ///
-    /// Used by: the bar's ✕.
+    /// Used by: the bar's ✕, the Quit beside Check, and the Quit beside Continue.
     private func tapQuit() {
         if model.quitAsksFirst {
             isAskingToQuit = true
@@ -330,7 +351,8 @@ struct QuizScreen: View {
     let pool = WordPool(plan: draft.plan(playableTypes: [.salim]), lexicon: lexicon, conjugation: conjugation)
     let run = QuizRun.start(drawingFrom: pool, as: .custom, recorder: NoHistoryRecorder(),
                             random: SystemRandomNumberGenerator(), now: Date.init)!
-    return QuizScreen(run: run, finish: {}, quit: {}, lexicon: lexicon, conjugation: conjugation)
+    return QuizScreen(run: run, finish: {}, quit: {}, lexicon: lexicon, conjugation: conjugation,
+                      fullTableLabelling: Settings().fullTableLabelling)
 }
 
 #Preview("QuizScreen · Parse the word") { previewScreen(.identify) }

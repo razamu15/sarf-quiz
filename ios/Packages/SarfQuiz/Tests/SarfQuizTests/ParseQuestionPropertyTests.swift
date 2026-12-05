@@ -305,14 +305,16 @@ struct ParseQuestionPropertyTests {
         #expect(namedByAnotherTense > 0)
     }
 
-    /// The explanation opens with the word and its form, and names its citation.
-    @Test func theExplanationNamesTheWordItsFormAndItsCitation() throws {
+    /// The feedback names the word, its citation, and its form first.
+    @Test func theFeedbackNamesTheWordItsCitationAndItsFormFirst() throws {
         for card in cards {
             let spec = card.drawn.conjugationSpec
             let citation = try #require(conjugation.citation(spec.root, form: spec.form))
-            let explanation = card.question.feedback.explanation
-            #expect(explanation.hasPrefix("\(card.drawn.word) — \(spec.form.name) · "), "\(explanation)")
-            #expect(explanation.contains(", from \(citation). "), "\(explanation)")
+            let feedback = card.question.feedback
+            #expect(feedback.word == card.drawn.word)
+            #expect(feedback.citation == citation)
+            #expect(feedback.facts.first == FeedbackFact(.form, arabic: spec.form.fullName.arabic, english: spec.form.name),
+                    "\(card.drawn.word)")
         }
     }
 }

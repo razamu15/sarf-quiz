@@ -41,7 +41,14 @@ struct QuizModelSheetTests {
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
                                                 outlinedSlots: [.p3fs, .p2ms]),
             typedMiss: nil,
-            explanation: "تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْلُوم · مَرْفُوع, from نَصَرَ يَنْصُرُ.",
+            facts: AnswerSheetFacts(
+                word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I",
+                line: [AnswerSheetFact(arabic: "مُضَارِع", english: "present"),
+                       AnswerSheetFact(arabic: "مَعْرُوف", english: "maʿrūf"),
+                       AnswerSheetFact(arabic: "مَرْفُوع", english: "marfūʿ"),
+                       AnswerSheetFact(arabic: "هِيَ", english: "she")],
+                notes: ["It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.",
+                        "One written form, several readings: who the doer can be."]),
             tips: [QuizCopy.tipLine(try tip("taa-serves-hiya-and-anta")),
                    QuizCopy.tipLine(try tip("select-every-matching-pronoun"))],
             continueStep: .seeResults)
@@ -162,6 +169,8 @@ struct QuizModelSheetTests {
         #expect(sheet.isCorrect)
         #expect(sheet.fullTable == nil)
         #expect(sheet.readings.isEmpty)
-        #expect(sheet.explanation == "مُسْتَخْرَج is the اسْم مَفْعُول of اِسْتَخْرَجَ.")
+        #expect(sheet.facts == AnswerSheetFacts(
+            word: "مُسْتَخْرَج", source: "from اِسْتَخْرَجَ يَسْتَخْرِجُ · Form X",
+            line: [AnswerSheetFact(arabic: "اسْم مَفْعُول", english: "receiver noun")], notes: []))
     }
 }

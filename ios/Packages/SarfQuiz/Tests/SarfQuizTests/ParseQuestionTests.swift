@@ -1,4 +1,4 @@
-// The parse card for chosen words, typed out: its prompt, rows and explanation; and what its entry draws.
+// The parse card for chosen words, typed out: its prompt, rows and feedback; and what its entry draws.
 //
 // Expected values are what web-prototype/js/quiz/builders/parse.js builds for the same cells, with the glossary's
 // two words where the JS has its own: مَعْرُوف for مَعْلُوم, and "who the doer can be" for "who the doer is".
@@ -106,9 +106,9 @@ struct ParseQuestionTests {
         #expect(rows[1].correctKeys == [.tense(.mudari)])
         #expect(Set(rows[2].correctKeys) == [.pronounSlot(.p3fs), .pronounSlot(.p2ms)])
         #expect(question.feedback.readings == ["she helps / will help", "you (m) help / will help"])
-        #expect(question.feedback.explanation
-            == "تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ, from نَصَرَ يَنْصُرُ. "
-             + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma. One written form, several readings: who the doer can be.")
+        expectFeedback(question.feedback, word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .present, .maruf, .marfu, .doer("هِيَ", "she"), .fathaDamma],
+                       notes: ["One written form, several readings: who the doer can be."])
     }
 
     /// Each row is the rule's own row for the word: the maker adds nothing to it.
@@ -133,47 +133,48 @@ struct ParseQuestionTests {
         #expect(try rows(of: question).map(\.axis) == [.doer, .voice, .mood, .tense, .form])
     }
 
-    // MARK: The explanation
+    // MARK: The feedback
 
     /// A mazīd form has no bāb, and says so with its full name.
     @Test func aMazidFormTakesNoBab() throws {
         let question = try card(try drawn("كتب", .ii, .madi, .malum, nil, .p3ms), in: pool(firstOpen))
-        #expect(question.feedback.explanation
-            == "كَتَّبَ — Form II · فِعْل مَاضٍ · مَعْرُوف · هُوَ, from كَتَّبَ يُكَتِّبُ. Form II (tafʿīl) takes no bāb.")
+        expectFeedback(question.feedback, word: "كَتَّبَ", citation: "كَتَّبَ يُكَتِّبُ",
+                       facts: [.formII, .past, .maruf, .doer("هُوَ", "he")],
+                       notes: ["Form II (tafʿīl) takes no bāb."])
     }
 
     /// A command names no voice and no mood; a past names its voice and no mood.
     @Test func theCommandNamesNoVoiceAndThePastNoMood() throws {
         let everyChartPool = pool(everyChart)
         let unsur = try card(try drawn("نصر", .i, .amr, .malum, nil, .p2ms), in: everyChartPool)
-        #expect(unsur.feedback.explanation
-            == "اُنْصُرْ — Form I · فِعْل أَمْر · أَنْتَ, from نَصَرَ يَنْصُرُ. It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+        expectFeedback(unsur.feedback, word: "اُنْصُرْ", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .command, .doer("أَنْتَ", "you (m)"), .fathaDamma])
         let nusirat = try card(try drawn("نصر", .i, .madi, .majhul, nil, .p3fs), in: everyChartPool)
-        #expect(nusirat.feedback.explanation
-            == "نُصِرَتْ — Form I · فِعْل مَاضٍ · مَجْهُول · هِيَ, from نَصَرَ يَنْصُرُ. It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+        expectFeedback(nusirat.feedback, word: "نُصِرَتْ", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .past, .majhul, .doer("هِيَ", "she"), .fathaDamma])
     }
 
     /// تَنْصُرَا collapses two rows, named in card order and joined with "and".
     @Test func twoCollapsedRowsAreNamedTogether() throws {
         let question = try card(try drawn("نصر", .i, .mudari, .malum, .nasb, .p2md), in: pool(everyChart))
-        #expect(question.feedback.explanation
-            == "تَنْصُرَا — Form I · فِعْل مُضَارِع · مَعْرُوف · مَنْصُوب · أَنْتُمَا, from نَصَرَ يَنْصُرُ. "
-             + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma. One written form, several readings: iʿrāb and who the doer can be.")
+        expectFeedback(question.feedback, word: "تَنْصُرَا", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .present, .maruf, .mansub, .doer("أَنْتُمَا", "you two (m)"), .fathaDamma],
+                       notes: ["One written form, several readings: iʿrāb and who the doer can be."])
     }
 
     /// يُرَادُّ is both voices, and the line says so.
     @Test func aWordWrittenAlikeInBothVoicesNamesTheVoiceRow() throws {
         let question = try card(try drawn("ردد", .iii, .mudari, .malum, .raf, .p3ms), in: pool(doubledBothVoices))
-        #expect(question.feedback.explanation
-            == "يُرَادُّ — Form III · فِعْل مُضَارِع · مَعْرُوف · مَرْفُوع · هُوَ, from رَادَّ يُرَادُّ. "
-             + "Form III (mufāʿala) takes no bāb. One written form, several readings: voice.")
+        expectFeedback(question.feedback, word: "يُرَادُّ", citation: "رَادَّ يُرَادُّ",
+                       facts: [.formIII, .present, .maruf, .marfu, .doer("هُوَ", "he")],
+                       notes: ["Form III (mufāʿala) takes no bāb.", "One written form, several readings: voice."])
     }
 
     /// A word no row collapses has no last line.
     @Test func aWordNoRowCollapsesHasNoCollapseLine() throws {
         let question = try card(try drawn("نصر", .i, .madi, .malum, nil, .p3ms), in: pool(firstOpen))
-        #expect(question.feedback.explanation
-            == "نَصَرَ — Form I · فِعْل مَاضٍ · مَعْرُوف · هُوَ, from نَصَرَ يَنْصُرُ. It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+        expectFeedback(question.feedback, word: "نَصَرَ", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .past, .maruf, .doer("هُوَ", "he"), .fathaDamma])
     }
 
     /// يَنْصُرْنَ, drawn from the manṣūb chart, is graded mabnī, and its line says
@@ -185,9 +186,8 @@ struct ParseQuestionTests {
         #expect(question.feedback.readings == [
             "they (f, 3+) help / will help", "they (f, 3+) will not help", "they (f, 3+) did not help",
         ])
-        #expect(question.feedback.explanation
-            == "يَنْصُرْنَ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَبْنِيّ · هُنَّ, from نَصَرَ يَنْصُرُ. "
-             + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+        expectFeedback(question.feedback, word: "يَنْصُرْنَ", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .present, .maruf, .mabni, .doer("هُنَّ", "they (f, 3+)"), .fathaDamma])
     }
 
     /// The line says مَبْنِيّ though the card doesn't ask the iʿrāb: with rafʿ
@@ -195,9 +195,8 @@ struct ParseQuestionTests {
     @Test func aMabniPresentIsMabniOnItsLineWithNoIrabRow() throws {
         let question = try card(try drawn("نصر", .i, .mudari, .malum, .raf, .p2fp), in: pool(firstOpen))
         #expect(try rows(of: question).allSatisfy { $0.axis != .mood })
-        #expect(question.feedback.explanation
-            == "تَنْصُرْنَ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَبْنِيّ · أَنْتُنَّ, from نَصَرَ يَنْصُرُ. "
-             + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma.")
+        expectFeedback(question.feedback, word: "تَنْصُرْنَ", citation: "نَصَرَ يَنْصُرُ",
+                       facts: [.formI, .present, .maruf, .mabni, .doer("أَنْتُنَّ", "you (f, 3+)"), .fathaDamma])
     }
 
     /// يُكْتَبُ is Form I's present passive and Form IV's: the Form row marks
@@ -209,9 +208,9 @@ struct ParseQuestionTests {
         #expect(form.correctKeys == [.form(.i), .form(.iv)])
         #expect(question.feedback.readings
             == ["he is being written / will be written", "he is being dictated to / will be dictated to"])
-        #expect(question.feedback.explanation
-            == "يُكْتَبُ — Form I · فِعْل مُضَارِع · مَجْهُول · مَرْفُوع · هُوَ, from كَتَبَ يَكْتُبُ. "
-             + "It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma. One written form, several readings: form.")
+        expectFeedback(question.feedback, word: "يُكْتَبُ", citation: "كَتَبَ يَكْتُبُ",
+                       facts: [.formI, .present, .majhul, .marfu, .doer("هُوَ", "he"), .fathaDamma],
+                       notes: ["One written form, several readings: form."])
     }
 
     /// تَكَاتَبُوا is past هُمْ and command أَنْتُمْ: the Tense row marks both and
@@ -226,9 +225,10 @@ struct ParseQuestionTests {
         #expect(Set(rows[1].correctKeys) == [.pronounSlot(.p3mp), .pronounSlot(.p2mp)])
         #expect(question.feedback.readings
             == ["they (m, 3+) wrote to one another", "write to one another! (you (m, 3+))"])
-        #expect(question.feedback.explanation
-            == "تَكَاتَبُوا — Form VI · فِعْل مَاضٍ · مَعْرُوف · هُمْ, from تَكَاتَبَ يَتَكَاتَبُ. "
-             + "Form VI (tafāʿul) takes no bāb. One written form, several readings: tense and who the doer can be.")
+        expectFeedback(question.feedback, word: "تَكَاتَبُوا", citation: "تَكَاتَبَ يَتَكَاتَبُ",
+                       facts: [.formVI, .past, .maruf, .doer("هُمْ", "they (m, 3+)")],
+                       notes: ["Form VI (tafāʿul) takes no bāb.",
+                               "One written form, several readings: tense and who the doer can be."])
     }
 
     /// أُكْتِبَ, drawn as present maʿrūf manṣūb أَنَا, is past majhūl هُوَ too: every
@@ -243,9 +243,10 @@ struct ParseQuestionTests {
         #expect(rows[2].correctKeys == [.voice(.malum), .voice(.majhul)])
         #expect(Set(rows[3].correctKeys) == [.pronounSlot(.p1s), .pronounSlot(.p3ms)])
         #expect(question.feedback.readings == ["I will not dictate to", "he was dictated to"])
-        #expect(question.feedback.explanation
-            == "أُكْتِبَ — Form IV · فِعْل مُضَارِع · مَعْرُوف · مَنْصُوب · أَنَا, from أَكْتَبَ يُكْتِبُ. Form IV (ifʿāl) "
-             + "takes no bāb. One written form, several readings: tense and iʿrāb and voice and who the doer can be.")
+        expectFeedback(question.feedback, word: "أُكْتِبَ", citation: "أَكْتَبَ يُكْتِبُ",
+                       facts: [.formIV, .present, .maruf, .mansub, .doer("أَنَا", "I")],
+                       notes: ["Form IV (ifʿāl) takes no bāb.",
+                               "One written form, several readings: tense and iʿrāb and voice and who the doer can be."])
     }
 
     // MARK: The entry

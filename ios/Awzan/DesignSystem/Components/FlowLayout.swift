@@ -5,19 +5,23 @@
 //
 // Used by: Tables' form chips; AxisGroup, for the chips of the parse card; ChipGroup,
 // for Practice's chips; DisclosureCard, for a card's answer; the prompt card's pills;
-// the setup bar's live kinds; the drill card's facts.
+// the setup bar's live kinds; the drill card's facts; the answer sheet's fact line,
+// which runs right to left.
 
 import SwiftUI
 
-/// Places subviews left to right, wrapping when the line is full. Always
-/// left-aligned.
+/// Places subviews left to right, wrapping when the line is full, and left-aligned;
+/// or right to left and right-aligned, when asked.
 public struct FlowLayout: Layout {
     public var spacing: CGFloat
     public var lineSpacing: CGFloat
+    /// Whether each line starts at the right edge and the first item sits rightmost.
+    public var isRightToLeft: Bool
 
-    public init(spacing: CGFloat = Midad.space2, lineSpacing: CGFloat = Midad.space2) {
+    public init(spacing: CGFloat = Midad.space2, lineSpacing: CGFloat = Midad.space2, isRightToLeft: Bool = false) {
         self.spacing = spacing
         self.lineSpacing = lineSpacing
+        self.isRightToLeft = isRightToLeft
     }
 
     public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
@@ -30,14 +34,14 @@ public struct FlowLayout: Layout {
     public func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         var y = bounds.minY
         for row in rows(width: bounds.width, subviews: subviews) {
-            var x = bounds.minX
+            var x = isRightToLeft ? bounds.maxX : bounds.minX
             for index in row.indices {
                 let size = fittedSize(of: subviews[index], width: bounds.width)
                 subviews[index].place(
-                    at: CGPoint(x: x, y: y + (row.height - size.height) / 2),
+                    at: CGPoint(x: isRightToLeft ? x - size.width : x, y: y + (row.height - size.height) / 2),
                     proposal: ProposedViewSize(size)
                 )
-                x += size.width + spacing
+                x += isRightToLeft ? -(size.width + spacing) : size.width + spacing
             }
             y += row.height + lineSpacing
         }

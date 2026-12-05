@@ -13,12 +13,28 @@ struct MidadButtonStyleTests {
         #expect(Kind.secondary.minHeight == Midad.tapTarget)
         #expect(Kind.quiet.minHeight == Midad.tapTarget)
         #expect(Kind.small.minHeight == 36)
+        // The narrow secondary stands beside the primary, so it matches the primary's height.
+        #expect(Kind.secondaryNarrow.minHeight == Kind.primary.minHeight)
         // A link draws no box but still takes a full-size tap.
         #expect(Kind.link.minHeight == Midad.tapTarget)
     }
 
     @Test func onlyPrimaryAndSecondaryFillTheWidth() {
         #expect(Kind.allCases.filter(\.fillsWidth) == [.primary, .secondary])
+    }
+
+    /// The narrow secondary keeps the secondary's padding, corner, ink, fill and border.
+    @Test func theNarrowSecondaryLooksLikeTheSecondary() {
+        #expect(Kind.secondaryNarrow.sidePadding == Kind.secondary.sidePadding)
+        #expect(Kind.secondaryNarrow.cornerRadius == Kind.secondary.cornerRadius)
+        for isEnabled in [true, false] {
+            #expect(Kind.secondaryNarrow.labelInk(isEnabled: isEnabled) == Kind.secondary.labelInk(isEnabled: isEnabled))
+            #expect(Kind.secondaryNarrow.fill(isEnabled: isEnabled) == Kind.secondary.fill(isEnabled: isEnabled))
+            #expect(Kind.secondaryNarrow.border(isEnabled: isEnabled)?.color
+                == Kind.secondary.border(isEnabled: isEnabled)?.color)
+            #expect(Kind.secondaryNarrow.border(isEnabled: isEnabled)?.style
+                == Kind.secondary.border(isEnabled: isEnabled)?.style)
+        }
     }
 
     @Test func theSmallButtonIsTighterAndLessRound() {
@@ -41,17 +57,17 @@ struct MidadButtonStyleTests {
 
     @Test func eachKindsLabelHasItsInk() {
         #expect(Kind.allCases.map { $0.labelInk(isEnabled: true) }
-            == [Midad.onAction, Midad.ink, Midad.inkMuted, Midad.ink, Midad.ink])
+            == [Midad.onAction, Midad.ink, Midad.inkMuted, Midad.ink, Midad.ink, Midad.ink])
         // Disabled, only the primary keeps a readable label, on its grey fill.
         #expect(Kind.allCases.map { $0.labelInk(isEnabled: false) }
-            == [Midad.inkMuted, Midad.inkFaint, Midad.inkFaint, Midad.inkFaint, Midad.inkFaint])
+            == [Midad.inkMuted, Midad.inkFaint, Midad.inkFaint, Midad.inkFaint, Midad.inkFaint, Midad.inkFaint])
     }
 
     @Test func onlyTheOutlinedKindsAreRaisedAndThePrimaryIsFilled() {
         #expect(Kind.allCases.map { $0.fill(isEnabled: true) }
-            == [Midad.action, Midad.raised, .clear, Midad.raised, .clear])
+            == [Midad.action, Midad.raised, .clear, Midad.raised, .clear, Midad.raised])
         #expect(Kind.allCases.map { $0.fill(isEnabled: false) }
-            == [Midad.fill, .clear, .clear, .clear, .clear])
+            == [Midad.fill, .clear, .clear, .clear, .clear, .clear])
     }
 
     @Test func theQuietButtonAndTheLinkHaveNoBorder() {
@@ -80,6 +96,6 @@ struct MidadButtonStyleTests {
 
     /// The order the kinds are listed in, which the colour tests above read.
     @Test func theKindsAreListedInOrder() {
-        #expect(Kind.allCases == [.primary, .secondary, .quiet, .small, .link])
+        #expect(Kind.allCases == [.primary, .secondary, .quiet, .small, .link, .secondaryNarrow])
     }
 }

@@ -42,29 +42,27 @@ func parseQuestion(asking live: [ParseAxisRule], about drawn: DrawnWord, in pool
         wordSpec: drawn.wordSpec,
         prompt: .word(text: drawn.word, gloss: rootForm.gloss),
         response: .parse(rows: rows),
-        feedback: Feedback(readings: parseReadings(of: drawn, rows: rows, in: pool),
-                           explanation: parseExplanation(of: drawn, rows: rows, in: pool)))
+        feedback: parseFeedback(of: drawn, rows: rows, in: pool))
 }
 
-/// The answer sheet's sentence: the whole parse, the verb's citation, its bāb,
-/// and the rows whose spelling admits more than one answer.
+/// What the answer sheet says about a parse card's word: its facts, its verb's
+/// citation, the bāb, and the rows whose spelling admits more than one answer.
 ///
-///     تَنْصُرُ — Form I · فِعْل مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ, from نَصَرَ يَنْصُرُ.
-///     It follows نَصَرَ يَنْصُرُ — fatḥa / ḍamma. One written form, several readings: who the doer can be.
+///     تَنْصُرُ   facts Form I · مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ · bāb نَصَرَ يَنْصُرُ, fatḥa / ḍamma
+///                citation نَصَرَ يَنْصُرُ
+///                notes One written form, several readings: doer.
 ///
-/// Asked by gender, person and number, the last line names "gender and person";
+/// Asked by gender, person and number, the last note names "gender and person";
 /// أَنْصُرُ's names none, though its Gender row takes both.
 ///
 /// The bāb is taught here and never asked: one word doesn't show it, its citation does.
 ///
 /// Used by: parseQuestion(asking:about:in:using:).
-private func parseExplanation(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> String {
+private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> Feedback {
     let spec = drawn.conjugationSpec
-    // FUTURE FIX, tense phrase: the glossary has the tense's name, not the whole
-    // phrase فِعْل مُضَارِع, so it is put together here; the meaning card says it too.
-    var parse = [spec.form.name, "فِعْل \(spec.tense.term.arabic)"]
+    var facts = [FeedbackFact(form: spec.form), FeedbackFact(tense: spec.tense)]
     switch spec.tense {
-    case .madi, .mudari: parse.append(spec.voice.term.arabic)
+    case .madi, .mudari: facts.append(FeedbackFact(voice: spec.voice))
     // The command has one voice, so it isn't named.
     case .amr:           break
     }
@@ -74,30 +72,29 @@ private func parseExplanation(of drawn: DrawnWord, rows: [AxisRow], in pool: Wor
     // تَنْصُرْنَ in a rafʿ-only quiz is مَبْنِيّ, not مَرْفُوع.
     if let mood = spec.mood {
         switch drawn.slot.mudariEndingClass {
-        case .murab: parse.append(mood.term.arabic)
-        case .mabni: parse.append(IrabState.mabni.term.arabic)
+        case .murab: facts.append(FeedbackFact(irabState: IrabState(mood)))
+        case .mabni: facts.append(FeedbackFact(irabState: .mabni))
         }
     }
-    parse.append(drawn.slot.term.arabic)
+    facts.append(FeedbackFact(doer: drawn.slot))
 
-    // CHOICE: the bāb line is chosen by the form, not by whether a bāb is
+    var notes: [String] = []
+    // CHOICE: the bāb is a fact when the form is chosen, not when a bāb is
     // recorded: only Form I has one, and a Form I word can't be written without it.
-    let babSentence: String
     switch spec.form {
     case .i:
         guard let bab = spec.root.bab(for: .i) else {
             preconditionFailure("\(spec.root.key) has a Form I word but no bāb")
         }
-        babSentence = "It follows \(bab.term.arabic) — \(bab.term.english)."
+        facts.append(FeedbackFact(bab: bab))
     case .ii, .iii, .iv, .v, .vi, .vii, .viii, .ix, .x:
-        babSentence = "\(spec.form.fullName.english) takes no bāb."
+        notes.append("\(spec.form.fullName.english) takes no bāb.")
     }
 
     // Every verb the pool draws has a citation: its past and present he-forms.
     guard let citation = pool.conjugation.citation(spec.root, form: spec.form) else {
         preconditionFailure("\(spec.root.key) has no citation in \(spec.form.name)")
     }
-    var explanation = "\(drawn.word) — \(parse.joined(separator: " · ")), from \(citation). \(babSentence)"
 
     // A row with several right chips is the card's lesson: تَنْصُرُ is she and you (m).
     let collapsed = rows.filter { row in
@@ -113,7 +110,8 @@ private func parseExplanation(of drawn: DrawnWord, rows: [AxisRow], in pool: Wor
         }
     }.map { $0.axis.label.lowercased() }
     if !collapsed.isEmpty {
-        explanation += " One written form, several readings: \(collapsed.joined(separator: " and "))."
+        notes.append("One written form, several readings: \(collapsed.joined(separator: " and ")).")
     }
-    return explanation
+    return Feedback(readings: parseReadings(of: drawn, rows: rows, in: pool),
+                    word: drawn.word, citation: citation, facts: facts, notes: notes)
 }

@@ -48,5 +48,8 @@ func derivedFormQuestion(about verb: RootInForm, in pool: WordPool,
         response: singleCorrect(right, among: wrongOptions, using: &random),
         feedback: Feedback(
             readings: parts.readings,
-            explanation: "\(noun.word) is on the pattern of \(verb.form.fullName.arabic) — \(parts.citation)."))
+            word: noun.word,
+            citation: parts.citation,
+            facts: [FeedbackFact(form: verb.form), FeedbackFact(derivedNounType: noun.derivedNounType)],
+            notes: []))
 }

@@ -82,8 +82,8 @@ struct DerivedQuestionSmokeTests {
                 && !grade(question, .choice(picked: [.derivedNounType(.masdar)]), answeredAt: answeredAt).isCorrect
         }, "either participle grades right for مُشْتَقّ, the maṣdar wrong")
         #expect(both.allSatisfy {
-            $0.feedback.explanation == "مُشْتَقّ is the اسْم فَاعِل and the اسْم مَفْعُول of اِشْتَقَّ يَشْتَقُّ."
-        }, "the explanation names both participles")
+            $0.feedback.facts == [.formVIII, .ismFail, .ismMaful]
+        }, "the facts name both participles")
         #expect(!masdar.isEmpty && masdar.allSatisfy {
             DerivedQuestionSamples.oneTapOptions(of: $0)?.filter(\.isCorrect).map(\.key) == [.derivedNounType(.masdar)]
         }, "its maṣdar, اِشْتِقَاق, has one right kind")

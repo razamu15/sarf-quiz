@@ -8,7 +8,7 @@ import SwiftUI
 /// A setting's name, then a segmented control with the value now set selected.
 /// A tap is saved through the caller's binding.
 ///
-/// Used by: the Study section, and the debug page's levers.
+/// Used by: the Study and Full table sections, and the debug page's levers.
 struct MoreSettingRow: View {
     let row: MoreModel.SettingRow
     let selection: Binding<SettingOption>
@@ -23,5 +23,13 @@ struct MoreSettingRow: View {
         .padding(.horizontal, Midad.space4)
         .padding(.vertical, Midad.space3)
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// A row's segmented control reads the value the row was drawn with, and a
+    /// tap saves through the model.
+    ///
+    /// Used by: the Study and Full table sections' rows, and MoreSettingRowTests.
+    static func selection(of row: MoreModel.SettingRow, in model: MoreModel) -> Binding<SettingOption> {
+        Binding(get: { row.selectedOption }, set: { model.choose($0, for: row) })
     }
 }

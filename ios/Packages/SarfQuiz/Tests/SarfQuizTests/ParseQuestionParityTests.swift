@@ -197,8 +197,9 @@ struct ParseQuestionParityTests {
                     }
                 }
                 if question.feedback.readings.first != card.meaning { differ.append("\(label): reading") }
-                if question.feedback.explanation != Self.inTheGlossarysWords(card.explanation) {
-                    differ.append("\(label): explanation\n  Swift \(question.feedback.explanation)"
+                let sentence = question.feedback.sentence(for: question.category)
+                if sentence != Self.inTheGlossarysWords(card.explanation) {
+                    differ.append("\(label): explanation\n  Swift \(sentence)"
                                   + "\n  JS    \(card.explanation)")
                 }
             }

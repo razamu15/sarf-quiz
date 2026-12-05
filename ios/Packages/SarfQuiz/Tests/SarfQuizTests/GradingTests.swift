@@ -71,8 +71,8 @@ private func bothParticiples(by selectionRule: SelectionRule) throws -> Question
             AnswerOption(key: .derivedNounType(.ismFail), wordSpec: nil, isCorrect: true, governingParticle: nil),
             AnswerOption(key: .derivedNounType(.ismMaful), wordSpec: nil, isCorrect: true, governingParticle: nil),
         ]),
-        feedback: Feedback(readings: ["one who derives", "that which is derived"],
-                           explanation: "مُشْتَقّ is the اسْم فَاعِل and the اسْم مَفْعُول of اِشْتَقَّ يَشْتَقُّ."))
+        feedback: Feedback(readings: ["one who derives", "that which is derived"], word: "مُشْتَقّ",
+                           citation: "اِشْتَقَّ يَشْتَقُّ", facts: [.formVIII, .ismFail, .ismMaful], notes: []))
 }
 
 /// يُكْتَبُ, which Form I and Form IV spell alike, so its one-pick Form row
@@ -99,7 +99,8 @@ private func yuktabuCard() throws -> Question {
         ]),
         feedback: Feedback(readings: ["he is being written / will be written",
                                       "he is being dictated to / will be dictated to"],
-                           explanation: "يُكْتَبُ — Form I · فِعْل مُضَارِع · مَجْهُول · مَرْفُوع · هُوَ, from كَتَبَ يَكْتُبُ."))
+                           word: "يُكْتَبُ", citation: "كَتَبَ يَكْتُبُ",
+                           facts: [.formI, .present, .majhul, .marfu, .doer("هُوَ", "he")], notes: []))
 }
 
 @Suite("Grading picks")

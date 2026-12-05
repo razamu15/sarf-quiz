@@ -27,6 +27,7 @@ final class MoreWordingTests {
     /// Sentence case, never spaced capitals.
     @Test func theSectionLabelsAreInSentenceCase() {
         #expect(MoreCopy.studySection == "Study")
+        #expect(MoreCopy.fullTableSection == "Full table")
         #expect(MoreCopy.yourDataSection == "Your data")
         #expect(MoreCopy.aboutSection == "About")
     }
@@ -67,19 +68,20 @@ final class MoreWordingTests {
 
     /// Each segment is one option, labelled as the setting labels it.
     @Test func aRowsSegmentsAreItsOptions() throws {
-        let appearance = try #require(model.settingRows.first)
+        let appearance = try #require(model.settingRows(in: .study).first)
         #expect(appearance.segments.map(\.value) == appearance.options)
         #expect(appearance.segments.map(\.english) == ["System", "Paper", "Night"])
 
-        let length = try #require(model.settingRows.first { $0.id == .defaultQuizLength })
+        let length = try #require(model.settingRows(in: .study).first { $0.id == .defaultQuizLength })
         #expect(length.segments.map(\.value) == length.options)
         #expect(length.segments.map(\.english) == ["5", "15", "∞"])
     }
 
     /// No row offers a segment it switches off ("Soon"), and none has Arabic.
     @Test func noRowHasASegmentSwitchedOff() {
-        #expect(!model.settingRows.isEmpty)
-        for row in model.settingRows {
+        let rows = [SettingSection.study, .fullTable].flatMap { model.settingRows(in: $0) }
+        #expect(!rows.isEmpty)
+        for row in rows {
             #expect(row.segments.allSatisfy { $0.isEnabled }, "\(row.id)")
             #expect(row.segments.allSatisfy { $0.arabic == nil }, "\(row.id)")
         }

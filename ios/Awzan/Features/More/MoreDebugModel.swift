@@ -19,11 +19,11 @@ import SarfQuiz
 struct MoreDebugModel {
     let settings: Settings
 
-    /// One row per `dev` setting, in the order the settings table lists them.
+    /// One row per developer-section setting, in the order the settings table lists them.
     ///
     /// Used by: the debug page, one lever row each; MoreDebugModelTests.
     var leverRows: [MoreModel.SettingRow] {
-        MoreModel.SettingRow.rows(for: .dev, in: settings)
+        MoreModel.SettingRow.rows(in: .developer, of: settings)
     }
 
     /// Saves a lever's new value. A verb lever changes what can be drilled at

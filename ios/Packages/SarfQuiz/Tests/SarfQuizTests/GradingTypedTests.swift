@@ -12,7 +12,7 @@ private let answeredAt = Date(timeIntervalSince1970: 1_793_784_600)   // 2026-11
 /// Used by: everyWordToWrite below.
 private func writing(_ word: String, _ wordSpec: WordSpec, gloss: String) -> Question {
     Question(category: .produce, wordSpec: wordSpec, prompt: .spec(gloss: gloss),
-             response: .typed(acceptedWord: word), feedback: Feedback(readings: [], explanation: word))
+             response: .typed(acceptedWord: word), feedback: Feedback(readings: [], word: word, citation: "نَصَرَ يَنْصُرُ", facts: [], notes: []))
 }
 
 /// A write-the-word question for every word نصر, ءكل and مدد make, in every

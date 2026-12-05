@@ -106,6 +106,18 @@ struct QuizCopyTests {
         #expect(QuizCopy.seeResults == "See results")
     }
 
+    /// The headline says which verb the word is from, and its form when it has one.
+    @Test func theSourceLine() {
+        #expect(QuizCopy.sourceLine(citation: "نَصَرَ يَنْصُرُ", formName: "Form I") == "from نَصَرَ يَنْصُرُ · Form I")
+        #expect(QuizCopy.sourceLine(citation: "نَصَرَ يَنْصُرُ", formName: nil) == "from نَصَرَ يَنْصُرُ")
+    }
+
+    /// A Form I verb's bāb is named by a verb that has its vowels.
+    @Test func theBabNote() {
+        #expect(QuizCopy.itFollows(babVerb: "نَصَرَ يَنْصُرُ", vowels: "fatḥa / ḍamma")
+                == "It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.")
+    }
+
     /// The sheet's handle is a button VoiceOver names for what it does.
     @Test func theHandlesNames() {
         #expect(QuizCopy.showTheExplanation == "Show the explanation")

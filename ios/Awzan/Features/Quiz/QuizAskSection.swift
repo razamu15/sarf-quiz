@@ -1,31 +1,23 @@
-// The question in one sentence under the prompt card, and how to answer it.
+// The question in one sentence, as a heading above the prompt card.
 
 import SwiftUI
 
-/// The ask, as a headline under the card, and its hint on a quieter line under it.
+/// The ask, as a left-aligned heading above the card.
 ///
 ///     Parse this word
-///     Answer every row.
 ///
-/// Used by: the Quiz screen, until the question is answered.
+/// Used by: the Quiz screen, until the question is answered; HistoryQuestionContent.
 struct QuizAskSection: View {
-    let ask: QuizModel.Ask
+    let sentence: String
 
     var body: some View {
-        VStack(spacing: 0) {
-            Text(ask.sentence)
-                .typeStyle(.headline)
-                .foregroundStyle(Midad.ink)
-            if let hint = ask.hint {
-                // CHOICE: `caption` (12/16), the nearest style; the design sets the hint at 13/18.
-                Text(hint)
-                    .typeStyle(.caption)
-                    .foregroundStyle(Midad.inkMuted)
-            }
-        }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+        // CHOICE: `screenTitle` (serif 30/36, weight 500), the nearest style; the design sets the
+        // heading at serif 24/30, weight 500.
+        Text(sentence)
+            .typeStyle(.screenTitle)
+            .foregroundStyle(Midad.ink)
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
     }
 }

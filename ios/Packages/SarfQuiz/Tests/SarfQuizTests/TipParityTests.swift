@@ -231,7 +231,7 @@ struct TipParityTests {
         return Self.answer(question, .parse(rows: judgements), judgements.allSatisfy(\.isCorrect))
     }
 
-    private static let feedback = Feedback(readings: [], explanation: notReadByTips)
+    private static let feedback = Feedback(readings: [], word: notReadByTips, citation: notReadByTips, facts: [], notes: [])
 
     /// Used by: the rebuilds above.
     private static func answer(_ question: Question, _ given: GivenAnswer, _ isCorrect: Bool) -> Answer {

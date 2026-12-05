@@ -15,7 +15,18 @@ import SwiftUI
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,
-            explanation: "تَنْصُرُ is فِعْل مُضَارِع مَعْلُوم مَرْفُوع, Form I, from نَصَرَ يَنْصُرُ — and it serves هِيَ and أَنْتَ alike. One written form, two pronouns.",
+            facts: AnswerSheetFacts(
+                word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I",
+                line: [
+                    AnswerSheetFact(arabic: "مُضَارِع", english: "present"),
+                    AnswerSheetFact(arabic: "مَعْرُوف", english: "maʿrūf"),
+                    AnswerSheetFact(arabic: "مَرْفُوع", english: "marfūʿ"),
+                    AnswerSheetFact(arabic: "هِيَ", english: "she"),
+                ],
+                notes: [
+                    "It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.",
+                    "One written form, several readings: who the doer can be.",
+                ]),
             tips: [
                 "The تـ prefix serves both هِيَ and أَنْتَ — only context separates them.",
                 "Every muḍāriʿ opens with one of أ ن ي ت, remembered as one word: أَنَيْتُ.",
@@ -34,7 +45,12 @@ import SwiftUI
             fullTable: AnswerSheetButton("Full table") {},
             diff: AnswerDiff(typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ", expectedLabel: "Correct",
                              divergeAt: 3, note: "It diverges at letter 4."),
-            explanation: "يَظْهَرُ is فِعْل مُضَارِع مَرْفُوع, Form I, from ظَهَرَ يَظْهَرُ.",
+            facts: AnswerSheetFacts(
+                word: "يَظْهَرُ", source: "from ظَهَرَ يَظْهَرُ · Form I",
+                line: [
+                    AnswerSheetFact(arabic: nil, english: "to appear"),
+                ],
+                notes: []),
             tips: [],
             continueButton: AnswerSheetButton("See results") {},
             height: Self.tall,
@@ -49,7 +65,10 @@ import SwiftUI
             readings: [],
             fullTable: nil,
             diff: nil,
-            explanation: "مُسْتَمِدّ is the اسْم فَاعِل of اِسْتَمَدَّ, Form X.",
+            facts: AnswerSheetFacts(
+                word: "مُسْتَمِدّ", source: "from اِسْتَمَدَّ يَسْتَمِدُّ · Form X",
+                line: [AnswerSheetFact(arabic: "اسْم فَاعِل", english: "doer noun")],
+                notes: []),
             tips: [],
             continueButton: AnswerSheetButton("Continue") {},
             height: .short(open: AnswerSheetButton("Show the explanation") {}),

@@ -25,6 +25,9 @@ title on the left, current value or a one-line description beneath, chevron or c
 | **Study** | **Appearance** | System · Paper · Night | Default **System**. The app follows the system appearance; Paper = `midad`, Night = `midad-night` (D-58). |
 | | **Default quiz length** | 5 · 10 · 20 · ∞ | Default **10**. Seeds Practice's length control; a choice made in Practice is per-session and does not write back. |
 | | **Arabic text size** | *see Q-15* | Prototype default `large`, currently a read-only row. |
+| **Full table** 🔒 D98 | **Person labels** | Right · Left · Off | Default **Right**. Where the Full table's person labels stand. |
+| | **Label language** | Both · English · Arabic | Default **Both** (غَائِب over 3rd). |
+| | **Gender** | m / f · Colour · Stripe · None | Default **m / f**. How each row's gender shows. |
 | **Your data** | **Delete my history** | destructive row, its title in Midād's sign red (owner, 2026-11-11) | Subtitle: **"N answers stored on this device"**, or **"Nothing stored yet"**. |
 | **About** | **Privacy policy** | link | Required by the App Store. |
 | | **Licences** | link | The bundled fonts are **SIL OFL** — the licence text has to ship with them (D-59). |
@@ -50,7 +53,7 @@ Deletion is **local**: nothing is synced in v1 (D-52), so there is no remote cop
 
 ## Settings mechanics
 
-- One `Settings` object, one read path, **audience declared on each entry** (D-03): *user* rows are what this screen renders; *dev* rows are levers. A read is audience-blind — `settings.compareCharts` is the same call either way.
+- One `Settings` object, one read path, **audience and section declared on each entry** (D-03, D98): *user* rows are what this screen renders; *dev* rows are levers. A read is audience-blind — `settings.compareCharts` is the same call either way.
 - **`detailedStats` gates screens, never storage** — the history writer must not be able to read any flag (D-51).
 - The two **content** flags (`mahmuzVerbs`, `lafifVerbs`) feed **`availableTypes()`** — "is this verb type playable" has **one owner**; they are not a second check beside it.
 - Persisted on device (`UserDefaults`); only values that differ from the default need be stored, and an id no longer in the spec must not linger as a phantom setting.

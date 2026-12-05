@@ -176,7 +176,7 @@ extension ParseAxisRule {
 ///     تَكَاتَبُوا, past, in a pool of the past and the command   →   they (m, 3+), you (m, 3+)
 ///
 /// Used by: row(for:in:using:), for the doer, Gender, Person and Number rows;
-/// the parse card's explanation (whether the readings differ in gender or number).
+/// the parse card's several-readings note (whether the readings differ in gender or number).
 func readingSlots(of drawn: DrawnWord, in pool: WordPool) -> [PronounSlot] {
     let spec = drawn.conjugationSpec
     var slots = spec.tense.slots.filter { pool.conjugation.conjugate(spec, slot: $0) == drawn.word }

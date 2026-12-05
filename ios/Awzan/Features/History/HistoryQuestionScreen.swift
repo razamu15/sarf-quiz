@@ -7,7 +7,7 @@ import SwiftUI
 /// the model decides; this scrolls the content and holds the open peek.
 ///
 ///     Question 3
-///     (the card, the ask, the graded answers, the verdict, the explanation)
+///     (the card, the ask, the graded answers, the verdict, the facts)
 ///
 /// Used by: HistorySessionScreen's destination, for a question's row.
 struct HistoryQuestionScreen: View {
@@ -39,6 +39,8 @@ struct HistoryQuestionScreen: View {
             if let peek {
                 FullTablePeek(citation: peek.citation, chartLabel: peek.chartLabel, layout: peek.layout,
                               cells: peek.cells, columnHeads: QuizCopy.peekColumnHeads,
+                              rowHeads: QuizCopy.peekRowHeads,
+                              labelling: fullTables.labelling,
                               backLabel: QuizCopy.backToTheQuestion) { self.peek = nil }
             }
         }

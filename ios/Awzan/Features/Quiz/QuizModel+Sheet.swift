@@ -20,7 +20,7 @@ extension QuizModel {
             readings: question.feedback.readings.map(QuizCopy.quotedReading),
             fullTable: Self.fullTableChart(of: question),
             typedMiss: Self.typedMiss(in: answer),
-            explanation: question.feedback.explanation,
+            facts: Self.answerSheetFacts(of: question.feedback),
             tips: Tip.shown(for: answer).map(QuizCopy.tipLine),
             continueStep: run.hasNext ? .nextQuestion : .seeResults)
     }

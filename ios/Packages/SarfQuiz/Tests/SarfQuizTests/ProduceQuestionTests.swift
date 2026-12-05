@@ -61,7 +61,7 @@ struct ProduceQuestionTests {
     // MARK: Three questions, written out
 
     /// تَنْصُرُ: the card's gloss, the engine's word as the one answer, and the
-    /// sheet's reading and sentence.
+    /// sheet's reading, facts and notes.
     @Test func theQuestionAboutTansuru() throws {
         let drawn = try drawn("نصر", .i, .mudari, .malum, .raf, .p3fs)
         let root = try #require(lexicon.root(forKey: "نصر"))
@@ -70,8 +70,8 @@ struct ProduceQuestionTests {
             wordSpec: WordSpec(root: root, form: .i, position: .chartCell(shape: .mudariMalumRaf, slot: .p3fs)),
             prompt: .spec(gloss: "to help"),
             response: .typed(acceptedWord: "تَنْصُرُ"),
-            feedback: Feedback(readings: ["she helps / will help"],
-                               explanation: #"تَنْصُرُ — نَصَرَ يَنْصُرُ, "to help"."#)))
+            feedback: Feedback(readings: ["she helps / will help"], word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
+                               facts: [.formI, .meaning("to help")], notes: [])))
     }
 
     /// يَنْصُرَ is read through its particle, but the word to write is the bare
@@ -80,13 +80,14 @@ struct ProduceQuestionTests {
         let drawn = try drawn("نصر", .i, .mudari, .malum, .nasb, .p3ms)
         let question = produceQuestion(about: drawn, in: pool(everyChart))
         #expect(question.response == .typed(acceptedWord: "يَنْصُرَ"))
-        #expect(question.feedback == Feedback(readings: ["he will not help"],
-                                              explanation: #"يَنْصُرَ — نَصَرَ يَنْصُرُ, "to help"."#))
+        #expect(question.feedback == Feedback(readings: ["he will not help"], word: "يَنْصُرَ",
+                                              citation: "نَصَرَ يَنْصُرُ", facts: [.formI, .meaning("to help")],
+                                              notes: []))
     }
 
     /// A verb with no English parts has no reading, so the sheet lists none,
     /// never an empty one. No lexicon verb lacks them, so this نصر is built here.
-    /// Its sentence is from produce.js; its empty readings are EnglishVerb's, not the JS's.
+    /// Its facts are from produce.js; its empty readings are EnglishVerb's, not the JS's.
     @Test func aWordWithNoEnglishReadingHasNoneOnTheSheet() throws {
         let nasr = try #require(lexicon.root(forKey: "نصر"))
         let formI = try #require(nasr.forms[.i])
@@ -98,8 +99,8 @@ struct ProduceQuestionTests {
         try #require(MeaningService.verbMeaning(spec, slot: .p3fs) == nil, "نصر I without English still has a reading")
         let question = produceQuestion(about: DrawnWord(conjugationSpec: spec, slot: .p3fs, word: word),
                                        in: pool(firstOpen))
-        #expect(question.feedback == Feedback(readings: [],
-                                              explanation: #"تَنْصُرُ — نَصَرَ يَنْصُرُ, "to help"."#))
+        #expect(question.feedback == Feedback(readings: [], word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
+                                              facts: [.formI, .meaning("to help")], notes: []))
     }
 
     // MARK: The entry
@@ -166,7 +167,9 @@ struct ProduceQuestionTests {
                 let citation = try #require(conjugation.citation(spec.root, form: spec.form))
                 let question = produceQuestion(about: drawn, in: pool)
                 #expect(question.prompt == .spec(gloss: gloss))
-                #expect(question.feedback.explanation == "\(drawn.word) — \(citation), \"\(gloss)\".")
+                expectFeedback(question.feedback, word: drawn.word, citation: citation,
+                               facts: [FeedbackFact(.form, arabic: spec.form.fullName.arabic, english: spec.form.name),
+                                       .meaning(gloss)])
             }
         }
     }

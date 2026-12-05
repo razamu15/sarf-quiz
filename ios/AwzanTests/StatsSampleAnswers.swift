@@ -28,7 +28,8 @@ enum StatsSampleAnswers {
             wordSpec: try openedVII(),
             prompt: .word(text: "اِنْفَتَحَ", gloss: "to be opened"),
             response: .parse(rows: [AxisRow(axis: .form, selectionRule: .one, options: options)]),
-            feedback: Feedback(readings: ["it was opened"], explanation: "اِنْفَتَحَ — Form VII."))
+            feedback: Feedback(readings: ["it was opened"], word: "اِنْفَتَحَ", citation: "اِنْفَتَحَ يَنْفَتِحُ",
+                               facts: [.formVII], notes: []))
         let isCorrect = picked == .vii
         return Answer(question: question,
                       given: .parse(rows: [AxisJudgement(axis: .form, picked: [.form(picked)], isCorrect: isCorrect)]),

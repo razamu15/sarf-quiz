@@ -64,7 +64,7 @@ func fromMeaningQuestion(about drawn: DrawnWord, in pool: WordPool,
     guard let citation = pool.conjugation.citation(spec.root, form: spec.form) else {
         preconditionFailure("\(spec.root.key) in \(spec.form.name) has a word but no citation")
     }
-    // A governed muḍāriʿ is named through its particle, so the sentence shows
+    // A governed muḍāriʿ is named through its particle, so the sheet shows
     // why the ending is what it is.
     // CHOICE: the particle that forces the mood, behind the marfūʿ check, though
     // no particle forces the marfūʿ.
@@ -73,24 +73,24 @@ func fromMeaningQuestion(about drawn: DrawnWord, in pool: WordPool,
     } else {
         nil
     }
-    // CHOICE: the tense reads as فِعْل and the glossary's tense name (فِعْل مُضَارِع);
-    // the voice, mood and pronoun are the glossary's own Arabic, so maʿlūm reads
-    // مَعْرُوف, as every chip does.
-    var explanation = "\(drawn.word) — \"\(answerMeaning)\": فِعْل \(spec.tense.term.arabic) \(spec.voice.term.arabic)"
+    // CHOICE: the tense, voice, mood and pronoun are the glossary's own, so
+    // maʿlūm reads مَعْرُوف, as every chip does.
+    var facts = [FeedbackFact(form: spec.form), FeedbackFact(tense: spec.tense), FeedbackFact(voice: spec.voice)]
     if let mood = spec.mood {
-        explanation += " \(mood.term.arabic)"
+        facts.append(FeedbackFact(irabState: IrabState(mood)))
     }
-    explanation += ", \(drawn.slot.term.arabic) (\(drawn.slot.term.english))"
+    facts.append(FeedbackFact(doer: drawn.slot))
+    var notes: [String] = []
     if let particle {
         let phrase = MeaningService.verbPhrase(spec, word: drawn.word)
-        explanation += ", as in \(phrase) — \(particle.arabic) \(particle.effect)"
+        notes.append("As in \(phrase) — \(particle.arabic) \(particle.effect).")
     }
-    explanation += ". From \(citation)."
 
     return Question(
         category: .fromMeaning,
         wordSpec: drawn.wordSpec,
         prompt: .meaning(reading: answerMeaning),
         response: singleCorrect(rightOption, among: wrongOptions, using: &random),
-        feedback: Feedback(readings: [answerMeaning], explanation: explanation))
+        feedback: Feedback(readings: [answerMeaning], word: drawn.word, citation: citation,
+                           facts: facts, notes: notes))
 }
