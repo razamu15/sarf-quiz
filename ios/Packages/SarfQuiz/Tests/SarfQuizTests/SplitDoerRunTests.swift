@@ -98,13 +98,15 @@ struct SplitDoerRunTests {
         #expect(cover.run.doerQuestionStyle == .genderPersonNumber)
     }
 
-    /// A miss on Gender is a wrong verdict in its own category, and no tip follows it.
+    /// A miss on Gender is a wrong verdict in its own category. The card is فَتَحْتُ, answered masculine alone,
+    /// and أَنَا carries no sign of gender, so no tip follows it.
     @Test func aMissOnGenderCountsAsGenderAndShowsNoTip() throws {
         let pool = try Samples.pool(Samples.firstOpen)
         let run = try #require(starter().start(drawingFrom: pool, as: .custom, doerQuestionStyle: .genderPersonNumber))
         try missGender(run)
         let answer = try #require(run.currentAnswer)
+        #expect(answer.question.prompt == .word(text: "فَتَحْتُ", gloss: "to open"))
         #expect(answer.verdicts.filter { !$0.isCorrect }.map(\.category) == [.gender])
-        #expect(Tip.shown(for: answer).isEmpty)
+        #expect(Tip.forEachMissedRow(of: answer).isEmpty)
     }
 }
