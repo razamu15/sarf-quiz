@@ -1,0 +1,41 @@
+// The Number row's tips on real words, read through the public lookup.
+
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+@Suite("Number tips")
+struct NumberTipsTests {
+    private let cards: DoerTipCards
+
+    init() throws {
+        cards = try DoerTipCards(asking: .genderPersonNumber)
+    }
+
+    /// يَكْتُبَانِ with plural picked gets the dual ending.
+    @Test func aDual() throws {
+        let card = try cards.card("كتب", .i, .mudari, .raf, .p3md)
+        #expect(try cards.tip(card, .number, picking: [.grammaticalNumber(.plural)]) == .numberDualInMudari)
+    }
+
+    /// يَكْتُبْنَ, nūn al-niswa, with singular picked gets the plural endings.
+    @Test func nunAlNiswa() throws {
+        let card = try cards.card("كتب", .i, .mudari, .raf, .p3fp)
+        #expect(try cards.tip(card, .number, picking: [.grammaticalNumber(.singular)]) == .numberPluralInMudari)
+    }
+
+    /// تَرْمِينَ is أَنْتِ and أَنْتُنَّ, so singular and plural; plural alone
+    /// gets the singular's endings.
+    @Test func tarmina() throws {
+        let card = try cards.card("رمي", .i, .mudari, .raf, .p2fp)
+        #expect(cards.word(of: card) == "تَرْمِينَ")
+        #expect(try cards.rightKeys(of: card, .number) == [.grammaticalNumber(.singular), .grammaticalNumber(.plural)])
+        #expect(try cards.tip(card, .number, picking: [.grammaticalNumber(.plural)]) == .numberSingularInMudari)
+    }
+
+    /// تَدْعُونَ is أَنْتُمْ and أَنْتُنَّ, both plural; singular gets the plural endings.
+    @Test func taduna() throws {
+        let card = try cards.card("دعو", .i, .mudari, .raf, .p2mp)
+        #expect(try cards.tip(card, .number, picking: [.grammaticalNumber(.singular)]) == .numberPluralInMudari)
+    }
+}
