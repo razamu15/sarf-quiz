@@ -35,7 +35,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-// FUTURE FIX, one seeded random: dump-tips.mjs has the same mulberry32; the
+// FUTURE FIX, one seeded random: dump-parse-questions.mjs and
+// dump-derived-questions.mjs have the same mulberry32; the
 // dumps that seed Math.random should share one copy.
 /**
  * A seeded stand-in for Math.random (mulberry32), installed before the quiz

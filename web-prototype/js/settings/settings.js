@@ -38,7 +38,7 @@ const KEY = 'sarf.settings.v1';
 export const SETTINGS_SPEC = [
   { id: 'aiExplain', audience: 'dev', default: false,
     label: 'AI explanations',
-    note: 'product-spec later-versions.md § AI Explain — later version; recognition tips fill the slot in v1' },
+    note: 'product-spec later-versions.md § AI Explain — later version; the iOS app\'s recognition tips fill the slot in v1' },
   { id: 'detailedStats', audience: 'dev', default: false,
     label: 'Detailed stats',
     note: 'gates the SCREENS only — history storage is unconditional' },

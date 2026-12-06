@@ -17,7 +17,7 @@
 // type 1 run backwards, and which side the word sits on is the domain fact.
 //
 // Called by: every question builder (through question.js), history/store.js
-// (which spreads it into the flat query index), and tipsFor().
+// (which spreads it into the flat query index).
 
 import { babOf } from '../lexicon/root.js';
 

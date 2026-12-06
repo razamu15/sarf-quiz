@@ -59,8 +59,7 @@ const PICK_JUDGES = {
  * One axis row of a parse card, judged. 🔒 D-77.
  *
  * The shape is deliberately the same `{given, expected, correct}` an Answer
- * has, so tipsFor()'s helpers — wanted(), picked(), confused() — and every
- * tip's `when` clause work on a part without a single content change.
+ * has, so Results and history read a part the same way they read an Answer.
  */
 const judgeRow = (row, picked) => {
   const judge = PICK_JUDGES[row.select];
@@ -124,7 +123,7 @@ export function grade(question, given) {
       divergeAt: null,
       parts: null,
       // Not about one axis: this judgement is the whole card. An explicit
-      // absence, so tipsFor() can read the category off the judgement rather
+      // absence, so Results can read the category off the judgement rather
       // than infer which kind of thing it was handed.
       axis: null,
     };

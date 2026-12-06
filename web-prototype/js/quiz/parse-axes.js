@@ -263,5 +263,5 @@ export const PARSE_AXES = [
 /** The axis ids, in card order. The vocabulary history rows are keyed by. */
 export const PARSE_AXIS_IDS = PARSE_AXES.map((a) => a.id);
 
-/** One axis by id — for the screen, and for tipsFor's category check. */
+/** One axis by id — for the screen and the smoke test. */
 export const axisById = (id) => PARSE_AXES.find((a) => a.id === id) ?? null;
