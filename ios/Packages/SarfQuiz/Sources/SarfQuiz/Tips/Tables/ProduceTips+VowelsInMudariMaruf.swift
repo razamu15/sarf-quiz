@@ -1,0 +1,148 @@
+// The Write the word grid for the vowels inside a maʿrūf muḍāriʿ: one cell for every form and verb type.
+
+import SarfCore
+
+// CHOICE: a dictionary written out in full, not a switch, so the grid reads as the
+// table it is; a missing cell compiles, and the cell check fails on it.
+extension ProduceTips {
+    /// The letters of a maʿrūf muḍāriʿ typed right and a vowel before the end wrong: the
+    /// cell for each form and verb type, in every pronoun and mood. Form IX and
+    /// the two lafīf types have no words, so their cells are none.
+    ///
+    ///     يُكْتِبُ typed for يَكْتُبُ      Form I · sālim      produceMudariFormIVowels
+    ///     يَقِيلُ typed for يُقِيلُ        Form IV · ajwaf     produceMudariPrefixVowel
+    ///
+    /// Used by: cell(for:); ProduceTipGridTests and ProduceTipReport.
+    static let vowelsInMudariMaruf: [VerbForm: [VerbType: TipCell]] = [
+        .i: [
+            .salim:        .tip(.produceMudariFormIVowels),
+            .mahmuz:       .noTip,
+            .mudaaf:       .tip(.produceMudariPrefixVowel),
+            .mithalWaw:    .tip(.produceMudariFormIVowels),
+            .mithalYa:     .tip(.produceMudariFormIVowels),
+            .ajwafWaw:     .tip(.produceMudariPrefixVowel),
+            .ajwafYa:      .tip(.produceMudariPrefixVowel),
+            .naqisWaw:     .tip(.produceMudariPrefixVowel),
+            .naqisYa:      .tip(.produceMudariPrefixVowel),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .ii: [
+            .salim:        .tip(.produceMudariFormsIIToIVVowels),
+            .mahmuz:       .tip(.produceMudariFormsIIToIVVowels),
+            .mudaaf:       .tip(.produceMudariFormsIIToIVVowels),
+            .mithalWaw:    .tip(.produceMudariFormsIIToIVVowels),
+            .mithalYa:     .tip(.produceMudariFormsIIToIVVowels),
+            .ajwafWaw:     .tip(.produceMudariFormsIIToIVVowels),
+            .ajwafYa:      .tip(.produceMudariFormsIIToIVVowels),
+            .naqisWaw:     .tip(.produceMudariPrefixVowel),
+            .naqisYa:      .tip(.produceMudariPrefixVowel),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .iii: [
+            .salim:        .tip(.produceMudariFormsIIToIVVowels),
+            .mahmuz:       .tip(.produceMudariFormsIIToIVVowels),
+            .mudaaf:       .tip(.produceMudariPrefixVowel),
+            .mithalWaw:    .tip(.produceMudariFormsIIToIVVowels),
+            .mithalYa:     .tip(.produceMudariFormsIIToIVVowels),
+            .ajwafWaw:     .tip(.produceMudariFormsIIToIVVowels),
+            .ajwafYa:      .tip(.produceMudariFormsIIToIVVowels),
+            .naqisWaw:     .tip(.produceMudariPrefixVowel),
+            .naqisYa:      .tip(.produceMudariPrefixVowel),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .iv: [
+            .salim:        .tip(.produceMudariFormsIIToIVVowels),
+            .mahmuz:       .tip(.produceMudariFormsIIToIVVowels),
+            .mudaaf:       .tip(.produceMudariFormsIIToIVVowels),
+            .mithalWaw:    .tip(.produceMudariFormsIIToIVVowels),
+            .mithalYa:     .tip(.produceMudariFormsIIToIVVowels),
+            .ajwafWaw:     .tip(.produceMudariPrefixVowel),
+            .ajwafYa:      .tip(.produceMudariPrefixVowel),
+            .naqisWaw:     .tip(.produceMudariPrefixVowel),
+            .naqisYa:      .tip(.produceMudariPrefixVowel),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .v: [
+            .salim:        .tip(.produceMudariFormsVAndVIVowels),
+            .mahmuz:       .tip(.produceMudariFormsVAndVIVowels),
+            .mudaaf:       .tip(.produceMudariFormsVAndVIVowels),
+            .mithalWaw:    .tip(.produceMudariFormsVAndVIVowels),
+            .mithalYa:     .tip(.produceMudariFormsVAndVIVowels),
+            .ajwafWaw:     .tip(.produceMudariFormsVAndVIVowels),
+            .ajwafYa:      .tip(.produceMudariFormsVAndVIVowels),
+            .naqisWaw:     .tip(.produceMudariPrefixVowel),
+            .naqisYa:      .tip(.produceMudariPrefixVowel),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .vi: [
+            .salim:        .tip(.produceMudariFormsVAndVIVowels),
+            .mahmuz:       .tip(.produceMudariFormsVAndVIVowels),
+            .mudaaf:       .tip(.produceMudariPrefixVowel),
+            .mithalWaw:    .tip(.produceMudariFormsVAndVIVowels),
+            .mithalYa:     .tip(.produceMudariFormsVAndVIVowels),
+            .ajwafWaw:     .tip(.produceMudariFormsVAndVIVowels),
+            .ajwafYa:      .tip(.produceMudariFormsVAndVIVowels),
+            .naqisWaw:     .tip(.produceMudariPrefixVowel),
+            .naqisYa:      .tip(.produceMudariPrefixVowel),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .vii: [
+            .salim:        .tip(.produceMudariFormsVIIToXVowels),
+            .mahmuz:       .noTip,
+            .mudaaf:       .tip(.produceMudariPrefixVowel),
+            .mithalWaw:    .noTip,
+            .mithalYa:     .noTip,
+            .ajwafWaw:     .tip(.produceMudariPrefixVowel),
+            .ajwafYa:      .tip(.produceMudariPrefixVowel),
+            .naqisWaw:     .tip(.produceMudariPrefixVowel),
+            .naqisYa:      .tip(.produceMudariPrefixVowel),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .viii: [
+            .salim:        .tip(.produceMudariFormsVIIToXVowels),
+            .mahmuz:       .tip(.produceMudariFormsVIIToXVowels),
+            .mudaaf:       .tip(.produceMudariPrefixVowel),
+            .mithalWaw:    .tip(.produceMudariFormsVIIToXVowels),
+            .mithalYa:     .noTip,
+            .ajwafWaw:     .noTip,
+            .ajwafYa:      .tip(.produceMudariPrefixVowel),
+            .naqisWaw:     .tip(.produceMudariPrefixVowel),
+            .naqisYa:      .tip(.produceMudariPrefixVowel),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .ix: [
+            .salim:        .noTip,
+            .mahmuz:       .noTip,
+            .mudaaf:       .noTip,
+            .mithalWaw:    .noTip,
+            .mithalYa:     .noTip,
+            .ajwafWaw:     .noTip,
+            .ajwafYa:      .noTip,
+            .naqisWaw:     .noTip,
+            .naqisYa:      .noTip,
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .x: [
+            .salim:        .tip(.produceMudariFormsVIIToXVowels),
+            .mahmuz:       .tip(.produceMudariFormsVIIToXVowels),
+            .mudaaf:       .tip(.produceMudariFormsVIIToXVowels),
+            .mithalWaw:    .tip(.produceMudariFormsVIIToXVowels),
+            .mithalYa:     .tip(.produceMudariFormsVIIToXVowels),
+            .ajwafWaw:     .tip(.produceMudariPrefixVowel),
+            .ajwafYa:      .tip(.produceMudariPrefixVowel),
+            .naqisWaw:     .tip(.produceMudariPrefixVowel),
+            .naqisYa:      .tip(.produceMudariPrefixVowel),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+    ]
+}
