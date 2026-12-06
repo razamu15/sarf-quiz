@@ -34,6 +34,7 @@ extension Tip {
 ///     لَمْ يَكْتُبْ picked for 'he will not write'      fromMeaningWillNotIsLan
 ///     يَكْتُبُ picked for 'he wrote'                   fromMeaningPastOrPresent
 ///     كُتِبَ picked for 'he wrote'                     VoiceTips: mixedUpInMadi[.i][.salim]
+///     لَنْ يَكْتُبَ picked for 'he writes'             fromMeaningWillNotIsLan
 ///     كَتَبَتْ picked for 'he wrote'                   none
 ///
 /// Used by: Tip.cell(for:).
@@ -52,8 +53,9 @@ enum FromMeaningTips {
         if wantedShape.mood == .nasb && pickedShape.mood != .nasb { return .tip(.fromMeaningWillNotIsLan) }
         // 'Did not' answered without لَمْ.
         if wantedShape.mood == .jazm && pickedShape.mood != .jazm { return .tip(.fromMeaningDidNotIsLam) }
-        // لَنْ or لَمْ picked for a meaning with no 'not': no tip is worded for it.
-        if pickedShape.mood == .nasb || pickedShape.mood == .jazm { return .noTip }
+        // لَنْ or لَمْ picked for a meaning with no 'not': the tip says what that particle means.
+        if pickedShape.mood == .nasb { return .tip(.fromMeaningWillNotIsLan) }
+        if pickedShape.mood == .jazm { return .tip(.fromMeaningDidNotIsLam) }
         if wantedShape.tense != pickedShape.tense {
             // A command wanted or picked.
             if wantedShape.tense == .amr || pickedShape.tense == .amr { return .tip(.fromMeaningCommandIsAmr) }
