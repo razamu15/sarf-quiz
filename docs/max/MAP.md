@@ -202,12 +202,63 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 **Tips/**
 
-- `Confusion.swift` · 75 — One wrong verdict as the tips read it: what was given, against what was wanted.
-- `PastVoiceSigns.swift` · 60 — How a past word's two voices are told apart: the signs the voice tips name.
-- `Tip+All.swift` · 314 — The recognition tips, one row each: the category, the trigger, and the rule in English with its Arabic example.
-- `Tip+QuestionKinds.swift` · 114 — The tips of the questions that aren't parse cards: the derived nouns, writing the word, the verb from its meaning.
-- `Tip.swift` · 69 — One recognition tip: the rule behind a wrong answer, in a sentence or two, and the confusion it answers.
-- `TipTrigger.swift` · 233 — When a tip is shown: one test of a wrong verdict, held in the table as a value.
+- `Confusion.swift` · 77 — One wrong verdict as the tips read it: what was given, against what was wanted.
+- `MissedRowTip.swift` · 16 — One missed row of an answer with the tip it gets, for the screens to show under the row's name.
+- `Tip+Lookup.swift` · 70 — The tips an answer gets: each missed row looks up its own table, and its cell names a tip or none.
+- `Tip.swift` · 31 — One recognition tip: the rule behind a wrong answer, in a sentence or two, with its Arabic example.
+- `TipCell.swift` · 42 — What one cell of a tip grid holds: a tip, no tip on purpose, or a tip for each pronoun.
+- `TipMistake.swift` · 194 — Which mistake a missed row is, as a row's tip lookup reads it: picks against right keys, on the word asked.
+- `TipsByPronoun.swift` · 41 — A grid cell split by pronoun: the tip, or none, for each of the fourteen.
+
+**Tips/Tables/**
+
+- `DerivedFormTips+IsmFail.swift` · 148 — The Which form it is from grid for an ism fāʿil: one cell for every form it was in and verb type.
+- `DerivedFormTips+IsmMaful.swift` · 148 — The Which form it is from grid for an ism mafʿūl: one cell for every form it was in and verb type.
+- `DerivedFormTips+Masdar.swift` · 148 — The Which form it is from grid for a maṣdar: one cell for every form it was in and verb type.
+- `DerivedFormTips.swift` · 140 — The Which form it is from row's tips, each written once, and the lookup from a form said wrongly to its cell.
+- `DerivedKindTips+MasdarAndParticipleMixedUp.swift` · 148 — The Which derivative it is grid for the maṣdar and a participle mixed up: one cell for every form and verb type.
+- `DerivedKindTips+ParticiplesMixedUp.swift` · 149 — The Which derivative it is grid for the two participles mixed up: one cell for every form and verb type.
+- `DerivedKindTips.swift` · 85 — The Which derivative it is row's tips, each written once, and the lookup from a noun type said wrongly to its cell.
+- `DerivedPickTips.swift` · 31 — The Pick the derivative row's lookup: a wrong word is another form's noun or another noun of the verb, and each reads the row that names its sign.
+- `DoerTips+ItWasInAmr.swift` · 140 — The doer row's grid for an amr: the pronoun it was, by verb type, each cell naming that pronoun's ending.
+- `DoerTips+ItWasInMadi.swift` · 306 — The doer row's grid for a māḍī: the pronoun it was, by verb type, each cell naming that pronoun's ending.
+- `DoerTips+ItWasInMudari.swift` · 328 — The doer row's grid for a muḍāriʿ: the pronoun it was, by verb type, each cell naming that pronoun's prefix and ending.
+- `DoerTips+WrittenTheSame.swift` · 122 — The doer row's written-the-same tips: several pronouns right on one spelling, by verb type and the pronouns that share it.
+- `DoerTips.swift` · 75 — The Who the doer can be row's lookup: the two tips checked before any grid, then the grid of the pronoun it was.
+- `FormTips+WrongFormInAmr.swift` · 149 — The Form grid for the amr: the form it was and its verb type, the cell naming that form's sign.
+- `FormTips+WrongFormInMadi.swift` · 149 — The Form grid for the māḍī: the form it was and its verb type, the cell naming that form's sign.
+- `FormTips+WrongFormInMudari.swift` · 149 — The Form grid for the muḍāriʿ: the form it was and its verb type, the cell naming that form's sign.
+- `FormTips.swift` · 172 — The Form row's tips, each written once, and the lookup from a Form mistake to its cell.
+- `FromMeaningTips.swift` · 68 — The Pick the verb from its meaning row's tips, each written once, and the lookup from the word picked to its cell.
+- `GenderTips.swift` · 174 — The Gender row's tips, each written once, and the lookup from a Gender mistake to the signs of the gender it was.
+- `IrabTips+MabniSaidForAState.swift` · 174 — The Iʿrāb grid for mabnī said for a muḍāriʿ that takes iʿrāb: one cell for each pronoun and verb type.
+- `IrabTips+MansubAndMajzumMixedUp.swift` · 175 — The Iʿrāb grid for manṣūb and majzūm mixed up: one cell for each pronoun that takes iʿrāb and every verb type.
+- `IrabTips+MarfuAndMajzumMixedUp.swift` · 174 — The Iʿrāb grid for marfūʿ and majzūm mixed up: one cell for each pronoun that takes iʿrāb and every verb type.
+- `IrabTips+MarfuAndMansubMixedUp.swift` · 175 — The Iʿrāb grid for marfūʿ and manṣūb mixed up: one cell for each pronoun that takes iʿrāb and every verb type.
+- `IrabTips+NunAlNiswaAnsweredAsAState.swift` · 45 — The Iʿrāb grid for a muḍāriʿ of nūn al-niswa answered as a state: one cell for each of its two pronouns and every verb type.
+- `IrabTips+SeveralRightOnOneEnding.swift` · 176 — The Iʿrāb grid for a word that is several states at once, answered with one left out.
+- `IrabTips.swift` · 164 — The Iʿrāb row's tips, each written once, and the lookup from an Iʿrāb mistake to its cell.
+- `NumberTips.swift` · 117 — The Number row's tips, each written once, and the lookup from a Number mistake to the endings of the number it was.
+- `PersonTips.swift` · 106 — The Person row's tips, each written once, and the lookup from a Person mistake to the signs of the person it was.
+- `ProduceTips+EndingInAmr.swift` · 95 — The Write the word grid for the ending of an amr: one cell for every pronoun and verb type.
+- `ProduceTips+EndingInMadi.swift` · 200 — The Write the word grid for the ending of a māḍī: one cell for every pronoun and verb type.
+- `ProduceTips+EndingInMajzum.swift` · 200 — The Write the word grid for the ending of a majzūm muḍāriʿ: one cell for every pronoun and verb type.
+- `ProduceTips+EndingInMansub.swift` · 200 — The Write the word grid for the ending of a manṣūb muḍāriʿ: one cell for every pronoun and verb type.
+- `ProduceTips+EndingInMarfu.swift` · 200 — The Write the word grid for the ending of a marfūʿ muḍāriʿ: one cell for every pronoun and verb type.
+- `ProduceTips+LettersByForm.swift` · 148 — The Write the word grid for letters typed wrongly: one cell for every form and verb type.
+- `ProduceTips+VowelsInAmr.swift` · 147 — The Write the word grid for the vowels inside an amr: one cell for every form and verb type.
+- `ProduceTips+VowelsInMadiMajhul.swift` · 147 — The Write the word grid for the vowels inside a majhūl māḍī: one cell for every form and verb type.
+- `ProduceTips+VowelsInMadiMaruf.swift` · 148 — The Write the word grid for the vowels inside a maʿrūf māḍī: one cell for every form and verb type.
+- `ProduceTips+VowelsInMudariMajhul.swift` · 147 — The Write the word grid for the vowels inside a majhūl muḍāriʿ: one cell for every form and verb type.
+- `ProduceTips+VowelsInMudariMaruf.swift` · 148 — The Write the word grid for the vowels inside a maʿrūf muḍāriʿ: one cell for every form and verb type.
+- `ProduceTips.swift` · 286 — The Write the word row's tips, each written once, and the lookup from a typed word to its cell.
+- `TenseTips+MadiAndAmrMixedUp.swift` · 27 — The Tense grid for the māḍī and the amr mixed up: one cell for each form.
+- `TenseTips+MadiAndMudariMixedUp.swift` · 28 — The Tense grid for the māḍī and the muḍāriʿ mixed up: one cell for each form.
+- `TenseTips+MudariAndAmrMixedUp.swift` · 28 — The Tense grid for the muḍāriʿ and the amr mixed up: one cell for each form.
+- `TenseTips.swift` · 110 — The Tense row's tips, each written once, and the lookup from a Tense mistake to its cell.
+- `VoiceTips+MixedUpInMadi.swift` · 198 — The Voice grid for a māḍī: maʿrūf and majhūl mixed up, one cell for every form and verb type.
+- `VoiceTips+MixedUpInMudari.swift` · 177 — The Voice grid for a muḍāriʿ: maʿrūf and majhūl mixed up, one cell for every form and verb type.
+- `VoiceTips.swift` · 95 — The Voice row's tips, each written once, and the lookup from a Voice mistake to its cell.
 
 ## Awzan — the app
 
@@ -563,7 +614,6 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ParseQuestionTests.swift` · 313 — The parse card for chosen words, typed out: its prompt, rows and explanation; and what its entry draws.
 - `ParseReadingsTests.swift` · 321 — The readings a parse card's sheet lists, for chosen words: every reading the card grades right, the drawn cell's first.
 - `ParseRows.swift` · 41 — What the grading tests read off a parse card: its rows, its answer's row judgements, and the picks that get every row right.
-- `PastVoiceSignsTests.swift` · 111 — How a past word's two voices are told apart: chosen words, and every past word of the lexicon against its spellings.
 - `PlanDraftAppliesTests.swift` · 71 — Which chart rows can apply to a Practice draft: voice while a tense other than the amr is ticked, iʿrāb with the muḍāriʿ, the chart scope for every type but Derived nouns.
 - `PlanDraftParityTests.swift` · 126 — The Swift draft against the JS one (Fixtures/draft-plans.json): the plan on first open, and after each chip of the Practice screen is tapped once.
 - `PlanDraftTests.swift` · 192 — The Practice draft: where it starts, what each control changes, and the plan it makes.
@@ -629,13 +679,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `SubmissionTests.swift` · 27 — What the quiz run hands grade(): the picks as sets, so the order of taps is not part of them.
 - `SystemRandomNumberGeneratorTests.swift` · 24 — The app's random source: the system's generator is one, and the standard shuffles take it.
 - `TermsTests.swift` · 205 — The names the screens label things with. Each is typed out here from the design, the spec or glossary.js, so a changed word shows.
-- `TipParityTests.swift` · 318 — The tip table and the tips it picks (Fixtures/tips.json) are the JS's, row for row and answer for answer.
-- `TipPastOpeningVowelTests.swift` · 149 — A māḍī's voice missed: its first vowel by form, and the hollow, doubled and defective words that read otherwise.
-- `TipPrefixVowelTests.swift` · 98 — A muḍāriʿ's voice missed: the prefix's fatḥa in Forms I and V–X, the vowel before the last in II–IV.
-- `TipSweepTests.swift` · 259 — Every builder's questions answered wrong, part right included, as smoke.mjs does: each gets a tip, a right one none.
-- `TipTests.swift` · 278 — The tip table's shape, and the two tips the answer sheet shows for an answer.
-- `TipTriggerTests.swift` · 366 — Each kind of trigger, firing and silent, on a wrong verdict of a real word.
-- `TipTwoTenseRowTests.swift` · 119 — The tips on a row whose readings span two tenses: its own tip, and none that gives one tense's reason.
+- `TipLookupSweepTests.swift` · 162 — Every builder's questions answered right and wrong, part right included, as smoke.mjs does, and their tips looked up.
 - `WordPoolDrawTests.swift` · 154 — The draw: a real cell of the pool, meeting every requirement it was asked for, the same for the same seed.
 - `WordPoolTests.swift` · 84 — A pool as the walk will hand it out: its plan, its verbs, what it holds, its service and how many words.
 - `WordPoolWalkTests.swift` · 151 — The walk: which verbs a plan admits, how many real words they make, and which values those words take.
