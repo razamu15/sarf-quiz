@@ -24,9 +24,9 @@ public struct RunningTextRun: Equatable, Sendable {
 /// CHOICE: one view for every English sentence with Arabic in it, so the sheet, the
 /// diff's note and the peek's heading isolate their runs the same way.
 ///
-/// Used by: AnswerSheetDetails, for the explanation and the tips; AnswerDiff,
-/// for its note; FullTablePeek, for its citation and chart label; ResultsMissCard, for
-/// a miss's tip; SaidSentence, for an Arabic answer; the gallery's
+/// Used by: AnswerSheetDetails, for the word's source and the notes; AnswerDiff,
+/// for its note; FullTablePeek, for its citation and chart label; TipLineText, for a
+/// tip's rule and example; SaidSentence, for an Arabic answer; the gallery's
 /// QuizComponentsBench, for its captions.
 public struct RunningText: View {
     private let text: String
@@ -60,7 +60,8 @@ public struct RunningText: View {
     /// cut short with "…" (… It follows فَتَحَ يَفْتَحُ — fatḥa / fatḥ…).
     ///
     /// Used by: the body; SaidSentence, which sets an Arabic answer in a
-    /// sentence of its own; and RunningTextTests.
+    /// sentence of its own; TipLineText, which sets a tip's rule and example in one
+    /// line; and RunningTextTests.
     var attributed: AttributedString {
         var whole = AttributedString()
         for run in Self.runs(of: text) {
@@ -69,13 +70,21 @@ public struct RunningText: View {
                 continue
             }
             var piece = AttributedString(run.text)
-            // FUTURE FIX, TypeStyle font for a run: TypeStyle keeps its font private, so the
-            // face is named here, as RootTiles names it. A run's font belongs in TypeStyle.
-            piece.font = .custom("ScheherazadeNew-Regular", size: arabicStyle.size, relativeTo: arabicStyle.ramp)
+            piece.font = Self.arabicRunFont(arabicStyle)
             piece.foregroundColor = arabicInk
             whole += AttributedString(Self.firstStrongIsolate) + piece + AttributedString(Self.popDirectionalIsolate)
         }
         return whole
+    }
+
+    // FUTURE FIX, TypeStyle font for a run: TypeStyle keeps its font private, so the
+    // face is named here, as RootTiles names it. A run's font belongs in TypeStyle.
+    /// The font of an Arabic run: the Arabic face at the Arabic style's size, scaling with
+    /// its Dynamic Type ramp.
+    ///
+    /// Used by: `attributed`, for each Arabic run; TipLineText, for its first line's strut.
+    static func arabicRunFont(_ arabicStyle: TypeStyle) -> Font {
+        .custom("ScheherazadeNew-Regular", size: arabicStyle.size, relativeTo: arabicStyle.ramp)
     }
 
     /// FSI and PDI, the two marks `bidiIsolated` wraps a string in.
