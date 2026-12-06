@@ -35,11 +35,28 @@ enum ResultsAnswers {
         AnswerOption(key: key, wordSpec: nil, isCorrect: isCorrect, governingParticle: nil)
     }
 
-    /// A word option, with the particle a meaning option prints before it.
+    /// A word option, with the word it was made from, as the builders keep it, and the
+    /// particle a meaning option prints before it.
     ///
     /// Used by: the questions below, ResultsMissTests.
-    static func wordOption(_ word: String, _ isCorrect: Bool, particle: String? = nil) -> AnswerOption {
-        AnswerOption(key: .word(word), wordSpec: nil, isCorrect: isCorrect, governingParticle: particle)
+    static func wordOption(_ word: String, _ isCorrect: Bool, particle: String? = nil,
+                           madeFrom wordSpec: WordSpec) -> AnswerOption {
+        AnswerOption(key: .word(word), wordSpec: wordSpec, isCorrect: isCorrect, governingParticle: particle)
+    }
+
+    /// يَنْصُرُ in one mood: Form I, present active, he.
+    ///
+    /// Used by: meaningCard(governed:), ResultsMissTests.
+    static func yansuru(_ mood: Mood) throws -> WordSpec {
+        let shape = try #require(ChartShape(tense: .mudari, voice: .malum, mood: mood))
+        return try wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms))
+    }
+
+    /// One derived noun of اِسْتَخْرَجَ.
+    ///
+    /// Used by: pickTheDoerNounCard().
+    static func istakhraja(_ type: DerivedNounType) throws -> WordSpec {
+        try wordSpec("خرج", .x, .derivedNoun(type: type))
     }
 
     // MARK: Questions
@@ -105,7 +122,9 @@ enum ResultsAnswers {
             wordSpec: try wordSpec("خرج", .x, .derivedNoun(type: .ismFail)),
             prompt: .derivedRequest(verb: "اِسْتَخْرَجَ", gloss: "to extract"),
             response: .choice(selectionRule: .one, options: [
-                wordOption("مُسْتَخْرَج", false), wordOption("مُسْتَخْرِج", true), wordOption("اِسْتِخْرَاج", false),
+                wordOption("مُسْتَخْرَج", false, madeFrom: try istakhraja(.ismMaful)),
+                wordOption("مُسْتَخْرِج", true, madeFrom: try istakhraja(.ismFail)),
+                wordOption("اِسْتِخْرَاج", false, madeFrom: try istakhraja(.masdar)),
             ]),
             feedback: Feedback(readings: ["one who extracts"], word: "مُسْتَخْرِج",
                                citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ", facts: [.formX, .ismFail], notes: []))
@@ -134,11 +153,10 @@ enum ResultsAnswers {
         let mood: Mood = governed ? .jazm : .raf
         let shape = try #require(ChartShape(tense: .mudari, voice: .malum, mood: mood))
         let reading = governed ? "he did not help" : "he helps / will help"
-        let options = governed
-            ? [wordOption("يَنْصُرْ", true, particle: "لَمْ"), wordOption("يَنْصُرَ", false, particle: "لَنْ"),
-               wordOption("يَنْصُرُ", false)]
-            : [wordOption("يَنْصُرُ", true), wordOption("يَنْصُرَ", false, particle: "لَنْ"),
-               wordOption("يَنْصُرْ", false, particle: "لَمْ")]
+        let lam = wordOption("يَنْصُرْ", governed, particle: "لَمْ", madeFrom: try yansuru(.jazm))
+        let lan = wordOption("يَنْصُرَ", false, particle: "لَنْ", madeFrom: try yansuru(.nasb))
+        let bare = wordOption("يَنْصُرُ", !governed, madeFrom: try yansuru(.raf))
+        let options = governed ? [lam, lan, bare] : [bare, lan, lam]
         return Question(
             category: .fromMeaning,
             wordSpec: try wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms)),
