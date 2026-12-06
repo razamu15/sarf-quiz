@@ -14,7 +14,8 @@ import SwiftUI
 ///     تَنْصُرُ                               from نَصَرَ يَنْصُرُ · Form I
 ///     هِيَ       مَرْفُوع      مَعْرُوف      مُضَارِع
 ///     she        marfūʿ       maʿrūf       present
-///     💡 The تـ prefix serves both هِيَ and أَنْتَ.
+///     💡 **Who the doer can be**
+///        In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
 ///     [            Continue            ]
 ///
 /// The verdict is a mark, a word and a colour together. Every Arabic run in the
@@ -101,7 +102,8 @@ public struct AnswerSheet: View {
     ///     no chart, as a derived noun's doesn't.
     ///   - diff: a typed answer's miss; nil otherwise.
     ///   - facts: the word, where it is from, its facts in one line, and its notes.
-    ///   - tips: two at most, already chosen; empty draws nothing.
+    ///   - tips: one for each missed row that has one, in card order, each under its row's
+///     name; empty draws nothing.
     ///   - continueButton: the one full-width action: `Continue`, or `See results` on
     ///     the last question.
     ///   - quitButton: Quit, left of Continue, while a quiz is running; nil draws none, as
@@ -116,7 +118,7 @@ public struct AnswerSheet: View {
         fullTable: AnswerSheetButton?,
         diff: AnswerDiff?,
         facts: AnswerSheetFacts,
-        tips: [String],
+        tips: [AnswerSheetTip],
         continueButton: AnswerSheetButton,
         // CHOICE: Quit defaults to none, so the sheets drawn outside a quiz stay as they
         // are and only the quiz names it.
@@ -131,7 +133,7 @@ public struct AnswerSheet: View {
         self.fullTable = fullTable
         self.diff = diff
         self.facts = facts
-        self.tips = Self.drawnTips(tips)
+        self.tips = tips
         self.continueButton = continueButton
         self.quitButton = quitButton
         self.height = height

@@ -1,4 +1,4 @@
-// The answer sheet's texts as it draws them: the readings on one line, the note with its axis names set apart, and the tips with their one lightbulb.
+// The answer sheet's texts as it draws them: the readings on one line, and the note with its axis names set apart.
 
 import SwiftUI
 
@@ -26,20 +26,6 @@ extension AnswerSheet {
             case .plain(let words): Text("\(note)\(Text(verbatim: words))")
             case .axisName(let name): Text("\(note)\(Text(verbatim: name).fontWeight(.semibold))")
             }
-        }
-    }
-
-    /// The tips as drawn: the lightbulb beside the first only, so two tips read as one
-    /// note.
-    ///
-    /// CHOICE: a third tip stops the app rather than being dropped, because choosing the
-    /// two is the caller's.
-    ///
-    /// Used by: the init, and AnswerSheetTests.
-    nonisolated static func drawnTips(_ tips: [String]) -> [AnswerSheetTip] {
-        precondition(tips.count <= 2, "a sheet shows at most two tips, not \(tips.count)")
-        return tips.enumerated().map { index, text in
-            AnswerSheetTip(text: text, hasLightbulb: index == 0)
         }
     }
 }

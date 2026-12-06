@@ -1,4 +1,4 @@
-// The answer sheet: the readings line, the note's semibold names, the tips and their one lightbulb, the verdict's mark and colour, Full table, the diff slot, and its two heights.
+// The answer sheet: the readings line, the note's semibold names, the tips with their row names and one lightbulb, the verdict's mark and colour, Full table, the diff slot, and its two heights.
 
 import SwiftUI
 import Testing
@@ -48,23 +48,6 @@ struct AnswerSheetTests {
         #expect(named.area(of: Midad.ink) > plain.area(of: Midad.ink) + 5)
     }
 
-    // MARK: The tips
-
-    @Test func noTipsDrawNothing() {
-        #expect(AnswerSheet.drawnTips([]) == [])
-    }
-
-    @Test func oneTipHasTheLightbulb() {
-        #expect(AnswerSheet.drawnTips(["The تـ prefix serves both هِيَ and أَنْتَ."])
-            == [AnswerSheetTip(text: "The تـ prefix serves both هِيَ and أَنْتَ.", hasLightbulb: true)])
-    }
-
-    /// Two tips read as one note: the lightbulb is on the first only.
-    @Test func ofTwoTipsOnlyTheFirstHasTheLightbulb() {
-        #expect(AnswerSheet.drawnTips(["first", "second"]).map(\.hasLightbulb) == [true, false])
-        #expect(AnswerSheet.drawnTips(["first", "second"]).map(\.text) == ["first", "second"])
-    }
-
     /// A word with nothing to say about it, so what a test reads is the one part it gives.
     private static let noFacts = AnswerSheetFacts(word: "", source: "", line: [], notes: [])
 
@@ -91,26 +74,52 @@ struct AnswerSheetTests {
         )
     }
 
-    /// How many points of the sheet's details with these tips are `inkMuted`. Every text
-    /// is empty, so what `inkMuted` the tips add is a lightbulb. The details are drawn on
-    /// their own: in the sheet they sit in a scroll view, which an offscreen drawing
-    /// leaves blank.
-    private func lightbulbPoints(tips: [String]) throws -> Double {
+    // MARK: The tips
+
+    /// How many points of the sheet's details with these tips are `inkMuted`. Every other
+    /// text is empty. The details are drawn on their own: in the sheet they sit in a
+    /// scroll view, which an offscreen drawing leaves blank.
+    private func tipPoints(_ tips: [AnswerSheetTip]) throws -> Double {
         try RenderedView(
-            AnswerSheetDetails(diff: nil, facts: Self.noFacts, tips: AnswerSheet.drawnTips(tips))
+            AnswerSheetDetails(diff: nil, facts: Self.noFacts, tips: tips)
                 .frame(width: 350)
         ).points(of: Midad.inkMuted)
     }
 
-    /// The details draw the lightbulb only where the tip has it: a second tip adds no
-    /// second lightbulb.
-    @Test func theSheetDrawsOneLightbulbForTwoTips() throws {
-        let none = try lightbulbPoints(tips: [])
-        let one = try lightbulbPoints(tips: [""])
-        let two = try lightbulbPoints(tips: ["", ""])
+    /// A tip with no text and no row name draws only the lightbulb, and only beside the
+    /// first: a second or a third tip adds no lightbulb.
+    @Test func theSheetDrawsOneLightbulbHoweverManyTips() throws {
+        let blank = AnswerSheetTip(rowName: nil, text: "")
+        let none = try tipPoints([])
+        let one = try tipPoints([blank])
+        let three = try tipPoints([blank, blank, blank])
         let lightbulb = one - none
         #expect(lightbulb > 5)
-        #expect(two - one < lightbulb / 2)
+        #expect(three - one < lightbulb / 2)
+    }
+
+    /// Every tip is drawn, eight as readily as two: a parse card can miss every row.
+    @Test func everyTipIsDrawn() throws {
+        func tip(_ rowName: String) -> AnswerSheetTip { AnswerSheetTip(rowName: rowName, text: "") }
+        let two = try tipPoints([tip("Form"), tip("Tense")])
+        let eight = try tipPoints(["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be", "Gender", "Person",
+                                   "Number"].map(tip))
+        #expect(eight > two * 3)
+    }
+
+    /// A tip's row name is drawn above it, in semibold: the same name draws more ink set
+    /// as a row name than as the start of the tip's own line.
+    @Test func aTipsRowNameIsDrawnInSemibold() throws {
+        let named = try tipPoints([AnswerSheetTip(rowName: "Who the doer can be", text: "")])
+        let plain = try tipPoints([AnswerSheetTip(rowName: nil, text: "Who the doer can be")])
+        #expect(named > plain + 5)
+    }
+
+    /// A tip with no row name, on a question with one verdict, draws its line alone.
+    @Test func aTipWithNoRowNameDrawsNoName() throws {
+        let unnamed = try tipPoints([AnswerSheetTip(rowName: nil, text: "")])
+        let named = try tipPoints([AnswerSheetTip(rowName: "Voice", text: "")])
+        #expect(named > unnamed + 5)
     }
 
     // MARK: The verdict

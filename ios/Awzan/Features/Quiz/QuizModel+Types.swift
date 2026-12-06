@@ -169,7 +169,7 @@ extension QuizModel {
     ///     ✕ Not quite · Four rows right · **Who the doer can be** missed.
     ///     “she helps / will help” · “you (m) help / will help”          Full table
     ///     تَنْصُرُ  from نَصَرَ يَنْصُرُ · Form I  ·  مُضَارِع present · …
-    ///     The تـ prefix serves هِيَ and أَنْتَ alike — …
+    ///     Who the doer can be: In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
     ///     Continue
     ///
     /// Used by: QuizModel.answerSheet, which the Quiz screen docks at the bottom.
@@ -187,8 +187,9 @@ extension QuizModel {
         let typedMiss: TypedMiss?
         /// The word, where it is from, its facts in one line, and its notes.
         let facts: AnswerSheetFacts
-        /// Two at most, each a rule and its example. None after a right answer.
-        let tips: [String]
+        /// One for each missed row that has one, in card order, each a rule and its
+        /// example under the row's name. None after a right answer.
+        let tips: [AnswerSheetTip]
         let continueStep: ContinueStep
 
         /// ✓ or ✕.

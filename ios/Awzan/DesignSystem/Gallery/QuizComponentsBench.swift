@@ -145,20 +145,21 @@ struct QuizComponentsBench: View {
 
     private var sheet: some View {
         Group {
-            caption("a parse card with one row missed, short: the verdict, the note, the handle, Quit and Continue")
+            caption("a parse card with two rows missed, short: the verdict, the note, the handle, Quit and Continue")
             parseMissSheet(.short(open: AnswerSheetButton("Show the explanation") {}))
-            caption("the same, tall: two readings, the facts and two tips")
+            caption("the same, tall: two readings, the facts, and a tip under each missed row's name")
             parseMissSheet(Self.tall)
         }
     }
 
-    /// تَنْصُرُ with the doer row missed, at the height given.
+    /// تَنْصُرُ with the Tense and doer rows missed, at the height given.
     ///
     /// Used by: the sheet page, short and tall.
     private func parseMissSheet(_ height: AnswerSheetHeight) -> some View {
         AnswerSheet(
             verdict: .cross, verdictWord: "Not quite",
-            verdictNote: [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")],
+            verdictNote: [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "),
+                          .axisName("Who the doer can be"), .plain(" missed.")],
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,
@@ -175,8 +176,10 @@ struct QuizComponentsBench: View {
                     "One written form, several readings: who the doer can be.",
                 ]),
             tips: [
-                "The تـ prefix serves both هِيَ and أَنْتَ — only context separates them.",
-                "Every muḍāriʿ opens with one of أ ن ي ت, remembered as one word: أَنَيْتُ.",
+                AnswerSheetTip(rowName: "Tense", text: "In Forms I, II and III, one of أ ن ي ت in front of the root "
+                               + "means a muḍāriʿ. A māḍī puts nothing there. نَصَرَ · يَنْصُرُ"),
+                AnswerSheetTip(rowName: "Who the doer can be", text: "In the muḍāriʿ, هِيَ and أَنْتَ are written "
+                               + "the same: the prefix تـ with no ending. Both are right. تَكْتُبُ"),
             ],
             continueButton: AnswerSheetButton("Continue") {},
             quitButton: AnswerSheetButton("Quit") {},

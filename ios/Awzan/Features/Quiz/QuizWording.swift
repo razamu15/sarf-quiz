@@ -223,10 +223,10 @@ enum QuizCopy {
     /// One tip as the sheet prints it: the rule, then its Arabic example after a
     /// space when it has one.
     ///
-    ///     mudari-prefix-letters   Every muḍāriʿ opens with one of أ ن ي ت, … whatever else it looks like. أَنَيْتُ
+    ///     voice-prefix-damma   A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf. يُكْتَبُ · يَكْتُبُ
     ///
-    /// Used by: QuizModel.answerSheet, for each tip; ResultsModel.Miss.tipLine, for a
-    /// miss card's tip; ResultsSaidTests.
+    /// Used by: QuizModel.answerSheetTips(for:), for each tip; ResultsModel.Miss.tipLine, for a
+    /// miss card's tip; QuizCopyTests, ResultsSaidTests.
     static func tipLine(_ tip: Tip) -> String {
         guard let arabicExample = tip.arabicExample else { return tip.english }
         return "\(tip.english) \(arabicExample)"

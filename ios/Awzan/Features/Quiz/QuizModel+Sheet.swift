@@ -1,4 +1,4 @@
-// The answer sheet once a question is checked: the verdict, the rows missed, a typed miss, the tips, the chart, and what Continue does.
+// The answer sheet once a question is checked: the verdict, the rows missed, a typed miss, each missed row's tip, the chart, and what Continue does.
 
 import SarfCore
 import SarfQuiz
@@ -8,7 +8,7 @@ extension QuizModel {
     /// checked. Nil before Check.
     ///
     ///     تَنْصُرُ, the doer row missed    ✕ Not quite · Four rows right · **Who the doer can be** missed.
-    ///                                    two readings · Full table · two tips · Continue
+    ///                                    two readings · Full table · the doer row's tip · Continue
     ///
     /// Used by: the Quiz screen's bottom inset.
     var answerSheet: AnswerSheetContent? {
@@ -21,7 +21,7 @@ extension QuizModel {
             fullTable: Self.fullTableChart(of: question),
             typedMiss: Self.typedMiss(in: answer),
             facts: Self.answerSheetFacts(of: question.feedback),
-            tips: Tip.shown(for: answer).map(QuizCopy.tipLine),
+            tips: Self.answerSheetTips(for: answer),
             continueStep: run.hasNext ? .nextQuestion : .seeResults)
     }
 
@@ -36,6 +36,42 @@ extension QuizModel {
         guard !answer.isCorrect, case .parse(let judgements) = answer.given else { return nil }
         return QuizCopy.rowsMissed(rightCount: judgements.count(where: \.isCorrect),
                                    missedLabels: judgements.filter { !$0.isCorrect }.map(\.axis.label))
+    }
+
+    /// Each missed row's tip, in card order: under the row's name on a parse card,
+    /// with no name on any other kind of question. A missed row whose cell says none
+    /// gets no tip. None for a right answer.
+    ///
+    ///     يَكْتُبُوا, marfūʿ, majhūl and هُمَا picked   Iʿrāb · …, Voice · …, Who the doer can be · …
+    ///     يَنْصُرُ typed for يَنْصُرَ                    (no name) · …
+    ///
+    /// Used by: answerSheet; History's question screen, so a saved answer shows the
+    /// tips its sheet showed.
+    static func answerSheetTips(for answer: Answer) -> [AnswerSheetTip] {
+        Tip.forEachMissedRow(of: answer).map { missedRow in
+            AnswerSheetTip(rowName: tipRowName(of: missedRow.category), text: QuizCopy.tipLine(missedRow.tip))
+        }
+    }
+
+    /// The name a tip is shown under: a parse row's label, the one the card and
+    /// rowsMissed(in:) give it. Nil for a question with one verdict, which has no rows.
+    ///
+    ///     doer          Who the doer can be
+    ///     produce       nil
+    ///
+    /// Used by: answerSheetTips(for:).
+    private static func tipRowName(of category: JudgementCategory) -> String? {
+        switch category {
+        case .form:        return ParseAxis.form.label
+        case .tense:       return ParseAxis.tense.label
+        case .mood:        return ParseAxis.mood.label
+        case .voice:       return ParseAxis.voice.label
+        case .doer:        return ParseAxis.doer.label
+        case .gender:      return ParseAxis.gender.label
+        case .person:      return ParseAxis.person.label
+        case .number:      return ParseAxis.number.label
+        case .derivedPick, .derivedKind, .derivedForm, .produce, .fromMeaning: return nil
+        }
     }
 
     // CHOICE: the typed word is shown as graded, normalised and trimmed, because

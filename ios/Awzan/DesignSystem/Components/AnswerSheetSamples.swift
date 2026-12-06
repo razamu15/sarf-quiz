@@ -28,8 +28,8 @@ import SwiftUI
                     "One written form, several readings: who the doer can be.",
                 ]),
             tips: [
-                "The تـ prefix serves both هِيَ and أَنْتَ — only context separates them.",
-                "Every muḍāriʿ opens with one of أ ن ي ت, remembered as one word: أَنَيْتُ.",
+                AnswerSheetTip(rowName: "Who the doer can be", text: "In the muḍāriʿ, هِيَ and أَنْتَ are written "
+                               + "the same: the prefix تـ with no ending. Both are right. تَكْتُبُ"),
             ],
             continueButton: AnswerSheetButton("Continue") {},
             height: height,

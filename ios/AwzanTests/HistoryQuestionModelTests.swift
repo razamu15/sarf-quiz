@@ -56,6 +56,15 @@ struct HistoryQuestionModelTests {
         #expect(model.position == 3)
     }
 
+    /// The tips are the ones the quiz's sheet showed for the same answer: one for each
+    /// missed row, under the row's name, in card order.
+    @Test func theTipsAreTheSheets() throws {
+        let answer = try SampleAnswers.parseAnswer(wrong: [.tense, .doer], at: at)
+        let model = try model(of: answer)
+        #expect(model.tips == QuizModel.answerSheetTips(for: answer))
+        #expect(model.tips.map(\.rowName) == ["Tense", "Who the doer can be"])
+    }
+
     /// The same card with its doer asked as Gender, Person and Number: each of the
     /// three rows with its chips in order, picked and right.
     @Test func aSplitDoerCardShowsItsGenderPersonAndNumberRows() throws {
