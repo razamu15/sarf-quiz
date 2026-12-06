@@ -66,14 +66,16 @@ struct TipLookupTests {
         #expect(Tip.answering(theirs, in: yaktubna) { _ in .byPronoun(only3ms) } == nil)
     }
 
-    /// Each category goes to its own table: Voice to VoiceTips, and the rows
-    /// with no table yet to a stub that answers none.
+    /// Each category goes to its own table: Tense to TenseTips, Iʿrāb to
+    /// IrabTips, Voice to VoiceTips.
     @Test func eachRowGoesToItsOwnTable() throws {
         for confusion in Confusion.all(in: try missedOnThreeRows()) {
             let mistake = TipMistake(confusion, in: yaktubu)
             switch confusion.category {
+            case .tense: #expect(Tip.cell(for: mistake) == TenseTips.cell(for: mistake))
+            case .mood:  #expect(Tip.cell(for: mistake) == IrabTips.cell(for: mistake))
             case .voice: #expect(Tip.cell(for: mistake) == VoiceTips.cell(for: mistake))
-            default:     #expect(Tip.cell(for: mistake) == .noTip)
+            default:     Issue.record("the card missed a \(confusion.category) row, and this test covers Tense, Iʿrāb and Voice")
             }
         }
         let voice = try #require(Confusion.all(in: try missedOnThreeRows()).first { $0.category == .voice })
