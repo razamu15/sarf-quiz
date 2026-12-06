@@ -14,7 +14,7 @@ import SarfCore
 /// A trigger on keys belongs to a category answered with keys, and one on a
 /// typed word to one answered by typing.
 ///
-/// Used by: Tip (each row's trigger), Tip.fitting(_:in:).
+/// Used by: TriggeredTip (each row's trigger), Tip.fitting(_:in:).
 enum TipTrigger: Hashable, Sendable {
     /// Every wrong verdict of the tip's category.
     case always
@@ -61,15 +61,9 @@ enum TipTrigger: Hashable, Sendable {
     /// The word drawn is in one of these moods.
     case drawnInMoods([Mood])
 
-    // CHOICE: the row must take more than one key. تَعَلَّمُوا is past and command,
-    // both maʿrūf, so its Voice row takes maʿrūf alone, and the one-tense tips are
-    // true of it.
-    // ACCEPTED TRADE-OFF: read off the Tense row, so on بِعْنَ and زِدْنَ (4 cells) the
-    // Voice row shows the two-tense tip, not voice-collapses-in-writing; both are true.
-    /// The row's right keys come from readings in two tenses: it takes more than
-    /// one key, and the card's Tense row takes another tense besides the word's
-    /// own. أُكْتِبَ is past majhūl هُوَ and present maʿrūf manṣūb أَنَا, so its
-    /// Voice row takes both voices.
+    /// The row's right keys come from readings in two tenses, as
+    /// TipMistake.spellsAnotherTenseToo tests it: أُكْتِبَ's Voice row takes both
+    /// voices.
     case readingsSpanTwoTenses
 
     /// The trigger holds, and the row's readings are in one tense: a tip giving
@@ -116,17 +110,8 @@ extension TipTrigger {
             guard let mood = question.wordSpec.mood else { return false }
             return moods.contains(mood)
 
-        case (.readingsSpanTwoTenses, .keys(_, _, let wanted)):
-            guard case .parse(let rows) = question.response else {
-                preconditionFailure("\(self) reads a parse card's Tense row, and this is a \(question.category) card")
-            }
-            // A card with no Tense row is drawn from one tense, so no other tense spells its word.
-            guard let tenseRow = rows.first(where: { $0.axis == .tense }) else { return false }
-            guard let drawnTense = question.wordSpec.tense else {
-                preconditionFailure("a parse card's word is a chart cell, so it has a tense")
-            }
-            // The Tense row's right chips are the tenses whose charts in the pool spell the word.
-            return wanted.count > 1 && tenseRow.correctKeys.contains { $0 != .tense(drawnTense) }
+        case (.readingsSpanTwoTenses, .keys):
+            return TipMistake(confusion, in: question).spellsAnotherTenseToo
 
         case (.readingsInOneTense(let trigger), _):
             return !TipTrigger.readingsSpanTwoTenses.fires(on: confusion, in: question)
@@ -179,24 +164,14 @@ extension TipTrigger {
             guard let slot = question.wordSpec.slot else { return false }
             return wanted.contains(key) && slots.contains(slot)
 
-        case (.sameLettersOtherVowels, .keys(_, let picked, let wanted)):
-            // Nothing picked is no near miss.
-            guard let pickedKey = picked.first, let wantedKey = wanted.first else { return false }
-            guard case .word(let pickedWord) = pickedKey, case .word(let wantedWord) = wantedKey else {
-                preconditionFailure("\(self) compares words, and this verdict's keys are chips")
-            }
-            return sameSkeleton(pickedWord, wantedWord)
+        case (.sameLettersOtherVowels, _):
+            return TipMistake(confusion, in: question).sameLettersOtherVowels
 
-        case (.sameLettersOtherVowels, .typed(_, let text, let acceptedWord, _)):
-            return sameSkeleton(text, acceptedWord)
+        case (.otherLetters, .typed):
+            return TipMistake(confusion, in: question).otherLetters
 
-        case (.otherLetters, .typed(_, let text, let acceptedWord, _)):
-            return !sameSkeleton(text, acceptedWord)
-
-        case (.divergesAtLastLetter, .typed(_, _, let acceptedWord, let divergeAt)):
-            // A typed word that matches has no divergence.
-            guard let divergeAt else { return false }
-            return divergeAt == ArabicText.clusters(acceptedWord).count - 1
+        case (.divergesAtLastLetter, .typed):
+            return TipMistake(confusion, in: question).divergesAtLastLetter
 
         case (.missed, .typed), (.wanted, .typed), (.pickedWrongly, .typed), (.confused, .typed),
              (.touches, .typed), (.pickedOnTense, .typed), (.confusedOnTense, .typed), (.severalRight, .typed),
@@ -208,26 +183,4 @@ extension TipTrigger {
             preconditionFailure("\(self) reads a typed word, and this verdict was picked")
         }
     }
-}
-
-/// Two different words with the same letters once the vowels are off: the near
-/// miss every derived-noun distractor is.
-///
-///     مُسْتَخْرِج · مُسْتَخْرَج    true
-///     مُسْتَخْرِج · مُخْرَج        false
-///
-/// Used by: TipTrigger's sameLettersOtherVowels and otherLetters.
-private func sameSkeleton(_ given: String, _ wanted: String) -> Bool {
-    // Marks with no letter under them share no letters.
-    given != wanted && bareLetters(given) == bareLetters(wanted) && !bareLetters(given).isEmpty
-}
-
-/// A word with every tashkeel mark taken off: the tanwīns through the sukūn
-/// (U+064B to U+0652) and the superscript alif (U+0670).
-///
-///     كَتَبَ  →  كتب
-///
-/// Used by: sameSkeleton(_:_:).
-private func bareLetters(_ word: String) -> String {
-    String(word.unicodeScalars.filter { !(0x064B...0x0652).contains($0.value) && $0.value != 0x0670 })
 }
