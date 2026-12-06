@@ -5,7 +5,7 @@ import SarfQuiz
 /// The latest answer a mistake was made on, kept so the mistake can be shown on a
 /// real word with the rule behind it.
 ///
-///     voice picked {malum} wanted {majhul}   يُنْصَرُ · Form I muḍāriʿ · "A majhūl muḍāriʿ opens on a ḍamma…"
+///     voice picked {malum} wanted {majhul}   يُنْصَرُ · Form I muḍāriʿ · "A ḍamma on the prefix means majhūl.…"
 ///
 /// Used by: ConfusionPairCount (one per mistake), the Stats mistake cards.
 struct MistakeExample: Hashable, Sendable {
@@ -14,7 +14,7 @@ struct MistakeExample: Hashable, Sendable {
     /// The Arabic the card showed; nil when it showed none, as Write the word and
     /// Match the meaning don't.
     let shownWord: String?
-    /// The first tip the answer sheet gave for this mistake; nil when it gave none.
+    /// The tip the answer sheet gives this mistake; nil when its cell says none.
     let tip: Tip?
 
     /// The example of `confusion`, made on `answer`.
@@ -23,7 +23,7 @@ struct MistakeExample: Hashable, Sendable {
     init(_ confusion: Confusion, in answer: Answer) {
         wordSpec = answer.question.wordSpec
         shownWord = Self.shownWord(of: answer.question.prompt)
-        tip = Tip.first(answering: confusion, in: answer.question)
+        tip = Tip.answering(confusion, in: answer.question)
     }
 
     /// The Arabic a prompt shows, when it shows one.

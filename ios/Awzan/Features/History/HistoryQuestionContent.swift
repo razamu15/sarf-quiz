@@ -42,7 +42,7 @@ struct HistoryQuestionContent: View {
                                divergeAt: miss.divergeAt, note: miss.note)
                 },
                 facts: model.facts,
-                tips: AnswerSheet.drawnTips(model.tips))
+                tips: model.tips)
         }
     }
 

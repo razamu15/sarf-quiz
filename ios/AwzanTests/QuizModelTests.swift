@@ -167,8 +167,8 @@ struct QuizModelTests {
     // MARK: A wrong answer
 
     /// Wrong: the pick is wrong, the right answer it should have been is missed, the rest at rest; the sheet says
-    /// Not quite, a parse card names its missed row, a typed word shows where it went wrong, and the tips are the
-    /// first two for the miss.
+    /// Not quite, a parse card names its missed row, a typed word shows where it went wrong, and each missed row's
+    /// tip is shown, under the row's name on a parse card and with no name on any other question.
     @Test(arguments: everyCategory)
     func aWrongAnswer(category: QuestionCategory) throws {
         let model = try modelAsking(category)
@@ -178,8 +178,12 @@ struct QuizModelTests {
         #expect(!sheet.isCorrect)
         #expect(sheet.verdict == .cross)
         #expect(sheet.verdictWord == "Not quite")
-        #expect(sheet.tips == Tip.shown(for: answer).map(QuizCopy.tipLine))
-        #expect(sheet.tips.count <= 2)
+        let missedRowTips = Tip.forEachMissedRow(of: answer)
+        #expect(sheet.tips.map(\.text) == missedRowTips.map { QuizCopy.tipLine($0.tip) })
+        switch answer.question.response {
+        case .parse:          #expect(sheet.tips.map(\.rowName) == missedRowTips.map { $0.category.label })
+        case .choice, .typed: #expect(sheet.tips.allSatisfy { $0.rowName == nil })
+        }
         switch (answer.question.response, answer.given) {
         case (.choice, .choice(let picked)):
             for shown in everyAnswer(model) {

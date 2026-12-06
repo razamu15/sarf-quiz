@@ -25,9 +25,9 @@ extension ResultsModel.Miss {
         word = ResultsModel.word(of: answer.question)
         readings = answer.question.feedback.readings
         whatWasSaid = WhatWasSaid(missed: answer)
-        // CHOICE: the first of the tips the answer sheet showed, so Results
-        // teaches the same rule the quiz did.
-        tip = Tip.shown(for: answer).first
+        // CHOICE: the first of the tips the answer sheet showed, the first missed
+        // row's in card order, so Results teaches a rule the quiz did.
+        tip = Tip.forEachMissedRow(of: answer).first?.tip
         wordSpec = answer.question.wordSpec
         chart = QuizModel.fullTableChart(of: answer.question)
     }

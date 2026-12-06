@@ -75,7 +75,7 @@ struct ConfusionPairsTests {
         let example = try #require(try history.stats.confusionPairs(upTo: 5).pairCounts.first).latestExample
         #expect(example.shownWord == "تَنْصُرُ")
         #expect(example.wordSpec.slot == .p3fs)
-        #expect(example.tip?.id == "taa-serves-hiya-and-anta")
+        #expect(example.tip == .doerSameHiyaAnta)
     }
 
     /// Write the word shows no Arabic, so its mistake keeps no word to show.

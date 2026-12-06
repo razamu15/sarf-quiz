@@ -5,13 +5,6 @@ import Testing
 @testable import Awzan
 @testable import SarfQuiz
 
-/// The tip of that name in the table, or the test fails.
-///
-/// Used by: the tip tests below.
-private func tip(_ id: String) throws -> Tip {
-    try #require(Tip.all.first { $0.id == id }, "no tip \(id)")
-}
-
 struct QuizCopyTests {
     // MARK: The bar
 
@@ -62,14 +55,12 @@ struct QuizCopyTests {
     }
 
     /// A tip with an example prints it after a space; one without prints the rule alone.
-    @Test func aTipsLine() throws {
-        let withExample = try tip("mudari-prefix-letters")
-        #expect(QuizCopy.tipLine(withExample) == """
-            Every muḍāriʿ opens with one of أ ن ي ت, and the four are remembered as one word. A verb starting \
-            with any other letter cannot be a muḍāriʿ, whatever else it looks like. أَنَيْتُ
-            """)
-        let withoutExample = try tip("madi-carries-its-pronoun-behind")
-        #expect(QuizCopy.tipLine(withoutExample) == withoutExample.english)
+    @Test func aTipsLine() {
+        #expect(QuizCopy.tipLine(.voicePrefixDamma)
+                == "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf. يُكْتَبُ · يَكْتُبُ")
+        // No tip in the tables lacks an example today, so this one is made here.
+        let withoutExample = Tip(id: "no-example", english: "The rule alone.", arabicExample: nil)
+        #expect(QuizCopy.tipLine(withoutExample) == "The rule alone.")
     }
 
     // MARK: The Full table peek

@@ -1,10 +1,10 @@
-// The answer sheet's middle: a typed miss's diff, the word with its facts and notes, and the tips with their one lightbulb.
+// The answer sheet's middle: a typed miss's diff, the word with its facts and notes, and each tip under its row's name.
 
 import SwiftUI
 
 /// The blocks between the answer sheet's head and Continue: a typed miss's diff,
-/// the word with its facts and notes, then the tips under a rule, the lightbulb beside
-/// the first.
+/// the word with its facts and notes, then the tips under a rule, each under its row's
+/// name in semibold, the lightbulb beside the first.
 ///
 ///     (a typed answer's diff, on a miss)
 ///     تَكْتُبُ                              from كَتَبَ يَكْتُبُ · Form I
@@ -14,7 +14,10 @@ import SwiftUI
 ///     ─────────────────────────────────────
 ///     It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
 ///     ─────────────
-///     💡 The تـ prefix serves both هِيَ and أَنْتَ.
+///     💡 **Iʿrāb**
+///        The ن is gone, so it is not marfūʿ. … يَكْتُبُونَ · يَكْتُبُوا
+///        **Voice**
+///        A ḍamma on the prefix means majhūl. … يُكْتَبُ · يَكْتُبُ
 ///
 /// The fact line runs right to left and wraps to a second line when it is full; the
 /// Arabic keeps its size.
@@ -28,7 +31,7 @@ import SwiftUI
 struct AnswerSheetDetails: View {
     let diff: AnswerDiff?
     let facts: AnswerSheetFacts
-    /// Two at most, as drawn: AnswerSheet.drawnTips(_:).
+    /// One for each missed row that has one, in card order.
     let tips: [AnswerSheetTip]
 
     @ScaledMetric(relativeTo: .body) private var lightbulbSize: CGFloat = 15
@@ -94,19 +97,30 @@ struct AnswerSheetDetails: View {
         .overlay(alignment: .bottom) { Rectangle().fill(Midad.line).frame(height: 1) }
     }
 
+    // CHOICE: one lightbulb for the whole list, beside the first tip, so several tips
+    // read as one note; the others keep its column, so every row name lines up.
     private var tipList: some View {
-        VStack(alignment: .leading, spacing: Midad.space2) {
-            ForEach(Array(tips.enumerated()), id: \.offset) { _, tip in
+        VStack(alignment: .leading, spacing: Midad.space3) {
+            ForEach(Array(tips.enumerated()), id: \.offset) { index, tip in
                 HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
-                    // The second tip keeps the lightbulb's column, so both line up.
                     Image(systemName: "lightbulb")
                         .font(.system(size: lightbulbSize))
                         .foregroundStyle(Midad.inkMuted)
-                        .opacity(tip.hasLightbulb ? 1 : 0)
+                        .opacity(index == 0 ? 1 : 0)
                         .accessibilityHidden(true)
-                    // CHOICE: `body` (15/22); the design's tip is 14/21, which no style holds.
-                    RunningText(tip.text, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
-                        .foregroundStyle(Midad.inkMuted)
+                    VStack(alignment: .leading, spacing: 0) {
+                        if let rowName = tip.rowName {
+                            // Set as the line under the verdict sets a row's name.
+                            Text(verbatim: rowName)
+                                .fontWeight(.semibold)
+                                .typeStyle(.body)
+                                .foregroundStyle(Midad.inkMuted)
+                        }
+                        // CHOICE: `body` (15/22); the design's tip is 14/21, which no style holds.
+                        RunningText(tip.text, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
+                            .foregroundStyle(Midad.inkMuted)
+                    }
+                    .accessibilityElement(children: .combine)
                 }
             }
         }
