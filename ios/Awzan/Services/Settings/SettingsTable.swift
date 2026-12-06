@@ -18,7 +18,8 @@ extension Setting where Value == Bool {
         Setting(id: .detailedStats, audience: .dev, section: .developer, initial: false, label: "Detailed stats")
     }
 
-    /// On for us, off for users: it is how we check the engines.
+    /// Tables' Compare button. On in every build; off removes the button and
+    /// any comparison that is open.
     static var compareCharts: Self {
         Setting(id: .compareCharts, audience: .dev, section: .developer, initial: true, label: "Compare charts")
     }

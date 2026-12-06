@@ -21,6 +21,16 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
   and app 1,271 tests pass. **Night not seen:** the agents' simulator renders light whatever the appearance.
 - **Worktrees:** the 32 sprint worktrees were removed on 2026-11-11 at your word; every branch was kept.
 
+## 2026-12-05 — Compare two charts
+
+- **Compare is on Tables,** as a user feature (the `compareCharts` setting turns it off). A Compare button beside
+  View the table puts a "Compared with" bar and a three-column table where the table was: five one-tap presets
+  (Voice, Iʿrāb, Tense, Next form, Wazn), an editor for every axis and another verb, the differing letters marked.
+- **Built in Swift only;** the prototype has no Compare.
+- **An engine audit came with it:** over 17,948 preset pairs, 192 charts spell exactly like their neighbour, all in
+  two expected classes (a doubled verb's manṣūb and majzūm; Form I beside Form IV in the majhūl muḍāriʿ).
+- Not committed. Full app suite 1,377 and SarfCore 478, run by the builder; I built it for iPhone.
+
 ## 2026-12-02 — from your second phone test
 
 - **The Full table opens and closes more slowly:** one shared spring whose length grows with the distance moved

@@ -16,6 +16,13 @@ extension TablesModel {
     /// Used by: the search results list.
     var results: [SearchResult] {
         guard case .searching(let query, _) = stage else { return [] }
+        return results(matching: query)
+    }
+
+    /// The playable verbs that match a search's text, as `results` describes.
+    ///
+    /// Used by: `results`, and the comparison's search for its right verb.
+    func results(matching query: String) -> [SearchResult] {
         let playable = Set(playableTypes())
         let wanted = query.trimmingCharacters(in: .whitespaces).lowercased()
         return rootsAlphabetically

@@ -82,7 +82,8 @@ final class AppModel {
         // The date weak spots count from goes with the answers it dated, once they are gone.
         moreHistory = MoreHistoryModel(countStoredQuestions: stats.storedQuestionCount,
                                        deleteAllHistory: { try history.deleteAllHistory(); weakSpotsReset.clear() })
-        tables = TablesModel(lexicon: lexicon, conjugation: conjugation) {
+        tables = TablesModel(lexicon: lexicon, conjugation: conjugation,
+                             comparesCharts: { settings[.compareCharts] }) {
             Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation)
         }
         let counter = SetupCounter(lexicon: lexicon, conjugation: conjugation)

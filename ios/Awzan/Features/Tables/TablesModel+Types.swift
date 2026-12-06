@@ -64,8 +64,8 @@ extension TablesModel {
     ///
     ///     II   فَعَّلَ
     ///
-    /// Used by: the form chips.
-    struct FormOption: Identifiable, Equatable {
+    /// Used by: the form chips, and the comparison's Form row.
+    struct FormOption: Identifiable, Hashable {
         let form: VerbForm
         /// Nil for Form I when the verb's bāb isn't recorded.
         let wazn: String?

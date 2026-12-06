@@ -6,9 +6,11 @@ import SwiftUI
 
 extension TablesModel {
     /// A model on the real lexicon and the bundled corpus, in the state asked
-    /// for. With a `search` it is searching; otherwise a verb is shown.
+    /// for. With a `search` it is searching; otherwise a verb is shown, and with
+    /// `comparing` a comparison with that delta is open.
     ///
     ///     .preview(showing: "نصر", form: .viii, tense: .mudari)
+    ///     .preview(showing: "كتب", comparing: ChartDelta(voice: .majhul))
     ///
     /// Used by: the Tables previews.
     @MainActor
@@ -19,12 +21,14 @@ extension TablesModel {
         voice: Voice = .malum,
         mood: Mood = .raf,
         tableOpen: Bool = false,
+        comparing: ChartDelta? = nil,
+        editorOpen: Bool = false,
         search: String? = nil
     ) -> TablesModel {
         do {
             let lexicon = try LexiconService.load()
             let conjugation = try ConjugationService.load()
-            let model = TablesModel(lexicon: lexicon, conjugation: conjugation) {
+            let model = TablesModel(lexicon: lexicon, conjugation: conjugation, comparesCharts: { true }) {
                 lexicon.availableTypes(gate: ContentGate(mahmuz: false, lafif: false), conjugation: conjugation)
             }
             if let key {
@@ -35,6 +39,11 @@ extension TablesModel {
                 model.select(voice: voice)
                 model.select(mood: mood)
                 if tableOpen { model.viewTable() }
+                if let comparing {
+                    model.startComparing()
+                    model.comparison?.replaceDelta(comparing)
+                    if editorOpen { model.comparison?.toggleEditor() }
+                }
             }
             if let search {
                 if model.chosen != nil { model.startSearching() }

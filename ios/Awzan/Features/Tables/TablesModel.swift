@@ -1,5 +1,5 @@
-// What the Tables tab remembers: the verb, its form, the chart's pickers, and
-// whether the table is showing.
+// What the Tables tab remembers: the verb, its form, the chart's pickers,
+// whether the table is showing, and the comparison, if one is open.
 
 import Observation
 import SarfCore
@@ -13,7 +13,8 @@ import SarfCore
 ///     model.chart                    // .open(line, rows: ...)
 ///
 /// Every change to the verb or to a picker puts the table away, so the table on
-/// screen is always the chart that was asked for.
+/// screen is always the chart that was asked for. An open comparison stays, and
+/// follows the change on both sides.
 ///
 /// Used by: AppModel (makes one, so the choice lasts while the app is open), the
 /// Tables screen.
@@ -26,6 +27,9 @@ final class TablesModel {
     let playableTypes: @MainActor () -> [VerbType]
     /// Every root in Arabic alphabet order, which is the order the search lists.
     let rootsAlphabetically: [Root]
+    /// Whether the Compare button is offered: the Compare charts setting. A
+    /// function, because the setting can change while the app is open.
+    let comparesCharts: @MainActor () -> Bool
 
     private(set) var stage: Stage = .searching(query: "", returningTo: nil)
 
@@ -37,13 +41,19 @@ final class TablesModel {
 
     private(set) var isTableOpen = false
 
+    /// The comparison that the Compare button opened, until its bar is closed.
+    /// Read it through `comparison`, which hides it while the setting is off.
+    private(set) var openComparison: TablesComparison?
+
     init(
         lexicon: LexiconService,
         conjugation: ConjugationService,
+        comparesCharts: @escaping @MainActor () -> Bool,
         playableTypes: @escaping @MainActor () -> [VerbType]
     ) {
         self.lexicon = lexicon
         self.conjugation = conjugation
+        self.comparesCharts = comparesCharts
         self.playableTypes = playableTypes
         // Arabic letters sit in Unicode in alphabet order (ء ب ت ... ي), so comparing
         // letter by letter sorts the roots.
@@ -121,6 +131,25 @@ final class TablesModel {
     func viewTable() {
         guard case .waiting = chart else { return }
         isTableOpen = true
+    }
+
+    // MARK: Comparing
+
+    /// Turns the table into a comparison with a copy of itself, which the presets
+    /// and the editor then change. Nothing happens without a chart to compare, or
+    /// with the Compare charts setting off.
+    func startComparing() {
+        guard canCompare else { return }
+        openComparison = TablesComparison()
+    }
+
+    /// Closes the comparison and shows the plain table in its place, if the
+    /// pickers still name a chart.
+    func stopComparing() {
+        guard openComparison != nil else { return }
+        openComparison = nil
+        isTableOpen = false
+        viewTable()
     }
 
     /// Moving to a verb that has no passive leaves maʿrūf selected. The voice row

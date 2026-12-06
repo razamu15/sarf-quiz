@@ -8,8 +8,7 @@ extension TablesModel {
     ///
     /// Used by: the button under the pickers, the line above it, the table.
     var chart: Chart? {
-        guard let verb = chosen else { return nil }
-        let spec = ConjugationSpec(root: verb.root, form: verb.form, shape: shape)
+        guard let verb = chosen, let spec = shownSpec else { return nil }
         guard let words = conjugation.fullTable(spec) else { return .missing }
         // The count comes from the words, so a chart with a gap says so.
         let rows = tense.slots.compactMap { slot in words[slot].map { ChartRow(slot: slot, word: $0) } }
@@ -27,6 +26,14 @@ extension TablesModel {
 
     /// Only the present has a mood.
     var showsMood: Bool { tense == .mudari }
+
+    /// The verb, its form and the chart the pickers name, or nil while searching.
+    /// It is the left side of a comparison.
+    ///
+    /// Used by: the chart, and the comparison.
+    var shownSpec: ConjugationSpec? {
+        chosen.map { ConjugationSpec(root: $0.root, form: $0.form, shape: shape) }
+    }
 
     /// The chart the pickers name. A remembered voice or mood that the tense
     /// doesn't use is not part of it.
