@@ -28,6 +28,7 @@ struct PracticeQuizTypeRow: View {
     @ScaledMetric(relativeTo: .body) private var dotSize: CGFloat = 8
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         // At the accessibility text sizes the Arabic goes under the name, so neither is
@@ -36,7 +37,7 @@ struct PracticeQuizTypeRow: View {
         let words = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
                             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Midad.space2))
         return Button(action: action) {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: isLarge ? .top : .center, spacing: Midad.space3) {
                     mark
                     words {
@@ -54,19 +55,26 @@ struct PracticeQuizTypeRow: View {
                     }
                     Spacer(minLength: 0)
                 }
-                if isSelected {
-                    Text(summary.bidiIsolated)
-                        // CHOICE: `caption`, as a hint is set; the design sets it at 13/18.
-                        .typeStyle(.caption)
-                        .foregroundStyle(Midad.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                        // Under the name, past the mark.
-                        .padding(.leading, markSize + Midad.space3)
-                }
+                Text(summary.bidiIsolated)
+                    // CHOICE: `caption`, as a hint is set; the design sets it at 13/18.
+                    .typeStyle(.caption)
+                    .foregroundStyle(Midad.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    // Under the name, past the mark.
+                    .padding(.leading, markSize + Midad.space3)
+                    .padding(.top, 2)
+                    // Always laid out, and folded to no height while not chosen, so it
+                    // opens and closes with its row instead of appearing in place.
+                    .frame(height: isSelected ? nil : 0, alignment: .top)
+                    .clipped()
+                    .opacity(isSelected ? 1 : 0)
+                    .accessibilityHidden(!isSelected)
             }
             .padding(.vertical, Midad.space3)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
+            // The tapped row moves with the others, not with the button's press.
+            .animation(Self.motion(reduceMotion: reduceMotion), value: isSelected)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -81,14 +89,25 @@ struct PracticeQuizTypeRow: View {
                 .fill(isSelected ? Midad.select : Color.clear)
             Circle()
                 .strokeBorder(isSelected ? Midad.selectLine : Midad.lineStrong, lineWidth: 1.5)
-            if isSelected {
-                Circle()
-                    .fill(Midad.onSelect)
-                    .frame(width: dotSize, height: dotSize)
-            }
+            // Always drawn, so it grows in and shrinks out inside its ring as the row moves.
+            Circle()
+                .fill(Midad.onSelect)
+                .frame(width: dotSize, height: dotSize)
+                .scaleEffect(isSelected ? 1 : 0)
+                .opacity(isSelected ? 1 : 0)
         }
         .frame(width: markSize, height: markSize)
         .accessibilityHidden(true)
+    }
+
+    // CHOICE: the app's 0.2 s ease, as a Practice card opens; none with Reduce Motion.
+    /// How the choice moves from one row to another: the rows shift, one line leaves
+    /// and one arrives, one dot shrinks out and one grows in, all together.
+    ///
+    /// Used by: the row's own label; PracticeQuizTypeSection, around the tap;
+    /// PracticeQuizTypeRowTests.
+    nonisolated static func motion(reduceMotion: Bool) -> Animation? {
+        reduceMotion ? nil : .easeInOut(duration: 0.2)
     }
 }
 

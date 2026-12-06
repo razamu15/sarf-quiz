@@ -15,8 +15,15 @@ import SwiftUI
 struct PracticeQuizTypeSection: View {
     let model: PracticeModel
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        let rows = Self.rows(model.draft, choose: model.choose)
+        // The whole screen follows the choice in one motion: these rows, the card's
+        // height, the cards under it.
+        let motion = PracticeQuizTypeRow.motion(reduceMotion: reduceMotion)
+        let rows = Self.rows(model.draft) { quizType in
+            withAnimation(motion) { model.choose(quizType) }
+        }
         VStack(alignment: .leading, spacing: 0) {
             ForEach(rows.indices, id: \.self) { index in
                 if index > 0 {
