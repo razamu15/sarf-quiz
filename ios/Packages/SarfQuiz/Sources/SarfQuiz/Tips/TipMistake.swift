@@ -16,8 +16,7 @@ import SarfCore
 /// A test of picked keys stops on a typed word, and a test of a typed word stops
 /// on picked keys: a row asking the wrong one is a mistake in its table.
 ///
-/// Used by: Tip.cell(for:) and every row's lookup under Tables/; TipTrigger, for
-/// the two-tense test and the typed-word tests.
+/// Used by: Tip.cell(for:) and every row's lookup under Tables/.
 struct TipMistake {
     let confusion: Confusion
     let question: Question
@@ -122,17 +121,6 @@ struct TipMistake {
         }
     }
 
-    /// The typed word's letters, vowels aside, are not the accepted word's:
-    /// يَكْتُبَ for يَنْصُرَ.
-    var otherLetters: Bool {
-        switch confusion {
-        case .typed(_, let text, let acceptedWord, _):
-            return !sameSkeleton(text, acceptedWord)
-        case .keys:
-            preconditionFailure("the other-letters test reads a typed word, and this verdict was picked")
-        }
-    }
-
     /// The typed word first differs from the accepted word at its last letter:
     /// يَنْصُرُ for يَنْصُرَ.
     var divergesAtLastLetter: Bool {
@@ -189,7 +177,7 @@ struct TipMistake {
 ///     مُسْتَخْرِج · مُسْتَخْرَج    true
 ///     مُسْتَخْرِج · مُخْرَج        false
 ///
-/// Used by: TipMistake's sameLettersOtherVowels and otherLetters.
+/// Used by: TipMistake.sameLettersOtherVowels.
 private func sameSkeleton(_ given: String, _ wanted: String) -> Bool {
     // Marks with no letter under them share no letters.
     given != wanted && bareLetters(given) == bareLetters(wanted) && !bareLetters(given).isEmpty
@@ -200,7 +188,7 @@ private func sameSkeleton(_ given: String, _ wanted: String) -> Bool {
 ///
 ///     كَتَبَ  →  كتب
 ///
-/// Used by: sameSkeleton(_:_:).
+/// Used by: sameSkeleton(_:_:), TipMistake.otherLettersAtTheEnd.
 private func bareLetters(_ word: String) -> String {
     String(word.unicodeScalars.filter { !(0x064B...0x0652).contains($0.value) && $0.value != 0x0670 })
 }
