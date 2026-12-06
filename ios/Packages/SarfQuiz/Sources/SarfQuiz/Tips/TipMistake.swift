@@ -131,6 +131,42 @@ struct TipMistake {
             preconditionFailure("the last-letter test reads a typed word, and this verdict was picked")
         }
     }
+
+    // MARK: The word picked, and a typed word's last letters
+
+    /// The word the picked option stands for, on a one-pick question whose
+    /// options are words: مُسْتَخْرَج picked for مُسْتَخْرِج is خرج X's ism mafʿūl.
+    ///
+    /// Used by: DerivedPickTips and FromMeaningTips, to tell what the picked word differs in.
+    var pickedWordSpec: WordSpec {
+        guard case .keys(_, let picked, _) = confusion, case .choice(_, let options) = question.response else {
+            preconditionFailure("the picked word is read on a choice of words, and this verdict was not one")
+        }
+        // grade() takes exactly one pick on a one-pick question.
+        guard picked.count == 1, let option = options.first(where: { $0.key == picked[0] }) else {
+            preconditionFailure("a wrong one-pick answer picks one offered option, and this one picked \(picked)")
+        }
+        guard let wordSpec = option.wordSpec else {
+            preconditionFailure("a word option keeps its word spec, and \(option.key) has none")
+        }
+        return wordSpec
+    }
+
+    /// The typed word's letters, vowels aside, are the accepted word's with
+    /// letters added or left off at the end: يَرْمِي for لَمْ يَرْمِ, يَكْتُبْ for
+    /// يَكْتُبُونَ.
+    ///
+    /// Used by: ProduceTips, which reads it with divergesAtLastLetter as a miss at the end.
+    var otherLettersAtTheEnd: Bool {
+        switch confusion {
+        case .typed(_, let text, let acceptedWord, _):
+            let typed = bareLetters(text)
+            let accepted = bareLetters(acceptedWord)
+            return typed != accepted && !typed.isEmpty && (typed.hasPrefix(accepted) || accepted.hasPrefix(typed))
+        case .keys:
+            preconditionFailure("the letters-at-the-end test reads a typed word, and this verdict was picked")
+        }
+    }
 }
 
 /// Two different words with the same letters once the vowels are off: the near
