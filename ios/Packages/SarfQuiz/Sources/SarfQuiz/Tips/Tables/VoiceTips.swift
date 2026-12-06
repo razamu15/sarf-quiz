@@ -58,7 +58,7 @@ extension Tip {
 ///
 /// The grids are the same whichever way round the two were mixed up.
 ///
-/// Used by: Tip.cell(for:); the cell check (mixedUpCell(on:)).
+/// Used by: Tip.cell(for:); FromMeaningTips and the cell check (mixedUpCell(on:)).
 enum VoiceTips {
     /// The cell a Voice mistake lands on. Nil when the grid has no cell for the
     /// word: a hole.
@@ -79,7 +79,8 @@ enum VoiceTips {
     ///
     ///     كتب IV muḍāriʿ   →   mixedUpInMudari[.iv][.salim]
     ///
-    /// Used by: cell(for:); TipGridTests and VoiceTipReport, which walk every real word.
+    /// Used by: cell(for:); FromMeaningTips, when the verb picked differs from the
+    /// one wanted only in voice; TipGridTests and VoiceTipReport, which walk every real word.
     static func mixedUpCell(on word: WordSpec) -> TipCell? {
         guard let tense = word.tense else {
             preconditionFailure("the Voice row is asked of a chart word, and \(word.rootKey)'s is a derived noun")
