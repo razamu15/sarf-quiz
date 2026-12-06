@@ -49,7 +49,7 @@ extension QuizModel {
     /// tips its sheet showed.
     static func answerSheetTips(for answer: Answer) -> [AnswerSheetTip] {
         Tip.forEachMissedRow(of: answer).map { missedRow in
-            AnswerSheetTip(rowName: tipRowName(of: missedRow.category), text: QuizCopy.tipLine(missedRow.tip))
+            AnswerSheetTip(rowName: tipRowName(of: missedRow.category), line: QuizCopy.tipLine(missedRow.tip))
         }
     }
 

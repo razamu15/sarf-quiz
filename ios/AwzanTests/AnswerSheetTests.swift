@@ -79,6 +79,9 @@ struct AnswerSheetTests {
     /// How many points of the sheet's details with these tips are `inkMuted`. Every other
     /// text is empty. The details are drawn on their own: in the sheet they sit in a
     /// scroll view, which an offscreen drawing leaves blank.
+    /// A tip line with no words, so a test can count what else a tip draws.
+    private static let noLine = TipLine(rule: "", arabicExample: nil)
+
     private func tipPoints(_ tips: [AnswerSheetTip]) throws -> Double {
         try RenderedView(
             AnswerSheetDetails(diff: nil, facts: Self.noFacts, tips: tips)
@@ -89,7 +92,7 @@ struct AnswerSheetTests {
     /// A tip with no text and no row name draws only the lightbulb, and only beside the
     /// first: a second or a third tip adds no lightbulb.
     @Test func theSheetDrawsOneLightbulbHoweverManyTips() throws {
-        let blank = AnswerSheetTip(rowName: nil, text: "")
+        let blank = AnswerSheetTip(rowName: nil, line: Self.noLine)
         let none = try tipPoints([])
         let one = try tipPoints([blank])
         let three = try tipPoints([blank, blank, blank])
@@ -100,7 +103,7 @@ struct AnswerSheetTests {
 
     /// Every tip is drawn, eight as readily as two: a parse card can miss every row.
     @Test func everyTipIsDrawn() throws {
-        func tip(_ rowName: String) -> AnswerSheetTip { AnswerSheetTip(rowName: rowName, text: "") }
+        func tip(_ rowName: String) -> AnswerSheetTip { AnswerSheetTip(rowName: rowName, line: Self.noLine) }
         let two = try tipPoints([tip("Form"), tip("Tense")])
         let eight = try tipPoints(["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be", "Gender", "Person",
                                    "Number"].map(tip))
@@ -110,15 +113,15 @@ struct AnswerSheetTests {
     /// A tip's row name is drawn above it, in semibold: the same name draws more ink set
     /// as a row name than as the start of the tip's own line.
     @Test func aTipsRowNameIsDrawnInSemibold() throws {
-        let named = try tipPoints([AnswerSheetTip(rowName: "Who the doer can be", text: "")])
-        let plain = try tipPoints([AnswerSheetTip(rowName: nil, text: "Who the doer can be")])
+        let named = try tipPoints([AnswerSheetTip(rowName: "Who the doer can be", line: Self.noLine)])
+        let plain = try tipPoints([AnswerSheetTip(rowName: nil, line: TipLine(rule: "Who the doer can be", arabicExample: nil))])
         #expect(named > plain + 5)
     }
 
     /// A tip with no row name, on a question with one verdict, draws its line alone.
     @Test func aTipWithNoRowNameDrawsNoName() throws {
-        let unnamed = try tipPoints([AnswerSheetTip(rowName: nil, text: "")])
-        let named = try tipPoints([AnswerSheetTip(rowName: "Voice", text: "")])
+        let unnamed = try tipPoints([AnswerSheetTip(rowName: nil, line: Self.noLine)])
+        let named = try tipPoints([AnswerSheetTip(rowName: "Voice", line: Self.noLine)])
         #expect(named > unnamed + 5)
     }
 

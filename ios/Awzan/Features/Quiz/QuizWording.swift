@@ -218,18 +218,18 @@ enum QuizCopy {
         "“\(reading)”"
     }
 
-    // CHOICE: a tip's line is its rule and its example joined by one space, with
-    // nothing added between them.
-    /// One tip as the sheet prints it: the rule, then its Arabic example after a
-    /// space when it has one.
+    // FUTURE FIX, a tip's example as a list: `Tip.arabicExample` is one string with its
+    // entries joined by " · ", so they are split apart here. The tip itself should list them.
+    /// One tip as the screens print it: the rule, then its Arabic example as a list of
+    /// entries, the first first. A particle and its verb are one entry.
     ///
-    ///     voice-prefix-damma   A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf. يُكْتَبُ · يَكْتُبُ
+    ///     voice-before-the-last-letter   In Forms II, III and IV … fatḥa is majhūl.   ["يُكْتِبُ", "يُكْتَبُ"]
+    ///     doer-mudari-huma               The prefix يـ with the ending ـَانِ, … is هُمَا.   ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"]
     ///
     /// Used by: QuizModel.answerSheetTips(for:), for each tip; ResultsModel.Miss.tipLine, for a
     /// miss card's tip; QuizCopyTests, ResultsSaidTests.
-    static func tipLine(_ tip: Tip) -> String {
-        guard let arabicExample = tip.arabicExample else { return tip.english }
-        return "\(tip.english) \(arabicExample)"
+    static func tipLine(_ tip: Tip) -> TipLine {
+        TipLine(rule: tip.english, arabicExample: tip.arabicExample?.components(separatedBy: " · "))
     }
 
     // MARK: The Full table peek

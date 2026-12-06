@@ -23,6 +23,7 @@ struct QuizComponentsBench: View {
         case sheet = "quiz-sheet"
         case sheetTyped = "quiz-sheet-typed"
         case sheetRight = "quiz-sheet-right"
+        case sheetTips = "quiz-sheet-tips"
         case grid = "quiz-grid"
         case gridLeft = "quiz-grid-left"
         case gridOff = "quiz-grid-off"
@@ -41,6 +42,7 @@ struct QuizComponentsBench: View {
             case .sheet: "Quiz · answer sheet"
             case .sheetTyped: "Quiz · a typed miss"
             case .sheetRight: "Quiz · right, and diffs"
+            case .sheetTips: "Quiz · a sheet's tips"
             case .grid: "Quiz · paradigm grid"
             case .gridLeft: "Quiz · grid, labels left"
             case .gridOff: "Quiz · grid, no labels"
@@ -71,6 +73,7 @@ struct QuizComponentsBench: View {
             case .sheet: sheet
             case .sheetTyped: sheetTyped
             case .sheetRight: sheetRight
+            case .sheetTips: sheetTips
             case .grid: grid
             case .gridLeft: gridLeft
             case .gridOff: gridOff
@@ -176,10 +179,14 @@ struct QuizComponentsBench: View {
                     "One written form, several readings: who the doer can be.",
                 ]),
             tips: [
-                AnswerSheetTip(rowName: "Tense", text: "In Forms I, II and III, one of أ ن ي ت in front of the root "
-                               + "means a muḍāriʿ. A māḍī puts nothing there. نَصَرَ · يَنْصُرُ"),
-                AnswerSheetTip(rowName: "Who the doer can be", text: "In the muḍāriʿ, هِيَ and أَنْتَ are written "
-                               + "the same: the prefix تـ with no ending. Both are right. تَكْتُبُ"),
+                AnswerSheetTip(rowName: "Tense", line: TipLine(
+                    rule: "In Forms I, II and III, one of أ ن ي ت in front of the root means a muḍāriʿ. "
+                        + "A māḍī puts nothing there.",
+                    arabicExample: ["نَصَرَ", "يَنْصُرُ"])),
+                AnswerSheetTip(rowName: "Who the doer can be", line: TipLine(
+                    rule: "In the muḍāriʿ, هِيَ and أَنْتَ are written the same: the prefix تـ with no ending. "
+                        + "Both are right.",
+                    arabicExample: ["تَكْتُبُ"])),
             ],
             continueButton: AnswerSheetButton("Continue") {},
             quitButton: AnswerSheetButton("Quit") {},
@@ -240,6 +247,40 @@ struct QuizComponentsBench: View {
             caption("diff: nothing to mark, and no note")
             AnswerDiff(typed: "يَنْصُرُ", typedLabel: "You wrote", expected: "يَنْصُرُ", expectedLabel: "Correct",
                        divergeAt: nil, note: nil)
+        }
+    }
+
+    /// The sheet's details for يَكْتُبَانِ read as يَكْتُبُ with four rows missed: Arabic
+    /// inside the rules, a pair with a particle, and the facts' frame with no rule after it.
+    private var sheetTips: some View {
+        Group {
+            caption("four tips: Arabic in the rules, pairs read right to left, لَنْ kept with its verb")
+            AnswerSheetDetails(
+                diff: nil,
+                facts: AnswerSheetFacts(
+                    word: "يَكْتُبَانِ", source: "from كَتَبَ يَكْتُبُ · Form I",
+                    line: [
+                        AnswerSheetFact(arabic: "مُضَارِع", english: "present"),
+                        AnswerSheetFact(arabic: "مَعْرُوف", english: "maʿrūf"),
+                        AnswerSheetFact(arabic: "مَرْفُوع", english: "marfūʿ"),
+                        AnswerSheetFact(arabic: "هُمَا", english: "they two (m)"),
+                    ],
+                    notes: []),
+                tips: [
+                    AnswerSheetTip(rowName: "Gender", line: TipLine(
+                        rule: "The prefix يـ is masculine, unless the word ends in ـْنَ for هُنَّ.",
+                        arabicExample: ["يَكْتُبُونَ", "يَكْتُبْنَ"])),
+                    AnswerSheetTip(rowName: "Person", line: TipLine(
+                        rule: "The prefix يـ is 3rd person, and so is تـ in هِيَ and هُمَا (f).",
+                        arabicExample: ["يَكْتُبُ", "تَكْتُبُ"])),
+                    AnswerSheetTip(rowName: "Number", line: TipLine(
+                        rule: "The ending ـَانِ, or ـَا once the nūn drops, is dual.",
+                        arabicExample: ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"])),
+                    AnswerSheetTip(rowName: "Voice", line: TipLine(
+                        rule: "In Forms II, III and IV the prefix has a ḍamma in both voices. Look before the "
+                            + "last letter: kasra is maʿrūf, fatḥa is majhūl.",
+                        arabicExample: ["يُكْتِبُ", "يُكْتَبُ"])),
+                ])
         }
     }
 

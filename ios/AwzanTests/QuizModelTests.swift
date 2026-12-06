@@ -179,7 +179,7 @@ struct QuizModelTests {
         #expect(sheet.verdict == .cross)
         #expect(sheet.verdictWord == "Not quite")
         let missedRowTips = Tip.forEachMissedRow(of: answer)
-        #expect(sheet.tips.map(\.text) == missedRowTips.map { QuizCopy.tipLine($0.tip) })
+        #expect(sheet.tips.map(\.line) == missedRowTips.map { QuizCopy.tipLine($0.tip) })
         switch answer.question.response {
         case .parse:          #expect(sheet.tips.map(\.rowName) == missedRowTips.map { $0.category.label })
         case .choice, .typed: #expect(sheet.tips.allSatisfy { $0.rowName == nil })

@@ -15,8 +15,8 @@ extension ResultsModel.Miss {
 
     /// The tip's line, as the answer sheet printed it. Nil when no tip fits.
     ///
-    ///     taa-serves-hiya-and-anta   The تـ prefix serves both هِيَ and أَنْتَ — …
+    ///     doer-same-hiya-anta   In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … Both are right.   ["تَكْتُبُ"]
     ///
     /// Used by: ResultsMissCard, under the sentences.
-    var tipLine: String? { tip.map(QuizCopy.tipLine) }
+    var tipLine: TipLine? { tip.map(QuizCopy.tipLine) }
 }

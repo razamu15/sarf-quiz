@@ -28,8 +28,10 @@ import SwiftUI
                     "One written form, several readings: who the doer can be.",
                 ]),
             tips: [
-                AnswerSheetTip(rowName: "Who the doer can be", text: "In the muḍāriʿ, هِيَ and أَنْتَ are written "
-                               + "the same: the prefix تـ with no ending. Both are right. تَكْتُبُ"),
+                AnswerSheetTip(rowName: "Who the doer can be", line: TipLine(
+                    rule: "In the muḍāriʿ, هِيَ and أَنْتَ are written the same: the prefix تـ with no ending. "
+                        + "Both are right.",
+                    arabicExample: ["تَكْتُبُ"])),
             ],
             continueButton: AnswerSheetButton("Continue") {},
             height: height,

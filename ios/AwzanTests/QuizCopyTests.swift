@@ -54,13 +54,29 @@ struct QuizCopyTests {
         #expect(QuizCopy.quotedReading("she helps / will help") == "\u{201C}she helps / will help\u{201D}")
     }
 
-    /// A tip with an example prints it after a space; one without prints the rule alone.
+    /// A tip's line is its rule, then its example's words, the first first.
     @Test func aTipsLine() {
-        #expect(QuizCopy.tipLine(.voicePrefixDamma)
-                == "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf. يُكْتَبُ · يَكْتُبُ")
+        #expect(QuizCopy.tipLine(.voicePrefixDamma) == TipLine(
+            rule: "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf.",
+            arabicExample: ["يُكْتَبُ", "يَكْتُبُ"]))
+    }
+
+    /// A particle and its verb are one entry of the example, so they are drawn together.
+    @Test func aParticleStaysWithItsVerb() {
+        #expect(QuizCopy.tipLine(.doerMudariHuma).arabicExample == ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"])
+        #expect(QuizCopy.tipLine(.irabDoubledJazm).arabicExample == ["لَمْ يَمُدَّ", "لَمْ يُمَدِّدْ"])
+    }
+
+    /// An example of one word is a list of one.
+    @Test func anExampleOfOneWord() {
+        #expect(QuizCopy.tipLine(.doerSameHiyaAnta).arabicExample == ["تَكْتُبُ"])
+    }
+
+    /// A tip with no example has none on its line.
+    @Test func aTipWithNoExample() {
         // No tip in the tables lacks an example today, so this one is made here.
         let withoutExample = Tip(id: "no-example", english: "The rule alone.", arabicExample: nil)
-        #expect(QuizCopy.tipLine(withoutExample) == "The rule alone.")
+        #expect(QuizCopy.tipLine(withoutExample) == TipLine(rule: "The rule alone.", arabicExample: nil))
     }
 
     // MARK: The Full table peek

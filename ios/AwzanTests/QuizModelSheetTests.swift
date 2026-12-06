@@ -17,7 +17,7 @@ private func modelAsking(_ questions: [Question]) throws -> QuizModel {
 ///
 /// Used by: the tests below.
 private func sheetTip(_ rowName: String?, _ tip: Tip) -> AnswerSheetTip {
-    AnswerSheetTip(rowName: rowName, text: QuizCopy.tipLine(tip))
+    AnswerSheetTip(rowName: rowName, line: QuizCopy.tipLine(tip))
 }
 
 @Suite("The Quiz model's answer sheet") @MainActor

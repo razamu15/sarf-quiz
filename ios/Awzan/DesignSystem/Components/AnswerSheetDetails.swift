@@ -116,9 +116,7 @@ struct AnswerSheetDetails: View {
                                 .typeStyle(.body)
                                 .foregroundStyle(Midad.inkMuted)
                         }
-                        // CHOICE: `body` (15/22); the design's tip is 14/21, which no style holds.
-                        RunningText(tip.text, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
-                            .foregroundStyle(Midad.inkMuted)
+                        TipLineText(tip.line)
                     }
                     .accessibilityElement(children: .combine)
                 }

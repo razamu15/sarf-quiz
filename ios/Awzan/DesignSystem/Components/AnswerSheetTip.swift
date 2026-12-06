@@ -13,10 +13,10 @@ public struct AnswerSheetTip: Equatable, Sendable {
     /// `Who the doer can be`. Nil on a question with one verdict, which has no rows.
     public let rowName: String?
     /// The rule, then its Arabic example.
-    public let text: String
+    public let line: TipLine
 
-    public init(rowName: String?, text: String) {
+    public init(rowName: String?, line: TipLine) {
         self.rowName = rowName
-        self.text = text
+        self.line = line
     }
 }
