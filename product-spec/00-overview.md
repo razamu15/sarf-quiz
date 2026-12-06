@@ -72,7 +72,7 @@ v1 has no analytics, no accounts and a privacy label of *"Data not collected"*, 
 (the stats strip now has numbers).
 
 **Flow 2 — the answer loop.** Read the card → answer (one tap / tick-and-Check / type-and-Check) → the sheet rises with
-verdict, explanation and up to two tips while the word stays on screen → optionally *Full table* (peek) → Continue.
+verdict, explanation and a tip for each missed row while the word stays on screen → optionally *Full table* (peek) → Continue.
 
 **Flow 3 — configure.** Practice → pick what kind of question → verb type → form → tense / iʿrāb / voice → watch the
 pinned bar say what that asks and how many → choose a length → Start.

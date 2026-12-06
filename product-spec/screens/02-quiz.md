@@ -203,13 +203,13 @@ explanation and tips, up to most of the screen.
 | 1 | **Head** | **Verdict** — icon + word: ✓ **Correct** / ✕ **Not quite** (icon + word + colour: three channels, because one fails for someone). On a parse card, a line under it **names the rows that went wrong**: *Four rows right · **Who the doer can be** missed.* (owner, 2026-11-11). Then **the reading**, serif italic, which shows once the sheet is opened tall (owner, 2026-11-11). **Full table** — small button at the right (SF `square.grid.2x2`). |
 | 2 | **Diff** | *Typed answers only, on a miss.* See below. |
 | 3 | **The word's facts** | 🔒 **D96** No longer a sentence. The word large, with **from <citation> · Form N**; then **one right-to-left line** of Arabic facts with the English under each, as the chips word them (`مُضَارِع` present · `مَعْرُوف` maʿrūf · `مَرْفُوع` marfūʿ · `هِيَ` she), wrapping rather than shrinking; then short **notes**: the bāb (*It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.*), several readings, the particle. Every Arabic run is isolated (D-62). Same shape for all six question types. |
-| 4 | **Tips** | ≤ **2**, **wrong answers only**. On a parse card a tip is matched **per wrong axis** and the first two of the card are shown — so a card missing two rows can still only spend two lines. The lightbulb mark (SF `lightbulb`) is on the **first tip only**. Empty list → renders nothing, never filler. |
+| 4 | **Tips** | **Wrong answers only.** On a parse card **one tip for every missed row**, in card order, each under its row's name, with no cap. A missed row whose table has no tip shows nothing. The lightbulb mark (SF `lightbulb`) is on the **first tip only**. Empty list → renders nothing, never filler. |
 | — | **Continue** | The one forward action: primary, under the thumb, with an outlined **Quit** to its left (D95) — the same row as Quit and Check while answering. Reads **See results** on the last question. |
 
 **Why one action.** *Full table* is a small button in the head, not a second button beside Continue: two buttons on one line make you choose before you have read
 anything, and only one of them moves the session on. The reading and the verdict share a block because they are one thought — what you said, and what the word meant.
 
-**Accepted consequence.** On a small phone, a question plus a two-tip sheet does not fit at once. The card compacts and the
+**Accepted consequence.** On a small phone, a question plus a sheet with tips does not fit at once, and a sheet with several tips scrolls its details. The card compacts and the
 answer area scrolls under the sheet — and for a parse card the collapse-and-scroll rule above is what keeps the missed row visible.
 
 ⚠️ **The reading of an ambiguous word must list every valid reading.** A parse card has one sheet for the whole word, so its
@@ -330,7 +330,7 @@ the checklist exposes each option as a toggle with its state; the sheet is annou
 - [ ] **No `bab` question is ever built**; the bāb appears only in the sheet's explanation.
 - [ ] The reading on the sheet **lists every valid reading** when the word is ambiguous.
 - [ ] No `sign` colour on any prompt card, ever; only diverging cluster / governing particle after grading.
-- [ ] A wrong card shows ≤2 tips total however many rows it missed; a fully right card shows none.
+- [ ] A wrong card shows one tip for each missed row that has one, under the row's name; a fully right card shows none.
 - [ ] *Full table* opens the peek, outlines **every correct doer slot**, returns to the same question, and **does not end the run**; absent for derived-noun questions.
 - [ ] Quit → answers already given are in history; ending endless with 0 answers stores nothing.
 - [ ] Killing the app after answer 3 leaves 3 answers stored.

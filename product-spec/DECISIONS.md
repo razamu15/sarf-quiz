@@ -105,7 +105,7 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 | **D-25** | **Typed answers use the system Arabic keyboard entirely** — no accessory row, no custom keys. | 🔒 | app-review "Settled: the OS keyboard, entirely" |
 | **D-26** | **Grading is fully strict** — NFC, final ḥaraka counts; a miss reports the first diverging cluster. | 🔒 | app-review "Settled: fully strict grading" |
 | **D-27** | **A user with no Arabic keyboard must be handled** — detect, walk to Settings. (Design of the sheet is open, Q-10.) | 🔒 | SPEC §5.2 · app-review |
-| **D-28** | **Tips fire on the confusion, not the word;** wrong answers only; the first two shown; a declarative registry with a declared `category`; coverage asserted. | 🔒 | ROADMAP A3 |
+| **D-28** | **Tips fire on the confusion, not the word;** wrong answers only; ~~the first two shown; a declarative registry with a declared `category`; coverage asserted~~. **Changed 2026-12-05:** one tip for every missed row with no cap, looked up in a written-out grid for each row, and no tip where a cell says none. | 🔒 | ROADMAP A3 |
 | **D-29** | **Endless mode:** a stream with a running score and **End quiz**; no total (`null`, never `Infinity`). | 🔒 | SPEC §5.2 |
 | **D-30** | ♻️ *Superseded by D-80.* **A Home drill is a bundle** — the live kinds applied to one word; **5 words**; a word that supports only two kinds contributes two. | 🔒 | hist-rel step 4 · `drills.js` |
 
