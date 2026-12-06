@@ -100,6 +100,7 @@ enum TipGridReport {
         return url
     }
 
+    // CHOICE: its own variable, so rewriting the tip reports never rewrites the chart audits.
     /// Writes the report when AWZAN_WRITE_TIPS is set; otherwise fails when the
     /// committed file is not this text.
     ///

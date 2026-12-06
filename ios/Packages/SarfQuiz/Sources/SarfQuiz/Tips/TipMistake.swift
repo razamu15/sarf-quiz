@@ -50,6 +50,8 @@ struct TipMistake {
         said(one, for: other) || said(other, for: one)
     }
 
+    // CHOICE: `was` may have been picked too: maʿrūf and majhūl both picked where
+    // maʿrūf alone was right still says majhūl for maʿrūf.
     /// `said` was picked and was not right, and `was` was right: marfūʿ said
     /// where mabnī was.
     func said(_ said: OptionKey, for was: OptionKey) -> Bool {

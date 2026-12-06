@@ -2,6 +2,10 @@
 
 import SarfCore
 
+// CHOICE: a dictionary written out in full, not a switch, so the grid reads as the
+// table it is; a missing cell compiles, and the cell check in TipGridTests fails on it.
+// CHOICE: a split shared by several cells is one named value below, not fourteen
+// pronouns copied into each.
 extension VoiceTips {
     /// Maʿrūf and majhūl mixed up on a māḍī, either way round: the cell for each
     /// form and verb type. The two lafīf types have no engine, so no words, and

@@ -3,6 +3,8 @@
 import SarfCore
 @testable import SarfQuiz
 
+// CHOICE: read on a card holding every chart, the widest pool, so the report counts
+// every word a two-tense tip can reach.
 /// The Voice row's report. Each word is read as on a card holding every chart,
 /// so a word another tense also spells counts as two tenses.
 ///
