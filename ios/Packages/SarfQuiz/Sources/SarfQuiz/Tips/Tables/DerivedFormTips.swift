@@ -23,7 +23,8 @@ extension Tip {
 
     static let derivedFormIVParticiple = Tip(
         id: "derived-form-iv-participle",
-        english: "مُـ straight before the root, with a sukūn on its first letter, means Form IV.",
+        english: "مُـ straight before the root, a sukūn on its first letter and nothing added inside "
+            + "means Form IV.",
         arabicExample: "مُكْرِم · مُكْرَم")
 
     static let derivedFormVParticiple = Tip(

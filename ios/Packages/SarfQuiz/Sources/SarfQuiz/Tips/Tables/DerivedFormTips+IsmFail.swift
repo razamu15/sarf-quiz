@@ -54,7 +54,7 @@ extension DerivedFormTips {
             .lafifMaqrun:  .noTip,
         ],
         .iv: [
-            .salim:        .noTip,
+            .salim:        .tip(.derivedFormIVParticiple),
             .mahmuz:       .tip(.derivedFormIVParticiple),
             .mudaaf:       .noTip,
             .mithalWaw:    .noTip,
