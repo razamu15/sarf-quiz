@@ -134,8 +134,9 @@ Part { axis, given: [string], expected: [string], correct: boolean }
 **Exactly one of `given` or `parts` is present, and `response.mode` says which**
 — carried, never inferred from shape, the same rule the tagged `prompt.kind`
 already enforces. A `Part` has the same `{given, expected, correct, axis}` shape
-an `Answer` does, which is why `tipsFor()` takes either and every tip's `when`
-clause works on both.
+an `Answer` does, so Results and history read either the same way. The
+prototype has no recognition tips; they live in the Swift package
+(`ios/Packages/SarfQuiz/Sources/SarfQuiz/Tips/`).
 
 **Two denominators, and they are both right** (D-77): the session score counts
 **cards** — four right rows and one wrong is a wrong card — while history counts
@@ -431,7 +432,7 @@ that matters — it depends on no *behaviour*, only on data — and
 cd web-prototype && node test/smoke.mjs
 ```
 
-417 assertions; the first 112 are hand-typed conjugation and meaning parity and
+546 assertions; the first 112 are hand-typed conjugation and meaning parity and
 must stay byte-identical.
 
 **For any engine or refactor work, that is not enough.** Snapshot the full
