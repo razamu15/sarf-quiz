@@ -1,0 +1,78 @@
+// The Pick the verb from its meaning row's tips on real questions: each way the word picked can differ, read through the public lookup.
+
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+@Suite("FromMeaningTips on real questions")
+struct FromMeaningTipsTests {
+    private let questions: TipQuestions
+
+    init() throws {
+        questions = try TipQuestions()
+    }
+
+    /// 'He will not write' answered without لَنْ gets the لَنْ tip.
+    @Test func willNotAnsweredWithoutLan() throws {
+        #expect(try tip(for: ("كتب", .mudari, .malum, .nasb, .p3ms), picking: { $0.mood != .nasb })
+            == .fromMeaningWillNotIsLan)
+    }
+
+    /// 'He did not write' answered without لَمْ gets the لَمْ tip.
+    @Test func didNotAnsweredWithoutLam() throws {
+        #expect(try tip(for: ("كتب", .mudari, .malum, .jazm, .p3ms), picking: { $0.mood != .jazm })
+            == .fromMeaningDidNotIsLam)
+    }
+
+    /// لَنْ or لَمْ picked for 'he wrote' gets the tip on that particle.
+    @Test func aParticlePickedForAMeaningWithNoNot() throws {
+        #expect(try tip(for: ("كتب", .madi, .malum, nil, .p3ms), picking: { $0.mood == .nasb })
+            == .fromMeaningWillNotIsLan)
+        #expect(try tip(for: ("كتب", .madi, .malum, nil, .p3ms), picking: { $0.mood == .jazm })
+            == .fromMeaningDidNotIsLam)
+    }
+
+    /// The marfūʿ muḍāriʿ picked for 'he wrote' gets the past-or-present tip.
+    @Test func anotherTensePicked() throws {
+        #expect(try tip(for: ("كتب", .madi, .malum, nil, .p3ms), picking: { $0.tense == .mudari && $0.mood == .raf })
+            == .fromMeaningPastOrPresent)
+    }
+
+    /// The māḍī picked for 'write!' gets the command tip.
+    @Test func aCommandMissed() throws {
+        #expect(try tip(for: ("كتب", .amr, .malum, nil, .p2ms), picking: { $0.tense == .madi })
+            == .fromMeaningCommandIsAmr)
+    }
+
+    /// كُتِبَ picked for 'he wrote' reads the Voice row's grid.
+    @Test func anotherVoicePicked() throws {
+        #expect(try tip(for: ("كتب", .madi, .malum, nil, .p3ms),
+                        picking: { $0.tense == .madi && $0.voice == .majhul && $0.slot == .p3ms })
+            == .voiceDammaThenKasra)
+    }
+
+    /// Another doer of the same chart gets no tip.
+    @Test func anotherDoerGetsNoTip() throws {
+        #expect(try tip(for: ("كتب", .madi, .malum, nil, .p3ms),
+                        picking: { $0.tense == .madi && $0.voice == .malum && $0.slot != .p3ms }) == nil)
+    }
+
+    /// The tip for this Form I word's meaning, the first offered word `picking`
+    /// accepts picked, from the first seed that offers one.
+    private func tip(for word: (rootKey: String, tense: Tense, voice: Voice, mood: Mood?, slot: PronounSlot),
+                     picking: (WordSpec) -> Bool) throws -> Tip? {
+        let drawn = try questions.drawn(word.rootKey, .i, word.tense, word.voice, word.mood, word.slot)
+        let pool = questions.everyChart(of: .fromMeaning, verbTypes: [.salim], forms: [.i])
+        for seed in UInt64(0)..<400 {
+            var random = SeededRandomSource(seed: seed)
+            guard let question = fromMeaningQuestion(about: drawn, in: pool, using: &random) else { continue }
+            let offered = try TipQuestions.options(of: question).first { option in
+                !option.isCorrect && option.wordSpec.map(picking) == true
+            }
+            guard let offered else { continue }
+            return try TipQuestions.tip(answering: question, with: .choice(picked: [offered.key]))
+        }
+        Issue.record("no seed offers the word wanted")
+        return nil
+    }
+}

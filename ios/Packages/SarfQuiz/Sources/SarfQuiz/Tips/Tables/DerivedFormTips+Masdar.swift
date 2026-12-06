@@ -1,0 +1,148 @@
+// The Which form it is from grid for a maṣdar: one cell for every form it was in and verb type.
+
+import SarfCore
+
+// CHOICE: a dictionary written out in full, not a switch, so the grid reads as the
+// table it is; a missing cell compiles, and the cell check fails on it.
+extension DerivedFormTips {
+    /// The form of a maṣdar answered wrongly: the cell for the form it was in
+    /// and its verb type, whichever form was said. A cell no word of the lexicon
+    /// reaches is none, and so is one whose sign is not on every word.
+    ///
+    ///     إِكْرَام said Form I          Form IV · sālim     derivedFormIVMasdar
+    ///     اِتِّصَال said Form VII        Form VIII · mithāl  none
+    ///
+    /// Used by: cell(on:); DerivedFormTipGridTests and DerivedFormTipReport.
+    static let formOfMasdar: [VerbForm: [VerbType: TipCell]] = [
+        .i: [
+            .salim:        .tip(.derivedFormIMasdar),
+            .mahmuz:       .tip(.derivedFormIMasdar),
+            .mudaaf:       .tip(.derivedFormIMasdar),
+            .mithalWaw:    .tip(.derivedFormIMasdar),
+            .mithalYa:     .tip(.derivedFormIMasdar),
+            .ajwafWaw:     .tip(.derivedFormIMasdar),
+            .ajwafYa:      .tip(.derivedFormIMasdar),
+            .naqisWaw:     .tip(.derivedFormIMasdar),
+            .naqisYa:      .tip(.derivedFormIMasdar),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .ii: [
+            .salim:        .tip(.derivedFormIIMasdar),
+            .mahmuz:       .tip(.derivedFormIIMasdar),
+            .mudaaf:       .tip(.derivedFormIIMasdar),
+            .mithalWaw:    .tip(.derivedFormIIMasdar),
+            .mithalYa:     .tip(.derivedFormIIMasdar),
+            .ajwafWaw:     .tip(.derivedFormIIMasdar),
+            .ajwafYa:      .tip(.derivedFormIIMasdar),
+            .naqisWaw:     .tip(.derivedFormIIMasdar),
+            .naqisYa:      .tip(.derivedFormIIMasdar),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .iii: [
+            .salim:        .tip(.derivedFormIIIMasdar),
+            .mahmuz:       .tip(.derivedFormIIIMasdar),
+            .mudaaf:       .tip(.derivedFormIIIMasdar),
+            .mithalWaw:    .tip(.derivedFormIIIMasdar),
+            .mithalYa:     .tip(.derivedFormIIIMasdar),
+            .ajwafWaw:     .tip(.derivedFormIIIMasdar),
+            .ajwafYa:      .tip(.derivedFormIIIMasdar),
+            .naqisWaw:     .tip(.derivedFormIIIMasdar),
+            .naqisYa:      .tip(.derivedFormIIIMasdar),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .iv: [
+            .salim:        .tip(.derivedFormIVMasdar),
+            .mahmuz:       .tip(.derivedFormIVMasdar),
+            .mudaaf:       .tip(.derivedFormIVMasdar),
+            .mithalWaw:    .tip(.derivedFormIVMasdar),
+            .mithalYa:     .tip(.derivedFormIVMasdar),
+            .ajwafWaw:     .tip(.derivedFormIVMasdar),
+            .ajwafYa:      .tip(.derivedFormIVMasdar),
+            .naqisWaw:     .tip(.derivedFormIVMasdar),
+            .naqisYa:      .tip(.derivedFormIVMasdar),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .v: [
+            .salim:        .tip(.derivedFormVMasdar),
+            .mahmuz:       .tip(.derivedFormVMasdar),
+            .mudaaf:       .tip(.derivedFormVMasdar),
+            .mithalWaw:    .tip(.derivedFormVMasdar),
+            .mithalYa:     .tip(.derivedFormVMasdar),
+            .ajwafWaw:     .tip(.derivedFormVMasdar),
+            .ajwafYa:      .tip(.derivedFormVMasdar),
+            .naqisWaw:     .tip(.derivedFormVMasdar),
+            .naqisYa:      .tip(.derivedFormVMasdar),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .vi: [
+            .salim:        .tip(.derivedFormVIMasdar),
+            .mahmuz:       .tip(.derivedFormVIMasdar),
+            .mudaaf:       .tip(.derivedFormVIMasdar),
+            .mithalWaw:    .tip(.derivedFormVIMasdar),
+            .mithalYa:     .tip(.derivedFormVIMasdar),
+            .ajwafWaw:     .tip(.derivedFormVIMasdar),
+            .ajwafYa:      .tip(.derivedFormVIMasdar),
+            .naqisWaw:     .tip(.derivedFormVIMasdar),
+            .naqisYa:      .tip(.derivedFormVIMasdar),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .vii: [
+            .salim:        .tip(.derivedFormVIIMasdar),
+            .mahmuz:       .noTip,
+            .mudaaf:       .tip(.derivedFormVIIMasdar),
+            .mithalWaw:    .noTip,
+            .mithalYa:     .noTip,
+            .ajwafWaw:     .tip(.derivedFormVIIMasdar),
+            .ajwafYa:      .tip(.derivedFormVIIMasdar),
+            .naqisWaw:     .tip(.derivedFormVIIMasdar),
+            .naqisYa:      .tip(.derivedFormVIIMasdar),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .viii: [
+            .salim:        .tip(.derivedFormVIIIMasdar),
+            .mahmuz:       .tip(.derivedFormVIIIMasdar),
+            .mudaaf:       .tip(.derivedFormVIIIMasdar),
+            .mithalWaw:    .noTip,
+            .mithalYa:     .noTip,
+            .ajwafWaw:     .noTip,
+            .ajwafYa:      .tip(.derivedFormVIIIMasdar),
+            .naqisWaw:     .tip(.derivedFormVIIIMasdar),
+            .naqisYa:      .tip(.derivedFormVIIIMasdar),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .ix: [
+            .salim:        .noTip,
+            .mahmuz:       .noTip,
+            .mudaaf:       .noTip,
+            .mithalWaw:    .noTip,
+            .mithalYa:     .noTip,
+            .ajwafWaw:     .noTip,
+            .ajwafYa:      .noTip,
+            .naqisWaw:     .noTip,
+            .naqisYa:      .noTip,
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .x: [
+            .salim:        .tip(.derivedFormXMasdar),
+            .mahmuz:       .tip(.derivedFormXMasdar),
+            .mudaaf:       .tip(.derivedFormXMasdar),
+            .mithalWaw:    .tip(.derivedFormXMasdar),
+            .mithalYa:     .tip(.derivedFormXMasdar),
+            .ajwafWaw:     .tip(.derivedFormXMasdar),
+            .ajwafYa:      .tip(.derivedFormXMasdar),
+            .naqisWaw:     .tip(.derivedFormXMasdar),
+            .naqisYa:      .tip(.derivedFormXMasdar),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+    ]
+}
