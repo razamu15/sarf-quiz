@@ -118,6 +118,20 @@ struct AnswerSheetTests {
         #expect(named > plain + 5)
     }
 
+    /// The tips draw no rule of their own: the facts' frame is the only one, so a sheet
+    /// with a tip has about as much of the rule's colour as one without. A third rule
+    /// would add half as much again as the frame's two.
+    @Test func theTipsDrawNoRuleAboveThem() throws {
+        let facts = AnswerSheetFacts(word: "", source: "", line: [AnswerSheetFact(arabic: nil, english: "")], notes: [])
+        func rulePoints(_ tips: [AnswerSheetTip]) throws -> Double {
+            try RenderedView(AnswerSheetDetails(diff: nil, facts: facts, tips: tips).frame(width: 350))
+                .points(of: Midad.line)
+        }
+        let withoutTips = try rulePoints([])
+        #expect(withoutTips > 500)
+        #expect(abs(try rulePoints([AnswerSheetTip(rowName: nil, line: Self.noLine)]) - withoutTips) < withoutTips / 6)
+    }
+
     /// A tip with no row name, on a question with one verdict, draws its line alone.
     @Test func aTipWithNoRowNameDrawsNoName() throws {
         let unnamed = try tipPoints([AnswerSheetTip(rowName: nil, line: Self.noLine)])

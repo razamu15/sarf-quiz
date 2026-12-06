@@ -3,8 +3,8 @@
 import SwiftUI
 
 /// The blocks between the answer sheet's head and Continue: a typed miss's diff,
-/// the word with its facts and notes, then the tips under a rule, each under its row's
-/// name in semibold, the lightbulb beside the first.
+/// the word with its facts and notes, then the tips, each under its row's name in
+/// semibold, the lightbulb beside the first.
 ///
 ///     (a typed answer's diff, on a miss)
 ///     تَكْتُبُ                              from كَتَبَ يَكْتُبُ · Form I
@@ -13,7 +13,7 @@ import SwiftUI
 ///        she        marfūʿ       maʿrūf       present
 ///     ─────────────────────────────────────
 ///     It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
-///     ─────────────
+///
 ///     💡 **Iʿrāb**
 ///        The ن is gone, so it is not marfūʿ. … يَكْتُبُونَ · يَكْتُبُوا
 ///        **Voice**
@@ -122,8 +122,6 @@ struct AnswerSheetDetails: View {
                 }
             }
         }
-        .padding(.top, Midad.space3)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(alignment: .top) { Rectangle().fill(Midad.line).frame(height: 1) }
     }
 }
