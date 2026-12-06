@@ -30,12 +30,12 @@ struct TipTwoTenseRowTests {
 
     /// Each row's tip is its own, in the owner's words.
     @Test func eachRowNamingEveryReadingHasATwoTenseTip() {
-        let tips = Tip.all.filter { $0.trigger == .readingsSpanTwoTenses }
-        #expect(tips.map(\.id) == [
+        let rows = TriggeredTip.all.filter { $0.trigger == .readingsSpanTwoTenses }
+        #expect(rows.map(\.tip.id) == [
             "two-tense-voice-row-takes-both", "two-tense-doer-row-takes-both", "two-tense-irab-row-takes-both",
         ])
-        #expect(tips.map(\.category) == [.voice, .doer, .mood])
-        for tip in tips {
+        #expect(rows.map(\.category) == [.voice, .doer, .mood])
+        for tip in rows.map(\.tip) {
             #expect(tip.english
                 == "These letters spell a word in another tense too, so this row takes what BOTH readings need.")
             #expect(tip.arabicExample == "أُكْتِبَ · لَنْ أُكْتِبَ")

@@ -77,11 +77,11 @@ struct TipParityTests {
     /// categories, with the same sentence and example letter for letter. A stale
     /// dump fails here: regenerate it with `node tools/dump-tips.mjs`.
     @Test func theTableIsTheJSTableRowForRow() {
-        #expect(Tip.all.map(\.id) == dump.tips.map(\.id))
-        for (tip, row) in zip(Tip.all, dump.tips) {
-            #expect(tip.category == row.category, "\(tip.id)")
-            #expect(tip.english == row.en, "\(tip.id)")
-            #expect(tip.arabicExample == row.ar, "\(tip.id)")
+        #expect(TriggeredTip.all.map(\.tip.id) == dump.tips.map(\.id))
+        for (triggered, row) in zip(TriggeredTip.all, dump.tips) {
+            #expect(triggered.category == row.category, "\(triggered.tip.id)")
+            #expect(triggered.tip.english == row.en, "\(triggered.tip.id)")
+            #expect(triggered.tip.arabicExample == row.ar, "\(triggered.tip.id)")
         }
     }
 
@@ -141,11 +141,11 @@ struct TipParityTests {
     /// every miss of its category is silent somewhere too. So each row's trigger
     /// is tested both ways.
     @Test func everyTipFiresAndIsSilentSomewhere() {
-        for tip in Tip.all {
-            let ofItsCategory = dump.judgements.filter { $0.category == tip.category }
-            #expect(ofItsCategory.contains { $0.tips.contains(tip.id) }, "\(tip.id) never fires")
-            if tip.trigger != .always {
-                #expect(ofItsCategory.contains { !$0.tips.contains(tip.id) }, "\(tip.id) never silent")
+        for row in TriggeredTip.all {
+            let ofItsCategory = dump.judgements.filter { $0.category == row.category }
+            #expect(ofItsCategory.contains { $0.tips.contains(row.tip.id) }, "\(row.tip.id) never fires")
+            if row.trigger != .always {
+                #expect(ofItsCategory.contains { !$0.tips.contains(row.tip.id) }, "\(row.tip.id) never silent")
             }
         }
     }

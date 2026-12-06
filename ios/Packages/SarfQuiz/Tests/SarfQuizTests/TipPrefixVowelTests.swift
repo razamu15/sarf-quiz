@@ -28,11 +28,11 @@ struct TipPrefixVowelTests {
         let yuktibu = try card("كتب", .iv, .malum)
         #expect(yuktibu.prompt == .word(text: "يُكْتِبُ", gloss: try gloss("كتب", .iv)))
         #expect(try voiceTips(yuktibu, picked: .majhul) == ["forms-ii-to-iv-damma-in-both-voices"])
-        let tip = try #require(Tip.all.first { $0.id == "forms-ii-to-iv-damma-in-both-voices" })
-        #expect(tip.category == .voice)
-        #expect(tip.english == "In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last "
+        let row = try #require(TriggeredTip.all.first { $0.tip.id == "forms-ii-to-iv-damma-in-both-voices" })
+        #expect(row.category == .voice)
+        #expect(row.tip.english == "In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last "
             + "letter tells them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.")
-        #expect(tip.arabicExample == "يُكْتِبُ · يُكْتَبُ")
+        #expect(row.tip.arabicExample == "يُكْتِبُ · يُكْتَبُ")
     }
 
     /// يَكْتُبُ (Form I) and يَسْتَكْتِبُ (Form X) answered majhūl still get the

@@ -15,13 +15,13 @@ struct TipTests {
     // MARK: The table
 
     @Test func everyTipIdIsUnique() {
-        #expect(Set(Tip.all.map(\.id)).count == Tip.all.count)
+        #expect(Set(TriggeredTip.all.map(\.tip.id)).count == TriggeredTip.all.count)
     }
 
     /// Every row says something: an id, a sentence, and an example only when it
     /// has one.
     @Test func everyTipCarriesAnIdAndASentence() {
-        for tip in Tip.all {
+        for tip in TriggeredTip.all.map(\.tip) {
             #expect(!tip.id.isEmpty)
             #expect(!tip.english.isEmpty, "\(tip.id)")
             #expect(tip.arabicExample.map { !$0.isEmpty } ?? true, "\(tip.id): an absent example is nil, never empty")
@@ -32,7 +32,7 @@ struct TipTests {
     /// question's. And every one of those has a tip.
     @Test func everyCategoryAVerdictCountsInHasATipAndNoOtherDoes() {
         let categories = Set(ParseAxisRule.all.map(\.judgementCategory) + QuestionRule.all.map(\.judgementCategory))
-        #expect(Set(Tip.all.map(\.category)) == categories)
+        #expect(Set(TriggeredTip.all.map(\.category)) == categories)
         // Gender, Person and Number have no tips.
         #expect(categories == Set(JudgementCategory.allCases).subtracting([.gender, .person, .number]))
     }
@@ -41,10 +41,10 @@ struct TipTests {
     /// typed word in the category answered by typing, so no trigger is read
     /// against an answer it can't read. A trigger holding another is read for both.
     @Test func everyTriggerReadsWhatItsCategoryIsAnsweredWith() {
-        for tip in Tip.all {
-            Self.expectReadable(tip.trigger, in: tip)
+        for row in TriggeredTip.all {
+            Self.expectReadable(row.trigger, in: row)
         }
-        let comparesWords = Tip.all.filter { $0.trigger == .sameLettersOtherVowels }.map(\.category)
+        let comparesWords = TriggeredTip.all.filter { $0.trigger == .sameLettersOtherVowels }.map(\.category)
         #expect(Set(comparesWords).isSubset(of: [.derivedPick, .produce]))
     }
 
@@ -236,26 +236,26 @@ struct TipTests {
     }
 
     /// Used by: everyTriggerReadsWhatItsCategoryIsAnsweredWith().
-    private static func expectReadable(_ trigger: TipTrigger, in tip: Tip) {
+    private static func expectReadable(_ trigger: TipTrigger, in row: TriggeredTip) {
         switch trigger {
         case .always, .drawnInMoods, .sameLettersOtherVowels:
             break
         case .otherLetters, .divergesAtLastLetter:
-            #expect(tip.category == .produce, "\(tip.id)")
+            #expect(row.category == .produce, "\(row.tip.id)")
         case .missed, .wanted, .pickedWrongly, .confused, .touches, .pickedOnTense, .confusedOnTense, .severalRight,
              .severalRightFewerPicked, .everyRightPickedAndMore, .wantedOnSlots:
-            #expect(tip.category != .produce, "\(tip.id)")
+            #expect(row.category != .produce, "\(row.tip.id)")
         // It reads a parse card's Tense row, so it sits in a parse row's category.
         case .readingsSpanTwoTenses:
-            #expect(ParseAxisRule.all.map(\.judgementCategory).contains(tip.category), "\(tip.id)")
+            #expect(ParseAxisRule.all.map(\.judgementCategory).contains(row.category), "\(row.tip.id)")
         case .readingsInOneTense(let inner):
-            expectReadable(.readingsSpanTwoTenses, in: tip)
-            expectReadable(inner, in: tip)
+            expectReadable(.readingsSpanTwoTenses, in: row)
+            expectReadable(inner, in: row)
         case .drawnInForms(_, let inner), .drawnWithPastVoiceSigns(_, let inner):
-            expectReadable(inner, in: tip)
+            expectReadable(inner, in: row)
         case .oneKeyRight(let inner):
-            #expect(tip.category != .produce, "\(tip.id)")
-            expectReadable(inner, in: tip)
+            #expect(row.category != .produce, "\(row.tip.id)")
+            expectReadable(inner, in: row)
         }
     }
 

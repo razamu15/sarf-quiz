@@ -34,11 +34,11 @@ struct TipPastOpeningVowelTests {
         let intazara = try card("نظر", .viii, .malum, .p3ms, in: formsIAndVIII)
         #expect(intazara.prompt == .word(text: "اِنْتَظَرَ", gloss: try gloss("نظر", .viii)))
         #expect(try voiceTips(intazara, picked: .majhul) == ["forms-vii-to-x-past-opens-on-a-kasra"])
-        let tip = try #require(Tip.all.first { $0.id == "forms-vii-to-x-past-opens-on-a-kasra" })
-        #expect(tip.category == .voice)
-        #expect(tip.english
+        let row = try #require(TriggeredTip.all.first { $0.tip.id == "forms-vii-to-x-past-opens-on-a-kasra" })
+        #expect(row.category == .voice)
+        #expect(row.tip.english
             == "In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.")
-        #expect(tip.arabicExample == "اِكْتَتَبَ · اُكْتُتِبَ")
+        #expect(row.tip.arabicExample == "اِكْتَتَبَ · اُكْتُتِبَ")
     }
 
     /// كَتَبَ (Form I) answered majhūl still gets the fatḥa tip.
@@ -67,11 +67,11 @@ struct TipPastOpeningVowelTests {
         #expect(try voiceTips(zirti, picked: .malum) == ["hollow-past-first-vowel-decides"])
         #expect(try voiceTips(try card("بيع", .i, .malum, .p2ms, in: formIPasts), picked: .majhul)
             == ["voice-collapses-in-writing"])
-        let tip = try #require(Tip.all.first { $0.id == "hollow-past-first-vowel-decides" })
-        #expect(tip.category == .voice)
-        #expect(tip.english == "In a hollow verb the first vowel decides: the majhūl opens on a kasra, the maʿlūm "
+        let row = try #require(TriggeredTip.all.first { $0.tip.id == "hollow-past-first-vowel-decides" })
+        #expect(row.category == .voice)
+        #expect(row.tip.english == "In a hollow verb the first vowel decides: the majhūl opens on a kasra, the maʿlūm "
             + "on a fatḥa or a ḍamma.")
-        #expect(tip.arabicExample == "قَالَ · قِيلَ")
+        #expect(row.tip.arabicExample == "قَالَ · قِيلَ")
     }
 
     /// حَبَّ · حُبَّ, answered the wrong way round, get the doubled tip, in the owner's
@@ -86,11 +86,11 @@ struct TipPastOpeningVowelTests {
         #expect(try voiceTips(habba, picked: .majhul) == ["doubled-past-damma-is-the-one-sign"])
         #expect(try voiceTips(hubba, picked: .malum) == ["doubled-past-damma-is-the-one-sign"])
         #expect(try voiceTips(hubibtu, picked: .malum) == ["majhul-madi-first-and-last"])
-        let tip = try #require(Tip.all.first { $0.id == "doubled-past-damma-is-the-one-sign" })
-        #expect(tip.category == .voice)
-        #expect(tip.english == "In a doubled verb the kasra hides in the shadda, so the ḍamma on the first letter "
+        let row = try #require(TriggeredTip.all.first { $0.tip.id == "doubled-past-damma-is-the-one-sign" })
+        #expect(row.category == .voice)
+        #expect(row.tip.english == "In a doubled verb the kasra hides in the shadda, so the ḍamma on the first letter "
             + "is the majhūl's one sign.")
-        #expect(tip.arabicExample == "مَدَّ · مُدَّ")
+        #expect(row.tip.arabicExample == "مَدَّ · مُدَّ")
     }
 
     /// كُتِبَ answered maʿrūf still gets the majhūl past's tip; رُمُوا · رَمَوْا, a

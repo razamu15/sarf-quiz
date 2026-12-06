@@ -1,16 +1,16 @@
 // The tips of the questions that aren't parse cards: the derived nouns, writing the word, the verb from its meaning.
 
-extension Tip {
+extension TriggeredTip {
     /// The tips of the questions that aren't parse cards, grouped by category,
     /// in the order the sheet shows them.
     ///
     ///     derivedPick   sameLettersOtherVowels   "Those two words have the same letters …"   مُسْتَخْرِج · مُسْتَخْرَج
     ///
-    /// Used by: Tip.all, after the parse rows' tips.
-    static let questionKindTips: [Tip] = [
+    /// Used by: TriggeredTip.all, after the parse rows' tips.
+    static let questionKindTips: [TriggeredTip] = [
         // MARK: Pick the derivative
 
-        Tip(
+        TriggeredTip(
             id: "derived-pick-one-vowel-apart", category: .derivedPick,
             trigger: .sameLettersOtherVowels,
             english: """
@@ -18,7 +18,7 @@ extension Tip {
                 for the DOER, fatḥa for the DONE-TO. That vowel is the entire question.
                 """,
             arabicExample: "مُسْتَخْرِج · مُسْتَخْرَج"),
-        Tip(
+        TriggeredTip(
             id: "derived-pick-prefix-first", category: .derivedPick,
             trigger: .always,
             english: """
@@ -29,7 +29,7 @@ extension Tip {
 
         // MARK: Which derivative it is
 
-        Tip(
+        TriggeredTip(
             id: "fail-against-maful-is-one-vowel", category: .derivedKind,
             trigger: .confused(.derivedNounType(.ismFail), .derivedNounType(.ismMaful)),
             english: """
@@ -37,7 +37,7 @@ extension Tip {
                 words differs, so that one mark is the whole answer.
                 """,
             arabicExample: "مُكْرِم · مُكْرَم"),
-        Tip(
+        TriggeredTip(
             id: "masdar-names-the-act", category: .derivedKind,
             trigger: .touches([.derivedNounType(.masdar)]),
             english: """
@@ -48,7 +48,7 @@ extension Tip {
 
         // MARK: Which form it is from
 
-        Tip(
+        TriggeredTip(
             id: "form-is-legible-in-the-prefix", category: .derivedForm,
             trigger: .always,
             english: """
@@ -65,7 +65,7 @@ extension Tip {
         // FUTURE FIX, one letter short: this also fires on a typed word that stops
         // one letter early (تُضْرَ for تُضْرَبْ), where no ḥaraka is off. It should
         // need as many letters as the accepted word.
-        Tip(
+        TriggeredTip(
             id: "produce-final-haraka-is-the-irab", category: .produce,
             trigger: .divergesAtLastLetter,
             english: """
@@ -73,7 +73,7 @@ extension Tip {
                 really asking for. Marfūʿ ḍamma, manṣūb fatḥa, majzūm sukūn.
                 """,
             arabicExample: nil),
-        Tip(
+        TriggeredTip(
             id: "produce-letters-right-vowels-wrong", category: .produce,
             trigger: .sameLettersOtherVowels,
             english: """
@@ -81,7 +81,7 @@ extension Tip {
                 the prefix vowel, the bāb sets the ʿayn’s, and the iʿrāb sets the last one.
                 """,
             arabicExample: nil),
-        Tip(
+        TriggeredTip(
             id: "produce-check-the-form-first", category: .produce,
             trigger: .otherLetters,
             english: """
@@ -93,7 +93,7 @@ extension Tip {
 
         // MARK: Pick the verb from its meaning
 
-        Tip(
+        TriggeredTip(
             id: "the-particle-names-the-irab", category: .fromMeaning,
             trigger: .drawnInMoods([.nasb, .jazm]),
             english: """
@@ -101,7 +101,7 @@ extension Tip {
                 “did not” governs jazm. Read the negation before you read the verb.
                 """,
             arabicExample: "لَنْ يَكْتُبَ · لَمْ يَكْتُبْ"),
-        Tip(
+        TriggeredTip(
             id: "all-four-share-the-root", category: .fromMeaning,
             trigger: .always,
             english: """

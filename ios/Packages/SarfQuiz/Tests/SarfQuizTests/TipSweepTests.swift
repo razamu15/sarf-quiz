@@ -228,7 +228,10 @@ struct TipSweepTests {
 
     /// Every category a verdict counts in fires a tip on some real wrong answer.
     @Test func everyCategoryFiresATip() {
-        let fired = Set(questions.flatMap(everyWrongAnswer(to:)).flatMap(Tip.shown(for:)).map(\.category))
+        let fired = Set(questions.flatMap(everyWrongAnswer(to:)).flatMap(Tip.shown(for:)).compactMap { tip in
+            // Each id is in the table once, so its row gives the tip's category.
+            TriggeredTip.all.first { $0.tip == tip }?.category
+        })
         // Gender, Person and Number have no tips, and these cards ask the doer by pronoun.
         #expect(fired == Set(JudgementCategory.allCases).subtracting([.gender, .person, .number]))
     }

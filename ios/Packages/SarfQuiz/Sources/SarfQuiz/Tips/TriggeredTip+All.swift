@@ -1,19 +1,19 @@
 // The recognition tips, one row each: the category, the trigger, and the rule in English with its Arabic example.
 
-extension Tip {
+extension TriggeredTip {
     /// Every tip, grouped by category: the parse rows' here, then the question
-    /// kinds' from Tip+QuestionKinds. Within a category the rows are in the
+    /// kinds' from TriggeredTip+QuestionKinds. Within a category the rows are in the
     /// order the sheet shows them, the first two that fire.
     ///
     ///     tense   missed(.tense(.mudari))   "Every muḍāriʿ opens with one of أ ن ي ت, …"   أَنَيْتُ
     ///
     /// Adding a tip is adding a row.
     ///
-    /// Used by: Tip.fitting(_:in:), and the tests that check the table.
-    static let all: [Tip] = [
+    /// Used by: Tip.fitting(_:in:), Tip.all, and the tests that check the table.
+    static let all: [TriggeredTip] = [
         // MARK: Tense
 
-        Tip(
+        TriggeredTip(
             id: "mudari-prefix-letters", category: .tense,
             trigger: .missed(.tense(.mudari)),
             english: """
@@ -21,7 +21,7 @@ extension Tip {
                 starting with any other letter cannot be a muḍāriʿ, whatever else it looks like.
                 """,
             arabicExample: "أَنَيْتُ"),
-        Tip(
+        TriggeredTip(
             id: "madi-carries-its-pronoun-behind", category: .tense,
             trigger: .missed(.tense(.madi)),
             english: """
@@ -29,7 +29,7 @@ extension Tip {
                 prefix. A muḍāriʿ carries it in front.
                 """,
             arabicExample: nil),
-        Tip(
+        TriggeredTip(
             id: "amr-is-majzum-minus-prefix", category: .tense,
             trigger: .wanted(.tense(.amr)),
             english: """
@@ -42,7 +42,7 @@ extension Tip {
 
         // CHOICE: each two-tense tip leads its row's tips, since a second reading is what the row's
         // chips turn on.
-        Tip(
+        TriggeredTip(
             id: "two-tense-voice-row-takes-both", category: .voice,
             trigger: .readingsSpanTwoTenses,
             english: "These letters spell a word in another tense too, so this row takes what BOTH readings need.",
@@ -51,7 +51,7 @@ extension Tip {
         // two-tense row: أُكْتِبَ's maʿrūf reading is the present, and its majhūl the past.
         // CHOICE: the Forms II–IV tip fires either way round, and leads, since in those forms the prefix
         // tells the voices nothing. The forms where both voices open on a ḍamma: يُكْتِبُ · يُكْتَبُ.
-        Tip(
+        TriggeredTip(
             id: "forms-ii-to-iv-damma-in-both-voices", category: .voice,
             trigger: .readingsInOneTense(.drawnInForms([.ii, .iii, .iv],
                                                        .confusedOnTense(.mudari, .voice(.malum), .voice(.majhul)))),
@@ -60,7 +60,7 @@ extension Tip {
                 them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.
                 """,
             arabicExample: "يُكْتِبُ · يُكْتَبُ"),
-        Tip(
+        TriggeredTip(
             id: "majhul-mudari-shows-twice", category: .voice,
             trigger: .readingsInOneTense(.pickedOnTense(.mudari, picked: .voice(.malum), wanted: .voice(.majhul))),
             english: """
@@ -70,7 +70,7 @@ extension Tip {
             arabicExample: "يُكْتَبُ · يَكْتُبُ"),
         // This tip and the next keep to a past whose voices carry the marks they name: not قِيلَ, مُدَّ or
         // رُمُوا, which the hollow and doubled tips below answer.
-        Tip(
+        TriggeredTip(
             id: "majhul-madi-first-and-last", category: .voice,
             trigger: .drawnWithPastVoiceSigns(
                 [.dammaFirstKasraBeforeLast],
@@ -81,7 +81,7 @@ extension Tip {
                 """,
             arabicExample: "كُتِبَ · كَتَبَ"),
         // The forms whose maʿrūf māḍī opens on a fatḥa: كَتَبَ · أَكْتَبَ · تَكَاتَبَ.
-        Tip(
+        TriggeredTip(
             id: "malum-madi-opens-on-a-fatha", category: .voice,
             trigger: .readingsInOneTense(.drawnInForms(
                 [.i, .ii, .iii, .iv, .v, .vi],
@@ -94,7 +94,7 @@ extension Tip {
                 """,
             arabicExample: "كَتَبَ · كُتِبَ"),
         // The forms whose maʿrūf māḍī opens on a kasra: اِكْتَتَبَ · اِسْتَكْتَبَ.
-        Tip(
+        TriggeredTip(
             id: "forms-vii-to-x-past-opens-on-a-kasra", category: .voice,
             trigger: .readingsInOneTense(.drawnInForms(
                 [.vii, .viii, .ix, .x],
@@ -102,7 +102,7 @@ extension Tip {
             english: "In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.",
             arabicExample: "اِكْتَتَبَ · اُكْتُتِبَ"),
         // Only where the voices are spelled apart: بِعْتُ is both, and the row takes both.
-        Tip(
+        TriggeredTip(
             id: "hollow-past-first-vowel-decides", category: .voice,
             trigger: .readingsInOneTense(.drawnWithPastVoiceSigns(
                 [.hollowFirstVowel],
@@ -114,7 +114,7 @@ extension Tip {
             arabicExample: "قَالَ · قِيلَ"),
         // CHOICE: Forms I–VI, where the maʿrūf opens on a fatḥa: اُمْتُدَّ (VIII) also turns its tāʾ's fatḥa to a
         // ḍamma.
-        Tip(
+        TriggeredTip(
             id: "doubled-past-damma-is-the-one-sign", category: .voice,
             trigger: .readingsInOneTense(.drawnInForms(
                 [.i, .ii, .iii, .iv, .v, .vi],
@@ -125,7 +125,7 @@ extension Tip {
                 """,
             arabicExample: "مَدَّ · مُدَّ"),
         // The forms whose maʿrūf muḍāriʿ opens on a fatḥa: يَكْتُبُ · يَتَفَعَّلُ · يَسْتَفْعِلُ.
-        Tip(
+        TriggeredTip(
             id: "malum-prefix-is-fatha", category: .voice,
             trigger: .drawnInForms([.i, .v, .vi, .vii, .viii, .ix, .x],
                                    .pickedOnTense(.mudari, picked: .voice(.majhul), wanted: .voice(.malum))),
@@ -134,7 +134,7 @@ extension Tip {
                 vowel settles this before you have read to the end of the word.
                 """,
             arabicExample: "يَكْتُبُ · يُكْتَبُ"),
-        Tip(
+        TriggeredTip(
             id: "voice-collapses-in-writing", category: .voice,
             trigger: .readingsInOneTense(.severalRight),
             english: """
@@ -151,12 +151,12 @@ extension Tip {
         // FUTURE FIX, tips for Gender, Person and Number: read-both-ends-of-the-word,
         // dual-is-alif-plus-nun and the two-tense tip would each serve them, as rows
         // of their own categories once the owner words them.
-        Tip(
+        TriggeredTip(
             id: "two-tense-doer-row-takes-both", category: .doer,
             trigger: .readingsSpanTwoTenses,
             english: "These letters spell a word in another tense too, so this row takes what BOTH readings need.",
             arabicExample: "أُكْتِبَ · لَنْ أُكْتِبَ"),
-        Tip(
+        TriggeredTip(
             id: "taa-serves-hiya-and-anta", category: .doer,
             trigger: .confused(.pronounSlot(.p3fs), .pronounSlot(.p2ms)),
             english: """
@@ -164,7 +164,7 @@ extension Tip {
                 that happens, every matching pronoun has to be selected.
                 """,
             arabicExample: "تَكْتُبُ"),
-        Tip(
+        TriggeredTip(
             id: "dual-is-alif-plus-nun", category: .doer,
             trigger: .touches([.pronounSlot(.p3md), .pronounSlot(.p3fd), .pronounSlot(.p2md), .pronounSlot(.p2fd)]),
             english: """
@@ -172,7 +172,7 @@ extension Tip {
                 carries the iʿrāb, and drops in naṣb and jazm.
                 """,
             arabicExample: "يَكْتُبَانِ · كَتَبَا"),
-        Tip(
+        TriggeredTip(
             id: "nun-al-niswa", category: .doer,
             trigger: .touches([.pronounSlot(.p3fp), .pronounSlot(.p2fp)]),
             english: """
@@ -180,7 +180,7 @@ extension Tip {
                 one form serves all three iʿrāb states.
                 """,
             arabicExample: "يَكْتُبْنَ"),
-        Tip(
+        TriggeredTip(
             id: "select-every-matching-pronoun", category: .doer,
             trigger: .severalRightFewerPicked,
             english: """
@@ -188,7 +188,7 @@ extension Tip {
                 same as picking the set — the ambiguity is what the question is testing.
                 """,
             arabicExample: nil),
-        Tip(
+        TriggeredTip(
             id: "read-both-ends-of-the-word", category: .doer,
             trigger: .always,
             english: """
@@ -199,12 +199,12 @@ extension Tip {
 
         // MARK: Iʿrāb
 
-        Tip(
+        TriggeredTip(
             id: "two-tense-irab-row-takes-both", category: .mood,
             trigger: .readingsSpanTwoTenses,
             english: "These letters spell a word in another tense too, so this row takes what BOTH readings need.",
             arabicExample: "أُكْتِبَ · لَنْ أُكْتِبَ"),
-        Tip(
+        TriggeredTip(
             id: "lam-is-jussive-in-form-past-in-meaning", category: .mood,
             trigger: .wanted(.irabState(.jazm)),
             english: """
@@ -212,7 +212,7 @@ extension Tip {
                 shape says jazm while the sense says māḍī, and that mismatch is the trap.
                 """,
             arabicExample: "لَمْ يَكْتُبْ"),
-        Tip(
+        TriggeredTip(
             id: "raf-keeps-the-nun", category: .mood,
             trigger: .pickedWrongly(.irabState(.raf)),
             english: """
@@ -220,7 +220,7 @@ extension Tip {
                 a missing nūn rules rafʿ out, but it does not choose between the other two.
                 """,
             arabicExample: nil),
-        Tip(
+        TriggeredTip(
             id: "raf-is-the-default", category: .mood,
             trigger: .missed(.irabState(.raf)),
             english: """
@@ -229,7 +229,7 @@ extension Tip {
                 is marfūʿ.
                 """,
             arabicExample: nil),
-        Tip(
+        TriggeredTip(
             id: "nasb-against-jazm-is-the-last-haraka", category: .mood,
             trigger: .confused(.irabState(.nasb), .irabState(.jazm)),
             english: """
@@ -240,7 +240,7 @@ extension Tip {
         // Four cells in ten take no iʿrāb: every māḍī and amr, and nūn al-niswa.
         // This one and the two part-right tips below stay off a two-tense row: أُكْتِبَ's row wants
         // mabnī for its past and manṣūb for its present.
-        Tip(
+        TriggeredTip(
             id: "mabni-takes-no-irab", category: .mood,
             trigger: .readingsInOneTense(.missed(.irabState(.mabni))),
             english: """
@@ -251,7 +251,7 @@ extension Tip {
             arabicExample: "نَصَرَ · اُنْصُرْ"),
         // The one place a muḍāriʿ is mabnī, so the rule "the muḍāriʿ is muʿrab" has
         // exactly this exception.
-        Tip(
+        TriggeredTip(
             id: "nun-al-niswa-is-mabni", category: .mood,
             trigger: .wantedOnSlots(.irabState(.mabni), [.p3fp, .p2fp]),
             english: #"""
@@ -260,7 +260,7 @@ extension Tip {
                 exception rather than a definition.
                 """#,
             arabicExample: "يَكْتُبْنَ · لَنْ يَكْتُبْنَ · لَمْ يَكْتُبْنَ"),
-        Tip(
+        TriggeredTip(
             id: "mudari-is-murab", category: .mood,
             trigger: .pickedWrongly(.irabState(.mabni)),
             english: """
@@ -271,7 +271,7 @@ extension Tip {
         // The row answered part right: a wrong state beside the right ones, or a right one left out.
         // CHOICE: these two come after the other iʿrāb tips, so where one of those fires, it is shown first.
         // CHOICE: one row, which also covers a state picked beside mabnī, in its last sentence.
-        Tip(
+        TriggeredTip(
             id: "one-ending-one-irab", category: .mood,
             trigger: .readingsInOneTense(.everyRightPickedAndMore),
             english: """
@@ -282,7 +282,7 @@ extension Tip {
             arabicExample: "يَكْتُبُ · لَنْ يَكْتُبَ · لَمْ يَكْتُبْ"),
         // CHOICE: the doer row's trigger, so this also fires on one wrong state picked for a word with two, where
         // two other tips fire first.
-        Tip(
+        TriggeredTip(
             id: "select-every-matching-irab", category: .mood,
             trigger: .readingsInOneTense(.severalRightFewerPicked),
             english: """
@@ -295,7 +295,7 @@ extension Tip {
 
         // MARK: Form
 
-        Tip(
+        TriggeredTip(
             id: "form-is-the-pattern-not-the-root", category: .form,
             trigger: .always,
             english: """
@@ -306,7 +306,7 @@ extension Tip {
             arabicExample: "فَعَلَ · فَعَّلَ · أَفْعَلَ"),
         // The two mazīd forms most confused: both make a verb transitive, and both
         // add exactly one thing to the bare stem.
-        Tip(
+        TriggeredTip(
             id: "form-ii-against-iv", category: .form,
             trigger: .confused(.form(.ii), .form(.iv)),
             english: """
