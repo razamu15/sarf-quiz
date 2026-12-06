@@ -45,7 +45,10 @@ struct MoreModel {
     ///
     /// Used by: the Study and Full table sections, each for its own rows.
     func settingRows(in section: SettingSection) -> [SettingRow] {
-        SettingRow.rows(in: section, of: settings)
+        // Show history belongs to the Stats page, so it is listed only while that page is offered.
+        SettingRow.rows(in: section, of: settings).filter { row in
+            row.id != .showHistory || settings.showsStatsAndHistory
+        }
     }
 
     /// Saves a row's new value. Appearance takes effect at once: RootView reads

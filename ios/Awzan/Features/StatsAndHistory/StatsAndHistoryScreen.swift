@@ -4,17 +4,21 @@ import SarfQuiz
 import SwiftData
 import SwiftUI
 
-// CHOICE: the title is the app's own serif title, drawn under the bar, as the tabs
-// draw theirs, not the system's large title; the bar holds only the back button.
+// CHOICE: the title is the app's own serif title, with a back chevron beside it,
+// as the reviewed mockup draws it, and the system bar is hidden. The chevron goes
+// back to wherever the page was pushed from, Home or More, as the edge swipe does;
+// SwipeBackWithoutBar keeps that swipe with the bar hidden.
 // CHOICE: both segments are kept in the page, each in its own scroll view, and the
 // one not chosen is only hidden. Switching back finds each segment where it was left,
 // scroll position and all, and neither model is made again.
-/// The page the ways in open: the title, a Stats | History control, and one
-/// segment under it at a time. Stats is showing first. Each segment reads its own
-/// data when it appears, as when coming back from a session or a quiz.
+/// The page the ways in open: a back chevron and the title, a Stats | History
+/// control, and one segment under it at a time. Stats is showing first. With Show
+/// history off the control and the History segment are gone, and the page is Stats
+/// alone. Each segment reads its own data when it appears, as when coming back from
+/// a session or a quiz.
 ///
-///     Stats and history
-///     [ Stats | History ]
+///     ‹ Stats
+///     [ Stats | History ]        only while Show history is on
 ///     …the chosen segment, in its own scroll
 ///
 /// It sits in a navigation stack, pushed by Home's stat strip or More's row. The
@@ -24,6 +28,7 @@ import SwiftUI
 /// Used by: statsAndHistoryDestination, for the Home and More tabs.
 struct StatsAndHistoryScreen: View {
     @State private var model: StatsAndHistoryModel
+    @Environment(\.dismiss) private var dismiss
 
     init(app: AppModel) {
         // SwiftUI keeps the first model; one made on a later draw is dropped, unread.
@@ -34,25 +39,37 @@ struct StatsAndHistoryScreen: View {
         @Bindable var model = model
         VStack(spacing: Midad.space4) {
             VStack(spacing: Midad.space4) {
-                ScreenTitle(StatsAndHistoryCopy.title)
-                SegmentedRow(StatsAndHistorySegment.segments, selection: $model.segment)
+                HStack(alignment: .center, spacing: Midad.space1) {
+                    Button(action: { dismiss() }) {
+                        Image(systemName: "chevron.backward")
+                            .font(.system(size: 22, weight: .semibold))
+                            .foregroundStyle(Midad.selectLine)
+                            .frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(StatsAndHistoryCopy.back)
+                    // The chevron's glyph lines up with the page margin, its tap area reaching past it.
+                    .padding(.leading, -Midad.space3)
+                    ScreenTitle(StatsAndHistoryCopy.title)
+                }
+                if model.showsHistory {
+                    SegmentedRow(StatsAndHistorySegment.segments, selection: $model.segment)
+                }
             }
             .padding(.horizontal, Midad.space4)
             ZStack {
                 scroll { StatsSegment(model: model.stats) }
-                    .showing(model.segment == .stats)
-                scroll { HistorySegment(model: model.history) }
-                    .showing(model.segment == .history)
+                    .showing(model.shownSegment == .stats)
+                if model.showsHistory {
+                    scroll { HistorySegment(model: model.history) }
+                        .showing(model.shownSegment == .history)
+                }
             }
         }
         .padding(.top, Midad.space2)
         .background(Midad.ground.ignoresSafeArea())
-        // The title names the page on the back button of a session pushed over it,
-        // and is kept out of the bar, where the serif title above already says it.
+        // The title names the page on the back button of a session pushed over it.
         .navigationTitle(StatsAndHistoryCopy.title)
-        .toolbar(removing: .title)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.visible, for: .navigationBar)
+        .toolbar(.hidden, for: .navigationBar)
     }
 
     /// A segment's content in its own scroll, with the page's side margins.

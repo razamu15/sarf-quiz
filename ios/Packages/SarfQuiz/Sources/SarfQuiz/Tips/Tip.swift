@@ -66,4 +66,14 @@ extension Tip {
     public static func shown(for answer: Answer) -> [Tip] {
         Array(Confusion.all(in: answer).flatMap { fitting($0, in: answer.question) }.prefix(2))
     }
+
+    /// The first tip that answers one wrong verdict: the one the answer sheet puts
+    /// first for it. Nil when no tip does.
+    ///
+    ///     the doer row of تَنْصُرُ, هِيَ picked where هِيَ and أَنْتَ were right   →   taa-serves-hiya-and-anta
+    ///
+    /// Used by: the app's confusion pairs, for the tip on a Stats mistake card; TipTests.
+    public static func first(answering confusion: Confusion, in question: Question) -> Tip? {
+        fitting(confusion, in: question).first
+    }
 }

@@ -1,40 +1,116 @@
-// The stats segment's weak spots, worded from the figures, and why Drill these now is off.
+// The stats segment's map and pronoun chart, worded from the figures, and why Drill these now is off.
 
 import Foundation
+import SarfCore
 import SarfQuiz
 
 extension StatsModel.Figures {
-    /// One bar per weak spot, weakest first.
+    // CHOICE: only the forms and kinds of question with an answer get a column or
+    // a row: a student drilling Forms I and II sees a small map, not ten empty columns.
+    /// The map's column heads: each form with an answer, in form order.
     ///
-    ///     voice · VII, 12 of 31   Voice · Form VII   12 of 31 right   39%
+    ///     voice · I, voice · VII, tense · II   I · II · VII
     ///
     /// Used by: the weak spots section; StatsWordingTests.
-    var weakSpotBars: [AccuracyBar] {
-        weakSpots.rows.map { spot in
-            let cell = spot.judgementCategoryInForm
-            return AccuracyBar(id: "\(cell.judgementCategory.rawValue)-\(cell.form.rawValue)",
-                               label: StatsWording.weakSpotLabel(cell), fraction: Self.fraction(spot.accuracy),
-                               percentText: HomeWording.percent(spot.accuracy),
-                               detail: StatsWording.rightOutOf(spot.accuracy))
+    var mapColumns: [String] {
+        mapForms.map(\.term.english)
+    }
+
+    /// The map's rows: each kind of question with an answer, in the glossary's
+    /// order, a cell per column.
+    ///
+    ///     Voice   58 · · · 41      58 is 40 of 69, a blank had no answer
+    ///
+    /// Used by: the weak spots section; StatsWordingTests.
+    var mapRows: [AccuracyMap.Row] {
+        let categories = JudgementCategory.allCases.filter { category in
+            map.cells.keys.contains { $0.judgementCategory == category }
+        }
+        return categories.map { category in
+            AccuracyMap.Row(label: category.shortLabel, cells: mapForms.map { form in
+                let spot = JudgementCategoryInForm(judgementCategory: category, form: form)
+                guard let accuracy = map.cells[spot] else { return .unanswered }
+                return Self.cell(accuracy, figure: String(HomeWording.wholePercent(accuracy)),
+                                 spoken: StatsWording.mapCellSpoken(spot, accuracy: accuracy))
+            })
         }
     }
 
-    /// How weak spots appear, while there are none; nil while there are some.
+    /// The forms with an answer, in form order.
+    ///
+    /// Used by: mapColumns, mapRows.
+    private var mapForms: [VerbForm] {
+        VerbForm.allCases.filter { form in map.cells.keys.contains { $0.form == form } }
+    }
+
+    /// The pronoun chart's rows, as a conjugation table lays them out: a square for
+    /// each pronoun, blank where it has no answer, none for the 1st person's dual.
+    ///
+    ///     3rd m   هُوَ 88% · هُمَا 71% · هُمْ 83%
+    ///
+    /// Used by: the pronoun section; StatsWordingTests.
+    var pronounRows: [PronounChart.Row] {
+        StatsWording.pronounChartLayout.map { row in
+            PronounChart.Row(label: row.label, squares: row.slots.map { slot in
+                slot.map { slot in
+                    let cell: AccuracyCell = doerBySlot.cells[slot].map { accuracy in
+                        Self.cell(accuracy, figure: HomeWording.percent(accuracy),
+                                  spoken: StatsWording.pronounCellSpoken(slot, accuracy: accuracy))
+                    } ?? .unanswered
+                    return PronounChart.Square(arabic: slot.term.arabic, cell: cell)
+                }
+            })
+        }
+    }
+
+    /// One counted square: too few answers to say a share, or its share.
+    ///
+    /// Used by: mapRows, pronounRows.
+    private static func cell(_ accuracy: Accuracy, figure: String, spoken: String) -> AccuracyCell {
+        guard accuracy.answered >= StatsModel.weakSpotMinimumAnswers else { return .tooFew(spoken: spoken) }
+        return .measured(fraction: fraction(accuracy), percentText: figure, spoken: spoken)
+    }
+
+    /// What stands in for the pronoun chart while no doer row has an answer; nil
+    /// while one has.
+    ///
+    /// Used by: the pronoun section.
+    var pronounChartEmptyLine: String? {
+        doerBySlot.cells.isEmpty ? StatsWording.noDoerAnswers : nil
+    }
+
+    /// The line saying how many doer rows were left out for holding a pronoun this
+    /// version doesn't know; nil when none was.
+    ///
+    /// Used by: the pronoun section.
+    var pronounChartUnknownLine: String? {
+        doerBySlot.answersWithUnknownValue > 0 ? StatsWording.unknownValueLine(doerBySlot.answersWithUnknownValue) : nil
+    }
+
+    /// An accuracy as the share a square is tinted for: 12 of 31 is 0.387.
+    ///
+    /// Used by: cell(_:figure:spoken:).
+    static func fraction(_ accuracy: Accuracy) -> Double {
+        Double(accuracy.correct) / Double(accuracy.answered)
+    }
+
+    /// How the map fills in, while no square has enough answers; nil once one has.
     ///
     /// Used by: the weak spots section; StatsWordingTests.
     var weakSpotsEmptyLine: String? {
         weakSpots.rows.isEmpty ? StatsWording.noWeakSpots : nil
     }
 
-    /// The line saying how many answers were left out of the weak spots for
-    /// holding a row or form this version doesn't know; nil when none was.
+    /// The line saying how many answers were left out of the map and the weak
+    /// spots for holding a row or form this version doesn't know; nil when none was.
     ///
     /// Used by: the weak spots section.
     var weakSpotsUnknownLine: String? {
-        weakSpots.answersWithUnknownValue > 0 ? StatsWording.unknownValueLine(weakSpots.answersWithUnknownValue) : nil
+        map.answersWithUnknownValue > 0 ? StatsWording.unknownValueLine(map.answersWithUnknownValue) : nil
     }
 
-    /// The line saying weak spots count from a reset; nil when they were never reset.
+    /// The line saying the map and the weak spots count from a reset; nil when they
+    /// were never reset.
     ///
     ///     Counting answers since 3 Nov at 21:40.
     ///

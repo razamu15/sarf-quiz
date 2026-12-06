@@ -119,7 +119,7 @@ final class AppModelWeakSpotDrillTests {
             Issue.record("no figures: \(stats.load)")
             return
         }
-        #expect(figures.weakSpotBars.first?.label == "Doer · Form I")
+        #expect(figures.weakSpots.rows.first?.judgementCategoryInForm == JudgementCategoryInForm(judgementCategory: .doer, form: .i))
         await stats.drillTheWorstSpot(installedKeyboardLanguages: arabicKeyboard)
         let cover = try #require(app.quizCover)
         #expect(cover.run.sessionKind == .drillTheWeakSpot)

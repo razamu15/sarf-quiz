@@ -32,7 +32,6 @@ struct QuestionCountsTests {
             StatTile("1", caption: "quiz"),
             StatTile("2", caption: "questions"),
             StatTile("83%", caption: "accuracy"),
-            StatTile("1 day", caption: "streak", detail: "best 1"),
         ])
     }
 

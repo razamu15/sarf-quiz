@@ -72,15 +72,15 @@ Everything is **a query over the stored answers — never a stored summary**, or
 
 ## What is deferred (behind `detailedStats` — screens off, queries built)
 
-The stats screens, the history browser and weak-spot drills all read the same stored record; their 24 queries are catalogued [below](#the-24-queries). The screens wait. When they land (`later-versions.md`):
+The stats screens, the history browser and weak-spot drills all read the same stored record; their 24 queries are catalogued [below](#the-24-queries). The iOS app builds them behind the flag as one page, Stats | History (D86), reworked on 2026-12-05 around what went wrong (D108–D110):
 
-- **Overview** — quizzes, answers, accuracy, current/best streak.
-- **By question kind · by form · by verb type · by voice.**
-- **Recognition vs production, reported separately** — production is strictly harder, so one merged accuracy moves with the *mix* of what you drill, not your skill. 🔒 D-56
-- **Trend** — accuracy per day over 30 days, `null` for a day with no answers (never 0), quizzes per week.
-- **Weak spots** — bottom (category × form) cells above a minimum sample → "Drill these now". Narrows the pool, not the question (D-36).
-- **Confusion pairs** — `expected → given`, the most common mistakes.
-- **A history browser** — a past session shown exactly as it was asked, and **replay this setup**.
+- **Overview** — three tiles: quizzes, questions, accuracy. No streak on the page.
+- **Your common mistakes** — confusion pairs (Q20) as cards: what was said against what it was, how often, a word it was made on, and its tip.
+- **Where you're weak** — a map of every kind of question by form (Q7 × Q8), tinted by accuracy, counted from the weak-spot reset; under it "Drill these now" (Q18–Q19, approximate by D-36) and Reset weak spots.
+- **Who the doer is** — accuracy by pronoun (Q11), laid out as a conjugation table.
+- **A history browser** — a past session shown exactly as it was asked, and **replay this setup** (Q22–Q24). The **Show history** setting (D109) hides it.
+- **Not drawn:** the trend (Q16, Q17), the best streak (Q6), and the bars by verb type, voice, bāb and quiz type (Q9, Q10, Q12–Q15). The record still answers them.
+- **Recognition vs production, reported separately** — production is strictly harder, so one merged accuracy moves with the *mix* of what you drill, not your skill. 🔒 D-56. The map keeps them apart by giving each kind of question its own row.
 
 ### The 24 queries
 

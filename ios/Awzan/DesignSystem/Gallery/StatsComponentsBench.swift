@@ -1,74 +1,70 @@
-// The gallery's pages for the Stats and History components: tiles, accuracy bars, trend chart, week bars and session rows.
+// The gallery's pages for the Stats and History components: tiles, mistake cards, the map, the pronoun chart and session rows.
 
 import SwiftUI
 
-/// The four stats components with sample numbers, on four gallery pages, each packed to fit
-/// one screen so a screenshot shows all of it. The words and numbers are the stats plan's
-/// mock-ups; the days are a fixed 30 days, so the page looks the same on any date.
+/// The stats components with sample numbers, on four gallery pages, each packed to fit
+/// one screen so a screenshot shows all of it.
 ///
 /// CHOICE: four pages, not one, because the components fill four screens and a screenshot
-/// does not scroll. Their ids are `stats-components`, `stats-components-trend`, `stats-components-history` and `stats-components-states`;
-/// StatsComponentsBenchTests pins them.
+/// does not scroll. Their ids are `stats-components`, `stats-components-map`,
+/// `stats-components-history` and `stats-components-states`; StatsComponentsBenchTests pins them.
 ///
 /// CHOICE: the components' previews draw these samples too, so each sample is written once.
 ///
 /// Used by: DesignSystemGallery, as those four benches; the previews of StatTileGrid,
-/// AccuracyBarGroup, TrendChart, WeekBars and SessionRow, for their samples.
+/// MistakeCard, AccuracyMap, PronounChart and SessionRow, for their samples.
 enum StatsComponentsBench {
     // MARK: - Pages
 
-    /// Tiles, then the question bars.
+    /// Tiles, then two mistake cards.
     ///
     /// Used by: the stats-components page.
     @MainActor static var mainPage: some View {
         VStack(alignment: .leading, spacing: Midad.space4) {
             StatTileGrid(StatsSamples.overviewTiles)
-            SectionLabel("By question")
-            barsPage
+            SectionLabel("Your common mistakes")
+            mistakesPage
         }
     }
 
-    /// The trend with two gaps, with lone days, and with no answers at all.
+    /// The map, then the pronoun chart.
     ///
-    /// Used by: the stats-components-trend page.
-    @MainActor static var trendBenchPage: some View {
+    /// Used by: the stats-components-map page.
+    @MainActor static var mapBenchPage: some View {
         VStack(alignment: .leading, spacing: Midad.space4) {
-            SectionLabel("Last 30 days · two gaps")
-            trendCard(StatsSamples.twoGaps, summary: StatsSamples.twoGapsSummary)
-            SectionLabel("Mostly empty")
-            trendCard(StatsSamples.loneDays, summary: "Accuracy on four days of the last 30")
-            SectionLabel("No answers at all")
-            trendCard(StatsSamples.noAnswers, summary: "No answers in the last 30 days")
+            SectionLabel("Where you're weak", note: "% right, by form")
+            mapPage
+            SectionLabel("Who the doer is", note: "% right, by pronoun")
+            pronounPage
         }
     }
 
-    /// The week bars and the session rows.
+    /// The session rows.
     ///
     /// Used by: the stats-components-history page.
     @MainActor static var historyPage: some View {
         VStack(alignment: .leading, spacing: Midad.space4) {
-            SectionLabel("Sessions per week")
-            weeksPage
             SectionLabel("History")
             sessionsPage
         }
     }
 
-    /// The tiles with a value missing, and bars that each open.
+    /// The tiles with a value missing, a written mistake with no word or tip, and a
+    /// new student's map.
     ///
     /// Used by: the stats-components-states page.
     @MainActor static var statesPage: some View {
         VStack(alignment: .leading, spacing: Midad.space4) {
             SectionLabel("A new student")
             StatTileGrid(StatsSamples.newStudentTiles)
-            SectionLabel("By form · each opens")
-            AccuracyBarGroup(StatsSamples.formBars) { _ in }
+            MistakeCard(StatsSamples.writeMistake)
+            AccuracyMap(columns: StatsSamples.mapColumns, rows: StatsSamples.newStudentMapRows, key: StatsSamples.key)
         }
     }
 
     // MARK: - Pieces
 
-    /// The overview's four tiles, then three with a value missing.
+    /// The overview's three tiles, then three with a value missing.
     ///
     /// Used by: StatTileGrid's previews.
     @MainActor static var tilesPage: some View {
@@ -78,34 +74,33 @@ enum StatsComponentsBench {
         }
     }
 
-    /// Four bars with a detail, one with its Arabic, and a 0% and a 100%.
+    /// A picked mistake and a many-pick one, each with its word and tip.
     ///
-    /// Used by: mainPage; AccuracyBarGroup's previews.
-    @MainActor static var barsPage: some View {
-        AccuracyBarGroup(StatsSamples.questionBars)
-    }
-
-    /// The two-gap trend on a card.
-    ///
-    /// Used by: TrendChart's previews.
-    @MainActor static var trendPage: some View {
-        VStack(alignment: .leading, spacing: Midad.space4) {
-            trendCard(StatsSamples.twoGaps, summary: StatsSamples.twoGapsSummary)
-            trendCard(StatsSamples.loneDays, summary: "Accuracy on four days of the last 30")
+    /// Used by: mainPage; MistakeCard's previews.
+    @MainActor static var mistakesPage: some View {
+        VStack(alignment: .leading, spacing: Midad.space3) {
+            MistakeCard(StatsSamples.voiceMistake)
+            MistakeCard(StatsSamples.doerMistake)
         }
     }
 
-    /// Six weeks of sessions, one of them empty, on a card.
+    /// Five kinds of question over five forms.
     ///
-    /// Used by: morePage; WeekBars's previews.
-    @MainActor static var weeksPage: some View {
-        WeekBars(weeks: StatsSamples.weeks, accessibilitySummary: "Sessions per week: 4, 6, 0, 9, 7, 5")
-            .statsCardSurface()
+    /// Used by: mapBenchPage; AccuracyMap's previews.
+    @MainActor static var mapPage: some View {
+        AccuracyMap(columns: StatsSamples.mapColumns, rows: StatsSamples.mapRows, key: StatsSamples.key)
+    }
+
+    /// The fourteen pronouns, one with too few answers.
+    ///
+    /// Used by: mapBenchPage; PronounChart's previews.
+    @MainActor static var pronounPage: some View {
+        PronounChart(numberHeads: StatsSamples.numberHeads, rows: StatsSamples.pronounRows, key: StatsSamples.key)
     }
 
     /// Four sessions and one that cannot be read, in a list group.
     ///
-    /// Used by: morePage; SessionRow's previews.
+    /// Used by: historyPage; SessionRow's previews.
     @MainActor static var sessionsPage: some View {
         ListGroup {
             SessionRow("Sound verbs", subtitle: "Today 21:30 · Parse the word", score: "4 of 5") {}
@@ -113,10 +108,5 @@ enum StatsComponentsBench {
             SessionRow("Drill the misses", subtitle: "Sun · Parse the word", score: "3 of 3") {}
             SessionRow.unreadable("A session this version can't read", subtitle: "Sat 18:02 · kept in its place")
         }
-    }
-
-    @MainActor private static func trendCard(_ days: [TrendDay], summary: String) -> some View {
-        TrendChart(days: days, accessibilitySummary: summary, calendar: StatsSamples.calendar)
-            .statsCardSurface()
     }
 }

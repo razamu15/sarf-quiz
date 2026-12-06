@@ -44,7 +44,9 @@ final class MoreModelTests {
     }
 
     /// More lists every `user` setting, once, in Study then Full table, and no lever.
+    /// Show history is listed only while the Stats page it is about is offered.
     @Test func everyUserSettingIsInOneOfMoresSections() {
+        model.settings[.detailedStats] = true
         let listed = [SettingSection.study, .fullTable].flatMap { model.settingRows(in: $0) }.map(\.id)
         #expect(listed == Settings.entries.filter { $0.audience == .user }.map(\.id))
     }

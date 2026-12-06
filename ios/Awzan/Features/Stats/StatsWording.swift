@@ -18,13 +18,12 @@ enum StatsWording {
     static let loading = "Reading your history…"
     static let noHistoryTitle = "No quizzes yet"
     static let noHistoryExplanation =
-        "Your accuracy, your streak, your weak spots and your most common mistakes show up here after your first quiz."
+        "Your most common mistakes, your weak spots and your accuracy show up here after your first quiz."
     static let readFailed = "Your history couldn't be read. Try again in a moment."
 
     // MARK: The overview
 
     static let accuracyCaption = "accuracy"
-    static let streakCaption = "streak"
     // CHOICE: a figure with no value is a dash in faint ink, never a 0, as Home's strip has it.
     /// What stands in the accuracy tile when there is no answer to count.
     static let noAccuracy = "—"
@@ -39,68 +38,17 @@ enum StatsWording {
     /// Used by: Figures.overviewTiles.
     static func questionsCaption(_ count: Int) -> String { count == 1 ? "question" : "questions" }
 
-    /// The streak tile's figure: `1 day`, `6 days`, `0 days`.
-    ///
-    /// Used by: Figures.overviewTiles.
-    static func days(_ count: Int) -> String { "\(HomeWording.count(count)) \(count == 1 ? "day" : "days")" }
-
-    /// The streak tile's second line: `best 14`.
-    ///
-    /// Used by: Figures.overviewTiles.
-    static func bestStreak(_ days: Int) -> String { "best \(HomeWording.count(days))" }
-
-    // MARK: The trend
-
-    /// The trend's heading: `Last 30 days`.
-    static let trendHeading = "Last \(StatsModel.trendDayCount) days"
-    static let trendGapNote = "A day with no answers leaves a gap, never 0%."
-    static let noAnswersInTrend = "No answers in the last \(StatsModel.trendDayCount) days."
-    static let weeksHeading = "Quizzes per week"
-    static let noQuizzesInWeeks = "No quizzes in the last \(StatsModel.trendWeekCount) weeks."
-
-    /// What a screen reader says for the trend line.
-    ///
-    ///     Accuracy on 12 of the last 30 days, from 52% to 91%.
-    ///
-    /// Used by: Figures.trendPanel.
-    static func trendSummary(daysWithAnswers: Int, lowest: Accuracy, highest: Accuracy) -> String {
-        "Accuracy on \(daysWithAnswers) of the last \(StatsModel.trendDayCount) days, "
-            + "from \(HomeWording.percent(lowest)) to \(HomeWording.percent(highest))."
-    }
-
-    /// What a screen reader says for the week bars.
-    ///
-    ///     Quizzes per week over the last 8 weeks, oldest first: 3, 0, 5, 4, 2, 6, 1, 3.
-    ///
-    /// Used by: Figures.weekPanel.
-    static func weeksSummary(_ counts: [Int]) -> String {
-        "Quizzes per week over the last \(StatsModel.trendWeekCount) weeks, oldest first: "
-            + counts.map(String.init).joined(separator: ", ") + "."
-    }
-
     // CHOICE: dates are written day first, `3 Nov`, as the design writes them,
     // whatever the phone's region, as Home writes its counts the one way too.
-    /// The locale every date on the segment is written in, the trend's axis included.
+    /// The locale every date on the segment is written in.
     ///
-    /// Used by: weekLabel, countingSince; the trend section, for its chart.
+    /// Used by: countingSince.
     static let dateLocale = Locale(identifier: "en_GB")
-
-    // CHOICE: eight labels of day and month don't fit under eight bars, so the month
-    // is named only where it changes.
-    /// A week's label under its bar: the day it starts in the stats' calendar, with
-    /// its month when `namesMonth`.
-    ///
-    ///     11 Oct · 18 · 25 · 1 Nov · 8 · 15 · 22 · 29
-    ///
-    /// Used by: Figures.weekPanel.
-    static func weekLabel(_ weekStart: Date, namesMonth: Bool, calendar: Calendar) -> String {
-        let day = Date.FormatStyle(locale: dateLocale, calendar: calendar, timeZone: calendar.timeZone).day()
-        return weekStart.formatted(namesMonth ? day.month(.abbreviated) : day)
-    }
 
     // MARK: Weak spots
 
-    static let weakSpotsHeading = "Weak spots"
+    static let weakSpotsHeading = "Where you're weak"
+    static let mapHeadingDetail = "% right, by form"
     static let drillTheseNow = "Drill these now"
     static let resetWeakSpots = "Reset weak spots"
     static let resetQuestion = "Reset weak spots?"
@@ -109,30 +57,93 @@ enum StatsWording {
     static let resetConfirm = "Reset"
     static let resetCancel = "Cancel"
 
-    // CHOICE: the row's short name, as a bar's label has little room: "Who the doer
-    // can be · Form VII" is cut short beside its bar, "Doer · Form VII" is not.
-    /// A weak spot's bar label: the glossary's short name of the row, then its form.
+    // CHOICE: the row's short name, as the line under Drill these now has little
+    // room: "Doer · Form VII", not "Who the doer can be · Form VII".
+    /// A weak spot named: the glossary's short name of the row, then its form.
     ///
     ///     voice · VII   Voice · Form VII
     ///     doer · VII    Doer · Form VII
     ///
-    /// Used by: Figures.weakSpotBars, drillsTheWeakest(_:).
+    /// Used by: drillsTheWeakest(_:).
     static func weakSpotLabel(_ spot: JudgementCategoryInForm) -> String {
         "\(spot.judgementCategory.shortLabel) · \(spot.form.name)"
     }
 
-    /// A weak spot's line under its label: `12 of 31 right`.
+    /// How many were right of how many: `12 of 31 right`.
     ///
-    /// Used by: Figures.weakSpotBars.
+    /// Used by: mapCellSpoken, pronounCellSpoken.
     static func rightOutOf(_ accuracy: Accuracy) -> String {
         "\(HomeWording.count(accuracy.correct)) of \(HomeWording.count(accuracy.answered)) right"
     }
 
-    /// How weak spots appear, while there are none.
+    /// What the map says while no cell has enough answers to be weighed.
     ///
     /// Used by: Figures.weakSpotsEmptyLine.
-    static let noWeakSpots = "A weak spot shows here once one kind of question has "
+    static let noWeakSpots = "A square fills in once one kind of question has "
         + "\(StatsModel.weakSpotMinimumAnswers) answers in one form."
+
+    /// The key under the map and the pronoun chart.
+    ///
+    /// Used by: the weak spots section, the pronoun section.
+    @MainActor static var accuracyKey: AccuracyMapKey {
+        AccuracyMapKey(weak: "weak", strong: "strong (90%+)",
+                       tooFew: "under \(StatsModel.weakSpotMinimumAnswers) answers")
+    }
+
+    /// What a screen reader says for one cell of the map.
+    ///
+    ///     voice · VII, 12 of 31    Voice in Form VII: 39%, 12 of 31 right
+    ///     voice · IX, 4 answers    Voice in Form IX: only 4 answers
+    ///
+    /// Used by: Figures.mapRows.
+    static func mapCellSpoken(_ spot: JudgementCategoryInForm, accuracy: Accuracy) -> String {
+        let place = "\(spot.judgementCategory.shortLabel) in \(spot.form.name)"
+        guard accuracy.answered >= StatsModel.weakSpotMinimumAnswers else {
+            return "\(place): only \(HomeWording.count(accuracy.answered)) "
+                + (accuracy.answered == 1 ? "answer" : "answers")
+        }
+        return "\(place): \(HomeWording.percent(accuracy)), \(rightOutOf(accuracy))"
+    }
+
+    // MARK: Who the doer is
+
+    static let pronounHeading = "Who the doer is"
+    static let pronounHeadingDetail = "% right, by pronoun"
+    static let singular = "singular"
+    static let dual = "dual"
+    static let plural = "plural"
+
+    // CHOICE: the rows of a conjugation table, the 1st person's two pronouns in one
+    // row with no dual, as the student reads them in Tables.
+    /// The pronoun chart's rows: a label, then the singular, dual and plural pronoun.
+    ///
+    /// Used by: Figures.pronounRows.
+    static let pronounChartLayout: [(label: String, slots: [PronounSlot?])] = [
+        ("3rd m", [.p3ms, .p3md, .p3mp]),
+        ("3rd f", [.p3fs, .p3fd, .p3fp]),
+        ("2nd m", [.p2ms, .p2md, .p2mp]),
+        ("2nd f", [.p2fs, .p2fd, .p2fp]),
+        ("1st", [.p1s, nil, .p1p]),
+    ]
+
+    /// What the pronoun chart says while no pronoun has an answer.
+    ///
+    /// Used by: Figures.pronounChartEmptyLine.
+    static let noDoerAnswers = "Parse the word's doer row fills this in."
+
+    /// What a screen reader says for one pronoun.
+    ///
+    ///     p2md, 9 of 17   you two (m): 53%, 9 of 17 right
+    ///     p1s, 3 answers  I: only 3 answers
+    ///
+    /// Used by: Figures.pronounRows.
+    static func pronounCellSpoken(_ slot: PronounSlot, accuracy: Accuracy) -> String {
+        guard accuracy.answered >= StatsModel.weakSpotMinimumAnswers else {
+            return "\(slot.term.english): only \(HomeWording.count(accuracy.answered)) "
+                + (accuracy.answered == 1 ? "answer" : "answers")
+        }
+        return "\(slot.term.english): \(HomeWording.percent(accuracy)), \(rightOutOf(accuracy))"
+    }
 
     /// The line saying weak spots count from a reset: `Counting answers since 3 Nov at 21:40.`
     ///
@@ -152,55 +163,63 @@ enum StatsWording {
         "Drills \(weakSpotLabel(spot)), the weakest."
     }
 
-    // MARK: The breakdown
-
-    static let neverMerged = "Reading and writing are never merged into one number."
-
-    /// What a quiz type's bars say when it has no answer.
-    ///
-    ///     No answers in Match the meaning yet.
-    ///
-    /// Used by: Figures.breakdownEmptyLine(in:).
-    static func noAnswers(in quizType: QuizType) -> String {
-        "No answers in \(quizType.term.english) yet."
-    }
-
-    /// The line under a group some answers were left out of.
+    /// The line under the map or the pronoun chart when some answers were left out.
     ///
     ///     1   1 answer from an older version isn't shown.
     ///     3   3 answers from an older version aren't shown.
     ///
-    /// Used by: Figures.barGroups(in:), Figures.weakSpotsUnknownLine.
+    /// Used by: Figures.weakSpotsUnknownLine, Figures.pronounChartUnknownLine.
     static func unknownValueLine(_ count: Int) -> String {
         count == 1 ? "1 answer from an older version isn't shown."
             : "\(HomeWording.count(count)) answers from an older version aren't shown."
     }
 
-    /// The verbs' line while no verb has enough answers to be weighed.
-    ///
-    /// Used by: Figures.barGroups(in:).
-    static let noVerbWeighedYet =
-        "A verb shows here once it has \(StatsModel.verbMinimumAnswers) answers in this quiz type."
-
-    /// The verbs' heading: the weakest few.
-    ///
-    /// Used by: Figures.barGroups(in:).
-    static let weakestVerbsHeading = "Weakest verbs"
-
-    /// A bar label for a verb whose root is no longer in the app's verbs.
-    ///
-    /// Used by: Figures.barGroups(in:).
-    static let verbNoLongerInTheApp = "a verb no longer in the app"
-
     // MARK: The most common mistakes
 
-    static let mistakesHeading = "Most common mistakes"
+    static let mistakesHeading = "Your common mistakes"
     static let noMistakes = "No mistakes on record yet."
 
     /// How often a mistake was made: `9×`.
     ///
-    /// Used by: Figures.mistakeLines.
+    /// Used by: Figures.mistakeCards.
     static func timesMade(_ count: Int) -> String { "\(HomeWording.count(count))×" }
+
+    /// Beside how often: out of how many mistakes of its kind.
+    ///
+    ///     14, voice, 38   of 38 voice mistakes
+    ///     1, doer, 1      of 1 doer mistake
+    ///
+    /// Used by: Figures.mistakeCards.
+    static func ofKind(_ total: Int, _ category: JudgementCategory) -> String {
+        "of \(HomeWording.count(total)) \(category.shortLabel.lowercased()) \(total == 1 ? "mistake" : "mistakes")"
+    }
+
+    /// What a screen reader says for a mistake card's top.
+    ///
+    ///     Voice: said maʿrūf, was majhūl. 14 times, of 38 voice mistakes.
+    ///
+    /// Used by: Figures.mistakeCards.
+    static func mistakeSpoken(_ category: JudgementCategory, said: MistakeCard.Side, was: MistakeCard.Side,
+                              count: Int, total: Int) -> String {
+        "\(category.shortLabel): said \(said.text), was \(was.text). "
+            + "\(HomeWording.count(count)) \(count == 1 ? "time" : "times"), \(ofKind(total, category))."
+    }
+
+    /// Where the example word sits in the table, under it.
+    ///
+    ///     Form I · muḍāriʿ · هِيَ
+    ///     Form I                     a derived noun, which has no tense
+    ///
+    /// Used by: Figures.mistakeCards.
+    static func whereFrom(_ wordSpec: WordSpec) -> String {
+        [wordSpec.form.name, wordSpec.tense?.term.english, wordSpec.slot?.term.arabic]
+            .compactMap { $0 }.joined(separator: " · ")
+    }
+
+    /// Show all, under the first mistake cards: `Show all 12 mistakes`.
+    ///
+    /// Used by: the mistakes section.
+    static func showAllMistakes(_ count: Int) -> String { "Show all \(HomeWording.count(count)) mistakes" }
 
     /// The line under the mistakes when some questions couldn't be read.
     ///

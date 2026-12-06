@@ -82,17 +82,14 @@ struct StatsSnapshotTimingTests {
         print("AWZAN_TIMING StatsSnapshot.read, warm: \(milliseconds(ContinuousClock.now - started)) ms")
 
         started = ContinuousClock.now
-        let figures = StatsModel.Figures(snapshot: snapshot, weakSpotsCountFrom: nil, lexicon: lexicon)
+        let figures = StatsModel.Figures(snapshot: snapshot, weakSpotsCountFrom: nil)
         print("AWZAN_TIMING Figures from the snapshot: \(milliseconds(ContinuousClock.now - started)) ms")
 
         let rows = snapshot.verdictRows
         let parts: [(String, () -> Void)] = [
-            ("answeredDayStarts", { _ = StatsService.answeredDayStarts(of: rows.map(\.answeredAt), calendar: calendar) }),
-            ("accuracyPerDay(30)", { _ = StatsService.accuracyPerDay(of: rows, lastDays: 30, asOf: now, calendar: calendar) }),
             ("weakSpots", { _ = StatsService.weakSpots(of: rows, upTo: 3, minimumAnswers: 10, answeredSince: nil) }),
-            ("accuracyByQuizType", { _ = StatsService.accuracyByQuizType(of: rows) }),
-            ("accuracy(by: .form)", { _ = StatsService.accuracy(by: .form, in: .identify, of: rows) }),
-            ("Breakdown, identify", { _ = StatsModel.Breakdown(quizType: .identify, rows: rows, lexicon: lexicon) }),
+            ("the map", { _ = CategoryInFormAccuracy(of: rows, answeredSince: nil) }),
+            ("the pronoun chart", { _ = DoerAccuracyBySlot(of: rows, answeredSince: nil) }),
         ]
         for (name, part) in parts {
             started = ContinuousClock.now
@@ -101,11 +98,8 @@ struct StatsSnapshotTimingTests {
         }
 
         started = ContinuousClock.now
-        for quizType in QuizType.allCases {
-            _ = (figures.overviewTiles, figures.trendPanel, figures.weekPanel, figures.weakSpotBars,
-                 figures.barGroups(in: quizType), figures.mistakeLines)
-        }
-        print("AWZAN_TIMING every section's words, in each of the four scopes, on the main actor: "
+        _ = (figures.overviewTiles, figures.mistakeCards, figures.mapRows, figures.pronounRows)
+        print("AWZAN_TIMING every section's words, on the main actor: "
               + "\(milliseconds(ContinuousClock.now - started)) ms")
 
         let model = StatsModel(

@@ -17,8 +17,8 @@ import SwiftData
 ///     overallAccuracy    61 of 86    rows: the same parse card is five
 ///     weakestCategory   mood, 23 of 40
 ///
-/// Its queries are split by concern: the counts here; the days and streaks, the
-/// trend, the breakdowns, the weak spots and the confusion pairs in files of their own.
+/// Its queries are split by concern: the counts here; the day streak, the weak
+/// spots and the confusion pairs in files of their own.
 /// A query that walks rows fetches them, copies them into `VerdictRow`s and hands
 /// them to a static function of the same name, which the stats segment calls over
 /// a `StatsSnapshot` read once, off the main actor.
@@ -47,7 +47,7 @@ import SwiftData
     }
 
     // ACCEPTED TRADE-OFF: one figure over every quiz type, so recognising a word and
-    // writing one are mixed; telling them apart is accuracyByQuizType's.
+    // writing one are mixed.
     /// Right rows out of all rows. Nil with none, never 0: Home then says "No
     /// drills yet".
     ///

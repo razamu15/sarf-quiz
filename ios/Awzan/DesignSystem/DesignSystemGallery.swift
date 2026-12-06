@@ -24,7 +24,7 @@ struct DesignSystemGallery: View {
         GalleryBench(id: "drill-card", title: "Home · drill cards") { PracticeHomeBench.drillCardPage },
         GalleryBench(id: "list-and-quote", title: "Home · list and quote") { PracticeHomeBench.listAndQuotePage },
         GalleryBench(id: "stats-components", title: "Stats components") { StatsComponentsBench.mainPage },
-        GalleryBench(id: "stats-components-trend", title: "Stats components · trend") { StatsComponentsBench.trendBenchPage },
+        GalleryBench(id: "stats-components-map", title: "Stats components · map") { StatsComponentsBench.mapBenchPage },
         GalleryBench(id: "stats-components-history", title: "Stats components · history") { StatsComponentsBench.historyPage },
         GalleryBench(id: "stats-components-states", title: "Stats components · other states") { StatsComponentsBench.statesPage },
     ] + QuizComponentsBench.benches + CompareComponentsBench.benches

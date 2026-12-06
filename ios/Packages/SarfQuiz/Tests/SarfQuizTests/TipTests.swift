@@ -83,6 +83,17 @@ struct TipTests {
         #expect(Tip.shown(for: answer).map(\.id) == ["taa-serves-hiya-and-anta", "select-every-matching-pronoun"])
     }
 
+    /// One wrong row's first tip is the one the sheet shows first for it; a wrong
+    /// row with no tip has none.
+    @Test func aWrongRowsFirstTip() throws {
+        let card = try Samples.parseCard()
+        let she = Self.answer(card, rows: [.doer: [.pronounSlot(.p3fs)]], isCorrect: false)
+        let doerRow = try #require(Confusion.all(in: she).first)
+        #expect(Tip.first(answering: doerRow, in: she.question)?.id == "taa-serves-hiya-and-anta")
+        let noTip = Confusion.keys(category: .gender, picked: [], wanted: [])
+        #expect(Tip.first(answering: noTip, in: card) == nil)
+    }
+
     /// هِيَ and هُوَ for هِيَ and أَنْتَ: as many picks as right ones, so the sheet
     /// does not ask for every matching pronoun.
     @Test func aDoerRowWithAsManyPicksAsRightOnes() throws {

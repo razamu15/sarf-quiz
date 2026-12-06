@@ -69,7 +69,7 @@ final class HandBuiltHistory {
     /// Saves one Practice session of these rows, each an answer of its own, of its
     /// own word and quiz type.
     ///
-    /// Used by: the breakdown, weak spot and quiz type tests.
+    /// Used by: the stats model, weak spot and drill tests.
     func saveRows(_ rows: [HandBuiltRow], startedAt: Date) throws {
         let session = SavedSession(sessionKind: .custom,
                                    plan: try JSONEncoder().encode(HistoryContainer.practicePlan()),

@@ -10,6 +10,11 @@ extension Settings {
     ///
     /// Used by: Home's stat strip, More's Study section, and statsAndHistoryDestination.
     var showsStatsAndHistory: Bool { self[.detailedStats] }
+
+    /// Whether the Stats page has its History segment. Read only while the page is offered.
+    ///
+    /// Used by: the Stats page, More's Study section and its row for the page.
+    var showsHistory: Bool { self[.showHistory] }
 }
 
 extension View {

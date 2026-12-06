@@ -40,7 +40,7 @@ enum HomeWording {
 
     /// An accuracy in whole percent, a half rounded up: 24 of 25 is 96, 1 of 8 is 13.
     ///
-    /// Used by: percent(_:), weakestAccuracyText(_:).
+    /// Used by: percent(_:), weakestAccuracyText(_:); the Stats map's figures.
     static func wholePercent(_ accuracy: Accuracy) -> Int {
         (accuracy.correct * 200 + accuracy.answered) / (accuracy.answered * 2)
     }

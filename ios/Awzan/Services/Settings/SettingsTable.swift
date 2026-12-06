@@ -68,6 +68,12 @@ extension Setting where Value == Bool {
     static var showWhatASetupAsks: Self {
         Setting(id: .showWhatASetupAsks, audience: .user, section: .study, initial: false, label: "Show what a setup asks")
     }
+
+    /// Whether the Stats page has its History segment, the list of past quizzes.
+    /// Off, the page is Stats alone. Answers are saved either way.
+    static var showHistory: Self {
+        Setting(id: .showHistory, audience: .user, section: .study, initial: true, label: "Show history")
+    }
 }
 
 extension Setting where Value == FullTablePersonLabels {

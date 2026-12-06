@@ -33,7 +33,7 @@ final class SettingsTests {
         #expect(SettingID.allCases.map(\.rawValue) == [
             "aiExplain", "detailedStats", "compareCharts", "monetization",
             "mahmuzVerbs", "lafifVerbs", "appearance", "defaultQuizLength", "doerQuestionStyle",
-            "showWhatASetupAsks", "fullTablePersonLabels", "fullTableLabelLanguage", "fullTableGenderMark",
+            "showWhatASetupAsks", "showHistory", "fullTablePersonLabels", "fullTableLabelLanguage", "fullTableGenderMark",
         ])
         #expect(Appearance.allCases.map(\.rawValue) == ["system", "paper", "night"])
         #expect(QuizLengthChoice.allCases.map(\.rawValue) == ["five", "fifteen", "endless"])
@@ -45,9 +45,9 @@ final class SettingsTests {
     }
 
     /// Settings lists the `user` ones and nothing else, the Full table ones last.
-    @Test func sevenAreForUsersTheRestAreLevers() {
+    @Test func eightAreForUsersTheRestAreLevers() {
         #expect(Settings.entries.filter { $0.audience == .user }.map(\.id) == [
-            .appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks,
+            .appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks, .showHistory,
             .fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark,
         ])
         #expect(Settings.entries.filter { $0.audience == .dev }.map(\.id) == [

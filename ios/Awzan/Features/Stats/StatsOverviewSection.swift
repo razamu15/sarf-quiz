@@ -1,11 +1,10 @@
-// The stats segment's overview: quizzes, questions, accuracy and the day streak, as tiles.
+// The stats segment's overview: quizzes, questions and accuracy, as tiles.
 
 import SwiftUI
 
-/// The overview tiles, two to a row. Nothing in it takes a tap.
+/// The overview tiles, side by side. Nothing in it takes a tap.
 ///
-///     41 quizzes · 934 questions
-///     78% accuracy · 6 days streak, best 14
+///     41 quizzes · 934 questions · 78% accuracy
 ///
 /// Used by: StatsSegment.
 struct StatsOverviewSection: View {

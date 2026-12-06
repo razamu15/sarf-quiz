@@ -5,7 +5,7 @@ import SwiftUI
 /// What the segment shows before the first answer is stored.
 ///
 ///     No quizzes yet
-///     Your accuracy, your streak, your weak spots and your most common mistakes show up here after your first quiz.
+///     Your most common mistakes, your weak spots and your accuracy show up here after your first quiz.
 ///
 /// Used by: StatsSegment.
 struct StatsNoHistorySection: View {

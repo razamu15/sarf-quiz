@@ -7,6 +7,19 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-05 — the Stats page, rebuilt around mistakes
+
+- **Mocked up in Lavish first** (`.lavish/stats-revamp/stats-revamp.html`), two rounds; decisions D108–D110 in the
+  ledger.
+- **The page now:** three tiles, the common mistakes as cards (example word and tip on each), a map of each kind of
+  question by form, and a pronoun chart for the doer. The trend, week bars, breakdown bars and best streak are gone,
+  with the queries and tests that fed only them.
+- **Back chevron beside "Stats"**, returning to Home or More; the edge swipe back kept with the bar hidden.
+- **Show history** setting in More → Study, on by default; off, the page is Stats alone.
+- **Found on the phone-sized simulator, fixed:** the map pushed the whole page past the screen's edges once a student
+  had answered in many forms. A width test now holds every section to a phone at the default and largest text.
+- Built in `.claude/worktrees/u-stats`, not committed. Its D108–D110 sit after the Practice merge's D101–D107.
+
 ## 2026-12-05 — the question screen, the answer card and the Full table
 
 - **Reviewed in Lavish first** (`.lavish/quiz-feedback/quiz-feedback.html`): today's screens beside mockups, your
