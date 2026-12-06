@@ -9,7 +9,7 @@ import Testing
 ///
 /// Used by: QuizRunTests, QuizRunObservationTests, RunPublicAccessTests, SessionRecorderTests,
 /// QuizRunStartTests, QuizRunAnsweringTests, QuizRunStopTests, QuestionDispatchTests,
-/// QuestionStreamNextTests, QuestionStreamSmokeTests, TipSweepTests.
+/// QuestionStreamNextTests, QuestionStreamSmokeTests, TipLookupSweepTests.
 enum QuizRunSamples {
     /// Practice's first-open plan for ten questions: sound verbs in forms I, II
     /// and X, past and present active marfūʿ, parsed.
@@ -68,7 +68,7 @@ enum QuizRunSamples {
     ///
     /// Used by: the two answers and handMadeRun's clock below, QuizRunTests (the clock, the end),
     /// QuizRunObservationTests (the end), RunPublicAccessTests and SessionRecorderTests (each date told), the
-    /// start, answering and stop tests (each run's clock), TipSweepTests (each answer's date).
+    /// start, answering and stop tests (each run's clock), TipLookupSweepTests (each answer's date).
     static let nineThirty = Date(timeIntervalSince1970: 1_793_784_600)   // 2026-11-04 09:30 UTC
 
     /// The parse card for تَنْصُرُ, answered with the doer row wrong.

@@ -9,7 +9,7 @@
 /// it applies is written in its row's grids, not on the tip.
 ///
 /// Used by: the row tables under Tables/ (each names its tips), Tip.forEachMissedRow(of:)
-/// and Tip.answering(_:in:) (what the screens show), the old trigger table (TriggeredTip).
+/// and Tip.answering(_:in:) (what the screens show).
 public struct Tip: Hashable, Sendable {
     // CHOICE: a name in a string, not an enum of every tip: nothing saves it, and
     // each row's file is the one list of its tips.

@@ -12,7 +12,7 @@ import Testing
 ///     RunPools.voiceNoWordHas(length: .fixed(5))       Voice live, but no word has a passive
 ///
 /// Used by: QuestionDispatchTests, QuestionStreamNextTests, QuestionStreamSmokeTests,
-/// QuizRunStartTests, QuizRunAnsweringTests, TipSweepTests.
+/// QuizRunStartTests, QuizRunAnsweringTests, TipLookupSweepTests.
 enum RunPools {
     /// The bundled lexicon and service, loaded once for every test that walks.
     private static let bundled = Result { (lexicon: try LexiconService.load(), conjugation: try ConjugationService.load()) }

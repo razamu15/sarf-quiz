@@ -6,7 +6,7 @@ import Foundation
 extension QuestionStream {
     /// The next question, its doer asked by pronoun.
     ///
-    /// Used by: the stream, dispatch and smoke tests, TipSweepTests.
+    /// Used by: the stream, dispatch and smoke tests, TipLookupSweepTests.
     mutating func next(from pool: WordPool) -> Question? {
         next(from: pool, doerQuestionStyle: .pronoun)
     }
