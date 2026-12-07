@@ -87,7 +87,7 @@ single-kind draw did. It must never respond by dropping a row.
 | `derivedPick` | Pick the derivative | derived | derivedRequest | *Which is the doer noun (ism fāʿil) of this verb?* | up to 4, **Arabic only** | one | *nothing to choose between* |
 | `derivedKind` | Which derivative it is | derived | derivedWord | *Which derivative is this?* | 3: ism fāʿil · ism mafʿūl · maṣdar | one | *only one kind of derivative in scope* |
 | `derivedForm` | Which form it is from | derived | derivedWord | *Which form is this derivative from?* | up to 4 forms, Arabic name + `Form N` | one | *only one form selected* |
-| `produce` | Write the word | produce | spec | *Write this verb* · *Fully vowelled — the final ḥaraka counts.* | typed | — | **never** |
+| `produce` | Write the word | produce | spec | *Write this verb* · *Put a ḥaraka on every letter:* then an example pair, `دَرَسَ ✓   درس ✗` (D-87) | typed | — | **never** |
 | `fromMeaning` | Pick the verb from its meaning | fromMeaning | meaning | *Which verb says this?* | up to 4, **Arabic only**, particles included | one | **never** |
 
 > **Not done, and deliberately so.** `derivedKind` + `derivedForm` are *"two questions on the same word"* (D-23) — the same

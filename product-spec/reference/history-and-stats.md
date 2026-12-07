@@ -40,7 +40,7 @@ Session                                   Answer  (one per question answered)
 - **Every `null` means "this axis does not apply"** (a derived noun has no slot; the bāb question pins no chart). A reader of a stored record can tell "does not apply" from "unknown".
 - **Semantic, never positional.** Value keys (`3fs`, `mudari`) and typed strings; **never a button's position** — so "picked 2ms when the answer was 3fs" is a fact the app can aggregate into "you confuse أَنْتَ forms with هِيَ forms".
 - **Verb types are stored granular** (`ajwaf_waw`), folded to a display group only in the view.
-- The **plan is stored verbatim** with each session — that is what powers *Same setup again* and Home's hero, and it is validated on the way back in (`planFrom`), dropping — and reporting — anything that no longer exists.
+- The **plan is stored verbatim** with each session — that is what powers *Same setup again*; Quick practice's starting drill reads the session's mode, and it is validated on the way back in (`planFrom`), dropping — and reporting — anything that no longer exists.
 
 ## When it is written
 
@@ -57,17 +57,18 @@ Everything is **a query over the stored answers — never a stored summary**, or
 
 | Reader | Query | Where |
 |---|---|---|
-| Home — **day streak** | consecutive **local** calendar days with ≥1 answer, back from today; today with none yet does not break it | `screens/01-home` |
-| Home — **this week** | answers in the last 7 days, today included | |
-| Home — **accuracy** | all-time correct ÷ answered (Q-08) | |
-| Home — **weakest question** | accuracy grouped by `category`, with a ≈20-answer floor; label = the rule's own | |
-| Home — **hero** | the last session's `plan` + `mode` | |
+| **Day streak** *(left Home on 2026-12-06, D-83; for Stats)* | consecutive **local** calendar days with ≥1 answer, back from today; today with none yet does not break it | |
+| **This week** *(left Home, D-83)* | answers in the last 7 days, today included | |
+| **Accuracy** *(left Home, D-83)* | all-time correct ÷ answered (Q-08) | |
+| **Weakest question** *(left Home, D-83)* | accuracy grouped by `category`, with a ≈20-answer floor; label = the rule's own | |
+| Home — **Quick practice's drill** | the preset of the latest drill session; Sound verbs when none, or when it cannot be read | `screens/01-home` |
+| Home — **See my weak spots** shown | whether any answer is stored (and the Stats page is offered); a count that cannot be read counts as no | `screens/01-home` |
 | More — **delete my history** | the count of stored answers | `screens/06-more` |
 | Results | the finished run's own answers (not the store) | `screens/05-results` |
 
 ⚠️ **Local calendar day, not UTC** (Q-16). The prototype keys days by `toISOString().slice(0,10)`, so a session at 9pm EDT is filed under tomorrow.
 
-**Absence is a value:** `accuracy` before any answer is *absent*, not `0` — Home says "No drills yet".
+**Absence is a value:** `accuracy` before any answer is *absent*, not `0`. Home no longer prints it (D-83); Stats says so where it shows one.
 **`weakSpots(k, { minSample })` takes `minSample` with no default**, on purpose: one wrong answer of one is 0% and would top the list forever, and picking a number quietly inside a query would invent a domain rule. The caller decides and shows *fewer* than `k` rather than padding with noise.
 
 ## What is deferred (behind `detailedStats` — screens off, queries built)
@@ -136,7 +137,7 @@ When it was written, 18 of the 24 were answerable from the record, 2 awkwardly (
 - [ ] Kill the app mid-session after answer N → exactly N answers are in history.
 - [ ] *Full table* (peek) and quitting never drop answers.
 - [ ] No code path from any feature flag to the history writer.
-- [ ] Home's numbers change when history is deleted, with no cached summary to clear.
+- [ ] Home's *See my weak spots* row and its Quick practice switch change when history is deleted, with no cached summary to clear.
 - [ ] A stored answer replays its question **with the options as offered** — for a parse card, every row's chips in their order.
 - [ ] One parse card with 5 axes writes **5 rows**, all referencing one embedded Answer, and deleting history removes all 5.
 - [ ] Days are local calendar days (test across a UTC boundary).

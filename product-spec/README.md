@@ -3,6 +3,10 @@
 > **v2 · reviewed 2026-09-21.** Replaces the old `docs/PRODUCT_SPEC.md`, which has been **removed** along with
 > the other stale docs — see [What was removed](#what-was-removed-and-where-it-went). Your answers to the first
 > review are in [`DECISIONS.md`](DECISIONS.md) (D-69 to D-71).
+>
+> **Updated 2026-12-06 after user testing** (D-82 to D-90): Home is three doors, a welcome screen and first-question callouts,
+> a *Why?* button on a missed row, a labelled *Write the word* card, and two changes in Tables. The screenshots below
+> were drawn earlier; each screen file says in one line what differs.
 
 **What this is.** A fresh, complete description of the app to build: every screen, flow, rule and
 piece of copy, split the way the design system splits it, with screenshots. It is written so an
@@ -52,7 +56,8 @@ product-spec/
 │   ├── 03-practice.md
 │   ├── 04-tables.md
 │   ├── 05-results.md
-│   └── 06-more.md
+│   ├── 06-more.md
+│   └── 07-welcome.md         the first-launch welcome (the first question's callouts are in 02-quiz)
 ├── reference/                rules that several screens share
 │   ├── questions.md          the four quiz types, every question kind, grading, tips
 │   ├── domain-glossary.md    ṣarf terms in plain English + the labels the app prints
@@ -72,7 +77,8 @@ Always include `README.md`, `DECISIONS.md` and `OPEN_QUESTIONS.md`. Then:
 | Building | Add |
 |---|---|
 | **Home** | `00-overview`, `screens/01-home`, `reference/history-and-stats`, `reference/design-system` |
-| **The quiz** (answer loop) | `00-overview`, `screens/02-quiz`, `reference/questions`, `reference/design-system`, `reference/platform` |
+| **Welcome and first-question callouts** | `00-overview`, `screens/07-welcome`, `screens/02-quiz` (§ Callouts), `screens/06-more` (the *How it works* row) |
+| **The quiz** (answer loop, *Why?*, callouts) | `00-overview`, `screens/02-quiz`, `reference/questions`, `reference/design-system`, `reference/platform` |
 | **Practice** | `00-overview`, `screens/03-practice`, `reference/questions` (§ Relevance), `reference/content` |
 | **Tables** | `00-overview`, `screens/04-tables`, `reference/domain-glossary`, `reference/content`, `reference/design-system` |
 | **Results** | `00-overview`, `screens/05-results`, `reference/questions`, `reference/history-and-stats` |

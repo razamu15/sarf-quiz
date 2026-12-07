@@ -13,7 +13,7 @@ five minutes. **It is free and unlimited; nothing nags mid-quiz.** 🔒 D-01
 
 | Verb | Where | Meaning |
 |---|---|---|
-| **Drill** | Home | One tap into a ready-made session (**five words, five parse cards** — D-80). *(Later: straight into the question kind you are weakest at — Q-04.)* |
+| **Drill** | Home | One tap into a ready-made session (**five words, five parse cards** — D-80): pick Sound, Weak or Mazīd on the Quick practice card, then Start (D-83). |
 | **Configure** | Practice | Describe a pool of words — quiz type, verb types, forms, charts — see what that setup will ask, choose a length, go. |
 | **Look up** | Tables | Find any verb and read its full conjugation, all forms, offline. |
 | **Review** | Results (after a quiz) | The two or three words you missed, what you said, why it was wrong — then straight back in. |
@@ -30,7 +30,7 @@ Plus **More** (settings, delete history). The quiz itself is not a place you nav
 | Tables browser, searchable, offline | Subscription, paywall, iCloud sync — **no Pro tier at all** |
 | Results with misses, breakdown, vocabulary | Mahmūz and lafīf verbs (content authored, engine not) |
 | Recognition tips on wrong answers | iPad |
-| Basic stats on Home (streak, week, accuracy, weakest kind) | |
+| A welcome screen once, and callouts on the first question of two quiz types (D-84) | |
 | **Full history stored invisibly** for every user | |
 | **Five verb types**: sālim, muḍāʿaf, mithāl, ajwaf, nāqiṣ — 136 roots | |
 
@@ -51,8 +51,8 @@ v1 has no analytics, no accounts and a privacy label of *"Data not collected"*, 
                 │    Home            Practice           Tables            More       │
                 └──────┬───────────────┬──────────────────┬────────────────┬─────────┘
                        │               │                  │                └ settings · delete history · about
-   Start (hero/list) ──┤               │                  └ search ─▶ word bar ─▶ form · tense · voice · iʿrāb
-   Drill it (later) ───┤               │                              ─▶ View the table ─▶ 14 rows
+   Quick practice Start┤               │                  └ search ─▶ word bar ─▶ form · tense · voice · iʿrāb
+                       │               │                              ─▶ View the table ─▶ 14 rows
                        ▼               ▼
               ┌──────────────────────────────────────────────────────────┐
               │  QUIZ — full-screen cover · no tab bar                   │
@@ -68,8 +68,8 @@ v1 has no analytics, no accounts and a privacy label of *"Data not collected"*, 
                                            │ Drill these again ─▶ a new QUIZ, the missed questions verbatim
 ```
 
-**Flow 1 — first run.** Home ("No drills yet", hero = *Sound verbs*) → Start → Quiz (5 words) → Results → Done → Home
-(the stats strip now has numbers).
+**Flow 1 — first run.** Welcome screen (once) → *Start my first drill* (or *Look around first*, to Home) → Quiz (5 words) with callouts on the first
+question → Results → Done → Home, where *See my weak spots* appears once there is history and the Stats page is offered (D-83, D-84).
 
 **Flow 2 — the answer loop.** Read the card → answer (one tap / tick-and-Check / type-and-Check) → the sheet rises with
 verdict, explanation and a tip for each missed row while the word stays on screen → optionally *Full table* (peek) → Continue.
@@ -80,7 +80,7 @@ pinned bar say what that asks and how many → choose a length → Start.
 **Flow 4 — look something up.** Tables → search → pick a verb → its forms appear as chips → pick tense / voice / iʿrāb →
 *View the table*.
 
-**Flow 5 — act on a weakness.** *(Deferred, Q-04 — in v1 the row is display-only.)* Home → *Weakest question · Iʿrāb · 58% of 40 answers · Drill it* → Quiz → Results.
+**Flow 5 — review a weakness.** Home → *See my weak spots* → Stats, over Home. *(Only while the Stats page is offered, Q-20. Starting a drill from the weakest kind is deferred, Q-04.)*
 
 **Flow 6 — quit.** ✕ in the quiz → confirm (only if you have answered something) → the session **ends and is kept** →
 back to where you started.
@@ -101,12 +101,13 @@ back to where you started.
 
 | Screen | Presented as | Screenshots | Designed? |
 |---|---|---|---|
-| Home | tab | 01, 15 | ✅ |
+| Home | tab | 01, 15 *(drawn before D-83; text wins)* | ✅ |
 | Practice | tab | 09, 10, 18 | ✅ |
 | Tables (search · pickers · table) | tab | 11, 12, 13, 17 | ✅ |
 | **More** | tab | — | ❌ no design (Q-09) |
 | Quiz — question, graded, peek | full-screen cover | 02–08, 16 | ✅ |
 | Results | inside the quiz cover | 14 | ✅ |
+| **Welcome** | full screen over the tabs, once | — | ❌ no design (D-84) |
 
 All screens exist in **Paper** (light, default) and **Night**; night screenshots are 15, 16, 17, 18.
 
@@ -138,7 +139,7 @@ Depth: `docs/ARCHITECTURE.md` §2–3. **No screen decides whether an answer is 
    wrong live on the option's fill, border, mark and word. *Letters carry grammar, containers carry correctness.* 🎨 D-63
 3. **Never hide what exists, never advertise what doesn't.** A verb has seven forms → seven chips, gaps visible. A feature that is
    off has no chevron, no chip, no "coming soon" row — one honest sentence at most. 🎨
-4. **Absence is a value.** "No drills yet", never "0%". A missing fact is left visibly missing, never replaced by a
+4. **Absence is a value.** An empty history is never "0%"; a screen with nothing to show says so, or shows nothing. A missing fact is left visibly missing, never replaced by a
    plausible default. 🔒 (project rule)
 5. **Guessing is part of the drill.** No skip button (D-10). No streak animation, no confetti — a study session, not a
    game show. 🎨 D-65
@@ -165,8 +166,8 @@ prototype first, per D-07 — that is the implementation plan's call).
 | A prompt carries `ask` **and** a separate `hint` ("Select all that apply.") | quiz | design 03 §2, README |
 | Wrap every Arabic run in feedback in a bidi isolate (FSI…PDI) | view | D-62 |
 | "Drill these again": a run whose source is a fixed list of stored questions, and a new session mode | quiz | D-50 |
-| Weakest question kind: accuracy per `category`, with a ≈20-answer floor *(display only — the plan per kind is deferred, Q-04)*. **Unchanged by D-72** — D-78's per-axis rows are what keep it working | history | 🎨 D-48 |
-| Home hero = plan of the last session (Q-05) | history | 🎨 D-47 |
+| Weakest question kind: accuracy per `category`, with a ≈20-answer floor *(left Home on 2026-12-06, D-83; the query stays for Stats; the plan per kind is deferred, Q-04)*. **Unchanged by D-72** — D-78's per-axis rows are what keep it working | history | 🎨 D-48 |
+| Quick practice's switch starts on the last drill played, else Sound verbs | history | D-83 |
 | **Answers persist the moment they are given**, not at session end | history | D-51 |
 | Form chips need each form's **wazn** per root (Form I varies by bāb) | engine API | 🎨 D-46 — export `waznRoot()` before the API freezes |
 | Prefix / stem / suffix segments of a word | engine | D-61 — **documented, not built**; only needed for post-v1 affix colouring |
@@ -184,7 +185,7 @@ prototype first, per D-07 — that is the implementation plan's call).
 | Prints `doer`, `tense` ids on the card and in Results | Grammar labels (principle 6) |
 | The iʿrāb question draws its own muḍāriʿ, so it only appears on muḍāriʿ words | The iʿrāb row is always shown when live, with a `mabnī` option (D-75) |
 | One mixed bidi run: `شَرِبَتْ — فِعْل مَاضٍ from …` reorders | Isolate every Arabic run (D-62) |
-| Home: three equal Start cards, accuracy ring, 🔥 | Hero + list + strip; no flame, no ring (D-47) |
+| Home: three equal Start cards, accuracy ring, 🔥 | One Quick practice card with a switch and three one-line rows; no strip, no flame, no ring (D-83) |
 | Results: explanation sentences under a score ring | Misses first, as cards (D-49) |
 | Tables: lists mahmūz/lafīf roots that then have no chart; shows only 8 results; "View table" is a navigation push | Playable verbs only (Q-12); scrolling list; table stays on the screen (D-46) |
 | Practice: seven chip rows, consequences at the bottom; "content coming" chips | Pinned bar; one sentence (D-38, D-41) |
@@ -199,7 +200,7 @@ The design system covers five screens. These need a design pass; each has a defa
 | Missing | Default | |
 |---|---|---|
 | **More / Settings** screen | Inset-grouped list per `06-more.md` | Q-09 |
-| First-run experience | None — Home's "No drills yet" *is* the first run | Q-10 |
+| First-run experience | **Built:** a welcome screen once and callouts on the first question (D-84); see `07-welcome.md` | D-84 |
 | Arabic-keyboard-missing sheet (gates *Write the word*) | Sheet + "Open Settings"; specified in `02-quiz.md` | Q-10 |
 | Quit confirmation | System alert, only if ≥1 answer | Q-10 |
 | Empty / error states (no search match, unbuildable drill) | One line, as the design does elsewhere | Q-10 |

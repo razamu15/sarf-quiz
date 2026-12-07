@@ -141,7 +141,7 @@ The corpus grows; regenerate rather than trust these — the recipe is the scrip
 
 1. If the type is **Write the word**, run the **Arabic keyboard check** first (`02-quiz.md`).
 2. **`draft.plan()` — the single call that builds a plan** (D-34). Neither the chips nor any future wizard may construct one. That is what makes any layout deletable with no migration.
-3. Build the session and present the quiz cover. Mode = **`custom`**, or **`endless`** when the length is ∞. The plan is stored **verbatim** with the session — it is what *Same setup again* and Home's hero replay.
+3. Build the session and present the quiz cover. Mode = **`custom`**, or **`endless`** when the length is ∞. The plan is stored **verbatim** with the session — it is what *Same setup again* replays.
 4. A stored plan is **validated on the way back in** (`planFrom`): a verb type or form that no longer exists is **dropped, and the user is told** ("3 verb types from this session are no longer available") rather than quietly running a smaller quiz.
 
 The old `alert("No questions possible")` is **unreachable by design**: Start is disabled whenever the count is zero.
