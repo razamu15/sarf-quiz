@@ -4,6 +4,12 @@
 > **Nothing blocks the implementation plan.** The four that did were answered or deferred on **2026-09-21** (below); what remains is small, with a default that is probably right.
 > Answer by ID — *"Q-05: yes"*, *"Q-12: B"* — and I will fold it into the spec and move it to [`DECISIONS.md`](DECISIONS.md).
 
+## Resolved — 2026-12-07
+
+| Was | Your answer | Now |
+|---|---|---|
+| **Q-20** · Is the Stats page on for everyone? | turn it on | **D-91** — `detailedStats` starts on; Home's *See my weak spots* shows once an answer is saved, and More has the page's row and *Show history* |
+
 ## Resolved or moved — 2026-12-06 (user testing)
 
 | Was | What happened | Now |
@@ -50,7 +56,6 @@
 | Q-16 | Streak day boundary *(left Home, D-83; bites Stats)* | Stats |
 | Q-17 | Carried over — not product | plan |
 | Q-18 | Success metrics vs "no analytics" | privacy label |
-| Q-20 | Is the Stats page on for everyone? | Home, More |
 | Q-21 | The *Why?* setting's default | Quiz, More |
 | Q-22 | What the *Why?* card shows when the pick has no single word | Quiz |
 | Q-23 | Does a second tap on Tables also reset the pickers and close a comparison? | Tables |
@@ -163,9 +168,6 @@
 ## Raised by user testing — 2026-12-06
 
 Each was **built** with the default shown, and each is a product call, not a bug. D-83 to D-90 are the decisions behind them.
-
-**Q-20 · Is the Stats page on for everyone?** *Found:* *See my weak spots* follows the Stats page's own gate. The page sits behind the developer setting *Detailed stats* (off by default, D-02), so in a release build the row never shows and Home has two rows.
-**Assumes:** the page stays behind the setting, and so does the row. *If you say it should show without the setting,* the setting and the row's gate go together.
 
 **Q-21 · The *Why?* setting's default.** *Found:* D-85 says the buttons sit behind a setting you can turn off, and does not say which way it starts.
 **Assumes:** **on**. *Alternative:* off, so the card is as it was and a student who wants the explanation turns it on in More.

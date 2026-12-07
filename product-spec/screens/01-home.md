@@ -72,7 +72,7 @@ The quotation is the only thing on Home that does not lead anywhere.
 | **Look up a verb** | `tablecells` | the Tables tab, as a tap on the tab bar finds it | always |
 | **See my weak spots** | `chart.bar` | the Stats page (the Stats and History page opened on Stats), **pushed over Home** (the Home tab stays selected; Back returns to Home) | only when the page itself is offered **and** at least one answer is saved |
 
-- ❓ **Q-20** *The weak spots row follows the Stats page's own gate.* That page sits behind the developer setting *Detailed stats* (`detailedStats`, off by default, D-02), so **in a release build the row does not show**. Open: should it show without the setting?
+- 🔒 **D-91** *The Stats page is on for everyone*, so the weak spots row shows as soon as one answer is saved. The row still follows the page's own gate (the developer lever `detailedStats`, on in every build): with the lever off the row and the page go together.
 - A count of saved answers that could not be read shows no row. Home cannot say there is anything to see; More's row still opens the page.
 - One-line rows keep the 64pt minimum. At the first accessibility size the switch stops growing (so words stay whole) and the row icon stops growing at the largest standard size.
 
@@ -91,8 +91,8 @@ The quotation is the only thing on Home that does not lead anywhere.
 | State | Shows |
 |---|---|
 | First run, no history | Wordmark, sentence, Quick practice on **Sound**, rows *Build your own quiz* and *Look up a verb*, quote. |
-| History, and the Stats page offered | The same, plus *See my weak spots*. |
-| History, the Stats page not offered (a release build) | As the first run; the row is absent. |
+| History | The same, plus *See my weak spots* (D-91). |
+| History, the Stats page turned off on the debug page | As the first run; the row is absent. |
 | A drill cannot build questions | Must never happen in v1. **Guard:** a startup test that every shipped preset yields ≥1 question — the Weak-verbs drill was silently dead for weeks because it "failed safe". If it ever fails: Start is off, one line saying why. |
 
 ## Data

@@ -28,7 +28,7 @@
 ## Decided after user testing — 2026-12-06
 
 A round of user testing. People did not know the word "parse" (D-82). The rest of the round is the Home screen, a first-run guide, the *Why?* button, *Write the word*, and two things in Tables (D-83 to D-90). The ids and the code's names do not change.
-Rows D-83 to D-90 are the owner's answers in the user-testing review; each names the ledger row it came from (`docs/max/LEDGER.md`, D117 to D125). What was built and not yet confirmed is in [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md).
+Rows D-83 to D-90 are the owner's answers in the user-testing review; each names the ledger row it came from (`docs/max/LEDGER.md`, D117 to D125). D-91 is his answer the day after, to the one question that review left about Home. What was built and not yet confirmed is in [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md).
 
 | ID | Decision | | Source |
 |---|---|:-:|---|
@@ -41,6 +41,7 @@ Rows D-83 to D-90 are the owner's answers in the user-testing review; each names
 | **D-88** | **Tables' search opens empty**, as it did. A **second tap on the Tables tab goes back to the empty search.** Offered and declined: bringing back the last term. | 🔒 | owner, user-testing review, 2026-12-06 (ledger D123) |
 | **D-89** | **A verb with no majhūl shows the majhūl segment struck through, with a tinted reason under the Voice row** that pulses when the struck-through segment is tapped. Offered and declined: a badge on the verb's bar; a sentence in place of the switch. Amends D-46's disabled segment and its hint. | 🔒 | owner, user-testing review, 2026-12-06 (ledger D124) |
 | **D-90** | **Two fixes made in the same round.** The tall answer sheet's last tip clears the Quit and Continue bar. The search shows no ✕ when it is empty and there is no verb to go back to. | 🔒 | owner, user-testing review, 2026-12-06 (ledger D125) |
+| **D-91** | **The Stats page is on for everyone.** `detailedStats` starts **on** in every build, so the Stats and History page, More's row for it, the *Show history* setting and Home's *See my weak spots* row (once an answer is saved) are all in v1. The lever stays a developer one: only the debug page can turn it off. Amends D-02. Offered and declined: keeping the page hidden until a later version. | 🔒 | owner, 2026-12-07 (ledger D127) |
 
 ---
 
@@ -93,7 +94,7 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 | ID | Decision | | Source |
 |---|---|:-:|---|
 | **D-01** | **v1 is a free drilling app.** No Pro tier, no paywall, no monetization. | 🔒 | ROADMAP *organising decisions* · rest-of-the-app §04 "your Settings decision" (2026-08-20) |
-| **D-02** | **Off in v1, behind flags:** AI Explain, detailed stats *screens*, chart comparison, monetization, mahmūz, lafīf. | 🔒 | rest-of-the-app §04 · `SETTINGS_SPEC` |
+| **D-02** | **Off in v1, behind flags:** AI Explain, ~~detailed stats *screens*~~ (on since **D-91**), chart comparison, monetization, mahmūz, lafīf. | 🔒 | rest-of-the-app §04 · `SETTINGS_SPEC` |
 | **D-03** | **One `Settings` object, two audiences.** `dev` levers (we flip; not rendered in Settings) and `user` preferences (the Settings screen renders exactly these); audience is **declared on the entry**; one audience-blind read path. | 🔒 | rest-of-the-app §04 (your note) |
 | **D-04** | **v1 ships five verb types:** sālim, muḍāʿaf, mithāl, ajwaf, nāqiṣ. (Supersedes "all seven at launch".) | 🔒 | rest-of-the-app §04 · SPEC §6 |
 | **D-05** | **Recognition tips replace AI Explain in v1**, in the same slot; wrong answers only. | 🔒 | rest-of-the-app A3 |
@@ -233,6 +234,7 @@ Your rule (`CLAUDE.md`): *record an accepted trade-off as a named comment, not o
 | The wizard's **footer delta line** and **sample-question Ready page** | the design's setup bar (D-38) — *see Q-01* |
 | Compare as a **user** feature with a paid tier | **D-06** dev-only in v1 |
 | Detailed stats behind a **paywall in v1** | **D-01** no Pro tier; the storage stays, the screens wait |
+| **The stats screens wait behind `detailedStats`, off in v1** (D-02) | **D-91** the page is on for everyone |
 | **Two Practice layouts** behind `practiceFlow`, compared by use | **D-69** the design's single screen |
 | The voice question is a checklist only when the two voices spell the same word | **D-70** always a checklist |
 | **iOS 17+**, iPhone-first (planned in `SPEC` and `TECH`) | **D-71** iOS 18+ |

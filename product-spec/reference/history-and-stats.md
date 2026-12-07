@@ -71,9 +71,9 @@ Everything is **a query over the stored answers — never a stored summary**, or
 **Absence is a value:** `accuracy` before any answer is *absent*, not `0`. Home no longer prints it (D-83); Stats says so where it shows one.
 **`weakSpots(k, { minSample })` takes `minSample` with no default**, on purpose: one wrong answer of one is 0% and would top the list forever, and picking a number quietly inside a query would invent a domain rule. The caller decides and shows *fewer* than `k` rather than padding with noise.
 
-## What is deferred (behind `detailedStats` — screens off, queries built)
+## The Stats and History page (behind `detailedStats`, on in every build since D-91)
 
-The stats screens, the history browser and weak-spot drills all read the same stored record; their 24 queries are catalogued [below](#the-24-queries). The iOS app builds them behind the flag as one page, Stats | History (D86), reworked on 2026-12-05 around what went wrong (D108–D110):
+The stats screens, the history browser and weak-spot drills all read the same stored record; their 24 queries are catalogued [below](#the-24-queries). The iOS app builds them as one page, Stats | History (D86), reworked on 2026-12-05 around what went wrong (D108–D110):
 
 - **Overview** — three tiles: quizzes, questions, accuracy. No streak on the page.
 - **Your common mistakes** — confusion pairs (Q20) as cards: what was said against what it was, how often, a word it was made on, and its tip.

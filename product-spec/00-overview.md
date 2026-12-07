@@ -25,13 +25,14 @@ Plus **More** (settings, delete history). The quiz itself is not a place you nav
 | **In v1** | **Behind a flag, off** (see [`reference/later-versions.md`](reference/later-versions.md)) |
 |---|---|
 | Four quiz types, fixed-length and endless | AI Explain — rule-based **tips** fill its slot instead (D-05) |
-| Home drills + full Practice configuration | Detailed stats screens, history browser, weak-spot drills |
-| Question relevance ("this setup asks…") | Compare — two charts side by side (dev-only, D-06) |
-| Tables browser, searchable, offline | Subscription, paywall, iCloud sync — **no Pro tier at all** |
-| Results with misses, breakdown, vocabulary | Mahmūz and lafīf verbs (content authored, engine not) |
-| Recognition tips on wrong answers | iPad |
+| Home drills + full Practice configuration | Compare — two charts side by side (dev-only, D-06) |
+| Question relevance ("this setup asks…") | Subscription, paywall, iCloud sync — **no Pro tier at all** |
+| Tables browser, searchable, offline | Mahmūz and lafīf verbs (content authored, engine not) |
+| Results with misses, breakdown, vocabulary | iPad |
+| Recognition tips on wrong answers | |
 | A welcome screen once, and callouts on the first question of two quiz types (D-84) | |
-| **Full history stored invisibly** for every user | |
+| **Stats and History** — common mistakes, weak spots, every past quiz; on for everyone (D-91) | |
+| **Full history stored** for every user, from the first answer | |
 | **Five verb types**: sālim, muḍāʿaf, mithāl, ajwaf, nāqiṣ — 136 roots | |
 
 🔒 D-01 D-02 D-04 · Every flag is one row in a single `Settings` object with two audiences — `dev` levers and `user`
@@ -80,7 +81,7 @@ pinned bar say what that asks and how many → choose a length → Start.
 **Flow 4 — look something up.** Tables → search → pick a verb → its forms appear as chips → pick tense / voice / iʿrāb →
 *View the table*.
 
-**Flow 5 — review a weakness.** Home → *See my weak spots* → Stats, over Home. *(Only while the Stats page is offered, Q-20. Starting a drill from the weakest kind is deferred, Q-04.)*
+**Flow 5 — review a weakness.** Home → *See my weak spots* → Stats, over Home. *(Shown once an answer is saved, D-91. Starting a drill from the weakest kind is deferred, Q-04.)*
 
 **Flow 6 — quit.** ✕ in the quiz → confirm (only if you have answered something) → the session **ends and is kept** →
 back to where you started.

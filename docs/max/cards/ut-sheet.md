@@ -116,7 +116,9 @@ In `docs/max/cards/ut-sheet-shots/`. The `quiz-*` and `more-*` shots are the rea
   real app with Night picked in More, which covers the card, the buttons and the sheet. The largest-size card is only
   seen in Paper.
 - **A fresh install shows Paper picked in More** although the appearance setting's initial is System. Not mine to look
-  into; it may be the same simulator quirk.
+  into; it may be the same simulator quirk. *Checked on 2026-12-07: not the app. A shot had written the appearance with
+  `defaults write` into the simulator's shared preferences, which an uninstall does not clear. With that removed a
+  fresh install shows System.*
 - **VoiceOver** on the card (it is marked modal with an escape action) was not tried by ear.
 - **Reduce Motion** (the card then appears without the fade) was not tried on screen.
 - **The setting turned off** was not looked at on screen; the tests show the model gives no rows then, and the screen
