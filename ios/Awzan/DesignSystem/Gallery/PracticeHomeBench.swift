@@ -1,21 +1,21 @@
-// The gallery's pages for the Practice and Home components: chart scope, disclosure cards, setup bar, stats, drills, list rows, quote, titles.
+// The gallery's pages for the Practice and Home components: chart scope, disclosure cards, setup bar, the drill card, list rows, quote, titles.
 
 import SwiftUI
 
-/// Every Practice and Home component in every state, on six gallery pages, each
+/// Every Practice and Home component in every state, on five gallery pages, each
 /// packed to fit one screen so a screenshot shows all of it. The words and numbers are
-/// the design previews' and the spec's; the stats are sample history.
+/// the design previews' and the spec's.
 ///
-/// CHOICE: six pages, not one, because the components fill six screens and a
+/// CHOICE: five pages, not one, because the components fill five screens and a
 /// screenshot does not scroll. Their ids are `chart-scope`, `disclosure-card`,
-/// `setup-bar`, `stat-strip`, `drill-card` and `list-and-quote`; PracticeHomeBenchTests
+/// `setup-bar`, `drill-card` and `list-and-quote`; PracticeHomeBenchTests
 /// pins them.
 ///
 /// CHOICE: the components' previews draw these samples too, so each sample is
 /// written once.
 ///
-/// Used by: DesignSystemGallery, as those six benches; the previews of ChartScope,
-/// DisclosureCard, SetupBar, StatStrip, DrillCard, ListRow, ListGroup and Quote, for
+/// Used by: DesignSystemGallery, as those five benches; the previews of ChartScope,
+/// DisclosureCard, SetupBar, DrillCard, ListRow, ListGroup and Quote, for
 /// their samples.
 enum PracticeHomeBench {
     // MARK: - Chart scope
@@ -216,81 +216,41 @@ enum PracticeHomeBench {
         ]
     }
 
-    // MARK: - Stat strip
-
-    /// Home's title, then the stat strip with a weakest question, without one, and
-    /// before the first drill.
-    ///
-    /// Used by: the stat-strip page.
-    @MainActor static var statStripPage: some View {
-        VStack(alignment: .leading, spacing: Midad.space4) {
-            ScreenTitle("Sarf Quiz", arabic: "الصَّرْف")
-            statsWithWeakest
-            statsWithoutWeakest
-            statsBeforeTheFirstDrill
-        }
-    }
-
-    /// The design's sample history: 5, 86, 71%, and Iʿrāb at 58% of 40 answers.
-    ///
-    /// Used by: the stat-strip page, and StatStrip's previews.
-    @MainActor static var statsWithWeakest: some View {
-        StatStrip(streak: StatFigure("5", label: "day streak"),
-                  thisWeek: StatFigure("86", label: "this week"),
-                  accuracy: StatFigure("71%", label: "accuracy"),
-                  weakest: WeakestQuestion(heading: "Weakest question", question: "Iʿrāb",
-                                           accuracyText: "58% of 40 answers", accuracy: 0.58))
-    }
-
-    /// History, but no question with enough answers to name the weakest.
-    ///
-    /// Used by: the stat-strip page, and StatStrip's previews.
-    @MainActor static var statsWithoutWeakest: some View {
-        StatStrip(streak: StatFigure("1", label: "day streak"),
-                  thisWeek: StatFigure("12", label: "this week"),
-                  accuracy: StatFigure("64%", label: "accuracy"),
-                  weakest: nil)
-    }
-
-    /// Before the first drill.
-    ///
-    /// Used by: the stat-strip page, and StatStrip's previews.
-    @MainActor static var statsBeforeTheFirstDrill: some View {
-        StatStrip(noHistory: "No drills yet",
-                  explanation: "Your streak, your accuracy and what to work on show up here.")
-    }
-
     // MARK: - Drill cards
 
-    /// The hero drill ready to start, and one that cannot.
+    /// Home's Quick practice ready to start, and one whose drill cannot.
     ///
     /// Used by: the drill-card page.
     @MainActor static var drillCardPage: some View {
         VStack(spacing: Midad.space4) {
-            weakVerbsDrill
-            drillThatCannotStart
+            quickPractice
+            quickPracticeThatCannotStart
         }
     }
 
-    /// The design's hero: Weak verbs, picked up where it was left.
+    /// The design's Quick practice, its switch on Weak.
     ///
     /// Used by: the drill-card page, and DrillCard's previews.
-    @MainActor static var weakVerbsDrill: some View {
-        DrillCard(kicker: "Pick up where you left off", title: "Weak verbs", arabic: "مُعْتَلّ",
-                  description: "Hollow, defective and assimilated, mixed.",
-                  length: "5 words", quizType: "Parse the word",
-                  startLabel: "Start", startDisabledReason: nil) {}
+    @MainActor static var quickPractice: some View {
+        drillCard(on: "mutall", startDisabledReason: nil)
     }
 
-    /// A first run's hero that cannot build its words. The reason is sample text.
+    /// Quick practice on a drill that cannot build its words. The reason is sample text.
     ///
     /// Used by: the drill-card page, and DrillCard's previews.
-    @MainActor static var drillThatCannotStart: some View {
-        DrillCard(kicker: "Start here", title: "Sound verbs", arabic: "سَالِم",
-                  description: "No weak letters — the foundation.",
-                  length: "5 words", quizType: "Parse the word",
-                  startLabel: "Start",
-                  startDisabledReason: "No sound verb can be drawn for this drill.") {}
+    @MainActor static var quickPracticeThatCannotStart: some View {
+        drillCard(on: "salim", startDisabledReason: "None of this drill's verbs can be drawn yet.")
+    }
+
+    @MainActor private static func drillCard(on drill: String, startDisabledReason: String?) -> some View {
+        DrillCard(title: "Quick practice", description: "Pick a set of verbs, then press Start.",
+                  drills: [
+                      Segment("salim", english: "Sound", spokenName: "Sound verbs"),
+                      Segment("mutall", english: "Weak", spokenName: "Weak verbs"),
+                      Segment("mazeed", english: "Mazīd", spokenName: "Mazīd fīhi"),
+                  ],
+                  selection: .constant(drill),
+                  startLabel: "Start", startDisabledReason: startDisabledReason) {}
     }
 
     // MARK: - Quote
@@ -315,24 +275,36 @@ enum PracticeHomeBench {
 
     // MARK: - List rows, and the page they share with the quote
 
-    /// Home's other drills and a settings row, then the quote.
+    /// Home's one-line rows, More's described rows, then the quote.
     ///
     /// Used by: the list-and-quote page.
     @MainActor static var listAndQuotePage: some View {
         VStack(spacing: Midad.space4) {
-            otherDrills
+            homeDestinations
+            describedRows
             quote
         }
     }
 
-    /// Home's other two drills, then a settings row with no Arabic, in a group of its own.
+    /// Home's three one-line rows, each an icon and a title.
+    ///
+    /// Used by: the list-and-quote page, and ListRow's previews.
+    @MainActor static var homeDestinations: some View {
+        ListGroup {
+            ListRow("Build your own quiz", systemImage: "slider.horizontal.3") {}
+            ListRow("Look up a verb", systemImage: "tablecells") {}
+            ListRow("See my weak spots", systemImage: "chart.bar") {}
+        }
+    }
+
+    /// Two of More's rows with a line under each, then a third in a group of its own.
     ///
     /// Used by: the list-and-quote page, and the previews of ListRow and ListGroup.
-    @MainActor static var otherDrills: some View {
+    @MainActor static var describedRows: some View {
         VStack(spacing: Midad.space4) {
             ListGroup {
-                ListRow("Sound verbs", arabic: "سَالِم", subtitle: "No weak letters — the foundation.") {}
-                ListRow("Mazīd fīhi", arabic: "مَزِيد فِيه", subtitle: "The derived forms II–X, shuffled.") {}
+                ListRow("Stats and history", subtitle: "Your mistakes, weak spots and every past quiz") {}
+                ListRow("Licences", subtitle: "Newsreader · Scheherazade New") {}
             }
             ListGroup {
                 ListRow("Default quiz length", subtitle: "15") {}

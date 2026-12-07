@@ -1,4 +1,4 @@
-// What a list row draws: at least 64pt high, its subtitle under the title, its Arabic after the title, and a faint chevron at its right edge.
+// What a list row draws: at least 64pt high, its subtitle under the title, a faint chevron at its right edge, and for a one-line row an icon tile before the title and no line under it.
 
 import SwiftUI
 import Testing
@@ -15,8 +15,8 @@ struct ListRowTests {
 
     /// The chevron ends 16pt in from the right edge, in `inkFaint`.
     @Test func theChevronIsFaintAtTheRightEdge() throws {
-        let drawn = try RenderedView(ListRow("Sound verbs", arabic: "سَالِم",
-                                             subtitle: "No weak letters — the foundation.") {}.frame(width: 360))
+        let drawn = try RenderedView(ListRow("Licences", subtitle: "Newsreader · Scheherazade New") {}
+            .frame(width: 360))
         let chevron = try #require(drawn.bounds(of: Midad.inkFaint, tolerance: 4))
         #expect(abs(chevron.maxX - (360 - 16)) < 2, "\(chevron)")
     }
@@ -24,9 +24,9 @@ struct ListRowTests {
     /// The subtitle is drawn under the title in muted ink.
     @Test func theSubtitleIsDrawnUnderTheTitle() throws {
         func row(subtitle: String) throws -> RenderedView {
-            try RenderedView(ListRow("Sound verbs", subtitle: subtitle) {}.frame(width: 360))
+            try RenderedView(ListRow("Stats and history", subtitle: subtitle) {}.frame(width: 360))
         }
-        let withSubtitle = try row(subtitle: "No weak letters — the foundation.")
+        let withSubtitle = try row(subtitle: "Your mistakes, weak spots and every past quiz")
         let without = try row(subtitle: "")
         let words = withSubtitle.area(of: Midad.inkMuted) - without.area(of: Midad.inkMuted)
         // About 340 square points of muted words.
@@ -36,19 +36,21 @@ struct ListRowTests {
         #expect(subtitle.minY > title.maxY, "\(title) \(subtitle)")
     }
 
-    /// The Arabic adds muted ink after the title, on the title's line.
-    @Test func theArabicFollowsTheTitle() throws {
-        func row(_ title: String = "Sound verbs", arabic: String?) throws -> RenderedView {
-            try RenderedView(ListRow(title, arabic: arabic,
-                                     subtitle: "No weak letters — the foundation.") {}.frame(width: 360))
+    /// A one-line row is as high as a described one: well over the 44pt a tap needs.
+    @Test func aOneLineRowIsSixtyFourPointsHigh() throws {
+        let drawn = try RenderedView(ListRow("Look up a verb", systemImage: "tablecells") {}.frame(width: 360))
+        #expect(abs(drawn.size.height - ListRow.minHeight) < 0.01, "\(drawn.size)")
+    }
+
+    /// The icon sits on a 38pt tile in `fill`, 16pt in from the left, before the title.
+    @Test func aOneLineRowHasItsIconBeforeTheTitle() throws {
+        func row(_ title: String = "Look up a verb", systemImage: String = "tablecells") throws -> RenderedView {
+            try RenderedView(ListRow(title, systemImage: systemImage) {}.frame(width: 360))
         }
-        let withArabic = try row(arabic: "سَالِم")
-        let without = try row(arabic: nil)
-        #expect(withArabic.area(of: Midad.inkMuted) - without.area(of: Midad.inkMuted) > 20)
-        // Each is found where the row changes when it alone is renamed.
-        let title = try #require(withArabic.difference(from: row("Hollow verbs", arabic: "سَالِم")).bounds)
-        let arabic = try #require(withArabic.difference(from: row(arabic: "مِثَال")).bounds)
-        #expect(title.minX < arabic.minX, "the Arabic after the title: \(title) \(arabic)")
-        #expect(arabic.minY < title.maxY && arabic.maxY > title.minY, "on one line: \(title) \(arabic)")
+        let drawn = try row()
+        let tile = try #require(drawn.bounds(of: Midad.fill, tolerance: 2))
+        #expect(abs(tile.minX - 16) < 1 && abs(tile.width - 38) < 1, "\(tile)")
+        let title = try #require(drawn.difference(from: row("Look up verbs")).bounds)
+        #expect(tile.maxX < title.minX, "\(tile) \(title)")
     }
 }

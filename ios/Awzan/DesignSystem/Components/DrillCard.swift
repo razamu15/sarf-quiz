@@ -1,58 +1,48 @@
-// The card for one drill: what it is, how long, what it asks, and the button that starts it.
+// The card that starts a drill: its title, one line, a switch between the drills, and Start.
 
 import SwiftUI
 
-/// One drill in front: a kicker, the drill's name in the serif with its Arabic beside
-/// it, one line saying what it holds, two pills (its length and its quiz type), and a
-/// full-width Start.
+/// A raised card with a title in the serif, one line under it, a segmented switch
+/// between a few drills, and a full-width Start for the drill the switch is on.
+/// Start is off, with the reason under it, when that drill cannot start.
 ///
-///     DrillCard(kicker: "Start here", title: "Sound verbs", arabic: "سَالِم",
-///               description: "No weak letters — the foundation.",
-///               length: "5 words", quizType: "Parse the word",
+///     DrillCard(title: "Quick practice", description: "Pick a set of verbs, then press Start.",
+///               drills: [Segment(.salim, english: "Sound"), …], selection: $drill,
 ///               startLabel: "Start", startDisabledReason: nil) { … }
 ///
-/// Used by: HomeHeroSection (Home's drill in front), the gallery's
+/// Used by: HomeQuickPracticeSection (Home's Quick practice), the gallery's
 /// PracticeHomeBench, and DrillCardTests.
-public struct DrillCard: View {
-    private let kicker: String
+public struct DrillCard<Drill: Hashable>: View {
     private let title: String
-    private let arabic: String
     private let description: String
-    private let length: String
-    private let quizType: String
+    private let drills: [Segment<Drill>]
+    @Binding private var selection: Drill
     private let startLabel: String
     private let startDisabledReason: String?
     private let start: () -> Void
 
     /// - Parameters:
-    ///   - kicker: the line above the title: `Pick up where you left off`.
-    ///   - title: the drill's name: `Weak verbs`.
-    ///   - arabic: its Arabic name: `مُعْتَلّ`.
-    ///   - description: one line saying what it holds.
-    ///   - length: the first pill: `5 words`.
-    ///   - quizType: the second pill: `Parse the word`.
+    ///   - title: the card's name: `Quick practice`.
+    ///   - description: one line saying what to do.
+    ///   - drills: the switch's segments, one per drill.
+    ///   - selection: the drill the switch is on, which Start starts.
     ///   - startLabel: the button's label: `Start`.
-    ///   - startDisabledReason: why the drill cannot start, printed under the button,
-    ///     which is then disabled; nil when it can start.
-    // CHOICE: the two pills are named for what they say, not a list, so the length
-    // always comes first. The reason has no default, so a caller says nil.
+    ///   - startDisabledReason: why the drill the switch is on cannot start, printed
+    ///     under the button, which is then disabled; nil when it can start.
+    // CHOICE: the reason has no default, so a caller says nil.
     public init(
-        kicker: String,
         title: String,
-        arabic: String,
         description: String,
-        length: String,
-        quizType: String,
+        drills: [Segment<Drill>],
+        selection: Binding<Drill>,
         startLabel: String,
         startDisabledReason: String?,
         start: @escaping () -> Void
     ) {
-        self.kicker = kicker
         self.title = title
-        self.arabic = arabic
         self.description = description
-        self.length = length
-        self.quizType = quizType
+        self.drills = drills
+        self._selection = selection
         self.startLabel = startLabel
         self.startDisabledReason = startDisabledReason
         self.start = start
@@ -61,33 +51,19 @@ public struct DrillCard: View {
     public var body: some View {
         let shape = RoundedRectangle(cornerRadius: Midad.radiusLg, style: .continuous)
         VStack(alignment: .leading, spacing: Midad.space2) {
-            Text(kicker.bidiIsolated)
-                .typeStyle(.label)
-                .foregroundStyle(Midad.inkMuted)
-            HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
-                Text(title.bidiIsolated)
-                    // CHOICE: `screenTitle` (30/36), the serif at 500; the design sets the
-                    // card's title at 26/32, which no style holds.
-                    .typeStyle(.screenTitle)
-                    .foregroundStyle(Midad.ink)
-                Text(arabic.bidiIsolated)
-                    // CHOICE: `arabicTitle` (28/50); the design's line is 40.
-                    .typeStyle(.arabicTitle)
-                    .foregroundStyle(Midad.inkMuted)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
+            Text(title.bidiIsolated)
+                // CHOICE: `screenTitle` (30/36), the serif at 500; the design sets the
+                // card's title at 26/32, which no style holds.
+                .typeStyle(.screenTitle)
+                .foregroundStyle(Midad.ink)
+                .accessibilityAddTraits(.isHeader)
             Text(description.bidiIsolated)
                 .typeStyle(.body)
                 .foregroundStyle(Midad.inkMuted)
-            // CHOICE: the design's own numbers: pills 6pt apart, 4pt more above them
-            // and 8pt more below.
-            FlowLayout(spacing: 6, lineSpacing: 6) {
-                Pill(length)
-                Pill(quizType)
-            }
-            .padding(.top, Midad.space1)
-            .padding(.bottom, Midad.space2)
+            // CHOICE: the design's own numbers: 4pt more above the switch and 8pt more below.
+            SegmentedRow(drills, selection: $selection)
+                .padding(.top, Midad.space1)
+                .padding(.bottom, Midad.space2)
             Button(startLabel, action: start)
                 .buttonStyle(.midadPrimary)
                 .disabled(startDisabledReason != nil)
@@ -100,7 +76,6 @@ public struct DrillCard: View {
         .background(Midad.raised, in: shape)
         .overlay(shape.strokeBorder(Midad.line, lineWidth: 1))
         .midadShadow(.raised, in: shape)
-        // Each line runs left to right; the title's Arabic follows the English.
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement(children: .contain)
     }
@@ -109,19 +84,19 @@ public struct DrillCard: View {
 // MARK: - Previews
 
 #Preview("DrillCard · ready", traits: .sizeThatFitsLayout) {
-    PracticeHomeBench.weakVerbsDrill.frame(width: 360).padding(Midad.space4).background(Midad.ground)
+    PracticeHomeBench.quickPractice.frame(width: 360).padding(Midad.space4).background(Midad.ground)
 }
 
 #Preview("DrillCard · cannot start", traits: .sizeThatFitsLayout) {
-    PracticeHomeBench.drillThatCannotStart.frame(width: 360).padding(Midad.space4).background(Midad.ground)
+    PracticeHomeBench.quickPracticeThatCannotStart.frame(width: 360).padding(Midad.space4).background(Midad.ground)
 }
 
 #Preview("DrillCard · Night", traits: .sizeThatFitsLayout) {
-    PracticeHomeBench.weakVerbsDrill.frame(width: 360).padding(Midad.space4).background(Midad.ground)
+    PracticeHomeBench.quickPractice.frame(width: 360).padding(Midad.space4).background(Midad.ground)
         .preferredColorScheme(.dark)
 }
 
 #Preview("DrillCard · largest text", traits: .sizeThatFitsLayout) {
-    PracticeHomeBench.weakVerbsDrill.frame(width: 360).padding(Midad.space4).background(Midad.ground)
+    PracticeHomeBench.quickPractice.frame(width: 360).padding(Midad.space4).background(Midad.ground)
         .environment(\.dynamicTypeSize, .accessibility5)
 }

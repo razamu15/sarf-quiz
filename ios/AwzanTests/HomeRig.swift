@@ -1,4 +1,4 @@
-// Home models over a hand-built history and the real lexicon and service, their clock stopped on one day, for the Home model tests.
+// Home models over a hand-built history and the real lexicon and service, for the Home model tests.
 
 import Foundation
 import SarfCore
@@ -7,7 +7,7 @@ import Testing
 @testable import Awzan
 
 /// A history built by hand in memory, the real lexicon and service, and Home
-/// models over them whose clock reads `today`.
+/// models over them.
 ///
 ///     let rig = try HomeRig()
 ///     let model = rig.model(reads: try rig.reads())                       // no drill has a type
@@ -20,7 +20,7 @@ struct HomeRig {
     let lexicon: LexiconService
     let conjugation: ConjugationService
 
-    /// 4 Nov 2026, 21:31 in UTC: the day each model's clock reads, and the day the tests answer on.
+    /// 4 Nov 2026, 21:31 in UTC: the day the tests answer on.
     static let today = HistoryContainer.answeredAt
 
     init() throws {
@@ -32,8 +32,8 @@ struct HomeRig {
     /// The stats service's reads over the history, with days read in UTC.
     ///
     /// Used by: every Home model test.
-    func reads() throws -> HomeStatsReads {
-        HomeStatsReads(stats: history.stats(try LocalClock.calendar(LocalClock.utc)))
+    func reads() throws -> HomeHistoryReads {
+        HomeHistoryReads(stats: history.stats(try LocalClock.calendar(LocalClock.utc)))
     }
 
     /// The types the app plays as it ships: sālim to nāqiṣ, mahmūz and lafīf held back.
@@ -48,20 +48,21 @@ struct HomeRig {
     /// - Parameters:
     ///   - playableTypes: read each time it is asked. With none, as by default,
     ///     every drill's words are found at once and there are none.
+    ///   - offersStats: whether the Stats page can be reached; by default it can.
     ///   - openQuiz: by default, a quiz opened fails the test.
     ///
     /// Used by: every Home model test.
     func model(
-        reads: HomeStatsReads,
+        reads: HomeHistoryReads,
         playableTypes: @escaping @MainActor () -> [VerbType] = { [] },
+        offersStats: @escaping @MainActor () -> Bool = { true },
         openQuiz: @escaping @MainActor (WordPool, SessionKind) -> QuizOpening = { _, sessionKind in
             Issue.record("a quiz was opened as \(sessionKind)")
             return .gaveNoQuestion
         }
     ) -> HomeModel {
-        let today = Self.today
-        return HomeModel(statsReads: reads, lexicon: lexicon, conjugation: conjugation,
-                         playableTypes: playableTypes, openQuiz: openQuiz,
-                         quotes: Array(HomeQuote.bundled.prefix(2)), now: { today })
+        HomeModel(historyReads: reads, lexicon: lexicon, conjugation: conjugation,
+                  playableTypes: playableTypes, offersStats: offersStats, openQuiz: openQuiz,
+                  quotes: Array(HomeQuote.bundled.prefix(2)))
     }
 }

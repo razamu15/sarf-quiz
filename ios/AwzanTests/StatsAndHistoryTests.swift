@@ -82,23 +82,6 @@ final class StatsAndHistoryTests {
         #expect(try studySection().size == off.size)
     }
 
-    // MARK: Home's strip
-
-    private func strip(opens: (() -> Void)?) throws -> RenderedView {
-        try RenderedView(HomeStatsSection(historyStats: .noHistory, opensStatsAndHistory: opens).frame(width: 360))
-    }
-
-    /// The strip is the same card either way, with a chevron at its top right only when it opens the page.
-    @Test func theStripShowsAChevronOnlyWhenItOpensThePage() throws {
-        let plain = try strip(opens: nil)
-        let opening = try strip(opens: {})
-        #expect(plain.size == opening.size)
-        // Only the chevron differs between the two drawings.
-        let chevron = try #require(opening.difference(from: plain).bounds)
-        #expect(chevron.maxX > 360 - Midad.space4 - 4 && chevron.minY < Midad.space4 + 8, "\(chevron)")
-        #expect(chevron.width < 20 && chevron.height < 20, "\(chevron)")
-    }
-
     // MARK: The segments
 
     @Test func theControlHasStatsThenHistory() {
