@@ -35,6 +35,11 @@ struct QuizTermsTests {
                                                      Term("Mazīd fīhi", "مَزِيد فِيه")])
     }
 
+    /// The labels of Home's Quick practice switch.
+    @Test func drillShortLabels() {
+        #expect(DrillPreset.allCases.map(\.shortLabel) == ["Sound", "Weak", "Mazīd"])
+    }
+
     @Test func parseRowLabels() {
         #expect(ParseAxis.allCases.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be",
                                                    "Gender", "Person", "Number"])

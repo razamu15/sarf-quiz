@@ -17,7 +17,7 @@
 /// its plan, not which category it drilled.
 ///
 /// Used by: the quiz run (is given it), SavedSession (saves it), Practice's Start
-/// (custom, or endless for the ∞ length), the stats' Drill these now, Home's hero,
+/// (custom, or endless for the ∞ length), the stats' Drill these now, Home's Quick practice,
 /// Results' setup label, the session list.
 public enum SessionKind: Hashable, Sendable {
     case preset(DrillPreset)

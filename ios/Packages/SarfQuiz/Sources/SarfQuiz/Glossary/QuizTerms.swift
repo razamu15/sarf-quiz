@@ -50,13 +50,27 @@ extension DrillPreset {
     ///
     ///     salim   Sound verbs   سَالِم
     ///
-    /// Used by: Home's hero and drill list, and Results' setup label
-    /// (ResultsModel.setupLabel).
+    /// Used by: Home's Quick practice switch (what a screen reader says for each
+    /// segment), and Results' setup label (ResultsModel.setupLabel).
     public var term: Term {
         switch self {
         case .salim:  return Term("Sound verbs", "سَالِم")
         case .mutall: return Term("Weak verbs", "مُعْتَلّ")
         case .mazeed: return Term("Mazīd fīhi", "مَزِيد فِيه")
+        }
+    }
+
+    /// A Home drill's one-word name, for a control with little room.
+    ///
+    ///     salim   Sound
+    ///     mazeed  Mazīd
+    ///
+    /// Used by: Home's Quick practice switch, which has the three side by side.
+    public var shortLabel: String {
+        switch self {
+        case .salim:  return "Sound"
+        case .mutall: return "Weak"
+        case .mazeed: return "Mazīd"
         }
     }
 }
@@ -124,7 +138,7 @@ extension JudgementCategory {
     ///     person        Person
     ///     derivedKind   Which derivative it is
     ///
-    /// Used by: Results' By question, Home's weakest question, Practice's setup
+    /// Used by: Results' By question, Practice's setup
     /// bar (each live and retired kind), the quiz bar's line naming a dropped row
     /// (QuizModel.DroppedRow.label).
     public var label: String {
