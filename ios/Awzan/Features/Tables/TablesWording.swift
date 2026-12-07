@@ -76,13 +76,13 @@ extension TablesModel.ChartRow {
 }
 
 extension TablesModel.MajhulGap {
-    /// The reason under the voice row.
+    /// The reason under the voice row: the fact, then why.
     ///
-    ///     خَرَجَ is intransitive — it has no majhūl.
+    ///     خَرَجَ has no majhūl. It is intransitive.
     var sentence: String {
         switch self {
         case .intransitive(let pastWord):
-            return "\(pastWord ?? "This verb") is intransitive — it has no majhūl."
+            return "\(pastWord ?? "This verb") has no majhūl. It is intransitive."
         }
     }
 }

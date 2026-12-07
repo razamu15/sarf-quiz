@@ -73,14 +73,15 @@ struct SharedPiecesBench: View {
                 SegmentedRow([
                     Segment("malum", english: "Active", arabic: "مَعْرُوف"),
                     Segment("majhul", english: "Passive", arabic: "مَجْهُول",
-                            disabledReason: Self.intransitiveReason),
+                            disabledReason: Self.intransitiveReason, disabledLook: .struckThrough),
                 ], selection: $voice)
-                Hint(Self.intransitiveReason)
+                ReasonNote(Self.intransitiveReason, pulses: 0)
+                Hint("The amr has neither voice nor iʿrāb.")
             }
         }
     }
 
     /// The Arabic word is isolated where it is put into the sentence.
     private static let intransitiveReason =
-        "\("خَرَجَ".bidiIsolated) is intransitive — it has no majhūl."
+        "\("خَرَجَ".bidiIsolated) has no majhūl. It is intransitive."
 }

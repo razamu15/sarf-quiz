@@ -3,12 +3,16 @@
 import SwiftUI
 
 /// Tense is always there. Voice is hidden for the command (with a line saying
-/// why), and iʿrāb shows only for the present. Majhūl is switched off, with the
-/// reason under the row, for a verb that has no passive.
+/// why), and iʿrāb shows only for the present. Majhūl is struck through, with the
+/// reason in a note under the row, for a verb that has no passive; a tap on it
+/// pulses the note.
 ///
 /// Used by: the Tables screen, while a verb is shown.
 struct ChartPickersSection: View {
     let model: TablesModel
+
+    /// How many times the struck-through majhūl has been tapped; each tap pulses the reason.
+    @State private var majhulTaps = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space3) {
@@ -17,8 +21,9 @@ struct ChartPickersSection: View {
             }
             if model.showsVoice {
                 group("Voice") {
-                    SegmentedRow(TablesSegments.voice(gap: model.majhulGap), selection: binding(\.voice, model.select(voice:)))
-                    SegmentHint(model.majhulGap?.sentence)
+                    SegmentedRow(TablesSegments.voice(gap: model.majhulGap), selection: binding(\.voice, model.select(voice:)),
+                                 onDisabledTap: { _ in majhulTaps += 1 })
+                    ReasonNote(model.majhulGap?.sentence, pulses: majhulTaps)
                 }
             } else {
                 SegmentHint(TablesCopy.commandHasNoVoiceOrMood)

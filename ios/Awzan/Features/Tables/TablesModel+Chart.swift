@@ -47,6 +47,10 @@ extension TablesModel {
     /// while searching.
     ///
     /// Used by: the voice row.
+    ///
+    /// FUTURE FIX, majhūl reason: every verb with no passive is called intransitive.
+    /// Forms VII and IX have no majhūl whatever the verb; all 16 in the lexicon are
+    /// intransitive today, but a transitive one would be given the wrong reason.
     var majhulGap: MajhulGap? {
         guard let verb = chosen, !conjugation.hasPassive(verb.root, form: verb.form) else { return nil }
         // The citation's first word, so a form with no chart (IX) still names itself.

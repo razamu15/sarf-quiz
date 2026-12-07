@@ -12,12 +12,14 @@ import SwiftUI
 /// One option in a segmented row.
 ///
 /// If `disabledReason` is set, the segment is disabled and the reason is shown
-/// to the user (see `Hint`).
+/// to the user (see `Hint` and `ReasonNote`).
 public struct Segment<Value: Hashable>: Identifiable {
     public let value: Value
     public let english: String
     public let arabic: String?
     public let disabledReason: String?
+    /// How the segment is drawn while disabled; read only then.
+    public let disabledLook: DisabledSegmentLook
     /// What a screen reader says in place of the label, for a label cut short to fit:
     /// `Parse` is read as `Parse the word`. Nil reads the label as drawn.
     public let spokenName: String?
@@ -26,12 +28,21 @@ public struct Segment<Value: Hashable>: Identifiable {
     public var isEnabled: Bool { disabledReason == nil }
 
     public init(_ value: Value, english: String, arabic: String? = nil, disabledReason: String? = nil,
-                spokenName: String? = nil) {
+                disabledLook: DisabledSegmentLook = .faint, spokenName: String? = nil) {
         self.value = value
         self.english = english
         self.arabic = arabic
         self.disabledReason = disabledReason
+        self.disabledLook = disabledLook
         self.spokenName = spokenName
+    }
+
+    /// Whether the label is drawn struck through: only while disabled, and only when asked for.
+    public var isStruckThrough: Bool {
+        switch disabledLook {
+        case .faint:         false
+        case .struckThrough: !isEnabled
+        }
     }
 }
 
@@ -89,7 +100,8 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
 
 /// A fixed set of values with one selected. The selection is a `Binding`, since
 /// the screen owns the one selected value. The selected segment is raised on its
-/// track.
+/// track. A disabled segment never changes the selection; a screen can hear its
+/// tap through `onDisabledTap`, to point at the reason.
 ///
 /// FUTURE FIX, segment accessibility label: the quiz length's `∞` is read as
 /// "infinity" where the design says "Endless". Give it a `spokenName`, as the
@@ -107,11 +119,15 @@ public struct SegmentedRow<Value: Hashable>: View {
     private let segments: [Segment<Value>]
     @Binding private var selection: Value
     private let size: SegmentedRowSize
+    /// Called with a disabled segment's value when it is tapped. Nil leaves the tap unheard.
+    private let onDisabledTap: ((Value) -> Void)?
 
-    public init(_ segments: [Segment<Value>], selection: Binding<Value>, size: SegmentedRowSize = .regular) {
+    public init(_ segments: [Segment<Value>], selection: Binding<Value>, size: SegmentedRowSize = .regular,
+                onDisabledTap: ((Value) -> Void)? = nil) {
         self.segments = segments
         self._selection = selection
         self.size = size
+        self.onDisabledTap = onDisabledTap
     }
 
     public var body: some View {
@@ -125,9 +141,11 @@ public struct SegmentedRow<Value: Hashable>: View {
                             // CHOICE: `label` (13/600) at both sizes. The design sets a
                             // small segment at 14pt, which no type style holds.
                             .typeStyle(.label)
+                            .strikethrough(segment.isStruckThrough)
                         if let arabic = segment.arabic {
                             Text(arabic.bidiIsolated)
                                 .typeStyle(.arabicLabel)
+                                .strikethrough(segment.isStruckThrough)
                         }
                     }
                     .padding(.horizontal, size.segmentSidePadding)
@@ -147,6 +165,16 @@ public struct SegmentedRow<Value: Hashable>: View {
                 .spokenAs(segment.spokenName)
                 .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                 .accessibilityHint(segment.disabledReason ?? "")
+                .overlay {
+                    // Laid over the disabled button, outside it, so the tap is heard.
+                    // A screen reader still meets the button, dimmed, with its reason.
+                    if !segment.isEnabled, let onDisabledTap {
+                        Color.clear
+                            .contentShape(shape)
+                            .onTapGesture { onDisabledTap(segment.value) }
+                            .accessibilityHidden(true)
+                    }
+                }
             }
         }
         .padding(size.trackPadding)
@@ -177,7 +205,7 @@ private extension View {
 
 // MARK: - Previews
 
-#Preview("Segmented · tense and a disabled voice", traits: .sizeThatFitsLayout) {
+#Preview("Segmented · tense and a struck-through voice", traits: .sizeThatFitsLayout) {
     @Previewable @State var tense = "madi"
     @Previewable @State var voice = "malum"
     VStack(alignment: .leading, spacing: Midad.space4) {
@@ -191,9 +219,9 @@ private extension View {
             SegmentedRow([
                 Segment("malum", english: "Active", arabic: "مَعْرُوف"),
                 Segment("majhul", english: "Passive", arabic: "مَجْهُول",
-                        disabledReason: "خَرَجَ is intransitive — it has no majhūl."),
+                        disabledReason: "خَرَجَ has no majhūl. It is intransitive.", disabledLook: .struckThrough),
             ], selection: $voice)
-            Hint("خَرَجَ is intransitive — it has no majhūl.")
+            ReasonNote("خَرَجَ has no majhūl. It is intransitive.", pulses: 0)
         }
     }
     .padding(Midad.space4)

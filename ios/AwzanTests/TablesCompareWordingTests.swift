@@ -75,7 +75,7 @@ struct TablesCompareWordingTests {
                 == "Only the muḍāriʿ has a majzūm chart. Set Iʿrāb to Same.")
         #expect(RightChartGap.commandHasNoMajhul.sentence == "The amr has no majhūl chart. Set Voice to Same.")
         #expect(RightChartGap.noMajhul(.intransitive(pastWord: "خَرَجَ")).sentence
-                == "خَرَجَ is intransitive — it has no majhūl.")
+                == "خَرَجَ has no majhūl. It is intransitive.")
         #expect(RightChartGap.noChart.sentence == "There is no chart for the right side.")
     }
 

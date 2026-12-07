@@ -53,7 +53,7 @@ struct TablesComparePresetTests {
         try rig.show("خرج")
         model.startComparing()
         #expect(try preset(.voice).gap == .missingChart(.noMajhul(.intransitive(pastWord: "خَرَجَ"))))
-        #expect(try preset(.voice).gap?.sentence == "خَرَجَ is intransitive — it has no majhūl.")
+        #expect(try preset(.voice).gap?.sentence == "خَرَجَ has no majhūl. It is intransitive.")
     }
 
     // MARK: Iʿrāb

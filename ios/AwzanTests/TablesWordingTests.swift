@@ -111,11 +111,11 @@ struct TablesWordingTests {
     // MARK: The sentences
 
     @Test func theReasonNamesTheVerb() {
-        #expect(TablesModel.MajhulGap.intransitive(pastWord: "خَرَجَ").sentence == "خَرَجَ is intransitive — it has no majhūl.")
+        #expect(TablesModel.MajhulGap.intransitive(pastWord: "خَرَجَ").sentence == "خَرَجَ has no majhūl. It is intransitive.")
     }
 
     @Test func theReasonStillReadsWithNoVerbToName() {
-        #expect(TablesModel.MajhulGap.intransitive(pastWord: nil).sentence == "This verb is intransitive — it has no majhūl.")
+        #expect(TablesModel.MajhulGap.intransitive(pastWord: nil).sentence == "This verb has no majhūl. It is intransitive.")
     }
 
     @Test func theFixedSentences() {
@@ -146,14 +146,16 @@ struct TablesWordingTests {
         #expect(voices[0].isEnabled)
         #expect(!voices[1].isEnabled)
         #expect(voices[1].disabledReason == gap.sentence)
-        #expect(TablesSegments.voice(gap: nil).allSatisfy { $0.isEnabled })
+        #expect(voices[1].isStruckThrough)
+        #expect(!voices[0].isStruckThrough)
+        #expect(TablesSegments.voice(gap: nil).allSatisfy { $0.isEnabled && !$0.isStruckThrough })
     }
 
     /// What the voice row gets for a real verb, end to end.
     @Test func anIntransitiveVerbSwitchesMajhulOff() throws {
         try rig.show("خرج")
         let voices = TablesSegments.voice(gap: model.majhulGap)
-        #expect(voices[1].disabledReason == "خَرَجَ is intransitive — it has no majhūl.")
+        #expect(voices[1].disabledReason == "خَرَجَ has no majhūl. It is intransitive.")
     }
 }
 
