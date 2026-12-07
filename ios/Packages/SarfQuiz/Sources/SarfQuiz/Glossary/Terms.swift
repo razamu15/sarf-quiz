@@ -8,7 +8,7 @@ extension Tense {
     /// ```
     ///
     /// Used by: the Tables tense row and chart line, Practice's chart scope, the
-    /// write-the-word pills (QuizSpecPrompt.pills), the parse card's tense chips
+    /// write-the-word card's facts (QuizSpecPrompt.facts), the parse card's tense chips
     /// (QuizModel.answerArea), the Full table peek's chart label (QuizCopy.chartLabel),
     /// Results' miss sentences (past (māḍī)), the answer sheet's facts.
     public var term: Term {
@@ -24,7 +24,7 @@ extension Tense {
     /// The tense said in English, where the term gives its Arabic name in Latin
     /// letters: past for māḍī.
     ///
-    /// Used by: the parse card's tense chips, the write-the-word pills and the
+    /// Used by: the parse card's tense chips, the write-the-word card's facts and the
     /// answer sheet's facts, beside the term's Arabic (past مَاضٍ); Results' miss sentences, before it (past (māḍī)).
     public var translation: String {
         switch self {
@@ -37,7 +37,7 @@ extension Tense {
 
 extension Voice {
     /// Used by: the Tables voice row and chart line, Practice's chart scope, the
-    /// write-the-word pills (QuizSpecPrompt.pills), the parse card's voice chips
+    /// write-the-word card's facts (QuizSpecPrompt.facts), the parse card's voice chips
     /// (QuizModel.answerArea), the Full table peek's chart label (QuizCopy.chartLabel),
     /// Results' miss sentences, the answer sheet's facts.
     public var term: Term {
@@ -50,7 +50,7 @@ extension Voice {
 
 extension Mood {
     /// Used by: the Tables iʿrāb row and chart line, Practice's chart scope, the
-    /// write-the-word pills (QuizSpecPrompt.pills), the Full table peek's chart label
+    /// write-the-word card's facts (QuizSpecPrompt.facts), the Full table peek's chart label
     /// (QuizCopy.chartLabel), the answer sheet's facts (through IrabState.term).
     public var term: Term {
         switch self {
@@ -88,7 +88,7 @@ extension PronounSlot {
     /// The two duals of a person share their Arabic (`هُمَا`), and the English tells
     /// them apart.
     ///
-    /// Used by: the Tables rows, the write-the-word pills (QuizSpecPrompt.pills),
+    /// Used by: the Tables rows, the write-the-word card's facts (QuizSpecPrompt.facts),
     /// MeaningService.verbMeaning (the subject of each reading), the Full table
     /// peek's cells (QuizPeekModel), the parse card's doer chips (QuizModel.answerArea),
     /// Results' miss sentences (she, you (m)), the answer sheet's facts.
@@ -174,7 +174,8 @@ extension VerbForm {
     ///
     /// Tables writes Form I with the shown verb's own pattern (فَعَلَ) instead.
     ///
-    /// Used by: Practice's form chips, the parse card's form row.
+    /// Used by: Practice's form chips, the parse card's form row, the write-the-word
+    /// card's Form row (its English alone, QuizSpecPrompt.facts).
     public var term: Term {
         switch self {
         case .i:    return Term("I", "مُجَرَّد")
@@ -195,7 +196,7 @@ extension VerbForm {
     ///
     ///     ii   Form II
     ///
-    /// Used by: the write-the-word and pick-the-derivative pills, the which-form
+    /// Used by: the pick-the-derivative pills, the which-form
     /// options (beside fullName's Arabic), the answer sheet's facts, the
     /// answer sheet's chart label, the Tables chart line, Results' miss sentences.
     public var name: String {

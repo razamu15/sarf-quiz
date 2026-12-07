@@ -67,7 +67,8 @@ extension ParseAxis {
     /// A parse row's label. The iʿrāb row's id is `mood`; it reads Iʿrāb.
     ///
     /// Used by: the parse card's rows, the answer sheet's line naming the rows
-    /// missed, Results' miss card.
+    /// missed, Results' miss card, the write-the-word card's row names
+    /// (QuizSpecPrompt.facts, all but Doer).
     public var label: String {
         switch self {
         case .form:   return "Form"

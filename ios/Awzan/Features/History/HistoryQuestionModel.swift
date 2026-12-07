@@ -49,7 +49,8 @@ struct HistoryQuestionModel {
         position = question.position
         prompt = answer.question.prompt
         wordSpec = answer.question.wordSpec
-        ask = QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint)
+        ask = QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint,
+                            hintExample: answer.question.hintExample)
         answerArea = Self.gradedAnswerArea(of: answer)
         isCorrect = answer.isCorrect
         verdictNote = QuizModel.rowsMissed(in: answer)
