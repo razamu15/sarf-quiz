@@ -6,12 +6,13 @@ import SwiftUI
 /// half in its own isolated slot: `present مُضَارِع`, `Form I`, `5 words`.
 ///
 /// Used by: PromptCard, for its recipe; SetupAsksBlockChips, for the kinds asked;
-/// DisclosureCard, for a card's answer; the gallery's
+/// DisclosureCard, for a card's answer (faint while the card is unavailable); the gallery's
 /// SharedPiecesBench; and PillTests.
 public struct Pill: View {
     private let english: String
     private let arabic: String?
     private let isTicked: Bool
+    private let isEnabled: Bool
 
     @ScaledMetric(relativeTo: .footnote) private var tickSize: CGFloat = 11
     // CHOICE: the design's own numbers (30pt high, 10pt sides, a 6pt gap), not
@@ -22,15 +23,17 @@ public struct Pill: View {
     ///   - english: the English half, or the whole label: `Form I`.
     ///   - arabic: the Arabic half, if the fact has one: `مُضَارِع`.
     ///   - isTicked: draws a ✓ before the English, for a fact that is in.
-    public init(_ english: String, arabic: String? = nil, isTicked: Bool = false) {
+    ///   - isEnabled: false draws the words faint, for a fact that is kept but does not apply.
+    public init(_ english: String, arabic: String? = nil, isTicked: Bool = false, isEnabled: Bool = true) {
         self.english = english
         self.arabic = arabic
         self.isTicked = isTicked
+        self.isEnabled = isEnabled
     }
 
     /// A pill from its words worked out ahead: `PillLabel("Sound", arabic: "سَالِم")`.
-    public init(_ label: PillLabel) {
-        self.init(label.english, arabic: label.arabic)
+    public init(_ label: PillLabel, isEnabled: Bool = true) {
+        self.init(label.english, arabic: label.arabic, isEnabled: isEnabled)
     }
 
     public var body: some View {
@@ -59,14 +62,14 @@ public struct Pill: View {
                 }
                 Text(english.bidiIsolated)
                     .typeStyle(.label)
-                    .foregroundStyle(Midad.ink)
+                    .foregroundStyle(isEnabled ? Midad.ink : Midad.inkFaint)
             }
             if let arabic {
                 Text(arabic.bidiIsolated)
                     // CHOICE: `arabicLabel` (19/30), the style for a pill's Arabic.
                     // The design's pill sets it at 18/28.
                     .typeStyle(.arabicLabel)
-                    .foregroundStyle(Midad.inkMuted)
+                    .foregroundStyle(isEnabled ? Midad.inkMuted : Midad.inkFaint)
             }
         }
         .lineLimit(wraps ? nil : 1)

@@ -5,7 +5,9 @@ import SwiftUI
 /// One group of choices as a card. Closed, the whole card is one button: the title
 /// with a chevron, an optional line under it, and the current answer as pills. Open,
 /// the title is the button that closes it, and the controls sit under a hairline.
-/// The screen owns which card is open.
+/// The screen owns which card is open. A card can be unavailable: it stays in place,
+/// muted with a dashed edge, shows its reason where its line sits, keeps its answer,
+/// and never opens.
 ///
 ///     Which verbs                                  ⌄
 ///     Tick one or more verb types and forms.
@@ -15,12 +17,20 @@ import SwiftUI
 ///                    answer: [PillLabel("Sound", arabic: "سَالِم"), PillLabel("Forms I, II, X")],
 ///                    isExpanded: false, disclosure: words, toggle: { … }) { … }
 ///
-/// Used by: the Practice screen's three cards; the gallery's PracticeHomeBench; and
-/// DisclosureCardTests.
+///     Which charts                                    (no chevron)
+///     Charts do not apply to derived nouns.
+///     ( māḍī ) ( muḍāriʿ ) ( maʿrūf ) ( marfūʿ )      (faint)
+///
+///     DisclosureCard("Which charts", line: nil, answer: […],
+///                    availability: .unavailable(reason: "Charts do not apply to derived nouns."), …)
+///
+/// Used by: the Practice screen's three cards (the charts card is unavailable for a
+/// derived noun quiz); the gallery's PracticeHomeBench; and DisclosureCardTests.
 public struct DisclosureCard<Content: View>: View {
     private let title: String
     private let line: String?
     private let answer: [PillLabel]
+    private let availability: DisclosureAvailability
     private let isExpanded: Bool
     private let disclosure: DisclosureWords
     private let toggle: () -> Void
@@ -32,6 +42,8 @@ public struct DisclosureCard<Content: View>: View {
     ///   - line: the muted line under the title while closed; nil draws none.
     ///   - answer: the pills shown while closed, in order. A screen says in words when
     ///     nothing is chosen, so the row is never empty.
+    ///   - availability: `.unavailable` draws the card muted and shut, with its reason in
+    ///     the line's place and `isExpanded` ignored.
     ///   - isExpanded: whether the controls show; the screen owns it.
     ///   - disclosure: what a screen reader says for open and closed.
     ///   - toggle: what a tap on the closed card, or on the open card's title, does.
@@ -39,6 +51,7 @@ public struct DisclosureCard<Content: View>: View {
         _ title: String,
         line: String?,
         answer: [PillLabel],
+        availability: DisclosureAvailability = .available,
         isExpanded: Bool,
         disclosure: DisclosureWords,
         toggle: @escaping () -> Void,
@@ -47,6 +60,7 @@ public struct DisclosureCard<Content: View>: View {
         self.title = title
         self.line = line
         self.answer = answer
+        self.availability = availability
         self.isExpanded = isExpanded
         self.disclosure = disclosure
         self.toggle = toggle
@@ -60,7 +74,9 @@ public struct DisclosureCard<Content: View>: View {
     public var body: some View {
         let shape = RoundedRectangle(cornerRadius: Midad.radiusLg, style: .continuous)
         Group {
-            if isExpanded {
+            if let reason = availability.reason {
+                unavailableButton(reason: reason)
+            } else if isExpanded {
                 VStack(alignment: .leading, spacing: 0) {
                     headerButton
                     Rectangle()
@@ -79,10 +95,18 @@ public struct DisclosureCard<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Midad.raised, in: shape)
-        // An open card is ringed in the selection's line, as a chosen option is.
-        .overlay(shape.strokeBorder(isExpanded ? Midad.selectLine : Midad.lineStrong,
-                                    lineWidth: isExpanded ? 1.5 : 1))
+        // An open card is ringed in the selection's line, as a chosen option is. An
+        // unavailable one is dashed, as a chip is that does not apply.
+        .overlay(shape.strokeBorder(isRinged ? Midad.selectLine : Midad.lineStrong, style: borderStyle))
         .environment(\.layoutDirection, .leftToRight)
+    }
+
+    /// An unavailable card is never open, whatever the screen holds.
+    private var isRinged: Bool { availability.isAvailable && isExpanded }
+
+    private var borderStyle: StrokeStyle {
+        if !availability.isAvailable { return StrokeStyle(lineWidth: 1, dash: [4, 3]) }
+        return StrokeStyle(lineWidth: isExpanded ? 1.5 : 1)
     }
 
     // CHOICE: the app's 0.2 s ease; none with Reduce Motion.
@@ -128,6 +152,39 @@ public struct DisclosureCard<Content: View>: View {
         .accessibilityHint(line ?? disclosure.hint)
     }
 
+    /// The unavailable card: the closed card's title, its reason in the line's place and
+    /// its answer, faint, with no chevron. A disabled button, so a screen reader says
+    /// "dimmed" and a tap does nothing.
+    ///
+    /// CHOICE: the reason shows whether or not another card is open, since it explains
+    /// the card's state and is not an instruction for a tap.
+    private func unavailableButton(reason: String) -> some View {
+        Button(action: {}) {
+            VStack(alignment: .leading, spacing: 0) {
+                titleRow
+                Text(reason.leftToRightLine)
+                    .typeStyle(.caption)
+                    .foregroundStyle(Midad.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, Midad.space1)
+                FlowLayout(spacing: Midad.space2, lineSpacing: Midad.space2) {
+                    ForEach(answer.indices, id: \.self) { index in
+                        Pill(answer[index], isEnabled: false)
+                    }
+                }
+                .padding(.top, Midad.space3)
+            }
+            .padding(Self.padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(NoSystemDimming())
+        .disabled(true)
+        .accessibilityLabel(title)
+        .accessibilityValue(Self.spokenValue(answer: answer))
+        .accessibilityHint(reason)
+    }
+
     /// The open card's title, which closes it.
     private var headerButton: some View {
         Button(action: tapped) {
@@ -153,20 +210,43 @@ public struct DisclosureCard<Content: View>: View {
         (answer.map(\.english) + [disclosure.state(isExpanded: isExpanded)]).joined(separator: ", ")
     }
 
+    /// What a screen reader hears after an unavailable card's title: the answer's
+    /// English words, with no open or closed.
+    ///
+    ///     [māḍī, maʿrūf]   →   māḍī, maʿrūf
+    ///
+    /// Used by: the unavailable button's accessibility value; DisclosureCardTests.
+    nonisolated static func spokenValue(answer: [PillLabel]) -> String {
+        answer.map(\.english).joined(separator: ", ")
+    }
+
     private var titleRow: some View {
         HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
             Text(title.bidiIsolated)
                 // CHOICE: `headline` (17/600), the nearest style; the design sets the
                 // title at 18/24 · 600.
                 .typeStyle(.headline)
-                .foregroundStyle(Midad.ink)
+                .foregroundStyle(availability.isAvailable ? Midad.ink : Midad.inkFaint)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                .typeStyle(.label)
-                .foregroundStyle(Midad.inkMuted)
-                .accessibilityHidden(true)
+            // No chevron on a card that cannot open.
+            if availability.isAvailable {
+                Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                    .typeStyle(.label)
+                    .foregroundStyle(Midad.inkMuted)
+                    .accessibilityHidden(true)
+            }
         }
+    }
+}
+
+/// A button style that draws its label as given. A disabled plain button dims its
+/// label again on top of the faint inks the card already chose.
+///
+/// Used by: DisclosureCard, for an unavailable card.
+private struct NoSystemDimming: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
     }
 }
 

@@ -1,4 +1,4 @@
-// What the disclosure card draws: closed, its title, its line and its answer as pills, top to bottom, with a chevron at the right; open, its title over a hairline and its controls, ringed in the selection's line; and what a screen reader hears and how it moves.
+// What the disclosure card draws (and how it is drawn unavailable): closed, its title, its line and its answer as pills, top to bottom, with a chevron at the right; open, its title over a hairline and its controls, ringed in the selection's line; and what a screen reader hears and how it moves.
 
 import SwiftUI
 import Testing
@@ -118,5 +118,79 @@ struct DisclosureCardTests {
         let huge = try drawn(.accessibility5)
         #expect(huge.size.height > normal.size.height * 1.5, "\(normal.size) \(huge.size)")
         #expect(huge.size.width == normal.size.width)
+    }
+
+    // MARK: Unavailable
+
+    private static let reason = "Charts do not apply to derived nouns."
+
+    private func unavailableCard(isExpanded: Bool = false, line: String? = "Choose which tenses.",
+                                 reason: String = DisclosureCardTests.reason,
+                                 answer: [PillLabel] = DisclosureCardTests.answer) throws -> RenderedView {
+        try RenderedView(
+            DisclosureCard("Which charts", line: line, answer: answer, availability: .unavailable(reason: reason),
+                           isExpanded: isExpanded, disclosure: Self.words, toggle: {}) {
+                Text("Tense").typeStyle(.label).foregroundStyle(Midad.ink)
+            }
+            .frame(width: 358))
+    }
+
+    /// An unavailable card says its reason in the line's place, and the line it was
+    /// given is not drawn.
+    @Test func unavailableItSaysItsReasonInPlaceOfItsLine() throws {
+        let drawn = try unavailableCard()
+        let reasonBounds = try #require(drawn.difference(from: unavailableCard(reason: "Xharts do not apply to derived nouns.")).bounds)
+        // The line given to it changes nothing drawn.
+        #expect(try drawn.difference(from: unavailableCard(line: "A different line.")).area == 0)
+        #expect(try drawn.difference(from: unavailableCard(line: nil)).area == 0)
+        // The reason sits under the title and over the pills.
+        let pills = try #require(drawn.difference(from: unavailableCard(answer: [PillLabel("Other")])).bounds)
+        #expect(reasonBounds.maxY <= pills.minY, "\(reasonBounds) \(pills)")
+        #expect(abs(reasonBounds.minX - 20) < 2, "\(reasonBounds)")
+    }
+
+    /// Whatever the screen holds, an unavailable card draws closed: no controls, no
+    /// selection ring, a dashed `lineStrong` edge.
+    @Test func unavailableItNeverOpens() throws {
+        let held = try unavailableCard(isExpanded: true)
+        let closed = try unavailableCard(isExpanded: false)
+        #expect(try held.difference(from: closed).area == 0)
+        #expect(!held.contains(Midad.selectLine, tolerance: 2))
+        #expect(held.contains(Midad.lineStrong, tolerance: 2))
+    }
+
+    /// An unavailable card is as tall as the same card closed with a one-line line, so
+    /// the page does not move when a card goes off; and it drops the chevron.
+    @Test func unavailableItKeepsTheCardsHeightAndDropsTheChevron() throws {
+        let available = try card(title: "Which charts", line: Self.reason)
+        let off = try unavailableCard()
+        #expect(available.size == off.size, "\(available.size) \(off.size)")
+        // The chevron is the only thing at the title row's right end.
+        let right = CGRect(x: 358 - 40, y: 0, width: 40, height: 40)
+        #expect(try available.difference(from: off).bounds?.intersects(right) == true)
+    }
+
+    /// The answer is kept and drawn faint: the pills' ink is lighter than an available card's.
+    @Test func unavailableItKeepsItsAnswerAndDrawsItFaint() throws {
+        let available = try card(title: "Which charts", line: Self.reason)
+        let off = try unavailableCard()
+        #expect(try available.difference(from: off).area > 0)
+        #expect(try off.difference(from: unavailableCard(answer: [PillLabel("Other")])).area > 0)
+        #expect(!off.contains(Midad.ink, tolerance: 2))
+        #expect(available.contains(Midad.ink, tolerance: 2))
+    }
+
+    /// Unavailable, a screen reader hears the answer with no open or closed.
+    @Test func unavailableTheSpokenValueIsTheAnswerAlone() {
+        #expect(DisclosureCard<EmptyView>.spokenValue(answer: Self.answer) == "Sound, Forms I, II, X")
+    }
+
+    /// The reason is nil while available, and what was given while unavailable.
+    @Test func availabilityHoldsItsReason() {
+        #expect(DisclosureAvailability.available.isAvailable)
+        #expect(DisclosureAvailability.available.reason == nil)
+        let off = DisclosureAvailability.unavailable(reason: Self.reason)
+        #expect(!off.isAvailable)
+        #expect(off.reason == Self.reason)
     }
 }

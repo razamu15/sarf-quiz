@@ -98,7 +98,7 @@ enum PracticeHomeBench {
     // MARK: - Disclosure cards
 
     /// Two cards closed, with their lines and answers, one saying a row has nothing
-    /// ticked; then the verbs card open on its two chip groups.
+    /// ticked; one unavailable, with its reason; then the verbs card open on its two chip groups.
     ///
     /// Used by: the disclosure-card page, and DisclosureCard's previews.
     @MainActor static var disclosureCards: some View {
@@ -108,6 +108,10 @@ enum PracticeHomeBench {
                            isExpanded: false, disclosure: cardWords, toggle: {}) { EmptyView() }
             DisclosureCard("Which charts", line: "Choose which tenses, voices and iʿrāb to include.",
                            answer: [PillLabel("No tense ticked")],
+                           isExpanded: false, disclosure: cardWords, toggle: {}) { EmptyView() }
+            DisclosureCard("Which charts", line: nil,
+                           answer: [PillLabel("māḍī"), PillLabel("muḍāriʿ"), PillLabel("maʿrūf"), PillLabel("marfūʿ")],
+                           availability: .unavailable(reason: "Charts do not apply to derived nouns."),
                            isExpanded: false, disclosure: cardWords, toggle: {}) { EmptyView() }
             DisclosureCard("Which verbs", line: nil,
                            answer: [PillLabel("Sound", arabic: "سَالِم"), PillLabel("Forms I, II, X")],

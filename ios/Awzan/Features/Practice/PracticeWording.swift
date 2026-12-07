@@ -123,6 +123,9 @@ enum PracticeWording {
     static let voiceLabel = "Voice"
     static let voiceSentence = "Select which voices you want."
 
+    /// In the charts card's line, while the question kind is derived nouns, which sit in no chart.
+    static let chartsDoNotApplyToDerivedNouns = "Charts do not apply to derived nouns."
+
     /// Under the Tense chips while the Iʿrāb row is hidden.
     static let tickMudariForMood = "Tick muḍāriʿ to choose iʿrāb."
     /// Under the Voice chips while they are off: the amr alone, or no tense.

@@ -57,11 +57,9 @@ struct PracticeScreen: View {
                         PracticeFormSection(model: model)
                     }
                 }
-                // Derived nouns sit in no chart, so they have no charts card.
-                if model.draft.chartAxesApply {
-                    card(.charts, answer: PracticeCardAnswers.charts(model.draft)) {
-                        PracticeChartScopeSection(model: model)
-                    }
+                // Derived nouns sit in no chart: the card stays, muted, and cannot open.
+                card(.charts, answer: PracticeCardAnswers.charts(model.draft)) {
+                    PracticeChartScopeSection(model: model)
                 }
                 // Shown only while More's "Show what a setup asks" is on; off, no count shows.
                 if showsWhatASetupAsks() {
@@ -86,14 +84,17 @@ struct PracticeScreen: View {
     }
 
     /// One of the three cards: its title, its line while every card is closed, its
-    /// answer, and its controls while it is the open one.
+    /// answer, and its controls while it is the open one. An unavailable card shows its
+    /// reason for its line and never opens.
     private func card(_ card: PracticeCard, answer: [PillLabel],
                       @ViewBuilder controls: () -> some View) -> some View {
-        DisclosureCard(
+        let shownOpen = PracticeCard.shownOpen(openCard, for: model.draft)
+        return DisclosureCard(
             PracticeWording.title(of: card),
-            line: PracticeCard.closedCardsShowTheirLine(whileOpen: openCard) ? PracticeWording.line(of: card) : nil,
+            line: PracticeCard.closedCardsShowTheirLine(whileOpen: shownOpen) ? PracticeWording.line(of: card) : nil,
             answer: answer,
-            isExpanded: openCard == card,
+            availability: PracticeCard.availability(of: card, for: model.draft),
+            isExpanded: shownOpen == card,
             disclosure: PracticeWording.cardDisclosure,
             toggle: { openCard = PracticeCard.open(afterTapping: card, whileOpen: openCard) },
             content: controls)

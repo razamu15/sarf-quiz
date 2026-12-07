@@ -29,7 +29,7 @@ one-line helper, and **a closed card hides its helper while another card is open
 | 2 | **What kind of question** *(card)* | four **cards**, two by two, single-select | Arabic term beside the English, one-line explanation each (D-35). Opens with *"Choose one kind of question for the quiz."* |
 | 3 | **Verb type** *(in the Which verbs card)* | chips, multi-select | Sound · Doubled · Assimilated · Hollow · Defective, each with its Arabic. 🔒 **D104** No sentence about hamzated and lafīf verbs. |
 | 4 | **Form** *(same card)* | chips, multi-select | Numeral + **wazn** (`II فَعَّلَ`). **Same label, control and chips as the Tables screen's, without IX**, which has no charts to drill (owner, 2026-11-10), **and with Form I as `I مُجَرَّد`**, because Practice spans every bāb where Tables shows one root's (owner, 2026-11-11) — the second place a student picks a form. |
-| 5 | **Tense** *(in the Which charts card)* | chips, multi-select | māḍī · muḍāriʿ · amr, each with its Arabic. |
+| 5 | **Tense** *(in the Which charts card)* | chips, multi-select | māḍī · muḍāriʿ · amr, each with its Arabic. **With Derived nouns picked the whole card stays in place, greyed out** (owner, user testing 2026-12): muted, dashed edge, no chevron, it does not open, its answer pills stay (faint), and *"Charts do not apply to derived nouns."* sits where its line does, whether or not another card is open. VoiceOver says it is dimmed. The choices are kept and are back on any other kind. |
 | 6 | **Iʿrāb** *of the muḍāriʿ* | chips, multi-select | Directly under Tense. marfūʿ · manṣūb · majzūm. |
 | 7 | **Voice** | chips, multi-select | maʿrūf · majhūl. |
 | 8 | **This setup asks** *(only with the setting on)* | a dashed block below the cards | 🔒 **D102** The count, the kinds asked, the kinds not asked. See below. |
@@ -148,7 +148,7 @@ The corpus grows; regenerate rather than trust these — the recipe is the scrip
 > ❓ **Q-13 · Three small Practice gaps.** (a) **Empty selection.** The prototype's pool treats an empty **Form** or **Verb type** row as *"all"* but an empty **Tense** or **Voice** row as *"none"* — an unstated default masking absence, which your rules forbid.
 > (b) **Which forms are offered** — the mock shows I–IV and X. (c) **Derived nouns** have no chart, so tense/voice/iʿrāb mean nothing for them.
 > **Spec assumes:** (a) **an empty axis admits nothing** — count 0, *"Nothing — widen the selection"*, Start disabled, consistently for every axis; (b) the row offers **every form the engine conjugates: I–VIII and X** (IX is recognition-only, no charts); no per-verb-type disabling — the live count is what tells you a combination is thin;
-> (c) choosing *Derived nouns* **hides the whole chart-scope block** (Tense · Iʿrāb · Voice · count), as both prototype layouts do.
+> (c) choosing *Derived nouns* **greys out the whole Which charts card in place** (Tense · Iʿrāb · Voice), as above; both prototype layouts hid it, and the owner asked for it to stay, disabled.
 
 ## Defaults on first open
 
@@ -192,7 +192,7 @@ The old `alert("No questions possible")` is **unreachable by design**: Start is 
 - [ ] The `identify` count reads **words**, and equals the pool's real cells — not cells × axes.
 - [ ] **Form** appears in the ticked list whenever more than one form is selected, and retires with *only one form selected*.
 - [ ] No **Bāb** row appears in the block, asked or not.
-- [ ] Choosing *Derived nouns* removes the chart scope; choosing another type restores it with its selection.
+- [ ] Choosing *Derived nouns* greys out the Which charts card in place (no jump, it does not open, it says why); choosing another type enables it again with its selection.
 - [ ] The stored plan holds engine types (`ajwaf_waw`), never group names.
 - [ ] No mahmūz / lafīf chip and no sentence about them.
 - [ ] Grep proves `draft.plan()` is the only call site that builds a plan on the start path.
