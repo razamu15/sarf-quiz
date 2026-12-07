@@ -51,7 +51,7 @@ enum QuizGuideWording {
                         line: "Tap Full table to see the word in its chart."),
                     missed: QuizGuideCallout(
                         target: .answerSheet, title: "See where it went wrong",
-                        line: "The sheet marks the first letter that differs."),
+                        line: "The sheet marks the letters that differ."),
                     missedWithWhyButtons: nil),
             ])
         case .derived:

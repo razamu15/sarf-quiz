@@ -11,8 +11,8 @@ import SwiftUI
 public enum SignStyle: CaseIterable, Sendable {
     /// The letters turn `sign`: the governing particle in a meaning option, لَمْ.
     case letters
-    /// The letters turn `sign` on a `signSoft` tint, so one cluster stands out in a
-    /// whole word: the diverging cluster in a typed-answer diff.
+    /// The letters turn `sign` on a `signSoft` tint, so a cluster stands out in a
+    /// whole word: the differing clusters in a typed-answer diff.
     case lettersOnTint
 }
 
@@ -44,7 +44,7 @@ public struct SignText: View {
     private let signStyle: SignStyle
 
     /// CHOICE: the clusters to mark are a set of offsets, not ranges, so a diff passes
-    /// one index and a particle passes its two.
+    /// each differing letter, however far apart, and a particle passes its two.
     ///
     /// - Parameters:
     ///   - marking: the clusters to mark, counted from 0 at the start of the text:
@@ -80,7 +80,7 @@ public struct SignText: View {
     /// both not. A Swift `Character` is one grapheme cluster.
     ///
     /// CHOICE: a cluster past the end of the text marks nothing, so a diff can pass
-    /// one index to both lines and the shorter word, which has no letter there, is
+    /// one set to both lines and the shorter word, which has no letter there, is
     /// left plain.
     ///
     /// Used by: the body, and SignTextTests.

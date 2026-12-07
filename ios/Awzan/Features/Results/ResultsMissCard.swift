@@ -61,17 +61,18 @@ struct ResultsMissCard: View {
         .environment(\.layoutDirection, .leftToRight)
     }
 
-    /// The word, large. A typed miss marks the letter where what was written first
-    /// differs, as the quiz's diff marks it on the right word's line.
+    /// The word, large. A typed miss marks the letters where what was written
+    /// differs, as the quiz's diff marks them on the right word's line.
     ///
     ///     يَنْصُرُ, يَنْصُ typed   →   رُ marked
+    ///     يَنْصُرَ, يَنْصِرُ typed  →   صُ and رَ marked
     ///
     /// Used by: wordAndReading.
     @ViewBuilder
     private var word: some View {
         switch miss.whatWasSaid {
-        case .typed(_, let divergeAt):
-            SignText(miss.word, marking: [divergeAt], style: .arabicTitle, signStyle: .lettersOnTint)
+        case .typed(_, let differingClusters):
+            SignText(miss.word, marking: differingClusters, style: .arabicTitle, signStyle: .lettersOnTint)
         case .choice, .parse:
             Text(miss.word.bidiIsolated)
                 .typeStyle(.arabicTitle)
@@ -80,21 +81,21 @@ struct ResultsMissCard: View {
 
     // CHOICE: a typed miss says "You wrote" and the word, marked as the quiz's diff
     // marks it; the tip under it says why, with no sentence of the card's own.
-    /// What was said: the typed word with its differing letter marked, as the
+    /// What was said: the typed word with its differing letters marked, as the
     /// quiz marked it; otherwise the miss's sentences.
     ///
     /// Used by: the body, under the word.
     @ViewBuilder
     private var said: some View {
         switch miss.whatWasSaid {
-        case .typed(let text, let divergeAt):
+        case .typed(let text, let differingClusters):
             HStack(alignment: .firstTextBaseline, spacing: Midad.space1) {
                 Text(ResultsCopy.youWrote)
                     .typeStyle(.body)
                     .foregroundStyle(Midad.inkMuted)
                 // A word typed shorter than the differing letter shows no mark here; the
                 // right word above marks it.
-                SignText(text, marking: [divergeAt], style: .arabicBody, signStyle: .lettersOnTint)
+                SignText(text, marking: differingClusters, style: .arabicBody, signStyle: .lettersOnTint)
                     .foregroundStyle(Midad.ink)
             }
             .environment(\.layoutDirection, .leftToRight)

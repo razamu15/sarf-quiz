@@ -76,12 +76,13 @@ extension QuizModel {
         }
     }
 
-    // CHOICE: the typed word is shown as graded, normalised and trimmed, because
-    // divergeAt counts letters of that text and the mark must sit on the right one.
+    // CHOICE: the typed word is shown as graded, normalised and trimmed, because the
+    // marks count letters of that text and must sit on the right ones.
     /// What was typed over the right word, on a typed answer that missed. Nil on a
     /// right one and on any other kind of question.
     ///
-    ///     يَنْصُرُ typed for يَنْصُرَ   →   divergeAt 3 · It diverges at letter 4.
+    ///     يَنْصُرُ typed for يَنْصُرَ   →   letter 3 · It diverges at letter 4.
+    ///     يَنْصِرُ typed for يَنْصُرَ   →   letters 2 and 3 · It diverges at letter 3.
     ///
     /// Used by: answerSheet; History's question screen, for a saved typed miss.
     static func typedMiss(in answer: Answer) -> TypedMiss? {
@@ -89,10 +90,10 @@ extension QuizModel {
         case (.typed(let acceptedWord), .typed(let text, let divergeAt)):
             if answer.isCorrect { return nil }
             // grade() gives no letter only when the two words are the same.
-            guard let divergeAt else {
+            guard let divergeAt, let difference = SpellingDifference.between(text, acceptedWord) else {
                 preconditionFailure("a typed miss differs from the right word at some letter")
             }
-            return TypedMiss(typed: text, expected: acceptedWord, divergeAt: divergeAt,
+            return TypedMiss(typed: text, expected: acceptedWord, differingClusters: difference.clustersKnownToDiffer,
                              note: QuizCopy.divergesAt(divergeAt))
         case (.choice, .choice), (.parse, .parse):
             return nil

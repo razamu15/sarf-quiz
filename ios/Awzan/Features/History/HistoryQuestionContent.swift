@@ -39,7 +39,7 @@ struct HistoryQuestionContent: View {
                 diff: model.typedMiss.map { miss in
                     AnswerDiff(typed: miss.typed, typedLabel: QuizCopy.typedLabel,
                                expected: miss.expected, expectedLabel: QuizCopy.expectedLabel,
-                               divergeAt: miss.divergeAt, note: miss.note)
+                               marking: miss.differingClusters, note: miss.note)
                 },
                 facts: model.facts,
                 tips: model.tips)

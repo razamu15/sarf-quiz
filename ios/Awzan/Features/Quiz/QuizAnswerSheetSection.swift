@@ -40,7 +40,7 @@ struct QuizAnswerSheetSection: View {
             diff: sheet.typedMiss.map { miss in
                 AnswerDiff(typed: miss.typed, typedLabel: QuizCopy.typedLabel,
                            expected: miss.expected, expectedLabel: QuizCopy.expectedLabel,
-                           divergeAt: miss.divergeAt, note: miss.note)
+                           marking: miss.differingClusters, note: miss.note)
             },
             facts: sheet.facts,
             tips: sheet.tips,

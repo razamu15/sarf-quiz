@@ -109,7 +109,7 @@ struct HistoryQuestionModelTests {
     @Test func aTypedMissShowsTheDiff() throws {
         let model = try model(of: try SampleAnswers.produceAnswer(isCorrect: false, at: at))
         #expect(model.answerArea == .typed(text: "يَنْصُرُ", isCorrect: false))
-        #expect(model.typedMiss == QuizModel.TypedMiss(typed: "يَنْصُرُ", expected: "يَنْصُرَ", divergeAt: 3,
+        #expect(model.typedMiss == QuizModel.TypedMiss(typed: "يَنْصُرُ", expected: "يَنْصُرَ", differingClusters: [3],
                                                        note: QuizCopy.divergesAt(3)))
         #expect(model.verdict == .cross)
     }

@@ -125,13 +125,33 @@ struct QuizModelSheetTests {
         model.check()
         let sheet = try #require(model.answerSheet)
         #expect(!sheet.isCorrect)
-        #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: "يَنْصُرُ", expected: "يَنْصُرَ", divergeAt: 3,
+        #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: "يَنْصُرُ", expected: "يَنْصُرَ", differingClusters: [3],
                                                        note: "It diverges at letter 4."))
         #expect(sheet.verdictNote == nil)
         #expect(sheet.openLine == "Drag up to see why")
         #expect(sheet.tips == [sheetTip(nil, .produceNasbFatha)])
         #expect(sheet.readings == ["“he will not help”"])
         #expect(sheet.fullTable?.outlinedSlots == [.p3ms])
+    }
+
+    /// يُنْصِرُ typed for يَنْصُرَ: three ḥarakāt wrong, so the diff marks all three
+    /// letters, and the note still names the first.
+    @Test func aTypedMissMarksEveryWrongHaraka() throws {
+        let model = try modelAsking([try QuizModelQuestions.yansura()])
+        model.enterText("يُنْصِرُ")
+        model.check()
+        #expect(model.answerSheet?.typedMiss == QuizModel.TypedMiss(
+            typed: "يُنْصِرُ", expected: "يَنْصُرَ", differingClusters: [0, 2, 3], note: "It diverges at letter 1."))
+    }
+
+    /// يَنْصِرُوا typed for يَنْصُرَ: a letter more, so past it nothing lines up and only
+    /// the first letter they part at is marked.
+    @Test func aTypedMissWithOtherLettersMarksOnlyTheFirst() throws {
+        let model = try modelAsking([try QuizModelQuestions.yansura()])
+        model.enterText("يَنْصِرُوا")
+        model.check()
+        #expect(model.answerSheet?.typedMiss == QuizModel.TypedMiss(
+            typed: "يَنْصِرُوا", expected: "يَنْصُرَ", differingClusters: [2], note: "It diverges at letter 3."))
     }
 
     /// The typed miss shows the word as graded, trimmed.

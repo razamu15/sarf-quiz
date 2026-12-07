@@ -46,7 +46,7 @@ import SwiftUI
             readings: ["“he appears / will appear”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: AnswerDiff(typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ", expectedLabel: "Correct",
-                             divergeAt: 3, note: "It diverges at letter 4."),
+                             marking: [3], note: "It diverges at letter 4."),
             facts: AnswerSheetFacts(
                 word: "يَظْهَرُ", source: "from ظَهَرَ يَظْهَرُ · Form I",
                 line: [

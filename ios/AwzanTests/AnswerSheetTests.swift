@@ -285,7 +285,7 @@ struct AnswerSheetTests {
         let withDiff = try RenderedView(
             AnswerSheetDetails(
                 diff: AnswerDiff(typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ",
-                                 expectedLabel: "Correct", divergeAt: 3, note: nil),
+                                 expectedLabel: "Correct", marking: [3], note: nil),
                 facts: Self.sharibat, tips: []
             )
             .frame(width: 350)

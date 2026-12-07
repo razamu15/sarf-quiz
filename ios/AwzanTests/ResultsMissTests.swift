@@ -105,10 +105,19 @@ struct ResultsMissTests {
                 == .choice(picked: [bareOption], right: [lam]))
     }
 
-    /// A written miss keeps what was typed and the letter it first differs at.
+    /// A written miss keeps what was typed and the letters it differs at.
     @Test func aWrittenMissKeepsTheTextAndWhereItDiffers() throws {
         let miss = try onlyMiss(of: [try ResultsAnswers.written(right: false)], quizType: .produce)
-        #expect(miss.whatWasSaid == .typed(text: "يَنْصُرُ", divergeAt: 3))
+        #expect(miss.whatWasSaid == .typed(text: "يَنْصُرُ", differingClusters: [3]))
+    }
+
+    /// يُنْصِرُ for يَنْصُرَ marks every wrong ḥaraka, as the quiz's diff does; يَنْصُ, a
+    /// letter short, marks only where it stops.
+    @Test func aWrittenMissMarksEveryWrongHaraka() throws {
+        let threeOff = try onlyMiss(of: [try ResultsAnswers.written(as: "يُنْصِرُ", divergeAt: 0)], quizType: .produce)
+        #expect(threeOff.whatWasSaid == .typed(text: "يُنْصِرُ", differingClusters: [0, 2, 3]))
+        let short = try onlyMiss(of: [try ResultsAnswers.written(as: "يَنْصُ", divergeAt: 3)], quizType: .produce)
+        #expect(short.whatWasSaid == .typed(text: "يَنْصُ", differingClusters: [3]))
     }
 
     // MARK: The tip and the chart

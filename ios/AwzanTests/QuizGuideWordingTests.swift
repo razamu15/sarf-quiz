@@ -59,7 +59,7 @@ struct QuizGuideWordingTests {
         #expect(steps[1].callout(at: .asked)?.line == "Then tap Check.")
         #expect(steps[2].callout(at: .checkedRight)?.title == "The sheet sums it up")
         #expect(steps[2].callout(at: .checkedMissed)?.title == "See where it went wrong")
-        #expect(steps[2].callout(at: .checkedMissed)?.line == "The sheet marks the first letter that differs.")
+        #expect(steps[2].callout(at: .checkedMissed)?.line == "The sheet marks the letters that differ.")
     }
 
     @Test func theOneTapTypesHaveNone() {
