@@ -39,8 +39,9 @@ struct HistoryQuestionModel {
     /// A typed answer that missed; nil otherwise.
     let typedMiss: QuizModel.TypedMiss?
     let facts: AnswerSheetFacts
-    /// The tips the sheet showed, two at most. None after a right answer.
-    let tips: [String]
+    /// The tips the sheet showed, one for each missed row that has one, each under
+    /// its row's name. None after a right answer.
+    let tips: [AnswerSheetTip]
 
     /// Used by: HistorySessionModel.questionModel(for:), HistoryQuestionModelTests.
     init(_ question: HistoryQuestion, fullTables: HistoryFullTables) {
@@ -48,7 +49,8 @@ struct HistoryQuestionModel {
         position = question.position
         prompt = answer.question.prompt
         wordSpec = answer.question.wordSpec
-        ask = QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint)
+        ask = QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint,
+                            hintExample: answer.question.hintExample)
         answerArea = Self.gradedAnswerArea(of: answer)
         isCorrect = answer.isCorrect
         verdictNote = QuizModel.rowsMissed(in: answer)
@@ -56,7 +58,7 @@ struct HistoryQuestionModel {
         fullTable = fullTables.fullTable(of: answer.question)
         typedMiss = QuizModel.typedMiss(in: answer)
         facts = QuizModel.answerSheetFacts(of: answer.question.feedback)
-        tips = Tip.shown(for: answer).map(QuizCopy.tipLine)
+        tips = QuizModel.answerSheetTips(for: answer)
     }
 
     /// ✓ or ✕.

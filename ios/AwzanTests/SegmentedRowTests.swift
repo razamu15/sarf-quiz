@@ -1,4 +1,5 @@
-// What a segmented row draws: the selected segment lifts off its track.
+// What a segmented row draws: the selected segment lifts off its track, and a
+// disabled one is struck through only when asked.
 
 import SwiftUI
 import Testing
@@ -19,6 +20,14 @@ struct SegmentedRowTests {
             let flat = secondSelected.pixel(at: point)
             #expect(lifted.red < flat.red - 3, "\(size): \(lifted) against \(flat)")
         }
+    }
+
+    /// The strike is asked for, and shows only while the segment is disabled.
+    @Test func aDisabledSegmentIsStruckThroughOnlyWhenAskedFor() {
+        #expect(!Segment("majhul", english: "majhūl", disabledReason: "no").isStruckThrough)
+        #expect(Segment("majhul", english: "majhūl", disabledReason: "no", disabledLook: .struckThrough).isStruckThrough)
+        #expect(!Segment("majhul", english: "majhūl", disabledLook: .struckThrough).isStruckThrough)
+        #expect(!Segment("majhul", english: "majhūl").isStruckThrough)
     }
 
     private func row(selecting tense: String, size: SegmentedRowSize) -> some View {

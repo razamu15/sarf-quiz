@@ -13,7 +13,8 @@ public enum ArabicText {
     /// A letter and its marks are one `Character`, so an index never lands on a
     /// loose vowel mark.
     ///
-    /// Used by: `firstDifferingCluster`, the hamza-seating pass, the answer diff.
+    /// Used by: `firstDifferingCluster`, `ClusterDifference`, the hamza-seating
+    /// pass, the answer diff.
     public static func clusters(_ word: String) -> [Character] {
         Array(word)
     }

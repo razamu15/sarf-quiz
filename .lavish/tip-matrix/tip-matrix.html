@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en" data-theme="midad" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tips as a lookup</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+  *{box-sizing:border-box}
+  html{background:var(--ground)}
+  body{margin:0 auto;max-width:1160px;padding:32px 20px 96px;background:var(--ground);color:var(--ink);font:16px/1.55 var(--font-sans)}
+  h1{font:600 36px/1.15 var(--font-serif);margin:0 0 8px}
+  h2{font:600 26px/1.2 var(--font-serif);margin:56px 0 6px;padding-top:20px;border-top:1px solid var(--line)}
+  h2 .num{color:var(--ink-faint);margin-right:6px}
+  h3{font:600 16px/1.3 var(--font-sans);margin:22px 0 6px}
+  p{margin:6px 0;max-width:84ch}
+  .lede{color:var(--ink-muted)}
+  code{font:13px ui-monospace,Menlo,monospace;background:var(--fill);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+  .ar{font-family:var(--font-arabic);font-size:1.3em;line-height:1.2;direction:rtl;unicode-bidi:isolate}
+  .muted{color:var(--ink-muted)} .small{font-size:13px}
+  .rec{display:inline-block;font:600 11px/16px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--select-line);background:var(--select-soft);border-radius:99px;padding:1px 8px;vertical-align:middle}
+  .draft{display:inline-block;font:600 11px/16px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--sign);background:var(--sign-soft);border-radius:99px;padding:1px 8px;vertical-align:middle}
+  .note{border-left:3px solid var(--select);background:var(--raised);padding:8px 14px;border-radius:0 10px 10px 0;margin:12px 0;max-width:88ch;font-size:15px}
+
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:16px}
+  .card{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+  .card b.h{display:block;font:600 17px/1.25 var(--font-serif);margin-bottom:4px}
+  .card span{font-size:13.5px;color:var(--ink-muted)}
+  .stat b{display:block;font:600 30px/1.1 var(--font-serif)}
+  .stat b small{font:400 14px var(--font-sans);color:var(--ink-muted)}
+
+  .tablewrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--raised)}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{font:600 12px/16px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted);background:var(--fill);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.any{color:var(--ink-faint)}
+  td .ar{white-space:nowrap}
+  tr.none td.tip{color:var(--ink-faint);font-style:italic}
+  tr.grp td{background:var(--ground);font:600 13px var(--font-sans);color:var(--ink-muted)}
+  .rid{display:inline-block;min-width:30px;text-align:center;font:600 12px/20px ui-monospace,Menlo,monospace;border-radius:6px;padding:0 6px;color:#1d1a16}
+  .rid.none{background:repeating-linear-gradient(45deg,var(--fill),var(--fill) 4px,var(--raised) 4px,var(--raised) 8px);color:var(--ink-muted);border:1px solid var(--line-strong)}
+
+  .matrix th,.matrix td{text-align:center;padding:6px 6px;white-space:nowrap}
+  .matrix td:first-child,.matrix th:first-child{text-align:left;font-weight:600}
+  .matrix td{font-size:12px}
+  .matrix .rid{margin:1px}
+
+  .try{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px}
+  .try label{display:flex;flex-direction:column;gap:3px;font:600 12px var(--font-sans);color:var(--ink-muted)}
+  select{font:14px var(--font-sans);padding:7px 8px;border:1px solid var(--line-strong);border-radius:10px;background:var(--ground);color:var(--ink)}
+  .out{margin-top:12px;background:var(--raised);border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px;max-width:760px}
+  .out .tiptext{font:400 17px/1.45 var(--font-serif)}
+
+  .cols{display:grid;gap:22px;margin-top:14px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+  .col{min-width:0}
+  .cap b{display:block;font-size:14px} .cap span{display:block;font-size:13px;color:var(--ink-muted);margin-bottom:8px}
+  .col.is-rec .sheet{outline:2px solid var(--select-line);outline-offset:4px}
+  .sheet{background:var(--raised);border:1px solid var(--line-strong);border-radius:22px;padding:16px 16px 14px;box-shadow:var(--shadow-sheet);max-width:402px}
+  .sheet .verdict{font:600 20px/1.2 var(--font-serif);color:var(--sign)}
+  .sheet .vnote{font-size:14px;color:var(--ink-muted);margin:2px 0 12px}
+  .sheet .word{font:400 40px/1.5 var(--font-arabic);direction:rtl;text-align:center;margin:0 0 6px}
+  .tipline{display:flex;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+  .tipline .bulb{flex:none;width:20px;text-align:center}
+  .tipline .rowname{display:block;font:600 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+  .tipline.gap{color:var(--ink-faint);font-style:italic}
+  .cont{margin-top:10px;background:var(--action);color:var(--on-action);border-radius:14px;text-align:center;font:600 16px/44px var(--font-sans)}
+
+  svg.flow{width:100%;max-width:980px;height:auto;display:block;margin-top:12px}
+  svg.flow text{font-family:var(--font-sans);fill:var(--ink)}
+  svg.flow .b{fill:var(--raised);stroke:var(--line-strong)}
+  svg.flow .k{fill:var(--select-soft);stroke:var(--select-line)}
+  svg.flow .s{font-size:12px;fill:var(--ink-muted)}
+  svg.flow .t{font-size:14px;font-weight:600}
+  svg.flow path{stroke:var(--line-strong);fill:none;stroke-width:1.5}
+
+  .opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:10px}
+  .opt{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;font-size:14px}
+  .opt.is-rec{border:2px solid var(--select-line)}
+  .opt b.h{display:block;font:600 16px/1.3 var(--font-serif);margin-bottom:4px}
+  .opt pre{font:12px/1.5 ui-monospace,Menlo,monospace;background:var(--fill);border-radius:8px;padding:8px 10px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .opt ul{margin:6px 0 0;padding-left:18px} .opt li{margin:2px 0}
+  .plus{color:var(--correct)} .minus{color:var(--sign)}
+
+  form.q{background:var(--raised);border:1px solid var(--line-strong);border-radius:14px;padding:14px 16px;margin:14px 0 0}
+  form.q fieldset{border:0;padding:0;margin:0 0 12px}
+  form.q legend{font:600 14px/20px var(--font-sans);margin-bottom:6px;padding:0}
+  form.q .choices{display:flex;flex-wrap:wrap;gap:8px}
+  form.q label.c{display:flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--line-strong);border-radius:10px;cursor:pointer;font-size:14px;background:var(--ground)}
+  form.q label.c:has(input:checked){background:var(--select-soft);border-color:var(--select-line)}
+  form.q input[type=text]{width:100%;font:14px/1.4 var(--font-sans);padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--ground);color:var(--ink)}
+  form.q .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  form.q button[type=submit]{background:var(--action);color:var(--on-action);border:0;border-radius:10px;padding:9px 18px;font:600 14px var(--font-sans);cursor:pointer}
+  form.q .queued{font-size:13px;color:var(--correct);display:none}
+  form.q.is-queued .queued{display:inline}
+  #code{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+</style>
+</head>
+<body>
+
+<h1>Tips as a lookup</h1>
+<p class="lede">How a wrong answer finds its tip: a table for each row of the card, read top to bottom, with every form and verb type given its own cell. No code is written yet. Your five answers of 2026-12-05 are worked into the page and listed in section 8.</p>
+
+<div class="grid">
+  <div class="card"><b class="h">One tip for each missed row</b><span>Miss Voice and the doer, get the Voice tip and the doer tip, each under its row's name.</span></div>
+  <div class="card"><b class="h">A rule is a mistake and a word</b><span>What was said against what it was, then the tense, form, verb type and pronoun the rule holds for.</span></div>
+  <div class="card"><b class="h">Every cell written out</b><span>Each mistake has a grid, and every form and verb type has its own cell naming a tip. Nothing depends on the order of rows.</span></div>
+  <div class="card"><b class="h">The file is the grid</b><span>What you read in the file is what a student gets. A test checks that every real word finds a written cell.</span></div>
+</div>
+
+<h2><span class="num">1</span>Today, measured</h2>
+<p class="muted">Counted in this session from <code>Fixtures/tips.json</code>: the 41 tips and the tips given to 12,214 wrong answers of the tip sweep. I ran no test suite, since no code changed.</p>
+<div class="grid">
+  <div class="card stat"><b>32 <small>words</small></b><span>The average tip. The longest is 61. 37 of the 41 are over 20 words.</span></div>
+  <div class="card stat"><b>21 <small>kinds of test</small></b><span>decide when a tip shows (<code>TipTrigger</code>), nested up to four deep: one-tense → forms → past voice signs → picked on tense.</span></div>
+  <div class="card stat"><b>100%</b><span>of 1,613 missed Form rows get the same sentence first, whichever two forms were mixed up (32 different mix-ups).</span></div>
+  <div class="card stat"><b>27%</b><span>of 4,207 missed doer rows get only the general "work the two ends" tip. Up to 5 tips fit one doer mistake, and their order in the file picks the winner.</span></div>
+  <div class="card stat"><b>2 <small>tips a card</small></b><span>at most, taken in card order. A card missed on Iʿrāb, Voice and the doer can spend both on Iʿrāb (section 5).</span></div>
+  <div class="card stat"><b>5 <small>tips</small></b><span>say "maʿlūm" where the app's chips say "maʿrūf" (<code>Terms.swift:45</code>). 13 use capitals for emphasis, 18 use a dash aside.</span></div>
+</div>
+<div class="note">The system today is already a table of rules. What makes it hard to follow is that each rule's condition is its own small program, several rules fit one mistake, and the file's order plus a cap of two decides what the student sees. The new tables have none of the three.</div>
+
+<h2><span class="num">2</span>The lookup</h2>
+<svg class="flow" viewBox="0 0 980 150" role="img" aria-label="A wrong answer, split into its missed rows; each row's mistake and the word's facts go to that row's table; the cell for the word's form and verb type gives the tip.">
+  <rect class="b" x="2" y="30" width="170" height="90" rx="12"/>
+  <text class="t" x="16" y="56">A wrong answer</text>
+  <text class="s" x="16" y="78">missed: Iʿrāb, Voice</text>
+  <text class="s" x="16" y="96">the rows that were right</text>
+  <text class="s" x="16" y="112">get nothing</text>
+  <path d="M172 75 H206"/><path d="M200 70 L206 75 L200 80"/>
+  <rect class="b" x="206" y="10" width="230" height="130" rx="12"/>
+  <text class="t" x="220" y="36">For each missed row</text>
+  <text class="s" x="220" y="60">the mistake: said majhūl, was maʿrūf</text>
+  <text class="s" x="220" y="80">the word: muḍāriʿ · Form IV</text>
+  <text class="s" x="220" y="98">sālim · هُوَ</text>
+  <text class="s" x="220" y="122">(both are on the answer already)</text>
+  <path d="M436 75 H470"/><path d="M464 70 L470 75 L464 80"/>
+  <rect class="k" x="470" y="10" width="250" height="130" rx="12"/>
+  <text class="t" x="484" y="36">That row's table</text>
+  <text class="s" x="484" y="60">Voice has its own, Iʿrāb its own</text>
+  <text class="s" x="484" y="80">a grid for each mistake</text>
+  <text class="s" x="484" y="100">the word's form and verb type</text>
+  <text class="s" x="484" y="122">pick the one cell</text>
+  <path d="M720 75 H754"/><path d="M748 70 L754 75 L748 80"/>
+  <rect class="b" x="754" y="30" width="224" height="90" rx="12"/>
+  <text class="t" x="768" y="56">One tip, or none</text>
+  <text class="s" x="768" y="78">shown under the row's name</text>
+  <text class="s" x="768" y="96">a cell marked "none" shows no</text>
+  <text class="s" x="768" y="112">tip, and the check lists it</text>
+</svg>
+
+<h3>What a table is keyed on</h3>
+<div class="tablewrap"><table>
+  <tr><th>About</th><th>Column</th><th>Example</th><th>Where it comes from</th></tr>
+  <tr><td rowspan="5"><b>The mistake</b><br><span class="small muted">one of five kinds</span></td><td>two mixed up, either way round</td><td>maʿrūf and majhūl</td><td rowspan="5">The row's picked chips against its right chips. <code>Confusion</code> holds both today, and the Stats mistake cards count the same pair.</td></tr>
+  <tr><td>one said for another</td><td>said marfūʿ, was mabnī</td></tr>
+  <tr><td>this was right and was left out</td><td>it was أَنْتِ</td></tr>
+  <tr><td>several are right on this word</td><td>أَنْتِ and أَنْتُنَّ are written the same</td></tr>
+  <tr><td>the letters spell another tense too</td><td><span class="ar">أُكْتِبَ</span></td></tr>
+  <tr><td rowspan="4"><b>The word</b><br><span class="small muted">two of these make a grid's rows and columns</span></td><td>tense</td><td>muḍāriʿ</td><td rowspan="4">The question's <code>WordSpec</code>, which already has all four.</td></tr>
+  <tr><td>form</td><td>II, III, IV</td></tr>
+  <tr><td>verb type</td><td>nāqiṣ yāʾī</td></tr>
+  <tr><td>pronoun</td><td>هُمْ</td></tr>
+</table></div>
+<div class="note"><b>On your nāqiṣ example.</b> I ran the engine over all 30 nāqiṣ roots. <span class="ar">تَرْمِينَ</span> is both أَنْتِ and أَنْتُنَّ, as you said, in every nāqiṣ yāʾī root. In nāqiṣ wāwī they are apart (<span class="ar">تَدْعِينَ</span> · <span class="ar">تَدْعُونَ</span>), and it is أَنْتُمْ and أَنْتُنَّ that share <span class="ar">تَدْعُونَ</span>. So the verb-type column uses the engine's own types, where wāwī and yāʾī are separate. And "several are right on this word" reads the row's own right chips, which the engine worked out, so a tip can only say two pronouns are written the same on a word where they are.</div>
+
+<h2><span class="num">3</span>One table in full: Voice <span class="draft">wording is a draft</span></h2>
+<p class="muted">First the Voice row's tips, each written once and given a name. Every sentence is mine to show the size and tone; you rewrite them. Where each one applies follows what you already decided for the voice tips (D69 to D77).</p>
+<div class="tablewrap"><table id="rules"></table></div>
+<p class="small muted">A hatched one is a gap written down on purpose: no tip is worded for those words yet. Today those two are the named exceptions of the tip sweep (D77). The columns say where each tip is used; in the file that is the grid below, not a column on the tip.</p>
+
+<h3>The grid, as it is written in the file</h3>
+<p class="muted">Maʿrūf and majhūl mixed up, by form and verb type: one grid for the māḍī, one for the muḍāriʿ. Every cell is written out and names its tip. The two lafīf types have no engine yet, so their columns (not drawn here) are written as gaps.</p>
+<div class="try"><label>Tense<select id="gtense"><option value="madi">māḍī</option><option value="mudari">muḍāriʿ</option></select></label></div>
+<div class="tablewrap"><table class="matrix" id="matrix"></table></div>
+<p class="small muted">Two ids in a cell mean the pronoun decides, and that cell is written as a split with all fourteen pronouns named: hover a cell to see which pronouns get which tip.</p>
+
+<h3>Try a mistake</h3>
+<div class="try">
+  <label>Tense<select id="t-tense"><option value="mudari">muḍāriʿ</option><option value="madi">māḍī</option></select></label>
+  <label>Form<select id="t-form"></select></label>
+  <label>Verb type<select id="t-type"></select></label>
+  <label>Pronoun<select id="t-slot"></select></label>
+</div>
+<div class="out" id="tryout"></div>
+
+<h2><span class="num">4</span>The tip's wording <span class="rec">agreed</span></h2>
+<div class="tablewrap"><table>
+  <tr><th>Rule</th><th>Today</th><th>Proposed</th></tr>
+  <tr><td>The sign first, then what it means</td><td>A majhūl muḍāriʿ marks itself twice — a ḍamma on the أ ن ي ت prefix, and a fatḥa on the letter before the last. Check both ends of the word, not just one.</td><td>A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf.</td></tr>
+  <tr><td>Short, with no fixed limit and no test on length. An exception opens with where it applies.</td><td>32 words on average</td><td>In Forms II, III and IV the prefix has a ḍamma in both voices. Look before the last letter: kasra is maʿrūf, fatḥa is majhūl.</td></tr>
+  <tr><td>No capitals for emphasis, no dash asides, nothing about the question itself</td><td>"…and that mismatch is the trap." · "…the ambiguity is what the question is testing."</td><td>dropped</td></tr>
+  <tr><td>The app's own terms</td><td>maʿlūm</td><td>maʿrūf</td></tr>
+  <tr><td>One Arabic pair that shows the sign</td><td>some tips have none</td><td><span class="ar">يُكْتَبُ · يَكْتُبُ</span></td></tr>
+</table></div>
+
+<h2><span class="num">5</span>More than one row missed</h2>
+<p class="muted">The card shows <span class="ar">يَكْتُبُوا</span> (manṣūb and majzūm are both right, the doer is هُمْ). The student said marfūʿ, majhūl and هُمَا.</p>
+<div class="cols">
+  <div class="col">
+    <div class="cap"><b>Today</b><span>Both tips go to the Iʿrāb row, the first being about لَمْ, which the card did not show. Voice and the doer get none.</span></div>
+    <div class="sheet">
+      <div class="verdict">✕ Not quite</div>
+      <div class="vnote">Two rows right · <b>Iʿrāb</b>, <b>Voice</b> and <b>Who the doer can be</b> missed.</div>
+      <div class="tipline"><span class="bulb">💡</span><span>لَمْ is jussive in FORM and past in MEANING — “he did not write”, not “he does not write”. The shape says jazm while the sense says māḍī, and that mismatch is the trap. <span class="ar">لَمْ يَكْتُبْ</span></span></div>
+      <div class="tipline"><span class="bulb"></span><span>Rafʿ keeps the nūn — <span class="ar">يَكْتُبَانِ، يَكْتُبُونَ، تَكْتُبِينَ</span> — and naṣb and jazm both drop it. So a missing nūn rules rafʿ out, but it does not choose between the other two.</span></div>
+      <div class="cont">Continue</div>
+    </div>
+  </div>
+  <div class="col is-rec">
+    <div class="cap"><b>Proposed <span class="rec">what you described</span></b><span>Each missed row looks itself up. Three rows, three short tips.</span></div>
+    <div class="sheet">
+      <div class="verdict">✕ Not quite</div>
+      <div class="vnote">Two rows right · <b>Iʿrāb</b>, <b>Voice</b> and <b>Who the doer can be</b> missed.</div>
+      <div class="tipline"><span class="bulb">💡</span><span><span class="rowname">Iʿrāb</span>The ن is gone, so it is not marfūʿ. Manṣūb and majzūm both drop it, so both are right. <span class="ar">يَكْتُبُونَ · يَكْتُبُوا</span></span></div>
+      <div class="tipline"><span class="bulb"></span><span><span class="rowname">Voice</span>A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf. <span class="ar">يُكْتَبُ · يَكْتُبُ</span></span></div>
+      <div class="tipline"><span class="bulb"></span><span><span class="rowname">Who the doer can be</span>ـُوا on the end is هُمْ. ـَا is هُمَا. <span class="ar">يَكْتُبُوا · يَكْتُبَا</span></span></div>
+      <div class="cont">Continue</div>
+    </div>
+  </div>
+</div>
+<p class="small muted">Today's two tips are what <code>Tip.shown(for:)</code> gives this answer, read off the table: the Iʿrāb row comes first in card order and three of its tips fit, so the cap of two is spent before Voice is reached. The proposed wording is a draft.</p>
+
+<h2><span class="num">6</span>In the code</h2>
+<p class="muted">A tip is written once and named. A grid has a cell for every form and verb type, and each cell names a tip, says "none", or splits by pronoun. Each row of the card has its own file and its own short lookup, written out as plain branches. The sample is a sketch: names and exact spelling are settled when it is built.</p>
+<div id="code"><pre style="margin:0;padding:12px 14px;font:12.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--raised)">// Tips/Tables/VoiceTips.swift
+
+extension Tip {
+    static let voicePrefixDamma = Tip(
+        id: "voice-prefix-damma",
+        english: "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf.",
+        arabicExample: "يُكْتَبُ · يَكْتُبُ")
+    static let voiceBeforeTheLastLetter = Tip(
+        id: "voice-before-the-last-letter",
+        english: "In Forms II, III and IV the prefix has a ḍamma in both voices. Look before the last "
+               + "letter: kasra is maʿrūf, fatḥa is majhūl.",
+        arabicExample: "يُكْتِبُ · يُكْتَبُ")
+}
+
+/// Maʿrūf and majhūl mixed up on a muḍāriʿ: the tip for each form and verb type.
+static let voiceMixedUpInMudari: [VerbForm: [VerbType: TipCell]] = [
+    .i: [
+        .salim: .tip(.voicePrefixDamma),     .mahmuz: .tip(.voicePrefixDamma),   .mudaaf: .tip(.voicePrefixDamma),
+        .mithalWaw: .tip(.voicePrefixDamma), .mithalYa: .tip(.voicePrefixDamma),
+        .ajwafWaw: .tip(.voicePrefixDamma),  .ajwafYa: .tip(.voicePrefixDamma),
+        .naqisWaw: .tip(.voicePrefixDamma),  .naqisYa: .tip(.voicePrefixDamma),
+        .lafifMafruq: .none,                 .lafifMaqrun: .none,
+    ],
+    .ii: [
+        .salim: .tip(.voiceBeforeTheLastLetter), .mahmuz: .tip(.voiceBeforeTheLastLetter),
+        // … every verb type, then Forms III to X the same way
+    ],
+]
+
+// In the māḍī grid, Form I muḍāʿaf turns on the pronoun, so its cell names all fourteen:
+//  .mudaaf: .byPronoun([
+//      .p3ms: .tip(.voiceDoubledDamma),   .p3fs: .tip(.voiceDoubledDamma),   … مَدَّ · مُدَّ
+//      .p2ms: .tip(.voiceDammaThenKasra), .p1s: .tip(.voiceDammaThenKasra),  … مَدَدْتُ · مُدِدْتُ
+//  ]),
+
+/// The Voice row's tip for one mistake on one word.
+static func voiceTip(for mistake: TipMistake, on word: WordSpec) -&gt; TipCell {
+    switch mistake {
+    case .spellsAnotherTenseToo: return .tip(.voiceTwoTenses)
+    case .severalRight:          return .tip(.voiceWrittenTheSame)
+    case .mixedUp:
+        switch word.tense {
+        case .madi:   return voiceMixedUpInMadi[word.form][word.verbType]
+        case .mudari: return voiceMixedUpInMudari[word.form][word.verbType]
+        case .amr:    return .none   // the command has one voice
+        }
+    }
+}
+</pre></div>
+<h3>Each row's grid has its own two sides</h3>
+<p class="muted">Form by verb type suits Voice. The other rows turn on other facts, so their grids are keyed on those. This is my first cut, fixed when each table is built.</p>
+<div class="tablewrap"><table>
+  <tr><th>Row</th><th>The mistakes that get a grid</th><th>Grid rows</th><th>Grid columns</th></tr>
+  <tr><td>Voice</td><td>maʿrūf and majhūl mixed up, for the māḍī and for the muḍāriʿ</td><td>form</td><td>verb type</td></tr>
+  <tr><td>Iʿrāb</td><td>each state said for another</td><td>pronoun</td><td>verb type</td></tr>
+  <tr><td>Who the doer can be</td><td>"it was this pronoun", for each tense</td><td>the pronoun it was</td><td>verb type</td></tr>
+  <tr><td>Form</td><td>"it was this form", for each tense</td><td>the form it was</td><td>verb type</td></tr>
+  <tr><td>Tense</td><td>one tense said for another</td><td>said</td><td>it was</td></tr>
+</table></div>
+<div class="tablewrap" style="margin-top:14px"><table>
+  <tr><th>Piece</th><th>What it is</th><th>Who reads it</th></tr>
+  <tr><td><code>Tip</code></td><td>The sentence, its Arabic example and its name. Written once, in its row's file.</td><td>Every screen that shows a tip</td></tr>
+  <tr><td><code>TipCell</code></td><td>What a grid cell holds: a tip, none on purpose, or a split by pronoun with all fourteen named</td><td>The grids, the lookup</td></tr>
+  <tr><td><code>TipMistake</code></td><td>The five kinds of mistake in section 2, read off the picked and right chips, plus the three for a typed word that exist today</td><td>Each row's lookup</td></tr>
+  <tr><td><code>Tips/Tables/</code></td><td>One file for each row: Voice, Iʿrāb, doer, Tense, Form; then Gender, Person and Number, which have no tips today; then the other question types</td><td>You, when adding or auditing a tip</td></tr>
+  <tr><td><code>Tip.shown(for:)</code></td><td>Each missed row with its tip, in card order</td><td>The answer sheet, History's question screen, Results' miss card (it keeps showing the first)</td></tr>
+  <tr><td><code>Tip.first(answering:in:)</code></td><td>The tip for one mistake on one word. Same lookup.</td><td>The Stats mistake cards</td></tr>
+  <tr><td>The cell check</td><td>A test over every real word: each finds a written cell, never a hole. It prints the gaps, and three real words for each tip.</td><td>You, to see what is left to word and to read each tip beside real words</td></tr>
+</table></div>
+<h3>What goes</h3>
+<div class="tablewrap"><table>
+  <tr><th>Goes</th><th>Because</th></tr>
+  <tr><td><code>TipTrigger</code> (233 lines, 21 kinds of test)</td><td>Where a tip applies is its cells; the mistake tests become <code>TipMistake</code></td></tr>
+  <tr><td><code>PastVoiceSigns</code></td><td>The hollow, doubled and defective cells are written in the māḍī grid</td></tr>
+  <tr><td>The cap of two, and the sheet's stop on a third tip (<code>AnswerSheet+Texts.swift:40</code>)</td><td>One tip for every missed row</td></tr>
+  <tr><td>The general fillers (<code>read-both-ends-of-the-word</code>, <code>form-is-the-pattern-not-the-root</code>, …)</td><td>A cell with nothing worded says "none"</td></tr>
+  <tr><td><code>web-prototype/js/tips/</code>, <code>dump-tips.mjs</code>, <code>tips.json</code>, <code>TipParityTests</code></td><td>The tips are written in Swift only</td></tr>
+</table></div>
+<p class="small muted">Nothing saved changes. No tip is stored anywhere: every screen works its tips out from the saved answer when it draws, so old answers get the new tips.</p>
+
+<h2><span class="num">7</span>Order of work</h2>
+<p class="muted">Built by Opus agents, each in its own worktree, each testing only what it changed. One agent tests the whole app at the end.</p>
+<div class="tablewrap"><table>
+  <tr><th>Unit</th><th>What</th><th>Runs</th><th>Done when</th></tr>
+  <tr><td>1 · Base and Voice</td><td><code>Tip</code>, <code>TipCell</code>, <code>TipMistake</code>, the per-row <code>Tip.shown(for:)</code>, the cell check, and the Voice grids</td><td>first, alone</td><td>Every real word finds a written Voice cell; D69 to D77 each hold on their own word (<span class="ar">أُكْتِبَ · قِيلَ · مُدَّ · اُشْتُقَّ · دُعُوا</span>)</td></tr>
+  <tr><td>2 · Iʿrāb</td><td>The Iʿrāb grids and tips</td><td rowspan="5">together, after unit 1</td><td rowspan="4">Every real word finds a written cell in that table; the gaps are listed; the tips are drafts for you to read</td></tr>
+  <tr><td>3 · The doer</td><td>The doer grids, and Gender, Person and Number, which have none today</td></tr>
+  <tr><td>4 · Tense and Form</td><td>Their grids and tips</td></tr>
+  <tr><td>5 · The other question types</td><td>The derived nouns, Write the word and Match the meaning, moved to the new shape with rewritten tips</td></tr>
+  <tr><td>6 · The screens</td><td>The answer sheet shows a tip for every missed row under its name; History, Results and Stats read the new lookup</td><td>A card missed on three rows shows three tips; seen in the simulator</td></tr>
+  <tr><td>7 · Removal</td><td>The old trigger, the past voice signs, the JS tips, the dump and the parity test</td><td>after 2 to 6</td><td>Nothing imports them; the package builds</td></tr>
+  <tr><td>8 · Whole-app test</td><td>Both packages' suites, the app's suite and a walk through a quiz in the simulator</td><td>last, one agent</td><td>Everything passes, or each failure is named</td></tr>
+</table></div>
+<div class="note"><b>Risks.</b> The tables are content. Agents draft the tips for Iʿrāb, the doer, Tense and Form, and a wrong tip reads as a confident rule, so every table's tips are yours to read before they count as done. Writing every cell means about 110 cells a grid; a mistake in one cell is caught only by reading it or by the three real words printed beside each tip. There is no zero-difference proof here, since the tips are meant to change. And D52 kept the words of the two part-right iʿrāb tips; this rewrites them with the rest unless you say otherwise.</div>
+
+<h2><span class="num">8</span>Decided, 2026-12-05</h2>
+<div class="tablewrap"><table>
+  <tr><th>Question</th><th>Your answer</th><th>What follows</th></tr>
+  <tr><td>How the rows are arranged</td><td><b>Every cell written out</b></td><td>No rule order anywhere. Each mistake has a grid; a cell that turns on the pronoun names all fourteen. About 110 cells a grid.</td></tr>
+  <tr><td>A missed row with nothing worded</td><td><b>No tip</b></td><td>The cell says "none" and the cell check lists it. The general filler tips go.</td></tr>
+  <tr><td>Tips on a card</td><td><b>One for every missed row, no cap</b></td><td>Replaces "the first two" (D-28). The sheet's stop on a third tip goes.</td></tr>
+  <tr><td>The web prototype's tips</td><td><b>Swift only</b></td><td>The JS tips, the dump, <code>tips.json</code> and the parity test are removed in unit 7.</td></tr>
+  <tr><td>Wording rules</td><td><b>Agreed, with no size limit</b></td><td>No word limit and no test on length.</td></tr>
+</table></div>
+
+<script>
+// The Voice table of section 3, as data. The rules table, the grid and "Try a mistake" are all drawn from it.
+const FORMS = ['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const TYPES = [['salim','sālim'],['mahmuz','mahmūz'],['mudaaf','muḍāʿaf'],['mithal_waw','mithāl w'],['mithal_ya','mithāl y'],['ajwaf_waw','ajwaf w'],['ajwaf_ya','ajwaf y'],['naqis_waw','nāqiṣ w'],['naqis_ya','nāqiṣ y']];
+const SLOTS = [['3ms','هُوَ'],['3md','هُمَا (m)'],['3mp','هُمْ'],['3fs','هِيَ'],['3fd','هُمَا (f)'],['3fp','هُنَّ'],['2ms','أَنْتَ'],['2md','أَنْتُمَا (m)'],['2mp','أَنْتُمْ'],['2fs','أَنْتِ'],['2fd','أَنْتُمَا (f)'],['2fp','أَنْتُنَّ'],['1s','أَنَا'],['1p','نَحْنُ']];
+const SAKIN = ['3ms','3md','3mp','3fs','3fd'];
+const COLORS = {V1:'#d9cfe8',V2:'#cfe0ea',V3:'#f0d9a8',V4:'#dcefe7',V5:'#f3cfc4',V6:'#e3e6b8',V9:'#ece6da'};
+const MIX = 'maʿrūf and majhūl mixed up';
+const VOICE = [
+  {id:'V1', kind:'twoTense', mistake:'The letters spell another tense too', tip:'These letters also spell a word in another tense, so the row takes both readings.', ar:'أُكْتِبَ · لَنْ أُكْتِبَ'},
+  {id:'V2', kind:'bothRight', mistake:'Both voices are right on this word', tip:'This word is written the same in both voices. Both are right.', ar:'بِعْتُ'},
+  {id:'V3', kind:'confused', mistake:MIX, tense:'mudari', forms:['II','III','IV'], tip:'In Forms II, III and IV the prefix has a ḍamma in both voices. Look before the last letter: kasra is maʿrūf, fatḥa is majhūl.', ar:'يُكْتِبُ · يُكْتَبُ'},
+  {id:'V4', kind:'confused', mistake:MIX, tense:'mudari', tip:'A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf.', ar:'يُكْتَبُ · يَكْتُبُ'},
+  {id:'V5', kind:'confused', mistake:MIX, tense:'madi', forms:['I'], types:['ajwaf_waw','ajwaf_ya'], tip:'In a hollow verb the first vowel decides. A kasra means majhūl.', ar:'قِيلَ · قَالَ'},
+  {id:'V6', kind:'confused', mistake:MIX, tense:'madi', forms:['I'], types:['mudaaf'], slots:SAKIN, tip:'In a doubled verb the kasra hides in the shadda. A ḍamma on the first letter means majhūl.', ar:'مُدَّ · مَدَّ'},
+  {id:'V7', kind:'confused', mistake:MIX, tense:'madi', forms:['VIII'], types:['mudaaf'], slots:SAKIN, tip:null, ar:'اُشْتُقَّ'},
+  {id:'V8', kind:'confused', mistake:MIX, tense:'madi', types:['naqis_waw','naqis_ya'], slots:['3mp'], tip:null, ar:'دَعَوْا · دُعُوا'},
+  {id:'V9', kind:'confused', mistake:MIX, tense:'madi', tip:'A ḍamma on the first letter and a kasra before the last means majhūl.', ar:'كُتِبَ · كَتَبَ'},
+];
+const TENSE_NAME = {madi:'māḍī', mudari:'muḍāriʿ'};
+const typeName = Object.fromEntries(TYPES), slotName = Object.fromEntries(SLOTS);
+
+// The whole lookup: the first rule whose mistake and word columns fit.
+function fits(rule, kind, word) {
+  return rule.kind === kind
+    && (!rule.tense || rule.tense === word.tense)
+    && (!rule.forms || rule.forms.includes(word.form))
+    && (!rule.types || rule.types.includes(word.type))
+    && (!rule.slots || rule.slots.includes(word.slot));
+}
+const lookup = (kind, word) => VOICE.find(r => fits(r, kind, word)) ?? null;
+
+const chip = r => `<span class="rid ${r.tip ? '' : 'none'}" style="${r.tip ? 'background:' + COLORS[r.id] : ''}">${r.id}</span>`;
+const cell = (v, text) => v ? `<td>${text}</td>` : `<td class="any">any</td>`;
+
+document.getElementById('rules').innerHTML =
+  `<tr><th></th><th>The mistake</th><th>Tense</th><th>Form</th><th>Verb type</th><th>Pronoun</th><th>The tip</th><th>Example</th></tr>` +
+  VOICE.map(r => `<tr class="${r.tip ? '' : 'none'}"><td>${chip(r)}</td><td>${r.mistake}</td>` +
+    cell(r.tense, TENSE_NAME[r.tense]) + cell(r.forms, (r.forms || []).join(', ')) +
+    cell(r.types, (r.types || []).map(t => typeName[t]).join(', ')) +
+    cell(r.slots, `<span class="ar">${(r.slots || []).map(s => slotName[s].replace(/ \(.\)/, '')).filter((x, i, a) => a.indexOf(x) === i).join(' · ')}</span>`) +
+    `<td class="tip">${r.tip ?? 'none yet, on purpose'}</td><td><span class="ar">${r.ar}</span></td></tr>`).join('');
+
+function drawMatrix() {
+  const tense = document.getElementById('gtense').value;
+  let html = `<tr><th>Form</th>${TYPES.map(([, n]) => `<th>${n}</th>`).join('')}</tr>`;
+  for (const form of FORMS) {
+    html += `<tr><td>${form}</td>`;
+    for (const [type] of TYPES) {
+      const bySlot = new Map();
+      for (const [slot, name] of SLOTS) {
+        const r = lookup('confused', {tense, form, type, slot});
+        if (!bySlot.has(r)) bySlot.set(r, []);
+        bySlot.get(r).push(name);
+      }
+      const title = [...bySlot].map(([r, names]) => `${r.id}: ${bySlot.size === 1 ? 'every pronoun' : names.join(', ')}`).join('\n');
+      html += `<td title="${title}">${[...bySlot.keys()].map(chip).join('')}</td>`;
+    }
+    html += `</tr>`;
+  }
+  document.getElementById('matrix').innerHTML = html;
+}
+document.getElementById('gtense').addEventListener('change', drawMatrix);
+drawMatrix();
+
+const fill = (id, pairs) => document.getElementById(id).innerHTML = pairs.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+fill('t-form', FORMS.map(f => [f, f])); fill('t-type', TYPES); fill('t-slot', SLOTS);
+document.getElementById('t-form').value = 'IV';
+function drawTry() {
+  const word = {tense: document.getElementById('t-tense').value, form: document.getElementById('t-form').value,
+                type: document.getElementById('t-type').value, slot: document.getElementById('t-slot').value};
+  const r = lookup('confused', word);
+  document.getElementById('tryout').innerHTML =
+    `<div class="small muted">Voice row · maʿrūf and majhūl mixed up · ${TENSE_NAME[word.tense]} · Form ${word.form} · ${typeName[word.type]} · <span class="ar">${slotName[word.slot]}</span></div>` +
+    `<div style="margin:6px 0">lands on ${chip(r)}</div>` +
+    (r.tip ? `<div class="tiptext">${r.tip} <span class="ar">${r.ar}</span></div>` : `<div class="tiptext muted">No tip: this gap is written down on purpose.</div>`);
+}
+['t-tense','t-form','t-type','t-slot'].forEach(id => document.getElementById(id).addEventListener('change', drawTry));
+drawTry();
+
+function send(e, key, template) {
+  e.preventDefault();
+  const f = e.currentTarget, data = Object.fromEntries(new FormData(f));
+  const text = template.replace(/\{(\w+)\}/g, (_, k) => (data[k] || '—'));
+  window.lavish?.queuePrompt(text, { tag: 'choice', text, element: f, queueKey: key, data: { question: key, ...data } });
+  f.classList.add('is-queued');
+  return false;
+}
+document.querySelectorAll('form.q').forEach(f => f.addEventListener('input', () => f.classList.remove('is-queued')));
+</script>
+
+<script type="module">
+  import { File } from "https://esm.sh/@pierre/diffs@1.2.10?bundle";
+  const fallback = document.querySelector("#code pre");
+  const contents = fallback.textContent;
+  const host = document.querySelector("#code");
+  fallback.remove();
+  new File({ theme: { light: "github-light", dark: "github-dark" }, themeType: "light", overflow: "wrap" })
+    .render({ containerWrapper: host, file: { name: "SarfQuiz/Tips (sketch)", contents, lang: "swift" } });
+</script>
+</body>
+</html>

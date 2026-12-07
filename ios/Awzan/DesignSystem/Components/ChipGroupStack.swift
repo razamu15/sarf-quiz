@@ -6,8 +6,8 @@ import SwiftUI
 /// card that holds chip groups is this stack, so they are spaced alike.
 ///
 ///     ChipGroupStack {
-///         ChipGroup("Verb type", hint: nil) { … }
-///         ChipGroup("Form", hint: nil) { … }
+///         ChipGroup("Verb type", sentence: "Select verb types you want to include.", hint: nil) { … }
+///         ChipGroup("Form", sentence: "Select which forms you want to include.", hint: nil) { … }
 ///     }
 ///
 /// Used by: ChartScope; the Practice screen's Which verbs card; ChipGroupTests.

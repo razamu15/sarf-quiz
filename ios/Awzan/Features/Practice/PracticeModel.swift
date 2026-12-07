@@ -10,9 +10,9 @@ import SarfQuiz
 /// The Practice tab's draft, and the last count of it that landed. Every change
 /// to the draft starts a recount off the main actor, and cancels the one before.
 ///
-///     model.counted.questionCount     words(1400), on first open
-///     model.toggle(Voice.majhul)      // a recount starts; the bar keeps 1,400
-///     model.counted.questionCount     words(2548), once it lands
+///     model.counted?.questionCount    words(1400), on first open
+///     model.toggle(Voice.majhul)      // a recount starts; Practice keeps 1,400
+///     model.counted?.questionCount    words(2548), once it lands
 ///
 /// Used by: AppModel (makes one at launch, so the draft lasts while the app is
 /// open), the Practice screen.
@@ -20,8 +20,9 @@ import SarfQuiz
 final class PracticeModel {
     /// The student's choices. Each intent changes it, then recounts.
     private(set) var draft: PlanDraft
-    /// The last count that landed. Practice shows it while a newer one runs.
-    private(set) var counted: CountedSetup
+    /// The last count that landed, or nil until the first one does. Practice shows
+    /// it while a newer one runs.
+    private(set) var counted: CountedSetup?
     /// The last recount started, or nil before the first change. It is kept after
     /// it ends. A newer change cancels it; tests await it.
     private(set) var runningRecount: Task<Void, Never>?
@@ -45,16 +46,17 @@ final class PracticeModel {
     @ObservationIgnored private var startsWaiting: [CheckedContinuation<CountedSetup, Never>] = []
 
     /// The plan of the last Start that drew no question, or nil when none has.
-    /// The bar says so while it is still the draft's plan.
+    /// The Start row says so while it is still the draft's plan.
     private(set) var planThatGaveNoQuestion: QuizPlan?
     /// Whether a Start is waiting for its count. Only one quiz cover can go up, so
     /// a second tap meanwhile does nothing.
     @ObservationIgnored private var startUnderWay = false
 
-    /// Counts the draft once, at once, with `counter.count`.
+    /// Counts the draft once, where `firstCount` says: at once with `counter.count`,
+    /// or off the main actor with `recount`.
     ///
-    /// Used by: AppModel, at launch; the Practice model tests.
-    init(draft: PlanDraft, counter: SetupCounter,
+    /// Used by: AppModel, at launch; the Practice previews and model tests.
+    init(draft: PlanDraft, counter: SetupCounter, firstCount: PracticeFirstCount,
          playableTypes: @escaping @MainActor () -> [VerbType],
          doerQuestionStyle: @escaping @MainActor () -> DoerQuestionStyle,
          recount: @escaping @Sendable (QuizPlan, DoerQuestionStyle) async throws(CancellationError) -> CountedSetup) {
@@ -62,10 +64,15 @@ final class PracticeModel {
         self.playableTypes = playableTypes
         self.doerQuestionStyle = doerQuestionStyle
         self.recount = recount
-        // ACCEPTED TRADE-OFF: the first count runs on the main thread, at launch,
-        // so Practice always has a count to show. The first-open plan walks
-        // in about 3 ms (7 ms in a debug build); every later count leaves the main actor.
-        counted = counter.count(draft.plan(playableTypes: playableTypes()), doerQuestionStyle: doerQuestionStyle())
+        switch firstCount {
+        case .atOnce:
+            counted = counter.count(draft.plan(playableTypes: playableTypes()), doerQuestionStyle: doerQuestionStyle())
+        case .offTheMainActor:
+            // ACCEPTED TRADE-OFF: the Start row and the setup-asks block are missing
+            // until this lands, a moment after launch, rather than launch waiting for it.
+            counted = nil
+            recountDraft()
+        }
     }
 
     // MARK: The controls
@@ -167,7 +174,7 @@ final class PracticeModel {
     ///
     /// Used by: the Practice screen, each time it appears.
     func recountIfOutOfDate() {
-        guard !isCurrent(counted) else { return }
+        if let counted, isCurrent(counted) { return }
         recountDraft()
     }
 
@@ -190,7 +197,7 @@ final class PracticeModel {
     /// Used by: start(installedKeyboardLanguages:openQuiz:), which plays its pool, and
     /// starts nothing when it is empty.
     func currentCount() async -> CountedSetup {
-        guard !isCurrent(counted) else { return counted }
+        if let counted, isCurrent(counted) { return counted }
         recountDraft()
         return await withCheckedContinuation { startsWaiting.append($0) }
     }
@@ -202,7 +209,7 @@ final class PracticeModel {
     /// Start: waits for the draft's count, then plays its pool through `openQuiz`,
     /// saved as custom, or as endless for the ∞ length. Write the word with no
     /// Arabic keyboard starts nothing and answers so. A count that gives no
-    /// question starts nothing, and the bar says so until the draft changes.
+    /// question starts nothing, and the Start row says so until the draft changes.
     ///
     ///     first open, 10                       openQuiz(pool, .custom)    started
     ///     Write the word, no Arabic keyboard   nothing opened             needsArabicKeyboard

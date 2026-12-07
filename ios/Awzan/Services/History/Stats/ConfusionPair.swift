@@ -19,3 +19,15 @@ enum ConfusionPair: Hashable, Sendable {
     case keys(category: JudgementCategory, picked: Set<OptionKey>, wanted: Set<OptionKey>)
     case typed(category: JudgementCategory, text: String, acceptedWord: String)
 }
+
+extension ConfusionPair {
+    /// The kind of question the mistake was made in: `voice`, `produce`.
+    ///
+    /// Used by: the Stats mistake cards, for their label and their count of the same kind.
+    var category: JudgementCategory {
+        switch self {
+        case .keys(let category, _, _):  return category
+        case .typed(let category, _, _): return category
+        }
+    }
+}

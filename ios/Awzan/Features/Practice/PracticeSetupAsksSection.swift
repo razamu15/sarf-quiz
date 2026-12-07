@@ -16,7 +16,10 @@ struct PracticeSetupAsksSection: View {
     let model: PracticeModel
 
     var body: some View {
-        Self.block(model.counted)
+        // Nothing until the first count lands, a moment after launch.
+        if let counted = model.counted {
+            Self.block(counted)
+        }
     }
 
     /// The block for a count.

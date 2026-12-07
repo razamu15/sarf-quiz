@@ -1,19 +1,18 @@
-// Stats' overview numbers: tiles in two columns, each a large figure over its words.
+// Stats' overview numbers: tiles in three columns, each a large figure over its words.
 
 import SwiftUI
 
-/// Two to six tiles in two columns, each a large figure with a muted caption under it
-/// and, when it has one, a second muted line. An odd last tile sits alone in the left
-/// column. At the accessibility text sizes the grid is one column, so a figure fits.
+/// Tiles three to a row, each a large figure with a muted caption under it and, when
+/// it has one, a second muted line. A short last row keeps the columns of the rows
+/// above. At the accessibility text sizes the grid is one column, so a figure fits.
 ///
 ///     StatTileGrid([
 ///         StatTile("41", caption: "quizzes"),
 ///         StatTile("2,341", caption: "questions"),
 ///         StatTile("78%", caption: "accuracy"),
-///         StatTile("6 days", caption: "streak", detail: "best 14"),
 ///     ])
 ///
-/// Used by: the gallery's StatsComponentsBench, and StatTileGridTests.
+/// Used by: StatsOverviewSection; the gallery's StatsComponentsBench, and StatTileGridTests.
 public struct StatTileGrid: View {
     private let tiles: [StatTile]
 
@@ -27,7 +26,7 @@ public struct StatTileGrid: View {
     ///
     /// Used by: the body; StatTileGridTests.
     static func columnCount(at size: DynamicTypeSize) -> Int {
-        size.isAccessibilitySize ? 1 : 2
+        size.isAccessibilitySize ? 1 : 3
     }
 
     public var body: some View {
@@ -39,8 +38,8 @@ public struct StatTileGrid: View {
                     ForEach(rows[row].indices, id: \.self) { column in
                         tile(rows[row][column])
                     }
-                    // An odd last tile keeps the column width of the rows above.
-                    if rows[row].count < columns {
+                    // A short last row keeps the column width of the rows above.
+                    ForEach(rows[row].count..<columns, id: \.self) { _ in
                         Color.clear
                     }
                 }
@@ -52,7 +51,7 @@ public struct StatTileGrid: View {
     private func tile(_ tile: StatTile) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(tile.figure.bidiIsolated)
-                // CHOICE: `numeral` (32/38, tabular), as Home's stat strip sets its numbers.
+                // CHOICE: `numeral` (32/38, tabular), the style of a stat's number.
                 .typeStyle(.numeral)
                 .foregroundStyle(tile.isAbsent ? Midad.inkFaint : Midad.ink)
                 .lineLimit(1)

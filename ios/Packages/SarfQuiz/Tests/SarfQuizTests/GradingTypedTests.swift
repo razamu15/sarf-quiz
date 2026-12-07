@@ -32,7 +32,7 @@ private func everyWordToWrite() throws -> [Question] {
                 for slot in shape.tense.slots {
                     guard let word = table[slot] else { continue }
                     let wordSpec = WordSpec(root: root, form: form, position: .chartCell(shape: shape, slot: slot))
-                    questions.append(writing(word, wordSpec, gloss: rootForm.gloss))
+                    questions.append(writing(word, wordSpec, gloss: rootForm.quizMeaning))
                 }
             }
         }

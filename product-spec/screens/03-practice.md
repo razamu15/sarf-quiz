@@ -50,7 +50,7 @@ under it, in these words:
 
 | id | Name | Arabic | One line |
 |---|---|---|---|
-| `identify` | **Parse the word** | تَحْلِيل صَرْفِي | You see a word — name its form, tense, iʿrāb, voice and doer. |
+| `identify` | **Break down the word** | تَحْلِيل صَرْفِي | You see a word — name its form, tense, iʿrāb, voice and doer. |
 | `produce` | **Write the word** | صِيَاغَة | You're given the grammar — type the Arabic. |
 | `derived` | **Derived nouns** | المُشْتَقَّات | From a verb, pick its ism fāʿil, ism mafʿūl or maṣdar. |
 | `fromMeaning` | **Match the meaning** | مِنَ المَعْنَى | You read an English meaning — choose the Arabic word that says it. |
@@ -158,7 +158,7 @@ The corpus grows; regenerate rather than trust these — the recipe is the scrip
 
 1. If the type is **Write the word**, run the **Arabic keyboard check** first (`02-quiz.md`).
 2. **`draft.plan()` — the single call that builds a plan** (D-34). Neither the chips nor any future wizard may construct one. That is what makes any layout deletable with no migration.
-3. Build the session and present the quiz cover. Mode = **`custom`**, or **`endless`** when the length is ∞. The plan is stored **verbatim** with the session — it is what *Same setup again* and Home's hero replay.
+3. Build the session and present the quiz cover. Mode = **`custom`**, or **`endless`** when the length is ∞. The plan is stored **verbatim** with the session — it is what *Same setup again* replays.
 4. A stored plan is **validated on the way back in** (`planFrom`): a verb type or form that no longer exists is **dropped, and the user is told** ("3 verb types from this session are no longer available") rather than quietly running a smaller quiz.
 
 The old `alert("No questions possible")` is **unreachable by design**: Start is disabled whenever the pool is empty.

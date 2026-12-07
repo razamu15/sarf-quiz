@@ -2,7 +2,8 @@
 
 import SwiftUI
 
-/// The answer sheet, as the model words it: the verdict and the line under it,
+/// The answer sheet, as the model words it: the verdict and the line under it (on a
+/// short sheet after a miss, the line that opens it),
 /// the readings, Full table when the word sits in a chart, a typed miss's diff,
 /// the word's facts, the tips, and Quit and Continue; short or tall, as the student left it.
 ///
@@ -31,6 +32,7 @@ struct QuizAnswerSheetSection: View {
             verdict: sheet.verdict,
             verdictWord: sheet.verdictWord,
             verdictNote: sheet.verdictNote,
+            openLine: sheet.openLine,
             readings: sheet.readings,
             fullTable: sheet.fullTable.map { chart in
                 AnswerSheetButton(QuizCopy.fullTable) { openFullTable(chart) }

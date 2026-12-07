@@ -6,10 +6,16 @@ extension Settings {
     // CHOICE: one gate, read by every way in and by the destination itself, so a
     // way in that forgot to check cannot open the page.
     /// Whether the Stats | History page can be reached. It is the `detailedStats`
-    /// lever, which only a debug build lets anyone turn on.
+    /// lever, on in every build; only a debug build lets anyone turn it off.
     ///
-    /// Used by: Home's stat strip, More's Study section, and statsAndHistoryDestination.
+    /// Used by: Home's weak spots row (HomeModel), More's Study section, and
+    /// statsAndHistoryDestination.
     var showsStatsAndHistory: Bool { self[.detailedStats] }
+
+    /// Whether the Stats page has its History segment. Read only while the page is offered.
+    ///
+    /// Used by: the Stats page, More's Study section and its row for the page.
+    var showsHistory: Bool { self[.showHistory] }
 }
 
 extension View {

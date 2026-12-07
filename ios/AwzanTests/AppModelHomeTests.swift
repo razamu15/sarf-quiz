@@ -1,4 +1,4 @@
-// Home as the app makes it: a fresh app has no drills yet, and a drill started from Home goes up on the cover as that drill, then shows on Home once the cover closes.
+// Home as the app makes it: a fresh app starts on Sound verbs with two rows, a drill started from Home goes up on the cover as that drill and then puts the switch on it, and each row lands where it says.
 
 import Foundation
 import SarfQuiz
@@ -34,14 +34,16 @@ final class AppModelHomeTests {
         }
     }
 
-    @Test func aFreshAppHasNoDrillsYet() {
+    @Test func aFreshAppStartsOnSoundVerbsWithTwoRows() {
         let home = app.makeHomeModel()
         home.refresh()
-        #expect(home.historyStats == .noHistory)
-        #expect(home.heroDrill == .noDrillYet)
+        #expect(home.lastDrill == .noDrillYet)
+        #expect(home.quickPracticeDrill == .salim)
+        #expect(home.destinations == [.practice, .tables])
     }
 
-    /// Weak verbs' Start puts the cover up on its drill; one card answered and Quit, and Home reads that session.
+    /// Weak verbs' Start puts the cover up on its drill; one card answered and Quit, and Home
+    /// reads that session: the switch on Weak, and, with the Stats page offered, the weak spots row.
     @Test func aDrillPlayedFromHomeShowsOnHome() async throws {
         let home = app.makeHomeModel()
         home.refresh()
@@ -59,12 +61,39 @@ final class AppModelHomeTests {
         cover.quit()
 
         home.refresh()
-        #expect(home.heroDrill == .lastPlayed(.mutall))
-        guard case .numbers(let dayStreak, let questionsThisWeek, .read, .read(nil)) = home.historyStats else {
-            Issue.record("not the numbers of one card: \(String(describing: home.historyStats))")
-            return
-        }
-        #expect(dayStreak == .read(1))
-        #expect(questionsThisWeek == .read(1))
+        #expect(home.lastDrill == .played(.mutall))
+        #expect(home.quickPracticeDrill == .mutall)
+        #expect(home.savedAnswers == .atLeastOne)
+        // The Stats page is offered on a fresh install; the row goes with it.
+        #expect(home.destinations == [.practice, .tables, .stats])
+        app.settings[.detailedStats] = false
+        #expect(home.destinations == [.practice, .tables])
+    }
+
+    // MARK: Where each row lands
+
+    /// Build your own quiz switches to Practice, as a tap on its tab does.
+    @Test func buildYourOwnQuizLandsOnPractice() {
+        app.go(to: .practice)
+        #expect(app.selectedTab == .practice)
+        #expect(app.tabStacks.isAtRoot(.home))
+    }
+
+    /// Look up a verb switches to Tables, as a tap on its tab does.
+    @Test func lookUpAVerbLandsOnTables() {
+        app.go(to: .tables)
+        #expect(app.selectedTab == .tables)
+        #expect(app.tabStacks.isAtRoot(.home))
+    }
+
+    /// See my weak spots pushes the Stats page over Home, on its Stats segment; Home stays the tab.
+    @Test func seeMyWeakSpotsPushesStatsOverHome() {
+        app.settings[.detailedStats] = true
+        app.go(to: .stats)
+        #expect(app.selectedTab == .home)
+        #expect(app.tabStacks.home == .statsAndHistory)
+        #expect(!app.tabStacks.isAtRoot(.home))
+        #expect(app.tabStacks.homeShowsStatsAndHistory.wrappedValue)
+        #expect(app.makeStatsAndHistoryModel().shownSegment == .stats)
     }
 }

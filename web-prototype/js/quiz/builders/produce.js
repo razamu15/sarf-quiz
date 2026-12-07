@@ -7,6 +7,7 @@
 // vowelled word is not a coin flip, so no configuration can give it away.
 
 import { TENSE_LABELS, VOICE_LABELS, MOOD_LABELS, PRONOUNS } from '../../glossary.js';
+import { quizMeaningOf } from '../../lexicon/root.js';
 import { citation } from '../../conjugation/conjugation-service.js';
 import { verbMeaning } from '../../meaning-service.js';
 import { wordSpecOf } from '../word-spec.js';
@@ -34,7 +35,7 @@ function targetChips({ formId, tense, voice, mood }, slot) {
 }
 
 export function produceQuestion({ spec, slot, word }) {
-  const gloss = spec.root.forms[spec.formId]?.gloss ?? '';
+  const gloss = quizMeaningOf(spec.root, spec.formId) ?? '';
   return question({
     quizType: 'produce', category: 'produce',
     identity: wordSpecOf(spec, slot),

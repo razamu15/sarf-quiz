@@ -26,8 +26,7 @@ struct ResultsMissCard: View {
             said
             // CHOICE: the tip is a muted line of its own under the sentences.
             if let tipLine = miss.tipLine {
-                RunningText(tipLine, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
-                    .foregroundStyle(Midad.inkMuted)
+                TipLineText(tipLine)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             if let chart = miss.chart {

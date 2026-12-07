@@ -12,7 +12,7 @@ import SwiftUI
 /// again each time it appears, as when coming back from a quiz.
 ///
 ///     Today
-///     [ Sound verbs   21:30 · Parse the word   4 of 5 › ]
+///     [ Sound verbs   21:30 · Break down the word   4 of 5 › ]
 ///     Yesterday
 ///     [ Custom setup  18:02 · Write the word   7 of 10 › ]
 ///

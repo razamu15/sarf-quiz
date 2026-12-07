@@ -20,14 +20,13 @@ struct DesignSystemGallery: View {
         GalleryBench(id: "chart-scope", title: "Practice · chart scope") { PracticeHomeBench.chartScopePage },
         GalleryBench(id: "disclosure-card", title: "Practice · disclosure cards") { PracticeHomeBench.disclosureCards },
         GalleryBench(id: "setup-bar", title: "Practice · setup bar") { PracticeHomeBench.setupBarPage },
-        GalleryBench(id: "stat-strip", title: "Home · stat strip") { PracticeHomeBench.statStripPage },
-        GalleryBench(id: "drill-card", title: "Home · drill cards") { PracticeHomeBench.drillCardPage },
-        GalleryBench(id: "list-and-quote", title: "Home · list and quote") { PracticeHomeBench.listAndQuotePage },
+        GalleryBench(id: "drill-card", title: "Home · Quick practice") { PracticeHomeBench.drillCardPage },
+        GalleryBench(id: "list-and-quote", title: "Home and More · list rows and quote") { PracticeHomeBench.listAndQuotePage },
         GalleryBench(id: "stats-components", title: "Stats components") { StatsComponentsBench.mainPage },
-        GalleryBench(id: "stats-components-trend", title: "Stats components · trend") { StatsComponentsBench.trendBenchPage },
+        GalleryBench(id: "stats-components-map", title: "Stats components · map") { StatsComponentsBench.mapBenchPage },
         GalleryBench(id: "stats-components-history", title: "Stats components · history") { StatsComponentsBench.historyPage },
         GalleryBench(id: "stats-components-states", title: "Stats components · other states") { StatsComponentsBench.statesPage },
-    ] + QuizComponentsBench.benches
+    ] + QuizComponentsBench.benches + WhyCardBench.benches + CompareComponentsBench.benches
 
     /// The sections drawn from the tokens, in the order the page shows them. Each
     /// name is also a page `AWZAN_GALLERY` can ask for.

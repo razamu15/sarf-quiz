@@ -32,6 +32,11 @@ struct MoreModel {
     ///
     /// Used by: MoreDebugSection; set by AppModel.more.
     var historySeeding: DebugHistorySeeding?
+
+    /// What the debug section's Show the guides again row forgets. Nil where the app has none, as in previews.
+    ///
+    /// Used by: MoreDebugSection; set by AppModel.more.
+    var guidesSeen: GuidesSeen?
     #endif
 
     init(settings: Settings, bundle: Bundle) {
@@ -45,7 +50,10 @@ struct MoreModel {
     ///
     /// Used by: the Study and Full table sections, each for its own rows.
     func settingRows(in section: SettingSection) -> [SettingRow] {
-        SettingRow.rows(in: section, of: settings)
+        // Show history belongs to the Stats page, so it is listed only while that page is offered.
+        SettingRow.rows(in: section, of: settings).filter { row in
+            row.id != .showHistory || settings.showsStatsAndHistory
+        }
     }
 
     /// Saves a row's new value. Appearance takes effect at once: RootView reads

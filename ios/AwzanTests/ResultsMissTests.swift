@@ -84,8 +84,9 @@ struct ResultsMissTests {
     @Test func aChoiceMissGivesThePickedAndTheRightOptions() throws {
         let answer = ResultsAnswers.choice(try ResultsAnswers.meaningCard(), picked: .word("يَنْصُرَ"))
         let miss = try onlyMiss(of: [answer], quizType: .fromMeaning)
-        #expect(miss.whatWasSaid == .choice(picked: [ResultsAnswers.wordOption("يَنْصُرَ", false, particle: "لَنْ")],
-                                            right: [ResultsAnswers.wordOption("يَنْصُرْ", true, particle: "لَمْ")]))
+        let lan = ResultsAnswers.wordOption("يَنْصُرَ", false, particle: "لَنْ", madeFrom: try ResultsAnswers.yansuru(.nasb))
+        let lam = ResultsAnswers.wordOption("يَنْصُرْ", true, particle: "لَمْ", madeFrom: try ResultsAnswers.yansuru(.jazm))
+        #expect(miss.whatWasSaid == .choice(picked: [lan], right: [lam]))
     }
 
     /// The option picked is the one picked, not the first wrong one: the maṣdar,
@@ -98,9 +99,10 @@ struct ResultsMissTests {
                            right: [chip(.derivedNounType(.ismMaful), true)]))
 
         let bare = ResultsAnswers.choice(try ResultsAnswers.meaningCard(), picked: .word("يَنْصُرُ"))
+        let bareOption = ResultsAnswers.wordOption("يَنْصُرُ", false, madeFrom: try ResultsAnswers.yansuru(.raf))
+        let lam = ResultsAnswers.wordOption("يَنْصُرْ", true, particle: "لَمْ", madeFrom: try ResultsAnswers.yansuru(.jazm))
         #expect(try onlyMiss(of: [bare], quizType: .fromMeaning).whatWasSaid
-                == .choice(picked: [ResultsAnswers.wordOption("يَنْصُرُ", false)],
-                           right: [ResultsAnswers.wordOption("يَنْصُرْ", true, particle: "لَمْ")]))
+                == .choice(picked: [bareOption], right: [lam]))
     }
 
     /// A written miss keeps what was typed and the letter it first differs at.
@@ -111,15 +113,14 @@ struct ResultsMissTests {
 
     // MARK: The tip and the chart
 
-    /// The tip is the first one the answer sheet showed, and none when no tip fits.
+    /// The tip is the first one the answer sheet showed: the first missed row's, in card order.
     @Test func theTipIsTheSheetsFirst() throws {
         let doerMissed = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
-        let shown = Tip.shown(for: doerMissed)
-        try #require(!shown.isEmpty, "a tip follows she picked where she and you (m) were right")
-        #expect(try onlyMiss(of: [doerMissed], quizType: .identify).tip == shown.first)
+        #expect(try onlyMiss(of: [doerMissed], quizType: .identify).tip == .doerSameHiyaAnta)
 
-        let tenseMissed = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.tense])
-        #expect(try onlyMiss(of: [tenseMissed], quizType: .identify).tip == Tip.shown(for: tenseMissed).first)
+        let tenseAndDoerMissed = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.tense, .doer])
+        #expect(Tip.forEachMissedRow(of: tenseAndDoerMissed).map(\.tip) == [.tensePrefixInFront, .doerSameHiyaAnta])
+        #expect(try onlyMiss(of: [tenseAndDoerMissed], quizType: .identify).tip == .tensePrefixInFront)
     }
 
     /// A conjugated word has a chart to open, outlined as the quiz's Full table

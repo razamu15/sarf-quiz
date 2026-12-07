@@ -132,7 +132,7 @@ struct ResultsModelTests {
         }
     }
 
-    /// Endless Parse the word, ended after three: wrong, right, wrong. The fourth
+    /// Endless Break down the word, ended after three: wrong, right, wrong. The fourth
     /// card it drew was never answered, so only the three are counted, and Drill
     /// these again asks the two missed.
     @Test func anEndlessRunCountsOnlyWhatWasAnswered() throws {
@@ -175,7 +175,7 @@ struct ResultsModelTests {
     }
 }
 
-/// A drawn Parse the word run that asked something else.
+/// A drawn Break down the word run that asked something else.
 ///
 /// Used by: ResultsModelTests.aParseSessionListsOnlyTheRowsMissed.
 private enum ResultsRunsError: Error {

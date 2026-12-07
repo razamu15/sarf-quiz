@@ -21,8 +21,16 @@ struct PracticeStartRowSection: View {
     let start: () -> Void
 
     var body: some View {
+        // Nothing until the first count lands, a moment after launch.
+        if let counted = model.counted {
+            row(counted)
+        }
+    }
+
+    /// The row for the last count that landed.
+    private func row(_ counted: CountedSetup) -> some View {
         FloatingStartRow(
-            availability: Self.availability(model.counted, startGaveNoQuestion: model.startGaveNoQuestion),
+            availability: Self.availability(counted, startGaveNoQuestion: model.startGaveNoQuestion),
             lengthLabel: PracticeWording.lengthLabel,
             lengths: Self.lengths,
             length: Self.length(model.draft, choose: model.choose),

@@ -38,8 +38,17 @@ extension String {
     ///
     ///     to help   →   “to help”
     ///
-    /// Used by: the word bar, the search rows.
+    /// Used by: quotedAsMeanings.
     var quotedAsMeaning: String { "“\(self)”" }
+}
+
+extension [String] {
+    /// A form's meanings as the screens show them: one quoted line, in order.
+    ///
+    ///     ["to copy", "to subscribe"]   →   “to copy; to subscribe”
+    ///
+    /// Used by: the word bar, the search rows.
+    var quotedAsMeanings: String { joined(separator: "; ").quotedAsMeaning }
 }
 
 extension TablesModel.SearchResult {
@@ -51,7 +60,7 @@ extension TablesModel.SearchResult {
     ///
     ///     “to help” · 5 forms · Sound
     var subtitle: String {
-        [gloss.quotedAsMeaning, formCount == 1 ? "1 form" : "\(formCount) forms", group.term.english].joined(separator: " · ")
+        [meanings.quotedAsMeanings, formCount == 1 ? "1 form" : "\(formCount) forms", group.term.english].joined(separator: " · ")
     }
 }
 
@@ -67,13 +76,13 @@ extension TablesModel.ChartRow {
 }
 
 extension TablesModel.MajhulGap {
-    /// The reason under the voice row.
+    /// The reason under the voice row: the fact, then why.
     ///
-    ///     خَرَجَ is intransitive — it has no majhūl.
+    ///     خَرَجَ has no majhūl. It is intransitive.
     var sentence: String {
         switch self {
         case .intransitive(let pastWord):
-            return "\(pastWord ?? "This verb") is intransitive — it has no majhūl."
+            return "\(pastWord ?? "This verb") has no majhūl. It is intransitive."
         }
     }
 }

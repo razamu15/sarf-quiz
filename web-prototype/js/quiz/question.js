@@ -33,10 +33,6 @@
 // the doer question changes its wording for the majhūl, where the thing being
 // asked about is the nāʾib al-fāʿil rather than a doer.
 //
-// Recognition tips are deliberately NOT in feedback: a tip depends on what the
-// user got WRONG, which is not known when the question is built. They are
-// computed at render time from (question, answer).
-//
 // Mirrors SarfCore/Quiz/Question.swift (TECHNICAL_PLAN §A.6).
 
 /** Fisher-Yates. Shared by every builder that offers choices. */

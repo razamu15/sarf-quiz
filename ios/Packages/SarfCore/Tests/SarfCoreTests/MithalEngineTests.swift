@@ -187,7 +187,7 @@ struct MithalEngineTests {
     /// formIWithoutABabHasNoActiveWord, theLongVowelsAreUnmarkedAfterNorm.
     private func madeUp(_ letters: String, _ type: VerbType, _ form: VerbForm, bab: Bab?, faaDrops: Bool?) -> Root {
         let scalars = Array(letters.unicodeScalars)
-        let usage = RootForm(bab: bab, isTransitive: true, masdar: nil, faaDrops: faaDrops, gloss: "", english: nil)
+        let usage = RootForm(bab: bab, isTransitive: true, masdar: nil, faaDrops: faaDrops, meanings: [], english: nil)
         return Root(radicals: Radicals(fa: scalars[0], ayn: scalars[1], lam: scalars[2]), verbType: type, forms: [form: usage])
     }
 

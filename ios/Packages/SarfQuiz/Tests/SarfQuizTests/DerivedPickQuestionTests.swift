@@ -97,9 +97,9 @@ struct DerivedPickQuestionTests {
     @Test func aVerbWithOneNounIsNotAsked() throws {
         let lexicon = try LexiconService.load(from: Data("""
             {"roots": [{"root": ["ك","ر","م"], "type": "salim",
-                        "forms": {"I": {"bab": "uu", "trans": false, "gloss": "to be noble"},
-                                  "II": {"trans": true, "gloss": "to honour"},
-                                  "IV": {"trans": true, "gloss": "to honor"}}}]}
+                        "forms": {"I": {"bab": "uu", "trans": false, "meanings": ["to be noble"]},
+                                  "II": {"trans": true, "meanings": ["to honour"]},
+                                  "IV": {"trans": true, "meanings": ["to honor"]}}}]}
             """.utf8))
         let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: [.i, .ii, .iv])
         let verb = try samples.verb("كرم", .i, in: pool)
@@ -170,7 +170,7 @@ struct DerivedPickQuestionTests {
                                               asking: derivedPickQuestion(about:in:using:)).compactMap({ $0 }) {
                 let label = Comment(rawValue: "\(verb.root.key) \(verb.form.name)")
                 let citation = try #require(pool.conjugation.citation(verb.root, form: verb.form), label)
-                let gloss = try #require(verb.root.forms[verb.form]?.gloss, label)
+                let gloss = try #require(verb.root.forms[verb.form]?.quizMeaning, label)
                 let pastHeForm = String(try #require(citation.split(separator: " ").first, label))
                 #expect(question.prompt == .derivedRequest(verb: pastHeForm, gloss: gloss), label)
                 #expect(!gloss.isEmpty, label)

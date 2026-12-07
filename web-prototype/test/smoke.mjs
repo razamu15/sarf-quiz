@@ -19,7 +19,7 @@ import { getConjugationData as salimData } from '../js/conjugation/salim-conjuga
 import { getConjugationData as mudaafData } from '../js/conjugation/mudaaf-conjugator.js';
 import { ABWAB_LABELS, VERB_TYPE_INFO } from '../js/glossary.js';
 import {
-  LEXICON, classify, availableTypes, stockedTypes, CONTENT_GATE_IDS,
+  LEXICON, classify, availableTypes, stockedTypes, CONTENT_GATE_IDS, checkMeanings,
 } from '../js/lexicon/lexicon-service.js';
 import {
   conjugate as conjugateSpec, derivedNoun, waznOf as waznOfSpec,
@@ -48,9 +48,6 @@ import { PARSE_AXES, PARSE_AXIS_IDS, axisById } from '../js/quiz/parse-axes.js';
 import { parseQuestion } from '../js/quiz/builders/parse.js';
 import { seatHamzas } from '../js/conjugation/hamza-seating.js';
 import { recordAnswer, startSession, rows as historyRows, deleteAll } from '../js/history/store.js';
-import { TIPS, tipsFor } from '../js/tips/tips.js';
-import { pastVoiceSigns } from '../js/tips/past-voice-signs.js';
-import { QUESTION_RULES } from '../js/quiz/relevance.js';
 import { clusters } from '../js/arabic-text.js';
 import {
   buildDrill, DRILL_PRESETS, mazeedPreset, mazeedPresetAvailable,
@@ -429,6 +426,15 @@ check(classify(['ي', 'ق', 'ن']) === 'mithal_ya', 'classify mithāl yāʾ');
 // A root that is both weak and hamzated is typed by its weakness — the harder
 // rule, and the one that decides which engine runs.
 check(classify(['ي', 'ء', 'س']) === 'mithal_ya', 'weak beats hamza in classification');
+
+// Every form carries at least one meaning; the first is the one the quiz asks.
+check(LEXICON.every((r) => Object.values(r.forms).every((f) => f.meanings.length > 0)),
+  'every form in the lexicon has at least one meaning');
+check(errorOf(() => checkMeanings('كتب', 'I', undefined)) !== null
+   && errorOf(() => checkMeanings('كتب', 'I', [])) !== null
+   && errorOf(() => checkMeanings('كتب', 'I', ['  '])) !== null
+   && errorOf(() => checkMeanings('كتب', 'I', ['to write'])) === null,
+  'a form with no meanings, an empty list or a blank meaning fails the lexicon check');
 
 // Lafīf splits on where the two weak letters sit, not on which letter they are.
 check(classify(['و', 'ق', 'ي']) === 'lafif_mafruq', 'classify lafīf mafrūq — و…ي, sound ʿayn between');
@@ -2257,36 +2263,10 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
 }
 
 // ---------------------------------------------------------------------------
-// Recognition tips (product-spec D-28). The exit criteria are the assertions: a tip
-// for every category, no tip on a correct answer, and pure functions of
-// (question, answer).
+// Every right answer grades right, over a real answer stream.
 // ---------------------------------------------------------------------------
 {
-  // The table itself: every entry complete, every id unique, every category real.
-  const ids = TIPS.map((t) => t.id);
-  check(new Set(ids).size === ids.length, 'every tip id is unique');
-  check(TIPS.every((t) => t.id && t.category && typeof t.when === 'function'
-    && typeof t.en === 'string' && t.en.length > 0),
-  'every tip carries an id, a category, a when() and an en');
-
-  // THE CATEGORY VOCABULARY HAS TWO LEVELS NOW (D-77, D-78): a parse card's
-  // stats bucket is the AXIS, not the card, so an axis id is a tip category and
-  // 'parse' is not. Everything else is still its rule's id.
-  const categories = [
-    ...PARSE_AXIS_IDS,
-    ...QUESTION_RULES.filter((r) => r.quizType !== 'identify').map((r) => r.id),
-  ];
-  const stray = [...new Set(TIPS.map((t) => t.category))].filter((c) => !categories.includes(c));
-  check(stray.length === 0, `tips name only real question categories — stray: ${stray.join(', ')}`);
-
-  // EXIT CRITERION 1 — at least one tip registered for every category.
-  const uncovered = categories.filter((c) => !TIPS.some((t) => t.category === c));
-  check(uncovered.length === 0,
-    `every question category has a tip — missing: ${uncovered.join(', ')}`);
-
-  // Drive real quizzes and answer every question every possible wrong way. This
-  // is the assertion that matters: a tip whose when() never matches is coverage
-  // on paper only, and only a real answer stream can tell the difference.
+  // Drive real quizzes and answer every question every right way.
   const plans = [
     { quizType: 'identify', tenses: ['madi', 'mudari', 'amr'], voices: ['malum', 'majhul'],
       moods: ['raf', 'nasb', 'jazm'], forms: ['I', 'II', 'IV', 'VIII', 'X'],
@@ -2299,29 +2279,7 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
       moods: ['raf', 'nasb', 'jazm'], forms: ['I', 'II'], types: ['salim'], count: 10 },
   ];
 
-  const seenByCategory = {};
-  let wrongAnswers = 0;
-  let wrongWithoutTip = 0;
-  let leftWithoutTip = 0;
-  let tipsAfterCorrect = 0;
   let rightGradedWrong = 0;
-  let impure = 0;
-  // A many-pick row answered part right, counted apart for each way it can be.
-  const partRight = {
-    beside: { answers: 0, withoutTip: 0 },
-    leftOut: { answers: 0, withoutTip: 0 },
-  };
-
-  /**
-   * A wrong Voice row the owner left without a tip: a defective plural
-   * (رَمَوْا · رُمُوا), which gets neither past tip, and Form VIII's merged doubled
-   * majhūl (اُشْتُقَّ), which the doubled tip doesn't cover.
-   *
-   * Used by: the sweep below, which counts these apart.
-   */
-  const noTipDecided = (q, judgement) => judgement.axis === 'voice'
-    && (pastVoiceSigns(q.identity) === 'defectivePluralNoKasra'
-      || (pastVoiceSigns(q.identity) === 'doubledKasraInShadda' && q.identity.formId === 'VIII'));
 
   /**
    * A parse card answered right, as the screen can send it: a one-pick row
@@ -2330,55 +2288,10 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
    *
    * CHOICE: the first right chip, where any one of them would do.
    *
-   * Used by: wrongJudgements(), partRightJudgements() and rightJudgements() below.
+   * Used by: rightJudgements() below.
    */
   const rightPicks = (q) => Object.fromEntries(q.response.axes.map(
     (r) => [r.axis, r.select === 'one' ? r.correct.slice(0, 1) : [...r.correct]]));
-
-  /**
-   * Every JUDGEMENT one question can produce by being answered wrongly.
-   *
-   * A parse card yields one per axis per wrong option: the card is asked five
-   * ways at once, each way is judged separately (D-77), and each earns its own
-   * remediation. The other rows are answered correctly so exactly one axis is
-   * the subject — which is what tipsFor() is handed in the app too.
-   */
-  const wrongJudgements = (q) => {
-    if (q.response.mode === 'parse') {
-      const right = rightPicks(q);
-      const out = [];
-      for (const row of q.response.axes) {
-        for (const o of row.options) {
-          if (row.correct.includes(o.valueKey)) continue;
-          const a = grade(q, { ...right, [row.axis]: [o.valueKey] });
-          out.push(a.parts.find((p) => p.axis === row.axis));
-        }
-      }
-      return out;
-    }
-    const wrongs = q.response.mode === 'choice'
-      ? q.response.options.map((o) => o.valueKey)
-        .filter((k) => !q.response.correct.includes(k)).map((k) => [k])
-      : [['خطأ']];
-    return wrongs.map((given) => grade(q, given));
-  };
-
-  /**
-   * The part-right JUDGEMENTS of a parse card's many-pick rows, the other rows
-   * right: each row's right chips with one wrong chip beside them, and, where a
-   * row has several right chips, each one left out. None for other questions.
-   */
-  const partRightJudgements = (q) => {
-    if (q.response.mode !== 'parse') return { beside: [], leftOut: [] };
-    const judged = (row, keys) => grade(q, { ...rightPicks(q), [row.axis]: keys }).parts.find((p) => p.axis === row.axis);
-    const many = q.response.axes.filter((r) => r.select === 'many');
-    return {
-      beside: many.flatMap((row) => row.options.map((o) => o.valueKey)
-        .filter((k) => !row.correct.includes(k)).map((k) => judged(row, [...row.correct, k]))),
-      leftOut: many.filter((row) => row.correct.length > 1).flatMap((row) =>
-        row.correct.map((k) => judged(row, row.correct.filter((c) => c !== k)))),
-    };
-  };
 
   /**
    * Everything a fully-correct answer produces — an Answer, or its five parts.
@@ -2403,331 +2316,14 @@ check(chartKeysFor({ tenses: ['madi'], voices: ['majhul'], moods: [] }) === 'mad
     let n = 0;
     for (const q of questionStream(pool)) {
       if (++n > 300) break;
-
-      for (const judgement of wrongJudgements(q)) {
-        const tips = tipsFor(q, judgement);
-        wrongAnswers++;
-        if (!tips.length && noTipDecided(q, judgement)) leftWithoutTip++;
-        else if (!tips.length) wrongWithoutTip++;
-        for (const t of tips) seenByCategory[t.category] = true;
-        // Pure: the same pair must answer the same list, every time.
-        if (JSON.stringify(tips.map((t) => t.id))
-          !== JSON.stringify(tipsFor(q, judgement).map((t) => t.id))) impure++;
-      }
-
       for (const judgement of rightJudgements(q)) {
         if (!judgement.correct) rightGradedWrong++;
-        else if (tipsFor(q, judgement).length) tipsAfterCorrect++;
-      }
-
-      for (const [way, judgements] of Object.entries(partRightJudgements(q))) {
-        for (const judgement of judgements) {
-          partRight[way].answers++;
-          if (!tipsFor(q, judgement).length && !noTipDecided(q, judgement)) partRight[way].withoutTip++;
-        }
       }
     }
   }
 
-  // EXIT CRITERION 2 — no tip fires on a correct answer, ever.
-  check(tipsAfterCorrect === 0,
-    `no tip fires on a correct answer — ${tipsAfterCorrect} did`);
   check(rightGradedWrong === 0,
     `every right answer the sweep gives grades right — ${rightGradedWrong} did not`);
-
-  // مُشْتَقّ is both the ism fāʿil and the ism mafʿūl of اِشْتَقَّ, and the
-  // stream draws it only now and then, so it is answered right here too: each
-  // participle alone.
-  const mushtaqq = Array.from({ length: 12 }, () => derivativeKindQuestion(byRoot('شقق'), 'VIII'))
-    .filter((q) => q.prompt.text === 'مُشْتَقّ');
-  const mushtaqqRight = mushtaqq.flatMap((q) => rightJudgements(q).map((judgement) => ({ q, judgement })));
-  check(mushtaqq.length > 0 && mushtaqqRight.length === 2 * mushtaqq.length
-      && mushtaqqRight.every(({ q, judgement }) => judgement.correct && !tipsFor(q, judgement).length),
-    'either participle of مُشْتَقّ, picked alone, is a right answer with no tip');
-
-  // EXIT CRITERION 3 — pure functions of (question, answer): no clock, no
-  // randomness, no network. Called twice, they answer the same.
-  check(impure === 0, `tipsFor is pure — ${impure} call(s) differed on a repeat`);
-
-  // Every category not merely covered in the table, but actually reached.
-  const neverFired = categories.filter((c) => !seenByCategory[c]);
-  check(neverFired.length === 0,
-    `every category fires a tip on a real wrong answer — silent: ${neverFired.join(', ')}`);
-
-  // A wrong answer with no tip renders an empty slot. That is allowed by
-  // design, but it should stay rare enough to notice if it regresses.
-  check(wrongAnswers > 500, `the tip sweep exercised a real stream — ${wrongAnswers} wrong answers`);
-  check(wrongWithoutTip === 0,
-    `every wrong answer gets a tip — ${wrongWithoutTip} of ${wrongAnswers} got none,`
-    + ` besides ${leftWithoutTip} Voice rows left without one on purpose`);
-
-  // A many-pick row answered part right gets a tip too, each way round.
-  const { beside, leftOut } = partRight;
-  check(beside.answers > 0 && beside.withoutTip === 0,
-    'every many-pick row answered with its right chips and a wrong one beside them gets a tip'
-    + ` — ${beside.withoutTip} of ${beside.answers} got none`);
-  check(leftOut.answers > 0 && leftOut.withoutTip === 0,
-    `every many-pick row answered with a right chip left out gets a tip — ${leftOut.withoutTip} of ${leftOut.answers} got none`);
-}
-
-// A part-right iʿrāb row gets its own tip, each way round, on a real card. The
-// sweep above meets a word both marfūʿ and manṣūb only now and then, so these
-// draw from a pool full of them: يَنْسَى and يُرْمَى, whose alif takes no fatḥa.
-// A second pool asks jazm, for a dual like يَكْتُبَا, manṣūb and majzūm alike.
-{
-  const naqisPool = wordPool(quizPlan({
-    quizType: 'identify', tenses: ['mudari'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb'],
-    forms: ['I'], types: ['salim', 'naqis_ya'], count: 10,
-  }), PLAYABLE);
-  const jazmPool = wordPool(quizPlan({
-    quizType: 'identify', tenses: ['mudari'], voices: ['malum', 'majhul'], moods: ['raf', 'nasb', 'jazm'],
-    forms: ['I'], types: ['salim'], count: 10,
-  }), PLAYABLE);
-  /** The tips of the pool's first card whose iʿrāb row wants `wanted`, picked as `picked`; null if none is drawn. */
-  const irabTips = (pool, wanted, picked) => {
-    let n = 0;
-    for (const q of questionStream(pool)) {
-      if (++n > 300) break;
-      const row = q.response.axes.find((r) => r.axis === 'mood');
-      if (!row || row.correct.join() !== wanted.join()) continue;
-      const right = Object.fromEntries(q.response.axes.map((r) => [r.axis, [...r.correct]]));
-      const a = grade(q, { ...right, mood: picked });
-      return tipsFor(q, a.parts.find((p) => p.axis === 'mood')).map((t) => t.id).join();
-    }
-    return null;
-  };
-  check(irabTips(naqisPool, ['raf'], ['raf', 'nasb']) === 'one-ending-one-irab',
-    'a marfūʿ word picked marfūʿ and manṣūb gets the tip for a wrong state beside the right one');
-  check(irabTips(naqisPool, ['raf', 'nasb'], ['raf']) === 'select-every-matching-irab',
-    'a word both marfūʿ and manṣūb picked marfūʿ alone gets the tip for a right state left out');
-  // Either right state may be the one left out, and mabnī may be the wrong state beside the right one.
-  check(irabTips(naqisPool, ['raf', 'nasb'], ['nasb']) === 'raf-is-the-default,select-every-matching-irab',
-    'a word both marfūʿ and manṣūb picked manṣūb alone gets the tip for a right state left out');
-  check(irabTips(naqisPool, ['raf'], ['raf', 'mabni']) === 'mudari-is-murab,one-ending-one-irab',
-    'a marfūʿ word picked marfūʿ and mabnī gets the tip for a wrong state beside the right one');
-  // More picks than right states is not enough: the right one must be among them.
-  check(irabTips(naqisPool, ['raf'], ['nasb', 'mabni']) === 'raf-is-the-default,mudari-is-murab',
-    'a marfūʿ word picked manṣūb and mabnī gets no tip for a wrong state beside the right one');
-  // Nor is one right state of two, whichever of them is left out.
-  const tipsForOneRightStateOfTwo =
-    'lam-is-jussive-in-form-past-in-meaning,raf-keeps-the-nun,nasb-against-jazm-is-the-last-haraka,mudari-is-murab';
-  check(irabTips(jazmPool, ['nasb', 'jazm'], ['nasb', 'raf', 'mabni']) === tipsForOneRightStateOfTwo,
-    'a word both manṣūb and majzūm picked manṣūb, marfūʿ and mabnī gets no tip for a wrong state beside the right ones');
-  check(irabTips(jazmPool, ['nasb', 'jazm'], ['jazm', 'raf', 'mabni']) === tipsForOneRightStateOfTwo,
-    'a word both manṣūb and majzūm picked majzūm, marfūʿ and mabnī gets no tip for a wrong state beside the right ones');
-}
-
-/**
- * The tips one row of a card gets, picked as given and every other row right,
- * as their ids joined.
- *
- * Used by: the two-tense tip and prefix tip checks below.
- */
-const rowTips = (q, axis, picks) => {
-  const right = Object.fromEntries(q.response.axes.map(
-    (r) => [r.axis, r.select === 'one' ? r.correct.slice(0, 1) : [...r.correct]]));
-  const part = grade(q, { ...right, [axis]: picks }).parts.find((p) => p.axis === axis);
-  return tipsFor(q, part).map((t) => t.id).join();
-};
-
-// A row whose readings span two tenses gets a tip of its own, and the six tips
-// that give one tense's reason stay off it. أُكْتِبَ (كتب IV) is past majhūl هُوَ
-// and present maʿlūm manṣūb أَنَا, so its Voice, Iʿrāb and doer rows each take
-// both readings' values. تَعَلَّمُوا (علم V) is past and command, both maʿlūm, so
-// its Voice row takes maʿlūm alone and keeps the one-tense tip.
-{
-  const formIv = poolOf({
-    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'],
-    moods: ['raf', 'nasb'], forms: ['IV'], types: ['salim'],
-  });
-  const cardOf = (pool, root, formId, tense, voice, mood, slot) => {
-    const spec = { root, formId, tense, voice, mood };
-    return parseQuestion({ ...pool, draw: () => ({ spec, slot, word: conjugateSpec(spec, slot) }) }, relevance(pool).live);
-  };
-  const past = cardOf(formIv, kataba, 'IV', 'madi', 'majhul', null, '3ms');
-  const present = cardOf(formIv, kataba, 'IV', 'mudari', 'malum', 'nasb', '1s');
-  const twoTenseTips = TIPS.filter((t) => t.id.startsWith('two-tense-'));
-  check(past.prompt.text === 'أُكْتِبَ' && present.prompt.text === 'أُكْتِبَ'
-    && twoTenseTips.map((t) => `${t.id}:${t.category}`).join()
-      === 'two-tense-voice-row-takes-both:voice,two-tense-doer-row-takes-both:doer,two-tense-irab-row-takes-both:mood'
-    && twoTenseTips.every((t) => t.en === 'These letters spell a word in another tense too, so this row takes what BOTH readings need.'
-      && t.ar === 'أُكْتِبَ · لَنْ أُكْتِبَ'),
-  'a two-tense tip for each row that names every reading, Voice, doer and Iʿrāb, in the same words');
-  check(rowTips(past, 'voice', ['majhul']) === 'two-tense-voice-row-takes-both'
-    && rowTips(past, 'voice', ['malum']) === 'two-tense-voice-row-takes-both,majhul-madi-first-and-last'
-    && rowTips(present, 'voice', ['malum']) === 'two-tense-voice-row-takes-both',
-  'أُكْتِبَ\'s Voice row gets its two-tense tip, and no tip of a maʿlūm māḍī, a majhūl muḍāriʿ or an idghām');
-  check(rowTips(past, 'mood', ['nasb']) === 'two-tense-irab-row-takes-both'
-    && rowTips(present, 'mood', ['mabni']) === 'two-tense-irab-row-takes-both'
-    && rowTips(past, 'mood', ['nasb', 'mabni', 'raf']) === 'two-tense-irab-row-takes-both,raf-keeps-the-nun',
-  'its Iʿrāb row gets its two-tense tip, and no tip saying it is mabnī alone or one ending among several');
-  check(rowTips(past, 'doer', ['3ms']) === 'two-tense-doer-row-takes-both,select-every-matching-pronoun,read-both-ends-of-the-word',
-    'its doer row gets its two-tense tip first, then the doer tips');
-  const fiveAndCommand = poolOf({
-    quizType: 'identify', tenses: ['madi', 'amr'], voices: ['malum', 'majhul'], moods: ['raf'], forms: ['V'],
-    types: ['salim'],
-  });
-  const taallamu = cardOf(fiveAndCommand, byRoot('علم'), 'V', 'madi', 'malum', null, '3mp');
-  check(taallamu.prompt.text === 'تَعَلَّمُوا'
-    && taallamu.response.axes.find((r) => r.axis === 'tense').correct.join() === 'madi,amr'
-    && rowTips(taallamu, 'voice', ['majhul']) === 'malum-madi-opens-on-a-fatha'
-    && rowTips(taallamu, 'doer', ['3mp']).startsWith('two-tense-doer-row-takes-both,'),
-  'تَعَلَّمُوا\'s Voice row takes maʿlūm alone, both readings agreeing, so it keeps the tip of a maʿlūm māḍī');
-}
-
-// A maʿlūm muḍāriʿ answered majhūl: in Forms II–IV both voices take a ḍamma on
-// the prefix, so the tip there points to the vowel before the last letter, and
-// the fatḥa-prefix tip keeps to Forms I and V–X. A majhūl answered maʿlūm in
-// II–IV gets the same tip, ahead of the majhūl muḍāriʿ's.
-{
-  const present = poolOf({
-    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'], moods: ['raf'],
-    forms: ['I', 'IV', 'X'], types: ['salim'],
-  });
-  const cardOf = (formId) => {
-    const spec = { root: kataba, formId, tense: 'mudari', voice: 'malum', mood: 'raf' };
-    return parseQuestion({ ...present, draw: () => ({ spec, slot: '3ms', word: conjugateSpec(spec, '3ms') }) },
-      relevance(present).live);
-  };
-  const [yaktubu, yuktibu, yastaktibu] = ['I', 'IV', 'X'].map(cardOf);
-  const formsTip = TIPS.find((t) => t.id === 'forms-ii-to-iv-damma-in-both-voices');
-  check(yuktibu.prompt.text === 'يُكْتِبُ' && rowTips(yuktibu, 'voice', ['majhul']) === 'forms-ii-to-iv-damma-in-both-voices'
-    && formsTip.category === 'voice' && formsTip.ar === 'يُكْتِبُ · يُكْتَبُ'
-    && formsTip.en === 'In Forms II–IV both voices take a ḍamma on the prefix; the vowel before the last letter tells them apart: a kasra in the maʿlūm, a fatḥa in the majhūl.',
-  'يُكْتِبُ (Form IV) answered majhūl gets the Forms II–IV tip, not the fatḥa-prefix one');
-  check(yaktubu.prompt.text === 'يَكْتُبُ' && rowTips(yaktubu, 'voice', ['majhul']) === 'malum-prefix-is-fatha'
-    && yastaktibu.prompt.text === 'يَسْتَكْتِبُ' && rowTips(yastaktibu, 'voice', ['majhul']) === 'malum-prefix-is-fatha',
-  'يَكْتُبُ (Form I) and يَسْتَكْتِبُ (Form X) answered majhūl still get the fatḥa-prefix tip');
-  // خرج has no Form I passive, so يُخْرَجُ is Form IV alone.
-  const passive = { root: byRoot('خرج'), formId: 'IV', tense: 'mudari', voice: 'majhul', mood: 'raf' };
-  const yukhraju = parseQuestion(
-    { ...present, draw: () => ({ spec: passive, slot: '3ms', word: conjugateSpec(passive, '3ms') }) },
-    relevance(present).live);
-  check(yukhraju.prompt.text === 'يُخْرَجُ'
-    && rowTips(yukhraju, 'voice', ['malum']) === 'forms-ii-to-iv-damma-in-both-voices,majhul-mudari-shows-twice',
-  'يُخْرَجُ (Form IV majhūl) answered maʿlūm gets the Forms II–IV tip first, then the majhūl muḍāriʿ\'s');
-}
-
-// A maʿlūm māḍī answered majhūl: in Forms VII–X it opens on a kasra, so the tip
-// there says the first vowel decides, and the fatḥa tip keeps to Forms I–VI.
-// اِنْتَظَرَ (نظر VIII), since كتب has no Form VIII passive here.
-{
-  const past = poolOf({
-    quizType: 'identify', tenses: ['madi', 'mudari'], voices: ['malum', 'majhul'], moods: ['raf'],
-    forms: ['I', 'VIII'], types: ['salim'],
-  });
-  const cardOf = (root, formId) => {
-    const spec = { root, formId, tense: 'madi', voice: 'malum', mood: null };
-    return parseQuestion({ ...past, draw: () => ({ spec, slot: '3ms', word: conjugateSpec(spec, '3ms') }) },
-      relevance(past).live);
-  };
-  const intazara = cardOf(byRoot('نظر'), 'VIII');
-  const katabaFormI = cardOf(kataba, 'I');
-  const kasraTip = TIPS.find((t) => t.id === 'forms-vii-to-x-past-opens-on-a-kasra');
-  check(intazara.prompt.text === 'اِنْتَظَرَ' && rowTips(intazara, 'voice', ['majhul']) === 'forms-vii-to-x-past-opens-on-a-kasra'
-    && kasraTip.category === 'voice' && kasraTip.ar === 'اِكْتَتَبَ · اُكْتُتِبَ'
-    && kasraTip.en === 'In Forms VII–X the first vowel decides: a maʿlūm māḍī opens on a kasra, its majhūl on a ḍamma.',
-  'اِنْتَظَرَ (Form VIII) answered majhūl gets the Forms VII–X tip, not the fatḥa one');
-  check(katabaFormI.prompt.text === 'كَتَبَ' && rowTips(katabaFormI, 'voice', ['majhul']) === 'malum-madi-opens-on-a-fatha',
-    'كَتَبَ (Form I) answered majhūl still gets the fatḥa tip');
-}
-
-// The two past tips keep to words whose voices carry the marks they name. A Form
-// I hollow word gets its own tip where its voices are spelled apart, a merged
-// doubled cell gets its own, and a defective plural gets neither.
-{
-  const past = poolOf({
-    quizType: 'identify', tenses: ['madi'], voices: ['malum', 'majhul'], moods: ['raf'], forms: ['I'],
-    types: ['salim', 'ajwaf_waw', 'ajwaf_ya', 'mudaaf', 'naqis_ya'],
-  });
-  const cardOf = (letters, voice, slot) => {
-    const spec = { root: byRoot(letters), formId: 'I', tense: 'madi', voice, mood: null };
-    return parseQuestion({ ...past, draw: () => ({ spec, slot, word: conjugateSpec(spec, slot) }) },
-      relevance(past).live);
-  };
-  const tipOf = (id) => TIPS.find((t) => t.id === id);
-  const hollowTip = tipOf('hollow-past-first-vowel-decides');
-  const doubledTip = tipOf('doubled-past-damma-is-the-one-sign');
-  check(hollowTip.category === 'voice' && hollowTip.ar === 'قَالَ · قِيلَ'
-    && hollowTip.en === 'In a hollow verb the first vowel decides: the majhūl opens on a kasra, the maʿlūm on a fatḥa or a ḍamma.'
-    && doubledTip.category === 'voice' && doubledTip.ar === 'مَدَّ · مُدَّ'
-    && doubledTip.en === "In a doubled verb the kasra hides in the shadda, so the ḍamma on the first letter is the majhūl's one sign.",
-  'the hollow and doubled past tips are voice tips, in the owner\'s words');
-  const zurti = cardOf('زور', 'malum', '2fs');
-  const zirti = cardOf('زور', 'majhul', '2fs');
-  check(zurti.prompt.text === 'زُرْتِ' && zirti.prompt.text === 'زِرْتِ'
-    && rowTips(zurti, 'voice', ['majhul']) === 'hollow-past-first-vowel-decides'
-    && rowTips(zirti, 'voice', ['malum']) === 'hollow-past-first-vowel-decides',
-  'زُرْتِ · زِرْتِ answered the wrong way round get the hollow tip, not the ḍamma-and-kasra ones');
-  const bita = cardOf('بيع', 'malum', '2ms');
-  check(bita.prompt.text === 'بِعْتَ' && rowTips(bita, 'voice', ['majhul']) === 'voice-collapses-in-writing',
-    'بِعْتَ, spelled alike in both voices, gets the collapse tip and not the hollow one');
-  const habba = cardOf('حبب', 'malum', '3ms');
-  const hubba = cardOf('حبب', 'majhul', '3ms');
-  const hubibtu = cardOf('حبب', 'majhul', '1s');
-  check(habba.prompt.text === 'حَبَّ' && hubba.prompt.text === 'حُبَّ'
-    && rowTips(habba, 'voice', ['majhul']) === 'doubled-past-damma-is-the-one-sign'
-    && rowTips(hubba, 'voice', ['malum']) === 'doubled-past-damma-is-the-one-sign'
-    && hubibtu.prompt.text === 'حُبِبْتُ' && rowTips(hubibtu, 'voice', ['malum']) === 'majhul-madi-first-and-last',
-  'حَبَّ · حُبَّ get the doubled tip; حُبِبْتُ, unfolded, keeps the majhūl past\'s tip');
-  const kutiba = cardOf('كتب', 'majhul', '3ms');
-  check(kutiba.prompt.text === 'كُتِبَ' && rowTips(kutiba, 'voice', ['malum']) === 'majhul-madi-first-and-last',
-    'كُتِبَ answered maʿlūm still gets the majhūl past\'s tip');
-  const rumu = cardOf('رمي', 'majhul', '3mp');
-  check(rumu.prompt.text === 'رُمُوا' && rowTips(rumu, 'voice', ['malum']) === ''
-    && rowTips(cardOf('رمي', 'malum', '3mp'), 'voice', ['majhul']) === '',
-  'رُمُوا · رَمَوْا, a defective plural, get no past voice tip either way round');
-}
-
-// Over every past cell with both voices, every verb type, pastVoiceSigns() says
-// what the two spellings carry. A sound word's maʿlūm opens on a fatḥa (Forms
-// I–VI) or a kasra (VII–X) and its majhūl on a ḍamma, with a kasra after; a
-// hollow word's majhūl opens on a kasra and, spelled apart, its maʿlūm on a
-// fatḥa or a ḍamma; a Forms I–VI merged doubled cell opens fatḥa · ḍamma with no
-// kasra; every other class lacks one of the sound marks. The kasra test is a
-// kasra on any letter after the first.
-{
-  const MARK = /[ً-ْٰ]/;
-  const letterGroups = (w) => [...w].reduce((out, ch) => {
-    if (MARK.test(ch) && out.length) out[out.length - 1] += ch; else out.push(ch);
-    return out;
-  }, []);
-  const firstVowel = (w) => {
-    const first = letterGroups(w)[0];
-    if (first.startsWith('آ') || first.includes('َ')) return 'a';
-    if (first.includes('ُ')) return 'u';
-    return first.includes('ِ') ? 'i' : '-';
-  };
-  const kasraAfterFirst = (w) => letterGroups(w).slice(1).some((g) => g.includes('ِ'));
-  const fathaForms = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-  const allTypes = new Set(availableTypes({ mahmuz: true, lafif: true }));
-  let checked = 0;
-  const wrong = [];
-  for (const root of LEXICON.filter((r) => allTypes.has(r.type))) {
-    for (const formId of Object.keys(root.forms ?? {})) {
-      for (const slot of slotsForTense('madi')) {
-        const spec = (voice) => ({ root, formId, tense: 'madi', voice, mood: null });
-        const malum = conjugateSpec(spec('malum'), slot);
-        const majhul = conjugateSpec(spec('majhul'), slot);
-        if (!malum || !majhul) continue;
-        checked++;
-        const signs = pastVoiceSigns({ verbType: root.type, formId, tense: 'madi', slot });
-        const soundMarks = firstVowel(malum) === (fathaForms.includes(formId) ? 'a' : 'i')
-          && firstVowel(majhul) === 'u' && kasraAfterFirst(majhul);
-        const holds = {
-          dammaFirstKasraBeforeLast: soundMarks,
-          hollowFirstVowel: !soundMarks && firstVowel(majhul) === 'i'
-            && (malum === majhul || ['a', 'u'].includes(firstVowel(malum))),
-          doubledKasraInShadda: !soundMarks && firstVowel(majhul) === 'u' && !kasraAfterFirst(majhul)
-            && (!fathaForms.includes(formId) || firstVowel(malum) === 'a'),
-          defectivePluralNoKasra: !soundMarks,
-        }[signs];
-        if (!holds) wrong.push(`${root.root.join('')} ${formId} ${slot} ${signs}: ${malum} · ${majhul}`);
-      }
-    }
-  }
-  check(checked > 4000 && wrong.length === 0,
-    `every past word's voice signs match its spellings — ${wrong.length} of ${checked} differ: ${wrong.slice(0, 3).join(' | ')}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -2793,32 +2389,6 @@ const rowTips = (q, axis, picks) => {
   check(written.every((r) => r.rootKey === q.identity.rootKey && r.quizType === 'identify'),
     'and every row still carries the identity columns the dashboard groups by');
   deleteAll();
-}
-
-// A tip is about the confusion, not the word: the SAME question answered two
-// different wrong ways should be able to produce different advice. This is the
-// property that separates A3 from a per-category lookup table.
-{
-  const pool = wordPool(quizPlan({
-    quizType: 'identify', tenses: ['mudari'], voices: ['malum', 'majhul'], moods: ['raf'],
-    forms: ['I'], types: ['salim'], count: 10,
-  }), PLAYABLE);
-  let differed = false;
-  let n = 0;
-  for (const q of questionStream(pool)) {
-    if (++n > 200 || differed) break;
-    const row = q.response.axes.find((r) => r.axis === 'doer');
-    if (!row || row.options.length < 3) continue;
-    const right = Object.fromEntries(q.response.axes.map((r) => [r.axis, [...r.correct]]));
-    const wrongs = row.options.map((o) => o.valueKey).filter((k) => !row.correct.includes(k));
-    const sets = wrongs.map((k) => {
-      const a = grade(q, { ...right, doer: [k] });
-      return tipsFor(q, a.parts.find((p) => p.axis === 'doer')).map((t) => t.id).join();
-    });
-    if (new Set(sets).size > 1) differed = true;
-  }
-  check(differed,
-    'one question answered two different wrong ways can yield different tips');
 }
 
 // Results' vocabulary is keyed on the root and the word as shown, so each

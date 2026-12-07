@@ -9,7 +9,7 @@ struct QuizComponentsBenchTests {
     @Test func thePageNamesArePinned() {
         #expect(QuizComponentsBench.Page.allCases.map(\.rawValue) == [
             "quiz-bar", "quiz-prompt-derived", "quiz-prompt-spec", "quiz-prompt-meaning",
-            "quiz-sheet", "quiz-sheet-typed", "quiz-sheet-right",
+            "quiz-sheet", "quiz-sheet-typed", "quiz-sheet-right", "quiz-sheet-tips",
             "quiz-grid", "quiz-grid-left", "quiz-grid-off", "quiz-grid-command", "quiz-peek",
         ])
     }

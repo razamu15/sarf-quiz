@@ -1,6 +1,6 @@
 // Tables — search the lexicon, pick the chart by attribute, view all 14 rows.
 //
-// Search matches root letters and English gloss only, not conjugated forms: a
+// Search matches root letters and English meanings only, not conjugated forms: a
 // reverse index over every generated word was considered and deferred
 // (product-spec D-43).
 
@@ -11,13 +11,16 @@ import { PRONOUNS, FORM_NAMES, TENSE_LABELS, VOICE_LABELS, MOOD_LABELS } from '.
 import { LEXICON } from '../lexicon/lexicon-service.js';
 import { fullTable, citation } from '../conjugation/conjugation-service.js';
 
+/** Every meaning of a form on one line, in order: 'to copy; to subscribe'. Used by: resultList. */
+const meaningsLine = (form) => form.meanings.join('; ');
+
 const matchingRoots = (query) => {
   const q = query.trim().toLowerCase();
   if (!q) return LEXICON;
   return LEXICON.filter((r) => {
     const letters = r.root.join('');
-    const glosses = Object.values(r.forms).map((f) => f.gloss.toLowerCase()).join(' ');
-    return letters.includes(q) || r.root.join(' ').includes(q) || glosses.includes(q);
+    const meanings = Object.values(r.forms).flatMap((f) => f.meanings).map((m) => m.toLowerCase());
+    return letters.includes(q) || r.root.join(' ').includes(q) || meanings.some((m) => m.includes(q));
   });
 };
 
@@ -126,9 +129,10 @@ function resultList(rerender) {
   const hits = matchingRoots(state.search);
   for (const r of hits.slice(0, 8)) {
     const key = r.root.join('');
-    const gloss = Object.values(r.forms)[0]?.gloss ?? '';
+    const firstForm = Object.values(r.forms)[0];
+    const meanings = firstForm ? meaningsLine(firstForm) : '';
     const row = el(`<button class="result ${state.tables.rootKey === key ? 'on' : ''}">
-      <span><span class="ar">${r.root.join(' ')}</span></span><small>${gloss}</small></button>`);
+      <span><span class="ar">${r.root.join(' ')}</span></span><small>${meanings}</small></button>`);
     row.onclick = () => { state.tables.rootKey = key; state.tables.formId = null; rerender(); };
     list.append(row);
   }

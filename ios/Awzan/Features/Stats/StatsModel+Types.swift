@@ -9,7 +9,7 @@ extension StatsModel {
     ///
     ///     loading     Reading your history…
     ///     noHistory   No quizzes yet
-    ///     read        the tiles, the trend, the weak spots, the bars and the mistakes
+    ///     read        the tiles, the mistakes, the map and the pronoun chart
     ///     failed      Your history couldn't be read.
     ///
     /// Used by: StatsModel.load, StatsSegment.
@@ -47,7 +47,7 @@ extension StatsModel {
     /// What a tap on Drill these now came to. Only the keyboard needs the screen to
     /// act: the cover going up, and the button saying why it is off, show themselves.
     ///
-    ///     voice · VII, Parse the word        showedItself
+    ///     voice · VII, Break down the word   showedItself
     ///     produce · II, no Arabic keyboard   needsArabicKeyboard
     ///
     /// Used by: StatsModel.drillTheWorstSpot(installedKeyboardLanguages:), the Stats
@@ -59,52 +59,13 @@ extension StatsModel {
         case showedItself
     }
 
-    /// A chart of accuracy per day and what a screen reader says for it, or the
-    /// words that stand in for a chart with no point.
+    /// One of the most common mistakes, worded as its card.
     ///
-    ///     chart    30 days, 12 with answers   "Accuracy on 12 of the last 30 days, from 52% to 91%"
-    ///     empty    No answers in the last 30 days.
+    ///     voice picked {malum} wanted {majhul}   VOICE  maʿrūf → majhūl  14×
     ///
-    /// Used by: Figures.trendPanel, the trend section.
-    enum TrendPanel: Equatable {
-        case chart(days: [TrendDay], summary: String)
-        case empty(String)
-    }
-
-    /// Bars of quizzes per week and what a screen reader says for them, or the
-    /// words that stand in for weeks with no quiz.
-    ///
-    /// Used by: Figures.weekPanel, the trend section.
-    enum WeekPanel: Equatable {
-        case bars(weeks: [WeekCount], summary: String)
-        case empty(String)
-    }
-
-    /// One group of bars under the breakdown, worded: its heading, its bars, and
-    /// a line when some answers were left out of it.
-    ///
-    ///     By form   I 86% · II 72% · VII 48%   "3 answers from an older version aren't shown."
-    ///
-    /// Used by: Figures.barGroups(in:), the breakdown section.
-    struct BarGroup: Equatable, Identifiable {
-        let id: BreakdownDimension
-        let heading: String
-        /// Top to bottom. Empty when only `emptyLine` is said.
-        let bars: [AccuracyBar]
-        /// Why no bar is drawn, when none is.
-        let emptyLine: String?
-        /// How many answers were left out for holding a value this version doesn't know.
-        let unknownValueLine: String?
-    }
-
-    /// One of the most common mistakes, worded: its sentence and how often.
-    ///
-    ///     Voice: picked maʿrūf, was majhūl   9×
-    ///
-    /// Used by: Figures.mistakeLines, the mistakes section.
-    struct MistakeLine: Equatable, Identifiable {
+    /// Used by: Figures.mistakeCards, the mistakes section.
+    struct MistakeCardEntry: Equatable, Identifiable {
         let id: ConfusionPair
-        let phrases: [SaidPhrase]
-        let count: String
+        let content: MistakeCard.Content
     }
 }

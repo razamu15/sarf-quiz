@@ -10,7 +10,8 @@
 /// default.
 ///
 /// Used by: Root.forms, the engines (bab, faaDrops, masdar, isTransitive), the
-/// meaning builder (gloss, english), the Tables search (gloss).
+/// meaning builder and the question makers (quizMeaning, english), Tables
+/// (meanings).
 public struct RootForm: Hashable, Sendable, Decodable {
     /// Form I only: which of the six patterns the verb follows. Nil for II–X.
     public let bab: Bab?
@@ -28,38 +29,58 @@ public struct RootForm: Hashable, Sendable, Decodable {
     /// not stated.
     public let faaDrops: Bool?
 
-    /// The meaning, for example "to write".
-    public let gloss: String
+    /// Every English meaning of the form, in order: ["to copy", "to subscribe"].
+    /// The first is the one the quiz asks. A form read from roots.json has at
+    /// least one; only a form made up in code has none.
+    public let meanings: [String]
 
-    /// The English verb parts, used to build meanings from the gloss. Nil for
-    /// "to be ..." glosses. (`en` in roots.json.)
+    /// The meaning the quiz asks: the first of `meanings`, "to write".
+    /// Stops the app on a form made up in code, which has no meaning to show.
+    ///
+    /// Used by: EnglishVerb (every reading), the parse, write-the-word and
+    /// derived-noun question makers (the line under the word on the card).
+    public var quizMeaning: String {
+        guard let first = meanings.first else {
+            preconditionFailure("a form made up in code has no meaning; only a lexicon form can be shown")
+        }
+        return first
+    }
+
+    /// The English verb parts of the first meaning, used to build readings. Nil
+    /// for "to be ..." meanings. (`en` in roots.json.)
     public let english: EnglishForms?
 
     /// For forms built in code (the reference root, the made-up root of
     /// `ConjugationService.root(_:asIfInForm:)`, test roots).
-    init(bab: Bab?, isTransitive: Bool, masdar: String?, faaDrops: Bool?, gloss: String, english: EnglishForms?) {
+    init(bab: Bab?, isTransitive: Bool, masdar: String?, faaDrops: Bool?, meanings: [String], english: EnglishForms?) {
         self.bab = bab
         self.isTransitive = isTransitive
         self.masdar = masdar
         self.faaDrops = faaDrops
-        self.gloss = gloss
+        self.meanings = meanings
         self.english = english
     }
 
     private enum CodingKeys: String, CodingKey {
-        case bab, masdar, faaDrops, gloss
+        case bab, masdar, faaDrops, meanings
         case isTransitive = "trans"
         case english = "en"
     }
 
-    /// `trans` and `gloss` must be present; the rest may be missing.
+    /// `trans` and `meanings` must be present, and `meanings` must hold at least
+    /// one meaning that isn't blank; the rest may be missing.
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         bab = try container.decodeIfPresent(Bab.self, forKey: .bab)
         isTransitive = try container.decode(Bool.self, forKey: .isTransitive)
         masdar = try container.decodeIfPresent(String.self, forKey: .masdar)
         faaDrops = try container.decodeIfPresent(Bool.self, forKey: .faaDrops)
-        gloss = try container.decode(String.self, forKey: .gloss)
+        meanings = try container.decode([String].self, forKey: .meanings)
+        if meanings.isEmpty || meanings.contains(where: { $0.allSatisfy(\.isWhitespace) }) {
+            throw DecodingError.dataCorruptedError(
+                forKey: .meanings, in: container,
+                debugDescription: "a form needs at least one meaning, and none blank: \(meanings)")
+        }
         english = try container.decodeIfPresent(EnglishForms.self, forKey: .english)
     }
 }

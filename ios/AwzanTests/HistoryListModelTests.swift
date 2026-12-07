@@ -53,7 +53,7 @@ struct HistoryListModelTests {
         #expect(days.map(\.heading) == ["Today", "Yesterday"])
         #expect(days.map { $0.rows.map(\.title) } == [["Endless", "Sound verbs"], ["Custom setup"]])
         #expect(days.map { $0.rows.map(\.subtitle) }
-                == [["09:05 · Parse the word", "00:30 · Parse the word"], ["23:30 · Parse the word"]])
+                == [["09:05 · Break down the word", "00:30 · Break down the word"], ["23:30 · Break down the word"]])
         guard case .sessions(_, let olderSessions) = model.content else { return }
         #expect(olderSessions == .endOfHistory)
     }

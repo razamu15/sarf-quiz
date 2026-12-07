@@ -1,0 +1,5410 @@
+{
+ "مدد": {
+  "I": {
+   "en": {
+    "past": "extended",
+    "pp": "extended",
+    "pres3": "extends",
+    "ing": "extending"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "extended",
+    "pp": "extended",
+    "pres3": "extends",
+    "ing": "extending"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "delayed",
+    "pp": "delayed",
+    "pres3": "delays",
+    "ing": "delaying"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "helped",
+    "pp": "helped",
+    "pres3": "helps",
+    "ing": "helping"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "took",
+    "pp": "taken",
+    "pres3": "takes",
+    "ing": "taking"
+   }
+  }
+ },
+ "ردد": {
+  "I": {
+   "en": {
+    "past": "sent back",
+    "pp": "sent back",
+    "pres3": "sends back",
+    "ing": "sending back"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "kept away",
+    "pp": "kept away",
+    "pres3": "keeps away",
+    "ing": "keeping away"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "withdrew",
+    "pres3": "withdraws",
+    "ing": "withdrawing"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "reclaimed",
+    "pp": "reclaimed",
+    "pres3": "reclaims",
+    "ing": "reclaiming"
+   }
+  }
+ },
+ "حبب": {
+  "II": {
+   "en": {
+    "past": "produced seed",
+    "pp": "produced seed",
+    "pres3": "produces seed",
+    "ing": "producing seed"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "produced seed",
+    "pres3": "produces seed",
+    "ing": "producing seed"
+   }
+  }
+ },
+ "ظلل": {
+  "I": {
+   "en": {
+    "past": "was",
+    "pres3": "is",
+    "ing": "being"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "shaded",
+    "pp": "shaded",
+    "pres3": "shades",
+    "ing": "shading"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "shaded",
+    "pp": "shaded",
+    "pres3": "shades",
+    "ing": "shading"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "مرر": {
+  "II": {
+   "en": {
+    "past": "made bitter",
+    "pp": "made bitter",
+    "pres3": "makes bitter",
+    "ing": "making bitter"
+   }
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "fought",
+    "pres3": "fights",
+    "ing": "fighting"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "thought bitter",
+    "pp": "thought bitter",
+    "pres3": "thinks bitter",
+    "ing": "thinking bitter"
+   }
+  }
+ },
+ "عفف": {
+  "I": {
+   "en": {
+    "past": "refrained",
+    "pres3": "refrains",
+    "ing": "refraining"
+   }
+  }
+ },
+ "قدد": {
+  "II": {
+   "en": {
+    "past": "cut lengthwise",
+    "pp": "cut lengthwise",
+    "pres3": "cuts lengthwise",
+    "ing": "cutting lengthwise"
+   }
+  },
+  "VII": {
+   "en": {
+    "past": "split",
+    "pres3": "splits",
+    "ing": "splitting"
+   }
+  }
+ },
+ "مسس": {
+  "I": {
+   "en": {
+    "past": "felt",
+    "pp": "felt",
+    "pres3": "feels",
+    "ing": "feeling"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "touched",
+    "pp": "touched",
+    "pres3": "touches",
+    "ing": "touching"
+   }
+  }
+ },
+ "ضلل": {
+  "I": {
+   "en": {
+    "past": "lost one’s way",
+    "pres3": "loses one’s way",
+    "ing": "losing one’s way"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "misled",
+    "pp": "misled",
+    "pres3": "misleads",
+    "ing": "misleading"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "misled",
+    "pp": "misled",
+    "pres3": "misleads",
+    "ing": "misleading"
+   }
+  }
+ },
+ "شكك": {
+  "I": {
+   "en": {
+    "past": "pierced",
+    "pp": "pierced",
+    "pres3": "pierces",
+    "ing": "piercing"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "made doubt",
+    "pp": "made to doubt",
+    "pres3": "makes doubt",
+    "ing": "making doubt"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "doubted",
+    "pres3": "doubts",
+    "ing": "doubting"
+   }
+  }
+ },
+ "حجج": {
+  "I": {
+   "en": {
+    "past": "overcame",
+    "pp": "overcome",
+    "pres3": "overcomes",
+    "ing": "overcoming"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "disputed",
+    "pp": "disputed",
+    "pres3": "disputes",
+    "ing": "disputing"
+   }
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "argued against each other",
+    "pres3": "argues against each other",
+    "ing": "arguing against each other"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "advanced as an argument",
+    "pres3": "advances as an argument",
+    "ing": "advancing as an argument"
+   }
+  }
+ },
+ "سرر": {
+  "I": {
+   "en": {
+    "past": "made happy",
+    "pp": "made happy",
+    "pres3": "makes happy",
+    "ing": "making happy"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "made happy",
+    "pp": "made happy",
+    "pres3": "makes happy",
+    "ing": "making happy"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "confided a secret",
+    "pp": "confided a secret",
+    "pres3": "confides a secret",
+    "ing": "confiding a secret"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "made happy",
+    "pp": "made happy",
+    "pres3": "makes happy",
+    "ing": "making happy"
+   }
+  },
+  "V": {
+   "trans": true,
+   "en": {
+    "past": "took as concubine",
+    "pp": "taken as concubine",
+    "pres3": "takes as concubine",
+    "ing": "taking as concubine"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "tried to hide",
+    "pres3": "tries to hide",
+    "ing": "trying to hide"
+   }
+  }
+ },
+ "ظنن": {
+  "I": {
+   "en": {
+    "past": "thought",
+    "pp": "thought",
+    "pres3": "thinks",
+    "ing": "thinking"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "suspected",
+    "pp": "suspected",
+    "pres3": "suspects",
+    "ing": "suspecting"
+   }
+  },
+  "V": {
+   "trans": true,
+   "en": {
+    "past": "surmised",
+    "pp": "surmised",
+    "pres3": "surmises",
+    "ing": "surmising"
+   }
+  }
+ },
+ "عدد": {
+  "II": {
+   "en": {
+    "past": "counted off",
+    "pp": "counted off",
+    "pres3": "counts off",
+    "ing": "counting off"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "regarded",
+    "pp": "regarded",
+    "pres3": "regards",
+    "ing": "regarding"
+   }
+  }
+ },
+ "شدد": {
+  "II": {
+   "en": {
+    "past": "strengthened",
+    "pp": "strengthened",
+    "pres3": "strengthens",
+    "ing": "strengthening"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "argued",
+    "pp": "argued",
+    "pres3": "argues",
+    "ing": "arguing"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "argued with one another",
+    "pres3": "argues with one another",
+    "ing": "arguing with one another"
+   }
+  }
+ },
+ "حلل": {
+  "I": {
+   "en": {
+    "past": "untied",
+    "pp": "untied",
+    "pres3": "unties",
+    "ing": "untying"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "dissolved",
+    "pp": "dissolved",
+    "pres3": "dissolves",
+    "ing": "dissolving"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "discharged",
+    "pp": "discharged",
+    "pres3": "discharges",
+    "ing": "discharging"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "dissolved",
+    "pres3": "dissolves",
+    "ing": "dissolving"
+   }
+  },
+  "VII": {
+   "trans": false
+  },
+  "VIII": {
+   "en": {
+    "past": "settled down",
+    "pres3": "settles down",
+    "ing": "settling down"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "regarded as permissible or lawful",
+    "pp": "regarded as permissible or lawful",
+    "pres3": "regards as permissible or lawful",
+    "ing": "regarding as permissible or lawful"
+   }
+  }
+ },
+ "تمم": {
+  "IV": {
+   "en": {
+    "past": "completed",
+    "pp": "completed",
+    "pres3": "completes",
+    "ing": "completing"
+   }
+  },
+  "X": {
+   "trans": false
+  }
+ },
+ "صحح": {
+  "II": {
+   "en": {
+    "past": "restored",
+    "pp": "restored",
+    "pres3": "restores",
+    "ing": "restoring"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "underwent correction",
+    "pres3": "undergoes correction",
+    "ing": "undergoing correction"
+   }
+  },
+  "X": {
+   "trans": false,
+   "en": {
+    "past": "regained health",
+    "pres3": "regains health",
+    "ing": "regaining health"
+   }
+  }
+ },
+ "خصص": {
+  "I": {
+   "en": {
+    "past": "distinguished",
+    "pp": "distinguished",
+    "pres3": "distinguishes",
+    "ing": "distinguishing"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "specified",
+    "pp": "specified",
+    "pres3": "specifies",
+    "ing": "specifying"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "specialized",
+    "pres3": "specializes",
+    "ing": "specializing"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "distinguished",
+    "pp": "distinguished",
+    "pres3": "distinguishes",
+    "ing": "distinguishing"
+   }
+  }
+ },
+ "فرر": {
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "opened up or parted",
+    "pres3": "opens up or parts",
+    "ing": "opening up or parting"
+   }
+  }
+ },
+ "حقق": {
+  "II": {
+   "en": {
+    "past": "made something come true",
+    "pp": "made something come true",
+    "pres3": "makes something come true",
+    "ing": "making something come true"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "contended for a right",
+    "pp": "contended for a right",
+    "pres3": "contends for a right",
+    "ing": "contending for a right"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "told the truth",
+    "pp": "told the truth",
+    "pres3": "tells the truth",
+    "ing": "telling the truth"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "proved true",
+    "pp": "proven true",
+    "pres3": "proves true",
+    "ing": "proving true"
+   }
+  }
+ },
+ "جدد": {
+  "IV": {
+   "en": {
+    "past": "strove",
+    "pres3": "strives",
+    "ing": "striving"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "became new",
+    "pres3": "becomes new",
+    "ing": "becoming new"
+   }
+  }
+ },
+ "حسس": {
+  "I": {
+   "en": {
+    "past": "curried",
+    "pp": "curried",
+    "pres3": "curries",
+    "ing": "currying"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "groped",
+    "pres3": "gropes",
+    "ing": "groping"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "perceived",
+    "pp": "perceived",
+    "pres3": "perceives",
+    "ing": "perceiving"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "groped",
+    "pp": "groped",
+    "pres3": "gropes",
+    "ing": "groping"
+   }
+  }
+ },
+ "عزز": {
+  "II": {
+   "en": {
+    "past": "made strong",
+    "pp": "made strong",
+    "pres3": "makes strong",
+    "ing": "making strong"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "made strong",
+    "pp": "made strong",
+    "pres3": "makes strong",
+    "ing": "making strong"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "felt strong or powerful",
+    "pres3": "feels strong or powerful",
+    "ing": "feeling strong or powerful"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "overwhelmed",
+    "pp": "overwhelmed",
+    "pres3": "overwhelms",
+    "ing": "overwhelming"
+   }
+  }
+ },
+ "همم": {
+  "I": {
+   "en": {
+    "past": "disquieted",
+    "pp": "disquieted",
+    "pres3": "disquiets",
+    "ing": "disquieting"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "grieved",
+    "pp": "grieved",
+    "pres3": "grieves",
+    "ing": "grieving"
+   }
+  }
+ },
+ "ضمم": {
+  "I": {
+   "en": {
+    "past": "brought together",
+    "pp": "brought together",
+    "pres3": "brings together",
+    "ing": "bringing together"
+   }
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "united",
+    "pres3": "unites",
+    "ing": "uniting"
+   }
+  },
+  "VII": {
+   "en": {
+    "past": "closed",
+    "pres3": "closes",
+    "ing": "closing"
+   }
+  }
+ },
+ "كفف": {
+  "I": {
+   "en": {
+    "past": "bordered",
+    "pp": "bordered",
+    "pres3": "borders",
+    "ing": "bordering"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "hemmed",
+    "pp": "hemmed",
+    "pres3": "hems",
+    "ing": "hemming"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "begged",
+    "pres3": "begs",
+    "ing": "begging"
+   }
+  },
+  "VII": {
+   "en": {
+    "past": "desisted",
+    "pres3": "desists",
+    "ing": "desisting"
+   }
+  },
+  "X": {
+   "trans": false,
+   "en": {
+    "past": "held out the hand with an imploring gesture",
+    "pres3": "holds out the hand with an imploring gesture",
+    "ing": "holding out the hand with an imploring gesture"
+   }
+  }
+ },
+ "بثث": {
+  "I": {
+   "en": {
+    "past": "spread",
+    "pp": "spread",
+    "pres3": "spreads",
+    "ing": "spreading"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "let in on a secret",
+    "pp": "let in on a secret",
+    "pres3": "lets in on a secret",
+    "ing": "letting in on a secret"
+   }
+  }
+ },
+ "دسس": {
+  "I": {
+   "en": {
+    "past": "put",
+    "pp": "put",
+    "pres3": "puts",
+    "ing": "putting"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "put in",
+    "pp": "put in",
+    "pres3": "puts in",
+    "ing": "putting in"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "engaged",
+    "pres3": "engages",
+    "ing": "engaging"
+   }
+  },
+  "VII": {
+   "en": {
+    "past": "slipped",
+    "pres3": "slips",
+    "ing": "slipping"
+   }
+  }
+ },
+ "شقق": {
+  "I": {
+   "en": {
+    "past": "split",
+    "pp": "split",
+    "pres3": "splits",
+    "ing": "splitting"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "split",
+    "pp": "split",
+    "pres3": "splits",
+    "ing": "splitting"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "حمم": {
+  "I": {
+   "masdar": "حَمّ",
+   "en": {
+    "past": "heated",
+    "pp": "heated",
+    "pres3": "heats",
+    "ing": "heating"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "heated",
+    "pp": "heated",
+    "pres3": "heats",
+    "ing": "heating"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "heated",
+    "pp": "heated",
+    "pres3": "heats",
+    "ing": "heating"
+   }
+  },
+  "X": {
+   "trans": false,
+   "en": {
+    "past": "bathed",
+    "pres3": "bathes",
+    "ing": "bathing"
+   }
+  }
+ },
+ "رنن": {
+  "I": {
+   "trans": false,
+   "masdar": "رَنِين",
+   "en": {
+    "past": "cried",
+    "pres3": "cries",
+    "ing": "crying"
+   }
+  }
+ },
+ "عبب": {
+  "I": {
+   "masdar": "عَبّ",
+   "en": {
+    "past": "drank in large draughts",
+    "pp": "drunk in large draughts",
+    "pres3": "drinks in large draughts",
+    "ing": "drinking in large draughts"
+   }
+  }
+ },
+ "زنن": {
+  "I": {
+   "trans": false,
+   "masdar": "زَنّ",
+   "en": {
+    "past": "buzzed",
+    "pres3": "buzzes",
+    "ing": "buzzing"
+   }
+  }
+ },
+ "شلل": {
+  "I": {
+   "trans": false,
+   "masdar": "شَلّ",
+   "en": {
+    "past": "dried up",
+    "pres3": "dries up",
+    "ing": "drying up"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "caused to wither",
+    "pp": "caused to wither",
+    "pres3": "causes to wither",
+    "ing": "causing to wither"
+   }
+  },
+  "VII": {
+   "trans": false
+  }
+ },
+ "طلل": {
+  "I": {
+   "masdar": "طَلّ",
+   "en": {
+    "past": "besprayed",
+    "pp": "besprayed",
+    "pres3": "besprays",
+    "ing": "bespraying"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "looked down",
+    "pres3": "looks down",
+    "ing": "looking down"
+   }
+  }
+ },
+ "قزز": {
+  "I": {
+   "trans": false,
+   "en": {
+    "past": "loathed",
+    "pres3": "loathes",
+    "ing": "loathing"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "vitrified",
+    "pp": "vitrified",
+    "pres3": "vitrifies",
+    "ing": "vitrifying"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "felt disgust",
+    "pres3": "feels disgust",
+    "ing": "feeling disgust"
+   }
+  }
+ },
+ "دلل": {
+  "I": {
+   "masdar": "دَلَالَة",
+   "en": {
+    "past": "showed",
+    "pp": "shown",
+    "pres3": "shows",
+    "ing": "showing"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "proved",
+    "pp": "proven",
+    "pres3": "proves",
+    "ing": "proving"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "made free",
+    "pres3": "makes free",
+    "ing": "making free"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "X": {
+   "trans": false,
+   "en": {
+    "past": "asked to be shown",
+    "pres3": "asks to be shown",
+    "ing": "asking to be shown"
+   }
+  }
+ },
+ "كزز": {
+  "I": {
+   "trans": false,
+   "masdar": "كَزَازَة",
+   "en": {
+    "past": "became dry and tough",
+    "pres3": "becomes dry and tough",
+    "ing": "becoming dry and tough"
+   }
+  }
+ },
+ "غبب": {
+  "I": {
+   "masdar": "غِبّ",
+   "en": {
+    "past": "attacked every other day",
+    "pp": "attacked every other day",
+    "pres3": "attacks every other day",
+    "ing": "attacking every other day"
+   },
+   "bab": "ai"
+  }
+ },
+ "قضض": {
+  "I": {
+   "masdar": "قَضّ",
+   "en": {
+    "past": "pierced",
+    "pp": "pierced",
+    "pres3": "pierces",
+    "ing": "piercing"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "swooped down",
+    "pres3": "swoops down",
+    "ing": "swooping down"
+   }
+  }
+ },
+ "زقق": {
+  "I": {
+   "masdar": "زَقّ",
+   "en": {
+    "past": "fed",
+    "pp": "fed",
+    "pres3": "feeds",
+    "ing": "feeding"
+   }
+  }
+ },
+ "حشش": {
+  "I": {
+   "masdar": "حَشّ",
+   "en": {
+    "past": "mowed",
+    "pp": "mown",
+    "pres3": "mows",
+    "ing": "mowing"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "smoked hashish",
+    "pres3": "smokes hashish",
+    "ing": "smoking hashish"
+   }
+  }
+ },
+ "نمم": {
+  "I": {
+   "masdar": "نَمّ",
+   "en": {
+    "past": "betrayed",
+    "pp": "betrayed",
+    "pres3": "betrays",
+    "ing": "betraying"
+   }
+  }
+ },
+ "تكك": {
+  "I": {
+   "masdar": "تَكّ",
+   "en": {
+    "past": "trampled down",
+    "pp": "trampled down",
+    "pres3": "tramples down",
+    "ing": "trampling down"
+   }
+  }
+ },
+ "لدد": {
+  "I": {
+   "masdar": "لَدّ",
+   "en": {
+    "past": "disputed violently",
+    "pp": "disputed violently",
+    "pres3": "disputes violently",
+    "ing": "disputing violently"
+   }
+  },
+  "II": {
+   "trans": true,
+   "en": {
+    "past": "defamed",
+    "pp": "defamed",
+    "pres3": "defames",
+    "ing": "defaming"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "turned helplessly right and left",
+    "pres3": "turns helplessly right and left",
+    "ing": "turning helplessly right and left"
+   }
+  }
+ },
+ "قتت": {
+  "I": {
+   "masdar": "قَتّ",
+   "en": {
+    "past": "rendered falsely",
+    "pp": "rendered falsely",
+    "pres3": "renders falsely",
+    "ing": "rendering falsely"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "uprooted",
+    "pp": "uprooted",
+    "pres3": "uproots",
+    "ing": "uprooting"
+   }
+  }
+ },
+ "سدد": {
+  "I": {
+   "masdar": "سَدّ",
+   "en": {
+    "past": "plugged up",
+    "pp": "plugged up",
+    "pres3": "plugs up",
+    "ing": "plugging up"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "blocked",
+    "pp": "blocked",
+    "pres3": "blocks",
+    "ing": "blocking"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "hit the right thing",
+    "pres3": "hits the right thing",
+    "ing": "hitting the right thing"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VII": {
+   "trans": false
+  }
+ },
+ "شمم": {
+  "II": {
+   "en": {
+    "past": "gave to smell",
+    "pp": "given to smell",
+    "pres3": "gives to smell",
+    "ing": "giving to smell"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "gave to smell",
+    "pp": "given to smell",
+    "pres3": "gives to smell",
+    "ing": "giving to smell"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "savored the smell of something",
+    "pp": "savored the smell of something",
+    "pres3": "savors the smell of something",
+    "ing": "savoring the smell of something"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "smelled",
+    "pp": "smelled",
+    "pres3": "smells",
+    "ing": "smelling"
+   }
+  }
+ },
+ "قفف": {
+  "I": {
+   "trans": false,
+   "masdar": "قُفُوف"
+  }
+ },
+ "هضض": {
+  "I": {
+   "trans": false,
+   "masdar": "هَضّ",
+   "en": {
+    "past": "walked fast",
+    "pres3": "walks fast",
+    "ing": "walking fast"
+   }
+  }
+ },
+ "شطط": {
+  "I": {
+   "trans": false,
+   "masdar": "شَطَط",
+   "en": {
+    "past": "went to extremes",
+    "pres3": "goes to extremes",
+    "ing": "going to extremes"
+   }
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "went to extremes",
+    "pres3": "goes to extremes",
+    "ing": "going to extremes"
+   }
+  }
+ },
+ "فصص": {
+  "II": {
+   "en": {
+    "past": "removed the outer shell",
+    "pp": "removed the outer shell",
+    "pres3": "removes the outer shell",
+    "ing": "removing the outer shell"
+   }
+  }
+ },
+ "ذرر": {
+  "I": {
+   "masdar": "ذَرّ",
+   "en": {
+    "past": "strewed",
+    "pp": "strewn",
+    "pres3": "strews",
+    "ing": "strewing"
+   }
+  }
+ },
+ "نطط": {
+  "I": {
+   "trans": false,
+   "masdar": "نَطّ",
+   "en": {
+    "past": "sprang",
+    "pres3": "springs",
+    "ing": "springing"
+   }
+  }
+ },
+ "شحح": {
+  "I": {
+   "trans": false,
+   "masdar": "شُحّ",
+   "bab": "au"
+  },
+  "III": {
+   "trans": true,
+   "en": {
+    "past": "stinted",
+    "pp": "stinted",
+    "pres3": "stints",
+    "ing": "stinting"
+   }
+  }
+ },
+ "قشش": {
+  "I": {
+   "masdar": "قَشّ",
+   "en": {
+    "past": "collected",
+    "pp": "collected",
+    "pres3": "collects",
+    "ing": "collecting"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "took of this and that",
+    "pres3": "takes of this and that",
+    "ing": "taking of this and that"
+   }
+  }
+ },
+ "ضرر": {
+  "I": {
+   "masdar": "ضَرّ",
+   "en": {
+    "past": "harmed",
+    "pp": "harmed",
+    "pres3": "harms",
+    "ing": "harming"
+   }
+  },
+  "II": {
+   "trans": true,
+   "en": {
+    "past": "damaged",
+    "pp": "damaged",
+    "pres3": "damages",
+    "ing": "damaging"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VII": {
+   "trans": false
+  },
+  "VIII": {
+   "en": {
+    "past": "forced",
+    "pp": "forced",
+    "pres3": "forces",
+    "ing": "forcing"
+   }
+  }
+ },
+ "شجج": {
+  "I": {
+   "masdar": "شَجّ",
+   "en": {
+    "past": "broke",
+    "pp": "broken",
+    "pres3": "breaks",
+    "ing": "breaking"
+   }
+  }
+ },
+ "بزز": {
+  "I": {
+   "trans": false,
+   "masdar": "بَزّ",
+   "en": {
+    "past": "budded",
+    "pres3": "buds",
+    "ing": "budding"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "took away",
+    "pp": "taken away",
+    "pres3": "takes away",
+    "ing": "taking away"
+   }
+  }
+ },
+ "بدد": {
+  "I": {
+   "trans": true,
+   "masdar": "بُدّ",
+   "en": {
+    "past": "distributed",
+    "pp": "distributed",
+    "pres3": "distributes",
+    "ing": "distributing"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "divided",
+    "pp": "divided",
+    "pres3": "divides",
+    "ing": "dividing"
+   }
+  }
+ },
+ "كظظ": {
+  "I": {
+   "masdar": "كَظّ",
+   "en": {
+    "past": "filled",
+    "pp": "filled",
+    "pres3": "fills",
+    "ing": "filling"
+   }
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "كرر": {
+  "I": {
+   "trans": false,
+   "masdar": "كَرّ",
+   "en": {
+    "past": "turned around and attacked",
+    "pres3": "turns around and attacks",
+    "ing": "turning around and attacking"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "repeated",
+    "pp": "repeated",
+    "pres3": "repeats",
+    "ing": "repeating"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "كحح": {
+  "I": {
+   "trans": false,
+   "masdar": "كَحّ",
+   "en": {
+    "past": "coughed",
+    "pres3": "coughs",
+    "ing": "coughing"
+   }
+  }
+ },
+ "رفف": {
+  "I": {
+   "trans": false,
+   "masdar": "رَفّ",
+   "en": {
+    "past": "gleamed",
+    "pres3": "gleams",
+    "ing": "gleaming"
+   }
+  }
+ },
+ "هزز": {
+  "I": {
+   "masdar": "هَزّ",
+   "en": {
+    "past": "shook",
+    "pp": "shaken",
+    "pres3": "shakes",
+    "ing": "shaking"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "shook",
+    "pp": "shaken",
+    "pres3": "shakes",
+    "ing": "shaking"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "تبب": {
+  "I": {
+   "trans": false,
+   "masdar": "تَبّ",
+   "en": {
+    "past": "perished",
+    "pres3": "perishes",
+    "ing": "perishing"
+   }
+  },
+  "X": {
+   "trans": false,
+   "en": {
+    "past": "stabilized",
+    "pres3": "stabilizes",
+    "ing": "stabilizing"
+   }
+  }
+ },
+ "جزز": {
+  "I": {
+   "masdar": "جَزّ",
+   "en": {
+    "past": "cut off",
+    "pp": "cut off",
+    "pres3": "cuts off",
+    "ing": "cutting off"
+   }
+  }
+ },
+ "درر": {
+  "I": {
+   "trans": false,
+   "masdar": "دَرّ",
+   "en": {
+    "past": "flowed copiously",
+    "pres3": "flows copiously",
+    "ing": "flowing copiously"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "caused to flow",
+    "pp": "caused to flow",
+    "pres3": "causes to flow",
+    "ing": "causing to flow"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "streamed",
+    "pres3": "streams",
+    "ing": "streaming"
+   }
+  }
+ },
+ "فنن": {
+  "II": {
+   "en": {
+    "past": "diversified",
+    "pp": "diversified",
+    "pres3": "diversifies",
+    "ing": "diversifying"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "ذبب": {
+  "I": {
+   "masdar": "ذَبّ",
+   "en": {
+    "past": "drove away",
+    "pp": "driven away",
+    "pres3": "drives away",
+    "ing": "driving away"
+   }
+  }
+ },
+ "هبب": {
+  "I": {
+   "trans": false,
+   "masdar": "هَبّ",
+   "en": {
+    "past": "got in motion",
+    "pres3": "gets in motion",
+    "ing": "getting in motion"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "tore",
+    "pp": "torn",
+    "pres3": "tears",
+    "ing": "tearing"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "woke up",
+    "pp": "woken up",
+    "pres3": "wakes up",
+    "ing": "waking up"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "ربب": {
+  "I": {
+   "masdar": "رَبّ"
+  },
+  "II": {
+   "en": {
+    "past": "raised",
+    "pp": "raised",
+    "pres3": "raises",
+    "ing": "raising"
+   }
+  }
+ },
+ "عمم": {
+  "I": {
+   "trans": false,
+   "masdar": "عُمُوم"
+  },
+  "II": {
+   "en": {
+    "past": "generalized",
+    "pp": "generalized",
+    "pres3": "generalizes",
+    "ing": "generalizing"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "put on or wore a turban",
+    "pres3": "puts on or wears a turban",
+    "ing": "putting on or wearing a turban"
+   }
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "put on or wore a turban",
+    "pres3": "puts on or wears a turban",
+    "ing": "putting on or wearing a turban"
+   }
+  }
+ },
+ "سكك": {
+  "I": {
+   "masdar": "سَكّ",
+   "en": {
+    "past": "looked",
+    "pres3": "looks",
+    "ing": "looking"
+   }
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "رشش": {
+  "I": {
+   "masdar": "رَشّ",
+   "en": {
+    "past": "spattered",
+    "pp": "spattered",
+    "pres3": "spatters",
+    "ing": "spattering"
+   }
+  }
+ },
+ "مطط": {
+  "I": {
+   "masdar": "مَطّ",
+   "en": {
+    "past": "expanded by pulling",
+    "pp": "expanded by pulling",
+    "pres3": "expands by pulling",
+    "ing": "expanding by pulling"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "expanded",
+    "pp": "expanded",
+    "pres3": "expands",
+    "ing": "expanding"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "expanded",
+    "pres3": "expands",
+    "ing": "expanding"
+   }
+  }
+ },
+ "جذذ": {
+  "I": {
+   "masdar": "جَذّ",
+   "en": {
+    "past": "cut off",
+    "pp": "cut off",
+    "pres3": "cuts off",
+    "ing": "cutting off"
+   },
+   "bab": "au"
+  }
+ },
+ "نصص": {
+  "I": {
+   "masdar": "نَصّ",
+   "en": {
+    "past": "fixed",
+    "pp": "fixed",
+    "pres3": "fixes",
+    "ing": "fixing"
+   }
+  }
+ },
+ "صكك": {
+  "I": {
+   "masdar": "صَكّ",
+   "en": {
+    "past": "beat",
+    "pp": "beaten",
+    "pres3": "beats",
+    "ing": "beating"
+   }
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "knocked together",
+    "pres3": "knocks together",
+    "ing": "knocking together"
+   }
+  }
+ },
+ "قسس": {
+  "I": {
+   "masdar": "قَسّ",
+   "en": {
+    "past": "sought",
+    "pp": "sought",
+    "pres3": "seeks",
+    "ing": "seeking"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "sought",
+    "pp": "sought",
+    "pres3": "seeks",
+    "ing": "seeking"
+   }
+  }
+ },
+ "لذذ": {
+  "I": {
+   "trans": false,
+   "masdar": "لَذَاذَة"
+  },
+  "II": {
+   "en": {
+    "past": "pleased",
+    "pp": "pleased",
+    "pres3": "pleases",
+    "ing": "pleasing"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "pleased",
+    "pp": "pleased",
+    "pres3": "pleases",
+    "ing": "pleasing"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "found delicious or pleasant",
+    "pp": "found delicious or pleasant",
+    "pres3": "finds delicious or pleasant",
+    "ing": "finding delicious or pleasant"
+   }
+  }
+ },
+ "خضض": {
+  "I": {
+   "masdar": "خَضّ",
+   "en": {
+    "past": "jolted",
+    "pp": "jolted",
+    "pres3": "jolts",
+    "ing": "jolting"
+   },
+   "bab": "au"
+  }
+ },
+ "سحح": {
+  "I": {
+   "trans": false,
+   "masdar": "سَحّ",
+   "en": {
+    "past": "flowed down",
+    "pres3": "flows down",
+    "ing": "flowing down"
+   }
+  }
+ },
+ "قبب": {
+  "I": {
+   "masdar": "قَبّ",
+   "en": {
+    "past": "chopped off",
+    "pp": "chopped off",
+    "pres3": "chops off",
+    "ing": "chopping off"
+   }
+  }
+ },
+ "كدد": {
+  "I": {
+   "masdar": "كَدّ",
+   "en": {
+    "past": "worked hard",
+    "pres3": "works hard",
+    "ing": "working hard"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "chased away",
+    "pp": "chased away",
+    "pres3": "chases away",
+    "ing": "chasing away"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "urged",
+    "pp": "urged",
+    "pres3": "urges",
+    "ing": "urging"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "urged",
+    "pp": "urged",
+    "pres3": "urges",
+    "ing": "urging"
+   }
+  }
+ },
+ "طبب": {
+  "I": {
+   "masdar": "طِبّ",
+   "en": {
+    "past": "treated medically",
+    "pp": "treated medically",
+    "pres3": "treats medically",
+    "ing": "treating medically"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "treated medically",
+    "pp": "treated medically",
+    "pres3": "treats medically",
+    "ing": "treating medically"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "received medical treatment",
+    "pres3": "receives medical treatment",
+    "ing": "receiving medical treatment"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "sought medical advice",
+    "pres3": "seeks medical advice",
+    "ing": "seeking medical advice"
+   }
+  }
+ },
+ "خبب": {
+  "I": {
+   "trans": false,
+   "masdar": "خَبّ",
+   "en": {
+    "past": "ambled",
+    "pres3": "ambles",
+    "ing": "ambling"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "ambled",
+    "pres3": "ambles",
+    "ing": "ambling"
+   }
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "ambled",
+    "pres3": "ambles",
+    "ing": "ambling"
+   }
+  }
+ },
+ "فلل": {
+  "I": {
+   "masdar": "فَلّ",
+   "en": {
+    "past": "dented",
+    "pp": "dented",
+    "pres3": "dents",
+    "ing": "denting"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "dented",
+    "pp": "dented",
+    "pres3": "dents",
+    "ing": "denting"
+   }
+  }
+ },
+ "دكك": {
+  "I": {
+   "masdar": "دَكّ",
+   "en": {
+    "past": "made flat",
+    "pp": "made flat",
+    "pres3": "makes flat",
+    "ing": "making flat"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "provided with a waistband",
+    "pp": "provided with a waistband",
+    "pres3": "provides with a waistband",
+    "ing": "providing with a waistband"
+   }
+  },
+  "VII": {
+   "trans": false
+  }
+ },
+ "ذمم": {
+  "I": {
+   "masdar": "ذَمّ",
+   "en": {
+    "past": "blamed",
+    "pp": "blamed",
+    "pres3": "blames",
+    "ing": "blaming"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "rebuked",
+    "pp": "rebuked",
+    "pres3": "rebukes",
+    "ing": "rebuking"
+   }
+  }
+ },
+ "عصص": {
+  "I": {
+   "trans": false,
+   "masdar": "عَصّ"
+  }
+ },
+ "نشش": {
+  "I": {
+   "trans": false,
+   "masdar": "نَشّ",
+   "en": {
+    "past": "sizzled",
+    "pres3": "sizzles",
+    "ing": "sizzling"
+   }
+  }
+ },
+ "قطط": {
+  "I": {
+   "masdar": "قَطّ",
+   "en": {
+    "past": "carved",
+    "pp": "carved",
+    "pres3": "carves",
+    "ing": "carving"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "carved",
+    "pp": "carved",
+    "pres3": "carves",
+    "ing": "carving"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "sharpened",
+    "pp": "sharpened",
+    "pres3": "sharpens",
+    "ing": "sharpening"
+   }
+  }
+ },
+ "رصص": {
+  "I": {
+   "masdar": "رَصّ",
+   "en": {
+    "past": "fitted tightly together",
+    "pp": "fitted tightly together",
+    "pres3": "fits tightly together",
+    "ing": "fitting tightly together"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "fitted tightly together",
+    "pp": "fitted tightly together",
+    "pres3": "fits tightly together",
+    "ing": "fitting tightly together"
+   }
+  },
+  "VI": {
+   "trans": false
+  }
+ },
+ "غدد": {
+  "I": {
+   "trans": false,
+   "masdar": "غَدّ",
+   "en": {
+    "past": "festered",
+    "pres3": "festers",
+    "ing": "festering"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "festered",
+    "pres3": "festers",
+    "ing": "festering"
+   }
+  }
+ },
+ "فتت": {
+  "I": {
+   "trans": true,
+   "masdar": "فَتّ",
+   "en": {
+    "past": "weakened",
+    "pp": "weakened",
+    "pres3": "weakens",
+    "ing": "weakening"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "crumbled",
+    "pp": "crumbled",
+    "pres3": "crumbles",
+    "ing": "crumbling"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "crumbled",
+    "pres3": "crumbles",
+    "ing": "crumbling"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "crumbled",
+    "pres3": "crumbles",
+    "ing": "crumbling"
+   }
+  }
+ },
+ "غتت": {
+  "I": {
+   "masdar": "غَتّ",
+   "en": {
+    "past": "pressed",
+    "pp": "pressed",
+    "pres3": "presses",
+    "ing": "pressing"
+   }
+  }
+ },
+ "رقق": {
+  "I": {
+   "trans": false,
+   "masdar": "رِقَّة"
+  },
+  "II": {
+   "en": {
+    "past": "made thin",
+    "pp": "made thin",
+    "pres3": "makes thin",
+    "ing": "making thin"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "made thin",
+    "pp": "made thin",
+    "pres3": "makes thin",
+    "ing": "making thin"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "softened",
+    "pres3": "softens",
+    "ing": "softening"
+   }
+  }
+ },
+ "ءثث": {
+  "I": {
+   "trans": false,
+   "masdar": "أَثَاثَة"
+  },
+  "II": {
+   "en": {
+    "past": "fixed up",
+    "pp": "fixed up",
+    "pres3": "fixes up",
+    "ing": "fixing up"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "جثث": {
+  "I": {
+   "masdar": "جَثّ",
+   "en": {
+    "past": "tore out",
+    "pp": "torn out",
+    "pres3": "tears out",
+    "ing": "tearing out"
+   },
+   "bab": "au"
+  },
+  "VIII": {
+   "en": {
+    "past": "tore out",
+    "pp": "torn out",
+    "pres3": "tears out",
+    "ing": "tearing out"
+   }
+  }
+ },
+ "هرر": {
+  "I": {
+   "trans": false,
+   "masdar": "هَرِير",
+   "en": {
+    "past": "growled",
+    "pres3": "growls",
+    "ing": "growling"
+   }
+  }
+ },
+ "عجج": {
+  "I": {
+   "trans": false,
+   "masdar": "عَجّ",
+   "en": {
+    "past": "cried",
+    "pres3": "cries",
+    "ing": "crying"
+   }
+  },
+  "II": {
+   "trans": true,
+   "en": {
+    "past": "raised",
+    "pp": "raised",
+    "pres3": "raises",
+    "ing": "raising"
+   }
+  }
+ },
+ "جلل": {
+  "I": {
+   "trans": false,
+   "masdar": "جَلَال"
+  },
+  "II": {
+   "en": {
+    "past": "honored",
+    "pp": "honored",
+    "pres3": "honors",
+    "ing": "honoring"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "honored",
+    "pp": "honored",
+    "pres3": "honors",
+    "ing": "honoring"
+   }
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "deemed oneself far above something",
+    "pres3": "deems oneself far above something",
+    "ing": "deeming oneself far above something"
+   }
+  },
+  "X": {
+   "trans": false
+  }
+ },
+ "زفف": {
+  "I": {
+   "trans": false,
+   "masdar": "زَفّ",
+   "en": {
+    "past": "hurried",
+    "pres3": "hurries",
+    "ing": "hurrying"
+   }
+  }
+ },
+ "دجج": {
+  "I": {
+   "trans": false,
+   "masdar": "دَجّ",
+   "en": {
+    "past": "walked slowly",
+    "pres3": "walks slowly",
+    "ing": "walking slowly"
+   }
+  },
+  "II": {
+   "trans": true,
+   "en": {
+    "past": "armed someone to the teeth",
+    "pp": "armed someone to the teeth",
+    "pres3": "arms someone to the teeth",
+    "ing": "arming someone to the teeth"
+   }
+  }
+ },
+ "عكك": {
+  "I": {
+   "trans": false,
+   "masdar": "عَكّ"
+  },
+  "II": {
+   "en": {
+    "past": "rendered turbid",
+    "pp": "rendered turbid",
+    "pres3": "renders turbid",
+    "ing": "rendering turbid"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "became turbid",
+    "pres3": "becomes turbid",
+    "ing": "becoming turbid"
+   }
+  }
+ },
+ "خسس": {
+  "I": {
+   "trans": false,
+   "masdar": "خِسَّة"
+  },
+  "II": {
+   "en": {
+    "past": "lessened",
+    "pp": "lessened",
+    "pres3": "lessens",
+    "ing": "lessening"
+   }
+  }
+ },
+ "غرر": {
+  "I": {
+   "masdar": "غُرُور",
+   "en": {
+    "past": "misled",
+    "pp": "misled",
+    "pres3": "misleads",
+    "ing": "misleading"
+   }
+  },
+  "II": {
+   "trans": true,
+   "en": {
+    "past": "deceived",
+    "pp": "deceived",
+    "pres3": "deceives",
+    "ing": "deceiving"
+   }
+  },
+  "VIII": {
+   "trans": false
+  },
+  "X": {
+   "en": {
+    "past": "came unexpectedly",
+    "pres3": "comes unexpectedly",
+    "ing": "coming unexpectedly"
+   }
+  }
+ },
+ "حظظ": {
+  "I": {
+   "trans": false,
+   "masdar": "حَظّ"
+  },
+  "IV": {
+   "trans": false
+  }
+ },
+ "عضض": {
+  "I": {
+   "masdar": "عَضّ",
+   "en": {
+    "past": "grabbed with the teeth",
+    "pp": "grabbed with the teeth",
+    "pres3": "grabs with the teeth",
+    "ing": "grabbing with the teeth"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "bit fiercely or frequently",
+    "pp": "bitten fiercely or frequently",
+    "pres3": "bites fiercely or frequently",
+    "ing": "biting fiercely or frequently"
+   }
+  }
+ },
+ "فشش": {
+  "I": {
+   "masdar": "فَشّ",
+   "en": {
+    "past": "caused to subside",
+    "pp": "caused to subside",
+    "pres3": "causes to subside",
+    "ing": "causing to subside"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "went down",
+    "pres3": "goes down",
+    "ing": "going down"
+   }
+  }
+ },
+ "خرر": {
+  "I": {
+   "trans": false,
+   "masdar": "خَرِير",
+   "en": {
+    "past": "murmured",
+    "pres3": "murmurs",
+    "ing": "murmuring"
+   }
+  }
+ },
+ "حكك": {
+  "I": {
+   "masdar": "حَكّ",
+   "en": {
+    "past": "rubbed",
+    "pp": "rubbed",
+    "pres3": "rubs",
+    "ing": "rubbing"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "itched",
+    "pres3": "itches",
+    "ing": "itching"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "rubbed oneself",
+    "pres3": "rubs oneself",
+    "ing": "rubbing oneself"
+   }
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "rubbed or scraped against each other",
+    "pres3": "rubs or scrapes against each other",
+    "ing": "rubbing or scraping against each other"
+   }
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "rubbed oneself",
+    "pres3": "rubs oneself",
+    "ing": "rubbing oneself"
+   }
+  }
+ },
+ "بشش": {
+  "I": {
+   "trans": false,
+   "masdar": "بَشَاشَة"
+  }
+ },
+ "غصص": {
+  "I": {
+   "trans": false,
+   "masdar": "غَصَص"
+  },
+  "IV": {
+   "en": {
+    "past": "choked",
+    "pp": "choked",
+    "pres3": "chokes",
+    "ing": "choking"
+   }
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "قلل": {
+  "I": {
+   "masdar": "قِلَّة"
+  },
+  "II": {
+   "en": {
+    "past": "made little or less",
+    "pp": "made little or less",
+    "pres3": "makes little or less",
+    "ing": "making little or less"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "made little or less",
+    "pp": "made little or less",
+    "pres3": "makes little or less",
+    "ing": "making little or less"
+   }
+  },
+  "VI": {
+   "en": {
+    "past": "thought little",
+    "pp": "thought little",
+    "pres3": "thinks little",
+    "ing": "thinking little"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "found little",
+    "pp": "found little",
+    "pres3": "finds little",
+    "ing": "finding little"
+   }
+  }
+ },
+ "جفف": {
+  "I": {
+   "trans": false,
+   "masdar": "جَفَاف",
+   "en": {
+    "past": "dried",
+    "pres3": "dries",
+    "ing": "drying"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "dried",
+    "pp": "dried",
+    "pres3": "dries",
+    "ing": "drying"
+   }
+  }
+ },
+ "شعع": {
+  "I": {
+   "trans": false,
+   "masdar": "شَعّ",
+   "en": {
+    "past": "dispersed",
+    "pres3": "disperses",
+    "ing": "dispersing"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "emitted",
+    "pp": "emitted",
+    "pres3": "emits",
+    "ing": "emitting"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "emitted rays or beams",
+    "pres3": "emits rays or beams",
+    "ing": "emitting rays or beams"
+   }
+  }
+ },
+ "رمم": {
+  "I": {
+   "masdar": "رَمّ",
+   "en": {
+    "past": "repaired",
+    "pp": "repaired",
+    "pres3": "repairs",
+    "ing": "repairing"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "decayed",
+    "pres3": "decays",
+    "ing": "decaying"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "ثلل": {
+  "I": {
+   "masdar": "ثَلَل",
+   "en": {
+    "past": "tore down",
+    "pp": "torn down",
+    "pres3": "tears down",
+    "ing": "tearing down"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "was subverted",
+    "pres3": "is subverted",
+    "ing": "being subverted"
+   }
+  }
+ },
+ "لبب": {
+  "I": {
+   "trans": false,
+   "masdar": "لَبّ",
+   "en": {
+    "past": "remained",
+    "pres3": "remains",
+    "ing": "remaining"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "kerneled",
+    "pres3": "kernels",
+    "ing": "kerneling"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "نضض": {
+  "I": {
+   "trans": false,
+   "masdar": "نَضّ",
+   "en": {
+    "past": "rippled",
+    "pres3": "ripples",
+    "ing": "rippling"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "moved",
+    "pp": "moved",
+    "pres3": "moves",
+    "ing": "moving"
+   }
+  }
+ },
+ "بلل": {
+  "I": {
+   "masdar": "بَلّ",
+   "en": {
+    "past": "moistened",
+    "pp": "moistened",
+    "pres3": "moistens",
+    "ing": "moistening"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "moistened",
+    "pp": "moistened",
+    "pres3": "moistens",
+    "ing": "moistening"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "recovered",
+    "pres3": "recovers",
+    "ing": "recovering"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "لصص": {
+  "I": {
+   "masdar": "لَصّ",
+   "en": {
+    "past": "did stealthily or secretly",
+    "pp": "done stealthily or secretly",
+    "pres3": "does stealthily or secretly",
+    "ing": "doing stealthily or secretly"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "became a thief",
+    "pres3": "becomes a thief",
+    "ing": "becoming a thief"
+   }
+  }
+ },
+ "زجج": {
+  "I": {
+   "masdar": "زَجّ",
+   "en": {
+    "past": "threw",
+    "pp": "thrown",
+    "pres3": "throws",
+    "ing": "throwing"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "penciled",
+    "pp": "penciled",
+    "pres3": "pencils",
+    "ing": "penciling"
+   }
+  }
+ },
+ "صبب": {
+  "I": {
+   "masdar": "صَبّ",
+   "en": {
+    "past": "poured",
+    "pp": "poured",
+    "pres3": "pours",
+    "ing": "pouring"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "poured forth",
+    "pp": "poured forth",
+    "pres3": "pours forth",
+    "ing": "pouring forth"
+   }
+  },
+  "VII": {
+   "trans": false
+  }
+ },
+ "ملل": {
+  "I": {
+   "masdar": "مَلَال"
+  },
+  "V": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": true,
+   "en": {
+    "past": "embraced a religion",
+    "pp": "embraced a religion",
+    "pres3": "embraces a religion",
+    "ing": "embracing a religion"
+   }
+  }
+ },
+ "خلل": {
+  "I": {
+   "masdar": "خَلّ",
+   "en": {
+    "past": "pierced",
+    "pp": "pierced",
+    "pres3": "pierces",
+    "ing": "piercing"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "turned sour",
+    "pres3": "turns sour",
+    "ing": "turning sour"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "treated as a friend",
+    "pp": "treated as a friend",
+    "pres3": "treats as a friend",
+    "ing": "treating as a friend"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "offended",
+    "pres3": "offends",
+    "ing": "offending"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "intervened",
+    "pres3": "intervenes",
+    "ing": "intervening"
+   }
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "شتت": {
+  "I": {
+   "trans": false,
+   "masdar": "شَتَات"
+  },
+  "II": {
+   "trans": true,
+   "en": {
+    "past": "dispersed",
+    "pp": "dispersed",
+    "pres3": "disperses",
+    "ing": "dispersing"
+   }
+  },
+  "IV": {
+   "trans": true,
+   "en": {
+    "past": "dispersed",
+    "pp": "dispersed",
+    "pres3": "disperses",
+    "ing": "dispersing"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "صدد": {
+  "I": {
+   "masdar": "صَدّ",
+   "en": {
+    "past": "turned away",
+    "pp": "turned away",
+    "pres3": "turns away",
+    "ing": "turning away"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "suppurated",
+    "pres3": "suppurates",
+    "ing": "suppurating"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "suppurated",
+    "pres3": "suppurates",
+    "ing": "suppurating"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "faced",
+    "pres3": "faces",
+    "ing": "facing"
+   }
+  }
+ },
+ "ءدد": {
+  "I": {
+   "masdar": "أَدّ",
+   "en": {
+    "past": "befell",
+    "pp": "befallen",
+    "pres3": "befalls",
+    "ing": "befalling"
+   }
+  }
+ },
+ "هنن": {
+  "I": {
+   "trans": false,
+   "en": {
+    "past": "wept",
+    "pres3": "weeps",
+    "ing": "weeping"
+   },
+   "bab": "ai"
+  }
+ },
+ "هلل": {
+  "I": {
+   "trans": false,
+   "masdar": "هَلّ",
+   "en": {
+    "past": "appeared",
+    "pres3": "appears",
+    "ing": "appearing"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "said the words lā ilāha illā llāh",
+    "pres3": "says the words lā ilāha illā llāh",
+    "ing": "saying the words lā ilāha illā llāh"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "appeared",
+    "pres3": "appears",
+    "ing": "appearing"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "shone",
+    "pres3": "shines",
+    "ing": "shining"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "fell heavily",
+    "pres3": "falls heavily",
+    "ing": "falling heavily"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "began",
+    "pp": "begun",
+    "pres3": "begins",
+    "ing": "beginning"
+   }
+  }
+ },
+ "ثجج": {
+  "I": {
+   "trans": false,
+   "masdar": "ثَجّ",
+   "en": {
+    "past": "flowed copiously",
+    "pres3": "flows copiously",
+    "ing": "flowing copiously"
+   }
+  }
+ },
+ "طرر": {
+  "I": {
+   "masdar": "طَرّ",
+   "en": {
+    "past": "sharpened",
+    "pp": "sharpened",
+    "pres3": "sharpens",
+    "ing": "sharpening"
+   }
+  }
+ },
+ "فجج": {
+  "I": {
+   "trans": true,
+   "masdar": "فَجّ",
+   "en": {
+    "past": "straddled",
+    "pp": "straddled",
+    "pres3": "straddles",
+    "ing": "straddling"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "strode",
+    "pres3": "strides",
+    "ing": "striding"
+   }
+  }
+ },
+ "غنن": {
+  "I": {
+   "trans": false,
+   "masdar": "غَنّ",
+   "en": {
+    "past": "spoke through the nose",
+    "pres3": "speaks through the nose",
+    "ing": "speaking through the nose"
+   }
+  }
+ },
+ "لكك": {
+  "I": {
+   "masdar": "لَكّ",
+   "en": {
+    "past": "hit with the fist",
+    "pp": "hit with the fist",
+    "pres3": "hits with the fist",
+    "ing": "hitting with the fist"
+   }
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "قرر": {
+  "I": {
+   "trans": false,
+   "masdar": "قَرَار",
+   "en": {
+    "past": "settled down",
+    "pres3": "settles down",
+    "ing": "settling down"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "settled",
+    "pp": "settled",
+    "pres3": "settles",
+    "ing": "settling"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "settled",
+    "pp": "settled",
+    "pres3": "settles",
+    "ing": "settling"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "X": {
+   "trans": false,
+   "en": {
+    "past": "settled down",
+    "pres3": "settles down",
+    "ing": "settling down"
+   }
+  }
+ },
+ "لفف": {
+  "I": {
+   "masdar": "لَفّ",
+   "en": {
+    "past": "wrapped up",
+    "pp": "wrapped up",
+    "pres3": "wraps up",
+    "ing": "wrapping up"
+   }
+  },
+  "II": {
+   "trans": true,
+   "en": {
+    "past": "wrapped up or infolded tightly",
+    "pp": "wrapped up or infolded tightly",
+    "pres3": "wraps up or infolds tightly",
+    "ing": "wrapping up or infolding tightly"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "wrapped oneself up",
+    "pres3": "wraps oneself up",
+    "ing": "wrapping oneself up"
+   }
+  }
+ },
+ "ءزز": {
+  "I": {
+   "trans": false,
+   "masdar": "أَزِيز",
+   "en": {
+    "past": "simmered",
+    "pres3": "simmers",
+    "ing": "simmering"
+   }
+  }
+ },
+ "رخخ": {
+  "I": {
+   "masdar": "رَخّ",
+   "en": {
+    "past": "mixed with water",
+    "pp": "mixed with water",
+    "pres3": "mixes with water",
+    "ing": "mixing with water"
+   }
+  }
+ },
+ "فضض": {
+  "I": {
+   "masdar": "فَضّ",
+   "en": {
+    "past": "broke",
+    "pp": "broken",
+    "pres3": "breaks",
+    "ing": "breaking"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "plated or coated with silver",
+    "pp": "plated or coated with silver",
+    "pres3": "plates or coats with silver",
+    "ing": "plating or coating with silver"
+   }
+  },
+  "VII": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": true,
+   "en": {
+    "past": "deflowered",
+    "pp": "deflowered",
+    "pres3": "deflowers",
+    "ing": "deflowering"
+   }
+  }
+ },
+ "بتت": {
+  "I": {
+   "masdar": "بَتّ",
+   "en": {
+    "past": "cut off",
+    "pp": "cut off",
+    "pres3": "cuts off",
+    "ing": "cutting off"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "adjudged",
+    "pp": "adjudged",
+    "pres3": "adjudges",
+    "ing": "adjudging"
+   }
+  },
+  "VII": {
+   "trans": false
+  }
+ },
+ "صلل": {
+  "I": {
+   "trans": false,
+   "masdar": "صَلِيل",
+   "en": {
+    "past": "rang",
+    "pres3": "rings",
+    "ing": "ringing"
+   }
+  }
+ },
+ "برر": {
+  "I": {
+   "masdar": "بِرّ"
+  },
+  "II": {
+   "en": {
+    "past": "warranted",
+    "pp": "warranted",
+    "pres3": "warrants",
+    "ing": "warranting"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "carried out",
+    "pp": "carried out",
+    "pres3": "carries out",
+    "ing": "carrying out"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "justified oneself",
+    "pres3": "justifies oneself",
+    "ing": "justifying oneself"
+   }
+  }
+ },
+ "سنن": {
+  "I": {
+   "masdar": "سَنّ",
+   "en": {
+    "past": "sharpened",
+    "pp": "sharpened",
+    "pres3": "sharpens",
+    "ing": "sharpening"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "sharpened",
+    "pp": "sharpened",
+    "pres3": "sharpens",
+    "ing": "sharpening"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "grew teeth",
+    "pres3": "grows teeth",
+    "ing": "growing teeth"
+   }
+  }
+ },
+ "نفف": {
+  "I": {
+   "trans": false,
+   "masdar": "نَفّ",
+   "en": {
+    "past": "blew one’s nose",
+    "pres3": "blows one’s nose",
+    "ing": "blowing one’s nose"
+   }
+  }
+ },
+ "كثث": {
+  "I": {
+   "trans": false,
+   "masdar": "كَثَاثَة"
+  }
+ },
+ "حتت": {
+  "I": {
+   "masdar": "حَتّ",
+   "en": {
+    "past": "rubbed off",
+    "pp": "rubbed off",
+    "pres3": "rubs off",
+    "ing": "rubbing off"
+   }
+  }
+ },
+ "هشش": {
+  "I": {
+   "trans": false,
+   "masdar": "هُشُوشَة"
+  },
+  "II": {
+   "en": {
+    "past": "cheered up",
+    "pp": "cheered up",
+    "pres3": "cheers up",
+    "ing": "cheering up"
+   }
+  }
+ },
+ "ءمم": {
+  "I": {
+   "masdar": "أَمّ",
+   "en": {
+    "past": "went",
+    "pres3": "goes",
+    "ing": "going"
+   },
+   "bab": "au"
+  },
+  "II": {
+   "en": {
+    "past": "nationalized",
+    "pp": "nationalized",
+    "pres3": "nationalizes",
+    "ing": "nationalizing"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "went",
+    "pres3": "goes",
+    "ing": "going"
+   }
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "followed the example",
+    "pres3": "follows the example",
+    "ing": "following the example"
+   }
+  }
+ },
+ "بصص": {
+  "I": {
+   "trans": false,
+   "masdar": "بَصِيص",
+   "en": {
+    "past": "glowed",
+    "pres3": "glows",
+    "ing": "glowing"
+   }
+  }
+ },
+ "عنن": {
+  "I": {
+   "trans": false,
+   "masdar": "عَنَن",
+   "en": {
+    "past": "presented itself",
+    "pres3": "presents itself",
+    "ing": "presenting itself"
+   }
+  }
+ },
+ "بظظ": {
+  "I": {
+   "trans": false,
+   "en": {
+    "past": "spouted",
+    "pres3": "spouts",
+    "ing": "spouting"
+   }
+  }
+ },
+ "علل": {
+  "II": {
+   "en": {
+    "past": "occupied",
+    "pp": "occupied",
+    "pres3": "occupies",
+    "ing": "occupying"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "occupied oneself",
+    "pres3": "occupies oneself",
+    "ing": "occupying oneself"
+   }
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "قمم": {
+  "I": {
+   "masdar": "قَمّ",
+   "en": {
+    "past": "swept",
+    "pp": "swept",
+    "pres3": "sweeps",
+    "ing": "sweeping"
+   }
+  }
+ },
+ "بذذ": {
+  "I": {
+   "masdar": "بَذّ",
+   "en": {
+    "past": "got the better of",
+    "pres3": "gets the better of",
+    "ing": "getting the better of"
+   }
+  }
+ },
+ "زلل": {
+  "IV": {
+   "en": {
+    "past": "caused to slip",
+    "pp": "caused to slip",
+    "pres3": "causes to slip",
+    "ing": "causing to slip"
+   }
+  }
+ },
+ "حرر": {
+  "I": {
+   "trans": false,
+   "masdar": "حَرَارَة"
+  },
+  "II": {
+   "en": {
+    "past": "liberated",
+    "pp": "liberated",
+    "pres3": "liberates",
+    "ing": "liberating"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "became free",
+    "pres3": "becomes free",
+    "ing": "becoming free"
+   }
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "خنن": {
+  "I": {
+   "trans": false,
+   "masdar": "خَنِين",
+   "en": {
+    "past": "spoke nasally",
+    "pres3": "speaks nasally",
+    "ing": "speaking nasally"
+   }
+  }
+ },
+ "خطط": {
+  "I": {
+   "masdar": "خَطّ",
+   "en": {
+    "past": "drew or traced a line",
+    "pp": "drawn or traced a line",
+    "pres3": "draws or traces a line",
+    "ing": "drawing or tracing a line"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "drew lines",
+    "pp": "drawn lines",
+    "pres3": "draws lines",
+    "ing": "drawing lines"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "traced out",
+    "pp": "traced out",
+    "pres3": "traces out",
+    "ing": "tracing out"
+   }
+  }
+ },
+ "دقق": {
+  "I": {
+   "trans": false,
+   "masdar": "دِقَّة"
+  },
+  "II": {
+   "en": {
+    "past": "triturated",
+    "pp": "triturated",
+    "pres3": "triturates",
+    "ing": "triturating"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "dealt scrupulously",
+    "pres3": "deals scrupulously",
+    "ing": "dealing scrupulously"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "made fine",
+    "pp": "made fine",
+    "pres3": "makes fine",
+    "ing": "making fine"
+   }
+  },
+  "VII": {
+   "trans": false
+  },
+  "X": {
+   "trans": false
+  }
+ },
+ "عقق": {
+  "I": {
+   "masdar": "عَقّ",
+   "en": {
+    "past": "cleaved",
+    "pp": "cleaved",
+    "pres3": "cleaves",
+    "ing": "cleaving"
+   }
+  }
+ },
+ "شبب": {
+  "I": {
+   "trans": false,
+   "masdar": "شَبَاب",
+   "en": {
+    "past": "became a youth or young man",
+    "pres3": "becomes a youth or young man",
+    "ing": "becoming a youth or young man"
+   }
+  },
+  "II": {
+   "trans": false
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "زرر": {
+  "I": {
+   "masdar": "زَرّ",
+   "en": {
+    "past": "buttoned",
+    "pp": "buttoned",
+    "pres3": "buttons",
+    "ing": "buttoning"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "buttoned",
+    "pp": "buttoned",
+    "pres3": "buttons",
+    "ing": "buttoning"
+   }
+  }
+ },
+ "خدد": {
+  "I": {
+   "trans": true,
+   "masdar": "خَدّ",
+   "en": {
+    "past": "furrowed",
+    "pp": "furrowed",
+    "pres3": "furrows",
+    "ing": "furrowing"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "هفف": {
+  "I": {
+   "trans": false,
+   "masdar": "هَفِيف",
+   "en": {
+    "past": "passed swiftly",
+    "pres3": "passes swiftly",
+    "ing": "passing swiftly"
+   }
+  }
+ },
+ "جنن": {
+  "I": {
+   "trans": true,
+   "masdar": "جَنّ",
+   "en": {
+    "past": "covered",
+    "pp": "covered",
+    "pres3": "covers",
+    "ing": "covering"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "crazed",
+    "pp": "crazed",
+    "pres3": "crazes",
+    "ing": "crazing"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "covered",
+    "pp": "covered",
+    "pres3": "covers",
+    "ing": "covering"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "went mad",
+    "pres3": "goes mad",
+    "ing": "going mad"
+   }
+  }
+ },
+ "جمم": {
+  "I": {
+   "masdar": "جَمّ",
+   "en": {
+    "past": "gathered",
+    "pp": "gathered",
+    "pres3": "gathers",
+    "ing": "gathering"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "grew luxuriantly",
+    "pres3": "grows luxuriantly",
+    "ing": "growing luxuriantly"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "grew luxuriantly",
+    "pres3": "grows luxuriantly",
+    "ing": "growing luxuriantly"
+   }
+  },
+  "X": {
+   "trans": true,
+   "en": {
+    "past": "gathered",
+    "pp": "gathered",
+    "pres3": "gathers",
+    "ing": "gathering"
+   }
+  }
+ },
+ "كضض": {
+  "V": {
+   "trans": false
+  }
+ },
+ "لمم": {
+  "I": {
+   "masdar": "لَمّ",
+   "en": {
+    "past": "gathered",
+    "pp": "gathered",
+    "pres3": "gathers",
+    "ing": "gathering"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "befell",
+    "pres3": "befalls",
+    "ing": "befalling"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "gathered",
+    "pres3": "gathers",
+    "ing": "gathering"
+   }
+  }
+ },
+ "خمم": {
+  "I": {
+   "masdar": "خَمّ",
+   "en": {
+    "past": "swept",
+    "pp": "swept",
+    "pres3": "sweeps",
+    "ing": "sweeping"
+   }
+  }
+ },
+ "صرر": {
+  "I": {
+   "masdar": "صَرِير",
+   "en": {
+    "past": "chirped",
+    "pres3": "chirps",
+    "ing": "chirping"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "persisted",
+    "pres3": "persists",
+    "ing": "persisting"
+   }
+  }
+ },
+ "رضض": {
+  "I": {
+   "masdar": "رَضّ",
+   "en": {
+    "past": "crushed",
+    "pp": "crushed",
+    "pres3": "crushes",
+    "ing": "crushing"
+   }
+  }
+ },
+ "سبب": {
+  "I": {
+   "masdar": "سَبّ",
+   "en": {
+    "past": "insulted",
+    "pp": "insulted",
+    "pres3": "insults",
+    "ing": "insulting"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "exchanged insults or abusive language",
+    "pres3": "exchanges insults or abusive language",
+    "ing": "exchanging insults or abusive language"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "insulted each other",
+    "pres3": "insults each other",
+    "ing": "insulting each other"
+   }
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "insulted each other",
+    "pres3": "insults each other",
+    "ing": "insulting each other"
+   }
+  }
+ },
+ "صفف": {
+  "I": {
+   "masdar": "صَفّ",
+   "en": {
+    "past": "set up in a row or line",
+    "pp": "set up in a row or line",
+    "pres3": "sets up in a row or line",
+    "ing": "setting up in a row or line"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "set up in a row or line",
+    "pp": "set up in a row or line",
+    "pres3": "sets up in a row or line",
+    "ing": "setting up in a row or line"
+   }
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "lined up",
+    "pres3": "lines up",
+    "ing": "lining up"
+   }
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "lined up",
+    "pres3": "lines up",
+    "ing": "lining up"
+   }
+  }
+ },
+ "طفف": {
+  "II": {
+   "en": {
+    "past": "made deficient or scanty",
+    "pp": "made deficient or scanty",
+    "pres3": "makes deficient or scanty",
+    "ing": "making deficient or scanty"
+   }
+  }
+ },
+ "لجج": {
+  "III": {
+   "en": {
+    "past": "argued or disputed obstinately",
+    "pres3": "argues or disputes obstinately",
+    "ing": "arguing or disputing obstinately"
+   }
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "ضجج": {
+  "I": {
+   "trans": false,
+   "masdar": "ضَجِيج"
+  }
+ },
+ "ضدد": {
+  "VI": {
+   "trans": false
+  }
+ },
+ "شذذ": {
+  "I": {
+   "trans": false,
+   "masdar": "شُذُوذ",
+   "en": {
+    "past": "segregated",
+    "pp": "segregated",
+    "pres3": "segregates",
+    "ing": "segregating"
+   }
+  }
+ },
+ "بقق": {
+  "I": {
+   "masdar": "بَقّ",
+   "en": {
+    "past": "gave off in abundance",
+    "pres3": "gives off in abundance",
+    "ing": "giving off in abundance"
+   }
+  }
+ },
+ "ذلل": {
+  "I": {
+   "trans": false,
+   "masdar": "ذِلَّة"
+  },
+  "II": {
+   "en": {
+    "past": "lowered",
+    "pp": "lowered",
+    "pres3": "lowers",
+    "ing": "lowering"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "lowered",
+    "pp": "lowered",
+    "pres3": "lowers",
+    "ing": "lowering"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "X": {
+   "en": {
+    "past": "thought low or despicable",
+    "pres3": "thinks low or despicable",
+    "ing": "thinking low or despicable"
+   }
+  }
+ },
+ "هدد": {
+  "I": {
+   "masdar": "هَدّ",
+   "en": {
+    "past": "broke",
+    "pp": "broken",
+    "pres3": "breaks",
+    "ing": "breaking"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "threatened",
+    "pp": "threatened",
+    "pres3": "threatens",
+    "ing": "threatening"
+   }
+  },
+  "VII": {
+   "trans": false
+  }
+ },
+ "حزز": {
+  "I": {
+   "trans": true,
+   "masdar": "حَزّ",
+   "en": {
+    "past": "notched",
+    "pp": "notched",
+    "pres3": "notches",
+    "ing": "notching"
+   }
+  },
+  "II": {
+   "trans": true,
+   "en": {
+    "past": "notched",
+    "pp": "notched",
+    "pres3": "notches",
+    "ing": "notching"
+   }
+  },
+  "VIII": {
+   "trans": true,
+   "en": {
+    "past": "notched",
+    "pp": "notched",
+    "pres3": "notches",
+    "ing": "notching"
+   }
+  }
+ },
+ "فزز": {
+  "I": {
+   "masdar": "فَزّ",
+   "en": {
+    "past": "jumped up",
+    "pres3": "jumps up",
+    "ing": "jumping up"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "frightened",
+    "pp": "frightened",
+    "pres3": "frightens",
+    "ing": "frightening"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "became restless",
+    "pres3": "becomes restless",
+    "ing": "becoming restless"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "filled with unrest or excitement",
+    "pp": "filled with unrest or excitement",
+    "pres3": "fills with unrest or excitement",
+    "ing": "filling with unrest or excitement"
+   }
+  }
+ },
+ "عسس": {
+  "I": {
+   "trans": false,
+   "masdar": "عَسّ",
+   "en": {
+    "past": "made the rounds by night",
+    "pres3": "makes the rounds by night",
+    "ing": "making the rounds by night"
+   }
+  }
+ },
+ "متت": {
+  "I": {
+   "masdar": "مَتّ",
+   "en": {
+    "past": "spread",
+    "pp": "spread",
+    "pres3": "spreads",
+    "ing": "spreading"
+   }
+  }
+ },
+ "ءنن": {
+  "I": {
+   "trans": false,
+   "masdar": "أَنِين",
+   "en": {
+    "past": "groaned",
+    "pres3": "groans",
+    "ing": "groaning"
+   }
+  }
+ },
+ "سفف": {
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "descended",
+    "pres3": "descends",
+    "ing": "descending"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "ate",
+    "pp": "eaten",
+    "pres3": "eats",
+    "ing": "eating"
+   }
+  }
+ },
+ "شخخ": {
+  "I": {
+   "trans": false,
+   "masdar": "شَخّ",
+   "en": {
+    "past": "urinated",
+    "pres3": "urinates",
+    "ing": "urinating"
+   }
+  }
+ },
+ "مشش": {
+  "I": {
+   "masdar": "مَشّ",
+   "en": {
+    "past": "sucked the marrow",
+    "pp": "sucked the marrow",
+    "pres3": "sucks the marrow",
+    "ing": "sucking the marrow"
+   }
+  }
+ },
+ "ركك": {
+  "I": {
+   "trans": false,
+   "masdar": "رَكَاكَة"
+  }
+ },
+ "ندد": {
+  "I": {
+   "trans": false,
+   "masdar": "نُدُود",
+   "en": {
+    "past": "ran away",
+    "pres3": "runs away",
+    "ing": "running away"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "exposed",
+    "pp": "exposed",
+    "pres3": "exposes",
+    "ing": "exposing"
+   }
+  }
+ },
+ "قنن": {
+  "II": {
+   "en": {
+    "past": "made laws",
+    "pres3": "makes laws",
+    "ing": "making laws"
+   }
+  }
+ },
+ "بخخ": {
+  "I": {
+   "masdar": "بَخّ",
+   "en": {
+    "past": "snored",
+    "pres3": "snores",
+    "ing": "snoring"
+   }
+  }
+ },
+ "رثث": {
+  "I": {
+   "trans": false,
+   "masdar": "رَثَاثَة"
+  }
+ },
+ "ءفف": {
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "grumbled",
+    "pres3": "grumbles",
+    "ing": "grumbling"
+   }
+  }
+ },
+ "نقق": {
+  "I": {
+   "trans": false,
+   "masdar": "نَقِيق",
+   "en": {
+    "past": "croaked",
+    "pres3": "croaks",
+    "ing": "croaking"
+   }
+  }
+ },
+ "حنن": {
+  "I": {
+   "trans": false,
+   "masdar": "حَنِين",
+   "en": {
+    "past": "longed",
+    "pres3": "longs",
+    "ing": "longing"
+   }
+  },
+  "II": {
+   "trans": true,
+   "en": {
+    "past": "moved",
+    "pp": "moved",
+    "pres3": "moves",
+    "ing": "moving"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "felt sympathy",
+    "pres3": "feels sympathy",
+    "ing": "feeling sympathy"
+   }
+  }
+ },
+ "بحح": {
+  "I": {
+   "trans": false,
+   "masdar": "بَحَح"
+  },
+  "II": {
+   "en": {
+    "past": "made hoarse",
+    "pp": "made hoarse",
+    "pres3": "makes hoarse",
+    "ing": "making hoarse"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "made hoarse",
+    "pp": "made hoarse",
+    "pres3": "makes hoarse",
+    "ing": "making hoarse"
+   }
+  }
+ },
+ "مضض": {
+  "I": {
+   "masdar": "مَضّ",
+   "en": {
+    "past": "hurt",
+    "pp": "hurt",
+    "pres3": "hurts",
+    "ing": "hurting"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "caused pain",
+    "pres3": "causes pain",
+    "ing": "causing pain"
+   }
+  }
+ },
+ "مصص": {
+  "V": {
+   "en": {
+    "past": "sipped gradually",
+    "pres3": "sips gradually",
+    "ing": "sipping gradually"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "sucked",
+    "pp": "sucked",
+    "pres3": "sucks",
+    "ing": "sucking"
+   }
+  }
+ },
+ "قثث": {
+  "I": {
+   "masdar": "قَثّ",
+   "en": {
+    "past": "pulled out",
+    "pp": "pulled out",
+    "pres3": "pulls out",
+    "ing": "pulling out"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "pulled out",
+    "pp": "pulled out",
+    "pres3": "pulls out",
+    "ing": "pulling out"
+   }
+  }
+ },
+ "ءجج": {
+  "I": {
+   "trans": false,
+   "masdar": "أَجِيج",
+   "en": {
+    "past": "burned",
+    "pres3": "burns",
+    "ing": "burning"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "lit",
+    "pp": "lit",
+    "pres3": "lights",
+    "ing": "lighting"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "burned",
+    "pres3": "burns",
+    "ing": "burning"
+   }
+  }
+ },
+ "حطط": {
+  "I": {
+   "masdar": "حَطّ",
+   "en": {
+    "past": "put",
+    "pp": "put",
+    "pres3": "puts",
+    "ing": "putting"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "put down",
+    "pp": "put down",
+    "pres3": "puts down",
+    "ing": "putting down"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "sank",
+    "pres3": "sinks",
+    "ing": "sinking"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "put down",
+    "pp": "put down",
+    "pres3": "puts down",
+    "ing": "putting down"
+   }
+  }
+ },
+ "منن": {
+  "I": {
+   "trans": false,
+   "masdar": "مَنّ"
+  },
+  "IV": {
+   "en": {
+    "past": "tired",
+    "pp": "tired",
+    "pres3": "tires",
+    "ing": "tiring"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "رزز": {
+  "I": {
+   "masdar": "رَزّ",
+   "en": {
+    "past": "inserted",
+    "pp": "inserted",
+    "pres3": "inserts",
+    "ing": "inserting"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "burnished",
+    "pp": "burnished",
+    "pres3": "burnishes",
+    "ing": "burnishing"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "telephoned",
+    "pp": "telephoned",
+    "pres3": "telephones",
+    "ing": "telephoning"
+   }
+  }
+ },
+ "جرر": {
+  "I": {
+   "masdar": "جَرّ",
+   "en": {
+    "past": "drew",
+    "pp": "drawn",
+    "pres3": "draws",
+    "ing": "drawing"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "ruminated",
+    "pres3": "ruminates",
+    "ing": "ruminating"
+   }
+  },
+  "VIII": {
+   "trans": true,
+   "en": {
+    "past": "ruminated",
+    "pres3": "ruminates",
+    "ing": "ruminating"
+   }
+  }
+ },
+ "زمم": {
+  "I": {
+   "masdar": "زَمّ",
+   "en": {
+    "past": "tied up",
+    "pp": "tied up",
+    "pres3": "ties up",
+    "ing": "tying up"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "bridled",
+    "pp": "bridled",
+    "pres3": "bridles",
+    "ing": "bridling"
+   }
+  }
+ },
+ "جشش": {
+  "I": {
+   "masdar": "جَشّ",
+   "en": {
+    "past": "ground",
+    "pp": "ground",
+    "pres3": "grinds",
+    "ing": "grinding"
+   }
+  }
+ },
+ "جخخ": {
+  "I": {
+   "trans": false,
+   "en": {
+    "past": "lorded it",
+    "pres3": "lords it",
+    "ing": "lording it"
+   }
+  }
+ },
+ "حضض": {
+  "I": {
+   "masdar": "حَضّ",
+   "en": {
+    "past": "spurred on",
+    "pp": "spurred on",
+    "pres3": "spurs on",
+    "ing": "spurring on"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "spurred on",
+    "pp": "spurred on",
+    "pres3": "spurs on",
+    "ing": "spurring on"
+   }
+  }
+ },
+ "ضخخ": {
+  "I": {
+   "masdar": "ضَخّ",
+   "en": {
+    "past": "spurted",
+    "pres3": "spurts",
+    "ing": "spurting"
+   }
+  }
+ },
+ "شرر": {
+  "I": {
+   "trans": false,
+   "masdar": "شَرّ"
+  }
+ },
+ "سلل": {
+  "I": {
+   "masdar": "سَلّ",
+   "en": {
+    "past": "pulled out",
+    "pp": "pulled out",
+    "pres3": "pulls out",
+    "ing": "pulling out"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "stole away",
+    "pres3": "steals away",
+    "ing": "stealing away"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "stole away",
+    "pres3": "steals away",
+    "ing": "stealing away"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "pulled out or removed gently",
+    "pp": "pulled out or removed gently",
+    "pres3": "pulls out or removes gently",
+    "ing": "pulling out or removing gently"
+   }
+  }
+ },
+ "خشش": {
+  "I": {
+   "masdar": "خَشّ",
+   "en": {
+    "past": "entered",
+    "pres3": "enters",
+    "ing": "entering"
+   }
+  }
+ },
+ "زتت": {
+  "I": {
+   "trans": true,
+   "en": {
+    "past": "threw",
+    "pp": "thrown",
+    "pres3": "throws",
+    "ing": "throwing"
+   }
+  }
+ },
+ "حدد": {
+  "I": {
+   "masdar": "حَدّ",
+   "en": {
+    "past": "sharpened",
+    "pp": "sharpened",
+    "pres3": "sharpens",
+    "ing": "sharpening"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "sharpened",
+    "pp": "sharpened",
+    "pres3": "sharpens",
+    "ing": "sharpening"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "sharpened",
+    "pp": "sharpened",
+    "pres3": "sharpens",
+    "ing": "sharpening"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "حفف": {
+  "I": {
+   "masdar": "حَفّ",
+   "en": {
+    "past": "surrounded",
+    "pp": "surrounded",
+    "pres3": "surrounds",
+    "ing": "surrounding"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "surrounded",
+    "pp": "surrounded",
+    "pres3": "surrounds",
+    "ing": "surrounding"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "surrounded",
+    "pp": "surrounded",
+    "pres3": "surrounds",
+    "ing": "surrounding"
+   }
+  }
+ },
+ "كلل": {
+  "I": {
+   "trans": false,
+   "masdar": "كَلَال"
+  },
+  "II": {
+   "en": {
+    "past": "crowned",
+    "pp": "crowned",
+    "pres3": "crowns",
+    "ing": "crowning"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "made languid or tired",
+    "pp": "made languid or tired",
+    "pres3": "makes languid or tired",
+    "ing": "making languid or tired"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "سمم": {
+  "I": {
+   "masdar": "سَمّ",
+   "en": {
+    "past": "put poison",
+    "pp": "put poison",
+    "pres3": "puts poison",
+    "ing": "putting poison"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "poisoned",
+    "pp": "poisoned",
+    "pres3": "poisons",
+    "ing": "poisoning"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "دبب": {
+  "I": {
+   "trans": false,
+   "masdar": "دَبِيب",
+   "en": {
+    "past": "crept",
+    "pres3": "creeps",
+    "ing": "creeping"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "sharpened",
+    "pp": "sharpened",
+    "pres3": "sharpens",
+    "ing": "sharpening"
+   }
+  }
+ },
+ "قحح": {
+  "I": {
+   "trans": false,
+   "masdar": "قُحَاح",
+   "en": {
+    "past": "coughed",
+    "pres3": "coughs",
+    "ing": "coughing"
+   },
+   "bab": "au"
+  }
+ },
+ "ضبب": {
+  "I": {
+   "trans": false,
+   "masdar": "ضَبّ",
+   "en": {
+    "past": "took hold",
+    "pres3": "takes hold",
+    "ing": "taking hold"
+   }
+  },
+  "IV": {
+   "trans": false
+  }
+ },
+ "جسس": {
+  "I": {
+   "masdar": "جَسّ",
+   "en": {
+    "past": "touched",
+    "pp": "touched",
+    "pres3": "touches",
+    "ing": "touching"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "tried to gain information",
+    "pp": "tried to gain information",
+    "pres3": "tries to gain information",
+    "ing": "trying to gain information"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "touched",
+    "pp": "touched",
+    "pres3": "touches",
+    "ing": "touching"
+   }
+  }
+ },
+ "عشش": {
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "built a nest",
+    "pres3": "builds a nest",
+    "ing": "building a nest"
+   }
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "built a nest",
+    "pres3": "builds a nest",
+    "ing": "building a nest"
+   }
+  }
+ },
+ "مجج": {
+  "I": {
+   "masdar": "مَجّ",
+   "en": {
+    "past": "spat out",
+    "pp": "spat out",
+    "pres3": "spits out",
+    "ing": "spitting out"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "became ripe",
+    "pres3": "becomes ripe",
+    "ing": "becoming ripe"
+   }
+  }
+ },
+ "ءسس": {
+  "II": {
+   "en": {
+    "past": "founded",
+    "pp": "founded",
+    "pres3": "founds",
+    "ing": "founding"
+   }
+  },
+  "V": {
+   "trans": false
+  }
+ },
+ "حثث": {
+  "I": {
+   "masdar": "حَثّ",
+   "en": {
+    "past": "urged",
+    "pp": "urged",
+    "pres3": "urges",
+    "ing": "urging"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "urged",
+    "pp": "urged",
+    "pres3": "urges",
+    "ing": "urging"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "urged",
+    "pp": "urged",
+    "pres3": "urges",
+    "ing": "urging"
+   }
+  }
+ },
+ "خفف": {
+  "I": {
+   "trans": false,
+   "masdar": "خِفَّة"
+  },
+  "II": {
+   "en": {
+    "past": "made lighter",
+    "pp": "made lighter",
+    "pres3": "makes lighter",
+    "ing": "making lighter"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "dressed lightly",
+    "pres3": "dresses lightly",
+    "ing": "dressing lightly"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "deemed light",
+    "pp": "deemed light",
+    "pres3": "deems light",
+    "ing": "deeming light"
+   }
+  }
+ },
+ "فكك": {
+  "I": {
+   "masdar": "فَكّ",
+   "en": {
+    "past": "separated",
+    "pp": "separated",
+    "pres3": "separates",
+    "ing": "separating"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "loosened",
+    "pp": "loosened",
+    "pres3": "loosens",
+    "ing": "loosening"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VII": {
+   "trans": false
+  },
+  "VIII": {
+   "en": {
+    "past": "redeemed",
+    "pp": "redeemed",
+    "pres3": "redeems",
+    "ing": "redeeming"
+   }
+  }
+ },
+ "لتت": {
+  "I": {
+   "masdar": "لَتّ",
+   "en": {
+    "past": "pounded",
+    "pp": "pounded",
+    "pres3": "pounds",
+    "ing": "pounding"
+   }
+  }
+ },
+ "فحح": {
+  "I": {
+   "trans": false,
+   "masdar": "فَحِيح",
+   "en": {
+    "past": "hissed",
+    "pres3": "hisses",
+    "ing": "hissing"
+   }
+  }
+ },
+ "لحح": {
+  "I": {
+   "trans": false,
+   "masdar": "لَحّ",
+   "bab": "ai"
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "implored",
+    "pres3": "implores",
+    "ing": "imploring"
+   }
+  }
+ },
+ "خزز": {
+  "I": {
+   "masdar": "خَزّ",
+   "en": {
+    "past": "pierced",
+    "pp": "pierced",
+    "pres3": "pierces",
+    "ing": "piercing"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "pierced",
+    "pp": "pierced",
+    "pres3": "pierces",
+    "ing": "piercing"
+   }
+  }
+ },
+ "شفف": {
+  "I": {
+   "trans": false,
+   "masdar": "شُفُوف"
+  },
+  "VIII": {
+   "en": {
+    "past": "drank up",
+    "pp": "drunk up",
+    "pres3": "drinks up",
+    "ing": "drinking up"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "looked",
+    "pres3": "looks",
+    "ing": "looking"
+   }
+  }
+ },
+ "طمم": {
+  "I": {
+   "masdar": "طَمّ",
+   "en": {
+    "past": "overflowed",
+    "pp": "overflowed",
+    "pres3": "overflows",
+    "ing": "overflowing"
+   }
+  }
+ },
+ "كبب": {
+  "I": {
+   "masdar": "كَبّ",
+   "en": {
+    "past": "prostrated",
+    "pp": "prostrated",
+    "pres3": "prostrates",
+    "ing": "prostrating"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "balled",
+    "pp": "balled",
+    "pres3": "balls",
+    "ing": "balling"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "threw down",
+    "pp": "thrown down",
+    "pres3": "throws down",
+    "ing": "throwing down"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "fell prostrate",
+    "pres3": "falls prostrate",
+    "ing": "falling prostrate"
+   }
+  }
+ },
+ "غثث": {
+  "I": {
+   "trans": false,
+   "masdar": "غَثَاثَة"
+  }
+ },
+ "دعع": {
+  "I": {
+   "trans": true,
+   "masdar": "دَعّ",
+   "en": {
+    "past": "rebuffed",
+    "pp": "rebuffed",
+    "pres3": "rebuffs",
+    "ing": "rebuffing"
+   }
+  }
+ },
+ "هجج": {
+  "I": {
+   "trans": false,
+   "masdar": "هَجِيج",
+   "en": {
+    "past": "burned",
+    "pres3": "burns",
+    "ing": "burning"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "set ablaze",
+    "pp": "set ablaze",
+    "pres3": "sets ablaze",
+    "ing": "setting ablaze"
+   }
+  }
+ },
+ "رجج": {
+  "I": {
+   "masdar": "رَجّ",
+   "en": {
+    "past": "convulsed",
+    "pp": "convulsed",
+    "pres3": "convulses",
+    "ing": "convulsing"
+   }
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "كنن": {
+  "I": {
+   "masdar": "كَنّ",
+   "en": {
+    "past": "hid",
+    "pp": "hidden",
+    "pres3": "hides",
+    "ing": "hiding"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "hid",
+    "pp": "hidden",
+    "pres3": "hides",
+    "ing": "hiding"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "hid",
+    "pp": "hidden",
+    "pres3": "hides",
+    "ing": "hiding"
+   }
+  },
+  "VIII": {
+   "trans": false
+  },
+  "X": {
+   "trans": false
+  }
+ },
+ "صمم": {
+  "I": {
+   "trans": false,
+   "masdar": "صَمَم"
+  },
+  "II": {
+   "en": {
+    "past": "deafened",
+    "pp": "deafened",
+    "pres3": "deafens",
+    "ing": "deafening"
+   }
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "gave a deaf ear",
+    "pres3": "gives a deaf ear",
+    "ing": "giving a deaf ear"
+   }
+  }
+ },
+ "غطط": {
+  "I": {
+   "trans": true,
+   "masdar": "غَطّ",
+   "en": {
+    "past": "immersed",
+    "pp": "immersed",
+    "pres3": "immerses",
+    "ing": "immersing"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "immersed",
+    "pp": "immersed",
+    "pres3": "immerses",
+    "ing": "immersing"
+   }
+  },
+  "VII": {
+   "trans": false
+  }
+ },
+ "ءبب": {
+  "I": {
+   "trans": false,
+   "en": {
+    "past": "longed",
+    "pres3": "longs",
+    "ing": "longing"
+   }
+  }
+ },
+ "غلل": {
+  "I": {
+   "masdar": "غَلّ",
+   "en": {
+    "past": "inserted",
+    "pp": "inserted",
+    "pres3": "inserts",
+    "ing": "inserting"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "applied an iron collar or manacles",
+    "pp": "applied an iron collar or manacles",
+    "pres3": "applies an iron collar or manacles",
+    "ing": "applying an iron collar or manacles"
+   }
+  },
+  "IV": {
+   "trans": true,
+   "en": {
+    "past": "produced",
+    "pp": "produced",
+    "pres3": "produces",
+    "ing": "producing"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "entered",
+    "pres3": "enters",
+    "ing": "entering"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "entered",
+    "pres3": "enters",
+    "ing": "entering"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "raked in",
+    "pp": "raked in",
+    "pres3": "rakes in",
+    "ing": "raking in"
+   }
+  }
+ },
+ "غشش": {
+  "I": {
+   "masdar": "غَشّ",
+   "en": {
+    "past": "acted dishonestly",
+    "pres3": "acts dishonestly",
+    "ing": "acting dishonestly"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "acted dishonestly",
+    "pres3": "acts dishonestly",
+    "ing": "acting dishonestly"
+   }
+  },
+  "VII": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": false
+  },
+  "X": {
+   "en": {
+    "past": "regarded as dishonest or as a fraud",
+    "pp": "regarded as dishonest or as a fraud",
+    "pres3": "regards as dishonest or as a fraud",
+    "ing": "regarding as dishonest or as a fraud"
+   }
+  }
+ },
+ "تفف": {
+  "I": {
+   "trans": false,
+   "en": {
+    "past": "spat",
+    "pres3": "spits",
+    "ing": "spitting"
+   },
+   "bab": "au"
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "said \"phew\"",
+    "pres3": "says \"phew\"",
+    "ing": "saying \"phew\""
+   }
+  }
+ },
+ "حصص": {
+  "I": {
+   "en": {
+    "past": "fell as a share",
+    "pres3": "falls as a share",
+    "ing": "falling as a share"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "shared",
+    "pp": "shared",
+    "pres3": "shares",
+    "ing": "sharing"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "allotted someone his share",
+    "pp": "allotted someone his share",
+    "pres3": "allots someone his share",
+    "ing": "allotting someone his share"
+   }
+  }
+ },
+ "دمم": {
+  "I": {
+   "masdar": "دَمّ",
+   "en": {
+    "past": "coated",
+    "pp": "coated",
+    "pres3": "coats",
+    "ing": "coating"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "rubbed",
+    "pp": "rubbed",
+    "pres3": "rubs",
+    "ing": "rubbing"
+   }
+  }
+ },
+ "جصص": {
+  "II": {
+   "en": {
+    "past": "plastered",
+    "pp": "plastered",
+    "pres3": "plasters",
+    "ing": "plastering"
+   }
+  }
+ },
+ "دنن": {
+  "I": {
+   "trans": false,
+   "masdar": "دَنِين",
+   "en": {
+    "past": "buzzed",
+    "pres3": "buzzes",
+    "ing": "buzzing"
+   }
+  }
+ },
+ "شنن": {
+  "I": {
+   "trans": true,
+   "masdar": "شَنّ",
+   "en": {
+    "past": "made a raid",
+    "pp": "made a raid",
+    "pres3": "makes a raid",
+    "ing": "making a raid"
+   }
+  },
+  "IV": {
+   "trans": true,
+   "en": {
+    "past": "made a raid",
+    "pp": "made a raid",
+    "pres3": "makes a raid",
+    "ing": "making a raid"
+   }
+  }
+ },
+ "تخخ": {
+  "I": {
+   "trans": false,
+   "en": {
+    "past": "became sour",
+    "pres3": "becomes sour",
+    "ing": "becoming sour"
+   }
+  }
+ },
+ "دفف": {
+  "I": {
+   "trans": false,
+   "masdar": "دَفِيف",
+   "en": {
+    "past": "flapped the wings",
+    "pres3": "flaps the wings",
+    "ing": "flapping the wings"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "hurried",
+    "pres3": "hurries",
+    "ing": "hurrying"
+   }
+  }
+ },
+ "ءحح": {
+  "I": {
+   "trans": false,
+   "masdar": "أَحّ",
+   "en": {
+    "past": "coughed",
+    "pres3": "coughs",
+    "ing": "coughing"
+   }
+  }
+ },
+ "مزز": {
+  "I": {
+   "trans": true,
+   "masdar": "مَزّ",
+   "en": {
+    "past": "sucked",
+    "pp": "sucked",
+    "pres3": "sucks",
+    "ing": "sucking"
+   }
+  }
+ },
+ "نزز": {
+  "I": {
+   "trans": false,
+   "masdar": "نَزِيز",
+   "en": {
+    "past": "seeped",
+    "pres3": "seeps",
+    "ing": "seeping"
+   }
+  }
+ },
+ "طنن": {
+  "I": {
+   "trans": false,
+   "masdar": "طَنِين",
+   "en": {
+    "past": "rang",
+    "pres3": "rings",
+    "ing": "ringing"
+   }
+  }
+ },
+ "غزز": {
+  "IV": {
+   "trans": false
+  }
+ },
+ "لزز": {
+  "I": {
+   "masdar": "لَزّ",
+   "en": {
+    "past": "tied",
+    "pp": "tied",
+    "pres3": "ties",
+    "ing": "tying"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "connected or joined firmly",
+    "pp": "connected or joined firmly",
+    "pres3": "connects or joins firmly",
+    "ing": "connecting or joining firmly"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VI": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "قصص": {
+  "I": {
+   "masdar": "قَصّ",
+   "en": {
+    "past": "cut",
+    "pp": "cut",
+    "pres3": "cuts",
+    "ing": "cutting"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "retaliated",
+    "pres3": "retaliates",
+    "ing": "retaliating"
+   }
+  },
+  "V": {
+   "trans": true,
+   "en": {
+    "past": "followed someone’s tracks",
+    "pp": "followed someone’s tracks",
+    "pres3": "follows someone’s tracks",
+    "ing": "following someone’s tracks"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "followed someone’s tracks",
+    "pp": "followed someone’s tracks",
+    "pres3": "follows someone’s tracks",
+    "ing": "following someone’s tracks"
+   }
+  }
+ },
+ "كشش": {
+  "I": {
+   "trans": false,
+   "en": {
+    "past": "recoiled",
+    "pres3": "recoils",
+    "ing": "recoiling"
+   }
+  }
+ },
+ "غفف": {
+  "I": {
+   "trans": true,
+   "en": {
+    "past": "took unawares",
+    "pp": "taken unawares",
+    "pres3": "takes unawares",
+    "ing": "taking unawares"
+   }
+  }
+ },
+ "كتت": {
+  "I": {
+   "trans": false,
+   "masdar": "كَتّ",
+   "en": {
+    "past": "hummed softly",
+    "pres3": "hums softly",
+    "ing": "humming softly"
+   }
+  }
+ },
+ "هسس": {
+  "I": {
+   "trans": false,
+   "masdar": "هَسّ",
+   "en": {
+    "past": "whispered",
+    "pres3": "whispers",
+    "ing": "whispering"
+   }
+  }
+ },
+ "طقق": {
+  "I": {
+   "trans": false,
+   "masdar": "طَقّ",
+   "en": {
+    "past": "cracked",
+    "pres3": "cracks",
+    "ing": "cracking"
+   }
+  }
+ },
+ "غمم": {
+  "I": {
+   "masdar": "غَمّ",
+   "en": {
+    "past": "covered",
+    "pp": "covered",
+    "pres3": "covers",
+    "ing": "covering"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "covered",
+    "pp": "covered",
+    "pres3": "covers",
+    "ing": "covering"
+   }
+  },
+  "VII": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "كمم": {
+  "I": {
+   "masdar": "كَمّ",
+   "en": {
+    "past": "covered",
+    "pp": "covered",
+    "pres3": "covers",
+    "ing": "covering"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "muzzled",
+    "pp": "muzzled",
+    "pres3": "muzzles",
+    "ing": "muzzling"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "provided with sleeves",
+    "pp": "provided with sleeves",
+    "pres3": "provides with sleeves",
+    "ing": "providing with sleeves"
+   }
+  }
+ }
+}

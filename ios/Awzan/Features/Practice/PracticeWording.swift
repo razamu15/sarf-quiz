@@ -8,7 +8,7 @@ import SarfQuiz
 /// answers' words, the group labels and the sentence under each, the lines saying how
 /// to bring a row back, and the floating row's words. Every
 /// sentence here is about the app: what a tap does, what Start does. The names of
-/// grammar ideas (māḍī, Hollow, Parse the word) are the glossary's.
+/// grammar ideas (māḍī, Hollow, Break down the word) are the glossary's.
 ///
 /// Used by: the Practice screen, its sections and its floating row; PracticeCardAnswers.
 enum PracticeWording {

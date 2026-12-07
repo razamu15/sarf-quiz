@@ -8,8 +8,7 @@ extension TablesModel {
     ///
     /// Used by: the button under the pickers, the line above it, the table.
     var chart: Chart? {
-        guard let verb = chosen else { return nil }
-        let spec = ConjugationSpec(root: verb.root, form: verb.form, shape: shape)
+        guard let verb = chosen, let spec = shownSpec else { return nil }
         guard let words = conjugation.fullTable(spec) else { return .missing }
         // The count comes from the words, so a chart with a gap says so.
         let rows = tense.slots.compactMap { slot in words[slot].map { ChartRow(slot: slot, word: $0) } }
@@ -28,6 +27,14 @@ extension TablesModel {
     /// Only the present has a mood.
     var showsMood: Bool { tense == .mudari }
 
+    /// The verb, its form and the chart the pickers name, or nil while searching.
+    /// It is the left side of a comparison.
+    ///
+    /// Used by: the chart, and the comparison.
+    var shownSpec: ConjugationSpec? {
+        chosen.map { ConjugationSpec(root: $0.root, form: $0.form, shape: shape) }
+    }
+
     /// The chart the pickers name. A remembered voice or mood that the tense
     /// doesn't use is not part of it.
     private var shape: ChartShape {
@@ -40,6 +47,10 @@ extension TablesModel {
     /// while searching.
     ///
     /// Used by: the voice row.
+    ///
+    /// FUTURE FIX, majhūl reason: every verb with no passive is called intransitive.
+    /// Forms VII and IX have no majhūl whatever the verb; all 16 in the lexicon are
+    /// intransitive today, but a transitive one would be given the wrong reason.
     var majhulGap: MajhulGap? {
         guard let verb = chosen, !conjugation.hasPassive(verb.root, form: verb.form) else { return nil }
         // The citation's first word, so a form with no chart (IX) still names itself.
@@ -51,7 +62,7 @@ extension TablesModel {
     ///
     /// Used by: the word bar.
     func name(of verb: ChosenVerb) -> VerbName {
-        VerbName(citation: conjugation.citation(verb.root, form: verb.form), gloss: verb.details.gloss)
+        VerbName(citation: conjugation.citation(verb.root, form: verb.form), meanings: verb.details.meanings)
     }
 
     /// The name of the shown verb, or nil while searching.

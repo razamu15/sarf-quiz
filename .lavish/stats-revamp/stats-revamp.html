@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" data-theme="midad" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stats · mistakes first</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+  *{box-sizing:border-box}
+  html{background:var(--ground)}
+  body{margin:0 auto;max-width:1220px;padding:32px 20px 96px;background:var(--ground);color:var(--ink);font:16px/1.55 var(--font-sans)}
+  h1{font:600 36px/1.15 var(--font-serif);margin:0 0 8px}
+  h2{font:600 26px/1.2 var(--font-serif);margin:56px 0 4px;padding-top:20px;border-top:1px solid var(--line)}
+  h2 .num{color:var(--ink-faint);margin-right:6px}
+  h3{font:600 15px/1.3 var(--font-sans);margin:0 0 6px}
+  p{margin:6px 0}
+  .lede{color:var(--ink-muted);max-width:76ch}
+  .quote{border-left:3px solid var(--select);background:var(--raised);padding:8px 14px;border-radius:0 10px 10px 0;margin:10px 0;color:var(--ink-muted);font-style:italic;max-width:84ch}
+  code{font:13px ui-monospace,Menlo,monospace;background:var(--fill);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+  .ar{font-family:var(--font-arabic);direction:rtl;unicode-bidi:isolate}
+  .muted{color:var(--ink-muted)} .small{font-size:13px}
+  .rec{display:inline-block;font:600 11px/16px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--select-line);background:var(--select-soft);border-radius:99px;padding:1px 8px}
+
+  .summary{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:20px}
+  .sumcard{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+  .sumcard a{color:inherit;text-decoration:none}
+  .sumcard b{display:block;font:600 17px/1.25 var(--font-serif);margin-bottom:4px}
+  .sumcard span{font-size:13px;color:var(--ink-muted)}
+
+  .cols{display:grid;gap:22px;margin-top:16px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,262px),1fr))}
+  .col{min-width:0}
+  .cap{margin:0 0 8px}
+  .cap b{display:block;font-size:14px}
+  .cap span{display:block;font-size:13px;color:var(--ink-muted)}
+  .col.is-rec{outline:2px solid var(--select-line);outline-offset:8px;border-radius:18px}
+  .shot{display:block;width:100%;max-width:262px;border:1px solid var(--line-strong);border-radius:30px}
+  .fit{width:262px;max-width:100%}
+  .fit > .ph{zoom:.652}
+  .gone{position:relative;display:inline-block}
+  .gone::after{content:"";position:absolute;inset:0;border:3px dashed var(--sign);border-radius:30px;pointer-events:none}
+
+  /* ───── the phone mock (402 × 874 pt) ───── */
+  .ph{width:402px;height:874px;position:relative;overflow:hidden;background:var(--ground);border:1px solid var(--line-strong);border-radius:46px;font-family:var(--font-sans);color:var(--ink)}
+  .ph-status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 52px;font:600 17px var(--font-sans);z-index:4;background:var(--ground)}
+  .ph-status i{width:120px;height:36px;background:#000;border-radius:20px;position:absolute;left:141px;top:11px}
+  .ph-nav{position:absolute;top:54px;left:0;right:0;height:44px;display:flex;align-items:center;padding:0 12px;z-index:4;background:var(--ground);font:400 17px var(--font-sans);color:var(--select-line)}
+  .ph-nav::before{content:"";width:11px;height:11px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:0 6px 0 8px}
+  .ph-scroll{position:absolute;top:54px;left:0;right:0;bottom:83px;padding:6px 16px 24px;overflow:hidden}
+  .ph-title{font:500 34px/41px var(--font-serif);margin:0 0 12px}
+  .ph-head{display:flex;align-items:center;gap:6px;margin:14px 0 12px}
+  .ph-head .ph-title{margin:0}
+  .bk{width:36px;height:36px;display:flex;align-items:center;justify-content:center;margin-left:-8px;color:var(--select-line)}
+  .bk::before{content:"";width:12px;height:12px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin-left:4px}
+  .ph-tabs{position:absolute;left:0;right:0;bottom:0;height:83px;background:var(--raised);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-top:8px;z-index:5}
+  .ph-tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font:500 11px var(--font-sans);color:var(--ink-faint)}
+  .ph-tabs div b{width:26px;height:22px;border-radius:6px;background:var(--ink-faint);opacity:.55}
+  .ph-tabs div.on{color:var(--ink)} .ph-tabs div.on b{background:var(--ink);opacity:1}
+  .segc{display:flex;background:var(--fill);border-radius:10px;padding:2px;margin:0 0 20px}
+  .segc span{flex:1;text-align:center;font:600 14px/30px var(--font-sans);color:var(--ink-muted);border-radius:8px}
+  .segc span.on{background:var(--raised);color:var(--ink);box-shadow:0 1px 2px #1d1a1622}
+  .sl{font:600 15px/20px var(--font-sans);color:var(--ink-muted);margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+  .sl small{font:400 13px var(--font-sans);color:var(--ink-faint)}
+  .sec{margin:0 0 24px}
+  .hint{font:400 13px/18px var(--font-sans);color:var(--ink-muted);margin:6px 2px 0}
+  .box{background:var(--raised);border:1px solid var(--line);border-radius:14px}
+
+  /* mistake: you said → it was */
+  .said{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 11px;font:600 15px/22px var(--font-sans);white-space:nowrap}
+  .said.no{background:var(--sign-soft);color:var(--sign)}
+  .said.no s{text-decoration-thickness:1.5px}
+  .said.yes{background:var(--correct-soft);color:var(--correct)}
+  .said .ar{font:400 20px/22px var(--font-arabic)}
+  .arrow{color:var(--ink-faint);font:500 16px var(--font-sans)}
+  .pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cat{font:600 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+  .times{font:600 20px/24px var(--font-serif);color:var(--ink)} .times small{font:400 13px var(--font-sans);color:var(--ink-muted)}
+
+  /* A · mistake cards */
+  .mk{background:var(--raised);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 12px}
+  .mk-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .mk-ex{display:flex;align-items:baseline;gap:10px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+  .mk-ex .ar{font:400 30px/36px var(--font-arabic)}
+  .mk-ex span{font:400 13px/17px var(--font-sans);color:var(--ink-muted)}
+  .tip{font:400 14px/19px var(--font-sans);color:var(--ink-muted);margin:8px 0 0;padding-left:10px;border-left:2px solid var(--select)}
+  .mk-f{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+  .share{flex:1;margin-right:12px}
+  .share i{display:block;height:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+  .share i b{display:block;height:100%;background:var(--sign);opacity:.75}
+  .share span{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+  .btn-o{border:1px solid var(--line-strong);border-radius:99px;padding:5px 14px;font:600 14px var(--font-sans);color:var(--ink);background:var(--raised);white-space:nowrap}
+  .more{font:600 15px var(--font-sans);color:var(--select-line);padding:4px 2px}
+
+  /* B · confusion grids */
+  .cg{background:var(--raised);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 12px}
+  .cg-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .cg-h b{font:600 16px var(--font-sans)}
+  .cg table{border-collapse:separate;border-spacing:3px;width:100%;font:500 13px var(--font-sans)}
+  .cg th{font:500 12px/14px var(--font-sans);color:var(--ink-muted);text-align:center;padding:2px;background:none;border:0}
+  .cg th.r{text-align:right;padding-right:6px;white-space:nowrap}
+  .cg td{height:38px;text-align:center;border-radius:8px;border:0;padding:0;font:600 15px var(--font-sans)}
+  .cg td.d{background:var(--fill);color:var(--ink-faint);font-weight:400}
+  .cg td.z{background:var(--ground);color:var(--ink-faint);font-weight:400}
+  .cg .axis{font:400 11px var(--font-sans);color:var(--ink-faint);letter-spacing:.04em;text-transform:uppercase}
+
+  /* C · one focus, then a list */
+  .focus{background:var(--raised);border:1.5px solid var(--sign);border-radius:22px;padding:16px 18px;margin:0 0 14px}
+  .focus .lead{font:600 13px/18px var(--font-sans);color:var(--sign);letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+  .focus h4{font:600 20px/26px var(--font-sans);margin:0 0 10px}
+  .focus .words{display:flex;gap:14px;justify-content:flex-end;margin:10px 0 2px}
+  .focus .words span{font:400 30px/38px var(--font-arabic)}
+  .btn-p{display:block;text-align:center;background:var(--action);color:var(--on-action);border-radius:99px;font:600 16px/44px var(--font-sans);margin-top:12px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .row .pair .said{font-size:14px;padding:2px 9px}
+  .row .n{font:600 15px var(--font-sans);color:var(--ink-muted)}
+
+  /* heat map: kind of question × form */
+  .hm{background:var(--raised);border:1px solid var(--line);border-radius:18px;padding:12px 10px 10px}
+  .hm table{border-collapse:separate;border-spacing:3px;width:100%}
+  .hm th{font:600 12px var(--font-sans);color:var(--ink-muted);text-align:center;padding:2px 0;background:none;border:0}
+  .hm th.r{text-align:left;padding-left:2px;white-space:nowrap;font-size:13px;color:var(--ink)}
+  .hm td{height:30px;text-align:center;border-radius:7px;font:600 11px var(--font-sans);border:0;padding:0}
+  .hm td.na{background:transparent;border:1px dashed var(--line);color:var(--ink-faint);font-weight:400}
+  .legend{display:flex;align-items:center;gap:6px;font:400 12px var(--font-sans);color:var(--ink-muted);margin:8px 4px 0;flex-wrap:wrap}
+  .legend i{width:16px;height:12px;border-radius:3px;display:inline-block}
+
+  /* worded weak spots */
+  .ws{padding:12px 14px;border-top:1px solid var(--line)}
+  .ws:first-child{border-top:0}
+  .ws-h{display:flex;justify-content:space-between;align-items:baseline}
+  .ws-h b{font:600 15px var(--font-sans)} .ws-h span{font:600 15px var(--font-sans);color:var(--sign)}
+  .ws p{font:400 13px/18px var(--font-sans);color:var(--ink-muted);margin:2px 0 6px}
+  .ws i{display:block;height:6px;border-radius:3px;background:var(--fill)} .ws i b{display:block;height:100%;border-radius:3px;background:var(--select)}
+
+  /* pronoun chart */
+  .pc{background:var(--raised);border:1px solid var(--line);border-radius:18px;padding:12px 12px 10px}
+  .pc table{border-collapse:separate;border-spacing:4px;width:100%;direction:rtl}
+  .pc th{font:500 11px var(--font-sans);color:var(--ink-muted);background:none;border:0;padding:0 2px;text-align:center;direction:ltr}
+  .pc td{height:48px;border-radius:9px;text-align:center;border:0;padding:2px 0}
+  .pc td .ar{display:block;font:400 19px/24px var(--font-arabic)}
+  .pc td small{display:block;font:600 11px/13px var(--font-sans);direction:ltr}
+  .pc td.none{background:transparent}
+
+  /* totals strip */
+  .tline{display:flex;justify-content:space-between;font:400 14px var(--font-sans);color:var(--ink-muted);padding:10px 14px}
+  .tline b{color:var(--ink);font:600 17px var(--font-serif);display:block}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tiles div{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .tiles b{display:block;font:600 22px/26px var(--font-sans)} .tiles span{font:400 13px var(--font-sans);color:var(--ink-muted)}
+
+  /* More screen */
+  .lg{background:var(--raised);border:1px solid var(--line);border-radius:14px;margin:0 0 18px}
+  .lg .li{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-top:1px solid var(--line);font:400 16px var(--font-sans)}
+  .lg .li:first-child{border-top:0}
+  .lg .li small{display:block;font:400 13px/17px var(--font-sans);color:var(--ink-muted);margin-top:2px}
+  .tog{width:51px;height:31px;border-radius:99px;background:var(--fill);position:relative;flex:none;margin-left:10px}
+  .tog::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}
+  .tog.on{background:var(--correct)} .tog.on::after{left:22px}
+  .li.new{box-shadow:inset 3px 0 0 var(--select)}
+  .val{color:var(--ink-muted)}
+  .chev{color:var(--ink-faint)}
+
+  /* review page bits */
+  form.q{background:var(--raised);border:1px solid var(--line-strong);border-radius:14px;padding:14px 16px;margin:18px 0 0}
+  form.q fieldset{border:0;padding:0;margin:0 0 12px}
+  form.q legend{font:600 14px/20px var(--font-sans);margin-bottom:6px;padding:0}
+  form.q .choices{display:flex;flex-wrap:wrap;gap:8px}
+  form.q label.c{display:flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--line-strong);border-radius:10px;cursor:pointer;font-size:14px;background:var(--ground)}
+  form.q label.c:has(input:checked){background:var(--select-soft);border-color:var(--select-line)}
+  form.q input[type=text]{width:100%;font:14px/1.4 var(--font-sans);padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--ground);color:var(--ink)}
+  form.q .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  form.q button[type=submit]{background:var(--action);color:var(--on-action);border:0;border-radius:10px;padding:9px 18px;font:600 14px var(--font-sans);cursor:pointer}
+  form.q .queued{font-size:13px;color:var(--correct);display:none}
+  form.q.is-queued .queued{display:inline}
+  .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--raised);margin-top:12px}
+  .wrap table{border-collapse:collapse;width:100%;font-size:14px}
+  .wrap th,.wrap td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .wrap th{color:var(--ink-muted);font-weight:600;background:var(--fill)}
+  .wrap tr:last-child td{border-bottom:0}
+  .ok{color:var(--correct);font-weight:600} .cost{color:var(--select-line);font-weight:600} .open{color:var(--sign);font-weight:600}
+  .goes{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:14px 0 0}
+  .goes div{background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--sign);border-radius:0 12px 12px 0;padding:8px 12px;font-size:14px;min-width:0}
+  .goes div.keep{border-left-color:var(--correct)}
+  .goes b{display:block}
+</style>
+</head>
+<body>
+
+<h1>Stats, rebuilt around your mistakes</h1>
+<p class="lede">From your note: drop the consistency and streak charts, and put <b>the mistakes you make most</b> and <b>where you are weakest</b> at the top, drawn so they can be read at a glance. Plus a setting to turn off History. Everything here uses sample numbers, and every visual is built from what the app already saves (§6 says what each one costs).</p>
+
+<div class="summary">
+  <div class="sumcard"><a href="#today"><b>0 · Today</b><span>What's there now, and what goes.</span></a></div>
+  <div class="sumcard"><a href="#mistakes"><b>1 · Common mistakes</b><span>Three ways to draw them at the top. Pick one.</span></a></div>
+  <div class="sumcard"><a href="#weak"><b>2 · Where you're weak</b><span>A map by form, a worded list, a pronoun chart. Pick any.</span></a></div>
+  <div class="sumcard"><a href="#totals"><b>3 · The totals</b><span>Keep the small numbers, shrink them, or drop them.</span></a></div>
+  <div class="sumcard"><a href="#history"><b>4 · Turning History off</b><span>Where the setting lives, and what the page looks like without it.</span></a></div>
+  <div class="sumcard"><a href="#together"><b>5 · The whole page</b><span>My recommended picks, together.</span></a></div>
+  <div class="sumcard"><a href="#cost"><b>6 · What each part takes</b><span>The data behind each visual.</span></a></div>
+</div>
+
+<!-- ───────────────────────── 0 · today ───────────────────────── -->
+<h2 id="today"><span class="num">0</span>Today</h2>
+<p class="lede">The Stats segment top to bottom: four tiles, the last 30 days as a line, quizzes per week as bars, weak spots as bars, accuracy bars by question / form / verb type, and the five most common mistakes as text <i>at the very bottom</i>. These are the design gallery's samples.</p>
+<div class="cols">
+  <div class="col"><p class="cap"><b>Tiles and the by-question bars</b><span>Percentages, one row per kind.</span></p><img class="shot" src="today-stats-components.png" alt=""></div>
+  <div class="col"><p class="cap"><b>The trend</b><span>Goes, as you asked.</span></p><span class="gone"><img class="shot" src="today-stats-components-trend.png" alt=""></span></div>
+  <div class="col"><p class="cap"><b>Other states</b><span>Empty and loading.</span></p><img class="shot" src="today-stats-components-states.png" alt=""></div>
+</div>
+<div class="goes">
+  <div><b>Goes: Last 30 days</b>The accuracy line.</div>
+  <div><b>Goes: Quizzes per week</b>The bar chart.</div>
+  <div><b>Goes: the streak tile</b>Its "best 14" too.</div>
+  <div><b>Goes: the breakdown bars</b>Replaced by the map in §2 (by question × form in one picture).</div>
+  <div class="keep"><b>Moves to the top: common mistakes</b>Redrawn, §1.</div>
+  <div class="keep"><b>Stays: weak spots + Drill these now</b>Redrawn, §2.</div>
+</div>
+
+<!-- ───────────────────────── 1 · mistakes ───────────────────────── -->
+<h2 id="mistakes"><span class="num">1</span>Common mistakes, at the top</h2>
+<p class="lede">Today a mistake is one line, <i>"Voice: picked maʿrūf, was majhūl 9×"</i>. Each option below says the same fact as <span class="said no"><s>what you said</s></span> → <span class="said yes">what it was</span>, and adds what makes it useful: <b>a real word you got wrong</b>, and <b>the tip that explains it</b>.</p>
+<div class="cols" id="mistakeCols"></div>
+<form class="q" data-lavish-question="mistakes" onsubmit="return send(event,'mistakes','Stats common mistakes: build {style}. Example word on each: {example}. Tip on each: {tip}. A drill button on each: {drill}. Notes: {notes}')">
+  <fieldset><legend>How the mistakes are drawn</legend><div class="choices">
+    <label class="c"><input type="radio" name="style" value="A (mistake cards)" checked> A · cards</label>
+    <label class="c"><input type="radio" name="style" value="B (confusion grids)"> B · grids</label>
+    <label class="c"><input type="radio" name="style" value="C (one focus, then a list)"> C · one focus, then a list</label></div></fieldset>
+  <fieldset><legend>Show a word you got wrong on each?</legend><div class="choices">
+    <label class="c"><input type="radio" name="example" value="yes" checked> Yes</label>
+    <label class="c"><input type="radio" name="example" value="no"> No</label></div></fieldset>
+  <fieldset><legend>Show the tip that explains it?</legend><div class="choices">
+    <label class="c"><input type="radio" name="tip" value="yes" checked> Yes</label>
+    <label class="c"><input type="radio" name="tip" value="no"> No</label></div></fieldset>
+  <fieldset><legend>A "Drill this" button on each mistake? (it needs a new kind of drill, §6)</legend><div class="choices">
+    <label class="c"><input type="radio" name="drill" value="yes, a new mistake drill"> Yes</label>
+    <label class="c"><input type="radio" name="drill" value="not now, keep Drill these now on the weak spots only" checked> Not now</label></div></fieldset>
+  <input type="text" name="notes" placeholder="Anything to change, e.g. how many to show, the wording 'You said / It was'…">
+  <div class="actions"><button type="submit">Queue answer</button><span class="queued">Queued ✓</span></div>
+</form>
+
+<!-- ───────────────────────── 2 · weak ───────────────────────── -->
+<h2 id="weak"><span class="num">2</span>Where you're weak</h2>
+<p class="lede">Today's weak spots are bars of <i>a kind of question in one form</i> ("Voice · Form VII, 39%"), and the breakdown below them repeats percentages one dimension at a time. These are three pictures of the same answers. They don't exclude each other: pick any.</p>
+<div class="cols" id="weakCols"></div>
+<form class="q" data-lavish-question="weak" onsubmit="return sendWeak(event)">
+  <fieldset><legend>Which to build (any)</legend><div class="choices">
+    <label class="c"><input type="checkbox" name="weak" value="A (map: kind of question × form)" checked> A · the map</label>
+    <label class="c"><input type="checkbox" name="weak" value="B (worded weak spots with Drill)"> B · worded list</label>
+    <label class="c"><input type="checkbox" name="weak" value="C (pronoun chart for the doer)" checked> C · pronoun chart</label></div></fieldset>
+  <input type="text" name="notes" placeholder="Anything to change, e.g. colours, the 10-answer threshold…">
+  <div class="actions"><button type="submit">Queue answer</button><span class="queued">Queued ✓</span></div>
+</form>
+
+<!-- ───────────────────────── 3 · totals ───────────────────────── -->
+<h2 id="totals"><span class="num">3</span>The totals</h2>
+<p class="lede">Quizzes, questions and accuracy don't tell you what to work on, but they're the one place that says how much you've done. Home's stat strip already shows this week's numbers.</p>
+<div class="cols" id="totalCols"></div>
+<form class="q" data-lavish-question="totals" onsubmit="return send(event,'totals','Stats totals: {totals}. Notes: {notes}')">
+  <fieldset><legend>The totals</legend><div class="choices">
+    <label class="c"><input type="radio" name="totals" value="one line at the bottom" checked> One line at the bottom</label>
+    <label class="c"><input type="radio" name="totals" value="three tiles at the top, no streak"> Three tiles at the top</label>
+    <label class="c"><input type="radio" name="totals" value="drop them"> Drop them</label></div></fieldset>
+  <input type="text" name="notes" placeholder="Anything to change…">
+  <div class="actions"><button type="submit">Queue answer</button><span class="queued">Queued ✓</span></div>
+</form>
+
+<!-- ───────────────────────── 4 · history ───────────────────────── -->
+<h2 id="history"><span class="num">4</span>Turning History off</h2>
+<p class="lede">A new switch, <b>Show history</b>. Off, the page loses its Stats | History control and is simply <b>Stats</b>; More's row reads "Stats". Answers are still saved, because every number on Stats is counted from them, so turning it back on brings the whole list back.</p>
+<p class="quote">Side note: the Stats | History page itself is still behind the developer-only <code>Detailed stats</code> lever (D86), so this switch only matters once Stats is offered to students. It would be a student setting from the start.</p>
+<div class="cols" id="historyCols"></div>
+<form class="q" data-lavish-question="history" onsubmit="return send(event,'history','History setting: put it in {where}, default {default}. Notes: {notes}')">
+  <fieldset><legend>Where the switch lives</legend><div class="choices">
+    <label class="c"><input type="radio" name="where" value="More → Study" checked> More → Study</label>
+    <label class="c"><input type="radio" name="where" value="a new More → Stats section"> A new More → Stats section</label></div></fieldset>
+  <fieldset><legend>On or off at first launch</legend><div class="choices">
+    <label class="c"><input type="radio" name="default" value="on" checked> On</label>
+    <label class="c"><input type="radio" name="default" value="off"> Off</label></div></fieldset>
+  <input type="text" name="notes" placeholder="Anything to change, e.g. the wording of the switch…">
+  <div class="actions"><button type="submit">Queue answer</button><span class="queued">Queued ✓</span></div>
+</form>
+
+<!-- ───────────────────────── 5 · together ───────────────────────── -->
+<h2 id="together"><span class="num">5</span>The whole page, with your picks</h2>
+<p class="lede"><b>Round 2.</b> Your picks together: three tiles (no streak), the mistake cards with a word and a tip, the map, then the pronoun chart. The back chevron now sits beside the heading with no label.</p>
+<p class="quote">One thing to settle: the page opens from Home's stat strip <i>and</i> from More. A plain back chevron returns to wherever you came from, as iOS does. "Always to Home" would mean the chevron on the page opened from More switches you to the Home tab. I've drawn the plain chevron and would build it as "back to where you came from" unless you say otherwise.</p>
+<div class="cols" id="allCols"></div>
+
+<!-- ───────────────────────── 6 · cost ───────────────────────── -->
+<h2 id="cost"><span class="num">6</span>What each part takes</h2>
+<p class="lede">Every visual reads answers the app already saves: each answer keeps its word (root, form, verb type, tense, voice, iʿrāb, person) and each row of a parse card says right or wrong. Nothing needs a change to what is saved.</p>
+<div class="wrap"><table>
+  <tr><th>Part</th><th>Reads</th><th>New work</th></tr>
+  <tr><td>Mistake: you said → it was, how often</td><td>The mistake count Stats already makes, over your latest 500 questions with a mistake</td><td class="ok">None. Only redrawn.</td></tr>
+  <tr><td>Mistake: a word you got wrong</td><td>The saved question behind the mistake (it's read already to count it)</td><td class="cost">Small: keep the latest word with each mistake.</td></tr>
+  <tr><td>Mistake: the tip</td><td>The tips the answer card shows, worked out again from the question and your answer</td><td class="cost">Small to medium: run the tip rules over the saved answer. A mistake with no tip shows none. The tip text in these mockups is sample wording.</td></tr>
+  <tr><td>Mistake: share ("14 of your 38 voice mistakes")</td><td>The same count</td><td class="ok">None.</td></tr>
+  <tr><td>Mistake: Drill this</td><td>—</td><td class="open">A new kind of drill: today's drill takes one kind of question in one form, not a pair like maʿrūf → majhūl. Needs its own design; I'd leave it out for now.</td></tr>
+  <tr><td>B · confusion grids</td><td>The mistake count</td><td class="cost">Small. Only the one-pick rows (tense, voice, iʿrāb, form) fit a grid; the doer and typed answers stay a list.</td></tr>
+  <tr><td>Map: kind of question × form</td><td>Every saved row, as the weak spots read them today</td><td class="cost">Small: today's weak spots are this map with only the worst cells kept. Fewer than 10 answers draws an empty cell, as a weak spot needs 10 now (D89).</td></tr>
+  <tr><td>Pronoun chart</td><td>Every doer row, by the person it was</td><td class="cost">Small: the breakdown already counts by pronoun.</td></tr>
+  <tr><td>Show history switch</td><td>—</td><td class="cost">Small: one setting, read by the page and More's row.</td></tr>
+</table></div>
+
+<script>
+// ───── building blocks ─────
+const status = `<div class="ph-status"><span>9:41</span><i></i><span>▮▮▮</span></div>`;
+const tabs = (on = 'Home') => `<div class="ph-tabs">${['Home', 'Practice', 'Tables', 'More'].map(t => `<div class="${t === on ? 'on' : ''}"><b></b>${t}</div>`).join('')}</div>`;
+const phone = (body, { back = 'Home', tab = 'Home', top = 0 } = {}) =>
+  `<div class="fit"><div class="ph">${status}<div class="ph-scroll"><div style="margin-top:${-top}px">${body}</div></div>${tabs(tab)}</div></div>`;
+const col = (name, note, html, rec) => `<div class="col${rec ? ' is-rec' : ''}"><p class="cap"><b>${name}${rec ? ` <span class="rec">${rec === true ? 'my pick' : rec}</span>` : ''}</b><span>${note}</span></p>${html}</div>`;
+const head = (history = true) => `<div class="ph-head"><span class="bk"></span><h1 class="ph-title">Stats</h1></div>${history ? `<div class="segc"><span class="on">Stats</span><span>History</span></div>` : ''}`;
+const sl = (t, small = '') => `<p class="sl">${t}${small ? `<small>${small}</small>` : ''}</p>`;
+const no = (t, ar) => `<span class="said no">${ar ? `<span class="ar">${t}</span>` : `<s>${t}</s>`}</span>`;
+const yes = (t, ar) => `<span class="said yes">${ar ? `<span class="ar">${t}</span>` : t}</span>`;
+const pair = (m) => `<div class="pair">${no(m.said, m.ar)}<span class="arrow">→</span>${yes(m.was, m.ar)}</div>`;
+
+// sample mistakes (made up, shaped like the real counts)
+const M = [
+  { cat: 'Voice', said: 'maʿrūf', was: 'majhūl', n: 14, of: 38, word: 'يُنْصَرُ', where: 'Form I · muḍāriʿ', tip: 'A majhūl muḍāriʿ opens on a ḍamma, يُـ, and has a fatḥa before its last letter.' },
+  { cat: 'Doer', said: 'she', was: 'she and you (m)', n: 9, of: 31, word: 'تَنْصُرُ', where: 'Form I · muḍāriʿ', tip: 'تَـ opens the muḍāriʿ of both هِيَ and أَنْتَ: tick both.' },
+  { cat: 'Iʿrāb', said: 'marfūʿ', was: 'manṣūb', n: 7, of: 16, word: 'يَنْصُرَ', where: 'Form I · muḍāriʿ', tip: 'A fatḥa on the last letter of a muḍāriʿ is naṣb.' },
+  { cat: 'Form', said: 'IV', was: 'I', n: 5, of: 11, word: 'أَنْصُرُ', where: 'muḍāriʿ · أَنَا', tip: 'أَ is أَنَا\'s prefix in the muḍāriʿ. Form IV\'s أَ is in its māḍī.' },
+  { cat: 'Write', said: 'يَنْصُرُ', was: 'يَنْصُرَ', n: 4, of: 12, ar: true, word: null, where: '', tip: 'After لَنْ the muḍāriʿ is manṣūb.' },
+];
+
+// A · cards
+const card = (m, opt = {}) => `<div class="mk"><div class="mk-h"><span class="cat">${m.cat}</span><span class="times">${m.n}× <small>of ${m.of} ${m.cat.toLowerCase()} mistakes</small></span></div>
+  ${pair(m)}
+  ${m.word && opt.word !== false ? `<div class="mk-ex"><span class="ar">${m.word}</span><span>e.g. the last one,<br>${m.where}</span></div>` : ''}
+  ${opt.tip !== false ? `<p class="tip">${m.tip}</p>` : ''}</div>`;
+const cards = (n = 3) => sl('Your common mistakes', 'latest 500 questions') + M.slice(0, n).map(m => card(m)).join('') + `<p class="more">See all 12 mistakes ›</p>`;
+
+// B · grids
+const shade = (n, max) => n === 0 ? 'z' : '';
+const cell = (n, max) => n == null ? `<td class="d">·</td>` : n === 0 ? `<td class="z">0</td>`
+  : `<td style="background:color-mix(in srgb,var(--sign) ${Math.round(18 + 62 * n / max)}%,var(--raised));color:${n / max > .5 ? '#fff' : 'var(--ink)'}">${n}</td>`;
+const grid = (title, total, labels, rows, max) => `<div class="cg"><div class="cg-h"><b>${title}</b><span class="times">${total}× <small>wrong</small></span></div>
+  <table><tr><th class="r axis">said ↓ was →</th>${labels.map(l => `<th>${l}</th>`).join('')}</tr>
+  ${rows.map((r, i) => `<tr><th class="r">${labels[i]}</th>${r.map(n => cell(n, max)).join('')}</tr>`).join('')}</table></div>`;
+const grids = () => sl('Your common mistakes', 'latest 500 questions')
+  + grid('Voice', 17, ['maʿrūf', 'majhūl'], [[null, 14], [3, null]], 14)
+  + grid('Iʿrāb', 16, ['marfūʿ', 'manṣūb', 'majzūm'], [[null, 7, 2], [3, null, 1], [0, 3, null]], 14)
+  + grid('Tense', 6, ['māḍī', 'muḍāriʿ', 'amr'], [[null, 1, 0], [2, null, 3], [0, 0, null]], 14)
+  + `<div class="box">${M.slice(1, 2).concat(M.slice(4)).map(m => `<div class="row"><div><span class="cat">${m.cat}</span>${pair(m)}</div><span class="n">${m.n}×</span></div>`).join('')}</div>`;
+
+// C · one focus
+const focus = () => sl('Your most common mistake') + `<div class="focus"><p class="lead">14 times · 37% of your voice mistakes</p>
+  <h4>You read a majhūl word as maʿrūf</h4>${pair(M[0])}
+  <div class="words"><span class="ar">يُكْتَبُ</span><span class="ar">نُصِرَ</span><span class="ar">يُنْصَرُ</span></div>
+  <p class="hint" style="text-align:right;margin:0">the last three you got wrong</p>
+  <p class="tip">${M[0].tip}</p></div>`
+  + sl('Also') + `<div class="box">${M.slice(1, 5).map(m => `<div class="row"><div><span class="cat">${m.cat}</span>${pair(m)}</div><span class="n">${m.n}×</span></div>`).join('')}</div>`;
+
+document.getElementById('mistakeCols').innerHTML =
+  col('Today', 'One line each, at the bottom of the page, under four other sections.', phone(head() + sl('Most common mistakes') + `<div class="box">${M.map(m => `<div class="row"><span style="font-size:14px">${m.cat}: ${m.ar ? 'wrote' : 'picked'} ${m.said}, was ${m.was}</span><span class="n">${m.n}×</span></div>`).join('')}</div><p class="hint">Today this sits under the tiles, the trend, the weak spots and the breakdown.</p>`)) +
+  col('A · Cards', 'The top three as cards: said → was, how often, the last word you got wrong, the tip. The rest one tap away.', phone(head() + cards(3)), true) +
+  col('B · Grids', 'One grid per kind of question: what you said down the side, what it was across the top. Darker is more often.', phone(head() + grids())) +
+  col('C · One focus, then a list', 'Your single most common mistake, large, with three words. Then the others in a line each.', phone(head() + focus()));
+
+// ───── 2 · the map ─────
+const FORMS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'X'];
+const MAP = {
+  Form:  [94, 90, 88, 71, 92, null, null, 80, 86],
+  Tense: [96, 93, 91, 89, 95, null, 90, null, 92],
+  'Iʿrāb': [84, 79, null, 62, null, null, null, null, 70],
+  Voice: [58, 74, 77, 69, null, null, 41, null, 72],
+  Doer:  [81, 76, 72, 70, 80, null, 66, null, 74],
+};
+const heat = (p) => {
+  if (p == null) return `<td class="na">·</td>`;
+  const weak = Math.max(0, Math.min(1, (90 - p) / 50));
+  if (weak === 0) return `<td style="background:var(--correct-soft);color:var(--correct)">${p}</td>`;
+  return `<td style="background:color-mix(in srgb,var(--sign) ${Math.round(10 + 70 * weak)}%,var(--raised));color:${weak > .55 ? '#fff' : 'var(--ink)'}">${p}</td>`;
+};
+const map = () => `<div class="hm"><table><tr><th></th>${FORMS.map(f => `<th>${f}</th>`).join('')}</tr>
+  ${Object.entries(MAP).map(([k, r]) => `<tr><th class="r">${k}</th>${r.map(heat).join('')}</tr>`).join('')}</table>
+  <div class="legend"><i style="background:color-mix(in srgb,var(--sign) 80%,var(--raised))"></i>weak <i style="background:color-mix(in srgb,var(--sign) 25%,var(--raised))"></i><i style="background:var(--correct-soft)"></i>strong (90%+) <i style="border:1px dashed var(--line)"></i>under 10 answers</div></div>
+  <p class="hint">% right. Tap a cell to drill it.</p>`;
+const mapSec = () => sl('Where you\'re weak', 'by form') + map();
+
+const WS = [
+  ['Voice in Form VII', 41, '12 of 29 right. You mostly read majhūl as maʿrūf.'],
+  ['Voice in Form I', 58, '40 of 69 right. Mostly in the muḍāriʿ.'],
+  ['Iʿrāb in Form IV', 62, '18 of 29 right. Mostly manṣūb read as marfūʿ.'],
+];
+const worded = () => sl('Weak spots') + `<div class="box">${WS.map(([t, p, s]) => `<div class="ws"><div class="ws-h"><b>${t}</b><span>${p}%</span></div><p>${s}</p><i><b style="width:${p}%"></b></i></div>`).join('')}</div>
+  <a class="btn-p">Drill Voice in Form VII</a>`;
+
+// pronoun chart, laid out as a taṣrīf chart: singular, dual, plural, right to left
+const P = [
+  ['3rd m', [['هُوَ', 88], ['هُمَا', 71], ['هُمْ', 83]]],
+  ['3rd f', [['هِيَ', 64], ['هُمَا', 70], ['هُنَّ', 79]]],
+  ['2nd m', [['أَنْتَ', 61], ['أَنْتُمَا', 52], ['أَنْتُمْ', 77]]],
+  ['2nd f', [['أَنْتِ', 74], ['أَنْتُمَا', 55], ['أَنْتُنَّ', 80]]],
+  ['1st', [['أَنَا', 90], null, ['نَحْنُ', 86]]],
+];
+const pcell = (c) => {
+  if (!c) return `<td class="none"></td>`;
+  const [ar, p] = c, weak = Math.max(0, Math.min(1, (90 - p) / 50));
+  const bg = weak === 0 ? 'var(--correct-soft)' : `color-mix(in srgb,var(--sign) ${Math.round(10 + 70 * weak)}%,var(--raised))`;
+  const fg = weak > .55 ? '#fff' : 'var(--ink)';
+  return `<td style="background:${bg};color:${fg}"><span class="ar">${ar}</span><small>${p}%</small></td>`;
+};
+const pronouns = () => sl('Who the doer is', 'doer rows, % right') + `<div class="pc"><table><tr><th></th><th>singular</th><th>dual</th><th>plural</th></tr>
+  ${P.map(([l, cs]) => `<tr><th>${l}</th>${cs.map(pcell).join('')}</tr>`).join('')}</table></div>
+  <p class="hint">The duals of the 2nd person are your weakest doers.</p>`;
+
+document.getElementById('weakCols').innerHTML =
+  col('Today', 'Bars by kind of question, and then again by form, by verb type…', `<img class="shot" src="today-stats-components.png" alt="">`) +
+  col('A · The map', 'Kind of question down the side, form across. A red cell is a weak spot; you see all of them at once.', phone(head() + mapSec()), true) +
+  col('B · Worded weak spots', 'Today\'s weak spots, each with a sentence saying what went wrong, and Drill these now.', phone(head() + worded())) +
+  col('C · The pronoun chart', 'Doer rows by person, laid out as a taṣrīf chart. Shows which persons you misread.', phone(head() + pronouns(), {}), true);
+
+// ───── 3 · totals ─────
+const tline = () => `<div class="box tline"><span><b>41</b>quizzes</span><span><b>2,341</b>questions</span><span><b>78%</b>right</span></div>`;
+const tiles = () => `<div class="tiles"><div><b>41</b><span>quizzes</span></div><div><b>2,341</b><span>questions</span></div><div><b>78%</b><span>accuracy</span></div></div>`;
+document.getElementById('totalCols').innerHTML =
+  col('One line at the bottom', 'After the mistakes and the map: small, out of the way.', phone(head() + sl('Where you\'re weak', 'by form') + map() + '<div style="height:20px"></div>' + sl('All time') + tline(), { top: 0 }), true) +
+  col('Three tiles at the top', 'Today\'s tiles without the streak. Pushes the mistakes down about 90 pt.', phone(head() + tiles() + '<div style="height:20px"></div>' + cards(2))) +
+  col('Drop them', 'The page is only mistakes and weak spots.', phone(head() + cards(3)));
+
+// ───── 4 · history ─────
+const more = (on) => `<div class="ph-head"><h1 class="ph-title">More</h1></div>${sl('Study')}<div class="lg">
+  <div class="li"><span>Appearance</span><span class="val">System ›</span></div>
+  <div class="li"><span>Default quiz length</span><span class="val">15 ›</span></div>
+  <div class="li"><span>Ask the doer by</span><span class="val">Pronoun ›</span></div>
+  <div class="li"><span>Show what a setup asks</span><span class="tog"></span></div>
+  <div class="li new"><span>Show history<small>The list of past quizzes on the Stats page. Your answers are kept either way.</small></span><span class="tog${on ? ' on' : ''}"></span></div></div>
+  ${sl('Your data')}<div class="lg"><div class="li"><span>${on ? 'Stats & History' : 'Stats'}</span><span class="chev">›</span></div><div class="li"><span>Delete my history</span><span class="chev">›</span></div></div>`;
+document.getElementById('historyCols').innerHTML =
+  col('More, the switch on', 'In Study, under "Show what a setup asks". New row marked in gold.', phone(more(true), { back: '', tab: 'More' }), true) +
+  col('More, the switch off', 'The row into the page now reads "Stats".', phone(more(false), { back: '', tab: 'More' })) +
+  col('Stats, History on', 'The control at the top, as today.', phone(head(true) + cards(2))) +
+  col('Stats, History off', 'No control: the page is Stats alone, and its content moves up.', phone(head(false) + cards(3)), true);
+
+// ───── 5 · together ─────
+const page = head() + tiles() + '<div style="height:22px"></div>' + cards(3) + '<div style="height:12px"></div>' + mapSec() + '<div style="height:24px"></div>' + pronouns();
+const pageOff = head(false) + tiles() + '<div style="height:22px"></div>' + cards(3);
+document.getElementById('allCols').innerHTML =
+  col('Top', 'The totals, then the mistakes.', phone(page), 'your picks') +
+  col('Scrolled once', 'The third mistake, then the map.', phone(page, { top: 640 }), 'your picks') +
+  col('Scrolled to the end', 'The pronoun chart.', phone(page, { top: 1010 }), 'your picks') +
+  col('History off', 'No Stats | History control; the rest moves up.', phone(pageOff), 'your picks');
+
+// ───── forms: one prompt per question, on submit only ─────
+function send(e, key, template) {
+  e.preventDefault();
+  const f = e.currentTarget, data = Object.fromEntries(new FormData(f));
+  const text = template.replace(/\{(\w+)\}/g, (_, k) => (data[k] || '—'));
+  window.lavish?.queuePrompt(text, { tag: 'choice', text, element: f, queueKey: key, data: { question: key, ...data } });
+  f.classList.add('is-queued');
+  return false;
+}
+function sendWeak(e) {
+  e.preventDefault();
+  const f = e.currentTarget, picks = new FormData(f).getAll('weak'), notes = new FormData(f).get('notes');
+  const text = `Stats weak areas: build ${picks.length ? picks.join(' + ') : 'none of them'}. Notes: ${notes || '—'}`;
+  window.lavish?.queuePrompt(text, { tag: 'choice', text, element: f, queueKey: 'weak', data: { question: 'weak', picks, notes } });
+  f.classList.add('is-queued');
+  return false;
+}
+document.querySelectorAll('form.q').forEach(f => f.addEventListener('input', () => f.classList.remove('is-queued')));
+</script>
+</body>
+</html>

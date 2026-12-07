@@ -65,9 +65,24 @@ final class AppModel {
     /// one up; the cover takes itself down, at Done or Quit.
     var quizCover: QuizCover?
 
+    /// What the student has seen of the welcome screen and the quiz callouts, kept on
+    /// this device.
+    let guidesSeen: GuidesSeen
+
+    /// The welcome screen over everything, or nil when it is not up. Up at launch until
+    /// it has been left once; More's How it works puts it up again.
+    var welcome: WelcomeVisit?
+
+    /// Whether the guides may show in this launch. Only a debug launch switch holds
+    /// them back.
+    private(set) var guidesInThisLaunch = GuidesInThisLaunch.shownUntilSeen
+
     private init(settings: Settings, lexicon: LexiconService, conjugation: ConjugationService,
-                 historyContainer: ModelContainer, weakSpotsReset: WeakSpotsReset) {
+                 practiceFirstCount: PracticeFirstCount,
+                 historyContainer: ModelContainer, weakSpotsReset: WeakSpotsReset, guidesSeen: GuidesSeen) {
         self.settings = settings
+        self.guidesSeen = guidesSeen
+        welcome = WelcomeVisit.atLaunch(seen: guidesSeen.welcomeExit)
         self.lexicon = lexicon
         self.conjugation = conjugation
         self.historyContainer = historyContainer
@@ -82,13 +97,15 @@ final class AppModel {
         // The date weak spots count from goes with the answers it dated, once they are gone.
         moreHistory = MoreHistoryModel(countStoredQuestions: stats.storedQuestionCount,
                                        deleteAllHistory: { try history.deleteAllHistory(); weakSpotsReset.clear() })
-        tables = TablesModel(lexicon: lexicon, conjugation: conjugation) {
+        tables = TablesModel(lexicon: lexicon, conjugation: conjugation,
+                             comparesCharts: { settings[.compareCharts] }) {
             Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation)
         }
         let counter = SetupCounter(lexicon: lexicon, conjugation: conjugation)
         practice = PracticeModel(
             draft: .firstOpen(length: settings[.defaultQuizLength].planLength),
             counter: counter,
+            firstCount: practiceFirstCount,
             playableTypes: { Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation) },
             doerQuestionStyle: { Self.doerQuestionStyle(settings: settings, drilling: nil) },
             recount: counter.recount)
@@ -98,31 +115,62 @@ final class AppModel {
     // simulator's store. The default says it is never synced, though with no
     // iCloud entitlement it couldn't be. Its file is SwiftData's own default,
     // `default.store` in Application Support: a stored name, pinned by a test.
-    // The weak spots' reset date is kept in the app's UserDefaults, unless a test
-    // hands in a store of its own.
-    /// Loads the lexicon, then the conjugation service, from what is bundled,
-    /// and opens the store of saved history that `historyStore` describes: the
-    /// one on this device, unless a test hands in another, in memory or in a
-    /// file of its own. Fails if either file is wrong, if the service's corpus was
-    /// not made from the lexicon, or if the store can't be opened.
+    // The weak spots' reset date and the guides' seen facts are kept in the app's
+    // UserDefaults, unless a test hands in a store of its own.
+    /// Loads the `lexicon` named, then the conjugation service for it, from what
+    /// is bundled, and opens the store of saved history that `historyStore`
+    /// describes: the one on this device, unless a test hands in another, in
+    /// memory or in a file of its own. Fails if the lexicon file is wrong, if the
+    /// reference set's corpus was not made from it, or if the store can't be opened.
     ///
-    /// Takes about 0.15 s (a debug build), on the main thread, before the first
-    /// screen, and about 7 ms more for the Practice tab's first count.
-    /// Used by: AwzanApp, and the tests (with their own `Settings`, and some
-    /// with a store of their own).
+    /// The engines' reference set and a first Practice count made at once, unless
+    /// told otherwise, so tests and previews keep the 166 roots their expectations
+    /// were written against and a count to read straight away.
+    ///
+    /// On the main thread, before the first screen (a debug build, simulator): the
+    /// imported lexicon decodes in about 80 ms; the reference set and its corpus in
+    /// about 155 ms. The imported lexicon's first Practice count, 270 ms, is why the
+    /// app makes that one off the main actor.
+    /// Used by: AwzanApp (the imported lexicon, the first count off the main actor),
+    /// and the tests (with their own `Settings`, and some with a store of their own).
     static func load(
+        lexicon bundledLexicon: BundledLexicon = .engineReferenceSet,
+        practiceFirstCount: PracticeFirstCount = .atOnce,
         settings: Settings = Settings(),
         historyStore: ModelConfiguration = ModelConfiguration(cloudKitDatabase: .none),
-        weakSpotsResetStore: any WeakSpotsResetStore = UserDefaults.standard
+        weakSpotsResetStore: any WeakSpotsResetStore = UserDefaults.standard,
+        guidesSeenStore: any GuidesSeenStore = UserDefaults.standard
     ) throws -> AppModel {
-        let lexicon = try LexiconService.load()
-        let conjugation = try ConjugationService.load()
+        let lexicon = try LexiconService.load(bundledLexicon)
+        let conjugation = try ConjugationService.load(for: bundledLexicon)
         // CHOICE: a store that can't be opened stops the startup, as a broken
         // lexicon does, rather than show no history.
         let historyContainer = try ModelContainer(for: Schema(versionedSchema: HistorySchemaV1.self),
                                                   configurations: historyStore)
         return AppModel(settings: settings, lexicon: lexicon, conjugation: conjugation,
-                        historyContainer: historyContainer, weakSpotsReset: WeakSpotsReset(store: weakSpotsResetStore))
+                        practiceFirstCount: practiceFirstCount, historyContainer: historyContainer, weakSpotsReset: WeakSpotsReset(store: weakSpotsResetStore),
+                        guidesSeen: GuidesSeen(store: guidesSeenStore))
+    }
+
+    /// Keeps the welcome screen and the quiz callouts off for this launch, without
+    /// saving them as seen.
+    ///
+    /// Used by: AppRoot, when a debug launch switch opens the app for a screenshot;
+    /// WelcomeVisitTests.
+    func holdGuidesBack() {
+        guidesInThisLaunch = .heldBack
+        welcome = nil
+    }
+
+    /// Puts a tab back as it is when first opened, after a second tap on it at its
+    /// own screen. Only Tables has anything to put back: its empty search.
+    ///
+    /// Used by: RootView, for the pager's second tap; AppModelTests.
+    func startOver(_ tab: AppTab) {
+        switch tab {
+        case .tables:                 tables.startOver()
+        case .home, .practice, .more: break
+        }
     }
 
     /// The verb types a student can drill: stocked in the lexicon, with an

@@ -6,7 +6,7 @@ import SwiftUI
 /// chevron. The whole row takes the tap. A session this version cannot read is the quiet
 /// variant: its title and line in muted ink, no score, no chevron and no tap.
 ///
-///     SessionRow("Sound verbs", subtitle: "Today 21:30 · Parse the word", score: "4 of 5") { … }
+///     SessionRow("Sound verbs", subtitle: "Today 21:30 · Break down the word", score: "4 of 5") { … }
 ///     SessionRow.unreadable("A session this version can't read", subtitle: "Kept in its place")
 ///
 /// It is a row for a ListGroup, which draws the box and the hairlines between rows.
@@ -36,7 +36,7 @@ public struct SessionRow: View {
     ///
     /// - Parameters:
     ///   - title: what was asked: `Sound verbs`.
-    ///   - subtitle: when and how: `Today 21:30 · Parse the word`.
+    ///   - subtitle: when and how: `Today 21:30 · Break down the word`.
     ///   - score: as the screen words it: `4 of 5`.
     public init(_ title: String, subtitle: String, score: String, action: @escaping () -> Void) {
         self.title = title

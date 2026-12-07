@@ -1,18 +1,21 @@
-// The stats segment's most common mistakes: what was picked or written against what was wanted, and how often.
+// The stats segment's most common mistakes, as cards: what was said against what it was, how often, a word it was made on and the tip.
 
 import SwiftUI
 
-/// The mistakes made most often, one row each: its sentence, an answer named in
-/// ink and an Arabic word in the Arabic face, and how often at the end. A line
-/// says when there is none, when some questions couldn't be read, and when only the
-/// latest questions were counted.
+/// The mistakes made most often, the first few as cards and the rest behind Show
+/// all. A line says when there is none, when some questions couldn't be read, and
+/// when only the latest questions were counted.
 ///
-///     Voice: picked maʿrūf, was majhūl          9×
-///     Write: wrote يَنْصُرُ, was يَنْصُرَ            2×
+///     VOICE  maʿrūf → majhūl   14× of 38 voice mistakes   يُنْصَرُ …
+///     DOER   she → she and you (m)   9× of 31 doer mistakes
+///     Show all 12 mistakes
 ///
 /// Used by: StatsSegment.
 struct StatsMistakesSection: View {
-    let lines: [StatsModel.MistakeLine]
+    let cards: [StatsModel.MistakeCardEntry]
+    /// Whether every card shows, or only the first few.
+    let showsAll: Bool
+    let showAll: () -> Void
     let emptyLine: String?
     let unreadableLine: String?
     let windowLine: String?
@@ -20,20 +23,13 @@ struct StatsMistakesSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space1) {
             SectionLabel(StatsWording.mistakesHeading)
-            if !lines.isEmpty {
-                ListGroup {
-                    ForEach(lines) { line in
-                        HStack(alignment: .firstTextBaseline, spacing: Midad.space3) {
-                            SaidSentence(phrases: line.phrases)
-                            Text(line.count)
-                                .typeStyle(.label)
-                                .monospacedDigit()
-                                .foregroundStyle(Midad.inkMuted)
-                        }
-                        .padding(.horizontal, Midad.space4)
-                        .padding(.vertical, Midad.space3)
-                        .accessibilityElement(children: .combine)
-                    }
+            VStack(alignment: .leading, spacing: Midad.space3) {
+                ForEach(showsAll ? cards : Array(cards.prefix(StatsModel.mistakeCardsShownFirst))) { card in
+                    MistakeCard(card.content)
+                }
+                if !showsAll && cards.count > StatsModel.mistakeCardsShownFirst {
+                    Button(StatsWording.showAllMistakes(cards.count), action: showAll)
+                        .buttonStyle(.midadQuiet)
                 }
             }
             VStack(alignment: .leading, spacing: Midad.space1) {

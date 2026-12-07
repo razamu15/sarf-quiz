@@ -1,4 +1,4 @@
-// The English pieces a reading is built from, read off one form's gloss and its English verb parts.
+// The English pieces a reading is built from, read off one form's quiz meaning and its English verb parts.
 
 import Foundation
 import SarfCore
@@ -33,8 +33,9 @@ enum EnglishVerb: Equatable {
     /// Used by: MeaningService.verbMeaning and .derivedNounMeaning (each reading
     /// starts here).
     init?(_ rootForm: RootForm) {
-        let gloss = rootForm.gloss.hasPrefix("to ") ? String(rootForm.gloss.dropFirst(3)) : rootForm.gloss
-        // FUTURE FIX, stative flag: a form counts as stative because its gloss
+        let meaning = rootForm.quizMeaning
+        let gloss = meaning.hasPrefix("to ") ? String(meaning.dropFirst(3)) : meaning
+        // FUTURE FIX, stative flag: a form counts as stative because its meaning
         // starts "to be ". The lexicon should say so on the form instead.
         // A stative with several senses repeats its "to be" on each, and the
         // reading's was, is or are only covers the first: "he was empty / free of".

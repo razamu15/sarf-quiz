@@ -10,12 +10,12 @@ extension RenderedView {
     /// left. The rectangle is nil where nothing differs. Draw a view twice with one text
     /// changed, and the rectangle is where that text is drawn.
     ///
-    ///     let kicker = try card(kicker: "Start here").difference(from: card(kicker: "Go on")).bounds
+    ///     let title = try card(title: "Quick practice").difference(from: card(title: "Quick drill")).bounds
     ///
     /// CHOICE: a part is found by changing only it, so a test can say where each text a
     /// caller passes is drawn, even when its colour is used elsewhere in the view.
     ///
-    /// Used by: ChartScopeTests, FloatingStartRowTests, SetupAsksBlockTests, StatStripTests, DrillCardTests, QuoteTests
+    /// Used by: ChartScopeTests, FloatingStartRowTests, SetupAsksBlockTests, DrillCardTests, QuoteTests
     /// and ListRowTests, to find where a part is drawn, and that a disabled chip shows
     /// its choice; QuizPromptSectionTests, to see that a section draws its kind's card;
     /// AnswerSheetTests, to see that a short sheet leaves its readings and explanation

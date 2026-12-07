@@ -1,0 +1,7 @@
+# The site's file, what parse.mjs makes from it, and what merge.mjs makes from that.
+# All are rebuilt by running the scripts.
+source/
+parsed/
+merged/
+# The fill's work lists, rebuilt by fill-batch.mjs. The fills themselves (fills/*.json) are committed.
+fills/batches/

@@ -12,6 +12,8 @@
 </tr>
 </table>
 
+**Changed on 2026-12-06, after user testing** (D-88, D-89, D-90). These screenshots were drawn before it. A verb with no majhūl now shows the majhūl segment struck through, with a tinted note under the Voice row in place of the plain hint. The search shows no ✕ when it has nothing to go back to. A second tap on the Tables tab returns to the empty search.
+
 The screen reads top to bottom as a sentence — **this verb · this form · this chart · show it to me** — and each of those four is a different kind of control, chosen for what it has to hold.
 
 ## Anatomy
@@ -36,11 +38,23 @@ The states are **exclusive**: a search field that merely sat above the results w
 | State | Shows | Tapping |
 |---|---|---|
 | **Verb chosen** | the **citation** (`نَصَرَ يَنْصُرُ`) and its gloss “to help”, then **✕** | the word or ✕ → search state |
-| **Searching** | magnifier, placeholder **"Root letters or meaning"**, **✕** | ✕ → cancel: back to the chosen verb, **selection intact** |
+| **Searching** | magnifier, placeholder **"Root letters or meaning"**, and **✕** only when it has something to do (below) | ✕ → cancel: back to the chosen verb with the typed term dropped, or, with no verb to go back to, clear the term |
 
 - The citation in the bar is the citation of **the root *and the chosen form***: pick Form VIII of نصر and the bar reads `اِنْتَصَرَ يَنْتَصِرُ “to triumph”`. **One bar, one verb**; the form chips are what move between them, and the bar is where each form's meaning is read.
 - Searching **replaces the pickers and the table**; cancelling restores them.
-- **First open (nothing chosen yet):** the search state. The selection then **persists for the app session** (prototype behaviour).
+- **First open (nothing chosen yet):** the search state, **empty** 🔒 D-88. The selection then **persists for the app session** (prototype behaviour). A first open never puts the cursor in the field.
+
+**When the ✕ shows** 🔒 D-90 *(a ✕ that does nothing is not drawn)*:
+
+| | a verb to go back to | nothing to go back to |
+|---|---|---|
+| **a term typed** | ✕ goes back to the verb and drops the term | ✕ clears the term |
+| **no term** | ✕ goes back to the verb | **no ✕** |
+
+The right-hand verb's search in a comparison always has a cancel, so its ✕ is unchanged.
+
+**A second tap on the Tables tab** 🔒 D-88 *starts the tab over*, at the tab's own screen: the empty search over the full list, no verb to go back to, the pickers back at **māḍī · maʿrūf · marfūʿ**, no table, no open comparison, and typing ends (so a hardware keyboard's cursor goes too). Then the tab scrolls to the top, as a second tap on any tab does. A second tap over a pushed page still only pops it. The other three tabs do nothing more than before on a second tap.
+Example: you were reading نَصَرَ in muḍāriʿ majhūl; after a second tap, the next verb you open starts in māḍī maʿrūf. *Tapping the verb's bar*, by contrast, opens an empty field with focus and leaves the pickers as they were (Q-23). The last term is **not** brought back (D-88).
 
 ### Search
 
@@ -73,8 +87,10 @@ The states are **exclusive**: a search field that merely sat above the results w
 | **Voice** | maʿrūf · majhūl | **hidden for the amr**, with the hint *"The amr has neither voice nor iʿrāb."* |
 | **Iʿrāb** | marfūʿ · manṣūb · majzūm | **only while muḍāriʿ is selected** |
 
-**Gaps are shown as gaps** (🎨 D-46): خَرَجَ is intransitive, so it has no majhūl. The **majhūl segment is disabled** and a hint says *"خَرَجَ is intransitive — it has no majhūl."*
-If majhūl was selected when you moved to a form/verb that lacks it, the selection **falls back to maʿrūf and the hint says why** — the screen **never silently swaps your selection for a chart that exists.** (This is the same rule that killed the prototype's second validator: one validator, and it **rejects rather than corrects**.)
+**Gaps are shown as gaps** (🎨 D-46, amended by D-89): خَرَجَ is intransitive, so it has no majhūl. The **majhūl segment stays on the row but is struck through**, and a **tinted note** under the Voice row gives the reason: **`خَرَجَ has no majhūl. It is intransitive.`** (the citation's past word names the verb; with no past word to name it, *This verb has no majhūl. It is intransitive.*). A tap on the struck-through segment **pulses the note once** and changes nothing: Voice stays maʿrūf. With Reduce Motion the pulse is an outline alone, with no scale. The note is an info icon in `sign` and the text in `ink` on a `signSoft` ground. The amr's line (*"The amr has neither voice nor iʿrāb."*) stays a plain hint.
+The strike is something a segment asks for; the only disabled segments in the app are this one and the benches that copy it. A screen reader still reads the segment as dimmed, with its reason as the hint.
+If majhūl was selected when you moved to a form/verb that lacks it, the selection **falls back to maʿrūf and the note says why** — the screen **never silently swaps your selection for a chart that exists.**
+*Known gap:* every verb with no passive is called intransitive, but Forms VII and IX have no majhūl whatever the verb. All 16 VII and IX forms in the lexicon are marked intransitive today, so the sentence is true, but a transitive one would get the wrong reason. The fix is a second reason, worded fact-first like this one. (This is the same rule that killed the prototype's second validator: one validator, and it **rejects rather than corrects**.)
 If a chart truly does not exist for the selection: *"This verb has no chart for that selection."*, and the button is absent.
 
 ## 4. *View the table* — the table waits
@@ -121,7 +137,9 @@ It must be on the engine's export list **before the API freezes** (B3, the corpu
 - [ ] Every attested form of the verb is a chip, none menu-hidden; the bar's citation and gloss change with the chip.
 - [ ] Changing tense, voice, iʿrāb, form or verb puts the table away and re-arms the button.
 - [ ] amr → no voice or iʿrāb controls, six rows, line says `6 ṣiyagh`.
-- [ ] An intransitive verb's majhūl is disabled with the stated reason; nothing is silently swapped.
+- [ ] An intransitive verb's majhūl is struck through with the stated reason in a tinted note; a tap on it pulses the note and changes nothing; nothing is silently swapped.
+- [ ] The search's ✕ is absent on an empty search with no verb to go back to; a typed term shows it.
+- [ ] A second tap on the Tables tab, at its own screen, returns the empty search, resets the pickers, closes any table and comparison, and ends typing; the same tap on another tab leaves Tables as it was.
 - [ ] Search for "triumph" finds نصر; searching `يَنْصُرُونَ` finds nothing.
 - [ ] mahmūz / lafīf roots never appear.
 - [ ] Table rows are pronoun + word only; no Arabic word wraps; all 14 reachable on the smallest phone.

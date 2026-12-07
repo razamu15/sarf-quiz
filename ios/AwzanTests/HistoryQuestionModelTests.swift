@@ -52,8 +52,18 @@ struct HistoryQuestionModelTests {
         #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 4, missedLabels: ["Who the doer can be"]))
         #expect(model.readings == ["“she helps / will help”", "“you (m) help / will help”"])
         #expect(model.typedMiss == nil)
-        #expect(model.ask == QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint))
+        #expect(model.ask == QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint,
+                                           hintExample: answer.question.hintExample))
         #expect(model.position == 3)
+    }
+
+    /// The tips are the ones the quiz's sheet showed for the same answer: one for each
+    /// missed row, under the row's name, in card order.
+    @Test func theTipsAreTheSheets() throws {
+        let answer = try SampleAnswers.parseAnswer(wrong: [.tense, .doer], at: at)
+        let model = try model(of: answer)
+        #expect(model.tips == QuizModel.answerSheetTips(for: answer))
+        #expect(model.tips.map(\.rowName) == ["Tense", "Who the doer can be"])
     }
 
     /// The same card with its doer asked as Gender, Person and Number: each of the

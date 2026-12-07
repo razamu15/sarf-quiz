@@ -19,6 +19,7 @@ let package = Package(
             resources: [
                 .copy("Resources/roots.json"),
                 .copy("Resources/golden-corpus.json"),
+                .copy("Resources/lexicon.json"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),

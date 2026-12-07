@@ -10,8 +10,7 @@ extension RenderedView {
     ///
     ///     #expect(group.pixel(at: CGPoint(x: 300, y: 64.5)) == (try RenderedView.swatch(Midad.line)))
     ///
-    /// Used by: ListGroupTests, to tell a hairline from a row; StatStripTests, to find
-    /// the hairline over the weakest row.
+    /// Used by: ListGroupTests, to tell a hairline from a row.
     static func swatch(_ color: Color) throws -> Pixel {
         try RenderedView(Rectangle().fill(color).frame(width: 1, height: 1)).pixel(at: CGPoint(x: 0.5, y: 0.5))
     }

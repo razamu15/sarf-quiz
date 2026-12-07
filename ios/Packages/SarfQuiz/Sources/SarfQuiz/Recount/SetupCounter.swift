@@ -9,9 +9,9 @@ import SarfCore
 // end, and its count is dropped. The widest pool walks in about 80 to 150 ms in a
 // release build, and the walk has no way to stop part way.
 /// Counts Practice setups. For a plan, it finds the pool the plan admits, what
-/// that pool is worth asking, and how many questions it gives. The first count
-/// is made at once, on the thread that asks; every later one runs off the main
-/// actor.
+/// that pool is worth asking, and how many questions it gives. Tests and previews
+/// make the first count at once, on the thread that asks; the app makes it, and
+/// every later one, off the main actor.
 ///
 ///     counter.count(firstOpenPlan)        words(1400), at once
 ///     try await counter.recount(plan)     after a change, off the main actor

@@ -100,7 +100,7 @@ struct TablesSearchTests {
         rig.model.search("قول")
         let row = try #require(rig.model.results.first)
         #expect(row.citation == "قَالَ يَقُولُ")
-        #expect(row.gloss == "to say")
+        #expect(row.meanings == ["to say"])
         #expect(row.formCount == 7)
         #expect(row.group == .ajwaf)
         #expect(row.form == .i)
@@ -112,7 +112,7 @@ struct TablesSearchTests {
         rig.model.search("triumph")
         let row = try #require(rig.model.results.first { $0.root.key == "نصر" })
         #expect(row.form == .i)
-        #expect(row.gloss == "to help")
+        #expect(row.meanings == ["to help"])
     }
 
     @Test func fiveVerbsWithNoFormIOpenInTheirFirstForm() throws {

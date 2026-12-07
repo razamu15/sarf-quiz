@@ -1,4 +1,4 @@
-// Home's model over an in-memory store: nothing read before Home is shown, "No drills yet" with no history, the numbers and the last drill after a session, and a failed read leaving only its own figure out.
+// Home's model over an in-memory store: nothing read before Home is shown, the drill the switch starts on in each case of the last drill, the switch kept across refreshes until a new drill is played, and when the weak spots row shows.
 
 import Foundation
 import SarfQuiz
@@ -10,7 +10,7 @@ import Testing
 struct HomeModelTests {
     private let rig: HomeRig
     private var history: HandBuiltHistory { rig.history }
-    /// The day every answer below is given, and the models' clock.
+    /// The day every answer below is given.
     private let today = HomeRig.today
 
     init() throws {
@@ -19,127 +19,131 @@ struct HomeModelTests {
 
     private struct StoreFailure: Error {}
 
-    private func reads() throws -> HomeStatsReads {
+    private func reads() throws -> HomeHistoryReads {
         try rig.reads()
     }
 
     /// A model over these reads whose drills have no playable type, so no words are walked.
-    private func model(_ reads: HomeStatsReads) -> HomeModel {
-        rig.model(reads: reads)
+    private func model(_ reads: HomeHistoryReads, offersStats: Bool = true) -> HomeModel {
+        rig.model(reads: reads, offersStats: { offersStats })
     }
 
-    /// A Weak verbs drill of five parse cards, the doer row wrong on the first.
-    private func saveWeakVerbsDrill() throws {
-        try history.saveSession(.preset(.mutall), startedAt: today, answers: [
-            .parseCard(at: today, wrong: [.doer]), .parseCard(at: today + 20), .parseCard(at: today + 40),
-            .parseCard(at: today + 60), .parseCard(at: today + 80),
+    /// A drill of five parse cards, the doer row wrong on the first.
+    private func saveDrill(_ drill: DrillPreset, at startedAt: Date) throws {
+        try history.saveSession(.preset(drill), startedAt: startedAt, answers: [
+            .parseCard(at: startedAt, wrong: [.doer]), .parseCard(at: startedAt + 20), .parseCard(at: startedAt + 40),
+            .parseCard(at: startedAt + 60), .parseCard(at: startedAt + 80),
         ])
     }
 
-    // MARK: Before and without history
+    // MARK: Before Home is shown
 
+    /// Nothing is read, the switch has no drill, and only the two rows that need no read show.
     @Test func nothingIsReadBeforeHomeIsShown() throws {
         let model = model(try reads())
-        #expect(model.historyStats == nil)
-        #expect(model.heroDrill == nil)
+        #expect(model.lastDrill == nil)
+        #expect(model.quickPracticeDrill == nil)
+        #expect(model.savedAnswers == nil)
         #expect(model.quote == nil)
-        #expect(model.otherDrills.isEmpty)
+        #expect(model.destinations == [.practice, .tables])
     }
 
-    /// An empty store: No drills yet, Sound verbs in front, the other two under it.
-    @Test func anEmptyStoreHasNoDrillsYet() throws {
+    // MARK: Which drill the switch starts on
+
+    /// An empty store: no drill yet, the switch on Sound verbs, no answers, two rows.
+    @Test func anEmptyStoreStartsOnSoundVerbs() throws {
         let model = model(try reads())
         model.refresh()
-        #expect(model.historyStats == .noHistory)
-        #expect(model.heroDrill == .noDrillYet)
-        #expect(model.heroDrill?.drillPreset == .salim)
-        #expect(model.otherDrills == [.mutall, .mazeed])
+        #expect(model.lastDrill == .noDrillYet)
+        #expect(model.quickPracticeDrill == .salim)
+        #expect(model.savedAnswers == .noneYet)
+        #expect(model.destinations == [.practice, .tables])
         #expect(HomeQuote.bundled.prefix(2).contains(try #require(model.quote)))
     }
 
-    // MARK: After a session
-
-    /// Five cards of five rows: one day, 5 questions this week over 25 rows, 24 right, no question at 20 answers yet.
-    @Test func aSessionShowsItsNumbersAndPutsItsDrillInFront() throws {
-        try saveWeakVerbsDrill()
+    /// After a Weak verbs drill the switch starts on Weak, and the weak spots row shows.
+    @Test func aDrillPlayedPutsTheSwitchOnIt() throws {
+        try saveDrill(.mutall, at: today)
         let model = model(try reads())
         model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .read(1), questionsThisWeek: .read(5),
-                                               accuracy: .read(Accuracy(correct: 24, answered: 25)),
-                                               weakest: .read(nil)))
-        #expect(model.heroDrill == .lastPlayed(.mutall))
-        #expect(model.otherDrills == [.salim, .mazeed])
+        #expect(model.lastDrill == .played(.mutall))
+        #expect(model.quickPracticeDrill == .mutall)
+        #expect(model.savedAnswers == .atLeastOne)
+        #expect(model.destinations == [.practice, .tables, .stats])
     }
 
-    /// Answers saved after Home was shown appear when it refreshes, as after a quiz cover closes.
-    @Test func refreshReadsAgain() throws {
-        let model = model(try reads())
-        model.refresh()
-        try saveWeakVerbsDrill()
-        #expect(model.historyStats == .noHistory)
-        model.refresh()
-        #expect(model.heroDrill == .lastPlayed(.mutall))
-        #expect(model.historyStats == .numbers(dayStreak: .read(1), questionsThisWeek: .read(5),
-                                               accuracy: .read(Accuracy(correct: 24, answered: 25)),
-                                               weakest: .read(nil)))
-    }
-
-    /// Write the word is named at its 20th answer, not its 19th; the drill's rows have five each.
-    @Test func theWeakestQuestionNeedsTwentyAnswers() throws {
-        try saveWeakVerbsDrill()
-        try history.saveTally(.produce, correct: 11, wrong: 8, at: today)
-        let model = model(try reads())
-        model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .read(1), questionsThisWeek: .read(24),
-                                               accuracy: .read(Accuracy(correct: 35, answered: 44)),
-                                               weakest: .read(nil)))
-        try history.saveTally(.produce, correct: 1, wrong: 0, at: today)
-        model.refresh()
-        let produce = CategoryAccuracy(judgementCategory: .produce, accuracy: Accuracy(correct: 12, answered: 20))
-        #expect(model.historyStats == .numbers(dayStreak: .read(1), questionsThisWeek: .read(25),
-                                               accuracy: .read(Accuracy(correct: 36, answered: 45)),
-                                               weakest: .read(produce)))
-    }
-
-    // MARK: A failed read
-
-    /// The streak's read fails: only the streak is left out, never shown as 0.
-    @Test func aFailedReadLeavesOnlyItsFigureOut() throws {
-        try saveWeakVerbsDrill()
+    /// The last drill unread: the switch on Sound verbs, the read's failure kept apart from no drill yet.
+    @Test func anUnreadLastDrillStartsOnSoundVerbs() throws {
+        try saveDrill(.mazeed, at: today)
         var reads = try reads()
-        reads.dayStreak = { _ in throw StoreFailure() }
-        let model = model(reads)
-        model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .failed, questionsThisWeek: .read(5),
-                                               accuracy: .read(Accuracy(correct: 24, answered: 25)),
-                                               weakest: .read(nil)))
-        #expect(model.heroDrill == .lastPlayed(.mutall))
-    }
-
-    /// With the accuracy unread, an empty store can't say "No drills yet": the numbers show, accuracy left out.
-    @Test func aFailedAccuracyIsNotNoHistory() throws {
-        var reads = try reads()
-        reads.overallAccuracy = { throw StoreFailure() }
-        let model = model(reads)
-        model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .read(0), questionsThisWeek: .read(0),
-                                               accuracy: .failed, weakest: .read(nil)))
-    }
-
-    /// Every read fails: three figures and the weakest left out, and Sound verbs in front, claiming no first run.
-    @Test func everyReadFailing() throws {
-        try saveWeakVerbsDrill()
-        var reads = try reads()
-        reads.dayStreak = { _ in throw StoreFailure() }
-        reads.questionsThisWeek = { _ in throw StoreFailure() }
-        reads.overallAccuracy = { throw StoreFailure() }
-        reads.weakestCategory = { _ in throw StoreFailure() }
         reads.lastDrillPreset = { throw StoreFailure() }
         let model = model(reads)
         model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .failed, questionsThisWeek: .failed,
-                                               accuracy: .failed, weakest: .failed))
-        #expect(model.heroDrill == .lastDrillUnread)
-        #expect(model.heroDrill?.drillPreset == .salim)
+        #expect(model.lastDrill == .unread)
+        #expect(model.quickPracticeDrill == .salim)
+        #expect(model.savedAnswers == .atLeastOne)
+    }
+
+    @Test func eachLastDrillsSwitch() {
+        #expect(HomeModel.LastDrill.played(.mazeed).quickPracticeDrill == .mazeed)
+        #expect(HomeModel.LastDrill.noDrillYet.quickPracticeDrill == .salim)
+        #expect(HomeModel.LastDrill.unread.quickPracticeDrill == .salim)
+    }
+
+    // MARK: The switch across refreshes
+
+    /// A drill the student switched to stays switched to when Home is shown again.
+    @Test func aPickedDrillSurvivesARefresh() throws {
+        try saveDrill(.mutall, at: today)
+        let model = model(try reads())
+        model.refresh()
+        model.quickPracticeDrill = .mazeed
+        model.refresh()
+        #expect(model.quickPracticeDrill == .mazeed)
+    }
+
+    /// A drill played since the last refresh moves the switch to it.
+    @Test func aNewDrillPlayedMovesTheSwitch() throws {
+        let model = model(try reads())
+        model.refresh()
+        model.quickPracticeDrill = .mazeed
+        try saveDrill(.mutall, at: today)
+        model.refresh()
+        #expect(model.lastDrill == .played(.mutall))
+        #expect(model.quickPracticeDrill == .mutall)
+    }
+
+    // MARK: The weak spots row
+
+    /// Answers saved after Home was shown bring the row when it refreshes, as after a quiz cover closes.
+    @Test func theRowComesWithTheFirstAnswer() throws {
+        let model = model(try reads())
+        model.refresh()
+        #expect(!model.destinations.contains(.stats))
+        try history.saveTally(.produce, correct: 1, wrong: 0, at: today)
+        model.refresh()
+        #expect(model.savedAnswers == .atLeastOne)
+        #expect(model.destinations == [.practice, .tables, .stats])
+    }
+
+    /// With the Stats page not offered, the row is not there whatever is saved.
+    @Test func noRowWhileStatsIsNotOffered() throws {
+        try saveDrill(.mutall, at: today)
+        let model = model(try reads(), offersStats: false)
+        model.refresh()
+        #expect(model.savedAnswers == .atLeastOne)
+        #expect(model.destinations == [.practice, .tables])
+    }
+
+    /// The count of saved answers unread: no row, and the switch still follows the last drill.
+    @Test func anUnreadCountShowsNoRow() throws {
+        try saveDrill(.mutall, at: today)
+        var reads = try reads()
+        reads.storedQuestionCount = { throw StoreFailure() }
+        let model = model(reads)
+        model.refresh()
+        #expect(model.savedAnswers == .unread)
+        #expect(model.destinations == [.practice, .tables])
+        #expect(model.quickPracticeDrill == .mutall)
     }
 }

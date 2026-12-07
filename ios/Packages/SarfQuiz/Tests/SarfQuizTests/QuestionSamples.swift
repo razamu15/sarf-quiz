@@ -12,7 +12,7 @@ import Testing
 ///
 /// Used by: the saved shape's tests (QuestionStorageTests, AnswerStorageTests),
 /// grading's (GradingTests, GradingTypedTests, GradingStopTests, GradingSmokeTests,
-/// SingleCorrectTests, AnswerVerdictsTests), the tips' (TipTests, TipTriggerTests,
+/// SingleCorrectTests, AnswerVerdictsTests), the tips' (TipMistakeTests,
 /// ConfusionTests), the glossary's (QuizTermsTests), the run's (QuizRunSamples,
 /// QuizRunTests, QuizRunStartTests, QuizRunAnsweringTests, QuizRunStopTests,
 /// QuizRunObservationTests, QuestionSourceTests, QuestionStreamTests,
@@ -78,7 +78,7 @@ enum QuestionSamples {
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
     /// (AnswerVerdictsTests, GradingTests, GradingStopTests, GradingSmokeTests), the
-    /// tips (TipTests, TipTriggerTests, ConfusionTests), the glossary (QuizTermsTests),
+    /// tips (TipMistakeTests, ConfusionTests), the glossary (QuizTermsTests),
     /// the run (QuizRunSamples, QuizRunTests, QuizRunStartTests, QuizRunAnsweringTests,
     /// QuizRunStopTests, QuizRunObservationTests, QuestionSourceTests,
     /// QuestionStreamTests, RecentQuestionTests, SubmissionBlankTests,
@@ -132,8 +132,8 @@ enum QuestionSamples {
     /// Write يَنْصُرَ: Form I, present active manṣūb, he.
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
-    /// (AnswerVerdictsTests, GradingTypedTests, GradingStopTests), the tips (TipTests,
-    /// TipTriggerTests, ConfusionTests), the glossary (QuizTermsTests) and the run
+    /// (AnswerVerdictsTests, GradingTypedTests, GradingStopTests), the tips
+    /// (TipMistakeTests, ConfusionTests), the glossary (QuizTermsTests) and the run
     /// (QuizRunSamples, QuizRunTests, QuizRunStartTests, QuizRunAnsweringTests,
     /// QuizRunStopTests, QuizRunObservationTests, QuestionStreamTests,
     /// RecentQuestionTests, SubmissionBlankTests, RunPublicAccessTests).
@@ -160,7 +160,7 @@ enum QuestionSamples {
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
     /// (AnswerVerdictsTests, GradingTests, GradingStopTests, SingleCorrectTests), the
-    /// tips (TipTests, TipTriggerTests), the glossary (QuizTermsTests) and the run
+    /// glossary (QuizTermsTests) and the run
     /// (QuizRunAnsweringTests, QuizRunStopTests, RecentQuestionTests,
     /// SubmissionBlankTests).
     static func fromMeaning() throws -> Question {
@@ -201,8 +201,7 @@ enum QuestionSamples {
     /// The ism mafʿūl of اِسْتَخْرَجَ: مُسْتَخْرَج, one vowel from its ism fāʿil.
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
-    /// (AnswerVerdictsTests, GradingTests), the tips (TipTests, TipTriggerTests,
-    /// ConfusionTests), the glossary (QuizTermsTests) and the run (RecentQuestionTests).
+    /// (AnswerVerdictsTests, GradingTests), the tips (ConfusionTests), the glossary (QuizTermsTests) and the run (RecentQuestionTests).
     static func derivedPick() throws -> Question {
         let drawn = try derivedNoun("خرج", .x, .ismMaful)
         return Question(
@@ -240,7 +239,7 @@ enum QuestionSamples {
     /// نَاصِر: which derivative is it? The ism fāʿil.
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
-    /// (AnswerVerdictsTests, GradingTests, GradingStopTests), the tips (TipTests,
+    /// (AnswerVerdictsTests, GradingTests, GradingStopTests), the tips (TipMistakeTests,
     /// ConfusionTests), the glossary (QuizTermsTests) and the run (RecentQuestionTests,
     /// SubmissionBlankTests).
     static func derivedKind() throws -> Question {

@@ -113,7 +113,7 @@ struct PracticeModelStartTests {
         model.toggle(Tense.mudari)
         #expect(await model.start(installedKeyboardLanguages: noArabic, openQuiz: openings.open) == .gaveNoQuestion)
         #expect(openings.opened.isEmpty)
-        #expect(model.counted.questionCount == .words(0))
+        #expect(model.counted?.questionCount == .words(0))
     }
 
     /// Two taps while a recount is held: the second does nothing at once, and the

@@ -38,10 +38,9 @@ extension ConjugationService {
     static func root(_ root: Root, asIfInForm form: VerbForm) -> Root {
         precondition(root.forms[form] == nil, "\(root.key) is used in Form \(form.rawValue); ask for its own noun")
         var forms = root.forms
-        // ACCEPTED TRADE-OFF: RootForm needs a gloss and the made-up form has no
-        // meaning, so its gloss is "". Only derivedNoun reads this root, and no
-        // noun reads a gloss; a caller that shows meanings must not be handed it.
-        forms[form] = RootForm(bab: nil, isTransitive: true, masdar: nil, faaDrops: nil, gloss: "", english: nil)
+        // The made-up form has no meaning, so `meanings` is empty and its
+        // quizMeaning stops the app. Only derivedNoun reads this root.
+        forms[form] = RootForm(bab: nil, isTransitive: true, masdar: nil, faaDrops: nil, meanings: [], english: nil)
         return Root(radicals: root.radicals, verbType: root.verbType, forms: forms)
     }
 }

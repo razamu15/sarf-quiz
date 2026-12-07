@@ -11,6 +11,7 @@ struct TablesComponentsBench: View {
     @State private var form = "I"
     @State private var tense = "madi"
     @State private var voice = "malum"
+    @State private var majhulTaps = 0
 
     /// The forms of كَتَبَ: I, II, III, IV, VI, VIII and X.
     private let forms: [(String, String)] = [
@@ -41,9 +42,9 @@ struct TablesComponentsBench: View {
                 SegmentedRow([
                     Segment("malum", english: "Active", arabic: "مَعْرُوف"),
                     Segment("majhul", english: "Passive", arabic: "مَجْهُول",
-                            disabledReason: Self.intransitiveReason),
-                ], selection: $voice)
-                SegmentHint(Self.intransitiveReason)
+                            disabledReason: Self.intransitiveReason, disabledLook: .struckThrough),
+                ], selection: $voice, onDisabledTap: { _ in majhulTaps += 1 })
+                ReasonNote(Self.intransitiveReason, pulses: majhulTaps)
             }
 
             // The line that mixes Arabic and English, where the order is most
@@ -60,7 +61,7 @@ struct TablesComponentsBench: View {
 
     /// The Arabic word is isolated where it is put into the sentence.
     private static let intransitiveReason =
-        "\("خَرَجَ".bidiIsolated) is intransitive — it has no majhūl."
+        "\("خَرَجَ".bidiIsolated) has no majhūl. It is intransitive."
 
     /// Six of the 14 rows for نصر, Form I, past, active.
     private static let sample: [ParadigmRow] = [

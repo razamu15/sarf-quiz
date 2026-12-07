@@ -65,7 +65,6 @@ struct ResultsSaidTests {
     /// The tip's line is the sheet's: its rule, then its Arabic example.
     @Test func theTipLineIsTheSheets() throws {
         let answer = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
-        let shownTip = try #require(Tip.shown(for: answer).first, "a doer miss on تَنْصُرُ has a tip")
-        #expect(try miss(of: answer, quizType: .identify).tipLine == QuizCopy.tipLine(shownTip))
+        #expect(try miss(of: answer, quizType: .identify).tipLine == QuizCopy.tipLine(.doerSameHiyaAnta))
     }
 }

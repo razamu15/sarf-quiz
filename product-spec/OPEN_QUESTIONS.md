@@ -4,6 +4,20 @@
 > **Nothing blocks the implementation plan.** The four that did were answered or deferred on **2026-09-21** (below); what remains is small, with a default that is probably right.
 > Answer by ID — *"Q-05: yes"*, *"Q-12: B"* — and I will fold it into the spec and move it to [`DECISIONS.md`](DECISIONS.md).
 
+## Resolved — 2026-12-07
+
+| Was | Your answer | Now |
+|---|---|---|
+| **Q-20** · Is the Stats page on for everyone? | turn it on | **D-91** — `detailedStats` starts on; Home's *See my weak spots* shows once an answer is saved, and More has the page's row and *Show history* |
+
+## Resolved or moved — 2026-12-06 (user testing)
+
+| Was | What happened | Now |
+|---|---|---|
+| **Q-05** · The Home hero when the last session was not a preset | The hero card left Home | **D-83** — Quick practice's switch starts on the latest **drill** played, else Sound verbs; a custom, endless or replayed session does not move it |
+| **Q-10** row · First-run / onboarding: none | You asked for a guide | **D-84** — a welcome screen once, and callouts on the first question |
+| **Q-08**, **Q-16** · Home accuracy and the streak's day boundary | The numbers left Home | **D-83** — both queries stay for Stats; the questions now bite Stats |
+
 ## Resolved — 2026-10-31
 
 | Was | Your answer | Now |
@@ -22,17 +36,16 @@
 
 | | Question | What is built meanwhile |
 |---|---|---|
-| **Q-04** | What plan does Home's *Drill it* build? | The weakest-question row is **display-only** — no *Drill it* button, no chevron. |
+| **Q-04** | What plan does *Drill it* build? | Nothing. The weakest-question row it belonged to **left Home on 2026-12-06** (D-83), so no screen has a *Drill it*. Stats' *Drill these now* (history-and-stats, D-36) is where a weak-spot drill lives. |
 
 ## Still open
 
 | | Question | Bites |
 |---|---|---|
 | Q-03 | iPad and resume — *assumed* | platform |
-| Q-05 | Home hero when the last session wasn't a preset | Home |
 | Q-06 | Iʿrāb group: disable in place, or vanish? | Practice |
 | Q-07 | Results: five small gaps | Results |
-| Q-08 | Home accuracy mixes recognition with production | Home |
+| Q-08 | Accuracy mixes recognition with production *(left Home, D-83; bites Stats)* | Stats |
 | Q-09 | More has no design | More |
 | Q-10 | States the design does not draw | several |
 | Q-11 | The typed-miss diff note | Quiz, Results |
@@ -40,9 +53,16 @@
 | Q-13 | Practice: empty axes, forms offered, Derived nouns | Practice |
 | Q-14 | One term for voice: `maʿrūf` or `maʿlūm` | everywhere |
 | Q-15 | Arabic text size vs Dynamic Type; Newsreader | type |
-| Q-16 | Streak day boundary | Home |
+| Q-16 | Streak day boundary *(left Home, D-83; bites Stats)* | Stats |
 | Q-17 | Carried over — not product | plan |
 | Q-18 | Success metrics vs "no analytics" | privacy label |
+| Q-21 | The *Why?* setting's default | Quiz, More |
+| Q-22 | What the *Why?* card shows when the pick has no single word | Quiz |
+| Q-23 | Does a second tap on Tables also reset the pickers and close a comparison? | Tables |
+| Q-24 | *Write the word* with the keyboard up | Quiz |
+| Q-25 | The first-question callouts: five small calls | Quiz, Welcome |
+| Q-26 | Where *See my weak spots* opens | Home |
+| Q-27 | Looks built from a guess, to confirm | several |
 
 ---
 
@@ -56,6 +76,8 @@
 | **Interrupted quiz resumes?** | **No** — a killed app ends the run; answers already given are kept. | `QuizRun` and its question source become `Codable`. History is safe either way. |
 
 ## Q-04 · What plan does *Drill it* build? — deferred
+
+> **2026-12-06:** the weakest-question row left Home (D-83), so Home no longer has a row to put a button on. The text below is kept for when a weak-spot drill is built, wherever it lives (Stats' *Drill these now*, D-36).
 
 **Found.** The design's *Weakest question · Iʿrāb · 58% of 40 · **Drill it*** "starts the drill" and says no more. A plan narrows **which words**, never **which questions** (D-36), so a drill can only make an axis *live*.
 
@@ -88,8 +110,7 @@
 
 ## The small ones
 
-**Q-05 · Home hero.** *Found:* the hero is "the setup you ran last" (design), but sessions can be a preset, custom, endless, or a replay — and the card is built for presets (title, Arabic, description, two pills); the "Pick up where you left off" kicker is wrong on a first run; a list row has a chevron but no detail screen.
-**Assumes:** hero = the last **preset** drill; custom setups return via Results → *Same setup again*; first-run kicker **"Start here"**; tapping a list row **starts that drill**.
+**Q-05 · Home hero.** ♻️ *Resolved by D-83 (2026-12-06): the hero card is gone.* Quick practice's switch starts on the latest **drill** played, else Sound verbs; custom setups return via Results → *Same setup again*.
 
 **Q-06 · Iʿrāb group in Practice.** *Found:* `guide/04` §2 says it **vanishes** without the muḍāriʿ; the *ChartScope* README, preview and `bundle.css` say it **disables in place** (label becomes *needs the muḍāriʿ*) — regenerated in the same run.
 **Assumes: disabled in place** — three of four artifacts, including the reference implementation; no layout shift under a tap target. Correct `guide/04` §2 either way.
@@ -97,8 +118,8 @@
 **Q-07 · Results.** *Found:* five gaps. **(a)** *Drill these again* is decided (D-50) but is **not in the mock**. **(b)** *See the table* on a miss — where? **(c)** The setup label for a non-preset session. **(d)** Order of *By question* (mock happens to show best first). **(e)** A perfect session.
 **Assumes:** **(a)** secondary button above *Same setup again*, **"Drill these N again"**; **(b)** the paradigm-grid **peek** over Results, not the Tables tab; **(c)** `Custom setup · <type>` / `Endless · <type>`; **(d)** **worst first**; **(e)** the *look again* section is omitted.
 
-**Q-08 · Home accuracy mixes recognition and production.** *Found:* D-56 says report them separately; the design's strip shows one number.
-**Assumes:** overall all-time accuracy for v1, recorded as a **named comment**; the split belongs on the detailed stats screen. *Alternatives:* recognition-only on Home; or two numbers.
+**Q-08 · Accuracy mixes recognition and production.** *Found:* D-56 says report them separately; the design's strip showed one number. *The strip left Home (D-83); the overall figure now sits in Stats' overview, so the question bites there.*
+**Assumes:** overall all-time accuracy, recorded as a **named comment**; the map on the Stats page keeps recognition and production apart by giving each kind its own row. *Alternatives:* recognition-only; or two numbers.
 
 **Q-09 · More has no design.** **Assumes** the inset-grouped list in `screens/06-more.md`: Appearance (System · Paper · Night) · Default quiz length · Arabic text size · Delete my history · Privacy policy · Licences · Version; no dev rows in release builds; no off-flag rows. *Needs a design pass.*
 
@@ -106,7 +127,7 @@
 
 | State | Default |
 |---|---|
-| First-run / onboarding | none — Home's *"No drills yet"* is the first run |
+| First-run / onboarding | **built (D-84):** a welcome screen once, and callouts on the first question; Home has no "No drills yet" state any more |
 | Arabic keyboard missing | sheet: path + **Open Settings** + **Not now**, checked when *Write the word* starts |
 | Quit confirmation | system alert *"Quit this quiz?"*, only when ≥1 answered |
 | No search match | one line: `Nothing matches "…"` |
@@ -141,3 +162,43 @@
 
 **Q-18 · Success metrics vs "no analytics".** *Found:* the old spec measured success by **activation** (% of installs completing a quiz on day 1), **retention** (D7 return; quizzes per user per week) and **quality** (average score trend per cohort); later, free→trial and trial→paid. v1 has **no analytics SDK, no accounts, and an App Privacy label of "Data not collected"** — so none of the in-app ones can be measured.
 **Assumes:** nothing is collected in-app in v1; the only numbers you see are **App Store Connect's own** (installs, retention, sessions). *Alternative:* an opt-in, aggregate, first-party counter — which changes the privacy label, so decide before it is filed.
+
+---
+
+## Raised by user testing — 2026-12-06
+
+Each was **built** with the default shown, and each is a product call, not a bug. D-83 to D-90 are the decisions behind them.
+
+**Q-21 · The *Why?* setting's default.** *Found:* D-85 says the buttons sit behind a setting you can turn off, and does not say which way it starts.
+**Assumes:** **on**. *Alternative:* off, so the card is as it was and a student who wants the explanation turns it on in More.
+
+**Q-22 · What the *Why?* card shows when the pick has no single word.** *Found:* the card puts the picked word beside the card's word only when one wrong pick fixes one cell. These cases give no word:
+(a) **present picked for a past or command word** (نَصَرَتْ with muḍāriʿ picked): which mood? Marfūʿ is the likely answer. A named future fix marks it;
+(b) **command picked for a word not in the second person**: no command exists for him;
+(c) **a mood picked on a past or command word**, and **mabnī picked on a present**: no cell exists;
+(d) **gender, person or number picked where more than one cell fits** (dual picked for a first-person word): only an exact single cell gets a word;
+(e) **more than one wrong chip on the row.**
+**Assumes:** the card shows **the tip alone**, with the two columns' chips and no words. A row with neither a tip nor a word has no button.
+
+**Q-23 · Does a second tap on the Tables tab also reset the pickers and close a comparison?** *Found:* D-88 says a second tap goes back to the empty search. The same tap could also leave the pickers and an open comparison as they were, as tapping the verb's bar does.
+**Assumes:** **yes, it resets everything a first open has**: pickers back at māḍī maʿrūf marfūʿ, no table, no comparison, and a typed term cleared. *Alternative:* reset only the search. Then the next verb would open in muḍāriʿ majhūl if that was the last choice, and a comparison would reopen on it.
+
+**Q-24 · *Write the word* with the keyboard up.** *Found:* the card and the field do not fit together, even on a large phone. Measured on the iPhone 17 Pro, the room between the bar and Quit/Check is 365pt and a present word's card is 411pt high. On the smallest phone the room works out to about 275pt, enough for the field and the hint and about two rows.
+**Assumes:** **(a)** the card scrolls so the hint and the field show, plus the card's last rows; the root and first rows scroll off, and the student scrolls up to read them. *Alternatives:* **(b)** use the compact card while the keyboard is up (32pt rows, no label, smaller tiles; saves about 80pt); **(c)** put the facts in one line over the field while typing (*Form I · present · maʿrūf · marfūʿ · he*). Build (b) if testers miss rows.
+
+**Q-25 · The first-question callouts: five small calls.**
+(a) *Step 3 after a right answer.* The brief had a step 3 for a miss only. A right-answer step was written (*The sheet sums it up*) so a student who is right first time still finishes the guide. **Assumes:** keep it. *If dropped,* a right first answer ends the guide at Continue.
+(b) *What step 3 points at.* The *Why?* button and the sheet's *Drag up to see why* line sit inside design-system components with no anchors, so the step points at the whole first missed row, or the whole sheet. **Assumes:** that. *Anchors inside the components* would let it point at the button and the line.
+(c) *The keyboard waits* on *Write the word* while steps 1 and 2 show, so the card has room; it rises when they clear. **Assumes:** waits. *Alternative:* it rises at once.
+(d) *Same setup again* shows callouts if the quiz type was never seen. **Assumes:** yes; History's question screen has none because it is not the Quiz screen.
+(e) *The dim on Night* is faint against the near-black page; the gold outline still marks the target. **Assumes:** one dim (black at 50%), as no scrim token exists. *Alternative:* a stronger Night dim through a new token.
+
+**Q-26 · Where *See my weak spots* opens.** **Assumes:** the Stats page is **pushed over Home**, and Back returns to Home. *Alternative:* switch to More and push Stats there, where More's own row opens it.
+
+**Q-27 · Looks built from a guess, to confirm.** Each was drawn with the default shown because the type or colour the mock-up asks for is not in the design system.
+(a) *Home's sentence* is in the reading style (serif italic); the mock-up has 20/27 upright. **Assumes:** italic. *Alternative:* add an upright style.
+(b) *The picked word's differing letters on the Why? card* are in the red `sign` ink; Midād's `wrong` is a neutral grey. **Assumes:** red, to match the mock-up.
+(c) *The bare example word on the Write-the-word hint* is faint and **not struck through**; the mock-up strikes it. **Assumes:** no strike, as the cross already says it is wrong and a line sits above Arabic letters.
+(d) *The hint's cross colour* is Midād's grey `wrong`, as the answer chips use; (b) uses red. **Assumes:** grey.
+(e) *The empty field's placeholder* (*Type it with its ḥarakāt*) is drawn in the field's Arabic face at 28pt, so its Latin letters look large. **Assumes:** as is; a smaller sans placeholder is a change to the shared typed-answer field.
+(f) *The welcome's title* is in the app's screen-title style, not 28/34, and its step-2 pill reads *they (m, 3+)*, the glossary's label. **Assumes:** both.

@@ -99,7 +99,7 @@ func testRoot(_ letters: String, _ type: VerbType, forms: [VerbForm: Bool], bab:
     for (form, isTransitive) in forms {
         rootForms[form] = RootForm(
             bab: form == .i ? bab : nil, isTransitive: isTransitive,
-            masdar: form == .i ? "مَصْدَر" : nil, faaDrops: nil, gloss: "to test", english: nil)
+            masdar: form == .i ? "مَصْدَر" : nil, faaDrops: nil, meanings: ["to test"], english: nil)
     }
     return Root(radicals: Radicals(fa: scalars[0], ayn: scalars[1], lam: scalars[2]), verbType: type, forms: rootForms)
 }

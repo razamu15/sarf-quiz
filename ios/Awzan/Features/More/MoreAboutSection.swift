@@ -1,8 +1,9 @@
-// About the app: the fonts' licences and the version.
+// About the app: how it works, the fonts' licences and the version.
 
 import SwiftUI
 
-/// "About", then a Licences row that opens the licence texts, and the version.
+/// "About", then How it works, which opens the welcome screen again, a Licences row
+/// that opens the licence texts, and the version.
 ///
 /// Used by: the More screen.
 struct MoreAboutSection: View {
@@ -10,11 +11,14 @@ struct MoreAboutSection: View {
     /// Whether the licences page is pushed. Set by the Licences row's tap, and
     /// held by the app's tab stacks.
     @Binding var showsLicences: Bool
+    /// What How it works does: puts the welcome screen up.
+    let openWelcome: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space1) {
             SectionLabel(MoreCopy.aboutSection)
             ListGroup {
+                ListRow(WelcomeWording.howItWorksRow, subtitle: WelcomeWording.howItWorksSubtitle, action: openWelcome)
                 ListRow(MoreCopy.licencesRow, subtitle: MoreCopy.licencesSubtitle(model.licences)) {
                     showsLicences = true
                 }
@@ -51,7 +55,8 @@ struct MoreAboutSection: View {
 #if DEBUG
 #Preview("MoreAboutSection", traits: .sizeThatFitsLayout) {
     NavigationStack {
-        MoreAboutSection(model: MoreModel(settings: Settings(), bundle: .main), showsLicences: .constant(false))
+        MoreAboutSection(model: MoreModel(settings: Settings(), bundle: .main), showsLicences: .constant(false),
+                          openWelcome: {})
             .padding(Midad.space4)
             .background(Midad.ground)
     }

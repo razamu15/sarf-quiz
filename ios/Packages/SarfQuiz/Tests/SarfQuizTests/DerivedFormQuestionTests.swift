@@ -86,9 +86,9 @@ struct DerivedFormQuestionTests {
     @Test func aVerbWithOneNounIsAsked() throws {
         let lexicon = try LexiconService.load(from: Data("""
             {"roots": [{"root": ["ك","ر","م"], "type": "salim",
-                        "forms": {"I": {"bab": "uu", "trans": false, "gloss": "to be noble"},
-                                  "II": {"trans": true, "gloss": "to honour"},
-                                  "IV": {"trans": true, "gloss": "to honor"}}}]}
+                        "forms": {"I": {"bab": "uu", "trans": false, "meanings": ["to be noble"]},
+                                  "II": {"trans": true, "meanings": ["to honour"]},
+                                  "IV": {"trans": true, "meanings": ["to honor"]}}}]}
             """.utf8))
         let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: [.i, .ii, .iv])
         let verb = try samples.verb("كرم", .i, in: pool)
@@ -110,15 +110,15 @@ struct DerivedFormQuestionTests {
     @Test func aNounOnlyOneOtherFormWritesIsNotAsked() throws {
         let lexicon = try LexiconService.load(from: Data("""
             {"roots": [{"root": ["ف","ع","ل"], "type": "salim",
-                        "forms": {"I": {"bab": "au", "trans": true, "gloss": "to do"},
-                                  "II": {"trans": true, "gloss": "to do"},
-                                  "III": {"trans": false, "gloss": "to do"},
-                                  "IV": {"trans": false, "gloss": "to do"},
-                                  "V": {"trans": false, "gloss": "to do"},
-                                  "VI": {"trans": false, "gloss": "to do"},
-                                  "VII": {"trans": false, "gloss": "to do"},
-                                  "VIII": {"trans": false, "gloss": "to do"},
-                                  "X": {"trans": false, "gloss": "to do"}}}]}
+                        "forms": {"I": {"bab": "au", "trans": true, "meanings": ["to do"]},
+                                  "II": {"trans": true, "meanings": ["to do"]},
+                                  "III": {"trans": false, "meanings": ["to do"]},
+                                  "IV": {"trans": false, "meanings": ["to do"]},
+                                  "V": {"trans": false, "meanings": ["to do"]},
+                                  "VI": {"trans": false, "meanings": ["to do"]},
+                                  "VII": {"trans": false, "meanings": ["to do"]},
+                                  "VIII": {"trans": false, "meanings": ["to do"]},
+                                  "X": {"trans": false, "meanings": ["to do"]}}}]}
             """.utf8))
         let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: Set(VerbForm.allCases))
         let verb = try samples.verb("فعل", .i, in: pool)
@@ -139,8 +139,8 @@ struct DerivedFormQuestionTests {
     @Test func aFormThatWritesTheSameNounIsNeverOffered() throws {
         let lexicon = try LexiconService.load(from: Data("""
             {"roots": [{"root": ["ف","ع","ل"], "type": "salim",
-                        "forms": {"I": {"bab": "au", "trans": true, "masdar": "تَفْعِيل", "gloss": "to do"},
-                                  "II": {"trans": true, "gloss": "to do"}}}]}
+                        "forms": {"I": {"bab": "au", "trans": true, "masdar": "تَفْعِيل", "meanings": ["to do"]},
+                                  "II": {"trans": true, "meanings": ["to do"]}}}]}
             """.utf8))
         let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: [.i, .ii])
         let verb = try samples.verb("فعل", .ii, in: pool)
@@ -175,7 +175,7 @@ struct DerivedFormQuestionTests {
                 #expect(question.wordSpec == WordSpec(root: verb.root, form: verb.form,
                                                       position: .derivedNoun(type: nounType)), label)
                 let word = try #require(pool.conjugation.derivedNoun(verb.root, form: verb.form, type: nounType), label)
-                let gloss = try #require(verb.root.forms[verb.form]?.gloss, label)
+                let gloss = try #require(verb.root.forms[verb.form]?.quizMeaning, label)
                 #expect(question.prompt == .derivedWord(text: word, gloss: gloss), label)
                 guard case .choice(let selectionRule, let options) = question.response else {
                     Issue.record("not a choice, \(label.rawValue)")

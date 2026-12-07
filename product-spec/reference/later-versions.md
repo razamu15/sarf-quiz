@@ -1,12 +1,12 @@
 # Later versions — everything behind a flag, with its decided shape kept
 
-> **None of this is in v1.** It is here so the decisions already made are not lost, and so v1 does not design itself into a corner.
+> **None of this is in v1, except the Stats and History page, which came on for everyone on 2026-12-07 (D-91).** It is here so the decisions already made are not lost, and so v1 does not design itself into a corner.
 > Each item has **one flag** already in the settings table (D-03); turning one on is a release, not a rewrite.
 > Status words: 🔒 decided · *recommended* (proposed, never confirmed) · ❓ open.
 
 | Feature | Flag | Why it waits |
 |---|---|---|
-| Detailed stats · history browser · weak-spot drills | `detailedStats` | The **screens** wait; the storage runs from day one (D-51). |
+| Detailed stats · history browser · weak-spot drills | `detailedStats` | **On in v1 (D-91).** The lever stays, on in every build. What is below is the shape decided for it. |
 | AI Explain | `aiExplain` | Needs a backend and a paywall; tips fill the slot meanwhile (D-05). |
 | Compare charts | `compareCharts` | Dev-audience: an engine-audit instrument, not a user feature (D-06). |
 | Subscription · paywall | `monetization` | v1 has no Pro tier at all (D-01). |
@@ -17,7 +17,7 @@
 
 ## Detailed stats, history browser, weak-spot drills
 
-*Reached from Home's strip and from More; one dashboard.* Queries are built (`reference/history-and-stats.md`).
+*In v1 for everyone (D-91). Reached from Home's row “See my weak spots” (once an answer is saved) and from More; one dashboard.* Queries are built (`reference/history-and-stats.md`).
 
 - **Overview** — quizzes, answers, accuracy, current/best streak.
 - **By question kind · by form · by verb type** (folded to the group a student knows) **· by voice**, as horizontal bars.
@@ -25,7 +25,7 @@
 - **Trend** — accuracy over 30 days (`null` ≠ 0), quizzes per week.
 - **Weak spots** — bottom (kind × form) cells above a minimum sample → **"Drill these now"**, which builds a targeted plan. It **narrows the pool, not the question** (D-36), so it is diluted; if that is ever revisited, any per-kind field must **intersect** with the live kinds — able to narrow, never to resurrect a kind relevance retired.
 - **History browser** — a past session exactly as it was asked (the embedded question keeps the options offered), and **replay this setup**.
-- **Free vs Pro** *(recommended)*: free = stored + basic strip; Pro = browsable history, the screens, weak-spot drills, sync. Home's strip is the way in **and by then covers the whole history** — the point of storing from day one.
+- **Free vs Pro** *(recommended, and now out of step with D-91: the screens are free in v1, so a paid tier would have to draw this line again)*: free = stored + the Home row that leads to the page (the strip left Home, D-83); Pro = browsable history, the screens, weak-spot drills, sync. Home's *See my weak spots* row is the way in once there is history, and the page then covers the whole history — the point of storing from day one.
 
 ## AI Explain
 

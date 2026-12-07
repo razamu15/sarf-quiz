@@ -1,7 +1,8 @@
-// Loads and validates the lexicon. The one load-time guarantee it adds:
+// Loads and validates the lexicon. Two load-time guarantees:
 // every root's declared verb type must match what its radicals imply —
 // classification is mechanical, so a mislabeled root is a content bug that
-// should fail loudly here, not silently misroute to the wrong conjugator.
+// should fail loudly here, not silently misroute to the wrong conjugator —
+// and every form has at least one meaning, so the quiz never shows a blank one.
 
 import { ROOTS } from './roots.js';
 import { groupOfVerbType } from '../vocabulary.js';
@@ -39,6 +40,18 @@ export function classify(radicals) {
   return 'salim';
 }
 
+/**
+ * Throws unless a form's `meanings` is a list of at least one non-blank string.
+ * Used by: the load-time check below, and the smoke test of that check.
+ */
+export function checkMeanings(rootKey, formId, meanings) {
+  const ok = Array.isArray(meanings) && meanings.length > 0
+    && meanings.every((m) => typeof m === 'string' && m.trim() !== '');
+  if (!ok) {
+    throw new Error(`lexicon: root ${rootKey} form ${formId} needs at least one meaning, has ${JSON.stringify(meanings)}`);
+  }
+}
+
 for (const root of ROOTS) {
   const derived = classify(root.root);
   if (derived !== root.type) {
@@ -46,6 +59,7 @@ for (const root of ROOTS) {
       `lexicon: root ${root.root.join('')} declares type "${root.type}" but its radicals imply "${derived}"`,
     );
   }
+  for (const [formId, form] of Object.entries(root.forms)) checkMeanings(root.root.join(''), formId, form.meanings);
 }
 
 /** The validated lexicon. */

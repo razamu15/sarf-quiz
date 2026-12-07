@@ -17,18 +17,19 @@ import SwiftUI
 ///         Chip(ChipLabel(english: "māḍī", arabic: "مَاضٍ"), isSelected: true) { … }
 ///     }
 ///
-/// Used by: ChartScope, for its three axes; Practice's verb-type and form sections; the
-/// gallery's PracticeHomeBench; and ChipGroupTests.
+/// Used by: ChartScope, for its three axes; Practice's verb-type and form sections;
+/// Tables' Compare editor, with no sentence; the gallery's PracticeHomeBench; and
+/// ChipGroupTests.
 public struct ChipGroup<Chips: View>: View {
     private let label: String
-    private let sentence: String
+    private let sentence: String?
     private let hint: String?
     private let chips: Chips
 
     /// - Parameters:
-    ///   - sentence: what to do with the chips, under the label.
+    ///   - sentence: what to do with the chips, under the label; nil draws none.
     ///   - hint: a line under the chips; nil draws none.
-    public init(_ label: String, sentence: String, hint: String?, @ViewBuilder chips: () -> Chips) {
+    public init(_ label: String, sentence: String?, hint: String?, @ViewBuilder chips: () -> Chips) {
         self.label = label
         self.sentence = sentence
         self.hint = hint
@@ -44,10 +45,12 @@ public struct ChipGroup<Chips: View>: View {
                     .typeStyle(.headline)
                     .foregroundStyle(Midad.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text(sentence)
-                    .typeStyle(.body)
-                    .foregroundStyle(Midad.inkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
+                if let sentence {
+                    Text(sentence)
+                        .typeStyle(.body)
+                        .foregroundStyle(Midad.inkMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             FlowLayout { chips }
             Hint(hint)

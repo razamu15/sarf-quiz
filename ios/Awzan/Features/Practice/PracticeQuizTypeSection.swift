@@ -8,7 +8,7 @@ import SwiftUI
 /// it asks; a tap chooses another.
 ///
 ///     Choose one kind of question for the quiz.
-///     ◉  Parse the word
+///     ◉  Break down the word
 ///     ○  Write the word
 ///     ○  Derived nouns
 ///     ○  Match the meaning
@@ -17,8 +17,15 @@ import SwiftUI
 struct PracticeQuizTypeSection: View {
     let model: PracticeModel
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        let rows = Self.rows(model.draft, choose: model.choose)
+        // The whole screen follows the choice in one motion: these rows, the card's
+        // height, the cards under it.
+        let motion = PracticeQuizTypeRow.motion(reduceMotion: reduceMotion)
+        let rows = Self.rows(model.draft) { quizType in
+            withAnimation(motion) { model.choose(quizType) }
+        }
         VStack(alignment: .leading, spacing: 0) {
             // The same style as the sentence under each chip group's label.
             Text(PracticeWording.quizTypeSentence)

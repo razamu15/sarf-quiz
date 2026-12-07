@@ -12,10 +12,12 @@ enum TablesSegments {
         Tense.allCases.map { Segment($0, english: $0.term.english, arabic: $0.term.arabic) }
     }
 
-    /// Majhūl is switched off, with the reason, when the verb has no passive.
+    /// Majhūl is switched off and struck through, with the reason, when the verb
+    /// has no passive.
     static func voice(gap: TablesModel.MajhulGap?) -> [Segment<Voice>] {
         Voice.allCases.map { voice in
-            Segment(voice, english: voice.term.english, disabledReason: voice == .majhul ? gap?.sentence : nil)
+            Segment(voice, english: voice.term.english, disabledReason: voice == .majhul ? gap?.sentence : nil,
+                    disabledLook: .struckThrough)
         }
     }
 

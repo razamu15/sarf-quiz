@@ -1,4 +1,4 @@
-// The Stats segment of Stats | History: the overview, the trend, the weak spots, the breakdown and the most common mistakes.
+// The Stats segment of Stats | History: the totals, the most common mistakes, the map of weak spots and the pronoun chart.
 
 import SarfQuiz
 import SwiftData
@@ -8,9 +8,9 @@ import UIKit
 // CHOICE: the segment is the scroll's content only, with no scroll, title or
 // padding of its own, so the screen around it puts it under its segment control
 // in its own scroll.
-/// The Stats segment: the overview tiles, the last 30 days, the weak spots with
-/// Drill these now, the breakdown by quiz type, and the most common mistakes; a
-/// worded card when no history is stored. The sections draw and the model reads;
+/// The Stats segment: the three totals, the most common mistakes as cards, the map
+/// of weak spots with Drill these now, and the pronoun chart; a worded card when
+/// no history is stored. The sections draw and the model reads;
 /// this puts them in order, reads history again each time it appears and when a
 /// quiz over it closes, and asks before a reset.
 ///
@@ -68,19 +68,17 @@ struct StatsSegment: View {
     /// Every section, from one read's figures.
     @ViewBuilder private func sections(_ figures: StatsModel.Figures) -> some View {
         StatsOverviewSection(tiles: figures.overviewTiles)
-        StatsTrendSection(trend: figures.trendPanel, weeks: figures.weekPanel, calendar: figures.calendar)
-        StatsWeakSpotsSection(bars: figures.weakSpotBars, emptyLine: figures.weakSpotsEmptyLine,
-                              unknownLine: figures.weakSpotsUnknownLine, countingLine: figures.weakSpotsCountingLine,
+        StatsMistakesSection(cards: figures.mistakeCards, showsAll: model.showsAllMistakes,
+                             showAll: model.showAllMistakes, emptyLine: figures.mistakesEmptyLine,
+                             unreadableLine: figures.mistakesUnreadableLine, windowLine: figures.mistakesWindowLine)
+        StatsWeakSpotsSection(mapColumns: figures.mapColumns, mapRows: figures.mapRows,
+                              emptyLine: figures.weakSpotsEmptyLine, unknownLine: figures.weakSpotsUnknownLine,
+                              countingLine: figures.weakSpotsCountingLine,
                               drill: model.worstSpotDrill, drillLine: model.drillLine,
                               drillTheWorstSpot: drillTheWorstSpot,
                               askToReset: model.askToResetWeakSpots)
-        let scope = model.scope(of: figures)
-        StatsBreakdownSection(scopeSegments: StatsModel.Figures.scopeSegments,
-                              scope: Binding(get: { scope }, set: { model.choose($0) }),
-                              scopeUnknownLine: figures.scopeUnknownLine,
-                              emptyLine: figures.breakdownEmptyLine(in: scope), groups: figures.barGroups(in: scope))
-        StatsMistakesSection(lines: figures.mistakeLines, emptyLine: figures.mistakesEmptyLine,
-                             unreadableLine: figures.mistakesUnreadableLine, windowLine: figures.mistakesWindowLine)
+        StatsPronounSection(rows: figures.pronounRows, emptyLine: figures.pronounChartEmptyLine,
+                            unknownLine: figures.pronounChartUnknownLine)
     }
 
     /// A quiet line while history is read.

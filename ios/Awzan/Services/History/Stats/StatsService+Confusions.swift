@@ -32,12 +32,12 @@ extension StatsService {
         FetchDescriptor<SavedAnswer>(predicate: #Predicate { $0.savedVerdicts.contains { !$0.isCorrect } })
     }
 
-    /// Every mistake in these questions, counted, most often first, with how many of
-    /// them this version couldn't read.
+    /// Every mistake in these questions, counted, most often first, each with the
+    /// last answer it was made on, and how many of them this version couldn't read.
     ///
     /// Used by: confusionPairs(upTo:); StatsSnapshot.read, over the latest questions with a mistake.
     nonisolated static func confusionPairs(in readings: [SavedAnswerReading]) -> ConfusionPairs {
-        var tallies: [ConfusionPair: (count: Int, lastMadeAt: Date)] = [:]
+        var tallies: [ConfusionPair: (count: Int, lastMadeAt: Date, latestExample: MistakeExample)] = [:]
         var unreadableQuestionCount = 0
         for reading in readings {
             switch reading {
@@ -46,16 +46,22 @@ extension StatsService {
             case .readable(let answer):
                 for confusion in Confusion.all(in: answer) {
                     let pair = confusionPair(of: confusion)
-                    if let tally = tallies[pair] {
-                        tallies[pair] = (count: tally.count + 1, lastMadeAt: max(tally.lastMadeAt, answer.answeredAt))
-                    } else {
-                        tallies[pair] = (count: 1, lastMadeAt: answer.answeredAt)
+                    guard let tally = tallies[pair] else {
+                        tallies[pair] = (count: 1, lastMadeAt: answer.answeredAt,
+                                         latestExample: MistakeExample(confusion, in: answer))
+                        continue
                     }
+                    // A later answer replaces the example; an earlier one only adds to the count.
+                    let isLater = answer.answeredAt > tally.lastMadeAt
+                    tallies[pair] = (count: tally.count + 1,
+                                     lastMadeAt: isLater ? answer.answeredAt : tally.lastMadeAt,
+                                     latestExample: isLater ? MistakeExample(confusion, in: answer) : tally.latestExample)
                 }
             }
         }
         let pairCounts = tallies.map { pair, tally in
-            ConfusionPairCount(confusionPair: pair, count: tally.count, lastMadeAt: tally.lastMadeAt)
+            ConfusionPairCount(confusionPair: pair, count: tally.count, lastMadeAt: tally.lastMadeAt,
+                               latestExample: tally.latestExample)
         }.sorted(by: isMadeMoreOften)
         return ConfusionPairs(pairCounts: pairCounts, unreadableQuestionCount: unreadableQuestionCount)
     }

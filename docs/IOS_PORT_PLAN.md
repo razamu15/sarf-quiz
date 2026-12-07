@@ -469,10 +469,10 @@ Features/Tables/
   `availableTypes(gate:conjugation:)` takes a `ContentGate` struct, not a `Set<VerbTypeGroup>`.
 - **`hasEngine` is internal.** Only `availableTypes` calls it. `product-spec` wants each group's backing visible in
   More's debug section; that is the moment to make `engineBacking(for:)` public, not before.
-- **The reference root has an empty `gloss`.** `waznRoot` has to be a `Root` (the engines' argument type) and
-  `RootForm.gloss` is non-optional, so the one root with no meaning carries `""`. If that reads as the sentinel the
-  rules forbid, the alternatives are `gloss: String?` (which makes every real root's gloss look optional) or an
-  engine input type that is not a `Root`.
+- **The reference root has no meanings.** `waznRoot` has to be a `Root` (the engines' argument type), so the one
+  root with no meaning carries `meanings: []`, as does the made-up form of `root(_:asIfInForm:)`. `quizMeaning`
+  stops the app on such a form rather than show a blank; a form decoded from `roots.json` always has at least one
+  meaning (2026-12-06, when `gloss` became `meanings`).
 - **Two guards say the same thing.** The service declines Form VIII for the seven taa-swallowing first letters;
   the mahmūz grammar's `UNWRITTEN_FORMS` declines ءخذ in Form VIII (the same rule, one letter further). When the
   substitution is written, both come out together — the test list of engine refusals in

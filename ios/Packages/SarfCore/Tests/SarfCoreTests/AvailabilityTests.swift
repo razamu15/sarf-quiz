@@ -79,7 +79,7 @@ struct AvailableTypesTests {
     @Test func aTypeTheLexiconHasNoRootsForIsNotOffered() throws {
         let tiny = try LexiconService.load(from: Data("""
             {"roots": [{"root": ["ك","ت","ب"], "type": "salim",
-                        "forms": {"I": {"bab": "au", "trans": true, "gloss": "to write"}}}]}
+                        "forms": {"I": {"bab": "au", "trans": true, "meanings": ["to write"]}}}]}
             """.utf8))
         #expect(tiny.availableTypes(gate: open, conjugation: service) == [.salim])
     }

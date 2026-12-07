@@ -5,13 +5,6 @@ import Testing
 @testable import Awzan
 @testable import SarfQuiz
 
-/// The tip of that name in the table, or the test fails.
-///
-/// Used by: the tip tests below.
-private func tip(_ id: String) throws -> Tip {
-    try #require(Tip.all.first { $0.id == id }, "no tip \(id)")
-}
-
 struct QuizCopyTests {
     // MARK: The bar
 
@@ -61,15 +54,29 @@ struct QuizCopyTests {
         #expect(QuizCopy.quotedReading("she helps / will help") == "\u{201C}she helps / will help\u{201D}")
     }
 
-    /// A tip with an example prints it after a space; one without prints the rule alone.
-    @Test func aTipsLine() throws {
-        let withExample = try tip("mudari-prefix-letters")
-        #expect(QuizCopy.tipLine(withExample) == """
-            Every muḍāriʿ opens with one of أ ن ي ت, and the four are remembered as one word. A verb starting \
-            with any other letter cannot be a muḍāriʿ, whatever else it looks like. أَنَيْتُ
-            """)
-        let withoutExample = try tip("madi-carries-its-pronoun-behind")
-        #expect(QuizCopy.tipLine(withoutExample) == withoutExample.english)
+    /// A tip's line is its rule, then its example's words, the first first.
+    @Test func aTipsLine() {
+        #expect(QuizCopy.tipLine(.voicePrefixDamma) == TipLine(
+            rule: "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf.",
+            arabicExample: ["يُكْتَبُ", "يَكْتُبُ"]))
+    }
+
+    /// A particle and its verb are one entry of the example, so they are drawn together.
+    @Test func aParticleStaysWithItsVerb() {
+        #expect(QuizCopy.tipLine(.doerMudariHuma).arabicExample == ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"])
+        #expect(QuizCopy.tipLine(.irabDoubledJazm).arabicExample == ["لَمْ يَمُدَّ", "لَمْ يُمَدِّدْ"])
+    }
+
+    /// An example of one word is a list of one.
+    @Test func anExampleOfOneWord() {
+        #expect(QuizCopy.tipLine(.doerSameHiyaAnta).arabicExample == ["تَكْتُبُ"])
+    }
+
+    /// A tip with no example has none on its line.
+    @Test func aTipWithNoExample() {
+        // No tip in the tables lacks an example today, so this one is made here.
+        let withoutExample = Tip(id: "no-example", english: "The rule alone.", arabicExample: nil)
+        #expect(QuizCopy.tipLine(withoutExample) == TipLine(rule: "The rule alone.", arabicExample: nil))
     }
 
     // MARK: The Full table peek
@@ -106,6 +113,17 @@ struct QuizCopyTests {
         #expect(QuizCopy.seeResults == "See results")
     }
 
+    // MARK: The write-the-word question
+
+    @Test func theWriteTheWordCardsWords() {
+        #expect(QuizCopy.specFactsLabel == "Write the word that is all of these")
+        #expect(QuizCopy.specDoerLabel == "Doer")
+    }
+
+    @Test func theTypedFieldsPlaceholder() {
+        #expect(QuizCopy.typedFieldPlaceholder == "Type it with its ḥarakāt")
+    }
+
     /// The headline says which verb the word is from, and its form when it has one.
     @Test func theSourceLine() {
         #expect(QuizCopy.sourceLine(citation: "نَصَرَ يَنْصُرُ", formName: "Form I") == "from نَصَرَ يَنْصُرُ · Form I")
@@ -122,6 +140,19 @@ struct QuizCopyTests {
     @Test func theHandlesNames() {
         #expect(QuizCopy.showTheExplanation == "Show the explanation")
         #expect(QuizCopy.hideTheExplanation == "Hide the explanation")
+    }
+
+    /// The short sheet's line after a miss, which opens it.
+    @Test func theLineThatOpensTheShortSheet() {
+        #expect(QuizCopy.dragUpToSeeWhy == "Drag up to see why")
+    }
+
+    /// The Why? button on a missed row, and its card's heads and button.
+    @Test func theWhyCardsWords() {
+        #expect(QuizCopy.why == "Why?")
+        #expect(QuizCopy.whyYouPicked == "You picked")
+        #expect(QuizCopy.whyItIs == "It is")
+        #expect(QuizCopy.gotIt == "Got it")
     }
 
     /// The sheet's title, path and buttons, as product-spec/screens/02-quiz.md words them,

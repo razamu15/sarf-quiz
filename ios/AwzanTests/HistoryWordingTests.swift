@@ -25,7 +25,7 @@ struct HistoryWordingTests {
     /// The score counts questions; the quiz type is the glossary's, or says it can't be read.
     @Test func aScoreAndAQuizType() {
         #expect(HistoryWording.score(QuizScore(correct: 4, answered: 5)) == "4 of 5")
-        #expect(HistoryWording.quizTypeLabel(.success(.identify)) == "Parse the word")
+        #expect(HistoryWording.quizTypeLabel(.success(.identify)) == "Break down the word")
         #expect(HistoryWording.quizTypeLabel(.failure(.unreadable)) == HistoryCopy.quizTypeUnreadable)
         #expect(HistoryWording.quizTypeLabel(.failure(.unknownQuizType("guess"))) == HistoryCopy.quizTypeUnreadable)
     }
@@ -62,7 +62,7 @@ struct HistoryWordingTests {
     /// verb types by their group.
     @Test func aSetupOnOneLine() {
         #expect(HistoryWording.setupLine(of: HistoryContainer.soundVerbsPlan())
-                == "Parse the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions")
+                == "Break down the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions")
         let command = QuizPlan(quizType: .produce, tenses: [.amr], voices: [.malum], moods: [.raf],
                                forms: [.ii, .x], verbTypes: [.ajwafWaw, .ajwafYa], length: .endless)
         #expect(HistoryWording.setupLine(of: command) == "Write the word · amr · maʿrūf · Forms II, X · Hollow · endless")

@@ -25,7 +25,7 @@ extension PracticeModel {
             var draft = PlanDraft.firstOpen(length: .fixed(15))
             change(&draft, playableTypes())
             let counter = SetupCounter(lexicon: lexicon, conjugation: conjugation)
-            return PracticeModel(draft: draft, counter: counter, playableTypes: playableTypes,
+            return PracticeModel(draft: draft, counter: counter, firstCount: .atOnce, playableTypes: playableTypes,
                                  doerQuestionStyle: { .pronoun }, recount: counter.recount)
         } catch {
             fatalError("preview model: \(error)")

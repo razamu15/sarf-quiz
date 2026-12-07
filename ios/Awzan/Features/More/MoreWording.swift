@@ -12,6 +12,23 @@ extension MoreModel.SettingRow {
     var segments: [Segment<SettingOption>] {
         options.map { Segment($0, english: $0.label) }
     }
+
+    // CHOICE: a line only where the name alone does not say what the setting does.
+    /// The line under a setting's name saying what it does; nil for a setting whose
+    /// name says it.
+    ///
+    ///     Why? buttons   On a missed row, a button that explains the mistake.
+    ///
+    /// Used by: MoreSettingRow, under the name; MoreWordingTests.
+    var note: String? {
+        switch id {
+        case .whyButtons: "On a missed row, a button that explains the mistake."
+        case .aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs,
+             .appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks, .showHistory,
+             .fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark:
+            nil
+        }
+    }
 }
 
 extension MoreModel.AppVersion {

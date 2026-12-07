@@ -8,8 +8,7 @@
 ///
 /// An answer whose column doesn't apply, a derived noun's slot, is in neither.
 ///
-/// Used by: StatsService.accuracy(by:in:), accuracyByQuizType() and
-/// weakSpots(upTo:minimumAnswers:answeredSince:); the verb type fold.
+/// Used by: StatsService.weakSpots(of:upTo:minimumAnswers:answeredSince:).
 struct GroupedAccuracy<Row: Hashable & Sendable>: Hashable, Sendable {
     let rows: [Row]
     let answersWithUnknownValue: Int

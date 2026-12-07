@@ -7,6 +7,9 @@ import SwiftUI
 /// and there is no button. Once the table is open the button goes, and the screen
 /// draws the table below.
 ///
+/// With the Compare charts setting on, a Compare button sits beside "View the
+/// table", and beside the line once the table is open.
+///
 /// Used by: the Tables screen, while a verb is shown.
 struct ChartLineSection: View {
     let model: TablesModel
@@ -23,11 +26,23 @@ struct ChartLineSection: View {
         case .waiting(let line)?:
             VStack(spacing: Midad.space3) {
                 header(line)
-                Button("View the table") { model.viewTable() }
-                    .buttonStyle(.midadPrimary)
+                HStack(spacing: Midad.space3) {
+                    Button("View the table") { model.viewTable() }
+                        .buttonStyle(.midadPrimary)
+                    if model.canCompare {
+                        Button(TablesCompareCopy.compare) { model.startComparing() }
+                            .buttonStyle(.midadSecondaryNarrow)
+                    }
+                }
             }
         case .open(let line, _)?:
-            header(line)
+            HStack(spacing: Midad.space3) {
+                header(line)
+                if model.canCompare {
+                    Button(TablesCompareCopy.compare) { model.startComparing() }
+                        .buttonStyle(.midadSmall)
+                }
+            }
         }
     }
 

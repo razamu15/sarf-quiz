@@ -92,6 +92,20 @@ enum QuizCopy {
     /// Used by: the Quiz screen's Check, QuizCopyTests.
     static let check = "Check"
 
+    // MARK: The write-the-word card
+
+    /// The line over the facts of the word to write, saying the word is all of them.
+    ///
+    /// Used by: QuizSpecPrompt, QuizCopyTests.
+    static let specFactsLabel = "Write the word that is all of these"
+
+    // CHOICE: the doer's row is named Doer, shorter than the parse card's row name
+    // ("Who the doer can be"): here the doer is one person, given, not asked.
+    /// The name of the fact list's last row, the person the word is about.
+    ///
+    /// Used by: QuizSpecPrompt.facts, QuizCopyTests.
+    static let specDoerLabel = "Doer"
+
     // MARK: The answer sheet
 
     /// The verdict word beside ✓.
@@ -139,6 +153,12 @@ enum QuizCopy {
         }
         return line + [.axisName(lastMissed), .plain(" missed.")]
     }
+
+    /// The line that stands in for the note on a short sheet after a wrong answer, any
+    /// kind of question, and opens the sheet.
+    ///
+    /// Used by: QuizModel.answerSheet; QuizCopyTests.
+    static let dragUpToSeeWhy = "Drag up to see why"
 
     /// The label of the typed word in a typed miss.
     ///
@@ -218,19 +238,41 @@ enum QuizCopy {
         "“\(reading)”"
     }
 
-    // CHOICE: a tip's line is its rule and its example joined by one space, with
-    // nothing added between them.
-    /// One tip as the sheet prints it: the rule, then its Arabic example after a
-    /// space when it has one.
+    // FUTURE FIX, a tip's example as a list: `Tip.arabicExample` is one string with its
+    // entries joined by " · ", so they are split apart here. The tip itself should list them.
+    /// One tip as the screens print it: the rule, then its Arabic example as a list of
+    /// entries, the first first. A particle and its verb are one entry.
     ///
-    ///     mudari-prefix-letters   Every muḍāriʿ opens with one of أ ن ي ت, … whatever else it looks like. أَنَيْتُ
+    ///     voice-before-the-last-letter   In Forms II, III and IV … fatḥa is majhūl.   ["يُكْتِبُ", "يُكْتَبُ"]
+    ///     doer-mudari-huma               The prefix يـ with the ending ـَانِ, … is هُمَا.   ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"]
     ///
-    /// Used by: QuizModel.answerSheet, for each tip; ResultsModel.Miss.tipLine, for a
-    /// miss card's tip; ResultsSaidTests.
-    static func tipLine(_ tip: Tip) -> String {
-        guard let arabicExample = tip.arabicExample else { return tip.english }
-        return "\(tip.english) \(arabicExample)"
+    /// Used by: QuizModel.answerSheetTips(for:), for each tip; ResultsModel.Miss.tipLine, for a
+    /// miss card's tip; QuizCopyTests, ResultsSaidTests.
+    static func tipLine(_ tip: Tip) -> TipLine {
+        TipLine(rule: tip.english, arabicExample: tip.arabicExample?.components(separatedBy: " · "))
     }
+
+    // MARK: The Why? card
+
+    /// The button on a missed parse row that opens its Why? card.
+    ///
+    /// Used by: QuizParseAnswers; QuizCopyTests.
+    static let why = "Why?"
+
+    /// The head of the Why? card's column of what was picked.
+    ///
+    /// Used by: QuizWhySection; QuizCopyTests.
+    static let whyYouPicked = "You picked"
+
+    /// The head of the Why? card's column of what the row is.
+    ///
+    /// Used by: QuizWhySection; QuizCopyTests.
+    static let whyItIs = "It is"
+
+    /// The Why? card's one button, which closes it.
+    ///
+    /// Used by: QuizWhySection; QuizCopyTests.
+    static let gotIt = "Got it"
 
     // MARK: The Full table peek
 
@@ -294,8 +336,8 @@ enum QuizCopy {
 
     /// The faint text in the empty field.
     ///
-    /// Used by: QuizTypedAnswer.
-    static let typedFieldPlaceholder = "…"
+    /// Used by: QuizTypedAnswer, QuizCopyTests.
+    static let typedFieldPlaceholder = "Type it with its ḥarakāt"
 
     // MARK: The Arabic keyboard sheet
 

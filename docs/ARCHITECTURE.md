@@ -134,8 +134,9 @@ Part { axis, given: [string], expected: [string], correct: boolean }
 **Exactly one of `given` or `parts` is present, and `response.mode` says which**
 — carried, never inferred from shape, the same rule the tagged `prompt.kind`
 already enforces. A `Part` has the same `{given, expected, correct, axis}` shape
-an `Answer` does, which is why `tipsFor()` takes either and every tip's `when`
-clause works on both.
+an `Answer` does, so Results and history read either the same way. The
+prototype has no recognition tips; they live in the Swift package
+(`ios/Packages/SarfQuiz/Sources/SarfQuiz/Tips/`).
 
 **Two denominators, and they are both right** (D-77): the session score counts
 **cards** — four right rows and one wrong is a wrong card — while history counts
@@ -349,7 +350,19 @@ js/
                        muʿtall files carry two engine types each (waw/ya) under
                        a section divider; lafif carries mafruq + maqrun.
                        lexicon-service (classify, validate, availableTypes)
-                       · root.js (accessors)
+                       · root.js (accessors: babOf, quizMeaningOf)
+                       Each form holds `meanings`, an ordered list of English
+                       meanings: the quiz asks the first (quizMeaningOf),
+                       Tables shows and searches them all. A form with none
+                       fails at load.
+                       imported/ and verification/ hold the Hans Wehr import:
+                       2,844 roots as JSON, one file per verb type, and one
+                       row per fact saying where it came from and whether it
+                       is verified. tools/lexicon-import/ writes both. NOTHING
+                       in js/ reads them: the prototype runs on roots/ (the
+                       hand-written set, which is also the engines' reference
+                       set), and the iOS app loads the complete imported forms
+                       from its own lexicon.json. See LEXICON_IMPORT_PLAN.md.
   conjugation/         6 conjugators · templates.js · hamza-seating.js
                        · conjugation-service.js ← THE only door
   meaning-service.js   English readings + the governing-particle registry.
@@ -431,7 +444,7 @@ that matters — it depends on no *behaviour*, only on data — and
 cd web-prototype && node test/smoke.mjs
 ```
 
-417 assertions; the first 112 are hand-typed conjugation and meaning parity and
+546 assertions; the first 112 are hand-typed conjugation and meaning parity and
 must stay byte-identical.
 
 **For any engine or refactor work, that is not enough.** Snapshot the full

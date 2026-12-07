@@ -42,22 +42,22 @@ struct PracticeModelRecountTests {
 
     /// The first count is made at once, so there is one before any tap.
     @Test func theFirstCountIsThereBeforeAnyTap() {
-        #expect(model.counted.plan == firstOpen)
-        #expect(model.counted.questionCount == .words(1400))
-        #expect(model.counted.relevance.liveCategories == [.form, .tense, .doer])
+        #expect(model.counted?.plan == firstOpen)
+        #expect(model.counted?.questionCount == .words(1400))
+        #expect(model.counted?.relevance.liveCategories == [.form, .tense, .doer])
         #expect(model.runningRecount == nil)
     }
 
     /// After a tap, the old count is shown until the new one lands.
     @Test func theOldCountIsShownUntilTheNewOneLands() async {
         model.toggle(Voice.majhul)
-        #expect(model.counted.plan == firstOpen)
-        #expect(model.counted.questionCount == .words(1400))
+        #expect(model.counted?.plan == firstOpen)
+        #expect(model.counted?.questionCount == .words(1400))
 
         await held.letThrough(plusMajhul)
         #expect(await HeldRecount.ended(model.runningRecount))
-        #expect(model.counted.plan == plusMajhul)
-        #expect(model.counted.questionCount == .words(2548))
+        #expect(model.counted?.plan == plusMajhul)
+        #expect(model.counted?.questionCount == .words(2548))
     }
 
     /// Two taps, the newer let through first, then the older: the newer is
@@ -71,11 +71,11 @@ struct PracticeModelRecountTests {
 
         await held.letThrough(plusMajhulNoMadi)
         #expect(await HeldRecount.ended(newer))
-        #expect(model.counted.plan == plusMajhulNoMadi)
+        #expect(model.counted?.plan == plusMajhulNoMadi)
 
         await held.letThrough(plusMajhul)
         #expect(await HeldRecount.ended(older))
-        #expect(model.counted.plan == plusMajhulNoMadi)
+        #expect(model.counted?.plan == plusMajhulNoMadi)
 
         #expect(await held.cancelledRecounts(of: plusMajhul) == 1)
         #expect(await held.cancelledRecounts(of: plusMajhulNoMadi) == 0)
@@ -100,8 +100,8 @@ struct PracticeModelRecountTests {
             await held.letThrough(firstOpen)
             #expect(await HeldRecount.ended(tapBack))
         }
-        #expect(model.counted.plan == firstOpen)
-        #expect(model.counted.questionCount == .words(1400))
+        #expect(model.counted?.plan == firstOpen)
+        #expect(model.counted?.questionCount == .words(1400))
     }
 
     /// A tap, a tap back and a tap again hold two recounts of one plan. Both
@@ -119,7 +119,7 @@ struct PracticeModelRecountTests {
         await held.letThrough(plusMajhul)
         #expect(await HeldRecount.ended(first))
         #expect(await HeldRecount.ended(again))
-        #expect(model.counted.plan == plusMajhul)
+        #expect(model.counted?.plan == plusMajhul)
     }
 
     /// The hang guard answers false when its limit runs out: a recount never let
@@ -130,7 +130,7 @@ struct PracticeModelRecountTests {
 
         await held.letThrough(plusMajhul)
         #expect(await HeldRecount.ended(model.runningRecount))
-        #expect(model.counted.plan == plusMajhul)
+        #expect(model.counted?.plan == plusMajhul)
     }
 
     /// A length tap recounts. The count stays the same, and its plan has the new
@@ -138,13 +138,13 @@ struct PracticeModelRecountTests {
     @Test func aLengthTapRecounts() async {
         let twenty = soundVerbsPlan(length: .fixed(20))
         model.choose(QuizPlan.Length.fixed(20))
-        #expect(model.counted.plan.length == .fixed(10))
+        #expect(model.counted?.plan.length == .fixed(10))
 
         await held.letThrough(twenty)
         #expect(await HeldRecount.ended(model.runningRecount))
-        #expect(model.counted.plan == twenty)
-        #expect(model.counted.plan.length == .fixed(20))
-        #expect(model.counted.questionCount == .words(1400))
+        #expect(model.counted?.plan == twenty)
+        #expect(model.counted?.plan.length == .fixed(20))
+        #expect(model.counted?.questionCount == .words(1400))
     }
 
     // MARK: A setting that changes what is playable
@@ -164,18 +164,18 @@ struct PracticeModelRecountTests {
         #expect(withMahmuz.verbTypes.contains { $0.group == .mahmuz })
         await held.letThrough(withMahmuz)
         #expect(await HeldRecount.ended(model.runningRecount))
-        #expect(model.counted.plan == withMahmuz)
+        #expect(model.counted?.plan == withMahmuz)
 
         settings[.mahmuzVerbs] = false
         let heldBack = PracticeRig.draftPlan(of: model)
         #expect(heldBack.verbTypes == [.salim])
-        #expect(model.counted.plan == withMahmuz)
+        #expect(model.counted?.plan == withMahmuz)
 
         model.recountIfOutOfDate()
         let caught = model.runningRecount
         await held.letThrough(heldBack)
         #expect(await HeldRecount.ended(caught))
-        #expect(model.counted.plan == heldBack)
+        #expect(model.counted?.plan == heldBack)
 
         model.recountIfOutOfDate()
         #expect(model.runningRecount == caught)

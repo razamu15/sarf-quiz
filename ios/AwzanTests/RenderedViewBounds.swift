@@ -12,7 +12,7 @@ extension RenderedView {
     /// CHOICE: a part is found by where its colour is drawn, so a test can say which side
     /// it is on without matching exact pixels.
     ///
-    /// Used by: ScreenTitleTests, FloatingStartRowTests, ChartScopeTests, StatStripTests,
+    /// Used by: ScreenTitleTests, FloatingStartRowTests, ChartScopeTests,
     /// DrillCardTests, QuoteTests and ListRowTests, to find where a part in its own
     /// colour is drawn.
     func bounds(of color: Color, tolerance: Int = 8) -> CGRect? {

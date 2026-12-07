@@ -51,8 +51,8 @@ extension QuizModel {
 
     /// The question in one sentence, and how to answer it.
     ///
-    ///     Parse this word · Pick an answer in every row, then tap Check.
-    ///     Which derivative is this? · Select the type of derived noun that this word is.
+    ///     Break down this word · Pick an answer in every row, then tap Check.
+    ///     Write this verb · Put a ḥaraka on every letter: · دَرَسَ / درس
     ///
     /// Used by: QuizModel.ask, which the Quiz screen draws as a heading above the card and
     /// a hint under it; HistoryQuestionModel.ask.
@@ -61,6 +61,8 @@ extension QuizModel {
         let sentence: String
         /// The line under the card; every question type has one.
         let hint: String
+        /// The vowelled and bare words after the hint, on a typed question; nil on any other.
+        let hintExample: VowellingExample?
     }
 
     /// The answers under the ask, in the question's own mode.
@@ -169,7 +171,7 @@ extension QuizModel {
     ///     ✕ Not quite · Four rows right · **Who the doer can be** missed.
     ///     “she helps / will help” · “you (m) help / will help”          Full table
     ///     تَنْصُرُ  from نَصَرَ يَنْصُرُ · Form I  ·  مُضَارِع present · …
-    ///     The تـ prefix serves هِيَ and أَنْتَ alike — …
+    ///     Who the doer can be: In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
     ///     Continue
     ///
     /// Used by: QuizModel.answerSheet, which the Quiz screen docks at the bottom.
@@ -179,6 +181,9 @@ extension QuizModel {
         /// On a wrong parse card, which rows were missed, each row's name a part of its
         /// own; nil otherwise.
         let verdictNote: [AnswerSheetNotePart]?
+        /// After a wrong answer, the line the short sheet shows in the note's place, which
+        /// opens it; nil after a right one.
+        let openLine: String?
         /// Each reading the word's spelling admits, in quotation marks. Empty when it has none.
         let readings: [String]
         /// The chart the Full table button opens; nil when the word sits in no chart.
@@ -187,8 +192,9 @@ extension QuizModel {
         let typedMiss: TypedMiss?
         /// The word, where it is from, its facts in one line, and its notes.
         let facts: AnswerSheetFacts
-        /// Two at most, each a rule and its example. None after a right answer.
-        let tips: [String]
+        /// One for each missed row that has one, in card order, each a rule and its
+        /// example under the row's name. None after a right answer.
+        let tips: [AnswerSheetTip]
         let continueStep: ContinueStep
 
         /// ✓ or ✕.
@@ -211,6 +217,31 @@ extension QuizModel {
             case .seeResults:   return QuizCopy.seeResults
             }
         }
+    }
+
+    // CHOICE: the labels are the chips' own, so the card names a pick as the row did.
+    /// What one missed parse row's Why? card shows: the row's name, the chips picked and
+    /// the right ones, the two words when there is one honest word for the pick, and the
+    /// row's tip. A row with neither words nor a tip has no card.
+    ///
+    ///     Voice · picked maʿrūf · it is majhūl · يَكْتُبُ beside يُكْتَبُ · the prefix tip
+    ///     Iʿrāb · picked mabnī · it is marfūʿ · no words · the mabnī tip
+    ///
+    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:), which makes one per row;
+    /// QuizWhySection, which draws it.
+    struct RowExplanation: Equatable {
+        let axis: ParseAxis
+        /// `Voice`.
+        let rowName: String
+        /// The chips picked, in the order the row shows them.
+        let picked: [ChipLabel]
+        /// The row's right chips, in the order shown.
+        let right: [ChipLabel]
+        /// The word the one wrong pick would have made, beside the card's; nil when there
+        /// is no one such word.
+        let words: WhyCardWordPair?
+        /// The row's tip; nil when its cell names none.
+        let tip: TipLine?
     }
 
     // CHOICE: the chart is named here and its words are not: they need the lexicon

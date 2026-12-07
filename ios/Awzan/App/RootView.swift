@@ -3,8 +3,8 @@
 import SwiftUI
 
 /// The tab bar and what each tab shows, swiped between or picked from the bar,
-/// and the quiz cover over them when one is up. Also applies the appearance
-/// setting, so every screen below follows it.
+/// the welcome screen over them while it is up, and the quiz cover over them when
+/// one is up. Also applies the appearance setting, so every screen below follows it.
 ///
 /// Used by: AppRoot.
 struct RootView: View {
@@ -16,16 +16,23 @@ struct RootView: View {
                  tabsAtRoot: model.tabStacks.tabsAtRoot,
                  layoutSettings: TabLayoutSettings(showsWhatASetupAsks: model.settings[.showWhatASetupAsks]),
                  select: { model.selectedTab = $0 },
-                 popToRoot: { model.tabStacks.popToRoot($0) }) { tab in
+                 popToRoot: { model.tabStacks.popToRoot($0) },
+                 startOver: { model.startOver($0) }) { tab in
             screen(for: tab)
                 .tint(Midad.ink)
         }
         // The pager places the tab bar itself, and gives each screen the safe area above it.
         .ignoresSafeArea()
+        // Under the welcome screen, the tabs are out of VoiceOver's reach.
+        .accessibilityHidden(model.welcome != nil)
+        .overlay {
+            if model.welcome != nil { WelcomeScreen(app: model) }
+        }
         // The one quiz cover, over every tab and with no tab bar. The cover takes itself down.
         .fullScreenCover(item: $model.quizCover) { cover in
             QuizCoverScreen(cover: cover, lexicon: model.lexicon, conjugation: model.conjugation, stats: model.stats,
-                            fullTableLabelling: model.settings.fullTableLabelling)
+                            fullTableLabelling: model.settings.fullTableLabelling,
+                            showsWhyButtons: model.settings[.whyButtons], startGuide: model.startQuizGuide(for:))
         }
         .preferredColorScheme(model.settings[.appearance].colorScheme)
     }

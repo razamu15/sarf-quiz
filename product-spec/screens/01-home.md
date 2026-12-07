@@ -1,7 +1,7 @@
 # Home
 
-> **Job:** answer *"what do I do now?"* in one glance — one drill in front, one honest read of how you are doing, and a reason to start.
-> **Tab:** Home · **Design:** `guide/06-home-results.md`, components *HomeScreen · StatStrip · DrillCard · Quote*.
+> **Job:** answer *"what do I do now?"* in one glance. One card starts a drill, two rows lead on, and a third row appears once there is something to review.
+> **Tab:** Home · **Design:** `guide/06-home-results.md`, components *HomeScreen · DrillCard · Quote*. *(The design's StatStrip no longer belongs to Home: D-83.)*
 
 <table>
 <tr>
@@ -10,9 +10,9 @@
 </tr>
 </table>
 
-**Mock-up caveats.** The streak (5), week (86), accuracy (71%), and the weakest row (Iʿrāb · 58% of 40) are **sample data** — a
-mock-up has no history. The drill names and descriptions are the real presets. The kicker "Pick up where you left off" would
-be wrong on a first run (Q-05), and the weakest row's **Drill it ›** is deferred (Q-04).
+**These screenshots show Home as it was before 2026-12-06.** The screen was changed that day after user testing (D-83):
+the stat strip and the hero drill card are gone, and a Quick practice card with a switch and three one-line rows take their place.
+The text below is right, not the pixels. The quotation and the tab bar are as drawn.
 
 ---
 
@@ -20,25 +20,27 @@ be wrong on a first run (Q-05), and the weakest row's **Drill it ›** is deferr
 
 | # | Element | What it is |
 |---|---|---|
-| 1 | **Title** | `Sarf Quiz` in the serif screen title with `الصَّرْف` set beside it. No subtitle. |
-| 2 | **Stat strip** *(card)* | Row 1 — three numbers: **day streak · this week · accuracy**. Divider. Row 2 — **Weakest question**: the kind, its accuracy and sample size, and a meter. *(The design ends this row in **Drill it ›**; that is deferred — Q-04 — so the row is display-only in v1.)* |
-| 3 | **Hero drill** *(card)* | Kicker · title + Arabic · one-line description · two read-only pills (`5 words`, `Parse the word`) · full-width primary **Start**. |
-| 4 | **The other two drills** *(inset-grouped list)* | Title + Arabic, description, chevron. |
+| 1 | **Wordmark** | The app's wordmark. Its name, as a screen reader says it, is in `AppWording.name`. |
+| 2 | **One sentence** | `The easiest way to learn ṣarf`, in the reading style (serif italic). Always shown. |
+| 3 | **Quick practice** *(card)* | Title **Quick practice** · the line `Pick a set of verbs, then press Start.` · a three-way switch **Sound · Weak · Mazīd** · full-width primary **Start**. No word count, no question-type pill. |
+| 4 | **Three doors, as rows** | One line each, with an icon: **Build your own quiz** (Practice tab) · **Look up a verb** (Tables tab) · **See my weak spots** (Stats). The last is shown only under the conditions below. |
 | 5 | **Quote** | Arabic in Naskh 26px, translation in the serif italic, source small. **Typography, not a card** — no box, no coloured edge, no tap target. |
 | 6 | **Tab bar** | System `TabView`; Home selected. |
 
+There is no streak, week count, accuracy or Weakest question on Home any more. They belong to Stats (D-83).
+
 ## The three drills
 
-Home drills are **always quiz type "Parse the word"** (D-14, renamed by D-79) — writing and derived nouns are a deliberate choice in Practice.
+The switch on the Quick practice card picks one of three drills. Home drills are **always quiz type "Break down the word"** (D-14, renamed by D-79 and D-82) — writing and derived nouns are a deliberate choice in Practice.
 All three are one `Plan` with `tenses: [māḍī, muḍāriʿ]`, `voices: [maʿrūf]`, `moods: [marfūʿ]`.
 
-| Drill | Arabic | Description (verbatim) | Verb types | Forms |
-|---|---|---|---|---|
-| **Sound verbs** | سَالِم | No weak letters — the foundation. | sālim, muḍāʿaf | I |
-| **Weak verbs** | مُعْتَلّ | Hollow, defective and assimilated, mixed. | ajwaf, nāqiṣ, mithāl | I |
-| **Mazīd fīhi** | مَزِيد فِيه | The derived forms II–X, shuffled. | every playable type | II–X |
+| Drill | Switch, drawn · spoken | Verb types | Forms |
+|---|---|---|---|
+| **Sound verbs** (سَالِم) | `Sound` · Sound verbs | sālim, muḍāʿaf | I |
+| **Weak verbs** (مُعْتَلّ) | `Weak` · Weak verbs | ajwaf, nāqiṣ, mithāl | I |
+| **Mazīd fīhi** (مَزِيد فِيه, the derived forms II–X, shuffled) | `Mazīd` · Mazīd fīhi | every playable type | II–X |
 
-- ⚠️ The prototype's Weak-verbs description ends "…and doubly-weak". **Drop it** — lafīf is off in v1 (design 07). A description must not promise content the build lacks.
+- The card prints **no description** of the drill and no count; the switch's word is all it says (D-83). The glossary's full name is what a screen reader says.
 - Verb types are stored as **engine types** (`ajwaf_waw`, `ajwaf_ya`); the group names above are expanded once, at the point a user's choice becomes a plan (D-33).
   Carrying a group name into plan data once silently killed this very drill.
 - A preset intersects with the playable verb types, so a flagged-off type (mahmūz, lafīf) contributes nothing instead of emptying the plan.
@@ -53,69 +55,61 @@ The one piece of the old bundle that **survives**, because it was never about bu
 to the majhūl, **and only when both voices exist**, so the choice of chart never gives the Voice row away. Under D-74 that is no
 longer a drill trick but the general rule — *an axis that is live must be askable of every word drawn.*
 
-🎨 **D-47** Home is **one hero drill and a quiet list**, not three Start buttons. *Three identical Start buttons made the app's first screen a decision.*
+🔒 **D-83** Home is **three doors**, not a hero drill, a list and a strip: one card to start now, one row to build a quiz, one to look a verb up, and a third to review once there is history.
+The old hero card and its Start-list were *one hero drill and a quiet list* (D-47, now superseded) so that the first screen was not three Start buttons; the card with a switch keeps that, with one Start.
 
-## The stat strip — three numbers and one thing to act on
+## What left Home
 
-All numbers are **queries over stored answers, never stored themselves** (D-55). No flame, no ring, no sparkline: "5 day streak".
+The stat strip is **gone from Home** (D-83). The day streak, the week's count, the accuracy and the Weakest question row (with the ≈20-answer floor, D-48) were all queries over stored answers (D-55); the queries stay and are listed in [`reference/history-and-stats.md`](../reference/history-and-stats.md) for Stats to use.
+Nothing on Home is a number any more, so *"No drills yet"* is no longer a Home state, and neither is Q-08's accuracy question (it moves with the number to Stats).
+The quotation is the only thing on Home that does not lead anywhere.
 
-| Number | Definition |
-|---|---|
-| **day streak** | Consecutive **local calendar days** with ≥1 answer, counting back from today. A day you haven't practised *yet* doesn't break it — yesterday's streak stands until a midnight passes with no answer. ⚠️ The prototype counts UTC dates and would miscount every evening for anyone west of UTC — do not port it (Q-16). |
-| **this week** | Answers in the last 7 days, today included. |
-| **accuracy** | All-time correct ÷ answered, whole percent. ❓ **Q-08** — this mixes recognition with production (see below). |
-| **Weakest question** | The question **kind** (`category`) with the lowest accuracy among kinds with **≥ ~20 answers**. Label = the rule's own label ("Iʿrāb", "Who the doer is", "Write the word"); shows `58% of 40 answers` and a meter. Ties → the larger sample (assumed). |
+## The rows
 
-- 🎨 **D-48** *A percentage over four answers is noise presented as a finding.* Below ≈20 answers in a kind there is no weakest kind and **the whole row is not drawn**.
-  The meter is `ink-muted` on `fill`, **never red** — a low score is information, not a rebuke; both reds are spoken for.
-- 🎨 **D-47** *Before the first drill* the strip reads **"No drills yet"** — an absence is not a zero, and a fresh install must not look like a bad score. The weakest row is absent.
-- 🎨 **In v1 the three numbers are not a link.** `detailedStats` is off; a chevron would promise a screen that does not exist. The weakest row **would be** a link — to a drill, not a screen — but that action is deferred (Q-04): until it is decided the row is display-only, with **no button and no chevron**.
-- 🎨 Why *weakest kind* and not seven bars of the week: "how much did I study on Tuesday" is answered once and can never be acted on. Accuracy per kind is the same stored data cut the other way, and it ends in a drill.
+| Row | Icon | Leads to | Shown |
+|---|---|---|---|
+| **Build your own quiz** | `slider.horizontal.3` | the Practice tab, as a tap on the tab bar finds it | always |
+| **Look up a verb** | `tablecells` | the Tables tab, as a tap on the tab bar finds it | always |
+| **See my weak spots** | `chart.bar` | the Stats page (the Stats and History page opened on Stats), **pushed over Home** (the Home tab stays selected; Back returns to Home) | only when the page itself is offered **and** at least one answer is saved |
 
-> ❓ **Q-08 · Home accuracy mixes recognition and production.** Your stats principle (D-56) says *write-the-word* is strictly harder than recognition and the two must be reported
-> separately. The design's single accuracy figure merges them. **Spec assumes:** show the overall figure for v1 and record it as a
-> **named comment in the code** — an accepted trade-off, as your rules require; the split belongs on the detailed stats screen.
-
-### Drill it — deferred (Q-04)
-
-The design's row ends in **Drill it ›**, which starts a session on that question kind. **You deferred it:** what plan each kind builds is undecided. *(D-72 removes half the original difficulty — there is no longer a bundle that covers only three kinds, and a plan that makes an axis live is all a drill needs. The decision is still yours.)*
-So in v1 the weakest row shows the kind, its accuracy and sample size, and the meter — **no button, no chevron, not tappable.** A control that goes nowhere is exactly what this design is written against.
-
-When you decide, it is **one button plus one declarative table** (rule id → plan overrides); the proposal is in `OPEN_QUESTIONS.md` § Q-04, and nothing else on Home changes.
-🔒 **D-36** applies then: a drill narrows **which words** are drawn, never **which questions** are asked, so it is **diluted** by the other live kinds — accepted deliberately; do not add a per-kind field to the plan without re-opening D-36.
+- 🔒 **D-91** *The Stats page is on for everyone*, so the weak spots row shows as soon as one answer is saved. The row still follows the page's own gate (the developer lever `detailedStats`, on in every build): with the lever off the row and the page go together.
+- A count of saved answers that could not be read shows no row. Home cannot say there is anything to see; More's row still opens the page.
+- One-line rows keep the 64pt minimum. At the first accessibility size the switch stops growing (so words stay whole) and the row icon stops growing at the largest standard size.
 
 ## Behaviour
 
-- **Start (hero) / tap a list row** → build the session, present the quiz cover. Tapping a row **starts that drill** — there is no drill-detail screen in the design (assumed; Q-05).
-- **Hero source** 🎨: the plan of the **last session**, else **Sound verbs** on a first run. Sessions already store their plan and mode, so nothing new is stored. The list underneath is the *other two* drills.
-  > ❓ **Q-05 · The hero when the last session was not a preset** (custom Practice, endless, or a replay). **Spec assumes:** the hero is the last **preset** drill;
-  > custom setups reach you through Results → *Same setup again*, not Home. First-run kicker reads **"Start here"**.
+- **Start** → build the session from the drill the switch is on and present the quiz cover. There is no drill-detail screen.
+- **The switch's starting drill** 🔒 D-83: the drill the **latest drill session** played; **Sound verbs** if no drill has been played, and also if the last drill could not be read. Because the card says nothing about the last drill, the unread case is shown as the no-drill case.
+  The switch moves **only when a new drill was played**: a student's pick survives leaving Home and coming back, and a drill played since moves it. *(This settles Q-05, which asked what the hero was when the last session was not a preset: the switch follows the last **drill**, and a custom, endless or replayed session does not move it.)*
+- **Start when the drill cannot start:** Start is off with one line under it, **`None of this drill's verbs can be drawn yet.`** (no verb type of the drill is playable) or **`This drill could not make a question.`**
 - **Quote:** one of 14 in `quotes.json`, picked at random each time Home is shown, its kind named (Qurʾān · Ḥadīth · Athar · Said by). Bundled, so it cannot fail to load.
   ⚠️ Every reference must be **verified against a primary source before release** — the file says so itself.
+- **The first launch** shows the [welcome screen](07-welcome.md) over Home once (D-84). Both of its buttons land on Home at its root.
 
 ## States
 
 | State | Shows |
 |---|---|
-| First run, no history | Strip → "No drills yet". Hero → Sound verbs, kicker "Start here". No weakest row. |
-| History, no kind has ≥20 answers | Three numbers; **no** weakest row. |
-| Normal | As the screenshot. |
-| A preset cannot build questions | Must never happen in v1. **Guard:** a startup test that every shipped preset yields ≥1 question — the Weak-verbs drill was silently dead for weeks because it "failed safe". If it ever fails: Start disabled, one line saying why. |
+| First run, no history | Wordmark, sentence, Quick practice on **Sound**, rows *Build your own quiz* and *Look up a verb*, quote. |
+| History | The same, plus *See my weak spots* (D-91). |
+| History, the Stats page turned off on the debug page | As the first run; the row is absent. |
+| A drill cannot build questions | Must never happen in v1. **Guard:** a startup test that every shipped preset yields ≥1 question — the Weak-verbs drill was silently dead for weeks because it "failed safe". If it ever fails: Start is off, one line saying why. |
 
 ## Data
 
-**Reads:** `DRILL_PRESETS`; last session's `plan` + `mode`; `basicSummary()`; accuracy grouped by `category` (needs the ≈20 floor); `quotes.json`.
+**Reads:** `DRILL_PRESETS`; the latest drill session's preset; whether any answer is stored; whether the Stats page is offered; `quotes.json`.
 **Writes:** nothing. **Starts:** a `QuizRun` (mode = preset id).
 
 ## Acceptance
 
-- [ ] Exactly one primary button on screen; the other two drills are rows, not buttons.
-- [ ] Fresh install shows "No drills yet" and no percentage anywhere.
-- [ ] Streak is by local day; a session at 23:30 local counts for that local day.
-- [ ] Weakest row absent until a kind reaches ≈20 answers; meter is not red; **no *Drill it* button or chevron** (Q-04).
+- [ ] Exactly one primary button on screen; the other doors are one-line rows.
+- [ ] Fresh install: the switch is on **Sound**, two rows show, and no number or percentage appears anywhere.
+- [ ] The switch starts on the last drill played, keeps a student's pick across a tab switch, and moves when a new drill is played.
+- [ ] *See my weak spots* is absent with no answers saved, and absent when the Stats page is not offered.
+- [ ] Each row lands where the table says; *See my weak spots* pushes Stats over Home and Back returns to Home.
 - [ ] Each of the three drills produces ≥1 question against the shipped lexicon (automated).
 - [ ] A drill is **exactly 5 questions**, one per word; no `Word i of N` tag appears anywhere.
-- [ ] The weakest-kind row still names an **axis** (`Iʿrāb`, `Who the doer can be`) — D-78's per-axis rows are what keep this working.
-- [ ] Description strings match the table above (no "doubly-weak").
-- [ ] Night renders (screenshot 15) with `midad-night` tokens; no hard-coded colours.
-- [ ] Every Arabic string wrapped in an isolate; the hero title's Arabic sits in its own slot.
+- [ ] The switch reads `Sound · Weak · Mazīd` and a screen reader reads *Sound verbs*, *Weak verbs*, *Mazīd fīhi*.
+- [ ] At the largest accessibility size the switch's words stay whole and the rows wrap by word.
+- [ ] Night renders with `midad-night` tokens; no hard-coded colours.
+- [ ] Every Arabic string wrapped in an isolate.

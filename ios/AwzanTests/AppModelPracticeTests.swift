@@ -25,8 +25,8 @@ final class AppModelPracticeTests {
     @Test func thePracticeTabOpensOnTheFirstOpenDraft() throws {
         let app = try AppModel.load(settings: settings)
         #expect(app.practice.draft == .firstOpen(length: .fixed(15)))
-        #expect(app.practice.counted.plan == app.practice.draft.plan(playableTypes: app.playableTypes))
-        #expect(app.practice.counted.questionCount == .words(1400))
+        #expect(app.practice.counted?.plan == app.practice.draft.plan(playableTypes: app.playableTypes))
+        #expect(app.practice.counted?.questionCount == .words(1400))
     }
 
     /// The first-open length is the student's default quiz length.
@@ -35,7 +35,7 @@ final class AppModelPracticeTests {
         settings[.defaultQuizLength] = choice
         let app = try AppModel.load(settings: settings)
         #expect(app.practice.draft.length == length)
-        #expect(app.practice.counted.plan.length == length)
+        #expect(app.practice.counted?.plan.length == length)
     }
 
     /// A default of 10 or 20 saved before those stopped being choices opens Practice
@@ -64,8 +64,8 @@ final class AppModelPracticeTests {
         let app = try AppModel.load(settings: settings)
         app.practice.toggle(Voice.majhul)
         #expect(await HeldRecount.ended(app.practice.runningRecount))
-        #expect(app.practice.counted.plan.voices == [.malum, .majhul])
-        #expect(app.practice.counted.questionCount == .words(2548))
+        #expect(app.practice.counted?.plan.voices == [.malum, .majhul])
+        #expect(app.practice.counted?.questionCount == .words(2548))
     }
 
     /// The doer style the Practice model counts with is the one the next quiz opens
@@ -84,19 +84,19 @@ final class AppModelPracticeTests {
     @Test func withTheSplitStyleOnTheFirstCountTicksGenderPersonAndNumber() throws {
         settings[.doerQuestionStyle] = .genderPersonNumber
         let app = try AppModel.load(settings: settings)
-        #expect(app.practice.counted.relevance.liveCategories == [.form, .tense, .gender, .person, .number])
-        #expect(app.practice.counted.questionCount == .words(1400))
+        #expect(app.practice.counted?.relevance.liveCategories == [.form, .tense, .gender, .person, .number])
+        #expect(app.practice.counted?.questionCount == .words(1400))
     }
 
     /// The setting changed while the app is open: the count shown still ticks the doer
     /// until the Practice tab appears, then it is recounted with the new rows.
     @Test func aStyleChangedInMoreReachesTheBarWhenPracticeAppears() async throws {
         let app = try AppModel.load(settings: settings)
-        #expect(app.practice.counted.relevance.liveCategories == [.form, .tense, .doer])
+        #expect(app.practice.counted?.relevance.liveCategories == [.form, .tense, .doer])
         settings[.doerQuestionStyle] = .genderPersonNumber
-        #expect(app.practice.counted.relevance.liveCategories == [.form, .tense, .doer])
+        #expect(app.practice.counted?.relevance.liveCategories == [.form, .tense, .doer])
         app.practice.recountIfOutOfDate()
         #expect(await HeldRecount.ended(app.practice.runningRecount))
-        #expect(app.practice.counted.relevance.liveCategories == [.form, .tense, .gender, .person, .number])
+        #expect(app.practice.counted?.relevance.liveCategories == [.form, .tense, .gender, .person, .number])
     }
 }

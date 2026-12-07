@@ -1,0 +1,75 @@
+// The callouts each quiz type's first question shows, as a table, and the words on the callout's buttons.
+
+import SarfQuiz
+
+// CHOICE: the table lives in the wording file, each step's target beside its two
+// lines, so a step reads as one row and the words are tested without drawing.
+/// Every quiz type's callouts, written out step by step, and the callout's own words.
+///
+///     identify   1 the first row   2 Check   3 after Check: a Why? row, or the sheet
+///     produce    1 the card        2 the field   3 after Check: the sheet
+///
+/// Used by: QuizGuide (reads a type's plan), QuizGuideCard (the buttons and the count);
+/// QuizGuideWordingTests.
+enum QuizGuideWording {
+    /// The callouts a quiz type's first question shows, in order, or none and why.
+    ///
+    /// Used by: QuizGuide.starting(for:seen:inThisLaunch:); QuizGuideWordingTests.
+    static func plan(for quizType: QuizType) -> QuizGuidePlan {
+        switch quizType {
+        case .identify:
+            return .callouts([
+                .whileAsked(QuizGuideCallout(
+                    target: .firstParseRow, title: "Answer every row",
+                    line: "Each row is one fact about the word. Some take more than one answer.")),
+                .whileAsked(QuizGuideCallout(
+                    target: .checkButton, title: "Then tap Check",
+                    line: "You can change your picks until you do.")),
+                .onceChecked(
+                    right: QuizGuideCallout(
+                        target: .answerSheet, title: "The sheet sums it up",
+                        line: "Tap Full table to see the word in its chart."),
+                    missed: QuizGuideCallout(
+                        target: .answerSheet, title: "Drag up to see why",
+                        line: "The sheet says what went wrong, with a tip."),
+                    missedWithWhyButtons: QuizGuideCallout(
+                        target: .firstWhyRow, title: "Tap Why? to see the mistake",
+                        line: "It puts what you picked beside what it is.")),
+            ])
+        case .produce:
+            return .callouts([
+                .whileAsked(QuizGuideCallout(
+                    target: .promptCard, title: "These facts describe one word",
+                    line: "Your answer must match all of them.")),
+                .whileAsked(QuizGuideCallout(
+                    target: .typedField, title: "Type it with every ḥaraka",
+                    line: "Then tap Check.")),
+                // A written word is graded whole, so it never has Why? buttons.
+                .onceChecked(
+                    right: QuizGuideCallout(
+                        target: .answerSheet, title: "The sheet sums it up",
+                        line: "Tap Full table to see the word in its chart."),
+                    missed: QuizGuideCallout(
+                        target: .answerSheet, title: "See where it went wrong",
+                        line: "The sheet marks the first letter that differs."),
+                    missedWithWhyButtons: nil),
+            ])
+        case .derived:
+            return .noCallouts(.oneTapAnswersIt)
+        case .fromMeaning:
+            return .noCallouts(.oneTapAnswersIt)
+        }
+    }
+
+    static let next = "Next"
+    /// The last step's Next.
+    static let done = "Done"
+    static let skip = "Skip"
+
+    /// Which step this is, of how many: `1 of 3`.
+    ///
+    /// Used by: QuizGuideCard.
+    static func stepCount(_ number: Int, of count: Int) -> String {
+        "\(number) of \(count)"
+    }
+}

@@ -6,13 +6,15 @@ import SwiftUI
 /// chart, show it to me. The sections do the drawing and the model does the
 /// deciding; this only puts them in order.
 ///
-/// Pressing "View the table" scrolls the table into view.
+/// Pressing "View the table" scrolls the table into view, and so does Compare,
+/// which puts the comparison in the table's place until its bar is closed.
 ///
 /// Used by: RootView (the Tables tab).
 struct TablesScreen: View {
     let model: TablesModel
 
-    /// The line and the table, which scroll to the top when the table opens.
+    /// The line and the table, or the comparison, which scroll to the top when
+    /// either opens.
     private static let chartAnchor = "chart"
 
     var body: some View {
@@ -25,14 +27,24 @@ struct TablesScreen: View {
                         .accessibilityAddTraits(.isHeader)
                     WordBarSection(model: model)
                     switch model.stage {
-                    case .searching:
-                        VerbResultsSection(model: model)
+                    case .searching(let query, _):
+                        VerbResultsSection(results: model.results, query: query, choose: model.choose)
                     case .reading:
                         FormChipsSection(model: model)
                         ChartPickersSection(model: model)
-                        VStack(spacing: Midad.space3) {
-                            ChartLineSection(model: model)
-                            ChartTableSection(model: model)
+                        Group {
+                            if model.comparison != nil {
+                                VStack(spacing: Midad.space3) {
+                                    TablesCompareBarSection(model: model)
+                                    TablesCompareEditorSection(model: model)
+                                    TablesCompareTableSection(model: model)
+                                }
+                            } else {
+                                VStack(spacing: Midad.space3) {
+                                    ChartLineSection(model: model)
+                                    ChartTableSection(model: model)
+                                }
+                            }
                         }
                         .id(Self.chartAnchor)
                     }
@@ -46,6 +58,11 @@ struct TablesScreen: View {
             .groundBehindTheStatusBar()
             .onChange(of: model.isTableOpen) { _, isOpen in
                 if isOpen {
+                    withAnimation { proxy.scrollTo(Self.chartAnchor, anchor: .top) }
+                }
+            }
+            .onChange(of: model.comparison != nil) { _, isComparing in
+                if isComparing {
                     withAnimation { proxy.scrollTo(Self.chartAnchor, anchor: .top) }
                 }
             }

@@ -14,17 +14,18 @@ import SwiftUI
 ///     تَنْصُرُ                               from نَصَرَ يَنْصُرُ · Form I
 ///     هِيَ       مَرْفُوع      مَعْرُوف      مُضَارِع
 ///     she        marfūʿ       maʿrūf       present
-///     💡 The تـ prefix serves both هِيَ and أَنْتَ.
+///     💡 **Who the doer can be**
+///        In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
 ///     [            Continue            ]
 ///
 /// The verdict is a mark, a word and a colour together. Every Arabic run in the
 /// facts, notes and tips is isolated.
 ///
-/// It stands at one of two heights. Short, it shows the verdict, the note, Full table
-/// and Continue; a short sheet whose every block fits its short room shows them all and
+/// It stands at one of two heights. Short, it shows the verdict, the note (or, when it
+/// is given one, a line that opens the sheet in the note's place), Full table and Continue; a short sheet whose every block fits its short room shows them all and
 /// has no handle. Tall, it shows every block; with less tall room than it needs, the
 /// head and Continue stay put and the diff, the facts and the tips scroll between
-/// them.
+/// them (with the readings, at the accessibility text sizes).
 ///
 /// A drag anywhere on it moves it between the two, as a system sheet's does: its foot and
 /// Continue stay at the bottom, its top follows the finger, and what is below the head
@@ -44,8 +45,9 @@ import SwiftUI
 /// so the short head is the verdict, the note and Full table.
 ///
 /// The verdict, the note and the readings stand in one column beside Full table, as
-/// the design draws them. ACCEPTED TRADE-OFF: three readings in that column run to
-/// four lines.
+/// the design draws them; at the accessibility text sizes Full table goes under the note
+/// (AnswerSheetHead). ACCEPTED TRADE-OFF: three readings in that column run to four
+/// lines.
 ///
 /// CHOICE: the verdict is a VerdictMark, which carries its own colour, so a ✓ can't be
 /// drawn in `wrong`. The texts come as shown: each reading with its quotation marks.
@@ -59,6 +61,7 @@ public struct AnswerSheet: View {
     private let verdict: VerdictMark
     private let verdictWord: String
     private let verdictNote: [AnswerSheetNotePart]?
+    private let openLine: String?
     private let readings: [String]
     private let fullTable: AnswerSheetButton?
     private let diff: AnswerDiff?
@@ -69,7 +72,6 @@ public struct AnswerSheet: View {
     private let height: AnswerSheetHeight
     private let room: AnswerSheetRoom
 
-    @ScaledMetric(relativeTo: .title3) private var verdictMarkSize: CGFloat = 20
     /// The details' own height, which their scroll view keeps to. Nil until they are
     /// first laid out.
     @State private var detailsHeight: CGFloat?
@@ -89,19 +91,24 @@ public struct AnswerSheet: View {
     /// The details' scroll view, which a drag on the sheet reads and stops.
     @State private var detailsScroll = AnswerSheetDetailsScroll()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// - Parameters:
     ///   - verdict: ✓ for a right answer, ✕ for a wrong one. Its colour is the verdict's.
     ///   - verdictWord: `Correct` or `Not quite`.
     ///   - verdictNote: the line under the verdict, such as which parse rows were missed,
     ///     in parts so each axis name can be set in semibold; nil for none.
+    ///   - openLine: the words of a line that stands in for the note while the sheet is
+    ///     short with more to show, and opens it as its handle does; nil keeps the note.
+    ///     Left out, it is nil.
     ///   - readings: the word's English, once for each reading its spelling admits; empty
     ///     draws no line.
     ///   - fullTable: the small button that opens the table; nil when the question names
     ///     no chart, as a derived noun's doesn't.
     ///   - diff: a typed answer's miss; nil otherwise.
     ///   - facts: the word, where it is from, its facts in one line, and its notes.
-    ///   - tips: two at most, already chosen; empty draws nothing.
+    ///   - tips: one for each missed row that has one, in card order, each under its row's
+///     name; empty draws nothing.
     ///   - continueButton: the one full-width action: `Continue`, or `See results` on
     ///     the last question.
     ///   - quitButton: Quit, left of Continue, while a quiz is running; nil draws none, as
@@ -112,11 +119,14 @@ public struct AnswerSheet: View {
         verdict: VerdictMark,
         verdictWord: String,
         verdictNote: [AnswerSheetNotePart]?,
+        // CHOICE: the open line defaults to none, as Quit does, so the sheets drawn
+        // outside a quiz keep their note.
+        openLine: String? = nil,
         readings: [String],
         fullTable: AnswerSheetButton?,
         diff: AnswerDiff?,
         facts: AnswerSheetFacts,
-        tips: [String],
+        tips: [AnswerSheetTip],
         continueButton: AnswerSheetButton,
         // CHOICE: Quit defaults to none, so the sheets drawn outside a quiz stay as they
         // are and only the quiz names it.
@@ -127,35 +137,16 @@ public struct AnswerSheet: View {
         self.verdict = verdict
         self.verdictWord = verdictWord
         self.verdictNote = verdictNote
+        self.openLine = openLine
         self.readings = readings
         self.fullTable = fullTable
         self.diff = diff
         self.facts = facts
-        self.tips = Self.drawnTips(tips)
+        self.tips = tips
         self.continueButton = continueButton
         self.quitButton = quitButton
         self.height = height
         self.room = room
-    }
-
-    /// Whether the sheet shows every block at rest: always when tall; when short, only
-    /// once every block is measured to fit the short room.
-    ///
-    ///     tall                                           every block
-    ///     short, room 240, every block 190 tall          every block, and no handle
-    ///     short, room 240, every block 410 tall          the head and Continue
-    ///     short, the room or the height not yet known    the head and Continue
-    ///
-    /// Used by: standsTall, and AnswerSheetTests.
-    nonisolated static func drawsEveryBlock(at height: AnswerSheetHeight, shortRoom: CGFloat?,
-                                            everyBlockHeight: CGFloat?) -> Bool {
-        switch height {
-        case .tall:
-            return true
-        case .short:
-            guard let shortRoom, let everyBlockHeight else { return false }
-            return everyBlockHeight <= shortRoom
-        }
     }
 
     public var body: some View {
@@ -163,7 +154,8 @@ public struct AnswerSheet: View {
             AnswerSheetWindow(openness: openness, tallLimit: tallWindowLimit) {
                 blocks
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tallBlocksHeight = $0 }
-                head(drawsReadings: false)
+                // The short head is measured with the open line, as a short sheet draws it.
+                head(drawsReadings: false, openLine: openLine.map { AnswerSheetButton($0) {} })
                     .hidden()
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { shortHeadHeight = $0 }
             }
@@ -179,7 +171,7 @@ public struct AnswerSheet: View {
 
     /// Whether the sheet rests at its tall height, every block in view.
     ///
-    /// Used by: blocks, head(drawsReadings:), otherHeight, pan and openness.
+    /// Used by: blocks, head(drawsReadings:openLine:), openLineButton, otherHeight, pan and openness.
     private var standsTall: Bool {
         Self.drawsEveryBlock(at: height, shortRoom: room.short, everyBlockHeight: everyBlockHeight)
     }
@@ -264,7 +256,7 @@ public struct AnswerSheet: View {
 
     /// How the sheet settles after a drag or a tap on its handle.
     ///
-    /// Used by: grabBar and settle(after:).
+    /// Used by: grabBar, openLineButton and settle(after:).
     private var settleMotion: Animation? {
         SheetDrag.settleMotion(reduceMotion: reduceMotion)
     }
@@ -277,8 +269,8 @@ public struct AnswerSheet: View {
     private var measured: some View {
         ZStack(alignment: .top) {
             SheetSurface(grabBar: nil, drag: nil) {
-                head(drawsReadings: true)
-                details
+                head(drawsReadings: !readingsScroll, openLine: nil)
+                measuredScrolled
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { detailsHeight = $0 }
                 continueAction
             }
@@ -294,26 +286,75 @@ public struct AnswerSheet: View {
         .hidden()
     }
 
+    /// What the scroll view holds, for the measured copy: the readings and the details,
+    /// or the details alone.
+    ///
+    /// Used by: measured.
+    @ViewBuilder private var measuredScrolled: some View {
+        if readingsScroll { scrolledReadingsAndDetails } else { details }
+    }
+
     /// The head with its readings, then the details, which scroll when the tall window
-    /// is short of room. A short sheet keeps the readings and the details from VoiceOver,
-    /// and the details, out of sight, from touches.
+    /// is short of room; at the accessibility sizes the readings scroll with them.
     ///
     /// Used by: the body, in the window.
-    private var blocks: some View {
+    @ViewBuilder private var blocks: some View {
+        if readingsScroll {
+            VStack(alignment: .leading, spacing: Midad.space3) {
+                head(drawsReadings: false, openLine: openLineButton)
+                scrolling(scrolledReadingsAndDetails)
+            }
+        } else {
+            VStack(alignment: .leading, spacing: Midad.space3) {
+                head(drawsReadings: true, openLine: openLineButton)
+                // The details straight in the scroll view: a stack round them moves them
+                // by a fraction of a point.
+                scrolling(details)
+            }
+        }
+    }
+
+    /// The scroll view the tall window's lower part sits in. A short sheet keeps it from
+    /// VoiceOver and, out of sight, from touches.
+    ///
+    /// Used by: blocks.
+    private func scrolling(_ content: some View) -> some View {
+        ScrollView { content.background(AnswerSheetDetailsScrollProbe(detailsScroll: detailsScroll)) }
+            .scrollBounceBehavior(.basedOnSize)
+            // As tall as what it scrolls, or as much as the head and Continue leave.
+            .frame(idealHeight: detailsHeight, maxHeight: detailsHeight)
+            .allowsHitTesting(standsTall)
+            .accessibilityHidden(!standsTall)
+    }
+
+    /// Whether the readings scroll with the details rather than stand in the head: at
+    /// the accessibility sizes, where Full table stacks under the note, so what stays
+    /// put on a tall sheet is the short head, which fits.
+    ///
+    ///     .large            ✕ Not quite · note · readings  [Full table]  | scroll: details
+    ///     .accessibility5   ✕ Not quite · note · [Full table]            | scroll: readings, details
+    ///
+    /// Used by: blocks and measured.
+    private var readingsScroll: Bool {
+        AnswerSheetHead.stacksFullTable(at: dynamicTypeSize)
+    }
+
+    /// The readings, fading in as the sheet opens, then the details.
+    ///
+    /// Used by: blocks and measured, when the readings scroll.
+    private var scrolledReadingsAndDetails: some View {
         VStack(alignment: .leading, spacing: Midad.space3) {
-            head(drawsReadings: true)
-            ScrollView { details.background(AnswerSheetDetailsScrollProbe(detailsScroll: detailsScroll)) }
-                .scrollBounceBehavior(.basedOnSize)
-                // As tall as the details, or as much as the head and Continue leave.
-                .frame(idealHeight: detailsHeight, maxHeight: detailsHeight)
-                .allowsHitTesting(standsTall)
-                .accessibilityHidden(!standsTall)
+            if let readingLine = Self.readingLine(readings) {
+                AnswerSheetHead.readingText(readingLine)
+                    .opacity(openness)
+            }
+            details
         }
     }
 
     /// A typed miss's diff, the facts and the tips.
     ///
-    /// Used by: blocks, in its scroll view; measured.
+    /// Used by: blocks, through scrolling; scrolledReadingsAndDetails; measured.
     private var details: some View {
         AnswerSheetDetails(diff: diff, facts: facts, tips: tips)
     }
@@ -329,45 +370,27 @@ public struct AnswerSheet: View {
         .padding(.top, Midad.space1)
     }
 
-    /// The verdict, the note and the readings in one column, and Full table beside it,
-    /// level with the verdict's top. The readings fade in as the sheet opens.
+    /// The line that opens the sheet, while it rests short with more to show and has
+    /// one; nil otherwise, and the head draws the note.
+    ///
+    /// Used by: blocks.
+    private var openLineButton: AnswerSheetButton? {
+        guard let openLine, case .short(let open) = height,
+              Self.drawsOpenLine(at: height, drawsEveryBlock: standsTall) else { return nil }
+        return AnswerSheetButton(openLine) { withAnimation(settleMotion) { open.action() } }
+    }
+
+    /// The verdict, the note or the open line, and the readings, with Full table beside
+    /// them or, at the accessibility sizes, under the note. The readings fade in as the
+    /// sheet opens.
     ///
     /// Used by: blocks; the body, for the short head it measures; measured.
-    private func head(drawsReadings: Bool) -> some View {
-        HStack(alignment: .top, spacing: Midad.space3) {
-            VStack(alignment: .leading, spacing: 1) {
-                HStack(spacing: Midad.space2) {
-                    verdict.image(size: verdictMarkSize)
-                    Text(verdictWord)
-                        .typeStyle(.verdict)
-                        .foregroundStyle(verdict.color)
-                }
-                .accessibilityElement(children: .combine)
-                if let verdictNote {
-                    Self.noteText(verdictNote)
-                        .typeStyle(.body)
-                        .foregroundStyle(Midad.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                if drawsReadings, let readingLine = Self.readingLine(readings) {
-                    Text(readingLine)
-                        .typeStyle(.reading)
-                        .foregroundStyle(Midad.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .opacity(openness)
-                        .accessibilityHidden(!standsTall)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if let fullTable {
-                // CHOICE: the small outlined button, the one small-button look. The
-                // design draws this one as a capsule, a shape it keeps for read-only pills.
-                Button(action: fullTable.action) {
-                    Label(fullTable.label, systemImage: "square.grid.2x2")
-                }
-                .buttonStyle(.midadSmall)
-                .fixedSize()
-            }
-        }
+    private func head(drawsReadings: Bool, openLine: AnswerSheetButton?) -> some View {
+        AnswerSheetHead(
+            verdict: verdict, verdictWord: verdictWord, verdictNote: verdictNote, openLine: openLine,
+            readingLine: drawsReadings ? Self.readingLine(readings) : nil,
+            readingsOpacity: openness, readingsHiddenFromVoiceOver: !standsTall,
+            fullTable: fullTable
+        )
     }
 }

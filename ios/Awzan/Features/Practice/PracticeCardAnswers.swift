@@ -6,7 +6,7 @@ import SarfQuiz
 /// What each closed card says the draft has chosen, as pills. A row with nothing
 /// ticked says so in words, so a card's answer is never empty.
 ///
-///     quizType   Parse the word تَحْلِيل صَرْفِي
+///     quizType   Break down the word تَحْلِيل صَرْفِي
 ///     verbs      Sound سَالِم · Forms I, II, X
 ///     charts     māḍī · muḍāriʿ · maʿrūf · marfūʿ
 ///

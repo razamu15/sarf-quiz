@@ -9,15 +9,15 @@ Every question is one morphological fact — a root poured into a chart at a pro
 
 | id | Name | You are given | You answer | Response |
 |---|---|---|---|---|
-| `identify` | **Parse the word** | the conjugated word `تُنْصَرَانِ` | its form, tense, iʿrāb, voice **and** doer — every axis, on one card | chips, one **Check** |
+| `identify` | **Break down the word** | the conjugated word `تُنْصَرَانِ` | its form, tense, iʿrāb, voice **and** doer — every axis, on one card | chips, one **Check** |
 | `produce` | **Write the word** | root + form + chart + pronoun | the word, fully vowelled | typed Arabic |
 | `derived` | **Derived nouns** | a verb + form + which derivative — *or* a derived noun | the derivative, or its kind and its form | multiple choice |
 | `fromMeaning` | **Match the meaning** | an English reading “they two (m) helped” | which of four Arabic words says it | multiple choice |
 
 **`fromMeaning` is `identify` run backwards** — it states what the word encodes and asks which word says it. 🔒 D-12
-🔒 **D-79** The name is *Parse the word* · تَحْلِيل صَرْفِي. **The id `identify` does not change** — it is written into every stored answer (D-12).
+🔒 **D-79**, **D-82** The name is *Break down the word* · تَحْلِيل صَرْفِي (D-79 chose *Parse the word*). **The id `identify` does not change** — it is written into every stored answer (D-12).
 
-## Parse the word — five axes on one card
+## Break down the word — five axes on one card
 
 🔒 **D-72** One word, one card, **every applicable axis answered at once**, then one **Check**. These were five separate
 questions until 2026-09-21; each drew its own word, and a session asked one of them at a time about a word you then never
@@ -87,7 +87,7 @@ single-kind draw did. It must never respond by dropping a row.
 | `derivedPick` | Pick the derivative | derived | derivedRequest | *Which is the doer noun (ism fāʿil) of this verb?* | up to 4, **Arabic only** | one | *nothing to choose between* |
 | `derivedKind` | Which derivative it is | derived | derivedWord | *Which derivative is this?* | 3: ism fāʿil · ism mafʿūl · maṣdar | one | *only one kind of derivative in scope* |
 | `derivedForm` | Which form it is from | derived | derivedWord | *Which form is this derivative from?* | up to 4 forms, Arabic name + `Form N` | one | *only one form selected* |
-| `produce` | Write the word | produce | spec | *Write this verb* · *Fully vowelled — the final ḥaraka counts.* | typed | — | **never** |
+| `produce` | Write the word | produce | spec | *Write this verb* · *Put a ḥaraka on every letter:* then an example pair, `دَرَسَ ✓   درس ✗` (D-87) | typed | — | **never** |
 | `fromMeaning` | Pick the verb from its meaning | fromMeaning | meaning | *Which verb says this?* | up to 4, **Arabic only**, particles included | one | **never** |
 
 > **Not done, and deliberately so.** `derivedKind` + `derivedForm` are *"two questions on the same word"* (D-23) — the same
@@ -170,10 +170,10 @@ the two meet.
 
 - **A tip fires on the confusion, not the word.** The feedback line above already says something true of *this* word; the tip's job is the rule behind it, stated in general. Only possible because `given` and `expected` are stored semantically.
 - **Wrong answers only.** A tip after a right answer reads as a lecture. Pure function of `(question, answer)`; **no network.**
-- **A declarative table**, same shape as the question rules and the particle registry: `Tip { id, category, when(question, answer), en, ar? }`. `category` is **declared**, not tested inside `when` — "which question is this about" and "which confusion is this about" are different facts. `en` is a **fixed sentence**; `ar` is the only place its example appears.
-- **Show the first two**, in registration order. The lightbulb sits on the first.
-- **Coverage (asserted in the suite, off a real answer stream):** ≥1 tip for every category · none on a correct answer · **100% of distinct wrong answers** across all four types get ≥1. **41 tips** in the prototype.
-  ⚠️ **Re-measure after D-72.** The old figure (3,101 distinct wrong answers) was counted over five separate identify questions; a parse card produces a *set* of wrong axes. **A tip is matched per wrong axis, not per card** — `tipsFor(question, part)` — so the registry does not change, but the coverage assertion has to walk `parts[]`. The sheet still shows **the first two tips of the whole card**.
+- **A lookup, not a trigger list** (2026-12-05). A tip is written once: `Tip { id, english, arabicExample? }`. Each row of the card has its own table, and each mistake on it has a grid with every cell written out (for Voice: form by verb type); a cell names a tip, says none, or splits by pronoun. `english` is a **fixed sentence**; `arabicExample` is the only place its example appears.
+- **One tip for every missed row**, in card order, no cap. A cell that says none shows nothing. The lightbulb sits on the first.
+- **Coverage (asserted in the suite, off a real answer stream):** ≥1 tip for every category · none on a correct answer · **100% of distinct wrong answers** across all four types get ≥1. The tips live in the Swift package (`ios/Packages/SarfQuiz/Sources/SarfQuiz/Tips/`); the web prototype has none.
+  ⚠️ **Re-measure after D-72.** The old figure (3,101 distinct wrong answers) was counted over five separate identify questions; a parse card produces a *set* of wrong axes. **A tip is matched per wrong axis, not per card**, and since 2026-12-05 the sheet shows every one of them.
 - Seed rules: the dual ends in ا + ن · the تـ prefix serves هِيَ and أَنْتَ · a ḍamma prefix + fatḥa before the last letter = majhūl muḍāriʿ · nūn al-niswa makes the muḍāriʿ mabnī · every muḍāriʿ opens with أ ن ي ت · a māḍī carries its pronoun **behind** it · لَمْ is jussive in form, past in meaning.
 - ⚠️ **Filed bug:** `produce-final-haraka-is-the-irab` fires whenever the last cluster diverges — including on a māḍī, where the final fatḥa is *bināʾ*, not iʿrāb. Its `when` must require `identity.tense === 'mudari'`.
 - The registry is an afternoon; **the tips are content** — a thin one reads worse than nothing.

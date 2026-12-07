@@ -6,19 +6,21 @@
 import SarfQuiz
 
 extension Setting where Value == Bool {
-    // Developer levers. All off in this version, except compareCharts.
+    // Developer levers. All off in this version, except detailedStats and compareCharts.
 
     /// Later version.
     static var aiExplain: Self {
         Setting(id: .aiExplain, audience: .dev, section: .developer, initial: false, label: "AI explanations")
     }
 
-    /// Turns the stats screens on or off. Nothing that records history reads it.
+    /// The Stats | History page and every way into it. On in every build; off
+    /// removes the page and its rows. Nothing that records history reads it.
     static var detailedStats: Self {
-        Setting(id: .detailedStats, audience: .dev, section: .developer, initial: false, label: "Detailed stats")
+        Setting(id: .detailedStats, audience: .dev, section: .developer, initial: true, label: "Detailed stats")
     }
 
-    /// On for us, off for users: it is how we check the engines.
+    /// Tables' Compare button. On in every build; off removes the button and
+    /// any comparison that is open.
     static var compareCharts: Self {
         Setting(id: .compareCharts, audience: .dev, section: .developer, initial: true, label: "Compare charts")
     }
@@ -66,6 +68,18 @@ extension Setting where Value == Bool {
     /// the kinds asked, and each kind not asked. Off, no count shows.
     static var showWhatASetupAsks: Self {
         Setting(id: .showWhatASetupAsks, audience: .user, section: .study, initial: false, label: "Show what a setup asks")
+    }
+
+    /// Whether the Stats page has its History segment, the list of past quizzes.
+    /// Off, the page is Stats alone. Answers are saved either way.
+    static var showHistory: Self {
+        Setting(id: .showHistory, audience: .user, section: .study, initial: true, label: "Show history")
+    }
+
+    /// Whether a checked parse card puts a Why? button on each missed row that has
+    /// something to explain. Off, the card is as it was before.
+    static var whyButtons: Self {
+        Setting(id: .whyButtons, audience: .user, section: .study, initial: true, label: "Why? buttons")
     }
 }
 

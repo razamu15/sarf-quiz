@@ -15,8 +15,8 @@ public struct QuestionRule: Hashable, Sendable {
     public let category: QuestionCategory
     public let liveRule: LiveRule
 
-    /// The category this kind's verdicts count in. The setup bar, Results and
-    /// Home name the kind by it.
+    /// The category this kind's verdicts count in. The setup bar and Results
+    /// name the kind by it.
     ///
     /// Used by: relevance (the setup bar's ticks and retired lines).
     public var judgementCategory: JudgementCategory {

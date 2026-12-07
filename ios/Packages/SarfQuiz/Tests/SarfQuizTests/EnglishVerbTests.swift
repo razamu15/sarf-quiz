@@ -70,19 +70,19 @@ struct EnglishVerbTests {
     }
 
     @Test func anActionWithNoEnglishPartsHasNoReading() throws {
-        #expect(EnglishVerb(try rootForm(json: #"{"trans":true,"gloss":"to write"}"#)) == nil)
+        #expect(EnglishVerb(try rootForm(json: #"{"trans":true,"meanings":["to write"]}"#)) == nil)
     }
 
     /// A stative needs no English parts: was, is and are come from the reading.
     @Test func aStativeNeedsNoEnglishParts() throws {
-        #expect(EnglishVerb(try rootForm(json: #"{"trans":false,"gloss":"to be safe"}"#)) == .stative(quality: "safe"))
+        #expect(EnglishVerb(try rootForm(json: #"{"trans":false,"meanings":["to be safe"]}"#)) == .stative(quality: "safe"))
     }
 
     /// So no form in the lexicon loses its reading for want of English parts.
     @Test func everyFormInTheLexiconHasAnEnglishVerb() throws {
         for root in try LexiconService.load().roots {
             for (form, details) in root.forms {
-                #expect(EnglishVerb(details) != nil, "\(root.key) \(form.rawValue): \(details.gloss)")
+                #expect(EnglishVerb(details) != nil, "\(root.key) \(form.rawValue): \(details.quizMeaning)")
             }
         }
     }

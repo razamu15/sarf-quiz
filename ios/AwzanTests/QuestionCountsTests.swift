@@ -32,19 +32,7 @@ struct QuestionCountsTests {
             StatTile("1", caption: "quiz"),
             StatTile("2", caption: "questions"),
             StatTile("83%", caption: "accuracy"),
-            StatTile("1 day", caption: "streak", detail: "best 1"),
         ])
-    }
-
-    /// Home's this week is 2, its accuracy 5 of 6.
-    @Test func homesThisWeekCountsQuestions() throws {
-        let rig = try HomeRig()
-        try saveOneCardAndOneTypedAnswer(rig.history)
-        let model = rig.model(reads: try rig.reads())
-        model.refresh()
-        #expect(model.historyStats == .numbers(dayStreak: .read(1), questionsThisWeek: .read(2),
-                                               accuracy: .read(Accuracy(correct: 5, answered: 6)),
-                                               weakest: .read(nil)))
     }
 
     /// More's row and its alert say 2, and after Delete the count is gone, as before.
@@ -61,7 +49,6 @@ struct QuestionCountsTests {
         more.confirmDelete()
         #expect(more.storedHistory == .nothingStored)
         #expect(try stats.storedQuestionCount() == 0)
-        #expect(try stats.questionsThisWeek(asOf: answeredAt) == 0)
     }
 
     /// After Delete the Stats segment has no history, so no tile of zeros.

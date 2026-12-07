@@ -136,4 +136,17 @@ final class AppModelTests {
         model.selectedTab = .tables
         #expect(model.tables.chosen?.root.key == "نصر")
     }
+
+    /// A second tap on Tables starts it over; on any other tab it leaves Tables be.
+    @Test func startingTablesOverEmptiesItsSearchAndOtherTabsLeaveItAlone() throws {
+        let model = try loadModel()
+        let row = try #require(model.tables.results.first { $0.root.key == "نصر" })
+        model.tables.choose(row)
+        for tab in [AppTab.home, .practice, .more] {
+            model.startOver(tab)
+            #expect(model.tables.chosen?.root.key == "نصر")
+        }
+        model.startOver(.tables)
+        #expect(model.tables.stage == .searching(query: "", returningTo: nil))
+    }
 }

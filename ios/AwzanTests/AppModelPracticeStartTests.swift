@@ -35,7 +35,7 @@ final class AppModelPracticeStartTests {
         #expect(await app.practice.start(installedKeyboardLanguages: ["en-US"], openQuiz: app.openQuiz) == .started)
         let run = try #require(runShowing)
         #expect(run.sessionKind == .custom)
-        #expect(run.pool.plan == app.practice.counted.plan)
+        #expect(run.pool.plan == app.practice.counted?.plan)
     }
 
     /// The run starter takes an endless plan only as an endless session.

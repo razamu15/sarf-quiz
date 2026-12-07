@@ -63,7 +63,8 @@ struct PromptCardTests {
     /// ones. With no other text, the tiles' letters are the cards' only ink.
     @Test func theSpecCardsTilesAreTheLargeOnes() throws {
         let radicals = ["ظ", "ه", "ر"]
-        let spec = try RenderedView(PromptCard(.spec(radicals: radicals, gloss: "", pills: []), size: .full)
+        let spec = try RenderedView(PromptCard(.spec(radicals: radicals, gloss: "", factsLabel: "", facts: []),
+                                               size: .full)
             .frame(width: 360))
         let meaning = try RenderedView(PromptCard(.meaning(reading: "", radicals: radicals), size: .full)
             .frame(width: 360))
@@ -75,9 +76,11 @@ struct PromptCardTests {
     /// Every letter on the card is ink, in every layout and size: the sign is the answer.
     @Test func noLayoutDrawsTheSign() throws {
         let pills = [PromptPill("Form I", arabic: nil), PromptPill("present", arabic: "مُضَارِع")]
+        let facts = [PromptFact("Form", english: "I", arabic: nil), PromptFact("Tense", english: "present", arabic: "مُضَارِع")]
         let layouts: [PromptCardContent] = [
             .word(text: "تَنْصُرُ", gloss: "“to help”"),
-            .spec(radicals: ["ظ", "ه", "ر"], gloss: "“to appear”", pills: pills),
+            .spec(radicals: ["ظ", "ه", "ر"], gloss: "“to appear”", factsLabel: "Write the word that is all of these",
+                  facts: facts),
             .meaning(reading: "“they two (m) did not teach”", radicals: ["ع", "ل", "م"]),
             .derivedRequest(verb: "اِسْتَمَدَّ", gloss: "“to seek help”", pills: pills),
             .derivedWord(text: "اِسْتِظْلَال", gloss: "“to seek shade”"),
@@ -88,5 +91,24 @@ struct PromptCardTests {
                 #expect(!card.contains(Midad.sign), "\(content) at \(size)")
             }
         }
+    }
+
+    // MARK: The spec card's facts
+
+    @Test func aFactRowIsFortyHighWhileAskedAndThirtyTwoOnceGraded() {
+        #expect(PromptCardSize.full.factRowMinHeight == 40)
+        #expect(PromptCardSize.compact.factRowMinHeight == 32)
+    }
+
+    /// The label over the facts is drawn while the question is asked, and not once graded.
+    @Test func theFactsLabelGoesOnceGraded() throws {
+        let facts = [PromptFact("Form", english: "I", arabic: nil)]
+        func card(_ label: String, _ size: PromptCardSize) throws -> RenderedView {
+            try RenderedView(PromptCard(.spec(radicals: ["ظ", "ه", "ر"], gloss: "“to appear”", factsLabel: label,
+                                              facts: facts), size: size).frame(width: 360))
+        }
+        #expect(try card("Write the word that is all of these", .full).difference(from: card("", .full)).area > 0)
+        #expect(try card("Write the word that is all of these", .compact).difference(from: card("", .compact)).area
+                == 0)
     }
 }

@@ -13,12 +13,15 @@ struct TablesRig {
     let conjugation: ConjugationService
     let model: TablesModel
 
-    init(gate: ContentGate = ContentGate(mahmuz: false, lafif: false)) throws {
+    /// - Parameter comparesCharts: the Compare charts setting, read each time as
+    ///   the app reads it; on unless a test turns it off.
+    init(gate: ContentGate = ContentGate(mahmuz: false, lafif: false),
+         comparesCharts: @escaping @MainActor () -> Bool = { true }) throws {
         let lexicon = try LexiconService.load()
         let conjugation = try ConjugationService.load()
         self.lexicon = lexicon
         self.conjugation = conjugation
-        model = TablesModel(lexicon: lexicon, conjugation: conjugation) {
+        model = TablesModel(lexicon: lexicon, conjugation: conjugation, comparesCharts: comparesCharts) {
             lexicon.availableTypes(gate: gate, conjugation: conjugation)
         }
     }

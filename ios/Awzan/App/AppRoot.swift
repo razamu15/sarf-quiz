@@ -8,7 +8,8 @@ import SwiftUI
 ///
 /// In a debug build, setting `AWZAN_GALLERY` shows the design-system gallery
 /// instead (see DesignSystemGallery), `AWZAN_TAB` opens the app on a tab, and
-/// `AWZAN_QUIZ` opens a quiz over it.
+/// `AWZAN_QUIZ` opens a quiz over it. Either of the last two holds the welcome
+/// screen and the quiz callouts back for that launch, unless `AWZAN_GUIDES=show`.
 ///
 /// Used by: AwzanApp.
 struct AppRoot: View {
@@ -20,6 +21,7 @@ struct AppRoot: View {
             DesignSystemGallery()
         } else {
             content.onAppear {
+                holdGuidesBack(environment: ProcessInfo.processInfo.environment)
                 openLaunchTab(environment: ProcessInfo.processInfo.environment)
                 openLaunchQuiz(environment: ProcessInfo.processInfo.environment)
             }
@@ -80,6 +82,41 @@ struct AppRoot: View {
             fatalError("AWZAN_TAB=\(name) is not one of \(AppTab.allCases.map(Self.launchName(of:)))")
         }
         model.selectedTab = tab
+    }
+
+    // CHOICE: a screenshot launch holds the guides back, so a fresh install opens where
+    // the script asked and its quiz shows no callouts; nothing is saved as seen.
+
+    /// Whether this launch shows the guides, from its launch switches: held back when
+    /// `AWZAN_TAB` or `AWZAN_QUIZ` is set, unless `AWZAN_GUIDES=show`, which shows them
+    /// as on a normal launch:
+    ///
+    /// ```
+    /// SIMCTL_CHILD_AWZAN_QUIZ=identify SIMCTL_CHILD_AWZAN_GUIDES=show xcrun simctl launch "Awzan Agents" com.awzan.Awzan
+    /// ```
+    ///
+    /// Any other value of `AWZAN_GUIDES` stops the app.
+    ///
+    /// Used by: holdGuidesBack(environment:), and AppRootLaunchGuidesTests.
+    static func guidesInThisLaunch(environment: [String: String]) -> GuidesInThisLaunch {
+        if let guides = environment["AWZAN_GUIDES"] {
+            guard guides == "show" else { fatalError("AWZAN_GUIDES=\(guides) is not show") }
+            return .shownUntilSeen
+        }
+        let opensWhereAsked = environment["AWZAN_TAB"] != nil || environment["AWZAN_QUIZ"] != nil
+        return opensWhereAsked ? .heldBack : .shownUntilSeen
+    }
+
+    /// Holds the welcome screen and the quiz callouts back for this launch when its
+    /// switches say so.
+    ///
+    /// Used by: body (with the app's own environment), and AppRootLaunchGuidesTests.
+    func holdGuidesBack(environment: [String: String]) {
+        guard case .success(let model) = startup else { return }
+        switch Self.guidesInThisLaunch(environment: environment) {
+        case .heldBack:       model.holdGuidesBack()
+        case .shownUntilSeen: break
+        }
     }
 
     // FUTURE FIX, the debug quiz: once Practice's Start and Home's drills open

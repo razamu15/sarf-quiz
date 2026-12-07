@@ -27,6 +27,8 @@ final class Settings {
         Setting<QuizLengthChoice>.defaultQuizLength,
         Setting<DoerQuestionStyle>.doerQuestionStyle,
         Setting<Bool>.showWhatASetupAsks,
+        Setting<Bool>.showHistory,
+        Setting<Bool>.whyButtons,
         Setting<FullTablePersonLabels>.fullTablePersonLabels,
         Setting<FullTableLabelLanguage>.fullTableLabelLanguage,
         Setting<FullTableGenderMark>.fullTableGenderMark,

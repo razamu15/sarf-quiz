@@ -23,8 +23,8 @@ public struct ParseAxisRule: Hashable, Sendable {
     /// the row can be asked of any word.
     public let drawRequirement: DrawRequirement?
 
-    /// The category this row's verdicts count in. The setup bar, Results and
-    /// Home name the row by it.
+    /// The category this row's verdicts count in. The setup bar and Results
+    /// name the row by it.
     ///
     /// Used by: relevance (the setup bar's ticks and retired lines).
     public var judgementCategory: JudgementCategory { JudgementCategory(axis) }

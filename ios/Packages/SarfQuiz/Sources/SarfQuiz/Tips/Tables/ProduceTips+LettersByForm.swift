@@ -1,0 +1,148 @@
+// The Write the word grid for letters typed wrongly: one cell for every form and verb type.
+
+import SarfCore
+
+// CHOICE: a dictionary written out in full, not a switch, so the grid reads as the
+// table it is; a missing cell compiles, and the cell check fails on it.
+extension ProduceTips {
+    /// Other letters typed before the end, in any tense: the cell for each form
+    /// and verb type. A form's tip names the letters it adds to the root; Form I
+    /// adds none, so its cells are none.
+    ///
+    ///     اِسْتَخْرَجَ typed as اِسْتَرَجَ    Form X · sālim      produceFormXLetters
+    ///     كَتَبَ typed as كَتَّبَ           Form I · sālim      none
+    ///
+    /// Used by: cell(for:); ProduceTipGridTests and ProduceTipReport.
+    static let lettersByForm: [VerbForm: [VerbType: TipCell]] = [
+        .i: [
+            .salim:        .noTip,
+            .mahmuz:       .noTip,
+            .mudaaf:       .noTip,
+            .mithalWaw:    .noTip,
+            .mithalYa:     .noTip,
+            .ajwafWaw:     .noTip,
+            .ajwafYa:      .noTip,
+            .naqisWaw:     .noTip,
+            .naqisYa:      .noTip,
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .ii: [
+            .salim:        .tip(.produceFormIILetters),
+            .mahmuz:       .tip(.produceFormIILetters),
+            .mudaaf:       .tip(.produceFormIILetters),
+            .mithalWaw:    .tip(.produceFormIILetters),
+            .mithalYa:     .tip(.produceFormIILetters),
+            .ajwafWaw:     .tip(.produceFormIILetters),
+            .ajwafYa:      .tip(.produceFormIILetters),
+            .naqisWaw:     .tip(.produceFormIILetters),
+            .naqisYa:      .tip(.produceFormIILetters),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .iii: [
+            .salim:        .tip(.produceFormIIILetters),
+            .mahmuz:       .tip(.produceFormIIILetters),
+            .mudaaf:       .tip(.produceFormIIILetters),
+            .mithalWaw:    .tip(.produceFormIIILetters),
+            .mithalYa:     .tip(.produceFormIIILetters),
+            .ajwafWaw:     .tip(.produceFormIIILetters),
+            .ajwafYa:      .tip(.produceFormIIILetters),
+            .naqisWaw:     .tip(.produceFormIIILetters),
+            .naqisYa:      .tip(.produceFormIIILetters),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .iv: [
+            .salim:        .tip(.produceFormIVLetters),
+            .mahmuz:       .noTip,
+            .mudaaf:       .tip(.produceFormIVLetters),
+            .mithalWaw:    .tip(.produceFormIVLetters),
+            .mithalYa:     .tip(.produceFormIVLetters),
+            .ajwafWaw:     .tip(.produceFormIVLetters),
+            .ajwafYa:      .tip(.produceFormIVLetters),
+            .naqisWaw:     .tip(.produceFormIVLetters),
+            .naqisYa:      .tip(.produceFormIVLetters),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .v: [
+            .salim:        .tip(.produceFormVLetters),
+            .mahmuz:       .tip(.produceFormVLetters),
+            .mudaaf:       .tip(.produceFormVLetters),
+            .mithalWaw:    .tip(.produceFormVLetters),
+            .mithalYa:     .tip(.produceFormVLetters),
+            .ajwafWaw:     .tip(.produceFormVLetters),
+            .ajwafYa:      .tip(.produceFormVLetters),
+            .naqisWaw:     .tip(.produceFormVLetters),
+            .naqisYa:      .tip(.produceFormVLetters),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .vi: [
+            .salim:        .tip(.produceFormVILetters),
+            .mahmuz:       .tip(.produceFormVILetters),
+            .mudaaf:       .tip(.produceFormVILetters),
+            .mithalWaw:    .tip(.produceFormVILetters),
+            .mithalYa:     .tip(.produceFormVILetters),
+            .ajwafWaw:     .tip(.produceFormVILetters),
+            .ajwafYa:      .tip(.produceFormVILetters),
+            .naqisWaw:     .tip(.produceFormVILetters),
+            .naqisYa:      .tip(.produceFormVILetters),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .vii: [
+            .salim:        .tip(.produceFormVIILetters),
+            .mahmuz:       .noTip,
+            .mudaaf:       .tip(.produceFormVIILetters),
+            .mithalWaw:    .noTip,
+            .mithalYa:     .noTip,
+            .ajwafWaw:     .tip(.produceFormVIILetters),
+            .ajwafYa:      .tip(.produceFormVIILetters),
+            .naqisWaw:     .tip(.produceFormVIILetters),
+            .naqisYa:      .tip(.produceFormVIILetters),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .viii: [
+            .salim:        .tip(.produceFormVIIILetters),
+            .mahmuz:       .tip(.produceFormVIIILetters),
+            .mudaaf:       .tip(.produceFormVIIILetters),
+            .mithalWaw:    .noTip,
+            .mithalYa:     .noTip,
+            .ajwafWaw:     .noTip,
+            .ajwafYa:      .noTip,
+            .naqisWaw:     .tip(.produceFormVIIILetters),
+            .naqisYa:      .tip(.produceFormVIIILetters),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .ix: [
+            .salim:        .noTip,
+            .mahmuz:       .noTip,
+            .mudaaf:       .noTip,
+            .mithalWaw:    .noTip,
+            .mithalYa:     .noTip,
+            .ajwafWaw:     .noTip,
+            .ajwafYa:      .noTip,
+            .naqisWaw:     .noTip,
+            .naqisYa:      .noTip,
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+        .x: [
+            .salim:        .tip(.produceFormXLetters),
+            .mahmuz:       .tip(.produceFormXLetters),
+            .mudaaf:       .tip(.produceFormXLetters),
+            .mithalWaw:    .tip(.produceFormXLetters),
+            .mithalYa:     .tip(.produceFormXLetters),
+            .ajwafWaw:     .tip(.produceFormXLetters),
+            .ajwafYa:      .tip(.produceFormXLetters),
+            .naqisWaw:     .tip(.produceFormXLetters),
+            .naqisYa:      .tip(.produceFormXLetters),
+            .lafifMafruq:  .noTip,
+            .lafifMaqrun:  .noTip,
+        ],
+    ]
+}

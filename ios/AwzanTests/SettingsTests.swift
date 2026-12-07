@@ -33,7 +33,8 @@ final class SettingsTests {
         #expect(SettingID.allCases.map(\.rawValue) == [
             "aiExplain", "detailedStats", "compareCharts", "monetization",
             "mahmuzVerbs", "lafifVerbs", "appearance", "defaultQuizLength", "doerQuestionStyle",
-            "showWhatASetupAsks", "fullTablePersonLabels", "fullTableLabelLanguage", "fullTableGenderMark",
+            "showWhatASetupAsks", "showHistory", "whyButtons", "fullTablePersonLabels", "fullTableLabelLanguage",
+            "fullTableGenderMark",
         ])
         #expect(Appearance.allCases.map(\.rawValue) == ["system", "paper", "night"])
         #expect(QuizLengthChoice.allCases.map(\.rawValue) == ["five", "fifteen", "endless"])
@@ -45,9 +46,9 @@ final class SettingsTests {
     }
 
     /// Settings lists the `user` ones and nothing else, the Full table ones last.
-    @Test func sevenAreForUsersTheRestAreLevers() {
+    @Test func nineAreForUsersTheRestAreLevers() {
         #expect(Settings.entries.filter { $0.audience == .user }.map(\.id) == [
-            .appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks,
+            .appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks, .showHistory, .whyButtons,
             .fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark,
         ])
         #expect(Settings.entries.filter { $0.audience == .dev }.map(\.id) == [
@@ -61,7 +62,7 @@ final class SettingsTests {
     @Test func eachSettingStartsAsShipped() {
         let settings = Settings(defaults: defaults)
         #expect(settings[.aiExplain] == false)
-        #expect(settings[.detailedStats] == false)
+        #expect(settings[.detailedStats] == true)
         #expect(settings[.compareCharts] == true)
         #expect(settings[.monetization] == false)
         #expect(settings[.mahmuzVerbs] == false)
@@ -70,6 +71,7 @@ final class SettingsTests {
         #expect(settings[.defaultQuizLength] == .fifteen)
         #expect(settings[.doerQuestionStyle] == .pronoun)
         #expect(settings[.showWhatASetupAsks] == false)
+        #expect(settings[.whyButtons] == true)
         #expect(settings[.fullTablePersonLabels] == .right)
         #expect(settings[.fullTableLabelLanguage] == .arabicOverEnglish)
         #expect(settings[.fullTableGenderMark] == .text)
@@ -81,6 +83,26 @@ final class SettingsTests {
         #expect(setting.label == "Show what a setup asks")
         #expect(setting.audience == .user)
         #expect(setting.options.map(\.label) == ["Off", "On"])
+    }
+
+    /// Why? buttons is a Study row that offers Off then On, and starts on.
+    @Test func whyButtonsIsAnOffOnStudyRow() {
+        let setting = Setting<Bool>.whyButtons
+        #expect(setting.label == "Why? buttons")
+        #expect(setting.audience == .user)
+        #expect(setting.section == .study)
+        #expect(setting.options.map(\.label) == ["Off", "On"])
+    }
+
+    /// Turned off, it is saved under its name and read back after a relaunch; turned
+    /// on again, its initial, nothing is saved.
+    @Test func whyButtonsOffSurvivesARelaunch() {
+        let first = Settings(defaults: defaults)
+        first[.whyButtons] = false
+        #expect(onDisk() == ["whyButtons": "false"])
+        #expect(Settings(defaults: defaults)[.whyButtons] == false)
+        first[.whyButtons] = true
+        #expect(onDisk() == [:])
     }
 
     @Test func quizLengthsCountQuestions() {

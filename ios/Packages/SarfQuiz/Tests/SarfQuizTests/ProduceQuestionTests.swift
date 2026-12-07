@@ -93,7 +93,7 @@ struct ProduceQuestionTests {
         let formI = try #require(nasr.forms[.i])
         let withoutEnglish = Root(radicals: nasr.radicals, verbType: nasr.verbType, forms: [.i: RootForm(
             bab: formI.bab, isTransitive: formI.isTransitive, masdar: formI.masdar, faaDrops: formI.faaDrops,
-            gloss: formI.gloss, english: nil)])
+            meanings: formI.meanings, english: nil)])
         let spec = ConjugationSpec(root: withoutEnglish, form: .i, shape: .mudariMalumRaf)
         let word = try #require(conjugation.conjugate(spec, slot: .p3fs))
         try #require(MeaningService.verbMeaning(spec, slot: .p3fs) == nil, "نصر I without English still has a reading")
@@ -163,7 +163,7 @@ struct ProduceQuestionTests {
             for _ in 0..<200 {
                 let drawn = try #require(pool.draw(meeting: [], using: &random))
                 let spec = drawn.conjugationSpec
-                let gloss = try #require(spec.root.forms[spec.form]).gloss
+                let gloss = try #require(spec.root.forms[spec.form]).quizMeaning
                 let citation = try #require(conjugation.citation(spec.root, form: spec.form))
                 let question = produceQuestion(about: drawn, in: pool)
                 #expect(question.prompt == .spec(gloss: gloss))
@@ -174,10 +174,10 @@ struct ProduceQuestionTests {
         }
     }
 
-    /// The maker stops on a verb with no citation and shows the form's gloss as
+    /// The maker stops on a verb with no citation and shows the form's meaning as
     /// it is, so every verb a word can be drawn from must have a citation and a
-    /// gloss that isn't blank: every verb type, every form that conjugates.
-    @Test func everyVerbAWordCanBeDrawnFromHasAGlossAndACitation() {
+    /// meaning that isn't blank: every verb type, every form that conjugates.
+    @Test func everyVerbAWordCanBeDrawnFromHasAMeaningAndACitation() {
         let verbs = lexicon.candidates(types: Set(VerbType.allCases), forms: Set(VerbForm.allCases))
             .filter { conjugation.conjugates($0.form) }
         var drawable = 0
@@ -189,8 +189,8 @@ struct ProduceQuestionTests {
             guard hasAWord else { continue }
             drawable += 1
             // Blank: empty, or only spaces, which the card would show as nothing.
-            #expect(verb.root.forms[verb.form]?.gloss.allSatisfy(\.isWhitespace) == false,
-                    "\(verb.root.key) \(verb.form.rawValue) has a blank gloss")
+            #expect(verb.root.forms[verb.form]?.quizMeaning.allSatisfy(\.isWhitespace) == false,
+                    "\(verb.root.key) \(verb.form.rawValue) has a blank meaning")
             #expect(conjugation.citation(verb.root, form: verb.form) != nil, "\(verb.root.key) \(verb.form.rawValue)")
         }
         // 573 of the lexicon's 626 verbs, as in the JS: lafīf has no engine, and

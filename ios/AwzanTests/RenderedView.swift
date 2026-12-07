@@ -16,8 +16,9 @@ import Testing
 /// ChartScopeTests, ChipGroupTests, ChipTests, DisclosureCardTests, DrillCardTests, FloatingStartRowTests,
 /// ListGroupTests, ListRowTests, ParadigmGridTests, PillTests, PromptCardTests, QuizBarTests,
 /// QuoteTests, RunningTextTests, ScreenTitleTests, SectionLabelTests,
-/// SegmentedRowTests, SetupAsksBlockTests, SheetSurfaceTests, StatStripTests, TickBoxTests
-/// and TypedAnswerFieldTests. The screens': PracticeStartRowSectionTests and QuizPromptSectionTests. And
+/// SegmentedRowTests, SetupAsksBlockTests, SheetSurfaceTests, TickBoxTests
+/// and TypedAnswerFieldTests. The screens': PracticeQuizTypeRowTests,
+/// PracticeStartRowSectionTests and QuizPromptSectionTests. And
 /// `swatch(_:)`, which draws one colour to compare a pixel with.
 @MainActor
 struct RenderedView {

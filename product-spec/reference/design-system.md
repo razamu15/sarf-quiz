@@ -87,9 +87,11 @@ Every text token meets **4.5:1** on the grounds its usage note names, in every t
 | **Button** | one primary per screen; `--quiet`; `sq-link` = ink + underline | everywhere | `.buttonStyle`, rounded rectangle, **44pt minimum**. Disabled = dashed border + `ink-faint`, **not an opacity**. Labels sentence case, verb first, count after a middle dot |
 | **Chip** (`sq-chip`) | bilingual multi-select — English/numeral first, Arabic second, each isolated | Practice, Tables (forms) | a wrapping stack of toggles (`FlowLayout`, written once) |
 | **`sq-seg`** | one-of-N: tapping *replaces* | Practice length, Tables tense/voice/iʿrāb | `Picker(.segmented)` |
-| **`sq-pill`** | read-only recipe / question kind. **Never attach a handler.** | cue card, setup bar, drill card | text in a capsule |
-| **StatStrip** | 3 numbers + weakest | Home | — |
-| **DrillCard** + **`sq-list`** | hero + rows | Home | inset-grouped `List` (also More) |
+| **`sq-pill`** | read-only recipe / question kind. **Never attach a handler.** | setup bar, derivative request card, the welcome's step 2 *(no longer the Write-the-word cue card or the Home drill card, D-83, D-87)* | text in a capsule |
+| **StatStrip** | 3 numbers + weakest | *no longer on Home (D-83); deleted from the app* | — |
+| **DrillCard** + **`sq-list`** | the Quick practice card (title, line, a three-way switch, Start) + rows; a row is either described or one line with an icon | Home | `DrillCard` is generic; the list is an inset-grouped `List` (also More) |
+| **ReasonNote** | a tinted note with an info icon; each change pulses it once | Tables (majhūl) | not in the design system; built in the app (D-89) |
+| **PromptFactList** | a hairline above each row, name left, value right | Quiz (*Write the word*) | not in the design system; built in the app (D-87) |
 | **Quote** | typography, no box | Home | — |
 | **QuizBar** | ✕ · ticks by word · count | Quiz | — |
 | **PromptCard** | six prompt kinds | Quiz | exhaustive `switch`; Prompt as an enum |

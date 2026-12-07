@@ -28,11 +28,11 @@ struct PracticeModelDoerStyleTests {
     /// and Number, and the pronoun style the doer.
     @Test func theFirstCountReadsTheStyle() {
         let pronoun = rig.model(recount: held.recount)
-        #expect(pronoun.counted.doerQuestionStyle == .pronoun)
-        #expect(pronoun.counted.relevance.liveCategories == [.form, .tense, .doer])
+        #expect(pronoun.counted?.doerQuestionStyle == .pronoun)
+        #expect(pronoun.counted?.relevance.liveCategories == [.form, .tense, .doer])
         let split = rig.model(doerQuestionStyle: { .genderPersonNumber }, recount: held.recount)
-        #expect(split.counted.doerQuestionStyle == .genderPersonNumber)
-        #expect(split.counted.relevance.liveCategories == [.form, .tense, .gender, .person, .number])
+        #expect(split.counted?.doerQuestionStyle == .genderPersonNumber)
+        #expect(split.counted?.relevance.liveCategories == [.form, .tense, .gender, .person, .number])
     }
 
     /// A tap recounts with the style as it is then, and the count that lands keeps it.
@@ -41,8 +41,8 @@ struct PracticeModelDoerStyleTests {
         model.toggle(Voice.majhul)
         await held.letThrough(PracticeRig.draftPlan(of: model))
         #expect(await HeldRecount.ended(model.runningRecount))
-        #expect(model.counted.doerQuestionStyle == .genderPersonNumber)
-        #expect(model.counted.relevance.liveCategories == [.form, .tense, .voice, .gender, .person, .number])
+        #expect(model.counted?.doerQuestionStyle == .genderPersonNumber)
+        #expect(model.counted?.relevance.liveCategories == [.form, .tense, .voice, .gender, .person, .number])
     }
 
     /// The style changes with the draft untouched: the count shown still has the old
@@ -51,14 +51,14 @@ struct PracticeModelDoerStyleTests {
         let changing = ChangingStyle(.pronoun)
         let model = rig.model(doerQuestionStyle: { changing.style }, recount: held.recount)
         changing.style = .genderPersonNumber
-        #expect(model.counted.relevance.liveCategories == [.form, .tense, .doer])
+        #expect(model.counted?.relevance.liveCategories == [.form, .tense, .doer])
 
         model.recountIfOutOfDate()
         let caught = model.runningRecount
         #expect(caught != nil)
         await held.letThrough(PracticeRig.draftPlan(of: model))
         #expect(await HeldRecount.ended(caught))
-        #expect(model.counted.relevance.liveCategories == [.form, .tense, .gender, .person, .number])
+        #expect(model.counted?.relevance.liveCategories == [.form, .tense, .gender, .person, .number])
 
         model.recountIfOutOfDate()
         #expect(model.runningRecount == caught)
@@ -68,14 +68,14 @@ struct PracticeModelDoerStyleTests {
     @Test func aCountOfAStyleThatChangedAgainIsDropped() async {
         let changing = ChangingStyle(.pronoun)
         let model = rig.model(doerQuestionStyle: { changing.style }, recount: held.recount)
-        let before = model.counted.plan
+        let before = model.counted?.plan
         model.toggle(Voice.majhul)
         let running = model.runningRecount
         changing.style = .genderPersonNumber
         await held.letThrough(PracticeRig.draftPlan(of: model))
         #expect(await HeldRecount.ended(running))
-        #expect(model.counted.plan == before)
-        #expect(model.counted.relevance.liveCategories == [.form, .tense, .doer])
+        #expect(model.counted?.plan == before)
+        #expect(model.counted?.relevance.liveCategories == [.form, .tense, .doer])
     }
 
     /// Start with the style changed and no recount under way recounts, and plays the

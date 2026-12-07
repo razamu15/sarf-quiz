@@ -7,14 +7,14 @@ import Testing
 @Suite("Quiz terms")
 struct QuizTermsTests {
     @Test func quizTypes() {
-        #expect(QuizType.identify.term == Term("Parse the word", "تَحْلِيل صَرْفِي"))
+        #expect(QuizType.identify.term == Term("Break down the word", "تَحْلِيل صَرْفِي"))
         #expect(QuizType.produce.term == Term("Write the word", "صِيَاغَة"))
         #expect(QuizType.derived.term == Term("Derived nouns", "المُشْتَقَّات"))
         #expect(QuizType.fromMeaning.term == Term("Match the meaning", "مِنَ المَعْنَى"))
     }
 
     @Test func quizTypeShortLabels() {
-        #expect(QuizType.allCases.map(\.shortLabel) == ["Parse", "Write", "Derived", "Meaning"])
+        #expect(QuizType.allCases.map(\.shortLabel) == ["Breakdown", "Write", "Derived", "Meaning"])
     }
 
     /// Four short names side by side must not read as one name twice.
@@ -33,6 +33,11 @@ struct QuizTermsTests {
     @Test func drillNames() {
         #expect(DrillPreset.allCases.map(\.term) == [Term("Sound verbs", "سَالِم"), Term("Weak verbs", "مُعْتَلّ"),
                                                      Term("Mazīd fīhi", "مَزِيد فِيه")])
+    }
+
+    /// The labels of Home's Quick practice switch.
+    @Test func drillShortLabels() {
+        #expect(DrillPreset.allCases.map(\.shortLabel) == ["Sound", "Weak", "Mazīd"])
     }
 
     @Test func parseRowLabels() {
@@ -95,7 +100,7 @@ struct QuizTermsTests {
 
     @Test func hints() throws {
         #expect(try QuestionSamples.parseCard().hint == "Pick an answer in every row, then tap Check.")
-        #expect(try QuestionSamples.produce().hint == "Type the word with complete ḥarakāt.")
+        #expect(try QuestionSamples.produce().hint == "Put a ḥaraka on every letter:")
         #expect(try QuestionSamples.derivedKind().hint == "Select the type of derived noun that this word is.")
         #expect(try question(.derivedForm, about: .ismFail).hint == "Select the verb form it's built on.")
         #expect(try QuestionSamples.fromMeaning().hint == "Tap the Arabic verb that has this meaning.")
@@ -122,7 +127,7 @@ struct QuizTermsTests {
     }
 
     @Test func asks() throws {
-        #expect(try QuestionSamples.parseCard().ask == "Parse this word")
+        #expect(try QuestionSamples.parseCard().ask == "Break down this word")
         #expect(try QuestionSamples.produce().ask == "Write this verb")
         #expect(try QuestionSamples.fromMeaning().ask == "Which verb says this?")
         #expect(try QuestionSamples.derivedKind().ask == "Which derivative is this?")

@@ -36,6 +36,7 @@ final class TabStacksTests {
     /// Stats and history is pushed only while the setting offers it, so with the
     /// setting off a tab that asked for it is still at its root.
     @Test func statsAndHistoryCountsOnlyWhileOffered() {
+        settings[.detailedStats] = false
         stacks.home = .statsAndHistory
         stacks.more = .statsAndHistory
         #expect(stacks.isAtRoot(.home))
@@ -98,8 +99,8 @@ final class TabStacksTests {
     @Test func theAppsStacksFollowItsSettings() throws {
         let app = try AppModel.load(settings: settings, historyStore: ModelConfiguration(isStoredInMemoryOnly: true))
         app.tabStacks.home = .statsAndHistory
-        #expect(app.tabStacks.isAtRoot(.home))
-        app.settings[.detailedStats] = true
         #expect(!app.tabStacks.isAtRoot(.home))
+        app.settings[.detailedStats] = false
+        #expect(app.tabStacks.isAtRoot(.home))
     }
 }

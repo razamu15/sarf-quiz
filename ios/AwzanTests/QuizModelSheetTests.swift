@@ -13,11 +13,11 @@ private func modelAsking(_ questions: [Question]) throws -> QuizModel {
     QuizModel(run: try QuizModelRuns.asking(questions))
 }
 
-/// The tip of that name in the table, or the test fails.
+/// A tip as the sheet shows it under a row's name, or with none.
 ///
 /// Used by: the tests below.
-private func tip(_ id: String) throws -> Tip {
-    try #require(Tip.all.first { $0.id == id }, "no tip \(id)")
+private func sheetTip(_ rowName: String?, _ tip: Tip) -> AnswerSheetTip {
+    AnswerSheetTip(rowName: rowName, line: QuizCopy.tipLine(tip))
 }
 
 @Suite("The Quiz model's answer sheet") @MainActor
@@ -28,8 +28,8 @@ struct QuizModelSheetTests {
         #expect(model.answerSheet == nil)
     }
 
-    /// تَنْصُرُ with she alone picked: Not quite, the doer row named, both readings, the explanation, the first two
-    /// doer tips, the chart with she and you (m) outlined, and See results on the only question.
+    /// تَنْصُرُ with she alone picked: Not quite, the doer row named, the line that opens the short sheet, both readings, the explanation, the doer
+    /// row's tip under its name, the chart with she and you (m) outlined, and See results on the only question.
     @Test func theParseCardWithTheDoerRowMissed() throws {
         let model = try modelAsking([try QuizModelQuestions.taNsuru()])
         QuizModelAnswers.taNsuru(model, wrong: [.doer])
@@ -37,6 +37,7 @@ struct QuizModelSheetTests {
         let expected = QuizModel.AnswerSheetContent(
             isCorrect: false,
             verdictNote: [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")],
+            openLine: "Drag up to see why",
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
                                                 outlinedSlots: [.p3fs, .p2ms]),
@@ -49,8 +50,7 @@ struct QuizModelSheetTests {
                        AnswerSheetFact(arabic: "هِيَ", english: "she")],
                 notes: ["It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.",
                         "One written form, several readings: who the doer can be."]),
-            tips: [QuizCopy.tipLine(try tip("taa-serves-hiya-and-anta")),
-                   QuizCopy.tipLine(try tip("select-every-matching-pronoun"))],
+            tips: [sheetTip("Who the doer can be", .doerSameHiyaAnta)],
             continueStep: .seeResults)
         #expect(model.answerSheet == expected)
         #expect(model.answerSheet?.verdict == .cross)
@@ -59,13 +59,28 @@ struct QuizModelSheetTests {
         #expect(model.answerSheet?.fullTable?.label == "Form I · muḍāriʿ · maʿrūf · marfūʿ")
     }
 
-    /// Two rows missed are both named, in card order.
+    /// Two rows missed are both named, in card order, and each has its own tip under its name.
     @Test func twoRowsMissedAreBothNamed() throws {
         let model = try modelAsking([try QuizModelQuestions.taNsuru()])
         QuizModelAnswers.taNsuru(model, wrong: [.tense, .doer])
         #expect(model.answerSheet?.verdictNote == [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "),
                                                    .axisName("Who the doer can be"), .plain(" missed.")])
-        #expect(model.answerSheet?.tips.count == 2)
+        #expect(model.answerSheet?.tips == [sheetTip("Tense", .tensePrefixInFront),
+                                            sheetTip("Who the doer can be", .doerSameHiyaAnta)])
+    }
+
+    /// Every row missed: a tip for each, in card order, under the name the card gives the row. Nothing caps them.
+    @Test func everyRowMissedHasATipUnderItsName() throws {
+        let model = try modelAsking([try QuizModelQuestions.taNsuru()])
+        model.tapChip(.form(.iii), in: .form)
+        model.tapChip(.tense(.madi), in: .tense)
+        model.tapChip(.irabState(.nasb), in: .mood)
+        model.tapChip(.voice(.majhul), in: .voice)
+        model.tapChip(.pronounSlot(.p3fs), in: .doer)
+        model.check()
+        let sheet = try #require(model.answerSheet)
+        #expect(sheet.tips.map(\.rowName) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be"])
+        #expect(sheet.tips[3] == sheetTip("Voice", .voicePrefixDamma))
     }
 
     /// A right card: Correct, no note and no tips; the chart is still there.
@@ -77,6 +92,7 @@ struct QuizModelSheetTests {
         #expect(sheet.verdict == .tick)
         #expect(sheet.verdictWord == "Correct")
         #expect(sheet.verdictNote == nil)
+        #expect(sheet.openLine == nil)
         #expect(sheet.tips.isEmpty)
         #expect(sheet.fullTable?.outlinedSlots == [.p3fs, .p2ms])
     }
@@ -112,6 +128,8 @@ struct QuizModelSheetTests {
         #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: "يَنْصُرُ", expected: "يَنْصُرَ", divergeAt: 3,
                                                        note: "It diverges at letter 4."))
         #expect(sheet.verdictNote == nil)
+        #expect(sheet.openLine == "Drag up to see why")
+        #expect(sheet.tips == [sheetTip(nil, .produceNasbFatha)])
         #expect(sheet.readings == ["“he will not help”"])
         #expect(sheet.fullTable?.outlinedSlots == [.p3ms])
     }
@@ -124,13 +142,15 @@ struct QuizModelSheetTests {
         #expect(model.answerSheet?.typedMiss?.typed == "يَنْصُرُ")
     }
 
-    /// A typed word that is right has no diff.
+    /// A typed word that is right has no diff and no tip.
     @Test func aRightTypedWordHasNoMiss() throws {
         let model = try modelAsking([try QuizModelQuestions.yansura()])
         model.enterText("يَنْصُرَ")
         model.check()
         #expect(model.answerSheet?.isCorrect == true)
         #expect(model.answerSheet?.typedMiss == nil)
+        #expect(model.answerSheet?.openLine == nil)
+        #expect(model.answerSheet?.tips == [])
     }
 
     /// A Form X word's chart is Form X's, and the peek's head names it so.
@@ -155,6 +175,7 @@ struct QuizModelSheetTests {
         let sheet = try #require(model.answerSheet)
         #expect(!sheet.isCorrect)
         #expect(sheet.verdictNote == nil)
+        #expect(sheet.openLine == "Drag up to see why")
         #expect(sheet.typedMiss == nil)
         #expect(sheet.fullTable?.outlinedSlots == [.p3fs])
         #expect(sheet.fullTable?.shape == ChartShape(tense: .mudari, voice: .majhul, mood: .nasb))
@@ -167,6 +188,7 @@ struct QuizModelSheetTests {
         model.tapOption(.derivedNounType(.ismMaful))
         let sheet = try #require(model.answerSheet)
         #expect(sheet.isCorrect)
+        #expect(sheet.openLine == nil)
         #expect(sheet.fullTable == nil)
         #expect(sheet.readings.isEmpty)
         #expect(sheet.facts == AnswerSheetFacts(

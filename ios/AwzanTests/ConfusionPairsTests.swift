@@ -21,6 +21,25 @@ struct ConfusionPairsTests {
         return Answer(question: answer.question, given: .parse(rows: judged), isCorrect: false, answeredAt: time)
     }
 
+    /// A counted mistake without its example word, which the example tests check apart.
+    ///
+    /// Used by: the tests below.
+    private struct Tally: Equatable {
+        let confusionPair: ConfusionPair
+        let count: Int
+        let lastMadeAt: Date
+
+        init(confusionPair: ConfusionPair, count: Int, lastMadeAt: Date) {
+            self.confusionPair = confusionPair
+            self.count = count
+            self.lastMadeAt = lastMadeAt
+        }
+
+        init(_ pairCount: ConfusionPairCount) {
+            self.init(confusionPair: pairCount.confusionPair, count: pairCount.count, lastMadeAt: pairCount.lastMadeAt)
+        }
+    }
+
     /// One Practice session of these answers.
     ///
     /// Used by: the tests below.
@@ -40,11 +59,30 @@ struct ConfusionPairsTests {
     /// {she} against the set {she, you (m)}.
     @Test func aManyPickRowIsTheSetPickedAgainstTheSetWanted() throws {
         let history = try history(of: [try SampleAnswers.parseAnswer(wrong: [.doer], at: answeredAt)])
-        #expect(try history.stats.confusionPairs(upTo: 5) == ConfusionPairs(pairCounts: [
-            ConfusionPairCount(confusionPair: .keys(category: .doer, picked: [.pronounSlot(.p3fs)],
-                                                    wanted: [.pronounSlot(.p3fs), .pronounSlot(.p2ms)]),
-                               count: 1, lastMadeAt: answeredAt),
-        ], unreadableQuestionCount: 0))
+        let pairs = try history.stats.confusionPairs(upTo: 5)
+        #expect(pairs.unreadableQuestionCount == 0)
+        #expect(pairs.pairCounts.map(Tally.init) == [
+            Tally(confusionPair: .keys(category: .doer, picked: [.pronounSlot(.p3fs)],
+                                       wanted: [.pronounSlot(.p3fs), .pronounSlot(.p2ms)]),
+                  count: 1, lastMadeAt: answeredAt),
+        ])
+    }
+
+    /// A mistake keeps the word it was last made on, as the card showed it, and the
+    /// tip the answer sheet gave for it.
+    @Test func aMistakeKeepsItsWordAndTip() throws {
+        let history = try history(of: [try SampleAnswers.parseAnswer(wrong: [.doer], at: answeredAt)])
+        let example = try #require(try history.stats.confusionPairs(upTo: 5).pairCounts.first).latestExample
+        #expect(example.shownWord == "تَنْصُرُ")
+        #expect(example.wordSpec.slot == .p3fs)
+        #expect(example.tip == .doerSameHiyaAnta)
+    }
+
+    /// Write the word shows no Arabic, so its mistake keeps no word to show.
+    @Test func aTypedMistakeKeepsNoShownWord() throws {
+        let history = try history(of: [try SampleAnswers.produceAnswer(isCorrect: false, at: answeredAt)])
+        let example = try #require(try history.stats.confusionPairs(upTo: 5).pairCounts.first).latestExample
+        #expect(example.shownWord == nil)
     }
 
     /// The doer missed twice, then tense missed later: the doer first for being made
@@ -82,10 +120,10 @@ struct ConfusionPairsTests {
             try doerMissed(picking: [.pronounSlot(.p3ms), .pronounSlot(.p2fs)], at: answeredAt),
             try doerMissed(picking: [.pronounSlot(.p2fs), .pronounSlot(.p3ms)], at: answeredAt + 60),
         ])
-        #expect(try history.stats.confusionPairs(upTo: 5).pairCounts == [
-            ConfusionPairCount(confusionPair: .keys(category: .doer, picked: [.pronounSlot(.p2fs), .pronounSlot(.p3ms)],
-                                                    wanted: [.pronounSlot(.p3fs), .pronounSlot(.p2ms)]),
-                               count: 2, lastMadeAt: answeredAt + 60),
+        #expect(try history.stats.confusionPairs(upTo: 5).pairCounts.map(Tally.init) == [
+            Tally(confusionPair: .keys(category: .doer, picked: [.pronounSlot(.p2fs), .pronounSlot(.p3ms)],
+                                       wanted: [.pronounSlot(.p3fs), .pronounSlot(.p2ms)]),
+                  count: 2, lastMadeAt: answeredAt + 60),
         ])
     }
 
@@ -99,12 +137,12 @@ struct ConfusionPairsTests {
             try SampleAnswers.whichNounAnswer(isCorrect: false, at: answeredAt + 90),
             try SampleAnswers.whichNounAnswer(isCorrect: true, at: answeredAt + 120),
         ])
-        #expect(try history.stats.confusionPairs(upTo: 5).pairCounts == [
-            ConfusionPairCount(confusionPair: .typed(category: .produce, text: "يَنْصُرُ", acceptedWord: "يَنْصُرَ"),
-                               count: 2, lastMadeAt: answeredAt + 60),
-            ConfusionPairCount(confusionPair: .keys(category: .derivedKind, picked: [.derivedNounType(.ismFail)],
-                                                    wanted: [.derivedNounType(.ismMaful)]),
-                               count: 1, lastMadeAt: answeredAt + 90),
+        #expect(try history.stats.confusionPairs(upTo: 5).pairCounts.map(Tally.init) == [
+            Tally(confusionPair: .typed(category: .produce, text: "يَنْصُرُ", acceptedWord: "يَنْصُرَ"),
+                  count: 2, lastMadeAt: answeredAt + 60),
+            Tally(confusionPair: .keys(category: .derivedKind, picked: [.derivedNounType(.ismFail)],
+                                       wanted: [.derivedNounType(.ismMaful)]),
+                  count: 1, lastMadeAt: answeredAt + 90),
         ])
     }
 

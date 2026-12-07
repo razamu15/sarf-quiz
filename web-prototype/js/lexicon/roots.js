@@ -44,10 +44,14 @@
 //                 tools/lexicon-audit/README.md before changing one.
 // forms.I.masdar is samāʿī (per-root); mazīd maṣādir come from templates.
 // forms.*.trans → transitive? (majhūl questions only make sense when true)
-// forms.*.en    → English conjugation bits for meaning display:
+// forms.*.meanings → the form's English meanings, in order: ['to write'].
+//                 The first is the one the quiz asks; Tables shows them all.
+//                 Every form has at least one — lexicon-service.js throws at
+//                 load on a missing or empty list.
+// forms.*.en    → English conjugation bits for the FIRST meaning:
 //                 { past: 'wrote', pp: 'written', pres3: 'writes', ing: 'writing' }
-//                 Glosses starting with "to be …" are auto-conjugated (was/is/are)
-//                 and need no en block.
+//                 A first meaning starting with "to be …" is auto-conjugated
+//                 (was/is/are) and needs no en block.
 // forms.*.manualTables → { ChartID: { PronounSlot: word } }, hand-authored.
 //                 They OVERRIDE the engine, and slots they don't cover simply
 //                 aren't quizzed. Temporary by design: they were only ever a

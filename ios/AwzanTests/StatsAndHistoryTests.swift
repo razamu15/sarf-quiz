@@ -1,4 +1,4 @@
-// The Stats | History page and its ways in: reachable only while the detailedStats setting is on, Stats first, and both segments' models kept while the segment control switches.
+// The Stats | History page and its ways in: reachable only while the detailedStats setting is on, as it starts, Stats first, and both segments' models kept while the segment control switches.
 
 import SwiftData
 import SwiftUI
@@ -23,16 +23,17 @@ final class StatsAndHistoryTests {
 
     // MARK: The gate
 
-    @Test func theSettingIsOffUntilTurnedOn() {
-        #expect(app.settings.showsStatsAndHistory == false)
-        app.settings[.detailedStats] = true
+    @Test func theSettingIsOnUntilTurnedOff() {
         #expect(app.settings.showsStatsAndHistory == true)
         app.settings[.detailedStats] = false
         #expect(app.settings.showsStatsAndHistory == false)
+        app.settings[.detailedStats] = true
+        #expect(app.settings.showsStatsAndHistory == true)
     }
 
     /// With the setting off, a way in that sets its state still does not push the page.
     @Test func theSettingOffKeepsThePageUnpushedWhateverIsAsked() {
+        app.settings[.detailedStats] = false
         var asked = true
         let pushed = StatsAndHistoryScreen.isPushed(Binding(get: { asked }, set: { asked = $0 }), in: app.settings)
         #expect(pushed.wrappedValue == false)
@@ -69,33 +70,18 @@ final class StatsAndHistoryTests {
         return try RenderedView(MoreStudySection(model: model, openStatsAndHistory: opens).frame(width: 360))
     }
 
-    /// The row is one more row of the Study group, under its settings.
+    /// The row is one more row of the Study group, under its settings, and the Show
+    /// history setting comes with it.
     @Test func moreHasTheRowOnlyWhileTheSettingIsOn() throws {
+        app.settings[.detailedStats] = false
         let off = try studySection()
         app.settings[.detailedStats] = true
         let on = try studySection()
-        // A list row, and the hairline above it.
-        #expect(abs(on.size.height - off.size.height - (ListRow.minHeight + ListGroup<EmptyView>.ruleWidth)) < 2,
+        // Two rows: Show history, then the page's list row, each with the hairline above it.
+        #expect(on.size.height - off.size.height > 2 * (ListRow.minHeight + ListGroup<EmptyView>.ruleWidth),
                 "\(on.size.height) against \(off.size.height)")
         app.settings[.detailedStats] = false
         #expect(try studySection().size == off.size)
-    }
-
-    // MARK: Home's strip
-
-    private func strip(opens: (() -> Void)?) throws -> RenderedView {
-        try RenderedView(HomeStatsSection(historyStats: .noHistory, opensStatsAndHistory: opens).frame(width: 360))
-    }
-
-    /// The strip is the same card either way, with a chevron at its top right only when it opens the page.
-    @Test func theStripShowsAChevronOnlyWhenItOpensThePage() throws {
-        let plain = try strip(opens: nil)
-        let opening = try strip(opens: {})
-        #expect(plain.size == opening.size)
-        // Only the chevron differs between the two drawings.
-        let chevron = try #require(opening.difference(from: plain).bounds)
-        #expect(chevron.maxX > 360 - Midad.space4 - 4 && chevron.minY < Midad.space4 + 8, "\(chevron)")
-        #expect(chevron.width < 20 && chevron.height < 20, "\(chevron)")
     }
 
     // MARK: The segments
@@ -119,6 +105,32 @@ final class StatsAndHistoryTests {
         }
         if case .loading = stats.load {} else { Issue.record("the Stats model was read by switching") }
         if case .notReadYet = history.content {} else { Issue.record("the History list was read by switching") }
+    }
+
+    /// With Show history off the page is Stats alone, whatever was picked; turned back
+    /// on, the segment picked before shows again.
+    @Test func showHistoryOffShowsStatsAlone() {
+        let page = app.makeStatsAndHistoryModel()
+        page.segment = .history
+        #expect(page.showsHistory && page.shownSegment == .history)
+        app.settings[.showHistory] = false
+        #expect(!page.showsHistory && page.shownSegment == .stats)
+        app.settings[.showHistory] = true
+        #expect(page.shownSegment == .history)
+    }
+
+    /// More lists Show history only while it offers the page the setting is about.
+    @Test func moreListsShowHistoryOnlyWithThePage() {
+        let more = MoreModel(settings: app.settings, bundle: .main)
+        app.settings[.detailedStats] = false
+        #expect(!more.settingRows(in: .study).map(\.id).contains(.showHistory))
+        app.settings[.detailedStats] = true
+        #expect(more.settingRows(in: .study).map(\.id).contains(.showHistory))
+    }
+
+    @Test func moreRowNamesHistoryOnlyWhileItShows() {
+        #expect(StatsAndHistoryCopy.moreRow(showsHistory: true).title == "Stats and history")
+        #expect(StatsAndHistoryCopy.moreRow(showsHistory: false).title == "Stats")
     }
 
     @Test func eachPageIsOverModelsOfItsOwn() {

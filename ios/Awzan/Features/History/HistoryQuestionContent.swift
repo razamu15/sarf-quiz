@@ -15,7 +15,7 @@ import SwiftUI
 /// the quiz drew it once checked; then the verdict, the rows missed, the
 /// readings and Full table; a typed miss's diff, the facts and the tips.
 ///
-///     Parse this word
+///     Break down this word
 ///     تَنْصُرُ  “to help”
 ///     Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Who the doer can be ✕ (every chip)
 ///     ✕ Not quite · Four rows right · Who the doer can be missed.          [Full table]
@@ -42,7 +42,7 @@ struct HistoryQuestionContent: View {
                                divergeAt: miss.divergeAt, note: miss.note)
                 },
                 facts: model.facts,
-                tips: AnswerSheet.drawnTips(model.tips))
+                tips: model.tips)
         }
     }
 

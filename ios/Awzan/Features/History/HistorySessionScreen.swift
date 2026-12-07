@@ -58,6 +58,8 @@ struct HistorySessionScreen: View {
         .background(Midad.ground)
         .navigationTitle(HistoryCopy.sessionTitle)
         .navigationBarTitleDisplayMode(.inline)
+        // The Stats page under it hides the bar for its own back chevron; this page has the bar's.
+        .toolbar(.visible, for: .navigationBar)
         .navigationDestination(item: $openedQuestion) { question in
             HistoryQuestionScreen(model: model.questionModel(for: question), fullTables: model.fullTables)
         }

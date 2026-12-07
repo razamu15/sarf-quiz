@@ -1,0 +1,178 @@
+// The Iʿrāb row's tips on real words: one test for each kind of mistake, read through the public lookup.
+
+import Foundation
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+@Suite("Iʿrāb tips")
+struct IrabTipsTests {
+    private let lexicon: LexiconService
+    private let conjugation: ConjugationService
+
+    init() throws {
+        lexicon = try LexiconService.load()
+        conjugation = try ConjugationService.load()
+    }
+
+    // MARK: Before the grids
+
+    /// أُكْتِبَ is past mabnī and present manṣūb, so its row takes both; picking
+    /// one gets the two-tense tip.
+    @Test func ukhtibaGetsTheTwoTenseTip() throws {
+        let card = try card("كتب", .iv, .madi, .majhul, nil, .p3ms)
+        #expect(word(of: card) == "أُكْتِبَ")
+        #expect(try irabTip(card, picked: [.nasb]) == .irabTwoTenses)
+        #expect(try irabTip(card, picked: [.mabni, .jazm]) == .irabTwoTenses)
+    }
+
+    /// نَصَرَ picked mabnī and majzūm, and اُنْصُرْ picked majzūm: a māḍī or an amr is mabnī.
+    @Test func aPastOrCommandAnsweredAsAStateGetsTheMabniTip() throws {
+        let nasara = try card("نصر", .i, .madi, .malum, nil, .p3ms)
+        #expect(word(of: nasara) == "نَصَرَ")
+        #expect(try irabTip(nasara, picked: [.mabni, .jazm]) == .irabPastAndCommandMabni)
+        let unsur = try card("نصر", .i, .amr, .malum, nil, .p2ms)
+        #expect(word(of: unsur) == "اُنْصُرْ")
+        #expect(try irabTip(unsur, picked: [.jazm]) == .irabPastAndCommandMabni)
+    }
+
+    /// يَكْتُبْنَ picked marfūʿ gets the nūn al-niswa tip; تَرْمِينَ for أَنْتُنَّ is
+    /// أَنْتِ's marfūʿ too, so marfūʿ alone gets the tip that both are right.
+    @Test func nunAlNiswaAnsweredAsAStateGetsItsTip() throws {
+        let yaktubna = try card("كتب", .i, .mudari, .malum, .raf, .p3fp)
+        #expect(word(of: yaktubna) == "يَكْتُبْنَ")
+        #expect(try irabTip(yaktubna, picked: [.raf]) == .irabNunAlNiswaMabni)
+        let tarmina = try card("رمي", .i, .mudari, .malum, .raf, .p2fp)
+        #expect(word(of: tarmina) == "تَرْمِينَ")
+        #expect(try irabTip(tarmina, picked: [.raf]) == .irabMarfuAndMabniAlike)
+    }
+
+    /// يَكْتُبُ picked mabnī gets the takes-iʿrāb tip; تَرْمِينَ for أَنْتِ is
+    /// أَنْتُنَّ's too, so mabnī alone gets the tip that both are right.
+    @Test func mabniSaidForAStateGetsTheTakesIrabTip() throws {
+        let yaktubu = try card("كتب", .i, .mudari, .malum, .raf, .p3ms)
+        #expect(try irabTip(yaktubu, picked: [.mabni]) == .irabMudariTakesIrab)
+        #expect(try irabTip(yaktubu, picked: [.raf, .mabni]) == .irabMudariTakesIrab)
+        let tarmina = try card("رمي", .i, .mudari, .malum, .raf, .p2fs)
+        #expect(word(of: tarmina) == "تَرْمِينَ")
+        #expect(try irabTip(tarmina, picked: [.mabni]) == .irabMarfuAndMabniAlike)
+        #expect(try irabTip(tarmina, picked: [.nasb]) == .irabMarfuAndMabniAlike)
+    }
+
+    // MARK: The grids
+
+    /// يَكْتُبُوا picked marfūʿ, alone or beside the right two, and يَكْتُبُونَ picked
+    /// manṣūb, get the nūn tip.
+    @Test func marfuSaidWhereTheNunDroppedGetsTheNunTip() throws {
+        let yaktubu = try card("كتب", .i, .mudari, .malum, .nasb, .p3mp)
+        #expect(word(of: yaktubu) == "يَكْتُبُوا")
+        #expect(try irabTip(yaktubu, picked: [.raf]) == .irabNunKeptOrDropped)
+        #expect(try irabTip(yaktubu, picked: [.raf, .nasb, .jazm]) == .irabNunKeptOrDropped)
+        let yaktubuna = try card("كتب", .i, .mudari, .malum, .raf, .p3mp)
+        #expect(word(of: yaktubuna) == "يَكْتُبُونَ")
+        #expect(try irabTip(yaktubuna, picked: [.nasb]) == .irabNunKeptOrDropped)
+    }
+
+    /// يَكْتُبُ picked marfūʿ and manṣūb: a ḍamma is marfūʿ, a fatḥa manṣūb.
+    @Test func marfuAndMansubMixedUpGetsTheDammaOrFathaTip() throws {
+        let yaktubu = try card("كتب", .i, .mudari, .malum, .raf, .p3ms)
+        #expect(word(of: yaktubu) == "يَكْتُبُ")
+        #expect(try irabTip(yaktubu, picked: [.raf, .nasb]) == .irabDammaOrFatha)
+    }
+
+    /// يَكْتُبْ picked marfūʿ: a ḍamma is marfūʿ, a sukūn majzūm.
+    @Test func marfuAndMajzumMixedUpGetsTheDammaOrSukunTip() throws {
+        let yaktub = try card("كتب", .i, .mudari, .malum, .jazm, .p3ms)
+        #expect(word(of: yaktub) == "يَكْتُبْ")
+        #expect(try irabTip(yaktub, picked: [.raf]) == .irabDammaOrSukun)
+    }
+
+    /// يَكْتُبَ picked majzūm: a fatḥa is manṣūb, a sukūn majzūm.
+    @Test func mansubAndMajzumMixedUpGetsTheFathaOrSukunTip() throws {
+        let yaktuba = try card("كتب", .i, .mudari, .malum, .nasb, .p3ms)
+        #expect(word(of: yaktuba) == "يَكْتُبَ")
+        #expect(try irabTip(yaktuba, picked: [.jazm]) == .irabFathaOrSukun)
+    }
+
+    /// In a defective verb: يَرْمِيَ picked marfūʿ gets the fatḥa tip; يَدْعُ picked
+    /// manṣūb, and يَنْسَى picked all three, get the dropped-letter tip.
+    @Test func aDefectiveVerbGetsItsOwnTips() throws {
+        let yarmiya = try card("رمي", .i, .mudari, .malum, .nasb, .p3ms)
+        #expect(word(of: yarmiya) == "يَرْمِيَ")
+        #expect(try irabTip(yarmiya, picked: [.raf]) == .irabNaqisFatha)
+        let yadu = try card("دعو", .i, .mudari, .malum, .jazm, .p3ms)
+        #expect(word(of: yadu) == "يَدْعُ")
+        #expect(try irabTip(yadu, picked: [.nasb]) == .irabNaqisJazmDrops)
+        let yansa = try card("نسي", .i, .mudari, .malum, .raf, .p3ms)
+        #expect(word(of: yansa) == "يَنْسَى")
+        #expect(try irabTip(yansa, picked: [.raf, .nasb, .jazm]) == .irabNaqisJazmDrops)
+    }
+
+    /// A doubled verb: يَمُدُّ picked majzūm and يُمَدِّدْ picked marfūʿ get the
+    /// doubled tip, as does يَمُدَّ picked marfūʿ where the quiz has no naṣb.
+    @Test func aDoubledVerbGetsTheDoubledTip() throws {
+        let yamuddu = try card("مدد", .i, .mudari, .malum, .raf, .p3ms)
+        #expect(word(of: yamuddu) == "يَمُدُّ")
+        #expect(try irabTip(yamuddu, picked: [.jazm]) == .irabDoubledJazm)
+        let yumaddid = try card("مدد", .ii, .mudari, .malum, .jazm, .p3ms)
+        #expect(word(of: yumaddid) == "يُمَدِّدْ")
+        #expect(try irabTip(yumaddid, picked: [.raf]) == .irabDoubledJazm)
+        let yamudda = try card("مدد", .i, .mudari, .malum, .jazm, .p3ms, moods: [.raf, .jazm])
+        #expect(word(of: yamudda) == "يَمُدَّ")
+        #expect(try irabTip(yamudda, picked: [.raf]) == .irabDoubledJazm)
+    }
+
+    /// Several states right on one ending, one left out: the nūn dropped in both
+    /// (يَكْتُبُوا), an alif that takes no fatḥa (يَنْسَى), a doubled letter in jazm (يَمُدَّ).
+    @Test func severalRightWithOneLeftOutGetsTheEndingsTip() throws {
+        let yaktubu = try card("كتب", .i, .mudari, .malum, .jazm, .p3mp)
+        #expect(try irabTip(yaktubu, picked: [.nasb]) == .irabNunDroppedInBoth)
+        let yansa = try card("نسي", .i, .mudari, .malum, .nasb, .p3ms)
+        #expect(word(of: yansa) == "يَنْسَى")
+        #expect(try irabTip(yansa, picked: [.raf]) == .irabNaqisAlif)
+        let yamudda = try card("مدد", .i, .mudari, .malum, .nasb, .p3ms)
+        #expect(word(of: yamudda) == "يَمُدَّ")
+        #expect(try irabTip(yamudda, picked: [.nasb]) == .irabDoubledJazm)
+    }
+
+    // MARK: Cards
+
+    /// The card for this root's word in this cell, in a quiz of every tense,
+    /// both voices and the given moods, from a seeded source.
+    private func card(_ key: String, _ form: VerbForm, _ tense: Tense, _ voice: Voice, _ mood: Mood?,
+                      _ slot: PronounSlot, moods: Set<Mood> = [.raf, .nasb, .jazm]) throws -> Question {
+        let plan = QuizPlan(
+            quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: moods,
+            forms: [.i, .ii, .iv], verbTypes: [.salim, .mudaaf, .naqisWaw, .naqisYa], length: .fixed(10))
+        let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
+        let live: [ParseAxisRule]? = switch Relevance(of: pool, droppedForSession: []) {
+        case .parseCard(let live, _): live
+        case .questionKinds:          nil
+        }
+        let root = try #require(lexicon.root(forKey: key))
+        let shape = try #require(ChartShape(tense: tense, voice: voice, mood: mood))
+        let spec = ConjugationSpec(root: root, form: form, shape: shape)
+        let word = try #require(conjugation.conjugate(spec, slot: slot), "\(key) \(form.rawValue) has no such word")
+        var random = SeededRandomSource(seed: 0)
+        return parseQuestion(asking: try #require(live, "a parse plan asks a parse card"),
+                             about: DrawnWord(conjugationSpec: spec, slot: slot, word: word), in: pool, using: &random)
+    }
+
+    /// The card's word.
+    private func word(of card: Question) -> String? {
+        guard case .word(let text, _) = card.prompt else { return nil }
+        return text
+    }
+
+    /// The Iʿrāb row's tip, the states picked as given and every other row right,
+    /// through both public calls, which must agree.
+    private func irabTip(_ card: Question, picked states: Set<IrabState>) throws -> Tip? {
+        let rows = try #require(parseRows(of: card), "a parse card's response is its rows")
+        let picks = rightPicks(for: rows).merging([.mood: Set(states.map { OptionKey.irabState($0) })]) { _, new in new }
+        let answer = grade(card, .parse(picked: picks), answeredAt: Date(timeIntervalSince1970: 0))
+        let confusion = try #require(Confusion.all(in: answer).first { $0.category == .mood }, "the Iʿrāb row was missed")
+        let tip = Tip.answering(confusion, in: card)
+        #expect(Tip.forEachMissedRow(of: answer).map(\.tip) == (tip.map { [$0] } ?? []))
+        return tip
+    }
+}

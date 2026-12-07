@@ -20,8 +20,8 @@ struct MoreStudySection: View {
                     MoreSettingRow(row: row, selection: MoreSettingRow.selection(of: row, in: model))
                 }
                 if model.settings.showsStatsAndHistory {
-                    ListRow(StatsAndHistoryCopy.title, subtitle: StatsAndHistoryCopy.moreRowSubtitle,
-                            action: openStatsAndHistory)
+                    let row = StatsAndHistoryCopy.moreRow(showsHistory: model.settings.showsHistory)
+                    ListRow(row.title, subtitle: row.subtitle, action: openStatsAndHistory)
                 }
             }
         }

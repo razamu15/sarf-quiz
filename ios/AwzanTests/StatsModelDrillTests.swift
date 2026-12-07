@@ -18,8 +18,9 @@ struct StatsModelDrillTests {
     /// One mistake made once, at `now`.
     ///
     /// Used by: formsPlayedAreTheFormsMixedUpEitherWayRound.
-    private func made(_ pair: ConfusionPair) -> ConfusionPairCount {
-        ConfusionPairCount(confusionPair: pair, count: 1, lastMadeAt: now)
+    private func made(_ pair: ConfusionPair) throws -> ConfusionPairCount {
+        ConfusionPairCount(confusionPair: pair, count: 1, lastMadeAt: now,
+                           latestExample: MistakeExample(wordSpec: try SampleWords.wrote(.ii), shownWord: nil, tip: nil))
     }
 
     /// Ten rows of one category on اِنْفَتَحَ (Form VII), all wrong, saved by hand:
@@ -37,7 +38,7 @@ struct StatsModelDrillTests {
     // MARK: Which forms a Form spot is drilled beside
 
     /// Ten Form VII words answered as Form VIII: the drill asks VII beside VIII,
-    /// saved as a weak spot's drill of Parse the word.
+    /// saved as a weak spot's drill of Break down the word.
     @Test func aFormSpotDrillsTheFormsMixedUpWithIt() async throws {
         let history = try RecordedHistory()
         let answers = try (0..<10).map {
@@ -47,7 +48,7 @@ struct StatsModelDrillTests {
                          endedAt: now - 60)
         let rig = try StatsRig(container: history.container)
         await rig.model.reload()
-        #expect(try rig.figures().weakSpotBars.map(\.label) == ["Form · Form VII"])
+        #expect(try rig.figures().weakSpots.rows.map { StatsWording.weakSpotLabel($0.judgementCategoryInForm) } == ["Form · Form VII"])
 
         await rig.model.drillTheWorstSpot(installedKeyboardLanguages: arabicKeyboard)
         let opened = try #require(rig.log.opened.first)
@@ -59,8 +60,8 @@ struct StatsModelDrillTests {
     }
 
     /// Mixed up either way round, on the spot's own row only.
-    @Test func formsPlayedAreTheFormsMixedUpEitherWayRound() {
-        let mistakes = ConfusionPairs(pairCounts: [
+    @Test func formsPlayedAreTheFormsMixedUpEitherWayRound() throws {
+        let mistakes = ConfusionPairs(pairCounts: try [
             made(.keys(category: .form, picked: [.form(.viii)], wanted: [.form(.vii)])),
             made(.keys(category: .form, picked: [.form(.vii)], wanted: [.form(.x)])),
             made(.keys(category: .form, picked: [.form(.ii)], wanted: [.form(.iii)])),
@@ -141,7 +142,8 @@ struct StatsModelDrillTests {
                              startedAt: now)
         let rig = try StatsRig(container: history.container)
         await rig.model.reload()
-        #expect(try rig.figures().weakSpotBars.map(\.label) == ["Tense · Form II", "Voice · Form II"])
+        #expect(try rig.figures().weakSpots.rows.map { StatsWording.weakSpotLabel($0.judgementCategoryInForm) }
+                == ["Tense · Form II", "Voice · Form II"])
         #expect(rig.model.drillLine == "Drills Tense · Form II, the weakest.")
         await rig.model.drillTheWorstSpot(installedKeyboardLanguages: arabicKeyboard)
         let opened = try #require(rig.log.opened.first)
@@ -198,7 +200,7 @@ struct StatsModelDrillTests {
         #expect(opened.pool.plan.quizType == .produce)
     }
 
-    /// A Parse the word spot is answered by tapping, so it never asks for the keyboard.
+    /// A Break down the word spot is answered by tapping, so it never asks for the keyboard.
     @Test func aParseTheWordSpotNeverAsksForTheArabicKeyboard() async throws {
         let history = try tenWrongOnFormII(.identify, .tense)
         let rig = try StatsRig(container: history.container)

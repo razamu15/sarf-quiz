@@ -10,7 +10,7 @@ import Testing
 struct OverallAccuracyTests {
     private let answeredAt = HistoryContainer.answeredAt
 
-    /// Before any answer there is no accuracy, never 0%: Home says "No drills yet".
+    /// Before any answer there is no accuracy, never 0%.
     @Test func noAnswersIsNoAccuracy() throws {
         let history = try HandBuiltHistory()
         #expect(try history.stats(try LocalClock.calendar(LocalClock.utc)).overallAccuracy() == nil)

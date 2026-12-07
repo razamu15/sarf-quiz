@@ -51,16 +51,10 @@ struct BreakdownTimingTests {
         #expect(try ModelContext(container).fetchCount(FetchDescriptor<SavedVerdict>()) == 20_000)
 
         let calendar = try LocalClock.calendar(LocalClock.utc)
-        let now = HistoryContainer.answeredAt
         let queries: [(String, (StatsService) throws -> Void)] = [
-            ("accuracy(by: .form, in: .identify)", { _ = try $0.accuracy(by: .form, in: .identify) }),
-            ("accuracy(by: .verbType, in: .identify)", { _ = try $0.accuracy(by: .verbType, in: .identify) }),
-            ("accuracyByQuizType()", { _ = try $0.accuracyByQuizType() }),
             ("weakSpots(upTo: 5, minimumAnswers: 10)", {
                 _ = try $0.weakSpots(upTo: 5, minimumAnswers: 10, answeredSince: nil)
             }),
-            ("accuracyPerDay(lastDays: 30)", { _ = try $0.accuracyPerDay(lastDays: 30, asOf: now) }),
-            ("bestDayStreak()", { _ = try $0.bestDayStreak() }),
             ("confusionPairs(upTo: 10), 4,000 answers decoded", { _ = try $0.confusionPairs(upTo: 10) }),
         ]
         for (name, query) in queries {

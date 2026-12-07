@@ -18,7 +18,7 @@ import SwiftUI
 /// through its bindings), RootView (pages and pops through it); TabStacksTests.
 @MainActor @Observable
 final class TabStacks {
-    /// The page Home's stat strip pushes.
+    /// The page Home's weak spots row pushes.
     enum HomePage: Hashable, Sendable {
         case statsAndHistory
     }

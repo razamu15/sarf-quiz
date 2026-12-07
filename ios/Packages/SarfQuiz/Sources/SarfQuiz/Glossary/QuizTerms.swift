@@ -3,14 +3,14 @@
 extension QuizType {
     /// A quiz type's name, as Practice's card shows it.
     ///
-    ///     identify   Parse the word   تَحْلِيل صَرْفِي
+    ///     identify   Break down the word   تَحْلِيل صَرْفِي
     ///
     /// Used by: Practice's quiz-type cards, its setup bar and its Arabic keyboard sheet,
     /// Home's drill card (its second pill), and Results' setup label
     /// (ResultsModel.setupLabel).
     public var term: Term {
         switch self {
-        case .identify:    return Term("Parse the word", "تَحْلِيل صَرْفِي")
+        case .identify:    return Term("Break down the word", "تَحْلِيل صَرْفِي")
         case .produce:     return Term("Write the word", "صِيَاغَة")
         case .derived:     return Term("Derived nouns", "المُشْتَقَّات")
         case .fromMeaning: return Term("Match the meaning", "مِنَ المَعْنَى")
@@ -19,13 +19,13 @@ extension QuizType {
 
     /// A quiz type's one-word name, for a control with little room.
     ///
-    ///     identify   Parse
+    ///     identify   Breakdown
     ///     produce    Write
     ///
     /// Used by: the Stats screen's scope control, which has the four side by side.
     public var shortLabel: String {
         switch self {
-        case .identify:    return "Parse"
+        case .identify:    return "Breakdown"
         case .produce:     return "Write"
         case .derived:     return "Derived"
         case .fromMeaning: return "Meaning"
@@ -50,13 +50,27 @@ extension DrillPreset {
     ///
     ///     salim   Sound verbs   سَالِم
     ///
-    /// Used by: Home's hero and drill list, and Results' setup label
-    /// (ResultsModel.setupLabel).
+    /// Used by: Home's Quick practice switch (what a screen reader says for each
+    /// segment), and Results' setup label (ResultsModel.setupLabel).
     public var term: Term {
         switch self {
         case .salim:  return Term("Sound verbs", "سَالِم")
         case .mutall: return Term("Weak verbs", "مُعْتَلّ")
         case .mazeed: return Term("Mazīd fīhi", "مَزِيد فِيه")
+        }
+    }
+
+    /// A Home drill's one-word name, for a control with little room.
+    ///
+    ///     salim   Sound
+    ///     mazeed  Mazīd
+    ///
+    /// Used by: Home's Quick practice switch, which has the three side by side.
+    public var shortLabel: String {
+        switch self {
+        case .salim:  return "Sound"
+        case .mutall: return "Weak"
+        case .mazeed: return "Mazīd"
         }
     }
 }
@@ -67,7 +81,8 @@ extension ParseAxis {
     /// A parse row's label. The iʿrāb row's id is `mood`; it reads Iʿrāb.
     ///
     /// Used by: the parse card's rows, the answer sheet's line naming the rows
-    /// missed, Results' miss card.
+    /// missed, Results' miss card, the write-the-word card's row names
+    /// (QuizSpecPrompt.facts, all but Doer).
     public var label: String {
         switch self {
         case .form:   return "Form"
@@ -124,7 +139,7 @@ extension JudgementCategory {
     ///     person        Person
     ///     derivedKind   Which derivative it is
     ///
-    /// Used by: Results' By question, Home's weakest question, Practice's setup
+    /// Used by: Results' By question, Practice's setup
     /// bar (each live and retired kind), the quiz bar's line naming a dropped row
     /// (QuizModel.DroppedRow.label).
     public var label: String {
@@ -176,7 +191,7 @@ extension Question {
     // pick-the-derivative names its noun from the word spec.
     /// The question in one sentence, as the heading above the card.
     ///
-    ///     parse         Parse this word
+    ///     parse         Break down this word
     ///     derivedPick   Which is the doer noun (ism fāʿil) of this verb?
     ///
     /// A pick-the-derivative ask names the noun its word spec is.
@@ -185,7 +200,7 @@ extension Question {
     public var ask: String {
         switch category {
         case .parse:
-            return "Parse this word"
+            return "Break down this word"
         case .derivedPick:
             guard let nounType = wordSpec.derivedNounType else {
                 preconditionFailure("a pick-the-derivative question is about a derived noun")
@@ -209,6 +224,7 @@ extension Question {
     ///
     ///     parse         Pick an answer in every row, then tap Check.
     ///     derivedPick   Tap the correct ism fāʿil.
+    ///     produce       Put a ḥaraka on every letter:   (hintExample follows it)
     ///
     /// A pick-the-derivative hint names the noun its word spec is, as its ask does.
     ///
@@ -227,9 +243,26 @@ extension Question {
         case .derivedForm:
             return "Select the verb form it's built on."
         case .produce:
-            return "Type the word with complete ḥarakāt."
+            return "Put a ḥaraka on every letter:"
         case .fromMeaning:
             return "Tap the Arabic verb that has this meaning."
+        }
+    }
+
+    /// The two words the hint shows after its sentence, on a question answered by
+    /// typing. Nil on every other.
+    ///
+    ///     produce, root نصر   دَرَسَ ✓   درس ✗
+    ///     produce, root درس   ذَهَبَ ✓   ذهب ✗
+    ///
+    /// Used by: QuizModel.ask, which the Quiz screen draws under the card.
+    public var hintExample: VowellingExample? {
+        switch category {
+        case .produce:
+            // The example is never the answer, so a question on د ر س gets another root's word.
+            return wordSpec.rootKey == "درس" ? .dhahaba : .darasa
+        case .parse, .derivedPick, .derivedKind, .derivedForm, .fromMeaning:
+            return nil
         }
     }
 }

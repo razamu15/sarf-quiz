@@ -27,6 +27,10 @@ extension ParseAxisRule {
     ///       voice   malum ✓ · majhul ✓
     ///       doer    he ✓ · I ✓ and two others, shuffled
     ///
+    ///     تَرْمِينَ, from رمي I, drawn as present marfūʿ أَنْتِ
+    ///       mood    raf ✓ · nasb · jazm · mabni ✓
+    ///       doer    you (f) ✓ · you (f, 3+) ✓ and two others, shuffled
+    ///
     ///     تَنْصُرُ again, its doer asked by gender, person and number
     ///       gender  masculine ✓ · feminine ✓
     ///       person  1st · 2nd ✓ · 3rd ✓
@@ -76,16 +80,23 @@ extension ParseAxisRule {
                 case .mudari:     return slot.mudariEndingClass == .mabni
                 }
             }
-            var rightStates: [IrabState]
-            if isMabni(spec.tense, drawn.slot) {
-                rightStates = [.mabni]
-            } else {
-                // Only the pool's moods: a jazm reading is no answer in a quiz of rafʿ and naṣb.
-                rightStates = moods.filter { mood in
-                    guard let shape = ChartShape(tense: spec.tense, voice: spec.voice, mood: mood) else { return false }
-                    let moodSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
-                    return pool.conjugation.conjugate(moodSpec, slot: drawn.slot) == drawn.word
-                }.map { IrabState($0) }
+            // Every pronoun of the drawn chart spelt like the word names its state, as the doer
+            // row names the pronoun: تَرْمِينَ is أَنْتِ, marfūʿ, and أَنْتُنَّ, mabnī.
+            // FUTURE FIX, a nūn al-niswa word drawn from another mood's chart: يَدْعُونَ drawn as
+            // هُنَّ from the manṣūb chart reads that chart alone, so this row and the doer row
+            // leave out هُمْ, marfūʿ, though the card shows the same letters.
+            var rightStates: [IrabState] = []
+            for slot in spec.tense.slots where pool.conjugation.conjugate(spec, slot: slot) == drawn.word {
+                if isMabni(spec.tense, slot) {
+                    rightStates.append(.mabni)
+                } else {
+                    // Only the pool's moods: a jazm reading is no answer in a quiz of rafʿ and naṣb.
+                    rightStates += moods.filter { mood in
+                        guard let shape = ChartShape(tense: spec.tense, voice: spec.voice, mood: mood) else { return false }
+                        let moodSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
+                        return pool.conjugation.conjugate(moodSpec, slot: slot) == drawn.word
+                    }.map { IrabState($0) }
+                }
             }
             // Every reading names its state, another tense's too: أُكْتِبَ is past هُوَ,
             // mabnī, and present manṣūb أَنَا, so the row wants both.

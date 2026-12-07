@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en" data-theme="midad" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice tab · five changes from your feedback</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+  *{box-sizing:border-box}
+  html{background:var(--ground)}
+  body{margin:0 auto;max-width:1220px;padding:32px 20px 96px;background:var(--ground);color:var(--ink);font:16px/1.55 var(--font-sans)}
+  h1{font:600 36px/1.15 var(--font-serif);margin:0 0 8px}
+  h2{font:600 26px/1.2 var(--font-serif);margin:56px 0 4px;padding-top:20px;border-top:1px solid var(--line)}
+  h2 .num{color:var(--ink-faint);margin-right:6px}
+  h3{font:600 15px/1.3 var(--font-sans);margin:0 0 6px}
+  p{margin:6px 0}
+  .lede{color:var(--ink-muted);max-width:74ch}
+  .quote{border-left:3px solid var(--select);background:var(--raised);padding:8px 14px;border-radius:0 10px 10px 0;margin:10px 0;color:var(--ink-muted);font-style:italic;max-width:84ch}
+  code{font:13px ui-monospace,Menlo,monospace;background:var(--fill);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+  .ar{font-family:var(--font-arabic);direction:rtl;unicode-bidi:isolate}
+  .muted{color:var(--ink-muted)} .small{font-size:13px}
+  .rec{display:inline-block;font:600 11px/16px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--select-line);background:var(--select-soft);border-radius:99px;padding:1px 8px}
+  .tag{display:inline-block;font:600 11px/16px var(--font-sans);border-radius:99px;padding:1px 8px;background:var(--fill);color:var(--ink-muted)}
+
+  .summary{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:20px}
+  .sumcard{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+  .sumcard a{color:inherit;text-decoration:none}
+  .sumcard b{display:block;font:600 17px/1.25 var(--font-serif);margin-bottom:4px}
+  .sumcard span{font-size:13px;color:var(--ink-muted)}
+
+  .cols{display:grid;gap:22px;margin-top:16px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,262px),1fr))}
+  .cols-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  .col{min-width:0}
+  .cap{margin:0 0 8px}
+  .cap b{display:block;font-size:14px}
+  .cap span{display:block;font-size:13px;color:var(--ink-muted)}
+  .col.is-rec{outline:2px solid var(--select-line);outline-offset:8px;border-radius:18px}
+  .shot{display:block;width:100%;max-width:262px;border:1px solid var(--line-strong);border-radius:30px}
+  .fit{width:262px;max-width:100%}
+  .fit > .ph{zoom:.672}
+
+  /* ───── the phone mock, at the app's own size (402 × 874 pt) ───── */
+  .ph{width:402px;height:874px;position:relative;overflow:hidden;background:var(--ground);border:1px solid var(--line-strong);border-radius:46px;font-family:var(--font-sans);color:var(--ink)}
+  .ph-status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 52px;font:600 17px var(--font-sans);z-index:4;background:var(--ground)}
+  .ph-status i{width:120px;height:36px;background:#000;border-radius:20px;position:absolute;left:141px;top:11px}
+  .ph-scroll{position:absolute;top:54px;left:0;right:0;bottom:0;padding:26px 16px 0}
+  .ph-title{font:500 34px/41px var(--font-serif);margin:0 0 4px}
+  .ph-sub{font:400 16px/22px var(--font-sans);color:var(--ink-muted);margin:0 0 6px;max-width:340px}
+  .ph-gap{height:22px}
+  .ph-tabs{position:absolute;left:0;right:0;bottom:0;height:83px;background:var(--raised);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-top:8px;z-index:5}
+  .ph-tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font:500 11px var(--font-sans);color:var(--ink-faint)}
+  .ph-tabs div b{width:26px;height:22px;border-radius:6px;background:var(--ink-faint);opacity:.55}
+  .ph-tabs div.on{color:var(--ink)} .ph-tabs div.on b{background:var(--ink);opacity:1}
+
+  /* cards */
+  .cd{background:var(--raised);border:1px solid var(--line-strong);border-radius:22px;padding:18px 20px;margin:0 0 20px}
+  .cd.open{border-color:var(--select-line);border-width:1.5px}
+  .cd-h{display:flex;justify-content:space-between;align-items:center}
+  .cd-t{font:600 19px/24px var(--font-sans);margin:0}
+  .cd-chev{width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin:-4px 6px 0 0}
+  .open .cd-chev{transform:rotate(-135deg);margin-top:6px}
+  .cd-l{font:400 15px/20px var(--font-sans);color:var(--ink-muted);margin:6px 0 0}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .pill{background:var(--fill);border-radius:99px;padding:5px 12px;font:500 15px/22px var(--font-sans);display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+  .pill .ar{font-size:19px;line-height:22px}
+  .cd-div{height:1px;background:var(--line);margin:14px 0 16px}
+  .sub-l{font:600 14px/18px var(--font-sans);color:var(--ink-muted);margin:0 0 10px}          /* today's sub-heading */
+  .sub-h{font:600 17px/22px var(--font-sans);color:var(--ink);margin:0}                     /* proposed sub-heading */
+  .sub-s{font:400 14px/19px var(--font-sans);color:var(--ink-muted);margin:3px 0 10px}      /* proposed sentence */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{border:1px solid var(--line-strong);border-radius:12px;padding:6px 12px;font:600 15px/24px var(--font-sans);display:inline-flex;gap:8px;align-items:center;background:var(--raised);white-space:nowrap}
+  .chip .ar{font:400 20px/24px var(--font-arabic)}
+  .chip.on{background:var(--select);border-color:var(--select-line)}
+  .hintline{font:400 14px/19px var(--font-sans);color:var(--ink-muted);margin:-8px 0 16px}
+  .strike{position:relative}
+  .strike::after{content:"";position:absolute;inset:-4px -6px;border:2px dashed var(--sign);border-radius:10px}
+  .strike .x{position:absolute;right:-6px;top:-24px;font:600 11px var(--font-sans);color:var(--sign);background:var(--sign-soft);border-radius:6px;padding:1px 6px}
+
+  /* the bottom: today's band */
+  .band{position:absolute;left:0;right:0;bottom:83px;background:var(--raised);border-top:1px solid var(--line);padding:12px 16px 12px;z-index:3}
+  .band-row{display:flex;gap:12px;align-items:center}
+  .seg{display:flex;background:var(--fill);border-radius:14px;padding:3px;gap:2px;flex:none}
+  .seg span{width:36px;height:30px;display:flex;align-items:center;justify-content:center;font:500 15px var(--font-sans);color:var(--ink-muted);border-radius:10px}
+  .seg span.on{background:var(--raised);border:1px solid var(--line-strong);color:var(--ink)}
+  .start{flex:1;background:var(--action);color:var(--on-action);border-radius:20px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 20px/24px var(--font-sans)}
+  .start small{font:500 14px/18px var(--font-sans)}
+  .askline{display:flex;justify-content:space-between;align-items:center;font:500 14px var(--font-sans);color:var(--ink-muted);margin:0 0 10px}
+  .askline b{color:var(--ink)}
+
+  /* the bottom: floating */
+  .fade{position:absolute;left:0;right:0;bottom:83px;height:96px;background:linear-gradient(to bottom,transparent,var(--ground) 78%);z-index:2;pointer-events:none}
+  .float{position:absolute;left:16px;right:16px;bottom:97px;display:flex;gap:10px;align-items:center;z-index:3}
+  .float .seg{border-radius:99px;background:var(--raised);box-shadow:0 2px 10px #1d1a1624,0 0 0 1px var(--line);padding:4px}
+  .float .seg span{border-radius:99px;width:40px;height:40px}
+  .fstart{flex:1;height:52px;border-radius:99px;background:var(--action);color:var(--on-action);display:flex;align-items:center;justify-content:center;font:600 19px var(--font-sans);box-shadow:0 4px 14px #74571d40}
+  .float.right{justify-content:flex-end}
+  .capsule{display:flex;align-items:stretch;height:52px;border-radius:99px;background:var(--action);color:var(--on-action);box-shadow:0 4px 14px #74571d40;font:600 18px var(--font-sans);overflow:hidden}
+  .capsule .len{display:flex;align-items:center;gap:6px;padding:0 16px 0 20px;border-right:1px solid #1d1a1633;font-weight:500;font-size:16px}
+  .capsule .len i{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+  .capsule .go{display:flex;align-items:center;padding:0 26px}
+  .menu{position:absolute;right:120px;bottom:157px;background:var(--raised);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #1d1a1626;z-index:4;font:500 15px var(--font-sans);width:150px}
+  .menu div{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+  .menu div:last-child{border-bottom:0}
+  .lenrow{display:flex;justify-content:space-between;align-items:center;background:var(--raised);border:1px solid var(--line-strong);border-radius:22px;padding:14px 16px 14px 20px;margin:0 0 20px}
+  .lenrow b{font:600 17px var(--font-sans)}
+
+  /* the "this setup asks" block, below the cards */
+  .sa-sent{font:400 15.5px/23px var(--font-sans);color:var(--ink-muted);margin:4px 4px 20px}
+  .sa-sent b{color:var(--ink);font-weight:600}
+  .sa-sent .fig{display:block;font:600 22px/28px var(--font-serif);color:var(--ink);margin-bottom:4px}
+  .sa-card{background:transparent;border:1px dashed var(--line-strong);border-radius:22px;padding:16px 20px;margin:0 0 20px}
+  .sa-head{display:flex;justify-content:space-between;align-items:baseline}
+  .sa-head h4{margin:0;font:600 17px var(--font-sans)}
+  .sa-head span{font:600 20px var(--font-serif)} .sa-head span small{font:400 14px var(--font-sans);color:var(--ink-muted)}
+  .sa-row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font:500 15px/20px var(--font-sans)}
+  .sa-row:first-of-type{border-top:0}
+  .sa-row .ok{color:var(--correct);font-weight:700;width:14px}
+  .sa-row .no{color:var(--ink-faint);width:14px}
+  .sa-row.off{color:var(--ink-muted)} .sa-row.off small{display:block;font:400 13px/17px var(--font-sans);color:var(--ink-faint)}
+  .sa-label{font:600 12px/16px var(--font-sans);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);margin:12px 0 2px}
+  .sk{background:var(--raised);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin:0 0 20px}
+  .sk-cap{font:500 14px var(--font-sans);color:var(--ink-muted);margin:0 0 8px;display:flex;justify-content:space-between}
+  .sk-cap b{color:var(--ink);font-family:var(--font-serif);font-size:17px}
+  .sk-word{text-align:center;font:400 34px/44px var(--font-arabic);color:var(--ink-faint);margin:0 0 6px;letter-spacing:4px}
+  .sk-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--line);font:600 14px var(--font-sans)}
+  .sk-row .opts{display:flex;gap:5px}
+  .sk-row .opts i{width:34px;height:22px;border:1px solid var(--line-strong);border-radius:8px;display:block}
+  .sk-row.fixed{color:var(--ink-faint);font-weight:500}
+  .sk-row.fixed em{font-style:normal;font-size:13px;background:var(--fill);border-radius:8px;padding:2px 8px;color:var(--ink-muted)}
+
+  .note{position:absolute;z-index:6;background:var(--sign);color:#fff;font:600 12px/16px var(--font-sans);border-radius:8px;padding:3px 8px}
+  .ruler{position:absolute;right:4px;z-index:6;border-right:2px solid var(--sign);width:8px}
+  .ruler span{position:absolute;right:10px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 12px var(--font-sans);color:var(--sign);background:var(--sign-soft);border-radius:6px;padding:1px 6px}
+
+  /* option cards + forms */
+  .opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:14px}
+  .opt{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+  .opt.is-rec{border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+  .opt h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .opt ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+  .opt li{margin:3px 0}
+  .pro{color:var(--correct)} .con{color:var(--sign)}
+  form.q{background:var(--raised);border:1px solid var(--line-strong);border-radius:14px;padding:14px 16px;margin:18px 0 0}
+  form.q fieldset{border:0;padding:0;margin:0 0 12px}
+  form.q legend{font:600 14px/20px var(--font-sans);margin-bottom:6px;padding:0}
+  form.q .choices{display:flex;flex-wrap:wrap;gap:8px}
+  form.q label.c{display:flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--line-strong);border-radius:10px;cursor:pointer;font-size:14px;background:var(--ground)}
+  form.q label.c:has(input:checked){background:var(--select-soft);border-color:var(--select-line)}
+  form.q textarea,form.q input[type=text]{width:100%;font:14px/1.4 var(--font-sans);padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--ground);color:var(--ink)}
+  form.q .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  form.q button[type=submit]{background:var(--action);color:var(--on-action);border:0;border-radius:10px;padding:9px 18px;font:600 14px var(--font-sans);cursor:pointer}
+  form.q .queued{font-size:13px;color:var(--correct);display:none}
+  form.q.is-queued .queued{display:inline}
+  .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--raised);margin-top:12px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--ink-muted);font-weight:600;background:var(--fill)}
+  tr:last-child td{border-bottom:0}
+  td input[type=text]{width:100%;min-width:220px;font:14px var(--font-sans);padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--ground);color:var(--ink)}
+  .conseq{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:14px}
+  .conseq > div{background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--select);border-radius:0 12px 12px 0;padding:10px 14px;font-size:14px;min-width:0}
+
+  /* round 2: the merged asks block */
+  .r2{background:var(--raised);border:1px solid var(--select-line);border-radius:18px;padding:18px 20px;margin-top:22px}
+  .r2 h2{margin-top:0;border-top:0;padding-top:0}
+  .dec{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:12px 0}
+  .dec div{background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;min-width:0}
+  .dec b{display:block;font-size:13px;color:var(--ink-muted);font-weight:600}
+  .mg{border:1px dashed var(--line-strong);border-radius:22px;padding:14px 18px 16px;margin:0 0 20px}
+  .mg-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .mg-head h4{margin:0;font:600 17px var(--font-sans)}
+  .mg-head span{font:600 20px var(--font-serif)} .mg-head small{font:400 14px var(--font-sans);color:var(--ink-muted)}
+  .mg-row{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+  .mg-row > b{flex:none;width:84px;white-space:nowrap;font:600 12px/26px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+  .mg-row .set{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+  .mg-c{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:2px 10px;font:500 14px/22px var(--font-sans);background:var(--fill);white-space:nowrap}
+  .mg-c .ok{color:var(--correct);font-weight:700}
+  .mg-c.given{background:transparent;border:1px solid var(--line);color:var(--ink-muted)}
+  .mg-c.given i{font-style:normal;color:var(--ink)}
+  .mg-c .ar{font-size:17px;line-height:20px}
+  .mg-t{font:400 15px/22px var(--font-sans);color:var(--ink)}
+  .mg-t.given{color:var(--ink-muted)} .mg-t.given i{font-style:normal;color:var(--ink)}
+  .dropped{display:inline-block;margin-left:8px;font:600 11px/16px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted);background:var(--fill);border-radius:99px;padding:2px 8px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<h1>Practice tab · five changes from your feedback</h1>
+<p class="lede">These are mockups only, built from the app's own Midād tokens at the phone's real size (402 × 874&nbsp;pt). Nothing is built yet. Each section shows today's screen and the options, gives my pick, and ends with a short form. Your answers come straight back to me, or you can annotate any part of a mockup.</p>
+<div class="quote">“Start button on practice tab needs to lose the count … floating buttons for the start and quiz count … when one of the sections is opened, the helper text inside the other collapsed sections disappears … we don't need the line about hamzated and lafif verbs … sub headings … slightly bigger and have a sentence … mock up … the ‘this setup asks’ things in a different way … a one line sentence underneath the practice heading.”</div>
+
+<div class="summary">
+  <div class="sumcard"><a href="#s1"><b>1 · Floating Start</b><span>Start drops the count. The opaque bar becomes floating buttons. Three shapes.</span></a></div>
+  <div class="sumcard"><a href="#s2"><b>2 · Helper lines stay</b><span>A closed card keeps its line while another card is open.</span></a></div>
+  <div class="sumcard"><a href="#s3"><b>3 · Inside the cards</b><span>No “arrive later” line. Bigger sub-headings, each with a sentence.</span></a></div>
+  <div class="sumcard"><a href="#s4"><b>4 · “This setup asks”, below</b><span>Moves out of the bar to sit under the cards. Three ways to show it.</span></a></div>
+  <div class="sumcard"><a href="#s5"><b>5 · A line under “Practice”</b><span>One sentence saying what the tab is for. Three wordings.</span></a></div>
+</div>
+
+<section class="r2" id="round2">
+<h2><span class="num">R2</span>Your answers, and the merged block</h2>
+<div class="dec">
+  <div><b>Floating Start</b>A · two pills. Start reads just “Start”.</div>
+  <div><b>Helper lines</b>Kept as today: a closed card hides its line while another is open.</div>
+  <div><b>Inside the cards</b>Your sentences, 17&nbsp;pt sub-headings, and the hamzated / lafīf line removed.</div>
+  <div><b>Line under Practice</b>“Build a quiz on exactly the ṣarf you want to practise.”</div>
+  <div><b>This setup asks</b>The checklist merged with the sketch: one line for what's asked, one for what isn't, each with its fixed value. Still behind the More setting.</div>
+</div>
+<p class="lede">The block below follows your note: one line of what's asked and one line of what's given, each given kind with the value it always takes. There are two versions, chips and plain text. The right-hand phone shows a narrower setup, so you can see how “always” reads when most kinds are fixed.</p>
+<div class="cols" id="mergedCols"></div>
+<div class="opts">
+  <div class="opt is-rec"><h3>M1 · Chips <span class="rec">My pick</span></h3><ul>
+    <li class="pro">The same pill shape as the cards' answers, so it scans the same way.</li>
+    <li class="pro">Given chips are outlined and muted, so the two lines don't look alike.</li></ul></div>
+  <div class="opt"><h3>M2 · Plain text</h3><ul>
+    <li class="pro">The quietest. Reads as a sentence.</li>
+    <li class="con">Long setups wrap into a paragraph, and asked and given are harder to tell apart.</li></ul></div>
+</div>
+<div class="conseq">
+  <div><b>With the setting off, no count shows anywhere.</b> Start loses the count and the block stays hidden, so “≈ 1,400 words” appears nowhere on Practice. Please confirm that's what you want.</div>
+  <div><b>“always marfūʿ” is new data.</b> Today a kind that isn't asked carries a reason, not a value. The engine already knows the value: it's the one chip ticked, or <i>mabnī</i> for the māḍī and amr. Each not-asked kind needs to carry it to the screen.</div>
+</div>
+<form class="q" data-lavish-question="merged" onsubmit="return send(event,'merged','Merged asks block: build {style}. With the setting off, no count anywhere: {count}. Notes: {notes}')">
+  <fieldset><legend>Which version?</legend><div class="choices">
+    <label class="c"><input type="radio" name="style" value="M1 (chips)" checked> M1 · chips</label>
+    <label class="c"><input type="radio" name="style" value="M2 (plain text)"> M2 · plain text</label></div></fieldset>
+  <fieldset><legend>No count anywhere while the setting is off?</legend><div class="choices">
+    <label class="c"><input type="radio" name="count" value="yes, that's fine" checked> Yes, that's fine</label>
+    <label class="c"><input type="radio" name="count" value="no: always show the count line, the setting adds only the two lines"> No: always show the count. The setting only adds the two lines.</label></div></fieldset>
+  <input type="text" name="notes" placeholder="Anything to change, e.g. the words Asked / Not asked…">
+  <div class="actions"><button type="submit">Queue this answer</button><span class="queued">Queued ✓</span></div>
+</form>
+</section>
+
+<h2 id="today"><span class="num">0</span>Today, as it ships</h2>
+<p class="lede">Screenshots from the current build, taken in the simulator a few minutes ago.</p>
+<div class="cols">
+  <div class="col"><p class="cap"><b>All closed</b><span>The bar takes 87&nbsp;pt, and Start carries the count.</span></p><img class="shot" src="today-closed.png" alt="Practice today, all cards closed"></div>
+  <div class="col"><p class="cap"><b>Which verbs open</b><span>The other two cards lose their line. Small “Verb type” label, then the hamzated line.</span></p><img class="shot" src="today-verbs-open.png" alt="Practice today, Which verbs open"></div>
+  <div class="col"><p class="cap"><b>“Show what a setup asks” on</b><span>The count moves into the bar's asks line.</span></p><img class="shot" src="today-asks-line.png" alt="Practice today, the asks line"></div>
+  <div class="col"><p class="cap"><b>The asks line opened</b><span>Now the bar covers about a third of the screen.</span></p><img class="shot" src="today-asks-open.png" alt="Practice today, the asks panel open"></div>
+</div>
+
+<!-- ───────────────────────── 1 ───────────────────────── -->
+<h2 id="s1"><span class="num">1</span>Floating Start, without the count</h2>
+<p class="lede">The opaque bar goes. The page now scrolls all the way to the tab bar, and the buttons float over it with a short fade underneath. Start says only “Start”. The count moves into section 4's block under the cards. All three shapes are shown with the same page behind them, so you can compare how much each one covers.</p>
+<div class="cols" id="floatCols"></div>
+<div class="opts">
+  <div class="opt is-rec"><h3>A · Two floating pills <span class="rec">My pick</span></h3><ul>
+    <li class="pro">Length is still one tap, as it is today.</li>
+    <li class="pro">Same controls as today, so it's the smallest change to build.</li>
+    <li class="con">Still spans the full width, so less content shows through than with B.</li></ul></div>
+  <div class="opt"><h3>B · One capsule, length in a menu</h3><ul>
+    <li class="pro">The smallest footprint. Most of the last card stays visible.</li>
+    <li class="con">Changing the length takes two taps, menu then choice, and the current length is easy to miss.</li>
+    <li class="con">A new control: a menu on a button.</li></ul></div>
+  <div class="opt"><h3>C · Start alone, length in the page</h3><ul>
+    <li class="pro">Start is the only thing floating, and it's unmistakable.</li>
+    <li class="con">Length becomes a fourth row the student has to scroll to, which brings back page length you just asked to cut.</li></ul></div>
+</div>
+<form class="q" data-lavish-question="floating" onsubmit="return send(event,'floating','Floating Start: build option {shape}. Notes: {notes}')">
+  <fieldset><legend>Which floating shape?</legend><div class="choices">
+    <label class="c"><input type="radio" name="shape" value="A (two floating pills)" checked> A · two pills</label>
+    <label class="c"><input type="radio" name="shape" value="B (one capsule, length menu)"> B · one capsule</label>
+    <label class="c"><input type="radio" name="shape" value="C (Start alone, length in the page)"> C · Start alone</label></div></fieldset>
+  <input type="text" name="notes" placeholder="Anything to change, e.g. Start on the right only, glass instead of gold…">
+  <div class="actions"><button type="submit">Queue this answer</button><span class="queued">Queued ✓</span></div>
+</form>
+
+<!-- ───────────────────────── 2 ───────────────────────── -->
+<h2 id="s2"><span class="num">2</span>A closed card keeps its helper line <span class="dropped">Dropped · kept as today</span></h2>
+<p class="lede">Today, opening a card hides the line under every other card's title. That was on purpose, to save height. Here the closed cards keep their line, so each one says what it does every time it's seen. The cost is about 26&nbsp;pt per closed card, roughly 52&nbsp;pt with one card open.</p>
+<div class="cols cols-2" id="linesCols"></div>
+
+<!-- ───────────────────────── 3 ───────────────────────── -->
+<h2 id="s3"><span class="num">3</span>Inside the cards: bigger sub-headings, a sentence each, no “arrive later” line</h2>
+<p class="lede">Each sub-heading goes from 14&nbsp;pt muted to 17&nbsp;pt in full ink, with one sentence under it saying what to do. The “Hamzated and lafīf verbs arrive in a later version.” line is removed. Today's hints, such as <i>Tick muḍāriʿ to choose iʿrāb</i>, stay where they are.</p>
+<div class="cols" id="insideCols"></div>
+<p class="lede" style="margin-top:18px">The sentences are written out below and you can edit them. The first follows your example. The rest match its pattern but name their own row. The kind-of-question card has rows instead of sub-headings, so it gets one sentence at the top.</p>
+<form class="q" data-lavish-question="sentences" onsubmit="return sendSentences(event)">
+  <div class="wrap"><table>
+    <thead><tr><th>Card</th><th>Sub-heading</th><th>Sentence under it</th></tr></thead>
+    <tbody>
+      <tr><td>What kind of question</td><td class="muted">(top of the card)</td><td><input type="text" name="quizType" value="Choose one kind of question for the quiz."></td></tr>
+      <tr><td>Which verbs</td><td>Verb type</td><td><input type="text" name="verbType" value="Select which verb types you want to include in the quiz."></td></tr>
+      <tr><td></td><td>Form</td><td><input type="text" name="form" value="Select which verb forms you want to include in the quiz."></td></tr>
+      <tr><td>Which charts</td><td>Tense</td><td><input type="text" name="tense" value="Select which tenses you want to include in the quiz."></td></tr>
+      <tr><td></td><td>Iʿrāb</td><td><input type="text" name="mood" value="Select which endings of the muḍāriʿ you want to include."></td></tr>
+      <tr><td></td><td>Voice</td><td><input type="text" name="voice" value="Select which voices you want to include in the quiz."></td></tr>
+    </tbody></table></div>
+  <fieldset style="margin-top:12px"><legend>Sub-heading size</legend><div class="choices">
+    <label class="c"><input type="radio" name="size" value="17pt ink (as mocked)" checked> 17&nbsp;pt, ink (as mocked)</label>
+    <label class="c"><input type="radio" name="size" value="16pt ink"> 16&nbsp;pt, ink</label>
+    <label class="c"><input type="radio" name="size" value="19pt, same as the card title"> 19&nbsp;pt, same as the card title</label></div></fieldset>
+  <div class="actions"><button type="submit">Queue these sentences</button><span class="queued">Queued ✓</span></div>
+</form>
+
+<!-- ───────────────────────── 4 ───────────────────────── -->
+<h2 id="s4"><span class="num">4</span>“This setup asks”, below the three cards</h2>
+<p class="lede">It leaves the pinned bar and sits under the last card, where it scrolls with the page. It also becomes the count's new home now that Start has dropped it. All three use the same setup as today's screenshot: Parse the word, Sound, Forms I, II, X, māḍī and muḍāriʿ, maʿrūf, marfūʿ. That setup asks form, tense and doer. It doesn't ask iʿrāb or voice, because each has only one value ticked.</p>
+<div class="cols" id="asksCols"></div>
+<div class="opts">
+  <div class="opt"><h3>A · One sentence</h3><ul>
+    <li class="pro">The quietest of the three. It reads like an explanation, not a control.</li>
+    <li class="con">Reasons get long once three or more kinds are left out.</li></ul></div>
+  <div class="opt is-rec"><h3>B · A checklist <span class="rec">My pick</span></h3><ul>
+    <li class="pro">Asked and not asked are easy to scan. Each reason sits on its own row.</li>
+    <li class="pro">Uses the data the bar already has, so it's the cheapest to build.</li>
+    <li class="con">A fourth box on the page. The dashed outline marks it as not a card you can open.</li></ul></div>
+  <div class="opt"><h3>C · A sketch of the question</h3><ul>
+    <li class="pro">Shows the parse card the student will get: open rows are asked, filled rows are given.</li>
+    <li class="con">Needs the value each fixed row shows (<i>marfūʿ</i>, <i>maʿrūf</i>), which the count doesn't carry today. That's new data.</li>
+    <li class="con">Each of the four question types needs its own sketch.</li></ul></div>
+</div>
+<form class="q" data-lavish-question="asks" onsubmit="return send(event,'asks','This setup asks below the cards: build option {style}. Setting “Show what a setup asks”: {setting}. Notes: {notes}')">
+  <fieldset><legend>Which way?</legend><div class="choices">
+    <label class="c"><input type="radio" name="style" value="A (one sentence)"> A · sentence</label>
+    <label class="c"><input type="radio" name="style" value="B (checklist)" checked> B · checklist</label>
+    <label class="c"><input type="radio" name="style" value="C (sketch of the question)"> C · sketch</label></div></fieldset>
+  <fieldset><legend>The More setting “Show what a setup asks” is Off by default today. Once this block sits in the page…</legend><div class="choices">
+    <label class="c"><input type="radio" name="setting" value="always show the count; the setting only adds the asked / not-asked part" checked> The count always shows. The setting only adds the asked / not-asked part.</label>
+    <label class="c"><input type="radio" name="setting" value="always show the whole block; drop the setting"> Always show the whole block and drop the setting.</label>
+    <label class="c"><input type="radio" name="setting" value="keep it as now: nothing shows with the setting off"> Keep it as now: nothing shows with the setting off, not even the count.</label></div></fieldset>
+  <input type="text" name="notes" placeholder="Anything to change…">
+  <div class="actions"><button type="submit">Queue this answer</button><span class="queued">Queued ✓</span></div>
+</form>
+
+<!-- ───────────────────────── 5 ───────────────────────── -->
+<h2 id="s5"><span class="num">5</span>A line under “Practice”</h2>
+<p class="lede">One sentence under the title, in 16&nbsp;pt muted, with 22&nbsp;pt of space before the first card. Here are three wordings. The mockups in sections 1–4 use the first.</p>
+<div class="cols" id="subCols"></div>
+<form class="q" data-lavish-question="subtitle" onsubmit="return send(event,'subtitle','Line under Practice: “{line}”')">
+  <fieldset><legend>Which line? (edit the text if you like)</legend><div class="choices" style="flex-direction:column;align-items:stretch">
+    <label class="c"><input type="radio" name="pick" value="0" checked> <span>Build a quiz on exactly the ṣarf you want to practise.</span></label>
+    <label class="c"><input type="radio" name="pick" value="1"> <span>Create a custom quiz to practise exactly the ṣarf you need.</span></label>
+    <label class="c"><input type="radio" name="pick" value="2"> <span>Pick the questions, verbs and charts. Drill just those.</span></label>
+    <label class="c"><input type="radio" name="pick" value="3"> <input type="text" name="own" placeholder="Your own wording"></label></div></fieldset>
+  <div class="actions"><button type="submit">Queue this answer</button><span class="queued">Queued ✓</span></div>
+</form>
+
+<!-- ───────────────────────── all ───────────────────────── -->
+<h2 id="all"><span class="num">★</span>All five together, with my picks</h2>
+<p class="lede">Two pills, helper lines kept, the new sub-headings, and the checklist below the cards. The left phone is all closed, the middle one has Which charts open, and the right one is scrolled to the bottom.</p>
+<div class="cols" id="allCols"></div>
+
+<h2 id="conseq"><span class="num">!</span>What these change elsewhere</h2>
+<div class="conseq">
+  <div><b>The count's only home becomes the block under the cards.</b> If that block stays behind the More setting and the setting is off, the count vanishes from Practice. That's why section 4's second question matters.</div>
+  <div><b>“No question could be drawn”</b> is written in the bar today, and Start switches off. With no bar, that message moves into the block under the cards, and Start stays disabled. The student may have to scroll to see why.</div>
+  <div><b>The page needs bottom room</b> equal to the floating row plus its gap (about 76&nbsp;pt), so the last row can scroll clear of the buttons.</div>
+  <div><b>Hamzated and lafīf:</b> with the line gone, nothing in v1 says they're coming. <code>PracticeWording.arriveLater</code> becomes dead code and is removed. The dev switches that turn them on are unaffected.</div>
+  <div><b>Spec and ledger:</b> <code>03-practice.md</code> describes the pinned setup bar (D-69) and the count on Start. Both get rewritten, and each pick here becomes a new D-number.</div>
+  <div><b>Smallest phone:</b> the bigger sub-headings and the kept helper lines add height. That's fine because the page scrolls, but I'll check the open Which charts card on an iPhone SE-size screen.</div>
+</div>
+
+<script>
+// ───── building blocks ─────
+const tabs = `<div class="ph-tabs"><div><b></b>Home</div><div class="on"><b></b>Practice</div><div><b></b>Tables</div><div><b></b>More</div></div>`;
+const status = `<div class="ph-status"><span>9:41</span><i></i><span>▮▮▮</span></div>`;
+const SUB = 'Build a quiz on exactly the ṣarf you want to practise.';
+const title = (sub = SUB) => `<h1 class="ph-title">Practice</h1>${sub ? `<p class="ph-sub">${sub}</p>` : ''}<div class="ph-gap"></div>`;
+const pill = (en, ar) => `<span class="pill">${en}${ar ? ` <span class="ar">${ar}</span>` : ''}</span>`;
+const chip = (en, ar, on) => `<span class="chip${on ? ' on' : ''}">${en}${ar ? ` <span class="ar">${ar}</span>` : ''}</span>`;
+const LINES = { q: 'Pick how each word is asked.', v: 'Tick one or more verb types and forms.', c: 'Choose which tenses, voices and iʿrāb to include.' };
+const closed = (t, line, pills) => `<div class="cd"><div class="cd-h"><p class="cd-t">${t}</p><span class="cd-chev"></span></div>${line ? `<p class="cd-l">${line}</p>` : ''}<div class="pills">${pills}</div></div>`;
+const qCard = (line = true) => closed('What kind of question', line ? LINES.q : '', pill('Parse the word', 'تَحْلِيل صَرْفِي'));
+const vCard = (line = true) => closed('Which verbs', line ? LINES.v : '', pill('Sound', 'سَالِم') + pill('Forms I, II, X'));
+const cCard = (line = true) => closed('Which charts', line ? LINES.c : '', pill('māḍī') + pill('muḍāriʿ') + pill('maʿrūf') + pill('marfūʿ'));
+
+const sub = (h, s, proposed) => proposed ? `<p class="sub-h">${h}</p><p class="sub-s">${s}</p>` : `<p class="sub-l">${h}</p>`;
+const verbsOpen = (proposed, showStrike) => `<div class="cd open"><div class="cd-h"><p class="cd-t">Which verbs</p><span class="cd-chev"></span></div><div class="cd-div"></div>
+  ${sub('Verb type', 'Select which verb types you want to include in the quiz.', proposed)}
+  <div class="chips">${chip('Sound','سَالِم',1)}${chip('Doubled','مُضَاعَف')}${chip('Assimilated','مِثَال')}${chip('Hollow','أَجْوَف')}${chip('Defective','نَاقِص')}</div>
+  ${showStrike ? `<p class="hintline strike">Hamzated and lafīf verbs arrive in a later version.<span class="x">removed</span></p>` : ''}
+  ${sub('Form', 'Select which verb forms you want to include in the quiz.', proposed)}
+  <div class="chips">${chip('I','مُجَرَّد',1)}${chip('II','فَعَّلَ',1)}${chip('III','فَاعَلَ')}${chip('IV','أَفْعَلَ')}${chip('V','تَفَعَّلَ')}${chip('VI','تَفَاعَلَ')}${chip('VII','اِنْفَعَلَ')}${chip('VIII','اِفْتَعَلَ')}${chip('X','اِسْتَفْعَلَ',1)}</div></div>`;
+const chartsOpen = () => `<div class="cd open"><div class="cd-h"><p class="cd-t">Which charts</p><span class="cd-chev"></span></div><div class="cd-div"></div>
+  ${sub('Tense', 'Select which tenses you want to include in the quiz.', 1)}
+  <div class="chips">${chip('māḍī','مَاضٍ',1)}${chip('muḍāriʿ','مُضَارِع',1)}${chip('amr','أَمْر')}</div>
+  ${sub('Iʿrāb', 'Select which endings of the muḍāriʿ you want to include.', 1)}
+  <div class="chips">${chip('marfūʿ','مَرْفُوع',1)}${chip('manṣūb','مَنْصُوب')}${chip('majzūm','مَجْزُوم')}</div>
+  ${sub('Voice', 'Select which voices you want to include in the quiz.', 1)}
+  <div class="chips">${chip('maʿrūf','مَعْرُوف',1)}${chip('majhūl','مَجْهُول')}</div></div>`;
+const quizOpen = () => `<div class="cd open"><div class="cd-h"><p class="cd-t">What kind of question</p><span class="cd-chev"></span></div><div class="cd-div"></div>
+  <p class="sub-s" style="margin-top:-4px">Choose one kind of question for the quiz.</p></div>`;
+
+// the bottoms
+const bandToday = () => `<div class="band"><div class="band-row"><div class="seg"><span>5</span><span class="on">15</span><span>∞</span></div><div class="start">Start<small>≈ 1,400 words</small></div></div></div>`;
+const floatA = () => `<div class="fade"></div><div class="float"><div class="seg"><span>5</span><span class="on">15</span><span>∞</span></div><div class="fstart">Start</div></div>`;
+const floatB = (menu) => `<div class="fade"></div>${menu ? `<div class="menu"><div>5 questions</div><div>15 questions <b>✓</b></div><div>No limit ∞</div></div>` : ''}<div class="float right"><div class="capsule"><span class="len">15 <i></i></span><span class="go">Start</span></div></div>`;
+const floatC = () => `<div class="fade"></div><div class="float"><div class="fstart">Start</div></div>`;
+const lenRow = () => `<div class="lenrow"><b>How many questions</b><div class="seg"><span>5</span><span class="on">15</span><span>∞</span></div></div>`;
+
+// "this setup asks" blocks
+const asksA = () => `<p class="sa-sent"><span class="fig">≈ 1,400 words</span>Each word asks its <b>form</b>, <b>tense</b> and <b>who the doer can be</b>. Not asked: <b>iʿrāb</b>, since only marfūʿ is ticked, and <b>voice</b>, since only maʿrūf is ticked.</p>`;
+const asksB = () => `<div class="sa-card"><div class="sa-head"><h4>This setup asks</h4><span>≈ 1,400 <small>words</small></span></div>
+  <div class="sa-row"><span class="ok">✓</span>Form</div><div class="sa-row"><span class="ok">✓</span>Tense</div><div class="sa-row"><span class="ok">✓</span>Who the doer can be</div>
+  <p class="sa-label">Not asked</p>
+  <div class="sa-row off"><span class="no">–</span><div>Iʿrāb<small>Tick a second ending, e.g. manṣūb, to be asked it.</small></div></div>
+  <div class="sa-row off"><span class="no">–</span><div>Voice<small>Only maʿrūf is ticked.</small></div></div></div>`;
+const asksC = () => `<div class="sk"><p class="sk-cap"><span>Each question will look like this</span><b>≈ 1,400 words</b></p><p class="sk-word">ـ ـ ـ ـ</p>
+  <div class="sk-row">Form<span class="opts"><i></i><i></i><i></i></span></div>
+  <div class="sk-row">Tense<span class="opts"><i></i><i></i></span></div>
+  <div class="sk-row">Who the doer can be<span class="opts"><i></i><i></i><i></i><i></i></span></div>
+  <div class="sk-row fixed">Iʿrāb<em>always marfūʿ</em></div>
+  <div class="sk-row fixed">Voice<em>always maʿrūf</em></div></div>`;
+
+const phone = (body, bottom = '', scrollTop = 0) =>
+  `<div class="fit"><div class="ph">${status}<div class="ph-scroll" style="${scrollTop === "end" ? "top:auto;bottom:170px" : `top:${54 - scrollTop}px`}">${body}</div>${bottom}${tabs}</div></div>`;
+const col = (name, note, html, rec) => `<div class="col${rec ? ' is-rec' : ''}"><p class="cap"><b>${name}</b><span>${note}</span></p>${html}</div>`;
+
+const closedPage = (sub) => title(sub) + qCard() + vCard() + cCard();
+
+// 1 · floating
+document.getElementById('floatCols').innerHTML =
+  col('Today', 'An opaque 87 pt band, with the count on Start.', phone(title('') + qCard() + vCard() + cCard(), bandToday())) +
+  col('A · Two floating pills', 'Length pill and Start, no band. The page shows through the gaps.', phone(closedPage() + asksB(), floatA()), true) +
+  col('B · One capsule', '“15 ⌄” opens a menu. It covers about half the width.', phone(closedPage() + asksB(), floatB(false))) +
+  col('B · its menu, opened', 'Choosing a length takes two taps.', phone(closedPage() + asksB(), floatB(true))) +
+  col('C · Start alone', 'Length moves into the page as a fourth row.', phone(closedPage() + lenRow() + asksB(), floatC()));
+
+// 2 · helper lines
+document.getElementById('linesCols').innerHTML =
+  col('Today', 'With Which verbs open, the two closed cards lose their line.', `<img class="shot" src="today-verbs-open.png" alt="">`) +
+  col('Proposed', 'Both closed cards keep their line.', phone(title() + qCard(true) + verbsOpen(true, false) + cCard(true), floatA()), true);
+
+// 3 · inside the cards
+document.getElementById('insideCols').innerHTML =
+  col('Which verbs · what goes', 'Today\'s 14 pt labels. The dashed line is removed.', phone(title('') + qCard(false) + verbsOpen(false, true), bandToday(), 0)) +
+  col('Which verbs · proposed', '17 pt sub-heading, then one sentence.', phone(title() + qCard() + verbsOpen(true, false) + cCard(), floatA()), true) +
+  col('Which charts · proposed', 'The same for tense, iʿrāb and voice. Scrolled to the card.', phone(title() + qCard() + vCard() + chartsOpen(), floatA(), 250)) +
+  col('What kind of question · proposed', 'Rows, so one sentence at the top. The rows are left out here.', phone(title() + quizOpen() + vCard() + cCard(), floatA()));
+
+// 4 · this setup asks
+document.getElementById('asksCols').innerHTML =
+  col('A · One sentence', 'A short paragraph with no box: the count, then what is and isn\'t asked.', phone(closedPage() + asksA(), floatA(), "end")) +
+  col('B · A checklist', 'Ticks for asked, dashes and a reason for not asked. The count sits top right.', phone(closedPage() + asksB(), floatA(), "end"), true) +
+  col('C · A sketch of the question', 'Open rows are asked. Filled rows are given.', phone(closedPage() + asksC(), floatA(), "end"));
+
+// 5 · subtitle
+const subs = ['Build a quiz on exactly the ṣarf you want to practise.', 'Create a custom quiz to practise exactly the ṣarf you need.', 'Pick the questions, verbs and charts. Drill just those.'];
+document.getElementById('subCols').innerHTML = subs.map((s, i) =>
+  col(['1 · “exactly the ṣarf”', '2 · “custom quiz”', '3 · “pick … drill”'][i], i === 0 ? 'Closest to your wording.' : '', phone(title(s) + qCard() + vCard() + cCard(), floatA()), i === 0)).join('');
+
+// together
+document.getElementById('allCols').innerHTML =
+  col('All closed', '', phone(closedPage() + asksB(), floatA()), true) +
+  col('Which charts open', '', phone(title() + qCard() + vCard() + chartsOpen() + asksB(), floatA(), 250), true) +
+  col('Scrolled to the bottom', 'The checklist clears the floating row.', phone(closedPage() + asksB() + '', floatA(), "end"), true);
+
+
+// round 2 · the merged block
+const mc = (t, ar) => `<span class="mg-c"><span class="ok">✓</span>${t}</span>`;
+const mg = (t, v) => `<span class="mg-c given">${t} · <i>always ${v}</i></span>`;
+const merged = (count, asked, given, text) => `<div class="mg"><div class="mg-head"><h4>This setup asks</h4><span>${count}</span></div>
+  ${text
+    ? `<div class="mg-row"><b>Asked</b><span class="mg-t">${asked.join(' · ')}</span></div><div class="mg-row"><b>Not asked</b><span class="mg-t given">${given.map(([t, v]) => `${t}, <i>always ${v}</i>`).join(' · ')}</span></div>`
+    : `<div class="mg-row"><b>Asked</b><span class="set">${asked.map(a => mc(a)).join('')}</span></div><div class="mg-row"><b>Not asked</b><span class="set">${given.map(([t, v]) => mg(t, v)).join('')}</span></div>`}</div>`;
+const W = '≈ 1,400 <small>words</small>';
+const usual = (text) => merged(W, ['Form', 'Tense', 'Who the doer can be'], [['Iʿrāb', 'marfūʿ'], ['Voice', 'maʿrūf']], text);
+const narrow = merged('≈ 180 <small>words</small>', ['Who the doer can be'], [['Form', 'I'], ['Tense', 'māḍī'], ['Iʿrāb', 'mabnī'], ['Voice', 'maʿrūf']], false);
+const narrowCards = title() + qCard() + closed('Which verbs', LINES.v, pill('Sound', 'سَالِم') + pill('Form I')) + closed('Which charts', LINES.c, pill('māḍī') + pill('maʿrūf'));
+document.getElementById('mergedCols').innerHTML =
+  col('M1 · Chips', 'Today\'s setup. Scrolled to the bottom.', phone(closedPage() + usual(false), floatA(), 'end'), true) +
+  col('M2 · Plain text', 'The same setup, written as two lines.', phone(closedPage() + usual(true), floatA(), 'end')) +
+  col('M1 · A narrow setup', 'Sound, Form I, māḍī, maʿrūf only. Four kinds are fixed.', phone(narrowCards + narrow, floatA(), 'end')) +
+  col('All together', 'Two pills, today\'s helper lines, the new sub-headings and M1.', phone(title() + qCard(false) + vCard(false) + chartsOpen() + usual(false), floatA(), 'end'), true);
+
+// ───── forms: one prompt per question, on submit only ─────
+function send(e, key, template) {
+  e.preventDefault();
+  const f = e.currentTarget, data = Object.fromEntries(new FormData(f));
+  if (key === 'subtitle') data.line = data.pick === '3' ? (data.own || '(empty)') : subs[+data.pick];
+  const text = template.replace(/\{(\w+)\}/g, (_, k) => (data[k] || '—'));
+  window.lavish?.queuePrompt(text, { tag: 'choice', text, element: f, queueKey: key, data: { question: key, ...data } });
+  f.classList.add('is-queued');
+  return false;
+}
+function sendSentences(e) {
+  e.preventDefault();
+  const f = e.currentTarget, d = Object.fromEntries(new FormData(f));
+  const text = `Practice sub-heading sentences (size: ${d.size}). Kind of question: “${d.quizType}” · Verb type: “${d.verbType}” · Form: “${d.form}” · Tense: “${d.tense}” · Iʿrāb: “${d.mood}” · Voice: “${d.voice}”. Remove the hamzated / lafīf line.`;
+  window.lavish?.queuePrompt(text, { tag: 'choice', text, element: f, queueKey: 'sentences', data: { question: 'sentences', ...d } });
+  f.classList.add('is-queued');
+  return false;
+}
+document.querySelectorAll('form.q').forEach(f => f.addEventListener('input', () => f.classList.remove('is-queued')));
+</script>
+</body>
+</html>

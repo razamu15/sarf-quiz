@@ -101,6 +101,7 @@ final class FullTableSettingsTests {
         let sections = Dictionary(uniqueKeysWithValues: Settings.entries.map { ($0.id, $0.section) })
         #expect(sections == [
             .appearance: .study, .defaultQuizLength: .study, .doerQuestionStyle: .study, .showWhatASetupAsks: .study,
+            .showHistory: .study, .whyButtons: .study,
             .fullTablePersonLabels: .fullTable, .fullTableLabelLanguage: .fullTable, .fullTableGenderMark: .fullTable,
             .aiExplain: .developer, .detailedStats: .developer, .compareCharts: .developer,
             .monetization: .developer, .mahmuzVerbs: .developer, .lafifVerbs: .developer,

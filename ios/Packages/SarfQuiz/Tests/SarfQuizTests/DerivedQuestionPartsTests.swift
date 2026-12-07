@@ -46,7 +46,7 @@ struct DerivedQuestionPartsTests {
                 let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)
                 #expect(parts.wordSpec == WordSpec(root: verb.root, form: verb.form,
                                                    position: .derivedNoun(type: noun.derivedNounType)), label)
-                #expect(parts.gloss == verb.root.forms[verb.form]?.gloss && !parts.gloss.isEmpty, label)
+                #expect(parts.gloss == verb.root.forms[verb.form]?.quizMeaning && !parts.gloss.isEmpty, label)
                 #expect(parts.citation == pool.conjugation.citation(verb.root, form: verb.form), label)
                 let reading = MeaningService.derivedNounMeaning(verb.root, form: verb.form, type: noun.derivedNounType)
                 #expect(parts.readings == (reading.map { [$0] } ?? []), label)
@@ -76,7 +76,7 @@ struct DerivedQuestionPartsTests {
             let samples = try DerivedQuestionSamples()
             let lexicon = try LexiconService.load(from: Data("""
                 {"roots": [{"root": ["ك","ت","ب"], "type": "salim",
-                            "forms": {"I": {"trans": true, "gloss": "to write"}}}]}
+                            "forms": {"I": {"trans": true, "meanings": ["to write"]}}}]}
                 """.utf8))
             let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: [.i])
             let verb = try samples.verb("كتب", .i, in: pool)

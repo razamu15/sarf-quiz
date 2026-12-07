@@ -10,7 +10,7 @@ import SarfQuiz
 ///     said()       قَالَ     قول · I · ajwaf_waw · au · past active · he
 ///     walked()     سَارَ     سير · I · ajwaf_ya · ai · past active · he
 ///
-/// Used by: the breakdown, verb type fold, weak spot and quiz type tests.
+/// Used by: the stats model, weak spot and drill tests.
 enum SampleWords {
     /// كتب in `form`, past active, he. Form I's bāb is au; the others have none.
     static func wrote(_ form: VerbForm) throws -> WordSpec {

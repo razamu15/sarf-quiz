@@ -1,4 +1,4 @@
-// Loads roots.json, checks it, and answers questions about the roots.
+// Loads a bundled lexicon file, checks it, and answers questions about the roots.
 
 import Foundation
 
@@ -6,8 +6,8 @@ import Foundation
 /// an unknown type or form, a root without three letters) come through as a
 /// `DecodingError` instead.
 public enum LexiconError: Error, Equatable, CustomStringConvertible {
-    /// roots.json isn't in the bundle.
-    case resourceMissing
+    /// The lexicon file isn't in the bundle. Carries the file's name.
+    case resourceMissing(String)
     /// A root's declared type doesn't match what its letters imply.
     case typeMismatch(root: String, declared: VerbType, implied: VerbType)
     /// Two entries have the same letters.
@@ -17,8 +17,8 @@ public enum LexiconError: Error, Equatable, CustomStringConvertible {
 
     public var description: String {
         switch self {
-        case .resourceMissing:
-            return "lexicon: roots.json is missing from the SarfCore bundle"
+        case let .resourceMissing(name):
+            return "lexicon: \(name) is missing from the SarfCore bundle"
         case let .typeMismatch(root, declared, implied):
             return "lexicon: root \(root) declares type \"\(declared.rawValue)\" but its radicals imply \"\(implied.rawValue)\""
         case let .duplicateRoot(root):
@@ -37,10 +37,20 @@ public struct LexiconService: Sendable {
     public let roots: [Root]
     private let rootsByKey: [String: Root]
 
-    /// Loads the roots.json bundled with the app.
-    public static func load() throws -> LexiconService {
-        guard let url = Bundle.module.url(forResource: "roots", withExtension: "json") else {
-            throw LexiconError.resourceMissing
+    /// Every verb type that has at least one root, in the order they first appear.
+    /// Worked out once at load, since the roots never change.
+    ///
+    /// Used by: availableTypes, which the Practice screen, Tables and Home read.
+    public let stockedTypes: [VerbType]
+
+    /// Loads one of the lexicon files bundled with SarfCore. The engines'
+    /// reference set unless told otherwise, so tests and previews read roots.json.
+    ///
+    /// Used by: AppModel.load (the imported lexicon in the app), the previews and
+    /// the tests.
+    public static func load(_ bundled: BundledLexicon = .engineReferenceSet) throws -> LexiconService {
+        guard let url = Bundle.module.url(forResource: bundled.resourceName, withExtension: "json") else {
+            throw LexiconError.resourceMissing("\(bundled.resourceName).json")
         }
         return try load(from: Data(contentsOf: url))
     }
@@ -78,6 +88,8 @@ public struct LexiconService: Sendable {
     private init(roots: [Root], rootsByKey: [String: Root]) {
         self.roots = roots
         self.rootsByKey = rootsByKey
+        var seen = Set<VerbType>()
+        stockedTypes = roots.map(\.verbType).filter { seen.insert($0).inserted }
     }
 
     /// The root with these letters ("كتب"), or nil if there isn't one. Nil can
@@ -88,14 +100,6 @@ public struct LexiconService: Sendable {
     /// the quiz's Full table peek (QuizPeekModel), for the root of the word met.
     public func root(forKey key: String) -> Root? {
         rootsByKey[key]
-    }
-
-    /// Every verb type that has at least one root, in the order they first appear.
-    ///
-    /// Used by: the Practice screen, to know which types exist.
-    public var stockedTypes: [VerbType] {
-        var seen = Set<VerbType>()
-        return roots.map(\.verbType).filter { seen.insert($0).inserted }
     }
 
     /// Every (root, form) pair whose root is one of `types` and whose form is one

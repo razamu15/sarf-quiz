@@ -15,7 +15,7 @@ import UIKit
 ///
 ///     Practice
 ///     Build a quiz on exactly the ṣarf you want to practise.
-///     What kind of question     Parse the word                       ⌄
+///     What kind of question     Break down the word                  ⌄
 ///     Which verbs               Sound · Forms I, II, X               ⌄
 ///     Which charts              māḍī · muḍāriʿ · maʿrūf · marfūʿ     ⌄
 ///     ┊ This setup asks                     ≈ 1,400 words ┊   (setting on)

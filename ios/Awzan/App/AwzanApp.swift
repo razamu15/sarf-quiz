@@ -15,7 +15,8 @@ struct AwzanApp: App {
             "Bundled fonts did not register: \(MidadFonts.missing()). "
                 + "Check UIAppFonts in Info.plist against Resources/Fonts."
         )
-        startup = Result { try AppModel.load() }
+        // The app ships the imported lexicon; tests and previews load the engines' reference set.
+        startup = Result { try AppModel.load(lexicon: .importedLexicon, practiceFirstCount: .offTheMainActor) }
     }
 
     var body: some Scene {

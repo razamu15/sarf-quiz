@@ -3,23 +3,27 @@
 import SwiftUI
 
 /// One row per matching verb, or a line saying nothing matched. Tapping a row
-/// shows that verb.
+/// chooses that verb.
 ///
-/// Used by: the Tables screen, while searching.
+/// Used by: the Tables screen, while searching; the comparison's editor, for the
+/// right verb.
 struct VerbResultsSection: View {
-    let model: TablesModel
+    let results: [TablesModel.SearchResult]
+    /// What was typed, for the line when nothing matches.
+    let query: String
+    let choose: (TablesModel.SearchResult) -> Void
 
     var body: some View {
-        let results = model.results
         if results.isEmpty {
             Text(TablesCopy.nothingMatches(query).bidiIsolated)
                 .typeStyle(.caption)
                 .foregroundStyle(Midad.inkMuted)
                 .frame(maxWidth: .infinity, alignment: .leading)
         } else {
-            VStack(spacing: 0) {
+            // Lazy: with every root listed on an empty search, only the rows on screen are made.
+            LazyVStack(spacing: 0) {
                 ForEach(Array(results.enumerated()), id: \.element.id) { index, result in
-                    Row(result: result) { model.choose(result) }
+                    Row(result: result) { choose(result) }
                     if index < results.count - 1 {
                         Divider().overlay(Midad.line)
                     }
@@ -32,11 +36,6 @@ struct VerbResultsSection: View {
             )
             .clipShape(RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous))
         }
-    }
-
-    private var query: String {
-        if case .searching(let query, _) = model.stage { return query }
-        return ""
     }
 
     private struct Row: View {
@@ -75,8 +74,9 @@ struct VerbResultsSection: View {
 #if DEBUG
 #Preview("VerbResultsSection · matches, none", traits: .sizeThatFitsLayout) {
     VStack(spacing: Midad.space4) {
-        VerbResultsSection(model: .preview(search: "triumph"))
-        VerbResultsSection(model: .preview(search: "zzzz"))
+        let matches = TablesModel.preview(search: "triumph")
+        VerbResultsSection(results: matches.results, query: "triumph") { _ in }
+        VerbResultsSection(results: [], query: "zzzz") { _ in }
     }
     .padding(Midad.space4)
     .background(Midad.ground)

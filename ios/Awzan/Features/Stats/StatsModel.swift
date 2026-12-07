@@ -1,4 +1,4 @@
-// What the stats segment shows: one read of saved history, worked out off the main thread, the scope of its bars, resetting weak spots, and Drill these now.
+// What the stats segment shows: one read of saved history, worked out off the main thread, how many mistake cards show, resetting weak spots, and Drill these now.
 
 import Foundation
 import Observation
@@ -6,14 +6,13 @@ import SarfCore
 import SarfQuiz
 
 /// The stats segment's numbers, read again each time it appears and when a quiz
-/// over it closes; the quiz type its bars are scoped to; the weak spots' reset;
-/// and the weakest spot's drill, its words found off the main thread, which Drill
-/// these now puts up as a quiz.
+/// over it closes; whether every mistake card shows; the weak spots' reset; and the
+/// weakest spot's drill, its words found off the main thread, which Drill these now
+/// puts up as a quiz.
 ///
 ///     await model.reload()
 ///     model.load               .read(figures): 41 quizzes · 934 questions · …
-///     model.scope              .identify, the quiz type with the most answers
-///     model.choose(.produce)   the bars of Write the word, nothing read again
+///     model.showAllMistakes()  every mistake card, not only the first three
 ///     await model.drillTheWorstSpot(installedKeyboardLanguages: ["ar"])   openWeakSpotDrill(pool, voice · VII)
 ///
 /// Used by: StatsSegment, AppModel.makeStatsModel, StatsModelTests,
@@ -22,12 +21,12 @@ import SarfQuiz
 final class StatsModel {
     /// The segment's numbers as last read.
     private(set) var load: Load = .loading
-    /// The quiz type the student picked for the bars; nil until they pick one.
-    private(set) var chosenScope: QuizType?
     /// Drill these now; nil while there is no weak spot.
     private(set) var worstSpotDrill: WorstSpotDrill?
     /// Whether the question before a reset is on screen.
     private(set) var isAskingToResetWeakSpots = false
+    /// Whether Show all was tapped under the mistake cards. A reload keeps it.
+    private(set) var showsAllMistakes = false
 
     @ObservationIgnored private let readHistory: @MainActor (_ readAt: Date) async throws -> StatsSnapshot
     @ObservationIgnored private let weakSpotsReset: WeakSpotsReset
@@ -52,18 +51,12 @@ final class StatsModel {
     nonisolated static let weakSpotMinimumAnswers = 10
     /// How many weak spots are listed.
     nonisolated static let weakSpotCount = 3
-    /// How many days the trend line covers.
-    nonisolated static let trendDayCount = 30
-    /// How many weeks the week bars cover.
-    nonisolated static let trendWeekCount = 8
-    /// How many of the most common mistakes are listed.
-    nonisolated static let mistakeCount = 5
-    // CHOICE: the ten weakest verbs with at least five answers: a quiz type holds
-    // hundreds of verbs, and under five answers a percentage is mostly chance.
-    /// How many verbs the breakdown lists, weakest first.
-    nonisolated static let verbCount = 10
-    /// The fewest answers a verb needs in a quiz type to be listed.
-    nonisolated static let verbMinimumAnswers = 5
+    // CHOICE: three cards before Show all, as the reviewed mockup has them: the rest
+    // are a tap away, so the map stays near the top.
+    /// How many mistake cards show before Show all.
+    nonisolated static let mistakeCardsShownFirst = 3
+    /// How many mistakes Show all lists at most.
+    nonisolated static let mistakeCount = 12
 
     // CHOICE: the init reads nothing; the segment calls reload() each time it appears.
     /// - Parameters:
@@ -94,22 +87,6 @@ final class StatsModel {
     /// Used by: StatsSegment.
     var isQuizShowing: Bool { quizIsShowing() }
 
-    /// The quiz type the bars are scoped to: the one picked, else the one with the
-    /// most answers.
-    ///
-    /// Used by: StatsSegment (the scope control and the bars).
-    func scope(of figures: Figures) -> QuizType {
-        chosenScope ?? figures.defaultScope
-    }
-
-    /// Scopes the bars to `quizType`. Nothing is read again: every quiz type's bars
-    /// were counted with the rest.
-    ///
-    /// Used by: the breakdown section's scope control.
-    func choose(_ quizType: QuizType) {
-        chosenScope = quizType
-    }
-
     /// Reads history again, off the main actor, and works out every number from
     /// it. While it runs the segment says so and shows no earlier number.
     ///
@@ -121,7 +98,6 @@ final class StatsModel {
         snapshot = nil
         setWorstSpotWalk(nil)
         let countFrom = weakSpotsReset.countFrom
-        let lexicon = lexicon
         let read: StatsSnapshot
         do {
             read = try await readHistory(now())
@@ -135,12 +111,19 @@ final class StatsModel {
             load = .noHistory
             return
         }
-        let figures = await Self.figures(from: read, weakSpotsCountFrom: countFrom, lexicon: lexicon)
+        let figures = await Self.figures(from: read, weakSpotsCountFrom: countFrom)
         // A later reload has started: its numbers are the ones to show.
         guard number == loadNumber else { return }
         snapshot = read
         load = .read(figures)
         prepareTheWorstSpot(of: figures)
+    }
+
+    /// Show all under the mistake cards: every mistake on record shows as a card.
+    ///
+    /// Used by: the mistakes section.
+    func showAllMistakes() {
+        showsAllMistakes = true
     }
 
     // MARK: Resetting weak spots
@@ -193,7 +176,7 @@ final class StatsModel {
     /// answers so. A spot its words can't ask, or whose words give no question,
     /// starts nothing and says why. A second tap while it starts does nothing.
     ///
-    ///     voice · VII, Parse the word          openWeakSpotDrill(pool, voice · VII)   showedItself
+    ///     voice · VII, Break down the word     openWeakSpotDrill(pool, voice · VII)   showedItself
     ///     produce · II, no Arabic keyboard     nothing opened                         needsArabicKeyboard
     ///
     /// Used by: the weak spots section's Drill these now, through StatsSegment.
@@ -295,9 +278,8 @@ final class StatsModel {
     ///
     /// Used by: reload().
     @concurrent
-    private nonisolated static func figures(from snapshot: StatsSnapshot, weakSpotsCountFrom: Date?,
-                                            lexicon: LexiconService) async -> Figures {
-        Figures(snapshot: snapshot, weakSpotsCountFrom: weakSpotsCountFrom, lexicon: lexicon)
+    private nonisolated static func figures(from snapshot: StatsSnapshot, weakSpotsCountFrom: Date?) async -> Figures {
+        Figures(snapshot: snapshot, weakSpotsCountFrom: weakSpotsCountFrom)
     }
 
     /// The spot's drill with its words found, off the main actor.

@@ -7,6 +7,8 @@ enum ConjugationError: Error, Equatable, CustomStringConvertible {
     case resourceMissing(String)
     /// The corpus was exported from a different roots.json than the bundled one.
     case corpusStale(expected: String, actual: String)
+    /// A group answers from the corpus, but the lexicon being loaded has none.
+    case noCorpusForLexicon(group: VerbTypeGroup)
     /// The service was given engines that don't match `engineBacking`. A wiring
     /// mistake in the app, never bad data.
     case backingMismatch(group: VerbTypeGroup, declared: EngineBacking, registered: Bool)
@@ -19,6 +21,9 @@ enum ConjugationError: Error, Equatable, CustomStringConvertible {
             return "conjugation: golden-corpus.json was exported from a roots.json hashing to \(expected), "
                 + "but the bundled one hashes to \(actual). "
                 + "Regenerate: cd web-prototype && node tools/export-content.mjs"
+        case let .noCorpusForLexicon(group):
+            return "conjugation: group \(group.rawValue) answers from golden-corpus.json, "
+                + "which has no words for the imported lexicon. Give it an engine, or load the reference set"
         case let .backingMismatch(group, declared, registered):
             return "conjugation: group \(group.rawValue) is declared \(declared) but "
                 + (registered ? "has a conjugator" : "has no conjugator")

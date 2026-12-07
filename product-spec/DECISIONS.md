@@ -25,6 +25,26 @@
 
 ---
 
+## Decided after user testing — 2026-12-06
+
+A round of user testing. People did not know the word "parse" (D-82). The rest of the round is the Home screen, a first-run guide, the *Why?* button, *Write the word*, and two things in Tables (D-83 to D-90). The ids and the code's names do not change.
+Rows D-83 to D-90 are the owner's answers in the user-testing review; each names the ledger row it came from (`docs/max/LEDGER.md`, D117 to D125). D-91 is his answer the day after, to the one question that review left about Home. What was built and not yet confirmed is in [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md).
+
+| ID | Decision | | Source |
+|---|---|:-:|---|
+| **D-82** | **"Parse the word" reads *Break down the word*.** The quiz screen's heading *Parse this word* reads *Break down this word*; the Stats switch's one-word label *Parse* reads *Breakdown* (a screen reader still says *Break down the word*). The Arabic name تَحْلِيل صَرْفِي stays. The id `identify` and every name in the code (`ParseAxis`, the parse card) stay. **Amends D-79.** | 🔒 | your answer, 2026-12-06, after user testing |
+| **D-83** | **Home is three doors.** A **Quick practice** card (one sentence that says to pick, a *Sound · Weak · Mazīd* switch, **Start**), then three one-line rows, **Build your own quiz**, **Look up a verb** and **See my weak spots**, then the quotation. One sentence about the app sits under the logo. The streak, the week's count, the accuracy and the Weakest question row leave Home for Stats. The card has no word count and no question-type pill. Offered and declined: one drill with the others folded away; today's layout with fewer words. **Supersedes D-47 and D-48.** | 🔒 | owner, user-testing review, 2026-12-06 (ledger D117) |
+| **D-84** | **A first launch gets one welcome screen, once, and the first question gets callouts on the real screen.** Offered and declined: the welcome alone; the callouts alone; neither. | 🔒 | owner, user-testing review, 2026-12-06 (ledger D118) |
+| **D-85** | **A missed row of the parse card gets a *Why?* button.** It opens what you picked against what the answer is, as two real words with the differing letters coloured, and the row's tip. It sits **behind a setting** that can be turned off (*Why? buttons*, More → Study). Offered and declined: the short sheet showing the first tip; tips written under the rows; opening the sheet tall on a wrong answer. | 🔒 | owner, user-testing review, 2026-12-06 (ledger D120) |
+| **D-86** | **After a wrong answer the short sheet's note is a line that says to drag up to see why** (*Drag up to see why*, with a chevron). The count of rows missed (*Four rows right · Who the doer can be missed.*) moves to the tall sheet. Amends D-64's head. | 🔒 | owner, user-testing review, 2026-12-06 (ledger D121) |
+| **D-87** | ***Write the word* says what its facts are.** A label over the card says the facts describe the word to write, the facts are a **labelled list** (Form, Tense, Voice, Iʿrāb, Doer) in place of pills, and the hint shows a vowelled word against a bare one. | 🔒 | owner, user-testing review, 2026-12-06 (ledger D122) |
+| **D-88** | **Tables' search opens empty**, as it did. A **second tap on the Tables tab goes back to the empty search.** Offered and declined: bringing back the last term. | 🔒 | owner, user-testing review, 2026-12-06 (ledger D123) |
+| **D-89** | **A verb with no majhūl shows the majhūl segment struck through, with a tinted reason under the Voice row** that pulses when the struck-through segment is tapped. Offered and declined: a badge on the verb's bar; a sentence in place of the switch. Amends D-46's disabled segment and its hint. | 🔒 | owner, user-testing review, 2026-12-06 (ledger D124) |
+| **D-90** | **Two fixes made in the same round.** The tall answer sheet's last tip clears the Quit and Continue bar. The search shows no ✕ when it is empty and there is no verb to go back to. | 🔒 | owner, user-testing review, 2026-12-06 (ledger D125) |
+| **D-91** | **The Stats page is on for everyone.** `detailedStats` starts **on** in every build, so the Stats and History page, More's row for it, the *Show history* setting and Home's *See my weak spots* row (once an answer is saved) are all in v1. The lever stays a developer one: only the debug page can turn it off. Amends D-02. Offered and declined: keeping the page hidden until a later version. | 🔒 | owner, 2026-12-07 (ledger D127) |
+
+---
+
 ## Decided in review — 2026-10-31
 
 Your answer to Q-19, folded in.
@@ -50,7 +70,7 @@ which axes are askable, the registry still owns every label and reason, and `gra
 | **D-76** | **Bāb is no longer asked.** You read a bāb off the citation `نَصَرَ يَنْصُرُ` — **both** tenses — and one conjugated word does not carry it (three of the six abwāb share a fatḥa on the māḍī ʿayn). It **stays in the answer sheet's explanation**, where D-19 already puts it. **Retires the `bab` question kind**; D-18 (bāb is not a Practice control) is untouched. | 🔒 | your answer |
 | **D-77** | **A word is right only if every axis is right.** The session score counts **words** — `7 / 10` — and the QuizBar's ticks stay one-per-word. Partial credit is not hidden: it is the whole of Results' *By question*. | 🔒 | your answer |
 | **D-78** | **History stores one row per axis.** `rowFor()` fans one Answer out into one flat row per axis, all pointing at the same embedded Answer. `category` keeps its meaning, so **Home's weakest kind (D-48), Results' *By question* (D-49) and tip targeting (D-28) need no change at all.** The index was always "a projection, rebuildable at any time" (D-54) — this is that promise being spent. | 🔒 | your answer |
-| **D-79** | **The quiz type is renamed *Parse the word* · تَحْلِيل صَرْفِي.** The **id `identify` does not change** (D-12 — it is written into every stored answer). *Taḥlīl ṣarfī* is the exercise a student is actually set; *tamyīz* described the old single-axis question. **Amends D-35.** | 🔒 | your answer |
+| **D-79** | **The quiz type is renamed *Parse the word* · تَحْلِيل صَرْفِي.** The **id `identify` does not change** (D-12 — it is written into every stored answer). *Taḥlīl ṣarfī* is the exercise a student is actually set; *tamyīz* described the old single-axis question. **Amends D-35. Amended by D-82.** | 🔒 | your answer |
 | **D-80** | **A Home drill is five words, five questions.** The bundle — "the live kinds applied to one word", up to 15 questions — dissolves, because one word is now one question. `forWord`, `QUESTIONS_PER_WORD` and the `Word i of N` tag all go. **Supersedes D-30.** | 🔒 | follows from D-72 |
 
 ---
@@ -65,7 +85,7 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 | **D-70** | *(generalised by D-74; its cost paid off by D-72)* **The voice question is always a checklist** (`select: 'many'`), like the doer question — for the same reason: *deciding whether a form is ambiguous is the skill*, and the interaction must never vary with the draw. Costs a tap and **Check** on every voice question. | 🔒 | your answer to Q-02 |
 | **D-71** | **Deployment target: iOS 18+.** (Not 17, as `TECH` had planned.) | 🔒 | your answer to Q-03 |
 
-**Deferred, not decided:** Q-04 — what plan Home's *Drill it* builds. Until you decide, the weakest-question row is **display-only** (`screens/01-home.md`).
+**Deferred, not decided:** Q-04 — what plan *Drill it* builds. The weakest-question row it belonged to left Home on 2026-12-06 (D-83), so it no longer bites Home.
 
 ---
 
@@ -74,7 +94,7 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 | ID | Decision | | Source |
 |---|---|:-:|---|
 | **D-01** | **v1 is a free drilling app.** No Pro tier, no paywall, no monetization. | 🔒 | ROADMAP *organising decisions* · rest-of-the-app §04 "your Settings decision" (2026-08-20) |
-| **D-02** | **Off in v1, behind flags:** AI Explain, detailed stats *screens*, chart comparison, monetization, mahmūz, lafīf. | 🔒 | rest-of-the-app §04 · `SETTINGS_SPEC` |
+| **D-02** | **Off in v1, behind flags:** AI Explain, ~~detailed stats *screens*~~ (on since **D-91**), chart comparison, monetization, mahmūz, lafīf. | 🔒 | rest-of-the-app §04 · `SETTINGS_SPEC` |
 | **D-03** | **One `Settings` object, two audiences.** `dev` levers (we flip; not rendered in Settings) and `user` preferences (the Settings screen renders exactly these); audience is **declared on the entry**; one audience-blind read path. | 🔒 | rest-of-the-app §04 (your note) |
 | **D-04** | **v1 ships five verb types:** sālim, muḍāʿaf, mithāl, ajwaf, nāqiṣ. (Supersedes "all seven at launch".) | 🔒 | rest-of-the-app §04 · SPEC §6 |
 | **D-05** | **Recognition tips replace AI Explain in v1**, in the same slot; wrong answers only. | 🔒 | rest-of-the-app A3 |
@@ -89,7 +109,7 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 
 | ID | Decision | | Source |
 |---|---|:-:|---|
-| **D-12** | **Four quiz types** — Parse the word (`identify`, renamed by D-79), Write the word (`produce`), Derived nouns (`derived`), Match the meaning (`fromMeaning`). **Ids never change**; they are stored in every answer. | 🔒 | SPEC §3.1 · app-review |
+| **D-12** | **Four quiz types** — Break down the word (`identify`, renamed by D-79 and D-82), Write the word (`produce`), Derived nouns (`derived`), Match the meaning (`fromMeaning`). **Ids never change**; they are stored in every answer. | 🔒 | SPEC §3.1 · app-review |
 | **D-13** | **One quiz type per session** (single-select). Mixing is deferred so Results never averages two incomparable skills. | 🔒 | app-review §05 "Decided" · SPEC §5.2a |
 | **D-14** | **Home drills are always type 1 (identify).** Writing and derived nouns are a deliberate Practice choice. | 🔒 | app-review §05 |
 | **D-15** | **The app, not the user, decides which identify questions are asked** (tense, voice, doer, iʿrāb, bāb), from the pool. *Since D-72 this reads: which **axes** the parse card carries. Bāb is no longer among them (D-76).* | 🔒 | SPEC §3.1, §5.2b |
@@ -105,7 +125,7 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 | **D-25** | **Typed answers use the system Arabic keyboard entirely** — no accessory row, no custom keys. | 🔒 | app-review "Settled: the OS keyboard, entirely" |
 | **D-26** | **Grading is fully strict** — NFC, final ḥaraka counts; a miss reports the first diverging cluster. | 🔒 | app-review "Settled: fully strict grading" |
 | **D-27** | **A user with no Arabic keyboard must be handled** — detect, walk to Settings. (Design of the sheet is open, Q-10.) | 🔒 | SPEC §5.2 · app-review |
-| **D-28** | **Tips fire on the confusion, not the word;** wrong answers only; the first two shown; a declarative registry with a declared `category`; coverage asserted. | 🔒 | ROADMAP A3 |
+| **D-28** | **Tips fire on the confusion, not the word;** wrong answers only; ~~the first two shown; a declarative registry with a declared `category`; coverage asserted~~. **Changed 2026-12-05:** one tip for every missed row with no cap, looked up in a written-out grid for each row, and no tip where a cell says none. | 🔒 | ROADMAP A3 |
 | **D-29** | **Endless mode:** a stream with a running score and **End quiz**; no total (`null`, never `Infinity`). | 🔒 | SPEC §5.2 |
 | **D-30** | ♻️ *Superseded by D-80.* **A Home drill is a bundle** — the live kinds applied to one word; **5 words**; a word that supports only two kinds contributes two. | 🔒 | hist-rel step 4 · `drills.js` |
 
@@ -117,7 +137,7 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 | **D-32** | **Iʿrāb applies to the muḍāriʿ only** — "exactly as you asked". | 🔒 | app-review §01 |
 | **D-33** | **A plan stores engine verb types** (`ajwaf_waw`), never group names; the group→type expansion happens **once, at the UI boundary**. | 🔒 | rest-of-the-app §05 "your note" · `CLAUDE.md` |
 | **D-34** | **The Practice UI never constructs a plan** — it only mutates the draft; one call (`draft.plan()`) builds it. Set for two layouts, **still binding for the single screen** (D-69): it is what lets any layout be replaced with no migration. | 🔒 | ROADMAP Q3 "settled" · `CLAUDE.md` |
-| **D-35** | **Quiz-type names and Arabic terms:** *Parse the word* تَحْلِيل صَرْفِي (**amended by D-79**; was *Name the grammar* تَمْيِيز) · *Write the word* صِيَاغَة · *Derived nouns* المُشْتَقَّات · *Match the meaning* مِنَ المَعْنَى. | 🔒 🎨 | ROADMAP A2 naming table · design 04 §4 |
+| **D-35** | **Quiz-type names and Arabic terms:** *Break down the word* تَحْلِيل صَرْفِي (**amended by D-79 and D-82**; was *Name the grammar* تَمْيِيز) · *Write the word* صِيَاغَة · *Derived nouns* المُشْتَقَّات · *Match the meaning* مِنَ المَعْنَى. | 🔒 🎨 | ROADMAP A2 naming table · design 04 §4 |
 | **D-36** | **Weak-spot drills narrow the pool, not the question.** Knowingly approximate; recorded as a **named comment**; do not "fix" it as a bug. | 🔒 | a1a D2 "settled" · ROADMAP |
 | **D-37** | **No presets in Practice** — the chips express any preset in two taps. | 🔒 | app-review §05 |
 | **D-38** | **The setup bar is pinned:** "This setup asks" + count · live kinds ticked · retired kinds **with `QUESTION_RULES`' own reason, verbatim** · length as a small labelled control · full-width Start. **No delta line.** | 🎨 | design 04 §1 |
@@ -139,8 +159,8 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 
 | ID | Decision | | Source |
 |---|---|:-:|---|
-| **D-47** | **Home:** one hero drill (last session's plan, else Sound verbs) + a quiet list; the stat strip — three numbers + the weakest kind with **Drill it**; **"No drills yet", not 0%**; no flame, no ring; the quote is typography. | 🎨 | design 06 |
-| **D-48** | **The weakest row needs ≈20 answers in a kind**; the meter is `ink-muted`, never red. | 🎨 | design 06 · *StatStrip* |
+| **D-47** | ♻️ *Superseded by D-83.* **Home:** one hero drill (last session's plan, else Sound verbs) + a quiet list; the stat strip — three numbers + the weakest kind with **Drill it**; **"No drills yet", not 0%**; no flame, no ring; the quote is typography. | 🎨 | design 06 |
+| **D-48** | ♻️ *Superseded by D-83: the row left Home.* **The weakest row needs ≈20 answers in a kind**; the meter is `ink-muted`, never red. | 🎨 | design 06 · *StatStrip* |
 | **D-49** | **Results: the misses are the screen** — word, reading, what you said, why, a way into the table; then a plain fraction with its setup; accuracy by question **label**; vocabulary with the Arabic beside the reading; "Added to your streak" as a line. | 🎨 | design 06 |
 | **D-50** | **"Drill these again" from Results — yes.** Replays the missed questions exactly as asked. Obliges a new path through `QuizRun` (a fixed source) and a new session mode. | 🔒 | design 07 #8 |
 
@@ -214,6 +234,7 @@ Your rule (`CLAUDE.md`): *record an accepted trade-off as a named comment, not o
 | The wizard's **footer delta line** and **sample-question Ready page** | the design's setup bar (D-38) — *see Q-01* |
 | Compare as a **user** feature with a paid tier | **D-06** dev-only in v1 |
 | Detailed stats behind a **paywall in v1** | **D-01** no Pro tier; the storage stays, the screens wait |
+| **The stats screens wait behind `detailedStats`, off in v1** (D-02) | **D-91** the page is on for everyone |
 | **Two Practice layouts** behind `practiceFlow`, compared by use | **D-69** the design's single screen |
 | The voice question is a checklist only when the two voices spell the same word | **D-70** always a checklist |
 | **iOS 17+**, iPhone-first (planned in `SPEC` and `TECH`) | **D-71** iOS 18+ |
@@ -221,3 +242,7 @@ Your rule (`CLAUDE.md`): *record an accepted trade-off as a named comment, not o
 | **The bāb question** (`bab`, a `citation` prompt) | **D-76** dropped; the bāb stays in the sheet's explanation |
 | **A drill bundle** — one word carrying its first three live kinds, "Word 2 of 5", up to 15 questions (D-30) | **D-80** five words, five questions |
 | **"Name the grammar" · تَمْيِيز** as the type's name (D-35) | **D-79** "Parse the word" · تَحْلِيل صَرْفِي; the id `identify` is unchanged |
+| **Home: a hero drill, a list of the other two, and a stat strip** (D-47, D-48) | **D-83** three doors: a Quick practice card with a switch, three rows, the quotation; the strip and the weakest row leave Home |
+| **No first-run experience: Home's "No drills yet" is the first run** (Q-10) | **D-84** a welcome screen once, and callouts on the first question |
+| **A short sheet whose note counts the rows missed** (D-64's head) | **D-86** the note is *Drag up to see why*; the count is on the tall sheet |
+| **Write the word's facts as read-only pills** | **D-87** a labelled list |

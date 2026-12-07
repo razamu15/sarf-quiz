@@ -9,7 +9,7 @@ import SarfQuiz
 /// Everything Results shows, read off a finished run's answers once, when the
 /// screen is made.
 ///
-///     sessionKind · quizType   custom · identify             Custom setup · Parse the word
+///     sessionKind · quizType   custom · identify             Custom setup · Break down the word
 ///     score                    7 of 10 words right
 ///     misses                   تَنْصُرُ, كَتَبْنَا, نُصِرَ       in the order asked
 ///     byQuestion               doer 7/10 · form 9/10 · …     worst first
@@ -38,8 +38,8 @@ struct ResultsModel {
     /// One for each wrong answer, in the order asked.
     let misses: [Miss]
 
-    // CHOICE: the rows are the app's CategoryAccuracy, the type Home's weakest
-    // question row reads, not a Results type holding the same three facts.
+    // CHOICE: the rows are the app's CategoryAccuracy, not a Results type holding
+    // the same three facts.
     /// Each category the session judged, right out of answered, worst first. A
     /// parse card counts once in each of its rows.
     let byQuestion: [CategoryAccuracy]

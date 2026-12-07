@@ -6,7 +6,7 @@ import SwiftData
 /// One read of saved history, as plain values: every verdict row, how many
 /// questions were answered, when each session with an answer started, and the
 /// mistakes in the latest questions with one. The stats segment works out every
-/// number it shows from it, so a change of scope reads nothing again.
+/// number it shows from it, so a reset of the weak spots reads nothing again.
 ///
 ///     verdictRows       20,000 rows, a parse card up to seven
 ///     questionCount     6,200, a parse card one
@@ -28,7 +28,9 @@ struct StatsSnapshot: Sendable {
     let mistakeQuestionsRead: Int
     /// The calendar the days are counted in.
     let calendar: Calendar
-    /// The moment it was read: today, for the streak and the trend.
+    // FUTURE FIX, an unread date: nothing reads `readAt` since the stats segment lost
+    // its streak and trend. Drop it with StatsModel's readHistory parameter.
+    /// The moment it was read.
     let readAt: Date
 
     // CHOICE: the mistakes are read from the latest 500 questions with one, not from

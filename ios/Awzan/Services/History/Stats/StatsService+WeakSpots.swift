@@ -38,30 +38,13 @@ extension StatsService {
                                       answeredSince: Date?) -> GroupedAccuracy<WeakSpotAccuracy> {
         precondition(count >= 1, "a list of \(count) weak spots")
         precondition(minimumAnswers >= 1, "a weak spot with no answers")
-        var tallies: [JudgementCategory: [VerbForm: (correct: Int, answered: Int)]] = [:]
-        var answersWithUnknownValue = 0
-        for row in rows {
-            if let answeredSince, row.answeredAt < answeredSince { continue }
-            guard let category = JudgementCategory(rawValue: row.judgementCategory),
-                  let form = VerbForm(rawValue: row.form) else {
-                answersWithUnknownValue += 1
-                continue
-            }
-            tallies[category, default: [:]][form, default: (correct: 0, answered: 0)].answered += 1
-            if row.isCorrect {
-                tallies[category, default: [:]][form, default: (correct: 0, answered: 0)].correct += 1
-            }
-        }
-        let qualifying = tallies.flatMap { category, forms in
-            forms.compactMap { form, tally -> WeakSpotAccuracy? in
-                guard tally.answered >= minimumAnswers else { return nil }
-                let cell = JudgementCategoryInForm(judgementCategory: category, form: form)
-                return WeakSpotAccuracy(judgementCategoryInForm: cell,
-                                        accuracy: Accuracy(correct: tally.correct, answered: tally.answered))
-            }
+        let counted = CategoryInFormAccuracy(of: rows, answeredSince: answeredSince)
+        let qualifying = counted.cells.compactMap { cell, accuracy -> WeakSpotAccuracy? in
+            guard accuracy.answered >= minimumAnswers else { return nil }
+            return WeakSpotAccuracy(judgementCategoryInForm: cell, accuracy: accuracy)
         }
         return GroupedAccuracy(rows: Array(qualifying.sorted(by: Self.isWeaker).prefix(count)),
-                               answersWithUnknownValue: answersWithUnknownValue)
+                               answersWithUnknownValue: counted.answersWithUnknownValue)
     }
 
     /// Whether `one` is weaker than `other`: the weaker accuracy, then the category

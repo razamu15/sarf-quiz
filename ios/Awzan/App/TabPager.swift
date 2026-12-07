@@ -8,7 +8,8 @@ import UIKit
 /// for as long as the app is open. The app's selected tab is the one owner of
 /// which tab is on screen: the pager follows it, and tells it each swipe and tap.
 ///
-///     TabPager(selectedTab: model.selectedTab, tabsAtRoot: …, layoutSettings: …, select: …, popToRoot: …) { tab in
+///     TabPager(selectedTab: model.selectedTab, tabsAtRoot: …, layoutSettings: …, select: …, popToRoot: …,
+///              startOver: …) { tab in
 ///         screen(for: tab)
 ///     }
 ///
@@ -26,6 +27,9 @@ struct TabPager<Page: View>: UIViewControllerRepresentable {
     let select: @MainActor (AppTab) -> Void
     /// Pops a tab back to its own screen, after a second tap on its tab.
     let popToRoot: @MainActor (AppTab) -> Void
+    /// Puts a tab back as it is when first opened, after a second tap on its tab
+    /// at its own screen.
+    let startOver: @MainActor (AppTab) -> Void
     /// Each tab's screen, asked for once per tab.
     @ViewBuilder let page: (AppTab) -> Page
 
@@ -35,7 +39,8 @@ struct TabPager<Page: View>: UIViewControllerRepresentable {
             pages[tab] = UIHostingController(rootView: page(tab))
         }
         return TabPagerController(pages: pages, currentTab: selectedTab, tabsAtRoot: tabsAtRoot,
-                                  layoutSettings: layoutSettings, select: select, popToRoot: popToRoot)
+                                  layoutSettings: layoutSettings, select: select, popToRoot: popToRoot,
+                                  startOver: startOver)
     }
 
     func updateUIViewController(_ controller: TabPagerController, context: Context) {

@@ -76,7 +76,8 @@ struct QuizModelTests {
         #expect(model.prompt == question.prompt)
         #expect(model.promptWordSpec == question.wordSpec)
         #expect(model.promptCardSize == .full)
-        #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint))
+        #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint,
+                                           hintExample: question.hintExample))
         #expect(model.answerSheet == nil)
         #expect(model.firstMissedAxis == nil)
         #expect(model.barProgress == .fixedLength(now: 0, total: 1, count: "1 of 1"))
@@ -105,15 +106,20 @@ struct QuizModelTests {
     @Test(arguments: everyCategory)
     func theHintMentionsCheckOnlyWhereATapDoesNotAnswer(category: QuestionCategory) throws {
         let model = try modelAsking(category)
-        let hint = try #require(model.ask).hint
+        let ask = try #require(model.ask)
+        let hint = ask.hint
         switch model.answerArea {
         case .choice(let picking, _):
             #expect(picking == .one)
             #expect(!hint.contains("Check"))
+            #expect(ask.hintExample == nil)
         case .parse:
             #expect(hint.contains("Check"))
+            #expect(ask.hintExample == nil)
         case .typed:
-            break
+            // A typed word has no Check to mention; its hint shows a vowelled word instead.
+            #expect(hint == "Put a ḥaraka on every letter:")
+            #expect(ask.hintExample != nil)
         }
     }
 
@@ -167,8 +173,8 @@ struct QuizModelTests {
     // MARK: A wrong answer
 
     /// Wrong: the pick is wrong, the right answer it should have been is missed, the rest at rest; the sheet says
-    /// Not quite, a parse card names its missed row, a typed word shows where it went wrong, and the tips are the
-    /// first two for the miss.
+    /// Not quite, a parse card names its missed row, a typed word shows where it went wrong, and each missed row's
+    /// tip is shown, under the row's name on a parse card and with no name on any other question.
     @Test(arguments: everyCategory)
     func aWrongAnswer(category: QuestionCategory) throws {
         let model = try modelAsking(category)
@@ -178,8 +184,12 @@ struct QuizModelTests {
         #expect(!sheet.isCorrect)
         #expect(sheet.verdict == .cross)
         #expect(sheet.verdictWord == "Not quite")
-        #expect(sheet.tips == Tip.shown(for: answer).map(QuizCopy.tipLine))
-        #expect(sheet.tips.count <= 2)
+        let missedRowTips = Tip.forEachMissedRow(of: answer)
+        #expect(sheet.tips.map(\.line) == missedRowTips.map { QuizCopy.tipLine($0.tip) })
+        switch answer.question.response {
+        case .parse:          #expect(sheet.tips.map(\.rowName) == missedRowTips.map { $0.category.label })
+        case .choice, .typed: #expect(sheet.tips.allSatisfy { $0.rowName == nil })
+        }
         switch (answer.question.response, answer.given) {
         case (.choice, .choice(let picked)):
             for shown in everyAnswer(model) {
@@ -255,7 +265,8 @@ struct QuizModelTests {
             let place: Comment = "question \(index + 1)"
             #expect(model.prompt == question.prompt, place)
             #expect(model.promptWordSpec == question.wordSpec, place)
-            #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint), place)
+            #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint,
+                                               hintExample: question.hintExample), place)
             #expect(shownKeys(model.answerArea) == optionKeys(question.response), place)
             // Before Check: no verdict, no missed row, no sheet, every answer untouched.
             #expect(model.answerSheet == nil, place)

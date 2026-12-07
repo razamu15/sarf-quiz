@@ -1,0 +1,579 @@
+[
+ {"root":["ء","خ","ذ"],"type":"mahmuz","forms":{
+   "I":{"bab":"au","meanings":["to take","to take along","to get, receive, obtain","to take up, seize","to grab, take hold of","to perceive, notice","to gather, understand, infer, deduce, read between the lines","to grip, captivate, thrill, spellbind","to take up, acquire, make one's own","to keep, adhere, observe, take over, adopt, embrace, follow, copy, imitate","to accept","to take, lead","to admonish, urge, drive","to enjoin, impose","to take away, strip, deprive, cut off, bar","to reproach, blame","to hold against someone that..., fix the blame","to obligate","to learn, acquire knowledge"],"masdar":"أَخْذ","trans":true,"en":{"past":"took","pp":"taken","pres3":"takes","ing":"taking"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D8%AE%D9%8E%D8%B0%D9%8E.html"},
+   "II":{"meanings":["to lay under a spell","to lay under a spell, enchant, bewitch"],"trans":true,"en":{"past":"laid under a spell","pp":"laid under a spell","pres3":"lays under a spell","ing":"laying under a spell"}},
+   "III":{"meanings":["to censure","to censure, blame","to punish","to hold something against someone, resent"],"trans":true,"en":{"past":"censured","pp":"censured","pres3":"censures","ing":"censuring"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A2%D8%AE%D9%8E%D8%B0%D9%8E.html"},
+   "VIII":{"meanings":["to take","to take on, assume","to take up, occupy","to pass, adopt","to take, single out, have in mind","to make use, use","to imitate, affect","to make"],"trans":true,"en":{"past":"took","pp":"taken","pres3":"takes","ing":"taking"}}
+ }},
+ {"root":["ء","ك","ل"],"type":"mahmuz","forms":{
+   "I":{"bab":"au","meanings":["to eat","to eat up, consume, swallow, devour, destroy","to eat, gnaw, eat away, corrode, erode","to spend unlawfully"],"masdar":"أَكْل","trans":true,"en":{"past":"ate","pp":"eaten","pres3":"eats","ing":"eating"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D9%83%D9%8E%D9%84%D9%8E.html"},
+   "II":{"meanings":["to give someone something to eat","to give someone something to eat, feed"],"trans":true,"en":{"past":"gave someone something to eat","pp":"given someone something to eat","pres3":"gives someone something to eat","ing":"giving someone something to eat"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D9%83%D9%8E%D9%91%D9%84%D9%8E.html"},
+   "III":{"meanings":["to eat","to eat, dine"],"trans":true,"en":{"past":"ate","pp":"eaten","pres3":"eats","ing":"eating"}},
+   "IV":{"meanings":["to give someone something to eat","to give someone something to eat, feed"],"trans":true,"en":{"past":"gave someone something to eat","pp":"given someone something to eat","pres3":"gives someone something to eat","ing":"giving someone something to eat"}},
+   "V":{"meanings":["to be devoured","to be devoured, be consumed","to be eaten away, corrode, undergo corrosion","to become old, worn, timeworn, full of cracks","to be destroyed by corrosion"],"trans":false},
+   "VI":{"meanings":["to be devoured","to be devoured, be consumed","to be eaten away, corrode, undergo corrosion","to become old, worn, timeworn, full of cracks","to be destroyed by corrosion"],"trans":false}
+ }},
+ {"root":["ء","م","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"au","meanings":["to order","to order, command, bid, instruct, commission, charge, entrust"],"masdar":"أَمْر","trans":true,"en":{"past":"ordered","pp":"ordered","pres3":"orders","ing":"ordering"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D9%85%D9%8E%D8%B1%D9%8E.html"},
+   "II":{"meanings":["to invest with authority","to invest with authority, make an emir"],"trans":true,"en":{"past":"invested with authority","pp":"invested with authority","pres3":"invests with authority","ing":"investing with authority"}},
+   "III":{"meanings":["to ask someone 's advice","to ask someone 's advice, consult"],"trans":true,"en":{"past":"asked someone’s advice","pp":"asked someone’s advice","pres3":"asks someone’s advice","ing":"asking someone’s advice"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A2%D9%85%D9%8E%D8%B1%D9%8E.html"},
+   "V":{"meanings":["to come to power","to set oneself up as lord and master","to behave like an emir","to assume an imperious attitude","to be imperious, domineering"],"trans":false,"en":{"past":"came to power","pres3":"comes to power","ing":"coming to power"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%AA%D9%8E%D8%A3%D9%8E%D9%85%D9%8E%D9%91%D8%B1%D9%8E.html"},
+   "VI":{"meanings":["to take counsel","to take counsel, deliberate together, confer, consult with each other","to plot, conspire"],"trans":false,"en":{"past":"took counsel","pres3":"takes counsel","ing":"taking counsel"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%AA%D9%8E%D8%A2%D9%85%D9%8E%D8%B1%D9%8E.html"},
+   "VIII":{"meanings":["to deliberate","to deliberate, take counsel)","to conspire, plot, hatch a plot"],"trans":false,"en":{"past":"deliberated","pres3":"deliberates","ing":"deliberating"}}
+ }},
+ {"root":["ء","ذ","ن"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to listen","to allow, permit","to hear, learn, be informed"],"masdar":"إِذْن","trans":false,"en":{"past":"listened","pres3":"listens","ing":"listening"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D8%B0%D9%90%D9%86%D9%8E.html"},
+   "II":{"meanings":["to call esp. to call to prayer","to crow(rooster)"],"trans":false,"en":{"past":"called","pres3":"calls","ing":"calling"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D8%B0%D9%8E%D9%91%D9%86%D9%8E.html"},
+   "IV":{"meanings":["to announce","to announce, make known, inform, notify","to call to prayer","to call upon someone, urge, admonish, exhort to do something","to herald","to foreshadow","to be on the verge"],"trans":true,"en":{"past":"announced","pp":"announced","pres3":"announces","ing":"announcing"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A2%D8%B0%D9%8E%D9%86%D9%8E.html"},
+   "V":{"meanings":["to herald","to herald, announce"],"trans":false,"en":{"past":"heralded","pres3":"heralds","ing":"heralding"}},
+   "X":{"meanings":["to ask permission","to ask permission to enter, have oneself announced","to take leave, say good-by"],"trans":false,"en":{"past":"asked permission","pres3":"asks permission","ing":"asking permission"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A7%D9%90%D8%B3%D9%92%D8%AA%D9%8E%D8%A3%D9%92%D8%B0%D9%8E%D9%86%D9%8E.html"}
+ }},
+ {"root":["س","ء","ل"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to ask","to inquire","to ask, request, demand"],"masdar":"سُؤَال","trans":true,"en":{"past":"asked","pp":"asked","pres3":"asks","ing":"asking"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%B3%D9%8E%D8%A3%D9%8E%D9%84%D9%8E.html"},
+   "III":{"meanings":["to ask","to ask, question, interrogate","to call to account"],"trans":true,"en":{"past":"asked","pp":"asked","pres3":"asks","ing":"asking"}},
+   "IV":{"meanings":["to fulfill someone’s wish","to fulfill someone’s wish, comply with someone’s request"],"trans":true,"en":{"past":"fulfilled someone’s wish","pp":"fulfilled someone’s wish","pres3":"fulfills someone’s wish","ing":"fulfilling someone’s wish"}},
+   "VI":{"meanings":["to ask","to ask oneself","to ask one another"],"trans":false,"en":{"past":"asked","pres3":"asks","ing":"asking"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%AA%D9%8E%D8%B3%D9%8E%D8%A7%D8%A1%D9%8E%D9%84%D9%8E.html"}
+ }},
+ {"root":["ق","ر","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to read","to declaim, recite","to peruse","to study"],"masdar":"قِرَاءَة","trans":true,"en":{"past":"read","pp":"read","pres3":"reads","ing":"reading"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D9%82%D9%8E%D8%B1%D9%8E%D8%A3%D9%8E.html"},
+   "IV":{"meanings":["to make or have read","to teach the art of reciting","to teach how to read"],"trans":true,"en":{"past":"made or had read","pp":"made or had read","pres3":"makes or has read","ing":"making or having read"}},
+   "X":{"meanings":["to ask someone to recite or read","to investigate, examine, explore, search","to study thoroughly"],"trans":true,"en":{"past":"asked someone to recite or read","pp":"asked someone to recite or read","pres3":"asks someone to recite or read","ing":"asking someone to recite or read"}}
+ }},
+ {"root":["ب","د","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to begin","to begin, start","to set in, begin, start, arise, spring up, crop up"],"masdar":"بَدْء","trans":true,"en":{"past":"began","pp":"begun","pres3":"begins","ing":"beginning"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A8%D9%8E%D8%AF%D9%8E%D8%A3%D9%8E.html"},
+   "II":{"meanings":["to put","to put, give precedence or priority"],"trans":true,"en":{"past":"put","pp":"put","pres3":"puts","ing":"putting"}},
+   "III":{"meanings":["to begin","to begin, start, make the first step, take the initiative or lead e. g."],"trans":true,"en":{"past":"began","pp":"begun","pres3":"begins","ing":"beginning"}},
+   "IV":{"meanings":["to do or produce first","to do or produce first, bring out"],"trans":true,"en":{"past":"did or produced first","pp":"done or produced first","pres3":"does or produces first","ing":"doing or producing first"}},
+   "VIII":{"meanings":["to begin","to begin, start"],"trans":true,"en":{"past":"began","pp":"begun","pres3":"begins","ing":"beginning"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A7%D9%90%D8%A8%D9%92%D8%AA%D9%8E%D8%AF%D9%8E%D8%A3%D9%8E.html"}
+ }},
+ {"root":["ن","ش","ء"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to cause to grow","to bring up, raise"],"trans":true,"en":{"past":"caused to grow","pp":"caused to grow","pres3":"causes to grow","ing":"causing to grow"}},
+   "IV":{"meanings":["to cause to rise","to create, bring into being","to bring forth, produce, generate, engender, give rise","to make, manufacture, fabricate","to build, construct","to call into existence, originate, start, found, establish, organize. institute","to set up, erect","to install","to compose, draw up, write","to bring up, raise, rear","to begin, start, commence, initiate"],"trans":true,"en":{"past":"caused to rise","pp":"caused to rise","pres3":"causes to rise","ing":"causing to rise"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D9%86%D9%92%D8%B4%D9%8E%D8%A3%D9%8E.html"},
+   "V":{"meanings":["to grow","to grow, develop, spread, gain ground"],"trans":false,"en":{"past":"grew","pres3":"grows","ing":"growing"}},
+   "X":{"meanings":["to search","to search, ask, look"],"trans":true,"en":{"past":"searched","pp":"searched","pres3":"searches","ing":"searching"}}
+ }},
+ {"root":["م","ل","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to fill","to fill, fill up","to fill out","to take up, fill, occupy","to fill"],"masdar":"مَلْء","trans":true,"en":{"past":"filled","pp":"filled","pres3":"fills","ing":"filling"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D9%85%D9%8E%D9%84%D9%8E%D8%A3%D9%8E.html"},
+   "III":{"meanings":["to help","to help, assist, support, back up, side","to make common cause, join forces"],"trans":true,"en":{"past":"helped","pp":"helped","pres3":"helps","ing":"helping"}},
+   "IV":{"meanings":["to fill"],"trans":true,"en":{"past":"filled","pp":"filled","pres3":"fills","ing":"filling"}},
+   "V":{"meanings":["to till","to till, become full","to be filled, be full"],"trans":true},
+   "VIII":{"meanings":["to fill","to fill, become full","to be filled (glass, pass.)","to be filled, be full","to fill","to fill up","to imbue, fill"],"trans":false,"en":{"past":"filled","pp":"filled","pres3":"fills","ing":"filling"}}
+ }},
+ {"root":["ء","م","ن"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to be faithful","to be faithful, reliable, trustworthy"],"masdar":"أَمْن","trans":false,"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D9%85%D9%90%D9%86%D9%8E.html"},
+   "II":{"meanings":["to reassure","to reassure, set someone’s mind at rest","to assure, ensure, safeguard, guarantee, warrant, bear out, confirm, corroborate","to insure","to entrust","to say \"amen\""],"trans":true,"en":{"past":"reassured","pp":"reassured","pres3":"reassures","ing":"reassuring"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D9%85%D9%8E%D9%91%D9%86%D9%8E.html"},
+   "IV":{"meanings":["to believe"],"trans":false,"en":{"past":"believed","pres3":"believes","ing":"believing"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A2%D9%85%D9%8E%D9%86%D9%8E.html"},
+   "VIII":{"meanings":["to trust","to trust, have confidence, have faith","to entrust"],"trans":true,"en":{"past":"trusted","pp":"trusted","pres3":"trusts","ing":"trusting"}},
+   "X":{"meanings":["to trust","to trust, have confidence, have faith","to entrust","to ask for protection, for a promise of security, for indemnity"],"trans":true,"en":{"past":"trusted","pp":"trusted","pres3":"trusts","ing":"trusting"}}
+ }},
+ {"root":["ء","س","ف"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to regret","to regret, feel sorry, be sad"],"masdar":"أَسَف","trans":false,"en":{"past":"regretted","pp":"regretted","pres3":"regrets","ing":"regretting"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D8%B3%D9%90%D9%81%D9%8E.html"},
+   "V":{"meanings":["to be regretful"],"trans":false,"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%AA%D9%8E%D8%A3%D9%8E%D8%B3%D9%8E%D9%91%D9%81%D9%8E.html"}
+ }},
+ {"root":["ر","ء","س"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to be at the head","to be at the head, be the chairman, be in charge","to preside","to head, lead, direct, manage, run"],"masdar":"رِئَاسَة","trans":true,"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%B1%D9%8E%D8%A3%D9%8E%D8%B3%D9%8E.html"},
+   "II":{"meanings":["to appoint as chief or head","to appoint as chief or head, make the director or leader, entrust with the direction, management or chairmanship"],"trans":true,"en":{"past":"appointed as chief or head","pp":"appointed as chief or head","pres3":"appoints as chief or head","ing":"appointing as chief or head"}},
+   "VIII":{"meanings":["to become or be the chief","to become or be the chief, head, leader, or director"],"trans":false,"en":{"past":"became or was the chief","pres3":"becomes or is the chief","ing":"becoming or being the chief"}}
+ }},
+ {"root":["ب","ر","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to be or become free","to be or become free, be cleared","to recover"],"masdar":"بَرَاءَة","trans":false,"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A8%D9%8E%D8%B1%D9%8E%D8%A3%D9%8E.html"},
+   "II":{"meanings":["to free","to free, clear, acquit, absolve, exculpate"],"trans":true,"en":{"past":"freed","pp":"freed","pres3":"frees","ing":"freeing"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A8%D9%8E%D8%B1%D9%8E%D9%91%D8%A3%D9%8E.html"},
+   "IV":{"meanings":["to acquit","to acquit, absolve, discharge, exculpate","to cause to recover, cure, heal"],"trans":true,"en":{"past":"acquitted","pp":"acquitted","pres3":"acquits","ing":"acquitting"}},
+   "V":{"meanings":["to clear oneself","to clear oneself, free oneself, rid oneself","to declare oneself innocent, wash one’s hands","to be acquitted"],"trans":false,"en":{"past":"cleared oneself","pres3":"clears oneself","ing":"clearing oneself"}},
+   "X":{"meanings":["to restore to health","to restore to health, cure, heal","to free oneself, rid oneself"],"trans":true,"en":{"past":"restored to health","pp":"restored to health","pres3":"restores to health","ing":"restoring to health"}}
+ }},
+ {"root":["ه","ن","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to be beneficial","to be beneficial, wholesome, healthful, salutary, salubrious, do someone good"],"masdar":"هَنَاء","trans":false},
+   "II":{"meanings":["to congratulate","to congratulate, felicitate","to make happy, gladden, delight"],"trans":true,"en":{"past":"congratulated","pp":"congratulated","pres3":"congratulates","ing":"congratulating"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D9%87%D9%8E%D9%86%D9%8E%D9%91%D8%A3%D9%8E.html"},
+   "V":{"meanings":["to enjoy","to enjoy, savor, take pleasure"],"trans":false,"en":{"past":"enjoyed","pres3":"enjoys","ing":"enjoying"}}
+ }},
+ {"root":["ء","ل","م"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to be in pain","to be in pain, feel pain","to suffer","to complain"],"masdar":"أَلَم","trans":false,"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A3%D9%8E%D9%84%D9%90%D9%85%D9%8E.html"},
+   "IV":{"meanings":["to cause pain or suffering","to cause pain or suffering, pain, ache, hurt","to complain"],"trans":true,"en":{"past":"caused pain or suffering","pp":"caused pain or suffering","pres3":"causes pain or suffering","ing":"causing pain or suffering"},"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%A2%D9%84%D9%8E%D9%85%D9%8E.html"},
+   "V":{"meanings":["to be in pain","to be in pain, feel pain","to suffer"],"trans":false,"reverso":"https://conjugator.reverso.net/conjugation-arabic-verb-%D8%AA%D9%8E%D8%A3%D9%8E%D9%84%D9%8E%D9%91%D9%85%D9%8E.html"}
+ }},
+ {"root":["ر","د","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to support","to support, prop, shore up"],"masdar":"رَدْء","trans":true,"en":{"past":"supported","pp":"supported","pres3":"supports","ing":"supporting"}},
+   "V":{"meanings":["to become bad","to become bad, be spoiled"],"trans":false,"en":{"past":"became bad","pres3":"becomes bad","ing":"becoming bad"}}
+ }},
+ {"root":["ل","ء","م"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to dress","to dress, bandage","to repair, mend","to solder, weld"],"masdar":"لَأْم","trans":true,"en":{"past":"dressed","pp":"dressed","pres3":"dresses","ing":"dressing"}},
+   "III":{"meanings":["to agree","to suit, fit","to be adequate, appropriate, be suitable, fit, proper, convenient, favorable, propitious","to be adapted, be in harmony, match","to agree, be wholesome","to bring about a reconciliation, make peace, reconcile","to make consistent or congruous, reconcile, harmonize, bring into harmony"],"trans":true,"en":{"past":"agreed","pres3":"agrees","ing":"agreeing"}},
+   "IV":{"meanings":["to act ignobly","to act ignobly, behave shabbily"],"trans":false,"en":{"past":"acted ignobly","pres3":"acts ignobly","ing":"acting ignobly"}},
+   "VI":{"meanings":["to be mended","to be mended, be repaired, be corrected","to go well","to act meanly"],"trans":false},
+   "VIII":{"meanings":["to be mended","to be mended, be repaired, be corrected","to be joined, be connected, be patched up, be soldered, be welded","to match, fit together, harmonize, be in harmony, agree, go together, be congruous, conformable, consistent","to be tuned or geared to each other","to unite, combine","to cohere, stick together","to heal, close (wound)","to gather, assemble, convene (persons)","to meet (committee, congress, council, etc.)"],"trans":false}
+ }},
+ {"root":["ء","ج","ل"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to hesitate","to hesitate, tarry, linger"],"masdar":"أَجَل","trans":false,"en":{"past":"hesitated","pres3":"hesitates","ing":"hesitating"}},
+   "II":{"meanings":["to delay","to delay, postpone, put off, defer, adjourn"],"trans":true,"en":{"past":"delayed","pp":"delayed","pres3":"delays","ing":"delaying"}},
+   "V":{"meanings":["to be postponed","to be postponed, be deferred, be adjourned"],"trans":false},
+   "X":{"meanings":["to request postponement","to seek to delay"],"trans":true,"en":{"past":"requested postponement","pp":"requested postponement","pres3":"requests postponement","ing":"requesting postponement"}}
+ }},
+ {"root":["ه","ر","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to tear","to tear, lacerate","to wear out, wear off","to affect strongly, beset grievously, try, wear out, harm, hurt","to irritate","to be hitingly cold (wind)"],"masdar":"هَرْء","trans":true,"en":{"past":"tore","pp":"torn","pres3":"tears","ing":"tearing"}},
+   "II":{"meanings":["to cook too much","to cook too much, overdo"],"trans":true,"en":{"past":"cooked too much","pp":"cooked too much","pres3":"cooks too much","ing":"cooking too much"}},
+   "IV":{"meanings":["to cook too much","to cook too much, overdo"],"trans":true,"en":{"past":"cooked too much","pp":"cooked too much","pres3":"cooks too much","ing":"cooking too much"}},
+   "V":{"meanings":["to be overdone (meat)","to be torn, lacerated"],"trans":false},
+   "VIII":{"meanings":["to be torn","to be torn, lacerated, mangled, torn to pieces","to be worn out, shabby"],"trans":false}
+ }},
+ {"root":["ب","ء","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to dig a well"],"masdar":"بَأْر","trans":true,"en":{"past":"dug a well","pp":"dug a well","pres3":"digs a well","ing":"digging a well"}}
+ }},
+ {"root":["ء","ن","ف"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to disdain","to disdain, scorn","to reject haughtily"],"masdar":"أَنَف","trans":true,"en":{"past":"disdained","pp":"disdained","pres3":"disdains","ing":"disdaining"}},
+   "X":{"meanings":["to resume","to resume, renew, recommence","to appeal"],"trans":true,"en":{"past":"resumed","pp":"resumed","pres3":"resumes","ing":"resuming"}}
+ }},
+ {"root":["ء","س","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to bind","to bind, fetter, shackle, chain","to capture, take prisoner","to captivate, fascinate, hold spellbound, absorb, arrest"],"masdar":"أَسْر","trans":true,"en":{"past":"bound","pp":"bound","pres3":"binds","ing":"binding"}},
+   "X":{"meanings":["to surrender","to surrender, give someone up as prisoner"],"trans":false,"en":{"past":"surrendered","pres3":"surrenders","ing":"surrendering"}}
+ }},
+ {"root":["ز","ء","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to roar","to roar, bellow"],"masdar":"زَئِير","trans":false,"en":{"past":"roared","pres3":"roars","ing":"roaring"}}
+ }},
+ {"root":["ء","ز","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to surround"],"masdar":"أَزْر","trans":true,"en":{"past":"surrounded","pp":"surrounded","pres3":"surrounds","ing":"surrounding"}},
+   "II":{"meanings":["to clothe","to cover, wrap up","to strengthen, brace"],"trans":true,"en":{"past":"clothed","pp":"clothed","pres3":"clothes","ing":"clothing"}},
+   "III":{"meanings":["to help","to support, back up, strengthen"],"trans":true,"en":{"past":"helped","pp":"helped","pres3":"helps","ing":"helping"}},
+   "V":{"meanings":["to help","to support, back up, strengthen","to put on an izār (loincloth), wrap someone in an izār"],"trans":true,"en":{"past":"helped","pp":"helped","pres3":"helps","ing":"helping"}},
+   "VI":{"meanings":["to help each other","to rally, unite, join forces"],"trans":false,"en":{"past":"helped each other","pres3":"helps each other","ing":"helping each other"}},
+   "VIII":{"meanings":["to put on an izār (loincloth)","to put on an izār (loincloth), wrap someone in an izār"],"trans":true,"en":{"past":"put on an izār","pres3":"puts on an izār","ing":"putting on an izār"}}
+ }},
+ {"root":["ف","ج","ء"],"type":"mahmuz","forms":{
+   "III":{"meanings":["to come suddenly","to come suddenly, descend unexpectedly, confront suddenly or unexpectedly, take by surprise, surprise, attack, assail"],"trans":true,"en":{"past":"came suddenly","pres3":"comes suddenly","ing":"coming suddenly"}}
+ }},
+ {"root":["ء","ث","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"au","meanings":["to transmit","to transmit, pass along, report, relate"],"masdar":"أَثْر","trans":true,"en":{"past":"transmitted","pp":"transmitted","pres3":"transmits","ing":"transmitting"}},
+   "II":{"meanings":["to affect","to affect, influence, act, produce an effect, make an impression, have influence","to induce"],"trans":false,"en":{"past":"affected","pp":"affected","pres3":"affects","ing":"affecting"}},
+   "IV":{"meanings":["to prefer","to prefer, like more","to have a predilection, a liking, like, be fond","to choose, deem wise or advisable","to adore"],"trans":true,"en":{"past":"preferred","pp":"preferred","pres3":"prefers","ing":"preferring"}},
+   "V":{"meanings":["to be impressed","to be impressed, be influenced","to let oneself be impressed, be impressible","to be moved, be touched","to be excited, be stimulated","to be affected","to be induced","to follow in someone’s tracks, follow someone’s example, emulate","to pursue, follow up","to perceive, feel"],"trans":true},
+   "X":{"meanings":["to claim a monopoly","to possess alone, with the exclusion of others, monopolize","to appropriate, take exclusive possession","to preoccupy, engross"],"trans":true,"en":{"past":"claimed a monopoly","pres3":"claims a monopoly","ing":"claiming a monopoly"}}
+ }},
+ {"root":["ف","ق","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to knock out","to knock out, gouge out","to lance, open"],"masdar":"فَقْء","trans":true,"en":{"past":"knocked out","pp":"knocked out","pres3":"knocks out","ing":"knocking out"}},
+   "V":{"meanings":["to burst","to burst, explode, pop"],"trans":false,"en":{"past":"burst","pres3":"bursts","ing":"bursting"}}
+ }},
+ {"root":["ء","ث","م"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to sin","to sin, err, slip"],"masdar":"إِثْم","trans":false,"en":{"past":"sinned","pres3":"sins","ing":"sinning"}},
+   "V":{"meanings":["to eschew sin","to eschew sin, shun evil","to restrain someone, hold back"],"trans":false,"en":{"past":"eschewed sin","pres3":"eschews sin","ing":"eschewing sin"}}
+ }},
+ {"root":["ء","ب","ه"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to pay attention","to pay attention, heed, take notice"],"masdar":"أَبْه","trans":false,"en":{"past":"paid attention","pres3":"pays attention","ing":"paying attention"}},
+   "V":{"meanings":["to display proud","to display proud, haughty manners","to turn away, keep one's distance, remain aloof, look down, think oneself far above"],"trans":false,"en":{"past":"displayed proud","pres3":"displays proud","ing":"displaying proud"}}
+ }},
+ {"root":["ب","ط","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"uu","meanings":["to be slow","to be slow-going, slow-footed, slow-paced","to tarry, linger, wait, hesitate"],"masdar":"بُطْء","trans":false},
+   "II":{"meanings":["to retard","to retard, slow down, delay, hold up"],"trans":true,"en":{"past":"retarded","pp":"retarded","pres3":"retards","ing":"retarding"}},
+   "IV":{"meanings":["to slow down","to slow down, decelerate, retard, delay, hold up","to be slow, go or drive slowly, slow down","to be late, keep someone waiting"],"trans":true,"en":{"past":"slowed down","pp":"slowed down","pres3":"slows down","ing":"slowing down"}},
+   "V":{"meanings":["to be slow","to be slow, tardy"],"trans":false},
+   "VI":{"meanings":["to be slow","to be slow, leisurely, unhurried","to go, drive, act or proceed slowly, leisurely","to be slow-going, slow-footed, slow-paced","to slow down"],"trans":false},
+   "X":{"meanings":["to find slow","to have to wait a long time, be kept waiting"],"trans":true,"en":{"past":"found slow","pp":"found slow","pres3":"finds slow","ing":"finding slow"}}
+ }},
+ {"root":["ر","ء","ف"],"type":"mahmuz","forms":{
+   "V":{"meanings":["to show mercy","to show mercy, have pity, be kind, gracious, merciful"],"trans":false,"en":{"past":"showed mercy","pres3":"shows mercy","ing":"showing mercy"}}
+ }},
+ {"root":["ء","ر","خ"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to date","to write the history of something"],"trans":true,"en":{"past":"dated","pp":"dated","pres3":"dates","ing":"dating"}}
+ }},
+ {"root":["ث","ء","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to avenge the blood of","to avenge the blood of, take blood revenge, take vengeance, avenge oneself"],"masdar":"ثَأْر","trans":true,"en":{"past":"avenged the blood of","pp":"avenged the blood of","pres3":"avenges the blood of","ing":"avenging the blood of"}},
+   "IV":{"meanings":["to get one’s revenge","to get one’s revenge, be avenged"],"trans":false,"en":{"past":"got one’s revenge","pres3":"gets one’s revenge","ing":"getting one’s revenge"}},
+   "VIII":{"meanings":["to get one’s revenge","to get one’s revenge, be avenged"],"trans":false,"en":{"past":"got one’s revenge","pres3":"gets one’s revenge","ing":"getting one’s revenge"}}
+ }},
+ {"root":["خ","ب","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to bide","to bide, conceal"],"masdar":"خَبْء","trans":true},
+   "II":{"meanings":["to bide","to bide, conceal"],"trans":true},
+   "V":{"meanings":["to hide","to hide, conceal oneself","to be hidden, be concealed"],"trans":false,"en":{"past":"hid","pres3":"hides","ing":"hiding"}},
+   "VIII":{"meanings":["to hide","to hide, conceal oneself","to disappear","to be hidden, be concealed"],"trans":false,"en":{"past":"hid","pres3":"hides","ing":"hiding"}}
+ }},
+ {"root":["ء","س","د"],"type":"mahmuz","forms":{
+   "X":{"meanings":["to display the courage of a lion"],"trans":false,"en":{"past":"displayed the courage of a lion","pres3":"displays the courage of a lion","ing":"displaying the courage of a lion"}}
+ }},
+ {"root":["ص","ب","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to grow (tooth, nail)","to grow (tooth, nail), sprout (plant)"],"masdar":"صُبُوء","trans":false,"en":{"past":"grew","pres3":"grows","ing":"growing"}}
+ }},
+ {"root":["ء","ر","س"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to till the land"],"masdar":"أَرْس","trans":true,"en":{"past":"tilled the land","pp":"tilled the land","pres3":"tills the land","ing":"tilling the land"}}
+ }},
+ {"root":["د","ف","ء"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to warm","to warm, heat"],"trans":true,"en":{"past":"warmed","pp":"warmed","pres3":"warms","ing":"warming"}},
+   "IV":{"meanings":["to warm","to warm, heat"],"trans":true,"en":{"past":"warmed","pp":"warmed","pres3":"warms","ing":"warming"}},
+   "V":{"meanings":["to warm"],"trans":false,"en":{"past":"warmed","pres3":"warms","ing":"warming"}},
+   "VIII":{"meanings":["to warm"],"trans":false,"en":{"past":"warmed","pres3":"warms","ing":"warming"}},
+   "X":{"meanings":["to warm"],"trans":false,"en":{"past":"warmed","pres3":"warms","ing":"warming"}}
+ }},
+ {"root":["ء","ث","ل"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to consolidate","to consolidate, strengthen"],"masdar":"أَثْل","trans":true,"en":{"past":"consolidated","pp":"consolidated","pres3":"consolidates","ing":"consolidating"}},
+   "II":{"meanings":["to become rich"],"trans":false,"en":{"past":"became rich","pres3":"becomes rich","ing":"becoming rich"}},
+   "V":{"meanings":["to be consolidated","to be consolidated, be strengthened","to become rich"],"trans":false}
+ }},
+ {"root":["ن","ت","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to swell","to bulge, bulge out","to protrude, project, jut out, stand out, be prominent, protuberant, embossed, in relief"],"masdar":"نُتُوء","trans":false,"en":{"past":"swelled","pres3":"swells","ing":"swelling"}}
+ }},
+ {"root":["ض","ء","ل"],"type":"mahmuz","forms":{
+   "I":{"bab":"uu","meanings":["to be small","to be small, tiny, little, scanty, meager, slight, sparse, feeble, faint, thin","to diminish, dwindle, wane, decline, shrink, decrease"],"masdar":"ضَآلَة","trans":false}
+ }},
+ {"root":["س","ء","م"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to be weary","to be weary, tired, be bored, fed up","to dislike, detest, loathe, have an aversion"],"masdar":"سَأْم","trans":false},
+   "IV":{"meanings":["to cause or arouse weariness or boredom","to cause or arouse weariness or boredom, weary, bore"],"trans":true,"en":{"past":"caused or aroused weariness or boredom","pp":"caused or aroused weariness or boredom","pres3":"causes or arouses weariness or boredom","ing":"causing or arousing weariness or boredom"}}
+ }},
+ {"root":["ر","ء","ب"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to mend","to mend, repair, patch up","to rectify, put in order, set right"],"masdar":"رَأْب","trans":true,"en":{"past":"mended","pp":"mended","pres3":"mends","ing":"mending"}}
+ }},
+ {"root":["ح","م","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to clean out","to clean out, dredge"],"masdar":"حَمْء","trans":true,"en":{"past":"cleaned out","pp":"cleaned out","pres3":"cleans out","ing":"cleaning out"}}
+ }},
+ {"root":["ل","ك","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to strike","to strike, hit"],"masdar":"لَكْء","trans":true,"en":{"past":"struck","pp":"struck","pres3":"strikes","ing":"striking"}},
+   "V":{"meanings":["to be tardy","to be tardy, dilatory, slow, to dawdle, tarry, hesitate","to loiter, loaf, hang about"],"trans":false}
+ }},
+ {"root":["خ","ذ","ء"],"type":"mahmuz","forms":{
+   "X":{"meanings":["to submit","to submit, subject oneself"],"trans":false,"en":{"past":"submitted","pres3":"submits","ing":"submitting"}}
+ }},
+ {"root":["خ","س","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to chase away"],"masdar":"خَسْء","trans":true,"en":{"past":"chased away","pp":"chased away","pres3":"chases away","ing":"chasing away"}}
+ }},
+ {"root":["ج","ش","ء"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to belch","to belch, burp"],"trans":false,"en":{"past":"belched","pres3":"belches","ing":"belching"}},
+   "V":{"meanings":["to belch","to belch, burp"],"trans":false,"en":{"past":"belched","pres3":"belches","ing":"belching"}}
+ }},
+ {"root":["ب","س","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to treat amicably","to be intimate, be on familiar terms"],"masdar":"بَسْء","trans":false,"en":{"past":"treated amicably","pres3":"treats amicably","ing":"treating amicably"}}
+ }},
+ {"root":["ذ","ء","ب"],"type":"mahmuz","forms":{
+   "X":{"meanings":["to be wolflike","to be wolflike, be fierce or cruel like a wolf"],"trans":false}
+ }},
+ {"root":["ء","ش","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"au","meanings":["to sow"],"masdar":"أَشْر","trans":true,"en":{"past":"sowed","pp":"sown","pres3":"sows","ing":"sowing"}},
+   "II":{"meanings":["to mark","to mark, indicate, state, enter, record","to grant a visa","to provide with a visa"],"trans":true,"en":{"past":"marked","pp":"marked","pres3":"marks","ing":"marking"}}
+ }},
+ {"root":["ر","ء","م"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to repair","to repair, mend"],"masdar":"رَأْم","trans":true,"en":{"past":"repaired","pp":"repaired","pres3":"repairs","ing":"repairing"}}
+ }},
+ {"root":["ل","ء","ك"],"type":"mahmuz","forms":{
+   "IV":{"meanings":["to send as a messenger"],"trans":true,"en":{"past":"sent as a messenger","pp":"sent as a messenger","pres3":"sends as a messenger","ing":"sending as a messenger"}}
+ }},
+ {"root":["ء","ص","ل"],"type":"mahmuz","forms":{
+   "I":{"bab":"uu","meanings":["to be or become firmly rooted","to be firmly established","to be of noble origin"],"masdar":"أَصَالَة","trans":false},
+   "II":{"meanings":["to found","to found, give something a firm foundation, establish the foundation or origin of"],"trans":true,"en":{"past":"founded","pp":"founded","pres3":"founds","ing":"founding"}},
+   "V":{"meanings":["to be or become firmly rooted","to be or become firmly rooted, deep-rooted, ingrained","to take root, be or become firmly established","to derive one's origin"],"trans":false},
+   "X":{"meanings":["to uproot","to uproot, root out, extirpate, exterminate, annihilate","to remove"],"trans":true,"en":{"past":"uprooted","pp":"uprooted","pres3":"uproots","ing":"uprooting"}}
+ }},
+ {"root":["ك","ف","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to turn around","to turn around, turn over, reverse, invert","to turn away, turn aside, turn back"],"masdar":"كَفْء","trans":true,"en":{"past":"turned around","pp":"turned around","pres3":"turns around","ing":"turning around"}},
+   "III":{"meanings":["to reward","to requite, return, repay, recompense","to compensate, make up","to be similar, equal, equal, be commensurate","to measure up, come up, compare favorably"],"trans":true,"en":{"past":"rewarded","pp":"rewarded","pres3":"rewards","ing":"rewarding"}},
+   "IV":{"meanings":["to turn over","to turn over, reverse, invert"],"trans":true,"en":{"past":"turned over","pp":"turned over","pres3":"turns over","ing":"turning over"}},
+   "VI":{"meanings":["to be equal","to be equal, be on a par","to (counter)balance each other, be perfectly matched"],"trans":false},
+   "VII":{"meanings":["to be turned away","to be turned away, be turned aside","to be changed, be altered","to recede, change, fade (color)","to turn back, withdraw, retreat, fall back, give way","to be inverted, be reversed, be turned around or over","to fall down. tumble, topple"],"trans":false}
+ }},
+ {"root":["ف","ء","ت"],"type":"mahmuz","forms":{
+   "VIII":{"meanings":["to tell lies","to take violent measures","to violate"],"trans":false,"en":{"past":"told lies","pres3":"tells lies","ing":"telling lies"}}
+ }},
+ {"root":["ء","ن","س"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to be companionable","to be companionable, sociable, nice, friendly, genial"],"masdar":"أُنْس","trans":false},
+   "II":{"meanings":["to put at ease","to tame"],"trans":true,"en":{"past":"put at ease","pp":"put at ease","pres3":"puts at ease","ing":"putting at ease"}},
+   "III":{"meanings":["to be friendly","to be friendly, nice","to entertain, amuse"],"trans":true},
+   "IV":{"meanings":["to keep someone company","to entertain, delight, amuse","to perceive, discern, make out","to sense","to find, see, notice, observe, e. g."],"trans":true,"en":{"past":"kept someone company","pp":"kept someone company","pres3":"keeps someone company","ing":"keeping someone company"}},
+   "V":{"meanings":["to become incarnate (son of God)"],"trans":false,"en":{"past":"became incarnate","pres3":"becomes incarnate","ing":"becoming incarnate"}},
+   "X":{"meanings":["to be sociable","to be sociable, companionable","to get on familiar terms, become intimate","to become tame","to be friendly, nice, kind","to accommodate oneself, accustom oneself, settle down","to be familiar, familiarize oneself, acquaint oneself","to inform oneself, gather information","to take into consideration, take into account, bring into play, draw upon something","to listen, heed"],"trans":true}
+ }},
+ {"root":["ء","ك","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to plow","to plow, till, cultivate"],"masdar":"أَكْر","trans":true,"en":{"past":"plowed","pp":"plowed","pres3":"plows","ing":"plowing"}}
+ }},
+ {"root":["ء","ب","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to prick","to prick, sting"],"masdar":"أَبْر","trans":true,"en":{"past":"pricked","pp":"pricked","pres3":"pricks","ing":"pricking"}},
+   "II":{"meanings":["to pollinate"],"trans":true,"en":{"past":"pollinated","pp":"pollinated","pres3":"pollinates","ing":"pollinating"}}
+ }},
+ {"root":["ء","ح","ن"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to bate"],"masdar":"أَحَن","trans":false,"en":{"past":"bated","pres3":"bates","ing":"bating"}}
+ }},
+ {"root":["خ","ط","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to be mistaken","to commit an error, make a mistake","to sin"],"masdar":"خَطَأ","trans":false},
+   "II":{"meanings":["to charge with an offense","to charge with an offense, incriminate, declare guilty","to accuse of an error or mistake","to fine"],"trans":true,"en":{"past":"charged with an offense","pp":"charged with an offense","pres3":"charges with an offense","ing":"charging with an offense"}},
+   "IV":{"meanings":["to be mistaken","to be mistaken, to err, commit an error, be at fault","to be wrong","to make a mistake","to miss","to escape"],"trans":true}
+ }},
+ {"root":["ء","ر","ج"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to be fragrant"],"masdar":"أَرَج","trans":false}
+ }},
+ {"root":["ء","م","ل"],"type":"mahmuz","forms":{
+   "I":{"bab":"au","meanings":["to hope","to hope, entertain hopes"],"masdar":"أَمَل","trans":true,"en":{"past":"hoped","pp":"hoped","pres3":"hopes","ing":"hoping"}},
+   "II":{"meanings":["to hope","to expect","to raise hope., hold out hope., give reason to hope or expect"],"trans":true,"en":{"past":"hoped","pp":"hoped","pres3":"hopes","ing":"hoping"}},
+   "V":{"meanings":["to look attentively","to look attentively, regard, contemplate","to meditate","to consider, think over, ponder, reflect"],"trans":false,"en":{"past":"looked attentively","pres3":"looks attentively","ing":"looking attentively"}}
+ }},
+ {"root":["ر","ف","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to mend","to mend, repair, patch, sew up, fine-draw, darn","to drag on shore"],"masdar":"رَفْء","trans":true,"en":{"past":"mended","pp":"mended","pres3":"mends","ing":"mending"}}
+ }},
+ {"root":["ن","ك","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to scrape the scab (off a wound)"],"masdar":"نَكْء","trans":true,"en":{"past":"scraped the scab","pp":"scraped the scab","pres3":"scrapes the scab","ing":"scraping the scab"}}
+ }},
+ {"root":["ء","ك","د"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to assure","to give assurance","to confirm"],"trans":true,"en":{"past":"assured","pp":"assured","pres3":"assures","ing":"assuring"}},
+   "V":{"meanings":["to be or become convinced","to be or become convinced, convince oneself","to reassure oneself, make sure","to be sure","to be urgent, imperative, requisite"],"trans":false}
+ }},
+ {"root":["ء","س","ن"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to become brackish (water)"],"masdar":"أَسْن","trans":false,"en":{"past":"became brackish","pres3":"becomes brackish","ing":"becoming brackish"}}
+ }},
+ {"root":["ء","ر","ب"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to be skillful","to be skillful, proficient"],"masdar":"أَرَب","trans":false},
+   "III":{"meanings":["to try to outwit"],"trans":true,"en":{"past":"tried to outwit","pres3":"tries to outwit","ing":"trying to outwit"}}
+ }},
+ {"root":["س","ل","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to clarify"],"masdar":"سَلْء","trans":true,"en":{"past":"clarified","pp":"clarified","pres3":"clarifies","ing":"clarifying"}}
+ }},
+ {"root":["ز","ء","ط"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to clamor","to clamor, be vociferous"],"masdar":"زِئَاط","trans":false,"en":{"past":"clamored","pres3":"clamors","ing":"clamoring"}}
+ }},
+ {"root":["ه","ز","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to scoff","to scoff, jeer, sneer, laugh, make fun, deride, ridicule, mock"],"masdar":"هَزْء","trans":false,"en":{"past":"scoffed","pres3":"scoffs","ing":"scoffing"}},
+   "V":{"meanings":["to deride","to deride, mock"],"trans":false,"en":{"past":"derided","pres3":"derides","ing":"deriding"}},
+   "X":{"meanings":["to deride","to deride, mock"],"trans":false,"en":{"past":"derided","pres3":"derides","ing":"deriding"}}
+ }},
+ {"root":["ف","ث","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to quench","to quench, still"],"masdar":"فَثْء","trans":true,"en":{"past":"quenched","pp":"quenched","pres3":"quenches","ing":"quenching"}}
+ }},
+ {"root":["ر","ج","ء"],"type":"mahmuz","forms":{
+   "IV":{"meanings":["to postpone","to postpone, adjourn, defer, put off"],"trans":true,"en":{"past":"postponed","pp":"postponed","pres3":"postpones","ing":"postponing"}}
+ }},
+ {"root":["ء","ز","ق"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to be narrow"],"masdar":"أَزْق","trans":false}
+ }},
+ {"root":["ء","ط","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to bend","to bend, curve"],"masdar":"أَطْر","trans":true,"en":{"past":"bent","pp":"bent","pres3":"bends","ing":"bending"}},
+   "II":{"meanings":["to bend","to bend, curve"],"trans":true,"en":{"past":"bent","pp":"bent","pres3":"bends","ing":"bending"}}
+ }},
+ {"root":["ء","ه","ب"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to prepare","to prepare, make ready, equip"],"trans":true,"en":{"past":"prepared","pp":"prepared","pres3":"prepares","ing":"preparing"}},
+   "V":{"meanings":["to be ready","to be ready, be prepared","to prepare oneself, get ready","to equip someone, be equipped"],"trans":false}
+ }},
+ {"root":["ء","ل","ب"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to incite"],"trans":true,"en":{"past":"incited","pp":"incited","pres3":"incites","ing":"inciting"}},
+   "V":{"meanings":["to rally","to rally, band together, plot, conspire"],"trans":false,"en":{"past":"rallied","pres3":"rallies","ing":"rallying"}}
+ }},
+ {"root":["ء","خ","ر"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to delay","to delay, put off, defer, postpone, adjourn","to hinder, impede, obstruct, hold up, slow down, retard","to draw out, delay","to put back, shelve","to set back","to suspend, discharge, dismiss, remove"],"trans":true,"en":{"past":"delayed","pp":"delayed","pres3":"delays","ing":"delaying"}},
+   "V":{"meanings":["to be late","to be delayed, fall or lag behind, tarry, linger, hesitate","to default, be behindhand, be in arrears, be behind","to hesitate","to be suspended (from service), be discharged, be dismissed"],"trans":false}
+ }},
+ {"root":["د","ر","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to reject","to avert, ward off"],"masdar":"دَرْء","trans":true,"en":{"past":"rejected","pp":"rejected","pres3":"rejects","ing":"rejecting"}},
+   "VI":{"meanings":["to contend"],"trans":false,"en":{"past":"contended","pres3":"contends","ing":"contending"}}
+ }},
+ {"root":["ء","ص","د"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to close","to close, shut (a door, etc.)"],"trans":true,"en":{"past":"closed","pp":"closed","pres3":"closes","ing":"closing"}}
+ }},
+ {"root":["ء","ب","د"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to stay","to stay, linger"],"masdar":"أُبُود","trans":false,"en":{"past":"stayed","pres3":"stays","ing":"staying"}},
+   "II":{"meanings":["to make lasting or permanent","to make lasting or permanent, perpetuate, eternize"],"trans":true,"en":{"past":"made lasting or permanent","pp":"made lasting or permanent","pres3":"makes lasting or permanent","ing":"making lasting or permanent"}},
+   "V":{"meanings":["to be perpetuated","to be perpetuated, become lasting or permanent","to return to a state of wildness"],"trans":false}
+ }},
+ {"root":["ج","ر","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"uu","meanings":["to dare","to dare, venture, risk, hazard, take the risk, have the courage"],"masdar":"جُرْأَة","trans":false,"en":{"past":"dared","pres3":"dares","ing":"daring"}},
+   "II":{"meanings":["to encourage"],"trans":true,"en":{"past":"encouraged","pp":"encouraged","pres3":"encourages","ing":"encouraging"}},
+   "V":{"meanings":["to dare","to dare, venture, risk. hazard"],"trans":false,"en":{"past":"dared","pres3":"dares","ing":"daring"}},
+   "VIII":{"meanings":["to be venturesome","to be venturesome, be daring","to become bold, make bold","to venture, have the audacity"],"trans":false}
+ }},
+ {"root":["ء","ب","ط"],"type":"mahmuz","forms":{
+   "V":{"meanings":["to take or carry under one's arm","to put one's arm, hold in one's arm"],"trans":true,"en":{"past":"took or carried under one’s arm","pp":"taken or carried under one’s arm","pres3":"takes or carries under one’s arm","ing":"taking or carrying under one’s arm"}}
+ }},
+ {"root":["ء","ن","ق"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to be neat","to be neat, trim, smart, spruce, comely, pretty","to be happy, be delighted"],"masdar":"أَنَق","trans":false},
+   "IV":{"meanings":["to please"],"trans":true,"en":{"past":"pleased","pp":"pleased","pres3":"pleases","ing":"pleasing"}},
+   "V":{"meanings":["to apply oneself eagerly and meticulously","to be meticulous, fastidious, finical","to be chic, elegant"],"trans":false,"en":{"past":"applied oneself eagerly and meticulously","pres3":"applies oneself eagerly and meticulously","ing":"applying oneself eagerly and meticulously"}}
+ }},
+ {"root":["ء","ر","ث"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to sow dissension"],"trans":false,"en":{"past":"sowed dissension","pres3":"sows dissension","ing":"sowing dissension"}}
+ }},
+ {"root":["ن","ء","م"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to sound","to sound, resound, ring out","to groan, moan"],"masdar":"نَأْم","trans":false,"en":{"past":"sounded","pres3":"sounds","ing":"sounding"}}
+ }},
+ {"root":["ء","ف","ل"],"type":"mahmuz","forms":{
+   "I":{"bab":"au","meanings":["to go down","to go down, set (stars)"],"masdar":"أُفُول","trans":false,"en":{"past":"went down","pres3":"goes down","ing":"going down"}}
+ }},
+ {"root":["ع","ب","ء"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to prepare","to prepare, arrange","to array, set up","to mobilize, call up","to fill, pack","to load, charge","to draw off, decant, bottle"],"trans":true,"en":{"past":"prepared","pp":"prepared","pres3":"prepares","ing":"preparing"}}
+ }},
+ {"root":["م","ء","ق"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to sob"],"masdar":"مَأَق","trans":false,"en":{"past":"sobbed","pres3":"sobs","ing":"sobbing"}}
+ }},
+ {"root":["ك","ء","د"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to be sad","to be sad, distressed, worried"],"trans":false}
+ }},
+ {"root":["ء","ز","ب"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to flow","to flow, run (water)"],"masdar":"أَزْب","trans":false,"en":{"past":"flowed","pres3":"flows","ing":"flowing"}}
+ }},
+ {"root":["ء","ب","ق"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to escape","to escape, run away (a slave from his master)"],"masdar":"إِبَاق","trans":false,"en":{"past":"escaped","pres3":"escapes","ing":"escaping"}}
+ }},
+ {"root":["ث","ء","ب"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to yawn"],"masdar":"ثَأْب","trans":false,"en":{"past":"yawned","pres3":"yawns","ing":"yawning"}},
+   "VI":{"meanings":["to yawn"],"trans":false,"en":{"past":"yawned","pres3":"yawns","ing":"yawning"}}
+ }},
+ {"root":["ظ","م","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to thirst","to thirst, be thirsty"],"masdar":"ظَمَأ","trans":false,"en":{"past":"thirsted","pres3":"thirsts","ing":"thirsting"}},
+   "II":{"meanings":["to make thirst"],"trans":true,"en":{"past":"made thirst","pp":"made to thirst","pres3":"makes thirst","ing":"making thirst"}}
+ }},
+ {"root":["ء","ل","ف"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to be acquainted","to be acquainted, familiar, conversant","to be on intimate terms","to be or get accustomed, used, habituated","to like, be fond of","to become tame"],"masdar":"أَلْف","trans":true},
+   "II":{"meanings":["to accustom","to accustom, habituate","to tame, domesticate","to form","to unite, join, combine, put together","to compile, compose, write"],"trans":true,"en":{"past":"accustomed","pp":"accustomed","pres3":"accustoms","ing":"accustoming"}},
+   "V":{"meanings":["to be composed","to be composed, be made up, consist","to be united, be combined"],"trans":false},
+   "VI":{"meanings":["to be attuned to each other","to be attuned to each other, be in tune, be in harmony","to harmonize"],"trans":false},
+   "VIII":{"meanings":["to be united","to be united, be linked, be connected","to be on familiar, intimate terms","to form a. coalition","to fit, suit, go well, agree, harmonize","to be well-ordered, neat, tidy"],"trans":false},
+   "X":{"meanings":["to seek the intimacy","to seek the intimacy, court the friendship"],"trans":true,"en":{"past":"sought the intimacy","pp":"sought the intimacy","pres3":"seeks the intimacy","ing":"seeking the intimacy"}}
+ }},
+ {"root":["ج","ء","ش"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to be agitated","to be agitated, be convulsed (with pain or fright)"],"masdar":"جَأْش","trans":false}
+ }},
+ {"root":["ء","ل","ق"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to shine","to shine, radiate, flash, glitter, glisten, sparkle"],"masdar":"أَلْق","trans":false,"en":{"past":"shone","pres3":"shines","ing":"shining"}},
+   "V":{"meanings":["to shine","to shine, radiate, flash, glitter, glisten"],"trans":false,"en":{"past":"shone","pres3":"shines","ing":"shining"}},
+   "VIII":{"meanings":["to shine","to shine, radiate, flash, glitter, glisten"],"trans":false,"en":{"past":"shone","pres3":"shines","ing":"shining"}}
+ }},
+ {"root":["ء","ن","ب"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to blame","to blame, censure, reprehend, upbraid"],"trans":true,"en":{"past":"blamed","pp":"blamed","pres3":"blames","ing":"blaming"}}
+ }},
+ {"root":["ر","ق","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to cease to flow (tears)"],"masdar":"رُقُوء","trans":false,"en":{"past":"ceased to flow","pres3":"ceases to flow","ing":"ceasing to flow"}}
+ }},
+ {"root":["ء","د","م"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to take some additional food","to take some additional food, enrich with some extra food or condiment"],"masdar":"أَدْم","trans":true,"en":{"past":"took some additional food","pp":"taken some additional food","pres3":"takes some additional food","ing":"taking some additional food"}}
+ }},
+ {"root":["د","ء","ب"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to persist","to persist, persevere, be indefatigable, untiring, tireless","to go in for something, apply oneself, devote oneself, practice eagerly"],"masdar":"دَأْب","trans":false,"en":{"past":"persisted","pres3":"persists","ing":"persisting"}}
+ }},
+ {"root":["ك","ء","ب"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to be dejected","to be dejected, dispirited, downcast, sad, be worried"],"masdar":"كَآبَة","trans":false},
+   "IV":{"meanings":["to sadden","to sadden, aggrieve, distress, worry","to depress, dishearten, discourage"],"trans":true,"en":{"past":"saddened","pp":"saddened","pres3":"saddens","ing":"saddening"}},
+   "VIII":{"meanings":["to be dejected","to be dejected, dispirited, downcast, sad, be worried","to be gloomy"],"trans":false}
+ }},
+ {"root":["ر","ب","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to hold in esteem","to hold in esteem, esteem highly"],"trans":true,"en":{"past":"held in esteem","pp":"held in esteem","pres3":"holds in esteem","ing":"holding in esteem"}}
+ }},
+ {"root":["ه","د","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to be calm","to be calm, still, quiet, tranquil","to become calm, calm down","to subside, abate, let up, die down (storm, etc.)","to stop, halt, linger, rest, remain, stay","to stop, cease"],"masdar":"هُدُوء","trans":false},
+   "II":{"meanings":["to calm","to calm, quiet, pacify, tranquilize, appease, soothe, placate, temper, assuage, allay","to slow down, drive slowly"],"trans":true,"en":{"past":"calmed","pp":"calmed","pres3":"calms","ing":"calming"}},
+   "IV":{"meanings":["to calm","to calm, quiet, pacify, tranquilize, appease, soothe, placate, temper, assuage, allay","to slow down, drive slowly"],"trans":true,"en":{"past":"calmed","pp":"calmed","pres3":"calms","ing":"calming"}}
+ }},
+ {"root":["ط","ر","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to descend","to descend, break in, come, overtake, befall, happen unexpectedly","to occur"],"masdar":"طُرُوء","trans":false,"en":{"past":"descended","pres3":"descends","ing":"descending"}},
+   "IV":{"meanings":["to praise","to praise, laud, extol"],"trans":true,"en":{"past":"praised","pp":"praised","pres3":"praises","ing":"praising"}}
+ }},
+ {"root":["ء","ر","م"],"type":"mahmuz","forms":{
+   "I":{"bab":"ai","meanings":["to bite"],"trans":true,"en":{"past":"bit","pp":"bitten","pres3":"bites","ing":"biting"}}
+ }},
+ {"root":["ء","د","ب"],"type":"mahmuz","forms":{
+   "I":{"bab":"uu","meanings":["to be well-bred","to be well-bred, well- mannered, cultured, urbane, have refined tastes"],"masdar":"أَدَب","trans":false},
+   "II":{"meanings":["to refine","to refine, educate","to discipline, punish, chastise"],"trans":true,"en":{"past":"refined","pp":"refined","pres3":"refines","ing":"refining"}},
+   "IV":{"meanings":["to invite as a guest"],"trans":true,"en":{"past":"invited as a guest","pp":"invited as a guest","pres3":"invites as a guest","ing":"inviting as a guest"}},
+   "V":{"meanings":["to receive a fine education","to be well-bred, well- educated, cultured, have refined tastes","to show oneself polite, courteous, civil, urbane","to educate oneself, refine one’s tastes","to let oneself be guided"],"trans":false,"en":{"past":"received a fine education","pres3":"receives a fine education","ing":"receiving a fine education"}}
+ }},
+ {"root":["ء","ب","ن"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to celebrate","to celebrate, praise, eulogize, deliver a funeral oration"],"trans":true,"en":{"past":"celebrated","pp":"celebrated","pres3":"celebrates","ing":"celebrating"}}
+ }},
+ {"root":["ء","ز","م"],"type":"mahmuz","forms":{
+   "V":{"meanings":["to be or become critical","to be or become critical, come to a head (situation, relations)"],"trans":false}
+ }},
+ {"root":["ص","د","ء"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to become or be rusty","to become or be rusty, rust, oxidize","to make rusty, cause to rust, corrode"],"trans":true,"en":{"past":"became or was rusty","pres3":"becomes or is rusty","ing":"becoming or being rusty"}}
+ }},
+ {"root":["ف","ء","ل"],"type":"mahmuz","forms":{
+   "VI":{"meanings":["to regard as a good omen","to regard as a good omen, as an auspicious beginning","to be optimistic"],"trans":false,"en":{"past":"regarded as a good omen","pres3":"regards as a good omen","ing":"regarding as a good omen"}}
+ }},
+ {"root":["ء","ج","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"au","meanings":["to reward","to reward, recompense, remunerate"],"masdar":"أَجْر","trans":true,"en":{"past":"rewarded","pp":"rewarded","pres3":"rewards","ing":"rewarding"}},
+   "II":{"meanings":["to let for rent","to let for rent, let out, hire out, rent, lease"],"trans":true,"en":{"past":"let for rent","pp":"let for rent","pres3":"lets for rent","ing":"letting for rent"}},
+   "IV":{"meanings":["to let for rent","to let for rent, let out, hire out, rent, lease","to rent, hire, lease, hold under a lease, take a lease","to hire, engage, take on, engage the services"],"trans":true,"en":{"past":"let for rent","pp":"let for rent","pres3":"lets for rent","ing":"letting for rent"}},
+   "X":{"meanings":["to rent","to rent, hire, lease, hold under a lease, take a lease","to charter","to hire, engage, take on, engage the service"],"trans":true,"en":{"past":"rented","pp":"rented","pres3":"rents","ing":"renting"}}
+ }},
+ {"root":["ز","ن","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to be limited","to be limited, be restricted, be confined, be curbed, be suppressed"],"trans":false},
+   "II":{"meanings":["to restrict","to restrict, keep within bounds, beset, harry, drive in a corner"],"trans":true,"en":{"past":"restricted","pp":"restricted","pres3":"restricts","ing":"restricting"}}
+ }},
+ {"root":["ت","ء","ر"],"type":"mahmuz","forms":{
+   "IV":{"meanings":["to stare"],"trans":true,"en":{"past":"stared","pres3":"stares","ing":"staring"}}
+ }},
+ {"root":["ء","ن","ث"],"type":"mahmuz","forms":{
+   "I":{"bab":"uu","meanings":["to be or become feminine","to be or become feminine, womanly, womanish, effeminate"],"masdar":"أُنُوثَة","trans":false},
+   "II":{"meanings":["to make feminine","to effeminate, make effeminate","to put into the feminine form"],"trans":true,"en":{"past":"made feminine","pp":"made feminine","pres3":"makes feminine","ing":"making feminine"}},
+   "V":{"meanings":["to become feminine (also gramm.)"],"trans":false,"en":{"past":"became feminine","pres3":"becomes feminine","ing":"becoming feminine"}}
+ }},
+ {"root":["ط","ف","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to go out","to go out, die down, be extinguished (fire, light)","to be out, have gone out (fire, lamp)"],"masdar":"طُفُوء","trans":false,"en":{"past":"went out","pres3":"goes out","ing":"going out"}},
+   "IV":{"meanings":["to put out","to put out, extinguish, smother, stifle, turn off, switch off","to quench, slake"],"trans":true,"en":{"past":"put out","pp":"put out","pres3":"puts out","ing":"putting out"}}
+ }},
+ {"root":["ه","ج","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to be appeased (hunger)"],"masdar":"هُجُوء","trans":false},
+   "IV":{"meanings":["to appease someone’s hunger"],"trans":true,"en":{"past":"appeased someone’s hunger","pp":"appeased someone’s hunger","pres3":"appeases someone’s hunger","ing":"appeasing someone’s hunger"}}
+ }},
+ {"root":["ب","ذ","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to revile","to revile, abuse, rail"],"trans":true,"en":{"past":"reviled","pp":"reviled","pres3":"reviles","ing":"reviling"}}
+ }},
+ {"root":["م","ر","ء"],"type":"mahmuz","forms":{
+   "X":{"meanings":["to find wholesome and tasty","to enjoy, savor, relish","to be able to digest","to take to something, take a liking, derive pleasure"],"trans":true,"en":{"past":"found wholesome and tasty","pp":"found wholesome and tasty","pres3":"finds wholesome and tasty","ing":"finding wholesome and tasty"}}
+ }},
+ {"root":["ء","ز","ف"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to come","to come, approach, draw near (a time)"],"masdar":"أُزُوف","trans":false,"en":{"past":"came","pres3":"comes","ing":"coming"}}
+ }},
+ {"root":["ح","ن","ء"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to dye red"],"trans":true,"en":{"past":"dyed red","pp":"dyed red","pres3":"dyes red","ing":"dyeing red"}}
+ }},
+ {"root":["ل","ج","ء"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to coerce","to coerce, force, compel"],"trans":true,"en":{"past":"coerced","pp":"coerced","pres3":"coerces","ing":"coercing"}},
+   "IV":{"meanings":["to coerce","to coerce, force, compel","to shelter, protect, guard","to entrust, commit"],"trans":true,"en":{"past":"coerced","pp":"coerced","pres3":"coerces","ing":"coercing"}},
+   "VIII":{"meanings":["to flee","to flee, take refuge, resort, have recourse"],"trans":false,"en":{"past":"fled","pres3":"flees","ing":"fleeing"}}
+ }},
+ {"root":["ء","س","ل"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to sharpen","to sharpen, point, taper"],"trans":true,"en":{"past":"sharpened","pp":"sharpened","pres3":"sharpens","ing":"sharpening"}}
+ }},
+ {"root":["ج","ز","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to be content"],"trans":false},
+   "II":{"meanings":["to divide","to divide, part, separate, break up, cut up, partition"],"trans":true,"en":{"past":"divided","pp":"divided","pres3":"divides","ing":"dividing"}},
+   "V":{"meanings":["to divide","to divide, break up, be or become divided","to be separated, be detached, be partitioned off","to be divisible, separable"],"trans":false,"en":{"past":"divided","pres3":"divides","ing":"dividing"}},
+   "VIII":{"meanings":["to be content","to be content, content oneself"],"trans":false}
+ }},
+ {"root":["ء","ش","ب"],"type":"mahmuz","forms":{
+   "V":{"meanings":["to be mixed","to be mixed, heterogeneous, motley (a crowd)"],"trans":false}
+ }},
+ {"root":["ب","ء","س"],"type":"mahmuz","forms":{
+   "I":{"bab":"uu","meanings":["to be strong","to be strong, brave, intrepid"],"masdar":"بَأْس","trans":false}
+ }},
+ {"root":["ء","ه","ل"],"type":"mahmuz","forms":{
+   "I":{"bab":"au","meanings":["to take a wife","to take a wife, get married"],"masdar":"أُهُول","trans":false,"en":{"past":"took a wife","pres3":"takes a wife","ing":"taking a wife"}},
+   "II":{"meanings":["to make fit or suited","to make fit or suited, to fit, qualify","to make possible, enable, make accessible","to welcome"],"trans":true,"en":{"past":"made fit or suited","pp":"made fit or suited","pres3":"makes fit or suited","ing":"making fit or suited"}},
+   "V":{"meanings":["to be or become fit","to be or become fit, suited, qualified","to take a wife","to marry, get married"],"trans":false},
+   "X":{"meanings":["to deserve merit","to deserve merit, be worthy"],"trans":true,"en":{"past":"deserved merit","pp":"deserved merit","pres3":"deserves merit","ing":"deserving merit"}}
+ }},
+ {"root":["ء","ر","ق"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to find no sleep"],"masdar":"أَرَق","trans":false,"en":{"past":"found no sleep","pres3":"finds no sleep","ing":"finding no sleep"}},
+   "II":{"meanings":["to make sleepless","to make sleepless, prevent someone from sleeping"],"trans":true,"en":{"past":"made sleepless","pp":"made sleepless","pres3":"makes sleepless","ing":"making sleepless"}}
+ }},
+ {"root":["م","ء","ن"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to sustain","to sustain, supply with provisions, provision, victual"],"masdar":"مَأْن","trans":true,"en":{"past":"sustained","pp":"sustained","pres3":"sustains","ing":"sustaining"}}
+ }},
+ {"root":["ء","ل","ه"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to deify","to deify, make a god of someone"],"trans":true,"en":{"past":"deified","pp":"deified","pres3":"deifies","ing":"deifying"}},
+   "V":{"meanings":["to become a deity","to become a deity, a godhead","to deify oneself"],"trans":false,"en":{"past":"became a deity","pres3":"becomes a deity","ing":"becoming a deity"}}
+ }},
+ {"root":["ج","ء","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to low","to low, moo","to supplicate, pray fervently"],"masdar":"جَأْر","trans":false,"en":{"past":"lowed","pres3":"lows","ing":"lowing"}}
+ }},
+ {"root":["ن","ب","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to be high","to be high, raised, elevated, protruding, projecting, prominent","to overcome, overpower, overwhelm","to turn away, withdraw, shrink","to be repelled, repulsed, sickened, disgusted, shocked"],"masdar":"نَبْء","trans":false},
+   "II":{"meanings":["to inform","to inform, notify, tell, advise, let know, make known, announce, impart, communicate","to be evidence, show, indicate, manifest, bespeak, reveal, disclose"],"trans":true,"en":{"past":"informed","pp":"informed","pres3":"informs","ing":"informing"}},
+   "IV":{"meanings":["to inform","to inform, notify, tell, advise, let know, make known, announce, impart, communicate"],"trans":true,"en":{"past":"informed","pp":"informed","pres3":"informs","ing":"informing"}},
+   "V":{"meanings":["to predict","to predict, foretell, forecast, prognosticate, presage, prophesy","to claim to be a prophet, pose as a prophet"],"trans":false,"en":{"past":"predicted","pp":"predicted","pres3":"predicts","ing":"predicting"}},
+   "X":{"meanings":["to ask for news","to ask for news, for information","to inquire, ask"],"trans":true,"en":{"past":"asked for news","pp":"asked for news","pres3":"asks for news","ing":"asking for news"}}
+ }},
+ {"root":["ء","ح","د"],"type":"mahmuz","forms":{
+   "II":{"meanings":["to make into one","to make into one, unite, unify"],"trans":true,"en":{"past":"made into one","pp":"made into one","pres3":"makes into one","ing":"making into one"}}
+ }},
+ {"root":["ش","ن","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to hate"],"masdar":"شَنْآن","trans":true,"en":{"past":"hated","pp":"hated","pres3":"hates","ing":"hating"}}
+ }},
+ {"root":["ر","ز","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"aa","meanings":["to deprive"],"masdar":"رَزْء","trans":true,"en":{"past":"deprived","pp":"deprived","pres3":"deprives","ing":"depriving"}}
+ }},
+ {"root":["ق","م","ء"],"type":"mahmuz","forms":{
+   "I":{"bab":"uu","meanings":["to be little","to be little, lowly, despised, despicable","to feel inferior, feel worthless"],"masdar":"قَمَاءَة","trans":false}
+ }},
+ {"root":["س","ء","ر"],"type":"mahmuz","forms":{
+   "I":{"bab":"ia","meanings":["to remain","to remain, be left"],"trans":false,"en":{"past":"remained","pres3":"remains","ing":"remaining"}}
+ }}
+]

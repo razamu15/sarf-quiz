@@ -22,3 +22,14 @@
  * null for the mazīd forms, which have no bāb — an absence, not a default.
  */
 export const babOf = (root, formId) => root.forms[formId]?.bab ?? null;
+
+/**
+ * The meaning the quiz asks for this form — the first of its `meanings` — or
+ * null when the root is not used in this form.
+ *
+ *   كتب I → 'to write'
+ *
+ * Used by: meaning-service.js (builds "he wrote" from it), and the parse,
+ * produce and derived question builders (the line under the word on the card).
+ */
+export const quizMeaningOf = (root, formId) => root.forms[formId]?.meanings[0] ?? null;
