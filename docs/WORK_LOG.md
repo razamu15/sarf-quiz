@@ -7,6 +7,23 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-06 — the Hans Wehr import, planned
+
+- **Looked at hanswehr.app:** it serves its whole dictionary as one file, so no search job is needed. Measured it
+  against our 166 roots.
+- **You decided** to import it all for personal use: everything reaches the app at once, marked unverified; I fill
+  bāb, transitivity, maṣdar and English parts; a form holds several meanings and the quiz asks the first; the site
+  replaces our meanings and form lists.
+- **Wrote [LEXICON_IMPORT_PLAN.md](LEXICON_IMPORT_PLAN.md).** You answered its open question: the site replaces
+  our meanings and form lists with nothing held back.
+- **Step 1 built:** a form's `gloss` is now a `meanings` list, in the JS, the export and the Swift, and the quiz
+  asks the first. No word or meaning changed (parity dump: zero differences; smoke 548).
+- **Step 2 built:** `web-prototype/tools/lexicon-import/` fetches the site's file and parses it into 2,837 clean
+  roots and 7,411 verb forms, with its own 33 checks. It reads the bāb for 2,205 of 2,306 Form I verbs.
+- **Not done:** merging into the lexicon (step 3), the fill (step 4), the checklist page. Nothing is committed.
+- **Earlier (2026-11-28):** an overview page of the iOS code and an engine reading order, at
+  `.lavish/ios-overview.html`. On 2026-11-11 all worktrees were removed; the branches are kept.
+
 ## 2026-12-05 — the Stats page, rebuilt around mistakes
 
 - **Mocked up in Lavish first** (`.lavish/stats-revamp/stats-revamp.html`), two rounds; decisions D108–D110 in the

@@ -1,0 +1,3 @@
+# The site's file, and what parse.mjs makes from it. Both are rebuilt by running the scripts.
+source/
+parsed/

@@ -1,0 +1,77 @@
+// Checks the rules that read the site's data: cleaning, root spelling and bāb.
+//
+//   node tools/lexicon-import/test.mjs
+//
+// Each case is a real string from the site's file.
+
+import assert from 'node:assert/strict';
+import { babFromSite } from './bab-rule.mjs';
+import { masdarHintsOf, meaningsOf, openingOf, plain } from './clean-text.mjs';
+import { radicalsOf } from './site-root.mjs';
+
+let checked = 0;
+const same = (actual, expected, what) => {
+  assert.deepEqual(actual, expected, what);
+  checked += 1;
+};
+
+// --- plain ---------------------------------------------------------------
+same(plain('<i>katb</i>,  \u06BEـ\u200E s. th.'), 'katb, هـ s. th.', 'tags, marks and the site\'s \u06BE');
+
+// --- openingOf: what counts as a verb ------------------------------------
+const kataba = openingOf('(<i>katb</i>, كتبة\u200E <i>kitba</i>) to write, pen (\u06BEـ\u200E s. th.); to compose');
+same(kataba.isVerb, true, 'a meaning that opens with its maṣdars');
+same(kataba.bracketGroups, ['katb, كتبة kitba'], 'the maṣdar bracket');
+same(kataba.senses, 'to write, pen (هـ s. th.); to compose', 'the senses');
+
+same(openingOf(') not to comprehend (عن of s. th.)').isVerb, false, '"not to" is not a plain "to" sense');
+same(openingOf(') to be unaware').senses, 'to be unaware', 'a stray closing bracket in front');
+same(openingOf('falcon').isVerb, false, 'a noun');
+same(openingOf('a small weight equal to 3.51g').isVerb, false, 'a noun whose gloss contains "to"');
+same(openingOf('pl. –<i>āt</i> telephone').isVerb, false, 'a noun with its plural');
+
+const nama = openingOf('(1st pers. perf. <i>nimtu</i>) <i>a </i>(<i>naum</i>, نيام\u200E <i>niyām</i>) to sleep; to go to bed');
+same(nama.isVerb, true, 'a hollow verb with its first-person note');
+same(nama.italicNotes, ['a'], 'the present vowel printed before the meaning');
+same(masdarHintsOf(nama.bracketGroups), [
+  { arabic: null, transliteration: 'naum' },
+  { arabic: 'نيام', transliteration: 'niyām' },
+], 'maṣdars, without the grammar note');
+
+// --- meaningsOf ----------------------------------------------------------
+same(meaningsOf('to write, pen (هـ s. th.); to compose; كتب الكتاب to draw up the contract'), {
+  meanings: ['to write, pen', 'to compose'],
+  takesDirectObject: true,
+}, 'object brackets go, idioms are cut, a direct object is noticed');
+same(meaningsOf('to learn, study (هـ s. th., على under s. o.), على العلم درس (ʿilm) to study under a teacher; to thresh'), {
+  meanings: ['to learn, study'],
+  takesDirectObject: true,
+}, 'an idiom that runs on inside the first sense ends the list');
+same(meaningsOf('to come to s. o.’s (ل) aid; to gain a victory (على over)'), {
+  meanings: ['to come to someone’s aid', 'to gain a victory'],
+  takesDirectObject: null,
+}, 'a preposition is not a direct object, and silence is not "intransitive"');
+same(meaningsOf('to help; to help').meanings, ['to help'], 'a repeated sense is kept once');
+
+// --- radicalsOf ----------------------------------------------------------
+same(radicalsOf('اخذ').radicals, ['ء', 'خ', 'ذ'], 'an opening alif is a hamza');
+same(radicalsOf('سأل').radicals, ['س', 'ء', 'ل'], 'a seated hamza');
+same(radicalsOf('مد').radicals, ['م', 'د', 'د'], 'a doubled root written with two letters');
+same(radicalsOf('سال').reason, 'not-a-root-spelling', 'an alif in the middle is not a radical');
+same(radicalsOf('ترجم').reason, 'not-three-letters', 'four letters');
+
+// --- babFromSite ---------------------------------------------------------
+same(babFromSite('kataba u', 'salim'), { bab: 'au', otherReadings: [] }, 'sound');
+same(babFromSite('šaṭab u', 'salim').bab, 'au', 'a past printed without its last vowel');
+same(babFromSite('wa‘ada يعد ya‘idu', 'mithal').bab, 'ai', 'weak fāʾ, whole present printed');
+same(babFromSite('waqā يقي yaqī', 'lafif_mafruq').bab, 'ai', 'weak at both ends');
+same(babFromSite('raḍiya a', 'naqis').bab, 'ia', 'defective, kasra past');
+same(babFromSite('qāla u', 'ajwaf').bab, 'au', 'hollow');
+same(babFromSite('nāma', 'ajwaf', ['a']).bab, 'aa', 'hollow, vowel printed before the meaning');
+same(babFromSite('marra u a', 'mudaaf'), { bab: 'au', otherReadings: ['a'] }, 'a second present vowel is handed back');
+same(babFromSite('ḥaqida a, ḥaqada i', 'salim'), { bab: 'ia', otherReadings: ['ḥaqada i'] }, 'a second past is handed back');
+same(babFromSite('nāma', 'ajwaf'), { bab: null, reason: 'no-present-vowel' }, 'no vowel anywhere');
+same(babFromSite('', 'salim'), { bab: null, reason: 'no-transliteration' }, 'nothing printed');
+same(babFromSite('baṭu’a i', 'salim').reason, 'not-a-bab:ui', 'a pair that is no bāb is refused');
+
+console.log(`lexicon-import: ${checked} checks passed`);
