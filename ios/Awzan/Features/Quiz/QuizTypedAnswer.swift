@@ -28,5 +28,8 @@ struct QuizTypedAnswer: View {
             QuizCopy.typedFieldLabel, placeholder: QuizCopy.typedFieldPlaceholder,
             text: Binding(get: { text }, set: { enter($0) }),
             isFocused: isFocused, isRight: isCorrect, onSubmit: submit)
+            // The focus ring draws 4pt outside the box; this keeps it on screen when the
+            // field is scrolled to sit just above Check.
+            .padding(.bottom, Midad.space1)
     }
 }
