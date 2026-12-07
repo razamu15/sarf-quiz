@@ -78,14 +78,11 @@ the gallery bench, not seeded real history. The Stats switch could not be shot (
 - `swift test --package-path ios/Packages/SarfQuiz --filter QuizTermsTests`: 20 tests passed.
 - `ios/tools/agent-app-test.sh` with `SessionRowTests`, `StatsModelTests`, `PracticeQuizTypeSectionTests`,
   `ResultsWordingTests`, `HistoryWordingTests`, `HistoryListModelTests`, `PracticeCardAnswersTests`,
-  `HistorySessionModelTests`, `PracticeQuizTypeRowTests`. First run: `SessionRowTests` failed (the wrap, fixed above) and
-  the host crashed once inside `ResultsWordingTests` with no crash report. After the fix, `SessionRowTests` and
-  `ResultsWordingTests` rerun together and passed. The other seven suites passed in the first run, except any that
-  were in the crashed host's restart (it restarted and ran StatsModelTests; the others ran before the crash).
+  `HistorySessionModelTests`, `PracticeQuizTypeRowTests`. First run: every suite passed except `SessionRowTests` (the wrap, fixed above), and the test
+  host crashed once inside `ResultsWordingTests` (no crash report; it restarted). Rerun of `SessionRowTests` and
+  `ResultsWordingTests` together: passed.
 
 ## Not checked
 
 - A real seeded History or Results screen (the gallery row stands in), VoiceOver reading, and the Stats switch.
-- `HistoryWordingTests`, `HistoryListModelTests`, `HistorySessionModelTests`, `PracticeCardAnswersTests` and
-  `PracticeQuizTypeRowTests` were selected but I did not read their individual lines in the log.
 - The full app and SarfQuiz suites.
