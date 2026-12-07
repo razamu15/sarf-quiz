@@ -131,6 +131,19 @@ struct QuizCopyTests {
         #expect(QuizCopy.hideTheExplanation == "Hide the explanation")
     }
 
+    /// The short sheet's line after a miss, which opens it.
+    @Test func theLineThatOpensTheShortSheet() {
+        #expect(QuizCopy.dragUpToSeeWhatWentWrong == "Drag up to see what went wrong")
+    }
+
+    /// The Why? button on a missed row, and its card's heads and button.
+    @Test func theWhyCardsWords() {
+        #expect(QuizCopy.why == "Why?")
+        #expect(QuizCopy.whyYouPicked == "You picked")
+        #expect(QuizCopy.whyItIs == "It is")
+        #expect(QuizCopy.gotIt == "Got it")
+    }
+
     /// The sheet's title, path and buttons, as product-spec/screens/02-quiz.md words them,
     /// and the one line on why.
     @Test func theArabicKeyboardSheetsWords() {

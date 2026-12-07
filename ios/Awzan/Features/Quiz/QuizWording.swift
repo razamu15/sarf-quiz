@@ -140,6 +140,12 @@ enum QuizCopy {
         return line + [.axisName(lastMissed), .plain(" missed.")]
     }
 
+    /// The line that stands in for the note on a short sheet after a wrong answer, any
+    /// kind of question, and opens the sheet.
+    ///
+    /// Used by: QuizModel.answerSheet; QuizCopyTests.
+    static let dragUpToSeeWhatWentWrong = "Drag up to see what went wrong"
+
     /// The label of the typed word in a typed miss.
     ///
     /// Used by: QuizAnswerSheetSection, for the diff; QuizCopyTests.
@@ -231,6 +237,28 @@ enum QuizCopy {
     static func tipLine(_ tip: Tip) -> TipLine {
         TipLine(rule: tip.english, arabicExample: tip.arabicExample?.components(separatedBy: " · "))
     }
+
+    // MARK: The Why? card
+
+    /// The button on a missed parse row that opens its Why? card.
+    ///
+    /// Used by: QuizParseAnswers; QuizCopyTests.
+    static let why = "Why?"
+
+    /// The head of the Why? card's column of what was picked.
+    ///
+    /// Used by: QuizWhySection; QuizCopyTests.
+    static let whyYouPicked = "You picked"
+
+    /// The head of the Why? card's column of what the row is.
+    ///
+    /// Used by: QuizWhySection; QuizCopyTests.
+    static let whyItIs = "It is"
+
+    /// The Why? card's one button, which closes it.
+    ///
+    /// Used by: QuizWhySection; QuizCopyTests.
+    static let gotIt = "Got it"
 
     // MARK: The Full table peek
 
