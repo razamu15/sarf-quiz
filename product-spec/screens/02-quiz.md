@@ -62,7 +62,7 @@ Top to bottom: **QuizBar** · **heading** · **PromptCard** · **hint** · **opt
 
 | kind | Shows | Used by |
 |---|---|---|
-| `word` | the conjugated word at `arabic-hero` (60px), its gloss in serif italic | **Parse the word** — all five axes |
+| `word` | the conjugated word at `arabic-hero` (60px), its gloss in serif italic | **Break down the word** — all five axes |
 | `spec` | **root tiles**, gloss, and the target as read-only **pills in reading order**: form → tense → voice → iʿrāb → pronoun | *Write the word* |
 | `meaning` | the **English reading alone** at `meaning-display`, root tiles beneath. **No Arabic — any would be the answer** | *Match the meaning* |
 | `derivedRequest` | the verb, gloss, pills (`Form X`, `اسْم مَفْعُول`) | pick the derivative |
@@ -78,7 +78,7 @@ After grading the card **compacts** (word 60px → 42px) so the axes and the she
 ### The ask
 
 🔒 **D94** One question in one sentence, as a **heading above the card**, so it is read before the word. *How* to answer is
-the **hint, under the card**, and every question type has one. The parse card asks **“Parse this word”** with the hint
+the **hint, under the card**, and every question type has one. The parse card asks **“Break down this word”** with the hint
 **“Pick an answer in every row, then tap Check.”**; pick-the-derivative names the noun its heading asks (*Tap the correct
 ism fāʿil.*). Only the parse card takes several picks, so only its hint mentions Check. Exact sentences:
 `QuizTerms.swift` (`Question.ask`, `Question.hint`). History shows the heading but not the hint.
@@ -115,7 +115,7 @@ option (مُشْتَقّ is both participles, so either answers *Which derivativ
 
 | Question | Interaction | Button |
 |---|---|---|
-| **Parse the word** | every row is filled in, in any order; a `one` row replaces, a `many` row toggles | **Check** — primary, in the dock, **disabled until every live row has ≥1 chip** |
+| **Break down the word** | every row is filled in, in any order; a `one` row replaces, a `many` row toggles | **Check** — primary, in the dock, **disabled until every live row has ≥1 chip** |
 | the other types, `one` | **One tap answers.** Grading is immediate. | none |
 | the other types, `many` | Tick boxes visible up front. Tap toggles. **Check** submits. | **Check** — disabled until ≥1 ticked |
 | typed | Arabic field; return or **Check** submits | **Check** — disabled until the field is non-empty |
