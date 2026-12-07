@@ -26,7 +26,7 @@ struct ChartPickersSection: View {
                     ReasonNote(model.majhulGap?.sentence, pulses: majhulTaps)
                 }
             } else {
-                SegmentHint(TablesCopy.commandHasNoVoiceOrMood)
+                Hint(TablesCopy.commandHasNoVoiceOrMood)
             }
             if model.showsMood {
                 group("Iʿrāb") {
