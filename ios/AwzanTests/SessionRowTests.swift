@@ -66,7 +66,7 @@ struct SessionRowTests {
 
     @Test func atTheLargestTextTheScoreGoesUnderTheWords() throws {
         let drawn = try row(subtitle: "Today 21:30 · Break down the word", size: .accessibility5)
-        let subtitle = try #require(drawn.difference(from: row(subtitle: "Sun · Write the word", size: .accessibility5)).bounds)
+        let subtitle = try #require(drawn.difference(from: row(subtitle: "Today 09:05 · Break down the word", size: .accessibility5)).bounds)
         let score = try #require(drawn.difference(from: row(score: "9 of 9", size: .accessibility5)).bounds)
         #expect(score.minY > subtitle.maxY - 2, "\(subtitle) \(score)")
         for color in [Midad.ink, Midad.inkMuted, Midad.inkFaint] {
