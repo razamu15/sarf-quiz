@@ -218,7 +218,10 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
   pilot is the next thing for you to review.
 - **Fill done (2026-12-07):** model agents filled bāb, transitivity, Form I maṣdar and English parts for every
   verb type. 7,202 of 7,415 forms are complete; the rest stay held back.
-- **Not done:** landing in the lexicon and the app (step 3b), the checklist page.
+- **Landed (2026-12-07):** the imported lexicon lives in `js/lexicon/imported/` with `verification/` beside it;
+  the iOS app loads its complete forms from a new `lexicon.json` (2,719 roots, 7,102 forms). The prototype and
+  every existing test stay on the hand-written 166. Tables and the Practice count were made to cope with the size.
+- **Not done:** the checklist page; hamza seating in the weak engines (91 forms held back for it).
 - **Earlier (2026-11-28):** an overview page of the iOS code and an engine reading order, at
   `.lavish/ios-overview.html`. On 2026-11-11 all worktrees were removed; the branches are kept.
 

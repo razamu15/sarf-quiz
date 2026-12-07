@@ -1,7 +1,8 @@
 # Lexicon import plan
 
 Import the Hans Wehr data that hanswehr.app serves into our lexicon, clean it, fill what it lacks, and track what
-has been verified. **Status: steps 1, 2, 3a (the merge preview) and 4 (the fill) are done; nothing has been merged into the lexicon.** Written
+has been verified. **Status: steps 1 to 4 and the landing (3b) are done; the iOS app loads the imported lexicon. The checklist page
+(step 5) is not built.** Written
 2026-12-06.
 
 The app is for personal use for now. Wehr's text is under copyright; the owner has accepted that risk for personal
@@ -113,6 +114,36 @@ senses under the wrong form). The notes are in `fills/batches/reports/`, which i
 - FUTURE FIX, site typos in meanings: the agents wrote the English parts from the corrected word in some places
   ("turnaside" as "turned aside") while the meaning keeps the typo.
 
+## What landed (2026-12-07)
+
+`node tools/lexicon-import/export-app-lexicon.mjs` writes `lexicon.json`: **2,719 roots, 7,102 forms**, none
+verified yet. `--check` fails when the committed file is stale.
+
+| Held back | Forms | Why |
+|---|---|---|
+| incomplete | 213 | a fact the app needs is missing (decision 6) |
+| hamza in a weak root | 91 | the doubled, hollow and weak-ended engines write the hamza unseated (ءَسَّسَ for أَسَّسَ) |
+| no "first letter drops" flag | 7 | a wāw-first Form I verb of bāb ia; the app's engine builds no present without it |
+| words but no dictionary line | 2 | عوص I, طرو I |
+
+119 roots have no form left and are not in the file.
+
+In the app: the app entry point asks for the imported lexicon and everything else (every test, every preview)
+still loads the reference set. The corpus is no longer decoded at launch. Tables builds its search rows once and
+lists them lazily. The first Practice count runs off the main thread, so the setup bar appears a moment after
+launch. Two new test files load the imported lexicon and send every verb through every question builder; they
+are the gate for a regenerated `lexicon.json`.
+
+Named future fixes this left:
+
+- FUTURE FIX, hamza seating in the doubled, hollow and weak-ended engines (brings back 91 forms, among them
+  رأى, جاء, شاء).
+- FUTURE FIX, faaDrops as a filled fact (brings back 7 forms; وطئ and وسع need it to be right).
+- FUTURE FIX, a doubled root filed as wāw-first: ودد is typed mithāl and comes out as وَدَدَ.
+- FUTURE FIX, the first meaning repeated in the list: Tables shows "to refuse; to refuse, decline".
+- FUTURE FIX, engine output is not on the ledger: the checklist tracks facts, so a wrong word from a right fact
+  is not caught by it.
+
 ## What landing touches in the app (measured 2026-12-06)
 
 | Where | What happens at 2,844 roots |
@@ -152,6 +183,8 @@ Engine gaps the new roots reach (each a FUTURE FIX, none is a data fault):
    meanings, `trans` and `en`, and, for Form I, a bāb and a maṣdar.
 7. **The quiz meaning is made by rule:** the text before the first comma of the first sense goes first, and the
    full list follows. كتب I: `'to write'`, then `'to write, pen, write down, ...'`.
+8. **The imported lexicon gets its own files, and only the iOS app loads it** (2026-12-07). The hand-written
+   `roots/*.js` are not overwritten; they stay as the frozen 166. The web prototype keeps running on them.
 
 ## The one organising idea
 
@@ -159,17 +192,24 @@ Engine gaps the new roots reach (each a FUTURE FIX, none is a data fault):
 
 | File | Written by | Holds |
 |---|---|---|
-| `web-prototype/tools/lexicon-import/source/` (not in git) | the fetch script | the site's file, untouched, named by its sha |
-| `web-prototype/js/lexicon/roots/<type>.js` | the import script, and you by hand | the lexicon: what the app reads |
-| `web-prototype/js/lexicon/verification/<type>.json` | the import script, and your checklist page | where each fact came from, and whether you have checked it |
+| `web-prototype/tools/lexicon-import/source/` (not in git) | `fetch.mjs` | the site's file, untouched, named by its sha |
+| `web-prototype/tools/lexicon-import/fills/<type>.json` | the fill agents | what the site lacks: bāb, transitivity, maṣdar, English parts |
+| `web-prototype/js/lexicon/imported/<type>.json` | `merge.mjs`, and you by hand | the imported lexicon, every form, complete or not |
+| `web-prototype/js/lexicon/verification/<type>.json` | `merge.mjs`, and your checklist page | where each fact came from, and whether you have checked it |
+| `ios/.../Resources/lexicon.json` | `export-app-lexicon.mjs` | what the app loads: the complete forms the engines can serve |
+| `web-prototype/js/lexicon/roots/<type>.js`, `ios/.../Resources/roots.json`, `golden-corpus.json` | you by hand, `export-content.mjs` | the frozen 166: the prototype's lexicon and the engines' reference set |
 
-The lexicon files stay split by verb type. A re-import never overwrites a fact you verified or wrote by hand.
+The imported files stay split by verb type. A re-import never overwrites a fact you verified. To correct an
+imported value by hand, change it in `imported/<type>.json` and mark its row `verified` (or set its source to
+`hand`); otherwise the next merge puts the site's value back.
 
 ```
-site file ──fetch──▶ source/ ──parse + clean──▶ parsed roots ──┐
-                                                               ├──merge──▶ roots/<type>.js ──export──▶ roots.json ──▶ app
-                          my fills (bāb, trans, maṣdar, en) ───┘              │
-                                                                              └──▶ verification/<type>.json ──▶ checklist page
+site file ──fetch──▶ source/ ──parse──▶ parsed roots ──┐
+                         hand-written roots/*.js ──────┼──merge──▶ imported/<type>.json ──export──▶ lexicon.json ──▶ iOS app
+                         fills/<type>.json ────────────┘              │
+                                                                      └──▶ verification/<type>.json ──▶ checklist page
+
+roots/*.js ──export-content──▶ roots.json + golden-corpus.json ──▶ every engine test      (unchanged)
 ```
 
 ## Who reads the fields that change
@@ -221,8 +261,11 @@ One row of a verification file, one per fact:
 - `status` is one of `unverified`, `verified`, `discrepancy`, `missing` (no value yet; `source` is null).
 
 The verification files are the only owner of source and status. The export stamps a per-form summary into
-`roots.json` (`verified: true` only when every fact of the form is verified, and the form's sources), so the app can
+`lexicon.json` (`verified: true` only when every fact of the form is verified, and the form's sources), so the app can
 tell them apart without reading the ledger.
+
+As built, the export stamps `verified` only. The sources stay in the verification files until a screen needs
+them.
 
 ## Cleaning rules (plain code, no LLM)
 
@@ -250,7 +293,7 @@ Every rule gets a test. The bāb rule is measured against our 166 known bābs be
 | **3b · Landing** | the merged roots become the lexicon files; the app loads the complete forms from its own file | lexicon files, `verification/`, export, the app's loaders, Tables list, Practice count | the frozen 166 still pass every gate unchanged; the app opens and searches at full size |
 | **5 · Checklist page** | tick rows off | a small page over `verification/` | later; the ledger is shaped for it now |
 
-The order is 1, 2, 3a, 4, 3b, 5. Steps 1, 2, 3a and 4 are done.
+The order is 1, 2, 3a, 4, 3b, 5. Everything but step 5 is done.
 
 ## What "everything right away" costs
 

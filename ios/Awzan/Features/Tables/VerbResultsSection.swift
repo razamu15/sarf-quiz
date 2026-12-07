@@ -20,7 +20,8 @@ struct VerbResultsSection: View {
                 .foregroundStyle(Midad.inkMuted)
                 .frame(maxWidth: .infinity, alignment: .leading)
         } else {
-            VStack(spacing: 0) {
+            // Lazy: with every root listed on an empty search, only the rows on screen are made.
+            LazyVStack(spacing: 0) {
                 ForEach(Array(results.enumerated()), id: \.element.id) { index, result in
                     Row(result: result) { choose(result) }
                     if index < results.count - 1 {

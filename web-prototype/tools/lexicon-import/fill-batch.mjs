@@ -2,7 +2,7 @@
 //
 //   node tools/lexicon-import/fill-batch.mjs <lexiconFile> [--limit N] [--offset K]
 //
-// Reads the last merge (merged/roots, merged/verification) and the parsed site
+// Reads the last merge (js/lexicon/imported, js/lexicon/verification) and the parsed site
 // roots. Counts only roots with at least one missing fact, in file order: the
 // batch holds N of them starting at the K-th (all of them when --limit is not
 // given). Writes fills/batches/<file>.<offset>.json and prints a summary.
@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { FORM_IDS } from '../../js/vocabulary.js';
 import { LEXICON_FILE_IDS } from './lexicon-files.mjs';
-import { PARSED_ROOTS_PATH, fillBatchPath, mergedRootsPath, mergedVerificationPath } from './paths.mjs';
+import { PARSED_ROOTS_PATH, fillBatchPath, importedRootsPath, verificationPath } from './paths.mjs';
 
 /** The facts a fill can supply, in the order a batch lists them. */
 const FILLABLE_FACTS = ['bab', 'trans', 'masdar', 'en'];
@@ -85,12 +85,12 @@ function gapsOf(mergedRoots, rows, siteByKey) {
 }
 
 const { lexiconFile, limit, offset } = argumentsOf(process.argv.slice(2));
-for (const path of [mergedRootsPath(lexiconFile), mergedVerificationPath(lexiconFile), PARSED_ROOTS_PATH]) {
+for (const path of [importedRootsPath(lexiconFile), verificationPath(lexiconFile), PARSED_ROOTS_PATH]) {
   if (!existsSync(path)) throw new Error(`fill-batch: ${path} is missing; run parse.mjs and merge.mjs first`);
 }
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const siteByKey = new Map(readJson(PARSED_ROOTS_PATH).roots.map((root) => [root.root.join(''), root]));
-const { roots, notOnSite } = gapsOf(readJson(mergedRootsPath(lexiconFile)), readJson(mergedVerificationPath(lexiconFile)), siteByKey);
+const { roots, notOnSite } = gapsOf(readJson(importedRootsPath(lexiconFile)), readJson(verificationPath(lexiconFile)), siteByKey);
 
 const batchRoots = roots.slice(offset, limit === null ? undefined : offset + limit);
 const batch = { lexiconFile, offset, limit, rootsWithGaps: roots.length, roots: batchRoots };

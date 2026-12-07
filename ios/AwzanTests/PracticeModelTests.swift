@@ -24,7 +24,7 @@ struct PracticeModelTests {
     private func expectRecounted(_ expected: PlanDraft, sourceLocation: SourceLocation = #_sourceLocation) async {
         #expect(model.draft == expected, sourceLocation: sourceLocation)
         #expect(await HeldRecount.ended(model.runningRecount), "no recount ended", sourceLocation: sourceLocation)
-        #expect(model.counted.plan == expected.plan(playableTypes: model.playableTypes()),
+        #expect(model.counted?.plan == expected.plan(playableTypes: model.playableTypes()),
                 sourceLocation: sourceLocation)
     }
 
@@ -33,7 +33,7 @@ struct PracticeModelTests {
         model.choose(QuizType.derived)
         expected.quizType = .derived
         await expectRecounted(expected)
-        #expect(model.counted.questionCount == .questions(423))
+        #expect(model.counted?.questionCount == .questions(423))
     }
 
     @Test func aTenseChipRecounts() async {
@@ -41,7 +41,7 @@ struct PracticeModelTests {
         model.toggle(Tense.madi)
         expected.toggle(Tense.madi)
         await expectRecounted(expected)
-        #expect(model.counted.questionCount == .words(700))
+        #expect(model.counted?.questionCount == .words(700))
     }
 
     @Test func aVoiceChipRecounts() async {
@@ -49,7 +49,7 @@ struct PracticeModelTests {
         model.toggle(Voice.majhul)
         expected.toggle(Voice.majhul)
         await expectRecounted(expected)
-        #expect(model.counted.questionCount == .words(2548))
+        #expect(model.counted?.questionCount == .words(2548))
     }
 
     @Test func anIrabChipRecounts() async {
@@ -61,8 +61,8 @@ struct PracticeModelTests {
         expected.toggle(Mood.nasb)
         expected.toggle(Mood.jazm)
         await expectRecounted(expected)
-        #expect(model.counted.questionCount == .words(2100))
-        #expect(model.counted.relevance.liveCategories == [.form, .mood, .doer])
+        #expect(model.counted?.questionCount == .words(2100))
+        #expect(model.counted?.relevance.liveCategories == [.form, .mood, .doer])
     }
 
     @Test func aFormChipRecounts() async {
@@ -70,7 +70,7 @@ struct PracticeModelTests {
         model.toggle(VerbForm.ii)
         expected.toggle(VerbForm.ii)
         await expectRecounted(expected)
-        #expect(model.counted.plan.forms == [.i, .x])
+        #expect(model.counted?.plan.forms == [.i, .x])
     }
 
     /// Each chip of a row ticks its own value, not one value for the whole row.
@@ -96,7 +96,7 @@ struct PracticeModelTests {
         model.toggle(VerbTypeGroup.ajwaf)
         expected.toggle(.ajwaf, playableTypes: model.playableTypes())
         await expectRecounted(expected)
-        #expect(model.counted.plan.verbTypes == [.salim, .ajwafWaw, .ajwafYa])
+        #expect(model.counted?.plan.verbTypes == [.salim, .ajwafWaw, .ajwafYa])
     }
 
     /// A group held back by the app's settings has nothing to put in, so the
@@ -104,7 +104,7 @@ struct PracticeModelTests {
     @Test func aHeldBackGroupChangesNothing() async {
         model.toggle(VerbTypeGroup.mahmuz)
         await expectRecounted(PlanDraft.firstOpen(length: .fixed(10)))
-        #expect(model.counted.plan.verbTypes == [.salim])
+        #expect(model.counted?.plan.verbTypes == [.salim])
     }
 
     @Test func aLengthTapRecounts() async {
@@ -112,8 +112,8 @@ struct PracticeModelTests {
         model.choose(QuizPlan.Length.endless)
         expected.length = .endless
         await expectRecounted(expected)
-        #expect(model.counted.plan.length == .endless)
-        #expect(model.counted.questionCount == .words(1400))
+        #expect(model.counted?.plan.length == .endless)
+        #expect(model.counted?.questionCount == .words(1400))
     }
 
     /// Write the word with no tense ticked: Write the word is still live, but
@@ -127,9 +127,9 @@ struct PracticeModelTests {
         expected.toggle(Tense.madi)
         expected.toggle(Tense.mudari)
         await expectRecounted(expected)
-        #expect(model.counted.relevance.liveCategories == [.produce])
-        #expect(model.counted.questionCount == .questions(0))
-        #expect(model.counted.isEmpty)
+        #expect(model.counted?.relevance.liveCategories == [.produce])
+        #expect(model.counted?.questionCount == .questions(0))
+        #expect(model.counted?.isEmpty == true)
     }
 
     /// Start after a tap gets the tapped draft's count, through the counter.

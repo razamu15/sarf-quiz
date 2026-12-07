@@ -78,6 +78,7 @@ final class AppModel {
     private(set) var guidesInThisLaunch = GuidesInThisLaunch.shownUntilSeen
 
     private init(settings: Settings, lexicon: LexiconService, conjugation: ConjugationService,
+                 practiceFirstCount: PracticeFirstCount,
                  historyContainer: ModelContainer, weakSpotsReset: WeakSpotsReset, guidesSeen: GuidesSeen) {
         self.settings = settings
         self.guidesSeen = guidesSeen
@@ -104,6 +105,7 @@ final class AppModel {
         practice = PracticeModel(
             draft: .firstOpen(length: settings[.defaultQuizLength].planLength),
             counter: counter,
+            firstCount: practiceFirstCount,
             playableTypes: { Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation) },
             doerQuestionStyle: { Self.doerQuestionStyle(settings: settings, drilling: nil) },
             recount: counter.recount)
@@ -115,30 +117,38 @@ final class AppModel {
     // `default.store` in Application Support: a stored name, pinned by a test.
     // The weak spots' reset date and the guides' seen facts are kept in the app's
     // UserDefaults, unless a test hands in a store of its own.
-    /// Loads the lexicon, then the conjugation service, from what is bundled,
-    /// and opens the store of saved history that `historyStore` describes: the
-    /// one on this device, unless a test hands in another, in memory or in a
-    /// file of its own. Fails if either file is wrong, if the service's corpus was
-    /// not made from the lexicon, or if the store can't be opened.
+    /// Loads the `lexicon` named, then the conjugation service for it, from what
+    /// is bundled, and opens the store of saved history that `historyStore`
+    /// describes: the one on this device, unless a test hands in another, in
+    /// memory or in a file of its own. Fails if the lexicon file is wrong, if the
+    /// reference set's corpus was not made from it, or if the store can't be opened.
     ///
-    /// Takes about 0.15 s (a debug build), on the main thread, before the first
-    /// screen, and about 7 ms more for the Practice tab's first count.
-    /// Used by: AwzanApp, and the tests (with their own `Settings`, and some
-    /// with a store of their own).
+    /// The engines' reference set and a first Practice count made at once, unless
+    /// told otherwise, so tests and previews keep the 166 roots their expectations
+    /// were written against and a count to read straight away.
+    ///
+    /// On the main thread, before the first screen (a debug build, simulator): the
+    /// imported lexicon decodes in about 80 ms; the reference set and its corpus in
+    /// about 155 ms. The imported lexicon's first Practice count, 270 ms, is why the
+    /// app makes that one off the main actor.
+    /// Used by: AwzanApp (the imported lexicon, the first count off the main actor),
+    /// and the tests (with their own `Settings`, and some with a store of their own).
     static func load(
+        lexicon bundledLexicon: BundledLexicon = .engineReferenceSet,
+        practiceFirstCount: PracticeFirstCount = .atOnce,
         settings: Settings = Settings(),
         historyStore: ModelConfiguration = ModelConfiguration(cloudKitDatabase: .none),
         weakSpotsResetStore: any WeakSpotsResetStore = UserDefaults.standard,
         guidesSeenStore: any GuidesSeenStore = UserDefaults.standard
     ) throws -> AppModel {
-        let lexicon = try LexiconService.load()
-        let conjugation = try ConjugationService.load()
+        let lexicon = try LexiconService.load(bundledLexicon)
+        let conjugation = try ConjugationService.load(for: bundledLexicon)
         // CHOICE: a store that can't be opened stops the startup, as a broken
         // lexicon does, rather than show no history.
         let historyContainer = try ModelContainer(for: Schema(versionedSchema: HistorySchemaV1.self),
                                                   configurations: historyStore)
         return AppModel(settings: settings, lexicon: lexicon, conjugation: conjugation,
-                        historyContainer: historyContainer, weakSpotsReset: WeakSpotsReset(store: weakSpotsResetStore),
+                        practiceFirstCount: practiceFirstCount, historyContainer: historyContainer, weakSpotsReset: WeakSpotsReset(store: weakSpotsResetStore),
                         guidesSeen: GuidesSeen(store: guidesSeenStore))
     }
 

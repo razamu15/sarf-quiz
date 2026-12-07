@@ -30,9 +30,16 @@ struct PracticeSetupBarSection: View {
     @State private var isExpanded = false
 
     var body: some View {
-        let counted = model.counted
+        // Nothing until the first count lands, a moment after launch.
+        if let counted = model.counted {
+            bar(counted)
+        }
+    }
+
+    /// The bar for the last count that landed.
+    private func bar(_ counted: CountedSetup) -> some View {
         let count = Self.count(of: counted)
-        SetupBar(
+        return SetupBar(
             count: count.figure,
             countLabel: count.unit,
             asks: Self.asks(counted, startGaveNoQuestion: model.startGaveNoQuestion),

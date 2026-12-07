@@ -35,7 +35,8 @@ final class AppModelOpenQuizTests {
 
     /// Practice's Start: the counted pool, as custom. The cover is up on the run's first question.
     @Test func aPoolWithWordsPutsTheCoverUpOnItsQuiz() throws {
-        #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .custom) == .opened)
+        let counted = try #require(app.practice.counted)
+        #expect(app.openQuiz(drawingFrom: counted.pool, as: .custom) == .opened)
         let cover = try #require(app.quizCover)
         guard case .quiz(let run) = cover.page else { Issue.record("the quiz is not showing"); return }
         #expect(run.sessionKind == .custom)
@@ -46,9 +47,10 @@ final class AppModelOpenQuizTests {
     /// A Start that lands while another tab's quiz is up is stale: nothing new starts, and the
     /// cover up stays on its own run.
     @Test func aSecondOpenWhileACoverIsUpDoesNothing() throws {
-        #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .custom) == .opened)
+        let counted = try #require(app.practice.counted)
+        #expect(app.openQuiz(drawingFrom: counted.pool, as: .custom) == .opened)
         let cover = try #require(app.quizCover)
-        #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .preset(.salim)) == .anotherQuizShowing)
+        #expect(app.openQuiz(drawingFrom: counted.pool, as: .preset(.salim)) == .anotherQuizShowing)
         #expect(app.quizCover === cover)
         #expect(cover.run.sessionKind == .custom)
     }
@@ -56,7 +58,8 @@ final class AppModelOpenQuizTests {
     /// The run's recorder saves through the app's history: a parse card answered, then ✕ and Quit, takes
     /// the cover down and leaves one question stored, with a row per judged axis.
     @Test func anAnswerIsSavedAndQuitTakesTheCoverDown() throws {
-        #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .custom) == .opened)
+        let counted = try #require(app.practice.counted)
+        #expect(app.openQuiz(drawingFrom: counted.pool, as: .custom) == .opened)
         let cover = try #require(app.quizCover)
         let model = QuizModel(run: cover.run)
         guard case .parse(let rows) = model.answerArea else { Issue.record("not a parse card"); return }

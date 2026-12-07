@@ -1,12 +1,12 @@
-// Merges the parsed site roots, our lexicon and the fills into lexicon files and
-// verification rows, then prints a report.
+// Merges the parsed site roots, our hand-written lexicon and the fills into the
+// imported lexicon and its verification rows, then prints a report.
 //
 //   node tools/lexicon-import/merge.mjs
 //
-// Writes only under MERGE_OUTPUT_DIR (paths.mjs), one roots file and one
-// verification file per lexicon file, plus report.json. It reads the previous
+// Writes js/lexicon/imported/<file>.json and js/lexicon/verification/<file>.json,
+// one each per lexicon file, plus merged/report.json. It reads the previous
 // run's files from the same place, so a verified row and its value survive a
-// re-run. Running it twice gives the same files. Fails loudly on a written root
+// re-run. The hand-written js/lexicon/roots/*.js are read and never written. Running it twice gives the same files. Fails loudly on a written root
 // in the wrong file, a root in two files, or a bāb outside Form I.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ import { LEXICON_FILE_IDS, lexiconFileOf } from './lexicon-files.mjs';
 import { isCompleteForm } from './complete-form.mjs';
 import { checkFillFile } from './fill-check.mjs';
 import { FACT_IDS, SOURCE_IDS, STATUS_IDS, mergeRoot } from './merge-root.mjs';
-import { MERGE_REPORT_PATH, PARSED_ROOTS_PATH, fillPath, mergedRootsPath, mergedVerificationPath } from './paths.mjs';
+import { MERGE_REPORT_PATH, PARSED_ROOTS_PATH, fillPath, importedRootsPath, verificationPath } from './paths.mjs';
 import { radicalsOf } from './site-root.mjs';
 
 const readJsonIfThere = (path) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null);
@@ -38,8 +38,8 @@ for (const file of LEXICON_FILE_IDS) {
     if (!siteByKey.has(rootKey)) throw new Error(`merge: fills/${file}.json has ${rootKey}, which is not in Hans Wehr`);
     fillsByKey.set(rootKey, forms);
   }
-  for (const root of readJsonIfThere(mergedRootsPath(file)) ?? []) previousRootsByKey.set(root.root.join(''), root);
-  for (const row of readJsonIfThere(mergedVerificationPath(file)) ?? []) {
+  for (const root of readJsonIfThere(importedRootsPath(file)) ?? []) previousRootsByKey.set(root.root.join(''), root);
+  for (const row of readJsonIfThere(verificationPath(file)) ?? []) {
     checkRow(row);
     if (!previousRowsByKey.has(row.root)) previousRowsByKey.set(row.root, []);
     previousRowsByKey.get(row.root).push(row);
@@ -97,9 +97,9 @@ const writeFile = (path, text) => {
   writeFileSync(path, text);
 };
 for (const [file, { roots, rows }] of Object.entries(byFile)) {
-  writeFile(mergedRootsPath(file), `${JSON.stringify(roots, null, 1)}\n`);
+  writeFile(importedRootsPath(file), rootsText(roots));
   // One row a line, so a row can be found and ticked by hand.
-  writeFile(mergedVerificationPath(file), `[\n${rows.map((row) => JSON.stringify(row)).join(',\n')}\n]\n`);
+  writeFile(verificationPath(file), `[\n${rows.map((row) => JSON.stringify(row)).join(',\n')}\n]\n`);
 }
 
 // --- Report ------------------------------------------------------------------
@@ -140,6 +140,16 @@ for (const fact of FACT_IDS) {
 console.log(`\nforms only we had, dropped: ${droppedForms.length}\n  ${droppedForms.join('\n  ')}`);
 console.log(`\nroots only we have, kept: ${rootsOnlyOurs.length}\n  ${rootsOnlyOurs.join('\n  ')}`);
 console.log(`\nof those, possibly on the site under another spelling: ${rootsOnlyOursPossiblyOnSite.length}\n  ${rootsOnlyOursPossiblyOnSite.join('\n  ')}`);
+
+/** The roots file's text: one form a line, so a changed fact is one changed line. */
+function rootsText(roots) {
+  const rootText = (root) => {
+    const { forms, ...rest } = root;
+    const formLines = Object.entries(forms).map(([formId, form]) => `   ${JSON.stringify(formId)}:${JSON.stringify(form)}`);
+    return ` ${JSON.stringify(rest).slice(0, -1)},"forms":{\n${formLines.join(',\n')}\n }}`;
+  };
+  return `[\n${roots.map(rootText).join(',\n')}\n]\n`;
+}
 
 /** A row read back from the previous run must use the known facts, sources and statuses. */
 function checkRow(row) {

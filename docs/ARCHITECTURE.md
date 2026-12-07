@@ -355,6 +355,14 @@ js/
                        meanings: the quiz asks the first (quizMeaningOf),
                        Tables shows and searches them all. A form with none
                        fails at load.
+                       imported/ and verification/ hold the Hans Wehr import:
+                       2,844 roots as JSON, one file per verb type, and one
+                       row per fact saying where it came from and whether it
+                       is verified. tools/lexicon-import/ writes both. NOTHING
+                       in js/ reads them: the prototype runs on roots/ (the
+                       hand-written set, which is also the engines' reference
+                       set), and the iOS app loads the complete imported forms
+                       from its own lexicon.json. See LEXICON_IMPORT_PLAN.md.
   conjugation/         6 conjugators · templates.js · hamza-seating.js
                        · conjugation-service.js ← THE only door
   meaning-service.js   English readings + the governing-particle registry.

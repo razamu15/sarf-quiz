@@ -40,6 +40,7 @@ struct PracticeRig {
         return PracticeModel(
             draft: .firstOpen(length: .fixed(10)),
             counter: counter,
+            firstCount: .atOnce,
             playableTypes: { lexicon.availableTypes(gate: gate(), conjugation: conjugation) },
             doerQuestionStyle: doerQuestionStyle,
             recount: recount)

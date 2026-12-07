@@ -12,7 +12,7 @@ extension SetupCounter {
     ///     count(firstOpenPlan, doerQuestionStyle: .genderPersonNumber)
     ///                                                              form, tense, gender, person, number live
     ///
-    /// Used by: the Practice model, once, for the first-open draft; recount(_:doerQuestionStyle:).
+    /// Used by: the Practice model, once, for a first-open draft counted at once; recount(_:doerQuestionStyle:).
     public func count(_ plan: QuizPlan, doerQuestionStyle: DoerQuestionStyle) -> CountedSetup {
         let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
         // Practice drops no row; only a quiz run does.

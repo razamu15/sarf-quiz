@@ -25,8 +25,8 @@ final class TablesModel {
     /// A function and not a list, because a content switch can change it while
     /// the app is open.
     let playableTypes: @MainActor () -> [VerbType]
-    /// Every root in Arabic alphabet order, which is the order the search lists.
-    let rootsAlphabetically: [Root]
+    /// Every root's search row, made on the first search and kept for as long as the model lives.
+    @ObservationIgnored private(set) lazy var searchIndex = TablesSearchIndex(lexicon: lexicon, conjugation: conjugation)
     /// Whether the Compare button is offered: the Compare charts setting. A
     /// function, because the setting can change while the app is open.
     let comparesCharts: @MainActor () -> Bool
@@ -55,11 +55,6 @@ final class TablesModel {
         self.conjugation = conjugation
         self.comparesCharts = comparesCharts
         self.playableTypes = playableTypes
-        // Arabic letters sit in Unicode in alphabet order (ء ب ت ... ي), so comparing
-        // letter by letter sorts the roots.
-        rootsAlphabetically = lexicon.roots.sorted {
-            $0.key.unicodeScalars.lexicographicallyPrecedes($1.key.unicodeScalars) { $0.value < $1.value }
-        }
     }
 
     /// The verb being shown, or nil while searching.
