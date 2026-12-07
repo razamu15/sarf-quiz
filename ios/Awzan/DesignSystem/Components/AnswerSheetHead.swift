@@ -21,7 +21,7 @@ import SwiftUI
 /// note:
 ///
 ///     ✕ Not quite                              [▦ Full table]
-///     ⌃ Drag up to see what went wrong
+///     ⌃ Drag up to see why
 ///
 /// Stacked, Full table stands above the readings, since a short sheet's head has no
 /// readings and a button under them would fall below the short window's foot. A tall

@@ -163,7 +163,7 @@ struct QuizComponentsBench: View {
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "),
                           .axisName("Who the doer can be"), .plain(" missed.")],
-            openLine: "Drag up to see what went wrong",
+            openLine: "Drag up to see why",
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,

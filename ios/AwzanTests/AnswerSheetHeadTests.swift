@@ -66,7 +66,7 @@ struct AnswerSheetHeadTests {
             try RenderedView(
                 AnswerSheetHead(
                     verdict: .tick, verdictWord: "Correct", verdictNote: nil,
-                    openLine: AnswerSheetButton("Drag up to see what went wrong") {}, readingLine: nil,
+                    openLine: AnswerSheetButton("Drag up to see why") {}, readingLine: nil,
                     readingsOpacity: 1, readingsHiddenFromVoiceOver: false, fullTable: fullTable
                 )
                 .frame(width: 342)

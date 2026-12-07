@@ -8,7 +8,7 @@ extension QuizModel {
     /// checked. Nil before Check.
     ///
     ///     تَنْصُرُ, the doer row missed    ✕ Not quite · Four rows right · **Who the doer can be** missed.
-    ///                                    short: ⌃ Drag up to see what went wrong
+    ///                                    short: ⌃ Drag up to see why
     ///                                    two readings · Full table · the doer row's tip · Continue
     ///
     /// Used by: the Quiz screen's bottom inset.
@@ -18,7 +18,7 @@ extension QuizModel {
         return AnswerSheetContent(
             isCorrect: answer.isCorrect,
             verdictNote: Self.rowsMissed(in: answer),
-            openLine: answer.isCorrect ? nil : QuizCopy.dragUpToSeeWhatWentWrong,
+            openLine: answer.isCorrect ? nil : QuizCopy.dragUpToSeeWhy,
             readings: question.feedback.readings.map(QuizCopy.quotedReading),
             fullTable: Self.fullTableChart(of: question),
             typedMiss: Self.typedMiss(in: answer),

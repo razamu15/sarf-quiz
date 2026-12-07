@@ -133,7 +133,7 @@ struct QuizCopyTests {
 
     /// The short sheet's line after a miss, which opens it.
     @Test func theLineThatOpensTheShortSheet() {
-        #expect(QuizCopy.dragUpToSeeWhatWentWrong == "Drag up to see what went wrong")
+        #expect(QuizCopy.dragUpToSeeWhy == "Drag up to see why")
     }
 
     /// The Why? button on a missed row, and its card's heads and button.

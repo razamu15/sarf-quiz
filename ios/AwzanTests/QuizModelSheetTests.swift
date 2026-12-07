@@ -37,7 +37,7 @@ struct QuizModelSheetTests {
         let expected = QuizModel.AnswerSheetContent(
             isCorrect: false,
             verdictNote: [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")],
-            openLine: "Drag up to see what went wrong",
+            openLine: "Drag up to see why",
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
                                                 outlinedSlots: [.p3fs, .p2ms]),
@@ -128,7 +128,7 @@ struct QuizModelSheetTests {
         #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: "يَنْصُرُ", expected: "يَنْصُرَ", divergeAt: 3,
                                                        note: "It diverges at letter 4."))
         #expect(sheet.verdictNote == nil)
-        #expect(sheet.openLine == "Drag up to see what went wrong")
+        #expect(sheet.openLine == "Drag up to see why")
         #expect(sheet.tips == [sheetTip(nil, .produceNasbFatha)])
         #expect(sheet.readings == ["“he will not help”"])
         #expect(sheet.fullTable?.outlinedSlots == [.p3ms])
@@ -175,7 +175,7 @@ struct QuizModelSheetTests {
         let sheet = try #require(model.answerSheet)
         #expect(!sheet.isCorrect)
         #expect(sheet.verdictNote == nil)
-        #expect(sheet.openLine == "Drag up to see what went wrong")
+        #expect(sheet.openLine == "Drag up to see why")
         #expect(sheet.typedMiss == nil)
         #expect(sheet.fullTable?.outlinedSlots == [.p3fs])
         #expect(sheet.fullTable?.shape == ChartShape(tense: .mudari, voice: .majhul, mood: .nasb))

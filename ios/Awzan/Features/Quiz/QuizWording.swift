@@ -144,7 +144,7 @@ enum QuizCopy {
     /// kind of question, and opens the sheet.
     ///
     /// Used by: QuizModel.answerSheet; QuizCopyTests.
-    static let dragUpToSeeWhatWentWrong = "Drag up to see what went wrong"
+    static let dragUpToSeeWhy = "Drag up to see why"
 
     /// The label of the typed word in a typed miss.
     ///
