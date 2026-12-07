@@ -252,6 +252,8 @@ final class TabPagerController: UIViewController {
             popToRoot(tab)
             return
         }
+        // No field has focus on a first open, so starting over ends any typing.
+        pages[tab]?.viewIfLoaded?.endEditing(true)
         startOver(tab)
         var queue: [UIView] = pages[tab]?.viewIfLoaded.map { [$0] } ?? []
         while !queue.isEmpty {
