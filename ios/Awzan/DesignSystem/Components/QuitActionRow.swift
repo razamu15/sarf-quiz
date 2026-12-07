@@ -29,6 +29,10 @@ public struct QuitActionRow<Main: View>: View {
     }
 
     public var body: some View {
+        // FUTURE FIX, the row at the largest text: at the accessibility sizes Quit takes
+        // so much of the row that the main button wraps mid-word ("Continu / e" on the
+        // answer sheet). Stack Quit under the main button there, as AnswerSheetHead
+        // stacks Full table, with a test of the rule.
         HStack(spacing: Midad.space3) {
             if let quit {
                 Button(quit.label, action: quit.action)
