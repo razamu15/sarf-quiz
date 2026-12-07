@@ -41,8 +41,8 @@ struct WordBarSection: View {
     }
 
     /// What the search's ✕ does. With a verb to go back to, it goes back. On the
-    /// first open there is none, so it clears what was typed, and does nothing
-    /// if nothing was.
+    /// first open there is none, so it clears what was typed. With nothing typed
+    /// either it has nothing to do: nil, and the bar shows no ✕.
     static func cancelAction(_ model: TablesModel) -> (() -> Void)? {
         if canGoBack(model) { return { model.cancelSearch() } }
         if case .searching(let query, _) = model.stage, !query.isEmpty { return { model.search("") } }

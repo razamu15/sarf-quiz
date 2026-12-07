@@ -16,8 +16,8 @@ public enum WordBarState: Equatable {
 
 public struct WordBar: View {
     @Binding private var state: WordBarState
-    /// Called by the ✕ while searching, to go back to the chosen verb. Nil if
-    /// there is nothing to go back to.
+    /// Called by the ✕ while searching: back to the chosen verb, or clear what was
+    /// typed. Nil when the ✕ would do nothing, and then the search shows no ✕.
     private let onCancelSearch: (() -> Void)?
     @FocusState private var isFocused: Bool
     /// Set when the student opens the search from a chosen verb, so the field
@@ -56,7 +56,9 @@ public struct WordBar: View {
                         isFocused = true
                     }
                 }
-                clearButton { onCancelSearch?() }
+                if let onCancelSearch {
+                    clearButton(onCancelSearch)
+                }
 
             case .chosen(let citation, let gloss):
                 Button {

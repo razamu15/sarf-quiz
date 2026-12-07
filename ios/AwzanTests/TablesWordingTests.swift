@@ -192,7 +192,7 @@ struct TablesWordBarTests {
         #expect(model.chosen != nil)
     }
 
-    /// With no verb to go back to, the ✕ clears the text; with nothing typed it is inert.
+    /// With no verb to go back to, the ✕ clears the text; with nothing typed there is no ✕.
     @Test func onTheFirstOpenTheCrossClearsWhatWasTyped() {
         #expect(WordBarSection.cancelAction(model) == nil)
         model.search("نص")
@@ -206,6 +206,27 @@ struct TablesWordBarTests {
     /// With a verb to go back to, the ✕ goes back, whatever was typed.
     @Test func withAVerbToReturnToTheCrossGoesBack() throws {
         try rig.show("نصر")
+        model.startSearching()
+        model.search("كتب")
+        WordBarSection.cancelAction(model)?()
+        #expect(model.chosen?.root.key == "نصر")
+    }
+
+    /// The ✕ in each of its four cases: a term typed or not, a verb to go back to or not.
+    /// It shows only where it does something.
+    @Test func theCrossShowsOnlyWhenItHasSomethingToDo() throws {
+        // No term, nothing to go back to: the first open has no ✕.
+        #expect(WordBarSection.cancelAction(model) == nil)
+        // A term, nothing to go back to: the ✕ clears it.
+        model.search("نص")
+        WordBarSection.cancelAction(model)?()
+        #expect(model.stage == .searching(query: "", returningTo: nil))
+        // No term, a verb to go back to: the ✕ goes back.
+        try rig.show("نصر")
+        model.startSearching()
+        WordBarSection.cancelAction(model)?()
+        #expect(model.chosen?.root.key == "نصر")
+        // A term, a verb to go back to: the ✕ goes back, and the term is dropped.
         model.startSearching()
         model.search("كتب")
         WordBarSection.cancelAction(model)?()
