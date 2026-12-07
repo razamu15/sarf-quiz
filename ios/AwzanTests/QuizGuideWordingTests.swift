@@ -1,0 +1,76 @@
+// The callout table: every quiz type has an entry, Break down the word and Write the word have their steps in order with their targets and words, and the two one-tap types have none.
+
+import SarfQuiz
+import Testing
+@testable import Awzan
+
+@Suite("The callouts of each quiz type")
+struct QuizGuideWordingTests {
+    /// Each step's target, at each stage, in order: what the student is shown, one row per step.
+    private func targets(of quizType: QuizType) -> [[QuizGuideTarget?]] {
+        guard case .callouts(let steps) = QuizGuideWording.plan(for: quizType) else { return [] }
+        let stages: [QuizGuideStage] = [.asked, .checkedRight, .checkedMissed, .checkedMissedWithWhyButtons]
+        return steps.map { step in stages.map { step.callout(at: $0)?.target } }
+    }
+
+    @Test func everyQuizTypeHasAnEntry() {
+        for quizType in QuizType.allCases {
+            switch QuizGuideWording.plan(for: quizType) {
+            case .callouts(let steps): #expect(!steps.isEmpty, "\(quizType)")
+            case .noCallouts:          break
+            }
+        }
+    }
+
+    @Test func breakDownTheWord() throws {
+        #expect(targets(of: .identify) == [
+            [.firstParseRow, nil, nil, nil],
+            [.checkButton, nil, nil, nil],
+            [nil, .answerSheet, .answerSheet, .firstWhyRow],
+        ])
+        guard case .callouts(let steps) = QuizGuideWording.plan(for: .identify) else {
+            Issue.record("Break down the word has callouts"); return
+        }
+        #expect(steps[0].callout(at: .asked)?.title == "Pick one chip in each row")
+        #expect(steps[0].callout(at: .asked)?.line == "Each row is one fact about the word.")
+        #expect(steps[1].callout(at: .asked)?.title == "Then tap Check")
+        #expect(steps[1].callout(at: .asked)?.line == "You can change your picks until you do.")
+        #expect(steps[2].callout(at: .checkedRight)?.title == "The sheet sums it up")
+        #expect(steps[2].callout(at: .checkedRight)?.line == "Tap Full table to see the word in its chart.")
+        #expect(steps[2].callout(at: .checkedMissed)?.title == "Drag up to see why")
+        #expect(steps[2].callout(at: .checkedMissed)?.line == "The sheet says what went wrong, with a tip.")
+        #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.title == "Tap Why? to see the mistake")
+        #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.line == "It puts what you picked beside what it is.")
+    }
+
+    /// A written word never has Why? buttons, so a miss gets the sheet either way.
+    @Test func writeTheWord() throws {
+        #expect(targets(of: .produce) == [
+            [.promptCard, nil, nil, nil],
+            [.typedField, nil, nil, nil],
+            [nil, .answerSheet, .answerSheet, .answerSheet],
+        ])
+        guard case .callouts(let steps) = QuizGuideWording.plan(for: .produce) else {
+            Issue.record("Write the word has callouts"); return
+        }
+        #expect(steps[0].callout(at: .asked)?.title == "These facts describe one word")
+        #expect(steps[0].callout(at: .asked)?.line == "Your answer must match all of them.")
+        #expect(steps[1].callout(at: .asked)?.title == "Type it with every ḥaraka")
+        #expect(steps[1].callout(at: .asked)?.line == "Then tap Check.")
+        #expect(steps[2].callout(at: .checkedRight)?.title == "The sheet sums it up")
+        #expect(steps[2].callout(at: .checkedMissed)?.title == "See where it went wrong")
+        #expect(steps[2].callout(at: .checkedMissed)?.line == "The sheet marks the first letter that differs.")
+    }
+
+    @Test func theOneTapTypesHaveNone() {
+        #expect(QuizGuideWording.plan(for: .derived) == .noCallouts(.oneTapAnswersIt))
+        #expect(QuizGuideWording.plan(for: .fromMeaning) == .noCallouts(.oneTapAnswersIt))
+    }
+
+    @Test func theCardsWords() {
+        #expect(QuizGuideWording.next == "Next")
+        #expect(QuizGuideWording.done == "Done")
+        #expect(QuizGuideWording.skip == "Skip")
+        #expect(QuizGuideWording.stepCount(1, of: 3) == "1 of 3")
+    }
+}

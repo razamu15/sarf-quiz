@@ -32,7 +32,7 @@ struct RootView: View {
         .fullScreenCover(item: $model.quizCover) { cover in
             QuizCoverScreen(cover: cover, lexicon: model.lexicon, conjugation: model.conjugation, stats: model.stats,
                             fullTableLabelling: model.settings.fullTableLabelling,
-                            showsWhyButtons: model.settings[.whyButtons])
+                            showsWhyButtons: model.settings[.whyButtons], startGuide: model.startQuizGuide(for:))
         }
         .preferredColorScheme(model.settings[.appearance].colorScheme)
     }

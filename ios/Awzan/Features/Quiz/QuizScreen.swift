@@ -18,6 +18,7 @@ import SwiftUI
 /// inset, so the word and its answers stay on screen above it. The sections draw
 /// and the model decides; this puts them in order and holds what only the screen
 /// keeps: the open peek and Why? card, the sheet's height, the Quit alert and the answer field's focus.
+/// The first time a quiz type is met, its callouts point at the parts of the screen in turn.
 ///
 ///     ✕  ━━ ━━ ── ── ──  3 of 5
 ///     Break down this word
@@ -40,6 +41,8 @@ struct QuizScreen: View {
     @State private var peek: QuizPeekModel?
     /// The parse row whose Why? card is open; nil when none is.
     @State private var whyAxis: ParseAxis?
+    /// This quiz type's callouts, the first time it is met; nil when there are none.
+    @State private var guide: QuizGuide?
     @State private var isAskingToQuit = false
     /// Whether the answer sheet stands tall, with its facts and tips; a drag
     /// on the sheet or its handle sets it.
@@ -76,11 +79,12 @@ struct QuizScreen: View {
     /// every block.
     private static let shortSheetShare: CGFloat = 1.0 / 3
 
-    /// Used by: QuizCoverScreen, and the previews below.
+    /// Used by: QuizCoverScreen, and the previews in QuizScreenPreviews.
     init(run: QuizRun, finish: @escaping @MainActor () -> Void, quit: @escaping @MainActor () -> Void,
          lexicon: LexiconService, conjugation: ConjugationService, fullTableLabelling: ParadigmGridLabelling,
-         showsWhyButtons: Bool) {
+         showsWhyButtons: Bool, guide: QuizGuide?) {
         _model = State(initialValue: QuizModel(run: run))
+        _guide = State(initialValue: guide)
         self.finish = finish
         self.quit = quit
         self.lexicon = lexicon
@@ -135,11 +139,18 @@ struct QuizScreen: View {
                     .onChange(of: model.questionIndex, initial: true) { _, _ in
                         startTheQuestion(scrolling: proxy)
                     }
+                    // Once the callouts stop explaining a typed question, its keyboard rises.
+                    .onChange(of: guide?.shownStep(at: .asked) == nil) { _, isClear in
+                        if isClear, case .typed = model.answerArea, !model.isChecked { isTyping = true }
+                    }
                 }
             }
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heightUnderTheBar = $0 }
         }
         .background(Midad.ground)
+        .overlayPreferenceValue(QuizGuideAnchors.self) { anchors in
+            if let guide { QuizGuideLayer(guide: guide, stage: guideStage, anchors: anchors) }
+        }
         .overlay { whyLayer }
         .overlay { peekLayer }
         .alert(QuizCopy.quitAlertTitle, isPresented: $isAskingToQuit) {
@@ -158,6 +169,7 @@ struct QuizScreen: View {
     /// Used by: the body, in the scroll before Check and above it after.
     private var promptCard: some View {
         QuizPromptSection(prompt: model.prompt, wordSpec: model.promptWordSpec, size: model.promptCardSize)
+            .quizGuideAnchor(.promptCard)
     }
 
     /// The answers, in the question's own mode.
@@ -171,6 +183,7 @@ struct QuizScreen: View {
         case .typed(let text, let isCorrect):
             QuizTypedAnswer(text: text, isCorrect: isCorrect, isFocused: $isTyping,
                             enter: { model.enterText($0) }, submit: check)
+                .quizGuideAnchor(.typedField)
         case .parse(let rows):
             QuizParseAnswers(rows: rows, whyRows: Set(rowExplanations.keys), openWhy: { whyAxis = $0 }) {
                 model.tapChip($0, in: $1)
@@ -192,6 +205,7 @@ struct QuizScreen: View {
                                        openFullTable: openPeek, continueOn: {
                     continueOn(sheet.continueStep, from: questionIndex)
                 }, quit: tapQuit)
+                .quizGuideAnchor(.answerSheet)
                 .transition(.move(edge: .bottom))
             } else {
                 checkRow
@@ -226,6 +240,7 @@ struct QuizScreen: View {
     private var checkButton: some View {
         Button(QuizCopy.check, action: check)
             .buttonStyle(.midadPrimary)
+            .quizGuideAnchor(.checkButton)
     }
 
     /// Each missed row's Why? card, by row; none with the setting off.
@@ -234,6 +249,9 @@ struct QuizScreen: View {
     private var rowExplanations: [ParseAxis: QuizModel.RowExplanation] {
         showsWhyButtons ? model.rowExplanations(lexicon: lexicon, conjugation: conjugation) : [:]
     }
+
+    /// Where the question stands for the callouts.
+    private var guideStage: QuizGuideStage { model.guideStage(hasWhyButtons: !rowExplanations.isEmpty) }
 
     /// The open Why? card over everything, fading in and out.
     ///
@@ -294,6 +312,7 @@ struct QuizScreen: View {
     /// Used by: the sheet's Continue, with the question it was drawn for.
     private func continueOn(_ step: QuizModel.ContinueStep, from questionIndex: Int) {
         guard questionIndex == model.questionIndex, model.isChecked else { return }
+        guide?.questionLeft(at: guideStage)
         switch step {
         case .nextQuestion: model.advance()
         case .seeResults:   leave(by: finish)
@@ -367,7 +386,8 @@ struct QuizScreen: View {
         proxy.scrollTo(Self.topAnchor, anchor: .top)
         isSheetTall = false
         whyAxis = nil
-        if case .typed = model.answerArea {
+        // The keyboard waits while a callout explains the screen.
+        if case .typed = model.answerArea, guide?.shownStep(at: .asked) == nil {
             isTyping = true
         }
     }
