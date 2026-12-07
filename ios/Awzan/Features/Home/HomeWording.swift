@@ -7,11 +7,6 @@ import Foundation
 /// Used by: the Home screen and its sections; the Stats wording (a count and an
 /// accuracy); HomeWordingTests.
 enum HomeWording {
-    static let screenTitle = "Abwab"
-
-    /// The one sentence under the wordmark.
-    static let tagline = "The easiest way to learn ṣarf"
-
     // MARK: Quick practice
 
     static let quickPracticeTitle = "Quick practice"

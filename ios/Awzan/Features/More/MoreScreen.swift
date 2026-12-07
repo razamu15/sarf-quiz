@@ -3,7 +3,8 @@
 import SwiftData
 import SwiftUI
 
-/// The student's Study settings, the Full table settings, then their stored history, then About, and in a
+/// The student's Study settings, the Full table settings, then their stored history, then About (with How
+/// it works, which opens the welcome screen again), and in a
 /// debug build the way to the debug page. The sections do the drawing and the
 /// models do the reading and saving; this only puts them in order.
 ///
@@ -30,7 +31,7 @@ struct MoreScreen: View {
                     MoreStudySection(model: model, openStatsAndHistory: { stacks.more = .statsAndHistory })
                     MoreFullTableSection(model: model)
                     MoreYourDataSection(history: history)
-                    MoreAboutSection(model: model, showsLicences: stacks.moreShows(.licences))
+                    MoreAboutSection(model: model, showsLicences: stacks.moreShows(.licences), openWelcome: app.openWelcome)
                     #if DEBUG
                     MoreDebugSection(model: model, showsDebugPage: stacks.moreShows(.debug))
                     #endif

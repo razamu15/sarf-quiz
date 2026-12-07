@@ -1,0 +1,70 @@
+// The welcome screen's word: the conjugation service makes يَكْتُبُونَ from it, and a real parse card of that word gets the example's tip on a mixed-up Iʿrāb row.
+
+import Foundation
+import SarfCore
+import Testing
+@testable import SarfQuiz
+
+@Suite("The welcome screen's example word")
+struct IntroductionExampleTests {
+    private let lexicon: LexiconService
+    private let conjugation: ConjugationService
+    private let example = IntroductionExample.yaktubuna
+
+    init() throws {
+        lexicon = try LexiconService.load()
+        conjugation = try ConjugationService.load()
+    }
+
+    @Test func itsWordIsYaktubuna() throws {
+        let root = try #require(lexicon.root(forKey: example.rootKey))
+        let word = conjugation.conjugate(ConjugationSpec(root: root, form: example.form, shape: example.shape),
+                                         slot: example.slot)
+        #expect(word == "يَكْتُبُونَ")
+    }
+
+    /// The Iʿrāb state it names is the chart's own mood.
+    @Test func itsIrabStateIsItsChartsMood() {
+        #expect(example.shape.mood == .raf)
+        #expect(example.irabState == .raf)
+    }
+
+    /// The tip the welcome shows is the one the quiz gives: a card of يَكْتُبُونَ with
+    /// manṣūb or majzūm picked on its Iʿrāb row gets it through the public lookup.
+    @Test func itsTipIsTheOneTheIrabRowGives() throws {
+        let card = try card()
+        #expect(try irabTip(card, picked: [.nasb]) == example.irabTip)
+        #expect(try irabTip(card, picked: [.jazm]) == example.irabTip)
+        #expect(example.irabTip.english == "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.")
+    }
+
+    // MARK: Helpers
+
+    /// A real parse card of the example's word, drawn from a plan of every present mood.
+    private func card() throws -> Question {
+        let plan = QuizPlan(
+            quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
+            forms: [.i], verbTypes: [.salim], length: .fixed(10))
+        let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
+        let live: [ParseAxisRule]? = switch Relevance(of: pool, droppedForSession: []) {
+        case .parseCard(let live, _): live
+        case .questionKinds:          nil
+        }
+        let root = try #require(lexicon.root(forKey: example.rootKey))
+        let spec = ConjugationSpec(root: root, form: example.form, shape: example.shape)
+        let word = try #require(conjugation.conjugate(spec, slot: example.slot))
+        var random = SeededRandomSource(seed: 0)
+        return parseQuestion(asking: try #require(live, "a parse plan asks a parse card"),
+                             about: DrawnWord(conjugationSpec: spec, slot: example.slot, word: word), in: pool,
+                             using: &random)
+    }
+
+    /// The Iʿrāb row's tip with `states` picked there and every other row right.
+    private func irabTip(_ card: Question, picked states: Set<IrabState>) throws -> Tip? {
+        let rows = try #require(parseRows(of: card), "a parse card's response is its rows")
+        let picks = rightPicks(for: rows).merging([.mood: Set(states.map { OptionKey.irabState($0) })]) { _, new in new }
+        let answer = grade(card, .parse(picked: picks), answeredAt: Date(timeIntervalSince1970: 0))
+        let confusion = try #require(Confusion.all(in: answer).first { $0.category == .mood }, "the Iʿrāb row was missed")
+        return Tip.answering(confusion, in: card)
+    }
+}

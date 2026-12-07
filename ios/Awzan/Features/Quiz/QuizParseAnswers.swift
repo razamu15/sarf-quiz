@@ -18,7 +18,8 @@ import SwiftUI
 ///     before   Form I II X · Tense past present · ┃ Iʿrāb ☐ marfūʿ … · Voice · Who the doer can be ☐ he ☐ she …
 ///     checked  Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Who the doer can be ✕ (every chip)
 ///
-/// Each row carries its axis as its id, so the screen can scroll to the first missed one.
+/// Each row carries its axis as its id, so the screen can scroll to the first missed one,
+/// and the first row and the first Why? row are marked for the callouts.
 ///
 /// Used by: the Quiz screen, for a parse card.
 struct QuizParseAnswers: View {
@@ -43,8 +44,15 @@ struct QuizParseAnswers: View {
                     }
                 }
                 .id(row.axis)
+                .quizGuideAnchor(row.axis == rows.first?.axis ? .firstParseRow : nil)
+                .quizGuideAnchor(row.axis == firstWhyAxis ? .firstWhyRow : nil)
             }
         }
+    }
+
+    /// The first row, in card order, that has a Why? button; nil when none has.
+    private var firstWhyAxis: ParseAxis? {
+        rows.first { whyRows.contains($0.axis) }?.axis
     }
 
     /// The chips a row shows: every one, until the row is graded right; then only

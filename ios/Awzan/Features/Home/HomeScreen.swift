@@ -35,9 +35,9 @@ struct HomeScreen: View {
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: wordmarkWidth)
-                        .accessibilityLabel(HomeWording.screenTitle)
+                        .accessibilityLabel(AppWording.name)
                         .accessibilityAddTraits(.isHeader)
-                    Text(HomeWording.tagline)
+                    Text(AppWording.tagline)
                         // CHOICE: `reading` (19/26, the serif's italic); the design sets the
                         // sentence at 20/27 upright, which no style holds.
                         .typeStyle(.reading)
