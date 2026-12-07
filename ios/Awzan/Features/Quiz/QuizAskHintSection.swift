@@ -23,6 +23,7 @@ struct QuizAskHintSection: View {
             .typeStyle(.body)
             .foregroundStyle(Midad.inkMuted)
             .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity)
             .accessibilityLabel(spokenLine)
     }
@@ -35,10 +36,18 @@ struct QuizAskHintSection: View {
     /// Used by: the body.
     private var line: Text {
         guard let example else { return Text(hint) }
-        let arabicFont = RunningText.arabicRunFont(.arabicBody)
-        let vowelled = Text(example.vowelled.bidiIsolated).font(arabicFont).foregroundStyle(Midad.ink)
-        let bare = Text(example.bare.bidiIsolated).font(arabicFont).foregroundStyle(Midad.inkFaint)
+        let vowelled = arabic(example.vowelled, ink: Midad.ink)
+        let bare = arabic(example.bare, ink: Midad.inkFaint)
         return Text("\(hint) \(vowelled)\(Self.noBreakSpace)\(mark(.tick))\(Self.emSpace)\(bare)\(Self.noBreakSpace)\(mark(.cross))")
+    }
+
+    /// An Arabic word in the Arabic face, between isolate marks left in the line's own face:
+    /// set in the Arabic face they measure wider than drawn, and the line is cut short with "…".
+    ///
+    /// Used by: `line`, for each word of the example.
+    private func arabic(_ word: String, ink: Color) -> Text {
+        let run = Text(word).font(RunningText.arabicRunFont(.arabicBody)).foregroundStyle(ink)
+        return Text("\(Self.firstStrongIsolate)\(run)\(Self.popDirectionalIsolate)")
     }
 
     /// A verdict mark set in the line, at the line's own scaled size.
@@ -59,6 +68,8 @@ struct QuizAskHintSection: View {
             + "\(example.bare), \(VerdictMark.cross.accessibilityName)."
     }
 
+    private static let firstStrongIsolate = "\u{2068}"
+    private static let popDirectionalIsolate = "\u{2069}"
     private static let noBreakSpace = "\u{00A0}"
     private static let emSpace = "\u{2003}"
 }
