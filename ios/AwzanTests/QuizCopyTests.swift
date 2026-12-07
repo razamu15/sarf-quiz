@@ -113,6 +113,17 @@ struct QuizCopyTests {
         #expect(QuizCopy.seeResults == "See results")
     }
 
+    // MARK: The write-the-word question
+
+    @Test func theWriteTheWordCardsWords() {
+        #expect(QuizCopy.specFactsLabel == "Write the word that is all of these")
+        #expect(QuizCopy.specDoerLabel == "Doer")
+    }
+
+    @Test func theTypedFieldsPlaceholder() {
+        #expect(QuizCopy.typedFieldPlaceholder == "Type it with its ḥarakāt")
+    }
+
     /// The headline says which verb the word is from, and its form when it has one.
     @Test func theSourceLine() {
         #expect(QuizCopy.sourceLine(citation: "نَصَرَ يَنْصُرُ", formName: "Form I") == "from نَصَرَ يَنْصُرُ · Form I")

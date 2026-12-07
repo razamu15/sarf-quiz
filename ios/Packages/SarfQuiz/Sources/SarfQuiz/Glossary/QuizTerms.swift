@@ -81,7 +81,8 @@ extension ParseAxis {
     /// A parse row's label. The iʿrāb row's id is `mood`; it reads Iʿrāb.
     ///
     /// Used by: the parse card's rows, the answer sheet's line naming the rows
-    /// missed, Results' miss card.
+    /// missed, Results' miss card, the write-the-word card's row names
+    /// (QuizSpecPrompt.facts, all but Doer).
     public var label: String {
         switch self {
         case .form:   return "Form"
@@ -223,6 +224,7 @@ extension Question {
     ///
     ///     parse         Pick an answer in every row, then tap Check.
     ///     derivedPick   Tap the correct ism fāʿil.
+    ///     produce       Put a ḥaraka on every letter:   (hintExample follows it)
     ///
     /// A pick-the-derivative hint names the noun its word spec is, as its ask does.
     ///
@@ -241,9 +243,26 @@ extension Question {
         case .derivedForm:
             return "Select the verb form it's built on."
         case .produce:
-            return "Type the word with complete ḥarakāt."
+            return "Put a ḥaraka on every letter:"
         case .fromMeaning:
             return "Tap the Arabic verb that has this meaning."
+        }
+    }
+
+    /// The two words the hint shows after its sentence, on a question answered by
+    /// typing. Nil on every other.
+    ///
+    ///     produce, root نصر   دَرَسَ ✓   درس ✗
+    ///     produce, root درس   ذَهَبَ ✓   ذهب ✗
+    ///
+    /// Used by: QuizModel.ask, which the Quiz screen draws under the card.
+    public var hintExample: VowellingExample? {
+        switch category {
+        case .produce:
+            // The example is never the answer, so a question on د ر س gets another root's word.
+            return wordSpec.rootKey == "درس" ? .dhahaba : .darasa
+        case .parse, .derivedPick, .derivedKind, .derivedForm, .fromMeaning:
+            return nil
         }
     }
 }

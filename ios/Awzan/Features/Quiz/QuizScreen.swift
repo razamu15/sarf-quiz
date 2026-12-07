@@ -113,7 +113,7 @@ struct QuizScreen: View {
                                 .id(Self.topAnchor)
                             }
                             if let ask = model.ask {
-                                QuizAskHintSection(hint: ask.hint)
+                                QuizAskHintSection(hint: ask.hint, example: ask.hintExample)
                             }
                             answers
                                 .id(Self.answersAnchor)
@@ -123,6 +123,10 @@ struct QuizScreen: View {
                         .padding(.bottom, Midad.space6)
                     }
                     .scrollDismissesKeyboard(.interactively)
+                    // The system scrolls only the text into view; this lifts the field's whole box above Check.
+                    .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in
+                        proxy.scrollTo(Self.answersAnchor, anchor: .bottom)
+                    }
                     .safeAreaInset(edge: .bottom, spacing: 0) { dock }
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heightOfTheAnswers = $0 }
                     .onChange(of: model.isChecked) { _, isChecked in

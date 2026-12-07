@@ -100,7 +100,7 @@ struct QuizTermsTests {
 
     @Test func hints() throws {
         #expect(try QuestionSamples.parseCard().hint == "Pick an answer in every row, then tap Check.")
-        #expect(try QuestionSamples.produce().hint == "Type the word with complete ḥarakāt.")
+        #expect(try QuestionSamples.produce().hint == "Put a ḥaraka on every letter:")
         #expect(try QuestionSamples.derivedKind().hint == "Select the type of derived noun that this word is.")
         #expect(try question(.derivedForm, about: .ismFail).hint == "Select the verb form it's built on.")
         #expect(try QuestionSamples.fromMeaning().hint == "Tap the Arabic verb that has this meaning.")

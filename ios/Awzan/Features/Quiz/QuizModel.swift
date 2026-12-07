@@ -136,13 +136,13 @@ extension QuizModel {
     /// already say what was asked.
     ///
     ///     parse     Break down this word · Pick an answer in every row, then tap Check.
-    ///     produce   Write this verb · Type the word with complete ḥarakāt.
+    ///     produce   Write this verb · Put a ḥaraka on every letter: · دَرَسَ / درس
     ///
     /// Used by: the Quiz screen, above and under the card.
     var ask: Ask? {
         if isChecked { return nil }
         let question = run.currentQuestion
-        return Ask(sentence: question.ask, hint: question.hint)
+        return Ask(sentence: question.ask, hint: question.hint, hintExample: question.hintExample)
     }
 
     /// Whether the Check button is there, and whether it takes a tap. A one-pick
