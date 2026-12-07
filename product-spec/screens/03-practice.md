@@ -1,7 +1,7 @@
 # Practice
 
 > **Job:** describe a **pool of words**, see — before you tap Start — exactly what that pool will ask and how much of it there is, choose a length, go.
-> **Tab:** Practice · **Design:** `guide/04-practice.md`, components *PracticeScreen · SetupBar · ChartScope · Chip*.
+> **Tab:** Practice · **Design:** `guide/04-practice.md`, components *PracticeScreen · ChartScope · Chip*. **The design's pinned setup bar is replaced** by a floating Start row and a "This setup asks" block (D101, D102).
 > **Rules for what gets asked:** [`reference/questions.md`](../reference/questions.md) § Relevance. **Content available:** [`reference/content.md`](../reference/content.md).
 
 <table>
@@ -12,7 +12,7 @@
 </tr>
 </table>
 
-> 🔒 **D-69 · This is the Practice iOS builds** — **one scrolling screen with a pinned setup bar.** You chose the design's screen over both layouts the prototype has: the frozen one-screen *classic* (seven chip rows, consequences at the bottom) and the five-page *wizard* (type → verbs → charts → length → Ready page with a sample question). iOS ships **no `practiceFlow` setting**.
+> 🔒 **D-69 · This is the Practice iOS builds** — **one scrolling screen with Start always in reach** (a pinned setup bar in the design; a floating row since D101). You chose the design's screen over both layouts the prototype has: the frozen one-screen *classic* (seven chip rows, consequences at the bottom) and the five-page *wizard* (type → verbs → charts → length → Ready page with a sample question). iOS ships **no `practiceFlow` setting**.
 > **Kept:** the invariant that **the Practice UI never constructs a plan** (D-34), so any layout can be replaced later with no migration.
 > **Dropped with the wizard** (♻️ D-42, all decided in Aug 2026): its **sample question** ("the feature", A2·Q2), its footer **delta line** (A2·Q3 — the design removed it on purpose), the Ready page's **Edit** button, and *always opens at step 1*. A sample-question preview could be added to this screen later as an addition, not a layout.
 
@@ -20,17 +20,31 @@
 
 ## Anatomy, top to bottom
 
+Since 2026-12-02 the controls sit in **three cards, one open at a time**; a closed card shows its answer as pills and a
+one-line helper, and **a closed card hides its helper while another card is open** (kept on purpose, D106).
+
 | # | Section | Control | Notes |
 |---|---|---|---|
-| 1 | **Title** | serif screen title "Practice" | |
-| 2 | **What kind of question** | four **cards**, two by two, single-select | Arabic term beside the English, one-line explanation each (D-35). |
-| 3 | **Verb type** | chips, multi-select | Sound · Doubled · Assimilated · Hollow · Defective, each with its Arabic. Then one sentence: *"Hamzated and lafīf verbs arrive in a later version."* |
-| 4 | **Form** | chips, multi-select | Numeral + **wazn** (`II فَعَّلَ`). **Same label, control and chips as the Tables screen's, without IX**, which has no charts to drill (owner, 2026-11-10), **and with Form I as `I مُجَرَّد`**, because Practice spans every bāb where Tables shows one root's (owner, 2026-11-11) — the second place a student picks a form. |
-| 5 | **Tense** | chips, multi-select | māḍī · muḍāriʿ · amr, each with its Arabic. |
-| 6 | **Iʿrāb** *of the muḍāriʿ* | chips, multi-select | Directly under Tense, indented behind a rule. marfūʿ · manṣūb · majzūm. |
+| 1 | **Title** | serif screen title "Practice" | 🔒 **D105** One line under it: *"Build a quiz on exactly the ṣarf you want to practise."* |
+| 2 | **What kind of question** *(card)* | four **cards**, two by two, single-select | Arabic term beside the English, one-line explanation each (D-35). Opens with *"Choose one kind of question for the quiz."* |
+| 3 | **Verb type** *(in the Which verbs card)* | chips, multi-select | Sound · Doubled · Assimilated · Hollow · Defective, each with its Arabic. 🔒 **D104** No sentence about hamzated and lafīf verbs. |
+| 4 | **Form** *(same card)* | chips, multi-select | Numeral + **wazn** (`II فَعَّلَ`). **Same label, control and chips as the Tables screen's, without IX**, which has no charts to drill (owner, 2026-11-10), **and with Form I as `I مُجَرَّد`**, because Practice spans every bāb where Tables shows one root's (owner, 2026-11-11) — the second place a student picks a form. |
+| 5 | **Tense** *(in the Which charts card)* | chips, multi-select | māḍī · muḍāriʿ · amr, each with its Arabic. |
+| 6 | **Iʿrāb** *of the muḍāriʿ* | chips, multi-select | Directly under Tense. marfūʿ · manṣūb · majzūm. |
 | 7 | **Voice** | chips, multi-select | maʿrūf · majhūl. |
-| 8 | **Chart count** | one line | **"2 of 9 charts in scope"** — nine being what exists. |
-| 9 | **Setup bar** *(pinned)* | see below | Docked at the bottom, always visible. |
+| 8 | **This setup asks** *(only with the setting on)* | a dashed block below the cards | 🔒 **D102** The count, the kinds asked, the kinds not asked. See below. |
+| 9 | **Length and Start** *(floating)* | a length capsule and a Start capsule | 🔒 **D101** Above the tab bar; the page scrolls under them. See below. |
+
+🔒 **D103** **Every sub-heading in an open card** (Verb type, Form, Tense, Iʿrāb, Voice) is 17pt semibold ink with one sentence
+under it, in these words:
+
+| Sub-heading | Sentence |
+|---|---|
+| Verb type | Select verb types you want to include. |
+| Form | Select which forms you want to include. |
+| Tense | Select the tenses you want to practice. |
+| Iʿrāb | Select which endings of the muḍāriʿ you want to include. |
+| Voice | Select which voices you want. |
 
 **Quiz-type cards** (verbatim; the **ids never change** — they are written into every stored answer):
 
@@ -46,34 +60,37 @@
 
 ---
 
-## The setup bar — the consequences, pinned where you can see them
+## Length and Start — floating above the tab bar
 
-<table>
-<tr>
-<td><img src="../../design/midad/screenshots/09-practice.png" width="235"></td>
-<td valign="top">
+🔒 **D101** The opaque setup bar is gone. Two capsules float over the page, above the tab bar, on a short fade of the
+ground colour: the **length** (`5 | 15 | ∞`) and a gold **Start**. The page scrolls under them, and its end clears them.
 
-Read top to bottom it is one sentence: **what you will be asked → how much of it there is → how many you want → go.**
+- **Start no longer carries the count.** It reads *Start*, nothing else.
+- **The length lives here, not in the body.** Everything above decides *what can be asked*; the length decides *how many
+  of those you want* and changes nothing about the pool. **∞** is endless.
+- **A setup that cannot start** says why on a line just above the row (*"Nothing — widen the selection"*, or *"No question
+  could be drawn — widen the selection"* after a Start that drew nothing). Start is **disabled but keeps its shape**.
 
-1. **This setup asks** — label on the left, **`≈ 1,400 words`** on the same line. *(For `identify` the unit is now a **word**, because one word is one parse card — D-72. The other three types still count questions.)*
-2. **Each word asks —** every **live** axis, ticked: `✓ Form  ✓ Tense  ✓ Who the doer can be`.
-3. Every **retired** axis, **with its reason**, one line each:
-   *Voice — only one voice reachable* · *Iʿrāb — iʿrāb needs the muḍāriʿ in more than one state*.
-4. **How many** — a small labelled segmented control: `5 · 10 · 20 · ∞`.
-5. **Start** — full width, primary.
+## This setup asks — below the cards, only when asked for
 
-</td>
-</tr>
-</table>
+🔒 **D102** With More's **Show what a setup asks** on (off by default), a block in a dashed outline follows the last
+card. With it off **no count shows anywhere on Practice**; you accepted that.
 
-🎨 **D-38** — decisions inside the bar:
+```
+This setup asks                          ≈ 1,400 words
+ASKED       ✓ Form   ✓ Tense   ✓ Who the doer can be
+NOT ASKED   Iʿrāb · muḍāriʿ always marfūʿ   Voice · always maʿrūf
+```
 
-- **Everything in it is live.** Every tap above moves the count, the ticks and the reasons together.
-- **Labels and reasons are the rule registry's own `label` and `reason`, printed verbatim.** The view cannot reword them, and a new question kind names itself here by existing.
-  The reason is the part that matters: a struck-through kind says a question went away; *"iʿrāb needs the muḍāriʿ in more than one state"* says **which axis to widen to get it back.**
-- **No delta line** ("↓ from 10,192 — no longer asking Voice"). An earlier draft had one; it is gone because the panel already shows the event happening — the kind leaves the ticked row and reappears as a reason. The *size* of the change is what is lost, and that is the cheaper half.
-- **The length lives here, not in the body.** Everything above decides *what can be asked* and moves the count; the length decides *how many of those you want* and changes nothing about the pool. It is a **small control on a labelled row** (34pt) — a full-size segmented control beside Start read as a second action competing with it. **∞** is endless, which also keeps four values narrow enough to sit opposite the label.
-- **Nothing live** → *"Nothing — widen the selection"*, and every kind prints its reason: the empty state is a list of instructions, not a dead end. Start is **disabled but keeps its shape**, so the bar does not resize when it becomes available.
+- **The header holds the count.** For `identify` the unit is a **word** (one word is one parse card — D-72); the other
+  three types still count questions.
+- **Asked:** every **live** kind, ticked, by the glossary's label.
+- **Not asked:** every **retired** kind with **the value it always takes** in this pool, read off the pool itself
+  (`CountedSetup.notAskedKinds` in SarfQuiz). A kind with no value at all (the iʿrāb of a māḍī-only pool) shows its
+  rule's reason instead. No Not asked row when every kind is asked.
+- **Everything in it is live.** Every tap above moves the count, the ticks and the values together.
+- **Nothing in scope:** the header alone, *Nothing in scope*.
+- **No delta line** ("↓ from 10,192 — no longer asking Voice"), as before (D-38).
 
 **For `identify` the count is `≈ real cells in the pool`** — one parse card per cell (D-16, D-72). It is no longer multiplied by
 the live kinds, because the kinds are no longer separate questions; they are rows of the one card, and the ticked list beside the
@@ -124,7 +141,7 @@ The corpus grows; regenerate rather than trust these — the recipe is the scrip
 - **Verb types use the terms a student is taught:** Sound سَالِم · Doubled مُضَاعَف · Assimilated مِثَال · Hollow أَجْوَف · Defective نَاقِص.
   **Two layers, deliberately:** the UI offers the group ("Hollow"); the plan stores the **engine types** (`ajwaf_waw` + `ajwaf_ya`). Expand **once, at the UI boundary** (D-33) — carrying a group name into plan data silently killed a Home drill.
 - **Form chips lead with the numeral and follow with the wazn**, not the bāb's maṣdar name (shorter, and the wazn is how a form is recognised on sight): `I مُجَرَّد` · `II فَعَّلَ` · `III فَاعَلَ` · `IV أَفْعَلَ` · … · `X اِسْتَفْعَلَ`. Keep the maṣdar names (`بَابُ التَّفْعِيل`) for the Tables header, where there is room.
-- **Do not advertise what v1 cannot play.** No mahmūz or lafīf chips — one sentence says they arrive later. A choice that does not exist in this version is a **sentence under the row, never a disabled chip** (a disabled chip means "exists but cannot apply").
+- **Do not advertise what v1 cannot play.** No mahmūz or lafīf chips, and since **D104** no sentence about them either. Never a disabled chip for a choice that does not exist in this version (a disabled chip means "exists but cannot apply").
 - **Bāb is not a control** (D-18) — and since **D-76** it is not a question either. A root's Form I bāb is a lexical fact, so filtering by bāb would really be filtering the roots; and it cannot be read off a single conjugated word. It survives in the answer sheet's explanation.
 - **What a quiz asks is not a control either** (D-15). The app decides from the pool; the user only shapes the pool.
 
@@ -144,7 +161,7 @@ The corpus grows; regenerate rather than trust these — the recipe is the scrip
 3. Build the session and present the quiz cover. Mode = **`custom`**, or **`endless`** when the length is ∞. The plan is stored **verbatim** with the session — it is what *Same setup again* and Home's hero replay.
 4. A stored plan is **validated on the way back in** (`planFrom`): a verb type or form that no longer exists is **dropped, and the user is told** ("3 verb types from this session are no longer available") rather than quietly running a smaller quiz.
 
-The old `alert("No questions possible")` is **unreachable by design**: Start is disabled whenever the count is zero.
+The old `alert("No questions possible")` is **unreachable by design**: Start is disabled whenever the pool is empty.
 
 ---
 
@@ -160,22 +177,22 @@ The old `alert("No questions possible")` is **unreachable by design**: Start is 
 
 ## Mock-up caveats
 
-- **Screenshots 09 and 10 show no tab bar.** Home and Tables do. The tab bar is the platform's and must stay; the setup bar docks **directly above it**. That costs vertical space — check the asks panel, the length row and Start on the **smallest supported phone** with all five kinds listed.
+- **Screenshots 09, 10 and 18 show the design's pinned setup bar**, which iOS replaced (D101, D102). They show no tab bar; the tab bar is the platform's and must stay, with the floating row above it.
 - The chip counts are real engine output for **Sound verbs, forms I, II, X**; the Verb-type and Form sections are fixed in the mock and only the three chart axes move the number. The Form row shows only I–IV and X (Q-13).
-- Screenshot 09's `Voice —` and `Iʿrāb —` lines are the retired kinds; 10 shows the state after scrolling, where the setup bar has not moved.
 
 ## Acceptance
 
-- [ ] The setup bar is visible at every scroll position and above the tab bar; Start is the only primary button.
-- [ ] Tapping any chip updates the count, the ticks and the reasons **without blocking scrolling** (the pool walk conjugates every candidate cell — run it off the main actor).
-- [ ] Reasons are the registry's strings verbatim; adding a question kind to the registry lists it here with no view change.
+- [ ] The length and Start float above the tab bar at every scroll position, and the page's end scrolls clear of them; Start is the only primary button and carries no count.
+- [ ] With the setting on, tapping any chip updates the block's count, ticks and values **without blocking scrolling** (the pool walk conjugates every candidate cell — run it off the main actor).
+- [ ] With the setting off, no count shows anywhere on Practice.
+- [ ] Each kind not asked shows the value it always takes (`Voice · always maʿrūf`), or its rule's reason when it has none.
 - [ ] Dropping the muḍāriʿ leaves the iʿrāb selection intact; adding it back restores it.
 - [ ] amr-only disables both voice chips and states why; the chart count reads `1 of 9`.
-- [ ] Zero live axes → "Nothing — widen the selection", every reason listed, Start disabled at unchanged size.
+- [ ] An empty pool → "Nothing — widen the selection" above the row, Start disabled at unchanged size.
 - [ ] The `identify` count reads **words**, and equals the pool's real cells — not cells × axes.
 - [ ] **Form** appears in the ticked list whenever more than one form is selected, and retires with *only one form selected*.
-- [ ] No **Bāb** row appears in the asks panel, live or retired.
+- [ ] No **Bāb** row appears in the block, asked or not.
 - [ ] Choosing *Derived nouns* removes the chart scope; choosing another type restores it with its selection.
 - [ ] The stored plan holds engine types (`ajwaf_waw`), never group names.
-- [ ] No mahmūz / lafīf chip anywhere; the sentence appears once.
+- [ ] No mahmūz / lafīf chip and no sentence about them.
 - [ ] Grep proves `draft.plan()` is the only call site that builds a plan on the start path.

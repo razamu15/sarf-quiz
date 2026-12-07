@@ -100,7 +100,7 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
 /// Arabic style out at its line height, as CSS does, belongs in TypeStyle.
 ///
 /// Used by: Tables' tense, voice and mood rows; More's setting rows (Study, and the
-/// debug page's levers); SetupBar, for the quiz length; the Stats | History page's
+/// debug page's levers); the Stats | History page's
 /// control and the Stats breakdown's scope; the gallery's benches; and
 /// SegmentedRowTests.
 public struct SegmentedRow<Value: Hashable>: View {
@@ -201,7 +201,7 @@ private extension View {
 }
 
 @MainActor private func smallSegmentedSample(_ length: Binding<String>) -> some View {
-    // A quiz's length, beside its label, as the setup bar has it.
+    // A quiz's length, beside its label.
     HStack {
         SectionLabel("How many").fixedSize()
         Spacer()

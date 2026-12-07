@@ -1,0 +1,142 @@
+// The length capsule and the gold Start capsule that float over Practice, above the tab bar, with a fade behind them.
+
+import SwiftUI
+
+/// Whether Start can run, and if not, the line that says why.
+///
+///     .ready
+///     .blocked(reason: "Nothing — widen the selection")
+///
+/// Used by: FloatingStartRow; PracticeStartRowSection, which decides it from the count.
+public enum StartAvailability: Equatable, Sendable {
+    case ready
+    case blocked(reason: String)
+}
+
+/// How many to play and Start, floating over the page: a raised capsule of lengths
+/// and a gold Start capsule filling the rest of the row. No band sits behind them,
+/// only a fade from clear to the page's ground, so the page reads up to the row.
+/// While Start can't run, one muted line on a small capsule above the row says why,
+/// and Start is off.
+///
+///                    ( Nothing — widen the selection )
+///     ( 5 | 15 | ∞ )  (            Start             )
+///
+/// Used by: PracticeStartRowSection, which Practice floats above the tab bar; the
+/// gallery's PracticeHomeBench; and FloatingStartRowTests.
+public struct FloatingStartRow<Length: Hashable>: View {
+    private let availability: StartAvailability
+    private let lengthLabel: String
+    private let lengths: [Segment<Length>]
+    @Binding private var length: Length
+    private let startLabel: String
+    private let start: () -> Void
+
+    /// - Parameters:
+    ///   - lengthLabel: what a screen reader calls the lengths: `How many`.
+    ///   - startLabel: Start's only words: `Start`.
+    public init(availability: StartAvailability, lengthLabel: String, lengths: [Segment<Length>],
+                length: Binding<Length>, startLabel: String, start: @escaping () -> Void) {
+        self.availability = availability
+        self.lengthLabel = lengthLabel
+        self.lengths = lengths
+        self._length = length
+        self.startLabel = startLabel
+        self.start = start
+    }
+
+    /// The row's height above the fade: Start's, which the length capsule matches.
+    static var rowHeight: CGFloat { MidadButtonStyle.Kind.primary.minHeight }
+
+    /// How tall the fade behind the row is, from the tab bar up.
+    static var fadeHeight: CGFloat { 96 }
+
+    public var body: some View {
+        VStack(spacing: Midad.space2) {
+            if case .blocked(let reason) = availability {
+                blockedLine(reason)
+            }
+            HStack(spacing: Midad.space3) {
+                FloatingLengthCapsule(lengths, selection: $length, height: Self.rowHeight)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel(lengthLabel)
+                Button(startLabel, action: start)
+                    .buttonStyle(FloatingStartStyle())
+                    .disabled(availability != .ready)
+            }
+        }
+        .padding(.horizontal, Midad.space4)
+        .padding(.bottom, Midad.space3)
+        .frame(maxWidth: .infinity)
+        .background(alignment: .bottom) {
+            // CHOICE: the fade reaches past the row's top, so a line scrolling under
+            // the row has already faded before it meets a button.
+            LinearGradient(stops: [.init(color: Midad.ground.opacity(0), location: 0),
+                                   .init(color: Midad.ground, location: 0.78)],
+                           startPoint: .top, endPoint: .bottom)
+                .frame(minHeight: Self.fadeHeight)
+                .padding(.top, -Midad.space8)
+                .allowsHitTesting(false)
+        }
+        // The lengths always run left to right, as on every segmented row.
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    // CHOICE: muted, not `wrong`: an empty setup is a state to widen, not a mistake.
+    /// The line saying why Start is off, on a small raised capsule so it reads over
+    /// the page.
+    private func blockedLine(_ reason: String) -> some View {
+        Text(reason)
+            .typeStyle(.label)
+            .foregroundStyle(Midad.inkMuted)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, Midad.space3)
+            .padding(.vertical, Midad.space1)
+            .background(Midad.raised, in: Capsule())
+            .overlay { Capsule().strokeBorder(Midad.line, lineWidth: 1) }
+            .midadShadow(.raised, in: Capsule())
+    }
+}
+
+/// Start as a capsule: the primary button's colours, height and enabled and disabled
+/// looks, in a capsule's shape so it floats as the length capsule does.
+///
+/// Used by: FloatingStartRow.
+private struct FloatingStartStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        let kind = MidadButtonStyle.Kind.primary
+        return configuration.label
+            .typeStyle(.headline)
+            .padding(.horizontal, kind.sidePadding)
+            .frame(maxWidth: .infinity, minHeight: kind.minHeight)
+            .foregroundStyle(kind.labelInk(isEnabled: isEnabled))
+            .background(kind.fill(isEnabled: isEnabled), in: Capsule())
+            .overlay {
+                if let border = kind.border(isEnabled: isEnabled) {
+                    Capsule().strokeBorder(border.color, style: border.style)
+                }
+            }
+            .midadShadow(.sheet, in: Capsule())
+            .contentShape(Capsule())
+            .offset(y: configuration.isPressed ? 1 : 0)
+            .animation(.easeOut(duration: 0.08), value: configuration.isPressed)
+    }
+}
+
+// MARK: - Previews
+
+#Preview("FloatingStartRow · ready, and blocked", traits: .sizeThatFitsLayout) {
+    PracticeHomeBench.setupBarPage.frame(width: 390).background(Midad.ground)
+}
+
+#Preview("FloatingStartRow · Night", traits: .sizeThatFitsLayout) {
+    PracticeHomeBench.setupBarPage.frame(width: 390).background(Midad.ground)
+        .preferredColorScheme(.dark)
+}
+
+#Preview("FloatingStartRow · largest text", traits: .sizeThatFitsLayout) {
+    PracticeHomeBench.setupBarPage.frame(width: 390).background(Midad.ground)
+        .environment(\.dynamicTypeSize, .accessibility5)
+}

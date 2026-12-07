@@ -26,9 +26,9 @@ extension QuizModel {
     }
 
     // CHOICE: the row's name and the reason come apart, so the screen can set the
-    // name in the heavier weight, as Practice's setup bar does.
+    // name in the heavier weight.
     /// A parse row the session stopped asking, because no word fitted it and every
-    /// other row. The bar says so, as Practice's setup bar names a retired row.
+    /// other row. The bar says so.
     ///
     ///     Voice — no word fits every row
     ///
@@ -38,7 +38,7 @@ extension QuizModel {
 
         var id: ParseAxis { axis }
 
-        /// The row's name, as Practice's setup bar names it: `Voice`.
+        /// The row's name: `Voice`.
         ///
         /// Used by: QuizBarSection, for the line under the bar; QuizModelBarTests.
         var label: String { JudgementCategory(axis).label }

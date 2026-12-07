@@ -49,6 +49,7 @@ struct PracticeChartScopeSection: View {
     static func tenseAxis(_ draft: PlanDraft, toggle: @escaping @MainActor (Tense) -> Void) -> ChartScopeAxis {
         ChartScopeAxis(
             PracticeWording.tenseLabel,
+            sentence: PracticeWording.tenseSentence,
             hint: draft.moodApplies ? nil : PracticeWording.tickMudariForMood,
             applies: true,
             chips: Tense.allCases.map { tense in
@@ -69,7 +70,7 @@ struct PracticeChartScopeSection: View {
     static func moodAxis(_ draft: PlanDraft, toggle: @escaping @MainActor (Mood) -> Void) -> ChartScopeAxis? {
         guard draft.moodApplies else { return nil }
         return ChartScopeAxis(
-            PracticeWording.moodLabel, hint: nil, applies: true,
+            PracticeWording.moodLabel, sentence: PracticeWording.moodSentence, hint: nil, applies: true,
             chips: Mood.allCases.map { mood in
                 ChartScopeChip(ChipLabel(english: mood.term.english, arabic: mood.term.arabic),
                                isSelected: draft.moods.contains(mood)) {
@@ -88,6 +89,7 @@ struct PracticeChartScopeSection: View {
     static func voiceAxis(_ draft: PlanDraft, toggle: @escaping @MainActor (Voice) -> Void) -> ChartScopeAxis {
         ChartScopeAxis(
             PracticeWording.voiceLabel,
+            sentence: PracticeWording.voiceSentence,
             hint: draft.voiceApplies ? nil : PracticeWording.tickMadiOrMudariForVoice,
             applies: draft.voiceApplies,
             chips: Voice.allCases.map { voice in

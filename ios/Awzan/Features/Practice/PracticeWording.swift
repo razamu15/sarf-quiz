@@ -4,14 +4,17 @@ import Foundation
 import SarfCore
 import SarfQuiz
 
-/// Practice's own words: the cards' titles and lines, the answers' words, the row
-/// labels, the lines saying how to bring a row back, and the setup bar's words. Every
+/// Practice's own words: the line under the title, the cards' titles and lines, the
+/// answers' words, the group labels and the sentence under each, the lines saying how
+/// to bring a row back, and the floating row's words. Every
 /// sentence here is about the app: what a tap does, what Start does. The names of
 /// grammar ideas (māḍī, Hollow, Parse the word) are the glossary's.
 ///
-/// Used by: the Practice screen, its sections and its setup bar; PracticeCardAnswers.
+/// Used by: the Practice screen, its sections and its floating row; PracticeCardAnswers.
 enum PracticeWording {
     static let screenTitle = "Practice"
+    /// The one line under the title, saying what the tab is for.
+    static let screenLine = "Build a quiz on exactly the ṣarf you want to practise."
 
     // MARK: The cards
 
@@ -99,81 +102,52 @@ enum PracticeWording {
         return (positions.count == 1 ? "Form " : "Forms ") + parts.joined(separator: ", ")
     }
 
+    // MARK: The question card
+
+    /// At the top of the open question card, over its rows.
+    static let quizTypeSentence = "Choose one kind of question for the quiz."
+
     // MARK: The verbs card
 
     static let verbTypeLabel = "Verb type"
+    static let verbTypeSentence = "Select verb types you want to include."
     static let formLabel = "Form"
-
-    // CHOICE: built from the groups held back, not one fixed sentence, so a group
-    // released drops out of it.
-    /// The sentence under the verb-type chips, naming the groups v1 can't play.
-    /// Nil when every group can be played.
-    ///
-    ///     mahmuz, lafif   Hamzated and lafīf verbs arrive in a later version.
-    ///     lafif           Lafīf verbs arrive in a later version.
-    ///
-    /// Used by: the Practice verb-type section.
-    static func arriveLater(_ heldBackGroups: [VerbTypeGroup]) -> String? {
-        guard let first = heldBackGroups.first else { return nil }
-        // Only the first name starts the sentence; the rest are in lower case.
-        let rest = heldBackGroups.dropFirst().map { $0.term.english.lowercased() }
-        var names = first.term.english
-        if let last = rest.last {
-            names += rest.dropLast().map { ", " + $0 }.joined() + " and " + last
-        }
-        return "\(names) verbs arrive in a later version."
-    }
+    static let formSentence = "Select which forms you want to include."
 
     // MARK: The charts card
 
     static let tenseLabel = "Tense"
+    static let tenseSentence = "Select the tenses you want to practice."
     static let moodLabel = "Iʿrāb"
+    static let moodSentence = "Select which endings of the muḍāriʿ you want to include."
     static let voiceLabel = "Voice"
+    static let voiceSentence = "Select which voices you want."
 
     /// Under the Tense chips while the Iʿrāb row is hidden.
     static let tickMudariForMood = "Tick muḍāriʿ to choose iʿrāb."
     /// Under the Voice chips while they are off: the amr alone, or no tense.
     static let tickMadiOrMudariForVoice = "Tick māḍī or muḍāriʿ to choose a voice."
 
-    // MARK: The setup bar
+    // MARK: The floating row
 
-    static let setupBarHeading = "This setup asks"
+    /// What a screen reader calls the lengths.
     static let lengthLabel = "How many"
     static let startLabel = "Start"
 
-    // CHOICE: the count is the number of kinds, so "1 not asked" is the same words.
-    /// The asks line's note for the kinds the setup does not ask. Nil when none is
-    /// retired.
-    ///
-    ///     2   →   2 not asked
-    ///     0   →   nil
-    ///
-    /// Used by: the Practice setup bar.
-    static func notAsked(_ retiredCount: Int) -> String? {
-        retiredCount == 0 ? nil : "\(retiredCount) not asked"
-    }
-
-    /// What a screen reader says for the asks line being open or closed.
-    ///
-    /// Used by: the Practice setup bar.
-    static let setupBarDisclosure = DisclosureWords(
-        expanded: "Expanded", collapsed: "Collapsed",
-        hint: "Shows or hides each kind, and why some are not asked")
-
-    /// In place of the live kinds when the setup gives no question.
+    /// Above the floating row, with Start off, when the setup gives no question.
     static let widenTheSelection = "Nothing — widen the selection"
     // CHOICE: "Nothing in scope", as the design draws an empty setup, not "≈ 0 words".
     /// The count of a setup that gives no question, and the words after it.
     static let nothingInScope = (figure: "Nothing", unit: "in scope")
 
     // CHOICE: one is singular: ≈ 1 word.
-    /// A count that is not zero, as the setup bar says it: about how many, and of what.
+    /// A count that is not zero: about how many, and of what.
     ///
     ///     words(1400)       ≈ 1,400   words
     ///     questions(423)    ≈ 423     questions
     ///     words(1)          ≈ 1       word
     ///
-    /// Used by: the Practice setup bar, when the setup gives a question.
+    /// Used by: the "This setup asks" block, when the setup gives a question.
     static func count(_ questionCount: QuestionCount) -> (figure: String, unit: String) {
         switch questionCount {
         case .words(let count):
@@ -185,7 +159,7 @@ enum PracticeWording {
 
     // CHOICE: grouped as English writes it (1,400), whatever the phone's region,
     // because every word around the number is English.
-    /// A count as the setup bar writes it: `≈ 1,400`.
+    /// A count as Practice writes it: `≈ 1,400`.
     ///
     /// Used by: count(_:).
     private static func approximately(_ count: Int) -> String {
@@ -194,8 +168,9 @@ enum PracticeWording {
 
     // MARK: Start
 
-    // CHOICE: in place of the live kinds, as the empty setup's line is, so the bar
-    // says why in one line and Start turns off, never an alert.
-    /// In place of the live kinds after a Start drew no question from the draft as it is.
+    // CHOICE: where the empty setup's line goes, so the row says why in one line and
+    // Start turns off, never an alert.
+    /// Above the floating row, with Start off, after a Start drew no question from the
+    /// draft as it is.
     static let noQuestionDrawn = "No question could be drawn — widen the selection"
 }

@@ -11,7 +11,7 @@ extension RenderedView {
     ///
     /// Used by: AnswerOptionButtonTests, to find a ticked box; AxisGroupTests, to find
     /// a row's ✕; AnswerSheetTests, to find the note's semibold names; ChartScopeTests,
-    /// SetupBarTests, StatStripTests, DrillCardTests, QuoteTests, ListRowTests and
+    /// FloatingStartRowTests, SetupAsksBlockTests, StatStripTests, DrillCardTests, QuoteTests, ListRowTests and
     /// ScreenTitleTests, to measure how much of a colour a part adds.
     func area(of color: Color, tolerance: Int = 8) -> CGFloat {
         var environment = EnvironmentValues()

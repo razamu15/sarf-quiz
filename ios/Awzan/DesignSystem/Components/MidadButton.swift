@@ -1,7 +1,7 @@
 // The button styles. Use one primary button per screen.
 //
 // Used by: Tables' "View the table" button, the answer sheet, the quiz bar, the
-// full-table peek, Practice's setup bar and its Arabic keyboard sheet, Home's drill
+// full-table peek, Practice's floating Start and its Arabic keyboard sheet, Home's drill
 // card, and Results' buttons and See the table; later every screen.
 // The label text is written where the button is used.
 

@@ -9,7 +9,7 @@
 /// A class, so the main-actor closure a section takes can note into it.
 ///
 /// Used by: PracticeQuizTypeSectionTests, PracticeVerbTypeSectionTests,
-/// PracticeFormSectionTests, PracticeChartScopeSectionTests, PracticeSetupBarSectionTests.
+/// PracticeFormSectionTests, PracticeChartScopeSectionTests, PracticeStartRowSectionTests.
 @MainActor
 final class TapRecorder<Value> {
     private(set) var values: [Value] = []

@@ -13,11 +13,11 @@ import Testing
 ///
 /// Used by: every test that checks what a view draws. The design system's:
 /// AnswerDiffTests, AnswerOptionButtonTests, AnswerSheetTests, AxisGroupTests,
-/// ChartScopeTests, ChipGroupTests, ChipTests, DisclosureCardTests, DrillCardTests,
+/// ChartScopeTests, ChipGroupTests, ChipTests, DisclosureCardTests, DrillCardTests, FloatingStartRowTests,
 /// ListGroupTests, ListRowTests, ParadigmGridTests, PillTests, PromptCardTests, QuizBarTests,
 /// QuoteTests, RunningTextTests, ScreenTitleTests, SectionLabelTests,
-/// SegmentedRowTests, SetupBarTests, SheetSurfaceTests, StatStripTests, TickBoxTests
-/// and TypedAnswerFieldTests. The Quiz screen's: QuizPromptSectionTests. And
+/// SegmentedRowTests, SetupAsksBlockTests, SheetSurfaceTests, StatStripTests, TickBoxTests
+/// and TypedAnswerFieldTests. The screens': PracticeStartRowSectionTests and QuizPromptSectionTests. And
 /// `swatch(_:)`, which draws one colour to compare a pixel with.
 @MainActor
 struct RenderedView {

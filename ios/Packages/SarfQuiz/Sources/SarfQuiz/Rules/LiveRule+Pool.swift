@@ -22,26 +22,14 @@ extension LiveRule {
             guard case .chartCells(let cells) = contents else {
                 preconditionFailure("a rule counting the chart cells' \(fact) was asked of a pool of derived nouns")
             }
-            switch fact {
-            case .forms:        return cells.forms.count > 1
-            case .tenses:       return cells.tenses.count > 1
-            case .moods:        return cells.moods.count > 1
-            case .voices:       return cells.voices.count > 1
-            case .pronounSlots: return cells.pronounSlots.count > 1
             // Common counts as a gender of its own: أَنَا beside هُوَ is still a question.
-            case .pronounGenders: return cells.pronounGenders.count > 1
-            case .pronounPersons: return cells.pronounPersons.count > 1
-            case .pronounNumbers: return cells.pronounNumbers.count > 1
-            }
+            return fact.values(in: cells).count > 1
 
         case .whileDerivedNounsVary(let fact, _):
             guard case .derivedNouns(let nouns) = contents else {
                 preconditionFailure("a rule counting the derived nouns' \(fact) was asked of a pool of chart cells")
             }
-            switch fact {
-            case .derivedNounTypes: return nouns.derivedNounTypes.count > 1
-            case .forms:            return nouns.forms.count > 1
-            }
+            return fact.values(in: nouns).count > 1
         }
     }
 }

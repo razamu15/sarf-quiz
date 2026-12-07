@@ -1,0 +1,88 @@
+// The floating row: how many to play, and Start, off with a line saying why when the setup gives no question.
+
+import SarfCore
+import SarfQuiz
+import SwiftUI
+
+/// The floating Start row, from the last count that landed and the draft's length.
+/// Start reads only "Start"; the count is not on it. A setup that gives no question
+/// says "Nothing — widen the selection" above the row and Start is off, whatever the
+/// "Show what a setup asks" setting says. So does a Start that drew no question, in
+/// its own words, until the draft changes.
+///
+///     ( 5 | 15 | ∞ )  (          Start          )
+///
+/// Used by: PracticeScreen, which floats it above the tab bar and says what Start
+/// does; the previews below.
+struct PracticeStartRowSection: View {
+    let model: PracticeModel
+    // CHOICE: the screen says what Start does; the row starts nothing itself.
+    /// What Start does: the screen's.
+    let start: () -> Void
+
+    var body: some View {
+        FloatingStartRow(
+            availability: Self.availability(model.counted, startGaveNoQuestion: model.startGaveNoQuestion),
+            lengthLabel: PracticeWording.lengthLabel,
+            lengths: Self.lengths,
+            length: Self.length(model.draft, choose: model.choose),
+            startLabel: PracticeWording.startLabel,
+            start: start)
+    }
+
+    // CHOICE: reads whether the count is empty, not whether a kind is live: Write the
+    // word with no tense ticked has a live kind and no word to write.
+    /// Whether Start can run. An empty count says to widen the selection; a count
+    /// that a Start drew nothing from says so; anything else is ready. The empty
+    /// count's own line comes first.
+    ///
+    ///     words(1400)                        ready
+    ///     words(0)                           blocked: Nothing — widen the selection
+    ///     words(12), a Start drew nothing    blocked: No question could be drawn — widen the selection
+    ///
+    /// Used by: the body; PracticeStartRowSectionTests.
+    static func availability(_ counted: CountedSetup, startGaveNoQuestion: Bool) -> StartAvailability {
+        if counted.isEmpty { return .blocked(reason: PracticeWording.widenTheSelection) }
+        if startGaveNoQuestion { return .blocked(reason: PracticeWording.noQuestionDrawn) }
+        return .ready
+    }
+
+    // CHOICE: the lengths Settings offers as the default, so the first-open length
+    // is always one of them.
+    /// The lengths, 5, 15 and ∞, as a plan holds them.
+    ///
+    /// Used by: the body; PracticeStartRowSectionTests.
+    static var lengths: [Segment<QuizPlan.Length>] {
+        QuizLengthChoice.allCases.map { Segment($0.planLength, english: $0.choiceLabel) }
+    }
+
+    // CHOICE: takes the draft it was drawn with and the intent, not the model, as
+    // More's rows do, so a test reads it with no model and no recount.
+    /// The lengths show the draft's length, and a tap chooses through the model.
+    ///
+    /// Used by: the body; PracticeStartRowSectionTests.
+    static func length(_ draft: PlanDraft, choose: @escaping @MainActor (QuizPlan.Length) -> Void)
+        -> Binding<QuizPlan.Length> {
+        Binding(get: { draft.length }, set: { choose($0) })
+    }
+}
+
+#if DEBUG
+#Preview("PracticeStartRowSection · first open, Paper", traits: .sizeThatFitsLayout) {
+    PracticeStartRowSection(model: .preview(), start: {})
+        .frame(width: 390)
+        .padding(.top, Midad.space10)
+        .background(Midad.ground)
+}
+
+#Preview("PracticeStartRowSection · nothing in scope, Night", traits: .sizeThatFitsLayout) {
+    PracticeStartRowSection(model: .preview { draft, _ in
+        draft.toggle(Tense.madi)
+        draft.toggle(Tense.mudari)
+    }, start: {})
+    .frame(width: 390)
+    .padding(.top, Midad.space10)
+    .background(Midad.ground)
+    .preferredColorScheme(.dark)
+}
+#endif

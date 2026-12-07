@@ -1,4 +1,4 @@
-// "Verb type": a chip for each group a student can play, and one sentence naming the groups that come later.
+// "Verb type": a chip for each group a student can play.
 
 import SarfCore
 import SarfQuiz
@@ -6,11 +6,12 @@ import SwiftUI
 
 /// The kinds of verb, as a student is taught them (Sound, Doubled, …), each a chip
 /// in the order the groups are listed. A tap puts all of a group's playable types in
-/// the draft, or takes them all out. A group with nothing playable gets no chip; the
-/// sentence under the row names it instead.
+/// the draft, or takes them all out. A group with nothing playable gets no chip, and
+/// nothing names it.
 ///
+///     Verb type
+///     Select verb types you want to include.
 ///     Sound سَالِم   Doubled مُضَاعَف   Assimilated مِثَال   Hollow أَجْوَف   Defective نَاقِص
-///     Hamzated and lafīf verbs arrive in a later version.
 ///
 /// Used by: PracticeScreen, in the Which verbs card; the previews below.
 struct PracticeVerbTypeSection: View {
@@ -19,7 +20,7 @@ struct PracticeVerbTypeSection: View {
     var body: some View {
         let playableTypes = model.playableTypes()
         let chips = Self.chips(model.draft, playableTypes: playableTypes, toggle: model.toggle)
-        ChipGroup(PracticeWording.verbTypeLabel, hint: Self.arriveLaterSentence(playableTypes: playableTypes)) {
+        ChipGroup(PracticeWording.verbTypeLabel, sentence: PracticeWording.verbTypeSentence, hint: nil) {
             ForEach(chips.indices, id: \.self) { index in
                 Chip(chips[index].label, isSelected: chips[index].isSelected, action: chips[index].action)
             }
@@ -32,32 +33,11 @@ struct PracticeVerbTypeSection: View {
     ///
     ///     as shipped   salim, mudaaf, mithal, ajwaf, naqis
     ///
-    /// Used by: chips(_:playableTypes:toggle:), heldBackGroups(playableTypes:);
-    /// PracticeCardAnswers, for the Which verbs card's answer; PracticeVerbTypeSectionTests.
+    /// Used by: chips(_:playableTypes:toggle:); PracticeCardAnswers, for the Which verbs card's answer; PracticeVerbTypeSectionTests.
     nonisolated static func offeredGroups(playableTypes: [VerbType]) -> [VerbTypeGroup] {
         VerbTypeGroup.allCases.filter { group in
             group.verbTypes.contains { playableTypes.contains($0) }
         }
-    }
-
-    /// The groups with no playable type, which get no chip.
-    ///
-    ///     as shipped   mahmuz, lafif
-    ///
-    /// Used by: arriveLaterSentence(playableTypes:); PracticeVerbTypeSectionTests.
-    static func heldBackGroups(playableTypes: [VerbType]) -> [VerbTypeGroup] {
-        let offered = offeredGroups(playableTypes: playableTypes)
-        return VerbTypeGroup.allCases.filter { !offered.contains($0) }
-    }
-
-    /// The sentence under the row, naming the groups that get no chip; nil when
-    /// every group can be played.
-    ///
-    ///     as shipped   Hamzated and lafīf verbs arrive in a later version.
-    ///
-    /// Used by: the body; PracticeVerbTypeSectionTests.
-    static func arriveLaterSentence(playableTypes: [VerbType]) -> String? {
-        PracticeWording.arriveLater(heldBackGroups(playableTypes: playableTypes))
     }
 
     // CHOICE: takes the draft and the intent, not the model, so a test reads the

@@ -1,4 +1,4 @@
-// The verb-type chips: a chip for each group with a playable type, in the groups' order, picked from the draft, each toggling its own group; the rest named in one sentence.
+// The verb-type chips: a chip for each group with a playable type, in the groups' order, picked from the draft, each toggling its own group.
 
 import SarfCore
 import SarfQuiz
@@ -17,37 +17,29 @@ struct PracticeVerbTypeSectionTests {
                                              conjugation: rig.conjugation)
     }
 
-    @Test func asShippedFiveGroupsHaveChipsAndTwoComeLater() {
+    /// As shipped, mahmūz and lafīf have no chip.
+    @Test func asShippedFiveGroupsHaveChips() {
         #expect(PracticeVerbTypeSection.offeredGroups(playableTypes: shipped)
             == [.salim, .mudaaf, .mithal, .ajwaf, .naqis])
-        #expect(PracticeVerbTypeSection.heldBackGroups(playableTypes: shipped) == [.mahmuz, .lafif])
-        #expect(PracticeVerbTypeSection.arriveLaterSentence(playableTypes: shipped)
-            == "Hamzated and lafīf verbs arrive in a later version.")
     }
 
-    /// Releasing mahmūz gives it a chip in its place in the groups' order, and the
-    /// sentence names only lafīf.
+    /// Releasing mahmūz, as the dev switch does, gives it a chip in its place in the
+    /// groups' order.
     @Test func aReleasedGroupGetsItsChipInOrder() {
         let released = rig.lexicon.availableTypes(gate: ContentGate(mahmuz: true, lafif: false),
                                                   conjugation: rig.conjugation)
         #expect(PracticeVerbTypeSection.offeredGroups(playableTypes: released)
             == [.salim, .mahmuz, .mudaaf, .mithal, .ajwaf, .naqis])
-        #expect(PracticeVerbTypeSection.heldBackGroups(playableTypes: released) == [.lafif])
-        #expect(PracticeVerbTypeSection.arriveLaterSentence(playableTypes: released)
-            == "Lafīf verbs arrive in a later version.")
     }
 
-    /// With every type playable, every group has a chip and there is no sentence.
-    @Test func everyGroupPlayableHasNoSentence() {
+    /// With every type playable, every group has a chip.
+    @Test func everyGroupPlayableHasAChip() {
         #expect(PracticeVerbTypeSection.offeredGroups(playableTypes: VerbType.allCases) == VerbTypeGroup.allCases)
-        #expect(PracticeVerbTypeSection.arriveLaterSentence(playableTypes: VerbType.allCases) == nil)
     }
 
     /// One playable type is enough for its group's chip.
     @Test func aGroupWithAnyPlayableTypeHasAChip() {
         #expect(PracticeVerbTypeSection.offeredGroups(playableTypes: [.ajwafYa]) == [.ajwaf])
-        #expect(PracticeVerbTypeSection.heldBackGroups(playableTypes: [.ajwafYa])
-            == [.salim, .mahmuz, .mudaaf, .mithal, .naqis, .lafif])
     }
 
     @Test func eachChipSaysItsGroupsNameAndArabic() {

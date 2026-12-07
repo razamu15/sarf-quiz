@@ -21,7 +21,7 @@ struct QuizBarSection: View {
         VStack(alignment: .leading, spacing: Midad.space1) {
             QuizBar(barProgress, quitLabel: QuizCopy.quit, onQuit: quit)
             ForEach(droppedRows) { row in
-                // The row's name in the heavier weight, as the setup bar names a retired kind.
+                // The row's name in the heavier weight.
                 Text("\(Text(row.label.bidiIsolated).fontWeight(.semibold)) — \(row.reason.bidiIsolated)")
                     .typeStyle(.caption)
                     .foregroundStyle(Midad.inkMuted)

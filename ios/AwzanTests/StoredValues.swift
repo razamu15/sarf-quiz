@@ -9,7 +9,7 @@
 /// Found by type, never by a field's name, so a rename inside the component doesn't
 /// break it.
 ///
-/// Used by: PracticeChartScopeSectionTests and PracticeSetupBarSectionTests, to tap the
+/// Used by: PracticeChartScopeSectionTests and PracticeStartRowSectionTests, to tap the
 /// chips, the length row and Start that a section's body hands its component.
 enum StoredValues {
     static func all<Value>(_ type: Value.Type, in view: Any) -> [Value] {

@@ -8,6 +8,6 @@
 /// Used by: RootView, which reads them from the settings; TabPager, which hands them
 /// to TabPagerController; TabPagerControllerTests.
 struct TabLayoutSettings: Equatable {
-    /// "Show what a setup asks": Practice's setup bar with or without its asks line.
+    /// "Show what a setup asks": whether Practice shows the "This setup asks" block.
     let showsWhatASetupAsks: Bool
 }

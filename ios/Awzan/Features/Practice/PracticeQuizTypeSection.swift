@@ -1,11 +1,13 @@
-// The question card's controls: the four kinds of quiz as rows, the draft's one chosen.
+// The question card's controls: one sentence, then the four kinds of quiz as rows, the draft's one chosen.
 
 import SarfQuiz
 import SwiftUI
 
 /// The kind of quiz, as four rows in the order the quiz types are listed, a hairline
-/// between each. One is chosen and says what it asks; a tap chooses another.
+/// between each, under one sentence saying to choose one. One is chosen and says what
+/// it asks; a tap chooses another.
 ///
+///     Choose one kind of question for the quiz.
 ///     ◉  Parse the word
 ///     ○  Write the word
 ///     ○  Derived nouns
@@ -18,6 +20,11 @@ struct PracticeQuizTypeSection: View {
     var body: some View {
         let rows = Self.rows(model.draft, choose: model.choose)
         VStack(alignment: .leading, spacing: 0) {
+            // The same style as the sentence under each chip group's label.
+            Text(PracticeWording.quizTypeSentence)
+                .typeStyle(.body)
+                .foregroundStyle(Midad.inkMuted)
+                .fixedSize(horizontal: false, vertical: true)
             ForEach(rows.indices, id: \.self) { index in
                 if index > 0 {
                     Rectangle().fill(Midad.line).frame(height: 1)
@@ -25,9 +32,9 @@ struct PracticeQuizTypeSection: View {
                 rows[index]
             }
         }
-        // The first and last rows' own 12pt of tap room sits inside the card's padding,
-        // so the list starts where the other cards' groups do.
-        .padding(.vertical, -Midad.space3)
+        // The last row's own 12pt of tap room sits inside the card's padding; the
+        // first row's is the gap under the sentence.
+        .padding(.bottom, -Midad.space3)
     }
 
     // CHOICE: takes the draft and the intent, not the model, so a test reads the

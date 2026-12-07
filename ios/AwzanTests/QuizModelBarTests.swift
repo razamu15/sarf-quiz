@@ -50,7 +50,7 @@ struct QuizModelBarTests {
 
     // MARK: A dropped row
 
-    /// A row the session dropped is named under the bar, as the setup bar names a retired row, and no card asks it.
+    /// A row the session dropped is named under the bar, and no card asks it.
     @Test func aDroppedRowIsNamedAndNotAsked() throws {
         let model = QuizModel(run: try QuizModelRuns.droppingVoice(length: .fixed(5)))
         #expect(model.droppedRows == [QuizModel.DroppedRow(axis: .voice)])

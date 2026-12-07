@@ -15,7 +15,7 @@ extension RenderedView {
     /// CHOICE: a part is found by changing only it, so a test can say where each text a
     /// caller passes is drawn, even when its colour is used elsewhere in the view.
     ///
-    /// Used by: ChartScopeTests, SetupBarTests, StatStripTests, DrillCardTests, QuoteTests
+    /// Used by: ChartScopeTests, FloatingStartRowTests, SetupAsksBlockTests, StatStripTests, DrillCardTests, QuoteTests
     /// and ListRowTests, to find where a part is drawn, and that a disabled chip shows
     /// its choice; QuizPromptSectionTests, to see that a section draws its kind's card;
     /// AnswerSheetTests, to see that a short sheet leaves its readings and explanation

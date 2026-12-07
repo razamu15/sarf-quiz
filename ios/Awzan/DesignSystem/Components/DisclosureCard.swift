@@ -85,7 +85,7 @@ public struct DisclosureCard<Content: View>: View {
         .environment(\.layoutDirection, .leftToRight)
     }
 
-    // CHOICE: the app's 0.2 s ease, as the setup bar opens; none with Reduce Motion.
+    // CHOICE: the app's 0.2 s ease; none with Reduce Motion.
     /// How a card opens and closes.
     ///
     /// Used by: both buttons; DisclosureCardTests.

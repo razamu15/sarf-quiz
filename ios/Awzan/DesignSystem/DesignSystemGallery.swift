@@ -220,7 +220,7 @@ struct DesignSystemGallery: View {
             VStack(alignment: .leading, spacing: Midad.space8) {
                 shadowSample("shadow-raised · a resting card or option", .raised,
                              RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous))
-                shadowSample("shadow-sheet · the answer sheet and the setup bar", .sheet,
+                shadowSample("shadow-sheet · the answer sheet and Practice's floating Start", .sheet,
                              UnevenRoundedRectangle(topLeadingRadius: Midad.radiusLg,
                                                     topTrailingRadius: Midad.radiusLg,
                                                     style: .continuous))

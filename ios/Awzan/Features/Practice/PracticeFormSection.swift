@@ -15,7 +15,7 @@ struct PracticeFormSection: View {
 
     var body: some View {
         let chips = Self.chips(model.draft, toggle: model.toggle)
-        ChipGroup(PracticeWording.formLabel, hint: nil) {
+        ChipGroup(PracticeWording.formLabel, sentence: PracticeWording.formSentence, hint: nil) {
             ForEach(chips.indices, id: \.self) { index in
                 Chip(chips[index].label, isSelected: chips[index].isSelected, action: chips[index].action)
             }

@@ -62,8 +62,8 @@ extension Setting where Value == DoerQuestionStyle {
 }
 
 extension Setting where Value == Bool {
-    /// Whether Practice's setup bar shows the line saying what a setup asks, which
-    /// opens to each kind and why some are not asked. Off, the count sits on Start.
+    /// Whether Practice shows the "This setup asks" block below its cards: the count,
+    /// the kinds asked, and each kind not asked. Off, no count shows.
     static var showWhatASetupAsks: Self {
         Setting(id: .showWhatASetupAsks, audience: .user, section: .study, initial: false, label: "Show what a setup asks")
     }

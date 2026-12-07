@@ -1,4 +1,4 @@
-// What the chart scope draws: Tense, Iʿrāb only when handed one, then Voice, as chip groups on one left edge; Voice's chips disabled in place with their choice shown; every chip in order; each hint under its own chips.
+// What the chart scope draws: Tense, Iʿrāb only when handed one, then Voice, as chip groups on one left edge, each with its sentence; Voice's chips disabled in place with their choice shown; every chip in order; each hint under its own chips.
 
 import SwiftUI
 import Testing
@@ -9,7 +9,7 @@ struct ChartScopeTests {
     /// Tense, with māḍī and muḍāriʿ both chosen.
     private static func tense(label: String = "Tense", chipNames: [String] = ["māḍī", "muḍāriʿ"],
                               hint: String? = nil) -> ChartScopeAxis {
-        ChartScopeAxis(label, hint: hint, applies: true, chips: [
+        ChartScopeAxis(label, sentence: "Select some.", hint: hint, applies: true, chips: [
             ChartScopeChip(ChipLabel(english: chipNames[0], arabic: "مَاضٍ"), isSelected: true) {},
             ChartScopeChip(ChipLabel(english: chipNames[1], arabic: "مُضَارِع"), isSelected: true) {},
         ])
@@ -17,7 +17,7 @@ struct ChartScopeTests {
 
     /// Iʿrāb, with marfūʿ chosen.
     private static func mood(label: String = "Iʿrāb", firstChip: String = "marfūʿ") -> ChartScopeAxis {
-        ChartScopeAxis(label, hint: nil, applies: true, chips: [
+        ChartScopeAxis(label, sentence: "Select some.", hint: nil, applies: true, chips: [
             ChartScopeChip(ChipLabel(english: firstChip, arabic: "مَرْفُوع"), isSelected: true) {},
             ChartScopeChip(ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"), isSelected: false) {},
         ])
@@ -26,7 +26,7 @@ struct ChartScopeTests {
     /// Voice, with maʿrūf chosen unless told otherwise.
     private static func voice(applies: Bool = true, hint: String? = nil, label: String = "Voice",
                               firstChip: String = "maʿrūf", maarufIsChosen: Bool = true) -> ChartScopeAxis {
-        ChartScopeAxis(label, hint: hint, applies: applies, chips: [
+        ChartScopeAxis(label, sentence: "Select some.", hint: hint, applies: applies, chips: [
             ChartScopeChip(ChipLabel(english: firstChip, arabic: "مَعْرُوف"), isSelected: maarufIsChosen) {},
             ChartScopeChip(ChipLabel(english: "majhūl", arabic: "مَجْهُول"), isSelected: false) {},
         ])
@@ -83,11 +83,11 @@ struct ChartScopeTests {
         let drawn = try scope(mood: nil)
         let groups = try RenderedView(
             ChipGroupStack {
-                ChipGroup("Tense", hint: nil) {
+                ChipGroup("Tense", sentence: "Select some.", hint: nil) {
                     Chip(ChipLabel(english: "māḍī", arabic: "مَاضٍ"), isSelected: true) {}
                     Chip(ChipLabel(english: "muḍāriʿ", arabic: "مُضَارِع"), isSelected: true) {}
                 }
-                ChipGroup("Voice", hint: nil) {
+                ChipGroup("Voice", sentence: "Select some.", hint: nil) {
                     Chip(ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف"), isSelected: true) {}
                     Chip(ChipLabel(english: "majhūl", arabic: "مَجْهُول"), isSelected: false) {}
                 }
@@ -147,15 +147,15 @@ struct ChartScopeTests {
         let drawn = try scope()
         let groups = try RenderedView(
             ChipGroupStack {
-                ChipGroup("Tense", hint: nil) {
+                ChipGroup("Tense", sentence: "Select some.", hint: nil) {
                     Chip(ChipLabel(english: "māḍī", arabic: "مَاضٍ"), isSelected: true) {}
                     Chip(ChipLabel(english: "muḍāriʿ", arabic: "مُضَارِع"), isSelected: true) {}
                 }
-                ChipGroup("Iʿrāb", hint: nil) {
+                ChipGroup("Iʿrāb", sentence: "Select some.", hint: nil) {
                     Chip(ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع"), isSelected: true) {}
                     Chip(ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"), isSelected: false) {}
                 }
-                ChipGroup("Voice", hint: nil) {
+                ChipGroup("Voice", sentence: "Select some.", hint: nil) {
                     Chip(ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف"), isSelected: true) {}
                     Chip(ChipLabel(english: "majhūl", arabic: "مَجْهُول"), isSelected: false) {}
                 }
@@ -163,5 +163,20 @@ struct ChartScopeTests {
             .frame(width: 360)
         )
         #expect(try drawn.difference(from: groups).area == 0)
+    }
+
+    /// Each axis draws its own sentence, under its label and above its chips.
+    @Test func eachAxisDrawsItsSentence() throws {
+        func withSentence(_ sentence: String) -> ChartScopeAxis {
+            ChartScopeAxis("Voice", sentence: sentence, hint: nil, applies: true, chips: [
+                ChartScopeChip(ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف"), isSelected: true) {},
+                ChartScopeChip(ChipLabel(english: "majhūl", arabic: "مَجْهُول"), isSelected: false) {},
+            ])
+        }
+        let drawn = try scope(voice: withSentence("Select some."))
+        let sentence = try #require(drawn.difference(from: scope(voice: withSentence("Xelect some."))).bounds)
+        let label = try #require(drawn.difference(from: scope(voice: Self.voice(label: "Xoice"))).bounds)
+        let chips = try #require(drawn.difference(from: scope(voice: Self.voice(firstChip: "active"))).bounds)
+        #expect(label.maxY < sentence.minY && sentence.maxY < chips.minY, "\(label) \(sentence) \(chips)")
     }
 }

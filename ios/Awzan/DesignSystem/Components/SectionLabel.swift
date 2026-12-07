@@ -12,8 +12,7 @@ import SwiftUI
 ///     SectionLabel("Who the doer can be", mark: .cross)   // a parse row with a miss
 ///
 /// Used by: Tables' pickers and form chips; More's sections, its debug page and its
-/// licences page; AxisGroup, for a parse row's label; SetupBar and StatStrip, for
-/// their headings; Results' misses, By question and vocabulary; the gallery's
+/// licences page; AxisGroup, for a parse row's label; StatStrip, for its heading; Results' misses, By question and vocabulary; the gallery's
 /// SharedPiecesBench; and SectionLabelTests.
 public struct SectionLabel: View {
     private let text: String

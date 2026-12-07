@@ -1,4 +1,4 @@
-// What a screen title draws: the English in ink, and its Arabic after it in muted ink.
+// What a screen title draws: the English in ink, its Arabic after it in muted ink, and its line under it in muted ink.
 
 import SwiftUI
 import Testing
@@ -24,5 +24,14 @@ struct ScreenTitleTests {
         let drawn = try RenderedView(ScreenTitle("Practice").frame(width: 360))
         let english = try #require(drawn.bounds(of: Midad.ink))
         #expect(english.minX < 4, "\(english)")
+    }
+
+    /// The line sits under the title, on its left edge, in muted ink.
+    @Test func theLineSitsUnderTheTitleInMutedInk() throws {
+        let drawn = try RenderedView(ScreenTitle("Practice", line: "Build a quiz.").frame(width: 360))
+        let english = try #require(drawn.bounds(of: Midad.ink))
+        let line = try #require(drawn.bounds(of: Midad.inkMuted))
+        #expect(line.minY > english.maxY - 1, "\(english) \(line)")
+        #expect(abs(line.minX - english.minX) < 3, "\(english) \(line)")
     }
 }

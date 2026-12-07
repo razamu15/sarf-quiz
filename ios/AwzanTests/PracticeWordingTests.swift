@@ -1,4 +1,4 @@
-// Practice's own words: the title, the cards' titles and lines, the answers' words and the forms' runs, the row labels and the lines that bring a row back, the sentence naming the verb types that come later, the setup bar's count, and the line for a start that draws nothing.
+// Practice's own words: the title and the line under it, the cards' titles and lines, the answers' words and the forms' runs, the group labels and their sentences, the lines that bring a row back, the count, and the lines for a setup or a start that draws nothing.
 //
 // The expected sentences are the spec's (product-spec/screens/03-practice.md) and the design's mock.
 
@@ -8,15 +8,14 @@ import Testing
 @testable import Awzan
 
 struct PracticeWordingTests {
-    /// The rows' and the setup bar's labels, as the spec and the design word them.
-    @Test func theRowsAndTheBarAreLabelled() {
+    /// The groups' and the floating row's labels, as the spec and the design word them.
+    @Test func theGroupsAndTheRowAreLabelled() {
         #expect(PracticeWording.screenTitle == "Practice")
         #expect(PracticeWording.verbTypeLabel == "Verb type")
         #expect(PracticeWording.formLabel == "Form")
         #expect(PracticeWording.tenseLabel == "Tense")
         #expect(PracticeWording.moodLabel == "Iʿrāb")
         #expect(PracticeWording.voiceLabel == "Voice")
-        #expect(PracticeWording.setupBarHeading == "This setup asks")
         #expect(PracticeWording.lengthLabel == "How many")
         #expect(PracticeWording.startLabel == "Start")
     }
@@ -72,23 +71,19 @@ struct PracticeWordingTests {
         #expect(PracticeWording.forms([.i, .ii, .iii, .iv, .v, .vi, .vii, .viii]) == "Forms I–VIII")
     }
 
-    @Test func theTwoHeldBackGroupsAreNamedInOneSentence() {
-        #expect(PracticeWording.arriveLater([.mahmuz, .lafif])
-            == "Hamzated and lafīf verbs arrive in a later version.")
+    /// The line under the title, as the owner worded it.
+    @Test func theTitleHasItsLine() {
+        #expect(PracticeWording.screenLine == "Build a quiz on exactly the ṣarf you want to practise.")
     }
 
-    @Test func oneHeldBackGroupIsNamedAlone() {
-        #expect(PracticeWording.arriveLater([.lafif]) == "Lafīf verbs arrive in a later version.")
-        #expect(PracticeWording.arriveLater([.mahmuz]) == "Hamzated verbs arrive in a later version.")
-    }
-
-    @Test func threeHeldBackGroupsAreListedWithCommas() {
-        #expect(PracticeWording.arriveLater([.mahmuz, .mudaaf, .lafif])
-            == "Hamzated, doubled and lafīf verbs arrive in a later version.")
-    }
-
-    @Test func everyGroupPlayableSaysNothing() {
-        #expect(PracticeWording.arriveLater([]) == nil)
+    /// Each open card's sentence, as the owner worded them.
+    @Test func eachGroupSaysWhatToDo() {
+        #expect(PracticeWording.quizTypeSentence == "Choose one kind of question for the quiz.")
+        #expect(PracticeWording.verbTypeSentence == "Select verb types you want to include.")
+        #expect(PracticeWording.formSentence == "Select which forms you want to include.")
+        #expect(PracticeWording.tenseSentence == "Select the tenses you want to practice.")
+        #expect(PracticeWording.moodSentence == "Select which endings of the muḍāriʿ you want to include.")
+        #expect(PracticeWording.voiceSentence == "Select which voices you want.")
     }
 
     /// A parse session counts words, the others questions, grouped as English writes them.

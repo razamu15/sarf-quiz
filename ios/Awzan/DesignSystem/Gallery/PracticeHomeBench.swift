@@ -1,4 +1,4 @@
-// The gallery's pages for the Practice and Home components: chart scope, disclosure cards, setup bar, stats, drills, list rows, quote, titles.
+// The gallery's pages for the Practice and Home components: chart scope, disclosure cards, the floating Start row, stats, drills, list rows, quote, titles.
 
 import SwiftUI
 
@@ -9,24 +9,24 @@ import SwiftUI
 /// CHOICE: six pages, not one, because the components fill six screens and a
 /// screenshot does not scroll. Their ids are `chart-scope`, `disclosure-card`,
 /// `setup-bar`, `stat-strip`, `drill-card` and `list-and-quote`; PracticeHomeBenchTests
-/// pins them.
+/// pins them. `setup-bar` now shows the floating Start row, under its old id.
 ///
 /// CHOICE: the components' previews draw these samples too, so each sample is
 /// written once.
 ///
 /// Used by: DesignSystemGallery, as those six benches; the previews of ChartScope,
-/// DisclosureCard, SetupBar, StatStrip, DrillCard, ListRow, ListGroup and Quote, for
+/// DisclosureCard, FloatingStartRow, StatStrip, DrillCard, ListRow, ListGroup and Quote, for
 /// their samples.
 enum PracticeHomeBench {
     // MARK: - Chart scope
 
-    /// Practice's title, then the chart scope of the default setup, of the māḍī alone
+    /// Practice's title and its line, then the chart scope of the default setup, of the māḍī alone
     /// and of the amr alone.
     ///
     /// Used by: the chart-scope page.
     @MainActor static var chartScopePage: some View {
         VStack(alignment: .leading, spacing: Midad.space6) {
-            ScreenTitle("Practice")
+            ScreenTitle("Practice", line: "Build a quiz on exactly the ṣarf you want to practise.")
             scopeOfTheDefaultSetup
             scopeOfTheMadiAlone
             scopeOfTheAmrAlone
@@ -39,8 +39,8 @@ enum PracticeHomeBench {
     @MainActor static var scopeOfTheDefaultSetup: some View {
         ChartScope(
             tense: tenseAxis(madi: true, mudari: true, amr: false, hint: nil),
-            mood: ChartScopeAxis("Iʿrāb", hint: nil, applies: true, chips: moodChips),
-            voice: ChartScopeAxis("Voice", hint: nil, applies: true, chips: voiceChips)
+            mood: ChartScopeAxis("Iʿrāb", sentence: moodSentence, hint: nil, applies: true, chips: moodChips),
+            voice: ChartScopeAxis("Voice", sentence: voiceSentence, hint: nil, applies: true, chips: voiceChips)
         )
     }
 
@@ -51,7 +51,7 @@ enum PracticeHomeBench {
         ChartScope(
             tense: tenseAxis(madi: true, mudari: false, amr: false, hint: tickMudariForIrab),
             mood: nil,
-            voice: ChartScopeAxis("Voice", hint: nil, applies: true, chips: voiceChips)
+            voice: ChartScopeAxis("Voice", sentence: voiceSentence, hint: nil, applies: true, chips: voiceChips)
         )
     }
 
@@ -63,15 +63,17 @@ enum PracticeHomeBench {
         ChartScope(
             tense: tenseAxis(madi: false, mudari: false, amr: true, hint: tickMudariForIrab),
             mood: nil,
-            voice: ChartScopeAxis("Voice", hint: "Tick māḍī or muḍāriʿ to choose a voice.",
+            voice: ChartScopeAxis("Voice", sentence: voiceSentence, hint: "Tick māḍī or muḍāriʿ to choose a voice.",
                                   applies: false, chips: voiceChips)
         )
     }
 
     private static let tickMudariForIrab = "Tick muḍāriʿ to choose iʿrāb."
+    private static let moodSentence = "Select which endings of the muḍāriʿ you want to include."
+    private static let voiceSentence = "Select which voices you want."
 
     private static func tenseAxis(madi: Bool, mudari: Bool, amr: Bool, hint: String?) -> ChartScopeAxis {
-        ChartScopeAxis("Tense", hint: hint, applies: true, chips: [
+        ChartScopeAxis("Tense", sentence: "Select the tenses you want to practice.", hint: hint, applies: true, chips: [
             ChartScopeChip(ChipLabel(english: "māḍī", arabic: "مَاضٍ"), isSelected: madi) {},
             ChartScopeChip(ChipLabel(english: "muḍāriʿ", arabic: "مُضَارِع"), isSelected: mudari) {},
             ChartScopeChip(ChipLabel(english: "amr", arabic: "أَمْر"), isSelected: amr) {},
@@ -114,15 +116,15 @@ enum PracticeHomeBench {
         .padding(.horizontal, Midad.space4)
     }
 
-    /// Verb type with its line, and Form: two chip groups in their stack.
+    /// Verb type and Form, each with its sentence: two chip groups in their stack.
     @MainActor private static var verbGroups: some View {
         ChipGroupStack {
-            ChipGroup("Verb type", hint: "Hamzated and lafīf verbs arrive in a later version.") {
+            ChipGroup("Verb type", sentence: "Select verb types you want to include.", hint: nil) {
                 Chip(ChipLabel(english: "Sound", arabic: "سَالِم"), isSelected: true) {}
                 Chip(ChipLabel(english: "Doubled", arabic: "مُضَاعَف"), isSelected: false) {}
                 Chip(ChipLabel(english: "Hollow", arabic: "أَجْوَف"), isSelected: false) {}
             }
-            ChipGroup("Form", hint: nil) {
+            ChipGroup("Form", sentence: "Select which forms you want to include.", hint: nil) {
                 Chip(ChipLabel(numeral: "I", arabic: "مُجَرَّد"), isSelected: true) {}
                 Chip(ChipLabel(numeral: "II", arabic: "فَعَّلَ"), isSelected: true) {}
                 Chip(ChipLabel(numeral: "III", arabic: "فَاعَلَ"), isSelected: false) {}
@@ -134,78 +136,59 @@ enum PracticeHomeBench {
     private static let cardWords = DisclosureWords(expanded: "Expanded", collapsed: "Collapsed",
                                                    hint: "Shows or hides this card's choices")
 
-    // MARK: - Setup bar
+    // MARK: - Floating Start row
 
-    /// The bar with the count on Start, asking and with nothing to ask; then the asks
-    /// line closed and open.
+    // CHOICE: the page keeps the name `setupBarPage` and the id `setup-bar`, which
+    // DesignSystemGallery and the gallery scripts call it by.
+    // FUTURE FIX: rename the page and id to the floating row's, with the scripts. And
+    // design/midad/tokens.json still describes "the setup bar" and has a
+    // `setupBarHeight` no view reads; change it there and re-run the generator.
+    /// The floating row ready, then blocked with the line for an empty setup and with
+    /// the line for a Start that drew nothing, each over a strip of page.
     ///
-    /// Used by: the setup-bar page.
+    /// Used by: the setup-bar page, and FloatingStartRow's previews.
     @MainActor static var setupBarPage: some View {
         VStack(spacing: Midad.space8) {
-            setupBarCountOnStart
-            setupBarCountOnStartWithNothing
-            setupBarAsking
-            setupBarAskingOpen
+            startRowReady
+            startRowWithNothingInScope
+            startRowAfterNothingWasDrawn
         }
     }
 
-    /// Sound verbs, forms I, II and X, māḍī and muḍāriʿ, maʿrūf, marfūʿ, with the count
-    /// as Start's second line.
+    /// Ready: the lengths with 15 chosen, and Start.
     ///
-    /// Used by: the setup-bar page, and SetupBar's previews.
-    @MainActor static var setupBarCountOnStart: some View {
-        setupBar(count: "≈ 1,400", countLabel: "words", asks: askingThreeKinds, mode: .countOnStart)
+    /// Used by: the setup-bar page.
+    @MainActor static var startRowReady: some View {
+        startRow(.ready)
     }
 
-    /// Nothing left to ask: the line above the row says why, and Start is off with no count.
+    /// Nothing in scope: the line above the row, and Start off.
     ///
-    /// Used by: the setup-bar page, and SetupBar's previews.
-    @MainActor static var setupBarCountOnStartWithNothing: some View {
-        setupBar(count: "Nothing", countLabel: "in scope", asks: .nothing("Nothing — widen the selection"),
-                 mode: .countOnStart)
+    /// Used by: the setup-bar page.
+    @MainActor static var startRowWithNothingInScope: some View {
+        startRow(.blocked(reason: "Nothing — widen the selection"))
     }
 
-    /// The same setup with the asks line: three kinds live, two retired. Closed.
+    /// A Start drew nothing: its own line above the row, and Start off.
     ///
-    /// Used by: the setup-bar page, and SetupBar's previews.
-    @MainActor static var setupBarAsking: some View {
-        setupBar(count: "≈ 1,400", countLabel: "words", asks: askingThreeKinds,
-                 mode: asksLine(retired: twoRetired, isExpanded: false))
+    /// Used by: the setup-bar page.
+    @MainActor static var startRowAfterNothingWasDrawn: some View {
+        startRow(.blocked(reason: "No question could be drawn — widen the selection"))
     }
 
-    /// The same bar open: the heading and count, each kind ticked, each reason.
-    ///
-    /// Used by: the setup-bar page, and SetupBar's previews.
-    @MainActor static var setupBarAskingOpen: some View {
-        setupBar(count: "≈ 1,400", countLabel: "words", asks: askingThreeKinds,
-                 mode: asksLine(retired: twoRetired, isExpanded: true))
-    }
-
-    private static let askingThreeKinds = SetupBarAsks.liveKinds([form, tense, doer])
-
-    private static let form = SetupBarAsks.Kind(label: "Form", shortLabel: "Form")
-    private static let tense = SetupBarAsks.Kind(label: "Tense", shortLabel: "Tense")
-    private static let doer = SetupBarAsks.Kind(label: "Who the doer can be", shortLabel: "Doer")
-
-    private static let twoRetired = [
-        RetiredQuestionKind("Iʿrāb", reason: "iʿrāb needs the muḍāriʿ in more than one state"),
-        RetiredQuestionKind("Voice", reason: "only one voice reachable"),
-    ]
-
-    private static func asksLine(retired: [RetiredQuestionKind], isExpanded: Bool) -> SetupBarMode {
-        .asksLine(SetupBarAsksLine(
-            heading: "This setup asks", retired: retired,
-            notAsked: retired.isEmpty ? nil : "\(retired.count) not asked",
-            disclosure: DisclosureWords(expanded: "Expanded", collapsed: "Collapsed",
-                                        hint: "Shows or hides each kind, and why some are not asked"),
-            isExpanded: .constant(isExpanded)))
-    }
-
-    @MainActor private static func setupBar(count: String, countLabel: String, asks: SetupBarAsks,
-                                            mode: SetupBarMode) -> some View {
-        SetupBar(count: count, countLabel: countLabel, asks: asks, mode: mode,
-                 lengthLabel: "How many", lengths: lengths, length: .constant("15"),
-                 startLabel: "Start") {}
+    /// The row over a sample of page text, so the fade shows.
+    @MainActor private static func startRow(_ availability: StartAvailability) -> some View {
+        ZStack(alignment: .bottom) {
+            Text("Choose which tenses, voices and iʿrāb to include. Tick one or more verb types and forms.")
+                .typeStyle(.body)
+                .foregroundStyle(Midad.ink)
+                .padding(.horizontal, Midad.space4)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                .padding(.bottom, Midad.space4)
+            FloatingStartRow(availability: availability, lengthLabel: "How many", lengths: lengths,
+                             length: .constant("15"), startLabel: "Start") {}
+        }
+        .frame(height: 140)
     }
 
     private static var lengths: [Segment<String>] {

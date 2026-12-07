@@ -7,6 +7,21 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-05 — Practice: floating Start, the setup-asks block, clearer cards
+
+- **Reviewed in Lavish first** (`.lavish/practice-feedback/`): today's tab beside mockups, your picks. Decisions
+  D101–D107 in the ledger.
+- **Floating Start:** the setup bar is gone; the length and a gold Start float above the tab bar, and Start no longer
+  carries the count.
+- **"This setup asks"** is a block below the cards, shown only with the More setting on: the count, the kinds asked,
+  and each kind not asked with the value it always takes, worked out from the pool in SarfQuiz.
+- **Clearer cards:** a line under the title, 17pt sub-headings each with a sentence, the hamzated / lafīf line removed.
+- **Built by two agents** in worktrees (`u/pr-page`, `u/pr-asks`), merged with no conflicts in
+  `.claude/worktrees/u-pr-merge` (uncommitted). The old setup bar's files and tests are deleted.
+- SarfQuiz 904 and app 1,247 tests pass. **Not seen:** Night (the agents'
+  simulator draws it as light), and the block on the live screen with the setting on; the block, the floating row's
+  blocked states and an open card were seen as components only (`.lavish/practice-feedback/after/`).
+
 ## 2026-12-05 — the question screen, the answer card and the Full table
 
 - **Reviewed in Lavish first** (`.lavish/quiz-feedback/quiz-feedback.html`): today's screens beside mockups, your

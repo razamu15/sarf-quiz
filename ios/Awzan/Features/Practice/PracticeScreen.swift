@@ -1,4 +1,4 @@
-// The Practice tab: three cards, one open at a time, with the setup bar pinned under them, and Start.
+// The Practice tab: a line under the title, three cards, one open at a time, what the setup asks, and the length and Start floating above the tab bar.
 
 import SarfCore
 import SarfQuiz
@@ -8,23 +8,28 @@ import UIKit
 /// Describes a pool of words and starts a quiz on it. Three cards (the kind of
 /// question, the verbs, the charts) each show their answer closed and their controls
 /// open, one open at a time. The controls change the draft through the model; the
-/// setup bar stays pinned above the tab bar while the cards scroll under it. Start asks
-/// the model, which plays the draft's count through `openQuiz`. This lays out the
+/// length and Start float above the tab bar while the page scrolls under them. Start
+/// asks the model, which plays the draft's count through `openQuiz`. This lays out the
 /// cards, reads which keyboards the student has added, and puts up the sheet asking
 /// for the Arabic one.
 ///
 ///     Practice
+///     Build a quiz on exactly the ṣarf you want to practise.
 ///     What kind of question     Parse the word                       ⌄
 ///     Which verbs               Sound · Forms I, II, X               ⌄
 ///     Which charts              māḍī · muḍāriʿ · maʿrūf · marfūʿ     ⌄
-///     ───────────── pinned ─────────────
-///     [ 5 | 15 | ∞ ]   [ Start · ≈ 1,400 words ]
+///     ┊ This setup asks                     ≈ 1,400 words ┊   (setting on)
+///     ┊ ASKED  ✓ Form ✓ Tense ✓ Who the doer can be        ┊
+///     ┊ NOT ASKED  Iʿrāb · muḍāriʿ always marfūʿ …        ┊
+///     ─ ─ ─ ─ ─ fade, floating ─ ─ ─ ─ ─
+///     ( 5 | 15 | ∞ )  (          Start          )
 ///
 /// Used by: RootView (the Practice tab).
 struct PracticeScreen: View {
     let model: PracticeModel
     /// The "Show what a setup asks" setting, read each time the screen draws, so a
-    /// change on More shows here with no relaunch.
+    /// change on More shows here with no relaunch. On, the "This setup asks" block
+    /// follows the cards.
     let showsWhatASetupAsks: @MainActor () -> Bool
     /// Puts the quiz cover up on a run drawn from the pool, and says what came of
     /// it: the app model's openQuiz.
@@ -42,7 +47,7 @@ struct PracticeScreen: View {
             // CHOICE: `space5` between the cards, closed or open, roomier than the
             // design's 12pt, as the owner asked.
             VStack(alignment: .leading, spacing: Midad.space5) {
-                ScreenTitle(PracticeWording.screenTitle)
+                ScreenTitle(PracticeWording.screenTitle, line: PracticeWording.screenLine)
                 card(.quizType, answer: PracticeCardAnswers.quizType(model.draft)) {
                     PracticeQuizTypeSection(model: model)
                 }
@@ -58,6 +63,10 @@ struct PracticeScreen: View {
                         PracticeChartScopeSection(model: model)
                     }
                 }
+                // Shown only while More's "Show what a setup asks" is on; off, no count shows.
+                if showsWhatASetupAsks() {
+                    PracticeSetupAsksSection(model: model)
+                }
             }
             .padding(.horizontal, Midad.space4)
             .padding(.top, Midad.space6)
@@ -65,9 +74,9 @@ struct PracticeScreen: View {
         }
         .background(Midad.ground)
         .groundBehindTheStatusBar()
-        // The cards scroll under the bar, and the last one clears it.
+        // The page scrolls under the floating row, and its end clears it.
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            PracticeSetupBarSection(model: model, showsWhatASetupAsks: showsWhatASetupAsks()) {
+            PracticeStartRowSection(model: model) {
                 Task { await start() }
             }
         }
@@ -92,9 +101,9 @@ struct PracticeScreen: View {
 
     /// Hands the model the languages of the keyboards the student has added, and
     /// puts the sheet up when Write the word needs the Arabic one. Every other
-    /// outcome shows itself: the cover goes up, or the bar says no question was drawn.
+    /// outcome shows itself: the cover goes up, or the row says no question was drawn.
     ///
-    /// Used by: the setup bar's Start.
+    /// Used by: the floating row's Start.
     private func start() async {
         let installedKeyboardLanguages = UITextInputMode.activeInputModes.compactMap(\.primaryLanguage)
         let outcome = await model.start(installedKeyboardLanguages: installedKeyboardLanguages, openQuiz: openQuiz)
@@ -109,12 +118,23 @@ struct PracticeScreen: View {
     PracticeScreen(model: .preview(), showsWhatASetupAsks: { false }, openQuiz: { _, _ in .gaveNoQuestion })
 }
 
-#Preview("PracticeScreen · the amr alone, asks line, Night") {
+#Preview("PracticeScreen · the amr alone, Night") {
     PracticeScreen(model: .preview { draft, _ in
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
         draft.toggle(Tense.amr)
-    }, showsWhatASetupAsks: { true }, openQuiz: { _, _ in .gaveNoQuestion })
+    }, showsWhatASetupAsks: { false }, openQuiz: { _, _ in .gaveNoQuestion })
     .preferredColorScheme(.dark)
+}
+
+#Preview("PracticeScreen · what the setup asks, Paper") {
+    PracticeScreen(model: .preview(), showsWhatASetupAsks: { true }, openQuiz: { _, _ in .gaveNoQuestion })
+}
+
+#Preview("PracticeScreen · nothing in scope, Paper") {
+    PracticeScreen(model: .preview { draft, _ in
+        draft.toggle(Tense.madi)
+        draft.toggle(Tense.mudari)
+    }, showsWhatASetupAsks: { false }, openQuiz: { _, _ in .gaveNoQuestion })
 }
 #endif

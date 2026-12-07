@@ -6,7 +6,7 @@
 ///     DisclosureWords(expanded: "Expanded", collapsed: "Collapsed",
 ///                     hint: "Shows or hides each kind, and why some are not asked")
 ///
-/// Used by: SetupBar, for its line's value and hint; DisclosureCard, for its header's;
+/// Used by: DisclosureCard, for its header's value and hint;
 /// PracticeWording, which words both for Practice; the gallery's PracticeHomeBench.
 public struct DisclosureWords: Equatable, Sendable {
     public let expanded: String
@@ -21,7 +21,7 @@ public struct DisclosureWords: Equatable, Sendable {
 
     /// The state as it is read: `expanded` when open, else `collapsed`.
     ///
-    /// Used by: SetupBar and DisclosureCard, for their accessibility value.
+    /// Used by: DisclosureCard, for its accessibility value.
     public func state(isExpanded: Bool) -> String {
         isExpanded ? expanded : collapsed
     }

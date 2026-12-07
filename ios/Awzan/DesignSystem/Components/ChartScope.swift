@@ -39,7 +39,7 @@ public struct ChartScope: View {
     }
 
     private func group(_ axis: ChartScopeAxis) -> some View {
-        ChipGroup(axis.label, hint: axis.hint) {
+        ChipGroup(axis.label, sentence: axis.sentence, hint: axis.hint) {
             ForEach(axis.chips.indices, id: \.self) { index in
                 let chip = axis.chips[index]
                 // CHOICE: an axis that cannot apply disables its chips in place and keeps

@@ -20,7 +20,7 @@ import SarfQuiz
 final class PracticeModel {
     /// The student's choices. Each intent changes it, then recounts.
     private(set) var draft: PlanDraft
-    /// The last count that landed. The setup bar shows it while a newer one runs.
+    /// The last count that landed. Practice shows it while a newer one runs.
     private(set) var counted: CountedSetup
     /// The last recount started, or nil before the first change. It is kept after
     /// it ends. A newer change cancels it; tests await it.
@@ -63,7 +63,7 @@ final class PracticeModel {
         self.doerQuestionStyle = doerQuestionStyle
         self.recount = recount
         // ACCEPTED TRADE-OFF: the first count runs on the main thread, at launch,
-        // so the setup bar always has a count to show. The first-open plan walks
+        // so Practice always has a count to show. The first-open plan walks
         // in about 3 ms (7 ms in a debug build); every later count leaves the main actor.
         counted = counter.count(draft.plan(playableTypes: playableTypes()), doerQuestionStyle: doerQuestionStyle())
     }
@@ -124,7 +124,7 @@ final class PracticeModel {
     /// Picks how many questions. It changes nothing about the pool, but Start
     /// plays the counted pool's plan, so that plan must have this length.
     ///
-    /// Used by: the setup bar's length row.
+    /// Used by: PracticeStartRowSection, for the floating row's length.
     func choose(_ length: QuizPlan.Length) {
         draft.length = length
         recountDraft()
@@ -243,7 +243,7 @@ final class PracticeModel {
     ///
     ///     a Start draws nothing, then majhūl is ticked    false, in the frame of the tap
     ///
-    /// Used by: the setup bar, which then says so and turns Start off.
+    /// Used by: PracticeStartRowSection, which then says so and turns Start off.
     var startGaveNoQuestion: Bool {
         planThatGaveNoQuestion == draft.plan(playableTypes: playableTypes())
     }
