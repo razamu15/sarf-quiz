@@ -179,6 +179,9 @@ extension QuizModel {
         /// On a wrong parse card, which rows were missed, each row's name a part of its
         /// own; nil otherwise.
         let verdictNote: [AnswerSheetNotePart]?
+        /// After a wrong answer, the line the short sheet shows in the note's place, which
+        /// opens it; nil after a right one.
+        let openLine: String?
         /// Each reading the word's spelling admits, in quotation marks. Empty when it has none.
         let readings: [String]
         /// The chart the Full table button opens; nil when the word sits in no chart.
@@ -212,6 +215,31 @@ extension QuizModel {
             case .seeResults:   return QuizCopy.seeResults
             }
         }
+    }
+
+    // CHOICE: the labels are the chips' own, so the card names a pick as the row did.
+    /// What one missed parse row's Why? card shows: the row's name, the chips picked and
+    /// the right ones, the two words when there is one honest word for the pick, and the
+    /// row's tip. A row with neither words nor a tip has no card.
+    ///
+    ///     Voice · picked maʿrūf · it is majhūl · يَكْتُبُ beside يُكْتَبُ · the prefix tip
+    ///     Iʿrāb · picked mabnī · it is marfūʿ · no words · the mabnī tip
+    ///
+    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:), which makes one per row;
+    /// QuizWhySection, which draws it.
+    struct RowExplanation: Equatable {
+        let axis: ParseAxis
+        /// `Voice`.
+        let rowName: String
+        /// The chips picked, in the order the row shows them.
+        let picked: [ChipLabel]
+        /// The row's right chips, in the order shown.
+        let right: [ChipLabel]
+        /// The word the one wrong pick would have made, beside the card's; nil when there
+        /// is no one such word.
+        let words: WhyCardWordPair?
+        /// The row's tip; nil when its cell names none.
+        let tip: TipLine?
     }
 
     // CHOICE: the chart is named here and its words are not: they need the lexicon

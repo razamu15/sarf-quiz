@@ -12,7 +12,8 @@ import SwiftUI
 /// Tense behind a rule, in the shape Practice's chart scope has. Before Check a
 /// `many` row shows its tick boxes. Once checked, each row's label takes its ✓ or
 /// ✕; a right row collapses to one line, keeping only the chip it was answered
-/// with, and a row with a miss keeps every chip, each in its state.
+/// with, and a row with a miss keeps every chip, each in its state. A missed row
+/// that has something to explain gets a Why? button before its ✕.
 ///
 ///     before   Form I II X · Tense past present · ┃ Iʿrāb ☐ marfūʿ … · Voice · Who the doer can be ☐ he ☐ she …
 ///     checked  Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Who the doer can be ✕ (every chip)
@@ -22,6 +23,11 @@ import SwiftUI
 /// Used by: the Quiz screen, for a parse card.
 struct QuizParseAnswers: View {
     let rows: [QuizModel.ShownParseRow]
+    // CHOICE: no Why? buttons unless they are given, so History's saved cards draw as before.
+    /// The missed rows that get a Why? button; empty before Check, and with the setting off.
+    var whyRows: Set<ParseAxis> = []
+    /// What a Why? button does: the screen opens that row's card.
+    var openWhy: (ParseAxis) -> Void = { _ in }
     /// What a tap on a chip does: the model's tapChip(_:in:).
     let tap: (OptionKey, ParseAxis) -> Void
 
@@ -30,7 +36,8 @@ struct QuizParseAnswers: View {
             ForEach(rows) { row in
                 // The note says how to answer, so it goes once the row is answered.
                 AxisGroup(row.label, note: row.isCorrect == nil ? row.note : nil, mark: row.verdict, level: row.level,
-                          isCollapsed: row.isCorrect == true) {
+                          isCollapsed: row.isCorrect == true,
+                          why: whyRows.contains(row.axis) ? AnswerSheetButton(QuizCopy.why) { openWhy(row.axis) } : nil) {
                     ForEach(Self.chipsShown(in: row)) { chip in
                         Chip(chip.label, answer: chip.state, picking: row.picking) { tap(chip.key, row.axis) }
                     }
@@ -84,7 +91,7 @@ struct QuizParseAnswers: View {
             (.pronounSlot(.p2ms), ChipLabel(english: "you (m)", arabic: "أَنْتَ"), .missed),
             (.pronounSlot(.p2fs), ChipLabel(english: "you (f)", arabic: "أَنْتِ"), .rest),
         ], isCorrect: false),
-    ]) { _, _ in }
+    ], whyRows: [.doer], openWhy: { _ in }) { _, _ in }
     .frame(width: 360)
     .padding(Midad.space4)
     .background(Midad.ground)
