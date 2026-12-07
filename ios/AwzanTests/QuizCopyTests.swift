@@ -46,6 +46,7 @@ struct QuizCopyTests {
     @Test func theDiffNoteCountsFromOne() {
         #expect(QuizCopy.divergesAt(0) == "It diverges at letter 1.")
         #expect(QuizCopy.divergesAt(3) == "It diverges at letter 4.")
+        #expect(QuizCopy.lettersDiffer(3) == "3 letters differ.")
     }
 
     // MARK: The sheet's text

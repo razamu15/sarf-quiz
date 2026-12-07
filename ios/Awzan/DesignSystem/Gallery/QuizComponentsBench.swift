@@ -255,7 +255,7 @@ struct QuizComponentsBench: View {
             )
             caption("diff: three ḥarakāt wrong, each letter marked")
             AnswerDiff(typed: "يُنْصِرُ", typedLabel: "You wrote", expected: "يَنْصُرَ", expectedLabel: "Correct",
-                       marking: [0, 2, 3], note: "It diverges at letter 1.")
+                       marking: [0, 2, 3], note: "3 letters differ.")
             caption("diff: the typed word stops short, so only the right one is marked")
             AnswerDiff(typed: "نَصَرَ", typedLabel: "You wrote", expected: "نَصَرَتْ", expectedLabel: "Correct",
                        marking: [3], note: "It diverges at letter 4.")

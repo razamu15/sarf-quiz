@@ -4,11 +4,11 @@ import SwiftUI
 
 /// The typed word over the right one, both right-aligned, each with its label and mark,
 /// and the clusters where they differ on a `signSoft` tint in both. A note under them
-/// says where they first differ.
+/// names the letter, or counts the letters.
 ///
 ///     ✕ You wrote   يَنْصِرُ        (صِ and رُ marked)
 ///     ✓ Correct     يَنْصُرَ        (صُ and رَ marked)
-///     It diverges at letter 3.
+///     2 letters differ.
 ///
 /// Used by: QuizAnswerSheetSection, for a typed miss in AnswerSheet's diff slot;
 /// HistoryQuestionContent; the gallery's QuizComponentsBench.
@@ -99,7 +99,7 @@ public struct AnswerDiff: View {
                    marking: [3], note: "It diverges at letter 4.")
         // Two ḥarakāt off, at the third and fourth letters.
         AnswerDiff(typed: "يَنْصِرُ", typedLabel: "You wrote", expected: "يَنْصُرَ", expectedLabel: "Correct",
-                   marking: [2, 3], note: "It diverges at letter 3.")
+                   marking: [2, 3], note: "2 letters differ.")
         // The typed word stops short: only the longer word has a letter there.
         AnswerDiff(typed: "نَصَرَ", typedLabel: "You wrote", expected: "نَصَرَتْ", expectedLabel: "Correct",
                    marking: [3], note: "It diverges at letter 4.")

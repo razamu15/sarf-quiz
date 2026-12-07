@@ -3,7 +3,7 @@
 import SwiftUI
 
 /// The typed-answer diff for يَنْصُرَ, three ways: one ḥaraka wrong, three wrong, and a
-/// letter more, where only the first letter they part at is marked.
+/// letter more, where the wrong ḥarakāt before it and the extra letter are marked.
 ///
 /// CHOICE: a bench of its own with a Night page, as the quiz's pages fill their file and
 /// the agents' simulator draws the gallery in Paper whatever its appearance. Its ids are
@@ -42,10 +42,10 @@ struct AnswerDiffBench: View {
                        marking: [3], note: "It diverges at letter 4.")
             caption("three ḥarakāt wrong: each letter marked")
             AnswerDiff(typed: "يُنْصِرُ", typedLabel: "You wrote", expected: "يَنْصُرَ", expectedLabel: "Correct",
-                       marking: [0, 2, 3], note: "It diverges at letter 1.")
-            caption("a letter more: only the first letter they part at")
+                       marking: [0, 2, 3], note: "3 letters differ.")
+            caption("a letter more: the two wrong ḥarakāt before it, and the و")
             AnswerDiff(typed: "يَنْصِرُوا", typedLabel: "You wrote", expected: "يَنْصُرَ", expectedLabel: "Correct",
-                       marking: [2], note: "It diverges at letter 3.")
+                       marking: [2, 3, 4], note: "3 letters differ.")
         }
         // The colour scheme reaches the whole page, not only this bench.
         .preferredColorScheme(page == .night ? .dark : nil)

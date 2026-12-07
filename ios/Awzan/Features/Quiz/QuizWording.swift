@@ -40,6 +40,7 @@ extension WordSpec {
 ///     rowsMissed(rightCount: 4, missedLabels: ["Who the doer can be"])
 ///                                                               Four rows right · **Who the doer can be** missed.
 ///     divergesAt(3)                                             It diverges at letter 4.
+///     lettersDiffer(3)                                          3 letters differ.
 ///
 /// Used by: QuizModel (the bar, the dropped rows, the answer sheet, the chart's
 /// label); the Quiz screen and its sections (the bar, the Quit alert, Check, the
@@ -173,14 +174,23 @@ enum QuizCopy {
     // FUTURE FIX, the diff names the marks: when the two letters differ in one ḥaraka
     // alone, the note could say which ("you wrote a fatḥa, it takes a ḍamma"), from a
     // small table of the marks. Today it names only the letter.
-    /// The note under a typed miss, naming the letter where the two words first
-    /// differ, counted from 1. `divergeAt` is counted from 0.
+    /// The note under a typed miss that marks one letter, naming it, counted from 1.
+    /// `divergeAt` is counted from 0.
     ///
     ///     divergesAt(3)   →   It diverges at letter 4.
     ///
-    /// Used by: QuizModel.answerSheet.
+    /// Used by: QuizModel.typedMiss (the quiz sheet and History's question screen).
     static func divergesAt(_ divergeAt: Int) -> String {
         "It diverges at letter \(divergeAt + 1)."
+    }
+
+    /// The note under a typed miss that marks more than one letter: how many.
+    ///
+    ///     lettersDiffer(3)   →   3 letters differ.
+    ///
+    /// Used by: QuizModel.typedMiss (the quiz sheet and History's question screen).
+    static func lettersDiffer(_ count: Int) -> String {
+        "\(count) letters differ."
     }
 
     /// Which verb the sheet's word is from, and its form when it has one.

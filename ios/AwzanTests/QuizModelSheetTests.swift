@@ -135,23 +135,33 @@ struct QuizModelSheetTests {
     }
 
     /// يُنْصِرُ typed for يَنْصُرَ: three ḥarakāt wrong, so the diff marks all three
-    /// letters, and the note still names the first.
+    /// letters, and the note counts them.
     @Test func aTypedMissMarksEveryWrongHaraka() throws {
         let model = try modelAsking([try QuizModelQuestions.yansura()])
         model.enterText("يُنْصِرُ")
         model.check()
         #expect(model.answerSheet?.typedMiss == QuizModel.TypedMiss(
-            typed: "يُنْصِرُ", expected: "يَنْصُرَ", differingClusters: [0, 2, 3], note: "It diverges at letter 1."))
+            typed: "يُنْصِرُ", expected: "يَنْصُرَ", differingClusters: [0, 2, 3], note: "3 letters differ."))
     }
 
-    /// يَنْصِرُوا typed for يَنْصُرَ: a letter more, so past it nothing lines up and only
-    /// the first letter they part at is marked.
-    @Test func aTypedMissWithOtherLettersMarksOnlyTheFirst() throws {
+    /// يَنْصِرُوا typed for يَنْصُرَ: a letter more at و. The letters before it pair up, so
+    /// صِ and رُ are marked with it; nothing after it is.
+    @Test func aTypedMissWithALetterMoreMarksWhatCanBeKnown() throws {
         let model = try modelAsking([try QuizModelQuestions.yansura()])
         model.enterText("يَنْصِرُوا")
         model.check()
         #expect(model.answerSheet?.typedMiss == QuizModel.TypedMiss(
-            typed: "يَنْصِرُوا", expected: "يَنْصُرَ", differingClusters: [2], note: "It diverges at letter 3."))
+            typed: "يَنْصِرُوا", expected: "يَنْصُرَ", differingClusters: [2, 3, 4], note: "3 letters differ."))
+    }
+
+    /// يَنْصُ typed for يَنْصُرَ: a letter short, every mark before it right, so one letter
+    /// is marked and the note names it as before.
+    @Test func aTypedMissThatStopsShortNamesTheLetter() throws {
+        let model = try modelAsking([try QuizModelQuestions.yansura()])
+        model.enterText("يَنْصُ")
+        model.check()
+        #expect(model.answerSheet?.typedMiss == QuizModel.TypedMiss(
+            typed: "يَنْصُ", expected: "يَنْصُرَ", differingClusters: [3], note: "It diverges at letter 4."))
     }
 
     /// The typed miss shows the word as graded, trimmed.

@@ -112,12 +112,15 @@ struct ResultsMissTests {
     }
 
     /// يُنْصِرُ for يَنْصُرَ marks every wrong ḥaraka, as the quiz's diff does; يَنْصُ, a
-    /// letter short, marks only where it stops.
+    /// letter short, marks where it stops; يَنْصِرُوا, a letter more, marks the wrong
+    /// ḥarakāt before the و and the و.
     @Test func aWrittenMissMarksEveryWrongHaraka() throws {
         let threeOff = try onlyMiss(of: [try ResultsAnswers.written(as: "يُنْصِرُ", divergeAt: 0)], quizType: .produce)
         #expect(threeOff.whatWasSaid == .typed(text: "يُنْصِرُ", differingClusters: [0, 2, 3]))
         let short = try onlyMiss(of: [try ResultsAnswers.written(as: "يَنْصُ", divergeAt: 3)], quizType: .produce)
         #expect(short.whatWasSaid == .typed(text: "يَنْصُ", differingClusters: [3]))
+        let longer = try onlyMiss(of: [try ResultsAnswers.written(as: "يَنْصِرُوا", divergeAt: 2)], quizType: .produce)
+        #expect(longer.whatWasSaid == .typed(text: "يَنْصِرُوا", differingClusters: [2, 3, 4]))
     }
 
     // MARK: The tip and the chart

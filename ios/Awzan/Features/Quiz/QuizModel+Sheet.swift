@@ -81,8 +81,8 @@ extension QuizModel {
     /// What was typed over the right word, on a typed answer that missed. Nil on a
     /// right one and on any other kind of question.
     ///
-    ///     يَنْصُرُ typed for يَنْصُرَ   →   letter 3 · It diverges at letter 4.
-    ///     يَنْصِرُ typed for يَنْصُرَ   →   letters 2 and 3 · It diverges at letter 3.
+    ///     يَنْصُرُ typed for يَنْصُرَ     →   letter 3 · It diverges at letter 4.
+    ///     يَنْصِرُوا typed for يَنْصُرَ   →   letters 2, 3 and 4 · 3 letters differ.
     ///
     /// Used by: answerSheet; History's question screen, for a saved typed miss.
     static func typedMiss(in answer: Answer) -> TypedMiss? {
@@ -93,8 +93,12 @@ extension QuizModel {
             guard let divergeAt, let difference = SpellingDifference.between(text, acceptedWord) else {
                 preconditionFailure("a typed miss differs from the right word at some letter")
             }
-            return TypedMiss(typed: text, expected: acceptedWord, differingClusters: difference.clustersKnownToDiffer,
-                             note: QuizCopy.divergesAt(divergeAt))
+            let differingClusters = difference.clustersKnownToDiffer
+            // One marked letter is named; more are counted.
+            let note = differingClusters.count == 1
+                ? QuizCopy.divergesAt(divergeAt)
+                : QuizCopy.lettersDiffer(differingClusters.count)
+            return TypedMiss(typed: text, expected: acceptedWord, differingClusters: differingClusters, note: note)
         case (.choice, .choice), (.parse, .parse):
             return nil
         case (.choice, _), (.typed, _), (.parse, _):

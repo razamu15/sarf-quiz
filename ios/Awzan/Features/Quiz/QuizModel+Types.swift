@@ -274,7 +274,7 @@ extension QuizModel {
     /// A typed answer that missed: what was typed over the right word, the letters
     /// they differ at, and where they first differ.
     ///
-    ///     يَنْصِرُ over يَنْصُرَ · letters 2 and 3 · It diverges at letter 3.
+    ///     يَنْصِرُ over يَنْصُرَ · letters 2 and 3 · 2 letters differ.
     ///
     /// Used by: AnswerSheetContent.typedMiss; the Quiz screen draws it as the diff.
     struct TypedMiss: Equatable {
@@ -282,9 +282,9 @@ extension QuizModel {
         let typed: String
         let expected: String
         /// The letters, with their marks, counted from 0, marked on both words: every
-        /// wrong one when the letters line up, else only the first (`SpellingDifference`).
+        /// one known to differ (`SpellingDifference.clustersKnownToDiffer`).
         let differingClusters: Set<Int>
-        /// The line under the two words, naming the first letter they differ at.
+        /// The line under the two words: the letter, when one is marked; how many, when more are.
         let note: String
     }
 }

@@ -209,10 +209,10 @@ struct QuizModelTests {
             }
             #expect(model.answerArea == .typed(text: typedSoFar, isCorrect: false))
             let divergeAt = try #require(divergeAt)
-            let difference = try #require(SpellingDifference.between(text, acceptedWord))
+            let differing = try #require(SpellingDifference.between(text, acceptedWord)).clustersKnownToDiffer
+            let note = differing.count == 1 ? "It diverges at letter \(divergeAt + 1)." : "\(differing.count) letters differ."
             #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: text, expected: acceptedWord,
-                                                           differingClusters: difference.clustersKnownToDiffer,
-                                                           note: "It diverges at letter \(divergeAt + 1)."))
+                                                           differingClusters: differing, note: note))
         case (.parse(let rows), .parse):
             guard case .parse(let shownRows) = model.answerArea else {
                 Issue.record("not a parse card")

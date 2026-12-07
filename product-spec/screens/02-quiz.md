@@ -305,8 +305,8 @@ Keyboard avoidance: when the keyboard rises, the screen scrolls the field's whol
 
 **Grading** (D-26): typed text → **NFC** → trim → **strict equality** with the engine's own string. **The final ḥaraka counts** — the ending is the lesson; a bare `يَنْصُر` teaches the opposite of the app's point.
 
-**On a miss — the diff:** your word **stacked over the right one**, right-aligned, the **differing clusters marked in both** (colour only), then a one-line note naming the first. `divergeAt` is a cluster index — `null`, never `-1`, for choice answers.
-**Which clusters are marked** (user testing, 2026-12-07): when the two words have the same letters in the same places, **every letter whose marks differ** is marked — a wrong, missing or extra ḥaraka, shadda, sukūn or tanwīn. A letter is marked whole, shadda and vowel together: عَلِّمَ for عَلَّمَ marks the لّ alone; يُنْصِرُ for يَنْصُرَ marks يُ, صِ and رُ. When a letter is missing, extra or another letter (يَنْصِرُوا for يَنْصُرَ, سَئَلَ for سَأَلَ), the letters after it can't be paired, so **only the first letter where they part** is marked, as before. Results' miss cards and History's rows mark the same letters.
+**On a miss — the diff:** your word **stacked over the right one**, right-aligned, the **differing clusters marked in both** (colour only), then a one-line note: **It diverges at letter 4.** when one letter is marked, **3 letters differ.** when more are. `divergeAt` is a cluster index — `null`, never `-1`, for choice answers.
+**Which clusters are marked** (user testing, 2026-12-07): when the two words have the same letters in the same places, **every letter whose marks differ** is marked — a wrong, missing or extra ḥaraka, shadda, sukūn or tanwīn. A letter is marked whole, shadda and vowel together: عَلِّمَ for عَلَّمَ marks the لّ alone; يُنْصِرُ for يَنْصُرَ marks يُ, صِ and رُ. When a letter is missing, extra or another letter, the letters before it still pair up one to one, so **every one of those whose marks differ is marked, and the letter where the words part**; nothing after it, which can't be paired. يَنْصِرُوا for يَنْصُرَ marks صِ, رُ and و (*3 letters differ.*); نَصَرَ for نَصَرَتْ marks only تْ, on the right word (*It diverges at letter 4.*); اَكَلَ for أَكَلَ marks only the first letter. Results' miss cards and History's rows mark the same letters, and History's question screen shows the same note, old sessions too: the note is worked out from the two saved words.
 
 </td>
 </tr>
@@ -408,7 +408,7 @@ the checklist exposes each option as a toggle with its state; the sheet is annou
 - [ ] *Full table* opens the peek, outlines **every correct doer slot**, returns to the same question, and **does not end the run**; absent for derived-noun questions.
 - [ ] Quit → answers already given are in history; ending endless with 0 answers stores nothing.
 - [ ] Killing the app after answer 3 leaves 3 answers stored.
-- [ ] Typed: input is NFC-normalised before comparison; one wrong ḥaraka is "Not quite" with that cluster marked in both lines; two or more wrong ḥarakāt on the same letters mark every one of them.
+- [ ] Typed: input is NFC-normalised before comparison; one wrong ḥaraka is "Not quite" with that cluster marked in both lines; two or more wrong ḥarakāt mark every one of them and the note says how many.
 - [ ] *Write the word* without an Arabic keyboard installed never reaches an unanswerable question.
 - [ ] Reduced motion removes the sheet and option transitions; every verdict has icon + word + colour + haptic.
 - [ ] Arabic mixed into English text is isolated (FSI…PDI); no run reorders.

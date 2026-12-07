@@ -2,7 +2,7 @@
 
 import Foundation
 import SarfCore
-import SarfQuiz
+@testable import SarfQuiz
 import Testing
 @testable import Awzan
 
@@ -112,6 +112,16 @@ struct HistoryQuestionModelTests {
         #expect(model.typedMiss == QuizModel.TypedMiss(typed: "يَنْصُرُ", expected: "يَنْصُرَ", differingClusters: [3],
                                                        note: QuizCopy.divergesAt(3)))
         #expect(model.verdict == .cross)
+    }
+
+    /// A saved miss stores only the first letter it diverged at, but also both words,
+    /// so History marks and counts the letters as the quiz sheet did.
+    @Test func aSavedTypedMissIsMarkedAndCountedAsTheQuizDid() throws {
+        let saved = try SampleAnswers.produceAnswer(isCorrect: false, at: at)
+        let threeOff = Answer(question: saved.question, given: .typed(text: "يُنْصِرُ", divergeAt: 0),
+                              isCorrect: false, answeredAt: at)
+        #expect(try model(of: threeOff).typedMiss == QuizModel.TypedMiss(
+            typed: "يُنْصِرُ", expected: "يَنْصُرَ", differingClusters: [0, 2, 3], note: "3 letters differ."))
     }
 
     /// A typed answer that was right: no diff, and the field right.
