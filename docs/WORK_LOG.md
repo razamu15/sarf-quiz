@@ -7,22 +7,100 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
-## 2026-12-06 — the Hans Wehr import, planned
+## 2026-12-07 — user testing: Stats on for everyone, merged into main
 
-- **Looked at hanswehr.app:** it serves its whole dictionary as one file, so no search job is needed. Measured it
-  against our 166 roots.
-- **You decided** to import it all for personal use: everything reaches the app at once, marked unverified; I fill
-  bāb, transitivity, maṣdar and English parts; a form holds several meanings and the quiz asks the first; the site
-  replaces our meanings and form lists.
-- **Wrote [LEXICON_IMPORT_PLAN.md](LEXICON_IMPORT_PLAN.md).** You answered its open question: the site replaces
-  our meanings and form lists with nothing held back.
-- **Step 1 built:** a form's `gloss` is now a `meanings` list, in the JS, the export and the Swift, and the quiz
-  asks the first. No word or meaning changed (parity dump: zero differences; smoke 548).
-- **Step 2 built:** `web-prototype/tools/lexicon-import/` fetches the site's file and parses it into 2,837 clean
-  roots and 7,411 verb forms, with its own 33 checks. It reads the bāb for 2,205 of 2,306 Form I verbs.
-- **Not done:** merging into the lexicon (step 3), the fill (step 4), the checklist page. Nothing is committed.
-- **Earlier (2026-11-28):** an overview page of the iOS code and an engine reading order, at
-  `.lavish/ios-overview.html`. On 2026-11-11 all worktrees were removed; the branches are kept.
+- **Asked for:** turn Stats on, update the product spec, fix the bug, merge into main.
+- **Stats is on in every build:** the `detailedStats` lever starts on (ledger D127, spec D-91, Q-20 closed). Home's
+  See my weak spots row shows once an answer is saved; More has Stats and history and Show history.
+- **Product spec updated** for it: decisions, open questions, overview, Home, More, later versions, history and stats.
+- **Tests:** six app tests pinned Stats as off and were updated; the full app suite then passed (1,389 tests, 188
+  suites). The packages and the web smoke were not rerun, since nothing of theirs changed.
+- **"The bug":** I could not tell which one was meant. Nothing known is failing. The Appearance oddity an agent
+  reported (a fresh install showing Paper picked) was a leftover in the agents' simulator, not the app; cleared and
+  rechecked.
+- **Merged:** `u/ut-merge` fast-forwarded into main (`d207ecaa`). Not pushed. The ledger and this log are still
+  uncommitted, as before.
+- **Left:** the `u-ut-*` worktrees and branches; the smaller looks to confirm (spec Q-21 to Q-27).
+
+## 2026-12-06 — user testing: five findings, designs to pick
+
+- **Asked for:** a breakdown of five findings from user testing (Home, the name "Parse", the answer sheet nobody
+  opens, Write the word, Tables), agents to do the work, and designs in Lavish for what is not clear cut.
+- **Today's screens captured** in the agents' simulator (`.lavish/user-testing/shots/`, 29 shots), and the Tables
+  search bug tried six ways: tab taps keep the term; picking a verb and reopening the search loses it.
+- **Design page built** (`.lavish/user-testing/index.html`): options for each finding drawn in Midād, with my pick
+  and eight questions.
+- **You picked, on the page:** Home as three doors with fewer words; a welcome screen and a guided first question;
+  "Break down the word"; Why? buttons on missed rows, behind a setting; Write the word as a labelled list; the
+  search left empty, with a second tap on the Tables tab going back to it; majhūl struck through with a tinted
+  reason. Decisions D117–D126 are in the ledger; the agents' common brief is `docs/max/UT_BRIEF.md`.
+- **Home redrawn on the page** from your notes, in two states.
+- **Built, on `u/ut-merge`** (nothing on main): six units, two agents at a time, each with a card in
+  `docs/max/cards/ut-*.md`: Tables, the answer sheet's Why? buttons, Home, Write the word, the rename (Sonnet),
+  the welcome screen and guided first question. Main's `ea38576a` is merged in.
+- **Whole-app test:** SarfCore 478, SarfQuiz 1,005, web smoke 548 pass. The app suite ran 1,389 with one failure (a
+  settings test that did not list the new Why? setting), fixed and rerun with its suite; the full suite was not run
+  again after that.
+- **Two fixes of mine on the way:** the short sheet's line is "Drag up to see why" (the longer one wrapped); the
+  first callout says "Answer every row" (the doer row takes several).
+- **Built screens on a page** (`.lavish/user-testing/built.html`). The product spec is being brought in line.
+- **Answered on 2026-12-07:** Stats on for everyone, and merged (the entry above).
+
+## 2026-12-05 — tips as a lookup, proposed
+
+- **Asked for:** shorter tips, picked by a lookup on the mistake and the word, one for each missed row.
+- **Measured today's tips** from the sweep fixture: 41 tips, 32 words on average, 21 kinds of trigger, a cap of two a
+  card.
+- **Proposal in Lavish** (`.lavish/tip-matrix/tip-matrix.html`): a table for each row of the card, with Voice worked
+  in full as a draft.
+- **You picked, on the page:** every cell written out (a grid for each mistake, no rule order); no tip where
+  nothing is worded; one tip for every missed row, no cap; Swift only, the JS tips removed; the wording rules,
+  with no size limit.
+- **The page now holds that layout** and the build as eight units. Decisions D111–D116 are in the ledger; the
+  agents' common brief is `docs/max/TIPS_BRIEF.md`.
+- **Build started at your go:** Opus agents, each in a `u-tipgrid-*` worktree on its own branch, testing only its
+  own changes. Unit 1 (the base types and the Voice grids) runs first, alone; then at most two at a time.
+- **Unit 1 done** on `u/tipgrid-base`: a tip is its sentence, example and id; Voice has two grids (10 forms by 11
+  verb types) and 7 tips; every other row answers none until its unit fills it. Its tests pass (18).
+- **Unit 2 done** on `u/tipgrid-irab`: 13 Iʿrāb tips and six grids by pronoun and verb type. Its tests pass (17).
+  It found a grading question: a word two pronouns share (تَرْمِينَ) takes only the drawn pronoun's state on the
+  Iʿrāb row.
+- **Unit 3 done** on `u/tipgrid-doer`: 47 doer tips (a grid of the pronoun it was for each tense, plus
+  written-the-same tips) and small grids for Gender, Person and Number. Its tests pass (41).
+- **Unit 4 done** on `u/tipgrid-form`: 18 Form tips (a grid for each tense, the form it was by verb type) and 11
+  Tense tips (a grid by form for each pair of tenses). Its tests pass (28).
+- **Unit 5 done** on `u/tipgrid-kinds`: tips for the five other question types (6 for which derivative, 18 for
+  which form it is from, 39 for Write the word, 4 for Pick the verb from its meaning). Its tests pass (40).
+- **Units 1 to 5 merged** on `u/tipgrid-merge` with no conflicts; all 226 tip tests pass there.
+- **Held at 80% of the five-hour window** until it reset.
+- **Web prototype's tips removed** on `u/tipgrid-web`: `js/tips/`, the dump tool and 37 tip assertions; smoke is
+  546, generated words unchanged.
+- **Unit 6 done** on `u/tipgrid-screens`: the answer sheet shows a tip under each missed row's name with no cap;
+  History shows the same; Results shows the first; Stats reads the new lookup. Seen in the agents' simulator, with
+  screenshots in `docs/max/cards/tipgrid-screens-shots/`.
+- **All of that merged** on `u/tipgrid-merge`, with the product spec's "two tips at most" lines changed to match.
+- **Old Swift tip table removed** on `u/tipgrid-remove` and merged: the trigger table, `tips.json` and eight test
+  files; three tests that held other facts were kept and pointed at the new lookup. 155 tip tests pass on the
+  merged branch; the 189 tip ids are unique.
+- **Unit 8, the whole-app test, found no regressions** on `u/tipgrid-merge`: SarfCore 478, SarfQuiz 967, the app
+  suite 1,329 and the prototype's smoke 546 all pass; parse cards with one to seven rows missed, Results, History,
+  Stats, derived nouns and Match the meaning were seen in the simulator. Not seen there: Write the word (the
+  simulator has no Arabic keyboard) and "which form it is from". Its card lists four tips that read as
+  misleading, a text-direction question, and the sheet's header breaking at the largest text size.
+- **Where it stands:** the whole rebuild is on `u/tipgrid-merge` (57 commits on `e94801c1`); main is untouched.
+  Every tip is a draft for you to read, and each unit's questions are on its card. Each row's report is `docs/tips/<row>.md` on its branch; each unit's questions are on its card
+  in `docs/max/cards/`. Nothing is on main.
+- **2026-12-06, a review page:** `.lavish/tip-review/index.html` lists all 189 tips, read from the Swift tables,
+  with the 35 open questions from the cards and the 45 code choices to veto. A tip can be reworded or dropped on
+  the page and each question has an option either way. 
+- **2026-12-06, the review applied** on `u/tipgrid-merge`: 2 tips reworded, the verb types
+  named in Arabic, 7 new tips (196 now), the Iʿrāb row marks تَرْمِينَ marfūʿ and mabnī, the doer, Gender and Number
+  rows say "written the same" whenever several are right, and Write the word and Pick the verb borrow the doer
+  and Form tips. The sheet draws example pairs right to left with لَنْ kept on its verb. SarfQuiz 970 and the app
+  suite 1,342 pass. The largest-text header break is on main too, so it is not fixed here. Card:
+  `docs/max/cards/tipgrid-review.md`.
+- **2026-12-06, the tips merged into main** at your go: `u/tipgrid-merge` fast-forwarded, 62 commits. SarfQuiz 970
+  and the prototype's smoke 546 pass on main. Not pushed.
 
 ## 2026-12-05 — the Stats page, rebuilt around mistakes
 
@@ -118,6 +196,29 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 - **Looked for more sound bāb ii roots** (a research workflow, each candidate checked against the classical
   dictionaries). None is standard: نعم and قنط are anomalous or blended readings, نتن and عقم are not ii at all.
 - **Added none, at your word.** `salim.js` now says why حسب is the only one, and lists the four near-misses.
+
+## 2026-12-06 — the Hans Wehr import, planned
+
+- **Looked at hanswehr.app:** it serves its whole dictionary as one file, so no search job is needed. Measured it
+  against our 166 roots.
+- **You decided** to import it all for personal use: everything reaches the app at once, marked unverified; I fill
+  bāb, transitivity, maṣdar and English parts; a form holds several meanings and the quiz asks the first; the site
+  replaces our meanings and form lists.
+- **Wrote [LEXICON_IMPORT_PLAN.md](LEXICON_IMPORT_PLAN.md).** You answered its open question: the site replaces
+  our meanings and form lists with nothing held back.
+- **Step 1 built:** a form's `gloss` is now a `meanings` list, in the JS, the export and the Swift, and the quiz
+  asks the first. No word or meaning changed (parity dump: zero differences; smoke 548).
+- **Step 2 built:** `web-prototype/tools/lexicon-import/` fetches the site's file and parses it into 2,837 clean
+  roots and 7,411 verb forms, with its own 33 checks. It reads the bāb for 2,205 of 2,306 Form I verbs.
+- **Merge preview built (step 3a):** the parsed roots and our lexicon become 2,844 merged roots with one
+  verification row per fact, in a scratch folder. Nothing in the lexicon changed.
+- **You decided:** today's 166 roots stay frozen as the test set; an incomplete form is held back from the app;
+  the quiz meaning is the first comma item of the first sense.
+- **Fill tooling built:** a batch maker, a checker, and a merge that reads `fills/<type>.json`. A 50-root sālim
+  pilot is the next thing for you to review.
+- **Not done:** the full fill (step 4), landing in the lexicon and the app (step 3b), the checklist page.
+- **Earlier (2026-11-28):** an overview page of the iOS code and an engine reading order, at
+  `.lavish/ios-overview.html`. On 2026-11-11 all worktrees were removed; the branches are kept.
 
 ## 2026-11-11 — the fixes from your Wave 4 answers
 

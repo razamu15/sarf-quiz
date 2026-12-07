@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en" data-theme="midad" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User testing: designs to pick</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="bundle.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="parts/quiz-extra.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+<h1>User testing: designs to pick</h1>
+<p class="lede">Your five findings, each with today's screen from the simulator, the options drawn in the app's own design, and my pick. Nothing here is built yet. Pick an option under each finding, add a note if you want something changed, then press <b>Queue my answers</b> at the bottom. A question you leave blank takes my pick.</p>
+
+<div class="tablewrap">
+<table class="sum">
+<tr><th>Finding</th><th>My pick</th><th>Questions</th></tr>
+<tr><td><a href="#f1">1 · Home says too much and explains too little</a></td><td>One sentence, one drill, one Start. A welcome screen once.</td><td>Q1, Q2</td></tr>
+<tr><td><a href="#f2">2 · “Parse” is not a word most people know</a></td><td>“Break down the word”</td><td>Q3</td></tr>
+<tr><td><a href="#f3">3 · Nobody opens the answer sheet, so nobody sees the tips</a></td><td>The sheet shows the first tip itself, and each missed row gets a Why? button</td><td>Q4</td></tr>
+<tr><td><a href="#f4">4 · Write the word does not say what to do</a></td><td>Say it inside the card, with an example of ḥarakāt</td><td>Q5</td></tr>
+<tr><td><a href="#f5">5 · Tables loses the search term, and “no majhūl” is too quiet</a></td><td>The search remembers your term. The reason is tinted and majhūl is struck through.</td><td>Q6, Q7</td></tr>
+</table>
+</div>
+
+
+<!-- ============================================================ revised -->
+<section class="rev" id="rev">
+<h2>Your answers, and what is being built</h2>
+<p>Thank you for the picks. Building has started: two Opus agents at a time, each in its own worktree, nothing on main. Home is redrawn below from your notes, since it changed the most. If it is wrong, annotate it here before the Home agent starts.</p>
+<table>
+<tr><th>Question</th><th>You picked</th><th>What gets built</th><th>State</th></tr>
+<tr><td>Q1 Home</td><td>1B, fewer words, the quotation back, one-line rows, a weak-spots row</td><td>The Home drawn below, second drawing.</td><td class="st">next</td></tr>
+<tr><td>Q2 Walkthrough</td><td>Both</td><td>The welcome screen on first launch, then callouts on your first question. Built last, on top of the new Home and quiz screens.</td><td class="st">last</td></tr>
+<tr><td>Q3 Name</td><td>Break down the word</td><td>“Break down the word”, “Break down this word” as the heading, and one word, “Breakdown”, on the Stats switch. The code keeps its names.</td><td class="st">next</td></tr>
+<tr><td>Q4 Wrong answers</td><td>4C only, behind a setting</td><td>Why? buttons with the two words side by side. A setting in More → Study turns them off; I have it on by default. The short sheet's note becomes “Drag up to see what went wrong”, and tapping it opens the sheet.</td><td class="st">building</td></tr>
+<tr><td>Q5 Write the word</td><td>5A's wording, 5B's list</td><td>The label “Write the word that is all of these”, the labelled list, the ḥarakāt example.</td><td class="st">next</td></tr>
+<tr><td>Q6 Search</td><td>Keep it empty</td><td>No change to the search. A second tap on the Tables tab goes back to the empty search, whether a table is open or a term is typed.</td><td class="st">building</td></tr>
+<tr><td>Q7 No majhūl</td><td>7A</td><td>Struck through, a tinted reason, a tap pulses it.</td><td class="st">building</td></tr>
+<tr><td>Q8 Extras</td><td>The tall sheet's tip, the ✕ on an empty search</td><td>Both. The third is replaced by your Q6 note.</td><td class="st">building</td></tr>
+</table>
+
+<h3>Home, redrawn a second time</h3>
+<p>From your last note: a new sentence under the logo, the line of numbers is gone, and the list gets a third row for your weak spots.</p>
+<div class="opts">
+  <article class="opt">
+    <header><span class="oid">New</span><h4>First launch</h4></header>
+    <p class="what">One sentence about the app. “Quick practice” with a line that says to pick. Two doors, one line each. The quotation.</p>
+    <div class="frame"><!--part:home-R1--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li>No “5 words”, no question-type pill, no “No drills yet”.</li>
+      <li>No weak-spots row yet: before your first drill there are none to see.</li>
+    </ul>
+  </article>
+  <article class="opt">
+    <header><span class="oid">New</span><h4>Once you have history</h4></header>
+    <p class="what">The same screen with a third row, “See my weak spots”, which opens Stats. The switch sits on the drill you played last.</p>
+    <div class="frame"><!--part:home-R2--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="con">The streak, the week's count and the accuracy leave Home. They are on Stats.</li>
+    </ul>
+  </article>
+  <article class="opt">
+    <header><span class="oid">Words</span><h4>The sentence under the logo</h4></header>
+    <p class="what">Yours, on one line: <b>The easiest way to learn ṣarf</b>. Settled.</p>
+  </article>
+</div>
+</section>
+
+<div class="note"><b>How this was made.</b> A Sonnet agent drove the app in the agents' simulator for the “today” screenshots and tried the Tables bug six ways. An Opus agent drew the quiz-screen mock-ups from the design system's own CSS. The Home, naming and Tables parts are mine. After you answer, each finding becomes its own build unit for an agent, at most two at a time, then one whole-app test.</div>
+
+<!-- ============================================================ 1 -->
+<h2 id="f1"><span class="num">1</span>Home</h2>
+<blockquote class="said">The home page is not that intuitive, it needs to tell people what is going on. Also maybe a guided walkthrough. Too many things to read at once.</blockquote>
+<p>Today a first-time user reads five blocks before anything tells them what the app does: the logo, an empty stats card, a drill called “Sound verbs سَالِم · No weak letters — the foundation · Parse the word”, two more drills, and a quotation. None of it says “this app quizzes you on verb forms”.</p>
+
+<h3>The layout</h3>
+<div class="opts">
+  <article class="opt today">
+    <header><span class="oid">Today</span><h4>First launch, and after two answers</h4></header>
+    <div class="frames">
+      <div class="frame"><img src="shots/home-first-launch.png" alt="Home on first launch"></div>
+    </div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="con">“No drills yet” is the first thing read, and it is about nothing.</li>
+      <li class="con">The drill's name and line assume you know what a sound verb is.</li>
+      <li class="con">Three drills, a quotation and four tabs all ask for attention at once.</li>
+    </ul>
+  </article>
+
+  <article class="opt is-rec">
+    <header><span class="oid">1A</span><h4>One thing to do</h4><span class="rec">My pick</span></header>
+    <p class="what">One sentence says what the app is. One card says what a drill is. The other drills fold into one row. No stats card until there are stats, and no quotation.</p>
+    <div class="frame"><!--part:home-A1--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="pro">Three blocks to read, against five today, and about 37 words against about 60.</li>
+      <li class="pro">The card describes the question, so Start is not a leap.</li>
+      <li class="con">The quotation goes. It could move to the Results screen.</li>
+      <li class="con">Weak verbs and Mazīd fīhi are one tap further away.</li>
+    </ul>
+    <p class="cost"><b>Size: medium.</b> Home's sections and wording only. No stored data changes.</p>
+  </article>
+
+  <article class="opt">
+    <header><span class="oid">1A</span><h4>…the same Home once you have history</h4></header>
+    <p class="what">The numbers come back as one slim line that opens Stats. The card becomes the drill you played last.</p>
+    <div class="frame"><!--part:home-A2--></div>
+    <button type="button" class="big">Full size</button>
+  </article>
+
+  <article class="opt">
+    <header><span class="oid">1B</span><h4>Three doors</h4></header>
+    <p class="what">Home answers “what can I do here?”: a quick drill, your own quiz (the Practice tab), or look up a verb (the Tables tab).</p>
+    <div class="frame"><!--part:home-B--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="pro">Explains the whole app, not only drills. The tabs stop being a mystery.</li>
+      <li class="pro">All three drills stay one tap away, as a switch.</li>
+      <li class="con">Still three choices on first launch, and “Sound / Weak / Mazīd” still needs knowing.</li>
+      <li class="con">Two rows repeat what the tab bar already does.</li>
+    </ul>
+    <p class="cost"><b>Size: medium.</b> Home only, plus a way for a row to switch tabs.</p>
+  </article>
+</div>
+
+<form class="q" data-qid="Q1" data-default="1A" data-lavish-question="Q1 Home layout">
+  <p class="qt"><span class="qid">Q1</span>Which Home?</p>
+  <label class="o"><input type="radio" name="Q1" value="1A One thing to do"><span>1A · One thing to do <span class="rec">My pick</span><small>One sentence, one drill card, other drills folded, a slim stats line once there is history.</small></span></label>
+  <label class="o"><input type="radio" name="Q1" value="1B Three doors"><span>1B · Three doors<small>Quick drill, build your own quiz, look up a verb.</small></span></label>
+  <label class="o"><input type="radio" name="Q1" value="1C Keep today's layout, cut the words"><span>1C · Keep today's layout, only cut words<small>Drop “No drills yet” and the quotation, add one sentence under the logo. Smallest change, least gain.</small></span></label>
+  <textarea name="Q1-note" placeholder="Anything to change in the option you picked? (the sentence, what stays, what goes)"></textarea>
+</form>
+
+<h3>The walkthrough</h3>
+<p>A walkthrough is a patch for screens that do not explain themselves. Findings 3 and 4 fix the two screens people got lost on, so I would keep this small.</p>
+<div class="opts">
+  <article class="opt is-rec">
+    <header><span class="oid">2A</span><h4>One welcome screen, once</h4><span class="rec">My pick</span></header>
+    <p class="what">Shown before Home on first launch only. Three lines with a real word and a real tip, then straight into the first drill. It can be opened again from More.</p>
+    <div class="frame"><!--part:home-W1--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="pro">One screen, no swiping, and it ends in the first drill.</li>
+      <li class="con">People skip welcome screens. It cannot be the only fix.</li>
+    </ul>
+    <p class="cost"><b>Size: small.</b> One screen and one saved “seen it” flag.</p>
+  </article>
+  <article class="opt">
+    <header><span class="oid">2B</span><h4>A guided first question</h4></header>
+    <p class="what">On your first quiz, three callouts point at the real screen in turn: the rows, Check, and where the explanation is.</p>
+    <div class="frame"><!--part:home-W2--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="pro">Teaches on the screen itself, at the moment it matters.</li>
+      <li class="con">Each of the five question types needs its own callouts, and they must be kept right as screens change.</li>
+      <li class="con">It gets in the way of someone who already understands.</li>
+    </ul>
+    <p class="cost"><b>Size: large.</b> A spotlight layer over the quiz, callouts for each question type, saved progress.</p>
+  </article>
+</div>
+<form class="q" data-qid="Q2" data-default="2A" data-lavish-question="Q2 Walkthrough">
+  <p class="qt"><span class="qid">Q2</span>Which walkthrough?</p>
+  <label class="o"><input type="radio" name="Q2" value="2A One welcome screen, once"><span>2A · One welcome screen, once <span class="rec">My pick</span></span></label>
+  <label class="o"><input type="radio" name="Q2" value="2B A guided first question"><span>2B · A guided first question<small>Callouts on the first quiz. Large.</small></span></label>
+  <label class="o"><input type="radio" name="Q2" value="2A and 2B"><span>Both<small>The welcome screen now, the guided question as a later unit.</small></span></label>
+  <label class="o"><input type="radio" name="Q2" value="2C No walkthrough"><span>2C · None<small>Let the new Home and the fixed quiz screens carry it.</small></span></label>
+  <textarea name="Q2-note" placeholder="Note"></textarea>
+</form>
+
+<!-- ============================================================ 2 -->
+<h2 id="f2"><span class="num">2</span>The name “Parse”</h2>
+<blockquote class="said">The question type says “parse”, we should use something that is easier to understand for a wider audience, maybe “breakdown” or something along those lines.</blockquote>
+<p>The name shows in four places: the quiz's heading, Practice's card, the pill on Home's drill and in Results and History, and the short label on Stats' four-way switch. Each candidate below is drawn in those places. The Arabic name <span class="ar">تَحْلِيل صَرْفِي</span> stays. Only what people read changes: the code keeps calling it a parse card.</p>
+
+<div class="names">
+  <div class="name">
+    <b>Today</b>
+    <p class="where">Quiz heading</p><p class="ask">Parse this word</p>
+    <p class="where">Practice card and pills</p><p class="cardtitle">Parse the word <span class="ar">تَحْلِيل صَرْفِي</span></p>
+    <p class="where">Stats switch</p><div class="seg"><span>Parse</span><span>Write</span><span>Derived</span><span>Meaning</span></div>
+  </div>
+  <div class="name is-rec">
+    <b>3A <span class="rec">My pick</span></b>
+    <p class="where">Quiz heading</p><p class="ask">Break down this word</p>
+    <p class="where">Practice card and pills</p><p class="cardtitle">Break down the word <span class="ar">تَحْلِيل صَرْفِي</span></p>
+    <p class="where">Stats switch</p><div class="seg"><span>Break down</span><span>Write</span><span>Derived</span><span>Meaning</span></div>
+    <p class="why">Your word. It is the opposite of “Write the word”, which is what the two question types are.</p>
+  </div>
+  <div class="name">
+    <b>3B</b>
+    <p class="where">Quiz heading</p><p class="ask">Describe this word</p>
+    <p class="where">Practice card and pills</p><p class="cardtitle">Describe the word <span class="ar">تَحْلِيل صَرْفِي</span></p>
+    <p class="where">Stats switch</p><div class="seg"><span>Describe</span><span>Write</span><span>Derived</span><span>Meaning</span></div>
+    <p class="why">Plainest English, and short. Slightly vague: describe how?</p>
+  </div>
+  <div class="name">
+    <b>3C</b>
+    <p class="where">Quiz heading</p><p class="ask">Identify this word</p>
+    <p class="where">Practice card and pills</p><p class="cardtitle">Identify the word <span class="ar">تَحْلِيل صَرْفِي</span></p>
+    <p class="where">Stats switch</p><div class="seg"><span>Identify</span><span>Write</span><span>Derived</span><span>Meaning</span></div>
+    <p class="why">Common in textbooks. Sounds like one answer, where the card asks for several.</p>
+  </div>
+  <div class="name">
+    <b>3D</b>
+    <p class="where">Quiz heading</p><p class="ask">Name this word's grammar</p>
+    <p class="where">Practice card and pills</p><p class="cardtitle">Name the grammar <span class="ar">تَحْلِيل صَرْفِي</span></p>
+    <p class="where">Stats switch</p><div class="seg"><span>Grammar</span><span>Write</span><span>Derived</span><span>Meaning</span></div>
+    <p class="why">What the design system's first mock-up called it. “Grammar” is broader than what is asked.</p>
+  </div>
+</div>
+<form class="q" data-qid="Q3" data-default="3A" data-lavish-question="Q3 Name for Parse">
+  <p class="qt"><span class="qid">Q3</span>What should “Parse the word” be called?</p>
+  <label class="o"><input type="radio" name="Q3" value="3A Break down the word"><span>3A · Break down the word <span class="rec">My pick</span></span></label>
+  <label class="o"><input type="radio" name="Q3" value="3B Describe the word"><span>3B · Describe the word</span></label>
+  <label class="o"><input type="radio" name="Q3" value="3C Identify the word"><span>3C · Identify the word</span></label>
+  <label class="o"><input type="radio" name="Q3" value="3D Name the grammar"><span>3D · Name the grammar</span></label>
+  <label class="o"><input type="radio" name="Q3" value="Keep Parse the word"><span>Keep “Parse the word”</span></label>
+  <input type="text" name="Q3-note" placeholder="Or type your own name, and the short one-word label if you have one">
+</form>
+
+<!-- ============================================================ 3 -->
+<h2 id="f3"><span class="num">3</span>The answer sheet nobody opens</h2>
+<blockquote class="said">People don't know that you can expand the card at the bottom when you get a question wrong… under each answer line where they got something wrong, I can either just write out the tip itself, or show a little button that shows a pop-up view of the tip, the two different forms of the mistake, or even point out the specific ḥarakāt.</blockquote>
+<p>Today the only sign that the sheet opens is the small grey handle. The tips, the readings and the word's facts are all behind it. It is worse on Write the word: the short sheet says “Not quite” and <b>does not show the right word</b> until you drag it open.</p>
+
+<div class="opts">
+  <article class="opt today">
+    <header><span class="oid">Today</span><h4>Three rows wrong: short, then dragged open</h4></header>
+    <div class="frames">
+      <div class="frame"><img src="shots/quiz-parse-wrong-short.png" alt="The short answer sheet after a wrong parse answer"></div>
+      <div class="frame"><img src="shots/quiz-parse-wrong-tall.png" alt="The same sheet dragged tall, showing the tips"></div>
+    </div>
+    <button type="button" class="big">Full size</button>
+  </article>
+  <article class="opt today">
+    <header><span class="oid">Today</span><h4>Write the word, wrong: no right answer in sight</h4></header>
+    <div class="frames">
+      <div class="frame"><img src="shots/quiz-write-wrong-short.png" alt="The short sheet after a wrong typed answer: only Not quite"></div>
+      <div class="frame"><img src="shots/quiz-write-wrong-tall.png" alt="The same sheet dragged tall, showing the right word"></div>
+    </div>
+    <button type="button" class="big">Full size</button>
+  </article>
+</div>
+
+<p>The mock-ups below use one card: <span class="ar">يُكْتَبُ</span>, answered maʿrūf and manṣūb where it is majhūl and marfūʿ. The tips are the real ones from the tables.</p>
+<div class="opts">
+  <article class="opt is-rec">
+    <header><span class="oid">4A</span><h4>The sheet shows the tip</h4><span class="rec">My pick, with 4C</span></header>
+    <p class="what">The short sheet is no longer a teaser. It shows the first missed row's tip, and a button with words on it, “Why? See both tips”, opens the rest. On Write the word it shows the right word.</p>
+    <div class="frame"><!--part:sheet-A--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="pro">Nothing to discover: the tip is on screen the moment you are wrong.</li>
+      <li class="pro">Works for all five question types. The other four have no rows to hang a tip on.</li>
+      <li class="con">The sheet is taller, so it covers more of the card.</li>
+    </ul>
+    <p class="cost"><b>Size: small to medium.</b> The sheet's short layout and its measuring. No data changes.</p>
+  </article>
+
+  <article class="opt">
+    <header><span class="oid">4B</span><h4>The tip sits under the row</h4></header>
+    <p class="what">Your first idea. Each missed row's tip is written on the card, straight under its chips.</p>
+    <div class="frame"><!--part:sheet-B--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="pro">The tip is beside the mistake it explains. No taps.</li>
+      <li class="con">Four rows wrong is four paragraphs on the card: the “too much to read” problem again.</li>
+      <li class="con">The card grows under the sheet, so the lower tips need a scroll to be seen.</li>
+      <li class="con">Parse cards only.</li>
+    </ul>
+    <p class="cost"><b>Size: medium.</b> The parse card's rows, and scrolling the card under the sheet.</p>
+  </article>
+
+  <article class="opt is-rec">
+    <header><span class="oid">4C</span><h4>A Why? button on the row…</h4><span class="rec">My pick, with 4A</span></header>
+    <p class="what">Your second idea. Each missed row gets a small Why? button. The card stays as short as today.</p>
+    <div class="frame"><!--part:sheet-C1--></div>
+    <button type="button" class="big">Full size</button>
+  </article>
+  <article class="opt is-rec">
+    <header><span class="oid">4C</span><h4>…that opens the two words side by side</h4></header>
+    <p class="what">What you picked against what it is, as two real words, with the letters whose ḥarakāt differ in colour, then the tip.</p>
+    <div class="frame"><!--part:sheet-C2--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="pro">Shows the mistake, not only the rule. This is the part that teaches.</li>
+      <li class="pro">One row at a time, so it is never a wall of text.</li>
+      <li class="con">One tap, on a button that must be noticed. A labelled button is far easier to notice than a handle.</li>
+      <li class="con">The second word is not always there: كتب said to be Form II when the root has no Form II. The pop-up then shows the tip alone.</li>
+      <li class="con">Parse cards only.</li>
+    </ul>
+    <p class="cost"><b>Size: large.</b> New: the word your answer would have made, for each row, from the engine; marking which letters differ; the pop-up. Voice, iʿrāb, tense and doer always have a second word. Form has one only when the root is used in the form picked.</p>
+  </article>
+
+  <article class="opt">
+    <header><span class="oid">4D</span><h4>Open the sheet tall when you are wrong</h4></header>
+    <p class="what">No new design. A wrong answer opens the sheet at its tall height, as in today's second screenshot. A right answer stays short.</p>
+    <ul>
+      <li class="pro">The smallest change of all.</li>
+      <li class="con">It covers the card, where the right and wrong chips are, the moment you are wrong.</li>
+      <li class="con">The tips are still below the readings and the facts, so the first one can be off the bottom.</li>
+    </ul>
+    <p class="cost"><b>Size: tiny.</b> One default.</p>
+  </article>
+</div>
+
+<div class="note"><b>Why 4A with 4C.</b> 4A is the floor: it fixes every question type and cannot be missed. 4C is the teaching gain you described, but it is the biggest build here and only parse cards have rows. So 4A first, 4C as the next unit. If 4C lands, the short sheet's tip and the row's Why? say the same sentence, which is what makes the lookup worth having.</div>
+
+<form class="q" data-qid="Q4" data-default="4A then 4C" data-lavish-question="Q4 Answer sheet">
+  <p class="qt"><span class="qid">Q4</span>How should a wrong answer show its tips?</p>
+  <label class="o"><input type="radio" name="Q4" value="4A then 4C"><span>4A now, then 4C <span class="rec">My pick</span><small>The sheet shows the first tip for every question type. Then Why? buttons with the two words side by side on parse cards.</small></span></label>
+  <label class="o"><input type="radio" name="Q4" value="4A only"><span>4A only<small>The sheet shows the tip. No pop-up.</small></span></label>
+  <label class="o"><input type="radio" name="Q4" value="4B"><span>4B · Tips under the rows<small>With 4A's sheet for the four question types that have no rows.</small></span></label>
+  <label class="o"><input type="radio" name="Q4" value="4C only"><span>4C only<small>Why? buttons and the pop-up. The sheet stays as today, so Write the word still hides the right word.</small></span></label>
+  <label class="o"><input type="radio" name="Q4" value="4D"><span>4D · Just open the sheet tall when wrong</span></label>
+  <textarea name="Q4-note" placeholder="Note (for example: what the pop-up should show, or wording for the button)"></textarea>
+</form>
+
+<!-- ============================================================ 4 -->
+<h2 id="f4"><span class="num">4</span>Write the word</h2>
+<blockquote class="said">It's not easy enough to tell. We should tell the user that we need to look at the attribute chips, and then write the word accordingly. We also need to tell them that they need to add ḥarakāt on all the letters.</blockquote>
+<p>Today the heading says “Write this verb”, the chips sit in the card with no label, and one grey line says “Type the word with complete ḥarakāt.” Nothing says the chips are the instructions.</p>
+<div class="opts">
+  <article class="opt today">
+    <header><span class="oid">Today</span><h4>The question</h4></header>
+    <div class="frame"><img src="shots/quiz-write-question.png" alt="A Write the word question today"></div>
+    <button type="button" class="big">Full size</button>
+  </article>
+  <article class="opt is-rec">
+    <header><span class="oid">5A</span><h4>Say it in the card</h4><span class="rec">My pick</span></header>
+    <p class="what">A label over the chips says they are the word to write. The hint shows a vowelled word against a bare one, using another verb so it gives nothing away.</p>
+    <div class="frame"><!--part:write-A--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="pro">The chips stay as they are everywhere else in the app.</li>
+      <li class="pro">“Every letter” is shown, not only said.</li>
+      <li class="con">One more line of text on the screen.</li>
+    </ul>
+    <p class="cost"><b>Size: small.</b> Wording, one label, the hint's example.</p>
+  </article>
+  <article class="opt">
+    <header><span class="oid">5B</span><h4>A list, not chips</h4></header>
+    <p class="what">The five facts become a labelled list, so each reads as a requirement: Form, Tense, Voice, Iʿrāb, Doer.</p>
+    <div class="frame"><!--part:write-B--></div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="pro">Each value has its name beside it. Nobody has to know that “marfūʿ” is an iʿrāb.</li>
+      <li class="con">Taller card, so less room above the keyboard.</li>
+      <li class="con">The same facts look different here from the answer sheet and Tables.</li>
+    </ul>
+    <p class="cost"><b>Size: small to medium.</b> The prompt card gets a second layout.</p>
+  </article>
+</div>
+<form class="q" data-qid="Q5" data-default="5A" data-lavish-question="Q5 Write the word">
+  <p class="qt"><span class="qid">Q5</span>How should Write the word explain itself?</p>
+  <label class="o"><input type="radio" name="Q5" value="5A Say it in the card"><span>5A · Say it in the card <span class="rec">My pick</span></span></label>
+  <label class="o"><input type="radio" name="Q5" value="5B A list, not chips"><span>5B · A list, not chips</span></label>
+  <label class="o"><input type="radio" name="Q5" value="5A wording with 5B list"><span>Both: the list, with 5A's label and hint</span></label>
+  <textarea name="Q5-note" placeholder="Note (for example: your own sentence for the label or the hint)"></textarea>
+</form>
+
+<!-- ============================================================ 5 -->
+<h2 id="f5"><span class="num">5</span>Tables</h2>
+<blockquote class="said">When you click on the table tab at the bottom it gets rid of the search term. When a verb does not have majhūl it needs to be more apparent.</blockquote>
+
+<h3>The search term</h3>
+<p>The agent typed “help” and tried six ways to lose it. Tapping the Tables tab, tapping another tab and coming back, and swiping between tabs all <b>kept</b> the term. One way lost it, and I think it is the one you met:</p>
+<div class="opts">
+  <article class="opt today">
+    <header><span class="oid">Today</span><h4>Search “help”, pick a verb, tap its bar to search again</h4></header>
+    <div class="frames">
+      <div class="frame"><img src="shots/tables-bug-A-before.png" alt="Tables with help typed and two results"></div>
+      <div class="frame"><img src="shots/tables-bug-D-after.png" alt="Back in the search after picking a verb: the field is empty"></div>
+    </div>
+    <button type="button" class="big">Full size</button>
+    <ul>
+      <li class="con">The field comes back empty and the list is every verb again, so the results you were choosing from are gone.</li>
+      <li class="con">Also seen: the ✕ in the search goes back to the verb you had, it does not clear the field. And with a table open, tapping the Tables tab scrolls to the top, which hides the table.</li>
+    </ul>
+  </article>
+</div>
+<form class="q" data-qid="Q6" data-default="6A" data-lavish-question="Q6 Tables search term">
+  <p class="qt"><span class="qid">Q6</span>What should the search do when you come back to it?</p>
+  <label class="o"><input type="radio" name="Q6" value="6A Remember the term"><span>6A · Bring back your last term and its results <span class="rec">My pick</span><small>The term is selected, so typing replaces it. The ✕ clears it first, and a second ✕ goes back to the verb.</small></span></label>
+  <label class="o"><input type="radio" name="Q6" value="6B Keep it empty"><span>6B · Leave it as it is<small>The search always opens empty.</small></span></label>
+  <label class="o"><input type="radio" name="Q6" value="6C Something else lost it"><span>That is not what I saw<small>Say below how you got there, and I will have it reproduced before anything is changed.</small></span></label>
+  <textarea name="Q6-note" placeholder="If it was something else: what did you tap, in order?"></textarea>
+</form>
+
+<h3>No majhūl</h3>
+<p>Today majhūl turns pale grey and one small grey line under the row gives the reason. Both are easy to miss, and a tap on majhūl does nothing.</p>
+<div class="opts">
+  <article class="opt today">
+    <header><span class="oid">Today</span><h4><span class="ar">خَرَجَ</span>, which has no majhūl</h4></header>
+    <div class="frame"><img src="shots/tables-no-majhul.png" alt="Tables for kharaja: majhūl greyed out with a small reason line"></div>
+    <button type="button" class="big">Full size</button>
+  </article>
+  <article class="opt is-rec">
+    <header><span class="oid">7A</span><h4>Strike it through and tint the reason</h4><span class="rec">My pick</span></header>
+    <p class="what">Majhūl stays where it always is, struck through. The reason becomes a tinted note with an icon. A tap on majhūl makes the note pulse.</p>
+    <!--part:tables-A-->
+    <ul>
+      <li class="pro">The row never moves, so the screen is the same shape for every verb.</li>
+      <li class="pro">A tap now answers “why not?”.</li>
+      <li class="con">A switch you cannot use is still on screen.</li>
+    </ul>
+    <p class="cost"><b>Size: small.</b> The segment's off look and the hint's style.</p>
+  </article>
+  <article class="opt">
+    <header><span class="oid">7B</span><h4>A badge on the verb</h4></header>
+    <p class="what">The verb's bar carries “no majhūl”, so you know before you reach the Voice row. The row itself is as today.</p>
+    <!--part:tables-B-->
+    <ul>
+      <li class="pro">Seen first, at the top. It could show in the search results too.</li>
+      <li class="con">The bar is tight: a long meaning gets cut off sooner.</li>
+      <li class="con">It is a fact about one form of the verb, and the bar names the verb in the form chosen, so it changes as you change form.</li>
+    </ul>
+    <p class="cost"><b>Size: small.</b> The word bar gets an optional badge.</p>
+  </article>
+  <article class="opt">
+    <header><span class="oid">7C</span><h4>No switch at all</h4></header>
+    <p class="what">When there is only one voice, the Voice row is a sentence, not a switch.</p>
+    <!--part:tables-C-->
+    <ul>
+      <li class="pro">Nothing dead on screen. The fact is stated outright.</li>
+      <li class="con">The row changes shape between verbs, so going from <span class="ar">نَصَرَ</span> to <span class="ar">خَرَجَ</span> moves what is under your thumb.</li>
+    </ul>
+    <p class="cost"><b>Size: small.</b> The Voice row gets a second form.</p>
+  </article>
+</div>
+<form class="q" data-qid="Q7" data-default="7A" data-lavish-question="Q7 No majhul">
+  <p class="qt"><span class="qid">Q7</span>How should Tables show that a verb has no majhūl?</p>
+  <label class="o"><input type="radio" name="Q7" value="7A Strike through and tint"><span>7A · Strike it through and tint the reason <span class="rec">My pick</span></span></label>
+  <label class="o"><input type="radio" name="Q7" value="7B Badge on the verb"><span>7B · A badge on the verb</span></label>
+  <label class="o"><input type="radio" name="Q7" value="7A and 7B"><span>7A and 7B together</span></label>
+  <label class="o"><input type="radio" name="Q7" value="7C No switch"><span>7C · No switch at all</span></label>
+  <textarea name="Q7-note" placeholder="Note"></textarea>
+</form>
+
+<h2 id="also">Also seen while taking the screenshots</h2>
+<p class="muted">Not in your list. I have not changed any of these. Tick the ones you want built with the rest.</p>
+<form class="q" data-qid="Q8" data-default="none" data-lavish-question="Q8 Also seen">
+  <p class="qt"><span class="qid">Q8</span>Fix any of these too?</p>
+  <label class="o"><input type="checkbox" name="Q8" value="tall sheet tip cut off"><span>On the tall sheet, the second tip sits under the Quit and Continue bar<small>Seen in today's second screenshot under finding 3. The agent did not scroll the sheet, so I do not yet know whether it scrolls clear.</small></span></label>
+  <label class="o"><input type="checkbox" name="Q8" value="search clear button on empty field"><span>Tables' search shows a ✕ on first open, when the field is empty and there is nothing to clear</span></label>
+  <label class="o"><input type="checkbox" name="Q8" value="tables tab tap hides open table"><span>With a table open, a second tap on the Tables tab scrolls to the top and hides the table</span></label>
+</form>
+
+<div class="sendbar">
+  <span class="count" id="count"></span>
+  <button type="button" id="send" data-lavish-action>Queue my answers</button>
+  <span class="state" id="state" role="status"></span>
+</div>
+
+<dialog class="zoom" id="zoom"><div id="zoombody"></div><button type="button" class="closer" onclick="this.closest('dialog').close()">Close</button></dialog>
+
+<script>
+// Full size: show the card's phones or screenshots at their real 390 pt width.
+document.querySelectorAll('.big').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var body = document.getElementById('zoombody');
+    body.innerHTML = '';
+    body.style.cssText = 'display:flex;gap:20px;flex-wrap:wrap;justify-content:center';
+    button.closest('.opt').querySelectorAll('.frame > *').forEach(function (node) { body.appendChild(node.cloneNode(true)); });
+    document.getElementById('zoom').showModal();
+  });
+});
+
+// The answers: one prompt for all eight questions, sent from the bar.
+var forms = Array.prototype.slice.call(document.querySelectorAll('form.q'));
+function answerOf(form) {
+  var picked = Array.prototype.slice.call(form.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked')).map(function (i) { return i.value; });
+  var noteField = form.querySelector('textarea, input[type=text]');
+  return { id: form.dataset.qid, picked: picked, note: noteField ? noteField.value.trim() : '', myPick: form.dataset.default };
+}
+function refresh() {
+  var answered = forms.filter(function (f) { var a = answerOf(f); return a.picked.length || a.note; }).length;
+  document.getElementById('count').textContent = answered + ' of ' + forms.length + ' answered. A blank one takes my pick.';
+}
+forms.forEach(function (f) { f.addEventListener('input', refresh); f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+refresh();
+document.getElementById('send').addEventListener('click', function () {
+  var items = forms.map(answerOf);
+  var lines = items.map(function (a) {
+    var said = a.picked.length ? a.picked.join(' + ') : (a.id === 'Q8' ? 'none ticked' : 'blank, so your pick (' + a.myPick + ')');
+    return a.id + ': ' + said + (a.note ? ' | note: ' + a.note : '');
+  });
+  var text = 'Apply my user-testing picks. Account for every question by its id before reporting done.\n' + lines.join('\n');
+  var state = document.getElementById('state');
+  if (window.lavish && window.lavish.queuePrompt) {
+    window.lavish.queuePrompt(text, { tag: 'tracked-batch', text: 'User-testing picks: ' + items.length + ' questions', queueKey: 'user-testing-picks', data: { items: items } });
+    state.textContent = 'Queued. Press Send to Agent to send it.';
+  } else {
+    navigator.clipboard.writeText(text).then(function () { state.textContent = 'Copied. Paste it into the chat.'; },
+                                             function () { state.textContent = text; });
+  }
+});
+</script>
+</body>
+</html>

@@ -1,7 +1,8 @@
 # Lexicon import plan
 
 Import the Hans Wehr data that hanswehr.app serves into our lexicon, clean it, fill what it lacks, and track what
-has been verified. **Status: steps 1 and 2 are built; nothing has been merged into the lexicon.** Written 2026-12-06.
+has been verified. **Status: steps 1, 2 and 3a (the merge preview) are built; nothing has been merged into the lexicon.** Written
+2026-12-06.
 
 The app is for personal use for now. Wehr's text is under copyright; the owner has accepted that risk for personal
 use. It must be settled before any public release (see Risks).
@@ -48,9 +49,59 @@ The mahmūz count is low because the site writes hamza as ا or on a seat; the p
 The 16 bāb differences are a mix: the site's first entry is a different verb from ours (قدم), the site's OCR is
 wrong (بثّ), and ours may be wrong (ظلّ). Each becomes a discrepancy row.
 
+## What the merge preview measured (2026-12-06)
+
+`node tools/lexicon-import/merge.mjs` writes to `tools/lexicon-import/merged/` (not in git) and touches nothing
+else. No fills yet.
+
+| | |
+|---|---|
+| Merged | 2,844 roots, 7,435 forms |
+| Forms complete with no fill | 240 |
+| Facts missing | `en` 6,180 · `trans` 3,244 · maṣdar 2,156 · bāb 101 |
+| Discrepancy rows | bāb 239 · meanings 56 · `trans` 32 · form 24 |
+| Our forms dropped by "the site replaces ours" | 53 |
+| Our roots the site has no entry for | 1: وصي (the site spells it only وصو) |
+
+Where a site entry names two spellings, the parser takes the one we already use. That brought the roots only we
+have from 7 to 1. وصي is not remapped; whether it should be is the owner's call.
+
+The quiz-meaning rule (decision 7) gave 5,457 forms a new first meaning. Its length went from a median of 29
+characters to 12, and nine in ten are under 24. In 21 forms the first meaning also appears later in the list. In
+10 the first sense has commas only inside brackets and stays whole.
+
+A form whose first meaning is "to be ..." needs no `en` (it is said with was/is/are), so it is complete without
+one.
+
+Still open in the merge:
+
+- About 100 hand maṣdars on Forms II to X are carried over with no verification row.
+- A hand fact can sit on a different verb from the site's first entry for the same letters (قدم).
+- A verified row on a form the site drops stops the run, on purpose.
+
+## What landing touches in the app (measured 2026-12-06)
+
+| Where | What happens at 2,844 roots |
+|---|---|
+| `RootForm.swift:75`, `EnglishVerb.swift:52` | a form with no `trans` or `en` fails to load; decision 6 keeps such forms out |
+| `ParseQuestion.swift:87,96`, `ProduceQuestion.swift:39`, `FromMeaningQuestion.swift:65`, `DerivedQuestionParts.swift:37`, `DerivedPickQuestion.swift:60`, `QuizPeekModel.swift:35-48` | a Form I with no bāb stops the app; decision 6 keeps such forms out |
+| `TablesModel+Search.swift:25-31,48`, `VerbResultsSection.swift:23-30` | every root is rendered at once; needs a lazy or capped list |
+| `PracticeModel.swift:68` | the first-open count runs on the main thread at launch |
+| `ConjugationService+Load.swift:30-36` | the corpus is decoded only for a hash check; the app stops loading it |
+| `AppModel.swift:117-118` | the bundled loaders take no parameter; the imported lexicon needs its own file name |
+| JS `roots.js:80-96` | the one lexicon source; the frozen test lexicon needs a seam here |
+
+Engine gaps the new roots reach (each a FUTURE FIX, none is a data fault):
+
+- hamza seating, ءسس II: the engine gives ءَسَّسَ where أَسَّسَ is right
+- 42 Form VIII forms whose first letter assimilates give no words
+- 17 Form IX forms give no words
+- 44 lafīf roots have no engine
+
 ## Decisions made (2026-12-06)
 
-1. **Everything reaches the app right away**, marked unverified.
+1. **Everything reaches the app right away**, marked unverified. Narrowed by decision 6: everything that is
+   complete.
 2. **I fill four facts from my own knowledge**, each marked unverified: bāb where the site prints none,
    transitivity, the vowelled Form I maṣdar, and the English parts of the first meaning.
 3. **A form holds several meanings; the quiz asks the first.** Tables shows all of them.
@@ -58,6 +109,15 @@ wrong (بثّ), and ours may be wrong (ظلّ). Each becomes a discrepancy row.
    a form only we have (علم VI) is dropped. The English parts are filled again for the new first meaning. What the
    site has no value for stays ours, marked `hand`: bāb, transitivity, maṣdar, `faaDrops`, `note`, `reverso`. A
    root of ours that the site doesn't have at all is kept, flagged "not in Hans Wehr".
+5. **Today's 166 roots stay frozen as the engines' reference set.** Today's `roots.json` and the 2 MB answer-key
+   corpus are not regenerated from the imported lexicon; every engine test keeps reading them. The app loads the
+   imported lexicon from a separate file.
+6. **An incomplete form is held back until it is complete.** Every form lives in the lexicon files and on the
+   checklist, but the export carries only complete forms to the app, so the app's strict loader stays as it is.
+   The fill runs before anything lands, so nearly everything arrives together. A form is complete when it has
+   meanings, `trans` and `en`, and, for Form I, a bāb and a maṣdar.
+7. **The quiz meaning is made by rule:** the text before the first comma of the first sense goes first, and the
+   full list follows. كتب I: `'to write'`, then `'to write, pen, write down, ...'`.
 
 ## The one organising idea
 
@@ -124,7 +184,7 @@ One row of a verification file, one per fact:
 
 - `fact` is one of `form` (this root has this form), `bab`, `trans`, `masdar`, `meanings`, `en`.
 - `source` is one of `hans-wehr` (copied), `hans-wehr-rule` (worked out from what the site prints), `llm`, `hand`.
-- `status` is one of `unverified`, `verified`, `discrepancy`.
+- `status` is one of `unverified`, `verified`, `discrepancy`, `missing` (no value yet; `source` is null).
 
 The verification files are the only owner of source and status. The export stamps a per-form summary into
 `roots.json` (`verified: true` only when every fact of the form is verified, and the form's sources), so the app can
@@ -151,24 +211,25 @@ Every rule gets a test. The bāb rule is measured against our 166 known bābs be
 |---|---|---|---|
 | **1 · Model** | `gloss` becomes `meanings`, one entry each, nothing else changes | lexicon files, the readers above, export, Swift `RootForm` | the parity dump shows zero differences; every gate passes |
 | **2 · Fetch and parse** | the site file becomes clean parsed roots | `tools/lexicon-import/` only | cleaning tests pass; the bāb rule's agreement with our 166 is reported; a skip report lists every skipped entry with its reason |
-| **3 · Merge and ledger** | parsed roots land in the lexicon files, with verification rows | lexicon files, `verification/`, export | a second run changes nothing; a verified row survives a re-import |
-| **4 · Fill** | bāb gaps, transitivity, maṣdar and English parts | fills only | a pilot of 50 roots is reviewed by you, then the rest runs by verb type |
+| **3a · Merge preview** | parsed roots and our lexicon become merged roots and verification rows, in a scratch folder | `tools/lexicon-import/` only | a second run changes nothing; a verified row survives a re-run |
+| **4 · Fill** | bāb gaps, transitivity, maṣdar and English parts, kept in `tools/lexicon-import/fills/<type>.json` | fills only | a pilot of 50 roots is reviewed by you, then the rest runs by verb type |
+| **3b · Landing** | the merged roots become the lexicon files; the app loads the complete forms from its own file | lexicon files, `verification/`, export, the app's loaders, Tables list, Practice count | the frozen 166 still pass every gate unchanged; the app opens and searches at full size |
 | **5 · Checklist page** | tick rows off | a small page over `verification/` | later; the ledger is shaped for it now |
 
-Steps 1 and 2 touch different files and can run at the same time. Step 3 waits for both.
+The order is 1, 2, 3a, 4, 3b, 5. Steps 1, 2 and 3a are built.
 
 ## What "everything right away" costs
 
-- **The answer-key corpus can't ship in the app any more.** It would grow from 2 MB to about 35 MB. No verb type
-  reads its words from it now, so the app stops loading it and it becomes a test file only.
-- **The corpus covers the verified roots only** (recommended), so the repo does not take a new 35 MB file on every
-  export. Unverified roots get a lighter check: every form gives a word or a logged gap.
+- **The answer-key corpus stays as it is** (decision 5): today's 166 roots, 2 MB, a test file. Regenerated from
+  the imported lexicon it would be 26 to 70 MB. The app stops loading it.
+- **Imported roots get a lighter check** than the 166: every form gives a word or a logged gap.
 - **The engines have only been proven on 166 roots.** About 2,800 will reach patterns nobody has checked, most of
   all roots that are two things at once (a hamza and a weak letter: رأى, أتى). A wrong word there is an engine
   fault, not a data fault, and the ledger does not track it. The libqutrub cross-check in `verification/` can sweep
   the new roots.
 - **Lafīf roots are imported but not playable**; there is no engine.
-- **Hand-written test assertions that quote a meaning will change** wherever the site's wording replaces ours.
+- **Tests that quote a meaning do not change**, because they read the frozen 166.
+- FUTURE FIX, loud failure for a missing meaning: three JS question builders still fall back to `''`.
 
 ## Risks
 
