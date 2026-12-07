@@ -7,6 +7,18 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-07 — user testing, second round: wrong ḥarakāt, the charts card, a language audit
+
+- **Write the word:** a typed miss marks every letter whose ḥaraka is wrong, not only the first. When the letters
+  themselves differ, only the first letter where they part is marked, as before. Card: `docs/max/cards/ut-harakat.md`.
+- **Practice:** the Which charts card stays in place, greyed out with a reason, for a derived noun quiz. The chart
+  choices are kept. Card: `docs/max/cards/ut-charts.md`.
+- **Audit, nothing built:** where the app uses English, transliteration and Arabic, in `docs/max/LANGUAGE_AUDIT.md`.
+  94 concepts; 65 read differently from place to place; none shows Arabic everywhere.
+- Both fixes are on `u/ut-charts`; app 1,379 and SarfCore 493 tests pass. Not merged into main.
+- **Left:** your calls on the ḥaraka note's wording, marking when letters do not line up, and when the charts
+  card's reason shows; the audit's twelve questions; the greyed card seen on the live Practice tab; VoiceOver.
+
 ## 2026-12-07 — Practice redesign brought up to date with main
 
 - `u/pr-merge` merged with main: the floating Start row and the setup-asks block kept; main's renames, Home, Stats
