@@ -1,4 +1,4 @@
-// Home's own words: the sentence, Quick practice's title, line and switch, each row's title, why a drill can't start, an accuracy in whole percent, and a quotation's kind.
+// Home's own words: Quick practice's title, line and switch, each row's title, why a drill can't start, an accuracy in whole percent, and a quotation's kind.
 
 import SarfQuiz
 import Testing
@@ -7,8 +7,7 @@ import Testing
 @MainActor
 @Suite("Home's words")
 struct HomeWordingTests {
-    @Test func theSentenceAndQuickPractice() {
-        #expect(HomeWording.tagline == "The easiest way to learn ṣarf")
+    @Test func quickPractice() {
         #expect(HomeWording.quickPracticeTitle == "Quick practice")
         #expect(HomeWording.quickPracticeLine == "Pick a set of verbs, then press Start.")
         #expect(HomeWording.start == "Start")

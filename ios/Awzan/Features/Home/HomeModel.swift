@@ -17,7 +17,8 @@ import SarfQuiz
 ///     await model.start(.mutall)  // openQuiz(pool, .preset(.mutall))
 ///
 /// Used by: the Home screen (makes one, once, in its state, and refreshes it),
-/// AppModel.makeHomeModel, HomeModelTests, HomeModelDrillTests.
+/// AppModel.makeHomeModel, the welcome screen's model (for Sound verbs' Start),
+/// HomeModelTests, HomeModelDrillTests.
 @MainActor @Observable
 final class HomeModel {
     /// The last drill played, as last read; nil until Home is first shown.
@@ -133,6 +134,14 @@ final class HomeModel {
         }
     }
 
+    /// Starts finding one drill's words, as refresh() does for each, so `cannotStart`
+    /// says soon whether it can start, before its Start is tapped.
+    ///
+    /// Used by: the welcome screen's model, for Start my first drill; WelcomeModelTests.
+    func findWords(of drill: DrillPreset) {
+        _ = currentWalk(of: drill)
+    }
+
     /// A drill's plan as it is now: five words to parse, from its verb types
     /// that are playable.
     ///
@@ -146,7 +155,8 @@ final class HomeModel {
     /// Puts the drill up as a quiz, once its words are found. A drill whose plan
     /// admits no word, or whose words give no question, starts nothing and says why.
     ///
-    /// Used by: Quick practice's Start, for the drill the switch is on.
+    /// Used by: Quick practice's Start, for the drill the switch is on; the welcome
+    /// screen's Start my first drill, for Sound verbs.
     func start(_ drill: DrillPreset) async {
         guard !isStarting else { return }
         isStarting = true
