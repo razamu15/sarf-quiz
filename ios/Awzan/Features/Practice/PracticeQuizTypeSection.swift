@@ -6,7 +6,7 @@ import SwiftUI
 /// The kind of quiz, as four rows in the order the quiz types are listed, a hairline
 /// between each. One is chosen and says what it asks; a tap chooses another.
 ///
-///     ◉  Parse the word
+///     ◉  Break down the word
 ///     ○  Write the word
 ///     ○  Derived nouns
 ///     ○  Match the meaning

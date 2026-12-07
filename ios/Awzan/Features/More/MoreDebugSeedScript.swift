@@ -115,7 +115,7 @@ enum SeedScript {
         .init(sessions: [.drill(.mazeed, .pronoun)]),
     ]
 
-    /// Parse the word, nine Practice setups. Two are drilled again on their misses and one is replayed.
+    /// Break down the word, nine Practice setups. Two are drilled again on their misses and one is replayed.
     private static let identifySittings: [SeedSitting] = [
         identify([.i], soundAndDoubled, pastAndPresent, active, marfu, 10, .pronoun, then: [.drillTheMisses]),
         identify([.i, .ii, .iii], [.salim, .mithal], pastAndPresent, activeAndPassive, marfu, 12,
@@ -165,7 +165,7 @@ enum SeedScript {
             .pronoun, .stoppedAfter(answers: 2))]),
     ]
 
-    /// A Parse the word session of ten or so cards, with the sessions that follow it.
+    /// A Break down the word session of ten or so cards, with the sessions that follow it.
     private static func identify(
         _ forms: Set<VerbForm>, _ groups: Set<VerbTypeGroup>, _ tenses: Set<Tense>, _ voices: Set<Voice>,
         _ moods: Set<Mood>, _ questions: Int, _ doerQuestionStyle: DoerQuestionStyle, then followUps: [SeedSession] = []

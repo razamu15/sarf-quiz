@@ -7,8 +7,8 @@ import SwiftUI
 /// first, each with its score in questions. A tap opens the session.
 ///
 ///     Today
-///     [ Sound verbs    21:30 · Parse the word   4 of 5 › ]
-///     [ Endless        09:05 · Parse the word   23 of 31 › ]
+///     [ Sound verbs    21:30 · Break down the word   4 of 5 › ]
+///     [ Endless        09:05 · Break down the word   23 of 31 › ]
 ///
 /// Used by: HistorySegment, for each day.
 struct HistoryDaySection: View {

@@ -7,7 +7,7 @@ import SarfQuiz
 /// Practice's own words: the cards' titles and lines, the answers' words, the row
 /// labels, the lines saying how to bring a row back, and the setup bar's words. Every
 /// sentence here is about the app: what a tap does, what Start does. The names of
-/// grammar ideas (māḍī, Hollow, Parse the word) are the glossary's.
+/// grammar ideas (māḍī, Hollow, Break down the word) are the glossary's.
 ///
 /// Used by: the Practice screen, its sections and its setup bar; PracticeCardAnswers.
 enum PracticeWording {

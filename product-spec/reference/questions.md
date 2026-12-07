@@ -9,15 +9,15 @@ Every question is one morphological fact — a root poured into a chart at a pro
 
 | id | Name | You are given | You answer | Response |
 |---|---|---|---|---|
-| `identify` | **Parse the word** | the conjugated word `تُنْصَرَانِ` | its form, tense, iʿrāb, voice **and** doer — every axis, on one card | chips, one **Check** |
+| `identify` | **Break down the word** | the conjugated word `تُنْصَرَانِ` | its form, tense, iʿrāb, voice **and** doer — every axis, on one card | chips, one **Check** |
 | `produce` | **Write the word** | root + form + chart + pronoun | the word, fully vowelled | typed Arabic |
 | `derived` | **Derived nouns** | a verb + form + which derivative — *or* a derived noun | the derivative, or its kind and its form | multiple choice |
 | `fromMeaning` | **Match the meaning** | an English reading “they two (m) helped” | which of four Arabic words says it | multiple choice |
 
 **`fromMeaning` is `identify` run backwards** — it states what the word encodes and asks which word says it. 🔒 D-12
-🔒 **D-79** The name is *Parse the word* · تَحْلِيل صَرْفِي. **The id `identify` does not change** — it is written into every stored answer (D-12).
+🔒 **D-79**, **D-82** The name is *Break down the word* · تَحْلِيل صَرْفِي (D-79 chose *Parse the word*). **The id `identify` does not change** — it is written into every stored answer (D-12).
 
-## Parse the word — five axes on one card
+## Break down the word — five axes on one card
 
 🔒 **D-72** One word, one card, **every applicable axis answered at once**, then one **Check**. These were five separate
 questions until 2026-09-21; each drew its own word, and a session asked one of them at a time about a word you then never

@@ -135,7 +135,7 @@ extension QuizModel {
     /// card. Nil once it is answered: the sheet needs the room, and the answers
     /// already say what was asked.
     ///
-    ///     parse     Parse this word · Pick an answer in every row, then tap Check.
+    ///     parse     Break down this word · Pick an answer in every row, then tap Check.
     ///     produce   Write this verb · Type the word with complete ḥarakāt.
     ///
     /// Used by: the Quiz screen, above and under the card.

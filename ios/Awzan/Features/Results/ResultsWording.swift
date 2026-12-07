@@ -6,9 +6,9 @@ extension ResultsModel {
     /// The setup the score came from, written beside it: what started the
     /// session (SessionKind.setupName, shared with History), then its quiz type.
     ///
-    ///     preset(.salim) · identify   Sound verbs · Parse the word
+    ///     preset(.salim) · identify   Sound verbs · Break down the word
     ///     custom · produce            Custom setup · Write the word
-    ///     endless · identify          Endless · Parse the word
+    ///     endless · identify          Endless · Break down the word
     ///
     /// Used by: the score line.
     var setupLabel: String { "\(sessionKind.setupName) · \(quizType.term.english)" }

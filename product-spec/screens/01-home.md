@@ -22,14 +22,14 @@ be wrong on a first run (Q-05), and the weakest row's **Drill it ›** is deferr
 |---|---|---|
 | 1 | **Title** | `Sarf Quiz` in the serif screen title with `الصَّرْف` set beside it. No subtitle. |
 | 2 | **Stat strip** *(card)* | Row 1 — three numbers: **day streak · this week · accuracy**. Divider. Row 2 — **Weakest question**: the kind, its accuracy and sample size, and a meter. *(The design ends this row in **Drill it ›**; that is deferred — Q-04 — so the row is display-only in v1.)* |
-| 3 | **Hero drill** *(card)* | Kicker · title + Arabic · one-line description · two read-only pills (`5 words`, `Parse the word`) · full-width primary **Start**. |
+| 3 | **Hero drill** *(card)* | Kicker · title + Arabic · one-line description · two read-only pills (`5 words`, `Break down the word`) · full-width primary **Start**. |
 | 4 | **The other two drills** *(inset-grouped list)* | Title + Arabic, description, chevron. |
 | 5 | **Quote** | Arabic in Naskh 26px, translation in the serif italic, source small. **Typography, not a card** — no box, no coloured edge, no tap target. |
 | 6 | **Tab bar** | System `TabView`; Home selected. |
 
 ## The three drills
 
-Home drills are **always quiz type "Parse the word"** (D-14, renamed by D-79) — writing and derived nouns are a deliberate choice in Practice.
+Home drills are **always quiz type "Break down the word"** (D-14, renamed by D-79 and D-82) — writing and derived nouns are a deliberate choice in Practice.
 All three are one `Plan` with `tenses: [māḍī, muḍāriʿ]`, `voices: [maʿrūf]`, `moods: [marfūʿ]`.
 
 | Drill | Arabic | Description (verbatim) | Verb types | Forms |

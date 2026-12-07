@@ -38,7 +38,7 @@ struct StatsModelDrillTests {
     // MARK: Which forms a Form spot is drilled beside
 
     /// Ten Form VII words answered as Form VIII: the drill asks VII beside VIII,
-    /// saved as a weak spot's drill of Parse the word.
+    /// saved as a weak spot's drill of Break down the word.
     @Test func aFormSpotDrillsTheFormsMixedUpWithIt() async throws {
         let history = try RecordedHistory()
         let answers = try (0..<10).map {
@@ -200,7 +200,7 @@ struct StatsModelDrillTests {
         #expect(opened.pool.plan.quizType == .produce)
     }
 
-    /// A Parse the word spot is answered by tapping, so it never asks for the keyboard.
+    /// A Break down the word spot is answered by tapping, so it never asks for the keyboard.
     @Test func aParseTheWordSpotNeverAsksForTheArabicKeyboard() async throws {
         let history = try tenWrongOnFormII(.identify, .tense)
         let rig = try StatsRig(container: history.container)

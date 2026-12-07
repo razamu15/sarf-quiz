@@ -33,7 +33,7 @@ struct HistorySessionModelTests {
         model.open()
         #expect(try header(of: model) == HistorySessionModel.Header(
             score: "1 of 2", title: "Sound verbs", duration: "4 min", whenLine: "Today · 21:31",
-            setupLine: "Parse the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions",
+            setupLine: "Break down the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions",
             leftOutLine: nil))
         #expect(try header(of: model).kindLine == "Sound verbs · 4 min")
     }
@@ -74,7 +74,7 @@ struct HistorySessionModelTests {
                                    playableTypes: [.mudaaf]).sessionModel(session.persistentModelID)
         model.open()
         #expect(try header(of: model).setupLine
-                == "Parse the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Doubled · 5 questions")
+                == "Break down the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Doubled · 5 questions")
         #expect(try header(of: model).leftOutLine == "Left out now: Sound verbs.")
     }
 

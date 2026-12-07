@@ -52,7 +52,7 @@ extension HistoryListModel {
 
     /// One session, as its row shows it, ready to draw.
     ///
-    ///     Sound verbs   21:30 · Parse the word   4 of 5
+    ///     Sound verbs   21:30 · Break down the word   4 of 5
     ///
     /// Used by: Day.rows, HistoryDaySection.
     struct Row: Equatable, Identifiable {
@@ -60,7 +60,7 @@ extension HistoryListModel {
         let sessionID: PersistentIdentifier
         /// What started it: `Sound verbs`.
         let title: String
-        /// When, and its quiz type: `21:30 · Parse the word`.
+        /// When, and its quiz type: `21:30 · Break down the word`.
         let subtitle: String
         /// Questions right of questions answered: `4 of 5`.
         let score: String

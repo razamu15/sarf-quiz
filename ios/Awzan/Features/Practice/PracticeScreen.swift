@@ -14,7 +14,7 @@ import UIKit
 /// for the Arabic one.
 ///
 ///     Practice
-///     What kind of question     Parse the word                       ⌄
+///     What kind of question     Break down the word                  ⌄
 ///     Which verbs               Sound · Forms I, II, X               ⌄
 ///     Which charts              māḍī · muḍāriʿ · maʿrūf · marfūʿ     ⌄
 ///     ───────────── pinned ─────────────

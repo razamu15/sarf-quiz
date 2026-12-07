@@ -11,7 +11,7 @@
 **Top to bottom**
 
 1. **Title** — "Done".
-2. **Score** — a plain fraction in tabular figures — `2 / 4` — with the **setup that produced it** beside it: `Sound verbs · Parse the word`. 🔒 **D-77** it counts **words**, and a word counts only if every row was right.
+2. **Score** — a plain fraction in tabular figures — `2 / 4` — with the **setup that produced it** beside it: `Sound verbs · Break down the word`. 🔒 **D-77** it counts **words**, and a word counts only if every row was right.
 3. **Two to look at again** — one **card per miss**.
 4. **By question** — accuracy per question kind.
 5. **Vocabulary from this session** — every word beside its reading.
@@ -92,7 +92,7 @@ Each word **beside its reading**, deduplicated by root + the word as shown, so e
 
 ## Mock-up caveats
 
-- **The sample session in screenshot 14 mixes three quiz types** (tense, doer, match-the-meaning, write-the-word) under a header that says *Parse the word*. D-13 forbids that; it is an artefact of the QuizFlow demo. A real session lists one type's kinds.
+- **The sample session in screenshot 14 mixes three quiz types** (tense, doer, match-the-meaning, write-the-word) under a header that says *Break down the word*. D-13 forbids that; it is an artefact of the QuizFlow demo. A real session lists one type's kinds.
 - **"Vocabulary from this session" is cut off** at the bottom of the screenshot; the preview shows four entries, then the streak line, then the buttons.
 - The first miss (`شَرِبَتْ`) is a *Tense* question, the second (`يَظْهَرُ`) a typed one, so the two cards show both sentence shapes.
 - There is **no night screenshot** of Results; use `midad-night` tokens as elsewhere.

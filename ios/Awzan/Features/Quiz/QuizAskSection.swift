@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The ask, as a left-aligned heading above the card.
 ///
-///     Parse this word
+///     Break down this word
 ///
 /// Used by: the Quiz screen, until the question is answered; HistoryQuestionContent.
 struct QuizAskSection: View {

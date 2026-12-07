@@ -51,7 +51,7 @@ extension QuizModel {
 
     /// The question in one sentence, and how to answer it.
     ///
-    ///     Parse this word · Pick an answer in every row, then tap Check.
+    ///     Break down this word · Pick an answer in every row, then tap Check.
     ///     Which derivative is this? · Select the type of derived noun that this word is.
     ///
     /// Used by: QuizModel.ask, which the Quiz screen draws as a heading above the card and

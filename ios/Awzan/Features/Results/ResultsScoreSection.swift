@@ -5,13 +5,13 @@ import SwiftUI
 /// The score as a plain fraction in tabular figures, and the setup beside it,
 /// muted. A fact, not a trophy: no ring, no percentage.
 ///
-///     2 / 4  Sound verbs · Parse the word
+///     2 / 4  Sound verbs · Break down the word
 ///
 /// Used by: the Results screen, under its title.
 struct ResultsScoreSection: View {
     /// `2 / 4`.
     let scoreFraction: String
-    /// `Sound verbs · Parse the word`.
+    /// `Sound verbs · Break down the word`.
     let setupLabel: String
 
     var body: some View {

@@ -33,7 +33,7 @@ private func minuteClock() -> () -> Date {
 @MainActor
 private func answerCard(of run: QuizRun, right: Bool) throws {
     guard case .parse(let rows) = run.currentQuestion.response else {
-        Issue.record("a Practice run of Parse the word asked a \(run.currentQuestion.category) question")
+        Issue.record("a Practice run of Break down the word asked a \(run.currentQuestion.category) question")
         return
     }
     for (index, row) in rows.enumerated() {
@@ -69,7 +69,7 @@ struct HistoryRecorderTests {
     private let history: HistoryService
     private let now = minuteClock()
 
-    /// The words of a Practice setup: Parse the word, ten questions, over sound
+    /// The words of a Practice setup: Break down the word, ten questions, over sound
     /// verbs in Forms I and X, both voices.
     private let pool: WordPool
 

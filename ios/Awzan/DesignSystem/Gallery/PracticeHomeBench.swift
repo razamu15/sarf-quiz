@@ -102,7 +102,7 @@ enum PracticeHomeBench {
     @MainActor static var disclosureCards: some View {
         VStack(spacing: Midad.space5) {
             DisclosureCard("What kind of question", line: "Pick how each word is asked.",
-                           answer: [PillLabel("Parse the word", arabic: "تَحْلِيل صَرْفِي")],
+                           answer: [PillLabel("Break down the word", arabic: "تَحْلِيل صَرْفِي")],
                            isExpanded: false, disclosure: cardWords, toggle: {}) { EmptyView() }
             DisclosureCard("Which charts", line: "Choose which tenses, voices and iʿrāb to include.",
                            answer: [PillLabel("No tense ticked")],

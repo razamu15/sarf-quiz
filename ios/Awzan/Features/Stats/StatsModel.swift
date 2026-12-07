@@ -176,7 +176,7 @@ final class StatsModel {
     /// answers so. A spot its words can't ask, or whose words give no question,
     /// starts nothing and says why. A second tap while it starts does nothing.
     ///
-    ///     voice · VII, Parse the word          openWeakSpotDrill(pool, voice · VII)   showedItself
+    ///     voice · VII, Break down the word     openWeakSpotDrill(pool, voice · VII)   showedItself
     ///     produce · II, no Arabic keyboard     nothing opened                         needsArabicKeyboard
     ///
     /// Used by: the weak spots section's Drill these now, through StatsSegment.

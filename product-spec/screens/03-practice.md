@@ -36,7 +36,7 @@
 
 | id | Name | Arabic | One line |
 |---|---|---|---|
-| `identify` | **Parse the word** | تَحْلِيل صَرْفِي | You see a word — name its form, tense, iʿrāb, voice and doer. |
+| `identify` | **Break down the word** | تَحْلِيل صَرْفِي | You see a word — name its form, tense, iʿrāb, voice and doer. |
 | `produce` | **Write the word** | صِيَاغَة | You're given the grammar — type the Arabic. |
 | `derived` | **Derived nouns** | المُشْتَقَّات | From a verb, pick its ism fāʿil, ism mafʿūl or maṣdar. |
 | `fromMeaning` | **Match the meaning** | مِنَ المَعْنَى | You read an English meaning — choose the Arabic word that says it. |

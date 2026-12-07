@@ -22,7 +22,7 @@ extension HistorySessionModel {
     ///     4 of 5
     ///     Sound verbs · 4 min
     ///     Today · 21:30
-    ///     Parse the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions
+    ///     Break down the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions
     ///     Left out now: Hamzated verbs.
     ///
     /// Used by: Opening.read, HistorySessionHeaderSection.

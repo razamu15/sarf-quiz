@@ -16,14 +16,14 @@ struct ResultsWordingTests {
 
     /// The setup label names what started the session, then its quiz type.
     @Test func theSetupLabelNamesTheKindThenTheQuizType() throws {
-        #expect(try model(as: .preset(.salim)).setupLabel == "Sound verbs · Parse the word")
-        #expect(try model(as: .preset(.mutall)).setupLabel == "Weak verbs · Parse the word")
-        #expect(try model(as: .preset(.mazeed)).setupLabel == "Mazīd fīhi · Parse the word")
+        #expect(try model(as: .preset(.salim)).setupLabel == "Sound verbs · Break down the word")
+        #expect(try model(as: .preset(.mutall)).setupLabel == "Weak verbs · Break down the word")
+        #expect(try model(as: .preset(.mazeed)).setupLabel == "Mazīd fīhi · Break down the word")
         #expect(try model(as: .custom, quizType: .produce).setupLabel == "Custom setup · Write the word")
         #expect(try model(as: .endless, quizType: .derived).setupLabel == "Endless · Derived nouns")
         #expect(try model(as: .replay, quizType: .fromMeaning).setupLabel == "Same setup again · Match the meaning")
-        #expect(try model(as: .drillTheMisses).setupLabel == "Your misses again · Parse the word")
-        #expect(try model(as: .drillTheWeakSpot).setupLabel == "Weak spot drill · Parse the word")
+        #expect(try model(as: .drillTheMisses).setupLabel == "Your misses again · Break down the word")
+        #expect(try model(as: .drillTheWeakSpot).setupLabel == "Weak spot drill · Break down the word")
     }
 
     /// The score is a plain fraction of words.

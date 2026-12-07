@@ -25,6 +25,16 @@
 
 ---
 
+## Decided after user testing — 2026-12-06
+
+People did not know the word "parse". Only what a person reads changes; the ids and the code's names do not.
+
+| ID | Decision | | Source |
+|---|---|:-:|---|
+| **D-82** | **"Parse the word" reads *Break down the word*.** The quiz screen's heading *Parse this word* reads *Break down this word*; the Stats switch's one-word label *Parse* reads *Breakdown* (a screen reader still says *Break down the word*). The Arabic name تَحْلِيل صَرْفِي stays. The id `identify` and every name in the code (`ParseAxis`, the parse card) stay. **Amends D-79.** | 🔒 | your answer, 2026-12-06, after user testing |
+
+---
+
 ## Decided in review — 2026-10-31
 
 Your answer to Q-19, folded in.
@@ -50,7 +60,7 @@ which axes are askable, the registry still owns every label and reason, and `gra
 | **D-76** | **Bāb is no longer asked.** You read a bāb off the citation `نَصَرَ يَنْصُرُ` — **both** tenses — and one conjugated word does not carry it (three of the six abwāb share a fatḥa on the māḍī ʿayn). It **stays in the answer sheet's explanation**, where D-19 already puts it. **Retires the `bab` question kind**; D-18 (bāb is not a Practice control) is untouched. | 🔒 | your answer |
 | **D-77** | **A word is right only if every axis is right.** The session score counts **words** — `7 / 10` — and the QuizBar's ticks stay one-per-word. Partial credit is not hidden: it is the whole of Results' *By question*. | 🔒 | your answer |
 | **D-78** | **History stores one row per axis.** `rowFor()` fans one Answer out into one flat row per axis, all pointing at the same embedded Answer. `category` keeps its meaning, so **Home's weakest kind (D-48), Results' *By question* (D-49) and tip targeting (D-28) need no change at all.** The index was always "a projection, rebuildable at any time" (D-54) — this is that promise being spent. | 🔒 | your answer |
-| **D-79** | **The quiz type is renamed *Parse the word* · تَحْلِيل صَرْفِي.** The **id `identify` does not change** (D-12 — it is written into every stored answer). *Taḥlīl ṣarfī* is the exercise a student is actually set; *tamyīz* described the old single-axis question. **Amends D-35.** | 🔒 | your answer |
+| **D-79** | **The quiz type is renamed *Parse the word* · تَحْلِيل صَرْفِي.** The **id `identify` does not change** (D-12 — it is written into every stored answer). *Taḥlīl ṣarfī* is the exercise a student is actually set; *tamyīz* described the old single-axis question. **Amends D-35. Amended by D-82.** | 🔒 | your answer |
 | **D-80** | **A Home drill is five words, five questions.** The bundle — "the live kinds applied to one word", up to 15 questions — dissolves, because one word is now one question. `forWord`, `QUESTIONS_PER_WORD` and the `Word i of N` tag all go. **Supersedes D-30.** | 🔒 | follows from D-72 |
 
 ---
@@ -89,7 +99,7 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 
 | ID | Decision | | Source |
 |---|---|:-:|---|
-| **D-12** | **Four quiz types** — Parse the word (`identify`, renamed by D-79), Write the word (`produce`), Derived nouns (`derived`), Match the meaning (`fromMeaning`). **Ids never change**; they are stored in every answer. | 🔒 | SPEC §3.1 · app-review |
+| **D-12** | **Four quiz types** — Break down the word (`identify`, renamed by D-79 and D-82), Write the word (`produce`), Derived nouns (`derived`), Match the meaning (`fromMeaning`). **Ids never change**; they are stored in every answer. | 🔒 | SPEC §3.1 · app-review |
 | **D-13** | **One quiz type per session** (single-select). Mixing is deferred so Results never averages two incomparable skills. | 🔒 | app-review §05 "Decided" · SPEC §5.2a |
 | **D-14** | **Home drills are always type 1 (identify).** Writing and derived nouns are a deliberate Practice choice. | 🔒 | app-review §05 |
 | **D-15** | **The app, not the user, decides which identify questions are asked** (tense, voice, doer, iʿrāb, bāb), from the pool. *Since D-72 this reads: which **axes** the parse card carries. Bāb is no longer among them (D-76).* | 🔒 | SPEC §3.1, §5.2b |
@@ -117,7 +127,7 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 | **D-32** | **Iʿrāb applies to the muḍāriʿ only** — "exactly as you asked". | 🔒 | app-review §01 |
 | **D-33** | **A plan stores engine verb types** (`ajwaf_waw`), never group names; the group→type expansion happens **once, at the UI boundary**. | 🔒 | rest-of-the-app §05 "your note" · `CLAUDE.md` |
 | **D-34** | **The Practice UI never constructs a plan** — it only mutates the draft; one call (`draft.plan()`) builds it. Set for two layouts, **still binding for the single screen** (D-69): it is what lets any layout be replaced with no migration. | 🔒 | ROADMAP Q3 "settled" · `CLAUDE.md` |
-| **D-35** | **Quiz-type names and Arabic terms:** *Parse the word* تَحْلِيل صَرْفِي (**amended by D-79**; was *Name the grammar* تَمْيِيز) · *Write the word* صِيَاغَة · *Derived nouns* المُشْتَقَّات · *Match the meaning* مِنَ المَعْنَى. | 🔒 🎨 | ROADMAP A2 naming table · design 04 §4 |
+| **D-35** | **Quiz-type names and Arabic terms:** *Break down the word* تَحْلِيل صَرْفِي (**amended by D-79 and D-82**; was *Name the grammar* تَمْيِيز) · *Write the word* صِيَاغَة · *Derived nouns* المُشْتَقَّات · *Match the meaning* مِنَ المَعْنَى. | 🔒 🎨 | ROADMAP A2 naming table · design 04 §4 |
 | **D-36** | **Weak-spot drills narrow the pool, not the question.** Knowingly approximate; recorded as a **named comment**; do not "fix" it as a bug. | 🔒 | a1a D2 "settled" · ROADMAP |
 | **D-37** | **No presets in Practice** — the chips express any preset in two taps. | 🔒 | app-review §05 |
 | **D-38** | **The setup bar is pinned:** "This setup asks" + count · live kinds ticked · retired kinds **with `QUESTION_RULES`' own reason, verbatim** · length as a small labelled control · full-width Start. **No delta line.** | 🎨 | design 04 §1 |

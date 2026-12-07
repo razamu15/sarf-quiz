@@ -21,7 +21,7 @@ public struct Segment<Value: Hashable>: Identifiable {
     /// How the segment is drawn while disabled; read only then.
     public let disabledLook: DisabledSegmentLook
     /// What a screen reader says in place of the label, for a label cut short to fit:
-    /// `Parse` is read as `Parse the word`. Nil reads the label as drawn.
+    /// `Breakdown` is read as `Break down the word`. Nil reads the label as drawn.
     public let spokenName: String?
 
     public var id: Value { value }

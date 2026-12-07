@@ -156,7 +156,7 @@ struct StatsModelTests {
         try history.saveSession(.custom, startedAt: now, answers: [.one(.produce, true, at: now)])
         let rig = try StatsRig(container: history.container)
         await rig.model.reload()
-        #expect(try rig.figures().pronounChartEmptyLine == "Parse the word's doer row fills this in.")
+        #expect(try rig.figures().pronounChartEmptyLine == "Break down the word's doer row fills this in.")
     }
 
     // MARK: Weak spots
