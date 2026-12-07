@@ -1,4 +1,4 @@
-// Home's model, as the app makes it from its history, its verbs and its quiz cover.
+// Home's model, as the app makes it from its history, its verbs and its quiz cover; and where Home's rows lead.
 
 import Foundation
 
@@ -11,9 +11,29 @@ extension AppModel {
     ///
     /// Used by: the Home screen; AppModelHomeTests.
     func makeHomeModel() -> HomeModel {
-        HomeModel(statsReads: HomeStatsReads(stats: stats), lexicon: lexicon, conjugation: conjugation,
+        HomeModel(historyReads: HomeHistoryReads(stats: stats), lexicon: lexicon, conjugation: conjugation,
                   playableTypes: { self.playableTypes },
+                  offersStats: { self.settings.showsStatsAndHistory },
                   openQuiz: { self.openQuiz(drawingFrom: $0, as: $1) },
-                  quotes: HomeQuote.bundled, now: Date.init)
+                  quotes: HomeQuote.bundled)
+    }
+
+    // CHOICE: the weak spots row pushes the Stats page over Home, as More's row
+    // pushes it over More: the same page, opened on Stats, and its back chevron
+    // comes back to Home.
+    /// Takes the student where a Home row leads. A tab is switched to as a tap on
+    /// the tab bar does, and finds the tab as it was left.
+    ///
+    ///     .practice   the Practice tab
+    ///     .tables     the Tables tab
+    ///     .stats      the Stats page, pushed over Home
+    ///
+    /// Used by: the Home screen, for each row's tap; AppModelHomeTests.
+    func go(to destination: HomeDestination) {
+        switch destination {
+        case .practice: selectedTab = .practice
+        case .tables:   selectedTab = .tables
+        case .stats:    tabStacks.home = .statsAndHistory
+        }
     }
 }

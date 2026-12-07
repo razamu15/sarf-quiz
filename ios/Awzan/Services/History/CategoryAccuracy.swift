@@ -1,11 +1,12 @@
-// One judgement category's accuracy, over the saved verdicts or a run's own answers.
+// One judgement category's accuracy, over a run's own answers.
 
 import SarfQuiz
 
+// FUTURE FIX, CategoryAccuracy's home: only Results reads it now, so it could move
+// from the history service to Results.
 /// One category's accuracy: Iʿrāb, 23 of 40.
 ///
-/// Used by: StatsService.weakestCategory, Home's weakest question row,
-/// ResultsModel.byQuestion (a row per category, counted from the run's own answers)
+/// Used by: ResultsModel.byQuestion (a row per category, counted from the run's own answers)
 /// and ResultsByQuestionSection.
 struct CategoryAccuracy: Hashable, Sendable {
     let judgementCategory: JudgementCategory
@@ -16,8 +17,7 @@ struct CategoryAccuracy: Hashable, Sendable {
     ///
     ///     doer 0/2 · form 0/1 · tense 1/2 · voice 1/2   in that order
     ///
-    /// Used by: StatsService.weakestCategory (Home's weakest question),
-    /// ResultsModel.byQuestion (worst first).
+    /// Used by: ResultsModel.byQuestion (worst first).
     static func isWeaker(_ one: CategoryAccuracy, _ other: CategoryAccuracy) -> Bool {
         if Accuracy.isWeaker(one.accuracy, other.accuracy) { return true }
         if Accuracy.isWeaker(other.accuracy, one.accuracy) { return false }

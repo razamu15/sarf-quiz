@@ -1,12 +1,11 @@
-// The words the Stats | History page and the ways in to it print.
+// The words the Stats | History page and More's row for it print.
 
-/// The page's title and the words of its two ways in, so Home and More say the
-/// same thing about it.
+/// The page's title and the words of More's row for it.
 ///
 ///     title                    Stats
 ///     moreRow(showsHistory:)   Stats and history · Your mistakes, weak spots and every past quiz
 ///
-/// Used by: the Stats | History screen, Home's stat strip, More's Study section.
+/// Used by: the Stats | History screen, More's Study section.
 enum StatsAndHistoryCopy {
     // CHOICE: "Stats" on the page whichever segment shows, as the reviewed mockup has it:
     // the control under it names the two segments.
@@ -24,6 +23,4 @@ enum StatsAndHistoryCopy {
         showsHistory ? ("Stats and history", "Your mistakes, weak spots and every past quiz")
             : ("Stats", "Your mistakes, weak spots and accuracy")
     }
-    /// What a screen reader says after Home's stat strip, so it is heard as a way in.
-    static let stripHint = "Opens your stats and history"
 }

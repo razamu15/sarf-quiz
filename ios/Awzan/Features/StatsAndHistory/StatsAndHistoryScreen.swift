@@ -21,7 +21,7 @@ import SwiftUI
 ///     [ Stats | History ]        only while Show history is on
 ///     …the chosen segment, in its own scroll
 ///
-/// It sits in a navigation stack, pushed by Home's stat strip or More's row. The
+/// It sits in a navigation stack, pushed by Home's weak spots row or More's row. The
 /// quiz that Drill these now and Same setup again open is the app's cover over the
 /// tabs, so closing it lands back here.
 ///

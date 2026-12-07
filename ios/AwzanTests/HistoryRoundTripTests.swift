@@ -1,4 +1,4 @@
-// What the writer saves is what the stats count: Home and More after one card, and again after Delete my history.
+// What the writer saves is what the stats count: Home, Results and More after one card, and again after Delete my history.
 
 import Foundation
 import SarfQuiz
@@ -33,14 +33,12 @@ struct HistoryRoundTripTests {
         try history.closeSession(session, endedAt: now)
     }
 
-    /// After one card: streak 1, this week 1 question, accuracy 4 of 5 rows, no
-    /// weakest row, 1 stored, and the hero is Sound verbs.
+    /// After one card: streak 1, accuracy 4 of 5 rows, 1 stored, and the last drill
+    /// is Sound verbs.
     @Test func homeAndMoreAfterOneCard() throws {
         try playOneCard()
         #expect(try stats.dayStreak(asOf: now) == 1)
-        #expect(try stats.questionsThisWeek(asOf: now) == 1)
         #expect(try stats.overallAccuracy() == Accuracy(correct: 4, answered: 5))
-        #expect(try stats.weakestCategory(minimumAnswers: 20) == nil)
         #expect(try stats.lastDrillPreset() == .salim)
         #expect(try stats.storedQuestionCount() == 1)
     }
@@ -50,9 +48,7 @@ struct HistoryRoundTripTests {
         try playOneCard()
         try history.deleteAllHistory()
         #expect(try stats.dayStreak(asOf: now) == 0)
-        #expect(try stats.questionsThisWeek(asOf: now) == 0)
         #expect(try stats.overallAccuracy() == nil)
-        #expect(try stats.weakestCategory(minimumAnswers: 20) == nil)
         #expect(try stats.lastDrillPreset() == nil)
         #expect(try stats.storedQuestionCount() == 0)
     }

@@ -13,7 +13,7 @@
 /// The raw values are the axes' and the categories' own.
 ///
 /// Used by: the saved answers' index (the stats bucket), the tips (which verdict
-/// a tip is about), Results' By question, Home's weakest question.
+/// a tip is about), Results' By question.
 public enum JudgementCategory: String, CaseIterable, Codable, Sendable {
     case form, tense, mood, voice, doer, gender, person, number
     case derivedPick, derivedKind, derivedForm, produce, fromMeaning

@@ -1,4 +1,4 @@
-// Every number Home, Results, More and the stats segment show from saved history, counted from the saved rows each time it is asked.
+// Every figure Home, Results, More and the stats segment read from saved history, counted from the saved rows each time it is asked.
 
 import Foundation
 import SarfQuiz
@@ -8,14 +8,13 @@ import SwiftData
 // parse card is one question; an accuracy or a grouping counts verdict rows, so the
 // same card is up to seven answers there. A session's score counts questions too;
 // that is HistoryBrowser's, in SessionSummary.score.
-/// Every number Home, Results, More and the stats segment show from history,
+/// Every figure Home, Results, More and the stats segment read from history,
 /// counted from the saved rows each time it is asked. Nothing is kept ahead, so
 /// deleting history changes every number at once.
 ///
-///     dayStreak          3           answers on 2, 3 and 4 Nov, read on 4 Nov
-///     questionsThisWeek  44          a parse card is one
-///     overallAccuracy    61 of 86    rows: the same parse card is five
-///     weakestCategory   mood, 23 of 40
+///     dayStreak             3         answers on 2, 3 and 4 Nov, read on 4 Nov
+///     storedQuestionCount   44        a parse card is one
+///     lastDrillPreset       .mutall
 ///
 /// Its queries are split by concern: the counts here; the day streak, the weak
 /// spots and the confusion pairs in files of their own.
@@ -27,13 +26,10 @@ import SwiftData
 /// 3 Nov in New York counts for 3 Nov there, and for 4 Nov once read in London.
 ///
 /// Used by: AppModel (makes the one, beside the history service, and hands its
-/// count to More's history model), HomeStatsReads (Home's five reads, which
+/// count to More's history model), HomeHistoryReads (Home's two reads, which
 /// HomeModel makes), ResultsModel (the streak line), the stats tests,
 /// AppModelOpenQuizTests; the stats segment (its calendar, and the static
 /// functions over a snapshot).
-// FUTURE FIX, Home's reads: Home makes four of these reads on the main thread each
-// time it is shown, and two of them fetch every row (about 0.4 s each on 20,000
-// rows). Home could read one StatsSnapshot off the main actor, as the stats segment does.
 @MainActor struct StatsService {
     // CHOICE: internal, not private, so the queries in StatsService's other files can read them.
     let context: ModelContext
@@ -48,10 +44,10 @@ import SwiftData
 
     // ACCEPTED TRADE-OFF: one figure over every quiz type, so recognising a word and
     // writing one are mixed.
-    /// Right rows out of all rows. Nil with none, never 0: Home then says "No
-    /// drills yet".
+    /// Right rows out of all rows, counted in the store. Nil with none, never 0.
     ///
-    /// Used by: Home's stat strip.
+    /// Used by: the stats tests, as the query the stats segment's accuracy, read
+    /// from a snapshot, must agree with (StatsSnapshotTests), and to count saved rows.
     func overallAccuracy() throws -> Accuracy? {
         let answered = try context.fetchCount(FetchDescriptor<SavedVerdict>())
         guard answered > 0 else { return nil }
@@ -67,34 +63,11 @@ import SwiftData
         return Accuracy(correct: rows.count { $0.isCorrect }, answered: rows.count)
     }
 
-    /// Of the categories with at least `minimumAnswers` rows, the one with the
-    /// lowest accuracy, compared exactly: mood at 143 of 250 is weaker than doer at
-    /// 287 of 500. A tie goes to the larger sample, then to the category first in
-    /// `JudgementCategory`'s order. Nil when none has enough: Home draws no row.
-    ///
-    /// Used by: Home's weakest question row, which passes 20.
-    func weakestCategory(minimumAnswers: Int) throws -> CategoryAccuracy? {
-        var tallies: [String: (answered: Int, correct: Int)] = [:]
-        for row in try context.fetch(FetchDescriptor<SavedVerdict>()) {
-            tallies[row.judgementCategory, default: (answered: 0, correct: 0)].answered += 1
-            if row.isCorrect {
-                tallies[row.judgementCategory, default: (answered: 0, correct: 0)].correct += 1
-            }
-        }
-        let qualifying = tallies.compactMap { id, tally -> CategoryAccuracy? in
-            // An id this version doesn't know has no label to show, so it is left out.
-            guard tally.answered >= minimumAnswers, let category = JudgementCategory(rawValue: id) else { return nil }
-            return CategoryAccuracy(judgementCategory: category,
-                                    accuracy: Accuracy(correct: tally.correct, answered: tally.answered))
-        }
-        return qualifying.min(by: CategoryAccuracy.isWeaker)
-    }
-
     /// The drill of the latest session, by `startedAt`, that a Home drill started.
-    /// Nil before the first: Home shows Sound verbs, "Start here". A kind this
+    /// Nil before the first: Home's switch starts on Sound verbs. A kind this
     /// version can't read is not a drill.
     ///
-    /// Used by: Home's hero.
+    /// Used by: Home, for the drill its Quick practice switch starts on.
     func lastDrillPreset() throws -> DrillPreset? {
         let drillIDs = DrillPreset.allCases.map(\.rawValue)
         var latest = FetchDescriptor<SavedSession>(
@@ -113,8 +86,9 @@ import SwiftData
     /// How many questions are stored: one per saved answer, so a parse card is one.
     /// 0 when none: More says "Nothing stored yet".
     ///
-    /// Used by: More's Delete my history, its subtitle and its confirmation; the
-    /// stats tests, beside the stats segment's question total.
+    /// Used by: More's Delete my history, its subtitle and its confirmation; Home,
+    /// for whether its weak spots row shows; the stats tests, beside the stats
+    /// segment's question total.
     func storedQuestionCount() throws -> Int {
         try context.fetchCount(FetchDescriptor<SavedAnswer>())
     }

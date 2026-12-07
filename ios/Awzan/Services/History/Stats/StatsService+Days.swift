@@ -1,4 +1,4 @@
-// The day streak and this week: answers and questions counted by the local day of the reader's calendar.
+// The day streak: answers counted by the local day of the reader's calendar.
 
 import Foundation
 import SwiftData
@@ -8,22 +8,9 @@ extension StatsService {
     /// A today with none yet doesn't break it: the count starts from yesterday.
     /// 0 when neither today nor yesterday has one. No upper limit.
     ///
-    /// Used by: Home's stat strip, Results' streak line.
+    /// Used by: Results' streak line.
     func dayStreak(asOf now: Date) throws -> Int {
         Self.dayStreak(answeredDayStarts: try answeredDayStarts(), asOf: now, calendar: calendar)
-    }
-
-    /// Questions answered on today's local day or the six before it: seven whole
-    /// days, however long a clock change makes one. A parse card is one.
-    ///
-    /// Used by: Home's stat strip.
-    func questionsThisWeek(asOf now: Date) throws -> Int {
-        // CHOICE: bounded at the end of today too, so a question dated later, under a
-        // clock since set back, is not this week's.
-        let weekStart = Self.startOfDay(-6, from: now, calendar: calendar)
-        let tomorrowStart = Self.startOfDay(1, from: now, calendar: calendar)
-        return try context.fetchCount(FetchDescriptor<SavedAnswer>(
-            predicate: #Predicate { $0.answeredAt >= weekStart && $0.answeredAt < tomorrowStart }))
     }
 
     /// The day streak over days already found: counting back from today's.
@@ -57,7 +44,7 @@ extension StatsService {
     // day the clocks change is still one day.
     /// The start of the local day `offset` days from `now`'s: 0 today, -1 yesterday.
     ///
-    /// Used by: dayStreak, questionsThisWeek.
+    /// Used by: dayStreak.
     nonisolated static func startOfDay(_ offset: Int, from now: Date, calendar: Calendar) -> Date {
         guard let day = calendar.date(byAdding: .day, value: offset, to: calendar.startOfDay(for: now)) else {
             preconditionFailure("\(offset) days from \(now) is outside the calendar")

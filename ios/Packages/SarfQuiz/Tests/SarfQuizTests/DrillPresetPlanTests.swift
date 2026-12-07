@@ -92,7 +92,7 @@ struct DrillPresetPlanTests {
     }
 
     /// The session opens as the drill that started it, with the drill's plan, so
-    /// Home's hero and Results' label can say which drill it was.
+    /// Home's Quick practice and Results' label can say which drill it was.
     @Test(arguments: DrillPreset.allCases)
     func theSessionOpensAsTheDrill(drill: DrillPreset) throws {
         let playable = try playableTypes(shippedGate)

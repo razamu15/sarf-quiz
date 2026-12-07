@@ -51,7 +51,7 @@ struct HomeModelDrillTests {
         #expect(model.cannotStart[drill] == nil)
     }
 
-    /// The pills read the plan: five words to parse.
+    /// A drill is five words to parse.
     @Test func aDrillsPlanIsFiveWordsToParse() throws {
         let shipped = rig.shippedTypes
         let model = rig.model(reads: try rig.reads(), playableTypes: { shipped })

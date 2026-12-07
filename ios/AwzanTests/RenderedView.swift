@@ -16,7 +16,7 @@ import Testing
 /// ChartScopeTests, ChipGroupTests, ChipTests, DisclosureCardTests, DrillCardTests,
 /// ListGroupTests, ListRowTests, ParadigmGridTests, PillTests, PromptCardTests, QuizBarTests,
 /// QuoteTests, RunningTextTests, ScreenTitleTests, SectionLabelTests,
-/// SegmentedRowTests, SetupBarTests, SheetSurfaceTests, StatStripTests, TickBoxTests
+/// SegmentedRowTests, SetupBarTests, SheetSurfaceTests, TickBoxTests
 /// and TypedAnswerFieldTests. The Quiz screen's: QuizPromptSectionTests. Practice's:
 /// PracticeQuizTypeRowTests. And
 /// `swatch(_:)`, which draws one colour to compare a pixel with.

@@ -51,7 +51,7 @@ public struct StatTileGrid: View {
     private func tile(_ tile: StatTile) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(tile.figure.bidiIsolated)
-                // CHOICE: `numeral` (32/38, tabular), as Home's stat strip sets its numbers.
+                // CHOICE: `numeral` (32/38, tabular), the style of a stat's number.
                 .typeStyle(.numeral)
                 .foregroundStyle(tile.isAbsent ? Midad.inkFaint : Midad.ink)
                 .lineLimit(1)

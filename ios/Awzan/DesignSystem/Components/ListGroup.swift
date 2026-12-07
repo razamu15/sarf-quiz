@@ -5,8 +5,8 @@ import SwiftUI
 /// Rows stacked in one rounded, bordered box, a hairline in `line` between each two.
 ///
 ///     ListGroup {
-///         ListRow("Sound verbs", arabic: "سَالِم", subtitle: "No weak letters — the foundation.") { … }
-///         ListRow("Mazīd fīhi", arabic: "مَزِيد فِيه", subtitle: "The derived forms II–X, shuffled.") { … }
+///         ListRow("Build your own quiz", systemImage: "slider.horizontal.3") { … }
+///         ListRow("Look up a verb", systemImage: "tablecells") { … }
 ///     }
 ///
 /// CHOICE: a group of our own, not SwiftUI's `List`, so it sits in a scrolling screen
@@ -16,8 +16,8 @@ import SwiftUI
 /// Swap them for a ListGroup once ListRow can lead with an Arabic title, as a verb
 /// result does.
 ///
-/// Used by: More's sections and its debug page, HomeDrillListSection (Home's
-/// other drills), the gallery's PracticeHomeBench, and ListGroupTests.
+/// Used by: More's sections and its debug page, HomeDestinationsSection (Home's
+/// rows to Practice, Tables and Stats), the gallery's PracticeHomeBench, and ListGroupTests.
 public struct ListGroup<Rows: View>: View {
     private let rows: Rows
 
@@ -60,10 +60,10 @@ public struct ListGroup<Rows: View>: View {
 // MARK: - Previews
 
 #Preview("ListGroup · two rows, and one alone", traits: .sizeThatFitsLayout) {
-    PracticeHomeBench.otherDrills.frame(width: 360).padding(Midad.space4).background(Midad.ground)
+    PracticeHomeBench.describedRows.frame(width: 360).padding(Midad.space4).background(Midad.ground)
 }
 
 #Preview("ListGroup · Night", traits: .sizeThatFitsLayout) {
-    PracticeHomeBench.otherDrills.frame(width: 360).padding(Midad.space4).background(Midad.ground)
+    PracticeHomeBench.describedRows.frame(width: 360).padding(Midad.space4).background(Midad.ground)
         .preferredColorScheme(.dark)
 }
