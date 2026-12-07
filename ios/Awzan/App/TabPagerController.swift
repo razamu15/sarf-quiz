@@ -41,6 +41,9 @@ final class TabPagerController: UIViewController {
     private let select: @MainActor (AppTab) -> Void
     /// Pops a tab back to its own screen, after a second tap on its tab.
     private let popToRoot: @MainActor (AppTab) -> Void
+    /// Puts a tab back as it is when first opened, after a second tap on its tab
+    /// at its own screen.
+    private let startOver: @MainActor (AppTab) -> Void
 
     /// The pager's arithmetic for its present width; nil until it is first laid out.
     private var paging: TabPaging?
@@ -55,6 +58,7 @@ final class TabPagerController: UIViewController {
     init(pages: [AppTab: UIViewController], currentTab: AppTab, tabsAtRoot: Set<AppTab>,
          layoutSettings: TabLayoutSettings,
          select: @escaping @MainActor (AppTab) -> Void, popToRoot: @escaping @MainActor (AppTab) -> Void,
+         startOver: @escaping @MainActor (AppTab) -> Void,
          takeStill: @escaping @MainActor (UIView) -> UIView? = { $0.snapshotView(afterScreenUpdates: false) }) {
         precondition(Set(pages.keys) == Set(AppTab.allCases), "The pager holds one page per tab")
         self.pages = pages
@@ -64,6 +68,7 @@ final class TabPagerController: UIViewController {
         self.layoutSettings = layoutSettings
         self.select = select
         self.popToRoot = popToRoot
+        self.startOver = startOver
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -240,12 +245,14 @@ final class TabPagerController: UIViewController {
     // CHOICE: a second tap pops the tab to its own screen, or at its own screen
     // scrolls it to the top, as SwiftUI's tab view did. The scroll view scrolled is
     // the first in the screen that takes the status bar's tap.
-    /// Pops the tab back to its own screen, or scrolls its screen to the top.
+    /// Pops the tab back to its own screen. At its own screen, puts the tab back as
+    /// it was first opened (Tables' empty search) and scrolls it to the top.
     private func tappedAgain(_ tab: AppTab) {
         guard tabsAtRoot.contains(tab) else {
             popToRoot(tab)
             return
         }
+        startOver(tab)
         var queue: [UIView] = pages[tab]?.viewIfLoaded.map { [$0] } ?? []
         while !queue.isEmpty {
             let view = queue.removeFirst()

@@ -16,7 +16,8 @@ struct RootView: View {
                  tabsAtRoot: model.tabStacks.tabsAtRoot,
                  layoutSettings: TabLayoutSettings(showsWhatASetupAsks: model.settings[.showWhatASetupAsks]),
                  select: { model.selectedTab = $0 },
-                 popToRoot: { model.tabStacks.popToRoot($0) }) { tab in
+                 popToRoot: { model.tabStacks.popToRoot($0) },
+                 startOver: { model.startOver($0) }) { tab in
             screen(for: tab)
                 .tint(Midad.ink)
         }

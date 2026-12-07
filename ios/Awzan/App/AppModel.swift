@@ -126,6 +126,17 @@ final class AppModel {
                         historyContainer: historyContainer, weakSpotsReset: WeakSpotsReset(store: weakSpotsResetStore))
     }
 
+    /// Puts a tab back as it is when first opened, after a second tap on it at its
+    /// own screen. Only Tables has anything to put back: its empty search.
+    ///
+    /// Used by: RootView, for the pager's second tap; AppModelTests.
+    func startOver(_ tab: AppTab) {
+        switch tab {
+        case .tables:                 tables.startOver()
+        case .home, .practice, .more: break
+        }
+    }
+
     /// The verb types a student can drill: stocked in the lexicon, with an
     /// engine, and not held back by a setting. The quiz is handed this list and
     /// never sees the settings.

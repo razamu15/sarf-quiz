@@ -21,6 +21,7 @@ final class TabPagerControllerTests {
 
     private var selected: [AppTab] = []
     private var popped: [AppTab] = []
+    private var startedOver: [AppTab] = []
     private let pages: [AppTab: UIViewController]
 
     init() {
@@ -35,6 +36,7 @@ final class TabPagerControllerTests {
                                        layoutSettings: TabLayoutSettings(showsWhatASetupAsks: false),
                                        select: { [unowned self] in selected.append($0) },
                                        popToRoot: { [unowned self] in popped.append($0) },
+                                       startOver: { [unowned self] in startedOver.append($0) },
                                        takeStill: { Still(of: $0) })
         pager.view.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
         pager.view.layoutIfNeeded()
@@ -189,18 +191,33 @@ final class TabPagerControllerTests {
         #expect(selected == [.tables])
     }
 
-    @Test func aSecondTapAtTheRootPopsNothing() throws {
+    @Test func aSecondTapAtTheRootPopsNothingAndStartsTheTabOver() throws {
         let pager = laidOut(on: .more)
         pager.tabBar(pager.tabBar, didSelect: try #require(pager.tabBar.items?[3]))
         #expect(popped.isEmpty)
+        #expect(startedOver == [.more])
         #expect(selected.isEmpty)
     }
 
-    @Test func aSecondTapOverAPushedPagePopsIt() throws {
+    @Test func aSecondTapOnTablesStartsTablesOver() throws {
+        let pager = laidOut(on: .tables)
+        pager.tabBar(pager.tabBar, didSelect: try #require(pager.tabBar.items?[2]))
+        #expect(startedOver == [.tables])
+        #expect(selected.isEmpty)
+    }
+
+    @Test func aSecondTapOverAPushedPagePopsItAndStartsNothingOver() throws {
         let pager = laidOut(on: .more, tabsAtRoot: [.home, .practice, .tables])
         pager.tabBar(pager.tabBar, didSelect: try #require(pager.tabBar.items?[3]))
         #expect(popped == [.more])
+        #expect(startedOver.isEmpty)
         #expect(selected.isEmpty)
+    }
+
+    @Test func aFirstTapOnATabStartsNothingOver() throws {
+        let pager = laidOut()
+        pager.tabBar(pager.tabBar, didSelect: try #require(pager.tabBar.items?[2]))
+        #expect(startedOver.isEmpty)
     }
 
     // MARK: When it pages
