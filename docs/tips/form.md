@@ -22,7 +22,7 @@ Words: 1918
 
 ### form-i-hollow
 
-> In a hollow verb, an alif or yāʾ in the middle is the root's own wāw or yāʾ, not an added letter. With nothing added, the word is Form I.
+> In an ajwaf verb, an alif or yāʾ in the middle is the root's own wāw or yāʾ, not an added letter. With nothing added, the word is Form I.
 
 Example: قَالَ · قِيلَ
 
@@ -34,19 +34,19 @@ Words: 504
 
 ### form-doubled-shadda
 
-> In a doubled verb, a shadda that only joins the two same root letters is no sign of Form II. Form II doubles the middle letter and keeps the last one after it.
+> In a muḍāʿaf verb, a shadda that only joins the two same root letters is no sign of Form II. Form II doubles the middle letter and keeps the last one after it.
 
 Example: مَدَّ · مَدَّدَ
 
-Words: 2740
+Words: 5260
 
 - مدد · Form I · māḍī maʿrūf · 3ms: مَدَّ
+- مدد · Form I · muḍāriʿ maʿrūf marfūʿ · 3ms: يَمُدُّ
 - مدد · Form I · amr · 2ms: مُدَّ
-- مدد · Form II · māḍī maʿrūf · 3ms: مَدَّدَ
 
 ### form-i-in-amr
 
-> No letter added to the root means Form I. An alif in front of its amr is only a helper, where the first root letter has a sukūn.
+> No letter added to the root means Form I. An alif in front of its amr is a hamzat al-waṣl, there because the first root letter has a sukūn.
 
 Example: اُكْتُبْ · قُلْ
 
@@ -62,7 +62,7 @@ Words: 696
 
 Example: يَكْتُبُ · يُكْتِبُ
 
-Words: 15792
+Words: 13272
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3ms: يَكْتُبُ
 - كتب · Form IV · muḍāriʿ maʿrūf marfūʿ · 3ms: يُكْتِبُ
@@ -118,7 +118,7 @@ Words: 4620
 
 ### form-iii-or-vi-hollow
 
-> In a hollow verb, the root's wāw or yāʾ written out after a long vowel means Form III. With a ت in front, it is Form VI.
+> In an ajwaf verb, the root's wāw or yāʾ written out after a long vowel means Form III. With a ت in front, it is Form VI.
 
 Example: قَاوَلَ · قُووِلَ
 
@@ -130,7 +130,7 @@ Words: 370
 
 ### form-iii-or-vi-hollow-in-mudari
 
-> In a hollow verb, the root's wāw or yāʾ written out after a long ā means Form III. With a ت after the prefix, it is Form VI.
+> In an ajwaf verb, the root's wāw or yāʾ written out after a long ā means Form III. With a ت after the prefix, it is Form VI.
 
 Example: يُقَاوِلُ · يَتَقَاوَلُ
 
@@ -202,7 +202,7 @@ Words: 2656
 
 ### form-viii-assimilated
 
-> In an assimilated verb, the root's first letter turns into Form VIII's ت, which then carries a shadda.
+> In a mithāl verb, the root's first letter turns into Form VIII's ت, which then carries a shadda.
 
 Example: اِتَّصَلَ · يَتَّصِلُ
 

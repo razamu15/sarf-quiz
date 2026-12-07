@@ -34,7 +34,7 @@ Nouns: 623
 
 ### derived-kind-hollow-ya-or-alif
 
-> In a hollow verb of Forms IV and X, a yāʾ before the last letter means ism fāʿil, and an alif means ism mafʿūl.
+> In an ajwaf verb of Forms IV and X, a yāʾ before the last letter means ism fāʿil, and an alif means ism mafʿūl.
 
 Example: مُقِيل · مُقَال
 
@@ -50,7 +50,7 @@ Nouns: 40
 
 Example: نَاصِر · مَنْصُور · نَصْر
 
-Nouns: 513
+Nouns: 334
 
 - maṣdar and a participle mixed up · Form I · salim · كتب: كَاتِب
 - maṣdar and a participle mixed up · Form I · mahmuz · ءخذ: آخِذ
@@ -89,8 +89,12 @@ Nouns: 1390
 | participles mixed up · Form VIII · mudaaf | 6 | مدد · Form VIII · ism fāʿil: مُمْتَدّ |
 | participles mixed up · Form VII · mudaaf | 6 | قدد · Form VII · ism fāʿil: مُنْقَدّ |
 | participles mixed up · Form VI · mudaaf | 1 | مسس · Form VI · ism fāʿil: مُتَمَاسّ |
+| maṣdar and a participle mixed up · Form I · ajwaf_waw | 51 | قول · Form I · ism fāʿil: قَائِل |
 | participles mixed up · Form VII · ajwaf_waw | 1 | قود · Form VII · ism fāʿil: مُنْقَاد |
+| maṣdar and a participle mixed up · Form I · ajwaf_ya | 37 | سير · Form I · ism fāʿil: سَائِر |
 | participles mixed up · Form VII · ajwaf_ya | 1 | بيع · Form VII · ism fāʿil: مُنْبَاع |
+| maṣdar and a participle mixed up · Form I · naqis_waw | 40 | دعو · Form I · ism fāʿil: دَاعِي |
+| maṣdar and a participle mixed up · Form I · naqis_ya | 51 | رمي · Form I · ism fāʿil: رَامِي |
 
 ## Cells written as none that no noun reaches
 

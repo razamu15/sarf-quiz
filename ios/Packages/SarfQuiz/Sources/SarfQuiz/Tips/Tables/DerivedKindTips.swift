@@ -19,7 +19,7 @@ extension Tip {
     /// The two participles of a hollow verb in Form IV or X mixed up.
     static let derivedKindHollowYaOrAlif = Tip(
         id: "derived-kind-hollow-ya-or-alif",
-        english: "In a hollow verb of Forms IV and X, a yāʾ before the last letter means ism fāʿil, and an alif "
+        english: "In an ajwaf verb of Forms IV and X, a yāʾ before the last letter means ism fāʿil, and an alif "
             + "means ism mafʿūl.",
         arabicExample: "مُقِيل · مُقَال")
 

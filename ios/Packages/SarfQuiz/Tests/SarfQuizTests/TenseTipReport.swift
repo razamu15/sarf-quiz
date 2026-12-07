@@ -10,15 +10,15 @@ import SarfCore
 /// word two tenses spell lands on one cell; any other word lands on a cell of
 /// each grid that pairs its tense with another.
 ///
-///     تَعَلَّمُوا   →   tenseMadiAndAmrAlike, in cell "two tenses: māḍī and amr"
+///     تَعَلَّمُوا   →   tenseMadiAndAmrAlikeInFormVOrVI, in cell "two tenses: māḍī and amr · Form V"
 ///     نَصَرَ       →   cells "māḍī and muḍāriʿ mixed up · Form I", "māḍī and amr mixed up · Form I"
 ///
 /// Used by: TenseTipGridTests.
 enum TenseTipReport {
     /// The row's tips, in the order the report lists them.
     static let tips: [Tip] = [
-        .tenseMadiAndAmrAlike, .tenseMadiAndMudariAlike, .tensePrefixInFront, .tenseFormIVHamza, .tenseFormVOrVITa,
-        .tenseHelperAlif, .tenseAmrKeepsMajzumVowels, .tenseFormVOrVIEnding, .tensePrefixKeptInJazm,
+        .tenseMadiAndAmrAlike, .tenseMadiAndAmrAlikeInFormVOrVI, .tenseMadiAndMudariAlike, .tensePrefixInFront, .tenseFormIVHamza, .tenseFormVOrVITa,
+        .tenseHamzatAlWasl, .tenseAmrKeepsMajzumVowels, .tenseFormVOrVIEnding, .tensePrefixKeptInJazm,
         .tenseFormIVAmr, .tenseFormVOrVIAmr,
     ]
 
@@ -27,6 +27,12 @@ enum TenseTipReport {
         ([.madi, .mudari], "māḍī and muḍāriʿ mixed up", TenseTips.madiAndMudariMixedUp),
         ([.madi, .amr], "māḍī and amr mixed up", TenseTips.madiAndAmrMixedUp),
         ([.mudari, .amr], "muḍāriʿ and amr mixed up", TenseTips.mudariAndAmrMixedUp),
+    ]
+
+    /// The two grids for a word two tenses spell, by the two tenses and the name the report gives their cells.
+    static let alikeGrids: [(tenses: Set<Tense>, name: String, grid: [VerbForm: TipCell])] = [
+        ([.madi, .amr], "two tenses: māḍī and amr", TenseTips.madiAndAmrAlike),
+        ([.madi, .mudari], "two tenses: māḍī and muḍāriʿ", TenseTips.madiAndMudariAlike),
     ]
 
     /// The whole report.
@@ -39,8 +45,8 @@ enum TenseTipReport {
             title: "Tense tips",
             about: [
                 "The tip each word of the lexicon gets when its Tense row is missed, read from the grids in",
-                "`Tips/Tables/TenseTips*.swift` and the engine. A word another tense also spells gets the tip for",
-                "its two tenses. Every other word is counted once under each grid that pairs its tense with another,",
+                "`Tips/Tables/TenseTips*.swift` and the engine. A word another tense also spells reads the grid for",
+                "its two tenses, keyed on its form. Every other word is counted once under each grid that pairs its tense with another,",
                 "keyed on its form, so a tip's word count counts a word once for each grid it lands in. Written by",
                 "`TenseTipGridTests`; rewrite it with `AWZAN_WRITE_TIPS=1 swift test --filter TenseTipGridTests`.",
             ],
@@ -66,13 +72,16 @@ enum TenseTipReport {
     private static func landings(of word: ChartWord, spelledIn readingTenses: Set<Tense>) -> [TipLanding] {
         let shown = "\(name(of: word)): \(word.spelling)"
         if readingTenses.count > 1 {
-            let tip: Tip? = switch readingTenses {
-            case [.madi, .amr]:    .tenseMadiAndAmrAlike
-            case [.madi, .mudari]: .tenseMadiAndMudariAlike
-            default:               nil
+            // No word the engine writes is a muḍāriʿ and an amr alike, so that pair has no grid.
+            guard let (_, gridName, grid) = alikeGrids.first(where: { $0.tenses == readingTenses }) else {
+                let names = Tense.allCases.filter(readingTenses.contains).map(\.term.english).joined(separator: " and ")
+                return [TipLanding(word: word, cellName: "two tenses: \(names)", tip: nil, shown: shown)]
             }
-            let names = Tense.allCases.filter(readingTenses.contains).map(\.term.english).joined(separator: " and ")
-            return [TipLanding(word: word, cellName: "two tenses: \(names)", tip: tip, shown: shown)]
+            let cellName = "\(gridName) · Form \(word.form.rawValue.uppercased())"
+            guard let cell = grid[word.form] else {
+                return [TipLanding(word: word, cellName: "not written: \(cellName)", tip: nil, shown: shown)]
+            }
+            return [TipLanding(word: word, cellName: cellName, tip: cell.tip(for: word.slot), shown: shown)]
         }
         return grids.filter { $0.tenses.contains(word.shape.tense) }.map { _, gridName, grid in
             let cellName = "\(gridName) · Form \(word.form.rawValue.uppercased())"
@@ -97,7 +106,7 @@ enum TenseTipReport {
 
     /// Every grid cell that gives no tip, named as the landings name them.
     private static func noneCellNames() -> [String] {
-        grids.flatMap { _, gridName, grid in
+        (alikeGrids + grids).flatMap { _, gridName, grid in
             VerbForm.allCases.filter { grid[$0] == .noTip }.map { "\(gridName) · Form \($0.rawValue.uppercased())" }
         }
     }

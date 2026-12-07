@@ -12,12 +12,15 @@ struct GenderTipGridTests {
         words = ChartWord.everyOne(in: try LexiconService.load(), using: try ConjugationService.load())
     }
 
-    /// Every chart word reads a written cell for each gender its row marks right.
+    /// Every chart word reads a written cell: the both-were-right cell where its
+    /// row marks both genders, and the it-was cell of its one gender otherwise.
     @Test func everyWordFindsAWrittenCell() {
         let readings = DoerReading.everyOne(of: words)
         #expect(!readings.isEmpty)
         let holes = readings.filter { reading in
-            Set(reading.rightSlots.flatMap { $0.gender.grammaticalGenders }).contains { GenderTips.itWasCell($0, on: reading.word.wordSpec) == nil }
+            let right = Set(reading.rightSlots.flatMap { $0.gender.grammaticalGenders })
+            if right.count > 1 { return GenderTips.bothWereRightCell(on: reading.word.wordSpec) == nil }
+            return right.contains { GenderTips.itWasCell($0, on: reading.word.wordSpec) == nil }
         }
         #expect(holes.isEmpty, "no Gender cell for \(holes.prefix(5).map(\.name))")
     }

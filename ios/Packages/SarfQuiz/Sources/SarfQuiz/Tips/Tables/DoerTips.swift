@@ -13,15 +13,17 @@ extension Tip {
 }
 
 /// The doer row's lookup. A row whose chips span two tenses gets its own tip.
-/// A row with several right pronouns, some left out and nothing wrong picked,
-/// gets the written-the-same tip for those pronouns. Every other miss gets the
-/// sign of the pronoun it was, from the grid for the word's tense.
+/// A row with several right pronouns gets the written-the-same tip for those
+/// pronouns, whatever was picked. A row with one right pronoun gets its sign,
+/// from the grid for the word's tense.
 ///
 ///     تَكَاتَبُوا, هُمْ picked alone          doerTwoTenses
 ///     تَكْتُبُ, هِيَ picked alone             writtenTheSame[.salim][[.p3fs, .p2ms]]
+///     يَدْعُونَ, هُمْ and أَنْتُمْ picked      writtenTheSame[.naqisWaw][[.p3mp, .p3fp]]
 ///     تَكْتُبِينَ, أَنْتَ picked              itWasInMudari[.p2fs][.salim]
 ///
-/// Used by: Tip.cell(for:); the cell check (writtenTheSameCell, itWasCell).
+/// Used by: Tip.cell(for:); FromMeaningTips and ProduceTips' māḍī endings, which
+/// read the it-was grids; the cell check (writtenTheSameCell, itWasCell).
 enum DoerTips {
     /// The cell a doer mistake lands on. Nil when the table has no cell for the
     /// word: a hole.
@@ -31,16 +33,11 @@ enum DoerTips {
         // A row that spans two tenses gets its own tip and no other: تَكَاتَبُوا.
         if mistake.spellsAnotherTenseToo { return .tip(.doerTwoTenses) }
         let rightSlots = PronounSlot.allCases.filter { mistake.wasRight(.pronounSlot($0)) }
-        let pickedAWrongSlot = PronounSlot.allCases.contains { mistake.pickedWrongly(.pronounSlot($0)) }
-        // Several right and only some picked, nothing wrong: تَكْتُبُ answered هِيَ alone.
-        if mistake.severalRight && !pickedAWrongSlot {
+        // Several pronouns share the spelling: تَكْتُبُ answered هِيَ alone, or with هُوَ.
+        if mistake.severalRight {
             return writtenTheSameCell(for: Set(rightSlots), on: mistake.wordSpec)
         }
-        // CHOICE: the sign shown is the first right pronoun, in chart order, that
-        // was left out, or the first right one when none was (a wrong one picked
-        // beside them all).
-        let leftOutSlots = rightSlots.filter { mistake.leftOut(.pronounSlot($0)) }
-        guard let itWas = leftOutSlots.first ?? rightSlots.first else {
+        guard let itWas = rightSlots.first else {
             preconditionFailure("the doer row of \(mistake.wordSpec.rootKey) has no right pronoun")
         }
         return itWasCell(itWas, on: mistake.wordSpec)
@@ -61,7 +58,8 @@ enum DoerTips {
     ///
     ///     يَكْتُبُونَ, it was هُمْ    itWasInMudari[.p3mp][.salim]
     ///
-    /// Used by: cell(for:); DoerTipGridTests and DoerTipReport, which walk every real word.
+    /// Used by: cell(for:); FromMeaningTips, when the verb picked has another doer;
+    /// DoerTipGridTests and DoerTipReport, which walk every real word.
     static func itWasCell(_ slot: PronounSlot, on word: WordSpec) -> TipCell? {
         guard let tense = word.tense else {
             preconditionFailure("the doer row is asked of a chart word, and \(word.rootKey)'s is a derived noun")

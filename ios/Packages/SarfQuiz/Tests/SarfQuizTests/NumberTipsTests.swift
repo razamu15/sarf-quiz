@@ -24,13 +24,14 @@ struct NumberTipsTests {
         #expect(try cards.tip(card, .number, picking: [.grammaticalNumber(.singular)]) == .numberPluralInMudari)
     }
 
-    /// تَرْمِينَ is أَنْتِ and أَنْتُنَّ, so singular and plural; plural alone
-    /// gets the singular's endings.
+    /// تَرْمِينَ is أَنْتِ and أَنْتُنَّ, so singular and plural; either alone
+    /// gets the tip that both are right.
     @Test func tarmina() throws {
         let card = try cards.card("رمي", .i, .mudari, .raf, .p2fp)
         #expect(cards.word(of: card) == "تَرْمِينَ")
         #expect(try cards.rightKeys(of: card, .number) == [.grammaticalNumber(.singular), .grammaticalNumber(.plural)])
-        #expect(try cards.tip(card, .number, picking: [.grammaticalNumber(.plural)]) == .numberSingularInMudari)
+        #expect(try cards.tip(card, .number, picking: [.grammaticalNumber(.plural)]) == .numberAntiAntunnaIsBoth)
+        #expect(try cards.tip(card, .number, picking: [.grammaticalNumber(.singular)]) == .numberAntiAntunnaIsBoth)
     }
 
     /// تَدْعُونَ is أَنْتُمْ and أَنْتُنَّ, both plural; singular gets the plural endings.

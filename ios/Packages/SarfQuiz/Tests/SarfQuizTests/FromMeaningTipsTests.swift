@@ -51,10 +51,10 @@ struct FromMeaningTipsTests {
             == .voiceDammaThenKasra)
     }
 
-    /// Another doer of the same chart gets no tip.
-    @Test func anotherDoerGetsNoTip() throws {
+    /// Another doer of the same chart reads the doer row's grid, for the pronoun wanted.
+    @Test func anotherDoerPicked() throws {
         #expect(try tip(for: ("كتب", .madi, .malum, nil, .p3ms),
-                        picking: { $0.tense == .madi && $0.voice == .malum && $0.slot != .p3ms }) == nil)
+                        picking: { $0.tense == .madi && $0.voice == .malum && $0.slot != .p3ms }) == .doerMadiHuwa)
     }
 
     /// The tip for this Form I word's meaning, the first offered word `picking`

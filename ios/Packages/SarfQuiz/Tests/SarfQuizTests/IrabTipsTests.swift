@@ -36,26 +36,27 @@ struct IrabTipsTests {
         #expect(try irabTip(unsur, picked: [.jazm]) == .irabPastAndCommandMabni)
     }
 
-    /// يَكْتُبْنَ picked marfūʿ gets the nūn al-niswa tip; تَرْمِينَ for أَنْتُنَّ gets
-    /// none, since its letters are أَنْتِ's marfūʿ too.
+    /// يَكْتُبْنَ picked marfūʿ gets the nūn al-niswa tip; تَرْمِينَ for أَنْتُنَّ is
+    /// أَنْتِ's marfūʿ too, so marfūʿ alone gets the tip that both are right.
     @Test func nunAlNiswaAnsweredAsAStateGetsItsTip() throws {
         let yaktubna = try card("كتب", .i, .mudari, .malum, .raf, .p3fp)
         #expect(word(of: yaktubna) == "يَكْتُبْنَ")
         #expect(try irabTip(yaktubna, picked: [.raf]) == .irabNunAlNiswaMabni)
         let tarmina = try card("رمي", .i, .mudari, .malum, .raf, .p2fp)
         #expect(word(of: tarmina) == "تَرْمِينَ")
-        #expect(try irabTip(tarmina, picked: [.raf]) == nil)
+        #expect(try irabTip(tarmina, picked: [.raf]) == .irabMarfuAndMabniAlike)
     }
 
-    /// يَكْتُبُ picked mabnī gets the takes-iʿrāb tip; تَرْمِينَ for أَنْتِ gets none,
-    /// since its letters are أَنْتُنَّ's too.
+    /// يَكْتُبُ picked mabnī gets the takes-iʿrāb tip; تَرْمِينَ for أَنْتِ is
+    /// أَنْتُنَّ's too, so mabnī alone gets the tip that both are right.
     @Test func mabniSaidForAStateGetsTheTakesIrabTip() throws {
         let yaktubu = try card("كتب", .i, .mudari, .malum, .raf, .p3ms)
         #expect(try irabTip(yaktubu, picked: [.mabni]) == .irabMudariTakesIrab)
         #expect(try irabTip(yaktubu, picked: [.raf, .mabni]) == .irabMudariTakesIrab)
         let tarmina = try card("رمي", .i, .mudari, .malum, .raf, .p2fs)
         #expect(word(of: tarmina) == "تَرْمِينَ")
-        #expect(try irabTip(tarmina, picked: [.mabni]) == nil)
+        #expect(try irabTip(tarmina, picked: [.mabni]) == .irabMarfuAndMabniAlike)
+        #expect(try irabTip(tarmina, picked: [.nasb]) == .irabMarfuAndMabniAlike)
     }
 
     // MARK: The grids

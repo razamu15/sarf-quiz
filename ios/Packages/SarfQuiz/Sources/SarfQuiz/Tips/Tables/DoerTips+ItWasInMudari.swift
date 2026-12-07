@@ -12,7 +12,7 @@ extension Tip {
     /// هُوَ in a defective muḍāriʿ, which ends in the root's weak letter: يَدْعُو, يَرْمِي, يُدْعَى.
     static let doerMudariHuwaDefective = Tip(
         id: "doer-mudari-huwa-defective",
-        english: "In a defective verb, the prefix يـ with no ending is هُوَ. A و, ي or ى on the end stands for the "
+        english: "In a nāqiṣ verb, the prefix يـ with no ending is هُوَ. A و, ي or ى on the end stands for the "
             + "root's last letter.",
         arabicExample: "يَدْعُو · يَرْمِي")
 
@@ -21,6 +21,13 @@ extension Tip {
         id: "doer-mudari-huma",
         english: "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا.",
         arabicExample: "يَكْتُبَانِ · لَنْ يَكْتُبَا")
+
+    /// هُمَا in a nāqiṣ muḍāriʿ, one fatḥa from هُمْ: لَنْ يَدْعُوَا, لَنْ يَدْعُوا.
+    static let doerMudariHumaDefective = Tip(
+        id: "doer-mudari-huma-defective",
+        english: "In a nāqiṣ verb, the prefix يـ with a و or ي before the ending ـَانِ, or ـَا once the nūn drops, "
+            + "is هُمَا. The و or ي has a fatḥa.",
+        arabicExample: "لَنْ يَدْعُوَا · لَنْ يَدْعُوا")
 
     /// هُمْ in the muḍāriʿ: يَكْتُبُونَ, لَنْ يَكْتُبُوا.
     static let doerMudariHum = Tip(
@@ -37,7 +44,7 @@ extension Tip {
     /// هِيَ and أَنْتَ in a defective muḍāriʿ: تَدْعُو, تَرْمِي.
     static let doerMudariHiyaOrAntaDefective = Tip(
         id: "doer-mudari-hiya-or-anta-defective",
-        english: "In a defective verb, the prefix تـ with no ending is هِيَ or أَنْتَ. A و, ي or ى on the end stands "
+        english: "In a nāqiṣ verb, the prefix تـ with no ending is هِيَ or أَنْتَ. A و, ي or ى on the end stands "
             + "for the root's last letter.",
         arabicExample: "تَدْعُو · تَرْمِي")
 
@@ -46,6 +53,13 @@ extension Tip {
         id: "doer-mudari-huma-feminine-or-antuma",
         english: "The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
         arabicExample: "تَكْتُبَانِ · لَنْ تَكْتُبَا")
+
+    /// هُمَا (f) and أَنْتُمَا in a nāqiṣ muḍāriʿ, one fatḥa from أَنْتُمْ: لَنْ تَدْعُوَا, لَنْ تَدْعُوا.
+    static let doerMudariHumaFeminineOrAntumaDefective = Tip(
+        id: "doer-mudari-huma-feminine-or-antuma-defective",
+        english: "In a nāqiṣ verb, the prefix تـ with a و or ي before the ending ـَانِ, or ـَا once the nūn drops, "
+            + "is هُمَا (f) or أَنْتُمَا. The و or ي has a fatḥa.",
+        arabicExample: "لَنْ تَدْعُوَا · لَنْ تَدْعُوا")
 
     /// هُنَّ in the muḍāriʿ: يَكْتُبْنَ.
     static let doerMudariHunna = Tip(
@@ -56,7 +70,7 @@ extension Tip {
     /// هُنَّ in a defective muḍāriʿ: يَدْعُونَ, يَرْمِينَ, يُدْعَيْنَ.
     static let doerMudariHunnaDefective = Tip(
         id: "doer-mudari-hunna-defective",
-        english: "In a defective verb, هُنَّ is the prefix يـ, then the root's last letter as و or ي, then ـنَ.",
+        english: "In a nāqiṣ verb, هُنَّ is the prefix يـ, then the root's last letter as و or ي, then ـنَ.",
         arabicExample: "يَدْعُونَ · يَرْمِينَ")
 
     /// أَنْتُمْ in the muḍāriʿ: تَكْتُبُونَ, لَنْ تَكْتُبُوا.
@@ -74,7 +88,7 @@ extension Tip {
     /// أَنْتِ in a defective muḍāriʿ whose root ends in ي, where the marfūʿ is أَنْتُنَّ too: تَرْمِينَ.
     static let doerMudariAntiDefectiveYai = Tip(
         id: "doer-mudari-anti-defective-yai",
-        english: "In a defective verb whose root ends in ي, the marfūʿ أَنْتِ and أَنْتُنَّ are both the prefix تـ "
+        english: "In a nāqiṣ verb whose root ends in ي, the marfūʿ أَنْتِ and أَنْتُنَّ are both the prefix تـ "
             + "with ـينَ. Once the nūn drops, ـي alone is أَنْتِ.",
         arabicExample: "تَرْمِينَ · لَنْ تَرْمِي")
 
@@ -87,13 +101,13 @@ extension Tip {
     /// أَنْتُنَّ in a defective muḍāriʿ whose root ends in و: تَدْعُونَ, تُدْعَيْنَ.
     static let doerMudariAntunnaDefective = Tip(
         id: "doer-mudari-antunna-defective",
-        english: "In a defective verb, أَنْتُنَّ is the prefix تـ, then the root's last letter as و or ي, then ـنَ.",
+        english: "In a nāqiṣ verb, أَنْتُنَّ is the prefix تـ, then the root's last letter as و or ي, then ـنَ.",
         arabicExample: "تَدْعُونَ · تُدْعَيْنَ")
 
     /// أَنْتُنَّ in a defective muḍāriʿ whose root ends in ي, where the marfūʿ is أَنْتِ too: تَرْمِينَ.
     static let doerMudariAntunnaDefectiveYai = Tip(
         id: "doer-mudari-antunna-defective-yai",
-        english: "In a defective verb whose root ends in ي, أَنْتُنَّ is the prefix تـ, the root's ي, then ـنَ. The "
+        english: "In a nāqiṣ verb whose root ends in ي, أَنْتُنَّ is the prefix تـ, the root's ي, then ـنَ. The "
             + "marfūʿ أَنْتِ is written the same.",
         arabicExample: "تَرْمِينَ")
 
@@ -151,8 +165,8 @@ extension DoerTips {
             .mithalYa:    .tip(.doerMudariHuma),
             .ajwafWaw:    .tip(.doerMudariHuma),
             .ajwafYa:     .tip(.doerMudariHuma),
-            .naqisWaw:    .tip(.doerMudariHuma),
-            .naqisYa:     .tip(.doerMudariHuma),
+            .naqisWaw:    .tip(.doerMudariHumaDefective),
+            .naqisYa:     .tip(.doerMudariHumaDefective),
             .lafifMafruq: .noTip,
             .lafifMaqrun: .noTip,
         ],
@@ -193,8 +207,8 @@ extension DoerTips {
             .mithalYa:    .tip(.doerMudariHumaFeminineOrAntuma),
             .ajwafWaw:    .tip(.doerMudariHumaFeminineOrAntuma),
             .ajwafYa:     .tip(.doerMudariHumaFeminineOrAntuma),
-            .naqisWaw:    .tip(.doerMudariHumaFeminineOrAntuma),
-            .naqisYa:     .tip(.doerMudariHumaFeminineOrAntuma),
+            .naqisWaw:    .tip(.doerMudariHumaFeminineOrAntumaDefective),
+            .naqisYa:     .tip(.doerMudariHumaFeminineOrAntumaDefective),
             .lafifMafruq: .noTip,
             .lafifMaqrun: .noTip,
         ],
@@ -235,8 +249,8 @@ extension DoerTips {
             .mithalYa:    .tip(.doerMudariHumaFeminineOrAntuma),
             .ajwafWaw:    .tip(.doerMudariHumaFeminineOrAntuma),
             .ajwafYa:     .tip(.doerMudariHumaFeminineOrAntuma),
-            .naqisWaw:    .tip(.doerMudariHumaFeminineOrAntuma),
-            .naqisYa:     .tip(.doerMudariHumaFeminineOrAntuma),
+            .naqisWaw:    .tip(.doerMudariHumaFeminineOrAntumaDefective),
+            .naqisYa:     .tip(.doerMudariHumaFeminineOrAntumaDefective),
             .lafifMafruq: .noTip,
             .lafifMaqrun: .noTip,
         ],
@@ -277,8 +291,8 @@ extension DoerTips {
             .mithalYa:    .tip(.doerMudariHumaFeminineOrAntuma),
             .ajwafWaw:    .tip(.doerMudariHumaFeminineOrAntuma),
             .ajwafYa:     .tip(.doerMudariHumaFeminineOrAntuma),
-            .naqisWaw:    .tip(.doerMudariHumaFeminineOrAntuma),
-            .naqisYa:     .tip(.doerMudariHumaFeminineOrAntuma),
+            .naqisWaw:    .tip(.doerMudariHumaFeminineOrAntumaDefective),
+            .naqisYa:     .tip(.doerMudariHumaFeminineOrAntumaDefective),
             .lafifMafruq: .noTip,
             .lafifMaqrun: .noTip,
         ],

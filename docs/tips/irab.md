@@ -2,7 +2,8 @@
 
 The tip each word of the lexicon gets when its Iʿrāb row is missed, read from the grids in
 `Tips/Tables/IrabTips*.swift` and the engine. A word another tense also spells gets the two-tense
-tip. A māḍī or amr answered as a state gets one tip, and a muḍāriʿ of هُنَّ or أَنْتُنَّ reads its
+tip. A muḍāriʿ whose letters are a marfūʿ pronoun and هُنَّ or أَنْتُنَّ alike gets the tip that says so.
+A māḍī or amr answered as a state gets one tip, and a muḍāriʿ of هُنَّ or أَنْتُنَّ reads its
 grid. A muḍāriʿ that takes iʿrāb is counted once under mabnī said for it, once under each pair of
 states its ending tells apart, and once under several right where it is more than one state, so
 a tip's word count counts a word once for each grid it lands in. Samples show the muḍāriʿ's
@@ -22,6 +23,18 @@ Words: 161
 - كتب · Form IV · māḍī majhūl · 3ms: أُكْتِبَ, also muḍāriʿ maʿrūf manṣūb · 1s
 - كتب · Form IV · muḍāriʿ maʿrūf manṣūb · 1s: أُكْتِبَ, also māḍī majhūl · 3ms
 - ءذن · Form IV · māḍī majhūl · 3ms: أُوذِنَ, also muḍāriʿ maʿrūf manṣūb · 1s
+
+### irab-marfu-and-mabni-alike
+
+> Here the nūn can be the marfūʿ ending or the nūn of هُنَّ and أَنْتُنَّ, so marfūʿ and mabnī are both right.
+
+Example: يَدْعُونَ · تَرْمِينَ
+
+Words: 424
+
+- دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَدْعُونَ
+- دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 2fs: تَتَدَاعَيْنَ
+- دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 2fs: تَسْتَدْعِينَ
 
 ### irab-past-and-command-mabni
 
@@ -53,7 +66,7 @@ Words: 4614
 
 Example: يَكْتُبْنَ · يَكْتُبُ
 
-Words: 31653
+Words: 32569
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3ms: يَكْتُبُ · يَكْتُبَ · يَكْتُبْ
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3ms: يُكَتِّبُ · يُكَتِّبَ · يُكَتِّبْ
@@ -101,7 +114,7 @@ Words: 5472
 
 Example: يَكْتُبُونَ · لَنْ يَكْتُبُوا
 
-Words: 38346
+Words: 37922
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3md: يَكْتُبَانِ · يَكْتُبَا · يَكْتُبَا
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3md: يُكَتِّبَانِ · يُكَتِّبَا · يُكَتِّبَا
@@ -121,7 +134,7 @@ Words: 12782
 
 ### irab-naqis-jazm-drops
 
-> In a defective verb, a dropped last letter means majzūm.
+> In a nāqiṣ verb, a dropped last letter means majzūm.
 
 Example: يَدْعُو · لَمْ يَدْعُ
 
@@ -133,7 +146,7 @@ Words: 5087
 
 ### irab-naqis-fatha
 
-> In a defective verb, a fatḥa on the last wāw or yāʾ means manṣūb. With no vowel on it, the word is marfūʿ.
+> In a nāqiṣ verb, a fatḥa on the last wāw or yāʾ means manṣūb. With no vowel on it, the word is marfūʿ.
 
 Example: يَرْمِي · لَنْ يَرْمِيَ
 
@@ -145,7 +158,7 @@ Words: 887
 
 ### irab-naqis-alif
 
-> In a defective verb ending in alif, the alif takes no fatḥa, so marfūʿ and manṣūb are written the same. Both are right.
+> In a nāqiṣ verb ending in alif, the alif takes no fatḥa, so marfūʿ and manṣūb are written the same. Both are right.
 
 Example: يَنْسَى · لَنْ يَنْسَى
 
@@ -157,7 +170,7 @@ Words: 1100
 
 ### irab-doubled-jazm
 
-> In a doubled verb whose last letter has a shadda, majzūm takes a fatḥa, as manṣūb does. Without the shadda it takes a sukūn.
+> In a muḍāʿaf verb whose last letter has a shadda, majzūm takes a fatḥa, as manṣūb does. Without the shadda it takes a sukūn.
 
 Example: لَمْ يَمُدَّ · لَمْ يُمَدِّدْ
 
@@ -171,13 +184,9 @@ Words: 3753
 
 | Cell | Words | Sample |
 |---|---|---|
-| mabnī said for a state · 3mp · naqis_waw | 264 | دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَدْعُونَ · يَدْعُوا · يَدْعُوا |
-| nūn al-niswa answered as a state · 3fp · naqis_waw | 264 | دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3fp: يَدْعُونَ |
-| mabnī said for a state · 2mp · naqis_waw | 264 | دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 2mp: تَدْعُونَ · تَدْعُوا · تَدْعُوا |
-| mabnī said for a state · 2fs · naqis_waw | 264 | دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 2fs: تَدْعِينَ · تَدْعِي · تَدْعِي |
-| nūn al-niswa answered as a state · 2fp · naqis_waw | 264 | دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 2fp: تَدْعُونَ |
-| mabnī said for a state · 2fs · naqis_ya | 336 | رمي · Form I · muḍāriʿ maʿrūf marfūʿ · 2fs: تَرْمِينَ · تَرْمِي · تَرْمِي |
-| nūn al-niswa answered as a state · 2fp · naqis_ya | 336 | رمي · Form I · muḍāriʿ maʿrūf marfūʿ · 2fp: تَرْمِينَ |
+| nūn al-niswa answered as a state · 3fp · naqis_waw | 252 | دعو · Form I · muḍāriʿ maʿrūf manṣūb · 3fp: يَدْعُونَ |
+| nūn al-niswa answered as a state · 2fp · naqis_waw | 176 | دعو · Form I · muḍāriʿ maʿrūf manṣūb · 2fp: تَدْعُونَ |
+| nūn al-niswa answered as a state · 2fp · naqis_ya | 224 | رمي · Form I · muḍāriʿ maʿrūf manṣūb · 2fp: تَرْمِينَ |
 
 ## Cells written as none that no word reaches
 

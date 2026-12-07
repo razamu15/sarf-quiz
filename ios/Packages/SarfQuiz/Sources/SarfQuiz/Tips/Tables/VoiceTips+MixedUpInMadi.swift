@@ -7,6 +7,9 @@ import SarfCore
 // CHOICE: a split shared by several cells is one named value below, not fourteen
 // pronouns copied into each.
 extension VoiceTips {
+    // FUTURE FIX, a قُلْتُ-type voice tip: a shortened Form I ajwaf māḍī gets none. "Here a ḍamma
+    // on the first letter is maʿrūf and a kasra is majhūl" is true of قُلْتُ and not of خِفْتُ, and the
+    // grid has no side for the bāb.
     /// Maʿrūf and majhūl mixed up on a māḍī, either way round: the cell for each
     /// form and verb type. The two lafīf types have no engine, so no words, and
     /// their cells are none.

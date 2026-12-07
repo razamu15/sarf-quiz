@@ -33,17 +33,20 @@ struct GenderTipsTests {
         #expect(try cards.tip(card, .gender, picking: [.grammaticalGender(.masculine)]) == .genderFeminineInMudari)
     }
 
-    /// يَدْعُونَ is هُمْ and هُنَّ; masculine alone gets the tip that they are
-    /// written the same.
+    /// يَدْعُونَ is هُمْ and هُنَّ; either gender alone gets the tip that they are
+    /// written the same, whichever of the two the card drew.
     @Test func yaduna() throws {
-        let card = try cards.card("دعو", .i, .mudari, .raf, .p3mp)
-        #expect(cards.word(of: card) == "يَدْعُونَ")
-        #expect(try cards.tip(card, .gender, picking: [.grammaticalGender(.masculine)]) == .doerSameHumHunna)
+        for slot in [PronounSlot.p3mp, .p3fp] {
+            let card = try cards.card("دعو", .i, .mudari, .raf, slot)
+            #expect(cards.word(of: card) == "يَدْعُونَ")
+            #expect(try cards.tip(card, .gender, picking: [.grammaticalGender(.masculine)]) == .doerSameHumHunna)
+            #expect(try cards.tip(card, .gender, picking: [.grammaticalGender(.feminine)]) == .doerSameHumHunna)
+        }
     }
 
-    /// كَتَبْتُ carries no sign of gender: one gender alone gets no tip.
-    @Test func katabtuGetsNoTip() throws {
+    /// كَتَبْتُ carries no sign of gender: one gender alone gets the tip that both are right.
+    @Test func katabtuIsBoth() throws {
         let card = try cards.card("كتب", .i, .madi, nil, .p1s)
-        #expect(try cards.tip(card, .gender, picking: [.grammaticalGender(.masculine)]) == nil)
+        #expect(try cards.tip(card, .gender, picking: [.grammaticalGender(.masculine)]) == .genderFirstPersonIsBoth)
     }
 }

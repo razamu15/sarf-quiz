@@ -69,13 +69,6 @@ struct TipMistake {
         keys.wanted.contains(key)
     }
 
-    /// The key was picked and was not right: هُوَ picked on تَنْصُرُ's doer row.
-    ///
-    /// Used by: DoerTips, which keeps its written-the-same tip for a row with nothing wrong picked.
-    func pickedWrongly(_ key: OptionKey) -> Bool {
-        keys.picked.contains(key) && !keys.wanted.contains(key)
-    }
-
     /// More than one key was right on this word: تَنْصُرُ is هِيَ and أَنْتَ.
     var severalRight: Bool {
         keys.wanted.count > 1

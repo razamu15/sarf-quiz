@@ -12,14 +12,21 @@ struct DoerTipsTests {
         cards = try DoerTipCards()
     }
 
-    /// تَكْتُبُ is هِيَ and أَنْتَ. هِيَ alone gets the written-the-same tip; a
-    /// wrong pronoun gets the sign of هِيَ, the first right pronoun left out.
+    /// تَكْتُبُ is هِيَ and أَنْتَ. هِيَ alone gets the written-the-same tip, and
+    /// so does a wrong pronoun.
     @Test func taktubu() throws {
         let card = try cards.card("كتب", .i, .mudari, .raf, .p3fs)
         #expect(cards.word(of: card) == "تَكْتُبُ")
         #expect(try cards.rightKeys(of: card, .doer) == [.pronounSlot(.p3fs), .pronounSlot(.p2ms)])
         #expect(try cards.tip(card, .doer, picking: [.pronounSlot(.p3fs)]) == .doerSameHiyaAnta)
-        #expect(try cards.tip(card, .doer, picking: [try cards.wrongKey(of: card, .doer)]) == .doerMudariHiyaOrAnta)
+        #expect(try cards.tip(card, .doer, picking: [try cards.wrongKey(of: card, .doer)]) == .doerSameHiyaAnta)
+    }
+
+    /// لَنْ يَدْعُوَا with a wrong pronoun picked gets the nāqiṣ sign of هُمَا, which names the fatḥa.
+    @Test func aDefectiveDualGetsItsOwnSign() throws {
+        let card = try cards.card("دعو", .i, .mudari, .nasb, .p3md)
+        #expect(cards.word(of: card) == "يَدْعُوَا")
+        #expect(try cards.tip(card, .doer, picking: [try cards.wrongKey(of: card, .doer)]) == .doerMudariHumaDefective)
     }
 
     /// يَكْتُبَانِ with a wrong pronoun picked gets the sign of هُمَا.
@@ -55,13 +62,13 @@ struct DoerTipsTests {
     }
 
     /// تَرْمِينَ is أَنْتِ and أَنْتُنَّ. أَنْتِ alone gets the written-the-same
-    /// tip; a wrong pronoun gets the yāʾī sign of أَنْتِ, which names both.
+    /// tip, and so does a wrong pronoun.
     @Test func tarmina() throws {
         let card = try cards.card("رمي", .i, .mudari, .raf, .p2fs)
         #expect(cards.word(of: card) == "تَرْمِينَ")
         #expect(try cards.rightKeys(of: card, .doer) == [.pronounSlot(.p2fs), .pronounSlot(.p2fp)])
         #expect(try cards.tip(card, .doer, picking: [.pronounSlot(.p2fs)]) == .doerSameAntiAntunnaInYai)
-        #expect(try cards.tip(card, .doer, picking: [try cards.wrongKey(of: card, .doer)]) == .doerMudariAntiDefectiveYai)
+        #expect(try cards.tip(card, .doer, picking: [try cards.wrongKey(of: card, .doer)]) == .doerSameAntiAntunnaInYai)
     }
 
     /// تَدْعُونَ is أَنْتُمْ and أَنْتُنَّ, and تَدْعِينَ is أَنْتِ alone.
@@ -70,7 +77,7 @@ struct DoerTipsTests {
         #expect(cards.word(of: taduna) == "تَدْعُونَ")
         #expect(try cards.rightKeys(of: taduna, .doer) == [.pronounSlot(.p2mp), .pronounSlot(.p2fp)])
         #expect(try cards.tip(taduna, .doer, picking: [.pronounSlot(.p2fp)]) == .doerSameAntumAntunna)
-        #expect(try cards.tip(taduna, .doer, picking: [try cards.wrongKey(of: taduna, .doer)]) == .doerMudariAntum)
+        #expect(try cards.tip(taduna, .doer, picking: [try cards.wrongKey(of: taduna, .doer)]) == .doerSameAntumAntunna)
         let tadina = try cards.card("دعو", .i, .mudari, .raf, .p2fs)
         #expect(cards.word(of: tadina) == "تَدْعِينَ")
         #expect(try cards.rightKeys(of: tadina, .doer) == [.pronounSlot(.p2fs)])

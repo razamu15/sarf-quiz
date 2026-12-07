@@ -5,6 +5,8 @@ import SarfCore
 // CHOICE: a dictionary written out in full, not a switch, so the grid reads as the
 // table it is; a missing cell compiles, and the cell check fails on it.
 extension DerivedKindTips {
+    // FUTURE FIX, a Form I maṣdar tip for ajwaf and nāqiṣ: their four cells are none until a
+    // sentence true of their maṣdars is written.
     /// The maṣdar and either participle mixed up, either way round: the cell for
     /// each form and verb type. A cell no word of the lexicon reaches is none.
     ///
@@ -20,10 +22,10 @@ extension DerivedKindTips {
             .mudaaf:       .tip(.derivedKindFormIMasdar),
             .mithalWaw:    .tip(.derivedKindFormIMasdar),
             .mithalYa:     .tip(.derivedKindFormIMasdar),
-            .ajwafWaw:     .tip(.derivedKindFormIMasdar),
-            .ajwafYa:      .tip(.derivedKindFormIMasdar),
-            .naqisWaw:     .tip(.derivedKindFormIMasdar),
-            .naqisYa:      .tip(.derivedKindFormIMasdar),
+            .ajwafWaw:     .noTip,
+            .ajwafYa:      .noTip,
+            .naqisWaw:     .noTip,
+            .naqisYa:      .noTip,
             .lafifMafruq:  .noTip,
             .lafifMaqrun:  .noTip,
         ],

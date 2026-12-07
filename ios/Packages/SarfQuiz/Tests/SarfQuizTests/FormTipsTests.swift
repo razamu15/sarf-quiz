@@ -73,9 +73,9 @@ struct FormTipsTests {
         #expect(try formTip(try card("كتب", .x, .amr, .malum, nil, .p2ms), picked: .viii) == .formX)
     }
 
-    /// اُكْتُبْ picked IV gets the amr's Form I tip, which says the helper alif is
+    /// اُكْتُبْ picked IV gets the amr's Form I tip, which says the hamzat al-waṣl is
     /// no added letter.
-    @Test func formIInTheAmrGetsTheHelperAlifTip() throws {
+    @Test func formIInTheAmrGetsTheHamzatAlWaslTip() throws {
         let uktub = try card("كتب", .i, .amr, .malum, nil, .p2ms)
         #expect(word(of: uktub) == "اُكْتُبْ")
         #expect(try formTip(uktub, picked: .iv) == .formIInAmr)

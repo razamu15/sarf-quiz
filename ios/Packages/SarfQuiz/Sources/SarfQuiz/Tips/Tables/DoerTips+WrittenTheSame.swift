@@ -25,7 +25,7 @@ extension Tip {
     /// تَرْمِينَ: every marfūʿ أَنْتِ of a defective verb whose root ends in ي.
     static let doerSameAntiAntunnaInYai = Tip(
         id: "doer-same-anti-antunna-yai",
-        english: "In a defective verb whose root ends in ي, the marfūʿ أَنْتِ and أَنْتُنَّ are written the same. "
+        english: "In a nāqiṣ verb whose root ends in ي, the marfūʿ أَنْتِ and أَنْتُنَّ are written the same. "
             + "Both are right.",
         arabicExample: "تَرْمِينَ")
 

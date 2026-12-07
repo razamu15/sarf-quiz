@@ -6,8 +6,8 @@ extension Tip {
     /// The māḍī and the muḍāriʿ mixed up in Forms I, II and III, which add nothing in front.
     static let tensePrefixInFront = Tip(
         id: "tense-prefix-in-front",
-        english: "In Forms I, II and III, one of أ ن ي ت in front of the root means a muḍāriʿ. "
-            + "A māḍī puts nothing there.",
+        english: "If there is one of the ʿalāmat al-muḍāriʿ أ ن ي ت in front of the root it means the verb is a "
+            + "muḍāriʿ.",
         arabicExample: "نَصَرَ · يَنْصُرُ")
 
     /// The māḍī and the muḍāriʿ mixed up in Form IV, whose māḍī opens on a hamza.
@@ -25,9 +25,9 @@ extension Tip {
         arabicExample: "تَعَلَّمَ · يَتَعَلَّمُ")
 
     /// The māḍī and the muḍāriʿ mixed up in Forms VII, VIII and X, whose māḍī opens on an alif.
-    static let tenseHelperAlif = Tip(
-        id: "tense-helper-alif",
-        english: "In Forms VII, VIII and X a māḍī opens on a helper alif. A muḍāriʿ has its prefix there instead.",
+    static let tenseHamzatAlWasl = Tip(
+        id: "tense-hamzat-al-wasl",
+        english: "In Forms VII, VIII and X a māḍī opens on a hamzat al-waṣl. A muḍāriʿ has its prefix there instead.",
         arabicExample: "اِنْكَسَرَ · يَنْكَسِرُ")
 
     /// The māḍī and the amr mixed up.
@@ -66,20 +66,29 @@ extension Tip {
     /// Both the māḍī and the amr right.
     static let tenseMadiAndAmrAlike = Tip(
         id: "tense-madi-and-amr-alike",
-        english: "These letters spell a māḍī and an amr alike, so either is right.",
-        arabicExample: "تَعَلَّمُوا")
+        english: "These letters spell a māḍī and an amr alike, so either is right. A muḍāriʿ would open on its "
+            + "prefix.",
+        arabicExample: "قُلْنَ · يَقُلْنَ")
+
+    /// A māḍī and an amr written alike in Forms V and VI, answered muḍāriʿ.
+    static let tenseMadiAndAmrAlikeInFormVOrVI = Tip(
+        id: "tense-madi-and-amr-alike-form-v-or-vi",
+        english: "These letters spell a māḍī and an amr alike, so either is right. The ت in front is the form's "
+            + "own, and a muḍāriʿ puts its prefix before it.",
+        arabicExample: "تَعَلَّمُوا · يَتَعَلَّمُونَ")
 
     /// Both the māḍī and the muḍāriʿ right.
     static let tenseMadiAndMudariAlike = Tip(
         id: "tense-madi-and-mudari-alike",
-        english: "These letters spell a māḍī and a muḍāriʿ alike, so either is right.",
-        arabicExample: "أُكْتِبَ")
+        english: "These letters spell a māḍī and a muḍāriʿ alike, so either is right. A Form IV amr opens on أَ "
+            + "with a fatḥa.",
+        arabicExample: "أُكْتِبَ · أَكْتِبْ")
 }
 
 /// The Tense row's lookup: the words two tenses spell, then the grid for the
 /// two tenses mixed up, keyed on the word's form.
 ///
-///     تَعَلَّمُوا, past and command both right, present picked    tenseMadiAndAmrAlike
+///     تَعَلَّمُوا, past and command both right, present picked    madiAndAmrAlike[.v]
 ///     تَعَلَّمَ, present picked                                     madiAndMudariMixedUp[.v]
 ///     اُكْتُبْ, past picked                                          madiAndAmrMixedUp[.i]
 ///
@@ -97,8 +106,8 @@ enum TenseTips {
         let amr = OptionKey.tense(.amr)
         // The row takes one pick, so with two tenses right the third was picked: تَعَلَّمُوا said present.
         if mistake.severalRight {
-            if mistake.wasRight(madi) && mistake.wasRight(amr) { return .tip(.tenseMadiAndAmrAlike) }
-            if mistake.wasRight(madi) && mistake.wasRight(mudari) { return .tip(.tenseMadiAndMudariAlike) }
+            if mistake.wasRight(madi) && mistake.wasRight(amr) { return madiAndAmrAlike[mistake.wordSpec.form] }
+            if mistake.wasRight(madi) && mistake.wasRight(mudari) { return madiAndMudariAlike[mistake.wordSpec.form] }
             // No word the engine writes is a muḍāriʿ and an amr alike.
             return .noTip
         }

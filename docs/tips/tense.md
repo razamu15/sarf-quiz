@@ -1,8 +1,8 @@
 # Tense tips
 
 The tip each word of the lexicon gets when its Tense row is missed, read from the grids in
-`Tips/Tables/TenseTips*.swift` and the engine. A word another tense also spells gets the tip for
-its two tenses. Every other word is counted once under each grid that pairs its tense with another,
+`Tips/Tables/TenseTips*.swift` and the engine. A word another tense also spells reads the grid for
+its two tenses, keyed on its form. Every other word is counted once under each grid that pairs its tense with another,
 keyed on its form, so a tip's word count counts a word once for each grid it lands in. Written by
 `TenseTipGridTests`; rewrite it with `AWZAN_WRITE_TIPS=1 swift test --filter TenseTipGridTests`.
 
@@ -10,11 +10,23 @@ keyed on its form, so a tip's word count counts a word once for each grid it lan
 
 ### tense-madi-and-amr-alike
 
-> These letters spell a māḍī and an amr alike, so either is right.
+> These letters spell a māḍī and an amr alike, so either is right. A muḍāriʿ would open on its prefix.
 
-Example: تَعَلَّمُوا
+Example: قُلْنَ · يَقُلْنَ
 
-Words: 1139
+Words: 314
+
+- مدد · Form I · māḍī majhūl · 3ms: مُدَّ
+- مدد · Form I · amr · 2ms: مُدَّ
+- مدد · Form VIII · māḍī maʿrūf · 3ms: اِمْتَدَّ
+
+### tense-madi-and-amr-alike-form-v-or-vi
+
+> These letters spell a māḍī and an amr alike, so either is right. The ت in front is the form's own, and a muḍāriʿ puts its prefix before it.
+
+Example: تَعَلَّمُوا · يَتَعَلَّمُونَ
+
+Words: 825
 
 - كتب · Form VI · māḍī maʿrūf · 3md: تَكَاتَبَا
 - كتب · Form VI · amr · 2md: تَكَاتَبَا
@@ -22,9 +34,9 @@ Words: 1139
 
 ### tense-madi-and-mudari-alike
 
-> These letters spell a māḍī and a muḍāriʿ alike, so either is right.
+> These letters spell a māḍī and a muḍāriʿ alike, so either is right. A Form IV amr opens on أَ with a fatḥa.
 
-Example: أُكْتِبَ
+Example: أُكْتِبَ · أَكْتِبْ
 
 Words: 161
 
@@ -34,7 +46,7 @@ Words: 161
 
 ### tense-prefix-in-front
 
-> In Forms I, II and III, one of أ ن ي ت in front of the root means a muḍāriʿ. A māḍī puts nothing there.
+> If there is one of the ʿalāmat al-muḍāriʿ أ ن ي ت in front of the root it means the verb is a muḍāriʿ.
 
 Example: نَصَرَ · يَنْصُرُ
 
@@ -68,9 +80,9 @@ Words: 7374
 - كتب · Form VI · muḍāriʿ maʿrūf marfūʿ · 3ms: يَتَكَاتَبُ
 - خرج · Form V · māḍī maʿrūf · 3ms: تَخَرَّجَ
 
-### tense-helper-alif
+### tense-hamzat-al-wasl
 
-> In Forms VII, VIII and X a māḍī opens on a helper alif. A muḍāriʿ has its prefix there instead.
+> In Forms VII, VIII and X a māḍī opens on a hamzat al-waṣl. A muḍāriʿ has its prefix there instead.
 
 Example: اِنْكَسَرَ · يَنْكَسِرُ
 
@@ -147,6 +159,16 @@ Words: 6027
 
 ## Cells written as none that no word reaches
 
+- two tenses: māḍī and amr · Form IX
+- two tenses: māḍī and muḍāriʿ · Form I
+- two tenses: māḍī and muḍāriʿ · Form II
+- two tenses: māḍī and muḍāriʿ · Form III
+- two tenses: māḍī and muḍāriʿ · Form V
+- two tenses: māḍī and muḍāriʿ · Form VI
+- two tenses: māḍī and muḍāriʿ · Form VII
+- two tenses: māḍī and muḍāriʿ · Form VIII
+- two tenses: māḍī and muḍāriʿ · Form IX
+- two tenses: māḍī and muḍāriʿ · Form X
 - māḍī and muḍāriʿ mixed up · Form IX
 - māḍī and amr mixed up · Form IX
 - muḍāriʿ and amr mixed up · Form IX

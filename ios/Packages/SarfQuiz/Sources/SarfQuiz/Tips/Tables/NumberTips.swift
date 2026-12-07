@@ -27,6 +27,12 @@ extension Tip {
         english: "A muḍāriʿ with no ending is singular, and so is one ending in ـينَ, or ـي once the nūn drops.",
         arabicExample: "تَكْتُبُ · تَكْتُبِينَ")
 
+    /// أَنْتِ and أَنْتُنَّ written the same, in some nāqiṣ muḍāriʿ words: تَرْمِينَ, تُدْعَيْنَ.
+    static let numberAntiAntunnaIsBoth = Tip(
+        id: "number-anti-antunna-both",
+        english: "Here أَنْتِ and أَنْتُنَّ are written the same, so singular and plural are both right.",
+        arabicExample: "تَرْمِينَ")
+
     /// Dual, in the muḍāriʿ.
     static let numberDualInMudari = Tip(
         id: "number-dual-mudari",
@@ -58,11 +64,12 @@ extension Tip {
         arabicExample: "اُكْتُبُوا · اُكْتُبْنَ")
 }
 
-/// The Number row's lookup: the two-tense tip, then the endings of the number it
-/// was, for the word's tense. The endings are the same for every verb type.
+/// The Number row's lookup: the two-tense tip, then the tip for a word two
+/// numbers are right on, then the endings of the one number it was, for the
+/// word's tense. The endings are the same for every verb type.
 ///
 ///     كَتَبَا, singular picked          itWas[.dual][.madi]
-///     تَرْمِينَ, plural picked alone    itWas[.singular][.mudari]
+///     تَرْمِينَ, plural picked alone    numberAntiAntunnaIsBoth
 ///
 /// Used by: Tip.cell(for:); the cell check (itWasCell).
 enum NumberTips {
@@ -73,11 +80,11 @@ enum NumberTips {
     static func cell(for mistake: TipMistake) -> TipCell? {
         // A row that spans two tenses gets its own tip and no other.
         if mistake.spellsAnotherTenseToo { return .tip(.doerTwoTenses) }
-        let rightNumbers = GrammaticalNumber.allCases.filter { mistake.wasRight(.grammaticalNumber($0)) }
-        // CHOICE: the endings shown are the first right number, in chip order, that
-        // was left out, or the first right one when none was.
-        let leftOutNumbers = rightNumbers.filter { mistake.leftOut(.grammaticalNumber($0)) }
-        guard let itWas = leftOutNumbers.first ?? rightNumbers.first else {
+        // Within one tense only أَنْتِ and أَنْتُنَّ share a spelling across two numbers: تَرْمِينَ.
+        if mistake.wasRight(.grammaticalNumber(.singular)) && mistake.wasRight(.grammaticalNumber(.plural)) {
+            return .tip(.numberAntiAntunnaIsBoth)
+        }
+        guard let itWas = GrammaticalNumber.allCases.first(where: { mistake.wasRight(.grammaticalNumber($0)) }) else {
             preconditionFailure("the Number row of \(mistake.wordSpec.rootKey) has no right number")
         }
         return itWasCell(itWas, on: mistake.wordSpec)

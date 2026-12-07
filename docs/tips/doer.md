@@ -2,9 +2,10 @@
 
 The tip each word of the lexicon gets when its doer row is missed, read from the tables in
 `Tips/Tables/DoerTips*.swift` and the engine, on a card holding every chart. A word another tense
-also spells gets the two-tense tip. Otherwise each word lands once with a wrong pronoun picked, on
-the grid cell of its first right pronoun, and once more, where several pronouns are right, with only
-some of them picked, on the written-the-same cell. Samples list the pronouns marked right. Written by
+also spells gets the two-tense tip. Otherwise each word lands on the grid cell of its own pronoun,
+which the doer row shows when that pronoun alone is right and Pick the verb from its meaning reads
+for a wrong doer, and once more, where several pronouns are right, on the written-the-same cell the
+doer row then shows. Samples list the pronouns marked right. Written by
 `DoerTipGridTests`; rewrite it with `AWZAN_WRITE_TIPS=1 swift test --filter DoerTipGridTests`.
 
 ## Tips
@@ -59,7 +60,7 @@ Words: 2658
 
 ### doer-same-anti-antunna-yai
 
-> In a defective verb whose root ends in ي, the marfūʿ أَنْتِ and أَنْتُنَّ are written the same. Both are right.
+> In a nāqiṣ verb whose root ends in ي, the marfūʿ أَنْتِ and أَنْتُنَّ are written the same. Both are right.
 
 Example: تَرْمِينَ
 
@@ -119,7 +120,7 @@ Words: 618
 
 ### doer-madi-huwa-defective
 
-> In a defective verb, هُوَ has no ending. The ا, ى or ي on the end stands for the root's last letter.
+> In a nāqiṣ verb, هُوَ has no ending. The ا, ى or ي on the end stands for the root's last letter.
 
 Example: دَعَا · رَمَى
 
@@ -143,7 +144,7 @@ Words: 587
 
 ### doer-madi-huma-defective
 
-> In a defective verb, هُمَا has a و or ي before the ending ـَا.
+> In a nāqiṣ verb, هُمَا has a و or ي before the ending ـَا.
 
 Example: دَعَوَا · دَعَا
 
@@ -299,7 +300,7 @@ Words: 2139
 
 ### doer-mudari-huwa-defective
 
-> In a defective verb, the prefix يـ with no ending is هُوَ. A و, ي or ى on the end stands for the root's last letter.
+> In a nāqiṣ verb, the prefix يـ with no ending is هُوَ. A و, ي or ى on the end stands for the root's last letter.
 
 Example: يَدْعُو · يَرْمِي
 
@@ -315,11 +316,23 @@ Words: 600
 
 Example: يَكْتُبَانِ · لَنْ يَكْتُبَا
 
-Words: 2739
+Words: 2139
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3md: يَكْتُبَانِ, right 3md
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3md: يُكَتِّبَانِ, right 3md
 - كتب · Form III · muḍāriʿ maʿrūf marfūʿ · 3md: يُكَاتِبَانِ, right 3md
+
+### doer-mudari-huma-defective
+
+> In a nāqiṣ verb, the prefix يـ with a و or ي before the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The و or ي has a fatḥa.
+
+Example: لَنْ يَدْعُوَا · لَنْ يَدْعُوا
+
+Words: 600
+
+- دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3md: يَدْعُوَانِ, right 3md
+- دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 3md: يَتَدَاعَيَانِ, right 3md
+- دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 3md: يَسْتَدْعِيَانِ, right 3md
 
 ### doer-mudari-hum
 
@@ -327,7 +340,7 @@ Words: 2739
 
 Example: يَكْتُبُونَ · لَنْ يَكْتُبُوا
 
-Words: 2751
+Words: 2739
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَكْتُبُونَ, right 3mp
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3mp: يُكَتِّبُونَ, right 3mp
@@ -347,7 +360,7 @@ Words: 4278
 
 ### doer-mudari-hiya-or-anta-defective
 
-> In a defective verb, the prefix تـ with no ending is هِيَ or أَنْتَ. A و, ي or ى on the end stands for the root's last letter.
+> In a nāqiṣ verb, the prefix تـ with no ending is هِيَ or أَنْتَ. A و, ي or ى on the end stands for the root's last letter.
 
 Example: تَدْعُو · تَرْمِي
 
@@ -363,11 +376,23 @@ Words: 1200
 
 Example: تَكْتُبَانِ · لَنْ تَكْتُبَا
 
-Words: 8217
+Words: 6417
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3fd: تَكْتُبَانِ, right 3fd 2md 2fd
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3fd: تُكَتِّبَانِ, right 3fd 2md 2fd
 - كتب · Form III · muḍāriʿ maʿrūf marfūʿ · 3fd: تُكَاتِبَانِ, right 3fd 2md 2fd
+
+### doer-mudari-huma-feminine-or-antuma-defective
+
+> In a nāqiṣ verb, the prefix تـ with a و or ي before the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The و or ي has a fatḥa.
+
+Example: لَنْ تَدْعُوَا · لَنْ تَدْعُوا
+
+Words: 1800
+
+- دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3fd: تَدْعُوَانِ, right 3fd 2md 2fd
+- دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 3fd: تَتَدَاعَيَانِ, right 3fd 2md 2fd
+- دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 3fd: تَسْتَدْعِيَانِ, right 3fd 2md 2fd
 
 ### doer-mudari-hunna
 
@@ -383,13 +408,13 @@ Words: 2139
 
 ### doer-mudari-hunna-defective
 
-> In a defective verb, هُنَّ is the prefix يـ, then the root's last letter as و or ي, then ـنَ.
+> In a nāqiṣ verb, هُنَّ is the prefix يـ, then the root's last letter as و or ي, then ـنَ.
 
 Example: يَدْعُونَ · يَرْمِينَ
 
-Words: 588
+Words: 600
 
-- دعو · Form I · muḍāriʿ maʿrūf manṣūb · 3fp: يَدْعُونَ, right 3fp
+- دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3fp: يَدْعُونَ, right 3mp 3fp
 - دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 3fp: يَتَدَاعَيْنَ, right 3fp
 - دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 3fp: يَسْتَدْعِينَ, right 3fp
 
@@ -399,7 +424,7 @@ Words: 588
 
 Example: تَكْتُبُونَ · لَنْ تَكْتُبُوا
 
-Words: 2751
+Words: 2739
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 2mp: تَكْتُبُونَ, right 2mp
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 2mp: تُكَتِّبُونَ, right 2mp
@@ -411,7 +436,7 @@ Words: 2751
 
 Example: تَكْتُبِينَ · لَنْ تَكْتُبِي
 
-Words: 2479
+Words: 2403
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 2fs: تَكْتُبِينَ, right 2fs
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 2fs: تُكَتِّبِينَ, right 2fs
@@ -419,11 +444,11 @@ Words: 2479
 
 ### doer-mudari-anti-defective-yai
 
-> In a defective verb whose root ends in ي, the marfūʿ أَنْتِ and أَنْتُنَّ are both the prefix تـ with ـينَ. Once the nūn drops, ـي alone is أَنْتِ.
+> In a nāqiṣ verb whose root ends in ي, the marfūʿ أَنْتِ and أَنْتُنَّ are both the prefix تـ with ـينَ. Once the nūn drops, ـي alone is أَنْتِ.
 
 Example: تَرْمِينَ · لَنْ تَرْمِي
 
-Words: 448
+Words: 336
 
 - رمي · Form I · muḍāriʿ maʿrūf marfūʿ · 2fs: تَرْمِينَ, right 2fs 2fp
 - رمي · Form VI · muḍāriʿ maʿrūf marfūʿ · 2fs: تَتَرَامَيْنَ, right 2fs 2fp
@@ -443,27 +468,27 @@ Words: 2139
 
 ### doer-mudari-antunna-defective
 
-> In a defective verb, أَنْتُنَّ is the prefix تـ, then the root's last letter as و or ي, then ـنَ.
+> In a nāqiṣ verb, أَنْتُنَّ is the prefix تـ, then the root's last letter as و or ي, then ـنَ.
 
 Example: تَدْعُونَ · تُدْعَيْنَ
 
-Words: 176
+Words: 264
 
-- دعو · Form I · muḍāriʿ maʿrūf manṣūb · 2fp: تَدْعُونَ, right 2fp
-- دعو · Form VI · muḍāriʿ maʿrūf manṣūb · 2fp: تَتَدَاعَيْنَ, right 2fp
-- دعو · Form X · muḍāriʿ maʿrūf manṣūb · 2fp: تَسْتَدْعِينَ, right 2fp
+- دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 2fp: تَدْعُونَ, right 2mp 2fp
+- دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 2fp: تَتَدَاعَيْنَ, right 2fs 2fp
+- دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 2fp: تَسْتَدْعِينَ, right 2fs 2fp
 
 ### doer-mudari-antunna-defective-yai
 
-> In a defective verb whose root ends in ي, أَنْتُنَّ is the prefix تـ, the root's ي, then ـنَ. The marfūʿ أَنْتِ is written the same.
+> In a nāqiṣ verb whose root ends in ي, أَنْتُنَّ is the prefix تـ, the root's ي, then ـنَ. The marfūʿ أَنْتِ is written the same.
 
 Example: تَرْمِينَ
 
-Words: 224
+Words: 336
 
-- رمي · Form I · muḍāriʿ maʿrūf manṣūb · 2fp: تَرْمِينَ, right 2fp
-- رمي · Form VI · muḍāriʿ maʿrūf manṣūb · 2fp: تَتَرَامَيْنَ, right 2fp
-- رمي · Form VIII · muḍāriʿ maʿrūf manṣūb · 2fp: تَرْتَمِينَ, right 2fp
+- رمي · Form I · muḍāriʿ maʿrūf marfūʿ · 2fp: تَرْمِينَ, right 2fs 2fp
+- رمي · Form VI · muḍāriʿ maʿrūf marfūʿ · 2fp: تَتَرَامَيْنَ, right 2fs 2fp
+- رمي · Form VIII · muḍāriʿ maʿrūf marfūʿ · 2fp: تَرْتَمِينَ, right 2fs 2fp
 
 ### doer-mudari-ana
 
@@ -519,11 +544,23 @@ Words: 539
 
 Example: اُكْتُبَا
 
-Words: 832
+Words: 636
 
 - كتب · Form I · amr · 2md: اُكْتُبَا, right 2md 2fd
 - كتب · Form II · amr · 2md: كَتِّبَا, right 2md 2fd
 - كتب · Form III · amr · 2md: كَاتِبَا, right 2md 2fd
+
+### doer-amr-antuma-defective
+
+> In a nāqiṣ verb, أَنْتُمَا has a و or ي with a fatḥa before the ending ـَا.
+
+Example: اُدْعُوَا · اُدْعُوا
+
+Words: 196
+
+- دعو · Form I · amr · 2md: اُدْعُوَا, right 2md 2fd
+- دعو · Form X · amr · 2md: اِسْتَدْعِيَا, right 2md 2fd
+- بهو · Form III · amr · 2md: بَاهِيَا, right 2md 2fd
 
 ### doer-amr-antum
 
@@ -563,7 +600,7 @@ Words: 333
 
 ### doer-amr-antunna-defective
 
-> In a defective verb, أَنْتُنَّ ends in the root's last letter as و or ي, then ـنَ.
+> In a nāqiṣ verb, أَنْتُنَّ ends in the root's last letter as و or ي, then ـنَ.
 
 Example: اُدْعُونَ · اِرْمِينَ
 

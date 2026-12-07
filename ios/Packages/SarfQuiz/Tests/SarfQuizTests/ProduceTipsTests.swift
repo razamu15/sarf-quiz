@@ -29,9 +29,9 @@ struct ProduceTipsTests {
         #expect(try tip("رمي", .i, .mudari, .malum, .jazm, .p3ms, typed: "يَرْمِي") == .produceJazmNaqisDrops)
     }
 
-    /// كَتَبْتُمْ for كَتَبْتُمَا gets no tip: no māḍī tip names the dual's ending.
-    @Test func aMadiDualEndingGetsNoTip() throws {
-        #expect(try tip("كتب", .i, .madi, .malum, nil, .p2md, typed: "كَتَبْتُمْ") == nil)
+    /// كَتَبْتُمْ for كَتَبْتُمَا gets the doer row's tip for أَنْتُمَا, which names its ending.
+    @Test func aMadiDualEndingGetsTheDoerTip() throws {
+        #expect(try tip("كتب", .i, .madi, .malum, nil, .p2md, typed: "كَتَبْتُمْ") == .doerMadiAntuma)
     }
 
     // MARK: Other vowels before the end

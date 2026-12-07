@@ -31,6 +31,20 @@ struct TipGridTests {
         #expect(TipGridReport.holes(in: sample, lookUp: { _ in .noTip }).isEmpty)
     }
 
+    /// No two tips share an id, across every row's report and the four tips of Pick the verb from its meaning.
+    @Test func noTwoTipsShareAnId() {
+        let listed: [[Tip]] = [
+            VoiceTipReport.tips, FormTipReport.tips, TenseTipReport.tips, IrabTipReport.tips, DoerTipReport.tips,
+            GenderTipReport.tips, PersonTipReport.tips, NumberTipReport.tips, DerivedKindTipReport.tips,
+            DerivedFormTipReport.tips, ProduceTipReport.tips,
+            [.fromMeaningWillNotIsLan, .fromMeaningDidNotIsLam, .fromMeaningPastOrPresent, .fromMeaningCommandIsAmr],
+        ]
+        // A tip two rows share is one tip: doerTwoTenses is listed by Doer, Gender and Person.
+        let tips = Set(listed.flatMap { $0 })
+        let shared = Dictionary(grouping: tips, by: \.id).filter { $0.value.count > 1 }.keys.sorted()
+        #expect(shared.isEmpty, "more than one tip has the id \(shared)")
+    }
+
     /// Every tip the Voice grids give is one the report lists.
     @Test func theVoiceReportListsEveryTipItsWordsGet() {
         let given = Set(VoiceTipReport.landings(of: words, using: conjugation).compactMap(\.tip))

@@ -138,10 +138,12 @@ struct ParseAxisRuleRowPropertyTests {
         #expect(twoTenses > 0)
     }
 
-    /// Iʿrāb: exactly every reading's state. Mabnī for a māḍī, an amr and nūn
-    /// al-niswa; a muʿrab word's own mood, and every other of the pool's that
-    /// spells it; and the state of each cell of another tense that writes it:
-    /// أُكْتِبَ, past هُوَ and present manṣūb أَنَا, is mabnī and manṣūb.
+    /// Iʿrāb: exactly every reading's state, for every pronoun of the drawn chart
+    /// spelt like the word. Mabnī for a māḍī, an amr and nūn al-niswa; a muʿrab
+    /// pronoun's own mood, and every other of the pool's that spells it; and the
+    /// state of each cell of another tense that writes it: أُكْتِبَ, past هُوَ and
+    /// present manṣūb أَنَا, is mabnī and manṣūb, and تَرْمِينَ, أَنْتِ and أَنْتُنَّ,
+    /// is marfūʿ and mabnī.
     @Test func theIrabRowsRightChipsAreEveryReadingsState() throws {
         var namedByAnotherTense = 0
         for draw in draws {
@@ -149,8 +151,10 @@ struct ParseAxisRuleRowPropertyTests {
             let mood = try row(.mood, of: draw.rows)
             #expect(mood.options.last?.key == .irabState(.mabni))
             var states = Set<OptionKey>()
-            let readings = [(shape: spec.shape, slot: draw.drawn.slot)]
-                + cellsOfAnotherTense(draw.drawn, in: draw.pool)
+            let ownChart = conjugation.fullTable(spec)
+            let otherTenses = cellsOfAnotherTense(draw.drawn, in: draw.pool)
+            let readings = spec.tense.slots.filter { ownChart?[$0] == draw.drawn.word }.map { (shape: spec.shape, slot: $0) }
+                + otherTenses
             for reading in readings {
                 if reading.shape.tense != .mudari || [.p3fp, .p2fp].contains(reading.slot) {
                     states.insert(.irabState(.mabni))
@@ -163,7 +167,7 @@ struct ParseAxisRuleRowPropertyTests {
                 }
             }
             #expect(Set(mood.correctKeys) == states, "\(draw.drawn.word)")
-            if readings.count > 1 && mood.correctKeys.count > 1 { namedByAnotherTense += 1 }
+            if !otherTenses.isEmpty && mood.correctKeys.count > 1 { namedByAnotherTense += 1 }
         }
         // أُكْتِبَ-shaped words, whose iʿrāb is named by another tense too, are among the draws.
         #expect(namedByAnotherTense > 0)

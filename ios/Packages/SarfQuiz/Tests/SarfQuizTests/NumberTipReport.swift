@@ -12,7 +12,7 @@ import SarfCore
 /// Used by: NumberTipGridTests.
 enum NumberTipReport {
     /// The row's tips, in the order the report lists them.
-    static let tips: [Tip] = [.numberSingularInMadi, .numberDualInMadi, .numberPluralInMadi, .numberSingularInMudari,
+    static let tips: [Tip] = [.numberAntiAntunnaIsBoth, .numberSingularInMadi, .numberDualInMadi, .numberPluralInMadi, .numberSingularInMudari,
         .numberDualInMudari, .numberPluralInMudari, .numberSingularInAmr, .numberDualInAmr, .numberPluralInAmr]
 
     /// The whole report.
@@ -26,8 +26,9 @@ enum NumberTipReport {
             about: [
                 "The tip each word of the lexicon gets when its Number row is missed, read from",
                 "`Tips/Tables/NumberTips.swift` and the engine, on a card holding every chart. A word another tense",
-                "also spells, whose row takes more than one value, gets the two-tense tip. Otherwise each word lands",
-                "once for each value its row marks right. Written by `NumberTipGridTests`; rewrite it with",
+                "also spells, whose row takes more than one value, gets the two-tense tip. A word that is singular",
+                "and plural at once gets the tip that says so. Otherwise each word lands on the cell of its one",
+                "number. Written by `NumberTipGridTests`; rewrite it with",
                 "`AWZAN_WRITE_TIPS=1 swift test --filter NumberTipGridTests`.",
             ],
             tips: tips,
@@ -39,8 +40,17 @@ enum NumberTipReport {
     ///
     /// Used by: text(of:); NumberTipGridTests.
     static func landings(of readings: [DoerReading]) -> [TipLanding] {
-        DoerReading.landings(of: readings, values: { $0.number.grammaticalNumbers }, inOrder: GrammaticalNumber.allCases,
-                             valueName: \.rawValue, cell: NumberTips.itWasCell(_:on:))
+        readings.flatMap { reading -> [TipLanding] in
+            let right = Set(reading.rightSlots.flatMap { $0.number.grammaticalNumbers })
+            // أَنْتِ and أَنْتُنَّ written the same, in one tense: تَرْمِينَ.
+            if right.contains(.singular) && right.contains(.plural) && !reading.spelledInAnotherTense {
+                return [TipLanding(word: reading.word, cellName: "singular and plural both right", tip: .numberAntiAntunnaIsBoth,
+                                   shown: "\(reading.name): \(reading.word.spelling)")]
+            }
+            return DoerReading.landings(of: [reading], values: { $0.number.grammaticalNumbers },
+                                        inOrder: GrammaticalNumber.allCases, valueName: \.rawValue,
+                                        cell: NumberTips.itWasCell(_:on:))
+        }
     }
 
     /// Every cell of the grid, or pronoun of a split cell, that gives no tip.

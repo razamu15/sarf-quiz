@@ -25,9 +25,9 @@ extension Tip {
         arabicExample: "اُكْتُبْ")
 }
 
-// CHOICE: the particle is checked first, then the tense, then the voice. A
-// voice picked wrongly reads the Voice row's grid, which names the vowels that
-// tell the two voices apart in the word wanted.
+// CHOICE: the particle is checked first, then the tense, the voice, the doer
+// and the form. A voice, doer or form picked wrongly reads that row's own grid,
+// which names the sign of the word wanted.
 /// The Pick the verb from its meaning row's lookup: what the word picked
 /// differs in from the word wanted picks the cell.
 ///
@@ -35,18 +35,19 @@ extension Tip {
 ///     يَكْتُبُ picked for 'he wrote'                   fromMeaningPastOrPresent
 ///     كُتِبَ picked for 'he wrote'                     VoiceTips: mixedUpInMadi[.i][.salim]
 ///     لَنْ يَكْتُبَ picked for 'he writes'             fromMeaningWillNotIsLan
-///     كَتَبَتْ picked for 'he wrote'                   none
+///     كَتَبَتْ picked for 'he wrote'                   DoerTips: itWasInMadi[.p3ms][.salim]
+///     كَاتَبَ picked for 'he wrote'                    FormTips: wrongFormInMadi[.i][.salim]
 ///
 /// Used by: Tip.cell(for:).
 enum FromMeaningTips {
-    /// The cell a wrong word lands on. Nil when the Voice grid has no cell for
-    /// the word wanted: a hole.
+    /// The cell a wrong word lands on. Nil when the grid it reads has no cell
+    /// for the word wanted: a hole.
     ///
     /// Used by: Tip.cell(for:).
     static func cell(for mistake: TipMistake) -> TipCell? {
         let wanted = mistake.wordSpec
         let picked = mistake.pickedWordSpec
-        guard let wantedShape = wanted.shape, let pickedShape = picked.shape else {
+        guard let wantedShape = wanted.shape, let pickedShape = picked.shape, let wantedSlot = wanted.slot else {
             preconditionFailure("Pick the verb from its meaning offers chart words, and \(wanted.rootKey)'s options were not")
         }
         // 'Will not' answered without لَنْ.
@@ -62,7 +63,11 @@ enum FromMeaningTips {
             return .tip(.fromMeaningPastOrPresent)
         }
         if wantedShape.voice != pickedShape.voice { return VoiceTips.mixedUpCell(on: wanted) }
-        // Another doer or another form: no tip is worded for it.
+        // Another doer: كَتَبَتْ picked for 'he wrote'.
+        if wanted.slot != picked.slot { return DoerTips.itWasCell(wantedSlot, on: wanted) }
+        // Another form: كَاتَبَ picked for 'he wrote'.
+        if wanted.form != picked.form { return FormTips.wrongFormCell(on: wanted) }
+        // A word that differs in none of these: no tip is worded for it.
         return .noTip
     }
 }

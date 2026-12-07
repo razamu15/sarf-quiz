@@ -28,6 +28,13 @@ extension Tip {
             + "Any other muḍāriʿ is marfūʿ, manṣūb or majzūm.",
         arabicExample: "يَكْتُبْنَ · يَكْتُبُ")
 
+    /// A marfūʿ pronoun and a pronoun of nūn al-niswa written the same, one state left out or a wrong one picked.
+    static let irabMarfuAndMabniAlike = Tip(
+        id: "irab-marfu-and-mabni-alike",
+        english: "Here the nūn can be the marfūʿ ending or the nūn of هُنَّ and أَنْتُنَّ, so marfūʿ and mabnī are "
+            + "both right.",
+        arabicExample: "يَدْعُونَ · تَرْمِينَ")
+
     /// Marfūʿ and manṣūb mixed up where the last letter shows its vowel.
     static let irabDammaOrFatha = Tip(
         id: "irab-damma-or-fatha",
@@ -61,36 +68,37 @@ extension Tip {
     /// Majzūm mixed up with another state in a defective verb.
     static let irabNaqisJazmDrops = Tip(
         id: "irab-naqis-jazm-drops",
-        english: "In a defective verb, a dropped last letter means majzūm.",
+        english: "In a nāqiṣ verb, a dropped last letter means majzūm.",
         arabicExample: "يَدْعُو · لَمْ يَدْعُ")
 
     /// Marfūʿ and manṣūb mixed up in a defective verb ending in wāw or yāʾ.
     static let irabNaqisFatha = Tip(
         id: "irab-naqis-fatha",
-        english: "In a defective verb, a fatḥa on the last wāw or yāʾ means manṣūb. With no vowel on it, the word "
+        english: "In a nāqiṣ verb, a fatḥa on the last wāw or yāʾ means manṣūb. With no vowel on it, the word "
             + "is marfūʿ.",
         arabicExample: "يَرْمِي · لَنْ يَرْمِيَ")
 
     /// Marfūʿ and manṣūb both right in a defective verb ending in alif.
     static let irabNaqisAlif = Tip(
         id: "irab-naqis-alif",
-        english: "In a defective verb ending in alif, the alif takes no fatḥa, so marfūʿ and manṣūb are written "
+        english: "In a nāqiṣ verb ending in alif, the alif takes no fatḥa, so marfūʿ and manṣūb are written "
             + "the same. Both are right.",
         arabicExample: "يَنْسَى · لَنْ يَنْسَى")
 
     /// Majzūm mixed up, or left out, in a doubled verb.
     static let irabDoubledJazm = Tip(
         id: "irab-doubled-jazm",
-        english: "In a doubled verb whose last letter has a shadda, majzūm takes a fatḥa, as manṣūb does. "
+        english: "In a muḍāʿaf verb whose last letter has a shadda, majzūm takes a fatḥa, as manṣūb does. "
             + "Without the shadda it takes a sukūn.",
         arabicExample: "لَمْ يَمُدَّ · لَمْ يُمَدِّدْ")
 }
 
-/// The Iʿrāb row's lookup: the two-tense tip, then the cells for a mabnī word,
-/// then the grids for a muḍāriʿ that takes iʿrāb, keyed on its pronoun and verb
-/// type.
+/// The Iʿrāb row's lookup: the two-tense tip, the tip for a word that is marfūʿ
+/// and mabnī at once, then the cells for a mabnī word, then the grids for a
+/// muḍāriʿ that takes iʿrāb, keyed on its pronoun and verb type.
 ///
 ///     أُكْتِبَ, manṣūb picked             irabTwoTenses
+///     تَرْمِينَ, marfūʿ alone picked       irabMarfuAndMabniAlike
 ///     نَصَرَ, majzūm picked               irabPastAndCommandMabni
 ///     يَكْتُبُ, mabnī picked              mabniSaidForAState[.p3ms][.salim]
 ///     يَكْتُبُوا, marfūʿ picked            marfuAndMansubMixedUp[.p3mp][.salim]
@@ -114,6 +122,8 @@ enum IrabTips {
         let word = mistake.wordSpec
         // A row that spans two tenses gets its own tip and no other: أُكْتِبَ.
         if mistake.spellsAnotherTenseToo { return .tip(.irabTwoTenses) }
+        // One spelling for a marfūʿ pronoun and one of nūn al-niswa: تَرْمِينَ is أَنْتِ and أَنْتُنَّ.
+        if mistake.wasRight(mabni) && mistake.wasRight(raf) { return .tip(.irabMarfuAndMabniAlike) }
         // The word is mabnī and was answered otherwise: نَصَرَ said majzūm, يَكْتُبْنَ said marfūʿ.
         if mistake.leftOut(mabni) || mistake.said(raf, for: mabni) || mistake.said(nasb, for: mabni)
             || mistake.said(jazm, for: mabni) {

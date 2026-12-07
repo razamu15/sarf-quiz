@@ -12,7 +12,7 @@ extension Tip {
 
     static let produceRafNaqisBare = Tip(
         id: "produce-raf-naqis-bare",
-        english: "In a defective verb the marfūʿ ends in a bare wāw, yāʾ or alif, with no vowel on it.",
+        english: "In a nāqiṣ verb the marfūʿ ends in a bare wāw, yāʾ or alif, with no vowel on it.",
         arabicExample: "يَدْعُو · يَرْمِي · يَنْسَى")
 
     static let produceNunKept = Tip(
@@ -32,7 +32,7 @@ extension Tip {
 
     static let produceNasbNaqis = Tip(
         id: "produce-nasb-naqis",
-        english: "In a defective verb, manṣūb puts a fatḥa on a last wāw or yāʾ. A last alif takes none.",
+        english: "In a nāqiṣ verb, manṣūb puts a fatḥa on a last wāw or yāʾ. A last alif takes none.",
         arabicExample: "لَنْ يَرْمِيَ · لَنْ يَنْسَى")
 
     static let produceNunDropped = Tip(
@@ -48,18 +48,18 @@ extension Tip {
 
     static let produceJazmHollow = Tip(
         id: "produce-jazm-hollow",
-        english: "Majzūm puts a sukūn on the last letter. In a hollow verb, a long vowel before it drops.",
+        english: "Majzūm puts a sukūn on the last letter. In an ajwaf verb, a long vowel before it drops.",
         arabicExample: "يَقُولُ · لَمْ يَقُلْ")
 
     static let produceJazmDoubled = Tip(
         id: "produce-jazm-doubled",
-        english: "In a doubled verb whose last letter has a shadda, majzūm puts a fatḥa on it. "
+        english: "In a muḍāʿaf verb whose last letter has a shadda, majzūm puts a fatḥa on it. "
             + "Without the shadda it takes a sukūn.",
         arabicExample: "لَمْ يَمُدَّ · لَمْ يُمَدِّدْ")
 
     static let produceJazmNaqisDrops = Tip(
         id: "produce-jazm-naqis-drops",
-        english: "In a defective verb, majzūm drops the last wāw, yāʾ or alif.",
+        english: "In a nāqiṣ verb, majzūm drops the last wāw, yāʾ or alif.",
         arabicExample: "لَمْ يَدْعُ · لَمْ يَرْمِ · لَمْ يَنْسَ")
 
     static let produceMadiTa = Tip(

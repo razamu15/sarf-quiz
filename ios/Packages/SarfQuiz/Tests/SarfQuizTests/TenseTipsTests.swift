@@ -18,10 +18,18 @@ struct TenseTipsTests {
     // MARK: Two tenses right
 
     /// تَعَلَّمُوا is past هُمْ and command أَنْتُمْ; picking present gets the
-    /// past-and-command tip.
+    /// past-and-command tip of Forms V and VI, which names the form's own ت.
     @Test func aWordThePastAndCommandSpellGetsItsTip() throws {
         let card = try card("علم", .v, .madi, .malum, nil, .p3mp)
         #expect(word(of: card) == "تَعَلَّمُوا")
+        #expect(try tenseTip(card, picked: .mudari) == .tenseMadiAndAmrAlikeInFormVOrVI)
+    }
+
+    /// قُلْنَ is past هُنَّ and command أَنْتُنَّ; picking present gets the
+    /// past-and-command tip of the other forms.
+    @Test func aFormIWordThePastAndCommandSpellGetsItsTip() throws {
+        let card = try card("قول", .i, .madi, .malum, nil, .p3fp)
+        #expect(word(of: card) == "قُلْنَ")
         #expect(try tenseTip(card, picked: .mudari) == .tenseMadiAndAmrAlike)
     }
 
@@ -56,7 +64,7 @@ struct TenseTipsTests {
         #expect(try tenseTip(taallama, picked: .mudari) == .tenseFormVOrVITa)
         let inkasara = try card("كسر", .vii, .madi, .malum, nil, .p3ms)
         #expect(word(of: inkasara) == "اِنْكَسَرَ")
-        #expect(try tenseTip(inkasara, picked: .mudari) == .tenseHelperAlif)
+        #expect(try tenseTip(inkasara, picked: .mudari) == .tenseHamzatAlWasl)
     }
 
     // MARK: The past and the command

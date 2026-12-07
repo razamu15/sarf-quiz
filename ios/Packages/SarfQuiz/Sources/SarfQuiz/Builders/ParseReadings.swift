@@ -10,6 +10,7 @@ import SarfCore
 ///     تَنْصُرُ, gender m f · person 2nd 3rd · singular   →   the same two
 ///     يَكْتُبَا, iʿrāb manṣūb ✓ majzūm ✓      →   they two (m) will not write · they two (m) did not write
 ///     يَنْصُرْنَ from the manṣūb chart, mabnī ✓  →   they (f, 3+) help / will help · … will not help · … did not help
+///     تَرْمِينَ, drawn as أَنْتِ, marfūʿ ✓ mabnī ✓  →   you (f) throw / will throw · you (f, 3+) throw / will throw · … will not throw · … did not throw
 ///     تَكَاتَبُوا, tense past ✓ command ✓       →   they (m, 3+) wrote to one another · write to one another! (you (m, 3+))
 ///     أُكْتِبَ, drawn as present manṣūb أَنَا      →   I will not dictate to · he was dictated to
 ///
@@ -53,16 +54,22 @@ func parseReadings(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> [
                 case .nasb:  moods.append(.nasb)
                 case .jazm:  moods.append(.jazm)
                 case .mabni:
+                    let offered = Mood.allCases.filter { mood in
+                        row.options.contains { $0.key == .irabState(IrabState(mood)) }
+                    }
                     switch (spec.tense, drawn.slot.mudariEndingClass) {
-                    // A past or a command has no mood. Nor has another tense's reading of a muʿrab
-                    // present, which the loop below reads by its chart: أُكْتِبَ, manṣūb, is a past too.
-                    case (.madi, _), (.amr, _), (.mudari, .murab):
+                    // A past or a command has no mood.
+                    case (.madi, _), (.amr, _):
                         moods.append(nil)
+                    // The chip names another reading of a muʿrab present. Another tense's is read by
+                    // its chart in the loop below: أُكْتِبَ, manṣūb, is a past too. A nūn al-niswa
+                    // pronoun spelt like the word is read in each mood the row offers: تَرْمِينَ,
+                    // drawn as أَنْتِ, is أَنْتُنَّ too.
+                    case (.mudari, .murab):
+                        moods.append(nil)
+                        if slots.contains(where: { $0.mudariEndingClass == .mabni }) { moods.append(contentsOf: offered) }
                     // Nūn al-niswa spells every mood alike, so the chip names each the row offers.
                     case (.mudari, .mabni):
-                        let offered = Mood.allCases.filter { mood in
-                            row.options.contains { $0.key == .irabState(IrabState(mood)) }
-                        }
                         // CHOICE: the first mood the row offers leads, in case order: with naṣb
                         // and jazm alone, يَنْصُرْنَ reads "will not help" first.
                         // CHOICE: a row offering no mood stops, rather than read the drawn chart's.

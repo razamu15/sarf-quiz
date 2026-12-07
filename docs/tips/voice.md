@@ -34,7 +34,7 @@ Words: 302
 
 ### voice-before-the-last-letter
 
-> In Forms II, III and IV the prefix has a ḍamma in both voices. Look before the last letter: kasra is maʿrūf, fatḥa is majhūl.
+> In Forms II, III and IV the prefix has a ḍamma in both voices. Look at the ʿayn kalima: kasra is maʿrūf, fatḥa is majhūl.
 
 Example: يُكْتِبُ · يُكْتَبُ
 
@@ -58,7 +58,7 @@ Words: 21210
 
 ### voice-hollow-first-vowel
 
-> In a Form I hollow verb that keeps its long vowel, a kasra on the first letter means majhūl. A fatḥa means maʿrūf.
+> In a Form I ajwaf verb that keeps its long vowel, a kasra on the first letter means majhūl. A fatḥa means maʿrūf.
 
 Example: قِيلَ · قَالَ
 
@@ -70,7 +70,7 @@ Words: 176
 
 ### voice-doubled-damma
 
-> In a Form I doubled verb written with a shadda, a ḍamma on the first letter means majhūl. The kasra is lost in the shadda.
+> In a Form I muḍāʿaf verb written with a shadda, a ḍamma on the first letter means majhūl. The kasra is lost in the shadda.
 
 Example: مُدَّ · مَدَّ
 
@@ -82,7 +82,7 @@ Words: 198
 
 ### voice-damma-then-kasra
 
-> A ḍamma on the first letter and a kasra before the last means majhūl.
+> A ḍamma on the first letter and a kasra before the last root letter means majhūl. Anything else is maʿrūf.
 
 Example: كُتِبَ · كَتَبَ
 

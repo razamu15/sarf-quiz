@@ -2,11 +2,24 @@
 
 The tip each word of the lexicon gets when its Number row is missed, read from
 `Tips/Tables/NumberTips.swift` and the engine, on a card holding every chart. A word another tense
-also spells, whose row takes more than one value, gets the two-tense tip. Otherwise each word lands
-once for each value its row marks right. Written by `NumberTipGridTests`; rewrite it with
+also spells, whose row takes more than one value, gets the two-tense tip. A word that is singular
+and plural at once gets the tip that says so. Otherwise each word lands on the cell of its one
+number. Written by `NumberTipGridTests`; rewrite it with
 `AWZAN_WRITE_TIPS=1 swift test --filter NumberTipGridTests`.
 
 ## Tips
+
+### number-anti-antunna-both
+
+> Here أَنْتِ and أَنْتُنَّ are written the same, so singular and plural are both right.
+
+Example: تَرْمِينَ
+
+Words: 376
+
+- دعو · Form I · muḍāriʿ majhūl marfūʿ · 2fs: تُدْعَيْنَ
+- دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 2fs: تَتَدَاعَيْنَ
+- دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 2fs: تَسْتَدْعِينَ
 
 ### number-singular-madi
 
@@ -50,7 +63,7 @@ Words: 4565
 
 Example: تَكْتُبُ · تَكْتُبِينَ
 
-Words: 13883
+Words: 13507
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3ms: يَكْتُبُ
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3ms: يُكَتِّبُ
@@ -74,7 +87,7 @@ Words: 10956
 
 Example: يَكْتُبُونَ · نَكْتُبُ
 
-Words: 13883
+Words: 13507
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَكْتُبُونَ
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3mp: يُكَتِّبُونَ

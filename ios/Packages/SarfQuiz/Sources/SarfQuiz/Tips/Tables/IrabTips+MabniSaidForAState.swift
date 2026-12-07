@@ -6,11 +6,12 @@ import SarfCore
 // table it is; a missing cell compiles, and the cell check in IrabTipGridTests fails on it.
 extension IrabTips {
     /// Mabnī said for a muḍāriʿ that takes iʿrāb: the cell for each of its twelve
-    /// pronouns and every verb type. The cells are none where the letters also
-    /// spell هُنَّ or أَنْتُنَّ, and for the two lafīf types, which have no engine.
+    /// pronouns and every verb type. The cells are none for the two lafīf types,
+    /// which have no engine. A word that is هُنَّ or أَنْتُنَّ too is mabnī as well,
+    /// so it never reaches this grid.
     ///
     ///     يَكْتُبُ said mabnī         هُوَ · sālim         irabMudariTakesIrab
-    ///     تَرْمِينَ said mabnī        أَنْتِ · nāqiṣ yāʾ    none: it is أَنْتُنَّ too
+    ///     لَنْ تَرْمِي said mabnī      أَنْتِ · nāqiṣ yāʾ    irabMudariTakesIrab
     ///
     /// Used by: cell(for:); IrabTipGridTests and IrabTipReport, which walk every real word.
     static let mabniSaidForAState: [PronounSlot: [VerbType: TipCell]] = [
@@ -48,7 +49,7 @@ extension IrabTips {
             .mithalYa:    .tip(.irabMudariTakesIrab),
             .ajwafWaw:    .tip(.irabMudariTakesIrab),
             .ajwafYa:     .tip(.irabMudariTakesIrab),
-            .naqisWaw:    .noTip,  // يَدْعُونَ is هُنَّ too
+            .naqisWaw:    .tip(.irabMudariTakesIrab),
             .naqisYa:     .tip(.irabMudariTakesIrab),
             .lafifMafruq: .noTip,
             .lafifMaqrun: .noTip,
@@ -113,7 +114,7 @@ extension IrabTips {
             .mithalYa:    .tip(.irabMudariTakesIrab),
             .ajwafWaw:    .tip(.irabMudariTakesIrab),
             .ajwafYa:     .tip(.irabMudariTakesIrab),
-            .naqisWaw:    .noTip,  // تَدْعُونَ is أَنْتُنَّ too
+            .naqisWaw:    .tip(.irabMudariTakesIrab),
             .naqisYa:     .tip(.irabMudariTakesIrab),
             .lafifMafruq: .noTip,
             .lafifMaqrun: .noTip,
@@ -126,8 +127,8 @@ extension IrabTips {
             .mithalYa:    .tip(.irabMudariTakesIrab),
             .ajwafWaw:    .tip(.irabMudariTakesIrab),
             .ajwafYa:     .tip(.irabMudariTakesIrab),
-            .naqisWaw:    .noTip,  // تُدْعَيْنَ is أَنْتُنَّ too
-            .naqisYa:     .noTip,  // تَرْمِينَ is أَنْتُنَّ too
+            .naqisWaw:    .tip(.irabMudariTakesIrab),
+            .naqisYa:     .tip(.irabMudariTakesIrab),
             .lafifMafruq: .noTip,
             .lafifMaqrun: .noTip,
         ],

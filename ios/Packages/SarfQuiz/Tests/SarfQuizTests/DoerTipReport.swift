@@ -3,13 +3,13 @@
 import SarfCore
 @testable import SarfQuiz
 
-// CHOICE: each word lands twice where several pronouns are right: once with a wrong
-// pronoun picked (the it-was grid), once with only some right ones picked (the
-// written-the-same table), so the report reaches every cell a word can.
+// CHOICE: each word lands on the it-was cell of its own pronoun, which the doer row
+// shows when that pronoun alone is right and which Pick the verb from its meaning
+// reads for a wrong doer. Where several pronouns are right it lands once more, on
+// the written-the-same cell the doer row shows, so the report reaches every cell a word can.
 /// The doer row's report. Each word is read as on a card holding every chart.
-/// With a wrong pronoun picked alone, it lands on the cell of its first right
-/// pronoun in chart order; with several right and only some picked, on the
-/// written-the-same cell for them.
+/// It lands on the it-was cell of its own pronoun, and, where several pronouns
+/// are right, on the written-the-same cell for them.
 ///
 ///     تَكْتُبُ   →   doerMudariHiyaOrAnta, and doerSameHiyaAnta
 ///
@@ -23,12 +23,13 @@ enum DoerTipReport {
         .doerMadiHuwa, .doerMadiHuwaDefective, .doerMadiHuma, .doerMadiHumaDefective, .doerMadiHum, .doerMadiHiya,
         .doerMadiHumaFeminine, .doerMadiHunna, .doerMadiAnta, .doerMadiAntuma, .doerMadiAntum, .doerMadiAnti,
         .doerMadiAntunna, .doerMadiAna, .doerMadiNahnu,
-        .doerMudariHuwa, .doerMudariHuwaDefective, .doerMudariHuma, .doerMudariHum, .doerMudariHiyaOrAnta,
-        .doerMudariHiyaOrAntaDefective, .doerMudariHumaFeminineOrAntuma, .doerMudariHunna, .doerMudariHunnaDefective,
+        .doerMudariHuwa, .doerMudariHuwaDefective, .doerMudariHuma, .doerMudariHumaDefective, .doerMudariHum,
+        .doerMudariHiyaOrAnta, .doerMudariHiyaOrAntaDefective, .doerMudariHumaFeminineOrAntuma,
+        .doerMudariHumaFeminineOrAntumaDefective, .doerMudariHunna, .doerMudariHunnaDefective,
         .doerMudariAntum, .doerMudariAnti, .doerMudariAntiDefectiveYai, .doerMudariAntunna,
         .doerMudariAntunnaDefective, .doerMudariAntunnaDefectiveYai, .doerMudariAna, .doerMudariAnaHamzated,
         .doerMudariNahnu,
-        .doerAmrAnta, .doerAmrAntuma, .doerAmrAntum, .doerAmrAnti, .doerAmrAntunna, .doerAmrAntunnaDefective,
+        .doerAmrAnta, .doerAmrAntuma, .doerAmrAntumaDefective, .doerAmrAntum, .doerAmrAnti, .doerAmrAntunna, .doerAmrAntunnaDefective,
     ]
 
     /// The whole report.
@@ -42,9 +43,10 @@ enum DoerTipReport {
             about: [
                 "The tip each word of the lexicon gets when its doer row is missed, read from the tables in",
                 "`Tips/Tables/DoerTips*.swift` and the engine, on a card holding every chart. A word another tense",
-                "also spells gets the two-tense tip. Otherwise each word lands once with a wrong pronoun picked, on",
-                "the grid cell of its first right pronoun, and once more, where several pronouns are right, with only",
-                "some of them picked, on the written-the-same cell. Samples list the pronouns marked right. Written by",
+                "also spells gets the two-tense tip. Otherwise each word lands on the grid cell of its own pronoun,",
+                "which the doer row shows when that pronoun alone is right and Pick the verb from its meaning reads",
+                "for a wrong doer, and once more, where several pronouns are right, on the written-the-same cell the",
+                "doer row then shows. Samples list the pronouns marked right. Written by",
                 "`DoerTipGridTests`; rewrite it with `AWZAN_WRITE_TIPS=1 swift test --filter DoerTipGridTests`.",
             ],
             tips: tips,
@@ -63,7 +65,7 @@ enum DoerTipReport {
             if right.count > 1 && reading.spelledInAnotherTense {
                 return [TipLanding(word: word, cellName: "two tenses", tip: .doerTwoTenses, shown: shown)]
             }
-            let itWas = PronounSlot.allCases.first(where: right.contains)!
+            let itWas = word.slot
             let gridName = itWasCellName(word.shape.tense, itWas, word.root.verbType)
             var landed = [TipLanding(word: word, cellName: gridName,
                                      tip: DoerTips.itWasCell(itWas, on: word.wordSpec)?.tip(for: word.slot),

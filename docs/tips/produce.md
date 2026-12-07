@@ -22,7 +22,7 @@ Words: 3565
 
 ### produce-raf-naqis-bare
 
-> In a defective verb the marfūʿ ends in a bare wāw, yāʾ or alif, with no vowel on it.
+> In a nāqiṣ verb the marfūʿ ends in a bare wāw, yāʾ or alif, with no vowel on it.
 
 Example: يَدْعُو · يَرْمِي · يَنْسَى
 
@@ -70,7 +70,7 @@ Words: 3565
 
 ### produce-nasb-naqis
 
-> In a defective verb, manṣūb puts a fatḥa on a last wāw or yāʾ. A last alif takes none.
+> In a nāqiṣ verb, manṣūb puts a fatḥa on a last wāw or yāʾ. A last alif takes none.
 
 Example: لَنْ يَرْمِيَ · لَنْ يَنْسَى
 
@@ -106,7 +106,7 @@ Words: 2060
 
 ### produce-jazm-hollow
 
-> Majzūm puts a sukūn on the last letter. In a hollow verb, a long vowel before it drops.
+> Majzūm puts a sukūn on the last letter. In an ajwaf verb, a long vowel before it drops.
 
 Example: يَقُولُ · لَمْ يَقُلْ
 
@@ -118,7 +118,7 @@ Words: 700
 
 ### produce-jazm-doubled
 
-> In a doubled verb whose last letter has a shadda, majzūm puts a fatḥa on it. Without the shadda it takes a sukūn.
+> In a muḍāʿaf verb whose last letter has a shadda, majzūm puts a fatḥa on it. Without the shadda it takes a sukūn.
 
 Example: لَمْ يَمُدَّ · لَمْ يُمَدِّدْ
 
@@ -130,7 +130,7 @@ Words: 805
 
 ### produce-jazm-naqis-drops
 
-> In a defective verb, majzūm drops the last wāw, yāʾ or alif.
+> In a nāqiṣ verb, majzūm drops the last wāw, yāʾ or alif.
 
 Example: لَمْ يَدْعُ · لَمْ يَرْمِ · لَمْ يَنْسَ
 
@@ -187,6 +187,114 @@ Words: 913
 - كتب · Form I · māḍī maʿrūf · 3mp: كَتَبُوا
 - كتب · Form II · māḍī maʿrūf · 3mp: كَتَّبُوا
 - كتب · Form III · māḍī maʿrūf · 3mp: كَاتَبُوا
+
+### doer-madi-huwa-defective
+
+> In a nāqiṣ verb, هُوَ has no ending. The ا, ى or ي on the end stands for the root's last letter.
+
+Example: دَعَا · رَمَى
+
+Words: 200
+
+- دعو · Form I · māḍī maʿrūf · 3ms: دَعَا
+- دعو · Form VI · māḍī maʿrūf · 3ms: تَدَاعَى
+- دعو · Form X · māḍī maʿrūf · 3ms: اِسْتَدْعَى
+
+### doer-madi-huma
+
+> The ending ـَا is هُمَا.
+
+Example: كَتَبَا
+
+Words: 713
+
+- كتب · Form I · māḍī maʿrūf · 3md: كَتَبَا
+- كتب · Form II · māḍī maʿrūf · 3md: كَتَّبَا
+- كتب · Form III · māḍī maʿrūf · 3md: كَاتَبَا
+
+### doer-madi-huma-defective
+
+> In a nāqiṣ verb, هُمَا has a و or ي before the ending ـَا.
+
+Example: دَعَوَا · دَعَا
+
+Words: 200
+
+- دعو · Form I · māḍī maʿrūf · 3md: دَعَوَا
+- دعو · Form VI · māḍī maʿrūf · 3md: تَدَاعَيَا
+- دعو · Form X · māḍī maʿrūf · 3md: اِسْتَدْعَيَا
+
+### doer-madi-huma-feminine
+
+> The ending ـَتَا is هُمَا (f).
+
+Example: كَتَبَتَا
+
+Words: 913
+
+- كتب · Form I · māḍī maʿrūf · 3fd: كَتَبَتَا
+- كتب · Form II · māḍī maʿrūf · 3fd: كَتَّبَتَا
+- كتب · Form III · māḍī maʿrūf · 3fd: كَاتَبَتَا
+
+### doer-madi-hunna
+
+> The ending ـنَ is هُنَّ.
+
+Example: كَتَبْنَ
+
+Words: 913
+
+- كتب · Form I · māḍī maʿrūf · 3fp: كَتَبْنَ
+- كتب · Form II · māḍī maʿrūf · 3fp: كَتَّبْنَ
+- كتب · Form III · māḍī maʿrūf · 3fp: كَاتَبْنَ
+
+### doer-madi-antuma
+
+> The ending ـتُمَا is أَنْتُمَا, for two men or two women.
+
+Example: كَتَبْتُمَا
+
+Words: 1826
+
+- كتب · Form I · māḍī maʿrūf · 2md: كَتَبْتُمَا
+- كتب · Form II · māḍī maʿrūf · 2md: كَتَّبْتُمَا
+- كتب · Form III · māḍī maʿrūf · 2md: كَاتَبْتُمَا
+
+### doer-madi-antum
+
+> The ending ـتُم is أَنْتُمْ.
+
+Example: كَتَبْتُم
+
+Words: 913
+
+- كتب · Form I · māḍī maʿrūf · 2mp: كَتَبْتُم
+- كتب · Form II · māḍī maʿrūf · 2mp: كَتَّبْتُم
+- كتب · Form III · māḍī maʿrūf · 2mp: كَاتَبْتُم
+
+### doer-madi-antunna
+
+> The ending ـتُنَّ is أَنْتُنَّ.
+
+Example: كَتَبْتُنَّ
+
+Words: 913
+
+- كتب · Form I · māḍī maʿrūf · 2fp: كَتَبْتُنَّ
+- كتب · Form II · māḍī maʿrūf · 2fp: كَتَّبْتُنَّ
+- كتب · Form III · māḍī maʿrūf · 2fp: كَاتَبْتُنَّ
+
+### doer-madi-nahnu
+
+> The ending ـنَا is نَحْنُ.
+
+Example: كَتَبْنَا
+
+Words: 913
+
+- كتب · Form I · māḍī maʿrūf · 1p: كَتَبْنَا
+- كتب · Form II · māḍī maʿrūf · 1p: كَتَّبْنَا
+- كتب · Form III · māḍī maʿrūf · 1p: كَاتَبْنَا
 
 ### produce-amr-ends-as-majzum
 
@@ -481,23 +589,7 @@ Words: 4836
 | Cell | Words | Sample |
 |---|---|---|
 | letters · Form I · salim | 2378 | كتب · Form I · māḍī maʿrūf · 3ms: كَتَبَ |
-| ending · māḍī · 3md · salim | 187 | كتب · Form I · māḍī maʿrūf · 3md: كَتَبَا |
-| ending · māḍī · 3fd · salim | 187 | كتب · Form I · māḍī maʿrūf · 3fd: كَتَبَتَا |
-| ending · māḍī · 3fp · salim | 187 | كتب · Form I · māḍī maʿrūf · 3fp: كَتَبْنَ |
-| ending · māḍī · 2md · salim | 187 | كتب · Form I · māḍī maʿrūf · 2md: كَتَبْتُمَا |
-| ending · māḍī · 2mp · salim | 187 | كتب · Form I · māḍī maʿrūf · 2mp: كَتَبْتُم |
-| ending · māḍī · 2fd · salim | 187 | كتب · Form I · māḍī maʿrūf · 2fd: كَتَبْتُمَا |
-| ending · māḍī · 2fp · salim | 187 | كتب · Form I · māḍī maʿrūf · 2fp: كَتَبْتُنَّ |
-| ending · māḍī · 1p · salim | 187 | كتب · Form I · māḍī maʿrūf · 1p: كَتَبْنَا |
 | letters · Form I · mahmuz | 1378 | ءخذ · Form I · māḍī maʿrūf · 3ms: أَخَذَ |
-| ending · māḍī · 3md · mahmuz | 60 | ءخذ · Form I · māḍī maʿrūf · 3md: أَخَذَا |
-| ending · māḍī · 3fd · mahmuz | 60 | ءخذ · Form I · māḍī maʿrūf · 3fd: أَخَذَتَا |
-| ending · māḍī · 3fp · mahmuz | 60 | ءخذ · Form I · māḍī maʿrūf · 3fp: أَخَذْنَ |
-| ending · māḍī · 2md · mahmuz | 60 | ءخذ · Form I · māḍī maʿrūf · 2md: أَخَذْتُمَا |
-| ending · māḍī · 2mp · mahmuz | 60 | ءخذ · Form I · māḍī maʿrūf · 2mp: أَخَذْتُم |
-| ending · māḍī · 2fd · mahmuz | 60 | ءخذ · Form I · māḍī maʿrūf · 2fd: أَخَذْتُمَا |
-| ending · māḍī · 2fp · mahmuz | 60 | ءخذ · Form I · māḍī maʿrūf · 2fp: أَخَذْتُنَّ |
-| ending · māḍī · 1p · mahmuz | 60 | ءخذ · Form I · māḍī maʿrūf · 1p: أَخَذْنَا |
 | vowels · muḍāriʿ maʿrūf · Form I · mahmuz | 630 | ءخذ · Form I · muḍāriʿ maʿrūf marfūʿ · 3ms: يَأْخُذُ |
 | vowels · amr · Form I · mahmuz | 90 | ءخذ · Form I · amr · 2ms: خُذْ |
 | vowels · māḍī maʿrūf · Form III · mahmuz | 28 | ءخذ · Form III · māḍī maʿrūf · 3ms: آخَذَ |
@@ -507,83 +599,25 @@ Words: 4836
 | letters · Form IV · mahmuz | 652 | ءذن · Form IV · māḍī maʿrūf · 3ms: آذَنَ |
 | vowels · amr · Form IV · mahmuz | 36 | ءذن · Form IV · amr · 2ms: آذِنْ |
 | letters · Form I · mudaaf | 2868 | مدد · Form I · māḍī maʿrūf · 3ms: مَدَّ |
-| ending · māḍī · 3md · mudaaf | 161 | مدد · Form I · māḍī maʿrūf · 3md: مَدَّا |
-| ending · māḍī · 3fd · mudaaf | 161 | مدد · Form I · māḍī maʿrūf · 3fd: مَدَّتَا |
-| ending · māḍī · 3fp · mudaaf | 161 | مدد · Form I · māḍī maʿrūf · 3fp: مَدَدْنَ |
-| ending · māḍī · 2md · mudaaf | 161 | مدد · Form I · māḍī maʿrūf · 2md: مَدَدْتُمَا |
-| ending · māḍī · 2mp · mudaaf | 161 | مدد · Form I · māḍī maʿrūf · 2mp: مَدَدْتُم |
-| ending · māḍī · 2fd · mudaaf | 161 | مدد · Form I · māḍī maʿrūf · 2fd: مَدَدْتُمَا |
-| ending · māḍī · 2fp · mudaaf | 161 | مدد · Form I · māḍī maʿrūf · 2fp: مَدَدْتُنَّ |
-| ending · māḍī · 1p · mudaaf | 161 | مدد · Form I · māḍī maʿrūf · 1p: مَدَدْنَا |
 | vowels · amr · Form I · mudaaf | 180 | مدد · Form I · amr · 2ms: مُدَّ |
 | letters · Form I · mithal_waw | 1670 | وجب · Form I · māḍī maʿrūf · 3ms: وَجَبَ |
-| ending · māḍī · 3md · mithal_waw | 115 | وجب · Form I · māḍī maʿrūf · 3md: وَجَبَا |
-| ending · māḍī · 3fd · mithal_waw | 115 | وجب · Form I · māḍī maʿrūf · 3fd: وَجَبَتَا |
-| ending · māḍī · 3fp · mithal_waw | 115 | وجب · Form I · māḍī maʿrūf · 3fp: وَجَبْنَ |
-| ending · māḍī · 2md · mithal_waw | 115 | وجب · Form I · māḍī maʿrūf · 2md: وَجَبْتُمَا |
-| ending · māḍī · 2mp · mithal_waw | 115 | وجب · Form I · māḍī maʿrūf · 2mp: وَجَبْتُم |
-| ending · māḍī · 2fd · mithal_waw | 115 | وجب · Form I · māḍī maʿrūf · 2fd: وَجَبْتُمَا |
-| ending · māḍī · 2fp · mithal_waw | 115 | وجب · Form I · māḍī maʿrūf · 2fp: وَجَبْتُنَّ |
-| ending · māḍī · 1p · mithal_waw | 115 | وجب · Form I · māḍī maʿrūf · 1p: وَجَبْنَا |
 | vowels · amr · Form I · mithal_waw | 102 | وجب · Form I · amr · 2ms: جِبْ |
 | vowels · amr · Form IV · mithal_waw | 66 | وجب · Form IV · amr · 2ms: أَوْجِبْ |
 | letters · Form VIII · mithal_waw | 484 | وصل · Form VIII · māḍī maʿrūf · 3ms: اِتَّصَلَ |
 | letters · Form I · mithal_ya | 552 | يءس · Form I · māḍī maʿrūf · 3ms: يَئِسَ |
-| ending · māḍī · 3md · mithal_ya | 50 | يءس · Form I · māḍī maʿrūf · 3md: يَئِسَا |
-| ending · māḍī · 3fd · mithal_ya | 50 | يءس · Form I · māḍī maʿrūf · 3fd: يَئِسَتَا |
-| ending · māḍī · 3fp · mithal_ya | 50 | يءس · Form I · māḍī maʿrūf · 3fp: يَئِسْنَ |
-| ending · māḍī · 2md · mithal_ya | 50 | يءس · Form I · māḍī maʿrūf · 2md: يَئِسْتُمَا |
-| ending · māḍī · 2mp · mithal_ya | 50 | يءس · Form I · māḍī maʿrūf · 2mp: يَئِسْتُم |
-| ending · māḍī · 2fd · mithal_ya | 50 | يءس · Form I · māḍī maʿrūf · 2fd: يَئِسْتُمَا |
-| ending · māḍī · 2fp · mithal_ya | 50 | يءس · Form I · māḍī maʿrūf · 2fp: يَئِسْتُنَّ |
-| ending · māḍī · 1p · mithal_ya | 50 | يءس · Form I · māḍī maʿrūf · 1p: يَئِسْنَا |
 | vowels · amr · Form IV · mithal_ya | 42 | يءس · Form IV · amr · 2ms: أَيْئِسْ |
 | vowels · māḍī maʿrūf · Form I · ajwaf_waw | 210 | قول · Form I · māḍī maʿrūf · 3ms: قَالَ |
 | letters · Form I · ajwaf_waw | 1266 | قول · Form I · māḍī maʿrūf · 3ms: قَالَ |
-| ending · māḍī · 3md · ajwaf_waw | 84 | قول · Form I · māḍī maʿrūf · 3md: قَالَا |
-| ending · māḍī · 3fd · ajwaf_waw | 84 | قول · Form I · māḍī maʿrūf · 3fd: قَالَتَا |
-| ending · māḍī · 3fp · ajwaf_waw | 84 | قول · Form I · māḍī maʿrūf · 3fp: قُلْنَ |
-| ending · māḍī · 2md · ajwaf_waw | 84 | قول · Form I · māḍī maʿrūf · 2md: قُلْتُمَا |
-| ending · māḍī · 2mp · ajwaf_waw | 84 | قول · Form I · māḍī maʿrūf · 2mp: قُلْتُم |
-| ending · māḍī · 2fd · ajwaf_waw | 84 | قول · Form I · māḍī maʿrūf · 2fd: قُلْتُمَا |
-| ending · māḍī · 2fp · ajwaf_waw | 84 | قول · Form I · māḍī maʿrūf · 2fp: قُلْتُنَّ |
-| ending · māḍī · 1p · ajwaf_waw | 84 | قول · Form I · māḍī maʿrūf · 1p: قُلْنَا |
 | vowels · māḍī majhūl · Form I · ajwaf_waw | 84 | قول · Form I · māḍī majhūl · 3ms: قِيلَ |
 | vowels · amr · Form I · ajwaf_waw | 90 | قول · Form I · amr · 2ms: قُلْ |
 | vowels · māḍī maʿrūf · Form I · ajwaf_ya | 154 | سير · Form I · māḍī maʿrūf · 3ms: سَارَ |
 | letters · Form I · ajwaf_ya | 906 | سير · Form I · māḍī maʿrūf · 3ms: سَارَ |
-| ending · māḍī · 3md · ajwaf_ya | 56 | سير · Form I · māḍī maʿrūf · 3md: سَارَا |
-| ending · māḍī · 3fd · ajwaf_ya | 56 | سير · Form I · māḍī maʿrūf · 3fd: سَارَتَا |
-| ending · māḍī · 3fp · ajwaf_ya | 56 | سير · Form I · māḍī maʿrūf · 3fp: سِرْنَ |
-| ending · māḍī · 2md · ajwaf_ya | 56 | سير · Form I · māḍī maʿrūf · 2md: سِرْتُمَا |
-| ending · māḍī · 2mp · ajwaf_ya | 56 | سير · Form I · māḍī maʿrūf · 2mp: سِرْتُم |
-| ending · māḍī · 2fd · ajwaf_ya | 56 | سير · Form I · māḍī maʿrūf · 2fd: سِرْتُمَا |
-| ending · māḍī · 2fp · ajwaf_ya | 56 | سير · Form I · māḍī maʿrūf · 2fp: سِرْتُنَّ |
-| ending · māḍī · 1p · ajwaf_ya | 56 | سير · Form I · māḍī maʿrūf · 1p: سِرْنَا |
 | vowels · amr · Form I · ajwaf_ya | 66 | سير · Form I · amr · 2ms: سِرْ |
 | vowels · māḍī majhūl · Form I · ajwaf_ya | 56 | بيع · Form I · māḍī majhūl · 3ms: بِيعَ |
 | letters · Form VIII · ajwaf_ya | 118 | بيع · Form VIII · māḍī maʿrūf · 3ms: اِبْتَاعَ |
-| ending · māḍī · 3ms · naqis_waw | 88 | دعو · Form I · māḍī maʿrūf · 3ms: دَعَا |
 | letters · Form I · naqis_waw | 968 | دعو · Form I · māḍī maʿrūf · 3ms: دَعَا |
-| ending · māḍī · 3md · naqis_waw | 88 | دعو · Form I · māḍī maʿrūf · 3md: دَعَوَا |
-| ending · māḍī · 3fd · naqis_waw | 88 | دعو · Form I · māḍī maʿrūf · 3fd: دَعَتَا |
-| ending · māḍī · 3fp · naqis_waw | 88 | دعو · Form I · māḍī maʿrūf · 3fp: دَعَوْنَ |
-| ending · māḍī · 2md · naqis_waw | 88 | دعو · Form I · māḍī maʿrūf · 2md: دَعَوْتُمَا |
-| ending · māḍī · 2mp · naqis_waw | 88 | دعو · Form I · māḍī maʿrūf · 2mp: دَعَوْتُم |
-| ending · māḍī · 2fd · naqis_waw | 88 | دعو · Form I · māḍī maʿrūf · 2fd: دَعَوْتُمَا |
-| ending · māḍī · 2fp · naqis_waw | 88 | دعو · Form I · māḍī maʿrūf · 2fp: دَعَوْتُنَّ |
-| ending · māḍī · 1p · naqis_waw | 88 | دعو · Form I · māḍī maʿrūf · 1p: دَعَوْنَا |
 | vowels · amr · Form I · naqis_waw | 72 | دعو · Form I · amr · 2ms: اُدْعُ |
-| ending · māḍī · 3ms · naqis_ya | 112 | رمي · Form I · māḍī maʿrūf · 3ms: رَمَى |
 | letters · Form I · naqis_ya | 1266 | رمي · Form I · māḍī maʿrūf · 3ms: رَمَى |
-| ending · māḍī · 3md · naqis_ya | 112 | رمي · Form I · māḍī maʿrūf · 3md: رَمَيَا |
-| ending · māḍī · 3fd · naqis_ya | 112 | رمي · Form I · māḍī maʿrūf · 3fd: رَمَتَا |
-| ending · māḍī · 3fp · naqis_ya | 112 | رمي · Form I · māḍī maʿrūf · 3fp: رَمَيْنَ |
-| ending · māḍī · 2md · naqis_ya | 112 | رمي · Form I · māḍī maʿrūf · 2md: رَمَيْتُمَا |
-| ending · māḍī · 2mp · naqis_ya | 112 | رمي · Form I · māḍī maʿrūf · 2mp: رَمَيْتُم |
-| ending · māḍī · 2fd · naqis_ya | 112 | رمي · Form I · māḍī maʿrūf · 2fd: رَمَيْتُمَا |
-| ending · māḍī · 2fp · naqis_ya | 112 | رمي · Form I · māḍī maʿrūf · 2fp: رَمَيْتُنَّ |
-| ending · māḍī · 1p · naqis_ya | 112 | رمي · Form I · māḍī maʿrūf · 1p: رَمَيْنَا |
 | vowels · amr · Form I · naqis_ya | 90 | رمي · Form I · amr · 2ms: اِرْمِ |
 | vowels · amr · Form II · naqis_ya | 78 | قضي · Form II · amr · 2ms: قَضِّ |
 

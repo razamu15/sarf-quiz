@@ -15,6 +15,12 @@ extension Tip {
         english: "The ending ـَا is أَنْتُمَا, for two men or two women.",
         arabicExample: "اُكْتُبَا")
 
+    /// أَنْتُمَا in a nāqiṣ amr, one fatḥa from أَنْتُمْ: اُدْعُوَا, اُدْعُوا.
+    static let doerAmrAntumaDefective = Tip(
+        id: "doer-amr-antuma-defective",
+        english: "In a nāqiṣ verb, أَنْتُمَا has a و or ي with a fatḥa before the ending ـَا.",
+        arabicExample: "اُدْعُوَا · اُدْعُوا")
+
     /// أَنْتُمْ in the amr: اُكْتُبُوا.
     static let doerAmrAntum = Tip(
         id: "doer-amr-antum",
@@ -36,7 +42,7 @@ extension Tip {
     /// أَنْتُنَّ in a defective amr: اُدْعُونَ, اِرْمِينَ.
     static let doerAmrAntunnaDefective = Tip(
         id: "doer-amr-antunna-defective",
-        english: "In a defective verb, أَنْتُنَّ ends in the root's last letter as و or ي, then ـنَ.",
+        english: "In a nāqiṣ verb, أَنْتُنَّ ends in the root's last letter as و or ي, then ـنَ.",
         arabicExample: "اُدْعُونَ · اِرْمِينَ")
 }
 
@@ -75,8 +81,8 @@ extension DoerTips {
             .mithalYa:    .tip(.doerAmrAntuma),
             .ajwafWaw:    .tip(.doerAmrAntuma),
             .ajwafYa:     .tip(.doerAmrAntuma),
-            .naqisWaw:    .tip(.doerAmrAntuma),
-            .naqisYa:     .tip(.doerAmrAntuma),
+            .naqisWaw:    .tip(.doerAmrAntumaDefective),
+            .naqisYa:     .tip(.doerAmrAntumaDefective),
             .lafifMafruq: .noTip,
             .lafifMaqrun: .noTip,
         ],
@@ -117,8 +123,8 @@ extension DoerTips {
             .mithalYa:    .tip(.doerAmrAntuma),
             .ajwafWaw:    .tip(.doerAmrAntuma),
             .ajwafYa:     .tip(.doerAmrAntuma),
-            .naqisWaw:    .tip(.doerAmrAntuma),
-            .naqisYa:     .tip(.doerAmrAntuma),
+            .naqisWaw:    .tip(.doerAmrAntumaDefective),
+            .naqisYa:     .tip(.doerAmrAntumaDefective),
             .lafifMafruq: .noTip,
             .lafifMaqrun: .noTip,
         ],

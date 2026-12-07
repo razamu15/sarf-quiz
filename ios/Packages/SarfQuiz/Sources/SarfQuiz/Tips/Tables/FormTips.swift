@@ -12,14 +12,14 @@ extension Tip {
     /// Form I of a hollow verb in the māḍī, whose long vowel looks added.
     static let formIHollow = Tip(
         id: "form-i-hollow",
-        english: "In a hollow verb, an alif or yāʾ in the middle is the root's own wāw or yāʾ, not an added "
+        english: "In an ajwaf verb, an alif or yāʾ in the middle is the root's own wāw or yāʾ, not an added "
             + "letter. With nothing added, the word is Form I.",
         arabicExample: "قَالَ · قِيلَ")
 
     /// Forms I and II of a doubled verb, whose shadda can look like Form II's.
     static let formDoubledShadda = Tip(
         id: "form-doubled-shadda",
-        english: "In a doubled verb, a shadda that only joins the two same root letters is no sign of Form II. "
+        english: "In a muḍāʿaf verb, a shadda that only joins the two same root letters is no sign of Form II. "
             + "Form II doubles the middle letter and keeps the last one after it.",
         arabicExample: "مَدَّ · مَدَّدَ")
 
@@ -51,14 +51,14 @@ extension Tip {
     /// Forms III and VI of a hollow verb in the māḍī and the amr, where Form I has an alif too.
     static let formIIIOrVIHollow = Tip(
         id: "form-iii-or-vi-hollow",
-        english: "In a hollow verb, the root's wāw or yāʾ written out after a long vowel means Form III. "
+        english: "In an ajwaf verb, the root's wāw or yāʾ written out after a long vowel means Form III. "
             + "With a ت in front, it is Form VI.",
         arabicExample: "قَاوَلَ · قُووِلَ")
 
     /// Forms III and VI of a hollow verb in the muḍāriʿ.
     static let formIIIOrVIHollowInMudari = Tip(
         id: "form-iii-or-vi-hollow-in-mudari",
-        english: "In a hollow verb, the root's wāw or yāʾ written out after a long ā means Form III. "
+        english: "In an ajwaf verb, the root's wāw or yāʾ written out after a long ā means Form III. "
             + "With a ت after the prefix, it is Form VI.",
         arabicExample: "يُقَاوِلُ · يَتَقَاوَلُ")
 
@@ -103,7 +103,7 @@ extension Tip {
     /// Form VIII of an assimilated verb, whose first root letter turns into the ت.
     static let formVIIIAssimilated = Tip(
         id: "form-viii-assimilated",
-        english: "In an assimilated verb, the root's first letter turns into Form VIII's ت, which then carries a "
+        english: "In a mithāl verb, the root's first letter turns into Form VIII's ت, which then carries a "
             + "shadda.",
         arabicExample: "اِتَّصَلَ · يَتَّصِلُ")
 
@@ -113,11 +113,11 @@ extension Tip {
         english: "A س and a ت added in front of the root mean Form X.",
         arabicExample: "اِسْتَكْتَبَ · يَسْتَكْتِبُ")
 
-    /// Form I in the amr, whose helper alif is no added letter.
+    /// Form I in the amr, whose hamzat al-waṣl is no added letter.
     static let formIInAmr = Tip(
         id: "form-i-in-amr",
-        english: "No letter added to the root means Form I. An alif in front of its amr is only a helper, "
-            + "where the first root letter has a sukūn.",
+        english: "No letter added to the root means Form I. An alif in front of its amr is a hamzat al-waṣl, "
+            + "there because the first root letter has a sukūn.",
         arabicExample: "اُكْتُبْ · قُلْ")
 }
 
@@ -129,7 +129,8 @@ extension Tip {
 ///     عَلَّمَ, IV picked                                wrongFormInMadi[.ii][.salim]
 ///     يَتَّصِلُ, VII picked                              wrongFormInMudari[.viii][.mithalWaw]
 ///
-/// Used by: Tip.cell(for:); the cell check and the report (FormTipGridTests, FormTipReport).
+/// Used by: Tip.cell(for:); FromMeaningTips (wrongFormCell); the cell check and the
+/// report (FormTipGridTests, FormTipReport).
 enum FormTips {
     /// The cell a Form mistake lands on. Nil when the grid has no cell for the
     /// word: a hole.
@@ -158,7 +159,8 @@ enum FormTips {
     ///
     ///     عَلَّمَ   →   wrongFormInMadi[.ii][.salim]
     ///
-    /// Used by: cell(for:); FormTipGridTests and FormTipReport, which walk every real word.
+    /// Used by: cell(for:); FromMeaningTips, when the verb picked is from another form;
+    /// FormTipGridTests and FormTipReport, which walk every real word.
     static func wrongFormCell(on word: WordSpec) -> TipCell? {
         guard let tense = word.tense else {
             preconditionFailure("the Form row is asked of a chart word, and \(word.rootKey)'s is a derived noun")

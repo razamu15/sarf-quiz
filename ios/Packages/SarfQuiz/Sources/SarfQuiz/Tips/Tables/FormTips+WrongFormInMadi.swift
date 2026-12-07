@@ -5,6 +5,8 @@ import SarfCore
 // CHOICE: a dictionary written out in full, not a switch, so the grid reads as the
 // table it is; a missing cell compiles, and the cell check in FormTipGridTests fails on it.
 extension FormTips {
+    // FUTURE FIX, hamza-first Form IV: آمَنَ reads formIVHamzaInFront, not the tip that Forms III
+    // and IV are written alike, because the grid has no side for where the root's hamza sits.
     /// Another form said for a māḍī: the cell for the form it was and each verb
     /// type. Form IX and the two lafīf types have no engine words, so their cells
     /// are none.

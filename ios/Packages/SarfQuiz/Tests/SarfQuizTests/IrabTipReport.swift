@@ -17,7 +17,7 @@ import SarfCore
 enum IrabTipReport {
     /// The row's tips, in the order the report lists them.
     static let tips: [Tip] = [
-        .irabTwoTenses, .irabPastAndCommandMabni, .irabNunAlNiswaMabni, .irabMudariTakesIrab,
+        .irabTwoTenses, .irabMarfuAndMabniAlike, .irabPastAndCommandMabni, .irabNunAlNiswaMabni, .irabMudariTakesIrab,
         .irabDammaOrFatha, .irabDammaOrSukun, .irabFathaOrSukun, .irabNunKeptOrDropped, .irabNunDroppedInBoth,
         .irabNaqisJazmDrops, .irabNaqisFatha, .irabNaqisAlif, .irabDoubledJazm,
     ]
@@ -58,7 +58,8 @@ enum IrabTipReport {
             about: [
                 "The tip each word of the lexicon gets when its Iʿrāb row is missed, read from the grids in",
                 "`Tips/Tables/IrabTips*.swift` and the engine. A word another tense also spells gets the two-tense",
-                "tip. A māḍī or amr answered as a state gets one tip, and a muḍāriʿ of هُنَّ or أَنْتُنَّ reads its",
+                "tip. A muḍāriʿ whose letters are a marfūʿ pronoun and هُنَّ or أَنْتُنَّ alike gets the tip that says so.",
+                "A māḍī or amr answered as a state gets one tip, and a muḍāriʿ of هُنَّ or أَنْتُنَّ reads its",
                 "grid. A muḍāriʿ that takes iʿrāb is counted once under mabnī said for it, once under each pair of",
                 "states its ending tells apart, and once under several right where it is more than one state, so",
                 "a tip's word count counts a word once for each grid it lands in. Samples show the muḍāriʿ's",
@@ -98,13 +99,21 @@ enum IrabTipReport {
     private static func landings(of word: ChartWord, spelledAlsoBy sameSpelling: [ChartWord],
                                  using conjugation: ConjugationService) -> [TipLanding] {
         let otherTenses = sameSpelling.filter { $0.shape.tense != word.shape.tense }
-        let sameCell = sameSpelling.filter { $0.shape.tense == word.shape.tense && $0.shape.voice == word.shape.voice
-            && $0.slot == word.slot }
-        let states = Set((sameCell + otherTenses).map(state(of:)))
+        // Every pronoun of the word's own chart spelt like it, read in each mood that spells it so.
+        let ownChart = sameSpelling.filter { $0.shape == word.shape }
+        let sameSlots = sameSpelling.filter { reading in
+            reading.shape.tense == word.shape.tense && reading.shape.voice == word.shape.voice
+                && ownChart.contains { $0.slot == reading.slot }
+        }
+        let states = Set((sameSlots + otherTenses).map(state(of:)))
         if states.count > 1 && !otherTenses.isEmpty {
             let also = otherTenses.map { "\(place($0.shape)) · \($0.slot.rawValue)" }.joined(separator: ", ")
             return [TipLanding(word: word, cellName: "two tenses", tip: .irabTwoTenses,
                                shown: "\(name(of: word)): \(word.spelling), also \(also)")]
+        }
+        if states.contains(.mabni) && states.contains(.raf) {
+            return [TipLanding(word: word, cellName: "marfūʿ and mabnī alike", tip: .irabMarfuAndMabniAlike,
+                               shown: "\(name(of: word)): \(word.spelling)")]
         }
         if states.contains(.mabni) {
             let cell = IrabTips.mabniAnsweredAsAStateCell(on: word.wordSpec)

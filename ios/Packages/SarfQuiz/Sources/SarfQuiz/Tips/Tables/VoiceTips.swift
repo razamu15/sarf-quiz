@@ -18,7 +18,7 @@ extension Tip {
     /// A muḍāriʿ of Forms II, III and IV.
     static let voiceBeforeTheLastLetter = Tip(
         id: "voice-before-the-last-letter",
-        english: "In Forms II, III and IV the prefix has a ḍamma in both voices. Look before the last letter: "
+        english: "In Forms II, III and IV the prefix has a ḍamma in both voices. Look at the ʿayn kalima: "
             + "kasra is maʿrūf, fatḥa is majhūl.",
         arabicExample: "يُكْتِبُ · يُكْتَبُ")
 
@@ -31,21 +31,22 @@ extension Tip {
     /// A Form I hollow māḍī whose pronoun keeps the long vowel: قَالَ, not قُلْتُ.
     static let voiceHollowFirstVowel = Tip(
         id: "voice-hollow-first-vowel",
-        english: "In a Form I hollow verb that keeps its long vowel, a kasra on the first letter means majhūl. "
+        english: "In a Form I ajwaf verb that keeps its long vowel, a kasra on the first letter means majhūl. "
             + "A fatḥa means maʿrūf.",
         arabicExample: "قِيلَ · قَالَ")
 
     /// A Form I doubled māḍī written with a shadda: مَدَّ, not مَدَدْتُ.
     static let voiceDoubledDamma = Tip(
         id: "voice-doubled-damma",
-        english: "In a Form I doubled verb written with a shadda, a ḍamma on the first letter means majhūl. "
+        english: "In a Form I muḍāʿaf verb written with a shadda, a ḍamma on the first letter means majhūl. "
             + "The kasra is lost in the shadda.",
         arabicExample: "مُدَّ · مَدَّ")
 
     /// A māḍī with the usual marks.
     static let voiceDammaThenKasra = Tip(
         id: "voice-damma-then-kasra",
-        english: "A ḍamma on the first letter and a kasra before the last means majhūl.",
+        english: "A ḍamma on the first letter and a kasra before the last root letter means majhūl. "
+            + "Anything else is maʿrūf.",
         arabicExample: "كُتِبَ · كَتَبَ")
 }
 

@@ -18,7 +18,7 @@ extension FormTips {
         .i: [
             .salim:        .tip(.formIOrIVInMudari),
             .mahmuz:       .tip(.formIOrIVInMudari),
-            .mudaaf:       .tip(.formIOrIVInMudari),
+            .mudaaf:       .tip(.formDoubledShadda),
             .mithalWaw:    .tip(.formIOrIVInMudari),
             .mithalYa:     .tip(.formIOrIVInMudari),
             .ajwafWaw:     .tip(.formIOrIVInMudari),
@@ -57,7 +57,7 @@ extension FormTips {
         .iv: [
             .salim:        .tip(.formIOrIVInMudari),
             .mahmuz:       .tip(.formIOrIVInMudari),
-            .mudaaf:       .tip(.formIOrIVInMudari),
+            .mudaaf:       .tip(.formDoubledShadda),
             .mithalWaw:    .tip(.formIOrIVInMudari),
             .mithalYa:     .tip(.formIOrIVInMudari),
             .ajwafWaw:     .tip(.formIOrIVInMudari),

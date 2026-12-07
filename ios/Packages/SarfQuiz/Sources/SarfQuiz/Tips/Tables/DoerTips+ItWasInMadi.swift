@@ -12,7 +12,7 @@ extension Tip {
     /// هُوَ in a defective māḍī, which ends in the root's weak letter: دَعَا, رَمَى, دُعِيَ.
     static let doerMadiHuwaDefective = Tip(
         id: "doer-madi-huwa-defective",
-        english: "In a defective verb, هُوَ has no ending. The ا, ى or ي on the end stands for the root's last letter.",
+        english: "In a nāqiṣ verb, هُوَ has no ending. The ا, ى or ي on the end stands for the root's last letter.",
         arabicExample: "دَعَا · رَمَى")
 
     /// هُمَا in the māḍī: كَتَبَا.
@@ -24,7 +24,7 @@ extension Tip {
     /// هُمَا in a defective māḍī, set apart from هُوَ's ا: دَعَوَا · دَعَا.
     static let doerMadiHumaDefective = Tip(
         id: "doer-madi-huma-defective",
-        english: "In a defective verb, هُمَا has a و or ي before the ending ـَا.",
+        english: "In a nāqiṣ verb, هُمَا has a و or ي before the ending ـَا.",
         arabicExample: "دَعَوَا · دَعَا")
 
     /// هُمْ in the māḍī: كَتَبُوا, دَعَوْا.

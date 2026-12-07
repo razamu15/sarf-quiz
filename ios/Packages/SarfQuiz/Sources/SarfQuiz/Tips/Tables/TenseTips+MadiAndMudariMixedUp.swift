@@ -20,9 +20,9 @@ extension TenseTips {
         .iv:    .tip(.tenseFormIVHamza),
         .v:     .tip(.tenseFormVOrVITa),
         .vi:    .tip(.tenseFormVOrVITa),
-        .vii:   .tip(.tenseHelperAlif),
-        .viii:  .tip(.tenseHelperAlif),
+        .vii:   .tip(.tenseHamzatAlWasl),
+        .viii:  .tip(.tenseHamzatAlWasl),
         .ix:    .noTip,
-        .x:     .tip(.tenseHelperAlif),
+        .x:     .tip(.tenseHamzatAlWasl),
     ]
 }
