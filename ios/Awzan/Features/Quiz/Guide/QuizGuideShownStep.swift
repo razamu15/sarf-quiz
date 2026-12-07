@@ -2,7 +2,7 @@
 
 /// The callout to draw now, and which step it is of how many.
 ///
-///     Pick one chip in each row   1 of 3   not last
+///     Answer every row   1 of 3   not last
 ///
 /// Used by: QuizGuide.shownStep(at:) (makes it), QuizGuideLayer and QuizGuideCard (draw it);
 /// QuizGuideTests.

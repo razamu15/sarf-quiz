@@ -85,7 +85,7 @@
 
 | type | step | points at | bold line | sentence |
 |---|---|---|---|---|
-| Break down the word | 1, asked | the first parse row | Pick one chip in each row | Each row is one fact about the word. |
+| Break down the word | 1, asked | the first parse row | Answer every row | Each row is one fact about the word. Some take more than one answer. |
 | | 2, asked | Check | Then tap Check | You can change your picks until you do. |
 | | 3, checked right | the answer sheet | The sheet sums it up | Tap Full table to see the word in its chart. |
 | | 3, missed | the answer sheet | Drag up to see why | The sheet says what went wrong, with a tip. |

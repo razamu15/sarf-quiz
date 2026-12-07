@@ -31,8 +31,8 @@ struct QuizGuideWordingTests {
         guard case .callouts(let steps) = QuizGuideWording.plan(for: .identify) else {
             Issue.record("Break down the word has callouts"); return
         }
-        #expect(steps[0].callout(at: .asked)?.title == "Pick one chip in each row")
-        #expect(steps[0].callout(at: .asked)?.line == "Each row is one fact about the word.")
+        #expect(steps[0].callout(at: .asked)?.title == "Answer every row")
+        #expect(steps[0].callout(at: .asked)?.line == "Each row is one fact about the word. Some take more than one answer.")
         #expect(steps[1].callout(at: .asked)?.title == "Then tap Check")
         #expect(steps[1].callout(at: .asked)?.line == "You can change your picks until you do.")
         #expect(steps[2].callout(at: .checkedRight)?.title == "The sheet sums it up")

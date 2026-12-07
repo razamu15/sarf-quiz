@@ -20,8 +20,8 @@ enum QuizGuideWording {
         case .identify:
             return .callouts([
                 .whileAsked(QuizGuideCallout(
-                    target: .firstParseRow, title: "Pick one chip in each row",
-                    line: "Each row is one fact about the word.")),
+                    target: .firstParseRow, title: "Answer every row",
+                    line: "Each row is one fact about the word. Some take more than one answer.")),
                 .whileAsked(QuizGuideCallout(
                     target: .checkButton, title: "Then tap Check",
                     line: "You can change your picks until you do.")),

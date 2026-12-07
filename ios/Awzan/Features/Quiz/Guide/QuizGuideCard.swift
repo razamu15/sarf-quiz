@@ -6,8 +6,8 @@ import SwiftUI
 /// the last step). VoiceOver moves to its bold line when it appears, and can leave it for
 /// the quiz behind, which stays in reach.
 ///
-///     Pick one chip in each row
-///     Each row is one fact about the word.
+///     Answer every row
+///     Each row is one fact about the word. Some take more than one answer.
 ///     1 of 3                      Skip  [ Next ]
 ///
 /// Used by: QuizGuideLayer.
