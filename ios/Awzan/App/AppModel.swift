@@ -65,9 +65,23 @@ final class AppModel {
     /// one up; the cover takes itself down, at Done or Quit.
     var quizCover: QuizCover?
 
+    /// What the student has seen of the welcome screen and the quiz callouts, kept on
+    /// this device.
+    let guidesSeen: GuidesSeen
+
+    /// The welcome screen over everything, or nil when it is not up. Up at launch until
+    /// it has been left once; More's How it works puts it up again.
+    var welcome: WelcomeVisit?
+
+    /// Whether the guides may show in this launch. Only a debug launch switch holds
+    /// them back.
+    private(set) var guidesInThisLaunch = GuidesInThisLaunch.shownUntilSeen
+
     private init(settings: Settings, lexicon: LexiconService, conjugation: ConjugationService,
-                 historyContainer: ModelContainer, weakSpotsReset: WeakSpotsReset) {
+                 historyContainer: ModelContainer, weakSpotsReset: WeakSpotsReset, guidesSeen: GuidesSeen) {
         self.settings = settings
+        self.guidesSeen = guidesSeen
+        welcome = WelcomeVisit.atLaunch(seen: guidesSeen.welcomeExit)
         self.lexicon = lexicon
         self.conjugation = conjugation
         self.historyContainer = historyContainer
@@ -99,8 +113,8 @@ final class AppModel {
     // simulator's store. The default says it is never synced, though with no
     // iCloud entitlement it couldn't be. Its file is SwiftData's own default,
     // `default.store` in Application Support: a stored name, pinned by a test.
-    // The weak spots' reset date is kept in the app's UserDefaults, unless a test
-    // hands in a store of its own.
+    // The weak spots' reset date and the guides' seen facts are kept in the app's
+    // UserDefaults, unless a test hands in a store of its own.
     /// Loads the lexicon, then the conjugation service, from what is bundled,
     /// and opens the store of saved history that `historyStore` describes: the
     /// one on this device, unless a test hands in another, in memory or in a
@@ -114,7 +128,8 @@ final class AppModel {
     static func load(
         settings: Settings = Settings(),
         historyStore: ModelConfiguration = ModelConfiguration(cloudKitDatabase: .none),
-        weakSpotsResetStore: any WeakSpotsResetStore = UserDefaults.standard
+        weakSpotsResetStore: any WeakSpotsResetStore = UserDefaults.standard,
+        guidesSeenStore: any GuidesSeenStore = UserDefaults.standard
     ) throws -> AppModel {
         let lexicon = try LexiconService.load()
         let conjugation = try ConjugationService.load()
@@ -123,7 +138,18 @@ final class AppModel {
         let historyContainer = try ModelContainer(for: Schema(versionedSchema: HistorySchemaV1.self),
                                                   configurations: historyStore)
         return AppModel(settings: settings, lexicon: lexicon, conjugation: conjugation,
-                        historyContainer: historyContainer, weakSpotsReset: WeakSpotsReset(store: weakSpotsResetStore))
+                        historyContainer: historyContainer, weakSpotsReset: WeakSpotsReset(store: weakSpotsResetStore),
+                        guidesSeen: GuidesSeen(store: guidesSeenStore))
+    }
+
+    /// Keeps the welcome screen and the quiz callouts off for this launch, without
+    /// saving them as seen.
+    ///
+    /// Used by: AppRoot, when a debug launch switch opens the app for a screenshot;
+    /// WelcomeVisitTests.
+    func holdGuidesBack() {
+        guidesInThisLaunch = .heldBack
+        welcome = nil
     }
 
     /// Puts a tab back as it is when first opened, after a second tap on it at its
