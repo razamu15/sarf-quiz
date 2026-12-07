@@ -4,7 +4,7 @@
 // them at its own records, and version 1's stay declared as they shipped.
 /// A saved session, of the current schema version.
 ///
-/// Used by: HistoryService, StatsService (Home's hero), the session list, the history tests.
+/// Used by: HistoryService, StatsService (Home's last drill), the session list, the history tests.
 typealias SavedSession = HistorySchemaV1.SavedSession
 
 /// A saved answer, of the current schema version.

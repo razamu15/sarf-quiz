@@ -38,8 +38,8 @@ struct ResultsModel {
     /// One for each wrong answer, in the order asked.
     let misses: [Miss]
 
-    // CHOICE: the rows are the app's CategoryAccuracy, the type Home's weakest
-    // question row reads, not a Results type holding the same three facts.
+    // CHOICE: the rows are the app's CategoryAccuracy, not a Results type holding
+    // the same three facts.
     /// Each category the session judged, right out of answered, worst first. A
     /// parse card counts once in each of its rows.
     let byQuestion: [CategoryAccuracy]

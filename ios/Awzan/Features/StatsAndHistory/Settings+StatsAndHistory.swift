@@ -8,7 +8,8 @@ extension Settings {
     /// Whether the Stats | History page can be reached. It is the `detailedStats`
     /// lever, which only a debug build lets anyone turn on.
     ///
-    /// Used by: Home's stat strip, More's Study section, and statsAndHistoryDestination.
+    /// Used by: Home's weak spots row (HomeModel), More's Study section, and
+    /// statsAndHistoryDestination.
     var showsStatsAndHistory: Bool { self[.detailedStats] }
 
     /// Whether the Stats page has its History segment. Read only while the page is offered.

@@ -16,8 +16,8 @@ extension HistorySchemaV1 {
     ///
     /// Only HistoryService makes one.
     ///
-    /// Used by: HistoryService (opens, closes and deletes it), StatsService (Home's
-    /// hero), the session list, a replay from history.
+    /// Used by: HistoryService (opens, closes and deletes it), StatsService (Home's last
+    /// drill), the session list, a replay from history.
     @Model
     final class SavedSession {
         // CHOICE: a SessionKind's raw value, a plain string, so a query can compare it.

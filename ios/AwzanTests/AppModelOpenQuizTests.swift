@@ -54,7 +54,7 @@ final class AppModelOpenQuizTests {
     }
 
     /// The run's recorder saves through the app's history: a parse card answered, then ✕ and Quit, takes
-    /// the cover down and leaves a row per judged axis this week.
+    /// the cover down and leaves one question stored, with a row per judged axis.
     @Test func anAnswerIsSavedAndQuitTakesTheCoverDown() throws {
         #expect(app.openQuiz(drawingFrom: app.practice.counted.pool, as: .custom) == .opened)
         let cover = try #require(app.quizCover)
@@ -67,7 +67,7 @@ final class AppModelOpenQuizTests {
         cover.quit()
 
         #expect(app.quizCover == nil)
-        #expect(try app.stats.questionsThisWeek(asOf: .now) == 1)
+        #expect(try app.stats.storedQuestionCount() == 1)
         #expect(try app.stats.overallAccuracy()?.answered == rows.count)
     }
 }

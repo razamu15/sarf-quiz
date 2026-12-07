@@ -1,4 +1,4 @@
-// Home's hero: the drill of the latest session a Home drill started, whatever was played since.
+// Home's last drill: the drill of the latest session a Home drill started, whatever was played since.
 
 import Foundation
 import SarfQuiz
@@ -30,7 +30,7 @@ struct LastDrillPresetTests {
         try history.stats(try LocalClock.calendar(LocalClock.utc)).lastDrillPreset()
     }
 
-    /// Before any drill there is none: Home shows Sound verbs, "Start here".
+    /// Before any drill there is none: Home's switch starts on Sound verbs.
     @Test func noHistoryIsNoDrill() throws {
         #expect(try lastDrill(try HandBuiltHistory()) == nil)
     }

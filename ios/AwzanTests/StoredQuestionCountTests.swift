@@ -35,6 +35,5 @@ struct StoredQuestionCountTests {
         try history.saveTally(.mood, correct: 3, wrong: 4, at: longAgo)
         let stats = history.stats(try LocalClock.calendar(LocalClock.utc))
         #expect(try stats.storedQuestionCount() == 7)
-        #expect(try stats.questionsThisWeek(asOf: try LocalClock.time(LocalClock.utc, 11, 4, 12, 0)) == 0)
     }
 }
