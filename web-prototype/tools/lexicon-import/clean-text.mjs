@@ -147,25 +147,67 @@ function cleanSense(sense) {
     .replace(/\bs\. ?o\.(’s|'s)?/g, (_, possessive) => (possessive ? 'someone’s' : 'someone'))
     .replace(/\bs\. ?th\./g, 'something')
     .replace(/\bo\. ?s\./g, 'oneself')
+    // A bracket holding an abbreviation is a usage tag, not meaning: "(med.)", "(q. v.)".
+    .replace(/\s*\((?:[a-z]+\. ?)+\)/g, '')
     .replace(/\s+([,.])/g, '$1')
     .replace(/\s+/g, ' ')
     .replace(/[\s,.]+$/, '')
     .trim();
 }
 
+/** Verbs that mean nothing as a quiz meaning without the words after them. */
+const VERBS_THAT_NEED_THEIR_REST = new Set(['be', 'become', 'make', 'get', 'have', 'cause', 'let']);
+
+/**
+ * The quiz meaning: the first sense up to its first comma outside brackets, or
+ * null when it has no such comma or the cut leaves no meaning.
+ * "to write, pen, write down" → "to write".
+ * Used by: meaningsOf.
+ */
+export function quizHeadOf(sense) {
+  let depth = 0;
+  for (let i = 0; i < sense.length; i += 1) {
+    if (sense[i] === '(') depth += 1;
+    if (sense[i] === ')') depth = Math.max(0, depth - 1);
+    if (sense[i] === ',' && depth === 0) {
+      const head = sense.slice(0, i).trim();
+      // A head is a whole "to ..." phrase; anything shorter is no head at all.
+      if (!/^to \S/.test(head)) return null;
+      // "to be, come, go, or act, before someone": the verb alone says nothing.
+      if (VERBS_THAT_NEED_THEIR_REST.has(head.slice(3))) return null;
+      // "to take, or seek to take, fire": the comma opens an aside, not a list of meanings.
+      if (/^\s*(or|and)\s/.test(sense.slice(i + 1))) return null;
+      return head;
+    }
+  }
+  return null;
+}
+
 /**
  * The separate meanings of a verb, in the site's order, and whether any of them
- * names a direct object.
+ * names a direct object. The quiz asks meanings[0]: the first sense cut at its
+ * first comma, put in front of the full list when the cut makes it shorter.
  *
- *   "to write (هـ s. th.); to compose; كتب الكتاب to draw up the contract"
- *     →  { meanings: ["to write", "to compose"], takesDirectObject: true }
+ *   "to write, pen (هـ s. th.); to compose; كتب الكتاب to draw up the contract"
+ *     →  { meanings: ["to write", "to write, pen", "to compose"],
+ *          firstSense: "to write, pen", takesDirectObject: true }
  *
  * It stops at the first part that isn't a plain "to ..." sense, because what
  * follows a verb's senses is idioms and examples. `takesDirectObject` is true
  * or null, never false: no object sign is not proof the verb takes none.
+ * `firstSense` is null when there is no meaning at all.
  * Used by: parse.mjs.
  */
 export function meaningsOf(senses) {
+  const { senses: readSenses, takesDirectObject } = sensesOf(senses);
+  const firstSense = readSenses[0] ?? null;
+  const head = firstSense === null ? null : quizHeadOf(firstSense);
+  const meanings = head === null ? readSenses : [head, ...readSenses];
+  return { meanings, firstSense, takesDirectObject };
+}
+
+/** The cleaned senses, in order, and whether any names a direct object. */
+function sensesOf(senses) {
   const meanings = [];
   let takesDirectObject = null;
   for (const part of splitOutsideBrackets(senses)) {
@@ -181,7 +223,7 @@ export function meaningsOf(senses) {
     if (!meanings.includes(cleaned)) meanings.push(cleaned);
     if (arabicAt !== -1) break;
   }
-  return { meanings, takesDirectObject };
+  return { senses: meanings, takesDirectObject };
 }
 
 /**

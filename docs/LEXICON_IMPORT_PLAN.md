@@ -1,7 +1,7 @@
 # Lexicon import plan
 
 Import the Hans Wehr data that hanswehr.app serves into our lexicon, clean it, fill what it lacks, and track what
-has been verified. **Status: steps 1, 2 and 3a (the merge preview) are built; nothing has been merged into the lexicon.** Written
+has been verified. **Status: steps 1, 2, 3a (the merge preview) and 4 (the fill) are done; nothing has been merged into the lexicon.** Written
 2026-12-06.
 
 The app is for personal use for now. Wehr's text is under copyright; the owner has accepted that risk for personal
@@ -78,6 +78,40 @@ Still open in the merge:
 - About 100 hand maṣdars on Forms II to X are carried over with no verification row.
 - A hand fact can sit on a different verb from the site's first entry for the same letters (قدم).
 - A verified row on a form the site drops stops the run, on purpose.
+
+## What the fill gave (2026-12-07)
+
+The fills are in `tools/lexicon-import/fills/<type>.json`, written by model agents in batches of 50 roots: Sonnet
+for transitivity, the Form I maṣdar and the English parts, Opus for the bāb. The merge accepted every fill, and a
+second run is byte-identical.
+
+| Verb type | Complete forms |
+|---|---|
+| sālim | 4,163 of 4,292 |
+| mahmūz | 293 of 303 |
+| muḍāʿaf | 667 of 693 |
+| mithāl | 366 of 371 |
+| ajwaf | 913 of 940 |
+| nāqiṣ | 671 of 684 |
+| lafīf | 129 of 132 |
+| **All** | **7,202 of 7,415** |
+
+| Fact | Filled by the model | Still missing |
+|---|---|---|
+| bāb | 85 | 16 (nouns, passive-only and colloquial verbs) |
+| transitivity | 3,194 | 39 |
+| Form I maṣdar | 2,081, of which 225 match none the site prints and are flagged | 72 |
+| English parts | 6,034 | 106, mostly where the site's meaning is garbled |
+
+A missing fact was left out on purpose where the agent was not sure. Those forms stay held back (decision 6).
+
+Each agent also wrote down the site data that looked wrong (garbled headwords, typos such as "out" for "cut",
+senses under the wrong form). The notes are in `fills/batches/reports/`, which is not in git.
+
+- FUTURE FIX, stale English parts: a fill's `en` does not record which meaning it was written for, so a later
+  change to the cleaning rules can leave it describing the old meaning.
+- FUTURE FIX, site typos in meanings: the agents wrote the English parts from the corrected word in some places
+  ("turnaside" as "turned aside") while the meaning keeps the typo.
 
 ## What landing touches in the app (measured 2026-12-06)
 
@@ -216,7 +250,7 @@ Every rule gets a test. The bāb rule is measured against our 166 known bābs be
 | **3b · Landing** | the merged roots become the lexicon files; the app loads the complete forms from its own file | lexicon files, `verification/`, export, the app's loaders, Tables list, Practice count | the frozen 166 still pass every gate unchanged; the app opens and searches at full size |
 | **5 · Checklist page** | tick rows off | a small page over `verification/` | later; the ledger is shaped for it now |
 
-The order is 1, 2, 3a, 4, 3b, 5. Steps 1, 2 and 3a are built.
+The order is 1, 2, 3a, 4, 3b, 5. Steps 1, 2, 3a and 4 are done.
 
 ## What "everything right away" costs
 

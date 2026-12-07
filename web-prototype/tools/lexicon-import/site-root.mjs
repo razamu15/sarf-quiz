@@ -27,3 +27,41 @@ export function radicalsOf(siteRoot) {
   if (letters.some((letter) => letter === 'ا' || letter === 'ة')) return { radicals: null, reason: 'not-a-root-spelling' };
   return { radicals: letters, reason: null };
 }
+
+/**
+ * The radicals one site entry is filed under, or null with the reason.
+ *
+ * An entry can name two spellings ("عزو / عزي"). The one our lexicon already has
+ * wins, written as we write it (the entry أدى gives our أدي). Otherwise the first
+ * spelling that is a root wins; the entry's own names come before its search
+ * spellings, which write a hamza as a bare alif (سال for سأل).
+ *
+ * `ourRootsBySpelling` maps an our-root's spelling, read the way radicalsOf reads
+ * the site's, to our radicals: "ءدي" → ['أ', 'د', 'ي'].
+ * Used by: parse.mjs.
+ */
+export function entryRadicalsOf(entry, ourRootsBySpelling) {
+  const named = (entry.root ?? '').split('/').map((name) => name.trim()).filter((name) => name && !name.includes(' '));
+  const spellings = [...named, ...(entry.searchableRoots ?? [])].map((spelling) => radicalsOf(spelling));
+  const usable = spellings.filter((spelling) => spelling.radicals !== null);
+  if (usable.length === 0) return { radicals: null, reason: spellings[0]?.reason ?? 'no-root-spelling' };
+  const ours = usable.find((spelling) => ourRootsBySpelling.has(spelling.radicals.join('')));
+  if (ours) return { radicals: [...ourRootsBySpelling.get(ours.radicals.join(''))], reason: null };
+  return { radicals: usable[0].radicals, reason: null };
+}
+
+/**
+ * Our roots keyed the way radicalsOf reads a spelling, so a site entry can find them.
+ * Throws on one of ours that radicalsOf can't read, or two of ours that read the same.
+ * Used by: parse.mjs, for entryRadicalsOf.
+ */
+export function ourRootsBySpellingOf(ourRoots) {
+  const bySpelling = new Map();
+  for (const { root } of ourRoots) {
+    const { radicals, reason } = radicalsOf(root.join(''));
+    if (radicals === null) throw new Error(`site-root: our root ${root.join('')} can't be read as a spelling (${reason})`);
+    if (bySpelling.has(radicals.join(''))) throw new Error(`site-root: our roots ${bySpelling.get(radicals.join('')).join('')} and ${root.join('')} read the same`);
+    bySpelling.set(radicals.join(''), root);
+  }
+  return bySpelling;
+}

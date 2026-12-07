@@ -216,7 +216,9 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
   the quiz meaning is the first comma item of the first sense.
 - **Fill tooling built:** a batch maker, a checker, and a merge that reads `fills/<type>.json`. A 50-root sālim
   pilot is the next thing for you to review.
-- **Not done:** the full fill (step 4), landing in the lexicon and the app (step 3b), the checklist page.
+- **Fill done (2026-12-07):** model agents filled bāb, transitivity, Form I maṣdar and English parts for every
+  verb type. 7,202 of 7,415 forms are complete; the rest stay held back.
+- **Not done:** landing in the lexicon and the app (step 3b), the checklist page.
 - **Earlier (2026-11-28):** an overview page of the iOS code and an engine reading order, at
   `.lavish/ios-overview.html`. On 2026-11-11 all worktrees were removed; the branches are kept.
 

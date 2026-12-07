@@ -1,0 +1,923 @@
+{
+ "ولي": {
+  "II": {
+   "en": {
+    "past": "turned",
+    "pp": "turned",
+    "pres3": "turns",
+    "ing": "turning"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "brought close",
+    "pp": "brought close",
+    "pres3": "brings close",
+    "ing": "bringing close"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "occupied",
+    "pp": "occupied",
+    "pres3": "occupies",
+    "ing": "occupying"
+   }
+  },
+  "VI": {
+   "en": {
+    "past": "followed in succession",
+    "pres3": "follows in succession",
+    "ing": "following in succession"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "possessed oneself",
+    "pres3": "possesses oneself",
+    "ing": "possessing oneself"
+   }
+  }
+ },
+ "وري": {
+  "I": {
+   "trans": false,
+   "masdar": "وَرْي",
+   "en": {
+    "past": "kindled",
+    "pres3": "kindles",
+    "ing": "kindling"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "kindled",
+    "pp": "kindled",
+    "pres3": "kindles",
+    "ing": "kindling"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "tried to keep secret",
+    "pres3": "tries to keep secret",
+    "ing": "trying to keep secret"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "kindled",
+    "pp": "kindled",
+    "pres3": "kindles",
+    "ing": "kindling"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "hid",
+    "pres3": "hides",
+    "ing": "hiding"
+   }
+  },
+  "VI": {
+   "en": {
+    "past": "hid",
+    "pres3": "hides",
+    "ing": "hiding"
+   }
+  }
+ },
+ "وفي": {
+  "II": {
+   "en": {
+    "past": "brought up to standard",
+    "pp": "brought up to standard",
+    "pres3": "brings up to standard",
+    "ing": "bringing up to standard"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "came",
+    "pres3": "comes",
+    "ing": "coming"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "gave to the full",
+    "pp": "given to the full",
+    "pres3": "gives to the full",
+    "ing": "giving to the full"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "exacted fully",
+    "pp": "exacted fully",
+    "pres3": "exacts fully",
+    "ing": "exacting fully"
+   }
+  },
+  "VI": {
+   "trans": false
+  },
+  "X": {
+   "en": {
+    "past": "received in full",
+    "pp": "received in full",
+    "pres3": "receives in full",
+    "ing": "receiving in full"
+   }
+  }
+ },
+ "وقي": {
+  "I": {
+   "en": {
+    "past": "guarded",
+    "pp": "guarded",
+    "pres3": "guards",
+    "ing": "guarding"
+   }
+  }
+ },
+ "وعي": {
+  "I": {
+   "en": {
+    "past": "held",
+    "pp": "held",
+    "pres3": "holds",
+    "ing": "holding"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "warned",
+    "pp": "warned",
+    "pres3": "warns",
+    "ing": "warning"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "put",
+    "pp": "put",
+    "pres3": "puts",
+    "ing": "putting"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "acted with caution",
+    "pres3": "acts with caution",
+    "ing": "acting with caution"
+   }
+  }
+ },
+ "ودي": {
+  "I": {
+   "en": {
+    "past": "paid blood money",
+    "pp": "paid blood money",
+    "pres3": "pays blood money",
+    "ing": "paying blood money"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "perished",
+    "pres3": "perishes",
+    "ing": "perishing"
+   }
+  }
+ },
+ "وهي": {
+  "IV": {
+   "trans": true,
+   "en": {
+    "past": "weakened",
+    "pp": "weakened",
+    "pres3": "weakens",
+    "ing": "weakening"
+   }
+  }
+ },
+ "حيي": {
+  "II": {
+   "en": {
+    "past": "kept alive",
+    "pp": "kept alive",
+    "pres3": "keeps alive",
+    "ing": "keeping alive"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "lent life",
+    "pp": "lent life",
+    "pres3": "lends life",
+    "ing": "lending life"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "spared someone’s life",
+    "pp": "spared someone’s life",
+    "pres3": "spares someone’s life",
+    "ing": "sparing someone’s life"
+   }
+  }
+ },
+ "قوي": {
+  "II": {
+   "en": {
+    "past": "made strong or vigorous",
+    "pp": "made strong or vigorous",
+    "pres3": "makes strong or vigorous",
+    "ing": "making strong or vigorous"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "vied or competed in strength",
+    "pres3": "vies or competes in strength",
+    "ing": "vying or competing in strength"
+   }
+  },
+  "IV": {
+   "trans": false
+  },
+  "VIII": {
+   "en": {
+    "past": "claimed for oneself",
+    "pres3": "claims for oneself",
+    "ing": "claiming for oneself"
+   }
+  }
+ },
+ "سوي": {
+  "II": {
+   "en": {
+    "past": "evened",
+    "pp": "evened",
+    "pres3": "evens",
+    "ing": "evening"
+   }
+  }
+ },
+ "طوي": {
+  "I": {
+   "en": {
+    "past": "folded",
+    "pp": "folded",
+    "pres3": "folds",
+    "ing": "folding"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "coiled",
+    "pres3": "coils",
+    "ing": "coiling"
+   }
+  }
+ },
+ "روي": {
+  "I": {
+   "en": {
+    "past": "drank one’s fill",
+    "pres3": "drinks one’s fill",
+    "ing": "drinking one’s fill"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "quenched someone’s thirst",
+    "pp": "quenched someone’s thirst",
+    "pres3": "quenches someone’s thirst",
+    "ing": "quenching someone’s thirst"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "gave to drink",
+    "pp": "given to drink",
+    "pres3": "gives to drink",
+    "ing": "giving to drink"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "drew",
+    "pp": "drawn",
+    "pres3": "draws",
+    "ing": "drawing"
+   }
+  },
+  "VIII": {
+   "trans": false,
+   "en": {
+    "past": "quenched one’s thirst",
+    "pres3": "quenches one’s thirst",
+    "ing": "quenching one’s thirst"
+   }
+  }
+ },
+ "نوي": {
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "meowed",
+    "pres3": "meows",
+    "ing": "meowing"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "made an enemy of someone",
+    "pp": "made an enemy of someone",
+    "pres3": "makes an enemy of someone",
+    "ing": "making an enemy of someone"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "proposed",
+    "pp": "proposed",
+    "pres3": "proposes",
+    "ing": "proposing"
+   }
+  }
+ },
+ "شوي": {
+  "I": {
+   "en": {
+    "past": "broiled",
+    "pp": "broiled",
+    "pres3": "broils",
+    "ing": "broiling"
+   }
+  }
+ },
+ "لوي": {
+  "I": {
+   "masdar": "لَيّ",
+   "en": {
+    "past": "turned",
+    "pp": "turned",
+    "pres3": "turns",
+    "ing": "turning"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "bent",
+    "pp": "bent",
+    "pres3": "bends",
+    "ing": "bending"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "turned",
+    "pp": "turned",
+    "pres3": "turns",
+    "ing": "turning"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "يوم": {
+  "III": {
+   "en": {
+    "past": "hired by the day",
+    "pp": "hired by the day",
+    "pres3": "hires by the day",
+    "ing": "hiring by the day"
+   }
+  }
+ },
+ "غيي": {
+  "II": {
+   "en": {
+    "past": "hoisted",
+    "pp": "hoisted",
+    "pres3": "hoists",
+    "ing": "hoisting"
+   }
+  }
+ },
+ "حوي": {
+  "I": {
+   "masdar": "حَوْي",
+   "en": {
+    "past": "gathered",
+    "pp": "gathered",
+    "pres3": "gathers",
+    "ing": "gathering"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "curled",
+    "pres3": "curls",
+    "ing": "curling"
+   }
+  },
+  "VIII": {
+   "en": {
+    "past": "encompassed",
+    "pp": "encompassed",
+    "pres3": "encompasses",
+    "ing": "encompassing"
+   }
+  }
+ },
+ "وكي": {
+  "I": {
+   "masdar": "وَكْي",
+   "en": {
+    "past": "tied up",
+    "pp": "tied up",
+    "pres3": "ties up",
+    "ing": "tying up"
+   }
+  }
+ },
+ "صوي": {
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "dried up",
+    "pres3": "dries up",
+    "ing": "drying up"
+   }
+  }
+ },
+ "جوي": {
+  "I": {
+   "trans": false,
+   "masdar": "جَوَى"
+  }
+ },
+ "ذوي": {
+  "IV": {
+   "trans": true,
+   "en": {
+    "past": "caused to wilt",
+    "pp": "caused to wilt",
+    "pres3": "causes to wilt",
+    "ing": "causing to wilt"
+   }
+  }
+ },
+ "وصو": {
+  "II": {
+   "en": {
+    "past": "entrusted",
+    "pp": "entrusted",
+    "pres3": "entrusts",
+    "ing": "entrusting"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "entrusted",
+    "pp": "entrusted",
+    "pres3": "entrusts",
+    "ing": "entrusting"
+   }
+  },
+  "X": {
+   "trans": false,
+   "en": {
+    "past": "made something one’s concern",
+    "pres3": "makes something one’s concern",
+    "ing": "making something one’s concern"
+   }
+  }
+ },
+ "وتي": {
+  "III": {
+   "en": {
+    "past": "came",
+    "pres3": "comes",
+    "ing": "coming"
+   }
+  }
+ },
+ "وخي": {
+  "I": {
+   "masdar": "وَخْي",
+   "en": {
+    "past": "intended",
+    "pp": "intended",
+    "pres3": "intends",
+    "ing": "intending"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "intended",
+    "pp": "intended",
+    "pres3": "intends",
+    "ing": "intending"
+   }
+  },
+  "V": {
+   "en": {
+    "past": "intended",
+    "pp": "intended",
+    "pres3": "intends",
+    "ing": "intending"
+   }
+  }
+ },
+ "وزي": {
+  "VI": {
+   "trans": false
+  }
+ },
+ "غوي": {
+  "I": {
+   "masdar": "غَوَايَة",
+   "en": {
+    "past": "strayed from the right way",
+    "pres3": "strays from the right way",
+    "ing": "straying from the right way"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "misguided",
+    "pp": "misguided",
+    "pres3": "misguides",
+    "ing": "misguiding"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "misguided",
+    "pp": "misguided",
+    "pres3": "misguides",
+    "ing": "misguiding"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "misguided",
+    "pp": "misguided",
+    "pres3": "misguides",
+    "ing": "misguiding"
+   }
+  }
+ },
+ "وحي": {
+  "I": {
+   "trans": false,
+   "masdar": "وَحْي",
+   "en": {
+    "past": "inspired",
+    "pres3": "inspires",
+    "ing": "inspiring"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "inspired",
+    "pres3": "inspires",
+    "ing": "inspiring"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "asked someone’s advice",
+    "pp": "asked someone’s advice",
+    "pres3": "asks someone’s advice",
+    "ing": "asking someone’s advice"
+   }
+  }
+ },
+ "زيي": {
+  "II": {
+   "en": {
+    "past": "dressed",
+    "pp": "dressed",
+    "pres3": "dresses",
+    "ing": "dressing"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "dressed",
+    "pres3": "dresses",
+    "ing": "dressing"
+   }
+  }
+ },
+ "ضوي": {
+  "I": {
+   "trans": false,
+   "en": {
+    "past": "resorted",
+    "pres3": "resorts",
+    "ing": "resorting"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "weakened",
+    "pp": "weakened",
+    "pres3": "weakens",
+    "ing": "weakening"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "joined",
+    "pres3": "joins",
+    "ing": "joining"
+   }
+  }
+ },
+ "خوي": {
+  "I": {
+   "trans": false,
+   "masdar": "خَوَاء"
+  },
+  "III": {
+   "en": {
+    "past": "joined",
+    "pp": "joined",
+    "pres3": "joins",
+    "ing": "joining"
+   }
+  }
+ },
+ "ءوي": {
+  "II": {
+   "en": {
+    "past": "sheltered",
+    "pp": "sheltered",
+    "pres3": "shelters",
+    "ing": "sheltering"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "sought shelter",
+    "pres3": "seeks shelter",
+    "ing": "seeking shelter"
+   }
+  }
+ },
+ "هوي": {
+  "I": {
+   "trans": false,
+   "masdar": "هُوِيّ",
+   "en": {
+    "past": "dropped",
+    "pres3": "drops",
+    "ing": "dropping"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "aired",
+    "pp": "aired",
+    "pres3": "airs",
+    "ing": "airing"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "showed oneself complaisant",
+    "pres3": "shows oneself complaisant",
+    "ing": "showing oneself complaisant"
+   }
+  },
+  "IV": {
+   "trans": false,
+   "en": {
+    "past": "fell down",
+    "pres3": "falls down",
+    "ing": "falling down"
+   }
+  },
+  "V": {
+   "trans": false
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "broke down",
+    "pres3": "breaks down",
+    "ing": "breaking down"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "fell down",
+    "pres3": "falls down",
+    "ing": "falling down"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "attracted",
+    "pp": "attracted",
+    "pres3": "attracts",
+    "ing": "attracting"
+   }
+  }
+ },
+ "دوي": {
+  "I": {
+   "trans": false,
+   "masdar": "دَوِيّ",
+   "en": {
+    "past": "sounded",
+    "pres3": "sounds",
+    "ing": "sounding"
+   },
+   "bab": "ai"
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "sounded",
+    "pres3": "sounds",
+    "ing": "sounding"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "treated",
+    "pp": "treated",
+    "pres3": "treats",
+    "ing": "treating"
+   }
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "treated oneself",
+    "pres3": "treats oneself",
+    "ing": "treating oneself"
+   }
+  }
+ },
+ "وشي": {
+  "I": {
+   "masdar": "وَشْي",
+   "en": {
+    "past": "embellished",
+    "pp": "embellished",
+    "pres3": "embellishes",
+    "ing": "embellishing"
+   }
+  },
+  "II": {
+   "en": {
+    "past": "embellished",
+    "pp": "embellished",
+    "pres3": "embellishes",
+    "ing": "embellishing"
+   }
+  }
+ },
+ "وسي": {
+  "IV": {
+   "en": {
+    "past": "shaved",
+    "pp": "shaved",
+    "pres3": "shaves",
+    "ing": "shaving"
+   }
+  }
+ },
+ "وني": {
+  "I": {
+   "trans": false,
+   "masdar": "وَنْي"
+  },
+  "II": {
+   "trans": false
+  },
+  "VI": {
+   "trans": false,
+   "en": {
+    "past": "flagged",
+    "pres3": "flags",
+    "ing": "flagging"
+   }
+  }
+ },
+ "ثوي": {
+  "I": {
+   "trans": false,
+   "masdar": "ثَوَاء",
+   "en": {
+    "past": "stayed",
+    "pres3": "stays",
+    "ing": "staying"
+   }
+  },
+  "IV": {
+   "en": {
+    "past": "stayed",
+    "pres3": "stays",
+    "ing": "staying"
+   }
+  }
+ },
+ "عوي": {
+  "I": {
+   "trans": false,
+   "masdar": "عُوَاء",
+   "en": {
+    "past": "howled",
+    "pres3": "howls",
+    "ing": "howling"
+   }
+  },
+  "III": {
+   "en": {
+    "past": "howled",
+    "pres3": "howls",
+    "ing": "howling"
+   }
+  },
+  "X": {
+   "en": {
+    "past": "made howl",
+    "pp": "made to howl",
+    "pres3": "makes howl",
+    "ing": "making howl"
+   }
+  }
+ },
+ "كوي": {
+  "I": {
+   "masdar": "كَيّ",
+   "en": {
+    "past": "burned",
+    "pp": "burned",
+    "pres3": "burns",
+    "ing": "burning"
+   }
+  },
+  "VIII": {
+   "trans": false
+  }
+ },
+ "زوي": {
+  "I": {
+   "masdar": "زَيّ",
+   "en": {
+    "past": "contracted",
+    "pp": "contracted",
+    "pres3": "contracts",
+    "ing": "contracting"
+   }
+  },
+  "II": {
+   "trans": false,
+   "en": {
+    "past": "withdrew into a corner",
+    "pres3": "withdraws into a corner",
+    "ing": "withdrawing into a corner"
+   }
+  },
+  "V": {
+   "trans": false,
+   "en": {
+    "past": "withdrew into a corner",
+    "pres3": "withdraws into a corner",
+    "ing": "withdrawing into a corner"
+   }
+  },
+  "VII": {
+   "trans": false,
+   "en": {
+    "past": "withdrew into a corner",
+    "pres3": "withdraws into a corner",
+    "ing": "withdrawing into a corner"
+   }
+  }
+ }
+}

@@ -9,7 +9,8 @@
 // A parsed form, with what the site gave and nothing else:
 //
 //   { headword: 'كَتَبَ', transliteration: 'kataba u',
-//     meanings: ['to write, pen, ...', 'to compose, ...'],
+//     meanings: ['to write', 'to write, pen, ...', 'to compose, ...'],   // the quiz asks the first
+//     firstSense: 'to write, pen, ...',
 //     bab: 'au', babReason: null, otherBabReadings: [],
 //     masdarHints: [{ arabic: 'كتابة', transliteration: 'kitāba' }],
 //     takesDirectObject: true,          // true or null, never false
@@ -17,24 +18,25 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { FORM_IDS, groupOfVerbType } from '../../js/vocabulary.js';
-import { classify } from '../../js/lexicon/lexicon-service.js';
+import { LEXICON, classify } from '../../js/lexicon/lexicon-service.js';
 import { babFromSite } from './bab-rule.mjs';
 import { masdarHintsOf, meaningsOf, openingOf, plain } from './clean-text.mjs';
 import { MANIFEST_PATH, PARSED_DIR, PARSED_ROOTS_PATH, SKIPPED_PATH, sourceDataPath } from './paths.mjs';
-import { radicalsOf } from './site-root.mjs';
+import { entryRadicalsOf, ourRootsBySpellingOf } from './site-root.mjs';
 
 /** One of the site's verb rows as a parsed form, or null with the reason it isn't one. */
 function parseForm(row, verbType) {
   if (!FORM_IDS.includes(row.form)) return { form: null, reason: 'form-above-x' };
   const { isVerb, bracketGroups, italicNotes, senses } = openingOf(row.translation?.text ?? '');
   if (!isVerb) return { form: null, reason: 'not-a-verb' };
-  const { meanings, takesDirectObject } = meaningsOf(senses);
+  const { meanings, firstSense, takesDirectObject } = meaningsOf(senses);
   if (meanings.length === 0) return { form: null, reason: 'no-readable-meaning' };
 
   const form = {
     headword: plain(row.text ?? ''),
     transliteration: plain(row.transliteration ?? ''),
     meanings,
+    firstSense,
     takesDirectObject,
     otherEntries: [],
   };
@@ -49,21 +51,18 @@ function parseForm(row, verbType) {
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
 const entries = JSON.parse(readFileSync(sourceDataPath(manifest.sha256), 'utf8'));
 
+const ourRootsBySpelling = ourRootsBySpellingOf(LEXICON);
 const rootsByKey = new Map();
 const skipped = [];
 
 for (const entry of entries) {
-  // An entry can list two spellings ("دعو / دعي"). The first that is a root of ours is used.
-  // The entry's own name comes first: the search spellings write a hamza as a bare alif (سال for سأل).
-  const named = (entry.root ?? '').split('/').map((name) => plain(name)).filter((name) => name && !name.includes(' '));
-  const spellings = [...named, ...(entry.searchableRoots ?? [])].map((spelling) => ({ spelling, ...radicalsOf(spelling) }));
-  const usable = spellings.find((candidate) => candidate.radicals !== null);
-  if (!usable) {
-    skipped.push({ siteRoot: entry.root, form: null, reason: spellings[0]?.reason ?? 'no-root-spelling' });
+  const { radicals, reason: spellingReason } = entryRadicalsOf({ ...entry, root: plain(entry.root ?? '') }, ourRootsBySpelling);
+  if (radicals === null) {
+    skipped.push({ siteRoot: entry.root, form: null, reason: spellingReason });
     continue;
   }
-  const key = usable.radicals.join('');
-  const verbType = classify(usable.radicals);
+  const key = radicals.join('');
+  const verbType = classify(radicals);
 
   for (const row of entry.forms ?? []) {
     const { form, reason } = parseForm(row, verbType);
@@ -72,7 +71,7 @@ for (const entry of entries) {
       continue;
     }
     if (!rootsByKey.has(key)) {
-      rootsByKey.set(key, { root: usable.radicals, type: verbType, siteRoots: [], forms: {} });
+      rootsByKey.set(key, { root: radicals, type: verbType, siteRoots: [], forms: {} });
     }
     const root = rootsByKey.get(key);
     if (!root.siteRoots.includes(entry.root)) root.siteRoots.push(entry.root);

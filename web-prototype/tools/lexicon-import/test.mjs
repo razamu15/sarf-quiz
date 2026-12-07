@@ -6,8 +6,8 @@
 
 import assert from 'node:assert/strict';
 import { babFromSite } from './bab-rule.mjs';
-import { masdarHintsOf, meaningsOf, openingOf, plain } from './clean-text.mjs';
-import { radicalsOf } from './site-root.mjs';
+import { masdarHintsOf, meaningsOf, openingOf, plain, quizHeadOf } from './clean-text.mjs';
+import { entryRadicalsOf, ourRootsBySpellingOf, radicalsOf } from './site-root.mjs';
 
 let checked = 0;
 const same = (actual, expected, what) => {
@@ -40,18 +40,31 @@ same(masdarHintsOf(nama.bracketGroups), [
 
 // --- meaningsOf ----------------------------------------------------------
 same(meaningsOf('to write, pen (هـ s. th.); to compose; كتب الكتاب to draw up the contract'), {
-  meanings: ['to write, pen', 'to compose'],
+  meanings: ['to write', 'to write, pen', 'to compose'],
+  firstSense: 'to write, pen',
   takesDirectObject: true,
-}, 'object brackets go, idioms are cut, a direct object is noticed');
+}, 'object brackets go, idioms are cut, a direct object is noticed, the quiz head comes first');
 same(meaningsOf('to learn, study (هـ s. th., على under s. o.), على العلم درس (ʿilm) to study under a teacher; to thresh'), {
-  meanings: ['to learn, study'],
+  meanings: ['to learn', 'to learn, study'],
+  firstSense: 'to learn, study',
   takesDirectObject: true,
 }, 'an idiom that runs on inside the first sense ends the list');
 same(meaningsOf('to come to s. o.’s (ل) aid; to gain a victory (على over)'), {
   meanings: ['to come to someone’s aid', 'to gain a victory'],
+  firstSense: 'to come to someone’s aid',
   takesDirectObject: null,
 }, 'a preposition is not a direct object, and silence is not "intransitive"');
 same(meaningsOf('to help; to help').meanings, ['to help'], 'a repeated sense is kept once');
+same(meaningsOf('falcon'), { meanings: [], firstSense: null, takesDirectObject: null }, 'no sense, no first sense');
+
+// --- quizHeadOf ----------------------------------------------------------
+same(quizHeadOf('to write, pen, write down'), 'to write', 'cut at the first comma');
+same(quizHeadOf('to write'), null, 'no comma, no head: the sense is not repeated');
+same(quizHeadOf('to give (to s. o., something), to hand over'), 'to give (to s. o., something)', 'a comma inside brackets is not a cut');
+same(quizHeadOf('to, from'), null, 'a head must be a whole "to ..." phrase');
+same(quizHeadOf('to be, come, go, or act, before someone'), null, 'a bare "to be" is no meaning');
+same(quizHeadOf('to take, or seek to take, fire'), null, 'a comma that opens an aside is not a list');
+same(meaningsOf('to purge (med.), relieve').meanings[0], 'to purge', 'a usage tag is dropped');
 
 // --- radicalsOf ----------------------------------------------------------
 same(radicalsOf('اخذ').radicals, ['ء', 'خ', 'ذ'], 'an opening alif is a hamza');
@@ -59,6 +72,19 @@ same(radicalsOf('سأل').radicals, ['س', 'ء', 'ل'], 'a seated hamza');
 same(radicalsOf('مد').radicals, ['م', 'د', 'د'], 'a doubled root written with two letters');
 same(radicalsOf('سال').reason, 'not-a-root-spelling', 'an alif in the middle is not a radical');
 same(radicalsOf('ترجم').reason, 'not-three-letters', 'four letters');
+
+// --- entryRadicalsOf -----------------------------------------------------
+const ourSpellings = ourRootsBySpellingOf([{ root: ['ع', 'ز', 'ي'] }, { root: ['أ', 'د', 'ي'] }, { root: ['و', 'ص', 'ي'] }]);
+same(entryRadicalsOf({ root: 'عزو / عزي', searchableRoots: ['عزو', 'عزي'] }, ourSpellings).radicals, ['ع', 'ز', 'ي'],
+  'an entry naming two spellings is filed under the one we have');
+same(entryRadicalsOf({ root: 'كنو / كني', searchableRoots: ['كنو', 'كني'] }, ourSpellings).radicals, ['ك', 'ن', 'و'],
+  'neither is ours: the first spelling, as before');
+same(entryRadicalsOf({ root: 'أدى', searchableRoots: ['ادى'] }, ourSpellings).radicals, ['أ', 'د', 'ي'],
+  'a hamza on its seat finds ours, written as we write it');
+same(entryRadicalsOf({ root: 'وصو', searchableRoots: ['وصو'] }, ourSpellings).radicals, ['و', 'ص', 'و'],
+  'the wāw spelling alone is never remapped to our yāʾ one');
+same(entryRadicalsOf({ root: 'ترجم', searchableRoots: [] }, ourSpellings), { radicals: null, reason: 'not-three-letters' }, 'no usable spelling');
+assert.throws(() => ourRootsBySpellingOf([{ root: ['أ', 'د', 'ي'] }, { root: ['ء', 'د', 'ي'] }]), /read the same/);
 
 // --- babFromSite ---------------------------------------------------------
 same(babFromSite('kataba u', 'salim'), { bab: 'au', otherReadings: [] }, 'sound');
