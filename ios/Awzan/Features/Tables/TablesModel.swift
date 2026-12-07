@@ -88,6 +88,22 @@ final class TablesModel {
         stage = .reading(verb)
     }
 
+    // CHOICE: starting over puts back the pickers and closes the comparison too,
+    // so the tab is as it was first opened, not only its search.
+    /// Puts the tab back as it is when first opened: the empty search over the
+    /// full list, no verb to go back to, the pickers at māḍī maʿrūf marfūʿ, no
+    /// table and no comparison.
+    ///
+    /// Used by: AppModel, for a second tap on the Tables tab.
+    func startOver() {
+        stage = .searching(query: "", returningTo: nil)
+        tense = .madi
+        voice = .malum
+        mood = .raf
+        isTableOpen = false
+        openComparison = nil
+    }
+
     /// Shows a verb from the search, in the form its row opens in.
     func choose(_ result: SearchResult) {
         guard case .searching = stage else { return }
