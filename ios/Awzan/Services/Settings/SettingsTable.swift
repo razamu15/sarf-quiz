@@ -6,16 +6,17 @@
 import SarfQuiz
 
 extension Setting where Value == Bool {
-    // Developer levers. All off in this version, except compareCharts.
+    // Developer levers. All off in this version, except detailedStats and compareCharts.
 
     /// Later version.
     static var aiExplain: Self {
         Setting(id: .aiExplain, audience: .dev, section: .developer, initial: false, label: "AI explanations")
     }
 
-    /// Turns the stats screens on or off. Nothing that records history reads it.
+    /// The Stats | History page and every way into it. On in every build; off
+    /// removes the page and its rows. Nothing that records history reads it.
     static var detailedStats: Self {
-        Setting(id: .detailedStats, audience: .dev, section: .developer, initial: false, label: "Detailed stats")
+        Setting(id: .detailedStats, audience: .dev, section: .developer, initial: true, label: "Detailed stats")
     }
 
     /// Tables' Compare button. On in every build; off removes the button and

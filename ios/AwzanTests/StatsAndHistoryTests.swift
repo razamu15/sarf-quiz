@@ -1,4 +1,4 @@
-// The Stats | History page and its ways in: reachable only while the detailedStats setting is on, Stats first, and both segments' models kept while the segment control switches.
+// The Stats | History page and its ways in: reachable only while the detailedStats setting is on, as it starts, Stats first, and both segments' models kept while the segment control switches.
 
 import SwiftData
 import SwiftUI
@@ -23,16 +23,17 @@ final class StatsAndHistoryTests {
 
     // MARK: The gate
 
-    @Test func theSettingIsOffUntilTurnedOn() {
-        #expect(app.settings.showsStatsAndHistory == false)
-        app.settings[.detailedStats] = true
+    @Test func theSettingIsOnUntilTurnedOff() {
         #expect(app.settings.showsStatsAndHistory == true)
         app.settings[.detailedStats] = false
         #expect(app.settings.showsStatsAndHistory == false)
+        app.settings[.detailedStats] = true
+        #expect(app.settings.showsStatsAndHistory == true)
     }
 
     /// With the setting off, a way in that sets its state still does not push the page.
     @Test func theSettingOffKeepsThePageUnpushedWhateverIsAsked() {
+        app.settings[.detailedStats] = false
         var asked = true
         let pushed = StatsAndHistoryScreen.isPushed(Binding(get: { asked }, set: { asked = $0 }), in: app.settings)
         #expect(pushed.wrappedValue == false)
@@ -72,6 +73,7 @@ final class StatsAndHistoryTests {
     /// The row is one more row of the Study group, under its settings, and the Show
     /// history setting comes with it.
     @Test func moreHasTheRowOnlyWhileTheSettingIsOn() throws {
+        app.settings[.detailedStats] = false
         let off = try studySection()
         app.settings[.detailedStats] = true
         let on = try studySection()

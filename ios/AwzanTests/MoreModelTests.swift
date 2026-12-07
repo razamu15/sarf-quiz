@@ -35,9 +35,10 @@ final class MoreModelTests {
     /// Each section's rows are the table's settings of that section, in its order.
     @Test func theRowsOfASectionAreItsSettingsInTableOrder() {
         #expect(model.settingRows(in: .study).map(\.id)
-            == [.appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks, .whyButtons])
+            == [.appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks, .showHistory, .whyButtons])
         #expect(model.settingRows(in: .study).map(\.title)
-            == ["Appearance", "Default quiz length", "Ask the doer by", "Show what a setup asks", "Why? buttons"])
+            == ["Appearance", "Default quiz length", "Ask the doer by", "Show what a setup asks", "Show history",
+                "Why? buttons"])
         #expect(model.settingRows(in: .fullTable).map(\.id)
             == [.fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark])
         #expect(model.settingRows(in: .fullTable).map(\.title) == ["Person labels", "Label language", "Gender"])
@@ -77,7 +78,7 @@ final class MoreModelTests {
         settings[.defaultQuizLength] = .five
         settings[.showWhatASetupAsks] = true
         let reopened = MoreModel(settings: Settings(defaults: defaults), bundle: .main)
-        #expect(reopened.settingRows(in: .study).map(\.selectedOption.label) == ["Night", "5", "Pronoun", "On", "On"])
+        #expect(reopened.settingRows(in: .study).map(\.selectedOption.label) == ["Night", "5", "Pronoun", "On", "On", "On"])
     }
 
     // MARK: Choosing

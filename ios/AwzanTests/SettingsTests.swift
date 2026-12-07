@@ -62,7 +62,7 @@ final class SettingsTests {
     @Test func eachSettingStartsAsShipped() {
         let settings = Settings(defaults: defaults)
         #expect(settings[.aiExplain] == false)
-        #expect(settings[.detailedStats] == false)
+        #expect(settings[.detailedStats] == true)
         #expect(settings[.compareCharts] == true)
         #expect(settings[.monetization] == false)
         #expect(settings[.mahmuzVerbs] == false)

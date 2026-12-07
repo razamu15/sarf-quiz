@@ -64,10 +64,10 @@ final class AppModelHomeTests {
         #expect(home.lastDrill == .played(.mutall))
         #expect(home.quickPracticeDrill == .mutall)
         #expect(home.savedAnswers == .atLeastOne)
-        // The Stats page is a developer setting, off on a fresh install.
-        #expect(home.destinations == [.practice, .tables])
-        app.settings[.detailedStats] = true
+        // The Stats page is offered on a fresh install; the row goes with it.
         #expect(home.destinations == [.practice, .tables, .stats])
+        app.settings[.detailedStats] = false
+        #expect(home.destinations == [.practice, .tables])
     }
 
     // MARK: Where each row lands

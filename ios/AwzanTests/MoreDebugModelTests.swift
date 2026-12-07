@@ -38,12 +38,12 @@ final class MoreDebugModelTests {
             == ["AI explanations", "Detailed stats", "Compare charts", "Subscription", "Mahmūz verbs", "Lafīf verbs"])
     }
 
-    /// Off · On on each; all off as shipped but Compare charts.
+    /// Off · On on each; all off as shipped but Detailed stats and Compare charts.
     @Test func eachLeverShowsWhatIsSet() throws {
         for row in model.leverRows {
             #expect(row.options.map(\.label) == ["Off", "On"], "\(row.id)")
         }
-        #expect(model.leverRows.map(\.selectedOption.label) == ["Off", "Off", "On", "Off", "Off", "Off"])
+        #expect(model.leverRows.map(\.selectedOption.label) == ["Off", "On", "On", "Off", "Off", "Off"])
     }
 
     @Test func turningALeverOnSavesIt() throws {

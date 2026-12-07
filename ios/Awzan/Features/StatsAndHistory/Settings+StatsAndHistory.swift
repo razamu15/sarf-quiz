@@ -6,7 +6,7 @@ extension Settings {
     // CHOICE: one gate, read by every way in and by the destination itself, so a
     // way in that forgot to check cannot open the page.
     /// Whether the Stats | History page can be reached. It is the `detailedStats`
-    /// lever, which only a debug build lets anyone turn on.
+    /// lever, on in every build; only a debug build lets anyone turn it off.
     ///
     /// Used by: Home's weak spots row (HomeModel), More's Study section, and
     /// statsAndHistoryDestination.
