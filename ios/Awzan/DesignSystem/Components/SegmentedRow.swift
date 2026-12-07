@@ -4,8 +4,8 @@
 // This replaces `Picker(.segmented)`, which can't disable a single segment (with
 // a reason) or show an English and an Arabic label together.
 //
-// Used by: Tables' tense, voice and mood rows, More's setting rows, and Practice's
-// quiz length.
+// Used by: Tables' tense, voice and mood rows, More's setting rows, Practice's
+// quiz length, and Home's Quick practice switch.
 
 import SwiftUI
 
@@ -113,7 +113,8 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
 ///
 /// Used by: Tables' tense, voice and mood rows; More's setting rows (Study, and the
 /// debug page's levers); SetupBar, for the quiz length; the Stats | History page's
-/// control and the Stats breakdown's scope; the gallery's benches; and
+/// control and the Stats breakdown's scope; DrillCard, for Home's Quick practice
+/// switch; the gallery's benches; and
 /// SegmentedRowTests.
 public struct SegmentedRow<Value: Hashable>: View {
     private let segments: [Segment<Value>]
