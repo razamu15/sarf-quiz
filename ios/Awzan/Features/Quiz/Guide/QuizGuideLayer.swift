@@ -4,8 +4,11 @@ import SwiftUI
 
 // CHOICE: the dim lets every touch through, so the bright target, and the rest of the
 // quiz, can still be used while a callout is up; only the card takes taps.
-// CHOICE: a step whose target is not on screen shows nothing, rather than a card that
+// CHOICE: a step whose target is not drawn shows nothing, rather than a card that
 // points nowhere.
+// FUTURE FIX, a target below the fold: at the largest text sizes the first row can sit
+// below the fold; the card shows and the student scrolls the quiz to bring the row up.
+// Scrolling the target into view when its step shows would save that scroll.
 /// The guide's step for the screen's stage, drawn over the Quiz screen: everything
 /// dimmed but the target, which is outlined, and the card above or below it, on the
 /// side with more room, so it never covers the target. It follows the target's real
