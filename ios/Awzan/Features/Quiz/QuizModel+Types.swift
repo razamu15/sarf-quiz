@@ -52,7 +52,7 @@ extension QuizModel {
     /// The question in one sentence, and how to answer it.
     ///
     ///     Parse this word · Pick an answer in every row, then tap Check.
-    ///     Which derivative is this? · Select the type of derived noun that this word is.
+    ///     Write this verb · Put a ḥaraka on every letter: · دَرَسَ / درس
     ///
     /// Used by: QuizModel.ask, which the Quiz screen draws as a heading above the card and
     /// a hint under it; HistoryQuestionModel.ask.
@@ -61,6 +61,8 @@ extension QuizModel {
         let sentence: String
         /// The line under the card; every question type has one.
         let hint: String
+        /// The vowelled and bare words after the hint, on a typed question; nil on any other.
+        let hintExample: VowellingExample?
     }
 
     /// The answers under the ask, in the question's own mode.

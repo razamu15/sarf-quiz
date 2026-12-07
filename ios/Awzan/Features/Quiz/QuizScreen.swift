@@ -113,7 +113,7 @@ struct QuizScreen: View {
                                 .id(Self.topAnchor)
                             }
                             if let ask = model.ask {
-                                QuizAskHintSection(hint: ask.hint)
+                                QuizAskHintSection(hint: ask.hint, example: ask.hintExample)
                             }
                             answers
                                 .id(Self.answersAnchor)

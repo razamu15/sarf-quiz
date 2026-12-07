@@ -76,7 +76,8 @@ struct QuizModelTests {
         #expect(model.prompt == question.prompt)
         #expect(model.promptWordSpec == question.wordSpec)
         #expect(model.promptCardSize == .full)
-        #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint))
+        #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint,
+                                           hintExample: question.hintExample))
         #expect(model.answerSheet == nil)
         #expect(model.firstMissedAxis == nil)
         #expect(model.barProgress == .fixedLength(now: 0, total: 1, count: "1 of 1"))
@@ -105,15 +106,20 @@ struct QuizModelTests {
     @Test(arguments: everyCategory)
     func theHintMentionsCheckOnlyWhereATapDoesNotAnswer(category: QuestionCategory) throws {
         let model = try modelAsking(category)
-        let hint = try #require(model.ask).hint
+        let ask = try #require(model.ask)
+        let hint = ask.hint
         switch model.answerArea {
         case .choice(let picking, _):
             #expect(picking == .one)
             #expect(!hint.contains("Check"))
+            #expect(ask.hintExample == nil)
         case .parse:
             #expect(hint.contains("Check"))
+            #expect(ask.hintExample == nil)
         case .typed:
-            break
+            // A typed word has no Check to mention; its hint shows a vowelled word instead.
+            #expect(hint == "Put a ḥaraka on every letter:")
+            #expect(ask.hintExample != nil)
         }
     }
 
@@ -259,7 +265,8 @@ struct QuizModelTests {
             let place: Comment = "question \(index + 1)"
             #expect(model.prompt == question.prompt, place)
             #expect(model.promptWordSpec == question.wordSpec, place)
-            #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint), place)
+            #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint,
+                                               hintExample: question.hintExample), place)
             #expect(shownKeys(model.answerArea) == optionKeys(question.response), place)
             // Before Check: no verdict, no missed row, no sheet, every answer untouched.
             #expect(model.answerSheet == nil, place)
