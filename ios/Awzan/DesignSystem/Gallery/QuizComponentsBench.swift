@@ -148,7 +148,7 @@ struct QuizComponentsBench: View {
 
     private var sheet: some View {
         Group {
-            caption("a parse card with two rows missed, short: the verdict, the note, the handle, Quit and Continue")
+            caption("a parse card with two rows missed, short: the verdict, the line that opens it, Quit and Continue")
             parseMissSheet(.short(open: AnswerSheetButton("Show the explanation") {}))
             caption("the same, tall: two readings, the facts, and a tip under each missed row's name")
             parseMissSheet(Self.tall)
@@ -163,6 +163,7 @@ struct QuizComponentsBench: View {
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "),
                           .axisName("Who the doer can be"), .plain(" missed.")],
+            openLine: "Drag up to see what went wrong",
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,

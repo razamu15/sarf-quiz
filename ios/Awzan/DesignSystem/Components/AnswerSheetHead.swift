@@ -17,6 +17,12 @@ import SwiftUI
 ///     [▦ Full table]
 ///     “she helps / will help” · …
 ///
+/// On a short sheet that has more to show, a line that opens it may stand in for the
+/// note:
+///
+///     ✕ Not quite                              [▦ Full table]
+///     ⌃ Drag up to see what went wrong
+///
 /// Stacked, Full table stands above the readings, since a short sheet's head has no
 /// readings and a button under them would fall below the short window's foot. A tall
 /// sheet then scrolls the readings with the details (AnswerSheet), so what stays put
@@ -28,6 +34,8 @@ struct AnswerSheetHead: View {
     let verdict: VerdictMark
     let verdictWord: String
     let verdictNote: [AnswerSheetNotePart]?
+    /// The line that opens the sheet, drawn in place of the note; nil draws the note.
+    let openLine: AnswerSheetButton?
     /// The readings on one line; nil draws no line, as on the short head.
     let readingLine: String?
     /// How far the readings have faded in, from 0 on a short sheet to 1 on a tall one.
@@ -37,6 +45,7 @@ struct AnswerSheetHead: View {
     let fullTable: AnswerSheetButton?
 
     @ScaledMetric(relativeTo: .title3) private var verdictMarkSize: CGFloat = 20
+    @ScaledMetric(relativeTo: .body) private var chevronSize: CGFloat = 13
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Whether Full table goes under the note rather than beside the column, and the
@@ -61,7 +70,9 @@ struct AnswerSheetHead: View {
                         .foregroundStyle(verdict.color)
                 }
                 .accessibilityElement(children: .combine)
-                if let verdictNote {
+                if let openLine {
+                    openLineButton(openLine)
+                } else if let verdictNote {
                     AnswerSheet.noteText(verdictNote)
                         .typeStyle(.body)
                         .foregroundStyle(Midad.inkMuted)
@@ -92,6 +103,25 @@ struct AnswerSheetHead: View {
             .typeStyle(.reading)
             .foregroundStyle(Midad.inkMuted)
             .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// The line that opens the sheet: an up chevron and its words, set as the note is.
+    ///
+    /// Used by: body, in place of the note.
+    private func openLineButton(_ openLine: AnswerSheetButton) -> some View {
+        Button(action: openLine.action) {
+            HStack(alignment: .firstTextBaseline, spacing: Midad.space1) {
+                Image(systemName: "chevron.up")
+                    .font(.system(size: chevronSize, weight: .semibold))
+                    .accessibilityHidden(true)
+                Text(openLine.label.bidiIsolated)
+                    .typeStyle(.body)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .foregroundStyle(Midad.inkMuted)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     /// Full table, or nothing when the question names no chart.
