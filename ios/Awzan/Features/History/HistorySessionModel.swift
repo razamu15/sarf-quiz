@@ -137,7 +137,7 @@ final class HistorySessionModel {
     /// says now. Write the word on a phone with no Arabic keyboard starts nothing
     /// and asks for it, as Results' Same setup again does.
     ///
-    ///     words found, Parse the word          openQuiz(pool, .replay)    started
+    ///     words found, Break down the word     openQuiz(pool, .replay)    started
     ///     Write the word, no Arabic keyboard   nothing opened             needsArabicKeyboard
     ///     a pool that draws no question        nothing opened             gaveNoQuestion
     ///

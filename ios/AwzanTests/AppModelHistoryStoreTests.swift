@@ -84,7 +84,7 @@ final class AppModelHistoryStoreTests {
                                              recorder: HistoryRecorder(history: model.history),
                                              random: SeededRandomSource(seed: 1), now: { HistoryContainer.answeredAt }))
         guard case .parse(let rows) = run.currentQuestion.response else {
-            Issue.record("a run of Parse the word asked a \(run.currentQuestion.category) question")
+            Issue.record("a run of Break down the word asked a \(run.currentQuestion.category) question")
             return
         }
         for row in rows {

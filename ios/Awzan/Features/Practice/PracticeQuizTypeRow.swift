@@ -7,13 +7,13 @@ import SwiftUI
 /// A row the student taps to choose the kind of quiz. The chosen row fills its mark
 /// and says what a question of that kind asks.
 ///
-///     ◉  Parse the word  تَحْلِيل صَرْفِي
+///     ◉  Break down the word  تَحْلِيل صَرْفِي
 ///        You see a word — name its form, tense, iʿrāb, voice and doer.
 ///     ○  Write the word  صِيَاغَة
 ///
 /// Used by: PracticeQuizTypeSection, which makes four of them from the draft; its tests.
 struct PracticeQuizTypeRow: View {
-    /// The type's name: `Parse the word`.
+    /// The type's name: `Break down the word`.
     let name: String
     /// Its Arabic: `تَحْلِيل صَرْفِي`.
     let arabic: String
@@ -118,7 +118,7 @@ struct PracticeQuizTypeRow: View {
 @MainActor private func rowSamples() -> some View {
     VStack(spacing: 0) {
         PracticeQuizTypeRow(
-            name: "Parse the word", arabic: "تَحْلِيل صَرْفِي",
+            name: "Break down the word", arabic: "تَحْلِيل صَرْفِي",
             summary: "You see a word — name its form, tense, iʿrāb, voice and doer.",
             isSelected: true) {}
         PracticeQuizTypeRow(

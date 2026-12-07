@@ -3,14 +3,14 @@
 extension QuizType {
     /// A quiz type's name, as Practice's card shows it.
     ///
-    ///     identify   Parse the word   تَحْلِيل صَرْفِي
+    ///     identify   Break down the word   تَحْلِيل صَرْفِي
     ///
     /// Used by: Practice's quiz-type cards, its setup bar and its Arabic keyboard sheet,
     /// Home's drill card (its second pill), and Results' setup label
     /// (ResultsModel.setupLabel).
     public var term: Term {
         switch self {
-        case .identify:    return Term("Parse the word", "تَحْلِيل صَرْفِي")
+        case .identify:    return Term("Break down the word", "تَحْلِيل صَرْفِي")
         case .produce:     return Term("Write the word", "صِيَاغَة")
         case .derived:     return Term("Derived nouns", "المُشْتَقَّات")
         case .fromMeaning: return Term("Match the meaning", "مِنَ المَعْنَى")
@@ -19,13 +19,13 @@ extension QuizType {
 
     /// A quiz type's one-word name, for a control with little room.
     ///
-    ///     identify   Parse
+    ///     identify   Breakdown
     ///     produce    Write
     ///
     /// Used by: the Stats screen's scope control, which has the four side by side.
     public var shortLabel: String {
         switch self {
-        case .identify:    return "Parse"
+        case .identify:    return "Breakdown"
         case .produce:     return "Write"
         case .derived:     return "Derived"
         case .fromMeaning: return "Meaning"
@@ -190,7 +190,7 @@ extension Question {
     // pick-the-derivative names its noun from the word spec.
     /// The question in one sentence, as the heading above the card.
     ///
-    ///     parse         Parse this word
+    ///     parse         Break down this word
     ///     derivedPick   Which is the doer noun (ism fāʿil) of this verb?
     ///
     /// A pick-the-derivative ask names the noun its word spec is.
@@ -199,7 +199,7 @@ extension Question {
     public var ask: String {
         switch category {
         case .parse:
-            return "Parse this word"
+            return "Break down this word"
         case .derivedPick:
             guard let nounType = wordSpec.derivedNounType else {
                 preconditionFailure("a pick-the-derivative question is about a derived noun")

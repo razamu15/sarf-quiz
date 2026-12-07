@@ -17,7 +17,7 @@ import UIKit
 /// for the Arabic keyboard before a Write the word replay.
 ///
 ///     Done
-///     2 / 4  Sound verbs · Parse the word
+///     2 / 4  Sound verbs · Break down the word
 ///     Two to look at again   [card] [card]
 ///     By question            Who the doer can be ▬▬▬ 1/1 · Tense ▭ 0/1
 ///     Vocabulary from this session

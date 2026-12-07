@@ -7,7 +7,7 @@ import SarfQuiz
 /// The days of one batch, oldest first, each with the sittings played on it.
 ///
 ///     34 days back   07:40   [a Home drill]
-///      3 days back   16:05   [Parse the word, then its misses drilled again]
+///      3 days back   16:05   [Break down the word, then its misses drilled again]
 ///      0 days back   now − 20 min   [a Home drill]
 ///
 /// Used by: DebugHistorySeeder.

@@ -20,7 +20,7 @@ import SwiftUI
 /// keeps: the open peek and Why? card, the sheet's height, the Quit alert and the answer field's focus.
 ///
 ///     ✕  ━━ ━━ ── ── ──  3 of 5
-///     Parse this word
+///     Break down this word
 ///     تَنْصُرُ  “to help”
 ///     Pick an answer in every row, then tap Check.
 ///     Form · Tense · ┃ Iʿrāb · Voice · Who the doer can be
@@ -385,7 +385,7 @@ struct QuizScreen: View {
                       fullTableLabelling: Settings().fullTableLabelling, showsWhyButtons: true)
 }
 
-#Preview("QuizScreen · Parse the word") { previewScreen(.identify) }
+#Preview("QuizScreen · Break down the word") { previewScreen(.identify) }
 
 #Preview("QuizScreen · Write the word, Night") {
     previewScreen(.produce).preferredColorScheme(.dark)

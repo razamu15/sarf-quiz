@@ -47,7 +47,7 @@ extension StatsModel {
     /// What a tap on Drill these now came to. Only the keyboard needs the screen to
     /// act: the cover going up, and the button saying why it is off, show themselves.
     ///
-    ///     voice · VII, Parse the word        showedItself
+    ///     voice · VII, Break down the word   showedItself
     ///     produce · II, no Arabic keyboard   needsArabicKeyboard
     ///
     /// Used by: StatsModel.drillTheWorstSpot(installedKeyboardLanguages:), the Stats

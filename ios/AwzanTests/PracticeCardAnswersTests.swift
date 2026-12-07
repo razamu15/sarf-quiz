@@ -29,7 +29,7 @@ struct PracticeCardAnswersTests {
     }
 
     @Test func onFirstOpenTheQuestionIsParseTheWord() {
-        #expect(PracticeCardAnswers.quizType(firstOpen) == [PillLabel("Parse the word", arabic: "تَحْلِيل صَرْفِي")])
+        #expect(PracticeCardAnswers.quizType(firstOpen) == [PillLabel("Break down the word", arabic: "تَحْلِيل صَرْفِي")])
     }
 
     // MARK: The verbs

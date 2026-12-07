@@ -14,7 +14,7 @@ private let nineThirty = Date(timeIntervalSince1970: 1_793_827_800)
 /// Used by: ResultsModelTests.
 @MainActor
 enum ResultsRuns {
-    /// Parse the word over Forms I and X, past and present, both voices, marfūʿ.
+    /// Break down the word over Forms I and X, past and present, both voices, marfūʿ.
     ///
     /// Used by: ResultsModelTests.
     static func parsePlan(_ length: QuizPlan.Length) -> QuizPlan {

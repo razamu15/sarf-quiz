@@ -10,7 +10,7 @@ struct PracticeQuizTypeRowTests {
                      summary: String = "You see a word — name its form, tense, iʿrāb, voice and doer.") throws -> RenderedView {
         try RenderedView(
             PracticeQuizTypeRow(
-                name: "Parse the word", arabic: "تَحْلِيل صَرْفِي",
+                name: "Break down the word", arabic: "تَحْلِيل صَرْفِي",
                 summary: summary,
                 isSelected: isSelected) {}
             .frame(width: 318)

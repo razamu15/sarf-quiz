@@ -9,7 +9,7 @@ import SwiftData
 ///     sessionKind   known(.preset(.salim))       Sound verbs
 ///     startedAt     2026-11-04 21:30
 ///     endedAt       2026-11-04 21:34             nil when the app was closed in it
-///     quizType      success(.identify)           Parse the word
+///     quizType      success(.identify)           Break down the word
 ///     score         4 of 5                       a parse card is one question
 ///
 /// Whether a session was stopped before its last question is not here: it isn't

@@ -5,8 +5,8 @@ import SarfCore
 import SarfQuiz
 
 /// The stats segment's own sentences and labels, and how it writes a count, a
-/// percentage or a day. The names of what a question asks (Voice, Form VII, Parse
-/// the word) are the glossary's.
+/// percentage or a day. The names of what a question asks (Voice, Form VII, Break
+/// down the word) are the glossary's.
 ///
 /// Used by: the StatsWording extensions on the model's figures, the stats
 /// segment and its sections; StatsWordingTests.
@@ -129,7 +129,7 @@ enum StatsWording {
     /// What the pronoun chart says while no pronoun has an answer.
     ///
     /// Used by: Figures.pronounChartEmptyLine.
-    static let noDoerAnswers = "Parse the word's doer row fills this in."
+    static let noDoerAnswers = "Break down the word's doer row fills this in."
 
     /// What a screen reader says for one pronoun.
     ///

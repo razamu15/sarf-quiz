@@ -11,7 +11,7 @@ private let firstOpen = PlanDraft.firstOpen(length: .fixed(10))
 
 @Suite("Practice draft")
 struct PlanDraftTests {
-    /// Parse the word, sound verbs, forms I, II and X, māḍī and muḍāriʿ, marfūʿ, maʿrūf.
+    /// Break down the word, sound verbs, forms I, II and X, māḍī and muḍāriʿ, marfūʿ, maʿrūf.
     @Test func firstOpenIsTheDesignsSetup() {
         #expect(firstOpen.plan(playableTypes: playable) == QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],

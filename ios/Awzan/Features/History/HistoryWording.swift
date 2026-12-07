@@ -10,7 +10,7 @@ import SarfQuiz
 /// the views so they can be tested without drawing anything.
 ///
 ///     title(of: .known(.preset(.salim)))        Sound verbs
-///     rowSubtitle(…)                            21:30 · Parse the word
+///     rowSubtitle(…)                            21:30 · Break down the word
 ///     score(4 of 5)                             4 of 5
 ///     dayHeading(yesterday, …)                  Yesterday
 ///
@@ -42,7 +42,7 @@ enum HistoryWording {
 
     /// The quiz type, as the glossary names it, or that the setup can't be read.
     ///
-    ///     success(.identify)    Parse the word
+    ///     success(.identify)    Break down the word
     ///     failure(.unreadable)  setup not readable
     ///
     /// Used by: rowSubtitle(_:calendar:).
@@ -55,7 +55,7 @@ enum HistoryWording {
 
     /// A row's line under its title: when it started, then its quiz type.
     ///
-    ///     21:30 · Parse the word
+    ///     21:30 · Break down the word
     ///
     /// Used by: the History list model, for each row.
     static func rowSubtitle(_ summary: SessionSummary, calendar: Calendar) -> String {
@@ -132,7 +132,7 @@ enum HistoryWording {
     // empty is not printed: the left-out line says what emptied it.
     /// The setup a session drew from, on one line.
     ///
-    ///     Parse the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions
+    ///     Break down the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions
     ///     Derived nouns · Forms I, V, VI · Hollow, Defective · 10 questions
     ///
     /// Used by: the session model's header.

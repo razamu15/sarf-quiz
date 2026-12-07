@@ -9,7 +9,7 @@ import SwiftUI
 ///     4 of 5
 ///     Sound verbs · 4 min
 ///     Today · 21:30
-///     Parse the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions
+///     Break down the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions
 ///     [■ Same setup again ■]
 ///
 /// Used by: HistorySessionScreen, at the top.

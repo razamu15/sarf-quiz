@@ -7,14 +7,14 @@ import Testing
 @Suite("Quiz terms")
 struct QuizTermsTests {
     @Test func quizTypes() {
-        #expect(QuizType.identify.term == Term("Parse the word", "تَحْلِيل صَرْفِي"))
+        #expect(QuizType.identify.term == Term("Break down the word", "تَحْلِيل صَرْفِي"))
         #expect(QuizType.produce.term == Term("Write the word", "صِيَاغَة"))
         #expect(QuizType.derived.term == Term("Derived nouns", "المُشْتَقَّات"))
         #expect(QuizType.fromMeaning.term == Term("Match the meaning", "مِنَ المَعْنَى"))
     }
 
     @Test func quizTypeShortLabels() {
-        #expect(QuizType.allCases.map(\.shortLabel) == ["Parse", "Write", "Derived", "Meaning"])
+        #expect(QuizType.allCases.map(\.shortLabel) == ["Breakdown", "Write", "Derived", "Meaning"])
     }
 
     /// Four short names side by side must not read as one name twice.
@@ -127,7 +127,7 @@ struct QuizTermsTests {
     }
 
     @Test func asks() throws {
-        #expect(try QuestionSamples.parseCard().ask == "Parse this word")
+        #expect(try QuestionSamples.parseCard().ask == "Break down this word")
         #expect(try QuestionSamples.produce().ask == "Write this verb")
         #expect(try QuestionSamples.fromMeaning().ask == "Which verb says this?")
         #expect(try QuestionSamples.derivedKind().ask == "Which derivative is this?")

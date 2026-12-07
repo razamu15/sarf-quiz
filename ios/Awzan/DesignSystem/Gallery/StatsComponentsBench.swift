@@ -103,9 +103,9 @@ enum StatsComponentsBench {
     /// Used by: historyPage; SessionRow's previews.
     @MainActor static var sessionsPage: some View {
         ListGroup {
-            SessionRow("Sound verbs", subtitle: "Today 21:30 · Parse the word", score: "4 of 5") {}
+            SessionRow("Sound verbs", subtitle: "Today 21:30 · Break down the word", score: "4 of 5") {}
             SessionRow("Custom", subtitle: "Yesterday · Write the word", score: "7 of 10") {}
-            SessionRow("Drill the misses", subtitle: "Sun · Parse the word", score: "3 of 3") {}
+            SessionRow("Drill the misses", subtitle: "Sun · Break down the word", score: "3 of 3") {}
             SessionRow.unreadable("A session this version can't read", subtitle: "Sat 18:02 · kept in its place")
         }
     }

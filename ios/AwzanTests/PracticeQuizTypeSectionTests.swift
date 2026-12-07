@@ -8,7 +8,7 @@ import Testing
 struct PracticeQuizTypeSectionTests {
     @Test func fourRowsInTheQuizTypesOrder() {
         let rows = PracticeQuizTypeSection.rows(.firstOpen(length: .fixed(15))) { _ in }
-        #expect(rows.map(\.name) == ["Parse the word", "Write the word", "Derived nouns", "Match the meaning"])
+        #expect(rows.map(\.name) == ["Break down the word", "Write the word", "Derived nouns", "Match the meaning"])
     }
 
     /// Each row says its own type's name, Arabic and line, from the glossary.

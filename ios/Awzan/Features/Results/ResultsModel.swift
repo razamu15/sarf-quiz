@@ -9,7 +9,7 @@ import SarfQuiz
 /// Everything Results shows, read off a finished run's answers once, when the
 /// screen is made.
 ///
-///     sessionKind · quizType   custom · identify             Custom setup · Parse the word
+///     sessionKind · quizType   custom · identify             Custom setup · Break down the word
 ///     score                    7 of 10 words right
 ///     misses                   تَنْصُرُ, كَتَبْنَا, نُصِرَ       in the order asked
 ///     byQuestion               doer 7/10 · form 9/10 · …     worst first
