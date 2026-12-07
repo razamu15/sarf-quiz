@@ -33,14 +33,14 @@ func parseQuestion(asking live: [ParseAxisRule], about drawn: DrawnWord, in pool
                    using random: inout some RandomSource) -> Question {
     let spec = drawn.conjugationSpec
     let rows = live.map { $0.row(for: drawn, in: pool, using: &random) }
-    // A word is drawn only from a form its root is used in, and every such form has a gloss.
+    // A word is drawn only from a form its root is used in, and every such form has a meaning.
     guard let rootForm = spec.root.forms[spec.form] else {
         preconditionFailure("\(spec.root.key) was drawn in \(spec.form.name), which it isn't used in")
     }
     return Question(
         category: .parse,
         wordSpec: drawn.wordSpec,
-        prompt: .word(text: drawn.word, gloss: rootForm.gloss),
+        prompt: .word(text: drawn.word, gloss: rootForm.quizMeaning),
         response: .parse(rows: rows),
         feedback: parseFeedback(of: drawn, rows: rows, in: pool))
 }

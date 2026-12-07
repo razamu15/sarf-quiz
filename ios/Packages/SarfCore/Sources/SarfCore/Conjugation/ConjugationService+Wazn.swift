@@ -9,15 +9,15 @@ extension ConjugationService {
     /// The reference root, as a lexicon entry the engines can conjugate. It is
     /// sālim, so it shows a pattern with no weak letters in the way.
     ///
-    /// `bab` matters for Form I only. The root has no meaning, so its `gloss` is
-    /// empty.
+    /// `bab` matters for Form I only. The root has no meaning, so its `meanings`
+    /// is empty.
     ///
     /// Used by: the wazn methods below, the Tables form chips, Compare.
     public static func waznRoot(form: VerbForm, bab: Bab?) -> Root {
         Root(
             radicals: waznRadicals,
             verbType: .salim,
-            forms: [form: RootForm(bab: bab, isTransitive: true, masdar: nil, faaDrops: nil, gloss: "", english: nil)])
+            forms: [form: RootForm(bab: bab, isTransitive: true, masdar: nil, faaDrops: nil, meanings: [], english: nil)])
     }
 
     /// One word of a pattern.

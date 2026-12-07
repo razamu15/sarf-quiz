@@ -74,7 +74,7 @@ struct TablesWordingTests {
     @Test func aRowWithNoCitationShowsItsLetters() throws {
         let root = try rig.root("ضرب")
         let row = TablesModel.SearchResult(
-            root: root, form: .viii, citation: nil, gloss: "to be agitated",
+            root: root, form: .viii, citation: nil, meanings: ["to be agitated"],
             formCount: 5, group: .salim)
         #expect(row.title == "ض ر ب")
     }

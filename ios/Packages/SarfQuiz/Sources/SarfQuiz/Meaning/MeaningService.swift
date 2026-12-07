@@ -90,7 +90,7 @@ public enum MeaningService {
     /// `preferred` picks the particle for a manṣūb or majzūm muḍāriʿ; nil is the
     /// mood's usual one. Every other chart ignores it.
     ///
-    /// Nil when the root isn't used in this form, or its gloss has no English
+    /// Nil when the root isn't used in this form, or its meaning has no English
     /// parts.
     ///
     /// Used by: the quiz builders (the meaning prompt and its distractors, each
@@ -141,7 +141,7 @@ public enum MeaningService {
     /// maṣdar as the quality; it has no ism mafʿūl reading, since nothing is
     /// done to anything.
     ///
-    /// Nil when the root isn't used in this form, its gloss has no English parts,
+    /// Nil when the root isn't used in this form, its meaning has no English parts,
     /// or there is no sensible English.
     ///
     /// Used by: the derived-noun builders (the prompt's reading, each sheet's

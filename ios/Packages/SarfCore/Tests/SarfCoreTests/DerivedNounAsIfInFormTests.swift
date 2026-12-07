@@ -189,7 +189,7 @@ struct DerivedNounAsIfInFormTests {
         #expect(iii.bab == nil)
         #expect(iii.masdar == nil)
         #expect(iii.faaDrops == nil)
-        #expect(iii.gloss == "")
+        #expect(iii.meanings.isEmpty)
         #expect(iii.english == nil)
         #expect(madeUp.radicals == kharaja.radicals)
         #expect(madeUp.verbType == kharaja.verbType)

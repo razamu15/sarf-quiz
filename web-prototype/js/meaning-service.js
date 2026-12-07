@@ -4,6 +4,7 @@
 
 import { DERIVED_NOUN_TYPES } from './vocabulary.js';
 import { PRONOUNS } from './glossary.js';
+import { quizMeaningOf } from './lexicon/root.js';
 
 const SING3 = new Set(['3ms', '3fs']);
 
@@ -112,9 +113,9 @@ export function verbPhrase(spec, word, particleId = null) {
   return particle ? `${particle.ar} ${word}` : word;
 }
 
-/** English verb pieces for a form usage, with regular-verb fallbacks. */
-function enForms(usage) {
-  const full = (usage.gloss ?? '').replace(/^to /, '');
+/** English verb pieces for a form's quiz meaning and its `en` block, with regular-verb fallbacks. */
+function enForms(meaning, en) {
+  const full = meaning.replace(/^to /, '');
   // Stative: "to be safe" → the renderer supplies was/is/are and we hand back
   // only "safe". A MULTI-SENSE stative repeats the infinitive on each
   // alternative — "to be empty / to be free of" — and only the first one is
@@ -125,13 +126,13 @@ function enForms(usage) {
   if (full.startsWith('be ')) {
     return { be: full.slice(3).split(' / ').map((s) => s.replace(/^to be /, '')).join(' / ') };
   }
-  // An ACTIVE gloss cannot keep its alternatives. The renderer drops `base`
+  // An ACTIVE meaning cannot keep its alternatives. The renderer drops `base`
   // into slots that need exactly one verb — "will <base>", "<base>! (you)" —
   // so "to slaughter / to massacre" came out as
   // "he massacres / will slaughter / to massacre". Only the first sense
-  // builds the English; the full gloss is still shown by the prompt itself.
+  // builds the English; the full meaning is still shown by the prompt itself.
   const base = full.split(' / ')[0];
-  const e = usage.en ?? {};
+  const e = en ?? {};
   return {
     base,
     past: e.past ?? base + 'ed',
@@ -158,7 +159,7 @@ export function verbMeaning(spec, slot, particleId = null) {
   if (!usage) return '';
   const { tense, voice } = spec;   // the mood is governingParticle()'s business now
   const subj = PRONOUNS[slot]?.en ?? '';
-  const e = enForms(usage);
+  const e = enForms(quizMeaningOf(spec.root, spec.formId), usage.en);
 
   // A governed muḍāriʿ is read through its particle — that is the only thing
   // that makes naṣb and jazm distinguishable in English at all. Which particle
@@ -199,7 +200,7 @@ export function verbMeaning(spec, slot, particleId = null) {
 export function derivedNounMeaning(root, formId, nounType) {
   const usage = root.forms[formId];
   if (!usage) return '';
-  const e = enForms(usage);
+  const e = enForms(quizMeaningOf(root, formId), usage.en);
   if (e.be) {
     if (nounType === DERIVED_NOUN_TYPES.ismFail) return `one who is ${e.be}`;
     if (nounType === DERIVED_NOUN_TYPES.masdar) return `being ${e.be} (the quality itself)`;

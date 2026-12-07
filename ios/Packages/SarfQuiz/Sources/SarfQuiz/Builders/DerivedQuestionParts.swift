@@ -20,7 +20,7 @@ struct DerivedQuestionParts {
     /// The verb in its form, at the noun asked about.
     let wordSpec: WordSpec
 
-    /// The verb's form's own gloss: "to extract".
+    /// The meaning the quiz asks of the verb's form: "to extract".
     let gloss: String
 
     /// The verb's name, its past and present he-forms: اِسْتَخْرَجَ يَسْتَخْرِجُ.
@@ -37,7 +37,7 @@ struct DerivedQuestionParts {
             preconditionFailure("\(verb.root.key) in \(verb.form.name) has nouns but no name")
         }
         wordSpec = WordSpec(root: verb.root, form: verb.form, position: .derivedNoun(type: derivedNounType))
-        gloss = rootForm.gloss
+        gloss = rootForm.quizMeaning
         self.citation = citation
         readings = MeaningService.derivedNounMeaning(verb.root, form: verb.form, type: derivedNounType)
             .map { [$0] } ?? []

@@ -24,7 +24,7 @@ struct WordBarSection: View {
             return .searching(query: query)
         case .reading(let verb):
             let name = model.name(of: verb)
-            return .chosen(citation: name.citation ?? verb.root.spacedLetters, gloss: name.gloss.quotedAsMeaning)
+            return .chosen(citation: name.citation ?? verb.root.spacedLetters, gloss: name.meanings.quotedAsMeanings)
         }
     }
 

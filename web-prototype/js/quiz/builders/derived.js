@@ -12,6 +12,7 @@
 
 import { FORM_IDS, DEFAULT_BAB, DERIVED_NOUN_TYPE_IDS } from '../../vocabulary.js';
 import { NOUN_KIND_LABELS, FORM_NAMES } from '../../glossary.js';
+import { quizMeaningOf } from '../../lexicon/root.js';
 import { conjugates, derivedNoun, citation } from '../../conjugation/conjugation-service.js';
 import { derivedNounMeaning } from '../../meaning-service.js';
 import { derivativesOf } from '../word-pool.js';
@@ -24,7 +25,7 @@ import {
 const partsOf = (root, formId, kind, word) => ({
   quizType: 'derived',
   identity: derivedSpecOf(root, formId, kind),
-  gloss: root.forms[formId]?.gloss ?? '',
+  gloss: quizMeaningOf(root, formId) ?? '',
   meaning: derivedNounMeaning(root, formId, kind),
   word,
 });

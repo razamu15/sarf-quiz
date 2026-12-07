@@ -26,11 +26,11 @@ func produceQuestion(about drawn: DrawnWord, in pool: WordPool) -> Question {
     let spec = drawn.conjugationSpec
     // CHOICE: a word from a form its root isn't used in, or of a verb with no
     // citation, stops the app, because the maker always makes a question and an
-    // empty gloss or a missing name would be a stand-in. The tests check that
-    // every verb a word can be drawn from has a gloss that isn't blank and a citation.
+    // empty meaning or a missing name would be a stand-in. The tests check that
+    // every verb a word can be drawn from has a meaning that isn't blank and a citation.
 
     // A word is only drawn from a form its root is used in.
-    guard let gloss = spec.root.forms[spec.form]?.gloss else {
+    guard let gloss = spec.root.forms[spec.form]?.quizMeaning else {
         preconditionFailure("\(spec.root.key) is not used in \(spec.form.name), so no word is drawn from it")
     }
     // FUTURE FIX, half a citation: a verb with a past but no present has no

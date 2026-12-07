@@ -91,13 +91,13 @@ struct BundledLexiconTests {
         }
     }
 
-    /// `english` may only be missing for a "to be ..." gloss, and only a
+    /// `english` may only be missing for a "to be ..." meaning, and only a
     /// transitive form has a pastParticiple.
-    @Test func englishIsAbsentOnlyForToBeGlosses() {
+    @Test func englishIsAbsentOnlyForToBeMeanings() {
         for root in lexicon.roots {
             for (form, rootForm) in root.forms {
                 let id = "\(root.key) \(form.rawValue)"
-                if rootForm.english == nil { #expect(rootForm.gloss.hasPrefix("to be "), "\(id): \(rootForm.gloss)") }
+                if rootForm.english == nil { #expect(rootForm.quizMeaning.hasPrefix("to be "), "\(id): \(rootForm.quizMeaning)") }
                 if !rootForm.isTransitive { #expect(rootForm.english?.pastParticiple == nil, "\(id)") }
             }
         }
@@ -116,7 +116,7 @@ struct BundledLexiconTests {
         #expect(kataba.recordedForms.first == .i)
         #expect(kataba.bab(for: .i) == .au)
         #expect(kataba.forms[.i]?.masdar == "كِتَابَة")
-        #expect(kataba.forms[.i]?.gloss == "to write")
+        #expect(kataba.forms[.i]?.meanings == ["to write"])
         #expect(kataba.forms[.i]?.english?.pastParticiple == "written")
         #expect(kataba.bab(for: .ii) == nil)
         #expect(lexicon.root(forKey: "ZZZ") == nil)
@@ -156,7 +156,7 @@ struct LexiconRefusalTests {
         Data(#"{"roots":[\#(roots.joined(separator: ","))]}"#.utf8)
     }
 
-    private let good = #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"gloss":"to write"}}}"#
+    private let good = #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"meanings":["to write"]}}}"#
 
     @Test func aGoodFixtureLoads() throws {
         let lexicon = try LexiconService.load(from: lexiconJSON(good))
@@ -164,7 +164,7 @@ struct LexiconRefusalTests {
     }
 
     @Test func aMislabelledRootNamesBothTypes() {
-        let mislabelled = #"{"root":["ك","ت","ب"],"type":"mudaaf","forms":{"I":{"bab":"au","trans":true,"gloss":"x"}}}"#
+        let mislabelled = #"{"root":["ك","ت","ب"],"type":"mudaaf","forms":{"I":{"bab":"au","trans":true,"meanings":["x"]}}}"#
         #expect(throws: LexiconError.typeMismatch(root: "كتب", declared: .mudaaf, implied: .salim)) {
             try LexiconService.load(from: lexiconJSON(mislabelled))
         }
@@ -177,7 +177,7 @@ struct LexiconRefusalTests {
     }
 
     @Test func aBabOnAMazeedFormIsRefused() {
-        let bad = #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"gloss":"x"},"II":{"bab":"au","trans":true,"gloss":"y"}}}"#
+        let bad = #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"meanings":["x"]},"II":{"bab":"au","trans":true,"meanings":["y"]}}}"#
         #expect(throws: LexiconError.babOnMazeedForm(root: "كتب", form: .ii)) {
             try LexiconService.load(from: lexiconJSON(bad))
         }
@@ -185,16 +185,18 @@ struct LexiconRefusalTests {
 
     /// Each of these is a DecodingError.
     @Test(arguments: [
-        ("two radicals", #"{"root":["ك","ت"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"gloss":"x"}}}"#),
-        ("four radicals", #"{"root":["ك","ت","ب","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"gloss":"x"}}}"#),
-        ("a radical with a ḥaraka", #"{"root":["كَ","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"gloss":"x"}}}"#),
-        ("a radical that is a mark", #"{"root":["ك","ت","َ"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"gloss":"x"}}}"#),
-        ("an unknown type", #"{"root":["ك","ت","ب"],"type":"quadriliteral","forms":{"I":{"bab":"au","trans":true,"gloss":"x"}}}"#),
-        ("an unknown form", #"{"root":["ك","ت","ب"],"type":"salim","forms":{"XI":{"trans":true,"gloss":"x"}}}"#),
-        ("an unknown bāb", #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"oo","trans":true,"gloss":"x"}}}"#),
-        ("a missing trans", #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","gloss":"x"}}}"#),
-        ("a missing gloss", #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true}}}"#),
-        ("a missing type", #"{"root":["ك","ت","ب"],"forms":{"I":{"bab":"au","trans":true,"gloss":"x"}}}"#),
+        ("two radicals", #"{"root":["ك","ت"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"meanings":["x"]}}}"#),
+        ("four radicals", #"{"root":["ك","ت","ب","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"meanings":["x"]}}}"#),
+        ("a radical with a ḥaraka", #"{"root":["كَ","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"meanings":["x"]}}}"#),
+        ("a radical that is a mark", #"{"root":["ك","ت","َ"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"meanings":["x"]}}}"#),
+        ("an unknown type", #"{"root":["ك","ت","ب"],"type":"quadriliteral","forms":{"I":{"bab":"au","trans":true,"meanings":["x"]}}}"#),
+        ("an unknown form", #"{"root":["ك","ت","ب"],"type":"salim","forms":{"XI":{"trans":true,"meanings":["x"]}}}"#),
+        ("an unknown bāb", #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"oo","trans":true,"meanings":["x"]}}}"#),
+        ("a missing trans", #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","meanings":["x"]}}}"#),
+        ("missing meanings", #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true}}}"#),
+        ("an empty list of meanings", #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"meanings":[]}}}"#),
+        ("a blank meaning", #"{"root":["ك","ت","ب"],"type":"salim","forms":{"I":{"bab":"au","trans":true,"meanings":["to write"," "]}}}"#),
+        ("a missing type", #"{"root":["ك","ت","ب"],"forms":{"I":{"bab":"au","trans":true,"meanings":["x"]}}}"#),
     ])
     func badContentIsADecodingError(why: String, root: String) {
         #expect(throws: DecodingError.self, "\(why)") {

@@ -350,7 +350,11 @@ js/
                        muʿtall files carry two engine types each (waw/ya) under
                        a section divider; lafif carries mafruq + maqrun.
                        lexicon-service (classify, validate, availableTypes)
-                       · root.js (accessors)
+                       · root.js (accessors: babOf, quizMeaningOf)
+                       Each form holds `meanings`, an ordered list of English
+                       meanings: the quiz asks the first (quizMeaningOf),
+                       Tables shows and searches them all. A form with none
+                       fails at load.
   conjugation/         6 conjugators · templates.js · hamza-seating.js
                        · conjugation-service.js ← THE only door
   meaning-service.js   English readings + the governing-particle registry.

@@ -88,14 +88,16 @@ for (const [i, root] of roots.entries()) {
   report.checked.push(key);
 
   for (const [formId, ours] of Object.entries(root.forms)) {
+    // Every meaning of ours on one line, so the best sense can match any of them.
+    const ourGloss = ours.meanings.join(' / ');
     const senses = probe.forms[formId];
-    if (!senses) { report.unconfirmed.push({ root: key, form: formId, gloss: ours.gloss }); continue; }
-    const { sense, score } = bestSense(senses, ours.gloss);
+    if (!senses) { report.unconfirmed.push({ root: key, form: formId, gloss: ourGloss }); continue; }
+    const { sense, score } = bestSense(senses, ourGloss);
 
     if (ours.bab != null && sense.bab != null && sense.bab !== ours.bab) {
       const alt = senses.find((s) => s.bab === ours.bab);
       report.babConflicts.push({
-        root: key, form: formId, ours: ours.bab, theirs: sense.bab, ourGloss: ours.gloss,
+        root: key, form: formId, ours: ours.bab, theirs: sense.bab, ourGloss,
         theirGloss: sense.glosses[0] ?? null, matchScore: Number(score.toFixed(2)),
         // A sibling sense carrying OUR bāb means the root is homographic and
         // the two entries are different verbs, not a disagreement.
@@ -107,7 +109,7 @@ for (const [i, root] of roots.entries()) {
     if (claim.value !== null && claim.value !== ours.trans) {
       report.transConflicts.push({
         root: key, form: formId, ours: ours.trans, theirs: claim.value, basis: claim.basis,
-        ourGloss: ours.gloss, theirGloss: sense.glosses[0] ?? null, matchScore: Number(score.toFixed(2)),
+        ourGloss, theirGloss: sense.glosses[0] ?? null, matchScore: Number(score.toFixed(2)),
       });
     }
   }

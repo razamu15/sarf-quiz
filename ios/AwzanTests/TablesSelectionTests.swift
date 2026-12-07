@@ -31,14 +31,14 @@ struct TablesSelectionTests {
         try rig.show("نصر")
         let verb = try #require(model.chosen)
         #expect(verb.form == .i)
-        #expect(model.verbName == .init(citation: "نَصَرَ يَنْصُرُ", gloss: "to help"))
+        #expect(model.verbName == .init(citation: "نَصَرَ يَنْصُرُ", meanings: ["to help"]))
         guard case .waiting = model.chart else { Issue.record("\(String(describing: model.chart))"); return }
         #expect(!model.isTableOpen)
     }
 
     @Test func theBarNamesTheChosenForm() throws {
         try rig.show("نصر", form: .viii)
-        #expect(model.verbName == .init(citation: "اِنْتَصَرَ يَنْتَصِرُ", gloss: "to triumph / to be victorious"))
+        #expect(model.verbName == .init(citation: "اِنْتَصَرَ يَنْتَصِرُ", meanings: ["to triumph / to be victorious"]))
     }
 
     @Test func searchingKeepsTheVerbToGoBackTo() throws {

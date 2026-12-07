@@ -44,7 +44,8 @@ extension TablesModel {
         let form: VerbForm
         /// Nil when the engine can't write one for that form.
         let citation: String?
-        let gloss: String
+        /// Every meaning of the form the row opens in, in order.
+        let meanings: [String]
         let formCount: Int
         let group: VerbTypeGroup
 
@@ -57,7 +58,8 @@ extension TablesModel {
     struct VerbName: Equatable {
         /// Nil when the engine can't write one (Form VIII of ضرب).
         let citation: String?
-        let gloss: String
+        /// Every meaning of the chosen form, in order.
+        let meanings: [String]
     }
 
     /// A form chip: the form and its pattern.

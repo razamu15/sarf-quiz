@@ -64,7 +64,7 @@ const ROOTS_FILE = `${OUT_DIR}roots.json`;
 const CORPUS_FILE = `${OUT_DIR}golden-corpus.json`;
 
 /** The lexicon fields an engine or a screen reads, in the order they are written. */
-const FORM_FIELDS = ['bab', 'trans', 'masdar', 'faaDrops', 'gloss', 'en'];
+const FORM_FIELDS = ['bab', 'trans', 'masdar', 'faaDrops', 'meanings', 'en'];
 
 const J = JSON.stringify;
 

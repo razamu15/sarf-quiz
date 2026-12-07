@@ -128,7 +128,7 @@ struct ParseQuestionPropertyTests {
             let spec = card.drawn.conjugationSpec
             let rootForm = try #require(spec.root.forms[spec.form])
             #expect(conjugation.conjugate(spec, slot: card.drawn.slot) == card.drawn.word)
-            #expect(card.question.prompt == .word(text: card.drawn.word, gloss: rootForm.gloss))
+            #expect(card.question.prompt == .word(text: card.drawn.word, gloss: rootForm.quizMeaning))
             #expect(card.question.category == .parse)
             for requirement in card.live.compactMap(\.drawRequirement) {
                 #expect(requirement.isMet(by: card.drawn, conjugation: conjugation), "\(card.drawn.word) \(requirement)")

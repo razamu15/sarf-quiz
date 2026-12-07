@@ -90,9 +90,9 @@ struct DerivedKindQuestionTests {
     @Test func aVerbWithOneNounIsAsked() throws {
         let lexicon = try LexiconService.load(from: Data("""
             {"roots": [{"root": ["ك","ر","م"], "type": "salim",
-                        "forms": {"I": {"bab": "uu", "trans": false, "gloss": "to be noble"},
-                                  "II": {"trans": true, "gloss": "to honour"},
-                                  "IV": {"trans": true, "gloss": "to honor"}}}]}
+                        "forms": {"I": {"bab": "uu", "trans": false, "meanings": ["to be noble"]},
+                                  "II": {"trans": true, "meanings": ["to honour"]},
+                                  "IV": {"trans": true, "meanings": ["to honor"]}}}]}
             """.utf8))
         let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: [.i, .ii, .iv])
         let verb = try samples.verb("كرم", .i, in: pool)
@@ -126,7 +126,7 @@ struct DerivedKindQuestionTests {
                 #expect(question.wordSpec == WordSpec(root: verb.root, form: verb.form,
                                                       position: .derivedNoun(type: nounType)), label)
                 let word = try #require(pool.conjugation.derivedNoun(verb.root, form: verb.form, type: nounType), label)
-                let gloss = try #require(verb.root.forms[verb.form]?.gloss, label)
+                let gloss = try #require(verb.root.forms[verb.form]?.quizMeaning, label)
                 #expect(question.prompt == .derivedWord(text: word, gloss: gloss), label)
                 guard case .choice(let selectionRule, let options) = question.response else {
                     Issue.record("not a choice, \(label.rawValue)")

@@ -19,7 +19,7 @@ import { getConjugationData as salimData } from '../js/conjugation/salim-conjuga
 import { getConjugationData as mudaafData } from '../js/conjugation/mudaaf-conjugator.js';
 import { ABWAB_LABELS, VERB_TYPE_INFO } from '../js/glossary.js';
 import {
-  LEXICON, classify, availableTypes, stockedTypes, CONTENT_GATE_IDS,
+  LEXICON, classify, availableTypes, stockedTypes, CONTENT_GATE_IDS, checkMeanings,
 } from '../js/lexicon/lexicon-service.js';
 import {
   conjugate as conjugateSpec, derivedNoun, waznOf as waznOfSpec,
@@ -426,6 +426,15 @@ check(classify(['ي', 'ق', 'ن']) === 'mithal_ya', 'classify mithāl yāʾ');
 // A root that is both weak and hamzated is typed by its weakness — the harder
 // rule, and the one that decides which engine runs.
 check(classify(['ي', 'ء', 'س']) === 'mithal_ya', 'weak beats hamza in classification');
+
+// Every form carries at least one meaning; the first is the one the quiz asks.
+check(LEXICON.every((r) => Object.values(r.forms).every((f) => f.meanings.length > 0)),
+  'every form in the lexicon has at least one meaning');
+check(errorOf(() => checkMeanings('كتب', 'I', undefined)) !== null
+   && errorOf(() => checkMeanings('كتب', 'I', [])) !== null
+   && errorOf(() => checkMeanings('كتب', 'I', ['  '])) !== null
+   && errorOf(() => checkMeanings('كتب', 'I', ['to write'])) === null,
+  'a form with no meanings, an empty list or a blank meaning fails the lexicon check');
 
 // Lafīf splits on where the two weak letters sit, not on which letter they are.
 check(classify(['و', 'ق', 'ي']) === 'lafif_mafruq', 'classify lafīf mafrūq — و…ي, sound ʿayn between');

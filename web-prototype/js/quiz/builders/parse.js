@@ -12,7 +12,7 @@
 //
 // Called by: relevance.js, which is the only importer any builder has.
 
-import { babOf } from '../../lexicon/root.js';
+import { babOf, quizMeaningOf } from '../../lexicon/root.js';
 import { MOODS, SEEGAH_TYPES } from '../../vocabulary.js';
 import {
   TENSE_LABELS, VOICE_LABELS, MOOD_LABELS, FORM_NAMES, PRONOUNS, ABWAB_LABELS,
@@ -74,7 +74,7 @@ export function parseQuestion(pool, axes) {
   });
 }
 
-const glossOf = (spec) => spec.root.forms[spec.formId]?.gloss ?? '';
+const glossOf = (spec) => quizMeaningOf(spec.root, spec.formId) ?? '';
 
 /**
  * The cell the sheet reads the word as: the drawn one, except a mabnī

@@ -232,7 +232,7 @@ struct DerivedNounTests {
     @Test func aFormIMasdarThatWasNotRecordedIsNil() throws {
         let root = Root(
             radicals: katab.radicals, verbType: .salim,
-            forms: [.i: RootForm(bab: .au, isTransitive: true, masdar: nil, faaDrops: nil, gloss: "x", english: nil)])
+            forms: [.i: RootForm(bab: .au, isTransitive: true, masdar: nil, faaDrops: nil, meanings: ["x"], english: nil)])
         #expect(rig.service.derivedNoun(root, form: .i, type: .masdar) == nil)
         #expect(try rig.stub(.salim).calls.isEmpty)
     }

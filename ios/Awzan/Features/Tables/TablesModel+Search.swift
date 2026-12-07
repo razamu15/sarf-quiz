@@ -34,7 +34,7 @@ extension TablesModel {
         if wanted.isEmpty { return true }
         return root.key.contains(wanted)
             || root.spacedLetters.contains(wanted)
-            || root.forms.values.contains { $0.gloss.lowercased().contains(wanted) }
+            || root.forms.values.contains { $0.meanings.contains { $0.lowercased().contains(wanted) } }
     }
 
     private func result(for root: Root) -> SearchResult {
@@ -46,7 +46,7 @@ extension TablesModel {
             root: root,
             form: form,
             citation: conjugation.citation(root, form: form),
-            gloss: details.gloss,
+            meanings: details.meanings,
             formCount: root.forms.count,
             group: root.verbType.group)
     }

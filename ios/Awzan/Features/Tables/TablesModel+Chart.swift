@@ -58,7 +58,7 @@ extension TablesModel {
     ///
     /// Used by: the word bar.
     func name(of verb: ChosenVerb) -> VerbName {
-        VerbName(citation: conjugation.citation(verb.root, form: verb.form), gloss: verb.details.gloss)
+        VerbName(citation: conjugation.citation(verb.root, form: verb.form), meanings: verb.details.meanings)
     }
 
     /// The name of the shown verb, or nil while searching.
