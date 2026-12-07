@@ -21,8 +21,6 @@ public struct ListRow: View {
     private let action: () -> Void
 
     @ScaledMetric(relativeTo: .body) private var chevronSize: CGFloat = 14
-    @ScaledMetric(relativeTo: .body) private var iconTileSize: CGFloat = 38
-    @ScaledMetric(relativeTo: .body) private var iconSize: CGFloat = 20
 
     /// A described row: the title, and one line about it under it.
     ///
@@ -61,14 +59,10 @@ public struct ListRow: View {
         Button(action: action) {
             HStack(spacing: Midad.space3) {
                 if let systemImage {
-                    Image(systemName: systemImage)
-                        // CHOICE: the design's 38pt tile and 22pt icon; a symbol at 20 fills the same box.
-                        .font(.system(size: iconSize, weight: .regular))
-                        .foregroundStyle(Midad.ink)
-                        .frame(width: iconTileSize, height: iconTileSize)
-                        .background(Midad.fill, in: RoundedRectangle(cornerRadius: Midad.radiusSm,
-                                                                     style: .continuous))
-                        .accessibilityHidden(true)
+                    // CHOICE: the tile stops growing at the largest non-accessibility size, so at the
+                    // accessibility sizes the room goes to the title.
+                    ListRowIconTile(systemImage: systemImage)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title.bidiIsolated)
@@ -98,6 +92,26 @@ public struct ListRow: View {
         // The icon stays on the left and the chevron on the right.
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// A one-line row's icon on its tile: `tablecells` on a 38pt square.
+///
+/// Used by: ListRow's one-line kind.
+private struct ListRowIconTile: View {
+    let systemImage: String
+
+    @ScaledMetric(relativeTo: .body) private var tileSize: CGFloat = 38
+    @ScaledMetric(relativeTo: .body) private var iconSize: CGFloat = 20
+
+    var body: some View {
+        Image(systemName: systemImage)
+            // CHOICE: the design's 38pt tile and 22pt icon; a symbol at 20 fills the same box.
+            .font(.system(size: iconSize, weight: .regular))
+            .foregroundStyle(Midad.ink)
+            .frame(width: tileSize, height: tileSize)
+            .background(Midad.fill, in: RoundedRectangle(cornerRadius: Midad.radiusSm, style: .continuous))
+            .accessibilityHidden(true)
     }
 }
 
