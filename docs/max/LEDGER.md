@@ -142,6 +142,7 @@ Your decisions. Every agent brief carries these.
 | D125 | Also fixed: the tall sheet's last tip clears the Quit and Continue bar; no ✕ on an empty search with nothing to go back to. | 2026-12-06 |
 | D126 | Built on, not yet confirmed by you: the Why? setting is on by default; the See my weak spots row shows only once there is history; a second tap on the Tables tab clears a typed term as well as closing a table; a row where you picked more than one wrong chip, or a pick the engine has no word for, shows the tip without the two words. | 2026-12-06 |
 | D127 | **The Stats page is on for everyone.** The `detailedStats` lever starts on in every build, so Home's See my weak spots row shows once an answer is saved, and More has the Stats and history row and the Show history setting. Only the debug page can turn it off. Offered and declined: keeping the page hidden. | 2026-12-07 |
+| D128 | **Tables' Compare editor keeps the chip group's new heading.** The Practice redesign gave the shared chip group a 17pt heading with a sentence under it; Compare's Form, Tense, Voice, Iʿrāb and Verb groups take the heading and pass no sentence. One look across Practice and Tables, no style option on the chip group. | 2026-12-07 |
 
 ## Choices
 

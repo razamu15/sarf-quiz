@@ -11,9 +11,12 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 - `u/pr-merge` merged with main: the floating Start row and the setup-asks block kept; main's renames, Home, Stats
   and the imported lexicon kept. Fourteen conflicts resolved; the Start row and the block now wait for the first
-  count, as the old setup bar did on main. Not merged into main.
+  count, as the old setup bar did on main. Merged into main (`6f87a15a`), not pushed.
 - ChipGroup's sentence is optional now, so main's Compare editor builds; its groups take the new heading style.
 - SarfQuiz 1,018 and app 1,365 tests pass. The Practice tab was seen in Paper with the setting off (its default).
+- Worktrees cleaned up: every merged or stale one removed; only `u-pr-merge` remains beside main.
+- Decided: Tables' Compare editor keeps the new chip group heading (ledger D128).
+- **Left:** the setup-asks block seen on a phone with its setting on.
 
 ## 2026-12-07 — user testing: Stats on for everyone, merged into main
 
@@ -28,7 +31,7 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
   rechecked.
 - **Merged:** `u/ut-merge` fast-forwarded into main (`d207ecaa`). Not pushed. The ledger and this log are still
   uncommitted, as before.
-- **Left:** the `u-ut-*` worktrees and branches; the smaller looks to confirm (spec Q-21 to Q-27).
+- **Left:** the smaller looks to confirm (spec Q-21 to Q-27).
 
 ## 2026-12-06 — user testing: five findings, designs to pick
 
