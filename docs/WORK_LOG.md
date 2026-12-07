@@ -9,15 +9,17 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ## 2026-12-07 — user testing, second round: wrong ḥarakāt, the charts card, a language audit
 
-- **Write the word:** a typed miss marks every letter whose ḥaraka is wrong, not only the first. When the letters
-  themselves differ, only the first letter where they part is marked, as before. Card: `docs/max/cards/ut-harakat.md`.
+- **Write the word:** a typed miss marks every letter whose ḥaraka is wrong, not only the first. With an extra or
+  missing letter it marks the wrong ḥarakāt before that point and the letter where the words part. The note counts
+  the letters when there is more than one. Card: `docs/max/cards/ut-harakat.md`.
 - **Practice:** the Which charts card stays in place, greyed out with a reason, for a derived noun quiz. The chart
   choices are kept. Card: `docs/max/cards/ut-charts.md`.
 - **Audit, nothing built:** where the app uses English, transliteration and Arabic, in `docs/max/LANGUAGE_AUDIT.md`.
   94 concepts; 65 read differently from place to place; none shows Arabic everywhere.
 - Both fixes are on `u/ut-charts`; app 1,379 and SarfCore 493 tests pass. Not merged into main.
-- **Left:** your calls on the ḥaraka note's wording, marking when letters do not line up, and when the charts
-  card's reason shows; the audit's twelve questions; the greyed card seen on the live Practice tab; VoiceOver.
+- Decided: ledger D129 (ḥarakāt) and D130 (charts card, reason always shown).
+- **Left:** the audit's twelve questions; the greyed card seen on the live Practice tab; a typed miss seen on the
+  live quiz screen (the simulator has no Arabic keyboard); VoiceOver.
 
 ## 2026-12-07 — Practice redesign brought up to date with main
 
