@@ -18,7 +18,7 @@ struct AnswerSheetHeadTests {
     private func head(size: DynamicTypeSize) throws -> RenderedView {
         try RenderedView(
             AnswerSheetHead(
-                verdict: .tick, verdictWord: "Correct", verdictNote: nil, readingLine: nil,
+                verdict: .tick, verdictWord: "Correct", verdictNote: nil, openLine: nil, readingLine: nil,
                 readingsOpacity: 1, readingsHiddenFromVoiceOver: false,
                 fullTable: AnswerSheetButton("Full table") {}
             )
@@ -56,6 +56,30 @@ struct AnswerSheetHeadTests {
                 .environment(\.dynamicTypeSize, .accessibility5)
         ).bounds(of: Midad.lineStrong))
         #expect(abs(drawn.fullTable.width - alone.width) < 2, "\(drawn.fullTable) \(alone)")
+    }
+
+    /// At the largest text the open line holds whole, inside the sheet, and Full table
+    /// stacks under it. The line is measured in a head with no Full table, where it is
+    /// the one `inkMuted`, since Full table's ink edges come close to it.
+    @Test func atTheLargestTextTheOpenLineHoldsAndFullTableIsUnderIt() throws {
+        func head(fullTable: AnswerSheetButton?) throws -> RenderedView {
+            try RenderedView(
+                AnswerSheetHead(
+                    verdict: .tick, verdictWord: "Correct", verdictNote: nil,
+                    openLine: AnswerSheetButton("Drag up to see what went wrong") {}, readingLine: nil,
+                    readingsOpacity: 1, readingsHiddenFromVoiceOver: false, fullTable: fullTable
+                )
+                .frame(width: 342)
+                .environment(\.dynamicTypeSize, .accessibility5)
+            )
+        }
+        let alone = try head(fullTable: nil)
+        let line = try #require(alone.bounds(of: Midad.inkMuted))
+        let verdict = try #require(alone.bounds(of: VerdictMark.tick.color))
+        let fullTable = try #require(try head(fullTable: AnswerSheetButton("Full table") {}).bounds(of: Midad.lineStrong))
+        #expect(line.minY > verdict.maxY - 2, "\(line) \(verdict)")
+        #expect(fullTable.minY > line.maxY - 2, "\(fullTable) \(line)")
+        #expect(line.maxX <= 342, "\(line)")
     }
 
     /// At the largest text the readings scroll with the details, so a tall sheet short of

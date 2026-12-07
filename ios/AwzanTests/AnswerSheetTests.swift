@@ -197,6 +197,13 @@ struct AnswerSheetTests {
         #expect(!AnswerSheet.drawsEveryBlock(at: short, shortRoom: 240, everyBlockHeight: nil))
     }
 
+    /// The open line stands in for the note only on a short sheet with more to show.
+    @Test func whenTheHeadDrawsTheOpenLine() {
+        #expect(AnswerSheet.drawsOpenLine(at: short, drawsEveryBlock: false))
+        #expect(!AnswerSheet.drawsOpenLine(at: short, drawsEveryBlock: true))
+        #expect(!AnswerSheet.drawsOpenLine(at: tall, drawsEveryBlock: true))
+    }
+
     /// A sheet at this height, with these readings and these facts.
     private func drawnSheet(_ height: AnswerSheetHeight, readings: [String], facts: AnswerSheetFacts) throws -> RenderedView {
         try RenderedView(

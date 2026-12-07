@@ -6,7 +6,7 @@ import SwiftUI
 /// verdict mark, and the chips in a wrapping row. An `under` group is indented behind
 /// a 2pt rule.
 /// A collapsed group puts its label, chips and mark on one line, as a parse row
-/// graded right is drawn.
+/// graded right is drawn. A missed row may carry a Why? button before its mark.
 ///
 ///     AxisGroup("Iʿrāb", note: "select all that apply", level: .under) {
 ///         Chip(ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع"), answer: .untouched, picking: .many) {}
@@ -25,6 +25,7 @@ public struct AxisGroup<Chips: View>: View {
     private let mark: VerdictMark?
     private let level: AxisLevel
     private let isCollapsed: Bool
+    private let why: AnswerSheetButton?
     private let chips: Chips
 
     @ScaledMetric(relativeTo: .footnote) private var markSize: CGFloat = 13
@@ -34,12 +35,15 @@ public struct AxisGroup<Chips: View>: View {
     ///   - mark: the row's verdict once graded, at the label's far end.
     ///   - isCollapsed: the label, the chips and the mark on one line, with no note:
     ///     a parse row graded right, down to the chip it was answered with.
+    ///   - why: the Why? button in the head, before the mark, on a row that is not
+    ///     collapsed; nil draws none.
     public init(
         _ label: String,
         note: String? = nil,
         mark: VerdictMark? = nil,
         level: AxisLevel,
         isCollapsed: Bool = false,
+        why: AnswerSheetButton? = nil,
         @ViewBuilder chips: () -> Chips
     ) {
         self.label = label
@@ -47,6 +51,7 @@ public struct AxisGroup<Chips: View>: View {
         self.mark = mark
         self.level = level
         self.isCollapsed = isCollapsed
+        self.why = why
         self.chips = chips()
     }
 
@@ -82,10 +87,25 @@ public struct AxisGroup<Chips: View>: View {
 
     private var column: some View {
         VStack(alignment: .leading, spacing: Midad.space2) {
-            SectionLabel(label, note: note, mark: mark)
+            head
             FlowLayout { chips }
         }
         .accessibilityElement(children: .contain)
+    }
+
+    /// The label with its note and mark, and the Why? button before the mark when there is one.
+    @ViewBuilder private var head: some View {
+        if let why {
+            HStack(alignment: .center, spacing: Midad.space2) {
+                SectionLabel(label, note: note)
+                AxisGroupWhyButton(button: why)
+                if let mark {
+                    mark.image(size: markSize)
+                }
+            }
+        } else {
+            SectionLabel(label, note: note, mark: mark)
+        }
     }
 
     private var line: some View {

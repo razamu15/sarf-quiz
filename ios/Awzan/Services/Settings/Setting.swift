@@ -13,6 +13,7 @@ enum SettingID: String, CaseIterable, Sendable {
     case doerQuestionStyle
     case showWhatASetupAsks
     case showHistory
+    case whyButtons
     case fullTablePersonLabels
     case fullTableLabelLanguage
     case fullTableGenderMark

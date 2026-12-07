@@ -17,7 +17,7 @@ import SwiftUI
 /// the answers, and Quit and Check; once checked, the answer sheet docked at the bottom as an
 /// inset, so the word and its answers stay on screen above it. The sections draw
 /// and the model decides; this puts them in order and holds what only the screen
-/// keeps: the open peek, the sheet's height, the Quit alert and the answer field's focus.
+/// keeps: the open peek and Why? card, the sheet's height, the Quit alert and the answer field's focus.
 ///
 ///     ✕  ━━ ━━ ── ── ──  3 of 5
 ///     Parse this word
@@ -38,6 +38,8 @@ struct QuizScreen: View {
     @State private var model: QuizModel
     /// The Full table peek while it is open; nil when closed.
     @State private var peek: QuizPeekModel?
+    /// The parse row whose Why? card is open; nil when none is.
+    @State private var whyAxis: ParseAxis?
     @State private var isAskingToQuit = false
     /// Whether the answer sheet stands tall, with its facts and tips; a drag
     /// on the sheet or its handle sets it.
@@ -63,6 +65,8 @@ struct QuizScreen: View {
     private let conjugation: ConjugationService
     /// How the peek's grid labels its rows.
     private let fullTableLabelling: ParadigmGridLabelling
+    /// Whether a checked parse card's missed rows get Why? buttons, from the settings.
+    private let showsWhyButtons: Bool
 
     /// The top of the scrolled content, where each new question starts.
     private static let topAnchor = "top"
@@ -74,13 +78,15 @@ struct QuizScreen: View {
 
     /// Used by: QuizCoverScreen, and the previews below.
     init(run: QuizRun, finish: @escaping @MainActor () -> Void, quit: @escaping @MainActor () -> Void,
-         lexicon: LexiconService, conjugation: ConjugationService, fullTableLabelling: ParadigmGridLabelling) {
+         lexicon: LexiconService, conjugation: ConjugationService, fullTableLabelling: ParadigmGridLabelling,
+         showsWhyButtons: Bool) {
         _model = State(initialValue: QuizModel(run: run))
         self.finish = finish
         self.quit = quit
         self.lexicon = lexicon
         self.conjugation = conjugation
         self.fullTableLabelling = fullTableLabelling
+        self.showsWhyButtons = showsWhyButtons
     }
 
     var body: some View {
@@ -130,6 +136,7 @@ struct QuizScreen: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heightUnderTheBar = $0 }
         }
         .background(Midad.ground)
+        .overlay { whyLayer }
         .overlay { peekLayer }
         .alert(QuizCopy.quitAlertTitle, isPresented: $isAskingToQuit) {
             Button(QuizCopy.quit, role: .destructive) { leave(by: quit) }
@@ -161,7 +168,9 @@ struct QuizScreen: View {
             QuizTypedAnswer(text: text, isCorrect: isCorrect, isFocused: $isTyping,
                             enter: { model.enterText($0) }, submit: check)
         case .parse(let rows):
-            QuizParseAnswers(rows: rows) { model.tapChip($0, in: $1) }
+            QuizParseAnswers(rows: rows, whyRows: Set(rowExplanations.keys), openWhy: { whyAxis = $0 }) {
+                model.tapChip($0, in: $1)
+            }
         }
     }
 
@@ -213,6 +222,26 @@ struct QuizScreen: View {
     private var checkButton: some View {
         Button(QuizCopy.check, action: check)
             .buttonStyle(.midadPrimary)
+    }
+
+    /// Each missed row's Why? card, by row; none with the setting off.
+    ///
+    /// Used by: answers, for the buttons; whyLayer, for the card open.
+    private var rowExplanations: [ParseAxis: QuizModel.RowExplanation] {
+        showsWhyButtons ? model.rowExplanations(lexicon: lexicon, conjugation: conjugation) : [:]
+    }
+
+    /// The open Why? card over everything, fading in and out.
+    ///
+    /// Used by: the body, as an overlay.
+    private var whyLayer: some View {
+        ZStack {
+            if let whyAxis, let explanation = rowExplanations[whyAxis] {
+                QuizWhySection(explanation: explanation) { self.whyAxis = nil }
+                    .transition(.opacity)
+            }
+        }
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: whyAxis)
     }
 
     /// The Full table peek over everything, while it is open.
@@ -333,6 +362,7 @@ struct QuizScreen: View {
     private func startTheQuestion(scrolling proxy: ScrollViewProxy) {
         proxy.scrollTo(Self.topAnchor, anchor: .top)
         isSheetTall = false
+        whyAxis = nil
         if case .typed = model.answerArea {
             isTyping = true
         }
@@ -352,7 +382,7 @@ struct QuizScreen: View {
     let run = QuizRun.start(drawingFrom: pool, as: .custom, recorder: NoHistoryRecorder(),
                             random: SystemRandomNumberGenerator(), now: Date.init)!
     return QuizScreen(run: run, finish: {}, quit: {}, lexicon: lexicon, conjugation: conjugation,
-                      fullTableLabelling: Settings().fullTableLabelling)
+                      fullTableLabelling: Settings().fullTableLabelling, showsWhyButtons: true)
 }
 
 #Preview("QuizScreen · Parse the word") { previewScreen(.identify) }

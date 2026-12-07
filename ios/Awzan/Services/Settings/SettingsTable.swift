@@ -74,6 +74,12 @@ extension Setting where Value == Bool {
     static var showHistory: Self {
         Setting(id: .showHistory, audience: .user, section: .study, initial: true, label: "Show history")
     }
+
+    /// Whether a checked parse card puts a Why? button on each missed row that has
+    /// something to explain. Off, the card is as it was before.
+    static var whyButtons: Self {
+        Setting(id: .whyButtons, audience: .user, section: .study, initial: true, label: "Why? buttons")
+    }
 }
 
 extension Setting where Value == FullTablePersonLabels {
