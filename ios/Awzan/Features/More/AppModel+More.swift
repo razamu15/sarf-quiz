@@ -19,6 +19,7 @@ extension AppModel {
             seeder: DebugHistorySeeder(lexicon: lexicon, conjugation: conjugation, history: history,
                                        playableTypes: { [self] in playableTypes }, calendar: .autoupdatingCurrent),
             storedHistoryChanged: { [moreHistory] in moreHistory.refresh() })
+        model.guidesSeen = guidesSeen
         #endif
         return model
     }
