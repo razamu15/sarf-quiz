@@ -8,10 +8,10 @@ import SwiftUI
 /// CHOICE: it lives beside PromptCard, the one view that takes it, as ChipLabel lives
 /// beside Chip.
 ///
-/// Used by: PromptCardContent's `spec` and `derivedRequest`, which PromptCard draws as Pills;
-/// QuizSpecPrompt.pills and QuizDerivedRequestPrompt.pills, which make them; PromptCardTests,
-/// QuizSpecPromptTests, QuizDerivedRequestPromptTests and QuizPromptSectionTests; and the
-/// gallery's QuizComponentsBench.
+/// Used by: PromptCardContent's `derivedRequest`, which PromptCard draws as Pills;
+/// QuizDerivedRequestPrompt.pills, which makes them; PromptCardTests,
+/// QuizDerivedRequestPromptTests and QuizPromptSectionTests; and the gallery's
+/// QuizComponentsBench.
 public struct PromptPill: Equatable, Sendable {
     public let english: String
     public let arabic: String?
@@ -26,12 +26,12 @@ public struct PromptPill: Equatable, Sendable {
 /// marking the sign before the answer would give it away.
 ///
 ///     word            تَنْصُرُ  “to help”
-///     spec            ظ ه ر tiles, “to appear”, Form I · present مُضَارِع · … · he هُوَ
+///     spec            ظ ه ر tiles, “to appear”, a label, then Form I / Tense present مُضَارِع / … / Doer he هُوَ
 ///     meaning         “they two (m) did not teach”, ع ل م tiles
 ///     derivedRequest  اِسْتَمَدَّ  “to seek help”, Form X · doer noun اسْم فَاعِل
 ///     derivedWord     اِسْتِظْلَال  “to seek shade”
 ///
-/// CHOICE: the card's own enum of its five layouts, holding strings, radicals and pills,
+/// CHOICE: the card's own enum of its five layouts, holding strings, radicals, facts and pills,
 /// so the quiz maps each question's prompt onto it and the card knows no quiz type.
 ///
 /// CHOICE: the texts come as shown, a gloss or a reading with its quotation marks, as
@@ -47,9 +47,10 @@ public struct PromptPill: Equatable, Sendable {
 public enum PromptCardContent: Equatable, Sendable {
     /// A conjugated word to parse, and its gloss.
     case word(text: String, gloss: String)
-    /// A word to write, described: the root's letters, its gloss, and the target as
-    /// pills in reading order (form, tense, voice, iʿrāb, pronoun).
-    case spec(radicals: [String], gloss: String, pills: [PromptPill])
+    /// A word to write, described: the root's letters, its gloss, a label saying the
+    /// facts are the word, and the facts one per row in reading order (form, tense,
+    /// voice, iʿrāb, doer).
+    case spec(radicals: [String], gloss: String, factsLabel: String, facts: [PromptFact])
     /// The English reading alone, with the root beneath. No Arabic word: any would be
     /// the answer.
     case meaning(reading: String, radicals: [String])
@@ -65,9 +66,9 @@ public enum PromptCardContent: Equatable, Sendable {
 /// CHOICE: two named sizes, not an `isGraded` flag, so the card is told how to draw,
 /// not why.
 ///
-/// CHOICE: it lives beside PromptCard, the one view that reads it, as RootTileSize does.
+/// CHOICE: it lives beside PromptCard, the view that reads it, as RootTileSize does.
 ///
-/// Used by: PromptCard; QuizModel.promptCardSize, which picks it; QuizPromptSection and
+/// Used by: PromptCard, and PromptFactList inside it; QuizModel.promptCardSize, which picks it; QuizPromptSection and
 /// the five Quiz prompt views, which pass it on; QuizPromptPreview, which draws every size;
 /// PromptCardTests and QuizPromptSectionTests; and the gallery's QuizComponentsBench.
 public enum PromptCardSize: CaseIterable, Sendable {
@@ -93,6 +94,19 @@ public enum PromptCardSize: CaseIterable, Sendable {
         case .full: .meaningDisplay
         // CHOICE: the compact reading is `reading` (19/26). The design's 21/28 has no style.
         case .compact: .reading
+        }
+    }
+
+    /// The least a row of the spec card's fact list is high.
+    ///
+    /// CHOICE: the design's 40pt row while the question is asked; 32pt once graded, so the
+    /// pinned card leaves the answer and the sheet room under it.
+    ///
+    /// Used by: PromptFactList, and PromptCardTests.
+    var factRowMinHeight: CGFloat {
+        switch self {
+        case .full: 40
+        case .compact: 32
         }
     }
 
@@ -137,11 +151,17 @@ public struct PromptCard: View {
             case .word(let text, let gloss), .derivedWord(let text, let gloss):
                 arabic(text, style: size.wordStyle)
                 glossLine(gloss)
-            case .spec(let radicals, let gloss, let pills):
+            case .spec(let radicals, let gloss, let factsLabel, let facts):
                 RootTiles(radicals, size: .large)
                     .padding(.vertical, Midad.space2)
                 glossLine(gloss)
-                recipe(pills)
+                // CHOICE: the label says how to read the list, as the hint says how to
+                // answer, so it goes once the question is graded, as the hint does.
+                if size == .full {
+                    SectionLabel(factsLabel)
+                        .padding(.top, Midad.space2)
+                }
+                PromptFactList(facts, size: size)
             case .meaning(let reading, let radicals):
                 Text(reading)
                     .typeStyle(size.meaningStyle)
@@ -198,13 +218,13 @@ public struct PromptCard: View {
 @MainActor private enum PromptSamples {
     static let word = PromptCardContent.word(text: "تَنْصُرُ", gloss: "“to help”")
     static let spec = PromptCardContent.spec(
-        radicals: ["ظ", "ه", "ر"], gloss: "“to appear”",
-        pills: [
-            PromptPill("Form I", arabic: nil),
-            PromptPill("present", arabic: "مُضَارِع"),
-            PromptPill("maʿrūf", arabic: "مَعْرُوف"),
-            PromptPill("marfūʿ", arabic: "مَرْفُوع"),
-            PromptPill("he", arabic: "هُوَ"),
+        radicals: ["ظ", "ه", "ر"], gloss: "“to appear”", factsLabel: "Write the word that is all of these",
+        facts: [
+            PromptFact("Form", english: "I", arabic: nil),
+            PromptFact("Tense", english: "present", arabic: "مُضَارِع"),
+            PromptFact("Voice", english: "maʿrūf", arabic: "مَعْرُوف"),
+            PromptFact("Iʿrāb", english: "marfūʿ", arabic: "مَرْفُوع"),
+            PromptFact("Doer", english: "he", arabic: "هُوَ"),
         ]
     )
     static let meaning = PromptCardContent.meaning(reading: "“they two (m) did not teach”", radicals: ["ع", "ل", "م"])

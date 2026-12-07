@@ -46,17 +46,18 @@ struct QuizPromptSectionTests {
 
     @Test func aSpecPromptDrawsTheSpecCard() throws {
         let wordSpec = try QuizPromptWords.wordSpec("ظهر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3ms))
-        let pills = [
-            PromptPill("Form I", arabic: nil),
-            PromptPill("present", arabic: "مُضَارِع"),
-            PromptPill("maʿrūf", arabic: "مَعْرُوف"),
-            PromptPill("marfūʿ", arabic: "مَرْفُوع"),
-            PromptPill("he", arabic: "هُوَ"),
+        let facts = [
+            PromptFact("Form", english: "I", arabic: nil),
+            PromptFact("Tense", english: "present", arabic: "مُضَارِع"),
+            PromptFact("Voice", english: "maʿrūf", arabic: "مَعْرُوف"),
+            PromptFact("Iʿrāb", english: "marfūʿ", arabic: "مَرْفُوع"),
+            PromptFact("Doer", english: "he", arabic: "هُوَ"),
         ]
+        let content = PromptCardContent.spec(radicals: ["ظ", "ه", "ر"], gloss: "“to appear”",
+                                             factsLabel: "Write the word that is all of these", facts: facts)
         for size in PromptCardSize.allCases {
             let section = QuizPromptSection(prompt: .spec(gloss: "to appear"), wordSpec: wordSpec, size: size)
-            #expect(try drawsTheCard(section, .spec(radicals: ["ظ", "ه", "ر"], gloss: "“to appear”", pills: pills)),
-                    "\(size)")
+            #expect(try drawsTheCard(section, content), "\(size)")
         }
     }
 

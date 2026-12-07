@@ -92,6 +92,20 @@ enum QuizCopy {
     /// Used by: the Quiz screen's Check, QuizCopyTests.
     static let check = "Check"
 
+    // MARK: The write-the-word card
+
+    /// The line over the facts of the word to write, saying the word is all of them.
+    ///
+    /// Used by: QuizSpecPrompt, QuizCopyTests.
+    static let specFactsLabel = "Write the word that is all of these"
+
+    // CHOICE: the doer's row is named Doer, shorter than the parse card's row name
+    // ("Who the doer can be"): here the doer is one person, given, not asked.
+    /// The name of the fact list's last row, the person the word is about.
+    ///
+    /// Used by: QuizSpecPrompt.facts, QuizCopyTests.
+    static let specDoerLabel = "Doer"
+
     // MARK: The answer sheet
 
     /// The verdict word beside ✓.
@@ -322,8 +336,8 @@ enum QuizCopy {
 
     /// The faint text in the empty field.
     ///
-    /// Used by: QuizTypedAnswer.
-    static let typedFieldPlaceholder = "…"
+    /// Used by: QuizTypedAnswer, QuizCopyTests.
+    static let typedFieldPlaceholder = "Type it with its ḥarakāt"
 
     // MARK: The Arabic keyboard sheet
 

@@ -110,9 +110,10 @@ struct QuizComponentsBench: View {
 
     private var promptSpec: some View {
         Group {
-            caption("spec · full, then compact")
+            caption("spec · present, full then compact; past, full")
             PromptCard(Self.spec, size: .full)
             PromptCard(Self.spec, size: .compact)
+            PromptCard(Self.specPast, size: .full)
         }
     }
 
@@ -127,13 +128,23 @@ struct QuizComponentsBench: View {
     }
 
     private static let spec = PromptCardContent.spec(
-        radicals: ["ظ", "ه", "ر"], gloss: "“to appear”",
-        pills: [
-            PromptPill("Form I", arabic: nil),
-            PromptPill("present", arabic: "مُضَارِع"),
-            PromptPill("maʿrūf", arabic: "مَعْرُوف"),
-            PromptPill("marfūʿ", arabic: "مَرْفُوع"),
-            PromptPill("he", arabic: "هُوَ"),
+        radicals: ["ظ", "ه", "ر"], gloss: "“to appear”", factsLabel: "Write the word that is all of these",
+        facts: [
+            PromptFact("Form", english: "I", arabic: nil),
+            PromptFact("Tense", english: "present", arabic: "مُضَارِع"),
+            PromptFact("Voice", english: "maʿrūf", arabic: "مَعْرُوف"),
+            PromptFact("Iʿrāb", english: "marfūʿ", arabic: "مَرْفُوع"),
+            PromptFact("Doer", english: "he", arabic: "هُوَ"),
+        ]
+    )
+    /// A past word has no iʿrāb, so no Iʿrāb row.
+    private static let specPast = PromptCardContent.spec(
+        radicals: ["ك", "ت", "ب"], gloss: "“to write”", factsLabel: "Write the word that is all of these",
+        facts: [
+            PromptFact("Form", english: "I", arabic: nil),
+            PromptFact("Tense", english: "past", arabic: "مَاضٍ"),
+            PromptFact("Voice", english: "majhūl", arabic: "مَجْهُول"),
+            PromptFact("Doer", english: "you two (f)", arabic: "أَنْتُمَا"),
         ]
     )
     private static let meaning = PromptCardContent.meaning(
