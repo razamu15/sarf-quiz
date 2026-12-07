@@ -269,21 +269,22 @@ extension QuizModel {
         var label: String { QuizCopy.chartLabel(form: wordSpec.form, shape: shape) }
     }
 
-    // CHOICE: the letter and its note are plain values, not optionals: a typed miss
+    // CHOICE: the letters and the note are plain values, not optionals: a typed miss
     // always differs somewhere, and typedMiss(in:) stops if grade() ever says otherwise.
-    /// A typed answer that missed: what was typed over the right word, and where
-    /// they first differ.
+    /// A typed answer that missed: what was typed over the right word, the letters
+    /// they differ at, and where they first differ.
     ///
-    ///     يَنْصُرُ over يَنْصُرَ · divergeAt 3 · It diverges at letter 4.
+    ///     يَنْصِرُ over يَنْصُرَ · letters 2 and 3 · It diverges at letter 3.
     ///
     /// Used by: AnswerSheetContent.typedMiss; the Quiz screen draws it as the diff.
     struct TypedMiss: Equatable {
         /// What was typed, as graded: normalised and trimmed.
         let typed: String
         let expected: String
-        /// The first letter, with its marks, where the two differ, counted from 0.
-        let divergeAt: Int
-        /// The line under the two words, naming that letter.
+        /// The letters, with their marks, counted from 0, marked on both words: every
+        /// wrong one when the letters line up, else only the first (`SpellingDifference`).
+        let differingClusters: Set<Int>
+        /// The line under the two words, naming the first letter they differ at.
         let note: String
     }
 }

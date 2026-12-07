@@ -48,14 +48,14 @@ struct HistoryQuestionRow: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// The word, with a typed miss's differing letter marked, as the miss card marks it.
+    /// The word, with a typed miss's differing letters marked, as the miss card marks them.
     ///
     /// Used by: the body.
     @ViewBuilder
     private var word: some View {
         switch row.said {
-        case .typed(_, let divergeAt)?:
-            SignText(row.word, marking: [divergeAt], style: .arabicBody, signStyle: .lettersOnTint)
+        case .typed(_, let differingClusters)?:
+            SignText(row.word, marking: differingClusters, style: .arabicBody, signStyle: .lettersOnTint)
                 .foregroundStyle(Midad.ink)
         case .choice?, .parse?, nil:
             Text(row.word.bidiIsolated)
@@ -70,13 +70,13 @@ struct HistoryQuestionRow: View {
     @ViewBuilder
     private var lines: some View {
         switch row.said {
-        case .typed(let text, let divergeAt)?:
+        case .typed(let text, let differingClusters)?:
             HStack(alignment: .firstTextBaseline, spacing: Midad.space1) {
                 Text(QuizCopy.typedLabel)
                     .typeStyle(.body)
                     .foregroundStyle(Midad.inkMuted)
                 // A word typed shorter than the differing letter shows no mark here; the word above marks it.
-                SignText(text, marking: [divergeAt], style: .arabicBody, signStyle: .lettersOnTint)
+                SignText(text, marking: differingClusters, style: .arabicBody, signStyle: .lettersOnTint)
                     .foregroundStyle(Midad.ink)
             }
         case let said?:

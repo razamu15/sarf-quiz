@@ -232,7 +232,7 @@ enum ResultsAnswers {
 
     /// Write يَنْصُرَ answered as `typed`, which first differs from it at `divergeAt`.
     ///
-    /// Used by: ResultsMissCardTests.
+    /// Used by: ResultsMissCardTests, ResultsMissTests.
     static func written(as typed: String, divergeAt: Int) throws -> Answer {
         Answer(question: try writeCard(), given: .typed(text: typed, divergeAt: divergeAt), isCorrect: false,
                answeredAt: nineThirty)

@@ -1,4 +1,4 @@
-// The typed-answer diff: which cluster is marked on each line, the tint behind it, and each line's label in its mark's colour.
+// The typed-answer diff: which clusters are marked on each line, the tint behind them, and each line's label in its mark's colour.
 
 import SwiftUI
 import Testing
@@ -6,33 +6,32 @@ import Testing
 
 @MainActor
 struct AnswerDiffTests {
-    @Test func theDivergingClusterIsMarked() {
-        #expect(AnswerDiff.markedClusters(divergeAt: 3) == [3])
-        #expect(AnswerDiff.markedClusters(divergeAt: 0) == [0])
-    }
-
-    /// Nil is "nothing to mark", never a stand-in index.
-    @Test func noDivergenceMarksNothing() {
-        #expect(AnswerDiff.markedClusters(divergeAt: nil) == [])
-    }
-
     /// يَظْهَرَ against يَظْهَرُ: both lines mark their fourth cluster, the رَ and the رُ,
     /// each with its ḥaraka.
     @Test func bothLinesMarkTheSameClusterWithItsMarks() {
-        let marked = AnswerDiff.markedClusters(divergeAt: 3)
-        #expect(SignText.runs(of: "يَظْهَرَ", marking: marked) == [
+        #expect(SignText.runs(of: "يَظْهَرَ", marking: [3]) == [
             SignRun(text: "يَظْهَ", isSign: false), SignRun(text: "رَ", isSign: true),
         ])
-        #expect(SignText.runs(of: "يَظْهَرُ", marking: marked) == [
+        #expect(SignText.runs(of: "يَظْهَرُ", marking: [3]) == [
             SignRun(text: "يَظْهَ", isSign: false), SignRun(text: "رُ", isSign: true),
+        ])
+    }
+
+    /// يُنْصِرُ against يَنْصُرَ: three letters apart from each other are each marked, and
+    /// the right letter between them is left plain.
+    @Test func everyDifferingClusterIsMarkedOnBothLines() {
+        #expect(SignText.runs(of: "يُنْصِرُ", marking: [0, 2, 3]) == [
+            SignRun(text: "يُ", isSign: true), SignRun(text: "نْ", isSign: false), SignRun(text: "صِرُ", isSign: true),
+        ])
+        #expect(SignText.runs(of: "يَنْصُرَ", marking: [0, 2, 3]) == [
+            SignRun(text: "يَ", isSign: true), SignRun(text: "نْ", isSign: false), SignRun(text: "صُرَ", isSign: true),
         ])
     }
 
     /// نَصَرَ against نَصَرَتْ: the typed word has no fourth cluster, so only تْ is marked.
     @Test func aShorterTypedWordIsLeftPlain() {
-        let marked = AnswerDiff.markedClusters(divergeAt: 3)
-        #expect(SignText.runs(of: "نَصَرَ", marking: marked) == [SignRun(text: "نَصَرَ", isSign: false)])
-        #expect(SignText.runs(of: "نَصَرَتْ", marking: marked) == [
+        #expect(SignText.runs(of: "نَصَرَ", marking: [3]) == [SignRun(text: "نَصَرَ", isSign: false)])
+        #expect(SignText.runs(of: "نَصَرَتْ", marking: [3]) == [
             SignRun(text: "نَصَرَ", isSign: false), SignRun(text: "تْ", isSign: true),
         ])
     }
@@ -43,7 +42,7 @@ struct AnswerDiffTests {
     private func oneHarakaOff(note: String?) throws -> RenderedView {
         try RenderedView(
             AnswerDiff(typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ", expectedLabel: "Correct",
-                       divergeAt: 3, note: note)
+                       marking: [3], note: note)
                 .frame(width: 360).background(Midad.raised)
         )
     }
@@ -59,10 +58,25 @@ struct AnswerDiffTests {
         #expect(try oneHarakaOff(note: "It diverges at letter 4.").share(of: Midad.signSoft) > 0.01)
     }
 
+    /// يُنْصِرُ over يَنْصُرَ with its three letters marked draws more tint than with only
+    /// the first: every marked letter gets its own.
+    @Test func everyMarkedClusterIsOnTheTint() throws {
+        func marked(_ differingClusters: Set<Int>) throws -> RenderedView {
+            try RenderedView(
+                AnswerDiff(typed: "يُنْصِرُ", typedLabel: "You wrote", expected: "يَنْصُرَ", expectedLabel: "Correct",
+                           marking: differingClusters, note: nil)
+                    .frame(width: 360).background(Midad.raised)
+            )
+        }
+        let threeLetters = try marked([0, 2, 3]).points(of: Midad.signSoft)
+        let firstLetter = try marked([0]).points(of: Midad.signSoft)
+        #expect(threeLetters > firstLetter * 2)
+    }
+
     @Test func nothingToMarkDrawsNoSign() throws {
         let diff = try RenderedView(
             AnswerDiff(typed: "يَنْصُرُ", typedLabel: "You wrote", expected: "يَنْصُرُ", expectedLabel: "Correct",
-                       divergeAt: nil, note: nil)
+                       marking: [], note: nil)
                 .frame(width: 360).background(Midad.raised)
         )
         #expect(!diff.contains(Midad.sign))
@@ -84,7 +98,7 @@ struct AnswerDiffTests {
     private func labelled(typed typedLabel: String, right expectedLabel: String) throws -> RenderedView {
         try RenderedView(
             AnswerDiff(typed: "يَنْصُرُ", typedLabel: typedLabel, expected: "يَنْصُرُ", expectedLabel: expectedLabel,
-                       divergeAt: nil, note: nil)
+                       marking: [], note: nil)
                 .frame(width: 360).background(Midad.raised)
         )
     }

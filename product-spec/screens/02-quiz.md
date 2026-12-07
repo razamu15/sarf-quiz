@@ -219,7 +219,7 @@ Example: يَكْتُبُ against يُكْتَبُ marks the first and third let
 
 `sign` marks **the letters that carry the grammar**, and only once the answer is in — *the sign is the answer.* In v1 that is exactly two things:
 
-1. **The diverging cluster** in a typed answer (both lines of the diff).
+1. **The differing clusters** in a typed answer (both lines of the diff).
 2. **The governing particle** in a *Match the meaning* option (`لَنْ`, `لَمْ`) — shown red in **every** option once graded (screenshot 07).
 
 Later, once the engine returns prefix/stem/suffix, the affixes of the word itself (D-61 — documented, **not built**). Mark **whole grapheme clusters**, never a bare mark
@@ -305,7 +305,8 @@ Keyboard avoidance: when the keyboard rises, the screen scrolls the field's whol
 
 **Grading** (D-26): typed text → **NFC** → trim → **strict equality** with the engine's own string. **The final ḥaraka counts** — the ending is the lesson; a bare `يَنْصُر` teaches the opposite of the app's point.
 
-**On a miss — the diff:** your word **stacked over the right one**, right-aligned, the **first diverging cluster marked in both** (colour only), then a one-line note. `divergeAt` is a cluster index — `null`, never `-1`, for choice answers.
+**On a miss — the diff:** your word **stacked over the right one**, right-aligned, the **differing clusters marked in both** (colour only), then a one-line note naming the first. `divergeAt` is a cluster index — `null`, never `-1`, for choice answers.
+**Which clusters are marked** (user testing, 2026-12-07): when the two words have the same letters in the same places, **every letter whose marks differ** is marked — a wrong, missing or extra ḥaraka, shadda, sukūn or tanwīn. A letter is marked whole, shadda and vowel together: عَلِّمَ for عَلَّمَ marks the لّ alone; يُنْصِرُ for يَنْصُرَ marks يُ, صِ and رُ. When a letter is missing, extra or another letter (يَنْصِرُوا for يَنْصُرَ, سَئَلَ for سَأَلَ), the letters after it can't be paired, so **only the first letter where they part** is marked, as before. Results' miss cards and History's rows mark the same letters.
 
 </td>
 </tr>
@@ -349,7 +350,7 @@ The first time a student meets a quiz type, small **callouts** point at parts of
 | Write the word | 1, while asked | the prompt card | **These facts describe one word** | Your answer must match all of them. |
 | | 2, while asked | the typed field | **Type it with every ḥaraka** | Then tap Check. |
 | | 3, checked right | the answer sheet | **The sheet sums it up** | Tap Full table to see the word in its chart. |
-| | 3, missed | the answer sheet | **See where it went wrong** | The sheet marks the first letter that differs. |
+| | 3, missed | the answer sheet | **See where it went wrong** | The sheet marks the letters that differ. |
 
 **How the steps advance.**
 - A step shows only at its own stage. After Check, the first checked step from the student's place shows, skipping asked steps they never passed. Before Check, a checked step waits.
@@ -407,7 +408,7 @@ the checklist exposes each option as a toggle with its state; the sheet is annou
 - [ ] *Full table* opens the peek, outlines **every correct doer slot**, returns to the same question, and **does not end the run**; absent for derived-noun questions.
 - [ ] Quit → answers already given are in history; ending endless with 0 answers stores nothing.
 - [ ] Killing the app after answer 3 leaves 3 answers stored.
-- [ ] Typed: input is NFC-normalised before comparison; one wrong ḥaraka is "Not quite" with that cluster marked in both lines.
+- [ ] Typed: input is NFC-normalised before comparison; one wrong ḥaraka is "Not quite" with that cluster marked in both lines; two or more wrong ḥarakāt on the same letters mark every one of them.
 - [ ] *Write the word* without an Arabic keyboard installed never reaches an unanswerable question.
 - [ ] Reduced motion removes the sheet and option transitions; every verdict has icon + word + colour + haptic.
 - [ ] Arabic mixed into English text is isolated (FSI…PDI); no run reorders.

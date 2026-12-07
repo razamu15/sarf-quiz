@@ -13,8 +13,8 @@ public enum ArabicText {
     /// A letter and its marks are one `Character`, so an index never lands on a
     /// loose vowel mark.
     ///
-    /// Used by: `firstDifferingCluster`, `ClusterDifference`, the hamza-seating
-    /// pass, the answer diff.
+    /// Used by: `firstDifferingCluster`, `ClusterDifference`, `SpellingDifference`,
+    /// the hamza-seating pass, the answer diff.
     public static func clusters(_ word: String) -> [Character] {
         Array(word)
     }
@@ -28,7 +28,8 @@ public enum ArabicText {
     /// Swift compares marks by meaning, so a shadda typed before or after a vowel
     /// counts as the same.
     ///
-    /// Used by: grading, to mark where a typed answer diverged.
+    /// Used by: grading, to record where a typed answer diverged;
+    /// `SpellingDifference`, for the first letter a typed miss parts at.
     public static func firstDifferingCluster(_ a: String, _ b: String) -> Int? {
         let ca = clusters(a)
         let cb = clusters(b)

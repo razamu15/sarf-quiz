@@ -126,7 +126,9 @@ struct ResultsModelTests {
                 continue
             }
             #expect(miss.word == acceptedWord)
-            #expect(miss.whatWasSaid == .typed(text: String(acceptedWord.dropLast()), divergeAt: try #require(divergeAt)))
+            // A letter short: only the letter where it stops is marked.
+            #expect(miss.whatWasSaid == .typed(text: String(acceptedWord.dropLast()),
+                                               differingClusters: [try #require(divergeAt)]))
             #expect(text == String(acceptedWord.dropLast()))
             #expect(miss.chart != nil)
         }

@@ -18,9 +18,9 @@ enum WhatWasSaid: Hashable {
     /// The options picked and the right ones, each in the order shown.
     case choice(picked: [AnswerOption], right: [AnswerOption])
 
-    /// The word as typed, and where it first differs from the accepted word:
-    /// the index of a letter with its marks. A miss always differs somewhere.
-    case typed(text: String, divergeAt: Int)
+    /// The word as typed, and the letters, with their marks, where it differs
+    /// from the accepted word (`SpellingDifference`). A miss always differs somewhere.
+    case typed(text: String, differingClusters: Set<Int>)
 
     /// The rows answered wrong, in card order. The rows answered right are not
     /// here: they are not why the card is a miss.

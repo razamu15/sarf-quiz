@@ -26,7 +26,7 @@ struct DesignSystemGallery: View {
         GalleryBench(id: "stats-components-map", title: "Stats components · map") { StatsComponentsBench.mapBenchPage },
         GalleryBench(id: "stats-components-history", title: "Stats components · history") { StatsComponentsBench.historyPage },
         GalleryBench(id: "stats-components-states", title: "Stats components · other states") { StatsComponentsBench.statesPage },
-    ] + QuizComponentsBench.benches + WhyCardBench.benches + CompareComponentsBench.benches
+    ] + QuizComponentsBench.benches + AnswerDiffBench.benches + WhyCardBench.benches + CompareComponentsBench.benches
 
     /// The sections drawn from the tokens, in the order the page shows them. Each
     /// name is also a page `AWZAN_GALLERY` can ask for.

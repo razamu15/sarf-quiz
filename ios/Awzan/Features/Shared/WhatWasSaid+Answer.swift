@@ -1,5 +1,6 @@
 // Reading what a wrong answer gave out of the answer itself, and saying it: one sentence for a choice, one per row missed on a parse card.
 
+import SarfCore
 import SarfQuiz
 
 extension WhatWasSaid {
@@ -15,12 +16,12 @@ extension WhatWasSaid {
         switch (answer.question.response, answer.given) {
         case (.choice(_, let options), .choice(let picked)):
             self = .choice(picked: options.filter { picked.contains($0.key) }, right: options.filter(\.isCorrect))
-        case (.typed, .typed(let text, let divergeAt)):
-            // grade() gives no letter only when the two words are the same, which is no miss.
-            guard let divergeAt else {
+        case (.typed(let acceptedWord), .typed(let text, _)):
+            // The two words differ nowhere only when they are the same, which is no miss.
+            guard let difference = SpellingDifference.between(text, acceptedWord) else {
                 preconditionFailure("a typed miss differs from the accepted word at some letter")
             }
-            self = .typed(text: text, divergeAt: divergeAt)
+            self = .typed(text: text, differingClusters: difference.clustersKnownToDiffer)
         case (.parse(let rows), .parse(let judgements)):
             self = .parse(rowsMissed: judgements.filter { !$0.isCorrect }.map { judgement in
                 guard let row = rows.first(where: { $0.axis == judgement.axis }) else {

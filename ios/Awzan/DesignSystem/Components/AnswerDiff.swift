@@ -1,67 +1,56 @@
-// A typed answer that missed, stacked over the right word, with the first letter they differ at marked.
+// A typed answer that missed, stacked over the right word, with the letters they differ at marked.
 
 import SwiftUI
 
 /// The typed word over the right one, both right-aligned, each with its label and mark,
-/// and the cluster where they first differ on a `signSoft` tint in both. A note under
-/// them says where.
+/// and the clusters where they differ on a `signSoft` tint in both. A note under them
+/// says where they first differ.
 ///
-///     ✕ You wrote   يَظْهَرَ        (رَ marked)
-///     ✓ Correct     يَظْهَرُ        (رُ marked)
-///     It diverges at letter 4.
+///     ✕ You wrote   يَنْصِرُ        (صِ and رُ marked)
+///     ✓ Correct     يَنْصُرَ        (صُ and رَ marked)
+///     It diverges at letter 3.
 ///
-/// Used by: QuizAnswerSheetSection, for a typed miss in AnswerSheet's diff slot; the
-/// gallery's QuizComponentsBench.
+/// Used by: QuizAnswerSheetSection, for a typed miss in AnswerSheet's diff slot;
+/// HistoryQuestionContent; the gallery's QuizComponentsBench.
 public struct AnswerDiff: View {
     private let typed: String
     private let typedLabel: String
     private let expected: String
     private let expectedLabel: String
-    private let divergeAt: Int?
+    private let differingClusters: Set<Int>
     private let note: String?
 
     @ScaledMetric(relativeTo: .caption) private var markSize: CGFloat = 14
 
     /// - Parameters:
-    ///   - typed: what was typed: `يَظْهَرَ`.
+    ///   - typed: what was typed: `يَنْصِرُ`.
     ///   - typedLabel: its label: `You wrote`.
-    ///   - expected: the right word: `يَظْهَرُ`.
+    ///   - expected: the right word: `يَنْصُرَ`.
     ///   - expectedLabel: its label: `Correct`.
-    ///   - divergeAt: the first cluster, counted from 0, where the two differ. Nil marks
-    ///     nothing. Never negative.
+    ///   - differingClusters: the clusters, counted from 0, marked on both lines: `[2, 3]`.
+    ///     Empty marks nothing. The shorter word may have no cluster at an index, and
+    ///     SignText then marks nothing there: نَصَرَ against نَصَرَتْ marks only the تْ.
     ///   - note: the line under the words, or nil for none.
     public init(
         typed: String, typedLabel: String,
         expected: String, expectedLabel: String,
-        divergeAt: Int?, note: String?
+        marking differingClusters: Set<Int>, note: String?
     ) {
-        if let divergeAt { precondition(divergeAt >= 0, "divergeAt is a cluster index or nil, not \(divergeAt)") }
+        precondition(differingClusters.allSatisfy { $0 >= 0 }, "a cluster index is never negative: \(differingClusters)")
         self.typed = typed
         self.typedLabel = typedLabel
         self.expected = expected
         self.expectedLabel = expectedLabel
-        self.divergeAt = divergeAt
+        self.differingClusters = differingClusters
         self.note = note
     }
 
-    /// The clusters marked on both lines: the one at `divergeAt`, or none.
-    ///
-    /// The shorter word may have no cluster there, and SignText then marks nothing on it:
-    /// نَصَرَ against نَصَرَتْ marks only the تْ.
-    ///
-    /// Used by: the body, and AnswerDiffTests.
-    nonisolated static func markedClusters(divergeAt: Int?) -> Set<Int> {
-        guard let divergeAt else { return [] }
-        return [divergeAt]
-    }
-
     public var body: some View {
-        let marked = Self.markedClusters(divergeAt: divergeAt)
         // CHOICE: 4pt between the lines, so the two marked clusters' tints don't touch.
         // The design has none, because its tint is the glyph's height, not the line's.
         Grid(alignment: .leading, horizontalSpacing: Midad.space4, verticalSpacing: Midad.space1) {
-            line(.cross, typedLabel, typed, marked)
-            line(.tick, expectedLabel, expected, marked)
+            line(.cross, typedLabel, typed, differingClusters)
+            line(.tick, expectedLabel, expected, differingClusters)
             if let note {
                 GridRow {
                     // CHOICE: `caption` (12/500); the design's note is 13/500, which no style holds.
@@ -107,13 +96,16 @@ public struct AnswerDiff: View {
     VStack(spacing: Midad.space4) {
         // One ḥaraka off, at the fourth letter.
         AnswerDiff(typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ", expectedLabel: "Correct",
-                   divergeAt: 3, note: "It diverges at letter 4.")
+                   marking: [3], note: "It diverges at letter 4.")
+        // Two ḥarakāt off, at the third and fourth letters.
+        AnswerDiff(typed: "يَنْصِرُ", typedLabel: "You wrote", expected: "يَنْصُرَ", expectedLabel: "Correct",
+                   marking: [2, 3], note: "It diverges at letter 3.")
         // The typed word stops short: only the longer word has a letter there.
         AnswerDiff(typed: "نَصَرَ", typedLabel: "You wrote", expected: "نَصَرَتْ", expectedLabel: "Correct",
-                   divergeAt: 3, note: "It diverges at letter 4.")
+                   marking: [3], note: "It diverges at letter 4.")
         // Nothing to mark, and no note.
         AnswerDiff(typed: "يَنْصُرُ", typedLabel: "You wrote", expected: "يَنْصُرُ", expectedLabel: "Correct",
-                   divergeAt: nil, note: nil)
+                   marking: [], note: nil)
     }
     .frame(width: 360)
     .padding(Midad.space4)

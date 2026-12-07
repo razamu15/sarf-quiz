@@ -209,7 +209,9 @@ struct QuizModelTests {
             }
             #expect(model.answerArea == .typed(text: typedSoFar, isCorrect: false))
             let divergeAt = try #require(divergeAt)
-            #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: text, expected: acceptedWord, divergeAt: divergeAt,
+            let difference = try #require(SpellingDifference.between(text, acceptedWord))
+            #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: text, expected: acceptedWord,
+                                                           differingClusters: difference.clustersKnownToDiffer,
                                                            note: "It diverges at letter \(divergeAt + 1)."))
         case (.parse(let rows), .parse):
             guard case .parse(let shownRows) = model.answerArea else {

@@ -253,12 +253,12 @@ struct QuizComponentsBench: View {
                 height: .short(open: AnswerSheetButton("Show the explanation") {}),
                 room: AnswerSheetRoom(short: 400, tall: nil)
             )
+            caption("diff: three ḥarakāt wrong, each letter marked")
+            AnswerDiff(typed: "يُنْصِرُ", typedLabel: "You wrote", expected: "يَنْصُرَ", expectedLabel: "Correct",
+                       marking: [0, 2, 3], note: "It diverges at letter 1.")
             caption("diff: the typed word stops short, so only the right one is marked")
             AnswerDiff(typed: "نَصَرَ", typedLabel: "You wrote", expected: "نَصَرَتْ", expectedLabel: "Correct",
-                       divergeAt: 3, note: "It diverges at letter 4.")
-            caption("diff: nothing to mark, and no note")
-            AnswerDiff(typed: "يَنْصُرُ", typedLabel: "You wrote", expected: "يَنْصُرُ", expectedLabel: "Correct",
-                       divergeAt: nil, note: nil)
+                       marking: [3], note: "It diverges at letter 4.")
         }
     }
 
@@ -298,7 +298,7 @@ struct QuizComponentsBench: View {
 
     private static let diffOneHarakaOff = AnswerDiff(
         typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ", expectedLabel: "Correct",
-        divergeAt: 3, note: "It diverges at letter 4."
+        marking: [3], note: "It diverges at letter 4."
     )
 
     // MARK: - The grid and the peek
