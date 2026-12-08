@@ -297,7 +297,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Awzan/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Awzan;
+				INFOPLIST_KEY_CFBundleDisplayName = Abwab;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -323,7 +323,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Awzan/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Awzan;
+				INFOPLIST_KEY_CFBundleDisplayName = Abwab;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
