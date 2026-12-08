@@ -16,7 +16,7 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
   choices are kept. Card: `docs/max/cards/ut-charts.md`.
 - **Audit, nothing built:** where the app uses English, transliteration and Arabic, in `docs/max/LANGUAGE_AUDIT.md`.
   94 concepts; 65 read differently from place to place; none shows Arabic everywhere.
-- Both fixes are on `u/ut-charts`; app 1,379 and SarfCore 493 tests pass. Not merged into main.
+- Merged into main from `u/ut-charts`; app 1,381 and SarfCore 494 tests pass. Not pushed.
 - Decided: ledger D129 (ḥarakāt) and D130 (charts card, reason always shown).
 - **Left:** the audit's twelve questions; the greyed card seen on the live Practice tab; a typed miss seen on the
   live quiz screen (the simulator has no Arabic keyboard); VoiceOver.
