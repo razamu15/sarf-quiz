@@ -13,8 +13,8 @@ import SarfQuiz
 /// right, and the answer sheet's verdict, readings, typed diff, facts and
 /// tips. Worked out once, when the question screen opens.
 ///
-///     تَنْصُرُ, the doer row missed   parse(Form ✓ I · Tense ✓ present · … · Who the doer can be ✕ he she ✓ you (m) missed …)
-///                                   ✕ Not quite · Four rows right · Who the doer can be missed.
+///     تَنْصُرُ, the doer row missed   parse(Form ✓ I · Tense ✓ present · … · Pronoun ✕ he she ✓ you (m) missed …)
+///                                   ✕ Not quite · Four rows right · Pronoun missed.
 ///
 /// It decides nothing: every verdict is grade()'s, saved with the answer.
 ///
@@ -25,6 +25,9 @@ struct HistoryQuestionModel {
     /// Its place in the session, from 1.
     let position: Int
     let prompt: Prompt
+    /// The word on the doer's row, from the setting when the screen opened; the card,
+    /// the rows and the tips name the row with it.
+    let doerRowName: DoerRowName
     /// The word the question is about. Three cards read their tiles or pills off it.
     let wordSpec: WordSpec
     let ask: QuizModel.Ask
@@ -44,21 +47,22 @@ struct HistoryQuestionModel {
     let tips: [AnswerSheetTip]
 
     /// Used by: HistorySessionModel.questionModel(for:), HistoryQuestionModelTests.
-    init(_ question: HistoryQuestion, fullTables: HistoryFullTables) {
+    init(_ question: HistoryQuestion, fullTables: HistoryFullTables, doerRowName: DoerRowName) {
         let answer = question.answer
         position = question.position
+        self.doerRowName = doerRowName
         prompt = answer.question.prompt
         wordSpec = answer.question.wordSpec
         ask = QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint,
                             hintExample: answer.question.hintExample)
-        answerArea = Self.gradedAnswerArea(of: answer)
+        answerArea = Self.gradedAnswerArea(of: answer, doerRowName: doerRowName)
         isCorrect = answer.isCorrect
-        verdictNote = QuizModel.rowsMissed(in: answer)
+        verdictNote = QuizModel.rowsMissed(in: answer, doerRowName: doerRowName)
         readings = answer.question.feedback.readings.map(\.quotedAsMeaning)
         fullTable = fullTables.fullTable(of: answer.question)
         typedMiss = QuizModel.typedMiss(in: answer)
         facts = QuizModel.answerSheetFacts(of: answer.question.feedback)
-        tips = QuizModel.answerSheetTips(for: answer)
+        tips = QuizModel.answerSheetTips(for: answer, doerRowName: doerRowName)
     }
 
     /// ✓ or ✕.
@@ -76,11 +80,11 @@ struct HistoryQuestionModel {
     /// not; each parse row with grade()'s verdict.
     ///
     ///     a choice, ism fāʿil picked, ism mafʿūl right   choice(one, [ism fāʿil wrong, ism mafʿūl missed, maṣdar rest])
-    ///     the parse card, the doer row missed          parse([Form ✓, …, Who the doer can be ✕ (every chip)])
+    ///     the parse card, the doer row missed          parse([Form ✓, …, Pronoun ✕ (every chip)])
     ///     typed يَنْصُرُ for يَنْصُرَ                    typed("يَنْصُرُ", isCorrect: false)
     ///
     /// Used by: init, for answerArea.
-    private static func gradedAnswerArea(of answer: Answer) -> QuizModel.AnswerArea {
+    private static func gradedAnswerArea(of answer: Answer, doerRowName: DoerRowName) -> QuizModel.AnswerArea {
         switch (answer.question.response, answer.given) {
         case (.choice(let selectionRule, let options), .choice(let picked)):
             return .choice(picking: QuizModel.picking(selectionRule), options: options.map { option in
@@ -98,7 +102,7 @@ struct HistoryQuestionModel {
                     preconditionFailure("a saved parse card has a verdict for its \(row.axis) row")
                 }
                 return QuizModel.ShownParseRow(
-                    axis: row.axis, label: row.axis.label, note: row.selectionRule.instruction,
+                    axis: row.axis, label: row.axis.label(doerRowName: doerRowName), note: row.selectionRule.instruction,
                     level: QuizModel.level(of: row.axis, onCardAsking: axes), picking: QuizModel.picking(row.selectionRule),
                     chips: row.options.map { option in
                         QuizModel.ShownChip(key: option.key, label: QuizModel.chipLabel(option.key),

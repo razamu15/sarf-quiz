@@ -23,6 +23,7 @@ final class Settings {
         Setting<Bool>.monetization,
         Setting<Bool>.mahmuzVerbs,
         Setting<Bool>.lafifVerbs,
+        Setting<DoerRowName>.doerRowName,
         Setting<Appearance>.appearance,
         Setting<QuizLengthChoice>.defaultQuizLength,
         Setting<DoerQuestionStyle>.doerQuestionStyle,

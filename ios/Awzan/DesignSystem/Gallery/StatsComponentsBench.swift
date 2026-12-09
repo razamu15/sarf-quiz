@@ -34,7 +34,7 @@ enum StatsComponentsBench {
         VStack(alignment: .leading, spacing: Midad.space4) {
             SectionLabel("Where you're weak", note: "% right, by form")
             mapPage
-            SectionLabel("Who the doer is", note: "% right, by pronoun")
+            SectionLabel("By pronoun", note: "% right, by pronoun")
             pronounPage
         }
     }

@@ -41,6 +41,16 @@ extension Setting where Value == Bool {
     }
 }
 
+extension Setting where Value == DoerRowName {
+    // FUTURE FIX, one word for the doer row: the owner is comparing Pronoun and Subject. When he picks, this
+    // lever, DoerRowName and every doerRowName parameter go, and the glossary says the one word.
+    /// The word on the doer's row wherever it is named: Pronoun or Subject. Read each
+    /// time a screen is drawn; a quiz on screen keeps the word it was drawn with.
+    static var doerRowName: Self {
+        Setting(id: .doerRowName, audience: .dev, section: .developer, initial: .pronoun, label: "Doer row name")
+    }
+}
+
 extension Setting where Value == Appearance {
     static var appearance: Self {
         Setting(id: .appearance, audience: .user, section: .study, initial: .system, label: "Appearance")

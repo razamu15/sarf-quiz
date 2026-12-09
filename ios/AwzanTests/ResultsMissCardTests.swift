@@ -9,7 +9,8 @@ struct ResultsMissCardTests {
     /// The card of Write يَنْصُرَ answered as `typed`, which first differs at `divergeAt`.
     private func typedMissCard(_ typed: String, divergeAt: Int) throws -> RenderedView {
         try RenderedView(
-            ResultsMissCard(miss: ResultsModel.Miss(try ResultsAnswers.written(as: typed, divergeAt: divergeAt)),
+            ResultsMissCard(miss: ResultsModel.Miss(try ResultsAnswers.written(as: typed, divergeAt: divergeAt),
+                                                   doerRowName: .pronoun),
                             seeTheTable: { _ in })
                 .frame(width: 360)
                 .background(Midad.ground))

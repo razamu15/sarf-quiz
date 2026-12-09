@@ -63,7 +63,7 @@ struct WhyCardBench: View {
                 Chip(ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"), answer: .rest, picking: .many) {}
                 Chip(ChipLabel(english: "mabnī — no iʿrāb", arabic: "مَبْنِيّ"), answer: .wrong, picking: .many) {}
             }
-            AxisGroup("Who the doer can be", mark: .tick, level: .top, isCollapsed: true) {
+            AxisGroup("Pronoun", mark: .tick, level: .top, isCollapsed: true) {
                 Chip(ChipLabel(english: "he", arabic: "هُوَ"), answer: .correct, picking: .many) {}
             }
         }

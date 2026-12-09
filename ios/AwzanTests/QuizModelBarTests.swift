@@ -11,7 +11,7 @@ struct QuizModelBarTests {
     /// The count reads from 1 and follows the question on screen; checking moves nothing, because the ticks never
     /// say right or wrong.
     @Test func aSetLengthCountsTheQuestionOnScreen() throws {
-        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)))
+        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)), doerRowName: .pronoun)
         #expect(model.barProgress == .fixedLength(now: 0, total: 5, count: "1 of 5"))
         try QuizModelAnswers.wrong(model)
         #expect(model.barProgress == .fixedLength(now: 0, total: 5, count: "1 of 5"))
@@ -21,7 +21,7 @@ struct QuizModelBarTests {
 
     /// The last question of a set length reads 5 of 5, and its sheet goes to Results.
     @Test func theLastQuestionReadsItsTotal() throws {
-        let model = QuizModel(run: try QuizModelRuns.drawn(.produce, length: .fixed(5)))
+        let model = QuizModel(run: try QuizModelRuns.drawn(.produce, length: .fixed(5)), doerRowName: .pronoun)
         for _ in 0..<4 {
             QuizModelAnswers.right(model)
             model.advance()
@@ -36,7 +36,7 @@ struct QuizModelBarTests {
     /// Endless has no total: the bar counts words right and wrong as they are checked, and the next question is
     /// drawn once one is checked, so Continue goes on.
     @Test func endlessCountsRightAndWrong() throws {
-        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .endless))
+        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .endless), doerRowName: .pronoun)
         #expect(model.barProgress == .endless(right: 0, wrong: 0))
         QuizModelAnswers.right(model)
         #expect(model.barProgress == .endless(right: 1, wrong: 0))
@@ -52,8 +52,8 @@ struct QuizModelBarTests {
 
     /// A row the session dropped is named under the bar, and no card asks it.
     @Test func aDroppedRowIsNamedAndNotAsked() throws {
-        let model = QuizModel(run: try QuizModelRuns.droppingVoice(length: .fixed(5)))
-        #expect(model.droppedRows == [QuizModel.DroppedRow(axis: .voice)])
+        let model = QuizModel(run: try QuizModelRuns.droppingVoice(length: .fixed(5)), doerRowName: .pronoun)
+        #expect(model.droppedRows == [QuizModel.DroppedRow(axis: .voice, doerRowName: .pronoun)])
         #expect(model.droppedRows.map(\.label) == ["Voice"])
         #expect(model.droppedRows.map(\.reason) == ["no word fits every row"])
         guard case .parse(let rows) = model.answerArea else {
@@ -69,21 +69,21 @@ struct QuizModelBarTests {
 
     /// An endless run that drops a row keeps its score bar, and names the row too.
     @Test func anEndlessRunNamesItsDroppedRow() throws {
-        let model = QuizModel(run: try QuizModelRuns.droppingVoice(length: .endless))
+        let model = QuizModel(run: try QuizModelRuns.droppingVoice(length: .endless), doerRowName: .pronoun)
         #expect(model.barProgress == .endless(right: 0, wrong: 0))
         #expect(model.droppedRows.map(\.axis) == [.voice])
     }
 
     /// Two dropped rows are named in card order, Voice before the doer, whatever order they went in.
     @Test func droppedRowsAreNamedInCardOrder() throws {
-        let model = QuizModel(run: try QuizModelRuns.saying(dropped: [.doer, .voice]))
+        let model = QuizModel(run: try QuizModelRuns.saying(dropped: [.doer, .voice]), doerRowName: .pronoun)
         #expect(model.droppedRows.map(\.axis) == [.voice, .doer])
-        #expect(model.droppedRows.map(\.label) == ["Voice", "Who the doer can be"])
+        #expect(model.droppedRows.map(\.label) == ["Voice", "Pronoun"])
     }
 
     /// A session that asks every row it can names none.
     @Test func aSessionThatDropsNothingNamesNothing() throws {
-        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)))
+        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)), doerRowName: .pronoun)
         #expect(model.droppedRows.isEmpty)
     }
 
@@ -91,7 +91,7 @@ struct QuizModelBarTests {
 
     /// ✕ just leaves while nothing is answered, and asks first once something is, on the next question too.
     @Test func quitAsksFirstOnceSomethingIsAnswered() throws {
-        let model = QuizModel(run: try QuizModelRuns.drawn(.fromMeaning, length: .fixed(5)))
+        let model = QuizModel(run: try QuizModelRuns.drawn(.fromMeaning, length: .fixed(5)), doerRowName: .pronoun)
         #expect(!model.quitAsksFirst)
         QuizModelAnswers.right(model)
         #expect(model.quitAsksFirst)

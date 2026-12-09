@@ -33,7 +33,7 @@ Results; the view never rewords them.
 | `tense` | Tense | one | 3: past مَاضٍ · present مُضَارِع · command أَمْر | *only one tense selected* |
 | `mood` | Iʿrāb | **many** | marfūʿ · manṣūb · majzūm · **mabnī — no iʿrāb** | *iʿrāb needs the muḍāriʿ in more than one state* |
 | `voice` | Voice | **many** | 2: maʿrūf · majhūl | *only one voice reachable* |
-| `doer` | Who the doer can be | **many** | 2–5 pronouns: **every slot that renders the same word**, plus ≥1 distractor | *only one pronoun reachable* — in practice never |
+| `doer` | Pronoun | **many** | 2–5 pronouns: **every slot that renders the same word**, plus ≥1 distractor | *only one pronoun reachable* — in practice never |
 
 🔒 **D-73** `form` is new. It is read off the wazn, which is visible on the word — no lexical knowledge is needed, unlike the bāb.
 🔒 **D-76** **`bab` is gone.** A bāb is read off the citation `نَصَرَ يَنْصُرُ` — *both* tenses — and one conjugated word does

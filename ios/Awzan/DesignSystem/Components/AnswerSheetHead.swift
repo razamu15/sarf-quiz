@@ -6,14 +6,14 @@ import SwiftUI
 /// verdict's top:
 ///
 ///     ✕ Not quite                              [▦ Full table]
-///     Four rows right · **Who the doer can be** missed.
+///     Four rows right · **Pronoun** missed.
 ///     “she helps / will help” · “you (m) help / will help”
 ///
 /// At the accessibility text sizes it goes under the note, so neither it nor the
 /// verdict is squeezed:
 ///
 ///     ✕ Not quite
-///     Four rows right · **Who the doer can be** missed.
+///     Four rows right · **Pronoun** missed.
 ///     [▦ Full table]
 ///     “she helps / will help” · …
 ///

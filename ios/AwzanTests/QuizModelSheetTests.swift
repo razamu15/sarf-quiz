@@ -10,7 +10,7 @@ import Testing
 /// Used by: the tests below.
 @MainActor
 private func modelAsking(_ questions: [Question]) throws -> QuizModel {
-    QuizModel(run: try QuizModelRuns.asking(questions))
+    QuizModel(run: try QuizModelRuns.asking(questions), doerRowName: .pronoun)
 }
 
 /// A tip as the sheet shows it under a row's name, or with none.
@@ -36,7 +36,7 @@ struct QuizModelSheetTests {
         let question = try QuizModelQuestions.taNsuru()
         let expected = QuizModel.AnswerSheetContent(
             isCorrect: false,
-            verdictNote: [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")],
+            verdictNote: [.plain("Four rows right · "), .axisName("Pronoun"), .plain(" missed.")],
             openLine: "Drag up to see why",
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
@@ -50,7 +50,7 @@ struct QuizModelSheetTests {
                        AnswerSheetFact(arabic: "هِيَ", english: "she")],
                 notes: ["It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.",
                         "One written form, several readings: who the doer can be."]),
-            tips: [sheetTip("Who the doer can be", .doerSameHiyaAnta)],
+            tips: [sheetTip("Pronoun", .doerSameHiyaAnta)],
             continueStep: .seeResults)
         #expect(model.answerSheet == expected)
         #expect(model.answerSheet?.verdict == .cross)
@@ -64,9 +64,9 @@ struct QuizModelSheetTests {
         let model = try modelAsking([try QuizModelQuestions.taNsuru()])
         QuizModelAnswers.taNsuru(model, wrong: [.tense, .doer])
         #expect(model.answerSheet?.verdictNote == [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "),
-                                                   .axisName("Who the doer can be"), .plain(" missed.")])
+                                                   .axisName("Pronoun"), .plain(" missed.")])
         #expect(model.answerSheet?.tips == [sheetTip("Tense", .tensePrefixInFront),
-                                            sheetTip("Who the doer can be", .doerSameHiyaAnta)])
+                                            sheetTip("Pronoun", .doerSameHiyaAnta)])
     }
 
     /// Every row missed: a tip for each, in card order, under the name the card gives the row. Nothing caps them.
@@ -79,7 +79,7 @@ struct QuizModelSheetTests {
         model.tapChip(.pronounSlot(.p3fs), in: .doer)
         model.check()
         let sheet = try #require(model.answerSheet)
-        #expect(sheet.tips.map(\.rowName) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be"])
+        #expect(sheet.tips.map(\.rowName) == ["Form", "Tense", "Iʿrāb", "Voice", "Pronoun"])
         #expect(sheet.tips[3] == sheetTip("Voice", .voicePrefixDamma))
     }
 

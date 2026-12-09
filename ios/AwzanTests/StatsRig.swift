@@ -61,7 +61,7 @@ struct StatsRig {
                 log.opened.append((pool, spot))
                 return log.opening
             },
-            quizIsShowing: { log.quizIsShowing }, now: { now })
+            quizIsShowing: { log.quizIsShowing }, doerRowName: { .pronoun }, now: { now })
         self.log = log
         self.reset = reset
         self.lexicon = lexicon

@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The chips of the block's two rows, wrapping onto more lines.
 ///
-///     ✓ Form   ✓ Tense   ✓ Who the doer can be
+///     ✓ Form   ✓ Tense   ✓ Pronoun
 ///     Iʿrāb · muḍāriʿ always marfūʿ   Voice · always maʿrūf
 ///
 /// Used by: SetupAsksBlock.
@@ -41,7 +41,7 @@ enum SetupAsksBlockChips {
 enum SetupAsksBlockSamples {
     @MainActor static var firstOpen: some View {
         block(figure: "≈ 1,400", unit: "words", rows: .asking(
-            asked: ["Form", "Tense", "Who the doer can be"],
+            asked: ["Form", "Tense", "Pronoun"],
             notAsked: [.init(label: "Iʿrāb", detail: "muḍāriʿ always marfūʿ"),
                        .init(label: "Voice", detail: "always maʿrūf")]))
     }

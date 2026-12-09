@@ -23,7 +23,7 @@ private func coverOnWriteTheWord(_ length: QuizPlan.Length, closes: CoverCloses)
     let starter = QuizRunStarter(makeRecorder: { NoHistoryRecorder() }, random: SeededRandomSource(seed: 1),
                                  now: { QuizModelRuns.nineThirty })
     let cover = QuizCover(run: run, starter: starter, closeCover: { closes.count += 1 })
-    return (cover, QuizModel(run: run))
+    return (cover, QuizModel(run: run, doerRowName: .pronoun))
 }
 
 /// The field writes its text once more as it lets go of the keyboard: when the cover is taken down, and when the

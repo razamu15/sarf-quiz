@@ -1,4 +1,4 @@
-// The Who the doer can be row's lookup: the two tips checked before any grid, then the grid of the pronoun it was.
+// The Pronoun row's lookup: the two tips checked before any grid, then the grid of the pronoun it was.
 
 import SarfCore
 

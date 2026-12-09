@@ -2,15 +2,17 @@
 
 import SwiftUI
 
-/// Who the doer is, as a conjugation table: each pronoun tinted by how often its
+/// The doer row by pronoun, as a conjugation table: each pronoun tinted by how often its
 /// doer was read right, or a line saying how the chart fills in.
 ///
-///     Who the doer is              % right, by pronoun
+///     By pronoun                   % right, by pronoun
 ///              plural   dual    singular
 ///     3rd m    هُمْ 83%  هُمَا 71%  هُوَ 88%
 ///
 /// Used by: StatsSegment.
 struct StatsPronounSection: View {
+    /// The section's heading, worded with the word on the doer's row.
+    let heading: String
     let rows: [PronounChart.Row]
     /// How the chart fills in, while no doer row has an answer.
     let emptyLine: String?
@@ -19,7 +21,7 @@ struct StatsPronounSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space1) {
-            SectionLabel(StatsWording.pronounHeading, note: StatsWording.pronounHeadingDetail)
+            SectionLabel(heading, note: StatsWording.pronounHeadingDetail)
             VStack(alignment: .leading, spacing: Midad.space3) {
                 if emptyLine == nil {
                     PronounChart(numberHeads: [StatsWording.singular, StatsWording.dual, StatsWording.plural],

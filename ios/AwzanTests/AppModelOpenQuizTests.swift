@@ -61,7 +61,7 @@ final class AppModelOpenQuizTests {
         let counted = try #require(app.practice.counted)
         #expect(app.openQuiz(drawingFrom: counted.pool, as: .custom) == .opened)
         let cover = try #require(app.quizCover)
-        let model = QuizModel(run: cover.run)
+        let model = QuizModel(run: cover.run, doerRowName: .pronoun)
         guard case .parse(let rows) = model.answerArea else { Issue.record("not a parse card"); return }
         for row in rows {
             model.tapChip(try #require(row.chips.first).key, in: row.axis)

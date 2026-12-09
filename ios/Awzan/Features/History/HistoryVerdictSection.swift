@@ -12,7 +12,7 @@ import SwiftUI
 /// line saying this version can't draw it.
 ///
 ///     ✕ Not quite                                          [▦ Full table]
-///     Four rows right · **Who the doer can be** missed.
+///     Four rows right · **Pronoun** missed.
 ///     “she helps / will help” · “you (m) help / will help”
 ///
 /// Used by: HistoryQuestionContent, under the answers.

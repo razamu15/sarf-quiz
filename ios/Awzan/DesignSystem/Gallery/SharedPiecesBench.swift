@@ -48,7 +48,7 @@ struct SharedPiecesBench: View {
                 SectionLabel("Voice", note: "select all that apply")
                 SectionLabel("Tense", mark: .tick)
             }
-            SectionLabel("Who the doer can be", note: "select all that apply", mark: .cross)
+            SectionLabel("Pronoun", note: "select all that apply", mark: .cross)
 
             // Each enabled, then disabled.
             HStack(spacing: Midad.space3) {

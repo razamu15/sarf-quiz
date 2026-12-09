@@ -67,6 +67,15 @@ enum QuizLengthChoice: String, CaseIterable, SettingChoice {
     }
 }
 
+/// The word on the doer's row, as the debug page offers it.
+///
+///     .subject   →   Subject
+///
+/// Used by: the doer row name setting.
+extension DoerRowName: SettingChoice {
+    var choiceLabel: String { word }
+}
+
 // CHOICE: the quiz's own value is the setting's, so what is saved is the value a
 // run is handed, with no second enum to map from.
 /// How a parse card asks the doer, as the More tab offers it.

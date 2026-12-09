@@ -32,18 +32,28 @@ final class MoreDebugModelTests {
     /// Every `dev` setting, in table order, and no student setting.
     @Test func theLeversAreTheDevSettingsInTableOrder() {
         #expect(model.leverRows.map(\.id)
-            == [.aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs])
+            == [.aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs, .doerRowName])
         #expect(model.leverRows.map(\.id) == Settings.entries.filter { $0.audience == .dev }.map(\.id))
-        #expect(model.leverRows.map(\.title)
-            == ["AI explanations", "Detailed stats", "Compare charts", "Subscription", "Mahmūz verbs", "Lafīf verbs"])
+        #expect(model.leverRows.map(\.title) == ["AI explanations", "Detailed stats", "Compare charts", "Subscription",
+                                                 "Mahmūz verbs", "Lafīf verbs", "Doer row name"])
     }
 
-    /// Off · On on each; all off as shipped but Detailed stats and Compare charts.
+    /// Off · On on each but the doer row name, which offers Pronoun · Subject; all off as shipped but
+    /// Detailed stats and Compare charts, and the doer row name on Pronoun.
     @Test func eachLeverShowsWhatIsSet() throws {
-        for row in model.leverRows {
+        for row in model.leverRows where row.id != .doerRowName {
             #expect(row.options.map(\.label) == ["Off", "On"], "\(row.id)")
         }
-        #expect(model.leverRows.map(\.selectedOption.label) == ["Off", "On", "On", "Off", "Off", "Off"])
+        #expect(try lever(.doerRowName).options.map(\.label) == ["Pronoun", "Subject"])
+        #expect(model.leverRows.map(\.selectedOption.label) == ["Off", "On", "On", "Off", "Off", "Off", "Pronoun"])
+    }
+
+    /// The doer row name lever saves Subject, and reads it back after a relaunch.
+    @Test func theDoerRowNameLeverSavesSubject() throws {
+        let subject = try #require(try lever(.doerRowName).options.last)
+        model.choose(subject, for: try lever(.doerRowName))
+        #expect(settings[.doerRowName] == .subject)
+        #expect(try lever(.doerRowName).selectedOption.label == "Subject")
     }
 
     @Test func turningALeverOnSavesIt() throws {

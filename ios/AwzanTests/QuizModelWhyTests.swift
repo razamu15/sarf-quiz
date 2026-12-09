@@ -20,18 +20,18 @@ struct QuizModelWhyTests {
     }
 
     @Test func noneBeforeCheck() throws {
-        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]))
+        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]), doerRowName: .pronoun)
         #expect(explanations(of: model).isEmpty)
     }
 
     @Test func noneOnARightCard() throws {
-        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]))
+        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]), doerRowName: .pronoun)
         QuizModelAnswers.taNsuru(model, wrong: [])
         #expect(explanations(of: model).isEmpty)
     }
 
     @Test func noneOnATypedQuestion() throws {
-        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.yansura()]))
+        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.yansura()]), doerRowName: .pronoun)
         model.enterText("يَنْصُرُ")
         model.check()
         #expect(explanations(of: model).isEmpty)
@@ -40,7 +40,7 @@ struct QuizModelWhyTests {
     /// تَنْصُرُ with maʿrūf left for majhūl: the voice row's card names both picks, sets
     /// تُنْصَرُ beside تَنْصُرُ with the two vowels marked, and gives the prefix tip.
     @Test func theVoiceRowHasBothWordsAndItsTip() throws {
-        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]))
+        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]), doerRowName: .pronoun)
         model.tapChip(.form(.i), in: .form)
         model.tapChip(.tense(.mudari), in: .tense)
         model.tapChip(.irabState(.raf), in: .mood)
@@ -61,7 +61,7 @@ struct QuizModelWhyTests {
     /// Every row missed: a card for each, the doer row's without words, since she alone
     /// picked leaves you (m) out but picks nothing wrong.
     @Test func everyRowMissedHasACard() throws {
-        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]))
+        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]), doerRowName: .pronoun)
         model.tapChip(.form(.iii), in: .form)
         model.tapChip(.tense(.madi), in: .tense)
         model.tapChip(.irabState(.nasb), in: .mood)

@@ -24,7 +24,7 @@ import SwiftUI
 ///     Break down this word
 ///     تَنْصُرُ  “to help”
 ///     Pick an answer in every row, then tap Check.
-///     Form · Tense · ┃ Iʿrāb · Voice · Who the doer can be
+///     Form · Tense · ┃ Iʿrāb · Voice · Pronoun
 ///     [ Quit ][ Check ]
 ///
 /// A checked parse card opens on its first missed row, as near the card as the
@@ -82,8 +82,8 @@ struct QuizScreen: View {
     /// Used by: QuizCoverScreen, and the previews in QuizScreenPreviews.
     init(run: QuizRun, finish: @escaping @MainActor () -> Void, quit: @escaping @MainActor () -> Void,
          lexicon: LexiconService, conjugation: ConjugationService, fullTableLabelling: ParadigmGridLabelling,
-         showsWhyButtons: Bool, guide: QuizGuide?) {
-        _model = State(initialValue: QuizModel(run: run))
+         doerRowName: DoerRowName, showsWhyButtons: Bool, guide: QuizGuide?) {
+        _model = State(initialValue: QuizModel(run: run, doerRowName: doerRowName))
         _guide = State(initialValue: guide)
         self.finish = finish
         self.quit = quit
@@ -168,7 +168,8 @@ struct QuizScreen: View {
     ///
     /// Used by: the body, in the scroll before Check and above it after.
     private var promptCard: some View {
-        QuizPromptSection(prompt: model.prompt, wordSpec: model.promptWordSpec, size: model.promptCardSize)
+        QuizPromptSection(prompt: model.prompt, wordSpec: model.promptWordSpec, size: model.promptCardSize,
+                          doerRowName: model.doerRowName)
             .quizGuideAnchor(.promptCard)
     }
 

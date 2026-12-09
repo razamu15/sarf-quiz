@@ -38,7 +38,7 @@ public enum Confusion: Hashable, Sendable {
     /// The wrong verdicts of an answer, in card order: one for each wrong parse
     /// row, or one for the whole question. Empty for a right answer.
     ///
-    ///     تَنْصُرُ, wrong on Tense and on Who the doer can be   →   the tense row's, then the doer row's
+    ///     تَنْصُرُ, wrong on Tense and on Pronoun   →   the tense row's, then the doer row's
     ///
     /// Used by: Tip.forEachMissedRow(of:); the app's confusion pairs.
     public static func all(in answer: Answer) -> [Confusion] {

@@ -67,17 +67,18 @@ struct StatsSegment: View {
 
     /// Every section, from one read's figures.
     @ViewBuilder private func sections(_ figures: StatsModel.Figures) -> some View {
+        let doerRowName = model.doerRowName()
         StatsOverviewSection(tiles: figures.overviewTiles)
-        StatsMistakesSection(cards: figures.mistakeCards, showsAll: model.showsAllMistakes,
+        StatsMistakesSection(cards: figures.mistakeCards(doerRowName: doerRowName), showsAll: model.showsAllMistakes,
                              showAll: model.showAllMistakes, emptyLine: figures.mistakesEmptyLine,
                              unreadableLine: figures.mistakesUnreadableLine, windowLine: figures.mistakesWindowLine)
-        StatsWeakSpotsSection(mapColumns: figures.mapColumns, mapRows: figures.mapRows,
+        StatsWeakSpotsSection(mapColumns: figures.mapColumns, mapRows: figures.mapRows(doerRowName: doerRowName),
                               emptyLine: figures.weakSpotsEmptyLine, unknownLine: figures.weakSpotsUnknownLine,
                               countingLine: figures.weakSpotsCountingLine,
                               drill: model.worstSpotDrill, drillLine: model.drillLine,
                               drillTheWorstSpot: drillTheWorstSpot,
                               askToReset: model.askToResetWeakSpots)
-        StatsPronounSection(rows: figures.pronounRows, emptyLine: figures.pronounChartEmptyLine,
+        StatsPronounSection(heading: StatsWording.pronounHeading(doerRowName), rows: figures.pronounRows, emptyLine: figures.pronounChartEmptyLine,
                             unknownLine: figures.pronounChartUnknownLine)
     }
 

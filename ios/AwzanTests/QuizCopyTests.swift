@@ -24,10 +24,10 @@ struct QuizCopyTests {
     /// The rows right in words, then the rows missed, joined as a list is in English, each
     /// row's name a part of its own so the sheet can set it in semibold.
     @Test(arguments: [
-        (4, ["Who the doer can be"],
-         [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")]),
-        (3, ["Tense", "Who the doer can be"],
-         [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "), .axisName("Who the doer can be"),
+        (4, ["Pronoun"],
+         [.plain("Four rows right · "), .axisName("Pronoun"), .plain(" missed.")]),
+        (3, ["Tense", "Pronoun"],
+         [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "), .axisName("Pronoun"),
           .plain(" missed.")]),
         (2, ["Form", "Iʿrāb", "Voice"],
          [.plain("Two rows right · "), .axisName("Form"), .plain(", "), .axisName("Iʿrāb"), .plain(" and "),
@@ -99,7 +99,7 @@ struct QuizCopyTests {
 
     @Test func theWriteTheWordCardsWords() {
         #expect(QuizCopy.specFactsLabel == "Write the word that is all of these")
-        #expect(QuizCopy.specDoerLabel == "Doer")
+        #expect(DoerRowName.allCases.map(QuizCopy.specDoerLabel) == ["Pronoun", "Subject"])
     }
 
     @Test func theTypedFieldsPlaceholder() {

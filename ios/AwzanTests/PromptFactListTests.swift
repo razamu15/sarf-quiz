@@ -11,7 +11,7 @@ struct PromptFactListTests {
         PromptFact("Tense", english: "present", arabic: "مُضَارِع"),
         PromptFact("Voice", english: "maʿrūf", arabic: "مَعْرُوف"),
         PromptFact("Iʿrāb", english: "marfūʿ", arabic: "مَرْفُوع"),
-        PromptFact("Doer", english: "you two (f)", arabic: "أَنْتُمَا"),
+        PromptFact("Pronoun", english: "you two (f)", arabic: "أَنْتُمَا"),
     ]
 
     private func height(_ facts: [PromptFact], _ size: PromptCardSize,

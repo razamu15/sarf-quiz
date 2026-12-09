@@ -39,7 +39,7 @@ struct QuizPromptSectionTests {
         let wordSpec = try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
         for size in PromptCardSize.allCases {
             let section = QuizPromptSection(
-                prompt: .word(text: "تَنْصُرُ", gloss: "to help"), wordSpec: wordSpec, size: size)
+                prompt: .word(text: "تَنْصُرُ", gloss: "to help"), wordSpec: wordSpec, size: size, doerRowName: .pronoun)
             #expect(try drawsTheCard(section, .word(text: "تَنْصُرُ", gloss: "“to help”")), "\(size)")
         }
     }
@@ -51,14 +51,31 @@ struct QuizPromptSectionTests {
             PromptFact("Tense", english: "present", arabic: "مُضَارِع"),
             PromptFact("Voice", english: "maʿrūf", arabic: "مَعْرُوف"),
             PromptFact("Iʿrāb", english: "marfūʿ", arabic: "مَرْفُوع"),
-            PromptFact("Doer", english: "he", arabic: "هُوَ"),
+            PromptFact("Pronoun", english: "he", arabic: "هُوَ"),
         ]
         let content = PromptCardContent.spec(radicals: ["ظ", "ه", "ر"], gloss: "“to appear”",
                                              factsLabel: "Write the word that is all of these", facts: facts)
         for size in PromptCardSize.allCases {
-            let section = QuizPromptSection(prompt: .spec(gloss: "to appear"), wordSpec: wordSpec, size: size)
+            let section = QuizPromptSection(prompt: .spec(gloss: "to appear"), wordSpec: wordSpec, size: size, doerRowName: .pronoun)
             #expect(try drawsTheCard(section, content), "\(size)")
         }
+    }
+
+    /// The write-the-word card names its last fact with the word the section is handed.
+    @Test func aSpecPromptNamesTheDoerFactWithTheRowName() throws {
+        let wordSpec = try LexiconWordSpecs.wordSpec("ظهر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3ms))
+        let facts = [
+            PromptFact("Form", english: "I", arabic: nil),
+            PromptFact("Tense", english: "present", arabic: "مُضَارِع"),
+            PromptFact("Voice", english: "maʿrūf", arabic: "مَعْرُوف"),
+            PromptFact("Iʿrāb", english: "marfūʿ", arabic: "مَرْفُوع"),
+            PromptFact("Subject", english: "he", arabic: "هُوَ"),
+        ]
+        let content = PromptCardContent.spec(radicals: ["ظ", "ه", "ر"], gloss: "“to appear”",
+                                             factsLabel: "Write the word that is all of these", facts: facts)
+        let section = QuizPromptSection(prompt: .spec(gloss: "to appear"), wordSpec: wordSpec, size: .full,
+                                        doerRowName: .subject)
+        #expect(try drawsTheCard(section, content))
     }
 
     @Test func aMeaningPromptDrawsTheMeaningCard() throws {
@@ -66,7 +83,7 @@ struct QuizPromptSectionTests {
         let wordSpec = try LexiconWordSpecs.wordSpec("علم", .ii, .chartCell(shape: jazm, slot: .p3md))
         for size in PromptCardSize.allCases {
             let section = QuizPromptSection(
-                prompt: .meaning(reading: "they two (m) did not teach"), wordSpec: wordSpec, size: size)
+                prompt: .meaning(reading: "they two (m) did not teach"), wordSpec: wordSpec, size: size, doerRowName: .pronoun)
             #expect(try drawsTheCard(
                 section, .meaning(reading: "“they two (m) did not teach”", radicals: ["ع", "ل", "م"])), "\(size)")
         }
@@ -78,7 +95,7 @@ struct QuizPromptSectionTests {
         for size in PromptCardSize.allCases {
             let section = QuizPromptSection(
                 prompt: .derivedRequest(verb: "اِسْتَمَدَّ", gloss: "to seek help / draw from"),
-                wordSpec: wordSpec, size: size)
+                wordSpec: wordSpec, size: size, doerRowName: .pronoun)
             #expect(try drawsTheCard(
                 section, .derivedRequest(verb: "اِسْتَمَدَّ", gloss: "“to seek help / draw from”", pills: pills)),
                     "\(size)")
@@ -89,7 +106,7 @@ struct QuizPromptSectionTests {
         let wordSpec = try LexiconWordSpecs.wordSpec("ظلل", .x, .derivedNoun(type: .masdar))
         for size in PromptCardSize.allCases {
             let section = QuizPromptSection(
-                prompt: .derivedWord(text: "اِسْتِظْلَال", gloss: "to seek shade"), wordSpec: wordSpec, size: size)
+                prompt: .derivedWord(text: "اِسْتِظْلَال", gloss: "to seek shade"), wordSpec: wordSpec, size: size, doerRowName: .pronoun)
             #expect(try drawsTheCard(section, .derivedWord(text: "اِسْتِظْلَال", gloss: "“to seek shade”")), "\(size)")
         }
     }
@@ -98,9 +115,9 @@ struct QuizPromptSectionTests {
     @Test func aWordAndADerivedWordAreDrawnByTheirOwnViews() throws {
         let cell = try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
         let noun = try LexiconWordSpecs.wordSpec("ظلل", .x, .derivedNoun(type: .masdar))
-        let word = QuizPromptSection(prompt: .word(text: "تَنْصُرُ", gloss: "to help"), wordSpec: cell, size: .full)
+        let word = QuizPromptSection(prompt: .word(text: "تَنْصُرُ", gloss: "to help"), wordSpec: cell, size: .full, doerRowName: .pronoun)
         let derivedWord = QuizPromptSection(
-            prompt: .derivedWord(text: "اِسْتِظْلَال", gloss: "to seek shade"), wordSpec: noun, size: .full)
+            prompt: .derivedWord(text: "اِسْتِظْلَال", gloss: "to seek shade"), wordSpec: noun, size: .full, doerRowName: .pronoun)
         #expect(holds(word, QuizWordPrompt.self))
         #expect(!holds(word, QuizDerivedWordPrompt.self))
         #expect(holds(derivedWord, QuizDerivedWordPrompt.self))
@@ -111,7 +128,7 @@ struct QuizPromptSectionTests {
     @Test func aDifferentGlossIsADifferentCard() throws {
         let wordSpec = try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
         let section = QuizPromptSection(
-            prompt: .word(text: "تَنْصُرُ", gloss: "to help"), wordSpec: wordSpec, size: .full)
+            prompt: .word(text: "تَنْصُرُ", gloss: "to help"), wordSpec: wordSpec, size: .full, doerRowName: .pronoun)
         #expect(try !drawsTheCard(section, .word(text: "تَنْصُرُ", gloss: "“to aid”")))
     }
 }

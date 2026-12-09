@@ -31,18 +31,29 @@ struct PracticeSetupAsksSectionTests {
     @Test func onFirstOpenIrabIsMarfuForTheMudariOnly() {
         let counted = counted(.firstOpen(length: .fixed(10)))
         #expect(PracticeSetupAsksSection.count(of: counted) == ("≈ 1,400", "words"))
-        #expect(PracticeSetupAsksSection.rows(counted) == .asking(
-            asked: ["Form", "Tense", "Who the doer can be"],
+        #expect(PracticeSetupAsksSection.rows(counted, doerRowName: .pronoun) == .asking(
+            asked: ["Form", "Tense", "Pronoun"],
             notAsked: [Chip(label: "Iʿrāb", detail: "muḍāriʿ always marfūʿ"),
                        Chip(label: "Voice", detail: "always maʿrūf")]))
+    }
+
+    /// The doer's row is asked under the word the setting gives it, in the rows and in what VoiceOver reads.
+    @Test func theDoerRowTakesTheSettingsWord() {
+        let counted = counted(.firstOpen(length: .fixed(10)))
+        #expect(PracticeSetupAsksSection.rows(counted, doerRowName: .subject) == .asking(
+            asked: ["Form", "Tense", "Subject"],
+            notAsked: [Chip(label: "Iʿrāb", detail: "muḍāriʿ always marfūʿ"),
+                       Chip(label: "Voice", detail: "always maʿrūf")]))
+        let block = PracticeSetupAsksSection.block(counted, doerRowName: .subject)
+        #expect(block.spokenSummary.contains("Asked: Form, Tense, Subject."))
     }
 
     /// The muḍāriʿ alone: marfūʿ holds for every word, and Tense is always muḍāriʿ.
     @Test func theMudariAloneIsAlwaysMarfu() {
         var draft = PlanDraft.firstOpen(length: .fixed(10))
         draft.toggle(Tense.madi)
-        #expect(PracticeSetupAsksSection.rows(counted(draft)) == .asking(
-            asked: ["Form", "Who the doer can be"],
+        #expect(PracticeSetupAsksSection.rows(counted(draft), doerRowName: .pronoun) == .asking(
+            asked: ["Form", "Pronoun"],
             notAsked: [Chip(label: "Tense", detail: "always muḍāriʿ"),
                        Chip(label: "Iʿrāb", detail: "always marfūʿ"),
                        Chip(label: "Voice", detail: "always maʿrūf")]))
@@ -52,8 +63,8 @@ struct PracticeSetupAsksSectionTests {
     @Test func theMadiAloneGivesIrabsReason() {
         var draft = PlanDraft.firstOpen(length: .fixed(10))
         draft.toggle(Tense.mudari)
-        #expect(PracticeSetupAsksSection.rows(counted(draft)) == .asking(
-            asked: ["Form", "Who the doer can be"],
+        #expect(PracticeSetupAsksSection.rows(counted(draft), doerRowName: .pronoun) == .asking(
+            asked: ["Form", "Pronoun"],
             notAsked: [Chip(label: "Tense", detail: "always māḍī"),
                        Chip(label: "Iʿrāb", detail: "iʿrāb needs the muḍāriʿ in more than one state"),
                        Chip(label: "Voice", detail: "always maʿrūf")]))
@@ -62,7 +73,7 @@ struct PracticeSetupAsksSectionTests {
     /// The doer asked by gender, person and number: the three are asked in its place.
     @Test func withTheSplitStyleGenderPersonAndNumberAreAsked() {
         let rows = PracticeSetupAsksSection.rows(counted(.firstOpen(length: .fixed(10)),
-                                                         doerQuestionStyle: .genderPersonNumber))
+                                                         doerQuestionStyle: .genderPersonNumber), doerRowName: .pronoun)
         #expect(rows == .asking(
             asked: ["Form", "Tense", "Gender", "Person", "Number"],
             notAsked: [Chip(label: "Iʿrāb", detail: "muḍāriʿ always marfūʿ"),
@@ -74,7 +85,7 @@ struct PracticeSetupAsksSectionTests {
         var draft = PlanDraft.firstOpen(ticking: [.amr])
         draft.length = .fixed(10)
         guard case .asking(_, let notAsked) = PracticeSetupAsksSection.rows(
-            counted(draft, doerQuestionStyle: .genderPersonNumber)) else {
+            counted(draft, doerQuestionStyle: .genderPersonNumber), doerRowName: .pronoun) else {
             Issue.record("the amr alone gives questions")
             return
         }
@@ -86,7 +97,7 @@ struct PracticeSetupAsksSectionTests {
     @Test func writeTheWordAsksItselfAndNothingElse() {
         var draft = PlanDraft.firstOpen(length: .fixed(10))
         draft.quizType = .produce
-        #expect(PracticeSetupAsksSection.rows(counted(draft)) == .asking(asked: ["Write the word"], notAsked: []))
+        #expect(PracticeSetupAsksSection.rows(counted(draft), doerRowName: .pronoun) == .asking(asked: ["Write the word"], notAsked: []))
     }
 
     /// Derived nouns from Form I alone: "Which form it is from" is always I.
@@ -97,7 +108,7 @@ struct PracticeSetupAsksSectionTests {
         draft.toggle(VerbForm.x)
         let counted = counted(draft)
         #expect(PracticeSetupAsksSection.count(of: counted).unit == "questions")
-        guard case .asking(_, let notAsked) = PracticeSetupAsksSection.rows(counted) else {
+        guard case .asking(_, let notAsked) = PracticeSetupAsksSection.rows(counted, doerRowName: .pronoun) else {
             Issue.record("derived nouns from Form I give questions")
             return
         }
@@ -108,16 +119,16 @@ struct PracticeSetupAsksSectionTests {
     @Test func anEmptySetupIsTheHeaderAlone() {
         let counted = counted(.firstOpen(ticking: []))
         #expect(PracticeSetupAsksSection.count(of: counted) == ("Nothing", "in scope"))
-        #expect(PracticeSetupAsksSection.rows(counted) == .nothing)
+        #expect(PracticeSetupAsksSection.rows(counted, doerRowName: .pronoun) == .nothing)
     }
 
     /// VoiceOver reads the whole block as one sentence.
     @Test func voiceOverReadsTheWholeBlock() {
-        let block = PracticeSetupAsksSection.block(counted(.firstOpen(length: .fixed(10))))
+        let block = PracticeSetupAsksSection.block(counted(.firstOpen(length: .fixed(10))), doerRowName: .pronoun)
         #expect(block.spokenSummary == "This setup asks: about 1,400 words. "
-            + "Asked: Form, Tense, Who the doer can be. "
+            + "Asked: Form, Tense, Pronoun. "
             + "Not asked: Iʿrāb, muḍāriʿ always marfūʿ; Voice, always maʿrūf.")
-        let empty = PracticeSetupAsksSection.block(counted(.firstOpen(ticking: [])))
+        let empty = PracticeSetupAsksSection.block(counted(.firstOpen(ticking: [])), doerRowName: .pronoun)
         #expect(empty.spokenSummary == "This setup asks: Nothing in scope.")
     }
 

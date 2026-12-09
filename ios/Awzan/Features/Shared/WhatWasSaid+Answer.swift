@@ -41,19 +41,20 @@ extension WhatWasSaid {
     /// as written.
     ///
     ///     choice   You said ism fāʿil — it is ism mafʿūl.
-    ///     parse    Who the doer can be — you said she; it is she and you (m).
+    ///     parse    Pronoun — you said she; it is she and you (m).
     ///     typed    (none)
     ///
     /// Used by: ResultsModel.Miss.saidSentences (the miss cards); the History
     /// session's question rows.
-    var sentences: [[SaidPhrase]] {
+    func sentences(doerRowName: DoerRowName) -> [[SaidPhrase]] {
         switch self {
         case .choice(let picked, let right):
             return [[.plain("You said ")] + Self.phrases(naming: picked) + [.plain(" — it is ")]
                     + Self.phrases(naming: right) + [.plain(".")]]
         case .parse(let rowsMissed):
             return rowsMissed.map { row in
-                [.plain("\(row.axis.label) — you said ")] + Self.phrases(naming: row.picked) + [.plain("; it is ")]
+                [.plain("\(row.axis.label(doerRowName: doerRowName)) — you said ")]
+                    + Self.phrases(naming: row.picked) + [.plain("; it is ")]
                     + Self.phrases(naming: row.right) + [.plain(".")]
             }
         case .typed:

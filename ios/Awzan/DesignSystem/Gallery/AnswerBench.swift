@@ -104,7 +104,7 @@ enum AnswerBench {
                     Chip(ChipLabel(english: "maʿrūf", arabic: "مَعْلُوم"), answer: .correct, picking: .many) {}
                     Chip(ChipLabel(english: "majhūl", arabic: "مَجْهُول"), answer: .rest, picking: .many) {}
                 }
-                AxisGroup("Who the doer can be", mark: .cross, level: .top) {
+                AxisGroup("Pronoun", mark: .cross, level: .top) {
                     Chip(ChipLabel(english: "he", arabic: "هُوَ"), answer: .rest, picking: .many) {}
                     Chip(ChipLabel(english: "she", arabic: "هِيَ"), answer: .correct, picking: .many) {}
                     Chip(ChipLabel(english: "you (m)", arabic: "أَنْتَ"), answer: .missed, picking: .many) {}

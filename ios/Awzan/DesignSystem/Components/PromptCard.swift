@@ -26,7 +26,7 @@ public struct PromptPill: Equatable, Sendable {
 /// marking the sign before the answer would give it away.
 ///
 ///     word            تَنْصُرُ  “to help”
-///     spec            ظ ه ر tiles, “to appear”, a label, then Form I / Tense present مُضَارِع / … / Doer he هُوَ
+///     spec            ظ ه ر tiles, “to appear”, a label, then Form I / Tense present مُضَارِع / … / Pronoun he هُوَ
 ///     meaning         “they two (m) did not teach”, ع ل م tiles
 ///     derivedRequest  اِسْتَمَدَّ  “to seek help”, Form X · doer noun اسْم فَاعِل
 ///     derivedWord     اِسْتِظْلَال  “to seek shade”
@@ -224,7 +224,7 @@ public struct PromptCard: View {
             PromptFact("Tense", english: "present", arabic: "مُضَارِع"),
             PromptFact("Voice", english: "maʿrūf", arabic: "مَعْرُوف"),
             PromptFact("Iʿrāb", english: "marfūʿ", arabic: "مَرْفُوع"),
-            PromptFact("Doer", english: "he", arabic: "هُوَ"),
+            PromptFact("Pronoun", english: "he", arabic: "هُوَ"),
         ]
     )
     static let meaning = PromptCardContent.meaning(reading: "“they two (m) did not teach”", radicals: ["ع", "ل", "م"])

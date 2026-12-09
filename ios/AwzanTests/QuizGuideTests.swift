@@ -127,7 +127,7 @@ struct QuizGuideTests {
         let pool = WordPool(plan: draft.plan(playableTypes: app.playableTypes), lexicon: app.lexicon,
                             conjugation: app.conjugation)
         #expect(app.openQuiz(drawingFrom: pool, as: .custom) == .opened)
-        let quiz = QuizModel(run: try #require(app.quizCover?.run))
+        let quiz = QuizModel(run: try #require(app.quizCover?.run), doerRowName: .pronoun)
         #expect(quiz.guideStage(hasWhyButtons: true) == .asked)
         guard case .parse(let rows) = quiz.answerArea else { Issue.record("not a parse card"); return }
         // Each row's first chip, right or wrong: the stage says which.

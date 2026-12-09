@@ -44,7 +44,7 @@ struct QuizModelSplitDoerTests {
     /// A model over a run asking only this card.
     private func model(asking card: (question: Question, pool: WordPool), _ style: DoerQuestionStyle) -> QuizModel {
         QuizModel(run: QuizRun.start(asking: [card.question], from: card.pool, doerQuestionStyle: style,
-                                     recorder: NoHistoryRecorder(), now: { nineThirty }))
+                                     recorder: NoHistoryRecorder(), now: { nineThirty }), doerRowName: .pronoun)
     }
 
     /// Taps every row's right chips but `wrongAxis`'s, where only `wrongPick` is tapped, then checks.
@@ -112,7 +112,7 @@ struct QuizModelSplitDoerTests {
         let card = try taNsuru(.genderPersonNumber)
         let quiz = model(asking: card, .genderPersonNumber)
         try answer(quiz, card.question, wrongAxis: .gender, wrongPick: .grammaticalGender(.feminine))
-        let results = ResultsModel(finished: quiz.run, readDayStreak: { 0 })
+        let results = ResultsModel(finished: quiz.run, doerRowName: .pronoun, readDayStreak: { 0 })
         let miss = try #require(results.misses.first)
         #expect(miss.saidSentences == [[
             .plain("Gender — you said "), .term("feminine"), .plain("; it is "), .term("masculine"), .plain(" and "),

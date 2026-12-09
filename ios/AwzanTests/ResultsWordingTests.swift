@@ -11,7 +11,7 @@ struct ResultsWordingTests {
     private func model(as sessionKind: SessionKind, quizType: QuizType = .identify) throws -> ResultsModel {
         let answer = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard())
         let run = try ResultsAnswers.finishedRun(of: [answer], quizType: quizType, as: sessionKind)
-        return ResultsModel(finished: run, readDayStreak: { 0 })
+        return ResultsModel(finished: run, doerRowName: .pronoun, readDayStreak: { 0 })
     }
 
     /// The setup label names what started the session, then its quiz type.
@@ -31,7 +31,7 @@ struct ResultsWordingTests {
         let card = try ResultsAnswers.taNsuruCard()
         let answers = [ResultsAnswers.parse(card), ResultsAnswers.parse(card, wrong: [.doer]),
                        ResultsAnswers.parse(card)]
-        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: .identify), readDayStreak: { 0 })
+        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: .identify), doerRowName: .pronoun, readDayStreak: { 0 })
         #expect(model.scoreFraction == "2 / 3")
     }
 
@@ -40,11 +40,11 @@ struct ResultsWordingTests {
         let card = try ResultsAnswers.taNsuruCard()
         let twoMissed = [ResultsAnswers.parse(card, wrong: [.doer]), ResultsAnswers.parse(card),
                          ResultsAnswers.parse(card, wrong: [.tense])]
-        let two = ResultsModel(finished: try ResultsAnswers.finishedRun(of: twoMissed, quizType: .identify),
+        let two = ResultsModel(finished: try ResultsAnswers.finishedRun(of: twoMissed, quizType: .identify), doerRowName: .pronoun,
                                readDayStreak: { 0 })
         #expect(two.missesHeading == "Two to look at again")
         let oneMissed = [ResultsAnswers.parse(card, wrong: [.doer])]
-        let one = ResultsModel(finished: try ResultsAnswers.finishedRun(of: oneMissed, quizType: .identify),
+        let one = ResultsModel(finished: try ResultsAnswers.finishedRun(of: oneMissed, quizType: .identify), doerRowName: .pronoun,
                                readDayStreak: { 0 })
         #expect(one.missesHeading == "One to look at again")
     }
@@ -54,12 +54,12 @@ struct ResultsWordingTests {
     @Test func theStreakLineSaysTheDaysInWords() throws {
         let run = try ResultsAnswers.finishedRun(of: [ResultsAnswers.parse(try ResultsAnswers.taNsuruCard())],
                                                  quizType: .identify)
-        #expect(ResultsModel(finished: run, readDayStreak: { 5 }).streakLine == "Added to your streak — five days.")
-        #expect(ResultsModel(finished: run, readDayStreak: { 1 }).streakLine == "Added to your streak — one day.")
-        #expect(ResultsModel(finished: run, readDayStreak: { 21 }).streakLine
+        #expect(ResultsModel(finished: run, doerRowName: .pronoun, readDayStreak: { 5 }).streakLine == "Added to your streak — five days.")
+        #expect(ResultsModel(finished: run, doerRowName: .pronoun, readDayStreak: { 1 }).streakLine == "Added to your streak — one day.")
+        #expect(ResultsModel(finished: run, doerRowName: .pronoun, readDayStreak: { 21 }).streakLine
                 == "Added to your streak — twenty-one days.")
-        #expect(ResultsModel(finished: run, readDayStreak: { 0 }).streakLine == nil)
-        #expect(ResultsModel(finished: run, readDayStreak: { throw StreakReadFailure() }).streakLine == nil)
+        #expect(ResultsModel(finished: run, doerRowName: .pronoun, readDayStreak: { 0 }).streakLine == nil)
+        #expect(ResultsModel(finished: run, doerRowName: .pronoun, readDayStreak: { throw StreakReadFailure() }).streakLine == nil)
     }
 
     /// Each way out has its own button text.

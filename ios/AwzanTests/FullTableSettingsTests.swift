@@ -104,7 +104,7 @@ final class FullTableSettingsTests {
             .showHistory: .study, .whyButtons: .study,
             .fullTablePersonLabels: .fullTable, .fullTableLabelLanguage: .fullTable, .fullTableGenderMark: .fullTable,
             .aiExplain: .developer, .detailedStats: .developer, .compareCharts: .developer,
-            .monetization: .developer, .mahmuzVerbs: .developer, .lafifVerbs: .developer,
+            .monetization: .developer, .mahmuzVerbs: .developer, .lafifVerbs: .developer, .doerRowName: .developer,
         ])
     }
 

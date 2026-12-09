@@ -56,15 +56,15 @@ enum StatsWording {
     static let resetCancel = "Cancel"
 
     // CHOICE: the row's short name, as the line under Drill these now has little
-    // room: "Doer · Form VII", not "Who the doer can be · Form VII".
+    // room: "Voice · Form VII", not the row's long label.
     /// A weak spot named: the glossary's short name of the row, then its form.
     ///
-    ///     voice · VII   Voice · Form VII
-    ///     doer · VII    Doer · Form VII
+    ///     voice · VII               Voice · Form VII
+    ///     doer · VII, .subject      Subject · Form VII
     ///
-    /// Used by: drillsTheWeakest(_:).
-    static func weakSpotLabel(_ spot: JudgementCategoryInForm) -> String {
-        "\(spot.judgementCategory.shortLabel) · \(spot.form.name)"
+    /// Used by: drillsTheWeakest(_:doerRowName:).
+    static func weakSpotLabel(_ spot: JudgementCategoryInForm, doerRowName: DoerRowName) -> String {
+        "\(spot.judgementCategory.shortLabel(doerRowName: doerRowName)) · \(spot.form.name)"
     }
 
     /// How many were right of how many: `12 of 31 right`.
@@ -94,8 +94,8 @@ enum StatsWording {
     ///     voice · IX, 4 answers    Voice in Form IX: only 4 answers
     ///
     /// Used by: Figures.mapRows.
-    static func mapCellSpoken(_ spot: JudgementCategoryInForm, accuracy: Accuracy) -> String {
-        let place = "\(spot.judgementCategory.shortLabel) in \(spot.form.name)"
+    static func mapCellSpoken(_ spot: JudgementCategoryInForm, accuracy: Accuracy, doerRowName: DoerRowName) -> String {
+        let place = "\(spot.judgementCategory.shortLabel(doerRowName: doerRowName)) in \(spot.form.name)"
         guard accuracy.answered >= StatsModel.weakSpotMinimumAnswers else {
             return "\(place): only \(NumberWording.count(accuracy.answered)) "
                 + (accuracy.answered == 1 ? "answer" : "answers")
@@ -103,9 +103,21 @@ enum StatsWording {
         return "\(place): \(NumberWording.percent(accuracy)), \(rightOutOf(accuracy))"
     }
 
-    // MARK: Who the doer is
+    // MARK: The pronoun chart
 
-    static let pronounHeading = "Who the doer is"
+    /// The pronoun chart's heading.
+    ///
+    ///     .pronoun   By pronoun
+    ///     .subject   By subject
+    ///
+    /// Used by: StatsPronounSection.
+    static func pronounHeading(_ doerRowName: DoerRowName) -> String {
+        switch doerRowName {
+        case .pronoun: return "By pronoun"
+        case .subject: return "By subject"
+        }
+    }
+
     static let pronounHeadingDetail = "% right, by pronoun"
     static let singular = "singular"
     static let dual = "dual"
@@ -157,8 +169,8 @@ enum StatsWording {
     ///     Drills Voice · Form VII, the weakest.
     ///
     /// Used by: the weak spots section, through StatsModel.drillLine.
-    static func drillsTheWeakest(_ spot: JudgementCategoryInForm) -> String {
-        "Drills \(weakSpotLabel(spot)), the weakest."
+    static func drillsTheWeakest(_ spot: JudgementCategoryInForm, doerRowName: DoerRowName) -> String {
+        "Drills \(weakSpotLabel(spot, doerRowName: doerRowName)), the weakest."
     }
 
     /// The line under the map or the pronoun chart when some answers were left out.
@@ -184,12 +196,13 @@ enum StatsWording {
 
     /// Beside how often: out of how many mistakes of its kind.
     ///
-    ///     14, voice, 38   of 38 voice mistakes
-    ///     1, doer, 1      of 1 doer mistake
+    ///     14, voice, 38             of 38 voice mistakes
+    ///     1, doer, 1, .pronoun      of 1 pronoun mistake
     ///
     /// Used by: Figures.mistakeCards.
-    static func ofKind(_ total: Int, _ category: JudgementCategory) -> String {
-        "of \(NumberWording.count(total)) \(category.shortLabel.lowercased()) \(total == 1 ? "mistake" : "mistakes")"
+    static func ofKind(_ total: Int, _ category: JudgementCategory, doerRowName: DoerRowName) -> String {
+        let name = category.shortLabel(doerRowName: doerRowName).lowercased()
+        return "of \(NumberWording.count(total)) \(name) \(total == 1 ? "mistake" : "mistakes")"
     }
 
     /// What a screen reader says for a mistake card's top.
@@ -198,9 +211,10 @@ enum StatsWording {
     ///
     /// Used by: Figures.mistakeCards.
     static func mistakeSpoken(_ category: JudgementCategory, said: MistakeCard.Side, was: MistakeCard.Side,
-                              count: Int, total: Int) -> String {
-        "\(category.shortLabel): said \(said.text), was \(was.text). "
-            + "\(NumberWording.count(count)) \(count == 1 ? "time" : "times"), \(ofKind(total, category))."
+                              count: Int, total: Int, doerRowName: DoerRowName) -> String {
+        "\(category.shortLabel(doerRowName: doerRowName)): said \(said.text), was \(was.text). "
+            + "\(NumberWording.count(count)) \(count == 1 ? "time" : "times"), "
+            + "\(ofKind(total, category, doerRowName: doerRowName))."
     }
 
     /// Where the example word sits in the table, under it.

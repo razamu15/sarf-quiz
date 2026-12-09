@@ -34,7 +34,7 @@ A card per wrong answer, in the order asked. Contents:
 |---|---|
 | **The word** | Arabic, large, at left — for *Write the word*, the **correct** word. |
 | **Its reading** | serif italic, at right — `“she drank”` (the question's `feedback.meaning`). |
-| **What you said, and why it was wrong** | *Parse card:* **one line per row you missed**, and only those — `Who the doer can be — you said` **she** `; it is` **she** `and` **you (m)**`.` Rows you got right are not listed: they are not why the card is here. *Other choice questions:* `You said` **command (amr)** `— it is` **past (māḍī)**`.` *Typed:* `You wrote` your word **with the diverging cluster marked** `— one ḥaraka off, and it was the iʿrāb.` Then the first matching **tip**. |
+| **What you said, and why it was wrong** | *Parse card:* **one line per row you missed**, and only those — `Pronoun — you said` **she** `; it is` **she** `and` **you (m)**`.` Rows you got right are not listed: they are not why the card is here. *Other choice questions:* `You said` **command (amr)** `— it is` **past (māḍī)**`.` *Typed:* `You wrote` your word **with the diverging cluster marked** `— one ḥaraka off, and it was the iʿrāb.` Then the first matching **tip**. |
 | **A way into the table** | **See the table** — ink, underlined link. |
 
 - The diverging-cluster mark is **the same mark the quiz showed** (colour only, whole cluster).
@@ -50,9 +50,9 @@ Accuracy by **axis** for a parse session, using the **labels**, not the rule ids
 🔒 **D-78** This is the screen the per-axis history rows exist for: it is **unchanged by D-72** because `category` still means one
 axis. It is also where the partial credit D-77 keeps out of the headline score lives — a 4-of-5 card shows here as four ✓ and one ✕.
 
-`Who the doer can be ▬▬▬ 1/1` · `Tense ▭ 0/1` · `Iʿrāb …`
+`Pronoun ▬▬▬ 1/1` · `Tense ▭ 0/1` · `Iʿrāb …`
 
-Labels are the registry's own (`Form`, `Tense`, `Iʿrāb`, `Voice`, `Who the doer can be`, `Pick the derivative`, `Which derivative it is`, `Which form it is from`, `Write the word`, `Pick the verb from its meaning`). **No `Bāb` row** — D-76.
+Labels are the registry's own (`Form`, `Tense`, `Iʿrāb`, `Voice`, `Pronoun`, `Pick the derivative`, `Which derivative it is`, `Which form it is from`, `Write the word`, `Pick the verb from its meaning`). **No `Bāb` row** — D-76.
 A session has **one quiz type** (D-13), so the list is only that type's kinds.
 
 ## Vocabulary
@@ -101,7 +101,7 @@ Each word **beside its reading**, deduplicated by root + the word as shown, so e
 
 - [ ] Misses lead; each card has the word, its reading, what you said / wrote, why, and a way into the table.
 - [ ] No ring, no percentage on this screen; the score is a fraction with the setup beside it.
-- [ ] Category names are labels, never ids (`Who the doer can be`, not `doer`).
+- [ ] Category names are labels, never ids (`Pronoun`, not `doer`).
 - [ ] A parse miss card lists **only the rows that went wrong**, never the whole card's answers.
 - [ ] *By question* breaks a parse session down **per axis**, and its denominators add up to cards × live axes.
 - [ ] A typed miss shows the diverging cluster marked, matching the quiz.

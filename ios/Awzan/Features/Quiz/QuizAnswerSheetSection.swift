@@ -7,7 +7,7 @@ import SwiftUI
 /// the readings, Full table when the word sits in a chart, a typed miss's diff,
 /// the word's facts, the tips, and Quit and Continue; short or tall, as the student left it.
 ///
-///     ✕ Not quite · Four rows right · **Who the doer can be** missed.     [Full table]
+///     ✕ Not quite · Four rows right · **Pronoun** missed.     [Full table]
 ///     “she helps / will help” · “you (m) help / will help”
 ///     تَنْصُرُ   from نَصَرَ يَنْصُرُ · Form I   ·   مُضَارِع present · …
 ///     [ Quit ][ Continue ]

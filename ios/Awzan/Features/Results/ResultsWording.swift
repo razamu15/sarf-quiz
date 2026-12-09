@@ -27,6 +27,18 @@ extension ResultsModel {
     /// Used by: ResultsByQuestionSection, beside each row's meter.
     static func rowCount(_ accuracy: Accuracy) -> String { "\(accuracy.correct)/\(accuracy.answered)" }
 
+    /// A By question row's name: the glossary's label for its category, the doer's
+    /// with the word the setting gave when Results was made.
+    ///
+    ///     doer, .pronoun   Pronoun
+    ///     doer, .subject   Subject
+    ///     voice            Voice
+    ///
+    /// Used by: ResultsByQuestionSection, beside each row's meter.
+    func rowName(of row: CategoryAccuracy) -> String {
+        row.judgementCategory.label(doerRowName: doerRowName)
+    }
+
     /// A word's readings as Results prints them beside it: each quoted, as the
     /// answer sheet quotes one, joined by a dot.
     ///

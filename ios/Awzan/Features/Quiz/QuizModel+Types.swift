@@ -35,13 +35,15 @@ extension QuizModel {
     /// Used by: QuizModel.droppedRows, which the Quiz screen prints under the bar.
     struct DroppedRow: Equatable, Identifiable {
         let axis: ParseAxis
+        /// The word on the doer's row, which names the doer's row when it is the one dropped.
+        let doerRowName: DoerRowName
 
         var id: ParseAxis { axis }
 
         /// The row's name: `Voice`.
         ///
         /// Used by: QuizBarSection, for the line under the bar; QuizModelBarTests.
-        var label: String { JudgementCategory(axis).label }
+        var label: String { JudgementCategory(axis).label(doerRowName: doerRowName) }
 
         /// Why it is not asked: `no word fits every row`.
         ///
@@ -99,12 +101,12 @@ extension QuizModel {
 
     /// One row of the parse card, as the screen draws it.
     ///
-    ///     Who the doer can be · select all that apply · top · many · he she you (m) you (f) · ✕
+    ///     Pronoun · select all that apply · top · many · he she you (m) you (f) · ✕
     ///
     /// Used by: AnswerArea.parse; the Quiz screen draws each as a parse row.
     struct ShownParseRow: Equatable, Identifiable {
         let axis: ParseAxis
-        /// `Tense`, `Who the doer can be`.
+        /// `Tense`, `Pronoun`.
         let label: String
         /// `select all that apply` on a many-pick row; nil on a one-pick row.
         let note: String?
@@ -168,10 +170,10 @@ extension QuizModel {
     /// The answer sheet: the verdict, what the word means, a typed miss, the
     /// word's facts, the tips, and the one button.
     ///
-    ///     ✕ Not quite · Four rows right · **Who the doer can be** missed.
+    ///     ✕ Not quite · Four rows right · **Pronoun** missed.
     ///     “she helps / will help” · “you (m) help / will help”          Full table
     ///     تَنْصُرُ  from نَصَرَ يَنْصُرُ · Form I  ·  مُضَارِع present · …
-    ///     Who the doer can be: In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
+    ///     Pronoun: In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
     ///     Continue
     ///
     /// Used by: QuizModel.answerSheet, which the Quiz screen docks at the bottom.

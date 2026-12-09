@@ -29,13 +29,15 @@ struct QuizPromptSection: View {
     let wordSpec: WordSpec
     /// Full while the question is asked, compact once it is graded.
     let size: PromptCardSize
+    /// The word on the doer's row, which the write-the-word card names its last fact with.
+    let doerRowName: DoerRowName
 
     var body: some View {
         switch prompt {
         case .word(let text, let gloss):
             QuizWordPrompt(text: text, gloss: gloss, size: size)
         case .spec(let gloss):
-            QuizSpecPrompt(gloss: gloss, wordSpec: wordSpec, size: size)
+            QuizSpecPrompt(gloss: gloss, wordSpec: wordSpec, size: size, doerRowName: doerRowName)
         case .meaning(let reading):
             QuizMeaningPrompt(reading: reading, wordSpec: wordSpec, size: size)
         case .derivedRequest(let verb, let gloss):
@@ -55,24 +57,24 @@ struct QuizPromptSection: View {
         QuizPromptSection(
             prompt: .word(text: "تَنْصُرُ", gloss: "to help"),
             wordSpec: QuizPromptPreview.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs)),
-            size: size)
+            size: size, doerRowName: .pronoun)
         QuizPromptSection(
             prompt: .spec(gloss: "to appear"),
             wordSpec: QuizPromptPreview.wordSpec("ظهر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3ms)),
-            size: size)
+            size: size, doerRowName: .pronoun)
         QuizPromptSection(
             prompt: .meaning(reading: "they two (m) did not teach"),
             wordSpec: QuizPromptPreview.wordSpec(
                 "علم", .ii, .chartCell(shape: ChartShape(tense: .mudari, voice: .malum, mood: .jazm)!, slot: .p3md)),
-            size: size)
+            size: size, doerRowName: .pronoun)
         QuizPromptSection(
             prompt: .derivedRequest(verb: "اِسْتَمَدَّ", gloss: "to seek help / draw from"),
             wordSpec: QuizPromptPreview.wordSpec("مدد", .x, .derivedNoun(type: .ismFail)),
-            size: size)
+            size: size, doerRowName: .pronoun)
         QuizPromptSection(
             prompt: .derivedWord(text: "اِسْتِظْلَال", gloss: "to seek shade"),
             wordSpec: QuizPromptPreview.wordSpec("ظلل", .x, .derivedNoun(type: .masdar)),
-            size: size)
+            size: size, doerRowName: .pronoun)
     }
 }
 

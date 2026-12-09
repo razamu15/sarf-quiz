@@ -3,6 +3,7 @@
 
 import Foundation
 import SarfCore
+import SarfQuiz
 import Synchronization
 import Testing
 @testable import Awzan
@@ -32,12 +33,13 @@ final class SettingsTests {
     @Test func storedNamesArePinned() {
         #expect(SettingID.allCases.map(\.rawValue) == [
             "aiExplain", "detailedStats", "compareCharts", "monetization",
-            "mahmuzVerbs", "lafifVerbs", "appearance", "defaultQuizLength", "doerQuestionStyle",
+            "mahmuzVerbs", "lafifVerbs", "doerRowName", "appearance", "defaultQuizLength", "doerQuestionStyle",
             "showWhatASetupAsks", "showHistory", "whyButtons", "fullTablePersonLabels", "fullTableLabelLanguage",
             "fullTableGenderMark",
         ])
         #expect(Appearance.allCases.map(\.rawValue) == ["system", "paper", "night"])
         #expect(QuizLengthChoice.allCases.map(\.rawValue) == ["five", "fifteen", "endless"])
+        #expect(DoerRowName.allCases.map(\.rawValue) == ["pronoun", "subject"])
     }
 
     @Test func everySettingIsListedOnce() {
@@ -52,7 +54,7 @@ final class SettingsTests {
             .fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark,
         ])
         #expect(Settings.entries.filter { $0.audience == .dev }.map(\.id) == [
-            .aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs,
+            .aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs, .doerRowName,
         ])
     }
 
@@ -67,6 +69,7 @@ final class SettingsTests {
         #expect(settings[.monetization] == false)
         #expect(settings[.mahmuzVerbs] == false)
         #expect(settings[.lafifVerbs] == false)
+        #expect(settings[.doerRowName] == .pronoun)
         #expect(settings[.appearance] == .system)
         #expect(settings[.defaultQuizLength] == .fifteen)
         #expect(settings[.doerQuestionStyle] == .pronoun)

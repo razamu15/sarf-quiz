@@ -22,7 +22,7 @@ struct StatsWidthTests {
     private var fullMap: AccuracyMap {
         let columns = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
         let rows = JudgementCategory.allCases.map { category in
-            AccuracyMap.Row(label: category.shortLabel, cells: columns.map { _ in
+            AccuracyMap.Row(label: category.shortLabel(doerRowName: .pronoun), cells: columns.map { _ in
                 .measured(fraction: 1, percentText: "100", spoken: "")
             })
         }

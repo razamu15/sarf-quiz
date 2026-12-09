@@ -9,7 +9,7 @@ extension QuizModel {
     /// answers after it.
     ///
     ///     a one-pick choice, before    choice(one, [4 options, untouched])
-    ///     the parse card, checked      parse([Form ✓, Tense ✓, Iʿrāb ✓, Voice ✓, Who the doer can be ✕])
+    ///     the parse card, checked      parse([Form ✓, Tense ✓, Iʿrāb ✓, Voice ✓, Pronoun ✕])
     ///     typed, before                typed("يَنْصُ", isCorrect: nil)
     ///
     /// Used by: the Quiz screen, under the ask.
@@ -29,7 +29,7 @@ extension QuizModel {
                 // A row with no entry was left blank.
                 let rowPicked = picked[row.axis] ?? []
                 return ShownParseRow(
-                    axis: row.axis, label: row.axis.label, note: row.selectionRule.instruction,
+                    axis: row.axis, label: row.axis.label(doerRowName: doerRowName), note: row.selectionRule.instruction,
                     level: Self.level(of: row.axis, onCardAsking: axes), picking: Self.picking(row.selectionRule),
                     chips: row.options.map { ShownChip(key: $0.key, label: Self.chipLabel($0.key),
                                                        state: state(of: $0, picked: rowPicked)) },
@@ -101,7 +101,7 @@ extension QuizModel {
     // present alone asks Iʿrāb with no Tense row above it, so it stands on its own.
     /// Where a row sits: Iʿrāb belongs to the muḍāriʿ, so it sits under Tense.
     ///
-    ///     Form · Tense · ┃ Iʿrāb · Voice · Who the doer can be
+    ///     Form · Tense · ┃ Iʿrāb · Voice · Pronoun
     ///     Form · Tense · ┃ Iʿrāb · Voice · Gender · Person · Number
     ///
     /// Used by: answerArea, for each parse row; History's question screen.

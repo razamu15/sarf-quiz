@@ -108,10 +108,25 @@ private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPo
         case .number:
             return Set(readingSlots(of: drawn, in: pool).map(\.number)).count > 1
         }
-    }.map { $0.axis.label.lowercased() }
+    }.map { readingsNoteName(of: $0.axis) }
     if !collapsed.isEmpty {
         notes.append("One written form, several readings: \(collapsed.joined(separator: " and ")).")
     }
     return Feedback(readings: parseReadings(of: drawn, rows: rows, in: pool),
                     word: drawn.word, citation: citation, facts: facts, notes: notes)
+}
+
+/// A row's name inside the "several readings" note, in lower case. The note is saved
+/// with the question, so the doer's row keeps one fixed name here, not the displayed word. The other rows do not depend on it.
+///
+///     .doer    who the doer can be
+///     .mood    iʿrāb
+///
+/// Used by: parseFeedback's note.
+private func readingsNoteName(of axis: ParseAxis) -> String {
+    switch axis {
+    case .doer: return "who the doer can be"
+    case .form, .tense, .mood, .voice, .gender, .person, .number:
+        return axis.label(doerRowName: .pronoun).lowercased()
+    }
 }

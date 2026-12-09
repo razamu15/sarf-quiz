@@ -3,21 +3,21 @@
 import Observation
 import SarfQuiz
 
-// CHOICE: the model keeps the run and nothing else. Every value it gives is worked
-// out from the run each time the screen reads it, so nothing on screen can drift
-// from what the run holds.
+// CHOICE: the model keeps the run and the word for the doer's row, and nothing else.
+// Every value it gives is worked out from the run each time the screen reads it, so
+// nothing on screen can drift from what the run holds.
 // CHOICE: @Observable though it stores nothing observed, so the screen holds it in
 // @State. The views are told of a change through the run they read by way of it.
 /// What the Quiz screen shows, read off one run, and what a student does to it.
-/// Nothing is stored here: the bar, each option's look, Check and the answer
+/// Nothing else is stored here: the bar, each option's look, Check and the answer
 /// sheet are worked out from the run each time the screen draws.
 ///
 ///     model.barProgress            .fixedLength(now: 2, total: 10, count: "3 of 10")
-///     model.answerArea             .parse(rows: Form · Tense · Iʿrāb · Voice · Who the doer can be)
+///     model.answerArea             .parse(rows: Form · Tense · Iʿrāb · Voice · Pronoun)
 ///     model.tapChip(.pronounSlot(.p3fs), in: .doer)
 ///     model.checkButton            .enabled once every row has a chip
 ///     model.check()
-///     model.answerSheet?.verdictNote   Four rows right · **Who the doer can be** missed.
+///     model.answerSheet?.verdictNote   Four rows right · **Pronoun** missed.
 ///
 /// It never ends the session. End quiz, Quit and See results go to the quiz cover,
 /// which ends the run.
@@ -29,9 +29,13 @@ final class QuizModel {
     /// The session on screen. The model reads it and calls its intents; it never
     /// ends it.
     let run: QuizRun
+    /// The word on the doer's row, from the setting when the screen was made. The model
+    /// writes every row name with it; it is never saved with an answer.
+    let doerRowName: DoerRowName
 
-    init(run: QuizRun) {
+    init(run: QuizRun, doerRowName: DoerRowName) {
         self.run = run
+        self.doerRowName = doerRowName
     }
 }
 

@@ -23,6 +23,7 @@ extension AppModel {
             weakSpotsReset: weakSpotsReset, lexicon: lexicon, conjugation: conjugation,
             playableTypes: { self.playableTypes },
             openWeakSpotDrill: { self.openWeakSpotDrill(drawingFrom: $0, drilling: $1) },
-            quizIsShowing: { self.quizCover != nil }, now: Date.init)
+            quizIsShowing: { self.quizCover != nil }, doerRowName: { self.settings[.doerRowName] },
+            now: Date.init)
     }
 }

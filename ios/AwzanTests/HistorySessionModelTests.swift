@@ -99,6 +99,28 @@ struct HistorySessionModelTests {
         #expect(rig.door.opened.isEmpty)
     }
 
+    /// A missed doer row's sentence names the row with the word the session was opened with.
+    @Test func aMissedDoerRowSentenceTakesTheRowName() throws {
+        let history = try RecordedHistory()
+        let session = try history.play(.custom, plan: HistoryContainer.practicePlan(), startedAt: at, answers: [
+            try SampleAnswers.parseAnswer(wrong: [.doer], at: at + 10),
+        ], endedAt: nil)
+        for (doerRowName, word) in [(DoerRowName.pronoun, "Pronoun"), (.subject, "Subject")] {
+            let model = try HistoryRig(history: history, calendar: LocalClock.calendar(LocalClock.utc), now: at)
+                .sessionModel(session.persistentModelID, doerRowName: doerRowName)
+            model.open()
+            guard case .readable(let row) = model.questions.first else {
+                Issue.record("the miss was not read: \(model.questions)")
+                return
+            }
+            guard case .plain(let start)? = row.saidSentences.first?.first else {
+                Issue.record("no sentence: \(row.saidSentences)")
+                return
+            }
+            #expect(start.hasPrefix("\(word) — you said "), "\(doerRowName)")
+        }
+    }
+
     /// An answer this version can't read keeps its place, with its time.
     @Test func anUnreadableAnswerKeepsItsPlace() throws {
         let history = try RecordedHistory()
@@ -122,7 +144,7 @@ struct HistorySessionModelTests {
         #expect(answeredAt == "21:31")
         #expect(first.word == "تَنْصُرُ")
         #expect(first.verdict == .cross)
-        #expect(first.said?.sentences.count == 1)
+        #expect(first.saidSentences.count == 1)
         #expect(first.readingLine == nil)
         #expect(third.verdict == .tick)
         #expect(third.said == nil)

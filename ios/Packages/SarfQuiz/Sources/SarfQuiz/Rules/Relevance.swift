@@ -25,7 +25,7 @@ public enum Relevance: Hashable, Sendable {
 extension Relevance {
     /// What is asked, as the categories the setup bar ticks.
     ///
-    /// Used by: the setup bar ("✓ Form ✓ Tense ✓ Who the doer can be").
+    /// Used by: the setup bar ("✓ Form ✓ Tense ✓ Pronoun").
     public var liveCategories: [JudgementCategory] {
         switch self {
         case .parseCard(let live, _):     return live.map(\.judgementCategory)

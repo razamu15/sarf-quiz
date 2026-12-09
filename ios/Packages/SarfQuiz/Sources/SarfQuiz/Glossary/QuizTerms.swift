@@ -75,21 +75,43 @@ extension DrillPreset {
     }
 }
 
+extension DoerRowName {
+    /// The word itself, as a label or a heading says it.
+    ///
+    ///     pronoun   Pronoun
+    ///     subject   Subject
+    ///
+    /// Used by: ParseAxis.label, JudgementCategory.label and shortLabel; the
+    /// write-the-word card's doer fact (QuizCopy.specDoerLabel).
+    public var word: String {
+        switch self {
+        case .pronoun: return "Pronoun"
+        case .subject: return "Subject"
+        }
+    }
+}
+
 extension ParseAxis {
     // CHOICE: typed out here and again on JudgementCategory, not read from it; a
     // test keeps the two the same.
-    /// A parse row's label. The iʿrāb row's id is `mood`; it reads Iʿrāb.
+    /// A parse row's label. The iʿrāb row's id is `mood`; it reads Iʿrāb. Only the
+    /// doer row reads `doerRowName`.
+    ///
+    ///     doer, .pronoun   Pronoun
+    ///     doer, .subject   Subject
+    ///     mood             Iʿrāb
     ///
     /// Used by: the parse card's rows, the answer sheet's line naming the rows
-    /// missed, Results' miss card, the write-the-word card's row names
-    /// (QuizSpecPrompt.facts, all but Doer).
-    public var label: String {
+    /// missed and its tips, the Why? card, Results' miss card, History's saved
+    /// question, the write-the-word card's row names (QuizSpecPrompt.facts, all but
+    /// the doer's).
+    public func label(doerRowName: DoerRowName) -> String {
         switch self {
         case .form:   return "Form"
         case .tense:  return "Tense"
         case .mood:   return "Iʿrāb"
         case .voice:  return "Voice"
-        case .doer:   return "Who the doer can be"
+        case .doer:   return doerRowName.word
         case .gender: return "Gender"
         case .person: return "Person"
         case .number: return "Number"
@@ -133,22 +155,23 @@ extension SelectionRule {
 }
 
 extension JudgementCategory {
-    /// What a verdict counts toward, by name. A parse row's is its row's label.
+    /// What a verdict counts toward, by name. A parse row's is its row's label. Only
+    /// the doer reads `doerRowName`.
     ///
-    ///     doer          Who the doer can be
-    ///     person        Person
-    ///     derivedKind   Which derivative it is
+    ///     doer, .subject   Subject
+    ///     person           Person
+    ///     derivedKind      Which derivative it is
     ///
-    /// Used by: Results' By question, Practice's setup
-    /// bar (each live and retired kind), the quiz bar's line naming a dropped row
-    /// (QuizModel.DroppedRow.label).
-    public var label: String {
+    /// Used by: Results' By question, Practice's setup bar (each live and retired
+    /// kind), the quiz bar's line naming a dropped row (QuizModel.DroppedRow.label),
+    /// Stats' line saying a weak spot can't be drilled.
+    public func label(doerRowName: DoerRowName) -> String {
         switch self {
         case .form:        return "Form"
         case .tense:       return "Tense"
         case .mood:        return "Iʿrāb"
         case .voice:       return "Voice"
-        case .doer:        return "Who the doer can be"
+        case .doer:        return doerRowName.word
         case .gender:      return "Gender"
         case .person:      return "Person"
         case .number:      return "Number"
@@ -161,19 +184,19 @@ extension JudgementCategory {
     }
 
     /// A short name for a kind, for a line with little room. Each reads on its
-    /// own in a list of kinds.
+    /// own in a list of kinds. Only the doer reads `doerRowName`.
     ///
-    ///     doer          Doer
-    ///     derivedForm   Source form
+    ///     doer, .pronoun   Pronoun
+    ///     derivedForm      Source form
     ///
-    /// Used by: Practice's setup bar, on its collapsed line only.
-    public var shortLabel: String {
+    /// Used by: Stats' weak spots, its map's rows and its mistake cards.
+    public func shortLabel(doerRowName: DoerRowName) -> String {
         switch self {
         case .form:        return "Form"
         case .tense:       return "Tense"
         case .mood:        return "Iʿrāb"
         case .voice:       return "Voice"
-        case .doer:        return "Doer"
+        case .doer:        return doerRowName.word
         case .gender:      return "Gender"
         case .person:      return "Person"
         case .number:      return "Number"

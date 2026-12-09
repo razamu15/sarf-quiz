@@ -12,12 +12,12 @@ struct SectionLabelTests {
     }
 
     @Test func aCrossedLabelDrawsTheCrossInWrong() throws {
-        let label = try RenderedView(SectionLabel("Who the doer can be", note: "select all that apply", mark: .cross))
+        let label = try RenderedView(SectionLabel("Pronoun", note: "select all that apply", mark: .cross))
         #expect(label.contains(Midad.wrong))
     }
 
     @Test func aLabelWithNoMarkDrawsNeither() throws {
-        let label = try RenderedView(SectionLabel("Who the doer can be", note: "select all that apply"))
+        let label = try RenderedView(SectionLabel("Pronoun", note: "select all that apply"))
         #expect(!label.contains(Midad.correct))
         #expect(!label.contains(Midad.wrong))
     }

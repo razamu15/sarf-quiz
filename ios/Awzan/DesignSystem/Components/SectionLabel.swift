@@ -9,7 +9,7 @@ import SwiftUI
 /// the far end.
 ///
 ///     SectionLabel("Voice", note: "select all that apply")
-///     SectionLabel("Who the doer can be", mark: .cross)   // a parse row with a miss
+///     SectionLabel("Pronoun", mark: .cross)   // a parse row with a miss
 ///
 /// Used by: Tables' pickers and form chips; More's sections, its debug page and its
 /// licences page; AxisGroup, for a parse row's label; Results' misses, By question
@@ -63,7 +63,7 @@ public struct SectionLabel: View {
         SectionLabel("Form")
         SectionLabel("Voice", note: "select all that apply")
         SectionLabel("Tense", mark: .tick)
-        SectionLabel("Who the doer can be", mark: .cross)
+        SectionLabel("Pronoun", mark: .cross)
         SectionLabel("Iʿrāb", note: "select all that apply", mark: .tick)
     }
     .frame(width: 320)

@@ -5,7 +5,7 @@
 /// screen can't give away that a word has two answers.
 ///
 ///     one    a tap replaces the pick            Tense
-///     many   a tap toggles, with a tick box     Who the doer can be
+///     many   a tap toggles, with a tick box     Pronoun
 ///
 /// Copied onto each question when it is made, so a saved question is asked
 /// again the way it was asked.

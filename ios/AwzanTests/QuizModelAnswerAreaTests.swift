@@ -10,7 +10,7 @@ import Testing
 /// Used by: the tests below.
 @MainActor
 private func modelAsking(_ question: Question) throws -> QuizModel {
-    QuizModel(run: try QuizModelRuns.asking([question]))
+    QuizModel(run: try QuizModelRuns.asking([question]), doerRowName: .pronoun)
 }
 
 /// The parse card's rows on screen, or the test fails.
@@ -42,7 +42,7 @@ struct QuizModelAnswerAreaTests {
     /// named as the glossary names its key.
     @Test func theParseRowsAsLabelled() throws {
         let rows = try rows(try modelAsking(try QuizModelQuestions.taNsuru()))
-        #expect(rows.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be"])
+        #expect(rows.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Pronoun"])
         #expect(rows.map(\.note) == [nil, nil, "select all that apply", "select all that apply", "select all that apply"])
         #expect(rows.map(\.level) == [.top, .top, .under, .top, .top])
         #expect(rows.map(\.picking) == [.one, .one, .many, .many, .many])
