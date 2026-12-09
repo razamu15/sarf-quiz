@@ -132,3 +132,34 @@ struct UniformNounStems: Sendable {
         }
     }
 }
+
+/// A noun template: one for every root of the verb type, or one per verb type
+/// where the root's own weak letter shows.
+///
+///     template      قَائِل  رَامِي      the same shape for و and ي
+///     perVerbType   مَقُول  مَبِيع      ḍamma before a و, kasra before a ي
+///
+/// Used by: VerbTypeNounStems.
+enum VerbTypeNounStem: Sendable {
+    case template(String)
+    case perVerbType([VerbType: String])
+}
+
+/// The three noun templates of one form, where a noun may differ by verb type.
+/// A noun the form doesn't have is nil.
+///
+/// Used by: NaqisGrammar.nounStems(for:), AjwafGrammar.nounStems(for:),
+/// NaqisConjugator.derivedNoun, AjwafConjugator.derivedNoun.
+struct VerbTypeNounStems: Sendable {
+    let ismFail: VerbTypeNounStem?
+    let ismMaful: VerbTypeNounStem?
+    let masdar: VerbTypeNounStem?
+
+    subscript(type: DerivedNounType) -> VerbTypeNounStem? {
+        switch type {
+        case .ismFail:  return ismFail
+        case .ismMaful: return ismMaful
+        case .masdar:   return masdar
+        }
+    }
+}
