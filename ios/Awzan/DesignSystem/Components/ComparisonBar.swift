@@ -67,6 +67,7 @@ public struct ComparisonBar: View {
                         Chip(ChipLabel(english: preset.label), isSelected: preset.isOn, isEnabled: preset.isAvailable) {
                             choosePreset(preset)
                         }
+                        .accessibilityHint(preset.unavailableReason ?? "")
                     }
                 }
             }

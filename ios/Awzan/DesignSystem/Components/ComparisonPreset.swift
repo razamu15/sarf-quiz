@@ -15,11 +15,15 @@ public struct ComparisonPreset: Identifiable, Equatable, Sendable {
     public let isAvailable: Bool
     /// Whether this preset is what the right side currently differs by.
     public let isOn: Bool
+    /// Why the preset gives no chart, which a screen reader says on the greyed-out chip;
+    /// nil for a preset that gives one.
+    public let unavailableReason: String?
 
-    public init(id: String, label: String, isAvailable: Bool, isOn: Bool) {
+    public init(id: String, label: String, isAvailable: Bool, isOn: Bool, unavailableReason: String? = nil) {
         self.id = id
         self.label = label
         self.isAvailable = isAvailable
         self.isOn = isOn
+        self.unavailableReason = unavailableReason
     }
 }

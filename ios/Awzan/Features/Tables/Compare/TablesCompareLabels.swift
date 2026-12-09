@@ -35,7 +35,8 @@ extension ComparisonPresetOption {
     /// Used by: the comparison's bar.
     var chip: ComparisonPreset {
         // The label is the chip's id: the bar hands the chip back when it is tapped.
-        ComparisonPreset(id: kind.label, label: kind.label, isAvailable: isAvailable, isOn: isOn)
+        ComparisonPreset(id: kind.label, label: kind.label, isAvailable: isAvailable, isOn: isOn,
+                         unavailableReason: gap?.sentence)
     }
 }
 

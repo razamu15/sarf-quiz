@@ -56,6 +56,20 @@ struct TablesComparePresetTests {
         #expect(try preset(.voice).gap?.sentence == "خَرَجَ has no majhūl. It is intransitive.")
     }
 
+    /// A greyed-out chip carries its gap's sentence for VoiceOver; an available one carries none.
+    @Test func aGreyedOutChipCarriesItsReason() throws {
+        try rig.show("كتب", tense: .amr)
+        model.startComparing()
+        #expect(try preset(.voice).chip.unavailableReason == "The amr has no majhūl to compare.")
+        #expect(try preset(.irab).chip.unavailableReason == "Pick the muḍāriʿ to compare iʿrāb.")
+    }
+
+    @Test func anAvailableChipCarriesNoReason() throws {
+        try rig.show("كتب")
+        model.startComparing()
+        #expect(try preset(.voice).chip.unavailableReason == nil)
+    }
+
     // MARK: Iʿrāb
 
     @Test func irabIsTheNextMoodRoundTheCircle() throws {

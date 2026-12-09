@@ -10,9 +10,6 @@ struct TablesCompareBarSection: View {
     let model: TablesModel
 
     var body: some View {
-        // FUTURE FIX, greyed-out preset reason: PresetGap.sentence says why a preset
-        // is greyed out, but ComparisonPreset has no field for it, so VoiceOver
-        // can't say it yet.
         // FUTURE FIX, tick without rows: the differing-rows tick still shows when
         // a chart is missing and there are no rows to filter.
         if let comparison = model.comparison, let compared = model.chartComparison {
