@@ -18,10 +18,6 @@ private let SH = Mark.shadda
 ///
 /// In Form I's present a kasra on the ʿayn crushes the wāw out: وَعَدَ يَعِدُ.
 ///
-/// FUTURE FIX, shared stem types: the mazīd rows and the nouns are
-/// `SalimGrammar.FormStems` and `SalimGrammar.NounStems`, as mahmūz's are. The
-/// types belong in `GrammarTypes.swift`, beside `Affix`.
-///
 /// Used by: MithalConjugator.
 enum MithalGrammar {
     /// One bāb's row in the wāwī Form I present: one stem, or two where the bāb's
