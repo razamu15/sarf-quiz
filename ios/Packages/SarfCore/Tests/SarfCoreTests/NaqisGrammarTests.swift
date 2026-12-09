@@ -294,7 +294,7 @@ struct NaqisEndingTests {
 @Suite("Nāqiṣ noun stems")
 struct NaqisNounStemTests {
     /// Used by: the noun tests.
-    private func noun(_ form: VerbForm, _ type: DerivedNounType) -> VerbTypeNounStem? {
+    private func noun(_ form: VerbForm, _ type: DerivedNounType) -> NaqisGrammar.NounStem? {
         NaqisGrammar.nounStems(for: form)[type]
     }
 

@@ -203,7 +203,7 @@ struct AjwafEndingTests {
 
 @Suite("Ajwaf noun stems")
 struct AjwafNounStemTests {
-    private func noun(_ form: VerbForm, _ type: DerivedNounType) -> VerbTypeNounStem? {
+    private func noun(_ form: VerbForm, _ type: DerivedNounType) -> AjwafGrammar.NounStem? {
         AjwafGrammar.nounStems(for: form)[type]
     }
 

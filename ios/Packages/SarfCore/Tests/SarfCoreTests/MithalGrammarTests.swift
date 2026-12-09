@@ -37,7 +37,7 @@ private func formI() throws -> MithalGrammar.FormIStems {
 /// A mazīd form's four charts, or a thrown WrongShape.
 ///
 /// Used by: the mazīd tests below.
-private func mazid(_ form: VerbForm) throws -> VerbFormStems {
+private func mazid(_ form: VerbForm) throws -> SalimGrammar.FormStems {
     guard case .mazid(let stems) = MithalGrammar.stems(for: form) else { throw WrongShape(form: form) }
     return stems
 }
@@ -53,7 +53,7 @@ private func wawiRows() throws -> [Bab: MithalGrammar.WawiBabStem] {
 /// A stem's template for each bāb and none, so two stems can be compared whole.
 ///
 /// Used by: everyChartMithalSharesIsSalims.
-private func everyBab(_ stem: VerbStem) -> [[UInt32]?] {
+private func everyBab(_ stem: SalimGrammar.Stem) -> [[UInt32]?] {
     babs.map { scalars(stem.resolve(bab: $0)) }
 }
 
