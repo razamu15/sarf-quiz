@@ -119,8 +119,7 @@ struct AppRoot: View {
         }
     }
 
-    // FUTURE FIX, the debug quiz: once Practice's Start and Home's drills open
-    // quizzes, this switch is for screenshots only, and can go if they need none.
+    // The `AWZAN_QUIZ` switch opens a quiz straight away, for the screenshot script and the launch tests.
     // CHOICE: the value is a quiz type's saved id, so one switch opens each kind of
     // question over the same first-open verbs and charts.
 
