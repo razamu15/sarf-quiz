@@ -10,10 +10,6 @@
 ///     stems(for: .i)    →   sālim's Form I     (أَخَذَ يَأْخُذُ, سَأَلَ يَسْأَلُ, قَرَأَ يَقْرَأُ)
 ///     amrDropsFaa       →   ءخذ ءكل ءمر        (خُذْ كُلْ مُرْ)
 ///
-/// FUTURE FIX, shared stem types: these rows are `SalimGrammar.FormStems` and
-/// `SalimGrammar.NounStems`, so a second engine now has sālim's stem shape. The
-/// types belong in `GrammarTypes.swift`, beside `Affix`.
-///
 /// Used by: MahmuzConjugator.
 enum MahmuzGrammar {
     // MARK: Stems

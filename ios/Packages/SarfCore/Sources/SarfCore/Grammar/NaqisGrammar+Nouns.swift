@@ -13,9 +13,6 @@ extension NaqisGrammar {
     ///     template      رَامِي  دَاعِي      the same shape for و and ي
     ///     perVerbType   مَدْعُوّ  مَرْمِيّ    the lām doubled against the pattern's wāw
     ///
-    /// FUTURE FIX, shared noun stem types: `AjwafGrammar` has the same `NounStem` and `NounStems`.
-    /// With two engines on them, they belong in GrammarTypes.swift.
-    ///
     /// Used by: NounStems, NaqisConjugator.derivedNoun.
     enum NounStem: Sendable {
         case template(String)

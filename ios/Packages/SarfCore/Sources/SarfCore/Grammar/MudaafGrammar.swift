@@ -319,9 +319,6 @@ enum MudaafGrammar {
     ///
     /// CHOICE: the sālim's type under this name, not a copy of it.
     ///
-    /// FUTURE FIX, shared noun stems: with two engines on it, the type belongs in
-    /// GrammarTypes.swift rather than in SalimGrammar.
-    ///
     /// Used by: nounStems(for:).
     typealias NounStems = SalimGrammar.NounStems
 

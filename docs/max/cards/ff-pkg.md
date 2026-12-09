@@ -68,9 +68,9 @@ across files).
 - `c37d0fa3` and `4de983c3` are reverted. `SalimGrammar.Stem`, `FormStems` and `NounStems` are back in
   `SalimGrammar`; nāqiṣ and ajwaf each have their own `NounStem` and `NounStems` again; `GrammarTypes.swift` is as
   it was.
-- The four comments the two commits deleted are back as they were: `FUTURE FIX, shared stem types` (mahmūz,
-  mithāl), `FUTURE FIX, shared noun stems` (muḍāʿaf), `FUTURE FIX, shared noun stem types` (nāqiṣ). They ask for
-  the change that was just undone, so they are wrong as written. Not edited; the owner decides their wording.
+- The four comments that asked for the move are deleted, on the owner's word, since they contradict the decision:
+  `FUTURE FIX, shared stem types` (mahmūz, mithāl), `FUTURE FIX, shared noun stems` (muḍāʿaf),
+  `FUTURE FIX, shared noun stem types` (nāqiṣ). Nothing else in the four files changed.
 - SarfCore after the revert: 494 tests in 95 suites, passed, the same 2 known issues.
 
 ## ff-pkg-3: one seeded random for the dump tools
