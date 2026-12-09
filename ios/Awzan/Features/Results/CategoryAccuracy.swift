@@ -2,8 +2,6 @@
 
 import SarfQuiz
 
-// FUTURE FIX, CategoryAccuracy's home: only Results reads it now, so it could move
-// from the history service to Results.
 /// One category's accuracy: Iʿrāb, 23 of 40.
 ///
 /// Used by: ResultsModel.byQuestion (a row per category, counted from the run's own answers)
