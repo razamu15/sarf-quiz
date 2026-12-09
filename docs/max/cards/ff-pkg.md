@@ -108,3 +108,44 @@ choice per verb type.
 - Older cards (`r2`, `r3`, `r4`, `r5`, `r2-d5`) and `docs/max/walkthroughs/wave-1-names.md` still use the old names
   `SalimGrammar.FormStems` and the others. They are records, so I left them.
 - The app suite was not run, as the brief says.
+
+## ff-pkg-3: one seeded random for the dump tools
+
+### Done
+
+- **`FUTURE FIX, one seeded random`** (`dump-derived-questions.mjs`, `dump-produce-questions.mjs`), commit `ec6eee02`.
+  The four dump scripts had two copies of mulberry32 each (two, plus two). Read line by line, the copies in
+  `dump-parse-questions.mjs` and `dump-produce-questions.mjs` are identical, and so are the ones in
+  `dump-derived-questions.mjs` and `dump-from-meaning-questions.mjs`, so each pair is now one file.
+  - `web-prototype/tools/seeded-math-random.mjs`: the fractions in [0, 1) that stand in for `Math.random`.
+  - `web-prototype/tools/seeded-odd-numbers.mjs`: the odd numbers below 2^32.
+  - Neither imports anything from `js/`. `dump-parse-questions.mjs` and `dump-produce-questions.mjs` still install
+    the stand-in on the line before their `await import(...)` of the quiz modules.
+  - Both `FUTURE FIX` comments are gone. Older cards mention the old function names; they are records, left alone.
+
+### Not done and why
+
+Nothing left over. Nothing under `web-prototype/js/` changed.
+
+### Tests run
+
+All from `web-prototype`, in the worktree.
+
+- Before and after, each of `dump-parse-questions.mjs`, `dump-produce-questions.mjs`, `dump-derived-questions.mjs` and
+  `dump-from-meaning-questions.mjs` was run, writing its fixture, and the fixture was copied out. `cmp` of the four:
+  zero differences (1247, 216, 741 and 137 lines, 1,754,120 bytes in all). `git status` shows no change to any
+  fixture. Each script's `--check` passes.
+- `node test/smoke.mjs`: 548 passed, 0 failed, before and after.
+
+### Names chosen
+
+| Name | What it is |
+|---|---|
+| `seeded-math-random.mjs`, `seededMathRandom(seed)` | Seeded stand-in for `Math.random`: fractions in [0, 1) |
+| `seeded-odd-numbers.mjs`, `seededOddNumbers(seed)` | Seeded odd whole numbers below 2^32 (was `seededNumbers`) |
+
+The odd-number function was `seededNumbers` in both scripts; `seededRandom` is now `seededMathRandom`.
+
+### Not checked
+
+- No Swift test was run: the fixtures did not change, so the parity tests read the same bytes.
