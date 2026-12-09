@@ -290,7 +290,7 @@ struct QuizModelTests {
             let sheet = try #require(model.answerSheet, place)
             #expect(sheet.isCorrect == answersRight, place)
             #expect(sheet.facts == QuizModel.answerSheetFacts(of: question.feedback), place)
-            #expect(sheet.readings == question.feedback.readings.map(QuizCopy.quotedReading), place)
+            #expect(sheet.readings == question.feedback.readings.map(\.quotedAsMeaning), place)
             if answersRight {
                 #expect(sheet.verdictNote == nil, place)
                 #expect(sheet.typedMiss == nil, place)

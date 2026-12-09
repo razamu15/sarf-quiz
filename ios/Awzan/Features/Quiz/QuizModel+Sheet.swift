@@ -19,7 +19,7 @@ extension QuizModel {
             isCorrect: answer.isCorrect,
             verdictNote: Self.rowsMissed(in: answer),
             openLine: answer.isCorrect ? nil : QuizCopy.dragUpToSeeWhy,
-            readings: question.feedback.readings.map(QuizCopy.quotedReading),
+            readings: question.feedback.readings.map(\.quotedAsMeaning),
             fullTable: Self.fullTableChart(of: question),
             typedMiss: Self.typedMiss(in: answer),
             facts: Self.answerSheetFacts(of: question.feedback),

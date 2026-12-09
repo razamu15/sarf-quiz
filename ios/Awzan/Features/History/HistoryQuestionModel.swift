@@ -54,7 +54,7 @@ struct HistoryQuestionModel {
         answerArea = Self.gradedAnswerArea(of: answer)
         isCorrect = answer.isCorrect
         verdictNote = QuizModel.rowsMissed(in: answer)
-        readings = answer.question.feedback.readings.map(QuizCopy.quotedReading)
+        readings = answer.question.feedback.readings.map(\.quotedAsMeaning)
         fullTable = fullTables.fullTable(of: answer.question)
         typedMiss = QuizModel.typedMiss(in: answer)
         facts = QuizModel.answerSheetFacts(of: answer.question.feedback)

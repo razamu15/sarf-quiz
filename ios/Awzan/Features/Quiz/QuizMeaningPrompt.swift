@@ -25,7 +25,7 @@ struct QuizMeaningPrompt: View {
     ///
     /// Used by: body, and QuizMeaningPromptTests.
     static func content(reading: String, wordSpec: WordSpec) -> PromptCardContent {
-        .meaning(reading: reading.quotedOnPromptCard, radicals: wordSpec.rootLetters)
+        .meaning(reading: reading.quotedAsMeaning, radicals: wordSpec.rootLetters)
     }
 }
 

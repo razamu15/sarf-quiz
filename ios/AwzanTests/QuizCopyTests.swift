@@ -1,4 +1,4 @@
-// The Quiz screen's own words: the bar's count, the rows-missed line, the diff's note, a quoted reading, a tip's line, the chart's label, and the button and alert words.
+// The Quiz screen's own words: the bar's count, the rows-missed line, the diff's note, a tip's line, the chart's label, and the button and alert words.
 
 import SarfCore
 import Testing
@@ -50,10 +50,6 @@ struct QuizCopyTests {
     }
 
     // MARK: The sheet's text
-
-    @Test func aReadingIsInCurlyQuotationMarks() {
-        #expect(QuizCopy.quotedReading("she helps / will help") == "\u{201C}she helps / will help\u{201D}")
-    }
 
     /// A tip's line is its rule, then its example's words, the first first.
     @Test func aTipsLine() {

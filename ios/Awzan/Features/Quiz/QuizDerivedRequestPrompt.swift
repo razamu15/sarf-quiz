@@ -32,7 +32,7 @@ struct QuizDerivedRequestPrompt: View {
         }
         return .derivedRequest(
             verb: verb,
-            gloss: gloss.quotedOnPromptCard,
+            gloss: gloss.quotedAsMeaning,
             pills: pills(form: wordSpec.form, nounType: nounType))
     }
 

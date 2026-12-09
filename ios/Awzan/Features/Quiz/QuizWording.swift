@@ -3,22 +3,6 @@
 import SarfCore
 import SarfQuiz
 
-extension String {
-    // CHOICE: the quiz quotes a meaning itself rather than calling Tables' wording, so
-    // no screen reads another screen's file.
-    // FUTURE FIX, one quoting rule: Tables' `quotedAsMeaning` and the answer sheet's
-    // `QuizCopy.quotedReading` quote a meaning the same way. The three belong in one
-    // file the screens share.
-
-    /// A gloss or an English reading as a prompt card shows it, in curly quotation marks.
-    ///
-    ///     to help   →   “to help”
-    ///
-    /// Used by: QuizWordPrompt, QuizSpecPrompt, QuizMeaningPrompt,
-    /// QuizDerivedRequestPrompt and QuizDerivedWordPrompt, for the line under the word.
-    var quotedOnPromptCard: String { "“\(self)”" }
-}
-
 extension WordSpec {
     // CHOICE: the tiles are read off the word spec's root key, not off the Root looked
     // up in the lexicon. The key is the root's three letters joined, and a section
@@ -45,7 +29,7 @@ extension WordSpec {
 /// Used by: QuizModel (the bar, the dropped rows, the answer sheet, the chart's
 /// label); the Quiz screen and its sections (the bar, the Quit alert, Check, the
 /// sheet, the typed field and the Full table peek); QuizCopyTests; Results, where
-/// it shows what the quiz showed (a reading's marks, a tip's line, the peek's heads).
+/// it shows what the quiz showed (a tip's line, the peek's heads).
 enum QuizCopy {
     // MARK: The bar
 
@@ -237,16 +221,6 @@ enum QuizCopy {
     ///
     /// Used by: QuizModel.AnswerSheetContent.continueLabel.
     static let seeResults = "See results"
-
-    /// One reading of the word, as the sheet shows it, in curly quotation marks.
-    ///
-    ///     she helps / will help   →   “she helps / will help”
-    ///
-    /// Used by: QuizModel.answerSheet, for each reading; ResultsModel.readingLine(of:),
-    /// for the readings beside a miss's word and a vocabulary word.
-    static func quotedReading(_ reading: String) -> String {
-        "“\(reading)”"
-    }
 
     // FUTURE FIX, a tip's example as a list: `Tip.arabicExample` is one string with its
     // entries joined by " · ", so they are split apart here. The tip itself should list them.

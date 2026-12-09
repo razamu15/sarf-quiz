@@ -36,7 +36,7 @@ extension ResultsModel {
     // CHOICE: every reading is shown, each quoted, joined by a dot.
     // Off the main actor, since a Miss and a VocabularyEntry, which aren't on it, read it.
     nonisolated static func readingLine(of readings: [String]) -> String {
-        readings.map(QuizCopy.quotedReading).joined(separator: " · ")
+        readings.map(\.quotedAsMeaning).joined(separator: " · ")
     }
 
     /// The label over the miss cards, counting them in words.

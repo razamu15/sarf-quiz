@@ -21,7 +21,7 @@ struct QuizDerivedWordPrompt: View {
     ///
     /// Used by: body, and QuizDerivedWordPromptTests.
     static func content(text: String, gloss: String) -> PromptCardContent {
-        .derivedWord(text: text, gloss: gloss.quotedOnPromptCard)
+        .derivedWord(text: text, gloss: gloss.quotedAsMeaning)
     }
 }
 

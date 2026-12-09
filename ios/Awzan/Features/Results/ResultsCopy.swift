@@ -3,8 +3,8 @@
 import Foundation
 
 // CHOICE: where Results shows what the quiz showed, it reads the quiz's own words,
-// not a copy: a reading's quotation marks and a tip's line (QuizCopy.quotedReading,
-// QuizCopy.tipLine), and the peek's column heads (QuizCopy.peekColumnHeads).
+// not a copy: a tip's line (QuizCopy.tipLine) and the peek's column heads
+// (QuizCopy.peekColumnHeads).
 /// Results' own words, in one table, so every word it prints that the glossary
 /// lacks can be read in one place.
 ///

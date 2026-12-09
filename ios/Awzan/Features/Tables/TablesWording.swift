@@ -33,15 +33,6 @@ extension TablesModel.ChartLine {
     var countText: String { "\(rowCount) ṣiyagh" }
 }
 
-extension String {
-    /// A meaning as the screens show it.
-    ///
-    ///     to help   →   “to help”
-    ///
-    /// Used by: quotedAsMeanings.
-    var quotedAsMeaning: String { "“\(self)”" }
-}
-
 extension [String] {
     /// A form's meanings as the screens show them: one quoted line, in order.
     ///

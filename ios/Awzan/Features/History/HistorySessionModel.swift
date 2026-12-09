@@ -220,7 +220,7 @@ final class HistorySessionModel {
         case .unreadable(let answeredAt):
             return .unreadable(position: position, answeredAt: HistoryWording.time(answeredAt, calendar: calendar))
         case .readable(let answer):
-            let readings = answer.question.feedback.readings.map(QuizCopy.quotedReading)
+            let readings = answer.question.feedback.readings.map(\.quotedAsMeaning)
             return .readable(ReadableQuestionRow(
                 question: HistoryQuestion(position: position, answer: answer),
                 word: answer.question.writtenWord,

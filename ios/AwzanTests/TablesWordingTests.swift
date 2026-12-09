@@ -84,10 +84,6 @@ struct TablesWordingTests {
         #expect(root.spacedLetters == "ن ص ر")
     }
 
-    @Test func aMeaningIsQuoted() {
-        #expect("to help".quotedAsMeaning == "“to help”")
-    }
-
     // MARK: The table
 
     @Test func aRowIsThePronounAndItsWord() throws {

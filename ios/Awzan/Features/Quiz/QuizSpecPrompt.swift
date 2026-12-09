@@ -39,7 +39,7 @@ struct QuizSpecPrompt: View {
         }
         return .spec(
             radicals: wordSpec.rootLetters,
-            gloss: gloss.quotedOnPromptCard,
+            gloss: gloss.quotedAsMeaning,
             factsLabel: QuizCopy.specFactsLabel,
             facts: facts(form: wordSpec.form, shape: shape, slot: slot))
     }
