@@ -14,7 +14,7 @@ struct QuizPeekModelTests {
     private func peek(_ shape: ChartShape, at slot: PronounSlot, outlined: Set<PronounSlot>) throws -> QuizPeekModel {
         let (lexicon, conjugation) = try Self.bundled.get()
         let chart = QuizModel.FullTableChart(
-            wordSpec: try QuizPromptWords.wordSpec("نصر", .i, .chartCell(shape: shape, slot: slot)),
+            wordSpec: try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: shape, slot: slot)),
             shape: shape, outlinedSlots: outlined)
         return QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
     }

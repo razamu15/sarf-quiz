@@ -24,23 +24,12 @@ import Testing
 /// Used by: QuizModelAnswerAreaTests, QuizModelSheetTests.
 @MainActor
 enum QuizModelQuestions {
-    // FUTURE FIX, one test word-spec maker: QuizPromptWords.wordSpec and
-    // HistoryContainer.wordSpec make a word spec the same way. This one reads the
-    // lexicon QuizModelRuns has already loaded.
-    /// A word of a root in the bundled lexicon, or the test fails.
-    ///
-    /// Used by: the questions below.
-    static func wordSpec(_ rootKey: String, _ form: VerbForm, _ position: WordPosition) throws -> WordSpec {
-        let root = try #require(try QuizModelRuns.lexicon().root(forKey: rootKey), "\(rootKey) is not in the lexicon")
-        return WordSpec(root: root, form: form, position: position)
-    }
-
     /// A cell of نصر in Form I.
     ///
     /// Used by: the questions below.
     static func nasara(_ tense: Tense, _ voice: Voice, _ mood: Mood?, _ slot: PronounSlot) throws -> WordSpec {
         let shape = try #require(ChartShape(tense: tense, voice: voice, mood: mood))
-        return try wordSpec("نصر", .i, .chartCell(shape: shape, slot: slot))
+        return try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: shape, slot: slot))
     }
 
     /// A chip, a noun type or a form: an option with no word of its own.
@@ -129,7 +118,7 @@ enum QuizModelQuestions {
         let shape = try #require(ChartShape(tense: .mudari, voice: .malum, mood: .raf))
         return Question(
             category: .produce,
-            wordSpec: try wordSpec("خرج", .x, .chartCell(shape: shape, slot: .p3ms)),
+            wordSpec: try LexiconWordSpecs.wordSpec("خرج", .x, .chartCell(shape: shape, slot: .p3ms)),
             prompt: .spec(gloss: "to extract"),
             response: .typed(acceptedWord: "يَسْتَخْرِجُ"),
             feedback: Feedback(readings: ["he extracts / will extract"],
@@ -168,7 +157,7 @@ enum QuizModelQuestions {
     static func whichNoun() throws -> Question {
         Question(
             category: .derivedKind,
-            wordSpec: try wordSpec("خرج", .x, .derivedNoun(type: .ismMaful)),
+            wordSpec: try LexiconWordSpecs.wordSpec("خرج", .x, .derivedNoun(type: .ismMaful)),
             prompt: .derivedWord(text: "مُسْتَخْرَج", gloss: "to extract"),
             response: .choice(selectionRule: .one, options: [
                 option(.derivedNounType(.ismFail), false), option(.derivedNounType(.ismMaful), true),
@@ -184,7 +173,7 @@ enum QuizModelQuestions {
     static func whichForm() throws -> Question {
         Question(
             category: .derivedForm,
-            wordSpec: try wordSpec("خرج", .x, .derivedNoun(type: .ismMaful)),
+            wordSpec: try LexiconWordSpecs.wordSpec("خرج", .x, .derivedNoun(type: .ismMaful)),
             prompt: .derivedWord(text: "مُسْتَخْرَج", gloss: "to extract"),
             response: .choice(selectionRule: .one, options: [
                 option(.form(.ii), false), option(.form(.x), true), option(.form(.iv), false),

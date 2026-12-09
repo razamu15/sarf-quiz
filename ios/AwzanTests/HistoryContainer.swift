@@ -28,27 +28,19 @@ enum HistoryContainer {
     /// Used by: every history test that writes a date.
     static let answeredAt = Date(timeIntervalSince1970: 1_793_827_867)
 
-    /// A word of a root in the bundled lexicon, or the test fails.
-    ///
-    /// Used by: `presentActiveShe`, `passiveParticipleX`, SavedVerdictTests, SampleAnswers.
-    static func wordSpec(_ rootKey: String, _ form: VerbForm, _ position: WordPosition) throws -> WordSpec {
-        let root = try #require(try LexiconService.load().root(forKey: rootKey), "\(rootKey) is not in the lexicon")
-        return WordSpec(root: root, form: form, position: position)
-    }
-
     /// تَنْصُرُ: نصر, Form I, present active marfūʿ, she.
     ///
     /// Used by: HistoryStoreTests, SavedVerdictTests, HistoryServiceTests,
     /// HandBuiltHistory, SampleAnswers.
     static func presentActiveShe() throws -> WordSpec {
-        try wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
+        try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
     }
 
     /// مُسْتَخْرَج: خرج, Form X, ism mafʿūl.
     ///
     /// Used by: SavedVerdictTests, SampleAnswers.
     static func passiveParticipleX() throws -> WordSpec {
-        try wordSpec("خرج", .x, .derivedNoun(type: .ismMaful))
+        try LexiconWordSpecs.wordSpec("خرج", .x, .derivedNoun(type: .ismMaful))
     }
 
     /// The plan of a Sound verbs drill.

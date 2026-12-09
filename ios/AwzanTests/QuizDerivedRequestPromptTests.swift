@@ -9,7 +9,7 @@ import Testing
 struct QuizDerivedRequestPromptTests {
     /// The design's sample (PromptCard.html).
     @Test func theVerbTheQuotedGlossAndThePills() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("مدد", .x, .derivedNoun(type: .ismFail))
+        let wordSpec = try LexiconWordSpecs.wordSpec("مدد", .x, .derivedNoun(type: .ismFail))
         let content = QuizDerivedRequestPrompt.content(
             verb: "اِسْتَمَدَّ", gloss: "to seek help / draw from", wordSpec: wordSpec)
         #expect(content == .derivedRequest(
@@ -20,7 +20,7 @@ struct QuizDerivedRequestPromptTests {
 
     /// The pills name the word spec's own form and noun, not a fixed one.
     @Test func thePillsAreTheWordSpecsFormAndNoun() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("خرج", .iv, .derivedNoun(type: .ismMaful))
+        let wordSpec = try LexiconWordSpecs.wordSpec("خرج", .iv, .derivedNoun(type: .ismMaful))
         guard case .derivedRequest(_, _, let pills) = QuizDerivedRequestPrompt.content(
             verb: "أَخْرَجَ", gloss: "to expel / bring out", wordSpec: wordSpec)
         else { Issue.record("not a derived request card"); return }

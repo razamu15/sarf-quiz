@@ -30,9 +30,7 @@ struct QuizPromptPreview: View {
         .background(Midad.ground)
     }
 
-    // FUTURE FIX, one test word-spec maker: QuizPromptWords and HistoryContainer make
-    // the same word spec for the tests. This copy stays apart from theirs because a
-    // preview has no test to fail, so it stops instead.
+    // The tests make their words with their own copy, which fails the test; a preview has no test, so this one stops.
 
     /// A word of a root in the bundled lexicon. A root that isn't there stops the preview.
     ///

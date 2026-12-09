@@ -23,13 +23,6 @@ enum QuizModelRuns {
     /// The bundled lexicon and service, loaded once for every test that walks a pool.
     private static let bundled = Result { (lexicon: try LexiconService.load(), conjugation: try ConjugationService.load()) }
 
-    /// The bundled lexicon, loaded once.
-    ///
-    /// Used by: QuizModelQuestions.wordSpec, for the hand-made questions' words.
-    static func lexicon() throws -> LexiconService {
-        try bundled.get().lexicon
-    }
-
     /// 2026-11-10 09:30 UTC: every date a test run reads.
     static let nineThirty = Date(timeIntervalSince1970: 1_794_303_000)
 

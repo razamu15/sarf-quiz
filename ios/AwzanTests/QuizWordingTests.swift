@@ -17,19 +17,19 @@ struct QuizWordingTests {
     // MARK: The root's letters
 
     @Test func theLettersAreTheRootsThreeInOrder() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("نصر", .i, .chartCell(shape: .madiMalum, slot: .p3ms))
+        let wordSpec = try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: .madiMalum, slot: .p3ms))
         #expect(wordSpec.rootLetters == ["ن", "ص", "ر"])
     }
 
     /// A doubled root keeps both of its last letters as tiles.
     @Test func aDoubledRootKeepsItsRepeatedLetter() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("مدد", .x, .derivedNoun(type: .ismFail))
+        let wordSpec = try LexiconWordSpecs.wordSpec("مدد", .x, .derivedNoun(type: .ismFail))
         #expect(wordSpec.rootLetters == ["م", "د", "د"])
     }
 
     /// A hamzated root's hamza is a tile of its own.
     @Test func aHamzaIsALetterOfItsOwn() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("سءل", .i, .chartCell(shape: .madiMalum, slot: .p3ms))
+        let wordSpec = try LexiconWordSpecs.wordSpec("سءل", .i, .chartCell(shape: .madiMalum, slot: .p3ms))
         #expect(wordSpec.rootLetters == ["س", "ء", "ل"])
     }
 }

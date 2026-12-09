@@ -14,16 +14,16 @@ import SarfQuiz
 enum SampleWords {
     /// كتب in `form`, past active, he. Form I's bāb is au; the others have none.
     static func wrote(_ form: VerbForm) throws -> WordSpec {
-        try HistoryContainer.wordSpec("كتب", form, .chartCell(shape: .madiMalum, slot: .p3ms))
+        try LexiconWordSpecs.wordSpec("كتب", form, .chartCell(shape: .madiMalum, slot: .p3ms))
     }
 
     /// قَالَ: a hollow verb with wāw, Form I, bāb au, past active, he.
     static func said() throws -> WordSpec {
-        try HistoryContainer.wordSpec("قول", .i, .chartCell(shape: .madiMalum, slot: .p3ms))
+        try LexiconWordSpecs.wordSpec("قول", .i, .chartCell(shape: .madiMalum, slot: .p3ms))
     }
 
     /// سَارَ: a hollow verb with yāʾ, Form I, bāb ai, past active, he.
     static func walked() throws -> WordSpec {
-        try HistoryContainer.wordSpec("سير", .i, .chartCell(shape: .madiMalum, slot: .p3ms))
+        try LexiconWordSpecs.wordSpec("سير", .i, .chartCell(shape: .madiMalum, slot: .p3ms))
     }
 }

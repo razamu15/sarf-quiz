@@ -50,7 +50,7 @@ struct SavedVerdictTests {
 
     /// قالَ, past passive: the type saved is the engine's, never the group a student picks.
     @Test func theVerbTypeSavedIsTheGranularOne() throws {
-        let spec = try HistoryContainer.wordSpec(
+        let spec = try LexiconWordSpecs.wordSpec(
             "قول", .i, .chartCell(shape: try #require(ChartShape(tense: .madi, voice: .majhul, mood: nil)), slot: .p3ms))
         let verdict = SavedVerdict(wordSpec: spec, quizType: .identify, judgementCategory: .voice,
                                    isCorrect: true, answeredAt: HistoryContainer.answeredAt)

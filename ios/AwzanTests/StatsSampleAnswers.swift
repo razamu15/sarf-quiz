@@ -15,7 +15,7 @@ import Testing
 enum StatsSampleAnswers {
     /// اِنْفَتَحَ: فتح, Form VII, past active, he.
     static func openedVII() throws -> WordSpec {
-        try HistoryContainer.wordSpec("فتح", .vii, .chartCell(shape: .madiMalum, slot: .p3ms))
+        try LexiconWordSpecs.wordSpec("فتح", .vii, .chartCell(shape: .madiMalum, slot: .p3ms))
     }
 
     /// The card answered with `picked`.

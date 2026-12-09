@@ -15,7 +15,7 @@ struct QuizSpecPromptTests {
 
     /// The design's sample, with the glossary's مَعْرُوف for the voice.
     @Test func theRootTheQuotedGlossTheLabelAndTheFacts() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("ظهر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3ms))
+        let wordSpec = try LexiconWordSpecs.wordSpec("ظهر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3ms))
         #expect(QuizSpecPrompt.content(gloss: "to appear", wordSpec: wordSpec) == .spec(
             radicals: ["ظ", "ه", "ر"],
             gloss: "“to appear”",
@@ -31,7 +31,7 @@ struct QuizSpecPromptTests {
 
     /// The facts are the word spec's own form and cell, not a fixed one.
     @Test func theFactsAreTheWordSpecsFormAndCell() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("كتب", .x, .chartCell(shape: .madiMalum, slot: .p1p))
+        let wordSpec = try LexiconWordSpecs.wordSpec("كتب", .x, .chartCell(shape: .madiMalum, slot: .p1p))
         let content = QuizSpecPrompt.content(gloss: "to ask (someone) to write", wordSpec: wordSpec)
         guard case .spec(_, _, _, let facts) = content
         else { Issue.record("not a spec card"); return }

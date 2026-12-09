@@ -20,14 +20,6 @@ private let nineThirty = Date(timeIntervalSince1970: 1_793_827_800)
 /// ResultsStreakTests, ResultsSaidTests.
 @MainActor
 enum ResultsAnswers {
-    /// A word of a root in the bundled lexicon, or the test fails.
-    ///
-    /// Used by: the questions below.
-    static func wordSpec(_ rootKey: String, _ form: VerbForm, _ position: WordPosition) throws -> WordSpec {
-        let root = try #require(try LexiconService.load().root(forKey: rootKey), "\(rootKey) is not in the lexicon")
-        return WordSpec(root: root, form: form, position: position)
-    }
-
     /// An option with no word of its own: a chip, a noun type or a form.
     ///
     /// Used by: the questions below, ResultsMissTests.
@@ -49,14 +41,14 @@ enum ResultsAnswers {
     /// Used by: meaningCard(governed:), ResultsMissTests.
     static func yansuru(_ mood: Mood) throws -> WordSpec {
         let shape = try #require(ChartShape(tense: .mudari, voice: .malum, mood: mood))
-        return try wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms))
+        return try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms))
     }
 
     /// One derived noun of اِسْتَخْرَجَ.
     ///
     /// Used by: pickTheDoerNounCard().
     static func istakhraja(_ type: DerivedNounType) throws -> WordSpec {
-        try wordSpec("خرج", .x, .derivedNoun(type: type))
+        try LexiconWordSpecs.wordSpec("خرج", .x, .derivedNoun(type: type))
     }
 
     // MARK: Questions
@@ -74,7 +66,7 @@ enum ResultsAnswers {
         let doerChips = offeredSlots + PronounSlot.allCases.filter { rightSlots.contains($0) && !offeredSlots.contains($0) }
         return Question(
             category: .parse,
-            wordSpec: try wordSpec("نصر", form, .chartCell(shape: shape, slot: slot)),
+            wordSpec: try LexiconWordSpecs.wordSpec("نصر", form, .chartCell(shape: shape, slot: slot)),
             prompt: .word(text: text, gloss: "to help"),
             response: .parse(rows: [
                 AxisRow(axis: .tense, selectionRule: .one, options: Tense.allCases.map {
@@ -103,7 +95,7 @@ enum ResultsAnswers {
     static func whichNounCard(readings: [String] = ["extracted"]) throws -> Question {
         Question(
             category: .derivedKind,
-            wordSpec: try wordSpec("خرج", .x, .derivedNoun(type: .ismMaful)),
+            wordSpec: try LexiconWordSpecs.wordSpec("خرج", .x, .derivedNoun(type: .ismMaful)),
             prompt: .derivedWord(text: "مُسْتَخْرَج", gloss: "to extract"),
             response: .choice(selectionRule: .one, options: [
                 chip(.derivedNounType(.ismFail), false), chip(.derivedNounType(.ismMaful), true),
@@ -119,7 +111,7 @@ enum ResultsAnswers {
     static func pickTheDoerNounCard() throws -> Question {
         Question(
             category: .derivedPick,
-            wordSpec: try wordSpec("خرج", .x, .derivedNoun(type: .ismFail)),
+            wordSpec: try LexiconWordSpecs.wordSpec("خرج", .x, .derivedNoun(type: .ismFail)),
             prompt: .derivedRequest(verb: "اِسْتَخْرَجَ", gloss: "to extract"),
             response: .choice(selectionRule: .one, options: [
                 wordOption("مُسْتَخْرَج", false, madeFrom: try istakhraja(.ismMaful)),
@@ -136,7 +128,7 @@ enum ResultsAnswers {
     static func whichFormCard() throws -> Question {
         Question(
             category: .derivedForm,
-            wordSpec: try wordSpec("خرج", .x, .derivedNoun(type: .ismMaful)),
+            wordSpec: try LexiconWordSpecs.wordSpec("خرج", .x, .derivedNoun(type: .ismMaful)),
             prompt: .derivedWord(text: "مُسْتَخْرَج", gloss: "to extract"),
             response: .choice(selectionRule: .one, options: [
                 chip(.form(.iv), false), chip(.form(.x), true), chip(.form(.i), false),
@@ -159,7 +151,7 @@ enum ResultsAnswers {
         let options = governed ? [lam, lan, bare] : [bare, lan, lam]
         return Question(
             category: .fromMeaning,
-            wordSpec: try wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms)),
+            wordSpec: try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms)),
             prompt: .meaning(reading: reading),
             response: .choice(selectionRule: .one, options: options),
             feedback: Feedback(readings: [reading], word: "نَصَرَ", citation: "نَصَرَ يَنْصُرُ", facts: [.formI], notes: []))
@@ -172,7 +164,7 @@ enum ResultsAnswers {
         let shape = try #require(ChartShape(tense: .mudari, voice: .malum, mood: .nasb))
         return Question(
             category: .produce,
-            wordSpec: try wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms)),
+            wordSpec: try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms)),
             prompt: .spec(gloss: "to help"),
             response: .typed(acceptedWord: "يَنْصُرَ"),
             feedback: Feedback(readings: ["he will not help"], word: "يَنْصُرَ", citation: "نَصَرَ يَنْصُرُ",

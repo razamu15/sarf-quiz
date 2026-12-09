@@ -36,7 +36,7 @@ struct QuizPromptSectionTests {
     }
 
     @Test func aWordPromptDrawsTheWordCard() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
+        let wordSpec = try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
         for size in PromptCardSize.allCases {
             let section = QuizPromptSection(
                 prompt: .word(text: "تَنْصُرُ", gloss: "to help"), wordSpec: wordSpec, size: size)
@@ -45,7 +45,7 @@ struct QuizPromptSectionTests {
     }
 
     @Test func aSpecPromptDrawsTheSpecCard() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("ظهر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3ms))
+        let wordSpec = try LexiconWordSpecs.wordSpec("ظهر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3ms))
         let facts = [
             PromptFact("Form", english: "I", arabic: nil),
             PromptFact("Tense", english: "present", arabic: "مُضَارِع"),
@@ -63,7 +63,7 @@ struct QuizPromptSectionTests {
 
     @Test func aMeaningPromptDrawsTheMeaningCard() throws {
         let jazm = try #require(ChartShape(tense: .mudari, voice: .malum, mood: .jazm))
-        let wordSpec = try QuizPromptWords.wordSpec("علم", .ii, .chartCell(shape: jazm, slot: .p3md))
+        let wordSpec = try LexiconWordSpecs.wordSpec("علم", .ii, .chartCell(shape: jazm, slot: .p3md))
         for size in PromptCardSize.allCases {
             let section = QuizPromptSection(
                 prompt: .meaning(reading: "they two (m) did not teach"), wordSpec: wordSpec, size: size)
@@ -73,7 +73,7 @@ struct QuizPromptSectionTests {
     }
 
     @Test func aDerivedRequestPromptDrawsTheDerivedRequestCard() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("مدد", .x, .derivedNoun(type: .ismFail))
+        let wordSpec = try LexiconWordSpecs.wordSpec("مدد", .x, .derivedNoun(type: .ismFail))
         let pills = [PromptPill("Form X", arabic: nil), PromptPill("doer noun", arabic: "اسْم فَاعِل")]
         for size in PromptCardSize.allCases {
             let section = QuizPromptSection(
@@ -86,7 +86,7 @@ struct QuizPromptSectionTests {
     }
 
     @Test func aDerivedWordPromptDrawsTheDerivedWordCard() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("ظلل", .x, .derivedNoun(type: .masdar))
+        let wordSpec = try LexiconWordSpecs.wordSpec("ظلل", .x, .derivedNoun(type: .masdar))
         for size in PromptCardSize.allCases {
             let section = QuizPromptSection(
                 prompt: .derivedWord(text: "اِسْتِظْلَال", gloss: "to seek shade"), wordSpec: wordSpec, size: size)
@@ -96,8 +96,8 @@ struct QuizPromptSectionTests {
 
     /// The two look-alike cards each come from their own kind's view.
     @Test func aWordAndADerivedWordAreDrawnByTheirOwnViews() throws {
-        let cell = try QuizPromptWords.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
-        let noun = try QuizPromptWords.wordSpec("ظلل", .x, .derivedNoun(type: .masdar))
+        let cell = try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
+        let noun = try LexiconWordSpecs.wordSpec("ظلل", .x, .derivedNoun(type: .masdar))
         let word = QuizPromptSection(prompt: .word(text: "تَنْصُرُ", gloss: "to help"), wordSpec: cell, size: .full)
         let derivedWord = QuizPromptSection(
             prompt: .derivedWord(text: "اِسْتِظْلَال", gloss: "to seek shade"), wordSpec: noun, size: .full)
@@ -109,7 +109,7 @@ struct QuizPromptSectionTests {
 
     /// The comparison sees a one-word change, so a match above means something.
     @Test func aDifferentGlossIsADifferentCard() throws {
-        let wordSpec = try QuizPromptWords.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
+        let wordSpec = try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3fs))
         let section = QuizPromptSection(
             prompt: .word(text: "تَنْصُرُ", gloss: "to help"), wordSpec: wordSpec, size: .full)
         #expect(try !drawsTheCard(section, .word(text: "تَنْصُرُ", gloss: "“to aid”")))

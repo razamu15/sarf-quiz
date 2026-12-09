@@ -103,7 +103,7 @@ enum SampleAnswers {
         let shape = try #require(ChartShape(tense: .mudari, voice: .malum, mood: .nasb))
         let question = Question(
             category: .produce,
-            wordSpec: try HistoryContainer.wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms)),
+            wordSpec: try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: shape, slot: .p3ms)),
             prompt: .spec(gloss: "to help"),
             response: .typed(acceptedWord: "يَنْصُرَ"),
             feedback: Feedback(readings: ["he will not help"], word: "يَنْصُرَ", citation: "نَصَرَ يَنْصُرُ",
