@@ -11,8 +11,9 @@ import Testing
 struct HistoryQuestionModelTests {
     private let at = HistoryContainer.answeredAt
 
-    private func model(of answer: Answer) throws -> HistoryQuestionModel {
-        HistoryQuestionModel(HistoryQuestion(position: 3, answer: answer), fullTables: try HistoryRig.fullTables())
+    private func model(of answer: Answer, doerRowName: DoerRowName = .pronoun) throws -> HistoryQuestionModel {
+        HistoryQuestionModel(HistoryQuestion(position: 3, answer: answer), fullTables: try HistoryRig.fullTables(),
+                             doerRowName: doerRowName)
     }
 
     /// A parse card's rows, as the quiz draws them once checked.
@@ -30,7 +31,7 @@ struct HistoryQuestionModelTests {
         let answer = try SampleAnswers.parseAnswer(wrong: [.doer], at: at)
         let model = try model(of: answer)
         let rows = parseRows(of: model)
-        #expect(rows.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be"])
+        #expect(rows.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Pronoun"])
         #expect(rows.map(\.isCorrect) == [true, true, true, true, false])
         #expect(rows.map(\.level) == [.top, .top, .under, .top, .top])
         #expect(rows.map { $0.chips.map(\.key) } == [
@@ -49,7 +50,7 @@ struct HistoryQuestionModelTests {
         ])
         #expect(model.verdict == .cross)
         #expect(model.verdictWord == QuizCopy.notQuite)
-        #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 4, missedLabels: ["Who the doer can be"]))
+        #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 4, missedLabels: ["Pronoun"]))
         #expect(model.readings == ["“she helps / will help”", "“you (m) help / will help”"])
         #expect(model.typedMiss == nil)
         #expect(model.ask == QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint,
@@ -62,8 +63,18 @@ struct HistoryQuestionModelTests {
     @Test func theTipsAreTheSheets() throws {
         let answer = try SampleAnswers.parseAnswer(wrong: [.tense, .doer], at: at)
         let model = try model(of: answer)
-        #expect(model.tips == QuizModel.answerSheetTips(for: answer))
-        #expect(model.tips.map(\.rowName) == ["Tense", "Who the doer can be"])
+        #expect(model.tips == QuizModel.answerSheetTips(for: answer, doerRowName: .pronoun))
+        #expect(model.tips.map(\.rowName) == ["Tense", "Pronoun"])
+    }
+
+    /// The word on the doer's row is the one the screen was opened with: the row, the verdict
+    /// line and the tip all say Subject, and nothing of it is saved with the answer.
+    @Test func theDoerRowTakesTheWordItWasOpenedWith() throws {
+        let answer = try SampleAnswers.parseAnswer(wrong: [.tense, .doer], at: at)
+        let model = try model(of: answer, doerRowName: .subject)
+        #expect(parseRows(of: model).map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Subject"])
+        #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 3, missedLabels: ["Tense", "Subject"]))
+        #expect(model.tips.map(\.rowName) == ["Tense", "Subject"])
     }
 
     /// The same card with its doer asked as Gender, Person and Number: each of the
@@ -142,7 +153,7 @@ struct HistoryQuestionModelTests {
             Issue.record("تَنْصُرُ sits in a chart this version draws")
             return
         }
-        #expect(chart == ResultsModel.Miss(answer).chart)
+        #expect(chart == ResultsModel.Miss(answer, doerRowName: .pronoun).chart)
         let peek = try HistoryRig.fullTables().peek(chart)
         #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["هِيَ", "أَنْتَ"])
     }

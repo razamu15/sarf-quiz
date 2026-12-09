@@ -7,7 +7,7 @@ import SwiftUI
 /// live kind; the Not asked row gives each retired kind with what it always is.
 ///
 ///     This setup asks                          ≈ 1,400 words
-///     ASKED       ✓ Form   ✓ Tense   ✓ Who the doer can be
+///     ASKED       ✓ Form   ✓ Tense   ✓ Pronoun
 ///     NOT ASKED   Iʿrāb · muḍāriʿ always marfūʿ   Voice · always maʿrūf
 ///
 /// It takes words only, so the gallery can draw it from made-up ones.

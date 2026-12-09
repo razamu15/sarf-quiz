@@ -7,7 +7,7 @@ extension QuizModel {
     /// The sheet that docks at the bottom once the question on screen is
     /// checked. Nil before Check.
     ///
-    ///     تَنْصُرُ, the doer row missed    ✕ Not quite · Four rows right · **Who the doer can be** missed.
+    ///     تَنْصُرُ, the doer row missed    ✕ Not quite · Four rows right · **Pronoun** missed.
     ///                                    short: ⌃ Drag up to see why
     ///                                    two readings · Full table · the doer row's tip · Continue
     ///
@@ -17,13 +17,13 @@ extension QuizModel {
         let question = answer.question
         return AnswerSheetContent(
             isCorrect: answer.isCorrect,
-            verdictNote: Self.rowsMissed(in: answer),
+            verdictNote: Self.rowsMissed(in: answer, doerRowName: doerRowName),
             openLine: answer.isCorrect ? nil : QuizCopy.dragUpToSeeWhy,
             readings: question.feedback.readings.map(QuizCopy.quotedReading),
             fullTable: Self.fullTableChart(of: question),
             typedMiss: Self.typedMiss(in: answer),
             facts: Self.answerSheetFacts(of: question.feedback),
-            tips: Self.answerSheetTips(for: answer),
+            tips: Self.answerSheetTips(for: answer, doerRowName: doerRowName),
             continueStep: run.hasNext ? .nextQuestion : .seeResults)
     }
 
@@ -31,47 +31,48 @@ extension QuizModel {
     /// right, and which were missed. Nil on a right card and on any other kind of
     /// question, which has one verdict and nothing more to say.
     ///
-    ///     the doer row wrong   Four rows right · **Who the doer can be** missed.
+    ///     the doer row wrong   Four rows right · **Pronoun** missed.
     ///
     /// Used by: answerSheet; History's question screen, for a saved answer's note.
-    static func rowsMissed(in answer: Answer) -> [AnswerSheetNotePart]? {
+    static func rowsMissed(in answer: Answer, doerRowName: DoerRowName) -> [AnswerSheetNotePart]? {
         guard !answer.isCorrect, case .parse(let judgements) = answer.given else { return nil }
         return QuizCopy.rowsMissed(rightCount: judgements.count(where: \.isCorrect),
-                                   missedLabels: judgements.filter { !$0.isCorrect }.map(\.axis.label))
+                                   missedLabels: judgements.filter { !$0.isCorrect }.map { $0.axis.label(doerRowName: doerRowName) })
     }
 
     /// Each missed row's tip, in card order: under the row's name on a parse card,
     /// with no name on any other kind of question. A missed row whose cell says none
     /// gets no tip. None for a right answer.
     ///
-    ///     يَكْتُبُوا, marfūʿ, majhūl and هُمَا picked   Iʿrāb · …, Voice · …, Who the doer can be · …
+    ///     يَكْتُبُوا, marfūʿ, majhūl and هُمَا picked   Iʿrāb · …, Voice · …, Pronoun · …
     ///     يَنْصُرُ typed for يَنْصُرَ                    (no name) · …
     ///
     /// Used by: answerSheet; History's question screen, so a saved answer shows the
     /// tips its sheet showed.
-    static func answerSheetTips(for answer: Answer) -> [AnswerSheetTip] {
+    static func answerSheetTips(for answer: Answer, doerRowName: DoerRowName) -> [AnswerSheetTip] {
         Tip.forEachMissedRow(of: answer).map { missedRow in
-            AnswerSheetTip(rowName: tipRowName(of: missedRow.category), line: QuizCopy.tipLine(missedRow.tip))
+            AnswerSheetTip(rowName: tipRowName(of: missedRow.category, doerRowName: doerRowName),
+                           line: QuizCopy.tipLine(missedRow.tip))
         }
     }
 
     /// The name a tip is shown under: a parse row's label, the one the card and
     /// rowsMissed(in:) give it. Nil for a question with one verdict, which has no rows.
     ///
-    ///     doer          Who the doer can be
+    ///     doer          Pronoun
     ///     produce       nil
     ///
     /// Used by: answerSheetTips(for:).
-    private static func tipRowName(of category: JudgementCategory) -> String? {
+    private static func tipRowName(of category: JudgementCategory, doerRowName: DoerRowName) -> String? {
         switch category {
-        case .form:        return ParseAxis.form.label
-        case .tense:       return ParseAxis.tense.label
-        case .mood:        return ParseAxis.mood.label
-        case .voice:       return ParseAxis.voice.label
-        case .doer:        return ParseAxis.doer.label
-        case .gender:      return ParseAxis.gender.label
-        case .person:      return ParseAxis.person.label
-        case .number:      return ParseAxis.number.label
+        case .form:        return ParseAxis.form.label(doerRowName: doerRowName)
+        case .tense:       return ParseAxis.tense.label(doerRowName: doerRowName)
+        case .mood:        return ParseAxis.mood.label(doerRowName: doerRowName)
+        case .voice:       return ParseAxis.voice.label(doerRowName: doerRowName)
+        case .doer:        return ParseAxis.doer.label(doerRowName: doerRowName)
+        case .gender:      return ParseAxis.gender.label(doerRowName: doerRowName)
+        case .person:      return ParseAxis.person.label(doerRowName: doerRowName)
+        case .number:      return ParseAxis.number.label(doerRowName: doerRowName)
         case .derivedPick, .derivedKind, .derivedForm, .produce, .fromMeaning: return nil
         }
     }

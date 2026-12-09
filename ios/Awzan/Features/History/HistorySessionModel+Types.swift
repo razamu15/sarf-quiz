@@ -102,7 +102,7 @@ extension HistorySessionModel {
     /// One question of the session, in the order asked: one this version reads,
     /// or one it can't, which keeps its place.
     ///
-    ///     readable    تَنْصُرُ ✕  Who the doer can be — you said she; it is she and you (m).
+    ///     readable    تَنْصُرُ ✕  Pronoun — you said she; it is she and you (m).
     ///     unreadable  An answer this version can't show · 21:31
     ///
     /// Used by: HistorySessionModel.questions, HistoryQuestionListSection.
@@ -135,6 +135,9 @@ extension HistorySessionModel {
         let verdict: VerdictMark
         /// What a wrong answer gave beside what was right; nil for a right one.
         let said: WhatWasSaid?
+        /// The sentences saying it, worded with the word on the doer's row as the setting said
+        /// when the session opened; empty for a right answer and a typed miss.
+        let saidSentences: [[SaidPhrase]]
         /// A right answer's readings, quoted; nil for a miss, and for a word with none.
         let readingLine: String?
     }

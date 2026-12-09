@@ -26,6 +26,6 @@ extension QuizModel {
     ///
     /// Used by: the Quiz screen, under the bar.
     var droppedRows: [DroppedRow] {
-        ParseAxis.allCases.filter { run.droppedForSession.contains($0) }.map { DroppedRow(axis: $0) }
+        ParseAxis.allCases.filter { run.droppedForSession.contains($0) }.map { DroppedRow(axis: $0, doerRowName: doerRowName) }
     }
 }

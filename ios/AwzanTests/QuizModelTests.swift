@@ -18,7 +18,7 @@ private let everyCategory = QuestionCategory.allCases
 /// Used by: the tests below.
 @MainActor
 private func modelAsking(_ category: QuestionCategory) throws -> QuizModel {
-    QuizModel(run: try QuizModelRuns.asking([try QuizModelRuns.question(category)]))
+    QuizModel(run: try QuizModelRuns.asking([try QuizModelRuns.question(category)]), doerRowName: .pronoun)
 }
 
 /// Every option's or chip's state, in the order shown, with its key and whether it is right.
@@ -187,7 +187,7 @@ struct QuizModelTests {
         let missedRowTips = Tip.forEachMissedRow(of: answer)
         #expect(sheet.tips.map(\.line) == missedRowTips.map { QuizCopy.tipLine($0.tip) })
         switch answer.question.response {
-        case .parse:          #expect(sheet.tips.map(\.rowName) == missedRowTips.map { $0.category.label })
+        case .parse:          #expect(sheet.tips.map(\.rowName) == missedRowTips.map { $0.category.label(doerRowName: .pronoun) })
         case .choice, .typed: #expect(sheet.tips.allSatisfy { $0.rowName == nil })
         }
         switch (answer.question.response, answer.given) {
@@ -223,7 +223,7 @@ struct QuizModelTests {
             #expect(shownRows.first?.verdict == .cross)
             #expect(model.firstMissedAxis == firstRow.axis)
             #expect(sheet.verdictNote == QuizCopy.rowsMissed(rightCount: rows.count - 1,
-                                                              missedLabels: [firstRow.axis.label]))
+                                                              missedLabels: [firstRow.axis.label(doerRowName: .pronoun)]))
             // The first wrong chip was picked alone: it is wrong and the right one missed.
             let firstChips = try #require(shownRows.first?.chips)
             #expect(firstChips.filter { $0.state == .wrong }.count == 1)
@@ -238,7 +238,7 @@ struct QuizModelTests {
 
     /// Continue reads Continue while another question follows, and advancing puts it on screen blank and full size.
     @Test func continueGoesToTheNextQuestionBlank() throws {
-        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)))
+        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)), doerRowName: .pronoun)
         QuizModelAnswers.right(model)
         let sheet = try #require(model.answerSheet)
         #expect(sheet.continueStep == .nextQuestion)
@@ -259,7 +259,7 @@ struct QuizModelTests {
     /// verdict, a missed row, a typed miss, a tip or a chart left over from the question before would show.
     @Test(arguments: QuizType.allCases)
     func eachQuestionShowsItsOwnCard(quizType: QuizType) throws {
-        let model = QuizModel(run: try QuizModelRuns.drawn(quizType, length: .fixed(5)))
+        let model = QuizModel(run: try QuizModelRuns.drawn(quizType, length: .fixed(5)), doerRowName: .pronoun)
         let questions = model.run.questions
         // More than one word is asked, so a card stuck on one of them would show.
         #expect(Set(questions.map(\.wordSpec)).count > 1)
@@ -306,7 +306,7 @@ struct QuizModelTests {
 
     /// The model reads the run each time: a view that read Check is told when a chip is tapped.
     @Test func aViewThatReadCheckIsToldWhenAChipIsTapped() throws {
-        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)))
+        let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)), doerRowName: .pronoun)
         guard case .parse(let rows) = model.run.currentQuestion.response, let row = rows.first,
               let key = row.correctKeys.first else {
             Issue.record("not a parse card")

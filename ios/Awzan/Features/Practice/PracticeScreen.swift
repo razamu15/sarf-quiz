@@ -19,7 +19,7 @@ import UIKit
 ///     Which verbs               Sound · Forms I, II, X               ⌄
 ///     Which charts              māḍī · muḍāriʿ · maʿrūf · marfūʿ     ⌄
 ///     ┊ This setup asks                     ≈ 1,400 words ┊   (setting on)
-///     ┊ ASKED  ✓ Form ✓ Tense ✓ Who the doer can be        ┊
+///     ┊ ASKED  ✓ Form ✓ Tense ✓ Pronoun        ┊
 ///     ┊ NOT ASKED  Iʿrāb · muḍāriʿ always marfūʿ …        ┊
 ///     ─ ─ ─ ─ ─ fade, floating ─ ─ ─ ─ ─
 ///     ( 5 | 15 | ∞ )  (          Start          )
@@ -31,6 +31,9 @@ struct PracticeScreen: View {
     /// change on More shows here with no relaunch. On, the "This setup asks" block
     /// follows the cards.
     let showsWhatASetupAsks: @MainActor () -> Bool
+    /// The word on the doer's row, read each time the screen draws, so a change on the
+    /// debug page shows here with no relaunch. The "This setup asks" block names the row with it.
+    let doerRowName: @MainActor () -> DoerRowName
     /// Puts the quiz cover up on a run drawn from the pool, and says what came of
     /// it: the app model's openQuiz.
     let openQuiz: @MainActor (WordPool, SessionKind) -> QuizOpening
@@ -63,7 +66,7 @@ struct PracticeScreen: View {
                 }
                 // Shown only while More's "Show what a setup asks" is on; off, no count shows.
                 if showsWhatASetupAsks() {
-                    PracticeSetupAsksSection(model: model)
+                    PracticeSetupAsksSection(model: model, doerRowName: doerRowName())
                 }
             }
             .padding(.horizontal, Midad.space4)
@@ -116,7 +119,7 @@ struct PracticeScreen: View {
 
 #if DEBUG
 #Preview("PracticeScreen · first open, Paper") {
-    PracticeScreen(model: .preview(), showsWhatASetupAsks: { false }, openQuiz: { _, _ in .gaveNoQuestion })
+    PracticeScreen(model: .preview(), showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
 }
 
 #Preview("PracticeScreen · the amr alone, Night") {
@@ -124,18 +127,18 @@ struct PracticeScreen: View {
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
         draft.toggle(Tense.amr)
-    }, showsWhatASetupAsks: { false }, openQuiz: { _, _ in .gaveNoQuestion })
+    }, showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
     .preferredColorScheme(.dark)
 }
 
 #Preview("PracticeScreen · what the setup asks, Paper") {
-    PracticeScreen(model: .preview(), showsWhatASetupAsks: { true }, openQuiz: { _, _ in .gaveNoQuestion })
+    PracticeScreen(model: .preview(), showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
 }
 
 #Preview("PracticeScreen · nothing in scope, Paper") {
     PracticeScreen(model: .preview { draft, _ in
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
-    }, showsWhatASetupAsks: { false }, openQuiz: { _, _ in .gaveNoQuestion })
+    }, showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
 }
 #endif

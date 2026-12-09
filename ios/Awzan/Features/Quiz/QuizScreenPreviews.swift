@@ -17,7 +17,8 @@ import SwiftUI
     let run = QuizRun.start(drawingFrom: pool, as: .custom, recorder: NoHistoryRecorder(),
                             random: SystemRandomNumberGenerator(), now: Date.init)!
     return QuizScreen(run: run, finish: {}, quit: {}, lexicon: lexicon, conjugation: conjugation,
-                      fullTableLabelling: Settings().fullTableLabelling, showsWhyButtons: true, guide: nil)
+                      fullTableLabelling: Settings().fullTableLabelling, doerRowName: .pronoun,
+                      showsWhyButtons: true, guide: nil)
 }
 
 #Preview("QuizScreen · Break down the word") { previewScreen(.identify) }

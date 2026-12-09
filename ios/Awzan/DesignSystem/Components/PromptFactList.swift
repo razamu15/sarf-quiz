@@ -8,7 +8,7 @@ import SwiftUI
 ///
 ///     Form    I
 ///     Tense   present  مُضَارِع
-///     Doer    he  هُوَ
+///     Pronoun he  هُوَ
 ///
 /// Used by: PromptCard, for its `spec` layout; PromptFactListTests.
 struct PromptFactList: View {

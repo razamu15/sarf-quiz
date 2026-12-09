@@ -10,7 +10,7 @@
 /// which words it for the quiz's sheet and History's question screen; AnswerSheetTests.
 public struct AnswerSheetTip: Equatable, Sendable {
     /// The missed row's name, as the card and the line under the verdict name it:
-    /// `Who the doer can be`. Nil on a question with one verdict, which has no rows.
+    /// `Pronoun`. Nil on a question with one verdict, which has no rows.
     public let rowName: String?
     /// The rule, then its Arabic example.
     public let line: TipLine

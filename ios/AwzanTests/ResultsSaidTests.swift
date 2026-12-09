@@ -10,7 +10,7 @@ import Testing
 struct ResultsSaidTests {
     /// The one miss of a run made of `answer`.
     private func miss(of answer: Answer, quizType: QuizType) throws -> ResultsModel.Miss {
-        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: [answer], quizType: quizType),
+        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: [answer], quizType: quizType), doerRowName: .pronoun,
                                  readDayStreak: { 0 })
         return try #require(model.misses.first)
     }
@@ -50,11 +50,11 @@ struct ResultsSaidTests {
     @Test func aParseMissSaysEachRowMissed() throws {
         let doerOnly = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
         #expect(written(try miss(of: doerOnly, quizType: .identify).saidSentences)
-                == ["Who the doer can be — you said *she*; it is *she* and *you (m)*."])
+                == ["Pronoun — you said *she*; it is *she* and *you (m)*."])
         let both = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.tense, .doer])
         #expect(written(try miss(of: both, quizType: .identify).saidSentences)
                 == ["Tense — you said *past (māḍī)*; it is *present (muḍāriʿ)*.",
-                    "Who the doer can be — you said *she*; it is *she* and *you (m)*."])
+                    "Pronoun — you said *she*; it is *she* and *you (m)*."])
     }
 
     /// A typed miss has no sentence: its card shows the word as written.

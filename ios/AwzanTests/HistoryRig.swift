@@ -73,6 +73,7 @@ struct HistoryRig {
 
     /// A session model over the browser, its quiz door the rig's.
     func sessionModel(_ sessionID: PersistentIdentifier,
+                      doerRowName: DoerRowName = .pronoun,
                       readAnswers: (@MainActor (Int, Int) throws -> [SavedAnswerReading])? = nil) -> HistorySessionModel {
         let browser = browser
         let playableTypes = playableTypes
@@ -86,7 +87,7 @@ struct HistoryRig {
             readAnswers: readAnswers ?? { try browser.sessionAnswers(sessionID, offset: $0, limit: $1) },
             walk: { plan in WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation) },
             openQuiz: { door.open($0, $1) },
-            fullTables: fullTables, calendar: calendar, now: { now })
+            fullTables: fullTables, doerRowName: doerRowName, calendar: calendar, now: { now })
     }
 }
 

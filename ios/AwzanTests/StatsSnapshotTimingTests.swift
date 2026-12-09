@@ -98,7 +98,8 @@ struct StatsSnapshotTimingTests {
         }
 
         started = ContinuousClock.now
-        _ = (figures.overviewTiles, figures.mistakeCards, figures.mapRows, figures.pronounRows)
+        _ = (figures.overviewTiles, figures.mistakeCards(doerRowName: .pronoun),
+              figures.mapRows(doerRowName: .pronoun), figures.pronounRows)
         print("AWZAN_TIMING every section's words, on the main actor: "
               + "\(milliseconds(ContinuousClock.now - started)) ms")
 
@@ -106,7 +107,7 @@ struct StatsSnapshotTimingTests {
             readHistory: { readAt in try await StatsSnapshot.read(from: container, calendar: calendar, readAt: readAt) },
             weakSpotsReset: WeakSpotsReset(store: WeakSpotsResetStoreInMemory()), lexicon: lexicon,
             conjugation: conjugation, playableTypes: { [.salim] }, openWeakSpotDrill: { _, _ in .opened },
-            quizIsShowing: { false }, now: { now })
+            quizIsShowing: { false }, doerRowName: { .pronoun }, now: { now })
         let ticks = MainActorTicks()
         let ticker = Task { @MainActor in
             var last = ContinuousClock.now

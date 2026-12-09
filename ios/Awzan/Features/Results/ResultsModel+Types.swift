@@ -23,6 +23,17 @@ extension ResultsModel {
 
         let whatWasSaid: WhatWasSaid
 
+        /// The sentences saying what was given beside what was right, as WhatWasSaid words
+        /// them for Results and History alike: one for a choice question, one per row missed
+        /// on a parse card, none for a typed answer. The doer's row is named with the word
+        /// the setting gave when Results was made.
+        ///
+        ///     choice   You said ism fāʿil — it is ism mafʿūl.
+        ///     parse    Pronoun — you said she; it is she and you (m).
+        ///
+        /// Used by: ResultsMissCard.
+        let saidSentences: [[SaidPhrase]]
+
         /// The first tip the answer sheet showed under this answer. Nil when no
         /// tip fits.
         let tip: Tip?

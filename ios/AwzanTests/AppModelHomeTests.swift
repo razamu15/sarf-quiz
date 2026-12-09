@@ -52,7 +52,7 @@ final class AppModelHomeTests {
         #expect(cover.run.sessionKind == .preset(.mutall))
         #expect(cover.run.plan == DrillPreset.mutall.plan(playableTypes: app.playableTypes))
 
-        let quiz = QuizModel(run: cover.run)
+        let quiz = QuizModel(run: cover.run, doerRowName: .pronoun)
         guard case .parse(let rows) = quiz.answerArea else { Issue.record("not a parse card"); return }
         for row in rows {
             quiz.tapChip(try #require(row.chips.first).key, in: row.axis)

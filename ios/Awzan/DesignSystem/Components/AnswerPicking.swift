@@ -10,7 +10,7 @@ import SwiftUI
 /// SelectionRule onto it, because a component takes no SarfQuiz type.
 ///
 ///     one    Tense                  a tap picks, no box
-///     many   Who the doer can be    ☐ he هُوَ   ☑ she هِيَ   and Check
+///     many   Pronoun    ☐ he هُوَ   ☑ she هِيَ   and Check
 ///
 /// Used by: Chip's answer role and AnswerOptionButton, which draw the tick box and
 /// tell VoiceOver from it; QuizModel.AnswerArea.choice and ShownParseRow,

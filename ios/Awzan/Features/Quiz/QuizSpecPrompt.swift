@@ -13,7 +13,7 @@ import SwiftUI
 ///     Tense   present  مُضَارِع
 ///     Voice   maʿrūf   مَعْرُوف
 ///     Iʿrāb   marfūʿ   مَرْفُوع
-///     Doer    he       هُوَ
+///     Pronoun he       هُوَ
 ///
 /// Used by: QuizPromptSection, for a `spec` prompt.
 struct QuizSpecPrompt: View {
@@ -21,9 +21,11 @@ struct QuizSpecPrompt: View {
     /// The word to write: the card describes its root, form and chart cell.
     let wordSpec: WordSpec
     let size: PromptCardSize
+    /// The word on the doer's row, which names the card's last fact.
+    let doerRowName: DoerRowName
 
     var body: some View {
-        PromptCard(Self.content(gloss: gloss, wordSpec: wordSpec), size: size)
+        PromptCard(Self.content(gloss: gloss, wordSpec: wordSpec, doerRowName: doerRowName), size: size)
     }
 
     // CHOICE: a word spec that is not a chart cell stops the app, as Question.ask does
@@ -33,7 +35,7 @@ struct QuizSpecPrompt: View {
     /// the facts.
     ///
     /// Used by: body, and QuizSpecPromptTests.
-    static func content(gloss: String, wordSpec: WordSpec) -> PromptCardContent {
+    static func content(gloss: String, wordSpec: WordSpec, doerRowName: DoerRowName) -> PromptCardContent {
         guard case .chartCell(let shape, let slot) = wordSpec.position else {
             preconditionFailure("a write-the-word question is about a chart cell")
         }
@@ -41,7 +43,7 @@ struct QuizSpecPrompt: View {
             radicals: wordSpec.rootLetters,
             gloss: gloss.quotedOnPromptCard,
             factsLabel: QuizCopy.specFactsLabel,
-            facts: facts(form: wordSpec.form, shape: shape, slot: slot))
+            facts: facts(form: wordSpec.form, shape: shape, slot: slot, doerRowName: doerRowName))
     }
 
     // CHOICE: the form's value is its numeral alone (I), as the parse card's form chip
@@ -52,27 +54,29 @@ struct QuizSpecPrompt: View {
     /// The cell wanted, in reading order: form, tense, voice, iʿrāb, doer, each named as
     /// the parse card names its row. A fact that doesn't apply has no row, not an empty one.
     ///
-    ///     present marfūʿ, he   Form I · Tense present مُضَارِع · Voice maʿrūf مَعْرُوف · Iʿrāb marfūʿ مَرْفُوع · Doer he هُوَ
-    ///     past, he             Form I · Tense past مَاضٍ · Voice maʿrūf مَعْرُوف · Doer he هُوَ
-    ///     command, you (m)     Form I · Tense command أَمْر · Doer you (m) أَنْتَ
+    ///     present marfūʿ, he   Form I · Tense present مُضَارِع · Voice maʿrūf مَعْرُوف · Iʿrāb marfūʿ مَرْفُوع · Pronoun he هُوَ
+    ///     past, he             Form I · Tense past مَاضٍ · Voice maʿrūf مَعْرُوف · Pronoun he هُوَ
+    ///     command, you (m)     Form I · Tense command أَمْر · Pronoun you (m) أَنْتَ
     ///
     /// Used by: content(gloss:wordSpec:), and QuizSpecPromptTests.
-    static func facts(form: VerbForm, shape: ChartShape, slot: PronounSlot) -> [PromptFact] {
+    static func facts(form: VerbForm, shape: ChartShape, slot: PronounSlot,
+                      doerRowName: DoerRowName) -> [PromptFact] {
         var facts = [
-            PromptFact(ParseAxis.form.label, english: form.term.english, arabic: nil),
-            PromptFact(ParseAxis.tense.label, english: shape.tense.translation, arabic: shape.tense.term.arabic),
+            PromptFact(ParseAxis.form.label(doerRowName: doerRowName), english: form.term.english, arabic: nil),
+            PromptFact(ParseAxis.tense.label(doerRowName: doerRowName), english: shape.tense.translation, arabic: shape.tense.term.arabic),
         ]
         // CHOICE: the command has no passive, so its voice isn't asked. That is read off
         // its tense, as ChartShape doesn't say whether a chart's voice is a choice.
         if shape.tense != .amr {
-            facts.append(PromptFact(ParseAxis.voice.label, english: shape.voice.term.english,
+            facts.append(PromptFact(ParseAxis.voice.label(doerRowName: doerRowName), english: shape.voice.term.english,
                                     arabic: shape.voice.term.arabic))
         }
         // Only the present has a mood.
         if let mood = shape.mood {
-            facts.append(PromptFact(ParseAxis.mood.label, english: mood.term.english, arabic: mood.term.arabic))
+            facts.append(PromptFact(ParseAxis.mood.label(doerRowName: doerRowName), english: mood.term.english, arabic: mood.term.arabic))
         }
-        facts.append(PromptFact(QuizCopy.specDoerLabel, english: slot.term.english, arabic: slot.term.arabic))
+        facts.append(PromptFact(QuizCopy.specDoerLabel(doerRowName),
+                                english: slot.term.english, arabic: slot.term.arabic))
         return facts
     }
 }
@@ -86,16 +90,16 @@ struct QuizSpecPrompt: View {
         QuizSpecPrompt(
             gloss: "to appear",
             wordSpec: QuizPromptPreview.wordSpec("ظهر", .i, .chartCell(shape: .mudariMalumRaf, slot: .p3ms)),
-            size: size)
+            size: size, doerRowName: .pronoun)
         QuizSpecPrompt(
             gloss: "to write",
             wordSpec: QuizPromptPreview.wordSpec("كتب", .i, .chartCell(shape: .madiMalum, slot: .p3ms)),
-            size: size)
+            size: size, doerRowName: .pronoun)
         QuizSpecPrompt(
             gloss: "to help",
             wordSpec: QuizPromptPreview.wordSpec(
                 "نصر", .i, .chartCell(shape: ChartShape(tense: .amr, voice: .malum, mood: nil)!, slot: .p2ms)),
-            size: size)
+            size: size, doerRowName: .pronoun)
     }
 }
 

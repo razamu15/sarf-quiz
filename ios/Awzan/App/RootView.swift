@@ -14,7 +14,8 @@ struct RootView: View {
         @Bindable var model = model
         TabPager(selectedTab: model.selectedTab,
                  tabsAtRoot: model.tabStacks.tabsAtRoot,
-                 layoutSettings: TabLayoutSettings(showsWhatASetupAsks: model.settings[.showWhatASetupAsks]),
+                 layoutSettings: TabLayoutSettings(showsWhatASetupAsks: model.settings[.showWhatASetupAsks],
+                                                  doerRowName: model.settings[.doerRowName]),
                  select: { model.selectedTab = $0 },
                  popToRoot: { model.tabStacks.popToRoot($0) },
                  startOver: { model.startOver($0) }) { tab in
@@ -32,6 +33,7 @@ struct RootView: View {
         .fullScreenCover(item: $model.quizCover) { cover in
             QuizCoverScreen(cover: cover, lexicon: model.lexicon, conjugation: model.conjugation, stats: model.stats,
                             fullTableLabelling: model.settings.fullTableLabelling,
+                            doerRowName: model.settings[.doerRowName],
                             showsWhyButtons: model.settings[.whyButtons], startGuide: model.startQuizGuide(for:))
         }
         .preferredColorScheme(model.settings[.appearance].colorScheme)
@@ -45,6 +47,7 @@ struct RootView: View {
         case .practice:
             PracticeScreen(model: model.practice,
                            showsWhatASetupAsks: { model.settings[.showWhatASetupAsks] },
+                           doerRowName: { model.settings[.doerRowName] },
                            openQuiz: model.openQuiz)
         case .tables: TablesScreen(model: model.tables)
         case .more: MoreScreen(app: model, model: model.more, history: model.moreHistory)

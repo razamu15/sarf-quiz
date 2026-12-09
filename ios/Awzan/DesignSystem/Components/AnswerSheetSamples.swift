@@ -11,7 +11,7 @@ import SwiftUI
     static func parseMiss(_ height: AnswerSheetHeight) -> AnswerSheet {
         AnswerSheet(
             verdict: .cross, verdictWord: "Not quite",
-            verdictNote: [.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")],
+            verdictNote: [.plain("Four rows right · "), .axisName("Pronoun"), .plain(" missed.")],
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,
@@ -28,7 +28,7 @@ import SwiftUI
                     "One written form, several readings: who the doer can be.",
                 ]),
             tips: [
-                AnswerSheetTip(rowName: "Who the doer can be", line: TipLine(
+                AnswerSheetTip(rowName: "Pronoun", line: TipLine(
                     rule: "In the muḍāriʿ, هِيَ and أَنْتَ are written the same: the prefix تـ with no ending. "
                         + "Both are right.",
                     arabicExample: ["تَكْتُبُ"])),

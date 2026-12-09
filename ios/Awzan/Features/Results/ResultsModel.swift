@@ -16,6 +16,7 @@ import SarfQuiz
 ///     vocabulary               تَنْصُرُ “she helps / will help” · …
 ///     dayStreak                5 days, read once the session is saved
 ///     exits                    drill these 3 again · same setup again · done
+///     doerRowName              Pronoun, as the setting says; names the doer row in By question and the misses
 ///
 /// It starts no run. The quiz cover starts Same setup again from the run's pool,
 /// and Drill these again from the questions its exit hands it.
@@ -56,15 +57,18 @@ struct ResultsModel {
     /// The ways out, in the order the screen offers them.
     let exits: [Exit]
 
+    /// The word on the doer's row, from the setting when Results was made.
+    let doerRowName: DoerRowName
+
     /// Results for a run once it is over, with the streak read from saved history
     /// as of `now`. Every answer is saved as it is given, so the session's own
     /// answers already count.
     ///
-    ///     ResultsModel(finished: run, stats: appModel.stats, now: .now).dayStreak   5
+    ///     ResultsModel(finished: run, doerRowName: .pronoun, stats: appModel.stats, now: .now).dayStreak   5
     ///
     /// Used by: the Results screen, once, in its state; the streak tests.
-    init(finished run: QuizRun, stats: StatsService, now: Date) {
-        self.init(finished: run, readDayStreak: { try stats.dayStreak(asOf: now) })
+    init(finished run: QuizRun, doerRowName: DoerRowName, stats: StatsService, now: Date) {
+        self.init(finished: run, doerRowName: doerRowName, readDayStreak: { try stats.dayStreak(asOf: now) })
     }
 
     // CHOICE: the model reads whatever answers the run has, and checks neither
@@ -78,12 +82,13 @@ struct ResultsModel {
     ///
     /// Used by: init(finished:stats:now:); the Results model's tests, which hand
     /// in a streak or a read that fails.
-    init(finished run: QuizRun, readDayStreak: () throws -> Int) {
+    init(finished run: QuizRun, doerRowName: DoerRowName, readDayStreak: () throws -> Int) {
+        self.doerRowName = doerRowName
         sessionKind = run.sessionKind
         quizType = run.plan.quizType
         score = run.score
         let wrongAnswers = run.answers.filter { !$0.isCorrect }
-        misses = wrongAnswers.map(Miss.init)
+        misses = wrongAnswers.map { Miss($0, doerRowName: doerRowName) }
         byQuestion = Self.byQuestion(of: run.answers)
         vocabulary = Self.vocabulary(of: run.answers)
         dayStreak = try? readDayStreak()

@@ -134,7 +134,7 @@ struct QuizComponentsBench: View {
             PromptFact("Tense", english: "present", arabic: "مُضَارِع"),
             PromptFact("Voice", english: "maʿrūf", arabic: "مَعْرُوف"),
             PromptFact("Iʿrāb", english: "marfūʿ", arabic: "مَرْفُوع"),
-            PromptFact("Doer", english: "he", arabic: "هُوَ"),
+            PromptFact("Pronoun", english: "he", arabic: "هُوَ"),
         ]
     )
     /// A past word has no iʿrāb, so no Iʿrāb row.
@@ -144,7 +144,7 @@ struct QuizComponentsBench: View {
             PromptFact("Form", english: "I", arabic: nil),
             PromptFact("Tense", english: "past", arabic: "مَاضٍ"),
             PromptFact("Voice", english: "majhūl", arabic: "مَجْهُول"),
-            PromptFact("Doer", english: "you two (f)", arabic: "أَنْتُمَا"),
+            PromptFact("Pronoun", english: "you two (f)", arabic: "أَنْتُمَا"),
         ]
     )
     private static let meaning = PromptCardContent.meaning(
@@ -173,7 +173,7 @@ struct QuizComponentsBench: View {
         AnswerSheet(
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "),
-                          .axisName("Who the doer can be"), .plain(" missed.")],
+                          .axisName("Pronoun"), .plain(" missed.")],
             openLine: "Drag up to see why",
             readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: AnswerSheetButton("Full table") {},
@@ -195,7 +195,7 @@ struct QuizComponentsBench: View {
                     rule: "In Forms I, II and III, one of أ ن ي ت in front of the root means a muḍāriʿ. "
                         + "A māḍī puts nothing there.",
                     arabicExample: ["نَصَرَ", "يَنْصُرُ"])),
-                AnswerSheetTip(rowName: "Who the doer can be", line: TipLine(
+                AnswerSheetTip(rowName: "Pronoun", line: TipLine(
                     rule: "In the muḍāriʿ, هِيَ and أَنْتَ are written the same: the prefix تـ with no ending. "
                         + "Both are right.",
                     arabicExample: ["تَكْتُبُ"])),

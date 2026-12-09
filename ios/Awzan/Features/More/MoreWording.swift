@@ -23,7 +23,7 @@ extension MoreModel.SettingRow {
     var note: String? {
         switch id {
         case .whyButtons: "On a missed row, a button that explains the mistake."
-        case .aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs,
+        case .aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs, .doerRowName,
              .appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks, .showHistory,
              .fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark:
             nil

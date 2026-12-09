@@ -14,7 +14,7 @@
 /// Used by: AxisGroup, which indents an `under` group; QuizModel.ShownParseRow, each
 /// row's level on the parse card; AxisGroupTests.
 public enum AxisLevel: CaseIterable, Sendable {
-    /// A group of its own: Form, Tense, Voice, Who the doer can be.
+    /// A group of its own: Form, Tense, Voice, Pronoun.
     case top
     /// A group that belongs to the one above it: Iʿrāb, under Tense.
     case under

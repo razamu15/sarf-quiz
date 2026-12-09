@@ -40,6 +40,7 @@ extension AppModel {
             openQuiz: { self.openQuiz(drawingFrom: $0, as: $1) },
             fullTables: HistoryFullTables(lexicon: lexicon, conjugation: conjugation,
                                           labelling: settings.fullTableLabelling),
+            doerRowName: settings[.doerRowName],
             calendar: .autoupdatingCurrent, now: Date.init)
     }
 

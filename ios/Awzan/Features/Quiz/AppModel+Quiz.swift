@@ -17,7 +17,7 @@ extension AppModel {
     // the setting. A rule that picks it from how many rows the card asks would
     // replace this and nothing else.
     // CHOICE, the doer style follows the weak spot: a Gender, Person or Number spot
-    // is asked only by the split card, and a "Who the doer can be" spot only by the
+    // is asked only by the split card, and a "Pronoun" spot only by the
     // pronoun card, so its drill asks the doer that way whatever the setting says.
     // Every other spot is asked the same either way, and follows the setting.
     /// How a quiz asks the doer: as the setting says, unless it drills a weak spot

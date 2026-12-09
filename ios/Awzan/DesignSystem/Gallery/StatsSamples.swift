@@ -27,7 +27,7 @@ enum StatsSamples {
 
     /// A many-pick mistake, with its word and its tip.
     static let doerMistake = MistakeCard.Content(
-        category: "Doer", count: "9×", share: "of 31 doer mistakes",
+        category: "Pronoun", count: "9×", share: "of 31 pronoun mistakes",
         said: .terms("she"), was: .terms("she and you (m)"),
         example: MistakeCard.Example(word: "تَنْصُرُ", whereFrom: "Form I · muḍāriʿ · هِيَ"),
         tip: "تَـ opens the muḍāriʿ of both هِيَ and أَنْتَ: tick both.",
@@ -47,7 +47,7 @@ enum StatsSamples {
         AccuracyMap.Row(label: "Tense", cells: [measured(96), measured(93), measured(89), measured(90), measured(92)]),
         AccuracyMap.Row(label: "Iʿrāb", cells: [measured(84), measured(79), measured(62), tooFew, measured(70)]),
         AccuracyMap.Row(label: "Voice", cells: [measured(58), measured(74), measured(69), measured(41), measured(72)]),
-        AccuracyMap.Row(label: "Doer", cells: [measured(81), measured(76), measured(70), measured(66), tooFew]),
+        AccuracyMap.Row(label: "Pronoun", cells: [measured(81), measured(76), measured(70), measured(66), tooFew]),
     ]
 
     /// A new student's map: every square answered too few times.

@@ -48,7 +48,7 @@ struct StatsModelDrillTests {
                          endedAt: now - 60)
         let rig = try StatsRig(container: history.container)
         await rig.model.reload()
-        #expect(try rig.figures().weakSpots.rows.map { StatsWording.weakSpotLabel($0.judgementCategoryInForm) } == ["Form · Form VII"])
+        #expect(try rig.figures().weakSpots.rows.map { StatsWording.weakSpotLabel($0.judgementCategoryInForm, doerRowName: .pronoun) } == ["Form · Form VII"])
 
         await rig.model.drillTheWorstSpot(installedKeyboardLanguages: arabicKeyboard)
         let opened = try #require(rig.log.opened.first)
@@ -142,7 +142,7 @@ struct StatsModelDrillTests {
                              startedAt: now)
         let rig = try StatsRig(container: history.container)
         await rig.model.reload()
-        #expect(try rig.figures().weakSpots.rows.map { StatsWording.weakSpotLabel($0.judgementCategoryInForm) }
+        #expect(try rig.figures().weakSpots.rows.map { StatsWording.weakSpotLabel($0.judgementCategoryInForm, doerRowName: .pronoun) }
                 == ["Tense · Form II", "Voice · Form II"])
         #expect(rig.model.drillLine == "Drills Tense · Form II, the weakest.")
         await rig.model.drillTheWorstSpot(installedKeyboardLanguages: arabicKeyboard)

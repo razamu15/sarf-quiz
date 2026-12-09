@@ -11,7 +11,8 @@ struct PracticeScreenCardsTests {
     // CHOICE: the cards are found in the screen's body by the availability they hold,
     // never by a private field's name.
     private func availabilities(of model: PracticeModel) -> [DisclosureAvailability] {
-        let screen = PracticeScreen(model: model, showsWhatASetupAsks: { false }, openQuiz: { _, _ in .gaveNoQuestion })
+        let screen = PracticeScreen(model: model, showsWhatASetupAsks: { false }, doerRowName: { .pronoun },
+                                  openQuiz: { _, _ in .gaveNoQuestion })
         return StoredValues.all(DisclosureAvailability.self, in: screen.body)
     }
 

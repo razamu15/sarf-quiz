@@ -12,7 +12,7 @@ extension StatsModel.Figures {
     ///     WRITE   يَنْصُرُ → يَنْصُرَ   4× of 12 write mistakes    no word: the card asked for it
     ///
     /// Used by: the mistakes section; StatsWordingTests.
-    var mistakeCards: [StatsModel.MistakeCardEntry] {
+    func mistakeCards(doerRowName: DoerRowName) -> [StatsModel.MistakeCardEntry] {
         var totals: [JudgementCategory: Int] = [:]
         for pairCount in mistakes.pairCounts {
             totals[pairCount.confusionPair.category, default: 0] += pairCount.count
@@ -23,13 +23,14 @@ extension StatsModel.Figures {
             let example = pairCount.latestExample
             let (said, was) = Self.sides(of: pair)
             let content = MistakeCard.Content(
-                category: pair.category.shortLabel,
+                category: pair.category.shortLabel(doerRowName: doerRowName),
                 count: StatsWording.timesMade(pairCount.count),
-                share: StatsWording.ofKind(total, pair.category),
+                share: StatsWording.ofKind(total, pair.category, doerRowName: doerRowName),
                 said: said, was: was,
                 example: example.shownWord.map { MistakeCard.Example(word: $0, whereFrom: StatsWording.whereFrom(example.wordSpec)) },
                 tip: example.tip?.english,
-                spoken: StatsWording.mistakeSpoken(pair.category, said: said, was: was, count: pairCount.count, total: total))
+                spoken: StatsWording.mistakeSpoken(pair.category, said: said, was: was, count: pairCount.count,
+                                                   total: total, doerRowName: doerRowName))
             return StatsModel.MistakeCardEntry(id: pair, content: content)
         }
     }

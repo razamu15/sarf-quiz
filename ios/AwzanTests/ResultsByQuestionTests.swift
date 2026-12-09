@@ -10,7 +10,7 @@ import Testing
 struct ResultsByQuestionTests {
     /// Each row as `category correct/answered`, in the model's order.
     private func rows(of answers: [Answer], quizType: QuizType) throws -> [String] {
-        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: quizType), readDayStreak: { 0 })
+        let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: quizType), doerRowName: .pronoun, readDayStreak: { 0 })
         return model.byQuestion.map {
             "\($0.judgementCategory.rawValue) \($0.accuracy.correct)/\($0.accuracy.answered)"
         }

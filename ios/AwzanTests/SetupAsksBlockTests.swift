@@ -12,7 +12,7 @@ struct SetupAsksBlockTests {
                                             Chip(label: "Voice", detail: "always maʿrūf")]
 
     private func block(heading: String = "This setup asks", figure: String = "≈ 1,400",
-                       asked: [String] = ["Form", "Tense", "Who the doer can be"],
+                       asked: [String] = ["Form", "Tense", "Pronoun"],
                        notAsked: [Chip] = SetupAsksBlockTests.firstOpenNotAsked,
                        askedLabel: String = "Asked", notAskedLabel: String = "Not asked",
                        nothing: Bool = false) throws -> RenderedView {
@@ -42,7 +42,7 @@ struct SetupAsksBlockTests {
         func part(_ changed: RenderedView) throws -> CGRect { try #require(drawn.difference(from: changed).bounds) }
         let heading = try part(block(heading: "What this setup asks"))
         let count = try part(block(figure: "≈ 1,500"))
-        let asked = try part(block(asked: ["Forms", "Tense", "Who the doer can be"]))
+        let asked = try part(block(asked: ["Forms", "Tense", "Pronoun"]))
         let notAsked = try part(block(notAsked: [Chip(label: "Mood", detail: "muḍāriʿ always marfūʿ"),
                                                  Self.firstOpenNotAsked[1]]))
         #expect(heading.maxX < count.minX && abs(heading.midY - count.midY) < 8, "\(heading) \(count)")
@@ -54,7 +54,7 @@ struct SetupAsksBlockTests {
         let drawn = try block()
         let askedLabel = try #require(drawn.difference(from: block(askedLabel: "Xsked")).bounds)
         let notAskedLabel = try #require(drawn.difference(from: block(notAskedLabel: "Xot asked")).bounds)
-        let asked = try #require(drawn.difference(from: block(asked: ["Forms", "Tense", "Who the doer can be"])).bounds)
+        let asked = try #require(drawn.difference(from: block(asked: ["Forms", "Tense", "Pronoun"])).bounds)
         #expect(abs(askedLabel.minX - notAskedLabel.minX) < 1, "\(askedLabel) \(notAskedLabel)")
         #expect(asked.minX > notAskedLabel.maxX, "\(notAskedLabel) \(asked)")
     }

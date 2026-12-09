@@ -22,16 +22,17 @@ extension StatsModel.Figures {
     ///     Voice   58 · · · 41      58 is 40 of 69, a blank had no answer
     ///
     /// Used by: the weak spots section; StatsWordingTests.
-    var mapRows: [AccuracyMap.Row] {
+    func mapRows(doerRowName: DoerRowName) -> [AccuracyMap.Row] {
         let categories = JudgementCategory.allCases.filter { category in
             map.cells.keys.contains { $0.judgementCategory == category }
         }
         return categories.map { category in
-            AccuracyMap.Row(label: category.shortLabel, cells: mapForms.map { form in
+            AccuracyMap.Row(label: category.shortLabel(doerRowName: doerRowName), cells: mapForms.map { form in
                 let spot = JudgementCategoryInForm(judgementCategory: category, form: form)
                 guard let accuracy = map.cells[spot] else { return .unanswered }
                 return Self.cell(accuracy, figure: String(HomeWording.wholePercent(accuracy)),
-                                 spoken: StatsWording.mapCellSpoken(spot, accuracy: accuracy))
+                                 spoken: StatsWording.mapCellSpoken(spot, accuracy: accuracy,
+                                                                  doerRowName: doerRowName))
             })
         }
     }
@@ -128,7 +129,7 @@ extension StatsModel.WorstSpotDrill {
     ///     categoryRetired, voice · VII   Voice can't be drilled in Form VII: only one voice reachable.
     ///
     /// Used by: the weak spots section, through StatsModel.drillLine; StatsWordingTests.
-    func explanation(drilling spot: JudgementCategoryInForm) -> String? {
+    func explanation(drilling spot: JudgementCategoryInForm, doerRowName: DoerRowName) -> String? {
         switch self {
         case .canStart, .starting:
             return nil
@@ -142,7 +143,7 @@ extension StatsModel.WorstSpotDrill {
         case .cannotDrill(.categoryRetired(let rule)):
             switch rule.reason {
             case .fewerThanTwoAnswers(let reason):
-                return "\(rule.judgementCategory.label) can't be drilled in \(spot.form.name): \(reason)."
+                return "\(rule.judgementCategory.label(doerRowName: doerRowName)) can't be drilled in \(spot.form.name): \(reason)."
             case .noWordFitsEveryRow:
                 // CHOICE: a stop. Only a quiz run drops a row, and a drill's words are checked before any run.
                 preconditionFailure("a weak spot's words retire no row for the session")

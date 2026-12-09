@@ -25,7 +25,7 @@ struct ResultsStreakTests {
         for answeredAt in [try LocalClock.time(newYork, 11, 3, 9, 0), try LocalClock.time(newYork, 11, 4, 8, 0)] {
             try history.saveSession(.custom, startedAt: answeredAt, answers: [.parseCard(at: answeredAt)])
         }
-        let model = ResultsModel(finished: try finishedRun(), stats: history.stats(try LocalClock.calendar(newYork)),
+        let model = ResultsModel(finished: try finishedRun(), doerRowName: .pronoun, stats: history.stats(try LocalClock.calendar(newYork)),
                                  now: try LocalClock.time(newYork, 11, 4, 12, 0))
         #expect(model.dayStreak == 2)
     }
@@ -33,14 +33,14 @@ struct ResultsStreakTests {
     /// No saved answer is a streak of 0, read and known, not a failed read.
     @Test func noHistoryIsAStreakOfZero() throws {
         let history = try HandBuiltHistory()
-        let model = ResultsModel(finished: try finishedRun(), stats: history.stats(try LocalClock.calendar(newYork)),
+        let model = ResultsModel(finished: try finishedRun(), doerRowName: .pronoun, stats: history.stats(try LocalClock.calendar(newYork)),
                                  now: try LocalClock.time(newYork, 11, 4, 12, 0))
         #expect(model.dayStreak == 0)
     }
 
     /// A read that throws leaves the streak out, never a 0.
     @Test func aFailedReadLeavesTheStreakOut() throws {
-        let model = ResultsModel(finished: try finishedRun(), readDayStreak: { throw StreakReadFailure() })
+        let model = ResultsModel(finished: try finishedRun(), doerRowName: .pronoun, readDayStreak: { throw StreakReadFailure() })
         #expect(model.dayStreak == nil)
     }
 

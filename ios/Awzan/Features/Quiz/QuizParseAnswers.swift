@@ -15,8 +15,8 @@ import SwiftUI
 /// with, and a row with a miss keeps every chip, each in its state. A missed row
 /// that has something to explain gets a Why? button before its ✕.
 ///
-///     before   Form I II X · Tense past present · ┃ Iʿrāb ☐ marfūʿ … · Voice · Who the doer can be ☐ he ☐ she …
-///     checked  Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Who the doer can be ✕ (every chip)
+///     before   Form I II X · Tense past present · ┃ Iʿrāb ☐ marfūʿ … · Voice · Pronoun ☐ he ☐ she …
+///     checked  Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Pronoun ✕ (every chip)
 ///
 /// Each row carries its axis as its id, so the screen can scroll to the first missed one,
 /// and the first row and the first Why? row are marked for the callouts.
@@ -93,7 +93,7 @@ struct QuizParseAnswers: View {
         row(.mood, "Iʿrāb", .under, .many, [
             (.irabState(.raf), ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع"), .correct),
         ], isCorrect: true),
-        row(.doer, "Who the doer can be", .top, .many, [
+        row(.doer, "Pronoun", .top, .many, [
             (.pronounSlot(.p3ms), ChipLabel(english: "he", arabic: "هُوَ"), .rest),
             (.pronounSlot(.p3fs), ChipLabel(english: "she", arabic: "هِيَ"), .correct),
             (.pronounSlot(.p2ms), ChipLabel(english: "you (m)", arabic: "أَنْتَ"), .missed),

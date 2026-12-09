@@ -1,5 +1,6 @@
 // The pager's bookkeeping: which screens and stills are in the view hierarchy, what the tab bar selects, what it tells the app, and when it pages.
 
+import SarfQuiz
 import Testing
 import UIKit
 @testable import Awzan
@@ -33,7 +34,7 @@ final class TabPagerControllerTests {
     /// The pager with its callbacks recorded here, laid out on a tab.
     private func laidOut(on tab: AppTab = .home, tabsAtRoot: Set<AppTab> = Set(AppTab.allCases)) -> TabPagerController {
         let pager = TabPagerController(pages: pages, currentTab: tab, tabsAtRoot: tabsAtRoot,
-                                       layoutSettings: TabLayoutSettings(showsWhatASetupAsks: false),
+                                       layoutSettings: TabLayoutSettings(showsWhatASetupAsks: false, doerRowName: .pronoun),
                                        select: { [unowned self] in selected.append($0) },
                                        popToRoot: { [unowned self] in popped.append($0) },
                                        startOver: { [unowned self] in startedOver.append($0) },
@@ -124,7 +125,7 @@ final class TabPagerControllerTests {
         let pager = laidOut()
         swipe(pager, landingOn: .practice, by: 300)
         swipe(pager, landingOn: .tables, by: 700)
-        pager.layoutSettings = TabLayoutSettings(showsWhatASetupAsks: false)
+        pager.layoutSettings = TabLayoutSettings(showsWhatASetupAsks: false, doerRowName: .pronoun)
         pager.scrollViewWillBeginDragging(pager.scrollView)
         pager.scrollView.contentOffset.x = 700
         #expect(stillsInHierarchy(pager) == [.practice])
@@ -133,11 +134,23 @@ final class TabPagerControllerTests {
         pager.scrollView.contentOffset = target
         pager.scrollViewDidEndDecelerating(pager.scrollView)
 
-        pager.layoutSettings = TabLayoutSettings(showsWhatASetupAsks: true)
+        pager.layoutSettings = TabLayoutSettings(showsWhatASetupAsks: true, doerRowName: .pronoun)
         pager.scrollViewWillBeginDragging(pager.scrollView)
         pager.scrollView.contentOffset.x = 700
         #expect(stillsInHierarchy(pager).isEmpty)
         #expect(inHierarchy(pager) == [.practice, .tables])
+    }
+
+    /// The word on the doer's row is one of the layout settings: a change of it drops the
+    /// stills too, since Practice and Stats write it.
+    @Test func aChangeOfTheDoerRowNameDropsTheStills() {
+        let pager = laidOut()
+        swipe(pager, landingOn: .practice, by: 300)
+        swipe(pager, landingOn: .tables, by: 700)
+        pager.layoutSettings = TabLayoutSettings(showsWhatASetupAsks: false, doerRowName: .subject)
+        pager.scrollViewWillBeginDragging(pager.scrollView)
+        pager.scrollView.contentOffset.x = 700
+        #expect(stillsInHierarchy(pager).isEmpty)
     }
 
     /// A tap leaves a still of the tab it leaves, too.

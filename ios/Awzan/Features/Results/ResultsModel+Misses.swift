@@ -21,10 +21,11 @@ extension ResultsModel.Miss {
     /// A wrong answer, as its miss card shows it.
     ///
     /// Used by: ResultsModel.init(finished:), for each wrong answer.
-    init(_ answer: Answer) {
+    init(_ answer: Answer, doerRowName: DoerRowName) {
         word = ResultsModel.word(of: answer.question)
         readings = answer.question.feedback.readings
         whatWasSaid = WhatWasSaid(missed: answer)
+        saidSentences = whatWasSaid.sentences(doerRowName: doerRowName)
         // CHOICE: the first of the tips the answer sheet showed, the first missed
         // row's in card order, so Results teaches a rule the quiz did.
         tip = Tip.forEachMissedRow(of: answer).first?.tip

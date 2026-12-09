@@ -36,7 +36,7 @@ extension QuizModel {
             // A row with nothing to explain gets no button.
             if tip == nil && words == nil { continue }
             explanations[judgement.axis] = RowExplanation(
-                axis: judgement.axis, rowName: judgement.axis.label,
+                axis: judgement.axis, rowName: judgement.axis.label(doerRowName: doerRowName),
                 picked: judgement.picked.map(Self.chipLabel), right: row.correctKeys.map(Self.chipLabel),
                 words: words, tip: tip)
         }

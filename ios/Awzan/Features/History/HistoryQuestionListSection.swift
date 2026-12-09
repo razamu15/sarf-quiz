@@ -7,7 +7,7 @@ import SwiftUI
 /// row with its time, in its place.
 ///
 ///     Every question, as it was asked
-///     [ تَنْصُرُ  ✕  Who the doer can be — you said she; it is she and you (m). › ]
+///     [ تَنْصُرُ  ✕  Pronoun — you said she; it is she and you (m). › ]
 ///     [ An answer this version can't show   21:31 ]
 ///     [ كَتَبْنَا  ✓  “we wrote” › ]
 ///

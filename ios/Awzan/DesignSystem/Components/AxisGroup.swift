@@ -148,7 +148,7 @@ public struct AxisGroup<Chips: View>: View {
         AxisGroup("Form", mark: .tick, level: .top, isCollapsed: true) {
             Chip(ChipLabel(numeral: "I", arabic: "مُجَرَّد"), answer: .correct, picking: .one) {}
         }
-        AxisGroup("Who the doer can be", mark: .cross, level: .top) {
+        AxisGroup("Pronoun", mark: .cross, level: .top) {
             Chip(ChipLabel(english: "he", arabic: "هُوَ"), answer: .rest, picking: .many) {}
             Chip(ChipLabel(english: "she", arabic: "هِيَ"), answer: .correct, picking: .many) {}
             Chip(ChipLabel(english: "you (m)", arabic: "أَنْتَ"), answer: .missed, picking: .many) {}

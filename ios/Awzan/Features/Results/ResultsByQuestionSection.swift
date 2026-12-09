@@ -8,12 +8,14 @@ import SwiftUI
 /// in each of its rows.
 ///
 ///     By question
-///     Who the doer can be   ▬▬▬▭▭   3/5
+///     Pronoun               ▬▬▬▭▭   3/5
 ///     Tense                 ▬▬▬▬▬   5/5
 ///
 /// Used by: the Results screen, under the misses.
 struct ResultsByQuestionSection: View {
     let rows: [CategoryAccuracy]
+    /// A row's name, as the model words it.
+    let rowName: (CategoryAccuracy) -> String
 
     // CHOICE: fixed columns at the design's widths, which no spacing token holds,
     // so every row's meter starts at the same place.
@@ -27,7 +29,7 @@ struct ResultsByQuestionSection: View {
             VStack(alignment: .leading, spacing: Midad.space2) {
                 ForEach(rows, id: \.judgementCategory) { row in
                     HStack(spacing: Midad.space3) {
-                        Text(row.judgementCategory.label.bidiIsolated)
+                        Text(rowName(row).bidiIsolated)
                             .typeStyle(.body)
                             .foregroundStyle(Midad.ink)
                             .frame(maxWidth: .infinity, alignment: .leading)

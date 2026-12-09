@@ -19,7 +19,7 @@ import UIKit
 ///     Done
 ///     2 / 4  Sound verbs · Break down the word
 ///     Two to look at again   [card] [card]
-///     By question            Who the doer can be ▬▬▬ 1/1 · Tense ▭ 0/1
+///     By question            Pronoun ▬▬▬ 1/1 · Tense ▭ 0/1
 ///     Vocabulary from this session
 ///     Added to your streak — five days.
 ///     [ Drill these 2 again ] [■ Same setup again ■] [ Done ]
@@ -55,8 +55,9 @@ struct ResultsScreen: View {
     /// Used by: QuizCoverScreen, and the preview below.
     init(run: QuizRun, stats: StatsService, done: @escaping @MainActor () -> Void,
          sameSetupAgain: @escaping @MainActor () -> Bool, drillAgain: @escaping @MainActor ([Question]) -> Void,
-         lexicon: LexiconService, conjugation: ConjugationService, fullTableLabelling: ParadigmGridLabelling) {
-        _model = State(initialValue: ResultsModel(finished: run, stats: stats, now: .now))
+         lexicon: LexiconService, conjugation: ConjugationService, fullTableLabelling: ParadigmGridLabelling,
+         doerRowName: DoerRowName) {
+        _model = State(initialValue: ResultsModel(finished: run, doerRowName: doerRowName, stats: stats, now: .now))
         self.done = done
         self.sameSetupAgain = sameSetupAgain
         self.drillAgain = drillAgain
@@ -74,7 +75,7 @@ struct ResultsScreen: View {
                     ResultsMissesSection(heading: model.missesHeading, misses: model.misses, seeTheTable: openPeek)
                 }
                 if !model.byQuestion.isEmpty {
-                    ResultsByQuestionSection(rows: model.byQuestion)
+                    ResultsByQuestionSection(rows: model.byQuestion, rowName: model.rowName(of:))
                 }
                 if !model.vocabulary.isEmpty {
                     ResultsVocabularySection(entries: model.vocabulary)
@@ -173,7 +174,8 @@ struct ResultsScreen: View {
     run.end()
     return ResultsScreen(run: run, stats: StatsService(context: history.mainContext, calendar: .current),
                          done: {}, sameSetupAgain: { false }, drillAgain: { _ in },
-                         lexicon: lexicon, conjugation: conjugation, fullTableLabelling: Settings().fullTableLabelling)
+                         lexicon: lexicon, conjugation: conjugation, fullTableLabelling: Settings().fullTableLabelling,
+                         doerRowName: .pronoun)
 }
 
 #Preview("ResultsScreen") { previewResults() }

@@ -43,8 +43,8 @@ struct AnswerSheetTests {
                     .frame(width: 350, alignment: .leading)
             )
         }
-        let named = try drawn([.plain("Four rows right · "), .axisName("Who the doer can be"), .plain(" missed.")])
-        let plain = try drawn([.plain("Four rows right · Who the doer can be missed.")])
+        let named = try drawn([.plain("Four rows right · "), .axisName("Pronoun"), .plain(" missed.")])
+        let plain = try drawn([.plain("Four rows right · Pronoun missed.")])
         #expect(named.area(of: Midad.ink) > plain.area(of: Midad.ink) + 5)
     }
 
@@ -105,7 +105,7 @@ struct AnswerSheetTests {
     @Test func everyTipIsDrawn() throws {
         func tip(_ rowName: String) -> AnswerSheetTip { AnswerSheetTip(rowName: rowName, line: Self.noLine) }
         let two = try tipPoints([tip("Form"), tip("Tense")])
-        let eight = try tipPoints(["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be", "Gender", "Person",
+        let eight = try tipPoints(["Form", "Tense", "Iʿrāb", "Voice", "Pronoun", "Gender", "Person",
                                    "Number"].map(tip))
         #expect(eight > two * 3)
     }
@@ -113,8 +113,8 @@ struct AnswerSheetTests {
     /// A tip's row name is drawn above it, in semibold: the same name draws more ink set
     /// as a row name than as the start of the tip's own line.
     @Test func aTipsRowNameIsDrawnInSemibold() throws {
-        let named = try tipPoints([AnswerSheetTip(rowName: "Who the doer can be", line: Self.noLine)])
-        let plain = try tipPoints([AnswerSheetTip(rowName: nil, line: TipLine(rule: "Who the doer can be", arabicExample: nil))])
+        let named = try tipPoints([AnswerSheetTip(rowName: "Pronoun", line: Self.noLine)])
+        let plain = try tipPoints([AnswerSheetTip(rowName: nil, line: TipLine(rule: "Pronoun", arabicExample: nil))])
         #expect(named > plain + 5)
     }
 

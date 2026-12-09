@@ -6,7 +6,7 @@ import SwiftUI
 /// bottom.
 ///
 ///     ✕ Not quite                              [▦ Full table]
-///     Four rows right · **Who the doer can be**
+///     Four rows right · **Pronoun**
 ///     missed.
 ///     “she helps / will help” · “you (m)
 ///     help / will help”
@@ -14,7 +14,7 @@ import SwiftUI
 ///     تَنْصُرُ                               from نَصَرَ يَنْصُرُ · Form I
 ///     هِيَ       مَرْفُوع      مَعْرُوف      مُضَارِع
 ///     she        marfūʿ       maʿrūf       present
-///     💡 **Who the doer can be**
+///     💡 **Pronoun**
 ///        In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
 ///     [            Continue            ]
 ///

@@ -95,7 +95,7 @@ struct StatsModelTests {
         await rig.model.reload()
         let figures = try rig.figures()
         #expect(figures.mapColumns == ["II"])
-        #expect(figures.mapRows == [
+        #expect(figures.mapRows(doerRowName: .pronoun) == [
             AccuracyMap.Row(label: "Tense", cells: [.tooFew(spoken: "Tense in Form II: only 3 answers")]),
             AccuracyMap.Row(label: "Voice", cells: [.measured(fraction: 0.2, percentText: "20",
                                                               spoken: "Voice in Form II: 20%, 2 of 10 right")]),
@@ -112,9 +112,9 @@ struct StatsModelTests {
         await rig.model.reload()
         let figures = try rig.figures()
         #expect(figures.mapColumns == ["I", "II"])
-        #expect(figures.mapRows.map(\.label) == ["Tense", "Voice"])
-        #expect(figures.mapRows[0].cells[1] == .unanswered)
-        #expect(figures.mapRows[1].cells[0] == .unanswered)
+        #expect(figures.mapRows(doerRowName: .pronoun).map(\.label) == ["Tense", "Voice"])
+        #expect(figures.mapRows(doerRowName: .pronoun)[0].cells[1] == .unanswered)
+        #expect(figures.mapRows(doerRowName: .pronoun)[1].cells[0] == .unanswered)
     }
 
     /// A row saved under a form this version doesn't know is a line under the map, never a square.
@@ -193,7 +193,7 @@ struct StatsModelTests {
         rig.reset.reset(at: now - 3_600)
         await rig.model.reload()
         #expect(try rig.figures().weakSpots.rows.isEmpty)
-        #expect(try rig.figures().mapRows.isEmpty)
+        #expect(try rig.figures().mapRows(doerRowName: .pronoun).isEmpty)
         #expect(try rig.figures().weakSpotsCountingLine == "Counting answers since 4 Nov at 20:31.")
 
         try history.saveRows(HandBuiltRow.tally(wrote, .identify, .tense, correct: 3, of: 10, at: now - 60),

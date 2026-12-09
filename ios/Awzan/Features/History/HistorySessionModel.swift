@@ -46,6 +46,7 @@ final class HistorySessionModel {
     @ObservationIgnored private let walk: @Sendable (QuizPlan) async -> WordPool
     @ObservationIgnored private let openQuiz: @MainActor (WordPool, SessionKind) -> QuizOpening
     @ObservationIgnored let fullTables: HistoryFullTables
+    @ObservationIgnored private let doerRowName: DoerRowName
     @ObservationIgnored private let calendar: Calendar
     @ObservationIgnored private let now: () -> Date
 
@@ -60,19 +61,21 @@ final class HistorySessionModel {
     ///   - walk: every word a plan admits, found off the main thread.
     ///   - openQuiz: puts a quiz drawn from a pool up over the tabs, as the setting asks the doer now.
     ///   - fullTables: the lexicon and engines a question's Full table is drawn from.
+    ///   - doerRowName: the word on the doer's row, as the setting says when the session opens.
     ///   - calendar, now: the day and time the header is read in.
     init(sessionID: PersistentIdentifier,
          readOutline: @escaping @MainActor () throws -> SessionOutline?,
          readAnswers: @escaping @MainActor (_ offset: Int, _ limit: Int) throws -> [SavedAnswerReading],
          walk: @escaping @Sendable (QuizPlan) async -> WordPool,
          openQuiz: @escaping @MainActor (WordPool, SessionKind) -> QuizOpening,
-         fullTables: HistoryFullTables, calendar: Calendar, now: @escaping () -> Date) {
+         fullTables: HistoryFullTables, doerRowName: DoerRowName, calendar: Calendar, now: @escaping () -> Date) {
         self.sessionID = sessionID
         self.readOutline = readOutline
         self.readAnswers = readAnswers
         self.walk = walk
         self.openQuiz = openQuiz
         self.fullTables = fullTables
+        self.doerRowName = doerRowName
         self.calendar = calendar
         self.now = now
     }
@@ -129,7 +132,7 @@ final class HistorySessionModel {
     ///
     /// Used by: HistorySessionScreen's destination for a question.
     func questionModel(for question: HistoryQuestion) -> HistoryQuestionModel {
-        HistoryQuestionModel(question, fullTables: fullTables)
+        HistoryQuestionModel(question, fullTables: fullTables, doerRowName: doerRowName)
     }
 
     /// Starts a replay of the session's setup, as it was restored, once its words
@@ -221,11 +224,13 @@ final class HistorySessionModel {
             return .unreadable(position: position, answeredAt: HistoryWording.time(answeredAt, calendar: calendar))
         case .readable(let answer):
             let readings = answer.question.feedback.readings.map(QuizCopy.quotedReading)
+            let said = answer.isCorrect ? nil : WhatWasSaid(missed: answer)
             return .readable(ReadableQuestionRow(
                 question: HistoryQuestion(position: position, answer: answer),
                 word: answer.question.writtenWord,
                 verdict: answer.isCorrect ? .tick : .cross,
-                said: answer.isCorrect ? nil : WhatWasSaid(missed: answer),
+                said: said,
+                saidSentences: said?.sentences(doerRowName: doerRowName) ?? [],
                 readingLine: answer.isCorrect ? AnswerSheet.readingLine(readings) : nil))
         }
     }

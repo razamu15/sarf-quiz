@@ -17,8 +17,8 @@ import SwiftUI
 ///
 ///     Break down this word
 ///     تَنْصُرُ  “to help”
-///     Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Who the doer can be ✕ (every chip)
-///     ✕ Not quite · Four rows right · Who the doer can be missed.          [Full table]
+///     Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Pronoun ✕ (every chip)
+///     ✕ Not quite · Four rows right · Pronoun missed.          [Full table]
 ///     تَنْصُرُ — Form I · فِعْل مُضَارِع · …
 ///
 /// Used by: HistoryQuestionScreen, in its scroll view; HistorySmokeTests.
@@ -32,7 +32,8 @@ struct HistoryQuestionContent: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space4) {
             QuizAskSection(sentence: model.ask.sentence)
-            QuizPromptSection(prompt: model.prompt, wordSpec: model.wordSpec, size: .full)
+            QuizPromptSection(prompt: model.prompt, wordSpec: model.wordSpec, size: .full,
+                              doerRowName: model.doerRowName)
             answers
             HistoryVerdictSection(model: model, openFullTable: openFullTable)
             AnswerSheetDetails(

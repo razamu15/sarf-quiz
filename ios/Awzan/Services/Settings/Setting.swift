@@ -8,6 +8,7 @@ enum SettingID: String, CaseIterable, Sendable {
     case monetization
     case mahmuzVerbs
     case lafifVerbs
+    case doerRowName
     case appearance
     case defaultQuizLength
     case doerQuestionStyle

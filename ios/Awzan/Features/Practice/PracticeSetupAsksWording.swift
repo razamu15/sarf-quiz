@@ -73,7 +73,7 @@ enum PracticeSetupAsksWording {
 
     /// What VoiceOver reads for the whole block.
     ///
-    ///     This setup asks: about 1,400 words. Asked: Form, Tense, Who the doer can be.
+    ///     This setup asks: about 1,400 words. Asked: Form, Tense, Pronoun.
     ///     Not asked: Iʿrāb, muḍāriʿ always marfūʿ; Voice, always maʿrūf.
     ///
     ///     This setup asks: Nothing in scope.

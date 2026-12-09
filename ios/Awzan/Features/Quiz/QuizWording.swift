@@ -37,8 +37,8 @@ extension WordSpec {
 /// The Quiz screen's own sentences and button words.
 ///
 ///     count(now: 2, total: 10)                                  3 of 10
-///     rowsMissed(rightCount: 4, missedLabels: ["Who the doer can be"])
-///                                                               Four rows right · **Who the doer can be** missed.
+///     rowsMissed(rightCount: 4, missedLabels: ["Pronoun"])
+///                                                               Four rows right · **Pronoun** missed.
 ///     divergesAt(3)                                             It diverges at letter 4.
 ///     lettersDiffer(3)                                          3 letters differ.
 ///
@@ -100,12 +100,20 @@ enum QuizCopy {
     /// Used by: QuizSpecPrompt, QuizCopyTests.
     static let specFactsLabel = "Write the word that is all of these"
 
-    // CHOICE: the doer's row is named Doer, shorter than the parse card's row name
-    // ("Who the doer can be"): here the doer is one person, given, not asked.
+    // CHOICE: written out here, not read from the glossary's row label, so the card's
+    // row can be named apart from the parse card's: here the doer is one person, given, not asked.
     /// The name of the fact list's last row, the person the word is about.
     ///
+    ///     .pronoun   Pronoun
+    ///     .subject   Subject
+    ///
     /// Used by: QuizSpecPrompt.facts, QuizCopyTests.
-    static let specDoerLabel = "Doer"
+    static func specDoerLabel(_ doerRowName: DoerRowName) -> String {
+        switch doerRowName {
+        case .pronoun: return "Pronoun"
+        case .subject: return "Subject"
+        }
+    }
 
     // MARK: The answer sheet
 
@@ -125,8 +133,8 @@ enum QuizCopy {
     /// the labels of the rows missed, in card order. Each label is its own part, so
     /// the sheet can set it in semibold.
     ///
-    ///     4, [Who the doer can be]          Four rows right · **Who the doer can be** missed.
-    ///     3, [Tense, Who the doer can be]   Three rows right · **Tense** and **Who the doer can be** missed.
+    ///     4, [Pronoun]          Four rows right · **Pronoun** missed.
+    ///     3, [Tense, Pronoun]   Three rows right · **Tense** and **Pronoun** missed.
     ///     0, [Form, Tense, Voice]           No rows right · **Form**, **Tense** and **Voice** missed.
     ///     6, [Number]                       Six rows right · **Number** missed.
     ///

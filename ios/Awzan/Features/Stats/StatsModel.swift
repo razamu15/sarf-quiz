@@ -36,6 +36,8 @@ final class StatsModel {
     @ObservationIgnored private let playableTypes: @MainActor () -> [VerbType]
     @ObservationIgnored private let openWeakSpotDrill: @MainActor (WordPool, JudgementCategoryInForm) -> QuizOpening
     @ObservationIgnored private let quizIsShowing: @MainActor () -> Bool
+    /// A function and not a word, because the setting can change while the app is open.
+    let doerRowName: @MainActor () -> DoerRowName
     @ObservationIgnored private let now: () -> Date
 
     /// The read the figures came from, kept to count the weak spots again after a reset.
@@ -66,12 +68,14 @@ final class StatsModel {
     ///   - playableTypes: the verb types a drill may draw from, as they are now.
     ///   - openWeakSpotDrill: puts the weakest spot's drill up over the tabs.
     ///   - quizIsShowing: whether a quiz cover is up now.
+    ///   - doerRowName: the word on the doer's row, as the setting says now.
     ///   - now: the clock history is read by, and a reset dated by.
     init(readHistory: @escaping @MainActor (_ readAt: Date) async throws -> StatsSnapshot,
          weakSpotsReset: WeakSpotsReset, lexicon: LexiconService, conjugation: ConjugationService,
          playableTypes: @escaping @MainActor () -> [VerbType],
          openWeakSpotDrill: @escaping @MainActor (WordPool, JudgementCategoryInForm) -> QuizOpening,
-         quizIsShowing: @escaping @MainActor () -> Bool, now: @escaping () -> Date) {
+         quizIsShowing: @escaping @MainActor () -> Bool, doerRowName: @escaping @MainActor () -> DoerRowName,
+         now: @escaping () -> Date) {
         self.readHistory = readHistory
         self.weakSpotsReset = weakSpotsReset
         self.lexicon = lexicon
@@ -79,6 +83,7 @@ final class StatsModel {
         self.playableTypes = playableTypes
         self.openWeakSpotDrill = openWeakSpotDrill
         self.quizIsShowing = quizIsShowing
+        self.doerRowName = doerRowName
         self.now = now
     }
 
@@ -168,7 +173,9 @@ final class StatsModel {
     var drillLine: String? {
         guard let worstSpotDrill, case .read(let figures) = load,
               let spot = figures.weakSpots.rows.first?.judgementCategoryInForm else { return nil }
-        return worstSpotDrill.explanation(drilling: spot) ?? StatsWording.drillsTheWeakest(spot)
+        let doerRowName = doerRowName()
+        return worstSpotDrill.explanation(drilling: spot, doerRowName: doerRowName)
+            ?? StatsWording.drillsTheWeakest(spot, doerRowName: doerRowName)
     }
 
     /// Puts the weakest spot's drill up as a quiz, once its words are found. A

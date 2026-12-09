@@ -9,7 +9,7 @@ import SwiftUI
 /// answer's readings. The whole row takes the tap.
 ///
 ///     تَنْصُرُ                                                  ✕ ›
-///     Who the doer can be — you said she; it is she and you (m).
+///     Pronoun — you said she; it is she and you (m).
 ///     كَتَبْنَا                                                  ✓ ›
 ///     “we wrote”
 ///
@@ -79,8 +79,8 @@ struct HistoryQuestionRow: View {
                 SignText(text, marking: differingClusters, style: .arabicBody, signStyle: .lettersOnTint)
                     .foregroundStyle(Midad.ink)
             }
-        case let said?:
-            ForEach(Array(said.sentences.enumerated()), id: \.offset) { _, phrases in
+        case .choice?, .parse?:
+            ForEach(Array(row.saidSentences.enumerated()), id: \.offset) { _, phrases in
                 SaidSentence(phrases: phrases)
             }
         case nil:

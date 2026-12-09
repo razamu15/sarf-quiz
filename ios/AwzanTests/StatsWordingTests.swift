@@ -43,21 +43,32 @@ struct StatsWordingTests {
                        wanted: [.pronounSlot(.p2ms), .pronounSlot(.p3fs)]), 4),
             made(.keys(category: .tense, picked: [.tense(.mudari)], wanted: [.tense(.madi)]), 3),
             made(.keys(category: .doer, picked: [.pronounSlot(.p3ms)], wanted: [.pronounSlot(.p3mp)]), 2),
-        ]).mistakeCards.map(\.content)
-        #expect(cards.map(\.category) == ["Voice", "Doer", "Tense", "Doer"])
+        ]).mistakeCards(doerRowName: .pronoun).map(\.content)
+        #expect(cards.map(\.category) == ["Voice", "Pronoun", "Tense", "Pronoun"])
         #expect(cards.map(\.said) == [.terms("maʿrūf"), .terms("she"), .terms("present (muḍāriʿ)"), .terms("he")])
         #expect(cards.map(\.was) == [.terms("majhūl"), .terms("she and you (m)"), .terms("past (māḍī)"), .terms("they (m, 3+)")])
         #expect(cards.map(\.count) == ["9×", "4×", "3×", "2×"])
-        #expect(cards.map(\.share) == ["of 9 voice mistakes", "of 6 doer mistakes", "of 3 tense mistakes",
-                                       "of 6 doer mistakes"])
+        #expect(cards.map(\.share) == ["of 9 voice mistakes", "of 6 pronoun mistakes", "of 3 tense mistakes",
+                                       "of 6 pronoun mistakes"])
         #expect(cards[0].spoken == "Voice: said maʿrūf, was majhūl. 9 times, of 9 voice mistakes.")
+    }
+
+    /// A doer mistake is named by the word the setting gives the doer's row, in the card, its
+    /// count line and what VoiceOver reads.
+    @Test func aDoerMistakeTakesTheRowName() throws {
+        let cards = try figures(mistakes: [
+            made(.keys(category: .doer, picked: [.pronounSlot(.p3ms)], wanted: [.pronounSlot(.p3mp)]), 2),
+        ]).mistakeCards(doerRowName: .subject).map(\.content)
+        #expect(cards.map(\.category) == ["Subject"])
+        #expect(cards.map(\.share) == ["of 2 subject mistakes"])
+        #expect(cards[0].spoken == "Subject: said he, was they (m, 3+). 2 times, of 2 subject mistakes.")
     }
 
     /// A typed mistake shows both words in Arabic; with no word on its card it shows no example.
     @Test func aTypedMistakeShowsBothWords() throws {
         let card = try #require(try figures(mistakes: [
             made(.typed(category: .produce, text: "يَنْصُرُ", acceptedWord: "يَنْصُرَ"), 2),
-        ]).mistakeCards.first?.content)
+        ]).mistakeCards(doerRowName: .pronoun).first?.content)
         #expect(card.said == .arabic("يَنْصُرُ") && card.was == .arabic("يَنْصُرَ"))
         #expect(card.example == nil && card.tip == nil)
     }
@@ -68,7 +79,7 @@ struct StatsWordingTests {
         let card = try #require(try figures(mistakes: [
             made(.keys(category: .doer, picked: [.pronounSlot(.p3fs)], wanted: [.pronounSlot(.p2ms), .pronounSlot(.p3fs)]),
                  1, example: example),
-        ]).mistakeCards.first?.content)
+        ]).mistakeCards(doerRowName: .pronoun).first?.content)
         #expect(card.example == MistakeCard.Example(word: "تَنْصُرُ", whereFrom: "Form I · muḍāriʿ · هِيَ"))
     }
 
@@ -77,7 +88,7 @@ struct StatsWordingTests {
         let card = try #require(try figures(mistakes: [
             made(.keys(category: .mood, picked: [.irabState(.raf), .irabState(.mabni), .irabState(.nasb)],
                        wanted: [.irabState(.jazm)]), 1),
-        ]).mistakeCards.first?.content)
+        ]).mistakeCards(doerRowName: .pronoun).first?.content)
         #expect(card.category == "Iʿrāb")
         #expect(card.said == .terms("marfūʿ, manṣūb and mabnī — no iʿrāb"))
         #expect(card.was == .terms("majzūm"))
@@ -91,12 +102,12 @@ struct StatsWordingTests {
                            wanted: [.pronounSlot(slots[(index + 1) % slots.count])]), 1)
         }
         #expect(mistakes.count == 14)
-        #expect(try figures(mistakes: mistakes).mistakeCards.count == StatsModel.mistakeCount)
+        #expect(try figures(mistakes: mistakes).mistakeCards(doerRowName: .pronoun).count == StatsModel.mistakeCount)
     }
 
     @Test func noMistakeIsALineOfWords() throws {
         let figures = try figures(mistakes: [])
-        #expect(figures.mistakeCards.isEmpty)
+        #expect(figures.mistakeCards(doerRowName: .pronoun).isEmpty)
         #expect(figures.mistakesEmptyLine == "No mistakes on record yet.")
         #expect(figures.mistakesUnreadableLine == nil)
     }
@@ -123,8 +134,27 @@ struct StatsWordingTests {
     }
 
     @Test func aWeakSpotIsNamedByItsRowAndForm() {
-        #expect(StatsWording.weakSpotLabel(JudgementCategoryInForm(judgementCategory: .mood, form: .ii)) == "Iʿrāb · Form II")
+        #expect(StatsWording.weakSpotLabel(JudgementCategoryInForm(judgementCategory: .mood, form: .ii),
+                                           doerRowName: .pronoun) == "Iʿrāb · Form II")
         #expect(StatsWording.rightOutOf(Accuracy(correct: 12, answered: 31)) == "12 of 31 right")
+    }
+
+    /// The pronoun chart's heading follows the word; its subtitle stays.
+    @Test func thePronounChartsHeadingTakesTheRowName() {
+        #expect(DoerRowName.allCases.map(StatsWording.pronounHeading) == ["By pronoun", "By subject"])
+        #expect(StatsWording.pronounHeadingDetail == "% right, by pronoun")
+    }
+
+    @Test func aDoerWeakSpotIsNamedByTheRowName() {
+        let doerVII = JudgementCategoryInForm(judgementCategory: .doer, form: .vii)
+        #expect(StatsWording.weakSpotLabel(doerVII, doerRowName: .pronoun) == "Pronoun · Form VII")
+        #expect(StatsWording.weakSpotLabel(doerVII, doerRowName: .subject) == "Subject · Form VII")
+        #expect(StatsWording.mapCellSpoken(doerVII, accuracy: Accuracy(correct: 3, answered: 4), doerRowName: .subject)
+                == "Subject in Form VII: only 4 answers")
+        let retired = RetiredRule(judgementCategory: .doer, reason: .fewerThanTwoAnswers("only one pronoun reachable"))
+        #expect(StatsModel.WorstSpotDrill.cannotDrill(.categoryRetired(retired))
+            .explanation(drilling: doerVII, doerRowName: .subject)
+                == "Subject can't be drilled in Form VII: only one pronoun reachable.")
     }
 
     // MARK: Why Drill these now is off
@@ -133,16 +163,16 @@ struct StatsWordingTests {
         let formVII = JudgementCategoryInForm(judgementCategory: .form, form: .vii)
         let voiceVII = JudgementCategoryInForm(judgementCategory: .voice, form: .vii)
         let tenseIX = JudgementCategoryInForm(judgementCategory: .tense, form: .ix)
-        #expect(StatsModel.WorstSpotDrill.canStart.explanation(drilling: voiceVII) == nil)
-        #expect(StatsModel.WorstSpotDrill.starting.explanation(drilling: voiceVII) == nil)
-        #expect(StatsModel.WorstSpotDrill.cannotDrill(.needsAnotherForm).explanation(drilling: formVII)
+        #expect(StatsModel.WorstSpotDrill.canStart.explanation(drilling: voiceVII, doerRowName: .pronoun) == nil)
+        #expect(StatsModel.WorstSpotDrill.starting.explanation(drilling: voiceVII, doerRowName: .pronoun) == nil)
+        #expect(StatsModel.WorstSpotDrill.cannotDrill(.needsAnotherForm).explanation(drilling: formVII, doerRowName: .pronoun)
                 == "No other form has been mixed up with Form VII yet, so it can't be drilled yet.")
-        #expect(StatsModel.WorstSpotDrill.cannotDrill(.noWordInForm).explanation(drilling: tenseIX)
+        #expect(StatsModel.WorstSpotDrill.cannotDrill(.noWordInForm).explanation(drilling: tenseIX, doerRowName: .pronoun)
                 == "None of the verbs you can drill are in Form IX.")
         let retired = RetiredRule(judgementCategory: .voice, reason: .fewerThanTwoAnswers("only one voice reachable"))
-        #expect(StatsModel.WorstSpotDrill.cannotDrill(.categoryRetired(retired)).explanation(drilling: voiceVII)
+        #expect(StatsModel.WorstSpotDrill.cannotDrill(.categoryRetired(retired)).explanation(drilling: voiceVII, doerRowName: .pronoun)
                 == "Voice can't be drilled in Form VII: only one voice reachable.")
-        #expect(StatsModel.WorstSpotDrill.gaveNoQuestion.explanation(drilling: voiceVII)
+        #expect(StatsModel.WorstSpotDrill.gaveNoQuestion.explanation(drilling: voiceVII, doerRowName: .pronoun)
                 == "This drill could not make a question.")
     }
 }
