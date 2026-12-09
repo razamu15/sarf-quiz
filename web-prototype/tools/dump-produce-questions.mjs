@@ -35,26 +35,11 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-// FUTURE FIX, one seeded random: dump-parse-questions.mjs and
-// dump-derived-questions.mjs have the same mulberry32; the
-// dumps that seed Math.random should share one copy.
-/**
- * A seeded stand-in for Math.random (mulberry32), installed before the quiz
- * modules load so every draw in the dump is the same on every run.
- *
- * Used by: everything below, through Math.random.
- */
-function seededRandom(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6D2B79F5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-Math.random = seededRandom(20261109);
+import { seededMathRandom } from './seeded-math-random.mjs';
+
+// Installed before the quiz modules load so every draw in the dump is the same
+// on every run.
+Math.random = seededMathRandom(20261109);
 
 const { quizPlan } = await import('../js/quiz/quiz-plan.js');
 const { wordPool } = await import('../js/quiz/word-pool.js');
