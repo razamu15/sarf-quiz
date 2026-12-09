@@ -7,6 +7,16 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-09 — Results loses "Drill these again"
+
+- After user testing, the Drill these N again button is gone from Results. Same setup again and Done stay.
+- App only. The replay behind the button stays in SarfQuiz with no screen calling it; the debug history seeder
+  still seeds such sessions, and saved ones still show in History.
+- Spec D-50 marked changed; ledger D131. Card: `docs/max/cards/ut-drill.md`.
+- On `u/ut-drill`; not merged into main. 39 tests in the five suites touched pass. The screen itself was not
+  looked at in the simulator.
+- Decided: the unused replay path stays.
+
 ## 2026-12-08 — future fixes: the small ones done, the rest given one name each
 
 - Read all 92 `FUTURE FIX` comments. 27 are cleared; 65 remain, every one named.

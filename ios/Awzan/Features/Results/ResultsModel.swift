@@ -15,10 +15,9 @@ import SarfQuiz
 ///     byQuestion               doer 7/10 · form 9/10 · …     worst first
 ///     vocabulary               تَنْصُرُ “she helps / will help” · …
 ///     dayStreak                5 days, read once the session is saved
-///     exits                    drill these 3 again · same setup again · done
+///     exits                    same setup again · done
 ///
-/// It starts no run. The quiz cover starts Same setup again from the run's pool,
-/// and Drill these again from the questions its exit hands it.
+/// It starts no run. The quiz cover starts Same setup again from the run's pool.
 ///
 /// Used by: the Results screen (makes it once from the cover's finished run) and
 /// its sections.
@@ -52,7 +51,7 @@ struct ResultsModel {
     let dayStreak: Int?
 
     /// The ways out, in the order the screen offers them.
-    let exits: [Exit]
+    let exits: [Exit] = [.sameSetupAgain, .done]
 
     /// Results for a run once it is over, with the streak read from saved history
     /// as of `now`. Every answer is saved as it is given, so the session's own
@@ -85,7 +84,6 @@ struct ResultsModel {
         byQuestion = Self.byQuestion(of: run.answers)
         vocabulary = Self.vocabulary(of: run.answers)
         dayStreak = try? readDayStreak()
-        exits = Self.exits(missing: wrongAnswers.map(\.question))
     }
 
     /// Each category's verdicts, right out of answered, worst first. A category
@@ -143,19 +141,5 @@ struct ResultsModel {
             entries[key] = VocabularyEntry(word: word, readings: answer.question.feedback.readings)
         }
         return keysInOrder.compactMap { entries[$0] }
-    }
-
-    // CHOICE: in the order the buttons stack: Drill these again above Same setup
-    // again, Done last.
-    /// The ways out: Drill these again only when something was missed, then Same
-    /// setup again and Done.
-    ///
-    ///     two missed   →   drillTheMisses([the two]) · sameSetupAgain · done
-    ///     none missed  →   sameSetupAgain · done
-    ///
-    /// Used by: init(finished:).
-    private static func exits(missing missedQuestions: [Question]) -> [Exit] {
-        if missedQuestions.isEmpty { return [.sameSetupAgain, .done] }
-        return [.drillTheMisses(missedQuestions), .sameSetupAgain, .done]
     }
 }

@@ -1,14 +1,13 @@
-// Results' ways out, docked at the bottom: Drill these again when something was missed, Same setup again, Done.
+// Results' ways out, docked at the bottom: Same setup again, Done.
 
 import SwiftUI
 
-// CHOICE: Same setup again is the one primary button; Drill these again and Done
-// are outlined, as the design draws Done.
+// CHOICE: Same setup again is the one primary button; Done is outlined, as the
+// design draws it.
 /// The ways out, full width and stacked in the model's order, docked under the
-/// scroll: Drill these N again only after a miss, then Same setup again, then
-/// Done. When Same setup again drew no question, a line over them says so.
+/// scroll: Same setup again, then Done. When Same setup again drew no question,
+/// a line over them says so.
 ///
-///     [ Drill these 2 again ]
 ///     [■ Same setup again  ■]
 ///     [        Done         ]
 ///
@@ -30,7 +29,7 @@ struct ResultsButtonsSection: View {
                 case .sameSetupAgain:
                     Button(exit.label) { leave(exit) }
                         .buttonStyle(.midadPrimary)
-                case .drillTheMisses, .done:
+                case .done:
                     Button(exit.label) { leave(exit) }
                         .buttonStyle(.midadSecondary)
                 }

@@ -37,7 +37,7 @@
 | The welcome screen's *Start my first drill* | the same Sound-verbs drill Home's *Start* starts (D-84) |
 | Practice *Start* | a session from the plan; fixed 5 / 10 / 20 or endless |
 | Results *Same setup again* | the same plan, a fresh draw |
-| Results *Drill these again* | the missed questions **verbatim** (D-50) |
+| ~~Results *Drill these again*~~ | the missed questions **verbatim**. The button left Results on 2026-12-09 (D-50); no screen starts this run |
 
 Ends in **Results** (inside the same cover). ✕ or *Done* returns to the **tab you started from** (D-09). The quiz has no tab of its own.
 

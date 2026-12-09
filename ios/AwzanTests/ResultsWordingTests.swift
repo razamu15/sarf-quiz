@@ -62,12 +62,8 @@ struct ResultsWordingTests {
         #expect(ResultsModel(finished: run, readDayStreak: { throw StreakReadFailure() }).streakLine == nil)
     }
 
-    /// Drill these again counts what it asks; one miss reads as one.
-    @Test func eachWayOutHasItsButton() throws {
-        let card = try ResultsAnswers.taNsuruCard()
-        #expect(ResultsModel.Exit.drillTheMisses([card, card, card]).label == "Drill these 3 again")
-        #expect(ResultsModel.Exit.drillTheMisses([card, card]).label == "Drill these 2 again")
-        #expect(ResultsModel.Exit.drillTheMisses([card]).label == "Drill this one again")
+    /// Each way out has its own button text.
+    @Test func eachWayOutHasItsButton() {
         #expect(ResultsModel.Exit.sameSetupAgain.label == "Same setup again")
         #expect(ResultsModel.Exit.done.label == "Done")
     }

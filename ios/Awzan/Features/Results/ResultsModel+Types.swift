@@ -74,19 +74,16 @@ extension ResultsModel {
         let readings: [String]
     }
 
-    // CHOICE: the model lists which ways out are open and what each hands the
-    // quiz cover. It starts no run: the cover starts both new rounds.
+    // CHOICE: the model lists which ways out are open. It starts no run: the
+    // cover starts the new round.
     /// One way to leave Results. Same setup again starts from the run's own pool,
     /// so it carries nothing.
     ///
-    ///     drillTheMisses   the questions missed, in the order asked   Drill these 2 again
-    ///     sameSetupAgain                                              Same setup again
-    ///     done                                                        Done
+    ///     sameSetupAgain   Same setup again
+    ///     done             Done
     ///
     /// Used by: ResultsModel.exits, the buttons, the quiz cover (each one's intent).
     enum Exit: Hashable {
-        /// Ask every question missed again, exactly as it was asked.
-        case drillTheMisses([Question])
         /// The same plan, a fresh draw.
         case sameSetupAgain
         /// Close the quiz.
