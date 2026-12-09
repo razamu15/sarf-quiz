@@ -7,8 +7,6 @@ import Foundation
 // the app can leave the doer style out and get the pronoun card without saying so.
 
 extension QuizRun {
-    // The app's debug build has the same start, for its previews; this one, in the
-    // tests' own module, is the one the tests call.
     /// A drawn run whose cards ask the doer by pronoun.
     ///
     /// Used by: ResultsRuns, QuizModelRuns, HistoryRecorderTests, AppModelHistoryStoreTests.

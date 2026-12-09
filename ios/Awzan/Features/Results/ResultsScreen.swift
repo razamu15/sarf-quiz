@@ -161,7 +161,8 @@ struct ResultsScreen: View {
                                       configurations: ModelConfiguration(isStoredInMemoryOnly: true))
     let pool = WordPool(plan: PlanDraft.firstOpen(length: .fixed(4)).plan(playableTypes: [.salim]),
                         lexicon: lexicon, conjugation: conjugation)
-    let run = QuizRun.start(drawingFrom: pool, as: .preset(.salim), recorder: NoHistoryRecorder(),
+    let run = QuizRun.start(drawingFrom: pool, as: .preset(.salim), doerQuestionStyle: .pronoun,
+                            recorder: NoHistoryRecorder(),
                             random: SystemRandomNumberGenerator(), now: Date.init)!
     while true {
         guard case .parse(let rows) = run.currentQuestion.response else { break }

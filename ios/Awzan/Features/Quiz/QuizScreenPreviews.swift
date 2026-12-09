@@ -14,7 +14,8 @@ import SwiftUI
     var draft = PlanDraft.firstOpen(length: .fixed(5))
     draft.quizType = quizType
     let pool = WordPool(plan: draft.plan(playableTypes: [.salim]), lexicon: lexicon, conjugation: conjugation)
-    let run = QuizRun.start(drawingFrom: pool, as: .custom, recorder: NoHistoryRecorder(),
+    let run = QuizRun.start(drawingFrom: pool, as: .custom, doerQuestionStyle: .pronoun,
+                            recorder: NoHistoryRecorder(),
                             random: SystemRandomNumberGenerator(), now: Date.init)!
     return QuizScreen(run: run, finish: {}, quit: {}, lexicon: lexicon, conjugation: conjugation,
                       fullTableLabelling: Settings().fullTableLabelling, showsWhyButtons: true, guide: nil)
