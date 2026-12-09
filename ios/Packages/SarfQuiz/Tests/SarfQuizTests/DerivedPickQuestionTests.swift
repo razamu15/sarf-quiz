@@ -110,7 +110,7 @@ struct DerivedPickQuestionTests {
         #expect(made.allSatisfy { $0 == nil })
     }
 
-    // FUTURE FIX, a verb with no nouns: ولي has none only while lafīf has no
+    // FUTURE FIX, lafīf engine: ولي has none only while lafīf has no
     // engine. When it gets one, this test needs another verb with no nouns.
     /// A lafīf verb has no nouns yet, so nothing to choose between.
     @Test func aVerbWithNoNounsIsNotAsked() throws {

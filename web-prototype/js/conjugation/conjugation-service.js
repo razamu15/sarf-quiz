@@ -29,7 +29,7 @@
 // The full-table API powers the Tables browser and the parity tests.
 //
 // ---------------------------------------------------------------------------
-// FUTURE FIX — SEGMENTED OUTPUT (prefix / stem / suffix). Not built.
+// FUTURE FIX, segmented output: prefix / stem / suffix. Not built.
 //
 // Every word this service returns is a finished string, and two things the
 // visual design needs cannot be done to a string:

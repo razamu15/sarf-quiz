@@ -64,7 +64,7 @@ struct CorpusComparison {
     /// Used by: SalimParityTests, WithEngineTests, CorpusComparisonTests, each
     /// engine's parity test.
     ///
-    /// FUTURE FIX: `fullTable` isn't compared, only one word at a time. An engine
+    /// FUTURE FIX, a whole chart compared: `fullTable` isn't compared, only one word at a time. An engine
     /// that overrides `conjugateTable` needs its own test that a whole chart is
     /// its words one by one, as sālim's `aWholeChartIsItsWordsOneByOne` is.
     mutating func compareEveryRootForm(of group: VerbTypeGroup, service: ConjugationService,
