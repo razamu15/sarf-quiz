@@ -58,3 +58,53 @@ No assertion was changed or removed.
 - Older cards (`skeleton-pool`, `skeleton-run`, `s4-9`, `derived-fixes`, `s2-2-2-3`) still describe these
   `FUTURE FIX` comments as open. They are records, so I left them.
 - I did not run the SarfCore or app suites, as the brief says.
+
+## ff-pkg-2: the stem types the engines share
+
+### Done
+
+- `c37d0fa3` Sālim's three stem types left `SalimGrammar` for `Models/GrammarTypes.swift`: `Stem` is now
+  `VerbStem`, `FormStems` is `VerbFormStems`, `NounStems` is `UniformNounStems`. Sālim, mahmūz, mithāl, muḍāʿaf and
+  ajwaf's `sound` case point at them. Muḍāʿaf's `typealias NounStems` is gone. The `FUTURE FIX, shared stem types`
+  comments (mahmūz, mithāl) and `FUTURE FIX, shared noun stems` (muḍāʿaf) are deleted.
+- `4de983c3` Nāqiṣ's and ajwaf's `NounStem` and `NounStems` were the same in every case and field (a `template`
+  case and a `perVerbType([VerbType: String])` case; three optional fields; the same subscript), so they became one
+  pair, `VerbTypeNounStem` and `VerbTypeNounStems`, in `GrammarTypes.swift`. The `FUTURE FIX, shared noun stem types`
+  comment is deleted.
+- `GrammarTypes.swift` is 179 lines, so no new file.
+- Muḍāʿaf keeps its own nested `Stem` and `FormStems`: they have different cases (`madi`, `mudari`, merged and apart
+  templates), so they are not the sālim types.
+- Test edits, type names only, no assertion touched: `MithalGrammarTests` (`SalimGrammar.FormStems` and
+  `SalimGrammar.Stem` became `VerbFormStems` and `VerbStem`), `AjwafGrammarTests` and `NaqisGrammarTests`
+  (`AjwafGrammar.NounStem` and `NaqisGrammar.NounStem` became `VerbTypeNounStem`).
+
+### Not done and why
+
+Nothing left over.
+
+### Tests run
+
+`swift test --package-path .../u-ff-pkg/ios/Packages/SarfCore`
+
+- Before: 494 tests in 95 suites, passed, 2 known issues.
+- After: 494 tests in 95 suites, passed, the same 2 known issues.
+- `swift build --package-path .../ios/Packages/SarfQuiz`: build complete.
+
+### Names chosen
+
+| Name | What it is |
+|---|---|
+| `VerbStem` | One stem template (template, per bāb, or no chart); was `SalimGrammar.Stem` |
+| `VerbFormStems` | The four verb stems of a form; was `SalimGrammar.FormStems` |
+| `UniformNounStems` | Noun templates that are one string per noun for every root; was `SalimGrammar.NounStems` |
+| `VerbTypeNounStem` | A noun template that may differ by verb type; was `NaqisGrammar.NounStem` and `AjwafGrammar.NounStem` |
+| `VerbTypeNounStems` | The three of those for a form; was the two `NounStems` of nāqiṣ and ajwaf |
+
+"Uniform" and "VerbType" are the words that tell the two noun families apart: one string for every root, against a
+choice per verb type.
+
+### Not checked
+
+- Older cards (`r2`, `r3`, `r4`, `r5`, `r2-d5`) and `docs/max/walkthroughs/wave-1-names.md` still use the old names
+  `SalimGrammar.FormStems` and the others. They are records, so I left them.
+- The app suite was not run, as the brief says.
