@@ -171,6 +171,7 @@ final class TablesModel {
         }
     }
 
-    // FUTURE FIX: a verb stays shown if a content switch holds its type back while
-    // it is open. The search stops listing it; the bar and the chart do not notice.
+    // FUTURE FIX, a held-back verb stays shown: a verb stays shown if a content switch
+    // holds its type back while it is open. The search stops listing it; the bar and
+    // the chart do not notice.
 }

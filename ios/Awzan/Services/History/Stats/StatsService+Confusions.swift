@@ -5,9 +5,9 @@ import SarfQuiz
 import SwiftData
 
 extension StatsService {
-    // FUTURE FIX, a saved answer given in another mode than its question's: it
-    // decodes, and Confusion.all stops the app on it. Once Answer's decoding refuses
-    // one, it reads back as unreadable here and is counted.
+    // FUTURE FIX, decoding refuses a mismatched saved record: a saved answer given in
+    // another mode than its question's decodes, and Confusion.all stops the app on it.
+    // Once Answer's decoding refuses one, it reads back as unreadable here and is counted.
     /// The mistakes made most often, at most `count`: each wrong verdict of every
     /// saved answer, read back as what was picked against what was wanted, and
     /// counted. Ties go to the one made last, then to the category first in case
