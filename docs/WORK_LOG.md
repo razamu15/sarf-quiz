@@ -15,7 +15,7 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 - Spec D-50 marked changed; ledger D131. Card: `docs/max/cards/ut-drill.md`.
 - On `u/ut-drill`; not merged into main. 39 tests in the five suites touched pass. The screen itself was not
   looked at in the simulator.
-- **Left:** whether the unused replay path is removed too.
+- Decided: the unused replay path stays.
 
 ## 2026-12-07 — user testing, second round: wrong ḥarakāt, the charts card, a language audit
 
