@@ -9,7 +9,7 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ## 2026-12-08 — future fixes: the small ones done, the rest given one name each
 
-- Read all 92 `FUTURE FIX` comments. 23 are cleared; 69 remain, every one named.
+- Read all 92 `FUTURE FIX` comments. 27 are cleared; 65 remain, every one named.
 - **Done, nothing a student sees changes:** one copy of each test helper in SarfQuiz and the app; counts and
   percentages, the quoting rule and the chart label each in one shared file; `CategoryAccuracy` moved to Results;
   the unread `readAt` dropped; one seeded random for the dump tools (fixtures byte-identical).
@@ -18,9 +18,9 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 - Cards: `docs/max/cards/ff-pkg.md`, `docs/max/cards/ff-app.md`. On `u/ff-app`; not merged into main.
 - Tests: app 1,385, SarfQuiz 1,018, SarfCore 494, web smoke 548, all passing.
 - **Undone:** the engines' stem types had been moved into `GrammarTypes.swift`. That broke a design decision
-  (each verb type keeps its own types, `TECHNICAL_PLAN` A.2), so it is reverted. The four comments that ask for
-  that move are back and are wrong as written.
-- **Left:** the new names to confirm (on the cards); VoiceOver not listened to; the 69 kept fixes, most of which
+  (each verb type keeps its own types, `TECHNICAL_PLAN` A.2), so it is reverted. The four comments that asked
+  for that move are deleted.
+- **Left:** the new names to confirm (on the cards); VoiceOver not listened to; the 65 kept fixes, most of which
   change a look or a behaviour and need the owner.
 
 ## 2026-12-07 — user testing, second round: wrong ḥarakāt, the charts card, a language audit
