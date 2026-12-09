@@ -1,4 +1,4 @@
-// The Quiz screen's own words: the bar's count, the rows-missed line, the diff's note, a tip's line, the chart's label, and the button and alert words.
+// The Quiz screen's own words: the bar's count, the rows-missed line, the diff's note, a tip's line, and the button and alert words.
 
 import SarfCore
 import Testing
@@ -74,21 +74,6 @@ struct QuizCopyTests {
         // No tip in the tables lacks an example today, so this one is made here.
         let withoutExample = Tip(id: "no-example", english: "The rule alone.", arabicExample: nil)
         #expect(QuizCopy.tipLine(withoutExample) == TipLine(rule: "The rule alone.", arabicExample: nil))
-    }
-
-    // MARK: The Full table peek
-
-    /// The chart in words: the past names its voice, the present its voice and mood, the command neither.
-    @Test(arguments: [
-        (VerbForm.i, ChartShape(tense: .madi, voice: .malum, mood: nil), "Form I · māḍī · maʿrūf"),
-        (VerbForm.i, ChartShape(tense: .madi, voice: .majhul, mood: nil), "Form I · māḍī · majhūl"),
-        (VerbForm.i, ChartShape(tense: .mudari, voice: .majhul, mood: .nasb), "Form I · muḍāriʿ · majhūl · manṣūb"),
-        (VerbForm.x, ChartShape(tense: .mudari, voice: .malum, mood: .jazm), "Form X · muḍāriʿ · maʿrūf · majzūm"),
-        (VerbForm.ii, ChartShape(tense: .amr, voice: .malum, mood: nil), "Form II · amr"),
-    ])
-    func theChartsLabel(form: VerbForm, shape: ChartShape?, label: String) throws {
-        let shape = try #require(shape)
-        #expect(QuizCopy.chartLabel(form: form, shape: shape) == label)
     }
 
     // MARK: The words on the buttons

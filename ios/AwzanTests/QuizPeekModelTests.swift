@@ -24,7 +24,7 @@ struct QuizPeekModelTests {
     @Test func aPresentChartOutlinesEveryRightDoer() throws {
         let peek = try peek(.mudariMalumRaf, at: .p3fs, outlined: [.p3fs, .p2ms])
         #expect(peek.citation == "نَصَرَ يَنْصُرُ")
-        #expect(peek.chartLabel == QuizCopy.chartLabel(form: .i, shape: .mudariMalumRaf))
+        #expect(peek.chartLabel == "Form I · muḍāriʿ · maʿrūf · marfūʿ")
         #expect(peek.layout == .fullChart)
         #expect(peek.cells.map(\.pronoun) == [
             "هُوَ", "هُمَا", "هُمْ", "هِيَ", "هُمَا", "هُنَّ",

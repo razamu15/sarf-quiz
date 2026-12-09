@@ -22,12 +22,7 @@ extension TablesModel.ChartLine {
     ///     Form I · amr
     ///
     /// Used by: the line above "View the table".
-    var title: String {
-        var parts = ["Form \(form.rawValue)", tense.term.english]
-        if let voice { parts.append(voice.term.english) }
-        if let mood { parts.append(mood.term.english) }
-        return parts.joined(separator: " · ")
-    }
+    var title: String { ChartWording.label(form: form, tense: tense, voice: voice, mood: mood) }
 
     /// "14 ṣiyagh", or "6 ṣiyagh" for the command.
     var countText: String { "\(rowCount) ṣiyagh" }

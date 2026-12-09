@@ -266,7 +266,11 @@ extension QuizModel {
         /// `Form I · muḍāriʿ · maʿrūf · marfūʿ`.
         ///
         /// Used by: QuizPeekModel, for the peek's head; QuizModelSheetTests.
-        var label: String { QuizCopy.chartLabel(form: wordSpec.form, shape: shape) }
+        var label: String {
+            // The command has one voice, so it names none.
+            ChartWording.label(form: wordSpec.form, tense: shape.tense,
+                               voice: shape.tense == .amr ? nil : shape.voice, mood: shape.mood)
+        }
     }
 
     // CHOICE: the letters and the note are plain values, not optionals: a typed miss

@@ -26,8 +26,7 @@ extension WordSpec {
 ///     divergesAt(3)                                             It diverges at letter 4.
 ///     lettersDiffer(3)                                          3 letters differ.
 ///
-/// Used by: QuizModel (the bar, the dropped rows, the answer sheet, the chart's
-/// label); the Quiz screen and its sections (the bar, the Quit alert, Check, the
+/// Used by: QuizModel (the bar, the dropped rows, the answer sheet); the Quiz screen and its sections (the bar, the Quit alert, Check, the
 /// sheet, the typed field and the Full table peek); QuizCopyTests; Results, where
 /// it shows what the quiz showed (a tip's line, the peek's heads).
 enum QuizCopy {
@@ -259,29 +258,6 @@ enum QuizCopy {
     static let gotIt = "Got it"
 
     // MARK: The Full table peek
-
-    // FUTURE FIX, one chart label: Tables' `ChartLine.title` names a chart the same
-    // way. The two belong in one file the screens share.
-    /// The chart the Full table opens, in words. The present adds its mood; the
-    /// command has one voice, so it names none.
-    ///
-    ///     .i, past maʿrūf             Form I · māḍī · maʿrūf
-    ///     .i, present majhūl manṣūb   Form I · muḍāriʿ · majhūl · manṣūb
-    ///     .ii, command                Form II · amr
-    ///
-    /// Used by: QuizModel.FullTableChart.label.
-    static func chartLabel(form: VerbForm, shape: ChartShape) -> String {
-        switch shape.tense {
-        case .madi:
-            return [form.name, shape.tense.term.english, shape.voice.term.english].joined(separator: " · ")
-        case .mudari:
-            guard let mood = shape.mood else { preconditionFailure("a muḍāriʿ chart has a mood") }
-            return [form.name, shape.tense.term.english, shape.voice.term.english, mood.term.english]
-                .joined(separator: " · ")
-        case .amr:
-            return [form.name, shape.tense.term.english].joined(separator: " · ")
-        }
-    }
 
     /// The Full table peek's one button, which closes it.
     ///
