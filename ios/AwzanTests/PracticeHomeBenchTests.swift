@@ -7,7 +7,7 @@ import Testing
 struct PracticeHomeBenchTests {
     /// agent-gallery-shot.sh takes these names, so they are pinned as literals.
     @Test func eachPageIsShownAloneByItsName() {
-        for name in ["chart-scope", "disclosure-card", "setup-bar", "drill-card", "list-and-quote"] {
+        for name in ["chart-scope", "disclosure-card", "start-row", "drill-card", "list-and-quote"] {
             #expect(DesignSystemGallery.Page(named: name) == .bench(id: name), "\(name)")
             #expect(DesignSystemGallery.Page.names.contains(name), "\(name)")
         }

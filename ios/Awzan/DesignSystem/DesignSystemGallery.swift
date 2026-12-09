@@ -19,7 +19,7 @@ struct DesignSystemGallery: View {
         GalleryBench(id: "typed-answer", title: "The typed answer") { AnswerBench.typedAnswer },
         GalleryBench(id: "chart-scope", title: "Practice · chart scope") { PracticeHomeBench.chartScopePage },
         GalleryBench(id: "disclosure-card", title: "Practice · disclosure cards") { PracticeHomeBench.disclosureCards },
-        GalleryBench(id: "setup-bar", title: "Practice · setup bar") { PracticeHomeBench.setupBarPage },
+        GalleryBench(id: "start-row", title: "Practice · floating Start row") { PracticeHomeBench.startRowPage },
         GalleryBench(id: "drill-card", title: "Home · Quick practice") { PracticeHomeBench.drillCardPage },
         GalleryBench(id: "list-and-quote", title: "Home and More · list rows and quote") { PracticeHomeBench.listAndQuotePage },
         GalleryBench(id: "stats-components", title: "Stats components") { StatsComponentsBench.mainPage },

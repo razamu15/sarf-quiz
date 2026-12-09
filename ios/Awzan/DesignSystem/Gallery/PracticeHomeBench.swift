@@ -8,8 +8,8 @@ import SwiftUI
 ///
 /// CHOICE: five pages, not one, because the components fill five screens and a
 /// screenshot does not scroll. Their ids are `chart-scope`, `disclosure-card`,
-/// `setup-bar`, `drill-card` and `list-and-quote`; PracticeHomeBenchTests
-/// pins them. `setup-bar` now shows the floating Start row, under its old id.
+/// `start-row`, `drill-card` and `list-and-quote`; PracticeHomeBenchTests
+/// pins them.
 ///
 /// CHOICE: the components' previews draw these samples too, so each sample is
 /// written once.
@@ -142,16 +142,14 @@ enum PracticeHomeBench {
 
     // MARK: - Floating Start row
 
-    // CHOICE: the page keeps the name `setupBarPage` and the id `setup-bar`, which
-    // DesignSystemGallery and the gallery scripts call it by.
-    // FUTURE FIX: rename the page and id to the floating row's, with the scripts. And
-    // design/midad/tokens.json still describes "the setup bar" and has a
-    // `setupBarHeight` no view reads; change it there and re-run the generator.
+    // FUTURE FIX, setup bar in the design tokens: design/midad/tokens.json still
+    // describes "the setup bar" and has a `setupBarHeight` no view reads; change it
+    // there and re-run the generator.
     /// The floating row ready, then blocked with the line for an empty setup and with
     /// the line for a Start that drew nothing, each over a strip of page.
     ///
-    /// Used by: the setup-bar page, and FloatingStartRow's previews.
-    @MainActor static var setupBarPage: some View {
+    /// Used by: the start-row page, and FloatingStartRow's previews.
+    @MainActor static var startRowPage: some View {
         VStack(spacing: Midad.space8) {
             startRowReady
             startRowWithNothingInScope
@@ -161,21 +159,21 @@ enum PracticeHomeBench {
 
     /// Ready: the lengths with 15 chosen, and Start.
     ///
-    /// Used by: the setup-bar page.
+    /// Used by: the start-row page.
     @MainActor static var startRowReady: some View {
         startRow(.ready)
     }
 
     /// Nothing in scope: the line above the row, and Start off.
     ///
-    /// Used by: the setup-bar page.
+    /// Used by: the start-row page.
     @MainActor static var startRowWithNothingInScope: some View {
         startRow(.blocked(reason: "Nothing — widen the selection"))
     }
 
     /// A Start drew nothing: its own line above the row, and Start off.
     ///
-    /// Used by: the setup-bar page.
+    /// Used by: the start-row page.
     @MainActor static var startRowAfterNothingWasDrawn: some View {
         startRow(.blocked(reason: "No question could be drawn — widen the selection"))
     }

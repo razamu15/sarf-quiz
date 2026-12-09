@@ -128,15 +128,15 @@ private struct FloatingStartStyle: ButtonStyle {
 // MARK: - Previews
 
 #Preview("FloatingStartRow · ready, and blocked", traits: .sizeThatFitsLayout) {
-    PracticeHomeBench.setupBarPage.frame(width: 390).background(Midad.ground)
+    PracticeHomeBench.startRowPage.frame(width: 390).background(Midad.ground)
 }
 
 #Preview("FloatingStartRow · Night", traits: .sizeThatFitsLayout) {
-    PracticeHomeBench.setupBarPage.frame(width: 390).background(Midad.ground)
+    PracticeHomeBench.startRowPage.frame(width: 390).background(Midad.ground)
         .preferredColorScheme(.dark)
 }
 
 #Preview("FloatingStartRow · largest text", traits: .sizeThatFitsLayout) {
-    PracticeHomeBench.setupBarPage.frame(width: 390).background(Midad.ground)
+    PracticeHomeBench.startRowPage.frame(width: 390).background(Midad.ground)
         .environment(\.dynamicTypeSize, .accessibility5)
 }
