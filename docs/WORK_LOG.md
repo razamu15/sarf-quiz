@@ -7,6 +7,20 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-08 — future fixes: the small ones done, the rest given one name each
+
+- Read all 92 `FUTURE FIX` comments. 27 are cleared; 65 remain, every one named, the same fix under one name.
+- **Done, nothing a student sees changes:** one copy of each test helper in SarfQuiz and the app; the stem types
+  the engines share moved to `GrammarTypes.swift`; counts and percentages, the quoting rule and the chart label
+  each in one shared file; `CategoryAccuracy` moved to Results; the unread `readAt` dropped; one seeded random
+  for the dump tools (fixtures byte-identical).
+- **VoiceOver only:** ∞ is read as "Endless"; a greyed-out comparison preset reads its reason.
+- The gallery page "Practice · setup bar" is now "Practice · floating Start row" (id `start-row`).
+- Cards: `docs/max/cards/ff-pkg.md`, `docs/max/cards/ff-app.md`. On `u/ff-app`; not merged into main.
+- Tests: app 1,385, SarfQuiz 1,018, SarfCore 494, web smoke 548, all passing.
+- **Left:** the new names to confirm (on the cards); VoiceOver not listened to; the 65 kept fixes, most of which
+  change a look or a behaviour and need the owner.
+
 ## 2026-12-07 — user testing, second round: wrong ḥarakāt, the charts card, a language audit
 
 - **Write the word:** a typed miss marks every letter whose ḥaraka is wrong, not only the first. With an extra or
