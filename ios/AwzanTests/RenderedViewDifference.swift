@@ -22,21 +22,7 @@ extension RenderedView {
     /// out; SheetSurfaceTests, to see that a handle is drawn as the still bar is.
     func difference(from other: RenderedView) throws -> (area: CGFloat, bounds: CGRect?) {
         try #require(size == other.size, "two drawings of different sizes: \(size) and \(other.size)")
-        // FUTURE FIX, one pixel scan: `area(of:)`, `bounds(of:)`, `span(of:)` and
-        // `longestRun(of:)` each repeat this scan. One scan should serve all five.
-        // One step is one pixel at the 3x the view is drawn at.
-        let step: CGFloat = 1 / 3
-        var count = 0
-        var bounds: CGRect?
-        for row in stride(from: step / 2, to: size.height, by: step) {
-            for column in stride(from: step / 2, to: size.width, by: step) {
-                let point = CGPoint(x: column, y: row)
-                guard pixel(at: point) != other.pixel(at: point) else { continue }
-                count += 1
-                let cell = CGRect(x: column - step / 2, y: row - step / 2, width: step, height: step)
-                bounds = bounds.map { $0.union(cell) } ?? cell
-            }
-        }
-        return (CGFloat(count) * step * step, bounds)
+        let differing = scan { pixel(at: $0) != other.pixel(at: $0) }
+        return (differing.area, differing.bounds)
     }
 }

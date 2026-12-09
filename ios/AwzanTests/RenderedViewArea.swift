@@ -14,24 +14,6 @@ extension RenderedView {
     /// FloatingStartRowTests, SetupAsksBlockTests, DrillCardTests, QuoteTests, ListRowTests and
     /// ScreenTitleTests, to measure how much of a colour a part adds.
     func area(of color: Color, tolerance: Int = 8) -> CGFloat {
-        var environment = EnvironmentValues()
-        environment.colorScheme = .light
-        let resolved = color.resolve(in: environment)
-        let target = [resolved.red, resolved.green, resolved.blue].map { Int(($0 * 255).rounded()) }
-        // One step is one pixel at the 3x the view is drawn at.
-        let step: CGFloat = 1 / 3
-        var count = 0
-        for row in stride(from: step / 2, to: size.height, by: step) {
-            for column in stride(from: step / 2, to: size.width, by: step) {
-                let pixel = pixel(at: CGPoint(x: column, y: row))
-                if pixel.alpha == 255
-                    && abs(pixel.red - target[0]) <= tolerance
-                    && abs(pixel.green - target[1]) <= tolerance
-                    && abs(pixel.blue - target[2]) <= tolerance {
-                    count += 1
-                }
-            }
-        }
-        return CGFloat(count) * step * step
+        scan(color: color, tolerance: tolerance).area
     }
 }
