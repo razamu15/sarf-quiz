@@ -9,11 +9,9 @@ import Testing
 ///
 ///     try BundledCorpus.rootsHash()   "sha256:893a…"
 ///
-/// Used by: DrillPresetPlanParityTests (the dump is of the bundled lexicon).
-///
-/// FUTURE FIX, one corpus hash reader: PoolParityTests, ParseQuestionParityTests,
-/// DerivedQuestionParityTests and FromMeaningQuestionParityTests each read the hash
-/// themselves; they should read this one.
+/// Used by: the parity tests' theDumpIsOfTheBundledLexicon (PoolParityTests,
+/// ParseQuestionParityTests, DerivedQuestionParityTests,
+/// FromMeaningQuestionParityTests, DrillPresetPlanParityTests).
 enum BundledCorpus {
     /// The one field read from golden-corpus.json. Used by: rootsHash().
     private struct CorpusHash: Decodable {
@@ -25,7 +23,7 @@ enum BundledCorpus {
     // of SwiftPM's build folder fails here, loudly.
     /// The hash golden-corpus.json carries.
     ///
-    /// Used by: DrillPresetPlanParityTests.theDumpIsOfTheBundledLexicon.
+    /// Used by: each parity test's theDumpIsOfTheBundledLexicon.
     static func rootsHash(sourceLocation: SourceLocation = #_sourceLocation) throws -> String {
         let sarfCoreBundle = try #require(Bundle(url: Bundle.module.bundleURL
             .deletingLastPathComponent().appending(path: "SarfCore_SarfCore.bundle")),
