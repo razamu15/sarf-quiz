@@ -15,7 +15,9 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 - A developer lever in More, "Doer row name", switches the word to **Subject**. It starts on Pronoun.
 - How: a `DoerRowName` value in SarfQuiz, passed into the glossary's labels from the setting. Never saved.
 - The options page is `.lavish/doer-wording/index.html` (in the main folder, not committed).
-- Spec D-92, ledger D132. Card: `docs/max/cards/ut-doer.md`. On `u/ut-doer`; not merged into main.
+- Spec D-92, ledger D132. Card: `docs/max/cards/ut-doer.md`.
+- Merged into main on 2026-12-09 together with the two entries below. On the merged tree: app 1,403, SarfQuiz
+  1,019, SarfCore 494, web smoke 548, all passing. Not pushed.
 - **Left:** pick Pronoun or Subject, then the lever goes (`FUTURE FIX, one word for the doer row`). The saved note
   "One written form, several readings: who the doer can be." keeps the old phrase. Sentences still say doer.
 
@@ -25,7 +27,7 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 - App only. The replay behind the button stays in SarfQuiz with no screen calling it; the debug history seeder
   still seeds such sessions, and saved ones still show in History.
 - Spec D-50 marked changed; ledger D131. Card: `docs/max/cards/ut-drill.md`.
-- On `u/ut-drill`; not merged into main. 39 tests in the five suites touched pass. The screen itself was not
+- Merged into main. 39 tests in the five suites touched pass. The screen itself was not
   looked at in the simulator.
 - Decided: the unused replay path stays.
 
@@ -37,7 +39,7 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
   the unread `readAt` dropped; one seeded random for the dump tools (fixtures byte-identical).
 - **VoiceOver only:** ∞ is read as "Endless"; a greyed-out comparison preset reads its reason.
 - The gallery page "Practice · setup bar" is now "Practice · floating Start row" (id `start-row`).
-- Cards: `docs/max/cards/ff-pkg.md`, `docs/max/cards/ff-app.md`. On `u/ff-app`; not merged into main.
+- Cards: `docs/max/cards/ff-pkg.md`, `docs/max/cards/ff-app.md`. Merged into main.
 - Tests: app 1,385, SarfQuiz 1,018, SarfCore 494, web smoke 548, all passing.
 - **Undone:** the engines' stem types had been moved into `GrammarTypes.swift`. That broke a design decision
   (each verb type keeps its own types, `TECHNICAL_PLAN` A.2), so it is reverted. The four comments that asked
