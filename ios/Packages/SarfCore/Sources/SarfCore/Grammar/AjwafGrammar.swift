@@ -81,7 +81,7 @@ enum AjwafGrammar {
         /// The ʿayn is a plain consonant: doubled in II and V (قَوَّمَ تَقَوَّمَ),
         /// after an alif in III and VI (قَاوَمَ تَقَاوَمَ). Nothing contracts, so
         /// the sālim stems are the answer.
-        case sound(SalimGrammar.FormStems)
+        case sound(VerbFormStems)
         case formI(FormIStems)
         case contractingMazid(ContractingMazidStems)
     }

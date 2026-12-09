@@ -17,58 +17,17 @@ private let SH = Mark.shadda
 ///
 /// Used by: SalimConjugator.
 enum SalimGrammar {
-    /// A stem is a template with 1, 2 and 3 where the radicals go. It leaves out
-    /// the last radical's ḥaraka, which the ending supplies.
-    enum Stem: Sendable {
-        /// One template, whatever the bāb.
-        case template(String)
-        /// One template for each bāb: Form I maʿlūm, where the ʿayn's vowel
-        /// comes from the bāb.
-        case perBab([Bab: String])
-        /// The form has no such chart: Form VII has no passive, and Form IX is
-        /// shown for recognition only.
-        case noChart
-
-        /// The template, or nil when there is none. A per-bāb stem asked without
-        /// a bāb has none: the bāb is never guessed.
-        func resolve(bab: Bab?) -> String? {
-            switch self {
-            case .template(let template): return template
-            case .perBab(let templates):  return bab.flatMap { templates[$0] }
-            case .noChart:                return nil
-            }
-        }
-    }
-
-    /// The four stems of one form. The command has none of its own: it reads
-    /// `mudariMalum`, the way every muḍāriʿ chart does.
-    struct FormStems: Sendable {
-        let madiMalum: Stem
-        let madiMajhul: Stem
-        let mudariMalum: Stem
-        let mudariMajhul: Stem
-
-        subscript(chart: StemChart) -> Stem {
-            switch chart {
-            case .madiMalum:    return madiMalum
-            case .madiMajhul:   return madiMajhul
-            case .mudariMalum:  return mudariMalum
-            case .mudariMajhul: return mudariMajhul
-            }
-        }
-    }
-
     // MARK: Stems
 
     /// The stems of a form. One stem per chart family, because the pattern (not
     /// the ending) is what the chart changes. Moods, which change only the
     /// endings, are not here.
-    static func stems(for form: VerbForm) -> FormStems {
+    static func stems(for form: VerbForm) -> VerbFormStems {
         switch form {
         case .i:
             // Read each bāb against its stem: `ia` shows kasra on the ʿayn in the
             // māḍī and fatḥa in the muḍāriʿ.
-            return FormStems(
+            return VerbFormStems(
                 madiMalum: .perBab([
                     .au: "1\(F)2\(F)3",
                     .ai: "1\(F)2\(F)3",
@@ -88,44 +47,44 @@ enum SalimGrammar {
                 ]),
                 mudariMajhul: .template("1\(S)2\(F)3"))
         case .ii:
-            return FormStems(
+            return VerbFormStems(
                 madiMalum: .template("1\(F)2\(SH)\(F)3"),
                 madiMajhul: .template("1\(D)2\(SH)\(K)3"),
                 mudariMalum: .template("1\(F)2\(SH)\(K)3"),
                 mudariMajhul: .template("1\(F)2\(SH)\(F)3"))
         case .iii:
-            return FormStems(
+            return VerbFormStems(
                 madiMalum: .template("1\(F)ا2\(F)3"),
                 madiMajhul: .template("1\(D)و2\(K)3"),
                 mudariMalum: .template("1\(F)ا2\(K)3"),
                 mudariMajhul: .template("1\(F)ا2\(F)3"))
         case .iv:
-            return FormStems(
+            return VerbFormStems(
                 madiMalum: .template("أ\(F)1\(S)2\(F)3"),
                 madiMajhul: .template("أ\(D)1\(S)2\(K)3"),
                 mudariMalum: .template("1\(S)2\(K)3"),
                 mudariMajhul: .template("1\(S)2\(F)3"))
         case .v:
-            return FormStems(
+            return VerbFormStems(
                 madiMalum: .template("ت\(F)1\(F)2\(SH)\(F)3"),
                 madiMajhul: .template("ت\(D)1\(D)2\(SH)\(K)3"),
                 mudariMalum: .template("ت\(F)1\(F)2\(SH)\(F)3"),
                 mudariMajhul: .template("ت\(F)1\(F)2\(SH)\(F)3"))
         case .vi:
-            return FormStems(
+            return VerbFormStems(
                 madiMalum: .template("ت\(F)1\(F)ا2\(F)3"),
                 madiMajhul: .template("ت\(D)1\(D)و2\(K)3"),
                 mudariMalum: .template("ت\(F)1\(F)ا2\(F)3"),
                 mudariMajhul: .template("ت\(F)1\(F)ا2\(F)3"))
         case .vii:
             // Lāzim: no passive.
-            return FormStems(
+            return VerbFormStems(
                 madiMalum: .template("ا\(K)ن\(S)1\(F)2\(F)3"),
                 madiMajhul: .noChart,
                 mudariMalum: .template("ن\(S)1\(F)2\(K)3"),
                 mudariMajhul: .noChart)
         case .viii:
-            return FormStems(
+            return VerbFormStems(
                 madiMalum: .template("ا\(K)1\(S)ت\(F)2\(F)3"),
                 madiMajhul: .template("ا\(D)1\(S)ت\(D)2\(K)3"),
                 mudariMalum: .template("1\(S)ت\(F)2\(K)3"),
@@ -133,13 +92,13 @@ enum SalimGrammar {
         case .ix:
             // Recognition only (the shadda does not unfold): display stems for the
             // citation, and no charts.
-            return FormStems(
+            return VerbFormStems(
                 madiMalum: .template("ا\(K)1\(S)2\(F)3\(SH)"),
                 madiMajhul: .noChart,
                 mudariMalum: .template("1\(S)2\(F)3\(SH)"),
                 mudariMajhul: .noChart)
         case .x:
-            return FormStems(
+            return VerbFormStems(
                 madiMalum: .template("ا\(K)س\(S)ت\(F)1\(S)2\(F)3"),
                 madiMajhul: .template("ا\(D)س\(S)ت\(D)1\(S)2\(K)3"),
                 mudariMalum: .template("س\(S)ت\(F)1\(S)2\(K)3"),
@@ -244,74 +203,59 @@ enum SalimGrammar {
 
     // MARK: Derived nouns (al-mushtaqqāt)
 
-    /// The three noun templates of one form. A noun the form doesn't have is nil.
-    struct NounStems: Sendable {
-        let ismFail: String?
-        let ismMaful: String?
-        let masdar: String?
-
-        subscript(type: DerivedNounType) -> String? {
-            switch type {
-            case .ismFail:  return ismFail
-            case .ismMaful: return ismMaful
-            case .masdar:   return masdar
-            }
-        }
-    }
-
     /// The noun templates of a form. The facts a form's nouns share across verb
     /// types (whether it has a passive) are not here.
-    static func nounStems(for form: VerbForm) -> NounStems {
+    static func nounStems(for form: VerbForm) -> UniformNounStems {
         switch form {
         case .i:
             // The masdar of Form I is samāʿī: it is stored per root, not built.
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "1\(F)ا2\(K)3",
                 ismMaful: "م\(F)1\(S)2\(D)و3",
                 masdar: nil)
         case .ii:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)1\(F)2\(SH)\(K)3",
                 ismMaful: "م\(D)1\(F)2\(SH)\(F)3",
                 masdar: "ت\(F)1\(S)2\(K)ي3")
         case .iii:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)1\(F)ا2\(K)3",
                 ismMaful: "م\(D)1\(F)ا2\(F)3",
                 masdar: "م\(D)1\(F)ا2\(F)3\(F)ة")
         case .iv:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)1\(S)2\(K)3",
                 ismMaful: "م\(D)1\(S)2\(F)3",
                 masdar: "إ\(K)1\(S)2\(F)ا3")
         case .v:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)ت\(F)1\(F)2\(SH)\(K)3",
                 ismMaful: "م\(D)ت\(F)1\(F)2\(SH)\(F)3",
                 masdar: "ت\(F)1\(F)2\(SH)\(D)3")
         case .vi:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)ت\(F)1\(F)ا2\(K)3",
                 ismMaful: "م\(D)ت\(F)1\(F)ا2\(F)3",
                 masdar: "ت\(F)1\(F)ا2\(D)3")
         case .vii:
             // Lāzim: nothing is done to the object, so no ism mafʿūl.
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)ن\(S)1\(F)2\(K)3",
                 ismMaful: nil,
                 masdar: "ا\(K)ن\(S)1\(K)2\(F)ا3")
         case .viii:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)1\(S)ت\(F)2\(K)3",
                 ismMaful: "م\(D)1\(S)ت\(F)2\(F)3",
                 masdar: "ا\(K)1\(S)ت\(K)2\(F)ا3")
         case .ix:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)1\(S)2\(F)3\(SH)",
                 ismMaful: nil,
                 masdar: "ا\(K)1\(S)2\(K)3\(F)ا3")
         case .x:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)س\(S)ت\(F)1\(S)2\(K)3",
                 ismMaful: "م\(D)س\(S)ت\(F)1\(S)2\(F)3",
                 masdar: "ا\(K)س\(S)ت\(K)1\(S)2\(F)ا3")

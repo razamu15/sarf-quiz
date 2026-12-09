@@ -62,3 +62,73 @@ struct MudariPrefixHaraka: Hashable, Sendable {
         }
     }
 }
+
+/// A stem is a template with 1, 2 and 3 where the radicals go. It leaves out
+/// the last radical's ḥaraka, which the ending supplies.
+///
+///     .template("1\(F)2\(F)3")        كَتَبَ     one template, whatever the bāb
+///     .perBab([.au: …, .ia: …])         Form I, where the bāb gives the ʿayn's vowel
+///
+/// Used by: VerbFormStems, SalimGrammar, MithalGrammar.
+enum VerbStem: Sendable {
+    /// One template, whatever the bāb.
+    case template(String)
+    /// One template for each bāb: Form I maʿlūm, where the ʿayn's vowel
+    /// comes from the bāb.
+    case perBab([Bab: String])
+    /// The form has no such chart: Form VII has no passive, and Form IX is
+    /// shown for recognition only.
+    case noChart
+
+    /// The template, or nil when there is none. A per-bāb stem asked without
+    /// a bāb has none: the bāb is never guessed.
+    func resolve(bab: Bab?) -> String? {
+        switch self {
+        case .template(let template): return template
+        case .perBab(let templates):  return bab.flatMap { templates[$0] }
+        case .noChart:                return nil
+        }
+    }
+}
+
+/// The four verb stems of one form. The command has none of its own: it reads
+/// `mudariMalum`, the way every muḍāriʿ chart does.
+///
+/// Used by: SalimGrammar.stems(for:), MahmuzGrammar.stems(for:),
+/// MithalGrammar.FormStemShape.mazid, AjwafGrammar.FormStemShape.sound.
+struct VerbFormStems: Sendable {
+    let madiMalum: VerbStem
+    let madiMajhul: VerbStem
+    let mudariMalum: VerbStem
+    let mudariMajhul: VerbStem
+
+    subscript(chart: StemChart) -> VerbStem {
+        switch chart {
+        case .madiMalum:    return madiMalum
+        case .madiMajhul:   return madiMajhul
+        case .mudariMalum:  return mudariMalum
+        case .mudariMajhul: return mudariMajhul
+        }
+    }
+}
+
+/// The three noun templates of one form, each one template for every root of the
+/// verb type. A noun the form doesn't have is nil.
+///
+///     UniformNounStems(ismFail: "1\(F)ا2\(K)3", ismMaful: …, masdar: nil)    Form I
+///
+/// Used by: SalimGrammar.nounStems(for:), MahmuzGrammar.nounStems(for:),
+/// MithalGrammar.nounStems(for:), MudaafGrammar.nounStems(for:).
+struct UniformNounStems: Sendable {
+    let ismFail: String?
+    let ismMaful: String?
+    let masdar: String?
+
+    subscript(type: DerivedNounType) -> String? {
+        switch type {
+        case .ismFail:  return ismFail
+        case .ismMaful: return ismMaful
+        case .masdar:   return masdar
+        }
+    }
+}
