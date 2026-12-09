@@ -16,11 +16,6 @@ private struct SteppingSource: RandomSource {
     }
 }
 
-/// Compiles only for a Sendable type.
-///
-/// Used by: everySourceIsSendable below.
-private func requireSendable<Value: Sendable>(_: Value.Type) {}
-
 /// Compiles only while every RandomSource is Sendable.
 ///
 /// Used by: aSourceCanBeHandedToAnotherThread.

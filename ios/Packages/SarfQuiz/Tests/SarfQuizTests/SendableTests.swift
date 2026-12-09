@@ -3,14 +3,6 @@
 import Testing
 @testable import SarfQuiz
 
-// FUTURE FIX, one requireSendable: RandomSourceTests has its own private copy.
-// Make this one internal and drop that one, in one change to both files.
-/// Compiles only for a Sendable type, so a type that stops being one stops the
-/// tests building.
-///
-/// Used by: the tests below.
-private func requireSendable<Value: Sendable>(_: Value.Type) {}
-
 @Suite("Sendable pool and rule values")
 struct SendableTests {
     /// The pool is made off the main thread, so all of it must be able to go

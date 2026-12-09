@@ -4,15 +4,6 @@ import Observation
 import Testing
 @testable import SarfQuiz
 
-// FUTURE FIX, one requireSendable: SendableTests and RandomSourceTests keep
-// their own private copies. Make one internal and drop the other two, in one
-// change to the three files.
-/// Compiles only for a Sendable type, so a type that stops being one stops the
-/// tests building.
-///
-/// Used by: the tests below.
-private func requireSendable<Value: Sendable>(_: Value.Type) {}
-
 /// Compiles only for an observed type, so a type that stops being one stops the
 /// tests building.
 ///
