@@ -65,7 +65,7 @@ enum QuizModelRuns {
             recorder: NoHistoryRecorder(), random: SeededRandomSource(seed: seed), now: { nineThirty }))
     }
 
-    /// A run that asks exactly these questions, as Drill these again does.
+    /// A run that asks exactly these questions, as they were asked before.
     ///
     /// Used by: QuizModelTests, QuizModelAnswerAreaTests, QuizModelSheetTests.
     static func asking(_ questions: [Question]) throws -> QuizRun {

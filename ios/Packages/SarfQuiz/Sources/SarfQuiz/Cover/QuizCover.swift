@@ -120,7 +120,7 @@ extension QuizCover {
     /// Starts a run of `misses`, asked exactly as they were, from the finished
     /// run's pool, and shows its questions in this cover. Stops on no misses.
     ///
-    /// Used by: Results' Drill these N again.
+    /// Used by: its tests; no screen calls it.
     public func drillAgain(_ misses: [Question]) {
         guard case .results(let run) = page else { preconditionFailure("drillAgain(_:) is for Results") }
         guard !misses.isEmpty else { preconditionFailure("drillAgain(_:) with no misses") }

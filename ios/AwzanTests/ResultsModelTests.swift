@@ -9,7 +9,7 @@ import Testing
 @Suite("The Results model over finished runs")
 struct ResultsModelTests {
     /// A Sound verbs drill of five parse cards, every one right: nothing to look
-    /// at again, every row five of five, and no Drill these again.
+    /// at again, every row five of five, and the same two ways out.
     @Test func aRunAllRightHasNothingToLookAtAgain() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.parsePlan(.fixed(5)), as: .preset(.salim), seed: 1)
         try ResultsRuns.play(run) { _ in true }
@@ -30,7 +30,7 @@ struct ResultsModelTests {
     }
 
     /// Match the meaning, five questions, every one wrong: each is a miss, in the
-    /// order asked, and Drill these again asks all five, as they were asked.
+    /// order asked, with the same two ways out.
     @Test func aRunAllWrongMissesEveryQuestionInTheOrderAsked() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.meaningPlan(.fixed(5)), as: .custom, seed: 2)
         try ResultsRuns.play(run) { _ in false }
@@ -40,7 +40,7 @@ struct ResultsModelTests {
         #expect(model.score.correct == 0)
         #expect(model.score.answered == 5)
         #expect(model.misses.map(\.wordSpec) == run.questions.map(\.wordSpec))
-        #expect(model.exits == [.drillTheMisses(run.questions), .sameSetupAgain, .done])
+        #expect(model.exits == [.sameSetupAgain, .done])
         #expect(model.byQuestion.map(\.judgementCategory) == [.fromMeaning])
         #expect(model.byQuestion.first?.accuracy.correct == 0)
         #expect(model.byQuestion.first?.accuracy.answered == 5)
@@ -76,7 +76,7 @@ struct ResultsModelTests {
         #expect(model.score.correct == 3)
         #expect(model.score.answered == 6)
         #expect(model.misses.map(\.wordSpec) == missed.map(\.wordSpec))
-        #expect(model.exits == [.drillTheMisses(missed), .sameSetupAgain, .done])
+        #expect(model.exits == [.sameSetupAgain, .done])
 
         for (miss, question) in zip(model.misses, missed) {
             guard case .parse(let rows) = question.response, let firstRow = rows.first else {
@@ -153,7 +153,7 @@ struct ResultsModelTests {
         #expect(model.score.answered == 3)
         let missed = [run.answers[0].question, run.answers[2].question]
         #expect(model.misses.map(\.wordSpec) == missed.map(\.wordSpec))
-        #expect(model.exits == [.drillTheMisses(missed), .sameSetupAgain, .done])
+        #expect(model.exits == [.sameSetupAgain, .done])
         let verdictCount = run.answers.map(\.verdicts.count).reduce(0, +)
         #expect(model.byQuestion.map(\.accuracy.answered).reduce(0, +) == verdictCount)
         let answeredWords = Set(run.answers.map { "\($0.question.wordSpec.rootKey) \(ResultsModel.word(of: $0.question))" })
@@ -161,7 +161,7 @@ struct ResultsModelTests {
     }
 
     /// A run quit before its first check: no score to speak of, nothing missed,
-    /// no rows, no words, and no Drill these again.
+    /// no rows, no words, and the same two ways out.
     @Test func aRunWithNoAnswersHasNothingInIt() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.parsePlan(.fixed(3)), as: .custom, seed: 6)
         run.end()

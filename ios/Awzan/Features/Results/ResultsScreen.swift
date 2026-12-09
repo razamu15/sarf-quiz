@@ -22,7 +22,7 @@ import UIKit
 ///     By question            Who the doer can be ▬▬▬ 1/1 · Tense ▭ 0/1
 ///     Vocabulary from this session
 ///     Added to your streak — five days.
-///     [ Drill these 2 again ] [■ Same setup again ■] [ Done ]
+///     [■ Same setup again ■] [ Done ]
 ///
 /// It starts no run: each button calls the quiz cover, which starts the new
 /// round or closes.
@@ -44,8 +44,6 @@ struct ResultsScreen: View {
     private let done: @MainActor () -> Void
     /// The quiz cover's fresh draw from the same pool: false when it drew nothing.
     private let sameSetupAgain: @MainActor () -> Bool
-    /// The quiz cover's run of the misses, asked as they were.
-    private let drillAgain: @MainActor ([Question]) -> Void
     /// The two services the peek's model is handed.
     private let lexicon: LexiconService
     private let conjugation: ConjugationService
@@ -54,12 +52,11 @@ struct ResultsScreen: View {
 
     /// Used by: QuizCoverScreen, and the preview below.
     init(run: QuizRun, stats: StatsService, done: @escaping @MainActor () -> Void,
-         sameSetupAgain: @escaping @MainActor () -> Bool, drillAgain: @escaping @MainActor ([Question]) -> Void,
+         sameSetupAgain: @escaping @MainActor () -> Bool,
          lexicon: LexiconService, conjugation: ConjugationService, fullTableLabelling: ParadigmGridLabelling) {
         _model = State(initialValue: ResultsModel(finished: run, stats: stats, now: .now))
         self.done = done
         self.sameSetupAgain = sameSetupAgain
-        self.drillAgain = drillAgain
         self.lexicon = lexicon
         self.conjugation = conjugation
         self.fullTableLabelling = fullTableLabelling
@@ -117,15 +114,15 @@ struct ResultsScreen: View {
     }
 
     /// Hands a way out to the quiz cover, once. Same setup again that drew no
-    /// question leaves Results up and says so. A Write the word replay on a phone
-    /// with no Arabic keyboard starts nothing and asks for it, as Practice's Start
-    /// does. A second tap while Results fades out does nothing.
+    /// question leaves Results up and says so. Same setup again on a Write the word
+    /// session, on a phone with no Arabic keyboard, starts nothing and asks for it,
+    /// as Practice's Start does. A second tap while Results fades out does nothing.
     ///
     /// Used by: the buttons.
     private func leave(_ exit: ResultsModel.Exit) {
         guard !hasLeft else { return }
         switch exit {
-        case .drillTheMisses, .sameSetupAgain:
+        case .sameSetupAgain:
             let installedKeyboardLanguages = UITextInputMode.activeInputModes.compactMap(\.primaryLanguage)
             if model.quizType.needsArabicKeyboard(installedKeyboardLanguages: installedKeyboardLanguages) {
                 asksForArabicKeyboard = true
@@ -135,9 +132,6 @@ struct ResultsScreen: View {
             break
         }
         switch exit {
-        case .drillTheMisses(let questions):
-            hasLeft = true
-            drillAgain(questions)
         case .sameSetupAgain:
             let started = sameSetupAgain()
             hasLeft = started
@@ -172,7 +166,7 @@ struct ResultsScreen: View {
     }
     run.end()
     return ResultsScreen(run: run, stats: StatsService(context: history.mainContext, calendar: .current),
-                         done: {}, sameSetupAgain: { false }, drillAgain: { _ in },
+                         done: {}, sameSetupAgain: { false },
                          lexicon: lexicon, conjugation: conjugation, fullTableLabelling: Settings().fullTableLabelling)
 }
 

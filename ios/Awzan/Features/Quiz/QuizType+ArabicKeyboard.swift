@@ -15,7 +15,7 @@ extension QuizType {
     ///     identify,  ["en-US"]             false
     ///
     /// Used by: PracticeModel.start(installedKeyboardLanguages:openQuiz:), Practice's
-    /// Start; the Results screen, for Same setup again and Drill these again;
+    /// Start; the Results screen, for Same setup again;
     /// HistorySessionModel, for Same setup again; StatsModel, for Drill these now;
     /// QuizTypeArabicKeyboardTests.
     func needsArabicKeyboard(installedKeyboardLanguages: [String]) -> Bool {

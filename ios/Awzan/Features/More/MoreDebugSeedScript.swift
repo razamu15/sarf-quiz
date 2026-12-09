@@ -65,7 +65,7 @@ struct SeedPlanChoices {
 ///     drill(.salim, .pronoun)              Home's Sound verbs drill
 ///     custom(choices, .genderPersonNumber, .playedToTheEnd)   Practice's Start
 ///     sameSetupAgain                       Results' Same setup again, on the session before
-///     drillTheMisses                       Results' Drill these again, on the session before
+///     drillTheMisses                       the misses of the session before, asked again as they were
 ///
 /// Used by: SeedSitting, DebugHistorySeeder (plays each one).
 enum SeedSession {

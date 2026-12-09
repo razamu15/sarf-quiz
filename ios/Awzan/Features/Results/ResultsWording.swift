@@ -83,21 +83,14 @@ extension ResultsModel.VocabularyEntry {
 }
 
 extension ResultsModel.Exit {
-    // CHOICE: one miss reads "Drill this one again", not "Drill these 1 again".
-    /// The button's text. Drill these again counts the questions it asks.
+    /// The button's text.
     ///
-    ///     drillTheMisses, 3 questions   Drill these 3 again
-    ///     drillTheMisses, 1 question    Drill this one again
-    ///     sameSetupAgain                Same setup again
-    ///     done                          Done
+    ///     sameSetupAgain   Same setup again
+    ///     done             Done
     ///
     /// Used by: the buttons.
     var label: String {
         switch self {
-        case .drillTheMisses(let questions) where questions.count == 1:
-            return "Drill this one again"
-        case .drillTheMisses(let questions):
-            return "Drill these \(questions.count) again"
         case .sameSetupAgain:
             return "Same setup again"
         case .done:

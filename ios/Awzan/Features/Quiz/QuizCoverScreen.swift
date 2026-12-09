@@ -44,8 +44,7 @@ struct QuizCoverScreen: View {
                     .transition(.opacity)
             case .results(let run):
                 ResultsScreen(run: run, stats: stats, done: cover.close, sameSetupAgain: cover.sameSetupAgain,
-                              drillAgain: cover.drillAgain, lexicon: lexicon, conjugation: conjugation,
-                              fullTableLabelling: fullTableLabelling)
+                              lexicon: lexicon, conjugation: conjugation, fullTableLabelling: fullTableLabelling)
                     .id(ObjectIdentifier(run))
                     .transition(.opacity)
             }

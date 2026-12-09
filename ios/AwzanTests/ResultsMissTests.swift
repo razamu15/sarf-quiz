@@ -160,6 +160,6 @@ struct ResultsMissTests {
         ]
         let model = ResultsModel(finished: try ResultsAnswers.finishedRun(of: answers, quizType: .derived), readDayStreak: { 0 })
         #expect(model.misses.map(\.word) == ["مُسْتَخْرِج", "مُسْتَخْرَج"])
-        #expect(model.exits.first == .drillTheMisses([answers[1].question, answers[3].question]))
+        #expect(model.exits == [.sameSetupAgain, .done])
     }
 }

@@ -5,7 +5,7 @@ import UIKit
 
 // CHOICE: drawn here from the Midad tokens: the design has no keyboard sheet.
 // CHOICE: one sheet for every place a Write the word session starts, Practice's Start,
-// Results' replays, History's Same setup again and Stats' Drill these now, so it lives
+// Results' Same setup again, History's Same setup again and Stats' Drill these now, so it lives
 // with the quiz they start.
 // CHOICE: Open Settings closes the sheet too, so the student comes back to where they
 // tapped and taps again once the keyboard is added.

@@ -54,7 +54,7 @@ extension QuizRun {
     ///
     ///     the تَنْصُرُ card and the يَنْصُرَ question missed   →   those two, the same options in the same order
     ///
-    /// Used by: the quiz cover's Drill these again, through its run starter.
+    /// Used by: QuizCover.drillAgain, through its run starter; the debug history seeder.
     public static func start(asking questions: [Question], from pool: WordPool,
                              doerQuestionStyle: DoerQuestionStyle,
                              recorder: any SessionRecorder, now: @escaping () -> Date) -> QuizRun {
