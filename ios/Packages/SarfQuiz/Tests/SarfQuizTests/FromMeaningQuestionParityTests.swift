@@ -5,33 +5,6 @@ import SarfCore
 import Testing
 @testable import SarfQuiz
 
-// CHOICE: private to this file, so no other builder's tests depend on it.
-/// The JS's random numbers, handed out in the order it used them. Each is a
-/// whole number below 2^32 that the JS read as a fraction of 2^32; moved to the
-/// top of a UInt64, it makes `randomElement` pick the index the JS picked.
-///
-/// Used by: FromMeaningQuestionParityTests.
-private struct JSRandomNumbers: RandomSource {
-    let numbers: [UInt32]
-    /// How many numbers have been handed out, so a test can see they all were.
-    private(set) var used = 0
-    /// Set when the Swift asks for more numbers than the JS used.
-    private(set) var ranOut = false
-
-    init(_ numbers: [UInt32]) {
-        self.numbers = numbers
-    }
-
-    mutating func next() -> UInt64 {
-        guard used < numbers.count else {
-            ranOut = true
-            return 1
-        }
-        defer { used += 1 }
-        return UInt64(numbers[used]) << 32
-    }
-}
-
 @Suite("Match-the-meaning questions match the JS")
 struct FromMeaningQuestionParityTests {
     /// from-meaning-questions.json as `web-prototype/tools/dump-from-meaning-questions.mjs`
@@ -176,7 +149,7 @@ struct FromMeaningQuestionParityTests {
                 let label = Comment(rawValue: "\(planDraws.name) #\(index): \(draw.drawn.word)")
                 let drawn = try drawnWord(draw.drawn)
                 #expect(drawn.word == draw.drawn.word, label)
-                var random = JSRandomNumbers(draw.build)
+                var random = ReplayedRandomNumbers(draw.build)
                 let question = fromMeaningQuestion(about: drawn, in: pool, using: &random)
                 #expect(!random.ranOut, "\(label.rawValue): the maker asked for more random numbers than the JS used")
                 #expect(random.used == draw.build.count,
@@ -195,7 +168,7 @@ struct FromMeaningQuestionParityTests {
             let pool = WordPool(plan: planDraws.plan.quizPlan, lexicon: lexicon, conjugation: conjugation)
             for (index, draw) in planDraws.draws.enumerated() {
                 let label = Comment(rawValue: "\(planDraws.name) #\(index): \(draw.drawn.word)")
-                var random = JSRandomNumbers(draw.draw + draw.build)
+                var random = ReplayedRandomNumbers(draw.draw + draw.build)
                 let question = fromMeaningQuestion(from: pool, using: &random)
                 #expect(!random.ranOut, "\(label.rawValue): the entry asked for more random numbers than the JS used")
                 #expect(random.used == draw.draw.count + draw.build.count,

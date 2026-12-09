@@ -3,8 +3,6 @@
 @testable import SarfQuiz
 
 // CHOICE: one source for every test that replays numbers, in its own file.
-// FUTURE FIX, one replaying source: FromMeaningQuestionParityTests keeps a
-// private copy of this, JSRandomNumbers. It should use this one.
 /// Recorded random numbers, handed out in the order they were used. Each is a
 /// whole number below 2^32 that the prototype read as a fraction of 2^32. Moved
 /// to the top of a UInt64, it makes `randomElement` and `Int.random(in:)` pick
@@ -13,9 +11,9 @@
 ///     var random = ReplayedRandomNumbers([0x8000_0001])     ½
 ///     ["a", "b"].randomElement(using: &random)             "b"
 ///
-/// Used by: DerivedQuestionParityTests, handing each maker and entry the JS's
-/// numbers; DerivedQuestionSmokeTests, for the order a maker draws in;
-/// ShuffledFromTheEndTests.
+/// Used by: DerivedQuestionParityTests and FromMeaningQuestionParityTests,
+/// handing each maker and entry the JS's numbers; DerivedQuestionSmokeTests, for
+/// the order a maker draws in; ShuffledFromTheEndTests.
 struct ReplayedRandomNumbers: RandomSource {
     let numbers: [UInt32]
 
