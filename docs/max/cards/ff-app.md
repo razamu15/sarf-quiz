@@ -89,3 +89,57 @@ SUCCEEDED. The proof run before the merges: 2 tests passed.
 
 `ChartWordingTests` expects exactly 77 charts; a lexicon or engine change (say, Form IX gaining charts) will need
 that number updated. `docs/max/MAP.md` was not updated. The whole app suite was not run.
+
+## ff-app-3
+
+### Done
+
+1. **Segment accessibility label.** `QuizLengthChoice.spokenLabel` (`Services/Settings/SettingValues.swift`, beside
+   `choiceLabel`) is "Endless" for the ∞ length and nil for 5 and 15. Practice's length row passes it as the
+   segment's `spokenName` (`PracticeStartRowSection.lengths`; the capsule already reads `spokenName`). More's default
+   quiz length row does the same through `MoreModel.SettingRow.spokenName(of:)` in `MoreWording.swift`, a switch on
+   the setting id with every id written out. Comment removed from `SegmentedRow.swift`. Tests:
+   `PracticeStartRowSectionTests`, `MoreWordingTests`.
+2. **Greyed-out preset reason.** `ComparisonPreset.unavailableReason: String?` (init argument defaults to nil, so a
+   preset with no gap says nothing). `ComparisonPresetOption.chip` fills it from `gap?.sentence`; `ComparisonBar`
+   sets it as the chip's accessibility hint (empty when nil, as `SegmentedRow` does). Comment removed from
+   `TablesCompareBarSection.swift`. Tests: `TablesComparePresetTests` (a greyed-out chip carries the sentence; an
+   available one carries none).
+3. **Gallery page name.** `setupBarPage` is now `startRowPage`, id `start-row`, title "Practice · floating Start
+   row". Changed in `DesignSystemGallery.swift`, `FloatingStartRow.swift` previews, the bench's doc comments and
+   `PracticeHomeBenchTests`. No script in `ios/tools` named the id. The unnamed `FUTURE FIX` is now
+   `FUTURE FIX, setup bar in the design tokens` (tokens.json's setup bar and unread `setupBarHeight`), left in
+   `PracticeHomeBench.swift`. Screenshot: `docs/max/cards/ff-app-shots/ff-app-3-start-row.png` (light), the page opens
+   and draws the three rows.
+4. **The debug quiz.** `AppRoot.swift`: the future fix is now one line saying `AWZAN_QUIZ` opens a quiz straight
+   away for the screenshot script and the launch tests. No code changed.
+
+### Not done and why
+
+Nothing left out. The ∞ segments in the gallery benches (`PracticeHomeBench`, `SharedPiecesBench`, the
+`SegmentedRow` preview) were not given a spoken name; they are samples, not the screens.
+
+### Tests run
+
+`agent-app-test.sh` on 12 suites (PracticeStartRowSectionTests, MoreWordingTests, TablesComparePresetTests,
+ComparisonBarTests, PracticeHomeBenchTests, DesignSystemGalleryTests, SegmentedRowTests, SettingOptionsTests,
+MoreStudySectionTests, AppRootLaunchQuizTests, FloatingStartRowTests, HomeWordingTests): 85 tests passed, TEST
+SUCCEEDED. The first run had one failing test of my own (a second `show` after `stopComparing` in the same test);
+I split it into two tests. No existing assertion changed.
+
+### Names chosen
+
+`QuizLengthChoice.spokenLabel`; `SettingRow.spokenName(of:)` (private, in `MoreWording.swift`);
+`ComparisonPreset.unavailableReason`; `PracticeHomeBench.startRowPage`; gallery id `start-row`; title "Practice ·
+floating Start row"; tests `theEndlessLengthIsReadOutAsEndless` (two suites), `aGreyedOutChipCarriesItsReason`,
+`anAvailableChipCarriesNoReason`.
+
+### Every sentence worded
+
+Spoken: the ∞ length reads "Endless" (Practice's row and More's default length row). A greyed-out preset reads
+its existing `PresetGap.sentence` as the hint. The gallery title "Practice · floating Start row" is a draft.
+
+### Not checked
+
+VoiceOver itself was not run; only the values handed to the accessibility modifiers are tested. `docs/max/LEDGER.md`
+and older cards still name `setup-bar`; not touched. Light only for the shot.
