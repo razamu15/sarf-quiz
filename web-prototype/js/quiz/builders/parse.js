@@ -39,7 +39,7 @@ export function parseQuestion(pool, axes) {
   // job generalised: it used to be the voice question's private retry loop.
   const constrained = axes.filter((a) => a.requiresDraw);
   const drawn = pool.draw(pool.charts, (d) => constrained.every((a) => a.requiresDraw(d)));
-  // FUTURE FIX (PARSE_CARD_PLAN, Risk 2): when the joint draw fails on a narrow
+  // FUTURE FIX, a narrow pool retires an axis: when the joint draw fails on a narrow
   // pool — a single intransitive root with voice live is far worse than the
   // 69.8% measured on the widest one — the right answer is to RETIRE the
   // constraining axis for the session and say so in the setup bar, never to

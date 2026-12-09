@@ -49,6 +49,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { seededOddNumbers } from './seeded-odd-numbers.mjs';
+
 import { quizPlan } from '../js/quiz/quiz-plan.js';
 import { wordPool } from '../js/quiz/word-pool.js';
 import { fromMeaningQuestion } from '../js/quiz/builders/from-meaning.js';
@@ -86,22 +88,7 @@ const PLANS = [
  */
 const SOUND_VERBS = { forms: ['I', 'II', 'X'], types: ['salim'], count: 10 };
 
-/**
- * Mulberry32: the same odd numbers below 2^32 for the same seed, on every run.
- *
- * Used by: Math.random below.
- */
-function seededNumbers(seed) {
-  let state = seed;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) | 1) >>> 0;
-  };
-}
-
-const nextNumber = seededNumbers(SEED);
+const nextNumber = seededOddNumbers(SEED);
 /**
  * The numbers handed out since the last `record()`, or null when nothing is listening.
  *

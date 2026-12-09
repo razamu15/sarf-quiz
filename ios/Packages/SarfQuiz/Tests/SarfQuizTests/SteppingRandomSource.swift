@@ -2,13 +2,11 @@
 
 @testable import SarfQuiz
 
-// FUTURE FIX, one test source: RandomSourceTests keeps a private copy of this,
-// SteppingSource. Once SarfQuiz has SeededRandomSource, both files use it and
-// both copies go.
 /// A source that steps through a fixed sequence: the same numbers on every run.
 ///
 /// Used by: QuizRunTests, QuestionSourceTests, QuestionStreamTests (each makes a
-/// stream with it), QuestionStreamNextTests (a new stream draws from it).
+/// stream with it), QuestionStreamNextTests (a new stream draws from it),
+/// RandomSourceTests (the standard shuffles take it).
 struct SteppingRandomSource: RandomSource {
     var state: UInt64 = 0
 

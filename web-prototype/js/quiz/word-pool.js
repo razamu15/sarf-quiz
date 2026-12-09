@@ -49,7 +49,7 @@ export function derivativesOf(root, formId) {
  * An empty `plan.types` means "every playable type", which is why the caller's
  * `playableTypes` is needed here at all. That default is itself questionable —
  * a plan that names no types is a plan that has not said what it wants — but
- * changing it is a behaviour change, not a boundary fix. FUTURE FIX: require
+ * changing it is a behaviour change, not a boundary fix. FUTURE FIX, types required on a plan: require
  * `types` on QuizPlan and delete this fallback, so the pool needs no second
  * argument.
  */

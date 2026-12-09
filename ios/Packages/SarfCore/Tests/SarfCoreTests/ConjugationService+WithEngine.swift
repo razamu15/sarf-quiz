@@ -16,7 +16,7 @@ extension ConjugationService {
     /// StandInTests (to try the stand-in), and each engine's parity test, before
     /// and after its group is switched to `.engine`.
     ///
-    /// FUTURE FIX: the loop below repeats `load`'s wiring, because `load` takes
+    /// FUTURE FIX, one engine wiring: the loop below repeats `load`'s wiring, because `load` takes
     /// no engine. If `load` ever wires by more than `engineBacking`, change both,
     /// or let `load` take the engine and drop this loop.
     static func withEngine(_ engine: any VerbTypeConjugator, for group: VerbTypeGroup,

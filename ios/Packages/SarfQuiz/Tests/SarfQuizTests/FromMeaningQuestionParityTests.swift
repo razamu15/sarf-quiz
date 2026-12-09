@@ -5,33 +5,6 @@ import SarfCore
 import Testing
 @testable import SarfQuiz
 
-// CHOICE: private to this file, so no other builder's tests depend on it.
-/// The JS's random numbers, handed out in the order it used them. Each is a
-/// whole number below 2^32 that the JS read as a fraction of 2^32; moved to the
-/// top of a UInt64, it makes `randomElement` pick the index the JS picked.
-///
-/// Used by: FromMeaningQuestionParityTests.
-private struct JSRandomNumbers: RandomSource {
-    let numbers: [UInt32]
-    /// How many numbers have been handed out, so a test can see they all were.
-    private(set) var used = 0
-    /// Set when the Swift asks for more numbers than the JS used.
-    private(set) var ranOut = false
-
-    init(_ numbers: [UInt32]) {
-        self.numbers = numbers
-    }
-
-    mutating func next() -> UInt64 {
-        guard used < numbers.count else {
-            ranOut = true
-            return 1
-        }
-        defer { used += 1 }
-        return UInt64(numbers[used]) << 32
-    }
-}
-
 @Suite("Match-the-meaning questions match the JS")
 struct FromMeaningQuestionParityTests {
     /// from-meaning-questions.json as `web-prototype/tools/dump-from-meaning-questions.mjs`
@@ -121,11 +94,6 @@ struct FromMeaningQuestionParityTests {
         let explanation: String
     }
 
-    /// The one field read from golden-corpus.json. Used by: theDumpIsOfTheBundledLexicon.
-    private struct CorpusHash: Decodable {
-        let rootsHash: String
-    }
-
     private let dump: Dump
     private let lexicon: LexiconService
     private let conjugation: ConjugationService
@@ -139,15 +107,7 @@ struct FromMeaningQuestionParityTests {
     /// The dump was made from the lexicon this package reads. Checked first, so
     /// an edited lexicon fails here and not as a hundred wrong questions.
     @Test func theDumpIsOfTheBundledLexicon() throws {
-        // ACCEPTED TRADE-OFF: SarfCore makes no hash public, so this reads its
-        // bundle from beside this one, where SwiftPM writes every package's
-        // resources. A move of SwiftPM's build folder fails here, loudly.
-        let sarfCoreBundle = try #require(Bundle(url: Bundle.module.bundleURL
-            .deletingLastPathComponent().appending(path: "SarfCore_SarfCore.bundle")),
-            "SarfCore's resources are not beside this test bundle")
-        let corpusURL = try #require(sarfCoreBundle.url(forResource: "golden-corpus", withExtension: "json"))
-        let corpus = try JSONDecoder().decode(CorpusHash.self, from: try Data(contentsOf: corpusURL))
-        #expect(dump.rootsHash == corpus.rootsHash,
+        #expect(dump.rootsHash == (try BundledCorpus.rootsHash()),
                 "stale: regenerate with node web-prototype/tools/dump-from-meaning-questions.mjs")
     }
 
@@ -176,7 +136,7 @@ struct FromMeaningQuestionParityTests {
                 let label = Comment(rawValue: "\(planDraws.name) #\(index): \(draw.drawn.word)")
                 let drawn = try drawnWord(draw.drawn)
                 #expect(drawn.word == draw.drawn.word, label)
-                var random = JSRandomNumbers(draw.build)
+                var random = ReplayedRandomNumbers(draw.build)
                 let question = fromMeaningQuestion(about: drawn, in: pool, using: &random)
                 #expect(!random.ranOut, "\(label.rawValue): the maker asked for more random numbers than the JS used")
                 #expect(random.used == draw.build.count,
@@ -195,7 +155,7 @@ struct FromMeaningQuestionParityTests {
             let pool = WordPool(plan: planDraws.plan.quizPlan, lexicon: lexicon, conjugation: conjugation)
             for (index, draw) in planDraws.draws.enumerated() {
                 let label = Comment(rawValue: "\(planDraws.name) #\(index): \(draw.drawn.word)")
-                var random = JSRandomNumbers(draw.draw + draw.build)
+                var random = ReplayedRandomNumbers(draw.draw + draw.build)
                 let question = fromMeaningQuestion(from: pool, using: &random)
                 #expect(!random.ranOut, "\(label.rawValue): the entry asked for more random numbers than the JS used")
                 #expect(random.used == draw.draw.count + draw.build.count,

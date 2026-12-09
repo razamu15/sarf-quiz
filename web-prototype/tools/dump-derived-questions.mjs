@@ -67,6 +67,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { seededOddNumbers } from './seeded-odd-numbers.mjs';
+
 import { quizPlan } from '../js/quiz/quiz-plan.js';
 import { wordPool, derivativesOf } from '../js/quiz/word-pool.js';
 import {
@@ -128,23 +130,6 @@ const MAKERS = [
   ['derivedKind', derivativeKindQuestion],
   ['derivedForm', derivativeFormQuestion],
 ];
-
-// FUTURE FIX, one seeded random: dump-from-meaning-questions.mjs has the same
-// odd-number mulberry32; the dumps that replay Math.random should share one copy.
-/**
- * Mulberry32: the same odd numbers below 2^32 for the same seed, on every run.
- *
- * Used by: linesFor, someMakerGivesUpOn and the entries below.
- */
-function seededNumbers(seed) {
-  let state = seed;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) | 1) >>> 0;
-  };
-}
 
 /**
  * The numbers `numbers` hands out, the first replaced by the odd number that
@@ -210,7 +195,7 @@ const optionsOf = (q) => q.response.options.map((o) => o.valueKey);
 function linesFor({ root, formId }, category, make, seed) {
   const verb = { root: root.root.join(''), formId };
   const kinds = Object.keys(derivativesOf(root, formId));
-  const next = seededNumbers(seed);
+  const next = seededOddNumbers(seed);
   const probe = recorded(pickingFirst(0, Math.max(kinds.length, 1), next), () => make(root, formId));
   if (probe.used.length === 0) {
     if (probe.value) throw new Error(`${J(verb)} ${category}: a question with no noun type picked`);
@@ -247,7 +232,7 @@ function linesFor({ root, formId }, category, make, seed) {
 function someMakerGivesUpOn({ root, formId }) {
   const kinds = Object.keys(derivativesOf(root, formId));
   const count = Math.max(kinds.length, 1);
-  const next = seededNumbers(0);
+  const next = seededOddNumbers(0);
   return MAKERS.some(([, make]) => Array.from({ length: count },
     (_, pick) => recorded(pickingFirst(pick, count, next), () => make(root, formId)).value)
     .some((question) => question === null));
@@ -282,7 +267,7 @@ for (const candidates of [...pools.map(({ pool }) => pool.candidates), giveUps])
 }
 // Each plan and kind's entry gets its own seed, after the lines' seeds.
 const entries = pools.flatMap(({ name, pool }, p) => MAKERS.flatMap(([category, make], m) => {
-  const next = seededNumbers(0x5eed + p * MAKERS.length + m);
+  const next = seededOddNumbers(0x5eed + p * MAKERS.length + m);
   return Array.from({ length: ENTRY_DRAWS }, () => entryLine(name, pool, category, make, next));
 }));
 // Each verb and kind gets its own seed, so adding a verb changes no other line.

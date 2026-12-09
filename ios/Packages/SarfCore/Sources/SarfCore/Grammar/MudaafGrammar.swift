@@ -102,7 +102,7 @@ enum MudaafGrammar {
     ///
     /// CHOICE: sālim's templates are named chart by chart inside muḍāʿaf's own
     /// `Stem`, through `salim`, bound once per form; not as one case holding
-    /// sālim's whole `FormStems`, which the conjugator would have to switch on.
+    /// sālim's whole `VerbFormStems`, which the conjugator would have to switch on.
     ///
     /// ACCEPTED TRADE-OFF: each `!` stops the app, and the whole test run, on its
     /// line when sālim's chart gives no template there: no chart, or no row for
@@ -314,17 +314,6 @@ enum MudaafGrammar {
 
     // MARK: Derived nouns (al-mushtaqqāt)
 
-    /// The three noun templates of one form, in the sālim's shape. A noun the
-    /// form doesn't have is nil.
-    ///
-    /// CHOICE: the sālim's type under this name, not a copy of it.
-    ///
-    /// FUTURE FIX, shared noun stems: with two engines on it, the type belongs in
-    /// GrammarTypes.swift rather than in SalimGrammar.
-    ///
-    /// Used by: nounStems(for:).
-    typealias NounStems = SalimGrammar.NounStems
-
     /// The noun templates of a form. The ʿayn and the lām merge wherever the
     /// pattern puts them side by side, and stay apart where it doesn't:
     /// مَمْدُود keeps both dāls because a wāw sits between them.
@@ -334,57 +323,57 @@ enum MudaafGrammar {
     /// out again. Only the verb stems name sālim's.
     ///
     /// Used by: MudaafConjugator.derivedNoun.
-    static func nounStems(for form: VerbForm) -> NounStems {
+    static func nounStems(for form: VerbForm) -> UniformNounStems {
         switch form {
         case .i:
             // The masdar of Form I is samāʿī: it is stored per root, not built.
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "1\(F)ا2\(SH)",                        // مَادّ
                 ismMaful: "م\(F)1\(S)2\(D)و3",                  // مَمْدُود: apart
                 masdar: nil)
         case .ii:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)1\(F)2\(SH)\(K)3",               // مُمَدِّد: apart
                 ismMaful: "م\(D)1\(F)2\(SH)\(F)3",              // مُمَدَّد
                 masdar: "ت\(F)1\(S)2\(K)ي3")                    // تَمْدِيد
         case .iii:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)1\(F)ا2\(SH)",                   // مُمَادّ
                 ismMaful: "م\(D)1\(F)ا2\(SH)",                  // مُمَادّ
                 masdar: "م\(D)1\(F)ا2\(SH)\(F)ة")               // مُمَادَّة
         case .iv:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)1\(K)2\(SH)",                    // مُمِدّ
                 ismMaful: "م\(D)1\(F)2\(SH)",                   // مُمَدّ
                 masdar: "إ\(K)1\(S)2\(F)ا3")                    // إِمْدَاد: apart
         case .v:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)ت\(F)1\(F)2\(SH)\(K)3",
                 ismMaful: "م\(D)ت\(F)1\(F)2\(SH)\(F)3",
                 masdar: "ت\(F)1\(F)2\(SH)\(D)3")
         case .vi:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)ت\(F)1\(F)ا2\(SH)",              // مُتَمَادّ
                 ismMaful: "م\(D)ت\(F)1\(F)ا2\(SH)",
                 masdar: "ت\(F)1\(F)ا2\(SH)")                    // تَمَادّ
         case .vii:
             // Lāzim: nothing is done to the object, so no ism mafʿūl.
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)ن\(S)1\(F)2\(SH)",               // مُنْمَدّ
                 ismMaful: nil,
                 masdar: "ا\(K)ن\(S)1\(K)2\(F)ا3")               // اِنْمِدَاد: apart
         case .viii:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)1\(S)ت\(F)2\(SH)",               // مُمْتَدّ
                 ismMaful: "م\(D)1\(S)ت\(F)2\(SH)",
                 masdar: "ا\(K)1\(S)ت\(K)2\(F)ا3")               // اِمْتِدَاد: apart
         case .ix:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: nil,
                 ismMaful: nil,
                 masdar: nil)
         case .x:
-            return NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)س\(S)ت\(F)1\(K)2\(SH)",          // مُسْتَمِدّ
                 ismMaful: "م\(D)س\(S)ت\(F)1\(F)2\(SH)",         // مُسْتَمَدّ
                 masdar: "ا\(K)س\(S)ت\(K)1\(S)2\(F)ا3")          // اِسْتِمْدَاد

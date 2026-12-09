@@ -18,10 +18,6 @@ private let SH = Mark.shadda
 ///
 /// In Form I's present a kasra on the ʿayn crushes the wāw out: وَعَدَ يَعِدُ.
 ///
-/// FUTURE FIX, shared stem types: the mazīd rows and the nouns are
-/// `SalimGrammar.FormStems` and `SalimGrammar.NounStems`, as mahmūz's are. The
-/// types belong in `GrammarTypes.swift`, beside `Affix`.
-///
 /// Used by: MithalConjugator.
 enum MithalGrammar {
     /// One bāb's row in the wāwī Form I present: one stem, or two where the bāb's
@@ -49,7 +45,7 @@ enum MithalGrammar {
         /// Sālim's, bāb by bāb.
         ///
         /// CHOICE: the root's `faaDrops` is not read here.
-        case sound(SalimGrammar.Stem)
+        case sound(VerbStem)
         /// One row per bāb, written out because the wāw drops in some.
         case perBab([Bab: WawiBabStem])
     }
@@ -59,7 +55,7 @@ enum MithalGrammar {
     /// Used by: FormIStems.mudari, MithalConjugator.
     struct FormIPresentStems: Sendable {
         let mudariMalum: FormIPresentMalum
-        let mudariMajhul: SalimGrammar.Stem
+        let mudariMajhul: VerbStem
     }
 
     /// Form I's stems. The past is sālim's for both verb types: a weak fāʾ in the
@@ -70,8 +66,8 @@ enum MithalGrammar {
     ///
     /// Used by: FormStemShape.formI, MithalConjugator.
     struct FormIStems: Sendable {
-        let madiMalum: SalimGrammar.Stem
-        let madiMajhul: SalimGrammar.Stem
+        let madiMalum: VerbStem
+        let madiMajhul: VerbStem
         let mudari: [VerbType: FormIPresentStems]
     }
 
@@ -85,7 +81,7 @@ enum MithalGrammar {
     enum FormStemShape: Sendable {
         case formI(FormIStems)
         /// Each chart is sālim's or written out here.
-        case mazid(SalimGrammar.FormStems)
+        case mazid(VerbFormStems)
     }
 
     // MARK: Stems
@@ -148,7 +144,7 @@ enum MithalGrammar {
             // أَيْقَنَ but يُوقِنُ, أُوقِنَ. Only the māḍī maʿlūm, after a fatḥa, keeps
             // the root's letter.
             let salim = SalimGrammar.stems(for: .iv)
-            return .mazid(SalimGrammar.FormStems(
+            return .mazid(VerbFormStems(
                 madiMalum: salim.madiMalum,                                       // أَوْعَدَ أَيْقَنَ
                 madiMajhul: .template("أ\(D)و\(S)2\(K)3"),                        // أُوعِدَ أُوقِنَ
                 mudariMalum: .template("و\(S)2\(K)3"),                            // يُوعِدُ يُوقِنُ
@@ -156,7 +152,7 @@ enum MithalGrammar {
         case .viii:
             // The fāʾ assimilates into the tāʾ (اِوْتَعَدَ → اِتَّعَدَ, اِيتَسَرَ → اِتَّسَرَ),
             // so no row has radical 1.
-            return .mazid(SalimGrammar.FormStems(
+            return .mazid(VerbFormStems(
                 madiMalum: .template("ا\(K)ت\(SH)\(F)2\(F)3"),                    // اِتَّعَدَ
                 madiMajhul: .template("ا\(D)ت\(SH)\(D)2\(K)3"),                   // اُتُّعِدَ
                 mudariMalum: .template("ت\(SH)\(F)2\(K)3"),                       // يَتَّعِدُ
@@ -165,7 +161,7 @@ enum MithalGrammar {
             // After سْتَ the fāʾ is a consonant. Only the māḍī majhūl puts a ḍamma in
             // front of it, and takes the wāw as Form IV does.
             let salim = SalimGrammar.stems(for: .x)
-            return .mazid(SalimGrammar.FormStems(
+            return .mazid(VerbFormStems(
                 madiMalum: salim.madiMalum,                                       // اِسْتَوْعَدَ
                 madiMajhul: .template("ا\(D)س\(S)ت\(D)و\(S)2\(K)3"),              // اُسْتُوعِدَ
                 mudariMalum: salim.mudariMalum,                                   // يَسْتَوْعِدُ
@@ -205,7 +201,7 @@ enum MithalGrammar {
     /// differs is written out.
     ///
     /// Used by: MithalConjugator.
-    static func nounStems(for form: VerbForm) -> SalimGrammar.NounStems {
+    static func nounStems(for form: VerbForm) -> UniformNounStems {
         switch form {
         case .i:
             // The masdar is samāʿī: stored per root, not built.
@@ -217,7 +213,7 @@ enum MithalGrammar {
         case .iii:
             return SalimGrammar.nounStems(for: .iii)                              // مُوَاعِد مُوَاعَد مُوَاعَدَة
         case .iv:
-            return SalimGrammar.NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)و\(S)2\(K)3",                                      // ḍamma in front: و   مُوعِد مُوقِن
                 ismMaful: "م\(D)و\(S)2\(F)3",                                     // مُوعَد مُوقَن
                 masdar: "إ\(K)ي\(S)2\(F)ا3")                                      // kasra in front: ي   إِيعَاد إِيقَان
@@ -231,17 +227,17 @@ enum MithalGrammar {
             return SalimGrammar.nounStems(for: .vii)                              // مُنْوَعِد اِنْوِعَاد
         case .viii:
             // The fāʾ is gone into the tāʾ, as in the stems.
-            return SalimGrammar.NounStems(
+            return UniformNounStems(
                 ismFail: "م\(D)ت\(SH)\(F)2\(K)3",                                 // مُتَّعِد
                 ismMaful: "م\(D)ت\(SH)\(F)2\(F)3",                                // مُتَّعَد
                 masdar: "ا\(K)ت\(SH)\(K)2\(F)ا3")                                 // اِتِّعَاد
         case .ix:
             // A colour or defect pattern (اِحْمَرَّ), and no mithāl root takes it. Nil
             // is the answer, not a gap.
-            return SalimGrammar.NounStems(ismFail: nil, ismMaful: nil, masdar: nil)
+            return UniformNounStems(ismFail: nil, ismMaful: nil, masdar: nil)
         case .x:
             let salim = SalimGrammar.nounStems(for: .x)
-            return SalimGrammar.NounStems(
+            return UniformNounStems(
                 ismFail: salim.ismFail,                                           // مُسْتَوْعِد مُسْتَيْقِن
                 ismMaful: salim.ismMaful,                                         // مُسْتَوْعَد
                 masdar: "ا\(K)س\(S)ت\(K)ي\(S)2\(F)ا3")                            // kasra in front: ي   اِسْتِيعَاد اِسْتِيقَان

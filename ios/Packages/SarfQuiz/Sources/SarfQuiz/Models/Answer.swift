@@ -26,8 +26,9 @@ public struct Answer: Hashable, Sendable, Codable {
     public let answeredAt: Date
 
     // CHOICE: internal, so only grade() makes an answer.
-    // FUTURE FIX: a saved answer whose `given` is not its question's response
-    // mode is read back without complaint; decoding should refuse it.
+    // FUTURE FIX, decoding refuses a mismatched saved record: a saved answer whose
+    // `given` is not its question's response mode is read back without complaint;
+    // decoding should refuse it.
     init(question: Question, given: GivenAnswer, isCorrect: Bool, answeredAt: Date) {
         self.question = question
         self.given = given

@@ -81,7 +81,7 @@ enum AjwafGrammar {
         /// The ʿayn is a plain consonant: doubled in II and V (قَوَّمَ تَقَوَّمَ),
         /// after an alif in III and VI (قَاوَمَ تَقَاوَمَ). Nothing contracts, so
         /// the sālim stems are the answer.
-        case sound(SalimGrammar.FormStems)
+        case sound(VerbFormStems)
         case formI(FormIStems)
         case contractingMazid(ContractingMazidStems)
     }
@@ -178,35 +178,6 @@ enum AjwafGrammar {
 
     // MARK: Derived nouns (al-mushtaqqāt)
 
-    /// A noun template: one for every hollow root, or one per verb type where the
-    /// weak letter itself shows.
-    ///
-    ///     template      قَائِل  بَائِع      the same shape for و and ي
-    ///     perVerbType   مَقُول  مَبِيع      ḍamma before a و, kasra before a ي
-    ///
-    /// Used by: NounStems, AjwafConjugator.
-    enum NounStem: Sendable {
-        case template(String)
-        case perVerbType([VerbType: String])
-    }
-
-    /// The three noun templates of one form. A noun the form doesn't have is nil.
-    ///
-    /// Used by: nounStems(for:), AjwafConjugator.
-    struct NounStems: Sendable {
-        let ismFail: NounStem?
-        let ismMaful: NounStem?
-        let masdar: NounStem?
-
-        subscript(type: DerivedNounType) -> NounStem? {
-            switch type {
-            case .ismFail:  return ismFail
-            case .ismMaful: return ismMaful
-            case .masdar:   return masdar
-            }
-        }
-    }
-
     /// The noun templates of a form. The ʿayn is the middle letter, so what a
     /// pattern puts on either side of it decides it, and radical 2 is missing from
     /// nearly every template:
@@ -219,12 +190,12 @@ enum AjwafGrammar {
     /// shapes.
     ///
     /// Used by: AjwafConjugator.
-    static func nounStems(for form: VerbForm) -> NounStems {
+    static func nounStems(for form: VerbForm) -> VerbTypeNounStems {
         switch form {
         case .i:
             // CHOICE: the ism mafʿūl says it is per verb type in the table, so the
             // conjugator need not know which entry is.
-            return NounStems(
+            return VerbTypeNounStems(
                 ismFail: .template("1\(F)ائ\(K)3"),                          // قَائِل بَائِع
                 ismMaful: .perVerbType([
                     .ajwafWaw: "م\(F)1\(D)و3",                                // مَقُول مَخُوف
@@ -233,32 +204,32 @@ enum AjwafGrammar {
                 // Samāʿī: stored per root, not built.
                 masdar: nil)
         case .ii:
-            return NounStems(
+            return VerbTypeNounStems(
                 ismFail: .template("م\(D)1\(F)2\(SH)\(K)3"),                 // مُقَوِّم مُخَوِّف
                 ismMaful: .template("م\(D)1\(F)2\(SH)\(F)3"),                // مُقَوَّم
                 masdar: .template("ت\(F)1\(S)2\(K)ي3"))                      // تَقْوِيم تَخْوِيف
         case .iii:
-            return NounStems(
+            return VerbTypeNounStems(
                 ismFail: .template("م\(D)1\(F)ا2\(K)3"),                     // مُقَاوِم مُبَايِع
                 ismMaful: .template("م\(D)1\(F)ا2\(F)3"),                    // مُقَاوَم
                 masdar: .template("م\(D)1\(F)ا2\(F)3\(F)ة"))                 // مُقَاوَمَة مُبَايَعَة
         case .iv:
-            return NounStems(
+            return VerbTypeNounStems(
                 ismFail: .template("م\(D)1\(K)ي3"),                          // مُقِيم مُنِيل
                 ismMaful: .template("م\(D)1\(F)ا3"),                         // مُقَام مُنَال
                 masdar: .template("إ\(K)1\(F)ا3\(F)ة"))                      // إِقَامَة إِنَالَة
         case .v:
-            return NounStems(
+            return VerbTypeNounStems(
                 ismFail: .template("م\(D)ت\(F)1\(F)2\(SH)\(K)3"),            // مُتَخَوِّف مُتَهَيِّب
                 ismMaful: .template("م\(D)ت\(F)1\(F)2\(SH)\(F)3"),           // مُتَخَوَّف
                 masdar: .template("ت\(F)1\(F)2\(SH)\(D)3"))                  // تَخَوُّف تَهَيُّب
         case .vi:
-            return NounStems(
+            return VerbTypeNounStems(
                 ismFail: .template("م\(D)ت\(F)1\(F)ا2\(K)3"),                // مُتَزَاوِر مُتَبَايِع
                 ismMaful: .template("م\(D)ت\(F)1\(F)ا2\(F)3"),               // مُتَبَايَع
                 masdar: .template("ت\(F)1\(F)ا2\(D)3"))                      // تَزَاوُر تَبَايُع
         case .vii:
-            return NounStems(
+            return VerbTypeNounStems(
                 ismFail: .template("م\(D)ن\(S)1\(F)ا3"),                     // مُنْقَاد
                 // Lāzim: nothing is done to the object, so no ism mafʿūl.
                 ismMaful: nil,
@@ -267,16 +238,16 @@ enum AjwafGrammar {
         case .viii:
             // The fāʿil and the mafʿūl are the same word: the alif swallows the
             // vowel that would tell them apart.
-            return NounStems(
+            return VerbTypeNounStems(
                 ismFail: .template("م\(D)1\(S)ت\(F)ا3"),                     // مُخْتَار مُبْتَاع
                 ismMaful: .template("م\(D)1\(S)ت\(F)ا3"),                    // مُخْتَار مُبْتَاع
                 masdar: .template("ا\(K)1\(S)ت\(K)ي\(F)ا3"))                 // اِخْتِيَار اِبْتِيَاع
         case .ix:
             // A colour or defect pattern (اِحْمَرَّ), which needs a sound ʿayn. Nil
             // is the answer, not a gap.
-            return NounStems(ismFail: nil, ismMaful: nil, masdar: nil)
+            return VerbTypeNounStems(ismFail: nil, ismMaful: nil, masdar: nil)
         case .x:
-            return NounStems(
+            return VerbTypeNounStems(
                 ismFail: .template("م\(D)س\(S)ت\(F)1\(K)ي3"),                // مُسْتَقِيم
                 ismMaful: .template("م\(D)س\(S)ت\(F)1\(F)ا3"),               // مُسْتَقَام
                 masdar: .template("ا\(K)س\(S)ت\(K)1\(F)ا3\(F)ة"))            // اِسْتِقَامَة

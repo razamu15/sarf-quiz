@@ -17,11 +17,6 @@ private final class CoverCloses {
 /// Used by: aCoverIsObservedOnTheMainActor below.
 private func requireObservable<Value: Observable>(_: Value.Type) {}
 
-/// Compiles only for a Sendable type. A class is Sendable here only through its actor.
-///
-/// Used by: aCoverIsObservedOnTheMainActor below.
-private func requireSendable<Value: Sendable>(_: Value.Type) {}
-
 @Suite("The quiz cover") @MainActor
 struct QuizCoverTests {
     /// A cover opens on the questions of the run it is given, and reads its run off the page.

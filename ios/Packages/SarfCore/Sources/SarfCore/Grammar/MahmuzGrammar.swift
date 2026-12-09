@@ -10,10 +10,6 @@
 ///     stems(for: .i)    →   sālim's Form I     (أَخَذَ يَأْخُذُ, سَأَلَ يَسْأَلُ, قَرَأَ يَقْرَأُ)
 ///     amrDropsFaa       →   ءخذ ءكل ءمر        (خُذْ كُلْ مُرْ)
 ///
-/// FUTURE FIX, shared stem types: these rows are `SalimGrammar.FormStems` and
-/// `SalimGrammar.NounStems`, so a second engine now has sālim's stem shape. The
-/// types belong in `GrammarTypes.swift`, beside `Affix`.
-///
 /// Used by: MahmuzConjugator.
 enum MahmuzGrammar {
     // MARK: Stems
@@ -25,7 +21,7 @@ enum MahmuzGrammar {
     /// sālim engine builds Form IX's name from its stems.
     ///
     /// Used by: MahmuzConjugator.conjugate.
-    static func stems(for form: VerbForm) -> SalimGrammar.FormStems {
+    static func stems(for form: VerbForm) -> VerbFormStems {
         switch form {
         case .i:    return SalimGrammar.stems(for: .i)     // أَخَذَ يَأْخُذُ · سَأَلَ يَسْأَلُ · قَرَأَ يَقْرَأُ
         case .ii:   return SalimGrammar.stems(for: .ii)    // أَكَّلَ يُؤَكِّلُ · بَرَّأَ يُبَرِّئُ
@@ -59,7 +55,7 @@ enum MahmuzGrammar {
     /// patterns with their hamzas seated.
     ///
     /// Used by: MahmuzConjugator.derivedNoun.
-    static func nounStems(for form: VerbForm) -> SalimGrammar.NounStems {
+    static func nounStems(for form: VerbForm) -> UniformNounStems {
         SalimGrammar.nounStems(for: form)
     }
 

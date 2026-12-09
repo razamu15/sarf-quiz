@@ -109,11 +109,6 @@ struct DerivedQuestionParityTests {
         let ar: String
     }
 
-    /// The one field read from golden-corpus.json. Used by: theDumpIsOfTheBundledLexicon.
-    private struct CorpusHash: Decodable {
-        let rootsHash: String
-    }
-
     private let dump: Dump
     private let samples: DerivedQuestionSamples
 
@@ -125,15 +120,7 @@ struct DerivedQuestionParityTests {
     /// The dump was made from the lexicon this package reads. Checked first, so
     /// an edited lexicon fails here and not as a page of wrong questions.
     @Test func theDumpIsOfTheBundledLexicon() throws {
-        // ACCEPTED TRADE-OFF: SarfCore makes no hash public, so this reads its
-        // bundle from beside this one, where SwiftPM writes every package's
-        // resources. A move of SwiftPM's build folder fails here, loudly.
-        let sarfCoreBundle = try #require(Bundle(url: Bundle.module.bundleURL
-            .deletingLastPathComponent().appending(path: "SarfCore_SarfCore.bundle")),
-            "SarfCore's resources are not beside this test bundle")
-        let corpusURL = try #require(sarfCoreBundle.url(forResource: "golden-corpus", withExtension: "json"))
-        let corpus = try JSONDecoder().decode(CorpusHash.self, from: try Data(contentsOf: corpusURL))
-        #expect(dump.rootsHash == corpus.rootsHash,
+        #expect(dump.rootsHash == (try BundledCorpus.rootsHash()),
                 "stale: regenerate with node web-prototype/tools/dump-derived-questions.mjs")
     }
 
