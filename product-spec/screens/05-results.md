@@ -16,7 +16,7 @@
 4. **By question** — accuracy per question kind.
 5. **Vocabulary from this session** — every word beside its reading.
 6. **"Added to your streak — five days."** — a line, not a badge.
-7. **Same setup again** *(primary)* · **Done** *(secondary)* · **Drill these again** *(decided; not in the mock — Q-07)*.
+7. **Same setup again** *(primary)* · **Done** *(secondary)*.
 
 </td>
 </tr>
@@ -69,7 +69,7 @@ Each word **beside its reading**, deduplicated by root + the word as shown, so e
 | Button | Does |
 |---|---|
 | **Same setup again** | Same **plan**, **fresh draw** — new words, new questions. Endless stays endless. |
-| **Drill these again** | 🔒 **D-50** Replays **the missed questions exactly as they were asked** — the options as offered, in the order offered. An `Answer` embeds its whole `Question`, so there is nothing to rebuild and nothing to guess. Shown only when there is ≥1 miss. **Obliges:** a run whose source is a **fixed list of stored questions** rather than a fresh draw, and a **new session mode** (store the original plan). It is the honest, cheap version of the weak-spot drill Pro is meant to sell later. Replayed answers are recorded like any others. |
+| ~~Drill these again~~ | **Not on Results** (D-50, changed 2026-12-09, user testing). A replay of the missed questions exactly as they were asked is still built (a run whose source is a fixed list of stored questions, saved with its own session mode), and no screen starts it. |
 | **Done** | Closes the cover → the tab you started from. |
 
 ---
@@ -80,8 +80,8 @@ Each word **beside its reading**, deduplicated by root + the word as shown, so e
 - Results is reachable only with **≥1 answer**; ending an endless run with none goes straight out.
 - A session record carries `mode` (preset id · `custom` · `endless` · the replay mode), the **plan verbatim**, start/end times, and the answers. `mode` is what the *setup* label is built from.
 
-> ❓ **Q-07 · Results — five small gaps.** (a) **Placement and copy of *Drill these again*** — decided (D-50) but absent from the mock. (b) **Where *See the table* goes.** (c) The **setup label** for a non-preset session. (d) **Order** of *By question*. (e) A **perfect session**.
-> **Spec assumes:** (a) a secondary button directly above *Same setup again*, copy **"Drill these N again"** (N = the number of misses); (b) the **same paradigm-grid peek** as the quiz, over Results, cell outlined — leaving for the Tables tab would end the review context; (c) **`Custom setup · <type>`** and **`Endless · <type>`**;
+> ❓ **Q-07 · Results — five small gaps.** (a) ~~Placement and copy of *Drill these again*~~ — closed 2026-12-09: the button is not on Results (D-50). (b) **Where *See the table* goes.** (c) The **setup label** for a non-preset session. (d) **Order** of *By question*. (e) A **perfect session**.
+> **Spec assumes:** (a) no button; (b) the **same paradigm-grid peek** as the quiz, over Results, cell outlined — leaving for the Tables tab would end the review context; (c) **`Custom setup · <type>`** and **`Endless · <type>`**;
 > (d) **worst first** — the row that tells you what to fix leads (the mock happens to show best first, and nothing in the guide specifies); (e) the *look again* section is simply **omitted**; score and breakdown lead.
 > Also: the heading counts the misses — **list all of them**, not the first two.
 
@@ -105,7 +105,7 @@ Each word **beside its reading**, deduplicated by root + the word as shown, so e
 - [ ] A parse miss card lists **only the rows that went wrong**, never the whole card's answers.
 - [ ] *By question* breaks a parse session down **per axis**, and its denominators add up to cards × live axes.
 - [ ] A typed miss shows the diverging cluster marked, matching the quiz.
-- [ ] *Drill these again* replays the stored questions with their **original option order**; the replay session is recorded with its own mode.
+- [ ] Results offers *Same setup again* and *Done*, and no *Drill these again* (D-50, changed 2026-12-09).
 - [ ] *Same setup again* draws fresh questions from the same plan; for endless it re-enters endless.
 - [ ] After Results, Home's streak/this-week already include the session.
 - [ ] A session with no answers never reaches this screen.

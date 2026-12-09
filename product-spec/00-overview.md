@@ -66,7 +66,6 @@ v1 has no analytics, no accounts and a privacy label of *"Data not collected"*, 
               └────────────────────────────┬─────────────────────────────┘
                                            │ Done ──────────────▶ back to the tab you came from
                                            │ Same setup again ──▶ a new QUIZ, fresh draw
-                                           │ Drill these again ─▶ a new QUIZ, the missed questions verbatim
 ```
 
 **Flow 1 — first run.** Welcome screen (once) → *Start my first drill* (or *Look around first*, to Home) → Quiz (5 words) with callouts on the first
@@ -166,7 +165,7 @@ prototype first, per D-07 — that is the implementation plan's call).
 | Each axis / kind **declares** its interaction: `select: 'one' \| 'many'`. Doer, voice **and iʿrāb** are always checklists. | quiz | D-60, D-70, D-74 |
 | A prompt carries `ask` **and** a separate `hint` ("Select all that apply.") | quiz | design 03 §2, README |
 | Wrap every Arabic run in feedback in a bidi isolate (FSI…PDI) | view | D-62 |
-| "Drill these again": a run whose source is a fixed list of stored questions, and a new session mode | quiz | D-50 |
+| A run whose source is a fixed list of stored questions, and a session mode for it. Built for "Drill these again"; no screen starts it since 2026-12-09 | quiz | D-50 |
 | Weakest question kind: accuracy per `category`, with a ≈20-answer floor *(left Home on 2026-12-06, D-83; the query stays for Stats; the plan per kind is deferred, Q-04)*. **Unchanged by D-72** — D-78's per-axis rows are what keep it working | history | 🎨 D-48 |
 | Quick practice's switch starts on the last drill played, else Sound verbs | history | D-83 |
 | **Answers persist the moment they are given**, not at session end | history | D-51 |

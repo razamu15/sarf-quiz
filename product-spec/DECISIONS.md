@@ -162,7 +162,7 @@ Your answers to the four 🔴 questions, folded in. Newest first.
 | **D-47** | ♻️ *Superseded by D-83.* **Home:** one hero drill (last session's plan, else Sound verbs) + a quiet list; the stat strip — three numbers + the weakest kind with **Drill it**; **"No drills yet", not 0%**; no flame, no ring; the quote is typography. | 🎨 | design 06 |
 | **D-48** | ♻️ *Superseded by D-83: the row left Home.* **The weakest row needs ≈20 answers in a kind**; the meter is `ink-muted`, never red. | 🎨 | design 06 · *StatStrip* |
 | **D-49** | **Results: the misses are the screen** — word, reading, what you said, why, a way into the table; then a plain fraction with its setup; accuracy by question **label**; vocabulary with the Arabic beside the reading; "Added to your streak" as a line. | 🎨 | design 06 |
-| **D-50** | **"Drill these again" from Results — yes.** Replays the missed questions exactly as asked. Obliges a new path through `QuizRun` (a fixed source) and a new session mode. | 🔒 | design 07 #8 |
+| **D-50** | ~~**"Drill these again" from Results — yes.** Replays the missed questions exactly as asked.~~ **Changed 2026-12-09:** the button left Results after user testing; the ways out are *Same setup again* and *Done*. The path it obliged (a fixed source through `QuizRun`, the `drillTheMisses` session mode) is still built and no screen starts it; saved sessions of that mode still show in History. | 🔒 | design 07 #8 · owner, user testing |
 
 ## History, stats and privacy
 
