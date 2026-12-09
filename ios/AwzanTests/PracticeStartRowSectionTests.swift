@@ -67,6 +67,11 @@ struct PracticeStartRowSectionTests {
         #expect(lengths.allSatisfy { $0.arabic == nil && $0.isEnabled })
     }
 
+    /// A screen reader says "Endless" for the ∞ length and reads 5 and 15 as drawn.
+    @Test func theEndlessLengthIsReadOutAsEndless() {
+        #expect(PracticeStartRowSection.lengths.map(\.spokenName) == [nil, nil, "Endless"])
+    }
+
     /// The lengths show the draft's length, and a tap chooses the one tapped.
     @Test func theLengthsReadTheDraftAndChooseTheTap() {
         let chosen = TapRecorder<QuizPlan.Length>()

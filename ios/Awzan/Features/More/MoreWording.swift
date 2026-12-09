@@ -7,10 +7,26 @@ extension MoreModel.SettingRow {
     /// The row's options as the segmented control takes them.
     ///
     ///     System · Paper · Night
+    ///     5 · 15 · ∞, the ∞ read out as "Endless"
     ///
     /// Used by: the Study and Full table sections.
     var segments: [Segment<SettingOption>] {
-        options.map { Segment($0, english: $0.label) }
+        options.map { option in
+            Segment(option, english: option.label, spokenName: spokenName(of: option))
+        }
+    }
+
+    /// What a screen reader says for an option in place of its label; nil reads the label.
+    ///
+    /// Used by: `segments`.
+    private func spokenName(of option: SettingOption) -> String? {
+        switch id {
+        case .defaultQuizLength: QuizLengthChoice(stored: option.stored)?.spokenLabel
+        case .aiExplain, .whyButtons, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs,
+             .appearance, .doerQuestionStyle, .showWhatASetupAsks, .showHistory,
+             .fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark:
+            nil
+        }
     }
 
     // CHOICE: a line only where the name alone does not say what the setting does.

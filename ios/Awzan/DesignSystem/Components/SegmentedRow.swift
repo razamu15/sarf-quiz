@@ -103,10 +103,6 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
 /// track. A disabled segment never changes the selection; a screen can hear its
 /// tap through `onDisabledTap`, to point at the reason.
 ///
-/// FUTURE FIX, segment accessibility label: the quiz length's `∞` is read as
-/// "infinity" where the design says "Endless". Give it a `spokenName`, as the
-/// Stats scope control's short names have.
-///
 /// FUTURE FIX, Arabic line height: a segment with Arabic is 39pt, not 38, because
 /// the font's own line at 19pt is taller than `arabicLabel`'s 30pt line. Laying an
 /// Arabic style out at its line height, as CSS does, belongs in TypeStyle.

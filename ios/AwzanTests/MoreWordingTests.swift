@@ -84,6 +84,16 @@ final class MoreWordingTests {
         #expect(length.segments.map(\.english) == ["5", "15", "∞"])
     }
 
+    /// The quiz length's ∞ is read out as "Endless"; every other segment reads as drawn.
+    @Test func theEndlessLengthIsReadOutAsEndless() throws {
+        let length = try #require(model.settingRows(in: .study).first { $0.id == .defaultQuizLength })
+        #expect(length.segments.map(\.spokenName) == [nil, nil, "Endless"])
+        let others = [SettingSection.study, .fullTable].flatMap { model.settingRows(in: $0) }.filter { $0.id != .defaultQuizLength }
+        for row in others {
+            #expect(row.segments.allSatisfy { $0.spokenName == nil }, "\(row.id)")
+        }
+    }
+
     /// No row offers a segment it switches off ("Soon"), and none has Arabic.
     @Test func noRowHasASegmentSwitchedOff() {
         let rows = [SettingSection.study, .fullTable].flatMap { model.settingRows(in: $0) }

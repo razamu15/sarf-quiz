@@ -50,6 +50,21 @@ enum QuizLengthChoice: String, CaseIterable, SettingChoice {
         case .endless: return "∞"
         }
     }
+
+    /// What a screen reader says in place of the label; nil for the lengths whose
+    /// figure reads as it is drawn.
+    ///
+    ///     .endless   →   "Endless"
+    ///     .five      →   nil
+    ///
+    /// Used by: Practice's length row; More's default quiz length row.
+    var spokenLabel: String? {
+        switch self {
+        case .five:    return nil
+        case .fifteen: return nil
+        case .endless: return "Endless"
+        }
+    }
 }
 
 // CHOICE: the quiz's own value is the setting's, so what is saved is the value a

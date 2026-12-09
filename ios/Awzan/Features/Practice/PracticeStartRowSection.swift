@@ -61,7 +61,7 @@ struct PracticeStartRowSection: View {
     ///
     /// Used by: the body; PracticeStartRowSectionTests.
     static var lengths: [Segment<QuizPlan.Length>] {
-        QuizLengthChoice.allCases.map { Segment($0.planLength, english: $0.choiceLabel) }
+        QuizLengthChoice.allCases.map { Segment($0.planLength, english: $0.choiceLabel, spokenName: $0.spokenLabel) }
     }
 
     // CHOICE: takes the draft it was drawn with and the intent, not the model, as
