@@ -78,7 +78,7 @@ card. With it off **no count shows anywhere on Practice**; you accepted that.
 
 ```
 This setup asks                          ≈ 1,400 words
-ASKED       ✓ Form   ✓ Tense   ✓ Who the doer can be
+ASKED       ✓ Form   ✓ Tense   ✓ Pronoun
 NOT ASKED   Iʿrāb · muḍāriʿ always marfūʿ   Voice · always maʿrūf
 ```
 
@@ -106,11 +106,11 @@ change of unit.**
 
 | Setup | ≈ words | *was, × kinds* | Live axes | Retired |
 |---|---:|---:|---|---|
-| **default:** māḍī + muḍāriʿ · maʿrūf · marfūʿ | **1,400** | *4,200* | Form, Tense, Who the doer can be | Iʿrāb, Voice |
-| + majhūl | **2,548** | *10,192* | Form, Tense, **Voice**, Who the doer can be | Iʿrāb |
-| drop māḍī | **700** | *1,400* | Form, Who the doer can be | Tense, Iʿrāb, Voice |
-| muḍāriʿ only + all three moods | **2,100** | *6,300* | Form, **Iʿrāb**, Who the doer can be | Tense, Voice |
-| amr only | **300** | *600* | Form, Who the doer can be | Tense, Iʿrāb, Voice |
+| **default:** māḍī + muḍāriʿ · maʿrūf · marfūʿ | **1,400** | *4,200* | Form, Tense, Pronoun | Iʿrāb, Voice |
+| + majhūl | **2,548** | *10,192* | Form, Tense, **Voice**, Pronoun | Iʿrāb |
+| drop māḍī | **700** | *1,400* | Form, Pronoun | Tense, Iʿrāb, Voice |
+| muḍāriʿ only + all three moods | **2,100** | *6,300* | Form, **Iʿrāb**, Pronoun | Tense, Voice |
+| amr only | **300** | *600* | Form, Pronoun | Tense, Iʿrāb, Voice |
 | every tense, both voices, all moods | **5,396** | *26,980* | all five | — |
 
 **Note what the Form axis does to D-17.** Form is live in *every* row above, because the mock's selection is forms I · II · X.

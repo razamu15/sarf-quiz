@@ -144,7 +144,7 @@ Depth: `docs/ARCHITECTURE.md` §2–3. **No screen decides whether an answer is 
    plausible default. 🔒 (project rule)
 5. **Guessing is part of the drill.** No skip button (D-10). No streak animation, no confetti — a study session, not a
    game show. 🎨 D-65
-6. **Labels are grammar, not ids.** "Who the doer can be", never `doer`. 🎨
+6. **Labels are grammar, not ids.** "Pronoun", never `doer`. 🎨
 7. **Native first.** Tab bar, lists, sheets, search, segmented controls are the platform's. Custom only where the domain is:
    prompt card, options, paradigm grid, root tiles, chart scope. 🎨
 8. **Views never compute a domain fact.** Whether an answer is right, whether a chart exists, which questions are worth

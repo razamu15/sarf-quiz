@@ -74,7 +74,14 @@ Nothing is left on `.pronoun` as a stand-in in the app: every screen reads the s
 
 ## Not checked
 
-- No screenshot: `agent-screen-shot.sh` opens a tab, not a quiz, so the Break down the word card showing Pronoun was not seen on a screen, only asserted in tests. `docs/max/cards/ut-doer-shots/` is empty and not committed.
+- One screenshot, taken by the orchestrator with the `AWZAN_QUIZ=identify` launch switch: `ut-doer-shots/quiz-card-pronoun.png` shows the card's row named Pronoun. No other screen was looked at; the rest is asserted in tests.
 - The debug page's lever was not tapped on a simulator; the control is the existing segmented one and `MoreDebugModelTests` lists the row.
 - Whether a quiz, Results or History screen already open when the lever changes redraws is not checked; it takes the word at its next open.
 - Whole-app and SarfCore suites were not run, as asked.
+
+## After the agent (orchestrator)
+
+- `QuizCopy.specDoerLabel` returns `DoerRowName.word`, so the two words are written once, in the glossary.
+- Whole suites on the branch: SarfQuiz "1019 tests in 157 suites passed … with 1 known issue"; app "1399 tests in
+  190 suites passed", `** TEST SUCCEEDED **`.
+- Spec D-92, ledger D132, the spec's examples and the work log.

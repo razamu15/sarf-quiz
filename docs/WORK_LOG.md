@@ -7,6 +7,18 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-09 — the doer row is called Pronoun, with a lever for Subject
+
+- "Who the doer can be" reads **Pronoun** wherever the row is named: quiz card, Why? card, answer sheet, Results,
+  History, Practice's This setup asks, Stats. The Write the word card's "Doer" fact and Stats' short name follow.
+  Stats' heading "Who the doer is" reads "By pronoun".
+- A developer lever in More, "Doer row name", switches the word to **Subject**. It starts on Pronoun.
+- How: a `DoerRowName` value in SarfQuiz, passed into the glossary's labels from the setting. Never saved.
+- The options page is `.lavish/doer-wording/index.html` (in the main folder, not committed).
+- Spec D-92, ledger D132. Card: `docs/max/cards/ut-doer.md`. On `u/ut-doer`; not merged into main.
+- **Left:** pick Pronoun or Subject, then the lever goes (`FUTURE FIX, one word for the doer row`). The saved note
+  "One written form, several readings: who the doer can be." keeps the old phrase. Sentences still say doer.
+
 ## 2026-12-07 — user testing, second round: wrong ḥarakāt, the charts card, a language audit
 
 - **Write the word:** a typed miss marks every letter whose ḥaraka is wrong, not only the first. With an extra or

@@ -85,9 +85,9 @@ After grading the card **compacts** (word 60px → 42px) so the axes and the she
 | Tense | English and Arabic (`present  مُضَارِع`) | — |
 | Voice | English and Arabic (`maʿrūf  مَعْرُوف`) | the command, which has no voice |
 | Iʿrāb | English and Arabic (`marfūʿ  مَرْفُوع`) | the word is not a present |
-| Doer | the pronoun, English and Arabic (`he  هُوَ`) | — |
+| Pronoun | the pronoun, English and Arabic (`he  هُوَ`) | — |
 
-The row names are the parse card's own (`ParseAxis.label`) except **Doer**, which is its own word and does not change what the parse card calls its row (*Who the doer can be*). The facts are the ones the pills had, in the same order and with the same glossary values, written out one entry each.
+The row names are the parse card's own (`ParseAxis.label`), the doer's included: **Pronoun** (D-92). The facts are the ones the pills had, in the same order and with the same glossary values, written out one entry each.
 The label is drawn only at full size. At large text sizes a row that does not fit stacks its value under its name. After grading the card is compact: the label goes and the rows are 32pt high instead of 40, so the pinned card leaves the answer and the sheet room.
 *Pick the derivative*'s request card keeps its pills (`Form X`, `اسْم مَفْعُول`): a tapped question with only a form and a noun.
 
@@ -104,7 +104,7 @@ After grading, the ask is **hidden** — the row labels have taken over saying w
 ### The axes — five labelled rows of chips 🔒 D-72
 
 The parse card's answer area is **not** a stack of `AnswerOption`s: five of them at 60pt would be a thousand points of screen.
-It is **five labelled rows of `Chip`s** — `Form · Tense · (Iʿrāb) · Voice · Who the doer can be` — in **the same visual grammar
+It is **five labelled rows of `Chip`s** — `Form · Tense · (Iʿrāb) · Voice · Pronoun` — in **the same visual grammar
 as Practice's `ChartScope`**, iʿrāb indented under Tense behind a rule. A student configures a pool in that shape and is then
 asked in that shape.
 
@@ -200,7 +200,7 @@ A **missed row** of a checked parse card has a small capsule button, **Why?**, b
 
 | Part | Content |
 |---|---|
-| Title | the row's name (*Who the doer can be*, *Iʿrāb* …) |
+| Title | the row's name (*Pronoun*, *Iʿrāb* …) |
 | Left column, **You picked** | every chip picked on that row, right ones too, and the **word** that pick would have made |
 | Right column, **It is** | the row's right chips and the **word** on the card |
 | Words | the letters that differ between the two words are coloured: the picked word's in the red `sign` ink, the card's word's in the `correct` ink |
@@ -237,7 +237,7 @@ explanation and tips, up to most of the screen.
 
 | # | Block | Content |
 |---|---|---|
-| 1 | **Head** | **Verdict** — icon + word: ✓ **Correct** / ✕ **Not quite** (icon + word + colour: three channels, because one fails for someone). On a parse card, a note under it **names the rows that went wrong**: *Four rows right · **Who the doer can be** missed.* (owner, 2026-11-11). **That note shows on the tall sheet only** (D-86): after a wrong answer, the short sheet puts the line **Drag up to see why**, with an up chevron, in the note's place, and a tap on the line opens the sheet as the handle does. The short sheet is measured with the line, so its closed height fits it. A right answer has no line. Then **the reading**, serif italic, which shows once the sheet is opened tall (owner, 2026-11-11). **Full table** — small button at the right (SF `square.grid.2x2`). |
+| 1 | **Head** | **Verdict** — icon + word: ✓ **Correct** / ✕ **Not quite** (icon + word + colour: three channels, because one fails for someone). On a parse card, a note under it **names the rows that went wrong**: *Four rows right · **Pronoun** missed.* (owner, 2026-11-11). **That note shows on the tall sheet only** (D-86): after a wrong answer, the short sheet puts the line **Drag up to see why**, with an up chevron, in the note's place, and a tap on the line opens the sheet as the handle does. The short sheet is measured with the line, so its closed height fits it. A right answer has no line. Then **the reading**, serif italic, which shows once the sheet is opened tall (owner, 2026-11-11). **Full table** — small button at the right (SF `square.grid.2x2`). |
 | 2 | **Diff** | *Typed answers only, on a miss.* See below. |
 | 3 | **The word's facts** | 🔒 **D96** No longer a sentence. The word large, with **from <citation> · Form N**; then **one right-to-left line** of Arabic facts with the English under each, as the chips word them (`مُضَارِع` present · `مَعْرُوف` maʿrūf · `مَرْفُوع` marfūʿ · `هِيَ` she), wrapping rather than shrinking; then short **notes**: the bāb (*It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.*), several readings, the particle. Every Arabic run is isolated (D-62). Same shape for all six question types. |
 | 4 | **Tips** | **Wrong answers only.** On a parse card **one tip for every missed row**, in card order, each under its row's name, with no cap. A missed row whose table has no tip shows nothing. The lightbulb mark (SF `lightbulb`) is on the **first tip only**. Empty list → renders nothing, never filler. |

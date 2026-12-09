@@ -102,6 +102,6 @@ A root's bāb is a **lexical fact** — you cannot derive it — which is why it
 - **Sentence case.** No tracked capitals, no exclamation marks, no emoji.
 - **Transliterate consistently:** māḍī, muḍāriʿ, amr, maʿlūm/maʿrūf, majhūl, marfūʿ, manṣūb, majzūm, ism fāʿil, maṣdar. Use **ʿ (U+02BF)** and **ʾ (U+02BE)**, never an apostrophe.
 - **One term per concept.** ❓ **Q-14 —** the prototype prints `maʿrūf` beside `مَعْلُوم` (screenshot 08), which transliterates a *different word* than it prints. Pick one. **Spec assumes:** `maʿrūf` (what every chip and control already says) and print `مَعْرُوف` where an Arabic half is shown.
-- **Name the grammatical fact, never the internal id.** *Who the doer can be*, not `doer`.
+- **Name the grammatical fact, never the internal id.** *Pronoun*, not `doer`.
 - **A question asks one thing in one sentence**; how to answer goes on a second line.
 - An English gloss is **a quotation** — “to help” — in the serif italic.

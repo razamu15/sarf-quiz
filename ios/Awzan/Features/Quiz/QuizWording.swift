@@ -100,19 +100,15 @@ enum QuizCopy {
     /// Used by: QuizSpecPrompt, QuizCopyTests.
     static let specFactsLabel = "Write the word that is all of these"
 
-    // CHOICE: written out here, not read from the glossary's row label, so the card's
-    // row can be named apart from the parse card's: here the doer is one person, given, not asked.
-    /// The name of the fact list's last row, the person the word is about.
+    /// The name of the fact list's last row, the person the word is about: the same
+    /// word the parse card's doer row has.
     ///
     ///     .pronoun   Pronoun
     ///     .subject   Subject
     ///
     /// Used by: QuizSpecPrompt.facts, QuizCopyTests.
     static func specDoerLabel(_ doerRowName: DoerRowName) -> String {
-        switch doerRowName {
-        case .pronoun: return "Pronoun"
-        case .subject: return "Subject"
-        }
+        doerRowName.word
     }
 
     // MARK: The answer sheet

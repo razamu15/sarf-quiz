@@ -97,7 +97,7 @@
 | Form | identify | `forms: [I, II, X]` — the base is Form I only, which retires it |
 | Tense | identify | *(base)* — both tenses |
 | Voice | identify | `voices: [maʿrūf, majhūl]` |
-| Who the doer can be | identify | *(base)* |
+| Pronoun | identify | *(base)* |
 | Iʿrāb | identify | `tenses: [muḍāriʿ]`, `moods: [marfūʿ, manṣūb, majzūm]` — dropping māḍī retires Tense, so the card is shorter and the drill is *less* diluted |
 | ~~Bāb~~ | — | **removed — D-76** |
 | Pick the derivative · Which derivative it is · Which form it is from | derived | forms `I–X` (the form question needs >1 form), every playable type |
