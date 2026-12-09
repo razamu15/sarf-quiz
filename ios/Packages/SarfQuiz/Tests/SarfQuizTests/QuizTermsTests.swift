@@ -41,11 +41,19 @@ struct QuizTermsTests {
     }
 
     @Test func parseRowLabels() {
-        #expect(ParseAxis.allCases.map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be",
-                                                   "Gender", "Person", "Number"])
+        #expect(ParseAxis.allCases.map { $0.label(doerRowName: .pronoun) }
+                == ["Form", "Tense", "Iʿrāb", "Voice", "Pronoun", "Gender", "Person", "Number"])
+        #expect(ParseAxis.allCases.map { $0.label(doerRowName: .subject) }
+                == ["Form", "Tense", "Iʿrāb", "Voice", "Subject", "Gender", "Person", "Number"])
     }
 
-    @Test func irabChips() {
+    /// The two words the doer's row can be called, as the glossary says them.
+    @Test func theDoerRowNameWords() {
+        #expect(DoerRowName.allCases == [.pronoun, .subject])
+        #expect(DoerRowName.allCases.map(\.word) == ["Pronoun", "Subject"])
+    }
+
+        @Test func irabChips() {
         #expect(IrabState.raf.term == Term("marfūʿ", "مَرْفُوع"))
         #expect(IrabState.nasb.term == Term("manṣūb", "مَنْصُوب"))
         #expect(IrabState.jazm.term == Term("majzūm", "مَجْزُوم"))
@@ -66,36 +74,54 @@ struct QuizTermsTests {
     }
 
     @Test func verdictLabels() {
-        #expect(JudgementCategory.allCases.map(\.label) == [
-            "Form", "Tense", "Iʿrāb", "Voice", "Who the doer can be", "Gender", "Person", "Number",
+        #expect(JudgementCategory.allCases.map { $0.label(doerRowName: .pronoun) } == [
+            "Form", "Tense", "Iʿrāb", "Voice", "Pronoun", "Gender", "Person", "Number",
+            "Pick the derivative", "Which derivative it is", "Which form it is from",
+            "Write the word", "Pick the verb from its meaning",
+        ])
+        #expect(JudgementCategory.allCases.map { $0.label(doerRowName: .subject) } == [
+            "Form", "Tense", "Iʿrāb", "Voice", "Subject", "Gender", "Person", "Number",
             "Pick the derivative", "Which derivative it is", "Which form it is from",
             "Write the word", "Pick the verb from its meaning",
         ])
     }
 
     @Test func verdictShortLabels() {
-        #expect(JudgementCategory.allCases.map(\.shortLabel) == [
-            "Form", "Tense", "Iʿrāb", "Voice", "Doer", "Gender", "Person", "Number",
+        #expect(JudgementCategory.allCases.map { $0.shortLabel(doerRowName: .pronoun) } == [
+            "Form", "Tense", "Iʿrāb", "Voice", "Pronoun", "Gender", "Person", "Number",
+            "Derivative", "Kind", "Source form", "Write", "Meaning",
+        ])
+        #expect(JudgementCategory.allCases.map { $0.shortLabel(doerRowName: .subject) } == [
+            "Form", "Tense", "Iʿrāb", "Voice", "Subject", "Gender", "Person", "Number",
             "Derivative", "Kind", "Source form", "Write", "Meaning",
         ])
     }
 
     /// The collapsed line lists short labels side by side, so two alike would read as one kind twice.
     @Test func noTwoVerdictsShareAShortLabel() {
-        #expect(Set(JudgementCategory.allCases.map(\.shortLabel)).count == JudgementCategory.allCases.count)
+        for doerRowName in DoerRowName.allCases {
+            let labels = JudgementCategory.allCases.map { $0.shortLabel(doerRowName: doerRowName) }
+            #expect(Set(labels).count == labels.count, "\(doerRowName)")
+        }
     }
 
     /// A parse row and the verdict it counts as have one name: By question says
     /// what the card's row said.
     @Test func aRowIsNamedAsItsVerdict() {
-        for axis in ParseAxis.allCases {
-            #expect(axis.label == JudgementCategory(axis).label, "\(axis)")
+        for doerRowName in DoerRowName.allCases {
+            for axis in ParseAxis.allCases {
+                #expect(axis.label(doerRowName: doerRowName) == JudgementCategory(axis).label(doerRowName: doerRowName),
+                        "\(axis), \(doerRowName)")
+            }
         }
     }
 
     /// Two verdict categories with one name would be one row twice in By question.
     @Test func noTwoVerdictsShareALabel() {
-        #expect(Set(JudgementCategory.allCases.map(\.label)).count == JudgementCategory.allCases.count)
+        for doerRowName in DoerRowName.allCases {
+            let labels = JudgementCategory.allCases.map { $0.label(doerRowName: doerRowName) }
+            #expect(Set(labels).count == labels.count, "\(doerRowName)")
+        }
     }
 
     @Test func hints() throws {
