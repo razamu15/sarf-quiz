@@ -13,13 +13,13 @@ extension StatsModel.Figures {
     var overviewTiles: [StatTile] {
         let accuracyTile: StatTile
         if let overallAccuracy {
-            accuracyTile = StatTile(HomeWording.percent(overallAccuracy), caption: StatsWording.accuracyCaption)
+            accuracyTile = StatTile(NumberWording.percent(overallAccuracy), caption: StatsWording.accuracyCaption)
         } else {
             accuracyTile = .absent(StatsWording.noAccuracy, caption: StatsWording.accuracyCaption)
         }
         return [
-            StatTile(HomeWording.count(sessionCount), caption: StatsWording.quizzesCaption(sessionCount)),
-            StatTile(HomeWording.count(questionCount), caption: StatsWording.questionsCaption(questionCount)),
+            StatTile(NumberWording.count(sessionCount), caption: StatsWording.quizzesCaption(sessionCount)),
+            StatTile(NumberWording.count(questionCount), caption: StatsWording.questionsCaption(questionCount)),
             accuracyTile,
         ]
     }

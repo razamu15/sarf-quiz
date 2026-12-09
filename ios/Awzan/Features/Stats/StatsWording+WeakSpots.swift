@@ -30,7 +30,7 @@ extension StatsModel.Figures {
             AccuracyMap.Row(label: category.shortLabel, cells: mapForms.map { form in
                 let spot = JudgementCategoryInForm(judgementCategory: category, form: form)
                 guard let accuracy = map.cells[spot] else { return .unanswered }
-                return Self.cell(accuracy, figure: String(HomeWording.wholePercent(accuracy)),
+                return Self.cell(accuracy, figure: String(NumberWording.wholePercent(accuracy)),
                                  spoken: StatsWording.mapCellSpoken(spot, accuracy: accuracy))
             })
         }
@@ -54,7 +54,7 @@ extension StatsModel.Figures {
             PronounChart.Row(label: row.label, squares: row.slots.map { slot in
                 slot.map { slot in
                     let cell: AccuracyCell = doerBySlot.cells[slot].map { accuracy in
-                        Self.cell(accuracy, figure: HomeWording.percent(accuracy),
+                        Self.cell(accuracy, figure: NumberWording.percent(accuracy),
                                   spoken: StatsWording.pronounCellSpoken(slot, accuracy: accuracy))
                     } ?? .unanswered
                     return PronounChart.Square(arabic: slot.term.arabic, cell: cell)

@@ -4,14 +4,12 @@ import Foundation
 import SarfCore
 import SarfQuiz
 
-/// The stats segment's own sentences and labels, and how it writes a count, a
-/// percentage or a day. The names of what a question asks (Voice, Form VII, Break
-/// down the word) are the glossary's.
+/// The stats segment's own sentences and labels, and how it writes a day. A count
+/// and a percentage are written by NumberWording. The names of what a question asks
+/// (Voice, Form VII, Break down the word) are the glossary's.
 ///
 /// Used by: the StatsWording extensions on the model's figures, the stats
 /// segment and its sections; StatsWordingTests.
-// FUTURE FIX, one count and percent rule: the stats write a count and a percentage
-// with HomeWording's count(_:) and percent(_:). Both belong in a file the screens share.
 enum StatsWording {
     // MARK: The whole segment
 
@@ -39,7 +37,7 @@ enum StatsWording {
     static func questionsCaption(_ count: Int) -> String { count == 1 ? "question" : "questions" }
 
     // CHOICE: dates are written day first, `3 Nov`, as the design writes them,
-    // whatever the phone's region, as Home writes its counts the one way too.
+    // whatever the phone's region, as NumberWording writes counts the one way too.
     /// The locale every date on the segment is written in.
     ///
     /// Used by: countingSince.
@@ -73,7 +71,7 @@ enum StatsWording {
     ///
     /// Used by: mapCellSpoken, pronounCellSpoken.
     static func rightOutOf(_ accuracy: Accuracy) -> String {
-        "\(HomeWording.count(accuracy.correct)) of \(HomeWording.count(accuracy.answered)) right"
+        "\(NumberWording.count(accuracy.correct)) of \(NumberWording.count(accuracy.answered)) right"
     }
 
     /// What the map says while no cell has enough answers to be weighed.
@@ -99,10 +97,10 @@ enum StatsWording {
     static func mapCellSpoken(_ spot: JudgementCategoryInForm, accuracy: Accuracy) -> String {
         let place = "\(spot.judgementCategory.shortLabel) in \(spot.form.name)"
         guard accuracy.answered >= StatsModel.weakSpotMinimumAnswers else {
-            return "\(place): only \(HomeWording.count(accuracy.answered)) "
+            return "\(place): only \(NumberWording.count(accuracy.answered)) "
                 + (accuracy.answered == 1 ? "answer" : "answers")
         }
-        return "\(place): \(HomeWording.percent(accuracy)), \(rightOutOf(accuracy))"
+        return "\(place): \(NumberWording.percent(accuracy)), \(rightOutOf(accuracy))"
     }
 
     // MARK: Who the doer is
@@ -139,10 +137,10 @@ enum StatsWording {
     /// Used by: Figures.pronounRows.
     static func pronounCellSpoken(_ slot: PronounSlot, accuracy: Accuracy) -> String {
         guard accuracy.answered >= StatsModel.weakSpotMinimumAnswers else {
-            return "\(slot.term.english): only \(HomeWording.count(accuracy.answered)) "
+            return "\(slot.term.english): only \(NumberWording.count(accuracy.answered)) "
                 + (accuracy.answered == 1 ? "answer" : "answers")
         }
-        return "\(slot.term.english): \(HomeWording.percent(accuracy)), \(rightOutOf(accuracy))"
+        return "\(slot.term.english): \(NumberWording.percent(accuracy)), \(rightOutOf(accuracy))"
     }
 
     /// The line saying weak spots count from a reset: `Counting answers since 3 Nov at 21:40.`
@@ -171,7 +169,7 @@ enum StatsWording {
     /// Used by: Figures.weakSpotsUnknownLine, Figures.pronounChartUnknownLine.
     static func unknownValueLine(_ count: Int) -> String {
         count == 1 ? "1 answer from an older version isn't shown."
-            : "\(HomeWording.count(count)) answers from an older version aren't shown."
+            : "\(NumberWording.count(count)) answers from an older version aren't shown."
     }
 
     // MARK: The most common mistakes
@@ -182,7 +180,7 @@ enum StatsWording {
     /// How often a mistake was made: `9×`.
     ///
     /// Used by: Figures.mistakeCards.
-    static func timesMade(_ count: Int) -> String { "\(HomeWording.count(count))×" }
+    static func timesMade(_ count: Int) -> String { "\(NumberWording.count(count))×" }
 
     /// Beside how often: out of how many mistakes of its kind.
     ///
@@ -191,7 +189,7 @@ enum StatsWording {
     ///
     /// Used by: Figures.mistakeCards.
     static func ofKind(_ total: Int, _ category: JudgementCategory) -> String {
-        "of \(HomeWording.count(total)) \(category.shortLabel.lowercased()) \(total == 1 ? "mistake" : "mistakes")"
+        "of \(NumberWording.count(total)) \(category.shortLabel.lowercased()) \(total == 1 ? "mistake" : "mistakes")"
     }
 
     /// What a screen reader says for a mistake card's top.
@@ -202,7 +200,7 @@ enum StatsWording {
     static func mistakeSpoken(_ category: JudgementCategory, said: MistakeCard.Side, was: MistakeCard.Side,
                               count: Int, total: Int) -> String {
         "\(category.shortLabel): said \(said.text), was \(was.text). "
-            + "\(HomeWording.count(count)) \(count == 1 ? "time" : "times"), \(ofKind(total, category))."
+            + "\(NumberWording.count(count)) \(count == 1 ? "time" : "times"), \(ofKind(total, category))."
     }
 
     /// Where the example word sits in the table, under it.
@@ -219,7 +217,7 @@ enum StatsWording {
     /// Show all, under the first mistake cards: `Show all 12 mistakes`.
     ///
     /// Used by: the mistakes section.
-    static func showAllMistakes(_ count: Int) -> String { "Show all \(HomeWording.count(count)) mistakes" }
+    static func showAllMistakes(_ count: Int) -> String { "Show all \(NumberWording.count(count)) mistakes" }
 
     /// The line under the mistakes when some questions couldn't be read.
     ///
@@ -228,12 +226,12 @@ enum StatsWording {
     /// Used by: Figures.mistakesUnreadableLine.
     static func unreadableLine(_ count: Int) -> String {
         count == 1 ? "1 question from an older version isn't counted here."
-            : "\(HomeWording.count(count)) questions from an older version aren't counted here."
+            : "\(NumberWording.count(count)) questions from an older version aren't counted here."
     }
 
     /// The line saying the mistakes are counted over the latest questions only.
     ///
     /// Used by: Figures.mistakesWindowLine.
     static let mistakesWindow =
-        "Counted over your latest \(HomeWording.count(StatsSnapshot.mistakeQuestionLimit)) questions with a mistake."
+        "Counted over your latest \(NumberWording.count(StatsSnapshot.mistakeQuestionLimit)) questions with a mistake."
 }

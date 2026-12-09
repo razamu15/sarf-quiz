@@ -4,39 +4,13 @@ import Foundation
 
 /// Home's own sentences and labels. The drills' names are the glossary's.
 ///
-/// Used by: the Home screen and its sections; the Stats wording (a count and an
-/// accuracy); HomeWordingTests.
+/// Used by: the Home screen and its sections; HomeWordingTests.
 enum HomeWording {
     // MARK: Quick practice
 
     static let quickPracticeTitle = "Quick practice"
     static let quickPracticeLine = "Pick a set of verbs, then press Start."
     static let start = "Start"
-
-    // MARK: Counts and accuracy
-
-    // FUTURE FIX, shared number wording: only the Stats wording writes counts and
-    // percentages now. These three belong in a wording file both can own.
-    /// A count with a thousands comma: `1,204`.
-    ///
-    /// Used by: the Stats wording, for its tiles, lines and counts.
-    static func count(_ count: Int) -> String {
-        count.formatted(.number.locale(Locale(identifier: "en_US")))
-    }
-
-    /// An accuracy in whole percent, a half rounded up: 24 of 25 is 96, 1 of 8 is 13.
-    ///
-    /// Used by: percent(_:); the Stats map's figures.
-    static func wholePercent(_ accuracy: Accuracy) -> Int {
-        (accuracy.correct * 200 + accuracy.answered) / (accuracy.answered * 2)
-    }
-
-    /// An accuracy in whole percent with its sign: `71%`.
-    ///
-    /// Used by: the Stats wording, for its accuracy tile, lines and map.
-    static func percent(_ accuracy: Accuracy) -> String {
-        "\(wholePercent(accuracy))%"
-    }
 }
 
 extension HomeDestination {
