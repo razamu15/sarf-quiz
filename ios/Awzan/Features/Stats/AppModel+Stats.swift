@@ -19,7 +19,7 @@ extension AppModel {
         let container = historyContainer
         let calendar = stats.calendar
         return StatsModel(
-            readHistory: { readAt in try await StatsSnapshot.read(from: container, calendar: calendar, readAt: readAt) },
+            readHistory: { try await StatsSnapshot.read(from: container, calendar: calendar) },
             weakSpotsReset: weakSpotsReset, lexicon: lexicon, conjugation: conjugation,
             playableTypes: { self.playableTypes },
             openWeakSpotDrill: { self.openWeakSpotDrill(drawingFrom: $0, drilling: $1) },

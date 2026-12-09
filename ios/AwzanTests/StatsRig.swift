@@ -50,10 +50,10 @@ struct StatsRig {
         let conjugation = try ConjugationService.load()
         let playable = lexicon.availableTypes(gate: ContentGate(mahmuz: false, lafif: false), conjugation: conjugation)
         model = StatsModel(
-            readHistory: { readAt in
+            readHistory: {
                 log.reads += 1
                 if failingRead { throw CocoaError(.fileReadCorruptFile) }
-                return try await StatsSnapshot.read(from: container, calendar: calendar, readAt: readAt)
+                return try await StatsSnapshot.read(from: container, calendar: calendar)
             },
             weakSpotsReset: reset, lexicon: lexicon, conjugation: conjugation,
             playableTypes: { playable },

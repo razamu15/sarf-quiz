@@ -74,11 +74,11 @@ struct StatsSnapshotTimingTests {
         let container = try ModelContainer(for: Schema(versionedSchema: HistorySchemaV1.self),
                                            configurations: ModelConfiguration(url: folder.appending(path: "history.store")))
         var started = ContinuousClock.now
-        let snapshot = try await StatsSnapshot.read(from: container, calendar: calendar, readAt: now)
+        let snapshot = try await StatsSnapshot.read(from: container, calendar: calendar)
         print("AWZAN_TIMING StatsSnapshot.read, cold: \(milliseconds(ContinuousClock.now - started)) ms "
               + "(\(snapshot.verdictRows.count) rows, \(snapshot.mistakeQuestionsRead) answers decoded)")
         started = ContinuousClock.now
-        _ = try await StatsSnapshot.read(from: container, calendar: calendar, readAt: now)
+        _ = try await StatsSnapshot.read(from: container, calendar: calendar)
         print("AWZAN_TIMING StatsSnapshot.read, warm: \(milliseconds(ContinuousClock.now - started)) ms")
 
         started = ContinuousClock.now
@@ -103,7 +103,7 @@ struct StatsSnapshotTimingTests {
               + "\(milliseconds(ContinuousClock.now - started)) ms")
 
         let model = StatsModel(
-            readHistory: { readAt in try await StatsSnapshot.read(from: container, calendar: calendar, readAt: readAt) },
+            readHistory: { try await StatsSnapshot.read(from: container, calendar: calendar) },
             weakSpotsReset: WeakSpotsReset(store: WeakSpotsResetStoreInMemory()), lexicon: lexicon,
             conjugation: conjugation, playableTypes: { [.salim] }, openWeakSpotDrill: { _, _ in .opened },
             quizIsShowing: { false }, now: { now })

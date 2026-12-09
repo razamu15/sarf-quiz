@@ -37,7 +37,7 @@ struct StatsSnapshotTests {
         let calendar = try LocalClock.calendar(LocalClock.utc)
         let container = try await seededHistory(seed: seed, calendar: calendar)
         let stats = StatsService(context: container.mainContext, calendar: calendar)
-        let snapshot = try await StatsSnapshot.read(from: container, calendar: calendar, readAt: now)
+        let snapshot = try await StatsSnapshot.read(from: container, calendar: calendar)
         let rows = snapshot.verdictRows
         #expect(rows.count > 300, "the seeded history is too short to compare")
 
@@ -78,8 +78,8 @@ struct StatsSnapshotTests {
             + (1...limit).map { try SampleAnswers.parseAnswer(wrong: [.doer], at: start + Double($0)) }
         try history.play(.custom, plan: HistoryContainer.practicePlan(), startedAt: start, answers: answers,
                          endedAt: start + Double(limit + 1))
-        let snapshot = try await StatsSnapshot.read(from: history.container, calendar: try LocalClock.calendar(LocalClock.utc),
-                                                    readAt: start + Double(limit + 2))
+        let snapshot = try await StatsSnapshot.read(from: history.container,
+                                                    calendar: try LocalClock.calendar(LocalClock.utc))
         #expect(snapshot.mistakeQuestionsRead == limit)
         #expect(snapshot.latestMistakes.pairCounts.map(\.count) == [limit])
         #expect(snapshot.verdictRows.count == 5 * (limit + 1))

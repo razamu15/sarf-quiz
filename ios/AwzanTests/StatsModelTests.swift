@@ -59,7 +59,7 @@ struct StatsModelTests {
     @Test func noAnswerIsAnAbsentAccuracyNeverZero() throws {
         let empty = StatsSnapshot(verdictRows: [], questionCount: 0, sessionStarts: [],
                                   latestMistakes: ConfusionPairs(pairCounts: [], unreadableQuestionCount: 0),
-                                  mistakeQuestionsRead: 0, calendar: try LocalClock.calendar(LocalClock.utc), readAt: now)
+                                  mistakeQuestionsRead: 0, calendar: try LocalClock.calendar(LocalClock.utc))
         let figures = StatsModel.Figures(snapshot: empty, weakSpotsCountFrom: nil)
         #expect(figures.overallAccuracy == nil)
         #expect(figures.overviewTiles == [

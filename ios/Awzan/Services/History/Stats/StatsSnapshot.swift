@@ -28,10 +28,6 @@ struct StatsSnapshot: Sendable {
     let mistakeQuestionsRead: Int
     /// The calendar the days are counted in.
     let calendar: Calendar
-    // FUTURE FIX, an unread date: nothing reads `readAt` since the stats segment lost
-    // its streak and trend. Drop it with StatsModel's readHistory parameter.
-    /// The moment it was read.
-    let readAt: Date
 
     // CHOICE: the mistakes are read from the latest 500 questions with one, not from
     // every question: each must be decoded, which costs about 0.15 ms a question, so a
@@ -39,7 +35,7 @@ struct StatsSnapshot: Sendable {
     // is weeks of drilling, and the most common mistakes are the ones made lately.
     /// The most questions with a mistake one read opens.
     ///
-    /// Used by: read(from:calendar:readAt:); the stats segment's line saying the
+    /// Used by: read(from:calendar:); the stats segment's line saying the
     /// mistakes are counted over the latest answers only.
     static let mistakeQuestionLimit = 500
 
@@ -49,7 +45,7 @@ struct StatsSnapshot: Sendable {
     ///
     /// Used by: AppModel.makeStatsModel (each load of the stats segment), the stats tests.
     @concurrent
-    static func read(from container: ModelContainer, calendar: Calendar, readAt: Date) async throws -> StatsSnapshot {
+    static func read(from container: ModelContainer, calendar: Calendar) async throws -> StatsSnapshot {
         async let mistakes = latestMistakes(in: container)
         let context = ModelContext(container)
         let verdictRows = try context.fetch(FetchDescriptor<SavedVerdict>()).map(VerdictRow.init)
@@ -60,12 +56,12 @@ struct StatsSnapshot: Sendable {
         return StatsSnapshot(verdictRows: verdictRows, questionCount: questionCount,
                              sessionStarts: sessions.map(\.startedAt),
                              latestMistakes: latestMistakes, mistakeQuestionsRead: mistakeQuestionsRead,
-                             calendar: calendar, readAt: readAt)
+                             calendar: calendar)
     }
 
     /// The mistakes in the latest questions with one, and how many questions they were read from.
     ///
-    /// Used by: read(from:calendar:readAt:).
+    /// Used by: read(from:calendar:).
     @concurrent
     private static func latestMistakes(in container: ModelContainer) async throws -> (ConfusionPairs, Int) {
         var latestQuestions = StatsService.questionsWithAMistake()

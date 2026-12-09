@@ -28,7 +28,7 @@ final class StatsModel {
     /// Whether Show all was tapped under the mistake cards. A reload keeps it.
     private(set) var showsAllMistakes = false
 
-    @ObservationIgnored private let readHistory: @MainActor (_ readAt: Date) async throws -> StatsSnapshot
+    @ObservationIgnored private let readHistory: @MainActor () async throws -> StatsSnapshot
     @ObservationIgnored private let weakSpotsReset: WeakSpotsReset
     @ObservationIgnored private let lexicon: LexiconService
     @ObservationIgnored private let conjugation: ConjugationService
@@ -60,14 +60,14 @@ final class StatsModel {
 
     // CHOICE: the init reads nothing; the segment calls reload() each time it appears.
     /// - Parameters:
-    ///   - readHistory: reads one snapshot of history at a moment, off the main actor.
+    ///   - readHistory: reads one snapshot of history, off the main actor.
     ///   - weakSpotsReset: the date weak spots count from.
     ///   - lexicon, conjugation: what the weakest spot's words are found in.
     ///   - playableTypes: the verb types a drill may draw from, as they are now.
     ///   - openWeakSpotDrill: puts the weakest spot's drill up over the tabs.
     ///   - quizIsShowing: whether a quiz cover is up now.
-    ///   - now: the clock history is read by, and a reset dated by.
-    init(readHistory: @escaping @MainActor (_ readAt: Date) async throws -> StatsSnapshot,
+    ///   - now: the clock a reset is dated by.
+    init(readHistory: @escaping @MainActor () async throws -> StatsSnapshot,
          weakSpotsReset: WeakSpotsReset, lexicon: LexiconService, conjugation: ConjugationService,
          playableTypes: @escaping @MainActor () -> [VerbType],
          openWeakSpotDrill: @escaping @MainActor (WordPool, JudgementCategoryInForm) -> QuizOpening,
@@ -100,7 +100,7 @@ final class StatsModel {
         let countFrom = weakSpotsReset.countFrom
         let read: StatsSnapshot
         do {
-            read = try await readHistory(now())
+            read = try await readHistory()
         } catch {
             guard number == loadNumber else { return }
             load = .failed

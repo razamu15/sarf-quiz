@@ -18,8 +18,8 @@ struct DoerAccuracyBySlotTests {
         let history = try RecordedHistory()
         _ = try history.play(.custom, plan: HistoryContainer.practicePlan(), startedAt: answeredAt, answers: answers,
                              endedAt: answeredAt + 600)
-        return try await StatsSnapshot.read(from: history.container, calendar: try LocalClock.calendar(LocalClock.utc),
-                                            readAt: answeredAt + 600).verdictRows
+        return try await StatsSnapshot.read(from: history.container,
+                                            calendar: try LocalClock.calendar(LocalClock.utc)).verdictRows
     }
 
     /// The doer of تَنْصُرُ asked as gender, person and number, the gender wrong: هِيَ is 2 of 3.

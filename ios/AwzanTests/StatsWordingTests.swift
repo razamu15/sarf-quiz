@@ -18,8 +18,7 @@ struct StatsWordingTests {
                          questionsRead: Int = 1) throws -> StatsModel.Figures {
         let snapshot = StatsSnapshot(verdictRows: [], questionCount: 0, sessionStarts: [],
                                      latestMistakes: ConfusionPairs(pairCounts: mistakes, unreadableQuestionCount: unreadable),
-                                     mistakeQuestionsRead: questionsRead, calendar: try LocalClock.calendar(LocalClock.utc),
-                                     readAt: now)
+                                     mistakeQuestionsRead: questionsRead, calendar: try LocalClock.calendar(LocalClock.utc))
         return StatsModel.Figures(snapshot: snapshot, weakSpotsCountFrom: nil)
     }
 
