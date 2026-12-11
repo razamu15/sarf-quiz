@@ -2,12 +2,16 @@
 
 import SwiftUI
 
-/// How a question goes, in three numbered steps: the word, its facts as pills, and
-/// the tip the quiz gives for it. A step whose example is missing shows its heading alone.
+/// How a question goes, in three numbered steps: the word, its facts as pills, and a
+/// wrong pick beside the right one, as the Why? card sets them, with the tip. With no
+/// word, the first step shows its heading alone and the columns their labels alone.
 ///
-///     ① You see a word        يَكْتُبُونَ
-///     ② You say what it is    (present) (marfūʿ) (they (m, 3+))
-///     ③ You see why           💡 The nūn at the end means marfūʿ. …
+///     ① Read an Arabic verb     يَكْتُبُونَ
+///     ② Break it down           Pick its tense, iʿrāb and pronoun.
+///                               (present) (marfūʿ) (they (m, 3+))
+///     ③ Learn from each miss    Your pick sits beside the right answer.
+///                               [You picked manṣūb يَكْتُبُوا] [It is marfūʿ يَكْتُبُونَ]
+///                               💡 The nūn at the end means marfūʿ. …
 ///
 /// Used by: the welcome screen.
 struct WelcomeStepsSection: View {
@@ -15,26 +19,29 @@ struct WelcomeStepsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space5) {
-            step(1, WelcomeWording.seeAWord) {
+            step(1, WelcomeWording.readAVerb, line: nil) {
                 if let word = example.word {
                     Text(word.bidiIsolated)
                         .typeStyle(.arabicDisplay)
                         .foregroundStyle(Midad.ink)
                 }
             }
-            step(2, WelcomeWording.sayWhatItIs) {
+            step(2, WelcomeWording.breakItDown, line: WelcomeWording.breakItDownLine) {
                 FlowLayout(spacing: Midad.space2) {
                     ForEach(example.factLabels, id: \.self) { Pill($0) }
                 }
             }
-            step(3, WelcomeWording.seeWhy) {
+            step(3, WelcomeWording.learnFromEachMiss, line: WelcomeWording.learnFromEachMissLine) {
+                WhySideBySide(pickedHead: QuizCopy.whyYouPicked, picked: [example.pickedLabel],
+                              rightHead: QuizCopy.whyItIs, right: [example.rightLabel], words: example.words)
                 TipBox(tip: example.tip)
             }
         }
     }
 
-    /// One step: its number in a circle, its heading, and its example under the heading.
-    private func step<Example: View>(_ number: Int, _ heading: String,
+    /// One step: its number in a circle, its heading, the muted line under it if it has
+    /// one, and its example.
+    private func step<Example: View>(_ number: Int, _ heading: String, line: String?,
                                      @ViewBuilder example: () -> Example) -> some View {
         HStack(alignment: .top, spacing: Midad.space3) {
             StepNumber(number: number)
@@ -43,6 +50,12 @@ struct WelcomeStepsSection: View {
                     .typeStyle(.headline)
                     .foregroundStyle(Midad.ink)
                     .accessibilityLabel("\(WelcomeWording.stepNumber(number)). \(heading)")
+                if let line {
+                    Text(line)
+                        .typeStyle(.body)
+                        .foregroundStyle(Midad.inkMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 example()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -52,7 +65,7 @@ struct WelcomeStepsSection: View {
 
     /// A step's number in a tinted circle that grows with the text.
     ///
-    /// Used by: step(_:_:example:).
+    /// Used by: step(_:_:line:example:).
     private struct StepNumber: View {
         let number: Int
 
@@ -71,7 +84,7 @@ struct WelcomeStepsSection: View {
 
     /// The tip in a tinted box with its light bulb, drawn as the answer sheet's tips are.
     ///
-    /// Used by: body, for the third step.
+    /// Used by: body, for the third step, under the side-by-side.
     private struct TipBox: View {
         let tip: TipLine
 

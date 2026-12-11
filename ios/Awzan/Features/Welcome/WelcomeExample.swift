@@ -1,14 +1,17 @@
-// What the welcome screen's three steps show: a word, its facts as the parse card names them, and the tip the quiz gives.
+// What the welcome screen's three steps show: a word, its facts as the parse card names them, and a wrong pick beside it as the Why? card shows it.
 
 import SarfCore
 import SarfQuiz
 
 /// The welcome screen's example, ready to draw: the word, its three facts by the
-/// parse card's own chip labels, and the Iʿrāb row's tip as the answer sheet shows it.
+/// parse card's own chip labels, the Iʿrāb row's wrong pick beside its right state as
+/// the Why? card sets them, and that row's tip as the answer sheet shows it.
 ///
-///     word     يَكْتُبُونَ
-///     facts    present · marfūʿ · they (m, 3+)
-///     tip      The nūn at the end means marfūʿ. …   يَكْتُبُونَ · لَنْ يَكْتُبُوا
+///     word       يَكْتُبُونَ
+///     facts      present · marfūʿ · they (m, 3+)
+///     picked     manṣūb مَنْصُوب   يَكْتُبُوا
+///     right      marfūʿ مَرْفُوع    يَكْتُبُونَ
+///     tip        The nūn at the end means marfūʿ. …   يَكْتُبُونَ · لَنْ يَكْتُبُوا
 ///
 /// Used by: WelcomeModel (makes it), the welcome screen's steps; WelcomeModelTests.
 struct WelcomeExample: Equatable {
@@ -17,22 +20,29 @@ struct WelcomeExample: Equatable {
     let word: String?
     /// The word's tense, iʿrāb and doer, as the parse card's chips label them.
     let factLabels: [String]
-    /// The Iʿrāb row's tip for the word, as the answer sheet draws it.
+    /// The Iʿrāb chip the example picks, as the Why? card labels it: manṣūb.
+    let pickedLabel: ChipLabel
+    /// The Iʿrāb chip that is right, as the Why? card labels it: marfūʿ.
+    let rightLabel: ChipLabel
+    /// The word the pick would have made beside the example's word; nil when either
+    /// can't be made, and then the columns hold their labels alone.
+    let words: WhyCardWordPair?
+    /// The Iʿrāb row's tip for the pick, as the answer sheet draws it.
     let tip: TipLine
 
     /// The example drawn from a word of the SarfQuiz glossary.
     ///
     /// Used by: AppModel.makeWelcomeModel(); WelcomeModelTests.
-    static func make(from example: IntroductionExample, lexicon: LexiconService,
-                     conjugation: ConjugationService) -> WelcomeExample {
-        let word = lexicon.root(forKey: example.rootKey).flatMap { root in
-            conjugation.conjugate(ConjugationSpec(root: root, form: example.form, shape: example.shape),
-                                  slot: example.slot)
-        }
+    @MainActor static func make(from example: IntroductionExample, lexicon: LexiconService,
+                                conjugation: ConjugationService) -> WelcomeExample {
+        let root = lexicon.root(forKey: example.rootKey)
         return WelcomeExample(
-            word: word,
+            word: root.flatMap { example.word(root: $0, conjugation: conjugation) },
             // The labels the parse card's tense, Iʿrāb and doer chips carry.
             factLabels: [example.shape.tense.translation, example.irabState.term.english, example.slot.term.english],
+            pickedLabel: QuizModel.chipLabel(.irabState(example.irabStatePicked)),
+            rightLabel: QuizModel.chipLabel(.irabState(example.irabState)),
+            words: root.flatMap { example.pickedWordPair(root: $0, conjugation: conjugation) }.map(WhyCardWordPair.init),
             tip: QuizCopy.tipLine(example.irabTip))
     }
 }

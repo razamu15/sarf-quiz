@@ -12,12 +12,12 @@ import SarfQuiz
 /// each was left. Nil means not yet: the guide shows.
 ///
 ///     seen.welcomeExit                     nil            the welcome shows at launch
-///     seen.leaveWelcome(.lookedAroundFirst)
+///     seen.leaveWelcome(.started)
 ///     seen.quizGuideEnding(for: .identify) nil            Break down the word's callouts show
 ///     seen.endQuizGuide(for: .identify, .skipped)
 ///
-/// Used by: AppModel (holds the one; decides the welcome at launch), the welcome
-/// screen's model, QuizGuide (records how it ended), the debug row that forgets them;
+/// Used by: AppModel (holds the one; decides the welcome at launch, saves its Start),
+/// QuizGuide (records how it ended), the debug row that forgets them;
 /// GuidesSeenTests.
 @MainActor @Observable
 final class GuidesSeen {
@@ -62,7 +62,7 @@ final class GuidesSeen {
 
     /// Saves how the welcome screen was left, so it does not show at the next launch.
     ///
-    /// Used by: AppModel.leaveWelcome(_:).
+    /// Used by: AppModel.leaveWelcome().
     func leaveWelcome(_ exit: WelcomeExit) {
         welcomeExit = exit
         store.setStoredName(exit.rawValue, forKey: Self.welcomeKey)
