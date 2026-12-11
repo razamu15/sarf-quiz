@@ -89,7 +89,7 @@ struct AnswerSheetHeadTests {
             AnswerSheet(
                 verdict: .cross, verdictWord: "Not quite", verdictNote: nil, incorrectRows: nil,
                 fullTable: AnswerSheetButton("Full table") {}, diff: nil,
-                facts: AnswerSheetFacts(word: "تَنْصُرُ", sourceLines: [AnswerSheetSourceLine("Verb", .text("نَصَرَ يَنْصُرُ · Form I"))],
+                facts: AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: nil, source: .sample(verb: "نَصَرَ يَنْصُرُ", note: "Form I"),
                                         grid: [], notes: notes),
                 tips: [], continueButton: AnswerSheetButton("") {},
                 height: .tall(close: AnswerSheetButton("") {}), room: AnswerSheetRoom(short: nil, tall: 500)

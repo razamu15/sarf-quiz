@@ -94,20 +94,16 @@ struct QuizCopyTests {
         #expect(QuizCopy.typedFieldPlaceholder == "Type it with its ḥarakāt")
     }
 
-    /// The lines under the sheet's word: their names, and the word's verb with its form
-    /// when it has one. The meaning's cell in the grid has a name too.
-    @Test func theLinesUnderTheSheetsWord() {
-        #expect(QuizCopy.verbLine(citation: "قَدَّمَ يُقَدِّمُ", formName: "Form II") == "قَدَّمَ يُقَدِّمُ · Form II")
-        #expect(QuizCopy.verbLine(citation: "نَصَرَ يَنْصُرُ", formName: nil) == "نَصَرَ يَنْصُرُ")
+    /// Beside the sheet's word: the root's and the verb's names for VoiceOver, the small
+    /// line under the verb, and a pronoun's person. The meaning's cell in the grid has a name.
+    @Test func besideTheSheetsWord() {
         #expect(QuizCopy.rootLabel == "Root")
         #expect(QuizCopy.verbLabel == "Verb")
         #expect(QuizCopy.meaningLabel == "Meaning")
-    }
-
-    /// A Form I verb's bāb is named by a verb that has its vowels.
-    @Test func theBabNote() {
-        #expect(QuizCopy.itFollows(babVerb: "نَصَرَ يَنْصُرُ", vowels: "fatḥa / ḍamma")
-                == "It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.")
+        #expect(QuizCopy.verbNote(formName: "Form II", babVerb: nil) == "Form II")
+        #expect(QuizCopy.verbNote(formName: "Form I", babVerb: "نَصَرَ يَنْصُرُ") == "Form I · bāb نَصَرَ يَنْصُرُ")
+        #expect(QuizCopy.verbNote(formName: nil, babVerb: nil) == nil)
+        #expect(QuizCopy.person("3rd") == "3rd person")
     }
 
     /// The sheet's handle is a button VoiceOver names for what it does.

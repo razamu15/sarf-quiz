@@ -80,7 +80,7 @@ func fromMeaningQuestion(about drawn: DrawnWord, in pool: WordPool,
     if let mood = spec.mood {
         facts.append(FeedbackFact(irabState: IrabState(mood)))
     }
-    facts.append(FeedbackFact(doer: drawn.slot))
+    facts += doerFacts(of: drawn.slot)
     var notes: [String] = []
     if let particle {
         let phrase = MeaningService.verbPhrase(spec, word: drawn.word)

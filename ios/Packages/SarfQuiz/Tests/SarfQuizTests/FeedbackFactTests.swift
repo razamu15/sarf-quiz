@@ -15,6 +15,9 @@ struct FeedbackFactTests {
         #expect(FeedbackFactKind.voice.rawValue == "voice")
         #expect(FeedbackFactKind.irabState.rawValue == "irabState")
         #expect(FeedbackFactKind.doer.rawValue == "doer")
+        #expect(FeedbackFactKind.doerGender.rawValue == "doerGender")
+        #expect(FeedbackFactKind.doerNumber.rawValue == "doerNumber")
+        #expect(FeedbackFactKind.doerPerson.rawValue == "doerPerson")
         #expect(FeedbackFactKind.bab.rawValue == "bab")
         #expect(FeedbackFactKind.meaning.rawValue == "meaning")
         #expect(FeedbackFactKind.derivedNounType.rawValue == "derivedNounType")
@@ -40,11 +43,24 @@ struct FeedbackFactTests {
         #expect(FeedbackFact(irabState: .raf) == .marfu)
         #expect(FeedbackFact(irabState: .mabni) == .mabni)
         #expect(FeedbackFact(doer: .p3fs) == .doer("هِيَ", "she"))
+        #expect(FeedbackFact(doerGender: .feminine) == .feminine)
+        #expect(FeedbackFact(doerNumber: .dual) == .dual)
+        #expect(FeedbackFact(doerPerson: .third) == .thirdPerson)
         #expect(FeedbackFact(bab: .au) == .fathaDamma)
         #expect(FeedbackFact(verbMeaning: "to help") == .meaning("to help"))
         #expect(FeedbackFact(derivedNounType: .ismFail) == .ismFail)
         #expect(FeedbackFact(derivedNounType: .ismMaful) == .ismMaful)
         #expect(FeedbackFact(derivedNounType: .masdar) == .masdar)
+    }
+
+    /// The pronoun's facts: the pronoun, its gender when it has one, its number, its person.
+    @Test func thePronounsFactsNameItsParts() {
+        #expect(doerFacts(of: .p3fs) == [.doer("هِيَ", "she"), .feminine, .singular, .thirdPerson])
+        #expect(doerFacts(of: .p3md) == [.doer("هُمَا", "they two (m)"), .masculine, .dual, .thirdPerson])
+        #expect(doerFacts(of: .p2fp) == [.doer("أَنْتُنَّ", "you (f, 3+)"), .feminine, .plural, .secondPerson])
+        // أَنَا and نَحْنُ have no gender of their own.
+        #expect(doerFacts(of: .p1s) == [.doer("أَنَا", "I"), .singular, .firstPerson])
+        #expect(doerFacts(of: .p1p) == [.doer("نَحْنُ", "we"), .plural, .firstPerson])
     }
 
     /// An answer saved before the root fact was made still reads, and has

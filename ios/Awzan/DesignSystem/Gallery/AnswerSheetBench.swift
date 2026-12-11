@@ -1,9 +1,10 @@
-// The gallery's pages for the answer sheet: short after a miss with its tab, tall for each kind of word, right, a typed miss, in Night and at the largest text.
+// The gallery's pages for the answer sheet: short after a miss with its tab, tall for each kind of word, a long word, right, a typed miss, in Night and at the largest text.
 
 import SwiftUI
 
 /// The answer sheet, a page at a time: يُقَدِّمَانِ short with its See why tab, docked
 /// under a scroll view as the quiz docks it, then tall; تَنْصُرُ, a Form I word;
+/// يَسْتَغْفِرُونَ, the widest word, beside its verb and, at a large text size, over it;
 /// مُسْتَمِدّ answered right; يَظْهَرَ written
 /// for يَظْهَرُ; and يُقَدِّمَانِ tall in Night and at the largest text.
 ///
@@ -19,6 +20,8 @@ struct AnswerSheetBench: View {
         case shortMiss = "answer-sheet-short-miss"
         case formII = "answer-sheet-form-ii"
         case formI = "answer-sheet-form-i"
+        case longWord = "answer-sheet-long-word"
+        case longWordLargeText = "answer-sheet-long-word-large-text"
         case right = "answer-sheet-right"
         case writeMiss = "answer-sheet-write-miss"
         case night = "answer-sheet-night"
@@ -29,6 +32,8 @@ struct AnswerSheetBench: View {
             case .shortMiss: "Answer sheet · short, after a miss"
             case .formII: "Answer sheet · a Form II word"
             case .formI: "Answer sheet · a Form I word"
+            case .longWord: "Answer sheet · a long word"
+            case .longWordLargeText: "Answer sheet · a long word, large text"
             case .right: "Answer sheet · right"
             case .writeMiss: "Answer sheet · a Write the word miss"
             case .night: "Answer sheet · Night"
@@ -56,6 +61,10 @@ struct AnswerSheetBench: View {
                 .environment(\.seeWhyChevronHoldsStill, true)
         case .formII: docked(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.tall))
         case .formI: docked(AnswerSheetBenchSamples.formI())
+        case .longWord: docked(AnswerSheetBenchSamples.longWord())
+        case .longWordLargeText:
+            docked(AnswerSheetBenchSamples.longWord())
+                .environment(\.dynamicTypeSize, .accessibility1)
         case .right: docked(AnswerSheetBenchSamples.right())
         case .writeMiss: docked(AnswerSheetBenchSamples.writeMiss())
         case .night:

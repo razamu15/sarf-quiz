@@ -20,6 +20,13 @@ extension FeedbackFact {
     static let ismFail = FeedbackFact(.derivedNounType, arabic: "اسْم فَاعِل", english: "doer noun")
     static let ismMaful = FeedbackFact(.derivedNounType, arabic: "اسْم مَفْعُول", english: "receiver noun")
 
+    static let masculine = FeedbackFact(.doerGender, arabic: "مُذَكَّر", english: "masculine")
+    static let feminine = FeedbackFact(.doerGender, arabic: "مُؤَنَّث", english: "feminine")
+    static let singular = FeedbackFact(.doerNumber, arabic: "مُفْرَد", english: "singular")
+    static let dual = FeedbackFact(.doerNumber, arabic: "مُثَنًّى", english: "dual")
+    static let firstPerson = FeedbackFact(.doerPerson, arabic: "مُتَكَلِّم", english: "1st")
+    static let thirdPerson = FeedbackFact(.doerPerson, arabic: "غَائِب", english: "3rd")
+
     static let they2m = FeedbackFact(.doer, arabic: "هُمَا", english: "they two (m)")
 
     /// A root, by its three letters joined: قدم.

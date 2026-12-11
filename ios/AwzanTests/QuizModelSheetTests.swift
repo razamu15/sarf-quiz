@@ -42,16 +42,16 @@ struct QuizModelSheetTests {
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
                                                 outlinedSlots: [.p3fs, .p2ms]),
             typedMiss: nil,
-            // The hand-written question has no root fact, as an answer saved before roots were shown.
+            // The hand-written question has no root fact and no parts for its pronoun, as an answer saved
+            // before either was kept, so the pronoun is named in the grid.
             facts: AnswerSheetFacts(
                 word: "تَنْصُرُ",
-                sourceLines: [AnswerSheetSourceLine("Verb", .text("نَصَرَ يَنْصُرُ · Form I"))],
+                pronounParts: nil, source: .sample(verb: "نَصَرَ يَنْصُرُ", note: "Form I · bāb نَصَرَ يَنْصُرُ"),
                 grid: [AnswerSheetFact(label: "Tense", arabic: "مُضَارِع", english: "present"),
-                       AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"),
                        AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf"),
+                       AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"),
                        AnswerSheetFact(label: "Pronoun", arabic: "هِيَ", english: "she")],
-                notes: ["It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.",
-                        "One written form, several readings: who the doer can be."]),
+                notes: ["One written form, several readings: who the doer can be."]),
             tips: [sheetTip("Pronoun", .doerSameHiyaAnta)],
             continueStep: .seeResults)
         #expect(model.answerSheet == expected)
@@ -223,7 +223,7 @@ struct QuizModelSheetTests {
         #expect(sheet.fullTable == nil)
         #expect(sheet.facts == AnswerSheetFacts(
             word: "مُسْتَخْرَج",
-            sourceLines: [AnswerSheetSourceLine("Verb", .text("اِسْتَخْرَجَ يَسْتَخْرِجُ · Form X"))],
+            pronounParts: nil, source: .sample(verb: "اِسْتَخْرَجَ يَسْتَخْرِجُ", note: "Form X"),
             grid: [AnswerSheetFact(label: nil, arabic: "اسْم مَفْعُول", english: "receiver noun")], notes: []))
     }
 }

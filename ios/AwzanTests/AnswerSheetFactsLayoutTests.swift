@@ -1,4 +1,4 @@
-// The answer sheet's account of the word as drawn: the lines under the word, the grid's columns and how it wraps, and the notes.
+// The answer sheet's account of the word as drawn: the word beside its root and verb, the grid's columns and how it wraps, and the notes.
 
 import SwiftUI
 import Testing
@@ -18,7 +18,7 @@ struct AnswerSheetFactsLayoutTests {
     }
 
     private static func grid(_ count: Int) -> AnswerSheetFacts {
-        AnswerSheetFacts(word: "تَنْصُرُ", sourceLines: [],
+        AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: nil, source: .sample(),
                          grid: Array(repeating: AnswerSheetFact(label: "Tense", arabic: "مُضَارِع", english: "present"),
                                      count: count),
                          notes: [])
@@ -57,7 +57,7 @@ struct AnswerSheetFactsLayoutTests {
     /// A fact with no Arabic, or no English, or no name, still draws.
     @Test func aFactWithSomePartsDraws() throws {
         func height(_ fact: AnswerSheetFact) throws -> CGFloat {
-            try details(AnswerSheetFacts(word: "", sourceLines: [], grid: [fact], notes: [])).size.height
+            try details(AnswerSheetFacts(word: "", pronounParts: nil, source: .sample(), grid: [fact], notes: [])).size.height
         }
         let whole = try height(AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"))
         let noName = try height(AnswerSheetFact(label: nil, arabic: "مَرْفُوع", english: "marfūʿ"))
@@ -65,32 +65,70 @@ struct AnswerSheetFactsLayoutTests {
         #expect(whole > noName && noName > englishOnly)
     }
 
-    /// The root is drawn as tiles: their raised fill and strong border, which no other
-    /// line draws.
+    private static func word(_ word: String, verb: String, note: String,
+                             parts: AnswerSheetPronounParts? = nil) -> AnswerSheetFacts {
+        AnswerSheetFacts(word: word, pronounParts: parts, source: .sample(root: ["ن", "ص", "ر"], verb: verb, note: note),
+                         grid: [], notes: [])
+    }
+
+    private static let masculinePlural = AnswerSheetPronounParts(gender: "masculine", number: "plural", person: "3rd person")
+
+    /// The root is drawn as tiles: their raised fill and strong border, which nothing
+    /// else in the details draws.
     @Test func theRootIsDrawnAsTiles() throws {
-        let verb = AnswerSheetSourceLine("Verb", .text("نَصَرَ يَنْصُرُ · Form I"))
-        let withRoot = try details(AnswerSheetFacts(
-            word: "تَنْصُرُ", sourceLines: [AnswerSheetSourceLine("Root", .rootLetters(["ن", "ص", "ر"])), verb],
-            grid: [], notes: []))
-        let without = try details(AnswerSheetFacts(word: "تَنْصُرُ", sourceLines: [verb], grid: [], notes: []))
+        let withRoot = try details(Self.word("تَنْصُرُ", verb: "نَصَرَ يَنْصُرُ", note: "Form I"))
+        let without = try details(AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: nil,
+                                                   source: .sample(verb: "نَصَرَ يَنْصُرُ", note: "Form I"), grid: [], notes: []))
         #expect(withRoot.contains(Midad.lineStrong))
         #expect(!without.contains(Midad.lineStrong))
     }
 
-    /// Each line under the word adds to the details: a Form I line makes them taller.
-    @Test func aFormILineAddsALine() throws {
-        let verb = AnswerSheetSourceLine("Verb", .text("قَدَّمَ يُقَدِّمُ · Form II"))
-        let formI = AnswerSheetSourceLine("Form I", .text("قَدُمَ يَقْدُمُ · “to be old / ancient”"))
-        let two = try details(AnswerSheetFacts(word: "يُقَدِّمَانِ", sourceLines: [verb, formI], grid: [], notes: []))
-        let one = try details(AnswerSheetFacts(word: "يُقَدِّمَانِ", sourceLines: [verb], grid: [], notes: []))
-        #expect(two.size.height > one.size.height + 20)
+    /// A short word sits beside its root and verb, so the block is as tall as the taller
+    /// side, not both.
+    @Test func aShortWordSitsBesideItsRootAndVerb() throws {
+        let beside = try details(Self.word("تَنْصُرُ", verb: "نَصَرَ يَنْصُرُ", note: "Form I")).size.height
+        let wordAlone = try details(AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: nil, source: .sample(),
+                                                     grid: [], notes: [])).size.height
+        #expect(beside < wordAlone + 40)
+    }
+
+    /// The widest word fits beside its verb at a phone's width. Where the two do not fit,
+    /// the word stands over its root and verb, which adds their height to its own.
+    @Test func aWordThatDoesNotFitStandsOverItsRootAndVerb() throws {
+        let long = Self.word("يَسْتَغْفِرُونَ", verb: "اِسْتَغْفَرَ يَسْتَغْفِرُ", note: "Form X")
+        let beside = try details(long).size.height
+        let over = try details(long, width: 250).size.height
+        #expect(over > beside + 60)
+    }
+
+    /// Beside the verb the pronoun's parts take two lines under the word; over it, one.
+    @Test func thePronounsPartsTakeTwoLinesBesideAndOneOver() throws {
+        func added(width: CGFloat) throws -> CGFloat {
+            try details(Self.word("يَسْتَغْفِرُونَ", verb: "اِسْتَغْفَرَ يَسْتَغْفِرُ", note: "Form X", parts: Self.masculinePlural),
+                        width: width).size.height
+                - details(Self.word("يَسْتَغْفِرُونَ", verb: "اِسْتَغْفَرَ يَسْتَغْفِرُ", note: "Form X"), width: width).size.height
+        }
+        // Over: one line of caption is added whole.
+        let over = try added(width: 250)
+        #expect(over > 10 && over < 24)
+        // Beside: two lines, on a side centred against the other, so they add less than their own height at most.
+        let beside = try added(width: 350)
+        #expect(beside >= 0 && beside <= 34)
+    }
+
+    /// At the largest text nothing sits side by side, and the block still draws whole.
+    @Test func atTheLargestTextTheWordStandsOverItsRootAndVerb() throws {
+        let large = try details(Self.word("تَنْصُرُ", verb: "نَصَرَ يَنْصُرُ", note: "Form I", parts: Self.masculinePlural),
+                                size: .accessibility5).size.height
+        let usual = try details(Self.word("تَنْصُرُ", verb: "نَصَرَ يَنْصُرُ", note: "Form I", parts: Self.masculinePlural)).size.height
+        #expect(large > usual + 80)
     }
 
     /// The notes add to the details.
     @Test func theNotesAreDrawnUnderTheGrid() throws {
         let grid = Self.grid(3)
-        let withNote = try details(AnswerSheetFacts(word: grid.word, sourceLines: [], grid: grid.grid,
-                                                    notes: ["It follows شَرِبَ يَشْرَبُ, kasra / fatḥa."]))
+        let withNote = try details(AnswerSheetFacts(word: grid.word, pronounParts: nil, source: .sample(), grid: grid.grid,
+                                                    notes: ["As in لَنْ تَنْصُرَ — لَنْ makes it manṣūb."]))
         #expect(withNote.size.height > (try details(grid)).size.height + 10)
     }
 }

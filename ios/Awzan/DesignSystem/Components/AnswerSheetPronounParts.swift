@@ -1,0 +1,23 @@
+// The pronoun of the answer sheet's word, said in parts: its gender, its number and its person.
+
+/// The parts of the pronoun the sheet's word is for, as the caller words them.
+///
+///     هُمَا (m)   masculine · dual · 3rd person
+///     أَنَا        singular · 1st person          (no gender of its own)
+///
+/// Used by: AnswerSheetFacts, which holds them; AnswerSheetWordBlock, which draws them
+/// under the word; QuizModel.answerSheetFacts(of:doerRowName:), which makes them.
+public struct AnswerSheetPronounParts: Equatable, Sendable {
+    /// `masculine`; nil for a pronoun with no gender of its own.
+    public let gender: String?
+    /// `dual`
+    public let number: String
+    /// `3rd person`
+    public let person: String
+
+    public init(gender: String?, number: String, person: String) {
+        self.gender = gender
+        self.number = number
+        self.person = person
+    }
+}

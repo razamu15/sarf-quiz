@@ -8,14 +8,13 @@ import SwiftUI
 ///     ✕ Not quite                              [▦ Full table]
 ///     1 mistake
 ///     (a typed answer's diff, on a miss)
-///     تَنْصُرُ
-///     Root      ن ص ر
-///     Verb      نَصَرَ يَنْصُرُ · Form I
-///     Tense      Iʿrāb      Voice      Pronoun
-///     مُضَارِع     مَرْفُوع     مَعْرُوف     هِيَ
-///     present    marfūʿ     maʿrūf     she
+///     [ن] [ص] [ر]                          تَنْصُرُ
+///     نَصَرَ يَنْصُرُ                          feminine
+///     Form I · bāb نَصَرَ يَنْصُرُ     singular · 3rd person
+///     Tense      Voice      Iʿrāb
+///     مُضَارِع     مَعْرُوف     مَرْفُوع
+///     present    maʿrūf     marfūʿ
 ///     ✕ Pronoun
-///     It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
 ///     💡 **Pronoun**
 ///        In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
 ///     [            Continue            ]

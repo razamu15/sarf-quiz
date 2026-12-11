@@ -177,5 +177,29 @@ float. The tall pages were cut off at the bottom; they now take the sheet's own 
   no-bāb sentence`). An answer saved before this keeps the line in History.
 - **Meaning.** A meaning's cell in the grid is named *Meaning*. A derived noun's kind still has no name
   (`FUTURE FIX, a name for a derived noun's kind`).
-- Kept as built: the tab on the top edge, *See why*, the grid and its order, the red on the verdict only.
+- Kept as built: the tab on the top edge, *See why*, the red on the verdict only.
+
+## After the layout review (2026-12-11, later)
+
+The owner picked a layout from real screenshots of trial layouts (`.lavish/user-testing-3/card-options.html`).
+
+- **Top block.** `AnswerSheetWordBlock` replaces the labelled Root and Verb lines (`AnswerSheetSourceList` and
+  `AnswerSheetSourceLine` are deleted). Left: root tiles, the verb, a small line with its form. Right: the word at
+  40pt with its pronoun's gender, then number and person, under it. `ViewThatFits` falls back to one left-aligned
+  column, the parts on one line.
+- **Model.** `AnswerSheetFacts` holds `pronounParts` (`AnswerSheetPronounParts`) and `source`
+  (`AnswerSheetWordSource`) in place of `sourceLines`. The names Root and Verb are kept for VoiceOver only.
+- **The bāb** is on the verb's small line (*Form I · bāb نَصَرَ يَنْصُرُ*), without the vowel names. The *It follows …*
+  note and `QuizCopy.itFollows` are gone.
+- **The pronoun's parts** come from three new feedback facts, `doerGender`, `doerNumber`, `doerPerson`, made by
+  `doerFacts(of:)` for the parse and from-meaning builders. A pronoun with no gender of its own has no gender fact.
+  An answer saved before them has no parts, so its pronoun stays in the grid.
+- **Grid order** is Tense, Voice, Iʿrāb.
+- **No "several readings" note** on a parse card. The parity test cuts the sentence from the prototype's
+  explanation (`ACCEPTED TRADE-OFF, the JS's two notes`).
+- **Gallery:** two new pages, `answer-sheet-long-word` (the widest word still fits beside its verb) and
+  `answer-sheet-long-word-large-text` (the one-column fallback).
+- **Not checked:** VoiceOver, by ear. A phone narrower than the simulator's 402pt.
+- **To decide:** a word that is several pronouns at once (تَعْضُدَانِ is أَنْتُمَا and هُمَا f) shows the parts of the
+  one that was drawn only, as the Pronoun cell did.
 

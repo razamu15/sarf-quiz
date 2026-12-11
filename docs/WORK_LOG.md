@@ -23,6 +23,11 @@ On branch `u/ut3` (two units, `u/ut3-welcome` and `u/ut3-sheet`, merged). Not in
   card counts the mistakes and the open card shows a crossed chip for each wrong row, under the attributes. The
   Form I row is taken out again, with its fact kind, and so is the "takes no bāb" line. A meaning's cell is named
   Meaning. Step 3's line is shortened. Spec D-93 to D-97, ledger D133 to D137.
+- **After his layout review, later the same day:** the card's top block is side by side. Root tiles over the verb
+  on the left, the form (and a Form I verb's bāb) on a small line under the verb; the word large on the right with
+  its pronoun's gender, number and person under it. The grid reads Tense, Voice, Iʿrāb. The "It follows" and
+  "several readings" sentences are gone. Spec D-98, ledger D138. Options page:
+  `.lavish/user-testing-3/card-options.html`.
 - Cards: `docs/max/cards/ut3-welcome.md`, `docs/max/cards/ut3-sheet.md`.
 
 ## 2026-12-09 — the doer row is called Pronoun, with a lever for Subject

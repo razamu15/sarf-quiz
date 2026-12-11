@@ -49,17 +49,16 @@ struct AnswerSheetTests {
     }
 
     /// A word with nothing to say about it, so what a test reads is the one part it gives.
-    private static let noFacts = AnswerSheetFacts(word: "", sourceLines: [], grid: [], notes: [])
+    private static let noFacts = AnswerSheetFacts(word: "", pronounParts: nil, source: .sample(), grid: [], notes: [])
 
-    /// شَرِبَتْ with its root and verb, three facts and one note.
+    /// شَرِبَتْ with its pronoun's parts, its root and verb, two facts and one note.
     private static let sharibat = AnswerSheetFacts(
         word: "شَرِبَتْ",
-        sourceLines: [AnswerSheetSourceLine("Root", .rootLetters(["ش", "ر", "ب"])),
-                      AnswerSheetSourceLine("Verb", .text("شَرِبَ يَشْرَبُ · Form I"))],
+        pronounParts: AnswerSheetPronounParts(gender: "feminine", number: "singular", person: "3rd person"),
+        source: .sample(root: ["ش", "ر", "ب"], verb: "شَرِبَ يَشْرَبُ", note: "Form I · bāb سَمِعَ يَسْمَعُ"),
         grid: [AnswerSheetFact(label: "Tense", arabic: "مَاضٍ", english: "past"),
-               AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf"),
-               AnswerSheetFact(label: "Pronoun", arabic: "هِيَ", english: "she")],
-        notes: ["It follows سَمِعَ يَسْمَعُ, kasra / fatḥa."])
+               AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf")],
+        notes: ["Its verb is شَرِبَ يَشْرَبُ."])
 
     /// A sheet with every text empty, so what a test reads is the one part it gives.
     ///
@@ -125,7 +124,7 @@ struct AnswerSheetTests {
     /// with a tip has about as much of the rule's colour as one without. A third rule
     /// would add half as much again as the frame's two.
     @Test func theTipsDrawNoRuleAboveThem() throws {
-        let facts = AnswerSheetFacts(word: "", sourceLines: [], grid: [AnswerSheetFact(label: nil, arabic: nil, english: "")],
+        let facts = AnswerSheetFacts(word: "", pronounParts: nil, source: .sample(), grid: [AnswerSheetFact(label: nil, arabic: nil, english: "")],
                                      notes: [])
         func rulePoints(_ tips: [AnswerSheetTip]) throws -> Double {
             try RenderedView(AnswerSheetDetails(diff: nil, incorrectRows: nil, facts: facts, tips: tips).frame(width: 350))
@@ -285,7 +284,7 @@ struct AnswerSheetTests {
         let drawn = try RenderedView(
             AnswerSheet(
                 verdict: .tick, verdictWord: "Correct", verdictNote: nil, incorrectRows: nil, fullTable: nil, diff: nil,
-                facts: AnswerSheetFacts(word: "تَنْصُرُ", sourceLines: [AnswerSheetSourceLine("Verb", .text("نَصَرَ يَنْصُرُ · Form I"))],
+                facts: AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: nil, source: .sample(verb: "نَصَرَ يَنْصُرُ", note: "Form I"),
                                         grid: [], notes: notes),
                 tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
                 room: AnswerSheetRoom(short: nil, tall: 260)

@@ -130,7 +130,7 @@ struct FromMeaningQuestionTests {
         let question = try #require(fromMeaningQuestion(
             about: try drawn("نصر", .i, .mudari, .majhul, .nasb, .p3fs), in: everyChart, using: &random))
         expectFeedback(question.feedback, word: "تُنْصَرَ", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.root("نصر"), .formI, .present, .majhul, .mansub, .doer("هِيَ", "she")],
+                       facts: [.root("نصر"), .formI, .present, .majhul, .mansub, .doer("هِيَ", "she"), .feminine, .singular, .thirdPerson],
                        notes: ["As in لَنْ تُنْصَرَ — لَنْ negates the future."])
     }
 
@@ -140,7 +140,7 @@ struct FromMeaningQuestionTests {
         let question = try #require(fromMeaningQuestion(
             about: try drawn("نصر", .i, .mudari, .malum, .jazm, .p3ms), in: everyChart, using: &random))
         expectFeedback(question.feedback, word: "يَنْصُرْ", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.root("نصر"), .formI, .present, .maruf, .majzum, .doer("هُوَ", "he")],
+                       facts: [.root("نصر"), .formI, .present, .maruf, .majzum, .doer("هُوَ", "he"), .masculine, .singular, .thirdPerson],
                        notes: ["As in لَمْ يَنْصُرْ — لَمْ negates the past, despite the jussive form."])
     }
 
@@ -150,7 +150,7 @@ struct FromMeaningQuestionTests {
         let question = try #require(fromMeaningQuestion(
             about: try drawn("نصر", .i, .mudari, .malum, .raf, .p2ms), in: everyChart, using: &random))
         expectFeedback(question.feedback, word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.root("نصر"), .formI, .present, .maruf, .marfu, .doer("أَنْتَ", "you (m)")])
+                       facts: [.root("نصر"), .formI, .present, .maruf, .marfu, .doer("أَنْتَ", "you (m)"), .masculine, .singular, .secondPerson])
     }
 
     /// A māḍī and an amr have no mood to name.
@@ -159,11 +159,11 @@ struct FromMeaningQuestionTests {
         let madi = try #require(fromMeaningQuestion(
             about: try drawn("نصر", .i, .madi, .malum, nil, .p1p), in: everyChart, using: &random))
         expectFeedback(madi.feedback, word: "نَصَرْنَا", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.root("نصر"), .formI, .past, .maruf, .doer("نَحْنُ", "we")])
+                       facts: [.root("نصر"), .formI, .past, .maruf, .doer("نَحْنُ", "we"), .plural, .firstPerson])
         let amr = try #require(fromMeaningQuestion(
             about: try drawn("نصر", .i, .amr, .malum, nil, .p2fs), in: everyChart, using: &random))
         expectFeedback(amr.feedback, word: "اُنْصُرِي", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.root("نصر"), .formI, .command, .maruf, .doer("أَنْتِ", "you (f)")])
+                       facts: [.root("نصر"), .formI, .command, .maruf, .doer("أَنْتِ", "you (f)"), .feminine, .singular, .secondPerson])
     }
 
     // MARK: When it makes none

@@ -23,6 +23,15 @@ extension FeedbackFact {
     static let majzum = FeedbackFact(.irabState, arabic: "مَجْزُوم", english: "majzūm")
     static let mabni = FeedbackFact(.irabState, arabic: "مَبْنِيّ", english: "mabnī — no iʿrāb")
 
+    static let masculine = FeedbackFact(.doerGender, arabic: "مُذَكَّر", english: "masculine")
+    static let feminine = FeedbackFact(.doerGender, arabic: "مُؤَنَّث", english: "feminine")
+    static let singular = FeedbackFact(.doerNumber, arabic: "مُفْرَد", english: "singular")
+    static let dual = FeedbackFact(.doerNumber, arabic: "مُثَنًّى", english: "dual")
+    static let plural = FeedbackFact(.doerNumber, arabic: "جَمْع", english: "plural")
+    static let firstPerson = FeedbackFact(.doerPerson, arabic: "مُتَكَلِّم", english: "1st")
+    static let secondPerson = FeedbackFact(.doerPerson, arabic: "مُخَاطَب", english: "2nd")
+    static let thirdPerson = FeedbackFact(.doerPerson, arabic: "غَائِب", english: "3rd")
+
     static let fathaDamma = FeedbackFact(.bab, arabic: "نَصَرَ يَنْصُرُ", english: "fatḥa / ḍamma")
 
     static let ismFail = FeedbackFact(.derivedNounType, arabic: "اسْم فَاعِل", english: "doer noun")

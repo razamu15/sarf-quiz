@@ -73,7 +73,7 @@ private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPo
         case .mabni: facts.append(FeedbackFact(irabState: .mabni))
         }
     }
-    facts.append(FeedbackFact(doer: drawn.slot))
+    facts += doerFacts(of: drawn.slot)
 
     // CHOICE: the bāb is a fact when the form is chosen, not when a bāb is
     // recorded: only Form I has one, and a Form I word can't be written without it.

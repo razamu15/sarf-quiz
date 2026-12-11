@@ -23,6 +23,12 @@ public enum FeedbackFactKind: String, Hashable, Sendable, Codable {
     case irabState
     /// The pronoun the word is for.
     case doer
+    /// The pronoun's gender. A pronoun with none of its own, as أَنَا, has no such fact.
+    case doerGender
+    /// The pronoun's number: one, two, or three or more.
+    case doerNumber
+    /// The pronoun's person: 1st, 2nd or 3rd.
+    case doerPerson
     /// The vowels a Form I verb takes, named by a verb that has them.
     case bab
     /// What the verb means, in English.

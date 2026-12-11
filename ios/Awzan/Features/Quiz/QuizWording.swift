@@ -154,12 +154,12 @@ enum QuizCopy {
         "\(count) letters differ."
     }
 
-    /// The name of the line under the sheet's word that shows its root's letters.
+    /// What VoiceOver calls the root's tiles beside the sheet's word.
     ///
     /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
     static let rootLabel = "Root"
 
-    /// The name of the line under the sheet's word that names its verb.
+    /// What VoiceOver calls the verb beside the sheet's word.
     ///
     /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
     static let verbLabel = "Verb"
@@ -169,23 +169,25 @@ enum QuizCopy {
     /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
     static let meaningLabel = "Meaning"
 
-    /// The sheet's word's verb, and its form when it has one.
+    /// The small line under the sheet's verb: its form, and a Form I verb's bāb by the
+    /// verb that names it. Nil when neither is known.
     ///
-    ///     قَدَّمَ يُقَدِّمُ, Form II   →   قَدَّمَ يُقَدِّمُ · Form II
+    ///     Form II                    →   Form II
+    ///     Form I, نَصَرَ يَنْصُرُ       →   Form I · bāb نَصَرَ يَنْصُرُ
     ///
     /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
-    static func verbLine(citation: String, formName: String?) -> String {
-        guard let formName else { return citation }
-        return "\(citation) · \(formName)"
+    static func verbNote(formName: String?, babVerb: String?) -> String? {
+        let parts = [formName, babVerb.map { "bāb \($0)" }].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
-    /// The note naming a Form I verb's bāb, by a verb that has its vowels.
+    /// A pronoun's person under the sheet's word.
     ///
-    ///     نَصَرَ يَنْصُرُ, fatḥa / ḍamma   →   It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
+    ///     3rd   →   3rd person
     ///
-    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:).
-    static func itFollows(babVerb: String, vowels: String) -> String {
-        "It follows \(babVerb), \(vowels)."
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static func person(_ ordinal: String) -> String {
+        "\(ordinal) person"
     }
 
     /// The small button in the sheet's head that opens the chart.

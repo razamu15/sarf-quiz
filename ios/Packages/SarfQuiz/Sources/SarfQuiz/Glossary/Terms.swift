@@ -273,8 +273,7 @@ extension Bab {
     ///
     ///     au   fatḥa / ḍamma   نَصَرَ يَنْصُرُ
     ///
-    /// Used by: the parse card's bāb fact ("It follows نَصَرَ يَنْصُرُ, fatḥa
-    /// / ḍamma.").
+    /// Used by: the parse card's bāb fact, which the answer sheet shows under a Form I verb.
     public var term: Term {
         switch self {
         case .au: return Term("fatḥa / ḍamma", "نَصَرَ يَنْصُرُ")

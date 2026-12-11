@@ -1,4 +1,4 @@
-// The answer sheets the gallery shows: a Form II word, a Form I word, a right answer and a typed miss.
+// The answer sheets the gallery shows: a Form II word, a Form I word, a long Form X word, a right answer and a typed miss.
 
 import SwiftUI
 
@@ -18,16 +18,10 @@ import SwiftUI
             diff: nil,
             facts: AnswerSheetFacts(
                 word: "يُقَدِّمَانِ",
-                sourceLines: [
-                    AnswerSheetSourceLine("Root", .rootLetters(["ق", "د", "م"])),
-                    AnswerSheetSourceLine("Verb", .text("قَدَّمَ يُقَدِّمُ · Form II")),
-                ],
-                grid: [
-                    AnswerSheetFact(label: "Tense", arabic: "مُضَارِع", english: "present"),
-                    AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"),
-                    AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf"),
-                    AnswerSheetFact(label: "Pronoun", arabic: "هُمَا", english: "they two (m)"),
-                ],
+                pronounParts: AnswerSheetPronounParts(gender: "masculine", number: "dual", person: "3rd person"),
+                source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["ق", "د", "م"], verbName: "Verb",
+                                              verb: "قَدَّمَ يُقَدِّمُ", verbNote: "Form II"),
+                grid: presentMarufMarfu,
                 notes: []),
             tips: [
                 AnswerSheetTip(rowName: "Pronoun", line: TipLine(
@@ -40,7 +34,7 @@ import SwiftUI
             room: room)
     }
 
-    /// تَنْصُرُ with the Pronoun row missed: Form I, so its bāb is a note.
+    /// تَنْصُرُ with the Pronoun row missed: Form I, so its bāb is named under its verb.
     static func formI() -> AnswerSheet {
         AnswerSheet(
             verdict: .cross, verdictWord: "Not quite",
@@ -51,25 +45,44 @@ import SwiftUI
             diff: nil,
             facts: AnswerSheetFacts(
                 word: "تَنْصُرُ",
-                sourceLines: [
-                    AnswerSheetSourceLine("Root", .rootLetters(["ن", "ص", "ر"])),
-                    AnswerSheetSourceLine("Verb", .text("نَصَرَ يَنْصُرُ · Form I")),
-                ],
-                grid: [
-                    AnswerSheetFact(label: "Tense", arabic: "مُضَارِع", english: "present"),
-                    AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"),
-                    AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf"),
-                    AnswerSheetFact(label: "Pronoun", arabic: "هِيَ", english: "she"),
-                ],
-                notes: [
-                    "It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.",
-                    "One written form, several readings: who the doer can be.",
-                ]),
+                pronounParts: AnswerSheetPronounParts(gender: "feminine", number: "singular", person: "3rd person"),
+                source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["ن", "ص", "ر"], verbName: "Verb",
+                                              verb: "نَصَرَ يَنْصُرُ", verbNote: "Form I · bāb نَصَرَ يَنْصُرُ"),
+                grid: presentMarufMarfu,
+                notes: []),
             tips: [
                 AnswerSheetTip(rowName: "Pronoun", line: TipLine(
                     rule: "In the muḍāriʿ, هِيَ and أَنْتَ are written the same: the prefix تـ with no ending. "
                         + "Both are right.",
                     arabicExample: ["تَكْتُبُ"])),
+            ],
+            continueButton: AnswerSheetButton("Continue") {},
+            quitButton: AnswerSheetButton("Quit") {},
+            height: tall,
+            room: room)
+    }
+
+    /// يَسْتَغْفِرُونَ with the Pronoun row missed: the widest word and verb, which just fit
+    /// side by side at the usual text size.
+    static func longWord() -> AnswerSheet {
+        AnswerSheet(
+            verdict: .cross, verdictWord: "Not quite",
+            verdictNote: "1 mistake",
+            incorrectRows: ["Pronoun"],
+            seeWhy: "See why",
+            fullTable: AnswerSheetButton("Full table") {},
+            diff: nil,
+            facts: AnswerSheetFacts(
+                word: "يَسْتَغْفِرُونَ",
+                pronounParts: AnswerSheetPronounParts(gender: "masculine", number: "plural", person: "3rd person"),
+                source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["غ", "ف", "ر"], verbName: "Verb",
+                                              verb: "اِسْتَغْفَرَ يَسْتَغْفِرُ", verbNote: "Form X"),
+                grid: presentMarufMarfu,
+                notes: []),
+            tips: [
+                AnswerSheetTip(rowName: "Pronoun", line: TipLine(
+                    rule: "The prefix يـ with the ending ـُونَ, or ـُوا once the nūn drops, is هُمْ.",
+                    arabicExample: ["يَكْتُبُونَ", "لَنْ يَكْتُبُوا"])),
             ],
             continueButton: AnswerSheetButton("Continue") {},
             quitButton: AnswerSheetButton("Quit") {},
@@ -88,10 +101,9 @@ import SwiftUI
             diff: nil,
             facts: AnswerSheetFacts(
                 word: "مُسْتَمِدّ",
-                sourceLines: [
-                    AnswerSheetSourceLine("Root", .rootLetters(["م", "د", "د"])),
-                    AnswerSheetSourceLine("Verb", .text("اِسْتَمَدَّ يَسْتَمِدُّ · Form X")),
-                ],
+                pronounParts: nil,
+                source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["م", "د", "د"], verbName: "Verb",
+                                              verb: "اِسْتَمَدَّ يَسْتَمِدُّ", verbNote: "Form X"),
                 grid: [AnswerSheetFact(label: nil, arabic: "اسْم فَاعِل", english: "doer noun")],
                 notes: []),
             tips: [],
@@ -113,10 +125,9 @@ import SwiftUI
                              marking: [3], note: "It diverges at letter 4."),
             facts: AnswerSheetFacts(
                 word: "يَظْهَرُ",
-                sourceLines: [
-                    AnswerSheetSourceLine("Root", .rootLetters(["ظ", "ه", "ر"])),
-                    AnswerSheetSourceLine("Verb", .text("ظَهَرَ يَظْهَرُ · Form I")),
-                ],
+                pronounParts: nil,
+                source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["ظ", "ه", "ر"], verbName: "Verb",
+                                              verb: "ظَهَرَ يَظْهَرُ", verbNote: "Form I"),
                 grid: [AnswerSheetFact(label: "Meaning", arabic: nil, english: "to appear")],
                 notes: []),
             tips: [
@@ -129,6 +140,13 @@ import SwiftUI
             height: tall,
             room: room)
     }
+
+    /// A present, maʿrūf, marfūʿ word's grid.
+    private static let presentMarufMarfu = [
+        AnswerSheetFact(label: "Tense", arabic: "مُضَارِع", english: "present"),
+        AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf"),
+        AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"),
+    ]
 
     static let short = AnswerSheetHeight.short(open: AnswerSheetButton("Show the explanation") {})
     static let tall = AnswerSheetHeight.tall(close: AnswerSheetButton("Hide the explanation") {})

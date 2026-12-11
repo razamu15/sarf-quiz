@@ -1,20 +1,20 @@
-// The answer sheet's middle: a typed miss's diff, the word with where it comes from, its facts, the wrong rows as pills, its notes, and each tip under its row's name.
+// The answer sheet's middle: a typed miss's diff, the word beside where it comes from, its facts, the wrong rows as pills, its notes, and each tip under its row's name.
 
 import SwiftUI
 
 /// The blocks between the answer sheet's head and Continue: a typed miss's diff, the
-/// word with the labelled lines of where it comes from, its facts in a grid, a parse
-/// card's wrong rows as crossed pills, its notes, then the tips, each under its row's
-/// name in semibold, the lightbulb beside the first.
+/// word beside its root and verb, its facts in a grid, a parse card's wrong rows as
+/// crossed pills, its notes, then the tips, each under its row's name in semibold, the
+/// lightbulb beside the first.
 ///
 ///     (a typed answer's diff, on a miss)
-///     يُقَدِّمَانِ
-///     Root      ق د م
-///     Verb      قَدَّمَ يُقَدِّمُ · Form II
+///     [ق] [د] [م]                يُقَدِّمَانِ
+///     قَدَّمَ يُقَدِّمُ                  masculine
+///     Form II             dual · 3rd person
 ///     ─────────────────────────────────────
-///     Tense      Iʿrāb      Voice      Pronoun
-///     مُضَارِع     مَرْفُوع     مَعْرُوف     هُمَا
-///     present    marfūʿ     maʿrūf     they two (m)
+///     Tense      Voice      Iʿrāb
+///     مُضَارِع     مَعْرُوف     مَرْفُوع
+///     present    maʿrūf     marfūʿ
 ///     ─────────────────────────────────────
 ///     ✕ Pronoun
 ///     💡 **Pronoun**
@@ -39,22 +39,13 @@ struct AnswerSheetDetails: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space3) {
             if let diff { diff }
-            VStack(alignment: .leading, spacing: Midad.space2) {
-                word
-                AnswerSheetSourceList(lines: facts.sourceLines)
-            }
+            AnswerSheetWordBlock(facts: facts)
             if !facts.grid.isEmpty { AnswerSheetFactGrid(facts: facts.grid) }
             if let incorrectRows { AnswerSheetWrongRows(rowNames: incorrectRows) }
             if !facts.notes.isEmpty { notes }
             if !tips.isEmpty { tipList }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private var word: some View {
-        Text(facts.word)
-            .typeStyle(.arabicTitle)
-            .foregroundStyle(Midad.ink)
     }
 
     private var notes: some View {

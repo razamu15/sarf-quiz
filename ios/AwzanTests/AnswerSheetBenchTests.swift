@@ -9,7 +9,7 @@ struct AnswerSheetBenchTests {
     @Test func thePageNamesArePinned() {
         #expect(AnswerSheetBench.Page.allCases.map(\.rawValue) == [
             "answer-sheet-short-miss", "answer-sheet-form-ii", "answer-sheet-form-i",
-            "answer-sheet-right", "answer-sheet-write-miss", "answer-sheet-night", "answer-sheet-largest",
+            "answer-sheet-long-word", "answer-sheet-long-word-large-text", "answer-sheet-right", "answer-sheet-write-miss", "answer-sheet-night", "answer-sheet-largest",
         ])
     }
 
