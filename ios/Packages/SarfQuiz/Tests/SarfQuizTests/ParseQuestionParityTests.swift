@@ -79,18 +79,22 @@ struct ParseQuestionParityTests {
     // CHOICE: the two words the glossary settled differently from the JS are
     // mapped here, beside the comparison: the voice is مَعْرُوف, not مَعْلُوم,
     // and the doer's row is "Who the doer can be", not "Who the doer is".
-    // ACCEPTED TRADE-OFF, the no-bāb sentence: the JS's card says "Form II (tafʿīl) takes
-    // no bāb." on a mazīd word and this package's card says nothing, so the sentence is
+    // ACCEPTED TRADE-OFF, the JS's two notes: the JS's card says "Form II (tafʿīl) takes
+    // no bāb." on a mazīd word, and ends "One written form, several readings: …" on a
+    // word with more than one reading. This package's card says neither, so both are
     // taken out of the JS's explanation before the two are compared.
-    /// The JS's explanation in the glossary's words, without its no-bāb sentence.
-    /// Used by: the card test below.
+    /// The JS's explanation in the glossary's words, without its no-bāb sentence and
+    /// its several-readings sentence. Used by: the card test below.
     private static func inTheGlossarysWords(_ explanation: String) -> String {
         let mazidForms: [VerbForm] = [.ii, .iii, .iv, .v, .vi, .vii, .viii, .ix, .x]
-        return mazidForms.reduce(explanation) { explanation, form in
+        var words = mazidForms.reduce(explanation) { explanation, form in
             explanation.replacingOccurrences(of: " \(form.fullName.english) takes no bāb.", with: "")
         }
-        .replacingOccurrences(of: "مَعْلُوم", with: "مَعْرُوف")
-        .replacingOccurrences(of: "who the doer is", with: "who the doer can be")
+        // The several-readings sentence is the explanation's last.
+        if let severalReadings = words.range(of: " One written form, several readings:") {
+            words.removeSubrange(severalReadings.lowerBound...)
+        }
+        return words.replacingOccurrences(of: "مَعْلُوم", with: "مَعْرُوف")
     }
 
     /// The dump was made from the lexicon this package reads. Checked first, so

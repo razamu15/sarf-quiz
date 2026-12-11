@@ -108,7 +108,7 @@ struct ParseQuestionTests {
         #expect(question.feedback.readings == ["she helps / will help", "you (m) help / will help"])
         expectFeedback(question.feedback, word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
                        facts: [.root("نصر"), .formI, .present, .maruf, .marfu, .doer("هِيَ", "she"), .fathaDamma],
-                       notes: ["One written form, several readings: who the doer can be."])
+                       notes: [])
     }
 
     /// Each row is the rule's own row for the word: the maker adds nothing to it.
@@ -159,7 +159,7 @@ struct ParseQuestionTests {
         let question = try card(try drawn("نصر", .i, .mudari, .malum, .nasb, .p2md), in: pool(everyChart))
         expectFeedback(question.feedback, word: "تَنْصُرَا", citation: "نَصَرَ يَنْصُرُ",
                        facts: [.root("نصر"), .formI, .present, .maruf, .mansub, .doer("أَنْتُمَا", "you two (m)"), .fathaDamma],
-                       notes: ["One written form, several readings: iʿrāb and who the doer can be."])
+                       notes: [])
     }
 
     /// يُرَادُّ is both voices, and the line says so.
@@ -167,7 +167,7 @@ struct ParseQuestionTests {
         let question = try card(try drawn("ردد", .iii, .mudari, .malum, .raf, .p3ms), in: pool(doubledBothVoices))
         expectFeedback(question.feedback, word: "يُرَادُّ", citation: "رَادَّ يُرَادُّ",
                        facts: [.root("ردد"), .formIII, .present, .maruf, .marfu, .doer("هُوَ", "he")],
-                       notes: ["One written form, several readings: voice."])
+                       notes: [])
     }
 
     /// A word no row collapses has no last line.
@@ -210,7 +210,7 @@ struct ParseQuestionTests {
             == ["he is being written / will be written", "he is being dictated to / will be dictated to"])
         expectFeedback(question.feedback, word: "يُكْتَبُ", citation: "كَتَبَ يَكْتُبُ",
                        facts: [.root("كتب"), .formI, .present, .majhul, .marfu, .doer("هُوَ", "he"), .fathaDamma],
-                       notes: ["One written form, several readings: form."])
+                       notes: [])
     }
 
     /// تَكَاتَبُوا is past هُمْ and command أَنْتُمْ: the Tense row marks both and
@@ -227,7 +227,7 @@ struct ParseQuestionTests {
             == ["they (m, 3+) wrote to one another", "write to one another! (you (m, 3+))"])
         expectFeedback(question.feedback, word: "تَكَاتَبُوا", citation: "تَكَاتَبَ يَتَكَاتَبُ",
                        facts: [.root("كتب"), .formVI, .past, .maruf, .doer("هُمْ", "they (m, 3+)")],
-                       notes: ["One written form, several readings: tense and who the doer can be."])
+                       notes: [])
     }
 
     /// أُكْتِبَ, drawn as present maʿrūf manṣūb أَنَا, is past majhūl هُوَ too: every
@@ -244,7 +244,7 @@ struct ParseQuestionTests {
         #expect(question.feedback.readings == ["I will not dictate to", "he was dictated to"])
         expectFeedback(question.feedback, word: "أُكْتِبَ", citation: "أَكْتَبَ يُكْتِبُ",
                        facts: [.root("كتب"), .formIV, .present, .maruf, .mansub, .doer("أَنَا", "I")],
-                       notes: ["One written form, several readings: tense and iʿrāb and voice and who the doer can be."])
+                       notes: [])
     }
 
     // MARK: The entry

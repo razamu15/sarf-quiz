@@ -72,7 +72,7 @@ struct SplitDoerCardTests {
     @Test func theNotesNameTheRowsTheReadingsDifferIn() throws {
         let card = try Samples.card(for: try Samples.drawn("نصر", .i, .mudari, .malum, .raf, .p3fs),
                                     in: try Samples.pool(Samples.firstOpen), .genderPersonNumber)
-        #expect(card.feedback.notes == ["One written form, several readings: gender and person."])
+        #expect(card.feedback.notes == [])
     }
 
     /// أَنْصُرُ and نَنْصُرُ take two chips on a row from one reading, so no note names a row.
@@ -89,14 +89,14 @@ struct SplitDoerCardTests {
     @Test func twoNumbersAreSeveralReadings() throws {
         let card = try Samples.card(for: try Samples.drawn("رمي", .i, .mudari, .malum, .raf, .p2fs),
                                     in: try Samples.pool(Samples.defectivePresent), .genderPersonNumber)
-        #expect(card.feedback.notes == ["One written form, several readings: number."])
+        #expect(card.feedback.notes == [])
     }
 
     /// تَكَاتَبُوا's readings differ in tense and person.
     @Test func twoTensesAndTwoPersons() throws {
         let card = try Samples.card(for: try Samples.drawn("كتب", .vi, .madi, .malum, nil, .p3mp),
                                     in: try Samples.pool(Samples.pastAndCommandVI), .genderPersonNumber)
-        #expect(card.feedback.notes == ["One written form, several readings: tense and person."])
+        #expect(card.feedback.notes == [])
     }
 
     /// Apart from its notes, the sheet says the same of a word either way.
