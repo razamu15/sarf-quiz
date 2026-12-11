@@ -305,15 +305,17 @@ struct ParseQuestionPropertyTests {
         #expect(namedByAnotherTense > 0)
     }
 
-    /// The feedback names the word, its citation, and its form first.
-    @Test func theFeedbackNamesTheWordItsCitationAndItsFormFirst() throws {
+    /// The feedback names the word, its citation, and its root and form first.
+    @Test func theFeedbackNamesTheWordItsCitationAndItsRootAndFormFirst() throws {
         for card in cards {
             let spec = card.drawn.conjugationSpec
             let citation = try #require(conjugation.citation(spec.root, form: spec.form))
             let feedback = card.question.feedback
             #expect(feedback.word == card.drawn.word)
             #expect(feedback.citation == citation)
-            #expect(feedback.facts.first == FeedbackFact(.form, arabic: spec.form.fullName.arabic, english: spec.form.name),
+            #expect(feedback.facts.first == .root(spec.root.key), "\(card.drawn.word)")
+            #expect(feedback.facts.dropFirst().first
+                        == FeedbackFact(.form, arabic: spec.form.fullName.arabic, english: spec.form.name),
                     "\(card.drawn.word)")
         }
     }

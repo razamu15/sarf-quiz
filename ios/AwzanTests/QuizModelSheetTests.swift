@@ -1,4 +1,4 @@
-// The Quiz model's answer sheet, word for word: the verdict, the rows missed, the readings, a typed miss, the tips, the chart and Continue.
+// The Quiz model's answer sheet, word for word: the verdict, the rows missed, a typed miss, the tips, the chart and Continue.
 
 import SarfCore
 import Testing
@@ -28,7 +28,7 @@ struct QuizModelSheetTests {
         #expect(model.answerSheet == nil)
     }
 
-    /// تَنْصُرُ with she alone picked: Not quite, the doer row named, the line that opens the short sheet, both readings, the explanation, the doer
+    /// تَنْصُرُ with she alone picked: Not quite, the doer row named, the See why tab, the explanation, the doer
     /// row's tip under its name, the chart with she and you (m) outlined, and See results on the only question.
     @Test func theParseCardWithTheDoerRowMissed() throws {
         let model = try modelAsking([try QuizModelQuestions.taNsuru()])
@@ -37,17 +37,18 @@ struct QuizModelSheetTests {
         let expected = QuizModel.AnswerSheetContent(
             isCorrect: false,
             verdictNote: [.plain("Four rows right · "), .axisName("Pronoun"), .plain(" missed.")],
-            openLine: "Drag up to see why",
-            readings: ["“she helps / will help”", "“you (m) help / will help”"],
+            seeWhy: "See why",
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
                                                 outlinedSlots: [.p3fs, .p2ms]),
             typedMiss: nil,
+            // The hand-written question has no root fact, as an answer saved before roots were shown.
             facts: AnswerSheetFacts(
-                word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I",
-                line: [AnswerSheetFact(arabic: "مُضَارِع", english: "present"),
-                       AnswerSheetFact(arabic: "مَعْرُوف", english: "maʿrūf"),
-                       AnswerSheetFact(arabic: "مَرْفُوع", english: "marfūʿ"),
-                       AnswerSheetFact(arabic: "هِيَ", english: "she")],
+                word: "تَنْصُرُ",
+                sourceLines: [AnswerSheetSourceLine("Verb", .text("نَصَرَ يَنْصُرُ · Form I"))],
+                grid: [AnswerSheetFact(label: "Tense", arabic: "مُضَارِع", english: "present"),
+                       AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"),
+                       AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf"),
+                       AnswerSheetFact(label: "Pronoun", arabic: "هِيَ", english: "she")],
                 notes: ["It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.",
                         "One written form, several readings: who the doer can be."]),
             tips: [sheetTip("Pronoun", .doerSameHiyaAnta)],
@@ -92,7 +93,7 @@ struct QuizModelSheetTests {
         #expect(sheet.verdict == .tick)
         #expect(sheet.verdictWord == "Correct")
         #expect(sheet.verdictNote == nil)
-        #expect(sheet.openLine == nil)
+        #expect(sheet.seeWhy == nil)
         #expect(sheet.tips.isEmpty)
         #expect(sheet.fullTable?.outlinedSlots == [.p3fs, .p2ms])
     }
@@ -128,9 +129,8 @@ struct QuizModelSheetTests {
         #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: "يَنْصُرُ", expected: "يَنْصُرَ", differingClusters: [3],
                                                        note: "It diverges at letter 4."))
         #expect(sheet.verdictNote == nil)
-        #expect(sheet.openLine == "Drag up to see why")
+        #expect(sheet.seeWhy == "See why")
         #expect(sheet.tips == [sheetTip(nil, .produceNasbFatha)])
-        #expect(sheet.readings == ["“he will not help”"])
         #expect(sheet.fullTable?.outlinedSlots == [.p3ms])
     }
 
@@ -179,7 +179,7 @@ struct QuizModelSheetTests {
         model.check()
         #expect(model.answerSheet?.isCorrect == true)
         #expect(model.answerSheet?.typedMiss == nil)
-        #expect(model.answerSheet?.openLine == nil)
+        #expect(model.answerSheet?.seeWhy == nil)
         #expect(model.answerSheet?.tips == [])
     }
 
@@ -205,24 +205,24 @@ struct QuizModelSheetTests {
         let sheet = try #require(model.answerSheet)
         #expect(!sheet.isCorrect)
         #expect(sheet.verdictNote == nil)
-        #expect(sheet.openLine == "Drag up to see why")
+        #expect(sheet.seeWhy == "See why")
         #expect(sheet.typedMiss == nil)
         #expect(sheet.fullTable?.outlinedSlots == [.p3fs])
         #expect(sheet.fullTable?.shape == ChartShape(tense: .mudari, voice: .majhul, mood: .nasb))
         #expect(sheet.fullTable?.label == "Form I · muḍāriʿ · majhūl · manṣūb")
     }
 
-    /// A derived noun sits in no chart, so its sheet has no Full table, and a noun with no reading has no reading line.
+    /// A derived noun sits in no chart, so its sheet has no Full table.
     @Test func aDerivedNounHasNoChart() throws {
         let model = try modelAsking([try QuizModelQuestions.whichNoun()])
         model.tapOption(.derivedNounType(.ismMaful))
         let sheet = try #require(model.answerSheet)
         #expect(sheet.isCorrect)
-        #expect(sheet.openLine == nil)
+        #expect(sheet.seeWhy == nil)
         #expect(sheet.fullTable == nil)
-        #expect(sheet.readings.isEmpty)
         #expect(sheet.facts == AnswerSheetFacts(
-            word: "مُسْتَخْرَج", source: "from اِسْتَخْرَجَ يَسْتَخْرِجُ · Form X",
-            line: [AnswerSheetFact(arabic: "اسْم مَفْعُول", english: "receiver noun")], notes: []))
+            word: "مُسْتَخْرَج",
+            sourceLines: [AnswerSheetSourceLine("Verb", .text("اِسْتَخْرَجَ يَسْتَخْرِجُ · Form X"))],
+            grid: [AnswerSheetFact(label: nil, arabic: "اسْم مَفْعُول", english: "receiver noun")], notes: []))
     }
 }

@@ -5,7 +5,8 @@ import SarfCore
 // CHOICE: the three makers read these from one place: their wording differs,
 // but what they say about the noun doesn't.
 /// What every derived-noun question says about the noun it asks about, whichever
-/// question it is: which word it is, its verb's gloss and name, and its English.
+/// question it is: which word it is, its verb's gloss and name, its English, and the
+/// facts about its verb.
 ///
 ///     خرج X, ism fāʿil      wordSpec خرج · X · ismFail · gloss "to extract"
 ///                           citation اِسْتَخْرَجَ يَسْتَخْرِجُ · readings ["one who extracts"]
@@ -29,6 +30,10 @@ struct DerivedQuestionParts {
     /// The noun's English, once, or none when it has no reading; never "".
     let readings: [String]
 
+    /// The sheet's facts about the verb: its root, its form, and its root's Form I verb
+    /// when the form is another and the lexicon has one.
+    let rootAndFormFacts: [FeedbackFact]
+
     init(verb: RootInForm, derivedNounType: DerivedNounType, in pool: WordPool) {
         guard let rootForm = verb.root.forms[verb.form] else {
             preconditionFailure("\(verb.root.key) is not used in \(verb.form.name)")
@@ -41,5 +46,6 @@ struct DerivedQuestionParts {
         self.citation = citation
         readings = MeaningService.derivedNounMeaning(verb.root, form: verb.form, type: derivedNounType)
             .map { [$0] } ?? []
+        rootAndFormFacts = SarfQuiz.rootAndFormFacts(of: verb.root, in: verb.form, conjugation: pool.conjugation)
     }
 }

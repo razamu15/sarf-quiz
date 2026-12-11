@@ -8,6 +8,7 @@ import SwiftUI
 ///     drawn                                  the table peek's bar
 ///     handle("Show the explanation", …)      a short answer sheet's: a tap opens it
 ///     handle("Hide the explanation", …)      a tall one's: a tap closes it
+///     handleSkippedByVoiceOver(…)            a short answer sheet's beside its See why tab
 ///
 /// Used by: SheetSurface, which draws it; AnswerSheet, which picks it for its height.
 public enum SheetGrabBar {
@@ -15,4 +16,7 @@ public enum SheetGrabBar {
     case drawn
     /// A button: a tap does `action`. VoiceOver reads it as a button named `label`.
     case handle(label: String, action: () -> Void)
+    /// A button a tap does `action` on, which VoiceOver skips: another button on the
+    /// sheet does the same and says it, as the answer sheet's See why tab does.
+    case handleSkippedByVoiceOver(action: () -> Void)
 }

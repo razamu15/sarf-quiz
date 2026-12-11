@@ -142,11 +142,11 @@ enum QuizCopy {
         return line + [.axisName(lastMissed), .plain(" missed.")]
     }
 
-    /// The line that stands in for the note on a short sheet after a wrong answer, any
-    /// kind of question, and opens the sheet.
+    /// The tab on a short sheet's top edge after a wrong answer, any kind of question,
+    /// which opens the sheet.
     ///
     /// Used by: QuizModel.answerSheet; QuizCopyTests.
-    static let dragUpToSeeWhy = "Drag up to see why"
+    static let seeWhy = "See why"
 
     /// The label of the typed word in a typed miss.
     ///
@@ -180,21 +180,47 @@ enum QuizCopy {
         "\(count) letters differ."
     }
 
-    /// Which verb the sheet's word is from, and its form when it has one.
+    /// The name of the line under the sheet's word that shows its root's letters.
     ///
-    ///     نَصَرَ يَنْصُرُ, Form I   →   from نَصَرَ يَنْصُرُ · Form I
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static let rootLabel = "Root"
+
+    /// The name of the line under the sheet's word that names its verb.
     ///
-    /// Used by: QuizModel.answerSheetFacts(of:).
-    static func sourceLine(citation: String, formName: String?) -> String {
-        guard let formName else { return "from \(citation)" }
-        return "from \(citation) · \(formName)"
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static let verbLabel = "Verb"
+
+    /// The name of the line under the sheet's word that names its root's Form I verb:
+    /// the glossary's name for Form I.
+    ///
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static var formIVerbLabel: String { VerbForm.i.name }
+
+    /// The sheet's word's verb, and its form when it has one.
+    ///
+    ///     قَدَّمَ يُقَدِّمُ, Form II   →   قَدَّمَ يُقَدِّمُ · Form II
+    ///
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static func verbLine(citation: String, formName: String?) -> String {
+        guard let formName else { return citation }
+        return "\(citation) · \(formName)"
+    }
+
+    /// The root's Form I verb, and its meaning in quotation marks, as the card under
+    /// the question sets a meaning.
+    ///
+    ///     قَدُمَ يَقْدُمُ, to be old / ancient   →   قَدُمَ يَقْدُمُ · “to be old / ancient”
+    ///
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static func formIVerbLine(citation: String, meaning: String) -> String {
+        "\(citation) · \(meaning.quotedAsMeaning)"
     }
 
     /// The note naming a Form I verb's bāb, by a verb that has its vowels.
     ///
     ///     نَصَرَ يَنْصُرُ, fatḥa / ḍamma   →   It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
     ///
-    /// Used by: QuizModel.answerSheetFacts(of:).
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:).
     static func itFollows(babVerb: String, vowels: String) -> String {
         "It follows \(babVerb), \(vowels)."
     }

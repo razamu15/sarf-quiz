@@ -1,4 +1,4 @@
-// The gallery's pages for the quiz's components: the bar, the prompt card, the answer sheet, the diff, the grid and the peek.
+// The gallery's pages for the quiz's components: the bar, the prompt card, the grid and the peek.
 
 import SwiftUI
 
@@ -7,7 +7,8 @@ import SwiftUI
 ///
 /// CHOICE: several pages from one file, each its own bench, because every state of the
 /// quiz's components is several screens tall and a screenshot shows one screen.
-/// QuizComponentsBenchTests pins their ids, which the screenshot script takes.
+/// QuizComponentsBenchTests pins their ids, which the screenshot script takes. The
+/// answer sheet's pages are AnswerSheetBench's.
 ///
 /// Used by: DesignSystemGallery, through `benches`.
 struct QuizComponentsBench: View {
@@ -20,10 +21,6 @@ struct QuizComponentsBench: View {
         case promptDerived = "quiz-prompt-derived"
         case promptSpec = "quiz-prompt-spec"
         case promptMeaning = "quiz-prompt-meaning"
-        case sheet = "quiz-sheet"
-        case sheetTyped = "quiz-sheet-typed"
-        case sheetRight = "quiz-sheet-right"
-        case sheetTips = "quiz-sheet-tips"
         case grid = "quiz-grid"
         case gridLeft = "quiz-grid-left"
         case gridOff = "quiz-grid-off"
@@ -39,10 +36,6 @@ struct QuizComponentsBench: View {
             case .promptDerived: "Quiz · derived cards"
             case .promptSpec: "Quiz · the spec card"
             case .promptMeaning: "Quiz · meaning card"
-            case .sheet: "Quiz · answer sheet"
-            case .sheetTyped: "Quiz · a typed miss"
-            case .sheetRight: "Quiz · right, and diffs"
-            case .sheetTips: "Quiz · a sheet's tips"
             case .grid: "Quiz · paradigm grid"
             case .gridLeft: "Quiz · grid, labels left"
             case .gridOff: "Quiz · grid, no labels"
@@ -70,10 +63,6 @@ struct QuizComponentsBench: View {
             case .promptDerived: promptDerived
             case .promptSpec: promptSpec
             case .promptMeaning: promptMeaning
-            case .sheet: sheet
-            case .sheetTyped: sheetTyped
-            case .sheetRight: sheetRight
-            case .sheetTips: sheetTips
             case .grid: grid
             case .gridLeft: gridLeft
             case .gridOff: gridOff
@@ -153,152 +142,6 @@ struct QuizComponentsBench: View {
     private static let derivedRequest = PromptCardContent.derivedRequest(
         verb: "اِسْتَمَدَّ", gloss: "“to seek help / draw from”",
         pills: [PromptPill("Form X", arabic: nil), PromptPill("doer noun", arabic: "اسْم فَاعِل")]
-    )
-
-    // MARK: - The answer sheet and the diff
-
-    private var sheet: some View {
-        Group {
-            caption("a parse card with two rows missed, short: the verdict, the line that opens it, Quit and Continue")
-            parseMissSheet(.short(open: AnswerSheetButton("Show the explanation") {}))
-            caption("the same, tall: two readings, the facts, and a tip under each missed row's name")
-            parseMissSheet(Self.tall)
-        }
-    }
-
-    /// تَنْصُرُ with the Tense and doer rows missed, at the height given.
-    ///
-    /// Used by: the sheet page, short and tall.
-    private func parseMissSheet(_ height: AnswerSheetHeight) -> some View {
-        AnswerSheet(
-            verdict: .cross, verdictWord: "Not quite",
-            verdictNote: [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "),
-                          .axisName("Pronoun"), .plain(" missed.")],
-            openLine: "Drag up to see why",
-            readings: ["“she helps / will help”", "“you (m) help / will help”"],
-            fullTable: AnswerSheetButton("Full table") {},
-            diff: nil,
-            facts: AnswerSheetFacts(
-                word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I",
-                line: [
-                    AnswerSheetFact(arabic: "مُضَارِع", english: "present"),
-                    AnswerSheetFact(arabic: "مَعْرُوف", english: "maʿrūf"),
-                    AnswerSheetFact(arabic: "مَرْفُوع", english: "marfūʿ"),
-                    AnswerSheetFact(arabic: "هِيَ", english: "she"),
-                ],
-                notes: [
-                    "It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.",
-                    "One written form, several readings: who the doer can be.",
-                ]),
-            tips: [
-                AnswerSheetTip(rowName: "Tense", line: TipLine(
-                    rule: "In Forms I, II and III, one of أ ن ي ت in front of the root means a muḍāriʿ. "
-                        + "A māḍī puts nothing there.",
-                    arabicExample: ["نَصَرَ", "يَنْصُرُ"])),
-                AnswerSheetTip(rowName: "Pronoun", line: TipLine(
-                    rule: "In the muḍāriʿ, هِيَ and أَنْتَ are written the same: the prefix تـ with no ending. "
-                        + "Both are right.",
-                    arabicExample: ["تَكْتُبُ"])),
-            ],
-            continueButton: AnswerSheetButton("Continue") {},
-            quitButton: AnswerSheetButton("Quit") {},
-            height: height,
-            room: Self.room
-        )
-    }
-
-    /// The tall height, its handle closing nothing here.
-    private static let tall = AnswerSheetHeight.tall(close: AnswerSheetButton("Hide the explanation") {})
-
-    /// Too little short room for the parse card's every block, and no limit when tall, so
-    /// the bench shows every block.
-    private static let room = AnswerSheetRoom(short: 120, tall: nil)
-
-    private var sheetTyped: some View {
-        Group {
-            caption("tall: the diff one ḥaraka off, no tips, See results")
-            AnswerSheet(
-                verdict: .cross, verdictWord: "Not quite",
-                verdictNote: nil,
-                readings: ["“he appears / will appear”"],
-                fullTable: AnswerSheetButton("Full table") {},
-                diff: Self.diffOneHarakaOff,
-                facts: AnswerSheetFacts(
-                    word: "يَظْهَرُ", source: "from ظَهَرَ يَظْهَرُ · Form I",
-                    line: [AnswerSheetFact(arabic: nil, english: "to appear")],
-                    notes: []),
-                tips: [],
-                continueButton: AnswerSheetButton("See results") {},
-                height: Self.tall,
-                room: Self.room
-            )
-        }
-    }
-
-    private var sheetRight: some View {
-        Group {
-            caption("right, no chart, short: every block fits, so no handle")
-            AnswerSheet(
-                verdict: .tick, verdictWord: "Correct",
-                verdictNote: nil,
-                readings: [],
-                fullTable: nil,
-                diff: nil,
-                facts: AnswerSheetFacts(
-                    word: "مُسْتَمِدّ", source: "from اِسْتَمَدَّ يَسْتَمِدُّ · Form X",
-                    line: [AnswerSheetFact(arabic: "اسْم فَاعِل", english: "doer noun")],
-                    notes: []),
-                tips: [],
-                continueButton: AnswerSheetButton("Continue") {},
-                height: .short(open: AnswerSheetButton("Show the explanation") {}),
-                room: AnswerSheetRoom(short: 400, tall: nil)
-            )
-            caption("diff: three ḥarakāt wrong, each letter marked")
-            AnswerDiff(typed: "يُنْصِرُ", typedLabel: "You wrote", expected: "يَنْصُرَ", expectedLabel: "Correct",
-                       marking: [0, 2, 3], note: "3 letters differ.")
-            caption("diff: the typed word stops short, so only the right one is marked")
-            AnswerDiff(typed: "نَصَرَ", typedLabel: "You wrote", expected: "نَصَرَتْ", expectedLabel: "Correct",
-                       marking: [3], note: "It diverges at letter 4.")
-        }
-    }
-
-    /// The sheet's details for يَكْتُبَانِ read as يَكْتُبُ with four rows missed: Arabic
-    /// inside the rules, a pair with a particle, and the facts' frame with no rule after it.
-    private var sheetTips: some View {
-        Group {
-            caption("four tips: Arabic in the rules, pairs read right to left, لَنْ kept with its verb")
-            AnswerSheetDetails(
-                diff: nil,
-                facts: AnswerSheetFacts(
-                    word: "يَكْتُبَانِ", source: "from كَتَبَ يَكْتُبُ · Form I",
-                    line: [
-                        AnswerSheetFact(arabic: "مُضَارِع", english: "present"),
-                        AnswerSheetFact(arabic: "مَعْرُوف", english: "maʿrūf"),
-                        AnswerSheetFact(arabic: "مَرْفُوع", english: "marfūʿ"),
-                        AnswerSheetFact(arabic: "هُمَا", english: "they two (m)"),
-                    ],
-                    notes: []),
-                tips: [
-                    AnswerSheetTip(rowName: "Gender", line: TipLine(
-                        rule: "The prefix يـ is masculine, unless the word ends in ـْنَ for هُنَّ.",
-                        arabicExample: ["يَكْتُبُونَ", "يَكْتُبْنَ"])),
-                    AnswerSheetTip(rowName: "Person", line: TipLine(
-                        rule: "The prefix يـ is 3rd person, and so is تـ in هِيَ and هُمَا (f).",
-                        arabicExample: ["يَكْتُبُ", "تَكْتُبُ"])),
-                    AnswerSheetTip(rowName: "Number", line: TipLine(
-                        rule: "The ending ـَانِ, or ـَا once the nūn drops, is dual.",
-                        arabicExample: ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"])),
-                    AnswerSheetTip(rowName: "Voice", line: TipLine(
-                        rule: "In Forms II, III and IV the prefix has a ḍamma in both voices. Look before the "
-                            + "last letter: kasra is maʿrūf, fatḥa is majhūl.",
-                        arabicExample: ["يُكْتِبُ", "يُكْتَبُ"])),
-                ])
-        }
-    }
-
-    private static let diffOneHarakaOff = AnswerDiff(
-        typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ", expectedLabel: "Correct",
-        marking: [3], note: "It diverges at letter 4."
     )
 
     // MARK: - The grid and the peek

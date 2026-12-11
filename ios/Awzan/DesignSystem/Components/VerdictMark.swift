@@ -2,11 +2,12 @@
 
 import SwiftUI
 
-/// A tick or a cross, drawn in `correct` or `wrong`. The mark is never the only
-/// signal: a fill, a border or a word goes with it.
+/// A tick or a cross, drawn in `correct` or `wrong`, or on the answer sheet's verdict
+/// in `correct` or `missedVerdict`. The mark is never the only signal: a fill, a
+/// border or a word goes with it.
 ///
-/// CHOICE: one type for every ✓ and ✕ in the app, carrying its own colour, so a
-/// tick can never be drawn in `wrong`.
+/// CHOICE: one type for every ✓ and ✕ in the app, carrying its own colours, so a
+/// tick can never be drawn in `wrong` or `missedVerdict`.
 ///
 /// Used by: AnswerState and ChipRole, for a graded option's or chip's mark;
 /// SectionLabel and AxisGroup, for a parse row's verdict; Pill, for its tick;
@@ -34,6 +35,17 @@ public enum VerdictMark: CaseIterable, Sendable {
         }
     }
 
+    /// The colour of the answer sheet's verdict, the mark and its word: a ✓ in `correct`,
+    /// a ✕ in `missedVerdict`, so a miss there reads as one. Everywhere else a ✕ is `wrong`.
+    ///
+    /// Used by: AnswerSheetHead and HistoryVerdictSection, for the verdict's mark and word.
+    public var answerSheetColor: Color {
+        switch self {
+        case .tick: Midad.correct
+        case .cross: Midad.missedVerdict
+        }
+    }
+
     /// What VoiceOver says for the mark.
     public var accessibilityName: String {
         switch self {
@@ -44,9 +56,23 @@ public enum VerdictMark: CaseIterable, Sendable {
 
     /// The mark at a size in points. The caller scales the size with Dynamic Type.
     ///
-    /// Used by: SectionLabel, Pill, Chip, AnswerOptionButton, QuizBar, AnswerSheet,
-    /// AnswerDiff, and the gallery's AnswerStateSwatch.
+    /// Used by: SectionLabel, Pill, Chip, AnswerOptionButton, QuizBar, AnswerDiff, and
+    /// the gallery's AnswerStateSwatch.
     public func image(size: CGFloat) -> some View {
+        image(size: size, color: color)
+    }
+
+    /// The mark at a size in points, in the answer sheet's verdict colour.
+    ///
+    /// Used by: AnswerSheetHead and HistoryVerdictSection, for the verdict.
+    public func answerSheetImage(size: CGFloat) -> some View {
+        image(size: size, color: answerSheetColor)
+    }
+
+    /// The mark in one of its own two colours.
+    ///
+    /// Used by: image(size:) and answerSheetImage(size:).
+    private func image(size: CGFloat, color: Color) -> some View {
         Image(systemName: symbolName)
             .font(.system(size: size, weight: .bold))
             .foregroundStyle(color)

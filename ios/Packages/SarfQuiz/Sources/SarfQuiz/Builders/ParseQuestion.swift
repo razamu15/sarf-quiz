@@ -48,7 +48,7 @@ func parseQuestion(asking live: [ParseAxisRule], about drawn: DrawnWord, in pool
 /// What the answer sheet says about a parse card's word: its facts, its verb's
 /// citation, the bāb, and the rows whose spelling admits more than one answer.
 ///
-///     تَنْصُرُ   facts Form I · مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ · bāb نَصَرَ يَنْصُرُ, fatḥa / ḍamma
+///     تَنْصُرُ   facts root نصر · Form I · مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ · bāb نَصَرَ يَنْصُرُ, fatḥa / ḍamma
 ///                citation نَصَرَ يَنْصُرُ
 ///                notes One written form, several readings: doer.
 ///
@@ -60,7 +60,8 @@ func parseQuestion(asking live: [ParseAxisRule], about drawn: DrawnWord, in pool
 /// Used by: parseQuestion(asking:about:in:using:).
 private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> Feedback {
     let spec = drawn.conjugationSpec
-    var facts = [FeedbackFact(form: spec.form), FeedbackFact(tense: spec.tense)]
+    var facts = rootAndFormFacts(of: spec.root, in: spec.form, conjugation: pool.conjugation)
+    facts.append(FeedbackFact(tense: spec.tense))
     switch spec.tense {
     case .madi, .mudari: facts.append(FeedbackFact(voice: spec.voice))
     // The command has one voice, so it isn't named.

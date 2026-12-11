@@ -1,11 +1,11 @@
-// What the answer sheet says about the word: the word itself, where it comes from, its facts in one line, and notes.
+// What the answer sheet says about the word: the word itself, where it comes from, its facts in a grid, and notes.
 
 /// The sheet's account of the word, as the caller words it.
 ///
-///     word      تَكْتُبُ
-///     source    from كَتَبَ يَكْتُبُ · Form I
-///     line      مُضَارِع present · مَعْرُوف maʿrūf · مَرْفُوع marfūʿ · هِيَ she
-///     notes     It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
+///     word          يُقَدِّمَانِ
+///     sourceLines   Root ق د م · Verb قَدَّمَ يُقَدِّمُ · Form II · Form I قَدُمَ يَقْدُمُ · “to be old / ancient”
+///     grid          Tense مُضَارِع present · Iʿrāb مَرْفُوع marfūʿ · Voice مَعْرُوف maʿrūf · Pronoun هُمَا they two (m)
+///     notes         Form II (tafʿīl) takes no bāb.
 ///
 /// Used by: AnswerSheet, which holds them; AnswerSheetDetails, which draws them;
 /// QuizModel.AnswerSheetContent and HistoryQuestionModel, which carry them; and
@@ -13,17 +13,18 @@
 public struct AnswerSheetFacts: Equatable, Sendable {
     /// The word, drawn large.
     public let word: String
-    /// A short sentence, with its Arabic in it, saying which verb the word is from.
-    public let source: String
-    /// The facts, in the order they read, first on the right.
-    public let line: [AnswerSheetFact]
-    /// Sentences with Arabic in them, drawn small under the line.
+    /// The labelled lines under the word, in the order they read: its root when it is
+    /// known, its verb, and its root's Form I verb when it has one.
+    public let sourceLines: [AnswerSheetSourceLine]
+    /// The facts, in the order they read, left to right and line by line.
+    public let grid: [AnswerSheetFact]
+    /// Sentences with Arabic in them, drawn small under the grid.
     public let notes: [String]
 
-    public init(word: String, source: String, line: [AnswerSheetFact], notes: [String]) {
+    public init(word: String, sourceLines: [AnswerSheetSourceLine], grid: [AnswerSheetFact], notes: [String]) {
         self.word = word
-        self.source = source
-        self.line = line
+        self.sourceLines = sourceLines
+        self.grid = grid
         self.notes = notes
     }
 }

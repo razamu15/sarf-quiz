@@ -28,7 +28,7 @@ struct DerivedKindQuestionTests {
             #expect(question.prompt == .derivedWord(text: "مُسْتَخْرَج", gloss: "to extract"))
             #expect(question.feedback.readings == ["that which is extracted"])
             expectFeedback(question.feedback, word: "مُسْتَخْرَج", citation: "اِسْتَخْرَجَ يَسْتَخْرِجُ",
-                           facts: [.formX, .ismMaful])
+                           facts: [.root("خرج"), .formX, .formIVerb("خَرَجَ يَخْرُجُ", "to go out"), .ismMaful])
             let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
             #expect(Set(options) == [
                 AnswerOption(key: .derivedNounType(.ismFail), wordSpec: nil, isCorrect: false, governingParticle: nil),
@@ -59,7 +59,7 @@ struct DerivedKindQuestionTests {
             #expect(grade(question, .choice(picked: [.derivedNounType(.ismMaful)]), answeredAt: answeredAt).isCorrect)
             #expect(!grade(question, .choice(picked: [.derivedNounType(.masdar)]), answeredAt: answeredAt).isCorrect)
             expectFeedback(question.feedback, word: "مُشْتَقّ", citation: "اِشْتَقَّ يَشْتَقُّ",
-                           facts: [.formVIII, .ismFail, .ismMaful])
+                           facts: [.root("شقق"), .formVIII, .formIVerb("شَقَّ يَشُقُّ", "to split / to cleave"), .ismFail, .ismMaful])
         }
         let masdar = made.filter { $0.wordSpec.derivedNounType == .masdar }
         #expect(!masdar.isEmpty)
@@ -67,7 +67,7 @@ struct DerivedKindQuestionTests {
             let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
             #expect(options.filter(\.isCorrect).map(\.key) == [.derivedNounType(.masdar)])
             expectFeedback(question.feedback, word: "اِشْتِقَاق", citation: "اِشْتَقَّ يَشْتَقُّ",
-                           facts: [.formVIII, .masdar])
+                           facts: [.root("شقق"), .formVIII, .formIVerb("شَقَّ يَشُقُّ", "to split / to cleave"), .masdar])
         }
     }
 

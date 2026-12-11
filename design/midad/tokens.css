@@ -19,6 +19,7 @@
   --correct-soft: #dcefe7;
   --wrong: #4f473e;
   --wrong-soft: #e9e2d5;
+  --missed-verdict: #b02e1c;
   --focus: #74571d;
   --gender-masculine-soft: #e6edf2;
   --gender-feminine-soft: #f4e6ea;
@@ -49,6 +50,7 @@
   --correct-soft: #15302a;
   --wrong: #c2b8a9;
   --wrong-soft: #2f2a24;
+  --missed-verdict: #f47a5f;
   --focus: #be9d60;
   --gender-masculine-soft: #1d2730;
   --gender-feminine-soft: #2e1f24;

@@ -9,7 +9,9 @@ import Testing
 struct FeedbackFactTests {
     /// A saved question stores each kind's raw value, so none can change.
     @Test func theKindsKeepTheirSavedNames() {
+        #expect(FeedbackFactKind.root.rawValue == "root")
         #expect(FeedbackFactKind.form.rawValue == "form")
+        #expect(FeedbackFactKind.formIVerb.rawValue == "formIVerb")
         #expect(FeedbackFactKind.tense.rawValue == "tense")
         #expect(FeedbackFactKind.voice.rawValue == "voice")
         #expect(FeedbackFactKind.irabState.rawValue == "irabState")
@@ -31,6 +33,7 @@ struct FeedbackFactTests {
     /// Each maker says what the parse card's chip says.
     @Test func eachMakerSaysWhatItsChipSays() {
         #expect(FeedbackFact(form: .ii) == .formII)
+        #expect(FeedbackFact(formIVerb: "كَتَبَ يَكْتُبُ", meaning: "to write") == .formIVerb("كَتَبَ يَكْتُبُ", "to write"))
         #expect(FeedbackFact(tense: .mudari) == .present)
         #expect(FeedbackFact(tense: .madi) == .past)
         #expect(FeedbackFact(tense: .amr) == .command)
@@ -44,5 +47,22 @@ struct FeedbackFactTests {
         #expect(FeedbackFact(derivedNounType: .ismFail) == .ismFail)
         #expect(FeedbackFact(derivedNounType: .ismMaful) == .ismMaful)
         #expect(FeedbackFact(derivedNounType: .masdar) == .masdar)
+    }
+
+    /// An answer saved before the root and Form I facts were made still reads, and has
+    /// neither: these are the bytes such an answer's feedback was saved as.
+    @Test func feedbackSavedBeforeTheRootAndFormIFactsStillReads() throws {
+        let saved = Data("""
+            {"readings":["they two (m) present / will present"],"word":"يُقَدِّمَانِ",\
+            "citation":"قَدَّمَ يُقَدِّمُ","notes":["Form II (tafʿīl) takes no bāb."],\
+            "facts":[{"kind":"form","arabic":"بَابُ التَّفْعِيل","english":"Form II"},\
+            {"kind":"tense","arabic":"مُضَارِع","english":"present"},\
+            {"kind":"voice","arabic":"مَعْرُوف","english":"maʿrūf"},\
+            {"kind":"irabState","arabic":"مَرْفُوع","english":"marfūʿ"},\
+            {"kind":"doer","arabic":"هُمَا","english":"they two (m)"}]}
+            """.utf8)
+        let feedback = try JSONDecoder().decode(Feedback.self, from: saved)
+        #expect(feedback.facts == [.formII, .present, .maruf, .marfu, .doer("هُمَا", "they two (m)")])
+        #expect(!feedback.facts.contains { $0.kind == .root || $0.kind == .formIVerb })
     }
 }
