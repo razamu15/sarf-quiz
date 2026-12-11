@@ -34,11 +34,6 @@ extension FeedbackFact {
         FeedbackFact(.root, arabic: letters, english: nil)
     }
 
-    /// The Form I verb of a word's root: its citation and meaning.
-    static func formIVerb(_ citation: String, _ meaning: String) -> FeedbackFact {
-        FeedbackFact(.formIVerb, arabic: citation, english: meaning)
-    }
-
     /// A pronoun: هِيَ, she.
     static func doer(_ arabic: String, _ english: String) -> FeedbackFact {
         FeedbackFact(.doer, arabic: arabic, english: english)

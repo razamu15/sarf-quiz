@@ -65,7 +65,7 @@ struct AnswerSheetHeadTests {
             try RenderedView(
                 AnswerSheetHead(
                     verdict: .tick, verdictWord: "Correct",
-                    verdictNote: [.plain("Two rows right · "), .axisName("Pronoun"), .plain(" missed.")],
+                    verdictNote: "2 mistakes",
                     fullTable: fullTable
                 )
                 .frame(width: 342)
@@ -87,7 +87,7 @@ struct AnswerSheetHeadTests {
         let notes = Array(repeating: "It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.", count: 6)
         let drawn = try RenderedView(
             AnswerSheet(
-                verdict: .cross, verdictWord: "Not quite", verdictNote: nil,
+                verdict: .cross, verdictWord: "Not quite", verdictNote: nil, incorrectRows: nil,
                 fullTable: AnswerSheetButton("Full table") {}, diff: nil,
                 facts: AnswerSheetFacts(word: "تَنْصُرُ", sourceLines: [AnswerSheetSourceLine("Verb", .text("نَصَرَ يَنْصُرُ · Form I"))],
                                         grid: [], notes: notes),

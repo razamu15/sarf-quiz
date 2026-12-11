@@ -3,15 +3,15 @@
 import SwiftUI
 
 /// How a question goes, in three numbered steps: the word, its facts as pills, and a
-/// wrong pick beside the right one, as the Why? card sets them, with the tip. With no
+/// wrong pick beside the right one, as the Why? card sets them, with the tip's rule. With no
 /// word, the first step shows its heading alone and the columns their labels alone.
 ///
 ///     ① Read an Arabic verb     يَكْتُبُونَ
 ///     ② Break it down           Pick its tense, iʿrāb and pronoun.
 ///                               (present) (marfūʿ) (they (m, 3+))
-///     ③ Learn from each miss    Your pick sits beside the right answer.
+///     ③ Learn from every mistake   Compare words side by side to see exactly what’s wrong.
 ///                               [You picked manṣūb يَكْتُبُوا] [It is marfūʿ يَكْتُبُونَ]
-///                               💡 The nūn at the end means marfūʿ. …
+///                               💡 The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.
 ///
 /// Used by: the welcome screen.
 struct WelcomeStepsSection: View {
@@ -31,7 +31,7 @@ struct WelcomeStepsSection: View {
                     ForEach(example.factLabels, id: \.self) { Pill($0) }
                 }
             }
-            step(3, WelcomeWording.learnFromEachMiss, line: WelcomeWording.learnFromEachMissLine) {
+            step(3, WelcomeWording.learnFromEveryMistake, line: WelcomeWording.learnFromEveryMistakeLine) {
                 WhySideBySide(pickedHead: QuizCopy.whyYouPicked, picked: [example.pickedLabel],
                               rightHead: QuizCopy.whyItIs, right: [example.rightLabel], words: example.words)
                 TipBox(tip: example.tip)

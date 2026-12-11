@@ -139,7 +139,7 @@ struct ParseQuestionTests {
     @Test func aMazidFormTakesNoBab() throws {
         let question = try card(try drawn("كتب", .ii, .madi, .malum, nil, .p3ms), in: pool(firstOpen))
         expectFeedback(question.feedback, word: "كَتَّبَ", citation: "كَتَّبَ يُكَتِّبُ",
-                       facts: [.root("كتب"), .formII, .formIVerb("كَتَبَ يَكْتُبُ", "to write"), .past, .maruf, .doer("هُوَ", "he")],
+                       facts: [.root("كتب"), .formII, .past, .maruf, .doer("هُوَ", "he")],
                        notes: ["Form II (tafʿīl) takes no bāb."])
     }
 
@@ -166,7 +166,7 @@ struct ParseQuestionTests {
     @Test func aWordWrittenAlikeInBothVoicesNamesTheVoiceRow() throws {
         let question = try card(try drawn("ردد", .iii, .mudari, .malum, .raf, .p3ms), in: pool(doubledBothVoices))
         expectFeedback(question.feedback, word: "يُرَادُّ", citation: "رَادَّ يُرَادُّ",
-                       facts: [.root("ردد"), .formIII, .formIVerb("رَدَّ يَرُدُّ", "to return / send back"), .present, .maruf, .marfu, .doer("هُوَ", "he")],
+                       facts: [.root("ردد"), .formIII, .present, .maruf, .marfu, .doer("هُوَ", "he")],
                        notes: ["Form III (mufāʿala) takes no bāb.", "One written form, several readings: voice."])
     }
 
@@ -226,7 +226,7 @@ struct ParseQuestionTests {
         #expect(question.feedback.readings
             == ["they (m, 3+) wrote to one another", "write to one another! (you (m, 3+))"])
         expectFeedback(question.feedback, word: "تَكَاتَبُوا", citation: "تَكَاتَبَ يَتَكَاتَبُ",
-                       facts: [.root("كتب"), .formVI, .formIVerb("كَتَبَ يَكْتُبُ", "to write"), .past, .maruf, .doer("هُمْ", "they (m, 3+)")],
+                       facts: [.root("كتب"), .formVI, .past, .maruf, .doer("هُمْ", "they (m, 3+)")],
                        notes: ["Form VI (tafāʿul) takes no bāb.",
                                "One written form, several readings: tense and who the doer can be."])
     }
@@ -244,7 +244,7 @@ struct ParseQuestionTests {
         #expect(Set(rows[3].correctKeys) == [.pronounSlot(.p1s), .pronounSlot(.p3ms)])
         #expect(question.feedback.readings == ["I will not dictate to", "he was dictated to"])
         expectFeedback(question.feedback, word: "أُكْتِبَ", citation: "أَكْتَبَ يُكْتِبُ",
-                       facts: [.root("كتب"), .formIV, .formIVerb("كَتَبَ يَكْتُبُ", "to write"), .present, .maruf, .mansub, .doer("أَنَا", "I")],
+                       facts: [.root("كتب"), .formIV, .present, .maruf, .mansub, .doer("أَنَا", "I")],
                        notes: ["Form IV (ifʿāl) takes no bāb.",
                                "One written form, several readings: tense and iʿrāb and voice and who the doer can be."])
     }

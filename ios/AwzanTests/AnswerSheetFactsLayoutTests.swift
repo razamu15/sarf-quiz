@@ -11,7 +11,7 @@ struct AnswerSheetFactsLayoutTests {
     private func details(_ facts: AnswerSheetFacts, width: CGFloat = 350,
                          size: DynamicTypeSize = .large) throws -> RenderedView {
         try RenderedView(
-            AnswerSheetDetails(diff: nil, facts: facts, tips: [])
+            AnswerSheetDetails(diff: nil, incorrectRows: nil, facts: facts, tips: [])
                 .frame(width: width)
                 .environment(\.dynamicTypeSize, size)
         )

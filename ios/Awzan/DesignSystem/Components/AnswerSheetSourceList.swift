@@ -1,4 +1,4 @@
-// The labelled lines under the answer sheet's word: its root as tiles, its verb, and its root's Form I verb.
+// The labelled lines under the answer sheet's word: its root as tiles, then its verb.
 
 import SwiftUI
 
@@ -8,7 +8,6 @@ import SwiftUI
 ///
 ///     Root      [ق] [د] [م]
 ///     Verb      قَدَّمَ يُقَدِّمُ · Form II
-///     Form I    قَدُمَ يَقْدُمُ · “to be old / ancient”
 ///
 /// VoiceOver reads each line as one element: its name, then its value.
 ///

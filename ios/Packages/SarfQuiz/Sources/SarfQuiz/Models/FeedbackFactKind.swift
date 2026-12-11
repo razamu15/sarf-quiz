@@ -3,7 +3,7 @@
 /// What a `FeedbackFact` says about the word. The sheet places a fact by its
 /// kind, not by its position or its text.
 ///
-///     root   قدم           form    Form II               formIVerb   قَدُمَ يَقْدُمُ to be old / ancient
+///     root   قدم           form    Form II
 ///     tense  مُضَارِع present        bab   نَصَرَ يَنْصُرُ fatḥa / ḍamma
 ///
 /// A saved answer stores the raw value, so each is fixed. Kinds are only ever added:
@@ -15,9 +15,6 @@ public enum FeedbackFactKind: String, Hashable, Sendable, Codable {
     case root
     /// The verb form the word is in.
     case form
-    /// The Form I verb of the root of a word in Forms II to X: its citation in Arabic,
-    /// and its meaning in English. Only when the lexicon has the root in Form I.
-    case formIVerb
     /// Past, present or command.
     case tense
     /// Maʿrūf or majhūl.

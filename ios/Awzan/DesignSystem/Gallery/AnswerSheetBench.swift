@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The answer sheet, a page at a time: يُقَدِّمَانِ short with its See why tab, docked
 /// under a scroll view as the quiz docks it, then tall; تَنْصُرُ, a Form I word;
-/// يَشْتَرِكُونَ, whose root has no Form I; مُسْتَمِدّ answered right; يَظْهَرَ written
+/// مُسْتَمِدّ answered right; يَظْهَرَ written
 /// for يَظْهَرُ; and يُقَدِّمَانِ tall in Night and at the largest text.
 ///
 /// CHOICE: a bench of its own, as the quiz's pages fill their file. Its ids start
@@ -19,7 +19,6 @@ struct AnswerSheetBench: View {
         case shortMiss = "answer-sheet-short-miss"
         case formII = "answer-sheet-form-ii"
         case formI = "answer-sheet-form-i"
-        case noFormI = "answer-sheet-no-form-i"
         case right = "answer-sheet-right"
         case writeMiss = "answer-sheet-write-miss"
         case night = "answer-sheet-night"
@@ -30,7 +29,6 @@ struct AnswerSheetBench: View {
             case .shortMiss: "Answer sheet · short, after a miss"
             case .formII: "Answer sheet · a Form II word"
             case .formI: "Answer sheet · a Form I word"
-            case .noFormI: "Answer sheet · a root with no Form I"
             case .right: "Answer sheet · right"
             case .writeMiss: "Answer sheet · a Write the word miss"
             case .night: "Answer sheet · Night"
@@ -58,7 +56,6 @@ struct AnswerSheetBench: View {
                 .environment(\.seeWhyChevronHoldsStill, true)
         case .formII: docked(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.tall))
         case .formI: docked(AnswerSheetBenchSamples.formI())
-        case .noFormI: docked(AnswerSheetBenchSamples.noFormI())
         case .right: docked(AnswerSheetBenchSamples.right())
         case .writeMiss: docked(AnswerSheetBenchSamples.writeMiss())
         case .night:

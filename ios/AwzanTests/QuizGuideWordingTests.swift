@@ -38,7 +38,7 @@ struct QuizGuideWordingTests {
         #expect(steps[1].callout(at: .asked)?.line == "You can change your picks until you do.")
         #expect(steps[2].callout(at: .checkedRight)?.title == "The card sums it up")
         #expect(steps[2].callout(at: .checkedRight)?.line == "Tap Full table to see the word in its chart.")
-        #expect(steps[2].callout(at: .checkedMissed)?.title == "The card names what you missed")
+        #expect(steps[2].callout(at: .checkedMissed)?.title == "The card counts your mistakes")
         #expect(steps[2].callout(at: .checkedMissed)?.line == "Each missed row has a tip inside.")
         #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.title == "Tap Why? to see the mistake")
         #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.line == "It puts what you picked beside what it is.")

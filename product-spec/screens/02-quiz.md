@@ -25,6 +25,8 @@
 </tr>
 </table>
 
+**Changed again on 2026-12-11, after the third round of user testing** (D-95, D-96, D-97): the answer sheet's head, its facts and the fourth callout. The built sheet is in `docs/max/cards/ut3-sheet-shots/`.
+
 **Changed on 2026-12-06, after user testing** (D-85, D-86, D-87). These screenshots were drawn before it. A missed row of the parse card now has a *Why?* button beside its ✕ (03, 16). The short sheet's note after a wrong answer is the line *Drag up to see why* (03, 08, 16). *Write the word*'s card shows a label and a labelled list of facts in place of pills, and its hint shows an example pair (08 is the graded state of that question).
 
 ---
@@ -233,24 +235,26 @@ Rises in **260ms**. The graded options scroll into view automatically. **Two hei
 short, with the head and **Continue**, so the card and the rows it grades stay in view; drag or tap it up to read the
 explanation and tips, up to most of the screen.
 
+**The *See why* tab** 🔒 D-96. After a wrong answer, while the sheet is short and has more to show, a gold-outlined tab reading **See why** with an up chevron sits centred on the sheet's top edge, half above it, in the look of the row's *Why?* button. The chevron bounces while the sheet rests (still under Reduce Motion). A tap opens the sheet. The tab fades as the sheet opens and is gone a quarter of the way up, so it never lingers in a drag. VoiceOver reads the tab as the one button and skips the handle under it. A right answer has no tab.
+
 **Four blocks and one action** (screenshots 03, 06, 07, 08):
 
 | # | Block | Content |
 |---|---|---|
-| 1 | **Head** | **Verdict** — icon + word: ✓ **Correct** / ✕ **Not quite** (icon + word + colour: three channels, because one fails for someone). On a parse card, a note under it **names the rows that went wrong**: *Four rows right · **Pronoun** missed.* (owner, 2026-11-11). **That note shows on the tall sheet only** (D-86): after a wrong answer, the short sheet puts the line **Drag up to see why**, with an up chevron, in the note's place, and a tap on the line opens the sheet as the handle does. The short sheet is measured with the line, so its closed height fits it. A right answer has no line. Then **the reading**, serif italic, which shows once the sheet is opened tall (owner, 2026-11-11). **Full table** — small button at the right (SF `square.grid.2x2`). |
+| 1 | **Head** | **Verdict** — icon + word: ✓ **Correct** / ✕ **Not quite** (icon + word + colour: three channels, because one fails for someone). 🔒 **D-96** After a miss the ✕ and *Not quite* are **red**, in a colour token of their own (`missed-verdict`, the sign's values today; 6.35:1 on Paper, 6.16:1 on Night). Wrong chips, a row's ✕ and Results keep the neutral ink. On a wrong parse card a note under the verdict **counts the wrong rows**: *1 mistake*, *2 mistakes*. It does not name them; the opened sheet does (block 3). Other kinds of question have no note. The sheet shows **no reading** (the *“she helps / will help”* line is gone from it; it is still saved with the question). **Full table** — small button at the right (SF `square.grid.2x2`). |
 | 2 | **Diff** | *Typed answers only, on a miss.* See below. |
-| 3 | **The word's facts** | 🔒 **D96** No longer a sentence. The word large, with **from <citation> · Form N**; then **one right-to-left line** of Arabic facts with the English under each, as the chips word them (`مُضَارِع` present · `مَعْرُوف` maʿrūf · `مَرْفُوع` marfūʿ · `هِيَ` she), wrapping rather than shrinking; then short **notes**: the bāb (*It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.*), several readings, the particle. Every Arabic run is isolated (D-62). Same shape for all six question types. |
+| 3 | **The word's facts** | 🔒 **D-97** (amends D96's one line). On a wrong parse card, first the line that **names the wrong rows**, each row's name in semibold: ***Voice** and **Pronoun** incorrect.* Then the word large. Under it a labelled list: **Root**, the root's three letters as tiles, and **Verb**, the citation with its form (*قَدَّمَ يُقَدِّمُ · Form II*). A mazīd word shows **no Form I verb**: the root and the verb in its own form are enough (owner, 2026-12-11). Then the facts as a **labelled grid**, left to right in the card's row order, **Tense · Iʿrāb · Voice · Pronoun**, each cell its row's name, the Arabic, then the English; equal columns, two to a line at the accessibility text sizes. A verb's meaning sits in the grid under the name **Meaning**; a derived noun's kind has no name over it. Then short **notes**: the bāb (*It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.*), several readings, the particle. Every Arabic run is isolated (D-62). An answer saved before the root was shown has no Root line. Same shape for all six question types. |
 | 4 | **Tips** | **Wrong answers only.** On a parse card **one tip for every missed row**, in card order, each under its row's name, with no cap. A missed row whose table has no tip shows nothing. The lightbulb mark (SF `lightbulb`) is on the **first tip only**. Empty list → renders nothing, never filler. |
 | — | **Continue** | The one forward action: primary, under the thumb, with an outlined **Quit** to its left (D95) — the same row as Quit and Check while answering. Reads **See results** on the last question. |
 
 **Why one action.** *Full table* is a small button in the head, not a second button beside Continue: two buttons on one line make you choose before you have read
-anything, and only one of them moves the session on. The reading and the verdict share a block because they are one thought — what you said, and what the word meant.
+anything, and only one of them moves the session on. The sheet no longer shows the reading (D-96).
 
 **Accepted consequence.** On a small phone, a question plus a sheet with tips does not fit at once, and a sheet with several tips scrolls its details. Opened tall, the details scroll until the **last tip sits fully above Quit and Continue**, with the scroll indicator at its foot (D-90). The card compacts and the
 answer area scrolls under the sheet — and for a parse card the collapse-and-scroll rule above is what keeps the missed row visible.
 
-⚠️ **The reading of an ambiguous word must list every valid reading.** A parse card has one sheet for the whole word, so its
-reading cannot be scoped to "whichever axis was asked". A card that grades both هِيَ and أَنْتَ correct and then reads the word
+⚠️ **The reading of an ambiguous word must list every valid reading.** The sheet no longer shows the reading (D-96), but it is still saved with every question, and Results and History show it. A parse card has one saved reading for the whole word, so it
+cannot be scoped to "whichever axis was asked". A card that grades both هِيَ and أَنْتَ correct and then reads the word
 as one of them contradicts its own grading. `“she helps / will help” · “you (m) help / will help”`. This was a deferred fix in
 `reference/questions.md`; **D-72 makes it required.**
 
@@ -336,7 +340,7 @@ An endless session records only the questions it *served*, never the ones it cou
 
 The first time a student meets a quiz type, small **callouts** point at parts of the real screen and say what to do. They are the second half of D-84; the first half is the [welcome screen](07-welcome.md), which also holds how a seen guide is remembered.
 
-**Which types.** *Break down the word* and *Write the word* have three steps each. *Pick the derivative* and *Match the meaning* have **none**, because one tap answers them. Each type is written out in the table, so a type with none says why and a new type cannot be forgotten.
+**Which types.** *Break down the word* and *Write the word* have four steps each (the fourth, on the answer card, added by D-95). *Pick the derivative* and *Match the meaning* have **none**, because one tap answers them. Each type is written out in the table, so a type with none says why and a new type cannot be forgotten.
 
 **What a callout looks like.** The screen dims, with an outlined hole over the target at its real frame. A card sits on the side of the target with more room and holds a bold line, one sentence, a count (`1 of 3`), **Skip**, and **Next** (**Done** on the last step). The dim lets every touch through, so the student can pick chips with a callout up; only the card takes taps. A step whose target is not drawn shows nothing.
 
@@ -344,17 +348,21 @@ The first time a student meets a quiz type, small **callouts** point at parts of
 |---|---|---|---|---|
 | Break down the word | 1, while asked | the first parse row | **Answer every row** | Each row is one fact about the word. Some take more than one answer. |
 | | 2, while asked | Check | **Then tap Check** | You can change your picks until you do. |
-| | 3, checked right | the answer sheet | **The sheet sums it up** | Tap Full table to see the word in its chart. |
-| | 3, missed | the answer sheet | **Drag up to see why** | The sheet says what went wrong, with a tip. |
+| | 3, checked right | the answer sheet | **The card sums it up** | Tap Full table to see the word in its chart. |
+| | 3, missed, *Why?* buttons off | the answer sheet | **The card counts your mistakes** | Each missed row has a tip inside. |
 | | 3, missed, *Why?* buttons on | the first missed row | **Tap Why? to see the mistake** | It puts what you picked beside what it is. |
+| | 4, checked right | the answer sheet | **Swipe the card up** | It shows the word’s root and its facts. |
+| | 4, missed | the answer sheet | **Swipe the card up** | It shows the word’s root, its facts and a tip for what you missed. |
 | Write the word | 1, while asked | the prompt card | **These facts describe one word** | Your answer must match all of them. |
 | | 2, while asked | the typed field | **Type it with every ḥaraka** | Then tap Check. |
-| | 3, checked right | the answer sheet | **The sheet sums it up** | Tap Full table to see the word in its chart. |
-| | 3, missed | the answer sheet | **See where it went wrong** | The sheet marks the letters that differ. |
+| | 3, checked right | the answer sheet | **The card sums it up** | Tap Full table to see the word in its chart. |
+| | 3, missed | the answer sheet | **See where it went wrong** | The card marks the letters that differ. |
+| | 4, checked | the answer sheet | **Swipe the card up** | as *Break down the word*'s step 4 |
 
 **How the steps advance.**
 - A step shows only at its own stage. After Check, the first checked step from the student's place shows, skipping asked steps they never passed. Before Check, a checked step waits.
-- **Continue** on a checked question passes its checked step, so the callout does not come back on every later answer.
+- **Continue** on a checked question passes its checked step **and the checked step right after it**, so neither step 3 nor step 4 comes back on a later answer.
+- The callouts call the sheet **the card**, the word a student would use for it.
 - The fact is saved at the last step's **Done** or at **Skip**. Quitting halfway saves nothing, so the guide returns the next time.
 - On *Write the word* the keyboard waits while steps 1 and 2 show, so the card has room. It rises when the asked steps clear (Q-24).
 - *Same setup again* shows callouts if that type was never seen. History's question screen is not the Quiz screen and has none.
@@ -397,11 +405,13 @@ the checklist exposes each option as a toggle with its state; the sheet is annou
 - [ ] **A card with one wrong row scores 0 for the session and records 4 correct axes** in history.
 - [ ] **Graded: right rows collapse to one line, the missed row stays expanded, and the card opens scrolled to it** — the sheet never covers the row it is explaining. Check at 390×844.
 - [ ] **No `bab` question is ever built**; the bāb appears only in the sheet's explanation.
-- [ ] The reading on the sheet **lists every valid reading** when the word is ambiguous.
+- [ ] The saved reading **lists every valid reading** when the word is ambiguous; the sheet itself shows no reading.
 - [ ] No `sign` colour on any prompt card, ever; only diverging cluster / governing particle after grading.
 - [ ] A wrong card shows one tip for each missed row that has one, under the row's name; a fully right card shows none.
 - [ ] A missed row of a parse card has **Why?** when it has a tip or a word pair, and none otherwise; the card shows the picked word against the card's word with only the differing letters coloured; with the setting off there is no button.
-- [ ] After a wrong answer the short sheet shows **Drag up to see why** with a chevron in the note's place; a tap opens the sheet, which then shows the rows-missed note; a right answer shows no line.
+- [ ] After a wrong answer the verdict is red and the short sheet shows the **See why** tab on its top edge; a tap opens the sheet and the tab is gone by a quarter open; a right answer shows no tab.
+- [ ] A wrong parse card's short sheet counts the wrong rows (*2 mistakes*); opened, it names them (***Voice** and **Pronoun** incorrect.*).
+- [ ] The opened sheet shows the root as tiles, the verb with its form, and the facts as a labelled grid in the card's row order; a *Write the word* sheet labels the meaning **Meaning**.
 - [ ] Opened tall with every row missed, the last tip clears Quit and Continue.
 - [ ] *Write the word* shows the label, one row per applicable fact, and the hint with the example pair; the example's letters are never the question's root.
 - [ ] Callouts show once per quiz type for *Break down the word* and *Write the word*, never for the other two; Skip and Done save the fact, quitting halfway does not.

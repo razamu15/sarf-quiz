@@ -5,7 +5,7 @@ import SarfCore
 extension FeedbackFact {
     /// The root, by its three letters in Arabic: قدم.
     ///
-    /// Used by: rootAndFormFacts(of:in:conjugation:), for the six builders.
+    /// Used by: rootAndFormFacts(of:in:), for the six builders.
     init(root: Root) {
         self.init(.root, arabic: root.key, english: nil)
     }
@@ -14,17 +14,9 @@ extension FeedbackFact {
     ///
     ///     ii   Form II · بَابُ التَّفْعِيل
     ///
-    /// Used by: rootAndFormFacts(of:in:conjugation:), for the six builders.
+    /// Used by: rootAndFormFacts(of:in:), for the six builders.
     init(form: VerbForm) {
         self.init(.form, arabic: form.fullName.arabic, english: form.name)
-    }
-
-    /// The Form I verb of a word's root, by its citation, with the meaning the quiz
-    /// asks of it: قَدُمَ يَقْدُمُ, to be old / ancient.
-    ///
-    /// Used by: rootAndFormFacts(of:in:conjugation:), for a word in Forms II to X.
-    init(formIVerb citation: String, meaning: String) {
-        self.init(.formIVerb, arabic: citation, english: meaning)
     }
 
     /// The tense, as its chip says it: مُضَارِع, present.

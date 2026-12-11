@@ -27,9 +27,8 @@ final class WelcomeModelTests {
         let example = app.makeWelcomeModel().example
         #expect(example.word == "يَكْتُبُونَ")
         #expect(example.factLabels == ["present", "marfūʿ", "they (m, 3+)"])
-        #expect(example.tip == QuizCopy.tipLine(IntroductionExample.yaktubuna.irabTip))
         #expect(example.tip.rule == "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.")
-        #expect(example.tip.arabicExample == ["يَكْتُبُونَ", "لَنْ يَكْتُبُوا"])
+        #expect(example.tip.arabicExample == nil)
     }
 
     /// The third step's columns: manṣūb picked beside marfūʿ, labelled as the Why? card

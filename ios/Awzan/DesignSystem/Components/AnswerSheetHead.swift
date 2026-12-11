@@ -6,13 +6,13 @@ import SwiftUI
 /// verdict's top:
 ///
 ///     ✕ Not quite                              [▦ Full table]
-///     Four rows right · **Pronoun** missed.
+///     2 mistakes
 ///
 /// At the accessibility text sizes it goes under the note, so neither it nor the
 /// verdict is squeezed:
 ///
 ///     ✕ Not quite
-///     Four rows right · **Pronoun** missed.
+///     2 mistakes
 ///     [▦ Full table]
 ///
 /// Used by: AnswerSheet, for its blocks, the short head it measures, and its measured
@@ -20,7 +20,7 @@ import SwiftUI
 struct AnswerSheetHead: View {
     let verdict: VerdictMark
     let verdictWord: String
-    let verdictNote: [AnswerSheetNotePart]?
+    let verdictNote: String?
     let fullTable: AnswerSheetButton?
 
     @ScaledMetric(relativeTo: .title3) private var verdictMarkSize: CGFloat = 20
@@ -49,7 +49,7 @@ struct AnswerSheetHead: View {
                 }
                 .accessibilityElement(children: .combine)
                 if let verdictNote {
-                    AnswerSheet.noteText(verdictNote)
+                    Text(verbatim: verdictNote)
                         .typeStyle(.body)
                         .foregroundStyle(Midad.inkMuted)
                         .fixedSize(horizontal: false, vertical: true)

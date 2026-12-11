@@ -3,7 +3,7 @@
 /// The sheet's account of the word, as the caller words it.
 ///
 ///     word          يُقَدِّمَانِ
-///     sourceLines   Root ق د م · Verb قَدَّمَ يُقَدِّمُ · Form II · Form I قَدُمَ يَقْدُمُ · “to be old / ancient”
+///     sourceLines   Root ق د م · Verb قَدَّمَ يُقَدِّمُ · Form II
 ///     grid          Tense مُضَارِع present · Iʿrāb مَرْفُوع marfūʿ · Voice مَعْرُوف maʿrūf · Pronoun هُمَا they two (m)
 ///     notes         Form II (tafʿīl) takes no bāb.
 ///
@@ -14,7 +14,7 @@ public struct AnswerSheetFacts: Equatable, Sendable {
     /// The word, drawn large.
     public let word: String
     /// The labelled lines under the word, in the order they read: its root when it is
-    /// known, its verb, and its root's Form I verb when it has one.
+    /// known, then its verb.
     public let sourceLines: [AnswerSheetSourceLine]
     /// The facts, in the order they read, left to right and line by line.
     public let grid: [AnswerSheetFact]

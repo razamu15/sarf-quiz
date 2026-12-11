@@ -8,7 +8,7 @@ struct AnswerSheetBenchTests {
     /// agent-gallery-shot.sh takes these names, so each is pinned as a literal.
     @Test func thePageNamesArePinned() {
         #expect(AnswerSheetBench.Page.allCases.map(\.rawValue) == [
-            "answer-sheet-short-miss", "answer-sheet-form-ii", "answer-sheet-form-i", "answer-sheet-no-form-i",
+            "answer-sheet-short-miss", "answer-sheet-form-ii", "answer-sheet-form-i",
             "answer-sheet-right", "answer-sheet-write-miss", "answer-sheet-night", "answer-sheet-largest",
         ])
     }

@@ -1,10 +1,10 @@
 # Welcome
 
 > **Job:** on the first launch, show in three steps what a drill asks, so the first question is not a surprise. Shown once; reopened from More.
-> **Presented as:** a full screen over the tabs, with the tabs hidden from VoiceOver while it is up. **Design:** ❌ none in the design system. Built from the owner's answer in the user-testing review (D-84).
+> **Presented as:** a full screen over the tabs, with the tabs hidden from VoiceOver while it is up. **Design:** ❌ none in the design system. Built from the owner's answer in the user-testing review (D-84), and changed after the third round (D-93).
 > **Its other half:** the callouts on a first question, in [`02-quiz.md`](02-quiz.md) § *Callouts on a first question*.
 
-**No design-system screenshot exists for this screen.** The built screen is in `docs/max/cards/ut-welcome-shots/` (`welcome-light.png`, `welcome-dark.png`, and `welcome-ax5-*.png` at the largest text size). Where a picture and this text disagree, this text is right.
+**No design-system screenshot exists for this screen.** The built screen is in `docs/max/cards/ut3-welcome-shots/` (`welcome-light.png` and `welcome-end-light.png`, scrolled to its end). The pictures in `ut-welcome-shots/` are the screen before D-93. Where a picture and this text disagree, this text is right.
 
 ---
 
@@ -15,31 +15,27 @@
 | 1 | **Wordmark** | The app's wordmark, as Home draws it. |
 | 2 | **Title** | `The easiest way to learn ṣarf` (the sentence Home shows under its wordmark), in the app's screen-title style. |
 | 3 | **Three steps** | A numbered list, below. |
-| 4 | **Start my first drill** | Primary. |
-| 5 | **Look around first** | Quiet. |
+| 4 | **Start** | Primary. The one button. 🔒 D-93 |
 
-The screen is a scroll view at least as tall as the screen, so the two buttons sit at the bottom, and at the largest accessibility sizes everything scrolls.
+**Start is pinned to the foot of the screen**, in reach at once. The wordmark, the title and the steps scroll above it when they do not fit, as they do not on the smaller phones and at the larger text sizes.
 
 ## The three steps
 
 Each step has a numbered circle (28pt, scaling with the headline; a screen reader says *Step 1*, *Step 2*, *Step 3*) and one example, the word **يَكْتُبُونَ** (root كتب, Form I, present, marfūʿ, they, masculine, three or more).
 
-| Step | Heading | Shows |
-|---|---|---|
-| 1 | **You see a word** | يَكْتُبُونَ |
-| 2 | **You say what it is** | three read-only pills: `present` · `marfūʿ` · `they (m, 3+)` |
-| 3 | **You see why** | in a box with the lightbulb: *The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.* and the pair يَكْتُبُونَ · لَنْ يَكْتُبُوا |
+| Step | Heading | Line under it | Shows |
+|---|---|---|---|
+| 1 | **Read an Arabic verb** | none | يَكْتُبُونَ |
+| 2 | **Break it down** | *Pick its tense, iʿrāb and pronoun.* | three read-only pills: `present` · `marfūʿ` · `they (m, 3+)` |
+| 3 | **Learn from every mistake** | *Compare words side by side to see exactly what’s wrong.* | the *Why?* card's two columns, **You picked** `manṣūb` يَكْتُبُوا beside **It is** `marfūʿ` يَكْتُبُونَ, the letters that differ coloured; under them, in a tinted box with the lightbulb, *The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.* |
 
-The word, the pills' labels and the tip are **read from the glossary and from the quiz's own tip**, not typed again here; a test checks that the parse card's own lookup gives the same tip. The pill label `they (m, 3+)` is the glossary's own label for the doer.
+Step 3 is the same two columns the quiz's *Why?* card draws (D-85), from one shared component. The tip under them is the **rule alone, with no Arabic example**: the columns already show the words. 🔒 D-93
 
-## The buttons
+The word, the pills' labels, the picked word and the tip are **read from the glossary, the engine and the quiz's own tip**, not typed again here: the picked word is the one the engine makes for the picked iʿrāb, as the quiz makes it. The pill label `they (m, 3+)` is the glossary's own label for the doer.
 
-| Button | Does |
-|---|---|
-| **Start my first drill** | Opens the **Sound verbs** drill exactly as Home's Quick practice *Start* does. When that drill cannot start, the button is off and Home's own reason for that drill shows under it. |
-| **Look around first** | Closes the welcome onto Home. |
+## The button
 
-Both save how the welcome was left, and both land on **Home at its root**, including when the welcome was opened from More (*How it works* does not return to More).
+**Start** closes the welcome onto **Home at its root** and saves that the welcome was left. It reads *Start* when the screen is reopened from More too (*How it works* does not return to More). The welcome starts no drill. 🔒 D-93
 
 ## When it shows 🔒 D-84
 
@@ -54,7 +50,7 @@ Two facts, stored beside the settings but **not among them** (no screen offers t
 
 | Fact | Values | Nil means |
 |---|---|---|
-| How the welcome was left | `startedFirstDrill` · `lookedAroundFirst` | never left, so it shows |
+| How the welcome was left | `started` (`startedFirstDrill` and `lookedAroundFirst`, saved before D-93, still read as left) | never left, so it shows |
 | How each quiz type's callouts ended | `finished` · `skipped` | not yet seen, so they show |
 
 A stored value that is none of these reads as never seen. Only the debug row *Show the guides again* in More forgets them.
@@ -64,16 +60,17 @@ A stored value that is none of these reads as never seen. Only the debug row *Sh
 | Where | The words |
 |---|---|
 | Title | The easiest way to learn ṣarf |
-| Buttons | Start my first drill · Look around first |
-| Steps | You see a word · You say what it is · You see why |
+| Button | Start |
+| Steps | Read an Arabic verb · Break it down · Learn from every mistake |
+| Lines under steps 2 and 3 | Pick its tense, iʿrāb and pronoun. · Compare words side by side to see exactly what’s wrong. |
 | More row | **How it works** — *What a drill asks, in three steps* |
 
 ## Acceptance
 
 - [ ] A fresh install shows the welcome before Home; a second launch does not.
-- [ ] *Start my first drill* opens a Sound-verbs quiz with the first callout up; *Look around first* lands on Home.
-- [ ] Both buttons land on Home at its root, from the first launch and from More.
+- [ ] *Start* lands on Home at its root, from the first launch and from More, and starts no drill.
+- [ ] Step 3 shows the two columns with يَكْتُبُوا and يَكْتُبُونَ and the tip's rule with no Arabic under it.
 - [ ] With no `guides.welcome` saved (an older build), the welcome shows once.
 - [ ] *How it works* in More reopens the welcome; the debug row *Show the guides again* makes it show at the next launch.
-- [ ] At the largest accessibility size the buttons are reachable by scrolling and no word breaks mid-word.
+- [ ] *Start* is on screen without scrolling at every text size; the steps scroll above it and no word breaks mid-word.
 - [ ] VoiceOver cannot reach the tabs while the welcome is up.

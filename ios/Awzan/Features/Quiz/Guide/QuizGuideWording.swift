@@ -30,7 +30,7 @@ enum QuizGuideWording {
                         target: .answerSheet, title: "The card sums it up",
                         line: "Tap Full table to see the word in its chart."),
                     missed: QuizGuideCallout(
-                        target: .answerSheet, title: "The card names what you missed",
+                        target: .answerSheet, title: "The card counts your mistakes",
                         line: "Each missed row has a tip inside."),
                     missedWithWhyButtons: QuizGuideCallout(
                         target: .firstWhyRow, title: "Tap Why? to see the mistake",

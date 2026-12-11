@@ -169,7 +169,7 @@ struct ProduceQuestionTests {
                 #expect(question.prompt == .spec(gloss: gloss))
                 // The root and form facts are rootAndFormFacts's, which RootAndFormFactsTests checks.
                 expectFeedback(question.feedback, word: drawn.word, citation: citation,
-                               facts: rootAndFormFacts(of: spec.root, in: spec.form, conjugation: conjugation)
+                               facts: rootAndFormFacts(of: spec.root, in: spec.form)
                                    + [.meaning(gloss)])
             }
         }

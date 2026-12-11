@@ -50,7 +50,7 @@ struct HistoryQuestionModelTests {
         ])
         #expect(model.verdict == .cross)
         #expect(model.verdictWord == QuizCopy.notQuite)
-        #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 4, missedLabels: ["Pronoun"]))
+        #expect(model.verdictNote == QuizCopy.incorrectRows(["Pronoun"]))
         #expect(model.typedMiss == nil)
         #expect(model.ask == QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint,
                                            hintExample: answer.question.hintExample))
@@ -72,7 +72,7 @@ struct HistoryQuestionModelTests {
         let answer = try SampleAnswers.parseAnswer(wrong: [.tense, .doer], at: at)
         let model = try model(of: answer, doerRowName: .subject)
         #expect(parseRows(of: model).map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Subject"])
-        #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 3, missedLabels: ["Tense", "Subject"]))
+        #expect(model.verdictNote == QuizCopy.incorrectRows(["Tense", "Subject"]))
         #expect(model.tips.map(\.rowName) == ["Tense", "Subject"])
     }
 
@@ -94,7 +94,7 @@ struct HistoryQuestionModelTests {
             [.rest, .missed, .correct],
             [.correct, .rest, .rest],
         ])
-        #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 5, missedLabels: ["Gender", "Person"]))
+        #expect(model.verdictNote == QuizCopy.incorrectRows(["Gender", "Person"]))
     }
 
     /// A choice miss: the options in order, the one picked wrong, the right one

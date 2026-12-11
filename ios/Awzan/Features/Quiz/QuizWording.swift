@@ -21,8 +21,8 @@ extension WordSpec {
 /// The Quiz screen's own sentences and button words.
 ///
 ///     count(now: 2, total: 10)                                  3 of 10
-///     rowsMissed(rightCount: 4, missedLabels: ["Pronoun"])
-///                                                               Four rows right · **Pronoun** missed.
+///     mistakeCount(2)                                           2 mistakes
+///     incorrectRows(["Voice", "Pronoun"])                       **Voice** and **Pronoun** incorrect.
 ///     divergesAt(3)                                             It diverges at letter 4.
 ///     lettersDiffer(3)                                          3 letters differ.
 ///
@@ -106,40 +106,38 @@ enum QuizCopy {
     /// Used by: QuizModel.AnswerSheetContent.verdictWord.
     static let notQuite = "Not quite"
 
-    // CHOICE: the line names each row missed and ends "missed". A row is missed by a
-    // wrong pick as well as by a right chip left out, and the line reads the same for both.
-    /// The line under ✕ on a parse card: how many rows were right, in words, and
-    /// the labels of the rows missed, in card order. Each label is its own part, so
-    /// the sheet can set it in semibold.
+    /// The line under ✕ on a parse card: how many rows were wrong.
     ///
-    ///     4, [Pronoun]          Four rows right · **Pronoun** missed.
-    ///     3, [Tense, Pronoun]   Three rows right · **Tense** and **Pronoun** missed.
-    ///     0, [Form, Tense, Voice]           No rows right · **Form**, **Tense** and **Voice** missed.
-    ///     6, [Number]                       Six rows right · **Number** missed.
+    ///     1   1 mistake
+    ///     3   3 mistakes
     ///
-    /// Used by: QuizModel.answerSheet; QuizCopyTests.
-    static func rowsMissed(rightCount: Int, missedLabels: [String]) -> [AnswerSheetNotePart] {
-        guard let lastMissed = missedLabels.last else {
-            preconditionFailure("a card with no row missed has no line naming the rows missed")
-        }
-        let rowsRight: String
-        // A wrong card has at most six of its seven rows right: its doer asked by gender, person and number.
-        switch rightCount {
-        case 0: rowsRight = "No rows right"
-        case 1: rowsRight = "One row right"
-        case 2: rowsRight = "Two rows right"
-        case 3: rowsRight = "Three rows right"
-        case 4: rowsRight = "Four rows right"
-        case 5: rowsRight = "Five rows right"
-        case 6: rowsRight = "Six rows right"
-        default: preconditionFailure("a parse card has seven rows at most, so a wrong one has at most six right, not \(rightCount)")
+    /// Used by: QuizModel.mistakeCount(in:); QuizCopyTests.
+    static func mistakeCount(_ count: Int) -> String {
+        precondition(count > 0, "a card with no row wrong has no mistakes to count")
+        return count == 1 ? "1 mistake" : "\(count) mistakes"
+    }
+
+    // CHOICE: a row is wrong by a wrong pick as well as by a right chip left out, and
+    // the line reads the same for both.
+    /// The line the open sheet starts with on a parse card: the labels of the rows that
+    /// were wrong, in card order. Each label is its own part, so the sheet can set it
+    /// in semibold.
+    ///
+    ///     [Pronoun]                **Pronoun** incorrect.
+    ///     [Tense, Pronoun]         **Tense** and **Pronoun** incorrect.
+    ///     [Form, Tense, Voice]     **Form**, **Tense** and **Voice** incorrect.
+    ///
+    /// Used by: QuizModel.incorrectRows(in:doerRowName:); QuizCopyTests.
+    static func incorrectRows(_ labels: [String]) -> [AnswerSheetNotePart] {
+        guard let lastLabel = labels.last else {
+            preconditionFailure("a card with no row wrong has no line naming the wrong rows")
         }
         // Each label but the last is followed by ", ", and the one before the last by " and ".
-        var line: [AnswerSheetNotePart] = [.plain("\(rowsRight) · ")]
-        for (index, label) in missedLabels.dropLast().enumerated() {
-            line += [.axisName(label), .plain(index == missedLabels.count - 2 ? " and " : ", ")]
+        var line: [AnswerSheetNotePart] = []
+        for (index, label) in labels.dropLast().enumerated() {
+            line += [.axisName(label), .plain(index == labels.count - 2 ? " and " : ", ")]
         }
-        return line + [.axisName(lastMissed), .plain(" missed.")]
+        return line + [.axisName(lastLabel), .plain(" incorrect.")]
     }
 
     /// The tab on a short sheet's top edge after a wrong answer, any kind of question,
@@ -190,11 +188,10 @@ enum QuizCopy {
     /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
     static let verbLabel = "Verb"
 
-    /// The name of the line under the sheet's word that names its root's Form I verb:
-    /// the glossary's name for Form I.
+    /// The name over the verb's meaning in the sheet's grid.
     ///
     /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
-    static var formIVerbLabel: String { VerbForm.i.name }
+    static let meaningLabel = "Meaning"
 
     /// The sheet's word's verb, and its form when it has one.
     ///
@@ -204,16 +201,6 @@ enum QuizCopy {
     static func verbLine(citation: String, formName: String?) -> String {
         guard let formName else { return citation }
         return "\(citation) · \(formName)"
-    }
-
-    /// The root's Form I verb, and its meaning in quotation marks, as the card under
-    /// the question sets a meaning.
-    ///
-    ///     قَدُمَ يَقْدُمُ, to be old / ancient   →   قَدُمَ يَقْدُمُ · “to be old / ancient”
-    ///
-    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
-    static func formIVerbLine(citation: String, meaning: String) -> String {
-        "\(citation) · \(meaning.quotedAsMeaning)"
     }
 
     /// The note naming a Form I verb's bāb, by a verb that has its vowels.

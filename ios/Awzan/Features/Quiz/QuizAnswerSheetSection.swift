@@ -31,6 +31,7 @@ struct QuizAnswerSheetSection: View {
             verdict: sheet.verdict,
             verdictWord: sheet.verdictWord,
             verdictNote: sheet.verdictNote,
+            incorrectRows: sheet.incorrectRows,
             seeWhy: sheet.seeWhy,
             fullTable: sheet.fullTable.map { chart in
                 AnswerSheetButton(QuizCopy.fullTable) { openFullTable(chart) }

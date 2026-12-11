@@ -69,7 +69,7 @@ struct AnswerSheetTests {
     private func bareSheet(_ verdict: VerdictMark, fullTable: AnswerSheetButton? = nil) throws -> RenderedView {
         try RenderedView(
             AnswerSheet(
-                verdict: verdict, verdictWord: "", verdictNote: nil, fullTable: fullTable, diff: nil,
+                verdict: verdict, verdictWord: "", verdictNote: nil, incorrectRows: nil, fullTable: fullTable, diff: nil,
                 facts: Self.noFacts, tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
                 room: unmeasured
             )
@@ -87,7 +87,7 @@ struct AnswerSheetTests {
 
     private func tipPoints(_ tips: [AnswerSheetTip]) throws -> Double {
         try RenderedView(
-            AnswerSheetDetails(diff: nil, facts: Self.noFacts, tips: tips)
+            AnswerSheetDetails(diff: nil, incorrectRows: nil, facts: Self.noFacts, tips: tips)
                 .frame(width: 350)
         ).points(of: Midad.inkMuted)
     }
@@ -128,7 +128,7 @@ struct AnswerSheetTests {
         let facts = AnswerSheetFacts(word: "", sourceLines: [], grid: [AnswerSheetFact(label: nil, arabic: nil, english: "")],
                                      notes: [])
         func rulePoints(_ tips: [AnswerSheetTip]) throws -> Double {
-            try RenderedView(AnswerSheetDetails(diff: nil, facts: facts, tips: tips).frame(width: 350))
+            try RenderedView(AnswerSheetDetails(diff: nil, incorrectRows: nil, facts: facts, tips: tips).frame(width: 350))
                 .points(of: Midad.line)
         }
         let withoutTips = try rulePoints([])
@@ -147,7 +147,7 @@ struct AnswerSheetTests {
 
     private func sheet(_ verdict: VerdictMark, _ word: String) -> some View {
         AnswerSheet(
-            verdict: verdict, verdictWord: word, verdictNote: nil,
+            verdict: verdict, verdictWord: word, verdictNote: nil, incorrectRows: nil,
             fullTable: nil, diff: nil,
             facts: Self.sharibat,
             tips: [], continueButton: AnswerSheetButton("Continue") {}, height: tall, room: unmeasured
@@ -225,7 +225,7 @@ struct AnswerSheetTests {
         func drawn(_ height: AnswerSheetHeight, seeWhy: String?) throws -> RenderedView {
             try RenderedView(
                 AnswerSheet(
-                    verdict: .cross, verdictWord: "Not quite", verdictNote: nil, seeWhy: seeWhy, fullTable: nil,
+                    verdict: .cross, verdictWord: "Not quite", verdictNote: nil, incorrectRows: nil, seeWhy: seeWhy, fullTable: nil,
                     diff: nil, facts: Self.sharibat, tips: [], continueButton: AnswerSheetButton("") {},
                     height: height, room: unmeasured
                 )
@@ -245,7 +245,7 @@ struct AnswerSheetTests {
     private func drawnSheet(_ height: AnswerSheetHeight, facts: AnswerSheetFacts) throws -> RenderedView {
         try RenderedView(
             AnswerSheet(
-                verdict: .cross, verdictWord: "Not quite", verdictNote: nil, fullTable: nil,
+                verdict: .cross, verdictWord: "Not quite", verdictNote: nil, incorrectRows: nil, fullTable: nil,
                 diff: nil, facts: facts, tips: [], continueButton: AnswerSheetButton("") {},
                 height: height, room: unmeasured
             )
@@ -284,7 +284,7 @@ struct AnswerSheetTests {
                           count: 8)
         let drawn = try RenderedView(
             AnswerSheet(
-                verdict: .tick, verdictWord: "Correct", verdictNote: nil, fullTable: nil, diff: nil,
+                verdict: .tick, verdictWord: "Correct", verdictNote: nil, incorrectRows: nil, fullTable: nil, diff: nil,
                 facts: AnswerSheetFacts(word: "تَنْصُرُ", sourceLines: [AnswerSheetSourceLine("Verb", .text("نَصَرَ يَنْصُرُ · Form I"))],
                                         grid: [], notes: notes),
                 tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
@@ -303,7 +303,7 @@ struct AnswerSheetTests {
             AnswerSheetDetails(
                 diff: AnswerDiff(typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ",
                                  expectedLabel: "Correct", marking: [3], note: nil),
-                facts: Self.sharibat, tips: []
+                incorrectRows: nil, facts: Self.sharibat, tips: []
             )
             .frame(width: 350)
         )

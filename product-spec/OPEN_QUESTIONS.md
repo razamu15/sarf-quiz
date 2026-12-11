@@ -188,7 +188,7 @@ Each was **built** with the default shown, and each is a product call, not a bug
 
 **Q-25 · The first-question callouts: five small calls.**
 (a) *Step 3 after a right answer.* The brief had a step 3 for a miss only. A right-answer step was written (*The sheet sums it up*) so a student who is right first time still finishes the guide. **Assumes:** keep it. *If dropped,* a right first answer ends the guide at Continue.
-(b) *What step 3 points at.* The *Why?* button and the sheet's *Drag up to see why* line sit inside design-system components with no anchors, so the step points at the whole first missed row, or the whole sheet. **Assumes:** that. *Anchors inside the components* would let it point at the button and the line.
+(b) *What steps 3 and 4 point at.* The *Why?* button and the sheet's *See why* tab sit inside design-system components with no anchors, so a step points at the whole first missed row, or the whole sheet. **Assumes:** that. *Anchors inside the components* would let it point at the button and the line.
 (c) *The keyboard waits* on *Write the word* while steps 1 and 2 show, so the card has room; it rises when they clear. **Assumes:** waits. *Alternative:* it rises at once.
 (d) *Same setup again* shows callouts if the quiz type was never seen. **Assumes:** yes; History's question screen has none because it is not the Quiz screen.
 (e) *The dim on Night* is faint against the near-black page; the gold outline still marks the target. **Assumes:** one dim (black at 50%), as no scrim token exists. *Alternative:* a stronger Night dim through a new token.

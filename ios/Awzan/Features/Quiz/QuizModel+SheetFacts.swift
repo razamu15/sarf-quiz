@@ -1,15 +1,15 @@
-// How a question's feedback is laid out on the answer sheet: the root and verbs under the word, the bāb as a note, the rest in the grid.
+// How a question's feedback is laid out on the answer sheet: the root and the verb under the word, the bāb as a note, the rest in the grid.
 
 import SarfQuiz
 
 extension QuizModel {
     /// The sheet's facts for a question's feedback. Each kind of fact has its place: the
-    /// root, the word's verb with its form, and the root's Form I verb go in the lines
-    /// under the word; the bāb becomes a note; the rest go in the grid, in the parse
-    /// card's row order, each under its row's name, then any fact no row asks.
+    /// root and the word's verb with its form go in the lines under the word; the bāb
+    /// becomes a note; the rest go in the grid, in the parse card's row order, each
+    /// under its row's name, then the meaning under its own, then a derived noun's kind.
     ///
-    ///     يُقَدِّمَانِ, facts root · form II · Form I verb · tense · voice · iʿrāb · doer
-    ///       sourceLines   Root ق د م · Verb قَدَّمَ يُقَدِّمُ · Form II · Form I قَدُمَ يَقْدُمُ · “to be old / ancient”
+    ///     يُقَدِّمَانِ, facts root · form II · tense · voice · iʿrāb · doer
+    ///       sourceLines   Root ق د م · Verb قَدَّمَ يُقَدِّمُ · Form II
     ///       grid          Tense مُضَارِع · Iʿrāb مَرْفُوع · Voice مَعْرُوف · Pronoun هُمَا
     ///       notes         the feedback's own notes
     ///     تَنْصُرُ, saved before roots were shown     no Root line
@@ -18,13 +18,12 @@ extension QuizModel {
     static func answerSheetFacts(of feedback: Feedback, doerRowName: DoerRowName) -> AnswerSheetFacts {
         var rootLetters: [String]?
         var formName: String?
-        var formIVerb: (citation: String, meaning: String)?
         var tense: AnswerSheetFact?
         var irabState: AnswerSheetFact?
         var voice: AnswerSheetFact?
         var doer: AnswerSheetFact?
-        // A meaning or a derived noun's kind: no parse row asks it, so it has no name.
-        var unnamed: [AnswerSheetFact] = []
+        // The meaning, then a derived noun's kind: no parse row asks either.
+        var afterTheRows: [AnswerSheetFact] = []
         var babNotes: [String] = []
         for fact in feedback.facts {
             switch fact.kind {
@@ -33,11 +32,6 @@ extension QuizModel {
                 rootLetters = letters.map(String.init)
             case .form:
                 formName = fact.english
-            case .formIVerb:
-                guard let citation = fact.arabic, let meaning = fact.english else {
-                    preconditionFailure("a Form I verb fact names its verb and its meaning")
-                }
-                formIVerb = (citation, meaning)
             case .bab:
                 guard let babVerb = fact.arabic, let vowels = fact.english else {
                     preconditionFailure("a bāb fact names its verb and its vowels")
@@ -55,8 +49,12 @@ extension QuizModel {
             case .doer:
                 doer = AnswerSheetFact(label: ParseAxis.doer.label(doerRowName: doerRowName),
                                        arabic: fact.arabic, english: fact.english)
-            case .meaning, .derivedNounType:
-                unnamed.append(AnswerSheetFact(label: nil, arabic: fact.arabic, english: fact.english))
+            case .meaning:
+                afterTheRows.append(AnswerSheetFact(label: QuizCopy.meaningLabel,
+                                                    arabic: fact.arabic, english: fact.english))
+            case .derivedNounType:
+                // FUTURE FIX, a name for a derived noun's kind: no card names it, so its cell has none.
+                afterTheRows.append(AnswerSheetFact(label: nil, arabic: fact.arabic, english: fact.english))
             }
         }
 
@@ -67,15 +65,10 @@ extension QuizModel {
         }
         sourceLines.append(AnswerSheetSourceLine(
             QuizCopy.verbLabel, .text(QuizCopy.verbLine(citation: feedback.citation, formName: formName))))
-        if let formIVerb {
-            sourceLines.append(AnswerSheetSourceLine(
-                QuizCopy.formIVerbLabel,
-                .text(QuizCopy.formIVerbLine(citation: formIVerb.citation, meaning: formIVerb.meaning))))
-        }
         return AnswerSheetFacts(
             word: feedback.word,
             sourceLines: sourceLines,
-            grid: [tense, irabState, voice, doer].compactMap { $0 } + unnamed,
+            grid: [tense, irabState, voice, doer].compactMap { $0 } + afterTheRows,
             notes: babNotes + feedback.notes)
     }
 }

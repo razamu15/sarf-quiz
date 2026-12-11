@@ -67,7 +67,7 @@
 | Welcome, step 3 column heads | You picked · It is (the quiz's `QuizCopy.whyYouPicked` / `whyItIs`) |
 | Welcome, button | Start |
 | Break down, step 3, right | The card sums it up · Tap Full table to see the word in its chart. |
-| Break down, step 3, missed, no Why? buttons | The card names what you missed · Each missed row has a tip inside. |
+| Break down, step 3, missed, no Why? buttons | The card counts your mistakes · Each missed row has a tip inside. |
 | Break down, step 3, missed, Why? buttons | unchanged: Tap Why? to see the mistake · It puts what you picked beside what it is. |
 | Write the word, step 3, right | The card sums it up · Tap Full table to see the word in its chart. |
 | Write the word, step 3, missed | See where it went wrong · The card marks the letters that differ. |
@@ -131,3 +131,13 @@ Screenshots in `docs/max/cards/ut3-welcome-shots/`: `welcome-light.png`, `welcom
 5. **"Pick its tense, iʿrāb and pronoun."** says pronoun even when the doer row is set to Subject. Should the line read the doer row's name?
 6. **Mazīd fīhi now differs from the JS drill** (maʿrūf only there). Recorded as an ACCEPTED TRADE-OFF in `DrillPresetPlanParityTests`; `web-prototype/` was not touched.
 7. **Outside my files, for the other agent or a later unit:** `QuizCopy.whyYouPicked` / `whyItIs` doc comments in `QuizWording.swift` say `Used by: QuizWhySection` and should add the welcome's steps. `QuizComponentsBench` and `QuizModel+Sheet` still say "Drag up to see why"; that line is the other agent's.
+
+## After the owner's review (2026-12-11)
+
+- Step 3 reads **Learn from every mistake**, with *Compare words side by side to see exactly what’s wrong.* under it.
+- The tip under the columns is its rule alone; the Arabic example is gone from the welcome.
+- Start is pinned to the foot of the screen (the side-by-side had pushed it below the fold).
+- The step 3 callout for a miss with the Why? buttons off reads *The card counts your mistakes*, since the closed
+  card now counts and does not name.
+- Kept as built: Start's label when reopened from More, the tinted tip box, the step 4 words.
+

@@ -6,9 +6,9 @@ import SwiftUI
 /// bottom.
 ///
 ///     ✕ Not quite                              [▦ Full table]
-///     Four rows right · **Pronoun**
-///     missed.
+///     1 mistake
 ///     (a typed answer's diff, on a miss)
+///     **Pronoun** incorrect.
 ///     تَنْصُرُ
 ///     Root      ن ص ر
 ///     Verb      نَصَرَ يَنْصُرُ · Form I
@@ -23,7 +23,7 @@ import SwiftUI
 /// The verdict is a mark, a word and a colour together. Every Arabic run in the
 /// facts, notes and tips is isolated.
 ///
-/// It stands at one of two heights. Short, it shows the verdict, the note, Full table
+/// It stands at one of two heights. Short, it shows the verdict, its note, Full table
 /// and Continue, and, when it is given one after a miss, a See why tab on its top edge
 /// that opens it; a short sheet whose every block fits its short room shows them all and
 /// has no handle and no tab. Tall, it shows every block; with less tall room than it needs, the
@@ -62,7 +62,8 @@ import SwiftUI
 public struct AnswerSheet: View {
     private let verdict: VerdictMark
     private let verdictWord: String
-    private let verdictNote: [AnswerSheetNotePart]?
+    private let verdictNote: String?
+    private let incorrectRows: [AnswerSheetNotePart]?
     private let seeWhy: String?
     private let fullTable: AnswerSheetButton?
     private let diff: AnswerDiff?
@@ -96,8 +97,10 @@ public struct AnswerSheet: View {
     /// - Parameters:
     ///   - verdict: ✓ for a right answer, ✕ for a wrong one. Its colour is the verdict's.
     ///   - verdictWord: `Correct` or `Not quite`.
-    ///   - verdictNote: the line under the verdict, such as which parse rows were missed,
-    ///     in parts so each axis name can be set in semibold; nil for none.
+    ///   - verdictNote: the line under the verdict, such as how many parse rows were
+    ///     wrong; nil for none.
+    ///   - incorrectRows: the line the open sheet starts with, naming the parse rows that
+    ///     were wrong, in parts so each axis name can be set in semibold; nil for none.
     ///   - seeWhy: the words of the tab on the sheet's top edge while it is short with
     ///     more to show, which opens it as its handle does; nil draws no tab. Left out,
     ///     it is nil.
@@ -116,7 +119,8 @@ public struct AnswerSheet: View {
     public init(
         verdict: VerdictMark,
         verdictWord: String,
-        verdictNote: [AnswerSheetNotePart]?,
+        verdictNote: String?,
+        incorrectRows: [AnswerSheetNotePart]?,
         // CHOICE: the tab defaults to none, as Quit does, so the sheets drawn outside a
         // quiz have none.
         seeWhy: String? = nil,
@@ -134,6 +138,7 @@ public struct AnswerSheet: View {
         self.verdict = verdict
         self.verdictWord = verdictWord
         self.verdictNote = verdictNote
+        self.incorrectRows = incorrectRows
         self.seeWhy = seeWhy
         self.fullTable = fullTable
         self.diff = diff
@@ -332,11 +337,11 @@ public struct AnswerSheet: View {
             .accessibilityHidden(!standsTall)
     }
 
-    /// A typed miss's diff, the facts and the tips.
+    /// A typed miss's diff, the line naming the wrong rows, the facts and the tips.
     ///
     /// Used by: blocks, through scrolling; measured.
     private var details: some View {
-        AnswerSheetDetails(diff: diff, facts: facts, tips: tips)
+        AnswerSheetDetails(diff: diff, incorrectRows: incorrectRows, facts: facts, tips: tips)
     }
 
     /// Continue under the thumb, with Quit to its left while a quiz is running.

@@ -14,13 +14,13 @@ extension AnswerSheet {
         readings.isEmpty ? nil : readings.joined(separator: " · ")
     }
 
-    /// The note as one paragraph: its words plain, each axis name in semibold. The
-    /// head sets its type style and ink.
+    /// The line naming the wrong rows as one paragraph: its words plain, each axis name
+    /// in semibold. The caller sets its type style and ink.
     ///
-    ///     [.plain("Three rows right · "), .axisName("Form"), .plain(" and "), .axisName("Tense"), .plain(" missed.")]
-    ///         →  Three rows right · **Form** and **Tense** missed.
+    ///     [.axisName("Form"), .plain(" and "), .axisName("Tense"), .plain(" incorrect.")]
+    ///         →  **Form** and **Tense** incorrect.
     ///
-    /// Used by: the head, and AnswerSheetTests.
+    /// Used by: AnswerSheetDetails, History's verdict, and AnswerSheetTests.
     static func noteText(_ parts: [AnswerSheetNotePart]) -> Text {
         parts.reduce(Text(verbatim: "")) { note, part in
             switch part {

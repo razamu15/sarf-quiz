@@ -121,7 +121,6 @@ In `docs/max/cards/ut3-sheet-shots/`, all gallery pages (`AnswerSheetBench`) tak
 | `answer-sheet-short-miss.png` | Short card after a miss, docked in a scroll view's bottom inset as the quiz docks it: the tab sits half above the edge, over the content, not cut off. The note is back in the head. |
 | `answer-sheet-form-ii.png` | يُقَدِّمَانِ tall: Root ق د م, Verb قَدَّمَ يُقَدِّمُ · Form II, Form I قَدُمَ يَقْدُمُ · “to be old / ancient”, the grid of four. |
 | `answer-sheet-form-i.png` | تَنْصُرُ: Root and Verb, no Form I line; the bāb as a note. |
-| `answer-sheet-no-form-i.png` | يَشْتَرِكُونَ (شرك, Form VIII): Root and Verb only. |
 | `answer-sheet-right.png` | مُسْتَمِدّ right: green tick, Form X with its Form I, the derived kind in an unlabelled cell. |
 | `answer-sheet-write-miss.png` | يَظْهَرَ written for يَظْهَرُ: the diff, then Root and Verb, the meaning in an unlabelled cell. |
 | `answer-sheet-night.png` | The Form II card in Night (the page sets the scheme; the simulator ignores `dark`). |
@@ -163,3 +162,15 @@ float. The tall pages were cut off at the bottom; they now take the sheet's own 
 6. **Shared sheet chrome changed**: `SheetGrabBar`/`SheetSurface` gained `handleSkippedByVoiceOver`. Not on the
    not-yours list; the Full table peek also uses them (it does not use the new case).
 7. **Drafts to word**: See why, Root, Verb, the Form I line's quoted meaning.
+
+## After the owner's review (2026-12-11)
+
+- **The Form I row is gone.** The owner took it out for mazīd words. The `formIVerb` fact kind, its builder, its
+  wording and the gallery's "root with no Form I" page are removed, with the `FUTURE FIX, a root with no Form I`
+  comment: nothing reads a Form I verb any more. Decision 4 above is closed by this.
+- **The note.** Closed, the card counts the mistakes (*2 mistakes*). Open, the details start with the wrong rows
+  named (***Voice** and **Pronoun** incorrect.*). History's verdict keeps one line, the named rows.
+- **Meaning.** A meaning's cell in the grid is named *Meaning*. A derived noun's kind still has no name
+  (`FUTURE FIX, a name for a derived noun's kind`).
+- Kept as built: the tab on the top edge, *See why*, the grid and its order, the red on the verdict only.
+

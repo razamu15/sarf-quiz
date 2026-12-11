@@ -221,8 +221,8 @@ struct QuizModelTests {
             #expect(shownRows.map(\.isCorrect) == [false] + Array(repeating: true, count: rows.count - 1))
             #expect(shownRows.first?.verdict == .cross)
             #expect(model.firstMissedAxis == firstRow.axis)
-            #expect(sheet.verdictNote == QuizCopy.rowsMissed(rightCount: rows.count - 1,
-                                                              missedLabels: [firstRow.axis.label(doerRowName: .pronoun)]))
+            #expect(sheet.verdictNote == "1 mistake")
+            #expect(sheet.incorrectRows == QuizCopy.incorrectRows([firstRow.axis.label(doerRowName: .pronoun)]))
             // The first wrong chip was picked alone: it is wrong and the right one missed.
             let firstChips = try #require(shownRows.first?.chips)
             #expect(firstChips.filter { $0.state == .wrong }.count == 1)

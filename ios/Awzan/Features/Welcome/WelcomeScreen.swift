@@ -9,7 +9,7 @@ import SwiftUI
 ///
 ///     Abwab
 ///     The easiest way to learn ṣarf
-///     ① Read an Arabic verb · ② Break it down · ③ Learn from each miss
+///     ① Read an Arabic verb · ② Break it down · ③ Learn from every mistake
 ///     [ Start ]
 ///
 /// Used by: RootView, over every tab while the app model's welcome is up.

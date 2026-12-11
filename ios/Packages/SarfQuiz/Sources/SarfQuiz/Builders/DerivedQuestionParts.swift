@@ -30,8 +30,7 @@ struct DerivedQuestionParts {
     /// The noun's English, once, or none when it has no reading; never "".
     let readings: [String]
 
-    /// The sheet's facts about the verb: its root, its form, and its root's Form I verb
-    /// when the form is another and the lexicon has one.
+    /// The sheet's facts about the verb: its root and its form.
     let rootAndFormFacts: [FeedbackFact]
 
     init(verb: RootInForm, derivedNounType: DerivedNounType, in pool: WordPool) {
@@ -46,6 +45,6 @@ struct DerivedQuestionParts {
         self.citation = citation
         readings = MeaningService.derivedNounMeaning(verb.root, form: verb.form, type: derivedNounType)
             .map { [$0] } ?? []
-        rootAndFormFacts = SarfQuiz.rootAndFormFacts(of: verb.root, in: verb.form, conjugation: pool.conjugation)
+        rootAndFormFacts = SarfQuiz.rootAndFormFacts(of: verb.root, in: verb.form)
     }
 }

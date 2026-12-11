@@ -1,7 +1,7 @@
 // The words the welcome screen writes, kept apart from the view so they can be tested without drawing anything.
 
 /// The welcome screen's own words. Its title is the app's tagline, its example's
-/// labels the glossary's, its column heads the Why? card's, and its tip the quiz's own.
+/// labels the glossary's, its column heads the Why? card's, and its tip a quiz tip's rule.
 ///
 /// Used by: the welcome screen and its steps, More's How it works row; WelcomeWordingTests.
 enum WelcomeWording {
@@ -10,8 +10,8 @@ enum WelcomeWording {
     static let readAVerb = "Read an Arabic verb"
     static let breakItDown = "Break it down"
     static let breakItDownLine = "Pick its tense, iʿrāb and pronoun."
-    static let learnFromEachMiss = "Learn from each miss"
-    static let learnFromEachMissLine = "Your pick sits beside the right answer."
+    static let learnFromEveryMistake = "Learn from every mistake"
+    static let learnFromEveryMistakeLine = "Compare words side by side to see exactly what’s wrong."
 
     /// The one button, which goes to Home.
     static let start = "Start"

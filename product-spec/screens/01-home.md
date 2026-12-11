@@ -32,7 +32,7 @@ There is no streak, week count, accuracy or Weakest question on Home any more. T
 ## The three drills
 
 The switch on the Quick practice card picks one of three drills. Home drills are **always quiz type "Break down the word"** (D-14, renamed by D-79 and D-82) — writing and derived nouns are a deliberate choice in Practice.
-All three are one `Plan` with `tenses: [māḍī, muḍāriʿ]`, `voices: [maʿrūf]`, `moods: [marfūʿ]`.
+All three are one `Plan` with `tenses: [māḍī, muḍāriʿ]` and `moods: [marfūʿ]`. Sound verbs and Weak verbs deal `voices: [maʿrūf]`; **Mazīd fīhi deals both voices**, so its cards have a Voice row (D-94).
 
 | Drill | Switch, drawn · spoken | Verb types | Forms |
 |---|---|---|---|

@@ -5,13 +5,13 @@ import SarfQuiz
 
 /// The welcome screen's example, ready to draw: the word, its three facts by the
 /// parse card's own chip labels, the Iʿrāb row's wrong pick beside its right state as
-/// the Why? card sets them, and that row's tip as the answer sheet shows it.
+/// the Why? card sets them, and the rule of that row's tip.
 ///
 ///     word       يَكْتُبُونَ
 ///     facts      present · marfūʿ · they (m, 3+)
 ///     picked     manṣūb مَنْصُوب   يَكْتُبُوا
 ///     right      marfūʿ مَرْفُوع    يَكْتُبُونَ
-///     tip        The nūn at the end means marfūʿ. …   يَكْتُبُونَ · لَنْ يَكْتُبُوا
+///     tip        The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.
 ///
 /// Used by: WelcomeModel (makes it), the welcome screen's steps; WelcomeModelTests.
 struct WelcomeExample: Equatable {
@@ -27,7 +27,7 @@ struct WelcomeExample: Equatable {
     /// The word the pick would have made beside the example's word; nil when either
     /// can't be made, and then the columns hold their labels alone.
     let words: WhyCardWordPair?
-    /// The Iʿrāb row's tip for the pick, as the answer sheet draws it.
+    /// The Iʿrāb row's tip for the pick: its rule, without its Arabic example.
     let tip: TipLine
 
     /// The example drawn from a word of the SarfQuiz glossary.
@@ -43,6 +43,7 @@ struct WelcomeExample: Equatable {
             pickedLabel: QuizModel.chipLabel(.irabState(example.irabStatePicked)),
             rightLabel: QuizModel.chipLabel(.irabState(example.irabState)),
             words: root.flatMap { example.pickedWordPair(root: $0, conjugation: conjugation) }.map(WhyCardWordPair.init),
-            tip: QuizCopy.tipLine(example.irabTip))
+            // CHOICE: the rule alone. The two columns above it already show the words.
+            tip: TipLine(rule: QuizCopy.tipLine(example.irabTip).rule, arabicExample: nil))
     }
 }

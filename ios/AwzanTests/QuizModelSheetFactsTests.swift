@@ -12,10 +12,10 @@ struct QuizModelSheetFactsTests {
         Feedback(readings: [], word: word, citation: citation, facts: facts, notes: notes)
     }
 
-    /// تَنْصُرُ, Form I: the root's tiles and the verb with its form under the word, no
-    /// Form I line, the bāb as the first note, and the grid in the parse card's row
-    /// order, each under its row's name.
-    @Test func aFormIWordHasItsRootAndVerbAndNoFormILine() {
+    /// تَنْصُرُ, Form I: the root's tiles and the verb with its form under the word, the
+    /// bāb as the first note, and the grid in the parse card's row order, each under its
+    /// row's name.
+    @Test func aFormIWordHasItsRootAndVerb() {
         let facts = QuizModel.answerSheetFacts(of: feedback(
             facts: [.root("نصر"), .formI, .present, .maruf, .marfu, .she, .fathaDamma],
             notes: ["One written form, several readings: doer."]), doerRowName: .pronoun)
@@ -32,33 +32,18 @@ struct QuizModelSheetFactsTests {
                                 "One written form, several readings: doer."])
     }
 
-    /// يُقَدِّمَانِ, Form II: a third line names the root's Form I verb, its meaning quoted.
-    @Test func aFormIIWordWhoseRootHasAFormIHasAFormILine() {
+    /// يُقَدِّمَانِ, Form II: the root's tiles and the verb with its form, as a Form I word.
+    @Test func aFormIIWordHasItsRootAndVerb() {
         let facts = QuizModel.answerSheetFacts(of: feedback(
             word: "يُقَدِّمَانِ", citation: "قَدَّمَ يُقَدِّمُ",
-            facts: [.root("قدم"), .formII, .formIVerb("قَدُمَ يَقْدُمُ", "to be old / ancient"), .present, .maruf, .marfu,
-                    .they2m]), doerRowName: .pronoun)
+            facts: [.root("قدم"), .formII, .present, .maruf, .marfu, .they2m]), doerRowName: .pronoun)
         #expect(facts.sourceLines == [
             AnswerSheetSourceLine("Root", .rootLetters(["ق", "د", "م"])),
             AnswerSheetSourceLine("Verb", .text("قَدَّمَ يُقَدِّمُ · Form II")),
-            AnswerSheetSourceLine("Form I", .text("قَدُمَ يَقْدُمُ · “to be old / ancient”")),
         ])
     }
 
-    /// يَشْتَرِكُونَ, Form VIII of شرك, which has no Form I in the lexicon: no Form I line,
-    /// and no sentence in its place.
-    @Test func aWordWhoseRootHasNoFormIHasNoFormILine() {
-        let facts = QuizModel.answerSheetFacts(of: feedback(
-            word: "يَشْتَرِكُ", citation: "اِشْتَرَكَ يَشْتَرِكُ",
-            facts: [.root("شرك"), .formVIII, .present, .maruf, .marfu, .he]), doerRowName: .pronoun)
-        #expect(facts.sourceLines == [
-            AnswerSheetSourceLine("Root", .rootLetters(["ش", "ر", "ك"])),
-            AnswerSheetSourceLine("Verb", .text("اِشْتَرَكَ يَشْتَرِكُ · Form VIII")),
-        ])
-        #expect(facts.notes.isEmpty)
-    }
-
-    /// An answer saved before the root and the Form I verb were made has neither line.
+    /// An answer saved before the root was shown has no Root line.
     @Test func anAnswerSavedBeforeRootsWereShownHasNoRootLine() {
         let facts = QuizModel.answerSheetFacts(of: feedback(facts: [.formI, .present, .maruf, .marfu, .she]),
                                                doerRowName: .pronoun)
@@ -71,10 +56,10 @@ struct QuizModelSheetFactsTests {
         #expect(facts.grid == [AnswerSheetFact(label: "Subject", arabic: "هِيَ", english: "she")])
     }
 
-    /// A meaning answers no parse row, so it has no name, and keeps its Arabic absent.
-    @Test func aMeaningHasNoNameAndNoArabic() {
+    /// A meaning is named Meaning, and keeps its Arabic absent.
+    @Test func aMeaningIsNamedAndHasNoArabic() {
         let facts = QuizModel.answerSheetFacts(of: feedback(facts: [.formI, .meaning("to help")]), doerRowName: .pronoun)
-        #expect(facts.grid == [AnswerSheetFact(label: nil, arabic: nil, english: "to help")])
+        #expect(facts.grid == [AnswerSheetFact(label: "Meaning", arabic: nil, english: "to help")])
         #expect(facts.notes.isEmpty)
     }
 

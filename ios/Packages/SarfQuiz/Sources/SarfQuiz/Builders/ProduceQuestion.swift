@@ -50,7 +50,7 @@ func produceQuestion(about drawn: DrawnWord, in pool: WordPool) -> Question {
             readings: MeaningService.verbMeaning(spec, slot: drawn.slot).map { [$0] } ?? [],
             word: drawn.word,
             citation: citation,
-            facts: rootAndFormFacts(of: spec.root, in: spec.form, conjugation: pool.conjugation)
+            facts: rootAndFormFacts(of: spec.root, in: spec.form)
                 + [FeedbackFact(verbMeaning: gloss)],
             notes: []))
 }

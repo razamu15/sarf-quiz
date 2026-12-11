@@ -11,7 +11,6 @@ struct FeedbackFactTests {
     @Test func theKindsKeepTheirSavedNames() {
         #expect(FeedbackFactKind.root.rawValue == "root")
         #expect(FeedbackFactKind.form.rawValue == "form")
-        #expect(FeedbackFactKind.formIVerb.rawValue == "formIVerb")
         #expect(FeedbackFactKind.tense.rawValue == "tense")
         #expect(FeedbackFactKind.voice.rawValue == "voice")
         #expect(FeedbackFactKind.irabState.rawValue == "irabState")
@@ -33,7 +32,6 @@ struct FeedbackFactTests {
     /// Each maker says what the parse card's chip says.
     @Test func eachMakerSaysWhatItsChipSays() {
         #expect(FeedbackFact(form: .ii) == .formII)
-        #expect(FeedbackFact(formIVerb: "كَتَبَ يَكْتُبُ", meaning: "to write") == .formIVerb("كَتَبَ يَكْتُبُ", "to write"))
         #expect(FeedbackFact(tense: .mudari) == .present)
         #expect(FeedbackFact(tense: .madi) == .past)
         #expect(FeedbackFact(tense: .amr) == .command)
@@ -49,9 +47,9 @@ struct FeedbackFactTests {
         #expect(FeedbackFact(derivedNounType: .masdar) == .masdar)
     }
 
-    /// An answer saved before the root and Form I facts were made still reads, and has
-    /// neither: these are the bytes such an answer's feedback was saved as.
-    @Test func feedbackSavedBeforeTheRootAndFormIFactsStillReads() throws {
+    /// An answer saved before the root fact was made still reads, and has
+    /// none: these are the bytes such an answer's feedback was saved as.
+    @Test func feedbackSavedBeforeTheRootFactStillReads() throws {
         let saved = Data("""
             {"readings":["they two (m) present / will present"],"word":"يُقَدِّمَانِ",\
             "citation":"قَدَّمَ يُقَدِّمُ","notes":["Form II (tafʿīl) takes no bāb."],\
@@ -63,6 +61,6 @@ struct FeedbackFactTests {
             """.utf8)
         let feedback = try JSONDecoder().decode(Feedback.self, from: saved)
         #expect(feedback.facts == [.formII, .present, .maruf, .marfu, .doer("هُمَا", "they two (m)")])
-        #expect(!feedback.facts.contains { $0.kind == .root || $0.kind == .formIVerb })
+        #expect(!feedback.facts.contains { $0.kind == .root })
     }
 }

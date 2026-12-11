@@ -42,6 +42,8 @@ struct HistoryQuestionContent: View {
                                expected: miss.expected, expectedLabel: QuizCopy.expectedLabel,
                                marking: miss.differingClusters, note: miss.note)
                 },
+                // The verdict above already names the wrong rows.
+                incorrectRows: nil,
                 facts: model.facts,
                 tips: model.tips)
         }

@@ -60,7 +60,7 @@ func parseQuestion(asking live: [ParseAxisRule], about drawn: DrawnWord, in pool
 /// Used by: parseQuestion(asking:about:in:using:).
 private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> Feedback {
     let spec = drawn.conjugationSpec
-    var facts = rootAndFormFacts(of: spec.root, in: spec.form, conjugation: pool.conjugation)
+    var facts = rootAndFormFacts(of: spec.root, in: spec.form)
     facts.append(FeedbackFact(tense: spec.tense))
     switch spec.tense {
     case .madi, .mudari: facts.append(FeedbackFact(voice: spec.voice))

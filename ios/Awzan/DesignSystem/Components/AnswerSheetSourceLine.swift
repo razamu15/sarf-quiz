@@ -1,11 +1,10 @@
-// One labelled line under the answer sheet's word: its root, its verb, or its root's Form I verb.
+// One labelled line under the answer sheet's word: its root or its verb.
 
 /// One labelled line of where the sheet's word comes from, as the caller words it: a
 /// name, and a value that is the root's letters or a sentence with Arabic in it.
 ///
 ///     Root      ق د م
 ///     Verb      قَدَّمَ يُقَدِّمُ · Form II
-///     Form I    قَدُمَ يَقْدُمُ · “to be old / ancient”
 ///
 /// Used by: AnswerSheetFacts, which holds them; AnswerSheetSourceList, which draws them;
 /// QuizModel.answerSheetFacts(of:doerRowName:), which makes them; AnswerSheetTests.

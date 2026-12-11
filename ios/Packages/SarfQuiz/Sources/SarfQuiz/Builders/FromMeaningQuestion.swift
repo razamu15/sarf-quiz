@@ -75,7 +75,7 @@ func fromMeaningQuestion(about drawn: DrawnWord, in pool: WordPool,
     }
     // CHOICE: the tense, voice, mood and pronoun are the glossary's own, so
     // maʿlūm reads مَعْرُوف, as every chip does.
-    var facts = rootAndFormFacts(of: spec.root, in: spec.form, conjugation: pool.conjugation)
+    var facts = rootAndFormFacts(of: spec.root, in: spec.form)
     facts += [FeedbackFact(tense: spec.tense), FeedbackFact(voice: spec.voice)]
     if let mood = spec.mood {
         facts.append(FeedbackFact(irabState: IrabState(mood)))

@@ -1,4 +1,4 @@
-// A saved question's verdict, as the answer sheet's head gave it: ✓ or ✕, the rows missed, and Full table.
+// A saved question's verdict, as the answer sheet gave it: ✓ or ✕, the rows that were wrong, and Full table.
 
 import SwiftUI
 
@@ -7,12 +7,12 @@ import SwiftUI
 // styles inline. FUTURE FIX, one sheet head: a public head in the design system,
 // read by the sheet and by this.
 /// What the answer sheet said once the question was checked, inline: the verdict
-/// and its word in its colour; on a wrong parse card which rows were missed; and
+/// and its word in its colour; on a wrong parse card which rows were wrong; and
 /// Full table beside them when the word's chart can be drawn, or a line saying this
 /// version can't draw it.
 ///
 ///     ✕ Not quite                                          [▦ Full table]
-///     Four rows right · **Pronoun** missed.
+///     **Pronoun** incorrect.
 ///
 /// Used by: HistoryQuestionContent, under the answers.
 struct HistoryVerdictSection: View {

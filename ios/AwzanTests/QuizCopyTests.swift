@@ -19,25 +19,27 @@ struct QuizCopyTests {
         #expect(QuizCopy.droppedRowReason == "no word fits every row")
     }
 
-    // MARK: The rows missed
+    // MARK: The wrong rows
 
-    /// The rows right in words, then the rows missed, joined as a list is in English, each
-    /// row's name a part of its own so the sheet can set it in semibold.
+    /// The short sheet counts the wrong rows, one in the singular.
+    @Test func theMistakeCount() {
+        #expect(QuizCopy.mistakeCount(1) == "1 mistake")
+        #expect(QuizCopy.mistakeCount(2) == "2 mistakes")
+        #expect(QuizCopy.mistakeCount(7) == "7 mistakes")
+    }
+
+    /// The wrong rows, joined as a list is in English, each row's name a part of its own
+    /// so the sheet can set it in semibold.
     @Test(arguments: [
-        (4, ["Pronoun"],
-         [.plain("Four rows right · "), .axisName("Pronoun"), .plain(" missed.")]),
-        (3, ["Tense", "Pronoun"],
-         [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "), .axisName("Pronoun"),
-          .plain(" missed.")]),
-        (2, ["Form", "Iʿrāb", "Voice"],
-         [.plain("Two rows right · "), .axisName("Form"), .plain(", "), .axisName("Iʿrāb"), .plain(" and "),
-          .axisName("Voice"), .plain(" missed.")]),
-        (1, ["Tense"], [.plain("One row right · "), .axisName("Tense"), .plain(" missed.")]),
-        (0, ["Form", "Tense"], [.plain("No rows right · "), .axisName("Form"), .plain(" and "), .axisName("Tense"),
-                                .plain(" missed.")]),
-    ] as [(Int, [String], [AnswerSheetNotePart])])
-    func theRowsMissedLine(rightCount: Int, missedLabels: [String], line: [AnswerSheetNotePart]) {
-        #expect(QuizCopy.rowsMissed(rightCount: rightCount, missedLabels: missedLabels) == line)
+        (["Pronoun"], [.axisName("Pronoun"), .plain(" incorrect.")]),
+        (["Tense", "Pronoun"],
+         [.axisName("Tense"), .plain(" and "), .axisName("Pronoun"), .plain(" incorrect.")]),
+        (["Form", "Iʿrāb", "Voice"],
+         [.axisName("Form"), .plain(", "), .axisName("Iʿrāb"), .plain(" and "), .axisName("Voice"),
+          .plain(" incorrect.")]),
+    ] as [([String], [AnswerSheetNotePart])])
+    func theIncorrectRowsLine(labels: [String], line: [AnswerSheetNotePart]) {
+        #expect(QuizCopy.incorrectRows(labels) == line)
     }
 
     // MARK: The diff
@@ -106,16 +108,14 @@ struct QuizCopyTests {
         #expect(QuizCopy.typedFieldPlaceholder == "Type it with its ḥarakāt")
     }
 
-    /// The lines under the sheet's word: their names, the word's verb with its form when
-    /// it has one, and the root's Form I verb with its meaning quoted.
+    /// The lines under the sheet's word: their names, and the word's verb with its form
+    /// when it has one. The meaning's cell in the grid has a name too.
     @Test func theLinesUnderTheSheetsWord() {
         #expect(QuizCopy.verbLine(citation: "قَدَّمَ يُقَدِّمُ", formName: "Form II") == "قَدَّمَ يُقَدِّمُ · Form II")
         #expect(QuizCopy.verbLine(citation: "نَصَرَ يَنْصُرُ", formName: nil) == "نَصَرَ يَنْصُرُ")
-        #expect(QuizCopy.formIVerbLine(citation: "قَدُمَ يَقْدُمُ", meaning: "to be old / ancient")
-            == "قَدُمَ يَقْدُمُ · “to be old / ancient”")
         #expect(QuizCopy.rootLabel == "Root")
         #expect(QuizCopy.verbLabel == "Verb")
-        #expect(QuizCopy.formIVerbLabel == "Form I")
+        #expect(QuizCopy.meaningLabel == "Meaning")
     }
 
     /// A Form I verb's bāb is named by a verb that has its vowels.
