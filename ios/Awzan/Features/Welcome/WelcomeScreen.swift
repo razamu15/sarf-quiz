@@ -4,8 +4,8 @@ import SwiftData
 import SwiftUI
 
 /// The wordmark, the app's one sentence, the three steps of a question with a real
-/// example, and Start, which goes to Home. Start sits at the foot of the screen when
-/// everything fits, and the whole screen scrolls when it doesn't.
+/// example, and Start, which goes to Home. Start stays at the foot of the screen, in
+/// reach at once, and the rest scrolls above it when it doesn't fit.
 ///
 ///     Abwab
 ///     The easiest way to learn ṣarf
@@ -15,10 +15,6 @@ import SwiftUI
 /// Used by: RootView, over every tab while the app model's welcome is up.
 struct WelcomeScreen: View {
     @State private var model: WelcomeModel
-    /// The scroll view's height, which the content fills at least, so Start sits at
-    /// its foot. Nil until first laid out.
-    @State private var viewportHeight: CGFloat?
-
     @ScaledMetric(relativeTo: .largeTitle) private var wordmarkWidth: CGFloat = 156
 
     init(app: AppModel) {
@@ -42,16 +38,19 @@ struct WelcomeScreen: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 WelcomeStepsSection(example: model.example)
-                Spacer(minLength: 0)
-                Button(WelcomeWording.start, action: model.start)
-                    .buttonStyle(.midadPrimary)
             }
             .padding(.horizontal, Midad.space4)
             .padding(.top, Midad.space6)
             .padding(.bottom, Midad.space4)
-            .frame(minHeight: viewportHeight, alignment: .top)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Button(WelcomeWording.start, action: model.start)
+                .buttonStyle(.midadPrimary)
+                .padding(.horizontal, Midad.space4)
+                .padding(.vertical, Midad.space3)
+                .background(Midad.ground)
+        }
         .background(Midad.ground)
         .groundBehindTheStatusBar()
     }
