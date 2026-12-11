@@ -5,7 +5,8 @@
 ///
 ///     picked يَكْتُبُ [0, 2] · right يُكْتَبُ [0, 2]
 ///
-/// Used by: WhyCard, which draws the two; QuizModel.RowExplanation, which carries it.
+/// Used by: WhySideBySide, which draws the two; WhyCard, which hands it on;
+/// QuizModel.RowExplanation and WelcomeExample, which carry it.
 public struct WhyCardWordPair: Equatable, Sendable {
     /// What the pick would have made: `يَكْتُبُ`.
     public let picked: String

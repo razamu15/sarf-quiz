@@ -15,13 +15,9 @@ import SwiftUI
 ///     💡 A ḍamma on the prefix means majhūl. … يُكْتَبُ · يَكْتُبُ
 ///     [              Got it              ]
 ///
-/// The two columns stack, the picked one first, when they don't fit side by side, as
-/// at the accessibility text sizes; a card taller than the screen scrolls. With no
-/// words, the columns hold the labels alone; with no tip, there is no tip line.
-///
-/// CHOICE: the picked word's letters are coloured `sign`, the letters that carry the
-/// grammar, and the right word's `correct`. `wrong` is a neutral ink in Midād, too
-/// close to the rest of the word to mark a letter.
+/// The two columns are a WhySideBySide: they stack when they don't fit side by side,
+/// and hold the labels alone with no words. A card taller than the screen scrolls;
+/// with no tip, there is no tip line.
 ///
 /// It fills the space it is given: lay it over the whole quiz.
 ///
@@ -80,10 +76,7 @@ public struct WhyCard: View {
                 .typeStyle(.verdict)
                 .foregroundStyle(Midad.ink)
                 .accessibilityAddTraits(.isHeader)
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top, spacing: Midad.space3) { columns }
-                VStack(spacing: Midad.space3) { columns }
-            }
+            WhySideBySide(pickedHead: pickedHead, picked: picked, rightHead: rightHead, right: right, words: words)
             if let tip {
                 HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
                     Image(systemName: "lightbulb")
@@ -102,78 +95,6 @@ public struct WhyCard: View {
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
         .accessibilityAction(.escape, close.action)
-    }
-
-    /// What was picked, then what it is.
-    @ViewBuilder private var columns: some View {
-        column(head: pickedHead, labels: picked, word: words.map { ($0.picked, $0.pickedLetters) },
-               ink: Midad.wrong, fill: Midad.wrongSoft, letterInk: Midad.sign)
-        column(head: rightHead, labels: right, word: words.map { ($0.right, $0.rightLetters) },
-               ink: Midad.correct, fill: Midad.correctSoft, letterInk: Midad.correct)
-    }
-
-    private func column(head: String, labels: [ChipLabel], word: (text: String, letters: Set<Int>)?,
-                        ink: Color, fill: Color, letterInk: Color) -> some View {
-        let shape = RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous)
-        return VStack(spacing: Midad.space1) {
-            // CHOICE: `label` (13/600) in sentence case, as every group label is; the
-            // design sets the head in spaced capitals, which Midād never uses.
-            Text(head.bidiIsolated)
-                .typeStyle(.label)
-                .foregroundStyle(Midad.inkMuted)
-            ForEach(Array(labels.enumerated()), id: \.offset) { _, label in
-                answerLabel(label)
-            }
-            if let word {
-                Text(Self.marked(word.text, letters: word.letters, ink: letterInk))
-                    .typeStyle(.arabicDisplay)
-                    .foregroundStyle(Midad.ink)
-                    // A long word at the largest sizes shrinks rather than break its letters apart.
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-            }
-        }
-        .padding(.top, Midad.space3)
-        .padding(.horizontal, Midad.space2)
-        .padding(.bottom, Midad.space2)
-        .frame(maxWidth: .infinity)
-        .background(fill, in: shape)
-        .overlay(shape.strokeBorder(ink, lineWidth: 1.5))
-        .accessibilityElement(children: .combine)
-    }
-
-    /// One chip's label: its numeral or English, then its Arabic.
-    private func answerLabel(_ label: ChipLabel) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
-            if let latin = label.numeral ?? label.english {
-                Text(latin.bidiIsolated)
-                    .fontWeight(.semibold)
-                    .typeStyle(.body)
-                    .foregroundStyle(Midad.ink)
-            }
-            if let arabic = label.arabic {
-                Text(arabic.bidiIsolated)
-                    .typeStyle(.arabicLabel)
-                    .foregroundStyle(Midad.inkMuted)
-            }
-        }
-        .multilineTextAlignment(.center)
-    }
-
-    /// A word with some of its letters in `ink` and the rest in the foreground, in one
-    /// run of text, so the letters stay joined.
-    ///
-    ///     يُكْتَبُ, [0, 2]   →   يُ and تَ coloured
-    ///
-    /// Used by: column, for each word; WhyCardTests.
-    static func marked(_ word: String, letters: Set<Int>, ink: Color) -> AttributedString {
-        var whole = AttributedString()
-        for run in SignText.runs(of: word, marking: letters) {
-            var piece = AttributedString(run.text)
-            if run.isSign { piece.swiftUI.foregroundColor = ink }
-            whole += piece
-        }
-        return whole
     }
 }
 
