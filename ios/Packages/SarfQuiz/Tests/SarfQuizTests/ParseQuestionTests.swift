@@ -107,7 +107,7 @@ struct ParseQuestionTests {
         #expect(Set(rows[2].correctKeys) == [.pronounSlot(.p3fs), .pronounSlot(.p2ms)])
         #expect(question.feedback.readings == ["she helps / will help", "you (m) help / will help"])
         expectFeedback(question.feedback, word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.formI, .present, .maruf, .marfu, .doer("هِيَ", "she"), .fathaDamma],
+                       facts: [.root("نصر"), .formI, .present, .maruf, .marfu, .doer("هِيَ", "she"), .fathaDamma],
                        notes: ["One written form, several readings: who the doer can be."])
     }
 
@@ -139,7 +139,7 @@ struct ParseQuestionTests {
     @Test func aMazidFormTakesNoBab() throws {
         let question = try card(try drawn("كتب", .ii, .madi, .malum, nil, .p3ms), in: pool(firstOpen))
         expectFeedback(question.feedback, word: "كَتَّبَ", citation: "كَتَّبَ يُكَتِّبُ",
-                       facts: [.formII, .past, .maruf, .doer("هُوَ", "he")],
+                       facts: [.root("كتب"), .formII, .formIVerb("كَتَبَ يَكْتُبُ", "to write"), .past, .maruf, .doer("هُوَ", "he")],
                        notes: ["Form II (tafʿīl) takes no bāb."])
     }
 
@@ -148,17 +148,17 @@ struct ParseQuestionTests {
         let everyChartPool = pool(everyChart)
         let unsur = try card(try drawn("نصر", .i, .amr, .malum, nil, .p2ms), in: everyChartPool)
         expectFeedback(unsur.feedback, word: "اُنْصُرْ", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.formI, .command, .doer("أَنْتَ", "you (m)"), .fathaDamma])
+                       facts: [.root("نصر"), .formI, .command, .doer("أَنْتَ", "you (m)"), .fathaDamma])
         let nusirat = try card(try drawn("نصر", .i, .madi, .majhul, nil, .p3fs), in: everyChartPool)
         expectFeedback(nusirat.feedback, word: "نُصِرَتْ", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.formI, .past, .majhul, .doer("هِيَ", "she"), .fathaDamma])
+                       facts: [.root("نصر"), .formI, .past, .majhul, .doer("هِيَ", "she"), .fathaDamma])
     }
 
     /// تَنْصُرَا collapses two rows, named in card order and joined with "and".
     @Test func twoCollapsedRowsAreNamedTogether() throws {
         let question = try card(try drawn("نصر", .i, .mudari, .malum, .nasb, .p2md), in: pool(everyChart))
         expectFeedback(question.feedback, word: "تَنْصُرَا", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.formI, .present, .maruf, .mansub, .doer("أَنْتُمَا", "you two (m)"), .fathaDamma],
+                       facts: [.root("نصر"), .formI, .present, .maruf, .mansub, .doer("أَنْتُمَا", "you two (m)"), .fathaDamma],
                        notes: ["One written form, several readings: iʿrāb and who the doer can be."])
     }
 
@@ -166,7 +166,7 @@ struct ParseQuestionTests {
     @Test func aWordWrittenAlikeInBothVoicesNamesTheVoiceRow() throws {
         let question = try card(try drawn("ردد", .iii, .mudari, .malum, .raf, .p3ms), in: pool(doubledBothVoices))
         expectFeedback(question.feedback, word: "يُرَادُّ", citation: "رَادَّ يُرَادُّ",
-                       facts: [.formIII, .present, .maruf, .marfu, .doer("هُوَ", "he")],
+                       facts: [.root("ردد"), .formIII, .formIVerb("رَدَّ يَرُدُّ", "to return / send back"), .present, .maruf, .marfu, .doer("هُوَ", "he")],
                        notes: ["Form III (mufāʿala) takes no bāb.", "One written form, several readings: voice."])
     }
 
@@ -174,7 +174,7 @@ struct ParseQuestionTests {
     @Test func aWordNoRowCollapsesHasNoCollapseLine() throws {
         let question = try card(try drawn("نصر", .i, .madi, .malum, nil, .p3ms), in: pool(firstOpen))
         expectFeedback(question.feedback, word: "نَصَرَ", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.formI, .past, .maruf, .doer("هُوَ", "he"), .fathaDamma])
+                       facts: [.root("نصر"), .formI, .past, .maruf, .doer("هُوَ", "he"), .fathaDamma])
     }
 
     /// يَنْصُرْنَ, drawn from the manṣūb chart, is graded mabnī, and its line says
@@ -187,7 +187,7 @@ struct ParseQuestionTests {
             "they (f, 3+) help / will help", "they (f, 3+) will not help", "they (f, 3+) did not help",
         ])
         expectFeedback(question.feedback, word: "يَنْصُرْنَ", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.formI, .present, .maruf, .mabni, .doer("هُنَّ", "they (f, 3+)"), .fathaDamma])
+                       facts: [.root("نصر"), .formI, .present, .maruf, .mabni, .doer("هُنَّ", "they (f, 3+)"), .fathaDamma])
     }
 
     /// The line says مَبْنِيّ though the card doesn't ask the iʿrāb: with rafʿ
@@ -196,7 +196,7 @@ struct ParseQuestionTests {
         let question = try card(try drawn("نصر", .i, .mudari, .malum, .raf, .p2fp), in: pool(firstOpen))
         #expect(try rows(of: question).allSatisfy { $0.axis != .mood })
         expectFeedback(question.feedback, word: "تَنْصُرْنَ", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.formI, .present, .maruf, .mabni, .doer("أَنْتُنَّ", "you (f, 3+)"), .fathaDamma])
+                       facts: [.root("نصر"), .formI, .present, .maruf, .mabni, .doer("أَنْتُنَّ", "you (f, 3+)"), .fathaDamma])
     }
 
     /// يُكْتَبُ is Form I's present passive and Form IV's: the Form row marks
@@ -209,7 +209,7 @@ struct ParseQuestionTests {
         #expect(question.feedback.readings
             == ["he is being written / will be written", "he is being dictated to / will be dictated to"])
         expectFeedback(question.feedback, word: "يُكْتَبُ", citation: "كَتَبَ يَكْتُبُ",
-                       facts: [.formI, .present, .majhul, .marfu, .doer("هُوَ", "he"), .fathaDamma],
+                       facts: [.root("كتب"), .formI, .present, .majhul, .marfu, .doer("هُوَ", "he"), .fathaDamma],
                        notes: ["One written form, several readings: form."])
     }
 
@@ -226,7 +226,7 @@ struct ParseQuestionTests {
         #expect(question.feedback.readings
             == ["they (m, 3+) wrote to one another", "write to one another! (you (m, 3+))"])
         expectFeedback(question.feedback, word: "تَكَاتَبُوا", citation: "تَكَاتَبَ يَتَكَاتَبُ",
-                       facts: [.formVI, .past, .maruf, .doer("هُمْ", "they (m, 3+)")],
+                       facts: [.root("كتب"), .formVI, .formIVerb("كَتَبَ يَكْتُبُ", "to write"), .past, .maruf, .doer("هُمْ", "they (m, 3+)")],
                        notes: ["Form VI (tafāʿul) takes no bāb.",
                                "One written form, several readings: tense and who the doer can be."])
     }
@@ -244,7 +244,7 @@ struct ParseQuestionTests {
         #expect(Set(rows[3].correctKeys) == [.pronounSlot(.p1s), .pronounSlot(.p3ms)])
         #expect(question.feedback.readings == ["I will not dictate to", "he was dictated to"])
         expectFeedback(question.feedback, word: "أُكْتِبَ", citation: "أَكْتَبَ يُكْتِبُ",
-                       facts: [.formIV, .present, .maruf, .mansub, .doer("أَنَا", "I")],
+                       facts: [.root("كتب"), .formIV, .formIVerb("كَتَبَ يَكْتُبُ", "to write"), .present, .maruf, .mansub, .doer("أَنَا", "I")],
                        notes: ["Form IV (ifʿāl) takes no bāb.",
                                "One written form, several readings: tense and iʿrāb and voice and who the doer can be."])
     }

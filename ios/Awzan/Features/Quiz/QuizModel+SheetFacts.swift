@@ -28,6 +28,9 @@ extension QuizModel {
                 babNotes.append(QuizCopy.itFollows(babVerb: babVerb, vowels: vowels))
             case .tense, .voice, .irabState, .doer, .meaning, .derivedNounType:
                 line.append(AnswerSheetFact(arabic: fact.arabic, english: fact.english))
+            // The sheet has no place for the root or the Form I verb yet.
+            case .root, .formIVerb:
+                break
             }
         }
         return AnswerSheetFacts(

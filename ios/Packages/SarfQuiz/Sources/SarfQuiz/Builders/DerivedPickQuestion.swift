@@ -69,6 +69,6 @@ func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
             readings: parts.readings,
             word: noun.word,
             citation: parts.citation,
-            facts: [FeedbackFact(form: verb.form), FeedbackFact(derivedNounType: noun.derivedNounType)],
+            facts: parts.rootAndFormFacts + [FeedbackFact(derivedNounType: noun.derivedNounType)],
             notes: []))
 }

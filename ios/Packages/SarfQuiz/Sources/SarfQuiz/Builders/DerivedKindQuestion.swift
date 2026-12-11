@@ -52,6 +52,6 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
             word: noun.word,
             citation: parts.citation,
             // Every right noun type is a fact: مُشْتَقّ is two.
-            facts: [FeedbackFact(form: verb.form)] + rightNounTypes.map { FeedbackFact(derivedNounType: $0) },
+            facts: parts.rootAndFormFacts + rightNounTypes.map { FeedbackFact(derivedNounType: $0) },
             notes: []))
 }
