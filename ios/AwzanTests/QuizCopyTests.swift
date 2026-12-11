@@ -28,20 +28,6 @@ struct QuizCopyTests {
         #expect(QuizCopy.mistakeCount(7) == "7 mistakes")
     }
 
-    /// The wrong rows, joined as a list is in English, each row's name a part of its own
-    /// so the sheet can set it in semibold.
-    @Test(arguments: [
-        (["Pronoun"], [.axisName("Pronoun"), .plain(" incorrect.")]),
-        (["Tense", "Pronoun"],
-         [.axisName("Tense"), .plain(" and "), .axisName("Pronoun"), .plain(" incorrect.")]),
-        (["Form", "Iʿrāb", "Voice"],
-         [.axisName("Form"), .plain(", "), .axisName("Iʿrāb"), .plain(" and "), .axisName("Voice"),
-          .plain(" incorrect.")]),
-    ] as [([String], [AnswerSheetNotePart])])
-    func theIncorrectRowsLine(labels: [String], line: [AnswerSheetNotePart]) {
-        #expect(QuizCopy.incorrectRows(labels) == line)
-    }
-
     // MARK: The diff
 
     /// The note counts letters from 1, where divergeAt counts from 0.

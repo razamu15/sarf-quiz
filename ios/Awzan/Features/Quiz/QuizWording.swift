@@ -22,7 +22,6 @@ extension WordSpec {
 ///
 ///     count(now: 2, total: 10)                                  3 of 10
 ///     mistakeCount(2)                                           2 mistakes
-///     incorrectRows(["Voice", "Pronoun"])                       **Voice** and **Pronoun** incorrect.
 ///     divergesAt(3)                                             It diverges at letter 4.
 ///     lettersDiffer(3)                                          3 letters differ.
 ///
@@ -115,29 +114,6 @@ enum QuizCopy {
     static func mistakeCount(_ count: Int) -> String {
         precondition(count > 0, "a card with no row wrong has no mistakes to count")
         return count == 1 ? "1 mistake" : "\(count) mistakes"
-    }
-
-    // CHOICE: a row is wrong by a wrong pick as well as by a right chip left out, and
-    // the line reads the same for both.
-    /// The line the open sheet starts with on a parse card: the labels of the rows that
-    /// were wrong, in card order. Each label is its own part, so the sheet can set it
-    /// in semibold.
-    ///
-    ///     [Pronoun]                **Pronoun** incorrect.
-    ///     [Tense, Pronoun]         **Tense** and **Pronoun** incorrect.
-    ///     [Form, Tense, Voice]     **Form**, **Tense** and **Voice** incorrect.
-    ///
-    /// Used by: QuizModel.incorrectRows(in:doerRowName:); QuizCopyTests.
-    static func incorrectRows(_ labels: [String]) -> [AnswerSheetNotePart] {
-        guard let lastLabel = labels.last else {
-            preconditionFailure("a card with no row wrong has no line naming the wrong rows")
-        }
-        // Each label but the last is followed by ", ", and the one before the last by " and ".
-        var line: [AnswerSheetNotePart] = []
-        for (index, label) in labels.dropLast().enumerated() {
-            line += [.axisName(label), .plain(index == labels.count - 2 ? " and " : ", ")]
-        }
-        return line + [.axisName(lastLabel), .plain(" incorrect.")]
     }
 
     /// The tab on a short sheet's top edge after a wrong answer, any kind of question,

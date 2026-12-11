@@ -11,7 +11,7 @@ enum WelcomeWording {
     static let breakItDown = "Break it down"
     static let breakItDownLine = "Pick its tense, iʿrāb and pronoun."
     static let learnFromEveryMistake = "Learn from every mistake"
-    static let learnFromEveryMistakeLine = "Compare words side by side to see exactly what’s wrong."
+    static let learnFromEveryMistakeLine = "Compare side by side to see what’s wrong."
 
     /// The one button, which goes to Home.
     static let start = "Start"

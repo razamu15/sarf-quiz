@@ -134,7 +134,8 @@ Screenshots in `docs/max/cards/ut3-welcome-shots/`: `welcome-light.png`, `welcom
 
 ## After the owner's review (2026-12-11)
 
-- Step 3 reads **Learn from every mistake**, with *Compare words side by side to see exactly what’s wrong.* under it.
+- Step 3 reads **Learn from every mistake**, with *Compare side by side to see what’s wrong.* under it (shortened at his
+  second review, so it sits on one line).
 - The tip under the columns is its rule alone; the Arabic example is gone from the welcome.
 - Start is pinned to the foot of the screen (the side-by-side had pushed it below the fold).
 - The step 3 callout for a miss with the Why? buttons off reads *The card counts your mistakes*, since the closed

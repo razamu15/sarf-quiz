@@ -81,7 +81,7 @@ struct QuizModelSplitDoerTests {
         let model = model(asking: card, .genderPersonNumber)
         try answer(model, card.question, wrongAxis: .gender, wrongPick: .grammaticalGender(.feminine))
         #expect(model.answerSheet?.verdictNote == "1 mistake")
-        #expect(model.answerSheet?.incorrectRows == [.axisName("Gender"), .plain(" incorrect.")])
+        #expect(model.answerSheet?.incorrectRows == ["Gender"])
         #expect(model.firstMissedAxis == .gender)
     }
 
@@ -91,7 +91,7 @@ struct QuizModelSplitDoerTests {
         let model = model(asking: card, .genderPersonNumber)
         try answer(model, card.question, wrongAxis: .number, wrongPick: .grammaticalNumber(.dual))
         #expect(model.answerSheet?.verdictNote == "1 mistake")
-        #expect(model.answerSheet?.incorrectRows == [.axisName("Number"), .plain(" incorrect.")])
+        #expect(model.answerSheet?.incorrectRows == ["Number"])
     }
 
     /// The Full table outlines the same cells as on the doer card: she and you (m).

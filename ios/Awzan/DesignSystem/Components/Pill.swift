@@ -3,18 +3,19 @@
 import SwiftUI
 
 /// A label in a capsule, never tappable. English first, then an optional Arabic
-/// half in its own isolated slot: `present مُضَارِع`, `Form I`, `5 words`.
+/// half in its own isolated slot: `present مُضَارِع`, `Form I`, `5 words`. A mark may
+/// come first: `✓ Tense`, `✕ Voice`.
 ///
 /// Used by: PromptCard, for its recipe; SetupAsksBlockChips, for the kinds asked;
-/// DisclosureCard, for a card's answer (faint while the card is unavailable); the gallery's
-/// SharedPiecesBench; and PillTests.
+/// AnswerSheetWrongRows, for the rows answered wrong; DisclosureCard, for a card's
+/// answer (faint while the card is unavailable); the gallery's SharedPiecesBench; and PillTests.
 public struct Pill: View {
     private let english: String
     private let arabic: String?
-    private let isTicked: Bool
+    private let mark: VerdictMark?
     private let isEnabled: Bool
 
-    @ScaledMetric(relativeTo: .footnote) private var tickSize: CGFloat = 11
+    @ScaledMetric(relativeTo: .footnote) private var markSize: CGFloat = 11
     // CHOICE: the design's own numbers (30pt high, 10pt sides, a 6pt gap), not
     // rounded to the spacing scale.
     @ScaledMetric(relativeTo: .footnote) private var height: CGFloat = 30
@@ -22,12 +23,13 @@ public struct Pill: View {
     /// - Parameters:
     ///   - english: the English half, or the whole label: `Form I`.
     ///   - arabic: the Arabic half, if the fact has one: `مُضَارِع`.
-    ///   - isTicked: draws a ✓ before the English, for a fact that is in.
+    ///   - mark: drawn before the English: ✓ for a fact that is in, ✕ for a row answered
+    ///     wrong; nil draws none.
     ///   - isEnabled: false draws the words faint, for a fact that is kept but does not apply.
-    public init(_ english: String, arabic: String? = nil, isTicked: Bool = false, isEnabled: Bool = true) {
+    public init(_ english: String, arabic: String? = nil, mark: VerdictMark? = nil, isEnabled: Bool = true) {
         self.english = english
         self.arabic = arabic
-        self.isTicked = isTicked
+        self.mark = mark
         self.isEnabled = isEnabled
     }
 
@@ -46,18 +48,19 @@ public struct Pill: View {
         // The halves always run English first, Arabic second.
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement(children: .combine)
+        .accessibilityValue(mark == .cross ? VerdictMark.cross.accessibilityName : "")
         // The tick says the fact is in, not that an answer was right.
-        .accessibilityAddTraits(isTicked ? .isSelected : [])
+        .accessibilityAddTraits(mark == .tick ? .isSelected : [])
     }
 
     /// The pill with its halves side by side on one line, or stacked and free to wrap.
     private func capsule(halves: AnyLayout, wraps: Bool) -> some View {
         halves {
             HStack(spacing: 6) {
-                if isTicked {
+                if let mark {
                     // CHOICE: the tick is the verdict tick, in `correct`, as the design
-                    // ticks the kinds a setup asks.
-                    VerdictMark.tick.image(size: tickSize)
+                    // ticks the kinds a setup asks; the cross is the one a wrong row shows.
+                    mark.image(size: markSize)
                         .accessibilityHidden(true)
                 }
                 Text(english.bidiIsolated)
@@ -97,8 +100,9 @@ public struct Pill: View {
         Pill("maʿrūf", arabic: "مَعْلُوم")
         Pill("he", arabic: "هُوَ")
         Pill("5 words")
-        Pill("Tense", isTicked: true)
-        Pill("doer noun", arabic: "اسْم فَاعِل", isTicked: true)
+        Pill("Tense", mark: .tick)
+        Pill("doer noun", arabic: "اسْم فَاعِل", mark: .tick)
+        Pill("Voice", mark: .cross)
     }
     .padding(Midad.space4)
     .background(Midad.ground)

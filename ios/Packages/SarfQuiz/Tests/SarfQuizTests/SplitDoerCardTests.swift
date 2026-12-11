@@ -96,9 +96,7 @@ struct SplitDoerCardTests {
     @Test func twoTensesAndTwoPersons() throws {
         let card = try Samples.card(for: try Samples.drawn("كتب", .vi, .madi, .malum, nil, .p3mp),
                                     in: try Samples.pool(Samples.pastAndCommandVI), .genderPersonNumber)
-        // Form VI has no bāb, so its note comes first.
-        #expect(card.feedback.notes == ["Form VI (tafāʿul) takes no bāb.",
-                                        "One written form, several readings: tense and person."])
+        #expect(card.feedback.notes == ["One written form, several readings: tense and person."])
     }
 
     /// Apart from its notes, the sheet says the same of a word either way.

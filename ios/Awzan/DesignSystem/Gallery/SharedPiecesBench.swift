@@ -22,8 +22,8 @@ struct SharedPiecesBench: View {
             FlowLayout {
                 Pill("Form I")
                 Pill("he", arabic: "هُوَ")
-                Pill("Tense", isTicked: true)
-                Pill("past", arabic: "مَاضٍ", isTicked: true)
+                Pill("Tense", mark: .tick)
+                Pill("past", arabic: "مَاضٍ", mark: .tick)
             }
 
             // Light at 58% and empty; heavy full and at a quarter.

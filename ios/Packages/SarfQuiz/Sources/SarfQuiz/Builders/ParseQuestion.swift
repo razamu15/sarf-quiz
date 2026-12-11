@@ -88,8 +88,9 @@ private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPo
             preconditionFailure("\(spec.root.key) has a Form I word but no bāb")
         }
         facts.append(FeedbackFact(bab: bab))
+    // Only Form I has a bāb to name.
     case .ii, .iii, .iv, .v, .vi, .vii, .viii, .ix, .x:
-        notes.append("\(spec.form.fullName.english) takes no bāb.")
+        break
     }
 
     // Every verb the pool draws has a citation: its past and present he-forms.

@@ -222,7 +222,7 @@ struct QuizModelTests {
             #expect(shownRows.first?.verdict == .cross)
             #expect(model.firstMissedAxis == firstRow.axis)
             #expect(sheet.verdictNote == "1 mistake")
-            #expect(sheet.incorrectRows == QuizCopy.incorrectRows([firstRow.axis.label(doerRowName: .pronoun)]))
+            #expect(sheet.incorrectRows == [firstRow.axis.label(doerRowName: .pronoun)])
             // The first wrong chip was picked alone: it is wrong and the right one missed.
             let firstChips = try #require(shownRows.first?.chips)
             #expect(firstChips.filter { $0.state == .wrong }.count == 1)

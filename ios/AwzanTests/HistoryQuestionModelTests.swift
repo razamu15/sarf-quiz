@@ -50,7 +50,8 @@ struct HistoryQuestionModelTests {
         ])
         #expect(model.verdict == .cross)
         #expect(model.verdictWord == QuizCopy.notQuite)
-        #expect(model.verdictNote == QuizCopy.incorrectRows(["Pronoun"]))
+        #expect(model.verdictNote == "1 mistake")
+        #expect(model.incorrectRows == ["Pronoun"])
         #expect(model.typedMiss == nil)
         #expect(model.ask == QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint,
                                            hintExample: answer.question.hintExample))
@@ -72,7 +73,7 @@ struct HistoryQuestionModelTests {
         let answer = try SampleAnswers.parseAnswer(wrong: [.tense, .doer], at: at)
         let model = try model(of: answer, doerRowName: .subject)
         #expect(parseRows(of: model).map(\.label) == ["Form", "Tense", "Iʿrāb", "Voice", "Subject"])
-        #expect(model.verdictNote == QuizCopy.incorrectRows(["Tense", "Subject"]))
+        #expect(model.incorrectRows == ["Tense", "Subject"])
         #expect(model.tips.map(\.rowName) == ["Tense", "Subject"])
     }
 
@@ -94,7 +95,8 @@ struct HistoryQuestionModelTests {
             [.rest, .missed, .correct],
             [.correct, .rest, .rest],
         ])
-        #expect(model.verdictNote == QuizCopy.incorrectRows(["Gender", "Person"]))
+        #expect(model.verdictNote == "2 mistakes")
+        #expect(model.incorrectRows == ["Gender", "Person"])
     }
 
     /// A choice miss: the options in order, the one picked wrong, the right one
@@ -111,6 +113,7 @@ struct HistoryQuestionModelTests {
         #expect(options.map(\.english) == [DerivedNounType.ismFail.term.english, DerivedNounType.ismMaful.term.english,
                                            DerivedNounType.masdar.term.english])
         #expect(model.verdictNote == nil)
+        #expect(model.incorrectRows == nil)
         #expect(model.fullTable == .noChart)
     }
 

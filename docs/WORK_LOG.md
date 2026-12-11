@@ -20,8 +20,9 @@ On branch `u/ut3` (two units, `u/ut3-welcome` and `u/ut3-sheet`, merged). Not in
   chevron sits on the card's top edge after a miss. The card shows the root, the verb, the root's Form I verb for
   Forms II to X, and the facts as a labelled grid.
 - **After his review, the same day:** step 3 reads "Learn from every mistake" and its tip has no Arabic. The closed
-  card counts the mistakes and the open card names the wrong rows. The Form I row is taken out again, with its fact
-  kind. A meaning's cell is named Meaning. Spec D-93 to D-97, ledger D133 to D137.
+  card counts the mistakes and the open card shows a crossed chip for each wrong row, under the attributes. The
+  Form I row is taken out again, with its fact kind, and so is the "takes no bāb" line. A meaning's cell is named
+  Meaning. Step 3's line is shortened. Spec D-93 to D-97, ledger D133 to D137.
 - Cards: `docs/max/cards/ut3-welcome.md`, `docs/max/cards/ut3-sheet.md`.
 
 ## 2026-12-09 — the doer row is called Pronoun, with a lever for Subject

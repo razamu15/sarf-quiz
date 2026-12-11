@@ -5,7 +5,7 @@
 ///     word          يُقَدِّمَانِ
 ///     sourceLines   Root ق د م · Verb قَدَّمَ يُقَدِّمُ · Form II
 ///     grid          Tense مُضَارِع present · Iʿrāb مَرْفُوع marfūʿ · Voice مَعْرُوف maʿrūf · Pronoun هُمَا they two (m)
-///     notes         Form II (tafʿīl) takes no bāb.
+///     notes         One written form, several readings: voice.
 ///
 /// Used by: AnswerSheet, which holds them; AnswerSheetDetails, which draws them;
 /// QuizModel.AnswerSheetContent and HistoryQuestionModel, which carry them; and

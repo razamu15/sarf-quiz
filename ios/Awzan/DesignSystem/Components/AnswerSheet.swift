@@ -8,13 +8,13 @@ import SwiftUI
 ///     ✕ Not quite                              [▦ Full table]
 ///     1 mistake
 ///     (a typed answer's diff, on a miss)
-///     **Pronoun** incorrect.
 ///     تَنْصُرُ
 ///     Root      ن ص ر
 ///     Verb      نَصَرَ يَنْصُرُ · Form I
 ///     Tense      Iʿrāb      Voice      Pronoun
 ///     مُضَارِع     مَرْفُوع     مَعْرُوف     هِيَ
 ///     present    marfūʿ     maʿrūf     she
+///     ✕ Pronoun
 ///     It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
 ///     💡 **Pronoun**
 ///        In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
@@ -63,7 +63,7 @@ public struct AnswerSheet: View {
     private let verdict: VerdictMark
     private let verdictWord: String
     private let verdictNote: String?
-    private let incorrectRows: [AnswerSheetNotePart]?
+    private let incorrectRows: [String]?
     private let seeWhy: String?
     private let fullTable: AnswerSheetButton?
     private let diff: AnswerDiff?
@@ -99,8 +99,8 @@ public struct AnswerSheet: View {
     ///   - verdictWord: `Correct` or `Not quite`.
     ///   - verdictNote: the line under the verdict, such as how many parse rows were
     ///     wrong; nil for none.
-    ///   - incorrectRows: the line the open sheet starts with, naming the parse rows that
-    ///     were wrong, in parts so each axis name can be set in semibold; nil for none.
+    ///   - incorrectRows: the names of the parse rows that were wrong, which the open
+    ///     sheet draws as crossed pills under the facts; nil for none.
     ///   - seeWhy: the words of the tab on the sheet's top edge while it is short with
     ///     more to show, which opens it as its handle does; nil draws no tab. Left out,
     ///     it is nil.
@@ -120,7 +120,7 @@ public struct AnswerSheet: View {
         verdict: VerdictMark,
         verdictWord: String,
         verdictNote: String?,
-        incorrectRows: [AnswerSheetNotePart]?,
+        incorrectRows: [String]?,
         // CHOICE: the tab defaults to none, as Quit does, so the sheets drawn outside a
         // quiz have none.
         seeWhy: String? = nil,
@@ -337,7 +337,7 @@ public struct AnswerSheet: View {
             .accessibilityHidden(!standsTall)
     }
 
-    /// A typed miss's diff, the line naming the wrong rows, the facts and the tips.
+    /// A typed miss's diff, the facts, the wrong rows and the tips.
     ///
     /// Used by: blocks, through scrolling; measured.
     private var details: some View {

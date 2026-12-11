@@ -9,7 +9,7 @@ extension QuizModel {
     ///
     ///     تَنْصُرُ, the doer row missed    ✕ Not quite · 1 mistake
     ///                                    short: the ⌃ See why tab
-    ///                                    open: **Pronoun** incorrect.
+    ///                                    open: a ✕ Pronoun pill under the facts
     ///                                    Full table · the doer row's tip · Continue
     ///
     /// Used by: the Quiz screen's bottom inset.
@@ -33,22 +33,23 @@ extension QuizModel {
     ///
     ///     the voice and doer rows wrong   2 mistakes
     ///
-    /// Used by: answerSheet.
+    /// Used by: answerSheet; History's question screen, under a saved answer's verdict.
     static func mistakeCount(in answer: Answer) -> String? {
         guard !answer.isCorrect, case .parse(let judgements) = answer.given else { return nil }
         return QuizCopy.mistakeCount(judgements.count { !$0.isCorrect })
     }
 
-    /// The line naming the rows that were wrong on a parse card, in card order. Nil on
-    /// a right card and on any other kind of question, which has no rows.
+    /// The names of the rows that were wrong on a parse card, in card order, as the
+    /// card labels them. Nil on a right card and on any other kind of question, which
+    /// has no rows.
     ///
-    ///     the voice and doer rows wrong   **Voice** and **Pronoun** incorrect.
+    ///     the voice and doer rows wrong   [Voice, Pronoun]
     ///
-    /// Used by: answerSheet, for the open sheet; History's question screen, under a
-    /// saved answer's verdict.
-    static func incorrectRows(in answer: Answer, doerRowName: DoerRowName) -> [AnswerSheetNotePart]? {
+    /// Used by: answerSheet, for the open sheet's crossed pills; History's question
+    /// screen, for a saved answer's.
+    static func incorrectRows(in answer: Answer, doerRowName: DoerRowName) -> [String]? {
         guard !answer.isCorrect, case .parse(let judgements) = answer.given else { return nil }
-        return QuizCopy.incorrectRows(judgements.filter { !$0.isCorrect }.map { $0.axis.label(doerRowName: doerRowName) })
+        return judgements.filter { !$0.isCorrect }.map { $0.axis.label(doerRowName: doerRowName) }
     }
 
     /// Each missed row's tip, in card order: under the row's name on a parse card,

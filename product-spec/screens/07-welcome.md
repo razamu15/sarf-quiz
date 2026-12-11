@@ -27,7 +27,7 @@ Each step has a numbered circle (28pt, scaling with the headline; a screen reade
 |---|---|---|---|
 | 1 | **Read an Arabic verb** | none | يَكْتُبُونَ |
 | 2 | **Break it down** | *Pick its tense, iʿrāb and pronoun.* | three read-only pills: `present` · `marfūʿ` · `they (m, 3+)` |
-| 3 | **Learn from every mistake** | *Compare words side by side to see exactly what’s wrong.* | the *Why?* card's two columns, **You picked** `manṣūb` يَكْتُبُوا beside **It is** `marfūʿ` يَكْتُبُونَ, the letters that differ coloured; under them, in a tinted box with the lightbulb, *The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.* |
+| 3 | **Learn from every mistake** | *Compare side by side to see what’s wrong.* | the *Why?* card's two columns, **You picked** `manṣūb` يَكْتُبُوا beside **It is** `marfūʿ` يَكْتُبُونَ, the letters that differ coloured; under them, in a tinted box with the lightbulb, *The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.* |
 
 Step 3 is the same two columns the quiz's *Why?* card draws (D-85), from one shared component. The tip under them is the **rule alone, with no Arabic example**: the columns already show the words. 🔒 D-93
 
@@ -62,7 +62,7 @@ A stored value that is none of these reads as never seen. Only the debug row *Sh
 | Title | The easiest way to learn ṣarf |
 | Button | Start |
 | Steps | Read an Arabic verb · Break it down · Learn from every mistake |
-| Lines under steps 2 and 3 | Pick its tense, iʿrāb and pronoun. · Compare words side by side to see exactly what’s wrong. |
+| Lines under steps 2 and 3 | Pick its tense, iʿrāb and pronoun. · Compare side by side to see what’s wrong. |
 | More row | **How it works** — *What a drill asks, in three steps* |
 
 ## Acceptance

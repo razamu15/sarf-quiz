@@ -135,12 +135,12 @@ struct ParseQuestionTests {
 
     // MARK: The feedback
 
-    /// A mazīd form has no bāb, and says so with its full name.
-    @Test func aMazidFormTakesNoBab() throws {
+    /// A mazīd form has no bāb, so its card names none and adds no note.
+    @Test func aMazidFormNamesNoBab() throws {
         let question = try card(try drawn("كتب", .ii, .madi, .malum, nil, .p3ms), in: pool(firstOpen))
         expectFeedback(question.feedback, word: "كَتَّبَ", citation: "كَتَّبَ يُكَتِّبُ",
                        facts: [.root("كتب"), .formII, .past, .maruf, .doer("هُوَ", "he")],
-                       notes: ["Form II (tafʿīl) takes no bāb."])
+                       notes: [])
     }
 
     /// A command names no voice and no mood; a past names its voice and no mood.
@@ -167,7 +167,7 @@ struct ParseQuestionTests {
         let question = try card(try drawn("ردد", .iii, .mudari, .malum, .raf, .p3ms), in: pool(doubledBothVoices))
         expectFeedback(question.feedback, word: "يُرَادُّ", citation: "رَادَّ يُرَادُّ",
                        facts: [.root("ردد"), .formIII, .present, .maruf, .marfu, .doer("هُوَ", "he")],
-                       notes: ["Form III (mufāʿala) takes no bāb.", "One written form, several readings: voice."])
+                       notes: ["One written form, several readings: voice."])
     }
 
     /// A word no row collapses has no last line.
@@ -227,8 +227,7 @@ struct ParseQuestionTests {
             == ["they (m, 3+) wrote to one another", "write to one another! (you (m, 3+))"])
         expectFeedback(question.feedback, word: "تَكَاتَبُوا", citation: "تَكَاتَبَ يَتَكَاتَبُ",
                        facts: [.root("كتب"), .formVI, .past, .maruf, .doer("هُمْ", "they (m, 3+)")],
-                       notes: ["Form VI (tafāʿul) takes no bāb.",
-                               "One written form, several readings: tense and who the doer can be."])
+                       notes: ["One written form, several readings: tense and who the doer can be."])
     }
 
     /// أُكْتِبَ, drawn as present maʿrūf manṣūb أَنَا, is past majhūl هُوَ too: every
@@ -245,8 +244,7 @@ struct ParseQuestionTests {
         #expect(question.feedback.readings == ["I will not dictate to", "he was dictated to"])
         expectFeedback(question.feedback, word: "أُكْتِبَ", citation: "أَكْتَبَ يُكْتِبُ",
                        facts: [.root("كتب"), .formIV, .present, .maruf, .mansub, .doer("أَنَا", "I")],
-                       notes: ["Form IV (ifʿāl) takes no bāb.",
-                               "One written form, several readings: tense and iʿrāb and voice and who the doer can be."])
+                       notes: ["One written form, several readings: tense and iʿrāb and voice and who the doer can be."])
     }
 
     // MARK: The entry

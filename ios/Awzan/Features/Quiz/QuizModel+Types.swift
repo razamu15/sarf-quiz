@@ -171,8 +171,8 @@ extension QuizModel {
     /// the one button.
     ///
     ///     ✕ Not quite · 1 mistake                                      Full table
-    ///     **Pronoun** incorrect.
     ///     تَنْصُرُ · Root ن ص ر · Verb نَصَرَ يَنْصُرُ · Form I  ·  Tense مُضَارِع present · …
+    ///     ✕ Pronoun
     ///     Pronoun: In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
     ///     Continue
     ///
@@ -182,9 +182,9 @@ extension QuizModel {
         let isCorrect: Bool
         /// On a wrong parse card, how many rows were wrong; nil otherwise.
         let verdictNote: String?
-        /// On a wrong parse card, which rows were wrong, each row's name a part of its
-        /// own; nil otherwise.
-        let incorrectRows: [AnswerSheetNotePart]?
+        /// On a wrong parse card, the names of the rows that were wrong, in card order;
+        /// nil otherwise.
+        let incorrectRows: [String]?
         /// After a wrong answer, the words of the tab on the short sheet's top edge, which
         /// opens it; nil after a right one.
         let seeWhy: String?

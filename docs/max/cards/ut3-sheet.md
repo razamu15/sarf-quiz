@@ -168,8 +168,13 @@ float. The tall pages were cut off at the bottom; they now take the sheet's own 
 - **The Form I row is gone.** The owner took it out for mazīd words. The `formIVerb` fact kind, its builder, its
   wording and the gallery's "root with no Form I" page are removed, with the `FUTURE FIX, a root with no Form I`
   comment: nothing reads a Form I verb any more. Decision 4 above is closed by this.
-- **The note.** Closed, the card counts the mistakes (*2 mistakes*). Open, the details start with the wrong rows
-  named (***Voice** and **Pronoun** incorrect.*). History's verdict keeps one line, the named rows.
+- **The note.** Closed, the card counts the mistakes (*2 mistakes*). Open, the wrong rows are crossed pills under
+  the facts' grid (*✕ Voice  ✕ Pronoun*); a sentence naming them was built first and replaced at his second review.
+  History shows the same: the count under its verdict, the pills under its grid. `Pill` takes a `mark` (✓ or ✕) in
+  place of its tick flag.
+- **No "takes no bāb" line.** The parse builder adds no note for a mazīd form. The web prototype still says it; the
+  parity test takes the sentence out of the prototype's explanation before comparing (`ACCEPTED TRADE-OFF, the
+  no-bāb sentence`). An answer saved before this keeps the line in History.
 - **Meaning.** A meaning's cell in the grid is named *Meaning*. A derived noun's kind still has no name
   (`FUTURE FIX, a name for a derived noun's kind`).
 - Kept as built: the tab on the top edge, *See why*, the grid and its order, the red on the verdict only.

@@ -33,8 +33,10 @@ struct HistoryQuestionModel {
     /// Every option or chip, in the saved order, each graded.
     let answerArea: QuizModel.AnswerArea
     let isCorrect: Bool
-    /// On a wrong parse card, which rows were wrong; nil otherwise.
-    let verdictNote: [AnswerSheetNotePart]?
+    /// On a wrong parse card, how many rows were wrong; nil otherwise.
+    let verdictNote: String?
+    /// On a wrong parse card, the names of the rows that were wrong, in card order; nil otherwise.
+    let incorrectRows: [String]?
     let fullTable: HistoryFullTable
     /// A typed answer that missed; nil otherwise.
     let typedMiss: QuizModel.TypedMiss?
@@ -54,7 +56,8 @@ struct HistoryQuestionModel {
                             hintExample: answer.question.hintExample)
         answerArea = Self.gradedAnswerArea(of: answer, doerRowName: doerRowName)
         isCorrect = answer.isCorrect
-        verdictNote = QuizModel.incorrectRows(in: answer, doerRowName: doerRowName)
+        verdictNote = QuizModel.mistakeCount(in: answer)
+        incorrectRows = QuizModel.incorrectRows(in: answer, doerRowName: doerRowName)
         fullTable = fullTables.fullTable(of: answer.question)
         typedMiss = QuizModel.typedMiss(in: answer)
         facts = QuizModel.answerSheetFacts(of: answer.question.feedback, doerRowName: doerRowName)

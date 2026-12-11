@@ -12,7 +12,7 @@ import SwiftUI
         AnswerSheet(
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: "1 mistake",
-            incorrectRows: [.axisName("Pronoun"), .plain(" incorrect.")],
+            incorrectRows: ["Pronoun"],
             seeWhy: "See why",
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,
@@ -28,7 +28,7 @@ import SwiftUI
                     AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf"),
                     AnswerSheetFact(label: "Pronoun", arabic: "هُمَا", english: "they two (m)"),
                 ],
-                notes: ["Form II (tafʿīl) takes no bāb."]),
+                notes: []),
             tips: [
                 AnswerSheetTip(rowName: "Pronoun", line: TipLine(
                     rule: "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا.",
@@ -45,7 +45,7 @@ import SwiftUI
         AnswerSheet(
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: "1 mistake",
-            incorrectRows: [.axisName("Pronoun"), .plain(" incorrect.")],
+            incorrectRows: ["Pronoun"],
             seeWhy: "See why",
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,

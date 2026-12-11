@@ -10,8 +10,8 @@ struct PillTests {
         let pills = [
             try RenderedView(Pill("Form I")),
             try RenderedView(Pill("present", arabic: "مُضَارِع")),
-            try RenderedView(Pill("Tense", isTicked: true)),
-            try RenderedView(Pill("past", arabic: "مَاضٍ", isTicked: true)),
+            try RenderedView(Pill("Tense", mark: .tick)),
+            try RenderedView(Pill("past", arabic: "مَاضٍ", mark: .tick)),
         ]
         #expect(pills.map(\.size.height) == [30, 30, 30, 30])
     }

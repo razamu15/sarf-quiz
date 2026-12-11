@@ -18,7 +18,7 @@ import SarfQuiz
 ///     model.checkButton            .enabled once every row has a chip
 ///     model.check()
 ///     model.answerSheet?.verdictNote   1 mistake
-///     model.answerSheet?.incorrectRows **Pronoun** incorrect.
+///     model.answerSheet?.incorrectRows [Pronoun]
 ///
 /// It never ends the session. End quiz, Quit and See results go to the quiz cover,
 /// which ends the run.

@@ -30,22 +30,22 @@ struct AnswerSheetTests {
             == "“she helps / will help” · “you (m) help / will help”")
     }
 
-    // MARK: The note
+    // MARK: The wrong rows
 
-    /// Each axis name in the note is semibold: the same words draw more ink with the name
-    /// set apart than with every word plain.
-    @Test func theNoteSetsEachAxisNameInSemibold() throws {
-        func drawn(_ parts: [AnswerSheetNotePart]) throws -> RenderedView {
+    /// The wrong rows are drawn under the facts, one pill each: the details grow by a
+    /// line of pills, and two rows draw wider than one.
+    @Test func theWrongRowsAreDrawnAsPillsUnderTheFacts() throws {
+        func details(_ incorrectRows: [String]?) throws -> RenderedView {
             try RenderedView(
-                AnswerSheet.noteText(parts)
-                    .typeStyle(.body)
-                    .foregroundStyle(Midad.ink)
-                    .frame(width: 350, alignment: .leading)
-            )
+                AnswerSheetDetails(diff: nil, incorrectRows: incorrectRows, facts: Self.sharibat, tips: [])
+                    .frame(width: 350))
         }
-        let named = try drawn([.plain("Four rows right · "), .axisName("Pronoun"), .plain(" missed.")])
-        let plain = try drawn([.plain("Four rows right · Pronoun missed.")])
-        #expect(named.area(of: Midad.ink) > plain.area(of: Midad.ink) + 5)
+        let pillHeight = try RenderedView(Pill("Voice", mark: .cross)).size.height
+        #expect(try details(["Voice"]).size.height >= (try details(nil)).size.height + pillHeight)
+        let one = try RenderedView(AnswerSheetWrongRows(rowNames: ["Voice"]))
+        let two = try RenderedView(AnswerSheetWrongRows(rowNames: ["Voice", "Pronoun"]))
+        #expect(two.size.width > one.size.width + 40)
+        #expect(two.size.height == one.size.height)
     }
 
     /// A word with nothing to say about it, so what a test reads is the one part it gives.

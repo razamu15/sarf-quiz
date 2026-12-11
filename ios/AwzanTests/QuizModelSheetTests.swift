@@ -37,7 +37,7 @@ struct QuizModelSheetTests {
         let expected = QuizModel.AnswerSheetContent(
             isCorrect: false,
             verdictNote: "1 mistake",
-            incorrectRows: [.axisName("Pronoun"), .plain(" incorrect.")],
+            incorrectRows: ["Pronoun"],
             seeWhy: "See why",
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
                                                 outlinedSlots: [.p3fs, .p2ms]),
@@ -66,8 +66,7 @@ struct QuizModelSheetTests {
         let model = try modelAsking([try QuizModelQuestions.taNsuru()])
         QuizModelAnswers.taNsuru(model, wrong: [.tense, .doer])
         #expect(model.answerSheet?.verdictNote == "2 mistakes")
-        #expect(model.answerSheet?.incorrectRows == [.axisName("Tense"), .plain(" and "), .axisName("Pronoun"),
-                                                     .plain(" incorrect.")])
+        #expect(model.answerSheet?.incorrectRows == ["Tense", "Pronoun"])
         #expect(model.answerSheet?.tips == [sheetTip("Tense", .tensePrefixInFront),
                                             sheetTip("Pronoun", .doerSameHiyaAnta)])
     }

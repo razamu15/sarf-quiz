@@ -219,9 +219,8 @@ extension VerbForm {
     ///
     ///     ii   Form II (tafʿīl)   بَابُ التَّفْعِيل
     ///
-    /// Used by: the drills' titles, the parse card's no-bāb note when the form
-    /// has no bāb ("Form II (tafʿīl) takes no bāb"), the which-form options and
-    /// the derived-form question's sheet fact (its Arabic).
+    /// Used by: the drills' titles, the which-form options and the derived-form
+    /// question's sheet fact (its Arabic).
     public var fullName: Term {
         switch self {
         // CHOICE: Form I's Arabic is kept unvowelled; the other nine are vowelled.
