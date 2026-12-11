@@ -51,7 +51,6 @@ struct HistoryQuestionModelTests {
         #expect(model.verdict == .cross)
         #expect(model.verdictWord == QuizCopy.notQuite)
         #expect(model.verdictNote == QuizCopy.rowsMissed(rightCount: 4, missedLabels: ["Pronoun"]))
-        #expect(model.readings == ["“she helps / will help”", "“you (m) help / will help”"])
         #expect(model.typedMiss == nil)
         #expect(model.ask == QuizModel.Ask(sentence: answer.question.ask, hint: answer.question.hint,
                                            hintExample: answer.question.hintExample))

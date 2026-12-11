@@ -1,4 +1,4 @@
-// The Quiz model's answer sheet, word for word: the verdict, the rows missed, the readings, a typed miss, the tips, the chart and Continue.
+// The Quiz model's answer sheet, word for word: the verdict, the rows missed, a typed miss, the tips, the chart and Continue.
 
 import SarfCore
 import Testing
@@ -28,7 +28,7 @@ struct QuizModelSheetTests {
         #expect(model.answerSheet == nil)
     }
 
-    /// تَنْصُرُ with she alone picked: Not quite, the doer row named, the line that opens the short sheet, both readings, the explanation, the doer
+    /// تَنْصُرُ with she alone picked: Not quite, the doer row named, the line that opens the short sheet, the explanation, the doer
     /// row's tip under its name, the chart with she and you (m) outlined, and See results on the only question.
     @Test func theParseCardWithTheDoerRowMissed() throws {
         let model = try modelAsking([try QuizModelQuestions.taNsuru()])
@@ -38,7 +38,6 @@ struct QuizModelSheetTests {
             isCorrect: false,
             verdictNote: [.plain("Four rows right · "), .axisName("Pronoun"), .plain(" missed.")],
             openLine: "Drag up to see why",
-            readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
                                                 outlinedSlots: [.p3fs, .p2ms]),
             typedMiss: nil,
@@ -130,7 +129,6 @@ struct QuizModelSheetTests {
         #expect(sheet.verdictNote == nil)
         #expect(sheet.openLine == "Drag up to see why")
         #expect(sheet.tips == [sheetTip(nil, .produceNasbFatha)])
-        #expect(sheet.readings == ["“he will not help”"])
         #expect(sheet.fullTable?.outlinedSlots == [.p3ms])
     }
 
@@ -212,7 +210,7 @@ struct QuizModelSheetTests {
         #expect(sheet.fullTable?.label == "Form I · muḍāriʿ · majhūl · manṣūb")
     }
 
-    /// A derived noun sits in no chart, so its sheet has no Full table, and a noun with no reading has no reading line.
+    /// A derived noun sits in no chart, so its sheet has no Full table.
     @Test func aDerivedNounHasNoChart() throws {
         let model = try modelAsking([try QuizModelQuestions.whichNoun()])
         model.tapOption(.derivedNounType(.ismMaful))
@@ -220,7 +218,6 @@ struct QuizModelSheetTests {
         #expect(sheet.isCorrect)
         #expect(sheet.openLine == nil)
         #expect(sheet.fullTable == nil)
-        #expect(sheet.readings.isEmpty)
         #expect(sheet.facts == AnswerSheetFacts(
             word: "مُسْتَخْرَج", source: "from اِسْتَخْرَجَ يَسْتَخْرِجُ · Form X",
             line: [AnswerSheetFact(arabic: "اسْم مَفْعُول", english: "receiver noun")], notes: []))

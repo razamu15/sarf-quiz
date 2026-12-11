@@ -161,7 +161,7 @@ struct QuizComponentsBench: View {
         Group {
             caption("a parse card with two rows missed, short: the verdict, the line that opens it, Quit and Continue")
             parseMissSheet(.short(open: AnswerSheetButton("Show the explanation") {}))
-            caption("the same, tall: two readings, the facts, and a tip under each missed row's name")
+            caption("the same, tall: the facts, and a tip under each missed row's name")
             parseMissSheet(Self.tall)
         }
     }
@@ -175,7 +175,6 @@ struct QuizComponentsBench: View {
             verdictNote: [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "),
                           .axisName("Pronoun"), .plain(" missed.")],
             openLine: "Drag up to see why",
-            readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,
             facts: AnswerSheetFacts(
@@ -220,7 +219,6 @@ struct QuizComponentsBench: View {
             AnswerSheet(
                 verdict: .cross, verdictWord: "Not quite",
                 verdictNote: nil,
-                readings: ["“he appears / will appear”"],
                 fullTable: AnswerSheetButton("Full table") {},
                 diff: Self.diffOneHarakaOff,
                 facts: AnswerSheetFacts(
@@ -241,7 +239,6 @@ struct QuizComponentsBench: View {
             AnswerSheet(
                 verdict: .tick, verdictWord: "Correct",
                 verdictNote: nil,
-                readings: [],
                 fullTable: nil,
                 diff: nil,
                 facts: AnswerSheetFacts(

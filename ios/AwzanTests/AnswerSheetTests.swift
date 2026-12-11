@@ -1,4 +1,4 @@
-// The answer sheet: the readings line, the note's semibold names, the tips with their row names and one lightbulb, the verdict's mark and colour, Full table, the diff slot, and its two heights.
+// The answer sheet: the readings line History still reads, the note's semibold names, the tips with their row names and one lightbulb, the verdict's mark and colour, Full table, the diff slot, and its two heights.
 
 import SwiftUI
 import Testing
@@ -66,7 +66,7 @@ struct AnswerSheetTests {
     private func bareSheet(_ verdict: VerdictMark, fullTable: AnswerSheetButton? = nil) throws -> RenderedView {
         try RenderedView(
             AnswerSheet(
-                verdict: verdict, verdictWord: "", verdictNote: nil, readings: [], fullTable: fullTable, diff: nil,
+                verdict: verdict, verdictWord: "", verdictNote: nil, fullTable: fullTable, diff: nil,
                 facts: Self.noFacts, tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
                 room: unmeasured
             )
@@ -144,7 +144,7 @@ struct AnswerSheetTests {
     private func sheet(_ verdict: VerdictMark, _ word: String) -> some View {
         AnswerSheet(
             verdict: verdict, verdictWord: word, verdictNote: nil,
-            readings: ["“she drank”"], fullTable: nil, diff: nil,
+            fullTable: nil, diff: nil,
             facts: Self.sharibat,
             tips: [], continueButton: AnswerSheetButton("Continue") {}, height: tall, room: unmeasured
         )
@@ -205,11 +205,11 @@ struct AnswerSheetTests {
         #expect(!AnswerSheet.drawsOpenLine(at: tall, drawsEveryBlock: true))
     }
 
-    /// A sheet at this height, with these readings and these facts.
-    private func drawnSheet(_ height: AnswerSheetHeight, readings: [String], facts: AnswerSheetFacts) throws -> RenderedView {
+    /// A sheet at this height, with these facts.
+    private func drawnSheet(_ height: AnswerSheetHeight, facts: AnswerSheetFacts) throws -> RenderedView {
         try RenderedView(
             AnswerSheet(
-                verdict: .cross, verdictWord: "Not quite", verdictNote: nil, readings: readings, fullTable: nil,
+                verdict: .cross, verdictWord: "Not quite", verdictNote: nil, fullTable: nil,
                 diff: nil, facts: facts, tips: [], continueButton: AnswerSheetButton("") {},
                 height: height, room: unmeasured
             )
@@ -217,47 +217,26 @@ struct AnswerSheetTests {
         )
     }
 
-    /// A short sheet is the verdict and Continue: its readings and facts wait for
-    /// the tall one, so two short sheets that differ only in those draw the same.
-    @Test func aShortSheetLeavesTheReadingsAndTheFactsToTheTallOne() throws {
-        let one = try drawnSheet(short, readings: ["“she drank”"], facts: Self.sharibat)
-        let other = try drawnSheet(short, readings: [], facts: Self.noFacts)
+    /// A short sheet is the verdict and Continue: its facts wait for the tall one, so two
+    /// short sheets that differ only in those draw the same.
+    @Test func aShortSheetLeavesTheFactsToTheTallOne() throws {
+        let one = try drawnSheet(short, facts: Self.sharibat)
+        let other = try drawnSheet(short, facts: Self.noFacts)
         #expect(try one.difference(from: other).area == 0)
     }
 
-    /// Beside Full table, a one-line verdict ends above the button's foot, so the short
-    /// sheet reaches past the verdict's column. The readings that start there stay out of
-    /// sight until the sheet opens.
-    @Test func aShortSheetBesideFullTableKeepsItsReadingsOutOfSight() throws {
-        func drawn(readings: [String]) throws -> RenderedView {
-            try RenderedView(
-                AnswerSheet(
-                    verdict: .cross, verdictWord: "Not quite", verdictNote: nil, readings: readings,
-                    fullTable: AnswerSheetButton("Full table") {}, diff: nil, facts: Self.noFacts, tips: [],
-                    continueButton: AnswerSheetButton("") {}, height: short, room: unmeasured
-                )
-                .frame(width: 390)
-            )
-        }
-        let withReadings = try drawn(readings: ["“he appears / will appear”"])
-        let without = try drawn(readings: [])
-        #expect(withReadings.size == without.size)
-        #expect(try withReadings.difference(from: without).area == 0)
-    }
-
-    /// A short sheet is shorter than a tall one by the readings and the details it keeps
-    /// out of sight.
+    /// A short sheet is shorter than a tall one by the details it keeps out of sight.
     @Test func aShortSheetIsShorterThanATallOne() throws {
-        let shortSheet = try drawnSheet(short, readings: ["“she drank”"], facts: Self.sharibat)
-        let tallSheet = try drawnSheet(tall, readings: ["“she drank”"], facts: Self.sharibat)
+        let shortSheet = try drawnSheet(short, facts: Self.sharibat)
+        let tallSheet = try drawnSheet(tall, facts: Self.sharibat)
         #expect(tallSheet.size.height > shortSheet.size.height + 40)
     }
 
     /// The handle is drawn on a short sheet with more to show, and on a tall one: the
     /// only `lineStrong` in a sheet with no Full table is its bar.
     @Test func aShortSheetAndATallOneDrawTheirHandle() throws {
-        #expect(try drawnSheet(short, readings: [], facts: Self.noFacts).contains(Midad.lineStrong))
-        #expect(try drawnSheet(tall, readings: [], facts: Self.noFacts).contains(Midad.lineStrong))
+        #expect(try drawnSheet(short, facts: Self.noFacts).contains(Midad.lineStrong))
+        #expect(try drawnSheet(tall, facts: Self.noFacts).contains(Midad.lineStrong))
     }
 
     /// With less tall room than it needs, a tall sheet stands as tall as its room, keeps
@@ -269,7 +248,7 @@ struct AnswerSheetTests {
                           count: 8)
         let drawn = try RenderedView(
             AnswerSheet(
-                verdict: .tick, verdictWord: "Correct", verdictNote: nil, readings: [], fullTable: nil, diff: nil,
+                verdict: .tick, verdictWord: "Correct", verdictNote: nil, fullTable: nil, diff: nil,
                 facts: AnswerSheetFacts(word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I", line: [], notes: notes),
                 tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
                 room: AnswerSheetRoom(short: nil, tall: 260)

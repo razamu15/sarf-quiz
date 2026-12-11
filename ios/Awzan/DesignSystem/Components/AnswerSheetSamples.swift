@@ -12,7 +12,6 @@ import SwiftUI
         AnswerSheet(
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: [.plain("Four rows right · "), .axisName("Pronoun"), .plain(" missed.")],
-            readings: ["“she helps / will help”", "“you (m) help / will help”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,
             facts: AnswerSheetFacts(
@@ -43,7 +42,6 @@ import SwiftUI
         AnswerSheet(
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: nil,
-            readings: ["“he appears / will appear”"],
             fullTable: AnswerSheetButton("Full table") {},
             diff: AnswerDiff(typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ", expectedLabel: "Correct",
                              marking: [3], note: "It diverges at letter 4."),
@@ -64,7 +62,6 @@ import SwiftUI
         AnswerSheet(
             verdict: .tick, verdictWord: "Correct",
             verdictNote: nil,
-            readings: [],
             fullTable: nil,
             diff: nil,
             facts: AnswerSheetFacts(

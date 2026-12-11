@@ -160,7 +160,6 @@ struct QuizModelTests {
         #expect(sheet.typedMiss == nil)
         #expect(sheet.tips.isEmpty)
         #expect(sheet.facts == QuizModel.answerSheetFacts(of: question.feedback))
-        #expect(sheet.readings == question.feedback.readings.map { "“\($0)”" })
         #expect(sheet.continueStep == .seeResults)
         #expect(sheet.continueLabel == "See results")
         // Only a word in a chart has a Full table.
@@ -290,7 +289,6 @@ struct QuizModelTests {
             let sheet = try #require(model.answerSheet, place)
             #expect(sheet.isCorrect == answersRight, place)
             #expect(sheet.facts == QuizModel.answerSheetFacts(of: question.feedback), place)
-            #expect(sheet.readings == question.feedback.readings.map(\.quotedAsMeaning), place)
             if answersRight {
                 #expect(sheet.verdictNote == nil, place)
                 #expect(sheet.typedMiss == nil, place)

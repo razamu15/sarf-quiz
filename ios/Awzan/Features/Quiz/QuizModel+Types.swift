@@ -167,11 +167,10 @@ extension QuizModel {
         case seeResults
     }
 
-    /// The answer sheet: the verdict, what the word means, a typed miss, the
-    /// word's facts, the tips, and the one button.
+    /// The answer sheet: the verdict, a typed miss, the word's facts, the tips, and
+    /// the one button.
     ///
-    ///     ✕ Not quite · Four rows right · **Pronoun** missed.
-    ///     “she helps / will help” · “you (m) help / will help”          Full table
+    ///     ✕ Not quite · Four rows right · **Pronoun** missed.          Full table
     ///     تَنْصُرُ  from نَصَرَ يَنْصُرُ · Form I  ·  مُضَارِع present · …
     ///     Pronoun: In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
     ///     Continue
@@ -186,8 +185,6 @@ extension QuizModel {
         /// After a wrong answer, the line the short sheet shows in the note's place, which
         /// opens it; nil after a right one.
         let openLine: String?
-        /// Each reading the word's spelling admits, in quotation marks. Empty when it has none.
-        let readings: [String]
         /// The chart the Full table button opens; nil when the word sits in no chart.
         let fullTable: FullTableChart?
         /// A typed answer that missed; nil otherwise.

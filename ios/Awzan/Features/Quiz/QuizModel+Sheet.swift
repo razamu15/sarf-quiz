@@ -9,7 +9,7 @@ extension QuizModel {
     ///
     ///     تَنْصُرُ, the doer row missed    ✕ Not quite · Four rows right · **Pronoun** missed.
     ///                                    short: ⌃ Drag up to see why
-    ///                                    two readings · Full table · the doer row's tip · Continue
+    ///                                    Full table · the doer row's tip · Continue
     ///
     /// Used by: the Quiz screen's bottom inset.
     var answerSheet: AnswerSheetContent? {
@@ -19,7 +19,6 @@ extension QuizModel {
             isCorrect: answer.isCorrect,
             verdictNote: Self.rowsMissed(in: answer, doerRowName: doerRowName),
             openLine: answer.isCorrect ? nil : QuizCopy.dragUpToSeeWhy,
-            readings: question.feedback.readings.map(\.quotedAsMeaning),
             fullTable: Self.fullTableChart(of: question),
             typedMiss: Self.typedMiss(in: answer),
             facts: Self.answerSheetFacts(of: question.feedback),

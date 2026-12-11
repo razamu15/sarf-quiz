@@ -10,8 +10,7 @@ import SarfQuiz
 // are QuizModel's, read here too; they belong in a home the two screens share.
 /// One saved answer, exactly as it was offered and judged: the card, the ask,
 /// every option or chip in the order shown with what was picked and what was
-/// right, and the answer sheet's verdict, readings, typed diff, facts and
-/// tips. Worked out once, when the question screen opens.
+/// right, and the answer sheet's verdict, typed diff, facts and tips. Worked out once, when the question screen opens.
 ///
 ///     تَنْصُرُ, the doer row missed   parse(Form ✓ I · Tense ✓ present · … · Pronoun ✕ he she ✓ you (m) missed …)
 ///                                   ✕ Not quite · Four rows right · Pronoun missed.
@@ -36,8 +35,6 @@ struct HistoryQuestionModel {
     let isCorrect: Bool
     /// On a wrong parse card, which rows were missed; nil otherwise.
     let verdictNote: [AnswerSheetNotePart]?
-    /// Each reading, in quotation marks. Empty when the word has none.
-    let readings: [String]
     let fullTable: HistoryFullTable
     /// A typed answer that missed; nil otherwise.
     let typedMiss: QuizModel.TypedMiss?
@@ -58,7 +55,6 @@ struct HistoryQuestionModel {
         answerArea = Self.gradedAnswerArea(of: answer, doerRowName: doerRowName)
         isCorrect = answer.isCorrect
         verdictNote = QuizModel.rowsMissed(in: answer, doerRowName: doerRowName)
-        readings = answer.question.feedback.readings.map(\.quotedAsMeaning)
         fullTable = fullTables.fullTable(of: answer.question)
         typedMiss = QuizModel.typedMiss(in: answer)
         facts = QuizModel.answerSheetFacts(of: answer.question.feedback)

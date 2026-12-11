@@ -1,14 +1,13 @@
-// The answer sheet once a question is checked: the model's verdict, readings, typed diff, facts and tips, with Full table, Quit, Continue and the handle between its two heights.
+// The answer sheet once a question is checked: the model's verdict, typed diff, facts and tips, with Full table, Quit, Continue and the handle between its two heights.
 
 import SwiftUI
 
 /// The answer sheet, as the model words it: the verdict and the line under it (on a
 /// short sheet after a miss, the line that opens it),
-/// the readings, Full table when the word sits in a chart, a typed miss's diff,
+/// Full table when the word sits in a chart, a typed miss's diff,
 /// the word's facts, the tips, and Quit and Continue; short or tall, as the student left it.
 ///
 ///     ✕ Not quite · Four rows right · **Pronoun** missed.     [Full table]
-///     “she helps / will help” · “you (m) help / will help”
 ///     تَنْصُرُ   from نَصَرَ يَنْصُرُ · Form I   ·   مُضَارِع present · …
 ///     [ Quit ][ Continue ]
 ///
@@ -33,7 +32,6 @@ struct QuizAnswerSheetSection: View {
             verdictWord: sheet.verdictWord,
             verdictNote: sheet.verdictNote,
             openLine: sheet.openLine,
-            readings: sheet.readings,
             fullTable: sheet.fullTable.map { chart in
                 AnswerSheetButton(QuizCopy.fullTable) { openFullTable(chart) }
             },

@@ -1,4 +1,4 @@
-// The answer sheet's texts as it draws them: the readings on one line, and the note with its axis names set apart.
+// The answer sheet's texts as they are drawn: the readings on one line, and the note with its axis names set apart.
 
 import SwiftUI
 
@@ -8,7 +8,8 @@ extension AnswerSheet {
     ///     ["“she helps / will help”", "“you (m) help / will help”"]
     ///         →  “she helps / will help” · “you (m) help / will help”
     ///
-    /// Used by: the head, and AnswerSheetTests.
+    /// Used by: HistorySessionModel, for a right answer's row in a session's list; and
+    /// AnswerSheetTests.
     nonisolated static func readingLine(_ readings: [String]) -> String? {
         readings.isEmpty ? nil : readings.joined(separator: " · ")
     }
