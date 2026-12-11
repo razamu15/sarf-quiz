@@ -158,23 +158,24 @@ struct AnswerSheetTests {
         #expect(drawn.contains(Midad.correct))
     }
 
-    /// The ✕ and *Not quite* are `wrong`, so the wrong sheet holds more of it than the
-    /// right one, whose only `wrong`-like pixels are the blended edges of its ink.
-    @Test func aWrongAnswersVerdictIsInWrongAndNeverRed() throws {
+    /// The ✕ and *Not quite* are `missedVerdict`, so a miss reads as one; a right sheet
+    /// draws none of it.
+    @Test func aWrongAnswersVerdictIsInMissedVerdict() throws {
         let wrongSheet = try RenderedView(sheet(.cross, "Not quite"))
         let rightSheet = try RenderedView(sheet(.tick, "Correct"))
-        #expect(wrongSheet.share(of: Midad.wrong) > rightSheet.share(of: Midad.wrong) + 0.002)
+        #expect(wrongSheet.points(of: Midad.missedVerdict) > 30)
+        #expect(!rightSheet.contains(Midad.missedVerdict))
         #expect(!wrongSheet.contains(Midad.correct))
-        #expect(!wrongSheet.contains(Midad.sign))
     }
 
     /// The verdict is a mark as well as a word: with no word at all, the ✓ still draws
-    /// `correct`, and the ✕ adds `wrong` that the ✓'s sheet doesn't have.
+    /// `correct`, and the ✕ draws `missedVerdict`.
     @Test func theVerdictDrawsItsMark() throws {
         let tick = try bareSheet(.tick)
         let cross = try bareSheet(.cross)
         #expect(tick.contains(Midad.correct))
-        #expect(cross.points(of: Midad.wrong) > tick.points(of: Midad.wrong) + 10)
+        #expect(cross.points(of: Midad.missedVerdict) > 10)
+        #expect(!tick.contains(Midad.missedVerdict))
     }
 
     /// A Full table that is given is drawn: its label and icon add `ink` to the head.

@@ -27,10 +27,10 @@ struct HistoryVerdictSection: View {
         HStack(alignment: .top, spacing: Midad.space3) {
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: Midad.space2) {
-                    model.verdict.image(size: verdictMarkSize)
+                    model.verdict.answerSheetImage(size: verdictMarkSize)
                     Text(model.verdictWord)
                         .typeStyle(.verdict)
-                        .foregroundStyle(model.verdict.color)
+                        .foregroundStyle(model.verdict.answerSheetColor)
                 }
                 .accessibilityElement(children: .combine)
                 if let verdictNote = model.verdictNote {

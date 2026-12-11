@@ -49,8 +49,9 @@ import SwiftUI
 /// (AnswerSheetHead). ACCEPTED TRADE-OFF: three readings in that column run to four
 /// lines.
 ///
-/// CHOICE: the verdict is a VerdictMark, which carries its own colour, so a ✓ can't be
-/// drawn in `wrong`. The texts come as shown: each reading with its quotation marks.
+/// CHOICE: the verdict is a VerdictMark, which carries its own colours, so a ✓ can't be
+/// drawn in `missedVerdict`, the red a miss is drawn in here. The texts come as shown:
+/// each reading with its quotation marks.
 ///
 /// CHOICE: the diff slot takes an AnswerDiff, not any view, so a typed answer's miss is
 /// the one thing it can hold.

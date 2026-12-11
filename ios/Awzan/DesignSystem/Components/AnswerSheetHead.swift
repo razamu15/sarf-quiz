@@ -64,10 +64,10 @@ struct AnswerSheetHead: View {
         HStack(alignment: .top, spacing: Midad.space3) {
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: Midad.space2) {
-                    verdict.image(size: verdictMarkSize)
+                    verdict.answerSheetImage(size: verdictMarkSize)
                     Text(verdictWord)
                         .typeStyle(.verdict)
-                        .foregroundStyle(verdict.color)
+                        .foregroundStyle(verdict.answerSheetColor)
                 }
                 .accessibilityElement(children: .combine)
                 if let openLine {
