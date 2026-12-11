@@ -274,12 +274,12 @@ enum QuizCopy {
 
     /// The head of the Why? card's column of what was picked.
     ///
-    /// Used by: QuizWhySection; QuizCopyTests.
+    /// Used by: QuizWhySection, the welcome screen's third step; QuizCopyTests.
     static let whyYouPicked = "You picked"
 
     /// The head of the Why? card's column of what the row is.
     ///
-    /// Used by: QuizWhySection; QuizCopyTests.
+    /// Used by: QuizWhySection, the welcome screen's third step; QuizCopyTests.
     static let whyItIs = "It is"
 
     /// The Why? card's one button, which closes it.
