@@ -18,7 +18,7 @@ struct AnswerSheetHeadTests {
     private func head(size: DynamicTypeSize) throws -> RenderedView {
         try RenderedView(
             AnswerSheetHead(
-                verdict: .tick, verdictWord: "Correct", verdictNote: nil, openLine: nil,
+                verdict: .tick, verdictWord: "Correct", verdictNote: nil,
                 fullTable: AnswerSheetButton("Full table") {}
             )
             .frame(width: 342)
@@ -57,15 +57,16 @@ struct AnswerSheetHeadTests {
         #expect(abs(drawn.fullTable.width - alone.width) < 2, "\(drawn.fullTable) \(alone)")
     }
 
-    /// At the largest text the open line holds whole, inside the sheet, and Full table
-    /// stacks under it. The line is measured in a head with no Full table, where it is
-    /// the one `inkMuted`, since Full table's ink edges come close to it.
-    @Test func atTheLargestTextTheOpenLineHoldsAndFullTableIsUnderIt() throws {
+    /// At the largest text the note holds whole, inside the sheet, and Full table stacks
+    /// under it. The note is measured in a head with no Full table, where it is the one
+    /// `inkMuted`, since Full table's ink edges come close to it.
+    @Test func atTheLargestTextTheNoteHoldsAndFullTableIsUnderIt() throws {
         func head(fullTable: AnswerSheetButton?) throws -> RenderedView {
             try RenderedView(
                 AnswerSheetHead(
-                    verdict: .tick, verdictWord: "Correct", verdictNote: nil,
-                    openLine: AnswerSheetButton("Drag up to see why") {}, fullTable: fullTable
+                    verdict: .tick, verdictWord: "Correct",
+                    verdictNote: [.plain("Two rows right · "), .axisName("Pronoun"), .plain(" missed.")],
+                    fullTable: fullTable
                 )
                 .frame(width: 342)
                 .environment(\.dynamicTypeSize, .accessibility5)

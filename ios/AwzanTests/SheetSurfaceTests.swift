@@ -1,4 +1,4 @@
-// The top of the sheet panel: the bar drawn still, the bar as a handle, or no bar.
+// The top of the sheet panel: the bar drawn still, the bar as a handle, read by VoiceOver or not, or no bar.
 
 import SwiftUI
 import Testing
@@ -19,6 +19,13 @@ struct SheetSurfaceTests {
         let still = try panel(.drawn)
         let handle = try panel(.handle(label: "Show the explanation") {})
         #expect(still.contains(Midad.lineStrong))
+        #expect(try still.difference(from: handle).area == 0)
+    }
+
+    /// A handle VoiceOver skips looks as any handle does.
+    @Test func aHandleSkippedByVoiceOverIsDrawnAsTheStillBarIs() throws {
+        let still = try panel(.drawn)
+        let handle = try panel(.handleSkippedByVoiceOver {})
         #expect(try still.difference(from: handle).area == 0)
     }
 

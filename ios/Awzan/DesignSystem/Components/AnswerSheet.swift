@@ -19,9 +19,10 @@ import SwiftUI
 /// The verdict is a mark, a word and a colour together. Every Arabic run in the
 /// facts, notes and tips is isolated.
 ///
-/// It stands at one of two heights. Short, it shows the verdict, the note (or, when it
-/// is given one, a line that opens the sheet in the note's place), Full table and Continue; a short sheet whose every block fits its short room shows them all and
-/// has no handle. Tall, it shows every block; with less tall room than it needs, the
+/// It stands at one of two heights. Short, it shows the verdict, the note, Full table
+/// and Continue, and, when it is given one after a miss, a See why tab on its top edge
+/// that opens it; a short sheet whose every block fits its short room shows them all and
+/// has no handle and no tab. Tall, it shows every block; with less tall room than it needs, the
 /// head and Continue stay put and the diff, the facts and the tips scroll between
 /// them.
 ///
@@ -30,9 +31,13 @@ import SwiftUI
 /// slides in or out above Continue. On a tall sheet's details that scroll, a drag up
 /// scrolls them, and a drag down scrolls them back to their top and then closes the sheet
 /// (AnswerSheetDragTracker). Let go, it settles at the nearer height, the finger's speed
-/// counted, with a spring (at once under Reduce Motion). A tap on its handle moves it the
-/// same way: one openness, from 0 short to 1 tall, sets the sheet's height, whether a
-/// finger or the spring moves it.
+/// counted, with a spring (at once under Reduce Motion). A tap on its handle or its tab
+/// moves it the same way: one openness, from 0 short to 1 tall, sets the sheet's height,
+/// whether a finger or the spring moves it. The tab fades as it opens.
+///
+///                 ( ⌃ See why )
+///     ╭────────────────────────────────────╮
+///     ✕ Not quite                [▦ Full table]
 ///
 /// CHOICE: the quiz screen docks it as a bottom inset, raises it, keeps which height
 /// it rests at and measures its room, and plays the success or error haptic; the sheet
@@ -54,7 +59,7 @@ public struct AnswerSheet: View {
     private let verdict: VerdictMark
     private let verdictWord: String
     private let verdictNote: [AnswerSheetNotePart]?
-    private let openLine: String?
+    private let seeWhy: String?
     private let fullTable: AnswerSheetButton?
     private let diff: AnswerDiff?
     private let facts: AnswerSheetFacts
@@ -89,9 +94,9 @@ public struct AnswerSheet: View {
     ///   - verdictWord: `Correct` or `Not quite`.
     ///   - verdictNote: the line under the verdict, such as which parse rows were missed,
     ///     in parts so each axis name can be set in semibold; nil for none.
-    ///   - openLine: the words of a line that stands in for the note while the sheet is
-    ///     short with more to show, and opens it as its handle does; nil keeps the note.
-    ///     Left out, it is nil.
+    ///   - seeWhy: the words of the tab on the sheet's top edge while it is short with
+    ///     more to show, which opens it as its handle does; nil draws no tab. Left out,
+    ///     it is nil.
     ///   - fullTable: the small button that opens the table; nil when the question names
     ///     no chart, as a derived noun's doesn't.
     ///   - diff: a typed answer's miss; nil otherwise.
@@ -108,9 +113,9 @@ public struct AnswerSheet: View {
         verdict: VerdictMark,
         verdictWord: String,
         verdictNote: [AnswerSheetNotePart]?,
-        // CHOICE: the open line defaults to none, as Quit does, so the sheets drawn
-        // outside a quiz keep their note.
-        openLine: String? = nil,
+        // CHOICE: the tab defaults to none, as Quit does, so the sheets drawn outside a
+        // quiz have none.
+        seeWhy: String? = nil,
         fullTable: AnswerSheetButton?,
         diff: AnswerDiff?,
         facts: AnswerSheetFacts,
@@ -125,7 +130,7 @@ public struct AnswerSheet: View {
         self.verdict = verdict
         self.verdictWord = verdictWord
         self.verdictNote = verdictNote
-        self.openLine = openLine
+        self.seeWhy = seeWhy
         self.fullTable = fullTable
         self.diff = diff
         self.facts = facts
@@ -141,8 +146,7 @@ public struct AnswerSheet: View {
             AnswerSheetWindow(openness: openness, tallLimit: tallWindowLimit) {
                 blocks
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tallBlocksHeight = $0 }
-                // The short head is measured with the open line, as a short sheet draws it.
-                head(openLine: openLine.map { AnswerSheetButton($0) {} })
+                head
                     .hidden()
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { shortHeadHeight = $0 }
             }
@@ -151,6 +155,8 @@ public struct AnswerSheet: View {
             .clipShape(Rectangle().inset(by: -Midad.space1))
             continueAction
         }
+        // Over the sheet's top edge, so it changes none of the sheet's heights.
+        .overlay(alignment: .top) { seeWhyTab }
         .gesture(pan)
         .background(alignment: .top) { measured }
         .environment(\.layoutDirection, .leftToRight)
@@ -158,7 +164,7 @@ public struct AnswerSheet: View {
 
     /// Whether the sheet rests at its tall height, every block in view.
     ///
-    /// Used by: blocks, openLineButton, otherHeight, pan and openness.
+    /// Used by: seeWhyTab, grabBar, otherHeight, pan and openness.
     private var standsTall: Bool {
         Self.drawsEveryBlock(at: height, shortRoom: room.short, everyBlockHeight: everyBlockHeight)
     }
@@ -174,12 +180,36 @@ public struct AnswerSheet: View {
         }
     }
 
-    /// The handle to the other height, which a tap moves the sheet to.
+    /// The handle to the other height, which a tap moves the sheet to. While the tab is
+    /// drawn VoiceOver skips the handle, as the tab is the button that says it.
     ///
     /// Used by: the body.
     private var grabBar: SheetGrabBar? {
         otherHeight.map { button in
-            .handle(label: button.label) { withAnimation(settleMotion) { button.action() } }
+            let action = { withAnimation(settleMotion) { button.action() } }
+            return drawsSeeWhyTab ? .handleSkippedByVoiceOver(action: action) : .handle(label: button.label, action: action)
+        }
+    }
+
+    /// Whether the tab is drawn: after a miss, on a short sheet with more to show.
+    ///
+    /// Used by: grabBar and seeWhyTab.
+    private var drawsSeeWhyTab: Bool {
+        seeWhy != nil && Self.drawsSeeWhyTab(at: height, drawsEveryBlock: standsTall)
+    }
+
+    /// The tab on the sheet's top edge, half above it, fading as the sheet opens. Once it
+    /// has faded it takes no tap and VoiceOver skips it.
+    ///
+    /// Used by: the body, over the sheet.
+    @ViewBuilder private var seeWhyTab: some View {
+        if let seeWhy, drawsSeeWhyTab, case .short(let open) = height {
+            let opacity = Self.seeWhyTabOpacity(openness: openness)
+            AnswerSheetSeeWhyTab(button: AnswerSheetButton(seeWhy) { withAnimation(settleMotion) { open.action() } })
+                .alignmentGuide(.top) { $0.height / 2 }
+                .opacity(opacity)
+                .allowsHitTesting(opacity > 0)
+                .accessibilityHidden(opacity == 0)
         }
     }
 
@@ -224,7 +254,7 @@ public struct AnswerSheet: View {
     /// How far open the sheet stands, from 0 short to 1 tall, where it rests moved by the
     /// finger. Until both heights are measured, where it rests.
     ///
-    /// Used by: the body, for the window's height.
+    /// Used by: the body, for the window's height; seeWhyTab, for its fade.
     private var openness: CGFloat {
         let resting: CGFloat = standsTall ? 1 : 0
         guard let travel, travel > 0 else { return resting }
@@ -243,7 +273,7 @@ public struct AnswerSheet: View {
 
     /// How the sheet settles after a drag or a tap on its handle.
     ///
-    /// Used by: grabBar, openLineButton and settle(after:).
+    /// Used by: grabBar, seeWhyTab and settle(after:).
     private var settleMotion: Animation? {
         SheetDrag.settleMotion(reduceMotion: reduceMotion)
     }
@@ -256,7 +286,7 @@ public struct AnswerSheet: View {
     private var measured: some View {
         ZStack(alignment: .top) {
             SheetSurface(grabBar: nil, drag: nil) {
-                head(openLine: nil)
+                head
                 details
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { detailsHeight = $0 }
                 continueAction
@@ -278,7 +308,7 @@ public struct AnswerSheet: View {
     /// Used by: the body, in the window.
     private var blocks: some View {
         VStack(alignment: .leading, spacing: Midad.space3) {
-            head(openLine: openLineButton)
+            head
             // The details straight in the scroll view: a stack round them moves them
             // by a fraction of a point.
             scrolling(details)
@@ -316,24 +346,11 @@ public struct AnswerSheet: View {
         .padding(.top, Midad.space1)
     }
 
-    /// The line that opens the sheet, while it rests short with more to show and has
-    /// one; nil otherwise, and the head draws the note.
-    ///
-    /// Used by: blocks.
-    private var openLineButton: AnswerSheetButton? {
-        guard let openLine, case .short(let open) = height,
-              Self.drawsOpenLine(at: height, drawsEveryBlock: standsTall) else { return nil }
-        return AnswerSheetButton(openLine) { withAnimation(settleMotion) { open.action() } }
-    }
-
-    /// The verdict and the note or the open line, with Full table beside them or, at
-    /// the accessibility sizes, under the note.
+    /// The verdict and the note, with Full table beside them or, at the accessibility
+    /// sizes, under the note.
     ///
     /// Used by: blocks; the body, for the short head it measures; measured.
-    private func head(openLine: AnswerSheetButton?) -> some View {
-        AnswerSheetHead(
-            verdict: verdict, verdictWord: verdictWord, verdictNote: verdictNote, openLine: openLine,
-            fullTable: fullTable
-        )
+    private var head: some View {
+        AnswerSheetHead(verdict: verdict, verdictWord: verdictWord, verdictNote: verdictNote, fullTable: fullTable)
     }
 }

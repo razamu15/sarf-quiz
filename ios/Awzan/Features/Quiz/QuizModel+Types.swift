@@ -182,9 +182,9 @@ extension QuizModel {
         /// On a wrong parse card, which rows were missed, each row's name a part of its
         /// own; nil otherwise.
         let verdictNote: [AnswerSheetNotePart]?
-        /// After a wrong answer, the line the short sheet shows in the note's place, which
+        /// After a wrong answer, the words of the tab on the short sheet's top edge, which
         /// opens it; nil after a right one.
-        let openLine: String?
+        let seeWhy: String?
         /// The chart the Full table button opens; nil when the word sits in no chart.
         let fullTable: FullTableChart?
         /// A typed answer that missed; nil otherwise.

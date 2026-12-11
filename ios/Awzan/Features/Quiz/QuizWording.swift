@@ -142,11 +142,11 @@ enum QuizCopy {
         return line + [.axisName(lastMissed), .plain(" missed.")]
     }
 
-    /// The line that stands in for the note on a short sheet after a wrong answer, any
-    /// kind of question, and opens the sheet.
+    /// The tab on a short sheet's top edge after a wrong answer, any kind of question,
+    /// which opens the sheet.
     ///
     /// Used by: QuizModel.answerSheet; QuizCopyTests.
-    static let dragUpToSeeWhy = "Drag up to see why"
+    static let seeWhy = "See why"
 
     /// The label of the typed word in a typed miss.
     ///

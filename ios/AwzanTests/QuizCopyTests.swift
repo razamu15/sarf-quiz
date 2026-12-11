@@ -124,9 +124,9 @@ struct QuizCopyTests {
         #expect(QuizCopy.hideTheExplanation == "Hide the explanation")
     }
 
-    /// The short sheet's line after a miss, which opens it.
-    @Test func theLineThatOpensTheShortSheet() {
-        #expect(QuizCopy.dragUpToSeeWhy == "Drag up to see why")
+    /// The short sheet's tab after a miss, which opens it.
+    @Test func theTabThatOpensTheShortSheet() {
+        #expect(QuizCopy.seeWhy == "See why")
     }
 
     /// The Why? button on a missed row, and its card's heads and button.

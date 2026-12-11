@@ -73,6 +73,12 @@ public struct SheetSurface<Content: View>: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(label)
+        case .handleSkippedByVoiceOver(let action)?:
+            Button(action: action) {
+                barStrip.contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHidden(true)
         case nil:
             Color.clear.frame(height: Midad.space5)
         }

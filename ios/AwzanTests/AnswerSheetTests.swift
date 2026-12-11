@@ -198,11 +198,43 @@ struct AnswerSheetTests {
         #expect(!AnswerSheet.drawsEveryBlock(at: short, shortRoom: 240, everyBlockHeight: nil))
     }
 
-    /// The open line stands in for the note only on a short sheet with more to show.
-    @Test func whenTheHeadDrawsTheOpenLine() {
-        #expect(AnswerSheet.drawsOpenLine(at: short, drawsEveryBlock: false))
-        #expect(!AnswerSheet.drawsOpenLine(at: short, drawsEveryBlock: true))
-        #expect(!AnswerSheet.drawsOpenLine(at: tall, drawsEveryBlock: true))
+    /// The See why tab is drawn only on a short sheet with more to show.
+    @Test func whenTheSheetDrawsTheSeeWhyTab() {
+        #expect(AnswerSheet.drawsSeeWhyTab(at: short, drawsEveryBlock: false))
+        #expect(!AnswerSheet.drawsSeeWhyTab(at: short, drawsEveryBlock: true))
+        #expect(!AnswerSheet.drawsSeeWhyTab(at: tall, drawsEveryBlock: true))
+    }
+
+    /// The tab shows whole at rest and is gone a quarter of the way open; a short sheet
+    /// pulled down keeps it whole.
+    @Test func theSeeWhyTabFadesByAQuarterOpen() {
+        #expect(AnswerSheet.seeWhyTabOpacity(openness: 0) == 1)
+        #expect(AnswerSheet.seeWhyTabOpacity(openness: -0.2) == 1)
+        #expect(AnswerSheet.seeWhyTabOpacity(openness: 0.125) == 0.5)
+        #expect(AnswerSheet.seeWhyTabOpacity(openness: 0.25) == 0)
+        #expect(AnswerSheet.seeWhyTabOpacity(openness: 1) == 0)
+    }
+
+    /// A short sheet after a miss draws the tab's gold on its top edge, and stands no
+    /// taller for it; a tall sheet, or a short one with no tab, draws no gold.
+    @Test func theSeeWhyTabIsDrawnOnlyOnAShortSheetAndChangesNoHeight() throws {
+        func drawn(_ height: AnswerSheetHeight, seeWhy: String?) throws -> RenderedView {
+            try RenderedView(
+                AnswerSheet(
+                    verdict: .cross, verdictWord: "Not quite", verdictNote: nil, seeWhy: seeWhy, fullTable: nil,
+                    diff: nil, facts: Self.sharibat, tips: [], continueButton: AnswerSheetButton("") {},
+                    height: height, room: unmeasured
+                )
+                .frame(width: 390)
+                .padding(.top, 40)
+            )
+        }
+        let withTab = try drawn(short, seeWhy: "See why")
+        let withoutTab = try drawn(short, seeWhy: nil)
+        #expect(withTab.contains(Midad.selectLine))
+        #expect(!withoutTab.contains(Midad.selectLine))
+        #expect(withTab.size == withoutTab.size)
+        #expect(!(try drawn(tall, seeWhy: "See why")).contains(Midad.selectLine))
     }
 
     /// A sheet at this height, with these facts.

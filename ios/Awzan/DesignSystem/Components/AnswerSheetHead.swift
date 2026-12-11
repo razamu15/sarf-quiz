@@ -15,24 +15,15 @@ import SwiftUI
 ///     Four rows right · **Pronoun** missed.
 ///     [▦ Full table]
 ///
-/// On a short sheet that has more to show, a line that opens it may stand in for the
-/// note:
-///
-///     ✕ Not quite                              [▦ Full table]
-///     ⌃ Drag up to see why
-///
 /// Used by: AnswerSheet, for its blocks, the short head it measures, and its measured
 /// copy.
 struct AnswerSheetHead: View {
     let verdict: VerdictMark
     let verdictWord: String
     let verdictNote: [AnswerSheetNotePart]?
-    /// The line that opens the sheet, drawn in place of the note; nil draws the note.
-    let openLine: AnswerSheetButton?
     let fullTable: AnswerSheetButton?
 
     @ScaledMetric(relativeTo: .title3) private var verdictMarkSize: CGFloat = 20
-    @ScaledMetric(relativeTo: .body) private var chevronSize: CGFloat = 13
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Whether Full table goes under the note rather than beside the column: at the
@@ -57,9 +48,7 @@ struct AnswerSheetHead: View {
                         .foregroundStyle(verdict.answerSheetColor)
                 }
                 .accessibilityElement(children: .combine)
-                if let openLine {
-                    openLineButton(openLine)
-                } else if let verdictNote {
+                if let verdictNote {
                     AnswerSheet.noteText(verdictNote)
                         .typeStyle(.body)
                         .foregroundStyle(Midad.inkMuted)
@@ -75,25 +64,6 @@ struct AnswerSheetHead: View {
                 fullTableButton
             }
         }
-    }
-
-    /// The line that opens the sheet: an up chevron and its words, set as the note is.
-    ///
-    /// Used by: body, in place of the note.
-    private func openLineButton(_ openLine: AnswerSheetButton) -> some View {
-        Button(action: openLine.action) {
-            HStack(alignment: .firstTextBaseline, spacing: Midad.space1) {
-                Image(systemName: "chevron.up")
-                    .font(.system(size: chevronSize, weight: .semibold))
-                    .accessibilityHidden(true)
-                Text(openLine.label.bidiIsolated)
-                    .typeStyle(.body)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .foregroundStyle(Midad.inkMuted)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
     }
 
     /// Full table, or nothing when the question names no chart.
