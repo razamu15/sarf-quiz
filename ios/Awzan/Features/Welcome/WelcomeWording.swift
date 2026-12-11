@@ -1,17 +1,20 @@
 // The words the welcome screen writes, kept apart from the view so they can be tested without drawing anything.
 
 /// The welcome screen's own words. Its title is the app's tagline, its example's
-/// labels the glossary's, and its tip the quiz's own.
+/// labels the glossary's, its column heads the Why? card's, and its tip the quiz's own.
 ///
 /// Used by: the welcome screen and its steps, More's How it works row; WelcomeWordingTests.
 enum WelcomeWording {
-    /// The three steps' headings, in order.
-    static let seeAWord = "You see a word"
-    static let sayWhatItIs = "You say what it is"
-    static let seeWhy = "You see why"
+    /// The three steps' headings, in order, each with the muted line under it where it
+    /// has one. The first step's word is its own example, so it has no line.
+    static let readAVerb = "Read an Arabic verb"
+    static let breakItDown = "Break it down"
+    static let breakItDownLine = "Pick its tense, iʿrāb and pronoun."
+    static let learnFromEachMiss = "Learn from each miss"
+    static let learnFromEachMissLine = "Your pick sits beside the right answer."
 
-    static let startFirstDrill = "Start my first drill"
-    static let lookAroundFirst = "Look around first"
+    /// The one button, which goes to Home.
+    static let start = "Start"
 
     /// More's row that opens the screen again.
     static let howItWorksRow = "How it works"

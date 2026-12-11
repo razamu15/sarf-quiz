@@ -1,9 +1,9 @@
-// Each Home drill's plan: five parse cards from its verb types and forms, narrowed to the types playable now.
+// Each Home drill's plan: five parse cards from its verb types, forms and voices, narrowed to the types playable now.
 
 import SarfCore
 
 extension DrillPreset {
-    // CHOICE: internal, like the two properties below. Home asks a drill only for
+    // CHOICE: internal, like the three properties below. Home asks a drill only for
     // its plan, and reads the number of words off the plan's length.
     /// How many words a drill asks about, one parse card each.
     ///
@@ -37,8 +37,21 @@ extension DrillPreset {
         }
     }
 
-    /// This drill's plan: five words to parse, from the past active and the
-    /// present active marfūʿ, in its verb types and forms, narrowed to the types
+    /// The voices this drill draws from. A drill of one voice asks no Voice row.
+    ///
+    ///     salim, mutall   maʿrūf
+    ///     mazeed          maʿrūf, majhūl
+    ///
+    /// Used by: plan(playableTypes:); DrillPresetPlanTests, DrillPresetPlanParityTests.
+    var voices: Set<Voice> {
+        switch self {
+        case .salim, .mutall: return [.malum]
+        case .mazeed:         return [.malum, .majhul]
+        }
+    }
+
+    /// This drill's plan: five words to parse, from the past and the present
+    /// marfūʿ in its voices, in its verb types and forms, narrowed to the types
     /// playable now.
     ///
     ///     DrillPreset.salim.plan(playableTypes: [.salim, .mudaaf, .mithalWaw, …])
@@ -59,8 +72,8 @@ extension DrillPreset {
         case .everyPlayableType:
             verbTypes = playableTypes
         }
-        // One voice and one mood, so no drill asks Voice or the iʿrāb.
-        return QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
+        // One mood, so no drill asks the iʿrāb. Only a drill of two voices asks Voice.
+        return QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: voices, moods: [.raf],
                         forms: forms, verbTypes: Set(verbTypes), length: .fixed(Self.wordsPerDrill))
     }
 }

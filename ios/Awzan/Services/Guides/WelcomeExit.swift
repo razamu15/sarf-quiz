@@ -1,16 +1,18 @@
-// How the student left the welcome screen: into the first drill, or to look around.
+// How the student left the welcome screen: by its Start, or by a button an earlier build had.
 
-/// Which of the welcome screen's two buttons the student last left it by. Saved, so
-/// the screen shows only once.
+/// How the student last left the welcome screen. Saved, so the screen shows only once.
 ///
-///     startedFirstDrill    Start my first drill
-///     lookedAroundFirst    Look around first
+///     started              Start
+///     startedFirstDrill    Start my first drill, saved by earlier builds
+///     lookedAroundFirst    Look around first, saved by earlier builds
 ///
-/// The raw values are stored: never rename one.
+/// The raw values are stored: never rename one. The two earlier ones are kept so a
+/// student who left the welcome on an earlier build does not see it again.
 ///
-/// Used by: GuidesSeen (saves the last one), WelcomeVisit.atLaunch(seen:), the welcome
-/// screen's model; GuidesSeenTests.
+/// Used by: GuidesSeen (saves the last one), WelcomeVisit.atLaunch(seen:),
+/// AppModel.leaveWelcome(); GuidesSeenTests.
 enum WelcomeExit: String, CaseIterable, Sendable {
+    case started
     case startedFirstDrill
     case lookedAroundFirst
 }

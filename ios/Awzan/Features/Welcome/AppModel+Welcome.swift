@@ -11,43 +11,24 @@ extension AppModel {
         welcome = .fromMore
     }
 
-    // CHOICE: both ways out land on Home, so a drill started from More's How it works
-    // also ends on Home, as one from the first launch does.
-    /// Takes the welcome screen down onto Home, at its root, and saves how it was left so
-    /// it does not show at the next launch.
+    // CHOICE: Start lands on Home from More's How it works too, as it does at the first launch.
+    /// Takes the welcome screen down onto Home, at its root, and saves it as left so it
+    /// does not show at the next launch.
     ///
     /// Used by: the welcome's model, through makeWelcomeModel(); WelcomeVisitTests.
-    func leaveWelcome(_ exit: WelcomeExit) {
-        guidesSeen.leaveWelcome(exit)
+    func leaveWelcome() {
+        guidesSeen.leaveWelcome(.started)
         welcome = nil
         selectedTab = .home
         tabStacks.popToRoot(.home)
     }
 
-    /// A new welcome model: يَكْتُبُونَ as its example, a Home model of its own for the
-    /// Sound verbs drill, and the welcome taken down once that drill's quiz is up, or at
-    /// Look around first.
+    /// A new welcome model: يَكْتُبُونَ as its example, and Start taking the welcome down.
     ///
     /// Used by: the welcome screen; WelcomeModelTests.
     func makeWelcomeModel() -> WelcomeModel {
-        // Made as makeHomeModel() makes Home's, but its quiz takes the welcome down once up.
-        let drills = HomeModel(
-            historyReads: HomeHistoryReads(stats: stats), lexicon: lexicon, conjugation: conjugation,
-            playableTypes: { self.playableTypes },
-            offersStats: { self.settings.showsStatsAndHistory },
-            openQuiz: { pool, sessionKind in
-                let opening = self.openQuiz(drawingFrom: pool, as: sessionKind)
-                switch opening {
-                case .opened:                              self.leaveWelcome(.startedFirstDrill)
-                // Nothing opened: the welcome stays up, and its Start says why.
-                case .gaveNoQuestion, .anotherQuizShowing: break
-                }
-                return opening
-            },
-            quotes: HomeQuote.bundled)
-        return WelcomeModel(
+        WelcomeModel(
             example: WelcomeExample.make(from: .yaktubuna, lexicon: lexicon, conjugation: conjugation),
-            drills: drills,
-            lookAround: { self.leaveWelcome(.lookedAroundFirst) })
+            leave: { self.leaveWelcome() })
     }
 }

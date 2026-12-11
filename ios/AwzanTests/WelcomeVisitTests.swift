@@ -23,6 +23,8 @@ final class WelcomeVisitTests {
 
     @Test func theRuleAtLaunch() {
         #expect(WelcomeVisit.atLaunch(seen: nil) == .firstLaunch)
+        #expect(WelcomeVisit.atLaunch(seen: .started) == nil)
+        // Left on an earlier build, by one of its two buttons.
         #expect(WelcomeVisit.atLaunch(seen: .startedFirstDrill) == nil)
         #expect(WelcomeVisit.atLaunch(seen: .lookedAroundFirst) == nil)
     }
@@ -34,30 +36,30 @@ final class WelcomeVisitTests {
 
     @Test func onceLeftItStaysDownAfterARelaunch() throws {
         let guides = GuidesSeenStoreInMemory()
-        try loadApp(guides: guides).leaveWelcome(.lookedAroundFirst)
+        try loadApp(guides: guides).leaveWelcome()
         #expect(try loadApp(guides: guides).welcome == nil)
     }
 
-    /// Look around first lands on Home at its root, from whichever tab it was opened over.
+    /// Start lands on Home at its root, from whichever tab it was opened over.
     @Test func leavingItLandsOnHome() throws {
         let app = try loadApp()
         app.selectedTab = .more
         app.tabStacks.home = .statsAndHistory
-        app.leaveWelcome(.lookedAroundFirst)
+        app.leaveWelcome()
         #expect(app.welcome == nil)
-        #expect(app.guidesSeen.welcomeExit == .lookedAroundFirst)
+        #expect(app.guidesSeen.welcomeExit == .started)
         #expect(app.selectedTab == .home)
         #expect(app.tabStacks.isAtRoot(.home))
     }
 
     @Test func moreOpensItAgain() throws {
         let app = try loadApp()
-        app.leaveWelcome(.startedFirstDrill)
+        app.leaveWelcome()
         app.openWelcome()
         #expect(app.welcome == .fromMore)
-        app.leaveWelcome(.lookedAroundFirst)
+        app.leaveWelcome()
         #expect(app.welcome == nil)
-        #expect(app.guidesSeen.welcomeExit == .lookedAroundFirst)
+        #expect(app.guidesSeen.welcomeExit == .started)
     }
 
     /// A screenshot launch holds it back and saves nothing, so the next launch still shows it.

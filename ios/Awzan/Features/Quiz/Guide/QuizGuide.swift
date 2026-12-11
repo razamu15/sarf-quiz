@@ -7,14 +7,16 @@ import SarfQuiz
 // is checked, the first checked step from the student's place shows, passing over the
 // asked steps they answered without; before Check, a checked step waits.
 // CHOICE: moving on to the next question passes the checked step shown on the last
-// one, so its callout does not come back on every later answer.
+// one and the checked steps right after it, so no checked callout comes back on a
+// later answer.
 /// The callouts of one quiz type on one Quiz screen. It shows one step at a time, the
 /// one for the screen's stage, and ends, for good, at the last step's Next or at Skip.
 ///
-///     guide.shownStep(at: .asked)          1 of 3, the first row
-///     guide.next(at: .asked)               2 of 3, Check
+///     guide.shownStep(at: .asked)          1 of 4, the first row
+///     guide.next(at: .asked)               2 of 4, Check
 ///     guide.next(at: .asked)               nothing until Check
-///     guide.shownStep(at: .checkedRight)   3 of 3, the sheet
+///     guide.shownStep(at: .checkedRight)   3 of 4, the answer card
+///     guide.next(at: .checkedRight)        4 of 4, the answer card, on the same question
 ///     guide.next(at: .checkedRight)        finished, saved; nothing more
 ///
 /// Used by: AppModel.startQuizGuide(for:) (makes one), the Quiz screen (holds it in its
@@ -84,13 +86,21 @@ final class QuizGuide {
         end(.skipped)
     }
 
-    /// The student moved on from a question at `stage`: a checked step shown there
-    /// counts as passed.
+    /// The student moved on from a question at `stage`: a checked step shown there,
+    /// and the checked steps right after it, count as passed. Past the last, the
+    /// callouts end as finished.
+    ///
+    ///     Continue on 3 of 4    3 and 4 passed, finished
     ///
     /// Used by: the Quiz screen, at Continue; QuizGuideTests.
     func questionLeft(at stage: QuizGuideStage) {
         guard stage != .asked, let index = shownIndex(at: stage) else { return }
-        pass(through: index)
+        // The checked steps after it belong to the question left, and never wait for the next one.
+        var lastOfQuestion = index
+        while lastOfQuestion + 1 < steps.count, steps[lastOfQuestion + 1].showsOnceChecked {
+            lastOfQuestion += 1
+        }
+        pass(through: lastOfQuestion)
     }
 
     /// The step the screen's stage shows: before Check, the current step if it is an

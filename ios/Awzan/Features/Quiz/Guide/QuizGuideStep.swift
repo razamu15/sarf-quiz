@@ -5,15 +5,17 @@
 /// waits until the screen reaches its own.
 ///
 ///     whileAsked(Check)                              before Check
-///     onceChecked(right: sheet, missed: sheet,
+///     onceChecked(right: card, missed: card,
 ///                 missedWithWhyButtons: a Why? row)  after Check
+///
+/// Two checked steps in a row both show on the same checked question, one after the other.
 ///
 /// Used by: QuizGuidePlan (a type's ordered steps), QuizGuide (walks them);
 /// QuizGuideWordingTests.
 enum QuizGuideStep: Equatable, Sendable {
     case whileAsked(QuizGuideCallout)
-    /// `missedWithWhyButtons` is nil for a type whose answers never have Why? buttons;
-    /// a miss then gets `missed`.
+    /// `missedWithWhyButtons` is nil when a miss reads the same with or without Why?
+    /// buttons, as for a type that never has them; a miss then gets `missed`.
     case onceChecked(right: QuizGuideCallout, missed: QuizGuideCallout, missedWithWhyButtons: QuizGuideCallout?)
 
     /// The callout this step shows at `stage`; nil when the step is for the other stage.
@@ -37,6 +39,16 @@ enum QuizGuideStep: Equatable, Sendable {
             return missed
         case (.onceChecked(_, let missed, let missedWithWhyButtons), .checkedMissedWithWhyButtons):
             return missedWithWhyButtons ?? missed
+        }
+    }
+
+    /// Whether the step shows once the question is checked.
+    ///
+    /// Used by: QuizGuide.questionLeft(at:), to pass every checked step of the question left.
+    var showsOnceChecked: Bool {
+        switch self {
+        case .whileAsked:  return false
+        case .onceChecked: return true
         }
     }
 }
