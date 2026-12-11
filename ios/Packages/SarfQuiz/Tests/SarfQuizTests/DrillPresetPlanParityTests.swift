@@ -88,15 +88,29 @@ struct DrillPresetPlanParityTests {
         }
     }
 
+    // ACCEPTED TRADE-OFF, Mazīd fīhi's majhūl: every JS drill is maʿrūf only, and the
+    // app's Mazīd fīhi drill also deals majhūl. The plans are compared with the
+    // drill's own voices, and the pools in the JS's voices.
+    /// A drill's plan with these voices in place of its own.
+    ///
+    /// Used by: everyPoolHoldsTheJSWords.
+    private func voiced(_ plan: QuizPlan, _ voices: Set<Voice>) -> QuizPlan {
+        QuizPlan(quizType: plan.quizType, tenses: plan.tenses, voices: voices, moods: plan.moods, forms: plan.forms,
+                 verbTypes: plan.verbTypes, length: plan.length)
+    }
+
     /// Each drill's plan is the JS's: the same quiz type, charts, forms and verb
-    /// types. The JS plan keeps `quizPlan`'s default count, which its drill never
-    /// reads; it draws `wordsPerDrill` words, and Swift's plan says so.
+    /// types, in the drill's own voices. The JS plan keeps `quizPlan`'s default
+    /// count, which its drill never reads; it draws `wordsPerDrill` words, and
+    /// Swift's plan says so.
     @Test func everyPlanMatches() throws {
         var mismatches: [String] = []
         for dumped in dump.cases {
             for dumpedDrill in dumped.drills {
                 let js = dumpedDrill.plan.quizPlan
-                let expected = QuizPlan(quizType: js.quizType, tenses: js.tenses, voices: js.voices, moods: js.moods,
+                #expect(js.voices == [.malum], "\(dumped.name) · \(dumpedDrill.preset): the JS drill is maʿrūf only")
+                let expected = QuizPlan(quizType: js.quizType, tenses: js.tenses,
+                                        voices: try drill(dumpedDrill).voices, moods: js.moods,
                                         forms: js.forms, verbTypes: js.verbTypes,
                                         length: .fixed(dump.wordsPerDrill))
                 let plan = try drill(dumpedDrill).plan(playableTypes: dumped.playableTypes)
@@ -108,13 +122,14 @@ struct DrillPresetPlanParityTests {
         #expect(mismatches.isEmpty, "\(mismatches.count) differ: \(mismatches)")
     }
 
-    /// Each drill's pool holds as many words as the JS's, so Home offers the
-    /// drills the JS offers.
+    /// Each drill's pool, in the JS's voices, holds as many words as the JS's, so
+    /// Home offers the drills the JS offers.
     @Test func everyPoolHoldsTheJSWords() throws {
         var mismatches: [String] = []
         for dumped in dump.cases {
             for dumpedDrill in dumped.drills {
-                let plan = try drill(dumpedDrill).plan(playableTypes: dumped.playableTypes)
+                let plan = voiced(try drill(dumpedDrill).plan(playableTypes: dumped.playableTypes),
+                                  dumpedDrill.plan.quizPlan.voices)
                 let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
                 // The JS pool reads a plan with no verb types as every playable type; this one admits no words.
                 let expectedWords = plan.verbTypes.isEmpty ? 0 : dumpedDrill.cells

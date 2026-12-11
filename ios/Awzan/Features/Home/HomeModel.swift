@@ -197,7 +197,7 @@ final class HomeModel {
     }
 
     // ACCEPTED TRADE-OFF: the three walks run at once when Home first appears.
-    // Mazīd fīhi's is the widest, 11,312 words; a Start tapped before it ends waits for it.
+    // Mazīd fīhi's is the widest, 18,340 words in both voices; a Start tapped before it ends waits for it.
     /// Every word a plan admits, found off the main actor.
     ///
     /// Used by: currentWalk(of:).

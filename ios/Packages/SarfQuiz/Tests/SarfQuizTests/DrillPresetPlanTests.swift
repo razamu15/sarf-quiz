@@ -56,7 +56,8 @@ private let shippedGate = ContentGate(mahmuz: false, lafif: false)
 @Suite("Home's drills") @MainActor
 struct DrillPresetPlanTests {
     /// Each drill's plan under v1's gate, typed out from the Home spec's table.
-    /// Mahmūz is held back, and lafīf has no engine, so neither is in a plan.
+    /// Mahmūz is held back, and lafīf has no engine, so neither is in a plan. Only
+    /// Mazīd fīhi takes majhūl.
     @Test func theShippedPlans() throws {
         let playable = try playableTypes(shippedGate)
         let charts = (tenses: Set<Tense>([.madi, .mudari]), voices: Set<Voice>([.malum]), moods: Set<Mood>([.raf]))
@@ -68,7 +69,7 @@ struct DrillPresetPlanTests {
             forms: [.i], verbTypes: [.ajwafWaw, .ajwafYa, .naqisWaw, .naqisYa, .mithalWaw, .mithalYa],
             length: .fixed(5)))
         #expect(DrillPreset.mazeed.plan(playableTypes: playable) == QuizPlan(
-            quizType: .identify, tenses: charts.tenses, voices: charts.voices, moods: charts.moods,
+            quizType: .identify, tenses: charts.tenses, voices: [.malum, .majhul], moods: charts.moods,
             forms: [.ii, .iii, .iv, .v, .vi, .vii, .viii, .ix, .x],
             verbTypes: [.salim, .mudaaf, .mithalWaw, .mithalYa, .ajwafWaw, .ajwafYa, .naqisWaw, .naqisYa],
             length: .fixed(5)))
@@ -116,12 +117,12 @@ struct DrillPresetPlanTests {
         #expect(recorder.log.isEmpty)
     }
 
-    /// One voice and one mood: no drill asks Voice or the iʿrāb. Only the mazīd
-    /// drill, with its many forms, asks the form.
+    /// One mood: no drill asks the iʿrāb. Only the mazīd drill, with its many forms
+    /// and both voices, asks the form and Voice.
     @Test(arguments: [
         (DrillPreset.salim, [ParseAxis.tense, .doer]),
         (.mutall, [.tense, .doer]),
-        (.mazeed, [.form, .tense, .doer]),
+        (.mazeed, [.form, .tense, .voice, .doer]),
     ])
     func eachDrillAsksTheseRows(drill: DrillPreset, rows: [ParseAxis]) throws {
         let run = try #require(started(drill, from: try pool(of: drill, playableTypes: try playableTypes(shippedGate)),
@@ -133,5 +134,25 @@ struct DrillPresetPlanTests {
             }
             #expect(asked.map(\.axis) == rows)
         }
+    }
+
+    /// A Mazīd fīhi drill still deals five cards, each with a Voice row, and across
+    /// seeds it deals words of both voices.
+    @Test func aMazidDrillDealsBothVoices() throws {
+        let pool = try pool(of: .mazeed, playableTypes: try playableTypes(shippedGate))
+        var voicesDealt: Set<Voice> = []
+        for seed in UInt64(0)..<20 {
+            let run = try #require(started(.mazeed, from: pool, seed: seed))
+            #expect(run.questions.count == 5)
+            for question in run.questions {
+                guard case .parse(let asked) = question.response else {
+                    Issue.record("Mazīd fīhi dealt a card that is not a parse card")
+                    return
+                }
+                #expect(asked.contains { $0.axis == .voice })
+                voicesDealt.insert(try #require(question.wordSpec.shape, "a parse card's word sits in a chart").voice)
+            }
+        }
+        #expect(voicesDealt == [.malum, .majhul])
     }
 }
