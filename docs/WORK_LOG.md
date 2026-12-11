@@ -7,6 +7,21 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-11 — user testing, round 3: the welcome screen and the answer card
+
+On branch `u/ut3` (two units, `u/ut3-welcome` and `u/ut3-sheet`, merged). Not in main. Review page:
+`.lavish/user-testing-3/`. The open choices on that page are not settled; the spec and the ledger wait for them.
+
+- **Welcome:** one Start button, pinned to the foot, lands on Home. New headings. Step 3 draws the Why? card's two
+  columns.
+- **Mazīd fīhi drill** deals both voices, so its cards ask Voice.
+- **Walkthrough:** a fourth step, on the answer card, for both quiz types.
+- **Answer card:** "Not quite" is red (its own token). The readings line is gone. A "See why" tab with a bouncing
+  chevron sits on the card's top edge after a miss. The card shows the root, the verb, the root's Form I verb for
+  Forms II to X, and the facts as a labelled grid.
+- **Not built:** saying a verb has no Form I. The lexicon cannot tell that from a missing entry.
+- Cards: `docs/max/cards/ut3-welcome.md`, `docs/max/cards/ut3-sheet.md`.
+
 ## 2026-12-09 — the doer row is called Pronoun, with a lever for Subject
 
 - "Who the doer can be" reads **Pronoun** wherever the row is named: quiz card, Why? card, answer sheet, Results,
