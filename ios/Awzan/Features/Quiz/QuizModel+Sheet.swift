@@ -21,7 +21,7 @@ extension QuizModel {
             seeWhy: answer.isCorrect ? nil : QuizCopy.seeWhy,
             fullTable: Self.fullTableChart(of: question),
             typedMiss: Self.typedMiss(in: answer),
-            facts: Self.answerSheetFacts(of: question.feedback),
+            facts: Self.answerSheetFacts(of: question.feedback, doerRowName: doerRowName),
             tips: Self.answerSheetTips(for: answer, doerRowName: doerRowName),
             continueStep: run.hasNext ? .nextQuestion : .seeResults)
     }

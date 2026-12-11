@@ -57,7 +57,7 @@ struct HistoryQuestionModel {
         verdictNote = QuizModel.rowsMissed(in: answer, doerRowName: doerRowName)
         fullTable = fullTables.fullTable(of: answer.question)
         typedMiss = QuizModel.typedMiss(in: answer)
-        facts = QuizModel.answerSheetFacts(of: answer.question.feedback)
+        facts = QuizModel.answerSheetFacts(of: answer.question.feedback, doerRowName: doerRowName)
         tips = QuizModel.answerSheetTips(for: answer, doerRowName: doerRowName)
     }
 

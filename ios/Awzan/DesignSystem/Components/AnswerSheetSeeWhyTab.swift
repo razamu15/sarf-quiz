@@ -10,7 +10,7 @@ import SwiftUI
 ///     ───────────────────────── the sheet's top edge
 ///
 /// The chevron bounces gently while the tab is drawn, and stands still under Reduce
-/// Motion.
+/// Motion or where `seeWhyChevronHoldsStill` is set.
 ///
 /// CHOICE: the Why? button's look is written out again here, not shared: that button
 /// belongs to the parse rows and carries a lightbulb.
@@ -22,6 +22,7 @@ struct AnswerSheetSeeWhyTab: View {
     @ScaledMetric(relativeTo: .footnote) private var chevronSize: CGFloat = 13
     @ScaledMetric(relativeTo: .footnote) private var height: CGFloat = 28
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.seeWhyChevronHoldsStill) private var holdsStill
 
     var body: some View {
         Button(action: button.action) {
@@ -42,12 +43,12 @@ struct AnswerSheetSeeWhyTab: View {
         .fixedSize()
     }
 
-    /// The up chevron: bouncing, or still under Reduce Motion.
+    /// The up chevron: bouncing, or still under Reduce Motion or when asked to.
     @ViewBuilder private var chevron: some View {
         let image = Image(systemName: "chevron.up")
             .font(.system(size: chevronSize, weight: .semibold))
             .accessibilityHidden(true)
-        if reduceMotion {
+        if reduceMotion || holdsStill {
             image
         } else {
             image.phaseAnimator(Bounce.allCases) { chevron, bounce in
@@ -81,4 +82,13 @@ struct AnswerSheetSeeWhyTab: View {
             }
         }
     }
+}
+
+extension EnvironmentValues {
+    /// Whether the See why tab's chevron stands still, as under Reduce Motion, which a
+    /// view cannot set.
+    ///
+    /// Used by: AnswerSheetSeeWhyTab; AnswerSheetBench's short page, so its screenshot
+    /// settles.
+    @Entry var seeWhyChevronHoldsStill = false
 }

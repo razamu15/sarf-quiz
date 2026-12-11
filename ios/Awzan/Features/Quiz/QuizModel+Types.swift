@@ -171,7 +171,7 @@ extension QuizModel {
     /// the one button.
     ///
     ///     ✕ Not quite · Four rows right · **Pronoun** missed.          Full table
-    ///     تَنْصُرُ  from نَصَرَ يَنْصُرُ · Form I  ·  مُضَارِع present · …
+    ///     تَنْصُرُ · Root ن ص ر · Verb نَصَرَ يَنْصُرُ · Form I  ·  Tense مُضَارِع present · …
     ///     Pronoun: In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
     ///     Continue
     ///
@@ -189,7 +189,7 @@ extension QuizModel {
         let fullTable: FullTableChart?
         /// A typed answer that missed; nil otherwise.
         let typedMiss: TypedMiss?
-        /// The word, where it is from, its facts in one line, and its notes.
+        /// The word, where it comes from, its facts in a grid, and its notes.
         let facts: AnswerSheetFacts
         /// One for each missed row that has one, in card order, each a rule and its
         /// example under the row's name. None after a right answer.

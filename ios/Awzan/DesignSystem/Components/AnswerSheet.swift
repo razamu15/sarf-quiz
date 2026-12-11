@@ -9,9 +9,13 @@ import SwiftUI
 ///     Four rows right · **Pronoun**
 ///     missed.
 ///     (a typed answer's diff, on a miss)
-///     تَنْصُرُ                               from نَصَرَ يَنْصُرُ · Form I
-///     هِيَ       مَرْفُوع      مَعْرُوف      مُضَارِع
-///     she        marfūʿ       maʿrūf       present
+///     تَنْصُرُ
+///     Root      ن ص ر
+///     Verb      نَصَرَ يَنْصُرُ · Form I
+///     Tense      Iʿrāb      Voice      Pronoun
+///     مُضَارِع     مَرْفُوع     مَعْرُوف     هِيَ
+///     present    marfūʿ     maʿrūf     she
+///     It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
 ///     💡 **Pronoun**
 ///        In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
 ///     [            Continue            ]
@@ -100,7 +104,7 @@ public struct AnswerSheet: View {
     ///   - fullTable: the small button that opens the table; nil when the question names
     ///     no chart, as a derived noun's doesn't.
     ///   - diff: a typed answer's miss; nil otherwise.
-    ///   - facts: the word, where it is from, its facts in one line, and its notes.
+    ///   - facts: the word, where it comes from, its facts in a grid, and its notes.
     ///   - tips: one for each missed row that has one, in card order, each under its row's
 ///     name; empty draws nothing.
     ///   - continueButton: the one full-width action: `Continue`, or `See results` on

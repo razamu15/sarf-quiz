@@ -106,10 +106,16 @@ struct QuizCopyTests {
         #expect(QuizCopy.typedFieldPlaceholder == "Type it with its ḥarakāt")
     }
 
-    /// The headline says which verb the word is from, and its form when it has one.
-    @Test func theSourceLine() {
-        #expect(QuizCopy.sourceLine(citation: "نَصَرَ يَنْصُرُ", formName: "Form I") == "from نَصَرَ يَنْصُرُ · Form I")
-        #expect(QuizCopy.sourceLine(citation: "نَصَرَ يَنْصُرُ", formName: nil) == "from نَصَرَ يَنْصُرُ")
+    /// The lines under the sheet's word: their names, the word's verb with its form when
+    /// it has one, and the root's Form I verb with its meaning quoted.
+    @Test func theLinesUnderTheSheetsWord() {
+        #expect(QuizCopy.verbLine(citation: "قَدَّمَ يُقَدِّمُ", formName: "Form II") == "قَدَّمَ يُقَدِّمُ · Form II")
+        #expect(QuizCopy.verbLine(citation: "نَصَرَ يَنْصُرُ", formName: nil) == "نَصَرَ يَنْصُرُ")
+        #expect(QuizCopy.formIVerbLine(citation: "قَدُمَ يَقْدُمُ", meaning: "to be old / ancient")
+            == "قَدُمَ يَقْدُمُ · “to be old / ancient”")
+        #expect(QuizCopy.rootLabel == "Root")
+        #expect(QuizCopy.verbLabel == "Verb")
+        #expect(QuizCopy.formIVerbLabel == "Form I")
     }
 
     /// A Form I verb's bāb is named by a verb that has its vowels.

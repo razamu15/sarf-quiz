@@ -1,0 +1,98 @@
+// The gallery's pages for the answer sheet: short after a miss with its tab, tall for each kind of word, right, a typed miss, in Night and at the largest text.
+
+import SwiftUI
+
+/// The answer sheet, a page at a time: يُقَدِّمَانِ short with its See why tab, docked
+/// under a scroll view as the quiz docks it, then tall; تَنْصُرُ, a Form I word;
+/// يَشْتَرِكُونَ, whose root has no Form I; مُسْتَمِدّ answered right; يَظْهَرَ written
+/// for يَظْهَرُ; and يُقَدِّمَانِ tall in Night and at the largest text.
+///
+/// CHOICE: a bench of its own, as the quiz's pages fill their file. Its ids start
+/// `answer-sheet-`, which the screenshot script takes.
+///
+/// Used by: DesignSystemGallery, through `benches`.
+struct AnswerSheetBench: View {
+    /// One page. The raw value is the name a screenshot asks for.
+    ///
+    /// Used by: `benches`, the body's switch, and AnswerSheetBenchTests.
+    enum Page: String, CaseIterable {
+        case shortMiss = "answer-sheet-short-miss"
+        case formII = "answer-sheet-form-ii"
+        case formI = "answer-sheet-form-i"
+        case noFormI = "answer-sheet-no-form-i"
+        case right = "answer-sheet-right"
+        case writeMiss = "answer-sheet-write-miss"
+        case night = "answer-sheet-night"
+        case largest = "answer-sheet-largest"
+
+        var title: String {
+            switch self {
+            case .shortMiss: "Answer sheet · short, after a miss"
+            case .formII: "Answer sheet · a Form II word"
+            case .formI: "Answer sheet · a Form I word"
+            case .noFormI: "Answer sheet · a root with no Form I"
+            case .right: "Answer sheet · right"
+            case .writeMiss: "Answer sheet · a Write the word miss"
+            case .night: "Answer sheet · Night"
+            case .largest: "Answer sheet · largest text"
+            }
+        }
+    }
+
+    /// Every page as a gallery bench, in the page's order.
+    ///
+    /// Used by: DesignSystemGallery's `benches`, and AnswerSheetBenchTests.
+    static var benches: [GalleryBench] {
+        Page.allCases.map { page in
+            GalleryBench(id: page.rawValue, title: page.title) { AnswerSheetBench(page: page) }
+        }
+    }
+
+    let page: Page
+
+    var body: some View {
+        switch page {
+        case .shortMiss:
+            insetUnderAScrollView(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.short))
+                // The screenshot waits for a still screen, which a bouncing chevron never gives.
+                .environment(\.seeWhyChevronHoldsStill, true)
+        case .formII: docked(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.tall))
+        case .formI: docked(AnswerSheetBenchSamples.formI())
+        case .noFormI: docked(AnswerSheetBenchSamples.noFormI())
+        case .right: docked(AnswerSheetBenchSamples.right())
+        case .writeMiss: docked(AnswerSheetBenchSamples.writeMiss())
+        case .night:
+            docked(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.tall))
+                // The colour scheme reaches the whole page, not only this bench.
+                .preferredColorScheme(.dark)
+        case .largest:
+            docked(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.tall))
+                .environment(\.dynamicTypeSize, .accessibility5)
+        }
+    }
+
+    /// The sheet as the quiz screen docks it: the bottom inset of a scroll view of
+    /// stand-in rows, so the picture shows the tab drawn over them, not cut off.
+    private func insetUnderAScrollView(_ sheet: AnswerSheet) -> some View {
+        ScrollView {
+            VStack(spacing: Midad.space3) {
+                ForEach(0..<8, id: \.self) { _ in
+                    RoundedRectangle(cornerRadius: Midad.radiusMd)
+                        .fill(Midad.raised)
+                        .frame(height: 56)
+                }
+            }
+            .padding(Midad.space4)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { sheet }
+        .frame(height: 520)
+        .background(Midad.ground)
+    }
+
+    /// The sheet at its own height on a page of ground.
+    private func docked(_ sheet: AnswerSheet) -> some View {
+        sheet
+            .padding(.top, Midad.space6)
+            .background(Midad.ground)
+    }
+}

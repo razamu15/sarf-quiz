@@ -1,4 +1,4 @@
-// The answer sheet: the readings line History still reads, the note's semibold names, the tips with their row names and one lightbulb, the verdict's mark and colour, Full table, the diff slot, and its two heights.
+// The answer sheet: the readings line History still reads, the note's semibold names, the tips with their row names and one lightbulb, the verdict's mark and colour, Full table, the diff slot, its two heights and its See why tab.
 
 import SwiftUI
 import Testing
@@ -49,13 +49,16 @@ struct AnswerSheetTests {
     }
 
     /// A word with nothing to say about it, so what a test reads is the one part it gives.
-    private static let noFacts = AnswerSheetFacts(word: "", source: "", line: [], notes: [])
+    private static let noFacts = AnswerSheetFacts(word: "", sourceLines: [], grid: [], notes: [])
 
-    /// شَرِبَتْ with four facts and one note.
+    /// شَرِبَتْ with its root and verb, three facts and one note.
     private static let sharibat = AnswerSheetFacts(
-        word: "شَرِبَتْ", source: "from شَرِبَ يَشْرَبُ · Form I",
-        line: [AnswerSheetFact(arabic: "مَاضٍ", english: "past"), AnswerSheetFact(arabic: "مَعْرُوف", english: "maʿrūf"),
-               AnswerSheetFact(arabic: "هِيَ", english: "she")],
+        word: "شَرِبَتْ",
+        sourceLines: [AnswerSheetSourceLine("Root", .rootLetters(["ش", "ر", "ب"])),
+                      AnswerSheetSourceLine("Verb", .text("شَرِبَ يَشْرَبُ · Form I"))],
+        grid: [AnswerSheetFact(label: "Tense", arabic: "مَاضٍ", english: "past"),
+               AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf"),
+               AnswerSheetFact(label: "Pronoun", arabic: "هِيَ", english: "she")],
         notes: ["It follows سَمِعَ يَسْمَعُ, kasra / fatḥa."])
 
     /// A sheet with every text empty, so what a test reads is the one part it gives.
@@ -122,7 +125,8 @@ struct AnswerSheetTests {
     /// with a tip has about as much of the rule's colour as one without. A third rule
     /// would add half as much again as the frame's two.
     @Test func theTipsDrawNoRuleAboveThem() throws {
-        let facts = AnswerSheetFacts(word: "", source: "", line: [AnswerSheetFact(arabic: nil, english: "")], notes: [])
+        let facts = AnswerSheetFacts(word: "", sourceLines: [], grid: [AnswerSheetFact(label: nil, arabic: nil, english: "")],
+                                     notes: [])
         func rulePoints(_ tips: [AnswerSheetTip]) throws -> Double {
             try RenderedView(AnswerSheetDetails(diff: nil, facts: facts, tips: tips).frame(width: 350))
                 .points(of: Midad.line)
@@ -281,7 +285,8 @@ struct AnswerSheetTests {
         let drawn = try RenderedView(
             AnswerSheet(
                 verdict: .tick, verdictWord: "Correct", verdictNote: nil, fullTable: nil, diff: nil,
-                facts: AnswerSheetFacts(word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I", line: [], notes: notes),
+                facts: AnswerSheetFacts(word: "تَنْصُرُ", sourceLines: [AnswerSheetSourceLine("Verb", .text("نَصَرَ يَنْصُرُ · Form I"))],
+                                        grid: [], notes: notes),
                 tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
                 room: AnswerSheetRoom(short: nil, tall: 260)
             )
@@ -304,44 +309,5 @@ struct AnswerSheetTests {
         )
         #expect(withDiff.contains(Midad.sign))
         #expect(withDiff.share(of: Midad.signSoft) > 0.003)
-    }
-
-    // MARK: The facts
-
-    /// The details drawn on their own at this width.
-    private func detailsHeight(_ facts: AnswerSheetFacts, width: CGFloat = 350) throws -> CGFloat {
-        try RenderedView(AnswerSheetDetails(diff: nil, facts: facts, tips: []).frame(width: width)).size.height
-    }
-
-    /// The fact line wraps to a second line when its facts don't fit, and does not shrink them.
-    @Test func theFactLineWrapsWhenItIsFull() throws {
-        func facts(_ count: Int) -> AnswerSheetFacts {
-            AnswerSheetFacts(word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I",
-                             line: Array(repeating: AnswerSheetFact(arabic: "مُضَارِع", english: "present"), count: count),
-                             notes: [])
-        }
-        let oneLine = try detailsHeight(facts(3))
-        let wrapped = try detailsHeight(facts(8))
-        #expect(wrapped > oneLine + 40)
-    }
-
-    /// A fact with no Arabic, or no English, still draws.
-    @Test func aFactWithOneHalfDraws() throws {
-        let cell = { (fact: AnswerSheetFact) in
-            try RenderedView(AnswerSheetFactCell(fact: fact).frame(width: 100)).size.height
-        }
-        let both = try cell(AnswerSheetFact(arabic: "مَرْفُوع", english: "marfūʿ"))
-        let arabicOnly = try cell(AnswerSheetFact(arabic: "مَرْفُوع", english: nil))
-        let englishOnly = try cell(AnswerSheetFact(arabic: nil, english: "to help"))
-        #expect(arabicOnly > 0 && englishOnly > 0)
-        #expect(both > arabicOnly && both > englishOnly)
-    }
-
-    /// The notes and the headline add to the details.
-    @Test func theNotesAreDrawnUnderTheLine() throws {
-        let withNote = try detailsHeight(Self.sharibat)
-        let without = try detailsHeight(AnswerSheetFacts(word: Self.sharibat.word, source: Self.sharibat.source,
-                                                         line: Self.sharibat.line, notes: []))
-        #expect(withNote > without + 10)
     }
 }
