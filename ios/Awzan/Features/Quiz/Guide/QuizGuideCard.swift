@@ -2,13 +2,13 @@
 
 import SwiftUI
 
-/// One callout's card: a bold line, one plain sentence, `1 of 3`, Skip and Next (Done on
+/// One callout's card: a bold line, one plain sentence, `1 of 4`, Skip and Next (Done on
 /// the last step). VoiceOver moves to its bold line when it appears, and can leave it for
 /// the quiz behind, which stays in reach.
 ///
 ///     Answer every row
 ///     Each row is one fact about the word. Some take more than one answer.
-///     1 of 3                      Skip  [ Next ]
+///     1 of 4                      Skip  [ Next ]
 ///
 /// Used by: QuizGuideLayer.
 struct QuizGuideCard: View {
@@ -54,7 +54,7 @@ struct QuizGuideCard: View {
         .onChange(of: shown) { isTitleFocused = true }
     }
 
-    /// Which step this is: `1 of 3`.
+    /// Which step this is: `1 of 4`.
     private var count: some View {
         Text(QuizGuideWording.stepCount(shown.number, of: shown.count))
             .typeStyle(.caption)

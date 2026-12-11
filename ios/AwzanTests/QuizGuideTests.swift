@@ -1,4 +1,4 @@
-// When a callout shows and when the guide is over: one step at a time at its own stage, Next and Skip at every step, Continue passing a checked step, and never again once ended, skipped or held back.
+// When a callout shows and when the guide is over: one step at a time at its own stage, the two checked steps in turn on one question, Next and Skip at every step, Continue passing the question's checked steps, and never again once ended, skipped or held back.
 
 import Foundation
 import SarfQuiz
@@ -53,16 +53,20 @@ struct QuizGuideTests {
     // MARK: The steps in turn
 
     /// Next walks the steps; the Check step's Next leaves nothing until Check, then the
-    /// checked step shows, and its Done ends the guide as finished, saved.
+    /// two checked steps show in turn on the same question, and the last one's Done ends
+    /// the guide as finished, saved.
     @Test func nextWalksEveryStepToTheEnd() throws {
         let guide = try breakDownGuide()
-        #expect(shown(guide, at: .asked) == Shown(.firstParseRow, 1, 3))
+        #expect(shown(guide, at: .asked) == Shown(.firstParseRow, 1, 4))
         guide.next(at: .asked)
-        #expect(shown(guide, at: .asked) == Shown(.checkButton, 2, 3))
+        #expect(shown(guide, at: .asked) == Shown(.checkButton, 2, 4))
         guide.next(at: .asked)
         #expect(shown(guide, at: .asked) == nil)
-        #expect(shown(guide, at: .checkedMissedWithWhyButtons) == Shown(.firstWhyRow, 3, 3))
-        #expect(guide.shownStep(at: .checkedRight)?.isLast == true)
+        #expect(shown(guide, at: .checkedMissedWithWhyButtons) == Shown(.firstWhyRow, 3, 4))
+        #expect(guide.shownStep(at: .checkedRight)?.isLast == false)
+        guide.next(at: .checkedMissedWithWhyButtons)
+        #expect(shown(guide, at: .checkedMissedWithWhyButtons) == Shown(.answerSheet, 4, 4))
+        #expect(guide.shownStep(at: .checkedMissedWithWhyButtons)?.isLast == true)
         #expect(guide.ending == nil)
         guide.next(at: .checkedMissedWithWhyButtons)
         #expect(guide.ending == .finished)
@@ -74,17 +78,34 @@ struct QuizGuideTests {
     /// Checked before the asked steps were passed: the checked step shows at once.
     @Test func checkingEarlyGoesStraightToTheCheckedStep() throws {
         let guide = try breakDownGuide()
-        #expect(shown(guide, at: .checkedMissed) == Shown(.answerSheet, 3, 3))
+        #expect(shown(guide, at: .checkedMissed) == Shown(.answerSheet, 3, 4))
+        guide.next(at: .checkedMissed)
+        #expect(shown(guide, at: .checkedMissed) == Shown(.answerSheet, 4, 4))
         guide.next(at: .checkedMissed)
         #expect(guide.ending == .finished)
     }
 
+    /// Write the word walks its four steps the same way, the last two on the checked question.
+    @Test func writeTheWordWalksItsFourSteps() throws {
+        let guide = try #require(QuizGuide.starting(for: .produce, seen: seen, inThisLaunch: .shownUntilSeen))
+        #expect(shown(guide, at: .asked) == Shown(.promptCard, 1, 4))
+        guide.next(at: .asked)
+        #expect(shown(guide, at: .asked) == Shown(.typedField, 2, 4))
+        guide.next(at: .asked)
+        #expect(shown(guide, at: .checkedMissed) == Shown(.answerSheet, 3, 4))
+        guide.next(at: .checkedMissed)
+        #expect(shown(guide, at: .checkedMissed) == Shown(.answerSheet, 4, 4))
+        guide.next(at: .checkedMissed)
+        #expect(seen.quizGuideEnding(for: .produce) == .finished)
+    }
+
     /// Skip at any step ends the guide for good, saved as skipped.
-    @Test(arguments: [0, 1, 2])
+    @Test(arguments: [0, 1, 2, 3])
     func skipEndsItAtEveryStep(_ nextsFirst: Int) throws {
         let guide = try breakDownGuide()
         for _ in 0..<min(nextsFirst, 2) { guide.next(at: .asked) }
-        let stage: QuizGuideStage = nextsFirst == 2 ? .checkedRight : .asked
+        let stage: QuizGuideStage = nextsFirst >= 2 ? .checkedRight : .asked
+        if nextsFirst == 3 { guide.next(at: .checkedRight) }
         #expect(guide.shownStep(at: stage)?.number == nextsFirst + 1)
         guide.skip()
         #expect(guide.ending == .skipped)
@@ -94,13 +115,26 @@ struct QuizGuideTests {
         #expect(QuizGuide.starting(for: .identify, seen: GuidesSeen(store: store), inThisLaunch: .shownUntilSeen) == nil)
     }
 
-    /// Continue on a checked question passes the checked step shown there; leaving a
-    /// question still asked passes nothing.
-    @Test func continuePassesTheCheckedStep() throws {
+    /// Continue on a checked question while step 3 shows passes step 3 and step 4,
+    /// which belongs to the same question, so the next answer shows no callout; leaving
+    /// a question still asked passes nothing.
+    @Test func continueOnStepThreePassesStepFourToo() throws {
         let guide = try breakDownGuide()
         guide.questionLeft(at: .asked)
         #expect(guide.shownStep(at: .asked)?.number == 1)
+        #expect(guide.shownStep(at: .checkedRight)?.number == 3)
         guide.questionLeft(at: .checkedRight)
+        #expect(guide.ending == .finished)
+        #expect(seen.quizGuideEnding(for: .identify) == .finished)
+        #expect(guide.shownStep(at: .checkedMissed) == nil)
+    }
+
+    /// Continue while step 4 shows ends the guide as finished.
+    @Test func continueOnStepFourFinishes() throws {
+        let guide = try breakDownGuide()
+        guide.next(at: .checkedMissed)
+        #expect(guide.shownStep(at: .checkedMissed)?.number == 4)
+        guide.questionLeft(at: .checkedMissed)
         #expect(guide.ending == .finished)
         #expect(seen.quizGuideEnding(for: .identify) == .finished)
     }
