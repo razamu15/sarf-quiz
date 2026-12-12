@@ -29,7 +29,7 @@ one-line helper, and **a closed card hides its helper while another card is open
 | 2 | **What kind of question** *(card)* | four **cards**, two by two, single-select | Arabic term beside the English, one-line explanation each (D-35). Opens with *"Choose one kind of question for the quiz."* |
 | 3 | **Verb type** *(in the Which verbs card)* | chips, multi-select | Sound · Doubled · Assimilated · Hollow · Defective, each with its Arabic. 🔒 **D104** No sentence about hamzated and lafīf verbs. |
 | 4 | **Form** *(same card)* | chips, multi-select | Numeral + **wazn** (`II فَعَّلَ`). **Same label, control and chips as the Tables screen's, without IX**, which has no charts to drill (owner, 2026-11-10), **and with Form I as `I مُجَرَّد`**, because Practice spans every bāb where Tables shows one root's (owner, 2026-11-11) — the second place a student picks a form. |
-| 5 | **Tense** *(in the Which charts card)* | chips, multi-select | māḍī · muḍāriʿ · amr, each with its Arabic. 🔒 **D-100** **With Derived nouns picked the card reads *Which derived nouns*** and holds one chip group instead: ism fāʿil · ism mafʿūl · maṣdar, all ticked on first open. The choices are kept and are back on any other kind. |
+| 5 | **Tense** *(in the Which charts card)* | chips, multi-select | māḍī · muḍāriʿ · amr, each with its Arabic. 🔒 **D-100** **With Derived nouns picked the card reads *Which derived nouns*** and holds one chip group instead: ism fāʿil · ism mafʿūl · maṣdar · ism ẓarf · ism āla, all ticked on first open. The choices are kept and are back on any other kind. |
 | 6 | **Iʿrāb** *of the muḍāriʿ* | chips, multi-select | Directly under Tense. marfūʿ · manṣūb · majzūm. |
 | 7 | **Voice** | chips, multi-select | maʿrūf · majhūl. |
 | 8 | **The ? button** *(while its setting is on, the default)* | a question mark at the end of the title row | 🔒 **D-102** Opens the *This setup asks* pop-up. See below. |
@@ -52,7 +52,7 @@ under it, in these words:
 |---|---|---|---|
 | `identify` | **Break down the word** | تَحْلِيل صَرْفِي | You see a word — name its form, tense, iʿrāb, voice and doer. |
 | `produce` | **Write the word** | صِيَاغَة | You're given the grammar — type the Arabic. |
-| `derived` | **Derived nouns** | المُشْتَقَّات | From a verb, pick its ism fāʿil, ism mafʿūl or maṣdar. |
+| `derived` | **Derived nouns** | المُشْتَقَّات | From a verb, pick a noun it makes, such as its ism fāʿil or ism ẓarf. |
 | `fromMeaning` | **Match the meaning** | مِنَ المَعْنَى | You read an English meaning — choose the Arabic word that says it. |
 
 🔒 **D-35** The type names are yours (recorded in `DECISIONS.md`); the design adopts them. صِيَاغَة, not كِتَابَة: writing is the physical act, *ṣiyāgha* is forming — which is what the user is doing.
@@ -189,7 +189,7 @@ The old `alert("No questions possible")` is **unreachable by design**: Start is 
 - [ ] The `identify` count reads **words**, and equals the pool's real cells — not cells × axes.
 - [ ] **Form** appears in the ticked list whenever more than one form is selected, and retires with *only one form selected*.
 - [ ] No **Bāb** row appears in the pop-up, asked or not.
-- [ ] Choosing *Derived nouns* turns the third card into the three kinds; choosing another type brings the charts back with their selection.
+- [ ] Choosing *Derived nouns* turns the third card into the five kinds; choosing another type brings the charts back with their selection.
 - [ ] Ticking or unticking the muḍāriʿ moves nothing on the page.
 - [ ] The stored plan holds engine types (`ajwaf_waw`), never group names.
 - [ ] No mahmūz / lafīf chip and no sentence about them.

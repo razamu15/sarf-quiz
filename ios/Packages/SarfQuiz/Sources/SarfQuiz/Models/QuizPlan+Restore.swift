@@ -59,7 +59,7 @@ extension QuizPlan {
             moods: keep(.mood, stored.moods, dropping: &dropped),
             forms: keep(.form, stored.forms, dropping: &dropped),
             verbTypes: keep(.verbType, stored.verbTypes, offered: playableTypes, dropping: &dropped),
-            derivedNounTypes: keep(.derivedNounType, stored.derivedNounTypes ?? Self.everyDerivedNounTypeName,
+            derivedNounTypes: keep(.derivedNounType, stored.derivedNounTypes ?? Self.derivedNounTypesOfAPlanWithNone,
                                    dropping: &dropped),
             length: stored.length)
         return RestoredPlan(plan: plan, dropped: dropped)
@@ -79,9 +79,9 @@ extension QuizPlan {
         let length: Length
     }
 
-    // A plan saved before the kinds could be chosen drew every kind, so a missing
-    // list is the three kinds, written out.
-    private static let everyDerivedNounTypeName = ["ismFail", "ismMaful", "masdar"]
+    // A plan saved before the kinds could be chosen drew three kinds, so a missing
+    // list is those three, not every kind there is now.
+    private static let derivedNounTypesOfAPlanWithNone = ["ismFail", "ismMaful", "masdar"]
 
     /// The saved names that are still offered, as values. The rest go in `dropped`.
     private static func keep<Value>(

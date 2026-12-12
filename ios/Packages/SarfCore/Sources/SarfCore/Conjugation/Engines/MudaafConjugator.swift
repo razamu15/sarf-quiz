@@ -79,4 +79,11 @@ struct MudaafConjugator: VerbTypeConjugator {
     func derivedNoun(root: Root, form: VerbForm, type: DerivedNounType) -> String? {
         MudaafGrammar.nounStems(for: form)[type].map { Templates.norm(Templates.fill($0, root.radicals)) }
     }
+
+    /// The ism ẓarf by this verb type's rule: مَمَرّ, مَحِلّ.
+    ///
+    /// Used by: ConjugationService.derivedNoun.
+    func regularIsmZarf(root: Root, bab: Bab) -> String? {
+        Templates.norm(Templates.fill(MudaafGrammar.ismZarfStem(bab: bab), root.radicals))
+    }
 }

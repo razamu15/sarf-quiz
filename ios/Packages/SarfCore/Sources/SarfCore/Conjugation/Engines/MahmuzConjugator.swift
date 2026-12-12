@@ -74,4 +74,11 @@ struct MahmuzConjugator: VerbTypeConjugator {
         kept.append(contentsOf: scalars[(start + 2)...])
         return String(kept)
     }
+
+    /// The ism ẓarf by this verb type's rule: مَأْخَذ, مَلْجَأ.
+    ///
+    /// Used by: ConjugationService.derivedNoun.
+    func regularIsmZarf(root: Root, bab: Bab) -> String? {
+        Templates.norm(HamzaSeating.seatHamzas(Templates.fill(MahmuzGrammar.ismZarfStem(bab: bab), root.radicals)))
+    }
 }

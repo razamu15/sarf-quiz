@@ -178,7 +178,7 @@ struct SalimNounStemTests {
     @Test func everyOtherNounHasATemplate() {
         let none: Set<String> = ["I masdar", "VII ismMaful", "IX ismMaful"]
         for form in VerbForm.allCases {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 let missing = noun(form, type) == nil
                 #expect(missing == none.contains("\(form.rawValue) \(type.rawValue)"), "\(form) \(type)")
             }

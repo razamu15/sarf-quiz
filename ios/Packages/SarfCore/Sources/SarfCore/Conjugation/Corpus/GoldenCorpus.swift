@@ -61,7 +61,8 @@ extension CorpusBlock: Decodable {
             guard let type = DerivedNounType(rawValue: name) else { throw corrupt(decoder, "unknown noun type \"\(name)\"") }
             derived[type] = noun
         }
-        guard rawNouns.count == DerivedNounType.allCases.count else {
+        // The corpus holds the three nouns the web engines make.
+        guard Set(rawNouns.keys) == ["ismFail", "ismMaful", "masdar"] else {
             throw corrupt(decoder, "every noun type must be written, null if there is none")
         }
         self.derived = derived

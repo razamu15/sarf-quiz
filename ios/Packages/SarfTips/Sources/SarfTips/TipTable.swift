@@ -21,6 +21,8 @@ enum TipTable: String, CaseIterable, Decodable, Sendable {
     case numberItWasPlural = "numberItWas.plural"
     case formOfIsmFail, formOfIsmMaful, formOfMasdar
     case participlesMixedUp, masdarAndParticipleMixedUp
+    case ismZarfAndIsmFailMixedUp, ismZarfAndIsmMafulMixedUp, ismZarfAndMasdarMixedUp, ismZarfAndIsmAlaMixedUp
+    case ismAlaAndAnotherMixedUp
     case endingInMadi, endingInMarfu, endingInMansub, endingInMajzum, endingInAmr
     case vowelsInMadiMaruf, vowelsInMadiMajhul, vowelsInMudariMaruf, vowelsInMudariMajhul, vowelsInAmr
     case lettersByForm

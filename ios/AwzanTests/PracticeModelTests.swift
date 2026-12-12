@@ -33,7 +33,7 @@ struct PracticeModelTests {
         model.choose(QuizType.derived)
         expected.quizType = .derived
         await expectRecounted(expected)
-        #expect(model.counted?.questionCount == .questions(423))
+        #expect(model.counted?.questionCount == .questions(492))
     }
 
     @Test func aTenseChipRecounts() async {

@@ -167,7 +167,7 @@ enum MithalChartAudit {
             guard differs || (mithal != nil && decisions.contains(where: \.showsEvenWhereSalims)) else { return nil }
             return ([mithal ?? "no word"] + decisions.map(\.tag)).joined(separator: " ")
         }
-        let differingNouns = DerivedNounType.allCases.filter {
+        let differingNouns = DerivedNounType.inTheWebEngines.filter {
             scalars(services.mithal.derivedNoun(root, form: form, type: $0)) != scalars(services.salim.derivedNoun(root, form: form, type: $0))
         }
         let mithalCitation = services.mithal.citation(root, form: form)
@@ -196,7 +196,7 @@ enum MithalChartAudit {
         let grid = ChartAudit.table(title: title(root, form), citation: service.citation(root, form: form), word: {
             service.conjugate(ConjugationSpec(root: root, form: form, shape: $0), slot: $1)
         })
-        let nouns = DerivedNounType.allCases.map { "\($0.rawValue) \(service.derivedNoun(root, form: form, type: $0) ?? "none")" }
+        let nouns = DerivedNounType.inTheWebEngines.map { "\($0.rawValue) \(service.derivedNoun(root, form: form, type: $0) ?? "none")" }
         return grid + "\n\nNouns: " + nouns.joined(separator: " · ")
     }
 

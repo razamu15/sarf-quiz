@@ -9,7 +9,7 @@ import Foundation
 import Testing
 @testable import SarfCore
 
-private let nounTypes = DerivedNounType.allCases
+private let nounTypes = DerivedNounType.inTheWebEngines
 
 @Suite("Stand-in answers every cell")
 struct StandInCellsTests {

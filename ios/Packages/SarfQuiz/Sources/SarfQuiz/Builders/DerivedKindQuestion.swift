@@ -1,4 +1,4 @@
-// Which derivative it is: a derived noun shown, and which of the three noun types it is.
+// Which derivative it is: a derived noun shown, and which of the noun types it is.
 
 import SarfCore
 
@@ -10,11 +10,13 @@ func derivedKindQuestion(from pool: WordPool, using random: inout some RandomSou
 }
 
 /// Which noun type one of this verb's nouns is, the noun picked at random from the
-/// kinds the plan ticks. The options are the three noun types; each one the verb spells as this noun is
-/// right, and one pick answers it.
+/// kinds the plan ticks. The options are the noun types made in the verb's form: five in
+/// Form I, three in the rest. Each one the verb spells as this noun is right, and one pick
+/// answers it.
 ///
 ///     مُسْتَخْرِج "to extract"   →   ism fāʿil ✓ · ism mafʿūl · maṣdar
 ///     مُشْتَقّ "to derive"       →   ism fāʿil ✓ · ism mafʿūl ✓ · maṣdar
+///     مَبِيع "to sell"           →   ism fāʿil · ism mafʿūl ✓ · maṣdar · ism ẓarf ✓ · ism āla
 ///
 /// Nil when the verb has no noun of a kind the plan ticks.
 ///
@@ -31,9 +33,10 @@ func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
     let rightNounTypes = nouns.filter { $0.word == noun.word }.map(\.derivedNounType)
     let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)
     // CHOICE: the options are made here, not by singleCorrect, which takes one
-    // right option. The noun's own type first, then every other one, even one
-    // this verb has no noun of.
-    let options = ([noun.derivedNounType] + DerivedNounType.allCases.filter { $0 != noun.derivedNounType })
+    // right option. The noun's own type first, then every other one made in this
+    // form, even one this verb has no noun of.
+    let otherTypes = DerivedNounType.allCases.filter { $0 != noun.derivedNounType && $0.isMade(in: verb.form) }
+    let options = ([noun.derivedNounType] + otherTypes)
         .map { nounType in
             AnswerOption(key: .derivedNounType(nounType), wordSpec: nil,
                          isCorrect: rightNounTypes.contains(nounType), governingParticle: nil)

@@ -4,9 +4,10 @@
 //   node tools/lexicon-import/export-app-lexicon.mjs            write lexicon.json
 //   node tools/lexicon-import/export-app-lexicon.mjs --check    fail if the committed file is stale
 //
-// Reads js/lexicon/imported and js/lexicon/verification. The file has the shape
-// of roots.json (which stays the engines' reference set, written by
-// tools/export-content.mjs), plus `verified` on each form.
+// Reads js/lexicon/imported, js/lexicon/verification and nouns/. The file has the
+// shape of roots.json (which stays the engines' reference set, written by
+// tools/export-content.mjs), plus `verified` on each form and, on a Form I that has
+// them, `ismAla` (its tool nouns) and `ismZarf` (its place noun, where the rule's is wrong).
 // It is generated: never edit it, re-run this and review the diff.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -14,7 +15,10 @@ import { citation, derivedNoun, fullTable, hasEngine } from '../../js/conjugatio
 import { CHART_SHAPES, DERIVED_NOUN_TYPE_IDS, FORM_IDS } from '../../js/vocabulary.js';
 import { isCompleteForm } from './complete-form.mjs';
 import { LEXICON_FILE_IDS } from './lexicon-files.mjs';
-import { APP_LEXICON_PATH, importedRootsPath, verificationPath } from './paths.mjs';
+import { checkPlaceNoun, checkToolNouns } from './check-form-i-nouns.mjs';
+import {
+  APP_LEXICON_PATH, PLACE_NOUN_EXCEPTIONS_PATH, TOOL_NOUNS_PATH, importedRootsPath, verificationPath,
+} from './paths.mjs';
 
 /** The form fields the app reads, in the order they are written. `note` and `reverso` are authoring aids. */
 const APP_FORM_FIELDS = ['bab', 'trans', 'masdar', 'faaDrops', 'meanings', 'en'];
@@ -56,6 +60,10 @@ function checkNfc(value, where) {
   if (value && typeof value === 'object') Object.values(value).forEach((inner) => checkNfc(inner, where));
 }
 
+const toolNouns = JSON.parse(readFileSync(TOOL_NOUNS_PATH, 'utf8'));
+const placeNounExceptions = JSON.parse(readFileSync(PLACE_NOUN_EXCEPTIONS_PATH, 'utf8'));
+const rootsWithFormI = new Set();
+
 const heldBack = {};
 const rootTexts = [];
 let formCount = 0;
@@ -76,6 +84,11 @@ for (const file of LEXICON_FILE_IDS) {
       }
       const record = {};
       for (const field of APP_FORM_FIELDS) if (form[field] !== undefined) record[field] = form[field];
+      if (formId === 'I') {
+        rootsWithFormI.add(rootKey);
+        if (placeNounExceptions[rootKey] !== undefined) record.ismZarf = checkPlaceNoun(rootKey, placeNounExceptions[rootKey]);
+        if (toolNouns[rootKey] !== undefined) record.ismAla = checkToolNouns(rootKey, toolNouns[rootKey]);
+      }
       record.verified = !unverifiedForms.has(`${rootKey} ${formId}`);
       checkNfc(record, `${rootKey} ${formId}`);
       formLines.push(`      ${JSON.stringify(formId)}:${JSON.stringify(record)}`);
@@ -90,6 +103,9 @@ for (const file of LEXICON_FILE_IDS) {
     rootTexts.push(`    {"root":${JSON.stringify(root.root)},"type":${JSON.stringify(root.type)},"forms":{\n${formLines.join(',\n')}\n    }}`);
   }
 }
+// A noun of a verb the file leaves out would be lost without a word.
+const strayNouns = [...Object.keys(toolNouns), ...Object.keys(placeNounExceptions)].filter((key) => !rootsWithFormI.has(key));
+if (strayNouns.length > 0) throw new Error(`export-app-lexicon: nouns of verbs with no Form I in the app: ${strayNouns.join(', ')}`);
 const text = `{\n  "roots": [\n${rootTexts.join(',\n')}\n  ]\n}\n`;
 
 if (process.argv.includes('--check')) {
@@ -102,4 +118,5 @@ if (process.argv.includes('--check')) {
   console.log(`wrote ${APP_LEXICON_PATH}`);
 }
 console.log(`${rootTexts.length} roots, ${formCount} forms (${verifiedCount} verified), ${(text.length / 1e6).toFixed(1)} MB of text`);
+console.log(`tool nouns for ${Object.keys(toolNouns).length} verbs, ${Object.keys(placeNounExceptions).length} place nouns that are not the rule's`);
 for (const [reason, list] of Object.entries(heldBack)) console.log(`held back, ${reason}: ${list.length}${list.length <= 12 ? ` (${list.join(', ')})` : ''}`);

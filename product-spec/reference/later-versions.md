@@ -85,7 +85,7 @@ Freezing the golden corpus over five engines and regenerating it when these land
 - **Mixing quiz types in one session** — deferred so Results does not average two skills.
 - **Per-chart selection** in Practice — a plan-model change (a set of shapes instead of three arrays).
 - **Recent setups** on Home or Practice; **a sample-question preview** in Practice (♻️ D-42).
-- **Post-launch content:** ism zamān / makān / āla · iʿlāl-rule questions ("why did the و become ا?") · rubāʿī (فَعْلَلَ) if the curriculum demands.
+- **Post-launch content:** iʿlāl-rule questions ("why did the و become ا?") · rubāʿī (فَعْلَلَ) if the curriculum demands.
 - **iPad:** a different navigation structure (`NavigationSplitView`), not a stretched phone column; Tables and Compare genuinely want the width.
 
 ## Out of scope entirely

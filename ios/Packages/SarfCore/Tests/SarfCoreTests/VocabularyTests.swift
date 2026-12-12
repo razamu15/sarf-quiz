@@ -32,7 +32,7 @@ struct VocabularyPinTests {
     }
 
     @Test func derivedNouns() {
-        #expect(DerivedNounType.allCases.map(\.rawValue) == ["ismFail", "ismMaful", "masdar"])
+        #expect(DerivedNounType.allCases.map(\.rawValue) == ["ismFail", "ismMaful", "masdar", "ismZarf", "ismAla"])
     }
 
     @Test func verbTypes() {

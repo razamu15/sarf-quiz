@@ -20,10 +20,10 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `PronounGender.swift` · 29 — The gender a pronoun slot is said in: masculine, feminine, or common to both.
 - `PronounNumber.swift` · 28 — The number a pronoun slot is said in: one, two, or three or more.
 - `PronounSlot+PersonNumberGender.swift` · 84 — Each pronoun slot's person, number and gender, written out slot by slot in chart order.
-- `Root.swift` · 117 — A root as the lexicon holds it, and a root paired with one of its forms.
-- `RootForm.swift` · 111 — How one form of a root behaves: its meaning, and the few facts the engines can't work out from the letters alone.
+- `Root.swift` · 123 — A root as the lexicon holds it, and a root paired with one of its forms.
+- `RootForm.swift` · 146 — How one form of a root behaves: its meaning, and the few facts the engines can't work out from the letters alone.
 - `VerbType.swift` · 54 — Verb types, at two levels:
-- `Vocabulary.swift` · 63 — The small fixed sets the rest of the code is built from: pronoun slots, verb forms (I–X) and the three derived nouns.
+- `Vocabulary.swift` · 80 — The small fixed sets the rest of the code is built from: pronoun slots, verb forms (I–X) and the three derived nouns.
 
 **Text/**
 
@@ -40,15 +40,15 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 **Grammar/**
 
-- `AjwafGrammar.swift` · 285 — The ajwaf tables: the stems, the endings and the derived-noun stems.
+- `AjwafGrammar.swift` · 300 — The ajwaf tables: the stems, the endings and the derived-noun stems.
 - `GoverningParticle.swift` · 43 — The particles that govern a muḍāriʿ, and the mood each one forces on it.
-- `MahmuzGrammar.swift` · 94 — The mahmūz tables: sālim's stems, endings and nouns, and two tables of its own.
-- `MithalGrammar.swift` · 246 — The mithāl tables: the stems, the endings and the derived-noun stems.
-- `MudaafGrammar.swift` · 390 — The muḍāʿaf tables: the stems, the endings and the derived-noun stems.
+- `MahmuzGrammar.swift` · 101 — The mahmūz tables: sālim's stems, endings and nouns, and two tables of its own.
+- `MithalGrammar.swift` · 262 — The mithāl tables: the stems, the endings and the derived-noun stems.
+- `MudaafGrammar.swift` · 403 ⚠ — The muḍāʿaf tables: the stems, the endings and the derived-noun stems.
 - `NaqisGrammar+Endings.swift` · 106 — The nāqiṣ endings: sālim's, except the rows whose ending lands on the weak lām.
-- `NaqisGrammar+Nouns.swift` · 112 — The nāqiṣ derived-noun templates (al-mushtaqqāt), one form to a row, Form I to Form X.
+- `NaqisGrammar+Nouns.swift` · 122 — The nāqiṣ derived-noun templates (al-mushtaqqāt), one form to a row, Form I to Form X.
 - `NaqisGrammar.swift` · 317 — The nāqiṣ stem tables, and the two small tables the conjugator reads beside them.
-- `SalimGrammar.swift` · 320 — The sālim tables: the stems, the endings and the derived-noun stems.
+- `SalimGrammar.swift` · 335 — The sālim tables: the stems, the endings and the derived-noun stems.
 - `SharedGrammar.swift` · 251 — Grammar facts that hold for every verb type.
 
 **Conjugation/**
@@ -57,25 +57,25 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ConjugationService+Citation.swift` · 23 — How a verb is named.
 - `ConjugationService+Load.swift` · 71 — Building the service the app uses.
 - `ConjugationService+Wazn.swift` · 64 — The patterns (awzan): the same words, built on the reference root ف-ع-ل.
-- `ConjugationService.swift` · 160 — The one door to conjugation.
+- `ConjugationService.swift` · 175 — The one door to conjugation.
 - `EngineBacking.swift` · 38 — Where each verb group's words come from.
-- `VerbTypeConjugator.swift` · 39 — The engine for one verb group.
+- `VerbTypeConjugator.swift` · 43 — The engine for one verb group.
 
 **Conjugation/Corpus/**
 
 - `ContentHash.swift` · 18 — The hash the corpus records for the roots.json it was exported from.
-- `CorpusConjugator.swift` · 33 — A conjugator that reads the corpus instead of building words.
-- `GoldenCorpus.swift` · 162 — golden-corpus.json: every word the JS service gave for the lexicon, decoded and checked.
+- `CorpusConjugator.swift` · 36 — A conjugator that reads the corpus instead of building words.
+- `GoldenCorpus.swift` · 163 — golden-corpus.json: every word the JS service gave for the lexicon, decoded and checked.
 
 **Conjugation/Engines/**
 
-- `AjwafConjugator.swift` · 114 — The engine for hollow (ajwaf) verbs.
+- `AjwafConjugator.swift` · 121 — The engine for hollow (ajwaf) verbs.
 - `HamzaSeating.swift` · 214 — The pass that seats each hamza of a finished word on its carrier.
-- `MahmuzConjugator.swift` · 77 — The engine for mahmūz verbs, whose one irregular radical is a hamza.
-- `MithalConjugator.swift` · 144 — The engine for mithāl verbs, whose fāʾ is و or ي.
-- `MudaafConjugator.swift` · 82 — The engine for doubled (muḍāʿaf) verbs.
-- `NaqisConjugator.swift` · 263 — The engine for defective (nāqiṣ) verbs, whose lām is و or ي.
-- `SalimConjugator.swift` · 56 — The engine for sound (sālim) verbs.
+- `MahmuzConjugator.swift` · 84 — The engine for mahmūz verbs, whose one irregular radical is a hamza.
+- `MithalConjugator.swift` · 153 — The engine for mithāl verbs, whose fāʾ is و or ي.
+- `MudaafConjugator.swift` · 89 — The engine for doubled (muḍāʿaf) verbs.
+- `NaqisConjugator.swift` · 270 — The engine for defective (nāqiṣ) verbs, whose lām is و or ي.
+- `SalimConjugator.swift` · 63 — The engine for sound (sālim) verbs.
 - `Templates.swift` · 121 — The mechanical steps every engine performs on a word.
 
 ## SarfQuiz — quiz rules and their wording
@@ -136,7 +136,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `IntroductionExample.swift` · 53 — The one word the app's welcome screen walks through: يَكْتُبُونَ, and where it sits.
 - `QuizTerms.swift` · 291 — The words the quiz gives its own ids: quiz types, Home's drills, parse rows, iʿrāb chips, verdict categories, asks and hints.
 - `Term.swift` · 20 — A grammar word as the app writes it: in Latin letters and in Arabic.
-- `Terms.swift` · 287 — The names of the grammar ideas the screens label things with.
+- `Terms.swift` · 291 — The names of the grammar ideas the screens label things with.
 - `VowellingExample.swift` · 20 — A word written with every ḥaraka beside the same letters bare, as the hint of a typed question shows them.
 
 **Builders/**
@@ -144,8 +144,8 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `Array+ShuffledFromTheEnd.swift` · 22 — A shuffle from the last position down, whose order is pinned by the numbers it is handed.
 - `ChoiceRule.swift` · 42 — How each kind of choice question offers its options: one pick or several, and how many wrong ones.
 - `DerivedFormQuestion.swift` · 56 — Which form it is from: a derived noun shown, and which form of its root it is made in.
-- `DerivedKindQuestion.swift` · 59 — Which derivative it is: a derived noun shown, and which of the three noun types it is.
-- `DerivedPickQuestion.swift` · 77 — Pick the derivative: a verb and the derived noun wanted, and the noun picked from up to four words.
+- `DerivedKindQuestion.swift` · 62 — Which derivative it is: a derived noun shown, and which of the noun types it is.
+- `DerivedPickQuestion.swift` · 81 — Pick the derivative: a verb and the derived noun wanted, and the noun picked from up to four words.
 - `DerivedQuestionFromSomeVerb.swift` · 26 — The draw the three derived-noun questions share: verbs picked from the pool until one can carry the question.
 - `DerivedQuestionParts.swift` · 50 — What the three derived-noun questions say alike about their noun: its word spec, its verb's gloss and name, its English.
 - `DoerFacts.swift` · 34 — What the answer sheet says about the word's pronoun: the pronoun drawn, then the parts of every pronoun the word is.
@@ -185,7 +185,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 - `EnglishVerb.swift` · 63 — The English pieces a reading is built from, read off one form's quiz meaning and its English verb parts.
 - `GoverningParticle+English.swift` · 41 — What each governing particle does to a verb's English: لَنْ negates the future, لَمْ the past.
-- `MeaningService.swift` · 169 — The English reading of a word, and the particle that makes a manṣūb or majzūm muḍāriʿ sayable in English.
+- `MeaningService.swift` · 178 — The English reading of a word, and the particle that makes a manṣūb or majzūm muḍāriʿ sayable in English.
 - `PronounSlot+EnglishAgreement.swift` · 49 — How an English verb agrees with each pronoun: was or were; am, is or are; writes or write.
 
 **Pool/**
@@ -202,8 +202,8 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `PoolContents.swift` · 15 — What a pool's walk found: chart cells, or derived nouns.
 - `WordPool+CellsSpelling.swift` · 24 — The readings a drawn word has in its pool: every cell of the pool's charts that spells it.
 - `WordPool+Draw.swift` · 32 — Drawing one real chart cell from a pool at random, meeting what the live parse rows need.
-- `WordPool+Walk.swift` · 71 — Making a pool from a plan: one walk over its verbs, counting every real word and the values they take.
-- `WordPool.swift` · 62 — Every word a plan admits, found in one walk: which verbs, how many words, and the values they take.
+- `WordPool+Walk.swift` · 76 — Making a pool from a plan: one walk over its verbs, counting every real word and the values they take.
+- `WordPool.swift` · 63 — Every word a plan admits, found in one walk: which verbs, how many words, and the values they take.
 
 **Recount/**
 
@@ -265,11 +265,11 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `TipCellAxis.swift` · 57 — What a cell of the tip book can be split by, and the box a word goes in.
 - `TipMatrix.swift` · 74 — One of the book's five matrices: what a word was, against what was picked.
 - `TipMistake.swift` · 171 — Which mistake a missed row is, as a row's tip lookup reads it: picks against right keys, on the word asked.
-- `TipTable.swift` · 28 — The book's other tables, by the id each has in other-tables.json.
+- `TipTable.swift` · 30 — The book's other tables, by the id each has in other-tables.json.
 
 **Rows/**
 
-- `TipBook+DerivedNouns.swift` · 55 — The lookups of the three derived-noun questions.
+- `TipBook+DerivedNouns.swift` · 68 — The lookups of the three derived-noun questions.
 - `TipBook+FormRow.swift` · 25 — The Form row's lookup.
 - `TipBook+FromMeaning.swift` · 45 — Pick the verb from its meaning's lookup: what the word picked differs in from the word wanted.
 - `TipBook+GenderRow.swift` · 19 — The Gender row's lookup.
@@ -818,9 +818,9 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `CitationAndWaznTests.swift` · 172 — Tests for citations and the reference-root patterns. Conjugators are stand-ins, so the marker words show which chart and root each call reached.
 - `ClusterDifferenceTests.swift` · 73 — Tests for ClusterDifference: the differing letters of two words, for the Tables comparison.
 - `ConjugationService+WithEngine.swift` · 36 — A service with one engine the app doesn't use yet, so a test can run it before its group is switched on.
-- `ConjugationServiceTests.swift` · 345 — Tests for the conjugation service: what it sends to a conjugator, what it stops before one, and that its checks agree with the exported corpus.
+- `ConjugationServiceTests.swift` · 346 — Tests for the conjugation service: what it sends to a conjugator, what it stops before one, and that its checks agree with the exported corpus.
 - `CorpusComparison.swift` · 82 — What a service answers, compared with the golden corpus word by word. Shared by the engine parity tests.
-- `CorpusComparisonTests.swift` · 152 — What the corpus comparison reports when an engine differs from the corpus by one answer.
+- `CorpusComparisonTests.swift` · 156 — What the corpus comparison reports when an engine differs from the corpus by one answer.
 - `CorpusLoaderTests.swift` · 248 — The corpus loader and its stand-in conjugator, on corpora small enough to read. The bundled files are checked in StandInTests.
 - `DerivedNounAsIfInFormTests.swift` · 212 — A root's derived noun as if it were used in a form, checked against what the JS's made-up root gives.
 - `EndingClassTests.swift` · 81 — The past and present ending classes of each slot, and the slots that mark the mood on the last radical. Typed by hand from vocabulary.js, then checked against the sālim endings.
@@ -829,6 +829,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `GrammarTypesTests.swift` · 65 — The marks, and the shapes the grammar tables are written in.
 - `HamzaSeatingTests.swift` · 251 — Tests for HamzaSeating. Each input is a word as an engine builds it, with its hamza bare; each expected word is what the JS seatHamzas gives for that input. Words are compared scalar by scalar.
 - `ImportedLexiconTests.swift` · 70 — The imported lexicon the app ships (lexicon.json): it loads, its service loads without a corpus, and every verb the engines write words for has a name.
+- `IsmZarfAndIsmAlaTests.swift` · 99 — Ism ẓarf and ism āla: each verb type's rule for the first, the stored words for both.
 - `LexiconTests.swift` · 219 — Tests for the lexicon: classify, the real roots.json, and the loader's refusals.
 - `MahmuzChartAuditTests.swift` · 229 — The mahmūz chart audit: where mahmūz differs from sālim, then every chart of every mahmūz root-form. It lives in docs/audit/ and is rendered by the engine, so it can't drift from it. Rewrite it with
 - `MahmuzEngineTests.swift` · 267 — The mahmūz engine, through the service. The hand-typed words are the mahmūz ones from the JS smoke test (test/smoke.mjs, "Mahmūz parity suite"), typed there from the paper tables, and ported unchanged, plus one command of a root the lexicon doesn't have. Every stem is sālim's, so every word here is really a test of where the hamza sat.
@@ -853,7 +854,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `SalimEngineTests.swift` · 223 — The sālim engine, through the public service. The hand-typed words are the sālim ones from the JS smoke test (test/smoke.mjs, the `cases` list), typed there independently of the template constants, and ported unchanged.
 - `SalimGrammarTests.swift` · 203 — The sālim tables, read directly. The stem checks are the ones in the JS smoke test (test/smoke.mjs, "The two seams every future conjugator will lean on"), ported one for one.
 - `SalimParityTests.swift` · 59 — The sālim engine against the golden corpus, which is what the JS engine produced for the same lexicon. The exit for the sālim unit: zero difference.
-- `ServiceFixtures.swift` · 118 — Shared by the conjugation tests: a stand-in conjugator, a service built from stand-ins, and small roots made in code.
+- `ServiceFixtures.swift` · 131 — Shared by the conjugation tests: a stand-in conjugator, a service built from stand-ins, and small roots made in code.
 - `SpellingDifferenceTests.swift` · 95 — Tests for SpellingDifference: every wrong ḥaraka when the letters line up; when they don't, the wrong ḥarakāt before they part and where they part.
 - `StandInTests.swift` · 160 — The service built by `load()`, checked against the bundled corpus: every cell the JS service answered is answered the same way here. Then the stand-in itself, tried as each group's engine, against the same cells.
 - `TemplatesTests.swift` · 229 — The steps every engine takes on a word. Expected words are typed out here as scalars (the marks in order), so a mark in the wrong place shows.
@@ -877,19 +878,19 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ChoiceRuleTests.swift` · 50 — The four choice kinds' rules: one pick each, and how many wrong options, as the JS builders count them.
 - `ConfusionTests.swift` · 93 — An answer's wrong verdicts as the tips read them: one per wrong parse row in card order, or the whole question's.
 - `ConjugationServiceCellsSpellingTests.swift` · 52 — The cells of a verb's charts that spell one word, through a plain import, as the app would ask for them.
-- `ConjugationServiceDerivedNounsTests.swift` · 61 — The derived nouns a verb makes: in type order, each one the service's, none it doesn't have.
+- `ConjugationServiceDerivedNounsTests.swift` · 63 — The derived nouns a verb makes: in type order, each one the service's, none it doesn't have.
 - `CountedSetupTests.swift` · 293 — A count as the counter will hand it out: its pool, what it asks, how many, the plan it counted, and whether it gives nothing.
 - `CoverPublicAccessTests.swift` · 44 — What the app makes, reads and calls of the quiz cover, through a plain import: one made internal, or renamed, stops this building.
-- `DerivedFormQuestionTests.swift` · 215 — Which form it is from: a derived noun on the card, and forms that would write a different noun to choose from.
-- `DerivedKindQuestionTests.swift` · 159 — Which derivative it is: a derived noun on the card, and the three noun types to choose from.
+- `DerivedFormQuestionTests.swift` · 224 — Which form it is from: a derived noun on the card, and forms that would write a different noun to choose from.
+- `DerivedKindQuestionTests.swift` · 177 — Which derivative it is: a derived noun on the card, and the three noun types to choose from.
 - `DerivedNounSummaryTests.swift` · 18 — A pool's derived nouns, summed up: how many, which kinds, and which forms they come from.
 - `DerivedNounTests.swift` · 17 — A derived noun: which noun it is, and the word.
-- `DerivedNounTypesTests.swift` · 161 — Choosing which kinds of derived noun a quiz asks about: what the pool counts, what the three builders ask, and what stays any kind.
-- `DerivedPickQuestionTests.swift` · 212 — Pick the derivative: the verb and the noun wanted on the card, the noun among up to three near misses.
-- `DerivedQuestionFromSomeVerbTests.swift` · 92 — The derived-noun questions' shared draw: verbs from the pool, up to 60, until one carries the question.
-- `DerivedQuestionParityTests.swift` · 328 — The three derived-noun questions about every verb of two standard plans, and where they give up, are the JS's (Fixtures/derived-questions.json), handed the JS's random numbers.
+- `DerivedNounTypesTests.swift` · 168 — Choosing which kinds of derived noun a quiz asks about: what the pool counts, what the three builders ask, and what stays any kind.
+- `DerivedPickQuestionTests.swift` · 215 — Pick the derivative: the verb and the noun wanted on the card, the noun among up to three near misses.
+- `DerivedQuestionFromSomeVerbTests.swift` · 91 — The derived-noun questions' shared draw: verbs from the pool, up to 60, until one carries the question.
+- `DerivedQuestionParityTests.swift` · 340 — The three derived-noun questions about every verb of two standard plans, and where they give up, are the JS's (Fixtures/derived-questions.json), handed the JS's random numbers.
 - `DerivedQuestionPartsTests.swift` · 88 — What the derived-noun questions say alike about their noun: its word spec, its verb's gloss and name, its English.
-- `DerivedQuestionSamples.swift` · 111 — The pools, verbs and questions the derived-noun builders' tests ask about.
+- `DerivedQuestionSamples.swift` · 124 — The pools, verbs and questions the derived-noun builders' tests ask about.
 - `DerivedQuestionSmokeTests.swift` · 122 — The derived-noun questions' assertions from web-prototype/test/smoke.mjs, ported as they are.
 - `DoerQuestionStylePublicAccessTests.swift` · 35 — What the app names of the doer style, through a plain import: a call made internal, or a label renamed, stops this building.
 - `DrawRequirementTests.swift` · 103 — What a parse row needs of the drawn word: the other voice exists, and another slot is spelt differently.
@@ -917,6 +918,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `GradingTypedTests.swift` · 143 — grade() on a typed word: surrounding space and Unicode form don't count, every letter and ḥaraka does, and divergeAt says where.
 - `ImportedLexiconSweepTests.swift` · 122 — Every verb of the imported lexicon (lexicon.json) through every question builder, so a verb that would stop a quiz stops this test instead.
 - `IntroductionExampleTests.swift` · 72 — The welcome screen's word: the conjugation service makes يَكْتُبُونَ from it, and a real parse card of that word gets the example's word pair for the example's pick on the Iʿrāb row.
+- `IsmZarfAndIsmAlaQuizTests.swift` · 80 — Ism ẓarf and ism āla in a quiz: which verbs are drawn, what is offered beside them, and their English.
 - `JudgementCategoryTests.swift` · 23 — Which kind of question each judgement category's verdict comes from.
 - `LiveRulePoolTests.swift` · 116 — A live rule over a pool: always live, or live while its own fact takes two values; asked of the wrong pool, it stops.
 - `MeaningParityTests.swift` · 140 — Every English reading the JS gives (Fixtures/meanings.json) is the one MeaningService gives, for every word there is.
@@ -939,8 +941,8 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ParseRowsForEqualSpellingsTests.swift` · 47 — A parse card's right answers depend on the letters shown, not on which mood's chart the word was drawn from.
 - `PickedWordPairTests.swift` · 46 — Which letters of two words differ: every letter, with its ḥarakāt, outside the longest run the two share in order.
 - `PlanDraftAppliesTests.swift` · 71 — Which chart rows can apply to a Practice draft: voice while a tense other than the amr is ticked, iʿrāb with the muḍāriʿ, the chart scope for every type but Derived nouns.
-- `PlanDraftParityTests.swift` · 126 — The Swift draft against the JS one (Fixtures/draft-plans.json): the plan on first open, and after each chip of the Practice screen is tapped once.
-- `PlanDraftTests.swift` · 205 — The Practice draft: where it starts, what each control changes, and the plan it makes.
+- `PlanDraftParityTests.swift` · 133 — The Swift draft against the JS one (Fixtures/draft-plans.json): the plan on first open, and after each chip of the Practice screen is tapped once.
+- `PlanDraftTests.swift` · 204 — The Practice draft: where it starts, what each control changes, and the plan it makes.
 - `PlanRestoreTests.swift` · 147 — A saved plan coming back: what is kept, what is left out and reported, and what can't be read at all.
 - `PoolParityTests.swift` · 117 — The pool the walk makes for each standard plan is the JS's (Fixtures/plan-pools.json): as many verbs, as many words, and every value they take.
 - `ProduceQuestionParityTests.swift` · 133 — The write-the-word question the maker asks about each word the JS drew is the JS's (Fixtures/produce-questions.json).
@@ -1019,9 +1021,10 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `TermsTests.swift` · 205 — The names the screens label things with. Each is typed out here from the design, the spec or glossary.js, so a changed word shows.
 - `WeakSpotDrillPlanTests.swift` · 97 — A weak spot's plan: ten questions of its category's quiz type from its form, wide open, and Form beside the forms played.
 - `WeakSpotDrillTests.swift` · 227 — Every weak spot over the bundled lexicon: a drill whose words are of its form and ask its category, or the reason why not.
+- `WebPrototypeNouns.swift` · 38 — The derived nouns the web prototype has, for the tests that compare with what it wrote out.
 - `WordPoolDrawTests.swift` · 154 — The draw: a real cell of the pool, meeting every requirement it was asked for, the same for the same seed.
 - `WordPoolTests.swift` · 84 — A pool as the walk will hand it out: its plan, its verbs, what it holds, its service and how many words.
-- `WordPoolWalkTests.swift` · 151 — The walk: which verbs a plan admits, how many real words they make, and which values those words take.
+- `WordPoolWalkTests.swift` · 152 — The walk: which verbs a plan admits, how many real words they make, and which values those words take.
 - `WordSpecTests.swift` · 146 — A word's identity, made from real roots, read one fact at a time, and saved and read back.
 
 ## Tests — SarfTips
@@ -1032,7 +1035,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 - `BookWithNamedGaps.swift` · 57 — The shipped book with a name in each box that says not written, so a test can tell which of them a mistake reached.
 - `DerivedFormTipsTests.swift` · 53 — The Which form it is from row's tips on real questions: a wrong form on each kind of noun, read through the public lookup.
-- `DerivedKindTipsTests.swift` · 54 — The Which derivative it is row's tips on real questions: each kind of mix-up, read through the public lookup.
+- `DerivedKindTipsTests.swift` · 75 — The Which derivative it is row's tips on real questions: each kind of mix-up, read through the public lookup.
 - `DerivedPickTipsTests.swift` · 32 — The Pick the derivative row's tips on real questions: another form's noun and another noun of the verb, read through the public lookup.
 - `DoerTipCards.swift` · 75 — Parse cards asking the doer one way or the other, built as the maker builds them, for the doer-side tip tests.
 - `DoerTipsTests.swift` · 148 — The doer row's tips on real words, read through the public lookup.
@@ -1044,7 +1047,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ParseRows.swift` · 26 — What the tip tests read off a parse card: its rows, and the picks that get every row right.
 - `PersonTipsTests.swift` · 35 — The Person row's tips on real words, read through the public lookup.
 - `ProduceTipsTests.swift` · 69 — The Write the word row's tips on real questions: a word typed wrong at the end, in its vowels and in its letters, read through the public lookup.
-- `RealMistakes.swift` · 299 — Every mistake a real word's question can be answered with, for the checks that walk the tip book.
+- `RealMistakes.swift` · 300 — Every mistake a real word's question can be answered with, for the checks that walk the tip book.
 - `ShippedBookFile.swift` · 11 — The shipped book's files as they are in the package, for tests that read a changed copy of the book.
 - `TenseTipsTests.swift` · 141 — The Tense row's tips on real words: one test for each kind of mistake, read through the public lookup.
 - `Tip+Named.swift` · 13 — A tip of the shipped book by its id, for tests that expect one.
@@ -1171,7 +1174,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `PracticeCardAnswersTests.swift` · 191 — Each Practice card's answer as pills: the kind of question; the verb types, all of them, or none, then the forms with runs shortened, all, or none; the tenses, voices while they apply and moods with the muḍāriʿ, the ticked derived noun kinds; each saying so when nothing is ticked.
 - `PracticeCardTests.swift` · 44 — Practice's three cards: their order, which one a tap leaves open, and when the closed cards show their line.
 - `PracticeChartScopeSectionTests.swift` · 196 — The charts card's three axes from the draft: labels, the Arabic on every chip, Iʿrāb and Voice's applies rules and the reason each shows in its sentence's place, chips in each axis's order keeping their choice, each tapping its own value; each axis drawn in its place, its chips tapping through to the draft; and the section's height with the muḍāriʿ on and off.
-- `PracticeDerivedNounTypeSectionTests.swift` · 32 — The derived noun chips from the draft: one per kind in case order, the glossary's English and Arabic, ticked as the draft has them, each tapping its own kind.
+- `PracticeDerivedNounTypeSectionTests.swift` · 34 — The derived noun chips from the draft: one per kind in case order, the glossary's English and Arabic, ticked as the draft has them, each tapping its own kind.
 - `PracticeFormSectionTests.swift` · 45 — The form chips: every form the engine conjugates, in form order, numeral and wazn, ticked from the draft, each toggling its own form.
 - `PracticeHomeBenchTests.swift` · 15 — The Practice and Home components' gallery pages: the names scripts pass to show each one alone.
 - `PracticeModelDoerStyleTests.swift` · 127 — The Practice model counts for the doer question choice the next quiz will use: the first count, a recount, a change caught on appearing, and Start's count.
@@ -1182,7 +1185,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `PracticeQuizTypeSectionTests.swift` · 38 — The question card's rows: four, in the quiz types' order, the draft's one chosen, each choosing its own type.
 - `PracticeRig.swift` · 55 — Practice models built on the real lexicon and the bundled corpus, as AppModel makes one, for the Practice tests.
 - `PracticeScreenCardsTests.swift` · 79 — The Practice screen's three cards: all three are always drawn and always open; the third holds the chart axes, or the derived noun kinds for a derived noun quiz, and the draft keeps both sets of choices.
-- `PracticeSetupAsksSheetTests.swift` · 155 — What the setup pop-up lists, from a real count: the kinds asked in the rules' order, each kind not asked with what it always is or its rule's reason, and the one line and no rows for a setup that gives nothing. It shows no count.
+- `PracticeSetupAsksSheetTests.swift` · 168 — What the setup pop-up lists, from a real count: the kinds asked in the rules' order, each kind not asked with what it always is or its rule's reason, and the one line and no rows for a setup that gives nothing. It shows no count.
 - `PracticeStartRowSectionTests.swift` · 155 — The floating row from a real count: Start ready on a setup that gives a question, off with the line to widen on one that gives none, off with its own line after a Start that drew nothing; the lengths, their reads and taps; the drawn row; and the row's length and Start tapped.
 - `PracticeVerbTypeSectionTests.swift` · 75 — The verb-type chips: a chip for each group with a playable type, in the groups' order, picked from the draft, each toggling its own group.
 - `PracticeWordingTests.swift` · 117 — Practice's own words: the title and the line under it, the cards' titles and lines, the answers' words and the forms' runs, the group labels and their sentences, the lines that bring a row back, the derived noun card's words, and the lines for a setup or a start that draws nothing.
@@ -1319,4 +1322,4 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `WhyRightAnswersTests.swift` · 26 — The right answer's word: what is read before it in the sign ink, the word itself uncoloured, in one run of text.
 - `WhySideBySideTests.swift` · 36 — The side-by-side's word: the letters that differ in the given ink, the rest uncoloured, in one run of text.
 
-*1140 files.*
+*1143 files.*

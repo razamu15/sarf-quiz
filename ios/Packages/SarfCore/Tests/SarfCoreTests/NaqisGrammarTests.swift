@@ -310,7 +310,7 @@ struct NaqisNounStemTests {
     /// Everything else has a template.
     @Test func theNounsAFormDoesNotBuild() {
         for form in VerbForm.allCases {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 let missing = form == .ix
                     || (form == .i && type == .masdar)
                     || (form == .vii && type == .ismMaful)
@@ -322,7 +322,7 @@ struct NaqisNounStemTests {
     /// Only Form I's ism mafʿūl is per verb type, with a template for each nāqiṣ type.
     @Test func onlyFormIsIsmMafulIsPerVerbType() {
         for form in VerbForm.allCases {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 if case .perVerbType(let stems)? = noun(form, type) {
                     #expect(form == .i && type == .ismMaful, "\(form) \(type)")
                     #expect(Set(stems.keys) == Set(VerbTypeGroup.naqis.verbTypes))
@@ -337,7 +337,7 @@ struct NaqisNounStemTests {
     /// No template writes radical 3: the noun's own ending is where the lām would go.
     @Test func noTemplateWritesTheLam() {
         for form in VerbForm.allCases {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 switch noun(form, type) {
                 case .template(let template)?:
                     #expect(!template.unicodeScalars.contains("3"), "\(form) \(type)")

@@ -48,7 +48,7 @@ struct CorpusComparison {
                 if want != nil { words += 1 }
             }
         }
-        for type in DerivedNounType.allCases {
+        for type in DerivedNounType.inTheWebEngines {
             let want = block.derived[type]
             if scalars(noun(type)) != scalars(want) { problems.append("\(label) \(type)") }
             if want != nil { nouns += 1 }

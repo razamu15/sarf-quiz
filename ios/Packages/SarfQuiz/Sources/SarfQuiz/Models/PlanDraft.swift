@@ -46,7 +46,7 @@ public struct PlanDraft: Hashable, Sendable {
     }
 
     /// The choices on first open: Break down the word, sound verbs, forms I, II and X,
-    /// māḍī and muḍāriʿ, marfūʿ, maʿrūf, all three derived noun types, and the student's
+    /// māḍī and muḍāriʿ, marfūʿ, maʿrūf, every derived noun type, and the student's
     /// default length.
     ///
     /// Used by: the Practice screen's model, once while the app is open.

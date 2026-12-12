@@ -14,6 +14,9 @@ extension TipBook {
         case .ismFail:  return table(.formOfIsmFail)
         case .ismMaful: return table(.formOfIsmMaful)
         case .masdar:   return table(.formOfMasdar)
+        // Only Form I has either, so no question asks which form one is from.
+        case .ismZarf, .ismAla:
+            preconditionFailure("\(word.rootKey)'s \(word.derivedNounType!.rawValue) was asked against another form")
         case nil:       preconditionFailure("\(word.rootKey)'s word is a chart word, not a derived noun")
         }
     }
@@ -22,6 +25,7 @@ extension TipBook {
     ///
     ///     مُكْرَم, ism fāʿil picked     participlesMixedUp
     ///     إِكْرَام, ism fāʿil picked    masdarAndParticipleMixedUp
+    ///     مَكْتَب, ism āla picked       ismZarfAndIsmAlaMixedUp
     ///
     /// Used by: cell(for:).
     func derivedKindCell(for mistake: TipMistake) -> TipCell {
@@ -48,8 +52,17 @@ extension TipBook {
     }
 
     private func derivedKindCell(picked: DerivedNounType, on word: WordSpec) -> TipCell {
-        // مُشْتَقّ is an ism fāʿil and an ism mafʿūl, so the maṣdar picked for it is the only mix-up left.
-        picked == .masdar || word.derivedNounType == .masdar
-            ? table(.masdarAndParticipleMixedUp) : table(.participlesMixedUp)
+        guard let asked = word.derivedNounType else {
+            preconditionFailure("\(word.rootKey)'s word is a chart word, not a derived noun")
+        }
+        let mixedUp: Set<DerivedNounType> = [picked, asked]
+        if mixedUp.contains(.ismAla) {
+            return table(mixedUp.contains(.ismZarf) ? .ismZarfAndIsmAlaMixedUp : .ismAlaAndAnotherMixedUp)
+        }
+        if mixedUp.contains(.ismZarf) {
+            if mixedUp.contains(.ismFail) { return table(.ismZarfAndIsmFailMixedUp) }
+            return table(mixedUp.contains(.ismMaful) ? .ismZarfAndIsmMafulMixedUp : .ismZarfAndMasdarMixedUp)
+        }
+        return table(mixedUp.contains(.masdar) ? .masdarAndParticipleMixedUp : .participlesMixedUp)
     }
 }

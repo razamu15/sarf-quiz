@@ -209,7 +209,7 @@ struct MithalStemTests {
             #expect(doublesTheTaa(template), "\(chart)")
         }
         let nouns = MithalGrammar.nounStems(for: .viii)
-        for type in DerivedNounType.allCases {
+        for type in DerivedNounType.inTheWebEngines {
             let template = try #require(nouns[type], "\(type)")
             #expect(!template.unicodeScalars.contains("1"), "\(type)")
             #expect(doublesTheTaa(template), "\(type)")
@@ -261,7 +261,7 @@ struct MithalNounStemTests {
     /// Every noun the tables name from sālim's.
     @Test func theNounsMithalSharesAreSalims() {
         for form in [VerbForm.i, .ii, .iii, .v, .vi, .vii] {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 #expect(scalars(MithalGrammar.nounStems(for: form)[type]) == scalars(SalimGrammar.nounStems(for: form)[type]), "\(form) \(type)")
             }
         }
@@ -288,11 +288,11 @@ struct MithalNounStemTests {
     @Test func theNounsAFormDoesNotBuild() {
         #expect(MithalGrammar.nounStems(for: .i).masdar == nil)
         #expect(MithalGrammar.nounStems(for: .vii).ismMaful == nil)
-        for type in DerivedNounType.allCases {
+        for type in DerivedNounType.inTheWebEngines {
             #expect(MithalGrammar.nounStems(for: .ix)[type] == nil, "\(type)")
         }
         for form in VerbForm.allCases where form != .i && form != .vii && form != .ix {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 #expect(MithalGrammar.nounStems(for: form)[type] != nil, "\(form) \(type)")
             }
         }

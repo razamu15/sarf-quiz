@@ -255,6 +255,8 @@ enum SalimGrammar {
             case .ismFail:  return ismFail
             case .ismMaful: return ismMaful
             case .masdar:   return masdar
+            // Neither is one of these templates: ism ẓarf goes by the bāb, and ism āla is stored.
+            case .ismZarf, .ismAla: return nil
             }
         }
     }
@@ -315,6 +317,19 @@ enum SalimGrammar {
                 ismFail: "م\(D)س\(S)ت\(F)1\(S)2\(K)3",
                 ismMaful: "م\(D)س\(S)ت\(F)1\(S)2\(F)3",
                 masdar: "ا\(K)س\(S)ت\(K)1\(S)2\(F)ا3")
+        }
+    }
+
+    /// The ism ẓarf of Form I. The ʿayn takes a kasra where the present has one, and a fatḥa
+    /// everywhere else.
+    ///
+    ///     يَجْلِسُ → مَجْلِس      يَكْتُبُ → مَكْتَب      يَذْهَبُ → مَذْهَب
+    ///
+    /// Used by: SalimConjugator.regularIsmZarf, and MahmuzGrammar and MithalGrammar, whose verbs share it.
+    static func ismZarfStem(bab: Bab) -> String {
+        switch bab.mudariVowel {
+        case .kasra:         return "م\(F)1\(S)2\(K)3"
+        case .fatha, .damma: return "م\(F)1\(S)2\(F)3"
         }
     }
 }

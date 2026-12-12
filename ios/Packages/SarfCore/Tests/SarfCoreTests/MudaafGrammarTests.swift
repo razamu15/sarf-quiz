@@ -196,7 +196,7 @@ struct MudaafNounStemTests {
     /// IX has no nouns. Everything else has a template.
     @Test func theNounsAFormDoesNotBuild() {
         for form in VerbForm.allCases {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 let missing = form == .ix
                     || (form == .i && type == .masdar)
                     || (form == .vii && type == .ismMaful)
@@ -224,7 +224,7 @@ struct MudaafNounStemTests {
             "VII masdar", "VIII masdar", "X masdar",
         ]
         for form in VerbForm.allCases {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 guard let template = noun(form, type) else { continue }
                 #expect(template.contains("3") == apart.contains("\(form.rawValue) \(type.rawValue)"), "\(form) \(type)")
             }

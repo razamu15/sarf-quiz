@@ -115,14 +115,27 @@ struct PracticeSetupAsksSheetTests {
     @Test func derivedNounsOfOneKindAreAlwaysThatKind() {
         var draft = PlanDraft.firstOpen(length: .fixed(10))
         draft.quizType = .derived
-        draft.toggle(DerivedNounType.ismFail)
-        draft.toggle(DerivedNounType.ismMaful)
+        for type in DerivedNounType.allCases where type != .masdar { draft.toggle(type) }
         guard case .asking(let asked, let notAsked) = PracticeSetupAsksSheet.rows(counted(draft), doerRowName: .pronoun) else {
             Issue.record("derived nouns of one kind give questions")
             return
         }
         #expect(asked == ["Pick the derivative", "Which form it is from"])
         #expect(notAsked == [Chip(label: "Which derivative it is", detail: "always maṣdar")])
+    }
+
+    /// Ism ẓarf alone: every one is Form I's, so its form is never asked, whatever forms are ticked.
+    @Test func ismZarfAloneAsksNeitherItsKindNorItsForm() {
+        var draft = PlanDraft.firstOpen(length: .fixed(10))
+        draft.quizType = .derived
+        for type in DerivedNounType.allCases where type != .ismZarf { draft.toggle(type) }
+        guard case .asking(let asked, let notAsked) = PracticeSetupAsksSheet.rows(counted(draft), doerRowName: .pronoun) else {
+            Issue.record("ism ẓarf alone gives questions")
+            return
+        }
+        #expect(asked == ["Pick the derivative"])
+        #expect(notAsked == [Chip(label: "Which derivative it is", detail: "always ism ẓarf"),
+                             Chip(label: "Which form it is from", detail: "always I")])
     }
 
     /// No tense ticked: no rows, and the pop-up says to widen the selection.

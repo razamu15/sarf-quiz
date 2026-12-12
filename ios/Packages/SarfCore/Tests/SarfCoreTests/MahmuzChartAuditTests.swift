@@ -91,7 +91,7 @@ enum MahmuzChartAudit {
     ///
     /// Used by: differences, text.
     private static func nouns(_ text: (DerivedNounType) -> String?) -> String {
-        "Nouns: " + DerivedNounType.allCases.map { "\($0.rawValue) \(text($0) ?? "none")" }.joined(separator: " · ")
+        "Nouns: " + DerivedNounType.inTheWebEngines.map { "\($0.rawValue) \(text($0) ?? "none")" }.joined(separator: " · ")
     }
 
     /// The root-forms the opening section shows: in Form I one root for each bāb
@@ -131,7 +131,7 @@ enum MahmuzChartAudit {
             let words = ChartShape.all.reduce(0) { total, shape in
                 total + shape.tense.slots.filter { word(service, shape, $0) != nil }.count
             }
-            let nouns = DerivedNounType.allCases.filter { service.derivedNoun(root, form: form, type: $0) != nil }.count
+            let nouns = DerivedNounType.inTheWebEngines.filter { service.derivedNoun(root, form: form, type: $0) != nil }.count
             return (words, nouns)
         }
         var lines: [String] = []

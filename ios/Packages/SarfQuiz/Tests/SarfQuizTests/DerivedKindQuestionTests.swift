@@ -54,7 +54,7 @@ struct DerivedKindQuestionTests {
             let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
             #expect(Set(options.filter(\.isCorrect).map(\.key))
                     == [.derivedNounType(.ismFail), .derivedNounType(.ismMaful)])
-            #expect(Set(options.map(\.key)) == Set(DerivedNounType.allCases.map(OptionKey.derivedNounType)))
+            #expect(Set(options.map(\.key)) == Set([.ismFail, .ismMaful, .masdar].map(OptionKey.derivedNounType)))
             #expect(grade(question, .choice(picked: [.derivedNounType(.ismFail)]), answeredAt: answeredAt).isCorrect)
             #expect(grade(question, .choice(picked: [.derivedNounType(.ismMaful)]), answeredAt: answeredAt).isCorrect)
             #expect(!grade(question, .choice(picked: [.derivedNounType(.masdar)]), answeredAt: answeredAt).isCorrect)
@@ -71,6 +71,21 @@ struct DerivedKindQuestionTests {
         }
     }
 
+    /// مَبِيع is the ism mafʿūl and the ism ẓarf of بَاعَ. Drawn as either, both are right.
+    @Test func mabiIsTheReceiverAndThePlace() throws {
+        let pool = samples.widestPool
+        let verb = try samples.verb("بيع", .i, in: pool)
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<24, asking: derivedKindQuestion(about:in:using:))
+            .compactMap { $0 }.filter { $0.prompt == .derivedWord(text: "مَبِيع", gloss: "to sell") }
+        #expect(Set(made.compactMap(\.wordSpec.derivedNounType)) == [.ismMaful, .ismZarf])
+        for question in made {
+            let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
+            #expect(options.count == 5)
+            #expect(Set(options.filter(\.isCorrect).map(\.key))
+                    == [.derivedNounType(.ismMaful), .derivedNounType(.ismZarf)])
+        }
+    }
+
     /// خَرَجَ takes no object, so it has no ism mafʿūl; the ism mafʿūl is still
     /// offered as a wrong noun type.
     @Test func aNounTypeTheVerbLacksIsStillOffered() throws {
@@ -84,10 +99,11 @@ struct DerivedKindQuestionTests {
         }
     }
 
-    /// كَرُمَ with no maṣdar recorded, and no object, has one noun, كَارِم. It is
+    /// كَرُمَ with no maṣdar recorded, no object and its ism ẓarf left out has one noun, كَارِم. It is
     /// still asked which derivative it is: only a verb with no noun is not. No
     /// bundled root has one noun, so the test loads its own.
     @Test func aVerbWithOneNounIsAsked() throws {
+        let samples = try DerivedQuestionSamples(conjugation: .withTheWebPrototypesNouns())
         let lexicon = try LexiconService.load(from: Data("""
             {"roots": [{"root": ["ك","ر","م"], "type": "salim",
                         "forms": {"I": {"bab": "uu", "trans": false, "meanings": ["to be noble"]},
@@ -103,13 +119,13 @@ struct DerivedKindQuestionTests {
             #expect(question.prompt == .derivedWord(text: "كَارِم", gloss: "to be noble"))
             let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
             #expect(options.filter(\.isCorrect).map(\.key) == [.derivedNounType(.ismFail)])
-            #expect(options.count { !$0.isCorrect } == 2)
+            #expect(options.count { !$0.isCorrect } == 4)
         }
     }
 
     /// Every verb in the widest pool, four seeds each: a verb is asked about
     /// exactly when it has a noun; the card shows the noun at the question's word
-    /// spec; the options are the three noun types, the right ones every type the
+    /// spec; the options are the noun types its form has, the right ones every type the
     /// verb spells as that noun; and the wrong ones are as many as
     /// `ChoiceRule.derivedKind` allows.
     @Test func everyQuestionHoldsTogether() throws {
@@ -133,7 +149,9 @@ struct DerivedKindQuestionTests {
                     continue
                 }
                 #expect(selectionRule == ChoiceRule.derivedKind.selectionRule, label)
-                #expect(Set(options.map(\.key)) == Set(DerivedNounType.allCases.map(OptionKey.derivedNounType)), label)
+                let offered: [DerivedNounType] = verb.form == .i
+                    ? [.ismFail, .ismMaful, .masdar, .ismZarf, .ismAla] : [.ismFail, .ismMaful, .masdar]
+                #expect(Set(options.map(\.key)) == Set(offered.map(OptionKey.derivedNounType)), label)
                 let spelledAlike = pool.conjugation.derivedNouns(of: verb).filter { $0.word == word }
                 #expect(Set(options.filter(\.isCorrect).map(\.key))
                         == Set(spelledAlike.map { OptionKey.derivedNounType($0.derivedNounType) }), label)

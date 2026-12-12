@@ -51,8 +51,8 @@ struct DerivedQuestionSmokeTests {
         }, "3a options carry no English — the label would name the answer")
         #expect(pickOptions.allSatisfy { Set($0.map(\.key)).count == $0.count },
                 "3a options are distinct — no accidental second right answer")
-        #expect(names.allSatisfy { DerivedQuestionSamples.oneTapOptions(of: $0)?.count == 3 },
-                "3b asks which derivative out of the three kinds")
+        #expect(names.allSatisfy { DerivedQuestionSamples.oneTapOptions(of: $0)?.count == ($0.wordSpec.form == .i ? 5 : 3) },
+                "3b asks which derivative out of the kinds the form has")
         let forms = qs.filter { $0.category == .derivedForm }
         #expect(forms.allSatisfy { DerivedQuestionSamples.oneTapOptions(of: $0)?.count(where: \.isCorrect) == 1 },
                 "3b form question has exactly one answer")

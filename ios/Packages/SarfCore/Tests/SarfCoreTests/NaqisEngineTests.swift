@@ -260,7 +260,7 @@ struct NaqisEngineTests {
     /// Form VIII's tāʾ would assimilate into دعو's dāl (اِدَّعَى), and no engine writes that, so every
     /// noun is declined. A fāʾ that doesn't assimilate still answers.
     @Test func formVIIIDeclinesWhereTheTaaWouldAssimilate() throws {
-        for type in DerivedNounType.allCases {
+        for type in DerivedNounType.inTheWebEngines {
             #expect(service.derivedNoun(try root("دعو"), form: .viii, type: type) == nil, "\(type)")
         }
         #expect(service.derivedNoun(try root("قضي"), form: .viii, type: .ismFail) != nil)
@@ -271,7 +271,7 @@ struct NaqisEngineTests {
         var unclean: [String] = []
         for root in lexicon.roots where root.verbType.group == .naqis {
             for form in root.recordedForms {
-                for type in DerivedNounType.allCases {
+                for type in DerivedNounType.inTheWebEngines {
                     guard let noun = service.derivedNoun(root, form: form, type: type) else { continue }
                     if !isClean(noun) { unclean.append("\(root.key) \(form) \(type): \(noun)") }
                 }
@@ -393,7 +393,7 @@ struct NaqisEngineTests {
         let cells = ChartShape.all.flatMap { shape in shape.tense.slots.map { (shape, $0) } }
         #expect(cells.count == 118)
         #expect(cells.allSatisfy { service.conjugate(ConjugationSpec(root: daa, form: .viii, shape: $0), slot: $1) == nil })
-        #expect(DerivedNounType.allCases.allSatisfy { service.derivedNoun(daa, form: .viii, type: $0) == nil })
+        #expect(DerivedNounType.inTheWebEngines.allSatisfy { service.derivedNoun(daa, form: .viii, type: $0) == nil })
         #expect(service.citation(daa, form: .viii) == nil)
     }
 }

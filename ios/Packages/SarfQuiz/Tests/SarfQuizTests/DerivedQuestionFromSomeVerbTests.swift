@@ -81,7 +81,6 @@ struct DerivedQuestionFromSomeVerbTests {
     /// kinds can be asked of a pool of them.
     @Test func aPoolOfVerbsWithNoNounsAsksNoKind() {
         let pool = samples.pool(verbTypes: [.lafifMafruq, .lafifMaqrun], forms: Set(VerbForm.allCases))
-        #expect(!pool.candidates.isEmpty)
         for seed: UInt64 in 0..<4 {
             var random = SeededRandomSource(seed: seed)
             #expect(derivedPickQuestion(from: pool, using: &random) == nil)

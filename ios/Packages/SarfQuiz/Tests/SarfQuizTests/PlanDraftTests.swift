@@ -42,15 +42,14 @@ struct PlanDraftTests {
         }
     }
 
-    /// All three kinds of derived noun are ticked on first open, and the plan carries the draft's.
+    /// Every kind of derived noun is ticked on first open, and the plan carries the draft's.
     @Test func firstOpenTicksEveryDerivedNounType() {
         #expect(firstOpen.derivedNounTypes == Set(DerivedNounType.allCases))
         var draft = firstOpen
         draft.toggle(DerivedNounType.ismMaful)
-        #expect(draft.derivedNounTypes == [.ismFail, .masdar])
-        #expect(draft.plan(playableTypes: playable).derivedNounTypes == [.ismFail, .masdar])
-        draft.toggle(DerivedNounType.ismFail)
-        draft.toggle(DerivedNounType.masdar)
+        #expect(draft.derivedNounTypes == [.ismFail, .masdar, .ismZarf, .ismAla])
+        #expect(draft.plan(playableTypes: playable).derivedNounTypes == [.ismFail, .masdar, .ismZarf, .ismAla])
+        for type in draft.derivedNounTypes { draft.toggle(type) }
         #expect(draft.plan(playableTypes: playable).derivedNounTypes.isEmpty)
     }
 

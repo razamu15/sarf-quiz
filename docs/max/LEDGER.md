@@ -171,6 +171,8 @@ Your decisions. Every agent brief carries these.
 | D154 | **Tips sit in five matrices: pronoun, form, voice, tense and iʿrāb.** The outside of each is what it was against what was picked; the inside is the kind of word, and only picks the wording. A tip that holds in one place only goes inside its cell. Your words: "I like the 5 matrices that we have in our latest state." | 2026-12-12 |
 | D155 | **Everything about tips is one self-contained part of the code with a simple API, and has a page for seeing and editing every matrix.** Both are `ios/Packages/SarfTips`. | 2026-12-12 |
 | D156 | **The tips are JSON files**, so the editor saves straight into what the app ships (choice 146). Replaces D114's "Swift only". | 2026-12-12 |
+| D157 | **Ism āla: real words only.** Only verbs with a tool noun in the dictionary have one, stored with its English. Declined: building one by pattern for every verb (spec D-114). | 2026-12-12 |
+| D158 | **Ism ẓarf: Form I only**, by its rule with stored exceptions. Declined: every form (spec D-115). | 2026-12-12 |
 
 ## Choices
 
@@ -324,6 +326,8 @@ Your decisions. Every agent brief carries these.
 | 146 | tip-matrices | **The tips are JSON files in `SarfTips`, checked in full by tests and when the app starts**, so the editor saves straight into what the app ships. Goes against D114's "Swift only"; the JS prototype still has none. | Swift tables, with an editor that can only show them or that writes Swift code | yes — the whole package and the editor | `Resources/Book/*.json` | |
 | 147 | tip-matrices | The pronoun tip names the sign of both pronouns, the right one and the one picked. Wrong pronouns on several lines get the right pronoun's own tip. | the right pronoun's sign only, as before | yes — 239 pronoun tips | `matrix-pronoun.json`, `TipBook+PronounRow.swift` | |
 | 148 | tip-matrices | A cell with no tip says which kind of none it is: no word is ever there, or the tip isn't written yet. The second is what the editor lists as left to do. | one "no tip" for both | yes — all five matrices | `TipCell`, the editor | |
+| 149 | ism-zarf-ala | *Which derivative* offers five kinds for a Form I word and three for the rest. | three for every word, the two new ones only when ticked | yes — one line in `DerivedNounType.isMade(in:)` | `DerivedKindQuestion.swift` | |
+| 150 | ism-zarf-ala | A plan saved earlier keeps the kinds it had ticked; a first open ticks all five. | ticking the two new ones on saved plans | yes | `QuizPlan+Restore.swift` | |
 
 **On their cards, built on by nothing:** prep-engines 1 · prep-app 6 · prep-design 13 · r3a 4 · r3 6 · r2 10 · r5 12 ·
 s4-1 17 · s8a 17 · d3-0 16 · d3a 16 · d3b 25 · d3c 28 · r4 13 · r6 15 · r2-d5 6 · s2-2-2-3 8 · s3-1 3 · s3-2 3 · s3-3 6 · s4-8 8 · s4-11 12 · s5-1 10 · s7-1-7-3 7 · skeleton-builders 3 · skeleton-run 3 · s4-2 6 · s4-3 12 · s4-4 9 · s4-5 10 · s4-6-4-7 14 · skeleton-cover 1 · s5-2-5-3 11 · r3b 6 · s2-d13 6 · tidy-2 9 · s4-9 13 ·

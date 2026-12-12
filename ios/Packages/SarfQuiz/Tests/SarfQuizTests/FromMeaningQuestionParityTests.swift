@@ -117,9 +117,9 @@ struct FromMeaningQuestionParityTests {
         let plans = dump.plans.map(\.plan.quizPlan)
         #expect(plans == [
             QuizPlan(quizType: .fromMeaning, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                     forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
+                     forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.inTheWebPrototype), length: .fixed(10)),
             QuizPlan(quizType: .fromMeaning, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul],
-                     moods: [.raf, .nasb, .jazm], forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
+                     moods: [.raf, .nasb, .jazm], forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.inTheWebPrototype), length: .fixed(10)),
         ])
         #expect(dump.plans.map(\.draws.count) == [60, 60])
         #expect(dump.plans.allSatisfy { $0.draws.allSatisfy { $0.question != nil } })

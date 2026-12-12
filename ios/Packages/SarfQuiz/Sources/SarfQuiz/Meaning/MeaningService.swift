@@ -139,6 +139,8 @@ public enum MeaningService {
     ///     ismFail    one who teaches
     ///     ismMaful   that which is written
     ///     masdar     teaching (the act itself)
+    ///     ismZarf    the place or time of writing
+    ///     ismAla     key                              (its own English, from the lexicon)
     ///
     /// A stative reads its ism fāʿil as the one who has the quality and its
     /// maṣdar as the quality; it has no ism mafʿūl reading, since nothing is
@@ -150,19 +152,26 @@ public enum MeaningService {
     /// Used by: the derived-noun builders (the prompt's reading, each sheet's
     /// reading).
     public static func derivedNounMeaning(_ root: Root, form: VerbForm, type: DerivedNounType) -> String? {
-        guard let rootForm = root.forms[form], let verb = EnglishVerb(rootForm) else { return nil }
+        guard let rootForm = root.forms[form] else { return nil }
+        // A tool's English is the tool's name, not built from the verb's.
+        if type == .ismAla { return rootForm.toolNouns.first?.meaning }
+        guard let verb = EnglishVerb(rootForm) else { return nil }
         switch verb {
         case .stative(let quality):
             switch type {
             case .ismFail:  return "one who is \(quality)"
             case .ismMaful: return nil
             case .masdar:   return "being \(quality) (the quality itself)"
+            case .ismZarf:  return "the place or time of being \(quality)"
+            case .ismAla:   return nil
             }
         case .action(let action):
             switch type {
             case .ismFail:  return "one who \(action.thirdPersonPresent)"
             case .ismMaful: return "that which is \(action.pastParticiple)"
             case .masdar:   return "\(action.gerund) (the act itself)"
+            case .ismZarf:  return "the place or time of \(action.gerund)"
+            case .ismAla:   return nil
             }
         }
     }

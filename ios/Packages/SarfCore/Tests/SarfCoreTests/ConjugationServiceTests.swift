@@ -199,6 +199,7 @@ struct FullTableTests {
                 slot == .p1s ? nil : "w"
             }
             func derivedNoun(root: Root, form: VerbForm, type: DerivedNounType) -> String? { nil }
+            func regularIsmZarf(root: Root, bab: Bab) -> String? { nil }
         }
         let table = HalfConjugator().conjugateTable(spec(katab, .i, Shapes.madiActive))
         #expect(table.count == 13)

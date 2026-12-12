@@ -150,14 +150,14 @@ struct PracticeCardAnswersTests {
 
     @Test func onFirstOpenEveryDerivedNounIsSaid() {
         #expect(PracticeCardAnswers.derivedNounTypes(firstOpen)
-            == [PillLabel("ism fāʿil"), PillLabel("ism mafʿūl"), PillLabel("maṣdar")])
+            == [PillLabel("ism fāʿil"), PillLabel("ism mafʿūl"), PillLabel("maṣdar"),
+                PillLabel("ism ẓarf"), PillLabel("ism āla")])
     }
 
     /// One kind ticked is one pill; two keep the glossary's case order, not the order ticked.
     @Test func theTickedKindsAreSaidInCaseOrder() {
         var draft = firstOpen
-        draft.toggle(DerivedNounType.ismFail)
-        draft.toggle(DerivedNounType.ismMaful)
+        for type in DerivedNounType.allCases where type != .masdar { draft.toggle(type) }
         #expect(PracticeCardAnswers.derivedNounTypes(draft) == [PillLabel("maṣdar")])
         draft.toggle(DerivedNounType.ismFail)
         #expect(PracticeCardAnswers.derivedNounTypes(draft) == [PillLabel("ism fāʿil"), PillLabel("maṣdar")])

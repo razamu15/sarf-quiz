@@ -86,7 +86,7 @@ enum PracticeCardAnswers {
     // CHOICE: the Latin names alone, as the charts card's answer is written.
     /// The ticked derived noun kinds in case order. With none ticked, it says so.
     ///
-    ///     all three      ism fāʿil · ism mafʿūl · maṣdar
+    ///     all ticked     ism fāʿil · ism mafʿūl · maṣdar · ism ẓarf · ism āla
     ///     maṣdar alone   maṣdar
     ///     none           No derived noun ticked
     ///

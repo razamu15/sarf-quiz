@@ -44,7 +44,7 @@ struct QuestionCountPoolTests {
 
     /// Any other session counts each word once per live kind.
     @Test func otherSessionsCountWordsTimesLiveKinds() throws {
-        #expect(QuestionCount(of: try walkedPool(soundVerbsPlan(.derived))) == .questions(141 * 3))
+        #expect(QuestionCount(of: try walkedPool(soundVerbsPlan(.derived))) == .questions(164 * 3))
         #expect(QuestionCount(of: try walkedPool(soundVerbsPlan(.produce))) == .questions(1400))
         #expect(QuestionCount(of: try walkedPool(soundVerbsPlan(.fromMeaning))) == .questions(1400))
 
