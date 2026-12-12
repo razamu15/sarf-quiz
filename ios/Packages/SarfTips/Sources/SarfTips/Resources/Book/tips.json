@@ -1567,1042 +1567,1162 @@
     },
     {
       "id": "form-madi-i-ii",
-      "english": "No letter added to the root means Form I. A shadda on the middle root letter means Form II.",
+      "english": "Form II puts a shadda on the ع kalima. Form I doesn't add anything.",
       "arabicExample": "قَطَعَ · قَطَّعَ"
     },
     {
       "id": "form-madi-i-ii-mudaaf",
-      "english": "A shadda that only joins the two same root letters means Form I. A shadda on the middle root letter, with the last root letter after it, means Form II.",
+      "english": "Form II doubles the middle, so the ل kalima still comes after the shadda: مَدَّدَ. In Form I the shadda is just the ع and ل kalima joined at the end, so it separates with the mutaḥarrik pronouns: مَدَدْتَ.",
       "arabicExample": "مَدَّ · مَدَّدَ"
     },
     {
+      "id": "form-madi-i-ii-ajwaf",
+      "english": "Form II puts a shadda on the ع kalima, so you can see the real wāw or yāʾ: قَوَّلَ. In Form I the weak letter just matches the ḥaraka before it, or we drop it: قَالَ, قُلْتَ.",
+      "arabicExample": "قَالَ · قَوَّلَ"
+    },
+    {
       "id": "form-madi-i-iii",
-      "english": "No letter added to the root means Form I. An alif after the first root letter means Form III.",
+      "english": "Form III puts an extra alif after the ف kalima. Form I doesn't add anything.",
       "arabicExample": "قَطَعَ · قَاطَعَ"
     },
     {
       "id": "form-madi-i-iii-hamza",
-      "english": "No letter added to the root means Form I. An alif after the first root letter means Form III. A hamza with that alif after it is written آ.",
+      "english": "Form III puts an extra alif after the ف kalima, and if the ف is a hamza, the two are written together as آ: آخَذَ. Form I doesn't add anything: أَخَذَ.",
       "arabicExample": "أَخَذَ · آخَذَ"
     },
     {
       "id": "form-madi-i-iii-ajwaf",
-      "english": "In Form I, a long vowel in the middle is the root's own wāw or yāʾ. An alif with the root's wāw or yāʾ after it means Form III.",
+      "english": "In Form III the alif is extra, so the real wāw or yāʾ still comes after it: قَاوَلَ. In Form I the alif is the weak letter itself, changed to match the fatḥa before it: قَالَ.",
       "arabicExample": "قَالَ · قَاوَلَ"
     },
     {
       "id": "form-madi-i-iii-majhul",
-      "english": "No letter added to the root means Form I. A wāw after the first root letter means Form III: the alif turns into a wāw in the majhūl.",
+      "english": "Form III puts an extra alif after the ف kalima. In the māḍī majhūl there's a ḍamma before it, so it turns into a wāw: قُوطِعَ. Form I has nothing extra: قُطِعَ.",
       "arabicExample": "قُطِعَ · قُوطِعَ"
     },
     {
       "id": "form-madi-i-iv",
-      "english": "No letter added to the root means Form I. A hamza added in front of the root means Form IV.",
+      "english": "Form IV puts an extra hamza in front of the root. Form I doesn't add anything.",
       "arabicExample": "قَطَعَ · أَقْطَعَ"
     },
     {
       "id": "form-madi-i-iv-hamza",
-      "english": "No letter added to the root means Form I. A hamza added in front of the root means Form IV. Where the root opens on a hamza too, the two hamzas are written آ.",
+      "english": "Form IV puts an extra hamza in front. If the root starts with a hamza too, two in a row are hard to say, so the second turns into an alif: آمَنَ, not أَأْمَنَ. Form I just has one: أَمِنَ.",
       "arabicExample": "أَمِنَ · آمَنَ"
     },
     {
+      "id": "form-madi-i-iv-mudaaf",
+      "english": "Form IV puts an extra hamza in front. After that it acts just like Form I, because the shadda is still at the end and still separates: أَحَبَّ, أَحْبَبْتَ.",
+      "arabicExample": "حَبَّ · أَحَبَّ"
+    },
+    {
+      "id": "form-madi-i-iv-ajwaf",
+      "english": "Form IV puts an extra hamza in front. After that it acts just like Form I, and the weak letter drops in the same ṣīghahs: أَخَافَ, أَخَفْتَ.",
+      "arabicExample": "خَافَ · أَخَافَ"
+    },
+    {
       "id": "form-madi-i-iv-hamza-majhul",
-      "english": "No letter added to the root means Form I. A hamza added in front of the root means Form IV. Where the root opens on a hamza too, the two hamzas are written أُو.",
+      "english": "Form IV puts an extra hamza in front. If the root starts with a hamza too, two in a row are hard to say, so the second turns into a wāw after the ḍamma: أُوكِلَ, not أُؤْكِلَ. Form I just has one: أُكِلَ.",
       "arabicExample": "أُكِلَ · أُوكِلَ"
     },
     {
       "id": "form-madi-i-v",
-      "english": "No letter added to the root means Form I. A ت added in front and a shadda on the middle root letter mean Form V.",
+      "english": "Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima. A ت with no shadda, like in تَبِعَ, is just the root's own, so that's Form I.",
       "arabicExample": "قَطَعَ · تَقَطَّعَ"
     },
     {
+      "id": "form-madi-i-v-mudaaf",
+      "english": "Form V is Form II with an extra ت in front, and its shadda is in the middle: تَمَدَّدَ. In Form I the shadda is just the last two letters joined at the end: مَدَّ.",
+      "arabicExample": "مَدَّ · تَمَدَّدَ"
+    },
+    {
       "id": "form-madi-i-vi",
-      "english": "No letter added to the root means Form I. A ت added in front and an alif after the first root letter mean Form VI.",
+      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif after the ف kalima. A ت with no alif, like in تَبِعَ, is just the root's own, so that's Form I.",
       "arabicExample": "قَطَعَ · تَقَاطَعَ"
     },
     {
+      "id": "form-madi-i-vi-ajwaf",
+      "english": "Form VI has an extra ت and an extra alif, and the real wāw or yāʾ still comes after them: تَقَاوَلَ. In Form I the alif is the weak letter itself: قَالَ. And in تَابَ the ت is just the root's own.",
+      "arabicExample": "قَالَ · تَقَاوَلَ"
+    },
+    {
       "id": "form-madi-i-vi-majhul",
-      "english": "No letter added to the root means Form I. A ت added in front and a wāw after the first root letter mean Form VI: the alif turns into a wāw in the majhūl.",
+      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif. In the māḍī majhūl there's a ḍamma before that alif, so it turns into a wāw: تُذُوكِرَ. Form I has nothing extra: ذُكِرَ.",
       "arabicExample": "ذُكِرَ · تُذُوكِرَ"
     },
     {
       "id": "form-madi-i-vii",
-      "english": "No letter added to the root means Form I. A ن added in front of the root means Form VII.",
-      "arabicExample": "قَطَعَ · اِنْقَطَعَ"
+      "english": "Form VII puts an extra ن in front of the root: اِنْقَطَعَ. In نَصَرَ the ن is the ف kalima, so that's Form I.",
+      "arabicExample": "نَصَرَ · اِنْقَطَعَ"
     },
     {
       "id": "form-madi-i-viii",
-      "english": "No letter added to the root means Form I. A ت added after the first root letter means Form VIII.",
-      "arabicExample": "قَطَعَ · اِقْتَطَعَ"
+      "english": "Form VIII puts an extra ت after the ف kalima: اِقْتَطَعَ. In كَتَبَ the ت is the ع kalima, so that's Form I.",
+      "arabicExample": "كَتَبَ · اِقْتَطَعَ"
     },
     {
       "id": "form-madi-i-viii-mithal",
-      "english": "No letter added to the root means Form I. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "A shadda on the ت means Form VIII. A wāw with a sukūn is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصَلَ, not اِوْتَصَلَ. Form I has nothing extra.",
       "arabicExample": "وَصَلَ · اِتَّصَلَ"
     },
     {
       "id": "form-madi-i-x",
-      "english": "No letter added to the root means Form I. A س and a ت added in front of the root mean Form X.",
-      "arabicExample": "قَطَعَ · اِسْتَقْطَعَ"
+      "english": "Form X puts an extra س and ت in front of the root: اِسْتَقْطَعَ. In سَتَرَ the س and the ت are the root's own, so that's Form I.",
+      "arabicExample": "سَتَرَ · اِسْتَقْطَعَ"
     },
     {
       "id": "form-madi-ii-iii",
-      "english": "A shadda on the middle root letter means Form II. An alif after the first root letter means Form III.",
+      "english": "Form II puts a shadda on the ع kalima. Form III has no shadda there, just an extra alif before it.",
       "arabicExample": "قَطَّعَ · قَاطَعَ"
     },
     {
       "id": "form-madi-ii-iii-hamza",
-      "english": "A shadda on the middle root letter means Form II. An alif after the first root letter means Form III. A hamza with that alif after it is written آ.",
+      "english": "Form II puts a shadda on the ع kalima: أَمَّرَ. Form III puts an extra alif before it instead, and if the ف is a hamza, the two are written together as آ: آمَرَ.",
       "arabicExample": "أَمَّرَ · آمَرَ"
     },
     {
       "id": "form-madi-ii-iii-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. An alif after the first root letter means Form III.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: رَدَّدَ. Form III has an extra alif, and its shadda is still at the end, so it separates in رَادَدْتَ.",
       "arabicExample": "رَدَّدَ · رَادَّ"
     },
     {
       "id": "form-madi-ii-iii-majhul",
-      "english": "A shadda on the middle root letter means Form II. A wāw after the first root letter means Form III: the alif turns into a wāw in the majhūl.",
+      "english": "Form II puts a shadda on the ع kalima: قُطِّعَ. Form III puts an extra alif before it instead, and in the māḍī majhūl the ḍamma turns that alif into a wāw: قُوطِعَ.",
       "arabicExample": "قُطِّعَ · قُوطِعَ"
     },
     {
+      "id": "form-madi-ii-iii-mudaaf-majhul",
+      "english": "Form II has a shadda in the middle: رُدِّدَ. Form III has no shadda at all in the māḍī majhūl. Every ṣīghah is separated, and the ḍamma turns its alif into a wāw: رُودِدَ.",
+      "arabicExample": "رُدِّدَ · رُودِدَ"
+    },
+    {
       "id": "form-madi-ii-iii-ajwaf-majhul",
-      "english": "A shadda on the middle root letter means Form II. A wāw with the root's wāw or yāʾ after it means Form III: the alif turns into a wāw in the majhūl.",
+      "english": "Both show the real wāw or yāʾ. With a shadda on it, it's Form II: قُوِّلَ. With another wāw before it, it's Form III, because the ḍamma turned its alif into a wāw: قُووِلَ.",
       "arabicExample": "قُوِّلَ · قُووِلَ"
     },
     {
       "id": "form-madi-ii-iv",
-      "english": "A shadda on the middle root letter means Form II. A hamza added in front of the root means Form IV.",
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form IV adds something at the front, an extra hamza.",
       "arabicExample": "قَطَّعَ · أَقْطَعَ"
     },
     {
       "id": "form-madi-ii-iv-hamza",
-      "english": "A shadda on the middle root letter means Form II. A hamza added in front of the root means Form IV. Where the root opens on a hamza too, the two hamzas are written آ.",
+      "english": "Form II puts a shadda on the ع kalima: أَمَّنَ. Form IV puts an extra hamza in front. If the root starts with one too, two in a row are hard to say, so the second turns into an alif: آمَنَ, not أَأْمَنَ.",
       "arabicExample": "أَمَّنَ · آمَنَ"
     },
     {
       "id": "form-madi-ii-iv-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A hamza added in front of the root means Form IV.",
-      "arabicExample": "مَدَّدَ · أَمَدَّ"
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَبَّبَ. Form IV only adds at the front, so the shadda is still at the end and separates like in Form I: أَحَبَّ, أَحْبَبْتَ.",
+      "arabicExample": "حَبَّبَ · أَحَبَّ"
+    },
+    {
+      "id": "form-madi-ii-iv-ajwaf",
+      "english": "Form II shows the real wāw or yāʾ with a shadda on it, in every ṣīghah: خَوَّفَ. Form IV has a hamza in front, and after that it acts just like Form I, dropped letters included: أَخَافَ, أَخَفْتَ.",
+      "arabicExample": "خَوَّفَ · أَخَافَ"
+    },
+    {
+      "id": "form-madi-ii-iv-naqis-ya",
+      "english": "Form II puts a shadda on the ع kalima, and Form IV puts an extra hamza in front. In أَدَّى the hamza is the ف kalima, and there's a shadda on the ع kalima, so that's Form II.",
+      "arabicExample": "غَنَّى · أَغْنَى"
     },
     {
       "id": "form-madi-ii-iv-hamza-majhul",
-      "english": "A shadda on the middle root letter means Form II. A hamza added in front of the root means Form IV. Where the root opens on a hamza too, the two hamzas are written أُو.",
+      "english": "Form II puts a shadda on the ع kalima: أُكِّلَ. Form IV puts an extra hamza in front. If the root starts with one too, two in a row are hard to say, so the second turns into a wāw: أُوكِلَ, not أُؤْكِلَ.",
       "arabicExample": "أُكِّلَ · أُوكِلَ"
     },
     {
       "id": "form-madi-ii-v",
-      "english": "Both have a shadda on the middle root letter. Nothing in front of the root means Form II. A ت added in front means Form V.",
+      "english": "Form V is just Form II with an extra ت at the front.",
       "arabicExample": "قَطَّعَ · تَقَطَّعَ"
     },
     {
       "id": "form-madi-ii-vi",
-      "english": "A shadda on the middle root letter means Form II. A ت added in front and an alif after the first root letter mean Form VI.",
+      "english": "Form II puts a shadda on the ع kalima. Form VI is Form III with an extra ت in front, so instead of a shadda it has an alif after the ف kalima.",
       "arabicExample": "قَطَّعَ · تَقَاطَعَ"
     },
     {
       "id": "form-madi-ii-vi-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A ت added in front and an alif after the first root letter mean Form VI.",
+      "english": "Form II puts the shadda in the middle: رَدَّدَ. Form VI is Form III with an extra ت in front, so it has an alif, and its shadda is at the end: تَرَادَّ.",
       "arabicExample": "رَدَّدَ · تَرَادَّ"
     },
     {
       "id": "form-madi-ii-vi-majhul",
-      "english": "A shadda on the middle root letter means Form II. A ت added in front and a wāw after the first root letter mean Form VI: the alif turns into a wāw in the majhūl.",
+      "english": "Form II puts a shadda on the ع kalima: ذُكِّرَ. Form VI is Form III with an extra ت in front, so it has an alif instead, and in the māḍī majhūl the ḍamma turns that alif into a wāw: تُذُوكِرَ.",
       "arabicExample": "ذُكِّرَ · تُذُوكِرَ"
     },
     {
       "id": "form-madi-ii-vii",
-      "english": "A shadda on the middle root letter means Form II. A ن added in front of the root means Form VII.",
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form VII adds something at the front, an extra ن. In نَزَّلَ the ن is the ف kalima, so that's Form II.",
       "arabicExample": "قَطَّعَ · اِنْقَطَعَ"
     },
     {
       "id": "form-madi-ii-vii-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A ن added in front of the root means Form VII.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَلَّلَ. Form VII only adds a ن in front, so the shadda is still at the end and separates like in Form I: اِنْحَلَّ, اِنْحَلَلْتَ.",
       "arabicExample": "حَلَّلَ · اِنْحَلَّ"
     },
     {
       "id": "form-madi-ii-viii",
-      "english": "A shadda on the middle root letter means Form II. A ت added after the first root letter means Form VIII.",
+      "english": "Form II puts a shadda on the ع kalima. Form VIII has no shadda there, just an extra ت before it.",
       "arabicExample": "قَطَّعَ · اِقْتَطَعَ"
     },
     {
       "id": "form-madi-ii-viii-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A ت added after the first root letter means Form VIII.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: مَدَّدَ. Form VIII has an extra ت after the ف kalima, and its shadda is still at the end, so it separates in اِمْتَدَدْتَ.",
       "arabicExample": "مَدَّدَ · اِمْتَدَّ"
     },
     {
       "id": "form-madi-ii-viii-mithal",
-      "english": "A shadda on the middle root letter means Form II. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Both have a shadda. On the ع kalima it's Form II: وَصَّلَ. On the ت it's Form VIII, because the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصَلَ.",
       "arabicExample": "وَصَّلَ · اِتَّصَلَ"
     },
     {
       "id": "form-madi-ii-x",
-      "english": "A shadda on the middle root letter means Form II. A س and a ت added in front of the root mean Form X.",
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form X adds something at the front, a س and a ت.",
       "arabicExample": "قَطَّعَ · اِسْتَقْطَعَ"
     },
     {
       "id": "form-madi-ii-x-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A س and a ت added in front of the root mean Form X.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: مَدَّدَ. Form X only adds a س and a ت in front, so the shadda is still at the end and separates like in Form I: اِسْتَمَدَّ, اِسْتَمْدَدْتَ.",
       "arabicExample": "مَدَّدَ · اِسْتَمَدَّ"
     },
     {
       "id": "form-madi-iii-iv",
-      "english": "An alif after the first root letter means Form III. A hamza added in front of the root means Form IV.",
+      "english": "Form III puts an extra alif after the ف kalima. Form IV puts an extra hamza in front.",
       "arabicExample": "قَاطَعَ · أَقْطَعَ"
     },
     {
       "id": "form-madi-iii-iv-hamza",
-      "english": "An alif after the first root letter means Form III. A hamza added in front of the root means Form IV. Where the root opens on a hamza, both are written آ, and the muḍāriʿ tells them apart.",
+      "english": "Form III puts an extra alif after the ف kalima, and Form IV puts an extra hamza in front. If the root starts with a hamza too, both are written آ, so check the muḍāriʿ: يُؤَاخِذُ is Form III, and يُؤْمِنُ is Form IV.",
       "arabicExample": "آخَذَ يُؤَاخِذُ · آمَنَ يُؤْمِنُ"
     },
     {
       "id": "form-madi-iii-iv-ajwaf",
-      "english": "An alif with the root's wāw or yāʾ after it means Form III. A hamza added in front of the root means Form IV.",
+      "english": "In Form III the alif is extra, so the real wāw or yāʾ still comes after it: قَاوَلَ. In Form IV the hamza is the extra letter, and the alif is the weak letter itself, just like in Form I: أَقَالَ.",
       "arabicExample": "قَاوَلَ · أَقَالَ"
     },
     {
       "id": "form-madi-iii-iv-majhul",
-      "english": "A wāw after the first root letter means Form III: the alif turns into a wāw in the majhūl. A hamza added in front of the root means Form IV.",
+      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: قُوطِعَ. Form IV puts an extra hamza in front: أُقْطِعَ.",
       "arabicExample": "قُوطِعَ · أُقْطِعَ"
     },
     {
       "id": "form-madi-iii-iv-hamza-majhul",
-      "english": "A wāw after the first root letter means Form III: the alif turns into a wāw in the majhūl. A hamza added in front of the root means Form IV. Where the root opens on a hamza, both are written أُو, and the muḍāriʿ tells them apart.",
+      "english": "Form III has a wāw after the ف kalima, and Form IV has an extra hamza in front. If the root starts with a hamza too, both are written أُو, so check the muḍāriʿ: يُؤَاخَذُ is Form III, and يُؤْكَلُ is Form IV.",
       "arabicExample": "أُوخِذَ يُؤَاخَذُ · أُوكِلَ يُؤْكَلُ"
     },
     {
       "id": "form-madi-iii-v",
-      "english": "An alif after the first root letter means Form III. A ت added in front and a shadda on the middle root letter mean Form V.",
+      "english": "Form III puts an extra alif after the ف kalima. Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima instead.",
       "arabicExample": "قَاطَعَ · تَقَطَّعَ"
     },
     {
       "id": "form-madi-iii-v-majhul",
-      "english": "A wāw after the first root letter means Form III: the alif turns into a wāw in the majhūl. A ت added in front and a shadda on the middle root letter mean Form V.",
+      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: ذُوكِرَ. Form V is Form II with an extra ت in front, so it has the ت and a shadda instead: تُذُكِّرَ.",
       "arabicExample": "ذُوكِرَ · تُذُكِّرَ"
     },
     {
       "id": "form-madi-iii-v-ajwaf-majhul",
-      "english": "A wāw with the root's wāw or yāʾ after it means Form III: the alif turns into a wāw in the majhūl. A ت added in front and a shadda on the middle root letter mean Form V.",
-      "arabicExample": "قُووِلَ · تُقُوِّلَ"
+      "english": "Both show the real wāw or yāʾ. Form III has another wāw before it, which is its alif after a ḍamma: جُووِزَ. Form V is Form II with an extra ت in front, so it has the ت and a shadda: تُجُوِّزَ.",
+      "arabicExample": "جُووِزَ · تُجُوِّزَ"
     },
     {
       "id": "form-madi-iii-vi",
-      "english": "Both have an alif after the first root letter. Nothing in front of the root means Form III. A ت added in front means Form VI.",
+      "english": "Form VI is just Form III with an extra ت at the front. In تَابَعَ the ت is the ف kalima, so that's still Form III.",
       "arabicExample": "قَاطَعَ · تَقَاطَعَ"
     },
     {
       "id": "form-madi-iii-vi-majhul",
-      "english": "Both have a wāw after the first root letter: the alif turns into a wāw in the majhūl. Nothing in front of the root means Form III. A ت added in front means Form VI.",
+      "english": "Form VI is just Form III with an extra ت in front. In the māḍī majhūl both turn their alif into a wāw, to match the ḍamma before it.",
       "arabicExample": "ذُوكِرَ · تُذُوكِرَ"
     },
     {
       "id": "form-madi-iii-vii",
-      "english": "An alif after the first root letter means Form III. A ن added in front of the root means Form VII.",
+      "english": "Form III puts an extra alif after the ف kalima. Form VII puts an extra ن in front. In نَاصَرَ the ن is the ف kalima, so that's Form III.",
       "arabicExample": "قَاطَعَ · اِنْقَطَعَ"
     },
     {
       "id": "form-madi-iii-vii-ajwaf",
-      "english": "An alif with the root's wāw or yāʾ after it means Form III. A ن added in front of the root means Form VII.",
+      "english": "In Form III the alif is extra, so the real wāw or yāʾ still comes after it: قَاوَلَ. Form VII only adds a ن in front, so its alif is the weak letter itself, just like in Form I: اِنْقَادَ.",
       "arabicExample": "قَاوَلَ · اِنْقَادَ"
     },
     {
       "id": "form-madi-iii-vii-majhul",
-      "english": "A wāw after the first root letter means Form III: the alif turns into a wāw in the majhūl. A ن added in front of the root means Form VII.",
+      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: قُوطِعَ. Form VII puts an extra ن in front: اِنْقَطَعَ.",
       "arabicExample": "قُوطِعَ · اِنْقَطَعَ"
     },
     {
       "id": "form-madi-iii-viii",
-      "english": "An alif after the first root letter means Form III. A ت added after the first root letter means Form VIII.",
+      "english": "Both add a letter right after the ف kalima. In Form III it's an alif, and in Form VIII it's a ت.",
       "arabicExample": "قَاطَعَ · اِقْتَطَعَ"
     },
     {
       "id": "form-madi-iii-viii-mithal",
-      "english": "An alif after the first root letter means Form III. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Form III puts an extra alif after the ف kalima, so the wāw is fine where it is: وَاصَلَ. In Form VIII the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصَلَ, not اِوْتَصَلَ.",
       "arabicExample": "وَاصَلَ · اِتَّصَلَ"
     },
     {
       "id": "form-madi-iii-viii-majhul",
-      "english": "A wāw after the first root letter means Form III: the alif turns into a wāw in the majhūl. A ت added after the first root letter means Form VIII.",
+      "english": "Both add a letter right after the ف kalima. In Form VIII it's a ت: اُقْتُطِعَ. In Form III it's an alif, but in the māḍī majhūl the ḍamma turns it into a wāw: قُوطِعَ.",
       "arabicExample": "قُوطِعَ · اُقْتُطِعَ"
     },
     {
       "id": "form-madi-iii-viii-mithal-majhul",
-      "english": "A wāw after the first root letter means Form III: the alif turns into a wāw in the majhūl. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "In the māḍī majhūl the ḍamma turns Form III's extra alif into a wāw: وُوصِلَ. In Form VIII the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اُتُّصِلَ.",
       "arabicExample": "وُوصِلَ · اُتُّصِلَ"
     },
     {
       "id": "form-madi-iii-x",
-      "english": "An alif after the first root letter means Form III. A س and a ت added in front of the root mean Form X.",
+      "english": "Form III puts an extra alif after the ف kalima. Form X puts an extra س and ت in front.",
       "arabicExample": "قَاطَعَ · اِسْتَقْطَعَ"
     },
     {
       "id": "form-madi-iii-x-ajwaf",
-      "english": "An alif with the root's wāw or yāʾ after it means Form III. A س and a ت added in front of the root mean Form X.",
+      "english": "In Form III the alif is extra, so the real wāw or yāʾ still comes after it: قَاوَلَ. Form X only adds a س and a ت in front, so after that the weak letter acts just like in Form I: اِسْتَقَالَ.",
       "arabicExample": "قَاوَلَ · اِسْتَقَالَ"
     },
     {
       "id": "form-madi-iii-x-majhul",
-      "english": "A wāw after the first root letter means Form III: the alif turns into a wāw in the majhūl. A س and a ت added in front of the root mean Form X.",
+      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: قُوطِعَ. Form X puts an extra س and ت in front: اُسْتُقْطِعَ.",
       "arabicExample": "قُوطِعَ · اُسْتُقْطِعَ"
     },
     {
       "id": "form-madi-iv-v",
-      "english": "A hamza added in front of the root means Form IV. A ت added in front and a shadda on the middle root letter mean Form V.",
+      "english": "Form IV puts an extra hamza in front. Form V puts an extra ت there, and it also has a shadda on the ع kalima, because it's just Form II with a ت.",
       "arabicExample": "أَقْطَعَ · تَقَطَّعَ"
     },
     {
       "id": "form-madi-iv-vi",
-      "english": "A hamza added in front of the root means Form IV. A ت added in front and an alif after the first root letter mean Form VI.",
+      "english": "Form IV puts an extra hamza in front. Form VI puts an extra ت there, and it also has an alif after the ف kalima, because it's just Form III with a ت.",
       "arabicExample": "أَقْطَعَ · تَقَاطَعَ"
     },
     {
       "id": "form-madi-iv-vi-majhul",
-      "english": "A hamza added in front of the root means Form IV. A ت added in front and a wāw after the first root letter mean Form VI: the alif turns into a wāw in the majhūl.",
+      "english": "Form IV puts an extra hamza in front: أُذْكِرَ. Form VI is Form III with an extra ت in front, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُذُوكِرَ.",
       "arabicExample": "أُذْكِرَ · تُذُوكِرَ"
     },
     {
       "id": "form-madi-iv-vii",
-      "english": "A hamza added in front of the root means Form IV. A ن added in front of the root means Form VII.",
-      "arabicExample": "أَقْطَعَ · اِنْقَطَعَ"
+      "english": "Form IV puts an extra hamza in front, and Form VII puts an extra ن there. In أَنْزَلَ the ن is the ف kalima, and the hamza is what's extra, so that's Form IV.",
+      "arabicExample": "أَنْزَلَ · اِنْقَطَعَ"
     },
     {
       "id": "form-madi-iv-viii",
-      "english": "A hamza added in front of the root means Form IV. A ت added after the first root letter means Form VIII.",
+      "english": "Form IV puts an extra hamza in front: أَقْطَعَ. Form VIII puts an extra ت after the ف kalima, and its alif is only there because we can't start on a sukūn: اِقْتَطَعَ.",
       "arabicExample": "أَقْطَعَ · اِقْتَطَعَ"
     },
     {
       "id": "form-madi-iv-viii-mithal",
-      "english": "A hamza added in front of the root means Form IV. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Form IV puts an extra hamza in front, and the wāw stays: أَوْصَلَ. In Form VIII the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصَلَ, not اِوْتَصَلَ.",
       "arabicExample": "أَوْصَلَ · اِتَّصَلَ"
     },
     {
       "id": "form-madi-iv-x",
-      "english": "A hamza added in front of the root means Form IV. A س and a ت added in front of the root mean Form X.",
+      "english": "Form IV puts an extra hamza in front: أَقْطَعَ. Form X puts a س and a ت there, and its alif is only there because we can't start on a sukūn: اِسْتَقْطَعَ.",
       "arabicExample": "أَقْطَعَ · اِسْتَقْطَعَ"
     },
     {
       "id": "form-madi-v-vi",
-      "english": "Both have a ت added in front. A shadda on the middle root letter means Form V. An alif after the first root letter means Form VI.",
+      "english": "Both have an extra ت in front. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, so it has an alif after the ف kalima.",
       "arabicExample": "تَقَطَّعَ · تَقَاطَعَ"
     },
     {
       "id": "form-madi-v-vi-hamza",
-      "english": "Both have a ت added in front. A shadda on the middle root letter means Form V. An alif after the first root letter means Form VI. A hamza with that alif after it is written آ.",
+      "english": "Both have an extra ت in front. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, and if the ف is a hamza, it joins the alif as آ: تَآمَرَ.",
       "arabicExample": "تَأَمَّرَ · تَآمَرَ"
     },
     {
       "id": "form-madi-v-vi-mudaaf",
-      "english": "Both have a ت added in front. A shadda on the middle root letter, with the last root letter after it, means Form V. An alif after the first root letter means Form VI.",
+      "english": "Both have an extra ت in front. After that Form V is just Form II, with the shadda in the middle: تَرَدَّدَ. Form VI is just Form III, with an alif, and the shadda at the end: تَرَادَّ.",
       "arabicExample": "تَرَدَّدَ · تَرَادَّ"
     },
     {
       "id": "form-madi-v-vi-majhul",
-      "english": "Both have a ت added in front. A shadda on the middle root letter means Form V. A wāw after the first root letter means Form VI: the alif turns into a wāw in the majhūl.",
+      "english": "Both have an extra ت in front. After that Form V is just Form II, with a shadda on the ع kalima: تُذُكِّرَ. Form VI is just Form III, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُذُوكِرَ.",
       "arabicExample": "تُذُكِّرَ · تُذُوكِرَ"
     },
     {
       "id": "form-madi-v-vi-ajwaf-majhul",
-      "english": "Both have a ت added in front. A shadda on the middle root letter means Form V. A wāw with the root's wāw or yāʾ after it means Form VI: the alif turns into a wāw in the majhūl.",
+      "english": "Both have an extra ت in front, and both show the real wāw or yāʾ. With a shadda on it, it's Form V: تُجُوِّزَ. With another wāw before it, it's Form VI, because the ḍamma turned its alif into a wāw: تُجُووِزَ.",
       "arabicExample": "تُجُوِّزَ · تُجُووِزَ"
     },
     {
       "id": "form-madi-v-vii",
-      "english": "A ت added in front and a shadda on the middle root letter mean Form V. A ن added in front of the root means Form VII.",
+      "english": "Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima. Form VII has an extra ن there instead.",
       "arabicExample": "تَقَطَّعَ · اِنْقَطَعَ"
     },
     {
       "id": "form-madi-v-viii",
-      "english": "A ت added in front and a shadda on the middle root letter mean Form V. A ت added after the first root letter means Form VIII.",
+      "english": "Both have an extra ت. In Form V it's before the ف kalima, and there's a shadda on the ع kalima: تَقَطَّعَ. In Form VIII it's after the ف kalima: اِقْتَطَعَ.",
       "arabicExample": "تَقَطَّعَ · اِقْتَطَعَ"
     },
     {
       "id": "form-madi-v-viii-mithal",
-      "english": "A ت added in front and a shadda on the middle root letter mean Form V. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Both have a ت and a shadda. A shadda on the ع kalima is Form V: تَوَصَّلَ. On the ت it's Form VIII, because the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصَلَ.",
       "arabicExample": "تَوَصَّلَ · اِتَّصَلَ"
     },
     {
       "id": "form-madi-v-x",
-      "english": "A ت added in front and a shadda on the middle root letter mean Form V. A س and a ت added in front of the root mean Form X.",
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَقْطَعَ. Form V has just the ت, and then a shadda on the ع kalima like in Form II: تَقَطَّعَ.",
       "arabicExample": "تَقَطَّعَ · اِسْتَقْطَعَ"
     },
     {
       "id": "form-madi-vi-vii",
-      "english": "A ت added in front and an alif after the first root letter mean Form VI. A ن added in front of the root means Form VII.",
+      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif after the ف kalima. Form VII has an extra ن there instead.",
       "arabicExample": "تَقَاطَعَ · اِنْقَطَعَ"
     },
     {
       "id": "form-madi-vi-vii-majhul",
-      "english": "A ت added in front and a wāw after the first root letter mean Form VI: the alif turns into a wāw in the majhūl. A ن added in front of the root means Form VII.",
+      "english": "Form VI is Form III with an extra ت in front, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُنُوزِعَ. Form VII has an extra ن in front: اِنْقَطَعَ.",
       "arabicExample": "تُنُوزِعَ · اِنْقَطَعَ"
     },
     {
       "id": "form-madi-vi-viii",
-      "english": "A ت added in front and an alif after the first root letter mean Form VI. A ت added after the first root letter means Form VIII.",
+      "english": "Both have an extra ت. In Form VI it's before the ف kalima, and there's an alif after that: تَقَاطَعَ. In Form VIII it's after the ف kalima: اِقْتَطَعَ.",
       "arabicExample": "تَقَاطَعَ · اِقْتَطَعَ"
     },
     {
       "id": "form-madi-vi-viii-mithal",
-      "english": "A ت added in front and an alif after the first root letter mean Form VI. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Both have an extra ت. In Form VI it's before the wāw, so the wāw is fine where it is: تَوَاصَلَ. In Form VIII it's right after the wāw, which is hard to say, so the wāw turns into a ت and joins it: اِتَّصَلَ.",
       "arabicExample": "تَوَاصَلَ · اِتَّصَلَ"
     },
     {
       "id": "form-madi-vi-viii-majhul",
-      "english": "A ت added in front and a wāw after the first root letter mean Form VI: the alif turns into a wāw in the majhūl. A ت added after the first root letter means Form VIII.",
+      "english": "Both have an extra ت. In Form VIII it's after the ف kalima: اُنْتُزِعَ. In Form VI it's before it, and in the māḍī majhūl the ḍamma turns Form VI's alif into a wāw: تُنُوزِعَ.",
       "arabicExample": "تُنُوزِعَ · اُنْتُزِعَ"
     },
     {
       "id": "form-madi-vi-viii-mithal-majhul",
-      "english": "A ت added in front and a wāw after the first root letter mean Form VI: the alif turns into a wāw in the majhūl. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Both have an extra ت. In Form VI it's at the front, and the ḍamma turns the alif into a wāw: تُوُوصِفَ. In Form VIII it's after the root's wāw, which is hard to say, so that wāw turns into a ت too: اُتُّصِلَ.",
       "arabicExample": "تُوُوصِفَ · اُتُّصِلَ"
     },
     {
       "id": "form-madi-vi-x",
-      "english": "A ت added in front and an alif after the first root letter mean Form VI. A س and a ت added in front of the root mean Form X.",
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَقْطَعَ. Form VI has just the ت, and then an alif after the ف kalima like in Form III: تَقَاطَعَ.",
       "arabicExample": "تَقَاطَعَ · اِسْتَقْطَعَ"
     },
     {
       "id": "form-madi-vi-x-majhul",
-      "english": "A ت added in front and a wāw after the first root letter mean Form VI: the alif turns into a wāw in the majhūl. A س and a ت added in front of the root mean Form X.",
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اُسْتُذْكِرَ. Form VI has just the ت, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُذُوكِرَ.",
       "arabicExample": "تُذُوكِرَ · اُسْتُذْكِرَ"
     },
     {
       "id": "form-madi-vii-viii",
-      "english": "A ن added in front of the root means Form VII. A ت added after the first root letter means Form VIII, even where that letter is a ن.",
+      "english": "Form VII puts an extra ن before the ف kalima, and Form VIII puts an extra ت after it. In اِنْتَصَرَ the ن is the ف kalima and only the ت is extra, so that's Form VIII.",
       "arabicExample": "اِنْقَطَعَ · اِنْتَصَرَ"
     },
     {
       "id": "form-madi-vii-viii-mithal",
-      "english": "A ن added in front of the root means Form VII. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Mithāl verbs don't come in Form VII, so this is Form VIII. Here the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصَلَ, not اِوْتَصَلَ.",
       "arabicExample": "اِنْقَطَعَ · اِتَّصَلَ"
     },
     {
       "id": "form-madi-vii-x",
-      "english": "A ن added in front of the root means Form VII. A س and a ت added in front of the root mean Form X.",
+      "english": "Both add at the front, right before the ف kalima. Form VII adds a ن, and Form X adds a س and a ت.",
       "arabicExample": "اِنْقَطَعَ · اِسْتَقْطَعَ"
     },
     {
       "id": "form-madi-viii-x",
-      "english": "A ت added after the first root letter means Form VIII, even where that letter is a س. A س and a ت added in front of the root mean Form X.",
+      "english": "Form VIII puts an extra ت after the ف kalima. Form X puts an extra س and ت in front. In اِسْتَمَعَ the س is the ف kalima and only the ت is extra, so that's Form VIII.",
       "arabicExample": "اِسْتَمَعَ · اِسْتَقْطَعَ"
     },
     {
       "id": "form-madi-viii-x-mithal",
-      "english": "A shadda on the added ت means Form VIII: the root's first letter has turned into that ت. A س and a ت added in front of the root mean Form X.",
-      "arabicExample": "اِتَّصَلَ · اِسْتَوْجَبَ"
+      "english": "In Form VIII the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصَفَ. In Form X the extra س and ت are before the wāw, so it's fine where it is: اِسْتَوْصَفَ.",
+      "arabicExample": "اِتَّصَفَ · اِسْتَوْصَفَ"
     },
     {
       "id": "form-mudari-i-ii",
-      "english": "Form I adds no letter to the root. A shadda on the middle root letter means Form II.",
+      "english": "Form II puts a shadda on the ع kalima. Form I doesn't add anything.",
       "arabicExample": "يَقْطَعُ · يُقَطِّعُ"
     },
     {
       "id": "form-mudari-i-ii-mudaaf",
-      "english": "A shadda that only joins the two same root letters means Form I. A shadda on the middle root letter, with the last root letter after it, means Form II.",
+      "english": "Form II doubles the middle, so the ل kalima still comes after the shadda: يُمَدِّدُ. In Form I the shadda is just the ع and ل kalima joined at the end, so it separates in the feminine plurals: يَمْدُدْنَ.",
       "arabicExample": "يَمُدُّ · يُمَدِّدُ"
     },
     {
+      "id": "form-mudari-i-ii-mithal-waw",
+      "english": "Form II puts a shadda on the ع kalima and keeps the wāw: يُوَصِّلُ. Form I usually drops it, because it would be stuck between two fatḥas, or a fatḥa and a kasra: يَصِلُ, not يَوْصِلُ.",
+      "arabicExample": "يَصِلُ · يُوَصِّلُ"
+    },
+    {
+      "id": "form-mudari-i-ii-ajwaf",
+      "english": "Form II puts a shadda on the ع kalima, so you can see the real wāw or yāʾ: يُقَوِّلُ. In Form I the weak letter just matches the ḥaraka before it, or we drop it: يَقُولُ, لَمْ يَقُلْ.",
+      "arabicExample": "يَقُولُ · يُقَوِّلُ"
+    },
+    {
       "id": "form-mudari-i-iii",
-      "english": "Form I adds no letter to the root. An alif after the first root letter means Form III.",
+      "english": "Form III puts an extra alif after the ف kalima. Form I doesn't add anything.",
       "arabicExample": "يَقْطَعُ · يُقَاطِعُ"
     },
     {
       "id": "form-mudari-i-iii-hamza",
-      "english": "Form I adds no letter to the root. An alif after the first root letter means Form III. In آخُذُ, the آ is the prefix and the root's hamza.",
+      "english": "Form III puts an extra alif after the ف kalima: يُؤَاخِذُ. The آ in آخُذُ isn't that alif. It's just the prefix of أَنَا and the root's own hamza, so that's Form I.",
       "arabicExample": "يَأْخُذُ · يُؤَاخِذُ"
     },
     {
       "id": "form-mudari-i-iii-ajwaf",
-      "english": "In Form I, a long vowel in the middle is the root's own wāw or yāʾ. An alif with the root's wāw or yāʾ after it means Form III.",
-      "arabicExample": "يَخَافُ · يُقَاوِمُ"
+      "english": "Form III puts in an extra alif, so the real wāw or yāʾ still comes after it: يُقَاوِلُ. In Form I an alif in the middle is the weak letter itself, changed to match the fatḥa before it: يَخَافُ.",
+      "arabicExample": "يَخَافُ · يُقَاوِلُ"
     },
     {
       "id": "form-mudari-i-iv",
-      "english": "Form IV adds no letter here, because its hamza drops in the muḍāriʿ. A fatḥa on the prefix means Form I, and a ḍamma means Form IV.",
+      "english": "The prefix has a fatḥa in Form I and a ḍamma in Form IV. That's where to look, because we drop Form IV's hamza in the muḍāriʿ: يُقْطِعُ, not يُأَقْطِعُ.",
       "arabicExample": "يَقْطَعُ · يُقْطِعُ"
     },
     {
       "id": "form-mudari-i-iv-hamza",
-      "english": "Form IV adds no letter here, because its hamza drops in the muḍāriʿ. A fatḥa on the prefix means Form I, and a ḍamma means Form IV. In آخُذُ, the آ is the prefix and the root's hamza.",
+      "english": "The prefix has a fatḥa in Form I and a ḍamma in Form IV. With أَنَا that fatḥa can be inside an آ. In آخُذُ it's the prefix and the root's own hamza, so that's Form I.",
       "arabicExample": "يَأْمَنُ · يُؤْمِنُ"
     },
     {
+      "id": "form-mudari-i-iv-mithal-waw",
+      "english": "The prefix has a fatḥa in Form I and a ḍamma in Form IV. The ḍamma gives the wāw space for its sound, so Form IV keeps it: يُوعِدُ. Form I usually drops it: يَعِدُ, not يَوْعِدُ.",
+      "arabicExample": "يَعِدُ · يُوعِدُ"
+    },
+    {
+      "id": "form-mudari-i-iv-mithal-ya",
+      "english": "The prefix has a fatḥa in Form I and a ḍamma in Form IV. A yāʾ with a sukūn is hard to say after a ḍamma, so in Form IV it turns into a wāw: يُوقِنُ, not يُيْقِنُ.",
+      "arabicExample": "يَيْقَنُ · يُوقِنُ"
+    },
+    {
+      "id": "form-mudari-i-iv-ajwaf",
+      "english": "The prefix has a fatḥa in Form I and a ḍamma in Form IV. Don't go by the middle. Form IV has a yāʾ there because of the kasra, but some Form I verbs have one too: يُسِيرُ, يَسِيرُ.",
+      "arabicExample": "يَسِيرُ · يُسِيرُ"
+    },
+    {
       "id": "form-mudari-i-iv-majhul",
-      "english": "In the majhūl, Forms I and IV are written the same in the muḍāriʿ. Put the verb in the maʿrūf: a fatḥa on the prefix means Form I, and a ḍamma means Form IV.",
+      "english": "In the majhūl Form I has a ḍamma on the prefix too, so in the muḍāriʿ Forms I and IV are written the same. Put it back in the maʿrūf to tell: يَقْطَعُ is Form I, and يُقْطِعُ is Form IV.",
       "arabicExample": "يَقْطَعُ · يُقْطِعُ"
     },
     {
       "id": "form-mudari-i-v",
-      "english": "Form I adds no letter to the root. A ت added after the prefix and a shadda on the middle root letter mean Form V.",
+      "english": "Form V is Form II with an extra ت after the prefix, so it has the ت and a shadda on the ع kalima. A ت with no shadda, like in يَتْبَعُ, is just the root's own, so that's Form I.",
       "arabicExample": "يَقْطَعُ · يَتَقَطَّعُ"
     },
     {
+      "id": "form-mudari-i-v-mudaaf",
+      "english": "Form V is Form II with an extra ت after the prefix, and its shadda is in the middle: يَتَمَدَّدُ. In Form I the shadda is just the last two letters joined at the end: يَمُدُّ.",
+      "arabicExample": "يَمُدُّ · يَتَمَدَّدُ"
+    },
+    {
       "id": "form-mudari-i-vi",
-      "english": "Form I adds no letter to the root. A ت added after the prefix and an alif after the first root letter mean Form VI.",
+      "english": "Form VI is Form III with an extra ت after the prefix, so it has the ت and an alif after the ف kalima. A ت with no alif, like in يَتْبَعُ, is just the root's own, so that's Form I.",
       "arabicExample": "يَقْطَعُ · يَتَقَاطَعُ"
     },
     {
+      "id": "form-mudari-i-vi-ajwaf",
+      "english": "Form VI has an extra ت and an extra alif, and the real wāw or yāʾ still comes after them: يَتَقَاوَلُ. In Form I an alif in the middle is the weak letter itself: يَخَافُ.",
+      "arabicExample": "يَخَافُ · يَتَقَاوَلُ"
+    },
+    {
       "id": "form-mudari-i-vii",
-      "english": "Form I adds no letter to the root. A ن added between the prefix and the root means Form VII.",
-      "arabicExample": "يَقْطَعُ · يَنْقَطِعُ"
+      "english": "Form VII puts an extra ن after the prefix: يَنْقَطِعُ. In يَنْصُرُ the ن is the ف kalima, so that's Form I.",
+      "arabicExample": "يَنْصُرُ · يَنْقَطِعُ"
     },
     {
       "id": "form-mudari-i-viii",
-      "english": "Form I adds no letter to the root. A ت added after the first root letter means Form VIII.",
-      "arabicExample": "يَقْطَعُ · يَقْتَطِعُ"
+      "english": "Form VIII puts an extra ت after the ف kalima: يَقْتَطِعُ. In يَكْتُبُ the ت is the ع kalima, so that's Form I.",
+      "arabicExample": "يَكْتُبُ · يَقْتَطِعُ"
     },
     {
       "id": "form-mudari-i-viii-mithal",
-      "english": "Form I adds no letter to the root. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "A shadda on the ت means Form VIII. A wāw with a sukūn is hard to say right before the extra ت, so it turns into a ت and joins it: يَتَّصِلُ, not يَوْتَصِلُ. Form I has nothing extra.",
       "arabicExample": "يَصِلُ · يَتَّصِلُ"
     },
     {
       "id": "form-mudari-i-x",
-      "english": "Form I adds no letter to the root. A س and a ت added in front of the root mean Form X.",
-      "arabicExample": "يَقْطَعُ · يَسْتَقْطِعُ"
+      "english": "Form X puts an extra س and ت after the prefix: يَسْتَقْطِعُ. In يَسْتُرُ the س and the ت are the root's own, so that's Form I.",
+      "arabicExample": "يَسْتُرُ · يَسْتَقْطِعُ"
     },
     {
       "id": "form-mudari-ii-iii",
-      "english": "A shadda on the middle root letter means Form II. An alif after the first root letter means Form III.",
+      "english": "Form II puts a shadda on the ع kalima. Form III has no shadda there, just an extra alif before it.",
       "arabicExample": "يُقَطِّعُ · يُقَاطِعُ"
     },
     {
       "id": "form-mudari-ii-iii-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. An alif after the first root letter means Form III.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: يُرَدِّدُ. Form III has an extra alif, and its shadda is still at the end, so it separates in يُرَادِدْنَ.",
       "arabicExample": "يُرَدِّدُ · يُرَادُّ"
     },
     {
       "id": "form-mudari-ii-iv",
-      "english": "A shadda on the middle root letter means Form II. Form IV adds no letter here, because its hamza drops in the muḍāriʿ.",
+      "english": "Both have a ḍamma on the prefix, so look at the ع kalima. A shadda on it is Form II. Form IV has nothing extra there, because what it adds is a hamza, and we drop that in the muḍāriʿ.",
       "arabicExample": "يُقَطِّعُ · يُقْطِعُ"
     },
     {
       "id": "form-mudari-ii-iv-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. Form IV adds no letter here, because its hamza drops in the muḍāriʿ.",
-      "arabicExample": "يُمَدِّدُ · يُمِدُّ"
+      "english": "Both have a ḍamma on the prefix. Form II puts the shadda in the middle, so there's nothing to separate: يُحَبِّبُ. Form IV only adds at the front, so the shadda is still at the end and separates like in Form I: يُحِبُّ, يُحْبِبْنَ.",
+      "arabicExample": "يُحَبِّبُ · يُحِبُّ"
+    },
+    {
+      "id": "form-mudari-ii-iv-mithal-ya",
+      "english": "Both have a ḍamma on the prefix. Form II keeps the yāʾ and puts a shadda on the ع kalima: يُيَقِّظُ. In Form IV a yāʾ with a sukūn is hard to say after that ḍamma, so it turns into a wāw: يُوقِظُ, not يُيْقِظُ.",
+      "arabicExample": "يُيَقِّظُ · يُوقِظُ"
+    },
+    {
+      "id": "form-mudari-ii-iv-ajwaf",
+      "english": "Both have a ḍamma on the prefix. Form II shows the real wāw or yāʾ with a shadda on it: يُخَوِّفُ. Form IV acts just like Form I, so the weak letter matches the ḥaraka before it: يُخِيفُ.",
+      "arabicExample": "يُخَوِّفُ · يُخِيفُ"
     },
     {
       "id": "form-mudari-ii-v",
-      "english": "Both have a shadda on the middle root letter. Nothing between the prefix and the root means Form II. A ت added after the prefix means Form V.",
+      "english": "Form V is just Form II with an extra ت after the prefix: يَتَقَطَّعُ. The ت in تُقَطِّعُ is only the prefix, so that's still Form II.",
       "arabicExample": "يُقَطِّعُ · يَتَقَطَّعُ"
     },
     {
+      "id": "form-mudari-ii-v-naqis",
+      "english": "Form V is just Form II with an extra ت after the prefix. It also has a fatḥa on the ع kalima, so with هُوَ it ends in an alif: يَتَقَضَّى. Form II has a kasra there, so it ends in a yāʾ: يُقَضِّي.",
+      "arabicExample": "يُقَضِّي · يَتَقَضَّى"
+    },
+    {
       "id": "form-mudari-ii-vi",
-      "english": "A shadda on the middle root letter means Form II. A ت added after the prefix and an alif after the first root letter mean Form VI.",
+      "english": "Form II puts a shadda on the ع kalima. Form VI is Form III with an extra ت after the prefix, so instead of a shadda it has an alif after the ف kalima.",
       "arabicExample": "يُقَطِّعُ · يَتَقَاطَعُ"
     },
     {
       "id": "form-mudari-ii-vi-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A ت added after the prefix and an alif after the first root letter mean Form VI.",
+      "english": "Form II puts the shadda in the middle: يُرَدِّدُ. Form VI is Form III with an extra ت after the prefix, so it has an alif, and its shadda is at the end: يَتَرَادُّ.",
       "arabicExample": "يُرَدِّدُ · يَتَرَادُّ"
     },
     {
       "id": "form-mudari-ii-vii",
-      "english": "A shadda on the middle root letter means Form II. A ن added between the prefix and the root means Form VII.",
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form VII adds something right after the prefix, an extra ن. In يُنَزِّلُ the ن is the ف kalima, so that's Form II.",
       "arabicExample": "يُقَطِّعُ · يَنْقَطِعُ"
     },
     {
       "id": "form-mudari-ii-vii-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A ن added between the prefix and the root means Form VII.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: يُحَلِّلُ. Form VII only adds a ن after the prefix, so the shadda is still at the end and separates like in Form I: يَنْحَلُّ, يَنْحَلِلْنَ.",
       "arabicExample": "يُحَلِّلُ · يَنْحَلُّ"
     },
     {
       "id": "form-mudari-ii-viii",
-      "english": "A shadda on the middle root letter means Form II. A ت added after the first root letter means Form VIII.",
+      "english": "Form II puts a shadda on the ع kalima. Form VIII has no shadda there, just an extra ت before it.",
       "arabicExample": "يُقَطِّعُ · يَقْتَطِعُ"
     },
     {
       "id": "form-mudari-ii-viii-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A ت added after the first root letter means Form VIII.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: يُمَدِّدُ. Form VIII has an extra ت after the ف kalima, and its shadda is still at the end, so it separates in يَمْتَدِدْنَ.",
       "arabicExample": "يُمَدِّدُ · يَمْتَدُّ"
     },
     {
       "id": "form-mudari-ii-viii-mithal",
-      "english": "A shadda on the middle root letter means Form II. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Both have a shadda. On the ع kalima it's Form II: يُوَصِّلُ. On the ت it's Form VIII, because the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: يَتَّصِلُ.",
       "arabicExample": "يُوَصِّلُ · يَتَّصِلُ"
     },
     {
       "id": "form-mudari-ii-x",
-      "english": "A shadda on the middle root letter means Form II. A س and a ت added in front of the root mean Form X.",
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form X adds something right after the prefix, a س and a ت.",
       "arabicExample": "يُقَطِّعُ · يَسْتَقْطِعُ"
     },
     {
       "id": "form-mudari-ii-x-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A س and a ت added in front of the root mean Form X.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: يُمَدِّدُ. Form X only adds a س and a ت after the prefix, so the shadda is still at the end and separates like in Form I: يَسْتَمِدُّ, يَسْتَمْدِدْنَ.",
       "arabicExample": "يُمَدِّدُ · يَسْتَمِدُّ"
     },
     {
       "id": "form-mudari-iii-iv",
-      "english": "An alif after the first root letter means Form III. Form IV adds no letter here, because its hamza drops in the muḍāriʿ.",
+      "english": "Both have a ḍamma on the prefix, so look after the ف kalima. An extra alif there is Form III. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ.",
       "arabicExample": "يُقَاطِعُ · يُقْطِعُ"
     },
     {
       "id": "form-mudari-iii-iv-ajwaf",
-      "english": "An alif with the root's wāw or yāʾ after it means Form III. Form IV adds no letter here, because its hamza drops in the muḍāriʿ.",
+      "english": "Both have a ḍamma on the prefix. Form III has an extra alif, and the real wāw or yāʾ still comes after it: يُقَاوِلُ. Form IV acts just like Form I, so the weak letter matches the ḥaraka before it: يُقِيلُ.",
       "arabicExample": "يُقَاوِلُ · يُقِيلُ"
     },
     {
       "id": "form-mudari-iii-v",
-      "english": "An alif after the first root letter means Form III. A ت added after the prefix and a shadda on the middle root letter mean Form V.",
+      "english": "Form III puts an extra alif after the ف kalima. Form V is Form II with an extra ت after the prefix, so it has the ت and a shadda on the ع kalima instead.",
       "arabicExample": "يُقَاطِعُ · يَتَقَطَّعُ"
     },
     {
       "id": "form-mudari-iii-vi",
-      "english": "Both have an alif after the first root letter. Nothing between the prefix and the root means Form III. A ت added after the prefix means Form VI.",
+      "english": "Form VI is just Form III with an extra ت after the prefix: يَتَقَاطَعُ. The ت in تُقَاطِعُ is only the prefix, so that's still Form III.",
       "arabicExample": "يُقَاطِعُ · يَتَقَاطَعُ"
     },
     {
+      "id": "form-mudari-iii-vi-naqis",
+      "english": "Form VI is just Form III with an extra ت after the prefix. It also has a fatḥa on the ع kalima, so with هُوَ it ends in an alif: يَتَقَاضَى. Form III has a kasra there, so it ends in a yāʾ: يُقَاضِي.",
+      "arabicExample": "يُقَاضِي · يَتَقَاضَى"
+    },
+    {
       "id": "form-mudari-iii-vii",
-      "english": "An alif after the first root letter means Form III. A ن added between the prefix and the root means Form VII.",
+      "english": "Form III puts an extra alif after the ف kalima. Form VII puts an extra ن after the prefix. In يُنَاصِرُ the ن is the ف kalima, so that's Form III.",
       "arabicExample": "يُقَاطِعُ · يَنْقَطِعُ"
     },
     {
       "id": "form-mudari-iii-vii-ajwaf",
-      "english": "An alif with the root's wāw or yāʾ after it means Form III. A ن added between the prefix and the root means Form VII.",
+      "english": "In Form III the alif is extra, so the real wāw or yāʾ still comes after it: يُقَاوِلُ. Form VII only adds a ن after the prefix, so its alif is the weak letter itself, just like in Form I: يَنْقَادُ.",
       "arabicExample": "يُقَاوِلُ · يَنْقَادُ"
     },
     {
       "id": "form-mudari-iii-viii",
-      "english": "An alif after the first root letter means Form III. A ت added after the first root letter means Form VIII.",
+      "english": "Both add a letter right after the ف kalima. In Form III it's an alif, and in Form VIII it's a ت.",
       "arabicExample": "يُقَاطِعُ · يَقْتَطِعُ"
     },
     {
       "id": "form-mudari-iii-viii-mithal",
-      "english": "An alif after the first root letter means Form III. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Form III puts an extra alif after the ف kalima, so the wāw is fine where it is: يُوَاصِلُ. In Form VIII the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: يَتَّصِلُ, not يَوْتَصِلُ.",
       "arabicExample": "يُوَاصِلُ · يَتَّصِلُ"
     },
     {
       "id": "form-mudari-iii-x",
-      "english": "An alif after the first root letter means Form III. A س and a ت added in front of the root mean Form X.",
+      "english": "Form III puts an extra alif after the ف kalima. Form X puts an extra س and ت after the prefix.",
       "arabicExample": "يُقَاطِعُ · يَسْتَقْطِعُ"
     },
     {
       "id": "form-mudari-iii-x-ajwaf",
-      "english": "An alif with the root's wāw or yāʾ after it means Form III. A س and a ت added in front of the root mean Form X.",
+      "english": "In Form III the alif is extra, so the real wāw or yāʾ still comes after it: يُقَاوِلُ. Form X only adds a س and a ت after the prefix, so after that the weak letter acts just like in Form I: يَسْتَقِيلُ.",
       "arabicExample": "يُقَاوِلُ · يَسْتَقِيلُ"
     },
     {
       "id": "form-mudari-iv-v",
-      "english": "Form IV adds no letter here, because its hamza drops in the muḍāriʿ. A ت added after the prefix and a shadda on the middle root letter mean Form V.",
+      "english": "Form V is Form II with an extra ت after the prefix, so it has the ت and a shadda on the ع kalima. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُقْطِعُ, not يُأَقْطِعُ.",
       "arabicExample": "يُقْطِعُ · يَتَقَطَّعُ"
     },
     {
       "id": "form-mudari-iv-vi",
-      "english": "Form IV adds no letter here, because its hamza drops in the muḍāriʿ. A ت added after the prefix and an alif after the first root letter mean Form VI.",
+      "english": "Form VI is Form III with an extra ت after the prefix, so it has the ت and an alif after the ف kalima. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُقْطِعُ, not يُأَقْطِعُ.",
       "arabicExample": "يُقْطِعُ · يَتَقَاطَعُ"
     },
     {
       "id": "form-mudari-iv-vii",
-      "english": "Form IV adds no letter here, because its hamza drops in the muḍāriʿ. A ن added between the prefix and the root means Form VII.",
-      "arabicExample": "يُقْطِعُ · يَنْقَطِعُ"
+      "english": "Form VII puts an extra ن after the prefix: يَنْقَطِعُ. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ. In يُنْزِلُ the ن is the ف kalima, so that's Form IV.",
+      "arabicExample": "يُنْزِلُ · يَنْقَطِعُ"
     },
     {
       "id": "form-mudari-iv-viii",
-      "english": "Form IV adds no letter here, because its hamza drops in the muḍāriʿ. A ت added after the first root letter means Form VIII.",
+      "english": "Form VIII puts an extra ت after the ف kalima: يَقْتَطِعُ. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُقْطِعُ, not يُأَقْطِعُ.",
       "arabicExample": "يُقْطِعُ · يَقْتَطِعُ"
     },
     {
       "id": "form-mudari-iv-viii-mithal",
-      "english": "Form IV adds no letter here, because its hamza drops in the muḍāriʿ. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "The ḍamma on the prefix gives the wāw space for its sound, so Form IV keeps it: يُوصِلُ. In Form VIII the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: يَتَّصِلُ, not يَوْتَصِلُ.",
       "arabicExample": "يُوصِلُ · يَتَّصِلُ"
     },
     {
       "id": "form-mudari-iv-x",
-      "english": "Form IV adds no letter here, because its hamza drops in the muḍāriʿ. A س and a ت added in front of the root mean Form X.",
+      "english": "Form X puts an extra س and ت after the prefix: يَسْتَقْطِعُ. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُقْطِعُ, not يُأَقْطِعُ.",
       "arabicExample": "يُقْطِعُ · يَسْتَقْطِعُ"
     },
     {
       "id": "form-mudari-v-vi",
-      "english": "Both have a ت added after the prefix. A shadda on the middle root letter means Form V. An alif after the first root letter means Form VI.",
+      "english": "Both have an extra ت after the prefix. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, so it has an alif after the ف kalima.",
       "arabicExample": "يَتَقَطَّعُ · يَتَقَاطَعُ"
     },
     {
       "id": "form-mudari-v-vi-hamza",
-      "english": "Both have a ت added after the prefix. A shadda on the middle root letter means Form V. An alif after the first root letter means Form VI. A hamza with that alif after it is written آ.",
+      "english": "Both have an extra ت after the prefix. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, and if the ف is a hamza, it joins the alif as آ: يَتَآمَرُ.",
       "arabicExample": "يَتَأَمَّرُ · يَتَآمَرُ"
     },
     {
       "id": "form-mudari-v-vi-mudaaf",
-      "english": "Both have a ت added after the prefix. A shadda on the middle root letter, with the last root letter after it, means Form V. An alif after the first root letter means Form VI.",
+      "english": "Both have an extra ت after the prefix. After that Form V is just Form II, with the shadda in the middle: يَتَرَدَّدُ. Form VI is just Form III, with an alif, and the shadda at the end: يَتَرَادُّ.",
       "arabicExample": "يَتَرَدَّدُ · يَتَرَادُّ"
     },
     {
       "id": "form-mudari-v-vii",
-      "english": "A ت added after the prefix and a shadda on the middle root letter mean Form V. A ن added between the prefix and the root means Form VII.",
+      "english": "Form V is Form II with an extra ت after the prefix, so it has the ت and a shadda on the ع kalima. Form VII has an extra ن there instead.",
       "arabicExample": "يَتَقَطَّعُ · يَنْقَطِعُ"
     },
     {
       "id": "form-mudari-v-viii",
-      "english": "A ت added after the prefix and a shadda on the middle root letter mean Form V. A ت added after the first root letter means Form VIII.",
+      "english": "Both have an extra ت. In Form V it's before the ف kalima, and there's a shadda on the ع kalima: يَتَقَطَّعُ. In Form VIII it's after the ف kalima: يَقْتَطِعُ.",
       "arabicExample": "يَتَقَطَّعُ · يَقْتَطِعُ"
     },
     {
       "id": "form-mudari-v-viii-mithal",
-      "english": "A ت added after the prefix and a shadda on the middle root letter mean Form V. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Both have a ت and a shadda. A shadda on the ع kalima is Form V: يَتَوَصَّلُ. On the ت it's Form VIII, because the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: يَتَّصِلُ.",
       "arabicExample": "يَتَوَصَّلُ · يَتَّصِلُ"
     },
     {
       "id": "form-mudari-v-x",
-      "english": "A ت added after the prefix and a shadda on the middle root letter mean Form V. A س and a ت added in front of the root mean Form X.",
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: يَسْتَقْطِعُ. Form V has just the ت, and then a shadda on the ع kalima like in Form II: يَتَقَطَّعُ.",
       "arabicExample": "يَتَقَطَّعُ · يَسْتَقْطِعُ"
     },
     {
       "id": "form-mudari-vi-vii",
-      "english": "A ت added after the prefix and an alif after the first root letter mean Form VI. A ن added between the prefix and the root means Form VII.",
+      "english": "Form VI is Form III with an extra ت after the prefix, so it has the ت and an alif after the ف kalima. Form VII has an extra ن there instead.",
       "arabicExample": "يَتَقَاطَعُ · يَنْقَطِعُ"
     },
     {
       "id": "form-mudari-vi-viii",
-      "english": "A ت added after the prefix and an alif after the first root letter mean Form VI. A ت added after the first root letter means Form VIII.",
+      "english": "Both have an extra ت. In Form VI it's before the ف kalima, and there's an alif after that: يَتَقَاطَعُ. In Form VIII it's after the ف kalima: يَقْتَطِعُ.",
       "arabicExample": "يَتَقَاطَعُ · يَقْتَطِعُ"
     },
     {
       "id": "form-mudari-vi-viii-mithal",
-      "english": "A ت added after the prefix and an alif after the first root letter mean Form VI. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Both have an extra ت. In Form VI it's before the wāw, so the wāw is fine where it is: يَتَوَاصَلُ. In Form VIII it's right after the wāw, which is hard to say, so the wāw turns into a ت and joins it: يَتَّصِلُ.",
       "arabicExample": "يَتَوَاصَلُ · يَتَّصِلُ"
     },
     {
       "id": "form-mudari-vi-x",
-      "english": "A ت added after the prefix and an alif after the first root letter mean Form VI. A س and a ت added in front of the root mean Form X.",
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: يَسْتَقْطِعُ. Form VI has just the ت, and then an alif after the ف kalima like in Form III: يَتَقَاطَعُ.",
       "arabicExample": "يَتَقَاطَعُ · يَسْتَقْطِعُ"
     },
     {
       "id": "form-mudari-vii-viii",
-      "english": "A ن added between the prefix and the root means Form VII. A ت added after the first root letter means Form VIII, even where that letter is a ن.",
+      "english": "Form VII puts an extra ن before the ف kalima, and Form VIII puts an extra ت after it. In يَنْتَصِرُ the ن is the ف kalima and only the ت is extra, so that's Form VIII.",
       "arabicExample": "يَنْقَطِعُ · يَنْتَصِرُ"
     },
     {
       "id": "form-mudari-vii-viii-mithal",
-      "english": "A ن added between the prefix and the root means Form VII. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Mithāl verbs don't come in Form VII, so this is Form VIII. Here the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: يَتَّصِلُ, not يَوْتَصِلُ.",
       "arabicExample": "يَنْقَطِعُ · يَتَّصِلُ"
     },
     {
       "id": "form-mudari-vii-x",
-      "english": "A ن added between the prefix and the root means Form VII. A س and a ت added in front of the root mean Form X.",
+      "english": "Both add at the front, right after the prefix. Form VII adds a ن, and Form X adds a س and a ت.",
       "arabicExample": "يَنْقَطِعُ · يَسْتَقْطِعُ"
     },
     {
       "id": "form-mudari-viii-x",
-      "english": "A ت added after the first root letter means Form VIII, even where that letter is a س. A س and a ت added in front of the root mean Form X.",
+      "english": "Form VIII puts an extra ت after the ف kalima. Form X puts an extra س and ت after the prefix. In يَسْتَمِعُ the س is the ف kalima and only the ت is extra, so that's Form VIII.",
       "arabicExample": "يَسْتَمِعُ · يَسْتَقْطِعُ"
     },
     {
       "id": "form-mudari-viii-x-mithal",
-      "english": "A shadda on the added ت means Form VIII: the root's first letter has turned into that ت. A س and a ت added in front of the root mean Form X.",
-      "arabicExample": "يَتَّصِلُ · يَسْتَوْجِبُ"
+      "english": "In Form VIII the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: يَتَّصِفُ. In Form X the extra س and ت are before the wāw, so it's fine where it is: يَسْتَوْصِفُ.",
+      "arabicExample": "يَتَّصِفُ · يَسْتَوْصِفُ"
     },
     {
       "id": "form-amr-i-ii",
-      "english": "No letter added to the root means Form I: an alif in front of its amr is only a hamzat al-waṣl. A shadda on the middle root letter means Form II.",
+      "english": "Form II puts a shadda on the ع kalima. Form I adds nothing to the root, and if it has an alif in front, that's only because we can't start on a sukūn.",
       "arabicExample": "اِقْطَعْ · قَطِّعْ"
     },
     {
       "id": "form-amr-i-ii-mudaaf",
-      "english": "A shadda that only joins the two same root letters means Form I. A shadda on the middle root letter, with the last root letter after it, means Form II.",
+      "english": "Form II doubles the middle, so the ل kalima still comes after the shadda: مَدِّدْ. In Form I the shadda is just the ع and ل kalima joined at the end, so it separates in the feminine plural: اُمْدُدْنَ.",
       "arabicExample": "مُدَّ · مَدِّدْ"
     },
     {
+      "id": "form-amr-i-ii-mithal-waw",
+      "english": "Form II puts a shadda on the ع kalima and keeps the wāw: وَصِّلْ. Form I usually has no wāw here, because the amr comes from the muḍāriʿ, and we already dropped it there: يَصِلُ, صِلْ.",
+      "arabicExample": "صِلْ · وَصِّلْ"
+    },
+    {
+      "id": "form-amr-i-ii-ajwaf",
+      "english": "Form II puts a shadda on the ع kalima, so you can see the real wāw or yāʾ: قَوِّلْ. In Form I the weak letter has a sukūn, so we drop it when the ل kalima has one too: قُلْ, not قُوْلْ.",
+      "arabicExample": "قُلْ · قَوِّلْ"
+    },
+    {
       "id": "form-amr-i-iii",
-      "english": "No letter added to the root means Form I: an alif in front of its amr is only a hamzat al-waṣl. An alif after the first root letter means Form III.",
+      "english": "Form III puts an extra alif after the ف kalima. Form I adds nothing to the root, and if it has an alif in front, that's only because we can't start on a sukūn.",
       "arabicExample": "اِقْطَعْ · قَاطِعْ"
     },
     {
       "id": "form-amr-i-iii-hamza",
-      "english": "No letter added to the root means Form I: an alif in front of its amr is only a hamzat al-waṣl. An alif after the first root letter means Form III. A hamza with that alif after it is written آ.",
+      "english": "Form III puts an extra alif after the ف kalima, and if the ف is a hamza, the two are written together as آ: آخِذْ. Form I doesn't add anything: خُذْ.",
       "arabicExample": "خُذْ · آخِذْ"
     },
     {
       "id": "form-amr-i-iii-ajwaf",
-      "english": "In Form I, a long vowel in the middle is the root's own wāw or yāʾ. An alif with the root's wāw or yāʾ after it means Form III.",
+      "english": "In Form III the alif is extra, so the real wāw or yāʾ still comes after it: قَاوِمُوا. In Form I an alif in the middle is the weak letter itself, changed to match the fatḥa before it: خَافُوا.",
       "arabicExample": "خَافُوا · قَاوِمُوا"
     },
     {
       "id": "form-amr-i-iv",
-      "english": "No letter added to the root means Form I: an alif in front of its amr is only a hamzat al-waṣl. A hamza with a fatḥa added in front of the root means Form IV.",
+      "english": "Form IV's amr starts with its own extra hamza, and that always has a fatḥa: أَقْطِعْ. If Form I has an alif in front, that's only because we can't start on a sukūn, and it has a kasra or a ḍamma.",
       "arabicExample": "اِقْطَعْ · أَقْطِعْ"
     },
     {
       "id": "form-amr-i-v",
-      "english": "No letter added to the root means Form I: an alif in front of its amr is only a hamzat al-waṣl. A ت added in front and a shadda on the middle root letter mean Form V.",
+      "english": "Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima. A ت with no shadda, like in اِتْبَعْ, is just the root's own, so that's Form I.",
       "arabicExample": "اِقْطَعْ · تَقَطَّعْ"
     },
     {
+      "id": "form-amr-i-v-mudaaf",
+      "english": "Form V is Form II with an extra ت in front, and its shadda is in the middle: تَمَدَّدْ. In Form I the shadda is just the last two letters joined at the end: مُدَّ.",
+      "arabicExample": "مُدَّ · تَمَدَّدْ"
+    },
+    {
       "id": "form-amr-i-vi",
-      "english": "No letter added to the root means Form I: an alif in front of its amr is only a hamzat al-waṣl. A ت added in front and an alif after the first root letter mean Form VI.",
+      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif after the ف kalima. A ت with no alif, like in اِتْبَعْ, is just the root's own, so that's Form I.",
       "arabicExample": "اِقْطَعْ · تَقَاطَعْ"
     },
     {
       "id": "form-amr-i-vii",
-      "english": "No letter added to the root means Form I: an alif in front of its amr is only a hamzat al-waṣl. A ن added in front of the root means Form VII.",
-      "arabicExample": "اِقْطَعْ · اِنْقَطِعْ"
+      "english": "Form VII puts an extra ن in front of the root: اِنْقَطِعْ. In اُنْصُرْ the ن is the ف kalima, so that's Form I. The alif is no help, because neither of them can start on a sukūn.",
+      "arabicExample": "اُنْصُرْ · اِنْقَطِعْ"
     },
     {
       "id": "form-amr-i-viii",
-      "english": "No letter added to the root means Form I: an alif in front of its amr is only a hamzat al-waṣl. A ت added after the first root letter means Form VIII.",
-      "arabicExample": "اِقْطَعْ · اِقْتَطِعْ"
+      "english": "Form VIII puts an extra ت after the ف kalima: اِقْتَطِعْ. In اُكْتُبْ the ت is the ع kalima, so that's Form I. The alif is no help, because neither of them can start on a sukūn.",
+      "arabicExample": "اُكْتُبْ · اِقْتَطِعْ"
     },
     {
       "id": "form-amr-i-viii-mithal",
-      "english": "No letter added to the root means Form I: an alif in front of its amr is only a hamzat al-waṣl. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "A shadda on the ت means Form VIII. A wāw with a sukūn is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصِلْ, not اِوْتَصِلْ. Form I has nothing extra.",
       "arabicExample": "صِلْ · اِتَّصِلْ"
     },
     {
       "id": "form-amr-i-x",
-      "english": "No letter added to the root means Form I: an alif in front of its amr is only a hamzat al-waṣl. A س and a ت added in front of the root mean Form X.",
-      "arabicExample": "اِقْطَعْ · اِسْتَقْطِعْ"
+      "english": "Form X puts an extra س and ت in front of the root: اِسْتَقْطِعْ. In اُسْتُرْ the س and the ت are the root's own, so that's Form I.",
+      "arabicExample": "اُسْتُرْ · اِسْتَقْطِعْ"
     },
     {
       "id": "form-amr-ii-iii",
-      "english": "A shadda on the middle root letter means Form II. An alif after the first root letter means Form III.",
+      "english": "Form II puts a shadda on the ع kalima. Form III has no shadda there, just an extra alif before it.",
       "arabicExample": "قَطِّعْ · قَاطِعْ"
     },
     {
       "id": "form-amr-ii-iii-hamza",
-      "english": "A shadda on the middle root letter means Form II. An alif after the first root letter means Form III. A hamza with that alif after it is written آ.",
+      "english": "Form II puts a shadda on the ع kalima: أَمِّرْ. Form III puts an extra alif before it instead, and if the ف is a hamza, the two are written together as آ: آمِرْ.",
       "arabicExample": "أَمِّرْ · آمِرْ"
     },
     {
       "id": "form-amr-ii-iii-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. An alif after the first root letter means Form III.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: رَدِّدْ. Form III has an extra alif, and its shadda is still at the end, so it separates in رَادِدْنَ.",
       "arabicExample": "رَدِّدْ · رَادَّ"
     },
     {
       "id": "form-amr-ii-iv",
-      "english": "A shadda on the middle root letter means Form II. A hamza with a fatḥa added in front of the root means Form IV.",
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form IV adds something at the front, a hamza. We drop that hamza in the muḍāriʿ, but in the amr it's back: أَقْطِعْ.",
       "arabicExample": "قَطِّعْ · أَقْطِعْ"
     },
     {
       "id": "form-amr-ii-iv-hamza",
-      "english": "A shadda on the middle root letter means Form II. A hamza with a fatḥa added in front of the root means Form IV. Where the root opens on a hamza too, the two hamzas are written آ.",
+      "english": "Form II puts a shadda on the ع kalima: أَمِّنْ. Form IV puts an extra hamza in front. If the root starts with one too, two in a row are hard to say, so the second turns into an alif: آمِنْ, not أَأْمِنْ.",
       "arabicExample": "أَمِّنْ · آمِنْ"
     },
     {
       "id": "form-amr-ii-iv-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A hamza with a fatḥa added in front of the root means Form IV.",
-      "arabicExample": "مَدِّدْ · أَمِدَّ"
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَبِّبْ. Form IV only adds at the front, so the shadda is still at the end and separates like in Form I: أَحِبَّ, أَحْبِبْنَ.",
+      "arabicExample": "حَبِّبْ · أَحِبَّ"
+    },
+    {
+      "id": "form-amr-ii-iv-ajwaf",
+      "english": "Form II shows the real wāw or yāʾ with a shadda on it: خَوِّفْ. Form IV has its hamza in front, and after that it acts just like Form I, so the weak letter drops when two sukūns meet: أَخِفْ.",
+      "arabicExample": "خَوِّفْ · أَخِفْ"
+    },
+    {
+      "id": "form-amr-ii-iv-naqis-ya",
+      "english": "Form II puts a shadda on the ع kalima, and Form IV puts an extra hamza in front. In أَدِّ the hamza is the ف kalima, and there's a shadda on the ع kalima, so that's Form II.",
+      "arabicExample": "غَنِّ · أَغْنِ"
     },
     {
       "id": "form-amr-ii-v",
-      "english": "Both have a shadda on the middle root letter. Nothing in front of the root means Form II. A ت added in front means Form V.",
+      "english": "Form V is just Form II with an extra ت at the front.",
       "arabicExample": "قَطِّعْ · تَقَطَّعْ"
     },
     {
       "id": "form-amr-ii-vi",
-      "english": "A shadda on the middle root letter means Form II. A ت added in front and an alif after the first root letter mean Form VI.",
+      "english": "Form II puts a shadda on the ع kalima. Form VI is Form III with an extra ت in front, so instead of a shadda it has an alif after the ف kalima.",
       "arabicExample": "قَطِّعْ · تَقَاطَعْ"
     },
     {
       "id": "form-amr-ii-vi-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A ت added in front and an alif after the first root letter mean Form VI.",
+      "english": "Form II puts the shadda in the middle: رَدِّدْ. Form VI is Form III with an extra ت in front, so it has an alif, and its shadda is at the end: تَرَادَّ.",
       "arabicExample": "رَدِّدْ · تَرَادَّ"
     },
     {
       "id": "form-amr-ii-vii",
-      "english": "A shadda on the middle root letter means Form II. A ن added in front of the root means Form VII.",
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form VII adds something at the front, an extra ن. In نَزِّلْ the ن is the ف kalima, so that's Form II.",
       "arabicExample": "قَطِّعْ · اِنْقَطِعْ"
     },
     {
       "id": "form-amr-ii-vii-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A ن added in front of the root means Form VII.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَلِّلْ. Form VII only adds a ن in front, so the shadda is still at the end and separates like in Form I: اِنْحَلَّ, اِنْحَلِلْنَ.",
       "arabicExample": "حَلِّلْ · اِنْحَلَّ"
     },
     {
       "id": "form-amr-ii-viii",
-      "english": "A shadda on the middle root letter means Form II. A ت added after the first root letter means Form VIII.",
+      "english": "Form II puts a shadda on the ع kalima. Form VIII has no shadda there, just an extra ت before it.",
       "arabicExample": "قَطِّعْ · اِقْتَطِعْ"
     },
     {
       "id": "form-amr-ii-viii-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A ت added after the first root letter means Form VIII.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: مَدِّدْ. Form VIII has an extra ت after the ف kalima, and its shadda is still at the end, so it separates in اِمْتَدِدْنَ.",
       "arabicExample": "مَدِّدْ · اِمْتَدَّ"
     },
     {
       "id": "form-amr-ii-viii-mithal",
-      "english": "A shadda on the middle root letter means Form II. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Both have a shadda. On the ع kalima it's Form II: وَصِّلْ. On the ت it's Form VIII, because the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصِلْ.",
       "arabicExample": "وَصِّلْ · اِتَّصِلْ"
     },
     {
       "id": "form-amr-ii-x",
-      "english": "A shadda on the middle root letter means Form II. A س and a ت added in front of the root mean Form X.",
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form X adds something at the front, a س and a ت.",
       "arabicExample": "قَطِّعْ · اِسْتَقْطِعْ"
     },
     {
       "id": "form-amr-ii-x-mudaaf",
-      "english": "A shadda on the middle root letter, with the last root letter after it, means Form II. A س and a ت added in front of the root mean Form X.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: مَدِّدْ. Form X only adds a س and a ت in front, so the shadda is still at the end and separates like in Form I: اِسْتَمِدَّ, اِسْتَمْدِدْنَ.",
       "arabicExample": "مَدِّدْ · اِسْتَمِدَّ"
     },
     {
       "id": "form-amr-iii-iv",
-      "english": "An alif after the first root letter means Form III. A hamza with a fatḥa added in front of the root means Form IV.",
+      "english": "Form III puts an extra alif after the ف kalima. Form IV puts an extra hamza in front.",
       "arabicExample": "قَاطِعْ · أَقْطِعْ"
     },
     {
       "id": "form-amr-iii-iv-hamza",
-      "english": "An alif after the first root letter means Form III. A hamza with a fatḥa added in front of the root means Form IV. Where the root opens on a hamza, both are written آ, and the muḍāriʿ tells them apart.",
+      "english": "Form III puts an extra alif after the ف kalima, and Form IV puts an extra hamza in front. If the root starts with a hamza too, both are written آ, so check the muḍāriʿ: يُؤَاخِذُ is Form III, and يُؤْمِنُ is Form IV.",
       "arabicExample": "آخِذْ يُؤَاخِذُ · آمِنْ يُؤْمِنُ"
     },
     {
       "id": "form-amr-iii-v",
-      "english": "An alif after the first root letter means Form III. A ت added in front and a shadda on the middle root letter mean Form V.",
+      "english": "Form III puts an extra alif after the ف kalima. Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima instead.",
       "arabicExample": "قَاطِعْ · تَقَطَّعْ"
     },
     {
       "id": "form-amr-iii-vi",
-      "english": "Both have an alif after the first root letter. Nothing in front of the root means Form III. A ت added in front means Form VI.",
+      "english": "Form VI is just Form III with an extra ت at the front. In تَابِعْ the ت is the ف kalima, so that's still Form III.",
       "arabicExample": "قَاطِعْ · تَقَاطَعْ"
     },
     {
       "id": "form-amr-iii-vii",
-      "english": "An alif after the first root letter means Form III. A ن added in front of the root means Form VII.",
+      "english": "Form III puts an extra alif after the ف kalima. Form VII puts an extra ن in front. In نَاصِرْ the ن is the ف kalima, so that's Form III.",
       "arabicExample": "قَاطِعْ · اِنْقَطِعْ"
     },
     {
       "id": "form-amr-iii-vii-ajwaf",
-      "english": "An alif with the root's wāw or yāʾ after it means Form III. A ن added in front of the root means Form VII.",
+      "english": "In Form III the alif is extra, so the real wāw or yāʾ still comes after it: قَاوِلُوا. Form VII only adds a ن in front, so its alif is the weak letter itself, just like in Form I: اِنْقَادُوا.",
       "arabicExample": "قَاوِلُوا · اِنْقَادُوا"
     },
     {
       "id": "form-amr-iii-viii",
-      "english": "An alif after the first root letter means Form III. A ت added after the first root letter means Form VIII.",
+      "english": "Both add a letter right after the ف kalima. In Form III it's an alif, and in Form VIII it's a ت.",
       "arabicExample": "قَاطِعْ · اِقْتَطِعْ"
     },
     {
       "id": "form-amr-iii-viii-mithal",
-      "english": "An alif after the first root letter means Form III. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Form III puts an extra alif after the ف kalima, so the wāw is fine where it is: وَاصِلْ. In Form VIII the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصِلْ, not اِوْتَصِلْ.",
       "arabicExample": "وَاصِلْ · اِتَّصِلْ"
     },
     {
       "id": "form-amr-iii-x",
-      "english": "An alif after the first root letter means Form III. A س and a ت added in front of the root mean Form X.",
+      "english": "Form III puts an extra alif after the ف kalima. Form X puts an extra س and ت in front.",
       "arabicExample": "قَاطِعْ · اِسْتَقْطِعْ"
     },
     {
       "id": "form-amr-iv-v",
-      "english": "A hamza with a fatḥa added in front of the root means Form IV. A ت added in front and a shadda on the middle root letter mean Form V.",
+      "english": "Form IV puts an extra hamza in front. Form V puts an extra ت there, and it also has a shadda on the ع kalima, because it's just Form II with a ت.",
       "arabicExample": "أَقْطِعْ · تَقَطَّعْ"
     },
     {
       "id": "form-amr-iv-vi",
-      "english": "A hamza with a fatḥa added in front of the root means Form IV. A ت added in front and an alif after the first root letter mean Form VI.",
+      "english": "Form IV puts an extra hamza in front. Form VI puts an extra ت there, and it also has an alif after the ف kalima, because it's just Form III with a ت.",
       "arabicExample": "أَقْطِعْ · تَقَاطَعْ"
     },
     {
       "id": "form-amr-iv-vii",
-      "english": "A hamza with a fatḥa added in front of the root means Form IV. A ن added in front of the root means Form VII.",
-      "arabicExample": "أَقْطِعْ · اِنْقَطِعْ"
+      "english": "Form IV puts an extra hamza in front, and Form VII puts an extra ن there. In أَنْزِلْ the ن is the ف kalima, and the hamza is what's extra, so that's Form IV.",
+      "arabicExample": "أَنْزِلْ · اِنْقَطِعْ"
     },
     {
       "id": "form-amr-iv-viii",
-      "english": "A hamza with a fatḥa added in front of the root means Form IV. A ت added after the first root letter means Form VIII.",
+      "english": "Form IV puts an extra hamza in front: أَقْطِعْ. Form VIII puts an extra ت after the ف kalima, and its alif is only there because we can't start on a sukūn: اِقْتَطِعْ.",
       "arabicExample": "أَقْطِعْ · اِقْتَطِعْ"
     },
     {
       "id": "form-amr-iv-viii-mithal",
-      "english": "A hamza with a fatḥa added in front of the root means Form IV. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Form IV puts an extra hamza in front, and the wāw stays: أَوْصِلْ. In Form VIII the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصِلْ, not اِوْتَصِلْ.",
       "arabicExample": "أَوْصِلْ · اِتَّصِلْ"
     },
     {
       "id": "form-amr-iv-x",
-      "english": "A hamza with a fatḥa added in front of the root means Form IV. A س and a ت added in front of the root mean Form X.",
+      "english": "Form IV puts an extra hamza in front: أَقْطِعْ. Form X puts a س and a ت there, and its alif is only there because we can't start on a sukūn: اِسْتَقْطِعْ.",
       "arabicExample": "أَقْطِعْ · اِسْتَقْطِعْ"
     },
     {
       "id": "form-amr-v-vi",
-      "english": "Both have a ت added in front. A shadda on the middle root letter means Form V. An alif after the first root letter means Form VI.",
+      "english": "Both have an extra ت in front. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, so it has an alif after the ف kalima.",
       "arabicExample": "تَقَطَّعْ · تَقَاطَعْ"
     },
     {
       "id": "form-amr-v-vi-hamza",
-      "english": "Both have a ت added in front. A shadda on the middle root letter means Form V. An alif after the first root letter means Form VI. A hamza with that alif after it is written آ.",
+      "english": "Both have an extra ت in front. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, and if the ف is a hamza, it joins the alif as آ: تَآمَرْ.",
       "arabicExample": "تَأَمَّرْ · تَآمَرْ"
     },
     {
       "id": "form-amr-v-vi-mudaaf",
-      "english": "Both have a ت added in front. A shadda on the middle root letter, with the last root letter after it, means Form V. An alif after the first root letter means Form VI.",
+      "english": "Both have an extra ت in front. After that Form V is just Form II, with the shadda in the middle: تَرَدَّدْ. Form VI is just Form III, with an alif, and the shadda at the end: تَرَادَّ.",
       "arabicExample": "تَرَدَّدْ · تَرَادَّ"
     },
     {
       "id": "form-amr-v-vii",
-      "english": "A ت added in front and a shadda on the middle root letter mean Form V. A ن added in front of the root means Form VII.",
+      "english": "Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima. Form VII has an extra ن there instead.",
       "arabicExample": "تَقَطَّعْ · اِنْقَطِعْ"
     },
     {
       "id": "form-amr-v-viii",
-      "english": "A ت added in front and a shadda on the middle root letter mean Form V. A ت added after the first root letter means Form VIII.",
+      "english": "Both have an extra ت. In Form V it's before the ف kalima, and there's a shadda on the ع kalima: تَقَطَّعْ. In Form VIII it's after the ف kalima: اِقْتَطِعْ.",
       "arabicExample": "تَقَطَّعْ · اِقْتَطِعْ"
     },
     {
       "id": "form-amr-v-viii-mithal",
-      "english": "A ت added in front and a shadda on the middle root letter mean Form V. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Both have a ت and a shadda. A shadda on the ع kalima is Form V: تَوَصَّلْ. On the ت it's Form VIII, because the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصِلْ.",
       "arabicExample": "تَوَصَّلْ · اِتَّصِلْ"
     },
     {
       "id": "form-amr-v-x",
-      "english": "A ت added in front and a shadda on the middle root letter mean Form V. A س and a ت added in front of the root mean Form X.",
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَقْطِعْ. Form V has just the ت, and then a shadda on the ع kalima like in Form II: تَقَطَّعْ.",
       "arabicExample": "تَقَطَّعْ · اِسْتَقْطِعْ"
     },
     {
       "id": "form-amr-vi-vii",
-      "english": "A ت added in front and an alif after the first root letter mean Form VI. A ن added in front of the root means Form VII.",
+      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif after the ف kalima. Form VII has an extra ن there instead.",
       "arabicExample": "تَقَاطَعْ · اِنْقَطِعْ"
     },
     {
       "id": "form-amr-vi-viii",
-      "english": "A ت added in front and an alif after the first root letter mean Form VI. A ت added after the first root letter means Form VIII.",
+      "english": "Both have an extra ت. In Form VI it's before the ف kalima, and there's an alif after that: تَقَاطَعْ. In Form VIII it's after the ف kalima: اِقْتَطِعْ.",
       "arabicExample": "تَقَاطَعْ · اِقْتَطِعْ"
     },
     {
       "id": "form-amr-vi-viii-mithal",
-      "english": "A ت added in front and an alif after the first root letter mean Form VI. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Both have an extra ت. In Form VI it's before the wāw, so the wāw is fine where it is: تَوَاصَلْ. In Form VIII it's right after the wāw, which is hard to say, so the wāw turns into a ت and joins it: اِتَّصِلْ.",
       "arabicExample": "تَوَاصَلْ · اِتَّصِلْ"
     },
     {
       "id": "form-amr-vi-x",
-      "english": "A ت added in front and an alif after the first root letter mean Form VI. A س and a ت added in front of the root mean Form X.",
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَقْطِعْ. Form VI has just the ت, and then an alif after the ف kalima like in Form III: تَقَاطَعْ.",
       "arabicExample": "تَقَاطَعْ · اِسْتَقْطِعْ"
     },
     {
       "id": "form-amr-vii-viii",
-      "english": "A ن added in front of the root means Form VII. A ت added after the first root letter means Form VIII, even where that letter is a ن.",
+      "english": "Form VII puts an extra ن before the ف kalima, and Form VIII puts an extra ت after it. In اِنْتَصِرْ the ن is the ف kalima and only the ت is extra, so that's Form VIII.",
       "arabicExample": "اِنْقَطِعْ · اِنْتَصِرْ"
     },
     {
       "id": "form-amr-vii-viii-mithal",
-      "english": "A ن added in front of the root means Form VII. A shadda on the added ت means Form VIII: the root's first letter has turned into that ت.",
+      "english": "Mithāl verbs don't come in Form VII, so this is Form VIII. Here the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصِلْ, not اِوْتَصِلْ.",
       "arabicExample": "اِنْقَطِعْ · اِتَّصِلْ"
     },
     {
       "id": "form-amr-vii-x",
-      "english": "A ن added in front of the root means Form VII. A س and a ت added in front of the root mean Form X.",
+      "english": "Both add at the front, right before the ف kalima. Form VII adds a ن, and Form X adds a س and a ت.",
       "arabicExample": "اِنْقَطِعْ · اِسْتَقْطِعْ"
     },
     {
       "id": "form-amr-viii-x",
-      "english": "A ت added after the first root letter means Form VIII, even where that letter is a س. A س and a ت added in front of the root mean Form X.",
+      "english": "Form VIII puts an extra ت after the ف kalima. Form X puts an extra س and ت in front. In اِسْتَمِعْ the س is the ف kalima and only the ت is extra, so that's Form VIII.",
       "arabicExample": "اِسْتَمِعْ · اِسْتَقْطِعْ"
     },
     {
       "id": "form-amr-viii-x-mithal",
-      "english": "A shadda on the added ت means Form VIII: the root's first letter has turned into that ت. A س and a ت added in front of the root mean Form X.",
-      "arabicExample": "اِتَّصِلْ · اِسْتَوْجِبْ"
+      "english": "In Form VIII the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصِفْ. In Form X the extra س and ت are before the wāw, so it's fine where it is: اِسْتَوْصِفْ.",
+      "arabicExample": "اِتَّصِفْ · اِسْتَوْصِفْ"
     },
     {
       "id": "voice-form-iii-ajwaf",
-      "english": "An alif after the first root letter means maʿrūf. In the majhūl it turns into a wāw, with the root's own wāw or yāʾ after it.",
+      "english": "An alif after the ف kalima is maʿrūf: قَاوَلَ. In the māḍī majhūl there's a ḍamma before that alif, so it turns into a wāw, and the real wāw or yāʾ still comes after it: قُووِلَ.",
       "arabicExample": "قَاوَلَ · قُووِلَ"
     },
     {
       "id": "voice-form-vi-ajwaf",
-      "english": "An alif after the first root letter means maʿrūf. In the majhūl it turns into a wāw, with the root's own wāw or yāʾ after it.",
+      "english": "An alif after the ف kalima is maʿrūf: تَنَاوَلَ. In the māḍī majhūl there's a ḍamma before that alif, so it turns into a wāw, and the real wāw or yāʾ still comes after it: تُنُووِلَ.",
       "arabicExample": "تَنَاوَلَ · تُنُووِلَ"
     },
     {
       "id": "form-i-or-iv-in-mudari",
-      "english": "With no letter added to the root, a fatḥa on the prefix means Form I and a ḍamma means Form IV. In the majhūl both take a ḍamma, so the two are written alike.",
-      "arabicExample": "يَكْتُبُ · يُكْتِبُ"
+      "english": "There's no extra letter here, so it's Form I or Form IV, and both are right. In the majhūl Form I has a ḍamma on the prefix too, and we drop Form IV's hamza, so they're written the same.",
+      "arabicExample": "يُقْطَعُ"
     },
     {
       "id": "form-iii-or-iv-hamza-first",
-      "english": "In a root that opens on a hamza, Forms III and IV are written alike in the māḍī and the amr. The muḍāriʿ tells them apart: يُؤَاخِذُ is Form III, يُؤْمِنُ is Form IV.",
+      "english": "This root starts with a hamza, and Form III's extra alif and Form IV's extra hamza both join it the same way. So both are right. The muḍāriʿ tells them apart: يُؤَاخِذُ is Form III, and يُؤْمِنُ is Form IV.",
       "arabicExample": "آخَذَ · آمَنَ"
     },
     {
