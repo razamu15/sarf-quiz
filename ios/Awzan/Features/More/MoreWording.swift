@@ -33,7 +33,7 @@ extension MoreModel.SettingRow {
     /// The line under a setting's name saying what it does; nil for a setting whose
     /// name says it.
     ///
-    ///     Why? buttons   On a missed row, a button that explains the mistake.
+    ///     Explain buttons   On a missed row, a button that explains the mistake.
     ///
     /// Used by: MoreSettingRow, under the name; MoreWordingTests.
     var note: String? {

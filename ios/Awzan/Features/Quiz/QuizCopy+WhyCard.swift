@@ -7,7 +7,7 @@ extension QuizCopy {
     /// The button on a missed parse row that opens its Why? card.
     ///
     /// Used by: QuizParseAnswers; QuizCopyTests.
-    static let why = "Why?"
+    static let why = "Explain"
 
     /// The head of the Why? card's column of what was picked.
     ///

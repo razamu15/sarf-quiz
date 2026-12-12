@@ -35,7 +35,7 @@ A card per wrong answer, in the order asked. Contents:
 | **The word** | Arabic, large, at left — for *Write the word*, the **correct** word. |
 | **Its reading** | serif italic, at right — `“she drank”` (the question's `feedback.meaning`). |
 | **What you said, and why it was wrong** | *Parse card:* **one line per row you missed**, and only those — `Pronoun — you said` **she** `; it is` **she** `and` **you (m)**`.` Rows you got right are not listed: they are not why the card is here. *Other choice questions:* `You said` **command (amr)** `— it is` **past (māḍī)**`.` *Typed:* `You wrote` your word **with the diverging cluster marked** `— one ḥaraka off, and it was the iʿrāb.` Then the first matching **tip**. |
-| **A way into the table** | **See the table** — ink, underlined link. |
+| **A way into the table** | **See the table** — ink, underlined link. It opens the chart the quiz's *Full table* opens, with the same line over it (D-107). |
 
 - The diverging-cluster mark is **the same mark the quiz showed** (colour only, whole cluster).
 - **"You said …" uses the option labels** ("command (amr)"), never value keys. A multi-answer question lists what you picked and what was expected, joined with "and".

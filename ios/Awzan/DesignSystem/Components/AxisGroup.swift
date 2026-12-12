@@ -6,7 +6,7 @@ import SwiftUI
 /// verdict mark, and the chips in a wrapping row. An `under` group is indented behind
 /// a 2pt rule.
 /// A collapsed group puts its label, chips and mark on one line, as a parse row
-/// graded right is drawn. A missed row may carry a Why? button before its mark.
+/// graded right is drawn. A missed row may carry an Explain button before its mark.
 ///
 ///     AxisGroup("Iʿrāb", note: "select all that apply", level: .under) {
 ///         Chip(ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع"), answer: .untouched, picking: .many) {}
@@ -35,7 +35,7 @@ public struct AxisGroup<Chips: View>: View {
     ///   - mark: the row's verdict once graded, at the label's far end.
     ///   - isCollapsed: the label, the chips and the mark on one line, with no note:
     ///     a parse row graded right, down to the chip it was answered with.
-    ///   - why: the Why? button in the head, before the mark, on a row that is not
+    ///   - why: the Explain button in the head, before the mark, on a row that is not
     ///     collapsed; nil draws none.
     public init(
         _ label: String,
@@ -93,14 +93,22 @@ public struct AxisGroup<Chips: View>: View {
         .accessibilityElement(children: .contain)
     }
 
-    /// The label with its note and mark, and the Why? button before the mark when there is one.
+    /// The label with its note and mark, and the Explain button before the mark when there
+    /// is one. At the largest text, where the label would break inside its word, the button
+    /// goes under it.
     @ViewBuilder private var head: some View {
         if let why {
-            HStack(alignment: .center, spacing: Midad.space2) {
-                SectionLabel(label, note: note)
-                AxisGroupWhyButton(button: why)
-                if let mark {
-                    mark.image(size: markSize)
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .center, spacing: Midad.space2) {
+                    SectionLabel(label, note: note)
+                    AxisGroupWhyButton(button: why)
+                    if let mark {
+                        mark.image(size: markSize)
+                    }
+                }
+                VStack(alignment: .leading, spacing: Midad.space2) {
+                    SectionLabel(label, note: note, mark: mark)
+                    AxisGroupWhyButton(button: why)
                 }
             }
         } else {

@@ -27,7 +27,9 @@
 
 **Changed again on 2026-12-11, after the third round of user testing** (D-95, D-96, D-97): the answer sheet's head, its facts and the fourth callout. The built sheet is in `docs/max/cards/ut3-sheet-shots/`.
 
-**Changed on 2026-12-06, after user testing** (D-85, D-86, D-87). These screenshots were drawn before it. A missed row of the parse card now has a *Why?* button beside its ✕ (03, 16). The short sheet's note after a wrong answer is the line *Drag up to see why* (03, 08, 16). *Write the word*'s card shows a label and a labelled list of facts in place of pills, and its hint shows an example pair (08 is the graded state of that question).
+**Changed later on 2026-12-11, in the Explain card review** (D-106 to D-113): which readings a row counts as right, the missed row's button and its card, and the chart *Full table* opens.
+
+**Changed on 2026-12-06, after user testing** (D-85, D-86, D-87). These screenshots were drawn before it. A missed row of the parse card now has an *Explain* button beside its ✕ (03, 16). The short sheet's note after a wrong answer is the line *Drag up to see why* (03, 08, 16). *Write the word*'s card shows a label and a labelled list of facts in place of pills, and its hint shows an example pair (08 is the graded state of that question).
 
 ---
 
@@ -143,6 +145,10 @@ option (مُشْتَقّ is both participles, so either answers *Which derivativ
   command أَنْتُمْ, so its Tense and doer rows want both (owner, 2026-11-10); أُكْتِبَ is past passive هُوَ and present
   active manṣūb أَنَا, so its Voice row wants maʿrūf and majhūl and its Iʿrāb row mabnī and manṣūb (owner, 2026-11-11). D-20's doer rule is now **the rule of the
   screen**, not a special case.
+- 🔒 **D-106 · The readings come from every iʿrāb in the quiz, not only the chart the word was drawn from.** `تُحَلَّيْنَ` is
+  أَنْتِ marfūʿ **and** أَنْتُنَّ mabnī; `تُسَامِي` is هِيَ and أَنْتَ marfūʿ **and** أَنْتِ manṣūb and majzūm, so it wants three iʿrābs
+  and three pronouns. An iʿrāb not ticked for the quiz does not count. Every row reads the same list of readings, so two rows
+  cannot disagree.
 - **A row is all-or-nothing** — an exact set match. Picking one of a pair is not picking the pair; a correct chip plus a wrong
   one is wrong. A one-pick row with two right chips takes either: يُكْتَبُ is Form I and Form IV (owner, 2026-11-10).
 - 🔒 **D-77 · The card is right only if every row is.** The session counts **words**, `7 / 10`. Four-of-five scores nothing —
@@ -196,24 +202,33 @@ the mock-up at 390×844: five rows overflow by ~220pt.
 *Consequence, accepted:* on a card where **every** row is right there is nothing expanded — five one-line rows and the sheet.
 That is the correct outcome, not an empty state: there is nothing to look at again.
 
-### *Why?* — what you picked against what it is 🔒 D-85
+### *Explain* — what you picked against what it is 🔒 D-85 · D-108
 
-A **missed row** of a checked parse card has a small capsule button, **Why?**, beside its ✕ in the row's head. It opens a **card, centred over a scrim**:
+A **missed row** of a checked parse card has a small capsule button, **Explain**, beside its ✕ in the row's head. It opens a **card, centred over a scrim**. The button said *Why?* until 2026-12-11; the sheet's tab still says *See why*. At the largest text sizes, where a row's name and the button do not fit side by side, the button goes under the name.
+
+**When a wrong chip was picked**, the card has two columns:
 
 | Part | Content |
 |---|---|
 | Title | the row's name (*Pronoun*, *Iʿrāb* …) |
-| Left column, **You picked** | every chip picked on that row, right ones too, and the **word** that pick would have made |
-| Right column, **It is** | the row's right chips and the **word** on the card |
-| Words | the letters that differ between the two words are coloured: the picked word's in the red `sign` ink, the card's word's in the `correct` ink |
+| Left column, **You picked** | every chip picked on that row, right ones too, and the **word** that pick would have made, or a line saying why it makes none |
+| Right column, **It is** | the row's right chips and the **word** on the card. Over two right chips the heading is in Q-29 |
+| Words | the letters that differ between the two words are coloured: the picked word's in the red `sign` ink, the card's word's in the `correct` ink. A manṣūb or majzūm word has its particle in front, لَنْ or لَمْ 🔒 D-112 |
 | Tip | the row's tip, as the sheet shows it |
+| **Full table** | on Pronoun, Gender, Person and Number only, below |
 | **Got it** | closes the card; so does a tap on the scrim |
 
 Example: يَكْتُبُ against يُكْتَبُ marks the first and third letters on both sides. *Which letters differ*: every letter, with its ḥarakāt, that lies outside the longest common run of letters. A letter added at the front (أَكْتُبُ against يَكْتُبُ) marks that letter alone. Both words stay joined.
 
-- **When there is a word.** The word a pick would have made is the card's own cell moved by the one wrong pick, then asked of the engine. That needs **exactly one wrong chip** on the row (a right chip picked beside it changes nothing). With more than one wrong chip, or a pick the engine has no cell for, the card shows **the tip without the two words**. The cases with no word today are in Q-22.
-- **When there is a button.** A missed row gets a button only if it has a tip or a word pair; a row with neither has none.
-- **The setting.** **Why? buttons** (More → Study) is on by default and turns the buttons off; off, the card is as it was before D-85 (Q-21).
+- **The picked word** is the card's own cell moved by the one wrong pick, then asked of the engine.
+  - **Present picked for a past or a command** shows the **marfūʿ** present: تَنْصُرُ for نَصَرَتْ. 🔒 D-111
+  - **A form the verb isn't listed in** is built anyway, in a **dashed box** headed **It would be**, with *not a form we list for this verb* under it: يُدَالَى for يُدَلَّى with Form III picked. The app never says a verb has no such form, as it knows only its own list. 🔒 D-110 An unlisted Form I is not built, and the box holds the line alone (Q-28).
+  - **A pick that can make no word** says why in the box, with no word: *there is no command for هُنَّ*, *a past has no iʿrāb*, *a present is mabnī only for هُنَّ and أَنْتُنَّ*, *that could be هُوَ or هِيَ*. Every line is in `docs/max/cards/why-words.md`. 🔒 D-112
+  - **More than one wrong chip** on the row still shows the chips and the tip with no words (Q-22).
+- **When only right chips were picked, and not all of them**, there are no columns. One line says the picks were right, *Both are right. You found one of the two.*, and **one list** gives each right answer, marked as picked or missed, with the word as it reads there: the particle in front for an iʿrāb (*marfūʿ* يُدَلَّى, *manṣūb* لَنْ يُدَلَّى), the pronoun in front where that is what tells them apart (*marfūʿ* أَنْتِ تُحَاجَيْنَ, *mabnī* أَنْتُنَّ تُحَاجَيْنَ). Nothing is called a wrong pick. The tip follows. 🔒 D-109
+- **The table from the card** 🔒 D-113 On **Pronoun, Gender, Person and Number** the card has a **Full table** button. The table and the card show **together, stacked**. On a phone too short for both, such as an iPhone SE, they show one at a time.
+- **When there is a button.** A missed row gets one when its card has something to say: a tip, a word, a reason or the list. A row with none of them has no button.
+- **The setting.** **Explain buttons** (More → Study) is on by default and turns the buttons off; off, the card is as it was before D-85 (Q-21).
 - **Not on *Write the word*.** A written word is graded whole, so it has no rows.
 - VoiceOver treats the card as modal, with an escape action. With Reduce Motion the card appears without the fade.
 
@@ -235,7 +250,7 @@ Rises in **260ms**. The graded options scroll into view automatically. **Two hei
 short, with the head and **Continue**, so the card and the rows it grades stay in view; drag or tap it up to read the
 explanation and tips, up to most of the screen.
 
-**The *See why* tab** 🔒 D-96. After a wrong answer, while the sheet is short and has more to show, a gold-outlined tab reading **See why** with an up chevron sits centred on the sheet's top edge, half above it, in the look of the row's *Why?* button. The chevron bounces while the sheet rests (still under Reduce Motion). A tap opens the sheet. The tab fades as the sheet opens and is gone a quarter of the way up, so it never lingers in a drag. VoiceOver reads the tab as the one button and skips the handle under it. A right answer has no tab.
+**The *See why* tab** 🔒 D-96. After a wrong answer, while the sheet is short and has more to show, a gold-outlined tab reading **See why** with an up chevron sits centred on the sheet's top edge, half above it, in the look of the row's *Explain* button. The chevron bounces while the sheet rests (still under Reduce Motion). A tap opens the sheet. The tab fades as the sheet opens and is gone a quarter of the way up, so it never lingers in a drag. VoiceOver reads the tab as the one button and skips the handle under it. A right answer has no tab.
 
 **Four blocks and one action** (screenshots 03, 06, 07, 08):
 
@@ -243,7 +258,7 @@ explanation and tips, up to most of the screen.
 |---|---|---|
 | 1 | **Head** | **Verdict** — icon + word: ✓ **Correct** / ✕ **Not quite** (icon + word + colour: three channels, because one fails for someone). 🔒 **D-96** After a miss the ✕ and *Not quite* are **red**, in a colour token of their own (`missed-verdict`, the sign's values today; 6.35:1 on Paper, 6.16:1 on Night). Wrong chips, a row's ✕ and Results keep the neutral ink. On a wrong parse card a note under the verdict **counts the wrong rows**: *1 mistake*, *2 mistakes*. It does not name them; the opened sheet does (block 3). Other kinds of question have no note. The sheet shows **no reading** (the *“she helps / will help”* line is gone from it; it is still saved with the question). **Full table** — small button at the right (SF `square.grid.2x2`). |
 | 2 | **Diff** | *Typed answers only, on a miss.* See below. |
-| 3 | **The word's facts** | 🔒 **D-98** (replaces D-97's layout). **Side by side**: on the left the root's three letters as tiles, the verb's citation under them, and under that a small muted line with its form (*Form II*); for a Form I verb that line also names its bāb by the verb that carries it (*Form I · bāb نَصَرَ يَنْصُرُ*), with no vowel names. On the right **the word, large** (40pt), and under it **its pronoun in parts**, small and muted, in two lines: the gender (*masculine*), then the number and the person (*dual · 3rd person*). No Arabic pronoun and no “they two (m)” phrase; أَنَا and نَحْنُ have no gender line. 🔒 **D-99** **A word written the same for several pronouns names every one**, a line each, in chart order (*feminine · singular · 3rd* / *masculine · singular · 2nd* for تَنْصُرُ; three lines for تَنْصُرَانِ); on those lines the person is short (*3rd*, as the Person chip says it) so the lines fit beside the verb. The pronouns are those of the chart the grid names: a reading in another tense (تَكَاتَبُوا, past هُمْ and command أَنْتُمْ) is not listed. Write the word names one pronoun, the one its meaning says. Root and Verb carry **no visible names**; VoiceOver still says them. **When the two sides do not fit** (a long word at a large text size, a narrow phone) everything stands in **one left-aligned column**: the word, its pronoun's parts on one line (*masculine · plural · 3rd person*), the tiles, the verb, its form. A mazīd word shows **no Form I verb**. Then the facts as a **labelled grid**, left to right **Tense · Voice · Iʿrāb**, each cell its row's name, the Arabic, then the English; equal columns, two to a line at the accessibility text sizes. The pronoun is not in the grid. A verb's meaning sits in the grid under the name **Meaning**; a derived noun's kind has no name over it, and a derived noun has no pronoun line. Under the grid, on a wrong parse card, **the wrong rows as pills**, each a ✕ and the row's name (*✕ Voice  ✕ Pronoun*), in card order. Then short **notes**: the particle, on Write the word. **No sentence names the bāb** (*It follows …* is gone), none says a form has no bāb, and none lists several readings (owner, 2026-12-11). Every Arabic run is isolated (D-62). An answer saved before the root was shown has no tiles; one saved before the pronoun's parts were kept has no parts line and names its pronoun in the grid, after Iʿrāb. Same shape for all six question types. |
+| 3 | **The word's facts** | 🔒 **D-98** (replaces D-97's layout). **Side by side**: on the left the root's three letters as tiles, the verb's citation under them, and under that a small muted line with its form (*Form II*); for a Form I verb that line also names its bāb by the verb that carries it (*Form I · bāb نَصَرَ يَنْصُرُ*), with no vowel names. On the right **the word, large** (40pt), and under it **its pronoun in parts**, small and muted, in two lines: the gender (*masculine*), then the number and the person (*dual · 3rd person*). No Arabic pronoun and no “they two (m)” phrase; أَنَا and نَحْنُ have no gender line. 🔒 **D-99** **A word written the same for several pronouns names every one**, a line each, in chart order (*feminine · singular · 3rd* / *masculine · singular · 2nd* for تَنْصُرُ; three lines for تَنْصُرَانِ); on those lines the person is short (*3rd*, as the Person chip says it) so the lines fit beside the verb. The pronouns are those of the chart the grid names: a reading in another tense (تَكَاتَبُوا, past هُمْ and command أَنْتُمْ) or another iʿrāb (تُسَامِي drawn marfūʿ, whose أَنْتِ is manṣūb and majzūm) is not listed. Write the word names one pronoun, the one its meaning says. Root and Verb carry **no visible names**; VoiceOver still says them. **When the two sides do not fit** (a long word at a large text size, a narrow phone) everything stands in **one left-aligned column**: the word, its pronoun's parts on one line (*masculine · plural · 3rd person*), the tiles, the verb, its form. A mazīd word shows **no Form I verb**. Then the facts as a **labelled grid**, left to right **Tense · Voice · Iʿrāb**, each cell its row's name, the Arabic, then the English; equal columns, two to a line at the accessibility text sizes. The pronoun is not in the grid. A verb's meaning sits in the grid under the name **Meaning**; a derived noun's kind has no name over it, and a derived noun has no pronoun line. Under the grid, on a wrong parse card, **the wrong rows as pills**, each a ✕ and the row's name (*✕ Voice  ✕ Pronoun*), in card order. Then short **notes**: the particle, on Write the word. **No sentence names the bāb** (*It follows …* is gone), none says a form has no bāb, and none lists several readings (owner, 2026-12-11). Every Arabic run is isolated (D-62). An answer saved before the root was shown has no tiles; one saved before the pronoun's parts were kept has no parts line and names its pronoun in the grid, after Iʿrāb. Same shape for all six question types. |
 | 4 | **Tips** | **Wrong answers only.** On a parse card **one tip for every missed row**, in card order, each under its row's name, with no cap. A missed row whose table has no tip shows nothing. The lightbulb mark (SF `lightbulb`) is on the **first tip only**. Empty list → renders nothing, never filler. |
 | — | **Continue** | The one forward action: primary, under the thumb, with an outlined **Quit** to its left (D95) — the same row as Quit and Check while answering. Reads **See results** on the last question. |
 
@@ -281,8 +296,11 @@ The verdict is a **word, an icon, a colour and a haptic** — four channels for 
 - **Layout:** columns **one · two · three+** (مُفْرَد · مُثَنًّى · جَمْع), **read right to left**; rows he · she · you (m) · you (f) · I/we. `نَحْنُ` spans two columns.
   A heavier rule starts each person group. The **amr** grid is two rows (2nd person only). Each cell: the pronoun small above the word (`arabic-cell` 24px).
 - **The hit** is outlined in `select` — **not** `sign`, which belongs to letters. From `identity.slot`; **every correct slot of the doer row is outlined** — that is the lesson (تَنْصُرُ is هِيَ *and* أَنْتَ), and on a parse card it is always shown because the doer row is always there.
+- 🔒 **D-107** **Which chart.** The one the word was drawn from, except that a **هُنَّ or أَنْتُنَّ present always opens the marfūʿ chart**, since its word is the same in all three. One chart, with no switch.
+- 🔒 **D-107** **A tinted line over the grid** when the chart leaves something out. For هُنَّ and أَنْتُنَّ: *أَنْتُنَّ is mabnī: تُحَلَّيْنَ is the same word in marfūʿ, manṣūb and majzūm.* For a word whose other right reading is in another iʿrāb's chart: *أَنْتِ is تُسَامِي too, in manṣūb and majzūm.* Otherwise there is no line.
+- Where the grid does not fit under its line, its rows close up, and then the panel scrolls with **Back to the question** always in view. While it scrolls, only the grab bar drags it down.
 - **Only for questions that name a chart** (a tense and a slot). A **parse card always names one**, so the peek is always there — it is the type that benefits most from it. Derived-noun questions have no chart → the button is not shown. *(The bāb question, the other chartless one, is gone — D-76.)*
-- 🔒 **D98** **Row labels**, chosen on More → **Full table**: the person (غَائِب / مُخَاطَب / مُتَكَلِّم over 3rd / 2nd / 1st) spanning its rows, on the right (default), the left or off; and each row's gender as **m / f** (default), a tint, a stripe, or nothing. The I / we row has no gender. The asked-about cell keeps its gold over a tint (D99). The same labels in Results' and History's full tables.
+- 🔒 **D98** **Row labels**, chosen on More → **Full table**: the person (غَائِب / مُخَاطَب / مُتَكَلِّم over 3rd / 2nd / 1st) spanning its rows, on the right (default), the left or off; and each row's gender as **m / f** (default), a tint, a stripe, or nothing. The I / we row has no gender. The asked-about cell keeps its gold over a tint (D99). The same labels, chart and line in Results' and History's full tables.
 - **Largest accessibility text sizes:** three columns of vowelled Arabic cannot fit → the peek falls back to the **14-row list** Tables uses.
 
 </td>
@@ -349,8 +367,8 @@ The first time a student meets a quiz type, small **callouts** point at parts of
 | Break down the word | 1, while asked | the first parse row | **Answer every row** | Each row is one fact about the word. Some take more than one answer. |
 | | 2, while asked | Check | **Then tap Check** | You can change your picks until you do. |
 | | 3, checked right | the answer sheet | **The card sums it up** | Tap Full table to see the word in its chart. |
-| | 3, missed, *Why?* buttons off | the answer sheet | **The card counts your mistakes** | Each missed row has a tip inside. |
-| | 3, missed, *Why?* buttons on | the first missed row | **Tap Why? to see the mistake** | It puts what you picked beside what it is. |
+| | 3, missed, *Explain* buttons off | the answer sheet | **The card counts your mistakes** | Each missed row has a tip inside. |
+| | 3, missed, *Explain* buttons on | the first missed row | **Tap Explain to see the mistake** | It puts what you picked beside what it is. |
 | | 4, checked right | the answer sheet | **Swipe the card up** | It shows the word’s root and its facts. |
 | | 4, missed | the answer sheet | **Swipe the card up** | It shows the word’s root, its facts and a tip for what you missed. |
 | Write the word | 1, while asked | the prompt card | **These facts describe one word** | Your answer must match all of them. |
@@ -367,7 +385,7 @@ The first time a student meets a quiz type, small **callouts** point at parts of
 - On *Write the word* the keyboard waits while steps 1 and 2 show, so the card has room. It rises when the asked steps clear (Q-24).
 - *Same setup again* shows callouts if that type was never seen. History's question screen is not the Quiz screen and has none.
 - At the largest accessibility size the first parse row starts below the fold: the card shows and the student scrolls the row up, and the spotlight follows. The card's buttons can then need a scroll inside the card.
-- Step 3 points at the whole first missed row or the whole sheet, not at the *Why?* button or the sheet's line, because those are drawn inside design-system components (Q-25).
+- Step 3 points at the whole first missed row or the whole sheet, not at the *Explain* button or the sheet's line, because those are drawn inside design-system components (Q-25).
 
 ## Quitting, ending, interruptions
 
@@ -384,7 +402,7 @@ The first time a student meets a quiz type, small **callouts** point at parts of
 ## Accessibility (quiz-specific — the rest is in `reference/platform.md`)
 
 Options ≥60pt; controls ≥44pt; verdict never colour-only; **VoiceOver reads an Arabic word with a spelled-letter option**; Dynamic Type at the largest sizes must not clip stacked marks (explicit row heights — Scheherazade's metrics are generous, D-59);
-the checklist exposes each option as a toggle with its state; the sheet is announced when it rises. The *Why?* card is modal with an escape action. A callout's card takes VoiceOver focus on its bold line and is a contained element, and the welcome screen hides the tabs behind it from VoiceOver.
+the checklist exposes each option as a toggle with its state; the sheet is announced when it rises. The *Explain* card is modal with an escape action. A callout's card takes VoiceOver focus on its bold line and is a contained element, and the welcome screen hides the tabs behind it from VoiceOver.
 
 ---
 
@@ -401,6 +419,7 @@ the checklist exposes each option as a toggle with its state; the sheet is annou
 - [ ] **A parse card shows every live axis on every word it draws** — the iʿrāb row appears on a māḍī (answered `mabnī`), and no drawn word is missing the voice row.
 - [ ] **Check is disabled until every live row has ≥1 chip**; no single tap ever grades a parse card.
 - [ ] Doer, voice **and iʿrāb** are checklists with visible tick boxes on every draw — including draws with a single right answer.
+- [ ] `تُحَلَّيْنَ` wants marfūʿ and mabnī, and `تُسَامِي` three iʿrābs and three pronouns, whichever iʿrāb's chart each was drawn from; an iʿrāb not in the quiz is never wanted.
 - [ ] Partial selection in a row grades that row wrong; the missed chip is dashed and labelled `· missed`.
 - [ ] **A card with one wrong row scores 0 for the session and records 4 correct axes** in history.
 - [ ] **Graded: right rows collapse to one line, the missed row stays expanded, and the card opens scrolled to it** — the sheet never covers the row it is explaining. Check at 390×844.
@@ -408,7 +427,10 @@ the checklist exposes each option as a toggle with its state; the sheet is annou
 - [ ] The saved reading **lists every valid reading** when the word is ambiguous; the sheet itself shows no reading.
 - [ ] No `sign` colour on any prompt card, ever; only diverging cluster / governing particle after grading.
 - [ ] A wrong card shows one tip for each missed row that has one, under the row's name; a fully right card shows none.
-- [ ] A missed row of a parse card has **Why?** when it has a tip or a word pair, and none otherwise; the card shows the picked word against the card's word with only the differing letters coloured; with the setting off there is no button.
+- [ ] A missed row of a parse card has **Explain** when its card has a tip, a word, a reason or the list, and none otherwise; with the setting off there is no button.
+- [ ] With one wrong chip, the card shows the picked word against the card's word with only the differing letters coloured, or a line saying why there is no word; the box is never blank. A made-up word is dashed and headed *It would be*.
+- [ ] With right chips missing and nothing wrong picked, the card lists every right answer with its word and has no *You picked* column.
+- [ ] The cards for Pronoun, Gender, Person and Number open the Full table; no other row's card does.
 - [ ] After a wrong answer the verdict is red and the short sheet shows the **See why** tab on its top edge; a tap opens the sheet and the tab is gone by a quarter open; a right answer shows no tab.
 - [ ] A wrong parse card's short sheet counts the wrong rows (*2 mistakes*); opened, it shows a ✕ pill for each under the facts' grid.
 - [ ] No sheet says a form *takes no bāb*.
@@ -417,6 +439,7 @@ the checklist exposes each option as a toggle with its state; the sheet is annou
 - [ ] *Write the word* shows the label, one row per applicable fact, and the hint with the example pair; the example's letters are never the question's root.
 - [ ] Callouts show once per quiz type for *Break down the word* and *Write the word*, never for the other two; Skip and Done save the fact, quitting halfway does not.
 - [ ] *Full table* opens the peek, outlines **every correct doer slot**, returns to the same question, and **does not end the run**; absent for derived-noun questions.
+- [ ] A هُنَّ or أَنْتُنَّ present opens the marfūʿ chart with the line saying the word is the same in all three.
 - [ ] Quit → answers already given are in history; ending endless with 0 answers stores nothing.
 - [ ] Killing the app after answer 3 leaves 3 answers stored.
 - [ ] Typed: input is NFC-normalised before comparison; one wrong ḥaraka is "Not quite" with that cluster marked in both lines; two or more wrong ḥarakāt mark every one of them and the note says how many.

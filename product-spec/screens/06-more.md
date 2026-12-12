@@ -27,7 +27,7 @@ title on the left, current value or a one-line description beneath, chevron or c
 | | **Arabic text size** | *see Q-15* | Prototype default `large`, currently a read-only row. |
 | | **Ask the doer by** 🔒 D-105 | Auto · Pronoun · Split | Default **Auto**: the full pronoun when a card asks three or more things, gender, person and number when it asks fewer. |
 | | **Show what a setup asks** 🔒 D-102 | on / off | Default **on**. Shows the ? button on Practice. |
-| | **Why? buttons** 🔒 D-85 | on / off | Default **on** (Q-21). A student setting. Under its name, the line **"On a missed row, a button that explains the mistake."** When off, a checked parse card has no *Why?* buttons. It was the first setting row that carries a line under its name. |
+| | **Explain buttons** 🔒 D-85 · D-108 | on / off | Default **on** (Q-21). A student setting. Under its name, the line **"On a missed row, a button that explains the mistake."** When off, a checked parse card has no *Explain* buttons. It was the first setting row that carries a line under its name. |
 | | **Show history** 🔒 D-91 | on / off | Default **on**. Whether the Stats page has its History segment, the list of past quizzes. Off, the page is Stats alone; answers are saved either way. |
 | | **Stats and history** 🔒 D-91 | opens the page | The last row of Study, under the settings. Subtitle **"Your mistakes, weak spots and every past quiz"**. With *Show history* off it reads **Stats**, **"Your mistakes, weak spots and accuracy"**. |
 | **Full table** 🔒 D98 | **Person labels** | Right · Left · Off | Default **Right**. Where the Full table's person labels stand. |
@@ -68,7 +68,7 @@ Deletion is **local**: nothing is synced in v1 (D-52), so there is no remote cop
 - [ ] Every row is generated from the settings spec's `user` entries; adding a user setting is one entry, not a screen edit.
 - [ ] No "SOON", "coming later" or off-flag row is visible in a release build.
 - [ ] Delete shows the true count before confirming, removes every session and answer, and Home loses its *See my weak spots* row.
-- [ ] *Why? buttons* is on on a fresh install; turning it off removes the buttons from a checked parse card.
+- [ ] *Explain buttons* is on on a fresh install; turning it off removes the buttons from a checked parse card.
 - [ ] *How it works* is the first row of About and reopens the welcome screen.
 - [ ] Changing Appearance takes effect immediately, including while a quiz cover is up on return.
 - [ ] Licence text for every bundled font is reachable from About.

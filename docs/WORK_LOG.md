@@ -7,6 +7,24 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-11 — the Explain card: every reading counts, and the card always says something
+
+Built on branch `u/why-card` by Opus agents in six units: `why-words`, `why-readings`, `why-table`, `why-half`,
+`why-label` and `why-stack`. Not merged into main and not pushed. Review page: `.lavish/why-card/`.
+
+- **Grading fix:** a word's other readings are looked for in every iʿrāb in the quiz, not only the chart it was drawn
+  from. تُحَلَّيْنَ now takes marfūʿ and mabnī. Only nāqiṣ presents change, and answers already saved keep their marks.
+- **The card:** a wrong pick shows the word it makes, a made-up word marked as one, or a line saying why there is none.
+  A half-right answer gets one list of the right answers, each with its word.
+- **The button** says Explain, not Why?. The More setting and the first-quiz callout follow.
+- **Full table:** a هُنَّ or أَنْتُنَّ present always opens the marfūʿ table, with a line saying the word is the same in all
+  three. The cards for Pronoun, Gender, Person and Number open the table too, stacked with the card.
+- Spec D-106 to D-113, ledger D146 to D153; Q-22 answered but for one case, Q-28 and Q-29 new. Cards:
+  `docs/max/cards/why-*.md`.
+- Tests on the merged branch: (filled in at the end)
+- **Left:** the new sentences are drafts. Tips go by the word, not by what was picked, so a Form tip may explain another
+  form. The web prototype keeps the old rule.
+
 ## 2026-12-11 — user testing, round 4: Practice, Tables, the mistakes reset and the pronoun question
 
 Built on branch `u/ut4` in three units by Sonnet agents. Not merged into main and not pushed.

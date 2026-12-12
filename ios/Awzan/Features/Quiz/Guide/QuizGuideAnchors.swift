@@ -22,7 +22,7 @@ extension View {
     ///     AxisGroup(…).quizGuideAnchor(row.axis == rows.first?.axis ? .firstParseRow : nil)
     ///
     /// Used by: the Quiz screen (Check, the sheet, the card, the typed field) and
-    /// QuizParseAnswers (the first row, the first Why? row).
+    /// QuizParseAnswers (the first row, the first row with an Explain button).
     func quizGuideAnchor(_ target: QuizGuideTarget?) -> some View {
         transformAnchorPreference(key: QuizGuideAnchors.self, value: .bounds) { anchors, bounds in
             if let target { anchors[target] = bounds }

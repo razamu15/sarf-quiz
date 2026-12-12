@@ -271,6 +271,12 @@ different owners:
 | `distinctAnswers()` · `reason` | when it retires — a fact about the **pool** |
 | `requiresDraw()` | what it demands of the **draw** |
 
+**The iOS app differs on `correctKeys()`** (owner, 2026-12-11, spec D-106). The
+prototype looks for a word's other pronouns in its own chart and in other tenses,
+not in the same tense's other moods, so `تُحَلَّيْنَ` drawn from the majzūm chart is
+only mabnī. iOS looks in every mood in the quiz, so it is marfūʿ and mabnī. Only
+nāqiṣ presents differ.
+
 `requiresDraw` is not called `requires`, and the name matters: `QUESTION_RULES`
 once carried a `requires(pool)` — the bāb question's "both tenses must be in
 scope" — which asks about the pool and decides liveness. `requiresDraw` takes a

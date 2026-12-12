@@ -54,6 +54,39 @@ struct AxisGroupTests {
         #expect(try voice(.cross).area(of: Midad.wrong) - unmarked.area(of: Midad.wrong) > 10)
     }
 
+    private func missedRow(_ label: String, width: CGFloat, size: DynamicTypeSize) throws -> RenderedView {
+        try RenderedView(AxisGroup(label, mark: .cross, level: .top, why: AnswerSheetButton("Explain") {}) {
+            Chip(ChipLabel(english: "he"), answer: .wrong, picking: .many) {}
+        }
+        .frame(width: width)
+        .environment(\.dynamicTypeSize, size))
+    }
+
+    /// The button stands beside every row's name on the narrowest phone, so a missed row is
+    /// as tall as it is with all the room it could want.
+    @Test(arguments: ["Form", "Tense", "Iʿrāb", "Voice", "Pronoun", "Subject", "Gender", "Person", "Number"])
+    func theButtonStandsBesideTheName(label: String) throws {
+        let narrow = try missedRow(label, width: 288, size: .large)
+        let wide = try missedRow(label, width: 1000, size: .large)
+        #expect(abs(narrow.size.height - wide.size.height) < 0.01)
+    }
+
+    /// At the largest text Pronoun and the button don't fit side by side, so the button goes
+    /// under the name, which keeps its one line: the row grows by the button, not by a line of
+    /// a broken word.
+    @Test(arguments: [288.0, 343.0, 361.0])
+    func atTheLargestTextTheButtonGoesUnderTheName(width: CGFloat) throws {
+        let row = try missedRow("Pronoun", width: width, size: .accessibility5)
+        let name = try RenderedView(SectionLabel("Pronoun", mark: .cross).frame(width: 1000)
+            .environment(\.dynamicTypeSize, .accessibility5))
+        let button = try RenderedView(AxisGroupWhyButton(button: AnswerSheetButton("Explain") {})
+            .environment(\.dynamicTypeSize, .accessibility5))
+        let chip = try RenderedView(Chip(ChipLabel(english: "he"), answer: .wrong, picking: .many) {}
+            .environment(\.dynamicTypeSize, .accessibility5))
+        let expected = name.size.height + button.size.height + chip.size.height + 2 * Midad.space2
+        #expect(abs(row.size.height - expected) < 1, "\(row.size) \(expected)")
+    }
+
     /// A collapsed group is one line, its label beside the chip, so it is as tall as the
     /// chip: the label's 18pt line and the 8pt under it go.
     @Test func aCollapsedGroupIsOneLine() throws {

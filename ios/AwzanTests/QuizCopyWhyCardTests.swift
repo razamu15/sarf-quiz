@@ -6,9 +6,9 @@ import Testing
 @testable import SarfQuiz
 
 struct QuizCopyWhyCardTests {
-    /// The Why? button on a missed row, and its card's heads and button.
+    /// The Explain button on a missed row, and its card's heads and button.
     @Test func theButtonAndTheHeads() {
-        #expect(QuizCopy.why == "Why?")
+        #expect(QuizCopy.why == "Explain")
         #expect(QuizCopy.whyYouPicked == "You picked")
         #expect(QuizCopy.whyItWouldBe == "It would be")
         #expect(QuizCopy.whyItIs == "It is")
