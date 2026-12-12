@@ -78,7 +78,7 @@ final class MoreModelTests {
         settings[.defaultQuizLength] = .five
         settings[.showWhatASetupAsks] = false
         let reopened = MoreModel(settings: Settings(defaults: defaults), bundle: .main)
-        #expect(reopened.settingRows(in: .study).map(\.selectedOption.label) == ["Night", "5", "Pronoun", "Off", "On", "On"])
+        #expect(reopened.settingRows(in: .study).map(\.selectedOption.label) == ["Night", "5", "Auto", "Off", "On", "On"])
     }
 
     // MARK: Choosing

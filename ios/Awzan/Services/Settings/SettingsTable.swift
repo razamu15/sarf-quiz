@@ -64,12 +64,13 @@ extension Setting where Value == QuizLengthChoice {
     }
 }
 
-extension Setting where Value == DoerQuestionStyle {
-    /// How a parse card asks the doer: one row of pronouns, or three rows of its
-    /// gender, person and number. Read when a quiz starts; a quiz going on keeps
-    /// the way it started with.
+extension Setting where Value == DoerQuestionChoice {
+    /// How a parse card asks the doer: the full pronoun, its gender, person and
+    /// number, or whichever the setup's size decides. Read when a quiz starts; a
+    /// quiz going on keeps the way it started with.
     static var doerQuestionStyle: Self {
-        Setting(id: .doerQuestionStyle, audience: .user, section: .study, initial: .pronoun, label: "Ask the doer by")
+        Setting(id: .doerQuestionStyle, audience: .user, section: .study, initial: .decidedBySetup,
+                label: "Ask the doer by")
     }
 }
 

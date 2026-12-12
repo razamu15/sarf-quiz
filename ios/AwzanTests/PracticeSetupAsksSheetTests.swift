@@ -20,8 +20,8 @@ struct PracticeSetupAsksSheetTests {
     }
 
     /// The draft counted as the Practice model counts it.
-    private func counted(_ draft: PlanDraft, doerQuestionStyle: DoerQuestionStyle = .pronoun) -> CountedSetup {
-        rig.counter.count(draft.plan(playableTypes: shipped), doerQuestionStyle: doerQuestionStyle)
+    private func counted(_ draft: PlanDraft, doerQuestionChoice: DoerQuestionChoice = .pronoun) -> CountedSetup {
+        rig.counter.count(draft.plan(playableTypes: shipped), doerQuestionChoice: doerQuestionChoice)
     }
 
     private typealias Chip = SetupAsksBlock.NotAskedChip
@@ -70,7 +70,7 @@ struct PracticeSetupAsksSheetTests {
     /// The doer asked by gender, person and number: the three are asked in its place.
     @Test func withTheSplitStyleGenderPersonAndNumberAreAsked() {
         let rows = PracticeSetupAsksSheet.rows(counted(.firstOpen(length: .fixed(10)),
-                                                         doerQuestionStyle: .genderPersonNumber), doerRowName: .pronoun)
+                                                         doerQuestionChoice: .genderPersonNumber), doerRowName: .pronoun)
         #expect(rows == .asking(
             asked: ["Form", "Tense", "Gender", "Person", "Number"],
             notAsked: [Chip(label: "Iʿrāb", detail: "muḍāriʿ always marfūʿ"),
@@ -82,7 +82,7 @@ struct PracticeSetupAsksSheetTests {
         var draft = PlanDraft.firstOpen(ticking: [.amr])
         draft.length = .fixed(10)
         guard case .asking(_, let notAsked) = PracticeSetupAsksSheet.rows(
-            counted(draft, doerQuestionStyle: .genderPersonNumber), doerRowName: .pronoun) else {
+            counted(draft, doerQuestionChoice: .genderPersonNumber), doerRowName: .pronoun) else {
             Issue.record("the amr alone gives questions")
             return
         }

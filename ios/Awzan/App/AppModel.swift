@@ -114,7 +114,7 @@ final class AppModel {
             counter: counter,
             firstCount: practiceFirstCount,
             playableTypes: { Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation) },
-            doerQuestionStyle: { Self.doerQuestionStyle(settings: settings, drilling: nil) },
+            doerQuestionChoice: { Self.doerQuestionChoice(settings: settings) },
             recount: counter.recount)
     }
 

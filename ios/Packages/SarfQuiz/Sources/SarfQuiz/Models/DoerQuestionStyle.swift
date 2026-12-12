@@ -10,11 +10,12 @@
 /// Every reading the spelling admits is right either way: تَنْصُرُ is she and you
 /// (m), so it takes both genders, the 2nd and 3rd persons, and the singular.
 ///
-/// The raw values are saved in the app's settings.
+/// The student's setting is a `DoerQuestionChoice`, which resolves to one of these
+/// for each pool; no card sees the choice itself.
 ///
 /// Used by: relevance (which parse rows a pool asks), the quiz run (holds its
 /// session's), the run starter, the quiz cover (a replay asks as its run did),
-/// the app's setting.
+/// the counter (a count holds the one its choice resolved to).
 public enum DoerQuestionStyle: String, CaseIterable, Codable, Sendable {
     case pronoun
     case genderPersonNumber
