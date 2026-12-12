@@ -17,7 +17,10 @@
 .inside-grid, .inside-groups { display: grid; gap: 3px; }
 .inside-groups { align-items: end; }
 .inside-groups > div { min-width: 0; }
+/* A name over several columns has a line as wide as they are. */
+.inside-groups > div > .box-name:has(+ :is(.inside-groups, .inside-grid)) { margin-bottom: 4px; border-bottom: 1px solid var(--line-strong); }
 .inside-grid .axis { align-self: end; font-size: 11px; }
+.hint { margin-top: 6px; color: var(--ink-muted); font-size: 12px; line-height: 16px; }
 .deeper { margin: 10px 0 4px; color: var(--ink-muted); }
 
 .box {
@@ -38,7 +41,7 @@ button.box[aria-pressed=true] { box-shadow: 0 0 0 2px var(--raised), 0 0 0 4px v
 
 .words { min-height: 210px; }
 .words table { width: 100%; border-collapse: collapse; }
-.words th { padding: 0 12px 4px 0; text-align: left; font-weight: 600; color: var(--ink-muted); }
+.words th { white-space: nowrap; padding: 0 12px 4px 0; text-align: left; font-weight: 600; color: var(--ink-muted); }
 .words th .ar { font-size: 20px; }
 .words td { padding: 0 20px 0 0; border-top: 1px solid var(--line); }
 .words td .ar { font-size: 29px; line-height: 50px; }

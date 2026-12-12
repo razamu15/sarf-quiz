@@ -42,7 +42,8 @@ function plan() {
   const others = tip ? otherPlaces(tip.id) : [];
   const changes = tip ? changedSentences(tip.english, words.english) : [];
   const alike = tip && changes.length ? tipsWithSameSentence(store.book, tip.id, changes) : [];
-  return { tip, words, others, changes, alike, onlyHere: !tip || (others.length > 0 && store.choices.onlyHere === true) };
+  const several = store.alsoPicked.length > 0;
+  return { tip, words, others, changes, alike, several, onlyHere: !tip || (store.choices.onlyHere ?? several) };
 }
 
 /** Used by: the Save button and Command-Return. */
@@ -77,13 +78,13 @@ const uncheck = async (tip) => {
   if (await commit({ checked: rest }, 'No longer checked')) redraw();
 };
 
-/** "in 12 other places, and for 1 more kind of word here". A square counts once, however many kinds of word it holds. */
+/** "in 12 other places and for 1 more kind of word here". A square counts once, however many kinds of word it holds. */
 function countOf(places) {
   const isHere = ({ path, ...square }) => JSON.stringify({ ...square, path: [] }) === JSON.stringify({ ...store.place, path: [] });
   const here = places.filter(isHere).length;
   const elsewhere = new Set(places.filter((place) => !isHere(place)).map(({ path, ...square }) => JSON.stringify(square))).size;
   return [elsewhere && `in ${elsewhere} other ${elsewhere === 1 ? 'place' : 'places'}`,
-    here && `for ${here} more ${here === 1 ? 'kind' : 'kinds'} of word here`].filter(Boolean).join(', and ');
+    here && `for ${here} more ${here === 1 ? 'kind' : 'kinds'} of word here`].filter(Boolean).join(' and ');
 }
 
 /** A line that opens into the list it counts. */
@@ -93,12 +94,9 @@ function opening(name, text, list) {
     open && list()];
 }
 
-function choose(name, value, text) {
-  const chosen = (store.choices[name] ?? false) === value;
-  return h('label.choice', null, h('input', {
-    type: 'radio', name, checked: chosen, onchange: () => { store.choices[name] = value; $('.foot').replaceWith(drawFoot()); },
-  }), h('span', null, text));
-}
+const chooseScope = (onlyHere, checked, text) => h('label.choice', null, h('input', {
+  type: 'radio', name: 'scope', checked, onchange: () => { store.choices.onlyHere = onlyHere; $('.foot').replaceWith(drawFoot()); },
+}), h('span', null, text));
 
 /** Used by: panel.js, and every keystroke in the fields. */
 export function drawFoot() {
@@ -111,12 +109,12 @@ export function drawFoot() {
         : h('button.main', { onclick: checkAndGoOn }, 'Checked, next', h('kbd', null, '↵')),
       usedIn[0]), usedIn[1]);
   }
-  const { others, changes, alike, onlyHere } = plan();
+  const { others, alike, several, onlyHere } = plan();
   return h('div.foot', null,
-    tip && others.length > 0 && h('div.choices', null,
-      choose('onlyHere', false, `Change it here, and ${countOf(others)}`),
-      choose('onlyHere', true, changesMirror() ? 'Change only this one and its opposite' : 'Change only this one'),
-      opening('places', 'Show the other places', () => drawPlaces(others))),
+    tip && (others.length > 0 || several) && h('div.choices', null,
+      chooseScope(false, !onlyHere, 'Change it everywhere it is used'),
+      chooseScope(true, onlyHere, several ? `Change only the ${store.alsoPicked.length + 1} picked` : 'Change only this one'),
+      others.length > 0 && opening('places', `Also used ${countOf(others)}`, () => drawPlaces(others))),
     onlyHere && drawMirrorChoice(),
     alike.length > 0 && h('div.choices', null, h('label.choice', null,
       h('input', { type: 'checkbox', checked: store.choices.alike === true, onchange: ({ target }) => { store.choices.alike = target.checked; } }),

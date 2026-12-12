@@ -19,6 +19,13 @@ function drawTab(tab, name) {
   }, name, h('small', null, `${checked}/${tips}`));
 }
 
+/** What was just done leaves by itself. Undo still works after that, from the keyboard. */
+let leaving;
+function letNoticeLeave(notice) {
+  clearTimeout(leaving);
+  if (notice && !notice.problems) leaving = setTimeout(() => { store.notice = null; $('#notice').replaceChildren(); }, 10_000);
+}
+
 function drawNotice() {
   const { notice } = store;
   if (!notice) return [];
@@ -39,6 +46,7 @@ function draw() {
   $('#panel').replaceChildren(...drawPanel());
   $('#panel').classList.toggle('editing', store.draft !== null);
   $('#notice').replaceChildren(...drawNotice());
+  letNoticeLeave(store.notice);
   if (focused) $(focused.matches('.box') ? '.box[aria-pressed=true]' : '[aria-pressed=true]:is(.square, .table-line)')?.focus({ preventScroll: true });
 }
 

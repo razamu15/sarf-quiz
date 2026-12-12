@@ -16,6 +16,8 @@ export const store = {
   draft: null,
   /** The choices made in the panel since this box was opened. */
   choices: {},
+  /** Paths of the boxes picked as well as the open one, with Shift. */
+  alsoPicked: [],
   /** Books to go back to, the newest last: { files, label }. */
   undo: [],
   /** The line at the foot of the page: { text } or { problems, reload }. */
@@ -110,7 +112,7 @@ export function go(place) {
   }
   const square = squareAt(store.book, place) === undefined ? firstPlace(place.matrix ?? 'pronoun') : place;
   store.place = { ...square, path: openBoxOf(square, square.path) };
-  store.choices = {};
+  Object.assign(store, { choices: {}, alsoPicked: [] });
   if (store.notice?.problems) store.notice = null;
   history.replaceState(null, '', `#${encodeURIComponent(JSON.stringify(store.place))}`);
   redraw();

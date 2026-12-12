@@ -1,24 +1,30 @@
 // The open square's inside, drawn large, with what each box is named along its edges.
 
 import { valuesOfSplit } from '../shared/axes.js';
-import { boxesUnder, isSplit, isTip, isUnreached } from '../shared/places.js';
+import { boxesUnder, isSplit, isTip, isUnreached, sameCell } from '../shared/places.js';
 import { h } from './dom.js';
 import { AXES, kindName, valueName } from './labels.js';
 import { mini, stateOf } from './mini.js';
-import { go, isChecked, store } from './store.js';
+import { go, isChecked, redraw, store } from './store.js';
 
 const reached = (cell) => cell !== undefined && boxesUnder(cell).some(([, box]) => !isUnreached(box));
 const onPath = (path) => path.every((value, i) => store.place.path[i] === value);
+
+/** Adds a box to the ones a change is made at, or takes it away again. */
+function pickAsWell(path, also) {
+  store.alsoPicked = also ? store.alsoPicked.filter((picked) => !sameCell(picked, path)) : [...store.alsoPicked, path];
+  redraw();
+}
 
 /** One box to choose. One that is split again shows its own inside, small. */
 function boxOf(cell, path, style) {
   if (cell === undefined) return h('span.box.none', { style });
   if (!reached(cell)) return h('span.box.unreached', { style, title: 'No word lands here' });
-  const open = onPath(path);
+  const open = onPath(path), also = store.alsoPicked.some((picked) => sameCell(picked, path));
   const looks = isSplit(cell) ? 'split' : stateOf(cell);
   return h(`button.box.${looks}`, {
-    style, 'aria-pressed': String(open),
-    onclick: ({ target }) => go({ ...store.place, path: JSON.parse(target.closest('[data-path]')?.dataset.path ?? JSON.stringify(path)) }),
+    style, 'aria-pressed': String(open || also),
+    onclick: ({ target, shiftKey }) => (shiftKey && !open && !isSplit(cell) && !store.draft) ? pickAsWell(path, also) : go({ ...store.place, path: JSON.parse(target.closest('[data-path]')?.dataset.path ?? JSON.stringify(path)) }),
   }, isSplit(cell) ? mini(cell, path) : isTip(cell) && isChecked(cell) ? '✓' : stateOf(cell) === 'missing' ? '+' : null);
 }
 
@@ -70,7 +76,10 @@ function drawUnder(cell, path) {
  * Used by: panel.js.
  */
 export function drawInside(cell) {
-  if (isSplit(cell)) return h('div.inside', null, drawUnder(cell, []));
+  if (isSplit(cell)) {
+    const several = boxesUnder(cell).filter(([, box]) => !isUnreached(box)).length > 2;
+    return h('div.inside', null, drawUnder(cell, []), several && h('p.hint', null, 'Shift-click to pick more than one'));
+  }
   return h('div.inside', null, h(`span.box.whole.${stateOf(cell)}`, null, isUnreached(cell) ? 'No word lands here' : 'every word'));
 }
 

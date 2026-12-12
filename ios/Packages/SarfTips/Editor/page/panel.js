@@ -6,7 +6,7 @@ import { factsAt, isSplit, isTip, isUnreached, mirrorOf, squareAt, tableOf } fro
 import { h } from './dom.js';
 import { drawInside } from './inside.js';
 import { AXES, kindName, mistake } from './labels.js';
-import { drawMirrorChoice, placesToChange, stepsTo } from './open-box.js';
+import { drawMirrorChoice, placesToChange, splitToJoin, stepsTo } from './open-box.js';
 import { drawPicker } from './picker.js';
 import { commit, currentCell, go, redraw, store } from './store.js';
 import { drawFields, drawFoot } from './tip-form.js';
@@ -35,11 +35,8 @@ function drawTools() {
       isTip(cell) && h('button.quiet', { onclick: () => change(removeTip(book, placesToChange()), 'Tip taken out') }, 'Leave with no tip'),
       axes.length > 0 && h('button.quiet', { 'aria-expanded': String(!!choices.splitting), onclick: toggle('splitting') }, 'Split'),
       wholes.map((depth) => h('button.quiet', {
-        onclick: () => {
-          const whole = { ...place, path: place.path.slice(0, depth) };
-          change(join(book, placesToChange(whole), cell), 'Now one tip');
-        },
-      }, 'Use this tip for ', depth === 0 ? 'every word here' : ['all of ', kindName(steps.slice(0, depth))]))),
+        onclick: () => change(join(book, splitToJoin(depth), cell), 'Now one tip'),
+      }, 'Use this tip for ', depth === 0 ? 'every word here' : ['all ', kindName(steps.slice(0, depth)), ' words']))),
     choices.splitting && h('div.tool-row.split-by', null, h('span', null, 'Split by'), axes.map((axis) => h('button.quiet', {
       onclick: () => change(split(book, placesToChange(), axis, hasWords), `Split by ${AXES[axis]}`),
     }, AXES[axis]))),
@@ -56,7 +53,7 @@ export function drawPanel() {
       opposite && h('button.quiet', { title: 'Open the opposite mistake', 'aria-label': 'Open the opposite mistake', onclick: () => go({ ...opposite, path: place.path }) }, '⇄')),
     drawInside(square),
     isUnreached(cell) || isSplit(cell) ? null : h('div.work', null, drawWords(), h('div.tip-side', null, choices.picking
-      ? drawPicker((tip) => change(useTip(store.book, placesToChange(), tip.id), 'Tip swapped'), toggle('picking'))
+      ? drawPicker((tip) => change(useTip(store.book, placesToChange(), tip.id), 'Tip put here'), toggle('picking'))
       : [drawFields(), drawFoot(), drawTools()])),
   ].filter(Boolean);
 }

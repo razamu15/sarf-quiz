@@ -21,11 +21,20 @@ export function changesMirror(place = store.place) {
   return mirror !== null && (store.choices.mirror ?? sameCell(cellAt(store.book, mirror), cellAt(store.book, place)));
 }
 
-/** The places a change to this one is made at: itself, and the opposite mistake when that is on. */
-export const placesToChange = (place = store.place) =>
-  (changesMirror(place) ? [place, mirrorOf(store.book, place)] : [place]);
+/** The places a change is made at: the boxes picked, and their opposite mistakes when that is on. */
+export function placesToChange() {
+  const { place, book, alsoPicked } = store;
+  const picked = [place, ...alsoPicked.map((path) => ({ ...place, path }))];
+  return changesMirror() ? [...picked, ...picked.map((one) => mirrorOf(book, one)).filter(Boolean)] : picked;
+}
 
-/** "Also change the opposite: it was هُنَّ, they picked هُمْ". Used by: the tools below, and the foot of the tip. */
+/** The whole split a box is in, and the same split of the opposite mistake when that is on. Used by: the tools, to join it. */
+export function splitToJoin(depth) {
+  const whole = { ...store.place, path: store.place.path.slice(0, depth) };
+  return changesMirror(whole) ? [whole, mirrorOf(store.book, whole)] : [whole];
+}
+
+/** "Also when it was هُنَّ and they picked هُمْ", to turn on or off. Used by: the tools below, and the foot of the tip. */
 export function drawMirrorChoice() {
   const mirror = mirrorOf(store.book, store.place);
   if (!mirror) return null;

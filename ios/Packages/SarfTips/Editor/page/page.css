@@ -22,7 +22,7 @@ ul { list-style: none; }
 
 .ar { font-family: var(--font-arabic); font-size: 1.4em; line-height: 1; letter-spacing: normal; unicode-bidi: isolate; white-space: nowrap; }
 .pronoun { white-space: nowrap; }
-.pronoun + .pronoun { margin-left: .35em; }
+.line-name .pronoun + .pronoun { margin-left: .35em; }
 .pronoun small { margin-left: 3px; font-size: 10px; color: var(--ink-muted); }
 kbd { margin-left: 8px; font: 12px/1 var(--font-sans); opacity: .6; }
 
