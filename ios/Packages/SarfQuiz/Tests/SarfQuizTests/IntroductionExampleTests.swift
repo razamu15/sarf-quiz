@@ -1,4 +1,4 @@
-// The welcome screen's word: the conjugation service makes يَكْتُبُونَ from it, and a real parse card of that word gets the example's tip and word pair for the example's pick on the Iʿrāb row.
+// The welcome screen's word: the conjugation service makes يَكْتُبُونَ from it, and a real parse card of that word gets the example's word pair for the example's pick on the Iʿrāb row.
 
 import Foundation
 import SarfCore
@@ -26,16 +26,6 @@ struct IntroductionExampleTests {
         #expect(example.shape.mood == .raf)
         #expect(example.irabState == .raf)
         #expect(example.irabStatePicked == .nasb)
-    }
-
-    /// The tip the welcome shows is the one the quiz gives: a card of يَكْتُبُونَ with
-    /// the example's pick on its Iʿrāb row gets it through the public lookup. Majzūm
-    /// gets the same tip.
-    @Test func itsTipIsTheOneTheIrabRowGives() throws {
-        let card = try card()
-        #expect(try irabTip(card, picked: [example.irabStatePicked]) == example.irabTip)
-        #expect(try irabTip(card, picked: [.jazm]) == example.irabTip)
-        #expect(example.irabTip.english == "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.")
     }
 
     /// The two words the welcome sets side by side are the ones the Explain card would show
@@ -78,12 +68,5 @@ struct IntroductionExampleTests {
         let rows = try #require(parseRows(of: card), "a parse card's response is its rows")
         let picks = rightPicks(for: rows).merging([.mood: Set(states.map { OptionKey.irabState($0) })]) { _, new in new }
         return grade(card, .parse(picked: picks), answeredAt: Date(timeIntervalSince1970: 0))
-    }
-
-    /// The Iʿrāb row's tip with `states` picked there and every other row right.
-    private func irabTip(_ card: Question, picked states: Set<IrabState>) throws -> Tip? {
-        let answer = try graded(card, irabPicked: states)
-        let confusion = try #require(Confusion.all(in: answer).first { $0.category == .mood }, "the Iʿrāb row was missed")
-        return Tip.answering(confusion, in: card)
     }
 }

@@ -93,14 +93,6 @@
       }
     },
     {
-      "id": "voiceNothingPicked",
-      "row": "voice",
-      "when": "Nothing was picked.",
-      "cell": {
-        "noTip": "notWritten"
-      }
-    },
-    {
       "id": "tenseMadiAndAmrAlike",
       "row": "tense",
       "when": "The word is a past and a command alike, and present was picked.",
@@ -882,6 +874,12 @@
       }
     },
     {
+      "id": "personTwoTenses",
+      "row": "person",
+      "when": "The word is also a word in another tense.",
+      "cell": "doer-two-tenses"
+    },
+    {
       "id": "personItWas.first",
       "row": "person",
       "when": "It was first.",
@@ -923,6 +921,18 @@
           }
         }
       }
+    },
+    {
+      "id": "numberTwoTenses",
+      "row": "number",
+      "when": "The word is also a word in another tense.",
+      "cell": "doer-two-tenses"
+    },
+    {
+      "id": "numberSingularAndPluralAlike",
+      "row": "number",
+      "when": "The word is singular for one pronoun and plural for another.",
+      "cell": "number-anti-antunna-both"
     },
     {
       "id": "numberItWas.dual",
@@ -5114,14 +5124,6 @@
       "row": "fromMeaning",
       "when": "Past and present were mixed up.",
       "cell": "from-meaning-past-or-present"
-    },
-    {
-      "id": "fromMeaningOtherDifference",
-      "row": "fromMeaning",
-      "when": "The word picked differs in something else.",
-      "cell": {
-        "noTip": "notWritten"
-      }
     }
   ]
 }
