@@ -21,7 +21,10 @@ Built on branch `u/why-card` by Opus agents in six units: `why-words`, `why-read
   three. The cards for Pronoun, Gender, Person and Number open the table too, stacked with the card.
 - Spec D-106 to D-113, ledger D146 to D153; Q-22 answered but for one case, Q-28 and Q-29 new. Cards:
   `docs/max/cards/why-*.md`.
-- Tests on the merged branch: (filled in at the end)
+- Tests on the merged branch, all passing: app 1,511, SarfQuiz 1,095, SarfCore 498. A missed card was played through in
+  the simulator.
+- **To confirm:** the answer sheet for تُسَامِي still lists only the pronouns of the chart it names (D-99), though the card
+  now counts أَنْتِ too; whether خوف gets its English verb parts, so خِفْتَ can show its two meanings.
 - **Left:** the new sentences are drafts. Tips go by the word, not by what was picked, so a Form tip may explain another
   form. The web prototype keeps the old rule.
 
