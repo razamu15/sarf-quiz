@@ -2,6 +2,7 @@
 
 import SarfCore
 import SarfQuiz
+import SarfTips
 
 extension QuizModel {
     /// The sheet that docks at the bottom once the question on screen is

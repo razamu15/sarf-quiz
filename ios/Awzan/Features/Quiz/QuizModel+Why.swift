@@ -2,6 +2,7 @@
 
 import SarfCore
 import SarfQuiz
+import SarfTips
 
 extension QuizModel {
     // CHOICE: the services are handed in by the screen, as the Full table peek's model

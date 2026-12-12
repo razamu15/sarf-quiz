@@ -7,17 +7,19 @@ import Testing
 
 @Suite("The tip book on every real word")
 struct TipWalkTests {
-    /// Each mistake reaches a cell, and a cell that says no word lands there gets
-    /// none. A lookup asking for a cell the book lacks stops this test.
-    @Test(arguments: [BundledLexicon.engineReferenceSet, .importedLexicon])
-    func noWordLandsWhereTheBookSaysNoneDoes(_ lexicon: BundledLexicon) throws {
+    /// Each mistake reaches a box, and never one that says no word lands there. A
+    /// lookup asking for a cell the book lacks stops this test.
+    @Test func noWordLandsWhereTheBookSaysNoneDoes() throws {
         var landings = 0
         var wrong: [String] = []
-        try RealMistakes(in: lexicon) { confusion, question in
+        let mistakes = try RealMistakes { confusion, question in
             landings += 1
             let box = TipBook.bundled.cell(for: TipMistake(confusion, in: question)).box(for: question.wordSpec)
             if box == nil || box == .noTip(.noWords) { wrong.append("\(question.wordSpec), \(confusion)") }
-        }.walk()
+        }
+        for lexicon in [BundledLexicon.engineReferenceSet, .importedLexicon] {
+            mistakes.walk(try LexiconService.load(lexicon))
+        }
         #expect(landings > 100_000)
         #expect(wrong.isEmpty, "\(wrong.count) mistakes land where no word should, such as \(wrong.prefix(3))")
     }

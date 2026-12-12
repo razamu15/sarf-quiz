@@ -4,6 +4,7 @@ import SarfCore
 import Testing
 @testable import Awzan
 @testable import SarfQuiz
+@testable import SarfTips
 
 @Suite("The Quiz model's Explain cards") @MainActor
 struct QuizModelWhyTests {
@@ -56,7 +57,7 @@ struct QuizModelWhyTests {
                 rightHead: "It is", right: [ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف")],
                 words: WhyCardWords(picked: .made(WhyCardWord(particle: nil, word: "تُنْصَرُ", differingLetters: [0, 2])),
                                     right: WhyCardWord(particle: nil, word: "تَنْصُرُ", differingLetters: [0, 2]))),
-            tip: QuizCopy.tipLine(.voicePrefixDamma), fullTable: nil))
+            tip: QuizCopy.tipLine(.named("voice-prefix-damma")), fullTable: nil))
         #expect(Array(explanations(of: model).keys) == [.voice])
     }
 
@@ -85,7 +86,7 @@ struct QuizModelWhyTests {
                 WhyCardRightAnswer(name: "you (m)", isPicked: false, status: "you missed this", pronoun: "أَنْتَ",
                                    particle: nil, word: "تَنْصُرُ", meaning: nil),
             ]),
-            tip: QuizCopy.tipLine(.doerSameHiyaAnta), fullTable: model.answerSheet?.fullTable))
+            tip: QuizCopy.tipLine(.named("doer-same-hiya-anta")), fullTable: model.answerSheet?.fullTable))
         // The doer's card opens the table the sheet opens; the other four rows have no button.
         #expect(cards[.doer]?.fullTable != nil)
         #expect([ParseAxis.form, .tense, .mood, .voice].allSatisfy { cards[$0]?.fullTable == nil })

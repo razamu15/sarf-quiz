@@ -136,7 +136,7 @@ Part { axis, given: [string], expected: [string], correct: boolean }
 already enforces. A `Part` has the same `{given, expected, correct, axis}` shape
 an `Answer` does, so Results and history read either the same way. The
 prototype has no recognition tips; they live in the Swift package
-(`ios/Packages/SarfQuiz/Sources/SarfQuiz/Tips/`).
+(`ios/Packages/SarfTips/`).
 
 **Two denominators, and they are both right** (D-77): the session score counts
 **cards** — four right rows and one wrong is a wrong card — while history counts
