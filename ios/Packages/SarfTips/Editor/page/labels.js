@@ -69,9 +69,9 @@ export function headWord(headWords, { matrix, tense }, line) {
 
 /** A matrix line's name inside a sentence: هِيَ or أَنْتَ, Form II, majhūl, past, marfūʿ. */
 export function lineName(matrix, line) {
-  if (line === NO_SINGLE_PICK) return ['nothing, or several'];
+  if (line === NO_SINGLE_PICK) return ['none or several'];
   if (matrix === 'pronoun') return eitherOf(line);
-  if (matrix === 'form') return [`Form ${line}`];
+  if (matrix === 'form') return [`Form\u00a0${line}`];
   if (matrix === 'voice') return [VOICES[line]];
   return [matrix === 'tense' ? TENSES[line].toLowerCase() : IRAB[line]];
 }

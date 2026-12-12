@@ -20,7 +20,9 @@ function typed() {
   $('.foot').replaceWith(drawFoot());
 }
 
+/** Makes the sentence's field as tall as its text, where the browser can't do it from the style sheet. Used by: typing; main.js. */
 export function fitToText(area) {
+  if (!area || CSS.supports('field-sizing', 'content')) return;
   area.style.height = 'auto';
   area.style.height = `${area.scrollHeight}px`;
 }

@@ -1,7 +1,7 @@
 // The panel beside the matrix: the mistake, the kind of word, real words, the tip, and what can be done with it.
 
 import { axesStillOpen } from '../shared/axes.js';
-import { join, removeTip, split, useTip } from '../shared/book.js';
+import { join, removeTip, split, tipsOf, useTip } from '../shared/book.js';
 import { factsAt, isSplit, isTip, isUnreached, mirrorOf, squareAt, tableOf } from '../shared/places.js';
 import { h } from './dom.js';
 import { drawInside } from './inside.js';
@@ -17,8 +17,11 @@ const hasWords = (axis, value, facts) => {
   return !kinds[0] || kinds.some((values) => values.includes(value));
 };
 
+/** Saves a change to which tip a box has. A tip left with no box goes from the book, and the notice says so. */
 async function change(book, label) {
-  if (await commit({ book }, label)) go(store.place);
+  const gone = tipsOf(store.book).length - tipsOf(book).length;
+  const note = gone > 0 ? `. ${gone === 1 ? '1 tip' : `${gone} tips`} nothing else used went with it` : '';
+  if (await commit({ book }, label + note)) go(store.place);
 }
 
 const toggle = (name) => () => { store.choices = { mirror: store.choices.mirror, [name]: !store.choices[name] }; redraw(); };

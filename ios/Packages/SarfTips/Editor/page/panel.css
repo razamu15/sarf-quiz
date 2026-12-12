@@ -8,7 +8,7 @@
 .mistake h1 { font: 500 21px/36px var(--font-serif); }
 .mistake .quiet { font-size: 16px; }
 
-.box-name { display: block; min-width: 0; padding-bottom: 3px; color: var(--ink-muted); font-size: 11.5px; line-height: 14px; text-align: center; overflow-wrap: normal; }
+.box-name { display: block; min-width: 0; padding-bottom: 3px; color: var(--ink-muted); font-size: clamp(9.5px, .8vw, 11.5px); line-height: 14px; text-align: center; white-space: nowrap; }
 .box-name .ar { display: block; font-size: 16px; line-height: 18px; }
 .box-name.side { padding: 0 8px 0 0; text-align: right; align-self: center; white-space: nowrap; }
 .box-name.side .ar { display: inline; margin-left: 4px; line-height: 1; }
@@ -30,7 +30,7 @@
 .inside-groups .box { height: 40px; }
 .box.unchecked { background: color-mix(in srgb, var(--line-strong) 34%, var(--raised)); }
 .box.checked { background: color-mix(in srgb, var(--correct) 30%, var(--raised)); }
-.box.missing { border: 1.5px dashed var(--sign); background: none; color: var(--sign); font-size: 16px; }
+.box.missing { border: 1px dashed var(--sign); background: color-mix(in srgb, var(--sign) 8%, transparent); color: var(--sign); font-size: 16px; }
 .box.open-tip { background: var(--select); color: var(--on-select); }
 .box.split { align-items: stretch; background: none; padding: 0; }
 .box.unreached { background: var(--hatch); }
@@ -54,7 +54,7 @@ button.box[aria-pressed=true] { box-shadow: 0 0 0 2px var(--raised), 0 0 0 4px v
 .tip:focus-within { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
 .tip.unwritten { border-style: dashed; border-color: var(--sign); }
 .tip textarea, .tip input { display: block; width: 100%; padding: 0; border: 0; background: none; outline: none; }
-.tip textarea { resize: none; overflow: hidden; font: 16px/34px "Arabic in text", var(--font-sans); }
+.tip textarea { field-sizing: content; resize: none; overflow: hidden; font: 16px/34px "Arabic in text", var(--font-sans); }
 .tip input { margin-top: 4px; font: 30px/56px var(--font-arabic); height: 56px; }
 .tip ::placeholder { color: var(--ink-faint); }
 .tip-id { position: absolute; left: 16px; bottom: 6px; color: var(--ink-muted); font-size: 11px; line-height: 14px; user-select: all; }
@@ -75,3 +75,10 @@ button.box[aria-pressed=true] { box-shadow: 0 0 0 2px var(--raised), 0 0 0 4px v
 .split-by span { color: var(--ink-muted); }
 .picker-top { display: flex; gap: 8px; margin-bottom: 8px; }
 .picker .tip-list { max-height: 420px; overflow-y: auto; }
+
+/* A short window: closer together, so the tip and its button stay in view. */
+@media (max-height: 860px) {
+  #panel { padding-top: 12px; }
+  #panel > * + *, .tip-side > * + * { margin-top: 12px; }
+  .inside-grid .box { min-height: 20px; }
+}

@@ -8,7 +8,7 @@ import { drawPanel } from './panel.js';
 import { setUpSearch } from './picker.js';
 import { firstPlace, go, load, nextUnchecked, onChange, progressOf, reload, reloadIfChanged, store, tabOf, undo } from './store.js';
 import { drawTables, drawTablesBar, moveTableBy } from './tables.js';
-import { cancel, checkAndGoOn, save } from './tip-form.js';
+import { cancel, checkAndGoOn, fitToText, save } from './tip-form.js';
 
 /** A matrix's name, with how much of it is checked as a number and as the line under it. */
 function drawTab(tab, name) {
@@ -74,6 +74,7 @@ document.addEventListener('keydown', (event) => {
 
 window.addEventListener('beforeunload', (event) => { if (store.draft) event.preventDefault(); });
 window.addEventListener('focus', reloadIfChanged);
+window.addEventListener('resize', () => fitToText($('#sentence')));
 
 /** The place in the address, so a reload opens what was open. */
 function placeInAddress() {
@@ -84,3 +85,5 @@ await load();
 onChange(draw);
 setUpSearch($('#search'));
 go(placeInAddress() ?? firstPlace('pronoun'));
+// The sentence wraps differently once its fonts are in.
+document.fonts.ready.then(() => fitToText($('#sentence')));

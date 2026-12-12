@@ -25,6 +25,8 @@
 .head.top { flex-direction: column; justify-content: end; padding: 2px 0 4px; }
 .head.top .line-name { display: flex; flex-direction: column; align-items: center; }
 .head.top .pronoun + .pronoun { margin-left: 0; }
+.head.top .pronoun { white-space: normal; text-align: center; }
+.head.top .pronoun small { display: inline-block; line-height: 12px; }
 .head.side { justify-content: end; padding: 0 10px 0 4px; }
 .head.top.apart .line-name { font-size: 11px; line-height: 14px; color: var(--ink-muted); text-align: center; }
 .head.on { background: var(--select-soft); }
@@ -57,7 +59,8 @@
 .piece.tone-1 { --depth: 60%; }
 .piece.tone-2 { --depth: 46%; }
 .piece.tone-3 { --depth: 76%; }
-.piece.missing { background: none; border: 1.5px dashed var(--sign); }
+/* A faint fill as well as the dashes, so a thin piece still reads as missing. */
+.piece.missing { background: color-mix(in srgb, var(--sign) 14%, transparent); border: 1px dashed var(--sign); }
 .piece.open-tip { background: var(--select); }
 
 .key { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--ink-muted); font-size: 12.5px; }
