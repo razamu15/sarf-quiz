@@ -48,7 +48,8 @@ extension QuizModel {
             }
             explanations[judgement.axis] = RowExplanation(
                 axis: judgement.axis, rowName: judgement.axis.label(doerRowName: doerRowName),
-                contents: contents, tip: tip)
+                contents: contents, tip: tip,
+                fullTable: judgement.axis.asksAboutThePronoun ? Self.fullTableChart(of: answer.question) : nil)
         }
         return explanations
     }

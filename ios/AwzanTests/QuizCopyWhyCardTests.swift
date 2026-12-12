@@ -13,6 +13,8 @@ struct QuizCopyWhyCardTests {
         #expect(QuizCopy.whyItWouldBe == "It would be")
         #expect(QuizCopy.whyItIs == "It is")
         #expect(QuizCopy.gotIt == "Got it")
+        #expect(QuizCopy.seeTheFullTable == "See the full table")
+        #expect(QuizCopy.backToTheMistake == "Back to the mistake")
     }
 
     /// Only a made-up word is headed It would be.

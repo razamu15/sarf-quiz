@@ -240,6 +240,9 @@ extension QuizModel {
         let contents: WhyCardContents
         /// The row's tip; nil when its cell names none.
         let tip: TipLine?
+        /// The chart the card's See the full table opens, the answer sheet's own; nil for a
+        /// row the table doesn't answer, which has no such button.
+        let fullTable: FullTableChart?
     }
 
     // CHOICE: the chart is named here and its words are not: they need the lexicon
@@ -250,7 +253,7 @@ extension QuizModel {
     ///     تَنْصُرُ on a parse card   نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined she, you (m)
     ///     هُنَّ يَنْصُرْنَ, manṣūb     نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined they (f)
     ///
-    /// Used by: AnswerSheetContent.fullTable; QuizPeekModel, which the Quiz screen
+    /// Used by: AnswerSheetContent.fullTable and RowExplanation.fullTable; QuizPeekModel, which the Quiz screen
     /// makes from it when Full table is tapped; ResultsModel.Miss.chart, which the
     /// Results screen opens the peek on from See the table; ResultsMissTests.
     struct FullTableChart: Hashable {
