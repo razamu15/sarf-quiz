@@ -43,7 +43,7 @@ One for each row of the card: `matrix-pronoun`, `matrix-form`, `matrix-voice`, `
 
 | Matrix | Lines | Grids | Inside |
 |---|---|---|---|
-| pronoun | pronoun slots. Those always written the same share a line: `3fs+2ms` | one per tense | ordinary or nāqiṣ |
+| pronoun | pronoun slots. Those always written the same share a line: `3fs+2ms` | one per tense | ordinary or nāqiṣ, then verb type, form, voice or mood where a letter drops or a shadda separates |
 | form | the ten forms | one per tense | verb type by voice |
 | voice | maʿrūf, majhūl | past, present | form by verb type |
 | tense | past, present, command | one, `"tense": null` | form |
