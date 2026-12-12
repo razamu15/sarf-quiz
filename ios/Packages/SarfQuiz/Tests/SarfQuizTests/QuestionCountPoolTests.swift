@@ -59,10 +59,14 @@ struct QuestionCountPoolTests {
         let cellsAllAlike = PoolContents.chartCells(ChartCellSummary(
             count: 5, forms: [.i], tenses: [.mudari], moods: [.raf], voices: [.malum], pronounSlots: [.p3ms]))
         #expect(QuestionCount(of: try handMadePool(.identify, holding: cellsAllAlike)) == .words(0))
+    }
 
+    /// Nouns of one kind in one form are still asked one way: picking the ism fāʿil
+    /// out of other words.
+    @Test func nounsOfOneKindAndFormCountOnce() throws {
         let nounsAllAlike = PoolContents.derivedNouns(DerivedNounSummary(
             count: 3, derivedNounTypes: [.ismFail], forms: [.i]))
-        #expect(QuestionCount(of: try handMadePool(.derived, holding: nounsAllAlike)) == .questions(0))
+        #expect(QuestionCount(of: try handMadePool(.derived, holding: nounsAllAlike)) == .questions(3))
     }
 
     /// A plan with no words counts zero, in its own unit. Form IX conjugates
