@@ -7,8 +7,8 @@ extension QuizModel {
     // CHOICE: the services are handed in by the screen, as the Full table peek's model
     // is, since the model keeps the run and nothing else.
     /// The Why? card of each missed row of the checked parse card that has something to
-    /// say: a tip, or a word the one wrong pick would have made. Empty before Check, on a
-    /// right card, and on any other kind of question.
+    /// say: a tip, the word the one wrong pick would have made, or why it makes none. Empty
+    /// before Check, on a right card, and on any other kind of question.
     ///
     ///     يُكْتَبُ, maʿrūf picked   [voice: Voice · maʿrūf · majhūl · يَكْتُبُ beside يُكْتَبُ · the prefix tip]
     ///
@@ -29,14 +29,13 @@ extension QuizModel {
                 preconditionFailure("the answer judges a \(judgement.axis) row its card does not ask")
             }
             let tip = tips.first { $0.category == JudgementCategory(judgement.axis) }.map { QuizCopy.tipLine($0.tip) }
-            let words = answer.pickedWordPair(in: judgement.axis, root: root, conjugation: conjugation)
-                .map(WhyCardWordPair.init)
+            let words = answer.wrongPickWords(in: judgement.axis, root: root, conjugation: conjugation)
             // A row with nothing to explain gets no button.
             if tip == nil && words == nil { continue }
             explanations[judgement.axis] = RowExplanation(
                 axis: judgement.axis, rowName: judgement.axis.label(doerRowName: doerRowName),
-                picked: judgement.picked.map(Self.chipLabel), right: row.correctKeys.map(Self.chipLabel),
-                words: words, tip: tip)
+                pickedHead: QuizCopy.whyPickedHead(words), picked: judgement.picked.map(Self.chipLabel),
+                right: row.correctKeys.map(Self.chipLabel), words: words.map(WhyCardWords.init), tip: tip)
         }
         return explanations
     }

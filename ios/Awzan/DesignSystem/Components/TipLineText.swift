@@ -4,7 +4,8 @@ import SwiftUI
 
 /// A tip's line: the rule in muted `body`, each Arabic run in it isolated and in the
 /// Arabic face, then the example read as Arabic, its first word on the right. A particle
-/// stays in front of its verb, and a line break never comes between them.
+/// stays in front of its verb, and a line break never comes between them. An example
+/// that doesn't fit beside the rule starts a line of its own, whole.
 ///
 ///     In Forms II, III and IV the prefix has a ḍamma in both voices. Look before the
 ///     last letter: kasra is maʿrūf, fatḥa is majhūl. يُكْتَبُ · يُكْتِبُ
@@ -26,9 +27,33 @@ struct TipLineText: View {
         self.line = line
     }
 
-    // CHOICE: `body` (15/22); the design's tip is 14/21, which no style holds.
     var body: some View {
-        let text = Text(Self.attributed(line))
+        if line.arabicExample == nil {
+            paragraph(Self.attributed(line, keepsExampleWhole: false))
+        } else {
+            ViewThatFits(in: .horizontal) {
+                VStack(alignment: .leading, spacing: 0) {
+                    paragraph(Self.attributed(line, keepsExampleWhole: true))
+                        .frame(idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+                    // The example alone, unseen: this way of drawing the tip is taken only
+                    // where the whole example fits on one line.
+                    Text(Self.example(of: line, kept: true))
+                        .typeStyle(.body)
+                        .fixedSize()
+                        .frame(height: 0)
+                        .hidden()
+                }
+                paragraph(Self.attributed(line, keepsExampleWhole: false))
+            }
+        }
+    }
+
+    // CHOICE: `body` (15/22); the design's tip is 14/21, which no style holds.
+    /// The tip's text as one paragraph.
+    ///
+    /// Used by: the body.
+    @ViewBuilder private func paragraph(_ attributed: AttributedString) -> some View {
+        let text = Text(attributed)
             // The line height below sets the gap between lines on its own.
             .lineSpacing(0)
             .typeStyle(.body)
@@ -46,24 +71,33 @@ struct TipLineText: View {
         }
     }
 
-    /// The line as drawn: the rule as RunningText draws it, a space, then the example
-    /// inside one right-to-left isolate (RLI … PDI). Its entries are joined by ` · `, a
-    /// line may break only after a `·`, and the spaces inside an entry do not break.
+    /// The line as drawn: the rule as RunningText draws it, a space, then the example.
+    /// With `keepsExampleWhole` a line never breaks inside the example; without it, it
+    /// may break after a `·`.
+    ///
+    /// Used by: the body, and TipLineTextTests.
+    static func attributed(_ line: TipLine, keepsExampleWhole: Bool) -> AttributedString {
+        let rule = RunningText(line.rule, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink).attributed
+        if line.arabicExample == nil { return strutted(rule) }
+        return strutted(rule + AttributedString(" ") + example(of: line, kept: keepsExampleWhole))
+    }
+
+    /// The example inside one right-to-left isolate (RLI … PDI), empty when the tip has
+    /// none. Its entries are joined by ` · ` and the spaces inside an entry do not break;
+    /// `kept`, the one after a `·` doesn't either.
     ///
     ///     ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"]   →   RLI يَكْتُبَانِ NBSP· لَنْ NBSPيَكْتُبَا PDI
     ///
-    /// Used by: the body, and TipLineTextTests.
-    static func attributed(_ line: TipLine) -> AttributedString {
-        var whole = RunningText(line.rule, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink).attributed
-        guard let arabicExample = line.arabicExample else { return strutted(whole) }
-        // RunningText isolates each Arabic entry too; inside the RLI they still run right to left.
-        let example = arabicExample
+    /// Used by: attributed(_:keepsExampleWhole:); the body, to measure it.
+    private static func example(of line: TipLine, kept: Bool) -> AttributedString {
+        guard let arabicExample = line.arabicExample else { return AttributedString() }
+        let entries = arabicExample
             .map { $0.replacingOccurrences(of: " ", with: noBreakSpace) }
-            .joined(separator: noBreakSpace + "· ")
-        whole += AttributedString(" " + rightToLeftIsolate)
-        whole += RunningText(example, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink).attributed
-        whole += AttributedString(popDirectionalIsolate)
-        return strutted(whole)
+            .joined(separator: noBreakSpace + "·" + (kept ? noBreakSpace : " "))
+        // RunningText isolates each Arabic entry too; inside the RLI they still run right to left.
+        return AttributedString(rightToLeftIsolate)
+            + RunningText(entries, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink).attributed
+            + AttributedString(popDirectionalIsolate)
     }
 
     /// The line with a strut at its start and after each space in its English: a character

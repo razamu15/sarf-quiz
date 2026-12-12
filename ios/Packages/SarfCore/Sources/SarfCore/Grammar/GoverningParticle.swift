@@ -21,7 +21,7 @@ public enum GoverningParticle: CaseIterable, Sendable {
     /// The particle as it is written before the verb.
     ///
     /// Used by: MeaningService.verbPhrase (the particle before the word), the
-    /// meaning question's options.
+    /// meaning question's options, the Why? card's words on the Iʿrāb row.
     public var arabic: String {
         switch self {
         case .lan: return "لَنْ"

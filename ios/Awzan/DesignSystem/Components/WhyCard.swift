@@ -16,7 +16,8 @@ import SwiftUI
 ///     [              Got it              ]
 ///
 /// The two columns are a WhySideBySide: they stack when they don't fit side by side,
-/// and hold the labels alone with no words. A card taller than the screen scrolls;
+/// hold the labels alone with no words, and say in the picked one why a pick makes no
+/// word. A card taller than the screen scrolls;
 /// with no tip, there is no tip line.
 ///
 /// It fills the space it is given: lay it over the whole quiz.
@@ -28,7 +29,7 @@ public struct WhyCard: View {
     private let picked: [ChipLabel]
     private let rightHead: String
     private let right: [ChipLabel]
-    private let words: WhyCardWordPair?
+    private let words: WhyCardWords?
     private let tip: TipLine?
     private let close: AnswerSheetButton
 
@@ -36,13 +37,13 @@ public struct WhyCard: View {
 
     /// - Parameters:
     ///   - title: the row's name: `Voice`.
-    ///   - pickedHead, picked: `You picked`, and the chips picked in the row.
+    ///   - pickedHead, picked: `You picked` or `It would be`, and the chips picked in the row.
     ///   - rightHead, right: `It is`, and the row's right chips.
-    ///   - words: the word the pick would have made and the card's word; nil draws none.
+    ///   - words: what the pick makes, or why it makes none, and the card's word; nil draws none.
     ///   - tip: the row's tip; nil draws none.
     ///   - close: `Got it`, and what closing does. A tap on the dimmed quiz does the same.
     public init(title: String, pickedHead: String, picked: [ChipLabel], rightHead: String, right: [ChipLabel],
-                words: WhyCardWordPair?, tip: TipLine?, close: AnswerSheetButton) {
+                words: WhyCardWords?, tip: TipLine?, close: AnswerSheetButton) {
         self.title = title
         self.pickedHead = pickedHead
         self.picked = picked
@@ -105,7 +106,9 @@ public struct WhyCard: View {
         title: "Voice",
         pickedHead: "You picked", picked: [ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف")],
         rightHead: "It is", right: [ChipLabel(english: "majhūl", arabic: "مَجْهُول")],
-        words: words ? WhyCardWordPair(picked: "يَكْتُبُ", pickedLetters: [0, 2], right: "يُكْتَبُ", rightLetters: [0, 2]) : nil,
+        words: words ? WhyCardWords(
+            picked: .made(WhyCardWord(particle: nil, word: "يَكْتُبُ", differingLetters: [0, 2])),
+            right: WhyCardWord(particle: nil, word: "يُكْتَبُ", differingLetters: [0, 2])) : nil,
         tip: TipLine(rule: "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf.",
                      arabicExample: ["يُكْتَبُ", "يَكْتُبُ"]),
         close: AnswerSheetButton("Got it") {})

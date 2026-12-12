@@ -39,7 +39,8 @@ struct IntroductionExampleTests {
     }
 
     /// The two words the welcome sets side by side are the ones the Why? card would show
-    /// for a card of يَكْتُبُونَ with the example's pick on its Iʿrāb row.
+    /// for a card of يَكْتُبُونَ with the example's pick on its Iʿrāb row; the card alone
+    /// puts لَنْ before the picked one.
     @Test func itsWordPairIsTheOneTheWhyCardShows() throws {
         let root = try #require(lexicon.root(forKey: example.rootKey))
         let pair = try #require(example.pickedWordPair(root: root, conjugation: conjugation))
@@ -47,7 +48,8 @@ struct IntroductionExampleTests {
         #expect(pair.cardWord == "يَكْتُبُونَ")
         #expect(!pair.pickedWordDiffering.isEmpty && !pair.cardWordDiffering.isEmpty)
         let answer = try graded(try card(), irabPicked: [example.irabStatePicked])
-        #expect(answer.pickedWordPair(in: .mood, root: root, conjugation: conjugation) == pair)
+        #expect(answer.wrongPickWords(in: .mood, root: root, conjugation: conjugation)
+                == WrongPickWords(pickedWord: .word(pair, after: .lan), cardWord: "يَكْتُبُونَ", cardWordAfter: nil))
     }
 
     // MARK: Helpers

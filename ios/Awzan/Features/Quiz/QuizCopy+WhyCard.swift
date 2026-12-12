@@ -1,0 +1,93 @@
+// The Why? card's words: its button, its heads, and the one line that says why a pick makes no word.
+
+import SarfCore
+import SarfQuiz
+
+extension QuizCopy {
+    /// The button on a missed parse row that opens its Why? card.
+    ///
+    /// Used by: QuizParseAnswers; QuizCopyTests.
+    static let why = "Why?"
+
+    /// The head of the Why? card's column of what was picked.
+    ///
+    /// Used by: whyPickedHead(_:), the welcome screen's third step; QuizCopyTests.
+    static let whyYouPicked = "You picked"
+
+    /// The head of that column when its word is made up, in a form the verb isn't listed in.
+    ///
+    /// Used by: whyPickedHead(_:); QuizCopyTests.
+    static let whyItWouldBe = "It would be"
+
+    /// The head of the Why? card's column of what the row is.
+    ///
+    /// Used by: QuizWhySection, the welcome screen's third step; QuizCopyTests.
+    static let whyItIs = "It is"
+
+    /// The Why? card's one button, which closes it.
+    ///
+    /// Used by: QuizWhySection; QuizCopyTests.
+    static let gotIt = "Got it"
+
+    /// The head of the picked column, by what the column holds. Nil words are a row with
+    /// no one wrong pick, whose column holds the picks alone.
+    ///
+    ///     يُدَالَى, made up in Form III   →   It would be
+    ///     anything else                →   You picked
+    ///
+    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:); QuizCopyWhyCardTests.
+    static func whyPickedHead(_ words: WrongPickWords?) -> String {
+        guard let words else { return whyYouPicked }
+        switch words.pickedWord {
+        case .asIfInUnlistedForm: return whyItWouldBe
+        case .word, .noWord:      return whyYouPicked
+        }
+    }
+
+    // CHOICE: it says what our list holds, never that the verb has no such form: the
+    // app's word list is not a dictionary.
+    /// The line under a made-up word, and the whole line when the form makes no word.
+    ///
+    /// Used by: WhyCardWords.init(_: WrongPickWords); whyNoWord(_:); QuizCopyWhyCardTests.
+    static let notAListedForm = "not a form we list for this verb"
+
+    /// The line in the picked column that says why the pick makes no word. It finishes
+    /// the column's head and label, so it opens in lower case and has no full stop.
+    ///
+    ///     noCommandForPronoun(.p3fp)   →   there is no command for هُنَّ
+    ///     pastHasNoIrab                →   a past has no iʿrāb
+    ///
+    /// Used by: WhyCardWords.init(_: WrongPickWords); QuizCopyWhyCardTests.
+    static func whyNoWord(_ reason: NoPickedWordReason) -> String {
+        switch reason {
+        case .formNotListed:
+            return notAListedForm
+        case .unlistedFormSpeltTheSame(let form):
+            return "\(form.name) would look the same, but it’s \(notAListedForm)"
+        case .noCommandForPronoun(let slot):
+            return "there is no command for \(slot.term.arabic)"
+        case .commandHasNoMajhul:
+            return "a command has no majhūl"
+        case .noMajhulInForm(let form):
+            return "it takes no object in \(form.name), so it has no majhūl"
+        case .pastHasNoIrab:
+            return "a past has no iʿrāb"
+        case .commandHasNoIrab:
+            return "a command has no iʿrāb"
+        case .sameWordInEveryMood(let slot):
+            return "for \(slot.term.arabic) the word is the same in all three"
+        case .presentIsMurab:
+            return "a present is mabnī only for هُنَّ and أَنْتُنَّ"
+        case .severalPronouns(let slots):
+            return "that could be \(slots.map(\.term.arabic).joined(separator: " or "))"
+        case .noFirstPersonDual:
+            return "there is no 1st person dual"
+        case .noCommandForPerson:
+            return "a command is only for “you”"
+        case .speltTheSame:
+            return "it looks the same as the word on the card"
+        case .notWrittenByTheEngine:
+            return "we can’t write this word yet"
+        }
+    }
+}

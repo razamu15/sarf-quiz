@@ -26,7 +26,7 @@ struct WelcomeExample: Equatable {
     let rightLabel: ChipLabel
     /// The word the pick would have made beside the example's word; nil when either
     /// can't be made, and then the columns hold their labels alone.
-    let words: WhyCardWordPair?
+    let words: WhyCardWords?
     /// The Iʿrāb row's tip for the pick: its rule, without its Arabic example.
     let tip: TipLine
 
@@ -42,7 +42,7 @@ struct WelcomeExample: Equatable {
             factLabels: [example.shape.tense.translation, example.irabState.term.english, example.slot.term.english],
             pickedLabel: QuizModel.chipLabel(.irabState(example.irabStatePicked)),
             rightLabel: QuizModel.chipLabel(.irabState(example.irabState)),
-            words: root.flatMap { example.pickedWordPair(root: $0, conjugation: conjugation) }.map(WhyCardWordPair.init),
+            words: root.flatMap { example.pickedWordPair(root: $0, conjugation: conjugation) }.map { WhyCardWords($0) },
             // CHOICE: the rule alone. The two columns above it already show the words.
             tip: TipLine(rule: QuizCopy.tipLine(example.irabTip).rule, arabicExample: nil))
     }

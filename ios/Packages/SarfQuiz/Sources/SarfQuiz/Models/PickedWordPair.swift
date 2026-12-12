@@ -7,9 +7,8 @@ import SarfCore
 ///
 ///     maʿrūf picked for يُكْتَبُ   picked يَكْتُبُ, letters 0 and 2 · card يُكْتَبُ, letters 0 and 2
 ///
-/// Used by: init(picking:inPlaceOf:form:shape:slot:root:conjugation:), which makes one
-/// for Answer.pickedWordPair(in:root:conjugation:) and IntroductionExample; the Quiz
-/// screen's Why? card and the welcome screen's third step, which colour the letters.
+/// Used by: PickedWord, which holds one when a pick makes a word; IntroductionExample;
+/// the Quiz screen's Why? card and the welcome screen's third step, which colour the letters.
 public struct PickedWordPair: Hashable, Sendable {
     /// The word the pick would have made: يَكْتُبُ.
     public let pickedWord: String
@@ -30,7 +29,7 @@ public struct PickedWordPair: Hashable, Sendable {
     ///     يَكْتُبُ, يَكْتُبُونَ      →   [], [4, 5]
     ///     يَكْتُبُ, يَكْتُبُ        →   nil
     ///
-    /// Used by: init(picking:inPlaceOf:form:shape:slot:root:conjugation:); PickedWordPairTests.
+    /// Used by: PickedWord.picking(_:inPlaceOf:form:shape:slot:root:conjugation:); PickedWordPairTests.
     init?(pickedWord: String, cardWord: String) {
         let picked = ArabicText.clusters(pickedWord)
         let card = ArabicText.clusters(cardWord)

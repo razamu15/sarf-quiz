@@ -43,12 +43,16 @@ public struct IntroductionExample: Sendable {
 
     /// The word `irabStatePicked` would have made beside the example's word, with the
     /// letters that differ, made as the Quiz screen's Why? card makes its pair:
-    /// يَكْتُبُوا beside يَكْتُبُونَ. Nil when either word can't be made.
+    /// يَكْتُبُوا beside يَكْتُبُونَ, both without a particle. Nil when either word can't be made.
     ///
     /// Used by: the app's welcome screen, for its third step; IntroductionExampleTests.
     public func pickedWordPair(root: Root, conjugation: ConjugationService) -> PickedWordPair? {
         guard let word = word(root: root, conjugation: conjugation) else { return nil }
-        return PickedWordPair(picking: .irabState(irabStatePicked), inPlaceOf: word, form: form, shape: shape,
-                              slot: slot, root: root, conjugation: conjugation)
+        let pickedWord = PickedWord.picking(.irabState(irabStatePicked), inPlaceOf: word, form: form, shape: shape,
+                                            slot: slot, root: root, conjugation: conjugation)
+        switch pickedWord {
+        case .word(let pair, after: _):   return pair
+        case .asIfInUnlistedForm, .noWord: return nil
+        }
     }
 }

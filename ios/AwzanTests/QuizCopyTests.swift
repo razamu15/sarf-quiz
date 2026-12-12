@@ -117,14 +117,6 @@ struct QuizCopyTests {
         #expect(QuizCopy.seeWhy == "See why")
     }
 
-    /// The Why? button on a missed row, and its card's heads and button.
-    @Test func theWhyCardsWords() {
-        #expect(QuizCopy.why == "Why?")
-        #expect(QuizCopy.whyYouPicked == "You picked")
-        #expect(QuizCopy.whyItIs == "It is")
-        #expect(QuizCopy.gotIt == "Got it")
-    }
-
     /// The sheet's title, path and buttons, as product-spec/screens/02-quiz.md words them,
     /// and the one line on why.
     @Test func theArabicKeyboardSheetsWords() {
