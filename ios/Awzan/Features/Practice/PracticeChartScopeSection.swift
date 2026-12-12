@@ -1,17 +1,16 @@
-// The charts card's controls: Tense, Iʿrāb under it while the muḍāriʿ is ticked, and Voice; nothing for Derived nouns.
+// The charts card's controls: Tense, Iʿrāb and Voice, always drawn.
 
 import SarfCore
 import SarfQuiz
 import SwiftUI
 
 /// The three chart axes of the draft, as chips in each axis's order, each with its
-/// Arabic. Iʿrāb shows only while the muḍāriʿ is ticked; until then a line under Tense
-/// says how to bring it. Voice, when it can't apply, keeps its chips and their choice,
-/// disabled in place, and says how to bring it back. Derived nouns have no chart, so
-/// for them the section draws nothing, and the draft keeps its choices for later.
+/// Arabic. All three rows are always drawn. Iʿrāb, without the muḍāriʿ ticked, and
+/// Voice, without a tense other than the amr, keep their chips and their choices,
+/// disabled in place, and say how to bring them back where their sentence was.
 ///
 ///     Tense    māḍī مَاضٍ   muḍāriʿ مُضَارِع   amr أَمْر
-///       Iʿrāb   marfūʿ مَرْفُوع   manṣūb مَنْصُوب   majzūm مَجْزُوم
+///     Iʿrāb    marfūʿ مَرْفُوع   manṣūb مَنْصُوب   majzūm مَجْزُوم
 ///     Voice    maʿrūf مَعْرُوف   majhūl مَجْهُول
 ///
 /// Used by: PracticeScreen, in the Which charts card; the previews below.
@@ -19,18 +18,14 @@ struct PracticeChartScopeSection: View {
     let model: PracticeModel
 
     var body: some View {
-        if let scope = Self.scope(of: model) {
-            scope
-        }
+        Self.scope(of: model)
     }
 
-    // CHOICE: the section decides whether it shows, from the draft's own rule.
-    /// The scope of the model's draft, or nil when the chart axes don't apply.
+    /// The scope of the model's draft.
     ///
     /// Used by: the body; PracticeChartScopeSectionTests.
-    static func scope(of model: PracticeModel) -> ChartScope? {
-        guard model.draft.chartAxesApply else { return nil }
-        return ChartScope(
+    static func scope(of model: PracticeModel) -> ChartScope {
+        ChartScope(
             tense: tenseAxis(model.draft, toggle: model.toggle),
             mood: moodAxis(model.draft, toggle: model.toggle),
             voice: voiceAxis(model.draft, toggle: model.toggle))
@@ -40,17 +35,14 @@ struct PracticeChartScopeSection: View {
     // reads it with no model and no recount.
     // CHOICE: every chip on the three rows carries the glossary's Arabic beside its
     // Latin name, as the form chips do.
-    /// Tense always applies. While the Iʿrāb row is hidden, a line under it says how
-    /// to bring it.
-    ///
-    ///     māḍī alone   hint: Tick muḍāriʿ to choose iʿrāb.
+    /// Tense always applies.
     ///
     /// Used by: scope(of:); PracticeChartScopeSectionTests.
     static func tenseAxis(_ draft: PlanDraft, toggle: @escaping @MainActor (Tense) -> Void) -> ChartScopeAxis {
         ChartScopeAxis(
             PracticeWording.tenseLabel,
             sentence: PracticeWording.tenseSentence,
-            hint: draft.moodApplies ? nil : PracticeWording.tickMudariForMood,
+            reasonWhenOff: nil,
             applies: true,
             chips: Tense.allCases.map { tense in
                 ChartScopeChip(ChipLabel(english: tense.term.english, arabic: tense.term.arabic),
@@ -60,17 +52,19 @@ struct PracticeChartScopeSection: View {
             })
     }
 
-    /// Iʿrāb, while the muḍāriʿ is ticked; nil hides the row. The moods stay in the
-    /// draft either way, so ticking the muḍāriʿ again brings them back.
+    /// Iʿrāb applies while the muḍāriʿ is ticked. When it doesn't, its chips are off in
+    /// place with their choices kept, and a line says how to bring them back.
     ///
     ///     muḍāriʿ ticked   Iʿrāb   marfūʿ مَرْفُوع …
-    ///     no muḍāriʿ       nil
+    ///     no muḍāriʿ       Iʿrāb   (disabled)   Tick muḍāriʿ to choose iʿrāb.
     ///
     /// Used by: scope(of:); PracticeChartScopeSectionTests.
-    static func moodAxis(_ draft: PlanDraft, toggle: @escaping @MainActor (Mood) -> Void) -> ChartScopeAxis? {
-        guard draft.moodApplies else { return nil }
-        return ChartScopeAxis(
-            PracticeWording.moodLabel, sentence: PracticeWording.moodSentence, hint: nil, applies: true,
+    static func moodAxis(_ draft: PlanDraft, toggle: @escaping @MainActor (Mood) -> Void) -> ChartScopeAxis {
+        ChartScopeAxis(
+            PracticeWording.moodLabel,
+            sentence: PracticeWording.moodSentence,
+            reasonWhenOff: PracticeWording.tickMudariForMood,
+            applies: draft.moodApplies,
             chips: Mood.allCases.map { mood in
                 ChartScopeChip(ChipLabel(english: mood.term.english, arabic: mood.term.arabic),
                                isSelected: draft.moods.contains(mood)) {
@@ -90,7 +84,7 @@ struct PracticeChartScopeSection: View {
         ChartScopeAxis(
             PracticeWording.voiceLabel,
             sentence: PracticeWording.voiceSentence,
-            hint: draft.voiceApplies ? nil : PracticeWording.tickMadiOrMudariForVoice,
+            reasonWhenOff: PracticeWording.tickMadiOrMudariForVoice,
             applies: draft.voiceApplies,
             chips: Voice.allCases.map { voice in
                 ChartScopeChip(ChipLabel(english: voice.term.english, arabic: voice.term.arabic),

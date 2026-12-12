@@ -68,7 +68,7 @@ final class PracticeModel {
         case .atOnce:
             counted = counter.count(draft.plan(playableTypes: playableTypes()), doerQuestionStyle: doerQuestionStyle())
         case .offTheMainActor:
-            // ACCEPTED TRADE-OFF: the Start row and the setup-asks block are missing
+            // ACCEPTED TRADE-OFF: the Start row is missing, and the ? button is off,
             // until this lands, a moment after launch, rather than launch waiting for it.
             counted = nil
             recountDraft()
@@ -114,6 +114,14 @@ final class PracticeModel {
     /// Used by: the Practice screen's form chips.
     func toggle(_ form: VerbForm) {
         draft.toggle(form)
+        recountDraft()
+    }
+
+    /// Ticks a derived noun type, or unticks it.
+    ///
+    /// Used by: the Practice screen's derived noun chips.
+    func toggle(_ derivedNounType: DerivedNounType) {
+        draft.toggle(derivedNounType)
         recountDraft()
     }
 

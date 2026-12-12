@@ -1,4 +1,4 @@
-// Each Practice card's answer as pills: the kind of question; the verb types, all of them, or none, then the forms with runs shortened, all, or none; the tenses, voices while they apply and moods with the muḍāriʿ, each saying so when nothing is ticked.
+// Each Practice card's answer as pills: the kind of question; the verb types, all of them, or none, then the forms with runs shortened, all, or none; the tenses, voices while they apply and moods with the muḍāriʿ, the ticked derived noun kinds; each saying so when nothing is ticked.
 
 import SarfCore
 import SarfQuiz
@@ -146,6 +146,39 @@ struct PracticeCardAnswersTests {
         #expect(PracticeCardAnswers.charts(draft).allSatisfy { $0.arabic == nil })
     }
 
+    // MARK: The derived nouns
+
+    @Test func onFirstOpenEveryDerivedNounIsSaid() {
+        #expect(PracticeCardAnswers.derivedNounTypes(firstOpen)
+            == [PillLabel("ism fāʿil"), PillLabel("ism mafʿūl"), PillLabel("maṣdar")])
+    }
+
+    /// One kind ticked is one pill; two keep the glossary's case order, not the order ticked.
+    @Test func theTickedKindsAreSaidInCaseOrder() {
+        var draft = firstOpen
+        draft.toggle(DerivedNounType.ismFail)
+        draft.toggle(DerivedNounType.ismMaful)
+        #expect(PracticeCardAnswers.derivedNounTypes(draft) == [PillLabel("maṣdar")])
+        draft.toggle(DerivedNounType.ismFail)
+        #expect(PracticeCardAnswers.derivedNounTypes(draft) == [PillLabel("ism fāʿil"), PillLabel("maṣdar")])
+        #expect(PracticeCardAnswers.derivedNounTypes(draft).allSatisfy { $0.arabic == nil })
+    }
+
+    @Test func noDerivedNounTickedSaysSo() {
+        var draft = firstOpen
+        for type in DerivedNounType.allCases { draft.toggle(type) }
+        #expect(PracticeCardAnswers.derivedNounTypes(draft) == [PillLabel("No derived noun ticked")])
+    }
+
+    /// The third card says the charts for a kind whose words sit in charts, and the derived nouns for the rest.
+    @Test(arguments: QuizType.allCases)
+    func theThirdCardFollowsTheQuizType(_ quizType: QuizType) {
+        var draft = firstOpen
+        draft.quizType = quizType
+        #expect(PracticeCardAnswers.thirdCard(draft)
+            == (quizType == .derived ? PracticeCardAnswers.derivedNounTypes(draft) : PracticeCardAnswers.charts(draft)))
+    }
+
     /// No card's answer is ever empty.
     @Test(arguments: [Set<Tense>(), [.madi], [.mudari], [.amr], [.madi, .mudari, .amr]])
     func noAnswerIsEmpty(_ tenses: Set<Tense>) {
@@ -153,5 +186,6 @@ struct PracticeCardAnswersTests {
         #expect(!PracticeCardAnswers.quizType(draft).isEmpty)
         #expect(!PracticeCardAnswers.verbs(draft, playableTypes: shipped).isEmpty)
         #expect(!PracticeCardAnswers.charts(draft).isEmpty)
+        #expect(!PracticeCardAnswers.derivedNounTypes(draft).isEmpty)
     }
 }

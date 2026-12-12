@@ -241,7 +241,7 @@ enum ResultsAnswers {
                             as sessionKind: SessionKind = .custom) throws -> QuizRun {
         let last = try #require(answers.last, "a hand-built run has an answer")
         let plan = QuizPlan(quizType: quizType, tenses: [.madi], voices: [.malum], moods: [.raf],
-                            forms: [.i], verbTypes: [.salim], length: .fixed(answers.count))
+                            forms: [.i], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(answers.count))
         let pool = WordPool(plan: plan, lexicon: try LexiconService.load(), conjugation: try ConjugationService.load())
         return QuizRun(sessionKind: sessionKind, pool: pool, source: .given, questions: answers.map(\.question),
                        currentIndex: answers.count - 1, submission: Submission(blankFor: last.question.response),

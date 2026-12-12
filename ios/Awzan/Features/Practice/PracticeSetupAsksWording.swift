@@ -1,14 +1,18 @@
-// The words of the "This setup asks" block: its heading, its row labels, what a kind not asked always is, and what VoiceOver reads.
+// The words of the setup pop-up and its ? button: heading, button label, row labels, and what a kind not asked always is.
 
 import SarfCore
 import SarfQuiz
 
-/// The block's own words. The names of grammar ideas (marfūʿ, Form I, māḍī) are the
+/// The pop-up's own words. The names of grammar ideas (marfūʿ, Form I, māḍī) are the
 /// glossary's.
 ///
-/// Used by: PracticeSetupAsksSection; PracticeSetupAsksSectionTests.
+/// Used by: PracticeSetupAsksSheet and PracticeSetupAsksButton; PracticeSetupAsksSheetTests.
 enum PracticeSetupAsksWording {
     static let heading = "This setup asks"
+    /// What a screen reader calls the ? button.
+    static let buttonLabel = "What this setup asks"
+    /// Closes the pop-up.
+    static let done = "Done"
     static let askedLabel = "Asked"
     static let notAskedLabel = "Not asked"
 
@@ -19,7 +23,7 @@ enum PracticeSetupAsksWording {
     ///     always(.mood(.raf), onlyTense(.mudari))      muḍāriʿ always marfūʿ
     ///     noAnswerInPool, "iʿrāb needs the muḍāriʿ …"  iʿrāb needs the muḍāriʿ in more than one state
     ///
-    /// Used by: PracticeSetupAsksSection, for each Not asked chip.
+    /// Used by: PracticeSetupAsksSheet, for each Not asked chip.
     static func detail(of answer: NotAskedAnswer, reason: String) -> String {
         switch answer {
         case .always(let value, .everyWord):
@@ -70,28 +74,4 @@ enum PracticeSetupAsksWording {
     ///
     /// Used by: name(of:).
     static let commonGender = "common to both"
-
-    /// What VoiceOver reads for the whole block.
-    ///
-    ///     This setup asks: about 1,400 words. Asked: Form, Tense, Pronoun.
-    ///     Not asked: Iʿrāb, muḍāriʿ always marfūʿ; Voice, always maʿrūf.
-    ///
-    ///     This setup asks: Nothing in scope.
-    ///
-    /// Used by: PracticeSetupAsksSection, for the block's accessibility label.
-    static func spokenSummary(count: (figure: String, unit: String), rows: SetupAsksBlock.Rows) -> String {
-        // The figure is written with ≈, which VoiceOver reads badly.
-        let figure = count.figure.replacingOccurrences(of: "≈ ", with: "about ")
-        let header = "\(heading): \(figure) \(count.unit)."
-        switch rows {
-        case .nothing:
-            return header
-        case .asking(let asked, let notAsked):
-            let askedSentence = " \(askedLabel): \(asked.joined(separator: ", "))."
-            guard !notAsked.isEmpty else { return header + askedSentence }
-            let notAskedSentence = " \(notAskedLabel): "
-                + notAsked.map { "\($0.label), \($0.detail)" }.joined(separator: "; ") + "."
-            return header + askedSentence + notAskedSentence
-        }
-    }
 }

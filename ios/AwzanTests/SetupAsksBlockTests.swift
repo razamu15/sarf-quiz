@@ -1,4 +1,4 @@
-// What the block draws: the heading with the count after it, the Asked row with a tick per kind, the Not asked row only when a kind is not asked, the header alone when nothing is in scope, and the rows' labels in one column.
+// What the rows draw: the Asked row with a tick per kind, the Not asked row only when a kind is not asked, one line and no rows when nothing is asked, and the rows' labels in one column.
 
 import SwiftUI
 import Testing
@@ -11,16 +11,14 @@ struct SetupAsksBlockTests {
     private static let firstOpenNotAsked = [Chip(label: "Iʿrāb", detail: "muḍāriʿ always marfūʿ"),
                                             Chip(label: "Voice", detail: "always maʿrūf")]
 
-    private func block(heading: String = "This setup asks", figure: String = "≈ 1,400",
-                       asked: [String] = ["Form", "Tense", "Pronoun"],
+    private func block(asked: [String] = ["Form", "Tense", "Pronoun"],
                        notAsked: [Chip] = SetupAsksBlockTests.firstOpenNotAsked,
                        askedLabel: String = "Asked", notAskedLabel: String = "Not asked",
-                       nothing: Bool = false) throws -> RenderedView {
+                       nothing: Bool = false, nothingLine: String = "Nothing — widen the selection") throws -> RenderedView {
         try RenderedView(
-            SetupAsksBlock(heading: heading, countFigure: figure, countUnit: "words", askedLabel: askedLabel,
-                           notAskedLabel: notAskedLabel,
+            SetupAsksBlock(askedLabel: askedLabel, notAskedLabel: notAskedLabel,
                            rows: nothing ? .nothing : .asking(asked: asked, notAsked: notAsked),
-                           spokenSummary: "")
+                           nothingLine: nothingLine)
                 .frame(width: 358)
                 .background(Midad.ground))
     }
@@ -35,18 +33,14 @@ struct SetupAsksBlockTests {
                 "\(tick) \(three.area(of: Midad.correct, tolerance: 4))")
     }
 
-    /// Top to bottom: the header, the Asked row, the Not asked row; the count on the
-    /// header's line, after the heading.
-    @Test func itsPartsReadDownInOrder() throws {
+    /// Top to bottom: the Asked row, then the Not asked row.
+    @Test func itsRowsReadDownInOrder() throws {
         let drawn = try block()
         func part(_ changed: RenderedView) throws -> CGRect { try #require(drawn.difference(from: changed).bounds) }
-        let heading = try part(block(heading: "What this setup asks"))
-        let count = try part(block(figure: "≈ 1,500"))
         let asked = try part(block(asked: ["Forms", "Tense", "Pronoun"]))
         let notAsked = try part(block(notAsked: [Chip(label: "Mood", detail: "muḍāriʿ always marfūʿ"),
                                                  Self.firstOpenNotAsked[1]]))
-        #expect(heading.maxX < count.minX && abs(heading.midY - count.midY) < 8, "\(heading) \(count)")
-        #expect(heading.maxY < asked.minY && asked.maxY < notAsked.minY, "\(heading) \(asked) \(notAsked)")
+        #expect(asked.maxY < notAsked.minY, "\(asked) \(notAsked)")
     }
 
     /// The rows' labels share one column, and the chips start after it.
@@ -67,11 +61,13 @@ struct SetupAsksBlockTests {
         #expect(try askedOnly.difference(from: block(notAsked: [], notAskedLabel: "Xot asked")).area == 0)
     }
 
-    /// Nothing in scope: the header alone, with no tick.
-    @Test func nothingInScopeIsTheHeaderAlone() throws {
-        let empty = try block(figure: "Nothing", nothing: true)
+    /// Nothing asked: its one line, with no tick and neither row.
+    @Test func nothingAskedIsOneLineAndNoRows() throws {
+        let empty = try block(nothing: true)
         #expect(!empty.contains(Midad.correct, tolerance: 4))
-        #expect(try block().size.height > empty.size.height + 40)
+        #expect(try empty.difference(from: block(askedLabel: "Xsked", notAskedLabel: "Xot asked", nothing: true)).area == 0)
+        #expect(try empty.difference(from: block(nothing: true, nothingLine: "Xothing — widen the selection")).area > 0)
+        #expect(try block().size.height > empty.size.height + 20)
     }
 
     /// A long setup wraps its chips onto more lines rather than running past the edge.
