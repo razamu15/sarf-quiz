@@ -71,7 +71,7 @@ struct ProduceQuestionTests {
             prompt: .spec(gloss: "to help"),
             response: .typed(acceptedWord: "تَنْصُرُ"),
             feedback: Feedback(readings: ["she helps / will help"], word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
-                               facts: [.formI, .meaning("to help")], notes: [])))
+                               facts: [.root("نصر"), .formI, .meaning("to help")], notes: [])))
     }
 
     /// يَنْصُرَ is read through its particle, but the word to write is the bare
@@ -81,7 +81,7 @@ struct ProduceQuestionTests {
         let question = produceQuestion(about: drawn, in: pool(everyChart))
         #expect(question.response == .typed(acceptedWord: "يَنْصُرَ"))
         #expect(question.feedback == Feedback(readings: ["he will not help"], word: "يَنْصُرَ",
-                                              citation: "نَصَرَ يَنْصُرُ", facts: [.formI, .meaning("to help")],
+                                              citation: "نَصَرَ يَنْصُرُ", facts: [.root("نصر"), .formI, .meaning("to help")],
                                               notes: []))
     }
 
@@ -100,7 +100,7 @@ struct ProduceQuestionTests {
         let question = produceQuestion(about: DrawnWord(conjugationSpec: spec, slot: .p3fs, word: word),
                                        in: pool(firstOpen))
         #expect(question.feedback == Feedback(readings: [], word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
-                                              facts: [.formI, .meaning("to help")], notes: []))
+                                              facts: [.root("نصر"), .formI, .meaning("to help")], notes: []))
     }
 
     // MARK: The entry
@@ -167,9 +167,10 @@ struct ProduceQuestionTests {
                 let citation = try #require(conjugation.citation(spec.root, form: spec.form))
                 let question = produceQuestion(about: drawn, in: pool)
                 #expect(question.prompt == .spec(gloss: gloss))
+                // The root and form facts are rootAndFormFacts's, which RootAndFormFactsTests checks.
                 expectFeedback(question.feedback, word: drawn.word, citation: citation,
-                               facts: [FeedbackFact(.form, arabic: spec.form.fullName.arabic, english: spec.form.name),
-                                       .meaning(gloss)])
+                               facts: rootAndFormFacts(of: spec.root, in: spec.form)
+                                   + [.meaning(gloss)])
             }
         }
     }

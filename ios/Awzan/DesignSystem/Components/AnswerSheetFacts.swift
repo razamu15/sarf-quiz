@@ -1,29 +1,35 @@
-// What the answer sheet says about the word: the word itself, where it comes from, its facts in one line, and notes.
+// What the answer sheet says about the word: the word itself, its pronoun in parts, where it comes from, its facts in a grid, and notes.
 
 /// The sheet's account of the word, as the caller words it.
 ///
-///     word      تَكْتُبُ
-///     source    from كَتَبَ يَكْتُبُ · Form I
-///     line      مُضَارِع present · مَعْرُوف maʿrūf · مَرْفُوع marfūʿ · هِيَ she
-///     notes     It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
+///     word           يُقَدِّمَانِ
+///     pronounParts   masculine · dual · 3rd person       (one for each pronoun the word is)
+///     source         root ق د م · verb قَدَّمَ يُقَدِّمُ · Form II
+///     grid           Tense مُضَارِع present · Voice مَعْرُوف maʿrūf · Iʿrāb مَرْفُوع marfūʿ
+///     notes          As in لَنْ يُقَدِّمَا — لَنْ makes it manṣūb.
 ///
-/// Used by: AnswerSheet, which holds them; AnswerSheetDetails, which draws them;
+/// Used by: AnswerSheet, which holds them; AnswerSheetDetails and AnswerSheetWordBlock, which draw them;
 /// QuizModel.AnswerSheetContent and HistoryQuestionModel, which carry them; and
 /// AnswerSheetTests.
 public struct AnswerSheetFacts: Equatable, Sendable {
     /// The word, drawn large.
     public let word: String
-    /// A short sentence, with its Arabic in it, saying which verb the word is from.
-    public let source: String
-    /// The facts, in the order they read, first on the right.
-    public let line: [AnswerSheetFact]
-    /// Sentences with Arabic in them, drawn small under the line.
+    /// Each pronoun the word is, in parts, drawn under the word. Empty when the word
+    /// has no pronoun, as a derived noun, or its parts are not known.
+    public let pronounParts: [AnswerSheetPronounParts]
+    /// The word's root and verb, drawn beside the word.
+    public let source: AnswerSheetWordSource
+    /// The facts, in the order they read, left to right and line by line.
+    public let grid: [AnswerSheetFact]
+    /// Sentences with Arabic in them, drawn small under the grid.
     public let notes: [String]
 
-    public init(word: String, source: String, line: [AnswerSheetFact], notes: [String]) {
+    public init(word: String, pronounParts: [AnswerSheetPronounParts], source: AnswerSheetWordSource,
+                grid: [AnswerSheetFact], notes: [String]) {
         self.word = word
+        self.pronounParts = pronounParts
         self.source = source
-        self.line = line
+        self.grid = grid
         self.notes = notes
     }
 }

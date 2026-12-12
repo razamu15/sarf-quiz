@@ -1,4 +1,4 @@
-// The answer sheet once a question is checked: the verdict, the rows missed, a typed miss, each missed row's tip, the chart, and what Continue does.
+// The answer sheet once a question is checked: the verdict, the rows that were wrong, a typed miss, each missed row's tip, the chart, and what Continue does.
 
 import SarfCore
 import SarfQuiz
@@ -7,9 +7,10 @@ extension QuizModel {
     /// The sheet that docks at the bottom once the question on screen is
     /// checked. Nil before Check.
     ///
-    ///     تَنْصُرُ, the doer row missed    ✕ Not quite · Four rows right · **Pronoun** missed.
-    ///                                    short: ⌃ Drag up to see why
-    ///                                    two readings · Full table · the doer row's tip · Continue
+    ///     تَنْصُرُ, the doer row missed    ✕ Not quite · 1 mistake
+    ///                                    short: the ⌃ See why tab
+    ///                                    open: a ✕ Pronoun pill under the facts
+    ///                                    Full table · the doer row's tip · Continue
     ///
     /// Used by: the Quiz screen's bottom inset.
     var answerSheet: AnswerSheetContent? {
@@ -17,27 +18,38 @@ extension QuizModel {
         let question = answer.question
         return AnswerSheetContent(
             isCorrect: answer.isCorrect,
-            verdictNote: Self.rowsMissed(in: answer, doerRowName: doerRowName),
-            openLine: answer.isCorrect ? nil : QuizCopy.dragUpToSeeWhy,
-            readings: question.feedback.readings.map(\.quotedAsMeaning),
+            verdictNote: Self.mistakeCount(in: answer),
+            incorrectRows: Self.incorrectRows(in: answer, doerRowName: doerRowName),
+            seeWhy: answer.isCorrect ? nil : QuizCopy.seeWhy,
             fullTable: Self.fullTableChart(of: question),
             typedMiss: Self.typedMiss(in: answer),
-            facts: Self.answerSheetFacts(of: question.feedback),
+            facts: Self.answerSheetFacts(of: question.feedback, doerRowName: doerRowName),
             tips: Self.answerSheetTips(for: answer, doerRowName: doerRowName),
             continueStep: run.hasNext ? .nextQuestion : .seeResults)
     }
 
-    /// The line under ✕ on a parse card with a wrong row: how many rows were
-    /// right, and which were missed. Nil on a right card and on any other kind of
-    /// question, which has one verdict and nothing more to say.
+    /// The line under ✕ on a parse card with a wrong row: how many rows were wrong.
+    /// Nil on a right card and on any other kind of question, which has one verdict.
     ///
-    ///     the doer row wrong   Four rows right · **Pronoun** missed.
+    ///     the voice and doer rows wrong   2 mistakes
     ///
-    /// Used by: answerSheet; History's question screen, for a saved answer's note.
-    static func rowsMissed(in answer: Answer, doerRowName: DoerRowName) -> [AnswerSheetNotePart]? {
+    /// Used by: answerSheet; History's question screen, under a saved answer's verdict.
+    static func mistakeCount(in answer: Answer) -> String? {
         guard !answer.isCorrect, case .parse(let judgements) = answer.given else { return nil }
-        return QuizCopy.rowsMissed(rightCount: judgements.count(where: \.isCorrect),
-                                   missedLabels: judgements.filter { !$0.isCorrect }.map { $0.axis.label(doerRowName: doerRowName) })
+        return QuizCopy.mistakeCount(judgements.count { !$0.isCorrect })
+    }
+
+    /// The names of the rows that were wrong on a parse card, in card order, as the
+    /// card labels them. Nil on a right card and on any other kind of question, which
+    /// has no rows.
+    ///
+    ///     the voice and doer rows wrong   [Voice, Pronoun]
+    ///
+    /// Used by: answerSheet, for the open sheet's crossed pills; History's question
+    /// screen, for a saved answer's.
+    static func incorrectRows(in answer: Answer, doerRowName: DoerRowName) -> [String]? {
+        guard !answer.isCorrect, case .parse(let judgements) = answer.given else { return nil }
+        return judgements.filter { !$0.isCorrect }.map { $0.axis.label(doerRowName: doerRowName) }
     }
 
     /// Each missed row's tip, in card order: under the row's name on a parse card,
@@ -57,7 +69,7 @@ extension QuizModel {
     }
 
     /// The name a tip is shown under: a parse row's label, the one the card and
-    /// rowsMissed(in:) give it. Nil for a question with one verdict, which has no rows.
+    /// incorrectRows(in:) give it. Nil for a question with one verdict, which has no rows.
     ///
     ///     doer          Pronoun
     ///     produce       nil

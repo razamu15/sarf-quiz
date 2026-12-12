@@ -13,7 +13,7 @@ enum SetupAsksBlockChips {
     @MainActor static func asked(_ kinds: [String]) -> some View {
         FlowLayout(spacing: 6, lineSpacing: 6) {
             ForEach(kinds, id: \.self) { kind in
-                Pill(kind, isTicked: true)
+                Pill(kind, mark: .tick)
             }
         }
     }

@@ -75,11 +75,12 @@ func fromMeaningQuestion(about drawn: DrawnWord, in pool: WordPool,
     }
     // CHOICE: the tense, voice, mood and pronoun are the glossary's own, so
     // maʿlūm reads مَعْرُوف, as every chip does.
-    var facts = [FeedbackFact(form: spec.form), FeedbackFact(tense: spec.tense), FeedbackFact(voice: spec.voice)]
+    var facts = rootAndFormFacts(of: spec.root, in: spec.form)
+    facts += [FeedbackFact(tense: spec.tense), FeedbackFact(voice: spec.voice)]
     if let mood = spec.mood {
         facts.append(FeedbackFact(irabState: IrabState(mood)))
     }
-    facts.append(FeedbackFact(doer: drawn.slot))
+    facts += doerFacts(drawn: drawn.slot, everyPronounOfTheWord: [drawn.slot])
     var notes: [String] = []
     if let particle {
         let phrase = MeaningService.verbPhrase(spec, word: drawn.word)

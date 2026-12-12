@@ -1,4 +1,4 @@
-// The callout table: every quiz type has an entry, Break down the word and Write the word have their steps in order with their targets and words, and the two one-tap types have none.
+// The callout table: every quiz type has an entry, Break down the word and Write the word have their four steps in order with their targets and words, and the two one-tap types have none.
 
 import SarfQuiz
 import Testing
@@ -27,6 +27,7 @@ struct QuizGuideWordingTests {
             [.firstParseRow, nil, nil, nil],
             [.checkButton, nil, nil, nil],
             [nil, .answerSheet, .answerSheet, .firstWhyRow],
+            [nil, .answerSheet, .answerSheet, .answerSheet],
         ])
         guard case .callouts(let steps) = QuizGuideWording.plan(for: .identify) else {
             Issue.record("Break down the word has callouts"); return
@@ -35,12 +36,13 @@ struct QuizGuideWordingTests {
         #expect(steps[0].callout(at: .asked)?.line == "Each row is one fact about the word. Some take more than one answer.")
         #expect(steps[1].callout(at: .asked)?.title == "Then tap Check")
         #expect(steps[1].callout(at: .asked)?.line == "You can change your picks until you do.")
-        #expect(steps[2].callout(at: .checkedRight)?.title == "The sheet sums it up")
+        #expect(steps[2].callout(at: .checkedRight)?.title == "The card sums it up")
         #expect(steps[2].callout(at: .checkedRight)?.line == "Tap Full table to see the word in its chart.")
-        #expect(steps[2].callout(at: .checkedMissed)?.title == "Drag up to see why")
-        #expect(steps[2].callout(at: .checkedMissed)?.line == "The sheet says what went wrong, with a tip.")
+        #expect(steps[2].callout(at: .checkedMissed)?.title == "The card counts your mistakes")
+        #expect(steps[2].callout(at: .checkedMissed)?.line == "Each missed row has a tip inside.")
         #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.title == "Tap Why? to see the mistake")
         #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.line == "It puts what you picked beside what it is.")
+        expectSwipeTheCardUp(steps[3])
     }
 
     /// A written word never has Why? buttons, so a miss gets the sheet either way.
@@ -48,6 +50,7 @@ struct QuizGuideWordingTests {
         #expect(targets(of: .produce) == [
             [.promptCard, nil, nil, nil],
             [.typedField, nil, nil, nil],
+            [nil, .answerSheet, .answerSheet, .answerSheet],
             [nil, .answerSheet, .answerSheet, .answerSheet],
         ])
         guard case .callouts(let steps) = QuizGuideWording.plan(for: .produce) else {
@@ -57,9 +60,35 @@ struct QuizGuideWordingTests {
         #expect(steps[0].callout(at: .asked)?.line == "Your answer must match all of them.")
         #expect(steps[1].callout(at: .asked)?.title == "Type it with every ḥaraka")
         #expect(steps[1].callout(at: .asked)?.line == "Then tap Check.")
-        #expect(steps[2].callout(at: .checkedRight)?.title == "The sheet sums it up")
+        #expect(steps[2].callout(at: .checkedRight)?.title == "The card sums it up")
         #expect(steps[2].callout(at: .checkedMissed)?.title == "See where it went wrong")
-        #expect(steps[2].callout(at: .checkedMissed)?.line == "The sheet marks the letters that differ.")
+        #expect(steps[2].callout(at: .checkedMissed)?.line == "The card marks the letters that differ.")
+        expectSwipeTheCardUp(steps[3])
+    }
+
+    /// The answer card's own line is about to change, so no callout quotes it, and
+    /// every callout calls it the card.
+    @Test func noCalloutQuotesTheCardsLineOrSaysSheet() {
+        for quizType in QuizType.allCases {
+            guard case .callouts(let steps) = QuizGuideWording.plan(for: quizType) else { continue }
+            let stages: [QuizGuideStage] = [.asked, .checkedRight, .checkedMissed, .checkedMissedWithWhyButtons]
+            for callout in steps.flatMap({ step in stages.compactMap { step.callout(at: $0) } }) {
+                let words = callout.title + " " + callout.line
+                #expect(!words.contains("Drag up to see why"), "\(quizType): \(words)")
+                #expect(!words.lowercased().contains("sheet"), "\(quizType): \(words)")
+            }
+        }
+    }
+
+    /// Both types' fourth step: the answer card, a line for a right answer and one for a miss.
+    private func expectSwipeTheCardUp(_ step: QuizGuideStep) {
+        #expect(step.callout(at: .asked) == nil)
+        #expect(step.callout(at: .checkedRight)?.title == "Swipe the card up")
+        #expect(step.callout(at: .checkedRight)?.line == "It shows the word's root and its facts.")
+        #expect(step.callout(at: .checkedMissed)?.title == "Swipe the card up")
+        #expect(step.callout(at: .checkedMissed)?.line
+                == "It shows the word's root, its facts and a tip for what you missed.")
+        #expect(step.callout(at: .checkedMissedWithWhyButtons) == step.callout(at: .checkedMissed))
     }
 
     @Test func theOneTapTypesHaveNone() {
@@ -71,6 +100,7 @@ struct QuizGuideWordingTests {
         #expect(QuizGuideWording.next == "Next")
         #expect(QuizGuideWording.done == "Done")
         #expect(QuizGuideWording.skip == "Skip")
-        #expect(QuizGuideWording.stepCount(1, of: 3) == "1 of 3")
+        #expect(QuizGuideWording.stepCount(3, of: 4) == "3 of 4")
+        #expect(QuizGuideWording.stepCount(4, of: 4) == "4 of 4")
     }
 }

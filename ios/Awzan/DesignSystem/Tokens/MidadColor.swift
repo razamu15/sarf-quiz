@@ -113,6 +113,11 @@ public enum Midad {
     /// Paper `#e9e2d5` · Night `#2f2a24`
     public static let wrongSoft = Color(.wrongSoft)
 
+    /// The answer sheet's verdict after a miss: its cross and the words Not quite, on raised or ground, so a miss reads as one. Only there: a wrong chip, option or row mark stays wrong. The same values as sign today, kept apart so the two can change on their own. 6.4:1 on raised in Paper, 6.2:1 in Night.
+    ///
+    /// Paper `#b02e1c` · Night `#f47a5f`
+    public static let missedVerdict = Color(.missedVerdict)
+
     /// Keyboard focus ring: 2px of this, outside a 2px gap in ground (see focus-ring). At least 3:1 on ground, raised and fill.
     ///
     /// Paper `#74571d` · Night `#be9d60`

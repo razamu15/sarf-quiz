@@ -3,11 +3,18 @@
 import SarfCore
 
 extension FeedbackFact {
+    /// The root, by its three letters in Arabic: قدم.
+    ///
+    /// Used by: rootAndFormFacts(of:in:), for the six builders.
+    init(root: Root) {
+        self.init(.root, arabic: root.key, english: nil)
+    }
+
     /// The form: Form II, with its bāb's Arabic name.
     ///
     ///     ii   Form II · بَابُ التَّفْعِيل
     ///
-    /// Used by: the six builders.
+    /// Used by: rootAndFormFacts(of:in:), for the six builders.
     init(form: VerbForm) {
         self.init(.form, arabic: form.fullName.arabic, english: form.name)
     }
@@ -35,9 +42,30 @@ extension FeedbackFact {
 
     /// The pronoun: هِيَ, she.
     ///
-    /// Used by: the parse, from-meaning builders.
+    /// Used by: doerFacts(drawn:everyPronounOfTheWord:), for the parse and from-meaning builders.
     init(doer slot: PronounSlot) {
         self.init(.doer, arabic: slot.term.arabic, english: slot.term.english)
+    }
+
+    /// The pronoun's gender, as the Gender chip says it: مُؤَنَّث, feminine.
+    ///
+    /// Used by: doerFacts(drawn:everyPronounOfTheWord:).
+    init(doerGender gender: GrammaticalGender) {
+        self.init(.doerGender, arabic: gender.term.arabic, english: gender.term.english)
+    }
+
+    /// The pronoun's number, as the Number chip says it: مُثَنًّى, dual.
+    ///
+    /// Used by: doerFacts(drawn:everyPronounOfTheWord:).
+    init(doerNumber number: GrammaticalNumber) {
+        self.init(.doerNumber, arabic: number.term.arabic, english: number.term.english)
+    }
+
+    /// The pronoun's person, as the Person chip says it: غَائِب, 3rd.
+    ///
+    /// Used by: doerFacts(drawn:everyPronounOfTheWord:).
+    init(doerPerson person: GrammaticalPerson) {
+        self.init(.doerPerson, arabic: person.term.arabic, english: person.term.english)
     }
 
     /// The bāb, named by its verb: نَصَرَ يَنْصُرُ, fatḥa / ḍamma.

@@ -167,12 +167,12 @@ extension QuizModel {
         case seeResults
     }
 
-    /// The answer sheet: the verdict, what the word means, a typed miss, the
-    /// word's facts, the tips, and the one button.
+    /// The answer sheet: the verdict, a typed miss, the word's facts, the tips, and
+    /// the one button.
     ///
-    ///     ✕ Not quite · Four rows right · **Pronoun** missed.
-    ///     “she helps / will help” · “you (m) help / will help”          Full table
-    ///     تَنْصُرُ  from نَصَرَ يَنْصُرُ · Form I  ·  مُضَارِع present · …
+    ///     ✕ Not quite · 1 mistake                                      Full table
+    ///     تَنْصُرُ · Root ن ص ر · Verb نَصَرَ يَنْصُرُ · Form I  ·  Tense مُضَارِع present · …
+    ///     ✕ Pronoun
     ///     Pronoun: In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
     ///     Continue
     ///
@@ -180,19 +180,19 @@ extension QuizModel {
     struct AnswerSheetContent: Equatable {
         /// The verdict on the whole question. A parse card is right only if every row is.
         let isCorrect: Bool
-        /// On a wrong parse card, which rows were missed, each row's name a part of its
-        /// own; nil otherwise.
-        let verdictNote: [AnswerSheetNotePart]?
-        /// After a wrong answer, the line the short sheet shows in the note's place, which
+        /// On a wrong parse card, how many rows were wrong; nil otherwise.
+        let verdictNote: String?
+        /// On a wrong parse card, the names of the rows that were wrong, in card order;
+        /// nil otherwise.
+        let incorrectRows: [String]?
+        /// After a wrong answer, the words of the tab on the short sheet's top edge, which
         /// opens it; nil after a right one.
-        let openLine: String?
-        /// Each reading the word's spelling admits, in quotation marks. Empty when it has none.
-        let readings: [String]
+        let seeWhy: String?
         /// The chart the Full table button opens; nil when the word sits in no chart.
         let fullTable: FullTableChart?
         /// A typed answer that missed; nil otherwise.
         let typedMiss: TypedMiss?
-        /// The word, where it is from, its facts in one line, and its notes.
+        /// The word, where it comes from, its facts in a grid, and its notes.
         let facts: AnswerSheetFacts
         /// One for each missed row that has one, in card order, each a rule and its
         /// example under the row's name. None after a right answer.

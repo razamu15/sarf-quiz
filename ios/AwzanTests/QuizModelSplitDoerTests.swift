@@ -80,18 +80,18 @@ struct QuizModelSplitDoerTests {
         let card = try taNsuru(.genderPersonNumber)
         let model = model(asking: card, .genderPersonNumber)
         try answer(model, card.question, wrongAxis: .gender, wrongPick: .grammaticalGender(.feminine))
-        #expect(model.answerSheet?.verdictNote == [.plain("Four rows right · "), .axisName("Gender"),
-                                                   .plain(" missed.")])
+        #expect(model.answerSheet?.verdictNote == "1 mistake")
+        #expect(model.answerSheet?.incorrectRows == ["Gender"])
         #expect(model.firstMissedAxis == .gender)
     }
 
-    /// Seven rows, six right: the line has words for it.
+    /// Seven rows, six right: one mistake, and the row is named.
     @Test func sixOfSevenRowsRight() throws {
         let card = try taNsuru(.genderPersonNumber, in: everyRow)
         let model = model(asking: card, .genderPersonNumber)
         try answer(model, card.question, wrongAxis: .number, wrongPick: .grammaticalNumber(.dual))
-        #expect(model.answerSheet?.verdictNote == [.plain("Six rows right · "), .axisName("Number"),
-                                                   .plain(" missed.")])
+        #expect(model.answerSheet?.verdictNote == "1 mistake")
+        #expect(model.answerSheet?.incorrectRows == ["Number"])
     }
 
     /// The Full table outlines the same cells as on the doer card: she and you (m).

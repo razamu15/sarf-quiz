@@ -17,7 +17,8 @@ import SarfQuiz
 ///     model.tapChip(.pronounSlot(.p3fs), in: .doer)
 ///     model.checkButton            .enabled once every row has a chip
 ///     model.check()
-///     model.answerSheet?.verdictNote   Four rows right · **Pronoun** missed.
+///     model.answerSheet?.verdictNote   1 mistake
+///     model.answerSheet?.incorrectRows [Pronoun]
 ///
 /// It never ends the session. End quiz, Quit and See results go to the quiz cover,
 /// which ends the run.

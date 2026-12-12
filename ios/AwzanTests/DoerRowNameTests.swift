@@ -57,13 +57,12 @@ final class DoerRowNameTests {
         }
     }
 
-    /// The answer sheet's line naming the rows missed, and the tip's row name, both say Subject.
+    /// The answer sheet's wrong rows, and the tip's row name, both say Subject.
     @Test func theAnswerSheetsVerdictLineAndTipsTakeTheWord() throws {
         let model = try model(doerRowName: .subject)
         QuizModelAnswers.taNsuru(model, wrong: [.tense, .doer])
         let sheet = try #require(model.answerSheet)
-        #expect(sheet.verdictNote == [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "),
-                                      .axisName("Subject"), .plain(" missed.")])
+        #expect(sheet.incorrectRows == ["Tense", "Subject"])
         #expect(sheet.tips.map(\.rowName) == ["Tense", "Subject"])
     }
 

@@ -1,4 +1,4 @@
-// The answer sheet's head: Full table beside the verdict, and under it at the accessibility text sizes, whole; and long readings scrolling there so Continue stays in the room.
+// The answer sheet's head: Full table beside the verdict, and under it at the accessibility text sizes, whole; and a tall sheet short of room keeping Continue in it there.
 
 import SwiftUI
 import Testing
@@ -18,8 +18,7 @@ struct AnswerSheetHeadTests {
     private func head(size: DynamicTypeSize) throws -> RenderedView {
         try RenderedView(
             AnswerSheetHead(
-                verdict: .tick, verdictWord: "Correct", verdictNote: nil, openLine: nil, readingLine: nil,
-                readingsOpacity: 1, readingsHiddenFromVoiceOver: false,
+                verdict: .tick, verdictWord: "Correct", verdictNote: nil,
                 fullTable: AnswerSheetButton("Full table") {}
             )
             .frame(width: 342)
@@ -58,16 +57,16 @@ struct AnswerSheetHeadTests {
         #expect(abs(drawn.fullTable.width - alone.width) < 2, "\(drawn.fullTable) \(alone)")
     }
 
-    /// At the largest text the open line holds whole, inside the sheet, and Full table
-    /// stacks under it. The line is measured in a head with no Full table, where it is
-    /// the one `inkMuted`, since Full table's ink edges come close to it.
-    @Test func atTheLargestTextTheOpenLineHoldsAndFullTableIsUnderIt() throws {
+    /// At the largest text the note holds whole, inside the sheet, and Full table stacks
+    /// under it. The note is measured in a head with no Full table, where it is the one
+    /// `inkMuted`, since Full table's ink edges come close to it.
+    @Test func atTheLargestTextTheNoteHoldsAndFullTableIsUnderIt() throws {
         func head(fullTable: AnswerSheetButton?) throws -> RenderedView {
             try RenderedView(
                 AnswerSheetHead(
-                    verdict: .tick, verdictWord: "Correct", verdictNote: nil,
-                    openLine: AnswerSheetButton("Drag up to see why") {}, readingLine: nil,
-                    readingsOpacity: 1, readingsHiddenFromVoiceOver: false, fullTable: fullTable
+                    verdict: .tick, verdictWord: "Correct",
+                    verdictNote: "2 mistakes",
+                    fullTable: fullTable
                 )
                 .frame(width: 342)
                 .environment(\.dynamicTypeSize, .accessibility5)
@@ -82,15 +81,16 @@ struct AnswerSheetHeadTests {
         #expect(line.maxX <= 342, "\(line)")
     }
 
-    /// At the largest text the readings scroll with the details, so a tall sheet short of
-    /// room keeps to its room and Continue stays in it, however long the readings run.
-    @Test func atTheLargestTextLongReadingsLeaveContinueInTheRoom() throws {
-        let readings = Array(repeating: "“they two (f) make (someone) write / will make (someone) write”", count: 3)
+    /// At the largest text a tall sheet short of room keeps to its room, and Continue
+    /// stays in it, however long its notes run.
+    @Test func atTheLargestTextATallSheetShortOfRoomKeepsContinueInTheRoom() throws {
+        let notes = Array(repeating: "It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.", count: 6)
         let drawn = try RenderedView(
             AnswerSheet(
-                verdict: .cross, verdictWord: "Not quite", verdictNote: nil, readings: readings,
+                verdict: .cross, verdictWord: "Not quite", verdictNote: nil, incorrectRows: nil,
                 fullTable: AnswerSheetButton("Full table") {}, diff: nil,
-                facts: AnswerSheetFacts(word: "تَنْصُرُ", source: "from نَصَرَ يَنْصُرُ · Form I", line: [], notes: []),
+                facts: AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: [], source: .sample(verb: "نَصَرَ يَنْصُرُ", note: "Form I"),
+                                        grid: [], notes: notes),
                 tips: [], continueButton: AnswerSheetButton("") {},
                 height: .tall(close: AnswerSheetButton("") {}), room: AnswerSheetRoom(short: nil, tall: 500)
             )

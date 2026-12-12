@@ -7,7 +7,7 @@
 ///     word       تَنْصُرُ
 ///     citation   نَصَرَ يَنْصُرُ
 ///     facts      Form I · مُضَارِع present · مَعْرُوف maʿrūf · مَرْفُوع marfūʿ · هِيَ she · نَصَرَ يَنْصُرُ fatḥa / ḍamma
-///     notes      "One written form, several readings: doer."
+///     notes      "As in لَمْ يَكْتُبْ." (a from-meaning question's particle; a parse card has none)
 ///
 /// Only SarfQuiz makes one.
 ///

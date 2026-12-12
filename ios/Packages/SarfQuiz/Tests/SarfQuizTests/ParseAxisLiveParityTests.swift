@@ -87,9 +87,10 @@ struct ParseAxisLiveParityTests {
         }
     }
 
-    /// Home's three drills: past and present, maʿrūf, marfūʿ. Sound and weak
+    /// The JS's three Home drills: past and present, maʿrūf, marfūʿ. Sound and weak
     /// verbs ask the tense and the doer; the mazīd drill adds the form. None asks
-    /// Voice. From a scratch run of `wordPool()` and `relevance()`.
+    /// Voice. From a scratch run of `wordPool()` and `relevance()`. The app's Mazīd
+    /// fīhi drill also deals majhūl; DrillPresetPlanTests checks its rows.
     @Test func theDrillsRows() {
         let drill = { (verbTypes: Set<VerbType>, forms: Set<VerbForm>) in
             QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf], forms: forms,

@@ -1,4 +1,4 @@
-// The welcome screen's example (يَكْتُبُونَ, its parse card labels, the quiz's own tip) and its two buttons: the Sound verbs drill as Home starts it, and Home.
+// The welcome screen's example (يَكْتُبُونَ, its parse card labels, the pick beside it, the quiz's own tip) and its Start, which lands on Home.
 
 import Foundation
 import SarfQuiz
@@ -27,47 +27,31 @@ final class WelcomeModelTests {
         let example = app.makeWelcomeModel().example
         #expect(example.word == "يَكْتُبُونَ")
         #expect(example.factLabels == ["present", "marfūʿ", "they (m, 3+)"])
-        #expect(example.tip == QuizCopy.tipLine(IntroductionExample.yaktubuna.irabTip))
         #expect(example.tip.rule == "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.")
-        #expect(example.tip.arabicExample == ["يَكْتُبُونَ", "لَنْ يَكْتُبُوا"])
+        #expect(example.tip.arabicExample == nil)
     }
 
-    /// Start my first drill puts the Sound verbs drill up, as Home's Start does, and takes the
-    /// welcome down onto Home, saved as left.
-    @Test func startMyFirstDrillOpensSoundVerbs() async throws {
-        let welcome = app.makeWelcomeModel()
-        welcome.appear()
-        await welcome.startFirstDrill()
-        let run = try #require(app.quizCover?.run)
-        #expect(run.sessionKind == .preset(.salim))
-        #expect(run.plan == DrillPreset.salim.plan(playableTypes: app.playableTypes))
-        #expect(run.plan.quizType == .identify)
-        #expect(welcome.cannotStartFirstDrill == nil)
-        #expect(app.welcome == nil)
-        #expect(app.selectedTab == .home)
-        #expect(app.guidesSeen.welcomeExit == .startedFirstDrill)
+    /// The third step's columns: manṣūb picked beside marfūʿ, labelled as the Why? card
+    /// labels them, with the two words made as the Why? card makes them.
+    @Test func theThirdStepSetsThePickBesideTheWord() throws {
+        let example = app.makeWelcomeModel().example
+        #expect(example.pickedLabel == ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"))
+        #expect(example.pickedLabel == QuizModel.chipLabel(.irabState(.nasb)))
+        #expect(example.rightLabel == QuizModel.chipLabel(.irabState(.raf)))
+        let root = try #require(app.lexicon.root(forKey: IntroductionExample.yaktubuna.rootKey))
+        let pair = try #require(IntroductionExample.yaktubuna.pickedWordPair(root: root, conjugation: app.conjugation))
+        #expect(example.words == WhyCardWordPair(pair))
+        #expect(example.words?.picked == "يَكْتُبُوا")
+        #expect(example.words?.right == "يَكْتُبُونَ")
     }
 
-    @Test func lookAroundFirstLandsOnHome() {
+    /// Start takes the welcome down onto Home, saved as left, and opens no quiz.
+    @Test func startLandsOnHome() {
         app.selectedTab = .tables
-        app.makeWelcomeModel().lookAroundFirst()
+        app.makeWelcomeModel().start()
         #expect(app.welcome == nil)
         #expect(app.selectedTab == .home)
         #expect(app.quizCover == nil)
-        #expect(app.guidesSeen.welcomeExit == .lookedAroundFirst)
-    }
-
-    /// A drill with no words to draw: Start is off with Home's reason, and the welcome stays up.
-    @Test func aDrillThatCantStartSaysWhyAndStaysUp() async {
-        let drills = HomeModel(historyReads: HomeHistoryReads(stats: app.stats), lexicon: app.lexicon,
-                               conjugation: app.conjugation, playableTypes: { [] }, offersStats: { false },
-                               openQuiz: { self.app.openQuiz(drawingFrom: $0, as: $1) }, quotes: [])
-        let welcome = WelcomeModel(example: app.makeWelcomeModel().example, drills: drills, lookAround: {})
-        welcome.appear()
-        await welcome.startFirstDrill()
-        #expect(welcome.cannotStartFirstDrill == .noWords)
-        #expect(app.quizCover == nil)
-        #expect(app.welcome == .firstLaunch)
-        #expect(app.guidesSeen.welcomeExit == nil)
+        #expect(app.guidesSeen.welcomeExit == .started)
     }
 }

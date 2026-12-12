@@ -6,8 +6,8 @@ import SarfQuiz
 // lines, so a step reads as one row and the words are tested without drawing.
 /// Every quiz type's callouts, written out step by step, and the callout's own words.
 ///
-///     identify   1 the first row   2 Check   3 after Check: a Why? row, or the sheet
-///     produce    1 the card        2 the field   3 after Check: the sheet
+///     identify   1 the first row   2 Check       3 after Check: a Why? row, or the answer card   4 the answer card
+///     produce    1 the prompt card 2 the field   3 after Check: the answer card                  4 the answer card
 ///
 /// Used by: QuizGuide (reads a type's plan), QuizGuideCard (the buttons and the count);
 /// QuizGuideWordingTests.
@@ -27,14 +27,22 @@ enum QuizGuideWording {
                     line: "You can change your picks until you do.")),
                 .onceChecked(
                     right: QuizGuideCallout(
-                        target: .answerSheet, title: "The sheet sums it up",
+                        target: .answerSheet, title: "The card sums it up",
                         line: "Tap Full table to see the word in its chart."),
                     missed: QuizGuideCallout(
-                        target: .answerSheet, title: "Drag up to see why",
-                        line: "The sheet says what went wrong, with a tip."),
+                        target: .answerSheet, title: "The card counts your mistakes",
+                        line: "Each missed row has a tip inside."),
                     missedWithWhyButtons: QuizGuideCallout(
                         target: .firstWhyRow, title: "Tap Why? to see the mistake",
                         line: "It puts what you picked beside what it is.")),
+                .onceChecked(
+                    right: QuizGuideCallout(
+                        target: .answerSheet, title: "Swipe the card up",
+                        line: "It shows the word's root and its facts."),
+                    missed: QuizGuideCallout(
+                        target: .answerSheet, title: "Swipe the card up",
+                        line: "It shows the word's root, its facts and a tip for what you missed."),
+                    missedWithWhyButtons: nil),
             ])
         case .produce:
             return .callouts([
@@ -47,11 +55,19 @@ enum QuizGuideWording {
                 // A written word is graded whole, so it never has Why? buttons.
                 .onceChecked(
                     right: QuizGuideCallout(
-                        target: .answerSheet, title: "The sheet sums it up",
+                        target: .answerSheet, title: "The card sums it up",
                         line: "Tap Full table to see the word in its chart."),
                     missed: QuizGuideCallout(
                         target: .answerSheet, title: "See where it went wrong",
-                        line: "The sheet marks the letters that differ."),
+                        line: "The card marks the letters that differ."),
+                    missedWithWhyButtons: nil),
+                .onceChecked(
+                    right: QuizGuideCallout(
+                        target: .answerSheet, title: "Swipe the card up",
+                        line: "It shows the word's root and its facts."),
+                    missed: QuizGuideCallout(
+                        target: .answerSheet, title: "Swipe the card up",
+                        line: "It shows the word's root, its facts and a tip for what you missed."),
                     missedWithWhyButtons: nil),
             ])
         case .derived:
@@ -66,7 +82,7 @@ enum QuizGuideWording {
     static let done = "Done"
     static let skip = "Skip"
 
-    /// Which step this is, of how many: `1 of 3`.
+    /// Which step this is, of how many: `1 of 4`.
     ///
     /// Used by: QuizGuideCard.
     static func stepCount(_ number: Int, of count: Int) -> String {

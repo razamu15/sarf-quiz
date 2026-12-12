@@ -20,15 +20,15 @@ struct GuidesSeenTests {
     @Test func theStoredNamesArePinned() {
         let store = GuidesSeenStoreInMemory()
         let seen = GuidesSeen(store: store)
-        seen.leaveWelcome(.lookedAroundFirst)
+        seen.leaveWelcome(.started)
         seen.endQuizGuide(for: .identify, .skipped)
         seen.endQuizGuide(for: .produce, .finished)
         #expect(store.names == [
-            "guides.welcome": "lookedAroundFirst",
+            "guides.welcome": "started",
             "guides.quiz.identify": "skipped",
             "guides.quiz.produce": "finished",
         ])
-        #expect(WelcomeExit.allCases.map(\.rawValue) == ["startedFirstDrill", "lookedAroundFirst"])
+        #expect(WelcomeExit.allCases.map(\.rawValue) == ["started", "startedFirstDrill", "lookedAroundFirst"])
         #expect(QuizGuideEnding.allCases.map(\.rawValue) == ["finished", "skipped"])
         #expect(QuizType.allCases.map(GuidesSeen.quizGuideKey(for:))
                 == ["guides.quiz.identify", "guides.quiz.produce", "guides.quiz.derived", "guides.quiz.fromMeaning"])

@@ -19,25 +19,13 @@ struct QuizCopyTests {
         #expect(QuizCopy.droppedRowReason == "no word fits every row")
     }
 
-    // MARK: The rows missed
+    // MARK: The wrong rows
 
-    /// The rows right in words, then the rows missed, joined as a list is in English, each
-    /// row's name a part of its own so the sheet can set it in semibold.
-    @Test(arguments: [
-        (4, ["Pronoun"],
-         [.plain("Four rows right · "), .axisName("Pronoun"), .plain(" missed.")]),
-        (3, ["Tense", "Pronoun"],
-         [.plain("Three rows right · "), .axisName("Tense"), .plain(" and "), .axisName("Pronoun"),
-          .plain(" missed.")]),
-        (2, ["Form", "Iʿrāb", "Voice"],
-         [.plain("Two rows right · "), .axisName("Form"), .plain(", "), .axisName("Iʿrāb"), .plain(" and "),
-          .axisName("Voice"), .plain(" missed.")]),
-        (1, ["Tense"], [.plain("One row right · "), .axisName("Tense"), .plain(" missed.")]),
-        (0, ["Form", "Tense"], [.plain("No rows right · "), .axisName("Form"), .plain(" and "), .axisName("Tense"),
-                                .plain(" missed.")]),
-    ] as [(Int, [String], [AnswerSheetNotePart])])
-    func theRowsMissedLine(rightCount: Int, missedLabels: [String], line: [AnswerSheetNotePart]) {
-        #expect(QuizCopy.rowsMissed(rightCount: rightCount, missedLabels: missedLabels) == line)
+    /// The short sheet counts the wrong rows, one in the singular.
+    @Test func theMistakeCount() {
+        #expect(QuizCopy.mistakeCount(1) == "1 mistake")
+        #expect(QuizCopy.mistakeCount(2) == "2 mistakes")
+        #expect(QuizCopy.mistakeCount(7) == "7 mistakes")
     }
 
     // MARK: The diff
@@ -106,16 +94,16 @@ struct QuizCopyTests {
         #expect(QuizCopy.typedFieldPlaceholder == "Type it with its ḥarakāt")
     }
 
-    /// The headline says which verb the word is from, and its form when it has one.
-    @Test func theSourceLine() {
-        #expect(QuizCopy.sourceLine(citation: "نَصَرَ يَنْصُرُ", formName: "Form I") == "from نَصَرَ يَنْصُرُ · Form I")
-        #expect(QuizCopy.sourceLine(citation: "نَصَرَ يَنْصُرُ", formName: nil) == "from نَصَرَ يَنْصُرُ")
-    }
-
-    /// A Form I verb's bāb is named by a verb that has its vowels.
-    @Test func theBabNote() {
-        #expect(QuizCopy.itFollows(babVerb: "نَصَرَ يَنْصُرُ", vowels: "fatḥa / ḍamma")
-                == "It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.")
+    /// Beside the sheet's word: the root's and the verb's names for VoiceOver, the small
+    /// line under the verb, and a pronoun's person. The meaning's cell in the grid has a name.
+    @Test func besideTheSheetsWord() {
+        #expect(QuizCopy.rootLabel == "Root")
+        #expect(QuizCopy.verbLabel == "Verb")
+        #expect(QuizCopy.meaningLabel == "Meaning")
+        #expect(QuizCopy.verbNote(formName: "Form II", babVerb: nil) == "Form II")
+        #expect(QuizCopy.verbNote(formName: "Form I", babVerb: "نَصَرَ يَنْصُرُ") == "Form I · bāb نَصَرَ يَنْصُرُ")
+        #expect(QuizCopy.verbNote(formName: nil, babVerb: nil) == nil)
+        #expect(QuizCopy.person("3rd") == "3rd person")
     }
 
     /// The sheet's handle is a button VoiceOver names for what it does.
@@ -124,9 +112,9 @@ struct QuizCopyTests {
         #expect(QuizCopy.hideTheExplanation == "Hide the explanation")
     }
 
-    /// The short sheet's line after a miss, which opens it.
-    @Test func theLineThatOpensTheShortSheet() {
-        #expect(QuizCopy.dragUpToSeeWhy == "Drag up to see why")
+    /// The short sheet's tab after a miss, which opens it.
+    @Test func theTabThatOpensTheShortSheet() {
+        #expect(QuizCopy.seeWhy == "See why")
     }
 
     /// The Why? button on a missed row, and its card's heads and button.

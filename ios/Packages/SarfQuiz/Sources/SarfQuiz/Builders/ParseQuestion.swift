@@ -46,21 +46,18 @@ func parseQuestion(asking live: [ParseAxisRule], about drawn: DrawnWord, in pool
 }
 
 /// What the answer sheet says about a parse card's word: its facts, its verb's
-/// citation, the bāb, and the rows whose spelling admits more than one answer.
+/// citation and the bāb. It has no notes.
 ///
-///     تَنْصُرُ   facts Form I · مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ · bāb نَصَرَ يَنْصُرُ, fatḥa / ḍamma
+///     تَنْصُرُ   facts root نصر · Form I · مُضَارِع · مَعْرُوف · مَرْفُوع · هِيَ · bāb نَصَرَ يَنْصُرُ, fatḥa / ḍamma
 ///                citation نَصَرَ يَنْصُرُ
-///                notes One written form, several readings: doer.
-///
-/// Asked by gender, person and number, the last note names "gender and person";
-/// أَنْصُرُ's names none, though its Gender row takes both.
 ///
 /// The bāb is taught here and never asked: one word doesn't show it, its citation does.
 ///
 /// Used by: parseQuestion(asking:about:in:using:).
 private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPool) -> Feedback {
     let spec = drawn.conjugationSpec
-    var facts = [FeedbackFact(form: spec.form), FeedbackFact(tense: spec.tense)]
+    var facts = rootAndFormFacts(of: spec.root, in: spec.form)
+    facts.append(FeedbackFact(tense: spec.tense))
     switch spec.tense {
     case .madi, .mudari: facts.append(FeedbackFact(voice: spec.voice))
     // The command has one voice, so it isn't named.
@@ -76,9 +73,11 @@ private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPo
         case .mabni: facts.append(FeedbackFact(irabState: .mabni))
         }
     }
-    facts.append(FeedbackFact(doer: drawn.slot))
+    // CHOICE: the pronouns named are those of the drawn chart, the one the tense, voice
+    // and iʿrāb facts name. تَكَاتَبُوا drawn as the past's هُمْ does not name the command's أَنْتُمْ.
+    let slotsSpeltAlike = spec.tense.slots.filter { pool.conjugation.conjugate(spec, slot: $0) == drawn.word }
+    facts += doerFacts(drawn: drawn.slot, everyPronounOfTheWord: slotsSpeltAlike)
 
-    var notes: [String] = []
     // CHOICE: the bāb is a fact when the form is chosen, not when a bāb is
     // recorded: only Form I has one, and a Form I word can't be written without it.
     switch spec.form {
@@ -87,8 +86,9 @@ private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPo
             preconditionFailure("\(spec.root.key) has a Form I word but no bāb")
         }
         facts.append(FeedbackFact(bab: bab))
+    // Only Form I has a bāb to name.
     case .ii, .iii, .iv, .v, .vi, .vii, .viii, .ix, .x:
-        notes.append("\(spec.form.fullName.english) takes no bāb.")
+        break
     }
 
     // Every verb the pool draws has a citation: its past and present he-forms.
@@ -96,37 +96,7 @@ private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPo
         preconditionFailure("\(spec.root.key) has no citation in \(spec.form.name)")
     }
 
-    // A row with several right chips is the card's lesson: تَنْصُرُ is she and you (m).
-    let collapsed = rows.filter { row in
-        switch row.axis {
-        case .form, .tense, .mood, .voice, .doer, .person:
-            return row.correctKeys.count > 1
-        // One reading can take two chips here: أَنَا is both genders.
-        // So the row is named only when the readings differ in it.
-        case .gender:
-            return Set(readingSlots(of: drawn, in: pool).map(\.gender)).count > 1
-        case .number:
-            return Set(readingSlots(of: drawn, in: pool).map(\.number)).count > 1
-        }
-    }.map { readingsNoteName(of: $0.axis) }
-    if !collapsed.isEmpty {
-        notes.append("One written form, several readings: \(collapsed.joined(separator: " and ")).")
-    }
     return Feedback(readings: parseReadings(of: drawn, rows: rows, in: pool),
-                    word: drawn.word, citation: citation, facts: facts, notes: notes)
+                    word: drawn.word, citation: citation, facts: facts, notes: [])
 }
 
-/// A row's name inside the "several readings" note, in lower case. The note is saved
-/// with the question, so the doer's row keeps one fixed name here, not the displayed word. The other rows do not depend on it.
-///
-///     .doer    who the doer can be
-///     .mood    iʿrāb
-///
-/// Used by: parseFeedback's note.
-private func readingsNoteName(of axis: ParseAxis) -> String {
-    switch axis {
-    case .doer: return "who the doer can be"
-    case .form, .tense, .mood, .voice, .gender, .person, .number:
-        return axis.label(doerRowName: .pronoun).lowercased()
-    }
-}

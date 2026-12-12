@@ -1,26 +1,24 @@
-// The answer sheet's middle: a typed miss's diff, the word with its facts and notes, and each tip under its row's name.
+// The answer sheet's middle: a typed miss's diff, the word beside where it comes from, its facts, the wrong rows as pills, its notes, and each tip under its row's name.
 
 import SwiftUI
 
-/// The blocks between the answer sheet's head and Continue: a typed miss's diff,
-/// the word with its facts and notes, then the tips, each under its row's name in
-/// semibold, the lightbulb beside the first.
+/// The blocks between the answer sheet's head and Continue: a typed miss's diff, the
+/// word beside its root and verb, its facts in a grid, a parse card's wrong rows as
+/// crossed pills, its notes, then the tips, each under its row's name in semibold, the
+/// lightbulb beside the first.
 ///
 ///     (a typed answer's diff, on a miss)
-///     تَكْتُبُ                              from كَتَبَ يَكْتُبُ · Form I
+///     [ق] [د] [م]                يُقَدِّمَانِ
+///     قَدَّمَ يُقَدِّمُ                  masculine
+///     Form II             dual · 3rd person
 ///     ─────────────────────────────────────
-///        هِيَ        مَرْفُوع      مَعْرُوف      مُضَارِع
-///        she        marfūʿ       maʿrūf       present
+///     Tense      Voice      Iʿrāb
+///     مُضَارِع     مَعْرُوف     مَرْفُوع
+///     present    maʿrūf     marfūʿ
 ///     ─────────────────────────────────────
-///     It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
-///
-///     💡 **Iʿrāb**
-///        The ن is gone, so it is not marfūʿ. … يَكْتُبُونَ · يَكْتُبُوا
-///        **Voice**
-///        A ḍamma on the prefix means majhūl. … يُكْتَبُ · يَكْتُبُ
-///
-/// The fact line runs right to left and wraps to a second line when it is full; the
-/// Arabic keeps its size.
+///     ✕ Pronoun
+///     💡 **Pronoun**
+///        The ending ـَانِ … is هُمَا. يُقَدِّمَانِ
 ///
 /// CHOICE: a view of its own, so the sheet can scroll it between the head and
 /// Continue, and a test can draw it outside the scroll view, which an offscreen
@@ -30,6 +28,8 @@ import SwiftUI
 /// AnswerSheetTests.
 struct AnswerSheetDetails: View {
     let diff: AnswerDiff?
+    /// The names of the parse rows that were wrong, in card order; nil for none.
+    let incorrectRows: [String]?
     let facts: AnswerSheetFacts
     /// One for each missed row that has one, in card order.
     let tips: [AnswerSheetTip]
@@ -39,39 +39,13 @@ struct AnswerSheetDetails: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space3) {
             if let diff { diff }
-            headline
-            if !facts.line.isEmpty { factLine }
+            AnswerSheetWordBlock(facts: facts)
+            if !facts.grid.isEmpty { AnswerSheetFactGrid(facts: facts.grid) }
+            if let incorrectRows { AnswerSheetWrongRows(rowNames: incorrectRows) }
             if !facts.notes.isEmpty { notes }
             if !tips.isEmpty { tipList }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    /// The word, large, and where it is from, beside it; the second under the first when
-    /// the two don't fit a line.
-    private var headline: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .firstTextBaseline, spacing: Midad.space3) {
-                word
-                Spacer(minLength: Midad.space3)
-                source
-            }
-            VStack(alignment: .leading, spacing: 0) {
-                word
-                source
-            }
-        }
-    }
-
-    private var word: some View {
-        Text(facts.word)
-            .typeStyle(.arabicTitle)
-            .foregroundStyle(Midad.ink)
-    }
-
-    private var source: some View {
-        RunningText(facts.source, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
-            .foregroundStyle(Midad.inkMuted)
     }
 
     private var notes: some View {
@@ -82,19 +56,6 @@ struct AnswerSheetDetails: View {
                     .foregroundStyle(Midad.inkMuted)
             }
         }
-    }
-
-    /// The facts in one line between two rules, the first on the right.
-    private var factLine: some View {
-        FlowLayout(spacing: Midad.space5, lineSpacing: Midad.space2, isRightToLeft: true) {
-            ForEach(Array(facts.line.enumerated()), id: \.offset) { _, fact in
-                AnswerSheetFactCell(fact: fact)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .trailing)
-        .padding(.vertical, Midad.space2)
-        .overlay(alignment: .top) { Rectangle().fill(Midad.line).frame(height: 1) }
-        .overlay(alignment: .bottom) { Rectangle().fill(Midad.line).frame(height: 1) }
     }
 
     // CHOICE: one lightbulb for the whole list, beside the first tip, so several tips
@@ -110,7 +71,6 @@ struct AnswerSheetDetails: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 0) {
                         if let rowName = tip.rowName {
-                            // Set as the line under the verdict sets a row's name.
                             Text(verbatim: rowName)
                                 .fontWeight(.semibold)
                                 .typeStyle(.body)

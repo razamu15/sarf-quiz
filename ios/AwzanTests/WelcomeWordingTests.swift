@@ -10,12 +10,13 @@ struct WelcomeWordingTests {
         #expect(AppWording.tagline == "The easiest way to learn ṣarf")
     }
 
-    @Test func theStepsAndTheButtons() {
-        #expect([WelcomeWording.seeAWord, WelcomeWording.sayWhatItIs, WelcomeWording.seeWhy]
-                == ["You see a word", "You say what it is", "You see why"])
+    @Test func theStepsAndTheButton() {
+        #expect([WelcomeWording.readAVerb, WelcomeWording.breakItDown, WelcomeWording.learnFromEveryMistake]
+                == ["Read an Arabic verb", "Break it down", "Learn from every mistake"])
+        #expect(WelcomeWording.breakItDownLine == "Pick its tense, iʿrāb and pronoun.")
+        #expect(WelcomeWording.learnFromEveryMistakeLine == "Compare side by side to see what’s wrong.")
         #expect(WelcomeWording.stepNumber(2) == "Step 2")
-        #expect(WelcomeWording.startFirstDrill == "Start my first drill")
-        #expect(WelcomeWording.lookAroundFirst == "Look around first")
+        #expect(WelcomeWording.start == "Start")
     }
 
     @Test func moresRow() {

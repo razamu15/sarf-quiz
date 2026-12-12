@@ -29,10 +29,8 @@ extension QuizModel {
                 preconditionFailure("the answer judges a \(judgement.axis) row its card does not ask")
             }
             let tip = tips.first { $0.category == JudgementCategory(judgement.axis) }.map { QuizCopy.tipLine($0.tip) }
-            let words = answer.pickedWordPair(in: judgement.axis, root: root, conjugation: conjugation).map {
-                WhyCardWordPair(picked: $0.pickedWord, pickedLetters: $0.pickedWordDiffering,
-                                right: $0.cardWord, rightLetters: $0.cardWordDiffering)
-            }
+            let words = answer.pickedWordPair(in: judgement.axis, root: root, conjugation: conjugation)
+                .map(WhyCardWordPair.init)
             // A row with nothing to explain gets no button.
             if tip == nil && words == nil { continue }
             explanations[judgement.axis] = RowExplanation(

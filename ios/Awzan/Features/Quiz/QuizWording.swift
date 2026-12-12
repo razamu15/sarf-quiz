@@ -21,8 +21,7 @@ extension WordSpec {
 /// The Quiz screen's own sentences and button words.
 ///
 ///     count(now: 2, total: 10)                                  3 of 10
-///     rowsMissed(rightCount: 4, missedLabels: ["Pronoun"])
-///                                                               Four rows right · **Pronoun** missed.
+///     mistakeCount(2)                                           2 mistakes
 ///     divergesAt(3)                                             It diverges at letter 4.
 ///     lettersDiffer(3)                                          3 letters differ.
 ///
@@ -106,47 +105,22 @@ enum QuizCopy {
     /// Used by: QuizModel.AnswerSheetContent.verdictWord.
     static let notQuite = "Not quite"
 
-    // CHOICE: the line names each row missed and ends "missed". A row is missed by a
-    // wrong pick as well as by a right chip left out, and the line reads the same for both.
-    /// The line under ✕ on a parse card: how many rows were right, in words, and
-    /// the labels of the rows missed, in card order. Each label is its own part, so
-    /// the sheet can set it in semibold.
+    /// The line under ✕ on a parse card: how many rows were wrong.
     ///
-    ///     4, [Pronoun]          Four rows right · **Pronoun** missed.
-    ///     3, [Tense, Pronoun]   Three rows right · **Tense** and **Pronoun** missed.
-    ///     0, [Form, Tense, Voice]           No rows right · **Form**, **Tense** and **Voice** missed.
-    ///     6, [Number]                       Six rows right · **Number** missed.
+    ///     1   1 mistake
+    ///     3   3 mistakes
     ///
-    /// Used by: QuizModel.answerSheet; QuizCopyTests.
-    static func rowsMissed(rightCount: Int, missedLabels: [String]) -> [AnswerSheetNotePart] {
-        guard let lastMissed = missedLabels.last else {
-            preconditionFailure("a card with no row missed has no line naming the rows missed")
-        }
-        let rowsRight: String
-        // A wrong card has at most six of its seven rows right: its doer asked by gender, person and number.
-        switch rightCount {
-        case 0: rowsRight = "No rows right"
-        case 1: rowsRight = "One row right"
-        case 2: rowsRight = "Two rows right"
-        case 3: rowsRight = "Three rows right"
-        case 4: rowsRight = "Four rows right"
-        case 5: rowsRight = "Five rows right"
-        case 6: rowsRight = "Six rows right"
-        default: preconditionFailure("a parse card has seven rows at most, so a wrong one has at most six right, not \(rightCount)")
-        }
-        // Each label but the last is followed by ", ", and the one before the last by " and ".
-        var line: [AnswerSheetNotePart] = [.plain("\(rowsRight) · ")]
-        for (index, label) in missedLabels.dropLast().enumerated() {
-            line += [.axisName(label), .plain(index == missedLabels.count - 2 ? " and " : ", ")]
-        }
-        return line + [.axisName(lastMissed), .plain(" missed.")]
+    /// Used by: QuizModel.mistakeCount(in:); QuizCopyTests.
+    static func mistakeCount(_ count: Int) -> String {
+        precondition(count > 0, "a card with no row wrong has no mistakes to count")
+        return count == 1 ? "1 mistake" : "\(count) mistakes"
     }
 
-    /// The line that stands in for the note on a short sheet after a wrong answer, any
-    /// kind of question, and opens the sheet.
+    /// The tab on a short sheet's top edge after a wrong answer, any kind of question,
+    /// which opens the sheet.
     ///
     /// Used by: QuizModel.answerSheet; QuizCopyTests.
-    static let dragUpToSeeWhy = "Drag up to see why"
+    static let seeWhy = "See why"
 
     /// The label of the typed word in a typed miss.
     ///
@@ -180,23 +154,40 @@ enum QuizCopy {
         "\(count) letters differ."
     }
 
-    /// Which verb the sheet's word is from, and its form when it has one.
+    /// What VoiceOver calls the root's tiles beside the sheet's word.
     ///
-    ///     نَصَرَ يَنْصُرُ, Form I   →   from نَصَرَ يَنْصُرُ · Form I
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static let rootLabel = "Root"
+
+    /// What VoiceOver calls the verb beside the sheet's word.
     ///
-    /// Used by: QuizModel.answerSheetFacts(of:).
-    static func sourceLine(citation: String, formName: String?) -> String {
-        guard let formName else { return "from \(citation)" }
-        return "from \(citation) · \(formName)"
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static let verbLabel = "Verb"
+
+    /// The name over the verb's meaning in the sheet's grid.
+    ///
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static let meaningLabel = "Meaning"
+
+    /// The small line under the sheet's verb: its form, and a Form I verb's bāb by the
+    /// verb that names it. Nil when neither is known.
+    ///
+    ///     Form II                    →   Form II
+    ///     Form I, نَصَرَ يَنْصُرُ       →   Form I · bāb نَصَرَ يَنْصُرُ
+    ///
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static func verbNote(formName: String?, babVerb: String?) -> String? {
+        let parts = [formName, babVerb.map { "bāb \($0)" }].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
-    /// The note naming a Form I verb's bāb, by a verb that has its vowels.
+    /// A pronoun's person under the sheet's word.
     ///
-    ///     نَصَرَ يَنْصُرُ, fatḥa / ḍamma   →   It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.
+    ///     3rd   →   3rd person
     ///
-    /// Used by: QuizModel.answerSheetFacts(of:).
-    static func itFollows(babVerb: String, vowels: String) -> String {
-        "It follows \(babVerb), \(vowels)."
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    static func person(_ ordinal: String) -> String {
+        "\(ordinal) person"
     }
 
     /// The small button in the sheet's head that opens the chart.
@@ -248,12 +239,12 @@ enum QuizCopy {
 
     /// The head of the Why? card's column of what was picked.
     ///
-    /// Used by: QuizWhySection; QuizCopyTests.
+    /// Used by: QuizWhySection, the welcome screen's third step; QuizCopyTests.
     static let whyYouPicked = "You picked"
 
     /// The head of the Why? card's column of what the row is.
     ///
-    /// Used by: QuizWhySection; QuizCopyTests.
+    /// Used by: QuizWhySection, the welcome screen's third step; QuizCopyTests.
     static let whyItIs = "It is"
 
     /// The Why? card's one button, which closes it.

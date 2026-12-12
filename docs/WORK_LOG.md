@@ -7,6 +7,30 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-11 — user testing, round 3: the welcome screen and the answer card
+
+On branch `u/ut3` (two units, `u/ut3-welcome` and `u/ut3-sheet`, merged). Not in main. Review page:
+`.lavish/user-testing-3/`.
+
+- **Welcome:** one Start button, pinned to the foot, lands on Home. New headings. Step 3 draws the Why? card's two
+  columns.
+- **Mazīd fīhi drill** deals both voices, so its cards ask Voice.
+- **Walkthrough:** a fourth step, on the answer card, for both quiz types.
+- **Answer card:** "Not quite" is red (its own token). The readings line is gone. A "See why" tab with a bouncing
+  chevron sits on the card's top edge after a miss. The card shows the root, the verb, the root's Form I verb for
+  Forms II to X, and the facts as a labelled grid.
+- **After his review, the same day:** step 3 reads "Learn from every mistake" and its tip has no Arabic. The closed
+  card counts the mistakes and the open card shows a crossed chip for each wrong row, under the attributes. The
+  Form I row is taken out again, with its fact kind, and so is the "takes no bāb" line. A meaning's cell is named
+  Meaning. Step 3's line is shortened. Spec D-93 to D-97, ledger D133 to D137.
+- **After his layout review, later the same day:** the card's top block is side by side. Root tiles over the verb
+  on the left, the form (and a Form I verb's bāb) on a small line under the verb; the word large on the right with
+  its pronoun's gender, number and person under it. The grid reads Tense, Voice, Iʿrāb. The "It follows" and
+  "several readings" sentences are gone. A word that is several pronouns has a line for each. Spec D-98 and D-99,
+  ledger D138 and D139. Options page:
+  `.lavish/user-testing-3/card-options.html`.
+- Cards: `docs/max/cards/ut3-welcome.md`, `docs/max/cards/ut3-sheet.md`.
+
 ## 2026-12-09 — the doer row is called Pronoun, with a lever for Subject
 
 - "Who the doer can be" reads **Pronoun** wherever the row is named: quiz card, Why? card, answer sheet, Results,

@@ -12,8 +12,8 @@ import SwiftUI
 // outside the scroll view, which an offscreen drawing leaves blank.
 /// One saved question exactly as it was offered: the ask and the card; every
 /// option or chip in its saved order, each picked or not and right or not, as
-/// the quiz drew it once checked; then the verdict, the rows missed, the
-/// readings and Full table; a typed miss's diff, the facts and the tips.
+/// the quiz drew it once checked; then the verdict, the rows missed and Full
+/// table; a typed miss's diff, the facts and the tips.
 ///
 ///     Break down this word
 ///     تَنْصُرُ  “to help”
@@ -42,6 +42,7 @@ struct HistoryQuestionContent: View {
                                expected: miss.expected, expectedLabel: QuizCopy.expectedLabel,
                                marking: miss.differingClusters, note: miss.note)
                 },
+                incorrectRows: model.incorrectRows,
                 facts: model.facts,
                 tips: model.tips)
         }

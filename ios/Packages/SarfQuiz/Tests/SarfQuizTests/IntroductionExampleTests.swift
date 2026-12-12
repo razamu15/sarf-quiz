@@ -1,4 +1,4 @@
-// The welcome screen's word: the conjugation service makes يَكْتُبُونَ from it, and a real parse card of that word gets the example's tip on a mixed-up Iʿrāb row.
+// The welcome screen's word: the conjugation service makes يَكْتُبُونَ from it, and a real parse card of that word gets the example's tip and word pair for the example's pick on the Iʿrāb row.
 
 import Foundation
 import SarfCore
@@ -18,24 +18,36 @@ struct IntroductionExampleTests {
 
     @Test func itsWordIsYaktubuna() throws {
         let root = try #require(lexicon.root(forKey: example.rootKey))
-        let word = conjugation.conjugate(ConjugationSpec(root: root, form: example.form, shape: example.shape),
-                                         slot: example.slot)
-        #expect(word == "يَكْتُبُونَ")
+        #expect(example.word(root: root, conjugation: conjugation) == "يَكْتُبُونَ")
     }
 
-    /// The Iʿrāb state it names is the chart's own mood.
+    /// The Iʿrāb state it names is the chart's own mood, and the state it picks is another.
     @Test func itsIrabStateIsItsChartsMood() {
         #expect(example.shape.mood == .raf)
         #expect(example.irabState == .raf)
+        #expect(example.irabStatePicked == .nasb)
     }
 
     /// The tip the welcome shows is the one the quiz gives: a card of يَكْتُبُونَ with
-    /// manṣūb or majzūm picked on its Iʿrāb row gets it through the public lookup.
+    /// the example's pick on its Iʿrāb row gets it through the public lookup. Majzūm
+    /// gets the same tip.
     @Test func itsTipIsTheOneTheIrabRowGives() throws {
         let card = try card()
-        #expect(try irabTip(card, picked: [.nasb]) == example.irabTip)
+        #expect(try irabTip(card, picked: [example.irabStatePicked]) == example.irabTip)
         #expect(try irabTip(card, picked: [.jazm]) == example.irabTip)
         #expect(example.irabTip.english == "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.")
+    }
+
+    /// The two words the welcome sets side by side are the ones the Why? card would show
+    /// for a card of يَكْتُبُونَ with the example's pick on its Iʿrāb row.
+    @Test func itsWordPairIsTheOneTheWhyCardShows() throws {
+        let root = try #require(lexicon.root(forKey: example.rootKey))
+        let pair = try #require(example.pickedWordPair(root: root, conjugation: conjugation))
+        #expect(pair.pickedWord == "يَكْتُبُوا")
+        #expect(pair.cardWord == "يَكْتُبُونَ")
+        #expect(!pair.pickedWordDiffering.isEmpty && !pair.cardWordDiffering.isEmpty)
+        let answer = try graded(try card(), irabPicked: [example.irabStatePicked])
+        #expect(answer.pickedWordPair(in: .mood, root: root, conjugation: conjugation) == pair)
     }
 
     // MARK: Helpers
@@ -59,11 +71,16 @@ struct IntroductionExampleTests {
                              using: &random)
     }
 
-    /// The Iʿrāb row's tip with `states` picked there and every other row right.
-    private func irabTip(_ card: Question, picked states: Set<IrabState>) throws -> Tip? {
+    /// The card graded with `states` picked on the Iʿrāb row and every other row right.
+    private func graded(_ card: Question, irabPicked states: Set<IrabState>) throws -> Answer {
         let rows = try #require(parseRows(of: card), "a parse card's response is its rows")
         let picks = rightPicks(for: rows).merging([.mood: Set(states.map { OptionKey.irabState($0) })]) { _, new in new }
-        let answer = grade(card, .parse(picked: picks), answeredAt: Date(timeIntervalSince1970: 0))
+        return grade(card, .parse(picked: picks), answeredAt: Date(timeIntervalSince1970: 0))
+    }
+
+    /// The Iʿrāb row's tip with `states` picked there and every other row right.
+    private func irabTip(_ card: Question, picked states: Set<IrabState>) throws -> Tip? {
+        let answer = try graded(card, irabPicked: states)
         let confusion = try #require(Confusion.all(in: answer).first { $0.category == .mood }, "the Iʿrāb row was missed")
         return Tip.answering(confusion, in: card)
     }

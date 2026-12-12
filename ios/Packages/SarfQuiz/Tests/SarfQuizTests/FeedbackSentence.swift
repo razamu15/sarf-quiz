@@ -13,7 +13,8 @@ extension Feedback {
     func sentence(for category: QuestionCategory) -> String {
         switch category {
         case .parse:
-            let parse = facts.filter { $0.kind != .bab }.map { fact -> String in
+            // The root and the pronoun's parts were added after the cards were dumped.
+            let parse = facts.filter { ![.bab, .root, .doerGender, .doerNumber, .doerPerson].contains($0.kind) }.map { fact -> String in
                 switch fact.kind {
                 case .form:  return fact.english ?? ""
                 case .tense: return "فِعْل \(fact.arabic ?? "")"

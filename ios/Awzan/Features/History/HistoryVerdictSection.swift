@@ -1,4 +1,4 @@
-// A saved question's verdict, as the answer sheet's head gave it: ✓ or ✕, the rows missed, the readings, and Full table.
+// A saved question's verdict, as the answer sheet gave it: ✓ or ✕, how many rows were wrong, and Full table.
 
 import SwiftUI
 
@@ -7,13 +7,12 @@ import SwiftUI
 // styles inline. FUTURE FIX, one sheet head: a public head in the design system,
 // read by the sheet and by this.
 /// What the answer sheet said once the question was checked, inline: the verdict
-/// and its word in its colour; on a wrong parse card which rows were missed; the
-/// readings; and Full table beside them when the word's chart can be drawn, or a
-/// line saying this version can't draw it.
+/// and its word in its colour; on a wrong parse card how many rows were wrong; and
+/// Full table beside them when the word's chart can be drawn, or a line saying this
+/// version can't draw it.
 ///
 ///     ✕ Not quite                                          [▦ Full table]
-///     Four rows right · **Pronoun** missed.
-///     “she helps / will help” · “you (m) help / will help”
+///     1 mistake
 ///
 /// Used by: HistoryQuestionContent, under the answers.
 struct HistoryVerdictSection: View {
@@ -27,23 +26,16 @@ struct HistoryVerdictSection: View {
         HStack(alignment: .top, spacing: Midad.space3) {
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: Midad.space2) {
-                    model.verdict.image(size: verdictMarkSize)
+                    model.verdict.answerSheetImage(size: verdictMarkSize)
                     Text(model.verdictWord)
                         .typeStyle(.verdict)
-                        .foregroundStyle(model.verdict.color)
+                        .foregroundStyle(model.verdict.answerSheetColor)
                 }
                 .accessibilityElement(children: .combine)
                 if let verdictNote = model.verdictNote {
-                    AnswerSheet.noteText(verdictNote)
+                    Text(verbatim: verdictNote)
                         .typeStyle(.body)
                         .foregroundStyle(Midad.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                if let readingLine = AnswerSheet.readingLine(model.readings) {
-                    Text(readingLine)
-                        .typeStyle(.reading)
-                        .foregroundStyle(Midad.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
                 if case .notDrawableNow = model.fullTable {
                     Hint(HistoryCopy.fullTableNotDrawable)

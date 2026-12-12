@@ -68,7 +68,7 @@ v1 has no analytics, no accounts and a privacy label of *"Data not collected"*, 
                                            │ Same setup again ──▶ a new QUIZ, fresh draw
 ```
 
-**Flow 1 — first run.** Welcome screen (once) → *Start my first drill* (or *Look around first*, to Home) → Quiz (5 words) with callouts on the first
+**Flow 1 — first run.** Welcome screen (once) → *Start* → Home → a drill → Quiz (5 words) with callouts on the first
 question → Results → Done → Home, where *See my weak spots* appears once there is history and the Stats page is offered (D-83, D-84).
 
 **Flow 2 — the answer loop.** Read the card → answer (one tap / tick-and-Check / type-and-Check) → the sheet rises with
