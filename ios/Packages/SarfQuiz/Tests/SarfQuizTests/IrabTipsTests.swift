@@ -143,7 +143,7 @@ struct IrabTipsTests {
                       _ slot: PronounSlot, moods: Set<Mood> = [.raf, .nasb, .jazm]) throws -> Question {
         let plan = QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: moods,
-            forms: [.i, .ii, .iv], verbTypes: [.salim, .mudaaf, .naqisWaw, .naqisYa], length: .fixed(10))
+            forms: [.i, .ii, .iv], verbTypes: [.salim, .mudaaf, .naqisWaw, .naqisYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
         let live: [ParseAxisRule]? = switch Relevance(of: pool, droppedForSession: []) {
         case .parseCard(let live, _): live

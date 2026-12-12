@@ -9,7 +9,7 @@ struct SetupCounterDoerStyleTests {
     private let counter: SetupCounter
     /// Practice's first-open plan: sound verbs in forms I, II and X, past and present active marfūʿ, parsed.
     private let firstOpen = QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                                     forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+                                     forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
     init() throws {
         counter = SetupCounter(lexicon: try LexiconService.load(), conjugation: try ConjugationService.load())

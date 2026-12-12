@@ -9,20 +9,22 @@ func derivedKindQuestion(from pool: WordPool, using random: inout some RandomSou
     derivedQuestionFromSomeVerb(in: pool, using: &random, asking: derivedKindQuestion(about:in:using:))
 }
 
-/// Which noun type one of this verb's nouns is, the noun picked at random. The
-/// options are the three noun types; each one the verb spells as this noun is
+/// Which noun type one of this verb's nouns is, the noun picked at random from the
+/// kinds the plan ticks. The options are the three noun types; each one the verb spells as this noun is
 /// right, and one pick answers it.
 ///
 ///     مُسْتَخْرِج "to extract"   →   ism fāʿil ✓ · ism mafʿūl · maṣdar
 ///     مُشْتَقّ "to derive"       →   ism fāʿil ✓ · ism mafʿūl ✓ · maṣdar
 ///
-/// Nil when the verb has none.
+/// Nil when the verb has no noun of a kind the plan ticks.
 ///
 /// Used by: derivedKindQuestion(from:using:), its tests.
 func derivedKindQuestion(about verb: RootInForm, in pool: WordPool,
                          using random: inout some RandomSource) -> Question? {
     let nouns = pool.conjugation.derivedNouns(of: verb)
-    guard let noun = nouns.randomElement(using: &random) else { return nil }
+    // The noun asked about is of a kind the plan ticks; the right answers may be of any kind.
+    let askableNouns = pool.conjugation.derivedNouns(of: verb, among: pool.plan.derivedNounTypes)
+    guard let noun = askableNouns.randomElement(using: &random) else { return nil }
 
     // Two noun types spelt alike are both right: مُشْتَقّ is the ism fāʿil and the
     // ism mafʿūl of اِشْتَقَّ.

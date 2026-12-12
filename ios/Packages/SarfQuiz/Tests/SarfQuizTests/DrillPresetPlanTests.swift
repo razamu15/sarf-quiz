@@ -63,16 +63,16 @@ struct DrillPresetPlanTests {
         let charts = (tenses: Set<Tense>([.madi, .mudari]), voices: Set<Voice>([.malum]), moods: Set<Mood>([.raf]))
         #expect(DrillPreset.salim.plan(playableTypes: playable) == QuizPlan(
             quizType: .identify, tenses: charts.tenses, voices: charts.voices, moods: charts.moods,
-            forms: [.i], verbTypes: [.salim, .mudaaf], length: .fixed(5)))
+            forms: [.i], verbTypes: [.salim, .mudaaf], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(5)))
         #expect(DrillPreset.mutall.plan(playableTypes: playable) == QuizPlan(
             quizType: .identify, tenses: charts.tenses, voices: charts.voices, moods: charts.moods,
             forms: [.i], verbTypes: [.ajwafWaw, .ajwafYa, .naqisWaw, .naqisYa, .mithalWaw, .mithalYa],
-            length: .fixed(5)))
+            derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(5)))
         #expect(DrillPreset.mazeed.plan(playableTypes: playable) == QuizPlan(
             quizType: .identify, tenses: charts.tenses, voices: [.malum, .majhul], moods: charts.moods,
             forms: [.ii, .iii, .iv, .v, .vi, .vii, .viii, .ix, .x],
             verbTypes: [.salim, .mudaaf, .mithalWaw, .mithalYa, .ajwafWaw, .ajwafYa, .naqisWaw, .naqisYa],
-            length: .fixed(5)))
+            derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(5)))
     }
 
     /// The startup guard the Home spec asks for: every drill, under v1's gate and

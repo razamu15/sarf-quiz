@@ -105,7 +105,7 @@ struct TenseTipsTests {
         let plan = QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul],
             moods: [.raf, .nasb, .jazm], forms: [.i, .ii, .iv, .v, .vii],
-            verbTypes: [.salim, .mudaaf, .naqisWaw, .naqisYa], length: .fixed(10))
+            verbTypes: [.salim, .mudaaf, .naqisWaw, .naqisYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
         let live: [ParseAxisRule]? = switch Relevance(of: pool, droppedForSession: []) {
         case .parseCard(let live, _): live

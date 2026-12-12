@@ -11,13 +11,13 @@ import Testing
 private let sweptPlans: [QuizPlan] = [
     QuizPlan(quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul],
              moods: [.raf, .nasb, .jazm], forms: [.i, .ii, .iv, .viii, .x],
-             verbTypes: [.salim, .mudaaf, .ajwafWaw, .naqisYa, .mithalWaw], length: .fixed(10)),
+             verbTypes: [.salim, .mudaaf, .ajwafWaw, .naqisYa, .mithalWaw], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
     QuizPlan(quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-             forms: [.i, .ii, .iv, .viii, .x], verbTypes: [.salim, .mudaaf], length: .fixed(10)),
+             forms: [.i, .ii, .iv, .viii, .x], verbTypes: [.salim, .mudaaf], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
     QuizPlan(quizType: .produce, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
-             forms: [.i, .iv], verbTypes: [.salim, .naqisYa], length: .fixed(10)),
+             forms: [.i, .iv], verbTypes: [.salim, .naqisYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
     QuizPlan(quizType: .fromMeaning, tenses: [.madi, .mudari], voices: [.malum, .majhul],
-             moods: [.raf, .nasb, .jazm], forms: [.i, .ii], verbTypes: [.salim], length: .fixed(10)),
+             moods: [.raf, .nasb, .jazm], forms: [.i, .ii], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
 ]
 
 // CHOICE: the wrong ways are smoke.mjs's: each wrong chip alone in one row, the

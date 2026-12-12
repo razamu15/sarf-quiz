@@ -11,21 +11,24 @@ func derivedPickQuestion(from pool: WordPool, using random: inout some RandomSou
     derivedQuestionFromSomeVerb(in: pool, using: &random, asking: derivedPickQuestion(about:in:using:))
 }
 
-/// Which of up to four words is this verb's N, the noun picked at random. The
-/// wrong words are the verb's other nouns, then the same noun from the root's
+/// Which of up to four words is this verb's N, the noun picked at random from the
+/// kinds the plan ticks. The wrong words are the verb's other nouns of any kind, then the same noun from the root's
 /// other forms, so each is a near miss.
 ///
 ///     اِسْتَخْرَجَ "to extract", Form X, ism fāʿil
 ///       right مُسْتَخْرِج · wrong مُسْتَخْرَج, اِسْتِخْرَاج, and one of خَارِج, مُخَرِّج, …
 ///
-/// Nil when the verb has fewer than two nouns, or fewer than two wrong words.
+/// Nil when the verb has fewer than two nouns of any kind, none of a kind the plan
+/// ticks, or fewer than two wrong words.
 ///
 /// Used by: derivedPickQuestion(from:using:), its tests.
 func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
                          using random: inout some RandomSource) -> Question? {
     let nouns = pool.conjugation.derivedNouns(of: verb)
-    // Fewer than two and there is nothing to choose between.
-    guard nouns.count >= 2, let noun = nouns.randomElement(using: &random) else { return nil }
+    // Fewer than two nouns of any kind and there is nothing to choose between.
+    guard nouns.count >= 2 else { return nil }
+    let askableNouns = pool.conjugation.derivedNouns(of: verb, among: pool.plan.derivedNounTypes)
+    guard let noun = askableNouns.randomElement(using: &random) else { return nil }
 
     let nounsOfOtherTypes = nouns.filter { $0.derivedNounType != noun.derivedNounType }.map { other in
         AnswerOption(key: .word(other.word),

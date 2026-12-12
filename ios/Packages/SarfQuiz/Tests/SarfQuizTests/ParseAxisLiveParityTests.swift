@@ -94,7 +94,7 @@ struct ParseAxisLiveParityTests {
     @Test func theDrillsRows() {
         let drill = { (verbTypes: Set<VerbType>, forms: Set<VerbForm>) in
             QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf], forms: forms,
-                     verbTypes: verbTypes, length: .fixed(5))
+                     verbTypes: verbTypes, derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(5))
         }
         let weak: Set<VerbType> = [.mithalWaw, .mithalYa, .ajwafWaw, .ajwafYa, .naqisWaw, .naqisYa]
         let mazeed = Set(VerbForm.allCases).subtracting([.i])

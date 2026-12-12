@@ -27,7 +27,7 @@ struct ParseQuestionSmokeTests {
     private func poolOf(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>, forms: Set<VerbForm>,
                         verbTypes: Set<VerbType>) -> WordPool {
         WordPool(plan: QuizPlan(quizType: .identify, tenses: tenses, voices: voices, moods: moods, forms: forms,
-                                verbTypes: verbTypes, length: .fixed(10)),
+                                verbTypes: verbTypes, derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
                  lexicon: lexicon, conjugation: conjugation)
     }
 

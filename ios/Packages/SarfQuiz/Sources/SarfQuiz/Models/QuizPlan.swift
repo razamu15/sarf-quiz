@@ -10,13 +10,15 @@ import SarfCore
 ///     moods      raf               ┘
 ///     forms      I, II, X
 ///     verbTypes  salim, mudaaf
+///     derivedNounTypes  ismFail, masdar     (a derived-noun quiz only)
 ///     length     fixed(10)
 ///
 /// It names words, not questions: the quiz decides what is worth asking about the
 /// words it draws.
 ///
 /// An axis with nothing in it admits no words. `moods` only matters when `mudari`
-/// is in `tenses`; it is kept as the student set it either way.
+/// is in `tenses`; it is kept as the student set it either way. `derivedNounTypes`
+/// only matters for the derived-noun quiz and is kept the same way.
 ///
 /// `verbTypes` holds engine types (`ajwafWaw`), not the groups a student picks
 /// (`ajwaf`).
@@ -33,16 +35,20 @@ public struct QuizPlan: Hashable, Sendable {
     public let moods: Set<Mood>
     public let forms: Set<VerbForm>
     public let verbTypes: Set<VerbType>
+    /// The kinds of derived noun a derived-noun quiz asks about.
+    public let derivedNounTypes: Set<DerivedNounType>
     public let length: Length
 
     public init(quizType: QuizType, tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>,
-                forms: Set<VerbForm>, verbTypes: Set<VerbType>, length: Length) {
+                forms: Set<VerbForm>, verbTypes: Set<VerbType>, derivedNounTypes: Set<DerivedNounType>,
+                length: Length) {
         self.quizType = quizType
         self.tenses = tenses
         self.voices = voices
         self.moods = moods
         self.forms = forms
         self.verbTypes = verbTypes
+        self.derivedNounTypes = derivedNounTypes
         self.length = length
     }
 
@@ -82,7 +88,7 @@ public struct QuizPlan: Hashable, Sendable {
 // plan is always the same bytes.
 extension QuizPlan: Encodable {
     private enum CodingKeys: String, CodingKey {
-        case quizType, tenses, voices, moods, forms, verbTypes, length
+        case quizType, tenses, voices, moods, forms, verbTypes, derivedNounTypes, length
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -93,6 +99,7 @@ extension QuizPlan: Encodable {
         try container.encode(moods.inCaseOrder, forKey: .moods)
         try container.encode(forms.inCaseOrder, forKey: .forms)
         try container.encode(verbTypes.inCaseOrder, forKey: .verbTypes)
+        try container.encode(derivedNounTypes.inCaseOrder, forKey: .derivedNounTypes)
         try container.encode(length, forKey: .length)
     }
 }

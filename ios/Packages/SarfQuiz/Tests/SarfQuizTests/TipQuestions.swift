@@ -45,7 +45,7 @@ struct TipQuestions {
     /// A pool of every chart, on these verb types and forms.
     func everyChart(of quizType: QuizType, verbTypes: Set<VerbType>, forms: Set<VerbForm>) -> WordPool {
         WordPool(plan: QuizPlan(quizType: quizType, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul],
-                                moods: [.raf, .nasb, .jazm], forms: forms, verbTypes: verbTypes, length: .fixed(10)),
+                                moods: [.raf, .nasb, .jazm], forms: forms, verbTypes: verbTypes, derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
                  lexicon: samples.lexicon, conjugation: samples.conjugation)
     }
 

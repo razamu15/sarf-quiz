@@ -19,28 +19,28 @@ enum SplitDoerSamples {
     /// Practice's first-open plan: sound verbs, forms I, II and X, past and present, maʿrūf, marfūʿ.
     static let firstOpen = QuizPlan(
         quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf], forms: [.i, .ii, .x],
-        verbTypes: [.salim], length: .fixed(10))
+        verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
     /// The command alone: every slot is second person.
     static let commandOnly = QuizPlan(
         quizType: .identify, tenses: [.amr], voices: [.malum], moods: [.raf], forms: [.i, .ii, .x],
-        verbTypes: [.salim], length: .fixed(10))
+        verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
     /// Form VI's past and command, where تَكَاتَبُوا is both.
     static let pastAndCommandVI = QuizPlan(
         quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.vi],
-        verbTypes: [.salim], length: .fixed(10))
+        verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
     /// The present of the defective verbs in rafʿ, where تَرْمِينَ is you (f) and you (f, 3+).
     static let defectivePresent = QuizPlan(
         quizType: .identify, tenses: [.mudari], voices: [.malum], moods: [.raf], forms: [.i],
-        verbTypes: [.naqisWaw, .naqisYa], length: .fixed(10))
+        verbTypes: [.naqisWaw, .naqisYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
     /// Every chart of every form, over every verb type with an engine bar lafīf.
     static let everything = QuizPlan(
         quizType: .identify, tenses: Set(Tense.allCases), voices: Set(Voice.allCases), moods: Set(Mood.allCases),
         forms: Set(VerbForm.allCases), verbTypes: Set(VerbType.allCases).subtracting([.lafifMafruq, .lafifMaqrun]),
-        length: .fixed(10))
+        derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
     /// The pool the walk makes for `plan`.
     static func pool(_ plan: QuizPlan) throws -> WordPool {

@@ -68,6 +68,7 @@ extension JudgementCategoryInForm {
         return .plan(QuizPlan(
             quizType: judgementCategory.questionCategory.quizType,
             tenses: Set(Tense.allCases), voices: Set(Voice.allCases), moods: Set(Mood.allCases),
-            forms: forms, verbTypes: Set(playableTypes), length: .fixed(Self.questionsPerDrill)))
+            forms: forms, verbTypes: Set(playableTypes), derivedNounTypes: Set(DerivedNounType.allCases),
+            length: .fixed(Self.questionsPerDrill)))
     }
 }

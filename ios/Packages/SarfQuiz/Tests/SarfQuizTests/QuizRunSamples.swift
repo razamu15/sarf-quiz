@@ -20,7 +20,7 @@ enum QuizRunSamples {
     /// QuizRunStartTests, QuizRunAnsweringTests: the pool they walk), QuizRunStopTests (a set length).
     static let firstOpenPlan = QuizPlan(
         quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-        forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+        forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
     /// The same plan, endless.
     ///
@@ -29,7 +29,7 @@ enum QuizRunSamples {
     /// plan that doesn't go with its session).
     static let endlessPlan = QuizPlan(
         quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-        forms: [.i, .ii, .x], verbTypes: [.salim], length: .endless)
+        forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .endless)
 
     /// A pool made by hand for `plan`, holding what `word-pool.js` finds for the
     /// first-open verbs: 1,400 cells.

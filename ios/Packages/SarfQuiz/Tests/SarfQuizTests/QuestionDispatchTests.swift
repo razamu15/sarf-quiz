@@ -26,7 +26,7 @@ struct QuestionDispatchTests {
             RunPools.walked(QuizRunSamples.firstOpenPlan),
             RunPools.walked(QuizPlan(quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul],
                                      moods: [.raf, .nasb, .jazm], forms: [.i, .ii, .x], verbTypes: [.salim],
-                                     length: .fixed(10))),
+                                     derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))),
         ]
         for pool in pools {
             let relevance = Relevance(of: pool, droppedForSession: [])

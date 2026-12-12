@@ -13,7 +13,7 @@ import Testing
 private func soundVerbsPlan(_ quizType: QuizType, voices: Set<Voice> = [.malum], forms: Set<VerbForm> = [.i, .ii, .x])
     -> QuizPlan {
     QuizPlan(quizType: quizType, tenses: [.madi, .mudari], voices: voices, moods: [.raf], forms: forms,
-             verbTypes: [.salim], length: .fixed(10))
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 }
 
 /// The pool the walk makes for `plan`. Used by: the tests below.
@@ -106,12 +106,11 @@ struct RelevanceDecideTests {
             retired: [retiredByPool(.derivedForm, "only one form selected")]))
     }
 
-    /// Derived nouns of one kind and one form retire all three kinds, each with
-    /// its own sentence.
-    @Test func nounsWithNothingToTellApartRetireEveryKind() throws {
+    /// Derived nouns of one kind and one form retire which kind and which form, each
+    /// with its own sentence; picking the derivative stays live.
+    @Test func nounsWithNothingToTellApartRetireKindAndForm() throws {
         let relevance = Relevance(of: try handMadePool(.derived, holding: nounsAllAlike), droppedForSession: [])
-        #expect(relevance == .questionKinds(live: [], retired: [
-            retiredByPool(.derivedPick, "nothing to choose between"),
+        #expect(relevance == .questionKinds(live: [try questionRule(.derivedPick)], retired: [
             retiredByPool(.derivedKind, "only one kind of derivative in scope"),
             retiredByPool(.derivedForm, "only one form selected"),
         ]))

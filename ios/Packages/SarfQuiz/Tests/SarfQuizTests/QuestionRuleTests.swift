@@ -13,11 +13,11 @@ struct QuestionRuleTests {
         #expect(Set(QuestionRule.all.map(\.category)) == Set(QuestionCategory.allCases).subtracting([.parse]))
     }
 
-    /// The three derived-noun kinds retire with the pool's nouns, each with its own
-    /// reason word for word; writing and meaning never retire.
+    /// Which kind it is and which form it is from retire with the pool's nouns, each
+    /// with its own reason word for word; picking the derivative, writing and meaning never retire.
     @Test func eachKindIsLiveWhileItsFactVaries() {
         #expect(QuestionRule.all.map(\.liveRule) == [
-            .whileDerivedNounsVary(.derivedNounTypes, reason: "nothing to choose between"),
+            .always,
             .whileDerivedNounsVary(.derivedNounTypes, reason: "only one kind of derivative in scope"),
             .whileDerivedNounsVary(.forms, reason: "only one form selected"),
             .always,

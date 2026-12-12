@@ -12,12 +12,14 @@ private let everyType = VerbType.allCases
 private func saved(
     quizType: String = "identify", tenses: [String] = ["madi"], voices: [String] = ["malum"],
     moods: [String] = ["raf"], forms: [String] = ["I"], verbTypes: [String] = ["salim"],
-    length: String = "10"
+    derivedNounTypes: [String]? = ["ismFail", "ismMaful", "masdar"], length: String = "10"
 ) -> Data {
     func list(_ names: [String]) -> String { "[" + names.map { "\"\($0)\"" }.joined(separator: ",") + "]" }
+    // A plan saved before the kinds could be chosen has no such key.
+    let derivedNounTypesKey = derivedNounTypes.map { "\"derivedNounTypes\":\(list($0))," } ?? ""
     return Data("""
         {"quizType":"\(quizType)","tenses":\(list(tenses)),"voices":\(list(voices)),"moods":\(list(moods)),\
-        "forms":\(list(forms)),"verbTypes":\(list(verbTypes)),"length":\(length)}
+        "forms":\(list(forms)),"verbTypes":\(list(verbTypes)),\(derivedNounTypesKey)"length":\(length)}
         """.utf8)
 }
 
@@ -49,6 +51,29 @@ struct PlanRestoreTests {
             from: saved(tenses: [], voices: [], moods: [], forms: [], verbTypes: []), playableTypes: everyType)
         #expect(back.plan == plan())
         #expect(back.dropped.isEmpty)
+    }
+
+    /// A kind of derived noun that was ticked comes back ticked, and one left out stays out.
+    @Test func theKindsOfDerivedNounComeBack() throws {
+        let original = plan(quizType: .derived, derivedNounTypes: [.ismFail, .masdar])
+        let back = try QuizPlan.restore(from: JSONEncoder().encode(original), playableTypes: everyType)
+        #expect(back.plan.derivedNounTypes == [.ismFail, .masdar])
+        let none = try QuizPlan.restore(from: saved(derivedNounTypes: []), playableTypes: everyType)
+        #expect(none.plan.derivedNounTypes.isEmpty)
+    }
+
+    /// A plan saved before the kinds could be chosen drew every kind, so it comes back with all three.
+    @Test func aPlanSavedBeforeTheKindsWereChosenHasAllThree() throws {
+        let back = try QuizPlan.restore(from: saved(quizType: "derived", derivedNounTypes: nil), playableTypes: everyType)
+        #expect(back.plan.derivedNounTypes == [.ismFail, .ismMaful, .masdar])
+        #expect(back.dropped.isEmpty)
+    }
+
+    /// A kind that no longer exists is left out and reported, like any other choice.
+    @Test func aDerivedNounTypeThatNoLongerExistsIsLeftOutAndReported() throws {
+        let back = try QuizPlan.restore(from: saved(derivedNounTypes: ["ismFail", "ismZarf"]), playableTypes: everyType)
+        #expect(back.plan.derivedNounTypes == [.ismFail])
+        #expect(back.dropped == [DroppedChoice(axis: .derivedNounType, value: "ismZarf")])
     }
 
     @Test func aVerbTypeThatNoLongerExistsIsLeftOutAndReported() throws {

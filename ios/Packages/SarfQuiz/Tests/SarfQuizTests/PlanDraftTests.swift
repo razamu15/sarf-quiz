@@ -15,7 +15,7 @@ struct PlanDraftTests {
     @Test func firstOpenIsTheDesignsSetup() {
         #expect(firstOpen.plan(playableTypes: playable) == QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-            forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10)))
+            forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)))
     }
 
     @Test func firstOpenTakesTheLengthItIsGiven() {
@@ -36,9 +36,22 @@ struct PlanDraftTests {
         for voice in Voice.allCases { tappedTwice { $0.toggle(voice) } }
         for mood in Mood.allCases { tappedTwice { $0.toggle(mood) } }
         for form in VerbForm.allCases { tappedTwice { $0.toggle(form) } }
+        for type in DerivedNounType.allCases { tappedTwice { $0.toggle(type) } }
         for group in [VerbTypeGroup.salim, .mudaaf, .mithal, .ajwaf, .naqis] {
             tappedTwice { $0.toggle(group, playableTypes: playable) }
         }
+    }
+
+    /// All three kinds of derived noun are ticked on first open, and the plan carries the draft's.
+    @Test func firstOpenTicksEveryDerivedNounType() {
+        #expect(firstOpen.derivedNounTypes == Set(DerivedNounType.allCases))
+        var draft = firstOpen
+        draft.toggle(DerivedNounType.ismMaful)
+        #expect(draft.derivedNounTypes == [.ismFail, .masdar])
+        #expect(draft.plan(playableTypes: playable).derivedNounTypes == [.ismFail, .masdar])
+        draft.toggle(DerivedNounType.ismFail)
+        draft.toggle(DerivedNounType.masdar)
+        #expect(draft.plan(playableTypes: playable).derivedNounTypes.isEmpty)
     }
 
     @Test func aTapChangesOnlyItsOwnRow() {
@@ -49,7 +62,7 @@ struct PlanDraftTests {
         draft.toggle(VerbForm.iv)
         #expect(draft.plan(playableTypes: playable) == QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: [.raf, .jazm],
-            forms: [.i, .ii, .iv, .x], verbTypes: [.salim], length: .fixed(10)))
+            forms: [.i, .ii, .iv, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)))
     }
 
     /// "Hollow" is two engine types; the draft and its plan hold both, never the group.

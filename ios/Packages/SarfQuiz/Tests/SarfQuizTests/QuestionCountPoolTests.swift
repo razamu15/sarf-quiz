@@ -12,7 +12,7 @@ import Testing
 private func soundVerbsPlan(_ quizType: QuizType, voices: Set<Voice> = [.malum], forms: Set<VerbForm> = [.i, .ii, .x])
     -> QuizPlan {
     QuizPlan(quizType: quizType, tenses: [.madi, .mudari], voices: voices, moods: [.raf], forms: forms,
-             verbTypes: [.salim], length: .fixed(10))
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 }
 
 /// The pool the walk makes for `plan`. Used by: the tests below.
@@ -70,7 +70,7 @@ struct QuestionCountPoolTests {
     @Test func aPoolWithNoWordsCountsZeroInItsUnit() throws {
         let formIX = { (quizType: QuizType) in
             QuizPlan(quizType: quizType, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf], forms: [.ix],
-                     verbTypes: [.salim], length: .fixed(10))
+                     verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         }
         #expect(QuestionCount(of: try walkedPool(formIX(.identify))) == .words(0))
         #expect(QuestionCount(of: try walkedPool(formIX(.produce))) == .questions(0))

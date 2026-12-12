@@ -15,14 +15,15 @@ func derivedFormQuestion(from pool: WordPool, using random: inout some RandomSou
 ///
 ///     نَاصِر "to help", Form I   →   I ✓ · three of II مُنَصِّر, III مُنَاصِر, IV مُنْصِر, …
 ///
-/// Nil when the verb has no noun, or fewer than two other forms write a
+/// Nil when the verb has no noun of a kind the plan ticks, or fewer than two other forms write a
 /// different noun of its type.
 ///
 /// Used by: derivedFormQuestion(from:using:), its tests.
 func derivedFormQuestion(about verb: RootInForm, in pool: WordPool,
                          using random: inout some RandomSource) -> Question? {
-    let nouns = pool.conjugation.derivedNouns(of: verb)
-    guard let noun = nouns.randomElement(using: &random) else { return nil }
+    // The noun asked about is of a kind the plan ticks.
+    let askableNouns = pool.conjugation.derivedNouns(of: verb, among: pool.plan.derivedNounTypes)
+    guard let noun = askableNouns.randomElement(using: &random) else { return nil }
 
     // A wrong form must write a different word for this noun type, or the
     // question has two right answers.

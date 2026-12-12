@@ -11,7 +11,7 @@ import Testing
 /// Used by: the tests below.
 private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>) -> QuizPlan {
     QuizPlan(quizType: .identify, tenses: tenses, voices: voices, moods: moods, forms: [.i, .ii, .x],
-             verbTypes: [.salim], length: .fixed(10))
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 }
 
 /// Practice's first-open plan: past and present, maʿrūf, marfūʿ. Used by: the tests below.
@@ -27,27 +27,27 @@ private let rafAndNasb = soundPlan(tenses: [.mudari], voices: [.malum], moods: [
 /// Used by: the tests below.
 private let bothVoices = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .iii],
-    verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], length: .fixed(10))
+    verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// The present in Forms I and IV, both voices, where يُكْتَبُ is both forms. Used by: the tests below.
 private let formsIAndIV = QuizPlan(
     quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .iv],
-    verbTypes: [.salim], length: .fixed(10))
+    verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// The same, in Forms I and II, where nothing is spelt alike. Used by: the tests below.
 private let formsIAndII = QuizPlan(
     quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .ii],
-    verbTypes: [.salim], length: .fixed(10))
+    verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// The past and the command in Form VI, where تَكَاتَبُوا is both. Used by: the tests below.
 private let pastAndCommandVI = QuizPlan(
     quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.vi],
-    verbTypes: [.salim], length: .fixed(10))
+    verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// Form IV's past and present, both voices, rafʿ and naṣb: أُكْتِبَ is both. Used by: the tests below.
 private let formIVWithNasb = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb], forms: [.iv],
-    verbTypes: [.salim], length: .fixed(10))
+    verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// The same with rafʿ alone, where it is past alone. Used by: the tests below.
 private let formIVRafOnly = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.iv],
-    verbTypes: [.salim], length: .fixed(10))
+    verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
 @Suite("Parse rows for one word")
 struct ParseAxisRuleRowTests {
@@ -99,7 +99,7 @@ struct ParseAxisRuleRowTests {
             quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
             forms: Set(VerbForm.allCases).subtracting([.i]),
             verbTypes: [.salim, .mudaaf, .mithalWaw, .mithalYa, .ajwafWaw, .ajwafYa, .naqisWaw, .naqisYa],
-            length: .fixed(5)))
+            derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(5)))
         let kattaba = try drawn("كتب", .ii, .madi, .malum, nil, .p3ms)
         let form = try row(.form, for: kattaba, in: mazeed)
         #expect(form.options.map(\.key) == [.ii, .iii, .iv, .v, .vi, .vii, .viii, .x].map { OptionKey.form($0) })
@@ -263,7 +263,7 @@ struct ParseAxisRuleRowTests {
     @Test func aVoiceThePoolLacksIsNotRight() throws {
         let malumOnly = pool(QuizPlan(
             quizType: .identify, tenses: [.madi], voices: [.malum], moods: [], forms: [.i],
-            verbTypes: [.ajwafWaw, .ajwafYa], length: .fixed(10)))
+            verbTypes: [.ajwafWaw, .ajwafYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)))
         let khifta = try drawn("خوف", .i, .madi, .malum, nil, .p2ms)
         #expect(khifta.word == "خِفْتَ")
         let voice = try row(.voice, for: khifta, in: malumOnly)
@@ -381,7 +381,7 @@ struct ParseAxisRuleRowTests {
             let lexicon = try LexiconService.load()
             let conjugation = try ConjugationService.load()
             let plan = QuizPlan(quizType: .derived, tenses: [.madi], voices: [.malum], moods: [], forms: [.i],
-                                verbTypes: [.salim], length: .fixed(10))
+                                verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
             let derived = WordPool(
                 plan: plan, candidates: [],
                 contents: .derivedNouns(DerivedNounSummary(count: 0, derivedNounTypes: [], forms: [])),
