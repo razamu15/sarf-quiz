@@ -4,24 +4,8 @@
 
 ## Needs the owner
 
-1. **A wrong لَنْ or لَمْ word gets the particle's tip even when the particle was right.** For "he will not write",
-   picking لَنْ يَكْتُبُوا (they) shows the tip on what لَنْ means. The old code did this too, so it is kept, with a
-   `FUTURE FIX` in `Rows/TipBook+FromMeaning.swift`. The fix is small: check that the two moods differ first. The
-   mistake then goes to the pronoun matrix. Fix it?
-2. **آخَذَ has no tip on its Form row.** It is Form III and Form IV alike, in the past and the command of a verb that
-   starts with a hamza. The book only had "Form I and Form IV are written alike", which is not true of it. It now has
-   its own table, `formIIIAndIVWrittenTheSame`, marked not written. It had no tip before either.
-3. **129 boxes say "not written" where no real word lands.** They look like missing tips in the editor and are not. I
-   left them, because the brief covers only the other direction. Change them to "no words"?
-
-   | Table | Boxes |
-   |---|---|
-   | `genderItWas.feminine` · `genderItWas.masculine` · `genderBothRight` | 24 · 23 · 16 |
-   | `irabSeveralRight` | 30 |
-   | `formOfIsmMaful` · `formOfIsmFail` · `formOfMasdar` | 13 · 3 · 3 |
-   | `tenseMadiAndMudariAlike` | 8 |
-   | `participlesMixedUp` · `masdarAndParticipleMixedUp` | 4 · 3 |
-   | `personItWas.first` · `personItWas.third` | 1 · 1 |
+Nothing. The three questions here before are settled: the لَنْ and لَمْ tip is fixed, آخَذَ has its Form tip, and the 129
+boxes say "no words".
 
 ## What was built
 
@@ -34,7 +18,9 @@
 | `IntroductionExample.irabTip(root:)` | Moved to SarfTips. It now needs the root, so the welcome screen's tip is empty if the lexicon has no كتب |
 | `ios/tools/map.mjs` | Knows the new package. `MAP.md` was already far behind, so it is not regenerated here |
 
-## Parity
+## Parity, at the first merge
+
+Before the new pronoun and form tips were written, and before the لَنْ and لَمْ fix.
 
 Every mistake on every word of both lexicons, in every quiz that can ask it, through the old code and the new:
 4,939,607 distinct mistakes.
@@ -56,23 +42,29 @@ the card drew.
 - **Added four**: `personTwoTenses`, `numberTwoTenses`, `numberSingularAndPluralAlike` (which uses
   `number-anti-antunna-both`, so that tip stays) and `formIIIAndIVWrittenTheSame`.
 
-## Choices to veto
+- **129 boxes no word lands in** said "not written" and now say "no words", all in `other-tables.json`.
 
-- **Pick the verb from its meaning, when the verb wanted is written the same for two pronouns** (تَكْتُبُ, "she writes"),
-  reads `noSinglePick`, not the matrix cell. The cell's tip may say both pronouns are right, and here only one is.
-- **The example-word check covers the doer, gender, person and number tips only**, as the old tests did. The `pronoun-`
-  tips written since on `u/tip-matrices` are not in it.
+## After the first merge
 
-## Tests run
+- **لَنْ and لَمْ**: the particle's tip shows only when the particle is what went wrong. لَنْ يَكْتُبُوا picked for "he will not
+  write" now gets the tip for هُوَ and هُمْ.
+- **Pick the verb from its meaning reads the pronoun matrix for every pair.** It used `noSinglePick` for تَكْتُبُ, because
+  the old tips said both pronouns were right. The new ones do not. A word in another form and written the same for both
+  pronouns (تُكَاتِبُ for تَكْتُبُ) now gets the form tip.
+- **The walk checks both ways**: no real word lands on "no words", and a real word lands on every "not written" box. I
+  checked that it fails on the book as it was.
+- **The example-word check now covers the pronoun and form tips too.**
+- **Tests name the new tips.** A Pronoun test now says which wrong pronoun it picks, because the tip depends on it. One
+  new check covers wrong picks on two lines.
 
-- SarfTips: 117 tests passed, then one more added and passed (118). The walk over every real word takes about 75 to
-  100 s.
-- SarfQuiz: builds; the 3 suites touched, 15 tests, passed.
-- App: builds; the 9 suites that use tips, 103 tests, passed. `ResultsMissTests` ran again after a line was re-wrapped.
-- The branch merges with `u/tip-matrices` (at `796d1669`) without a conflict.
+## Tests run, after merging `u/tip-matrices` with the new form tips
+
+- SarfTips: the whole suite, 119 tests, passed. The walk over every real word takes about 100 s.
+- The tip editor: 14 tests passed.
+- App: builds; the 9 suites that use tips, 103 tests, passed.
+- SarfQuiz: builds; the 3 suites touched, 15 tests, passed before the merge. Nothing in it has changed since.
 
 ## Not checked
 
 - The whole SarfQuiz and app suites, and the screens in the simulator.
-- The tests against the pronoun matrix on `u/tip-matrices`. Tests here that expect a `doer-` tip on the Pronoun row will
-  need its new ids after the merge.
+- Parity was not run again: the tips themselves are new.
