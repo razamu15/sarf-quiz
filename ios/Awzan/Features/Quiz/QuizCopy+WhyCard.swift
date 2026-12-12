@@ -1,4 +1,4 @@
-// The Why? card's words: its button, its heads, and the one line that says why a pick makes no word.
+// The Why? card's words: its button, its heads, the line that says why a pick makes no word, and those of a row whose picks were all right.
 
 import SarfCore
 import SarfQuiz
@@ -19,9 +19,9 @@ extension QuizCopy {
     /// Used by: whyPickedHead(_:); QuizCopyTests.
     static let whyItWouldBe = "It would be"
 
-    /// The head of the Why? card's column of what the row is.
+    /// The head of the Why? card's column of what the row is, with one right chip.
     ///
-    /// Used by: QuizWhySection, the welcome screen's third step; QuizCopyTests.
+    /// Used by: whyRightHead(rightCount:), the welcome screen's third step; QuizCopyWhyCardTests.
     static let whyItIs = "It is"
 
     /// The Why? card's one button, which closes it.
@@ -41,6 +41,55 @@ extension QuizCopy {
         switch words.pickedWord {
         case .asIfInUnlistedForm: return whyItWouldBe
         case .word, .noWord:      return whyYouPicked
+        }
+    }
+
+    /// The head of the column of right chips, by how many it holds.
+    ///
+    ///     1   It is        2   Both are right        3   All three are right
+    ///
+    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:); QuizCopyWhyCardTests.
+    static func whyRightHead(rightCount: Int) -> String {
+        rightCount == 1 ? whyItIs : allAreRight(rightCount)
+    }
+
+    /// The line under the title of a card whose picks were all right, with some right
+    /// chips left out: that every answer is right, and how many were found.
+    ///
+    ///     تَنْصُرُ, she picked of she and you (m)      Both are right. You found one of the two.
+    ///     تُسَامِي, two of its three iʿrābs picked   All three are right. You found two.
+    ///
+    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:); QuizCopyWhyCardTests.
+    static func whyPartlyFound(_ row: PartlyFoundRow) -> String {
+        let found = row.rightChips.filter(\.isPicked).count
+        let right = row.rightChips.count
+        if right == 2 { return "\(allAreRight(2)). You found one of the two." }
+        return "\(allAreRight(right)). You found \(numberWord(found))."
+    }
+
+    /// Under a right answer that was picked, and under one that was left out.
+    ///
+    /// Used by: WhyCardRightAnswer.init(_:cardWord:); QuizCopyWhyCardTests.
+    static let whyYouPickedThis = "you picked this"
+    static let whyYouMissedThis = "you missed this"
+
+    /// That several answers are all right: `Both are right`, `All three are right`.
+    ///
+    /// Used by: whyRightHead(rightCount:); whyPartlyFound(_:).
+    private static func allAreRight(_ count: Int) -> String {
+        count == 2 ? "Both are right" : "All \(numberWord(count)) are right"
+    }
+
+    /// A count of chips as a word. No row has more than three right; a larger count would
+    /// read in digits.
+    ///
+    /// Used by: allAreRight(_:); whyPartlyFound(_:).
+    private static func numberWord(_ count: Int) -> String {
+        switch count {
+        case 1:  return "one"
+        case 2:  return "two"
+        case 3:  return "three"
+        default: return String(count)
         }
     }
 

@@ -50,17 +50,18 @@ struct QuizModelWhyTests {
         model.check()
         let voice = try #require(explanations(of: model)[.voice])
         #expect(voice == QuizModel.RowExplanation(
-            axis: .voice, rowName: "Voice", pickedHead: "You picked",
-            picked: [ChipLabel(english: "majhūl", arabic: "مَجْهُول")],
-            right: [ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف")],
-            words: WhyCardWords(picked: .made(WhyCardWord(particle: nil, word: "تُنْصَرُ", differingLetters: [0, 2])),
-                                right: WhyCardWord(particle: nil, word: "تَنْصُرُ", differingLetters: [0, 2])),
+            axis: .voice, rowName: "Voice",
+            contents: .pickedAgainstRight(
+                pickedHead: "You picked", picked: [ChipLabel(english: "majhūl", arabic: "مَجْهُول")],
+                rightHead: "It is", right: [ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف")],
+                words: WhyCardWords(picked: .made(WhyCardWord(particle: nil, word: "تُنْصَرُ", differingLetters: [0, 2])),
+                                    right: WhyCardWord(particle: nil, word: "تَنْصُرُ", differingLetters: [0, 2]))),
             tip: QuizCopy.tipLine(.voicePrefixDamma)))
         #expect(Array(explanations(of: model).keys) == [.voice])
     }
 
-    /// Every row missed: a card for each, the doer row's without words, since she alone
-    /// picked leaves you (m) out but picks nothing wrong.
+    /// Every row missed: a card for each. The doer row's lists both its right chips, since
+    /// she alone picked leaves you (m) out but picks nothing wrong.
     @Test func everyRowMissedHasACard() throws {
         let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]), doerRowName: .pronoun)
         model.tapChip(.form(.iii), in: .form)
@@ -74,12 +75,52 @@ struct QuizModelWhyTests {
         #expect(try pickedWord(cards[.form]) == WhyCardWord(particle: nil, word: "تُنَاصِرُ", differingLetters: [0, 1, 2, 3]))
         #expect(try pickedWord(cards[.tense]).word == "نَصَرَتْ")
         #expect(try pickedWord(cards[.mood]) == WhyCardWord(particle: "لَنْ", word: "تَنْصُرَ", differingLetters: [3]))
-        #expect(cards.values.allSatisfy { $0.pickedHead == "You picked" })
-        #expect(cards[.doer]?.words == nil)
-        #expect(cards[.doer]?.tip == QuizCopy.tipLine(.doerSameHiyaAnta))
-        #expect(cards[.doer]?.picked == [ChipLabel(english: "she", arabic: "هِيَ")])
-        #expect(cards[.doer]?.right == [ChipLabel(english: "she", arabic: "هِيَ"),
-                                        ChipLabel(english: "you (m)", arabic: "أَنْتَ")])
+        #expect(try [cards[.form], cards[.tense], cards[.mood], cards[.voice]]
+            .allSatisfy { try columns($0).pickedHead == "You picked" })
+        #expect(cards[.doer] == QuizModel.RowExplanation(
+            axis: .doer, rowName: "Pronoun",
+            contents: .rightAnswers(found: "Both are right. You found one of the two.", answers: [
+                WhyCardRightAnswer(name: "she", isPicked: true, status: "you picked this", lead: "هِيَ", word: "تَنْصُرُ",
+                                   meaning: nil),
+                WhyCardRightAnswer(name: "you (m)", isPicked: false, status: "you missed this", lead: "أَنْتَ",
+                                   word: "تَنْصُرُ", meaning: nil),
+            ]),
+            tip: QuizCopy.tipLine(.doerSameHiyaAnta)))
+    }
+
+    /// A wrong chip beside a right one keeps the two columns, whose right one says that both
+    /// its chips are right.
+    @Test func aWrongPickAgainstTwoRightChipsSaysBothAreRight() throws {
+        let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]), doerRowName: .pronoun)
+        model.tapChip(.form(.i), in: .form)
+        model.tapChip(.tense(.mudari), in: .tense)
+        model.tapChip(.irabState(.raf), in: .mood)
+        model.tapChip(.voice(.malum), in: .voice)
+        model.tapChip(.pronounSlot(.p3fs), in: .doer)
+        model.tapChip(.pronounSlot(.p3ms), in: .doer)
+        model.check()
+        let doer = try columns(explanations(of: model)[.doer])
+        #expect(doer.rightHead == "Both are right")
+        #expect(doer.right == [ChipLabel(english: "she", arabic: "هِيَ"), ChipLabel(english: "you (m)", arabic: "أَنْتَ")])
+        #expect(doer.words?.picked == .made(WhyCardWord(particle: nil, word: "يَنْصُرُ", differingLetters: [0])))
+    }
+
+    /// A chip's word takes its pronoun, then its particle, before it, and its English under
+    /// it; a chip no cell spells keeps the word alone.
+    @Test func aRightAnswerReadsItsPronounAndParticleBeforeTheWord() throws {
+        let nasb = try #require(ChartShape(tense: .mudari, voice: .malum, mood: .nasb))
+        func answer(_ place: RightChipPlace) -> WhyCardRightAnswer {
+            WhyCardRightAnswer(RightChipReading(key: .irabState(.nasb), isPicked: false, place: place), cardWord: "تُسَامِي")
+        }
+        func expected(lead: String?, meaning: String?) -> WhyCardRightAnswer {
+            WhyCardRightAnswer(name: "manṣūb", isPicked: false, status: "you missed this", lead: lead, word: "تُسَامِي",
+                               meaning: meaning)
+        }
+        let cell = ChartCell(shape: nasb, slot: .p2fs)
+        #expect(answer(.cell(cell, pronoun: .p2fs, particle: .lan, meaning: nil)) == expected(lead: "أَنْتِ لَنْ", meaning: nil))
+        #expect(answer(.cell(cell, pronoun: nil, particle: .lan, meaning: "you")) == expected(lead: "لَنْ", meaning: "you"))
+        #expect(answer(.cell(cell, pronoun: nil, particle: nil, meaning: nil)) == expected(lead: nil, meaning: nil))
+        #expect(answer(.noCell) == expected(lead: nil, meaning: nil))
     }
 
     /// Picks that make no word: each card says why, beside the card's word uncoloured.
@@ -95,10 +136,10 @@ struct QuizModelWhyTests {
         let cards = explanations(of: model)
         #expect(Set(cards.keys) == [.tense, .mood])
         let tanSuru = WhyCardWord(particle: nil, word: "تَنْصُرُ", differingLetters: [])
-        #expect(cards[.tense]?.words == WhyCardWords(picked: .noWord(reason: "there is no command for هِيَ"), right: tanSuru))
-        #expect(cards[.mood]?.words
+        #expect(try columns(cards[.tense]).words == WhyCardWords(picked: .noWord(reason: "there is no command for هِيَ"), right: tanSuru))
+        #expect(try columns(cards[.mood]).words
                 == WhyCardWords(picked: .noWord(reason: "a present is mabnī only for هُنَّ and أَنْتُنَّ"), right: tanSuru))
-        #expect(cards[.tense]?.pickedHead == "You picked")
+        #expect(try columns(cards[.tense]).pickedHead == "You picked")
     }
 
     /// A row with more than one wrong chip holds its labels alone.
@@ -112,7 +153,7 @@ struct QuizModelWhyTests {
         model.tapChip(.pronounSlot(.p3fs), in: .doer)
         model.tapChip(.pronounSlot(.p2ms), in: .doer)
         model.check()
-        let mood = try #require(explanations(of: model)[.mood])
+        let mood = try columns(explanations(of: model)[.mood])
         #expect(mood.words == nil)
         #expect(mood.pickedHead == "You picked")
     }
@@ -131,10 +172,21 @@ struct QuizModelWhyTests {
         #expect(mabni.right == WhyCardWord(particle: "لَنْ", word: "يَكْتُبَ", differingLetters: []))
     }
 
+    /// What a card's two columns hold; stops the test when it has none.
+    private func columns(_ explanation: QuizModel.RowExplanation?) throws
+        -> (pickedHead: String, rightHead: String, right: [ChipLabel], words: WhyCardWords?) {
+        guard case .pickedAgainstRight(let pickedHead, _, let rightHead, let right, let words)? = explanation?.contents else {
+            Issue.record("not a card of two columns: \(String(describing: explanation?.contents))")
+            throw CancellationError()
+        }
+        return (pickedHead, rightHead, right, words)
+    }
+
     /// The word in the picked column; stops the test when the column has none.
     private func pickedWord(_ explanation: QuizModel.RowExplanation?) throws -> WhyCardWord {
-        guard case .made(let word)? = explanation?.words?.picked else {
-            Issue.record("no word of the verb: \(String(describing: explanation?.words))")
+        let words = try columns(explanation).words
+        guard case .made(let word)? = words?.picked else {
+            Issue.record("no word of the verb: \(String(describing: words))")
             throw CancellationError()
         }
         return word
