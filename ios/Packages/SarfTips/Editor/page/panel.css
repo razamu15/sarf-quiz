@@ -17,6 +17,8 @@
 .inside-grid, .inside-groups { display: grid; gap: 3px; }
 .inside-groups { align-items: end; }
 .inside-groups > div { min-width: 0; }
+/* Nine verb types share the panel's width, so their names are set smaller to stay apart. */
+.inside-groups .box-name { font-size: clamp(9px, .7vw, 10.5px); }
 /* A name over several columns has a line as wide as they are. */
 .inside-groups > div > .box-name:has(+ :is(.inside-groups, .inside-grid)) { margin-bottom: 4px; border-bottom: 1px solid var(--line-strong); }
 .inside-grid .axis { align-self: end; font-size: 11px; }
