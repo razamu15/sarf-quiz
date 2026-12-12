@@ -22,6 +22,7 @@ public struct ParadigmGrid: View {
     let columnHeads: [ParadigmGridColumnHead]
     let rowHeads: ParadigmGridRowHeads
     let labelling: ParadigmGridLabelling
+    let rowRoom: ParadigmGridRowRoom
     let labelColumns: ParadigmGridLabelColumns
 
     /// - Parameters:
@@ -29,9 +30,10 @@ public struct ParadigmGrid: View {
     ///   - columnHeads: the three column names, right to left: مُفْرَد first.
     ///   - rowHeads: the person labels and the m / f marks, as the caller words them.
     ///   - labelling: where the person labels stand, in which language, and how gender shows.
+    ///   - rowRoom: the room in each row; `tight` where the standard grid is too tall.
     public init(
         _ layout: ParadigmGridLayout, cells: [ParadigmGridCell], columnHeads: [ParadigmGridColumnHead],
-        rowHeads: ParadigmGridRowHeads, labelling: ParadigmGridLabelling
+        rowHeads: ParadigmGridRowHeads, labelling: ParadigmGridLabelling, rowRoom: ParadigmGridRowRoom = .standard
     ) {
         precondition(cells.count == layout.cellCount, "\(layout) takes \(layout.cellCount) cells, not \(cells.count)")
         precondition(columnHeads.count == ParadigmGridLayout.columnCount, "the grid has three column heads")
@@ -40,6 +42,7 @@ public struct ParadigmGrid: View {
         self.columnHeads = columnHeads
         self.rowHeads = rowHeads
         self.labelling = labelling
+        self.rowRoom = rowRoom
         self.labelColumns = ParadigmGridLabelColumns(labelling)
     }
 
@@ -179,7 +182,7 @@ public struct ParadigmGrid: View {
     ///
     /// Used by: cell(_:row:place:position:) and hitOutline(_:onGridEdge:).
     private func cellTexts(_ cell: ParadigmGridCell) -> some View {
-        VStack(spacing: 0) {
+        VStack(spacing: rowRoom.between) {
             Text(cell.pronoun)
                 // CHOICE: `arabicLabel` (19/30); the design's pronoun, 15/22, has no style.
                 .typeStyle(.arabicLabel)
@@ -198,9 +201,9 @@ public struct ParadigmGrid: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.5)
-        .padding(.top, Midad.space1)
+        .padding(.top, rowRoom.top)
         .padding(.horizontal, 2)
-        .padding(.bottom, 6)
+        .padding(.bottom, rowRoom.bottom)
         .frame(maxWidth: .infinity)
     }
 

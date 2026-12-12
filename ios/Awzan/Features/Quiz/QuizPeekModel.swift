@@ -1,4 +1,4 @@
-// What the Full table peek shows over the quiz: the verb's name, the chart in words, and every cell of the chart, the ones met outlined.
+// What the Full table peek shows over the quiz: the verb's name, the chart in words, a note, and every cell of the chart, the ones met outlined.
 
 import SarfCore
 import SarfQuiz
@@ -23,6 +23,8 @@ struct QuizPeekModel {
     let chartLabel: String
     /// Five rows of three for the past and present; two for the command.
     let layout: ParadigmGridLayout
+    /// What the chart leaves out about the word; nil when it leaves out nothing.
+    let note: FullTableNote?
     /// One cell per pronoun of the chart's tense, in chart order: he, they two,
     /// they; she, …; I, we.
     let cells: [ParadigmGridCell]
@@ -50,22 +52,23 @@ struct QuizPeekModel {
         self.citation = citation
         chartLabel = chart.label
         layout = Self.layout(of: chart.shape.tense)
+        let hitSlots = Self.hitSlots(of: chart, words: words, drawnWord: drawnWord)
+        note = Self.note(for: chart, root: root, word: drawnWord, hitSlots: hitSlots, conjugation: conjugation)
         cells = chart.shape.tense.slots.map { slot in
             // A slot the chart has no word for keeps nil, and the grid draws a dash.
-            ParadigmGridCell(pronoun: slot.term.arabic, word: words[slot],
-                             isHit: Self.isHit(slot, outlining: chart.outlinedSlots, words: words, drawnWord: drawnWord))
+            ParadigmGridCell(pronoun: slot.term.arabic, word: words[slot], isHit: hitSlots.contains(slot))
         }
     }
 
-    /// Whether a cell is outlined: its slot is one the question grades right, and it
-    /// spells the word met. A doer row also grades right another tense's pronoun,
-    /// which this chart spells otherwise: تَكَاتَبُوا is the command's أَنْتُمْ too, and
+    /// The slots whose cells are outlined, in chart order: the ones the question grades
+    /// right whose cell spells the word met. A doer row also grades right another tense's
+    /// pronoun, which this chart spells otherwise: تَكَاتَبُوا is the command's أَنْتُمْ too, and
     /// the past's أَنْتُمْ is تَكَاتَبْتُمْ.
     ///
     /// Used by: init.
-    private static func isHit(_ slot: PronounSlot, outlining outlinedSlots: Set<PronounSlot>,
-                              words: [PronounSlot: String], drawnWord: String) -> Bool {
-        outlinedSlots.contains(slot) && words[slot] == drawnWord
+    private static func hitSlots(of chart: QuizModel.FullTableChart, words: [PronounSlot: String],
+                                 drawnWord: String) -> [PronounSlot] {
+        chart.shape.tense.slots.filter { chart.outlinedSlots.contains($0) && words[$0] == drawnWord }
     }
 
     /// The grid's shape for a tense: the command has only "you".

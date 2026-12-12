@@ -250,10 +250,11 @@ extension QuizModel {
 
     // CHOICE: the chart is named here and its words are not: they need the lexicon
     // and the conjugation service, which QuizPeekModel is handed when Full table is tapped.
-    /// The chart behind the sheet's Full table: the word's verb and chart, and the
-    /// cells to outline.
+    /// The chart behind the sheet's Full table: the word's verb and chart, the cells to
+    /// outline, and the other moods the question reads the word in.
     ///
     ///     تَنْصُرُ on a parse card   نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined she, you (m)
+    ///     هُنَّ يَنْصُرْنَ, manṣūb     نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined they (f)
     ///
     /// Used by: AnswerSheetContent.fullTable; QuizPeekModel, which the Quiz screen
     /// makes from it when Full table is tapped; ResultsModel.Miss.chart, which the
@@ -261,10 +262,15 @@ extension QuizModel {
     struct FullTableChart: Hashable {
         /// The word the question is about: its root and form name the verb.
         let wordSpec: WordSpec
+        /// The chart shown: the one the word was drawn from, but marfūʿ for a هُنَّ or
+        /// أَنْتُنَّ present, whose word is the same in every mood.
         let shape: ChartShape
         /// Every slot the card grades right for this spelling, or the word's own slot.
         /// The peek outlines those of them whose cell in this chart spells the word.
         let outlinedSlots: Set<PronounSlot>
+        /// The moods besides the one shown whose charts may hold another right reading.
+        /// Empty for a past, a command, and a question with no parse rows.
+        let otherMoods: Set<Mood>
 
         /// The chart in words, after the citation in the peek's head:
         /// `Form I · muḍāriʿ · maʿrūf · marfūʿ`.
