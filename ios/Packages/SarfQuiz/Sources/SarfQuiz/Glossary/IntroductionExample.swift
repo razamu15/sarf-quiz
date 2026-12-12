@@ -1,15 +1,13 @@
-// The one word the app's welcome screen walks through: يَكْتُبُونَ, where it sits, and the tip its Iʿrāb row gives.
+// The one word the app's welcome screen walks through: يَكْتُبُونَ, and where it sits.
 
 import SarfCore
 
-// CHOICE: the tip is named here, beside the word, and a test checks that the Iʿrāb
-// row's own lookup gives this tip for this word, so the two can't drift apart.
 /// A word that shows how a question goes: its root, form and place in its chart, its
-/// state on the parse card's Iʿrāb row, a wrong state picked there, and the tip that
-/// row gives for that pick. The words are made by the conjugation service.
+/// state on the parse card's Iʿrāb row, and a wrong state picked there. The words are
+/// made by the conjugation service, and the row's tip comes from SarfTips.
 ///
 ///     yaktubuna   كتب · Form I · present maʿrūf marfūʿ · they (m, 3+)   →   يَكْتُبُونَ
-///                 manṣūb picked for marfūʿ   →   يَكْتُبُوا, irab-nun-kept-or-dropped
+///                 manṣūb picked for marfūʿ   →   يَكْتُبُوا
 ///
 /// Used by: the app's welcome screen, for its three steps; IntroductionExampleTests.
 public struct IntroductionExample: Sendable {
@@ -24,13 +22,10 @@ public struct IntroductionExample: Sendable {
     public let irabState: IrabState
     /// The wrong state the example picks on the Iʿrāb row: manṣūb.
     public let irabStatePicked: IrabState
-    /// The tip the Iʿrāb row gives when `irabStatePicked` is picked for `irabState`.
-    public let irabTip: Tip
 
     /// يَكْتُبُونَ, "they write": its nūn shows it is marfūʿ.
     public static let yaktubuna = IntroductionExample(
-        rootKey: "كتب", form: .i, shape: .mudariMalumRaf, slot: .p3mp, irabState: .raf, irabStatePicked: .nasb,
-        irabTip: .irabNunKeptOrDropped)
+        rootKey: "كتب", form: .i, shape: .mudariMalumRaf, slot: .p3mp, irabState: .raf, irabStatePicked: .nasb)
 
     /// The example's word: يَكْتُبُونَ. Nil when the conjugation service makes none.
     ///

@@ -12,8 +12,8 @@ import Testing
 ///
 /// Used by: the saved shape's tests (QuestionStorageTests, AnswerStorageTests),
 /// grading's (GradingTests, GradingTypedTests, GradingStopTests, GradingSmokeTests,
-/// SingleCorrectTests, AnswerVerdictsTests), the tips' (TipMistakeTests,
-/// ConfusionTests), the glossary's (QuizTermsTests), the run's (QuizRunSamples,
+/// SingleCorrectTests, AnswerVerdictsTests), the wrong verdicts'
+/// (ConfusionTests), the glossary's (QuizTermsTests), the run's (QuizRunSamples,
 /// QuizRunTests, QuizRunStartTests, QuizRunAnsweringTests, QuizRunStopTests,
 /// QuizRunObservationTests, QuestionSourceTests, QuestionStreamTests,
 /// RecentQuestionTests, SubmissionBlankTests, RunPublicAccessTests) and the cover's
@@ -78,7 +78,7 @@ enum QuestionSamples {
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
     /// (AnswerVerdictsTests, GradingTests, GradingStopTests, GradingSmokeTests), the
-    /// tips (TipMistakeTests, ConfusionTests), the glossary (QuizTermsTests),
+    /// wrong verdicts (ConfusionTests), the glossary (QuizTermsTests),
     /// the run (QuizRunSamples, QuizRunTests, QuizRunStartTests, QuizRunAnsweringTests,
     /// QuizRunStopTests, QuizRunObservationTests, QuestionSourceTests,
     /// QuestionStreamTests, RecentQuestionTests, SubmissionBlankTests,
@@ -132,8 +132,8 @@ enum QuestionSamples {
     /// Write يَنْصُرَ: Form I, present active manṣūb, he.
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
-    /// (AnswerVerdictsTests, GradingTypedTests, GradingStopTests), the tips
-    /// (TipMistakeTests, ConfusionTests), the glossary (QuizTermsTests) and the run
+    /// (AnswerVerdictsTests, GradingTypedTests, GradingStopTests), the wrong
+    /// verdicts (ConfusionTests), the glossary (QuizTermsTests) and the run
     /// (QuizRunSamples, QuizRunTests, QuizRunStartTests, QuizRunAnsweringTests,
     /// QuizRunStopTests, QuizRunObservationTests, QuestionStreamTests,
     /// RecentQuestionTests, SubmissionBlankTests, RunPublicAccessTests).
@@ -239,8 +239,8 @@ enum QuestionSamples {
     /// نَاصِر: which derivative is it? The ism fāʿil.
     ///
     /// Used by: the saved shape (QuestionStorageTests, AnswerStorageTests), grading
-    /// (AnswerVerdictsTests, GradingTests, GradingStopTests), the tips (TipMistakeTests,
-    /// ConfusionTests), the glossary (QuizTermsTests) and the run (RecentQuestionTests,
+    /// (AnswerVerdictsTests, GradingTests, GradingStopTests), the wrong verdicts
+    /// (ConfusionTests), the glossary (QuizTermsTests) and the run (RecentQuestionTests,
     /// SubmissionBlankTests).
     static func derivedKind() throws -> Question {
         Question(
