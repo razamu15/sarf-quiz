@@ -16,8 +16,9 @@ import SwiftUI
 ///     why-card-found       تُحَاجَيْنَ, marfūʿ found and mabnī missed
 ///     why-card-found-three تُسَامِي, two of its three iʿrābs found
 ///     why-card-found-voice بِعْتَ, its two voices told apart by their English
+///     why-card-table       تَنْصُرُ's Pronoun row, with the button that opens the full table
 ///
-/// The last three cards are in WhyCardBench+RightAnswers.swift.
+/// The last four cards are in WhyCardBench+RightAnswers.swift.
 ///
 /// CHOICE: a bench of its own, as the quiz's pages already fill their file.
 ///
@@ -36,6 +37,7 @@ struct WhyCardBench: View {
         case found = "why-card-found"
         case foundThree = "why-card-found-three"
         case foundVoice = "why-card-found-voice"
+        case table = "why-card-table"
         case cardLargest = "why-card-largest"
         case particleLargest = "why-card-particle-largest"
         case longLargest = "why-card-long-largest"
@@ -63,6 +65,7 @@ struct WhyCardBench: View {
             case .found: "Why? · one of two found"
             case .foundThree: "Why? · two of three found"
             case .foundVoice: "Why? · one of two voices found"
+            case .table: "Why? · with See the full table"
             case .cardLargest: "Why? · two words, largest text"
             case .particleLargest: "Why? · two particles, largest text"
             case .longLargest: "Why? · a long word, largest text"
@@ -104,6 +107,7 @@ struct WhyCardBench: View {
         case .found: Self.foundCard.frame(height: 640)
         case .foundThree: Self.foundThreeCard.frame(height: 640)
         case .foundVoice: Self.foundVoiceCard.frame(height: 640)
+        case .table: Self.foundPronounCard.frame(height: 680)
         case .cardLargest: largest(voiceCard)
         case .particleLargest: largest(particleCard)
         case .longLargest: largest(longCard)

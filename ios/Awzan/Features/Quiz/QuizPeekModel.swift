@@ -12,8 +12,8 @@ import SarfQuiz
 ///     تَنْصُرُ on a parse card   نَصَرَ يَنْصُرُ · Form I · muḍāriʿ · maʿrūf · marfūʿ
 ///                               fourteen cells, she and you (m) outlined
 ///
-/// Used by: the Quiz screen, which makes one when Full table is tapped and keeps
-/// it while the peek is open; the Results screen, the same from See the table;
+/// Used by: the Quiz screen, which makes one when the table is opened and keeps
+/// it in its QuizPopUp while the peek is open; QuizTablePeekSection, which draws it; the Results screen, the same from See the table;
 /// QuizPeekModelTests.
 @MainActor
 struct QuizPeekModel {

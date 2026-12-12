@@ -6,20 +6,20 @@ import Testing
 
 @MainActor
 struct WhyRightAnswersTests {
-    private func text(lead: String?) -> AttributedString {
-        WhyRightAnswers.withItsLead(WhyCardRightAnswer(name: "manṣūb", isPicked: true, status: "you picked this", lead: lead,
-                                                       word: "تُسَامِي", meaning: nil))
+    private func text(pronoun: String?, particle: String?) -> AttributedString {
+        WhyRightAnswers.withItsLead(WhyCardRightAnswer(name: "manṣūb", isPicked: true, status: "you picked this",
+                                                       pronoun: pronoun, particle: particle, word: "تُسَامِي", meaning: nil))
     }
 
     @Test func thePronounAndTheParticleTakeTheInk() {
-        let whole = text(lead: "أَنْتِ لَنْ")
+        let whole = text(pronoun: "أَنْتِ", particle: "لَنْ")
         #expect(String(whole.characters) == "أَنْتِ لَنْ تُسَامِي")
         let inked = whole.runs.filter { $0.swiftUI.foregroundColor == Midad.sign }
         #expect(inked.map { String(whole[$0.range].characters) } == ["أَنْتِ لَنْ"])
     }
 
     @Test func aWordAloneIsUncoloured() {
-        let whole = text(lead: nil)
+        let whole = text(pronoun: nil, particle: nil)
         #expect(String(whole.characters) == "تُسَامِي")
         #expect(whole.runs.allSatisfy { $0.swiftUI.foregroundColor == nil })
     }

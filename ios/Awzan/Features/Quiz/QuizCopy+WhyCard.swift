@@ -24,10 +24,20 @@ extension QuizCopy {
     /// Used by: whyRightHead(rightCount:), the welcome screen's third step; QuizCopyWhyCardTests.
     static let whyItIs = "It is"
 
-    /// The Why? card's one button, which closes it.
+    /// The Why? card's main button, which closes it.
     ///
     /// Used by: QuizWhySection; QuizCopyTests.
     static let gotIt = "Got it"
+
+    /// The card's second button, on a row about the pronoun: it opens the full table.
+    ///
+    /// Used by: QuizWhySection; QuizCopyWhyCardTests.
+    static let seeTheFullTable = "See the full table"
+
+    /// The table's one button when it was opened from a Why? card, which it goes back to.
+    ///
+    /// Used by: QuizWhySection; QuizCopyWhyCardTests.
+    static let backToTheMistake = "Back to the mistake"
 
     /// The head of the picked column, by what the column holds. Nil words are a row with
     /// no one wrong pick, whose column holds the picks alone.

@@ -56,7 +56,7 @@ struct QuizModelWhyTests {
                 rightHead: "It is", right: [ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف")],
                 words: WhyCardWords(picked: .made(WhyCardWord(particle: nil, word: "تُنْصَرُ", differingLetters: [0, 2])),
                                     right: WhyCardWord(particle: nil, word: "تَنْصُرُ", differingLetters: [0, 2]))),
-            tip: QuizCopy.tipLine(.voicePrefixDamma)))
+            tip: QuizCopy.tipLine(.voicePrefixDamma), fullTable: nil))
         #expect(Array(explanations(of: model).keys) == [.voice])
     }
 
@@ -80,12 +80,15 @@ struct QuizModelWhyTests {
         #expect(cards[.doer] == QuizModel.RowExplanation(
             axis: .doer, rowName: "Pronoun",
             contents: .rightAnswers(found: "Both are right. You found one of the two.", answers: [
-                WhyCardRightAnswer(name: "she", isPicked: true, status: "you picked this", lead: "هِيَ", word: "تَنْصُرُ",
-                                   meaning: nil),
-                WhyCardRightAnswer(name: "you (m)", isPicked: false, status: "you missed this", lead: "أَنْتَ",
-                                   word: "تَنْصُرُ", meaning: nil),
+                WhyCardRightAnswer(name: "she", isPicked: true, status: "you picked this", pronoun: "هِيَ",
+                                   particle: nil, word: "تَنْصُرُ", meaning: nil),
+                WhyCardRightAnswer(name: "you (m)", isPicked: false, status: "you missed this", pronoun: "أَنْتَ",
+                                   particle: nil, word: "تَنْصُرُ", meaning: nil),
             ]),
-            tip: QuizCopy.tipLine(.doerSameHiyaAnta)))
+            tip: QuizCopy.tipLine(.doerSameHiyaAnta), fullTable: model.answerSheet?.fullTable))
+        // The doer's card opens the table the sheet opens; the other four rows have no button.
+        #expect(cards[.doer]?.fullTable != nil)
+        #expect([ParseAxis.form, .tense, .mood, .voice].allSatisfy { cards[$0]?.fullTable == nil })
     }
 
     /// A wrong chip beside a right one keeps the two columns, whose right one says that both
@@ -101,6 +104,7 @@ struct QuizModelWhyTests {
         model.check()
         let doer = try columns(explanations(of: model)[.doer])
         #expect(doer.rightHead == "Both are right")
+        #expect(explanations(of: model)[.doer]?.fullTable == model.answerSheet?.fullTable)
         #expect(doer.right == [ChipLabel(english: "she", arabic: "هِيَ"), ChipLabel(english: "you (m)", arabic: "أَنْتَ")])
         #expect(doer.words?.picked == .made(WhyCardWord(particle: nil, word: "يَنْصُرُ", differingLetters: [0])))
     }
@@ -112,15 +116,17 @@ struct QuizModelWhyTests {
         func answer(_ place: RightChipPlace) -> WhyCardRightAnswer {
             WhyCardRightAnswer(RightChipReading(key: .irabState(.nasb), isPicked: false, place: place), cardWord: "تُسَامِي")
         }
-        func expected(lead: String?, meaning: String?) -> WhyCardRightAnswer {
-            WhyCardRightAnswer(name: "manṣūb", isPicked: false, status: "you missed this", lead: lead, word: "تُسَامِي",
-                               meaning: meaning)
+        func expected(pronoun: String?, particle: String?, meaning: String?) -> WhyCardRightAnswer {
+            WhyCardRightAnswer(name: "manṣūb", isPicked: false, status: "you missed this", pronoun: pronoun,
+                               particle: particle, word: "تُسَامِي", meaning: meaning)
         }
         let cell = ChartCell(shape: nasb, slot: .p2fs)
-        #expect(answer(.cell(cell, pronoun: .p2fs, particle: .lan, meaning: nil)) == expected(lead: "أَنْتِ لَنْ", meaning: nil))
-        #expect(answer(.cell(cell, pronoun: nil, particle: .lan, meaning: "you")) == expected(lead: "لَنْ", meaning: "you"))
-        #expect(answer(.cell(cell, pronoun: nil, particle: nil, meaning: nil)) == expected(lead: nil, meaning: nil))
-        #expect(answer(.noCell) == expected(lead: nil, meaning: nil))
+        #expect(answer(.cell(cell, pronoun: .p2fs, particle: .lan, meaning: nil))
+                == expected(pronoun: "أَنْتِ", particle: "لَنْ", meaning: nil))
+        #expect(answer(.cell(cell, pronoun: nil, particle: .lan, meaning: "you"))
+                == expected(pronoun: nil, particle: "لَنْ", meaning: "you"))
+        #expect(answer(.cell(cell, pronoun: nil, particle: nil, meaning: nil)) == expected(pronoun: nil, particle: nil, meaning: nil))
+        #expect(answer(.noCell) == expected(pronoun: nil, particle: nil, meaning: nil))
     }
 
     /// Picks that make no word: each card says why, beside the card's word uncoloured.

@@ -13,15 +13,17 @@ extension WhyCardRightAnswer {
     /// Used by: QuizModel.rowExplanations(lexicon:conjugation:), for each right chip of a
     /// row with nothing picked wrong.
     @MainActor init(_ reading: RightChipReading, cardWord: String) {
-        let lead: String?
+        let pronoun: String?
+        let particle: String?
         let meaning: String?
         switch reading.place {
-        case .cell(_, pronoun: let pronoun, particle: let particle, meaning: let english):
-            let before = [pronoun?.term.arabic, particle?.arabic].compactMap { $0 }
-            lead = before.isEmpty ? nil : before.joined(separator: " ")
+        case .cell(_, pronoun: let slot, particle: let governing, meaning: let english):
+            pronoun = slot?.term.arabic
+            particle = governing?.arabic
             meaning = english
         case .noCell:
-            lead = nil
+            pronoun = nil
+            particle = nil
             meaning = nil
         }
         guard let name = QuizModel.chipLabel(reading.key).english else {
@@ -29,6 +31,6 @@ extension WhyCardRightAnswer {
         }
         self.init(name: name, isPicked: reading.isPicked,
                   status: reading.isPicked ? QuizCopy.whyYouPickedThis : QuizCopy.whyYouMissedThis,
-                  lead: lead, word: cardWord, meaning: meaning)
+                  pronoun: pronoun, particle: particle, word: cardWord, meaning: meaning)
     }
 }
