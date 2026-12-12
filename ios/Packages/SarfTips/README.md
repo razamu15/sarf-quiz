@@ -55,7 +55,7 @@ One for each row of the card: `matrix-pronoun`, `matrix-form`, `matrix-voice`, `
 
 ### A cell
 
-A cell is one of three things:
+A cell is one of these:
 
 | | |
 |---|---|

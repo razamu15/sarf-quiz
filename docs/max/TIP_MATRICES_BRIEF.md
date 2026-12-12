@@ -94,4 +94,25 @@ browser on a **copy** of the book, look at screenshots in light and dark, and fi
 
 ## Unit 3: `tips-content`
 
-Starts from unit 1. Writes the new tips for the pronoun and form matrices. Its brief comes when it starts.
+The pronoun matrix is already written (239 tips, by a script that checked every sign against every engine word). This
+unit writes the **form matrix**: 36 pairs of forms in each tense, Form IX aside, plus the boxes that need their own.
+
+Today every cell of a row holds the same tip, about the form it was. Each cell should now tell the two forms apart:
+what sign the one has and what sign the other has. Same shape as the pronoun tips: one short sentence for each form's
+sign, the same sentence wherever that form appears in that kind of word, a first sentence only where it helps ("Both
+have a ت in front."), and an Arabic example with the two words, in matrix order. Both directions share one tip.
+
+- Start from today's `form-*` tips: they are the owner's wording. Reuse their phrases.
+- The sign changes with the tense. Form IV's hamza is there in أَكْرَمَ and gone in يُكْرِمُ. Form V and VI have their ت
+  after the prefix in the muḍāriʿ. In the amr, Form I, VII, VIII and X open on a hamzat al-waṣl.
+- **Split only the cells that need it**, by `verbType`, `voice`, or both. Known cases: Form I ajwaf (قَالَ has an alif
+  and is not III); muḍāʿaf I against II (مَدَّ, مَدَّدَ); mithāl VIII (اِتَّصَلَ); hamza-first III against IV (آخَذَ, آمَنَ);
+  ajwaf III and VI in the majhūl (قُووِلَ against قُوِّلَ), which the owner raised himself; Form III majhūl (كُوتِبَ), whose
+  alif is a wāw; Forms I and IV in the muḍāriʿ majhūl, which are written the same; II, III and IV in the muḍāriʿ,
+  whose prefix has a ḍamma in both voices.
+- Also the Voice matrix, Form III ajwaf in the past, majhūl: today it holds the general "ḍamma then kasra" tip. Give
+  it one that says the alif turns into a wāw: قَاوَلَ, قُووِلَ. Do the same for Form VI if the engine has words.
+- Check every sentence against every word its boxes cover, with the engine, the way `pronoun-tips.mjs` does. A sentence
+  that fails for some words gets a split or is reworded. Where no true short sentence exists, leave `notWritten` and
+  list it on the card. A wrong tip is worse than a missing one.
+- Delete tips nothing uses any more.
