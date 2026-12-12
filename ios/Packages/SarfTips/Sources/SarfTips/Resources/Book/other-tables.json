@@ -130,32 +130,32 @@
         "splitBy": "form",
         "boxes": {
           "I": {
-            "noTip": "notWritten"
+            "noTip": "noWords"
           },
           "II": {
-            "noTip": "notWritten"
+            "noTip": "noWords"
           },
           "III": {
-            "noTip": "notWritten"
+            "noTip": "noWords"
           },
           "IV": "tense-madi-and-mudari-alike",
           "V": {
-            "noTip": "notWritten"
+            "noTip": "noWords"
           },
           "VI": {
-            "noTip": "notWritten"
+            "noTip": "noWords"
           },
           "VII": {
-            "noTip": "notWritten"
+            "noTip": "noWords"
           },
           "VIII": {
-            "noTip": "notWritten"
+            "noTip": "noWords"
           },
           "IX": {
             "noTip": "noWords"
           },
           "X": {
-            "noTip": "notWritten"
+            "noTip": "noWords"
           }
         }
       }
@@ -195,23 +195,23 @@
             "splitBy": "verbType",
             "boxes": {
               "salim": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mahmuz": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mudaaf": "irab-doubled-jazm",
               "mithal_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "naqis_waw": "irab-naqis-alif",
               "naqis_ya": "irab-naqis-alif",
@@ -267,23 +267,23 @@
             "splitBy": "verbType",
             "boxes": {
               "salim": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mahmuz": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mudaaf": "irab-doubled-jazm",
               "mithal_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "naqis_waw": "irab-naqis-alif",
               "naqis_ya": "irab-naqis-alif",
@@ -322,23 +322,23 @@
             "splitBy": "verbType",
             "boxes": {
               "salim": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mahmuz": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mudaaf": "irab-doubled-jazm",
               "mithal_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "naqis_waw": "irab-naqis-alif",
               "naqis_ya": "irab-naqis-alif",
@@ -437,23 +437,23 @@
             "splitBy": "verbType",
             "boxes": {
               "salim": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mahmuz": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mudaaf": "irab-doubled-jazm",
               "mithal_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "naqis_waw": "irab-naqis-alif",
               "naqis_ya": "irab-naqis-alif",
@@ -469,23 +469,23 @@
             "splitBy": "verbType",
             "boxes": {
               "salim": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mahmuz": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mudaaf": "irab-doubled-jazm",
               "mithal_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "naqis_waw": "irab-naqis-alif",
               "naqis_ya": "irab-naqis-alif",
@@ -517,36 +517,36 @@
             "splitBy": "pronoun",
             "boxes": {
               "3ms": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3md": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3mp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fs": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fd": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2ms": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2md": "gender-antuma-both",
               "2mp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fs": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fd": "gender-antuma-both",
               "2fp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "1s": "gender-first-person-both",
               "1p": "gender-first-person-both"
@@ -556,10 +556,10 @@
             "splitBy": "pronoun",
             "boxes": {
               "3ms": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3md": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3mp": "doer-same-hum-hunna",
               "3fs": "gender-hiya-anta-both",
@@ -597,18 +597,18 @@
                 "noTip": "noWords"
               },
               "2ms": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2md": "gender-antuma-both",
               "2mp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fs": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fd": "gender-antuma-both",
               "2fp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "1s": {
                 "noTip": "noWords"
@@ -632,36 +632,36 @@
             "splitBy": "pronoun",
             "boxes": {
               "3ms": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3md": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3mp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fs": "gender-feminine-madi",
               "3fd": "gender-feminine-madi",
               "3fp": "gender-feminine-madi",
               "2ms": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2md": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2mp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fs": "gender-feminine-madi",
               "2fd": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fp": "gender-feminine-madi",
               "1s": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "1p": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               }
             }
           },
@@ -669,40 +669,40 @@
             "splitBy": "pronoun",
             "boxes": {
               "3ms": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3md": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3mp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fs": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fd": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fp": "gender-feminine-mudari",
               "2ms": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2md": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2mp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fs": "gender-feminine-mudari",
               "2fd": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fp": "gender-feminine-mudari",
               "1s": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "1p": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               }
             }
           },
@@ -728,17 +728,17 @@
                 "noTip": "noWords"
               },
               "2ms": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2md": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2mp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fs": "gender-feminine-amr",
               "2fd": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fp": "gender-feminine-amr",
               "1s": {
@@ -766,33 +766,33 @@
               "3md": "gender-masculine-madi",
               "3mp": "gender-masculine-madi",
               "3fs": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fd": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2ms": "gender-masculine-madi",
               "2md": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2mp": "gender-masculine-madi",
               "2fs": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fd": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "1s": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "1p": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               }
             }
           },
@@ -803,35 +803,35 @@
               "3md": "gender-prefix-ya-masculine",
               "3mp": "gender-prefix-ya-masculine",
               "3fs": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fd": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "3fp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2ms": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2md": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2mp": "gender-antum-masculine",
               "2fs": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fd": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "1s": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "1p": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               }
             }
           },
@@ -858,17 +858,17 @@
               },
               "2ms": "gender-masculine-amr",
               "2md": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2mp": "gender-masculine-amr",
               "2fs": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fd": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "2fp": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "1s": {
                 "noTip": "noWords"
@@ -897,7 +897,7 @@
           "madi": "person-first-madi",
           "mudari": "person-first-mudari",
           "amr": {
-            "noTip": "notWritten"
+            "noTip": "noWords"
           }
         }
       }
@@ -925,7 +925,7 @@
           "madi": "person-third-madi",
           "mudari": "person-third-mudari",
           "amr": {
-            "noTip": "notWritten"
+            "noTip": "noWords"
           }
         }
       }
@@ -1127,10 +1127,10 @@
               },
               "mudaaf": "derived-form-vii-participle",
               "mithal_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": "derived-form-vii-participle",
               "ajwaf_ya": "derived-form-vii-participle",
@@ -1154,7 +1154,7 @@
                 "noTip": "notWritten"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
                 "noTip": "notWritten"
@@ -1357,20 +1357,20 @@
                 "noTip": "notWritten"
               },
               "mahmuz": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mudaaf": "derived-form-vi-participle",
               "mithal_waw": {
                 "noTip": "notWritten"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
                 "noTip": "notWritten"
               },
               "ajwaf_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "naqis_waw": {
                 "noTip": "notWritten"
@@ -1388,31 +1388,31 @@
             "splitBy": "verbType",
             "boxes": {
               "salim": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mahmuz": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mudaaf": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "naqis_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "naqis_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "lafif_mafruq": {
                 "noTip": "noWords"
@@ -1432,7 +1432,7 @@
                 "noTip": "notWritten"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
                 "noTip": "notWritten"
@@ -1645,10 +1645,10 @@
               },
               "mudaaf": "derived-form-vii-masdar",
               "mithal_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": "derived-form-vii-masdar",
               "ajwaf_ya": "derived-form-vii-masdar",
@@ -1672,7 +1672,7 @@
                 "noTip": "notWritten"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
                 "noTip": "notWritten"
@@ -1802,7 +1802,7 @@
               "salim": "derived-kind-kasra-or-fatha",
               "mahmuz": "derived-kind-kasra-or-fatha",
               "mudaaf": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_waw": "derived-kind-kasra-or-fatha",
               "mithal_ya": "derived-kind-kasra-or-fatha",
@@ -1891,10 +1891,10 @@
                 "noTip": "notWritten"
               },
               "mithal_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
                 "noTip": "notWritten"
@@ -1922,7 +1922,7 @@
               },
               "mithal_waw": "derived-kind-kasra-or-fatha",
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
                 "noTip": "notWritten"
@@ -2145,10 +2145,10 @@
               },
               "mudaaf": "derived-kind-participles-open-with-mu",
               "mithal_waw": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": "derived-kind-participles-open-with-mu",
               "ajwaf_ya": "derived-kind-participles-open-with-mu",
@@ -2170,7 +2170,7 @@
               "mudaaf": "derived-kind-participles-open-with-mu",
               "mithal_waw": "derived-kind-participles-open-with-mu",
               "mithal_ya": {
-                "noTip": "notWritten"
+                "noTip": "noWords"
               },
               "ajwaf_waw": {
                 "noTip": "notWritten"

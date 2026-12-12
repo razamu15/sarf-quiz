@@ -100,13 +100,13 @@ struct TipBookCheckTests {
     // MARK: The shipped book with one change
 
     private static func book() throws -> TipBook {
-        try TipBook(readingFile: shippedFile(named:))
+        try TipBook(readingFile: shippedBookFile(named:))
     }
 
     /// The shipped book with one file's JSON changed.
     private static func book(changing file: String, _ change: (inout Any) -> Void) throws -> TipBook {
         try TipBook { name in
-            let data = try shippedFile(named: name)
+            let data = try shippedBookFile(named: name)
             guard name == file else { return data }
             var json = try JSONSerialization.jsonObject(with: data, options: .mutableContainers)
             change(&json)
@@ -117,14 +117,9 @@ struct TipBookCheckTests {
     /// The shipped book with one file's text replaced.
     private static func book(changing file: String, _ text: (String) -> String) throws -> TipBook {
         try TipBook { name in
-            let data = try shippedFile(named: name)
+            let data = try shippedBookFile(named: name)
             return name == file ? Data(text(String(decoding: data, as: UTF8.self)).utf8) : data
         }
-    }
-
-    private static func shippedFile(named name: String) throws -> Data {
-        let folder = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../Sources/SarfTips/Resources/Book")
-        return try Data(contentsOf: folder.appending(path: name))
     }
 
     /// Sets the value at a path of keys and indexes, or takes it out when the value is nil.
