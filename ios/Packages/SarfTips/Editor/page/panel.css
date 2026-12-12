@@ -1,0 +1,84 @@
+/* The panel: the mistake, the square's inside drawn large, real words, the tip, and the buttons under it. */
+
+#panel > * + *, .tip-side > * + * { margin-top: 16px; }
+.work { display: grid; gap: 16px 24px; }
+/* Beside a big drawing of the inside, the words and the tip share a row, so that the tip is in view. */
+:is([data-tab=voice], [data-tab=irab], [data-tab=tables]) .work:has(.words) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.mistake { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.mistake h1 { font: 500 21px/36px var(--font-serif); }
+.mistake .quiet { font-size: 16px; }
+
+.box-name { display: block; min-width: 0; padding-bottom: 3px; color: var(--ink-muted); font-size: clamp(9.5px, .8vw, 11.5px); line-height: 14px; text-align: center; white-space: nowrap; }
+.box-name .ar { display: block; font-size: 16px; line-height: 18px; }
+.box-name.side { padding: 0 8px 0 0; text-align: right; align-self: center; white-space: nowrap; }
+.box-name.side .ar { display: inline; margin-left: 4px; line-height: 1; }
+.box-name .pronoun .ar { font-size: 17px; line-height: 24px; }
+.box-name .pronoun small { font-size: 10px; margin: 0; }
+.inside-grid, .inside-groups { display: grid; gap: 3px; }
+.inside-groups { align-items: end; }
+.inside-groups > div { min-width: 0; }
+/* A name over several columns has a line as wide as they are. */
+.inside-groups > div > .box-name:has(+ :is(.inside-groups, .inside-grid)) { margin-bottom: 4px; border-bottom: 1px solid var(--line-strong); }
+.inside-grid .axis { align-self: end; font-size: 11px; }
+.hint { margin-top: 6px; color: var(--ink-muted); font-size: 12px; line-height: 16px; }
+.deeper { margin: 10px 0 4px; color: var(--ink-muted); }
+
+.box {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; min-height: 24px; padding: 2px; border: 0; border-radius: 5px;
+  color: var(--correct); font-size: 13px; line-height: 1;
+}
+.inside-groups .box { height: 40px; }
+.box.unchecked { background: color-mix(in srgb, var(--line-strong) 34%, var(--raised)); }
+.box.checked { background: color-mix(in srgb, var(--correct) 30%, var(--raised)); }
+.box.missing { border: 1px dashed var(--sign); background: color-mix(in srgb, var(--sign) 8%, transparent); color: var(--sign); font-size: 16px; }
+.box.open-tip { background: var(--select); color: var(--on-select); }
+.box.split { align-items: stretch; background: none; padding: 0; }
+.box.unreached { background: var(--hatch); }
+.box.none { background: none; }
+.box.whole { height: 32px; color: var(--ink); font-size: 12.5px; }
+.box.whole.open-tip { color: var(--on-select); }
+button.box[aria-pressed=true] { box-shadow: 0 0 0 2px var(--raised), 0 0 0 4px var(--ink); z-index: 1; }
+
+.words { min-height: 210px; }
+.words table { width: 100%; border-collapse: collapse; }
+.words th { white-space: nowrap; padding: 0 12px 4px 0; text-align: left; font-weight: 600; color: var(--ink-muted); }
+.words th .ar { font-size: 20px; }
+.words td { padding: 0 20px 0 0; border-top: 1px solid var(--line); }
+.words td .ar { font-size: 29px; line-height: 50px; }
+.words td.caption { width: 99%; padding: 0; color: var(--ink-muted); font-size: 12.5px; text-align: right; }
+.words td.caption .ar { font-size: 17px; }
+.words .note { padding: 8px 0 0; }
+.words .plain { margin-top: 4px; }
+
+.tip { position: relative; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--ground); padding: 8px 16px 22px; }
+.tip:focus-within { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+.tip.unwritten { border-style: dashed; border-color: var(--sign); }
+.tip textarea, .tip input { display: block; width: 100%; padding: 0; border: 0; background: none; outline: none; }
+.tip textarea { field-sizing: content; resize: none; overflow: hidden; font: 16px/34px "Arabic in text", var(--font-sans); }
+.tip input { margin-top: 4px; font: 30px/56px var(--font-arabic); height: 56px; }
+.tip ::placeholder { color: var(--ink-faint); }
+.tip-id { position: absolute; left: 16px; bottom: 6px; color: var(--ink-muted); font-size: 11px; line-height: 14px; user-select: all; }
+
+.foot, .choices { display: flex; flex-direction: column; align-items: start; gap: 8px; }
+.foot-row, .tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.foot-row { column-gap: 14px; }
+.is-checked { margin-right: 8px; color: var(--correct); font-weight: 600; }
+.choice { display: flex; align-items: baseline; gap: 8px; cursor: pointer; }
+.choice input { accent-color: var(--select-line); }
+.choice small { color: var(--ink-muted); }
+.places, .alike { width: 100%; max-height: 190px; overflow-y: auto; padding: 2px 0 2px 12px; }
+.places .plain { color: var(--ink); }
+.places small { color: var(--ink-muted); }
+.alike li { padding: 3px 0; font: 14px/28px "Arabic in text", var(--font-sans); }
+.tools { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.editing .tools { display: none; }
+.split-by span { color: var(--ink-muted); }
+.picker-top { display: flex; gap: 8px; margin-bottom: 8px; }
+.picker .tip-list { max-height: 420px; overflow-y: auto; }
+
+/* A short window: closer together, so the tip and its button stay in view. */
+@media (max-height: 860px) {
+  #panel { padding-top: 12px; }
+  #panel > * + *, .tip-side > * + * { margin-top: 12px; }
+  .inside-grid .box { min-height: 20px; }
+}

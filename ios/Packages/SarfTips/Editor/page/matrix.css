@@ -1,0 +1,79 @@
+/* The matrix, the small drawing in each square, the key under it, and the list of other tips. */
+
+.matrix-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-height: 32px; }
+.ways-on { display: flex; gap: 8px; margin-left: auto; }
+.segments { display: flex; padding: 2px; border-radius: var(--radius-sm); background: var(--fill); }
+.segments button { padding: 4px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink-muted); }
+.segments [aria-pressed=true] { background: var(--raised); color: var(--ink); box-shadow: var(--shadow-raised); }
+
+.matrix {
+  flex: 1; min-height: 0; display: grid; gap: 3px; align-content: start;
+  grid-template-rows: auto repeat(var(--lines), minmax(0, 1fr));
+}
+.matrix.of-pronoun, .matrix.of-form { max-height: 860px; }
+.matrix.of-tense, .matrix.of-irab { max-height: 620px; }
+.matrix.of-voice { max-height: 520px; }
+.matrix > .apart { grid-column: -2; }
+
+.axis { color: var(--ink-muted); font-size: 12px; line-height: 16px; }
+.axis b { display: block; font-weight: 600; }
+.corner { align-self: end; padding: 0 10px 4px 0; white-space: nowrap; }
+.corner b:last-child { text-align: right; }
+.head { display: flex; align-items: center; justify-content: center; gap: 2px 8px; min-width: 0; border-radius: var(--radius-xs); }
+.head .ar { font-size: 20px; line-height: 30px; }
+.head .pronoun small { font-size: 11px; }
+.head.top { flex-direction: column; justify-content: end; padding: 2px 0 4px; }
+.head.top .line-name { display: flex; flex-direction: column; align-items: center; }
+.head.top .pronoun + .pronoun { margin-left: 0; }
+.head.top .pronoun { white-space: normal; text-align: center; }
+.head.top .pronoun small { display: inline-block; line-height: 12px; }
+.head.side { justify-content: end; padding: 0 10px 0 4px; }
+.head.top.apart .line-name { font-size: 11px; line-height: 14px; color: var(--ink-muted); text-align: center; }
+.head.on { background: var(--select-soft); }
+.of-form .line-name { min-width: 26px; font-weight: 600; text-align: center; }
+.of-form .head.side .ar { min-width: 78px; text-align: right; }
+.of-form .head.top .ar { font-size: 17px; }
+.of-tense .ar, .of-voice .ar, .of-irab .ar { font-size: 26px; line-height: 40px; }
+.of-tense .line-name, .of-voice .line-name, .of-irab .line-name { font-weight: 600; }
+/* The names are written as a sentence says them: past. At the edge they stand alone: Past. */
+.of-tense .line-name { text-transform: capitalize; }
+.of-tense .side, .of-voice .side, .of-irab .side { flex-direction: column; align-items: end; justify-content: center; }
+
+.square { display: flex; min-width: 0; min-height: 0; padding: 3px; border: 0; border-radius: 7px; background: none; }
+.square[aria-pressed=true] { box-shadow: 0 0 0 3px var(--ink); border-radius: 5px; z-index: 1; }
+.square:not(.diagonal, .empty):hover { background: var(--fill); }
+.square.diagonal { margin: 3px; background: var(--hatch); border-radius: 5px; }
+.square.empty { margin: 3px; background: var(--fill); opacity: .45; border-radius: 5px; }
+:root { --hatch: repeating-linear-gradient(45deg, var(--fill), var(--fill) 4px, transparent 4px, transparent 8px); }
+
+.mini, .across, .down { display: flex; flex: 1 1 0; min-width: 0; min-height: 0; gap: 2px; }
+.down { flex-direction: column; }
+.down .across, .across .down .across { gap: 1px; }
+.of-voice .mini > .across, .of-irab .mini > .across { gap: 3px; }
+.of-voice .down, .of-irab .down { gap: 2px; }
+
+/* A piece's colour says where its tip stands. Its tone only tells one tip in the square from the next. */
+.piece { flex: 1 1 0; min-width: 0; min-height: 0; border-radius: 4px; background: color-mix(in srgb, var(--tone) var(--depth, 34%), var(--ground)); }
+.piece.unchecked { --tone: var(--line-strong); }
+.piece.checked { --tone: var(--correct); --depth: 38%; }
+.piece.tone-1 { --depth: 60%; }
+.piece.tone-2 { --depth: 46%; }
+.piece.tone-3 { --depth: 76%; }
+/* A faint fill as well as the dashes, so a thin piece still reads as missing. */
+.piece.missing { background: color-mix(in srgb, var(--sign) 14%, transparent); border: 1px dashed var(--sign); }
+.piece.open-tip { background: var(--select); }
+
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--ink-muted); font-size: 12.5px; }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.key .piece { flex: none; width: 18px; height: 13px; }
+
+.tables { flex: 1; min-height: 0; overflow-y: auto; padding-right: 8px; }
+.tables h2 { margin: 18px 0 4px; font: 500 18px/24px var(--font-serif); }
+.tables section:first-child h2 { margin-top: 0; }
+.table-line {
+  display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; gap: 16px; width: 100%; padding: 6px 10px;
+  border: 0; border-radius: var(--radius-xs); background: none; text-align: left; font-family: "Arabic in text", var(--font-sans);
+}
+.table-line .mini { height: 30px; }
+.table-line:hover { background: var(--fill); }
+.table-line[aria-pressed=true] { background: var(--select-soft); }
