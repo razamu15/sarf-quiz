@@ -1,20 +1,20 @@
-// The stats segment's weak spots: the map of every kind of question by form, Drill these now for the weakest, and Reset weak spots.
+// The stats segment's weak spots: the map of every kind of question by form, Drill these now for the weakest, and the reset button.
 
 import SarfQuiz
 import SwiftUI
 
-// CHOICE: Reset weak spots is drawn only while there is a weak spot: with none
-// there is nothing for it to clear.
+// CHOICE: the reset button is drawn only while there is a weak spot or a common
+// mistake: with neither there is nothing for it to clear.
 /// The map, each kind of question by form, tinted by how often it was right, or how
 /// it fills in; Drill these now, which drills the weakest square alone, with the
-/// line under it saying which, or why it is off; and Reset weak spots, a secondary
-/// button of the same width.
+/// line under it saying which, or why it is off; and the reset button, which clears
+/// the common mistakes as well as the weak spots, a secondary button of the same width.
 ///
 ///     Where you're weak                  % right, by form
 ///              I   II  VII
 ///     Voice    58  74  41
 ///     [ Drill these now ]   Drills Voice · Form VII, the weakest.
-///     [ Reset weak spots ]
+///     [ Reset mistakes and weak spots ]
 ///
 /// Used by: StatsSegment.
 struct StatsWeakSpotsSection: View {
@@ -32,6 +32,8 @@ struct StatsWeakSpotsSection: View {
     /// Under Drill these now: which spot it drills, or why it is off.
     let drillLine: String?
     let drillTheWorstSpot: () -> Void
+    /// Whether the reset button shows: there is a weak spot or a common mistake.
+    let offersReset: Bool
     let askToReset: () -> Void
 
     var body: some View {
@@ -56,8 +58,10 @@ struct StatsWeakSpotsSection: View {
                     .buttonStyle(.midadPrimary)
                     .disabled(drill != .canStart)
                     Hint(drillLine)
+                }
+                if offersReset {
                     // Set apart from Drill these now and its line, so it is not read as part of them.
-                    Button(StatsWording.resetWeakSpots, action: askToReset)
+                    Button(StatsWording.resetMistakesAndWeakSpots, action: askToReset)
                         .buttonStyle(.midadSecondary)
                         .padding(.top, Midad.space2)
                 }

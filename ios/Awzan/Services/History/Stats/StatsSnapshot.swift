@@ -1,17 +1,17 @@
-// One read of saved history for the stats segment: every verdict row as plain values, how many questions there are, the sessions' starts and the latest mistakes, read once off the main actor.
+// One read of saved history for the stats segment: every verdict row as plain values, how many questions there are, the sessions' starts and the latest questions with a mistake, read once off the main actor.
 
 import Foundation
 import SwiftData
 
 /// One read of saved history, as plain values: every verdict row, how many
 /// questions were answered, when each session with an answer started, and the
-/// mistakes in the latest questions with one. The stats segment works out every
-/// number it shows from it, so a reset of the weak spots reads nothing again.
+/// latest questions with a mistake, decoded but not yet counted. The stats segment
+/// works out every number it shows from it, so a reset reads nothing again.
 ///
-///     verdictRows       20,000 rows, a parse card up to seven
-///     questionCount     6,200, a parse card one
-///     sessionStarts     400, one per session with an answer
-///     latestMistakes    doer picked {2ms} wanted {3fs} 14 · …, over the latest 500 questions with a mistake
+///     verdictRows             20,000 rows, a parse card up to seven
+///     questionCount           6,200, a parse card one
+///     sessionStarts           400, one per session with an answer
+///     latestMistakeReadings   the latest 500 questions with a mistake, each dated, unreadable ones too
 ///
 /// Used by: the stats segment's model (reads one each time the segment appears),
 /// StatsSnapshotTests, StatsSnapshotTimingTests.
@@ -21,11 +21,9 @@ struct StatsSnapshot: Sendable {
     let questionCount: Int
     /// When each saved session with at least one answer started, in no order.
     let sessionStarts: [Date]
-    /// Every mistake in the latest questions with one, most often first.
-    let latestMistakes: ConfusionPairs
-    /// How many questions with a mistake `latestMistakes` was read from: at most
-    /// `mistakeQuestionLimit`.
-    let mistakeQuestionsRead: Int
+    /// The latest questions with a mistake, newest first: at most `mistakeQuestionLimit`.
+    /// Each is dated, so the figures can count only those from a reset's date.
+    let latestMistakeReadings: [SavedAnswerReading]
     /// The calendar the days are counted in.
     let calendar: Calendar
 
@@ -52,22 +50,21 @@ struct StatsSnapshot: Sendable {
         let questionCount = try context.fetchCount(FetchDescriptor<SavedAnswer>())
         let sessions = try context.fetch(FetchDescriptor<SavedSession>(
             predicate: #Predicate { !$0.savedAnswers.isEmpty }))
-        let (latestMistakes, mistakeQuestionsRead) = try await mistakes
+        let latestMistakeReadings = try await mistakes
         return StatsSnapshot(verdictRows: verdictRows, questionCount: questionCount,
                              sessionStarts: sessions.map(\.startedAt),
-                             latestMistakes: latestMistakes, mistakeQuestionsRead: mistakeQuestionsRead,
-                             calendar: calendar)
+                             latestMistakeReadings: latestMistakeReadings, calendar: calendar)
     }
 
-    /// The mistakes in the latest questions with one, and how many questions they were read from.
+    /// The latest questions with a mistake, each read back from its saved bytes.
     ///
     /// Used by: read(from:calendar:).
     @concurrent
-    private static func latestMistakes(in container: ModelContainer) async throws -> (ConfusionPairs, Int) {
+    private static func latestMistakes(in container: ModelContainer) async throws -> [SavedAnswerReading] {
         var latestQuestions = StatsService.questionsWithAMistake()
         latestQuestions.sortBy = [SortDescriptor(\.answeredAt, order: .reverse)]
         latestQuestions.fetchLimit = mistakeQuestionLimit
         let questionsWithAMistake = try ModelContext(container).fetch(latestQuestions)
-        return (StatsService.confusionPairs(in: questionsWithAMistake.map { $0.read() }), questionsWithAMistake.count)
+        return questionsWithAMistake.map { $0.read() }
     }
 }

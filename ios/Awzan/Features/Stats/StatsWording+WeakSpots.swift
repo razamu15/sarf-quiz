@@ -110,14 +110,14 @@ extension StatsModel.Figures {
         map.answersWithUnknownValue > 0 ? StatsWording.unknownValueLine(map.answersWithUnknownValue) : nil
     }
 
-    /// The line saying the map and the weak spots count from a reset; nil when they
-    /// were never reset.
+    /// The line saying the mistakes, weak spots, map and pronoun chart count from a
+    /// reset; nil when they were never reset.
     ///
     ///     Counting answers since 3 Nov at 21:40.
     ///
     /// Used by: the weak spots section; StatsWordingTests.
-    var weakSpotsCountingLine: String? {
-        weakSpotsCountFrom.map { StatsWording.countingSince($0, calendar: calendar) }
+    var countingLine: String? {
+        countedFrom.map { StatsWording.countingSince($0, calendar: calendar) }
     }
 }
 

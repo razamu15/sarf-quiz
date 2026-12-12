@@ -57,12 +57,14 @@ struct StatsSnapshotTests {
         }
 
         // Under the limit every answer with a mistake is read, so the list is the whole query's.
-        #expect(snapshot.mistakeQuestionsRead < StatsSnapshot.mistakeQuestionLimit)
-        #expect(!snapshot.latestMistakes.pairCounts.isEmpty)
-        #expect(try stats.confusionPairs(upTo: snapshot.latestMistakes.pairCounts.count) == snapshot.latestMistakes)
+        #expect(snapshot.latestMistakeReadings.count < StatsSnapshot.mistakeQuestionLimit)
+        let latest = StatsService.confusionPairs(in: snapshot.latestMistakeReadings)
+        #expect(!latest.pairCounts.isEmpty)
+        #expect(try stats.confusionPairs(upTo: latest.pairCounts.count) == latest)
 
         // The segment's figures are those same counts.
-        let figures = StatsModel.Figures(snapshot: snapshot, weakSpotsCountFrom: nil)
+        let figures = StatsModel.Figures(snapshot: snapshot, countedFrom: nil)
+        #expect(figures.mistakes == latest)
         #expect(try stats.weakSpots(upTo: StatsModel.weakSpotCount, minimumAnswers: StatsModel.weakSpotMinimumAnswers,
                                     answeredSince: nil) == figures.weakSpots)
     }
@@ -80,8 +82,8 @@ struct StatsSnapshotTests {
                          endedAt: start + Double(limit + 1))
         let snapshot = try await StatsSnapshot.read(from: history.container,
                                                     calendar: try LocalClock.calendar(LocalClock.utc))
-        #expect(snapshot.mistakeQuestionsRead == limit)
-        #expect(snapshot.latestMistakes.pairCounts.map(\.count) == [limit])
+        #expect(snapshot.latestMistakeReadings.count == limit)
+        #expect(StatsService.confusionPairs(in: snapshot.latestMistakeReadings).pairCounts.map(\.count) == [limit])
         #expect(snapshot.verdictRows.count == 5 * (limit + 1))
     }
 }

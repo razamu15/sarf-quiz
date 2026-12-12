@@ -15,11 +15,14 @@ struct StatsWordingTests {
     ///
     /// Used by: the mistake tests below.
     private func figures(mistakes: [ConfusionPairCount], unreadable: Int = 0,
-                         questionsRead: Int = 1) throws -> StatsModel.Figures {
+                         questionsRead: Int = 1, countedFrom: Date? = nil) throws -> StatsModel.Figures {
         let snapshot = StatsSnapshot(verdictRows: [], questionCount: 0, sessionStarts: [],
-                                     latestMistakes: ConfusionPairs(pairCounts: mistakes, unreadableQuestionCount: unreadable),
-                                     mistakeQuestionsRead: questionsRead, calendar: try LocalClock.calendar(LocalClock.utc))
-        return StatsModel.Figures(snapshot: snapshot, weakSpotsCountFrom: nil)
+                                     latestMistakeReadings: [], calendar: try LocalClock.calendar(LocalClock.utc))
+        let none = StatsModel.Figures(snapshot: snapshot, countedFrom: nil)
+        return StatsModel.Figures(copying: none, countedFrom: countedFrom, weakSpots: none.weakSpots, map: none.map,
+                                  doerBySlot: none.doerBySlot,
+                                  mistakes: ConfusionPairs(pairCounts: mistakes, unreadableQuestionCount: unreadable),
+                                  mistakeQuestionsRead: questionsRead)
     }
 
     /// A mistake made `count` times, last on `example`, or on يَنْصُرُ with no word shown and no tip.
@@ -109,6 +112,21 @@ struct StatsWordingTests {
         #expect(figures.mistakeCards(doerRowName: .pronoun).isEmpty)
         #expect(figures.mistakesEmptyLine == "No mistakes on record yet.")
         #expect(figures.mistakesUnreadableLine == nil)
+    }
+
+    /// After a reset, "on record" would be wrong: the mistakes are there, only not counted.
+    @Test func noMistakeSinceAResetSaysSo() throws {
+        let figures = try figures(mistakes: [], countedFrom: now)
+        #expect(figures.mistakesEmptyLine == "No mistakes since the reset.")
+        let mistake = try made(.keys(category: .voice, picked: [.voice(.malum)], wanted: [.voice(.majhul)]), 1)
+        #expect(try self.figures(mistakes: [mistake], countedFrom: now).mistakesEmptyLine == nil)
+    }
+
+    @Test func theResetWordsSayItClearsMistakesToo() {
+        #expect(StatsWording.resetMistakesAndWeakSpots == "Reset mistakes and weak spots")
+        #expect(StatsWording.resetQuestion == "Reset mistakes and weak spots?")
+        #expect(StatsWording.resetExplanation == "No questions are deleted, and your totals stay. "
+                + "Common mistakes, weak spots and pronouns will count only the answers you give from now on.")
     }
 
     @Test func unreadableQuestionsAreALine() throws {
