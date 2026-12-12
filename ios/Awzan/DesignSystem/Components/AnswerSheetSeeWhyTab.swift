@@ -3,7 +3,7 @@
 import SwiftUI
 
 /// A small capsule with an up chevron and its words, outlined and lettered in
-/// `selectLine`, that opens the sheet. It has the Why? button's look, so the two read
+/// `selectLine`, that opens the sheet. It has the Explain button's look, so the two read
 /// as one idea: there is more on why it was missed.
 ///
 ///       ( ⌃ See why )
@@ -12,7 +12,7 @@ import SwiftUI
 /// The chevron bounces gently while the tab is drawn, and stands still under Reduce
 /// Motion or where `seeWhyChevronHoldsStill` is set.
 ///
-/// CHOICE: the Why? button's look is written out again here, not shared: that button
+/// CHOICE: the Explain button's look is written out again here, not shared: that button
 /// belongs to the parse rows and carries a lightbulb.
 ///
 /// Used by: AnswerSheet, on its top edge.

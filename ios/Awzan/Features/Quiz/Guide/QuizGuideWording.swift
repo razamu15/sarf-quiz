@@ -6,8 +6,8 @@ import SarfQuiz
 // lines, so a step reads as one row and the words are tested without drawing.
 /// Every quiz type's callouts, written out step by step, and the callout's own words.
 ///
-///     identify   1 the first row   2 Check       3 after Check: a Why? row, or the answer card   4 the answer card
-///     produce    1 the prompt card 2 the field   3 after Check: the answer card                  4 the answer card
+///     identify   1 the first row   2 Check       3 after Check: an Explain row, or the answer card  4 the answer card
+///     produce    1 the prompt card 2 the field   3 after Check: the answer card                     4 the answer card
 ///
 /// Used by: QuizGuide (reads a type's plan), QuizGuideCard (the buttons and the count);
 /// QuizGuideWordingTests.
@@ -33,7 +33,7 @@ enum QuizGuideWording {
                         target: .answerSheet, title: "The card counts your mistakes",
                         line: "Each missed row has a tip inside."),
                     missedWithWhyButtons: QuizGuideCallout(
-                        target: .firstWhyRow, title: "Tap Why? to see the mistake",
+                        target: .firstWhyRow, title: "Tap Explain to see the mistake",
                         line: "It puts what you picked beside what it is.")),
                 .onceChecked(
                     right: QuizGuideCallout(
@@ -52,7 +52,7 @@ enum QuizGuideWording {
                 .whileAsked(QuizGuideCallout(
                     target: .typedField, title: "Type it with every ḥaraka",
                     line: "Then tap Check.")),
-                // A written word is graded whole, so it never has Why? buttons.
+                // A written word is graded whole, so it never has Explain buttons.
                 .onceChecked(
                     right: QuizGuideCallout(
                         target: .answerSheet, title: "The card sums it up",

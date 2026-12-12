@@ -4,9 +4,9 @@
 /// or, once checked, the callout for how the answer went. A step for the other stage
 /// waits until the screen reaches its own.
 ///
-///     whileAsked(Check)                              before Check
+///     whileAsked(Check)                               before Check
 ///     onceChecked(right: card, missed: card,
-///                 missedWithWhyButtons: a Why? row)  after Check
+///                 missedWithWhyButtons: an Explain row)  after Check
 ///
 /// Two checked steps in a row both show on the same checked question, one after the other.
 ///
@@ -14,7 +14,7 @@
 /// QuizGuideWordingTests.
 enum QuizGuideStep: Equatable, Sendable {
     case whileAsked(QuizGuideCallout)
-    /// `missedWithWhyButtons` is nil when a miss reads the same with or without Why?
+    /// `missedWithWhyButtons` is nil when a miss reads the same with or without Explain
     /// buttons, as for a type that never has them; a miss then gets `missed`.
     case onceChecked(right: QuizGuideCallout, missed: QuizGuideCallout, missedWithWhyButtons: QuizGuideCallout?)
 

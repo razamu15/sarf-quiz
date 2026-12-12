@@ -2,7 +2,7 @@
 
 extension QuizModel {
     /// The question's stage for the callouts: asked until checked, then right or
-    /// missed, and missed with Why? buttons when the screen draws any.
+    /// missed, and missed with Explain buttons when the screen draws any.
     ///
     ///     not checked                    asked
     ///     تَنْصُرُ, the doer row missed   checkedMissedWithWhyButtons (the setting on)

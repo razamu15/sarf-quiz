@@ -13,21 +13,21 @@ import SwiftUI
 /// `many` row shows its tick boxes. Once checked, each row's label takes its ✓ or
 /// ✕; a right row collapses to one line, keeping only the chip it was answered
 /// with, and a row with a miss keeps every chip, each in its state. A missed row
-/// that has something to explain gets a Why? button before its ✕.
+/// that has something to explain gets an Explain button before its ✕.
 ///
 ///     before   Form I II X · Tense past present · ┃ Iʿrāb ☐ marfūʿ … · Voice · Pronoun ☐ he ☐ she …
 ///     checked  Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Pronoun ✕ (every chip)
 ///
 /// Each row carries its axis as its id, so the screen can scroll to the first missed one,
-/// and the first row and the first Why? row are marked for the callouts.
+/// and the first row and the first row with an Explain button are marked for the callouts.
 ///
 /// Used by: the Quiz screen, for a parse card.
 struct QuizParseAnswers: View {
     let rows: [QuizModel.ShownParseRow]
-    // CHOICE: no Why? buttons unless they are given, so History's saved cards draw as before.
-    /// The missed rows that get a Why? button; empty before Check, and with the setting off.
+    // CHOICE: no Explain buttons unless they are given, so History's saved cards draw as before.
+    /// The missed rows that get an Explain button; empty before Check, and with the setting off.
     var whyRows: Set<ParseAxis> = []
-    /// What a Why? button does: the screen opens that row's card.
+    /// What an Explain button does: the screen opens that row's card.
     var openWhy: (ParseAxis) -> Void = { _ in }
     /// What a tap on a chip does: the model's tapChip(_:in:).
     let tap: (OptionKey, ParseAxis) -> Void
@@ -50,7 +50,7 @@ struct QuizParseAnswers: View {
         }
     }
 
-    /// The first row, in card order, that has a Why? button; nil when none has.
+    /// The first row, in card order, that has an Explain button; nil when none has.
     private var firstWhyAxis: ParseAxis? {
         rows.first { whyRows.contains($0.axis) }?.axis
     }

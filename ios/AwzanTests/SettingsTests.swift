@@ -88,10 +88,10 @@ final class SettingsTests {
         #expect(setting.options.map(\.label) == ["Off", "On"])
     }
 
-    /// Why? buttons is a Study row that offers Off then On, and starts on.
+    /// Explain buttons is a Study row that offers Off then On, and starts on.
     @Test func whyButtonsIsAnOffOnStudyRow() {
         let setting = Setting<Bool>.whyButtons
-        #expect(setting.label == "Why? buttons")
+        #expect(setting.label == "Explain buttons")
         #expect(setting.audience == .user)
         #expect(setting.section == .study)
         #expect(setting.options.map(\.label) == ["Off", "On"])

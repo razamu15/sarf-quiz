@@ -38,7 +38,7 @@ final class MoreModelTests {
             == [.appearance, .defaultQuizLength, .doerQuestionStyle, .showWhatASetupAsks, .showHistory, .whyButtons])
         #expect(model.settingRows(in: .study).map(\.title)
             == ["Appearance", "Default quiz length", "Ask the doer by", "Show what a setup asks", "Show history",
-                "Why? buttons"])
+                "Explain buttons"])
         #expect(model.settingRows(in: .fullTable).map(\.id)
             == [.fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark])
         #expect(model.settingRows(in: .fullTable).map(\.title) == ["Person labels", "Label language", "Gender"])
