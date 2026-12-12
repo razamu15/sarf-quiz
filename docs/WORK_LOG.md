@@ -37,6 +37,13 @@ change, a line for each pronoun, was merged without a test run, at his word. Rev
   `product-spec/reference/later-versions.md` under *Label language*. Nothing is built. The setting reopens D-11.
 - The four merged worktrees, their branches and the leftover Xcode build folders are removed.
 
+## 2026-12-08 — the home-screen name, and three trial promo reels
+
+- **Home-screen name is Abwab.** Only the display name changed; the bundle ID and code names stay Awzan.
+- **Three silent trial reels** in `promo/` (Remotion, 1080×1920): "One Arabic word. A whole sentence."
+  (يَسْتَغْفِرُونَ), "Three letters. One idea: help." (ن ص ر) and "This root appears 854 times in the Quran" (ع ل م).
+  Counts are from the Quranic Arabic Corpus. No audio yet; where it stands is at the top of `promo/README.md`.
+
 ## 2026-12-09 — the doer row is called Pronoun, with a lever for Subject
 
 - "Who the doer can be" reads **Pronoun** wherever the row is named: quiz card, Why? card, answer sheet, Results,
