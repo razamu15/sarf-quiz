@@ -25,7 +25,7 @@ struct QuizTermsTests {
     @Test func quizTypeSummaries() {
         #expect(QuizType.identify.summary == "You see a word — name its form, tense, iʿrāb, voice and doer.")
         #expect(QuizType.produce.summary == "You're given the grammar — type the Arabic.")
-        #expect(QuizType.derived.summary == "From a verb, pick its ism fāʿil, ism mafʿūl or maṣdar.")
+        #expect(QuizType.derived.summary == "From a verb, pick a noun it makes, such as its ism fāʿil or ism ẓarf.")
         #expect(QuizType.fromMeaning.summary == "You read an English meaning — choose the Arabic word that says it.")
     }
 

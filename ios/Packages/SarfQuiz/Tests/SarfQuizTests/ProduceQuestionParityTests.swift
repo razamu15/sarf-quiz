@@ -87,7 +87,7 @@ struct ProduceQuestionParityTests {
             guard let axes = plans[dumped.name] else { continue }
             #expect(dumped.plan.quizPlan == QuizPlan(
                 quizType: .produce, tenses: axes.tenses, voices: axes.voices, moods: axes.moods,
-                forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)), "\(dumped.name)")
+                forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.inTheWebPrototype), length: .fixed(10)), "\(dumped.name)")
             #expect(dumped.questions.count == 100, "\(dumped.name)")
             #expect(Set(dumped.questions.map { "\($0.identity)" }).count > 90, "\(dumped.name)")
         }

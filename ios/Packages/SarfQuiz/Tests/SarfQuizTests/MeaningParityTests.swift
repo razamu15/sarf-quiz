@@ -107,7 +107,7 @@ struct MeaningParityTests {
         var nouns = Set<Noun>()
         for root in lexicon.roots {
             for form in root.recordedForms {
-                for type in DerivedNounType.allCases where service.derivedNoun(root, form: form, type: type) != nil {
+                for type in DerivedNounType.inTheWebPrototype where service.derivedNoun(root, form: form, type: type) != nil {
                     nouns.insert(Noun(rootKey: root.key, form: form, type: type))
                 }
             }

@@ -32,6 +32,8 @@ extension NaqisGrammar {
             case .ismFail:  return ismFail
             case .ismMaful: return ismMaful
             case .masdar:   return masdar
+            // Neither is one of these templates: ism ẓarf goes by the bāb, and ism āla is stored.
+            case .ismZarf, .ismAla: return nil
             }
         }
     }
@@ -109,4 +111,12 @@ extension NaqisGrammar {
                 masdar: .template("ا\(K)س\(S)ت\(K)1\(S)2\(F)اء"))             // اِسْتِقْضَاء
         }
     }
+
+    /// The ism ẓarf of Form I. The ʿayn has a fatḥa whatever the present, so the lām is
+    /// always ـَى. Written without its tanwīn, as the other nouns are.
+    ///
+    ///     يَجْرِي → مَجْرَى      يَدْعُو → مَدْعَى
+    ///
+    /// Used by: NaqisConjugator.regularIsmZarf.
+    static let ismZarfStem = "م\(F)1\(S)2\(F)ى"
 }

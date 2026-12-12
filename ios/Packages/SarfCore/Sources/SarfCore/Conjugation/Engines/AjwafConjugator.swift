@@ -111,4 +111,11 @@ struct AjwafConjugator: VerbTypeConjugator {
         }
         return template.map { Templates.norm(Templates.fill($0, root.radicals)) }
     }
+
+    /// The ism ẓarf by this verb type's rule: مَكَان, مَبِيت.
+    ///
+    /// Used by: ConjugationService.derivedNoun.
+    func regularIsmZarf(root: Root, bab: Bab) -> String? {
+        Templates.norm(Templates.fill(AjwafGrammar.ismZarfStem(bab: bab), root.radicals))
+    }
 }

@@ -8,6 +8,7 @@ import SwiftUI
 /// order of the cases. Any number can be picked; a tap ticks or unticks one.
 ///
 ///     ism fāʿil اسْم فَاعِل   ism mafʿūl اسْم مَفْعُول   maṣdar مَصْدَر
+///     ism ẓarf اسْم ظَرْف   ism āla اسْم آلَة
 ///
 /// Used by: PracticeScreen, in the third card while the question kind is derived nouns;
 /// the previews below.
@@ -50,8 +51,7 @@ struct PracticeDerivedNounTypeSection: View {
 #Preview("PracticeDerivedNounTypeSection · the maṣdar alone, Night", traits: .sizeThatFitsLayout) {
     PracticeDerivedNounTypeSection(model: .preview { draft, _ in
         draft.quizType = .derived
-        draft.toggle(DerivedNounType.ismFail)
-        draft.toggle(DerivedNounType.ismMaful)
+        for type in DerivedNounType.allCases where type != .masdar { draft.toggle(type) }
     })
     .frame(width: 358)
     .padding(Midad.space4)

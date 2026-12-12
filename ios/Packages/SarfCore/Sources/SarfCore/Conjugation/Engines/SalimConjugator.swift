@@ -53,4 +53,11 @@ struct SalimConjugator: VerbTypeConjugator {
         guard let madi, let mudari else { return nil }
         return "\(madi) \(mudari)"
     }
+
+    /// The ism ẓarf by this verb type's rule: مَكْتَب, مَجْلِس.
+    ///
+    /// Used by: ConjugationService.derivedNoun.
+    func regularIsmZarf(root: Root, bab: Bab) -> String? {
+        Templates.norm(Templates.fill(SalimGrammar.ismZarfStem(bab: bab), root.radicals))
+    }
 }

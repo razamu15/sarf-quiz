@@ -4,6 +4,12 @@ import SarfCore
 import Testing
 @testable import SarfQuiz
 
+/// The kinds the reference lexicon's verbs have. It records no tool nouns; IsmZarfAndIsmAlaQuizTests
+/// asks about those.
+///
+/// Used by: the tests below.
+private let kindsWithNouns: [DerivedNounType] = [.ismFail, .ismMaful, .masdar, .ismZarf]
+
 @Suite("Derived noun types in a plan")
 struct DerivedNounTypesTests {
     private let samples: DerivedQuestionSamples
@@ -27,11 +33,11 @@ struct DerivedNounTypesTests {
 
     // MARK: The pool
 
-    /// Sound verbs in I, II and X hold 141 nouns; each kind alone holds its share, and the shares add up.
+    /// Sound verbs in I, II and X hold 164 nouns; each kind alone holds its share, and the shares add up.
     @Test func eachKindAloneCountsOnlyItsOwnNouns() throws {
-        #expect(try summary(pool(Set(DerivedNounType.allCases))).count == 141)
+        #expect(try summary(pool(Set(DerivedNounType.allCases))).count == 164)
         var shares = 0
-        for type in DerivedNounType.allCases {
+        for type in kindsWithNouns {
             let alone = try summary(pool([type]))
             let expected = pool([type]).candidates.count { verb in
                 samples.conjugation.derivedNoun(verb.root, form: verb.form, type: type) != nil
@@ -40,7 +46,7 @@ struct DerivedNounTypesTests {
             #expect(alone.derivedNounTypes == [type], "\(type)")
             shares += alone.count
         }
-        #expect(shares == 141)
+        #expect(shares == 164)
     }
 
     /// Two kinds count what each has, and a form with none of either adds no form.
@@ -53,7 +59,7 @@ struct DerivedNounTypesTests {
     /// Nothing ticked admits no word and no kind and no form.
     @Test func noKindGivesNoWords() throws {
         let none = pool([])
-        #expect(!none.candidates.isEmpty)
+        #expect(none.candidates.isEmpty)
         #expect(try summary(none) == DerivedNounSummary(count: 0, derivedNounTypes: [], forms: []))
         #expect(none.wordCount == 0)
         #expect(QuestionCount(of: none) == .questions(0))
@@ -86,14 +92,15 @@ struct DerivedNounTypesTests {
         }
     }
 
-    /// With one kind ticked every builder asks only about that kind.
+    /// With one kind ticked every builder asks only about that kind. "Which form" has nothing to ask
+    /// about an ism ẓarf, which is Form I's alone.
     @Test func everyBuilderAsksOnlyTheTickedKind() {
-        for type in DerivedNounType.allCases {
+        for type in kindsWithNouns {
             let pick = drawn([type]) { derivedPickQuestion(from: $0, using: &$1) }
             let kind = drawn([type]) { derivedKindQuestion(from: $0, using: &$1) }
             let form = drawn([type]) { derivedFormQuestion(from: $0, using: &$1) }
             for (name, questions) in [("pick", pick), ("kind", kind), ("form", form)] {
-                #expect(!questions.isEmpty, "\(name) \(type)")
+                #expect(questions.isEmpty == (name == "form" && type == .ismZarf), "\(name) \(type)")
                 #expect(questions.allSatisfy { $0.wordSpec.derivedNounType == type }, "\(name) \(type)")
             }
         }
@@ -130,7 +137,7 @@ struct DerivedNounTypesTests {
 
     /// The pick still draws from a pool of one kind: there are always questions to ask.
     @Test func thePickIsAskedFromAPoolOfOneKind() {
-        for type in DerivedNounType.allCases {
+        for type in kindsWithNouns {
             #expect(!drawn([type]) { derivedPickQuestion(from: $0, using: &$1) }.isEmpty, "\(type)")
         }
     }
@@ -148,7 +155,7 @@ struct DerivedNounTypesTests {
             let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question))
             #expect(Set(options.filter(\.isCorrect).map(\.key))
                     == [.derivedNounType(.ismFail), .derivedNounType(.ismMaful)])
-            #expect(Set(options.map(\.key)) == Set(DerivedNounType.allCases.map(OptionKey.derivedNounType)))
+            #expect(Set(options.map(\.key)) == Set([.ismFail, .ismMaful, .masdar].map(OptionKey.derivedNounType)))
         }
     }
 

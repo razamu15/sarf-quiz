@@ -60,7 +60,7 @@ private func disagreements(
     var wrong: [String] = []
     for root in lexicon.roots where isIncluded(root) {
         for form in askedForms {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 compared += 1
                 let swift = service.derivedNoun(root, asIfInForm: form, type: type)
                 let js = nouns.noun(root.key, form, type)
@@ -87,7 +87,7 @@ struct DerivedNounAsIfInFormTests {
         for line in nouns.roots {
             #expect(Set(line.forms.keys) == Set(askedForms.map(\.rawValue)), "\(line.root)")
             for (form, byType) in line.forms {
-                #expect(Set(byType.keys) == Set(DerivedNounType.allCases.map(\.rawValue)), "\(line.root) \(form)")
+                #expect(Set(byType.keys) == Set(DerivedNounType.inTheWebEngines.map(\.rawValue)), "\(line.root) \(form)")
             }
         }
     }
@@ -100,7 +100,7 @@ struct DerivedNounAsIfInFormTests {
         let result = disagreements(try ConjugationService.load(), lexicon, try MadeUpRootNouns.load(), rootsWhere: onEngine)
         // Sālim, mahmūz, muḍāʿaf and ajwaf at least.
         #expect(lexicon.roots.filter(onEngine).count >= 96)
-        #expect(result.compared == lexicon.roots.filter(onEngine).count * askedForms.count * DerivedNounType.allCases.count)
+        #expect(result.compared == lexicon.roots.filter(onEngine).count * askedForms.count * DerivedNounType.inTheWebEngines.count)
         #expect(result.wrong.isEmpty, "\(result.wrong.count) differ: \(result.wrong.prefix(10))")
     }
 
@@ -111,7 +111,7 @@ struct DerivedNounAsIfInFormTests {
         let nouns = try MadeUpRootNouns.load()
         for root in try LexiconService.load().roots where engineBacking(for: root.verbType.group) == .corpus {
             for form in askedForms {
-                for type in DerivedNounType.allCases {
+                for type in DerivedNounType.inTheWebEngines {
                     let expected = root.forms[form] == nil ? nil : nouns.noun(root.key, form, type)
                     #expect(service.derivedNoun(root, asIfInForm: form, type: type) == expected,
                             "\(root.key) \(form.rawValue) \(type.rawValue)")
@@ -130,7 +130,7 @@ struct DerivedNounAsIfInFormTests {
         #expect(!unbuilt.isEmpty)
         for root in unbuilt {
             for form in askedForms {
-                for type in DerivedNounType.allCases {
+                for type in DerivedNounType.inTheWebEngines {
                     #expect(service.derivedNoun(root, asIfInForm: form, type: type) == nil)
                     #expect(nouns.noun(root.key, form, type) == nil, "\(root.key) \(form.rawValue) \(type.rawValue)")
                 }
@@ -148,7 +148,7 @@ struct DerivedNounAsIfInFormTests {
         #expect(service.derivedNoun(kharaja, asIfInForm: .v, type: .ismFail) == "مُتَخَرِّج")
         #expect(service.derivedNoun(kharaja, asIfInForm: .i, type: .masdar) == "خُرُوج")
         for form in kharaja.recordedForms {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 #expect(service.derivedNoun(kharaja, asIfInForm: form, type: type)
                         == service.derivedNoun(kharaja, form: form, type: type))
             }

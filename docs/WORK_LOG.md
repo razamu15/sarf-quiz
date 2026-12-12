@@ -7,6 +7,19 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-12 — ism ẓarf and ism āla join the derived nouns
+
+Built on branch `u/ism-zarf-ala` and merged into main the same day. Not pushed.
+
+- **Ism ẓarf:** every Form I verb has one, by rule (مَكْتَب, مَجْلِس, مَوْعِد, مَكَان, مَجْرَى), with 22 stored exceptions (مَسْجِد).
+- **Ism āla:** 173 verbs have one, each a real word with its English (مِفْتَاح "key"). The rest are never asked for one.
+- **In the app:** two more chips in Practice, five options for a Form I word in *Which derivative*, and both nouns in
+  *Pick the derivative*. Two kinds spelled alike, such as مَبِيع, are both right.
+- **Tips:** six new drafts for the new mix-ups, and two old ones reworded because they were no longer true.
+- Spec D-114 and D-115, ledger D157 and D158, choices 149 and 150. Card: `docs/max/cards/ism-zarf-ala.md`.
+- Tests, all passing: app 1,512, SarfQuiz 940, SarfCore 506, SarfTips 122. Played in the simulator.
+- **Left:** read the tool nouns, the exceptions and the new tips. Lafīf verbs still have no words.
+
 ## 2026-12-12 — tips: five matrices, one package, and a page to edit them
 
 Built on branch `u/tip-matrices` by Opus agents in four units: the package, the editor, the content and a whole-app

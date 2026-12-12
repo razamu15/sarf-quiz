@@ -128,6 +128,11 @@ verified yet. `--check` fails when the committed file is stale.
 
 119 roots have no form left and are not in the file.
 
+The export also adds two facts to Form I from `tools/lexicon-import/nouns/`, which you edit by hand: `ismAla`, the
+tool nouns in use with their English (173 verbs; the quiz asks the first), and `ismZarf`, the place noun of the 22
+verbs that don't follow the rule (مَسْجِد). It stops on a word that isn't its root's letters.
+`node tools/lexicon-import/test-form-i-nouns.mjs` tests that check.
+
 In the app: the app entry point asks for the imported lexicon and everything else (every test, every preview)
 still loads the reference set. The corpus is no longer decoded at launch. Tables builds its search rows once and
 lists them lazily. The first Practice count runs off the main thread, so the setup bar appears a moment after
@@ -196,6 +201,7 @@ Engine gaps the new roots reach (each a FUTURE FIX, none is a data fault):
 | `web-prototype/tools/lexicon-import/fills/<type>.json` | the fill agents | what the site lacks: bāb, transitivity, maṣdar, English parts |
 | `web-prototype/js/lexicon/imported/<type>.json` | `merge.mjs`, and you by hand | the imported lexicon, every form, complete or not |
 | `web-prototype/js/lexicon/verification/<type>.json` | `merge.mjs`, and your checklist page | where each fact came from, and whether you have checked it |
+| `web-prototype/tools/lexicon-import/nouns/` | you by hand, first picked from the site's entries | tool nouns, and place nouns that break the rule |
 | `ios/.../Resources/lexicon.json` | `export-app-lexicon.mjs` | what the app loads: the complete forms the engines can serve |
 | `web-prototype/js/lexicon/roots/<type>.js`, `ios/.../Resources/roots.json`, `golden-corpus.json` | you by hand, `export-content.mjs` | the frozen 166: the prototype's lexicon and the engines' reference set |
 

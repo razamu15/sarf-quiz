@@ -26,6 +26,7 @@ struct ConjugationServiceDerivedNounsTests {
             DerivedNoun(derivedNounType: .ismFail, word: "كَاتِب"),
             DerivedNoun(derivedNounType: .ismMaful, word: "مَكْتُوب"),
             DerivedNoun(derivedNounType: .masdar, word: "كِتَابَة"),
+            DerivedNoun(derivedNounType: .ismZarf, word: "مَكْتَب"),
         ])
     }
 
@@ -34,6 +35,7 @@ struct ConjugationServiceDerivedNounsTests {
         #expect(conjugation.derivedNouns(of: try verb("خرج", .i)) == [
             DerivedNoun(derivedNounType: .ismFail, word: "خَارِج"),
             DerivedNoun(derivedNounType: .masdar, word: "خُرُوج"),
+            DerivedNoun(derivedNounType: .ismZarf, word: "مَخْرَج"),
         ])
     }
 

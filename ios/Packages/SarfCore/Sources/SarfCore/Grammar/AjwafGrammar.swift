@@ -203,6 +203,8 @@ enum AjwafGrammar {
             case .ismFail:  return ismFail
             case .ismMaful: return ismMaful
             case .masdar:   return masdar
+            // Neither is one of these templates: ism ẓarf goes by the bāb, and ism āla is stored.
+            case .ismZarf, .ismAla: return nil
             }
         }
     }
@@ -280,6 +282,19 @@ enum AjwafGrammar {
                 ismFail: .template("م\(D)س\(S)ت\(F)1\(K)ي3"),                // مُسْتَقِيم
                 ismMaful: .template("م\(D)س\(S)ت\(F)1\(F)ا3"),               // مُسْتَقَام
                 masdar: .template("ا\(K)س\(S)ت\(K)1\(F)ا3\(F)ة"))            // اِسْتِقَامَة
+        }
+    }
+
+    /// The ism ẓarf of Form I, the ʿayn a long vowel: a yāʾ where the present has one, an alif
+    /// everywhere else.
+    ///
+    ///     يَبِيتُ → مَبِيت      يَكُونُ → مَكَان      يَنَامُ → مَنَام
+    ///
+    /// Used by: AjwafConjugator.regularIsmZarf.
+    static func ismZarfStem(bab: Bab) -> String {
+        switch bab.mudariVowel {
+        case .kasra:         return "م\(F)1\(K)ي3"
+        case .fatha, .damma: return "م\(F)1\(F)ا3"
         }
     }
 }

@@ -39,7 +39,7 @@ extension QuizType {
         switch self {
         case .identify:    return "You see a word — name its form, tense, iʿrāb, voice and doer."
         case .produce:     return "You're given the grammar — type the Arabic."
-        case .derived:     return "From a verb, pick its ism fāʿil, ism mafʿūl or maṣdar."
+        case .derived:     return "From a verb, pick a noun it makes, such as its ism fāʿil or ism ẓarf."
         case .fromMeaning: return "You read an English meaning — choose the Arabic word that says it."
         }
     }

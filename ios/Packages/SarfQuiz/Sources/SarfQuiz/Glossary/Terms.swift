@@ -250,6 +250,8 @@ extension DerivedNounType {
         case .ismFail:  return Term("ism fāʿil", "اسْم فَاعِل")
         case .ismMaful: return Term("ism mafʿūl", "اسْم مَفْعُول")
         case .masdar:   return Term("maṣdar", "مَصْدَر")
+        case .ismZarf:  return Term("ism ẓarf", "اسْم ظَرْف")
+        case .ismAla:   return Term("ism āla", "اسْم آلَة")
         }
     }
 
@@ -264,6 +266,8 @@ extension DerivedNounType {
         case .ismFail:  return "doer noun"
         case .ismMaful: return "receiver noun"
         case .masdar:   return "verbal noun"
+        case .ismZarf:  return "place/time noun"
+        case .ismAla:   return "tool noun"
         }
     }
 }

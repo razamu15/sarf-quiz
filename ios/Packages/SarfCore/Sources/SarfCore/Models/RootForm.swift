@@ -24,6 +24,19 @@ public struct RootForm: Hashable, Sendable, Decodable {
     /// it is stored. The engine only reads it for Form I.
     public let masdar: String?
 
+    /// Form I only: the ism ẓarf of a verb that doesn't follow the rule. سَجَدَ has مَسْجِد,
+    /// where its pattern gives مَسْجَد. Nil for a verb that follows it, which is nearly all.
+    public let irregularIsmZarf: String?
+
+    /// Form I only: the tool nouns in use, the one the quiz asks first. No rule says which of
+    /// the patterns a verb uses, or whether it has one, so they are stored.
+    ///
+    ///     نظر   مِنْظَار "telescope" · مِنْظَر "eyeglasses"
+    ///     جلس   none
+    ///
+    /// Used by: ConjugationService.derivedNoun (the word), the meaning builder (its English).
+    public let toolNouns: [ToolNoun]
+
     /// For a few verbs whose first letter is و: does it drop in the present?
     /// وَسِعَ يَسَعُ drops it (`true`); وَجِلَ يَوْجَلُ keeps it (`false`). Nil means
     /// not stated.
@@ -52,23 +65,29 @@ public struct RootForm: Hashable, Sendable, Decodable {
 
     /// For forms built in code (the reference root, the made-up root of
     /// `ConjugationService.root(_:asIfInForm:)`, test roots).
-    init(bab: Bab?, isTransitive: Bool, masdar: String?, faaDrops: Bool?, meanings: [String], english: EnglishForms?) {
+    init(bab: Bab?, isTransitive: Bool, masdar: String?, faaDrops: Bool?, meanings: [String], english: EnglishForms?,
+         irregularIsmZarf: String? = nil, toolNouns: [ToolNoun] = []) {
         self.bab = bab
         self.isTransitive = isTransitive
         self.masdar = masdar
         self.faaDrops = faaDrops
         self.meanings = meanings
         self.english = english
+        self.irregularIsmZarf = irregularIsmZarf
+        self.toolNouns = toolNouns
     }
 
     private enum CodingKeys: String, CodingKey {
         case bab, masdar, faaDrops, meanings
         case isTransitive = "trans"
         case english = "en"
+        case irregularIsmZarf = "ismZarf"
+        case toolNouns = "ismAla"
     }
 
     /// `trans` and `meanings` must be present, and `meanings` must hold at least
-    /// one meaning that isn't blank; the rest may be missing.
+    /// one meaning that isn't blank; the rest may be missing. A verb with no tool
+    /// noun has no `ismAla`, so one written empty is an error.
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         bab = try container.decodeIfPresent(Bab.self, forKey: .bab)
@@ -82,7 +101,23 @@ public struct RootForm: Hashable, Sendable, Decodable {
                 debugDescription: "a form needs at least one meaning, and none blank: \(meanings)")
         }
         english = try container.decodeIfPresent(EnglishForms.self, forKey: .english)
+        irregularIsmZarf = try container.decodeIfPresent(String.self, forKey: .irregularIsmZarf)
+        let toolNouns = try container.decodeIfPresent([ToolNoun].self, forKey: .toolNouns)
+        if toolNouns?.isEmpty == true {
+            throw DecodingError.dataCorruptedError(
+                forKey: .toolNouns, in: container, debugDescription: "leave ismAla out when the verb has no tool noun")
+        }
+        self.toolNouns = toolNouns ?? []
     }
+}
+
+/// A tool noun in use, and what it is in English: مِفْتَاح "key". Its English is the tool's own
+/// name, which can't be worked out from the verb's.
+///
+/// Used by: RootForm.toolNouns.
+public struct ToolNoun: Hashable, Sendable, Decodable {
+    public let word: String
+    public let meaning: String
 }
 
 /// The parts of an English verb: wrote, written, writes, writing.

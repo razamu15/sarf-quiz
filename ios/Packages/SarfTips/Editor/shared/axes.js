@@ -43,6 +43,11 @@ const TABLE_FACTS = {
   formOfMasdar: { noun: 'masdar' },
   participlesMixedUp: { noun: 'ismFail' },
   masdarAndParticipleMixedUp: { noun: 'masdar' },
+  ismZarfAndIsmFailMixedUp: { noun: 'ismZarf', form: 'I' },
+  ismZarfAndIsmMafulMixedUp: { noun: 'ismZarf', form: 'I' },
+  ismZarfAndMasdarMixedUp: { noun: 'ismZarf', form: 'I' },
+  ismZarfAndIsmAlaMixedUp: { noun: 'ismZarf', form: 'I' },
+  ismAlaAndAnotherMixedUp: { noun: 'ismAla', form: 'I' },
 };
 
 /**

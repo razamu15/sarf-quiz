@@ -18,8 +18,12 @@ protocol VerbTypeConjugator: Sendable {
     /// Override to build the chart in one pass.
     func conjugateTable(_ spec: ConjugationSpec) -> [PronounSlot: String]
 
-    /// The ism fāʿil, ism mafʿūl or masdar of a root in a form.
+    /// The ism fāʿil, ism mafʿūl or masdar of a root in a form. Never asked for the other
+    /// kinds: an ism ẓarf has its own function below, and an ism āla is stored.
     func derivedNoun(root: Root, form: VerbForm, type: DerivedNounType) -> String?
+
+    /// The ism ẓarf of a Form I verb by its rule: كَتَبَ يَكْتُبُ → مَكْتَب, جَلَسَ يَجْلِسُ → مَجْلِس.
+    func regularIsmZarf(root: Root, bab: Bab) -> String?
 
     /// The citation of a form that isn't conjugated (Form IX), built from its
     /// stems, for example اِحْمَرَّ يَحْمَرُّ. Only the sālim engine has these.

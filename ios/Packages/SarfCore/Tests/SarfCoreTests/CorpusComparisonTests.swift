@@ -26,6 +26,8 @@ private struct OneWordReplaced: VerbTypeConjugator {
         standIn.derivedNoun(root: root, form: form, type: type)
     }
 
+    func regularIsmZarf(root: Root, bab: Bab) -> String? { nil }
+
     func recognitionCitation(root: Root, form: VerbForm) -> String? {
         standIn.recognitionCitation(root: root, form: form)
     }
@@ -51,6 +53,8 @@ private struct OneNounReplaced: VerbTypeConjugator {
         if root.key == rootKey && form == self.form && type == self.type { return replacement }
         return standIn.derivedNoun(root: root, form: form, type: type)
     }
+
+    func regularIsmZarf(root: Root, bab: Bab) -> String? { nil }
 
     func recognitionCitation(root: Root, form: VerbForm) -> String? {
         standIn.recognitionCitation(root: root, form: form)

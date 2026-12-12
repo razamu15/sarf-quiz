@@ -30,4 +30,7 @@ struct CorpusConjugator: VerbTypeConjugator {
     private func block(_ root: Root, _ form: VerbForm) -> CorpusBlock? {
         corpus.roots[root.key]?[form]
     }
+
+    /// The corpus was exported without this noun, so there is none to look up.
+    func regularIsmZarf(root: Root, bab: Bab) -> String? { nil }
 }

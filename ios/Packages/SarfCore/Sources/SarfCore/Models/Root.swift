@@ -101,6 +101,12 @@ public struct Root: Hashable, Sendable, Decodable {
                     forKey: .forms, in: container,
                     debugDescription: "root \(radicals.key): unknown form \"\(key)\"")
             }
+            // Only Form I has an ism ẓarf or a tool noun.
+            if form != .i && (rootForm.irregularIsmZarf != nil || !rootForm.toolNouns.isEmpty) {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .forms, in: container,
+                    debugDescription: "root \(radicals.key): Form \(key) has an ismZarf or an ismAla, which only Form I has")
+            }
             forms[form] = rootForm
         }
         self.forms = forms

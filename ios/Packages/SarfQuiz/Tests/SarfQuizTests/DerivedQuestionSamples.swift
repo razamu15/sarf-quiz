@@ -21,8 +21,13 @@ struct DerivedQuestionSamples {
     let conjugation: ConjugationService
 
     init() throws {
+        try self.init(conjugation: .load())
+    }
+
+    /// The bundled lexicon with another service. Used by: DerivedQuestionParityTests.
+    init(conjugation: ConjugationService) throws {
         lexicon = try LexiconService.load()
-        conjugation = try ConjugationService.load()
+        self.conjugation = conjugation
     }
 
     /// A derived-noun pool of these verb types and forms, from the bundled lexicon.
@@ -64,6 +69,14 @@ struct DerivedQuestionSamples {
     /// DerivedQuestionParityTests, which find their verbs in it.
     var widestPool: WordPool {
         pool(verbTypes: Set(VerbType.allCases), forms: Set(VerbForm.allCases))
+    }
+
+    /// The verb in this form from the lexicon, for one that may have no nouns and so be in no pool.
+    ///
+    /// Used by: DerivedQuestionParityTests (the dump names such verbs too), DerivedPickQuestionTests.
+    func verb(_ rootKey: String, _ form: VerbForm, sourceLocation: SourceLocation = #_sourceLocation) throws -> RootInForm {
+        try #require(lexicon.candidates(types: Set(VerbType.allCases), forms: [form]).first { $0.root.key == rootKey },
+                     "\(rootKey) has no Form \(form.rawValue)", sourceLocation: sourceLocation)
     }
 
     /// The verb in this form among the pool's candidates, or the test fails.

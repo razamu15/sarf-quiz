@@ -121,7 +121,7 @@ struct CorpusVocabularyTests {
 
     @Test func everyBlockHasTheThreeDerivedNouns() {
         for block in allBlocks {
-            #expect(Set(block.derived.keys) == Set(DerivedNounType.allCases.map(\.rawValue)))
+            #expect(Set(block.derived.keys) == Set(DerivedNounType.inTheWebEngines.map(\.rawValue)))
         }
     }
 

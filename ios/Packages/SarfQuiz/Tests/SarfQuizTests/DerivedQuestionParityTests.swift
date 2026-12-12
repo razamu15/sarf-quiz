@@ -114,7 +114,7 @@ struct DerivedQuestionParityTests {
 
     init() throws {
         dump = try JSONDecoder().decode(Dump.self, from: try Fixture.data(named: "derived-questions.json"))
-        samples = try DerivedQuestionSamples()
+        samples = try DerivedQuestionSamples(conjugation: .withTheWebPrototypesNouns())
     }
 
     /// The dump was made from the lexicon this package reads. Checked first, so
@@ -137,20 +137,26 @@ struct DerivedQuestionParityTests {
     }
 
     /// The give-ups are of the widest pool this package makes, every verb type in
-    /// every form, and in its order.
+    /// every form, and in its order, but for the verbs with no nouns.
     @Test func theGiveUpsAreOfTheWidestPool() throws {
-        let pool = samples.widestPool
+        let pool = samples.widestPool(derivedNounTypes: Set(DerivedNounType.inTheWebPrototype))
         #expect(dump.widestPoolGiveUps.plan.quizPlan == pool.plan)
         let poolVerbs = pool.candidates.map { DumpedVerb(root: $0.root.key, formId: $0.form) }
         let givenUp = Set(dump.widestPoolGiveUps.verbs)
-        #expect(poolVerbs.filter(givenUp.contains) == dump.widestPoolGiveUps.verbs)
+        let inThePool = Set(poolVerbs)
+        #expect(poolVerbs.filter(givenUp.contains) == dump.widestPoolGiveUps.verbs.filter(inThePool.contains))
+        // The prototype draws a verb with no nouns and gives up on it. Here it is never in the pool.
+        for verb in givenUp.subtracting(inThePool) {
+            #expect(samples.conjugation.derivedNouns(of: try samples.verb(verb.root, verb.formId)).isEmpty,
+                    "\(verb.root) \(verb.formId.rawValue)")
+        }
     }
 
     /// Every verb of the widest pool the JS never gives up on gets a question from
     /// each of the three makers, on every seed. Where the JS does give up, the
     /// give-up's lines are replayed in eachDrawIsTheJSsQuestion.
     @Test func aMakerGivesUpOnlyWhereTheJSDoes() {
-        let pool = samples.widestPool
+        let pool = samples.widestPool(derivedNounTypes: Set(DerivedNounType.inTheWebPrototype))
         let givenUp = Set(dump.widestPoolGiveUps.verbs)
         for verb in pool.candidates where !givenUp.contains(DumpedVerb(root: verb.root.key, formId: verb.form)) {
             for category in [QuestionCategory.derivedPick, .derivedKind, .derivedForm] {
@@ -166,14 +172,14 @@ struct DerivedQuestionParityTests {
     /// for a verb the JS refuses outright. A noun type's line has four draws; a
     /// refusal's one draw used no numbers.
     @Test func everyVerbKindAndNounTypeHasALine() throws {
-        let pool = samples.widestPool
+        let pool = samples.widestPool(derivedNounTypes: Set(DerivedNounType.inTheWebPrototype))
         var verbs: [DumpedVerb] = []
         for verb in dump.plans.flatMap(\.verbs) + dump.widestPoolGiveUps.verbs where !verbs.contains(verb) {
             verbs.append(verb)
         }
         #expect(verbs.count == 107)
         for verb in verbs {
-            let candidate = try samples.verb(verb.root, verb.formId, in: pool)
+            let candidate = try samples.verb(verb.root, verb.formId)
             let nounTypes = pool.conjugation.derivedNouns(of: candidate).map(\.derivedNounType)
             for category in [QuestionCategory.derivedPick, .derivedKind, .derivedForm] {
                 let lines = dump.questions.filter { $0.verb == verb && $0.category == category }
@@ -193,15 +199,15 @@ struct DerivedQuestionParityTests {
     /// question, about the same noun type, with the very same options; or none
     /// where the JS made none.
     @Test func eachDrawIsTheJSsQuestion() throws {
-        let pool = samples.widestPool
+        let pool = samples.widestPool(derivedNounTypes: Set(DerivedNounType.inTheWebPrototype))
         for line in dump.questions {
-            let verb = try samples.verb(line.root, line.formId, in: pool)
+            let verb = try samples.verb(line.root, line.formId)
             for (index, draw) in line.draws.enumerated() {
                 let label = Comment(rawValue: "\(line.root) \(line.formId.rawValue) \(line.category) "
                     + "\(line.derivedKind.map(\.rawValue) ?? "refused") #\(index)")
                 var random = ReplayedRandomNumbers(draw.random)
                 let question = maker(of: line.category)(verb, pool, &random)
-                expectEveryNumberUsed(random, label)
+                expectEveryNumberUsed(random, shufflesMoreOptions: line.category == .derivedKind && line.formId == .i, label)
                 guard let js = line.question, let jsOptions = draw.options else {
                     #expect(question == nil, Comment(rawValue: "\(label.rawValue): the JS makes none"))
                     continue
@@ -226,7 +232,8 @@ struct DerivedQuestionParityTests {
             let pool = WordPool(plan: dumped.plan.quizPlan, lexicon: samples.lexicon, conjugation: samples.conjugation)
             var random = ReplayedRandomNumbers(draw.random)
             let question = entry(of: draw.category)(pool, &random)
-            expectEveryNumberUsed(random, label)
+            expectEveryNumberUsed(
+                random, shufflesMoreOptions: draw.category == .derivedKind && draw.question?.identity.formId == .i, label)
             let js = try #require(draw.question, Comment(rawValue: "\(label.rawValue): a plan's entry made none"))
             let jsOptions = try #require(draw.options, label)
             let made = try #require(question, Comment(rawValue: "\(label.rawValue): the JS makes one"))
@@ -260,10 +267,13 @@ struct DerivedQuestionParityTests {
     // skips a shuffle fails here.
     /// Swift took exactly the numbers the JS did: none past the end, none left over.
     ///
+    /// `shufflesMoreOptions` is true for "Which derivative" about a Form I noun: its last shuffle has
+    /// five options to the JS's three, so it may ask for more.
+    ///
     /// Used by: eachDrawIsTheJSsQuestion, eachEntryDrawIsTheJSsQuestion.
-    private func expectEveryNumberUsed(_ random: ReplayedRandomNumbers, _ label: Comment,
+    private func expectEveryNumberUsed(_ random: ReplayedRandomNumbers, shufflesMoreOptions: Bool, _ label: Comment,
                                        sourceLocation: SourceLocation = #_sourceLocation) {
-        #expect(!random.ranOut, "\(label.rawValue): Swift asked for more numbers than the JS used",
+        #expect(!random.ranOut || shufflesMoreOptions, "\(label.rawValue): Swift asked for more numbers than the JS used",
                 sourceLocation: sourceLocation)
         #expect(random.used == random.numbers.count,
                 "\(label.rawValue): Swift used \(random.used) of the JS's \(random.numbers.count) numbers",
@@ -314,7 +324,9 @@ struct DerivedQuestionParityTests {
         }
 
         let options = try #require(DerivedQuestionSamples.oneTapOptions(of: question), label)
-        let offered = try options.map { try #require(valueKey(of: $0.key), label) }
+        // "Which derivative" offers a Form I noun two kinds the prototype doesn't have.
+        let offered = try options.filter { ![.derivedNounType(.ismZarf), .derivedNounType(.ismAla)].contains($0.key) }
+            .map { try #require(valueKey(of: $0.key), label) }
         // CHOICE: as a set, with the count, since the last shuffle is not the JS's.
         #expect(Set(offered) == Set(jsOptions) && offered.count == jsOptions.count, label)
         // As sets: a noun spelt as both participles has two right options.

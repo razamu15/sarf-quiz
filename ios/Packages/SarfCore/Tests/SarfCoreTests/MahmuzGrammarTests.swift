@@ -37,7 +37,7 @@ struct MahmuzSharedTablesTests {
 
     @Test func everyNounTemplateIsSalims() {
         for form in VerbForm.allCases {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 let mahmuz = MahmuzGrammar.nounStems(for: form)[type]
                 let salim = SalimGrammar.nounStems(for: form)[type]
                 #expect(scalars(mahmuz) == scalars(salim), "\(form) \(type)")

@@ -48,9 +48,9 @@ struct PracticeScreenCardsTests {
         #expect((model.draft.tenses, model.draft.voices, model.draft.moods) == chosen)
         model.choose(.identify)
         #expect((model.draft.tenses, model.draft.voices, model.draft.moods) == chosen)
-        #expect(model.draft.derivedNounTypes == [.ismFail, .masdar])
+        #expect(model.draft.derivedNounTypes == [.ismFail, .masdar, .ismZarf, .ismAla])
         model.choose(.derived)
-        #expect(PracticeCardAnswers.thirdCard(model.draft).map(\.english) == ["ism fāʿil", "maṣdar"])
+        #expect(PracticeCardAnswers.thirdCard(model.draft).map(\.english) == ["ism fāʿil", "maṣdar", "ism ẓarf", "ism āla"])
         #expect(await HeldRecount.ended(model.runningRecount))
     }
 
@@ -61,7 +61,7 @@ struct PracticeScreenCardsTests {
         model.choose(.derived)
         let chips = PracticeDerivedNounTypeSection.chips(model.draft, toggle: model.toggle)
         chips[2].action()
-        #expect(model.draft.derivedNounTypes == [.ismFail, .ismMaful])
+        #expect(model.draft.derivedNounTypes == [.ismFail, .ismMaful, .ismZarf, .ismAla])
         #expect(await HeldRecount.ended(model.runningRecount))
     }
 

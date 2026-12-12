@@ -1287,7 +1287,7 @@
     },
     {
       "id": "derived-kind-form-i-participles",
-      "english": "In Form I an alif after the first letter means ism fāʿil, and a mīm added in front means ism mafʿūl.",
+      "english": "In Form I an alif after the first root letter means ism fāʿil. Ism mafʿūl has a mīm in front instead.",
       "arabicExample": "كَاتِب · مَكْتُوب"
     },
     {
@@ -1302,7 +1302,7 @@
     },
     {
       "id": "derived-kind-form-i-masdar",
-      "english": "In Form I the participles are on فَاعِل and مَفْعُول. A word on neither is the maṣdar.",
+      "english": "In Form I the participles are on فَاعِل and مَفْعُول. The maṣdar is on neither.",
       "arabicExample": "نَاصِر · مَنْصُور · نَصْر"
     },
     {
@@ -1314,6 +1314,36 @@
       "id": "derived-kind-participles-open-with-mu",
       "english": "In Forms II and IV to X, مُـ in front means a participle. The maṣdar never opens with it.",
       "arabicExample": "مُكَتِّب · تَكْتِيب"
+    },
+    {
+      "id": "derived-kind-zarf-or-fail",
+      "english": "Ism ẓarf opens with مَـ. Ism fāʿil has an alif after the first root letter instead.",
+      "arabicExample": "مَكْتَب · كَاتِب"
+    },
+    {
+      "id": "derived-kind-zarf-or-maful",
+      "english": "Both open with مَـ. Ism mafʿūl has a wāw before its last letter, and ism ẓarf has none.",
+      "arabicExample": "مَكْتَب · مَكْتُوب"
+    },
+    {
+      "id": "derived-kind-naqis-zarf-or-maful",
+      "english": "In a nāqiṣ verb ism ẓarf ends in ـَى. Ism mafʿūl ends in a shadda.",
+      "arabicExample": "مَرْمَى · مَرْمِيّ"
+    },
+    {
+      "id": "derived-kind-zarf-or-masdar",
+      "english": "Ism ẓarf is the root with مَـ in front and nothing else added. Form I's maṣdar comes with each verb.",
+      "arabicExample": "مَكْتَب · كِتَابَة"
+    },
+    {
+      "id": "derived-kind-ala",
+      "english": "مِـ added in front of the root means ism āla, the tool. No other noun adds it.",
+      "arabicExample": "مِفْتَاح · مَفْتُوح"
+    },
+    {
+      "id": "derived-kind-zarf-or-ala",
+      "english": "مَـ in front means ism ẓarf, the place or time. مِـ means ism āla, the tool.",
+      "arabicExample": "مَفْتَح · مِفْتَاح"
     },
     {
       "id": "doer-amr-anta",

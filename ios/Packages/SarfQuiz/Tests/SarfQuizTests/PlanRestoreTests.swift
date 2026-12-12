@@ -12,7 +12,7 @@ private let everyType = VerbType.allCases
 private func saved(
     quizType: String = "identify", tenses: [String] = ["madi"], voices: [String] = ["malum"],
     moods: [String] = ["raf"], forms: [String] = ["I"], verbTypes: [String] = ["salim"],
-    derivedNounTypes: [String]? = ["ismFail", "ismMaful", "masdar"], length: String = "10"
+    derivedNounTypes: [String]? = ["ismFail", "ismMaful", "masdar", "ismZarf", "ismAla"], length: String = "10"
 ) -> Data {
     func list(_ names: [String]) -> String { "[" + names.map { "\"\($0)\"" }.joined(separator: ",") + "]" }
     // A plan saved before the kinds could be chosen has no such key.
@@ -62,7 +62,7 @@ struct PlanRestoreTests {
         #expect(none.plan.derivedNounTypes.isEmpty)
     }
 
-    /// A plan saved before the kinds could be chosen drew every kind, so it comes back with all three.
+    /// A plan saved before the kinds could be chosen drew three kinds, so it comes back with those three.
     @Test func aPlanSavedBeforeTheKindsWereChosenHasAllThree() throws {
         let back = try QuizPlan.restore(from: saved(quizType: "derived", derivedNounTypes: nil), playableTypes: everyType)
         #expect(back.plan.derivedNounTypes == [.ismFail, .ismMaful, .masdar])
@@ -71,9 +71,9 @@ struct PlanRestoreTests {
 
     /// A kind that no longer exists is left out and reported, like any other choice.
     @Test func aDerivedNounTypeThatNoLongerExistsIsLeftOutAndReported() throws {
-        let back = try QuizPlan.restore(from: saved(derivedNounTypes: ["ismFail", "ismZarf"]), playableTypes: everyType)
+        let back = try QuizPlan.restore(from: saved(derivedNounTypes: ["ismFail", "ismSifa"]), playableTypes: everyType)
         #expect(back.plan.derivedNounTypes == [.ismFail])
-        #expect(back.dropped == [DroppedChoice(axis: .derivedNounType, value: "ismZarf")])
+        #expect(back.dropped == [DroppedChoice(axis: .derivedNounType, value: "ismSifa")])
     }
 
     @Test func aVerbTypeThatNoLongerExistsIsLeftOutAndReported() throws {

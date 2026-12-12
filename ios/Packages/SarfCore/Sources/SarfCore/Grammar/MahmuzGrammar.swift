@@ -59,6 +59,13 @@ enum MahmuzGrammar {
         SalimGrammar.nounStems(for: form)
     }
 
+    /// Sālim's ism ẓarf: مَأْخَذ, مَلْجَأ, with the hamza seated.
+    ///
+    /// Used by: MahmuzConjugator.regularIsmZarf.
+    static func ismZarfStem(bab: Bab) -> String {
+        SalimGrammar.ismZarfStem(bab: bab)
+    }
+
     // MARK: The mahmūz tables
 
     /// The three verbs whose command drops the fāʾ hamza: خُذْ، كُلْ، مُرْ, not

@@ -260,4 +260,11 @@ struct NaqisConjugator: VerbTypeConjugator {
     private static func droppingTheLastLetter(of template: String) -> String {
         String(String.UnicodeScalarView(template.unicodeScalars.dropLast()))
     }
+
+    /// The ism ẓarf by this verb type's rule: مَجْرَى, مَدْعَى.
+    ///
+    /// Used by: ConjugationService.derivedNoun.
+    func regularIsmZarf(root: Root, bab: Bab) -> String? {
+        HamzaSeating.seatHamzas(Templates.norm(Templates.fill(NaqisGrammar.ismZarfStem, root.radicals)))
+    }
 }

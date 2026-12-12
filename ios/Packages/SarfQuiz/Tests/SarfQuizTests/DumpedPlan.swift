@@ -25,6 +25,6 @@ struct DumpedPlan: Decodable {
 
     var quizPlan: QuizPlan {
         QuizPlan(quizType: quizType, tenses: Set(tenses), voices: Set(voices), moods: Set(moods),
-                 forms: Set(forms), verbTypes: Set(types), derivedNounTypes: Set(DerivedNounType.allCases), length: count)
+                 forms: Set(forms), verbTypes: Set(types), derivedNounTypes: Set(DerivedNounType.inTheWebPrototype), length: count)
     }
 }

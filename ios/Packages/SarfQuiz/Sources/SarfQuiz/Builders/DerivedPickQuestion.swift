@@ -13,7 +13,8 @@ func derivedPickQuestion(from pool: WordPool, using random: inout some RandomSou
 
 /// Which of up to four words is this verb's N, the noun picked at random from the
 /// kinds the plan ticks. The wrong words are the verb's other nouns of any kind, then the same noun from the root's
-/// other forms, so each is a near miss.
+/// other forms, so each is a near miss. A verb with four other nouns shows three of them,
+/// picked at random.
 ///
 ///     اِسْتَخْرَجَ "to extract", Form X, ism fāʿil
 ///       right مُسْتَخْرِج · wrong مُسْتَخْرَج, اِسْتِخْرَاج, and one of خَارِج, مُخَرِّج, …
@@ -30,12 +31,15 @@ func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
     let askableNouns = pool.conjugation.derivedNouns(of: verb, among: pool.plan.derivedNounTypes)
     guard let noun = askableNouns.randomElement(using: &random) else { return nil }
 
-    let nounsOfOtherTypes = nouns.filter { $0.derivedNounType != noun.derivedNounType }.map { other in
+    let mostWrong = ChoiceRule.derivedPick.wrongOptionRange.upperBound
+    var nounsOfOtherTypes = nouns.filter { $0.derivedNounType != noun.derivedNounType }.map { other in
         AnswerOption(key: .word(other.word),
                      wordSpec: WordSpec(root: verb.root, form: verb.form,
                                         position: .derivedNoun(type: other.derivedNounType)),
                      isCorrect: false, governingParticle: nil)
     }
+    // In order, the last of four would never be shown.
+    if nounsOfOtherTypes.count > mostWrong { nounsOfOtherTypes = nounsOfOtherTypes.shuffled(using: &random) }
     let otherForms = VerbForm.allCases.filter { $0 != verb.form && verb.root.forms[$0] != nil }
         .shuffledFromTheEnd(using: &random)
     let sameNounInOtherForms = otherForms.compactMap { form in
@@ -51,7 +55,7 @@ func derivedPickQuestion(about verb: RootInForm, in pool: WordPool,
     var offeredKeys: Set<OptionKey> = [.word(noun.word)]
     let wrongOptions = (nounsOfOtherTypes + sameNounInOtherForms)
         .filter { offeredKeys.insert($0.key).inserted }
-        .prefix(ChoiceRule.derivedPick.wrongOptionRange.upperBound)
+        .prefix(mostWrong)
     guard wrongOptions.count >= ChoiceRule.derivedPick.wrongOptionRange.lowerBound else { return nil }
 
     let parts = DerivedQuestionParts(verb: verb, derivedNounType: noun.derivedNounType, in: pool)

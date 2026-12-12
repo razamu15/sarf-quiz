@@ -88,15 +88,22 @@ struct PlanDraftParityTests {
         return draft
     }
 
+    /// The plan with only the kinds of derived noun the prototype has. Used by: the two tests below.
+    private func onTheWebPrototypesNouns(_ plan: QuizPlan) -> QuizPlan {
+        QuizPlan(quizType: plan.quizType, tenses: plan.tenses, voices: plan.voices, moods: plan.moods, forms: plan.forms,
+                 verbTypes: plan.verbTypes, derivedNounTypes: plan.derivedNounTypes.intersection(DerivedNounType.inTheWebPrototype),
+                 length: plan.length)
+    }
+
     @Test func firstOpenMatches() {
-        #expect(PlanDraft.firstOpen(length: Self.defaultLength).plan(playableTypes: dump.playableTypes)
+        #expect(onTheWebPrototypesNouns(PlanDraft.firstOpen(length: Self.defaultLength).plan(playableTypes: dump.playableTypes))
             == dump.firstOpen.quizPlan)
     }
 
     @Test func everyTapMatches() throws {
         var mismatches: [String] = []
         for dumped in dump.taps {
-            let plan = try draft(after: dumped.tap).plan(playableTypes: dump.playableTypes)
+            let plan = onTheWebPrototypesNouns(try draft(after: dumped.tap).plan(playableTypes: dump.playableTypes))
             if plan != dumped.plan.quizPlan {
                 mismatches.append("\(dumped.tap): JS \(dumped.plan.quizPlan), Swift \(plan)")
             }

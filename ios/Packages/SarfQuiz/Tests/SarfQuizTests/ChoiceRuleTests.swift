@@ -25,11 +25,11 @@ struct ChoiceRuleTests {
 
     /// Pick the derivative shows up to three wrong words and needs two
     /// (`derived.js:51–52`). Which derivative it is shows the noun types the
-    /// noun isn't: the other two, or only the maṣdar for مُشْتَقّ, both participles
-    /// (`derived.js`, derivativeKindQuestion).
+    /// noun isn't: Form I's other four, another form's other two, or only the maṣdar for
+    /// مُشْتَقّ, both participles.
     @Test func theDerivedKindsWrongOptionRanges() {
         #expect(ChoiceRule.derivedPick.wrongOptionRange == 2...3)
-        #expect(ChoiceRule.derivedKind.wrongOptionRange == 1...2)
+        #expect(ChoiceRule.derivedKind.wrongOptionRange == 1...4)
         #expect(ChoiceRule.derivedKind.wrongOptionRange.upperBound == DerivedNounType.allCases.count - 1)
     }
 
