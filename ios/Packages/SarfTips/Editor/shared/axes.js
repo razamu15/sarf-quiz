@@ -27,6 +27,7 @@ const TYPES_BY_NAQIS = {
 /** What each of the other tables settles about the word. A table not named here settles nothing. */
 const TABLE_FACTS = {
   voiceOfAnAmr: { tense: 'amr', voice: 'malum' },
+  irabSeveralRight: { tense: 'mudari' },
   endingInMadi: { tense: 'madi' },
   endingInMarfu: { tense: 'mudari', mood: 'raf' },
   endingInMansub: { tense: 'mudari', mood: 'nasb' },

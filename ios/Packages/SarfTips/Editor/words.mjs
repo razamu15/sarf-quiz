@@ -75,9 +75,14 @@ const PRONOUNS_OF_TABLE = {
   'numberItWas.dual': ['3md', '3fd', '2md'], 'numberItWas.plural': ['3mp', '2mp', '3fp', '1p'], 'numberItWas.singular': ['3ms', '3fs', '2fs', '1s'],
 };
 
-/** Which words a place is about: the values each fact may take, the likeliest first. Null when a table is about no one kind. */
+/** Every word of its box is one the table is about. The others are about words that are two things at once, or a wrong pick. */
+const TABLES_WITH_WORDS = new Set(['irabSeveralRight', 'endingInMadi', 'endingInMarfu', 'endingInMansub', 'endingInMajzum', 'endingInAmr',
+  'vowelsInMadiMaruf', 'vowelsInMadiMajhul', 'vowelsInMudariMaruf', 'vowelsInMudariMajhul', 'vowelsInAmr', 'lettersByForm']);
+
+/** Which words a place is about: the values each fact may take, the likeliest first. Null when a table is not about one kind. */
 function choicesAt(place, facts) {
-  if (place.table && !Object.keys(facts).length && !PRONOUNS_OF_TABLE[place.table]) return null;
+  const known = facts.sharedSpelling || TABLES_WITH_WORDS.has(place.table) || PRONOUNS_OF_TABLE[place.table];
+  if (place.table && !known) return null;
   const commandInvolved = facts.tense === 'amr' || (place.matrix === 'tense' && place.picked === 'amr');
   const mabni = place.matrix === 'irab' && place.was === 'mabni';
   const usual = commandInvolved ? COMMAND_SLOTS : mabni ? MABNI_SLOTS : ['3ms', '3mp', '3fs', '1s', '2fs', '3fp', '1p', '2mp'];
@@ -128,7 +133,7 @@ function varied(list, count) {
 /**
  * A few words of the kind a box is about, each beside the word that was picked for it.
  *
- *   { rows: [{ was: 'يَكْتُبُونَ', picked: 'يَكْتُبْنَ', form: 'I', verbType: 'salim', voice: 'malum', mood: 'raf' }], more: true }
+ *   { rows: [{ was: 'يَكْتُبُونَ', picked: 'يَكْتُبْنَ', form: 'I', verbType: 'salim' }], more: true }
  *
  * `picked` is null where the pick makes no word. Used by: serve.mjs, GET /api/words.
  */

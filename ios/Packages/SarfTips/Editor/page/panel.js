@@ -55,11 +55,8 @@ export function drawPanel() {
     h('header.mistake', null, h('h1', null, table ? table.when : mistake(place, store.headWords)),
       opposite && h('button.quiet', { title: 'Open the opposite mistake', 'aria-label': 'Open the opposite mistake', onclick: () => go({ ...opposite, path: place.path }) }, '⇄')),
     drawInside(square),
-    isUnreached(cell) || isSplit(cell) ? null : [
-      drawWords(),
-      choices.picking
-        ? drawPicker((tip) => change(useTip(store.book, placesToChange(), tip.id), 'Tip swapped'), toggle('picking'))
-        : [drawFields(), drawFoot(), drawTools()],
-    ],
-  ].flat(Infinity).filter(Boolean);
+    isUnreached(cell) || isSplit(cell) ? null : h('div.work', null, drawWords(), h('div.tip-side', null, choices.picking
+      ? drawPicker((tip) => change(useTip(store.book, placesToChange(), tip.id), 'Tip swapped'), toggle('picking'))
+      : [drawFields(), drawFoot(), drawTools()])),
+  ].filter(Boolean);
 }

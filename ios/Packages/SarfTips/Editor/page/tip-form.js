@@ -77,7 +77,14 @@ const uncheck = async (tip) => {
   if (await commit({ checked: rest }, 'No longer checked')) redraw();
 };
 
-const boxes = (n) => (n === 1 ? '1 other place' : `${n} other places`);
+/** "in 12 other places, and for 1 more kind of word here". A square counts once, however many kinds of word it holds. */
+function countOf(places) {
+  const isHere = ({ path, ...square }) => JSON.stringify({ ...square, path: [] }) === JSON.stringify({ ...store.place, path: [] });
+  const here = places.filter(isHere).length;
+  const elsewhere = new Set(places.filter((place) => !isHere(place)).map(({ path, ...square }) => JSON.stringify(square))).size;
+  return [elsewhere && `in ${elsewhere} other ${elsewhere === 1 ? 'place' : 'places'}`,
+    here && `for ${here} more ${here === 1 ? 'kind' : 'kinds'} of word here`].filter(Boolean).join(', and ');
+}
 
 /** A line that opens into the list it counts. */
 function opening(name, text, list) {
@@ -98,17 +105,16 @@ export function drawFoot() {
   const tip = currentTip();
   if (!store.draft) {
     const others = tip ? otherPlaces(tip.id) : [];
-    return h('div.foot', null,
-      others.length > 0 && opening('places', `Also used in ${boxes(others.length)}`, () => drawPlaces(others)),
-      tip && h('div.foot-row', null,
-        isChecked(tip.id)
-          ? [h('span.is-checked', null, '✓ Checked'), h('button.quiet', { onclick: () => uncheck(tip) }, 'Not checked after all')]
-          : h('button.main', { onclick: checkAndGoOn }, 'Checked, next', h('kbd', null, '↵'))));
+    const usedIn = others.length > 0 ? opening('places', `Also used ${countOf(others)}`, () => drawPlaces(others)) : [];
+    return h('div.foot', null, tip && h('div.foot-row', null,
+      isChecked(tip.id) ? [h('span.is-checked', null, '✓ Checked'), h('button.quiet', { onclick: () => uncheck(tip) }, 'Uncheck')]
+        : h('button.main', { onclick: checkAndGoOn }, 'Checked, next', h('kbd', null, '↵')),
+      usedIn[0]), usedIn[1]);
   }
   const { others, changes, alike, onlyHere } = plan();
   return h('div.foot', null,
     tip && others.length > 0 && h('div.choices', null,
-      choose('onlyHere', false, `Change it here and in ${boxes(others.length)}`),
+      choose('onlyHere', false, `Change it here, and ${countOf(others)}`),
       choose('onlyHere', true, changesMirror() ? 'Change only this one and its opposite' : 'Change only this one'),
       opening('places', 'Show the other places', () => drawPlaces(others))),
     onlyHere && drawMirrorChoice(),

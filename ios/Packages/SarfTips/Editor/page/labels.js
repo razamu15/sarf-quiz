@@ -23,7 +23,7 @@ const PRONOUNS = {
 };
 
 /** هُمَا is two pronouns, so each says which one it is. */
-const HUMA_NOTE = { '3md': 'm', '3fd': 'f' };
+const HUMA_NOTE = { '3md': '(m)', '3fd': '(f)' };
 
 const VERB_TYPES = {
   salim: ['sālim'], mahmuz: ['mahmūz'], mudaaf: ['muḍāʿaf'], mithal_waw: ['mithāl', 'و'], mithal_ya: ['mithāl', 'ي'],
@@ -46,6 +46,9 @@ export function pronouns(line) {
   return names.map(({ word, note }) => h('span.pronoun', null, ar(word), note ? h('small', null, note) : null));
 }
 
+/** A line's pronouns as a sentence says them: هِيَ or أَنْتَ. */
+const eitherOf = (line) => pronouns(line).flatMap((name, i) => (i ? [' or ', name] : [name]));
+
 /** The name of one value of an axis, as elements. */
 export function valueName(axis, value) {
   if (axis === 'pronoun' || axis === 'sharedSpelling') return pronouns(value);
@@ -64,10 +67,10 @@ export function headWord(headWords, { matrix, tense }, line) {
   return words[line];
 }
 
-/** A matrix line's name: هُمْ, Form II, majhūl, Past, marfūʿ. */
+/** A matrix line's name inside a sentence: هِيَ or أَنْتَ, Form II, majhūl, Past, marfūʿ. */
 export function lineName(matrix, line) {
   if (line === NO_SINGLE_PICK) return ['nothing, or several'];
-  if (matrix === 'pronoun') return pronouns(line);
+  if (matrix === 'pronoun') return eitherOf(line);
   if (matrix === 'form') return [`Form ${line}`];
   if (matrix === 'voice') return [VOICES[line]];
   return [matrix === 'tense' ? TENSES[line] : IRAB[line]];

@@ -2,7 +2,7 @@
 
 import { NO_SINGLE_PICK, gridOf, isUnreached, squareAt, MATRIX_FILE } from '../shared/places.js';
 import { h, ar } from './dom.js';
-import { MATRICES, TENSES, headWord, lineName } from './labels.js';
+import { MATRICES, TENSES, headWord, lineName, pronouns } from './labels.js';
 import { mini } from './mini.js';
 import { firstPlace, go, nextMissing, nextUnchecked, progressOf, store } from './store.js';
 
@@ -11,7 +11,8 @@ const columnsOf = (grid) => (grid.noSinglePick ? [...grid.lines, NO_SINGLE_PICK]
 /** A line's name at the edge of the matrix: the Arabic word is the large part, the name sits with it. */
 function head(place, line) {
   const word = headWord(store.headWords, place, line);
-  const name = place.matrix === 'form' ? [line] : lineName(place.matrix, line);
+  const name = place.matrix === 'form' ? [line]
+    : place.matrix === 'pronoun' && line !== NO_SINGLE_PICK ? pronouns(line) : lineName(place.matrix, line);
   return [h('span.line-name', null, name), word ? ar(word) : null];
 }
 
