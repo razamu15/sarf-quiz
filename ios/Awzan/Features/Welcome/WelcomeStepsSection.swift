@@ -34,7 +34,7 @@ struct WelcomeStepsSection: View {
             step(3, WelcomeWording.learnFromEveryMistake, line: WelcomeWording.learnFromEveryMistakeLine) {
                 WhySideBySide(pickedHead: QuizCopy.whyYouPicked, picked: [example.pickedLabel],
                               rightHead: QuizCopy.whyItIs, right: [example.rightLabel], words: example.words)
-                TipBox(tip: example.tip)
+                if let tip = example.tip { TipBox(tip: tip) }
             }
         }
     }

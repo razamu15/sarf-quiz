@@ -2,6 +2,7 @@
 
 import SarfCore
 @testable import SarfQuiz
+@testable import SarfTips
 import Testing
 @testable import Awzan
 
@@ -65,6 +66,6 @@ struct ResultsSaidTests {
     /// The tip's line is the sheet's: its rule, then its Arabic example.
     @Test func theTipLineIsTheSheets() throws {
         let answer = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
-        #expect(try miss(of: answer, quizType: .identify).tipLine == QuizCopy.tipLine(.doerSameHiyaAnta))
+        #expect(try miss(of: answer, quizType: .identify).tipLine == QuizCopy.tipLine(.named("doer-same-hiya-anta")))
     }
 }

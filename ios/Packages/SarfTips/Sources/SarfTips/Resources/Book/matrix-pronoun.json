@@ -1,0 +1,3039 @@
+{
+  "id": "pronoun",
+  "grids": [
+    {
+      "tense": "madi",
+      "lines": [
+        "3ms",
+        "3md",
+        "3mp",
+        "3fs",
+        "3fd",
+        "3fp",
+        "2ms",
+        "2md+2fd",
+        "2mp",
+        "2fs",
+        "2fp",
+        "1s",
+        "1p"
+      ],
+      "cells": {
+        "3ms": {
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-huma",
+              "naqis": "pronoun-madi-huwa-huma-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-hum",
+              "naqis": "pronoun-madi-huwa-hum-naqis"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-hiya",
+                  "II": "pronoun-madi-huwa-hiya",
+                  "III": "pronoun-madi-huwa-hiya",
+                  "IV": "pronoun-madi-huwa-hiya",
+                  "V": "pronoun-madi-huwa-hiya-form-v-vi",
+                  "VI": "pronoun-madi-huwa-hiya-form-v-vi",
+                  "VII": "pronoun-madi-huwa-hiya",
+                  "VIII": "pronoun-madi-huwa-hiya",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-hiya"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-hiya-naqis",
+                  "II": "pronoun-madi-huwa-hiya-naqis",
+                  "III": "pronoun-madi-huwa-hiya-naqis",
+                  "IV": "pronoun-madi-huwa-hiya-naqis",
+                  "V": "pronoun-madi-huwa-hiya-naqis-form-v-vi",
+                  "VI": "pronoun-madi-huwa-hiya-naqis-form-v-vi",
+                  "VII": "pronoun-madi-huwa-hiya-naqis",
+                  "VIII": "pronoun-madi-huwa-hiya-naqis",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-hiya-naqis"
+                }
+              }
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-huma-f",
+              "naqis": "pronoun-madi-huwa-huma-f-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-hunna",
+              "naqis": "pronoun-madi-huwa-hunna-naqis"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-anta",
+                  "II": "pronoun-madi-huwa-anta",
+                  "III": "pronoun-madi-huwa-anta",
+                  "IV": "pronoun-madi-huwa-anta",
+                  "V": "pronoun-madi-huwa-anta-form-v-vi",
+                  "VI": "pronoun-madi-huwa-anta-form-v-vi",
+                  "VII": "pronoun-madi-huwa-anta",
+                  "VIII": "pronoun-madi-huwa-anta",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-anta"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-anta-naqis",
+                  "II": "pronoun-madi-huwa-anta-naqis",
+                  "III": "pronoun-madi-huwa-anta-naqis",
+                  "IV": "pronoun-madi-huwa-anta-naqis",
+                  "V": "pronoun-madi-huwa-anta-naqis-form-v-vi",
+                  "VI": "pronoun-madi-huwa-anta-naqis-form-v-vi",
+                  "VII": "pronoun-madi-huwa-anta-naqis",
+                  "VIII": "pronoun-madi-huwa-anta-naqis",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-anta-naqis"
+                }
+              }
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-antuma",
+              "naqis": "pronoun-madi-huwa-antuma-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-antum",
+              "naqis": "pronoun-madi-huwa-antum-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-anti",
+              "naqis": "pronoun-madi-huwa-anti-naqis"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-antunna",
+              "naqis": "pronoun-madi-huwa-antunna-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-ana",
+                  "II": "pronoun-madi-huwa-ana",
+                  "III": "pronoun-madi-huwa-ana",
+                  "IV": "pronoun-madi-huwa-ana-form-iv",
+                  "V": "pronoun-madi-huwa-ana",
+                  "VI": "pronoun-madi-huwa-ana",
+                  "VII": "pronoun-madi-huwa-ana",
+                  "VIII": "pronoun-madi-huwa-ana",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-ana"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-ana-naqis",
+                  "II": "pronoun-madi-huwa-ana-naqis",
+                  "III": "pronoun-madi-huwa-ana-naqis",
+                  "IV": "pronoun-madi-huwa-ana-naqis-form-iv",
+                  "V": "pronoun-madi-huwa-ana-naqis",
+                  "VI": "pronoun-madi-huwa-ana-naqis",
+                  "VII": "pronoun-madi-huwa-ana-naqis",
+                  "VIII": "pronoun-madi-huwa-ana-naqis",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-ana-naqis"
+                }
+              }
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-nahnu",
+              "naqis": "pronoun-madi-huwa-nahnu-naqis"
+            }
+          }
+        },
+        "3md": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-huma",
+              "naqis": "pronoun-madi-huwa-huma-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-hum",
+              "naqis": "pronoun-madi-huma-hum-naqis"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-hiya",
+              "naqis": "pronoun-madi-huma-hiya-naqis"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huma-huma-f",
+                  "II": "pronoun-madi-huma-huma-f",
+                  "III": "pronoun-madi-huma-huma-f",
+                  "IV": "pronoun-madi-huma-huma-f",
+                  "V": "pronoun-madi-huma-huma-f-form-v-vi",
+                  "VI": "pronoun-madi-huma-huma-f-form-v-vi",
+                  "VII": "pronoun-madi-huma-huma-f",
+                  "VIII": "pronoun-madi-huma-huma-f",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huma-huma-f"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huma-huma-f-naqis",
+                  "II": "pronoun-madi-huma-huma-f-naqis",
+                  "III": "pronoun-madi-huma-huma-f-naqis",
+                  "IV": "pronoun-madi-huma-huma-f-naqis",
+                  "V": "pronoun-madi-huma-huma-f-naqis-form-v-vi",
+                  "VI": "pronoun-madi-huma-huma-f-naqis-form-v-vi",
+                  "VII": "pronoun-madi-huma-huma-f-naqis",
+                  "VIII": "pronoun-madi-huma-huma-f-naqis",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huma-huma-f-naqis"
+                }
+              }
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-hunna",
+              "naqis": "pronoun-madi-huma-hunna-naqis"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-anta",
+              "naqis": "pronoun-madi-huma-anta-naqis"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huma-antuma",
+                  "II": "pronoun-madi-huma-antuma",
+                  "III": "pronoun-madi-huma-antuma",
+                  "IV": "pronoun-madi-huma-antuma",
+                  "V": "pronoun-madi-huma-antuma-form-v-vi",
+                  "VI": "pronoun-madi-huma-antuma-form-v-vi",
+                  "VII": "pronoun-madi-huma-antuma",
+                  "VIII": "pronoun-madi-huma-antuma",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huma-antuma"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huma-antuma-naqis",
+                  "II": "pronoun-madi-huma-antuma-naqis",
+                  "III": "pronoun-madi-huma-antuma-naqis",
+                  "IV": "pronoun-madi-huma-antuma-naqis",
+                  "V": "pronoun-madi-huma-antuma-naqis-form-v-vi",
+                  "VI": "pronoun-madi-huma-antuma-naqis-form-v-vi",
+                  "VII": "pronoun-madi-huma-antuma-naqis",
+                  "VIII": "pronoun-madi-huma-antuma-naqis",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huma-antuma-naqis"
+                }
+              }
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-antum",
+              "naqis": "pronoun-madi-huma-antum-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-anti",
+              "naqis": "pronoun-madi-huma-anti-naqis"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-antunna",
+              "naqis": "pronoun-madi-huma-antunna-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-ana",
+              "naqis": "pronoun-madi-huma-ana-naqis"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-nahnu",
+              "naqis": "pronoun-madi-huma-nahnu-naqis"
+            }
+          }
+        },
+        "3mp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-hum",
+              "naqis": "pronoun-madi-huwa-hum-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-hum",
+              "naqis": "pronoun-madi-huma-hum-naqis"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-hiya",
+              "naqis": "pronoun-madi-hum-hiya"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-huma-f",
+              "naqis": "pronoun-madi-hum-huma-f"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-hunna",
+              "naqis": "pronoun-madi-hum-hunna"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-anta",
+              "naqis": "pronoun-madi-hum-anta"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-antuma",
+              "naqis": "pronoun-madi-hum-antuma"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-hum-antum",
+                  "II": "pronoun-madi-hum-antum",
+                  "III": "pronoun-madi-hum-antum",
+                  "IV": "pronoun-madi-hum-antum",
+                  "V": "pronoun-madi-hum-antum-form-v-vi",
+                  "VI": "pronoun-madi-hum-antum-form-v-vi",
+                  "VII": "pronoun-madi-hum-antum",
+                  "VIII": "pronoun-madi-hum-antum",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-hum-antum"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-hum-antum",
+                  "II": "pronoun-madi-hum-antum",
+                  "III": "pronoun-madi-hum-antum",
+                  "IV": "pronoun-madi-hum-antum",
+                  "V": "pronoun-madi-hum-antum-naqis-form-v-vi",
+                  "VI": "pronoun-madi-hum-antum-naqis-form-v-vi",
+                  "VII": "pronoun-madi-hum-antum",
+                  "VIII": "pronoun-madi-hum-antum",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-hum-antum"
+                }
+              }
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-anti",
+              "naqis": "pronoun-madi-hum-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-antunna",
+              "naqis": "pronoun-madi-hum-antunna"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-ana",
+              "naqis": "pronoun-madi-hum-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-nahnu",
+              "naqis": "pronoun-madi-hum-nahnu"
+            }
+          }
+        },
+        "3fs": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-hiya",
+                  "II": "pronoun-madi-huwa-hiya",
+                  "III": "pronoun-madi-huwa-hiya",
+                  "IV": "pronoun-madi-huwa-hiya",
+                  "V": "pronoun-madi-huwa-hiya-form-v-vi",
+                  "VI": "pronoun-madi-huwa-hiya-form-v-vi",
+                  "VII": "pronoun-madi-huwa-hiya",
+                  "VIII": "pronoun-madi-huwa-hiya",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-hiya"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-hiya-naqis",
+                  "II": "pronoun-madi-huwa-hiya-naqis",
+                  "III": "pronoun-madi-huwa-hiya-naqis",
+                  "IV": "pronoun-madi-huwa-hiya-naqis",
+                  "V": "pronoun-madi-huwa-hiya-naqis-form-v-vi",
+                  "VI": "pronoun-madi-huwa-hiya-naqis-form-v-vi",
+                  "VII": "pronoun-madi-huwa-hiya-naqis",
+                  "VIII": "pronoun-madi-huwa-hiya-naqis",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-hiya-naqis"
+                }
+              }
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-hiya",
+              "naqis": "pronoun-madi-huma-hiya-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-hiya",
+              "naqis": "pronoun-madi-hum-hiya"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-huma-f",
+              "naqis": "pronoun-madi-hiya-huma-f"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-hunna",
+              "naqis": "pronoun-madi-hiya-hunna"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-anta",
+              "naqis": "pronoun-madi-hiya-anta"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-antuma",
+              "naqis": "pronoun-madi-hiya-antuma"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-antum",
+              "naqis": "pronoun-madi-hiya-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-anti",
+              "naqis": "pronoun-madi-hiya-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-antunna",
+              "naqis": "pronoun-madi-hiya-antunna"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-ana",
+              "naqis": "pronoun-madi-hiya-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-nahnu",
+              "naqis": "pronoun-madi-hiya-nahnu"
+            }
+          }
+        },
+        "3fd": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-huma-f",
+              "naqis": "pronoun-madi-huwa-huma-f-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huma-huma-f",
+                  "II": "pronoun-madi-huma-huma-f",
+                  "III": "pronoun-madi-huma-huma-f",
+                  "IV": "pronoun-madi-huma-huma-f",
+                  "V": "pronoun-madi-huma-huma-f-form-v-vi",
+                  "VI": "pronoun-madi-huma-huma-f-form-v-vi",
+                  "VII": "pronoun-madi-huma-huma-f",
+                  "VIII": "pronoun-madi-huma-huma-f",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huma-huma-f"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huma-huma-f-naqis",
+                  "II": "pronoun-madi-huma-huma-f-naqis",
+                  "III": "pronoun-madi-huma-huma-f-naqis",
+                  "IV": "pronoun-madi-huma-huma-f-naqis",
+                  "V": "pronoun-madi-huma-huma-f-naqis-form-v-vi",
+                  "VI": "pronoun-madi-huma-huma-f-naqis-form-v-vi",
+                  "VII": "pronoun-madi-huma-huma-f-naqis",
+                  "VIII": "pronoun-madi-huma-huma-f-naqis",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huma-huma-f-naqis"
+                }
+              }
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-huma-f",
+              "naqis": "pronoun-madi-hum-huma-f"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-huma-f",
+              "naqis": "pronoun-madi-hiya-huma-f"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-hunna",
+              "naqis": "pronoun-madi-huma-f-hunna"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-anta",
+              "naqis": "pronoun-madi-huma-f-anta"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-antuma",
+              "naqis": "pronoun-madi-huma-f-antuma"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-antum",
+              "naqis": "pronoun-madi-huma-f-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-anti",
+              "naqis": "pronoun-madi-huma-f-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-antunna",
+              "naqis": "pronoun-madi-huma-f-antunna"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-ana",
+              "naqis": "pronoun-madi-huma-f-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-nahnu",
+              "naqis": "pronoun-madi-huma-f-nahnu"
+            }
+          }
+        },
+        "3fp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-hunna",
+              "naqis": "pronoun-madi-huwa-hunna-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-hunna",
+              "naqis": "pronoun-madi-huma-hunna-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-hunna",
+              "naqis": "pronoun-madi-hum-hunna"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-hunna",
+              "naqis": "pronoun-madi-hiya-hunna"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-hunna",
+              "naqis": "pronoun-madi-huma-f-hunna"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-anta",
+              "naqis": "pronoun-madi-hunna-anta"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-antuma",
+              "naqis": "pronoun-madi-hunna-antuma"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-antum",
+              "naqis": "pronoun-madi-hunna-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-anti",
+              "naqis": "pronoun-madi-hunna-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-hunna-antunna",
+                  "II": "pronoun-madi-hunna-antunna",
+                  "III": "pronoun-madi-hunna-antunna",
+                  "IV": "pronoun-madi-hunna-antunna",
+                  "V": "pronoun-madi-hunna-antunna-form-v-vi",
+                  "VI": "pronoun-madi-hunna-antunna-form-v-vi",
+                  "VII": "pronoun-madi-hunna-antunna",
+                  "VIII": "pronoun-madi-hunna-antunna",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-hunna-antunna"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-hunna-antunna",
+                  "II": "pronoun-madi-hunna-antunna",
+                  "III": "pronoun-madi-hunna-antunna",
+                  "IV": "pronoun-madi-hunna-antunna",
+                  "V": "pronoun-madi-hunna-antunna-naqis-form-v-vi",
+                  "VI": "pronoun-madi-hunna-antunna-naqis-form-v-vi",
+                  "VII": "pronoun-madi-hunna-antunna",
+                  "VIII": "pronoun-madi-hunna-antunna",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-hunna-antunna"
+                }
+              }
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-ana",
+              "naqis": "pronoun-madi-hunna-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-nahnu",
+              "naqis": "pronoun-madi-hunna-nahnu"
+            }
+          }
+        },
+        "2ms": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-anta",
+                  "II": "pronoun-madi-huwa-anta",
+                  "III": "pronoun-madi-huwa-anta",
+                  "IV": "pronoun-madi-huwa-anta",
+                  "V": "pronoun-madi-huwa-anta-form-v-vi",
+                  "VI": "pronoun-madi-huwa-anta-form-v-vi",
+                  "VII": "pronoun-madi-huwa-anta",
+                  "VIII": "pronoun-madi-huwa-anta",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-anta"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-anta-naqis",
+                  "II": "pronoun-madi-huwa-anta-naqis",
+                  "III": "pronoun-madi-huwa-anta-naqis",
+                  "IV": "pronoun-madi-huwa-anta-naqis",
+                  "V": "pronoun-madi-huwa-anta-naqis-form-v-vi",
+                  "VI": "pronoun-madi-huwa-anta-naqis-form-v-vi",
+                  "VII": "pronoun-madi-huwa-anta-naqis",
+                  "VIII": "pronoun-madi-huwa-anta-naqis",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-anta-naqis"
+                }
+              }
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-anta",
+              "naqis": "pronoun-madi-huma-anta-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-anta",
+              "naqis": "pronoun-madi-hum-anta"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-anta",
+              "naqis": "pronoun-madi-hiya-anta"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-anta",
+              "naqis": "pronoun-madi-huma-f-anta"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-anta",
+              "naqis": "pronoun-madi-hunna-anta"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-antuma",
+              "naqis": "pronoun-madi-anta-antuma"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-antum",
+              "naqis": "pronoun-madi-anta-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-anti",
+              "naqis": "pronoun-madi-anta-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-antunna",
+              "naqis": "pronoun-madi-anta-antunna"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-ana",
+              "naqis": "pronoun-madi-anta-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-nahnu",
+              "naqis": "pronoun-madi-anta-nahnu"
+            }
+          }
+        },
+        "2md+2fd": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-antuma",
+              "naqis": "pronoun-madi-huwa-antuma-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huma-antuma",
+                  "II": "pronoun-madi-huma-antuma",
+                  "III": "pronoun-madi-huma-antuma",
+                  "IV": "pronoun-madi-huma-antuma",
+                  "V": "pronoun-madi-huma-antuma-form-v-vi",
+                  "VI": "pronoun-madi-huma-antuma-form-v-vi",
+                  "VII": "pronoun-madi-huma-antuma",
+                  "VIII": "pronoun-madi-huma-antuma",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huma-antuma"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huma-antuma-naqis",
+                  "II": "pronoun-madi-huma-antuma-naqis",
+                  "III": "pronoun-madi-huma-antuma-naqis",
+                  "IV": "pronoun-madi-huma-antuma-naqis",
+                  "V": "pronoun-madi-huma-antuma-naqis-form-v-vi",
+                  "VI": "pronoun-madi-huma-antuma-naqis-form-v-vi",
+                  "VII": "pronoun-madi-huma-antuma-naqis",
+                  "VIII": "pronoun-madi-huma-antuma-naqis",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huma-antuma-naqis"
+                }
+              }
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-antuma",
+              "naqis": "pronoun-madi-hum-antuma"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-antuma",
+              "naqis": "pronoun-madi-hiya-antuma"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-antuma",
+              "naqis": "pronoun-madi-huma-f-antuma"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-antuma",
+              "naqis": "pronoun-madi-hunna-antuma"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-antuma",
+              "naqis": "pronoun-madi-anta-antuma"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antuma-antum",
+              "naqis": "pronoun-madi-antuma-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antuma-anti",
+              "naqis": "pronoun-madi-antuma-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antuma-antunna",
+              "naqis": "pronoun-madi-antuma-antunna"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antuma-ana",
+              "naqis": "pronoun-madi-antuma-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antuma-nahnu",
+              "naqis": "pronoun-madi-antuma-nahnu"
+            }
+          }
+        },
+        "2mp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-antum",
+              "naqis": "pronoun-madi-huwa-antum-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-antum",
+              "naqis": "pronoun-madi-huma-antum-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-hum-antum",
+                  "II": "pronoun-madi-hum-antum",
+                  "III": "pronoun-madi-hum-antum",
+                  "IV": "pronoun-madi-hum-antum",
+                  "V": "pronoun-madi-hum-antum-form-v-vi",
+                  "VI": "pronoun-madi-hum-antum-form-v-vi",
+                  "VII": "pronoun-madi-hum-antum",
+                  "VIII": "pronoun-madi-hum-antum",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-hum-antum"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-hum-antum",
+                  "II": "pronoun-madi-hum-antum",
+                  "III": "pronoun-madi-hum-antum",
+                  "IV": "pronoun-madi-hum-antum",
+                  "V": "pronoun-madi-hum-antum-naqis-form-v-vi",
+                  "VI": "pronoun-madi-hum-antum-naqis-form-v-vi",
+                  "VII": "pronoun-madi-hum-antum",
+                  "VIII": "pronoun-madi-hum-antum",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-hum-antum"
+                }
+              }
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-antum",
+              "naqis": "pronoun-madi-hiya-antum"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-antum",
+              "naqis": "pronoun-madi-huma-f-antum"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-antum",
+              "naqis": "pronoun-madi-hunna-antum"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-antum",
+              "naqis": "pronoun-madi-anta-antum"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antuma-antum",
+              "naqis": "pronoun-madi-antuma-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antum-anti",
+              "naqis": "pronoun-madi-antum-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antum-antunna",
+              "naqis": "pronoun-madi-antum-antunna"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antum-ana",
+              "naqis": "pronoun-madi-antum-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antum-nahnu",
+              "naqis": "pronoun-madi-antum-nahnu"
+            }
+          }
+        },
+        "2fs": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-anti",
+              "naqis": "pronoun-madi-huwa-anti-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-anti",
+              "naqis": "pronoun-madi-huma-anti-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-anti",
+              "naqis": "pronoun-madi-hum-anti"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-anti",
+              "naqis": "pronoun-madi-hiya-anti"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-anti",
+              "naqis": "pronoun-madi-huma-f-anti"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-anti",
+              "naqis": "pronoun-madi-hunna-anti"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-anti",
+              "naqis": "pronoun-madi-anta-anti"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antuma-anti",
+              "naqis": "pronoun-madi-antuma-anti"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antum-anti",
+              "naqis": "pronoun-madi-antum-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anti-antunna",
+              "naqis": "pronoun-madi-anti-antunna"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anti-ana",
+              "naqis": "pronoun-madi-anti-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anti-nahnu",
+              "naqis": "pronoun-madi-anti-nahnu"
+            }
+          }
+        },
+        "2fp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-antunna",
+              "naqis": "pronoun-madi-huwa-antunna-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-antunna",
+              "naqis": "pronoun-madi-huma-antunna-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-antunna",
+              "naqis": "pronoun-madi-hum-antunna"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-antunna",
+              "naqis": "pronoun-madi-hiya-antunna"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-antunna",
+              "naqis": "pronoun-madi-huma-f-antunna"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-hunna-antunna",
+                  "II": "pronoun-madi-hunna-antunna",
+                  "III": "pronoun-madi-hunna-antunna",
+                  "IV": "pronoun-madi-hunna-antunna",
+                  "V": "pronoun-madi-hunna-antunna-form-v-vi",
+                  "VI": "pronoun-madi-hunna-antunna-form-v-vi",
+                  "VII": "pronoun-madi-hunna-antunna",
+                  "VIII": "pronoun-madi-hunna-antunna",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-hunna-antunna"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-hunna-antunna",
+                  "II": "pronoun-madi-hunna-antunna",
+                  "III": "pronoun-madi-hunna-antunna",
+                  "IV": "pronoun-madi-hunna-antunna",
+                  "V": "pronoun-madi-hunna-antunna-naqis-form-v-vi",
+                  "VI": "pronoun-madi-hunna-antunna-naqis-form-v-vi",
+                  "VII": "pronoun-madi-hunna-antunna",
+                  "VIII": "pronoun-madi-hunna-antunna",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-hunna-antunna"
+                }
+              }
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-antunna",
+              "naqis": "pronoun-madi-anta-antunna"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antuma-antunna",
+              "naqis": "pronoun-madi-antuma-antunna"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antum-antunna",
+              "naqis": "pronoun-madi-antum-antunna"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anti-antunna",
+              "naqis": "pronoun-madi-anti-antunna"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antunna-ana",
+              "naqis": "pronoun-madi-antunna-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antunna-nahnu",
+              "naqis": "pronoun-madi-antunna-nahnu"
+            }
+          }
+        },
+        "1s": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-ana",
+                  "II": "pronoun-madi-huwa-ana",
+                  "III": "pronoun-madi-huwa-ana",
+                  "IV": "pronoun-madi-huwa-ana-form-iv",
+                  "V": "pronoun-madi-huwa-ana",
+                  "VI": "pronoun-madi-huwa-ana",
+                  "VII": "pronoun-madi-huwa-ana",
+                  "VIII": "pronoun-madi-huwa-ana",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-ana"
+                }
+              },
+              "naqis": {
+                "splitBy": "form",
+                "boxes": {
+                  "I": "pronoun-madi-huwa-ana-naqis",
+                  "II": "pronoun-madi-huwa-ana-naqis",
+                  "III": "pronoun-madi-huwa-ana-naqis",
+                  "IV": "pronoun-madi-huwa-ana-naqis-form-iv",
+                  "V": "pronoun-madi-huwa-ana-naqis",
+                  "VI": "pronoun-madi-huwa-ana-naqis",
+                  "VII": "pronoun-madi-huwa-ana-naqis",
+                  "VIII": "pronoun-madi-huwa-ana-naqis",
+                  "IX": {
+                    "noTip": "noWords"
+                  },
+                  "X": "pronoun-madi-huwa-ana-naqis"
+                }
+              }
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-ana",
+              "naqis": "pronoun-madi-huma-ana-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-ana",
+              "naqis": "pronoun-madi-hum-ana"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-ana",
+              "naqis": "pronoun-madi-hiya-ana"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-ana",
+              "naqis": "pronoun-madi-huma-f-ana"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-ana",
+              "naqis": "pronoun-madi-hunna-ana"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-ana",
+              "naqis": "pronoun-madi-anta-ana"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antuma-ana",
+              "naqis": "pronoun-madi-antuma-ana"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antum-ana",
+              "naqis": "pronoun-madi-antum-ana"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anti-ana",
+              "naqis": "pronoun-madi-anti-ana"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antunna-ana",
+              "naqis": "pronoun-madi-antunna-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-ana-nahnu",
+              "naqis": "pronoun-madi-ana-nahnu"
+            }
+          }
+        },
+        "1p": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huwa-nahnu",
+              "naqis": "pronoun-madi-huwa-nahnu-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-nahnu",
+              "naqis": "pronoun-madi-huma-nahnu-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hum-nahnu",
+              "naqis": "pronoun-madi-hum-nahnu"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hiya-nahnu",
+              "naqis": "pronoun-madi-hiya-nahnu"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-huma-f-nahnu",
+              "naqis": "pronoun-madi-huma-f-nahnu"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-hunna-nahnu",
+              "naqis": "pronoun-madi-hunna-nahnu"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anta-nahnu",
+              "naqis": "pronoun-madi-anta-nahnu"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antuma-nahnu",
+              "naqis": "pronoun-madi-antuma-nahnu"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antum-nahnu",
+              "naqis": "pronoun-madi-antum-nahnu"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-anti-nahnu",
+              "naqis": "pronoun-madi-anti-nahnu"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-antunna-nahnu",
+              "naqis": "pronoun-madi-antunna-nahnu"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-madi-ana-nahnu",
+              "naqis": "pronoun-madi-ana-nahnu"
+            }
+          }
+        }
+      },
+      "noSinglePick": {
+        "3ms": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-huwa",
+            "naqis": "doer-madi-huwa-defective"
+          }
+        },
+        "3md": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-huma",
+            "naqis": "doer-madi-huma-defective"
+          }
+        },
+        "3mp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-hum",
+            "naqis": "doer-madi-hum"
+          }
+        },
+        "3fs": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-hiya",
+            "naqis": "doer-madi-hiya"
+          }
+        },
+        "3fd": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-huma-feminine",
+            "naqis": "doer-madi-huma-feminine"
+          }
+        },
+        "3fp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-hunna",
+            "naqis": "doer-madi-hunna"
+          }
+        },
+        "2ms": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-anta",
+            "naqis": "doer-madi-anta"
+          }
+        },
+        "2md+2fd": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-antuma",
+            "naqis": "doer-madi-antuma"
+          }
+        },
+        "2mp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-antum",
+            "naqis": "doer-madi-antum"
+          }
+        },
+        "2fs": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-anti",
+            "naqis": "doer-madi-anti"
+          }
+        },
+        "2fp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-antunna",
+            "naqis": "doer-madi-antunna"
+          }
+        },
+        "1s": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-ana",
+            "naqis": "doer-madi-ana"
+          }
+        },
+        "1p": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-nahnu",
+            "naqis": "doer-madi-nahnu"
+          }
+        }
+      }
+    },
+    {
+      "tense": "mudari",
+      "lines": [
+        "3ms",
+        "3md",
+        "3mp",
+        "3fs+2ms",
+        "3fd+2md+2fd",
+        "3fp",
+        "2mp",
+        "2fs",
+        "2fp",
+        "1s",
+        "1p"
+      ],
+      "cells": {
+        "3ms": {
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-huma",
+              "naqis": "pronoun-mudari-huwa-huma-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-hum",
+              "naqis": "pronoun-mudari-huwa-hum-naqis"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-hiya-anta",
+              "naqis": "pronoun-mudari-huwa-hiya-anta"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-huma-f-antuma",
+              "naqis": "pronoun-mudari-huwa-huma-f-antuma-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-hunna",
+              "naqis": "pronoun-mudari-huwa-hunna-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-antum",
+              "naqis": "pronoun-mudari-huwa-antum-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-anti",
+              "naqis": "pronoun-mudari-huwa-anti-naqis"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-antunna",
+              "naqis": "pronoun-mudari-huwa-antunna-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-huwa-ana",
+                  "mahmuz": "pronoun-mudari-huwa-ana-hamza",
+                  "mudaaf": "pronoun-mudari-huwa-ana",
+                  "mithal_waw": "pronoun-mudari-huwa-ana",
+                  "mithal_ya": "pronoun-mudari-huwa-ana",
+                  "ajwaf_waw": "pronoun-mudari-huwa-ana",
+                  "ajwaf_ya": "pronoun-mudari-huwa-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-huwa-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-nahnu",
+              "naqis": "pronoun-mudari-huwa-nahnu"
+            }
+          }
+        },
+        "3md": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-huma",
+              "naqis": "pronoun-mudari-huwa-huma-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-hum",
+              "naqis": "pronoun-mudari-huma-hum-naqis"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-hiya-anta",
+              "naqis": "pronoun-mudari-huma-hiya-anta-naqis"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-huma-f-antuma",
+              "naqis": "pronoun-mudari-huma-huma-f-antuma-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-hunna",
+              "naqis": "pronoun-mudari-huma-hunna-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-antum",
+              "naqis": "pronoun-mudari-huma-antum-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-anti",
+              "naqis": "pronoun-mudari-huma-anti-naqis"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-antunna",
+              "naqis": "pronoun-mudari-huma-antunna-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-huma-ana",
+                  "mahmuz": "pronoun-mudari-huma-ana-hamza",
+                  "mudaaf": "pronoun-mudari-huma-ana",
+                  "mithal_waw": "pronoun-mudari-huma-ana",
+                  "mithal_ya": "pronoun-mudari-huma-ana",
+                  "ajwaf_waw": "pronoun-mudari-huma-ana",
+                  "ajwaf_ya": "pronoun-mudari-huma-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-huma-ana-naqis"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-nahnu",
+              "naqis": "pronoun-mudari-huma-nahnu-naqis"
+            }
+          }
+        },
+        "3mp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-hum",
+              "naqis": "pronoun-mudari-huwa-hum-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-hum",
+              "naqis": "pronoun-mudari-huma-hum-naqis"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-hiya-anta",
+              "naqis": "pronoun-mudari-hum-hiya-anta-naqis"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-huma-f-antuma",
+              "naqis": "pronoun-mudari-hum-huma-f-antuma-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-hunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "pronoun-mudari-hum-hunna-naqis-waw",
+                  "naqis_ya": "pronoun-mudari-hum-hunna-naqis"
+                }
+              }
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-antum",
+              "naqis": "pronoun-mudari-hum-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-anti",
+              "naqis": "pronoun-mudari-hum-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-antunna",
+              "naqis": "pronoun-mudari-hum-antunna-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-hum-ana",
+                  "mahmuz": "pronoun-mudari-hum-ana-hamza",
+                  "mudaaf": "pronoun-mudari-hum-ana",
+                  "mithal_waw": "pronoun-mudari-hum-ana",
+                  "mithal_ya": "pronoun-mudari-hum-ana",
+                  "ajwaf_waw": "pronoun-mudari-hum-ana",
+                  "ajwaf_ya": "pronoun-mudari-hum-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-hum-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-nahnu",
+              "naqis": "pronoun-mudari-hum-nahnu"
+            }
+          }
+        },
+        "3fs+2ms": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-hiya-anta",
+              "naqis": "pronoun-mudari-huwa-hiya-anta"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-hiya-anta",
+              "naqis": "pronoun-mudari-huma-hiya-anta-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-hiya-anta",
+              "naqis": "pronoun-mudari-hum-hiya-anta-naqis"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-huma-f-antuma",
+              "naqis": "pronoun-mudari-hiya-anta-huma-f-antuma-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-hunna",
+              "naqis": "pronoun-mudari-hiya-anta-hunna-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-antum",
+              "naqis": "pronoun-mudari-hiya-anta-antum-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-anti",
+              "naqis": "pronoun-mudari-hiya-anta-anti-naqis"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-antunna",
+              "naqis": "pronoun-mudari-hiya-anta-antunna-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-hiya-anta-ana",
+                  "mahmuz": "pronoun-mudari-hiya-anta-ana-hamza",
+                  "mudaaf": "pronoun-mudari-hiya-anta-ana",
+                  "mithal_waw": "pronoun-mudari-hiya-anta-ana",
+                  "mithal_ya": "pronoun-mudari-hiya-anta-ana",
+                  "ajwaf_waw": "pronoun-mudari-hiya-anta-ana",
+                  "ajwaf_ya": "pronoun-mudari-hiya-anta-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-hiya-anta-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-nahnu",
+              "naqis": "pronoun-mudari-hiya-anta-nahnu"
+            }
+          }
+        },
+        "3fd+2md+2fd": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-huma-f-antuma",
+              "naqis": "pronoun-mudari-huwa-huma-f-antuma-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-huma-f-antuma",
+              "naqis": "pronoun-mudari-huma-huma-f-antuma-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-huma-f-antuma",
+              "naqis": "pronoun-mudari-hum-huma-f-antuma-naqis"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-huma-f-antuma",
+              "naqis": "pronoun-mudari-hiya-anta-huma-f-antuma-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-f-antuma-hunna",
+              "naqis": "pronoun-mudari-huma-f-antuma-hunna-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-f-antuma-antum",
+              "naqis": "pronoun-mudari-huma-f-antuma-antum-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-f-antuma-anti",
+              "naqis": "pronoun-mudari-huma-f-antuma-anti-naqis"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-f-antuma-antunna",
+              "naqis": "pronoun-mudari-huma-f-antuma-antunna-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-huma-f-antuma-ana",
+                  "mahmuz": "pronoun-mudari-huma-f-antuma-ana-hamza",
+                  "mudaaf": "pronoun-mudari-huma-f-antuma-ana",
+                  "mithal_waw": "pronoun-mudari-huma-f-antuma-ana",
+                  "mithal_ya": "pronoun-mudari-huma-f-antuma-ana",
+                  "ajwaf_waw": "pronoun-mudari-huma-f-antuma-ana",
+                  "ajwaf_ya": "pronoun-mudari-huma-f-antuma-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-huma-f-antuma-ana-naqis"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-f-antuma-nahnu",
+              "naqis": "pronoun-mudari-huma-f-antuma-nahnu-naqis"
+            }
+          }
+        },
+        "3fp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-hunna",
+              "naqis": "pronoun-mudari-huwa-hunna-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-hunna",
+              "naqis": "pronoun-mudari-huma-hunna-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-hunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "pronoun-mudari-hum-hunna-naqis-waw",
+                  "naqis_ya": "pronoun-mudari-hum-hunna-naqis"
+                }
+              }
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-hunna",
+              "naqis": "pronoun-mudari-hiya-anta-hunna-naqis"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-f-antuma-hunna",
+              "naqis": "pronoun-mudari-huma-f-antuma-hunna-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hunna-antum",
+              "naqis": "pronoun-mudari-hunna-antum-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hunna-anti",
+              "naqis": "pronoun-mudari-hunna-anti-naqis"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hunna-antunna",
+              "naqis": "pronoun-mudari-hunna-antunna-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-hunna-ana",
+                  "mahmuz": "pronoun-mudari-hunna-ana-hamza",
+                  "mudaaf": "pronoun-mudari-hunna-ana",
+                  "mithal_waw": "pronoun-mudari-hunna-ana",
+                  "mithal_ya": "pronoun-mudari-hunna-ana",
+                  "ajwaf_waw": "pronoun-mudari-hunna-ana",
+                  "ajwaf_ya": "pronoun-mudari-hunna-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-hunna-ana-naqis"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hunna-nahnu",
+              "naqis": "pronoun-mudari-hunna-nahnu-naqis"
+            }
+          }
+        },
+        "2mp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-antum",
+              "naqis": "pronoun-mudari-huwa-antum-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-antum",
+              "naqis": "pronoun-mudari-huma-antum-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-antum",
+              "naqis": "pronoun-mudari-hum-antum"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-antum",
+              "naqis": "pronoun-mudari-hiya-anta-antum-naqis"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-f-antuma-antum",
+              "naqis": "pronoun-mudari-huma-f-antuma-antum-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hunna-antum",
+              "naqis": "pronoun-mudari-hunna-antum-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-antum-anti",
+              "naqis": "pronoun-mudari-antum-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-antum-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "pronoun-mudari-antum-antunna-naqis-waw",
+                  "naqis_ya": "pronoun-mudari-antum-antunna-naqis"
+                }
+              }
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-antum-ana",
+                  "mahmuz": "pronoun-mudari-antum-ana-hamza",
+                  "mudaaf": "pronoun-mudari-antum-ana",
+                  "mithal_waw": "pronoun-mudari-antum-ana",
+                  "mithal_ya": "pronoun-mudari-antum-ana",
+                  "ajwaf_waw": "pronoun-mudari-antum-ana",
+                  "ajwaf_ya": "pronoun-mudari-antum-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-antum-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-antum-nahnu",
+              "naqis": "pronoun-mudari-antum-nahnu"
+            }
+          }
+        },
+        "2fs": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-anti",
+              "naqis": "pronoun-mudari-huwa-anti-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-anti",
+              "naqis": "pronoun-mudari-huma-anti-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-anti",
+              "naqis": "pronoun-mudari-hum-anti"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-anti",
+              "naqis": "pronoun-mudari-hiya-anta-anti-naqis"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-f-antuma-anti",
+              "naqis": "pronoun-mudari-huma-f-antuma-anti-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hunna-anti",
+              "naqis": "pronoun-mudari-hunna-anti-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-antum-anti",
+              "naqis": "pronoun-mudari-antum-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-anti-antunna",
+              "naqis": "pronoun-mudari-anti-antunna-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-anti-ana",
+                  "mahmuz": "pronoun-mudari-anti-ana-hamza",
+                  "mudaaf": "pronoun-mudari-anti-ana",
+                  "mithal_waw": "pronoun-mudari-anti-ana",
+                  "mithal_ya": "pronoun-mudari-anti-ana",
+                  "ajwaf_waw": "pronoun-mudari-anti-ana",
+                  "ajwaf_ya": "pronoun-mudari-anti-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-anti-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-anti-nahnu",
+              "naqis": "pronoun-mudari-anti-nahnu"
+            }
+          }
+        },
+        "2fp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-antunna",
+              "naqis": "pronoun-mudari-huwa-antunna-naqis"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-antunna",
+              "naqis": "pronoun-mudari-huma-antunna-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-antunna",
+              "naqis": "pronoun-mudari-hum-antunna-naqis"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-antunna",
+              "naqis": "pronoun-mudari-hiya-anta-antunna-naqis"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-f-antuma-antunna",
+              "naqis": "pronoun-mudari-huma-f-antuma-antunna-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hunna-antunna",
+              "naqis": "pronoun-mudari-hunna-antunna-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-antum-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "pronoun-mudari-antum-antunna-naqis-waw",
+                  "naqis_ya": "pronoun-mudari-antum-antunna-naqis"
+                }
+              }
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-anti-antunna",
+              "naqis": "pronoun-mudari-anti-antunna-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-antunna-ana",
+                  "mahmuz": "pronoun-mudari-antunna-ana-hamza",
+                  "mudaaf": "pronoun-mudari-antunna-ana",
+                  "mithal_waw": "pronoun-mudari-antunna-ana",
+                  "mithal_ya": "pronoun-mudari-antunna-ana",
+                  "ajwaf_waw": "pronoun-mudari-antunna-ana",
+                  "ajwaf_ya": "pronoun-mudari-antunna-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-antunna-ana-naqis"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-antunna-nahnu",
+              "naqis": "pronoun-mudari-antunna-nahnu-naqis"
+            }
+          }
+        },
+        "1s": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-huwa-ana",
+                  "mahmuz": "pronoun-mudari-huwa-ana-hamza",
+                  "mudaaf": "pronoun-mudari-huwa-ana",
+                  "mithal_waw": "pronoun-mudari-huwa-ana",
+                  "mithal_ya": "pronoun-mudari-huwa-ana",
+                  "ajwaf_waw": "pronoun-mudari-huwa-ana",
+                  "ajwaf_ya": "pronoun-mudari-huwa-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-huwa-ana"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-huma-ana",
+                  "mahmuz": "pronoun-mudari-huma-ana-hamza",
+                  "mudaaf": "pronoun-mudari-huma-ana",
+                  "mithal_waw": "pronoun-mudari-huma-ana",
+                  "mithal_ya": "pronoun-mudari-huma-ana",
+                  "ajwaf_waw": "pronoun-mudari-huma-ana",
+                  "ajwaf_ya": "pronoun-mudari-huma-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-huma-ana-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-hum-ana",
+                  "mahmuz": "pronoun-mudari-hum-ana-hamza",
+                  "mudaaf": "pronoun-mudari-hum-ana",
+                  "mithal_waw": "pronoun-mudari-hum-ana",
+                  "mithal_ya": "pronoun-mudari-hum-ana",
+                  "ajwaf_waw": "pronoun-mudari-hum-ana",
+                  "ajwaf_ya": "pronoun-mudari-hum-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-hum-ana"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-hiya-anta-ana",
+                  "mahmuz": "pronoun-mudari-hiya-anta-ana-hamza",
+                  "mudaaf": "pronoun-mudari-hiya-anta-ana",
+                  "mithal_waw": "pronoun-mudari-hiya-anta-ana",
+                  "mithal_ya": "pronoun-mudari-hiya-anta-ana",
+                  "ajwaf_waw": "pronoun-mudari-hiya-anta-ana",
+                  "ajwaf_ya": "pronoun-mudari-hiya-anta-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-hiya-anta-ana"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-huma-f-antuma-ana",
+                  "mahmuz": "pronoun-mudari-huma-f-antuma-ana-hamza",
+                  "mudaaf": "pronoun-mudari-huma-f-antuma-ana",
+                  "mithal_waw": "pronoun-mudari-huma-f-antuma-ana",
+                  "mithal_ya": "pronoun-mudari-huma-f-antuma-ana",
+                  "ajwaf_waw": "pronoun-mudari-huma-f-antuma-ana",
+                  "ajwaf_ya": "pronoun-mudari-huma-f-antuma-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-huma-f-antuma-ana-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-hunna-ana",
+                  "mahmuz": "pronoun-mudari-hunna-ana-hamza",
+                  "mudaaf": "pronoun-mudari-hunna-ana",
+                  "mithal_waw": "pronoun-mudari-hunna-ana",
+                  "mithal_ya": "pronoun-mudari-hunna-ana",
+                  "ajwaf_waw": "pronoun-mudari-hunna-ana",
+                  "ajwaf_ya": "pronoun-mudari-hunna-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-hunna-ana-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-antum-ana",
+                  "mahmuz": "pronoun-mudari-antum-ana-hamza",
+                  "mudaaf": "pronoun-mudari-antum-ana",
+                  "mithal_waw": "pronoun-mudari-antum-ana",
+                  "mithal_ya": "pronoun-mudari-antum-ana",
+                  "ajwaf_waw": "pronoun-mudari-antum-ana",
+                  "ajwaf_ya": "pronoun-mudari-antum-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-antum-ana"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-anti-ana",
+                  "mahmuz": "pronoun-mudari-anti-ana-hamza",
+                  "mudaaf": "pronoun-mudari-anti-ana",
+                  "mithal_waw": "pronoun-mudari-anti-ana",
+                  "mithal_ya": "pronoun-mudari-anti-ana",
+                  "ajwaf_waw": "pronoun-mudari-anti-ana",
+                  "ajwaf_ya": "pronoun-mudari-anti-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-anti-ana"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-antunna-ana",
+                  "mahmuz": "pronoun-mudari-antunna-ana-hamza",
+                  "mudaaf": "pronoun-mudari-antunna-ana",
+                  "mithal_waw": "pronoun-mudari-antunna-ana",
+                  "mithal_ya": "pronoun-mudari-antunna-ana",
+                  "ajwaf_waw": "pronoun-mudari-antunna-ana",
+                  "ajwaf_ya": "pronoun-mudari-antunna-ana"
+                }
+              },
+              "naqis": "pronoun-mudari-antunna-ana-naqis"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-ana-nahnu",
+                  "mahmuz": "pronoun-mudari-ana-nahnu-hamza",
+                  "mudaaf": "pronoun-mudari-ana-nahnu",
+                  "mithal_waw": "pronoun-mudari-ana-nahnu",
+                  "mithal_ya": "pronoun-mudari-ana-nahnu",
+                  "ajwaf_waw": "pronoun-mudari-ana-nahnu",
+                  "ajwaf_ya": "pronoun-mudari-ana-nahnu"
+                }
+              },
+              "naqis": "pronoun-mudari-ana-nahnu"
+            }
+          }
+        },
+        "1p": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huwa-nahnu",
+              "naqis": "pronoun-mudari-huwa-nahnu"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-nahnu",
+              "naqis": "pronoun-mudari-huma-nahnu-naqis"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hum-nahnu",
+              "naqis": "pronoun-mudari-hum-nahnu"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hiya-anta-nahnu",
+              "naqis": "pronoun-mudari-hiya-anta-nahnu"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-huma-f-antuma-nahnu",
+              "naqis": "pronoun-mudari-huma-f-antuma-nahnu-naqis"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-hunna-nahnu",
+              "naqis": "pronoun-mudari-hunna-nahnu-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-antum-nahnu",
+              "naqis": "pronoun-mudari-antum-nahnu"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-anti-nahnu",
+              "naqis": "pronoun-mudari-anti-nahnu"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-mudari-antunna-nahnu",
+              "naqis": "pronoun-mudari-antunna-nahnu-naqis"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "pronoun-mudari-ana-nahnu",
+                  "mahmuz": "pronoun-mudari-ana-nahnu-hamza",
+                  "mudaaf": "pronoun-mudari-ana-nahnu",
+                  "mithal_waw": "pronoun-mudari-ana-nahnu",
+                  "mithal_ya": "pronoun-mudari-ana-nahnu",
+                  "ajwaf_waw": "pronoun-mudari-ana-nahnu",
+                  "ajwaf_ya": "pronoun-mudari-ana-nahnu"
+                }
+              },
+              "naqis": "pronoun-mudari-ana-nahnu"
+            }
+          }
+        }
+      },
+      "noSinglePick": {
+        "3ms": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-huwa",
+            "naqis": "doer-mudari-huwa-defective"
+          }
+        },
+        "3md": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-huma",
+            "naqis": "doer-mudari-huma-defective"
+          }
+        },
+        "3mp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-hum",
+            "naqis": "doer-mudari-hum"
+          }
+        },
+        "3fs+2ms": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-hiya-or-anta",
+            "naqis": "doer-mudari-hiya-or-anta-defective"
+          }
+        },
+        "3fd+2md+2fd": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-huma-feminine-or-antuma",
+            "naqis": "doer-mudari-huma-feminine-or-antuma-defective"
+          }
+        },
+        "3fp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-hunna",
+            "naqis": "doer-mudari-hunna-defective"
+          }
+        },
+        "2mp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-antum",
+            "naqis": "doer-mudari-antum"
+          }
+        },
+        "2fs": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-anti",
+            "naqis": {
+              "splitBy": "verbType",
+              "boxes": {
+                "naqis_waw": "doer-mudari-anti",
+                "naqis_ya": "doer-mudari-anti-defective-yai"
+              }
+            }
+          }
+        },
+        "2fp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-antunna",
+            "naqis": {
+              "splitBy": "verbType",
+              "boxes": {
+                "naqis_waw": "doer-mudari-antunna-defective",
+                "naqis_ya": "doer-mudari-antunna-defective-yai"
+              }
+            }
+          }
+        },
+        "1s": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": {
+              "splitBy": "verbType",
+              "boxes": {
+                "salim": "doer-mudari-ana",
+                "mahmuz": "doer-mudari-ana-hamzated",
+                "mudaaf": "doer-mudari-ana",
+                "mithal_waw": "doer-mudari-ana",
+                "mithal_ya": "doer-mudari-ana",
+                "ajwaf_waw": "doer-mudari-ana",
+                "ajwaf_ya": "doer-mudari-ana"
+              }
+            },
+            "naqis": "doer-mudari-ana"
+          }
+        },
+        "1p": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-nahnu",
+            "naqis": "doer-mudari-nahnu"
+          }
+        }
+      }
+    },
+    {
+      "tense": "amr",
+      "lines": [
+        "2ms",
+        "2md+2fd",
+        "2mp",
+        "2fs",
+        "2fp"
+      ],
+      "cells": {
+        "2ms": {
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-anta-antuma",
+              "naqis": "pronoun-amr-anta-antuma-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-anta-antum",
+              "naqis": "pronoun-amr-anta-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-anta-anti",
+              "naqis": "pronoun-amr-anta-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-anta-antunna",
+              "naqis": "pronoun-amr-anta-antunna-naqis"
+            }
+          }
+        },
+        "2md+2fd": {
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-anta-antuma",
+              "naqis": "pronoun-amr-anta-antuma-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-antuma-antum",
+              "naqis": "pronoun-amr-antuma-antum-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-antuma-anti",
+              "naqis": "pronoun-amr-antuma-anti-naqis"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-antuma-antunna",
+              "naqis": "pronoun-amr-antuma-antunna-naqis"
+            }
+          }
+        },
+        "2mp": {
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-anta-antum",
+              "naqis": "pronoun-amr-anta-antum"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-antuma-antum",
+              "naqis": "pronoun-amr-antuma-antum-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-antum-anti",
+              "naqis": "pronoun-amr-antum-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-antum-antunna",
+              "naqis": "pronoun-amr-antum-antunna-naqis"
+            }
+          }
+        },
+        "2fs": {
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-anta-anti",
+              "naqis": "pronoun-amr-anta-anti"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-antuma-anti",
+              "naqis": "pronoun-amr-antuma-anti-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-antum-anti",
+              "naqis": "pronoun-amr-antum-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-anti-antunna",
+              "naqis": "pronoun-amr-anti-antunna-naqis"
+            }
+          }
+        },
+        "2fp": {
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-anta-antunna",
+              "naqis": "pronoun-amr-anta-antunna-naqis"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-antuma-antunna",
+              "naqis": "pronoun-amr-antuma-antunna-naqis"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-antum-antunna",
+              "naqis": "pronoun-amr-antum-antunna-naqis"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "pronoun-amr-anti-antunna",
+              "naqis": "pronoun-amr-anti-antunna-naqis"
+            }
+          }
+        }
+      },
+      "noSinglePick": {
+        "2ms": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-amr-anta",
+            "naqis": "doer-amr-anta"
+          }
+        },
+        "2md+2fd": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-amr-antuma",
+            "naqis": "doer-amr-antuma-defective"
+          }
+        },
+        "2mp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-amr-antum",
+            "naqis": "doer-amr-antum"
+          }
+        },
+        "2fs": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-amr-anti",
+            "naqis": "doer-amr-anti"
+          }
+        },
+        "2fp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-amr-antunna",
+            "naqis": "doer-amr-antunna-defective"
+          }
+        }
+      }
+    }
+  ]
+}

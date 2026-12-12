@@ -12,6 +12,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["web-prototype/serve.mjs", "4174", "../design"],
       "port": 4174
+    },
+    {
+      "name": "tip-editor",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["ios/Packages/SarfTips/Editor/serve.mjs"],
+      "port": 4175
     }
   ]
 }

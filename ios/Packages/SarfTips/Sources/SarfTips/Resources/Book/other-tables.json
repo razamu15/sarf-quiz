@@ -1,0 +1,5135 @@
+{
+  "tables": [
+    {
+      "id": "pronounTwoTenses",
+      "row": "pronoun",
+      "when": "The word is also a word in another tense, so the row takes both readings.",
+      "cell": "doer-two-tenses"
+    },
+    {
+      "id": "pronounWrittenTheSame",
+      "row": "pronoun",
+      "when": "Several pronouns are written the same and one was left out, or several wrong ones were picked.",
+      "bySharedSpelling": {
+        "salim": {
+          "2md+2fd": "doer-same-antuma",
+          "3fd+2md+2fd": "doer-same-huma-antuma",
+          "3fs+2ms": "doer-same-hiya-anta"
+        },
+        "mahmuz": {
+          "2md+2fd": "doer-same-antuma",
+          "3fd+2md+2fd": "doer-same-huma-antuma",
+          "3fs+2ms": "doer-same-hiya-anta"
+        },
+        "mudaaf": {
+          "2md+2fd": "doer-same-antuma",
+          "3fd+2md+2fd": "doer-same-huma-antuma",
+          "3fs+2ms": "doer-same-hiya-anta"
+        },
+        "mithal_waw": {
+          "2md+2fd": "doer-same-antuma",
+          "3fd+2md+2fd": "doer-same-huma-antuma",
+          "3fs+2ms": "doer-same-hiya-anta"
+        },
+        "mithal_ya": {
+          "2md+2fd": "doer-same-antuma",
+          "3fd+2md+2fd": "doer-same-huma-antuma",
+          "3fs+2ms": "doer-same-hiya-anta"
+        },
+        "ajwaf_waw": {
+          "2md+2fd": "doer-same-antuma",
+          "3fd+2md+2fd": "doer-same-huma-antuma",
+          "3fs+2ms": "doer-same-hiya-anta"
+        },
+        "ajwaf_ya": {
+          "2md+2fd": "doer-same-antuma",
+          "3fd+2md+2fd": "doer-same-huma-antuma",
+          "3fs+2ms": "doer-same-hiya-anta"
+        },
+        "naqis_waw": {
+          "2fs+2fp": "doer-same-anti-antunna",
+          "2md+2fd": "doer-same-antuma",
+          "2mp+2fp": "doer-same-antum-antunna",
+          "3fd+2md+2fd": "doer-same-huma-antuma",
+          "3fs+2ms": "doer-same-hiya-anta",
+          "3fs+2ms+2fs": "irab-marfu-and-dropped-nun-alike",
+          "3mp+3fp": "doer-same-hum-hunna"
+        },
+        "naqis_ya": {
+          "2fs+2fp": "doer-same-anti-antunna-yai",
+          "2md+2fd": "doer-same-antuma",
+          "3fd+2md+2fd": "doer-same-huma-antuma",
+          "3fs+2ms": "doer-same-hiya-anta",
+          "3fs+2ms+2fs": "irab-marfu-and-dropped-nun-alike"
+        },
+        "lafif_mafruq": {},
+        "lafif_maqrun": {}
+      }
+    },
+    {
+      "id": "formIAndIVWrittenTheSame",
+      "row": "form",
+      "when": "The word is Form I and Form IV alike, and another form was picked.",
+      "cell": "form-i-or-iv-in-mudari"
+    },
+    {
+      "id": "formIIIAndIVWrittenTheSame",
+      "row": "form",
+      "when": "The word is Form III and Form IV alike, as آخَذَ is, and another form was picked.",
+      "cell": "form-iii-or-iv-hamza-first"
+    },
+    {
+      "id": "voiceTwoTenses",
+      "row": "voice",
+      "when": "The word is also a word in another tense, so the row takes both readings.",
+      "cell": "voice-two-tenses"
+    },
+    {
+      "id": "voiceWrittenTheSame",
+      "row": "voice",
+      "when": "The word is the same in both voices.",
+      "cell": "voice-written-the-same"
+    },
+    {
+      "id": "voiceOfAnAmr",
+      "row": "voice",
+      "when": "Majhūl was picked for a command.",
+      "cell": {
+        "noTip": "notWritten"
+      }
+    },
+    {
+      "id": "tenseMadiAndAmrAlike",
+      "row": "tense",
+      "when": "The word is a past and a command alike, and present was picked.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": "tense-madi-and-amr-alike",
+          "II": "tense-madi-and-amr-alike",
+          "III": "tense-madi-and-amr-alike",
+          "IV": "tense-madi-and-amr-alike",
+          "V": "tense-madi-and-amr-alike-form-v-or-vi",
+          "VI": "tense-madi-and-amr-alike-form-v-or-vi",
+          "VII": "tense-madi-and-amr-alike",
+          "VIII": "tense-madi-and-amr-alike",
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": "tense-madi-and-amr-alike"
+        }
+      }
+    },
+    {
+      "id": "tenseMadiAndMudariAlike",
+      "row": "tense",
+      "when": "The word is a past and a present alike, and command was picked.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "noTip": "noWords"
+          },
+          "II": {
+            "noTip": "noWords"
+          },
+          "III": {
+            "noTip": "noWords"
+          },
+          "IV": "tense-madi-and-mudari-alike",
+          "V": {
+            "noTip": "noWords"
+          },
+          "VI": {
+            "noTip": "noWords"
+          },
+          "VII": {
+            "noTip": "noWords"
+          },
+          "VIII": {
+            "noTip": "noWords"
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
+      "id": "irabTwoTenses",
+      "row": "irab",
+      "when": "The word is also a word in another tense, so the row takes both readings.",
+      "cell": "irab-two-tenses"
+    },
+    {
+      "id": "irabMarfuAndMabniAlike",
+      "row": "irab",
+      "when": "The word is marfūʿ for one pronoun and mabnī for another.",
+      "cell": "irab-marfu-and-mabni-alike"
+    },
+    {
+      "id": "irabMarfuAndDroppedNunAlike",
+      "row": "irab",
+      "when": "The word is marfūʿ for one pronoun and has dropped its nūn for another.",
+      "cell": "irab-marfu-and-dropped-nun-alike"
+    },
+    {
+      "id": "irabPastAndCommandMabni",
+      "row": "irab",
+      "when": "A past or a command was said to be marfūʿ, manṣūb or majzūm.",
+      "cell": "irab-past-and-command-mabni"
+    },
+    {
+      "id": "irabSeveralRight",
+      "row": "irab",
+      "when": "Several states are right on one ending, and one was left out.",
+      "cell": {
+        "splitBy": "pronoun",
+        "boxes": {
+          "3ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": "irab-doubled-jazm",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": "irab-naqis-alif",
+              "naqis_ya": "irab-naqis-alif",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "irab-nun-dropped-in-both",
+              "mahmuz": "irab-nun-dropped-in-both",
+              "mudaaf": "irab-nun-dropped-in-both",
+              "mithal_waw": "irab-nun-dropped-in-both",
+              "mithal_ya": "irab-nun-dropped-in-both",
+              "ajwaf_waw": "irab-nun-dropped-in-both",
+              "ajwaf_ya": "irab-nun-dropped-in-both",
+              "naqis_waw": "irab-nun-dropped-in-both",
+              "naqis_ya": "irab-nun-dropped-in-both",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "irab-nun-dropped-in-both",
+              "mahmuz": "irab-nun-dropped-in-both",
+              "mudaaf": "irab-nun-dropped-in-both",
+              "mithal_waw": "irab-nun-dropped-in-both",
+              "mithal_ya": "irab-nun-dropped-in-both",
+              "ajwaf_waw": "irab-nun-dropped-in-both",
+              "ajwaf_ya": "irab-nun-dropped-in-both",
+              "naqis_waw": "irab-nun-dropped-in-both",
+              "naqis_ya": "irab-nun-dropped-in-both",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": "irab-doubled-jazm",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": "irab-naqis-alif",
+              "naqis_ya": "irab-naqis-alif",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "irab-nun-dropped-in-both",
+              "mahmuz": "irab-nun-dropped-in-both",
+              "mudaaf": "irab-nun-dropped-in-both",
+              "mithal_waw": "irab-nun-dropped-in-both",
+              "mithal_ya": "irab-nun-dropped-in-both",
+              "ajwaf_waw": "irab-nun-dropped-in-both",
+              "ajwaf_ya": "irab-nun-dropped-in-both",
+              "naqis_waw": "irab-nun-dropped-in-both",
+              "naqis_ya": "irab-nun-dropped-in-both",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fp": {
+            "noTip": "noWords"
+          },
+          "2ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": "irab-doubled-jazm",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": "irab-naqis-alif",
+              "naqis_ya": "irab-naqis-alif",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "irab-nun-dropped-in-both",
+              "mahmuz": "irab-nun-dropped-in-both",
+              "mudaaf": "irab-nun-dropped-in-both",
+              "mithal_waw": "irab-nun-dropped-in-both",
+              "mithal_ya": "irab-nun-dropped-in-both",
+              "ajwaf_waw": "irab-nun-dropped-in-both",
+              "ajwaf_ya": "irab-nun-dropped-in-both",
+              "naqis_waw": "irab-nun-dropped-in-both",
+              "naqis_ya": "irab-nun-dropped-in-both",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "irab-nun-dropped-in-both",
+              "mahmuz": "irab-nun-dropped-in-both",
+              "mudaaf": "irab-nun-dropped-in-both",
+              "mithal_waw": "irab-nun-dropped-in-both",
+              "mithal_ya": "irab-nun-dropped-in-both",
+              "ajwaf_waw": "irab-nun-dropped-in-both",
+              "ajwaf_ya": "irab-nun-dropped-in-both",
+              "naqis_waw": "irab-nun-dropped-in-both",
+              "naqis_ya": "irab-nun-dropped-in-both",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "irab-nun-dropped-in-both",
+              "mahmuz": "irab-nun-dropped-in-both",
+              "mudaaf": "irab-nun-dropped-in-both",
+              "mithal_waw": "irab-nun-dropped-in-both",
+              "mithal_ya": "irab-nun-dropped-in-both",
+              "ajwaf_waw": "irab-nun-dropped-in-both",
+              "ajwaf_ya": "irab-nun-dropped-in-both",
+              "naqis_waw": "irab-nun-dropped-in-both",
+              "naqis_ya": "irab-nun-dropped-in-both",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "irab-nun-dropped-in-both",
+              "mahmuz": "irab-nun-dropped-in-both",
+              "mudaaf": "irab-nun-dropped-in-both",
+              "mithal_waw": "irab-nun-dropped-in-both",
+              "mithal_ya": "irab-nun-dropped-in-both",
+              "ajwaf_waw": "irab-nun-dropped-in-both",
+              "ajwaf_ya": "irab-nun-dropped-in-both",
+              "naqis_waw": "irab-nun-dropped-in-both",
+              "naqis_ya": "irab-nun-dropped-in-both",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fp": {
+            "noTip": "noWords"
+          },
+          "1s": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": "irab-doubled-jazm",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": "irab-naqis-alif",
+              "naqis_ya": "irab-naqis-alif",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "1p": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": "irab-doubled-jazm",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": "irab-naqis-alif",
+              "naqis_ya": "irab-naqis-alif",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "genderTwoTenses",
+      "row": "gender",
+      "when": "The word is also a word in another tense.",
+      "cell": "doer-two-tenses"
+    },
+    {
+      "id": "genderBothRight",
+      "row": "gender",
+      "when": "Both genders are right.",
+      "cell": {
+        "splitBy": "tense",
+        "boxes": {
+          "madi": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "noTip": "noWords"
+              },
+              "3md": {
+                "noTip": "noWords"
+              },
+              "3mp": {
+                "noTip": "noWords"
+              },
+              "3fs": {
+                "noTip": "noWords"
+              },
+              "3fd": {
+                "noTip": "noWords"
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "noTip": "noWords"
+              },
+              "2md": "gender-antuma-both",
+              "2mp": {
+                "noTip": "noWords"
+              },
+              "2fs": {
+                "noTip": "noWords"
+              },
+              "2fd": "gender-antuma-both",
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": "gender-first-person-both",
+              "1p": "gender-first-person-both"
+            }
+          },
+          "mudari": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "noTip": "noWords"
+              },
+              "3md": {
+                "noTip": "noWords"
+              },
+              "3mp": "doer-same-hum-hunna",
+              "3fs": "gender-hiya-anta-both",
+              "3fd": "gender-huma-antuma-both",
+              "3fp": "doer-same-hum-hunna",
+              "2ms": "gender-hiya-anta-both",
+              "2md": "gender-huma-antuma-both",
+              "2mp": "doer-same-antum-antunna",
+              "2fs": "irab-marfu-and-dropped-nun-alike",
+              "2fd": "gender-huma-antuma-both",
+              "2fp": "doer-same-antum-antunna",
+              "1s": "gender-first-person-both",
+              "1p": "gender-first-person-both"
+            }
+          },
+          "amr": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "noTip": "noWords"
+              },
+              "3md": {
+                "noTip": "noWords"
+              },
+              "3mp": {
+                "noTip": "noWords"
+              },
+              "3fs": {
+                "noTip": "noWords"
+              },
+              "3fd": {
+                "noTip": "noWords"
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "noTip": "noWords"
+              },
+              "2md": "gender-antuma-both",
+              "2mp": {
+                "noTip": "noWords"
+              },
+              "2fs": {
+                "noTip": "noWords"
+              },
+              "2fd": "gender-antuma-both",
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "noTip": "noWords"
+              },
+              "1p": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "genderItWas.feminine",
+      "row": "gender",
+      "when": "It was feminine.",
+      "cell": {
+        "splitBy": "tense",
+        "boxes": {
+          "madi": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "noTip": "noWords"
+              },
+              "3md": {
+                "noTip": "noWords"
+              },
+              "3mp": {
+                "noTip": "noWords"
+              },
+              "3fs": "gender-feminine-madi",
+              "3fd": "gender-feminine-madi",
+              "3fp": "gender-feminine-madi",
+              "2ms": {
+                "noTip": "noWords"
+              },
+              "2md": {
+                "noTip": "noWords"
+              },
+              "2mp": {
+                "noTip": "noWords"
+              },
+              "2fs": "gender-feminine-madi",
+              "2fd": {
+                "noTip": "noWords"
+              },
+              "2fp": "gender-feminine-madi",
+              "1s": {
+                "noTip": "noWords"
+              },
+              "1p": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "mudari": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "noTip": "noWords"
+              },
+              "3md": {
+                "noTip": "noWords"
+              },
+              "3mp": {
+                "noTip": "noWords"
+              },
+              "3fs": {
+                "noTip": "noWords"
+              },
+              "3fd": {
+                "noTip": "noWords"
+              },
+              "3fp": "gender-feminine-mudari",
+              "2ms": {
+                "noTip": "noWords"
+              },
+              "2md": {
+                "noTip": "noWords"
+              },
+              "2mp": {
+                "noTip": "noWords"
+              },
+              "2fs": "gender-feminine-mudari",
+              "2fd": {
+                "noTip": "noWords"
+              },
+              "2fp": "gender-feminine-mudari",
+              "1s": {
+                "noTip": "noWords"
+              },
+              "1p": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "amr": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "noTip": "noWords"
+              },
+              "3md": {
+                "noTip": "noWords"
+              },
+              "3mp": {
+                "noTip": "noWords"
+              },
+              "3fs": {
+                "noTip": "noWords"
+              },
+              "3fd": {
+                "noTip": "noWords"
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "noTip": "noWords"
+              },
+              "2md": {
+                "noTip": "noWords"
+              },
+              "2mp": {
+                "noTip": "noWords"
+              },
+              "2fs": "gender-feminine-amr",
+              "2fd": {
+                "noTip": "noWords"
+              },
+              "2fp": "gender-feminine-amr",
+              "1s": {
+                "noTip": "noWords"
+              },
+              "1p": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "genderItWas.masculine",
+      "row": "gender",
+      "when": "It was masculine.",
+      "cell": {
+        "splitBy": "tense",
+        "boxes": {
+          "madi": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": "gender-masculine-madi",
+              "3md": "gender-masculine-madi",
+              "3mp": "gender-masculine-madi",
+              "3fs": {
+                "noTip": "noWords"
+              },
+              "3fd": {
+                "noTip": "noWords"
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": "gender-masculine-madi",
+              "2md": {
+                "noTip": "noWords"
+              },
+              "2mp": "gender-masculine-madi",
+              "2fs": {
+                "noTip": "noWords"
+              },
+              "2fd": {
+                "noTip": "noWords"
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "noTip": "noWords"
+              },
+              "1p": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "mudari": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": "gender-prefix-ya-masculine",
+              "3md": "gender-prefix-ya-masculine",
+              "3mp": "gender-prefix-ya-masculine",
+              "3fs": {
+                "noTip": "noWords"
+              },
+              "3fd": {
+                "noTip": "noWords"
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "noTip": "noWords"
+              },
+              "2md": {
+                "noTip": "noWords"
+              },
+              "2mp": "gender-antum-masculine",
+              "2fs": {
+                "noTip": "noWords"
+              },
+              "2fd": {
+                "noTip": "noWords"
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "noTip": "noWords"
+              },
+              "1p": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "amr": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "noTip": "noWords"
+              },
+              "3md": {
+                "noTip": "noWords"
+              },
+              "3mp": {
+                "noTip": "noWords"
+              },
+              "3fs": {
+                "noTip": "noWords"
+              },
+              "3fd": {
+                "noTip": "noWords"
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": "gender-masculine-amr",
+              "2md": {
+                "noTip": "noWords"
+              },
+              "2mp": "gender-masculine-amr",
+              "2fs": {
+                "noTip": "noWords"
+              },
+              "2fd": {
+                "noTip": "noWords"
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "noTip": "noWords"
+              },
+              "1p": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "personTwoTenses",
+      "row": "person",
+      "when": "The word is also a word in another tense.",
+      "cell": "doer-two-tenses"
+    },
+    {
+      "id": "personItWas.first",
+      "row": "person",
+      "when": "It was first.",
+      "cell": {
+        "splitBy": "tense",
+        "boxes": {
+          "madi": "person-first-madi",
+          "mudari": "person-first-mudari",
+          "amr": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
+      "id": "personItWas.second",
+      "row": "person",
+      "when": "It was second.",
+      "cell": {
+        "splitBy": "tense",
+        "boxes": {
+          "madi": "person-second-madi",
+          "mudari": "person-second-mudari",
+          "amr": "person-second-amr"
+        }
+      }
+    },
+    {
+      "id": "personItWas.third",
+      "row": "person",
+      "when": "It was third.",
+      "cell": {
+        "splitBy": "tense",
+        "boxes": {
+          "madi": "person-third-madi",
+          "mudari": "person-third-mudari",
+          "amr": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
+      "id": "numberTwoTenses",
+      "row": "number",
+      "when": "The word is also a word in another tense.",
+      "cell": "doer-two-tenses"
+    },
+    {
+      "id": "numberSingularAndPluralAlike",
+      "row": "number",
+      "when": "The word is singular for one pronoun and plural for another.",
+      "cell": "number-anti-antunna-both"
+    },
+    {
+      "id": "numberItWas.dual",
+      "row": "number",
+      "when": "It was dual.",
+      "cell": {
+        "splitBy": "tense",
+        "boxes": {
+          "madi": "number-dual-madi",
+          "mudari": "number-dual-mudari",
+          "amr": "number-dual-amr"
+        }
+      }
+    },
+    {
+      "id": "numberItWas.plural",
+      "row": "number",
+      "when": "It was plural.",
+      "cell": {
+        "splitBy": "tense",
+        "boxes": {
+          "madi": "number-plural-madi",
+          "mudari": "number-plural-mudari",
+          "amr": "number-plural-amr"
+        }
+      }
+    },
+    {
+      "id": "numberItWas.singular",
+      "row": "number",
+      "when": "It was singular.",
+      "cell": {
+        "splitBy": "tense",
+        "boxes": {
+          "madi": "number-singular-madi",
+          "mudari": "number-singular-mudari",
+          "amr": "number-singular-amr"
+        }
+      }
+    },
+    {
+      "id": "formOfIsmFail",
+      "row": "derivedForm",
+      "when": "Another form was picked for an ism fāʿil.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-i-participle",
+              "mahmuz": "derived-form-i-participle",
+              "mudaaf": "derived-form-i-participle",
+              "mithal_waw": "derived-form-i-participle",
+              "mithal_ya": "derived-form-i-participle",
+              "ajwaf_waw": "derived-form-i-participle",
+              "ajwaf_ya": "derived-form-i-participle",
+              "naqis_waw": "derived-form-i-participle",
+              "naqis_ya": "derived-form-i-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-ii-participle",
+              "mahmuz": "derived-form-ii-participle",
+              "mudaaf": "derived-form-ii-participle",
+              "mithal_waw": "derived-form-ii-participle",
+              "mithal_ya": "derived-form-ii-participle",
+              "ajwaf_waw": "derived-form-ii-participle",
+              "ajwaf_ya": "derived-form-ii-participle",
+              "naqis_waw": "derived-form-ii-participle",
+              "naqis_ya": "derived-form-ii-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-iii-participle",
+              "mahmuz": "derived-form-iii-participle",
+              "mudaaf": "derived-form-iii-participle",
+              "mithal_waw": "derived-form-iii-participle",
+              "mithal_ya": "derived-form-iii-participle",
+              "ajwaf_waw": "derived-form-iii-participle",
+              "ajwaf_ya": "derived-form-iii-participle",
+              "naqis_waw": "derived-form-iii-participle",
+              "naqis_ya": "derived-form-iii-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-iv-participle",
+              "mahmuz": "derived-form-iv-participle",
+              "mudaaf": {
+                "noTip": "notWritten"
+              },
+              "mithal_waw": {
+                "noTip": "notWritten"
+              },
+              "mithal_ya": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "notWritten"
+              },
+              "naqis_waw": "derived-form-iv-participle",
+              "naqis_ya": "derived-form-iv-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-v-participle",
+              "mahmuz": "derived-form-v-participle",
+              "mudaaf": "derived-form-v-participle",
+              "mithal_waw": "derived-form-v-participle",
+              "mithal_ya": "derived-form-v-participle",
+              "ajwaf_waw": "derived-form-v-participle",
+              "ajwaf_ya": "derived-form-v-participle",
+              "naqis_waw": "derived-form-v-participle",
+              "naqis_ya": "derived-form-v-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-vi-participle",
+              "mahmuz": "derived-form-vi-participle",
+              "mudaaf": "derived-form-vi-participle",
+              "mithal_waw": "derived-form-vi-participle",
+              "mithal_ya": "derived-form-vi-participle",
+              "ajwaf_waw": "derived-form-vi-participle",
+              "ajwaf_ya": "derived-form-vi-participle",
+              "naqis_waw": "derived-form-vi-participle",
+              "naqis_ya": "derived-form-vi-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-vii-participle",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "derived-form-vii-participle",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": "derived-form-vii-participle",
+              "ajwaf_ya": "derived-form-vii-participle",
+              "naqis_waw": "derived-form-vii-participle",
+              "naqis_ya": "derived-form-vii-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-viii-participle",
+              "mahmuz": "derived-form-viii-participle",
+              "mudaaf": "derived-form-viii-participle",
+              "mithal_waw": {
+                "noTip": "notWritten"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": "derived-form-viii-participle",
+              "naqis_waw": "derived-form-viii-participle",
+              "naqis_ya": "derived-form-viii-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-x-participle",
+              "mahmuz": "derived-form-x-participle",
+              "mudaaf": "derived-form-x-participle",
+              "mithal_waw": "derived-form-x-participle",
+              "mithal_ya": "derived-form-x-participle",
+              "ajwaf_waw": "derived-form-x-participle",
+              "ajwaf_ya": "derived-form-x-participle",
+              "naqis_waw": "derived-form-x-participle",
+              "naqis_ya": "derived-form-x-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "formOfIsmMaful",
+      "row": "derivedForm",
+      "when": "Another form was picked for an ism mafʿūl.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-i-participle",
+              "mahmuz": "derived-form-i-participle",
+              "mudaaf": "derived-form-i-participle",
+              "mithal_waw": "derived-form-i-participle",
+              "mithal_ya": "derived-form-i-participle",
+              "ajwaf_waw": "derived-form-i-participle",
+              "ajwaf_ya": "derived-form-i-participle",
+              "naqis_waw": "derived-form-i-participle",
+              "naqis_ya": "derived-form-i-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-ii-participle",
+              "mahmuz": "derived-form-ii-participle",
+              "mudaaf": "derived-form-ii-participle",
+              "mithal_waw": "derived-form-ii-participle",
+              "mithal_ya": "derived-form-ii-participle",
+              "ajwaf_waw": "derived-form-ii-participle",
+              "ajwaf_ya": "derived-form-ii-participle",
+              "naqis_waw": "derived-form-ii-participle",
+              "naqis_ya": "derived-form-ii-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-iii-participle",
+              "mahmuz": "derived-form-iii-participle",
+              "mudaaf": "derived-form-iii-participle",
+              "mithal_waw": "derived-form-iii-participle",
+              "mithal_ya": "derived-form-iii-participle",
+              "ajwaf_waw": "derived-form-iii-participle",
+              "ajwaf_ya": "derived-form-iii-participle",
+              "naqis_waw": "derived-form-iii-participle",
+              "naqis_ya": "derived-form-iii-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-iv-participle",
+              "mahmuz": "derived-form-iv-participle",
+              "mudaaf": {
+                "noTip": "notWritten"
+              },
+              "mithal_waw": {
+                "noTip": "notWritten"
+              },
+              "mithal_ya": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "notWritten"
+              },
+              "naqis_waw": "derived-form-iv-participle",
+              "naqis_ya": "derived-form-iv-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-v-participle",
+              "mahmuz": "derived-form-v-participle",
+              "mudaaf": "derived-form-v-participle",
+              "mithal_waw": "derived-form-v-participle",
+              "mithal_ya": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_waw": "derived-form-v-participle",
+              "ajwaf_ya": "derived-form-v-participle",
+              "naqis_waw": "derived-form-v-participle",
+              "naqis_ya": "derived-form-v-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "notWritten"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": "derived-form-vi-participle",
+              "mithal_waw": {
+                "noTip": "notWritten"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "notWritten"
+              },
+              "naqis_ya": "derived-form-vi-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-viii-participle",
+              "mahmuz": "derived-form-viii-participle",
+              "mudaaf": "derived-form-viii-participle",
+              "mithal_waw": {
+                "noTip": "notWritten"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": "derived-form-viii-participle",
+              "naqis_waw": "derived-form-viii-participle",
+              "naqis_ya": "derived-form-viii-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-x-participle",
+              "mahmuz": "derived-form-x-participle",
+              "mudaaf": "derived-form-x-participle",
+              "mithal_waw": "derived-form-x-participle",
+              "mithal_ya": "derived-form-x-participle",
+              "ajwaf_waw": "derived-form-x-participle",
+              "ajwaf_ya": "derived-form-x-participle",
+              "naqis_waw": "derived-form-x-participle",
+              "naqis_ya": "derived-form-x-participle",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "formOfMasdar",
+      "row": "derivedForm",
+      "when": "Another form was picked for a maṣdar.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-i-masdar",
+              "mahmuz": "derived-form-i-masdar",
+              "mudaaf": "derived-form-i-masdar",
+              "mithal_waw": "derived-form-i-masdar",
+              "mithal_ya": "derived-form-i-masdar",
+              "ajwaf_waw": "derived-form-i-masdar",
+              "ajwaf_ya": "derived-form-i-masdar",
+              "naqis_waw": "derived-form-i-masdar",
+              "naqis_ya": "derived-form-i-masdar",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-ii-masdar",
+              "mahmuz": "derived-form-ii-masdar",
+              "mudaaf": "derived-form-ii-masdar",
+              "mithal_waw": "derived-form-ii-masdar",
+              "mithal_ya": "derived-form-ii-masdar",
+              "ajwaf_waw": "derived-form-ii-masdar",
+              "ajwaf_ya": "derived-form-ii-masdar",
+              "naqis_waw": "derived-form-ii-masdar",
+              "naqis_ya": "derived-form-ii-masdar",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-iii-masdar",
+              "mahmuz": "derived-form-iii-masdar",
+              "mudaaf": "derived-form-iii-masdar",
+              "mithal_waw": "derived-form-iii-masdar",
+              "mithal_ya": "derived-form-iii-masdar",
+              "ajwaf_waw": "derived-form-iii-masdar",
+              "ajwaf_ya": "derived-form-iii-masdar",
+              "naqis_waw": "derived-form-iii-masdar",
+              "naqis_ya": "derived-form-iii-masdar",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-iv-masdar",
+              "mahmuz": "derived-form-iv-masdar",
+              "mudaaf": "derived-form-iv-masdar",
+              "mithal_waw": "derived-form-iv-masdar",
+              "mithal_ya": "derived-form-iv-masdar",
+              "ajwaf_waw": "derived-form-iv-masdar",
+              "ajwaf_ya": "derived-form-iv-masdar",
+              "naqis_waw": "derived-form-iv-masdar",
+              "naqis_ya": "derived-form-iv-masdar",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-v-masdar",
+              "mahmuz": "derived-form-v-masdar",
+              "mudaaf": "derived-form-v-masdar",
+              "mithal_waw": "derived-form-v-masdar",
+              "mithal_ya": "derived-form-v-masdar",
+              "ajwaf_waw": "derived-form-v-masdar",
+              "ajwaf_ya": "derived-form-v-masdar",
+              "naqis_waw": "derived-form-v-masdar",
+              "naqis_ya": "derived-form-v-masdar",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-vi-masdar",
+              "mahmuz": "derived-form-vi-masdar",
+              "mudaaf": "derived-form-vi-masdar",
+              "mithal_waw": "derived-form-vi-masdar",
+              "mithal_ya": "derived-form-vi-masdar",
+              "ajwaf_waw": "derived-form-vi-masdar",
+              "ajwaf_ya": "derived-form-vi-masdar",
+              "naqis_waw": "derived-form-vi-masdar",
+              "naqis_ya": "derived-form-vi-masdar",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-vii-masdar",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "derived-form-vii-masdar",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": "derived-form-vii-masdar",
+              "ajwaf_ya": "derived-form-vii-masdar",
+              "naqis_waw": "derived-form-vii-masdar",
+              "naqis_ya": "derived-form-vii-masdar",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-viii-masdar",
+              "mahmuz": "derived-form-viii-masdar",
+              "mudaaf": "derived-form-viii-masdar",
+              "mithal_waw": {
+                "noTip": "notWritten"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": "derived-form-viii-masdar",
+              "naqis_waw": "derived-form-viii-masdar",
+              "naqis_ya": "derived-form-viii-masdar",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-form-x-masdar",
+              "mahmuz": "derived-form-x-masdar",
+              "mudaaf": "derived-form-x-masdar",
+              "mithal_waw": "derived-form-x-masdar",
+              "mithal_ya": "derived-form-x-masdar",
+              "ajwaf_waw": "derived-form-x-masdar",
+              "ajwaf_ya": "derived-form-x-masdar",
+              "naqis_waw": "derived-form-x-masdar",
+              "naqis_ya": "derived-form-x-masdar",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "participlesMixedUp",
+      "row": "derivedKind",
+      "when": "Ism fāʿil and ism mafʿūl were mixed up.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-form-i-participles",
+              "mahmuz": "derived-kind-form-i-participles",
+              "mudaaf": "derived-kind-form-i-participles",
+              "mithal_waw": "derived-kind-form-i-participles",
+              "mithal_ya": "derived-kind-form-i-participles",
+              "ajwaf_waw": "derived-kind-form-i-participles",
+              "ajwaf_ya": "derived-kind-form-i-participles",
+              "naqis_waw": "derived-kind-form-i-participles",
+              "naqis_ya": "derived-kind-form-i-participles",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-kasra-or-fatha",
+              "mahmuz": "derived-kind-kasra-or-fatha",
+              "mudaaf": "derived-kind-kasra-or-fatha",
+              "mithal_waw": "derived-kind-kasra-or-fatha",
+              "mithal_ya": "derived-kind-kasra-or-fatha",
+              "ajwaf_waw": "derived-kind-kasra-or-fatha",
+              "ajwaf_ya": "derived-kind-kasra-or-fatha",
+              "naqis_waw": "derived-kind-kasra-or-fatha",
+              "naqis_ya": "derived-kind-kasra-or-fatha",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-kasra-or-fatha",
+              "mahmuz": "derived-kind-kasra-or-fatha",
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": "derived-kind-kasra-or-fatha",
+              "mithal_ya": "derived-kind-kasra-or-fatha",
+              "ajwaf_waw": "derived-kind-kasra-or-fatha",
+              "ajwaf_ya": "derived-kind-kasra-or-fatha",
+              "naqis_waw": "derived-kind-kasra-or-fatha",
+              "naqis_ya": "derived-kind-kasra-or-fatha",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-kasra-or-fatha",
+              "mahmuz": "derived-kind-kasra-or-fatha",
+              "mudaaf": "derived-kind-kasra-or-fatha",
+              "mithal_waw": "derived-kind-kasra-or-fatha",
+              "mithal_ya": "derived-kind-kasra-or-fatha",
+              "ajwaf_waw": "derived-kind-hollow-ya-or-alif",
+              "ajwaf_ya": "derived-kind-hollow-ya-or-alif",
+              "naqis_waw": "derived-kind-kasra-or-fatha",
+              "naqis_ya": "derived-kind-kasra-or-fatha",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-kasra-or-fatha",
+              "mahmuz": "derived-kind-kasra-or-fatha",
+              "mudaaf": "derived-kind-kasra-or-fatha",
+              "mithal_waw": "derived-kind-kasra-or-fatha",
+              "mithal_ya": "derived-kind-kasra-or-fatha",
+              "ajwaf_waw": "derived-kind-kasra-or-fatha",
+              "ajwaf_ya": "derived-kind-kasra-or-fatha",
+              "naqis_waw": "derived-kind-kasra-or-fatha",
+              "naqis_ya": "derived-kind-kasra-or-fatha",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-kasra-or-fatha",
+              "mahmuz": "derived-kind-kasra-or-fatha",
+              "mudaaf": {
+                "noTip": "notWritten"
+              },
+              "mithal_waw": "derived-kind-kasra-or-fatha",
+              "mithal_ya": "derived-kind-kasra-or-fatha",
+              "ajwaf_waw": "derived-kind-kasra-or-fatha",
+              "ajwaf_ya": "derived-kind-kasra-or-fatha",
+              "naqis_waw": "derived-kind-kasra-or-fatha",
+              "naqis_ya": "derived-kind-kasra-or-fatha",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-kasra-or-fatha",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": {
+                "noTip": "notWritten"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "notWritten"
+              },
+              "naqis_waw": "derived-kind-kasra-or-fatha",
+              "naqis_ya": "derived-kind-kasra-or-fatha",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-kasra-or-fatha",
+              "mahmuz": "derived-kind-kasra-or-fatha",
+              "mudaaf": {
+                "noTip": "notWritten"
+              },
+              "mithal_waw": "derived-kind-kasra-or-fatha",
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "notWritten"
+              },
+              "naqis_waw": "derived-kind-kasra-or-fatha",
+              "naqis_ya": "derived-kind-kasra-or-fatha",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-kasra-or-fatha",
+              "mahmuz": "derived-kind-kasra-or-fatha",
+              "mudaaf": "derived-kind-kasra-or-fatha",
+              "mithal_waw": "derived-kind-kasra-or-fatha",
+              "mithal_ya": "derived-kind-kasra-or-fatha",
+              "ajwaf_waw": "derived-kind-hollow-ya-or-alif",
+              "ajwaf_ya": "derived-kind-hollow-ya-or-alif",
+              "naqis_waw": "derived-kind-kasra-or-fatha",
+              "naqis_ya": "derived-kind-kasra-or-fatha",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "masdarAndParticipleMixedUp",
+      "row": "derivedKind",
+      "when": "A maṣdar and a participle were mixed up.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-form-i-masdar",
+              "mahmuz": "derived-kind-form-i-masdar",
+              "mudaaf": "derived-kind-form-i-masdar",
+              "mithal_waw": "derived-kind-form-i-masdar",
+              "mithal_ya": "derived-kind-form-i-masdar",
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "notWritten"
+              },
+              "naqis_waw": {
+                "noTip": "notWritten"
+              },
+              "naqis_ya": {
+                "noTip": "notWritten"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-participles-open-with-mu",
+              "mahmuz": "derived-kind-participles-open-with-mu",
+              "mudaaf": "derived-kind-participles-open-with-mu",
+              "mithal_waw": "derived-kind-participles-open-with-mu",
+              "mithal_ya": "derived-kind-participles-open-with-mu",
+              "ajwaf_waw": "derived-kind-participles-open-with-mu",
+              "ajwaf_ya": "derived-kind-participles-open-with-mu",
+              "naqis_waw": "derived-kind-participles-open-with-mu",
+              "naqis_ya": "derived-kind-participles-open-with-mu",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-form-iii-masdar",
+              "mahmuz": "derived-kind-form-iii-masdar",
+              "mudaaf": "derived-kind-form-iii-masdar",
+              "mithal_waw": "derived-kind-form-iii-masdar",
+              "mithal_ya": "derived-kind-form-iii-masdar",
+              "ajwaf_waw": "derived-kind-form-iii-masdar",
+              "ajwaf_ya": "derived-kind-form-iii-masdar",
+              "naqis_waw": "derived-kind-form-iii-masdar",
+              "naqis_ya": "derived-kind-form-iii-masdar",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-participles-open-with-mu",
+              "mahmuz": "derived-kind-participles-open-with-mu",
+              "mudaaf": "derived-kind-participles-open-with-mu",
+              "mithal_waw": "derived-kind-participles-open-with-mu",
+              "mithal_ya": "derived-kind-participles-open-with-mu",
+              "ajwaf_waw": "derived-kind-participles-open-with-mu",
+              "ajwaf_ya": "derived-kind-participles-open-with-mu",
+              "naqis_waw": "derived-kind-participles-open-with-mu",
+              "naqis_ya": "derived-kind-participles-open-with-mu",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-participles-open-with-mu",
+              "mahmuz": "derived-kind-participles-open-with-mu",
+              "mudaaf": "derived-kind-participles-open-with-mu",
+              "mithal_waw": "derived-kind-participles-open-with-mu",
+              "mithal_ya": "derived-kind-participles-open-with-mu",
+              "ajwaf_waw": "derived-kind-participles-open-with-mu",
+              "ajwaf_ya": "derived-kind-participles-open-with-mu",
+              "naqis_waw": "derived-kind-participles-open-with-mu",
+              "naqis_ya": "derived-kind-participles-open-with-mu",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-participles-open-with-mu",
+              "mahmuz": "derived-kind-participles-open-with-mu",
+              "mudaaf": "derived-kind-participles-open-with-mu",
+              "mithal_waw": "derived-kind-participles-open-with-mu",
+              "mithal_ya": "derived-kind-participles-open-with-mu",
+              "ajwaf_waw": "derived-kind-participles-open-with-mu",
+              "ajwaf_ya": "derived-kind-participles-open-with-mu",
+              "naqis_waw": "derived-kind-participles-open-with-mu",
+              "naqis_ya": "derived-kind-participles-open-with-mu",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-participles-open-with-mu",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "derived-kind-participles-open-with-mu",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": "derived-kind-participles-open-with-mu",
+              "ajwaf_ya": "derived-kind-participles-open-with-mu",
+              "naqis_waw": "derived-kind-participles-open-with-mu",
+              "naqis_ya": "derived-kind-participles-open-with-mu",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-participles-open-with-mu",
+              "mahmuz": "derived-kind-participles-open-with-mu",
+              "mudaaf": "derived-kind-participles-open-with-mu",
+              "mithal_waw": "derived-kind-participles-open-with-mu",
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": "derived-kind-participles-open-with-mu",
+              "naqis_waw": "derived-kind-participles-open-with-mu",
+              "naqis_ya": "derived-kind-participles-open-with-mu",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "derived-kind-participles-open-with-mu",
+              "mahmuz": "derived-kind-participles-open-with-mu",
+              "mudaaf": "derived-kind-participles-open-with-mu",
+              "mithal_waw": "derived-kind-participles-open-with-mu",
+              "mithal_ya": "derived-kind-participles-open-with-mu",
+              "ajwaf_waw": "derived-kind-participles-open-with-mu",
+              "ajwaf_ya": "derived-kind-participles-open-with-mu",
+              "naqis_waw": "derived-kind-participles-open-with-mu",
+              "naqis_ya": "derived-kind-participles-open-with-mu",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "endingInMadi",
+      "row": "produce",
+      "when": "Past: the ending is wrong.",
+      "cell": {
+        "splitBy": "pronoun",
+        "boxes": {
+          "3ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-huwa-fatha",
+              "mahmuz": "produce-madi-huwa-fatha",
+              "mudaaf": "produce-madi-huwa-fatha",
+              "mithal_waw": "produce-madi-huwa-fatha",
+              "mithal_ya": "produce-madi-huwa-fatha",
+              "ajwaf_waw": "produce-madi-huwa-fatha",
+              "ajwaf_ya": "produce-madi-huwa-fatha",
+              "naqis_waw": "doer-madi-huwa-defective",
+              "naqis_ya": "doer-madi-huwa-defective",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "doer-madi-huma",
+              "mahmuz": "doer-madi-huma",
+              "mudaaf": "doer-madi-huma",
+              "mithal_waw": "doer-madi-huma",
+              "mithal_ya": "doer-madi-huma",
+              "ajwaf_waw": "doer-madi-huma",
+              "ajwaf_ya": "doer-madi-huma",
+              "naqis_waw": "doer-madi-huma-defective",
+              "naqis_ya": "doer-madi-huma-defective",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-hum-waw-alif",
+              "mahmuz": "produce-madi-hum-waw-alif",
+              "mudaaf": "produce-madi-hum-waw-alif",
+              "mithal_waw": "produce-madi-hum-waw-alif",
+              "mithal_ya": "produce-madi-hum-waw-alif",
+              "ajwaf_waw": "produce-madi-hum-waw-alif",
+              "ajwaf_ya": "produce-madi-hum-waw-alif",
+              "naqis_waw": "produce-madi-hum-waw-alif",
+              "naqis_ya": "produce-madi-hum-waw-alif",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-hiya-sukun",
+              "mahmuz": "produce-madi-hiya-sukun",
+              "mudaaf": "produce-madi-hiya-sukun",
+              "mithal_waw": "produce-madi-hiya-sukun",
+              "mithal_ya": "produce-madi-hiya-sukun",
+              "ajwaf_waw": "produce-madi-hiya-sukun",
+              "ajwaf_ya": "produce-madi-hiya-sukun",
+              "naqis_waw": "produce-madi-hiya-sukun",
+              "naqis_ya": "produce-madi-hiya-sukun",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "doer-madi-huma-feminine",
+              "mahmuz": "doer-madi-huma-feminine",
+              "mudaaf": "doer-madi-huma-feminine",
+              "mithal_waw": "doer-madi-huma-feminine",
+              "mithal_ya": "doer-madi-huma-feminine",
+              "ajwaf_waw": "doer-madi-huma-feminine",
+              "ajwaf_ya": "doer-madi-huma-feminine",
+              "naqis_waw": "doer-madi-huma-feminine",
+              "naqis_ya": "doer-madi-huma-feminine",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "doer-madi-hunna",
+              "mahmuz": "doer-madi-hunna",
+              "mudaaf": "doer-madi-hunna",
+              "mithal_waw": "doer-madi-hunna",
+              "mithal_ya": "doer-madi-hunna",
+              "ajwaf_waw": "doer-madi-hunna",
+              "ajwaf_ya": "doer-madi-hunna",
+              "naqis_waw": "doer-madi-hunna",
+              "naqis_ya": "doer-madi-hunna",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-ta",
+              "mahmuz": "produce-madi-ta",
+              "mudaaf": "produce-madi-ta",
+              "mithal_waw": "produce-madi-ta",
+              "mithal_ya": "produce-madi-ta",
+              "ajwaf_waw": "produce-madi-ta",
+              "ajwaf_ya": "produce-madi-ta",
+              "naqis_waw": "produce-madi-ta",
+              "naqis_ya": "produce-madi-ta",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "doer-madi-antuma",
+              "mahmuz": "doer-madi-antuma",
+              "mudaaf": "doer-madi-antuma",
+              "mithal_waw": "doer-madi-antuma",
+              "mithal_ya": "doer-madi-antuma",
+              "ajwaf_waw": "doer-madi-antuma",
+              "ajwaf_ya": "doer-madi-antuma",
+              "naqis_waw": "doer-madi-antuma",
+              "naqis_ya": "doer-madi-antuma",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "doer-madi-antum",
+              "mahmuz": "doer-madi-antum",
+              "mudaaf": "doer-madi-antum",
+              "mithal_waw": "doer-madi-antum",
+              "mithal_ya": "doer-madi-antum",
+              "ajwaf_waw": "doer-madi-antum",
+              "ajwaf_ya": "doer-madi-antum",
+              "naqis_waw": "doer-madi-antum",
+              "naqis_ya": "doer-madi-antum",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-ta",
+              "mahmuz": "produce-madi-ta",
+              "mudaaf": "produce-madi-ta",
+              "mithal_waw": "produce-madi-ta",
+              "mithal_ya": "produce-madi-ta",
+              "ajwaf_waw": "produce-madi-ta",
+              "ajwaf_ya": "produce-madi-ta",
+              "naqis_waw": "produce-madi-ta",
+              "naqis_ya": "produce-madi-ta",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "doer-madi-antuma",
+              "mahmuz": "doer-madi-antuma",
+              "mudaaf": "doer-madi-antuma",
+              "mithal_waw": "doer-madi-antuma",
+              "mithal_ya": "doer-madi-antuma",
+              "ajwaf_waw": "doer-madi-antuma",
+              "ajwaf_ya": "doer-madi-antuma",
+              "naqis_waw": "doer-madi-antuma",
+              "naqis_ya": "doer-madi-antuma",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "doer-madi-antunna",
+              "mahmuz": "doer-madi-antunna",
+              "mudaaf": "doer-madi-antunna",
+              "mithal_waw": "doer-madi-antunna",
+              "mithal_ya": "doer-madi-antunna",
+              "ajwaf_waw": "doer-madi-antunna",
+              "ajwaf_ya": "doer-madi-antunna",
+              "naqis_waw": "doer-madi-antunna",
+              "naqis_ya": "doer-madi-antunna",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "1s": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-ta",
+              "mahmuz": "produce-madi-ta",
+              "mudaaf": "produce-madi-ta",
+              "mithal_waw": "produce-madi-ta",
+              "mithal_ya": "produce-madi-ta",
+              "ajwaf_waw": "produce-madi-ta",
+              "ajwaf_ya": "produce-madi-ta",
+              "naqis_waw": "produce-madi-ta",
+              "naqis_ya": "produce-madi-ta",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "1p": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "doer-madi-nahnu",
+              "mahmuz": "doer-madi-nahnu",
+              "mudaaf": "doer-madi-nahnu",
+              "mithal_waw": "doer-madi-nahnu",
+              "mithal_ya": "doer-madi-nahnu",
+              "ajwaf_waw": "doer-madi-nahnu",
+              "ajwaf_ya": "doer-madi-nahnu",
+              "naqis_waw": "doer-madi-nahnu",
+              "naqis_ya": "doer-madi-nahnu",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "endingInMarfu",
+      "row": "produce",
+      "when": "Present marfūʿ: the ending is wrong.",
+      "cell": {
+        "splitBy": "pronoun",
+        "boxes": {
+          "3ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-raf-damma",
+              "mahmuz": "produce-raf-damma",
+              "mudaaf": "produce-raf-damma",
+              "mithal_waw": "produce-raf-damma",
+              "mithal_ya": "produce-raf-damma",
+              "ajwaf_waw": "produce-raf-damma",
+              "ajwaf_ya": "produce-raf-damma",
+              "naqis_waw": "produce-raf-naqis-bare",
+              "naqis_ya": "produce-raf-naqis-bare",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-kept",
+              "mahmuz": "produce-nun-kept",
+              "mudaaf": "produce-nun-kept",
+              "mithal_waw": "produce-nun-kept",
+              "mithal_ya": "produce-nun-kept",
+              "ajwaf_waw": "produce-nun-kept",
+              "ajwaf_ya": "produce-nun-kept",
+              "naqis_waw": "produce-nun-kept",
+              "naqis_ya": "produce-nun-kept",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-kept",
+              "mahmuz": "produce-nun-kept",
+              "mudaaf": "produce-nun-kept",
+              "mithal_waw": "produce-nun-kept",
+              "mithal_ya": "produce-nun-kept",
+              "ajwaf_waw": "produce-nun-kept",
+              "ajwaf_ya": "produce-nun-kept",
+              "naqis_waw": "produce-nun-kept",
+              "naqis_ya": "produce-nun-kept",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-raf-damma",
+              "mahmuz": "produce-raf-damma",
+              "mudaaf": "produce-raf-damma",
+              "mithal_waw": "produce-raf-damma",
+              "mithal_ya": "produce-raf-damma",
+              "ajwaf_waw": "produce-raf-damma",
+              "ajwaf_ya": "produce-raf-damma",
+              "naqis_waw": "produce-raf-naqis-bare",
+              "naqis_ya": "produce-raf-naqis-bare",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-kept",
+              "mahmuz": "produce-nun-kept",
+              "mudaaf": "produce-nun-kept",
+              "mithal_waw": "produce-nun-kept",
+              "mithal_ya": "produce-nun-kept",
+              "ajwaf_waw": "produce-nun-kept",
+              "ajwaf_ya": "produce-nun-kept",
+              "naqis_waw": "produce-nun-kept",
+              "naqis_ya": "produce-nun-kept",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-al-niswa",
+              "mahmuz": "produce-nun-al-niswa",
+              "mudaaf": "produce-nun-al-niswa",
+              "mithal_waw": "produce-nun-al-niswa",
+              "mithal_ya": "produce-nun-al-niswa",
+              "ajwaf_waw": "produce-nun-al-niswa",
+              "ajwaf_ya": "produce-nun-al-niswa",
+              "naqis_waw": "produce-nun-al-niswa",
+              "naqis_ya": "produce-nun-al-niswa",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-raf-damma",
+              "mahmuz": "produce-raf-damma",
+              "mudaaf": "produce-raf-damma",
+              "mithal_waw": "produce-raf-damma",
+              "mithal_ya": "produce-raf-damma",
+              "ajwaf_waw": "produce-raf-damma",
+              "ajwaf_ya": "produce-raf-damma",
+              "naqis_waw": "produce-raf-naqis-bare",
+              "naqis_ya": "produce-raf-naqis-bare",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-kept",
+              "mahmuz": "produce-nun-kept",
+              "mudaaf": "produce-nun-kept",
+              "mithal_waw": "produce-nun-kept",
+              "mithal_ya": "produce-nun-kept",
+              "ajwaf_waw": "produce-nun-kept",
+              "ajwaf_ya": "produce-nun-kept",
+              "naqis_waw": "produce-nun-kept",
+              "naqis_ya": "produce-nun-kept",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-kept",
+              "mahmuz": "produce-nun-kept",
+              "mudaaf": "produce-nun-kept",
+              "mithal_waw": "produce-nun-kept",
+              "mithal_ya": "produce-nun-kept",
+              "ajwaf_waw": "produce-nun-kept",
+              "ajwaf_ya": "produce-nun-kept",
+              "naqis_waw": "produce-nun-kept",
+              "naqis_ya": "produce-nun-kept",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-kept",
+              "mahmuz": "produce-nun-kept",
+              "mudaaf": "produce-nun-kept",
+              "mithal_waw": "produce-nun-kept",
+              "mithal_ya": "produce-nun-kept",
+              "ajwaf_waw": "produce-nun-kept",
+              "ajwaf_ya": "produce-nun-kept",
+              "naqis_waw": "produce-nun-kept",
+              "naqis_ya": "produce-nun-kept",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-kept",
+              "mahmuz": "produce-nun-kept",
+              "mudaaf": "produce-nun-kept",
+              "mithal_waw": "produce-nun-kept",
+              "mithal_ya": "produce-nun-kept",
+              "ajwaf_waw": "produce-nun-kept",
+              "ajwaf_ya": "produce-nun-kept",
+              "naqis_waw": "produce-nun-kept",
+              "naqis_ya": "produce-nun-kept",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-al-niswa",
+              "mahmuz": "produce-nun-al-niswa",
+              "mudaaf": "produce-nun-al-niswa",
+              "mithal_waw": "produce-nun-al-niswa",
+              "mithal_ya": "produce-nun-al-niswa",
+              "ajwaf_waw": "produce-nun-al-niswa",
+              "ajwaf_ya": "produce-nun-al-niswa",
+              "naqis_waw": "produce-nun-al-niswa",
+              "naqis_ya": "produce-nun-al-niswa",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "1s": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-raf-damma",
+              "mahmuz": "produce-raf-damma",
+              "mudaaf": "produce-raf-damma",
+              "mithal_waw": "produce-raf-damma",
+              "mithal_ya": "produce-raf-damma",
+              "ajwaf_waw": "produce-raf-damma",
+              "ajwaf_ya": "produce-raf-damma",
+              "naqis_waw": "produce-raf-naqis-bare",
+              "naqis_ya": "produce-raf-naqis-bare",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "1p": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-raf-damma",
+              "mahmuz": "produce-raf-damma",
+              "mudaaf": "produce-raf-damma",
+              "mithal_waw": "produce-raf-damma",
+              "mithal_ya": "produce-raf-damma",
+              "ajwaf_waw": "produce-raf-damma",
+              "ajwaf_ya": "produce-raf-damma",
+              "naqis_waw": "produce-raf-naqis-bare",
+              "naqis_ya": "produce-raf-naqis-bare",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "endingInMansub",
+      "row": "produce",
+      "when": "Present manṣūb: the ending is wrong.",
+      "cell": {
+        "splitBy": "pronoun",
+        "boxes": {
+          "3ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nasb-fatha",
+              "mahmuz": "produce-nasb-fatha",
+              "mudaaf": "produce-nasb-fatha",
+              "mithal_waw": "produce-nasb-fatha",
+              "mithal_ya": "produce-nasb-fatha",
+              "ajwaf_waw": "produce-nasb-fatha",
+              "ajwaf_ya": "produce-nasb-fatha",
+              "naqis_waw": "produce-nasb-naqis",
+              "naqis_ya": "produce-nasb-naqis",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nasb-fatha",
+              "mahmuz": "produce-nasb-fatha",
+              "mudaaf": "produce-nasb-fatha",
+              "mithal_waw": "produce-nasb-fatha",
+              "mithal_ya": "produce-nasb-fatha",
+              "ajwaf_waw": "produce-nasb-fatha",
+              "ajwaf_ya": "produce-nasb-fatha",
+              "naqis_waw": "produce-nasb-naqis",
+              "naqis_ya": "produce-nasb-naqis",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-al-niswa",
+              "mahmuz": "produce-nun-al-niswa",
+              "mudaaf": "produce-nun-al-niswa",
+              "mithal_waw": "produce-nun-al-niswa",
+              "mithal_ya": "produce-nun-al-niswa",
+              "ajwaf_waw": "produce-nun-al-niswa",
+              "ajwaf_ya": "produce-nun-al-niswa",
+              "naqis_waw": "produce-nun-al-niswa",
+              "naqis_ya": "produce-nun-al-niswa",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nasb-fatha",
+              "mahmuz": "produce-nasb-fatha",
+              "mudaaf": "produce-nasb-fatha",
+              "mithal_waw": "produce-nasb-fatha",
+              "mithal_ya": "produce-nasb-fatha",
+              "ajwaf_waw": "produce-nasb-fatha",
+              "ajwaf_ya": "produce-nasb-fatha",
+              "naqis_waw": "produce-nasb-naqis",
+              "naqis_ya": "produce-nasb-naqis",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-al-niswa",
+              "mahmuz": "produce-nun-al-niswa",
+              "mudaaf": "produce-nun-al-niswa",
+              "mithal_waw": "produce-nun-al-niswa",
+              "mithal_ya": "produce-nun-al-niswa",
+              "ajwaf_waw": "produce-nun-al-niswa",
+              "ajwaf_ya": "produce-nun-al-niswa",
+              "naqis_waw": "produce-nun-al-niswa",
+              "naqis_ya": "produce-nun-al-niswa",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "1s": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nasb-fatha",
+              "mahmuz": "produce-nasb-fatha",
+              "mudaaf": "produce-nasb-fatha",
+              "mithal_waw": "produce-nasb-fatha",
+              "mithal_ya": "produce-nasb-fatha",
+              "ajwaf_waw": "produce-nasb-fatha",
+              "ajwaf_ya": "produce-nasb-fatha",
+              "naqis_waw": "produce-nasb-naqis",
+              "naqis_ya": "produce-nasb-naqis",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "1p": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nasb-fatha",
+              "mahmuz": "produce-nasb-fatha",
+              "mudaaf": "produce-nasb-fatha",
+              "mithal_waw": "produce-nasb-fatha",
+              "mithal_ya": "produce-nasb-fatha",
+              "ajwaf_waw": "produce-nasb-fatha",
+              "ajwaf_ya": "produce-nasb-fatha",
+              "naqis_waw": "produce-nasb-naqis",
+              "naqis_ya": "produce-nasb-naqis",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "endingInMajzum",
+      "row": "produce",
+      "when": "Present majzūm: the ending is wrong.",
+      "cell": {
+        "splitBy": "pronoun",
+        "boxes": {
+          "3ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-jazm-sukun",
+              "mahmuz": "produce-jazm-sukun",
+              "mudaaf": "produce-jazm-doubled",
+              "mithal_waw": "produce-jazm-sukun",
+              "mithal_ya": "produce-jazm-sukun",
+              "ajwaf_waw": "produce-jazm-hollow",
+              "ajwaf_ya": "produce-jazm-hollow",
+              "naqis_waw": "produce-jazm-naqis-drops",
+              "naqis_ya": "produce-jazm-naqis-drops",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-jazm-sukun",
+              "mahmuz": "produce-jazm-sukun",
+              "mudaaf": "produce-jazm-doubled",
+              "mithal_waw": "produce-jazm-sukun",
+              "mithal_ya": "produce-jazm-sukun",
+              "ajwaf_waw": "produce-jazm-hollow",
+              "ajwaf_ya": "produce-jazm-hollow",
+              "naqis_waw": "produce-jazm-naqis-drops",
+              "naqis_ya": "produce-jazm-naqis-drops",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "3fp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-al-niswa",
+              "mahmuz": "produce-nun-al-niswa",
+              "mudaaf": "produce-nun-al-niswa",
+              "mithal_waw": "produce-nun-al-niswa",
+              "mithal_ya": "produce-nun-al-niswa",
+              "ajwaf_waw": "produce-nun-al-niswa",
+              "ajwaf_ya": "produce-nun-al-niswa",
+              "naqis_waw": "produce-nun-al-niswa",
+              "naqis_ya": "produce-nun-al-niswa",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-jazm-sukun",
+              "mahmuz": "produce-jazm-sukun",
+              "mudaaf": "produce-jazm-doubled",
+              "mithal_waw": "produce-jazm-sukun",
+              "mithal_ya": "produce-jazm-sukun",
+              "ajwaf_waw": "produce-jazm-hollow",
+              "ajwaf_ya": "produce-jazm-hollow",
+              "naqis_waw": "produce-jazm-naqis-drops",
+              "naqis_ya": "produce-jazm-naqis-drops",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-dropped",
+              "mahmuz": "produce-nun-dropped",
+              "mudaaf": "produce-nun-dropped",
+              "mithal_waw": "produce-nun-dropped",
+              "mithal_ya": "produce-nun-dropped",
+              "ajwaf_waw": "produce-nun-dropped",
+              "ajwaf_ya": "produce-nun-dropped",
+              "naqis_waw": "produce-nun-dropped",
+              "naqis_ya": "produce-nun-dropped",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-nun-al-niswa",
+              "mahmuz": "produce-nun-al-niswa",
+              "mudaaf": "produce-nun-al-niswa",
+              "mithal_waw": "produce-nun-al-niswa",
+              "mithal_ya": "produce-nun-al-niswa",
+              "ajwaf_waw": "produce-nun-al-niswa",
+              "ajwaf_ya": "produce-nun-al-niswa",
+              "naqis_waw": "produce-nun-al-niswa",
+              "naqis_ya": "produce-nun-al-niswa",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "1s": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-jazm-sukun",
+              "mahmuz": "produce-jazm-sukun",
+              "mudaaf": "produce-jazm-doubled",
+              "mithal_waw": "produce-jazm-sukun",
+              "mithal_ya": "produce-jazm-sukun",
+              "ajwaf_waw": "produce-jazm-hollow",
+              "ajwaf_ya": "produce-jazm-hollow",
+              "naqis_waw": "produce-jazm-naqis-drops",
+              "naqis_ya": "produce-jazm-naqis-drops",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "1p": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-jazm-sukun",
+              "mahmuz": "produce-jazm-sukun",
+              "mudaaf": "produce-jazm-doubled",
+              "mithal_waw": "produce-jazm-sukun",
+              "mithal_ya": "produce-jazm-sukun",
+              "ajwaf_waw": "produce-jazm-hollow",
+              "ajwaf_ya": "produce-jazm-hollow",
+              "naqis_waw": "produce-jazm-naqis-drops",
+              "naqis_ya": "produce-jazm-naqis-drops",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "endingInAmr",
+      "row": "produce",
+      "when": "Command: the ending is wrong.",
+      "cell": {
+        "splitBy": "pronoun",
+        "boxes": {
+          "3ms": {
+            "noTip": "noWords"
+          },
+          "3md": {
+            "noTip": "noWords"
+          },
+          "3mp": {
+            "noTip": "noWords"
+          },
+          "3fs": {
+            "noTip": "noWords"
+          },
+          "3fd": {
+            "noTip": "noWords"
+          },
+          "3fp": {
+            "noTip": "noWords"
+          },
+          "2ms": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-ends-as-majzum",
+              "mahmuz": "produce-amr-ends-as-majzum",
+              "mudaaf": "produce-amr-ends-as-majzum",
+              "mithal_waw": "produce-amr-ends-as-majzum",
+              "mithal_ya": "produce-amr-ends-as-majzum",
+              "ajwaf_waw": "produce-amr-ends-as-majzum",
+              "ajwaf_ya": "produce-amr-ends-as-majzum",
+              "naqis_waw": "produce-amr-ends-as-majzum",
+              "naqis_ya": "produce-amr-ends-as-majzum",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2md": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-ends-as-majzum",
+              "mahmuz": "produce-amr-ends-as-majzum",
+              "mudaaf": "produce-amr-ends-as-majzum",
+              "mithal_waw": "produce-amr-ends-as-majzum",
+              "mithal_ya": "produce-amr-ends-as-majzum",
+              "ajwaf_waw": "produce-amr-ends-as-majzum",
+              "ajwaf_ya": "produce-amr-ends-as-majzum",
+              "naqis_waw": "produce-amr-ends-as-majzum",
+              "naqis_ya": "produce-amr-ends-as-majzum",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2mp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-ends-as-majzum",
+              "mahmuz": "produce-amr-ends-as-majzum",
+              "mudaaf": "produce-amr-ends-as-majzum",
+              "mithal_waw": "produce-amr-ends-as-majzum",
+              "mithal_ya": "produce-amr-ends-as-majzum",
+              "ajwaf_waw": "produce-amr-ends-as-majzum",
+              "ajwaf_ya": "produce-amr-ends-as-majzum",
+              "naqis_waw": "produce-amr-ends-as-majzum",
+              "naqis_ya": "produce-amr-ends-as-majzum",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fs": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-ends-as-majzum",
+              "mahmuz": "produce-amr-ends-as-majzum",
+              "mudaaf": "produce-amr-ends-as-majzum",
+              "mithal_waw": "produce-amr-ends-as-majzum",
+              "mithal_ya": "produce-amr-ends-as-majzum",
+              "ajwaf_waw": "produce-amr-ends-as-majzum",
+              "ajwaf_ya": "produce-amr-ends-as-majzum",
+              "naqis_waw": "produce-amr-ends-as-majzum",
+              "naqis_ya": "produce-amr-ends-as-majzum",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fd": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-ends-as-majzum",
+              "mahmuz": "produce-amr-ends-as-majzum",
+              "mudaaf": "produce-amr-ends-as-majzum",
+              "mithal_waw": "produce-amr-ends-as-majzum",
+              "mithal_ya": "produce-amr-ends-as-majzum",
+              "ajwaf_waw": "produce-amr-ends-as-majzum",
+              "ajwaf_ya": "produce-amr-ends-as-majzum",
+              "naqis_waw": "produce-amr-ends-as-majzum",
+              "naqis_ya": "produce-amr-ends-as-majzum",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "2fp": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-ends-as-majzum",
+              "mahmuz": "produce-amr-ends-as-majzum",
+              "mudaaf": "produce-amr-ends-as-majzum",
+              "mithal_waw": "produce-amr-ends-as-majzum",
+              "mithal_ya": "produce-amr-ends-as-majzum",
+              "ajwaf_waw": "produce-amr-ends-as-majzum",
+              "ajwaf_ya": "produce-amr-ends-as-majzum",
+              "naqis_waw": "produce-amr-ends-as-majzum",
+              "naqis_ya": "produce-amr-ends-as-majzum",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "1s": {
+            "noTip": "noWords"
+          },
+          "1p": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
+      "id": "vowelsInMadiMaruf",
+      "row": "produce",
+      "when": "Past maʿrūf: the letters are right and a vowel is wrong.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-form-i-vowels",
+              "mahmuz": "produce-madi-first-vowel",
+              "mudaaf": "produce-madi-form-i-vowels",
+              "mithal_waw": "produce-madi-form-i-vowels",
+              "mithal_ya": "produce-madi-form-i-vowels",
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "notWritten"
+              },
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-forms-ii-to-vi-vowels",
+              "mahmuz": "produce-madi-first-vowel",
+              "mudaaf": "produce-madi-forms-ii-to-vi-vowels",
+              "mithal_waw": "produce-madi-forms-ii-to-vi-vowels",
+              "mithal_ya": "produce-madi-forms-ii-to-vi-vowels",
+              "ajwaf_waw": "produce-madi-forms-ii-to-vi-vowels",
+              "ajwaf_ya": "produce-madi-forms-ii-to-vi-vowels",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-forms-ii-to-vi-vowels",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-madi-first-vowel",
+              "mithal_waw": "produce-madi-forms-ii-to-vi-vowels",
+              "mithal_ya": "produce-madi-forms-ii-to-vi-vowels",
+              "ajwaf_waw": "produce-madi-forms-ii-to-vi-vowels",
+              "ajwaf_ya": "produce-madi-forms-ii-to-vi-vowels",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-forms-ii-to-vi-vowels",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-madi-forms-ii-to-vi-vowels",
+              "mithal_waw": "produce-madi-forms-ii-to-vi-vowels",
+              "mithal_ya": "produce-madi-forms-ii-to-vi-vowels",
+              "ajwaf_waw": "produce-madi-first-vowel",
+              "ajwaf_ya": "produce-madi-first-vowel",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-forms-ii-to-vi-vowels",
+              "mahmuz": "produce-madi-forms-ii-to-vi-vowels",
+              "mudaaf": "produce-madi-forms-ii-to-vi-vowels",
+              "mithal_waw": "produce-madi-forms-ii-to-vi-vowels",
+              "mithal_ya": "produce-madi-forms-ii-to-vi-vowels",
+              "ajwaf_waw": "produce-madi-forms-ii-to-vi-vowels",
+              "ajwaf_ya": "produce-madi-forms-ii-to-vi-vowels",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-forms-ii-to-vi-vowels",
+              "mahmuz": "produce-madi-forms-ii-to-vi-vowels",
+              "mudaaf": "produce-madi-first-vowel",
+              "mithal_waw": "produce-madi-forms-ii-to-vi-vowels",
+              "mithal_ya": "produce-madi-forms-ii-to-vi-vowels",
+              "ajwaf_waw": "produce-madi-forms-ii-to-vi-vowels",
+              "ajwaf_ya": "produce-madi-forms-ii-to-vi-vowels",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-forms-vii-to-x-vowels",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-madi-forms-vii-to-x-vowels",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": "produce-madi-first-vowel",
+              "ajwaf_ya": "produce-madi-first-vowel",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-forms-vii-to-x-vowels",
+              "mahmuz": "produce-madi-first-vowel",
+              "mudaaf": "produce-madi-forms-vii-to-x-vowels",
+              "mithal_waw": "produce-madi-forms-vii-to-x-vowels",
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": "produce-madi-first-vowel",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-forms-vii-to-x-vowels",
+              "mahmuz": "produce-madi-forms-vii-to-x-vowels",
+              "mudaaf": "produce-madi-forms-vii-to-x-vowels",
+              "mithal_waw": "produce-madi-forms-vii-to-x-vowels",
+              "mithal_ya": "produce-madi-forms-vii-to-x-vowels",
+              "ajwaf_waw": "produce-madi-first-vowel",
+              "ajwaf_ya": "produce-madi-first-vowel",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vowelsInMadiMajhul",
+      "row": "produce",
+      "when": "Past majhūl: the letters are right and a vowel is wrong.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-majhul-vowels",
+              "mahmuz": "produce-madi-majhul-vowels",
+              "mudaaf": "produce-madi-first-vowel",
+              "mithal_waw": "produce-madi-majhul-vowels",
+              "mithal_ya": "produce-madi-majhul-vowels",
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "notWritten"
+              },
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-majhul-vowels",
+              "mahmuz": "produce-madi-majhul-vowels",
+              "mudaaf": "produce-madi-majhul-vowels",
+              "mithal_waw": "produce-madi-majhul-vowels",
+              "mithal_ya": "produce-madi-majhul-vowels",
+              "ajwaf_waw": "produce-madi-majhul-vowels",
+              "ajwaf_ya": "produce-madi-majhul-vowels",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-majhul-vowels",
+              "mahmuz": "produce-madi-majhul-vowels",
+              "mudaaf": "produce-madi-majhul-vowels",
+              "mithal_waw": "produce-madi-majhul-vowels",
+              "mithal_ya": "produce-madi-majhul-vowels",
+              "ajwaf_waw": "produce-madi-majhul-vowels",
+              "ajwaf_ya": "produce-madi-majhul-vowels",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-majhul-vowels",
+              "mahmuz": "produce-madi-majhul-vowels",
+              "mudaaf": "produce-madi-majhul-vowels",
+              "mithal_waw": "produce-madi-majhul-vowels",
+              "mithal_ya": "produce-madi-majhul-vowels",
+              "ajwaf_waw": "produce-madi-first-vowel",
+              "ajwaf_ya": "produce-madi-first-vowel",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-majhul-vowels",
+              "mahmuz": "produce-madi-majhul-vowels",
+              "mudaaf": "produce-madi-majhul-vowels",
+              "mithal_waw": "produce-madi-majhul-vowels",
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": "produce-madi-majhul-vowels",
+              "ajwaf_ya": "produce-madi-majhul-vowels",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": "produce-madi-majhul-vowels",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-majhul-vowels",
+              "mahmuz": "produce-madi-majhul-vowels",
+              "mudaaf": "produce-madi-first-vowel",
+              "mithal_waw": "produce-madi-majhul-vowels",
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": "produce-madi-first-vowel",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-madi-majhul-vowels",
+              "mahmuz": "produce-madi-majhul-vowels",
+              "mudaaf": "produce-madi-majhul-vowels",
+              "mithal_waw": "produce-madi-majhul-vowels",
+              "mithal_ya": "produce-madi-majhul-vowels",
+              "ajwaf_waw": "produce-madi-first-vowel",
+              "ajwaf_ya": "produce-madi-first-vowel",
+              "naqis_waw": "produce-madi-first-vowel",
+              "naqis_ya": "produce-madi-first-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vowelsInMudariMaruf",
+      "row": "produce",
+      "when": "Present maʿrūf: the letters are right and a vowel is wrong.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-form-i-vowels",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-mudari-prefix-vowel",
+              "mithal_waw": "produce-mudari-form-i-vowels",
+              "mithal_ya": "produce-mudari-form-i-vowels",
+              "ajwaf_waw": "produce-mudari-prefix-vowel",
+              "ajwaf_ya": "produce-mudari-prefix-vowel",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-forms-ii-to-iv-vowels",
+              "mahmuz": "produce-mudari-forms-ii-to-iv-vowels",
+              "mudaaf": "produce-mudari-forms-ii-to-iv-vowels",
+              "mithal_waw": "produce-mudari-forms-ii-to-iv-vowels",
+              "mithal_ya": "produce-mudari-forms-ii-to-iv-vowels",
+              "ajwaf_waw": "produce-mudari-forms-ii-to-iv-vowels",
+              "ajwaf_ya": "produce-mudari-forms-ii-to-iv-vowels",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-forms-ii-to-iv-vowels",
+              "mahmuz": "produce-mudari-forms-ii-to-iv-vowels",
+              "mudaaf": "produce-mudari-prefix-vowel",
+              "mithal_waw": "produce-mudari-forms-ii-to-iv-vowels",
+              "mithal_ya": "produce-mudari-forms-ii-to-iv-vowels",
+              "ajwaf_waw": "produce-mudari-forms-ii-to-iv-vowels",
+              "ajwaf_ya": "produce-mudari-forms-ii-to-iv-vowels",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-forms-ii-to-iv-vowels",
+              "mahmuz": "produce-mudari-forms-ii-to-iv-vowels",
+              "mudaaf": "produce-mudari-forms-ii-to-iv-vowels",
+              "mithal_waw": "produce-mudari-forms-ii-to-iv-vowels",
+              "mithal_ya": "produce-mudari-forms-ii-to-iv-vowels",
+              "ajwaf_waw": "produce-mudari-prefix-vowel",
+              "ajwaf_ya": "produce-mudari-prefix-vowel",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-forms-v-and-vi-vowels",
+              "mahmuz": "produce-mudari-forms-v-and-vi-vowels",
+              "mudaaf": "produce-mudari-forms-v-and-vi-vowels",
+              "mithal_waw": "produce-mudari-forms-v-and-vi-vowels",
+              "mithal_ya": "produce-mudari-forms-v-and-vi-vowels",
+              "ajwaf_waw": "produce-mudari-forms-v-and-vi-vowels",
+              "ajwaf_ya": "produce-mudari-forms-v-and-vi-vowels",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-forms-v-and-vi-vowels",
+              "mahmuz": "produce-mudari-forms-v-and-vi-vowels",
+              "mudaaf": "produce-mudari-prefix-vowel",
+              "mithal_waw": "produce-mudari-forms-v-and-vi-vowels",
+              "mithal_ya": "produce-mudari-forms-v-and-vi-vowels",
+              "ajwaf_waw": "produce-mudari-forms-v-and-vi-vowels",
+              "ajwaf_ya": "produce-mudari-forms-v-and-vi-vowels",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-forms-vii-to-x-vowels",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-mudari-prefix-vowel",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": "produce-mudari-prefix-vowel",
+              "ajwaf_ya": "produce-mudari-prefix-vowel",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-forms-vii-to-x-vowels",
+              "mahmuz": "produce-mudari-forms-vii-to-x-vowels",
+              "mudaaf": "produce-mudari-prefix-vowel",
+              "mithal_waw": "produce-mudari-forms-vii-to-x-vowels",
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": "produce-mudari-prefix-vowel",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-forms-vii-to-x-vowels",
+              "mahmuz": "produce-mudari-forms-vii-to-x-vowels",
+              "mudaaf": "produce-mudari-forms-vii-to-x-vowels",
+              "mithal_waw": "produce-mudari-forms-vii-to-x-vowels",
+              "mithal_ya": "produce-mudari-forms-vii-to-x-vowels",
+              "ajwaf_waw": "produce-mudari-prefix-vowel",
+              "ajwaf_ya": "produce-mudari-prefix-vowel",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vowelsInMudariMajhul",
+      "row": "produce",
+      "when": "Present majhūl: the letters are right and a vowel is wrong.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-majhul-vowels",
+              "mahmuz": "produce-mudari-prefix-vowel",
+              "mudaaf": "produce-mudari-prefix-vowel",
+              "mithal_waw": "produce-mudari-majhul-vowels",
+              "mithal_ya": "produce-mudari-majhul-vowels",
+              "ajwaf_waw": "produce-mudari-prefix-vowel",
+              "ajwaf_ya": "produce-mudari-prefix-vowel",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-majhul-vowels",
+              "mahmuz": "produce-mudari-prefix-vowel",
+              "mudaaf": "produce-mudari-majhul-vowels",
+              "mithal_waw": "produce-mudari-majhul-vowels",
+              "mithal_ya": "produce-mudari-majhul-vowels",
+              "ajwaf_waw": "produce-mudari-majhul-vowels",
+              "ajwaf_ya": "produce-mudari-majhul-vowels",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-majhul-vowels",
+              "mahmuz": "produce-mudari-majhul-vowels",
+              "mudaaf": "produce-mudari-prefix-vowel",
+              "mithal_waw": "produce-mudari-majhul-vowels",
+              "mithal_ya": "produce-mudari-majhul-vowels",
+              "ajwaf_waw": "produce-mudari-majhul-vowels",
+              "ajwaf_ya": "produce-mudari-majhul-vowels",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-majhul-vowels",
+              "mahmuz": "produce-mudari-prefix-vowel",
+              "mudaaf": "produce-mudari-majhul-vowels",
+              "mithal_waw": "produce-mudari-majhul-vowels",
+              "mithal_ya": "produce-mudari-majhul-vowels",
+              "ajwaf_waw": "produce-mudari-prefix-vowel",
+              "ajwaf_ya": "produce-mudari-prefix-vowel",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-majhul-vowels",
+              "mahmuz": "produce-mudari-majhul-vowels",
+              "mudaaf": "produce-mudari-majhul-vowels",
+              "mithal_waw": "produce-mudari-majhul-vowels",
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": "produce-mudari-majhul-vowels",
+              "ajwaf_ya": "produce-mudari-majhul-vowels",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": "produce-mudari-prefix-vowel",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-majhul-vowels",
+              "mahmuz": "produce-mudari-prefix-vowel",
+              "mudaaf": "produce-mudari-majhul-vowels",
+              "mithal_waw": "produce-mudari-majhul-vowels",
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": "produce-mudari-prefix-vowel",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-mudari-majhul-vowels",
+              "mahmuz": "produce-mudari-majhul-vowels",
+              "mudaaf": "produce-mudari-majhul-vowels",
+              "mithal_waw": "produce-mudari-majhul-vowels",
+              "mithal_ya": "produce-mudari-majhul-vowels",
+              "ajwaf_waw": "produce-mudari-prefix-vowel",
+              "ajwaf_ya": "produce-mudari-prefix-vowel",
+              "naqis_waw": "produce-mudari-prefix-vowel",
+              "naqis_ya": "produce-mudari-prefix-vowel",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vowelsInAmr",
+      "row": "produce",
+      "when": "Command: the letters are right and a vowel is wrong.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-form-i-vowels",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": {
+                "noTip": "notWritten"
+              },
+              "mithal_waw": {
+                "noTip": "notWritten"
+              },
+              "mithal_ya": "produce-amr-form-i-vowels",
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "notWritten"
+              },
+              "naqis_waw": {
+                "noTip": "notWritten"
+              },
+              "naqis_ya": {
+                "noTip": "notWritten"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-drops-the-prefix",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-amr-drops-the-prefix",
+              "mithal_waw": "produce-amr-drops-the-prefix",
+              "mithal_ya": "produce-amr-drops-the-prefix",
+              "ajwaf_waw": "produce-amr-drops-the-prefix",
+              "ajwaf_ya": "produce-amr-drops-the-prefix",
+              "naqis_waw": "produce-amr-drops-the-prefix",
+              "naqis_ya": {
+                "noTip": "notWritten"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-drops-the-prefix",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-amr-drops-the-prefix",
+              "mithal_waw": "produce-amr-drops-the-prefix",
+              "mithal_ya": "produce-amr-drops-the-prefix",
+              "ajwaf_waw": "produce-amr-drops-the-prefix",
+              "ajwaf_ya": "produce-amr-drops-the-prefix",
+              "naqis_waw": "produce-amr-drops-the-prefix",
+              "naqis_ya": "produce-amr-drops-the-prefix",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-form-iv-vowels",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-amr-form-iv-vowels",
+              "mithal_waw": {
+                "noTip": "notWritten"
+              },
+              "mithal_ya": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_waw": "produce-amr-form-iv-vowels",
+              "ajwaf_ya": "produce-amr-form-iv-vowels",
+              "naqis_waw": "produce-amr-form-iv-vowels",
+              "naqis_ya": "produce-amr-form-iv-vowels",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-drops-the-prefix",
+              "mahmuz": "produce-amr-drops-the-prefix",
+              "mudaaf": "produce-amr-drops-the-prefix",
+              "mithal_waw": "produce-amr-drops-the-prefix",
+              "mithal_ya": "produce-amr-drops-the-prefix",
+              "ajwaf_waw": "produce-amr-drops-the-prefix",
+              "ajwaf_ya": "produce-amr-drops-the-prefix",
+              "naqis_waw": "produce-amr-drops-the-prefix",
+              "naqis_ya": "produce-amr-drops-the-prefix",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-drops-the-prefix",
+              "mahmuz": "produce-amr-drops-the-prefix",
+              "mudaaf": "produce-amr-drops-the-prefix",
+              "mithal_waw": "produce-amr-drops-the-prefix",
+              "mithal_ya": "produce-amr-drops-the-prefix",
+              "ajwaf_waw": "produce-amr-drops-the-prefix",
+              "ajwaf_ya": "produce-amr-drops-the-prefix",
+              "naqis_waw": "produce-amr-drops-the-prefix",
+              "naqis_ya": "produce-amr-drops-the-prefix",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-forms-vii-to-x-vowels",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-amr-forms-vii-to-x-vowels",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": "produce-amr-forms-vii-to-x-vowels",
+              "ajwaf_ya": "produce-amr-forms-vii-to-x-vowels",
+              "naqis_waw": "produce-amr-forms-vii-to-x-vowels",
+              "naqis_ya": "produce-amr-forms-vii-to-x-vowels",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-forms-vii-to-x-vowels",
+              "mahmuz": "produce-amr-forms-vii-to-x-vowels",
+              "mudaaf": "produce-amr-forms-vii-to-x-vowels",
+              "mithal_waw": "produce-amr-forms-vii-to-x-vowels",
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": "produce-amr-forms-vii-to-x-vowels",
+              "naqis_waw": "produce-amr-forms-vii-to-x-vowels",
+              "naqis_ya": "produce-amr-forms-vii-to-x-vowels",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-amr-forms-vii-to-x-vowels",
+              "mahmuz": "produce-amr-forms-vii-to-x-vowels",
+              "mudaaf": "produce-amr-forms-vii-to-x-vowels",
+              "mithal_waw": "produce-amr-forms-vii-to-x-vowels",
+              "mithal_ya": "produce-amr-forms-vii-to-x-vowels",
+              "ajwaf_waw": "produce-amr-forms-vii-to-x-vowels",
+              "ajwaf_ya": "produce-amr-forms-vii-to-x-vowels",
+              "naqis_waw": "produce-amr-forms-vii-to-x-vowels",
+              "naqis_ya": "produce-amr-forms-vii-to-x-vowels",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lettersByForm",
+      "row": "produce",
+      "when": "The letters are wrong.",
+      "cell": {
+        "splitBy": "form",
+        "boxes": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "notWritten"
+              },
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": {
+                "noTip": "notWritten"
+              },
+              "mithal_waw": {
+                "noTip": "notWritten"
+              },
+              "mithal_ya": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "notWritten"
+              },
+              "naqis_waw": {
+                "noTip": "notWritten"
+              },
+              "naqis_ya": {
+                "noTip": "notWritten"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-form-ii-letters",
+              "mahmuz": "produce-form-ii-letters",
+              "mudaaf": "produce-form-ii-letters",
+              "mithal_waw": "produce-form-ii-letters",
+              "mithal_ya": "produce-form-ii-letters",
+              "ajwaf_waw": "produce-form-ii-letters",
+              "ajwaf_ya": "produce-form-ii-letters",
+              "naqis_waw": "produce-form-ii-letters",
+              "naqis_ya": "produce-form-ii-letters",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-form-iii-letters",
+              "mahmuz": "produce-form-iii-letters",
+              "mudaaf": "produce-form-iii-letters",
+              "mithal_waw": "produce-form-iii-letters",
+              "mithal_ya": "produce-form-iii-letters",
+              "ajwaf_waw": "produce-form-iii-letters",
+              "ajwaf_ya": "produce-form-iii-letters",
+              "naqis_waw": "produce-form-iii-letters",
+              "naqis_ya": "produce-form-iii-letters",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-form-iv-letters",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-form-iv-letters",
+              "mithal_waw": "produce-form-iv-letters",
+              "mithal_ya": "produce-form-iv-letters",
+              "ajwaf_waw": "produce-form-iv-letters",
+              "ajwaf_ya": "produce-form-iv-letters",
+              "naqis_waw": "produce-form-iv-letters",
+              "naqis_ya": "produce-form-iv-letters",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-form-v-letters",
+              "mahmuz": "produce-form-v-letters",
+              "mudaaf": "produce-form-v-letters",
+              "mithal_waw": "produce-form-v-letters",
+              "mithal_ya": "produce-form-v-letters",
+              "ajwaf_waw": "produce-form-v-letters",
+              "ajwaf_ya": "produce-form-v-letters",
+              "naqis_waw": "produce-form-v-letters",
+              "naqis_ya": "produce-form-v-letters",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-form-vi-letters",
+              "mahmuz": "produce-form-vi-letters",
+              "mudaaf": "produce-form-vi-letters",
+              "mithal_waw": "produce-form-vi-letters",
+              "mithal_ya": "produce-form-vi-letters",
+              "ajwaf_waw": "produce-form-vi-letters",
+              "ajwaf_ya": "produce-form-vi-letters",
+              "naqis_waw": "produce-form-vi-letters",
+              "naqis_ya": "produce-form-vi-letters",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-form-vii-letters",
+              "mahmuz": {
+                "noTip": "notWritten"
+              },
+              "mudaaf": "produce-form-vii-letters",
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": "produce-form-vii-letters",
+              "ajwaf_ya": "produce-form-vii-letters",
+              "naqis_waw": "produce-form-vii-letters",
+              "naqis_ya": "produce-form-vii-letters",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-form-viii-letters",
+              "mahmuz": "produce-form-viii-letters",
+              "mudaaf": "produce-form-viii-letters",
+              "mithal_waw": {
+                "noTip": "notWritten"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "notWritten"
+              },
+              "ajwaf_ya": {
+                "noTip": "notWritten"
+              },
+              "naqis_waw": "produce-form-viii-letters",
+              "naqis_ya": "produce-form-viii-letters",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": {
+                "noTip": "noWords"
+              },
+              "mahmuz": {
+                "noTip": "noWords"
+              },
+              "mudaaf": {
+                "noTip": "noWords"
+              },
+              "mithal_waw": {
+                "noTip": "noWords"
+              },
+              "mithal_ya": {
+                "noTip": "noWords"
+              },
+              "ajwaf_waw": {
+                "noTip": "noWords"
+              },
+              "ajwaf_ya": {
+                "noTip": "noWords"
+              },
+              "naqis_waw": {
+                "noTip": "noWords"
+              },
+              "naqis_ya": {
+                "noTip": "noWords"
+              },
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "produce-form-x-letters",
+              "mahmuz": "produce-form-x-letters",
+              "mudaaf": "produce-form-x-letters",
+              "mithal_waw": "produce-form-x-letters",
+              "mithal_ya": "produce-form-x-letters",
+              "ajwaf_waw": "produce-form-x-letters",
+              "ajwaf_ya": "produce-form-x-letters",
+              "naqis_waw": "produce-form-x-letters",
+              "naqis_ya": "produce-form-x-letters",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fromMeaningWillNot",
+      "row": "fromMeaning",
+      "when": "'Will not' is لَنْ.",
+      "cell": "from-meaning-will-not-is-lan"
+    },
+    {
+      "id": "fromMeaningDidNot",
+      "row": "fromMeaning",
+      "when": "'Did not' is لَمْ.",
+      "cell": "from-meaning-did-not-is-lam"
+    },
+    {
+      "id": "fromMeaningCommand",
+      "row": "fromMeaning",
+      "when": "A command and another tense were mixed up.",
+      "cell": "from-meaning-command-is-amr"
+    },
+    {
+      "id": "fromMeaningPastOrPresent",
+      "row": "fromMeaning",
+      "when": "Past and present were mixed up.",
+      "cell": "from-meaning-past-or-present"
+    }
+  ]
+}

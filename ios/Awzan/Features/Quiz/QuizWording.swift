@@ -2,6 +2,7 @@
 
 import SarfCore
 import SarfQuiz
+import SarfTips
 
 extension WordSpec {
     // CHOICE: the tiles are read off the word spec's root key, not off the Root looked

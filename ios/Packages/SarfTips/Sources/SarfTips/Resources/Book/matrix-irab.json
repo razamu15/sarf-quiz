@@ -1,0 +1,2778 @@
+{
+  "id": "irab",
+  "grids": [
+    {
+      "tense": "mudari",
+      "lines": [
+        "raf",
+        "nasb",
+        "jazm",
+        "mabni"
+      ],
+      "cells": {
+        "raf": {
+          "nasb": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-fatha",
+                  "mahmuz": "irab-damma-or-fatha",
+                  "mudaaf": "irab-damma-or-fatha",
+                  "mithal_waw": "irab-damma-or-fatha",
+                  "mithal_ya": "irab-damma-or-fatha",
+                  "ajwaf_waw": "irab-damma-or-fatha",
+                  "ajwaf_ya": "irab-damma-or-fatha",
+                  "naqis_waw": "irab-naqis-fatha",
+                  "naqis_ya": "irab-naqis-fatha",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-fatha",
+                  "mahmuz": "irab-damma-or-fatha",
+                  "mudaaf": "irab-damma-or-fatha",
+                  "mithal_waw": "irab-damma-or-fatha",
+                  "mithal_ya": "irab-damma-or-fatha",
+                  "ajwaf_waw": "irab-damma-or-fatha",
+                  "ajwaf_ya": "irab-damma-or-fatha",
+                  "naqis_waw": "irab-naqis-fatha",
+                  "naqis_ya": "irab-naqis-fatha",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-fatha",
+                  "mahmuz": "irab-damma-or-fatha",
+                  "mudaaf": "irab-damma-or-fatha",
+                  "mithal_waw": "irab-damma-or-fatha",
+                  "mithal_ya": "irab-damma-or-fatha",
+                  "ajwaf_waw": "irab-damma-or-fatha",
+                  "ajwaf_ya": "irab-damma-or-fatha",
+                  "naqis_waw": "irab-naqis-fatha",
+                  "naqis_ya": "irab-naqis-fatha",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-fatha",
+                  "mahmuz": "irab-damma-or-fatha",
+                  "mudaaf": "irab-damma-or-fatha",
+                  "mithal_waw": "irab-damma-or-fatha",
+                  "mithal_ya": "irab-damma-or-fatha",
+                  "ajwaf_waw": "irab-damma-or-fatha",
+                  "ajwaf_ya": "irab-damma-or-fatha",
+                  "naqis_waw": "irab-naqis-fatha",
+                  "naqis_ya": "irab-naqis-fatha",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1p": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-fatha",
+                  "mahmuz": "irab-damma-or-fatha",
+                  "mudaaf": "irab-damma-or-fatha",
+                  "mithal_waw": "irab-damma-or-fatha",
+                  "mithal_ya": "irab-damma-or-fatha",
+                  "ajwaf_waw": "irab-damma-or-fatha",
+                  "ajwaf_ya": "irab-damma-or-fatha",
+                  "naqis_waw": "irab-naqis-fatha",
+                  "naqis_ya": "irab-naqis-fatha",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          },
+          "jazm": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-sukun",
+                  "mahmuz": "irab-damma-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-damma-or-sukun",
+                  "mithal_ya": "irab-damma-or-sukun",
+                  "ajwaf_waw": "irab-damma-or-sukun",
+                  "ajwaf_ya": "irab-damma-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-sukun",
+                  "mahmuz": "irab-damma-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-damma-or-sukun",
+                  "mithal_ya": "irab-damma-or-sukun",
+                  "ajwaf_waw": "irab-damma-or-sukun",
+                  "ajwaf_ya": "irab-damma-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-sukun",
+                  "mahmuz": "irab-damma-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-damma-or-sukun",
+                  "mithal_ya": "irab-damma-or-sukun",
+                  "ajwaf_waw": "irab-damma-or-sukun",
+                  "ajwaf_ya": "irab-damma-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-sukun",
+                  "mahmuz": "irab-damma-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-damma-or-sukun",
+                  "mithal_ya": "irab-damma-or-sukun",
+                  "ajwaf_waw": "irab-damma-or-sukun",
+                  "ajwaf_ya": "irab-damma-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1p": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-sukun",
+                  "mahmuz": "irab-damma-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-damma-or-sukun",
+                  "mithal_ya": "irab-damma-or-sukun",
+                  "ajwaf_waw": "irab-damma-or-sukun",
+                  "ajwaf_ya": "irab-damma-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          },
+          "mabni": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1p": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nasb": {
+          "raf": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-fatha",
+                  "mahmuz": "irab-damma-or-fatha",
+                  "mudaaf": "irab-damma-or-fatha",
+                  "mithal_waw": "irab-damma-or-fatha",
+                  "mithal_ya": "irab-damma-or-fatha",
+                  "ajwaf_waw": "irab-damma-or-fatha",
+                  "ajwaf_ya": "irab-damma-or-fatha",
+                  "naqis_waw": "irab-naqis-fatha",
+                  "naqis_ya": "irab-naqis-fatha",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-fatha",
+                  "mahmuz": "irab-damma-or-fatha",
+                  "mudaaf": "irab-damma-or-fatha",
+                  "mithal_waw": "irab-damma-or-fatha",
+                  "mithal_ya": "irab-damma-or-fatha",
+                  "ajwaf_waw": "irab-damma-or-fatha",
+                  "ajwaf_ya": "irab-damma-or-fatha",
+                  "naqis_waw": "irab-naqis-fatha",
+                  "naqis_ya": "irab-naqis-fatha",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-fatha",
+                  "mahmuz": "irab-damma-or-fatha",
+                  "mudaaf": "irab-damma-or-fatha",
+                  "mithal_waw": "irab-damma-or-fatha",
+                  "mithal_ya": "irab-damma-or-fatha",
+                  "ajwaf_waw": "irab-damma-or-fatha",
+                  "ajwaf_ya": "irab-damma-or-fatha",
+                  "naqis_waw": "irab-naqis-fatha",
+                  "naqis_ya": "irab-naqis-fatha",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-fatha",
+                  "mahmuz": "irab-damma-or-fatha",
+                  "mudaaf": "irab-damma-or-fatha",
+                  "mithal_waw": "irab-damma-or-fatha",
+                  "mithal_ya": "irab-damma-or-fatha",
+                  "ajwaf_waw": "irab-damma-or-fatha",
+                  "ajwaf_ya": "irab-damma-or-fatha",
+                  "naqis_waw": "irab-naqis-fatha",
+                  "naqis_ya": "irab-naqis-fatha",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1p": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-fatha",
+                  "mahmuz": "irab-damma-or-fatha",
+                  "mudaaf": "irab-damma-or-fatha",
+                  "mithal_waw": "irab-damma-or-fatha",
+                  "mithal_ya": "irab-damma-or-fatha",
+                  "ajwaf_waw": "irab-damma-or-fatha",
+                  "ajwaf_ya": "irab-damma-or-fatha",
+                  "naqis_waw": "irab-naqis-fatha",
+                  "naqis_ya": "irab-naqis-fatha",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          },
+          "jazm": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-fatha-or-sukun",
+                  "mahmuz": "irab-fatha-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-fatha-or-sukun",
+                  "mithal_ya": "irab-fatha-or-sukun",
+                  "ajwaf_waw": "irab-fatha-or-sukun",
+                  "ajwaf_ya": "irab-fatha-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-fatha-or-sukun",
+                  "mahmuz": "irab-fatha-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-fatha-or-sukun",
+                  "mithal_ya": "irab-fatha-or-sukun",
+                  "ajwaf_waw": "irab-fatha-or-sukun",
+                  "ajwaf_ya": "irab-fatha-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-fatha-or-sukun",
+                  "mahmuz": "irab-fatha-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-fatha-or-sukun",
+                  "mithal_ya": "irab-fatha-or-sukun",
+                  "ajwaf_waw": "irab-fatha-or-sukun",
+                  "ajwaf_ya": "irab-fatha-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-fatha-or-sukun",
+                  "mahmuz": "irab-fatha-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-fatha-or-sukun",
+                  "mithal_ya": "irab-fatha-or-sukun",
+                  "ajwaf_waw": "irab-fatha-or-sukun",
+                  "ajwaf_ya": "irab-fatha-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1p": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-fatha-or-sukun",
+                  "mahmuz": "irab-fatha-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-fatha-or-sukun",
+                  "mithal_ya": "irab-fatha-or-sukun",
+                  "ajwaf_waw": "irab-fatha-or-sukun",
+                  "ajwaf_ya": "irab-fatha-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          },
+          "mabni": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1p": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "jazm": {
+          "raf": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-sukun",
+                  "mahmuz": "irab-damma-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-damma-or-sukun",
+                  "mithal_ya": "irab-damma-or-sukun",
+                  "ajwaf_waw": "irab-damma-or-sukun",
+                  "ajwaf_ya": "irab-damma-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-sukun",
+                  "mahmuz": "irab-damma-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-damma-or-sukun",
+                  "mithal_ya": "irab-damma-or-sukun",
+                  "ajwaf_waw": "irab-damma-or-sukun",
+                  "ajwaf_ya": "irab-damma-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-sukun",
+                  "mahmuz": "irab-damma-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-damma-or-sukun",
+                  "mithal_ya": "irab-damma-or-sukun",
+                  "ajwaf_waw": "irab-damma-or-sukun",
+                  "ajwaf_ya": "irab-damma-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-kept-or-dropped",
+                  "mahmuz": "irab-nun-kept-or-dropped",
+                  "mudaaf": "irab-nun-kept-or-dropped",
+                  "mithal_waw": "irab-nun-kept-or-dropped",
+                  "mithal_ya": "irab-nun-kept-or-dropped",
+                  "ajwaf_waw": "irab-nun-kept-or-dropped",
+                  "ajwaf_ya": "irab-nun-kept-or-dropped",
+                  "naqis_waw": "irab-nun-kept-or-dropped",
+                  "naqis_ya": "irab-nun-kept-or-dropped",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-sukun",
+                  "mahmuz": "irab-damma-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-damma-or-sukun",
+                  "mithal_ya": "irab-damma-or-sukun",
+                  "ajwaf_waw": "irab-damma-or-sukun",
+                  "ajwaf_ya": "irab-damma-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1p": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-damma-or-sukun",
+                  "mahmuz": "irab-damma-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-damma-or-sukun",
+                  "mithal_ya": "irab-damma-or-sukun",
+                  "ajwaf_waw": "irab-damma-or-sukun",
+                  "ajwaf_ya": "irab-damma-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          },
+          "nasb": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-fatha-or-sukun",
+                  "mahmuz": "irab-fatha-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-fatha-or-sukun",
+                  "mithal_ya": "irab-fatha-or-sukun",
+                  "ajwaf_waw": "irab-fatha-or-sukun",
+                  "ajwaf_ya": "irab-fatha-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-fatha-or-sukun",
+                  "mahmuz": "irab-fatha-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-fatha-or-sukun",
+                  "mithal_ya": "irab-fatha-or-sukun",
+                  "ajwaf_waw": "irab-fatha-or-sukun",
+                  "ajwaf_ya": "irab-fatha-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-fatha-or-sukun",
+                  "mahmuz": "irab-fatha-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-fatha-or-sukun",
+                  "mithal_ya": "irab-fatha-or-sukun",
+                  "ajwaf_waw": "irab-fatha-or-sukun",
+                  "ajwaf_ya": "irab-fatha-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "notWritten"
+                  },
+                  "mahmuz": {
+                    "noTip": "notWritten"
+                  },
+                  "mudaaf": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "mithal_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_waw": {
+                    "noTip": "notWritten"
+                  },
+                  "naqis_ya": {
+                    "noTip": "notWritten"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-fatha-or-sukun",
+                  "mahmuz": "irab-fatha-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-fatha-or-sukun",
+                  "mithal_ya": "irab-fatha-or-sukun",
+                  "ajwaf_waw": "irab-fatha-or-sukun",
+                  "ajwaf_ya": "irab-fatha-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1p": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-fatha-or-sukun",
+                  "mahmuz": "irab-fatha-or-sukun",
+                  "mudaaf": "irab-doubled-jazm",
+                  "mithal_waw": "irab-fatha-or-sukun",
+                  "mithal_ya": "irab-fatha-or-sukun",
+                  "ajwaf_waw": "irab-fatha-or-sukun",
+                  "ajwaf_ya": "irab-fatha-or-sukun",
+                  "naqis_waw": "irab-naqis-jazm-drops",
+                  "naqis_ya": "irab-naqis-jazm-drops",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          },
+          "mabni": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "3fp": {
+                "noTip": "noWords"
+              },
+              "2ms": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2md": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2mp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fs": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fd": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2fp": {
+                "noTip": "noWords"
+              },
+              "1s": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1p": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-mudari-takes-irab",
+                  "mahmuz": "irab-mudari-takes-irab",
+                  "mudaaf": "irab-mudari-takes-irab",
+                  "mithal_waw": "irab-mudari-takes-irab",
+                  "mithal_ya": "irab-mudari-takes-irab",
+                  "ajwaf_waw": "irab-mudari-takes-irab",
+                  "ajwaf_ya": "irab-mudari-takes-irab",
+                  "naqis_waw": "irab-mudari-takes-irab",
+                  "naqis_ya": "irab-mudari-takes-irab",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "mabni": {
+          "raf": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "noTip": "noWords"
+              },
+              "3md": {
+                "noTip": "noWords"
+              },
+              "3mp": {
+                "noTip": "noWords"
+              },
+              "3fs": {
+                "noTip": "noWords"
+              },
+              "3fd": {
+                "noTip": "noWords"
+              },
+              "3fp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-al-niswa-mabni",
+                  "mahmuz": "irab-nun-al-niswa-mabni",
+                  "mudaaf": "irab-nun-al-niswa-mabni",
+                  "mithal_waw": "irab-nun-al-niswa-mabni",
+                  "mithal_ya": "irab-nun-al-niswa-mabni",
+                  "ajwaf_waw": "irab-nun-al-niswa-mabni",
+                  "ajwaf_ya": "irab-nun-al-niswa-mabni",
+                  "naqis_waw": "irab-nun-al-niswa-mabni",
+                  "naqis_ya": "irab-nun-al-niswa-mabni",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2ms": {
+                "noTip": "noWords"
+              },
+              "2md": {
+                "noTip": "noWords"
+              },
+              "2mp": {
+                "noTip": "noWords"
+              },
+              "2fs": {
+                "noTip": "noWords"
+              },
+              "2fd": {
+                "noTip": "noWords"
+              },
+              "2fp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-al-niswa-mabni",
+                  "mahmuz": "irab-nun-al-niswa-mabni",
+                  "mudaaf": "irab-nun-al-niswa-mabni",
+                  "mithal_waw": "irab-nun-al-niswa-mabni",
+                  "mithal_ya": "irab-nun-al-niswa-mabni",
+                  "ajwaf_waw": "irab-nun-al-niswa-mabni",
+                  "ajwaf_ya": "irab-nun-al-niswa-mabni",
+                  "naqis_waw": "irab-nun-al-niswa-mabni",
+                  "naqis_ya": "irab-nun-al-niswa-mabni",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1s": {
+                "noTip": "noWords"
+              },
+              "1p": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "nasb": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "noTip": "noWords"
+              },
+              "3md": {
+                "noTip": "noWords"
+              },
+              "3mp": {
+                "noTip": "noWords"
+              },
+              "3fs": {
+                "noTip": "noWords"
+              },
+              "3fd": {
+                "noTip": "noWords"
+              },
+              "3fp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-al-niswa-mabni",
+                  "mahmuz": "irab-nun-al-niswa-mabni",
+                  "mudaaf": "irab-nun-al-niswa-mabni",
+                  "mithal_waw": "irab-nun-al-niswa-mabni",
+                  "mithal_ya": "irab-nun-al-niswa-mabni",
+                  "ajwaf_waw": "irab-nun-al-niswa-mabni",
+                  "ajwaf_ya": "irab-nun-al-niswa-mabni",
+                  "naqis_waw": "irab-nun-al-niswa-mabni",
+                  "naqis_ya": "irab-nun-al-niswa-mabni",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2ms": {
+                "noTip": "noWords"
+              },
+              "2md": {
+                "noTip": "noWords"
+              },
+              "2mp": {
+                "noTip": "noWords"
+              },
+              "2fs": {
+                "noTip": "noWords"
+              },
+              "2fd": {
+                "noTip": "noWords"
+              },
+              "2fp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-al-niswa-mabni",
+                  "mahmuz": "irab-nun-al-niswa-mabni",
+                  "mudaaf": "irab-nun-al-niswa-mabni",
+                  "mithal_waw": "irab-nun-al-niswa-mabni",
+                  "mithal_ya": "irab-nun-al-niswa-mabni",
+                  "ajwaf_waw": "irab-nun-al-niswa-mabni",
+                  "ajwaf_ya": "irab-nun-al-niswa-mabni",
+                  "naqis_waw": "irab-nun-al-niswa-mabni",
+                  "naqis_ya": "irab-nun-al-niswa-mabni",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1s": {
+                "noTip": "noWords"
+              },
+              "1p": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "jazm": {
+            "splitBy": "pronoun",
+            "boxes": {
+              "3ms": {
+                "noTip": "noWords"
+              },
+              "3md": {
+                "noTip": "noWords"
+              },
+              "3mp": {
+                "noTip": "noWords"
+              },
+              "3fs": {
+                "noTip": "noWords"
+              },
+              "3fd": {
+                "noTip": "noWords"
+              },
+              "3fp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-al-niswa-mabni",
+                  "mahmuz": "irab-nun-al-niswa-mabni",
+                  "mudaaf": "irab-nun-al-niswa-mabni",
+                  "mithal_waw": "irab-nun-al-niswa-mabni",
+                  "mithal_ya": "irab-nun-al-niswa-mabni",
+                  "ajwaf_waw": "irab-nun-al-niswa-mabni",
+                  "ajwaf_ya": "irab-nun-al-niswa-mabni",
+                  "naqis_waw": "irab-nun-al-niswa-mabni",
+                  "naqis_ya": "irab-nun-al-niswa-mabni",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "2ms": {
+                "noTip": "noWords"
+              },
+              "2md": {
+                "noTip": "noWords"
+              },
+              "2mp": {
+                "noTip": "noWords"
+              },
+              "2fs": {
+                "noTip": "noWords"
+              },
+              "2fd": {
+                "noTip": "noWords"
+              },
+              "2fp": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "irab-nun-al-niswa-mabni",
+                  "mahmuz": "irab-nun-al-niswa-mabni",
+                  "mudaaf": "irab-nun-al-niswa-mabni",
+                  "mithal_waw": "irab-nun-al-niswa-mabni",
+                  "mithal_ya": "irab-nun-al-niswa-mabni",
+                  "ajwaf_waw": "irab-nun-al-niswa-mabni",
+                  "ajwaf_ya": "irab-nun-al-niswa-mabni",
+                  "naqis_waw": "irab-nun-al-niswa-mabni",
+                  "naqis_ya": "irab-nun-al-niswa-mabni",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "1s": {
+                "noTip": "noWords"
+              },
+              "1p": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

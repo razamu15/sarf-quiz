@@ -4,6 +4,7 @@ import SarfCore
 import Testing
 @testable import Awzan
 @testable import SarfQuiz
+@testable import SarfTips
 
 /// A model over a run that asks these questions.
 ///
@@ -52,7 +53,7 @@ struct QuizModelSheetTests {
                        AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"),
                        AnswerSheetFact(label: "Pronoun", arabic: "هِيَ", english: "she")],
                 notes: ["One written form, several readings: who the doer can be."]),
-            tips: [sheetTip("Pronoun", .doerSameHiyaAnta)],
+            tips: [sheetTip("Pronoun", .named("doer-same-hiya-anta"))],
             continueStep: .seeResults)
         #expect(model.answerSheet == expected)
         #expect(model.answerSheet?.verdict == .cross)
@@ -67,8 +68,8 @@ struct QuizModelSheetTests {
         QuizModelAnswers.taNsuru(model, wrong: [.tense, .doer])
         #expect(model.answerSheet?.verdictNote == "2 mistakes")
         #expect(model.answerSheet?.incorrectRows == ["Tense", "Pronoun"])
-        #expect(model.answerSheet?.tips == [sheetTip("Tense", .tensePrefixInFront),
-                                            sheetTip("Pronoun", .doerSameHiyaAnta)])
+        #expect(model.answerSheet?.tips == [sheetTip("Tense", .named("tense-prefix-in-front")),
+                                            sheetTip("Pronoun", .named("doer-same-hiya-anta"))])
     }
 
     /// Every row missed: a tip for each, in card order, under the name the card gives the row. Nothing caps them.
@@ -82,7 +83,7 @@ struct QuizModelSheetTests {
         model.check()
         let sheet = try #require(model.answerSheet)
         #expect(sheet.tips.map(\.rowName) == ["Form", "Tense", "Iʿrāb", "Voice", "Pronoun"])
-        #expect(sheet.tips[3] == sheetTip("Voice", .voicePrefixDamma))
+        #expect(sheet.tips[3] == sheetTip("Voice", .named("voice-prefix-damma")))
     }
 
     /// A right card: Correct, no note and no tips; the chart is still there.
@@ -131,7 +132,7 @@ struct QuizModelSheetTests {
                                                        note: "It diverges at letter 4."))
         #expect(sheet.verdictNote == nil)
         #expect(sheet.seeWhy == "See why")
-        #expect(sheet.tips == [sheetTip(nil, .produceNasbFatha)])
+        #expect(sheet.tips == [sheetTip(nil, .named("produce-nasb-fatha"))])
         #expect(sheet.fullTable?.outlinedSlots == [.p3ms])
     }
 

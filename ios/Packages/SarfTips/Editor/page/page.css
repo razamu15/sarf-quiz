@@ -1,0 +1,76 @@
+/* The page: fonts, the top row, the two halves and the line at the foot. Colours and sizes come from Midād's tokens. */
+
+@font-face { font-family: "Scheherazade New"; src: url("/fonts/ScheherazadeNew-Regular.ttf"); }
+@font-face { font-family: Newsreader; src: url("/fonts/Newsreader.ttf"); font-weight: 200 800; }
+/* The Arabic inside an English sentence: the app sets it at 21 beside English at 15, which is 1.4 times. */
+@font-face {
+  font-family: "Arabic in text"; src: url("/fonts/ScheherazadeNew-Regular.ttf");
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 140%;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr);
+  background: var(--ground); color: var(--ink); font: 14px/20px var(--font-sans);
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.ar { font-family: var(--font-arabic); font-size: 1.4em; line-height: 1; letter-spacing: normal; unicode-bidi: isolate; white-space: nowrap; }
+.pronoun { white-space: nowrap; }
+.line-name .pronoun + .pronoun { margin-left: .35em; }
+.pronoun small { margin-left: 3px; font-size: 10px; color: var(--ink-muted); }
+kbd { margin-left: 8px; font: 12px/1 var(--font-sans); opacity: .6; }
+
+#top { display: flex; align-items: center; gap: 24px; padding: 0 24px; border-bottom: 1px solid var(--line); }
+#tabs { display: flex; gap: 4px; flex: 1; align-self: stretch; }
+.tab {
+  position: relative; padding: 14px 12px 15px; border: 0; background: none; font: 500 18px/24px var(--font-serif); color: var(--ink-muted); white-space: nowrap;
+}
+.tab small { margin-left: 7px; font: 12px/1 var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.tab::after {
+  content: ""; position: absolute; inset: auto 12px 0; height: 3px; border-radius: 3px 3px 0 0;
+  background: linear-gradient(var(--correct) 0 0) 0 / var(--done) 100% no-repeat var(--fill);
+}
+.tab[aria-pressed=true] { color: var(--ink); }
+.tab[aria-pressed=true]::after { background-color: var(--line-strong); }
+.tab:hover { color: var(--ink); }
+.tab.quieter { margin-left: auto; font: 14px/24px var(--font-sans); }
+
+.field { width: 100%; padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--raised); }
+.field::placeholder { color: var(--ink-muted); }
+#search { position: relative; width: 220px; }
+.search-results {
+  position: absolute; z-index: 5; top: calc(100% + 8px); right: 0; width: 480px; max-height: 70vh; overflow: auto; padding: 8px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--raised); box-shadow: var(--shadow-sheet);
+}
+.tip-list button {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 8px 10px;
+  border: 0; border-radius: var(--radius-xs); background: none; text-align: left; font-family: "Arabic in text", var(--font-sans);
+}
+.tip-list .ar { font-size: 21px; line-height: 34px; }
+.tip-list button:hover, .tip-list button:focus-visible { background: var(--select-soft); outline: none; }
+.note { color: var(--ink-muted); padding: 4px 0; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) var(--panel); min-height: 0; --panel: clamp(440px, 35vw, 520px); }
+[data-tab=voice] main, [data-tab=irab] main, [data-tab=tables] main { --panel: clamp(600px, 50vw, 720px); }
+#stage { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; padding: 14px 24px 16px; }
+#panel { min-height: 0; overflow-y: auto; padding: 18px 24px 72px; border-left: 1px solid var(--line); background: var(--raised); }
+
+.quiet { padding: 5px 11px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: none; white-space: nowrap; }
+.quiet:hover, .quiet[aria-expanded=true] { background: var(--fill); }
+.plain { padding: 2px 0; border: 0; background: none; color: var(--select-line); text-align: left; }
+.plain:hover { text-decoration: underline; }
+.main { padding: 8px 18px; border: 0; border-radius: var(--radius-sm); background: var(--action); color: var(--on-action); font-weight: 600; }
+.main:hover { filter: brightness(1.05); }
+
+#notice { position: fixed; bottom: 16px; right: 24px; z-index: 4; }
+.notice { display: flex; gap: 16px; align-items: center; padding: 8px 16px; border-radius: var(--radius-sm); background: var(--ink); color: var(--ground); }
+.notice .plain { color: inherit; font-weight: 600; }
+.notice.problem { background: var(--sign); color: var(--raised); max-width: 560px; }
+.notice.problem span span { display: block; }
+[data-theme=midad-night] .notice.problem { color: var(--ground); }

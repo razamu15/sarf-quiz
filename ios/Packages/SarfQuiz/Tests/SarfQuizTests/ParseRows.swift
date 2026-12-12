@@ -28,8 +28,8 @@ func rowJudgements(of answer: Answer) -> [AxisJudgement]? {
 ///     يُكْتَبُ    form [i], though IV is right too
 ///
 /// Used by: GradingTests, GradingSmokeTests, AnswerVerdictsTests and
-/// GradingStopTests, which then change one row; ParseQuestionSmokeTests,
-/// QuizRunAnsweringTests and TipLookupSweepTests.
+/// GradingStopTests, which then change one row; ParseQuestionSmokeTests
+/// and QuizRunAnsweringTests.
 func rightPicks(for rows: [AxisRow]) -> [ParseAxis: Set<OptionKey>] {
     // CHOICE: a one-pick row gets its first right chip, as a tap would, since
     // grade() stops on two picks there.

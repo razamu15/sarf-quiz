@@ -40,6 +40,9 @@ PNG (`serve.mjs` takes an optional root argument for it). Then drive it and read
 twice a green test suite has hidden a real break that only a page reload
 surfaced.
 
+**See and edit the tips** with the `tip-editor` config (port 4175). It saves into
+`ios/Packages/SarfTips`, whose README says how tips are stored and chosen.
+
 **Any engine or refactor change needs a parity snapshot**: dump every generated
 word, derived noun, citation and meaning (75,640 lines on 2026-09-21; it grows
 with the lexicon) before touching anything, diff after, and it must be zero. The

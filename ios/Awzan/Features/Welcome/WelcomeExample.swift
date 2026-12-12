@@ -2,6 +2,7 @@
 
 import SarfCore
 import SarfQuiz
+import SarfTips
 
 /// The welcome screen's example, ready to draw: the word, its three facts by the
 /// parse card's own chip labels, the Iʿrāb row's wrong pick beside its right state as
@@ -27,8 +28,9 @@ struct WelcomeExample: Equatable {
     /// The word the pick would have made beside the example's word; nil when either
     /// can't be made, and then the columns hold their labels alone.
     let words: WhyCardWords?
-    /// The Iʿrāb row's tip for the pick: its rule, without its Arabic example.
-    let tip: TipLine
+    /// The Iʿrāb row's tip for the pick: its rule, without its Arabic example. Nil
+    /// when the lexicon has no such word, and then the third step shows none.
+    let tip: TipLine?
 
     /// The example drawn from a word of the SarfQuiz glossary.
     ///
@@ -44,6 +46,7 @@ struct WelcomeExample: Equatable {
             rightLabel: QuizModel.chipLabel(.irabState(example.irabState)),
             words: root.flatMap { example.pickedWordPair(root: $0, conjugation: conjugation) }.map { WhyCardWords($0) },
             // CHOICE: the rule alone. The two columns above it already show the words.
-            tip: TipLine(rule: QuizCopy.tipLine(example.irabTip).rule, arabicExample: nil))
+            tip: root.flatMap { example.irabTip(root: $0) }
+                .map { TipLine(rule: QuizCopy.tipLine($0).rule, arabicExample: nil) })
     }
 }

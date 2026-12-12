@@ -110,8 +110,10 @@ ios/Packages/SarfCore/Sources/SarfCore/
 
 ios/Packages/SarfQuiz/Sources/SarfQuiz/
   Models/                   WordSpec · QuizPlan · Question (Prompt, Response) · Answer · QuestionRule
-  Pool/ · Rules/ · Builders/ · Tips/
+  Pool/ · Rules/ · Builders/
   Grading.swift · QuizRun.swift · Drills.swift · Glossary.swift
+
+ios/Packages/SarfTips/      every tip and which mistake gets it; see its README
 
 Tests/SarfCoreTests/
   GoldenCorpusTests.swift   zero-diff run against the frozen corpus, per verb group
