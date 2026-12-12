@@ -2542,7 +2542,7 @@
     },
     {
       "id": "form-madi-i-ii-ajwaf",
-      "english": "Form II puts a shadda on the ع kalima, so you can see the real wāw or yāʾ: قَوَّلَ. In Form I the weak letter just matches the ḥaraka before it, or we drop it: قَالَ, قُلْتَ.",
+      "english": "Form II puts a shadda on the ع kalima, so you can see the real wāw or yāʾ: قَوَّلَ. In Form I the weak letter just matches the ḥaraka before it, or we drop it: قَالَ and قُلْتَ.",
       "arabicExample": "قَالَ · قَوَّلَ"
     },
     {
@@ -2552,7 +2552,7 @@
     },
     {
       "id": "form-madi-i-iii-hamza",
-      "english": "Form III puts an extra alif after the ف kalima, and if the ف is a hamza, the two are written together as آ: آخَذَ. Form I doesn't add anything: أَخَذَ.",
+      "english": "Form III puts an extra alif after the ف kalima, and if the ف is a hamza, the two are written together as آ, like آخَذَ. Form I doesn't add anything: أَخَذَ.",
       "arabicExample": "أَخَذَ · آخَذَ"
     },
     {
@@ -2577,12 +2577,12 @@
     },
     {
       "id": "form-madi-i-iv-mudaaf",
-      "english": "Form IV puts an extra hamza in front. After that it acts just like Form I, because the shadda is still at the end and still separates: أَحَبَّ, أَحْبَبْتَ.",
+      "english": "Form IV puts an extra hamza in front. After that it acts just like Form I, because the shadda is still at the end and still separates: أَحَبَّ and أَحْبَبْتَ.",
       "arabicExample": "حَبَّ · أَحَبَّ"
     },
     {
       "id": "form-madi-i-iv-ajwaf",
-      "english": "Form IV puts an extra hamza in front. After that it acts just like Form I, and the weak letter drops in the same ṣīghahs: أَخَافَ, أَخَفْتَ.",
+      "english": "Form IV puts an extra hamza in front. After that it acts just like Form I, and the weak letter drops in the same ṣīghahs: أَخَافَ and أَخَفْتَ.",
       "arabicExample": "خَافَ · أَخَافَ"
     },
     {
@@ -2642,7 +2642,7 @@
     },
     {
       "id": "form-madi-ii-iii-hamza",
-      "english": "Form II puts a shadda on the ع kalima: أَمَّرَ. Form III puts an extra alif before it instead, and if the ف is a hamza, the two are written together as آ: آمَرَ.",
+      "english": "Form II puts a shadda on the ع kalima: أَمَّرَ. Form III puts an extra alif before it instead, and if the ف is a hamza, the two are written together as آ, like آمَرَ.",
       "arabicExample": "أَمَّرَ · آمَرَ"
     },
     {
@@ -2677,12 +2677,12 @@
     },
     {
       "id": "form-madi-ii-iv-mudaaf",
-      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَبَّبَ. Form IV only adds at the front, so the shadda is still at the end and separates like in Form I: أَحَبَّ, أَحْبَبْتَ.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَبَّبَ. Form IV only adds at the front, so the shadda is still at the end and separates like in Form I: أَحَبَّ and أَحْبَبْتَ.",
       "arabicExample": "حَبَّبَ · أَحَبَّ"
     },
     {
       "id": "form-madi-ii-iv-ajwaf",
-      "english": "Form II shows the real wāw or yāʾ with a shadda on it, in every ṣīghah: خَوَّفَ. Form IV has a hamza in front, and after that it acts just like Form I, dropped letters included: أَخَافَ, أَخَفْتَ.",
+      "english": "Form II shows the real wāw or yāʾ with a shadda on it, in every ṣīghah: خَوَّفَ. Form IV has a hamza in front, and after that it acts just like Form I, dropped letters included: أَخَافَ and أَخَفْتَ.",
       "arabicExample": "خَوَّفَ · أَخَافَ"
     },
     {
@@ -2722,7 +2722,7 @@
     },
     {
       "id": "form-madi-ii-vii-mudaaf",
-      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَلَّلَ. Form VII only adds a ن in front, so the shadda is still at the end and separates like in Form I: اِنْحَلَّ, اِنْحَلَلْتَ.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَلَّلَ. Form VII only adds a ن in front, so the shadda is still at the end and separates like in Form I: اِنْحَلَّ and اِنْحَلَلْتَ.",
       "arabicExample": "حَلَّلَ · اِنْحَلَّ"
     },
     {
@@ -2747,7 +2747,7 @@
     },
     {
       "id": "form-madi-ii-x-mudaaf",
-      "english": "Form II puts the shadda in the middle, so there's nothing to separate: مَدَّدَ. Form X only adds a س and a ت in front, so the shadda is still at the end and separates like in Form I: اِسْتَمَدَّ, اِسْتَمْدَدْتَ.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: مَدَّدَ. Form X only adds a س and a ت in front, so the shadda is still at the end and separates like in Form I: اِسْتَمَدَّ and اِسْتَمْدَدْتَ.",
       "arabicExample": "مَدَّدَ · اِسْتَمَدَّ"
     },
     {
@@ -2827,7 +2827,7 @@
     },
     {
       "id": "form-madi-iii-viii-majhul",
-      "english": "Both add a letter right after the ف kalima. In Form VIII it's a ت: اُقْتُطِعَ. In Form III it's an alif, but in the māḍī majhūl the ḍamma turns it into a wāw: قُوطِعَ.",
+      "english": "Both add a letter right after the ف kalima. In Form VIII it's a ت, like اُقْتُطِعَ. In Form III it's an alif, but in the māḍī majhūl the ḍamma turns it into a wāw: قُوطِعَ.",
       "arabicExample": "قُوطِعَ · اُقْتُطِعَ"
     },
     {
@@ -2892,7 +2892,7 @@
     },
     {
       "id": "form-madi-v-vi-hamza",
-      "english": "Both have an extra ت in front. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, and if the ف is a hamza, it joins the alif as آ: تَآمَرَ.",
+      "english": "Both have an extra ت in front. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, and if the ف is a hamza, it joins the alif as آ, like تَآمَرَ.",
       "arabicExample": "تَأَمَّرَ · تَآمَرَ"
     },
     {
@@ -3012,7 +3012,7 @@
     },
     {
       "id": "form-mudari-i-ii-ajwaf",
-      "english": "Form II puts a shadda on the ع kalima, so you can see the real wāw or yāʾ: يُقَوِّلُ. In Form I the weak letter just matches the ḥaraka before it, or we drop it: يَقُولُ, لَمْ يَقُلْ.",
+      "english": "Form II puts a shadda on the ع kalima, so you can see the real wāw or yāʾ: يُقَوِّلُ. In Form I the weak letter just matches the ḥaraka before it, or we drop it: يَقُولُ and لَمْ يَقُلْ.",
       "arabicExample": "يَقُولُ · يُقَوِّلُ"
     },
     {
@@ -3052,7 +3052,7 @@
     },
     {
       "id": "form-mudari-i-iv-ajwaf",
-      "english": "The prefix has a fatḥa in Form I and a ḍamma in Form IV. Don't go by the middle. Form IV has a yāʾ there because of the kasra, but some Form I verbs have one too: يُسِيرُ, يَسِيرُ.",
+      "english": "The prefix has a fatḥa in Form I and a ḍamma in Form IV. Don't go by the middle. Form IV has a yāʾ there because of the kasra, but some Form I verbs have one too: يُسِيرُ and يَسِيرُ.",
       "arabicExample": "يَسِيرُ · يُسِيرُ"
     },
     {
@@ -3117,7 +3117,7 @@
     },
     {
       "id": "form-mudari-ii-iv-mudaaf",
-      "english": "Both have a ḍamma on the prefix. Form II puts the shadda in the middle, so there's nothing to separate: يُحَبِّبُ. Form IV only adds at the front, so the shadda is still at the end and separates like in Form I: يُحِبُّ, يُحْبِبْنَ.",
+      "english": "Both have a ḍamma on the prefix. Form II puts the shadda in the middle, so there's nothing to separate: يُحَبِّبُ. Form IV only adds at the front, so the shadda is still at the end and separates like in Form I: يُحِبُّ and يُحْبِبْنَ.",
       "arabicExample": "يُحَبِّبُ · يُحِبُّ"
     },
     {
@@ -3157,7 +3157,7 @@
     },
     {
       "id": "form-mudari-ii-vii-mudaaf",
-      "english": "Form II puts the shadda in the middle, so there's nothing to separate: يُحَلِّلُ. Form VII only adds a ن after the prefix, so the shadda is still at the end and separates like in Form I: يَنْحَلُّ, يَنْحَلِلْنَ.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: يُحَلِّلُ. Form VII only adds a ن after the prefix, so the shadda is still at the end and separates like in Form I: يَنْحَلُّ and يَنْحَلِلْنَ.",
       "arabicExample": "يُحَلِّلُ · يَنْحَلُّ"
     },
     {
@@ -3182,7 +3182,7 @@
     },
     {
       "id": "form-mudari-ii-x-mudaaf",
-      "english": "Form II puts the shadda in the middle, so there's nothing to separate: يُمَدِّدُ. Form X only adds a س and a ت after the prefix, so the shadda is still at the end and separates like in Form I: يَسْتَمِدُّ, يَسْتَمْدِدْنَ.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: يُمَدِّدُ. Form X only adds a س and a ت after the prefix, so the shadda is still at the end and separates like in Form I: يَسْتَمِدُّ and يَسْتَمْدِدْنَ.",
       "arabicExample": "يُمَدِّدُ · يَسْتَمِدُّ"
     },
     {
@@ -3277,7 +3277,7 @@
     },
     {
       "id": "form-mudari-v-vi-hamza",
-      "english": "Both have an extra ت after the prefix. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, and if the ف is a hamza, it joins the alif as آ: يَتَآمَرُ.",
+      "english": "Both have an extra ت after the prefix. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, and if the ف is a hamza, it joins the alif as آ, like يَتَآمَرُ.",
       "arabicExample": "يَتَأَمَّرُ · يَتَآمَرُ"
     },
     {
@@ -3362,7 +3362,7 @@
     },
     {
       "id": "form-amr-i-ii-mithal-waw",
-      "english": "Form II puts a shadda on the ع kalima and keeps the wāw: وَصِّلْ. Form I usually has no wāw here, because the amr comes from the muḍāriʿ, and we already dropped it there: يَصِلُ, صِلْ.",
+      "english": "Form II puts a shadda on the ع kalima and keeps the wāw: وَصِّلْ. Form I usually has no wāw here, because the amr comes from the muḍāriʿ, and we already dropped it there: يَصِلُ and صِلْ.",
       "arabicExample": "صِلْ · وَصِّلْ"
     },
     {
@@ -3377,7 +3377,7 @@
     },
     {
       "id": "form-amr-i-iii-hamza",
-      "english": "Form III puts an extra alif after the ف kalima, and if the ف is a hamza, the two are written together as آ: آخِذْ. Form I doesn't add anything: خُذْ.",
+      "english": "Form III puts an extra alif after the ف kalima, and if the ف is a hamza, the two are written together as آ, like آخِذْ. Form I doesn't add anything: خُذْ.",
       "arabicExample": "خُذْ · آخِذْ"
     },
     {
@@ -3432,7 +3432,7 @@
     },
     {
       "id": "form-amr-ii-iii-hamza",
-      "english": "Form II puts a shadda on the ع kalima: أَمِّرْ. Form III puts an extra alif before it instead, and if the ف is a hamza, the two are written together as آ: آمِرْ.",
+      "english": "Form II puts a shadda on the ع kalima: أَمِّرْ. Form III puts an extra alif before it instead, and if the ف is a hamza, the two are written together as آ, like آمِرْ.",
       "arabicExample": "أَمِّرْ · آمِرْ"
     },
     {
@@ -3452,7 +3452,7 @@
     },
     {
       "id": "form-amr-ii-iv-mudaaf",
-      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَبِّبْ. Form IV only adds at the front, so the shadda is still at the end and separates like in Form I: أَحِبَّ, أَحْبِبْنَ.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَبِّبْ. Form IV only adds at the front, so the shadda is still at the end and separates like in Form I: أَحِبَّ and أَحْبِبْنَ.",
       "arabicExample": "حَبِّبْ · أَحِبَّ"
     },
     {
@@ -3487,7 +3487,7 @@
     },
     {
       "id": "form-amr-ii-vii-mudaaf",
-      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَلِّلْ. Form VII only adds a ن in front, so the shadda is still at the end and separates like in Form I: اِنْحَلَّ, اِنْحَلِلْنَ.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: حَلِّلْ. Form VII only adds a ن in front, so the shadda is still at the end and separates like in Form I: اِنْحَلَّ and اِنْحَلِلْنَ.",
       "arabicExample": "حَلِّلْ · اِنْحَلَّ"
     },
     {
@@ -3512,7 +3512,7 @@
     },
     {
       "id": "form-amr-ii-x-mudaaf",
-      "english": "Form II puts the shadda in the middle, so there's nothing to separate: مَدِّدْ. Form X only adds a س and a ت in front, so the shadda is still at the end and separates like in Form I: اِسْتَمِدَّ, اِسْتَمْدِدْنَ.",
+      "english": "Form II puts the shadda in the middle, so there's nothing to separate: مَدِّدْ. Form X only adds a س and a ت in front, so the shadda is still at the end and separates like in Form I: اِسْتَمِدَّ and اِسْتَمْدِدْنَ.",
       "arabicExample": "مَدِّدْ · اِسْتَمِدَّ"
     },
     {
@@ -3597,7 +3597,7 @@
     },
     {
       "id": "form-amr-v-vi-hamza",
-      "english": "Both have an extra ت in front. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, and if the ف is a hamza, it joins the alif as آ: تَآمَرْ.",
+      "english": "Both have an extra ت in front. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, and if the ف is a hamza, it joins the alif as آ, like تَآمَرْ.",
       "arabicExample": "تَأَمَّرْ · تَآمَرْ"
     },
     {
