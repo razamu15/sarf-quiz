@@ -7,6 +7,30 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-12 — tips: five matrices, one package, and a page to edit them
+
+Built on branch `u/tip-matrices` by Opus agents in four units: the package, the editor, the content and a whole-app
+test. Not merged into main and not pushed.
+
+- **The matrices:** pronoun, form, voice, tense and iʿrāb. Each square is what it was against what was picked. Pronoun
+  and form are new, with 239 and 204 drafted tips. Voice has two new ones; the rest keep their words.
+- **The code:** everything about tips is in `ios/Packages/SarfTips`, and the app makes two calls to it. The words are
+  JSON files, which goes against D114 (Swift only) and waits on your yes.
+- **The editor:** `tip-editor` in `.claude/launch.json`, port 4175. It shows each matrix with real words, saves into
+  the app's files, and keeps count of what you have checked.
+- **Fixed on the way:** the لَنْ and لَمْ tips in Pick the verb from its meaning show only when the particle was the
+  mistake.
+- Ledger D154 and D155, choices 146 to 148. Cards: `docs/max/cards/tips-*.md`.
+- Tests, all passing: app 1,511, SarfQuiz 933, SarfCore 498, SarfTips 119, editor 14. Played in the simulator.
+- **Left:** read the drafts; some Voice and Iʿrāb boxes have no tip; Write the word calls one ending typed for another
+  wrong letters.
+
+## 2026-12-11 — the tip matrices, reviewed on a page (nothing built)
+
+- A page comparing three layouts for the pronoun tips, then a "Latest" section with the five matrices, their
+  dimensions and what each is for. Two would be new: pronoun by pronoun and form by form. Voice, Tense and Iʿrāb stay
+  as they are. No layout is decided yet. Page: `.lavish/tip-layouts/index.html`.
+
 ## 2026-12-11 — the Explain card: every reading counts, and the card always says something
 
 Built on branch `u/why-card` by Opus agents in six units: `why-words`, `why-readings`, `why-table`, `why-half`,

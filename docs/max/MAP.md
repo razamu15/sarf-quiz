@@ -49,7 +49,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `NaqisGrammar+Nouns.swift` · 112 — The nāqiṣ derived-noun templates (al-mushtaqqāt), one form to a row, Form I to Form X.
 - `NaqisGrammar.swift` · 317 — The nāqiṣ stem tables, and the two small tables the conjugator reads beside them.
 - `SalimGrammar.swift` · 320 — The sālim tables: the stems, the endings and the derived-noun stems.
-- `SharedGrammar.swift` · 252 — Grammar facts that hold for every verb type.
+- `SharedGrammar.swift` · 251 — Grammar facts that hold for every verb type.
 
 **Conjugation/**
 
@@ -263,7 +263,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `TipBookError.swift` · 32 — What can be wrong with the tip book's files.
 - `TipCell.swift` · 62 — What one cell of the tip book holds: a tip, no tip and why, or a split by something about the word.
 - `TipCellAxis.swift` · 57 — What a cell of the tip book can be split by, and the box a word goes in.
-- `TipMatrix.swift` · 73 — One of the book's five matrices: what a word was, against what was picked.
+- `TipMatrix.swift` · 74 — One of the book's five matrices: what a word was, against what was picked.
 - `TipMistake.swift` · 171 — Which mistake a missed row is, as a row's tip lookup reads it: picks against right keys, on the word asked.
 - `TipTable.swift` · 28 — The book's other tables, by the id each has in other-tables.json.
 
@@ -446,7 +446,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `AnswerBench.swift` · 133 — The gallery's pages for the answer components: options, chips and axis groups, the typed answer.
 - `AnswerDiffBench.swift` · 58 — The gallery's pages for the typed-answer diff: one ḥaraka wrong, three wrong, and letters that don't line up, in Paper and in Night.
 - `AnswerSheetBench.swift` · 104 — The gallery's pages for the answer sheet: short after a miss with its tab, tall for each kind of word, a long word, right, a typed miss, in Night and at the largest text.
-- `AnswerSheetBenchSamples.swift` · 160 — The answer sheets the gallery shows: a Form II word, a Form I word, a long Form X word, a right answer and a typed miss.
+- `AnswerSheetBenchSamples.swift` · 161 — The answer sheets the gallery shows: a Form II word, a Form I word, a long Form X word, a right answer and a typed miss.
 - `AnswerStateSwatch.swift` · 76 — A sample of one answer state on one surface, for checking AnswerState's looks by eye.
 - `CompareComponentsBench.swift` · 174 — The gallery's pages for the comparison components: the bar, and the table in each pairing of كتب.
 - `FullTablePeekBench.swift` · 92 — The gallery's pages for the table peek's note: each kind, in Paper, at Night and at the largest text.
