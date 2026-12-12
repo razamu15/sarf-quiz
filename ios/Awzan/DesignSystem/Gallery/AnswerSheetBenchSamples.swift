@@ -18,7 +18,7 @@ import SwiftUI
             diff: nil,
             facts: AnswerSheetFacts(
                 word: "يُقَدِّمَانِ",
-                pronounParts: AnswerSheetPronounParts(gender: "masculine", number: "dual", person: "3rd person"),
+                pronounParts: [AnswerSheetPronounParts(gender: "masculine", number: "dual", person: "3rd person")],
                 source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["ق", "د", "م"], verbName: "Verb",
                                               verb: "قَدَّمَ يُقَدِّمُ", verbNote: "Form II"),
                 grid: presentMarufMarfu,
@@ -34,7 +34,8 @@ import SwiftUI
             room: room)
     }
 
-    /// تَنْصُرُ with the Pronoun row missed: Form I, so its bāb is named under its verb.
+    /// تَنْصُرُ with the Pronoun row missed: Form I, so its bāb is named under its verb, and
+    /// two pronouns, هِيَ and أَنْتَ, so a line for each.
     static func formI() -> AnswerSheet {
         AnswerSheet(
             verdict: .cross, verdictWord: "Not quite",
@@ -45,7 +46,10 @@ import SwiftUI
             diff: nil,
             facts: AnswerSheetFacts(
                 word: "تَنْصُرُ",
-                pronounParts: AnswerSheetPronounParts(gender: "feminine", number: "singular", person: "3rd person"),
+                pronounParts: [
+                    AnswerSheetPronounParts(gender: "feminine", number: "singular", person: "3rd"),
+                    AnswerSheetPronounParts(gender: "masculine", number: "singular", person: "2nd"),
+                ],
                 source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["ن", "ص", "ر"], verbName: "Verb",
                                               verb: "نَصَرَ يَنْصُرُ", verbNote: "Form I · bāb نَصَرَ يَنْصُرُ"),
                 grid: presentMarufMarfu,
@@ -74,7 +78,7 @@ import SwiftUI
             diff: nil,
             facts: AnswerSheetFacts(
                 word: "يَسْتَغْفِرُونَ",
-                pronounParts: AnswerSheetPronounParts(gender: "masculine", number: "plural", person: "3rd person"),
+                pronounParts: [AnswerSheetPronounParts(gender: "masculine", number: "plural", person: "3rd person")],
                 source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["غ", "ف", "ر"], verbName: "Verb",
                                               verb: "اِسْتَغْفَرَ يَسْتَغْفِرُ", verbNote: "Form X"),
                 grid: presentMarufMarfu,
@@ -101,7 +105,7 @@ import SwiftUI
             diff: nil,
             facts: AnswerSheetFacts(
                 word: "مُسْتَمِدّ",
-                pronounParts: nil,
+                pronounParts: [],
                 source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["م", "د", "د"], verbName: "Verb",
                                               verb: "اِسْتَمَدَّ يَسْتَمِدُّ", verbNote: "Form X"),
                 grid: [AnswerSheetFact(label: nil, arabic: "اسْم فَاعِل", english: "doer noun")],
@@ -125,7 +129,7 @@ import SwiftUI
                              marking: [3], note: "It diverges at letter 4."),
             facts: AnswerSheetFacts(
                 word: "يَظْهَرُ",
-                pronounParts: nil,
+                pronounParts: [],
                 source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["ظ", "ه", "ر"], verbName: "Verb",
                                               verb: "ظَهَرَ يَظْهَرُ", verbNote: "Form I"),
                 grid: [AnswerSheetFact(label: "Meaning", arabic: nil, english: "to appear")],

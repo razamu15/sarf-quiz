@@ -107,7 +107,8 @@ struct ParseQuestionTests {
         #expect(Set(rows[2].correctKeys) == [.pronounSlot(.p3fs), .pronounSlot(.p2ms)])
         #expect(question.feedback.readings == ["she helps / will help", "you (m) help / will help"])
         expectFeedback(question.feedback, word: "تَنْصُرُ", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.root("نصر"), .formI, .present, .maruf, .marfu, .doer("هِيَ", "she"), .feminine, .singular, .thirdPerson, .fathaDamma],
+                       facts: [.root("نصر"), .formI, .present, .maruf, .marfu, .doer("هِيَ", "she"), .feminine, .singular, .thirdPerson, 
+                               .masculine, .singular, .secondPerson, .fathaDamma],
                        notes: [])
     }
 
@@ -158,7 +159,8 @@ struct ParseQuestionTests {
     @Test func twoCollapsedRowsAreNamedTogether() throws {
         let question = try card(try drawn("نصر", .i, .mudari, .malum, .nasb, .p2md), in: pool(everyChart))
         expectFeedback(question.feedback, word: "تَنْصُرَا", citation: "نَصَرَ يَنْصُرُ",
-                       facts: [.root("نصر"), .formI, .present, .maruf, .mansub, .doer("أَنْتُمَا", "you two (m)"), .masculine, .dual, .secondPerson, .fathaDamma],
+                       facts: [.root("نصر"), .formI, .present, .maruf, .mansub, .doer("أَنْتُمَا", "you two (m)"), 
+                               .feminine, .dual, .thirdPerson, .masculine, .dual, .secondPerson, .feminine, .dual, .secondPerson, .fathaDamma],
                        notes: [])
     }
 

@@ -42,28 +42,28 @@ extension FeedbackFact {
 
     /// The pronoun: هِيَ, she.
     ///
-    /// Used by: doerFacts(of:), for the parse and from-meaning builders.
+    /// Used by: doerFacts(drawn:everyPronounOfTheWord:), for the parse and from-meaning builders.
     init(doer slot: PronounSlot) {
         self.init(.doer, arabic: slot.term.arabic, english: slot.term.english)
     }
 
     /// The pronoun's gender, as the Gender chip says it: مُؤَنَّث, feminine.
     ///
-    /// Used by: doerFacts(of:).
+    /// Used by: doerFacts(drawn:everyPronounOfTheWord:).
     init(doerGender gender: GrammaticalGender) {
         self.init(.doerGender, arabic: gender.term.arabic, english: gender.term.english)
     }
 
     /// The pronoun's number, as the Number chip says it: مُثَنًّى, dual.
     ///
-    /// Used by: doerFacts(of:).
+    /// Used by: doerFacts(drawn:everyPronounOfTheWord:).
     init(doerNumber number: GrammaticalNumber) {
         self.init(.doerNumber, arabic: number.term.arabic, english: number.term.english)
     }
 
     /// The pronoun's person, as the Person chip says it: غَائِب, 3rd.
     ///
-    /// Used by: doerFacts(of:).
+    /// Used by: doerFacts(drawn:everyPronounOfTheWord:).
     init(doerPerson person: GrammaticalPerson) {
         self.init(.doerPerson, arabic: person.term.arabic, english: person.term.english)
     }

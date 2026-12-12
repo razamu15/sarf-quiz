@@ -4,12 +4,17 @@ import SwiftUI
 
 /// The word and where it comes from. Side by side when both fit: the root's tiles over
 /// the verb on the left, the word on the right with its pronoun's parts in two lines
-/// under it. When they do not fit, as with a long word or large text, everything
-/// stands in one left-aligned column, the word first, its pronoun's parts on one line.
+/// under it. A word that is several pronouns has one line for each instead. When the
+/// sides do not fit, as with a long word or large text, everything stands in one
+/// left-aligned column, the word first, each pronoun's parts on one line.
 ///
 ///     [ق] [د] [م]                يُقَدِّمَانِ
 ///     قَدَّمَ يُقَدِّمُ                  masculine
 ///     Form II             dual · 3rd person
+///
+///     [ن] [ص] [ر]                              تَنْصُرُ
+///     نَصَرَ يَنْصُرُ             feminine · singular · 3rd
+///     Form I · bāb …     masculine · singular · 2nd
 ///
 ///     يَسْتَغْفِرُونَ
 ///     masculine · plural · 3rd person
@@ -29,10 +34,10 @@ struct AnswerSheetWordBlock: View {
             HStack(alignment: .center, spacing: Midad.space4) {
                 source.fixedSize()
                 Spacer(minLength: 0)
-                word(alignment: .trailing, pronounLines: twoPronounLines).fixedSize()
+                word(alignment: .trailing, pronounLines: pronounLinesBesideTheVerb).fixedSize()
             }
             VStack(alignment: .leading, spacing: Midad.space3) {
-                word(alignment: .leading, pronounLines: onePronounLine)
+                word(alignment: .leading, pronounLines: oneLineForEachPronoun)
                 source
             }
         }
@@ -57,15 +62,17 @@ struct AnswerSheetWordBlock: View {
         .accessibilitySortPriority(1)
     }
 
-    /// The gender on its own line, then the number and the person.
-    private var twoPronounLines: [String] {
-        guard let parts = facts.pronounParts else { return [] }
+    /// One pronoun: its gender on a line of its own, then its number and person.
+    /// Several: one line for each.
+    private var pronounLinesBesideTheVerb: [String] {
+        guard facts.pronounParts.count == 1, let parts = facts.pronounParts.first else { return oneLineForEachPronoun }
         return [parts.gender, Self.joined([parts.number, parts.person])].compactMap { $0 }
     }
 
-    private var onePronounLine: [String] {
-        guard let parts = facts.pronounParts else { return [] }
-        return [Self.joined([parts.gender, parts.number, parts.person].compactMap { $0 })]
+    private var oneLineForEachPronoun: [String] {
+        facts.pronounParts.map { parts in
+            Self.joined([parts.gender, parts.number, parts.person].compactMap { $0 })
+        }
     }
 
     private static func joined(_ parts: [String]) -> String {

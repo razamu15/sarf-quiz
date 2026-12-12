@@ -46,7 +46,7 @@ struct QuizModelSheetTests {
             // before either was kept, so the pronoun is named in the grid.
             facts: AnswerSheetFacts(
                 word: "تَنْصُرُ",
-                pronounParts: nil, source: .sample(verb: "نَصَرَ يَنْصُرُ", note: "Form I · bāb نَصَرَ يَنْصُرُ"),
+                pronounParts: [], source: .sample(verb: "نَصَرَ يَنْصُرُ", note: "Form I · bāb نَصَرَ يَنْصُرُ"),
                 grid: [AnswerSheetFact(label: "Tense", arabic: "مُضَارِع", english: "present"),
                        AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf"),
                        AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"),
@@ -223,7 +223,7 @@ struct QuizModelSheetTests {
         #expect(sheet.fullTable == nil)
         #expect(sheet.facts == AnswerSheetFacts(
             word: "مُسْتَخْرَج",
-            pronounParts: nil, source: .sample(verb: "اِسْتَخْرَجَ يَسْتَخْرِجُ", note: "Form X"),
+            pronounParts: [], source: .sample(verb: "اِسْتَخْرَجَ يَسْتَخْرِجُ", note: "Form X"),
             grid: [AnswerSheetFact(label: nil, arabic: "اسْم مَفْعُول", english: "receiver noun")], notes: []))
     }
 }

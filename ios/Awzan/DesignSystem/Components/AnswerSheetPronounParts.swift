@@ -1,6 +1,7 @@
-// The pronoun of the answer sheet's word, said in parts: its gender, its number and its person.
+// One pronoun of the answer sheet's word, said in parts: its gender, its number and its person.
 
-/// The parts of the pronoun the sheet's word is for, as the caller words them.
+/// The parts of one pronoun the sheet's word is, as the caller words them. A word
+/// written the same for several pronouns has one of these for each.
 ///
 ///     هُمَا (m)   masculine · dual · 3rd person
 ///     أَنَا        singular · 1st person          (no gender of its own)
@@ -12,7 +13,7 @@ public struct AnswerSheetPronounParts: Equatable, Sendable {
     public let gender: String?
     /// `dual`
     public let number: String
-    /// `3rd person`
+    /// `3rd person`, or `3rd` where the caller needs the line short.
     public let person: String
 
     public init(gender: String?, number: String, person: String) {

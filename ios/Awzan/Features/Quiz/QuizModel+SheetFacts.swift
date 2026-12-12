@@ -11,6 +11,8 @@ extension QuizModel {
     ///
     ///     يُقَدِّمَانِ, facts root · form II · tense · voice · iʿrāb · doer and its parts
     ///       pronounParts   masculine · dual · 3rd person
+    ///     تَنْصُرُ, which is هِيَ and أَنْتَ             two, each on one line, so the person is short:
+    ///                                             feminine · singular · 3rd, masculine · singular · 2nd
     ///       source         root ق د م · verb قَدَّمَ يُقَدِّمُ · Form II
     ///       grid           Tense مُضَارِع · Voice مَعْرُوف · Iʿrāb مَرْفُوع
     ///     تَنْصُرُ, Form I                             verb note Form I · bāb نَصَرَ يَنْصُرُ
@@ -25,9 +27,11 @@ extension QuizModel {
         var voice: AnswerSheetFact?
         var irabState: AnswerSheetFact?
         var doer: AnswerSheetFact?
+        // The pronouns come one after another: a gender when it has one, a number, then a
+        // person, which ends that pronoun's.
+        var pronouns: [(gender: String?, number: String, person: String)] = []
         var doerGender: String?
         var doerNumber: String?
-        var doerPerson: String?
         // The meaning, then a derived noun's kind: no parse row asks either.
         var afterTheRows: [AnswerSheetFact] = []
         for fact in feedback.facts {
@@ -60,7 +64,10 @@ extension QuizModel {
                 doerNumber = number
             case .doerPerson:
                 guard let person = fact.english else { preconditionFailure("a person fact has its English") }
-                doerPerson = QuizCopy.person(person)
+                guard let number = doerNumber else { preconditionFailure("a pronoun's number comes before its person") }
+                pronouns.append((gender: doerGender, number: number, person: person))
+                doerGender = nil
+                doerNumber = nil
             case .meaning:
                 afterTheRows.append(AnswerSheetFact(label: QuizCopy.meaningLabel,
                                                     arabic: fact.arabic, english: fact.english))
@@ -70,12 +77,14 @@ extension QuizModel {
             }
         }
 
-        var pronounParts: AnswerSheetPronounParts?
-        if let doerNumber, let doerPerson {
-            pronounParts = AnswerSheetPronounParts(gender: doerGender, number: doerNumber, person: doerPerson)
+        // One pronoun has room for "3rd person". Several take a line each beside the verb,
+        // which only fits with the person as the Person chip says it: "3rd".
+        let pronounParts = pronouns.map { pronoun in
+            AnswerSheetPronounParts(gender: pronoun.gender, number: pronoun.number,
+                                    person: pronouns.count == 1 ? QuizCopy.person(pronoun.person) : pronoun.person)
         }
         // An answer saved before the pronoun's parts were kept names its pronoun in the grid.
-        let pronounInTheGrid = pronounParts == nil ? doer : nil
+        let pronounInTheGrid = pronounParts.isEmpty ? doer : nil
         return AnswerSheetFacts(
             word: feedback.word,
             pronounParts: pronounParts,

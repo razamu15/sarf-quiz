@@ -19,7 +19,7 @@ struct QuizModelSheetFactsTests {
             facts: [.root("نصر"), .formI, .present, .maruf, .marfu, .she, .feminine, .singular, .thirdPerson, .fathaDamma],
             notes: ["a note"]), doerRowName: .pronoun)
         #expect(facts.word == "تَنْصُرُ")
-        #expect(facts.pronounParts == AnswerSheetPronounParts(gender: "feminine", number: "singular", person: "3rd person"))
+        #expect(facts.pronounParts == [AnswerSheetPronounParts(gender: "feminine", number: "singular", person: "3rd person")])
         #expect(facts.source == .sample(root: ["ن", "ص", "ر"], verb: "نَصَرَ يَنْصُرُ", note: "Form I · bāb نَصَرَ يَنْصُرُ"))
         #expect(facts.grid == [AnswerSheetFact(label: "Tense", arabic: "مُضَارِع", english: "present"),
                                AnswerSheetFact(label: "Voice", arabic: "مَعْرُوف", english: "maʿrūf"),
@@ -33,8 +33,20 @@ struct QuizModelSheetFactsTests {
             word: "يُقَدِّمَانِ", citation: "قَدَّمَ يُقَدِّمُ",
             facts: [.root("قدم"), .formII, .present, .maruf, .marfu, .they2m, .masculine, .dual, .thirdPerson]),
             doerRowName: .pronoun)
-        #expect(facts.pronounParts == AnswerSheetPronounParts(gender: "masculine", number: "dual", person: "3rd person"))
+        #expect(facts.pronounParts == [AnswerSheetPronounParts(gender: "masculine", number: "dual", person: "3rd person")])
         #expect(facts.source == .sample(root: ["ق", "د", "م"], verb: "قَدَّمَ يُقَدِّمُ", note: "Form II"))
+    }
+
+    /// تَنْصُرُ is هِيَ and أَنْتَ: the parts of each, in the feedback's order, the person said short.
+    @Test func aWordThatIsTwoPronounsHasThePartsOfEach() {
+        let facts = QuizModel.answerSheetFacts(of: feedback(
+            facts: [.formI, .present, .she, .feminine, .singular, .thirdPerson, .masculine, .singular,
+                    FeedbackFact(.doerPerson, arabic: "مُخَاطَب", english: "2nd")]), doerRowName: .pronoun)
+        #expect(facts.pronounParts == [
+            AnswerSheetPronounParts(gender: "feminine", number: "singular", person: "3rd"),
+            AnswerSheetPronounParts(gender: "masculine", number: "singular", person: "2nd"),
+        ])
+        #expect(facts.grid == [AnswerSheetFact(label: "Tense", arabic: "مُضَارِع", english: "present")])
     }
 
     /// أَنَا has no gender of its own, so its parts name none.
@@ -42,7 +54,7 @@ struct QuizModelSheetFactsTests {
         let facts = QuizModel.answerSheetFacts(of: feedback(
             facts: [.formI, .present, FeedbackFact(.doer, arabic: "أَنَا", english: "I"), .singular, .firstPerson]),
             doerRowName: .pronoun)
-        #expect(facts.pronounParts == AnswerSheetPronounParts(gender: nil, number: "singular", person: "1st person"))
+        #expect(facts.pronounParts == [AnswerSheetPronounParts(gender: nil, number: "singular", person: "1st person")])
     }
 
     /// An answer saved before the root was shown has no root.
@@ -56,7 +68,7 @@ struct QuizModelSheetFactsTests {
     /// pronoun in the grid, under the doer row's name.
     @Test func anAnswerSavedBeforeThePartsWereKeptNamesItsPronounInTheGrid() {
         let facts = QuizModel.answerSheetFacts(of: feedback(facts: [.formI, .she]), doerRowName: .subject)
-        #expect(facts.pronounParts == nil)
+        #expect(facts.pronounParts.isEmpty)
         #expect(facts.grid == [AnswerSheetFact(label: "Subject", arabic: "هِيَ", english: "she")])
     }
 
@@ -71,7 +83,7 @@ struct QuizModelSheetFactsTests {
     @Test func noFormMeansNoNoteUnderTheVerb() {
         let facts = QuizModel.answerSheetFacts(of: feedback(facts: [.ismFail]), doerRowName: .pronoun)
         #expect(facts.source == .sample(verb: "نَصَرَ يَنْصُرُ"))
-        #expect(facts.pronounParts == nil)
+        #expect(facts.pronounParts.isEmpty)
         #expect(facts.grid == [AnswerSheetFact(label: nil, arabic: "اسْم فَاعِل", english: "doer noun")])
     }
 }

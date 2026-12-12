@@ -21,13 +21,14 @@ public enum FeedbackFactKind: String, Hashable, Sendable, Codable {
     case voice
     /// The word's ending: one of the three moods, or mabnī.
     case irabState
-    /// The pronoun the word is for.
+    /// The pronoun the word was drawn as.
     case doer
-    /// The pronoun's gender. A pronoun with none of its own, as أَنَا, has no such fact.
+    /// The gender of a pronoun the word is. A pronoun with none of its own, as أَنَا, has no such fact.
     case doerGender
-    /// The pronoun's number: one, two, or three or more.
+    /// The number of a pronoun the word is: one, two, or three or more.
     case doerNumber
-    /// The pronoun's person: 1st, 2nd or 3rd.
+    /// The person of a pronoun the word is: 1st, 2nd or 3rd. A word that is several
+    /// pronouns has a gender, number and person for each, and the person ends each one's.
     case doerPerson
     /// The vowels a Form I verb takes, named by a verb that has them.
     case bab

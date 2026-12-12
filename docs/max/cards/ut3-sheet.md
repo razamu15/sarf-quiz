@@ -192,7 +192,7 @@ The owner picked a layout from real screenshots of trial layouts (`.lavish/user-
 - **The bāb** is on the verb's small line (*Form I · bāb نَصَرَ يَنْصُرُ*), without the vowel names. The *It follows …*
   note and `QuizCopy.itFollows` are gone.
 - **The pronoun's parts** come from three new feedback facts, `doerGender`, `doerNumber`, `doerPerson`, made by
-  `doerFacts(of:)` for the parse and from-meaning builders. A pronoun with no gender of its own has no gender fact.
+  `doerFacts(drawn:everyPronounOfTheWord:)` for the parse and from-meaning builders. A pronoun with no gender of its own has no gender fact.
   An answer saved before them has no parts, so its pronoun stays in the grid.
 - **Grid order** is Tense, Voice, Iʿrāb.
 - **No "several readings" note** on a parse card. The parity test cuts the sentence from the prototype's
@@ -200,6 +200,8 @@ The owner picked a layout from real screenshots of trial layouts (`.lavish/user-
 - **Gallery:** two new pages, `answer-sheet-long-word` (the widest word still fits beside its verb) and
   `answer-sheet-long-word-large-text` (the one-column fallback).
 - **Not checked:** VoiceOver, by ear. A phone narrower than the simulator's 402pt.
-- **To decide:** a word that is several pronouns at once (تَعْضُدَانِ is أَنْتُمَا and هُمَا f) shows the parts of the
-  one that was drawn only, as the Pronoun cell did.
+- **Several pronouns** (decided the same day). A word written the same for several pronouns (تَعْضُدَانِ is هُمَا f and
+  both أَنْتُمَا) has a line for each. `doerFacts(drawn:everyPronounOfTheWord:)` makes one run of gender, number and
+  person for each pronoun of the drawn chart spelt like the word; the person ends a run. The lines say the person
+  short (*3rd*), or two of them do not fit beside a Form I verb's bāb line. A reading in another tense is not listed.
 

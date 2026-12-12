@@ -73,7 +73,10 @@ private func parseFeedback(of drawn: DrawnWord, rows: [AxisRow], in pool: WordPo
         case .mabni: facts.append(FeedbackFact(irabState: .mabni))
         }
     }
-    facts += doerFacts(of: drawn.slot)
+    // CHOICE: the pronouns named are those of the drawn chart, the one the tense, voice
+    // and iʿrāb facts name. تَكَاتَبُوا drawn as the past's هُمْ does not name the command's أَنْتُمْ.
+    let slotsSpeltAlike = spec.tense.slots.filter { pool.conjugation.conjugate(spec, slot: $0) == drawn.word }
+    facts += doerFacts(drawn: drawn.slot, everyPronounOfTheWord: slotsSpeltAlike)
 
     // CHOICE: the bāb is a fact when the form is chosen, not when a bāb is
     // recorded: only Form I has one, and a Form I word can't be written without it.

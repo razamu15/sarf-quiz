@@ -55,12 +55,15 @@ struct FeedbackFactTests {
 
     /// The pronoun's facts: the pronoun, its gender when it has one, its number, its person.
     @Test func thePronounsFactsNameItsParts() {
-        #expect(doerFacts(of: .p3fs) == [.doer("هِيَ", "she"), .feminine, .singular, .thirdPerson])
-        #expect(doerFacts(of: .p3md) == [.doer("هُمَا", "they two (m)"), .masculine, .dual, .thirdPerson])
-        #expect(doerFacts(of: .p2fp) == [.doer("أَنْتُنَّ", "you (f, 3+)"), .feminine, .plural, .secondPerson])
+        #expect(doerFacts(drawn: .p3fs, everyPronounOfTheWord: [.p3fs]) == [.doer("هِيَ", "she"), .feminine, .singular, .thirdPerson])
+        // تَنْصُرُ is هِيَ and أَنْتَ: one run for each, the drawn pronoun named once.
+        #expect(doerFacts(drawn: .p2ms, everyPronounOfTheWord: [.p3fs, .p2ms])
+                == [.doer("أَنْتَ", "you (m)"), .feminine, .singular, .thirdPerson, .masculine, .singular, .secondPerson])
+        #expect(doerFacts(drawn: .p3md, everyPronounOfTheWord: [.p3md]) == [.doer("هُمَا", "they two (m)"), .masculine, .dual, .thirdPerson])
+        #expect(doerFacts(drawn: .p2fp, everyPronounOfTheWord: [.p2fp]) == [.doer("أَنْتُنَّ", "you (f, 3+)"), .feminine, .plural, .secondPerson])
         // أَنَا and نَحْنُ have no gender of their own.
-        #expect(doerFacts(of: .p1s) == [.doer("أَنَا", "I"), .singular, .firstPerson])
-        #expect(doerFacts(of: .p1p) == [.doer("نَحْنُ", "we"), .plural, .firstPerson])
+        #expect(doerFacts(drawn: .p1s, everyPronounOfTheWord: [.p1s]) == [.doer("أَنَا", "I"), .singular, .firstPerson])
+        #expect(doerFacts(drawn: .p1p, everyPronounOfTheWord: [.p1p]) == [.doer("نَحْنُ", "we"), .plural, .firstPerson])
     }
 
     /// An answer saved before the root fact was made still reads, and has

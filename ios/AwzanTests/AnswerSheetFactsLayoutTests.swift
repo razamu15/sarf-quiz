@@ -18,7 +18,7 @@ struct AnswerSheetFactsLayoutTests {
     }
 
     private static func grid(_ count: Int) -> AnswerSheetFacts {
-        AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: nil, source: .sample(),
+        AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: [], source: .sample(),
                          grid: Array(repeating: AnswerSheetFact(label: "Tense", arabic: "مُضَارِع", english: "present"),
                                      count: count),
                          notes: [])
@@ -57,7 +57,7 @@ struct AnswerSheetFactsLayoutTests {
     /// A fact with no Arabic, or no English, or no name, still draws.
     @Test func aFactWithSomePartsDraws() throws {
         func height(_ fact: AnswerSheetFact) throws -> CGFloat {
-            try details(AnswerSheetFacts(word: "", pronounParts: nil, source: .sample(), grid: [fact], notes: [])).size.height
+            try details(AnswerSheetFacts(word: "", pronounParts: [], source: .sample(), grid: [fact], notes: [])).size.height
         }
         let whole = try height(AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"))
         let noName = try height(AnswerSheetFact(label: nil, arabic: "مَرْفُوع", english: "marfūʿ"))
@@ -66,18 +66,18 @@ struct AnswerSheetFactsLayoutTests {
     }
 
     private static func word(_ word: String, verb: String, note: String,
-                             parts: AnswerSheetPronounParts? = nil) -> AnswerSheetFacts {
+                             parts: [AnswerSheetPronounParts] = []) -> AnswerSheetFacts {
         AnswerSheetFacts(word: word, pronounParts: parts, source: .sample(root: ["ن", "ص", "ر"], verb: verb, note: note),
                          grid: [], notes: [])
     }
 
-    private static let masculinePlural = AnswerSheetPronounParts(gender: "masculine", number: "plural", person: "3rd person")
+    private static let masculinePlural = [AnswerSheetPronounParts(gender: "masculine", number: "plural", person: "3rd person")]
 
     /// The root is drawn as tiles: their raised fill and strong border, which nothing
     /// else in the details draws.
     @Test func theRootIsDrawnAsTiles() throws {
         let withRoot = try details(Self.word("تَنْصُرُ", verb: "نَصَرَ يَنْصُرُ", note: "Form I"))
-        let without = try details(AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: nil,
+        let without = try details(AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: [],
                                                    source: .sample(verb: "نَصَرَ يَنْصُرُ", note: "Form I"), grid: [], notes: []))
         #expect(withRoot.contains(Midad.lineStrong))
         #expect(!without.contains(Midad.lineStrong))
@@ -87,7 +87,7 @@ struct AnswerSheetFactsLayoutTests {
     /// side, not both.
     @Test func aShortWordSitsBesideItsRootAndVerb() throws {
         let beside = try details(Self.word("تَنْصُرُ", verb: "نَصَرَ يَنْصُرُ", note: "Form I")).size.height
-        let wordAlone = try details(AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: nil, source: .sample(),
+        let wordAlone = try details(AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: [], source: .sample(),
                                                      grid: [], notes: [])).size.height
         #expect(beside < wordAlone + 40)
     }
@@ -116,6 +116,19 @@ struct AnswerSheetFactsLayoutTests {
         #expect(beside >= 0 && beside <= 34)
     }
 
+    /// A word that is several pronouns has a line for each, so a third pronoun adds a line.
+    @Test func eachPronounOfTheWordHasItsLine() throws {
+        let she = AnswerSheetPronounParts(gender: "feminine", number: "dual", person: "3rd")
+        let youM = AnswerSheetPronounParts(gender: "masculine", number: "dual", person: "2nd")
+        let youF = AnswerSheetPronounParts(gender: "feminine", number: "dual", person: "2nd")
+        func height(_ parts: [AnswerSheetPronounParts]) throws -> CGFloat {
+            try details(Self.word("تَنْصُرَانِ", verb: "نَصَرَ يَنْصُرُ", note: "Form I", parts: parts)).size.height
+        }
+        let two = try height([she, youM])
+        let three = try height([she, youM, youF])
+        #expect(three > two + 10 && three < two + 24)
+    }
+
     /// At the largest text nothing sits side by side, and the block still draws whole.
     @Test func atTheLargestTextTheWordStandsOverItsRootAndVerb() throws {
         let large = try details(Self.word("تَنْصُرُ", verb: "نَصَرَ يَنْصُرُ", note: "Form I", parts: Self.masculinePlural),
@@ -127,7 +140,7 @@ struct AnswerSheetFactsLayoutTests {
     /// The notes add to the details.
     @Test func theNotesAreDrawnUnderTheGrid() throws {
         let grid = Self.grid(3)
-        let withNote = try details(AnswerSheetFacts(word: grid.word, pronounParts: nil, source: .sample(), grid: grid.grid,
+        let withNote = try details(AnswerSheetFacts(word: grid.word, pronounParts: [], source: .sample(), grid: grid.grid,
                                                     notes: ["As in لَنْ تَنْصُرَ — لَنْ makes it manṣūb."]))
         #expect(withNote.size.height > (try details(grid)).size.height + 10)
     }

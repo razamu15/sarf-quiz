@@ -26,7 +26,8 @@ On branch `u/ut3` (two units, `u/ut3-welcome` and `u/ut3-sheet`, merged). Not in
 - **After his layout review, later the same day:** the card's top block is side by side. Root tiles over the verb
   on the left, the form (and a Form I verb's bāb) on a small line under the verb; the word large on the right with
   its pronoun's gender, number and person under it. The grid reads Tense, Voice, Iʿrāb. The "It follows" and
-  "several readings" sentences are gone. Spec D-98, ledger D138. Options page:
+  "several readings" sentences are gone. A word that is several pronouns has a line for each. Spec D-98 and D-99,
+  ledger D138 and D139. Options page:
   `.lavish/user-testing-3/card-options.html`.
 - Cards: `docs/max/cards/ut3-welcome.md`, `docs/max/cards/ut3-sheet.md`.
 
