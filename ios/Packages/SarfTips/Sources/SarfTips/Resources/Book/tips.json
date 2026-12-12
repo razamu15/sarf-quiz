@@ -1297,7 +1297,7 @@
     },
     {
       "id": "pronoun-mudari-huma-hum-naqis",
-      "english": "With ـَانِ or ـَا at the end it's هُمَا, and with ـونَ or ـوا it's هُمْ. With ـَانِ the weak letter stays. For هُمْ we drop it before the wāw, and a kasra on the ع turns into a ḍamma: يَقْضُونَ.",
+      "english": "With ـَانِ or ـَا at the end it's هُمَا, and with ـونَ or ـوا it's هُمْ. In the dual the weak letter stays. For هُمْ we drop it before the wāw, and a kasra on the ع turns into a ḍamma: يَقْضُونَ.",
       "arabicExample": "يَقْضِيَانِ · يَقْضُونَ"
     },
     {
@@ -1647,7 +1647,7 @@
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-antum-naqis",
-      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـونَ or ـوا it's أَنْتُمْ. With ـَانِ the weak letter stays. For أَنْتُمْ we drop it before the wāw, and a kasra on the ع turns into a ḍamma: تَقْضُونَ.",
+      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـونَ or ـوا it's أَنْتُمْ. In the dual the weak letter stays. For أَنْتُمْ we drop it before the wāw, and a kasra on the ع turns into a ḍamma: تَقْضُونَ.",
       "arabicExample": "تَقْضِيَانِ · تَقْضُونَ"
     },
     {
@@ -1662,7 +1662,7 @@
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-anti-naqis",
-      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـينَ or ـي it's أَنْتِ. With ـَانِ the weak letter stays. For أَنْتِ we drop it, because otherwise two yāʾs would sit next to each other: تَقْضِينَ, not تَقْضِيِينَ.",
+      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـينَ or ـي it's أَنْتِ. In the dual the weak letter stays. For أَنْتِ we drop it, because otherwise two yāʾs would sit next to each other: تَقْضِينَ, not تَقْضِيِينَ.",
       "arabicExample": "تَقْضِيَانِ · تَقْضِينَ"
     },
     {
@@ -1992,7 +1992,7 @@
     },
     {
       "id": "pronoun-amr-anta-antuma-ajwaf",
-      "english": "The ending ـَا is أَنْتُمَا, and no ending is أَنْتَ. For أَنْتَ the ل kalima has a sukūn, so two sukūns meet and we drop the weak letter: قُلْ, not قُولْ. With ـَا the ل kalima has a vowel, so it stays: قُولَا.",
+      "english": "The ending ـَا is أَنْتُمَا, and no ending is أَنْتَ. For أَنْتَ the ل kalima has a sukūn, so two sukūns meet and we drop the weak letter: قُلْ, not قُولْ. With ـَا the ل kalima has a vowel, so the weak letter stays: قُولَا.",
       "arabicExample": "قُلْ · قُولَا"
     },
     {
@@ -2007,7 +2007,7 @@
     },
     {
       "id": "pronoun-amr-anta-antum-ajwaf",
-      "english": "The ending ـوا is أَنْتُمْ, and no ending is أَنْتَ. For أَنْتَ the ل kalima has a sukūn, so two sukūns meet and we drop the weak letter: قُلْ, not قُولْ. With ـوا the ل kalima has a vowel, so it stays: قُولُوا.",
+      "english": "The ending ـوا is أَنْتُمْ, and no ending is أَنْتَ. For أَنْتَ the ل kalima has a sukūn, so two sukūns meet and we drop the weak letter: قُلْ, not قُولْ. With ـوا the ل kalima has a vowel, so the weak letter stays: قُولُوا.",
       "arabicExample": "قُلْ · قُولُوا"
     },
     {
@@ -2022,7 +2022,7 @@
     },
     {
       "id": "pronoun-amr-anta-anti-ajwaf",
-      "english": "An added ـي is أَنْتِ, and no ending is أَنْتَ. For أَنْتَ the ل kalima has a sukūn, so two sukūns meet and we drop the weak letter: قُلْ, not قُولْ. With ـي the ل kalima has a vowel, so it stays: قُولِي.",
+      "english": "An added ـي is أَنْتِ, and no ending is أَنْتَ. For أَنْتَ the ل kalima has a sukūn, so two sukūns meet and we drop the weak letter: قُلْ, not قُولْ. With ـي the ل kalima has a vowel, so the weak letter stays: قُولِي.",
       "arabicExample": "قُلْ · قُولِي"
     },
     {
