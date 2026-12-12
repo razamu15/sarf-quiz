@@ -67,13 +67,13 @@ export function headWord(headWords, { matrix, tense }, line) {
   return words[line];
 }
 
-/** A matrix line's name inside a sentence: هِيَ or أَنْتَ, Form II, majhūl, Past, marfūʿ. */
+/** A matrix line's name inside a sentence: هِيَ or أَنْتَ, Form II, majhūl, past, marfūʿ. */
 export function lineName(matrix, line) {
   if (line === NO_SINGLE_PICK) return ['nothing, or several'];
   if (matrix === 'pronoun') return eitherOf(line);
   if (matrix === 'form') return [`Form ${line}`];
   if (matrix === 'voice') return [VOICES[line]];
-  return [matrix === 'tense' ? TENSES[line] : IRAB[line]];
+  return [matrix === 'tense' ? TENSES[line].toLowerCase() : IRAB[line]];
 }
 
 /** "It was هُمْ. They picked هُنَّ." */

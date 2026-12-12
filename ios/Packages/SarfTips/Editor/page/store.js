@@ -46,10 +46,15 @@ export async function reloadIfChanged() {
   await reload();
 }
 
+/** Loads the files again and opens the same place. Half-typed words stay in the fields. */
 export async function reload() {
+  const { draft, place } = store;
   await load();
-  Object.assign(store, { undo: [], notice: null });
-  go(store.place);
+  Object.assign(store, { undo: [], notice: null, draft: null });
+  go(place);
+  if (!draft) return;
+  store.draft = draft;
+  redraw();
 }
 
 /** Saves a changed book or changed check marks. Says why when it can't. */

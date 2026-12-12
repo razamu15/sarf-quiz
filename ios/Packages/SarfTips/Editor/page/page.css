@@ -34,10 +34,10 @@ kbd { margin-left: 8px; font: 12px/1 var(--font-sans); opacity: .6; }
 .tab small { margin-left: 7px; font: 12px/1 var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .tab::after {
   content: ""; position: absolute; inset: auto 12px 0; height: 3px; border-radius: 3px 3px 0 0;
-  background: linear-gradient(var(--correct) 0 0) 0 / var(--done) 100% no-repeat;
+  background: linear-gradient(var(--correct) 0 0) 0 / var(--done) 100% no-repeat var(--fill);
 }
 .tab[aria-pressed=true] { color: var(--ink); }
-.tab[aria-pressed=true]::after { background-color: var(--line); }
+.tab[aria-pressed=true]::after { background-color: var(--line-strong); }
 .tab:hover { color: var(--ink); }
 .tab.quieter { margin-left: auto; font: 14px/24px var(--font-sans); }
 

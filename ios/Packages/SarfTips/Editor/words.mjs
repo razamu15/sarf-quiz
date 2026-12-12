@@ -163,11 +163,13 @@ export function wordsAt(place, facts, skip = 0, count = 4) {
   return { rows: rows.slice(skip, skip + count), more: rows.length > skip + count };
 }
 
+/** For two nouns mixed up, the verbs that have both come before the ones that have no second noun, such as خَرَجَ. */
 function nounsAt(place, facts, skip, count) {
   const other = NOUNS_MIXED_UP[place.table];
-  const rows = varied(verbs.filter(fits(facts)), skip + 40)
+  const all = varied(verbs.filter(fits(facts)), verbs.length)
     .map((verb) => ({ was: nouns.get(`${verb.key} ${facts.noun}`), picked: other ? nouns.get(`${verb.key} ${other}`) ?? null : null,
-      form: verb.form, verbType: verb.verbType, noun: facts.noun, pickedNoun: other ?? null }))
+      form: verb.form, verbType: verb.verbType, pickedNoun: other ?? null }))
     .filter((row) => row.was);
+  const rows = other ? [...all.filter((row) => row.picked), ...all.filter((row) => !row.picked)] : all;
   return { rows: rows.slice(skip, skip + count), more: rows.length > skip + count };
 }

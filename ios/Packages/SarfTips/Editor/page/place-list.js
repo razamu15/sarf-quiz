@@ -20,5 +20,5 @@ export function drawPlaces(places) {
   const squares = Map.groupBy(places, squareKey);
   return h('ul.places', null, [...squares.values()].map((boxes) => h('li', null,
     h('button.plain', { onclick: () => go(boxes[0]) }, name(boxes[0]),
-      h('small', null, boxes.length > 1 ? ` ${boxes.length} kinds of word` : [' ', kindName(stepsTo(boxes[0]))])))));
+      h('small', null, boxes.length > 1 ? `, ${boxes.length} kinds of word` : boxes[0].path.length > 0 && [', ', kindName(stepsTo(boxes[0]))])))));
 }

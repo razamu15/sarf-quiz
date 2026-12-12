@@ -33,6 +33,8 @@
 .of-form .head.top .ar { font-size: 17px; }
 .of-tense .ar, .of-voice .ar, .of-irab .ar { font-size: 26px; line-height: 40px; }
 .of-tense .line-name, .of-voice .line-name, .of-irab .line-name { font-weight: 600; }
+/* The names are written as a sentence says them: past. At the edge they stand alone: Past. */
+.of-tense .line-name { text-transform: capitalize; }
 .of-tense .side, .of-voice .side, .of-irab .side { flex-direction: column; align-items: end; justify-content: center; }
 
 .square { display: flex; min-width: 0; min-height: 0; padding: 3px; border: 0; border-radius: 7px; background: none; }
