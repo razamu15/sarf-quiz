@@ -10,7 +10,7 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 ## 2026-12-11 — the Explain card: every reading counts, and the card always says something
 
 Built on branch `u/why-card` by Opus agents in six units: `why-words`, `why-readings`, `why-table`, `why-half`,
-`why-label` and `why-stack`. Not merged into main and not pushed. Review page: `.lavish/why-card/`.
+`why-label` and `why-stack`, and merged into main the same day with round 4. Not pushed. Review page: `.lavish/why-card/`.
 
 - **Grading fix:** a word's other readings are looked for in every iʿrāb in the quiz, not only the chart it was drawn
   from. تُحَلَّيْنَ now takes marfūʿ and mabnī. Only nāqiṣ presents change, and answers already saved keep their marks.
@@ -27,7 +27,7 @@ Built on branch `u/why-card` by Opus agents in six units: `why-words`, `why-read
 
 ## 2026-12-11 — user testing, round 4: Practice, Tables, the mistakes reset and the pronoun question
 
-Built on branch `u/ut4` in three units by Sonnet agents. Not merged into main and not pushed.
+Built on branch `u/ut4` in three units by Sonnet agents, and merged into main the same day. Not pushed.
 
 - **Practice:** Derived nouns can be narrowed to ism fāʿil, ism mafʿūl or maṣdar, in the third card. Iʿrāb and Voice
   stay in place, greyed out with a reason, so the page no longer jumps. "This setup asks" is a pop-up behind a ?

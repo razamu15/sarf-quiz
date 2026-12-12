@@ -215,7 +215,7 @@ A **missed row** of a checked parse card has a small capsule button, **Explain**
 | Right column, **It is** | the row's right chips and the **word** on the card. Over two right chips the heading is in Q-29 |
 | Words | the letters that differ between the two words are coloured: the picked word's in the red `sign` ink, the card's word's in the `correct` ink. A manṣūb or majzūm word has its particle in front, لَنْ or لَمْ 🔒 D-112 |
 | Tip | the row's tip, as the sheet shows it |
-| **Full table** | on Pronoun, Gender, Person and Number only, below |
+| **See the full table** | on Pronoun, Gender, Person and Number only, below |
 | **Got it** | closes the card; so does a tap on the scrim |
 
 Example: يَكْتُبُ against يُكْتَبُ marks the first and third letters on both sides. *Which letters differ*: every letter, with its ḥarakāt, that lies outside the longest common run of letters. A letter added at the front (أَكْتُبُ against يَكْتُبُ) marks that letter alone. Both words stay joined.
@@ -226,7 +226,7 @@ Example: يَكْتُبُ against يُكْتَبُ marks the first and third let
   - **A pick that can make no word** says why in the box, with no word: *there is no command for هُنَّ*, *a past has no iʿrāb*, *a present is mabnī only for هُنَّ and أَنْتُنَّ*, *that could be هُوَ or هِيَ*. Every line is in `docs/max/cards/why-words.md`. 🔒 D-112
   - **More than one wrong chip** on the row still shows the chips and the tip with no words (Q-22).
 - **When only right chips were picked, and not all of them**, there are no columns. One line says the picks were right, *Both are right. You found one of the two.*, and **one list** gives each right answer, marked as picked or missed, with the word as it reads there: the particle in front for an iʿrāb (*marfūʿ* يُدَلَّى, *manṣūb* لَنْ يُدَلَّى), the pronoun in front where that is what tells them apart (*marfūʿ* أَنْتِ تُحَاجَيْنَ, *mabnī* أَنْتُنَّ تُحَاجَيْنَ). Nothing is called a wrong pick. The tip follows. 🔒 D-109
-- **The table from the card** 🔒 D-113 On **Pronoun, Gender, Person and Number** the card has a **Full table** button. The table and the card show **together, stacked**. On a phone too short for both, such as an iPhone SE, they show one at a time.
+- **The table from the card** 🔒 D-113 On **Pronoun, Gender, Person and Number** the card has a second button, **See the full table**. The table rises from the bottom and the card shrinks to a strip above it: the row's name and its answers, each with its mark. Where both don't fit (an iPhone SE, or larger text) the table shows alone. **Back to the mistake**, a drag down or a tap above the table goes back to the whole card. The table has the same chart, outlines and line as the sheet's own *Full table*.
 - **When there is a button.** A missed row gets one when its card has something to say: a tip, a word, a reason or the list. A row with none of them has no button.
 - **The setting.** **Explain buttons** (More → Study) is on by default and turns the buttons off; off, the card is as it was before D-85 (Q-21).
 - **Not on *Write the word*.** A written word is graded whole, so it has no rows.
