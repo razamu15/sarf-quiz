@@ -50,8 +50,9 @@ One for each row of the card: `matrix-pronoun`, `matrix-form`, `matrix-voice`, `
 | irab | marfūʿ, manṣūb, majzūm, mabnī | present | pronoun by verb type |
 
 - `cells[was][picked]`. Both directions are written. The diagonal is not: it would be no mistake.
-- `noSinglePick[was]` is only in the pronoun matrix, whose row takes several picks. It is the tip when nothing was
-  picked, or wrong pronouns from more than one line.
+- `noSinglePick[was]` is only in the pronoun matrix, whose row takes several picks. It is the tip when the
+  wrong pronouns picked are on more than one line, and when the verb asked for by its meaning is written the same
+  for two pronouns (تَكْتُبُ).
 
 ### A cell
 

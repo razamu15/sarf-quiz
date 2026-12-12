@@ -22,12 +22,14 @@ const LAYERS = [
     folders: ['Models', 'Text', 'Lexicon', 'Grammar', 'Conjugation', 'Conjugation/Corpus', 'Conjugation/Engines'] },
   { title: 'SarfQuiz — quiz rules and their wording', root: 'ios/Packages/SarfQuiz/Sources/SarfQuiz',
     folders: ['Models', 'Glossary'] },
+  { title: 'SarfTips — the tip each mistake gets', root: 'ios/Packages/SarfTips/Sources/SarfTips', folders: [] },
   { title: 'Awzan — the app', root: 'ios/Awzan',
     folders: ['DesignSystem/Tokens', 'DesignSystem', 'DesignSystem/Components', 'DesignSystem/Gallery',
               'Services/Settings', 'App', 'Features/Tables', 'Features/Practice', 'Features/Quiz',
               'Features/Results', 'Features/Home', 'Features/More'] },
   { title: 'Tests — SarfCore', root: 'ios/Packages/SarfCore/Tests', folders: [] },
   { title: 'Tests — SarfQuiz', root: 'ios/Packages/SarfQuiz/Tests', folders: [] },
+  { title: 'Tests — SarfTips', root: 'ios/Packages/SarfTips/Tests', folders: [] },
   { title: 'Tests — Awzan', root: 'ios/AwzanTests', folders: [] },
 ];
 
