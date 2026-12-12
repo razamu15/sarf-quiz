@@ -25,7 +25,9 @@ title on the left, current value or a one-line description beneath, chevron or c
 | **Study** | **Appearance** | System · Paper · Night | Default **System**. The app follows the system appearance; Paper = `midad`, Night = `midad-night` (D-58). |
 | | **Default quiz length** | 5 · 10 · 20 · ∞ | Default **10**. Seeds Practice's length control; a choice made in Practice is per-session and does not write back. |
 | | **Arabic text size** | *see Q-15* | Prototype default `large`, currently a read-only row. |
-| | **Why? buttons** 🔒 D-85 | on / off | Default **on** (Q-21). A student setting. Under its name, the line **"On a missed row, a button that explains the mistake."** When off, a checked parse card has no *Why?* buttons. This is the only setting row that carries a line under its name. |
+| | **Ask the doer by** 🔒 D-105 | Auto · Pronoun · Gender, person, number | Default **Auto**: the full pronoun when a card asks three or more things, gender, person and number when it asks fewer. |
+| | **Show what a setup asks** 🔒 D-102 | on / off | Default **on**. Shows the ? button on Practice. |
+| | **Why? buttons** 🔒 D-85 | on / off | Default **on** (Q-21). A student setting. Under its name, the line **"On a missed row, a button that explains the mistake."** When off, a checked parse card has no *Why?* buttons. It was the first setting row that carries a line under its name. |
 | | **Show history** 🔒 D-91 | on / off | Default **on**. Whether the Stats page has its History segment, the list of past quizzes. Off, the page is Stats alone; answers are saved either way. |
 | | **Stats and history** 🔒 D-91 | opens the page | The last row of Study, under the settings. Subtitle **"Your mistakes, weak spots and every past quiz"**. With *Show history* off it reads **Stats**, **"Your mistakes, weak spots and accuracy"**. |
 | **Full table** 🔒 D98 | **Person labels** | Right · Left · Off | Default **Right**. Where the Full table's person labels stand. |

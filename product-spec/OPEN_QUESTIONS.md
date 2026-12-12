@@ -43,7 +43,7 @@
 | | Question | Bites |
 |---|---|---|
 | Q-03 | iPad and resume — *assumed* | platform |
-| Q-06 | Iʿrāb group: disable in place, or vanish? | Practice |
+| ~~Q-06~~ | ~~Iʿrāb group: disable in place, or vanish?~~ Closed: disabled in place (D-101) | Practice |
 | Q-07 | Results: five small gaps | Results |
 | Q-08 | Accuracy mixes recognition with production *(left Home, D-83; bites Stats)* | Stats |
 | Q-09 | More has no design | More |
@@ -112,7 +112,7 @@
 
 **Q-05 · Home hero.** ♻️ *Resolved by D-83 (2026-12-06): the hero card is gone.* Quick practice's switch starts on the latest **drill** played, else Sound verbs; custom setups return via Results → *Same setup again*.
 
-**Q-06 · Iʿrāb group in Practice.** *Found:* `guide/04` §2 says it **vanishes** without the muḍāriʿ; the *ChartScope* README, preview and `bundle.css` say it **disables in place** (label becomes *needs the muḍāriʿ*) — regenerated in the same run.
+**Q-06 · Iʿrāb group in Practice.** *Closed 2026-12-11 by D-101: disabled in place.* *Found:* `guide/04` §2 says it **vanishes** without the muḍāriʿ; the *ChartScope* README, preview and `bundle.css` say it **disables in place** (label becomes *needs the muḍāriʿ*) — regenerated in the same run.
 **Assumes: disabled in place** — three of four artifacts, including the reference implementation; no layout shift under a tap target. Correct `guide/04` §2 either way.
 
 **Q-07 · Results.** *Found:* five gaps. **(a)** ~~*Drill these again* is decided (D-50) but is not in the mock~~ — closed 2026-12-09: the button is not on Results. **(b)** *See the table* on a miss — where? **(c)** The setup label for a non-preset session. **(d)** Order of *By question* (mock happens to show best first). **(e)** A perfect session.
