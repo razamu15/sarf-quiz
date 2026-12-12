@@ -73,6 +73,14 @@
       "cell": "form-i-or-iv-in-mudari"
     },
     {
+      "id": "formIIIAndIVWrittenTheSame",
+      "row": "form",
+      "when": "The word is Form III and Form IV alike, as آخَذَ is, and another form was picked.",
+      "cell": {
+        "noTip": "notWritten"
+      }
+    },
+    {
       "id": "voiceTwoTenses",
       "row": "voice",
       "when": "The word is also a word in another tense, so the row takes both readings.",
@@ -3693,7 +3701,7 @@
             "boxes": {
               "salim": "produce-madi-forms-vii-to-x-vowels",
               "mahmuz": {
-                "noTip": "noWords"
+                "noTip": "notWritten"
               },
               "mudaaf": "produce-madi-forms-vii-to-x-vowels",
               "mithal_waw": {
@@ -3725,7 +3733,7 @@
                 "noTip": "noWords"
               },
               "ajwaf_waw": {
-                "noTip": "noWords"
+                "noTip": "notWritten"
               },
               "ajwaf_ya": "produce-madi-first-vowel",
               "naqis_waw": "produce-madi-first-vowel",
@@ -4203,7 +4211,7 @@
             "boxes": {
               "salim": "produce-mudari-forms-vii-to-x-vowels",
               "mahmuz": {
-                "noTip": "noWords"
+                "noTip": "notWritten"
               },
               "mudaaf": "produce-mudari-prefix-vowel",
               "mithal_waw": {
@@ -4235,7 +4243,7 @@
                 "noTip": "noWords"
               },
               "ajwaf_waw": {
-                "noTip": "noWords"
+                "noTip": "notWritten"
               },
               "ajwaf_ya": "produce-mudari-prefix-vowel",
               "naqis_waw": "produce-mudari-prefix-vowel",
@@ -4733,7 +4741,7 @@
             "boxes": {
               "salim": "produce-amr-forms-vii-to-x-vowels",
               "mahmuz": {
-                "noTip": "noWords"
+                "noTip": "notWritten"
               },
               "mudaaf": "produce-amr-forms-vii-to-x-vowels",
               "mithal_waw": {
@@ -4765,7 +4773,7 @@
                 "noTip": "noWords"
               },
               "ajwaf_waw": {
-                "noTip": "noWords"
+                "noTip": "notWritten"
               },
               "ajwaf_ya": "produce-amr-forms-vii-to-x-vowels",
               "naqis_waw": "produce-amr-forms-vii-to-x-vowels",
@@ -4991,7 +4999,7 @@
             "boxes": {
               "salim": "produce-form-vii-letters",
               "mahmuz": {
-                "noTip": "noWords"
+                "noTip": "notWritten"
               },
               "mudaaf": "produce-form-vii-letters",
               "mithal_waw": {
@@ -5025,7 +5033,7 @@
                 "noTip": "noWords"
               },
               "ajwaf_waw": {
-                "noTip": "noWords"
+                "noTip": "notWritten"
               },
               "ajwaf_ya": {
                 "noTip": "notWritten"

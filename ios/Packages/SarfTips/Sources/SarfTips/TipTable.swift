@@ -7,7 +7,7 @@
 /// Used by: TipBook.table(_:); the book's check, which wants each of these and no other.
 enum TipTable: String, CaseIterable, Decodable, Sendable {
     case pronounTwoTenses, pronounWrittenTheSame
-    case formIAndIVWrittenTheSame
+    case formIAndIVWrittenTheSame, formIIIAndIVWrittenTheSame
     case voiceTwoTenses, voiceWrittenTheSame, voiceOfAnAmr
     case tenseMadiAndAmrAlike, tenseMadiAndMudariAlike
     case irabTwoTenses, irabMarfuAndMabniAlike, irabMarfuAndDroppedNunAlike, irabPastAndCommandMabni, irabSeveralRight

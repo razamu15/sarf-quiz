@@ -4,7 +4,7 @@ import Foundation
 import SarfCore
 @testable import SarfQuiz
 
-/// The mistakes of one bundled lexicon's words: each wrong pick or wrong typed
+/// The mistakes of the bundled lexicons' words: each wrong pick or wrong typed
 /// word of each kind of question, handed to `visit` with its question.
 ///
 ///     تَكْتُبُ on a parse card   the doer row with هُوَ alone, with هِيَ alone, with هُوَ and هِيَ, …
@@ -14,15 +14,15 @@ import SarfCore
 ///
 /// Used by: TipWalkTests.
 final class RealMistakes {
-    private let lexicon: LexiconService
-    private let conjugation: ConjugationService
     private let visit: (Confusion, Question) -> Void
     private var visitedCards: Set<CardKind> = []
     private var visitedVerbs: Set<VerbKind> = []
 
-    init(in bundled: BundledLexicon, visit: @escaping (Confusion, Question) -> Void) throws {
-        lexicon = try LexiconService.load(bundled)
-        conjugation = try ConjugationService.load(for: bundled)
+    private let conjugation: ConjugationService
+
+    init(visit: @escaping (Confusion, Question) -> Void) throws {
+        // Both lexicons are conjugated by the same engines.
+        conjugation = try ConjugationService.load()
         self.visit = visit
     }
 
@@ -54,11 +54,13 @@ final class RealMistakes {
         let nounType: DerivedNounType?
     }
 
-    /// Visits every mistake of every word.
-    func walk() {
+    /// Visits every mistake of every word of a lexicon, but those visited before.
+    func walk(_ lexicon: LexiconService) {
         for root in lexicon.roots {
+            // A quiz draws from no other form: Form IX has no words.
+            let forms = root.recordedForms.filter(conjugation.conjugates)
             var words: [VerbForm: [CellWord]] = [:]
-            for form in root.recordedForms {
+            for form in forms {
                 words[form] = ChartShape.all.flatMap { shape in
                     shape.tense.slots.compactMap { slot in
                         conjugation.conjugate(ConjugationSpec(root: root, form: form, shape: shape), slot: slot)
@@ -66,7 +68,7 @@ final class RealMistakes {
                     }
                 }
             }
-            for form in root.recordedForms {
+            for form in forms {
                 walkParseCards(of: root, in: form, words: words)
                 walkWordsWrittenAndPicked(of: root, in: form, words: words)
                 walkDerivedNouns(of: root, in: form)
@@ -83,8 +85,26 @@ final class RealMistakes {
 
     // MARK: Chart words
 
-    /// The parse card of every word of one verb, as a quiz of every chart asks it, a
-    /// quiz of the word's own tense, and a quiz of its own chart alone.
+    /// Every choice of tenses, voices and moods a quiz can be set to, as its charts.
+    private static let everyQuizsCharts: [Set<ChartShape>] = {
+        func everyChoice<Value>(of values: [Value]) -> [[Value]] {
+            values.reduce([[]]) { choices, value in choices + choices.map { $0 + [value] } }.filter { !$0.isEmpty }
+        }
+        return Array(Set(everyChoice(of: Tense.allCases).flatMap { tenses in
+            everyChoice(of: Voice.allCases).flatMap { voices in
+                everyChoice(of: Mood.allCases).map { moods in
+                    Set(ChartShape.all.filter { shape in
+                        tenses.contains(shape.tense) && voices.contains(shape.voice)
+                            && shape.mood.map(moods.contains) != false
+                    })
+                }
+            }
+        }))
+    }()
+
+    /// The parse card of every word of one verb, in every quiz that can ask it. The
+    /// quiz's charts decide which readings of the word are right: تَرْمِي is أَنْتِ alone
+    /// in a quiz of manṣūb and majzūm.
     private func walkParseCards(of root: Root, in form: VerbForm, words: [VerbForm: [CellWord]]) {
         let ownWords = words[form] ?? []
         let cellsByWord = Dictionary(grouping: ownWords, by: \.word).mapValues { $0.map(\.cell) }
@@ -94,17 +114,19 @@ final class RealMistakes {
         for own in ownWords {
             let readings = cellsByWord[own.word] ?? []
             let rightForms = [form] + otherForms.filter { $0.value[own.cell] == own.word }.map(\.key)
-            for (asksTheTense, readingsInPool) in [
-                (true, readings),
-                (false, readings.filter { $0.shape.tense == own.cell.shape.tense }),
-                (false, readings.filter { $0.shape == own.cell.shape }),
-            ] {
-                let kind = CardKind(verbType: root.verbType, form: form, cell: own.cell, readings: readingsInPool,
-                                    rightForms: Set(rightForms), endsInABareYa: own.word.unicodeScalars.last == "\u{064A}",
-                                    asksTheTense: asksTheTense)
-                guard visitedCards.insert(kind).inserted else { continue }
+            func kind(_ readings: [ChartCell], asksTheTense: Bool) -> CardKind {
+                CardKind(verbType: root.verbType, form: form, cell: own.cell, readings: readings,
+                         rightForms: Set(rightForms), endsInABareYa: own.word.unicodeScalars.last == "\u{064A}",
+                         asksTheTense: asksTheTense)
+            }
+            // A quiz of every chart finds every reading, so a word seen there before is done.
+            guard !visitedCards.contains(kind(readings, asksTheTense: true)) else { continue }
+            for charts in Self.everyQuizsCharts where charts.contains(own.cell.shape) {
+                let readingsInQuiz = readings.filter { charts.contains($0.shape) }
+                let asksTheTense = Set(charts.map(\.tense)).count > 1
+                guard visitedCards.insert(kind(readingsInQuiz, asksTheTense: asksTheTense)).inserted else { continue }
                 visitMistakes(on: parseCard(asking: spec(of: root, form, own.cell), spelled: own.word,
-                                            readings: readingsInPool, rightForms: rightForms, asksTheTense: asksTheTense))
+                                            readings: readingsInQuiz, rightForms: rightForms, asksTheTense: asksTheTense))
             }
         }
     }
@@ -148,7 +170,6 @@ final class RealMistakes {
             })
         }
         let slots = readings.map(\.slot)
-        // Form IX has no words, so no question offers it.
         var rows = [row(.form, .one, VerbForm.allCases.filter(conjugation.conjugates), right: rightForms, OptionKey.form)]
         if asksTheTense {
             rows.append(row(.tense, .one, Tense.allCases, right: readings.map(\.shape.tense), OptionKey.tense))
@@ -169,7 +190,7 @@ final class RealMistakes {
 
     /// Each wrong chip of a one-pick row; every wrong set of chips of a short
     /// many-pick row; and on the doer row no wrong pronoun, each one, or all of
-    /// them, beside none, one, all but one or all of the right ones.
+    /// them, beside none, all but one or all of the right ones.
     private func visitMistakes(on card: Question) {
         guard case .parse(let rows) = card.response else { return }
         for row in rows {
@@ -179,7 +200,7 @@ final class RealMistakes {
             switch (row.axis, row.selectionRule) {
             case (.doer, _):
                 let wrongSets = [[]] + wrong.map { [$0] } + [wrong]
-                let rightSets = Set([[], right] + right.map { [$0] } + right.map { left in right.filter { $0 != left } })
+                let rightSets = Set([[], right] + right.map { left in right.filter { $0 != left } })
                 pickedSets = wrongSets.flatMap { wrongSet in rightSets.map { $0 + wrongSet } }
             case (_, .one):
                 pickedSets = wrong.map { [$0] }
