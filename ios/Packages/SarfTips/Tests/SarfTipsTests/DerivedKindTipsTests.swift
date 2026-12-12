@@ -39,6 +39,27 @@ struct DerivedKindTipsTests {
         #expect(try tip("خرج", .x, .ismFail, said: .masdar) == .named("derived-kind-participles-open-with-mu"))
     }
 
+    /// مَكْتَب taken for each other noun of كَتَبَ, or one of them taken for it, gets the tip of that pair.
+    @Test func theIsmZarfMixedUp() throws {
+        #expect(try tip("كتب", .i, .ismZarf, said: .ismFail) == .named("derived-kind-zarf-or-fail"))
+        #expect(try tip("كتب", .i, .ismMaful, said: .ismZarf) == .named("derived-kind-zarf-or-maful"))
+        #expect(try tip("كتب", .i, .ismZarf, said: .masdar) == .named("derived-kind-zarf-or-masdar"))
+        #expect(try tip("كتب", .i, .ismZarf, said: .ismAla) == .named("derived-kind-zarf-or-ala"))
+        #expect(try tip("رمي", .i, .ismZarf, said: .ismMaful) == .named("derived-kind-naqis-zarf-or-maful"))
+    }
+
+    /// Ism āla picked for any noun but an ism ẓarf gets the one tip about its مِـ.
+    @Test func theIsmAlaMixedUp() throws {
+        for type in [DerivedNounType.ismFail, .ismMaful, .masdar] {
+            #expect(try tip("كتب", .i, type, said: .ismAla) == .named("derived-kind-ala"))
+        }
+    }
+
+    /// مَبِيت taken for an ism mafʿūl gets no tip: in an ajwaf yāʾī verb the two are often one word.
+    @Test func anAjwafYaiIsmZarfTakenForAnIsmMafulGetsNoTip() throws {
+        #expect(try tip("بيت", .i, .ismZarf, said: .ismMaful) == nil)
+    }
+
     /// مُنْقَدّ gets no tip: Form VII's doubled verb merges the last two letters,
     /// so no vowel before the last letter tells the participles apart.
     @Test func aDoubledFormVIIGetsNoTip() throws {

@@ -141,4 +141,13 @@ struct MithalConjugator: VerbTypeConjugator {
             HamzaSeating.seatHamzas(Templates.unmarkMaddLetters(Templates.norm(Templates.fill($0, root.radicals))))
         }
     }
+
+    /// The ism ẓarf by this verb type's rule: مَوْعِد, مَيْتَم.
+    ///
+    /// Used by: ConjugationService.derivedNoun.
+    func regularIsmZarf(root: Root, bab: Bab) -> String? {
+        MithalGrammar.ismZarfStem(bab: bab, verbType: root.verbType).map {
+            HamzaSeating.seatHamzas(Templates.unmarkMaddLetters(Templates.norm(Templates.fill($0, root.radicals))))
+        }
+    }
 }

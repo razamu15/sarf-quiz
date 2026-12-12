@@ -83,6 +83,8 @@ A root's bāb is a **lexical fact** — you cannot derive it — which is why it
 | **Ism fāʿil** | اسْم فَاعِل | doer noun | كَاتِب “writer” |
 | **Ism mafʿūl** | اسْم مَفْعُول | receiver noun | مَكْتُوب “written” — needs a transitive verb |
 | **Maṣdar** | مَصْدَر | verbal noun | كِتَابَة “writing” — Form I's is *samāʿī*, stored per root |
+| **Ism ẓarf** | اسْم ظَرْف | place/time noun | مَكْتَب “the place or time of writing” — Form I only |
+| **Ism āla** | اسْم آلَة | tool noun | مِكْتَاب “typewriter” — Form I only, and only verbs that have one |
 
 ## Words the app itself uses
 

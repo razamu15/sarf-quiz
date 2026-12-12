@@ -27,6 +27,17 @@ export const fillPath = (lexiconFile) => here(`./fills/${lexiconFile}.json`);
 export const importedRootsPath = (lexiconFile) => here(`../../js/lexicon/imported/${lexiconFile}.json`);
 export const verificationPath = (lexiconFile) => here(`../../js/lexicon/verification/${lexiconFile}.json`);
 
+/**
+ * The Form I nouns no rule gives, picked by hand from the site's entries.
+ *
+ *   tool-nouns.json              فتح → مِفْتَاح "key"; a verb with no tool noun is not in it
+ *   place-noun-exceptions.json   سجد → مَسْجِد, where the rule gives مَسْجَد
+ *
+ * Used by: export-app-lexicon.mjs.
+ */
+export const TOOL_NOUNS_PATH = here('./nouns/tool-nouns.json');
+export const PLACE_NOUN_EXCEPTIONS_PATH = here('./nouns/place-noun-exceptions.json');
+
 /** The merge's counts, rebuilt on every run and not in git. Used by: merge.mjs. */
 export const MERGE_REPORT_PATH = here('./merged/report.json');
 

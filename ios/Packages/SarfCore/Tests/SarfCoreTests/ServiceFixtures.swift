@@ -55,6 +55,11 @@ final class StubConjugator: VerbTypeConjugator, @unchecked Sendable {
         return "\(name):\(form.rawValue):\(type.rawValue)"
     }
 
+    func regularIsmZarf(root: Root, bab: Bab) -> String? {
+        record("ismZarf")
+        return "\(name):ismZarf:\(bab.rawValue)"
+    }
+
     func recognitionCitation(root: Root, form: VerbForm) -> String? {
         record("recognition")
         return recognition
@@ -115,4 +120,12 @@ enum Shapes {
     private static func pick(_ tense: Tense, _ voice: Voice, _ mood: Mood?) -> ChartShape {
         ChartShape.all.first { $0.tense == tense && $0.voice == voice && $0.mood == mood }!
     }
+}
+
+extension DerivedNounType {
+    /// The kinds the web prototype's engines make, so the ones its exported files can be
+    /// compared on. Ism ẓarf and ism āla are the app's alone.
+    ///
+    /// Used by: every test that reads the corpus, the made-up nouns file or a grammar's noun table.
+    static let inTheWebEngines: [DerivedNounType] = [.ismFail, .ismMaful, .masdar]
 }

@@ -16,7 +16,7 @@ extension WordPool {
     /// Used by: the live recount, starting a quiz, the drills, AppRoot's debug quiz launch.
     public init(plan: QuizPlan, lexicon: LexiconService, conjugation: ConjugationService) {
         // Form IX is in the lexicon but has no words.
-        let candidates = lexicon.candidates(types: plan.verbTypes, forms: plan.forms)
+        var candidates = lexicon.candidates(types: plan.verbTypes, forms: plan.forms)
             .filter { conjugation.conjugates($0.form) }
 
         // CHOICE: every quiz type is named, with no default, so a new one has to
@@ -29,13 +29,18 @@ extension WordPool {
             var count = 0
             var derivedNounTypes = Set<DerivedNounType>()
             var forms = Set<VerbForm>()
+            var verbsWithANoun: [RootInForm] = []
             for verb in candidates {
                 let nouns = conjugation.derivedNouns(of: verb, among: plan.derivedNounTypes)
+                // Few verbs have an ism āla. With it alone ticked, a draw from every verb would
+                // mostly land on one with nothing to ask.
                 if nouns.isEmpty { continue }
+                verbsWithANoun.append(verb)
                 count += nouns.count
                 for noun in nouns { derivedNounTypes.insert(noun.derivedNounType) }
                 forms.insert(verb.form)
             }
+            candidates = verbsWithANoun
             contents = .derivedNouns(DerivedNounSummary(
                 count: count, derivedNounTypes: derivedNounTypes, forms: forms))
 

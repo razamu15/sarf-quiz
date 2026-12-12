@@ -243,4 +243,20 @@ enum MithalGrammar {
                 masdar: "ا\(K)س\(S)ت\(K)ي\(S)2\(F)ا3")                            // kasra in front: ي   اِسْتِيعَاد اِسْتِيقَان
         }
     }
+
+    /// The ism ẓarf of Form I. A wāw-first verb always has a kasra, whatever its present; a
+    /// yāʾ-first one goes by its present, as a sālim verb does.
+    ///
+    ///     يَضَعُ → مَوْضِع      يَعِدُ → مَوْعِد      يَيْتُمُ → مَيْتَم
+    ///
+    /// Nil for a verb type that is not mithāl.
+    ///
+    /// Used by: MithalConjugator.regularIsmZarf.
+    static func ismZarfStem(bab: Bab, verbType: VerbType) -> String? {
+        switch verbType {
+        case .mithalWaw: return "م\(F)1\(S)2\(K)3"
+        case .mithalYa:  return SalimGrammar.ismZarfStem(bab: bab)
+        default:         return nil
+        }
+    }
 }

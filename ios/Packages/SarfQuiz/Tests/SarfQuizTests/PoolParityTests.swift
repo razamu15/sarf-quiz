@@ -77,7 +77,7 @@ struct PoolParityTests {
             for pool in dumped {
                 #expect(pool.plan.quizPlan == QuizPlan(
                     quizType: pool.plan.quizType, tenses: axes.tenses, voices: axes.voices, moods: axes.moods,
-                    forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)), "\(name)")
+                    forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.inTheWebPrototype), length: .fixed(10)), "\(name)")
             }
         }
     }

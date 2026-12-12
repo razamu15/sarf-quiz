@@ -50,14 +50,31 @@ public enum VerbForm: String, CaseIterable, Codable, Sendable {
     case vi = "VI", vii = "VII", viii = "VIII", ix = "IX", x = "X"
 }
 
-/// The three nouns a verb produces:
+/// The nouns a verb produces:
 ///
-///     ismFail    the doer        كَاتِب     "writer"
-///     ismMaful   the done-to     مَكْتُوب   "written"
-///     masdar     the act itself  كِتَابَة    "writing"
+///     ismFail    the doer            كَاتِب     "writer"
+///     ismMaful   the done-to         مَكْتُوب   "written"
+///     masdar     the act itself      كِتَابَة    "writing"
+///     ismZarf    its place or time   مَكْتَب    "place of writing"
+///     ismAla     its tool            مِكْتَاب   "typewriter"
 ///
 /// Used by: ConjugationService.derivedNoun, each verb type's noun tables, the
 /// quiz.
 public enum DerivedNounType: String, CaseIterable, Codable, Sendable {
-    case ismFail, ismMaful, masdar
+    case ismFail, ismMaful, masdar, ismZarf, ismAla
+
+    // CHOICE: Forms II–X do have an ism ẓarf, always the same word as their ism mafʿūl
+    // (مُسْتَخْرَج). The app leaves it out, so a word there is never two kinds for that reason.
+    /// Whether the app makes this noun in a form. Ism ẓarf and ism āla are Form I's alone.
+    ///
+    ///     ismZarf, Form I → true      ismZarf, Form X → false
+    ///
+    /// Used by: ConjugationService.derivedNoun, the which-derivative question (which kinds
+    /// it offers).
+    public func isMade(in form: VerbForm) -> Bool {
+        switch self {
+        case .ismFail, .ismMaful, .masdar: return true
+        case .ismZarf, .ismAla:            return form == .i
+        }
+    }
 }

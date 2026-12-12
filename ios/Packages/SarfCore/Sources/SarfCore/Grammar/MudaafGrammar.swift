@@ -387,4 +387,17 @@ enum MudaafGrammar {
                 masdar: "ا\(K)س\(S)ت\(K)1\(S)2\(F)ا3")          // اِسْتِمْدَاد
         }
     }
+
+    /// The ism ẓarf of Form I, the ʿayn and the lām merged and the vowel moved to the fāʾ: a
+    /// kasra where the present has one, a fatḥa everywhere else.
+    ///
+    ///     يَحِلُّ → مَحِلّ      يَمُرُّ → مَمَرّ
+    ///
+    /// Used by: MudaafConjugator.regularIsmZarf.
+    static func ismZarfStem(bab: Bab) -> String {
+        switch bab.mudariVowel {
+        case .kasra:         return "م\(F)1\(K)2\(SH)"
+        case .fatha, .damma: return "م\(F)1\(F)2\(SH)"
+        }
+    }
 }

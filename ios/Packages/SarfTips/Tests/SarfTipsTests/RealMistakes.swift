@@ -247,13 +247,14 @@ final class RealMistakes {
             }
             if isFirst(root, form, wrongWordFrom: form, nounType: type, nounTypes: sameWordTypes) {
                 let prompt = Prompt.derivedWord(text: word, gloss: "to do")
-                let types = DerivedNounType.allCases.map {
+                let types = DerivedNounType.allCases.filter { $0.isMade(in: form) }.map {
                     AnswerOption(key: .derivedNounType($0), wordSpec: nil, isCorrect: sameWordTypes.contains($0),
                                  governingParticle: nil)
                 }
                 let kindCard = question(.derivedKind, spec, prompt, .choice(selectionRule: .one, options: types), word: word)
                 for option in types where !option.isCorrect { visitPick(of: option, on: kindCard) }
-                let forms = VerbForm.allCases.filter(conjugation.conjugates).map {
+                // "Which form" offers a form only when it makes a noun of this type.
+                let forms = VerbForm.allCases.filter { conjugation.conjugates($0) && type.isMade(in: $0) }.map {
                     AnswerOption(key: .form($0), wordSpec: nil, isCorrect: $0 == form, governingParticle: nil)
                 }
                 let formCard = question(.derivedForm, spec, prompt, .choice(selectionRule: .one, options: forms), word: word)

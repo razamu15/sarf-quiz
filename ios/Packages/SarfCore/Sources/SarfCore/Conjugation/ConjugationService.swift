@@ -110,22 +110,37 @@ public struct ConjugationService: Sendable {
         return table
     }
 
-    /// The ism fāʿil, ism mafʿūl or masdar, or nil if the verb has none.
+    /// One of a verb's derived nouns, or nil if the verb has none of that kind.
     ///
     ///     كتب, Form I, ismMaful   →   "مَكْتُوب"
     ///     خرج, Form I, ismMaful   →   nil   (no object, so no maf'ul)
+    ///     كتب, Form I, ismZarf    →   "مَكْتَب"
+    ///     جلس, Form I, ismAla     →   nil   (no tool noun in use)
     ///
-    /// A Form I masdar isn't derived, so it is the one the lexicon recorded.
+    /// A Form I masdar isn't derived, so it is the one the lexicon recorded. So is an ism
+    /// āla, and the ism ẓarf of a verb that doesn't follow the rule (مَسْجِد).
     ///
     /// Used by: the quiz generator's derived-noun questions, the wazn note.
     public func derivedNoun(_ root: Root, form: VerbForm, type: DerivedNounType) -> String? {
         // The engine check comes first, so a type with no engine gives no nouns
         // either, not even a recorded masdar.
-        guard let conjugator = conjugator(for: root), let rootForm = root.forms[form] else { return nil }
-        if type == .ismMaful && !rootForm.isTransitive { return nil }
-        if type == .masdar && form == .i { return rootForm.masdar }
-        if assimilatesTaa(root, form: form) { return nil }
-        return conjugator.derivedNoun(root: root, form: form, type: type)
+        guard let conjugator = conjugator(for: root), let rootForm = root.forms[form], type.isMade(in: form)
+        else { return nil }
+        switch type {
+        case .ismAla:
+            return rootForm.toolNouns.first?.word
+        case .ismZarf:
+            if let irregular = rootForm.irregularIsmZarf { return irregular }
+            // Its vowel follows the present's, so with no bāb there is none.
+            return rootForm.bab.flatMap { conjugator.regularIsmZarf(root: root, bab: $0) }
+        case .masdar where form == .i:
+            return rootForm.masdar
+        case .ismMaful where !rootForm.isTransitive:
+            return nil
+        case .ismFail, .ismMaful, .masdar:
+            if assimilatesTaa(root, form: form) { return nil }
+            return conjugator.derivedNoun(root: root, form: form, type: type)
+        }
     }
 
     // MARK: Checks

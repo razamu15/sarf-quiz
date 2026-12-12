@@ -22,7 +22,8 @@ public struct WordPool: Sendable {
     public let plan: QuizPlan
 
     /// Every verb in a form the plan names, in lexicon order. Form IX is left
-    /// out: it has no words.
+    /// out: it has no words. For the derived-noun quiz, only the verbs with a noun of
+    /// a kind the plan ticks.
     public let candidates: [RootInForm]
 
     /// What the walk found.

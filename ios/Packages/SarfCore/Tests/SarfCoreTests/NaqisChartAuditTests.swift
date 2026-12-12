@@ -121,7 +121,7 @@ extension ChartAudit {
     ///
     /// Used by: naqis(_:lexicon:).
     private static func naqisNouns(_ text: (DerivedNounType) -> String?) -> String {
-        "Nouns: " + DerivedNounType.allCases.map { "\($0.rawValue) \(text($0) ?? "none")" }.joined(separator: " · ")
+        "Nouns: " + DerivedNounType.inTheWebEngines.map { "\($0.rawValue) \(text($0) ?? "none")" }.joined(separator: " · ")
     }
 
     /// "د-ع-و · Form I · bāb au", or "ق-ض-ي · Form VIII".

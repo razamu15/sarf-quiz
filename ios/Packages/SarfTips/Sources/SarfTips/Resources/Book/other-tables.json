@@ -2277,6 +2277,133 @@
       }
     },
     {
+      "id": "ismZarfAndIsmFailMixedUp",
+      "row": "derivedKind",
+      "when": "Ism ẓarf and ism fāʿil were mixed up.",
+      "cell": {
+        "splitBy": "verbType",
+        "boxes": {
+          "salim": "derived-kind-zarf-or-fail",
+          "mahmuz": "derived-kind-zarf-or-fail",
+          "mudaaf": "derived-kind-zarf-or-fail",
+          "mithal_waw": "derived-kind-zarf-or-fail",
+          "mithal_ya": "derived-kind-zarf-or-fail",
+          "ajwaf_waw": "derived-kind-zarf-or-fail",
+          "ajwaf_ya": "derived-kind-zarf-or-fail",
+          "naqis_waw": "derived-kind-zarf-or-fail",
+          "naqis_ya": "derived-kind-zarf-or-fail",
+          "lafif_mafruq": {
+            "noTip": "noWords"
+          },
+          "lafif_maqrun": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
+      "id": "ismZarfAndIsmMafulMixedUp",
+      "row": "derivedKind",
+      "when": "Ism ẓarf and ism mafʿūl were mixed up.",
+      "cell": {
+        "splitBy": "verbType",
+        "boxes": {
+          "salim": "derived-kind-zarf-or-maful",
+          "mahmuz": "derived-kind-zarf-or-maful",
+          "mudaaf": "derived-kind-zarf-or-maful",
+          "mithal_waw": "derived-kind-zarf-or-maful",
+          "mithal_ya": "derived-kind-zarf-or-maful",
+          "ajwaf_waw": "derived-kind-zarf-or-maful",
+          "ajwaf_ya": {
+            "noTip": "notWritten"
+          },
+          "naqis_waw": "derived-kind-naqis-zarf-or-maful",
+          "naqis_ya": "derived-kind-naqis-zarf-or-maful",
+          "lafif_mafruq": {
+            "noTip": "noWords"
+          },
+          "lafif_maqrun": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
+      "id": "ismZarfAndMasdarMixedUp",
+      "row": "derivedKind",
+      "when": "Ism ẓarf and the maṣdar were mixed up.",
+      "cell": {
+        "splitBy": "verbType",
+        "boxes": {
+          "salim": "derived-kind-zarf-or-masdar",
+          "mahmuz": "derived-kind-zarf-or-masdar",
+          "mudaaf": "derived-kind-zarf-or-masdar",
+          "mithal_waw": "derived-kind-zarf-or-masdar",
+          "mithal_ya": "derived-kind-zarf-or-masdar",
+          "ajwaf_waw": "derived-kind-zarf-or-masdar",
+          "ajwaf_ya": "derived-kind-zarf-or-masdar",
+          "naqis_waw": "derived-kind-zarf-or-masdar",
+          "naqis_ya": "derived-kind-zarf-or-masdar",
+          "lafif_mafruq": {
+            "noTip": "noWords"
+          },
+          "lafif_maqrun": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
+      "id": "ismZarfAndIsmAlaMixedUp",
+      "row": "derivedKind",
+      "when": "Ism ẓarf and ism āla were mixed up.",
+      "cell": {
+        "splitBy": "verbType",
+        "boxes": {
+          "salim": "derived-kind-zarf-or-ala",
+          "mahmuz": "derived-kind-zarf-or-ala",
+          "mudaaf": "derived-kind-zarf-or-ala",
+          "mithal_waw": "derived-kind-zarf-or-ala",
+          "mithal_ya": "derived-kind-zarf-or-ala",
+          "ajwaf_waw": "derived-kind-zarf-or-ala",
+          "ajwaf_ya": "derived-kind-zarf-or-ala",
+          "naqis_waw": "derived-kind-zarf-or-ala",
+          "naqis_ya": "derived-kind-zarf-or-ala",
+          "lafif_mafruq": {
+            "noTip": "noWords"
+          },
+          "lafif_maqrun": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
+      "id": "ismAlaAndAnotherMixedUp",
+      "row": "derivedKind",
+      "when": "Ism āla was mixed up with ism fāʿil, ism mafʿūl or the maṣdar.",
+      "cell": {
+        "splitBy": "verbType",
+        "boxes": {
+          "salim": "derived-kind-ala",
+          "mahmuz": "derived-kind-ala",
+          "mudaaf": "derived-kind-ala",
+          "mithal_waw": "derived-kind-ala",
+          "mithal_ya": "derived-kind-ala",
+          "ajwaf_waw": "derived-kind-ala",
+          "ajwaf_ya": "derived-kind-ala",
+          "naqis_waw": "derived-kind-ala",
+          "naqis_ya": "derived-kind-ala",
+          "lafif_mafruq": {
+            "noTip": "noWords"
+          },
+          "lafif_maqrun": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
       "id": "endingInMadi",
       "row": "produce",
       "when": "Past: the ending is wrong.",

@@ -2267,7 +2267,7 @@
     },
     {
       "id": "derived-kind-form-i-masdar",
-      "english": "In Form I the ism fāʿil looks like نَاصِر and the ism mafʿūl looks like مَنْصُور. If the word is like neither, it's the maṣdar.",
+      "english": "In Form I the ism fāʿil looks like نَاصِر and the ism mafʿūl looks like مَنْصُور. The maṣdar looks like neither.",
       "arabicExample": "نَاصِر · مَنْصُور · نَصْر"
     },
     {
@@ -2279,6 +2279,36 @@
       "id": "derived-kind-participles-open-with-mu",
       "english": "If it starts with مُـ it's the ism fāʿil or the ism mafʿūl. From Form II up, only Form III has a maṣdar that starts with it.",
       "arabicExample": "مُقَطِّع · تَقْطِيع"
+    },
+    {
+      "id": "derived-kind-zarf-or-fail",
+      "english": "The ism ẓarf has an extra مَـ in front. The ism fāʿil has an alif after the ف kalima instead.",
+      "arabicExample": "مَكْتَب · كَاتِب"
+    },
+    {
+      "id": "derived-kind-zarf-or-maful",
+      "english": "Both have an extra مَـ in front. The ism mafʿūl also has a wāw before its last letter, and the ism ẓarf doesn't.",
+      "arabicExample": "مَكْتَب · مَكْتُوب"
+    },
+    {
+      "id": "derived-kind-naqis-zarf-or-maful",
+      "english": "In nāqiṣ both have an extra مَـ in front, so look at the end. The ism ẓarf ends in an alif, because the letter before it has a fatḥa. The ism mafʿūl ends in a shadda.",
+      "arabicExample": "مَرْمَى · مَرْمِيّ"
+    },
+    {
+      "id": "derived-kind-zarf-or-masdar",
+      "english": "The ism ẓarf is just the root with مَـ in front. The maṣdar of Form I has no set pattern, so you learn it with each verb.",
+      "arabicExample": "مَكْتَب · كِتَابَة"
+    },
+    {
+      "id": "derived-kind-ala",
+      "english": "An extra مِـ in front means ism āla, the tool you do it with. No other noun adds one.",
+      "arabicExample": "مِفْتَاح · مَفْتُوح"
+    },
+    {
+      "id": "derived-kind-zarf-or-ala",
+      "english": "The ism ẓarf starts with مَـ, and it's the place or the time. The ism āla starts with مِـ, and it's the tool.",
+      "arabicExample": "مَفْتَح · مِفْتَاح"
     },
     {
       "id": "doer-amr-anta",

@@ -230,7 +230,7 @@ struct MithalEngineTests {
         var unclean: [String] = []
         for root in lexicon.roots where root.verbType.group == .mithal {
             for form in root.recordedForms {
-                for type in DerivedNounType.allCases {
+                for type in DerivedNounType.inTheWebEngines {
                     guard let noun = service.derivedNoun(root, form: form, type: type) else { continue }
                     checked += 1
                     let arabic = noun.unicodeScalars.allSatisfy { (0x621...0x670).contains($0.value) || $0.value == 0x655 }

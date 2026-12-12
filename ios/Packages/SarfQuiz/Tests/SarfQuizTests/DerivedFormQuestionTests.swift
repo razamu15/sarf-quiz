@@ -79,11 +79,12 @@ struct DerivedFormQuestionTests {
         #expect(!(try wrongFormsOffered("حمر", .ii, .masdar).contains(.i)))
     }
 
-    /// كَرُمَ with no maṣdar recorded, and no object, has one noun, كَارِم. It is
+    /// كَرُمَ with no maṣdar recorded, no object and its ism ẓarf left out has one noun, كَارِم. It is
     /// still asked which form it is from, against three other forms, its own or
     /// made up: only a verb with no noun is not. No bundled root has one noun, so
     /// the test loads its own.
     @Test func aVerbWithOneNounIsAsked() throws {
+        let samples = try DerivedQuestionSamples(conjugation: .withTheWebPrototypesNouns())
         let lexicon = try LexiconService.load(from: Data("""
             {"roots": [{"root": ["ك","ر","م"], "type": "salim",
                         "forms": {"I": {"bab": "uu", "trans": false, "meanings": ["to be noble"]},
@@ -122,7 +123,7 @@ struct DerivedFormQuestionTests {
             """.utf8))
         let pool = samples.pool(of: lexicon, verbTypes: [.salim], forms: Set(VerbForm.allCases))
         let verb = try samples.verb("فعل", .i, in: pool)
-        #expect(pool.conjugation.derivedNouns(of: verb).map(\.derivedNounType) == [.ismFail, .ismMaful])
+        #expect(pool.conjugation.derivedNouns(of: verb).map(\.derivedNounType) == [.ismFail, .ismMaful, .ismZarf])
         #expect(VerbForm.allCases.filter { $0 != .i && pool.conjugation.conjugates($0) }
                     .compactMap { pool.conjugation.derivedNoun(verb.root, asIfInForm: $0, type: .ismMaful) }
                 == ["مُفَعَّل"])
@@ -155,14 +156,22 @@ struct DerivedFormQuestionTests {
         }
     }
 
+    /// Only Form I has an ism ẓarf, so no other form could be a wrong answer: مَكْتَب is never asked about.
+    @Test func anIsmZarfIsNotAsked() throws {
+        let pool = samples.widestPool(derivedNounTypes: [.ismZarf])
+        let verb = try samples.verb("كتب", .i, in: pool)
+        let made = samples.questions(about: verb, in: pool, seeds: 0..<8, asking: derivedFormQuestion(about:in:using:))
+        #expect(made.allSatisfy { $0 == nil })
+    }
+
     /// Every verb in the widest pool, four seeds each: a verb is asked about
-    /// exactly when it has a noun, since every one has at least two forms that
-    /// write a different noun; the card shows the noun at the question's word
+    /// exactly when it has a noun other forms make too, since every one has at least two
+    /// forms that write a different one; the card shows the noun at the question's word
     /// spec; the right form is the verb's; each wrong form is another, never IX,
     /// that writes a different noun of the same type; and there are as many as
     /// `ChoiceRule.derivedForm` allows.
     @Test func everyQuestionHoldsTogether() throws {
-        let pool = samples.widestPool
+        let pool = samples.widestPool(derivedNounTypes: [.ismFail, .ismMaful, .masdar])
         for verb in pool.candidates {
             let label = Comment(rawValue: "\(verb.root.key) \(verb.form.name)")
             let hasNouns = !pool.conjugation.derivedNouns(of: verb).isEmpty

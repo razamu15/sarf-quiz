@@ -76,25 +76,28 @@ struct DerivedPickQuestionTests {
                 #expect(wrong.filter { $0.key == mumass }.map(\.wordSpec) == [
                     WordSpec(root: verb.root, form: .iii, position: .derivedNoun(type: .ismFail)),
                 ])
+            case .ismZarf, .ismAla:
+                Issue.record("Form III has no \(nounType)")
             }
         }
-        #expect(Set(made.compactMap(\.wordSpec.derivedNounType)) == Set(DerivedNounType.allCases))
+        #expect(Set(made.compactMap(\.wordSpec.derivedNounType)) == [.ismFail, .ismMaful, .masdar])
     }
 
-    /// صَامَ is used in Form I alone and takes no object: its two nouns leave one
-    /// wrong word, too few to ask with.
-    @Test func samaHasTooFewWrongWords() throws {
+    /// صَامَ is used in Form I alone and takes no object: its ism fāʿil, maṣdar and ism ẓarf
+    /// are each asked against the other two.
+    @Test func samaIsAskedWithItsThreeNouns() throws {
         let pool = samples.widestPool
         let verb = try samples.verb("صوم", .i, in: pool)
-        #expect(pool.conjugation.derivedNouns(of: verb).count == 2)
+        #expect(pool.conjugation.derivedNouns(of: verb).map(\.word) == ["صَائِم", "صَوْم", "مَصَام"])
         let made = samples.questions(about: verb, in: pool, seeds: 0..<16, asking: derivedPickQuestion(about:in:using:))
-        #expect(made.allSatisfy { $0 == nil })
+        #expect(made.allSatisfy { $0.flatMap(DerivedQuestionSamples.oneTapOptions(of:))?.count == 3 })
     }
 
-    /// كَرُمَ with no maṣdar recorded, and no object, has one noun, كَارِم: nothing
+    /// كَرُمَ with no maṣdar recorded, no object and its ism ẓarf left out has one noun, كَارِم: nothing
     /// to choose between, though Forms II and IV would give two wrong words. No
     /// bundled root has one noun, so the test loads its own.
     @Test func aVerbWithOneNounIsNotAsked() throws {
+        let samples = try DerivedQuestionSamples(conjugation: .withTheWebPrototypesNouns())
         let lexicon = try LexiconService.load(from: Data("""
             {"roots": [{"root": ["ك","ر","م"], "type": "salim",
                         "forms": {"I": {"bab": "uu", "trans": false, "meanings": ["to be noble"]},
@@ -115,7 +118,7 @@ struct DerivedPickQuestionTests {
     /// A lafīf verb has no nouns yet, so nothing to choose between.
     @Test func aVerbWithNoNounsIsNotAsked() throws {
         let pool = samples.widestPool
-        let verb = try samples.verb("ولي", .i, in: pool)
+        let verb = try samples.verb("ولي", .i)
         let made = samples.questions(about: verb, in: pool, seeds: 0..<8, asking: derivedPickQuestion(about:in:using:))
         #expect(made.allSatisfy { $0 == nil })
     }

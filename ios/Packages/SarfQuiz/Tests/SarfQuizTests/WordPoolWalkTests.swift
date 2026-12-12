@@ -46,7 +46,7 @@ struct WordPoolWalkTests {
         let pool = walk(soundPlan(.derived))
         #expect(pool.candidates.count == 50)
         #expect(pool.contents == .derivedNouns(DerivedNounSummary(
-            count: 141, derivedNounTypes: [.ismFail, .ismMaful, .masdar], forms: [.i, .ii, .x])))
+            count: 164, derivedNounTypes: [.ismFail, .ismMaful, .masdar, .ismZarf], forms: [.i, .ii, .x])))
     }
 
     /// Write and meaning ask about the same chart cells as the parse card.
@@ -136,15 +136,16 @@ struct WordPoolWalkTests {
         #expect(walk(soundPlan(verbTypes: [])).candidates.isEmpty)
     }
 
-    /// Lafīf has roots but no engine yet: its verbs are candidates, and make no
-    /// words and no nouns, so they add no form.
+    /// Lafīf has roots but no engine yet: its verbs make no words and no nouns, so they add
+    /// no form, and the derived-noun quiz has none of them to draw.
     @Test func verbsWithNoWordsAddNoFacts() {
         let lafif = soundPlan(.derived, forms: Set(VerbForm.allCases), verbTypes: [.lafifMafruq])
         let nouns = walk(lafif)
-        #expect(!nouns.candidates.isEmpty)
+        #expect(nouns.candidates.isEmpty)
         #expect(nouns.contents == .derivedNouns(DerivedNounSummary(count: 0, derivedNounTypes: [], forms: [])))
 
         let cells = walk(soundPlan(.identify, forms: Set(VerbForm.allCases), verbTypes: [.lafifMafruq]))
+        #expect(!cells.candidates.isEmpty)
         #expect(cells.contents == .chartCells(ChartCellSummary(
             count: 0, forms: [], tenses: [], moods: [], voices: [], pronounSlots: [])))
     }

@@ -216,7 +216,7 @@ struct AjwafNounStemTests {
     /// one for each of the group's two.
     @Test func onlyFormIsIsmMafulIsPerVerbType() {
         for form in VerbForm.allCases {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 let perType: Bool
                 if case .perVerbType? = noun(form, type) { perType = true } else { perType = false }
                 #expect(perType == (form == .i && type == .ismMaful), "\(form) \(type)")
@@ -231,7 +231,7 @@ struct AjwafNounStemTests {
     @Test func theNounsAFormDoesNotBuild() {
         let none: Set<String> = ["I masdar", "VII ismMaful", "IX ismFail", "IX ismMaful", "IX masdar"]
         for form in VerbForm.allCases {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 #expect((noun(form, type) == nil) == none.contains("\(form.rawValue) \(type.rawValue)"), "\(form) \(type)")
             }
         }
@@ -240,7 +240,7 @@ struct AjwafNounStemTests {
     /// The four sound forms build the sālim nouns.
     @Test func theSoundFormsNounsAreTheSalimOnes() {
         for form in [VerbForm.ii, .iii, .v, .vi] {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 #expect(template(form, type) == SalimGrammar.nounStems(for: form)[type], "\(form) \(type)")
             }
         }
@@ -255,7 +255,7 @@ struct AjwafNounStemTests {
     /// The contracting forms' nouns never write radical 2.
     @Test func theContractedNounsNeverWriteTheAyn() {
         for form in [VerbForm.i, .iv, .vii, .viii, .x] {
-            for type in DerivedNounType.allCases {
+            for type in DerivedNounType.inTheWebEngines {
                 let stems: [String]
                 switch noun(form, type) {
                 case .template(let stem)?:     stems = [stem]
