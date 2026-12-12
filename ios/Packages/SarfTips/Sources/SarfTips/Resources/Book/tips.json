@@ -1,6 +1,1201 @@
 {
   "tips": [
     {
+      "id": "pronoun-madi-huwa-huma",
+      "english": "No ending is هُوَ. The ending ـَا is هُمَا.",
+      "arabicExample": "كَتَبَ · كَتَبَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-huma-naqis",
+      "english": "No ending is هُوَ. A و or ي with a fatḥa, then ـَا, is هُمَا. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَيَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-hum",
+      "english": "No ending is هُوَ. The ending ـوا is هُمْ.",
+      "arabicExample": "كَتَبَ · كَتَبُوا"
+    },
+    {
+      "id": "pronoun-madi-huwa-hum-naqis",
+      "english": "No ending is هُوَ. The ending ـوا is هُمْ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَوْا"
+    },
+    {
+      "id": "pronoun-madi-huwa-hiya",
+      "english": "No ending is هُوَ. The ending ـَتْ is هِيَ.",
+      "arabicExample": "كَتَبَ · كَتَبَتْ"
+    },
+    {
+      "id": "pronoun-madi-huwa-hiya-naqis",
+      "english": "No ending is هُوَ. The ending ـَتْ is هِيَ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَتْ"
+    },
+    {
+      "id": "pronoun-madi-huwa-hiya-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. No ending is هُوَ. The ending ـَتْ is هِيَ.",
+      "arabicExample": "تَعَلَّمَ · تَعَلَّمَتْ"
+    },
+    {
+      "id": "pronoun-madi-huwa-hiya-naqis-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. No ending is هُوَ. The ending ـَتْ is هِيَ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "تَسَمَّى · تَسَمَّتْ"
+    },
+    {
+      "id": "pronoun-madi-huwa-huma-f",
+      "english": "No ending is هُوَ. The ending ـَتَا is هُمَا (f).",
+      "arabicExample": "كَتَبَ · كَتَبَتَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-huma-f-naqis",
+      "english": "No ending is هُوَ. The ending ـَتَا is هُمَا (f). In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَتَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-hunna",
+      "english": "No ending is هُوَ. The ending ـنَ, added after the root, is هُنَّ.",
+      "arabicExample": "كَتَبَ · كَتَبْنَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-hunna-naqis",
+      "english": "No ending is هُوَ. The ending ـنَ, added after the root, is هُنَّ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَيْنَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anta",
+      "english": "No ending is هُوَ. The ending ـتَ, added after the root, is أَنْتَ.",
+      "arabicExample": "كَتَبَ · كَتَبْتَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anta-naqis",
+      "english": "No ending is هُوَ. The ending ـتَ, added after the root, is أَنْتَ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَيْتَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anta-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. No ending is هُوَ. The ending ـتَ, added after the root, is أَنْتَ.",
+      "arabicExample": "تَعَلَّمَ · تَعَلَّمْتَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anta-naqis-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. No ending is هُوَ. The ending ـتَ, added after the root, is أَنْتَ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "تَسَمَّى · تَسَمَّيْتَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-antuma",
+      "english": "No ending is هُوَ. The ending ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "كَتَبَ · كَتَبْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-antuma-naqis",
+      "english": "No ending is هُوَ. The ending ـتُمَا is أَنْتُمَا. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَيْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-antum",
+      "english": "No ending is هُوَ. The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "كَتَبَ · كَتَبْتُم"
+    },
+    {
+      "id": "pronoun-madi-huwa-antum-naqis",
+      "english": "No ending is هُوَ. The ending ـتُمْ is أَنْتُمْ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَيْتُم"
+    },
+    {
+      "id": "pronoun-madi-huwa-anti",
+      "english": "No ending is هُوَ. The ending ـتِ is أَنْتِ.",
+      "arabicExample": "كَتَبَ · كَتَبْتِ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anti-naqis",
+      "english": "No ending is هُوَ. The ending ـتِ is أَنْتِ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَيْتِ"
+    },
+    {
+      "id": "pronoun-madi-huwa-antunna",
+      "english": "No ending is هُوَ. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "كَتَبَ · كَتَبْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huwa-antunna-naqis",
+      "english": "No ending is هُوَ. The ending ـتُنَّ is أَنْتُنَّ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَيْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huwa-ana",
+      "english": "No ending is هُوَ. The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبَ · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-huwa-ana-naqis",
+      "english": "No ending is هُوَ. The ending ـتُ is أَنَا. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَيْتُ"
+    },
+    {
+      "id": "pronoun-madi-huwa-ana-form-iv",
+      "english": "The أ in front of Form IV belongs to the form, not the pronoun. No ending is هُوَ. The ending ـتُ is أَنَا.",
+      "arabicExample": "أَعْلَمَ · أَعْلَمْتُ"
+    },
+    {
+      "id": "pronoun-madi-huwa-ana-naqis-form-iv",
+      "english": "The أ in front of Form IV belongs to the form, not the pronoun. No ending is هُوَ. The ending ـتُ is أَنَا. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "أَسْمَى · أَسْمَيْتُ"
+    },
+    {
+      "id": "pronoun-madi-huwa-nahnu",
+      "english": "No ending is هُوَ. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبَ · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-nahnu-naqis",
+      "english": "No ending is هُوَ. The ending ـنَا is نَحْنُ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "arabicExample": "رَمَى · رَمَيْنَا"
+    },
+    {
+      "id": "pronoun-madi-huma-hum",
+      "english": "The ending ـَا is هُمَا. The ending ـوا is هُمْ.",
+      "arabicExample": "كَتَبَا · كَتَبُوا"
+    },
+    {
+      "id": "pronoun-madi-huma-hum-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـوا is هُمْ.",
+      "arabicExample": "رَمَيَا · رَمَوْا"
+    },
+    {
+      "id": "pronoun-madi-huma-hiya",
+      "english": "The ending ـَا is هُمَا. The ending ـَتْ is هِيَ.",
+      "arabicExample": "كَتَبَا · كَتَبَتْ"
+    },
+    {
+      "id": "pronoun-madi-huma-hiya-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـَتْ is هِيَ.",
+      "arabicExample": "رَمَيَا · رَمَتْ"
+    },
+    {
+      "id": "pronoun-madi-huma-huma-f",
+      "english": "The ending ـَا is هُمَا. The ending ـَتَا is هُمَا (f).",
+      "arabicExample": "كَتَبَا · كَتَبَتَا"
+    },
+    {
+      "id": "pronoun-madi-huma-huma-f-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـَتَا is هُمَا (f).",
+      "arabicExample": "رَمَيَا · رَمَتَا"
+    },
+    {
+      "id": "pronoun-madi-huma-huma-f-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـَا is هُمَا. The ending ـَتَا is هُمَا (f).",
+      "arabicExample": "تَعَلَّمَا · تَعَلَّمَتَا"
+    },
+    {
+      "id": "pronoun-madi-huma-huma-f-naqis-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـَتَا is هُمَا (f).",
+      "arabicExample": "تَسَمَّيَا · تَسَمَّتَا"
+    },
+    {
+      "id": "pronoun-madi-huma-hunna",
+      "english": "The ending ـَا is هُمَا. The ending ـنَ is هُنَّ.",
+      "arabicExample": "كَتَبَا · كَتَبْنَ"
+    },
+    {
+      "id": "pronoun-madi-huma-hunna-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـنَ is هُنَّ.",
+      "arabicExample": "رَمَيَا · رَمَيْنَ"
+    },
+    {
+      "id": "pronoun-madi-huma-anta",
+      "english": "The ending ـَا is هُمَا. The ending ـتَ is أَنْتَ.",
+      "arabicExample": "كَتَبَا · كَتَبْتَ"
+    },
+    {
+      "id": "pronoun-madi-huma-anta-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتَ is أَنْتَ.",
+      "arabicExample": "رَمَيَا · رَمَيْتَ"
+    },
+    {
+      "id": "pronoun-madi-huma-antuma",
+      "english": "The ending ـَا is هُمَا. The ending ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "كَتَبَا · كَتَبْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huma-antuma-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "رَمَيَا · رَمَيْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huma-antuma-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـَا is هُمَا. The ending ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "تَعَلَّمَا · تَعَلَّمْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huma-antuma-naqis-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "تَسَمَّيَا · تَسَمَّيْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huma-antum",
+      "english": "The ending ـَا is هُمَا. The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "كَتَبَا · كَتَبْتُم"
+    },
+    {
+      "id": "pronoun-madi-huma-antum-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "رَمَيَا · رَمَيْتُم"
+    },
+    {
+      "id": "pronoun-madi-huma-anti",
+      "english": "The ending ـَا is هُمَا. The ending ـتِ is أَنْتِ.",
+      "arabicExample": "كَتَبَا · كَتَبْتِ"
+    },
+    {
+      "id": "pronoun-madi-huma-anti-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتِ is أَنْتِ.",
+      "arabicExample": "رَمَيَا · رَمَيْتِ"
+    },
+    {
+      "id": "pronoun-madi-huma-antunna",
+      "english": "The ending ـَا is هُمَا. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "كَتَبَا · كَتَبْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huma-antunna-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "رَمَيَا · رَمَيْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huma-ana",
+      "english": "The ending ـَا is هُمَا. The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبَا · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-huma-ana-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتُ is أَنَا.",
+      "arabicExample": "رَمَيَا · رَمَيْتُ"
+    },
+    {
+      "id": "pronoun-madi-huma-nahnu",
+      "english": "The ending ـَا is هُمَا. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبَا · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-huma-nahnu-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "رَمَيَا · رَمَيْنَا"
+    },
+    {
+      "id": "pronoun-madi-hum-hiya",
+      "english": "The ending ـوا is هُمْ. The ending ـَتْ is هِيَ.",
+      "arabicExample": "كَتَبُوا · كَتَبَتْ"
+    },
+    {
+      "id": "pronoun-madi-hum-huma-f",
+      "english": "The ending ـوا is هُمْ. The ending ـَتَا is هُمَا (f).",
+      "arabicExample": "كَتَبُوا · كَتَبَتَا"
+    },
+    {
+      "id": "pronoun-madi-hum-hunna",
+      "english": "The ending ـوا is هُمْ. The ending ـنَ is هُنَّ.",
+      "arabicExample": "كَتَبُوا · كَتَبْنَ"
+    },
+    {
+      "id": "pronoun-madi-hum-anta",
+      "english": "The ending ـوا is هُمْ. The ending ـتَ is أَنْتَ.",
+      "arabicExample": "كَتَبُوا · كَتَبْتَ"
+    },
+    {
+      "id": "pronoun-madi-hum-antuma",
+      "english": "The ending ـوا is هُمْ. The ending ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "كَتَبُوا · كَتَبْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-hum-antum",
+      "english": "The ending ـوا is هُمْ. The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "كَتَبُوا · كَتَبْتُم"
+    },
+    {
+      "id": "pronoun-madi-hum-antum-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـوا is هُمْ. The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "تَعَلَّمُوا · تَعَلَّمْتُم"
+    },
+    {
+      "id": "pronoun-madi-hum-antum-naqis-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـوا is هُمْ. The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "تَسَمَّوْا · تَسَمَّيْتُم"
+    },
+    {
+      "id": "pronoun-madi-hum-anti",
+      "english": "The ending ـوا is هُمْ. The ending ـتِ is أَنْتِ.",
+      "arabicExample": "كَتَبُوا · كَتَبْتِ"
+    },
+    {
+      "id": "pronoun-madi-hum-antunna",
+      "english": "The ending ـوا is هُمْ. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "كَتَبُوا · كَتَبْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hum-ana",
+      "english": "The ending ـوا is هُمْ. The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبُوا · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-hum-nahnu",
+      "english": "The ending ـوا is هُمْ. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبُوا · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-hiya-huma-f",
+      "english": "The ending ـَتْ is هِيَ. The ending ـَتَا is هُمَا (f).",
+      "arabicExample": "كَتَبَتْ · كَتَبَتَا"
+    },
+    {
+      "id": "pronoun-madi-hiya-hunna",
+      "english": "The ending ـَتْ is هِيَ. The ending ـنَ is هُنَّ.",
+      "arabicExample": "كَتَبَتْ · كَتَبْنَ"
+    },
+    {
+      "id": "pronoun-madi-hiya-anta",
+      "english": "The ending ـَتْ is هِيَ. The ending ـتَ is أَنْتَ.",
+      "arabicExample": "كَتَبَتْ · كَتَبْتَ"
+    },
+    {
+      "id": "pronoun-madi-hiya-antuma",
+      "english": "The ending ـَتْ is هِيَ. The ending ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "كَتَبَتْ · كَتَبْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-hiya-antum",
+      "english": "The ending ـَتْ is هِيَ. The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "كَتَبَتْ · كَتَبْتُم"
+    },
+    {
+      "id": "pronoun-madi-hiya-anti",
+      "english": "The ending ـَتْ is هِيَ. The ending ـتِ is أَنْتِ.",
+      "arabicExample": "كَتَبَتْ · كَتَبْتِ"
+    },
+    {
+      "id": "pronoun-madi-hiya-antunna",
+      "english": "The ending ـَتْ is هِيَ. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "كَتَبَتْ · كَتَبْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hiya-ana",
+      "english": "The ending ـَتْ is هِيَ. The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبَتْ · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-hiya-nahnu",
+      "english": "The ending ـَتْ is هِيَ. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبَتْ · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-huma-f-hunna",
+      "english": "The ending ـَتَا is هُمَا (f). The ending ـنَ is هُنَّ.",
+      "arabicExample": "كَتَبَتَا · كَتَبْنَ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-anta",
+      "english": "The ending ـَتَا is هُمَا (f). The ending ـتَ is أَنْتَ.",
+      "arabicExample": "كَتَبَتَا · كَتَبْتَ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antuma",
+      "english": "The ending ـَتَا is هُمَا (f). The ending ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "كَتَبَتَا · كَتَبْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antum",
+      "english": "The ending ـَتَا is هُمَا (f). The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "كَتَبَتَا · كَتَبْتُم"
+    },
+    {
+      "id": "pronoun-madi-huma-f-anti",
+      "english": "The ending ـَتَا is هُمَا (f). The ending ـتِ is أَنْتِ.",
+      "arabicExample": "كَتَبَتَا · كَتَبْتِ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antunna",
+      "english": "The ending ـَتَا is هُمَا (f). The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "كَتَبَتَا · كَتَبْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-ana",
+      "english": "The ending ـَتَا is هُمَا (f). The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبَتَا · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-nahnu",
+      "english": "The ending ـَتَا is هُمَا (f). The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبَتَا · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-hunna-anta",
+      "english": "The ending ـنَ is هُنَّ. The ending ـتَ is أَنْتَ.",
+      "arabicExample": "كَتَبْنَ · كَتَبْتَ"
+    },
+    {
+      "id": "pronoun-madi-hunna-antuma",
+      "english": "The ending ـنَ is هُنَّ. The ending ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "كَتَبْنَ · كَتَبْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-hunna-antum",
+      "english": "The ending ـنَ is هُنَّ. The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "كَتَبْنَ · كَتَبْتُم"
+    },
+    {
+      "id": "pronoun-madi-hunna-anti",
+      "english": "The ending ـنَ is هُنَّ. The ending ـتِ is أَنْتِ.",
+      "arabicExample": "كَتَبْنَ · كَتَبْتِ"
+    },
+    {
+      "id": "pronoun-madi-hunna-antunna",
+      "english": "The ending ـنَ is هُنَّ. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "كَتَبْنَ · كَتَبْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hunna-antunna-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـنَ is هُنَّ. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "تَعَلَّمْنَ · تَعَلَّمْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hunna-antunna-naqis-form-v-vi",
+      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـنَ is هُنَّ. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "تَسَمَّيْنَ · تَسَمَّيْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hunna-ana",
+      "english": "The ending ـنَ is هُنَّ. The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبْنَ · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-hunna-nahnu",
+      "english": "The ending ـنَ is هُنَّ. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبْنَ · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-anta-antuma",
+      "english": "The ending ـتَ is أَنْتَ. The ending ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "كَتَبْتَ · كَتَبْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-anta-antum",
+      "english": "The ending ـتَ is أَنْتَ. The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "كَتَبْتَ · كَتَبْتُم"
+    },
+    {
+      "id": "pronoun-madi-anta-anti",
+      "english": "The ending ـتَ is أَنْتَ. The ending ـتِ is أَنْتِ.",
+      "arabicExample": "كَتَبْتَ · كَتَبْتِ"
+    },
+    {
+      "id": "pronoun-madi-anta-antunna",
+      "english": "The ending ـتَ is أَنْتَ. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "كَتَبْتَ · كَتَبْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-anta-ana",
+      "english": "The ending ـتَ is أَنْتَ. The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبْتَ · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-anta-nahnu",
+      "english": "The ending ـتَ is أَنْتَ. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبْتَ · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-antuma-antum",
+      "english": "The ending ـتُمَا is أَنْتُمَا. The ending ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "كَتَبْتُمَا · كَتَبْتُم"
+    },
+    {
+      "id": "pronoun-madi-antuma-anti",
+      "english": "The ending ـتُمَا is أَنْتُمَا. The ending ـتِ is أَنْتِ.",
+      "arabicExample": "كَتَبْتُمَا · كَتَبْتِ"
+    },
+    {
+      "id": "pronoun-madi-antuma-antunna",
+      "english": "The ending ـتُمَا is أَنْتُمَا. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "كَتَبْتُمَا · كَتَبْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-antuma-ana",
+      "english": "The ending ـتُمَا is أَنْتُمَا. The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبْتُمَا · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-antuma-nahnu",
+      "english": "The ending ـتُمَا is أَنْتُمَا. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبْتُمَا · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-antum-anti",
+      "english": "The ending ـتُمْ is أَنْتُمْ. The ending ـتِ is أَنْتِ.",
+      "arabicExample": "كَتَبْتُم · كَتَبْتِ"
+    },
+    {
+      "id": "pronoun-madi-antum-antunna",
+      "english": "The ending ـتُمْ is أَنْتُمْ. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "كَتَبْتُم · كَتَبْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-antum-ana",
+      "english": "The ending ـتُمْ is أَنْتُمْ. The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبْتُم · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-antum-nahnu",
+      "english": "The ending ـتُمْ is أَنْتُمْ. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبْتُم · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-anti-antunna",
+      "english": "The ending ـتِ is أَنْتِ. The ending ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "كَتَبْتِ · كَتَبْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-anti-ana",
+      "english": "The ending ـتِ is أَنْتِ. The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبْتِ · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-anti-nahnu",
+      "english": "The ending ـتِ is أَنْتِ. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبْتِ · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-antunna-ana",
+      "english": "The ending ـتُنَّ is أَنْتُنَّ. The ending ـتُ is أَنَا.",
+      "arabicExample": "كَتَبْتُنَّ · كَتَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-antunna-nahnu",
+      "english": "The ending ـتُنَّ is أَنْتُنَّ. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبْتُنَّ · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-madi-ana-nahnu",
+      "english": "The ending ـتُ is أَنَا. The ending ـنَا is نَحْنُ.",
+      "arabicExample": "كَتَبْتُ · كَتَبْنَا"
+    },
+    {
+      "id": "pronoun-mudari-huwa-huma",
+      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا.",
+      "arabicExample": "يَكْتُبُ · يَكْتُبَانِ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-huma-naqis",
+      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "يَرْمِي · يَرْمِيَانِ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-hum",
+      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. The ending ـونَ, or ـوا once the nūn drops, is هُمْ.",
+      "arabicExample": "يَكْتُبُ · يَكْتُبُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-hum-naqis",
+      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. The ending ـونَ, or ـوا once the nūn drops, is هُمْ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "يَرْمِي · يَرْمُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-hiya-anta",
+      "english": "Look at the first letter. The prefix يـ is هُوَ. The prefix تـ is هِيَ or أَنْتَ.",
+      "arabicExample": "يَكْتُبُ · تَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-huma-f-antuma",
+      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "يَكْتُبُ · تَكْتُبَانِ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-huma-f-antuma-naqis",
+      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "يَرْمِي · تَرْمِيَانِ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-hunna",
+      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. The ending ـْنَ is هُنَّ.",
+      "arabicExample": "يَكْتُبُ · يَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-hunna-naqis",
+      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. The root's last letter as و or ي, then ـنَ, is هُنَّ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "يَرْمِي · يَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-antum",
+      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
+      "arabicExample": "يَكْتُبُ · تَكْتُبُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-antum-naqis",
+      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "يَرْمِي · تَرْمُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-anti",
+      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
+      "arabicExample": "يَكْتُبُ · تَكْتُبِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-anti-naqis",
+      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "يَرْمِي · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-antunna",
+      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "يَكْتُبُ · تَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-antunna-naqis",
+      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "يَرْمِي · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-ana",
+      "english": "Look at the first letter. The prefix يـ is هُوَ. The prefix أ is أَنَا.",
+      "arabicExample": "يَكْتُبُ · أَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-ana-hamza",
+      "english": "Look at the first letter. The prefix يـ is هُوَ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "arabicExample": "يَأْخُذُ · آخُذُ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-nahnu",
+      "english": "Look at the first letter. The prefix يـ is هُوَ. The prefix نـ is نَحْنُ.",
+      "arabicExample": "يَكْتُبُ · نَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-huma-hum",
+      "english": "Both start with يـ, so look at the ending. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The ending ـونَ, or ـوا once the nūn drops, is هُمْ.",
+      "arabicExample": "يَكْتُبَانِ · يَكْتُبُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-hum-naqis",
+      "english": "Both start with يـ, so look at the ending. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The ending ـونَ, or ـوا once the nūn drops, is هُمْ.",
+      "arabicExample": "يَرْمِيَانِ · يَرْمُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-hiya-anta",
+      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with no ending is هِيَ or أَنْتَ.",
+      "arabicExample": "يَكْتُبَانِ · تَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-huma-hiya-anta-naqis",
+      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with no ending is هِيَ or أَنْتَ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "يَرْمِيَانِ · تَرْمِي"
+    },
+    {
+      "id": "pronoun-mudari-huma-huma-f-antuma",
+      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "يَكْتُبَانِ · تَكْتُبَانِ"
+    },
+    {
+      "id": "pronoun-mudari-huma-huma-f-antuma-naqis",
+      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "يَرْمِيَانِ · تَرْمِيَانِ"
+    },
+    {
+      "id": "pronoun-mudari-huma-hunna",
+      "english": "Both start with يـ, so look at the ending. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The ending ـْنَ is هُنَّ.",
+      "arabicExample": "يَكْتُبَانِ · يَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-hunna-naqis",
+      "english": "Both start with يـ, so look at the ending. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The root's last letter as و or ي, then ـنَ, is هُنَّ.",
+      "arabicExample": "يَرْمِيَانِ · يَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-antum",
+      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
+      "arabicExample": "يَكْتُبَانِ · تَكْتُبُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-antum-naqis",
+      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
+      "arabicExample": "يَرْمِيَانِ · تَرْمُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-anti",
+      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
+      "arabicExample": "يَكْتُبَانِ · تَكْتُبِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-anti-naqis",
+      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
+      "arabicExample": "يَرْمِيَانِ · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-antunna",
+      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "يَكْتُبَانِ · تَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-antunna-naqis",
+      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
+      "arabicExample": "يَرْمِيَانِ · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-ana",
+      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix أ is أَنَا.",
+      "arabicExample": "يَكْتُبَانِ · أَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-huma-ana-naqis",
+      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix أ is أَنَا.",
+      "arabicExample": "يَرْمِيَانِ · أَرْمِي"
+    },
+    {
+      "id": "pronoun-mudari-huma-ana-hamza",
+      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "arabicExample": "يَأْخُذَانِ · آخُذُ"
+    },
+    {
+      "id": "pronoun-mudari-huma-nahnu",
+      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix نـ is نَحْنُ.",
+      "arabicExample": "يَكْتُبَانِ · نَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-huma-nahnu-naqis",
+      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix نـ is نَحْنُ.",
+      "arabicExample": "يَرْمِيَانِ · نَرْمِي"
+    },
+    {
+      "id": "pronoun-mudari-hum-hiya-anta",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with no ending is هِيَ or أَنْتَ.",
+      "arabicExample": "يَكْتُبُونَ · تَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-hum-hiya-anta-naqis",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with no ending is هِيَ or أَنْتَ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "يَرْمُونَ · تَرْمِي"
+    },
+    {
+      "id": "pronoun-mudari-hum-huma-f-antuma",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "يَكْتُبُونَ · تَكْتُبَانِ"
+    },
+    {
+      "id": "pronoun-mudari-hum-huma-f-antuma-naqis",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "يَرْمُونَ · تَرْمِيَانِ"
+    },
+    {
+      "id": "pronoun-mudari-hum-hunna",
+      "english": "Both start with يـ, so look at the ending. The ending ـونَ, or ـوا once the nūn drops, is هُمْ. The ending ـْنَ is هُنَّ.",
+      "arabicExample": "يَكْتُبُونَ · يَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-hunna-naqis",
+      "english": "Both start with يـ, so look at the ending. The ending ـونَ, or ـوا once the nūn drops, is هُمْ. The root's last letter as و or ي, then ـنَ, is هُنَّ.",
+      "arabicExample": "يَرْمُونَ · يَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-hunna-naqis-waw",
+      "english": "In the marfūʿ the two can be written the same. Once the nūn drops, ـوا is هُمْ. The نَ of هُنَّ never drops.",
+      "arabicExample": "لَنْ يَدْعُوا · لَنْ يَدْعُونَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-antum",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
+      "arabicExample": "يَكْتُبُونَ · تَكْتُبُونَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-anti",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
+      "arabicExample": "يَكْتُبُونَ · تَكْتُبِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-antunna",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with the ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "يَكْتُبُونَ · تَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-antunna-naqis",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
+      "arabicExample": "يَرْمُونَ · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-ana",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix أ is أَنَا.",
+      "arabicExample": "يَكْتُبُونَ · أَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-hum-ana-hamza",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "arabicExample": "يَأْخُذُونَ · آخُذُ"
+    },
+    {
+      "id": "pronoun-mudari-hum-nahnu",
+      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix نـ is نَحْنُ.",
+      "arabicExample": "يَكْتُبُونَ · نَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-huma-f-antuma",
+      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "تَكْتُبُ · تَكْتُبَانِ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-huma-f-antuma-naqis",
+      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "تَرْمِي · تَرْمِيَانِ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-hunna",
+      "english": "The prefix تـ with no ending is هِيَ or أَنْتَ. The prefix يـ with the ending ـْنَ is هُنَّ.",
+      "arabicExample": "تَكْتُبُ · يَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-hunna-naqis",
+      "english": "The prefix تـ with no ending is هِيَ or أَنْتَ. The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "تَرْمِي · يَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-antum",
+      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
+      "arabicExample": "تَكْتُبُ · تَكْتُبُونَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-antum-naqis",
+      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "تَرْمِي · تَرْمُونَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-anti",
+      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
+      "arabicExample": "تَكْتُبُ · تَكْتُبِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-anti-naqis",
+      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "تَرْمِي · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-antunna",
+      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "تَكْتُبُ · تَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-antunna-naqis",
+      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
+      "arabicExample": "تَرْمِي · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-ana",
+      "english": "Look at the first letter. The prefix تـ is هِيَ or أَنْتَ. The prefix أ is أَنَا.",
+      "arabicExample": "تَكْتُبُ · أَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-ana-hamza",
+      "english": "Look at the first letter. The prefix تـ is هِيَ or أَنْتَ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "arabicExample": "تَأْخُذُ · آخُذُ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-nahnu",
+      "english": "Look at the first letter. The prefix تـ is هِيَ or أَنْتَ. The prefix نـ is نَحْنُ.",
+      "arabicExample": "تَكْتُبُ · نَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-hunna",
+      "english": "The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix يـ with the ending ـْنَ is هُنَّ.",
+      "arabicExample": "تَكْتُبَانِ · يَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-hunna-naqis",
+      "english": "The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ.",
+      "arabicExample": "تَرْمِيَانِ · يَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-antum",
+      "english": "Both start with تـ, so look at the ending. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
+      "arabicExample": "تَكْتُبَانِ · تَكْتُبُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-antum-naqis",
+      "english": "Both start with تـ, so look at the ending. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
+      "arabicExample": "تَرْمِيَانِ · تَرْمُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-anti",
+      "english": "Both start with تـ, so look at the ending. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
+      "arabicExample": "تَكْتُبَانِ · تَكْتُبِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-anti-naqis",
+      "english": "Both start with تـ, so look at the ending. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
+      "arabicExample": "تَرْمِيَانِ · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-antunna",
+      "english": "Both start with تـ, so look at the ending. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "تَكْتُبَانِ · تَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-antunna-naqis",
+      "english": "Both start with تـ, so look at the ending. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
+      "arabicExample": "تَرْمِيَانِ · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-ana",
+      "english": "The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix أ is أَنَا.",
+      "arabicExample": "تَكْتُبَانِ · أَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-ana-naqis",
+      "english": "The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix أ is أَنَا.",
+      "arabicExample": "تَرْمِيَانِ · أَرْمِي"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-ana-hamza",
+      "english": "The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "arabicExample": "تَأْخُذَانِ · آخُذُ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-nahnu",
+      "english": "The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix نـ is نَحْنُ.",
+      "arabicExample": "تَكْتُبَانِ · نَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-nahnu-naqis",
+      "english": "The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix نـ is نَحْنُ.",
+      "arabicExample": "تَرْمِيَانِ · نَرْمِي"
+    },
+    {
+      "id": "pronoun-mudari-hunna-antum",
+      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
+      "arabicExample": "يَكْتُبْنَ · تَكْتُبُونَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-antum-naqis",
+      "english": "The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
+      "arabicExample": "يَرْمِينَ · تَرْمُونَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-anti",
+      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
+      "arabicExample": "يَكْتُبْنَ · تَكْتُبِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-anti-naqis",
+      "english": "The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
+      "arabicExample": "يَرْمِينَ · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-antunna",
+      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix تـ with the ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "يَكْتُبْنَ · تَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-antunna-naqis",
+      "english": "The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
+      "arabicExample": "يَرْمِينَ · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-ana",
+      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix أ is أَنَا.",
+      "arabicExample": "يَكْتُبْنَ · أَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-ana-naqis",
+      "english": "The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. The prefix أ is أَنَا.",
+      "arabicExample": "يَرْمِينَ · أَرْمِي"
+    },
+    {
+      "id": "pronoun-mudari-hunna-ana-hamza",
+      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "arabicExample": "يَأْخُذْنَ · آخُذُ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-nahnu",
+      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix نـ is نَحْنُ.",
+      "arabicExample": "يَكْتُبْنَ · نَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-nahnu-naqis",
+      "english": "The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. The prefix نـ is نَحْنُ.",
+      "arabicExample": "يَرْمِينَ · نَرْمِي"
+    },
+    {
+      "id": "pronoun-mudari-antum-anti",
+      "english": "Both start with تـ, so look at the ending. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
+      "arabicExample": "تَكْتُبُونَ · تَكْتُبِينَ"
+    },
+    {
+      "id": "pronoun-mudari-antum-antunna",
+      "english": "Both start with تـ, so look at the ending. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "تَكْتُبُونَ · تَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-antum-antunna-naqis",
+      "english": "Both start with تـ, so look at the ending. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
+      "arabicExample": "تَرْمُونَ · تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-antum-antunna-naqis-waw",
+      "english": "In the marfūʿ the two can be written the same. Once the nūn drops, ـوا is أَنْتُمْ. The نَ of أَنْتُنَّ never drops.",
+      "arabicExample": "لَنْ تَدْعُوا · لَنْ تَدْعُونَ"
+    },
+    {
+      "id": "pronoun-mudari-antum-ana",
+      "english": "The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The prefix أ is أَنَا.",
+      "arabicExample": "تَكْتُبُونَ · أَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-antum-ana-hamza",
+      "english": "The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "arabicExample": "تَأْخُذُونَ · آخُذُ"
+    },
+    {
+      "id": "pronoun-mudari-antum-nahnu",
+      "english": "The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The prefix نـ is نَحْنُ.",
+      "arabicExample": "تَكْتُبُونَ · نَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-anti-antunna",
+      "english": "Both start with تـ, so look at the ending. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ. The ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "تَكْتُبِينَ · تَكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-mudari-anti-antunna-naqis",
+      "english": "In the marfūʿ the two can be written the same. Once the nūn drops, ـي is أَنْتِ. The نَ of أَنْتُنَّ never drops.",
+      "arabicExample": "لَنْ تَرْمِي · لَنْ تَرْمِينَ"
+    },
+    {
+      "id": "pronoun-mudari-anti-ana",
+      "english": "The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ. The prefix أ is أَنَا.",
+      "arabicExample": "تَكْتُبِينَ · أَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-anti-ana-hamza",
+      "english": "The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "arabicExample": "تَأْخُذِينَ · آخُذُ"
+    },
+    {
+      "id": "pronoun-mudari-anti-nahnu",
+      "english": "The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ. The prefix نـ is نَحْنُ.",
+      "arabicExample": "تَكْتُبِينَ · نَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-antunna-ana",
+      "english": "The prefix تـ with the ending ـْنَ is أَنْتُنَّ. The prefix أ is أَنَا.",
+      "arabicExample": "تَكْتُبْنَ · أَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-antunna-ana-naqis",
+      "english": "The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ. The prefix أ is أَنَا.",
+      "arabicExample": "تَرْمِينَ · أَرْمِي"
+    },
+    {
+      "id": "pronoun-mudari-antunna-ana-hamza",
+      "english": "The prefix تـ with the ending ـْنَ is أَنْتُنَّ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "arabicExample": "تَأْخُذْنَ · آخُذُ"
+    },
+    {
+      "id": "pronoun-mudari-antunna-nahnu",
+      "english": "The prefix تـ with the ending ـْنَ is أَنْتُنَّ. The prefix نـ is نَحْنُ.",
+      "arabicExample": "تَكْتُبْنَ · نَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-antunna-nahnu-naqis",
+      "english": "The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ. The prefix نـ is نَحْنُ.",
+      "arabicExample": "تَرْمِينَ · نَرْمِي"
+    },
+    {
+      "id": "pronoun-mudari-ana-nahnu",
+      "english": "Look at the first letter. The prefix أ is أَنَا. The prefix نـ is نَحْنُ.",
+      "arabicExample": "أَكْتُبُ · نَكْتُبُ"
+    },
+    {
+      "id": "pronoun-mudari-ana-nahnu-hamza",
+      "english": "Look at the first letter. The prefix أ, or آ where it meets the root's hamza, is أَنَا. The prefix نـ is نَحْنُ.",
+      "arabicExample": "آخُذُ · نَأْخُذُ"
+    },
+    {
+      "id": "pronoun-amr-anta-antuma",
+      "english": "No ending is أَنْتَ. The ending ـَا is أَنْتُمَا.",
+      "arabicExample": "اُكْتُبْ · اُكْتُبَا"
+    },
+    {
+      "id": "pronoun-amr-anta-antuma-naqis",
+      "english": "No ending is أَنْتَ. A و or ي with a fatḥa, then ـَا, is أَنْتُمَا.",
+      "arabicExample": "اِرْمِ · اِرْمِيَا"
+    },
+    {
+      "id": "pronoun-amr-anta-antum",
+      "english": "No ending is أَنْتَ. The ending ـوا is أَنْتُمْ.",
+      "arabicExample": "اُكْتُبْ · اُكْتُبُوا"
+    },
+    {
+      "id": "pronoun-amr-anta-anti",
+      "english": "No ending is أَنْتَ. The ending ـي is أَنْتِ.",
+      "arabicExample": "اُكْتُبْ · اُكْتُبِي"
+    },
+    {
+      "id": "pronoun-amr-anta-antunna",
+      "english": "No ending is أَنْتَ. The ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "اُكْتُبْ · اُكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-amr-anta-antunna-naqis",
+      "english": "No ending is أَنْتَ. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
+      "arabicExample": "اِرْمِ · اِرْمِينَ"
+    },
+    {
+      "id": "pronoun-amr-antuma-antum",
+      "english": "The ending ـَا is أَنْتُمَا. The ending ـوا is أَنْتُمْ.",
+      "arabicExample": "اُكْتُبَا · اُكْتُبُوا"
+    },
+    {
+      "id": "pronoun-amr-antuma-antum-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is أَنْتُمَا. The ending ـوا is أَنْتُمْ.",
+      "arabicExample": "اِرْمِيَا · اِرْمُوا"
+    },
+    {
+      "id": "pronoun-amr-antuma-anti",
+      "english": "The ending ـَا is أَنْتُمَا. The ending ـي is أَنْتِ.",
+      "arabicExample": "اُكْتُبَا · اُكْتُبِي"
+    },
+    {
+      "id": "pronoun-amr-antuma-anti-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is أَنْتُمَا. The ending ـي is أَنْتِ.",
+      "arabicExample": "اِرْمِيَا · اِرْمِي"
+    },
+    {
+      "id": "pronoun-amr-antuma-antunna",
+      "english": "The ending ـَا is أَنْتُمَا. The ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "اُكْتُبَا · اُكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-amr-antuma-antunna-naqis",
+      "english": "A و or ي with a fatḥa, then ـَا, is أَنْتُمَا. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
+      "arabicExample": "اِرْمِيَا · اِرْمِينَ"
+    },
+    {
+      "id": "pronoun-amr-antum-anti",
+      "english": "The ending ـوا is أَنْتُمْ. The ending ـي is أَنْتِ.",
+      "arabicExample": "اُكْتُبُوا · اُكْتُبِي"
+    },
+    {
+      "id": "pronoun-amr-antum-antunna",
+      "english": "The ending ـوا is أَنْتُمْ. The ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "اُكْتُبُوا · اُكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-amr-antum-antunna-naqis",
+      "english": "The ending ـوا is أَنْتُمْ. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
+      "arabicExample": "اِرْمُوا · اِرْمِينَ"
+    },
+    {
+      "id": "pronoun-amr-anti-antunna",
+      "english": "The ending ـي is أَنْتِ. The ending ـْنَ is أَنْتُنَّ.",
+      "arabicExample": "اُكْتُبِي · اُكْتُبْنَ"
+    },
+    {
+      "id": "pronoun-amr-anti-antunna-naqis",
+      "english": "The ending ـي is أَنْتِ. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
+      "arabicExample": "اِرْمِي · اِرْمِينَ"
+    },
+    {
       "id": "derived-form-i-participle",
       "english": "No مُـ in front means Form I. Every other form's participles open with مُـ.",
       "arabicExample": "كَاتِب · مُكَاتِب"
