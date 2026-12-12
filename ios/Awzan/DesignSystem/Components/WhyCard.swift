@@ -1,4 +1,4 @@
-// The card a missed parse row's Why? button opens over the quiz: what was picked against what it is, the two words, and the row's tip.
+// The card a missed parse row's Why? button opens over the quiz: what was picked against what it is, or the right answers found and missed, and the row's tip.
 
 import SwiftUI
 
@@ -17,19 +17,22 @@ import SwiftUI
 ///
 /// The two columns are a WhySideBySide: they stack when they don't fit side by side,
 /// hold the labels alone with no words, and say in the picked one why a pick makes no
-/// word. A card taller than the screen scrolls;
-/// with no tip, there is no tip line.
+/// word. A card taller than the screen scrolls; with no tip, there is no tip line.
+///
+/// With nothing picked wrong, one list takes the columns' place, under a line that says
+/// the picks were right:
+///
+///     Pronoun
+///     Both are right. You found one of the two.
+///     ┌ she · you picked this ────── هِيَ تَنْصُرُ ┐
+///     └ you (m) · you missed this ╌ أَنْتَ تَنْصُرُ ┘
 ///
 /// It fills the space it is given: lay it over the whole quiz.
 ///
-/// Used by: QuizWhySection, over the Quiz screen; the gallery's QuizComponentsBench.
+/// Used by: QuizWhySection, over the Quiz screen; the gallery's WhyCardBench.
 public struct WhyCard: View {
     private let title: String
-    private let pickedHead: String
-    private let picked: [ChipLabel]
-    private let rightHead: String
-    private let right: [ChipLabel]
-    private let words: WhyCardWords?
+    private let contents: WhyCardContents
     private let tip: TipLine?
     private let close: AnswerSheetButton
 
@@ -37,19 +40,12 @@ public struct WhyCard: View {
 
     /// - Parameters:
     ///   - title: the row's name: `Voice`.
-    ///   - pickedHead, picked: `You picked` or `It would be`, and the chips picked in the row.
-    ///   - rightHead, right: `It is`, and the row's right chips.
-    ///   - words: what the pick makes, or why it makes none, and the card's word; nil draws none.
+    ///   - contents: two columns, or the list of right answers.
     ///   - tip: the row's tip; nil draws none.
     ///   - close: `Got it`, and what closing does. A tap on the dimmed quiz does the same.
-    public init(title: String, pickedHead: String, picked: [ChipLabel], rightHead: String, right: [ChipLabel],
-                words: WhyCardWords?, tip: TipLine?, close: AnswerSheetButton) {
+    public init(title: String, contents: WhyCardContents, tip: TipLine?, close: AnswerSheetButton) {
         self.title = title
-        self.pickedHead = pickedHead
-        self.picked = picked
-        self.rightHead = rightHead
-        self.right = right
-        self.words = words
+        self.contents = contents
         self.tip = tip
         self.close = close
     }
@@ -73,11 +69,20 @@ public struct WhyCard: View {
     private var card: some View {
         let shape = RoundedRectangle(cornerRadius: Midad.radiusLg, style: .continuous)
         return VStack(alignment: .leading, spacing: Midad.space4) {
-            Text(title.bidiIsolated)
-                .typeStyle(.verdict)
-                .foregroundStyle(Midad.ink)
-                .accessibilityAddTraits(.isHeader)
-            WhySideBySide(pickedHead: pickedHead, picked: picked, rightHead: rightHead, right: right, words: words)
+            switch contents {
+            case .pickedAgainstRight(let pickedHead, let picked, let rightHead, let right, let words):
+                titleText
+                WhySideBySide(pickedHead: pickedHead, picked: picked, rightHead: rightHead, right: right, words: words)
+            case .rightAnswers(let found, let answers):
+                VStack(alignment: .leading, spacing: Midad.space1) {
+                    titleText
+                    Text(found)
+                        .typeStyle(.body)
+                        .foregroundStyle(Midad.inkMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                WhyRightAnswers(answers)
+            }
             if let tip {
                 HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
                     Image(systemName: "lightbulb")
@@ -97,6 +102,13 @@ public struct WhyCard: View {
         .accessibilityAddTraits(.isModal)
         .accessibilityAction(.escape, close.action)
     }
+
+    private var titleText: some View {
+        Text(title.bidiIsolated)
+            .typeStyle(.verdict)
+            .foregroundStyle(Midad.ink)
+            .accessibilityAddTraits(.isHeader)
+    }
 }
 
 // MARK: - Previews
@@ -104,11 +116,12 @@ public struct WhyCard: View {
 @MainActor private func whySample(words: Bool) -> some View {
     WhyCard(
         title: "Voice",
-        pickedHead: "You picked", picked: [ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف")],
-        rightHead: "It is", right: [ChipLabel(english: "majhūl", arabic: "مَجْهُول")],
-        words: words ? WhyCardWords(
-            picked: .made(WhyCardWord(particle: nil, word: "يَكْتُبُ", differingLetters: [0, 2])),
-            right: WhyCardWord(particle: nil, word: "يُكْتَبُ", differingLetters: [0, 2])) : nil,
+        contents: .pickedAgainstRight(
+            pickedHead: "You picked", picked: [ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف")],
+            rightHead: "It is", right: [ChipLabel(english: "majhūl", arabic: "مَجْهُول")],
+            words: words ? WhyCardWords(
+                picked: .made(WhyCardWord(particle: nil, word: "يَكْتُبُ", differingLetters: [0, 2])),
+                right: WhyCardWord(particle: nil, word: "يُكْتَبُ", differingLetters: [0, 2])) : nil),
         tip: TipLine(rule: "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf.",
                      arabicExample: ["يُكْتَبُ", "يَكْتُبُ"]),
         close: AnswerSheetButton("Got it") {})

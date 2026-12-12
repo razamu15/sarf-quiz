@@ -9,7 +9,7 @@ import SarfCore
 ///
 /// Used by: ConjugationService.cells(spelling:of:in:charts:) and WordPool.cells(spelling:),
 /// which list them; the parse card's rows, which read the tense, voice, iʿrāb and
-/// pronoun of each.
+/// pronoun of each; RightChipPlace, which holds a right chip's.
 public struct ChartCell: Hashable, Sendable {
     public let shape: ChartShape
     public let slot: PronounSlot
@@ -25,7 +25,7 @@ public struct ChartCell: Hashable, Sendable {
     ///     يَنْصُرَ, present manṣūb · 3ms    nasb
     ///     يَنْصُرْنَ, present manṣūb · 3fp   mabni
     ///
-    /// Used by: the parse card's Iʿrāb row.
+    /// Used by: the parse card's Iʿrāb row; Answer.partlyFoundRow(in:root:conjugation:).
     public var irabState: IrabState {
         switch (shape.tense, slot.mudariEndingClass) {
         case (.madi, _), (.amr, _), (.mudari, .mabni):

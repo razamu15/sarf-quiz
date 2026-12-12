@@ -1,4 +1,4 @@
-// The Why? card's own words: its button and heads, and the line for each reason a pick makes no word.
+// The Why? card's own words: its button and heads, the line for each reason a pick makes no word, and the line for each count of right chips found.
 
 import SarfCore
 import Testing
@@ -25,6 +25,32 @@ struct QuizCopyWhyCardTests {
         #expect(head(.word(pair, after: nil)) == "You picked")
         #expect(head(.noWord(.formNotListed(.i))) == "You picked")
         #expect(QuizCopy.whyPickedHead(nil) == "You picked")
+    }
+
+    /// The right column's head by how many chips it holds.
+    @Test func theRightHeadCountsItsChips() {
+        #expect(QuizCopy.whyRightHead(rightCount: 1) == "It is")
+        #expect(QuizCopy.whyRightHead(rightCount: 2) == "Both are right")
+        #expect(QuizCopy.whyRightHead(rightCount: 3) == "All three are right")
+        #expect(QuizCopy.whyRightHead(rightCount: 4) == "All 4 are right")
+    }
+
+    /// The line under the title, for every count of right chips found that a row can have.
+    @Test(arguments: [
+        (1, 2, "Both are right. You found one of the two."),
+        (1, 3, "All three are right. You found one."),
+        (2, 3, "All three are right. You found two."),
+    ])
+    func theLineForTheCountFound(_ found: Int, _ right: Int, _ line: String) {
+        let chips = (0..<right).map { index in
+            RightChipReading(key: .irabState(IrabState.allCases[index]), isPicked: index < found, place: .noCell)
+        }
+        #expect(QuizCopy.whyPartlyFound(PartlyFoundRow(cardWord: "تُسَامِي", rightChips: chips)) == line)
+    }
+
+    @Test func eachAnswerSaysWhetherItWasPicked() {
+        #expect(QuizCopy.whyYouPickedThis == "you picked this")
+        #expect(QuizCopy.whyYouMissedThis == "you missed this")
     }
 
     /// One line for each reason.

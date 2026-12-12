@@ -222,12 +222,13 @@ extension QuizModel {
     }
 
     // CHOICE: the labels are the chips' own, so the card names a pick as the row did.
-    /// What one missed parse row's Why? card shows: the row's name, the chips picked and
-    /// the right ones, the card's word beside what the one wrong pick makes of it, and the
-    /// row's tip. A row with neither words nor a tip has no card.
+    /// What one missed parse row's Why? card shows: the row's name, its picks beside the
+    /// right chips or every right chip with its word, and the row's tip. A row with nothing
+    /// to show has no card.
     ///
     ///     Voice · picked maʿrūf · it is majhūl · يَكْتُبُ beside يُكْتَبُ · the prefix tip
     ///     Iʿrāb · picked mabnī · it is marfūʿ · why mabnī makes no word beside يَكْتُبُ · the mabnī tip
+    ///     Pronoun · both are right · she, picked, هِيَ تَنْصُرُ · you (m), missed, أَنْتَ تَنْصُرُ · the tip
     ///
     /// Used by: QuizModel.rowExplanations(lexicon:conjugation:), which makes one per row;
     /// QuizWhySection, which draws it.
@@ -235,15 +236,8 @@ extension QuizModel {
         let axis: ParseAxis
         /// `Voice`.
         let rowName: String
-        /// `You picked`, or `It would be` over a made-up word.
-        let pickedHead: String
-        /// The chips picked, in the order the row shows them.
-        let picked: [ChipLabel]
-        /// The row's right chips, in the order shown.
-        let right: [ChipLabel]
-        /// What the one wrong pick makes, beside the card's word; nil when the row's picks
-        /// hold no wrong chip, or more than one.
-        let words: WhyCardWords?
+        /// The picks beside the right chips, or the list of right answers.
+        let contents: WhyCardContents
         /// The row's tip; nil when its cell names none.
         let tip: TipLine?
     }

@@ -1,4 +1,4 @@
-// The gallery's pages for the Why? button and card: missed rows with their buttons, the card with every thing its columns can hold, and each at the largest text.
+// The gallery's pages for the Why? button and card: missed rows with their buttons, the card with every thing its columns can hold, the list of right answers, and each at the largest text.
 
 import SwiftUI
 
@@ -12,6 +12,12 @@ import SwiftUI
 ///     why-card-made-up     يُدَالَى in a dashed box, not a form we list for this verb
 ///     why-card-no-word     there is no command for هُنَّ, beside نَوَّلْنَ
 ///     why-card-no-words    two wrong chips, the labels alone
+///     why-card-both-right  a wrong chip against two right ones
+///     why-card-found       تُحَاجَيْنَ, marfūʿ found and mabnī missed
+///     why-card-found-three تُسَامِي, two of its three iʿrābs found
+///     why-card-found-voice بِعْتَ, its two voices told apart by their English
+///
+/// The last three cards are in WhyCardBench+RightAnswers.swift.
 ///
 /// CHOICE: a bench of its own, as the quiz's pages already fill their file.
 ///
@@ -26,14 +32,23 @@ struct WhyCardBench: View {
         case madeUp = "why-card-made-up"
         case noWord = "why-card-no-word"
         case noWords = "why-card-no-words"
+        case bothRight = "why-card-both-right"
+        case found = "why-card-found"
+        case foundThree = "why-card-found-three"
+        case foundVoice = "why-card-found-voice"
         case cardLargest = "why-card-largest"
         case particleLargest = "why-card-particle-largest"
         case longLargest = "why-card-long-largest"
         case madeUpLargest = "why-card-made-up-largest"
         case noWordLargest = "why-card-no-word-largest"
+        case foundLargest = "why-card-found-largest"
+        case foundThreeLargest = "why-card-found-three-largest"
+        case foundVoiceLargest = "why-card-found-voice-largest"
         case particleNight = "why-card-particle-night"
         case madeUpNight = "why-card-made-up-night"
         case noWordNight = "why-card-no-word-night"
+        case foundNight = "why-card-found-night"
+        case foundVoiceNight = "why-card-found-voice-night"
 
         var title: String {
             switch self {
@@ -44,14 +59,23 @@ struct WhyCardBench: View {
             case .madeUp: "Why? · a made-up word"
             case .noWord: "Why? · no word, and why"
             case .noWords: "Why? · labels alone"
+            case .bothRight: "Why? · two right chips"
+            case .found: "Why? · one of two found"
+            case .foundThree: "Why? · two of three found"
+            case .foundVoice: "Why? · one of two voices found"
             case .cardLargest: "Why? · two words, largest text"
             case .particleLargest: "Why? · two particles, largest text"
             case .longLargest: "Why? · a long word, largest text"
             case .madeUpLargest: "Why? · a made-up word, largest text"
             case .noWordLargest: "Why? · no word, largest text"
+            case .foundLargest: "Why? · one of two found, largest text"
+            case .foundThreeLargest: "Why? · two of three found, largest text"
+            case .foundVoiceLargest: "Why? · one of two voices found, largest text"
             case .particleNight: "Why? · two particles, Night"
             case .madeUpNight: "Why? · a made-up word, Night"
             case .noWordNight: "Why? · no word, Night"
+            case .foundNight: "Why? · one of two found, Night"
+            case .foundVoiceNight: "Why? · one of two voices found, Night"
             }
         }
     }
@@ -76,14 +100,23 @@ struct WhyCardBench: View {
         case .madeUp: madeUpCard.frame(height: 640)
         case .noWord: noWordCard.frame(height: 640)
         case .noWords: noWordsCard.frame(height: 640)
+        case .bothRight: bothRightCard.frame(height: 640)
+        case .found: Self.foundCard.frame(height: 640)
+        case .foundThree: Self.foundThreeCard.frame(height: 640)
+        case .foundVoice: Self.foundVoiceCard.frame(height: 640)
         case .cardLargest: largest(voiceCard)
         case .particleLargest: largest(particleCard)
         case .longLargest: largest(longCard)
         case .madeUpLargest: largest(madeUpCard)
         case .noWordLargest: largest(noWordCard)
+        case .foundLargest: largest(Self.foundCard)
+        case .foundThreeLargest: largest(Self.foundThreeCard)
+        case .foundVoiceLargest: largest(Self.foundVoiceCard)
         case .particleNight: night(particleCard)
         case .madeUpNight: night(madeUpCard)
         case .noWordNight: night(noWordCard)
+        case .foundNight: night(Self.foundCard)
+        case .foundVoiceNight: night(Self.foundVoiceCard)
         }
     }
 
@@ -116,11 +149,13 @@ struct WhyCardBench: View {
         }
     }
 
-    /// One card, with the heads and button the quiz gives it.
-    private func card(_ title: String, head: String = "You picked", picked: [ChipLabel], right: [ChipLabel],
-                      words: WhyCardWords?, tip: TipLine) -> some View {
-        WhyCard(title: title, pickedHead: head, picked: picked, rightHead: "It is", right: right, words: words, tip: tip,
-                close: AnswerSheetButton("Got it") {})
+    /// One card of two columns, with the heads and button the quiz gives it.
+    private func card(_ title: String, head: String = "You picked", picked: [ChipLabel], rightHead: String = "It is",
+                      right: [ChipLabel], words: WhyCardWords?, tip: TipLine) -> some View {
+        WhyCard(title: title,
+                contents: .pickedAgainstRight(pickedHead: head, picked: picked, rightHead: rightHead, right: right,
+                                              words: words),
+                tip: tip, close: AnswerSheetButton("Got it") {})
     }
 
     private var voiceCard: some View {
@@ -175,6 +210,15 @@ struct WhyCardBench: View {
                                ChipLabel(english: "majzūm", arabic: "مَجْزُوم")],
              right: [ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع")],
              words: nil,
+             tip: TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.",
+                          arabicExample: ["يَكْتُبُونَ", "لَنْ يَكْتُبُوا"]))
+    }
+
+    private var bothRightCard: some View {
+        card("Iʿrāb", picked: [ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع")], rightHead: "Both are right",
+             right: [ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"), ChipLabel(english: "majzūm", arabic: "مَجْزُوم")],
+             words: WhyCardWords(picked: .made(WhyCardWord(particle: nil, word: "يَكْتُبُونَ", differingLetters: [5])),
+                                 right: WhyCardWord(particle: nil, word: "يَكْتُبُوا", differingLetters: [5])),
              tip: TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.",
                           arabicExample: ["يَكْتُبُونَ", "لَنْ يَكْتُبُوا"]))
     }

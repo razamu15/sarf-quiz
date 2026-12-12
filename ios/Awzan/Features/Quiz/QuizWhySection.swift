@@ -3,9 +3,11 @@
 import SwiftUI
 
 /// The Why? card of one missed row, over the whole quiz: the row's name, You picked and
-/// It is with their chips and words, or why the pick has none, the tip, and Got it.
+/// It is with their chips and words, or why the pick has none, the tip, and Got it. With
+/// nothing picked wrong, the row's right answers, found and missed, in place of the two.
 ///
 ///     Voice · You picked maʿrūf يَكْتُبُ · It is majhūl يُكْتَبُ · the prefix tip · Got it
+///     Pronoun · Both are right … · she هِيَ تَنْصُرُ · you (m) أَنْتَ تَنْصُرُ · the هِيَ and أَنْتَ tip · Got it
 ///
 /// Used by: the Quiz screen, while a Why? card is open.
 struct QuizWhySection: View {
@@ -14,10 +16,7 @@ struct QuizWhySection: View {
     let close: () -> Void
 
     var body: some View {
-        WhyCard(title: explanation.rowName,
-                pickedHead: explanation.pickedHead, picked: explanation.picked,
-                rightHead: QuizCopy.whyItIs, right: explanation.right,
-                words: explanation.words, tip: explanation.tip,
+        WhyCard(title: explanation.rowName, contents: explanation.contents, tip: explanation.tip,
                 close: AnswerSheetButton(QuizCopy.gotIt, action: close))
     }
 }

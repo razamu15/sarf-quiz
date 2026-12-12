@@ -12,7 +12,8 @@ extension Answer {
     ///     يَكْتُبُ, Iʿrāb, mabnī picked         →   no word, presentIsMurab
     ///
     /// Nil when the row was right, and when its picks hold more or fewer than one wrong
-    /// chip: two wrong chips make two words, and none means a right chip was left out.
+    /// chip: two wrong chips make two words, and none means a right chip was left out,
+    /// which partlyFoundRow(in:root:conjugation:) explains.
     ///
     /// `root` is the card's root, looked up by its key.
     ///
@@ -20,13 +21,7 @@ extension Answer {
     public func wrongPickWords(in axis: ParseAxis, root: Root, conjugation: ConjugationService) -> WrongPickWords? {
         precondition(root.key == question.wordSpec.rootKey,
                      "the root \(root.key) is not the card's, \(question.wordSpec.rootKey)")
-        guard case .parse(let rows) = question.response, case .parse(let judgements) = given else {
-            preconditionFailure("only a parse card's rows have a pick to change, not a \(question.category) question's")
-        }
-        guard let row = rows.first(where: { $0.axis == axis }),
-              let judgement = judgements.first(where: { $0.axis == axis })
-        else { preconditionFailure("the card asks no \(axis) row") }
-        if judgement.isCorrect { return nil }
+        guard let (row, judgement) = missedRow(in: axis) else { return nil }
         let wrongPicks = judgement.picked.filter { !row.correctKeys.contains($0) }
         guard wrongPicks.count == 1, let wrongPick = wrongPicks.first else { return nil }
         guard case .chartCell(let shape, let slot) = question.wordSpec.position else {

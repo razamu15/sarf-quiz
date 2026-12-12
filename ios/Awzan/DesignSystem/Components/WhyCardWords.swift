@@ -5,8 +5,8 @@
 ///     made(يَكْتُبُ [0, 2])                          يُكْتَبُ [0, 2]
 ///     noWord(reason: there is no command for هُنَّ)  نَوَّلْنَ []
 ///
-/// Used by: WhySideBySide, which draws them; WhyCard, which hands them on;
-/// QuizModel.RowExplanation and WelcomeExample, which carry them.
+/// Used by: WhySideBySide, which draws them; WhyCardContents and WelcomeExample, which
+/// carry them.
 public struct WhyCardWords: Equatable, Sendable {
     public let picked: WhyCardPickedWord
     /// The card's own word.
