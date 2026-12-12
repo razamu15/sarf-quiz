@@ -230,8 +230,8 @@
                   "mudaaf": "voice-damma-then-kasra",
                   "mithal_waw": "voice-damma-then-kasra",
                   "mithal_ya": "voice-damma-then-kasra",
-                  "ajwaf_waw": "voice-damma-then-kasra",
-                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-form-iii-ajwaf",
+                  "ajwaf_ya": "voice-form-iii-ajwaf",
                   "naqis_waw": {
                     "splitBy": "pronoun",
                     "boxes": {
@@ -410,8 +410,8 @@
                   "mudaaf": "voice-damma-then-kasra",
                   "mithal_waw": "voice-damma-then-kasra",
                   "mithal_ya": "voice-damma-then-kasra",
-                  "ajwaf_waw": "voice-damma-then-kasra",
-                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-form-vi-ajwaf",
+                  "ajwaf_ya": "voice-form-vi-ajwaf",
                   "naqis_waw": {
                     "splitBy": "pronoun",
                     "boxes": {
@@ -933,8 +933,8 @@
                   "mudaaf": "voice-damma-then-kasra",
                   "mithal_waw": "voice-damma-then-kasra",
                   "mithal_ya": "voice-damma-then-kasra",
-                  "ajwaf_waw": "voice-damma-then-kasra",
-                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-form-iii-ajwaf",
+                  "ajwaf_ya": "voice-form-iii-ajwaf",
                   "naqis_waw": {
                     "splitBy": "pronoun",
                     "boxes": {
@@ -1113,8 +1113,8 @@
                   "mudaaf": "voice-damma-then-kasra",
                   "mithal_waw": "voice-damma-then-kasra",
                   "mithal_ya": "voice-damma-then-kasra",
-                  "ajwaf_waw": "voice-damma-then-kasra",
-                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-form-vi-ajwaf",
+                  "ajwaf_ya": "voice-form-vi-ajwaf",
                   "naqis_waw": {
                     "splitBy": "pronoun",
                     "boxes": {
