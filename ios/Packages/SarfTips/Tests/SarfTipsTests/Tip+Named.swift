@@ -3,11 +3,11 @@
 @testable import SarfTips
 
 extension Tip {
-    /// The shipped tip with this id. A test naming a tip that is gone stops here.
+    /// The shipped tip with this id. An id the book no longer has gives a tip equal to
+    /// none of the book's, so only the check naming it fails.
     ///
     /// Used by: the rows' tip tests.
     static func named(_ id: String) -> Tip {
-        guard let tip = TipBook.bundled.tips[id] else { preconditionFailure("the book has no tip \(id)") }
-        return tip
+        TipBook.bundled.tips[id] ?? Tip(id: id, english: "The book has no such tip.", arabicExample: nil)
     }
 }

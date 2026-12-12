@@ -67,13 +67,6 @@ struct DoerTipCards {
         return text
     }
 
-    /// The first chip of a row that is not right: a wrong pick the row offers.
-    func wrongKey(of card: Question, _ axis: ParseAxis) throws -> OptionKey {
-        let rows = try #require(parseRows(of: card))
-        let row = try #require(rows.first { $0.axis == axis }, "the card asks no \(axis) row")
-        return try #require(row.options.first { !$0.isCorrect }, "the \(axis) row offers no wrong chip").key
-    }
-
     /// The right chips of one row.
     func rightKeys(of card: Question, _ axis: ParseAxis) throws -> Set<OptionKey> {
         let rows = try #require(parseRows(of: card))
