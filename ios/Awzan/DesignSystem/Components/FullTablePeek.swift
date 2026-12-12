@@ -3,12 +3,13 @@
 import SwiftUI
 
 /// The paradigm grid in a panel over the quiz, which is dimmed behind it: the verb's
-/// citation and the chart's label on top, the grid, and one button back. A tap on the
-/// dimmed quiz also goes back, and so does dragging the panel down: it follows the
-/// finger, goes back once let go past half its height (the finger's speed counted),
+/// citation and the chart's label on top, a note when there is one, the grid, and one
+/// button back. A tap on the dimmed quiz also goes back, and so does dragging the panel
+/// down: it follows the finger, goes back once let go past half its height (the finger's speed counted),
 /// and springs back up short of that. It never ends the quiz.
 ///
 ///     كَتَبَ يَكْتُبُ · Form I · muḍāriʿ · majhūl · manṣūb
+///     (the note, tinted)
 ///     (the grid, the cells met outlined)
 ///     [      Back to the question      ]
 ///
@@ -22,13 +23,20 @@ import SwiftUI
 /// shadow, so no band of dimming is left at the foot. Under Reduce Motion it comes and
 /// goes at once, and a drag springs back at once.
 ///
-/// CHOICE: a drag starts anywhere on the panel, since nothing in it scrolls.
+/// Where it is too tall for the screen, the grid's rows close up first, which is enough
+/// for a note on an iPhone 17 Pro. On a screen still too short, the heading, the note and
+/// the grid scroll between the grab bar and the button.
+///
+/// CHOICE: a drag starts anywhere on the panel, but only on its grab bar while it scrolls,
+/// where a finger on the grid moves the grid.
 ///
 /// Used by: the Quiz screen's Full table; the Results screen's See the table, over
-/// Results; the History question's Full table; the gallery's QuizComponentsBench.
+/// Results; the History question's Full table; the gallery's QuizComponentsBench
+/// and FullTablePeekBench.
 public struct FullTablePeek: View {
     private let citation: String
     private let chartLabel: String
+    private let note: String?
     private let layout: ParadigmGridLayout
     private let cells: [ParadigmGridCell]
     private let columnHeads: [ParadigmGridColumnHead]
@@ -54,17 +62,21 @@ public struct FullTablePeek: View {
     /// Whether the peek has risen and is not going back: the quiz dimmed and the panel up.
     /// False as it first appears and once it starts back down.
     @State private var isUp = false
+    /// Whether the screen is too short for the whole panel, so what is over the button scrolls.
+    @State private var scrolls = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// - Parameters:
     ///   - citation: the verb, past and present: `كَتَبَ يَكْتُبُ`.
     ///   - chartLabel: which chart: `Form I · muḍāriʿ · majhūl · manṣūb`.
+    ///   - note: a line about the outlined cells, above the grid; nil draws none.
     ///   - layout, cells, columnHeads, rowHeads, labelling: the grid, as ParadigmGrid takes it.
     ///   - backLabel: the button's label: `Back to the question`.
     ///   - onBack: what the screen does once the peek has gone back down: take it out.
     public init(
         citation: String,
         chartLabel: String,
+        note: String?,
         layout: ParadigmGridLayout,
         cells: [ParadigmGridCell],
         columnHeads: [ParadigmGridColumnHead],
@@ -75,6 +87,7 @@ public struct FullTablePeek: View {
     ) {
         self.citation = citation
         self.chartLabel = chartLabel
+        self.note = note
         self.layout = layout
         self.cells = cells
         self.columnHeads = columnHeads
@@ -105,16 +118,25 @@ public struct FullTablePeek: View {
                     // CHOICE: a tap on the dimmed quiz goes back too, as the design's preview does.
                     .onTapGesture { goBack() }
                     .accessibilityHidden(true)
-                SheetSurface(grabBar: .drawn,
-                             drag: SheetDrag(translation: $dragTranslation, ended: release)) {
-                    // CHOICE: `body` (15/22, 400); the design's heading is 15/22 at 500, which
-                    // no style holds.
-                    RunningText(Self.heading(citation: citation, chartLabel: chartLabel),
-                                style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
-                        .foregroundStyle(Midad.inkMuted)
-                    ParadigmGrid(layout, cells: cells, columnHeads: columnHeads, rowHeads: rowHeads, labelling: labelling)
+                SheetSurface(grabBar: .drawn, drag: scrolls ? nil : drag) {
+                    ViewThatFits(in: .vertical) {
+                        chart(.standard)
+                        chart(.tight)
+                        ScrollView { chart(.standard) }
+                            .onAppear { scrolls = true }
+                            .onDisappear { scrolls = false }
+                    }
                     Button(backLabel) { goBack() }
                         .buttonStyle(.midadPrimary)
+                }
+                .overlay(alignment: .top) {
+                    if scrolls {
+                        Color.clear
+                            .frame(height: Self.grabBarReach)
+                            .contentShape(Rectangle())
+                            .gesture(drag.gesture)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { panelHeight = $0 }
                 // Up, it follows the finger down, never up. Gone, it sits lower by its own height
@@ -131,6 +153,35 @@ public struct FullTablePeek: View {
         }
         .onAppear { withAnimation(motion) { isUp = true } }
     }
+
+    /// The heading, the note and the grid.
+    ///
+    /// Used by: the body, as it is, closed up, or in a scroll view.
+    private func chart(_ rowRoom: ParadigmGridRowRoom) -> some View {
+        VStack(alignment: .leading, spacing: rowRoom == .tight ? Midad.space2 : Midad.space3) {
+            // CHOICE: `body` (15/22, 400); the design's heading is 15/22 at 500, which
+            // no style holds.
+            RunningText(Self.heading(citation: citation, chartLabel: chartLabel),
+                        style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
+                .foregroundStyle(Midad.inkMuted)
+            if let note { FullTablePeekNote(note) }
+            ParadigmGrid(layout, cells: cells, columnHeads: columnHeads, rowHeads: rowHeads, labelling: labelling,
+                         rowRoom: rowRoom)
+        }
+    }
+
+    /// The panel's drag: it follows the finger down, and a release closes it or not.
+    ///
+    /// Used by: the body, on the whole panel, or on its grab bar while the panel scrolls.
+    private var drag: SheetDrag {
+        SheetDrag(translation: $dragTranslation, ended: release)
+    }
+
+    /// How far down the panel its grab bar takes a drag while the rest scrolls: the bar's
+    /// own strip, the room SheetSurface keeps above the first block.
+    ///
+    /// Used by: the body.
+    private static let grabBarReach: CGFloat = 29
 
     /// The tallest the panel's shadow reaches above its top: the sheet shadow's 10pt lift
     /// and its 30pt blur.
@@ -212,7 +263,7 @@ public struct FullTablePeek: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Midad.ground)
-        FullTablePeek(citation: "كَتَبَ يَكْتُبُ", chartLabel: "Form I · muḍāriʿ · majhūl · manṣūb",
+        FullTablePeek(citation: "كَتَبَ يَكْتُبُ", chartLabel: "Form I · muḍāriʿ · majhūl · manṣūb", note: nil,
                       layout: .fullChart, cells: cells, columnHeads: ParadigmGridSamples.columnHeads,
                       rowHeads: ParadigmGridSamples.rowHeads, labelling: ParadigmGridSamples.standardLabelling,
                       backLabel: "Back to the question") {}

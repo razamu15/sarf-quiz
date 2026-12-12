@@ -274,7 +274,8 @@ struct QuizScreen: View {
         ZStack {
             // The peek rises and goes back down itself, so it comes in and out with no transition.
             if let peek {
-                FullTablePeek(citation: peek.citation, chartLabel: peek.chartLabel, layout: peek.layout,
+                FullTablePeek(citation: peek.citation, chartLabel: peek.chartLabel,
+                              note: peek.note.map(QuizCopy.fullTableNote), layout: peek.layout,
                               cells: peek.cells, columnHeads: QuizCopy.peekColumnHeads,
                               rowHeads: QuizCopy.peekRowHeads,
                               labelling: fullTableLabelling,
