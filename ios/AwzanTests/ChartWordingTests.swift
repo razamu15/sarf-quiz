@@ -18,7 +18,7 @@ struct ChartWordingTests {
     func theChartsLabel(form: VerbForm, shape: ChartShape?, label: String) throws {
         let shape = try #require(shape)
         let wordSpec = try LexiconWordSpecs.wordSpec("كتب", form, .chartCell(shape: shape, slot: shape.tense.slots[0]))
-        #expect(QuizModel.FullTableChart(wordSpec: wordSpec, shape: shape, outlinedSlots: []).label == label)
+        #expect(QuizModel.FullTableChart(wordSpec: wordSpec, shape: shape, outlinedSlots: [], otherMoods: []).label == label)
     }
 
     /// Every chart Tables can name, in every form: the line above View the table and
@@ -44,7 +44,7 @@ struct ChartWordingTests {
                 }
                 let wordSpec = WordSpec(root: root, form: form,
                                         position: .chartCell(shape: shape, slot: shape.tense.slots[0]))
-                let peekChart = QuizModel.FullTableChart(wordSpec: wordSpec, shape: shape, outlinedSlots: [])
+                let peekChart = QuizModel.FullTableChart(wordSpec: wordSpec, shape: shape, outlinedSlots: [], otherMoods: [])
                 #expect(line.title == peekChart.label, "\(root.key) \(form.name) \(shape)")
                 compared += 1
             }

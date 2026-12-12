@@ -15,7 +15,7 @@ struct QuizPeekModelTests {
         let (lexicon, conjugation) = try Self.bundled.get()
         let chart = QuizModel.FullTableChart(
             wordSpec: try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: shape, slot: slot)),
-            shape: shape, outlinedSlots: outlined)
+            shape: shape, outlinedSlots: outlined, otherMoods: [])
         return QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
     }
 
@@ -26,6 +26,7 @@ struct QuizPeekModelTests {
         #expect(peek.citation == "نَصَرَ يَنْصُرُ")
         #expect(peek.chartLabel == "Form I · muḍāriʿ · maʿrūf · marfūʿ")
         #expect(peek.layout == .fullChart)
+        #expect(peek.note == nil)
         #expect(peek.cells.map(\.pronoun) == [
             "هُوَ", "هُمَا", "هُمْ", "هِيَ", "هُمَا", "هُنَّ",
             "أَنْتَ", "أَنْتُمَا", "أَنْتُمْ", "أَنْتِ", "أَنْتُمَا", "أَنْتُنَّ", "أَنَا", "نَحْنُ",

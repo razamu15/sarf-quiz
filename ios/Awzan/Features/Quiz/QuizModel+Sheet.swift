@@ -126,18 +126,74 @@ extension QuizModel {
     ///     تَنْصُرُ on a parse card    muḍāriʿ maʿrūf marfūʿ · she, you (m)
     ///     the same, by gender, person and number   · he, she, you (m), you (f): the peek outlines she and you (m)
     ///     write يَنْصُرَ               muḍāriʿ maʿrūf manṣūb · he
+    ///     write يَنْصُرْنَ, manṣūb     muḍāriʿ maʿrūf marfūʿ · they (f, 3+)
     ///     نَاصِر, which derivative?   nil
     ///
-    /// Used by: answerSheet; ResultsModel.Miss, for See the table, so the two peeks
-    /// outline the same cells.
+    /// Used by: answerSheet; ResultsModel.Miss, for See the table, and
+    /// HistoryFullTables, so every peek shows the same chart and outlines the same cells.
     nonisolated static func fullTableChart(of question: Question) -> FullTableChart? {
         switch question.wordSpec.position {
         case .derivedNoun:
             return nil
-        case .chartCell(let shape, let slot):
+        case .chartCell(let drawnShape, let slot):
+            let shape = shapeShown(for: slot, drawnFrom: drawnShape)
             return FullTableChart(wordSpec: question.wordSpec, shape: shape,
-                                  outlinedSlots: outlinedSlots(of: question, drawnSlot: slot))
+                                  outlinedSlots: outlinedSlots(of: question, drawnSlot: slot),
+                                  otherMoods: otherMoods(of: question, besides: shape.mood))
         }
+    }
+
+    /// Which chart shows a word: its own, but marfūʿ for a هُنَّ or أَنْتُنَّ present, the
+    /// same word in all three moods, so the chart it was drawn from is chance.
+    ///
+    ///     أَنْتُنَّ تُحَلَّيْنَ, from majhūl majzūm   →   majhūl marfūʿ
+    ///     هُوَ يَنْصُرَ, from maʿrūf manṣūb         →   the same
+    ///
+    /// Used by: fullTableChart(of:).
+    private nonisolated static func shapeShown(for slot: PronounSlot, drawnFrom drawnShape: ChartShape) -> ChartShape {
+        switch (drawnShape.tense, slot.mudariEndingClass) {
+        case (.madi, _), (.amr, _), (.mudari, .murab):
+            return drawnShape
+        case (.mudari, .mabni):
+            guard let marfu = ChartShape(tense: .mudari, voice: drawnShape.voice, mood: .raf) else {
+                preconditionFailure("the present has a marfūʿ chart in each voice")
+            }
+            return marfu
+        }
+    }
+
+    /// The moods besides the one shown whose charts may hold another right reading of a
+    /// present on a parse card: the ones its Iʿrāb row marks right. None for any other
+    /// question, or where the chart shown has no mood.
+    ///
+    ///     تُسَامِي, Iʿrāb marfūʿ ✓ manṣūb ✓ majzūm ✓, marfūʿ shown   →   manṣūb, majzūm
+    ///     تَنْصُرُ, Iʿrāb marfūʿ ✓                                    →   none
+    ///
+    /// Used by: fullTableChart(of:).
+    private nonisolated static func otherMoods(of question: Question, besides shownMood: Mood?) -> Set<Mood> {
+        guard let shownMood, case .parse(let rows) = question.response else { return [] }
+        let named: Set<Mood>
+        if let moodRow = rows.first(where: { $0.axis == .mood }) {
+            named = Set(moodRow.correctKeys.compactMap { key in
+                guard case .irabState(let state) = key else { preconditionFailure("the mood row has a \(key) chip") }
+                switch state {
+                case .raf:   return .raf
+                case .nasb:  return .nasb
+                case .jazm:  return .jazm
+                // A mabnī word is in every chart, the one shown too.
+                case .mabni: return nil
+                }
+            })
+        } else if rows.contains(where: { $0.axis == .doer }) {
+            // CHOICE: with no Iʿrāb row every mood counts: a right pronoun chip the chart
+            // shown doesn't spell so is a reading from another.
+            named = Set(Mood.allCases)
+        } else {
+            // CHOICE: by Gender, Person and Number only marfūʿ counts. From its chart, تُسَامِي's
+            // هِيَ and أَنْتَ already mark every chip أَنْتِ has, so nothing says she was a reading.
+            named = [.raf]
+        }
+        return named.subtracting([shownMood])
     }
 
     /// The cells the Full table outlines for a word in a chart.
