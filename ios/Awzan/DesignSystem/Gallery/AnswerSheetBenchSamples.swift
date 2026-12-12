@@ -3,7 +3,7 @@
 import SwiftUI
 
 /// The sheets of the gallery's answer-sheet pages, worded as the quiz words them, the
-/// words and verbs as the lexicon has them, the tips as the tip tables word them.
+/// words and verbs as the lexicon has them, the tips as the tip book words them.
 ///
 /// Used by: AnswerSheetBench.
 @MainActor enum AnswerSheetBenchSamples {
@@ -66,7 +66,7 @@ import SwiftUI
             room: room)
     }
 
-    /// يَسْتَغْفِرُونَ with the Pronoun row missed: the widest word and verb, which just fit
+    /// يَسْتَغْفِرُونَ read as هُوَ, the Pronoun row missed: the widest word and verb, which just fit
     /// side by side at the usual text size.
     static func longWord() -> AnswerSheet {
         AnswerSheet(
@@ -85,8 +85,9 @@ import SwiftUI
                 notes: []),
             tips: [
                 AnswerSheetTip(rowName: "Pronoun", line: TipLine(
-                    rule: "The prefix يـ with the ending ـُونَ, or ـُوا once the nūn drops, is هُمْ.",
-                    arabicExample: ["يَكْتُبُونَ", "لَنْ يَكْتُبُوا"])),
+                    rule: "Both start with يـ, so look at the ending. No ending is هُوَ. "
+                        + "The ending ـونَ, or ـوا once the nūn drops, is هُمْ.",
+                    arabicExample: ["يَكْتُبُ", "يَكْتُبُونَ"])),
             ],
             continueButton: AnswerSheetButton("Continue") {},
             quitButton: AnswerSheetButton("Quit") {},
