@@ -12,7 +12,7 @@ import SwiftUI
 ///     │ maʿrūf مَعْرُوف       │ │ majhūl مَجْهُول       │
 ///     │      يَكْتُبُ         │ │      يُكْتَبُ          │
 ///     └────────────────────┘ └────────────────────┘
-///     💡 A ḍamma on the prefix means majhūl. … يُكْتَبُ · يَكْتُبُ
+///     💡 A ḍamma on the prefix means majhūl. … يُنْصَرُ · يَنْصُرُ
 ///     [              Got it              ]
 ///
 /// The two columns are a WhySideBySide: they stack when they don't fit side by side,
@@ -203,8 +203,8 @@ public struct WhyCard: View {
             words: words ? WhyCardWords(
                 picked: .made(WhyCardWord(particle: nil, word: "يَكْتُبُ", differingLetters: [0, 2])),
                 right: WhyCardWord(particle: nil, word: "يُكْتَبُ", differingLetters: [0, 2])) : nil),
-        tip: TipLine(rule: "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf.",
-                     arabicExample: ["يُكْتَبُ", "يَكْتُبُ"]),
+        tip: TipLine(rule: "A ḍamma on the prefix means majhūl. A fatḥa means maʿrūf.",
+                     arabicExample: ["يُنْصَرُ", "يَنْصُرُ"]),
         close: AnswerSheetButton("Got it") {})
     .background(Midad.ground)
 }

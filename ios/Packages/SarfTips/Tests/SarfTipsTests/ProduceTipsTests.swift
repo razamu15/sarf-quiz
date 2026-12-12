@@ -59,6 +59,27 @@ struct ProduceTipsTests {
         #expect(try tip("كتب", .i, .mudari, .malum, .raf, .p3ms, typed: "يَكْبُتُ") == nil)
     }
 
+    // MARK: By verb type
+
+    /// دَعَوْ typed for دَعَوْا and دَعَا for دَعَتْ get the nāqiṣ endings' tips.
+    @Test func naqisMadiEndings() throws {
+        #expect(try tip("دعو", .i, .madi, .malum, nil, .p3mp, typed: "دَعَوْ") == .named("produce-madi-hum-naqis"))
+        #expect(try tip("دعو", .i, .madi, .malum, nil, .p3fs, typed: "دَعَا") == .named("produce-madi-hiya-naqis"))
+    }
+
+    /// A muḍāʿaf Form IV with other vowels gets the kasra that moves back.
+    @Test func mudaafFormIVVowels() throws {
+        #expect(try tip("حبب", .iv, .mudari, .malum, .raf, .p3ms, typed: "يَحُبُّ") == .named("produce-mudari-mudaaf-kasra"))
+        #expect(try tip("حبب", .iv, .madi, .majhul, nil, .p3ms, typed: "أَحَبَّ") == .named("produce-madi-majhul-mudaaf"))
+    }
+
+    /// Form I's letters typed for another form get what that form does in this verb type.
+    @Test func addedLettersByVerbType() throws {
+        #expect(try tip("خوف", .ii, .madi, .malum, nil, .p3ms, typed: "خَافَ") == .named("produce-form-ii-letters-ajwaf"))
+        #expect(try tip("خوف", .iv, .madi, .malum, nil, .p3ms, typed: "خَافَ") == .named("produce-form-iv-letters-ajwaf"))
+        #expect(try tip("يقن", .iv, .mudari, .malum, .raf, .p3ms, typed: "يَيْقَنُ") == .named("produce-form-iv-letters-mithal-ya"))
+    }
+
     /// The tip for this word typed as given.
     private func tip(_ rootKey: String, _ form: VerbForm, _ tense: Tense, _ voice: Voice, _ mood: Mood?,
                      _ slot: PronounSlot, typed: String) throws -> Tip? {

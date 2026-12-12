@@ -27,7 +27,8 @@ final class WelcomeModelTests {
         let example = app.makeWelcomeModel().example
         #expect(example.word == "يَكْتُبُونَ")
         #expect(example.factLabels == ["present", "marfūʿ", "they (m, 3+)"])
-        #expect(example.tip == TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.",
+        #expect(example.tip == TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it. Only the nūn "
+                                       + "of هُنَّ and أَنْتُنَّ always stays, because they're mabnī.",
                                        arabicExample: nil))
     }
 

@@ -173,7 +173,7 @@ extension QuizModel {
     ///     ✕ Not quite · 1 mistake                                      Full table
     ///     تَنْصُرُ · Root ن ص ر · Verb نَصَرَ يَنْصُرُ · Form I  ·  Tense مُضَارِع present · …
     ///     ✕ Pronoun
-    ///     Pronoun: In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
+    ///     Pronoun: In the muḍāriʿ هِيَ and أَنْتَ are always written the same. … تَنْصُرُ
     ///     Continue
     ///
     /// Used by: QuizModel.answerSheet, which the Quiz screen docks at the bottom.

@@ -153,6 +153,14 @@ struct IrabTipsTests {
         #expect(try irabTip(yamudda, picked: [.raf]) == .named("irab-doubled-jazm"))
     }
 
+    /// يَقُلْ picked marfūʿ or manṣūb gets the ajwaf tip, which says why the wāw dropped.
+    @Test func aHollowVerbGetsItsOwnMajzumTips() throws {
+        let yaqul = try card("قول", .i, .mudari, .malum, .jazm, .p3ms)
+        #expect(word(of: yaqul) == "يَقُلْ")
+        #expect(try irabTip(yaqul, picked: [.raf]) == .named("irab-damma-or-sukun-ajwaf"))
+        #expect(try irabTip(yaqul, picked: [.nasb]) == .named("irab-fatha-or-sukun-ajwaf"))
+    }
+
     /// Several states right on one ending, one left out: the nūn dropped in both
     /// (يَكْتُبُوا), an alif that takes no fatḥa (يَنْسَى), a doubled letter in jazm (يَمُدَّ).
     @Test func severalRightWithOneLeftOutGetsTheEndingsTip() throws {
@@ -174,7 +182,7 @@ struct IrabTipsTests {
                       _ slot: PronounSlot, moods: Set<Mood> = [.raf, .nasb, .jazm]) throws -> Question {
         let plan = QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: moods,
-            forms: [.i, .ii, .iv], verbTypes: [.salim, .mudaaf, .naqisWaw, .naqisYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
+            forms: [.i, .ii, .iv], verbTypes: [.salim, .mudaaf, .ajwafWaw, .naqisWaw, .naqisYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
         let live: [ParseAxisRule]? = switch Relevance(of: pool, droppedForSession: [], doerQuestionStyle: .pronoun) {
         case .parseCard(let live, _): live

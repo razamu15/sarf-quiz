@@ -71,12 +71,15 @@ struct TenseTipsTests {
     // MARK: The past and the command
 
     /// اُكْتُبْ picked past and كَتَبَ picked command get the majzūm-vowels tip;
-    /// تَعَلَّمْ picked past gets the Forms V and VI ending tip.
+    /// أَكْتِبْ picked past gets Form IV's; تَعَلَّمْ picked past gets the Forms V and VI ending tip.
     @Test func thePastAndCommandMixedUpGetTheEndingTips() throws {
         let uktub = try card("كتب", .i, .amr, .malum, nil, .p2ms)
         #expect(word(of: uktub) == "اُكْتُبْ")
         #expect(try tenseTip(uktub, picked: .madi) == .named("tense-amr-keeps-majzum-vowels"))
         #expect(try tenseTip(try card("كتب", .i, .madi, .malum, nil, .p3ms), picked: .amr) == .named("tense-amr-keeps-majzum-vowels"))
+        let aktib = try card("كتب", .iv, .amr, .malum, nil, .p2ms)
+        #expect(word(of: aktib) == "أَكْتِبْ")
+        #expect(try tenseTip(aktib, picked: .madi) == .named("tense-form-iv-madi-or-amr"))
         let taallam = try card("علم", .v, .amr, .malum, nil, .p2ms)
         #expect(word(of: taallam) == "تَعَلَّمْ")
         #expect(try tenseTip(taallam, picked: .madi) == .named("tense-form-v-or-vi-ending"))

@@ -16,7 +16,7 @@ import SwiftUI
 ///     present    maʿrūf     marfūʿ
 ///     ✕ Pronoun
 ///     💡 **Pronoun**
-///        In the muḍāriʿ, هِيَ and أَنْتَ are written the same: … تَكْتُبُ
+///        In the muḍāriʿ هِيَ and أَنْتَ are always written the same. … تَنْصُرُ
 ///     [            Continue            ]
 ///
 /// The verdict is a mark, a word and a colour together. Every Arabic run in the

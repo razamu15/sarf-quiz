@@ -3,7 +3,7 @@
 /// One tip on the answer sheet: the name of the missed row it answers, and the
 /// tip's line. The sheet draws the name in semibold above the line.
 ///
-///     Voice    A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf. يُكْتَبُ · يَكْتُبُ
+///     Voice    A ḍamma on the prefix means majhūl. A fatḥa means maʿrūf. يُنْصَرُ · يَنْصُرُ
 ///     (none)   a Write the word miss, whose tip answers the whole question
 ///
 /// Used by: AnswerSheet and AnswerSheetDetails, which draw it; QuizModel.answerSheetTips(for:),

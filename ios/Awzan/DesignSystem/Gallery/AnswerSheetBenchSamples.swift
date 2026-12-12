@@ -25,8 +25,8 @@ import SwiftUI
                 notes: []),
             tips: [
                 AnswerSheetTip(rowName: "Pronoun", line: TipLine(
-                    rule: "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا.",
-                    arabicExample: ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"])),
+                    rule: "The prefix يـ with ـَانِ is هُمَا. Once the nūn drops it's just ـَا.",
+                    arabicExample: ["يَنْصُرَانِ", "لَنْ يَنْصُرَا"])),
             ],
             continueButton: AnswerSheetButton("Continue") {},
             quitButton: AnswerSheetButton("Quit") {},
@@ -56,9 +56,9 @@ import SwiftUI
                 notes: []),
             tips: [
                 AnswerSheetTip(rowName: "Pronoun", line: TipLine(
-                    rule: "In the muḍāriʿ, هِيَ and أَنْتَ are written the same: the prefix تـ with no ending. "
-                        + "Both are right.",
-                    arabicExample: ["تَكْتُبُ"])),
+                    rule: "In the muḍāriʿ هِيَ and أَنْتَ are always written the same. It's the prefix تـ "
+                        + "with no ending, so both are right.",
+                    arabicExample: ["تَنْصُرُ"])),
             ],
             continueButton: AnswerSheetButton("Continue") {},
             quitButton: AnswerSheetButton("Quit") {},
@@ -137,8 +137,8 @@ import SwiftUI
                 notes: []),
             tips: [
                 AnswerSheetTip(rowName: nil, line: TipLine(
-                    rule: "A marfūʿ muḍāriʿ ends in a ḍamma.",
-                    arabicExample: ["يَكْتُبُ"])),
+                    rule: "With no ending added, marfūʿ is just a ḍamma on the last letter.",
+                    arabicExample: ["يَنْصُرُ"])),
             ],
             continueButton: AnswerSheetButton("Continue") {},
             quitButton: AnswerSheetButton("Quit") {},

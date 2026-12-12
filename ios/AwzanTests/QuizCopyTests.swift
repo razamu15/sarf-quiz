@@ -43,19 +43,19 @@ struct QuizCopyTests {
     /// A tip's line is its rule, then its example's words, the first first.
     @Test func aTipsLine() {
         #expect(QuizCopy.tipLine(.named("voice-prefix-damma")) == TipLine(
-            rule: "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf.",
-            arabicExample: ["يُكْتَبُ", "يَكْتُبُ"]))
+            rule: "A ḍamma on the prefix means majhūl. A fatḥa means maʿrūf.",
+            arabicExample: ["يُنْصَرُ", "يَنْصُرُ"]))
     }
 
     /// A particle and its verb are one entry of the example, so they are drawn together.
     @Test func aParticleStaysWithItsVerb() {
-        #expect(QuizCopy.tipLine(.named("doer-mudari-huma")).arabicExample == ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"])
-        #expect(QuizCopy.tipLine(.named("irab-doubled-jazm")).arabicExample == ["لَمْ يَمُدَّ", "لَمْ يُمَدِّدْ"])
+        #expect(QuizCopy.tipLine(.named("doer-mudari-huma")).arabicExample == ["يَنْصُرَانِ", "لَنْ يَنْصُرَا"])
+        #expect(QuizCopy.tipLine(.named("irab-doubled-jazm")).arabicExample == ["لَنْ يُحِبَّ", "لَمْ يُحِبَّ"])
     }
 
     /// An example of one word is a list of one.
     @Test func anExampleOfOneWord() {
-        #expect(QuizCopy.tipLine(.named("doer-same-hiya-anta")).arabicExample == ["تَكْتُبُ"])
+        #expect(QuizCopy.tipLine(.named("doer-same-hiya-anta")).arabicExample == ["تَنْصُرُ"])
     }
 
     /// A tip with no example has none on its line.
