@@ -171,6 +171,7 @@ Your decisions. Every agent brief carries these.
 | D154 | **Tips sit in five matrices: pronoun, form, voice, tense and iʿrāb.** The outside of each is what it was against what was picked; the inside is the kind of word, and only picks the wording. A tip that holds in one place only goes inside its cell. Your words: "I like the 5 matrices that we have in our latest state." | 2026-12-12 |
 | D155 | **Everything about tips is one self-contained part of the code with a simple API, and has a page for seeing and editing every matrix.** Both are `ios/Packages/SarfTips`. | 2026-12-12 |
 | D156 | **The tips are JSON files**, so the editor saves straight into what the app ships (choice 146). Replaces D114's "Swift only". | 2026-12-12 |
+| D157 | **Tips are written the way the owner's own ṣarf notes explain things:** the sign, then why, broken down by verb type, with the notes' examples. Built on, not yet confirmed: terms are spelled as on the app's chips (majhūl, not majhool), and the notes' slang is left out. | 2026-12-12 |
 
 ## Choices
 

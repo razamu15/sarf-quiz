@@ -7,6 +7,20 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-12 — every tip rewritten after the owner's own ṣarf notes
+
+On branch `u/tips-from-notes`, by three Opus agents: the pronoun tips, the form tips, and the rest. Not merged into
+main and not pushed.
+
+- **How they read:** the sign first, then why (mostly pronunciation), with the form that doesn't work beside the one
+  that does, and the notes' verbs as examples. The rules are in `ios/Packages/SarfTips/README.md`.
+- **The breakdown:** muḍāʿaf, mithāl, ajwaf and nāqiṣ get a box and a reason of their own where they do something of
+  their own. 626 tips became 872.
+- **Checked** against all 709,250 words of both lexicons.
+- **Found, not fixed:** about a dozen imported nāqiṣ verbs are conjugated wrong (يَمْشِوْنَ, نَشِوَ, تَضْحُيْنَ); Write the word
+  gives no tip for دَعَوُوا typed for دَعَوْا.
+- Cards: `docs/max/cards/notes-pronoun.md`, `notes-form.md`, `notes-rest.md`.
+
 ## 2026-12-12 — tips: five matrices, one package, and a page to edit them
 
 Built on branch `u/tip-matrices` by Opus agents in four units: the package, the editor, the content and a whole-app
