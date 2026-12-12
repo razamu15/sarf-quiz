@@ -2,40 +2,65 @@
 
 import SwiftUI
 
-/// One row per matching verb, or a line saying nothing matched. Tapping a row
-/// chooses that verb.
+/// The search's rows, with a line above them when only starters are listed and a line
+/// under them when the matches were cut short; or a line saying nothing matched.
+/// Tapping a row chooses that verb.
+///
+///     Search by root letters or meaning to find any of 3,012 verbs.
+///     [ نَصَرَ يَنْصُرُ ] … eight starters
+///
+///     [ 50 rows ]
+///     Showing 50 of 812 matches. Type more to narrow it.
 ///
 /// Used by: the Tables screen, while searching; the comparison's editor, for the
 /// right verb.
 struct VerbResultsSection: View {
-    let results: [TablesModel.SearchResult]
+    let listing: TablesSearchListing
     /// What was typed, for the line when nothing matches.
     let query: String
     let choose: (TablesModel.SearchResult) -> Void
 
     var body: some View {
-        if results.isEmpty {
+        if listing.rows.isEmpty {
             Text(TablesCopy.nothingMatches(query).bidiIsolated)
                 .typeStyle(.caption)
                 .foregroundStyle(Midad.inkMuted)
                 .frame(maxWidth: .infinity, alignment: .leading)
         } else {
-            // Lazy: with every root listed on an empty search, only the rows on screen are made.
-            LazyVStack(spacing: 0) {
-                ForEach(Array(results.enumerated()), id: \.element.id) { index, result in
-                    Row(result: result) { choose(result) }
-                    if index < results.count - 1 {
-                        Divider().overlay(Midad.line)
-                    }
+            VStack(alignment: .leading, spacing: Midad.space3) {
+                if case .starters(let searchableCount) = listing.remainder {
+                    line(TablesCopy.searchInstruction(verbCount: searchableCount))
+                }
+                rows
+                if case .cut(let shown, let matched) = listing.remainder {
+                    line(TablesCopy.showingFirstMatches(shown: shown, of: matched))
                 }
             }
-            .background(Midad.raised)
-            .overlay(
-                RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous)
-                    .strokeBorder(Midad.line, lineWidth: 1)
-            )
-            .clipShape(RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous))
         }
+    }
+
+    private func line(_ text: String) -> some View {
+        Text(text)
+            .typeStyle(.caption)
+            .foregroundStyle(Midad.inkMuted)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var rows: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(listing.rows.enumerated()), id: \.element.id) { index, result in
+                Row(result: result) { choose(result) }
+                if index < listing.rows.count - 1 {
+                    Divider().overlay(Midad.line)
+                }
+            }
+        }
+        .background(Midad.raised)
+        .overlay(
+            RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous)
+                .strokeBorder(Midad.line, lineWidth: 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous))
     }
 
     private struct Row: View {
@@ -72,11 +97,12 @@ struct VerbResultsSection: View {
 }
 
 #if DEBUG
-#Preview("VerbResultsSection · matches, none", traits: .sizeThatFitsLayout) {
+#Preview("VerbResultsSection · starters, cut, matches, none", traits: .sizeThatFitsLayout) {
     VStack(spacing: Midad.space4) {
-        let matches = TablesModel.preview(search: "triumph")
-        VerbResultsSection(results: matches.results, query: "triumph") { _ in }
-        VerbResultsSection(results: [], query: "zzzz") { _ in }
+        VerbResultsSection(listing: TablesModel.preview().searchListing(matching: ""), query: "") { _ in }
+        VerbResultsSection(listing: TablesModel.preview().searchListing(matching: "a"), query: "a") { _ in }
+        VerbResultsSection(listing: TablesModel.preview().searchListing(matching: "triumph"), query: "triumph") { _ in }
+        VerbResultsSection(listing: TablesSearchListing(rows: [], remainder: .complete), query: "zzzz") { _ in }
     }
     .padding(Midad.space4)
     .background(Midad.ground)

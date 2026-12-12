@@ -75,12 +75,26 @@ extension TablesModel.MajhulGap {
 
 /// The sentences with no verb in them.
 ///
-/// Used by: the pickers, the line under them, the search results.
+/// Used by: the pickers, the line under them, the search results and the lines around them.
 enum TablesCopy {
     static let commandHasNoVoiceOrMood = "The amr has neither voice nor iʿrāb."
     static let noChart = "This verb has no chart for that selection."
 
     static func nothingMatches(_ query: String) -> String {
         "Nothing matches “\(query)”."
+    }
+
+    /// Above the starter verbs, with nothing typed.
+    ///
+    ///     Search by root letters or meaning to find any of 3,012 verbs.
+    static func searchInstruction(verbCount: Int) -> String {
+        "Search by root letters or meaning to find any of \(NumberWording.count(verbCount)) verbs."
+    }
+
+    /// Under a list that was cut short.
+    ///
+    ///     Showing 50 of 812 matches. Type more to narrow it.
+    static func showingFirstMatches(shown: Int, of matched: Int) -> String {
+        "Showing \(NumberWording.count(shown)) of \(NumberWording.count(matched)) matches. Type more to narrow it."
     }
 }
