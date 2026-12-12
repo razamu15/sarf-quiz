@@ -10,8 +10,9 @@ struct TipLineTextTests {
     private let rli = "\u{2067}", fsi = "\u{2068}", pdi = "\u{2069}", noBreakSpace = "\u{00A0}", strut = "\u{200B}"
 
     /// The line's characters, with or without its struts.
-    private func drawn(_ rule: String, _ arabicExample: [String]?, struts: Bool = false) -> String {
-        let text = String(TipLineText.attributed(TipLine(rule: rule, arabicExample: arabicExample)).characters)
+    private func drawn(_ rule: String, _ arabicExample: [String]?, struts: Bool = false, whole: Bool = false) -> String {
+        let text = String(TipLineText.attributed(TipLine(rule: rule, arabicExample: arabicExample),
+                                                 keepsExampleWhole: whole).characters)
         return struts ? text : text.replacingOccurrences(of: strut, with: "")
     }
 
@@ -36,13 +37,19 @@ struct TipLineTextTests {
         #expect(!text.contains("لَنْ "))
     }
 
+    /// An example kept whole has no space a line can break at.
+    @Test func anExampleKeptWholeHasNoBreak() {
+        #expect(drawn("A rule.", ["يُكْتِبُ", "لَنْ يُكْتَبَ"], whole: true)
+                == "A rule. \(rli)\(fsi)يُكْتِبُ\(pdi)\(noBreakSpace)·\(noBreakSpace)\(fsi)لَنْ\(noBreakSpace)يُكْتَبَ\(pdi)\(pdi)")
+    }
+
     /// A strut opens the line and follows each space a line can break at, and each strut
     /// is in the Arabic face.
     @Test func aStrutOpensEveryLine() {
         #expect(drawn("The ending ـتِ is أَنْتِ.", ["كَتَبْتِ"], struts: true)
                 == "\(strut)The \(strut)ending \(strut)\(fsi)ـتِ\(pdi) \(strut)is \(strut)\(fsi)أَنْتِ\(pdi). "
                 + "\(strut)\(rli)\(fsi)كَتَبْتِ\(pdi)\(pdi)")
-        let text = TipLineText.attributed(TipLine(rule: "A rule.", arabicExample: nil))
+        let text = TipLineText.attributed(TipLine(rule: "A rule.", arabicExample: nil), keepsExampleWhole: false)
         for run in text.runs where String(text[run.range].characters) == strut {
             #expect(run[AttributeScopes.SwiftUIAttributes.FontAttribute.self] == RunningText.arabicRunFont(.arabicBody))
         }
@@ -105,6 +112,27 @@ struct TipLineTextTests {
         let english = try height(TipLine(rule: "A rule.", arabicExample: nil))
         let arabic = try height(TipLine(rule: "A rule.", arabicExample: ["يُكْتِبُ", "يُكْتَبُ"]))
         #expect(abs(english - arabic) < 0.5)
+    }
+
+    /// An example that doesn't fit beside its rule starts a line of its own: two lines in
+    /// all, with nothing Arabic on the first.
+    @Test func anExampleThatDoesNotFitStartsItsOwnLine() throws {
+        func drawn(_ rule: String, _ example: [String]?) throws -> RenderedView {
+            try RenderedView(TipLineText(TipLine(rule: rule, arabicExample: example)).frame(width: 200))
+        }
+        let english = try drawn("Look before it.\nAb", nil)
+        let withExample = try drawn("Look before it.", ["يَسْتَنْصِرُ", "يَنْصُرُ"])
+        #expect(abs(withExample.size.height - english.size.height) < 0.5)
+        let arabicTop = try #require(withExample.bounds(of: Midad.ink)).minY
+        #expect(arabicTop > english.size.height * 0.4)
+    }
+
+    /// An example longer than a line is still broken between its entries, not inside a word.
+    @Test func anExampleLongerThanALineBreaksBetweenItsEntries() throws {
+        let line = TipLine(rule: "Look.", arabicExample: ["يَسْتَنْصِرُونَ", "يَسْتَنْصِرَانِ"])
+        let oneLine = try RenderedView(TipLineText(TipLine(rule: "Look.", arabicExample: nil)).frame(width: 120)).size.height
+        let height = try RenderedView(TipLineText(line).frame(width: 120)).size.height
+        #expect(height >= 2 * oneLine - 0.5)
     }
 
     /// The English on a line with Arabic sits as high as on a line without.
