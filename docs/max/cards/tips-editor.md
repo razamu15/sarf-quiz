@@ -59,4 +59,6 @@ All in `ios/Packages/SarfTips/Editor/`. Plain JavaScript, no dependency, no buil
 ## Not checked
 
 - Safari and Firefox. It was driven in Chromium only.
+- The form and tense matrices in dark. A script looked for overlap and sideways scroll in every matrix at both sizes,
+  in light.
 - With the Swift package, which another unit is building.
