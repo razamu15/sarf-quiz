@@ -32,11 +32,14 @@ final class MoreWordingTests {
         #expect(MoreCopy.aboutSection == "About")
     }
 
-    /// Why? buttons alone has a line under its name: the others' names say what they do.
-    @Test func onlyWhyButtonsHasALineUnderItsName() {
+    /// Explain buttons and Show what a setup asks have a line under their name: the others' names say what they do.
+    @Test func onlyTwoSettingsHaveALineUnderTheirName() {
         let rows = SettingSection.allCases.flatMap { MoreModel.SettingRow.rows(in: $0, of: model.settings) }
         #expect(rows.first { $0.id == .whyButtons }?.note == "On a missed row, a button that explains the mistake.")
-        #expect(rows.filter { $0.note != nil }.map(\.id) == [.whyButtons])
+        #expect(rows.first { $0.id == .showWhatASetupAsks }?.note == "A ? button on Practice that lists what the quiz will ask.")
+        #expect(rows.first { $0.id == .doerQuestionStyle }?.note
+                == "Auto asks the full pronoun when a card asks three or more things, and gender, person and number when it asks fewer.")
+        #expect(rows.filter { $0.note != nil }.map(\.id) == [.doerQuestionStyle, .showWhatASetupAsks, .whyButtons])
     }
 
     // MARK: Delete my history

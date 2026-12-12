@@ -12,7 +12,7 @@ import Testing
 /// Used by: the plans below.
 private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>) -> QuizPlan {
     QuizPlan(quizType: .identify, tenses: tenses, voices: voices, moods: moods, forms: [.i, .ii, .x],
-             verbTypes: [.salim], length: .fixed(10))
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 }
 
 /// Practice's first-open plan: past and present, maʿrūf, marfūʿ. Used by: the tests below.
@@ -23,20 +23,20 @@ private let everyChart = soundPlan(
 /// Doubled verbs in forms I and III, both voices, where يُرَادُّ is both. Used by: the tests below.
 private let doubledBothVoices = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .iii],
-    verbTypes: [.mudaaf], length: .fixed(10))
+    verbTypes: [.mudaaf], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// The present in Forms I and IV, both voices, where يُكْتَبُ is both forms. Used by: the tests below.
 private let formsIAndIV = QuizPlan(
     quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i, .iv],
-    verbTypes: [.salim], length: .fixed(10))
+    verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// The past and the command in Form VI, where تَكَاتَبُوا is both tenses. Used by: the tests below.
 private let pastAndCommandVI = QuizPlan(
     quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.vi],
-    verbTypes: [.salim], length: .fixed(10))
+    verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// Form IV's past and present, both voices, rafʿ and naṣb, where أُكْتِبَ is both
 /// tenses. Used by: the tests below.
 private let formIVWithNasb = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb], forms: [.iv],
-    verbTypes: [.salim], length: .fixed(10))
+    verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
 @Suite("The parse card for one word")
 struct ParseQuestionTests {
@@ -291,7 +291,7 @@ struct ParseQuestionTests {
     /// A pool with no verbs draws nothing: Form IX has no words.
     @Test func theEntryIsNilFromAPoolWithNoVerbs() throws {
         let formIX = pool(QuizPlan(quizType: .identify, tenses: [.madi], voices: [.malum], moods: [], forms: [.ix],
-                                   verbTypes: [.salim], length: .fixed(10)))
+                                   verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)))
         #expect(formIX.candidates.isEmpty)
         let doer = try #require(ParseAxisRule.all.first { $0.axis == .doer })
         var random = SeededRandomSource(seed: 0)

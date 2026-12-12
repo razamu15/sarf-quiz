@@ -119,7 +119,7 @@ struct SplitDoerRelevanceTests {
     @Test func anotherQuizTypeIgnoresTheStyle() throws {
         for quizType in [QuizType.produce, .fromMeaning, .derived] {
             let plan = QuizPlan(quizType: quizType, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                                forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+                                forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
             let pool = try Samples.pool(plan)
             #expect(Relevance(of: pool, droppedForSession: [], doerQuestionStyle: .pronoun)
                 == Relevance(of: pool, droppedForSession: [], doerQuestionStyle: .genderPersonNumber), "\(quizType)")

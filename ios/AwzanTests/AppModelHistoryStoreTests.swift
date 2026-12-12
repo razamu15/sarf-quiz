@@ -78,7 +78,7 @@ final class AppModelHistoryStoreTests {
         // Stops here, before anything is saved, if the store handed in was not the one opened.
         try #require(model.historyContainer.configurations.map(\.isStoredInMemoryOnly) == [true])
         let plan = QuizPlan(quizType: .identify, tenses: [.mudari], voices: [.malum], moods: [.raf],
-                            forms: [.i], verbTypes: [.salim], length: .fixed(1))
+                            forms: [.i], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(1))
         let pool = WordPool(plan: plan, lexicon: model.lexicon, conjugation: model.conjugation)
         let run = try #require(QuizRun.start(drawingFrom: pool, as: .custom,
                                              recorder: HistoryRecorder(history: model.history),

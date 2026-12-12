@@ -5,7 +5,7 @@
 ///
 ///     firstParseRow   the parse card's first row: Form
 ///     checkButton     Check, beside Quit
-///     firstWhyRow     the first missed row that has a Why? button
+///     firstWhyRow     the first missed row that has an Explain button
 ///     answerSheet     the sheet docked at the bottom once checked
 ///     promptCard      the card at the top: a Write the word card's facts
 ///     typedField      the field a written word is typed into

@@ -9,7 +9,7 @@ import Testing
 /// Used by: the plans below.
 private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>) -> QuizPlan {
     QuizPlan(quizType: .identify, tenses: tenses, voices: voices, moods: moods, forms: [.i, .ii, .x],
-             verbTypes: [.salim], length: .fixed(10))
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 }
 
 /// The six standard plans, one whose verbs spell both voices alike, one of
@@ -27,16 +27,16 @@ private let plans: [QuizPlan] = [
     soundPlan(tenses: [.amr], voices: [.malum], moods: [.raf]),
     soundPlan(tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm]),
     QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb],
-             forms: [.i, .iii], verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], length: .fixed(10)),
+             forms: [.i, .iii], verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
     QuizPlan(quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.i],
-             verbTypes: [.salim], length: .fixed(10)),
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
     // CHOICE: sālim, muḍāʿaf and mithāl wāw, the three types with the most roots spelt alike in I and IV.
     QuizPlan(quizType: .identify, tenses: [.mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
-             forms: [.i, .iv], verbTypes: [.salim, .mudaaf, .mithalWaw], length: .fixed(10)),
+             forms: [.i, .iv], verbTypes: [.salim, .mudaaf, .mithalWaw], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
     QuizPlan(quizType: .identify, tenses: [.madi, .amr], voices: [.malum], moods: [.raf], forms: [.v, .vi],
-             verbTypes: [.salim], length: .fixed(10)),
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
     QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb],
-             forms: [.iv], verbTypes: [.salim, .mudaaf], length: .fixed(10)),
+             forms: [.iv], verbTypes: [.salim, .mudaaf], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
 ]
 
 @Suite("Parse cards for every drawn word")
@@ -101,8 +101,8 @@ struct ParseQuestionPropertyTests {
         }
     }
 
-    /// The doer's right chips are exactly the slots spelt like the word, in its
-    /// chart or in a chart of another tense the pool holds.
+    /// The doer's right chips are exactly the slots spelt like the word, in any
+    /// chart the pool holds.
     @Test func theDoersRightChipsAreTheSlotsSpeltLikeTheWord() {
         var otherTenses = 0
         for card in cards {
@@ -110,7 +110,7 @@ struct ParseQuestionPropertyTests {
             let spec = card.drawn.conjugationSpec
             var speltAlike = Set(spec.tense.slots.filter { conjugation.conjugate(spec, slot: $0) == card.drawn.word })
             let ownChart = speltAlike
-            for shape in card.pool.charts where shape.tense != spec.tense {
+            for shape in card.pool.charts {
                 let cellSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
                 speltAlike.formUnion(shape.tense.slots.filter { conjugation.conjugate(cellSpec, slot: $0) == card.drawn.word })
             }

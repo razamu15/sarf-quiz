@@ -40,7 +40,7 @@ struct QuizModelSheetTests {
             incorrectRows: ["Pronoun"],
             seeWhy: "See why",
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
-                                                outlinedSlots: [.p3fs, .p2ms]),
+                                                outlinedSlots: [.p3fs, .p2ms], otherMoods: []),
             typedMiss: nil,
             // The hand-written question has no root fact and no parts for its pronoun, as an answer saved
             // before either was kept, so the pronoun is named in the grid.
@@ -192,7 +192,7 @@ struct QuizModelSheetTests {
         model.check()
         let chart = try #require(model.answerSheet?.fullTable)
         #expect(chart == QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
-                                                  outlinedSlots: [.p3ms]))
+                                                  outlinedSlots: [.p3ms], otherMoods: []))
         #expect(chart.label == "Form X · muḍāriʿ · maʿrūf · marfūʿ")
     }
 

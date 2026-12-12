@@ -11,11 +11,11 @@ private let nineThirty = Date(timeIntervalSince1970: 1_793_784_600)
 
 /// Practice's first-open verbs and charts: Form, Tense and the doer asked.
 private let firstOpen = QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                                 forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+                                 forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
 /// Every row live: both voices and two moods as well.
 private let everyRow = QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul],
-                                moods: [.raf, .nasb], forms: [.i, .ii], verbTypes: [.salim], length: .fixed(10))
+                                moods: [.raf, .nasb], forms: [.i, .ii], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
 /// A parse pool that asked something other than a parse card.
 private struct NotAParseCard: Error {}
@@ -83,6 +83,11 @@ struct QuizModelSplitDoerTests {
         #expect(model.answerSheet?.verdictNote == "1 mistake")
         #expect(model.answerSheet?.incorrectRows == ["Gender"])
         #expect(model.firstMissedAxis == .gender)
+        // Its Explain card opens the same table the sheet does.
+        let (lexicon, conjugation) = try Self.bundled.get()
+        let gender = model.rowExplanations(lexicon: lexicon, conjugation: conjugation)[.gender]
+        #expect(gender?.fullTable != nil)
+        #expect(gender?.fullTable == model.answerSheet?.fullTable)
     }
 
     /// Seven rows, six right: one mistake, and the row is named.

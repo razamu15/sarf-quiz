@@ -26,7 +26,7 @@ final class Settings {
         Setting<DoerRowName>.doerRowName,
         Setting<Appearance>.appearance,
         Setting<QuizLengthChoice>.defaultQuizLength,
-        Setting<DoerQuestionStyle>.doerQuestionStyle,
+        Setting<DoerQuestionChoice>.doerQuestionStyle,
         Setting<Bool>.showWhatASetupAsks,
         Setting<Bool>.showHistory,
         Setting<Bool>.whyButtons,

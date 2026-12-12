@@ -42,24 +42,57 @@ final class AppModelWeakSpotDrillTests {
 
     // MARK: The doer style follows the spot
 
+    /// A pool of the first-open setup (form, tense and the doer: three rows) and one with
+    /// only the māḍī ticked (form and the doer: two rows), counted as Practice counts them.
+    private func pools() throws -> (threeRows: WordPool, twoRows: WordPool) {
+        let counter = SetupCounter(lexicon: app.lexicon, conjugation: app.conjugation)
+        var draft = PlanDraft.firstOpen(length: .fixed(10))
+        let three = counter.count(draft.plan(playableTypes: app.playableTypes), doerQuestionChoice: .pronoun).pool
+        draft.toggle(Tense.mudari)
+        let two = counter.count(draft.plan(playableTypes: app.playableTypes), doerQuestionChoice: .pronoun).pool
+        return (three, two)
+    }
+
     /// Gender, Person and Number are asked by the split card alone; the doer row by
-    /// the pronoun card alone; every other row follows the setting, either way.
-    @Test func theDoerStyleFollowsTheSpot() {
-        for style in DoerQuestionStyle.allCases {
-            settings[.doerQuestionStyle] = style
-            for category in JudgementCategory.allCases {
-                let expected: DoerQuestionStyle
-                switch category {
-                case .gender, .person, .number: expected = .genderPersonNumber
-                case .doer:                     expected = .pronoun
-                default:                        expected = style
+    /// the pronoun card alone; every other row follows the choice, resolved from its pool.
+    @Test func theDoerStyleFollowsTheSpot() throws {
+        let pools = try pools()
+        for choice in DoerQuestionChoice.allCases {
+            settings[.doerQuestionStyle] = choice
+            for pool in [pools.threeRows, pools.twoRows] {
+                for category in JudgementCategory.allCases {
+                    let expected: DoerQuestionStyle
+                    switch category {
+                    case .gender, .person, .number: expected = .genderPersonNumber
+                    case .doer:                     expected = .pronoun
+                    default:                        expected = choice.resolved(for: pool)
+                    }
+                    #expect(AppModel.doerQuestionStyle(settings: settings, drilling: spot(category, .i), pool: pool) == expected,
+                            "\(category) under \(choice)")
                 }
-                #expect(AppModel.doerQuestionStyle(settings: settings, drilling: spot(category, .i)) == expected,
-                        "\(category) under \(style)")
+                #expect(AppModel.doerQuestionStyle(settings: settings, drilling: nil, pool: pool) == choice.resolved(for: pool))
             }
-            #expect(AppModel.doerQuestionStyle(settings: settings, drilling: nil) == style)
-            #expect(app.doerQuestionStyle == style)
         }
+    }
+
+    /// Auto reads the pool: three rows ask the pronoun, two split, for a spot that
+    /// follows the choice and for no spot at all.
+    @Test func autoResolvesFromTheSpotsPool() throws {
+        let pools = try pools()
+        settings[.doerQuestionStyle] = .decidedBySetup
+        #expect(AppModel.doerQuestionStyle(settings: settings, drilling: spot(.tense, .i), pool: pools.threeRows) == .pronoun)
+        #expect(AppModel.doerQuestionStyle(settings: settings, drilling: spot(.tense, .i), pool: pools.twoRows) == .genderPersonNumber)
+        #expect(AppModel.doerQuestionStyle(settings: settings, drilling: nil, pool: pools.twoRows) == .genderPersonNumber)
+        #expect(AppModel.doerQuestionStyle(settings: settings, drilling: spot(.doer, .i), pool: pools.twoRows) == .pronoun)
+        #expect(AppModel.doerQuestionStyle(settings: settings, drilling: spot(.gender, .i), pool: pools.threeRows) == .genderPersonNumber)
+    }
+
+    /// A quiz opened from a pool holds the style the setting's choice resolves to for it.
+    @Test func aQuizOpensWithTheStyleItsPoolResolves() throws {
+        let pools = try pools()
+        settings[.doerQuestionStyle] = .decidedBySetup
+        #expect(app.openQuiz(drawingFrom: pools.twoRows, as: .custom) == .opened)
+        #expect(try #require(app.quizCover).run.doerQuestionStyle == .genderPersonNumber)
     }
 
     /// A Gender spot's drill asks the doer split, though the setting says pronoun,

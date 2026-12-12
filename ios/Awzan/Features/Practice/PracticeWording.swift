@@ -6,7 +6,7 @@ import SarfQuiz
 
 /// Practice's own words: the line under the title, the cards' titles and lines, the
 /// answers' words, the group labels and the sentence under each, the lines saying how
-/// to bring a row back, and the floating row's words. Every
+/// to bring a row back, the setup pop-up's, and the floating row's words. Every
 /// sentence here is about the app: what a tap does, what Start does. The names of
 /// grammar ideas (māḍī, Hollow, Break down the word) are the glossary's.
 ///
@@ -18,14 +18,18 @@ enum PracticeWording {
 
     // MARK: The cards
 
-    /// A card's title.
+    /// A card's title. The third card holds the chart axes, or the derived noun kinds
+    /// while the question kind is derived nouns.
+    ///
+    ///     charts card, identify        Which charts
+    ///     charts card, derived nouns   Which derived nouns
     ///
     /// Used by: the Practice screen.
-    static func title(of card: PracticeCard) -> String {
+    static func title(of card: PracticeCard, for draft: PlanDraft) -> String {
         switch card {
         case .quizType: return "What kind of question"
         case .verbs:    return "Which verbs"
-        case .charts:   return "Which charts"
+        case .charts:   return draft.chartAxesApply ? "Which charts" : "Which derived nouns"
         }
     }
 
@@ -34,11 +38,13 @@ enum PracticeWording {
     /// The line under a closed card's title: what to do on the card.
     ///
     /// Used by: the Practice screen.
-    static func line(of card: PracticeCard) -> String {
+    static func line(of card: PracticeCard, for draft: PlanDraft) -> String {
         switch card {
         case .quizType: return "Pick how each word is asked."
         case .verbs:    return "Tick one or more verb types and forms."
-        case .charts:   return "Choose which tenses, voices and iʿrāb to include."
+        case .charts:
+            return draft.chartAxesApply ? "Choose which tenses, voices and iʿrāb to include."
+                                        : "Choose which derived nouns to include."
         }
     }
 
@@ -57,6 +63,7 @@ enum PracticeWording {
     static let noTenseTicked = "No tense ticked"
     static let noVoiceTicked = "No voice ticked"
     static let noMoodTicked = "No iʿrāb ticked"
+    static let noDerivedNounTicked = "No derived noun ticked"
     static let allForms = "All forms"
 
     // CHOICE: the number spelled out, as the design writes it, since every word
@@ -123,13 +130,15 @@ enum PracticeWording {
     static let voiceLabel = "Voice"
     static let voiceSentence = "Select which voices you want."
 
-    /// In the charts card's line, while the question kind is derived nouns, which sit in no chart.
-    static let chartsDoNotApplyToDerivedNouns = "Charts do not apply to derived nouns."
-
-    /// Under the Tense chips while the Iʿrāb row is hidden.
+    /// In the Iʿrāb row's sentence's place, while its chips are off: no muḍāriʿ ticked.
     static let tickMudariForMood = "Tick muḍāriʿ to choose iʿrāb."
-    /// Under the Voice chips while they are off: the amr alone, or no tense.
+    /// In the Voice row's sentence's place, while its chips are off: the amr alone, or no tense.
     static let tickMadiOrMudariForVoice = "Tick māḍī or muḍāriʿ to choose a voice."
+
+    // MARK: The derived nouns card
+
+    static let derivedNounTypeLabel = "Derived noun"
+    static let derivedNounTypeSentence = "Select which derived nouns you want to include."
 
     // MARK: The floating row
 
@@ -137,37 +146,9 @@ enum PracticeWording {
     static let lengthLabel = "How many"
     static let startLabel = "Start"
 
-    /// Above the floating row, with Start off, when the setup gives no question.
+    /// Above the floating row, with Start off, when the setup gives no question; and in
+    /// the setup pop-up in the place of its rows.
     static let widenTheSelection = "Nothing — widen the selection"
-    // CHOICE: "Nothing in scope", as the design draws an empty setup, not "≈ 0 words".
-    /// The count of a setup that gives no question, and the words after it.
-    static let nothingInScope = (figure: "Nothing", unit: "in scope")
-
-    // CHOICE: one is singular: ≈ 1 word.
-    /// A count that is not zero: about how many, and of what.
-    ///
-    ///     words(1400)       ≈ 1,400   words
-    ///     questions(423)    ≈ 423     questions
-    ///     words(1)          ≈ 1       word
-    ///
-    /// Used by: the "This setup asks" block, when the setup gives a question.
-    static func count(_ questionCount: QuestionCount) -> (figure: String, unit: String) {
-        switch questionCount {
-        case .words(let count):
-            return (approximately(count), count == 1 ? "word" : "words")
-        case .questions(let count):
-            return (approximately(count), count == 1 ? "question" : "questions")
-        }
-    }
-
-    // CHOICE: grouped as English writes it (1,400), whatever the phone's region,
-    // because every word around the number is English.
-    /// A count as Practice writes it: `≈ 1,400`.
-    ///
-    /// Used by: count(_:).
-    private static func approximately(_ count: Int) -> String {
-        "≈ " + count.formatted(.number.locale(Locale(identifier: "en_US")))
-    }
 
     // MARK: Start
 

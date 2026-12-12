@@ -11,13 +11,13 @@ import SwiftUI
 // of the height under the bar, so a short right answer has nothing to open. A tall
 // sheet may take all the room under the card: the height of the answers' scroll view,
 // which the sheet is docked in.
-// CHOICE: the peek's model is made when Full table is tapped and dropped when the peek
+// CHOICE: the peek's model is made when the table is opened and dropped when the peek
 // closes, so the chart's words are looked up only when asked for.
 /// One run's questions, one at a time: the bar, the ask and the prompt card, the hint,
 /// the answers, and Quit and Check; once checked, the answer sheet docked at the bottom as an
 /// inset, so the word and its answers stay on screen above it. The sections draw
 /// and the model decides; this puts them in order and holds what only the screen
-/// keeps: the open peek and Why? card, the sheet's height, the Quit alert and the answer field's focus.
+/// keeps: what is open over the question, the sheet's height, the Quit alert and the answer field's focus.
 /// The first time a quiz type is met, its callouts point at the parts of the screen in turn.
 ///
 ///     ✕  ━━ ━━ ── ── ──  3 of 5
@@ -37,10 +37,8 @@ import SwiftUI
 struct QuizScreen: View {
     /// Made once from the page's run. A replay is a new run, and so a new screen.
     @State private var model: QuizModel
-    /// The Full table peek while it is open; nil when closed.
-    @State private var peek: QuizPeekModel?
-    /// The parse row whose Why? card is open; nil when none is.
-    @State private var whyAxis: ParseAxis?
+    /// The Explain card, the full table or both, over the quiz; nil when nothing is open.
+    @State private var popUp: QuizPopUp?
     /// This quiz type's callouts, the first time it is met; nil when there are none.
     @State private var guide: QuizGuide?
     @State private var isAskingToQuit = false
@@ -68,7 +66,7 @@ struct QuizScreen: View {
     private let conjugation: ConjugationService
     /// How the peek's grid labels its rows.
     private let fullTableLabelling: ParadigmGridLabelling
-    /// Whether a checked parse card's missed rows get Why? buttons, from the settings.
+    /// Whether a checked parse card's missed rows get Explain buttons, from the settings.
     private let showsWhyButtons: Bool
 
     /// The top of the scrolled content, where each new question starts.
@@ -151,8 +149,10 @@ struct QuizScreen: View {
         .overlayPreferenceValue(QuizGuideAnchors.self) { anchors in
             if let guide { QuizGuideLayer(guide: guide, stage: guideStage, anchors: anchors) }
         }
-        .overlay { whyLayer }
-        .overlay { peekLayer }
+        .overlay {
+            QuizPopUpLayer(popUp: $popUp, explanations: rowExplanations, fullTableLabelling: fullTableLabelling,
+                           makePeek: makePeek)
+        }
         .alert(QuizCopy.quitAlertTitle, isPresented: $isAskingToQuit) {
             Button(QuizCopy.quit, role: .destructive) { leave(by: quit) }
             Button(QuizCopy.cancel, role: .cancel) {}
@@ -186,7 +186,7 @@ struct QuizScreen: View {
                             enter: { model.enterText($0) }, submit: check)
                 .quizGuideAnchor(.typedField)
         case .parse(let rows):
-            QuizParseAnswers(rows: rows, whyRows: Set(rowExplanations.keys), openWhy: { whyAxis = $0 }) {
+            QuizParseAnswers(rows: rows, whyRows: Set(rowExplanations.keys), openWhy: { popUp = .whyCard($0) }) {
                 model.tapChip($0, in: $1)
             }
         }
@@ -203,7 +203,7 @@ struct QuizScreen: View {
                 QuizAnswerSheetSection(sheet: sheet, isTall: $isSheetTall,
                                        room: AnswerSheetRoom(short: heightUnderTheBar.map { $0 * Self.shortSheetShare },
                                                              tall: heightOfTheAnswers),
-                                       openFullTable: openPeek, continueOn: {
+                                       openFullTable: { popUp = .table(makePeek($0)) }, continueOn: {
                     continueOn(sheet.continueStep, from: questionIndex)
                 }, quit: tapQuit)
                 .quizGuideAnchor(.answerSheet)
@@ -244,44 +244,15 @@ struct QuizScreen: View {
             .quizGuideAnchor(.checkButton)
     }
 
-    /// Each missed row's Why? card, by row; none with the setting off.
+    /// Each missed row's Explain card, by row; none with the setting off.
     ///
-    /// Used by: answers, for the buttons; whyLayer, for the card open.
+    /// Used by: answers, for the buttons; QuizPopUpLayer, for the card open.
     private var rowExplanations: [ParseAxis: QuizModel.RowExplanation] {
         showsWhyButtons ? model.rowExplanations(lexicon: lexicon, conjugation: conjugation) : [:]
     }
 
     /// Where the question stands for the callouts.
     private var guideStage: QuizGuideStage { model.guideStage(hasWhyButtons: !rowExplanations.isEmpty) }
-
-    /// The open Why? card over everything, fading in and out.
-    ///
-    /// Used by: the body, as an overlay.
-    private var whyLayer: some View {
-        ZStack {
-            if let whyAxis, let explanation = rowExplanations[whyAxis] {
-                QuizWhySection(explanation: explanation) { self.whyAxis = nil }
-                    .transition(.opacity)
-            }
-        }
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: whyAxis)
-    }
-
-    /// The Full table peek over everything, while it is open.
-    ///
-    /// Used by: the body, as its overlay.
-    private var peekLayer: some View {
-        ZStack {
-            // The peek rises and goes back down itself, so it comes in and out with no transition.
-            if let peek {
-                FullTablePeek(citation: peek.citation, chartLabel: peek.chartLabel, layout: peek.layout,
-                              cells: peek.cells, columnHeads: QuizCopy.peekColumnHeads,
-                              rowHeads: QuizCopy.peekRowHeads,
-                              labelling: fullTableLabelling,
-                              backLabel: QuizCopy.backToTheQuestion) { self.peek = nil }
-            }
-        }
-    }
 
     // MARK: - What the screen does
 
@@ -336,14 +307,15 @@ struct QuizScreen: View {
     private func leave(by exit: @MainActor () -> Void) {
         guard !hasLeft else { return }
         hasLeft = true
+        popUp = nil
         exit()
     }
 
-    /// Opens the peek on the sheet's chart.
+    /// The peek on a chart.
     ///
-    /// Used by: the sheet's Full table.
-    private func openPeek(_ chart: QuizModel.FullTableChart) {
-        peek = QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
+    /// Used by: the sheet's Full table, and an Explain card's See the full table.
+    private func makePeek(_ chart: QuizModel.FullTableChart) -> QuizPeekModel {
+        QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
     }
 
     /// Once checked: the sheet is announced, and the answers scroll to what the
@@ -386,7 +358,7 @@ struct QuizScreen: View {
     private func startTheQuestion(scrolling proxy: ScrollViewProxy) {
         proxy.scrollTo(Self.topAnchor, anchor: .top)
         isSheetTall = false
-        whyAxis = nil
+        popUp = nil
         // The keyboard waits while a callout explains the screen.
         if case .typed = model.answerArea, guide?.shownStep(at: .asked) == nil {
             isTyping = true

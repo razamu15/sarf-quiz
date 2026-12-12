@@ -80,7 +80,8 @@ public struct ConjugationService: Sendable {
     /// a passive (Form VII doesn't), and the verb takes an object (خَرَجَ doesn't).
     /// False for a form the root isn't used in.
     ///
-    /// Used by: chartExists, the Tables voice control (to disable it with a reason).
+    /// Used by: chartExists, the Tables voice control (to disable it with a reason), a wrong
+    /// pick on the parse card's Form or Voice row (to say why it makes no word).
     public func hasPassive(_ root: Root, form: VerbForm) -> Bool {
         guard let rootForm = root.forms[form] else { return false }
         return form.facts.hasMajhul && rootForm.isTransitive

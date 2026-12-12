@@ -9,7 +9,8 @@ struct WhySideBySideTests {
     /// يُكْتَبُ with its first and third letters marked: يُ and تَ take the ink, كْ and بُ
     /// keep the foreground, and the word reads whole.
     @Test func theMarkedLettersTakeTheInk() {
-        let marked = WhySideBySide.marked("يُكْتَبُ", letters: [0, 2], ink: Midad.correct)
+        let marked = WhySideBySide.marked(WhyCardWord(particle: nil, word: "يُكْتَبُ", differingLetters: [0, 2]),
+                                          ink: Midad.correct)
         #expect(String(marked.characters) == "يُكْتَبُ")
         let inked = marked.runs.map { (String(marked[$0.range].characters), $0.swiftUI.foregroundColor) }
         #expect(inked.map(\.0) == ["يُ", "كْ", "تَ", "بُ"])
@@ -18,8 +19,18 @@ struct WhySideBySideTests {
 
     /// No letters marked: the word is one uncoloured run.
     @Test func noLettersMarkedColoursNothing() {
-        let marked = WhySideBySide.marked("يَكْتُبُونَ", letters: [], ink: Midad.sign)
+        let marked = WhySideBySide.marked(WhyCardWord(particle: nil, word: "يَكْتُبُونَ", differingLetters: []),
+                                          ink: Midad.sign)
         #expect(marked.runs.count == 1)
         #expect(marked.runs.first?.swiftUI.foregroundColor == nil)
+    }
+
+    /// A particle goes before its word uncoloured, and the letters are still counted in the word.
+    @Test func aParticleIsNotColoured() {
+        let marked = WhySideBySide.marked(WhyCardWord(particle: "لَنْ", word: "يَكْتُبَ", differingLetters: [3]),
+                                          ink: Midad.sign)
+        #expect(String(marked.characters) == "لَنْ يَكْتُبَ")
+        let inked = marked.runs.filter { $0.swiftUI.foregroundColor == Midad.sign }
+        #expect(inked.map { String(marked[$0.range].characters) } == ["بَ"])
     }
 }

@@ -10,7 +10,7 @@ import Testing
 /// Used by: the pools below.
 private let firstOpenPlan = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-    forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+    forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
 /// What `word-pool.js` finds for that plan, typed out.
 ///
@@ -78,7 +78,7 @@ struct WordPoolTests {
     @Test func aDerivedNounPoolCountsItsNouns() throws {
         let derived = QuizPlan(
             quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-            forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+            forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         #expect(try pool(derived, holding: .derivedNouns(firstOpenNouns)).wordCount == 141)
     }
 }

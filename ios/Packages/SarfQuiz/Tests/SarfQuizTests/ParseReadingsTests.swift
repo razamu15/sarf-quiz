@@ -13,7 +13,7 @@ import Testing
 private func parsePlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>, forms: Set<VerbForm>,
                        verbTypes: Set<VerbType>) -> QuizPlan {
     QuizPlan(quizType: .identify, tenses: tenses, voices: voices, moods: moods, forms: forms,
-             verbTypes: verbTypes, length: .fixed(10))
+             verbTypes: verbTypes, derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 }
 
 /// Practice's first-open plan. Used by: the tests below.

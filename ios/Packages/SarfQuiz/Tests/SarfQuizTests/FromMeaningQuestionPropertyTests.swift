@@ -30,12 +30,12 @@ struct FromMeaningQuestionPropertyTests {
         ]
         let soundVerbs = standard.map {
             QuizPlan(quizType: .fromMeaning, tenses: $0.tenses, voices: $0.voices, moods: $0.moods,
-                     forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+                     forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         }
         let widest = QuizPlan(quizType: .fromMeaning, tenses: Set(Tense.allCases), voices: Set(Voice.allCases),
                               moods: Set(Mood.allCases), forms: Set(VerbForm.allCases),
                               verbTypes: Set(VerbType.allCases).subtracting([.lafifMafruq, .lafifMaqrun]),
-                              length: .fixed(10))
+                              derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         return soundVerbs + [widest]
     }
 

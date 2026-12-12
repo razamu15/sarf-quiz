@@ -86,7 +86,7 @@ Words: 21912
 
 Example: يَكْتُبُ · تَكْتُبُ
 
-Words: 24651
+Words: 24807
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3ms: يَكْتُبُ
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3ms: يُكَتِّبُ

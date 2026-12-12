@@ -33,8 +33,8 @@ final class AppModel {
     /// the same store's rows, in the phone's calendar.
     let stats: StatsService
 
-    /// When the student last reset weak spots, kept on this device. Delete my
-    /// history clears it.
+    /// When the student last reset the mistakes and weak spots, kept on this device.
+    /// Delete my history clears it.
     let weakSpotsReset: WeakSpotsReset
 
     /// What starts every quiz run: a new history recorder for each, the system's
@@ -91,12 +91,19 @@ final class AppModel {
         let stats = StatsService(context: historyContainer.mainContext, calendar: .autoupdatingCurrent)
         self.stats = stats
         self.weakSpotsReset = weakSpotsReset
-        tabStacks = TabStacks(settings: settings)
+        let tabStacks = TabStacks(settings: settings)
+        self.tabStacks = tabStacks
         quizRunStarter = QuizRunStarter(makeRecorder: { HistoryRecorder(history: history) },
                                         random: SystemRandomNumberGenerator(), now: Date.init)
-        // The date weak spots count from goes with the answers it dated, once they are gone.
+        // The date the figures count from goes with the answers it dated, once they are gone.
+        // Home's pushed Stats page is popped too: it is kept alive under the other tabs and would
+        // go on showing the figures it read before.
         moreHistory = MoreHistoryModel(countStoredQuestions: stats.storedQuestionCount,
-                                       deleteAllHistory: { try history.deleteAllHistory(); weakSpotsReset.clear() })
+                                       deleteAllHistory: {
+                                           try history.deleteAllHistory()
+                                           weakSpotsReset.clear()
+                                           tabStacks.popToRoot(.home)
+                                       })
         tables = TablesModel(lexicon: lexicon, conjugation: conjugation,
                              comparesCharts: { settings[.compareCharts] }) {
             Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation)
@@ -107,7 +114,7 @@ final class AppModel {
             counter: counter,
             firstCount: practiceFirstCount,
             playableTypes: { Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation) },
-            doerQuestionStyle: { Self.doerQuestionStyle(settings: settings, drilling: nil) },
+            doerQuestionChoice: { Self.doerQuestionChoice(settings: settings) },
             recount: counter.recount)
     }
 

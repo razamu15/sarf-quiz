@@ -58,9 +58,8 @@ struct StatsModelTests {
     /// With no answer there is no accuracy: the tile says so in faint ink, never 0%.
     @Test func noAnswerIsAnAbsentAccuracyNeverZero() throws {
         let empty = StatsSnapshot(verdictRows: [], questionCount: 0, sessionStarts: [],
-                                  latestMistakes: ConfusionPairs(pairCounts: [], unreadableQuestionCount: 0),
-                                  mistakeQuestionsRead: 0, calendar: try LocalClock.calendar(LocalClock.utc))
-        let figures = StatsModel.Figures(snapshot: empty, weakSpotsCountFrom: nil)
+                                  latestMistakeReadings: [], calendar: try LocalClock.calendar(LocalClock.utc))
+        let figures = StatsModel.Figures(snapshot: empty, countedFrom: nil)
         #expect(figures.overallAccuracy == nil)
         #expect(figures.overviewTiles == [
             StatTile("0", caption: "quizzes"),
@@ -194,7 +193,7 @@ struct StatsModelTests {
         await rig.model.reload()
         #expect(try rig.figures().weakSpots.rows.isEmpty)
         #expect(try rig.figures().mapRows(doerRowName: .pronoun).isEmpty)
-        #expect(try rig.figures().weakSpotsCountingLine == "Counting answers since 4 Nov at 20:31.")
+        #expect(try rig.figures().countingLine == "Counting answers since 4 Nov at 20:31.")
 
         try history.saveRows(HandBuiltRow.tally(wrote, .identify, .tense, correct: 3, of: 10, at: now - 60),
                              startedAt: now - 60)
@@ -202,9 +201,9 @@ struct StatsModelTests {
         #expect(try rig.figures().weakSpots.rows.map(\.accuracy) == [Accuracy(correct: 3, answered: 10)])
     }
 
-    /// Reset stores now and counts the weak spots again from the read already made;
-    /// no other number changes.
-    @Test func resetStoresNowAndChangesNoOtherNumber() async throws {
+    /// Reset stores now and counts the weak spots and mistakes again from the read
+    /// already made; the totals do not change.
+    @Test func resetStoresNowAndChangesNoTotal() async throws {
         let history = try HandBuiltHistory()
         try history.saveRows(HandBuiltRow.tally(try SampleWords.wrote(.ii), .identify, .voice, correct: 1, of: 10,
                                                 at: now - 60),
@@ -222,9 +221,12 @@ struct StatsModelTests {
         let after = try rig.figures()
         #expect(after.weakSpots.rows.isEmpty)
         #expect(after.map.cells.isEmpty && after.doerBySlot.cells.isEmpty)
-        #expect(after.weakSpotsCountFrom == now)
+        #expect(after.countedFrom == now)
         #expect(after.overviewTiles == before.overviewTiles)
-        #expect(after.mistakes == before.mistakes)
+        // Before the reset the nine unreadable answers with a mistake were counted; after it none is.
+        #expect(before.mistakes.unreadableQuestionCount == 9)
+        #expect(after.mistakes == ConfusionPairs(pairCounts: [], unreadableQuestionCount: 0))
+        #expect(after.mistakeQuestionsRead == 0)
         #expect(rig.model.worstSpotDrill == nil)
         #expect(rig.log.reads == 1)
     }

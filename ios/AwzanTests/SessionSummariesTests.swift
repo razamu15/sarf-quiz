@@ -101,7 +101,7 @@ struct SessionSummariesTests {
     @Test func theQuizTypeIsTheSavedPlans() throws {
         let history = try RecordedHistory()
         let writing = QuizPlan(quizType: .produce, tenses: [.mudari], voices: [.malum], moods: [.nasb], forms: [.i],
-                               verbTypes: [.salim], length: .fixed(5))
+                               verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(5))
         let unreadable = try history.play(.custom, plan: writing, startedAt: answeredAt,
                                           answers: [try SampleAnswers.produceAnswer(isCorrect: true, at: answeredAt)],
                                           endedAt: nil)

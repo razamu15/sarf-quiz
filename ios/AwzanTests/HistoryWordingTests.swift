@@ -64,7 +64,7 @@ struct HistoryWordingTests {
         #expect(HistoryWording.setupLine(of: HistoryContainer.soundVerbsPlan())
                 == "Break down the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions")
         let command = QuizPlan(quizType: .produce, tenses: [.amr], voices: [.malum], moods: [.raf],
-                               forms: [.ii, .x], verbTypes: [.ajwafWaw, .ajwafYa], length: .endless)
+                               forms: [.ii, .x], verbTypes: [.ajwafWaw, .ajwafYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .endless)
         #expect(HistoryWording.setupLine(of: command) == "Write the word · amr · maʿrūf · Forms II, X · Hollow · endless")
     }
 
@@ -72,7 +72,7 @@ struct HistoryWordingTests {
     /// word, so the line leaves them out.
     @Test func aDerivedNounsSetupShowsOnlyWhatChoosesItsWords() {
         let derived = QuizPlan(quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                               forms: [.i, .v, .vi], verbTypes: [.ajwafWaw, .naqisYa], length: .fixed(10))
+                               forms: [.i, .v, .vi], verbTypes: [.ajwafWaw, .naqisYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         #expect(HistoryWording.setupLine(of: derived) == "Derived nouns · Forms I, V, VI · Hollow, Defective · 10 questions")
     }
 

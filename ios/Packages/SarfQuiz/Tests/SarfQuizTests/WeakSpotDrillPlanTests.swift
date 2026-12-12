@@ -48,7 +48,7 @@ struct WeakSpotDrillPlanTests {
         let drilled = try plan(spot, playableTypes: [.salim, .ajwafWaw], formsPlayed: [.i, .vii])
         #expect(drilled == QuizPlan(quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul],
                                     moods: [.raf, .nasb, .jazm], forms: [.vii], verbTypes: [.salim, .ajwafWaw],
-                                    length: .fixed(10)))
+                                    derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)))
     }
 
     @Test(arguments: JudgementCategory.allCases)

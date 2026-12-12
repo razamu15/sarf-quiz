@@ -16,7 +16,7 @@ import Testing
 private func soundVerbsPlan(tenses: Set<Tense> = [.madi, .mudari], voices: Set<Voice> = [.malum],
                             length: QuizPlan.Length = .fixed(10)) -> QuizPlan {
     QuizPlan(quizType: .identify, tenses: tenses, voices: voices, moods: [.raf], forms: [.i, .ii, .x],
-             verbTypes: [.salim], length: length)
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
 }
 
 /// First open. Used by: the tests below.

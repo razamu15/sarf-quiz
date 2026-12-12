@@ -6,7 +6,7 @@ import SarfCore
 import SarfQuiz
 
 /// The stats segment's numbers, read again each time it appears and when a quiz
-/// over it closes; whether every mistake card shows; the weak spots' reset; and the
+/// over it closes; whether every mistake card shows; the reset of the mistakes and weak spots; and the
 /// weakest spot's drill, its words found off the main thread, which Drill these now
 /// puts up as a quiz.
 ///
@@ -116,7 +116,7 @@ final class StatsModel {
             load = .noHistory
             return
         }
-        let figures = await Self.figures(from: read, weakSpotsCountFrom: countFrom)
+        let figures = await Self.figures(from: read, countedFrom: countFrom)
         // A later reload has started: its numbers are the ones to show.
         guard number == loadNumber else { return }
         snapshot = read
@@ -131,9 +131,13 @@ final class StatsModel {
         showsAllMistakes = true
     }
 
-    // MARK: Resetting weak spots
+    // MARK: Resetting the mistakes and weak spots
 
-    /// Reset weak spots' tap: asks first.
+    // FUTURE FIX, reset names: askToReset…, cancelReset… and confirmResetWeakSpots still say
+    // weak spots, though the reset now clears the common mistakes too. Rename them with
+    // `isAskingToResetWeakSpots` in one commit.
+
+    /// The reset button's tap: asks first.
     ///
     /// Used by: the weak spots section.
     func askToResetWeakSpots() {
@@ -147,11 +151,11 @@ final class StatsModel {
         isAskingToResetWeakSpots = false
     }
 
-    // CHOICE: the weak spots are counted again from the snapshot already read, on
-    // the main thread: after a reset only rows answered from now on count, so the
-    // pass compares dates and tallies next to nothing.
-    /// Reset: weak spots count only answers given from now on. No answer is deleted,
-    /// and no other number changes.
+    // CHOICE: the figures are counted again from the snapshot already read, on the
+    // main thread: after a reset only answers given from now on count, so the pass
+    // compares dates and tallies next to nothing.
+    /// Reset: the common mistakes, weak spots, map and pronoun chart count only
+    /// answers given from now on. No answer is deleted, and the totals do not change.
     ///
     /// Used by: StatsSegment's confirmation.
     func confirmResetWeakSpots() {
@@ -159,7 +163,7 @@ final class StatsModel {
         let resetAt = now()
         weakSpotsReset.reset(at: resetAt)
         guard let snapshot, case .read(let figures) = load else { return }
-        let counted = figures.countingWeakSpots(from: resetAt, in: snapshot)
+        let counted = figures.counting(from: resetAt, in: snapshot)
         load = .read(counted)
         prepareTheWorstSpot(of: counted)
     }
@@ -285,8 +289,8 @@ final class StatsModel {
     ///
     /// Used by: reload().
     @concurrent
-    private nonisolated static func figures(from snapshot: StatsSnapshot, weakSpotsCountFrom: Date?) async -> Figures {
-        Figures(snapshot: snapshot, weakSpotsCountFrom: weakSpotsCountFrom)
+    private nonisolated static func figures(from snapshot: StatsSnapshot, countedFrom: Date?) async -> Figures {
+        Figures(snapshot: snapshot, countedFrom: countedFrom)
     }
 
     /// The spot's drill with its words found, off the main actor.

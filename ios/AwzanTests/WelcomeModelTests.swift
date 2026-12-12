@@ -31,8 +31,8 @@ final class WelcomeModelTests {
         #expect(example.tip.arabicExample == nil)
     }
 
-    /// The third step's columns: manṣūb picked beside marfūʿ, labelled as the Why? card
-    /// labels them, with the two words made as the Why? card makes them.
+    /// The third step's columns: manṣūb picked beside marfūʿ, labelled as the Explain card
+    /// labels them, with the two words made as the Explain card makes them.
     @Test func theThirdStepSetsThePickBesideTheWord() throws {
         let example = app.makeWelcomeModel().example
         #expect(example.pickedLabel == ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"))
@@ -40,9 +40,12 @@ final class WelcomeModelTests {
         #expect(example.rightLabel == QuizModel.chipLabel(.irabState(.raf)))
         let root = try #require(app.lexicon.root(forKey: IntroductionExample.yaktubuna.rootKey))
         let pair = try #require(IntroductionExample.yaktubuna.pickedWordPair(root: root, conjugation: app.conjugation))
-        #expect(example.words == WhyCardWordPair(pair))
-        #expect(example.words?.picked == "يَكْتُبُوا")
-        #expect(example.words?.right == "يَكْتُبُونَ")
+        #expect(example.words == WhyCardWords(pair))
+        // Bare, with no particle: the screen introduces the two words alone.
+        #expect(example.words?.picked == .made(WhyCardWord(particle: nil, word: "يَكْتُبُوا",
+                                                           differingLetters: pair.pickedWordDiffering)))
+        #expect(example.words?.right == WhyCardWord(particle: nil, word: "يَكْتُبُونَ",
+                                                    differingLetters: pair.cardWordDiffering))
     }
 
     /// Start takes the welcome down onto Home, saved as left, and opens no quiz.

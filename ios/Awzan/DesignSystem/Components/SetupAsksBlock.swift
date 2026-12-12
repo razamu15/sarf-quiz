@@ -1,25 +1,24 @@
-// "This setup asks": the count, then a row of the kinds asked and a row of the kinds not asked, each with what it always is.
+// What a Practice setup asks: a row of the kinds asked and a row of the kinds not asked, each with what it always is.
 
 import SwiftUI
 
-/// What a Practice setup asks, below the cards, in a dashed outline so it doesn't
-/// read as a card that opens. The header gives the count; the Asked row ticks each
-/// live kind; the Not asked row gives each retired kind with what it always is.
+/// The rows of what a Practice setup asks. The Asked row ticks each live kind; the Not
+/// asked row gives each retired kind with what it always is. A setup that asks nothing
+/// has one line saying so, and no rows.
 ///
-///     This setup asks                          ≈ 1,400 words
 ///     ASKED       ✓ Form   ✓ Tense   ✓ Pronoun
 ///     NOT ASKED   Iʿrāb · muḍāriʿ always marfūʿ   Voice · always maʿrūf
 ///
 /// It takes words only, so the gallery can draw it from made-up ones.
 ///
-/// Used by: PracticeSetupAsksSection; SetupAsksBlockTests.
+/// Used by: PracticeSetupAsksSheet; SetupAsksBlockTests.
 struct SetupAsksBlock: View {
-    /// The rows under the header.
+    /// The rows.
     ///
     ///     asking(asked: ["Form", "Tense"], notAsked: [Iʿrāb · always marfūʿ])
-    ///     nothing                                 the header alone: Nothing in scope
+    ///     nothing                                 the one line, no rows
     ///
-    /// Used by: SetupAsksBlock; PracticeSetupAsksSection, which picks one.
+    /// Used by: SetupAsksBlock; PracticeSetupAsksSheet, which picks one.
     enum Rows: Equatable {
         case asking(asked: [String], notAsked: [NotAskedChip])
         /// The setup gives no question: no rows.
@@ -36,74 +35,60 @@ struct SetupAsksBlock: View {
         let detail: String
     }
 
-    let heading: String
-    /// The count's figure, as Practice words it: `≈ 1,400`, `Nothing`.
-    let countFigure: String
-    /// The count's unit: `words`, `in scope`.
-    let countUnit: String
     let askedLabel: String
     let notAskedLabel: String
     let rows: Rows
-    /// What VoiceOver reads for the whole block.
-    let spokenSummary: String
+    /// The line drawn in the rows' place when the setup asks nothing.
+    let nothingLine: String
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: Midad.radiusLg, style: .continuous)
         VStack(alignment: .leading, spacing: Midad.space2) {
-            header
-            if case .asking(let asked, let notAsked) = rows {
+            switch rows {
+            case .asking(let asked, let notAsked):
                 row(askedLabel) { SetupAsksBlockChips.asked(asked) }
                 // No Not asked row when every kind is asked.
                 if !notAsked.isEmpty {
                     row(notAskedLabel) { SetupAsksBlockChips.notAsked(notAsked) }
                 }
-            }
-        }
-        .padding(.horizontal, Midad.space5)
-        .padding(.vertical, Midad.space4)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        // CHOICE: a dashed outline and no fill, the cards' radius, no chevron.
-        .overlay { shape.strokeBorder(Midad.lineStrong, style: StrokeStyle(lineWidth: 1, dash: [4, 3])) }
-        .environment(\.layoutDirection, .leftToRight)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(spokenSummary)
-    }
-
-    private var header: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
-            Text(heading)
-                .typeStyle(.headline)
-                .foregroundStyle(Midad.ink)
-            Spacer(minLength: Midad.space2)
-            // CHOICE: the figure in `headline`; the design's 20pt serif has no type style.
-            HStack(alignment: .firstTextBaseline, spacing: Midad.space1) {
-                Text(countFigure)
-                    .typeStyle(.headline)
-                    .foregroundStyle(Midad.ink)
-                Text(countUnit)
+            case .nothing:
+                Text(nothingLine)
                     .typeStyle(.body)
                     .foregroundStyle(Midad.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .lineLimit(1)
-            .fixedSize()
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .environment(\.layoutDirection, .leftToRight)
     }
 
-    /// A row: its label in a fixed column that never wraps, then its chips.
+    /// A row: its label in a fixed column that never wraps, then its chips. At
+    /// accessibility text sizes the label sits on its own line above the chips instead.
     private func row(_ label: String, @ViewBuilder chips: () -> some View) -> some View {
-        HStack(alignment: .top, spacing: Midad.space2) {
-            Text(label.uppercased())
-                .typeStyle(.caption)
-                .foregroundStyle(Midad.inkFaint)
-                .lineLimit(1)
-                .frame(width: Self.rowLabelWidth, alignment: .leading)
-                // Centred on the first line of chips.
-                .padding(.top, 5)
-            chips()
+        let caption = Text(label.uppercased())
+            .typeStyle(.caption)
+            .foregroundStyle(Midad.inkFaint)
+        return Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: Midad.space1) {
+                    caption
+                    chips()
+                }
+            } else {
+                HStack(alignment: .top, spacing: Midad.space2) {
+                    caption
+                        .lineLimit(1)
+                        .frame(width: Self.rowLabelWidth, alignment: .leading)
+                        // Centred on the first line of chips.
+                        .padding(.top, 5)
+                    chips()
+                }
+            }
         }
     }
 
-    /// The row labels' column, wide enough for "NOT ASKED" on one line.
+    /// The row labels' column at ordinary text sizes, wide enough for "NOT ASKED" on one line.
     static let rowLabelWidth: CGFloat = 84
 }
 

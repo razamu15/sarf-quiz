@@ -174,7 +174,13 @@ final class DebugHistorySeeder {
     private func pool(for plan: QuizPlan, doerQuestionStyle: DoerQuestionStyle, pools: inout [QuizPlan: WordPool],
                       counter: SetupCounter) async throws -> WordPool? {
         if let pool = pools[plan] { return pool }
-        let counted = try await counter.recount(plan, doerQuestionStyle: doerQuestionStyle)
+        // The seeded run is handed its style as it is; the count only walks the pool.
+        let choice: DoerQuestionChoice
+        switch doerQuestionStyle {
+        case .pronoun:            choice = .pronoun
+        case .genderPersonNumber: choice = .genderPersonNumber
+        }
+        let counted = try await counter.recount(plan, doerQuestionChoice: choice)
         if counted.isEmpty { return nil }
         pools[plan] = counted.pool
         return counted.pool

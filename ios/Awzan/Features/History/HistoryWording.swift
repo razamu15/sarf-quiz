@@ -130,6 +130,8 @@ enum HistoryWording {
     // quiz type's words sit in charts; Iʿrāb only when the muḍāriʿ is asked, the one
     // tense it shapes. Verb types fold to the groups a student picks. An axis left
     // empty is not printed: the left-out line says what emptied it.
+    // FUTURE FIX, kinds in the setup line: a derived-noun session's line does not say which
+    // kinds of noun it asked about.
     /// The setup a session drew from, on one line.
     ///
     ///     Break down the word · māḍī, muḍāriʿ · maʿrūf · marfūʿ · Form I · Sound, Doubled · 5 questions
@@ -207,6 +209,7 @@ enum HistoryWording {
         case .voice: return "voice “\(choice.value)”"
         case .mood:  return "iʿrāb “\(choice.value)”"
         case .form:  return "form “\(choice.value)”"
+        case .derivedNounType: return "derived noun type “\(choice.value)”"
         }
     }
 

@@ -59,6 +59,36 @@ struct IrabTipsTests {
         #expect(try irabTip(tarmina, picked: [.nasb]) == .irabMarfuAndMabniAlike)
     }
 
+    /// تَرْمِي is marfūʿ هِيَ and أَنْتَ, and manṣūb and majzūm أَنْتِ: whatever was
+    /// missed, from whichever chart, its row gets the tip that says so.
+    @Test func aMarfuWordThatIsAlsoAntiWithoutItsNunGetsItsTip() throws {
+        let cells: [(Mood, PronounSlot)] = [(.raf, .p3fs), (.raf, .p2ms), (.nasb, .p2fs), (.jazm, .p2fs)]
+        for (mood, slot) in cells {
+            let tarmi = try card("رمي", .i, .mudari, .malum, mood, slot)
+            #expect(word(of: tarmi) == "تَرْمِي")
+            #expect(try irabTip(tarmi, picked: [.raf]) == .irabMarfuAndDroppedNunAlike)
+            #expect(try irabTip(tarmi, picked: [.nasb, .jazm]) == .irabMarfuAndDroppedNunAlike)
+            #expect(try irabTip(tarmi, picked: [.mabni]) == .irabMarfuAndDroppedNunAlike)
+        }
+        // Without jazm it is marfūʿ and manṣūb, as تَنْسَى is, whose tip names its alif.
+        let withoutJazm = try card("رمي", .i, .mudari, .malum, .nasb, .p2fs, moods: [.raf, .nasb])
+        #expect(try irabTip(withoutJazm, picked: [.raf]) == .irabMarfuAndDroppedNunAlike)
+        let tansa = try card("نسي", .i, .mudari, .malum, .raf, .p3fs, moods: [.raf, .nasb])
+        #expect(try irabTip(tansa, picked: [.raf]) == .irabNaqisAlif)
+        // Without rafʿ it is أَنْتِ alone.
+        let withoutRaf = try card("رمي", .i, .mudari, .malum, .nasb, .p2fs, moods: [.nasb, .jazm])
+        #expect(try irabTip(withoutRaf, picked: [.nasb]) == .irabNunDroppedInBoth)
+    }
+
+    /// تَرْمِينَ drawn from the manṣūb chart is marfūʿ أَنْتِ too, and in a quiz
+    /// without rafʿ it is أَنْتُنَّ alone.
+    @Test func nunAlNiswaFromAnotherMoodsChart() throws {
+        let tarmina = try card("رمي", .i, .mudari, .malum, .nasb, .p2fp)
+        #expect(try irabTip(tarmina, picked: [.mabni]) == .irabMarfuAndMabniAlike)
+        let withoutRaf = try card("رمي", .i, .mudari, .malum, .nasb, .p2fp, moods: [.nasb, .jazm])
+        #expect(try irabTip(withoutRaf, picked: [.nasb]) == .irabNunAlNiswaMabni)
+    }
+
     // MARK: The grids
 
     /// يَكْتُبُوا picked marfūʿ, alone or beside the right two, and يَكْتُبُونَ picked
@@ -143,7 +173,7 @@ struct IrabTipsTests {
                       _ slot: PronounSlot, moods: Set<Mood> = [.raf, .nasb, .jazm]) throws -> Question {
         let plan = QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: moods,
-            forms: [.i, .ii, .iv], verbTypes: [.salim, .mudaaf, .naqisWaw, .naqisYa], length: .fixed(10))
+            forms: [.i, .ii, .iv], verbTypes: [.salim, .mudaaf, .naqisWaw, .naqisYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
         let live: [ParseAxisRule]? = switch Relevance(of: pool, droppedForSession: []) {
         case .parseCard(let live, _): live

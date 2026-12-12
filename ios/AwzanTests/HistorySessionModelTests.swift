@@ -55,7 +55,7 @@ struct HistorySessionModelTests {
     @Test func aDerivedNounsHeaderShowsOnlyWhatApplies() throws {
         let history = try RecordedHistory()
         let plan = QuizPlan(quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                            forms: [.x], verbTypes: [.salim], length: .fixed(10))
+                            forms: [.x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let session = try history.play(.custom, plan: plan, startedAt: at,
                                        answers: [try SampleAnswers.whichNounAnswer(isCorrect: true, at: at + 10)],
                                        endedAt: nil)
@@ -237,7 +237,7 @@ struct HistorySessionModelTests {
     func aReplayKeepsTheSavedLength(_ questions: Int) async throws {
         let saved = HistoryContainer.soundVerbsPlan()
         let plan = QuizPlan(quizType: saved.quizType, tenses: saved.tenses, voices: saved.voices, moods: saved.moods,
-                            forms: saved.forms, verbTypes: saved.verbTypes, length: .fixed(questions))
+                            forms: saved.forms, verbTypes: saved.verbTypes, derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(questions))
         let history = try RecordedHistory()
         let session = try history.play(.custom, plan: plan, startedAt: at,
                                        answers: [try SampleAnswers.parseAnswer(wrong: [], at: at + 10)], endedAt: nil)
@@ -265,7 +265,7 @@ struct HistorySessionModelTests {
     @Test func noWordsNowIsSaid() async throws {
         let history = try RecordedHistory()
         let plan = QuizPlan(quizType: .identify, tenses: [.madi], voices: [.malum], moods: [.raf], forms: [.i],
-                            verbTypes: [.salim], length: .fixed(5))
+                            verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(5))
         let session = try history.play(.custom, plan: plan, startedAt: at,
                                        answers: [try SampleAnswers.parseAnswer(wrong: [], at: at + 10)], endedAt: nil)
         let rig = try HistoryRig(history: history, calendar: LocalClock.calendar(LocalClock.utc), now: at,
@@ -298,7 +298,7 @@ struct HistorySessionModelTests {
     @Test func writeTheWordWaitsForTheArabicKeyboard() async throws {
         let history = try RecordedHistory()
         let plan = QuizPlan(quizType: .produce, tenses: [.mudari], voices: [.malum], moods: [.nasb], forms: [.i],
-                            verbTypes: [.salim], length: .fixed(5))
+                            verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(5))
         let session = try history.play(.custom, plan: plan, startedAt: at,
                                        answers: [try SampleAnswers.produceAnswer(isCorrect: false, at: at + 10)],
                                        endedAt: nil)

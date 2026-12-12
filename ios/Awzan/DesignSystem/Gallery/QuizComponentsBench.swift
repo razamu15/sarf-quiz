@@ -207,7 +207,7 @@ struct QuizComponentsBench: View {
             // CHOICE: the command's chart, so the dimmed quiz shows above it. The full chart's
             // peek is FullTablePeek's preview.
             FullTablePeek(
-                citation: "قَالَ يَقُولُ", chartLabel: "Form I · amr",
+                citation: "قَالَ يَقُولُ", chartLabel: "Form I · amr", note: nil,
                 layout: .command, cells: Self.amr, columnHeads: ParadigmGridSamples.columnHeads,
                 rowHeads: ParadigmGridSamples.rowHeads, labelling: ParadigmGridSamples.standardLabelling,
                 backLabel: "Back to the question"

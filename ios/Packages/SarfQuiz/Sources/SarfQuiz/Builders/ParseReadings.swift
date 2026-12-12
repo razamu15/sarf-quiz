@@ -11,6 +11,7 @@ import SarfCore
 ///     يَكْتُبَا, iʿrāb manṣūb ✓ majzūm ✓      →   they two (m) will not write · they two (m) did not write
 ///     يَنْصُرْنَ from the manṣūb chart, mabnī ✓  →   they (f, 3+) help / will help · … will not help · … did not help
 ///     تَرْمِينَ, drawn as أَنْتِ, marfūʿ ✓ mabnī ✓  →   you (f) throw / will throw · you (f, 3+) throw / will throw · … will not throw · … did not throw
+///     تَرْمِي, drawn as هِيَ, every mood ✓        →   she throws / will throw · you (m) throw / will throw · you (f) will not throw · you (f) did not throw
 ///     تَكَاتَبُوا, tense past ✓ command ✓       →   they (m, 3+) wrote to one another · write to one another! (you (m, 3+))
 ///     أُكْتِبَ, drawn as present manṣūb أَنَا      →   I will not dictate to · he was dictated to
 ///

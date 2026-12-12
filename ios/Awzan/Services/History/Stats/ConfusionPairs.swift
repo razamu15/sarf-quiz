@@ -6,7 +6,7 @@
 ///     pairCounts               doer picked {2ms} wanted {3fs} 14 · voice picked {malum} wanted {majhul} 9
 ///     unreadableQuestionCount    1
 ///
-/// Used by: StatsService.confusionPairs, StatsSnapshot.latestMistakes, the stats segment's
+/// Used by: StatsService.confusionPairs, StatsModel.Figures.mistakes, the stats segment's
 /// most common mistakes and the forms a Form weak spot is drilled beside.
 struct ConfusionPairs: Hashable, Sendable {
     let pairCounts: [ConfusionPairCount]

@@ -18,7 +18,7 @@ enum QuizCoverSamples {
     /// Used by: run below.
     static let firstOpenPlan = QuizPlan(
         quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-        forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+        forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
     /// The moment the samples' clock reads.
     ///

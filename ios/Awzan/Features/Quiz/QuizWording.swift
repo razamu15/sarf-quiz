@@ -17,7 +17,8 @@ extension WordSpec {
 }
 
 // CHOICE: the sentences and button words are one table of text, as TablesCopy is,
-// so every word the quiz prints that the glossary lacks can be read in one place.
+// so every word the quiz prints that the glossary lacks can be read in one place. The
+// Explain card's are in QuizCopy+WhyCard.swift.
 /// The Quiz screen's own sentences and button words.
 ///
 ///     count(now: 2, total: 10)                                  3 of 10
@@ -229,28 +230,6 @@ enum QuizCopy {
     static func tipLine(_ tip: Tip) -> TipLine {
         TipLine(rule: tip.english, arabicExample: tip.arabicExample?.components(separatedBy: " · "))
     }
-
-    // MARK: The Why? card
-
-    /// The button on a missed parse row that opens its Why? card.
-    ///
-    /// Used by: QuizParseAnswers; QuizCopyTests.
-    static let why = "Why?"
-
-    /// The head of the Why? card's column of what was picked.
-    ///
-    /// Used by: QuizWhySection, the welcome screen's third step; QuizCopyTests.
-    static let whyYouPicked = "You picked"
-
-    /// The head of the Why? card's column of what the row is.
-    ///
-    /// Used by: QuizWhySection, the welcome screen's third step; QuizCopyTests.
-    static let whyItIs = "It is"
-
-    /// The Why? card's one button, which closes it.
-    ///
-    /// Used by: QuizWhySection; QuizCopyTests.
-    static let gotIt = "Got it"
 
     // MARK: The Full table peek
 

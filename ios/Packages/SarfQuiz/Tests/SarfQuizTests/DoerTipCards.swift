@@ -32,7 +32,7 @@ struct DoerTipCards {
     func card(_ key: String, _ form: VerbForm, _ tense: Tense, _ mood: Mood?, _ slot: PronounSlot) throws -> Question {
         let plan = QuizPlan(
             quizType: .identify, tenses: tenses, voices: [.malum], moods: [.raf, .nasb], forms: [.i, .vi],
-            verbTypes: [.salim, .mudaaf, .naqisWaw, .naqisYa], length: .fixed(10))
+            verbTypes: [.salim, .mudaaf, .naqisWaw, .naqisYa], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
         let live: [ParseAxisRule]? = switch Relevance(of: pool, droppedForSession: [], doerQuestionStyle: doerQuestionStyle) {
         case .parseCard(let live, _): live

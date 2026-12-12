@@ -53,7 +53,7 @@ The states are **exclusive**: a search field that merely sat above the results w
 
 The right-hand verb's search in a comparison always has a cancel, so its ✕ is unchanged.
 
-**A second tap on the Tables tab** 🔒 D-88 *starts the tab over*, at the tab's own screen: the empty search over the full list, no verb to go back to, the pickers back at **māḍī · maʿrūf · marfūʿ**, no table, no open comparison, and typing ends (so a hardware keyboard's cursor goes too). Then the tab scrolls to the top, as a second tap on any tab does. A second tap over a pushed page still only pops it. The other three tabs do nothing more than before on a second tap.
+**A second tap on the Tables tab** 🔒 D-88 *starts the tab over*, at the tab's own screen: the empty search over its short list, no verb to go back to, the pickers back at **māḍī · maʿrūf · marfūʿ**, no table, no open comparison, and typing ends (so a hardware keyboard's cursor goes too). Then the tab scrolls to the top, as a second tap on any tab does. A second tap over a pushed page still only pops it. The other three tabs do nothing more than before on a second tap.
 Example: you were reading نَصَرَ in muḍāriʿ majhūl; after a second tap, the next verb you open starts in māḍī maʿrūf. *Tapping the verb's bar*, by contrast, opens an empty field with focus and leaves the pickers as they were (Q-23). The last term is **not** brought back (D-88).
 
 ### Search
@@ -63,10 +63,11 @@ Example: you were reading نَصَرَ in muḍāriʿ majhūl; after a second ta
 - Root letters match with or without spaces (`نصر`, `ن ص ر`); the gloss match runs over **every form's gloss**, case-insensitive substring — so "triumph" finds نصر through Form VIII.
 - **Each result reads as a verb, not a string:** the Form I citation (first attested form's, when there is no Form I), its gloss, **how many forms it carries**, and its type — `قَالَ يَقُولُ · “to say” · 7 forms · Hollow`. Type is the group a student knows: Sound · Doubled · Assimilated · Hollow · Defective. Row = title + chevron.
 - Tapping a result chooses the root, **selects Form I**, closes search. The table waits. **Five playable verbs have no Form I** (شرك، حمر، صلو، لبي، أدي — it is archaic or unattested): they open on their **first attested form**, and their result row shows *that* form's citation.
-- An empty query lists every verb. No match → `Nothing matches "…"`.
+- 🔒 **D-103** **An empty query shows eight common verbs** (نصر · كتب · علم · مدد · وعد · قول · بيع · رمي) under *"Search by root letters or meaning to find any of 2,544 verbs."*, with the real count. **A search shows its first 50 matches**; past that a line under them says *"Showing 50 of 812 matches. Type more to narrow it."* The comparison's search for its right-hand verb is the same.
+- No match → `Nothing matches "…"`.
 
 > ❓ **Q-12 · What Tables searches, and in what order.** ⚠️ The prototype searches the **whole** lexicon, including the 30 mahmūz/lafīf roots that are flagged off — they then open onto *"no chart"*.
-> **Spec assumes:** search covers **only playable verb types** (136 roots), the same rule as *do not advertise what v1 cannot play* (D-41); results in **Arabic alphabetical order by root** (nothing in the design says; the mock's order is arbitrary); the prototype's cap of eight results is **not** ported — it is a list.
+> **Spec assumes:** search covers **only playable verb types** (136 roots), the same rule as *do not advertise what v1 cannot play* (D-41); results in **Arabic alphabetical order by root** (nothing in the design says; the mock's order is arbitrary); the prototype's cap of eight results is **not** ported. *(Since D-103 an empty search shows eight verbs, and a typed one its first 50.)*
 
 ## 2. Form — every form the verb has, on the screen
 

@@ -76,13 +76,13 @@ struct StatsSnapshotTimingTests {
         var started = ContinuousClock.now
         let snapshot = try await StatsSnapshot.read(from: container, calendar: calendar)
         print("AWZAN_TIMING StatsSnapshot.read, cold: \(milliseconds(ContinuousClock.now - started)) ms "
-              + "(\(snapshot.verdictRows.count) rows, \(snapshot.mistakeQuestionsRead) answers decoded)")
+              + "(\(snapshot.verdictRows.count) rows, \(snapshot.latestMistakeReadings.count) answers decoded)")
         started = ContinuousClock.now
         _ = try await StatsSnapshot.read(from: container, calendar: calendar)
         print("AWZAN_TIMING StatsSnapshot.read, warm: \(milliseconds(ContinuousClock.now - started)) ms")
 
         started = ContinuousClock.now
-        let figures = StatsModel.Figures(snapshot: snapshot, weakSpotsCountFrom: nil)
+        let figures = StatsModel.Figures(snapshot: snapshot, countedFrom: nil)
         print("AWZAN_TIMING Figures from the snapshot: \(milliseconds(ContinuousClock.now - started)) ms")
 
         let rows = snapshot.verdictRows

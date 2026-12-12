@@ -63,7 +63,7 @@ struct SplitDoerRunTests {
     /// An endless run's next card, drawn after Check, asks the same way.
     @Test func anEndlessRunsNextCardAsksTheSameWay() throws {
         let plan = QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                            forms: [.i, .ii, .x], verbTypes: [.salim], length: .endless)
+                            forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .endless)
         let run = try #require(starter().start(drawingFrom: try Samples.pool(plan), as: .endless,
                                                doerQuestionStyle: .genderPersonNumber))
         try missGender(run)
@@ -75,7 +75,7 @@ struct SplitDoerRunTests {
     @Test func aReplayAndADrillOfTheMissesAskTheSameWay() throws {
         let pool = try Samples.pool(QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf], forms: [.i, .ii, .x],
-            verbTypes: [.salim], length: .fixed(2)))
+            verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(2)))
         let starter = starter()
         let run = try #require(starter.start(drawingFrom: pool, as: .custom, doerQuestionStyle: .genderPersonNumber))
         let cover = QuizCover(run: run, starter: starter, closeCover: {})

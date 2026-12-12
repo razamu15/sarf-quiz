@@ -28,7 +28,7 @@ struct TablesScreen: View {
                     WordBarSection(model: model)
                     switch model.stage {
                     case .searching(let query, _):
-                        VerbResultsSection(results: model.results, query: query, choose: model.choose)
+                        VerbResultsSection(listing: model.searchListing(matching: query), query: query, choose: model.choose)
                     case .reading:
                         FormChipsSection(model: model)
                         ChartPickersSection(model: model)

@@ -13,7 +13,7 @@ import Testing
 private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>,
                        forms: Set<VerbForm> = [.i, .ii, .x]) -> QuizPlan {
     QuizPlan(quizType: .produce, tenses: tenses, voices: voices, moods: moods, forms: forms,
-             verbTypes: [.salim], length: .fixed(10))
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 }
 
 /// Practice's first-open plan: past and present, maʿrūf, marfūʿ. Used by: the tests below.

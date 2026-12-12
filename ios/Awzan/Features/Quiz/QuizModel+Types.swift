@@ -222,12 +222,13 @@ extension QuizModel {
     }
 
     // CHOICE: the labels are the chips' own, so the card names a pick as the row did.
-    /// What one missed parse row's Why? card shows: the row's name, the chips picked and
-    /// the right ones, the two words when there is one honest word for the pick, and the
-    /// row's tip. A row with neither words nor a tip has no card.
+    /// What one missed parse row's Explain card shows: the row's name, its picks beside the
+    /// right chips or every right chip with its word, and the row's tip. A row with nothing
+    /// to show has no card.
     ///
     ///     Voice · picked maʿrūf · it is majhūl · يَكْتُبُ beside يُكْتَبُ · the prefix tip
-    ///     Iʿrāb · picked mabnī · it is marfūʿ · no words · the mabnī tip
+    ///     Iʿrāb · picked mabnī · it is marfūʿ · why mabnī makes no word beside يَكْتُبُ · the mabnī tip
+    ///     Pronoun · both are right · she, picked, هِيَ تَنْصُرُ · you (m), missed, أَنْتَ تَنْصُرُ · the tip
     ///
     /// Used by: QuizModel.rowExplanations(lexicon:conjugation:), which makes one per row;
     /// QuizWhySection, which draws it.
@@ -235,34 +236,38 @@ extension QuizModel {
         let axis: ParseAxis
         /// `Voice`.
         let rowName: String
-        /// The chips picked, in the order the row shows them.
-        let picked: [ChipLabel]
-        /// The row's right chips, in the order shown.
-        let right: [ChipLabel]
-        /// The word the one wrong pick would have made, beside the card's; nil when there
-        /// is no one such word.
-        let words: WhyCardWordPair?
+        /// The picks beside the right chips, or the list of right answers.
+        let contents: WhyCardContents
         /// The row's tip; nil when its cell names none.
         let tip: TipLine?
+        /// The chart the card's See the full table opens, the answer sheet's own; nil for a
+        /// row the table doesn't answer, which has no such button.
+        let fullTable: FullTableChart?
     }
 
     // CHOICE: the chart is named here and its words are not: they need the lexicon
     // and the conjugation service, which QuizPeekModel is handed when Full table is tapped.
-    /// The chart behind the sheet's Full table: the word's verb and chart, and the
-    /// cells to outline.
+    /// The chart behind the sheet's Full table: the word's verb and chart, the cells to
+    /// outline, and the other moods the question reads the word in.
     ///
     ///     تَنْصُرُ on a parse card   نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined she, you (m)
+    ///     هُنَّ يَنْصُرْنَ, manṣūb     نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined they (f)
     ///
-    /// Used by: AnswerSheetContent.fullTable; QuizPeekModel, which the Quiz screen
+    /// Used by: AnswerSheetContent.fullTable and RowExplanation.fullTable; QuizPeekModel, which the Quiz screen
     /// makes from it when Full table is tapped; ResultsModel.Miss.chart, which the
     /// Results screen opens the peek on from See the table; ResultsMissTests.
     struct FullTableChart: Hashable {
         /// The word the question is about: its root and form name the verb.
         let wordSpec: WordSpec
+        /// The chart shown: the one the word was drawn from, but marfūʿ for a هُنَّ or
+        /// أَنْتُنَّ present, whose word is the same in every mood.
         let shape: ChartShape
         /// Every slot the card grades right for this spelling, or the word's own slot.
         /// The peek outlines those of them whose cell in this chart spells the word.
         let outlinedSlots: Set<PronounSlot>
+        /// The moods besides the one shown whose charts may hold another right reading.
+        /// Empty for a past, a command, and a question with no parse rows.
+        let otherMoods: Set<Mood>
 
         /// The chart in words, after the citation in the peek's head:
         /// `Form I · muḍāriʿ · maʿrūf · marfūʿ`.

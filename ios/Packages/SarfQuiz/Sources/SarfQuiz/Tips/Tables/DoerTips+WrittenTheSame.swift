@@ -56,12 +56,13 @@ extension Tip {
 extension DoerTips {
     /// Several pronouns right on one spelling, some of them left out and nothing
     /// wrong picked: the cell for each verb type and each set of pronouns the
-    /// engine writes alike within one chart. A set a verb type never writes alike
+    /// engine writes alike within one tense. A set a verb type never writes alike
     /// has no cell. The two lafīf types have no engine, so no words, and no cells.
     ///
     ///     تَكْتُبُ      salim       [هِيَ, أَنْتَ]          doerSameHiyaAnta
     ///     تَرْمِينَ     naqisYa     [أَنْتِ, أَنْتُنَّ]      doerSameAntiAntunnaInYai
     ///     تَدْعُونَ     naqisWaw    [أَنْتُمْ, أَنْتُنَّ]     doerSameAntumAntunna
+    ///     تَرْمِي      naqisYa     [هِيَ, أَنْتَ, أَنْتِ]   irabMarfuAndDroppedNunAlike
     ///
     /// Used by: writtenTheSameCell(for:on:).
     static let writtenTheSame: [VerbType: [Set<PronounSlot>: TipCell]] = [
@@ -109,12 +110,16 @@ extension DoerTips {
             // Form I maʿrūf marfūʿ: تَدْعُونَ, يَدْعُونَ.
             [.p2mp, .p2fp]:        .tip(.doerSameAntumAntunna),
             [.p3mp, .p3fp]:        .tip(.doerSameHumHunna),
+            // Forms II to X: تُسَمِّي, marfūʿ, and أَنْتِ manṣūb and majzūm.
+            [.p3fs, .p2ms, .p2fs]: .tip(.irabMarfuAndDroppedNunAlike),
         ],
         .naqisYa: [
             [.p3fs, .p2ms]:        .tip(.doerSameHiyaAnta),
             [.p3fd, .p2md, .p2fd]: .tip(.doerSameHumaAntuma),
             [.p2md, .p2fd]:        .tip(.doerSameAntuma),
             [.p2fs, .p2fp]:        .tip(.doerSameAntiAntunnaInYai),
+            // تَرْمِي, marfūʿ, and أَنْتِ manṣūb and majzūm.
+            [.p3fs, .p2ms, .p2fs]: .tip(.irabMarfuAndDroppedNunAlike),
         ],
         .lafifMafruq: [:],
         .lafifMaqrun: [:],

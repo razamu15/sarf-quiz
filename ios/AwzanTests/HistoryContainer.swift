@@ -49,7 +49,7 @@ enum HistoryContainer {
     /// HistoryRoundTripTests.
     static func soundVerbsPlan() -> QuizPlan {
         QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                 forms: [.i], verbTypes: [.salim, .mudaaf], length: .fixed(5))
+                 forms: [.i], verbTypes: [.salim, .mudaaf], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(5))
     }
 
     /// A Practice setup over both voices, past and present, Forms I and X, ten
@@ -60,6 +60,6 @@ enum HistoryContainer {
     /// HistoryRecorderTests (the run it plays), HandBuiltHistory, AppModelMoreTests.
     static func practicePlan() -> QuizPlan {
         QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf],
-                 forms: [.i, .x], verbTypes: [.salim], length: .fixed(10))
+                 forms: [.i, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
     }
 }

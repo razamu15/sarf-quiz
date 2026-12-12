@@ -38,42 +38,48 @@ enum PracticeHomeBench {
     /// Used by: the chart-scope page, and ChartScope's previews.
     @MainActor static var scopeOfTheDefaultSetup: some View {
         ChartScope(
-            tense: tenseAxis(madi: true, mudari: true, amr: false, hint: nil),
-            mood: ChartScopeAxis("Iʿrāb", sentence: moodSentence, hint: nil, applies: true, chips: moodChips),
-            voice: ChartScopeAxis("Voice", sentence: voiceSentence, hint: nil, applies: true, chips: voiceChips)
+            tense: tenseAxis(madi: true, mudari: true, amr: false),
+            mood: moodAxis(applies: true),
+            voice: voiceAxis(applies: true)
         )
     }
 
-    /// The māḍī alone: no Iʿrāb row, and a line under Tense saying how to bring it.
+    /// The māḍī alone: Iʿrāb cannot apply, so its chips are disabled in place with their choices
+    /// kept, and its reason takes the sentence's place.
     ///
     /// Used by: the chart-scope page, and the previews of ChartScope and ChipGroup.
     @MainActor static var scopeOfTheMadiAlone: some View {
         ChartScope(
-            tense: tenseAxis(madi: true, mudari: false, amr: false, hint: tickMudariForIrab),
-            mood: nil,
-            voice: ChartScopeAxis("Voice", sentence: voiceSentence, hint: nil, applies: true, chips: voiceChips)
+            tense: tenseAxis(madi: true, mudari: false, amr: false),
+            mood: moodAxis(applies: false),
+            voice: voiceAxis(applies: true)
         )
     }
 
-    /// The amr alone: no Iʿrāb row, and Voice cannot apply, so its chips are disabled
-    /// in place with their choices kept, and a line says how to bring it.
+    /// The amr alone: neither Iʿrāb nor Voice can apply, so both are disabled in place with
+    /// their choices kept, and each says its reason in the sentence's place.
     ///
     /// Used by: the chart-scope page, and ChartScope's previews.
     @MainActor static var scopeOfTheAmrAlone: some View {
         ChartScope(
-            tense: tenseAxis(madi: false, mudari: false, amr: true, hint: tickMudariForIrab),
-            mood: nil,
-            voice: ChartScopeAxis("Voice", sentence: voiceSentence, hint: "Tick māḍī or muḍāriʿ to choose a voice.",
-                                  applies: false, chips: voiceChips)
+            tense: tenseAxis(madi: false, mudari: false, amr: true),
+            mood: moodAxis(applies: false),
+            voice: voiceAxis(applies: false)
         )
     }
 
-    private static let tickMudariForIrab = "Tick muḍāriʿ to choose iʿrāb."
-    private static let moodSentence = "Select which endings of the muḍāriʿ you want to include."
-    private static let voiceSentence = "Select which voices you want."
+    private static func moodAxis(applies: Bool) -> ChartScopeAxis {
+        ChartScopeAxis("Iʿrāb", sentence: "Select which endings of the muḍāriʿ you want to include.",
+                       reasonWhenOff: "Tick muḍāriʿ to choose iʿrāb.", applies: applies, chips: moodChips)
+    }
 
-    private static func tenseAxis(madi: Bool, mudari: Bool, amr: Bool, hint: String?) -> ChartScopeAxis {
-        ChartScopeAxis("Tense", sentence: "Select the tenses you want to practice.", hint: hint, applies: true, chips: [
+    private static func voiceAxis(applies: Bool) -> ChartScopeAxis {
+        ChartScopeAxis("Voice", sentence: "Select which voices you want.",
+                       reasonWhenOff: "Tick māḍī or muḍāriʿ to choose a voice.", applies: applies, chips: voiceChips)
+    }
+
+    private static func tenseAxis(madi: Bool, mudari: Bool, amr: Bool) -> ChartScopeAxis {
+        ChartScopeAxis("Tense", sentence: "Select the tenses you want to practice.", reasonWhenOff: nil, applies: true, chips: [
             ChartScopeChip(ChipLabel(english: "māḍī", arabic: "مَاضٍ"), isSelected: madi) {},
             ChartScopeChip(ChipLabel(english: "muḍāriʿ", arabic: "مُضَارِع"), isSelected: mudari) {},
             ChartScopeChip(ChipLabel(english: "amr", arabic: "أَمْر"), isSelected: amr) {},
@@ -97,8 +103,8 @@ enum PracticeHomeBench {
 
     // MARK: - Disclosure cards
 
-    /// Two cards closed, with their lines and answers, one saying a row has nothing
-    /// ticked; one unavailable, with its reason; then the verbs card open on its two chip groups.
+    /// Three cards closed, with their lines and answers, one saying a row has nothing
+    /// ticked; then the verbs card open on its two chip groups.
     ///
     /// Used by: the disclosure-card page, and DisclosureCard's previews.
     @MainActor static var disclosureCards: some View {
@@ -109,9 +115,8 @@ enum PracticeHomeBench {
             DisclosureCard("Which charts", line: "Choose which tenses, voices and iʿrāb to include.",
                            answer: [PillLabel("No tense ticked")],
                            isExpanded: false, disclosure: cardWords, toggle: {}) { EmptyView() }
-            DisclosureCard("Which charts", line: nil,
-                           answer: [PillLabel("māḍī"), PillLabel("muḍāriʿ"), PillLabel("maʿrūf"), PillLabel("marfūʿ")],
-                           availability: .unavailable(reason: "Charts do not apply to derived nouns."),
+            DisclosureCard("Which derived nouns", line: "Choose which derived nouns to include.",
+                           answer: [PillLabel("ism fāʿil"), PillLabel("ism mafʿūl"), PillLabel("maṣdar")],
                            isExpanded: false, disclosure: cardWords, toggle: {}) { EmptyView() }
             DisclosureCard("Which verbs", line: nil,
                            answer: [PillLabel("Sound", arabic: "سَالِم"), PillLabel("Forms I, II, X")],

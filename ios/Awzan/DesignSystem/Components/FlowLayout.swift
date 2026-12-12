@@ -5,7 +5,7 @@
 //
 // Used by: Tables' form chips; AxisGroup, for the chips of the parse card; ChipGroup,
 // for Practice's chips; DisclosureCard, for a card's answer; the prompt card's pills;
-// the setup-asks block's chips; the drill card's facts; the answer sheet's fact line,
+// the setup pop-up's chips; the drill card's facts; the answer sheet's fact line,
 // which runs right to left.
 
 import SwiftUI

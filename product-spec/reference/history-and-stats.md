@@ -77,7 +77,7 @@ The stats screens, the history browser and weak-spot drills all read the same st
 
 - **Overview** — three tiles: quizzes, questions, accuracy. No streak on the page.
 - **Your common mistakes** — confusion pairs (Q20) as cards: what was said against what it was, how often, a word it was made on, and its tip.
-- **Where you're weak** — a map of every kind of question by form (Q7 × Q8), tinted by accuracy, counted from the weak-spot reset; under it "Drill these now" (Q18–Q19, approximate by D-36) and Reset weak spots.
+- **Where you're weak** — a map of every kind of question by form (Q7 × Q8), tinted by accuracy, counted from the weak-spot reset; under it "Drill these now" (Q18–Q19, approximate by D-36) and **Reset mistakes and weak spots** (D-104), which the common mistakes, the map and the pronoun chart all count from.
 - **By pronoun** (was *Who the doer is*, D-92) — accuracy by pronoun (Q11), laid out as a conjugation table.
 - **A history browser** — a past session shown exactly as it was asked, and **replay this setup** (Q22–Q24). The **Show history** setting (D109) hides it.
 - **Not drawn:** the trend (Q16, Q17), the best streak (Q6), and the bars by verb type, voice, bāb and quiz type (Q9, Q10, Q12–Q15). The record still answers them.

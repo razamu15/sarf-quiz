@@ -120,7 +120,7 @@ Icons are **SF Symbols**: `xmark`, `checkmark`, `chevron.right`, `lightbulb`, `h
 
 | | |
 |---|---|
-| ⚠️ **Iʿrāb group: vanish or disable?** | `guide/04` §2 says vanish; ChartScope's README, preview and `bundle.css` say disable in place. **Q-06.** |
+| ⚠️ **Iʿrāb group: vanish or disable?** | `guide/04` §2 says vanish; ChartScope's README, preview and `bundle.css` say disable in place. Closed: in place (**D-101**). |
 | ⚠️ **Practice is neither the classic nor the wizard.** | Decision 7 says the refresh applies "to the wizard… no redesign of the wizard's steps" — the mock is one screen. **Resolved: the single screen is what iOS builds (D-69)**; decision 7's wording should be amended when the design is regenerated. |
 | ⚠️ **`maʿrūf مَعْلُوم`** | Prints a transliteration that does not match the word beside it (screenshot 08). **Q-14.** |
 | ⚠️ **Screenshots show the bidi bug** the guide fixes (03, 06, 07, 08). | Text wins. |

@@ -170,4 +170,18 @@ struct HistoryQuestionModelTests {
         let peek = try HistoryRig.fullTables().peek(chart)
         #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["هُوَ"])
     }
+
+    /// A saved majzūm أَنْتُنَّ opens the marfūʿ chart with its note, as the quiz did.
+    @Test func fullTableOfAMabniPresentIsMarfuWithItsNote() throws {
+        let card = try FullTableCards.card("نصر", .i, .jazm, .p2fp, irab: [.mabni], doer: [.p2fp])
+        let answer = ResultsAnswers.parse(card, wrong: [.doer])
+        guard case .drawable(let chart) = try model(of: answer).fullTable else {
+            Issue.record("تَنْصُرْنَ sits in a chart this version draws")
+            return
+        }
+        let peek = try HistoryRig.fullTables().peek(chart)
+        #expect(peek.chartLabel == "Form I · muḍāriʿ · maʿrūf · marfūʿ")
+        #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["أَنْتُنَّ"])
+        #expect(peek.note == .mabniPresent(slot: .p2fp, word: "تَنْصُرْنَ"))
+    }
 }

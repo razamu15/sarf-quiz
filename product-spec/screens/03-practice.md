@@ -1,7 +1,7 @@
 # Practice
 
 > **Job:** describe a **pool of words**, see — before you tap Start — exactly what that pool will ask and how much of it there is, choose a length, go.
-> **Tab:** Practice · **Design:** `guide/04-practice.md`, components *PracticeScreen · ChartScope · Chip*. **The design's pinned setup bar is replaced** by a floating Start row and a "This setup asks" block (D101, D102).
+> **Tab:** Practice · **Design:** `guide/04-practice.md`, components *PracticeScreen · ChartScope · Chip*. **The design's pinned setup bar is replaced** by a floating Start row (ledger D101). What a setup asks is a pop-up behind a ? button (D-102).
 > **Rules for what gets asked:** [`reference/questions.md`](../reference/questions.md) § Relevance. **Content available:** [`reference/content.md`](../reference/content.md).
 
 <table>
@@ -29,10 +29,10 @@ one-line helper, and **a closed card hides its helper while another card is open
 | 2 | **What kind of question** *(card)* | four **cards**, two by two, single-select | Arabic term beside the English, one-line explanation each (D-35). Opens with *"Choose one kind of question for the quiz."* |
 | 3 | **Verb type** *(in the Which verbs card)* | chips, multi-select | Sound · Doubled · Assimilated · Hollow · Defective, each with its Arabic. 🔒 **D104** No sentence about hamzated and lafīf verbs. |
 | 4 | **Form** *(same card)* | chips, multi-select | Numeral + **wazn** (`II فَعَّلَ`). **Same label, control and chips as the Tables screen's, without IX**, which has no charts to drill (owner, 2026-11-10), **and with Form I as `I مُجَرَّد`**, because Practice spans every bāb where Tables shows one root's (owner, 2026-11-11) — the second place a student picks a form. |
-| 5 | **Tense** *(in the Which charts card)* | chips, multi-select | māḍī · muḍāriʿ · amr, each with its Arabic. **With Derived nouns picked the whole card stays in place, greyed out** (owner, user testing 2026-12): muted, dashed edge, no chevron, it does not open, its answer pills stay (faint), and *"Charts do not apply to derived nouns."* sits where its line does, whether or not another card is open. VoiceOver says it is dimmed. The choices are kept and are back on any other kind. |
+| 5 | **Tense** *(in the Which charts card)* | chips, multi-select | māḍī · muḍāriʿ · amr, each with its Arabic. 🔒 **D-100** **With Derived nouns picked the card reads *Which derived nouns*** and holds one chip group instead: ism fāʿil · ism mafʿūl · maṣdar, all ticked on first open. The choices are kept and are back on any other kind. |
 | 6 | **Iʿrāb** *of the muḍāriʿ* | chips, multi-select | Directly under Tense. marfūʿ · manṣūb · majzūm. |
 | 7 | **Voice** | chips, multi-select | maʿrūf · majhūl. |
-| 8 | **This setup asks** *(only with the setting on)* | a dashed block below the cards | 🔒 **D102** The count, the kinds asked, the kinds not asked. See below. |
+| 8 | **The ? button** *(while its setting is on, the default)* | a question mark at the end of the title row | 🔒 **D-102** Opens the *This setup asks* pop-up. See below. |
 | 9 | **Length and Start** *(floating)* | a length capsule and a Start capsule | 🔒 **D101** Above the tab bar; the page scrolls under them. See below. |
 
 🔒 **D103** **Every sub-heading in an open card** (Verb type, Form, Tense, Iʿrāb, Voice) is 17pt semibold ink with one sentence
@@ -71,25 +71,23 @@ ground colour: the **length** (`5 | 15 | ∞`) and a gold **Start**. The page sc
 - **A setup that cannot start** says why on a line just above the row (*"Nothing — widen the selection"*, or *"No question
   could be drawn — widen the selection"* after a Start that drew nothing). Start is **disabled but keeps its shape**.
 
-## This setup asks — below the cards, only when asked for
+## This setup asks — a pop-up behind the ? button
 
-🔒 **D102** With More's **Show what a setup asks** on (off by default), a block in a dashed outline follows the last
-card. With it off **no count shows anywhere on Practice**; you accepted that.
+🔒 **D-102** With More's **Show what a setup asks** on (the default), a **?** button sits at the end of Practice's title row
+and opens a short bottom sheet. With it off there is no button. **No count shows anywhere on Practice.**
 
 ```
-This setup asks                          ≈ 1,400 words
+This setup asks                                  Done
 ASKED       ✓ Form   ✓ Tense   ✓ Pronoun
 NOT ASKED   Iʿrāb · muḍāriʿ always marfūʿ   Voice · always maʿrūf
 ```
 
-- **The header holds the count.** For `identify` the unit is a **word** (one word is one parse card — D-72); the other
-  three types still count questions.
 - **Asked:** every **live** kind, ticked, by the glossary's label.
 - **Not asked:** every **retired** kind with **the value it always takes** in this pool, read off the pool itself
   (`CountedSetup.notAskedKinds` in SarfQuiz). A kind with no value at all (the iʿrāb of a māḍī-only pool) shows its
   rule's reason instead. No Not asked row when every kind is asked.
-- **Everything in it is live.** Every tap above moves the count, the ticks and the values together.
-- **Nothing in scope:** the header alone, *Nothing in scope*.
+- It shows the draft as it is when opened. The button is off until the first count lands.
+- **A setup that gives no question:** *Nothing — widen the selection*, and no rows.
 - **No delta line** ("↓ from 10,192 — no longer asking Voice"), as before (D-38).
 
 **For `identify` the count is `≈ real cells in the pool`** — one parse card per cell (D-16, D-72). It is no longer multiplied by
@@ -127,9 +125,8 @@ The corpus grows; regenerate rather than trust these — the recipe is the scrip
 🎨 **D-39** Tense, voice and iʿrāb are the axes of **the nine charts that exist** (`CHART_SHAPES`). An earlier draft was a two-axis grid; it was the wrong trade — *a grid has to be read as a grid before you can change one thing, and changing one thing is what people come to this screen to do.* So: **three labelled groups of chips and one line counting the charts they add up to.**
 
 - **A single chart is not selectable.** A plan is tense × voice × iʿrāb; "māḍī majhūl plus muḍāriʿ maʿrūf" cannot be expressed and nothing here suggests it can. If per-chart selection is ever wanted, that is a plan-model change (a set of shapes instead of three arrays) — its own decision.
-- **Iʿrāb belongs to the muḍāriʿ** (D-32). Its group sits under Tense, is labelled *"of the muḍāriʿ"*, and **without the muḍāriʿ becomes *"needs the muḍāriʿ"***. The mood selection is **kept**, so putting the muḍāriʿ back restores it.
-  > ❓ **Q-06 · Disabled in place, or vanishing?** The design contradicts itself. `guide/04-practice.md` §2 says the group **vanishes** ("appearing and vanishing … is what makes the relationship readable"); the *ChartScope* README, its preview and `bundle.css` all say it **disables in place** ("a control that comes and goes moves everything below it"). Both files were regenerated in the same run.
-  > **Spec assumes: disabled in place**, label reading *needs the muḍāriʿ* — three of four artifacts, including the reference implementation, and no layout shift under a tap target. Either way `guide/04` §2 needs correcting.
+- **Iʿrāb belongs to the muḍāriʿ** (D-32). Its group sits under Tense, is labelled *"of the muḍāriʿ"*, and **without the muḍāriʿ its chips are off in place (D-101)**. The mood selection is **kept**, so putting the muḍāriʿ back restores it.
+  > 🔒 **D-101** closes Q-06: **disabled in place**. The row's sentence becomes *Tick muḍāriʿ to choose iʿrāb.*, in the same slot, so nothing below it moves. Voice does the same for the amr alone.
 - **The amr's exception is stated** (D-39). The amr is one chart whatever the voice says. With **only the amr in scope the voice chips disable** and a hint says *"The amr has neither voice nor iʿrāb — it is one chart on its own."*
 - **The count** — `N of 9 charts in scope` — is the read-out the grid's cells were.
 - 🔒 **D-31** Practice describes a **pool of words, not a set of questions**: the same axes serve all four quiz types, choosing *which chart a word is drawn from* whether you will be asked to read it or write it.
@@ -148,7 +145,7 @@ The corpus grows; regenerate rather than trust these — the recipe is the scrip
 > ❓ **Q-13 · Three small Practice gaps.** (a) **Empty selection.** The prototype's pool treats an empty **Form** or **Verb type** row as *"all"* but an empty **Tense** or **Voice** row as *"none"* — an unstated default masking absence, which your rules forbid.
 > (b) **Which forms are offered** — the mock shows I–IV and X. (c) **Derived nouns** have no chart, so tense/voice/iʿrāb mean nothing for them.
 > **Spec assumes:** (a) **an empty axis admits nothing** — count 0, *"Nothing — widen the selection"*, Start disabled, consistently for every axis; (b) the row offers **every form the engine conjugates: I–VIII and X** (IX is recognition-only, no charts); no per-verb-type disabling — the live count is what tells you a combination is thin;
-> (c) choosing *Derived nouns* **greys out the whole Which charts card in place** (Tense · Iʿrāb · Voice), as above; both prototype layouts hid it, and the owner asked for it to stay, disabled.
+> (c) choosing *Derived nouns* turns the third card into *Which derived nouns* (D-100); the chart choices are kept for the other kinds.
 
 ## Defaults on first open
 
@@ -183,16 +180,17 @@ The old `alert("No questions possible")` is **unreachable by design**: Start is 
 ## Acceptance
 
 - [ ] The length and Start float above the tab bar at every scroll position, and the page's end scrolls clear of them; Start is the only primary button and carries no count.
-- [ ] With the setting on, tapping any chip updates the block's count, ticks and values **without blocking scrolling** (the pool walk conjugates every candidate cell — run it off the main actor).
-- [ ] With the setting off, no count shows anywhere on Practice.
+- [ ] Tapping any chip updates what the pop-up will list **without blocking scrolling** (the pool walk conjugates every candidate cell — run it off the main actor).
+- [ ] No count shows anywhere on Practice; with the setting off there is no ? button.
 - [ ] Each kind not asked shows the value it always takes (`Voice · always maʿrūf`), or its rule's reason when it has none.
 - [ ] Dropping the muḍāriʿ leaves the iʿrāb selection intact; adding it back restores it.
 - [ ] amr-only disables both voice chips and states why; the chart count reads `1 of 9`.
 - [ ] An empty pool → "Nothing — widen the selection" above the row, Start disabled at unchanged size.
 - [ ] The `identify` count reads **words**, and equals the pool's real cells — not cells × axes.
 - [ ] **Form** appears in the ticked list whenever more than one form is selected, and retires with *only one form selected*.
-- [ ] No **Bāb** row appears in the block, asked or not.
-- [ ] Choosing *Derived nouns* greys out the Which charts card in place (no jump, it does not open, it says why); choosing another type enables it again with its selection.
+- [ ] No **Bāb** row appears in the pop-up, asked or not.
+- [ ] Choosing *Derived nouns* turns the third card into the three kinds; choosing another type brings the charts back with their selection.
+- [ ] Ticking or unticking the muḍāriʿ moves nothing on the page.
 - [ ] The stored plan holds engine types (`ajwaf_waw`), never group names.
 - [ ] No mahmūz / lafīf chip and no sentence about them.
 - [ ] Grep proves `draft.plan()` is the only call site that builds a plan on the start path.

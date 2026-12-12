@@ -1,11 +1,11 @@
-// The small Why? button in a missed parse row's head, beside its ✕.
+// The small Explain button in a missed parse row's head, beside its ✕.
 
 import SwiftUI
 
 /// A small capsule with a lightbulb and the word, outlined and lettered in
-/// `selectLine`, that opens the row's Why? card.
+/// `selectLine`, that opens the row's Explain card.
 ///
-///     Voice                                  (💡 Why?) ✕
+///     Voice                                  (💡 Explain) ✕
 ///
 /// CHOICE: 28pt high, as the design draws it, so the row's head keeps its height; its
 /// tap area reaches 8pt past it on every side.

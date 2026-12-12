@@ -5,7 +5,7 @@ import SarfCore
 
 /// The axes of a plan whose choices can go missing.
 public enum PlanAxis: Hashable, Sendable {
-    case tense, voice, mood, form, verbType
+    case tense, voice, mood, form, verbType, derivedNounType
 }
 
 /// One choice from a saved plan that was left out when it came back.
@@ -35,7 +35,7 @@ public enum PlanRestoreError: Error, Equatable, Sendable {
 extension QuizPlan {
     /// A saved plan, checked against what the app offers today.
     ///
-    /// A tense, voice, mood, form or verb type that no longer exists is left out and
+    /// A tense, voice, mood, form, verb type or derived noun type that no longer exists is left out and
     /// listed in `dropped`, so a smaller quiz is never run without saying so. So is
     /// a verb type missing from `playableTypes`.
     ///
@@ -59,6 +59,8 @@ extension QuizPlan {
             moods: keep(.mood, stored.moods, dropping: &dropped),
             forms: keep(.form, stored.forms, dropping: &dropped),
             verbTypes: keep(.verbType, stored.verbTypes, offered: playableTypes, dropping: &dropped),
+            derivedNounTypes: keep(.derivedNounType, stored.derivedNounTypes ?? Self.everyDerivedNounTypeName,
+                                   dropping: &dropped),
             length: stored.length)
         return RestoredPlan(plan: plan, dropped: dropped)
     }
@@ -72,8 +74,14 @@ extension QuizPlan {
         let moods: [String]
         let forms: [String]
         let verbTypes: [String]
+        /// Missing from a plan saved before the kinds could be chosen.
+        let derivedNounTypes: [String]?
         let length: Length
     }
+
+    // A plan saved before the kinds could be chosen drew every kind, so a missing
+    // list is the three kinds, written out.
+    private static let everyDerivedNounTypeName = ["ismFail", "ismMaful", "masdar"]
 
     /// The saved names that are still offered, as values. The rest go in `dropped`.
     private static func keep<Value>(

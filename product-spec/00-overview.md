@@ -178,6 +178,7 @@ prototype first, per D-07 — that is the implementation plan's call).
 |---|---|
 | Appends feedback below the options; the word scrolls away | Docks as a bottom inset (D-64) |
 | Doer and voice are checklists only when the draw has >1 answer (the doer ask *always* says "Select all that apply") | Always checklists (D-60, D-70); and **every ambiguous axis** is, by D-74 |
+| Looks for a word's other pronouns only in the iʿrāb's chart it was drawn from | Looks in every iʿrāb in the quiz (D-106) |
 | `identify` asks one property at a time, drawing a fresh word for each | **One parse card per word** — form, tense, iʿrāb, voice, doer at once (D-72) |
 | The bāb question, on a `citation` prompt | **Dropped** (D-76); the bāb lives in the sheet's explanation |
 | A drill is a bundle: one word carrying its first three live kinds, "Word 2 of 5" | Five words, five questions; no tag (D-80) |

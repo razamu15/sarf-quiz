@@ -48,10 +48,10 @@ enum StatsWording {
     static let weakSpotsHeading = "Where you're weak"
     static let mapHeadingDetail = "% right, by form"
     static let drillTheseNow = "Drill these now"
-    static let resetWeakSpots = "Reset weak spots"
-    static let resetQuestion = "Reset weak spots?"
-    static let resetExplanation = "No questions are deleted and no other number changes. "
-        + "Weak spots will count only the answers you give from now on."
+    static let resetMistakesAndWeakSpots = "Reset mistakes and weak spots"
+    static let resetQuestion = "Reset mistakes and weak spots?"
+    static let resetExplanation = "No questions are deleted, and your totals stay. "
+        + "Common mistakes, weak spots and pronouns will count only the answers you give from now on."
     static let resetConfirm = "Reset"
     static let resetCancel = "Cancel"
 
@@ -155,9 +155,9 @@ enum StatsWording {
         return "\(slot.term.english): \(NumberWording.percent(accuracy)), \(rightOutOf(accuracy))"
     }
 
-    /// The line saying weak spots count from a reset: `Counting answers since 3 Nov at 21:40.`
+    /// The line saying the figures count from a reset: `Counting answers since 3 Nov at 21:40.`
     ///
-    /// Used by: Figures.weakSpotsCountingLine.
+    /// Used by: Figures.countingLine.
     static func countingSince(_ date: Date, calendar: Calendar) -> String {
         let style = Date.FormatStyle(locale: dateLocale, calendar: calendar, timeZone: calendar.timeZone)
             .day().month(.abbreviated).hour().minute()
@@ -188,6 +188,8 @@ enum StatsWording {
 
     static let mistakesHeading = "Your common mistakes"
     static let noMistakes = "No mistakes on record yet."
+    /// Under the mistakes after a reset, while no answer since has a mistake.
+    static let noMistakesSinceReset = "No mistakes since the reset."
 
     /// How often a mistake was made: `9×`.
     ///

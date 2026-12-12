@@ -19,7 +19,7 @@ enum ResultsRuns {
     /// Used by: ResultsModelTests.
     static func parsePlan(_ length: QuizPlan.Length) -> QuizPlan {
         QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf],
-                 forms: [.i, .x], verbTypes: [.salim], length: length)
+                 forms: [.i, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
     }
 
     /// Write the word in Form I, past and present active, marfūʿ and manṣūb.
@@ -27,7 +27,7 @@ enum ResultsRuns {
     /// Used by: ResultsModelTests.
     static func writePlan(_ length: QuizPlan.Length) -> QuizPlan {
         QuizPlan(quizType: .produce, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf, .nasb],
-                 forms: [.i], verbTypes: [.salim], length: length)
+                 forms: [.i], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
     }
 
     /// Match the meaning in Form I, past and present active, in all three moods.
@@ -35,7 +35,7 @@ enum ResultsRuns {
     /// Used by: ResultsModelTests.
     static func meaningPlan(_ length: QuizPlan.Length) -> QuizPlan {
         QuizPlan(quizType: .fromMeaning, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf, .nasb, .jazm],
-                 forms: [.i], verbTypes: [.salim], length: length)
+                 forms: [.i], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
     }
 
     /// A run drawn from `plan`'s pool with a seeded source, telling a recorder

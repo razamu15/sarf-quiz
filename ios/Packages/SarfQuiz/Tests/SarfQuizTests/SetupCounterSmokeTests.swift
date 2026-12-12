@@ -23,7 +23,7 @@ struct SetupCounterSmokeTests {
                          moods: Set<Mood> = [.raf], forms: Set<VerbForm> = [.i], verbTypes: Set<VerbType>)
         -> CountedSetup {
         counter.count(QuizPlan(quizType: quizType, tenses: tenses, voices: voices, moods: moods, forms: forms,
-                               verbTypes: verbTypes, length: .fixed(10)))
+                               verbTypes: verbTypes, derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)))
     }
 
     /// The number a count carries, whatever its unit. Used by: the tests below.

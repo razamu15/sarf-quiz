@@ -15,10 +15,10 @@ struct NotAskedKindTests {
     /// moods and quiz type given.
     private func counted(_ tenses: Set<Tense>, moods: Set<Mood> = [.raf], forms: Set<VerbForm> = [.i, .ii, .x],
                          quizType: QuizType = .identify,
-                         doerQuestionStyle: DoerQuestionStyle = .pronoun) -> CountedSetup {
+                         doerQuestionChoice: DoerQuestionChoice = .pronoun) -> CountedSetup {
         counter.count(QuizPlan(quizType: quizType, tenses: tenses, voices: [.malum], moods: moods, forms: forms,
-                               verbTypes: [.salim], length: .fixed(10)),
-                      doerQuestionStyle: doerQuestionStyle)
+                               verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
+                      doerQuestionChoice: doerQuestionChoice)
     }
 
     /// Each not-asked kind's category and answer, in order.
@@ -70,7 +70,7 @@ struct NotAskedKindTests {
     /// The amr alone, the doer asked by gender, person and number: Person is always
     /// the second.
     @Test func theAmrAloneIsAlwaysTheSecondPerson() {
-        let answers = answers(counted([.amr], doerQuestionStyle: .genderPersonNumber))
+        let answers = answers(counted([.amr], doerQuestionChoice: .genderPersonNumber))
         #expect(answers.map(\.0) == [.tense, .mood, .voice, .person])
         #expect(answers.map(\.1) == [
             .always(.tense(.amr), holdsFor: .everyWord),
@@ -98,24 +98,21 @@ struct NotAskedKindTests {
         #expect(answers.map(\.1) == [.always(.derivedNounForm(.i), holdsFor: .everyWord)])
     }
 
-    /// Derived nouns of one kind: both kind questions are retired, always that kind.
+    /// Derived nouns of one kind: which kind it is is retired, always that kind; picking the derivative stays live.
     @Test func derivedNounsOfOneKindAreAlwaysThatKind() throws {
         let plan = QuizPlan(quizType: .derived, tenses: [.madi], voices: [.malum], moods: [.raf],
-                            forms: [.i, .ii], verbTypes: [.salim], length: .fixed(10))
+                            forms: [.i, .ii], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let pool = WordPool(
             plan: plan,
             candidates: try LexiconService.load().candidates(types: plan.verbTypes, forms: plan.forms),
             contents: .derivedNouns(DerivedNounSummary(count: 20, derivedNounTypes: [.masdar], forms: [.i, .ii])),
             conjugation: try ConjugationService.load())
         let counted = CountedSetup(
-            pool: pool, doerQuestionStyle: .pronoun,
+            pool: pool, doerQuestionChoice: .pronoun, doerQuestionStyle: .pronoun,
             relevance: Relevance(of: pool, droppedForSession: [], doerQuestionStyle: .pronoun),
             questionCount: .questions(20))
-        #expect(answers(counted).map(\.0) == [.derivedPick, .derivedKind])
-        #expect(answers(counted).map(\.1) == [
-            .always(.derivedNounType(.masdar), holdsFor: .everyWord),
-            .always(.derivedNounType(.masdar), holdsFor: .everyWord),
-        ])
+        #expect(answers(counted).map(\.0) == [.derivedKind])
+        #expect(answers(counted).map(\.1) == [.always(.derivedNounType(.masdar), holdsFor: .everyWord)])
     }
 
     /// No tense ticked: every row is retired, and none has a word to answer it.

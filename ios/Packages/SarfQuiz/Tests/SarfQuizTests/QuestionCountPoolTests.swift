@@ -12,7 +12,7 @@ import Testing
 private func soundVerbsPlan(_ quizType: QuizType, voices: Set<Voice> = [.malum], forms: Set<VerbForm> = [.i, .ii, .x])
     -> QuizPlan {
     QuizPlan(quizType: quizType, tenses: [.madi, .mudari], voices: voices, moods: [.raf], forms: forms,
-             verbTypes: [.salim], length: .fixed(10))
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 }
 
 /// The pool the walk makes for `plan`. Used by: the tests below.
@@ -59,10 +59,14 @@ struct QuestionCountPoolTests {
         let cellsAllAlike = PoolContents.chartCells(ChartCellSummary(
             count: 5, forms: [.i], tenses: [.mudari], moods: [.raf], voices: [.malum], pronounSlots: [.p3ms]))
         #expect(QuestionCount(of: try handMadePool(.identify, holding: cellsAllAlike)) == .words(0))
+    }
 
+    /// Nouns of one kind in one form are still asked one way: picking the ism fāʿil
+    /// out of other words.
+    @Test func nounsOfOneKindAndFormCountOnce() throws {
         let nounsAllAlike = PoolContents.derivedNouns(DerivedNounSummary(
             count: 3, derivedNounTypes: [.ismFail], forms: [.i]))
-        #expect(QuestionCount(of: try handMadePool(.derived, holding: nounsAllAlike)) == .questions(0))
+        #expect(QuestionCount(of: try handMadePool(.derived, holding: nounsAllAlike)) == .questions(3))
     }
 
     /// A plan with no words counts zero, in its own unit. Form IX conjugates
@@ -70,7 +74,7 @@ struct QuestionCountPoolTests {
     @Test func aPoolWithNoWordsCountsZeroInItsUnit() throws {
         let formIX = { (quizType: QuizType) in
             QuizPlan(quizType: quizType, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf], forms: [.ix],
-                     verbTypes: [.salim], length: .fixed(10))
+                     verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         }
         #expect(QuestionCount(of: try walkedPool(formIX(.identify))) == .words(0))
         #expect(QuestionCount(of: try walkedPool(formIX(.produce))) == .questions(0))

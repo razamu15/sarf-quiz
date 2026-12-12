@@ -16,7 +16,7 @@ enum GenderTipReport {
     static let tips: [Tip] = [.doerTwoTenses, .genderMasculineInMadi, .genderFeminineInMadi, .genderAntumaIsBoth,
         .genderFirstPersonIsBoth, .genderHiyaAntaIsBoth,
         .genderHumaAntumaIsBoth, .genderPrefixYaIsMasculine, .genderAntumIsMasculine, .genderFeminineInMudari,
-        .doerSameHumHunna, .doerSameAntumAntunna, .genderMasculineInAmr, .genderFeminineInAmr]
+        .doerSameHumHunna, .doerSameAntumAntunna, .irabMarfuAndDroppedNunAlike, .genderMasculineInAmr, .genderFeminineInAmr]
 
     /// The whole report.
     ///

@@ -48,7 +48,7 @@ struct DrillPresetPlanSmokeTests {
     private func mazeedPresetPlan(_ form: VerbForm) -> QuizPlan {
         let mazeed = DrillPreset.mazeed.plan(playableTypes: playable)
         return QuizPlan(quizType: mazeed.quizType, tenses: mazeed.tenses, voices: mazeed.voices, moods: mazeed.moods,
-                        forms: [form], verbTypes: mazeed.verbTypes, length: mazeed.length)
+                        forms: [form], verbTypes: mazeed.verbTypes, derivedNounTypes: Set(DerivedNounType.allCases), length: mazeed.length)
     }
 
     /// The JS's `mazeedPresetAvailable(formId)`: the form conjugates and some root has it.

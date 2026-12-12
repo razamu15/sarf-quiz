@@ -17,8 +17,11 @@
 public struct CountedSetup: Sendable {
     /// The words the plan admits, found in one walk.
     public let pool: WordPool
-    /// How the card this count read asks the doer: one pronoun row, or Gender,
-    /// Person and Number.
+    /// What the student had chosen when this count was made. The Practice model
+    /// compares it with the choice now to tell whether the count is current.
+    public let doerQuestionChoice: DoerQuestionChoice
+    /// How the card this count read asks the doer, as the choice resolved for this
+    /// pool: one pronoun row, or Gender, Person and Number.
     public let doerQuestionStyle: DoerQuestionStyle
     /// What the pool is worth asking, with nothing dropped, for a card that asks
     /// the doer as `doerQuestionStyle` says.
@@ -28,8 +31,10 @@ public struct CountedSetup: Sendable {
 
     // CHOICE: internal. The counter makes a count from the pool it walked; tests
     // make one by hand.
-    init(pool: WordPool, doerQuestionStyle: DoerQuestionStyle, relevance: Relevance, questionCount: QuestionCount) {
+    init(pool: WordPool, doerQuestionChoice: DoerQuestionChoice, doerQuestionStyle: DoerQuestionStyle,
+         relevance: Relevance, questionCount: QuestionCount) {
         self.pool = pool
+        self.doerQuestionChoice = doerQuestionChoice
         self.doerQuestionStyle = doerQuestionStyle
         self.relevance = relevance
         self.questionCount = questionCount

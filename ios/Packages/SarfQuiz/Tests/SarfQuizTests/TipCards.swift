@@ -18,7 +18,7 @@ struct TipCards {
     /// the tests ask. Naṣb is in so أُكْتِبَ is also لَنْ أُكْتِبَ.
     private let plan = QuizPlan(
         quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb],
-        forms: [.i, .iv, .viii], verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa, .naqisWaw], length: .fixed(10))
+        forms: [.i, .iv, .viii], verbTypes: [.salim, .mudaaf, .ajwafWaw, .ajwafYa, .naqisWaw], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
     init() throws {
         lexicon = try LexiconService.load()

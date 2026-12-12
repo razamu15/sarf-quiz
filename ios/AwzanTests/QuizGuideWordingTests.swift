@@ -40,12 +40,12 @@ struct QuizGuideWordingTests {
         #expect(steps[2].callout(at: .checkedRight)?.line == "Tap Full table to see the word in its chart.")
         #expect(steps[2].callout(at: .checkedMissed)?.title == "The card counts your mistakes")
         #expect(steps[2].callout(at: .checkedMissed)?.line == "Each missed row has a tip inside.")
-        #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.title == "Tap Why? to see the mistake")
+        #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.title == "Tap Explain to see the mistake")
         #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.line == "It puts what you picked beside what it is.")
         expectSwipeTheCardUp(steps[3])
     }
 
-    /// A written word never has Why? buttons, so a miss gets the sheet either way.
+    /// A written word never has Explain buttons, so a miss gets the sheet either way.
     @Test func writeTheWord() throws {
         #expect(targets(of: .produce) == [
             [.promptCard, nil, nil, nil],

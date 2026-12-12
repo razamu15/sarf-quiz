@@ -72,13 +72,13 @@ extension TablesModel {
 
     // MARK: The right verb's search
 
-    /// The verbs the right verb's search lists, as the Tables search lists them.
-    /// Empty unless that search is open.
+    /// The list the right verb's search shows, made as the Tables search makes it.
+    /// Nil unless that search is open.
     ///
     /// Used by: the comparison's editor.
-    var rightVerbResults: [SearchResult] {
-        guard let query = comparison?.rightVerbQuery else { return [] }
-        return results(matching: query)
+    var rightVerbListing: TablesSearchListing? {
+        guard let query = comparison?.rightVerbQuery else { return nil }
+        return searchListing(matching: query)
     }
 
     /// Puts a verb from the search on the right. Its form stays as the editor

@@ -30,8 +30,9 @@ struct DerivedQuestionSamples {
     /// Used by: widestPool; DerivedQuestionFromSomeVerbTests and
     /// DerivedQuestionSmokeTests, for every pool they ask about; the pick, kind
     /// and form tests' entry tests.
-    func pool(verbTypes: Set<VerbType>, forms: Set<VerbForm>) -> WordPool {
-        pool(of: lexicon, verbTypes: verbTypes, forms: forms)
+    func pool(verbTypes: Set<VerbType>, forms: Set<VerbForm>,
+              derivedNounTypes: Set<DerivedNounType> = Set(DerivedNounType.allCases)) -> WordPool {
+        pool(of: lexicon, verbTypes: verbTypes, forms: forms, derivedNounTypes: derivedNounTypes)
     }
 
     /// A derived-noun pool of these verb types and forms, from this lexicon: the
@@ -41,10 +42,19 @@ struct DerivedQuestionSamples {
     /// Used by: pool(verbTypes:forms:); DerivedPickQuestionTests,
     /// DerivedKindQuestionTests, DerivedFormQuestionTests and
     /// DerivedQuestionPartsTests, for a verb no bundled root is.
-    func pool(of lexicon: LexiconService, verbTypes: Set<VerbType>, forms: Set<VerbForm>) -> WordPool {
+    func pool(of lexicon: LexiconService, verbTypes: Set<VerbType>, forms: Set<VerbForm>,
+              derivedNounTypes: Set<DerivedNounType> = Set(DerivedNounType.allCases)) -> WordPool {
         WordPool(plan: QuizPlan(quizType: .derived, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                                forms: forms, verbTypes: verbTypes, length: .fixed(10)),
+                                forms: forms, verbTypes: verbTypes, derivedNounTypes: derivedNounTypes,
+                                length: .fixed(10)),
                  lexicon: lexicon, conjugation: conjugation)
+    }
+
+    /// Every verb type in every form, with only these kinds of noun ticked.
+    ///
+    /// Used by: DerivedNounTypesTests.
+    func widestPool(derivedNounTypes: Set<DerivedNounType>) -> WordPool {
+        pool(verbTypes: Set(VerbType.allCases), forms: Set(VerbForm.allCases), derivedNounTypes: derivedNounTypes)
     }
 
     /// Every verb type in every form: the widest pool the derived quiz can make.

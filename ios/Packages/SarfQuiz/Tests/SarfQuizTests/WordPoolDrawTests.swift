@@ -9,7 +9,7 @@ import Testing
 /// Used by: the tests below.
 private func soundPlan(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>) -> QuizPlan {
     QuizPlan(quizType: .identify, tenses: tenses, voices: voices, moods: moods, forms: [.i, .ii, .x],
-             verbTypes: [.salim], length: .fixed(10))
+             verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 }
 
 /// Practice's first-open plan: past and present active marfūʿ. Used by: the tests below.
@@ -146,7 +146,7 @@ struct WordPoolDrawTests {
     @Test func anEmptyPoolGivesNoWord() {
         var random = SeededRandomSource(seed: 5)
         let noVerbs = QuizPlan(quizType: .identify, tenses: [.madi], voices: [.malum], moods: [.raf],
-                               forms: [], verbTypes: [.salim], length: .fixed(10))
+                               forms: [], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let noCharts = soundPlan(tenses: [], voices: [.malum], moods: [.raf])
         #expect(pool(noVerbs).draw(meeting: [], using: &random) == nil)
         #expect(pool(noCharts).draw(meeting: [], using: &random) == nil)

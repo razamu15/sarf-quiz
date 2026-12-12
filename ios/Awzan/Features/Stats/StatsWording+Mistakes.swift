@@ -35,11 +35,19 @@ extension StatsModel.Figures {
         }
     }
 
-    /// Nothing on record yet; nil when there is a mistake to show.
+    /// Nothing on record yet, or none since the reset; nil when there is a mistake to show.
     ///
     /// Used by: the mistakes section.
     var mistakesEmptyLine: String? {
-        mistakes.pairCounts.isEmpty ? StatsWording.noMistakes : nil
+        guard mistakes.pairCounts.isEmpty else { return nil }
+        return countedFrom == nil ? StatsWording.noMistakes : StatsWording.noMistakesSinceReset
+    }
+
+    /// Whether Reset has anything to clear: a weak spot or a common mistake.
+    ///
+    /// Used by: the weak spots section's reset button.
+    var offersReset: Bool {
+        !weakSpots.rows.isEmpty || !mistakes.pairCounts.isEmpty
     }
 
     /// How many questions with a mistake this version couldn't read; nil when it read them all.

@@ -71,6 +71,17 @@ struct DoerTipsTests {
         #expect(try cards.tip(card, .doer, picking: [try cards.wrongKey(of: card, .doer)]) == .doerSameAntiAntunnaInYai)
     }
 
+    /// تَرْمِي is marfūʿ هِيَ and أَنْتَ, and manṣūb أَنْتِ: one of them alone gets the
+    /// tip that says so, whichever it was drawn as.
+    @Test func tarmi() throws {
+        for (mood, slot) in [(Mood.raf, PronounSlot.p3fs), (.raf, .p2ms), (.nasb, .p2fs)] {
+            let card = try cards.card("رمي", .i, .mudari, mood, slot)
+            #expect(cards.word(of: card) == "تَرْمِي")
+            #expect(try cards.rightKeys(of: card, .doer) == [.pronounSlot(.p3fs), .pronounSlot(.p2ms), .pronounSlot(.p2fs)])
+            #expect(try cards.tip(card, .doer, picking: [.pronounSlot(.p3fs)]) == .irabMarfuAndDroppedNunAlike)
+        }
+    }
+
     /// تَدْعُونَ is أَنْتُمْ and أَنْتُنَّ, and تَدْعِينَ is أَنْتِ alone.
     @Test func tadunaAndTadina() throws {
         let taduna = try cards.card("دعو", .i, .mudari, .raf, .p2fp)

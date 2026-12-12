@@ -1,4 +1,4 @@
-// The word on the doer's row, Pronoun or Subject: its developer setting, and that the word reaches the quiz card, the answer sheet, the Why? card, the dropped-row line and Results.
+// The word on the doer's row, Pronoun or Subject: its developer setting, and that the word reaches the quiz card, the answer sheet, the Explain card, the dropped-row line and Results.
 
 import Foundation
 import SarfCore
@@ -66,7 +66,7 @@ final class DoerRowNameTests {
         #expect(sheet.tips.map(\.rowName) == ["Tense", "Subject"])
     }
 
-    /// The Why? card of the doer row is titled with the word.
+    /// The Explain card of the doer row is titled with the word.
     @Test func theWhyCardTakesTheWord() throws {
         let model = try model(doerRowName: .subject)
         QuizModelAnswers.taNsuru(model, wrong: [.doer])

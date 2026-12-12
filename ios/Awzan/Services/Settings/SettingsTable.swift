@@ -64,20 +64,21 @@ extension Setting where Value == QuizLengthChoice {
     }
 }
 
-extension Setting where Value == DoerQuestionStyle {
-    /// How a parse card asks the doer: one row of pronouns, or three rows of its
-    /// gender, person and number. Read when a quiz starts; a quiz going on keeps
-    /// the way it started with.
+extension Setting where Value == DoerQuestionChoice {
+    /// How a parse card asks the doer: the full pronoun, its gender, person and
+    /// number, or whichever the setup's size decides. Read when a quiz starts; a
+    /// quiz going on keeps the way it started with.
     static var doerQuestionStyle: Self {
-        Setting(id: .doerQuestionStyle, audience: .user, section: .study, initial: .pronoun, label: "Ask the doer by")
+        Setting(id: .doerQuestionStyle, audience: .user, section: .study, initial: .decidedBySetup,
+                label: "Ask the doer by")
     }
 }
 
 extension Setting where Value == Bool {
-    /// Whether Practice shows the "This setup asks" block below its cards: the count,
-    /// the kinds asked, and each kind not asked. Off, no count shows.
+    /// Whether Practice has a ? button in its title row. It opens a pop-up listing the
+    /// kinds the quiz asks and each kind it does not ask.
     static var showWhatASetupAsks: Self {
-        Setting(id: .showWhatASetupAsks, audience: .user, section: .study, initial: false, label: "Show what a setup asks")
+        Setting(id: .showWhatASetupAsks, audience: .user, section: .study, initial: true, label: "Show what a setup asks")
     }
 
     /// Whether the Stats page has its History segment, the list of past quizzes.
@@ -86,10 +87,10 @@ extension Setting where Value == Bool {
         Setting(id: .showHistory, audience: .user, section: .study, initial: true, label: "Show history")
     }
 
-    /// Whether a checked parse card puts a Why? button on each missed row that has
+    /// Whether a checked parse card puts an Explain button on each missed row that has
     /// something to explain. Off, the card is as it was before.
     static var whyButtons: Self {
-        Setting(id: .whyButtons, audience: .user, section: .study, initial: true, label: "Why? buttons")
+        Setting(id: .whyButtons, audience: .user, section: .study, initial: true, label: "Explain buttons")
     }
 }
 

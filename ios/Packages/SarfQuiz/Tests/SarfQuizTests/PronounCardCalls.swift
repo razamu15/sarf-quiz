@@ -49,13 +49,13 @@ extension SetupCounter {
     ///
     /// Used by: the count and smoke tests.
     func count(_ plan: QuizPlan) -> CountedSetup {
-        count(plan, doerQuestionStyle: .pronoun)
+        count(plan, doerQuestionChoice: .pronoun)
     }
 
     /// A plan's count off the main actor, its doer asked by pronoun.
     ///
     /// Used by: the count tests.
     func recount(_ plan: QuizPlan) async throws(CancellationError) -> CountedSetup {
-        try await recount(plan, doerQuestionStyle: .pronoun)
+        try await recount(plan, doerQuestionChoice: .pronoun)
     }
 }

@@ -54,6 +54,10 @@ muḍāriʿ (D-32). A student configures a pool in that shape and is then asked 
 | `voice` | the vowel that carried the voice is gone | `خِفْتَ` is **maʿrūf** and **majhūl** (~72 cells: ajwaf māḍī, muḍāʿaf III) |
 | `mood` | duals and plurals conflate naṣb and jazm; nūn al-niswa never changes | `تَنْصُرَانِ` is **manṣūb** and **majzūm** |
 
+🔒 **D-106** The readings are looked for in **every iʿrāb in the quiz**, not only the chart the word was drawn from. `تُحَلَّيْنَ` is
+**marfūʿ** (أَنْتِ) and **mabnī** (أَنْتُنَّ); `تُسَامِي` is **marfūʿ** (هِيَ, أَنْتَ), **manṣūb** and **majzūm** (أَنْتِ). Only nāqiṣ presents
+have such readings.
+
 This is D-20 (*"the best idea in the app"*) and D-70 promoted from two special cases to **the rule of the screen**.
 *Picking one of a set is not the same as picking the set* — a partial row is wrong.
 

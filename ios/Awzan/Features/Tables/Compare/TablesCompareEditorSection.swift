@@ -80,13 +80,13 @@ struct TablesCompareEditorSection: View {
                 comparison.startSearchingRightVerb()
             }
         }
-        if let query = comparison.rightVerbQuery {
+        if let query = comparison.rightVerbQuery, let listing = model.rightVerbListing {
             VStack(alignment: .leading, spacing: Midad.space3) {
                 WordBar(
                     state: Binding(get: { .searching(query: query) },
                                    set: { if case .searching(let next) = $0 { comparison.searchRightVerb(next) } }),
                     onCancelSearch: comparison.cancelRightVerbSearch)
-                VerbResultsSection(results: model.rightVerbResults, query: query, choose: model.chooseRightVerb)
+                VerbResultsSection(listing: listing, query: query, choose: model.chooseRightVerb)
             }
         }
     }

@@ -7,6 +7,44 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-11 — the Explain card: every reading counts, and the card always says something
+
+Built on branch `u/why-card` by Opus agents in six units: `why-words`, `why-readings`, `why-table`, `why-half`,
+`why-label` and `why-stack`, and merged into main the same day with round 4. Not pushed. Review page: `.lavish/why-card/`.
+
+- **Grading fix:** a word's other readings are looked for in every iʿrāb in the quiz, not only the chart it was drawn
+  from. تُحَلَّيْنَ now takes marfūʿ and mabnī. Only nāqiṣ presents change, and answers already saved keep their marks.
+- **The card:** a wrong pick shows the word it makes, a made-up word marked as one, or a line saying why there is none.
+  A half-right answer gets one list of the right answers, each with its word.
+- **The button** says Explain, not Why?. The More setting and the first-quiz callout follow.
+- **Full table:** a هُنَّ or أَنْتُنَّ present always opens the marfūʿ table, with a line saying the word is the same in all
+  three. The cards for Pronoun, Gender, Person and Number open the table too, stacked with the card.
+- Spec D-106 to D-113, ledger D146 to D153; Q-22 answered but for one case, Q-28 and Q-29 new. Cards:
+  `docs/max/cards/why-*.md`.
+- Tests on the merged branch, all passing: app 1,511, SarfQuiz 1,095, SarfCore 498. A missed card was played through in
+  the simulator.
+- **To confirm:** the answer sheet for تُسَامِي still lists only the pronouns of the chart it names (D-99), though the card
+  now counts أَنْتِ too; whether خوف gets its English verb parts, so خِفْتَ can show its two meanings.
+- **Left:** the new sentences are drafts. Tips go by the word, not by what was picked, so a Form tip may explain another
+  form. The web prototype keeps the old rule.
+
+## 2026-12-11 — user testing, round 4: Practice, Tables, the mistakes reset and the pronoun question
+
+Built on branch `u/ut4` in three units by Sonnet agents, and merged into main the same day. Not pushed.
+
+- **Practice:** Derived nouns can be narrowed to ism fāʿil, ism mafʿūl or maṣdar, in the third card. Iʿrāb and Voice
+  stay in place, greyed out with a reason, so the page no longer jumps. "This setup asks" is a pop-up behind a ?
+  button beside the title, with no word count; its setting shows or hides the button.
+- **Tables:** nothing typed shows eight common verbs and a line saying to search. A search shows its first 50 matches.
+- **Stats:** the reset clears the common mistakes too. Delete my history also closes a Stats page left open under Home.
+- **Pronoun question:** asked in full when a card asks three or more things, split into gender, person and number when
+  it asks fewer. The More setting offers Auto, Pronoun and Split.
+- Spec D-100 to D-105, ledger D140 to D145. Cards: `docs/max/cards/ut4-practice.md`, `ut4-lists.md`, `ut4-doer.md`.
+- Tests on the merged branch: app 1,459 passing. SarfQuiz 1,049 with one failure, a stale expectation about one derived
+  noun kind; updated, and its suite passes.
+- **To confirm:** the pronoun counts as one of the three things; the ? button starts on; which eight verbs; the 50 cap.
+- **Left:** ism ẓarf and ism āla need engine rules and verb data before they can be toggles (later versions list).
+
 ## 2026-12-11 — user testing, round 3: the welcome screen and the answer card
 
 Built on branch `u/ut3` (two units, `u/ut3-welcome` and `u/ut3-sheet`) and merged into main the same day. The last

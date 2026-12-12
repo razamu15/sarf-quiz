@@ -76,18 +76,24 @@ extension DoerRowName: SettingChoice {
     var choiceLabel: String { word }
 }
 
-// CHOICE: the quiz's own value is the setting's, so what is saved is the value a
-// run is handed, with no second enum to map from.
-/// How a parse card asks the doer, as the More tab offers it.
+// CHOICE: the quiz's own value is the setting's, so what is saved is the value the
+// quiz resolves, with no second enum to map from. The two fixed cases save as
+// `DoerQuestionStyle` always did, so an earlier choice still reads.
+/// How the student wants a parse card to ask the doer, as the More tab offers it.
 ///
-///     .genderPersonNumber   →   Gender, person, number
+///     .decidedBySetup       →   Auto
+///     .genderPersonNumber   →   Split
+///
+/// The third option is short so it fits the segmented control; the row's note says
+/// what is split.
 ///
 /// Used by: the doer question setting.
-extension DoerQuestionStyle: SettingChoice {
+extension DoerQuestionChoice: SettingChoice {
     var choiceLabel: String {
         switch self {
+        case .decidedBySetup:     return "Auto"
         case .pronoun:            return "Pronoun"
-        case .genderPersonNumber: return "Gender, person, number"
+        case .genderPersonNumber: return "Split"
         }
     }
 }

@@ -86,13 +86,16 @@ struct RelevanceParityTests {
     }
 
     /// The kinds of question are the JS's rules, in order, but for its parse
-    /// rule: each one's id, quiz type, the fact it counts and its sentence.
+    /// rule: each one's id, quiz type, the fact it counts and its sentence. The
+    /// app differs in one: picking the derivative is always live, since one kind
+    /// ticked still leaves a real question (which of four words is the ism fāʿil).
     @Test func everyQuestionRuleIsTheJSs() throws {
         let jsKinds = dump.questionRules.filter { $0.id != QuestionCategory.parse.rawValue }
         #expect(QuestionRule.all.map(\.category.rawValue) == jsKinds.map(\.id))
         for (rule, row) in zip(QuestionRule.all, jsKinds) {
             #expect(rule.category.quizType == row.quizType, "\(row.id)")
-            #expect(rule.liveRule == (try liveRule(of: row)), "\(row.id)")
+            let expected: LiveRule = rule.category == .derivedPick ? .always : try liveRule(of: row)
+            #expect(rule.liveRule == expected, "\(row.id)")
         }
     }
 

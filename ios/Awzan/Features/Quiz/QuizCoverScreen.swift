@@ -7,7 +7,7 @@ import SwiftUI
 // CHOICE: it is handed the lexicon and the conjugation service beside the cover, for
 // the Full table peek's model, which the Quiz and Results screens make when the peek
 // opens; the stats, which Results reads the streak from; and how the Full table labels
-// its rows, the word on the doer's row and whether a parse card's missed rows get Why? buttons, read from the settings;
+// its rows, the word on the doer's row and whether a parse card's missed rows get Explain buttons, read from the settings;
 // and how to start a run's callouts, from what the student has seen.
 // CHOICE: the two pages cross-fade in 260ms; reduced motion drops it.
 /// The quiz cover's one view: the Quiz screen while the run goes on, Results once
@@ -28,7 +28,7 @@ struct QuizCoverScreen: View {
     let fullTableLabelling: ParadigmGridLabelling
     /// The word on the doer's row, from the debug page's setting.
     let doerRowName: DoerRowName
-    /// Whether a checked parse card's missed rows get Why? buttons, from the settings.
+    /// Whether a checked parse card's missed rows get Explain buttons, from the settings.
     let showsWhyButtons: Bool
     /// The callouts for a run's quiz type, the first time it is met; nil when there are none.
     let startGuide: @MainActor (QuizType) -> QuizGuide?
