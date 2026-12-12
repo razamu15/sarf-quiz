@@ -72,7 +72,7 @@ final class SettingsTests {
         #expect(settings[.doerRowName] == .pronoun)
         #expect(settings[.appearance] == .system)
         #expect(settings[.defaultQuizLength] == .fifteen)
-        #expect(settings[.doerQuestionStyle] == .pronoun)
+        #expect(settings[.doerQuestionStyle] == .decidedBySetup)
         #expect(settings[.showWhatASetupAsks] == true)
         #expect(settings[.whyButtons] == true)
         #expect(settings[.fullTablePersonLabels] == .right)

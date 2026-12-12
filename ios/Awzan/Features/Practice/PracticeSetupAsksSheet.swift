@@ -26,8 +26,6 @@ struct PracticeSetupAsksSheet: View {
 
     /// The content's height, which the sheet's one detent follows.
     @State private var contentHeight: CGFloat = Self.heightBeforeMeasuring
-    /// The room under the content that the home indicator takes.
-    @State private var bottomInset: CGFloat = 0
 
     var body: some View {
         ScrollView {
@@ -49,8 +47,7 @@ struct PracticeSetupAsksSheet: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
         }
         .scrollBounceBehavior(.basedOnSize)
-        .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { bottomInset = $0 }
-        .presentationDetents([.height(contentHeight + bottomInset)])
+        .presentationDetents([.height(contentHeight)])
         .presentationDragIndicator(.visible)
         .presentationBackground(Midad.raised)
         // The path reads left to right whatever the phone's language, as the rows do.

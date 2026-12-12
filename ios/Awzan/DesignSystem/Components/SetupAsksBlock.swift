@@ -41,6 +41,8 @@ struct SetupAsksBlock: View {
     /// The line drawn in the rows' place when the setup asks nothing.
     let nothingLine: String
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space2) {
             switch rows {
@@ -61,23 +63,32 @@ struct SetupAsksBlock: View {
         .environment(\.layoutDirection, .leftToRight)
     }
 
-    // FUTURE FIX, setup rows at the largest text size: the fixed label column cuts "ASKED" and
-    // "NOT ASKED" to "AS..." and "NO..."; the label should sit above its chips at accessibility sizes.
-    /// A row: its label in a fixed column that never wraps, then its chips.
+    /// A row: its label in a fixed column that never wraps, then its chips. At
+    /// accessibility text sizes the label sits on its own line above the chips instead.
     private func row(_ label: String, @ViewBuilder chips: () -> some View) -> some View {
-        HStack(alignment: .top, spacing: Midad.space2) {
-            Text(label.uppercased())
-                .typeStyle(.caption)
-                .foregroundStyle(Midad.inkFaint)
-                .lineLimit(1)
-                .frame(width: Self.rowLabelWidth, alignment: .leading)
-                // Centred on the first line of chips.
-                .padding(.top, 5)
-            chips()
+        let caption = Text(label.uppercased())
+            .typeStyle(.caption)
+            .foregroundStyle(Midad.inkFaint)
+        return Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: Midad.space1) {
+                    caption
+                    chips()
+                }
+            } else {
+                HStack(alignment: .top, spacing: Midad.space2) {
+                    caption
+                        .lineLimit(1)
+                        .frame(width: Self.rowLabelWidth, alignment: .leading)
+                        // Centred on the first line of chips.
+                        .padding(.top, 5)
+                    chips()
+                }
+            }
         }
     }
 
-    /// The row labels' column, wide enough for "NOT ASKED" on one line.
+    /// The row labels' column at ordinary text sizes, wide enough for "NOT ASKED" on one line.
     static let rowLabelWidth: CGFloat = 84
 }
 

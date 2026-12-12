@@ -68,15 +68,17 @@ final class AppModelPracticeTests {
         #expect(app.practice.counted?.questionCount == .words(2548))
     }
 
-    /// The doer style the Practice model counts with is the one the next quiz opens
-    /// with: the app's single accessor, which reads the setting.
+    /// The choice the Practice model counts with is the setting, read through the app's one
+    /// accessor, and the count's style is the one the next quiz opens with.
     @Test func thePracticeTabCountsWithTheDoerStyleTheNextQuizUses() throws {
         let app = try AppModel.load(settings: settings)
-        #expect(app.practice.doerQuestionStyle() == app.doerQuestionStyle)
-        #expect(app.practice.doerQuestionStyle() == .pronoun)
+        #expect(app.practice.doerQuestionChoice() == AppModel.doerQuestionChoice(settings: settings))
+        #expect(app.practice.doerQuestionChoice() == .decidedBySetup)
+        let counted = try #require(app.practice.counted)
+        #expect(counted.doerQuestionStyle == AppModel.doerQuestionStyle(settings: settings, drilling: nil, pool: counted.pool))
         settings[.doerQuestionStyle] = .genderPersonNumber
-        #expect(app.doerQuestionStyle == .genderPersonNumber)
-        #expect(app.practice.doerQuestionStyle() == .genderPersonNumber)
+        #expect(app.practice.doerQuestionChoice() == .genderPersonNumber)
+        #expect(AppModel.doerQuestionStyle(settings: settings, drilling: nil, pool: counted.pool) == .genderPersonNumber)
     }
 
     /// The setting set before launch: the first count already ticks Gender, Person

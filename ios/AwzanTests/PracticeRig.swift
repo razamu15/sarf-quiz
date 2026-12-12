@@ -25,15 +25,15 @@ struct PracticeRig {
     }
 
     /// A model whose playable types are what `gate` lets through, read each time
-    /// it is asked, and whose doer style is what `doerQuestionStyle` says each time it
-    /// is asked. Sālim to nāqiṣ and the pronoun style unless the test says otherwise,
+    /// it is asked, and whose doer question choice is what `doerQuestionChoice` says each time it
+    /// is asked. Sālim to nāqiṣ and the pronoun choice unless the test says otherwise,
     /// as the app ships.
     ///
     /// Used by: every Practice model test.
     func model(
         gate: @escaping @MainActor () -> ContentGate = { ContentGate(mahmuz: false, lafif: false) },
-        doerQuestionStyle: @escaping @MainActor () -> DoerQuestionStyle = { .pronoun },
-        recount: @escaping @Sendable (QuizPlan, DoerQuestionStyle) async throws(CancellationError) -> CountedSetup
+        doerQuestionChoice: @escaping @MainActor () -> DoerQuestionChoice = { .pronoun },
+        recount: @escaping @Sendable (QuizPlan, DoerQuestionChoice) async throws(CancellationError) -> CountedSetup
     ) -> PracticeModel {
         let lexicon = lexicon
         let conjugation = conjugation
@@ -42,7 +42,7 @@ struct PracticeRig {
             counter: counter,
             firstCount: .atOnce,
             playableTypes: { lexicon.availableTypes(gate: gate(), conjugation: conjugation) },
-            doerQuestionStyle: doerQuestionStyle,
+            doerQuestionChoice: doerQuestionChoice,
             recount: recount)
     }
 

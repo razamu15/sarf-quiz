@@ -40,8 +40,10 @@ extension MoreModel.SettingRow {
         switch id {
         case .whyButtons: "On a missed row, a button that explains the mistake."
         case .showWhatASetupAsks: "A ? button on Practice that lists what the quiz will ask."
+        case .doerQuestionStyle:
+            "Auto asks the full pronoun when a card asks three or more things, and gender, person and number when it asks fewer."
         case .aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs, .doerRowName,
-             .appearance, .defaultQuizLength, .doerQuestionStyle, .showHistory,
+             .appearance, .defaultQuizLength, .showHistory,
              .fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark:
             nil
         }
