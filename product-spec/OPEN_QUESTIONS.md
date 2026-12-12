@@ -4,6 +4,12 @@
 > **Nothing blocks the implementation plan.** The four that did were answered or deferred on **2026-09-21** (below); what remains is small, with a default that is probably right.
 > Answer by ID — *"Q-05: yes"*, *"Q-12: B"* — and I will fold it into the spec and move it to [`DECISIONS.md`](DECISIONS.md).
 
+## Resolved — 2026-12-11
+
+| Was | Your answer | Now |
+|---|---|---|
+| **Q-22** (a) to (d) · What the *Explain* card shows when the pick has no single word | a word, or say why | **D-111** — present picked for a past or a command shows the marfūʿ present; **D-112** — a pick that can make no word says why in the box. *(e), more than one wrong chip, was not answered; see Q-22 below* |
+
 ## Resolved — 2026-12-07
 
 | Was | Your answer | Now |
@@ -56,13 +62,15 @@
 | Q-16 | Streak day boundary *(left Home, D-83; bites Stats)* | Stats |
 | Q-17 | Carried over — not product | plan |
 | Q-18 | Success metrics vs "no analytics" | privacy label |
-| Q-21 | The *Why?* setting's default | Quiz, More |
-| Q-22 | What the *Why?* card shows when the pick has no single word | Quiz |
+| Q-21 | The *Explain buttons* setting's default | Quiz, More |
+| Q-22 | What the *Explain* card shows for more than one wrong chip | Quiz |
 | Q-23 | Does a second tap on Tables also reset the pickers and close a comparison? | Tables |
 | Q-24 | *Write the word* with the keyboard up | Quiz |
 | Q-25 | The first-question callouts: five small calls | Quiz, Welcome |
 | Q-26 | Where *See my weak spots* opens | Home |
 | Q-27 | Looks built from a guess, to confirm | several |
+| Q-28 | An unlisted Form I is not built | Quiz |
+| Q-29 | Two right answers and one wrong pick: what heads the right column? | Quiz |
 
 ---
 
@@ -169,16 +177,11 @@
 
 Each was **built** with the default shown, and each is a product call, not a bug. D-83 to D-90 are the decisions behind them.
 
-**Q-21 · The *Why?* setting's default.** *Found:* D-85 says the buttons sit behind a setting you can turn off, and does not say which way it starts.
+**Q-21 · The *Explain buttons* setting's default.** The button said *Why?* until D-108. *Found:* D-85 says the buttons sit behind a setting you can turn off, and does not say which way it starts.
 **Assumes:** **on**. *Alternative:* off, so the card is as it was and a student who wants the explanation turns it on in More.
 
-**Q-22 · What the *Why?* card shows when the pick has no single word.** *Found:* the card puts the picked word beside the card's word only when one wrong pick fixes one cell. These cases give no word:
-(a) **present picked for a past or command word** (نَصَرَتْ with muḍāriʿ picked): which mood? Marfūʿ is the likely answer. A named future fix marks it;
-(b) **command picked for a word not in the second person**: no command exists for him;
-(c) **a mood picked on a past or command word**, and **mabnī picked on a present**: no cell exists;
-(d) **gender, person or number picked where more than one cell fits** (dual picked for a first-person word): only an exact single cell gets a word;
-(e) **more than one wrong chip on the row.**
-**Assumes:** the card shows **the tip alone**, with the two columns' chips and no words. A row with neither a tip nor a word has no button.
+**Q-22 · What the *Explain* card shows when a row has more than one wrong chip.** *Found:* (a) to (d) of this question, the single picks with no word, are answered (above). Left is (e): two or more wrong chips on one row would make two or more words, and the column has room for one.
+**Assumes:** the chips and the tip, with **no words**. A row with neither a tip nor a word has no button.
 
 **Q-23 · Does a second tap on the Tables tab also reset the pickers and close a comparison?** *Found:* D-88 says a second tap goes back to the empty search. The same tap could also leave the pickers and an open comparison as they were, as tapping the verb's bar does.
 **Assumes:** **yes, it resets everything a first open has**: pickers back at māḍī maʿrūf marfūʿ, no table, no comparison, and a typed term cleared. *Alternative:* reset only the search. Then the next verb would open in muḍāriʿ majhūl if that was the last choice, and a comparison would reopen on it.
@@ -188,7 +191,7 @@ Each was **built** with the default shown, and each is a product call, not a bug
 
 **Q-25 · The first-question callouts: five small calls.**
 (a) *Step 3 after a right answer.* The brief had a step 3 for a miss only. A right-answer step was written (*The sheet sums it up*) so a student who is right first time still finishes the guide. **Assumes:** keep it. *If dropped,* a right first answer ends the guide at Continue.
-(b) *What steps 3 and 4 point at.* The *Why?* button and the sheet's *See why* tab sit inside design-system components with no anchors, so a step points at the whole first missed row, or the whole sheet. **Assumes:** that. *Anchors inside the components* would let it point at the button and the line.
+(b) *What steps 3 and 4 point at.* The *Explain* button and the sheet's *See why* tab sit inside design-system components with no anchors, so a step points at the whole first missed row, or the whole sheet. **Assumes:** that. *Anchors inside the components* would let it point at the button and the line.
 (c) *The keyboard waits* on *Write the word* while steps 1 and 2 show, so the card has room; it rises when they clear. **Assumes:** waits. *Alternative:* it rises at once.
 (d) *Same setup again* shows callouts if the quiz type was never seen. **Assumes:** yes; History's question screen has none because it is not the Quiz screen.
 (e) *The dim on Night* is faint against the near-black page; the gold outline still marks the target. **Assumes:** one dim (black at 50%), as no scrim token exists. *Alternative:* a stronger Night dim through a new token.
@@ -197,8 +200,20 @@ Each was **built** with the default shown, and each is a product call, not a bug
 
 **Q-27 · Looks built from a guess, to confirm.** Each was drawn with the default shown because the type or colour the mock-up asks for is not in the design system.
 (a) *Home's sentence* is in the reading style (serif italic); the mock-up has 20/27 upright. **Assumes:** italic. *Alternative:* add an upright style.
-(b) *The picked word's differing letters on the Why? card* are in the red `sign` ink; Midād's `wrong` is a neutral grey. **Assumes:** red, to match the mock-up.
+(b) *The picked word's differing letters on the Explain card* are in the red `sign` ink; Midād's `wrong` is a neutral grey. **Assumes:** red, to match the mock-up.
 (c) *The bare example word on the Write-the-word hint* is faint and **not struck through**; the mock-up strikes it. **Assumes:** no strike, as the cross already says it is wrong and a line sits above Arabic letters.
 (d) *The hint's cross colour* is Midād's grey `wrong`, as the answer chips use; (b) uses red. **Assumes:** grey.
 (e) *The empty field's placeholder* (*Type it with its ḥarakāt*) is drawn in the field's Arabic face at 28pt, so its Latin letters look large. **Assumes:** as is; a smaller sans placeholder is a change to the shared typed-answer field.
 (f) *The welcome's title* is in the app's screen-title style, not 28/34, and its step-2 pill reads *they (m, 3+)*, the glossary's label. **Assumes:** both.
+
+---
+
+## Raised by the Explain card review — 2026-12-11
+
+Each is **built** with the default shown.
+
+**Q-28 · An unlisted Form I is not built.** *Found:* D-110 builds a form the verb isn't listed in. Form I needs its bāb for the vowels, and a verb with no Form I in the list has none, so its word would be a guess.
+**Assumes:** the box says *not a form we list for this verb*, with no word.
+
+**Q-29 · Two right answers and one wrong pick: what heads the right column?** *Found:* *It is* stands over two chips when a row has two right answers (manṣūb picked for تُحَلَّيْنَ, which is marfūʿ and mabnī).
+**Assumes:** it reads *Both are right* (*All three are right* for three), over the chips and the word, which stands bare when the answers would put different things in front of it. *Alternative:* the half-right card's list (D-109) in that column, which is narrow for it.

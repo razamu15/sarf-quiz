@@ -27,9 +27,9 @@ Each step has a numbered circle (28pt, scaling with the headline; a screen reade
 |---|---|---|---|
 | 1 | **Read an Arabic verb** | none | يَكْتُبُونَ |
 | 2 | **Break it down** | *Pick its tense, iʿrāb and pronoun.* | three read-only pills: `present` · `marfūʿ` · `they (m, 3+)` |
-| 3 | **Learn from every mistake** | *Compare side by side to see what’s wrong.* | the *Why?* card's two columns, **You picked** `manṣūb` يَكْتُبُوا beside **It is** `marfūʿ` يَكْتُبُونَ, the letters that differ coloured; under them, in a tinted box with the lightbulb, *The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.* |
+| 3 | **Learn from every mistake** | *Compare side by side to see what’s wrong.* | the *Explain* card's two columns, **You picked** `manṣūb` يَكْتُبُوا beside **It is** `marfūʿ` يَكْتُبُونَ, the letters that differ coloured; under them, in a tinted box with the lightbulb, *The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.* |
 
-Step 3 is the same two columns the quiz's *Why?* card draws (D-85), from one shared component. The tip under them is the **rule alone, with no Arabic example**: the columns already show the words. 🔒 D-93
+Step 3 is the same two columns the quiz's *Explain* card draws (D-85), from one shared component. Here the two words stand bare; on the quiz's card a manṣūb or majzūm word has لَنْ or لَمْ in front (D-112). The tip under them is the **rule alone, with no Arabic example**: the columns already show the words. 🔒 D-93
 
 The word, the pills' labels, the picked word and the tip are **read from the glossary, the engine and the quiz's own tip**, not typed again here: the picked word is the one the engine makes for the picked iʿrāb, as the quiz makes it. The pill label `they (m, 3+)` is the glossary's own label for the doer.
 
