@@ -9,7 +9,7 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ## 2026-12-12 — ism ẓarf and ism āla join the derived nouns
 
-Built on branch `u/ism-zarf-ala`, from main. Not merged, not pushed.
+Built on branch `u/ism-zarf-ala` and merged into main the same day. Not pushed.
 
 - **Ism ẓarf:** every Form I verb has one, by rule (مَكْتَب, مَجْلِس, مَوْعِد, مَكَان, مَجْرَى), with 22 stored exceptions (مَسْجِد).
 - **Ism āla:** 173 verbs have one, each a real word with its English (مِفْتَاح "key"). The rest are never asked for one.
