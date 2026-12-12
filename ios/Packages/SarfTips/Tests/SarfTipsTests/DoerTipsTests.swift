@@ -24,12 +24,12 @@ struct DoerTipsTests {
                 == .named("pronoun-mudari-hiya-anta-huma-f-antuma"))
     }
 
-    /// لَنْ يَدْعُوَا with أَنْتُمَا picked gets the nāqiṣ tip for the two, which names the fatḥa.
-    @Test func aDefectiveDualGetsItsOwnTip() throws {
+    /// لَنْ يَدْعُوَا with أَنْتُمَا picked: only the prefix tells the two apart, as in any verb, so it gets the tip
+    /// يَكْتُبَانِ gets. PronounTipsTests has the pairs where a nāqiṣ verb gets its own.
+    @Test func aDefectiveDualDiffersInItsPrefix() throws {
         let card = try cards.card("دعو", .i, .mudari, .nasb, .p3md)
         #expect(cards.word(of: card) == "يَدْعُوَا")
-        #expect(try cards.tip(card, .doer, picking: [.pronounSlot(.p2md)])
-                == .named("pronoun-mudari-huma-huma-f-antuma-naqis"))
+        #expect(try cards.tip(card, .doer, picking: [.pronounSlot(.p2md)]) == .named("pronoun-mudari-huma-huma-f-antuma"))
     }
 
     /// يَكْتُبَانِ with أَنْتُمَا picked gets the tip for the two duals. With أَنْتُمَا and أَنَا
@@ -95,12 +95,12 @@ struct DoerTipsTests {
         #expect(try cards.rightKeys(of: taduna, .doer) == [.pronounSlot(.p2mp), .pronounSlot(.p2fp)])
         #expect(try cards.tip(taduna, .doer, picking: [.pronounSlot(.p2fp)]) == .named("doer-same-antum-antunna"))
         #expect(try cards.tip(taduna, .doer, picking: [.pronounSlot(.p3fp)])
-                == .named("pronoun-mudari-hunna-antunna-naqis"))
+                == .named("pronoun-mudari-hunna-antunna"))
         let tadina = try cards.card("دعو", .i, .mudari, .raf, .p2fs)
         #expect(cards.word(of: tadina) == "تَدْعِينَ")
         #expect(try cards.rightKeys(of: tadina, .doer) == [.pronounSlot(.p2fs)])
         #expect(try cards.tip(tadina, .doer, picking: [.pronounSlot(.p2ms)])
-                == .named("pronoun-mudari-hiya-anta-anti-naqis"))
+                == .named("pronoun-mudari-hiya-anta-anti-naqis-waw"))
     }
 
     /// يَدْعُونَ is هُمْ and هُنَّ; هُنَّ alone gets the written-the-same tip.
@@ -110,14 +110,16 @@ struct DoerTipsTests {
         #expect(try cards.tip(card, .doer, picking: [.pronounSlot(.p3fp)]) == .named("doer-same-hum-hunna"))
     }
 
-    /// دَعَا and دَعَوَا with أَنْتُمَا picked get the nāqiṣ tips for it and هُوَ, and for it and هُمَا.
+    /// دَعَا with أَنْتُمَا picked gets the nāqiṣ tip for the two, and so does دَعَوَا with هِيَ picked. دَعَوَا against
+    /// دَعَوْتُمَا keeps its wāw in both, so it gets the same tip as any verb.
     @Test func aDefectivePast() throws {
         let daa = try cards.card("دعو", .i, .madi, nil, .p3ms)
         #expect(cards.word(of: daa) == "دَعَا")
         #expect(try cards.tip(daa, .doer, picking: [.pronounSlot(.p2md)]) == .named("pronoun-madi-huwa-antuma-naqis"))
         let daawa = try cards.card("دعو", .i, .madi, nil, .p3md)
         #expect(cards.word(of: daawa) == "دَعَوَا")
-        #expect(try cards.tip(daawa, .doer, picking: [.pronounSlot(.p2md)]) == .named("pronoun-madi-huma-antuma-naqis"))
+        #expect(try cards.tip(daawa, .doer, picking: [.pronounSlot(.p3fs)]) == .named("pronoun-madi-huma-hiya-naqis"))
+        #expect(try cards.tip(daawa, .doer, picking: [.pronounSlot(.p2md)]) == .named("pronoun-madi-huma-antuma"))
     }
 
     /// كَتَبْتُ with أَنَا and أَنْتَ both picked: the mix-up is أَنْتَ for أَنَا, though أَنَا was picked too.

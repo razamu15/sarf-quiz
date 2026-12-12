@@ -7,9 +7,9 @@ import SwiftUI
 /// stays in front of its verb, and a line break never comes between them. An example
 /// that doesn't fit beside the rule starts a line of its own, whole.
 ///
-///     In Forms II, III and IV the prefix has a ḍamma in both voices. Look before the
-///     last letter: kasra is maʿrūf, fatḥa is majhūl. يُكْتَبُ · يُكْتِبُ
-///                                                      second     first
+///     In Forms II, III and IV even the maʿrūf has a ḍamma on the prefix, so only the ع
+///     kalima can tell them apart. A kasra is maʿrūf, a fatḥa is majhūl. يُقَطَّعُ · يُقَطِّعُ
+///                                                                         second     first
 ///
 /// Every line is as tall as a line that holds Arabic, and sits in that height as one
 /// with Arabic does, so the gaps between lines and between tips are even.
@@ -138,10 +138,11 @@ struct TipLineText: View {
 
 @MainActor private func tipLineSamples() -> some View {
     VStack(alignment: .leading, spacing: Midad.space4) {
-        TipLineText(TipLine(rule: "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا.",
-                            arabicExample: ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"]))
-        TipLineText(TipLine(rule: "The prefix يـ is masculine, unless the word ends in ـْنَ for هُنَّ.",
-                            arabicExample: ["يَكْتُبُونَ", "يَكْتُبْنَ"]))
+        TipLineText(TipLine(rule: "The prefix يـ with ـَانِ is هُمَا. Once the nūn drops it's just ـَا.",
+                            arabicExample: ["يَنْصُرَانِ", "لَنْ يَنْصُرَا"]))
+        TipLineText(TipLine(rule: "The prefix يـ is masculine. The only feminine one is هُنَّ, and that has ـنَ "
+                              + "added at the end.",
+                            arabicExample: ["يَنْصُرُونَ", "يَنْصُرْنَ"]))
         TipLineText(TipLine(rule: "A rule with no example.", arabicExample: nil))
     }
     .frame(width: 320)

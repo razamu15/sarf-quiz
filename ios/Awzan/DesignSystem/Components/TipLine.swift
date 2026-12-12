@@ -3,9 +3,9 @@
 /// A tip's words as a screen prints them: the English rule, then the Arabic example, its
 /// words listed first to last.
 ///
-///     rule              In Forms II, III and IV the prefix has a ḍamma in both voices. …
-///     arabicExample     ["يُكْتِبُ", "يُكْتَبُ"]
-///     arabicExample     ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"]     a particle and its verb are one entry
+///     rule              In Forms II, III and IV even the maʿrūf has a ḍamma on the prefix, …
+///     arabicExample     ["يُقَطِّعُ", "يُقَطَّعُ"]
+///     arabicExample     ["يَنْصُرَانِ", "لَنْ يَنْصُرَا"]     a particle and its verb are one entry
 ///
 /// Used by: QuizCopy.tipLine(_:), which words it; AnswerSheetTip and ResultsModel.Miss,
 /// which carry it; TipLineText, which draws it.

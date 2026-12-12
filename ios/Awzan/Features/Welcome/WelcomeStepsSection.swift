@@ -11,7 +11,7 @@ import SwiftUI
 ///                               (present) (marfūʿ) (they (m, 3+))
 ///     ③ Learn from every mistake   Compare words side by side to see exactly what’s wrong.
 ///                               [You picked manṣūb يَكْتُبُوا] [It is marfūʿ يَكْتُبُونَ]
-///                               💡 The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.
+///                               💡 The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it. …
 ///
 /// Used by: the welcome screen.
 struct WelcomeStepsSection: View {

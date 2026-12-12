@@ -43,7 +43,7 @@ One for each row of the card: `matrix-pronoun`, `matrix-form`, `matrix-voice`, `
 
 | Matrix | Lines | Grids | Inside |
 |---|---|---|---|
-| pronoun | pronoun slots. Those always written the same share a line: `3fs+2ms` | one per tense | ordinary or nāqiṣ |
+| pronoun | pronoun slots. Those always written the same share a line: `3fs+2ms` | one per tense | ordinary or nāqiṣ, then verb type, form, voice or mood where a letter drops or a shadda separates |
 | form | the ten forms | one per tense | verb type by voice |
 | voice | maʿrūf, majhūl | past, present | form by verb type |
 | tense | past, present, command | one, `"tense": null` | form |
@@ -77,3 +77,35 @@ two lafīf types are in neither box until the engine has words for them.
 Gender, Person and Number rows, and the other question types. Each table is one cell with an `id` the Swift code asks
 for, the `row` it belongs to, and `when` it is used. `pronounWrittenTheSame` is keyed on the verb type and the pronouns
 that share the spelling instead (`bySharedSpelling`).
+
+## How a tip is written
+
+Tips sound like the owner's own study notes: someone who worked the rule out and is telling you how it goes.
+
+- **The sign first, then why.** Say what to look at, then the reason it looks that way. The reason is nearly always
+  pronunciation: two sukūns meet, the wāw is stuck between two fatḥas, the ḍamma gives the wāw space for its sound.
+- **Show the form that doesn't work** when it makes the why obvious: "يَعِدُ, not يَوْعِدُ". It always follows the word *not*,
+  and only in the sentence. `arabicExample` holds real words only.
+- **Explain by verb type.** Where a muḍāʿaf, mithāl, ajwaf or nāqiṣ verb does something of its own, it gets its own
+  box and its own reason. Sālim is the plain case.
+- **Compare to what the student knows.** "Form V is just Form II with an extra ت at the front."
+- **Talk plainly.** "We drop", "you get", "basically", "that's why". No jokes and no slang.
+- **Words for things:** the ف, ع and ل kalima; the weak letter; ṣīghah; the mutaḥarrik pronouns (the māḍī endings that
+  start with a ت or ن that has a vowel); the prefix. Terms are spelled as on the app's chips: maʿrūf, majhūl, māḍī, muḍāriʿ.
+- **Short.** Two or three sentences, 45 words at most. A card can show five tips at once. If the why doesn't fit, or
+  isn't true of every word in the box, leave the why out.
+- **English between Arabic.** Start a tip with an English word, and never leave two Arabic words with only a full stop or
+  comma between them: they swap places on screen. "That ـتَ puts a sukūn …", not "ـتَ puts …", after a sentence ending in هُوَ.
+- **Examples** come from the same few verbs, so they become familiar: نَصَرَ, مَدَّ, أَحَبَّ, وَعَدَ, وَهَبَ, يَمِنَ, قَالَ, سَارَ, خَافَ, دَعَا, قَضَى, سَعَى,
+  رَضِيَ. Use another verb only where none of these has the form.
+
+| Mistake | Tip | Example |
+|---|---|---|
+| Past هُوَ · أَنْتَ, ajwaf | The ending ـتَ is أَنْتَ, and no ending is هُوَ. ـتَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter. | قَالَ · قُلْتَ |
+| Past هُوَ · أَنْتَ, muḍāʿaf | The ending ـتَ is أَنْتَ, and no ending is هُوَ. ـتَ puts a sukūn on the ل kalima, so the shadda has to separate. | مَدَّ · مَدَدْتَ |
+| Past هُوَ · هُمْ, nāqiṣ | The ending ـوا is هُمْ, and no ending is هُوَ. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. | دَعَا · دَعَوْا |
+| Past Form II · V | Form V is just Form II with an extra ت at the front. | قَطَّعَ · تَقَطَّعَ |
+| Voice, ajwaf past | In ajwaf the māḍī majhūl has its own pattern. The ف kalima gets a kasra, and that makes the weak letter a yāʾ. With a fatḥa it's an alif, and that's maʿrūf. | قِيلَ · قَالَ |
+| Voice, Forms II to IV present | In Forms II, III and IV even the maʿrūf has a ḍamma on the prefix, so only the ع kalima can tell them apart. A kasra is maʿrūf, a fatḥa is majhūl. | يُحَدِّثُ · يُحَدَّثُ |
+| Iʿrāb, nāqiṣ ending in alif | The alif takes no fatḥa in manṣūb. Makes sense, because the fatḥa sound is already there. So marfūʿ and manṣūb look the same, and both are right. | يَرْضَى · لَنْ يَرْضَى |
+| Iʿrāb, nāqiṣ majzūm | For majzūm we always drop the weak letter completely. | يَدْعُو · لَمْ يَدْعُ |

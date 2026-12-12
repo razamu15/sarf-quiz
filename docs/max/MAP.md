@@ -421,7 +421,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `StatsCardSurface.swift` · 19 — The raised, bordered card the stats pieces sit on.
 - `TickBox.swift` · 146 — The square before an answer on a set that takes several picks: empty, or ticked once picked.
 - `TipLine.swift` · 24 — One tip's line as the screens print it: the rule, and its Arabic example word by word.
-- `TipLineText.swift` · 156 — A tip's line as drawn: the rule with its Arabic isolated, then the example right to left, every line one height.
+- `TipLineText.swift` · 157 — A tip's line as drawn: the rule with its Arabic isolated, then the example right to left, every line one height.
 - `TypedAnswerBox.swift` · 41 — The typed answer's box: the Arabic centred, right to left, in one of the field's four looks.
 - `TypedAnswerField.swift` · 111 — The field a student types a fully vowelled Arabic word into, and its verdict once checked.
 - `TypedAnswerLook.swift` · 77 — The four looks of the typed-answer field: idle, focused, and right or wrong once checked.
@@ -458,8 +458,8 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `StatsSamples.swift` · 85 — The sample numbers the Stats components' gallery pages and previews draw.
 - `TablesComponentsBench.swift` · 75 — The gallery's bench for the components the Tables screen uses.
 - `TypedAnswerSample.swift` · 29 — One typed-answer field for the gallery and the tests, holding its own word and focus.
-- `WhyCardBench+RightAnswers.swift` · 60 — The gallery's Explain cards for rows with nothing picked wrong: each lists the right answers, found and missed.
-- `WhyCardBench.swift` · 229 — The gallery's pages for the Explain button and card: missed rows with their buttons, the card with every thing its columns can hold, the list of right answers, and each at the largest text.
+- `WhyCardBench+RightAnswers.swift` · 64 — The gallery's Explain cards for rows with nothing picked wrong: each lists the right answers, found and missed.
+- `WhyCardBench.swift` · 232 — The gallery's pages for the Explain button and card: missed rows with their buttons, the card with every thing its columns can hold, the list of right answers, and each at the largest text.
 
 **Services/Settings/**
 
@@ -1038,27 +1038,28 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `DerivedKindTipsTests.swift` · 75 — The Which derivative it is row's tips on real questions: each kind of mix-up, read through the public lookup.
 - `DerivedPickTipsTests.swift` · 32 — The Pick the derivative row's tips on real questions: another form's noun and another noun of the verb, read through the public lookup.
 - `DoerTipCards.swift` · 75 — Parse cards asking the doer one way or the other, built as the maker builds them, for the doer-side tip tests.
-- `DoerTipsTests.swift` · 148 — The doer row's tips on real words, read through the public lookup.
-- `FormTipsTests.swift` · 184 — The Form row's tips on real words: one test for each kind of mistake, read through the public lookup.
+- `DoerTipsTests.swift` · 150 — The doer row's tips on real words, read through the public lookup.
+- `FormTipsTests.swift` · 218 — The Form row's tips on real words: one test for each kind of mistake, read through the public lookup.
 - `FromMeaningTipsTests.swift` · 90 — The Pick the verb from its meaning row's tips on real questions: each way the word picked can differ, read through the public lookup.
 - `GenderTipsTests.swift` · 62 — The Gender row's tips on real words, read through the public lookup.
-- `IrabTipsTests.swift` · 209 — The Iʿrāb row's tips on real words: one test for each kind of mistake, read through the public lookup.
+- `IrabTipsTests.swift` · 217 — The Iʿrāb row's tips on real words: one test for each kind of mistake, read through the public lookup.
 - `NumberTipsTests.swift` · 43 — The Number row's tips on real words, read through the public lookup.
 - `ParseRows.swift` · 26 — What the tip tests read off a parse card: its rows, and the picks that get every row right.
 - `PersonTipsTests.swift` · 35 — The Person row's tips on real words, read through the public lookup.
-- `ProduceTipsTests.swift` · 69 — The Write the word row's tips on real questions: a word typed wrong at the end, in its vowels and in its letters, read through the public lookup.
+- `ProduceTipsTests.swift` · 90 — The Write the word row's tips on real questions: a word typed wrong at the end, in its vowels and in its letters, read through the public lookup.
+- `PronounTipsTests.swift` · 93 — The pronoun matrix's tips where the kind of verb changes what happens to the word, on real words.
 - `RealMistakes.swift` · 300 — Every mistake a real word's question can be answered with, for the checks that walk the tip book.
 - `ShippedBookFile.swift` · 11 — The shipped book's files as they are in the package, for tests that read a changed copy of the book.
-- `TenseTipsTests.swift` · 141 — The Tense row's tips on real words: one test for each kind of mistake, read through the public lookup.
+- `TenseTipsTests.swift` · 144 — The Tense row's tips on real words: one test for each kind of mistake, read through the public lookup.
 - `Tip+Named.swift` · 13 — A tip of the shipped book by its id, for tests that expect one.
 - `TipBookCheckTests.swift` · 147 — The check every book passes before a tip is read from it: the shipped book passes, and each mistake is named.
 - `TipCards.swift` · 59 — Parse cards for the tip lookup's tests, built as the maker builds them, and answers to them.
-- `TipExampleWordTests.swift` · 44 — The words in the pronoun, doer, gender, person, number and form tips are words the app would write itself.
+- `TipExampleWordTests.swift` · 44 — The words in the tips' examples are words the app would write itself.
 - `TipLookupTests.swift` · 66 — The lookup from an answer to its tips: one for each missed row that has one, in card order.
 - `TipMistakeTests.swift` · 123 — The mistake reading: what was picked against what was right, and the word tests a tip table asks.
 - `TipQuestions.swift` · 79 — The real questions the one-row cards' tip tests answer wrongly, and the tip a wrong answer gets.
 - `TipWalkTests.swift` · 39 — Every mistake on every word of the shipped lexicons looked up in the book: no hole, no word where the book says none lands, and no gap that isn't one.
-- `VoiceTipsTests.swift` · 104 — The Voice row's tips on the settled words: each missed either way round, read through the public lookup.
+- `VoiceTipsTests.swift` · 140 — The Voice row's tips on the settled words: each missed either way round, read through the public lookup.
 
 ## Tests — Awzan
 
@@ -1314,7 +1315,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `WeakSpotsResetStoreInMemory.swift` · 15 — A store for the weak spots' reset date that keeps it in memory only, for the tests.
 - `WeakSpotsResetTests.swift` · 81 — The date weak spots count from: nil until a reset, the moment of the reset after it, and cleared by Delete my history.
 - `WeakSpotsTests.swift` · 156 — The weak spots: the category by form cells with the lowest accuracy, over the caller's floor, since the caller's date.
-- `WelcomeModelTests.swift` · 60 — The welcome screen's example (يَكْتُبُونَ, its parse card labels, the pick beside it, the quiz's own tip) and its Start, which lands on Home.
+- `WelcomeModelTests.swift` · 61 — The welcome screen's example (يَكْتُبُونَ, its parse card labels, the pick beside it, the quiz's own tip) and its Start, which lands on Home.
 - `WelcomeVisitTests.swift` · 75 — When the welcome screen shows: at launch until it has been left once, again from More, never on a screenshot launch; and where leaving it lands.
 - `WelcomeWordingTests.swift` · 26 — The welcome screen's own words, More's How it works row, and the app's tagline both it and Home read.
 - `WhyCardStackRoomTests.swift` · 37 — Whether an Explain card's strip and the table fit together: up to the last point, and not one past it.
@@ -1322,4 +1323,4 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `WhyRightAnswersTests.swift` · 26 — The right answer's word: what is read before it in the sign ink, the word itself uncoloured, in one run of text.
 - `WhySideBySideTests.swift` · 36 — The side-by-side's word: the letters that differ in the given ink, the rest uncoloured, in one run of text.
 
-*1143 files.*
+*1144 files.*

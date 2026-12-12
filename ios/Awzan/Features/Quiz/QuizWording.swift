@@ -223,8 +223,8 @@ enum QuizCopy {
     /// One tip as the screens print it: the rule, then its Arabic example as a list of
     /// entries, the first first. A particle and its verb are one entry.
     ///
-    ///     voice-before-the-last-letter   In Forms II, III and IV … fatḥa is majhūl.   ["يُكْتِبُ", "يُكْتَبُ"]
-    ///     doer-mudari-huma               The prefix يـ with the ending ـَانِ, … is هُمَا.   ["يَكْتُبَانِ", "لَنْ يَكْتُبَا"]
+    ///     voice-before-the-last-letter   In Forms II, III and IV … a fatḥa is majhūl.   ["يُقَطِّعُ", "يُقَطَّعُ"]
+    ///     doer-mudari-huma               The prefix يـ with ـَانِ is هُمَا. …   ["يَنْصُرَانِ", "لَنْ يَنْصُرَا"]
     ///
     /// Used by: QuizModel.answerSheetTips(for:), for each tip; ResultsModel.Miss.tipLine, for a
     /// miss card's tip; QuizCopyTests, ResultsSaidTests.

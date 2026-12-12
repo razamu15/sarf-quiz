@@ -11,9 +11,10 @@ extension WhyCardBench {
         list("Iʿrāb", found: "Both are right. You found one of the two.",
              answers: [answer("marfūʿ", isPicked: true, pronoun: "أَنْتِ", "تُحَاجَيْنَ"),
                        answer("mabnī — no iʿrāb", isPicked: false, pronoun: "أَنْتُنَّ", "تُحَاجَيْنَ")],
-             tip: TipLine(rule: "Here the nūn can be the marfūʿ ending or the nūn of هُنَّ and أَنْتُنَّ, so marfūʿ and "
-                          + "mabnī are both right.",
-                          arabicExample: ["يَدْعُونَ", "تَرْمِينَ"]))
+             tip: TipLine(rule: "In nāqiṣ the weak letter drops before ـونَ and ـينَ, so the word can end up "
+                          + "looking just like هُنَّ or أَنْتُنَّ. One is marfūʿ and the other is mabnī, so "
+                          + "both are right.",
+                          arabicExample: ["يَدْعُونَ", "تَقْضِينَ"]))
     }
 
     /// تُسَامِي: three answers, two of them with a pronoun and a particle.
@@ -22,9 +23,9 @@ extension WhyCardBench {
              answers: [answer("marfūʿ", isPicked: true, pronoun: "هِيَ", "تُسَامِي"),
                        answer("manṣūb", isPicked: true, pronoun: "أَنْتِ", particle: "لَنْ", "تُسَامِي"),
                        answer("majzūm", isPicked: false, pronoun: "أَنْتِ", particle: "لَمْ", "تُسَامِي")],
-             tip: TipLine(rule: "Here the yāʾ can end هِيَ or أَنْتَ in marfūʿ, or أَنْتِ in manṣūb and majzūm once its nūn "
-                          + "drops, so every one of them is right.",
-                          arabicExample: ["تَرْمِي", "لَنْ تَرْمِي"]))
+             tip: TipLine(rule: "Without لَنْ or لَمْ this is هِيَ or أَنْتَ. After them it's أَنْتِ, because "
+                          + "the nūn of ـينَ drops. So all of them are right.",
+                          arabicExample: ["تَقْضِي", "لَنْ تَقْضِي"]))
     }
 
     /// تَنْصُرُ: the Pronoun row, with the button that opens the full table.
@@ -32,9 +33,9 @@ extension WhyCardBench {
         list("Pronoun", found: "Both are right. You found one of the two.",
              answers: [answer("she", isPicked: true, pronoun: "هِيَ", "تَنْصُرُ"),
                        answer("you (m)", isPicked: false, pronoun: "أَنْتَ", "تَنْصُرُ")],
-             tip: TipLine(rule: "In the muḍāriʿ, هِيَ and أَنْتَ are written the same: the prefix تـ with no ending. "
-                          + "Both are right.",
-                          arabicExample: ["تَكْتُبُ"]),
+             tip: TipLine(rule: "In the muḍāriʿ هِيَ and أَنْتَ are always written the same. It's the prefix تـ "
+                          + "with no ending, so both are right.",
+                          arabicExample: ["تَنْصُرُ"]),
              openTable: AnswerSheetButton("See the full table") {})
     }
 
@@ -43,7 +44,10 @@ extension WhyCardBench {
         list("Voice", found: "Both are right. You found one of the two.",
              answers: [answer("maʿrūf", isPicked: true, "بِعْتَ", meaning: "you (m) sold"),
                        answer("majhūl", isPicked: false, "بِعْتَ", meaning: "you (m) were sold")],
-             tip: TipLine(rule: "This word is written the same in both voices. Both are right.", arabicExample: ["بِعْتُ"]))
+             tip: TipLine(rule: "The māḍī majhūl of ajwaf has a kasra on the ف kalima, and here the maʿrūf has "
+                          + "one too. The weak letter is dropped, so nothing else can tell them apart. Both "
+                          + "are right.",
+                          arabicExample: ["بِعْتُ", "خِفْتُ"]))
     }
 
     private static func list(_ title: String, found: String, answers: [WhyCardRightAnswer], tip: TipLine,

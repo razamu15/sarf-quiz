@@ -7,6 +7,20 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-12 — every tip rewritten after the owner's own ṣarf notes
+
+On branch `u/tips-from-notes`, by three Opus agents: the pronoun tips, the form tips, and the rest. Not merged into
+main and not pushed.
+
+- **How they read:** the sign first, then why (mostly pronunciation), with the form that doesn't work beside the one
+  that does, and the notes' verbs as examples. The rules are in `ios/Packages/SarfTips/README.md`.
+- **The breakdown:** muḍāʿaf, mithāl, ajwaf and nāqiṣ get a box and a reason of their own where they do something of
+  their own. 626 tips became 878, with the ism ẓarf and ism āla tips put the same way.
+- **Checked** against all 709,250 words of both lexicons.
+- **Found, not fixed:** about a dozen imported nāqiṣ verbs are conjugated wrong (يَمْشِوْنَ, نَشِوَ, تَضْحُيْنَ); Write the word
+  gives no tip for دَعَوُوا typed for دَعَوْا.
+- Cards: `docs/max/cards/notes-pronoun.md`, `notes-form.md`, `notes-rest.md`.
+
 ## 2026-12-12 — ism ẓarf and ism āla join the derived nouns
 
 Built on branch `u/ism-zarf-ala` and merged into main the same day. Not pushed.
@@ -19,6 +33,7 @@ Built on branch `u/ism-zarf-ala` and merged into main the same day. Not pushed.
 - Spec D-114 and D-115, ledger D157 and D158, choices 149 and 150. Card: `docs/max/cards/ism-zarf-ala.md`.
 - Tests, all passing: app 1,512, SarfQuiz 940, SarfCore 506, SarfTips 122. Played in the simulator.
 - **Left:** read the tool nouns, the exceptions and the new tips. Lafīf verbs still have no words.
+
 
 ## 2026-12-12 — tips: five matrices, one package, and a page to edit them
 

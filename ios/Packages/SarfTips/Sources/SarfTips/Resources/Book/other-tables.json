@@ -88,7 +88,38 @@
       "id": "voiceWrittenTheSame",
       "row": "voice",
       "when": "The word is the same in both voices.",
-      "cell": "voice-written-the-same"
+      "cell": {
+        "splitBy": "verbType",
+        "boxes": {
+          "salim": {
+            "noTip": "noWords"
+          },
+          "mahmuz": {
+            "noTip": "noWords"
+          },
+          "mudaaf": "voice-written-the-same-mudaaf",
+          "mithal_waw": {
+            "noTip": "noWords"
+          },
+          "mithal_ya": {
+            "noTip": "noWords"
+          },
+          "ajwaf_waw": "voice-written-the-same",
+          "ajwaf_ya": "voice-written-the-same",
+          "naqis_waw": {
+            "noTip": "noWords"
+          },
+          "naqis_ya": {
+            "noTip": "noWords"
+          },
+          "lafif_mafruq": {
+            "noTip": "noWords"
+          },
+          "lafif_maqrun": {
+            "noTip": "noWords"
+          }
+        }
+      }
     },
     {
       "id": "voiceOfAnAmr",
@@ -2429,8 +2460,8 @@
               "mithal_ya": "produce-madi-hum-waw-alif",
               "ajwaf_waw": "produce-madi-hum-waw-alif",
               "ajwaf_ya": "produce-madi-hum-waw-alif",
-              "naqis_waw": "produce-madi-hum-waw-alif",
-              "naqis_ya": "produce-madi-hum-waw-alif",
+              "naqis_waw": "produce-madi-hum-naqis",
+              "naqis_ya": "produce-madi-hum-naqis",
               "lafif_mafruq": {
                 "noTip": "noWords"
               },
@@ -2449,8 +2480,8 @@
               "mithal_ya": "produce-madi-hiya-sukun",
               "ajwaf_waw": "produce-madi-hiya-sukun",
               "ajwaf_ya": "produce-madi-hiya-sukun",
-              "naqis_waw": "produce-madi-hiya-sukun",
-              "naqis_ya": "produce-madi-hiya-sukun",
+              "naqis_waw": "produce-madi-hiya-naqis",
+              "naqis_ya": "produce-madi-hiya-naqis",
               "lafif_mafruq": {
                 "noTip": "noWords"
               },
@@ -4008,7 +4039,7 @@
             "boxes": {
               "salim": "produce-madi-majhul-vowels",
               "mahmuz": "produce-madi-majhul-vowels",
-              "mudaaf": "produce-madi-majhul-vowels",
+              "mudaaf": "produce-madi-majhul-mudaaf",
               "mithal_waw": "produce-madi-majhul-vowels",
               "mithal_ya": "produce-madi-majhul-vowels",
               "ajwaf_waw": "produce-madi-first-vowel",
@@ -4184,7 +4215,7 @@
             "boxes": {
               "salim": "produce-madi-majhul-vowels",
               "mahmuz": "produce-madi-majhul-vowels",
-              "mudaaf": "produce-madi-majhul-vowels",
+              "mudaaf": "produce-madi-majhul-mudaaf",
               "mithal_waw": "produce-madi-majhul-vowels",
               "mithal_ya": "produce-madi-majhul-vowels",
               "ajwaf_waw": "produce-madi-first-vowel",
@@ -4276,7 +4307,7 @@
             "boxes": {
               "salim": "produce-mudari-forms-ii-to-iv-vowels",
               "mahmuz": "produce-mudari-forms-ii-to-iv-vowels",
-              "mudaaf": "produce-mudari-forms-ii-to-iv-vowels",
+              "mudaaf": "produce-mudari-mudaaf-kasra",
               "mithal_waw": "produce-mudari-forms-ii-to-iv-vowels",
               "mithal_ya": "produce-mudari-forms-ii-to-iv-vowels",
               "ajwaf_waw": "produce-mudari-prefix-vowel",
@@ -4424,7 +4455,7 @@
             "boxes": {
               "salim": "produce-mudari-forms-vii-to-x-vowels",
               "mahmuz": "produce-mudari-forms-vii-to-x-vowels",
-              "mudaaf": "produce-mudari-forms-vii-to-x-vowels",
+              "mudaaf": "produce-mudari-mudaaf-kasra",
               "mithal_waw": "produce-mudari-forms-vii-to-x-vowels",
               "mithal_ya": "produce-mudari-forms-vii-to-x-vowels",
               "ajwaf_waw": "produce-mudari-prefix-vowel",
@@ -5025,8 +5056,8 @@
               "mudaaf": "produce-form-ii-letters",
               "mithal_waw": "produce-form-ii-letters",
               "mithal_ya": "produce-form-ii-letters",
-              "ajwaf_waw": "produce-form-ii-letters",
-              "ajwaf_ya": "produce-form-ii-letters",
+              "ajwaf_waw": "produce-form-ii-letters-ajwaf",
+              "ajwaf_ya": "produce-form-ii-letters-ajwaf",
               "naqis_waw": "produce-form-ii-letters",
               "naqis_ya": "produce-form-ii-letters",
               "lafif_mafruq": {
@@ -5045,8 +5076,8 @@
               "mudaaf": "produce-form-iii-letters",
               "mithal_waw": "produce-form-iii-letters",
               "mithal_ya": "produce-form-iii-letters",
-              "ajwaf_waw": "produce-form-iii-letters",
-              "ajwaf_ya": "produce-form-iii-letters",
+              "ajwaf_waw": "produce-form-iii-letters-ajwaf",
+              "ajwaf_ya": "produce-form-iii-letters-ajwaf",
               "naqis_waw": "produce-form-iii-letters",
               "naqis_ya": "produce-form-iii-letters",
               "lafif_mafruq": {
@@ -5066,9 +5097,9 @@
               },
               "mudaaf": "produce-form-iv-letters",
               "mithal_waw": "produce-form-iv-letters",
-              "mithal_ya": "produce-form-iv-letters",
-              "ajwaf_waw": "produce-form-iv-letters",
-              "ajwaf_ya": "produce-form-iv-letters",
+              "mithal_ya": "produce-form-iv-letters-mithal-ya",
+              "ajwaf_waw": "produce-form-iv-letters-ajwaf",
+              "ajwaf_ya": "produce-form-iv-letters-ajwaf",
               "naqis_waw": "produce-form-iv-letters",
               "naqis_ya": "produce-form-iv-letters",
               "lafif_mafruq": {
@@ -5087,8 +5118,8 @@
               "mudaaf": "produce-form-v-letters",
               "mithal_waw": "produce-form-v-letters",
               "mithal_ya": "produce-form-v-letters",
-              "ajwaf_waw": "produce-form-v-letters",
-              "ajwaf_ya": "produce-form-v-letters",
+              "ajwaf_waw": "produce-form-v-letters-ajwaf",
+              "ajwaf_ya": "produce-form-v-letters-ajwaf",
               "naqis_waw": "produce-form-v-letters",
               "naqis_ya": "produce-form-v-letters",
               "lafif_mafruq": {
@@ -5107,8 +5138,8 @@
               "mudaaf": "produce-form-vi-letters",
               "mithal_waw": "produce-form-vi-letters",
               "mithal_ya": "produce-form-vi-letters",
-              "ajwaf_waw": "produce-form-vi-letters",
-              "ajwaf_ya": "produce-form-vi-letters",
+              "ajwaf_waw": "produce-form-vi-letters-ajwaf",
+              "ajwaf_ya": "produce-form-vi-letters-ajwaf",
               "naqis_waw": "produce-form-vi-letters",
               "naqis_ya": "produce-form-vi-letters",
               "lafif_mafruq": {
@@ -5219,8 +5250,8 @@
               "mudaaf": "produce-form-x-letters",
               "mithal_waw": "produce-form-x-letters",
               "mithal_ya": "produce-form-x-letters",
-              "ajwaf_waw": "produce-form-x-letters",
-              "ajwaf_ya": "produce-form-x-letters",
+              "ajwaf_waw": "produce-form-x-letters-ajwaf",
+              "ajwaf_ya": "produce-form-x-letters-ajwaf",
               "naqis_waw": "produce-form-x-letters",
               "naqis_ya": "produce-form-x-letters",
               "lafif_mafruq": {

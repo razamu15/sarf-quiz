@@ -173,6 +173,7 @@ Your decisions. Every agent brief carries these.
 | D156 | **The tips are JSON files**, so the editor saves straight into what the app ships (choice 146). Replaces D114's "Swift only". | 2026-12-12 |
 | D157 | **Ism āla: real words only.** Only verbs with a tool noun in the dictionary have one, stored with its English. Declined: building one by pattern for every verb (spec D-114). | 2026-12-12 |
 | D158 | **Ism ẓarf: Form I only**, by its rule with stored exceptions. Declined: every form (spec D-115). | 2026-12-12 |
+| D159 | **Tips are written the way the owner's own ṣarf notes explain things:** the sign, then why, broken down by verb type, with the notes' examples. Built on, not yet confirmed: terms are spelled as on the app's chips (majhūl, not majhool), and the notes' slang is left out. | 2026-12-12 |
 
 ## Choices
 

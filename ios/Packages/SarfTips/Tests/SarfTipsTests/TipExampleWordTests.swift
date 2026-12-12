@@ -1,4 +1,4 @@
-// The words in the pronoun, doer, gender, person, number and form tips are words the app would write itself.
+// The words in the tips' examples are words the app would write itself.
 
 import SarfCore
 import Testing
@@ -9,8 +9,7 @@ struct TipExampleWordTests {
     /// Each is a word of a bundled lexicon, vowel for vowel. An entry can hold a
     /// particle, لَنْ يَكْتُبَا, or a past with its present, آخَذَ يُؤَاخِذُ.
     @Test func everyExampleIsAnEngineWord() throws {
-        let rows = ["pronoun-", "doer-", "gender-", "person-", "number-", "form-"]
-        let tips = TipBook.bundled.tips.values.filter { tip in rows.contains { tip.id.hasPrefix($0) } }
+        let tips = TipBook.bundled.tips.values
         let engineWords = try Self.engineWords()
         var examples = 0
         for tip in tips {
@@ -36,6 +35,7 @@ struct TipExampleWordTests {
                             conjugation.conjugate(ConjugationSpec(root: root, form: form, shape: shape), slot: slot)
                         })
                     }
+                    words.formUnion(DerivedNounType.allCases.compactMap { conjugation.derivedNoun(root, form: form, type: $0) })
                 }
             }
         }

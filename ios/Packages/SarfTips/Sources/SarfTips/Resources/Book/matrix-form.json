@@ -25,8 +25,8 @@
               "mudaaf": "form-madi-i-ii-mudaaf",
               "mithal_waw": "form-madi-i-ii",
               "mithal_ya": "form-madi-i-ii",
-              "ajwaf_waw": "form-madi-i-ii",
-              "ajwaf_ya": "form-madi-i-ii",
+              "ajwaf_waw": "form-madi-i-ii-ajwaf",
+              "ajwaf_ya": "form-madi-i-ii-ajwaf",
               "naqis_waw": "form-madi-i-ii",
               "naqis_ya": "form-madi-i-ii",
               "lafif_mafruq": {
@@ -71,11 +71,11 @@
                 "boxes": {
                   "salim": "form-madi-i-iv",
                   "mahmuz": "form-madi-i-iv-hamza",
-                  "mudaaf": "form-madi-i-iv",
+                  "mudaaf": "form-madi-i-iv-mudaaf",
                   "mithal_waw": "form-madi-i-iv",
                   "mithal_ya": "form-madi-i-iv",
-                  "ajwaf_waw": "form-madi-i-iv",
-                  "ajwaf_ya": "form-madi-i-iv",
+                  "ajwaf_waw": "form-madi-i-iv-ajwaf",
+                  "ajwaf_ya": "form-madi-i-iv-ajwaf",
                   "naqis_waw": "form-madi-i-iv",
                   "naqis_ya": "form-madi-i-iv",
                   "lafif_mafruq": {
@@ -91,11 +91,11 @@
                 "boxes": {
                   "salim": "form-madi-i-iv",
                   "mahmuz": "form-madi-i-iv-hamza-majhul",
-                  "mudaaf": "form-madi-i-iv",
+                  "mudaaf": "form-madi-i-iv-mudaaf",
                   "mithal_waw": "form-madi-i-iv",
                   "mithal_ya": "form-madi-i-iv",
-                  "ajwaf_waw": "form-madi-i-iv",
-                  "ajwaf_ya": "form-madi-i-iv",
+                  "ajwaf_waw": "form-madi-i-iv-ajwaf",
+                  "ajwaf_ya": "form-madi-i-iv-ajwaf",
                   "naqis_waw": "form-madi-i-iv",
                   "naqis_ya": "form-madi-i-iv",
                   "lafif_mafruq": {
@@ -108,11 +108,49 @@
               }
             }
           },
-          "V": "form-madi-i-v",
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-madi-i-v",
+              "mahmuz": "form-madi-i-v",
+              "mudaaf": "form-madi-i-v-mudaaf",
+              "mithal_waw": "form-madi-i-v",
+              "mithal_ya": "form-madi-i-v",
+              "ajwaf_waw": "form-madi-i-v",
+              "ajwaf_ya": "form-madi-i-v",
+              "naqis_waw": "form-madi-i-v",
+              "naqis_ya": "form-madi-i-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
           "VI": {
             "splitBy": "voice",
             "boxes": {
-              "malum": "form-madi-i-vi",
+              "malum": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "form-madi-i-vi",
+                  "mahmuz": "form-madi-i-vi",
+                  "mudaaf": "form-madi-i-vi",
+                  "mithal_waw": "form-madi-i-vi",
+                  "mithal_ya": "form-madi-i-vi",
+                  "ajwaf_waw": "form-madi-i-vi-ajwaf",
+                  "ajwaf_ya": "form-madi-i-vi-ajwaf",
+                  "naqis_waw": "form-madi-i-vi",
+                  "naqis_ya": "form-madi-i-vi",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
               "majhul": "form-madi-i-vi-majhul"
             }
           },
@@ -124,7 +162,7 @@
               "mahmuz": "form-madi-i-viii",
               "mudaaf": "form-madi-i-viii",
               "mithal_waw": "form-madi-i-viii-mithal",
-              "mithal_ya": "form-madi-i-viii-mithal",
+              "mithal_ya": "form-madi-i-viii",
               "ajwaf_waw": "form-madi-i-viii",
               "ajwaf_ya": "form-madi-i-viii",
               "naqis_waw": "form-madi-i-viii",
@@ -151,8 +189,8 @@
               "mudaaf": "form-madi-i-ii-mudaaf",
               "mithal_waw": "form-madi-i-ii",
               "mithal_ya": "form-madi-i-ii",
-              "ajwaf_waw": "form-madi-i-ii",
-              "ajwaf_ya": "form-madi-i-ii",
+              "ajwaf_waw": "form-madi-i-ii-ajwaf",
+              "ajwaf_ya": "form-madi-i-ii-ajwaf",
               "naqis_waw": "form-madi-i-ii",
               "naqis_ya": "form-madi-i-ii",
               "lafif_mafruq": {
@@ -191,7 +229,7 @@
                 "boxes": {
                   "salim": "form-madi-ii-iii-majhul",
                   "mahmuz": "form-madi-ii-iii-majhul",
-                  "mudaaf": "form-madi-ii-iii-majhul",
+                  "mudaaf": "form-madi-ii-iii-mudaaf-majhul",
                   "mithal_waw": "form-madi-ii-iii-majhul",
                   "mithal_ya": "form-madi-ii-iii-majhul",
                   "ajwaf_waw": "form-madi-ii-iii-ajwaf-majhul",
@@ -219,10 +257,10 @@
                   "mudaaf": "form-madi-ii-iv-mudaaf",
                   "mithal_waw": "form-madi-ii-iv",
                   "mithal_ya": "form-madi-ii-iv",
-                  "ajwaf_waw": "form-madi-ii-iv",
-                  "ajwaf_ya": "form-madi-ii-iv",
+                  "ajwaf_waw": "form-madi-ii-iv-ajwaf",
+                  "ajwaf_ya": "form-madi-ii-iv-ajwaf",
                   "naqis_waw": "form-madi-ii-iv",
-                  "naqis_ya": "form-madi-ii-iv-hamza",
+                  "naqis_ya": "form-madi-ii-iv-naqis-ya",
                   "lafif_mafruq": {
                     "noTip": "noWords"
                   },
@@ -239,10 +277,10 @@
                   "mudaaf": "form-madi-ii-iv-mudaaf",
                   "mithal_waw": "form-madi-ii-iv",
                   "mithal_ya": "form-madi-ii-iv",
-                  "ajwaf_waw": "form-madi-ii-iv",
-                  "ajwaf_ya": "form-madi-ii-iv",
+                  "ajwaf_waw": "form-madi-ii-iv-ajwaf",
+                  "ajwaf_ya": "form-madi-ii-iv-ajwaf",
                   "naqis_waw": "form-madi-ii-iv",
-                  "naqis_ya": "form-madi-ii-iv-hamza-majhul",
+                  "naqis_ya": "form-madi-ii-iv-naqis-ya",
                   "lafif_mafruq": {
                     "noTip": "noWords"
                   },
@@ -307,7 +345,7 @@
               "mahmuz": "form-madi-ii-viii",
               "mudaaf": "form-madi-ii-viii-mudaaf",
               "mithal_waw": "form-madi-ii-viii-mithal",
-              "mithal_ya": "form-madi-ii-viii-mithal",
+              "mithal_ya": "form-madi-ii-viii",
               "ajwaf_waw": "form-madi-ii-viii",
               "ajwaf_ya": "form-madi-ii-viii",
               "naqis_waw": "form-madi-ii-viii",
@@ -399,7 +437,7 @@
                 "boxes": {
                   "salim": "form-madi-ii-iii-majhul",
                   "mahmuz": "form-madi-ii-iii-majhul",
-                  "mudaaf": "form-madi-ii-iii-majhul",
+                  "mudaaf": "form-madi-ii-iii-mudaaf-majhul",
                   "mithal_waw": "form-madi-ii-iii-majhul",
                   "mithal_ya": "form-madi-ii-iii-majhul",
                   "ajwaf_waw": "form-madi-ii-iii-ajwaf-majhul",
@@ -530,7 +568,7 @@
                   "mahmuz": "form-madi-iii-viii",
                   "mudaaf": "form-madi-iii-viii",
                   "mithal_waw": "form-madi-iii-viii-mithal",
-                  "mithal_ya": "form-madi-iii-viii-mithal",
+                  "mithal_ya": "form-madi-iii-viii",
                   "ajwaf_waw": "form-madi-iii-viii",
                   "ajwaf_ya": "form-madi-iii-viii",
                   "naqis_waw": "form-madi-iii-viii",
@@ -550,7 +588,7 @@
                   "mahmuz": "form-madi-iii-viii-majhul",
                   "mudaaf": "form-madi-iii-viii-majhul",
                   "mithal_waw": "form-madi-iii-viii-mithal-majhul",
-                  "mithal_ya": "form-madi-iii-viii-mithal-majhul",
+                  "mithal_ya": "form-madi-iii-viii-majhul",
                   "ajwaf_waw": "form-madi-iii-viii-majhul",
                   "ajwaf_ya": "form-madi-iii-viii-majhul",
                   "naqis_waw": "form-madi-iii-viii-majhul",
@@ -604,11 +642,11 @@
                 "boxes": {
                   "salim": "form-madi-i-iv",
                   "mahmuz": "form-madi-i-iv-hamza",
-                  "mudaaf": "form-madi-i-iv",
+                  "mudaaf": "form-madi-i-iv-mudaaf",
                   "mithal_waw": "form-madi-i-iv",
                   "mithal_ya": "form-madi-i-iv",
-                  "ajwaf_waw": "form-madi-i-iv",
-                  "ajwaf_ya": "form-madi-i-iv",
+                  "ajwaf_waw": "form-madi-i-iv-ajwaf",
+                  "ajwaf_ya": "form-madi-i-iv-ajwaf",
                   "naqis_waw": "form-madi-i-iv",
                   "naqis_ya": "form-madi-i-iv",
                   "lafif_mafruq": {
@@ -624,11 +662,11 @@
                 "boxes": {
                   "salim": "form-madi-i-iv",
                   "mahmuz": "form-madi-i-iv-hamza-majhul",
-                  "mudaaf": "form-madi-i-iv",
+                  "mudaaf": "form-madi-i-iv-mudaaf",
                   "mithal_waw": "form-madi-i-iv",
                   "mithal_ya": "form-madi-i-iv",
-                  "ajwaf_waw": "form-madi-i-iv",
-                  "ajwaf_ya": "form-madi-i-iv",
+                  "ajwaf_waw": "form-madi-i-iv-ajwaf",
+                  "ajwaf_ya": "form-madi-i-iv-ajwaf",
                   "naqis_waw": "form-madi-i-iv",
                   "naqis_ya": "form-madi-i-iv",
                   "lafif_mafruq": {
@@ -652,10 +690,10 @@
                   "mudaaf": "form-madi-ii-iv-mudaaf",
                   "mithal_waw": "form-madi-ii-iv",
                   "mithal_ya": "form-madi-ii-iv",
-                  "ajwaf_waw": "form-madi-ii-iv",
-                  "ajwaf_ya": "form-madi-ii-iv",
+                  "ajwaf_waw": "form-madi-ii-iv-ajwaf",
+                  "ajwaf_ya": "form-madi-ii-iv-ajwaf",
                   "naqis_waw": "form-madi-ii-iv",
-                  "naqis_ya": "form-madi-ii-iv-hamza",
+                  "naqis_ya": "form-madi-ii-iv-naqis-ya",
                   "lafif_mafruq": {
                     "noTip": "noWords"
                   },
@@ -672,10 +710,10 @@
                   "mudaaf": "form-madi-ii-iv-mudaaf",
                   "mithal_waw": "form-madi-ii-iv",
                   "mithal_ya": "form-madi-ii-iv",
-                  "ajwaf_waw": "form-madi-ii-iv",
-                  "ajwaf_ya": "form-madi-ii-iv",
+                  "ajwaf_waw": "form-madi-ii-iv-ajwaf",
+                  "ajwaf_ya": "form-madi-ii-iv-ajwaf",
                   "naqis_waw": "form-madi-ii-iv",
-                  "naqis_ya": "form-madi-ii-iv-hamza-majhul",
+                  "naqis_ya": "form-madi-ii-iv-naqis-ya",
                   "lafif_mafruq": {
                     "noTip": "noWords"
                   },
@@ -747,7 +785,7 @@
               "mahmuz": "form-madi-iv-viii",
               "mudaaf": "form-madi-iv-viii",
               "mithal_waw": "form-madi-iv-viii-mithal",
-              "mithal_ya": "form-madi-iv-viii-mithal",
+              "mithal_ya": "form-madi-iv-viii",
               "ajwaf_waw": "form-madi-iv-viii",
               "ajwaf_ya": "form-madi-iv-viii",
               "naqis_waw": "form-madi-iv-viii",
@@ -766,7 +804,26 @@
           "X": "form-madi-iv-x"
         },
         "V": {
-          "I": "form-madi-i-v",
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-madi-i-v",
+              "mahmuz": "form-madi-i-v",
+              "mudaaf": "form-madi-i-v-mudaaf",
+              "mithal_waw": "form-madi-i-v",
+              "mithal_ya": "form-madi-i-v",
+              "ajwaf_waw": "form-madi-i-v",
+              "ajwaf_ya": "form-madi-i-v",
+              "naqis_waw": "form-madi-i-v",
+              "naqis_ya": "form-madi-i-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
           "II": "form-madi-ii-v",
           "III": {
             "splitBy": "voice",
@@ -848,7 +905,7 @@
               "mahmuz": "form-madi-v-viii",
               "mudaaf": "form-madi-v-viii",
               "mithal_waw": "form-madi-v-viii-mithal",
-              "mithal_ya": "form-madi-v-viii-mithal",
+              "mithal_ya": "form-madi-v-viii",
               "ajwaf_waw": "form-madi-v-viii",
               "ajwaf_ya": "form-madi-v-viii",
               "naqis_waw": "form-madi-v-viii",
@@ -870,7 +927,26 @@
           "I": {
             "splitBy": "voice",
             "boxes": {
-              "malum": "form-madi-i-vi",
+              "malum": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "form-madi-i-vi",
+                  "mahmuz": "form-madi-i-vi",
+                  "mudaaf": "form-madi-i-vi",
+                  "mithal_waw": "form-madi-i-vi",
+                  "mithal_ya": "form-madi-i-vi",
+                  "ajwaf_waw": "form-madi-i-vi-ajwaf",
+                  "ajwaf_ya": "form-madi-i-vi-ajwaf",
+                  "naqis_waw": "form-madi-i-vi",
+                  "naqis_ya": "form-madi-i-vi",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
               "majhul": "form-madi-i-vi-majhul"
             }
           },
@@ -976,7 +1052,7 @@
                   "mahmuz": "form-madi-vi-viii",
                   "mudaaf": "form-madi-vi-viii",
                   "mithal_waw": "form-madi-vi-viii-mithal",
-                  "mithal_ya": "form-madi-vi-viii-mithal",
+                  "mithal_ya": "form-madi-vi-viii",
                   "ajwaf_waw": "form-madi-vi-viii",
                   "ajwaf_ya": "form-madi-vi-viii",
                   "naqis_waw": "form-madi-vi-viii",
@@ -1116,7 +1192,7 @@
               "mahmuz": "form-madi-i-viii",
               "mudaaf": "form-madi-i-viii",
               "mithal_waw": "form-madi-i-viii-mithal",
-              "mithal_ya": "form-madi-i-viii-mithal",
+              "mithal_ya": "form-madi-i-viii",
               "ajwaf_waw": "form-madi-i-viii",
               "ajwaf_ya": "form-madi-i-viii",
               "naqis_waw": "form-madi-i-viii",
@@ -1136,7 +1212,7 @@
               "mahmuz": "form-madi-ii-viii",
               "mudaaf": "form-madi-ii-viii-mudaaf",
               "mithal_waw": "form-madi-ii-viii-mithal",
-              "mithal_ya": "form-madi-ii-viii-mithal",
+              "mithal_ya": "form-madi-ii-viii",
               "ajwaf_waw": "form-madi-ii-viii",
               "ajwaf_ya": "form-madi-ii-viii",
               "naqis_waw": "form-madi-ii-viii",
@@ -1159,7 +1235,7 @@
                   "mahmuz": "form-madi-iii-viii",
                   "mudaaf": "form-madi-iii-viii",
                   "mithal_waw": "form-madi-iii-viii-mithal",
-                  "mithal_ya": "form-madi-iii-viii-mithal",
+                  "mithal_ya": "form-madi-iii-viii",
                   "ajwaf_waw": "form-madi-iii-viii",
                   "ajwaf_ya": "form-madi-iii-viii",
                   "naqis_waw": "form-madi-iii-viii",
@@ -1179,7 +1255,7 @@
                   "mahmuz": "form-madi-iii-viii-majhul",
                   "mudaaf": "form-madi-iii-viii-majhul",
                   "mithal_waw": "form-madi-iii-viii-mithal-majhul",
-                  "mithal_ya": "form-madi-iii-viii-mithal-majhul",
+                  "mithal_ya": "form-madi-iii-viii-majhul",
                   "ajwaf_waw": "form-madi-iii-viii-majhul",
                   "ajwaf_ya": "form-madi-iii-viii-majhul",
                   "naqis_waw": "form-madi-iii-viii-majhul",
@@ -1201,7 +1277,7 @@
               "mahmuz": "form-madi-iv-viii",
               "mudaaf": "form-madi-iv-viii",
               "mithal_waw": "form-madi-iv-viii-mithal",
-              "mithal_ya": "form-madi-iv-viii-mithal",
+              "mithal_ya": "form-madi-iv-viii",
               "ajwaf_waw": "form-madi-iv-viii",
               "ajwaf_ya": "form-madi-iv-viii",
               "naqis_waw": "form-madi-iv-viii",
@@ -1221,7 +1297,7 @@
               "mahmuz": "form-madi-v-viii",
               "mudaaf": "form-madi-v-viii",
               "mithal_waw": "form-madi-v-viii-mithal",
-              "mithal_ya": "form-madi-v-viii-mithal",
+              "mithal_ya": "form-madi-v-viii",
               "ajwaf_waw": "form-madi-v-viii",
               "ajwaf_ya": "form-madi-v-viii",
               "naqis_waw": "form-madi-v-viii",
@@ -1244,7 +1320,7 @@
                   "mahmuz": "form-madi-vi-viii",
                   "mudaaf": "form-madi-vi-viii",
                   "mithal_waw": "form-madi-vi-viii-mithal",
-                  "mithal_ya": "form-madi-vi-viii-mithal",
+                  "mithal_ya": "form-madi-vi-viii",
                   "ajwaf_waw": "form-madi-vi-viii",
                   "ajwaf_ya": "form-madi-vi-viii",
                   "naqis_waw": "form-madi-vi-viii",
@@ -1313,7 +1389,7 @@
               "mahmuz": "form-madi-viii-x",
               "mudaaf": "form-madi-viii-x",
               "mithal_waw": "form-madi-viii-x-mithal",
-              "mithal_ya": "form-madi-viii-x-mithal",
+              "mithal_ya": "form-madi-viii-x",
               "ajwaf_waw": "form-madi-viii-x",
               "ajwaf_ya": "form-madi-viii-x",
               "naqis_waw": "form-madi-viii-x",
@@ -1421,7 +1497,7 @@
               "mahmuz": "form-madi-viii-x",
               "mudaaf": "form-madi-viii-x",
               "mithal_waw": "form-madi-viii-x-mithal",
-              "mithal_ya": "form-madi-viii-x-mithal",
+              "mithal_ya": "form-madi-viii-x",
               "ajwaf_waw": "form-madi-viii-x",
               "ajwaf_ya": "form-madi-viii-x",
               "naqis_waw": "form-madi-viii-x",
@@ -1457,22 +1533,47 @@
       "cells": {
         "I": {
           "II": {
-            "splitBy": "verbType",
+            "splitBy": "voice",
             "boxes": {
-              "salim": "form-mudari-i-ii",
-              "mahmuz": "form-mudari-i-ii",
-              "mudaaf": "form-mudari-i-ii-mudaaf",
-              "mithal_waw": "form-mudari-i-ii",
-              "mithal_ya": "form-mudari-i-ii",
-              "ajwaf_waw": "form-mudari-i-ii",
-              "ajwaf_ya": "form-mudari-i-ii",
-              "naqis_waw": "form-mudari-i-ii",
-              "naqis_ya": "form-mudari-i-ii",
-              "lafif_mafruq": {
-                "noTip": "noWords"
+              "malum": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "form-mudari-i-ii",
+                  "mahmuz": "form-mudari-i-ii",
+                  "mudaaf": "form-mudari-i-ii-mudaaf",
+                  "mithal_waw": "form-mudari-i-ii-mithal-waw",
+                  "mithal_ya": "form-mudari-i-ii",
+                  "ajwaf_waw": "form-mudari-i-ii-ajwaf",
+                  "ajwaf_ya": "form-mudari-i-ii-ajwaf",
+                  "naqis_waw": "form-mudari-i-ii",
+                  "naqis_ya": "form-mudari-i-ii",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
               },
-              "lafif_maqrun": {
-                "noTip": "noWords"
+              "majhul": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "form-mudari-i-ii",
+                  "mahmuz": "form-mudari-i-ii",
+                  "mudaaf": "form-mudari-i-ii-mudaaf",
+                  "mithal_waw": "form-mudari-i-ii",
+                  "mithal_ya": "form-mudari-i-ii",
+                  "ajwaf_waw": "form-mudari-i-ii-ajwaf",
+                  "ajwaf_ya": "form-mudari-i-ii-ajwaf",
+                  "naqis_waw": "form-mudari-i-ii",
+                  "naqis_ya": "form-mudari-i-ii",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
               }
             }
           },
@@ -1505,10 +1606,10 @@
                   "salim": "form-mudari-i-iv",
                   "mahmuz": "form-mudari-i-iv-hamza",
                   "mudaaf": "form-mudari-i-iv",
-                  "mithal_waw": "form-mudari-i-iv",
-                  "mithal_ya": "form-mudari-i-iv",
-                  "ajwaf_waw": "form-mudari-i-iv",
-                  "ajwaf_ya": "form-mudari-i-iv",
+                  "mithal_waw": "form-mudari-i-iv-mithal-waw",
+                  "mithal_ya": "form-mudari-i-iv-mithal-ya",
+                  "ajwaf_waw": "form-mudari-i-iv-ajwaf",
+                  "ajwaf_ya": "form-mudari-i-iv-ajwaf",
                   "naqis_waw": "form-mudari-i-iv",
                   "naqis_ya": "form-mudari-i-iv",
                   "lafif_mafruq": {
@@ -1522,8 +1623,46 @@
               "majhul": "form-mudari-i-iv-majhul"
             }
           },
-          "V": "form-mudari-i-v",
-          "VI": "form-mudari-i-vi",
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-mudari-i-v",
+              "mahmuz": "form-mudari-i-v",
+              "mudaaf": "form-mudari-i-v-mudaaf",
+              "mithal_waw": "form-mudari-i-v",
+              "mithal_ya": "form-mudari-i-v",
+              "ajwaf_waw": "form-mudari-i-v",
+              "ajwaf_ya": "form-mudari-i-v",
+              "naqis_waw": "form-mudari-i-v",
+              "naqis_ya": "form-mudari-i-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-mudari-i-vi",
+              "mahmuz": "form-mudari-i-vi",
+              "mudaaf": "form-mudari-i-vi",
+              "mithal_waw": "form-mudari-i-vi",
+              "mithal_ya": "form-mudari-i-vi",
+              "ajwaf_waw": "form-mudari-i-vi-ajwaf",
+              "ajwaf_ya": "form-mudari-i-vi-ajwaf",
+              "naqis_waw": "form-mudari-i-vi",
+              "naqis_ya": "form-mudari-i-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
           "VII": "form-mudari-i-vii",
           "VIII": {
             "splitBy": "verbType",
@@ -1532,7 +1671,7 @@
               "mahmuz": "form-mudari-i-viii",
               "mudaaf": "form-mudari-i-viii",
               "mithal_waw": "form-mudari-i-viii-mithal",
-              "mithal_ya": "form-mudari-i-viii-mithal",
+              "mithal_ya": "form-mudari-i-viii",
               "ajwaf_waw": "form-mudari-i-viii",
               "ajwaf_ya": "form-mudari-i-viii",
               "naqis_waw": "form-mudari-i-viii",
@@ -1552,22 +1691,47 @@
         },
         "II": {
           "I": {
-            "splitBy": "verbType",
+            "splitBy": "voice",
             "boxes": {
-              "salim": "form-mudari-i-ii",
-              "mahmuz": "form-mudari-i-ii",
-              "mudaaf": "form-mudari-i-ii-mudaaf",
-              "mithal_waw": "form-mudari-i-ii",
-              "mithal_ya": "form-mudari-i-ii",
-              "ajwaf_waw": "form-mudari-i-ii",
-              "ajwaf_ya": "form-mudari-i-ii",
-              "naqis_waw": "form-mudari-i-ii",
-              "naqis_ya": "form-mudari-i-ii",
-              "lafif_mafruq": {
-                "noTip": "noWords"
+              "malum": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "form-mudari-i-ii",
+                  "mahmuz": "form-mudari-i-ii",
+                  "mudaaf": "form-mudari-i-ii-mudaaf",
+                  "mithal_waw": "form-mudari-i-ii-mithal-waw",
+                  "mithal_ya": "form-mudari-i-ii",
+                  "ajwaf_waw": "form-mudari-i-ii-ajwaf",
+                  "ajwaf_ya": "form-mudari-i-ii-ajwaf",
+                  "naqis_waw": "form-mudari-i-ii",
+                  "naqis_ya": "form-mudari-i-ii",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
               },
-              "lafif_maqrun": {
-                "noTip": "noWords"
+              "majhul": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "form-mudari-i-ii",
+                  "mahmuz": "form-mudari-i-ii",
+                  "mudaaf": "form-mudari-i-ii-mudaaf",
+                  "mithal_waw": "form-mudari-i-ii",
+                  "mithal_ya": "form-mudari-i-ii",
+                  "ajwaf_waw": "form-mudari-i-ii-ajwaf",
+                  "ajwaf_ya": "form-mudari-i-ii-ajwaf",
+                  "naqis_waw": "form-mudari-i-ii",
+                  "naqis_ya": "form-mudari-i-ii",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
               }
             }
           },
@@ -1598,9 +1762,9 @@
               "mahmuz": "form-mudari-ii-iv",
               "mudaaf": "form-mudari-ii-iv-mudaaf",
               "mithal_waw": "form-mudari-ii-iv",
-              "mithal_ya": "form-mudari-ii-iv",
-              "ajwaf_waw": "form-mudari-ii-iv",
-              "ajwaf_ya": "form-mudari-ii-iv",
+              "mithal_ya": "form-mudari-ii-iv-mithal-ya",
+              "ajwaf_waw": "form-mudari-ii-iv-ajwaf",
+              "ajwaf_ya": "form-mudari-ii-iv-ajwaf",
               "naqis_waw": "form-mudari-ii-iv",
               "naqis_ya": "form-mudari-ii-iv",
               "lafif_mafruq": {
@@ -1611,7 +1775,32 @@
               }
             }
           },
-          "V": "form-mudari-ii-v",
+          "V": {
+            "splitBy": "voice",
+            "boxes": {
+              "malum": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "form-mudari-ii-v",
+                  "mahmuz": "form-mudari-ii-v",
+                  "mudaaf": "form-mudari-ii-v",
+                  "mithal_waw": "form-mudari-ii-v",
+                  "mithal_ya": "form-mudari-ii-v",
+                  "ajwaf_waw": "form-mudari-ii-v",
+                  "ajwaf_ya": "form-mudari-ii-v",
+                  "naqis_waw": "form-mudari-ii-v-naqis",
+                  "naqis_ya": "form-mudari-ii-v-naqis",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "majhul": "form-mudari-ii-v"
+            }
+          },
           "VI": {
             "splitBy": "verbType",
             "boxes": {
@@ -1659,7 +1848,7 @@
               "mahmuz": "form-mudari-ii-viii",
               "mudaaf": "form-mudari-ii-viii-mudaaf",
               "mithal_waw": "form-mudari-ii-viii-mithal",
-              "mithal_ya": "form-mudari-ii-viii-mithal",
+              "mithal_ya": "form-mudari-ii-viii",
               "ajwaf_waw": "form-mudari-ii-viii",
               "ajwaf_ya": "form-mudari-ii-viii",
               "naqis_waw": "form-mudari-ii-viii",
@@ -1758,7 +1947,32 @@
             }
           },
           "V": "form-mudari-iii-v",
-          "VI": "form-mudari-iii-vi",
+          "VI": {
+            "splitBy": "voice",
+            "boxes": {
+              "malum": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "form-mudari-iii-vi",
+                  "mahmuz": "form-mudari-iii-vi",
+                  "mudaaf": "form-mudari-iii-vi",
+                  "mithal_waw": "form-mudari-iii-vi",
+                  "mithal_ya": "form-mudari-iii-vi",
+                  "ajwaf_waw": "form-mudari-iii-vi",
+                  "ajwaf_ya": "form-mudari-iii-vi",
+                  "naqis_waw": "form-mudari-iii-vi-naqis",
+                  "naqis_ya": "form-mudari-iii-vi-naqis",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "majhul": "form-mudari-iii-vi"
+            }
+          },
           "VII": {
             "splitBy": "verbType",
             "boxes": {
@@ -1786,7 +2000,7 @@
               "mahmuz": "form-mudari-iii-viii",
               "mudaaf": "form-mudari-iii-viii",
               "mithal_waw": "form-mudari-iii-viii-mithal",
-              "mithal_ya": "form-mudari-iii-viii-mithal",
+              "mithal_ya": "form-mudari-iii-viii",
               "ajwaf_waw": "form-mudari-iii-viii",
               "ajwaf_ya": "form-mudari-iii-viii",
               "naqis_waw": "form-mudari-iii-viii",
@@ -1833,10 +2047,10 @@
                   "salim": "form-mudari-i-iv",
                   "mahmuz": "form-mudari-i-iv-hamza",
                   "mudaaf": "form-mudari-i-iv",
-                  "mithal_waw": "form-mudari-i-iv",
-                  "mithal_ya": "form-mudari-i-iv",
-                  "ajwaf_waw": "form-mudari-i-iv",
-                  "ajwaf_ya": "form-mudari-i-iv",
+                  "mithal_waw": "form-mudari-i-iv-mithal-waw",
+                  "mithal_ya": "form-mudari-i-iv-mithal-ya",
+                  "ajwaf_waw": "form-mudari-i-iv-ajwaf",
+                  "ajwaf_ya": "form-mudari-i-iv-ajwaf",
                   "naqis_waw": "form-mudari-i-iv",
                   "naqis_ya": "form-mudari-i-iv",
                   "lafif_mafruq": {
@@ -1857,9 +2071,9 @@
               "mahmuz": "form-mudari-ii-iv",
               "mudaaf": "form-mudari-ii-iv-mudaaf",
               "mithal_waw": "form-mudari-ii-iv",
-              "mithal_ya": "form-mudari-ii-iv",
-              "ajwaf_waw": "form-mudari-ii-iv",
-              "ajwaf_ya": "form-mudari-ii-iv",
+              "mithal_ya": "form-mudari-ii-iv-mithal-ya",
+              "ajwaf_waw": "form-mudari-ii-iv-ajwaf",
+              "ajwaf_ya": "form-mudari-ii-iv-ajwaf",
               "naqis_waw": "form-mudari-ii-iv",
               "naqis_ya": "form-mudari-ii-iv",
               "lafif_mafruq": {
@@ -1900,7 +2114,7 @@
               "mahmuz": "form-mudari-iv-viii",
               "mudaaf": "form-mudari-iv-viii",
               "mithal_waw": "form-mudari-iv-viii-mithal",
-              "mithal_ya": "form-mudari-iv-viii-mithal",
+              "mithal_ya": "form-mudari-iv-viii",
               "ajwaf_waw": "form-mudari-iv-viii",
               "ajwaf_ya": "form-mudari-iv-viii",
               "naqis_waw": "form-mudari-iv-viii",
@@ -1919,8 +2133,52 @@
           "X": "form-mudari-iv-x"
         },
         "V": {
-          "I": "form-mudari-i-v",
-          "II": "form-mudari-ii-v",
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-mudari-i-v",
+              "mahmuz": "form-mudari-i-v",
+              "mudaaf": "form-mudari-i-v-mudaaf",
+              "mithal_waw": "form-mudari-i-v",
+              "mithal_ya": "form-mudari-i-v",
+              "ajwaf_waw": "form-mudari-i-v",
+              "ajwaf_ya": "form-mudari-i-v",
+              "naqis_waw": "form-mudari-i-v",
+              "naqis_ya": "form-mudari-i-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "voice",
+            "boxes": {
+              "malum": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "form-mudari-ii-v",
+                  "mahmuz": "form-mudari-ii-v",
+                  "mudaaf": "form-mudari-ii-v",
+                  "mithal_waw": "form-mudari-ii-v",
+                  "mithal_ya": "form-mudari-ii-v",
+                  "ajwaf_waw": "form-mudari-ii-v",
+                  "ajwaf_ya": "form-mudari-ii-v",
+                  "naqis_waw": "form-mudari-ii-v-naqis",
+                  "naqis_ya": "form-mudari-ii-v-naqis",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "majhul": "form-mudari-ii-v"
+            }
+          },
           "III": "form-mudari-iii-v",
           "IV": "form-mudari-iv-v",
           "VI": {
@@ -1951,7 +2209,7 @@
               "mahmuz": "form-mudari-v-viii",
               "mudaaf": "form-mudari-v-viii",
               "mithal_waw": "form-mudari-v-viii-mithal",
-              "mithal_ya": "form-mudari-v-viii-mithal",
+              "mithal_ya": "form-mudari-v-viii",
               "ajwaf_waw": "form-mudari-v-viii",
               "ajwaf_ya": "form-mudari-v-viii",
               "naqis_waw": "form-mudari-v-viii",
@@ -1970,7 +2228,26 @@
           "X": "form-mudari-v-x"
         },
         "VI": {
-          "I": "form-mudari-i-vi",
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-mudari-i-vi",
+              "mahmuz": "form-mudari-i-vi",
+              "mudaaf": "form-mudari-i-vi",
+              "mithal_waw": "form-mudari-i-vi",
+              "mithal_ya": "form-mudari-i-vi",
+              "ajwaf_waw": "form-mudari-i-vi-ajwaf",
+              "ajwaf_ya": "form-mudari-i-vi-ajwaf",
+              "naqis_waw": "form-mudari-i-vi",
+              "naqis_ya": "form-mudari-i-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
           "II": {
             "splitBy": "verbType",
             "boxes": {
@@ -1991,7 +2268,32 @@
               }
             }
           },
-          "III": "form-mudari-iii-vi",
+          "III": {
+            "splitBy": "voice",
+            "boxes": {
+              "malum": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "form-mudari-iii-vi",
+                  "mahmuz": "form-mudari-iii-vi",
+                  "mudaaf": "form-mudari-iii-vi",
+                  "mithal_waw": "form-mudari-iii-vi",
+                  "mithal_ya": "form-mudari-iii-vi",
+                  "ajwaf_waw": "form-mudari-iii-vi",
+                  "ajwaf_ya": "form-mudari-iii-vi",
+                  "naqis_waw": "form-mudari-iii-vi-naqis",
+                  "naqis_ya": "form-mudari-iii-vi-naqis",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "majhul": "form-mudari-iii-vi"
+            }
+          },
           "IV": "form-mudari-iv-vi",
           "V": {
             "splitBy": "verbType",
@@ -2021,7 +2323,7 @@
               "mahmuz": "form-mudari-vi-viii",
               "mudaaf": "form-mudari-vi-viii",
               "mithal_waw": "form-mudari-vi-viii-mithal",
-              "mithal_ya": "form-mudari-vi-viii-mithal",
+              "mithal_ya": "form-mudari-vi-viii",
               "ajwaf_waw": "form-mudari-vi-viii",
               "ajwaf_ya": "form-mudari-vi-viii",
               "naqis_waw": "form-mudari-vi-viii",
@@ -2119,7 +2421,7 @@
               "mahmuz": "form-mudari-i-viii",
               "mudaaf": "form-mudari-i-viii",
               "mithal_waw": "form-mudari-i-viii-mithal",
-              "mithal_ya": "form-mudari-i-viii-mithal",
+              "mithal_ya": "form-mudari-i-viii",
               "ajwaf_waw": "form-mudari-i-viii",
               "ajwaf_ya": "form-mudari-i-viii",
               "naqis_waw": "form-mudari-i-viii",
@@ -2139,7 +2441,7 @@
               "mahmuz": "form-mudari-ii-viii",
               "mudaaf": "form-mudari-ii-viii-mudaaf",
               "mithal_waw": "form-mudari-ii-viii-mithal",
-              "mithal_ya": "form-mudari-ii-viii-mithal",
+              "mithal_ya": "form-mudari-ii-viii",
               "ajwaf_waw": "form-mudari-ii-viii",
               "ajwaf_ya": "form-mudari-ii-viii",
               "naqis_waw": "form-mudari-ii-viii",
@@ -2159,7 +2461,7 @@
               "mahmuz": "form-mudari-iii-viii",
               "mudaaf": "form-mudari-iii-viii",
               "mithal_waw": "form-mudari-iii-viii-mithal",
-              "mithal_ya": "form-mudari-iii-viii-mithal",
+              "mithal_ya": "form-mudari-iii-viii",
               "ajwaf_waw": "form-mudari-iii-viii",
               "ajwaf_ya": "form-mudari-iii-viii",
               "naqis_waw": "form-mudari-iii-viii",
@@ -2179,7 +2481,7 @@
               "mahmuz": "form-mudari-iv-viii",
               "mudaaf": "form-mudari-iv-viii",
               "mithal_waw": "form-mudari-iv-viii-mithal",
-              "mithal_ya": "form-mudari-iv-viii-mithal",
+              "mithal_ya": "form-mudari-iv-viii",
               "ajwaf_waw": "form-mudari-iv-viii",
               "ajwaf_ya": "form-mudari-iv-viii",
               "naqis_waw": "form-mudari-iv-viii",
@@ -2199,7 +2501,7 @@
               "mahmuz": "form-mudari-v-viii",
               "mudaaf": "form-mudari-v-viii",
               "mithal_waw": "form-mudari-v-viii-mithal",
-              "mithal_ya": "form-mudari-v-viii-mithal",
+              "mithal_ya": "form-mudari-v-viii",
               "ajwaf_waw": "form-mudari-v-viii",
               "ajwaf_ya": "form-mudari-v-viii",
               "naqis_waw": "form-mudari-v-viii",
@@ -2219,7 +2521,7 @@
               "mahmuz": "form-mudari-vi-viii",
               "mudaaf": "form-mudari-vi-viii",
               "mithal_waw": "form-mudari-vi-viii-mithal",
-              "mithal_ya": "form-mudari-vi-viii-mithal",
+              "mithal_ya": "form-mudari-vi-viii",
               "ajwaf_waw": "form-mudari-vi-viii",
               "ajwaf_ya": "form-mudari-vi-viii",
               "naqis_waw": "form-mudari-vi-viii",
@@ -2264,7 +2566,7 @@
               "mahmuz": "form-mudari-viii-x",
               "mudaaf": "form-mudari-viii-x",
               "mithal_waw": "form-mudari-viii-x-mithal",
-              "mithal_ya": "form-mudari-viii-x-mithal",
+              "mithal_ya": "form-mudari-viii-x",
               "ajwaf_waw": "form-mudari-viii-x",
               "ajwaf_ya": "form-mudari-viii-x",
               "naqis_waw": "form-mudari-viii-x",
@@ -2360,7 +2662,7 @@
               "mahmuz": "form-mudari-viii-x",
               "mudaaf": "form-mudari-viii-x",
               "mithal_waw": "form-mudari-viii-x-mithal",
-              "mithal_ya": "form-mudari-viii-x-mithal",
+              "mithal_ya": "form-mudari-viii-x",
               "ajwaf_waw": "form-mudari-viii-x",
               "ajwaf_ya": "form-mudari-viii-x",
               "naqis_waw": "form-mudari-viii-x",
@@ -2401,10 +2703,10 @@
               "salim": "form-amr-i-ii",
               "mahmuz": "form-amr-i-ii",
               "mudaaf": "form-amr-i-ii-mudaaf",
-              "mithal_waw": "form-amr-i-ii",
+              "mithal_waw": "form-amr-i-ii-mithal-waw",
               "mithal_ya": "form-amr-i-ii",
-              "ajwaf_waw": "form-amr-i-ii",
-              "ajwaf_ya": "form-amr-i-ii",
+              "ajwaf_waw": "form-amr-i-ii-ajwaf",
+              "ajwaf_ya": "form-amr-i-ii-ajwaf",
               "naqis_waw": "form-amr-i-ii",
               "naqis_ya": "form-amr-i-ii",
               "lafif_mafruq": {
@@ -2436,7 +2738,26 @@
             }
           },
           "IV": "form-amr-i-iv",
-          "V": "form-amr-i-v",
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-amr-i-v",
+              "mahmuz": "form-amr-i-v",
+              "mudaaf": "form-amr-i-v-mudaaf",
+              "mithal_waw": "form-amr-i-v",
+              "mithal_ya": "form-amr-i-v",
+              "ajwaf_waw": "form-amr-i-v",
+              "ajwaf_ya": "form-amr-i-v",
+              "naqis_waw": "form-amr-i-v",
+              "naqis_ya": "form-amr-i-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
           "VI": "form-amr-i-vi",
           "VII": "form-amr-i-vii",
           "VIII": {
@@ -2446,7 +2767,7 @@
               "mahmuz": "form-amr-i-viii",
               "mudaaf": "form-amr-i-viii",
               "mithal_waw": "form-amr-i-viii-mithal",
-              "mithal_ya": "form-amr-i-viii-mithal",
+              "mithal_ya": "form-amr-i-viii",
               "ajwaf_waw": "form-amr-i-viii",
               "ajwaf_ya": "form-amr-i-viii",
               "naqis_waw": "form-amr-i-viii",
@@ -2471,10 +2792,10 @@
               "salim": "form-amr-i-ii",
               "mahmuz": "form-amr-i-ii",
               "mudaaf": "form-amr-i-ii-mudaaf",
-              "mithal_waw": "form-amr-i-ii",
+              "mithal_waw": "form-amr-i-ii-mithal-waw",
               "mithal_ya": "form-amr-i-ii",
-              "ajwaf_waw": "form-amr-i-ii",
-              "ajwaf_ya": "form-amr-i-ii",
+              "ajwaf_waw": "form-amr-i-ii-ajwaf",
+              "ajwaf_ya": "form-amr-i-ii-ajwaf",
               "naqis_waw": "form-amr-i-ii",
               "naqis_ya": "form-amr-i-ii",
               "lafif_mafruq": {
@@ -2513,10 +2834,10 @@
               "mudaaf": "form-amr-ii-iv-mudaaf",
               "mithal_waw": "form-amr-ii-iv",
               "mithal_ya": "form-amr-ii-iv",
-              "ajwaf_waw": "form-amr-ii-iv",
-              "ajwaf_ya": "form-amr-ii-iv",
+              "ajwaf_waw": "form-amr-ii-iv-ajwaf",
+              "ajwaf_ya": "form-amr-ii-iv-ajwaf",
               "naqis_waw": "form-amr-ii-iv",
-              "naqis_ya": "form-amr-ii-iv-hamza",
+              "naqis_ya": "form-amr-ii-iv-naqis-ya",
               "lafif_mafruq": {
                 "noTip": "noWords"
               },
@@ -2573,7 +2894,7 @@
               "mahmuz": "form-amr-ii-viii",
               "mudaaf": "form-amr-ii-viii-mudaaf",
               "mithal_waw": "form-amr-ii-viii-mithal",
-              "mithal_ya": "form-amr-ii-viii-mithal",
+              "mithal_ya": "form-amr-ii-viii",
               "ajwaf_waw": "form-amr-ii-viii",
               "ajwaf_ya": "form-amr-ii-viii",
               "naqis_waw": "form-amr-ii-viii",
@@ -2700,7 +3021,7 @@
               "mahmuz": "form-amr-iii-viii",
               "mudaaf": "form-amr-iii-viii",
               "mithal_waw": "form-amr-iii-viii-mithal",
-              "mithal_ya": "form-amr-iii-viii-mithal",
+              "mithal_ya": "form-amr-iii-viii",
               "ajwaf_waw": "form-amr-iii-viii",
               "ajwaf_ya": "form-amr-iii-viii",
               "naqis_waw": "form-amr-iii-viii",
@@ -2728,10 +3049,10 @@
               "mudaaf": "form-amr-ii-iv-mudaaf",
               "mithal_waw": "form-amr-ii-iv",
               "mithal_ya": "form-amr-ii-iv",
-              "ajwaf_waw": "form-amr-ii-iv",
-              "ajwaf_ya": "form-amr-ii-iv",
+              "ajwaf_waw": "form-amr-ii-iv-ajwaf",
+              "ajwaf_ya": "form-amr-ii-iv-ajwaf",
               "naqis_waw": "form-amr-ii-iv",
-              "naqis_ya": "form-amr-ii-iv-hamza",
+              "naqis_ya": "form-amr-ii-iv-naqis-ya",
               "lafif_mafruq": {
                 "noTip": "noWords"
               },
@@ -2770,7 +3091,7 @@
               "mahmuz": "form-amr-iv-viii",
               "mudaaf": "form-amr-iv-viii",
               "mithal_waw": "form-amr-iv-viii-mithal",
-              "mithal_ya": "form-amr-iv-viii-mithal",
+              "mithal_ya": "form-amr-iv-viii",
               "ajwaf_waw": "form-amr-iv-viii",
               "ajwaf_ya": "form-amr-iv-viii",
               "naqis_waw": "form-amr-iv-viii",
@@ -2789,7 +3110,26 @@
           "X": "form-amr-iv-x"
         },
         "V": {
-          "I": "form-amr-i-v",
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-amr-i-v",
+              "mahmuz": "form-amr-i-v",
+              "mudaaf": "form-amr-i-v-mudaaf",
+              "mithal_waw": "form-amr-i-v",
+              "mithal_ya": "form-amr-i-v",
+              "ajwaf_waw": "form-amr-i-v",
+              "ajwaf_ya": "form-amr-i-v",
+              "naqis_waw": "form-amr-i-v",
+              "naqis_ya": "form-amr-i-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
           "II": "form-amr-ii-v",
           "III": "form-amr-iii-v",
           "IV": "form-amr-iv-v",
@@ -2821,7 +3161,7 @@
               "mahmuz": "form-amr-v-viii",
               "mudaaf": "form-amr-v-viii",
               "mithal_waw": "form-amr-v-viii-mithal",
-              "mithal_ya": "form-amr-v-viii-mithal",
+              "mithal_ya": "form-amr-v-viii",
               "ajwaf_waw": "form-amr-v-viii",
               "ajwaf_ya": "form-amr-v-viii",
               "naqis_waw": "form-amr-v-viii",
@@ -2891,7 +3231,7 @@
               "mahmuz": "form-amr-vi-viii",
               "mudaaf": "form-amr-vi-viii",
               "mithal_waw": "form-amr-vi-viii-mithal",
-              "mithal_ya": "form-amr-vi-viii-mithal",
+              "mithal_ya": "form-amr-vi-viii",
               "ajwaf_waw": "form-amr-vi-viii",
               "ajwaf_ya": "form-amr-vi-viii",
               "naqis_waw": "form-amr-vi-viii",
@@ -2989,7 +3329,7 @@
               "mahmuz": "form-amr-i-viii",
               "mudaaf": "form-amr-i-viii",
               "mithal_waw": "form-amr-i-viii-mithal",
-              "mithal_ya": "form-amr-i-viii-mithal",
+              "mithal_ya": "form-amr-i-viii",
               "ajwaf_waw": "form-amr-i-viii",
               "ajwaf_ya": "form-amr-i-viii",
               "naqis_waw": "form-amr-i-viii",
@@ -3009,7 +3349,7 @@
               "mahmuz": "form-amr-ii-viii",
               "mudaaf": "form-amr-ii-viii-mudaaf",
               "mithal_waw": "form-amr-ii-viii-mithal",
-              "mithal_ya": "form-amr-ii-viii-mithal",
+              "mithal_ya": "form-amr-ii-viii",
               "ajwaf_waw": "form-amr-ii-viii",
               "ajwaf_ya": "form-amr-ii-viii",
               "naqis_waw": "form-amr-ii-viii",
@@ -3029,7 +3369,7 @@
               "mahmuz": "form-amr-iii-viii",
               "mudaaf": "form-amr-iii-viii",
               "mithal_waw": "form-amr-iii-viii-mithal",
-              "mithal_ya": "form-amr-iii-viii-mithal",
+              "mithal_ya": "form-amr-iii-viii",
               "ajwaf_waw": "form-amr-iii-viii",
               "ajwaf_ya": "form-amr-iii-viii",
               "naqis_waw": "form-amr-iii-viii",
@@ -3049,7 +3389,7 @@
               "mahmuz": "form-amr-iv-viii",
               "mudaaf": "form-amr-iv-viii",
               "mithal_waw": "form-amr-iv-viii-mithal",
-              "mithal_ya": "form-amr-iv-viii-mithal",
+              "mithal_ya": "form-amr-iv-viii",
               "ajwaf_waw": "form-amr-iv-viii",
               "ajwaf_ya": "form-amr-iv-viii",
               "naqis_waw": "form-amr-iv-viii",
@@ -3069,7 +3409,7 @@
               "mahmuz": "form-amr-v-viii",
               "mudaaf": "form-amr-v-viii",
               "mithal_waw": "form-amr-v-viii-mithal",
-              "mithal_ya": "form-amr-v-viii-mithal",
+              "mithal_ya": "form-amr-v-viii",
               "ajwaf_waw": "form-amr-v-viii",
               "ajwaf_ya": "form-amr-v-viii",
               "naqis_waw": "form-amr-v-viii",
@@ -3089,7 +3429,7 @@
               "mahmuz": "form-amr-vi-viii",
               "mudaaf": "form-amr-vi-viii",
               "mithal_waw": "form-amr-vi-viii-mithal",
-              "mithal_ya": "form-amr-vi-viii-mithal",
+              "mithal_ya": "form-amr-vi-viii",
               "ajwaf_waw": "form-amr-vi-viii",
               "ajwaf_ya": "form-amr-vi-viii",
               "naqis_waw": "form-amr-vi-viii",
@@ -3134,7 +3474,7 @@
               "mahmuz": "form-amr-viii-x",
               "mudaaf": "form-amr-viii-x",
               "mithal_waw": "form-amr-viii-x-mithal",
-              "mithal_ya": "form-amr-viii-x-mithal",
+              "mithal_ya": "form-amr-viii-x",
               "ajwaf_waw": "form-amr-viii-x",
               "ajwaf_ya": "form-amr-viii-x",
               "naqis_waw": "form-amr-viii-x",
@@ -3211,7 +3551,7 @@
               "mahmuz": "form-amr-viii-x",
               "mudaaf": "form-amr-viii-x",
               "mithal_waw": "form-amr-viii-x-mithal",
-              "mithal_ya": "form-amr-viii-x-mithal",
+              "mithal_ya": "form-amr-viii-x",
               "ajwaf_waw": "form-amr-viii-x",
               "ajwaf_ya": "form-amr-viii-x",
               "naqis_waw": "form-amr-viii-x",

@@ -131,6 +131,40 @@ struct FormTipsTests {
         #expect(try formTip(yattasilu, picked: .v) == .named("form-mudari-v-viii-mithal"))
     }
 
+    /// يَصِلُ picked II, يَعِدُ picked IV and يُوقِنُ picked I get the tips on what the
+    /// first weak letter does. يُوصَلُ keeps its wāw and is Form IV's majhūl too, so it doesn't.
+    @Test func aMithalVerbsMudariGetsItsFirstLettersTip() throws {
+        let yasilu = try card("وصل", .i, .mudari, .malum, .raf, .p3ms)
+        #expect(word(of: yasilu) == "يَصِلُ")
+        #expect(try formTip(yasilu, picked: .ii) == .named("form-mudari-i-ii-mithal-waw"))
+        let yuusalu = try card("وصل", .i, .mudari, .majhul, .raf, .p3ms)
+        #expect(word(of: yuusalu) == "يُوصَلُ")
+        #expect(try formTip(yuusalu, picked: .ii) == .named("form-i-or-iv-in-mudari"))
+        let yaidu = try card("وعد", .i, .mudari, .malum, .raf, .p3ms)
+        #expect(word(of: yaidu) == "يَعِدُ")
+        #expect(try formTip(yaidu, picked: .iv) == .named("form-mudari-i-iv-mithal-waw"))
+        let yuqinu = try card("يقن", .iv, .mudari, .malum, .raf, .p3ms)
+        #expect(word(of: yuqinu) == "يُوقِنُ")
+        #expect(try formTip(yuqinu, picked: .i) == .named("form-mudari-i-iv-mithal-ya"))
+    }
+
+    /// يُسَمِّي and يَتَسَمَّى, picked for each other, share the tip on their last letter.
+    @Test func aNaqisVerbsMudariGetsItsLastLettersTip() throws {
+        let yusammi = try card("سمو", .ii, .mudari, .malum, .raf, .p3ms)
+        #expect(word(of: yusammi) == "يُسَمِّي")
+        #expect(try formTip(yusammi, picked: .v) == .named("form-mudari-ii-v-naqis"))
+        let yatasamma = try card("سمو", .v, .mudari, .malum, .raf, .p3ms)
+        #expect(word(of: yatasamma) == "يَتَسَمَّى")
+        #expect(try formTip(yatasamma, picked: .ii) == .named("form-mudari-ii-v-naqis"))
+    }
+
+    /// رُودِدَ, with no shadda left, picked II gets the doubled verb's majhūl tip.
+    @Test func aDoubledFormIIIMajhulGetsItsOwnTip() throws {
+        let rudida = try card("ردد", .iii, .madi, .majhul, nil, .p3ms)
+        #expect(word(of: rudida) == "رُودِدَ")
+        #expect(try formTip(rudida, picked: .ii) == .named("form-madi-ii-iii-mudaaf-majhul"))
+    }
+
     /// أُكْتِبَ is also a muḍāriʿ, but its form is IV in both readings, so the
     /// row reads the drawn past's cell.
     @Test func aWordTwoTensesSpellReadsItsOwnTensesCell() throws {

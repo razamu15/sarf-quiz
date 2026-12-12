@@ -92,6 +92,42 @@ struct VoiceTipsTests {
         #expect(try voiceTip(try cards.card("كتب", .i, .mudari, .majhul, .raf, .p3ms), picked: .malum) == .named("voice-prefix-damma"))
     }
 
+    // MARK: By verb type
+
+    /// Each word gets its verb type's own tip, whichever voice was the right one.
+    @Test(arguments: [
+        ("دعو", VerbForm.i, PronounSlot.p3ms, "دُعِيَ", "voice-naqis-damma-then-kasra"),
+        ("قضي", .iii, .p3ms, "قُوضِيَ", "voice-naqis-alif-turns-into-waw"),
+        ("وعد", .iii, .p3ms, "وُوعِدَ", "voice-alif-turns-into-waw"),
+        ("يقن", .iv, .p3fs, "أُوقِنَتْ", "voice-mithal-ya-damma-then-kasra"),
+        ("خوف", .iv, .p3fs, "أُخِيفَتْ", "voice-ajwaf-damma-then-kasra"),
+        ("حبب", .iv, .p3fs, "أُحِبَّتْ", "voice-mudaaf-damma-then-kasra"),
+        ("حبب", .iv, .p1s, "أُحْبِبْتُ", "voice-damma-then-kasra"),
+    ])
+    func aPastMajhulGetsItsVerbTypesTip(key: String, form: VerbForm, slot: PronounSlot, word: String, tip: String) throws {
+        let majhul = try cards.card(key, form, .madi, .majhul, nil, slot)
+        #expect(cards.word(of: majhul) == word)
+        #expect(try voiceTip(majhul, picked: .malum) == .named(tip))
+        #expect(try voiceTip(try cards.card(key, form, .madi, .malum, nil, slot), picked: .majhul) == .named(tip))
+    }
+
+    @Test(arguments: [
+        ("وعد", VerbForm.i, PronounSlot.p3ms, "يُوعَدُ", "voice-prefix-damma-mithal-waw"),
+        ("يمن", .i, .p3ms, "يُومَنُ", "voice-prefix-damma-mithal-ya"),
+        ("قول", .i, .p3ms, "يُقَالُ", "voice-prefix-damma-ajwaf"),
+        ("دعو", .i, .p3ms, "يُدْعَى", "voice-prefix-damma-naqis"),
+        ("قضي", .iii, .p3ms, "يُقَاضَى", "voice-before-the-last-letter-naqis"),
+        ("خوف", .iv, .p3ms, "يُخَافُ", "voice-before-the-last-letter-iv-ajwaf"),
+        ("حبب", .iv, .p3ms, "يُحَبُّ", "voice-before-the-last-letter-iv-mudaaf"),
+        ("حبب", .iv, .p3fp, "يُحْبَبْنَ", "voice-before-the-last-letter"),
+    ])
+    func aPresentMajhulGetsItsVerbTypesTip(key: String, form: VerbForm, slot: PronounSlot, word: String, tip: String) throws {
+        let majhul = try cards.card(key, form, .mudari, .majhul, .raf, slot)
+        #expect(cards.word(of: majhul) == word)
+        #expect(try voiceTip(majhul, picked: .malum) == .named(tip))
+        #expect(try voiceTip(try cards.card(key, form, .mudari, .malum, .raf, slot), picked: .majhul) == .named(tip))
+    }
+
     /// The Voice row's tip, picked as given and every other row right, through
     /// both public calls, which must agree.
     private func voiceTip(_ card: Question, picked voice: Voice) throws -> Tip? {
