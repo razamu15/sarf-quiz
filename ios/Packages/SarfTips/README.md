@@ -43,7 +43,7 @@ One for each row of the card: `matrix-pronoun`, `matrix-form`, `matrix-voice`, `
 
 | Matrix | Lines | Grids | Inside |
 |---|---|---|---|
-| pronoun | pronoun slots. Those always written the same share a line: `3fs+2ms` | one per tense | ordinary or nāqiṣ |
+| pronoun | pronoun slots. Those always written the same share a line: `3fs+2ms` | one per tense | ordinary or nāqiṣ, then verb type, form, voice or mood where a letter drops or a shadda separates |
 | form | the ten forms | one per tense | verb type by voice |
 | voice | maʿrūf, majhūl | past, present | form by verb type |
 | tense | past, present, command | one, `"tense": null` | form |
@@ -94,6 +94,8 @@ Tips sound like the owner's own study notes: someone who worked the rule out and
   start with a ت or ن that has a vowel); the prefix. Terms are spelled as on the app's chips: maʿrūf, majhūl, māḍī, muḍāriʿ.
 - **Short.** Two or three sentences, 45 words at most. A card can show five tips at once. If the why doesn't fit, or
   isn't true of every word in the box, leave the why out.
+- **English between Arabic.** Start a tip with an English word, and never leave two Arabic words with only a full stop or
+  comma between them: they swap places on screen. "That ـتَ puts a sukūn …", not "ـتَ puts …", after a sentence ending in هُوَ.
 - **Examples** come from the same few verbs, so they become familiar: نَصَرَ, مَدَّ, أَحَبَّ, وَعَدَ, وَهَبَ, يَمِنَ, قَالَ, سَارَ, خَافَ, دَعَا, قَضَى, سَعَى,
   رَضِيَ. Use another verb only where none of these has the form.
 

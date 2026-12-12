@@ -16,6 +16,8 @@
 .box-name .pronoun small { font-size: 10px; margin: 0; }
 .inside-grid, .inside-groups { display: grid; gap: 3px; }
 .inside-groups { align-items: end; }
+/* A grid beside another group: both start at the top, or the group would sit beside what the grid opens under it. */
+.inside-groups:has(> div > .deeper) { align-items: start; }
 .inside-groups > div { min-width: 0; }
 /* Nine verb types share the panel's width, so their names are set smaller to stay apart. */
 .inside-groups .box-name { font-size: clamp(9px, .7vw, 10.5px); }
@@ -30,6 +32,8 @@
   color: var(--correct); font-size: 13px; line-height: 1;
 }
 .inside-groups .box { height: 40px; }
+/* In a grid a box is as tall as its rows, so a verb type with one tip fills its column. */
+.inside-groups .inside-grid .box { height: auto; }
 .box.unchecked { background: color-mix(in srgb, var(--line-strong) 34%, var(--raised)); }
 .box.checked { background: color-mix(in srgb, var(--correct) 30%, var(--raised)); }
 .box.missing { border: 1px dashed var(--sign); background: color-mix(in srgb, var(--sign) 8%, transparent); color: var(--sign); font-size: 16px; }

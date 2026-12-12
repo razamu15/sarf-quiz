@@ -2,1198 +2,2163 @@
   "tips": [
     {
       "id": "pronoun-madi-huwa-huma",
-      "english": "No ending is هُوَ. The ending ـَا is هُمَا.",
-      "arabicExample": "كَتَبَ · كَتَبَا"
+      "english": "The ending ـَا is هُمَا, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرَا"
     },
     {
       "id": "pronoun-madi-huwa-huma-naqis",
-      "english": "No ending is هُوَ. A و or ي with a fatḥa, then ـَا, is هُمَا. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَيَا"
+      "english": "The ending ـَا is هُمَا, and no ending is هُوَ. The alif in دَعَا is just the weak letter. Two alifs can't sit next to each other, so for هُمَا it comes back as a wāw or yāʾ: دَعَوَا.",
+      "arabicExample": "دَعَا · دَعَوَا"
     },
     {
       "id": "pronoun-madi-huwa-hum",
-      "english": "No ending is هُوَ. The ending ـوا is هُمْ.",
-      "arabicExample": "كَتَبَ · كَتَبُوا"
+      "english": "The ending ـوا is هُمْ, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرُوا"
     },
     {
       "id": "pronoun-madi-huwa-hum-naqis",
-      "english": "No ending is هُوَ. The ending ـوا is هُمْ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَوْا"
+      "english": "The ending ـوا is هُمْ, and no ending is هُوَ. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. A kasra on the ع turns into a ḍamma to match: رَضُوا.",
+      "arabicExample": "دَعَا · دَعَوْا"
+    },
+    {
+      "id": "pronoun-madi-huwa-hum-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and no ending is هُوَ. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعِيَ · دُعُوا"
     },
     {
       "id": "pronoun-madi-huwa-hiya",
-      "english": "No ending is هُوَ. The ending ـَتْ is هِيَ.",
-      "arabicExample": "كَتَبَ · كَتَبَتْ"
-    },
-    {
-      "id": "pronoun-madi-huwa-hiya-naqis",
-      "english": "No ending is هُوَ. The ending ـَتْ is هِيَ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَتْ"
+      "english": "The ending ـَتْ is هِيَ, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرَتْ"
     },
     {
       "id": "pronoun-madi-huwa-hiya-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. No ending is هُوَ. The ending ـَتْ is هِيَ.",
-      "arabicExample": "تَعَلَّمَ · تَعَلَّمَتْ"
+      "english": "The ت at the front comes from the form, not the pronoun. The ending ـَتْ is هِيَ, and no ending is هُوَ.",
+      "arabicExample": "تَقَطَّعَ · تَقَطَّعَتْ"
+    },
+    {
+      "id": "pronoun-madi-huwa-hiya-naqis",
+      "english": "The ending ـَتْ is هِيَ, and no ending is هُوَ. For هِيَ we drop the weak letter, because otherwise two sukūns would meet: دَعَتْ, not دَعَاتْ. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتْ.",
+      "arabicExample": "دَعَا · دَعَتْ"
+    },
+    {
+      "id": "pronoun-madi-huwa-hiya-naqis-majhul",
+      "english": "The ending ـَتْ is هِيَ, and no ending is هُوَ. The māḍī majhūl always has a kasra on the ع, and that makes the yāʾ easy to say. So it stays for هِيَ too: دُعِيَتْ.",
+      "arabicExample": "دُعِيَ · دُعِيَتْ"
     },
     {
       "id": "pronoun-madi-huwa-hiya-naqis-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. No ending is هُوَ. The ending ـَتْ is هِيَ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "english": "The ت at the front comes from the form, not the pronoun. The ending ـَتْ is هِيَ, and no ending is هُوَ. For هِيَ we drop the weak letter, because otherwise two sukūns would meet: تَسَمَّتْ, not تَسَمَّاتْ.",
       "arabicExample": "تَسَمَّى · تَسَمَّتْ"
     },
     {
       "id": "pronoun-madi-huwa-huma-f",
-      "english": "No ending is هُوَ. The ending ـَتَا is هُمَا (f).",
-      "arabicExample": "كَتَبَ · كَتَبَتَا"
+      "english": "The ending ـَتَا is هُمَا (f), and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرَتَا"
     },
     {
       "id": "pronoun-madi-huwa-huma-f-naqis",
-      "english": "No ending is هُوَ. The ending ـَتَا is هُمَا (f). In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَتَا"
+      "english": "The ending ـَتَا is هُمَا (f), and no ending is هُوَ. For هُمَا (f) we drop the weak letter, just like for هِيَ, so you get دَعَتَا. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتَا.",
+      "arabicExample": "دَعَا · دَعَتَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-huma-f-naqis-majhul",
+      "english": "The ending ـَتَا is هُمَا (f), and no ending is هُوَ. The māḍī majhūl always has a kasra on the ع, and that makes the yāʾ easy to say. So it stays for هُمَا (f) too: دُعِيَتَا.",
+      "arabicExample": "دُعِيَ · دُعِيَتَا"
     },
     {
       "id": "pronoun-madi-huwa-hunna",
-      "english": "No ending is هُوَ. The ending ـنَ, added after the root, is هُنَّ.",
-      "arabicExample": "كَتَبَ · كَتَبْنَ"
+      "english": "An added ـنَ is هُنَّ, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرْنَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-hunna-mudaaf",
+      "english": "An added ـنَ is هُنَّ, and no ending is هُوَ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْنَ.",
+      "arabicExample": "مَدَّ · مَدَدْنَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-hunna-ajwaf",
+      "english": "An added ـنَ is هُنَّ, and no ending is هُوَ. That ـنَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَ, not قَالْنَ.",
+      "arabicExample": "قَالَ · قُلْنَ"
     },
     {
       "id": "pronoun-madi-huwa-hunna-naqis",
-      "english": "No ending is هُوَ. The ending ـنَ, added after the root, is هُنَّ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَيْنَ"
+      "english": "An added ـنَ is هُنَّ, and no ending is هُوَ. The alif in دَعَا is just the weak letter. Adding ـنَ puts a sukūn on it, so it comes back as a wāw or yāʾ: دَعَوْنَ.",
+      "arabicExample": "دَعَا · دَعَوْنَ"
     },
     {
       "id": "pronoun-madi-huwa-anta",
-      "english": "No ending is هُوَ. The ending ـتَ, added after the root, is أَنْتَ.",
-      "arabicExample": "كَتَبَ · كَتَبْتَ"
-    },
-    {
-      "id": "pronoun-madi-huwa-anta-naqis",
-      "english": "No ending is هُوَ. The ending ـتَ, added after the root, is أَنْتَ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَيْتَ"
+      "english": "An added ـتَ is أَنْتَ, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرْتَ"
     },
     {
       "id": "pronoun-madi-huwa-anta-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. No ending is هُوَ. The ending ـتَ, added after the root, is أَنْتَ.",
-      "arabicExample": "تَعَلَّمَ · تَعَلَّمْتَ"
+      "english": "The ت at the front comes from the form, not the pronoun. An added ـتَ is أَنْتَ, and no ending is هُوَ.",
+      "arabicExample": "تَقَطَّعَ · تَقَطَّعْتَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anta-mudaaf",
+      "english": "An added ـتَ is أَنْتَ, and no ending is هُوَ. That ـتَ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتَ.",
+      "arabicExample": "مَدَّ · مَدَدْتَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anta-mudaaf-form-vi",
+      "english": "The ت at the front comes from the form, not the pronoun. An added ـتَ is أَنْتَ, and no ending is هُوَ. That ـتَ puts a sukūn on the ل kalima, so the shadda has to separate.",
+      "arabicExample": "تَحَابَّ · تَحَابَبْتَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anta-ajwaf",
+      "english": "An added ـتَ is أَنْتَ, and no ending is هُوَ. That ـتَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتَ, not قَالْتَ.",
+      "arabicExample": "قَالَ · قُلْتَ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anta-naqis",
+      "english": "An added ـتَ is أَنْتَ, and no ending is هُوَ. The alif in دَعَا is just the weak letter. Adding ـتَ puts a sukūn on it, so it comes back as a wāw or yāʾ: دَعَوْتَ.",
+      "arabicExample": "دَعَا · دَعَوْتَ"
     },
     {
       "id": "pronoun-madi-huwa-anta-naqis-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. No ending is هُوَ. The ending ـتَ, added after the root, is أَنْتَ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
+      "english": "The ت at the front comes from the form, not the pronoun. An added ـتَ is أَنْتَ, and no ending is هُوَ. That ـتَ puts a sukūn on the weak letter, so it comes back as a yāʾ: تَسَمَّيْتَ.",
       "arabicExample": "تَسَمَّى · تَسَمَّيْتَ"
     },
     {
       "id": "pronoun-madi-huwa-antuma",
-      "english": "No ending is هُوَ. The ending ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "كَتَبَ · كَتَبْتُمَا"
+      "english": "The ending ـتُمَا is أَنْتُمَا, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-antuma-mudaaf",
+      "english": "The ending ـتُمَا is أَنْتُمَا, and no ending is هُوَ. That ـتُمَا puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُمَا.",
+      "arabicExample": "مَدَّ · مَدَدْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-antuma-ajwaf",
+      "english": "The ending ـتُمَا is أَنْتُمَا, and no ending is هُوَ. That ـتُمَا puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُمَا, not قَالْتُمَا.",
+      "arabicExample": "قَالَ · قُلْتُمَا"
     },
     {
       "id": "pronoun-madi-huwa-antuma-naqis",
-      "english": "No ending is هُوَ. The ending ـتُمَا is أَنْتُمَا. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَيْتُمَا"
+      "english": "The ending ـتُمَا is أَنْتُمَا, and no ending is هُوَ. The alif in دَعَا is just the weak letter. Adding ـتُمَا puts a sukūn on it, so it comes back as a wāw or yāʾ: دَعَوْتُمَا.",
+      "arabicExample": "دَعَا · دَعَوْتُمَا"
     },
     {
       "id": "pronoun-madi-huwa-antum",
-      "english": "No ending is هُوَ. The ending ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "كَتَبَ · كَتَبْتُم"
+      "english": "The ending ـتُمْ is أَنْتُمْ, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرْتُم"
+    },
+    {
+      "id": "pronoun-madi-huwa-antum-mudaaf",
+      "english": "The ending ـتُمْ is أَنْتُمْ, and no ending is هُوَ. That ـتُمْ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُم.",
+      "arabicExample": "مَدَّ · مَدَدْتُم"
+    },
+    {
+      "id": "pronoun-madi-huwa-antum-ajwaf",
+      "english": "The ending ـتُمْ is أَنْتُمْ, and no ending is هُوَ. That ـتُمْ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُم, not قَالْتُم.",
+      "arabicExample": "قَالَ · قُلْتُم"
     },
     {
       "id": "pronoun-madi-huwa-antum-naqis",
-      "english": "No ending is هُوَ. The ending ـتُمْ is أَنْتُمْ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَيْتُم"
+      "english": "The ending ـتُمْ is أَنْتُمْ, and no ending is هُوَ. The alif in دَعَا is just the weak letter. Adding ـتُمْ puts a sukūn on it, so it comes back as a wāw or yāʾ: دَعَوْتُم.",
+      "arabicExample": "دَعَا · دَعَوْتُم"
     },
     {
       "id": "pronoun-madi-huwa-anti",
-      "english": "No ending is هُوَ. The ending ـتِ is أَنْتِ.",
-      "arabicExample": "كَتَبَ · كَتَبْتِ"
+      "english": "The ending ـتِ is أَنْتِ, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرْتِ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anti-mudaaf",
+      "english": "The ending ـتِ is أَنْتِ, and no ending is هُوَ. That ـتِ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتِ.",
+      "arabicExample": "مَدَّ · مَدَدْتِ"
+    },
+    {
+      "id": "pronoun-madi-huwa-anti-ajwaf",
+      "english": "The ending ـتِ is أَنْتِ, and no ending is هُوَ. That ـتِ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتِ, not قَالْتِ.",
+      "arabicExample": "قَالَ · قُلْتِ"
     },
     {
       "id": "pronoun-madi-huwa-anti-naqis",
-      "english": "No ending is هُوَ. The ending ـتِ is أَنْتِ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَيْتِ"
+      "english": "The ending ـتِ is أَنْتِ, and no ending is هُوَ. The alif in دَعَا is just the weak letter. Adding ـتِ puts a sukūn on it, so it comes back as a wāw or yāʾ: دَعَوْتِ.",
+      "arabicExample": "دَعَا · دَعَوْتِ"
     },
     {
       "id": "pronoun-madi-huwa-antunna",
-      "english": "No ending is هُوَ. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "كَتَبَ · كَتَبْتُنَّ"
+      "english": "The ending ـتُنَّ is أَنْتُنَّ, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huwa-antunna-mudaaf",
+      "english": "The ending ـتُنَّ is أَنْتُنَّ, and no ending is هُوَ. That ـتُنَّ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُنَّ.",
+      "arabicExample": "مَدَّ · مَدَدْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huwa-antunna-ajwaf",
+      "english": "The ending ـتُنَّ is أَنْتُنَّ, and no ending is هُوَ. That ـتُنَّ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُنَّ, not قَالْتُنَّ.",
+      "arabicExample": "قَالَ · قُلْتُنَّ"
     },
     {
       "id": "pronoun-madi-huwa-antunna-naqis",
-      "english": "No ending is هُوَ. The ending ـتُنَّ is أَنْتُنَّ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَيْتُنَّ"
+      "english": "The ending ـتُنَّ is أَنْتُنَّ, and no ending is هُوَ. The alif in دَعَا is just the weak letter. Adding ـتُنَّ puts a sukūn on it, so it comes back as a wāw or yāʾ: دَعَوْتُنَّ.",
+      "arabicExample": "دَعَا · دَعَوْتُنَّ"
     },
     {
       "id": "pronoun-madi-huwa-ana",
-      "english": "No ending is هُوَ. The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبَ · كَتَبْتُ"
-    },
-    {
-      "id": "pronoun-madi-huwa-ana-naqis",
-      "english": "No ending is هُوَ. The ending ـتُ is أَنَا. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَيْتُ"
+      "english": "The ending ـتُ is أَنَا, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرْتُ"
     },
     {
       "id": "pronoun-madi-huwa-ana-form-iv",
-      "english": "The أ in front of Form IV belongs to the form, not the pronoun. No ending is هُوَ. The ending ـتُ is أَنَا.",
-      "arabicExample": "أَعْلَمَ · أَعْلَمْتُ"
+      "english": "The hamza at the front comes from the form, not the pronoun. The ending ـتُ is أَنَا, and no ending is هُوَ.",
+      "arabicExample": "أَكْرَمَ · أَكْرَمْتُ"
+    },
+    {
+      "id": "pronoun-madi-huwa-ana-mudaaf",
+      "english": "The ending ـتُ is أَنَا, and no ending is هُوَ. That ـتُ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُ.",
+      "arabicExample": "مَدَّ · مَدَدْتُ"
+    },
+    {
+      "id": "pronoun-madi-huwa-ana-mudaaf-form-iv",
+      "english": "The hamza at the front comes from the form, not the pronoun. The ending ـتُ is أَنَا, and no ending is هُوَ. That ـتُ puts a sukūn on the ل kalima, so the shadda has to separate.",
+      "arabicExample": "أَحَبَّ · أَحْبَبْتُ"
+    },
+    {
+      "id": "pronoun-madi-huwa-ana-ajwaf",
+      "english": "The ending ـتُ is أَنَا, and no ending is هُوَ. That ـتُ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُ, not قَالْتُ.",
+      "arabicExample": "قَالَ · قُلْتُ"
+    },
+    {
+      "id": "pronoun-madi-huwa-ana-ajwaf-form-iv",
+      "english": "The hamza at the front comes from the form, not the pronoun. The ending ـتُ is أَنَا, and no ending is هُوَ. That ـتُ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter.",
+      "arabicExample": "أَقَامَ · أَقَمْتُ"
+    },
+    {
+      "id": "pronoun-madi-huwa-ana-naqis",
+      "english": "The ending ـتُ is أَنَا, and no ending is هُوَ. The alif in دَعَا is just the weak letter. Adding ـتُ puts a sukūn on it, so it comes back as a wāw or yāʾ: دَعَوْتُ.",
+      "arabicExample": "دَعَا · دَعَوْتُ"
     },
     {
       "id": "pronoun-madi-huwa-ana-naqis-form-iv",
-      "english": "The أ in front of Form IV belongs to the form, not the pronoun. No ending is هُوَ. The ending ـتُ is أَنَا. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "أَسْمَى · أَسْمَيْتُ"
+      "english": "The hamza at the front comes from the form, not the pronoun. The ending ـتُ is أَنَا, and no ending is هُوَ. That ـتُ puts a sukūn on the weak letter, so it comes back as a yāʾ: أَعْطَيْتُ.",
+      "arabicExample": "أَعْطَى · أَعْطَيْتُ"
     },
     {
       "id": "pronoun-madi-huwa-nahnu",
-      "english": "No ending is هُوَ. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبَ · كَتَبْنَا"
+      "english": "The ending ـنَا is نَحْنُ, and no ending is هُوَ.",
+      "arabicExample": "نَصَرَ · نَصَرْنَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-nahnu-mudaaf",
+      "english": "The ending ـنَا is نَحْنُ, and no ending is هُوَ. That ـنَا puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْنَا.",
+      "arabicExample": "مَدَّ · مَدَدْنَا"
+    },
+    {
+      "id": "pronoun-madi-huwa-nahnu-ajwaf",
+      "english": "The ending ـنَا is نَحْنُ, and no ending is هُوَ. That ـنَا puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَا, not قَالْنَا.",
+      "arabicExample": "قَالَ · قُلْنَا"
     },
     {
       "id": "pronoun-madi-huwa-nahnu-naqis",
-      "english": "No ending is هُوَ. The ending ـنَا is نَحْنُ. In a nāqiṣ verb, an ا, ى or ي on the end stands for the root's last letter.",
-      "arabicExample": "رَمَى · رَمَيْنَا"
+      "english": "The ending ـنَا is نَحْنُ, and no ending is هُوَ. The alif in دَعَا is just the weak letter. Adding ـنَا puts a sukūn on it, so it comes back as a wāw or yāʾ: دَعَوْنَا.",
+      "arabicExample": "دَعَا · دَعَوْنَا"
     },
     {
       "id": "pronoun-madi-huma-hum",
-      "english": "The ending ـَا is هُمَا. The ending ـوا is هُمْ.",
-      "arabicExample": "كَتَبَا · كَتَبُوا"
+      "english": "The ending ـَا is هُمَا, and ـوا is هُمْ.",
+      "arabicExample": "نَصَرَا · نَصَرُوا"
     },
     {
       "id": "pronoun-madi-huma-hum-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـوا is هُمْ.",
-      "arabicExample": "رَمَيَا · رَمَوْا"
+      "english": "The ending ـَا is هُمَا, and ـوا is هُمْ. The wāw in دَعَوَا is the weak letter. For هُمْ we drop the weak letter, so the wāw in دَعَوْا is the ending.",
+      "arabicExample": "دَعَوَا · دَعَوْا"
+    },
+    {
+      "id": "pronoun-madi-huma-hum-naqis-majhul",
+      "english": "The ending ـَا is هُمَا, and ـوا is هُمْ. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعِيَا · دُعُوا"
     },
     {
       "id": "pronoun-madi-huma-hiya",
-      "english": "The ending ـَا is هُمَا. The ending ـَتْ is هِيَ.",
-      "arabicExample": "كَتَبَا · كَتَبَتْ"
+      "english": "The ending ـَا is هُمَا, and ـَتْ is هِيَ.",
+      "arabicExample": "نَصَرَا · نَصَرَتْ"
     },
     {
       "id": "pronoun-madi-huma-hiya-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـَتْ is هِيَ.",
-      "arabicExample": "رَمَيَا · رَمَتْ"
+      "english": "The ending ـَا is هُمَا, and ـَتْ is هِيَ. For هِيَ we drop the weak letter, because otherwise two sukūns would meet: دَعَتْ, not دَعَاتْ. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتْ.",
+      "arabicExample": "دَعَوَا · دَعَتْ"
     },
     {
       "id": "pronoun-madi-huma-huma-f",
-      "english": "The ending ـَا is هُمَا. The ending ـَتَا is هُمَا (f).",
-      "arabicExample": "كَتَبَا · كَتَبَتَا"
-    },
-    {
-      "id": "pronoun-madi-huma-huma-f-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـَتَا is هُمَا (f).",
-      "arabicExample": "رَمَيَا · رَمَتَا"
+      "english": "An added ـَتَا is هُمَا (f), because it's just هِيَ with an alif. With only ـَا it's هُمَا.",
+      "arabicExample": "نَصَرَا · نَصَرَتَا"
     },
     {
       "id": "pronoun-madi-huma-huma-f-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـَا is هُمَا. The ending ـَتَا is هُمَا (f).",
-      "arabicExample": "تَعَلَّمَا · تَعَلَّمَتَا"
+      "english": "The ت at the front comes from the form, not the pronoun. An added ـَتَا is هُمَا (f), because it's just هِيَ with an alif. With only ـَا it's هُمَا.",
+      "arabicExample": "تَقَطَّعَا · تَقَطَّعَتَا"
+    },
+    {
+      "id": "pronoun-madi-huma-huma-f-naqis",
+      "english": "An added ـَتَا is هُمَا (f), because it's just هِيَ with an alif. With only ـَا it's هُمَا. For هُمَا the weak letter stays: دَعَوَا. For هُمَا (f) we drop it, just like for هِيَ, unless the ع has a kasra: دَعَتَا, but رَضِيَتَا.",
+      "arabicExample": "دَعَوَا · دَعَتَا"
     },
     {
       "id": "pronoun-madi-huma-huma-f-naqis-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـَتَا is هُمَا (f).",
+      "english": "The ت at the front comes from the form, not the pronoun. The ending ـَا is هُمَا, and ـَتَا is هُمَا (f). That one is just هِيَ with an alif, so we drop the weak letter like we do in تَسَمَّتْ.",
       "arabicExample": "تَسَمَّيَا · تَسَمَّتَا"
     },
     {
       "id": "pronoun-madi-huma-hunna",
-      "english": "The ending ـَا is هُمَا. The ending ـنَ is هُنَّ.",
-      "arabicExample": "كَتَبَا · كَتَبْنَ"
+      "english": "The ending ـَا is هُمَا, and ـنَ is هُنَّ.",
+      "arabicExample": "نَصَرَا · نَصَرْنَ"
     },
     {
-      "id": "pronoun-madi-huma-hunna-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـنَ is هُنَّ.",
-      "arabicExample": "رَمَيَا · رَمَيْنَ"
+      "id": "pronoun-madi-huma-hunna-mudaaf",
+      "english": "The ending ـَا is هُمَا, and ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْنَ.",
+      "arabicExample": "مَدَّا · مَدَدْنَ"
+    },
+    {
+      "id": "pronoun-madi-huma-hunna-ajwaf",
+      "english": "The ending ـَا is هُمَا, and ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَ, not قَالْنَ.",
+      "arabicExample": "قَالَا · قُلْنَ"
     },
     {
       "id": "pronoun-madi-huma-anta",
-      "english": "The ending ـَا is هُمَا. The ending ـتَ is أَنْتَ.",
-      "arabicExample": "كَتَبَا · كَتَبْتَ"
+      "english": "The ending ـَا is هُمَا, and ـتَ is أَنْتَ.",
+      "arabicExample": "نَصَرَا · نَصَرْتَ"
     },
     {
-      "id": "pronoun-madi-huma-anta-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتَ is أَنْتَ.",
-      "arabicExample": "رَمَيَا · رَمَيْتَ"
+      "id": "pronoun-madi-huma-anta-mudaaf",
+      "english": "The ending ـَا is هُمَا, and ـتَ is أَنْتَ. That ـتَ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتَ.",
+      "arabicExample": "مَدَّا · مَدَدْتَ"
+    },
+    {
+      "id": "pronoun-madi-huma-anta-ajwaf",
+      "english": "The ending ـَا is هُمَا, and ـتَ is أَنْتَ. That ـتَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتَ, not قَالْتَ.",
+      "arabicExample": "قَالَا · قُلْتَ"
     },
     {
       "id": "pronoun-madi-huma-antuma",
-      "english": "The ending ـَا is هُمَا. The ending ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "كَتَبَا · كَتَبْتُمَا"
-    },
-    {
-      "id": "pronoun-madi-huma-antuma-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "رَمَيَا · رَمَيْتُمَا"
+      "english": "The ending ـَا is هُمَا, and ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "نَصَرَا · نَصَرْتُمَا"
     },
     {
       "id": "pronoun-madi-huma-antuma-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـَا is هُمَا. The ending ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "تَعَلَّمَا · تَعَلَّمْتُمَا"
+      "english": "The ت at the front comes from the form, not the pronoun. The ending ـَا is هُمَا, and ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "تَقَطَّعَا · تَقَطَّعْتُمَا"
     },
     {
-      "id": "pronoun-madi-huma-antuma-naqis-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "تَسَمَّيَا · تَسَمَّيْتُمَا"
+      "id": "pronoun-madi-huma-antuma-mudaaf",
+      "english": "The ending ـَا is هُمَا, and ـتُمَا is أَنْتُمَا. That ـتُمَا puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُمَا.",
+      "arabicExample": "مَدَّا · مَدَدْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huma-antuma-mudaaf-form-vi",
+      "english": "The ت at the front comes from the form, not the pronoun. The ending ـَا is هُمَا, and ـتُمَا is أَنْتُمَا. That ـتُمَا puts a sukūn on the ل kalima, so the shadda has to separate.",
+      "arabicExample": "تَحَابَّا · تَحَابَبْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huma-antuma-ajwaf",
+      "english": "The ending ـَا is هُمَا, and ـتُمَا is أَنْتُمَا. That ـتُمَا puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُمَا, not قَالْتُمَا.",
+      "arabicExample": "قَالَا · قُلْتُمَا"
     },
     {
       "id": "pronoun-madi-huma-antum",
-      "english": "The ending ـَا is هُمَا. The ending ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "كَتَبَا · كَتَبْتُم"
+      "english": "The ending ـَا is هُمَا, and ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "نَصَرَا · نَصَرْتُم"
     },
     {
-      "id": "pronoun-madi-huma-antum-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "رَمَيَا · رَمَيْتُم"
+      "id": "pronoun-madi-huma-antum-mudaaf",
+      "english": "The ending ـَا is هُمَا, and ـتُمْ is أَنْتُمْ. That ـتُمْ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُم.",
+      "arabicExample": "مَدَّا · مَدَدْتُم"
+    },
+    {
+      "id": "pronoun-madi-huma-antum-ajwaf",
+      "english": "The ending ـَا is هُمَا, and ـتُمْ is أَنْتُمْ. That ـتُمْ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُم, not قَالْتُم.",
+      "arabicExample": "قَالَا · قُلْتُم"
     },
     {
       "id": "pronoun-madi-huma-anti",
-      "english": "The ending ـَا is هُمَا. The ending ـتِ is أَنْتِ.",
-      "arabicExample": "كَتَبَا · كَتَبْتِ"
+      "english": "The ending ـَا is هُمَا, and ـتِ is أَنْتِ.",
+      "arabicExample": "نَصَرَا · نَصَرْتِ"
     },
     {
-      "id": "pronoun-madi-huma-anti-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتِ is أَنْتِ.",
-      "arabicExample": "رَمَيَا · رَمَيْتِ"
+      "id": "pronoun-madi-huma-anti-mudaaf",
+      "english": "The ending ـَا is هُمَا, and ـتِ is أَنْتِ. That ـتِ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتِ.",
+      "arabicExample": "مَدَّا · مَدَدْتِ"
+    },
+    {
+      "id": "pronoun-madi-huma-anti-ajwaf",
+      "english": "The ending ـَا is هُمَا, and ـتِ is أَنْتِ. That ـتِ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتِ, not قَالْتِ.",
+      "arabicExample": "قَالَا · قُلْتِ"
     },
     {
       "id": "pronoun-madi-huma-antunna",
-      "english": "The ending ـَا is هُمَا. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "كَتَبَا · كَتَبْتُنَّ"
+      "english": "The ending ـَا is هُمَا, and ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "نَصَرَا · نَصَرْتُنَّ"
     },
     {
-      "id": "pronoun-madi-huma-antunna-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "رَمَيَا · رَمَيْتُنَّ"
+      "id": "pronoun-madi-huma-antunna-mudaaf",
+      "english": "The ending ـَا is هُمَا, and ـتُنَّ is أَنْتُنَّ. That ـتُنَّ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُنَّ.",
+      "arabicExample": "مَدَّا · مَدَدْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huma-antunna-ajwaf",
+      "english": "The ending ـَا is هُمَا, and ـتُنَّ is أَنْتُنَّ. That ـتُنَّ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُنَّ, not قَالْتُنَّ.",
+      "arabicExample": "قَالَا · قُلْتُنَّ"
     },
     {
       "id": "pronoun-madi-huma-ana",
-      "english": "The ending ـَا is هُمَا. The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبَا · كَتَبْتُ"
+      "english": "The ending ـَا is هُمَا, and ـتُ is أَنَا.",
+      "arabicExample": "نَصَرَا · نَصَرْتُ"
     },
     {
-      "id": "pronoun-madi-huma-ana-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـتُ is أَنَا.",
-      "arabicExample": "رَمَيَا · رَمَيْتُ"
+      "id": "pronoun-madi-huma-ana-mudaaf",
+      "english": "The ending ـَا is هُمَا, and ـتُ is أَنَا. That ـتُ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُ.",
+      "arabicExample": "مَدَّا · مَدَدْتُ"
+    },
+    {
+      "id": "pronoun-madi-huma-ana-ajwaf",
+      "english": "The ending ـَا is هُمَا, and ـتُ is أَنَا. That ـتُ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُ, not قَالْتُ.",
+      "arabicExample": "قَالَا · قُلْتُ"
     },
     {
       "id": "pronoun-madi-huma-nahnu",
-      "english": "The ending ـَا is هُمَا. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبَا · كَتَبْنَا"
+      "english": "An added ـنَا is نَحْنُ. With only ـَا it's هُمَا.",
+      "arabicExample": "نَصَرَا · نَصَرْنَا"
     },
     {
-      "id": "pronoun-madi-huma-nahnu-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is هُمَا. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "رَمَيَا · رَمَيْنَا"
+      "id": "pronoun-madi-huma-nahnu-mudaaf",
+      "english": "An added ـنَا is نَحْنُ. With only ـَا it's هُمَا. That ـنَا puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْنَا.",
+      "arabicExample": "مَدَّا · مَدَدْنَا"
+    },
+    {
+      "id": "pronoun-madi-huma-nahnu-ajwaf",
+      "english": "An added ـنَا is نَحْنُ. With only ـَا it's هُمَا. That ـنَا puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَا, not قَالْنَا.",
+      "arabicExample": "قَالَا · قُلْنَا"
     },
     {
       "id": "pronoun-madi-hum-hiya",
-      "english": "The ending ـوا is هُمْ. The ending ـَتْ is هِيَ.",
-      "arabicExample": "كَتَبُوا · كَتَبَتْ"
+      "english": "The ending ـوا is هُمْ, and ـَتْ is هِيَ.",
+      "arabicExample": "نَصَرُوا · نَصَرَتْ"
+    },
+    {
+      "id": "pronoun-madi-hum-hiya-naqis",
+      "english": "The ending ـوا is هُمْ, and ـَتْ is هِيَ. We drop the weak letter in both: دَعَوْا so two weak letters don't meet, and دَعَتْ so two sukūns don't. With a kasra on the ع, the yāʾ of هِيَ stays: رَضِيَتْ.",
+      "arabicExample": "دَعَوْا · دَعَتْ"
+    },
+    {
+      "id": "pronoun-madi-hum-hiya-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and ـَتْ is هِيَ. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعُوا · دُعِيَتْ"
     },
     {
       "id": "pronoun-madi-hum-huma-f",
-      "english": "The ending ـوا is هُمْ. The ending ـَتَا is هُمَا (f).",
-      "arabicExample": "كَتَبُوا · كَتَبَتَا"
+      "english": "The ending ـوا is هُمْ, and ـَتَا is هُمَا (f).",
+      "arabicExample": "نَصَرُوا · نَصَرَتَا"
+    },
+    {
+      "id": "pronoun-madi-hum-huma-f-naqis",
+      "english": "The ending ـوا is هُمْ, and ـَتَا is هُمَا (f). We drop the weak letter in both: دَعَوْا so two weak letters don't meet, and دَعَتَا just like for هِيَ. With a kasra on the ع, the yāʾ of هُمَا (f) stays: رَضِيَتَا.",
+      "arabicExample": "دَعَوْا · دَعَتَا"
+    },
+    {
+      "id": "pronoun-madi-hum-huma-f-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and ـَتَا is هُمَا (f). For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعُوا · دُعِيَتَا"
     },
     {
       "id": "pronoun-madi-hum-hunna",
-      "english": "The ending ـوا is هُمْ. The ending ـنَ is هُنَّ.",
-      "arabicExample": "كَتَبُوا · كَتَبْنَ"
+      "english": "The ending ـوا is هُمْ, and ـنَ is هُنَّ.",
+      "arabicExample": "نَصَرُوا · نَصَرْنَ"
+    },
+    {
+      "id": "pronoun-madi-hum-hunna-mudaaf",
+      "english": "The ending ـوا is هُمْ, and ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْنَ.",
+      "arabicExample": "مَدُّوا · مَدَدْنَ"
+    },
+    {
+      "id": "pronoun-madi-hum-hunna-ajwaf",
+      "english": "The ending ـوا is هُمْ, and ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَ, not قَالْنَ.",
+      "arabicExample": "قَالُوا · قُلْنَ"
+    },
+    {
+      "id": "pronoun-madi-hum-hunna-naqis",
+      "english": "The ending ـوا is هُمْ, and ـنَ is هُنَّ. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. A kasra on the ع turns into a ḍamma to match: رَضُوا.",
+      "arabicExample": "دَعَوْا · دَعَوْنَ"
+    },
+    {
+      "id": "pronoun-madi-hum-hunna-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and ـنَ is هُنَّ. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعُوا · دُعِينَ"
     },
     {
       "id": "pronoun-madi-hum-anta",
-      "english": "The ending ـوا is هُمْ. The ending ـتَ is أَنْتَ.",
-      "arabicExample": "كَتَبُوا · كَتَبْتَ"
+      "english": "The ending ـوا is هُمْ, and ـتَ is أَنْتَ.",
+      "arabicExample": "نَصَرُوا · نَصَرْتَ"
+    },
+    {
+      "id": "pronoun-madi-hum-anta-mudaaf",
+      "english": "The ending ـوا is هُمْ, and ـتَ is أَنْتَ. That ـتَ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتَ.",
+      "arabicExample": "مَدُّوا · مَدَدْتَ"
+    },
+    {
+      "id": "pronoun-madi-hum-anta-ajwaf",
+      "english": "The ending ـوا is هُمْ, and ـتَ is أَنْتَ. That ـتَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتَ, not قَالْتَ.",
+      "arabicExample": "قَالُوا · قُلْتَ"
+    },
+    {
+      "id": "pronoun-madi-hum-anta-naqis",
+      "english": "The ending ـوا is هُمْ, and ـتَ is أَنْتَ. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. A kasra on the ع turns into a ḍamma to match: رَضُوا.",
+      "arabicExample": "دَعَوْا · دَعَوْتَ"
+    },
+    {
+      "id": "pronoun-madi-hum-anta-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and ـتَ is أَنْتَ. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعُوا · دُعِيتَ"
     },
     {
       "id": "pronoun-madi-hum-antuma",
-      "english": "The ending ـوا is هُمْ. The ending ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "كَتَبُوا · كَتَبْتُمَا"
+      "english": "The ending ـوا is هُمْ, and ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "نَصَرُوا · نَصَرْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-hum-antuma-mudaaf",
+      "english": "The ending ـوا is هُمْ, and ـتُمَا is أَنْتُمَا. That ـتُمَا puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُمَا.",
+      "arabicExample": "مَدُّوا · مَدَدْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-hum-antuma-ajwaf",
+      "english": "The ending ـوا is هُمْ, and ـتُمَا is أَنْتُمَا. That ـتُمَا puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُمَا, not قَالْتُمَا.",
+      "arabicExample": "قَالُوا · قُلْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-hum-antuma-naqis",
+      "english": "The ending ـوا is هُمْ, and ـتُمَا is أَنْتُمَا. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. A kasra on the ع turns into a ḍamma to match: رَضُوا.",
+      "arabicExample": "دَعَوْا · دَعَوْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-hum-antuma-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and ـتُمَا is أَنْتُمَا. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعُوا · دُعِيتُمَا"
     },
     {
       "id": "pronoun-madi-hum-antum",
-      "english": "The ending ـوا is هُمْ. The ending ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "كَتَبُوا · كَتَبْتُم"
+      "english": "The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "نَصَرُوا · نَصَرْتُم"
     },
     {
       "id": "pronoun-madi-hum-antum-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـوا is هُمْ. The ending ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "تَعَلَّمُوا · تَعَلَّمْتُم"
+      "english": "The ت at the front comes from the form, not the pronoun. The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "تَقَطَّعُوا · تَقَطَّعْتُم"
+    },
+    {
+      "id": "pronoun-madi-hum-antum-mudaaf",
+      "english": "The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ. That ـتُمْ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُم.",
+      "arabicExample": "مَدُّوا · مَدَدْتُم"
+    },
+    {
+      "id": "pronoun-madi-hum-antum-mudaaf-form-vi",
+      "english": "The ت at the front comes from the form, not the pronoun. The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ. That ـتُمْ puts a sukūn on the ل kalima, so the shadda has to separate.",
+      "arabicExample": "تَحَابُّوا · تَحَابَبْتُم"
+    },
+    {
+      "id": "pronoun-madi-hum-antum-ajwaf",
+      "english": "The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ. That ـتُمْ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُم, not قَالْتُم.",
+      "arabicExample": "قَالُوا · قُلْتُم"
+    },
+    {
+      "id": "pronoun-madi-hum-antum-naqis",
+      "english": "The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. A kasra on the ع turns into a ḍamma to match: رَضُوا.",
+      "arabicExample": "دَعَوْا · دَعَوْتُم"
+    },
+    {
+      "id": "pronoun-madi-hum-antum-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعُوا · دُعِيتُم"
     },
     {
       "id": "pronoun-madi-hum-antum-naqis-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـوا is هُمْ. The ending ـتُمْ is أَنْتُمْ.",
+      "english": "The ت at the front comes from the form, not the pronoun. The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: تَسَمَّوْا.",
       "arabicExample": "تَسَمَّوْا · تَسَمَّيْتُم"
     },
     {
+      "id": "pronoun-madi-hum-antum-naqis-majhul-form-v-vi",
+      "english": "The ت at the front comes from the form, not the pronoun. The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ. For هُمْ we drop the yāʾ, and the kasra on the ع turns into a ḍamma to match the wāw: تُعُدُّوا.",
+      "arabicExample": "تُعُدُّوا · تُعُدِّيتُم"
+    },
+    {
       "id": "pronoun-madi-hum-anti",
-      "english": "The ending ـوا is هُمْ. The ending ـتِ is أَنْتِ.",
-      "arabicExample": "كَتَبُوا · كَتَبْتِ"
+      "english": "The ending ـوا is هُمْ, and ـتِ is أَنْتِ.",
+      "arabicExample": "نَصَرُوا · نَصَرْتِ"
+    },
+    {
+      "id": "pronoun-madi-hum-anti-mudaaf",
+      "english": "The ending ـوا is هُمْ, and ـتِ is أَنْتِ. That ـتِ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتِ.",
+      "arabicExample": "مَدُّوا · مَدَدْتِ"
+    },
+    {
+      "id": "pronoun-madi-hum-anti-ajwaf",
+      "english": "The ending ـوا is هُمْ, and ـتِ is أَنْتِ. That ـتِ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتِ, not قَالْتِ.",
+      "arabicExample": "قَالُوا · قُلْتِ"
+    },
+    {
+      "id": "pronoun-madi-hum-anti-naqis",
+      "english": "The ending ـوا is هُمْ, and ـتِ is أَنْتِ. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. A kasra on the ع turns into a ḍamma to match: رَضُوا.",
+      "arabicExample": "دَعَوْا · دَعَوْتِ"
+    },
+    {
+      "id": "pronoun-madi-hum-anti-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and ـتِ is أَنْتِ. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعُوا · دُعِيتِ"
     },
     {
       "id": "pronoun-madi-hum-antunna",
-      "english": "The ending ـوا is هُمْ. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "كَتَبُوا · كَتَبْتُنَّ"
+      "english": "The ending ـوا is هُمْ, and ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "نَصَرُوا · نَصَرْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hum-antunna-mudaaf",
+      "english": "The ending ـوا is هُمْ, and ـتُنَّ is أَنْتُنَّ. That ـتُنَّ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُنَّ.",
+      "arabicExample": "مَدُّوا · مَدَدْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hum-antunna-ajwaf",
+      "english": "The ending ـوا is هُمْ, and ـتُنَّ is أَنْتُنَّ. That ـتُنَّ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُنَّ, not قَالْتُنَّ.",
+      "arabicExample": "قَالُوا · قُلْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hum-antunna-naqis",
+      "english": "The ending ـوا is هُمْ, and ـتُنَّ is أَنْتُنَّ. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. A kasra on the ع turns into a ḍamma to match: رَضُوا.",
+      "arabicExample": "دَعَوْا · دَعَوْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hum-antunna-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and ـتُنَّ is أَنْتُنَّ. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعُوا · دُعِيتُنَّ"
     },
     {
       "id": "pronoun-madi-hum-ana",
-      "english": "The ending ـوا is هُمْ. The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبُوا · كَتَبْتُ"
+      "english": "The ending ـوا is هُمْ, and ـتُ is أَنَا.",
+      "arabicExample": "نَصَرُوا · نَصَرْتُ"
+    },
+    {
+      "id": "pronoun-madi-hum-ana-mudaaf",
+      "english": "The ending ـوا is هُمْ, and ـتُ is أَنَا. That ـتُ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُ.",
+      "arabicExample": "مَدُّوا · مَدَدْتُ"
+    },
+    {
+      "id": "pronoun-madi-hum-ana-ajwaf",
+      "english": "The ending ـوا is هُمْ, and ـتُ is أَنَا. That ـتُ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُ, not قَالْتُ.",
+      "arabicExample": "قَالُوا · قُلْتُ"
+    },
+    {
+      "id": "pronoun-madi-hum-ana-naqis",
+      "english": "The ending ـوا is هُمْ, and ـتُ is أَنَا. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. A kasra on the ع turns into a ḍamma to match: رَضُوا.",
+      "arabicExample": "دَعَوْا · دَعَوْتُ"
+    },
+    {
+      "id": "pronoun-madi-hum-ana-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and ـتُ is أَنَا. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعُوا · دُعِيتُ"
     },
     {
       "id": "pronoun-madi-hum-nahnu",
-      "english": "The ending ـوا is هُمْ. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبُوا · كَتَبْنَا"
+      "english": "The ending ـوا is هُمْ, and ـنَا is نَحْنُ.",
+      "arabicExample": "نَصَرُوا · نَصَرْنَا"
+    },
+    {
+      "id": "pronoun-madi-hum-nahnu-mudaaf",
+      "english": "The ending ـوا is هُمْ, and ـنَا is نَحْنُ. That ـنَا puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْنَا.",
+      "arabicExample": "مَدُّوا · مَدَدْنَا"
+    },
+    {
+      "id": "pronoun-madi-hum-nahnu-ajwaf",
+      "english": "The ending ـوا is هُمْ, and ـنَا is نَحْنُ. That ـنَا puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَا, not قَالْنَا.",
+      "arabicExample": "قَالُوا · قُلْنَا"
+    },
+    {
+      "id": "pronoun-madi-hum-nahnu-naqis",
+      "english": "The ending ـوا is هُمْ, and ـنَا is نَحْنُ. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. A kasra on the ع turns into a ḍamma to match: رَضُوا.",
+      "arabicExample": "دَعَوْا · دَعَوْنَا"
+    },
+    {
+      "id": "pronoun-madi-hum-nahnu-naqis-majhul",
+      "english": "The ending ـوا is هُمْ, and ـنَا is نَحْنُ. For هُمْ we drop the yāʾ so it doesn't sit next to the wāw, and the kasra on the ع turns into a ḍamma to match the wāw: دُعُوا.",
+      "arabicExample": "دُعُوا · دُعِينَا"
     },
     {
       "id": "pronoun-madi-hiya-huma-f",
-      "english": "The ending ـَتْ is هِيَ. The ending ـَتَا is هُمَا (f).",
-      "arabicExample": "كَتَبَتْ · كَتَبَتَا"
+      "english": "The one for هُمَا (f) is just هِيَ with an alif, so ـَتْ turns into ـَتَا.",
+      "arabicExample": "نَصَرَتْ · نَصَرَتَا"
+    },
+    {
+      "id": "pronoun-madi-hiya-huma-f-naqis",
+      "english": "The one for هُمَا (f) is just هِيَ with an alif, so ـَتْ turns into ـَتَا. That's why we drop the weak letter in both, دَعَتْ and دَعَتَا. With a kasra on the ع both keep the yāʾ: رَضِيَتْ.",
+      "arabicExample": "دَعَتْ · دَعَتَا"
     },
     {
       "id": "pronoun-madi-hiya-hunna",
-      "english": "The ending ـَتْ is هِيَ. The ending ـنَ is هُنَّ.",
-      "arabicExample": "كَتَبَتْ · كَتَبْنَ"
+      "english": "The ending ـَتْ is هِيَ, and ـنَ is هُنَّ.",
+      "arabicExample": "نَصَرَتْ · نَصَرْنَ"
+    },
+    {
+      "id": "pronoun-madi-hiya-hunna-mudaaf",
+      "english": "The ending ـَتْ is هِيَ, and ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْنَ.",
+      "arabicExample": "مَدَّتْ · مَدَدْنَ"
+    },
+    {
+      "id": "pronoun-madi-hiya-hunna-ajwaf",
+      "english": "The ending ـَتْ is هِيَ, and ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَ, not قَالْنَ.",
+      "arabicExample": "قَالَتْ · قُلْنَ"
+    },
+    {
+      "id": "pronoun-madi-hiya-hunna-naqis",
+      "english": "The ending ـَتْ is هِيَ, and ـنَ is هُنَّ. For هِيَ we drop the weak letter, because otherwise two sukūns would meet: دَعَتْ, not دَعَاتْ. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتْ.",
+      "arabicExample": "دَعَتْ · دَعَوْنَ"
     },
     {
       "id": "pronoun-madi-hiya-anta",
-      "english": "The ending ـَتْ is هِيَ. The ending ـتَ is أَنْتَ.",
-      "arabicExample": "كَتَبَتْ · كَتَبْتَ"
+      "english": "Both end in a ت. For هِيَ the ت itself has the sukūn. For أَنْتَ the ت has a fatḥa, and the sukūn is on the ل kalima before it.",
+      "arabicExample": "نَصَرَتْ · نَصَرْتَ"
+    },
+    {
+      "id": "pronoun-madi-hiya-anta-mudaaf",
+      "english": "Both end in a ت. For هِيَ the ت has the sukūn, so the shadda is fine: مَدَّتْ. For أَنْتَ the sukūn is on the ل kalima, so the shadda has to separate: مَدَدْتَ.",
+      "arabicExample": "مَدَّتْ · مَدَدْتَ"
+    },
+    {
+      "id": "pronoun-madi-hiya-anta-ajwaf",
+      "english": "Both end in a ت. For هِيَ the ت has the sukūn. For أَنْتَ the sukūn is on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter.",
+      "arabicExample": "قَالَتْ · قُلْتَ"
+    },
+    {
+      "id": "pronoun-madi-hiya-anta-naqis",
+      "english": "Both end in a ت. For هِيَ it has a sukūn, so we drop the weak letter: دَعَتْ, not دَعَاتْ. For أَنْتَ it has a fatḥa, so the weak letter stays: دَعَوْتَ. With a kasra on the ع both keep it: رَضِيَتْ.",
+      "arabicExample": "دَعَتْ · دَعَوْتَ"
     },
     {
       "id": "pronoun-madi-hiya-antuma",
-      "english": "The ending ـَتْ is هِيَ. The ending ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "كَتَبَتْ · كَتَبْتُمَا"
+      "english": "The ending ـَتْ is هِيَ, and ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "نَصَرَتْ · نَصَرْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-hiya-antuma-mudaaf",
+      "english": "The ending ـَتْ is هِيَ, and ـتُمَا is أَنْتُمَا. That ـتُمَا puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُمَا.",
+      "arabicExample": "مَدَّتْ · مَدَدْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-hiya-antuma-ajwaf",
+      "english": "The ending ـَتْ is هِيَ, and ـتُمَا is أَنْتُمَا. That ـتُمَا puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُمَا, not قَالْتُمَا.",
+      "arabicExample": "قَالَتْ · قُلْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-hiya-antuma-naqis",
+      "english": "The ending ـَتْ is هِيَ, and ـتُمَا is أَنْتُمَا. For هِيَ we drop the weak letter, because otherwise two sukūns would meet: دَعَتْ, not دَعَاتْ. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتْ.",
+      "arabicExample": "دَعَتْ · دَعَوْتُمَا"
     },
     {
       "id": "pronoun-madi-hiya-antum",
-      "english": "The ending ـَتْ is هِيَ. The ending ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "كَتَبَتْ · كَتَبْتُم"
+      "english": "The ending ـَتْ is هِيَ, and ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "نَصَرَتْ · نَصَرْتُم"
+    },
+    {
+      "id": "pronoun-madi-hiya-antum-mudaaf",
+      "english": "The ending ـَتْ is هِيَ, and ـتُمْ is أَنْتُمْ. That ـتُمْ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُم.",
+      "arabicExample": "مَدَّتْ · مَدَدْتُم"
+    },
+    {
+      "id": "pronoun-madi-hiya-antum-ajwaf",
+      "english": "The ending ـَتْ is هِيَ, and ـتُمْ is أَنْتُمْ. That ـتُمْ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُم, not قَالْتُم.",
+      "arabicExample": "قَالَتْ · قُلْتُم"
+    },
+    {
+      "id": "pronoun-madi-hiya-antum-naqis",
+      "english": "The ending ـَتْ is هِيَ, and ـتُمْ is أَنْتُمْ. For هِيَ we drop the weak letter, because otherwise two sukūns would meet: دَعَتْ, not دَعَاتْ. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتْ.",
+      "arabicExample": "دَعَتْ · دَعَوْتُم"
     },
     {
       "id": "pronoun-madi-hiya-anti",
-      "english": "The ending ـَتْ is هِيَ. The ending ـتِ is أَنْتِ.",
-      "arabicExample": "كَتَبَتْ · كَتَبْتِ"
+      "english": "Both end in a ت. For هِيَ the ت itself has the sukūn. For أَنْتِ the ت has a kasra, and the sukūn is on the ل kalima before it.",
+      "arabicExample": "نَصَرَتْ · نَصَرْتِ"
+    },
+    {
+      "id": "pronoun-madi-hiya-anti-mudaaf",
+      "english": "Both end in a ت. For هِيَ the ت has the sukūn, so the shadda is fine: مَدَّتْ. For أَنْتِ the sukūn is on the ل kalima, so the shadda has to separate: مَدَدْتِ.",
+      "arabicExample": "مَدَّتْ · مَدَدْتِ"
+    },
+    {
+      "id": "pronoun-madi-hiya-anti-ajwaf",
+      "english": "Both end in a ت. For هِيَ the ت has the sukūn. For أَنْتِ the sukūn is on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter.",
+      "arabicExample": "قَالَتْ · قُلْتِ"
+    },
+    {
+      "id": "pronoun-madi-hiya-anti-naqis",
+      "english": "Both end in a ت. For هِيَ it has a sukūn, so we drop the weak letter: دَعَتْ, not دَعَاتْ. For أَنْتِ it has a kasra, so the weak letter stays: دَعَوْتِ. With a kasra on the ع both keep it: رَضِيَتْ.",
+      "arabicExample": "دَعَتْ · دَعَوْتِ"
     },
     {
       "id": "pronoun-madi-hiya-antunna",
-      "english": "The ending ـَتْ is هِيَ. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "كَتَبَتْ · كَتَبْتُنَّ"
+      "english": "The ending ـَتْ is هِيَ, and ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "نَصَرَتْ · نَصَرْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hiya-antunna-mudaaf",
+      "english": "The ending ـَتْ is هِيَ, and ـتُنَّ is أَنْتُنَّ. That ـتُنَّ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُنَّ.",
+      "arabicExample": "مَدَّتْ · مَدَدْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hiya-antunna-ajwaf",
+      "english": "The ending ـَتْ is هِيَ, and ـتُنَّ is أَنْتُنَّ. That ـتُنَّ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُنَّ, not قَالْتُنَّ.",
+      "arabicExample": "قَالَتْ · قُلْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-hiya-antunna-naqis",
+      "english": "The ending ـَتْ is هِيَ, and ـتُنَّ is أَنْتُنَّ. For هِيَ we drop the weak letter, because otherwise two sukūns would meet: دَعَتْ, not دَعَاتْ. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتْ.",
+      "arabicExample": "دَعَتْ · دَعَوْتُنَّ"
     },
     {
       "id": "pronoun-madi-hiya-ana",
-      "english": "The ending ـَتْ is هِيَ. The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبَتْ · كَتَبْتُ"
+      "english": "Both end in a ت. For هِيَ the ت itself has the sukūn. For أَنَا the ت has a ḍamma, and the sukūn is on the ل kalima before it.",
+      "arabicExample": "نَصَرَتْ · نَصَرْتُ"
+    },
+    {
+      "id": "pronoun-madi-hiya-ana-mudaaf",
+      "english": "Both end in a ت. For هِيَ the ت has the sukūn, so the shadda is fine: مَدَّتْ. For أَنَا the sukūn is on the ل kalima, so the shadda has to separate: مَدَدْتُ.",
+      "arabicExample": "مَدَّتْ · مَدَدْتُ"
+    },
+    {
+      "id": "pronoun-madi-hiya-ana-ajwaf",
+      "english": "Both end in a ت. For هِيَ the ت has the sukūn. For أَنَا the sukūn is on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter.",
+      "arabicExample": "قَالَتْ · قُلْتُ"
+    },
+    {
+      "id": "pronoun-madi-hiya-ana-naqis",
+      "english": "Both end in a ت. For هِيَ it has a sukūn, so we drop the weak letter: دَعَتْ, not دَعَاتْ. For أَنَا it has a ḍamma, so the weak letter stays: دَعَوْتُ. With a kasra on the ع both keep it: رَضِيَتْ.",
+      "arabicExample": "دَعَتْ · دَعَوْتُ"
     },
     {
       "id": "pronoun-madi-hiya-nahnu",
-      "english": "The ending ـَتْ is هِيَ. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبَتْ · كَتَبْنَا"
+      "english": "The ending ـَتْ is هِيَ, and ـنَا is نَحْنُ.",
+      "arabicExample": "نَصَرَتْ · نَصَرْنَا"
+    },
+    {
+      "id": "pronoun-madi-hiya-nahnu-mudaaf",
+      "english": "The ending ـَتْ is هِيَ, and ـنَا is نَحْنُ. That ـنَا puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْنَا.",
+      "arabicExample": "مَدَّتْ · مَدَدْنَا"
+    },
+    {
+      "id": "pronoun-madi-hiya-nahnu-ajwaf",
+      "english": "The ending ـَتْ is هِيَ, and ـنَا is نَحْنُ. That ـنَا puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَا, not قَالْنَا.",
+      "arabicExample": "قَالَتْ · قُلْنَا"
+    },
+    {
+      "id": "pronoun-madi-hiya-nahnu-naqis",
+      "english": "The ending ـَتْ is هِيَ, and ـنَا is نَحْنُ. For هِيَ we drop the weak letter, because otherwise two sukūns would meet: دَعَتْ, not دَعَاتْ. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتْ.",
+      "arabicExample": "دَعَتْ · دَعَوْنَا"
     },
     {
       "id": "pronoun-madi-huma-f-hunna",
-      "english": "The ending ـَتَا is هُمَا (f). The ending ـنَ is هُنَّ.",
-      "arabicExample": "كَتَبَتَا · كَتَبْنَ"
+      "english": "The ending ـَتَا is هُمَا (f), and ـنَ is هُنَّ.",
+      "arabicExample": "نَصَرَتَا · نَصَرْنَ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-hunna-mudaaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْنَ.",
+      "arabicExample": "مَدَّتَا · مَدَدْنَ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-hunna-ajwaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَ, not قَالْنَ.",
+      "arabicExample": "قَالَتَا · قُلْنَ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-hunna-naqis",
+      "english": "The ending ـَتَا is هُمَا (f), and ـنَ is هُنَّ. For هُمَا (f) we drop the weak letter, just like for هِيَ, so you get دَعَتَا. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتَا.",
+      "arabicExample": "دَعَتَا · دَعَوْنَ"
     },
     {
       "id": "pronoun-madi-huma-f-anta",
-      "english": "The ending ـَتَا is هُمَا (f). The ending ـتَ is أَنْتَ.",
-      "arabicExample": "كَتَبَتَا · كَتَبْتَ"
+      "english": "The ending ـَتَا is هُمَا (f), and ـتَ is أَنْتَ.",
+      "arabicExample": "نَصَرَتَا · نَصَرْتَ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-anta-mudaaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتَ is أَنْتَ. That ـتَ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتَ.",
+      "arabicExample": "مَدَّتَا · مَدَدْتَ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-anta-ajwaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتَ is أَنْتَ. That ـتَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتَ, not قَالْتَ.",
+      "arabicExample": "قَالَتَا · قُلْتَ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-anta-naqis",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتَ is أَنْتَ. For هُمَا (f) we drop the weak letter, just like for هِيَ, so you get دَعَتَا. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتَا.",
+      "arabicExample": "دَعَتَا · دَعَوْتَ"
     },
     {
       "id": "pronoun-madi-huma-f-antuma",
-      "english": "The ending ـَتَا is هُمَا (f). The ending ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "كَتَبَتَا · كَتَبْتُمَا"
+      "english": "The م tells them apart. With it, ـتُمَا is أَنْتُمَا. Without it, ـَتَا is هُمَا (f), which is just هِيَ with an alif.",
+      "arabicExample": "نَصَرَتَا · نَصَرْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antuma-mudaaf",
+      "english": "The م tells them apart. With it, ـتُمَا is أَنْتُمَا. Without it, ـَتَا is هُمَا (f), which is just هِيَ with an alif. That ـتُمَا puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُمَا.",
+      "arabicExample": "مَدَّتَا · مَدَدْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antuma-ajwaf",
+      "english": "The م tells them apart. With it, ـتُمَا is أَنْتُمَا. Without it, ـَتَا is هُمَا (f), which is just هِيَ with an alif. That ـتُمَا puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter.",
+      "arabicExample": "قَالَتَا · قُلْتُمَا"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antuma-naqis",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُمَا, with a م, is أَنْتُمَا. For هُمَا (f) we drop the weak letter, just like for هِيَ, so you get دَعَتَا. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتَا.",
+      "arabicExample": "دَعَتَا · دَعَوْتُمَا"
     },
     {
       "id": "pronoun-madi-huma-f-antum",
-      "english": "The ending ـَتَا is هُمَا (f). The ending ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "كَتَبَتَا · كَتَبْتُم"
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "نَصَرَتَا · نَصَرْتُم"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antum-mudaaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُمْ is أَنْتُمْ. That ـتُمْ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُم.",
+      "arabicExample": "مَدَّتَا · مَدَدْتُم"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antum-ajwaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُمْ is أَنْتُمْ. That ـتُمْ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُم, not قَالْتُم.",
+      "arabicExample": "قَالَتَا · قُلْتُم"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antum-naqis",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُمْ is أَنْتُمْ. For هُمَا (f) we drop the weak letter, just like for هِيَ, so you get دَعَتَا. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتَا.",
+      "arabicExample": "دَعَتَا · دَعَوْتُم"
     },
     {
       "id": "pronoun-madi-huma-f-anti",
-      "english": "The ending ـَتَا is هُمَا (f). The ending ـتِ is أَنْتِ.",
-      "arabicExample": "كَتَبَتَا · كَتَبْتِ"
+      "english": "The ending ـَتَا is هُمَا (f), and ـتِ is أَنْتِ.",
+      "arabicExample": "نَصَرَتَا · نَصَرْتِ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-anti-mudaaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتِ is أَنْتِ. That ـتِ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتِ.",
+      "arabicExample": "مَدَّتَا · مَدَدْتِ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-anti-ajwaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتِ is أَنْتِ. That ـتِ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتِ, not قَالْتِ.",
+      "arabicExample": "قَالَتَا · قُلْتِ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-anti-naqis",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتِ is أَنْتِ. For هُمَا (f) we drop the weak letter, just like for هِيَ, so you get دَعَتَا. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتَا.",
+      "arabicExample": "دَعَتَا · دَعَوْتِ"
     },
     {
       "id": "pronoun-madi-huma-f-antunna",
-      "english": "The ending ـَتَا is هُمَا (f). The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "كَتَبَتَا · كَتَبْتُنَّ"
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "نَصَرَتَا · نَصَرْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antunna-mudaaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُنَّ is أَنْتُنَّ. That ـتُنَّ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُنَّ.",
+      "arabicExample": "مَدَّتَا · مَدَدْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antunna-ajwaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُنَّ is أَنْتُنَّ. That ـتُنَّ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُنَّ, not قَالْتُنَّ.",
+      "arabicExample": "قَالَتَا · قُلْتُنَّ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-antunna-naqis",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُنَّ is أَنْتُنَّ. For هُمَا (f) we drop the weak letter, just like for هِيَ, so you get دَعَتَا. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتَا.",
+      "arabicExample": "دَعَتَا · دَعَوْتُنَّ"
     },
     {
       "id": "pronoun-madi-huma-f-ana",
-      "english": "The ending ـَتَا is هُمَا (f). The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبَتَا · كَتَبْتُ"
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُ is أَنَا.",
+      "arabicExample": "نَصَرَتَا · نَصَرْتُ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-ana-mudaaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُ is أَنَا. That ـتُ puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْتُ.",
+      "arabicExample": "مَدَّتَا · مَدَدْتُ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-ana-ajwaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُ is أَنَا. That ـتُ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْتُ, not قَالْتُ.",
+      "arabicExample": "قَالَتَا · قُلْتُ"
+    },
+    {
+      "id": "pronoun-madi-huma-f-ana-naqis",
+      "english": "The ending ـَتَا is هُمَا (f), and ـتُ is أَنَا. For هُمَا (f) we drop the weak letter, just like for هِيَ, so you get دَعَتَا. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتَا.",
+      "arabicExample": "دَعَتَا · دَعَوْتُ"
     },
     {
       "id": "pronoun-madi-huma-f-nahnu",
-      "english": "The ending ـَتَا is هُمَا (f). The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبَتَا · كَتَبْنَا"
+      "english": "The ending ـَتَا is هُمَا (f), and ـنَا is نَحْنُ.",
+      "arabicExample": "نَصَرَتَا · نَصَرْنَا"
+    },
+    {
+      "id": "pronoun-madi-huma-f-nahnu-mudaaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـنَا is نَحْنُ. That ـنَا puts a sukūn on the ل kalima, so the shadda has to separate: مَدَدْنَا.",
+      "arabicExample": "مَدَّتَا · مَدَدْنَا"
+    },
+    {
+      "id": "pronoun-madi-huma-f-nahnu-ajwaf",
+      "english": "The ending ـَتَا is هُمَا (f), and ـنَا is نَحْنُ. That ـنَا puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَا, not قَالْنَا.",
+      "arabicExample": "قَالَتَا · قُلْنَا"
+    },
+    {
+      "id": "pronoun-madi-huma-f-nahnu-naqis",
+      "english": "The ending ـَتَا is هُمَا (f), and ـنَا is نَحْنُ. For هُمَا (f) we drop the weak letter, just like for هِيَ, so you get دَعَتَا. With a kasra on the ع the yāʾ is easy to say, so it stays: رَضِيَتَا.",
+      "arabicExample": "دَعَتَا · دَعَوْنَا"
     },
     {
       "id": "pronoun-madi-hunna-anta",
-      "english": "The ending ـنَ is هُنَّ. The ending ـتَ is أَنْتَ.",
-      "arabicExample": "كَتَبْنَ · كَتَبْتَ"
+      "english": "The ending ـنَ is هُنَّ, and ـتَ is أَنْتَ.",
+      "arabicExample": "نَصَرْنَ · نَصَرْتَ"
     },
     {
       "id": "pronoun-madi-hunna-antuma",
-      "english": "The ending ـنَ is هُنَّ. The ending ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "كَتَبْنَ · كَتَبْتُمَا"
+      "english": "The ending ـنَ is هُنَّ, and ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "نَصَرْنَ · نَصَرْتُمَا"
     },
     {
       "id": "pronoun-madi-hunna-antum",
-      "english": "The ending ـنَ is هُنَّ. The ending ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "كَتَبْنَ · كَتَبْتُم"
+      "english": "The ending ـنَ is هُنَّ, and ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "نَصَرْنَ · نَصَرْتُم"
     },
     {
       "id": "pronoun-madi-hunna-anti",
-      "english": "The ending ـنَ is هُنَّ. The ending ـتِ is أَنْتِ.",
-      "arabicExample": "كَتَبْنَ · كَتَبْتِ"
+      "english": "The ending ـنَ is هُنَّ, and ـتِ is أَنْتِ.",
+      "arabicExample": "نَصَرْنَ · نَصَرْتِ"
     },
     {
       "id": "pronoun-madi-hunna-antunna",
-      "english": "The ending ـنَ is هُنَّ. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "كَتَبْنَ · كَتَبْتُنَّ"
+      "english": "The ending ـتُنَّ, with a ت, is أَنْتُنَّ, and ـنَ on its own is هُنَّ.",
+      "arabicExample": "نَصَرْنَ · نَصَرْتُنَّ"
     },
     {
       "id": "pronoun-madi-hunna-antunna-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـنَ is هُنَّ. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "تَعَلَّمْنَ · تَعَلَّمْتُنَّ"
-    },
-    {
-      "id": "pronoun-madi-hunna-antunna-naqis-form-v-vi",
-      "english": "The ت in front of Forms V and VI belongs to the form, not the pronoun. The ending ـنَ is هُنَّ. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "تَسَمَّيْنَ · تَسَمَّيْتُنَّ"
+      "english": "The ت at the front comes from the form, not the pronoun. The ending ـتُنَّ, with a ت, is أَنْتُنَّ, and ـنَ on its own is هُنَّ.",
+      "arabicExample": "تَقَطَّعْنَ · تَقَطَّعْتُنَّ"
     },
     {
       "id": "pronoun-madi-hunna-ana",
-      "english": "The ending ـنَ is هُنَّ. The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبْنَ · كَتَبْتُ"
+      "english": "The ending ـنَ is هُنَّ, and ـتُ is أَنَا.",
+      "arabicExample": "نَصَرْنَ · نَصَرْتُ"
     },
     {
       "id": "pronoun-madi-hunna-nahnu",
-      "english": "The ending ـنَ is هُنَّ. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبْنَ · كَتَبْنَا"
+      "english": "Only the alif tells them apart. The ending ـنَ is هُنَّ, and with an alif, ـنَا is نَحْنُ.",
+      "arabicExample": "نَصَرْنَ · نَصَرْنَا"
     },
     {
       "id": "pronoun-madi-anta-antuma",
-      "english": "The ending ـتَ is أَنْتَ. The ending ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "كَتَبْتَ · كَتَبْتُمَا"
+      "english": "The verb ends just like the pronoun does. The ending ـتَ is أَنْتَ, and ـتُمَا is أَنْتُمَا.",
+      "arabicExample": "نَصَرْتَ · نَصَرْتُمَا"
     },
     {
       "id": "pronoun-madi-anta-antum",
-      "english": "The ending ـتَ is أَنْتَ. The ending ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "كَتَبْتَ · كَتَبْتُم"
+      "english": "The verb ends just like the pronoun does. The ending ـتَ is أَنْتَ, and ـتُمْ is أَنْتُمْ.",
+      "arabicExample": "نَصَرْتَ · نَصَرْتُم"
     },
     {
       "id": "pronoun-madi-anta-anti",
-      "english": "The ending ـتَ is أَنْتَ. The ending ـتِ is أَنْتِ.",
-      "arabicExample": "كَتَبْتَ · كَتَبْتِ"
+      "english": "Only the ḥaraka on the ت tells them apart. With a fatḥa it's أَنْتَ, and with a kasra it's أَنْتِ.",
+      "arabicExample": "نَصَرْتَ · نَصَرْتِ"
     },
     {
       "id": "pronoun-madi-anta-antunna",
-      "english": "The ending ـتَ is أَنْتَ. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "كَتَبْتَ · كَتَبْتُنَّ"
+      "english": "The verb ends just like the pronoun does. The ending ـتَ is أَنْتَ, and ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "نَصَرْتَ · نَصَرْتُنَّ"
     },
     {
       "id": "pronoun-madi-anta-ana",
-      "english": "The ending ـتَ is أَنْتَ. The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبْتَ · كَتَبْتُ"
+      "english": "Only the ḥaraka on the ت tells them apart. With a fatḥa it's أَنْتَ, and with a ḍamma it's أَنَا.",
+      "arabicExample": "نَصَرْتَ · نَصَرْتُ"
     },
     {
       "id": "pronoun-madi-anta-nahnu",
-      "english": "The ending ـتَ is أَنْتَ. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبْتَ · كَتَبْنَا"
+      "english": "The ending ـتَ is أَنْتَ, and ـنَا is نَحْنُ.",
+      "arabicExample": "نَصَرْتَ · نَصَرْنَا"
     },
     {
       "id": "pronoun-madi-antuma-antum",
-      "english": "The ending ـتُمَا is أَنْتُمَا. The ending ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "كَتَبْتُمَا · كَتَبْتُم"
+      "english": "The verb does what the pronoun does. Just like أَنْتُمَا is أَنْتُمْ with an alif, ـتُمَا is ـتُمْ with an alif.",
+      "arabicExample": "نَصَرْتُمَا · نَصَرْتُم"
     },
     {
       "id": "pronoun-madi-antuma-anti",
-      "english": "The ending ـتُمَا is أَنْتُمَا. The ending ـتِ is أَنْتِ.",
-      "arabicExample": "كَتَبْتُمَا · كَتَبْتِ"
+      "english": "The verb ends just like the pronoun does. The ending ـتُمَا is أَنْتُمَا, and ـتِ is أَنْتِ.",
+      "arabicExample": "نَصَرْتُمَا · نَصَرْتِ"
     },
     {
       "id": "pronoun-madi-antuma-antunna",
-      "english": "The ending ـتُمَا is أَنْتُمَا. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "كَتَبْتُمَا · كَتَبْتُنَّ"
+      "english": "The verb ends just like the pronoun does. The ending ـتُمَا is أَنْتُمَا, and ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "نَصَرْتُمَا · نَصَرْتُنَّ"
     },
     {
       "id": "pronoun-madi-antuma-ana",
-      "english": "The ending ـتُمَا is أَنْتُمَا. The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبْتُمَا · كَتَبْتُ"
+      "english": "The ending ـتُمَا is أَنْتُمَا, and ـتُ is أَنَا.",
+      "arabicExample": "نَصَرْتُمَا · نَصَرْتُ"
     },
     {
       "id": "pronoun-madi-antuma-nahnu",
-      "english": "The ending ـتُمَا is أَنْتُمَا. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبْتُمَا · كَتَبْنَا"
+      "english": "The ending ـتُمَا is أَنْتُمَا, and ـنَا is نَحْنُ.",
+      "arabicExample": "نَصَرْتُمَا · نَصَرْنَا"
     },
     {
       "id": "pronoun-madi-antum-anti",
-      "english": "The ending ـتُمْ is أَنْتُمْ. The ending ـتِ is أَنْتِ.",
-      "arabicExample": "كَتَبْتُم · كَتَبْتِ"
+      "english": "The verb ends just like the pronoun does. The ending ـتُمْ is أَنْتُمْ, and ـتِ is أَنْتِ.",
+      "arabicExample": "نَصَرْتُم · نَصَرْتِ"
     },
     {
       "id": "pronoun-madi-antum-antunna",
-      "english": "The ending ـتُمْ is أَنْتُمْ. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "كَتَبْتُم · كَتَبْتُنَّ"
+      "english": "The verb ends just like the pronoun does. The ending ـتُمْ is أَنْتُمْ, and ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "نَصَرْتُم · نَصَرْتُنَّ"
     },
     {
       "id": "pronoun-madi-antum-ana",
-      "english": "The ending ـتُمْ is أَنْتُمْ. The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبْتُم · كَتَبْتُ"
+      "english": "The ending ـتُمْ is أَنْتُمْ, and ـتُ is أَنَا.",
+      "arabicExample": "نَصَرْتُم · نَصَرْتُ"
     },
     {
       "id": "pronoun-madi-antum-nahnu",
-      "english": "The ending ـتُمْ is أَنْتُمْ. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبْتُم · كَتَبْنَا"
+      "english": "The ending ـتُمْ is أَنْتُمْ, and ـنَا is نَحْنُ.",
+      "arabicExample": "نَصَرْتُم · نَصَرْنَا"
     },
     {
       "id": "pronoun-madi-anti-antunna",
-      "english": "The ending ـتِ is أَنْتِ. The ending ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "كَتَبْتِ · كَتَبْتُنَّ"
+      "english": "The verb ends just like the pronoun does. The ending ـتِ is أَنْتِ, and ـتُنَّ is أَنْتُنَّ.",
+      "arabicExample": "نَصَرْتِ · نَصَرْتُنَّ"
     },
     {
       "id": "pronoun-madi-anti-ana",
-      "english": "The ending ـتِ is أَنْتِ. The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبْتِ · كَتَبْتُ"
+      "english": "Only the ḥaraka on the ت tells them apart. With a kasra it's أَنْتِ, and with a ḍamma it's أَنَا.",
+      "arabicExample": "نَصَرْتِ · نَصَرْتُ"
     },
     {
       "id": "pronoun-madi-anti-nahnu",
-      "english": "The ending ـتِ is أَنْتِ. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبْتِ · كَتَبْنَا"
+      "english": "The ending ـتِ is أَنْتِ, and ـنَا is نَحْنُ.",
+      "arabicExample": "نَصَرْتِ · نَصَرْنَا"
     },
     {
       "id": "pronoun-madi-antunna-ana",
-      "english": "The ending ـتُنَّ is أَنْتُنَّ. The ending ـتُ is أَنَا.",
-      "arabicExample": "كَتَبْتُنَّ · كَتَبْتُ"
+      "english": "The ending ـتُنَّ is أَنْتُنَّ, and ـتُ is أَنَا.",
+      "arabicExample": "نَصَرْتُنَّ · نَصَرْتُ"
     },
     {
       "id": "pronoun-madi-antunna-nahnu",
-      "english": "The ending ـتُنَّ is أَنْتُنَّ. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبْتُنَّ · كَتَبْنَا"
+      "english": "The ending ـتُنَّ is أَنْتُنَّ, and ـنَا is نَحْنُ.",
+      "arabicExample": "نَصَرْتُنَّ · نَصَرْنَا"
     },
     {
       "id": "pronoun-madi-ana-nahnu",
-      "english": "The ending ـتُ is أَنَا. The ending ـنَا is نَحْنُ.",
-      "arabicExample": "كَتَبْتُ · كَتَبْنَا"
+      "english": "The ending ـتُ is أَنَا, and ـنَا is نَحْنُ.",
+      "arabicExample": "نَصَرْتُ · نَصَرْنَا"
     },
     {
       "id": "pronoun-mudari-huwa-huma",
-      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا.",
-      "arabicExample": "يَكْتُبُ · يَكْتُبَانِ"
+      "english": "Both start with يـ, so look at what's added at the end. With ـَانِ, or ـَا when the nūn drops, it's هُمَا, and with nothing it's هُوَ.",
+      "arabicExample": "يَنْصُرُ · يَنْصُرَانِ"
     },
     {
       "id": "pronoun-mudari-huwa-huma-naqis",
-      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "يَرْمِي · يَرْمِيَانِ"
+      "english": "With ـَانِ or ـَا added it's هُمَا, and with nothing added it's هُوَ. The wāw or yāʾ before that ending is just the weak letter.",
+      "arabicExample": "يَدْعُو · يَدْعُوَانِ"
     },
     {
       "id": "pronoun-mudari-huwa-hum",
-      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. The ending ـونَ, or ـوا once the nūn drops, is هُمْ.",
-      "arabicExample": "يَكْتُبُ · يَكْتُبُونَ"
+      "english": "Both start with يـ, so look at what's added at the end. With ـونَ, or ـوا when the nūn drops, it's هُمْ, and with nothing it's هُوَ.",
+      "arabicExample": "يَنْصُرُ · يَنْصُرُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-hum-naqis-waw",
+      "english": "With ـونَ or ـوا added it's هُمْ, and with nothing added it's هُوَ. For هُمْ we drop the weak letter, because otherwise two wāws would sit next to each other: يَدْعُونَ, not يَدْعُوُونَ.",
+      "arabicExample": "يَدْعُو · يَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-huwa-hum-naqis",
-      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. The ending ـونَ, or ـوا once the nūn drops, is هُمْ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "يَرْمِي · يَرْمُونَ"
+      "english": "With ـونَ or ـوا added it's هُمْ, and with nothing added it's هُوَ. For هُمْ we drop the weak letter before the wāw, and a kasra on the ع turns into a ḍamma to match: يَقْضُونَ.",
+      "arabicExample": "يَقْضِي · يَقْضُونَ"
     },
     {
       "id": "pronoun-mudari-huwa-hiya-anta",
-      "english": "Look at the first letter. The prefix يـ is هُوَ. The prefix تـ is هِيَ or أَنْتَ.",
-      "arabicExample": "يَكْتُبُ · تَكْتُبُ"
+      "english": "Neither has an ending, so go by the prefix: يـ is هُوَ, and تـ is هِيَ or أَنْتَ.",
+      "arabicExample": "يَنْصُرُ · تَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-huwa-huma-f-antuma",
-      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "يَكْتُبُ · تَكْتُبَانِ"
-    },
-    {
-      "id": "pronoun-mudari-huwa-huma-f-antuma-naqis",
-      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "يَرْمِي · تَرْمِيَانِ"
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "يَنْصُرُ · تَنْصُرَانِ"
     },
     {
       "id": "pronoun-mudari-huwa-hunna",
-      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. The ending ـْنَ is هُنَّ.",
-      "arabicExample": "يَكْتُبُ · يَكْتُبْنَ"
+      "english": "Both start with يـ, so look at what's added at the end. With ـنَ it's هُنَّ, and with nothing it's هُوَ.",
+      "arabicExample": "يَنْصُرُ · يَنْصُرْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-hunna-mudaaf",
+      "english": "With ـنَ added it's هُنَّ, and with nothing added it's هُوَ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: يَمْدُدْنَ.",
+      "arabicExample": "يَمُدُّ · يَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-hunna-ajwaf",
+      "english": "With ـنَ added it's هُنَّ, and with nothing added it's هُوَ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: يَقُلْنَ, not يَقُولْنَ.",
+      "arabicExample": "يَقُولُ · يَقُلْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-hunna-ajwaf-majzum",
+      "english": "With ـنَ added it's هُنَّ, and with nothing added it's هُوَ. The weak letter won't help you in majzūm. The ل kalima has a sukūn in both, so we drop the weak letter in both.",
+      "arabicExample": "لَمْ يَقُلْ · لَمْ يَقُلْنَ"
     },
     {
       "id": "pronoun-mudari-huwa-hunna-naqis",
-      "english": "Both start with يـ, so look at the ending. No ending is هُوَ. The root's last letter as و or ي, then ـنَ, is هُنَّ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "يَرْمِي · يَرْمِينَ"
+      "english": "With ـنَ added it's هُنَّ, and with nothing added it's هُوَ. For هُنَّ nothing is dropped, so the wāw or yāʾ before that ـنَ is just the weak letter.",
+      "arabicExample": "يَدْعُو · يَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-huwa-antum",
-      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
-      "arabicExample": "يَكْتُبُ · تَكْتُبُونَ"
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـونَ or ـوا is أَنْتُمْ.",
+      "arabicExample": "يَنْصُرُ · تَنْصُرُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-antum-naqis-waw",
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـونَ or ـوا is أَنْتُمْ. For أَنْتُمْ we drop the weak letter, because otherwise two wāws would sit next to each other: تَدْعُونَ, not تَدْعُوُونَ.",
+      "arabicExample": "يَدْعُو · تَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-huwa-antum-naqis",
-      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "يَرْمِي · تَرْمُونَ"
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـونَ or ـوا is أَنْتُمْ. For أَنْتُمْ we drop the weak letter before the wāw, and a kasra on the ع turns into a ḍamma to match: تَقْضُونَ.",
+      "arabicExample": "يَقْضِي · تَقْضُونَ"
     },
     {
       "id": "pronoun-mudari-huwa-anti",
-      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
-      "arabicExample": "يَكْتُبُ · تَكْتُبِينَ"
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـينَ or ـي is أَنْتِ.",
+      "arabicExample": "يَنْصُرُ · تَنْصُرِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-anti-naqis-waw",
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـينَ or ـي is أَنْتِ. For أَنْتِ we drop the wāw, and a ḍamma on the ع turns into a kasra to match the yāʾ: تَدْعِينَ.",
+      "arabicExample": "يَدْعُو · تَدْعِينَ"
     },
     {
       "id": "pronoun-mudari-huwa-anti-naqis",
-      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "يَرْمِي · تَرْمِينَ"
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـينَ or ـي is أَنْتِ. For أَنْتِ we drop the weak letter, because otherwise two yāʾs would sit next to each other: تَقْضِينَ, not تَقْضِيِينَ.",
+      "arabicExample": "يَقْضِي · تَقْضِينَ"
     },
     {
       "id": "pronoun-mudari-huwa-antunna",
-      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ with the ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "يَكْتُبُ · تَكْتُبْنَ"
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـنَ is أَنْتُنَّ.",
+      "arabicExample": "يَنْصُرُ · تَنْصُرْنَ"
     },
     {
-      "id": "pronoun-mudari-huwa-antunna-naqis",
-      "english": "The prefix يـ with no ending is هُوَ. The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "يَرْمِي · تَرْمِينَ"
+      "id": "pronoun-mudari-huwa-antunna-mudaaf",
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: تَمْدُدْنَ.",
+      "arabicExample": "يَمُدُّ · تَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-antunna-ajwaf",
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: تَقُلْنَ, not تَقُولْنَ.",
+      "arabicExample": "يَقُولُ · تَقُلْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huwa-antunna-ajwaf-majzum",
+      "english": "The prefix يـ with no ending is هُوَ, and تـ with ـنَ is أَنْتُنَّ. The weak letter won't help you in majzūm. The ل kalima has a sukūn in both, so we drop the weak letter in both.",
+      "arabicExample": "لَمْ يَقُلْ · لَمْ تَقُلْنَ"
     },
     {
       "id": "pronoun-mudari-huwa-ana",
-      "english": "Look at the first letter. The prefix يـ is هُوَ. The prefix أ is أَنَا.",
-      "arabicExample": "يَكْتُبُ · أَكْتُبُ"
+      "english": "Neither has an ending, so go by the prefix: يـ is هُوَ, and أ is أَنَا.",
+      "arabicExample": "يَنْصُرُ · أَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-huwa-ana-hamza",
-      "english": "Look at the first letter. The prefix يـ is هُوَ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "english": "Neither has an ending, so go by the prefix: يـ is هُوَ, and أ is أَنَا. If the root starts with a hamza too, the two can join into آ, like in آخُذُ.",
       "arabicExample": "يَأْخُذُ · آخُذُ"
     },
     {
       "id": "pronoun-mudari-huwa-nahnu",
-      "english": "Look at the first letter. The prefix يـ is هُوَ. The prefix نـ is نَحْنُ.",
-      "arabicExample": "يَكْتُبُ · نَكْتُبُ"
+      "english": "Neither has an ending, so go by the prefix: يـ is هُوَ, and نـ is نَحْنُ.",
+      "arabicExample": "يَنْصُرُ · نَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-huma-hum",
-      "english": "Both start with يـ, so look at the ending. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The ending ـونَ, or ـوا once the nūn drops, is هُمْ.",
-      "arabicExample": "يَكْتُبَانِ · يَكْتُبُونَ"
+      "english": "Both start with يـ, so look at the end. With ـَانِ it's هُمَا, and with ـونَ it's هُمْ. When the nūn drops, that leaves ـَا and ـوا.",
+      "arabicExample": "يَنْصُرَانِ · يَنْصُرُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-hum-naqis-waw",
+      "english": "With ـَانِ or ـَا at the end it's هُمَا, and with ـونَ or ـوا it's هُمْ. The wāw in يَدْعُوَانِ is the weak letter. For هُمْ we drop the weak letter, so the wāw in يَدْعُونَ is only the ending.",
+      "arabicExample": "يَدْعُوَانِ · يَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-huma-hum-naqis",
-      "english": "Both start with يـ, so look at the ending. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The ending ـونَ, or ـوا once the nūn drops, is هُمْ.",
-      "arabicExample": "يَرْمِيَانِ · يَرْمُونَ"
+      "english": "With ـَانِ or ـَا at the end it's هُمَا, and with ـونَ or ـوا it's هُمْ. In the dual the weak letter stays. For هُمْ we drop it before the wāw, and a kasra on the ع turns into a ḍamma: يَقْضُونَ.",
+      "arabicExample": "يَقْضِيَانِ · يَقْضُونَ"
     },
     {
       "id": "pronoun-mudari-huma-hiya-anta",
-      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with no ending is هِيَ or أَنْتَ.",
-      "arabicExample": "يَكْتُبَانِ · تَكْتُبُ"
-    },
-    {
-      "id": "pronoun-mudari-huma-hiya-anta-naqis",
-      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with no ending is هِيَ or أَنْتَ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "يَرْمِيَانِ · تَرْمِي"
+      "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with no ending is هِيَ or أَنْتَ.",
+      "arabicExample": "يَنْصُرَانِ · تَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-huma-huma-f-antuma",
-      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "يَكْتُبَانِ · تَكْتُبَانِ"
-    },
-    {
-      "id": "pronoun-mudari-huma-huma-f-antuma-naqis",
-      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "يَرْمِيَانِ · تَرْمِيَانِ"
+      "english": "Both have the same ending, so go by the prefix: يـ is هُمَا, and تـ is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "يَنْصُرَانِ · تَنْصُرَانِ"
     },
     {
       "id": "pronoun-mudari-huma-hunna",
-      "english": "Both start with يـ, so look at the ending. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The ending ـْنَ is هُنَّ.",
-      "arabicExample": "يَكْتُبَانِ · يَكْتُبْنَ"
+      "english": "Both start with يـ, so look at the end. With ـَانِ, or ـَا when the nūn drops, it's هُمَا. With ـنَ it's هُنَّ, and that ن never drops, because هُنَّ is mabnī.",
+      "arabicExample": "يَنْصُرَانِ · يَنْصُرْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-hunna-mudaaf",
+      "english": "With ـَانِ or ـَا at the end it's هُمَا, and with ـنَ it's هُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: يَمْدُدْنَ.",
+      "arabicExample": "يَمُدَّانِ · يَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-hunna-ajwaf",
+      "english": "With ـَانِ or ـَا at the end it's هُمَا, and with ـنَ it's هُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: يَقُلْنَ, not يَقُولْنَ.",
+      "arabicExample": "يَقُولَانِ · يَقُلْنَ"
     },
     {
       "id": "pronoun-mudari-huma-hunna-naqis",
-      "english": "Both start with يـ, so look at the ending. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The root's last letter as و or ي, then ـنَ, is هُنَّ.",
-      "arabicExample": "يَرْمِيَانِ · يَرْمِينَ"
+      "english": "With ـَانِ or ـَا at the end it's هُمَا, and with ـنَ it's هُنَّ. Nothing is dropped in either, so the wāw or yāʾ before the ending is just the weak letter.",
+      "arabicExample": "يَدْعُوَانِ · يَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-huma-antum",
-      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
-      "arabicExample": "يَكْتُبَانِ · تَكْتُبُونَ"
+      "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـونَ or ـوا is أَنْتُمْ.",
+      "arabicExample": "يَنْصُرَانِ · تَنْصُرُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-antum-naqis-waw",
+      "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـونَ or ـوا is أَنْتُمْ. For أَنْتُمْ we drop the weak letter, because otherwise two wāws would sit next to each other: تَدْعُونَ, not تَدْعُوُونَ.",
+      "arabicExample": "يَدْعُوَانِ · تَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-huma-antum-naqis",
-      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
-      "arabicExample": "يَرْمِيَانِ · تَرْمُونَ"
+      "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـونَ or ـوا is أَنْتُمْ. For أَنْتُمْ we drop the weak letter before the wāw, and a kasra on the ع turns into a ḍamma to match: تَقْضُونَ.",
+      "arabicExample": "يَقْضِيَانِ · تَقْضُونَ"
     },
     {
       "id": "pronoun-mudari-huma-anti",
-      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
-      "arabicExample": "يَكْتُبَانِ · تَكْتُبِينَ"
+      "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـينَ or ـي is أَنْتِ.",
+      "arabicExample": "يَنْصُرَانِ · تَنْصُرِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-anti-naqis-waw",
+      "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـينَ or ـي is أَنْتِ. For أَنْتِ we drop the wāw, and a ḍamma on the ع turns into a kasra to match the yāʾ: تَدْعِينَ.",
+      "arabicExample": "يَدْعُوَانِ · تَدْعِينَ"
     },
     {
       "id": "pronoun-mudari-huma-anti-naqis",
-      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
-      "arabicExample": "يَرْمِيَانِ · تَرْمِينَ"
+      "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـينَ or ـي is أَنْتِ. For أَنْتِ we drop the weak letter, because otherwise two yāʾs would sit next to each other: تَقْضِينَ, not تَقْضِيِينَ.",
+      "arabicExample": "يَقْضِيَانِ · تَقْضِينَ"
     },
     {
       "id": "pronoun-mudari-huma-antunna",
-      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ with the ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "يَكْتُبَانِ · تَكْتُبْنَ"
+      "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـنَ is أَنْتُنَّ.",
+      "arabicExample": "يَنْصُرَانِ · تَنْصُرْنَ"
     },
     {
-      "id": "pronoun-mudari-huma-antunna-naqis",
-      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
-      "arabicExample": "يَرْمِيَانِ · تَرْمِينَ"
+      "id": "pronoun-mudari-huma-antunna-mudaaf",
+      "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: تَمْدُدْنَ.",
+      "arabicExample": "يَمُدَّانِ · تَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-antunna-ajwaf",
+      "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: تَقُلْنَ, not تَقُولْنَ.",
+      "arabicExample": "يَقُولَانِ · تَقُلْنَ"
     },
     {
       "id": "pronoun-mudari-huma-ana",
-      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix أ is أَنَا.",
-      "arabicExample": "يَكْتُبَانِ · أَكْتُبُ"
-    },
-    {
-      "id": "pronoun-mudari-huma-ana-naqis",
-      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix أ is أَنَا.",
-      "arabicExample": "يَرْمِيَانِ · أَرْمِي"
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix يـ with ـَانِ or ـَا is هُمَا.",
+      "arabicExample": "يَنْصُرَانِ · أَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-huma-ana-hamza",
-      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix يـ with ـَانِ or ـَا is هُمَا. If the root starts with a hamza too, the two can join into آ, like in آخُذُ.",
       "arabicExample": "يَأْخُذَانِ · آخُذُ"
     },
     {
       "id": "pronoun-mudari-huma-nahnu",
-      "english": "The prefix يـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix نـ is نَحْنُ.",
-      "arabicExample": "يَكْتُبَانِ · نَكْتُبُ"
-    },
-    {
-      "id": "pronoun-mudari-huma-nahnu-naqis",
-      "english": "The prefix يـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا. The prefix نـ is نَحْنُ.",
-      "arabicExample": "يَرْمِيَانِ · نَرْمِي"
+      "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix يـ with ـَانِ or ـَا is هُمَا.",
+      "arabicExample": "يَنْصُرَانِ · نَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-hum-hiya-anta",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with no ending is هِيَ or أَنْتَ.",
-      "arabicExample": "يَكْتُبُونَ · تَكْتُبُ"
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with no ending is هِيَ or أَنْتَ.",
+      "arabicExample": "يَنْصُرُونَ · تَنْصُرُ"
+    },
+    {
+      "id": "pronoun-mudari-hum-hiya-anta-naqis-waw",
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with no ending is هِيَ or أَنْتَ. For هُمْ we drop the weak letter, because otherwise two wāws would sit next to each other: يَدْعُونَ, not يَدْعُوُونَ.",
+      "arabicExample": "يَدْعُونَ · تَدْعُو"
     },
     {
       "id": "pronoun-mudari-hum-hiya-anta-naqis",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with no ending is هِيَ or أَنْتَ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "يَرْمُونَ · تَرْمِي"
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with no ending is هِيَ or أَنْتَ. For هُمْ we drop the weak letter before the wāw, and a kasra on the ع turns into a ḍamma to match: يَقْضُونَ.",
+      "arabicExample": "يَقْضُونَ · تَقْضِي"
     },
     {
       "id": "pronoun-mudari-hum-huma-f-antuma",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "يَكْتُبُونَ · تَكْتُبَانِ"
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "يَنْصُرُونَ · تَنْصُرَانِ"
+    },
+    {
+      "id": "pronoun-mudari-hum-huma-f-antuma-naqis-waw",
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا. For هُمْ we drop the weak letter, because otherwise two wāws would sit next to each other: يَدْعُونَ, not يَدْعُوُونَ.",
+      "arabicExample": "يَدْعُونَ · تَدْعُوَانِ"
     },
     {
       "id": "pronoun-mudari-hum-huma-f-antuma-naqis",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "يَرْمُونَ · تَرْمِيَانِ"
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا. For هُمْ we drop the weak letter before the wāw, and a kasra on the ع turns into a ḍamma to match: يَقْضُونَ.",
+      "arabicExample": "يَقْضُونَ · تَقْضِيَانِ"
     },
     {
       "id": "pronoun-mudari-hum-hunna",
-      "english": "Both start with يـ, so look at the ending. The ending ـونَ, or ـوا once the nūn drops, is هُمْ. The ending ـْنَ is هُنَّ.",
-      "arabicExample": "يَكْتُبُونَ · يَكْتُبْنَ"
+      "english": "Both start with يـ, so look at the end. With ـونَ, or ـوا when the nūn drops, it's هُمْ. With ـنَ it's هُنَّ, and that ن never drops, because هُنَّ is mabnī.",
+      "arabicExample": "يَنْصُرُونَ · يَنْصُرْنَ"
     },
     {
-      "id": "pronoun-mudari-hum-hunna-naqis",
-      "english": "Both start with يـ, so look at the ending. The ending ـونَ, or ـوا once the nūn drops, is هُمْ. The root's last letter as و or ي, then ـنَ, is هُنَّ.",
-      "arabicExample": "يَرْمُونَ · يَرْمِينَ"
+      "id": "pronoun-mudari-hum-hunna-mudaaf",
+      "english": "With ـونَ or ـوا at the end it's هُمْ, and with ـنَ it's هُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: يَمْدُدْنَ.",
+      "arabicExample": "يَمُدُّونَ · يَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-hunna-ajwaf",
+      "english": "With ـونَ or ـوا at the end it's هُمْ, and with ـنَ it's هُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: يَقُلْنَ, not يَقُولْنَ.",
+      "arabicExample": "يَقُولُونَ · يَقُلْنَ"
     },
     {
       "id": "pronoun-mudari-hum-hunna-naqis-waw",
-      "english": "In the marfūʿ the two can be written the same. Once the nūn drops, ـوا is هُمْ. The نَ of هُنَّ never drops.",
+      "english": "In marfūʿ the two look the same, like يَدْعُونَ. For هُمْ we dropped the weak letter, and هُنَّ is on its original pattern. In manṣūb and majzūm هُمْ also drops its nūn and ends in ـوا, but هُنَّ never does, because it's mabnī.",
       "arabicExample": "لَنْ يَدْعُوا · لَنْ يَدْعُونَ"
     },
     {
+      "id": "pronoun-mudari-hum-hunna-naqis",
+      "english": "With ـونَ or ـوا at the end it's هُمْ, and with ـنَ it's هُنَّ. For هُمْ we drop the weak letter, and a kasra on the ع turns into a ḍamma. For هُنَّ nothing is dropped, so you still see the yāʾ.",
+      "arabicExample": "يَقْضُونَ · يَقْضِينَ"
+    },
+    {
       "id": "pronoun-mudari-hum-antum",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
-      "arabicExample": "يَكْتُبُونَ · تَكْتُبُونَ"
+      "english": "Both have the same ending, so go by the prefix: يـ is هُمْ, and تـ is أَنْتُمْ.",
+      "arabicExample": "يَنْصُرُونَ · تَنْصُرُونَ"
     },
     {
       "id": "pronoun-mudari-hum-anti",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
-      "arabicExample": "يَكْتُبُونَ · تَكْتُبِينَ"
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـينَ or ـي is أَنْتِ.",
+      "arabicExample": "يَنْصُرُونَ · تَنْصُرِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-anti-naqis",
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـينَ or ـي is أَنْتِ. We drop the weak letter in both, so what you see at the end is only the ending.",
+      "arabicExample": "يَدْعُونَ · تَدْعِينَ"
     },
     {
       "id": "pronoun-mudari-hum-antunna",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ with the ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "يَكْتُبُونَ · تَكْتُبْنَ"
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـنَ is أَنْتُنَّ.",
+      "arabicExample": "يَنْصُرُونَ · تَنْصُرْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-antunna-mudaaf",
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: تَمْدُدْنَ.",
+      "arabicExample": "يَمُدُّونَ · تَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-antunna-ajwaf",
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: تَقُلْنَ, not تَقُولْنَ.",
+      "arabicExample": "يَقُولُونَ · تَقُلْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hum-antunna-naqis-waw",
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـنَ is أَنْتُنَّ. In marfūʿ the endings look the same, so go by the prefix. For هُمْ we dropped the weak letter, and أَنْتُنَّ is on its original pattern.",
+      "arabicExample": "يَدْعُونَ · تَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-hum-antunna-naqis",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
-      "arabicExample": "يَرْمُونَ · تَرْمِينَ"
+      "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـنَ is أَنْتُنَّ. For هُمْ we drop the weak letter, and a kasra on the ع turns into a ḍamma. For أَنْتُنَّ nothing is dropped, so you still see the yāʾ.",
+      "arabicExample": "يَقْضُونَ · تَقْضِينَ"
     },
     {
       "id": "pronoun-mudari-hum-ana",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix أ is أَنَا.",
-      "arabicExample": "يَكْتُبُونَ · أَكْتُبُ"
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix يـ with ـونَ or ـوا is هُمْ.",
+      "arabicExample": "يَنْصُرُونَ · أَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-hum-ana-hamza",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix يـ with ـونَ or ـوا is هُمْ. If the root starts with a hamza too, the two can join into آ, like in آخُذُ.",
       "arabicExample": "يَأْخُذُونَ · آخُذُ"
     },
     {
+      "id": "pronoun-mudari-hum-ana-naqis-waw",
+      "english": "The prefix أ is always أَنَا, and يـ with ـونَ or ـوا is هُمْ. For هُمْ we drop the weak letter, because otherwise two wāws would sit next to each other: يَدْعُونَ, not يَدْعُوُونَ.",
+      "arabicExample": "يَدْعُونَ · أَدْعُو"
+    },
+    {
+      "id": "pronoun-mudari-hum-ana-naqis",
+      "english": "The prefix أ is always أَنَا, and يـ with ـونَ or ـوا is هُمْ. For هُمْ we drop the weak letter before the wāw, and a kasra on the ع turns into a ḍamma to match: يَقْضُونَ.",
+      "arabicExample": "يَقْضُونَ · أَقْضِي"
+    },
+    {
       "id": "pronoun-mudari-hum-nahnu",
-      "english": "The prefix يـ with the ending ـونَ, or ـوا once the nūn drops, is هُمْ. The prefix نـ is نَحْنُ.",
-      "arabicExample": "يَكْتُبُونَ · نَكْتُبُ"
+      "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix يـ with ـونَ or ـوا is هُمْ.",
+      "arabicExample": "يَنْصُرُونَ · نَنْصُرُ"
+    },
+    {
+      "id": "pronoun-mudari-hum-nahnu-naqis-waw",
+      "english": "The prefix نـ is always نَحْنُ, and يـ with ـونَ or ـوا is هُمْ. For هُمْ we drop the weak letter, because otherwise two wāws would sit next to each other: يَدْعُونَ, not يَدْعُوُونَ.",
+      "arabicExample": "يَدْعُونَ · نَدْعُو"
+    },
+    {
+      "id": "pronoun-mudari-hum-nahnu-naqis",
+      "english": "The prefix نـ is always نَحْنُ, and يـ with ـونَ or ـوا is هُمْ. For هُمْ we drop the weak letter before the wāw, and a kasra on the ع turns into a ḍamma to match: يَقْضُونَ.",
+      "arabicExample": "يَقْضُونَ · نَقْضِي"
     },
     {
       "id": "pronoun-mudari-hiya-anta-huma-f-antuma",
-      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "تَكْتُبُ · تَكْتُبَانِ"
+      "english": "Both start with تـ, so look at what's added at the end. With ـَانِ, or ـَا when the nūn drops, it's هُمَا (f) or أَنْتُمَا, and with nothing it's هِيَ or أَنْتَ.",
+      "arabicExample": "تَنْصُرُ · تَنْصُرَانِ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-huma-f-antuma-naqis",
-      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "تَرْمِي · تَرْمِيَانِ"
+      "english": "With ـَانِ or ـَا added it's هُمَا (f) or أَنْتُمَا, and with nothing added it's هِيَ or أَنْتَ. The wāw or yāʾ before that ending is just the weak letter.",
+      "arabicExample": "تَدْعُو · تَدْعُوَانِ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-hunna",
-      "english": "The prefix تـ with no ending is هِيَ or أَنْتَ. The prefix يـ with the ending ـْنَ is هُنَّ.",
-      "arabicExample": "تَكْتُبُ · يَكْتُبْنَ"
+      "english": "The prefix تـ with no ending is هِيَ or أَنْتَ, and يـ with ـنَ is هُنَّ.",
+      "arabicExample": "تَنْصُرُ · يَنْصُرْنَ"
     },
     {
-      "id": "pronoun-mudari-hiya-anta-hunna-naqis",
-      "english": "The prefix تـ with no ending is هِيَ or أَنْتَ. The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "تَرْمِي · يَرْمِينَ"
+      "id": "pronoun-mudari-hiya-anta-hunna-mudaaf",
+      "english": "The prefix تـ with no ending is هِيَ or أَنْتَ, and يـ with ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: يَمْدُدْنَ.",
+      "arabicExample": "تَمُدُّ · يَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-hunna-ajwaf",
+      "english": "The prefix تـ with no ending is هِيَ or أَنْتَ, and يـ with ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: يَقُلْنَ, not يَقُولْنَ.",
+      "arabicExample": "تَقُولُ · يَقُلْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-hunna-ajwaf-majzum",
+      "english": "The prefix تـ with no ending is هِيَ or أَنْتَ, and يـ with ـنَ is هُنَّ. The weak letter won't help you in majzūm. The ل kalima has a sukūn in both, so we drop the weak letter in both.",
+      "arabicExample": "لَمْ تَقُلْ · لَمْ يَقُلْنَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-antum",
-      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
-      "arabicExample": "تَكْتُبُ · تَكْتُبُونَ"
+      "english": "Both start with تـ, so look at what's added at the end. With ـونَ, or ـوا when the nūn drops, it's أَنْتُمْ, and with nothing it's هِيَ or أَنْتَ.",
+      "arabicExample": "تَنْصُرُ · تَنْصُرُونَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-antum-naqis-waw",
+      "english": "With ـونَ or ـوا added it's أَنْتُمْ, and with nothing added it's هِيَ or أَنْتَ. For أَنْتُمْ we drop the weak letter, because otherwise two wāws would sit next to each other: تَدْعُونَ, not تَدْعُوُونَ.",
+      "arabicExample": "تَدْعُو · تَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-antum-naqis",
-      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "تَرْمِي · تَرْمُونَ"
+      "english": "With ـونَ or ـوا added it's أَنْتُمْ, and with nothing added it's هِيَ or أَنْتَ. For أَنْتُمْ we drop the weak letter before the wāw, and a kasra on the ع turns into a ḍamma to match: تَقْضُونَ.",
+      "arabicExample": "تَقْضِي · تَقْضُونَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-anti",
-      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
-      "arabicExample": "تَكْتُبُ · تَكْتُبِينَ"
+      "english": "Both start with تـ, so look at what's added at the end. With ـينَ, or ـي when the nūn drops, it's أَنْتِ, and with nothing it's هِيَ or أَنْتَ.",
+      "arabicExample": "تَنْصُرُ · تَنْصُرِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-anti-naqis-waw",
+      "english": "With ـينَ or ـي added it's أَنْتِ, and with nothing added it's هِيَ or أَنْتَ. For أَنْتِ we drop the wāw, and a ḍamma on the ع turns into a kasra to match the yāʾ: تَدْعِينَ.",
+      "arabicExample": "تَدْعُو · تَدْعِينَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-anti-naqis",
-      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "تَرْمِي · تَرْمِينَ"
+      "english": "With ـينَ or ـي added it's أَنْتِ, and with nothing added it's هِيَ or أَنْتَ. The yāʾ in تَقْضِي is just the weak letter. For أَنْتِ we drop the weak letter, because otherwise two yāʾs would sit next to each other: تَقْضِينَ, not تَقْضِيِينَ.",
+      "arabicExample": "تَقْضِي · تَقْضِينَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-antunna",
-      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "تَكْتُبُ · تَكْتُبْنَ"
+      "english": "Both start with تـ, so look at what's added at the end. With ـنَ it's أَنْتُنَّ, and with nothing it's هِيَ or أَنْتَ.",
+      "arabicExample": "تَنْصُرُ · تَنْصُرْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-antunna-mudaaf",
+      "english": "With ـنَ added it's أَنْتُنَّ, and with nothing added it's هِيَ or أَنْتَ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: تَمْدُدْنَ.",
+      "arabicExample": "تَمُدُّ · تَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-antunna-ajwaf",
+      "english": "With ـنَ added it's أَنْتُنَّ, and with nothing added it's هِيَ or أَنْتَ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: تَقُلْنَ, not تَقُولْنَ.",
+      "arabicExample": "تَقُولُ · تَقُلْنَ"
+    },
+    {
+      "id": "pronoun-mudari-hiya-anta-antunna-ajwaf-majzum",
+      "english": "With ـنَ added it's أَنْتُنَّ, and with nothing added it's هِيَ or أَنْتَ. The weak letter won't help you in majzūm. The ل kalima has a sukūn in both, so we drop the weak letter in both.",
+      "arabicExample": "لَمْ تَقُلْ · لَمْ تَقُلْنَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-antunna-naqis",
-      "english": "Both start with تـ, so look at the ending. No ending is هِيَ or أَنْتَ. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ. In a nāqiṣ verb, a و, ي or ى on the end stands for the root's last letter.",
-      "arabicExample": "تَرْمِي · تَرْمِينَ"
+      "english": "With ـنَ added it's أَنْتُنَّ, and with nothing added it's هِيَ or أَنْتَ. For أَنْتُنَّ nothing is dropped, so the wāw or yāʾ before that ـنَ is just the weak letter.",
+      "arabicExample": "تَدْعُو · تَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-ana",
-      "english": "Look at the first letter. The prefix تـ is هِيَ or أَنْتَ. The prefix أ is أَنَا.",
-      "arabicExample": "تَكْتُبُ · أَكْتُبُ"
+      "english": "Neither has an ending, so go by the prefix: تـ is هِيَ or أَنْتَ, and أ is أَنَا.",
+      "arabicExample": "تَنْصُرُ · أَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-ana-hamza",
-      "english": "Look at the first letter. The prefix تـ is هِيَ or أَنْتَ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "english": "Neither has an ending, so go by the prefix: تـ is هِيَ or أَنْتَ, and أ is أَنَا. If the root starts with a hamza too, the two can join into آ, like in آخُذُ.",
       "arabicExample": "تَأْخُذُ · آخُذُ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-nahnu",
-      "english": "Look at the first letter. The prefix تـ is هِيَ or أَنْتَ. The prefix نـ is نَحْنُ.",
-      "arabicExample": "تَكْتُبُ · نَكْتُبُ"
+      "english": "Neither has an ending, so go by the prefix: تـ is هِيَ or أَنْتَ, and نـ is نَحْنُ.",
+      "arabicExample": "تَنْصُرُ · نَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-hunna",
-      "english": "The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix يـ with the ending ـْنَ is هُنَّ.",
-      "arabicExample": "تَكْتُبَانِ · يَكْتُبْنَ"
+      "english": "The prefix تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا, and يـ with ـنَ is هُنَّ.",
+      "arabicExample": "تَنْصُرَانِ · يَنْصُرْنَ"
     },
     {
-      "id": "pronoun-mudari-huma-f-antuma-hunna-naqis",
-      "english": "The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ.",
-      "arabicExample": "تَرْمِيَانِ · يَرْمِينَ"
+      "id": "pronoun-mudari-huma-f-antuma-hunna-mudaaf",
+      "english": "The prefix تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا, and يـ with ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: يَمْدُدْنَ.",
+      "arabicExample": "تَمُدَّانِ · يَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-hunna-ajwaf",
+      "english": "The prefix تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا, and يـ with ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: يَقُلْنَ, not يَقُولْنَ.",
+      "arabicExample": "تَقُولَانِ · يَقُلْنَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-antum",
-      "english": "Both start with تـ, so look at the ending. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
-      "arabicExample": "تَكْتُبَانِ · تَكْتُبُونَ"
+      "english": "Both start with تـ, so look at the end. With ـَانِ it's هُمَا (f) or أَنْتُمَا, and with ـونَ it's أَنْتُمْ. When the nūn drops, that leaves ـَا and ـوا.",
+      "arabicExample": "تَنْصُرَانِ · تَنْصُرُونَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-antum-naqis-waw",
+      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـونَ or ـوا it's أَنْتُمْ. The wāw in تَدْعُوَانِ is the weak letter. For أَنْتُمْ we drop the weak letter, so the wāw in تَدْعُونَ is only the ending.",
+      "arabicExample": "تَدْعُوَانِ · تَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-antum-naqis",
-      "english": "Both start with تـ, so look at the ending. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
-      "arabicExample": "تَرْمِيَانِ · تَرْمُونَ"
+      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـونَ or ـوا it's أَنْتُمْ. In the dual the weak letter stays. For أَنْتُمْ we drop it before the wāw, and a kasra on the ع turns into a ḍamma: تَقْضُونَ.",
+      "arabicExample": "تَقْضِيَانِ · تَقْضُونَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-anti",
-      "english": "Both start with تـ, so look at the ending. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
-      "arabicExample": "تَكْتُبَانِ · تَكْتُبِينَ"
+      "english": "Both start with تـ, so look at the end. With ـَانِ it's هُمَا (f) or أَنْتُمَا, and with ـينَ it's أَنْتِ. When the nūn drops, that leaves ـَا and ـي.",
+      "arabicExample": "تَنْصُرَانِ · تَنْصُرِينَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-anti-naqis-waw",
+      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـينَ or ـي it's أَنْتِ. For أَنْتِ we drop the wāw, and a ḍamma on the ع turns into a kasra to match the yāʾ: تَدْعِينَ.",
+      "arabicExample": "تَدْعُوَانِ · تَدْعِينَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-anti-naqis",
-      "english": "Both start with تـ, so look at the ending. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
-      "arabicExample": "تَرْمِيَانِ · تَرْمِينَ"
+      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـينَ or ـي it's أَنْتِ. In the dual the weak letter stays. For أَنْتِ we drop it, because otherwise two yāʾs would sit next to each other: تَقْضِينَ, not تَقْضِيِينَ.",
+      "arabicExample": "تَقْضِيَانِ · تَقْضِينَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-antunna",
-      "english": "Both start with تـ, so look at the ending. The ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "تَكْتُبَانِ · تَكْتُبْنَ"
+      "english": "Both start with تـ, so look at the end. With ـَانِ, or ـَا when the nūn drops, it's هُمَا (f) or أَنْتُمَا. With ـنَ it's أَنْتُنَّ, and that ن never drops, because أَنْتُنَّ is mabnī.",
+      "arabicExample": "تَنْصُرَانِ · تَنْصُرْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-antunna-mudaaf",
+      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـنَ it's أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: تَمْدُدْنَ.",
+      "arabicExample": "تَمُدَّانِ · تَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-huma-f-antuma-antunna-ajwaf",
+      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـنَ it's أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: تَقُلْنَ, not تَقُولْنَ.",
+      "arabicExample": "تَقُولَانِ · تَقُلْنَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-antunna-naqis",
-      "english": "Both start with تـ, so look at the ending. A و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
-      "arabicExample": "تَرْمِيَانِ · تَرْمِينَ"
+      "english": "With ـَانِ or ـَا at the end it's هُمَا (f) or أَنْتُمَا, and with ـنَ it's أَنْتُنَّ. Nothing is dropped in either, so the wāw or yāʾ before the ending is just the weak letter.",
+      "arabicExample": "تَدْعُوَانِ · تَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-ana",
-      "english": "The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix أ is أَنَا.",
-      "arabicExample": "تَكْتُبَانِ · أَكْتُبُ"
-    },
-    {
-      "id": "pronoun-mudari-huma-f-antuma-ana-naqis",
-      "english": "The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix أ is أَنَا.",
-      "arabicExample": "تَرْمِيَانِ · أَرْمِي"
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "تَنْصُرَانِ · أَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-ana-hamza",
-      "english": "The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا. If the root starts with a hamza too, the two can join into آ, like in آخُذُ.",
       "arabicExample": "تَأْخُذَانِ · آخُذُ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-nahnu",
-      "english": "The prefix تـ with the ending ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix نـ is نَحْنُ.",
-      "arabicExample": "تَكْتُبَانِ · نَكْتُبُ"
-    },
-    {
-      "id": "pronoun-mudari-huma-f-antuma-nahnu-naqis",
-      "english": "The prefix تـ, a و or ي with a fatḥa, then ـَانِ, or ـَا once the nūn drops, is هُمَا (f) or أَنْتُمَا. The prefix نـ is نَحْنُ.",
-      "arabicExample": "تَرْمِيَانِ · نَرْمِي"
+      "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا.",
+      "arabicExample": "تَنْصُرَانِ · نَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-hunna-antum",
-      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
-      "arabicExample": "يَكْتُبْنَ · تَكْتُبُونَ"
+      "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـونَ or ـوا is أَنْتُمْ.",
+      "arabicExample": "يَنْصُرْنَ · تَنْصُرُونَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-antum-mudaaf",
+      "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـونَ or ـوا is أَنْتُمْ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: يَمْدُدْنَ.",
+      "arabicExample": "يَمْدُدْنَ · تَمُدُّونَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-antum-ajwaf",
+      "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـونَ or ـوا is أَنْتُمْ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: يَقُلْنَ, not يَقُولْنَ.",
+      "arabicExample": "يَقُلْنَ · تَقُولُونَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-antum-naqis-waw",
+      "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـونَ or ـوا is أَنْتُمْ. In marfūʿ the endings look the same, so go by the prefix. For أَنْتُمْ we dropped the weak letter, and هُنَّ is on its original pattern.",
+      "arabicExample": "يَدْعُونَ · تَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-hunna-antum-naqis",
-      "english": "The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ.",
-      "arabicExample": "يَرْمِينَ · تَرْمُونَ"
+      "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـونَ or ـوا is أَنْتُمْ. For أَنْتُمْ we drop the weak letter, and a kasra on the ع turns into a ḍamma. For هُنَّ nothing is dropped, so you still see the yāʾ.",
+      "arabicExample": "يَقْضِينَ · تَقْضُونَ"
     },
     {
       "id": "pronoun-mudari-hunna-anti",
-      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
-      "arabicExample": "يَكْتُبْنَ · تَكْتُبِينَ"
+      "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـينَ or ـي is أَنْتِ.",
+      "arabicExample": "يَنْصُرْنَ · تَنْصُرِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-anti-mudaaf",
+      "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـينَ or ـي is أَنْتِ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: يَمْدُدْنَ.",
+      "arabicExample": "يَمْدُدْنَ · تَمُدِّينَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-anti-ajwaf",
+      "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـينَ or ـي is أَنْتِ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: يَقُلْنَ, not يَقُولْنَ.",
+      "arabicExample": "يَقُلْنَ · تَقُولِينَ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-anti-naqis-waw",
+      "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـينَ or ـي is أَنْتِ. For أَنْتِ we drop the wāw, and a ḍamma on the ع turns into a kasra. For هُنَّ nothing is dropped, so you still see the wāw.",
+      "arabicExample": "يَدْعُونَ · تَدْعِينَ"
     },
     {
       "id": "pronoun-mudari-hunna-anti-naqis",
-      "english": "The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
-      "arabicExample": "يَرْمِينَ · تَرْمِينَ"
+      "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـينَ or ـي is أَنْتِ. In marfūʿ the endings look the same, so go by the prefix. For أَنْتِ we dropped the weak letter, and هُنَّ is on its original pattern.",
+      "arabicExample": "يَقْضِينَ · تَقْضِينَ"
     },
     {
       "id": "pronoun-mudari-hunna-antunna",
-      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix تـ with the ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "يَكْتُبْنَ · تَكْتُبْنَ"
-    },
-    {
-      "id": "pronoun-mudari-hunna-antunna-naqis",
-      "english": "The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
-      "arabicExample": "يَرْمِينَ · تَرْمِينَ"
+      "english": "Both have the same ending, so go by the prefix: يـ is هُنَّ, and تـ is أَنْتُنَّ.",
+      "arabicExample": "يَنْصُرْنَ · تَنْصُرْنَ"
     },
     {
       "id": "pronoun-mudari-hunna-ana",
-      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix أ is أَنَا.",
-      "arabicExample": "يَكْتُبْنَ · أَكْتُبُ"
-    },
-    {
-      "id": "pronoun-mudari-hunna-ana-naqis",
-      "english": "The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. The prefix أ is أَنَا.",
-      "arabicExample": "يَرْمِينَ · أَرْمِي"
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix يـ with ـنَ is هُنَّ.",
+      "arabicExample": "يَنْصُرْنَ · أَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-hunna-ana-hamza",
-      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix يـ with ـنَ is هُنَّ. If the root starts with a hamza too, the two can join into آ, like in آخُذُ.",
       "arabicExample": "يَأْخُذْنَ · آخُذُ"
     },
     {
-      "id": "pronoun-mudari-hunna-nahnu",
-      "english": "The prefix يـ with the ending ـْنَ is هُنَّ. The prefix نـ is نَحْنُ.",
-      "arabicExample": "يَكْتُبْنَ · نَكْتُبُ"
+      "id": "pronoun-mudari-hunna-ana-mudaaf",
+      "english": "The prefix أ is always أَنَا, and يـ with ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: يَمْدُدْنَ.",
+      "arabicExample": "يَمْدُدْنَ · أَمُدُّ"
     },
     {
-      "id": "pronoun-mudari-hunna-nahnu-naqis",
-      "english": "The prefix يـ, the root's last letter as و or ي, then ـنَ, is هُنَّ. The prefix نـ is نَحْنُ.",
-      "arabicExample": "يَرْمِينَ · نَرْمِي"
+      "id": "pronoun-mudari-hunna-ana-ajwaf",
+      "english": "The prefix أ is always أَنَا, and يـ with ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: يَقُلْنَ, not يَقُولْنَ.",
+      "arabicExample": "يَقُلْنَ · أَقُولُ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-ana-ajwaf-majzum",
+      "english": "The prefix أ is always أَنَا, and يـ with ـنَ is هُنَّ. The weak letter won't help you in majzūm. The ل kalima has a sukūn in both, so we drop the weak letter in both.",
+      "arabicExample": "لَمْ يَقُلْنَ · لَمْ أَقُلْ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-nahnu",
+      "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix يـ with ـنَ is هُنَّ.",
+      "arabicExample": "يَنْصُرْنَ · نَنْصُرُ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-nahnu-mudaaf",
+      "english": "The prefix نـ is always نَحْنُ, and يـ with ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: يَمْدُدْنَ.",
+      "arabicExample": "يَمْدُدْنَ · نَمُدُّ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-nahnu-ajwaf",
+      "english": "The prefix نـ is always نَحْنُ, and يـ with ـنَ is هُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: يَقُلْنَ, not يَقُولْنَ.",
+      "arabicExample": "يَقُلْنَ · نَقُولُ"
+    },
+    {
+      "id": "pronoun-mudari-hunna-nahnu-ajwaf-majzum",
+      "english": "The prefix نـ is always نَحْنُ, and يـ with ـنَ is هُنَّ. The weak letter won't help you in majzūm. The ل kalima has a sukūn in both, so we drop the weak letter in both.",
+      "arabicExample": "لَمْ يَقُلْنَ · لَمْ نَقُلْ"
     },
     {
       "id": "pronoun-mudari-antum-anti",
-      "english": "Both start with تـ, so look at the ending. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ.",
-      "arabicExample": "تَكْتُبُونَ · تَكْتُبِينَ"
+      "english": "Both start with تـ, so look at the end. With ـونَ it's أَنْتُمْ, and with ـينَ it's أَنْتِ. When the nūn drops, that leaves ـوا and ـي.",
+      "arabicExample": "تَنْصُرُونَ · تَنْصُرِينَ"
+    },
+    {
+      "id": "pronoun-mudari-antum-anti-naqis",
+      "english": "With ـونَ or ـوا at the end it's أَنْتُمْ, and with ـينَ or ـي it's أَنْتِ. We drop the weak letter in both, so what you see at the end is only the ending.",
+      "arabicExample": "تَدْعُونَ · تَدْعِينَ"
     },
     {
       "id": "pronoun-mudari-antum-antunna",
-      "english": "Both start with تـ, so look at the ending. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "تَكْتُبُونَ · تَكْتُبْنَ"
+      "english": "Both start with تـ, so look at the end. With ـونَ, or ـوا when the nūn drops, it's أَنْتُمْ. With ـنَ it's أَنْتُنَّ, and that ن never drops, because أَنْتُنَّ is mabnī.",
+      "arabicExample": "تَنْصُرُونَ · تَنْصُرْنَ"
     },
     {
-      "id": "pronoun-mudari-antum-antunna-naqis",
-      "english": "Both start with تـ, so look at the ending. The ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
-      "arabicExample": "تَرْمُونَ · تَرْمِينَ"
+      "id": "pronoun-mudari-antum-antunna-mudaaf",
+      "english": "With ـونَ or ـوا at the end it's أَنْتُمْ, and with ـنَ it's أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: تَمْدُدْنَ.",
+      "arabicExample": "تَمُدُّونَ · تَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-antum-antunna-ajwaf",
+      "english": "With ـونَ or ـوا at the end it's أَنْتُمْ, and with ـنَ it's أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: تَقُلْنَ, not تَقُولْنَ.",
+      "arabicExample": "تَقُولُونَ · تَقُلْنَ"
     },
     {
       "id": "pronoun-mudari-antum-antunna-naqis-waw",
-      "english": "In the marfūʿ the two can be written the same. Once the nūn drops, ـوا is أَنْتُمْ. The نَ of أَنْتُنَّ never drops.",
+      "english": "In marfūʿ the two look the same, like تَدْعُونَ. For أَنْتُمْ we dropped the weak letter, and أَنْتُنَّ is on its original pattern. In manṣūb and majzūm أَنْتُمْ also drops its nūn and ends in ـوا, but أَنْتُنَّ never does, because it's mabnī.",
       "arabicExample": "لَنْ تَدْعُوا · لَنْ تَدْعُونَ"
     },
     {
+      "id": "pronoun-mudari-antum-antunna-naqis",
+      "english": "With ـونَ or ـوا at the end it's أَنْتُمْ, and with ـنَ it's أَنْتُنَّ. For أَنْتُمْ we drop the weak letter, and a kasra on the ع turns into a ḍamma. For أَنْتُنَّ nothing is dropped, so you still see the yāʾ.",
+      "arabicExample": "تَقْضُونَ · تَقْضِينَ"
+    },
+    {
       "id": "pronoun-mudari-antum-ana",
-      "english": "The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The prefix أ is أَنَا.",
-      "arabicExample": "تَكْتُبُونَ · أَكْتُبُ"
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـونَ or ـوا is أَنْتُمْ.",
+      "arabicExample": "تَنْصُرُونَ · أَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-antum-ana-hamza",
-      "english": "The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـونَ or ـوا is أَنْتُمْ. If the root starts with a hamza too, the two can join into آ, like in آخُذُ.",
       "arabicExample": "تَأْخُذُونَ · آخُذُ"
     },
     {
+      "id": "pronoun-mudari-antum-ana-naqis-waw",
+      "english": "The prefix أ is always أَنَا, and تـ with ـونَ or ـوا is أَنْتُمْ. For أَنْتُمْ we drop the weak letter, because otherwise two wāws would sit next to each other: تَدْعُونَ, not تَدْعُوُونَ.",
+      "arabicExample": "تَدْعُونَ · أَدْعُو"
+    },
+    {
+      "id": "pronoun-mudari-antum-ana-naqis",
+      "english": "The prefix أ is always أَنَا, and تـ with ـونَ or ـوا is أَنْتُمْ. For أَنْتُمْ we drop the weak letter before the wāw, and a kasra on the ع turns into a ḍamma to match: تَقْضُونَ.",
+      "arabicExample": "تَقْضُونَ · أَقْضِي"
+    },
+    {
       "id": "pronoun-mudari-antum-nahnu",
-      "english": "The prefix تـ with the ending ـونَ, or ـوا once the nūn drops, is أَنْتُمْ. The prefix نـ is نَحْنُ.",
-      "arabicExample": "تَكْتُبُونَ · نَكْتُبُ"
+      "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix تـ with ـونَ or ـوا is أَنْتُمْ.",
+      "arabicExample": "تَنْصُرُونَ · نَنْصُرُ"
+    },
+    {
+      "id": "pronoun-mudari-antum-nahnu-naqis-waw",
+      "english": "The prefix نـ is always نَحْنُ, and تـ with ـونَ or ـوا is أَنْتُمْ. For أَنْتُمْ we drop the weak letter, because otherwise two wāws would sit next to each other: تَدْعُونَ, not تَدْعُوُونَ.",
+      "arabicExample": "تَدْعُونَ · نَدْعُو"
+    },
+    {
+      "id": "pronoun-mudari-antum-nahnu-naqis",
+      "english": "The prefix نـ is always نَحْنُ, and تـ with ـونَ or ـوا is أَنْتُمْ. For أَنْتُمْ we drop the weak letter before the wāw, and a kasra on the ع turns into a ḍamma to match: تَقْضُونَ.",
+      "arabicExample": "تَقْضُونَ · نَقْضِي"
     },
     {
       "id": "pronoun-mudari-anti-antunna",
-      "english": "Both start with تـ, so look at the ending. The ending ـينَ, or ـي once the nūn drops, is أَنْتِ. The ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "تَكْتُبِينَ · تَكْتُبْنَ"
+      "english": "Both start with تـ, so look at the end. With ـينَ, or ـي when the nūn drops, it's أَنْتِ. With ـنَ it's أَنْتُنَّ, and that ن never drops, because أَنْتُنَّ is mabnī.",
+      "arabicExample": "تَنْصُرِينَ · تَنْصُرْنَ"
+    },
+    {
+      "id": "pronoun-mudari-anti-antunna-mudaaf",
+      "english": "With ـينَ or ـي at the end it's أَنْتِ, and with ـنَ it's أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: تَمْدُدْنَ.",
+      "arabicExample": "تَمُدِّينَ · تَمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-mudari-anti-antunna-ajwaf",
+      "english": "With ـينَ or ـي at the end it's أَنْتِ, and with ـنَ it's أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: تَقُلْنَ, not تَقُولْنَ.",
+      "arabicExample": "تَقُولِينَ · تَقُلْنَ"
+    },
+    {
+      "id": "pronoun-mudari-anti-antunna-naqis-waw",
+      "english": "With ـينَ or ـي at the end it's أَنْتِ, and with ـنَ it's أَنْتُنَّ. For أَنْتِ we drop the wāw, and a ḍamma on the ع turns into a kasra. For أَنْتُنَّ nothing is dropped, so you still see the wāw.",
+      "arabicExample": "تَدْعِينَ · تَدْعُونَ"
     },
     {
       "id": "pronoun-mudari-anti-antunna-naqis",
-      "english": "In the marfūʿ the two can be written the same. Once the nūn drops, ـي is أَنْتِ. The نَ of أَنْتُنَّ never drops.",
-      "arabicExample": "لَنْ تَرْمِي · لَنْ تَرْمِينَ"
+      "english": "In marfūʿ the two look the same, like تَقْضِينَ. For أَنْتِ we dropped the weak letter, and أَنْتُنَّ is on its original pattern. In manṣūb and majzūm أَنْتِ also drops its nūn and ends in ـي, but أَنْتُنَّ never does, because it's mabnī.",
+      "arabicExample": "لَنْ تَقْضِي · لَنْ تَقْضِينَ"
     },
     {
       "id": "pronoun-mudari-anti-ana",
-      "english": "The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ. The prefix أ is أَنَا.",
-      "arabicExample": "تَكْتُبِينَ · أَكْتُبُ"
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـينَ or ـي is أَنْتِ.",
+      "arabicExample": "تَنْصُرِينَ · أَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-anti-ana-hamza",
-      "english": "The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـينَ or ـي is أَنْتِ. If the root starts with a hamza too, the two can join into آ, like in آخُذُ.",
       "arabicExample": "تَأْخُذِينَ · آخُذُ"
     },
     {
+      "id": "pronoun-mudari-anti-ana-naqis-waw",
+      "english": "The prefix أ is always أَنَا, and تـ with ـينَ or ـي is أَنْتِ. For أَنْتِ we drop the wāw, and a ḍamma on the ع turns into a kasra to match the yāʾ: تَدْعِينَ.",
+      "arabicExample": "تَدْعِينَ · أَدْعُو"
+    },
+    {
+      "id": "pronoun-mudari-anti-ana-naqis",
+      "english": "The prefix أ is always أَنَا, and تـ with ـينَ or ـي is أَنْتِ. For أَنْتِ we drop the weak letter, because otherwise two yāʾs would sit next to each other: تَقْضِينَ, not تَقْضِيِينَ.",
+      "arabicExample": "تَقْضِينَ · أَقْضِي"
+    },
+    {
       "id": "pronoun-mudari-anti-nahnu",
-      "english": "The prefix تـ with the ending ـينَ, or ـي once the nūn drops, is أَنْتِ. The prefix نـ is نَحْنُ.",
-      "arabicExample": "تَكْتُبِينَ · نَكْتُبُ"
+      "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix تـ with ـينَ or ـي is أَنْتِ.",
+      "arabicExample": "تَنْصُرِينَ · نَنْصُرُ"
+    },
+    {
+      "id": "pronoun-mudari-anti-nahnu-naqis-waw",
+      "english": "The prefix نـ is always نَحْنُ, and تـ with ـينَ or ـي is أَنْتِ. For أَنْتِ we drop the wāw, and a ḍamma on the ع turns into a kasra to match the yāʾ: تَدْعِينَ.",
+      "arabicExample": "تَدْعِينَ · نَدْعُو"
+    },
+    {
+      "id": "pronoun-mudari-anti-nahnu-naqis",
+      "english": "The prefix نـ is always نَحْنُ, and تـ with ـينَ or ـي is أَنْتِ. For أَنْتِ we drop the weak letter, because otherwise two yāʾs would sit next to each other: تَقْضِينَ, not تَقْضِيِينَ.",
+      "arabicExample": "تَقْضِينَ · نَقْضِي"
     },
     {
       "id": "pronoun-mudari-antunna-ana",
-      "english": "The prefix تـ with the ending ـْنَ is أَنْتُنَّ. The prefix أ is أَنَا.",
-      "arabicExample": "تَكْتُبْنَ · أَكْتُبُ"
-    },
-    {
-      "id": "pronoun-mudari-antunna-ana-naqis",
-      "english": "The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ. The prefix أ is أَنَا.",
-      "arabicExample": "تَرْمِينَ · أَرْمِي"
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـنَ is أَنْتُنَّ.",
+      "arabicExample": "تَنْصُرْنَ · أَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-antunna-ana-hamza",
-      "english": "The prefix تـ with the ending ـْنَ is أَنْتُنَّ. The prefix أ, or آ where it meets the root's hamza, is أَنَا.",
+      "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـنَ is أَنْتُنَّ. If the root starts with a hamza too, the two can join into آ, like in آخُذُ.",
       "arabicExample": "تَأْخُذْنَ · آخُذُ"
     },
     {
-      "id": "pronoun-mudari-antunna-nahnu",
-      "english": "The prefix تـ with the ending ـْنَ is أَنْتُنَّ. The prefix نـ is نَحْنُ.",
-      "arabicExample": "تَكْتُبْنَ · نَكْتُبُ"
+      "id": "pronoun-mudari-antunna-ana-mudaaf",
+      "english": "The prefix أ is always أَنَا, and تـ with ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: تَمْدُدْنَ.",
+      "arabicExample": "تَمْدُدْنَ · أَمُدُّ"
     },
     {
-      "id": "pronoun-mudari-antunna-nahnu-naqis",
-      "english": "The prefix تـ, the root's last letter as و or ي, then ـنَ, is أَنْتُنَّ. The prefix نـ is نَحْنُ.",
-      "arabicExample": "تَرْمِينَ · نَرْمِي"
+      "id": "pronoun-mudari-antunna-ana-ajwaf",
+      "english": "The prefix أ is always أَنَا, and تـ with ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: تَقُلْنَ, not تَقُولْنَ.",
+      "arabicExample": "تَقُلْنَ · أَقُولُ"
+    },
+    {
+      "id": "pronoun-mudari-antunna-ana-ajwaf-majzum",
+      "english": "The prefix أ is always أَنَا, and تـ with ـنَ is أَنْتُنَّ. The weak letter won't help you in majzūm. The ل kalima has a sukūn in both, so we drop the weak letter in both.",
+      "arabicExample": "لَمْ تَقُلْنَ · لَمْ أَقُلْ"
+    },
+    {
+      "id": "pronoun-mudari-antunna-nahnu",
+      "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix تـ with ـنَ is أَنْتُنَّ.",
+      "arabicExample": "تَنْصُرْنَ · نَنْصُرُ"
+    },
+    {
+      "id": "pronoun-mudari-antunna-nahnu-mudaaf",
+      "english": "The prefix نـ is always نَحْنُ, and تـ with ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: تَمْدُدْنَ.",
+      "arabicExample": "تَمْدُدْنَ · نَمُدُّ"
+    },
+    {
+      "id": "pronoun-mudari-antunna-nahnu-ajwaf",
+      "english": "The prefix نـ is always نَحْنُ, and تـ with ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so two sukūns meet and we drop the weak letter: تَقُلْنَ, not تَقُولْنَ.",
+      "arabicExample": "تَقُلْنَ · نَقُولُ"
+    },
+    {
+      "id": "pronoun-mudari-antunna-nahnu-ajwaf-majzum",
+      "english": "The prefix نـ is always نَحْنُ, and تـ with ـنَ is أَنْتُنَّ. The weak letter won't help you in majzūm. The ل kalima has a sukūn in both, so we drop the weak letter in both.",
+      "arabicExample": "لَمْ تَقُلْنَ · لَمْ نَقُلْ"
     },
     {
       "id": "pronoun-mudari-ana-nahnu",
-      "english": "Look at the first letter. The prefix أ is أَنَا. The prefix نـ is نَحْنُ.",
-      "arabicExample": "أَكْتُبُ · نَكْتُبُ"
+      "english": "Neither has an ending, so go by the prefix: أ is أَنَا, and نـ is نَحْنُ.",
+      "arabicExample": "أَنْصُرُ · نَنْصُرُ"
     },
     {
       "id": "pronoun-mudari-ana-nahnu-hamza",
-      "english": "Look at the first letter. The prefix أ, or آ where it meets the root's hamza, is أَنَا. The prefix نـ is نَحْنُ.",
+      "english": "Neither has an ending, so go by the prefix: أ is أَنَا, and نـ is نَحْنُ. If the root starts with a hamza too, the two can join into آ, like in آخُذُ.",
       "arabicExample": "آخُذُ · نَأْخُذُ"
     },
     {
       "id": "pronoun-amr-anta-antuma",
-      "english": "No ending is أَنْتَ. The ending ـَا is أَنْتُمَا.",
-      "arabicExample": "اُكْتُبْ · اُكْتُبَا"
+      "english": "The ending ـَا is أَنْتُمَا, and no ending is أَنْتَ.",
+      "arabicExample": "اُنْصُرْ · اُنْصُرَا"
+    },
+    {
+      "id": "pronoun-amr-anta-antuma-ajwaf",
+      "english": "The ending ـَا is أَنْتُمَا, and no ending is أَنْتَ. For أَنْتَ the ل kalima has a sukūn, so two sukūns meet and we drop the weak letter: قُلْ, not قُولْ. With ـَا the ل kalima has a vowel, so the weak letter stays: قُولَا.",
+      "arabicExample": "قُلْ · قُولَا"
     },
     {
       "id": "pronoun-amr-anta-antuma-naqis",
-      "english": "No ending is أَنْتَ. A و or ي with a fatḥa, then ـَا, is أَنْتُمَا.",
-      "arabicExample": "اِرْمِ · اِرْمِيَا"
+      "english": "The ending ـَا is أَنْتُمَا, and no ending is أَنْتَ. For أَنْتَ we drop the weak letter completely, just like in majzūm: اُدْعُ. For أَنْتُمَا it stays, so the wāw or yāʾ before that ـَا is the weak letter: اُدْعُوَا.",
+      "arabicExample": "اُدْعُ · اُدْعُوَا"
     },
     {
       "id": "pronoun-amr-anta-antum",
-      "english": "No ending is أَنْتَ. The ending ـوا is أَنْتُمْ.",
-      "arabicExample": "اُكْتُبْ · اُكْتُبُوا"
+      "english": "The ending ـوا is أَنْتُمْ, and no ending is أَنْتَ.",
+      "arabicExample": "اُنْصُرْ · اُنْصُرُوا"
+    },
+    {
+      "id": "pronoun-amr-anta-antum-ajwaf",
+      "english": "The ending ـوا is أَنْتُمْ, and no ending is أَنْتَ. For أَنْتَ the ل kalima has a sukūn, so two sukūns meet and we drop the weak letter: قُلْ, not قُولْ. With ـوا the ل kalima has a vowel, so the weak letter stays: قُولُوا.",
+      "arabicExample": "قُلْ · قُولُوا"
+    },
+    {
+      "id": "pronoun-amr-anta-antum-naqis",
+      "english": "The ending ـوا is أَنْتُمْ, and no ending is أَنْتَ. We drop the weak letter in both, so the wāw in اُدْعُوا is only the ending.",
+      "arabicExample": "اُدْعُ · اُدْعُوا"
     },
     {
       "id": "pronoun-amr-anta-anti",
-      "english": "No ending is أَنْتَ. The ending ـي is أَنْتِ.",
-      "arabicExample": "اُكْتُبْ · اُكْتُبِي"
+      "english": "An added ـي is أَنْتِ, and no ending is أَنْتَ.",
+      "arabicExample": "اُنْصُرْ · اُنْصُرِي"
+    },
+    {
+      "id": "pronoun-amr-anta-anti-ajwaf",
+      "english": "An added ـي is أَنْتِ, and no ending is أَنْتَ. For أَنْتَ the ل kalima has a sukūn, so two sukūns meet and we drop the weak letter: قُلْ, not قُولْ. With ـي the ل kalima has a vowel, so the weak letter stays: قُولِي.",
+      "arabicExample": "قُلْ · قُولِي"
+    },
+    {
+      "id": "pronoun-amr-anta-anti-naqis",
+      "english": "An added ـي is أَنْتِ, and no ending is أَنْتَ. We drop the weak letter in both, so the yāʾ in اِقْضِي is only the ending. For أَنْتَ it's just اِقْضِ.",
+      "arabicExample": "اِقْضِ · اِقْضِي"
     },
     {
       "id": "pronoun-amr-anta-antunna",
-      "english": "No ending is أَنْتَ. The ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "اُكْتُبْ · اُكْتُبْنَ"
+      "english": "An added ـنَ is أَنْتُنَّ, and no ending is أَنْتَ.",
+      "arabicExample": "اُنْصُرْ · اُنْصُرْنَ"
+    },
+    {
+      "id": "pronoun-amr-anta-antunna-mudaaf",
+      "english": "An added ـنَ is أَنْتُنَّ, and no ending is أَنْتَ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: اُمْدُدْنَ.",
+      "arabicExample": "مُدَّ · اُمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-amr-anta-antunna-ajwaf",
+      "english": "An added ـنَ is أَنْتُنَّ, and no ending is أَنْتَ. The ل kalima has a sukūn in both, so we drop the weak letter in both, and only that ـنَ tells them apart.",
+      "arabicExample": "قُلْ · قُلْنَ"
     },
     {
       "id": "pronoun-amr-anta-antunna-naqis",
-      "english": "No ending is أَنْتَ. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
-      "arabicExample": "اِرْمِ · اِرْمِينَ"
+      "english": "An added ـنَ is أَنْتُنَّ, and no ending is أَنْتَ. For أَنْتَ we drop the weak letter completely, just like in majzūm: اُدْعُ. For أَنْتُنَّ nothing is dropped, so the wāw or yāʾ before that ـنَ is the weak letter: اُدْعُونَ.",
+      "arabicExample": "اُدْعُ · اُدْعُونَ"
     },
     {
       "id": "pronoun-amr-antuma-antum",
-      "english": "The ending ـَا is أَنْتُمَا. The ending ـوا is أَنْتُمْ.",
-      "arabicExample": "اُكْتُبَا · اُكْتُبُوا"
+      "english": "The ending ـَا is أَنْتُمَا, and ـوا is أَنْتُمْ.",
+      "arabicExample": "اُنْصُرَا · اُنْصُرُوا"
+    },
+    {
+      "id": "pronoun-amr-antuma-antum-naqis-waw",
+      "english": "The ending ـَا is أَنْتُمَا, and ـوا is أَنْتُمْ. The wāw in اُدْعُوَا is the weak letter. For أَنْتُمْ we drop the weak letter, so the wāw in اُدْعُوا is only the ending.",
+      "arabicExample": "اُدْعُوَا · اُدْعُوا"
     },
     {
       "id": "pronoun-amr-antuma-antum-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is أَنْتُمَا. The ending ـوا is أَنْتُمْ.",
-      "arabicExample": "اِرْمِيَا · اِرْمُوا"
+      "english": "The ending ـَا is أَنْتُمَا, and ـوا is أَنْتُمْ. For أَنْتُمَا the weak letter stays, as a yāʾ. For أَنْتُمْ we drop it so it doesn't sit next to the wāw, and a kasra on the ع turns into a ḍamma: اِقْضُوا.",
+      "arabicExample": "اِقْضِيَا · اِقْضُوا"
     },
     {
       "id": "pronoun-amr-antuma-anti",
-      "english": "The ending ـَا is أَنْتُمَا. The ending ـي is أَنْتِ.",
-      "arabicExample": "اُكْتُبَا · اُكْتُبِي"
+      "english": "The ending ـَا is أَنْتُمَا, and ـي is أَنْتِ.",
+      "arabicExample": "اُنْصُرَا · اُنْصُرِي"
+    },
+    {
+      "id": "pronoun-amr-antuma-anti-naqis-waw",
+      "english": "The ending ـَا is أَنْتُمَا, and ـي is أَنْتِ. For أَنْتُمَا the weak letter stays. For أَنْتِ we drop it, and a ḍamma on the ع turns into a kasra to match the yāʾ: اُدْعِي.",
+      "arabicExample": "اُدْعُوَا · اُدْعِي"
     },
     {
       "id": "pronoun-amr-antuma-anti-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is أَنْتُمَا. The ending ـي is أَنْتِ.",
-      "arabicExample": "اِرْمِيَا · اِرْمِي"
+      "english": "The ending ـَا is أَنْتُمَا, and ـي is أَنْتِ. The yāʾ in اِقْضِيَا is the weak letter. For أَنْتِ we drop the weak letter, so the yāʾ in اِقْضِي is only the ending.",
+      "arabicExample": "اِقْضِيَا · اِقْضِي"
     },
     {
       "id": "pronoun-amr-antuma-antunna",
-      "english": "The ending ـَا is أَنْتُمَا. The ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "اُكْتُبَا · اُكْتُبْنَ"
+      "english": "The ending ـَا is أَنْتُمَا, and ـنَ is أَنْتُنَّ.",
+      "arabicExample": "اُنْصُرَا · اُنْصُرْنَ"
+    },
+    {
+      "id": "pronoun-amr-antuma-antunna-mudaaf",
+      "english": "The ending ـَا is أَنْتُمَا, and ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: اُمْدُدْنَ.",
+      "arabicExample": "مُدَّا · اُمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-amr-antuma-antunna-ajwaf",
+      "english": "The ending ـَا is أَنْتُمَا, and ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَ, not قُولْنَ.",
+      "arabicExample": "قُولَا · قُلْنَ"
     },
     {
       "id": "pronoun-amr-antuma-antunna-naqis",
-      "english": "A و or ي with a fatḥa, then ـَا, is أَنْتُمَا. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
-      "arabicExample": "اِرْمِيَا · اِرْمِينَ"
+      "english": "The ending ـَا is أَنْتُمَا, and ـنَ is أَنْتُنَّ. Nothing is dropped in either, so the wāw or yāʾ before the ending is just the weak letter.",
+      "arabicExample": "اُدْعُوَا · اُدْعُونَ"
     },
     {
       "id": "pronoun-amr-antum-anti",
-      "english": "The ending ـوا is أَنْتُمْ. The ending ـي is أَنْتِ.",
-      "arabicExample": "اُكْتُبُوا · اُكْتُبِي"
+      "english": "The ending ـوا is أَنْتُمْ, and ـي is أَنْتِ.",
+      "arabicExample": "اُنْصُرُوا · اُنْصُرِي"
+    },
+    {
+      "id": "pronoun-amr-antum-anti-naqis",
+      "english": "The ending ـوا is أَنْتُمْ, and ـي is أَنْتِ. We drop the weak letter in both, so what you see at the end is only the ending.",
+      "arabicExample": "اُدْعُوا · اُدْعِي"
     },
     {
       "id": "pronoun-amr-antum-antunna",
-      "english": "The ending ـوا is أَنْتُمْ. The ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "اُكْتُبُوا · اُكْتُبْنَ"
+      "english": "The ending ـوا is أَنْتُمْ, and ـنَ is أَنْتُنَّ.",
+      "arabicExample": "اُنْصُرُوا · اُنْصُرْنَ"
+    },
+    {
+      "id": "pronoun-amr-antum-antunna-mudaaf",
+      "english": "The ending ـوا is أَنْتُمْ, and ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: اُمْدُدْنَ.",
+      "arabicExample": "مُدُّوا · اُمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-amr-antum-antunna-ajwaf",
+      "english": "The ending ـوا is أَنْتُمْ, and ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَ, not قُولْنَ.",
+      "arabicExample": "قُولُوا · قُلْنَ"
+    },
+    {
+      "id": "pronoun-amr-antum-antunna-naqis-waw",
+      "english": "The ending ـوا is أَنْتُمْ, and ـنَ is أَنْتُنَّ. For أَنْتُمْ we drop the weak letter, so the wāw in اُدْعُوا is the ending. For أَنْتُنَّ nothing is dropped, so the wāw in اُدْعُونَ is the weak letter.",
+      "arabicExample": "اُدْعُوا · اُدْعُونَ"
     },
     {
       "id": "pronoun-amr-antum-antunna-naqis",
-      "english": "The ending ـوا is أَنْتُمْ. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
-      "arabicExample": "اِرْمُوا · اِرْمِينَ"
+      "english": "The ending ـوا is أَنْتُمْ, and ـنَ is أَنْتُنَّ. For أَنْتُمْ we drop the weak letter, and a kasra on the ع turns into a ḍamma to match the wāw. For أَنْتُنَّ nothing is dropped, so you still see the yāʾ.",
+      "arabicExample": "اِقْضُوا · اِقْضِينَ"
     },
     {
       "id": "pronoun-amr-anti-antunna",
-      "english": "The ending ـي is أَنْتِ. The ending ـْنَ is أَنْتُنَّ.",
-      "arabicExample": "اُكْتُبِي · اُكْتُبْنَ"
+      "english": "The ending ـي is أَنْتِ, and ـنَ is أَنْتُنَّ.",
+      "arabicExample": "اُنْصُرِي · اُنْصُرْنَ"
+    },
+    {
+      "id": "pronoun-amr-anti-antunna-mudaaf",
+      "english": "The ending ـي is أَنْتِ, and ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, so the shadda has to separate: اُمْدُدْنَ.",
+      "arabicExample": "مُدِّي · اُمْدُدْنَ"
+    },
+    {
+      "id": "pronoun-amr-anti-antunna-ajwaf",
+      "english": "The ending ـي is أَنْتِ, and ـنَ is أَنْتُنَّ. That ـنَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter: قُلْنَ, not قُولْنَ.",
+      "arabicExample": "قُولِي · قُلْنَ"
+    },
+    {
+      "id": "pronoun-amr-anti-antunna-naqis-waw",
+      "english": "The ending ـي is أَنْتِ, and ـنَ is أَنْتُنَّ. For أَنْتِ we drop the wāw, and a ḍamma on the ع turns into a kasra to match the yāʾ. For أَنْتُنَّ nothing is dropped, so you still see the wāw.",
+      "arabicExample": "اُدْعِي · اُدْعُونَ"
     },
     {
       "id": "pronoun-amr-anti-antunna-naqis",
-      "english": "The ending ـي is أَنْتِ. The root's last letter as و or ي, then ـنَ, is أَنْتُنَّ.",
-      "arabicExample": "اِرْمِي · اِرْمِينَ"
+      "english": "The ending ـي is أَنْتِ, and ـنَ is أَنْتُنَّ. For أَنْتِ we drop the weak letter, so the yāʾ in اِقْضِي is the ending. For أَنْتُنَّ nothing is dropped, so the yāʾ in اِقْضِينَ is the weak letter.",
+      "arabicExample": "اِقْضِي · اِقْضِينَ"
     },
     {
       "id": "derived-form-i-participle",
