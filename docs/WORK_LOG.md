@@ -10,12 +10,12 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 ## 2026-12-12 — tips: five matrices, one package, and a page to edit them
 
 Built on branch `u/tip-matrices` by Opus agents in four units: the package, the editor, the content and a whole-app
-test. Not merged into main and not pushed.
+test, and merged into main the same day. Not pushed.
 
 - **The matrices:** pronoun, form, voice, tense and iʿrāb. Each square is what it was against what was picked. Pronoun
   and form are new, with 239 and 204 drafted tips. Voice has two new ones; the rest keep their words.
 - **The code:** everything about tips is in `ios/Packages/SarfTips`, and the app makes two calls to it. The words are
-  JSON files, which goes against D114 (Swift only) and waits on your yes.
+  JSON files, which replaces D114 (Swift only).
 - **The editor:** `tip-editor` in `.claude/launch.json`, port 4175. It shows each matrix with real words, saves into
   the app's files, and keeps count of what you have checked.
 - **Fixed on the way:** the لَنْ and لَمْ tips in Pick the verb from its meaning show only when the particle was the

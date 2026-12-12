@@ -128,7 +128,7 @@ Your decisions. Every agent brief carries these.
 | D111 | Tips are rebuilt as a lookup: each row of the card has its own tables, a tip is written once and named, and each mistake has a grid with **every cell written out** (form by verb type for Voice), naming a tip, none, or a split by pronoun with all fourteen named. No rule order. Offered and declined: one flat ordered list with exceptions on top; a block for each mistake. | 2026-12-05 |
 | D112 | A missed row with nothing worded shows **no tip**; its cell says none and a check lists the gaps. The general filler tips go. | 2026-12-05 |
 | D113 | A card shows **one tip for every missed row**, under the row's name, with no cap. Replaces "the first two" (D-28). | 2026-12-05 |
-| D114 | The tips are written in **Swift only**. The JS tips, `dump-tips.mjs`, `tips.json` and `TipParityTests` are removed. *(Choice 146 moves the words into JSON files the editor can save. Waiting on your yes.)* | 2026-12-05 |
+| D114 | The tips are written in **Swift only**. The JS tips, `dump-tips.mjs`, `tips.json` and `TipParityTests` are removed. *(Replaced by D156: the words are JSON files.)* | 2026-12-05 |
 | D115 | Tip wording: the sign first, then what it means; no capitals for emphasis, no dash asides, nothing about the question itself; the app's own terms (maʿrūf, not maʿlūm); one Arabic pair that shows the sign. **No size limit** and no test on length. Every earlier tip is reworded, D52's two included. | 2026-12-05 |
 | D116 | The tip rebuild is written by Opus agents, each testing only what it changed; one agent tests the whole app at the end. After the first unit, at most two agents run at a time, and work pauses near the five-hour usage limit until it resets. | 2026-12-05 |
 | D117 | Home is three doors: a **Quick practice** card (a sentence that says to pick, a Sound / Weak / Mazīd switch, Start), then **Build your own quiz**, **Look up a verb** and **See my weak spots** as one-line rows, then the quotation. The streak, the week's count, the accuracy and the Weakest question row leave Home for Stats. One sentence about the app sits under the logo. No word count and no question-type pill on the card. Offered and declined: one drill with the others folded away; today's layout with fewer words. | 2026-12-06 |
@@ -170,6 +170,7 @@ Your decisions. Every agent brief carries these.
 | D153 | **A Full table button on the cards for Pronoun, Gender, Person and Number.** The table and the card show together, stacked, and one at a time where a phone is too short. Offered and declined: one at a time on every phone (spec D-113). | 2026-12-11 |
 | D154 | **Tips sit in five matrices: pronoun, form, voice, tense and iʿrāb.** The outside of each is what it was against what was picked; the inside is the kind of word, and only picks the wording. A tip that holds in one place only goes inside its cell. Your words: "I like the 5 matrices that we have in our latest state." | 2026-12-12 |
 | D155 | **Everything about tips is one self-contained part of the code with a simple API, and has a page for seeing and editing every matrix.** Both are `ios/Packages/SarfTips`. | 2026-12-12 |
+| D156 | **The tips are JSON files**, so the editor saves straight into what the app ships (choice 146). Replaces D114's "Swift only". | 2026-12-12 |
 
 ## Choices
 
