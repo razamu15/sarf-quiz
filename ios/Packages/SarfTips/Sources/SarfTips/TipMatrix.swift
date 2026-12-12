@@ -33,7 +33,8 @@ struct TipMatrix: Decodable, Sendable {
 
     /// The same cell, by the names of its lines.
     ///
-    /// Used by: cell(was:picked:in:) above; the Pronoun row, whose lines hold several pronouns.
+    /// Used by: cell(was:picked:in:) above; the Pronoun row and Pick the verb from its
+    /// meaning, whose lines hold several pronouns.
     func cell(was: String, picked: String, in tense: Tense?) -> TipCell {
         guard let cell = grid(in: tense).cells[was]?[picked] else {
             preconditionFailure("no mix-up of \(was) and \(picked) is in this matrix")
@@ -43,7 +44,7 @@ struct TipMatrix: Decodable, Sendable {
 
     /// The pronoun matrix's cell when the wrong picks are not all on one line: the sign of the pronoun it was.
     ///
-    /// Used by: the Pronoun row; Pick the verb from its meaning, for pronouns written the same.
+    /// Used by: the Pronoun row.
     func cellWithNoSinglePick(was: String, in tense: Tense?) -> TipCell {
         guard let cell = grid(in: tense).noSinglePick?[was] else {
             preconditionFailure("this matrix has no noSinglePick cell for \(was)")
@@ -51,7 +52,7 @@ struct TipMatrix: Decodable, Sendable {
         return cell
     }
 
-    /// Used by: the three above; the Pronoun row and Pick the verb from its meaning, for a pronoun's line.
+    /// Used by: the two lookups above; the Pronoun row and Pick the verb from its meaning, for a pronoun's line.
     func grid(in tense: Tense?) -> Grid {
         guard let grid = grids.first(where: { $0.tense == tense }) else {
             preconditionFailure("this matrix has no grid for \(tense?.rawValue ?? "all tenses")")

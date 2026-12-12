@@ -151,7 +151,7 @@ extension ChartShape {
 /// A slot with no attached pronoun (3ms, 3fs) counts as sākin.
 ///
 /// Used by: PronounSlot.madiEndingClass, and the muḍāʿaf and ajwaf stem tables,
-/// which hold one past stem for each; the past voice tips, in SarfQuiz.
+/// which hold one past stem for each.
 public enum MadiEndingClass: Hashable, Sendable {
     case sakin, mutaharrik
 }
@@ -175,8 +175,7 @@ extension PronounSlot {
     /// The past ending class of this slot. It depends on the pronoun and nothing
     /// else.
     ///
-    /// Used by: the muḍāʿaf and ajwaf engines, to pick a past stem; the past
-    /// voice tips, in SarfQuiz, to tell a merged doubled cell (مُدَّ).
+    /// Used by: the muḍāʿaf and ajwaf engines, to pick a past stem.
     public var madiEndingClass: MadiEndingClass {
         switch self {
         case .p3ms: return .sakin
