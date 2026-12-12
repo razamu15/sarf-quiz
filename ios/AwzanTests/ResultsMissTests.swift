@@ -2,6 +2,7 @@
 
 import SarfCore
 @testable import SarfQuiz
+@testable import SarfTips
 import Testing
 @testable import Awzan
 
@@ -128,11 +129,12 @@ struct ResultsMissTests {
     /// The tip is the first one the answer sheet showed: the first missed row's, in card order.
     @Test func theTipIsTheSheetsFirst() throws {
         let doerMissed = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
-        #expect(try onlyMiss(of: [doerMissed], quizType: .identify).tip == .doerSameHiyaAnta)
+        #expect(try onlyMiss(of: [doerMissed], quizType: .identify).tip == .named("doer-same-hiya-anta"))
 
         let tenseAndDoerMissed = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.tense, .doer])
-        #expect(Tip.forEachMissedRow(of: tenseAndDoerMissed).map(\.tip) == [.tensePrefixInFront, .doerSameHiyaAnta])
-        #expect(try onlyMiss(of: [tenseAndDoerMissed], quizType: .identify).tip == .tensePrefixInFront)
+        #expect(Tip.forEachMissedRow(of: tenseAndDoerMissed).map(\.tip)
+                == [.named("tense-prefix-in-front"), .named("doer-same-hiya-anta")])
+        #expect(try onlyMiss(of: [tenseAndDoerMissed], quizType: .identify).tip == .named("tense-prefix-in-front"))
     }
 
     /// A conjugated word has a chart to open, outlined as the quiz's Full table

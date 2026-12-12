@@ -2,6 +2,7 @@
 
 import SarfCore
 import SarfQuiz
+import SarfTips
 
 extension ResultsModel {
     /// One wrong answer, as its miss card shows it: the word, its readings, what

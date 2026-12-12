@@ -5,6 +5,7 @@ import SarfCore
 import Testing
 @testable import Awzan
 @testable import SarfQuiz
+@testable import SarfTips
 
 @MainActor
 @Suite("Confusion pairs")
@@ -75,7 +76,7 @@ struct ConfusionPairsTests {
         let example = try #require(try history.stats.confusionPairs(upTo: 5).pairCounts.first).latestExample
         #expect(example.shownWord == "تَنْصُرُ")
         #expect(example.wordSpec.slot == .p3fs)
-        #expect(example.tip == .doerSameHiyaAnta)
+        #expect(example.tip == .named("doer-same-hiya-anta"))
     }
 
     /// Write the word shows no Arabic, so its mistake keeps no word to show.

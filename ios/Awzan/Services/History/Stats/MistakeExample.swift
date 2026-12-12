@@ -1,6 +1,7 @@
 // The last time a mistake was made: the word it was made on, and the tip that answers it.
 
 import SarfQuiz
+import SarfTips
 
 /// The latest answer a mistake was made on, kept so the mistake can be shown on a
 /// real word with the rule behind it.

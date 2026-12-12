@@ -6,6 +6,7 @@ import Synchronization
 import Testing
 @testable import Awzan
 @testable import SarfQuiz
+@testable import SarfTips
 
 /// Every kind of question, so every prompt kind is driven: word (parse), spec
 /// (produce), meaning (fromMeaning), derivedRequest (derivedPick) and derivedWord

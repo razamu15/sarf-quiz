@@ -1,6 +1,7 @@
 // How Results reads one wrong answer: the word it was about, what was said beside what was right, and its tip.
 
 import SarfQuiz
+import SarfTips
 
 extension ResultsModel {
     // Off the main actor, since a Miss, which isn't on it, reads it too.
