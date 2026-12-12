@@ -127,10 +127,10 @@ public struct WhyRightAnswers: View {
 
 @MainActor private func rightAnswersSample() -> some View {
     WhyRightAnswers([
-        WhyCardRightAnswer(name: "marfūʿ", isPicked: true, status: "you picked this", lead: "أَنْتِ",
-                           word: "تُحَاجَيْنَ", meaning: nil),
-        WhyCardRightAnswer(name: "mabnī — no iʿrāb", isPicked: false, status: "you missed this", lead: "أَنْتُنَّ",
-                           word: "تُحَاجَيْنَ", meaning: nil),
+        WhyCardRightAnswer(name: "marfūʿ", isPicked: true, status: "you picked this", pronoun: "أَنْتِ",
+                           particle: nil, word: "تُحَاجَيْنَ", meaning: nil),
+        WhyCardRightAnswer(name: "mabnī — no iʿrāb", isPicked: false, status: "you missed this", pronoun: "أَنْتُنَّ",
+                           particle: nil, word: "تُحَاجَيْنَ", meaning: nil),
     ])
     .padding(Midad.space4)
     .background(Midad.ground)
