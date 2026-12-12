@@ -52,10 +52,21 @@ struct FromMeaningTipsTests {
             == .named("voice-damma-then-kasra"))
     }
 
-    /// Another doer of the same chart reads the doer row's grid, for the pronoun wanted.
+    /// كَتَبَتْ picked for 'he wrote' reads the Pronoun row's grid, for the two pronouns.
     @Test func anotherDoerPicked() throws {
         #expect(try tip(for: ("كتب", .madi, .malum, nil, .p3ms),
-                        picking: { $0.tense == .madi && $0.voice == .malum && $0.slot != .p3ms }) == .named("doer-madi-huwa"))
+                        picking: { $0.tense == .madi && $0.voice == .malum && $0.slot == .p3fs })
+            == .named("pronoun-madi-huwa-hiya"))
+    }
+
+    /// لَنْ يَكْتُبُوا picked for 'he will not write': the student had لَنْ right, so the tip is on the pronouns.
+    @Test func anotherDoerPickedAfterTheSameParticle() throws {
+        #expect(try tip(for: ("كتب", .mudari, .malum, .nasb, .p3ms),
+                        picking: { $0.mood == .nasb && $0.voice == .malum && $0.slot == .p3mp })
+            == .named("pronoun-mudari-huwa-hum"))
+        #expect(try tip(for: ("كتب", .mudari, .malum, .jazm, .p3ms),
+                        picking: { $0.mood == .jazm && $0.voice == .malum && $0.slot == .p3mp })
+            == .named("pronoun-mudari-huwa-hum"))
     }
 
     /// The tip for this Form I word's meaning, the first offered word `picking`
