@@ -1,0 +1,123 @@
+{
+  "id": "tense",
+  "grids": [
+    {
+      "tense": null,
+      "lines": [
+        "madi",
+        "mudari",
+        "amr"
+      ],
+      "cells": {
+        "madi": {
+          "mudari": {
+            "splitBy": "form",
+            "boxes": {
+              "I": "tense-prefix-in-front",
+              "II": "tense-prefix-in-front",
+              "III": "tense-prefix-in-front",
+              "IV": "tense-form-iv-hamza",
+              "V": "tense-form-v-or-vi-ta",
+              "VI": "tense-form-v-or-vi-ta",
+              "VII": "tense-hamzat-al-wasl",
+              "VIII": "tense-hamzat-al-wasl",
+              "IX": {
+                "noTip": "noWords"
+              },
+              "X": "tense-hamzat-al-wasl"
+            }
+          },
+          "amr": {
+            "splitBy": "form",
+            "boxes": {
+              "I": "tense-amr-keeps-majzum-vowels",
+              "II": "tense-amr-keeps-majzum-vowels",
+              "III": "tense-amr-keeps-majzum-vowels",
+              "IV": "tense-amr-keeps-majzum-vowels",
+              "V": "tense-form-v-or-vi-ending",
+              "VI": "tense-form-v-or-vi-ending",
+              "VII": "tense-amr-keeps-majzum-vowels",
+              "VIII": "tense-amr-keeps-majzum-vowels",
+              "IX": {
+                "noTip": "noWords"
+              },
+              "X": "tense-amr-keeps-majzum-vowels"
+            }
+          }
+        },
+        "mudari": {
+          "madi": {
+            "splitBy": "form",
+            "boxes": {
+              "I": "tense-prefix-in-front",
+              "II": "tense-prefix-in-front",
+              "III": "tense-prefix-in-front",
+              "IV": "tense-form-iv-hamza",
+              "V": "tense-form-v-or-vi-ta",
+              "VI": "tense-form-v-or-vi-ta",
+              "VII": "tense-hamzat-al-wasl",
+              "VIII": "tense-hamzat-al-wasl",
+              "IX": {
+                "noTip": "noWords"
+              },
+              "X": "tense-hamzat-al-wasl"
+            }
+          },
+          "amr": {
+            "splitBy": "form",
+            "boxes": {
+              "I": "tense-prefix-kept-in-jazm",
+              "II": "tense-prefix-kept-in-jazm",
+              "III": "tense-prefix-kept-in-jazm",
+              "IV": "tense-form-iv-amr",
+              "V": "tense-form-v-or-vi-amr",
+              "VI": "tense-form-v-or-vi-amr",
+              "VII": "tense-prefix-kept-in-jazm",
+              "VIII": "tense-prefix-kept-in-jazm",
+              "IX": {
+                "noTip": "noWords"
+              },
+              "X": "tense-prefix-kept-in-jazm"
+            }
+          }
+        },
+        "amr": {
+          "madi": {
+            "splitBy": "form",
+            "boxes": {
+              "I": "tense-amr-keeps-majzum-vowels",
+              "II": "tense-amr-keeps-majzum-vowels",
+              "III": "tense-amr-keeps-majzum-vowels",
+              "IV": "tense-amr-keeps-majzum-vowels",
+              "V": "tense-form-v-or-vi-ending",
+              "VI": "tense-form-v-or-vi-ending",
+              "VII": "tense-amr-keeps-majzum-vowels",
+              "VIII": "tense-amr-keeps-majzum-vowels",
+              "IX": {
+                "noTip": "noWords"
+              },
+              "X": "tense-amr-keeps-majzum-vowels"
+            }
+          },
+          "mudari": {
+            "splitBy": "form",
+            "boxes": {
+              "I": "tense-prefix-kept-in-jazm",
+              "II": "tense-prefix-kept-in-jazm",
+              "III": "tense-prefix-kept-in-jazm",
+              "IV": "tense-form-iv-amr",
+              "V": "tense-form-v-or-vi-amr",
+              "VI": "tense-form-v-or-vi-amr",
+              "VII": "tense-prefix-kept-in-jazm",
+              "VIII": "tense-prefix-kept-in-jazm",
+              "IX": {
+                "noTip": "noWords"
+              },
+              "X": "tense-prefix-kept-in-jazm"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2926 @@
+{
+  "id": "form",
+  "grids": [
+    {
+      "tense": "madi",
+      "lines": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII",
+        "IX",
+        "X"
+      ],
+      "cells": {
+        "I": {
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-adds-nothing",
+              "mahmuz": "form-i-adds-nothing",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-adds-nothing",
+              "mithal_ya": "form-i-adds-nothing",
+              "ajwaf_waw": "form-i-hollow",
+              "ajwaf_ya": "form-i-hollow",
+              "naqis_waw": "form-i-adds-nothing",
+              "naqis_ya": "form-i-adds-nothing",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-adds-nothing",
+              "mahmuz": "form-i-adds-nothing",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-adds-nothing",
+              "mithal_ya": "form-i-adds-nothing",
+              "ajwaf_waw": "form-i-hollow",
+              "ajwaf_ya": "form-i-hollow",
+              "naqis_waw": "form-i-adds-nothing",
+              "naqis_ya": "form-i-adds-nothing",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-adds-nothing",
+              "mahmuz": "form-i-adds-nothing",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-adds-nothing",
+              "mithal_ya": "form-i-adds-nothing",
+              "ajwaf_waw": "form-i-hollow",
+              "ajwaf_ya": "form-i-hollow",
+              "naqis_waw": "form-i-adds-nothing",
+              "naqis_ya": "form-i-adds-nothing",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-adds-nothing",
+              "mahmuz": "form-i-adds-nothing",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-adds-nothing",
+              "mithal_ya": "form-i-adds-nothing",
+              "ajwaf_waw": "form-i-hollow",
+              "ajwaf_ya": "form-i-hollow",
+              "naqis_waw": "form-i-adds-nothing",
+              "naqis_ya": "form-i-adds-nothing",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-adds-nothing",
+              "mahmuz": "form-i-adds-nothing",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-adds-nothing",
+              "mithal_ya": "form-i-adds-nothing",
+              "ajwaf_waw": "form-i-hollow",
+              "ajwaf_ya": "form-i-hollow",
+              "naqis_waw": "form-i-adds-nothing",
+              "naqis_ya": "form-i-adds-nothing",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-adds-nothing",
+              "mahmuz": "form-i-adds-nothing",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-adds-nothing",
+              "mithal_ya": "form-i-adds-nothing",
+              "ajwaf_waw": "form-i-hollow",
+              "ajwaf_ya": "form-i-hollow",
+              "naqis_waw": "form-i-adds-nothing",
+              "naqis_ya": "form-i-adds-nothing",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-adds-nothing",
+              "mahmuz": "form-i-adds-nothing",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-adds-nothing",
+              "mithal_ya": "form-i-adds-nothing",
+              "ajwaf_waw": "form-i-hollow",
+              "ajwaf_ya": "form-i-hollow",
+              "naqis_waw": "form-i-adds-nothing",
+              "naqis_ya": "form-i-adds-nothing",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-adds-nothing",
+              "mahmuz": "form-i-adds-nothing",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-adds-nothing",
+              "mithal_ya": "form-i-adds-nothing",
+              "ajwaf_waw": "form-i-hollow",
+              "ajwaf_ya": "form-i-hollow",
+              "naqis_waw": "form-i-adds-nothing",
+              "naqis_ya": "form-i-adds-nothing",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "II": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "III": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "IV": {
+          "I": "form-iv-hamza-in-front",
+          "II": "form-iv-hamza-in-front",
+          "III": "form-iv-hamza-in-front",
+          "V": "form-iv-hamza-in-front",
+          "VI": "form-iv-hamza-in-front",
+          "VII": "form-iv-hamza-in-front",
+          "VIII": "form-iv-hamza-in-front",
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": "form-iv-hamza-in-front"
+        },
+        "V": {
+          "I": "form-ii-or-v",
+          "II": "form-ii-or-v",
+          "III": "form-ii-or-v",
+          "IV": "form-ii-or-v",
+          "VI": "form-ii-or-v",
+          "VII": "form-ii-or-v",
+          "VIII": "form-ii-or-v",
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": "form-ii-or-v"
+        },
+        "VI": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "VII": {
+          "I": "form-vii",
+          "II": "form-vii",
+          "III": "form-vii",
+          "IV": "form-vii",
+          "V": "form-vii",
+          "VI": "form-vii",
+          "VIII": "form-vii",
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": "form-vii"
+        },
+        "VIII": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "IX": {
+          "I": {
+            "noTip": "noWords"
+          },
+          "II": {
+            "noTip": "noWords"
+          },
+          "III": {
+            "noTip": "noWords"
+          },
+          "IV": {
+            "noTip": "noWords"
+          },
+          "V": {
+            "noTip": "noWords"
+          },
+          "VI": {
+            "noTip": "noWords"
+          },
+          "VII": {
+            "noTip": "noWords"
+          },
+          "VIII": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "noTip": "noWords"
+          }
+        },
+        "X": {
+          "I": "form-x",
+          "II": "form-x",
+          "III": "form-x",
+          "IV": "form-x",
+          "V": "form-x",
+          "VI": "form-x",
+          "VII": "form-x",
+          "VIII": "form-x",
+          "IX": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
+      "tense": "mudari",
+      "lines": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII",
+        "IX",
+        "X"
+      ],
+      "cells": {
+        "I": {
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "II": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v-in-mudari",
+              "mahmuz": "form-ii-or-v-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v-in-mudari",
+              "mithal_ya": "form-ii-or-v-in-mudari",
+              "ajwaf_waw": "form-ii-or-v-in-mudari",
+              "ajwaf_ya": "form-ii-or-v-in-mudari",
+              "naqis_waw": "form-ii-or-v-in-mudari",
+              "naqis_ya": "form-ii-or-v-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v-in-mudari",
+              "mahmuz": "form-ii-or-v-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v-in-mudari",
+              "mithal_ya": "form-ii-or-v-in-mudari",
+              "ajwaf_waw": "form-ii-or-v-in-mudari",
+              "ajwaf_ya": "form-ii-or-v-in-mudari",
+              "naqis_waw": "form-ii-or-v-in-mudari",
+              "naqis_ya": "form-ii-or-v-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v-in-mudari",
+              "mahmuz": "form-ii-or-v-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v-in-mudari",
+              "mithal_ya": "form-ii-or-v-in-mudari",
+              "ajwaf_waw": "form-ii-or-v-in-mudari",
+              "ajwaf_ya": "form-ii-or-v-in-mudari",
+              "naqis_waw": "form-ii-or-v-in-mudari",
+              "naqis_ya": "form-ii-or-v-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v-in-mudari",
+              "mahmuz": "form-ii-or-v-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v-in-mudari",
+              "mithal_ya": "form-ii-or-v-in-mudari",
+              "ajwaf_waw": "form-ii-or-v-in-mudari",
+              "ajwaf_ya": "form-ii-or-v-in-mudari",
+              "naqis_waw": "form-ii-or-v-in-mudari",
+              "naqis_ya": "form-ii-or-v-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v-in-mudari",
+              "mahmuz": "form-ii-or-v-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v-in-mudari",
+              "mithal_ya": "form-ii-or-v-in-mudari",
+              "ajwaf_waw": "form-ii-or-v-in-mudari",
+              "ajwaf_ya": "form-ii-or-v-in-mudari",
+              "naqis_waw": "form-ii-or-v-in-mudari",
+              "naqis_ya": "form-ii-or-v-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v-in-mudari",
+              "mahmuz": "form-ii-or-v-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v-in-mudari",
+              "mithal_ya": "form-ii-or-v-in-mudari",
+              "ajwaf_waw": "form-ii-or-v-in-mudari",
+              "ajwaf_ya": "form-ii-or-v-in-mudari",
+              "naqis_waw": "form-ii-or-v-in-mudari",
+              "naqis_ya": "form-ii-or-v-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v-in-mudari",
+              "mahmuz": "form-ii-or-v-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v-in-mudari",
+              "mithal_ya": "form-ii-or-v-in-mudari",
+              "ajwaf_waw": "form-ii-or-v-in-mudari",
+              "ajwaf_ya": "form-ii-or-v-in-mudari",
+              "naqis_waw": "form-ii-or-v-in-mudari",
+              "naqis_ya": "form-ii-or-v-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v-in-mudari",
+              "mahmuz": "form-ii-or-v-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v-in-mudari",
+              "mithal_ya": "form-ii-or-v-in-mudari",
+              "ajwaf_waw": "form-ii-or-v-in-mudari",
+              "ajwaf_ya": "form-ii-or-v-in-mudari",
+              "naqis_waw": "form-ii-or-v-in-mudari",
+              "naqis_ya": "form-ii-or-v-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "III": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "IV": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-or-iv-in-mudari",
+              "mahmuz": "form-i-or-iv-in-mudari",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-or-iv-in-mudari",
+              "mithal_ya": "form-i-or-iv-in-mudari",
+              "ajwaf_waw": "form-i-or-iv-in-mudari",
+              "ajwaf_ya": "form-i-or-iv-in-mudari",
+              "naqis_waw": "form-i-or-iv-in-mudari",
+              "naqis_ya": "form-i-or-iv-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "V": {
+          "I": "form-ii-or-v-in-mudari",
+          "II": "form-ii-or-v-in-mudari",
+          "III": "form-ii-or-v-in-mudari",
+          "IV": "form-ii-or-v-in-mudari",
+          "VI": "form-ii-or-v-in-mudari",
+          "VII": "form-ii-or-v-in-mudari",
+          "VIII": "form-ii-or-v-in-mudari",
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": "form-ii-or-v-in-mudari"
+        },
+        "VI": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi-in-mudari",
+              "mahmuz": "form-iii-or-vi-in-mudari",
+              "mudaaf": "form-iii-or-vi-in-mudari",
+              "mithal_waw": "form-iii-or-vi-in-mudari",
+              "mithal_ya": "form-iii-or-vi-in-mudari",
+              "ajwaf_waw": "form-iii-or-vi-hollow-in-mudari",
+              "ajwaf_ya": "form-iii-or-vi-hollow-in-mudari",
+              "naqis_waw": "form-iii-or-vi-in-mudari",
+              "naqis_ya": "form-iii-or-vi-in-mudari",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "VII": {
+          "I": "form-vii-in-mudari",
+          "II": "form-vii-in-mudari",
+          "III": "form-vii-in-mudari",
+          "IV": "form-vii-in-mudari",
+          "V": "form-vii-in-mudari",
+          "VI": "form-vii-in-mudari",
+          "VIII": "form-vii-in-mudari",
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": "form-vii-in-mudari"
+        },
+        "VIII": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "IX": {
+          "I": {
+            "noTip": "noWords"
+          },
+          "II": {
+            "noTip": "noWords"
+          },
+          "III": {
+            "noTip": "noWords"
+          },
+          "IV": {
+            "noTip": "noWords"
+          },
+          "V": {
+            "noTip": "noWords"
+          },
+          "VI": {
+            "noTip": "noWords"
+          },
+          "VII": {
+            "noTip": "noWords"
+          },
+          "VIII": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "noTip": "noWords"
+          }
+        },
+        "X": {
+          "I": "form-x",
+          "II": "form-x",
+          "III": "form-x",
+          "IV": "form-x",
+          "V": "form-x",
+          "VI": "form-x",
+          "VII": "form-x",
+          "VIII": "form-x",
+          "IX": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    },
+    {
+      "tense": "amr",
+      "lines": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII",
+        "IX",
+        "X"
+      ],
+      "cells": {
+        "I": {
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-in-amr",
+              "mahmuz": "form-i-in-amr",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-in-amr",
+              "mithal_ya": "form-i-in-amr",
+              "ajwaf_waw": "form-i-in-amr",
+              "ajwaf_ya": "form-i-in-amr",
+              "naqis_waw": "form-i-in-amr",
+              "naqis_ya": "form-i-in-amr",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-in-amr",
+              "mahmuz": "form-i-in-amr",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-in-amr",
+              "mithal_ya": "form-i-in-amr",
+              "ajwaf_waw": "form-i-in-amr",
+              "ajwaf_ya": "form-i-in-amr",
+              "naqis_waw": "form-i-in-amr",
+              "naqis_ya": "form-i-in-amr",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-in-amr",
+              "mahmuz": "form-i-in-amr",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-in-amr",
+              "mithal_ya": "form-i-in-amr",
+              "ajwaf_waw": "form-i-in-amr",
+              "ajwaf_ya": "form-i-in-amr",
+              "naqis_waw": "form-i-in-amr",
+              "naqis_ya": "form-i-in-amr",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-in-amr",
+              "mahmuz": "form-i-in-amr",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-in-amr",
+              "mithal_ya": "form-i-in-amr",
+              "ajwaf_waw": "form-i-in-amr",
+              "ajwaf_ya": "form-i-in-amr",
+              "naqis_waw": "form-i-in-amr",
+              "naqis_ya": "form-i-in-amr",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-in-amr",
+              "mahmuz": "form-i-in-amr",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-in-amr",
+              "mithal_ya": "form-i-in-amr",
+              "ajwaf_waw": "form-i-in-amr",
+              "ajwaf_ya": "form-i-in-amr",
+              "naqis_waw": "form-i-in-amr",
+              "naqis_ya": "form-i-in-amr",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-in-amr",
+              "mahmuz": "form-i-in-amr",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-in-amr",
+              "mithal_ya": "form-i-in-amr",
+              "ajwaf_waw": "form-i-in-amr",
+              "ajwaf_ya": "form-i-in-amr",
+              "naqis_waw": "form-i-in-amr",
+              "naqis_ya": "form-i-in-amr",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-in-amr",
+              "mahmuz": "form-i-in-amr",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-in-amr",
+              "mithal_ya": "form-i-in-amr",
+              "ajwaf_waw": "form-i-in-amr",
+              "ajwaf_ya": "form-i-in-amr",
+              "naqis_waw": "form-i-in-amr",
+              "naqis_ya": "form-i-in-amr",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-i-in-amr",
+              "mahmuz": "form-i-in-amr",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-i-in-amr",
+              "mithal_ya": "form-i-in-amr",
+              "ajwaf_waw": "form-i-in-amr",
+              "ajwaf_ya": "form-i-in-amr",
+              "naqis_waw": "form-i-in-amr",
+              "naqis_ya": "form-i-in-amr",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "II": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-ii-or-v",
+              "mahmuz": "form-ii-or-v",
+              "mudaaf": "form-doubled-shadda",
+              "mithal_waw": "form-ii-or-v",
+              "mithal_ya": "form-ii-or-v",
+              "ajwaf_waw": "form-ii-or-v",
+              "ajwaf_ya": "form-ii-or-v",
+              "naqis_waw": "form-ii-or-v",
+              "naqis_ya": "form-ii-or-v",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "III": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-iv-hamza-first",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "IV": {
+          "I": "form-iv-hamza-in-front",
+          "II": "form-iv-hamza-in-front",
+          "III": "form-iv-hamza-in-front",
+          "V": "form-iv-hamza-in-front",
+          "VI": "form-iv-hamza-in-front",
+          "VII": "form-iv-hamza-in-front",
+          "VIII": "form-iv-hamza-in-front",
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": "form-iv-hamza-in-front"
+        },
+        "V": {
+          "I": "form-ii-or-v",
+          "II": "form-ii-or-v",
+          "III": "form-ii-or-v",
+          "IV": "form-ii-or-v",
+          "VI": "form-ii-or-v",
+          "VII": "form-ii-or-v",
+          "VIII": "form-ii-or-v",
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": "form-ii-or-v"
+        },
+        "VI": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VIII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-iii-or-vi",
+              "mahmuz": "form-iii-or-vi",
+              "mudaaf": "form-iii-or-vi",
+              "mithal_waw": "form-iii-or-vi",
+              "mithal_ya": "form-iii-or-vi",
+              "ajwaf_waw": "form-iii-or-vi-hollow",
+              "ajwaf_ya": "form-iii-or-vi-hollow",
+              "naqis_waw": "form-iii-or-vi",
+              "naqis_ya": "form-iii-or-vi",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "VII": {
+          "I": "form-vii",
+          "II": "form-vii",
+          "III": "form-vii",
+          "IV": "form-vii",
+          "V": "form-vii",
+          "VI": "form-vii",
+          "VIII": "form-vii",
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": "form-vii"
+        },
+        "VIII": {
+          "I": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "II": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "III": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IV": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "V": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VI": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "VII": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          },
+          "IX": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "splitBy": "verbType",
+            "boxes": {
+              "salim": "form-viii",
+              "mahmuz": "form-viii",
+              "mudaaf": "form-viii",
+              "mithal_waw": "form-viii-assimilated",
+              "mithal_ya": "form-viii-assimilated",
+              "ajwaf_waw": "form-viii",
+              "ajwaf_ya": "form-viii",
+              "naqis_waw": "form-viii",
+              "naqis_ya": "form-viii",
+              "lafif_mafruq": {
+                "noTip": "noWords"
+              },
+              "lafif_maqrun": {
+                "noTip": "noWords"
+              }
+            }
+          }
+        },
+        "IX": {
+          "I": {
+            "noTip": "noWords"
+          },
+          "II": {
+            "noTip": "noWords"
+          },
+          "III": {
+            "noTip": "noWords"
+          },
+          "IV": {
+            "noTip": "noWords"
+          },
+          "V": {
+            "noTip": "noWords"
+          },
+          "VI": {
+            "noTip": "noWords"
+          },
+          "VII": {
+            "noTip": "noWords"
+          },
+          "VIII": {
+            "noTip": "noWords"
+          },
+          "X": {
+            "noTip": "noWords"
+          }
+        },
+        "X": {
+          "I": "form-x",
+          "II": "form-x",
+          "III": "form-x",
+          "IV": "form-x",
+          "V": "form-x",
+          "VI": "form-x",
+          "VII": "form-x",
+          "VIII": "form-x",
+          "IX": {
+            "noTip": "noWords"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2577 @@
+{
+  "id": "pronoun",
+  "grids": [
+    {
+      "tense": "madi",
+      "lines": [
+        "3ms",
+        "3md",
+        "3mp",
+        "3fs",
+        "3fd",
+        "3fp",
+        "2ms",
+        "2md+2fd",
+        "2mp",
+        "2fs",
+        "2fp",
+        "1s",
+        "1p"
+      ],
+      "cells": {
+        "3ms": {
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huwa",
+              "naqis": "doer-madi-huwa-defective"
+            }
+          }
+        },
+        "3md": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma",
+              "naqis": "doer-madi-huma-defective"
+            }
+          }
+        },
+        "3mp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hum",
+              "naqis": "doer-madi-hum"
+            }
+          }
+        },
+        "3fs": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hiya",
+              "naqis": "doer-madi-hiya"
+            }
+          }
+        },
+        "3fd": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-huma-feminine",
+              "naqis": "doer-madi-huma-feminine"
+            }
+          }
+        },
+        "3fp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-hunna",
+              "naqis": "doer-madi-hunna"
+            }
+          }
+        },
+        "2ms": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anta",
+              "naqis": "doer-madi-anta"
+            }
+          }
+        },
+        "2md+2fd": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          }
+        },
+        "2mp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antum",
+              "naqis": "doer-madi-antum"
+            }
+          }
+        },
+        "2fs": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-anti",
+              "naqis": "doer-madi-anti"
+            }
+          }
+        },
+        "2fp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-antunna",
+              "naqis": "doer-madi-antunna"
+            }
+          }
+        },
+        "1s": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-ana",
+              "naqis": "doer-madi-ana"
+            }
+          }
+        },
+        "1p": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "3fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "3fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-madi-nahnu",
+              "naqis": "doer-madi-nahnu"
+            }
+          }
+        }
+      },
+      "noSinglePick": {
+        "3ms": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-huwa",
+            "naqis": "doer-madi-huwa-defective"
+          }
+        },
+        "3md": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-huma",
+            "naqis": "doer-madi-huma-defective"
+          }
+        },
+        "3mp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-hum",
+            "naqis": "doer-madi-hum"
+          }
+        },
+        "3fs": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-hiya",
+            "naqis": "doer-madi-hiya"
+          }
+        },
+        "3fd": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-huma-feminine",
+            "naqis": "doer-madi-huma-feminine"
+          }
+        },
+        "3fp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-hunna",
+            "naqis": "doer-madi-hunna"
+          }
+        },
+        "2ms": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-anta",
+            "naqis": "doer-madi-anta"
+          }
+        },
+        "2md+2fd": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-antuma",
+            "naqis": "doer-madi-antuma"
+          }
+        },
+        "2mp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-antum",
+            "naqis": "doer-madi-antum"
+          }
+        },
+        "2fs": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-anti",
+            "naqis": "doer-madi-anti"
+          }
+        },
+        "2fp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-antunna",
+            "naqis": "doer-madi-antunna"
+          }
+        },
+        "1s": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-ana",
+            "naqis": "doer-madi-ana"
+          }
+        },
+        "1p": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-madi-nahnu",
+            "naqis": "doer-madi-nahnu"
+          }
+        }
+      }
+    },
+    {
+      "tense": "mudari",
+      "lines": [
+        "3ms",
+        "3md",
+        "3mp",
+        "3fs+2ms",
+        "3fd+2md+2fd",
+        "3fp",
+        "2mp",
+        "2fs",
+        "2fp",
+        "1s",
+        "1p"
+      ],
+      "cells": {
+        "3ms": {
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huwa",
+              "naqis": "doer-mudari-huwa-defective"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huwa",
+              "naqis": "doer-mudari-huwa-defective"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huwa",
+              "naqis": "doer-mudari-huwa-defective"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huwa",
+              "naqis": "doer-mudari-huwa-defective"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huwa",
+              "naqis": "doer-mudari-huwa-defective"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huwa",
+              "naqis": "doer-mudari-huwa-defective"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huwa",
+              "naqis": "doer-mudari-huwa-defective"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huwa",
+              "naqis": "doer-mudari-huwa-defective"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huwa",
+              "naqis": "doer-mudari-huwa-defective"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huwa",
+              "naqis": "doer-mudari-huwa-defective"
+            }
+          }
+        },
+        "3md": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huma",
+              "naqis": "doer-mudari-huma-defective"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huma",
+              "naqis": "doer-mudari-huma-defective"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huma",
+              "naqis": "doer-mudari-huma-defective"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huma",
+              "naqis": "doer-mudari-huma-defective"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huma",
+              "naqis": "doer-mudari-huma-defective"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huma",
+              "naqis": "doer-mudari-huma-defective"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huma",
+              "naqis": "doer-mudari-huma-defective"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huma",
+              "naqis": "doer-mudari-huma-defective"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huma",
+              "naqis": "doer-mudari-huma-defective"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-huma",
+              "naqis": "doer-mudari-huma-defective"
+            }
+          }
+        },
+        "3mp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hum",
+              "naqis": "doer-mudari-hum"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hum",
+              "naqis": "doer-mudari-hum"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hum",
+              "naqis": "doer-mudari-hum"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hum",
+              "naqis": "doer-mudari-hum"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hum",
+              "naqis": "doer-mudari-hum"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hum",
+              "naqis": "doer-mudari-hum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hum",
+              "naqis": "doer-mudari-hum"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hum",
+              "naqis": "doer-mudari-hum"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hum",
+              "naqis": "doer-mudari-hum"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hum",
+              "naqis": "doer-mudari-hum"
+            }
+          }
+        },
+        "3fs+2ms": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-hiya-anta",
+              "naqis": "doer-same-hiya-anta"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-hiya-anta",
+              "naqis": "doer-same-hiya-anta"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-hiya-anta",
+              "naqis": "doer-same-hiya-anta"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-hiya-anta",
+              "naqis": "doer-same-hiya-anta"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-hiya-anta",
+              "naqis": "doer-same-hiya-anta"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-hiya-anta",
+              "naqis": "doer-same-hiya-anta"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-hiya-anta",
+              "naqis": "doer-same-hiya-anta"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-hiya-anta",
+              "naqis": "doer-same-hiya-anta"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-hiya-anta",
+              "naqis": "doer-same-hiya-anta"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-hiya-anta",
+              "naqis": "doer-same-hiya-anta"
+            }
+          }
+        },
+        "3fd+2md+2fd": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-huma-antuma",
+              "naqis": "doer-same-huma-antuma"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-huma-antuma",
+              "naqis": "doer-same-huma-antuma"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-huma-antuma",
+              "naqis": "doer-same-huma-antuma"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-huma-antuma",
+              "naqis": "doer-same-huma-antuma"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-huma-antuma",
+              "naqis": "doer-same-huma-antuma"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-huma-antuma",
+              "naqis": "doer-same-huma-antuma"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-huma-antuma",
+              "naqis": "doer-same-huma-antuma"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-huma-antuma",
+              "naqis": "doer-same-huma-antuma"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-huma-antuma",
+              "naqis": "doer-same-huma-antuma"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-huma-antuma",
+              "naqis": "doer-same-huma-antuma"
+            }
+          }
+        },
+        "3fp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hunna",
+              "naqis": "doer-mudari-hunna-defective"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hunna",
+              "naqis": "doer-mudari-hunna-defective"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hunna",
+              "naqis": "doer-mudari-hunna-defective"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hunna",
+              "naqis": "doer-mudari-hunna-defective"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hunna",
+              "naqis": "doer-mudari-hunna-defective"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hunna",
+              "naqis": "doer-mudari-hunna-defective"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hunna",
+              "naqis": "doer-mudari-hunna-defective"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hunna",
+              "naqis": "doer-mudari-hunna-defective"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hunna",
+              "naqis": "doer-mudari-hunna-defective"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-hunna",
+              "naqis": "doer-mudari-hunna-defective"
+            }
+          }
+        },
+        "2mp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antum",
+              "naqis": "doer-mudari-antum"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antum",
+              "naqis": "doer-mudari-antum"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antum",
+              "naqis": "doer-mudari-antum"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antum",
+              "naqis": "doer-mudari-antum"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antum",
+              "naqis": "doer-mudari-antum"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antum",
+              "naqis": "doer-mudari-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antum",
+              "naqis": "doer-mudari-antum"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antum",
+              "naqis": "doer-mudari-antum"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antum",
+              "naqis": "doer-mudari-antum"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antum",
+              "naqis": "doer-mudari-antum"
+            }
+          }
+        },
+        "2fs": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-anti",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-anti",
+                  "naqis_ya": "doer-mudari-anti-defective-yai"
+                }
+              }
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-anti",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-anti",
+                  "naqis_ya": "doer-mudari-anti-defective-yai"
+                }
+              }
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-anti",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-anti",
+                  "naqis_ya": "doer-mudari-anti-defective-yai"
+                }
+              }
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-anti",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-anti",
+                  "naqis_ya": "doer-mudari-anti-defective-yai"
+                }
+              }
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-anti",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-anti",
+                  "naqis_ya": "doer-mudari-anti-defective-yai"
+                }
+              }
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-anti",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-anti",
+                  "naqis_ya": "doer-mudari-anti-defective-yai"
+                }
+              }
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-anti",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-anti",
+                  "naqis_ya": "doer-mudari-anti-defective-yai"
+                }
+              }
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-anti",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-anti",
+                  "naqis_ya": "doer-mudari-anti-defective-yai"
+                }
+              }
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-anti",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-anti",
+                  "naqis_ya": "doer-mudari-anti-defective-yai"
+                }
+              }
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-anti",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-anti",
+                  "naqis_ya": "doer-mudari-anti-defective-yai"
+                }
+              }
+            }
+          }
+        },
+        "2fp": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-antunna-defective",
+                  "naqis_ya": "doer-mudari-antunna-defective-yai"
+                }
+              }
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-antunna-defective",
+                  "naqis_ya": "doer-mudari-antunna-defective-yai"
+                }
+              }
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-antunna-defective",
+                  "naqis_ya": "doer-mudari-antunna-defective-yai"
+                }
+              }
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-antunna-defective",
+                  "naqis_ya": "doer-mudari-antunna-defective-yai"
+                }
+              }
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-antunna-defective",
+                  "naqis_ya": "doer-mudari-antunna-defective-yai"
+                }
+              }
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-antunna-defective",
+                  "naqis_ya": "doer-mudari-antunna-defective-yai"
+                }
+              }
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-antunna-defective",
+                  "naqis_ya": "doer-mudari-antunna-defective-yai"
+                }
+              }
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-antunna-defective",
+                  "naqis_ya": "doer-mudari-antunna-defective-yai"
+                }
+              }
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-antunna-defective",
+                  "naqis_ya": "doer-mudari-antunna-defective-yai"
+                }
+              }
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-antunna",
+              "naqis": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "naqis_waw": "doer-mudari-antunna-defective",
+                  "naqis_ya": "doer-mudari-antunna-defective-yai"
+                }
+              }
+            }
+          }
+        },
+        "1s": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "doer-mudari-ana",
+                  "mahmuz": "doer-mudari-ana-hamzated",
+                  "mudaaf": "doer-mudari-ana",
+                  "mithal_waw": "doer-mudari-ana",
+                  "mithal_ya": "doer-mudari-ana",
+                  "ajwaf_waw": "doer-mudari-ana",
+                  "ajwaf_ya": "doer-mudari-ana"
+                }
+              },
+              "naqis": "doer-mudari-ana"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "doer-mudari-ana",
+                  "mahmuz": "doer-mudari-ana-hamzated",
+                  "mudaaf": "doer-mudari-ana",
+                  "mithal_waw": "doer-mudari-ana",
+                  "mithal_ya": "doer-mudari-ana",
+                  "ajwaf_waw": "doer-mudari-ana",
+                  "ajwaf_ya": "doer-mudari-ana"
+                }
+              },
+              "naqis": "doer-mudari-ana"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "doer-mudari-ana",
+                  "mahmuz": "doer-mudari-ana-hamzated",
+                  "mudaaf": "doer-mudari-ana",
+                  "mithal_waw": "doer-mudari-ana",
+                  "mithal_ya": "doer-mudari-ana",
+                  "ajwaf_waw": "doer-mudari-ana",
+                  "ajwaf_ya": "doer-mudari-ana"
+                }
+              },
+              "naqis": "doer-mudari-ana"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "doer-mudari-ana",
+                  "mahmuz": "doer-mudari-ana-hamzated",
+                  "mudaaf": "doer-mudari-ana",
+                  "mithal_waw": "doer-mudari-ana",
+                  "mithal_ya": "doer-mudari-ana",
+                  "ajwaf_waw": "doer-mudari-ana",
+                  "ajwaf_ya": "doer-mudari-ana"
+                }
+              },
+              "naqis": "doer-mudari-ana"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "doer-mudari-ana",
+                  "mahmuz": "doer-mudari-ana-hamzated",
+                  "mudaaf": "doer-mudari-ana",
+                  "mithal_waw": "doer-mudari-ana",
+                  "mithal_ya": "doer-mudari-ana",
+                  "ajwaf_waw": "doer-mudari-ana",
+                  "ajwaf_ya": "doer-mudari-ana"
+                }
+              },
+              "naqis": "doer-mudari-ana"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "doer-mudari-ana",
+                  "mahmuz": "doer-mudari-ana-hamzated",
+                  "mudaaf": "doer-mudari-ana",
+                  "mithal_waw": "doer-mudari-ana",
+                  "mithal_ya": "doer-mudari-ana",
+                  "ajwaf_waw": "doer-mudari-ana",
+                  "ajwaf_ya": "doer-mudari-ana"
+                }
+              },
+              "naqis": "doer-mudari-ana"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "doer-mudari-ana",
+                  "mahmuz": "doer-mudari-ana-hamzated",
+                  "mudaaf": "doer-mudari-ana",
+                  "mithal_waw": "doer-mudari-ana",
+                  "mithal_ya": "doer-mudari-ana",
+                  "ajwaf_waw": "doer-mudari-ana",
+                  "ajwaf_ya": "doer-mudari-ana"
+                }
+              },
+              "naqis": "doer-mudari-ana"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "doer-mudari-ana",
+                  "mahmuz": "doer-mudari-ana-hamzated",
+                  "mudaaf": "doer-mudari-ana",
+                  "mithal_waw": "doer-mudari-ana",
+                  "mithal_ya": "doer-mudari-ana",
+                  "ajwaf_waw": "doer-mudari-ana",
+                  "ajwaf_ya": "doer-mudari-ana"
+                }
+              },
+              "naqis": "doer-mudari-ana"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "doer-mudari-ana",
+                  "mahmuz": "doer-mudari-ana-hamzated",
+                  "mudaaf": "doer-mudari-ana",
+                  "mithal_waw": "doer-mudari-ana",
+                  "mithal_ya": "doer-mudari-ana",
+                  "ajwaf_waw": "doer-mudari-ana",
+                  "ajwaf_ya": "doer-mudari-ana"
+                }
+              },
+              "naqis": "doer-mudari-ana"
+            }
+          },
+          "1p": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "doer-mudari-ana",
+                  "mahmuz": "doer-mudari-ana-hamzated",
+                  "mudaaf": "doer-mudari-ana",
+                  "mithal_waw": "doer-mudari-ana",
+                  "mithal_ya": "doer-mudari-ana",
+                  "ajwaf_waw": "doer-mudari-ana",
+                  "ajwaf_ya": "doer-mudari-ana"
+                }
+              },
+              "naqis": "doer-mudari-ana"
+            }
+          }
+        },
+        "1p": {
+          "3ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-nahnu",
+              "naqis": "doer-mudari-nahnu"
+            }
+          },
+          "3md": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-nahnu",
+              "naqis": "doer-mudari-nahnu"
+            }
+          },
+          "3mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-nahnu",
+              "naqis": "doer-mudari-nahnu"
+            }
+          },
+          "3fs+2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-nahnu",
+              "naqis": "doer-mudari-nahnu"
+            }
+          },
+          "3fd+2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-nahnu",
+              "naqis": "doer-mudari-nahnu"
+            }
+          },
+          "3fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-nahnu",
+              "naqis": "doer-mudari-nahnu"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-nahnu",
+              "naqis": "doer-mudari-nahnu"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-nahnu",
+              "naqis": "doer-mudari-nahnu"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-nahnu",
+              "naqis": "doer-mudari-nahnu"
+            }
+          },
+          "1s": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-mudari-nahnu",
+              "naqis": "doer-mudari-nahnu"
+            }
+          }
+        }
+      },
+      "noSinglePick": {
+        "3ms": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-huwa",
+            "naqis": "doer-mudari-huwa-defective"
+          }
+        },
+        "3md": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-huma",
+            "naqis": "doer-mudari-huma-defective"
+          }
+        },
+        "3mp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-hum",
+            "naqis": "doer-mudari-hum"
+          }
+        },
+        "3fs+2ms": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-hiya-or-anta",
+            "naqis": "doer-mudari-hiya-or-anta-defective"
+          }
+        },
+        "3fd+2md+2fd": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-huma-feminine-or-antuma",
+            "naqis": "doer-mudari-huma-feminine-or-antuma-defective"
+          }
+        },
+        "3fp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-hunna",
+            "naqis": "doer-mudari-hunna-defective"
+          }
+        },
+        "2mp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-antum",
+            "naqis": "doer-mudari-antum"
+          }
+        },
+        "2fs": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-anti",
+            "naqis": {
+              "splitBy": "verbType",
+              "boxes": {
+                "naqis_waw": "doer-mudari-anti",
+                "naqis_ya": "doer-mudari-anti-defective-yai"
+              }
+            }
+          }
+        },
+        "2fp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-antunna",
+            "naqis": {
+              "splitBy": "verbType",
+              "boxes": {
+                "naqis_waw": "doer-mudari-antunna-defective",
+                "naqis_ya": "doer-mudari-antunna-defective-yai"
+              }
+            }
+          }
+        },
+        "1s": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": {
+              "splitBy": "verbType",
+              "boxes": {
+                "salim": "doer-mudari-ana",
+                "mahmuz": "doer-mudari-ana-hamzated",
+                "mudaaf": "doer-mudari-ana",
+                "mithal_waw": "doer-mudari-ana",
+                "mithal_ya": "doer-mudari-ana",
+                "ajwaf_waw": "doer-mudari-ana",
+                "ajwaf_ya": "doer-mudari-ana"
+              }
+            },
+            "naqis": "doer-mudari-ana"
+          }
+        },
+        "1p": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-mudari-nahnu",
+            "naqis": "doer-mudari-nahnu"
+          }
+        }
+      }
+    },
+    {
+      "tense": "amr",
+      "lines": [
+        "2ms",
+        "2md+2fd",
+        "2mp",
+        "2fs",
+        "2fp"
+      ],
+      "cells": {
+        "2ms": {
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-anta",
+              "naqis": "doer-amr-anta"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-anta",
+              "naqis": "doer-amr-anta"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-anta",
+              "naqis": "doer-amr-anta"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-anta",
+              "naqis": "doer-amr-anta"
+            }
+          }
+        },
+        "2md+2fd": {
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-same-antuma",
+              "naqis": "doer-same-antuma"
+            }
+          }
+        },
+        "2mp": {
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-antum",
+              "naqis": "doer-amr-antum"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-antum",
+              "naqis": "doer-amr-antum"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-antum",
+              "naqis": "doer-amr-antum"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-antum",
+              "naqis": "doer-amr-antum"
+            }
+          }
+        },
+        "2fs": {
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-anti",
+              "naqis": "doer-amr-anti"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-anti",
+              "naqis": "doer-amr-anti"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-anti",
+              "naqis": "doer-amr-anti"
+            }
+          },
+          "2fp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-anti",
+              "naqis": "doer-amr-anti"
+            }
+          }
+        },
+        "2fp": {
+          "2ms": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-antunna",
+              "naqis": "doer-amr-antunna-defective"
+            }
+          },
+          "2md+2fd": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-antunna",
+              "naqis": "doer-amr-antunna-defective"
+            }
+          },
+          "2mp": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-antunna",
+              "naqis": "doer-amr-antunna-defective"
+            }
+          },
+          "2fs": {
+            "splitBy": "naqis",
+            "boxes": {
+              "ordinary": "doer-amr-antunna",
+              "naqis": "doer-amr-antunna-defective"
+            }
+          }
+        }
+      },
+      "noSinglePick": {
+        "2ms": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-amr-anta",
+            "naqis": "doer-amr-anta"
+          }
+        },
+        "2md+2fd": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-amr-antuma",
+            "naqis": "doer-amr-antuma-defective"
+          }
+        },
+        "2mp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-amr-antum",
+            "naqis": "doer-amr-antum"
+          }
+        },
+        "2fs": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-amr-anti",
+            "naqis": "doer-amr-anti"
+          }
+        },
+        "2fp": {
+          "splitBy": "naqis",
+          "boxes": {
+            "ordinary": "doer-amr-antunna",
+            "naqis": "doer-amr-antunna-defective"
+          }
+        }
+      }
+    }
+  ]
+}

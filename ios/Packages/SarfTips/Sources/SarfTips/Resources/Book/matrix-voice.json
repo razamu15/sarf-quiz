@@ -1,0 +1,2227 @@
+{
+  "id": "voice",
+  "grids": [
+    {
+      "tense": "madi",
+      "lines": [
+        "malum",
+        "majhul"
+      ],
+      "cells": {
+        "malum": {
+          "majhul": {
+            "splitBy": "form",
+            "boxes": {
+              "I": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-doubled-damma",
+                      "3md": "voice-doubled-damma",
+                      "3mp": "voice-doubled-damma",
+                      "3fs": "voice-doubled-damma",
+                      "3fd": "voice-doubled-damma",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-hollow-first-vowel",
+                      "3md": "voice-hollow-first-vowel",
+                      "3mp": "voice-hollow-first-vowel",
+                      "3fs": "voice-hollow-first-vowel",
+                      "3fd": "voice-hollow-first-vowel",
+                      "3fp": {
+                        "noTip": "notWritten"
+                      },
+                      "2ms": {
+                        "noTip": "notWritten"
+                      },
+                      "2md": {
+                        "noTip": "notWritten"
+                      },
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": {
+                        "noTip": "notWritten"
+                      },
+                      "2fd": {
+                        "noTip": "notWritten"
+                      },
+                      "2fp": {
+                        "noTip": "notWritten"
+                      },
+                      "1s": {
+                        "noTip": "notWritten"
+                      },
+                      "1p": {
+                        "noTip": "notWritten"
+                      }
+                    }
+                  },
+                  "ajwaf_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-hollow-first-vowel",
+                      "3md": "voice-hollow-first-vowel",
+                      "3mp": "voice-hollow-first-vowel",
+                      "3fs": "voice-hollow-first-vowel",
+                      "3fd": "voice-hollow-first-vowel",
+                      "3fp": {
+                        "noTip": "notWritten"
+                      },
+                      "2ms": {
+                        "noTip": "notWritten"
+                      },
+                      "2md": {
+                        "noTip": "notWritten"
+                      },
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": {
+                        "noTip": "notWritten"
+                      },
+                      "2fd": {
+                        "noTip": "notWritten"
+                      },
+                      "2fp": {
+                        "noTip": "notWritten"
+                      },
+                      "1s": {
+                        "noTip": "notWritten"
+                      },
+                      "1p": {
+                        "noTip": "notWritten"
+                      }
+                    }
+                  },
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "II": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "III": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "IV": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "V": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VI": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VII": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VIII": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": {
+                        "noTip": "notWritten"
+                      },
+                      "3md": {
+                        "noTip": "notWritten"
+                      },
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": {
+                        "noTip": "notWritten"
+                      },
+                      "3fd": {
+                        "noTip": "notWritten"
+                      },
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "IX": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "noWords"
+                  },
+                  "mahmuz": {
+                    "noTip": "noWords"
+                  },
+                  "mudaaf": {
+                    "noTip": "noWords"
+                  },
+                  "mithal_waw": {
+                    "noTip": "noWords"
+                  },
+                  "mithal_ya": {
+                    "noTip": "noWords"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "noWords"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "noWords"
+                  },
+                  "naqis_waw": {
+                    "noTip": "noWords"
+                  },
+                  "naqis_ya": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "X": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "majhul": {
+          "malum": {
+            "splitBy": "form",
+            "boxes": {
+              "I": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-doubled-damma",
+                      "3md": "voice-doubled-damma",
+                      "3mp": "voice-doubled-damma",
+                      "3fs": "voice-doubled-damma",
+                      "3fd": "voice-doubled-damma",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-hollow-first-vowel",
+                      "3md": "voice-hollow-first-vowel",
+                      "3mp": "voice-hollow-first-vowel",
+                      "3fs": "voice-hollow-first-vowel",
+                      "3fd": "voice-hollow-first-vowel",
+                      "3fp": {
+                        "noTip": "notWritten"
+                      },
+                      "2ms": {
+                        "noTip": "notWritten"
+                      },
+                      "2md": {
+                        "noTip": "notWritten"
+                      },
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": {
+                        "noTip": "notWritten"
+                      },
+                      "2fd": {
+                        "noTip": "notWritten"
+                      },
+                      "2fp": {
+                        "noTip": "notWritten"
+                      },
+                      "1s": {
+                        "noTip": "notWritten"
+                      },
+                      "1p": {
+                        "noTip": "notWritten"
+                      }
+                    }
+                  },
+                  "ajwaf_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-hollow-first-vowel",
+                      "3md": "voice-hollow-first-vowel",
+                      "3mp": "voice-hollow-first-vowel",
+                      "3fs": "voice-hollow-first-vowel",
+                      "3fd": "voice-hollow-first-vowel",
+                      "3fp": {
+                        "noTip": "notWritten"
+                      },
+                      "2ms": {
+                        "noTip": "notWritten"
+                      },
+                      "2md": {
+                        "noTip": "notWritten"
+                      },
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": {
+                        "noTip": "notWritten"
+                      },
+                      "2fd": {
+                        "noTip": "notWritten"
+                      },
+                      "2fp": {
+                        "noTip": "notWritten"
+                      },
+                      "1s": {
+                        "noTip": "notWritten"
+                      },
+                      "1p": {
+                        "noTip": "notWritten"
+                      }
+                    }
+                  },
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "II": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "III": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "IV": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "V": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VI": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "noWords"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VII": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "noWords"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "noWords"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VIII": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": {
+                        "noTip": "notWritten"
+                      },
+                      "3md": {
+                        "noTip": "notWritten"
+                      },
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": {
+                        "noTip": "notWritten"
+                      },
+                      "3fd": {
+                        "noTip": "notWritten"
+                      },
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "IX": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "noWords"
+                  },
+                  "mahmuz": {
+                    "noTip": "noWords"
+                  },
+                  "mudaaf": {
+                    "noTip": "noWords"
+                  },
+                  "mithal_waw": {
+                    "noTip": "noWords"
+                  },
+                  "mithal_ya": {
+                    "noTip": "noWords"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "noWords"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "noWords"
+                  },
+                  "naqis_waw": {
+                    "noTip": "noWords"
+                  },
+                  "naqis_ya": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "X": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-damma-then-kasra",
+                  "mahmuz": "voice-damma-then-kasra",
+                  "mudaaf": "voice-damma-then-kasra",
+                  "mithal_waw": "voice-damma-then-kasra",
+                  "mithal_ya": "voice-damma-then-kasra",
+                  "ajwaf_waw": "voice-damma-then-kasra",
+                  "ajwaf_ya": "voice-damma-then-kasra",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-damma-then-kasra",
+                      "3md": "voice-damma-then-kasra",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-damma-then-kasra",
+                      "3fd": "voice-damma-then-kasra",
+                      "3fp": "voice-damma-then-kasra",
+                      "2ms": "voice-damma-then-kasra",
+                      "2md": "voice-damma-then-kasra",
+                      "2mp": "voice-damma-then-kasra",
+                      "2fs": "voice-damma-then-kasra",
+                      "2fd": "voice-damma-then-kasra",
+                      "2fp": "voice-damma-then-kasra",
+                      "1s": "voice-damma-then-kasra",
+                      "1p": "voice-damma-then-kasra"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "tense": "mudari",
+      "lines": [
+        "malum",
+        "majhul"
+      ],
+      "cells": {
+        "malum": {
+          "majhul": {
+            "splitBy": "form",
+            "boxes": {
+              "I": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "II": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-before-the-last-letter",
+                  "mahmuz": "voice-before-the-last-letter",
+                  "mudaaf": "voice-before-the-last-letter",
+                  "mithal_waw": "voice-before-the-last-letter",
+                  "mithal_ya": "voice-before-the-last-letter",
+                  "ajwaf_waw": "voice-before-the-last-letter",
+                  "ajwaf_ya": "voice-before-the-last-letter",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "III": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-before-the-last-letter",
+                  "mahmuz": "voice-before-the-last-letter",
+                  "mudaaf": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": {
+                        "noTip": "notWritten"
+                      },
+                      "3md": {
+                        "noTip": "notWritten"
+                      },
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": {
+                        "noTip": "notWritten"
+                      },
+                      "3fd": {
+                        "noTip": "notWritten"
+                      },
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": {
+                        "noTip": "notWritten"
+                      },
+                      "2md": {
+                        "noTip": "notWritten"
+                      },
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": {
+                        "noTip": "notWritten"
+                      },
+                      "2fd": {
+                        "noTip": "notWritten"
+                      },
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": {
+                        "noTip": "notWritten"
+                      },
+                      "1p": {
+                        "noTip": "notWritten"
+                      }
+                    }
+                  },
+                  "mithal_waw": "voice-before-the-last-letter",
+                  "mithal_ya": "voice-before-the-last-letter",
+                  "ajwaf_waw": "voice-before-the-last-letter",
+                  "ajwaf_ya": "voice-before-the-last-letter",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "IV": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-before-the-last-letter",
+                  "mahmuz": "voice-before-the-last-letter",
+                  "mudaaf": "voice-before-the-last-letter",
+                  "mithal_waw": "voice-before-the-last-letter",
+                  "mithal_ya": "voice-before-the-last-letter",
+                  "ajwaf_waw": "voice-before-the-last-letter",
+                  "ajwaf_ya": "voice-before-the-last-letter",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "V": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VI": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VII": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VIII": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "IX": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "noWords"
+                  },
+                  "mahmuz": {
+                    "noTip": "noWords"
+                  },
+                  "mudaaf": {
+                    "noTip": "noWords"
+                  },
+                  "mithal_waw": {
+                    "noTip": "noWords"
+                  },
+                  "mithal_ya": {
+                    "noTip": "noWords"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "noWords"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "noWords"
+                  },
+                  "naqis_waw": {
+                    "noTip": "noWords"
+                  },
+                  "naqis_ya": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "X": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "majhul": {
+          "malum": {
+            "splitBy": "form",
+            "boxes": {
+              "I": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "II": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-before-the-last-letter",
+                  "mahmuz": "voice-before-the-last-letter",
+                  "mudaaf": "voice-before-the-last-letter",
+                  "mithal_waw": "voice-before-the-last-letter",
+                  "mithal_ya": "voice-before-the-last-letter",
+                  "ajwaf_waw": "voice-before-the-last-letter",
+                  "ajwaf_ya": "voice-before-the-last-letter",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "III": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-before-the-last-letter",
+                  "mahmuz": "voice-before-the-last-letter",
+                  "mudaaf": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": {
+                        "noTip": "notWritten"
+                      },
+                      "3md": {
+                        "noTip": "notWritten"
+                      },
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": {
+                        "noTip": "notWritten"
+                      },
+                      "3fd": {
+                        "noTip": "notWritten"
+                      },
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": {
+                        "noTip": "notWritten"
+                      },
+                      "2md": {
+                        "noTip": "notWritten"
+                      },
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": {
+                        "noTip": "notWritten"
+                      },
+                      "2fd": {
+                        "noTip": "notWritten"
+                      },
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": {
+                        "noTip": "notWritten"
+                      },
+                      "1p": {
+                        "noTip": "notWritten"
+                      }
+                    }
+                  },
+                  "mithal_waw": "voice-before-the-last-letter",
+                  "mithal_ya": "voice-before-the-last-letter",
+                  "ajwaf_waw": "voice-before-the-last-letter",
+                  "ajwaf_ya": "voice-before-the-last-letter",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "IV": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-before-the-last-letter",
+                  "mahmuz": "voice-before-the-last-letter",
+                  "mudaaf": "voice-before-the-last-letter",
+                  "mithal_waw": "voice-before-the-last-letter",
+                  "mithal_ya": "voice-before-the-last-letter",
+                  "ajwaf_waw": "voice-before-the-last-letter",
+                  "ajwaf_ya": "voice-before-the-last-letter",
+                  "naqis_waw": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "naqis_ya": {
+                    "splitBy": "pronoun",
+                    "boxes": {
+                      "3ms": "voice-before-the-last-letter",
+                      "3md": "voice-before-the-last-letter",
+                      "3mp": {
+                        "noTip": "notWritten"
+                      },
+                      "3fs": "voice-before-the-last-letter",
+                      "3fd": "voice-before-the-last-letter",
+                      "3fp": "voice-before-the-last-letter",
+                      "2ms": "voice-before-the-last-letter",
+                      "2md": "voice-before-the-last-letter",
+                      "2mp": {
+                        "noTip": "notWritten"
+                      },
+                      "2fs": "voice-before-the-last-letter",
+                      "2fd": "voice-before-the-last-letter",
+                      "2fp": "voice-before-the-last-letter",
+                      "1s": "voice-before-the-last-letter",
+                      "1p": "voice-before-the-last-letter"
+                    }
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "V": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VI": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VII": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "VIII": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "IX": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": {
+                    "noTip": "noWords"
+                  },
+                  "mahmuz": {
+                    "noTip": "noWords"
+                  },
+                  "mudaaf": {
+                    "noTip": "noWords"
+                  },
+                  "mithal_waw": {
+                    "noTip": "noWords"
+                  },
+                  "mithal_ya": {
+                    "noTip": "noWords"
+                  },
+                  "ajwaf_waw": {
+                    "noTip": "noWords"
+                  },
+                  "ajwaf_ya": {
+                    "noTip": "noWords"
+                  },
+                  "naqis_waw": {
+                    "noTip": "noWords"
+                  },
+                  "naqis_ya": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              },
+              "X": {
+                "splitBy": "verbType",
+                "boxes": {
+                  "salim": "voice-prefix-damma",
+                  "mahmuz": "voice-prefix-damma",
+                  "mudaaf": "voice-prefix-damma",
+                  "mithal_waw": "voice-prefix-damma",
+                  "mithal_ya": "voice-prefix-damma",
+                  "ajwaf_waw": "voice-prefix-damma",
+                  "ajwaf_ya": "voice-prefix-damma",
+                  "naqis_waw": "voice-prefix-damma",
+                  "naqis_ya": "voice-prefix-damma",
+                  "lafif_mafruq": {
+                    "noTip": "noWords"
+                  },
+                  "lafif_maqrun": {
+                    "noTip": "noWords"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
