@@ -9,8 +9,8 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ## 2026-12-11 — user testing, round 3: the welcome screen and the answer card
 
-On branch `u/ut3` (two units, `u/ut3-welcome` and `u/ut3-sheet`, merged). Not in main. Review page:
-`.lavish/user-testing-3/`.
+Built on branch `u/ut3` (two units, `u/ut3-welcome` and `u/ut3-sheet`) and merged into main the same day. The last
+change, a line for each pronoun, was merged without a test run, at his word. Review page: `.lavish/user-testing-3/`.
 
 - **Welcome:** one Start button, pinned to the foot, lands on Home. New headings. Step 3 draws the Why? card's two
   columns.
@@ -30,6 +30,12 @@ On branch `u/ut3` (two units, `u/ut3-welcome` and `u/ut3-sheet`, merged). Not in
   ledger D138 and D139. Options page:
   `.lavish/user-testing-3/card-options.html`.
 - Cards: `docs/max/cards/ut3-welcome.md`, `docs/max/cards/ut3-sheet.md`.
+
+## 2026-12-09 — two items put on the later-versions list
+
+- Acting on the language audit, and a setting that turns the English labels on and off, are now in
+  `product-spec/reference/later-versions.md` under *Label language*. Nothing is built. The setting reopens D-11.
+- The four merged worktrees, their branches and the leftover Xcode build folders are removed.
 
 ## 2026-12-09 — the doer row is called Pronoun, with a lever for Subject
 

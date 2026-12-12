@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User testing, round 3</title><link rel="stylesheet" href="page.css"></head><body>
+<h1>User testing, round 3: your second set of notes, applied</h1>
+<p class="lede">Your three notes are built on branch <code>u/ut3</code> (not merged into main, not pushed). The pictures marked “now” were taken after the changes, on the simulator.</p>
+
+<table class="t"><tr><th>Your note</th><th>What happened</th><th></th></tr>
+<tr><td>No sentence; make Voice and Pronoun chips, below the line of attributes</td><td>The open card shows a ✕ chip for each wrong row, under the attributes. The sentence is gone.</td><td><span class="tag built">done</span></td></tr>
+<tr><td>Remove “Form II takes no bāb”</td><td>Gone from every card.</td><td><span class="tag built">done</span></td></tr>
+<tr><td>Shorten the welcome line without losing its meaning</td><td><i>Compare side by side to see what’s wrong.</i> It now sits on one line.</td><td><span class="tag built">done</span> <span class="tag ask">check</span></td></tr>
+</table>
+
+<h2 id="n1"><span class="num">1</span>The wrong rows are chips, under the attributes <span class="tag built">done</span></h2>
+<blockquote>we dont need to say it in a sentence, make voice and pronoun chips and move them below the line of attributes.</blockquote>
+<p>Closed, the card still counts: <b>2 mistakes</b>. Open, each wrong row is a chip with a ✕, in the card’s row order, between the attributes and the tips. The ✕ is the same dark one each wrong row shows on the card, so the red stays on the verdict only.</p>
+<div class="shots"><figure class="shot before"><figcaption><b>At your last review</b> · open</figcaption><img src="shots/r2-card-tall.png" alt="<b>At your last review</b> · open" loading="lazy"></figure><figure class="shot"><figcaption><b>Now</b> · open, two rows wrong</figcaption><img src="shots/now-card-tall.png" alt="<b>Now</b> · open, two rows wrong" loading="lazy"></figure><figure class="shot"><figcaption><b>Now</b> · closed</figcaption><img src="shots/now-card-short.png" alt="<b>Now</b> · closed" loading="lazy"></figure></div>
+<p class="small muted">Two things follow from it. History’s question page now matches the card: the count under its verdict and the same chips under its attributes. And the chips have no heading over them; the count above and the ✕ on each say what they are.</p>
+
+<h2 id="n2"><span class="num">2</span>No “takes no bāb” line <span class="tag built">done</span></h2>
+<blockquote>also you need to remove the “form {2/3 etc} takes no baab”.</blockquote>
+<p>A mazīd word’s card says nothing about a bāb. A Form I word still names its bāb (<i>It follows نَصَرَ يَنْصُرُ, fatḥa / ḍamma.</i>), which you did not ask to change.</p>
+<div class="shots"><figure class="shot before"><figcaption><b>At your last review</b> · a Form II word</figcaption><img src="shots/r2-card-form-ii.png" alt="<b>At your last review</b> · a Form II word" loading="lazy"></figure><figure class="shot"><figcaption><b>Now</b> · a Form II word</figcaption><img src="shots/card-form-ii.png" alt="<b>Now</b> · a Form II word" loading="lazy"></figure><figure class="shot"><figcaption><b>Now</b> · a Form I word keeps its bāb</figcaption><img src="shots/card-form-i.png" alt="<b>Now</b> · a Form I word keeps its bāb" loading="lazy"></figure></div>
+<p class="small muted">An answer saved before this change keeps the line when you open it in History, because the sentence was saved with it. New answers do not have it. The web prototype still says the line; the test that compares the two records that as a known difference.</p>
+
+<h2 id="n3"><span class="num">3</span>The welcome’s step 3 line <span class="tag built">done</span> <span class="tag ask">check</span></h2>
+<blockquote>shorten this a little bit without losing its meaning while still keeping it easy to read</blockquote>
+<div class="shots"><figure class="shot before"><figcaption><b>At your last review</b> · two lines</figcaption><img src="shots/r2-welcome.png" alt="<b>At your last review</b> · two lines" loading="lazy"></figure><figure class="shot"><figcaption><b>Now</b> · one line</figcaption><img src="shots/now-welcome.png" alt="<b>Now</b> · one line" loading="lazy"></figure></div>
+<form class="ask" data-lavish-question="welcome-line" onsubmit="event.preventDefault();const f=event.currentTarget;const d=new FormData(f);const c=d.get('welcome-line');const n=(d.get('note')||'').trim();window.lavish.queuePrompt('The line under “Learn from every mistake” → '+c+(n?'. Note: '+n:''),{tag:'choice',text:'The line under “Learn from every mistake”: '+c,element:f,queueKey:'welcome-line',data:{question:'welcome-line',answer:c,note:n}});f.querySelector('.state').textContent='Queued: '+c;"><h4>The line under “Learn from every mistake”</h4><label><input type="radio" name="welcome-line" value="Compare side by side to see what’s wrong." checked> Compare side by side to see what’s wrong.<span class=rec>built / recommended</span> <span class=muted>— as built: fits one line on this phone</span></label><label><input type="radio" name="welcome-line" value="See side by side exactly what’s wrong."> See side by side exactly what’s wrong. <span class=muted>— keeps “exactly”, drops “compare”</span></label><label><input type="radio" name="welcome-line" value="Compare words side by side to see what’s wrong."> Compare words side by side to see what’s wrong. <span class=muted>— keeps “words”; wraps to two lines</span></label><textarea name="note" placeholder="Or your own words"></textarea><button type="submit">Queue this answer</button><span class="state" role="status"></span></form>
+
+<h2 id="n4"><span class="num">4</span>Still open from last time <span class="tag ask">check</span></h2>
+<div class="shots"><figure class="shot"><figcaption><b>Now</b> · a derived noun, right</figcaption><img src="shots/card-right.png" alt="<b>Now</b> · a derived noun, right" loading="lazy"></figure></div>
+<form class="ask" data-lavish-question="kind-label" onsubmit="event.preventDefault();const f=event.currentTarget;const d=new FormData(f);const c=d.get('kind-label');const n=(d.get('note')||'').trim();window.lavish.queuePrompt('A derived noun’s kind (the “doer noun” cell above) has no label → '+c+(n?'. Note: '+n:''),{tag:'choice',text:'A derived noun’s kind (the “doer noun” cell above) has no label: '+c,element:f,queueKey:'kind-label',data:{question:'kind-label',answer:c,note:n}});f.querySelector('.state').textContent='Queued: '+c;"><h4>A derived noun’s kind (the “doer noun” cell above) has no label</h4><label><input type="radio" name="kind-label" value="Leave it unlabelled" checked> Leave it unlabelled<span class=rec>built / recommended</span> <span class=muted>— as built: no screen names this fact today</span></label><label><input type="radio" name="kind-label" value="Label it Kind"> Label it Kind</label><label><input type="radio" name="kind-label" value="Label it Derivative"> Label it Derivative <span class=muted>— the quiz type is Pick the derivative</span></label><textarea name="note" placeholder="Or another word"></textarea><button type="submit">Queue this answer</button><span class="state" role="status"></span></form>
+
+<h2><span class="num">·</span>Where it stands</h2>
+<table class="t"><tr><th>Check</th><th>Result</th></tr>
+<tr><td>App tests</td><td>1,419 passed</td></tr>
+<tr><td>SarfQuiz package tests</td><td>1,024 passed, 1 known issue</td></tr>
+<tr><td>SarfCore, web prototype</td><td>not touched, not run</td></tr>
+<tr><td>On the simulator, by hand</td><td>the welcome at first launch; a Mazīd drill answered wrong on one row and on two; the closed card; the tab tapped and the open card</td></tr>
+<tr><td>Not checked</td><td>History’s question page by eye; the bounce and the fade by eye on a phone; VoiceOver by ear; Night for the welcome and the walkthrough</td></tr>
+<tr><td>Written down</td><td>spec D-93, D-96, D-97; ledger D136, D137; the work log; both cards</td></tr></table>
+<p class="small muted">Branch <code>u/ut3</code>, worktree <code>.claude/worktrees/u-ut3</code>. Nothing is in main and nothing is pushed.</p>
+</body></html>

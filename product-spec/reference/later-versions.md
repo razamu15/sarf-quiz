@@ -12,6 +12,7 @@
 | Subscription · paywall | `monetization` | v1 has no Pro tier at all (D-01). |
 | Mahmūz · lafīf verbs | `mahmuzVerbs` · `lafifVerbs` | Roots are authored; the **engines** are not. |
 | iCloud sync · iPad | — | Sync has nothing to sync for until there are screens to read it. |
+| One label shape per concept · a setting that hides the English labels | — | The audit is written, nothing is built; its twelve questions come first. |
 
 ---
 
@@ -68,6 +69,13 @@ Both need **content authoring, which is yours** — it was the real schedule, an
 Mahmūz is a **hamza-seat** problem (أخذ، سأل، قرأ، أمر). Lafīf **composes the mithāl and nāqiṣ rule sets** (وقي، طوي) and lands last by design, because it validates that those rules compose rather than special-case.
 Freezing the golden corpus over five engines and regenerating it when these land is a **reviewed diff** — the mechanism exists (Q1, still open — `docs/TECHNICAL_PLAN.md`, *Open decisions*).
 
+## Label language
+
+*Added 2026-12-09. Not started: an audit is written, nothing is built, and neither item has a flag yet.*
+
+- **Act on the language audit.** [`docs/max/LANGUAGE_AUDIT.md`](../../docs/max/LANGUAGE_AUDIT.md) lists where the app shows English, transliteration and Arabic, as the code stood on 2026-12-07. 65 of 94 concepts read differently from one screen to another; tense alone is written five ways ("māḍī مَاضٍ", "māḍī", "past مَاضٍ", "past (māḍī)", "past"). The work is to give each concept one display shape and read it from the glossary. ❓ The audit ends with **twelve questions that need your answers first**, such as whether a tense's name is "māḍī" or "past".
+- **A setting that turns the English labels on and off.** ❓ Shape not decided. One control like it exists today, the Full table's label language (Both, English, Arabic), and it changes only the person labels on that table. This waits on the item above: a label can be hidden only once every screen reads it from one place. About 400 interface strings and several grammar terms have no Arabic form to show instead (audit questions 7 to 10). **It reopens D-11**, which says there is no Arabic-only mode because some options are told apart only by their English.
+
 ## Smaller deferrals
 
 - **Segmented output** (prefix / stem / suffix) — for affix colouring in Tables and the quiz, and for AI Explain's Breakdown. **Documented, not built** (D-61); it must exist before the API freezes.
@@ -82,4 +90,4 @@ Freezing the golden corpus over five engines and regenerating it when these land
 
 ## Out of scope entirely
 
-Android / web release · social, leaderboards · teacher dashboards · user-added vocabulary · audio pronunciation · naḥw beyond the muḍāriʿ moods · an Arabic-only mode (D-11 — English labels are load-bearing — several options are distinguishable only by their English gloss).
+Android / web release · social, leaderboards · teacher dashboards · user-added vocabulary · audio pronunciation · naḥw beyond the muḍāriʿ moods · an Arabic-only mode (D-11 — English labels are load-bearing — several options are distinguishable only by their English gloss; the English labels setting under *Label language* above would reopen it).
