@@ -12,7 +12,7 @@ private func soundPlan(
     moods: Set<Mood> = [.raf], forms: Set<VerbForm> = [.i, .ii, .x], verbTypes: Set<VerbType> = [.salim]
 ) -> QuizPlan {
     QuizPlan(quizType: quizType, tenses: tenses, voices: voices, moods: moods, forms: forms,
-             verbTypes: verbTypes, length: .fixed(10))
+             verbTypes: verbTypes, derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 }
 
 @Suite("Walking a plan into a pool")

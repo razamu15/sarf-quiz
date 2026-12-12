@@ -148,7 +148,7 @@ struct FormTipsTests {
             quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul],
             moods: [.raf, .nasb, .jazm], forms: Set(VerbForm.allCases),
             verbTypes: [.salim, .mahmuz, .mudaaf, .mithalWaw, .mithalYa, .ajwafWaw, .ajwafYa, .naqisWaw, .naqisYa],
-            length: .fixed(10))
+            derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
         let live: [ParseAxisRule]? = switch Relevance(of: pool, droppedForSession: []) {
         case .parseCard(let live, _): live

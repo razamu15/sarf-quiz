@@ -7,14 +7,12 @@ import SwiftUI
 /// under them. Every group in Practice's open cards is one, so their spacing is the
 /// same.
 ///
-///     Tense
-///     Select the tenses you want to practice.
-///     māḍī مَاضٍ   muḍāriʿ مُضَارِع   amr أَمْر
-///     Tick muḍāriʿ to choose iʿrāb.
+///     Voice
+///     Select which voices you want.
+///     maʿrūf مَعْرُوف   majhūl مَجْهُول
 ///
-///     ChipGroup("Tense", sentence: "Select the tenses you want to practice.",
-///               hint: "Tick muḍāriʿ to choose iʿrāb.") {
-///         Chip(ChipLabel(english: "māḍī", arabic: "مَاضٍ"), isSelected: true) { … }
+///     ChipGroup("Voice", sentence: "Select which voices you want.", hint: nil) {
+///         Chip(ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف"), isSelected: true) { … }
 ///     }
 ///
 /// Used by: ChartScope, for its three axes; Practice's verb-type and form sections;
@@ -23,15 +21,23 @@ import SwiftUI
 public struct ChipGroup<Chips: View>: View {
     private let label: String
     private let sentence: String?
+    private let sentenceKeptRoomFor: String?
     private let hint: String?
     private let chips: Chips
 
+    // FUTURE FIX, ChipGroup hint: no group passes a hint now that an axis's reason takes
+    // the sentence's place. Dropping the parameter touches Tables' Compare editor.
     /// - Parameters:
     ///   - sentence: what to do with the chips, under the label; nil draws none.
+    ///   - keepingRoomFor: another sentence the group swaps this one for; the group is
+    ///     as tall as the taller of the two, so a swap moves nothing under it. nil keeps
+    ///     room for none.
     ///   - hint: a line under the chips; nil draws none.
-    public init(_ label: String, sentence: String?, hint: String?, @ViewBuilder chips: () -> Chips) {
+    public init(_ label: String, sentence: String?, keepingRoomFor otherSentence: String? = nil, hint: String?,
+                @ViewBuilder chips: () -> Chips) {
         self.label = label
         self.sentence = sentence
+        self.sentenceKeptRoomFor = otherSentence
         self.hint = hint
         self.chips = chips()
     }
@@ -46,10 +52,15 @@ public struct ChipGroup<Chips: View>: View {
                     .foregroundStyle(Midad.ink)
                     .accessibilityAddTraits(.isHeader)
                 if let sentence {
-                    Text(sentence)
-                        .typeStyle(.body)
-                        .foregroundStyle(Midad.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
+                    // The other sentence is laid out unseen, so the taller of the two sets the height.
+                    ZStack(alignment: .topLeading) {
+                        sentenceText(sentence)
+                        if let sentenceKeptRoomFor {
+                            sentenceText(sentenceKeptRoomFor)
+                                .hidden()
+                                .accessibilityHidden(true)
+                        }
+                    }
                 }
             }
             FlowLayout { chips }
@@ -57,6 +68,14 @@ public struct ChipGroup<Chips: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
+    }
+
+    private func sentenceText(_ text: String) -> some View {
+        Text(text)
+            .typeStyle(.body)
+            .foregroundStyle(Midad.inkMuted)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

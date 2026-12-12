@@ -35,9 +35,8 @@ extension QuestionRule {
     ///
     /// Used by: relevance (the kinds of the session's quiz type).
     public static let all: [QuestionRule] = [
-        QuestionRule(
-            category: .derivedPick,
-            liveRule: .whileDerivedNounsVary(.derivedNounTypes, reason: "nothing to choose between")),
+        // Which of four words is the ism fāʿil is a question with one kind ticked too.
+        QuestionRule(category: .derivedPick, liveRule: .always),
         QuestionRule(
             category: .derivedKind,
             liveRule: .whileDerivedNounsVary(.derivedNounTypes, reason: "only one kind of derivative in scope")),

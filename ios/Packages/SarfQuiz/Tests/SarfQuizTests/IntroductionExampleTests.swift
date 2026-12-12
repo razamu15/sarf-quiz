@@ -56,7 +56,7 @@ struct IntroductionExampleTests {
     private func card() throws -> Question {
         let plan = QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
-            forms: [.i], verbTypes: [.salim], length: .fixed(10))
+            forms: [.i], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let pool = WordPool(plan: plan, lexicon: lexicon, conjugation: conjugation)
         let live: [ParseAxisRule]? = switch Relevance(of: pool, droppedForSession: []) {
         case .parseCard(let live, _): live

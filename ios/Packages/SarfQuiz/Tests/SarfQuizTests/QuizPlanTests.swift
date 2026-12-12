@@ -12,10 +12,10 @@ import Testing
 func plan(
     quizType: QuizType = .identify, tenses: Set<Tense> = [], voices: Set<Voice> = [],
     moods: Set<Mood> = [], forms: Set<VerbForm> = [], verbTypes: Set<VerbType> = [],
-    length: QuizPlan.Length = .fixed(10)
+    derivedNounTypes: Set<DerivedNounType> = Set(DerivedNounType.allCases), length: QuizPlan.Length = .fixed(10)
 ) -> QuizPlan {
     QuizPlan(quizType: quizType, tenses: tenses, voices: voices, moods: moods,
-             forms: forms, verbTypes: verbTypes, length: length)
+             forms: forms, verbTypes: verbTypes, derivedNounTypes: derivedNounTypes, length: length)
 }
 
 private func shape(_ tense: Tense, _ voice: Voice, _ mood: Mood?) -> ChartShape {
@@ -113,9 +113,9 @@ struct PlanStorageTests {
     @Test func aPlanIsSavedLikeThis() throws {
         let saved = plan(
             quizType: .produce, tenses: [.mudari, .madi], voices: [.malum], moods: [.raf],
-            forms: [.x, .i], verbTypes: [.mudaaf, .salim], length: .fixed(20))
+            forms: [.x, .i], verbTypes: [.mudaaf, .salim], derivedNounTypes: [.masdar, .ismFail], length: .fixed(20))
         #expect(try json(saved) ==
-            #"{"forms":["I","X"],"length":20,"moods":["raf"],"quizType":"produce","tenses":["madi","mudari"],"verbTypes":["salim","mudaaf"],"voices":["malum"]}"#)
+            #"{"derivedNounTypes":["ismFail","masdar"],"forms":["I","X"],"length":20,"moods":["raf"],"quizType":"produce","tenses":["madi","mudari"],"verbTypes":["salim","mudaaf"],"voices":["malum"]}"#)
     }
 
     /// A set has no order of its own; the saved list does, so the same plan is
@@ -129,9 +129,15 @@ struct PlanStorageTests {
         #expect(text.contains("\"verbTypes\":[\(types)]"))
     }
 
+    /// The kinds of derived noun are saved in the order of the cases too.
+    @Test func derivedNounTypesAreSavedInCaseOrder() throws {
+        let text = try json(plan(derivedNounTypes: [.masdar, .ismMaful, .ismFail]))
+        #expect(text.contains(#""derivedNounTypes":["ismFail","ismMaful","masdar"]"#))
+    }
+
     @Test func emptyAxesAreSavedEmpty() throws {
-        let text = try json(plan())
-        #expect(text == #"{"forms":[],"length":10,"moods":[],"quizType":"identify","tenses":[],"verbTypes":[],"voices":[]}"#)
+        let text = try json(plan(derivedNounTypes: []))
+        #expect(text == #"{"derivedNounTypes":[],"forms":[],"length":10,"moods":[],"quizType":"identify","tenses":[],"verbTypes":[],"voices":[]}"#)
     }
 
     @Test func aLengthIsANumberOrTheWordEndless() throws {

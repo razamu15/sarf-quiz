@@ -1,4 +1,4 @@
-// Practice's own words: the title and the line under it, the cards' titles and lines, the answers' words and the forms' runs, the group labels and their sentences, the lines that bring a row back, the count, and the lines for a setup or a start that draws nothing.
+// Practice's own words: the title and the line under it, the cards' titles and lines, the answers' words and the forms' runs, the group labels and their sentences, the lines that bring a row back, the derived noun card's words, and the lines for a setup or a start that draws nothing.
 //
 // The expected sentences are the spec's (product-spec/screens/03-practice.md) and the design's mock.
 
@@ -20,22 +20,42 @@ struct PracticeWordingTests {
         #expect(PracticeWording.startLabel == "Start")
     }
 
-    /// The three cards' titles, as the design words them.
+    private static func draft(_ quizType: QuizType) -> PlanDraft {
+        var draft = PlanDraft.firstOpen(length: .fixed(10))
+        draft.quizType = quizType
+        return draft
+    }
+
+    /// The three cards' titles, as the design words them; the third is about derived nouns for a derived noun quiz.
     @Test func eachCardHasItsTitle() {
-        #expect(PracticeCard.allCases.map(PracticeWording.title(of:))
+        let identify = Self.draft(.identify)
+        #expect(PracticeCard.allCases.map { PracticeWording.title(of: $0, for: identify) }
             == ["What kind of question", "Which verbs", "Which charts"])
+        let derived = Self.draft(.derived)
+        #expect(PracticeCard.allCases.map { PracticeWording.title(of: $0, for: derived) }
+            == ["What kind of question", "Which verbs", "Which derived nouns"])
     }
 
     /// Each card's line says what to do on it, and no two open with the same word.
-    @Test func eachCardsLineSaysWhatToDoAndOpensDifferently() {
-        let lines = PracticeCard.allCases.map(PracticeWording.line(of:))
+    @Test(arguments: QuizType.allCases)
+    func eachCardsLineSaysWhatToDoAndOpensDifferently(_ quizType: QuizType) {
+        let draft = Self.draft(quizType)
+        let lines = PracticeCard.allCases.map { PracticeWording.line(of: $0, for: draft) }
         #expect(lines == [
             "Pick how each word is asked.",
             "Tick one or more verb types and forms.",
-            "Choose which tenses, voices and iʿrāb to include.",
+            quizType == .derived ? "Choose which derived nouns to include."
+                                 : "Choose which tenses, voices and iʿrāb to include.",
         ])
         let openings = lines.compactMap { $0.split(separator: " ").first }
         #expect(Set(openings).count == lines.count, "\(openings)")
+    }
+
+    /// The derived noun card's group label, sentence and empty answer.
+    @Test func theDerivedNounCardsWords() {
+        #expect(PracticeWording.derivedNounTypeLabel == "Derived noun")
+        #expect(PracticeWording.derivedNounTypeSentence == "Select which derived nouns you want to include.")
+        #expect(PracticeWording.noDerivedNounTicked == "No derived noun ticked")
     }
 
     /// The lines that bring a missing or disabled row back say what to tick.
@@ -86,22 +106,8 @@ struct PracticeWordingTests {
         #expect(PracticeWording.voiceSentence == "Select which voices you want.")
     }
 
-    /// A parse session counts words, the others questions, grouped as English writes them.
-    @Test func aCountSaysAboutHowManyAndOfWhat() {
-        #expect(PracticeWording.count(.words(1400)) == ("≈ 1,400", "words"))
-        #expect(PracticeWording.count(.words(10192)) == ("≈ 10,192", "words"))
-        #expect(PracticeWording.count(.questions(423)) == ("≈ 423", "questions"))
-        #expect(PracticeWording.count(.questions(4200)) == ("≈ 4,200", "questions"))
-    }
-
-    @Test func aCountOfOneIsSingular() {
-        #expect(PracticeWording.count(.words(1)) == ("≈ 1", "word"))
-        #expect(PracticeWording.count(.questions(1)) == ("≈ 1", "question"))
-    }
-
+    /// A setup that gives no question says so in the pop-up's place of its rows, and above Start.
     @Test func aSetupThatGivesNothingSaysSo() {
-        #expect(PracticeWording.nothingInScope.figure == "Nothing")
-        #expect(PracticeWording.nothingInScope.unit == "in scope")
         #expect(PracticeWording.widenTheSelection == "Nothing — widen the selection")
     }
 

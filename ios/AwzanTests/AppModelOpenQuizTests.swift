@@ -27,7 +27,7 @@ final class AppModelOpenQuizTests {
     /// so, and no cover goes up.
     @Test func aPoolThatGivesNothingPutsNothingUp() {
         let plan = QuizPlan(quizType: .produce, tenses: [.madi], voices: [.malum], moods: [.raf],
-                            forms: [.i], verbTypes: [], length: .fixed(5))
+                            forms: [.i], verbTypes: [], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(5))
         let pool = WordPool(plan: plan, lexicon: app.lexicon, conjugation: app.conjugation)
         #expect(app.openQuiz(drawingFrom: pool, as: .custom) == .gaveNoQuestion)
         #expect(app.quizCover == nil)

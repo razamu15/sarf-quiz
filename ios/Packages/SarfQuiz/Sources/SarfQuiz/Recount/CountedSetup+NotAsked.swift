@@ -8,7 +8,7 @@ extension CountedSetup {
     ///       mood    always marfūʿ, for the muḍāriʿ only
     ///       voice   always maʿrūf
     ///
-    /// Used by: the app's "This setup asks" block.
+    /// Used by: the app's setup pop-up.
     public var notAskedKinds: [NotAskedKind] {
         relevance.retired.map { retired in
             NotAskedKind(retiredRule: retired, answer: answer(to: retired))

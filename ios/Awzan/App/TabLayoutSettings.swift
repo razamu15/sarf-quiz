@@ -10,8 +10,8 @@ import SarfQuiz
 /// Used by: RootView, which reads them from the settings; TabPager, which hands them
 /// to TabPagerController; TabPagerControllerTests.
 struct TabLayoutSettings: Equatable {
-    /// "Show what a setup asks": whether Practice shows the "This setup asks" block.
+    /// "Show what a setup asks": whether Practice has its ? button.
     let showsWhatASetupAsks: Bool
-    /// The word on the doer's row, which Practice's block and the Stats tab write.
+    /// The word on the doer's row, which Practice's pop-up and the Stats tab write.
     let doerRowName: DoerRowName
 }

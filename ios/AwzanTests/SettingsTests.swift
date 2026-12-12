@@ -73,14 +73,14 @@ final class SettingsTests {
         #expect(settings[.appearance] == .system)
         #expect(settings[.defaultQuizLength] == .fifteen)
         #expect(settings[.doerQuestionStyle] == .pronoun)
-        #expect(settings[.showWhatASetupAsks] == false)
+        #expect(settings[.showWhatASetupAsks] == true)
         #expect(settings[.whyButtons] == true)
         #expect(settings[.fullTablePersonLabels] == .right)
         #expect(settings[.fullTableLabelLanguage] == .arabicOverEnglish)
         #expect(settings[.fullTableGenderMark] == .text)
     }
 
-    /// The new setting is labelled as More shows it, and offers Off then On.
+    /// The setting is labelled as More shows it, starts on, and offers Off then On.
     @Test func showWhatASetupAsksIsAnOffOnRow() {
         let setting = Setting<Bool>.showWhatASetupAsks
         #expect(setting.label == "Show what a setup asks")

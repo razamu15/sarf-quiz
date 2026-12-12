@@ -74,10 +74,10 @@ extension Setting where Value == DoerQuestionStyle {
 }
 
 extension Setting where Value == Bool {
-    /// Whether Practice shows the "This setup asks" block below its cards: the count,
-    /// the kinds asked, and each kind not asked. Off, no count shows.
+    /// Whether Practice has a ? button in its title row. It opens a pop-up listing the
+    /// kinds the quiz asks and each kind it does not ask.
     static var showWhatASetupAsks: Self {
-        Setting(id: .showWhatASetupAsks, audience: .user, section: .study, initial: false, label: "Show what a setup asks")
+        Setting(id: .showWhatASetupAsks, audience: .user, section: .study, initial: true, label: "Show what a setup asks")
     }
 
     /// Whether the Stats page has its History segment, the list of past quizzes.

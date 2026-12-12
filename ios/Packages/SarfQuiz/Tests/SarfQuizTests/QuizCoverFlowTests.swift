@@ -27,7 +27,7 @@ private final class CoverWatch {
     /// first-open verbs, as `sessionKind`, its closes counted here.
     func cover(_ length: QuizPlan.Length, as sessionKind: SessionKind) throws -> QuizCover {
         let plan = QuizPlan(quizType: .produce, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                            forms: [.i, .ii, .x], verbTypes: [.salim], length: length)
+                            forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
         let run = try #require(starter.start(drawingFrom: try RunPools.walked(plan), as: sessionKind))
         return QuizCover(run: run, starter: starter, closeCover: { [self] in closes += 1 })
     }

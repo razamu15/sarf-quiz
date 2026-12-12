@@ -50,7 +50,7 @@ struct FromMeaningQuestionTests {
     /// Used by: the tests below.
     private func pool(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>) -> WordPool {
         WordPool(plan: QuizPlan(quizType: .fromMeaning, tenses: tenses, voices: voices, moods: moods, forms: [.i],
-                                verbTypes: [.salim], length: .fixed(10)),
+                                verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
                  lexicon: lexicon, conjugation: conjugation)
     }
 
@@ -268,7 +268,7 @@ struct FromMeaningQuestionTests {
             let conjugation = try ConjugationService.load()
             let noCharts = WordPool(plan: QuizPlan(quizType: .fromMeaning, tenses: [], voices: [.malum, .majhul],
                                                    moods: [.raf, .nasb, .jazm], forms: [.i], verbTypes: [.salim],
-                                                   length: .fixed(10)),
+                                                   derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
                                     lexicon: lexicon, conjugation: conjugation)
             let root = try #require(lexicon.root(forKey: "نصر"))
             let spec = ConjugationSpec(root: root, form: .i,

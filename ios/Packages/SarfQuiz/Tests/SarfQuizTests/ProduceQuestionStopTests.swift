@@ -17,7 +17,7 @@ struct ProduceQuestionStopTests {
             let drawn = DrawnWord(conjugationSpec: ConjugationSpec(root: root, form: .ii, shape: .madiMalum),
                                   slot: .p3ms, word: "نَصَّرَ")
             let plan = QuizPlan(quizType: .produce, tenses: [.madi], voices: [.malum], moods: [.raf], forms: [.i],
-                                verbTypes: [.salim], length: .fixed(10))
+                                verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
             _ = produceQuestion(about: drawn, in: WordPool(plan: plan, lexicon: lexicon,
                                                           conjugation: try ConjugationService.load()))
         }
@@ -32,7 +32,7 @@ struct ProduceQuestionStopTests {
             let drawn = DrawnWord(conjugationSpec: ConjugationSpec(root: root, form: .i, shape: .madiMalum),
                                   slot: .p3ms, word: "وَقَى")
             let plan = QuizPlan(quizType: .produce, tenses: [.madi], voices: [.malum], moods: [.raf], forms: [.i],
-                                verbTypes: [.lafifMafruq], length: .fixed(10))
+                                verbTypes: [.lafifMafruq], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
             _ = produceQuestion(about: drawn, in: WordPool(plan: plan, lexicon: lexicon,
                                                           conjugation: try ConjugationService.load()))
         }

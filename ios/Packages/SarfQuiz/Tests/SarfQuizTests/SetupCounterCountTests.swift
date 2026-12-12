@@ -13,7 +13,7 @@ import Testing
 /// Used by: the tests below.
 private func firstOpenPlan(length: QuizPlan.Length = .fixed(10)) -> QuizPlan {
     QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-             forms: [.i, .ii, .x], verbTypes: [.salim], length: length)
+             forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
 }
 
 @Suite("Counting a setup")

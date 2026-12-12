@@ -1,26 +1,25 @@
-// Practice's three chart axes: Tense, Iʿrāb while it can apply, and Voice.
+// Practice's three chart axes: Tense, Iʿrāb and Voice.
 
 import SwiftUI
 
 /// The axes a Practice pool is drawn from, each a chip group: Tense, Iʿrāb, Voice.
 ///
 ///     ChartScope(tense: …, mood: …, voice: …)
-///     ChartScope(tense: …, mood: nil, voice: …)     // no Iʿrāb row
 ///
-/// Iʿrāb is drawn only while the screen hands one over. Voice, when it cannot apply,
-/// stays where it is with its chips disabled.
+/// All three rows are always drawn. Iʿrāb and Voice, when they cannot apply, stay
+/// where they are with their chips disabled and their reason in the sentence's place.
 ///
 /// Used by: PracticeChartScopeSection, in Practice's charts card; the gallery's
 /// PracticeHomeBench; and ChartScopeTests.
 public struct ChartScope: View {
     private let tense: ChartScopeAxis
-    private let mood: ChartScopeAxis?
+    private let mood: ChartScopeAxis
     private let voice: ChartScopeAxis
 
     /// - Parameters:
-    ///   - mood: the Iʿrāb axis, drawn under Tense; nil draws no Iʿrāb row.
+    ///   - mood: the Iʿrāb axis, drawn under Tense.
     ///     CHOICE: named after the plan's `moods`; `Iʿrāb` is its label's text.
-    public init(tense: ChartScopeAxis, mood: ChartScopeAxis?, voice: ChartScopeAxis) {
+    public init(tense: ChartScopeAxis, mood: ChartScopeAxis, voice: ChartScopeAxis) {
         self.tense = tense
         self.mood = mood
         self.voice = voice
@@ -31,15 +30,13 @@ public struct ChartScope: View {
     public var body: some View {
         ChipGroupStack {
             group(tense)
-            if let mood {
-                group(mood)
-            }
+            group(mood)
             group(voice)
         }
     }
 
     private func group(_ axis: ChartScopeAxis) -> some View {
-        ChipGroup(axis.label, sentence: axis.sentence, hint: axis.hint) {
+        ChipGroup(axis.label, sentence: axis.shownSentence, keepingRoomFor: axis.sentenceNotShown, hint: nil) {
             ForEach(axis.chips.indices, id: \.self) { index in
                 let chip = axis.chips[index]
                 // CHOICE: an axis that cannot apply disables its chips in place and keeps

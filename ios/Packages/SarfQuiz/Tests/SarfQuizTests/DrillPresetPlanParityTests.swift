@@ -96,7 +96,7 @@ struct DrillPresetPlanParityTests {
     /// Used by: everyPoolHoldsTheJSWords.
     private func voiced(_ plan: QuizPlan, _ voices: Set<Voice>) -> QuizPlan {
         QuizPlan(quizType: plan.quizType, tenses: plan.tenses, voices: voices, moods: plan.moods, forms: plan.forms,
-                 verbTypes: plan.verbTypes, length: plan.length)
+                 verbTypes: plan.verbTypes, derivedNounTypes: Set(DerivedNounType.allCases), length: plan.length)
     }
 
     /// Each drill's plan is the JS's: the same quiz type, charts, forms and verb
@@ -112,7 +112,7 @@ struct DrillPresetPlanParityTests {
                 let expected = QuizPlan(quizType: js.quizType, tenses: js.tenses,
                                         voices: try drill(dumpedDrill).voices, moods: js.moods,
                                         forms: js.forms, verbTypes: js.verbTypes,
-                                        length: .fixed(dump.wordsPerDrill))
+                                        derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(dump.wordsPerDrill))
                 let plan = try drill(dumpedDrill).plan(playableTypes: dumped.playableTypes)
                 if plan != expected {
                     mismatches.append("\(dumped.name) · \(dumpedDrill.preset): JS \(expected), Swift \(plan)")

@@ -31,7 +31,7 @@ enum QuizModelRuns {
     /// Used by: drawn(_:length:seed:), asking(_:).
     static func firstOpenPlan(_ quizType: QuizType, length: QuizPlan.Length) -> QuizPlan {
         QuizPlan(quizType: quizType, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                 forms: [.i, .ii, .x], verbTypes: [.salim], length: length)
+                 forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
     }
 
     /// The pool `plan` walks to over the bundled lexicon.
@@ -84,7 +84,7 @@ enum QuizModelRuns {
     /// Used by: QuizModelBarTests, for the dropped row's line.
     static func droppingVoice(length: QuizPlan.Length) throws -> QuizRun {
         let plan = QuizPlan(quizType: .identify, tenses: [.madi], voices: [.malum, .majhul], moods: [.raf],
-                            forms: [.i], verbTypes: [.salim], length: length)
+                            forms: [.i], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
         let walkedPool = try walked(plan)
         let kharaja = try #require(walkedPool.candidates.first { $0.root.key == "خرج" })
         let pool = WordPool(

@@ -34,4 +34,15 @@ struct ScreenTitleTests {
         #expect(line.minY > english.maxY - 1, "\(english) \(line)")
         #expect(abs(line.minX - english.minX) < 3, "\(english) \(line)")
     }
+
+    /// A control handed over sits at the trailing end of the title's row, level with it.
+    @Test func aTrailingControlSitsAtTheEndOfTheRow() throws {
+        let drawn = try RenderedView(
+            ScreenTitle("Practice") { Rectangle().fill(Midad.select).frame(width: 44, height: 44) }.frame(width: 360))
+        let english = try #require(drawn.bounds(of: Midad.ink))
+        let control = try #require(drawn.bounds(of: Midad.select))
+        #expect(abs(control.maxX - 360) < 1, "\(control)")
+        #expect(control.minX > english.maxX, "\(english) \(control)")
+        #expect(control.minY <= english.midY && english.midY <= control.maxY, "\(english) \(control)")
+    }
 }

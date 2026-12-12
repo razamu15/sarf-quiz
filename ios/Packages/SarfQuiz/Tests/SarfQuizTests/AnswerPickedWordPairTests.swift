@@ -13,7 +13,7 @@ struct AnswerPickedWordPairTests {
     /// Every chart of sound verbs in Forms I, II and X, so every row offers every chip.
     private let plan = QuizPlan(
         quizType: .identify, tenses: Set(Tense.allCases), voices: Set(Voice.allCases), moods: Set(Mood.allCases),
-        forms: [.i, .ii, .x], verbTypes: [.salim], length: .fixed(10))
+        forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
     init() throws {
         lexicon = try LexiconService.load()

@@ -42,7 +42,7 @@ enum RunPools {
     /// QuestionStreamSmokeTests (smoke.mjs's plan).
     static func firstOpenPlan(_ quizType: QuizType, length: QuizPlan.Length) -> QuizPlan {
         QuizPlan(quizType: quizType, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                 forms: [.i, .ii, .x], verbTypes: [.salim], length: length)
+                 forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
     }
 
     /// A pool with no verbs, whose cells say every row is live: nothing can be drawn.
@@ -50,7 +50,7 @@ enum RunPools {
     /// Used by: the tests of a start, a draw and a dispatch that find no word.
     static func empty(_ quizType: QuizType, length: QuizPlan.Length) throws -> WordPool {
         let plan = QuizPlan(quizType: quizType, tenses: [.madi, .mudari], voices: [.malum, .majhul],
-                            moods: [.raf, .nasb], forms: [.i, .ii], verbTypes: [.salim], length: length)
+                            moods: [.raf, .nasb], forms: [.i, .ii], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
         let contents: PoolContents
         switch quizType {
         case .derived:
@@ -68,7 +68,7 @@ enum RunPools {
     /// Used by: the tests of a pool that runs dry on repeats.
     static func nasaraInThePast(length: QuizPlan.Length) throws -> WordPool {
         let plan = QuizPlan(quizType: .identify, tenses: [.madi], voices: [.malum], moods: [.raf],
-                            forms: [.i], verbTypes: [.salim], length: length)
+                            forms: [.i], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
         let walked = try walked(plan)
         return WordPool(plan: plan, candidates: walked.candidates.filter { $0.root.key == "نصر" },
                         contents: walked.contents, conjugation: walked.conjugation)
@@ -85,7 +85,7 @@ enum RunPools {
     static func voiceNoWordHas(length: QuizPlan.Length, tenses: Set<Tense> = [.madi, .mudari],
                                nasaraEvery: Int? = nil) throws -> WordPool {
         let plan = QuizPlan(quizType: .identify, tenses: tenses, voices: [.malum, .majhul], moods: [.raf],
-                            forms: [.i], verbTypes: [.salim], length: length)
+                            forms: [.i], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: length)
         let walked = try walked(plan)
         let kharaja = try #require(walked.candidates.first { $0.root.key == "خرج" })
         let nasara = try #require(walked.candidates.first { $0.root.key == "نصر" })

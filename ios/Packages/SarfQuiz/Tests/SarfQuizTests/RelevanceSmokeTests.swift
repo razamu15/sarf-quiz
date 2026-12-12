@@ -25,7 +25,7 @@ struct RelevanceSmokeTests {
     private func poolOf(_ quizType: QuizType, tenses: Set<Tense> = [.madi, .mudari], voices: Set<Voice> = [.malum],
                         moods: Set<Mood> = [.raf], forms: Set<VerbForm> = [.i], verbTypes: Set<VerbType>) -> WordPool {
         WordPool(plan: QuizPlan(quizType: quizType, tenses: tenses, voices: voices, moods: moods, forms: forms,
-                                verbTypes: verbTypes, length: .fixed(10)),
+                                verbTypes: verbTypes, derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
                  lexicon: lexicon, conjugation: conjugation)
     }
 

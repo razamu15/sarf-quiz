@@ -27,7 +27,7 @@ final class SavedPlanReplayTests {
         let model = try AppModel.load(settings: Settings(defaults: defaults))
         let saved = try JSONEncoder().encode(QuizPlan(
             quizType: .identify, tenses: [.madi], voices: [.malum], moods: [],
-            forms: [.i], verbTypes: [.salim, .mahmuz], length: .fixed(10)))
+            forms: [.i], verbTypes: [.salim, .mahmuz], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)))
 
         let heldBack = try QuizPlan.restore(from: saved, playableTypes: model.playableTypes)
         #expect(heldBack.plan.verbTypes == [.salim])
@@ -48,7 +48,7 @@ final class SavedPlanReplayTests {
         let model = try AppModel.load(settings: Settings(defaults: defaults))
         let saved = try JSONEncoder().encode(QuizPlan(
             quizType: .identify, tenses: [.madi], voices: [.malum], moods: [],
-            forms: [.i], verbTypes: [.salim], length: .fixed(questions)))
+            forms: [.i], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(questions)))
         let restored = try QuizPlan.restore(from: saved, playableTypes: model.playableTypes)
         #expect(restored.plan.length == .fixed(questions))
         #expect(restored.dropped.isEmpty)

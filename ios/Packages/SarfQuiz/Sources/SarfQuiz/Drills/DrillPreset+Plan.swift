@@ -74,6 +74,7 @@ extension DrillPreset {
         }
         // One mood, so no drill asks the iʿrāb. Only a drill of two voices asks Voice.
         return QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: voices, moods: [.raf],
-                        forms: forms, verbTypes: Set(verbTypes), length: .fixed(Self.wordsPerDrill))
+                        forms: forms, verbTypes: Set(verbTypes), derivedNounTypes: Set(DerivedNounType.allCases),
+                        length: .fixed(Self.wordsPerDrill))
     }
 }

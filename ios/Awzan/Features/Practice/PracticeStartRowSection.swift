@@ -6,9 +6,8 @@ import SwiftUI
 
 /// The floating Start row, from the last count that landed and the draft's length.
 /// Start reads only "Start"; the count is not on it. A setup that gives no question
-/// says "Nothing — widen the selection" above the row and Start is off, whatever the
-/// "Show what a setup asks" setting says. So does a Start that drew no question, in
-/// its own words, until the draft changes.
+/// says "Nothing — widen the selection" above the row and Start is off. So does a
+/// Start that drew no question, in its own words, until the draft changes.
 ///
 ///     ( 5 | 15 | ∞ )  (          Start          )
 ///

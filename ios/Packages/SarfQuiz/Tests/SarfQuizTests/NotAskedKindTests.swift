@@ -17,7 +17,7 @@ struct NotAskedKindTests {
                          quizType: QuizType = .identify,
                          doerQuestionStyle: DoerQuestionStyle = .pronoun) -> CountedSetup {
         counter.count(QuizPlan(quizType: quizType, tenses: tenses, voices: [.malum], moods: moods, forms: forms,
-                               verbTypes: [.salim], length: .fixed(10)),
+                               verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)),
                       doerQuestionStyle: doerQuestionStyle)
     }
 
@@ -98,10 +98,10 @@ struct NotAskedKindTests {
         #expect(answers.map(\.1) == [.always(.derivedNounForm(.i), holdsFor: .everyWord)])
     }
 
-    /// Derived nouns of one kind: both kind questions are retired, always that kind.
+    /// Derived nouns of one kind: which kind it is is retired, always that kind; picking the derivative stays live.
     @Test func derivedNounsOfOneKindAreAlwaysThatKind() throws {
         let plan = QuizPlan(quizType: .derived, tenses: [.madi], voices: [.malum], moods: [.raf],
-                            forms: [.i, .ii], verbTypes: [.salim], length: .fixed(10))
+                            forms: [.i, .ii], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
         let pool = WordPool(
             plan: plan,
             candidates: try LexiconService.load().candidates(types: plan.verbTypes, forms: plan.forms),
@@ -111,11 +111,8 @@ struct NotAskedKindTests {
             pool: pool, doerQuestionStyle: .pronoun,
             relevance: Relevance(of: pool, droppedForSession: [], doerQuestionStyle: .pronoun),
             questionCount: .questions(20))
-        #expect(answers(counted).map(\.0) == [.derivedPick, .derivedKind])
-        #expect(answers(counted).map(\.1) == [
-            .always(.derivedNounType(.masdar), holdsFor: .everyWord),
-            .always(.derivedNounType(.masdar), holdsFor: .everyWord),
-        ])
+        #expect(answers(counted).map(\.0) == [.derivedKind])
+        #expect(answers(counted).map(\.1) == [.always(.derivedNounType(.masdar), holdsFor: .everyWord)])
     }
 
     /// No tense ticked: every row is retired, and none has a word to answer it.

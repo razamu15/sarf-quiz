@@ -31,7 +31,7 @@ struct ImportedLexiconSweepTests {
     /// Used by: the two tests below.
     private func everything(_ quizType: QuizType) -> QuizPlan {
         QuizPlan(quizType: quizType, tenses: Set(Tense.allCases), voices: Set(Voice.allCases),
-                 moods: Set(Mood.allCases), forms: Set(VerbForm.allCases), verbTypes: types, length: .endless)
+                 moods: Set(Mood.allCases), forms: Set(VerbForm.allCases), verbTypes: types, derivedNounTypes: Set(DerivedNounType.allCases), length: .endless)
     }
 
     /// The parse rows a card asks, in this doer style, of a pool holding everything. Used by: the chart-cell sweep.

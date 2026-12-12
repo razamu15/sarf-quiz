@@ -24,12 +24,13 @@ extension WordPool {
         let contents: PoolContents
         switch plan.quizType {
         case .derived:
-            // A derived noun has no chart, so the plan's charts play no part.
+            // A derived noun has no chart, so the plan's charts play no part. Only the
+            // kinds the plan ticks are counted.
             var count = 0
             var derivedNounTypes = Set<DerivedNounType>()
             var forms = Set<VerbForm>()
             for verb in candidates {
-                let nouns = conjugation.derivedNouns(of: verb)
+                let nouns = conjugation.derivedNouns(of: verb, among: plan.derivedNounTypes)
                 if nouns.isEmpty { continue }
                 count += nouns.count
                 for noun in nouns { derivedNounTypes.insert(noun.derivedNounType) }

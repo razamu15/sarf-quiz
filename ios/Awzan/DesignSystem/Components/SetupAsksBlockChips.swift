@@ -40,14 +40,14 @@ enum SetupAsksBlockChips {
 /// Used by: SetupAsksBlock's previews.
 enum SetupAsksBlockSamples {
     @MainActor static var firstOpen: some View {
-        block(figure: "≈ 1,400", unit: "words", rows: .asking(
+        block(rows: .asking(
             asked: ["Form", "Tense", "Pronoun"],
             notAsked: [.init(label: "Iʿrāb", detail: "muḍāriʿ always marfūʿ"),
                        .init(label: "Voice", detail: "always maʿrūf")]))
     }
 
     @MainActor static var longSetup: some View {
-        block(figure: "≈ 180", unit: "words", rows: .asking(
+        block(rows: .asking(
             asked: ["Gender", "Person", "Number"],
             notAsked: [.init(label: "Form", detail: "always I"),
                        .init(label: "Tense", detail: "always māḍī"),
@@ -56,12 +56,11 @@ enum SetupAsksBlockSamples {
     }
 
     @MainActor static var nothing: some View {
-        block(figure: "Nothing", unit: "in scope", rows: .nothing)
+        block(rows: .nothing)
     }
 
-    @MainActor private static func block(figure: String, unit: String,
-                                         rows: SetupAsksBlock.Rows) -> SetupAsksBlock {
-        SetupAsksBlock(heading: "This setup asks", countFigure: figure, countUnit: unit, askedLabel: "Asked", notAskedLabel: "Not asked",
-                       rows: rows, spokenSummary: "This setup asks")
+    @MainActor private static func block(rows: SetupAsksBlock.Rows) -> SetupAsksBlock {
+        SetupAsksBlock(askedLabel: "Asked", notAskedLabel: "Not asked", rows: rows,
+                       nothingLine: "Nothing — widen the selection")
     }
 }

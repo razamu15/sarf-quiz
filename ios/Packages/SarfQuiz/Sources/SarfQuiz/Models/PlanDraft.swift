@@ -23,6 +23,8 @@ public struct PlanDraft: Hashable, Sendable {
     public private(set) var forms: Set<VerbForm>
     /// Engine types (`ajwafWaw`), changed only by picking a group.
     public private(set) var verbTypes: Set<VerbType>
+    /// Only the derived-noun quiz reads it; kept as ticked whatever the quiz type.
+    public private(set) var derivedNounTypes: Set<DerivedNounType>
     // CHOICE: the length is a `QuizPlan.Length`, handed in on first open. The draft
     // doesn't hold the Settings' choice of length.
     public var length: QuizPlan.Length
@@ -31,23 +33,27 @@ public struct PlanDraft: Hashable, Sendable {
     // draft is reached by the controls, so `verbTypes` only ever holds types that
     // a group put there, and sālim.
     private init(quizType: QuizType, tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>,
-                 forms: Set<VerbForm>, verbTypes: Set<VerbType>, length: QuizPlan.Length) {
+                 forms: Set<VerbForm>, verbTypes: Set<VerbType>, derivedNounTypes: Set<DerivedNounType>,
+                 length: QuizPlan.Length) {
         self.quizType = quizType
         self.tenses = tenses
         self.voices = voices
         self.moods = moods
         self.forms = forms
         self.verbTypes = verbTypes
+        self.derivedNounTypes = derivedNounTypes
         self.length = length
     }
 
     /// The choices on first open: Break down the word, sound verbs, forms I, II and X,
-    /// māḍī and muḍāriʿ, marfūʿ, maʿrūf, and the student's default length.
+    /// māḍī and muḍāriʿ, marfūʿ, maʿrūf, all three derived noun types, and the student's
+    /// default length.
     ///
     /// Used by: the Practice screen's model, once while the app is open.
     public static func firstOpen(length: QuizPlan.Length) -> PlanDraft {
         PlanDraft(quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
-                  forms: [.i, .ii, .x], verbTypes: [.salim], length: length)
+                  forms: [.i, .ii, .x], verbTypes: [.salim],
+                  derivedNounTypes: Set(DerivedNounType.allCases), length: length)
     }
 
     // A row that stops applying keeps its choices, as the moods do while the muḍāriʿ is off.
@@ -73,6 +79,11 @@ public struct PlanDraft: Hashable, Sendable {
     ///
     /// Used by: the Practice screen's form chips.
     public mutating func toggle(_ form: VerbForm) { forms.toggle(form) }
+
+    /// Ticks a derived noun type, or unticks it.
+    ///
+    /// Used by: the Practice screen's derived noun chips.
+    public mutating func toggle(_ derivedNounType: DerivedNounType) { derivedNounTypes.toggle(derivedNounType) }
 
     // CHOICE: a group with no playable type changes nothing, as the screen offers
     // no chip for one.
@@ -112,7 +123,8 @@ public struct PlanDraft: Hashable, Sendable {
     /// AppRoot's debug quiz launch, from the draft at launch.
     public func plan(playableTypes: [VerbType]) -> QuizPlan {
         QuizPlan(quizType: quizType, tenses: tenses, voices: voices, moods: moods, forms: forms,
-                 verbTypes: verbTypes.intersection(playableTypes), length: length)
+                 verbTypes: verbTypes.intersection(playableTypes), derivedNounTypes: derivedNounTypes,
+                 length: length)
     }
 }
 

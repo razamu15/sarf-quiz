@@ -9,6 +9,7 @@ import SarfQuiz
 ///     quizType   Break down the word تَحْلِيل صَرْفِي
 ///     verbs      Sound سَالِم · Forms I, II, X
 ///     charts     māḍī · muḍāriʿ · maʿrūf · marfūʿ
+///     derived    ism fāʿil · ism mafʿūl · maṣdar
 ///
 /// Used by: the Practice screen's cards; PracticeCardAnswersTests.
 enum PracticeCardAnswers {
@@ -72,5 +73,27 @@ enum PracticeCardAnswers {
             answer += moods.isEmpty ? [PillLabel(PracticeWording.noMoodTicked)] : moods
         }
         return answer
+    }
+
+    /// The third card's answer: the charts for a question kind whose words sit in
+    /// charts, the derived noun kinds for derived nouns.
+    ///
+    /// Used by: the Practice screen's third card.
+    static func thirdCard(_ draft: PlanDraft) -> [PillLabel] {
+        draft.chartAxesApply ? charts(draft) : derivedNounTypes(draft)
+    }
+
+    // CHOICE: the Latin names alone, as the charts card's answer is written.
+    /// The ticked derived noun kinds in case order. With none ticked, it says so.
+    ///
+    ///     all three      ism fāʿil · ism mafʿūl · maṣdar
+    ///     maṣdar alone   maṣdar
+    ///     none           No derived noun ticked
+    ///
+    /// Used by: thirdCard(_:); PracticeCardAnswersTests.
+    static func derivedNounTypes(_ draft: PlanDraft) -> [PillLabel] {
+        let ticked = DerivedNounType.allCases.filter { draft.derivedNounTypes.contains($0) }
+        guard !ticked.isEmpty else { return [PillLabel(PracticeWording.noDerivedNounTicked)] }
+        return ticked.map { PillLabel($0.term.english) }
     }
 }

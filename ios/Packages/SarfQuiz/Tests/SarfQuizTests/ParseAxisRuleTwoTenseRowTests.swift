@@ -10,21 +10,21 @@ import Testing
 /// majhūl هُوَ and present maʿrūf manṣūb أَنَا. Used by: the tests below.
 private let formIVWithNasb = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb], forms: [.iv],
-    verbTypes: [.salim], length: .fixed(10))
+    verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// The same with rafʿ alone, where أُكْتِبَ is past alone. Used by: the tests below.
 private let formIVRafOnly = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf], forms: [.iv],
-    verbTypes: [.salim], length: .fixed(10))
+    verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// Doubled verbs in Form IV, every mood: أُحِبَّ is past majhūl and present
 /// maʿrūf manṣūb and majzūm. Used by: the tests below.
 private let doubledFormIV = QuizPlan(
     quizType: .identify, tenses: [.madi, .mudari], voices: [.malum, .majhul], moods: [.raf, .nasb, .jazm],
-    forms: [.iv], verbTypes: [.mudaaf], length: .fixed(10))
+    forms: [.iv], verbTypes: [.mudaaf], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 /// Doubled verbs' past and command, both voices: مُدَّ is past majhūl هُوَ and
 /// the command أَنْتَ. Used by: the tests below.
 private let doubledPastAndCommand = QuizPlan(
     quizType: .identify, tenses: [.madi, .amr], voices: [.malum, .majhul], moods: [.raf], forms: [.i],
-    verbTypes: [.mudaaf], length: .fixed(10))
+    verbTypes: [.mudaaf], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10))
 
 @Suite("Parse rows for a word spelt alike in two tenses")
 struct ParseAxisRuleTwoTenseRowTests {
@@ -142,7 +142,7 @@ struct ParseAxisRuleTwoTenseRowTests {
         let kutiba = try drawn("كتب", .i, .madi, .majhul, nil, .p3ms)
         let everyChart = pool(QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul],
-            moods: [.raf, .nasb, .jazm], forms: [.i], verbTypes: [.salim], length: .fixed(10)))
+            moods: [.raf, .nasb, .jazm], forms: [.i], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)))
         #expect(try row(.voice, for: kutiba, in: everyChart).correctKeys == [.voice(.majhul)])
         #expect(try row(.mood, for: kutiba, in: everyChart).correctKeys == [.irabState(.mabni)])
     }

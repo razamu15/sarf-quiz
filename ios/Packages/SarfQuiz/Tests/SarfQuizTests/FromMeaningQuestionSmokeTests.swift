@@ -28,7 +28,7 @@ struct FromMeaningQuestionSmokeTests {
     private func buildQuiz(tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>, forms: Set<VerbForm>,
                            count: Int) -> [Question?] {
         let pool = WordPool(plan: QuizPlan(quizType: .fromMeaning, tenses: tenses, voices: voices, moods: moods,
-                                           forms: forms, verbTypes: [.salim], length: .fixed(count)),
+                                           forms: forms, verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(count)),
                             lexicon: lexicon, conjugation: conjugation)
         var stream = QuestionStream(random: SeededRandomSource(seed: 60))
         return (0..<count).map { _ in stream.next(from: pool) }
