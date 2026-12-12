@@ -74,9 +74,9 @@ struct StatsSegment: View {
                              unreadableLine: figures.mistakesUnreadableLine, windowLine: figures.mistakesWindowLine)
         StatsWeakSpotsSection(mapColumns: figures.mapColumns, mapRows: figures.mapRows(doerRowName: doerRowName),
                               emptyLine: figures.weakSpotsEmptyLine, unknownLine: figures.weakSpotsUnknownLine,
-                              countingLine: figures.weakSpotsCountingLine,
+                              countingLine: figures.countingLine,
                               drill: model.worstSpotDrill, drillLine: model.drillLine,
-                              drillTheWorstSpot: drillTheWorstSpot,
+                              drillTheWorstSpot: drillTheWorstSpot, offersReset: figures.offersReset,
                               askToReset: model.askToResetWeakSpots)
         StatsPronounSection(heading: StatsWording.pronounHeading(doerRowName), rows: figures.pronounRows, emptyLine: figures.pronounChartEmptyLine,
                             unknownLine: figures.pronounChartUnknownLine)

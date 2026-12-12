@@ -1,12 +1,13 @@
-// The moment the student last reset weak spots: the list counts only answers given at or after it.
+// The moment the student last reset the mistakes and weak spots: they count only answers given at or after it.
 
 import Foundation
 
 // CHOICE: a date of its own, kept beside the settings and not among them: it is no
 // choice More offers, and not saved history, so the history writer never reads it.
-/// When the student last pressed Reset weak spots. The weak spots then count only
-/// the answers given at or after it; no answer is deleted and no other number
-/// changes. Nil until the first reset, and again once history is deleted.
+/// When the student last pressed Reset mistakes and weak spots. The common mistakes,
+/// weak spots, map and pronoun chart then count only the answers given at or after it;
+/// no answer is deleted and the totals do not change. Nil until the first reset, and
+/// again once history is deleted.
 ///
 ///     reset.countFrom          nil       every answer counts
 ///     reset.reset(at: now)     now       only answers from now on count
@@ -27,17 +28,17 @@ final class WeakSpotsReset {
         self.store = store
     }
 
-    /// The moment weak spots count from; nil when they were never reset, so every
-    /// answer counts.
+    /// The moment the mistakes and weak spots count from; nil when they were never
+    /// reset, so every answer counts.
     ///
     /// Used by: the stats segment's model, at each load.
     var countFrom: Date? {
         store.date(forKey: Self.storageKey)
     }
 
-    /// Weak spots count only answers given at or after `now` from here on.
+    /// The mistakes and weak spots count only answers given at or after `now` from here on.
     ///
-    /// Used by: the stats segment's Reset weak spots, once confirmed.
+    /// Used by: the stats segment's reset button, once confirmed.
     func reset(at now: Date) {
         store.setDate(now, forKey: Self.storageKey)
     }
