@@ -2601,6 +2601,11 @@
       "arabicExample": "يَكْتُبُ · يُكْتِبُ"
     },
     {
+      "id": "form-iii-or-iv-hamza-first",
+      "english": "In a root that opens on a hamza, Forms III and IV are written alike in the māḍī and the amr. The muḍāriʿ tells them apart: يُؤَاخِذُ is Form III, يُؤْمِنُ is Form IV.",
+      "arabicExample": "آخَذَ · آمَنَ"
+    },
+    {
       "id": "from-meaning-will-not-is-lan",
       "english": "'Will not' is لَنْ, with the muḍāriʿ manṣūb.",
       "arabicExample": "لَنْ يَكْتُبَ · لَنْ يُكْتَبَ"

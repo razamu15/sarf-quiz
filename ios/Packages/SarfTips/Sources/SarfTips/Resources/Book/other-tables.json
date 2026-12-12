@@ -76,9 +76,7 @@
       "id": "formIIIAndIVWrittenTheSame",
       "row": "form",
       "when": "The word is Form III and Form IV alike, as آخَذَ is, and another form was picked.",
-      "cell": {
-        "noTip": "notWritten"
-      }
+      "cell": "form-iii-or-iv-hamza-first"
     },
     {
       "id": "voiceTwoTenses",
