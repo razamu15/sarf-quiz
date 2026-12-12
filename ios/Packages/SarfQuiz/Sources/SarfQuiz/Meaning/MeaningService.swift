@@ -36,7 +36,8 @@ public enum MeaningService {
     ///
     ///     nasb   لَنْ      jazm   لَمْ
     ///
-    /// Used by: governingParticle(for:preferring:), the meaning question's feedback.
+    /// Used by: governingParticle(for:preferring:), the meaning question's feedback; the words
+    /// of a wrong pick on the parse card's Iʿrāb row (PickedWord, WrongPickWords).
     public static func particle(forcing mood: Mood) -> GoverningParticle? {
         particles(forcing: mood).first
     }
