@@ -101,8 +101,8 @@ struct ParseQuestionPropertyTests {
         }
     }
 
-    /// The doer's right chips are exactly the slots spelt like the word, in its
-    /// chart or in a chart of another tense the pool holds.
+    /// The doer's right chips are exactly the slots spelt like the word, in any
+    /// chart the pool holds.
     @Test func theDoersRightChipsAreTheSlotsSpeltLikeTheWord() {
         var otherTenses = 0
         for card in cards {
@@ -110,7 +110,7 @@ struct ParseQuestionPropertyTests {
             let spec = card.drawn.conjugationSpec
             var speltAlike = Set(spec.tense.slots.filter { conjugation.conjugate(spec, slot: $0) == card.drawn.word })
             let ownChart = speltAlike
-            for shape in card.pool.charts where shape.tense != spec.tense {
+            for shape in card.pool.charts {
                 let cellSpec = ConjugationSpec(root: spec.root, form: spec.form, shape: shape)
                 speltAlike.formUnion(shape.tense.slots.filter { conjugation.conjugate(cellSpec, slot: $0) == card.drawn.word })
             }

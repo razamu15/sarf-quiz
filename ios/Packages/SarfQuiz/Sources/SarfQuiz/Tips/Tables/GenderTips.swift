@@ -154,14 +154,14 @@ enum GenderTips {
         p2fs: nil, p2fd: .genderAntumaIsBoth, p2fp: nil,
         p1s: .genderFirstPersonIsBoth, p1p: .genderFirstPersonIsBoth)
 
-    // The plurals share a spelling only in some nāqiṣ words: يَدْعُونَ, تَدْعُونَ.
+    // The plurals and أَنْتِ share a spelling only in some nāqiṣ words: يَدْعُونَ, تَدْعُونَ, لَنْ تَرْمِي.
     /// Both genders right on a muḍāriʿ: the pronouns the prefix تـ writes alike,
-    /// the plurals that share a spelling, and the 1st person.
+    /// the plurals that share a spelling, أَنْتِ written like هِيَ and أَنْتَ, and the 1st person.
     private static let bothInMudari = TipsByPronoun(
         p3ms: nil, p3md: nil, p3mp: .doerSameHumHunna,
         p3fs: .genderHiyaAntaIsBoth, p3fd: .genderHumaAntumaIsBoth, p3fp: .doerSameHumHunna,
         p2ms: .genderHiyaAntaIsBoth, p2md: .genderHumaAntumaIsBoth, p2mp: .doerSameAntumAntunna,
-        p2fs: nil, p2fd: .genderHumaAntumaIsBoth, p2fp: .doerSameAntumAntunna,
+        p2fs: .irabMarfuAndDroppedNunAlike, p2fd: .genderHumaAntumaIsBoth, p2fp: .doerSameAntumAntunna,
         p1s: .genderFirstPersonIsBoth, p1p: .genderFirstPersonIsBoth)
 
     /// Both genders right on an amr: أَنْتُمَا.

@@ -2,7 +2,8 @@
 
 The tip each word of the lexicon gets when its Iʿrāb row is missed, read from the grids in
 `Tips/Tables/IrabTips*.swift` and the engine. A word another tense also spells gets the two-tense
-tip. A muḍāriʿ whose letters are a marfūʿ pronoun and هُنَّ or أَنْتُنَّ alike gets the tip that says so.
+tip. A muḍāriʿ whose letters are a marfūʿ pronoun and هُنَّ or أَنْتُنَّ alike gets the tip that says so,
+and so does one whose letters are the marfūʿ هِيَ and أَنْتَ and أَنْتِ without its nūn.
 A māḍī or amr answered as a state gets one tip, and a muḍāriʿ of هُنَّ or أَنْتُنَّ reads its
 grid. A muḍāriʿ that takes iʿrāb is counted once under mabnī said for it, once under each pair of
 states its ending tells apart, and once under several right where it is more than one state, so
@@ -30,11 +31,23 @@ Words: 161
 
 Example: يَدْعُونَ · تَرْمِينَ
 
-Words: 424
+Words: 848
 
 - دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَدْعُونَ
 - دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 2fs: تَتَدَاعَيْنَ
 - دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 2fs: تَسْتَدْعِينَ
+
+### irab-marfu-and-dropped-nun-alike
+
+> Here the yāʾ can end هِيَ or أَنْتَ in marfūʿ, or أَنْتِ in manṣūb and majzūm once its nūn drops, so every one of them is right.
+
+Example: تَرْمِي · لَنْ تَرْمِي
+
+Words: 312
+
+- دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 3fs: تَسْتَدْعِي
+- بهو · Form III · muḍāriʿ maʿrūf marfūʿ · 3fs: تُبَاهِي
+- سمو · Form II · muḍāriʿ maʿrūf marfūʿ · 3fs: تُسَمِّي
 
 ### irab-past-and-command-mabni
 
@@ -54,7 +67,7 @@ Words: 16146
 
 Example: يَكْتُبْنَ · لَمْ يَكْتُبْنَ
 
-Words: 4614
+Words: 4842
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3fp: يَكْتُبْنَ
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3fp: يُكَتِّبْنَ
@@ -66,7 +79,7 @@ Words: 4614
 
 Example: يَكْتُبْنَ · يَكْتُبُ
 
-Words: 32569
+Words: 32257
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3ms: يَكْتُبُ · يَكْتُبَ · يَكْتُبْ
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3ms: يُكَتِّبُ · يُكَتِّبَ · يُكَتِّبْ
@@ -114,7 +127,7 @@ Words: 5472
 
 Example: يَكْتُبُونَ · لَنْ يَكْتُبُوا
 
-Words: 37922
+Words: 37610
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3md: يَكْتُبَانِ · يَكْتُبَا · يَكْتُبَا
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3md: يُكَتِّبَانِ · يُكَتِّبَا · يُكَتِّبَا
@@ -126,7 +139,7 @@ Words: 37922
 
 Example: لَنْ يَكْتُبُوا · لَمْ يَكْتُبُوا
 
-Words: 12782
+Words: 12626
 
 - كتب · Form I · muḍāriʿ maʿrūf manṣūb · 3md: يَكْتُبَانِ · يَكْتُبَا · يَكْتُبَا
 - كتب · Form II · muḍāriʿ maʿrūf manṣūb · 3md: يُكَتِّبَانِ · يُكَتِّبَا · يُكَتِّبَا
@@ -138,7 +151,7 @@ Words: 12782
 
 Example: يَدْعُو · لَمْ يَدْعُ
 
-Words: 5087
+Words: 4931
 
 - دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3ms: يَدْعُو · يَدْعُوَ · يَدْعُ
 - دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 3ms: يَتَدَاعَى · يَتَدَاعَى · يَتَدَاعَ
@@ -150,7 +163,7 @@ Words: 5087
 
 Example: يَرْمِي · لَنْ يَرْمِيَ
 
-Words: 887
+Words: 731
 
 - دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3ms: يَدْعُو · يَدْعُوَ · يَدْعُ
 - دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 3ms: يَسْتَدْعِي · يَسْتَدْعِيَ · يَسْتَدْعِ
@@ -184,9 +197,6 @@ Words: 3753
 
 | Cell | Words | Sample |
 |---|---|---|
-| nūn al-niswa answered as a state · 3fp · naqis_waw | 252 | دعو · Form I · muḍāriʿ maʿrūf manṣūb · 3fp: يَدْعُونَ |
-| nūn al-niswa answered as a state · 2fp · naqis_waw | 176 | دعو · Form I · muḍāriʿ maʿrūf manṣūb · 2fp: تَدْعُونَ |
-| nūn al-niswa answered as a state · 2fp · naqis_ya | 224 | رمي · Form I · muḍāriʿ maʿrūf manṣūb · 2fp: تَرْمِينَ |
 
 ## Cells written as none that no word reaches
 

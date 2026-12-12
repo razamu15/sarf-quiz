@@ -28,7 +28,7 @@ Words: 1300
 
 Example: تَكْتُبُ
 
-Words: 5478
+Words: 5322
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3fs: تَكْتُبُ, right 3fs 2ms
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3fs: تُكَتِّبُ, right 3fs 2ms
@@ -64,7 +64,7 @@ Words: 2658
 
 Example: تَرْمِينَ
 
-Words: 224
+Words: 448
 
 - رمي · Form I · muḍāriʿ maʿrūf marfūʿ · 2fs: تَرْمِينَ, right 2fs 2fp
 - رمي · Form VI · muḍāriʿ maʿrūf marfūʿ · 2fs: تَتَرَامَيْنَ, right 2fs 2fp
@@ -76,7 +76,7 @@ Words: 224
 
 Example: تُدْعَيْنَ
 
-Words: 152
+Words: 304
 
 - دعو · Form I · muḍāriʿ majhūl marfūʿ · 2fs: تُدْعَيْنَ, right 2fs 2fp
 - دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 2fs: تَتَدَاعَيْنَ, right 2fs 2fp
@@ -88,7 +88,7 @@ Words: 152
 
 Example: تَدْعُونَ
 
-Words: 24
+Words: 48
 
 - دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 2mp: تَدْعُونَ, right 2mp 2fp
 - بهو · Form I · muḍāriʿ maʿrūf marfūʿ · 2mp: تَبْهُونَ, right 2mp 2fp
@@ -100,11 +100,23 @@ Words: 24
 
 Example: يَدْعُونَ
 
-Words: 24
+Words: 48
 
 - دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَدْعُونَ, right 3mp 3fp
 - بهو · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَبْهُونَ, right 3mp 3fp
 - سمو · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَسْمُونَ, right 3mp 3fp
+
+### irab-marfu-and-dropped-nun-alike
+
+> Here the yāʾ can end هِيَ or أَنْتَ in marfūʿ, or أَنْتِ in manṣūb and majzūm once its nūn drops, so every one of them is right.
+
+Example: تَرْمِي · لَنْ تَرْمِي
+
+Words: 312
+
+- دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 3fs: تَسْتَدْعِي, right 3fs 2ms 2fs
+- بهو · Form III · muḍāriʿ maʿrūf marfūʿ · 3fs: تُبَاهِي, right 3fs 2ms 2fs
+- سمو · Form II · muḍāriʿ maʿrūf marfūʿ · 3fs: تُسَمِّي, right 3fs 2ms 2fs
 
 ### doer-madi-huwa
 
@@ -368,7 +380,7 @@ Words: 1200
 
 - دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3fs: تَدْعُو, right 3fs 2ms
 - دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 3fs: تَتَدَاعَى, right 3fs 2ms
-- دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 3fs: تَسْتَدْعِي, right 3fs 2ms
+- دعو · Form X · muḍāriʿ maʿrūf marfūʿ · 3fs: تَسْتَدْعِي, right 3fs 2ms 2fs
 
 ### doer-mudari-huma-feminine-or-antuma
 

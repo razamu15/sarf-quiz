@@ -44,6 +44,15 @@ struct GenderTipsTests {
         }
     }
 
+    /// لَنْ تَرْمِي is أَنْتِ, and its letters are the marfūʿ هِيَ and أَنْتَ too: feminine
+    /// alone gets the tip that says so.
+    @Test func lanTarmi() throws {
+        let card = try cards.card("رمي", .i, .mudari, .nasb, .p2fs)
+        #expect(cards.word(of: card) == "تَرْمِي")
+        #expect(try cards.rightKeys(of: card, .gender) == [.grammaticalGender(.masculine), .grammaticalGender(.feminine)])
+        #expect(try cards.tip(card, .gender, picking: [.grammaticalGender(.feminine)]) == .irabMarfuAndDroppedNunAlike)
+    }
+
     /// كَتَبْتُ carries no sign of gender: one gender alone gets the tip that both are right.
     @Test func katabtuIsBoth() throws {
         let card = try cards.card("كتب", .i, .madi, nil, .p1s)

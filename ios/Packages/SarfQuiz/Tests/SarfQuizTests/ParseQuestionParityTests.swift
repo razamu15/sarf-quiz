@@ -143,6 +143,18 @@ struct ParseQuestionParityTests {
         }
     }
 
+    // ACCEPTED TRADE-OFF, a defective present's readings in another mood's chart: the JS
+    // reads only the drawn mood's chart, so تَرْمِينَ drawn as manṣūb أَنْتُنَّ is mabnī alone
+    // there, and marfūʿ أَنْتِ too here. Only defective verbs have such words, and the dump
+    // asks of none, so its cards are compared whole.
+    /// No plan of the dump holds a defective verb, the one kind whose cards differ
+    /// from the JS's on purpose. A plan that adds one needs that difference set apart.
+    @Test func noCardIsOfAVerbWhoseReadingsDifferFromTheJSs() {
+        for block in dump.plans {
+            #expect(block.plan.quizPlan.verbTypes.isDisjoint(with: [.naqisWaw, .naqisYa]), "\(block.name)")
+        }
+    }
+
     /// Each word the JS drew gets the JS's card: the same prompt, the same rows
     /// with the same right chips, the drawn cell's reading first and the JS's
     /// explanation. The doer row's wrong slots are sampled, so only how many

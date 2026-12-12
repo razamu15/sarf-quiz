@@ -123,7 +123,7 @@ Words: 2727
 
 Example: تَكْتُبِينَ · يَكْتُبْنَ
 
-Words: 8193
+Words: 7989
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3fp: يَكْتُبْنَ
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3fp: يُكَتِّبْنَ
@@ -135,7 +135,7 @@ Words: 8193
 
 Example: يَدْعُونَ
 
-Words: 24
+Words: 48
 
 - دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَدْعُونَ
 - بهو · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَبْهُونَ
@@ -147,11 +147,23 @@ Words: 24
 
 Example: تَدْعُونَ
 
-Words: 24
+Words: 48
 
 - دعو · Form I · muḍāriʿ maʿrūf marfūʿ · 2mp: تَدْعُونَ
 - بهو · Form I · muḍāriʿ maʿrūf marfūʿ · 2mp: تَبْهُونَ
 - سمو · Form I · muḍāriʿ maʿrūf marfūʿ · 2mp: تَسْمُونَ
+
+### irab-marfu-and-dropped-nun-alike
+
+> Here the yāʾ can end هِيَ or أَنْتَ in marfūʿ, or أَنْتِ in manṣūb and majzūm once its nūn drops, so every one of them is right.
+
+Example: تَرْمِي · لَنْ تَرْمِي
+
+Words: 156
+
+- دعو · Form X · muḍāriʿ maʿrūf manṣūb · 2fs: تَسْتَدْعِي
+- بهو · Form III · muḍāriʿ maʿrūf manṣūb · 2fs: تُبَاهِي
+- سمو · Form II · muḍāriʿ maʿrūf manṣūb · 2fs: تُسَمِّي
 
 ### gender-masculine-amr
 
@@ -214,7 +226,6 @@ Words: 1146
 - māḍī · it was feminine · 1p
 - muḍāriʿ · both were right · 3ms
 - muḍāriʿ · both were right · 3md
-- muḍāriʿ · both were right · 2fs
 - muḍāriʿ · it was masculine · 3fs
 - muḍāriʿ · it was masculine · 3fd
 - muḍāriʿ · it was masculine · 3fp
