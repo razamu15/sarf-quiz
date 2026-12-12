@@ -37,7 +37,8 @@ public enum MeaningService {
     ///     nasb   لَنْ      jazm   لَمْ
     ///
     /// Used by: governingParticle(for:preferring:), the meaning question's feedback; the words
-    /// of a wrong pick on the parse card's Iʿrāb row (PickedWord, WrongPickWords).
+    /// of a wrong pick on the parse card's Iʿrāb row (PickedWord, WrongPickWords), and of a
+    /// right chip on any row (RightChipPlace).
     public static func particle(forcing mood: Mood) -> GoverningParticle? {
         particles(forcing: mood).first
     }
@@ -95,7 +96,8 @@ public enum MeaningService {
     /// parts.
     ///
     /// Used by: the quiz builders (the meaning prompt and its distractors, each
-    /// answer sheet's readings).
+    /// answer sheet's readings); Answer.partlyFoundRow(in:root:conjugation:), for two
+    /// voices written alike.
     public static func verbMeaning(_ spec: ConjugationSpec, slot: PronounSlot,
                                    preferring preferred: GoverningParticle? = nil) -> String? {
         guard let rootForm = spec.root.forms[spec.form], let verb = EnglishVerb(rootForm) else { return nil }

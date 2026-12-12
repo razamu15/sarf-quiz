@@ -11,7 +11,8 @@ extension ConjugationService {
     ///     تَرْمِي, رمي I, the marfūʿ chart alone
     ///       marfūʿ · 3fs,  marfūʿ · 2ms
     ///
-    /// Used by: WordPool.cells(spelling:), with the pool's charts.
+    /// Used by: WordPool.cells(spelling:), with the pool's charts;
+    /// Answer.partlyFoundRow(in:root:conjugation:), with those a card's rows name.
     public func cells(spelling word: String, of root: Root, in form: VerbForm, charts: [ChartShape]) -> [ChartCell] {
         charts.flatMap { shape in
             let spec = ConjugationSpec(root: root, form: form, shape: shape)
