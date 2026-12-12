@@ -2,7 +2,7 @@
 
 /// A rule the answer sheet shows under a missed row.
 ///
-///     voice-prefix-damma   "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf."   يُكْتَبُ · يَكْتُبُ
+///     voice-prefix-damma   "A ḍamma on the prefix means majhūl. A fatḥa means maʿrūf."   يُنْصَرُ · يَنْصُرُ
 ///
 /// A tip is about the mistake, never the word: the sheet's facts already say
 /// what is true of this word.

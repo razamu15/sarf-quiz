@@ -167,8 +167,8 @@ struct WhyCardBench: View {
              right: [ChipLabel(english: "majhūl", arabic: "مَجْهُول")],
              words: WhyCardWords(picked: .made(WhyCardWord(particle: nil, word: "يَكْتُبُ", differingLetters: [0, 2])),
                                  right: WhyCardWord(particle: nil, word: "يُكْتَبُ", differingLetters: [0, 2])),
-             tip: TipLine(rule: "A ḍamma on the prefix means majhūl. Any other vowel means maʿrūf.",
-                          arabicExample: ["يُكْتَبُ", "يَكْتُبُ"]))
+             tip: TipLine(rule: "A ḍamma on the prefix means majhūl. A fatḥa means maʿrūf.",
+                          arabicExample: ["يُنْصَرُ", "يَنْصُرُ"]))
     }
 
     private var particleCard: some View {
@@ -186,8 +186,9 @@ struct WhyCardBench: View {
              words: WhyCardWords(
                 picked: .made(WhyCardWord(particle: "لَنْ", word: "يَسْتَنْصِرُوا", differingLetters: [7])),
                 right: WhyCardWord(particle: nil, word: "يَسْتَنْصِرُونَ", differingLetters: [7])),
-             tip: TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.",
-                          arabicExample: ["يَكْتُبُونَ", "لَنْ يَكْتُبُوا"]))
+             tip: TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it. Only the nūn "
+                          + "of هُنَّ and أَنْتُنَّ always stays, because they're mabnī.",
+                          arabicExample: ["يَنْصُرُونَ", "لَنْ يَنْصُرُوا"]))
     }
 
     private var madeUpCard: some View {
@@ -214,8 +215,9 @@ struct WhyCardBench: View {
                                ChipLabel(english: "majzūm", arabic: "مَجْزُوم")],
              right: [ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع")],
              words: nil,
-             tip: TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.",
-                          arabicExample: ["يَكْتُبُونَ", "لَنْ يَكْتُبُوا"]))
+             tip: TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it. Only the nūn "
+                          + "of هُنَّ and أَنْتُنَّ always stays, because they're mabnī.",
+                          arabicExample: ["يَنْصُرُونَ", "لَنْ يَنْصُرُوا"]))
     }
 
     private var bothRightCard: some View {
@@ -223,7 +225,8 @@ struct WhyCardBench: View {
              right: [ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"), ChipLabel(english: "majzūm", arabic: "مَجْزُوم")],
              words: WhyCardWords(picked: .made(WhyCardWord(particle: nil, word: "يَكْتُبُونَ", differingLetters: [5])),
                                  right: WhyCardWord(particle: nil, word: "يَكْتُبُوا", differingLetters: [5])),
-             tip: TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.",
-                          arabicExample: ["يَكْتُبُونَ", "لَنْ يَكْتُبُوا"]))
+             tip: TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it. Only the nūn "
+                          + "of هُنَّ and أَنْتُنَّ always stays, because they're mabnī.",
+                          arabicExample: ["يَنْصُرُونَ", "لَنْ يَنْصُرُوا"]))
     }
 }

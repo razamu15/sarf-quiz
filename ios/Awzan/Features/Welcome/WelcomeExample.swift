@@ -12,7 +12,7 @@ import SarfTips
 ///     facts      present · marfūʿ · they (m, 3+)
 ///     picked     manṣūb مَنْصُوب   يَكْتُبُوا
 ///     right      marfūʿ مَرْفُوع    يَكْتُبُونَ
-///     tip        The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.
+///     tip        The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it. …
 ///
 /// Used by: WelcomeModel (makes it), the welcome screen's steps; WelcomeModelTests.
 struct WelcomeExample: Equatable {
