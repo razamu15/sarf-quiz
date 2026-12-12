@@ -19,13 +19,13 @@ struct DoerTipGridTests {
         #expect(holes.isEmpty, "no doer cell for \(holes.prefix(5).map { "\($0.root.key) \($0.form) \($0.spelling)" })")
     }
 
-    /// Every word whose chart writes it for several pronouns reads a written
-    /// written-the-same cell for them.
+    /// Every word one tense writes for several pronouns reads a written
+    /// written-the-same cell for them. One another tense spells too gets the two-tense tip.
     @Test func everySharedSpellingFindsAWrittenTheSameCell() {
-        let shared = DoerReading.everyOne(of: words).filter { $0.ownChartSlots.count > 1 }
+        let shared = DoerReading.everyOne(of: words).filter { $0.rightSlots.count > 1 && !$0.spelledInAnotherTense }
         #expect(!shared.isEmpty)
-        let holes = shared.filter { DoerTips.writtenTheSameCell(for: Set($0.ownChartSlots), on: $0.word.wordSpec) == nil }
-        #expect(holes.isEmpty, "no written-the-same cell for \(holes.prefix(5).map { "\($0.name) \($0.ownChartSlots)" })")
+        let holes = shared.filter { DoerTips.writtenTheSameCell(for: Set($0.rightSlots), on: $0.word.wordSpec) == nil }
+        #expect(holes.isEmpty, "no written-the-same cell for \(holes.prefix(5).map { "\($0.name) \($0.rightSlots)" })")
     }
 
     /// Every tip the doer tables give is one the report lists, and every tip it

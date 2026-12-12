@@ -4,10 +4,11 @@ import SarfCore
 @testable import SarfQuiz
 
 /// One chart word and the pronouns its doer row marks right on a card holding
-/// every chart: its own chart's pronouns spelt like it, then another tense's.
+/// every chart: its own chart's pronouns spelt like it, then the other charts'.
 ///
-///     تَكْتُبُ, drawn as هِيَ                 own [هِيَ, أَنْتَ], other tenses []
-///     تَكَاتَبُوا, drawn as past هُمْ          own [هُمْ], other tenses [أَنْتُمْ]
+///     تَكْتُبُ, drawn as هِيَ                 own [هِيَ, أَنْتَ], other charts []
+///     تَرْمِي, drawn as manṣūb أَنْتِ           own [أَنْتِ], other charts [هِيَ, أَنْتَ]
+///     تَكَاتَبُوا, drawn as past هُمْ          own [هُمْ], other charts [أَنْتُمْ]
 ///
 /// Used by: DoerTipReport, GenderTipReport, PersonTipReport, NumberTipReport;
 /// the doer and Gender cell checks.
@@ -15,15 +16,15 @@ struct DoerReading {
     let word: ChartWord
     /// The pronouns of the word's own chart spelt like it, in chart order.
     let ownChartSlots: [PronounSlot]
-    /// The pronouns of another tense's charts spelt like it and not already in
+    /// The pronouns of every other chart spelt like it and not already in
     /// ownChartSlots, in chart order.
-    let otherTenseSlots: [PronounSlot]
+    let otherChartSlots: [PronounSlot]
     /// Another tense spells the word, so the card's Tense row marks two tenses.
     /// A row of the doer that then takes more than one value gets the two-tense tip.
     let spelledInAnotherTense: Bool
 
     /// Every pronoun the doer row marks right.
-    var rightSlots: [PronounSlot] { ownChartSlots + otherTenseSlots }
+    var rightSlots: [PronounSlot] { ownChartSlots + otherChartSlots }
 
     /// The readings of every word, in the words' order.
     ///
@@ -36,9 +37,9 @@ struct DoerReading {
             let spelt = sameSpelling["\(word.root.key) \(word.form)"]?[word.spelling] ?? []
             let own = PronounSlot.allCases.filter { slot in spelt.contains { $0.shape == word.shape && $0.slot == slot } }
             let other = PronounSlot.allCases.filter { slot in
-                !own.contains(slot) && spelt.contains { $0.shape.tense != word.shape.tense && $0.slot == slot }
+                !own.contains(slot) && spelt.contains { $0.slot == slot }
             }
-            return DoerReading(word: word, ownChartSlots: own, otherTenseSlots: other,
+            return DoerReading(word: word, ownChartSlots: own, otherChartSlots: other,
                                spelledInAnotherTense: spelt.contains { $0.shape.tense != word.shape.tense })
         }
     }

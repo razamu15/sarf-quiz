@@ -96,6 +96,16 @@ struct TipMistake {
         return keys.wanted.count > 1 && tenseRow.correctKeys.contains { $0 != .tense(drawnTense) }
     }
 
+    /// The card's word ends in a yāʾ with no vowel on it: تَرْمِي, not تَرْمِيَ or تَنْسَى.
+    ///
+    /// Used by: IrabTips, to tell a word that is also أَنْتِ without its nūn.
+    var cardWordEndsInABareYa: Bool {
+        guard case .word(let text, _) = question.prompt else {
+            preconditionFailure("the bare-yāʾ test reads the word a parse card shows, and this is a \(question.category) card")
+        }
+        return text.unicodeScalars.last == "\u{064A}"
+    }
+
     // MARK: A word picked or typed
 
     /// The word picked first, or the word typed, has the right word's letters

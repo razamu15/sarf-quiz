@@ -35,6 +35,15 @@ extension Tip {
             + "both right.",
         arabicExample: "يَدْعُونَ · تَرْمِينَ")
 
+    // CHOICE: the Pronoun and Gender rows show this tip too, since the same two facts
+    // make هِيَ, أَنْتَ and أَنْتِ all right.
+    /// The marfūʿ هِيَ and أَنْتَ written like the manṣūb and majzūm أَنْتِ, in a defective verb ending in yāʾ.
+    static let irabMarfuAndDroppedNunAlike = Tip(
+        id: "irab-marfu-and-dropped-nun-alike",
+        english: "Here the yāʾ can end هِيَ or أَنْتَ in marfūʿ, or أَنْتِ in manṣūb and majzūm once its nūn drops, "
+            + "so every one of them is right.",
+        arabicExample: "تَرْمِي · لَنْ تَرْمِي")
+
     /// Marfūʿ and manṣūb mixed up where the last letter shows its vowel.
     static let irabDammaOrFatha = Tip(
         id: "irab-damma-or-fatha",
@@ -94,11 +103,13 @@ extension Tip {
 }
 
 /// The Iʿrāb row's lookup: the two-tense tip, the tip for a word that is marfūʿ
-/// and mabnī at once, then the cells for a mabnī word, then the grids for a
+/// and mabnī at once, the tip for a marfūʿ word that is also أَنْتِ with its nūn
+/// dropped, then the cells for a mabnī word, then the grids for a
 /// muḍāriʿ that takes iʿrāb, keyed on its pronoun and verb type.
 ///
 ///     أُكْتِبَ, manṣūb picked             irabTwoTenses
 ///     تَرْمِينَ, marfūʿ alone picked       irabMarfuAndMabniAlike
+///     تَرْمِي, marfūʿ alone picked         irabMarfuAndDroppedNunAlike
 ///     نَصَرَ, majzūm picked               irabPastAndCommandMabni
 ///     يَكْتُبُ, mabnī picked              mabniSaidForAState[.p3ms][.salim]
 ///     يَكْتُبُوا, marfūʿ picked            marfuAndMansubMixedUp[.p3mp][.salim]
@@ -124,6 +135,11 @@ enum IrabTips {
         if mistake.spellsAnotherTenseToo { return .tip(.irabTwoTenses) }
         // One spelling for a marfūʿ pronoun and one of nūn al-niswa: تَرْمِينَ is أَنْتِ and أَنْتُنَّ.
         if mistake.wasRight(mabni) && mistake.wasRight(raf) { return .tip(.irabMarfuAndMabniAlike) }
+        // One spelling for the marfūʿ هِيَ and أَنْتَ and for أَنْتِ without its nūn: تَرْمِي. A verb
+        // ending in alif, يَنْسَى, is marfūʿ and manṣūb too, but in one pronoun, and has no yāʾ.
+        if mistake.wasRight(raf) && (mistake.wasRight(nasb) || mistake.wasRight(jazm)) && mistake.cardWordEndsInABareYa {
+            return .tip(.irabMarfuAndDroppedNunAlike)
+        }
         // The word is mabnī and was answered otherwise: نَصَرَ said majzūm, يَكْتُبْنَ said marfūʿ.
         if mistake.leftOut(mabni) || mistake.said(raf, for: mabni) || mistake.said(nasb, for: mabni)
             || mistake.said(jazm, for: mabni) {

@@ -15,7 +15,7 @@ number. Written by `NumberTipGridTests`; rewrite it with
 
 Example: تَرْمِينَ
 
-Words: 376
+Words: 752
 
 - دعو · Form I · muḍāriʿ majhūl marfūʿ · 2fs: تُدْعَيْنَ
 - دعو · Form VI · muḍāriʿ maʿrūf marfūʿ · 2fs: تَتَدَاعَيْنَ
@@ -87,7 +87,7 @@ Words: 10956
 
 Example: يَكْتُبُونَ · نَكْتُبُ
 
-Words: 13507
+Words: 13131
 
 - كتب · Form I · muḍāriʿ maʿrūf marfūʿ · 3mp: يَكْتُبُونَ
 - كتب · Form II · muḍāriʿ maʿrūf marfūʿ · 3mp: يُكَتِّبُونَ

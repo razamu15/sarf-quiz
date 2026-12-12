@@ -19,7 +19,7 @@ enum DoerTipReport {
     static let tips: [Tip] = [
         .doerTwoTenses,
         .doerSameHiyaAnta, .doerSameHumaAntuma, .doerSameAntuma, .doerSameAntiAntunnaInYai, .doerSameAntiAntunna,
-        .doerSameAntumAntunna, .doerSameHumHunna,
+        .doerSameAntumAntunna, .doerSameHumHunna, .irabMarfuAndDroppedNunAlike,
         .doerMadiHuwa, .doerMadiHuwaDefective, .doerMadiHuma, .doerMadiHumaDefective, .doerMadiHum, .doerMadiHiya,
         .doerMadiHumaFeminine, .doerMadiHunna, .doerMadiAnta, .doerMadiAntuma, .doerMadiAntum, .doerMadiAnti,
         .doerMadiAntunna, .doerMadiAna, .doerMadiNahnu,
