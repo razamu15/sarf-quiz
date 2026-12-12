@@ -1,4 +1,4 @@
-// The card a missed parse row's Why? button opens over the quiz: what was picked against what it is, or the right answers found and missed, and the row's tip.
+// The card a missed parse row's Explain button opens over the quiz: what was picked against what it is, or the right answers found and missed, and the row's tip.
 
 import SwiftUI
 

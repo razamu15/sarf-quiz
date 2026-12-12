@@ -83,7 +83,7 @@ struct QuizModelSplitDoerTests {
         #expect(model.answerSheet?.verdictNote == "1 mistake")
         #expect(model.answerSheet?.incorrectRows == ["Gender"])
         #expect(model.firstMissedAxis == .gender)
-        // Its Why? card opens the same table the sheet does.
+        // Its Explain card opens the same table the sheet does.
         let (lexicon, conjugation) = try Self.bundled.get()
         let gender = model.rowExplanations(lexicon: lexicon, conjugation: conjugation)[.gender]
         #expect(gender?.fullTable != nil)

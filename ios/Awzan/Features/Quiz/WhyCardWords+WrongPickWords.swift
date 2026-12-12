@@ -1,4 +1,4 @@
-// A Why? card's two columns of words, from what SarfQuiz says a wrong pick makes of the card's word.
+// An Explain card's two columns of words, from what SarfQuiz says a wrong pick makes of the card's word.
 
 import SarfQuiz
 
@@ -10,7 +10,7 @@ extension WhyCardWords {
     ///     Form III picked for يُدَلَّى   يُدَالَى, not a form we list …          ·   يُدَلَّى
     ///     command picked for نَوَّلْنَ   there is no command for هُنَّ            ·   نَوَّلْنَ []
     ///
-    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:), for a missed row's Why? card.
+    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:), for a missed row's Explain card.
     init(_ words: WrongPickWords) {
         func cardWord(differing letters: Set<Int>) -> WhyCardWord {
             WhyCardWord(particle: words.cardWordAfter?.arabic, word: words.cardWord, differingLetters: letters)

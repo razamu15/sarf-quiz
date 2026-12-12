@@ -1,4 +1,4 @@
-// Whether a Why? card's strip and the table fit together: up to the last point, and not one past it.
+// Whether an Explain card's strip and the table fit together: up to the last point, and not one past it.
 
 import CoreGraphics
 import Testing

@@ -1,6 +1,6 @@
-// One answer in a Why? card's strip: its label, and whether it was right, left out or wrong.
+// One answer in an Explain card's strip: its label, and whether it was right, left out or wrong.
 
-/// An answer as the strip of a Why? card names it, with the mark before it.
+/// An answer as the strip of an Explain card names it, with the mark before it.
 ///
 ///     ✓ she هِيَ      ＋ you (m) أَنْتَ      ✕ he هُوَ
 ///

@@ -1,15 +1,15 @@
-// The Why? card's words: its button, its heads, the line that says why a pick makes no word, and those of a row whose picks were all right.
+// The Explain card's words: its button, its heads, the line that says why a pick makes no word, and those of a row whose picks were all right.
 
 import SarfCore
 import SarfQuiz
 
 extension QuizCopy {
-    /// The button on a missed parse row that opens its Why? card.
+    /// The button on a missed parse row that opens its Explain card.
     ///
     /// Used by: QuizParseAnswers; QuizCopyTests.
     static let why = "Explain"
 
-    /// The head of the Why? card's column of what was picked.
+    /// The head of the Explain card's column of what was picked.
     ///
     /// Used by: whyPickedHead(_:), the welcome screen's third step; QuizCopyTests.
     static let whyYouPicked = "You picked"
@@ -19,12 +19,12 @@ extension QuizCopy {
     /// Used by: whyPickedHead(_:); QuizCopyTests.
     static let whyItWouldBe = "It would be"
 
-    /// The head of the Why? card's column of what the row is, with one right chip.
+    /// The head of the Explain card's column of what the row is, with one right chip.
     ///
     /// Used by: whyRightHead(rightCount:), the welcome screen's third step; QuizCopyWhyCardTests.
     static let whyItIs = "It is"
 
-    /// The Why? card's main button, which closes it.
+    /// The Explain card's main button, which closes it.
     ///
     /// Used by: QuizWhySection; QuizCopyTests.
     static let gotIt = "Got it"
@@ -34,7 +34,7 @@ extension QuizCopy {
     /// Used by: QuizWhySection; QuizCopyWhyCardTests.
     static let seeTheFullTable = "See the full table"
 
-    /// The table's one button when it was opened from a Why? card, which it goes back to.
+    /// The table's one button when it was opened from an Explain card, which it goes back to.
     ///
     /// Used by: QuizWhySection; QuizCopyWhyCardTests.
     static let backToTheMistake = "Back to the mistake"

@@ -8,7 +8,7 @@ import SarfCore
 ///     maʿrūf picked for يُكْتَبُ   picked يَكْتُبُ, letters 0 and 2 · card يُكْتَبُ, letters 0 and 2
 ///
 /// Used by: PickedWord, which holds one when a pick makes a word; IntroductionExample;
-/// the Quiz screen's Why? card and the welcome screen's third step, which colour the letters.
+/// the Quiz screen's Explain card and the welcome screen's third step, which colour the letters.
 public struct PickedWordPair: Hashable, Sendable {
     /// The word the pick would have made: يَكْتُبُ.
     public let pickedWord: String

@@ -1,8 +1,8 @@
-// The gallery's pages for the Why? button and card: missed rows with their buttons, the card with every thing its columns can hold, the list of right answers, and each at the largest text.
+// The gallery's pages for the Explain button and card: missed rows with their buttons, the card with every thing its columns can hold, the list of right answers, and each at the largest text.
 
 import SwiftUI
 
-/// The Why? pieces, a page at a time: يُكْتَبُ's card with the Voice and Iʿrāb rows
+/// The Explain pieces, a page at a time: يُكْتَبُ's card with the Voice and Iʿrāb rows
 /// missed and their buttons, then a card for each thing the columns can hold. Each card
 /// with words has a page at the largest text, and the new boxes one at Night.
 ///
@@ -54,31 +54,31 @@ struct WhyCardBench: View {
 
         var title: String {
             switch self {
-            case .rows: "Why? · missed rows"
-            case .card: "Why? · two words"
-            case .particle: "Why? · two particles"
-            case .long: "Why? · a long word"
-            case .madeUp: "Why? · a made-up word"
-            case .noWord: "Why? · no word, and why"
-            case .noWords: "Why? · labels alone"
-            case .bothRight: "Why? · two right chips"
-            case .found: "Why? · one of two found"
-            case .foundThree: "Why? · two of three found"
-            case .foundVoice: "Why? · one of two voices found"
-            case .table: "Why? · with See the full table"
-            case .cardLargest: "Why? · two words, largest text"
-            case .particleLargest: "Why? · two particles, largest text"
-            case .longLargest: "Why? · a long word, largest text"
-            case .madeUpLargest: "Why? · a made-up word, largest text"
-            case .noWordLargest: "Why? · no word, largest text"
-            case .foundLargest: "Why? · one of two found, largest text"
-            case .foundThreeLargest: "Why? · two of three found, largest text"
-            case .foundVoiceLargest: "Why? · one of two voices found, largest text"
-            case .particleNight: "Why? · two particles, Night"
-            case .madeUpNight: "Why? · a made-up word, Night"
-            case .noWordNight: "Why? · no word, Night"
-            case .foundNight: "Why? · one of two found, Night"
-            case .foundVoiceNight: "Why? · one of two voices found, Night"
+            case .rows: "Explain · missed rows"
+            case .card: "Explain · two words"
+            case .particle: "Explain · two particles"
+            case .long: "Explain · a long word"
+            case .madeUp: "Explain · a made-up word"
+            case .noWord: "Explain · no word, and why"
+            case .noWords: "Explain · labels alone"
+            case .bothRight: "Explain · two right chips"
+            case .found: "Explain · one of two found"
+            case .foundThree: "Explain · two of three found"
+            case .foundVoice: "Explain · one of two voices found"
+            case .table: "Explain · with See the full table"
+            case .cardLargest: "Explain · two words, largest text"
+            case .particleLargest: "Explain · two particles, largest text"
+            case .longLargest: "Explain · a long word, largest text"
+            case .madeUpLargest: "Explain · a made-up word, largest text"
+            case .noWordLargest: "Explain · no word, largest text"
+            case .foundLargest: "Explain · one of two found, largest text"
+            case .foundThreeLargest: "Explain · two of three found, largest text"
+            case .foundVoiceLargest: "Explain · one of two voices found, largest text"
+            case .particleNight: "Explain · two particles, Night"
+            case .madeUpNight: "Explain · a made-up word, Night"
+            case .noWordNight: "Explain · no word, Night"
+            case .foundNight: "Explain · one of two found, Night"
+            case .foundVoiceNight: "Explain · one of two voices found, Night"
             }
         }
     }
@@ -138,11 +138,11 @@ struct WhyCardBench: View {
             AxisGroup("Form", mark: .tick, level: .top, isCollapsed: true) {
                 Chip(ChipLabel(numeral: "I", arabic: "مُجَرَّد"), answer: .correct, picking: .one) {}
             }
-            AxisGroup("Voice", mark: .cross, level: .top, why: AnswerSheetButton("Why?") {}) {
+            AxisGroup("Voice", mark: .cross, level: .top, why: AnswerSheetButton("Explain") {}) {
                 Chip(ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف"), answer: .wrong, picking: .many) {}
                 Chip(ChipLabel(english: "majhūl", arabic: "مَجْهُول"), answer: .missed, picking: .many) {}
             }
-            AxisGroup("Iʿrāb", mark: .cross, level: .top, why: AnswerSheetButton("Why?") {}) {
+            AxisGroup("Iʿrāb", mark: .cross, level: .top, why: AnswerSheetButton("Explain") {}) {
                 Chip(ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع"), answer: .missed, picking: .many) {}
                 Chip(ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"), answer: .rest, picking: .many) {}
                 Chip(ChipLabel(english: "mabnī — no iʿrāb", arabic: "مَبْنِيّ"), answer: .wrong, picking: .many) {}

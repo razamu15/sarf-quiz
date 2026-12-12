@@ -1,8 +1,8 @@
-// How much of a Why? card is on screen: all of it, a strip over the table, or none.
+// How much of an Explain card is on screen: all of it, a strip over the table, or none.
 
 import CoreGraphics
 
-/// The size a Why? card is drawn at, which the table opened from it decides.
+/// The size an Explain card is drawn at, which the table opened from it decides.
 ///
 ///     full               no table, or the table on its way back down
 ///     strip(above: 560)  the row's name and answers, just over a table 560pt tall

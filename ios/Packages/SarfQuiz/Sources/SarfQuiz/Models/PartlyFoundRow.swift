@@ -11,7 +11,7 @@
 /// left out.
 ///
 /// Used by: Answer.partlyFoundRow(in:root:conjugation:), which makes it; the Quiz screen's
-/// Why? card.
+/// Explain card.
 public struct PartlyFoundRow: Hashable, Sendable {
     /// The card's word as the question shows it, which every right chip is true of: يُدَلَّى.
     public let cardWord: String

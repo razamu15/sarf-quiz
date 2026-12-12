@@ -1,4 +1,4 @@
-// The Why? card and the Full table over the quiz, whichever is open.
+// The Explain card and the Full table over the quiz, whichever is open.
 
 import SarfQuiz
 import SwiftUI
@@ -9,7 +9,7 @@ import SwiftUI
 /// Used by: the Quiz screen, over everything else.
 struct QuizPopUpLayer: View {
     @Binding var popUp: QuizPopUp?
-    /// Each missed row's Why? card, by row.
+    /// Each missed row's Explain card, by row.
     let explanations: [ParseAxis: QuizModel.RowExplanation]
     let fullTableLabelling: ParadigmGridLabelling
     /// Looks the chart's words up, when its button is tapped.

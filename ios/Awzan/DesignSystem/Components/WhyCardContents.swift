@@ -1,6 +1,6 @@
-// What a Why? card holds between its title and its tip: two columns, or one list of the right answers.
+// What an Explain card holds between its title and its tip: two columns, or one list of the right answers.
 
-/// The two kinds of Why? card, by what was picked in the row.
+/// The two kinds of Explain card, by what was picked in the row.
 ///
 ///     pickedAgainstRight   maʿrūf picked for يُكْتَبُ: You picked beside It is
 ///     rightAnswers         she alone picked for تَنْصُرُ: “Both are right. You found one of the two.”,

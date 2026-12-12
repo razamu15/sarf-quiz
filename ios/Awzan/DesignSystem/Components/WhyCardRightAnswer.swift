@@ -1,4 +1,4 @@
-// One right answer in a Why? card's list: its name, whether it was picked, and the word where it belongs.
+// One right answer in an Explain card's list: its name, whether it was picked, and the word where it belongs.
 
 /// One right answer of a row whose right answers were not all picked.
 ///

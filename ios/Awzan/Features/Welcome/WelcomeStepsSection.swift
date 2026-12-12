@@ -3,7 +3,7 @@
 import SwiftUI
 
 /// How a question goes, in three numbered steps: the word, its facts as pills, and a
-/// wrong pick beside the right one, as the Why? card sets them, with the tip's rule. With no
+/// wrong pick beside the right one, as the Explain card sets them, with the tip's rule. With no
 /// word, the first step shows its heading alone and the columns their labels alone.
 ///
 ///     ① Read an Arabic verb     يَكْتُبُونَ

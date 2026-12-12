@@ -1,4 +1,4 @@
-// The answers a Why? card keeps in its strip: from a list of right answers, and from a wrong pick against what is right.
+// The answers an Explain card keeps in its strip: from a list of right answers, and from a wrong pick against what is right.
 
 import Testing
 @testable import Awzan

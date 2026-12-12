@@ -9,7 +9,7 @@ import SarfCore
 ///     نَوَّلْنَ, command picked         noWord(…)                  ·   نَوَّلْنَ
 ///
 /// Used by: Answer.wrongPickWords(in:root:conjugation:), which makes it; the Quiz
-/// screen's Why? card.
+/// screen's Explain card.
 public struct WrongPickWords: Hashable, Sendable {
     public let pickedWord: PickedWord
     /// The card's word as the question shows it: يُكْتَبُ.

@@ -102,7 +102,7 @@ extension ParseAxis {
     ///     mood             Iʿrāb
     ///
     /// Used by: the parse card's rows, the answer sheet's line naming the rows
-    /// missed and its tips, the Why? card, Results' miss card, History's saved
+    /// missed and its tips, the Explain card, Results' miss card, History's saved
     /// question, the write-the-word card's row names (QuizSpecPrompt.facts, all but
     /// the doer's).
     public func label(doerRowName: DoerRowName) -> String {

@@ -16,7 +16,7 @@ extension Answer {
     ///
     /// `root` is the card's root, looked up by its key.
     ///
-    /// Used by: the Quiz screen's Why? card, for each missed row.
+    /// Used by: the Quiz screen's Explain card, for each missed row.
     public func partlyFoundRow(in axis: ParseAxis, root: Root, conjugation: ConjugationService) -> PartlyFoundRow? {
         precondition(root.key == question.wordSpec.rootKey,
                      "the root \(root.key) is not the card's, \(question.wordSpec.rootKey)")

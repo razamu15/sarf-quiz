@@ -30,11 +30,11 @@ import SwiftUI
 /// CHOICE: a drag starts anywhere on the panel, but only on its grab bar while it scrolls,
 /// where a finger on the grid moves the grid.
 ///
-/// Opened from a Why? card, it keeps room over the panel for the card's strip, closing the
+/// Opened from an Explain card, it keeps room over the panel for the card's strip, closing the
 /// grid's rows up if that makes them both fit, and shrinks the card to it as it rises. Where
 /// they don't both fit, it takes the whole screen and the card is hidden until it goes back.
 ///
-/// Used by: QuizTablePeekSection, for the sheet's Full table and a Why? card's; the Results
+/// Used by: QuizTablePeekSection, for the sheet's Full table and an Explain card's; the Results
 /// screen's See the table, over Results; the History question's Full table; the gallery's
 /// QuizComponentsBench and FullTablePeekBench.
 public struct FullTablePeek: View {
@@ -70,7 +70,7 @@ public struct FullTablePeek: View {
     /// Whether the screen is too short for the whole panel, so what is over the button scrolls.
     @State private var scrolls = false
     /// The panel's height with its rows closed up, measured on a hidden copy when the peek is
-    /// opened from a Why? card. Nil until then, and over a plain screen.
+    /// opened from an Explain card. Nil until then, and over a plain screen.
     @State private var closedUpHeight: CGFloat?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -80,7 +80,7 @@ public struct FullTablePeek: View {
     ///   - note: a line about the outlined cells, above the grid; nil draws none.
     ///   - layout, cells, columnHeads, rowHeads, labelling: the grid, as ParadigmGrid takes it.
     ///   - backLabel: the button's label: `Back to the question`.
-    ///   - ground: what the peek rises over: a screen it dims, or a Why? card.
+    ///   - ground: what the peek rises over: a screen it dims, or an Explain card.
     ///   - onBack: what the screen does once the peek has gone back down: take it out.
     public init(
         citation: String,
@@ -123,7 +123,7 @@ public struct FullTablePeek: View {
                 // themes, and no colour token holds it. The one literal colour outside the tokens.
                 // Faded by its colour, not hidden, so it keeps catching taps while the peek goes back
                 // down and none reach the quiz under it.
-                // A Why? card has dimmed the quiz already; there this only takes the tap.
+                // An Explain card has dimmed the quiz already; there this only takes the tap.
                 Color.black.opacity(isUp && !isOverWhyCard ? 0.14 : 0)
                     .ignoresSafeArea()
                     .contentShape(Rectangle())
@@ -177,7 +177,7 @@ public struct FullTablePeek: View {
         }
     }
 
-    // MARK: - Over a Why? card
+    // MARK: - Over an Explain card
 
     private var isOverWhyCard: Bool {
         switch ground {
@@ -219,7 +219,7 @@ public struct FullTablePeek: View {
         return WhyCardStackRoom(screen: screen.size.height, strip: stripHeight, closedUpTable: closedUpHeight)
     }
 
-    /// Over a plain screen the peek rises at once; over a Why? card, once the heights are known.
+    /// Over a plain screen the peek rises at once; over an Explain card, once the heights are known.
     ///
     /// Used by: the body.
     private func canRise(in screen: GeometryProxy) -> Bool {
@@ -229,7 +229,7 @@ public struct FullTablePeek: View {
         }
     }
 
-    /// The size the Why? card behind should be: whole while the panel is down, a strip over
+    /// The size the Explain card behind should be: whole while the panel is down, a strip over
     /// it when both fit, hidden when they don't.
     ///
     /// Used by: the body, which tells the card of each change.
@@ -238,7 +238,7 @@ public struct FullTablePeek: View {
         return room.tableRoom == nil ? .hidden : .strip(above: panelHeight)
     }
 
-    /// Raises the panel. Opened from a Why? card, it takes VoiceOver with it once it is up.
+    /// Raises the panel. Opened from an Explain card, it takes VoiceOver with it once it is up.
     ///
     /// Used by: the body, once the peek can rise.
     private func rise() {
@@ -250,7 +250,7 @@ public struct FullTablePeek: View {
         }
     }
 
-    /// Tells VoiceOver that the panel has covered the Why? card, or has left it uncovered, so
+    /// Tells VoiceOver that the panel has covered the Explain card, or has left it uncovered, so
     /// it reads from the top of whichever is there.
     ///
     /// Used by: rise() and goBack(distanceLeft:velocity:).

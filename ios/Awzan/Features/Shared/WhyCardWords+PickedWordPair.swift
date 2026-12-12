@@ -1,4 +1,4 @@
-// A Why? card's two words, from the SarfQuiz word pair alone.
+// An Explain card's two words, from the SarfQuiz word pair alone.
 
 import SarfQuiz
 

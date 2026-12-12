@@ -1,6 +1,6 @@
-// What the two columns of a Why? card hold under their labels: the pick's word or why it has none, and the card's word.
+// What the two columns of an Explain card hold under their labels: the pick's word or why it has none, and the card's word.
 
-/// The words of a Why? card's two columns.
+/// The words of an Explain card's two columns.
 ///
 ///     made(يَكْتُبُ [0, 2])                          يُكْتَبُ [0, 2]
 ///     noWord(reason: there is no command for هُنَّ)  نَوَّلْنَ []

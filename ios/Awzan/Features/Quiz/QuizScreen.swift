@@ -37,7 +37,7 @@ import SwiftUI
 struct QuizScreen: View {
     /// Made once from the page's run. A replay is a new run, and so a new screen.
     @State private var model: QuizModel
-    /// The Why? card, the full table or both, over the quiz; nil when nothing is open.
+    /// The Explain card, the full table or both, over the quiz; nil when nothing is open.
     @State private var popUp: QuizPopUp?
     /// This quiz type's callouts, the first time it is met; nil when there are none.
     @State private var guide: QuizGuide?
@@ -66,7 +66,7 @@ struct QuizScreen: View {
     private let conjugation: ConjugationService
     /// How the peek's grid labels its rows.
     private let fullTableLabelling: ParadigmGridLabelling
-    /// Whether a checked parse card's missed rows get Why? buttons, from the settings.
+    /// Whether a checked parse card's missed rows get Explain buttons, from the settings.
     private let showsWhyButtons: Bool
 
     /// The top of the scrolled content, where each new question starts.
@@ -244,7 +244,7 @@ struct QuizScreen: View {
             .quizGuideAnchor(.checkButton)
     }
 
-    /// Each missed row's Why? card, by row; none with the setting off.
+    /// Each missed row's Explain card, by row; none with the setting off.
     ///
     /// Used by: answers, for the buttons; QuizPopUpLayer, for the card open.
     private var rowExplanations: [ParseAxis: QuizModel.RowExplanation] {
@@ -313,7 +313,7 @@ struct QuizScreen: View {
 
     /// The peek on a chart.
     ///
-    /// Used by: the sheet's Full table, and a Why? card's See the full table.
+    /// Used by: the sheet's Full table, and an Explain card's See the full table.
     private func makePeek(_ chart: QuizModel.FullTableChart) -> QuizPeekModel {
         QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
     }

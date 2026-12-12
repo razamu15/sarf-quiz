@@ -1,6 +1,6 @@
-// One word in a column of a Why? card, with the particle before it and the letters to colour.
+// One word in a column of an Explain card, with the particle before it and the letters to colour.
 
-/// A word as a Why? card's column draws it: the letters that differ from the other
+/// A word as an Explain card's column draws it: the letters that differ from the other
 /// column's word, a letter with its ḥarakāt, counted from 0, and the particle before
 /// it, which is never coloured.
 ///

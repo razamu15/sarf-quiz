@@ -1,4 +1,4 @@
-// One right answer of a Why? card's list, from what SarfQuiz says of a right chip.
+// One right answer of an Explain card's list, from what SarfQuiz says of a right chip.
 
 import SarfQuiz
 

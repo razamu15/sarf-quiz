@@ -1,10 +1,10 @@
-// What is open over the question: a missed row's Why? card, that card with the full table over it, or the table alone.
+// What is open over the question: a missed row's Explain card, that card with the full table over it, or the table alone.
 
 import SarfQuiz
 
 /// The one thing open over the quiz.
 ///
-///     Why? on Pronoun, then See the full table, then Back
+///     Explain on Pronoun, then See the full table, then Back
 ///     whyCard(doer)  →  tableOverWhyCard(doer, peek)  →  whyCard(doer)
 ///
 ///     Full table on the answer sheet, then Back
@@ -19,7 +19,7 @@ enum QuizPopUp {
     /// The table, opened from the answer sheet.
     case table(QuizPeekModel)
 
-    /// The row whose Why? card is open, under the table or not; nil for the table alone.
+    /// The row whose Explain card is open, under the table or not; nil for the table alone.
     ///
     /// Used by: QuizPopUpLayer, to fade a card in and out.
     var whyAxis: ParseAxis? {

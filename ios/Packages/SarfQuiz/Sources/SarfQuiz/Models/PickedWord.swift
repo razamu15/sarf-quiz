@@ -9,7 +9,7 @@ import SarfCore
 ///     يُدَلَّى, Form III picked            →   asIfInUnlistedForm(يُدَالَى beside يُدَلَّى, III)
 ///     نَوَّلْنَ, command picked            →   noWord(noCommandForPronoun(هُنَّ))
 ///
-/// Used by: WrongPickWords, for the Quiz screen's Why? card; IntroductionExample, for
+/// Used by: WrongPickWords, for the Quiz screen's Explain card; IntroductionExample, for
 /// the welcome screen's two words.
 public enum PickedWord: Hashable, Sendable {
     /// A word of the verb, beside the card's. `after` is the particle an iʿrāb state

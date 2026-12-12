@@ -1,11 +1,11 @@
-// What the welcome screen's three steps show: a word, its facts as the parse card names them, and a wrong pick beside it as the Why? card shows it.
+// What the welcome screen's three steps show: a word, its facts as the parse card names them, and a wrong pick beside it as the Explain card shows it.
 
 import SarfCore
 import SarfQuiz
 
 /// The welcome screen's example, ready to draw: the word, its three facts by the
 /// parse card's own chip labels, the Iʿrāb row's wrong pick beside its right state as
-/// the Why? card sets them, and the rule of that row's tip.
+/// the Explain card sets them, and the rule of that row's tip.
 ///
 ///     word       يَكْتُبُونَ
 ///     facts      present · marfūʿ · they (m, 3+)
@@ -20,9 +20,9 @@ struct WelcomeExample: Equatable {
     let word: String?
     /// The word's tense, iʿrāb and doer, as the parse card's chips label them.
     let factLabels: [String]
-    /// The Iʿrāb chip the example picks, as the Why? card labels it: manṣūb.
+    /// The Iʿrāb chip the example picks, as the Explain card labels it: manṣūb.
     let pickedLabel: ChipLabel
-    /// The Iʿrāb chip that is right, as the Why? card labels it: marfūʿ.
+    /// The Iʿrāb chip that is right, as the Explain card labels it: marfūʿ.
     let rightLabel: ChipLabel
     /// The word the pick would have made beside the example's word; nil when either
     /// can't be made, and then the columns hold their labels alone.

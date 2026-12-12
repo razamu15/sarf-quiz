@@ -7,7 +7,7 @@ import CoreGraphics
 ///     standard         12pt between the blocks, the grid's own rows
 ///     tight            8pt between them, the grid's rows closed up
 ///     tightUnderStrip  the same rows, 4pt between the blocks and the heading up to the grab bar:
-///                      24pt less, which leaves a Why? card's strip its room over a table with
+///                      24pt less, which leaves an Explain card's strip its room over a table with
 ///                      a note on an iPhone 17 Pro
 ///
 /// Used by: FullTablePeek, which takes the first that fits.

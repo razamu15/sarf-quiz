@@ -1,11 +1,11 @@
-// The Quiz model's Why? cards: one per missed parse row with something to say, through the real lexicon and service.
+// The Quiz model's Explain cards: one per missed parse row with something to say, through the real lexicon and service.
 
 import SarfCore
 import Testing
 @testable import Awzan
 @testable import SarfQuiz
 
-@Suite("The Quiz model's Why? cards") @MainActor
+@Suite("The Quiz model's Explain cards") @MainActor
 struct QuizModelWhyTests {
     private let lexicon: LexiconService
     private let conjugation: ConjugationService

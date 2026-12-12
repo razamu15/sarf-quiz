@@ -4,14 +4,14 @@ import SwiftUI
 
 /// The table, with the quiz's words for its note and its heads.
 ///
-/// Used by: QuizPopUpLayer, for the answer sheet's Full table; QuizWhySection, for a Why?
+/// Used by: QuizPopUpLayer, for the answer sheet's Full table; QuizWhySection, for an Explain
 /// card's See the full table.
 struct QuizTablePeekSection: View {
     let peek: QuizPeekModel
     let labelling: ParadigmGridLabelling
-    /// `Back to the question`, or `Back to the mistake` from a Why? card.
+    /// `Back to the question`, or `Back to the mistake` from an Explain card.
     let backLabel: String
-    /// The quiz, or the Why? card it was opened from.
+    /// The quiz, or the Explain card it was opened from.
     let ground: FullTablePeekGround
     /// What the screen does once the table has gone back down.
     let goBack: () -> Void

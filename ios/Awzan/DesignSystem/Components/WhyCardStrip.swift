@@ -1,8 +1,8 @@
-// A Why? card shrunk to a strip: the row's name and its answers, each with its mark, on as few lines as they need.
+// An Explain card shrunk to a strip: the row's name and its answers, each with its mark, on as few lines as they need.
 
 import SwiftUI
 
-/// What is left of a Why? card while the table is open under it.
+/// What is left of an Explain card while the table is open under it.
 ///
 ///     Pronoun   ✓ she هِيَ   ＋ you (m) أَنْتَ
 ///     Gender    ✕ masculine مُذَكَّر   ✓ feminine مُؤَنَّث

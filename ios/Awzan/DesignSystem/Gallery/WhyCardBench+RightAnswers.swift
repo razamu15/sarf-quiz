@@ -1,4 +1,4 @@
-// The gallery's Why? cards for rows with nothing picked wrong: each lists the right answers, found and missed.
+// The gallery's Explain cards for rows with nothing picked wrong: each lists the right answers, found and missed.
 
 import SwiftUI
 

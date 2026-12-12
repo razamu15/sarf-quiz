@@ -38,7 +38,7 @@ struct IntroductionExampleTests {
         #expect(example.irabTip.english == "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it.")
     }
 
-    /// The two words the welcome sets side by side are the ones the Why? card would show
+    /// The two words the welcome sets side by side are the ones the Explain card would show
     /// for a card of يَكْتُبُونَ with the example's pick on its Iʿrāb row; the card alone
     /// puts لَنْ before the picked one.
     @Test func itsWordPairIsTheOneTheWhyCardShows() throws {

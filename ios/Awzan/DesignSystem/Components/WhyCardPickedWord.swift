@@ -1,6 +1,6 @@
-// What a Why? card's left column shows under the pick: its word, a made-up word marked as one, or a line saying why there is none.
+// What an Explain card's left column shows under the pick: its word, a made-up word marked as one, or a line saying why there is none.
 
-/// What the picked column of a Why? card holds under its labels.
+/// What the picked column of an Explain card holds under its labels.
 ///
 ///     made(يَكْتُبُ)                                              a filled box
 ///     wouldBe(يُدَالَى, note: not a form we list for this verb)     a dashed, unfilled box

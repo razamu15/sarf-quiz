@@ -1,4 +1,4 @@
-// What a Why? card keeps of its contents when it shrinks to a strip over the table.
+// What an Explain card keeps of its contents when it shrinks to a strip over the table.
 
 extension WhyCardContents {
     /// The answers the strip names: each right answer, found or left out, with its pronoun;

@@ -1,4 +1,4 @@
-// The Why? card's own words: its button and heads, the line for each reason a pick makes no word, and the line for each count of right chips found.
+// The Explain card's own words: its button and heads, the line for each reason a pick makes no word, and the line for each count of right chips found.
 
 import SarfCore
 import Testing

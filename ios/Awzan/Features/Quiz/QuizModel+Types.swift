@@ -222,7 +222,7 @@ extension QuizModel {
     }
 
     // CHOICE: the labels are the chips' own, so the card names a pick as the row did.
-    /// What one missed parse row's Why? card shows: the row's name, its picks beside the
+    /// What one missed parse row's Explain card shows: the row's name, its picks beside the
     /// right chips or every right chip with its word, and the row's tip. A row with nothing
     /// to show has no card.
     ///

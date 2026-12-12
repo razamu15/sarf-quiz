@@ -42,7 +42,7 @@ public struct IntroductionExample: Sendable {
     }
 
     /// The word `irabStatePicked` would have made beside the example's word, with the
-    /// letters that differ, made as the Quiz screen's Why? card makes its pair:
+    /// letters that differ, made as the Quiz screen's Explain card makes its pair:
     /// يَكْتُبُوا beside يَكْتُبُونَ, both without a particle. Nil when either word can't be made.
     ///
     /// Used by: the app's welcome screen, for its third step; IntroductionExampleTests.

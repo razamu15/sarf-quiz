@@ -18,7 +18,7 @@ extension WordSpec {
 
 // CHOICE: the sentences and button words are one table of text, as TablesCopy is,
 // so every word the quiz prints that the glossary lacks can be read in one place. The
-// Why? card's are in QuizCopy+WhyCard.swift.
+// Explain card's are in QuizCopy+WhyCard.swift.
 /// The Quiz screen's own sentences and button words.
 ///
 ///     count(now: 2, total: 10)                                  3 of 10

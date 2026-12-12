@@ -3,7 +3,7 @@
 import SwiftUI
 
 /// A small capsule with a lightbulb and the word, outlined and lettered in
-/// `selectLine`, that opens the row's Why? card.
+/// `selectLine`, that opens the row's Explain card.
 ///
 ///     Voice                                  (💡 Explain) ✕
 ///

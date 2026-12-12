@@ -1,8 +1,8 @@
-// One missed parse row's Why? card over the quiz, as the model words it, and the full table over the card.
+// One missed parse row's Explain card over the quiz, as the model words it, and the full table over the card.
 
 import SwiftUI
 
-/// The Why? card of one missed row, over the whole quiz: the row's name, You picked and
+/// The Explain card of one missed row, over the whole quiz: the row's name, You picked and
 /// It is with their chips and words, or why the pick has none, the tip, and Got it. With
 /// nothing picked wrong, the row's right answers, found and missed, in place of the two.
 ///
@@ -12,7 +12,7 @@ import SwiftUI
 /// A row about the pronoun has a second button, See the full table. While the table is up
 /// the card is a strip over it, or hidden where the two don't fit, and Back brings it back.
 ///
-/// Used by: QuizPopUpLayer, while a Why? card is open.
+/// Used by: QuizPopUpLayer, while an Explain card is open.
 struct QuizWhySection: View {
     let explanation: QuizModel.RowExplanation
     /// The full table, once opened from this card; nil while it is closed.

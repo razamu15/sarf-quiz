@@ -1,4 +1,4 @@
-// What the table peek rises over: a whole screen it dims, or a Why? card that has dimmed it already.
+// What the table peek rises over: a whole screen it dims, or an Explain card that has dimmed it already.
 
 import CoreGraphics
 
@@ -8,7 +8,7 @@ import CoreGraphics
 public enum FullTablePeekGround {
     /// The quiz, Results or a saved question, which the peek dims.
     case screen
-    /// A Why? card over the dimmed quiz. The peek dims nothing more, keeps room for the
+    /// An Explain card over the dimmed quiz. The peek dims nothing more, keeps room for the
     /// card's strip where both fit, and says what size the card should be.
     ///
     /// - `stripHeight`: the strip's height; nil until it is measured, and the peek waits for it.

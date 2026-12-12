@@ -1,4 +1,4 @@
-// Whether a Why? card's strip and the table fit on the screen together, from their measured heights.
+// Whether an Explain card's strip and the table fit on the screen together, from their measured heights.
 
 import CoreGraphics
 
@@ -7,7 +7,7 @@ import CoreGraphics
 ///     iPhone 17 Pro, 778   strip 39, table 644   both fit, and the table may take 735
 ///     iPhone SE, 647       strip 39, table 644   the strip is left out
 ///
-/// Used by: FullTablePeek, when it is opened from a Why? card; WhyCardStackRoomTests.
+/// Used by: FullTablePeek, when it is opened from an Explain card; WhyCardStackRoomTests.
 struct WhyCardStackRoom: Equatable {
     /// The screen inside its safe area.
     let screen: CGFloat
