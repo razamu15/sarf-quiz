@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-theme="midad" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tip matrices</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+<style>
+  *{box-sizing:border-box}
+  html{background:var(--ground);scroll-padding-top:90px}
+  body{margin:0 auto;max-width:1120px;padding:32px 20px 96px;background:var(--ground);color:var(--ink);font:16px/1.55 var(--font-sans)}
+  h1{font:600 36px/1.15 var(--font-serif);margin:0 0 8px}
+  h2{font:600 28px/1.2 var(--font-serif);margin:64px 0 4px;padding-top:24px;border-top:1px solid var(--line)}
+  h3{font:600 16px/1.35 var(--font-sans);margin:24px 0 6px}
+  p{margin:6px 0;max-width:76ch}
+  .muted{color:var(--ink-muted)} .small{font-size:13.5px}
+  .ar{font-family:var(--font-arabic);font-size:1.32em;line-height:1.2;direction:rtl;unicode-bidi:isolate;white-space:nowrap}
+  .who{display:inline-block;font:600 12px/20px var(--font-sans);border-radius:99px;padding:1px 10px;background:var(--fill);color:var(--ink-muted);vertical-align:middle}
+  .who.rec{background:var(--select-soft);color:var(--select-line)}
+  button{font:inherit;color:inherit}
+
+  /* the three at a glance */
+  .three{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-top:18px}
+  .lay{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;text-decoration:none;color:inherit;display:block}
+  .lay.rec{border:2px solid var(--select-line);padding:15px}
+  .lay b.t{display:block;font:600 19px/1.25 var(--font-serif);margin:8px 0 10px;min-height:48px}
+  .lay .pic{height:116px;display:flex;align-items:center;justify-content:center;background:var(--ground);border-radius:10px;margin-bottom:12px}
+  .lay .big{font:600 30px/1 var(--font-serif);display:block}
+  .lay .sub{font-size:13.5px;color:var(--ink-muted)}
+
+  /* follow a mistake */
+  .follow{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--line);padding:10px 0;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .follow b{font-size:14px}
+  .chip{background:var(--raised);border:1px solid var(--line-strong);border-radius:10px;padding:5px 12px;cursor:pointer;font-size:13.5px}
+  .chip .ar{font-size:19px;margin-right:8px}
+  .chip[aria-pressed=true]{background:var(--select-soft);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+  .chip:focus-visible,.cell:focus-visible{outline:3px solid var(--select-line);outline-offset:1px}
+  .path{background:var(--select-soft);border-radius:10px;padding:8px 14px;margin:14px 0 0;font-size:15px;max-width:none}
+
+  .scroll{overflow-x:auto;margin-top:14px;background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .axis{font:600 12.5px/16px var(--font-sans);color:var(--ink-muted)}
+
+  /* layout 1 wall */
+  .wall{display:grid;grid-template-columns:78px repeat(10,minmax(58px,1fr));gap:6px;min-width:760px;align-items:center}
+  .wall .ct{text-align:center}
+  .mini{border:1px solid var(--line);border-radius:8px;background:var(--ground);padding:5px;display:flex;justify-content:center;color:var(--line-strong)}
+  .mini svg{width:100%;max-width:56px;height:auto;display:block}
+  .mini.nq{background:var(--select-soft);border-color:var(--select);color:var(--select-line)}
+  .mini.off{opacity:.28}
+  .mini.hit{outline:3px solid var(--sign);outline-offset:1px}
+
+  /* pronoun matrices */
+  table.m{border-collapse:separate;border-spacing:3px;min-width:720px;width:100%;table-layout:fixed}
+  table.m th{font:400 14px/27px var(--font-arabic);padding:2px;color:var(--ink);text-align:center;vertical-align:middle}
+  table.m th small{font:11px/13px var(--font-sans);color:var(--ink-muted)}
+  table.m th.row{width:92px;text-align:right;padding-right:8px}
+  table.m td{padding:0;height:38px}
+  .cell{width:100%;height:38px;border:1px solid var(--line);border-radius:6px;background:var(--ground);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;padding:3px}
+  .cell.mir{opacity:.38}
+  .cell:hover{border-color:var(--line-strong);opacity:1}
+  .cell.on{outline:3px solid var(--sign);outline-offset:0;opacity:1}
+  .blank{height:38px;border-radius:6px;background:repeating-linear-gradient(45deg,var(--fill),var(--fill) 4px,transparent 4px,transparent 8px)}
+  .six{display:grid;grid-template-columns:repeat(6,5px);gap:2px}
+  .six i{width:5px;height:8px;border-radius:1px;background:var(--line-strong)}
+  .six i.q{background:var(--select)}
+  .duo{width:13px;height:20px;border-radius:3px;background:var(--line-strong)}
+  .duo.q{background:var(--select)} .duo.same{background:transparent;border:1.5px dashed var(--line-strong)}
+  .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--ink-muted);margin-top:10px;align-items:center}
+  .key span{display:inline-flex;gap:6px;align-items:center}
+
+  /* an opened cell */
+  .open{margin-top:14px;border:2px solid var(--sign);border-radius:14px;background:var(--raised);padding:14px;min-width:0}
+  .open>b{font:600 17px/1.3 var(--font-serif);display:block;margin-bottom:8px}
+  .drawer{display:grid;grid-template-columns:64px repeat(6,minmax(98px,1fr));gap:6px;min-width:700px}
+  .drawer .h{font:600 12.5px/16px var(--font-sans);color:var(--ink-muted);text-align:center;align-self:center}
+  .box{border:1px solid var(--line-strong);border-radius:8px;background:var(--ground);padding:6px;text-align:center;font-size:12px;color:var(--ink-muted);min-width:0}
+  .box .ar{display:block;font-size:21px;line-height:1.45;color:var(--ink)}
+  .box.q{background:var(--select-soft);border-color:var(--select-line)}
+  .box.hit{outline:3px solid var(--sign);outline-offset:1px}
+  .pair{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+  .slot{border:1px solid var(--line-strong);border-radius:12px;background:var(--ground);padding:12px 14px;min-width:0}
+  .slot.q{background:var(--select-soft);border-color:var(--select-line)}
+  .slot.hit{outline:3px solid var(--sign);outline-offset:1px}
+  .slot h4{margin:0 0 6px;font:600 14px/20px var(--font-sans)}
+  .slot .w{display:flex;flex-wrap:wrap;gap:2px 18px;margin-bottom:6px}
+  .slot .w .ar{font-size:24px}
+  .line{padding:5px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+  .pc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:18px}
+  .pc>div{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:0}
+  .pc h3{margin:0 0 4px} .pc ul{margin:0;padding-left:18px} .pc li{margin:6px 0;font-size:15px}
+  .good h3{color:var(--correct)} .bad h3{color:var(--sign)}
+
+  .tw{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--raised)}
+  table.c{border-collapse:collapse;width:100%;min-width:720px;font-size:14.5px}
+  table.c th,table.c td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.c thead th{background:var(--fill);font:600 14px/18px var(--font-sans)}
+  table.c tbody th{font-weight:600;width:200px} table.c tr:last-child>*{border-bottom:0}
+  table.c .r{background:var(--select-soft)}
+
+  table.f{border-collapse:separate;border-spacing:3px;min-width:760px;width:100%;table-layout:fixed}
+  table.f th{font:600 13px/15px var(--font-sans);text-align:center;padding:2px} table.f th .ar{display:block;font-weight:400;font-size:17px;line-height:1.5}
+  table.f th.row{width:196px;text-align:left} table.f th.row .ar{display:inline;margin-left:6px}
+  table.f th.row small{display:block;font:12px/15px var(--font-sans);color:var(--sign)}
+  table.f td{height:34px;border-radius:6px;background:var(--ground);border:1px solid var(--line)}
+  table.f td.mir{opacity:.4} table.f td.x{border:0;background:repeating-linear-gradient(45deg,var(--fill),var(--fill) 4px,transparent 4px,transparent 8px)}
+  table.f td.ex{background:var(--select-soft);border-color:var(--select-line);text-align:center;font:600 12px/1 var(--font-sans);opacity:1}
+
+  .rule{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:12px}
+  .rule>div{background:var(--select-soft);border-radius:12px;padding:12px 16px;min-width:0}
+  .mx{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;min-width:0}
+  .mx h3{font:600 21px/1.25 var(--font-serif);margin:0 0 4px} .mx h3 .who{margin-left:8px}
+  .mx>p{margin:4px 0 0}
+  .draw{overflow-x:auto;margin-top:14px;padding-bottom:4px} .draw>div{display:flex;gap:18px;align-items:center;width:max-content}
+  .draw .part{border:1px solid var(--line);background:var(--ground);border-radius:12px;padding:10px 12px}
+  .draw .part.in{border:2px solid var(--sign)}
+  .draw .part>b{display:block;font:600 13px/17px var(--font-sans);margin-bottom:2px} .draw .part>span{display:block;font-size:12.5px;line-height:17px;color:var(--ink-muted);margin-bottom:8px}
+  .draw .arrow{font:600 13px/16px var(--font-sans);color:var(--sign);text-align:center} .draw .arrow svg{display:block;margin:4px auto 0}
+  table.g{border-collapse:separate;border-spacing:3px}
+  table.g th{font:600 11.5px/14px var(--font-sans);color:var(--ink-muted);padding:0 3px;text-align:center;white-space:nowrap} table.g th[scope=row]{text-align:right}
+  table.g th .ar{font-size:15px;line-height:1.5;font-weight:400;color:var(--ink)}
+  table.g td{width:var(--w);height:var(--h);min-width:var(--w);border-radius:4px;background:var(--line);padding:0}
+  table.g td.d{background:repeating-linear-gradient(45deg,var(--fill),var(--fill) 3px,transparent 3px,transparent 6px)}
+  table.g td.h{background:var(--sign)} table.g td.dh{background:repeating-linear-gradient(45deg,var(--fill),var(--fill) 3px,transparent 3px,transparent 6px);outline:3px solid var(--sign)} table.g td.q{background:var(--select)} table.g td.e{opacity:.4}
+  .two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:14px}
+  .two .mx{margin:0} .two .mx>p{font-size:15px}
+  ul.plain{margin:14px 0 0;padding-left:20px;max-width:80ch} ul.plain li{margin:7px 0}
+  .splitrow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  @media(min-width:900px){.splitrow{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+  .splitrow .pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+  .splitrow .pair .slot{background:var(--raised)}
+  .gridpic{display:grid;gap:3px;width:max-content}
+  .gridpic i{width:13px;height:13px;border-radius:2px;background:var(--line)} .gridpic i.d{background:transparent} .gridpic i.h{background:var(--sign)}
+  .lay .where{font-size:13.5px;color:var(--ink-muted);margin:0 0 8px} .lay .tip{border-top:1px solid var(--line);padding-top:8px;font-size:14.5px;margin:0}
+  form.q{background:var(--raised);border:1px solid var(--line-strong);border-radius:14px;padding:16px;margin:16px 0 0}
+  form.q fieldset{border:0;padding:0;margin:0 0 12px;min-width:0} form.q legend{font:600 16px/22px var(--font-sans);margin-bottom:8px;padding:0}
+  form.q label.c{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;cursor:pointer;font-size:15px;background:var(--ground);margin-bottom:8px}
+  form.q label.c input{margin-top:5px;flex:none}
+  form.q label.c:has(input:checked){background:var(--select-soft);border-color:var(--select-line)}
+  form.q textarea{width:100%;font:15px/1.45 var(--font-sans);padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--ground);color:var(--ink);min-height:70px}
+  form.q button{background:var(--action);color:var(--on-action);border:0;border-radius:10px;padding:10px 20px;font:600 15px var(--font-sans);cursor:pointer}
+  form.q .queued{font-size:14px;color:var(--correct);margin-left:12px;display:none} form.q.is-queued .queued{display:inline}
+</style>
+</head>
+<body>
+
+<h1>The tip matrices</h1>
+<p>The section below is where we are now. The three layouts we compared to get here are further down.</p>
+
+<h2 id="latest" style="margin-top:28px">Latest: five matrices</h2>
+<p>There is one matrix for each row of the card. They all work the same way:</p>
+<div class="rule"><div><b>Outside</b> is what the person mixed up: what it was, against what they picked.</div><div><b>Inside a cell</b> is what kind of word it was. That only picks the right wording of the tip.</div></div>
+
+<div class="tw"><table class="c"><thead><tr><th>Matrix</th><th>Outside</th><th>Inside each cell</th><th>Copies</th><th>In the app?</th></tr></thead><tbody>
+<tr><th>1. Pronoun</th><td>Pronoun by pronoun<br>14 by 14</td><td>2 boxes: ordinary, nāqiṣ</td><td>3, one per tense</td><td>Not yet. Today it ignores what you picked</td></tr>
+<tr><th>2. Form</th><td>Form by form<br>10 by 10</td><td>Verb type by voice<br>6 by 2</td><td>3, one per tense</td><td>Not yet. Today it ignores what you picked</td></tr>
+<tr><th>3. Voice</th><td>Voice by voice<br>2 by 2</td><td>Form by verb type<br>10 by 6</td><td>2, past and present</td><td>Yes, no change</td></tr>
+<tr><th>4. Tense</th><td>Tense by tense<br>3 by 3</td><td>Form<br>10 boxes</td><td>1</td><td>Yes, no change</td></tr>
+<tr><th>5. Iʿrāb</th><td>State by state<br>4 by 4</td><td>Pronoun by verb type<br>12 by 6</td><td>1, present only</td><td>Yes, no change</td></tr>
+</tbody></table></div>
+<p class="small muted">With the copies for each tense, that's 10 grids in all. The command has no majhūl, so it has no voice matrix and its form cells are 6 by 1. Form IX has a place but no words yet. The code splits mithāl, ajwaf and nāqiṣ into wāw and yāʾ, and keeps two empty columns for lafīf, so "6 verb types" is 11 columns in the files.</p>
+
+<div id="five"></div>
+
+<h2 id="why-voice">Why voice has its own matrix when the form matrix has voice inside</h2>
+<p>Because inside the form matrix, voice is never the mistake. It only describes the word. Take <span class="ar">قُووِلَ</span> again, which is Form III and majhūl:</p>
+<div class="two" id="why"></div>
+<p>The voice matrix covers the blank diagonal: the form was right and the voice was wrong. The same is true the other way round. The voice matrix has form inside it, but it can't help someone who picked the wrong form.</p>
+<p class="small muted">You could store the voice tips on that blank diagonal, and it would hold the same information. I'd keep them apart so that each row of the card has one matrix of its own.</p>
+<p class="small muted">A few smaller tables stay as they are: the "both are right" tips, the rows for gender, person and number, and the tips for the other question types.</p>
+
+<h2 id="before">How we got here: three layouts for the pronoun matrix</h2>
+<p>Your two ideas and my suggestion, drawn out. Mine is your second idea with less inside each cell. Nothing is built yet.</p>
+
+<div class="three" id="three"></div>
+<p class="small muted">A <b>box</b> is one place a tip has to be filled in. You didn't mention tense, but all three layouts need it (<span class="ar">أَنْتَ</span> is <span class="ar">كَتَبْتَ</span> in the past and <span class="ar">تَكْتُبُ</span> in the present), so I added it to every count. Pronouns that are always spelled the same share a row.</p>
+
+<div class="follow" id="follow"><b>Follow one mistake through all three:</b></div>
+<p class="small muted">In each one the answer was <span class="ar">هُمْ</span> and you picked <span class="ar">هُنَّ</span>. The red outline shows where its tip is kept.</p>
+
+<h2 id="one">Layout 1: a matrix for every form and verb type</h2>
+<p><span class="who">Your first idea</span></p>
+<p>Each small square below is a whole pronoun by pronoun matrix. This wall is for one tense, so you need it three times.</p>
+<div class="scroll"><div class="wall" id="wall"></div></div>
+<div class="key"><span><i class="duo"></i>the same tips in every grey matrix</span><span><i class="duo q"></i>nāqiṣ, where tips change</span><span>Faded: no words in the app yet</span></div>
+<p class="path" id="path1"></p>
+<div class="pc">
+  <div class="good"><h3>Pros</h3><ul>
+    <li>Nothing is left out. Any form or verb type can have its own tip.</li>
+    <li>Each matrix is simple to read by itself.</li></ul></div>
+  <div class="bad"><h3>Cons</h3><ul>
+    <li><b id="n1"></b> boxes, and nearly all are copies. The form never changes a pronoun's ending: <span class="ar">يَكْتُبُونَ</span>, <span class="ar">يُكَاتِبُونَ</span> and <span class="ar">يَسْتَكْتِبُونَ</span> all end in <span class="ar">ـُونَ</span>.</li>
+    <li>To change which tip a mistake gets, you edit 50 matrices.</li>
+    <li>It can't help when someone mixes up two forms. That still needs the form matrix.</li></ul></div>
+</div>
+
+<h2 id="two">Layout 2: one matrix, with verb type and voice inside each cell</h2>
+<p><span class="who">Your second idea</span></p>
+<p>One matrix per tense. This is the present tense. Every cell holds 12 small boxes: 6 verb types across, 2 voices down. (The command has no majhūl, so only 6 there.) Click a cell to open it.</p>
+<div class="scroll"><p class="axis" style="margin:0 0 6px">Down the side: what it was. Along the top: what you picked.</p><table class="m" id="m2"></table></div>
+<div class="open"><b id="o2t"></b><div style="overflow-x:auto;padding:4px"><div class="drawer" id="o2"></div></div></div>
+<p class="path" id="path2"></p>
+<div class="pc">
+  <div class="good"><h3>Pros</h3><ul>
+    <li>One matrix per tense, so you can review it on one screen.</li>
+    <li>Form moves out to its own matrix, which is where it belongs. The form is the base of the word and the pronoun is its ends.</li>
+    <li>Every verb type has a place if it needs its own tip.</li></ul></div>
+  <div class="bad"><h3>Cons</h3><ul>
+    <li>10 of the 12 boxes always say the same thing. Only the two nāqiṣ boxes can differ.</li>
+    <li>Voice never changes the tip. <span class="ar">يَكْتُبُونَ</span> and <span class="ar">يُكْتَبُونَ</span> have the same ending, and so do <span class="ar">يَرْمُونَ</span> and <span class="ar">يُرْمَوْنَ</span>.</li>
+    <li>To change which tip a mistake gets, you edit 10 boxes.</li></ul></div>
+</div>
+
+<h2 id="three-l">Layout 3: one matrix, with ordinary and nāqiṣ inside each cell</h2>
+<p><span class="who rec">My suggestion</span></p>
+<p>This is layout 2 with the copies taken out. Each cell holds two boxes: one for nāqiṣ verbs and one for every other verb. You said this yourself: "if it's not equal to naqis, it's going to give me one thing, and if it's naqis, it's going to give me another thing."</p>
+<div class="tabs" id="tabs"></div>
+<div class="scroll"><p class="axis" style="margin:0 0 6px">Down the side: what it was. Along the top: what you picked. Click any cell.</p><table class="m" id="m3"></table></div>
+<div class="key"><span><i class="duo"></i>ordinary verbs</span><span><i class="duo q"></i>nāqiṣ, with its own tip</span><span><i class="duo same"></i>nāqiṣ, same tip as ordinary</span><span>Faded cells are the same pair the other way round</span></div>
+<div class="open"><b id="o3t"></b><div class="pair" id="o3"></div><p class="small muted" id="o3n"></p></div>
+<p class="path" id="path3"></p>
+<div class="pc">
+  <div class="good"><h3>Pros</h3><ul>
+    <li><b id="n3"></b> boxes, and <b id="n3s"></b> of those just reuse the ordinary tip. That leaves about <b id="n3d"></b> tips to read.</li>
+    <li>To change which tip a mistake gets, you edit 1 box.</li>
+    <li>You can read a whole tense on one screen, like the one above.</li></ul></div>
+  <div class="bad"><h3>Cons</h3><ul>
+    <li>Other verb types have no box of their own. A few words would want one: <span class="ar">لَمْ يَمُدَّ</span> ends in a fatḥa instead of a sukūn, and <span class="ar">آخُذُ</span> hides its prefix. We'd add a third box only to the cells that need it.</li></ul></div>
+</div>
+<p class="small muted">I checked this on the engine's words. Outside nāqiṣ, 41,528 of 42,592 words (97.5%) have the ordinary ending for their pronoun, whatever the form, verb type or voice. The rest are mostly words like <span class="ar">لَمْ يَمُدَّ</span>, or words where the root's own last letter joins the ending, like <span class="ar">يَزِنَّ</span> and <span class="ar">يَقْرَآنِ</span>. <b>This corrects what I told you in chat:</b> I said nāqiṣ needed three patterns. It doesn't. One nāqiṣ tip can say "the root's و or ي", and that fits all 9,174 nāqiṣ words I tried it on. I left out the majzūm ones, where some pronouns drop that letter (<span class="ar">لَمْ يَدْعُ</span>).</p>
+
+<h2 id="voice">Where voice goes</h2>
+<p><span class="who rec">New, from your question</span></p>
+<p>Voice changes the base of the word, not its ending, so it isn't in the pronoun matrix. Each row of the card has its own matrix, and <b>the row someone gets wrong decides which matrix we open.</b></p>
+<p>Take <span class="ar">قُووِلَ</span>. It's Form III, ajwaf, majhūl, <span class="ar">هُوَ</span>. Here are three different mistakes on that one word:</p>
+<div class="three" id="rows"></div>
+<p>So the matrices never have to be combined. Someone who gets two rows wrong sees two tips, one under each row. The app already works that way.</p>
+
+<h2 id="split">A pronoun tip for one form only</h2>
+<p><span class="who rec">New, from your question</span></p>
+<p>You split that one box by form. Here's a real case: <span class="ar">تَعَلَّمَ</span> is past tense, <span class="ar">هُوَ</span>. Its <span class="ar">ت</span> comes from Form V, but it looks like the <span class="ar">ت</span> of <span class="ar">هِيَ</span> in <span class="ar">تَكْتُبُ</span>. A tip about that is only true in Forms V and VI.</p>
+<div class="open"><b>Past tense: it was <span class="ar">هُوَ</span>, you picked <span class="ar">هِيَ</span></b>
+  <div class="splitrow">
+    <div class="slot"><h4>Ordinary verbs, split by form</h4>
+      <div class="pair">
+        <div class="slot hit"><h4>Forms V and VI</h4><div class="w"><span class="ar">تَعَلَّمَ</span><span class="ar">تَعَلَّمَتْ</span></div>
+          <div class="line">The <span class="ar">ت</span> in front is part of the form. It isn't <span class="ar">هِيَ</span>.</div>
+          <div class="line"><span class="ar">هُوَ</span> has no ending</div><div class="line"><span class="ar">هِيَ</span> ends in <span class="ar">ـَتْ</span></div></div>
+        <div class="slot"><h4>Every other form</h4><div class="w"><span class="ar">كَتَبَ</span><span class="ar">كَتَبَتْ</span></div>
+          <div class="line"><span class="ar">هُوَ</span> has no ending</div><div class="line"><span class="ar">هِيَ</span> ends in <span class="ar">ـَتْ</span></div></div>
+      </div></div>
+    <div class="slot q"><h4>Nāqiṣ verbs</h4><div class="w"><span class="ar">رَمَى</span><span class="ar">رَمَتْ</span></div>
+      <div class="line"><span class="ar">هُوَ</span> has no ending. The last letter belongs to the root</div><div class="line"><span class="ar">هِيَ</span> ends in <span class="ar">ـَتْ</span></div>
+      <p class="small muted">This one can be split the same way, for <span class="ar">تَسَمَّى</span>.</p></div>
+  </div>
+</div>
+<ul class="plain">
+  <li>You can split a box by form, verb type or voice. Only that box changes, and the rest of the matrix stays as it is.</li>
+  <li>The app already does this. In the voice matrix, the Form I ajwaf box is split by pronoun, because <span class="ar">قَالَ</span> has a tip and <span class="ar">قُلْتُ</span> has none yet.</li>
+  <li>In the code, a split box names every form. Two tips can never compete for the same word, which keeps your rule that every cell is written out.</li>
+  <li><b>The catch:</b> you can't see a split from the matrix unless it's marked, so the review page should put a mark on every split cell.</li>
+</ul>
+
+<h2 id="table">Side by side</h2>
+<div class="tw"><table class="c"><thead><tr><th></th><th>Layout 1<br>your first idea</th><th>Layout 2<br>your second idea</th><th class="r">Layout 3<br>my suggestion</th></tr></thead><tbody id="cmp"></tbody></table></div>
+
+<h2 id="form">The form matrix</h2>
+<p><span class="who">Your idea, and I'd keep it</span></p>
+<p>This goes with layout 2 or 3. It's for when someone mixes up two forms, such as picking Form III for a Form II word. You can only pick one form on the card, so a mistake always lands in exactly one cell.</p>
+<div class="scroll"><p class="axis" style="margin:0 0 6px">Down the side: what it was. Along the top: what you picked.</p><table class="f" id="mf"></table></div>
+<p class="small muted">There are 36 pairs, because Form IX has no words in the app yet. It also needs tense: Form IV's hamza is there in <span class="ar">أَكْتَبَ</span> and gone in <span class="ar">يُكْتِبُ</span>.</p>
+<p><b>Corrected after your question:</b> some of these cells need <b>verb type and voice</b> inside them. I had only said verb type. These are the two things you wanted inside the pronoun cells, and this is the matrix they belong in. Two examples:</p>
+<ul class="plain">
+  <li><b>Verb type:</b> "An alif after the first letter means Form III" is wrong for <span class="ar">قَالَ</span>, which is Form I.</li>
+  <li><b>Verb type and voice together:</b> <span class="ar">قَاوَلَ</span> (III) and <span class="ar">قَوَّلَ</span> (II) are easy to tell apart. In the majhūl they become <span class="ar">قُووِلَ</span> and <span class="ar">قُوِّلَ</span>, and the alif you'd look for is gone.</li>
+</ul>
+<p>As with the pronoun matrix, I'd split only the cells that need it.</p>
+
+<h2 id="miss">What a pronoun matrix can't answer</h2>
+<p>These are true of all three layouts.</p>
+<div class="tw"><table class="c"><thead><tr><th>What happened</th><th>Example</th><th>What we'd show</th></tr></thead><tbody>
+<tr><th>You were right but missed one</th><td><span class="ar">تَكْتُبُ</span> is both <span class="ar">هِيَ</span> and <span class="ar">أَنْتَ</span>, and you picked only <span class="ar">هِيَ</span></td><td>The "written the same, both are right" tip we already have</td></tr>
+<tr><th>You picked two wrong pronouns</th><td>It was <span class="ar">هُنَّ</span>, and you picked <span class="ar">هُمْ</span> and <span class="ar">هُمَا</span></td><td>Today's tip, which only explains what it was</td></tr>
+<tr><th>The card asked gender, person and number</th><td>You picked "feminine", not a pronoun</td><td>Those rows keep the tips they have now</td></tr>
+</tbody></table></div>
+
+<h2 id="pick">Your call</h2>
+<form class="q" data-lavish-question="layout" id="f1">
+  <fieldset><legend>1. Which layout for the pronoun matrix?</legend>
+    <label class="c"><input type="radio" name="layout" value="Layout 1: a matrix for every form and verb type"><span>Layout 1: a matrix for every form and verb type</span></label>
+    <label class="c"><input type="radio" name="layout" value="Layout 2: verb type and voice inside each cell"><span>Layout 2: verb type and voice inside each cell</span></label>
+    <label class="c"><input type="radio" name="layout" value="Layout 3: ordinary and naqis inside each cell"><span>Layout 3: ordinary and nāqiṣ inside each cell <span class="who rec">I'd pick this</span></span></label>
+  </fieldset>
+  <fieldset><legend>Anything to change?</legend><textarea name="note" aria-label="Anything to change"></textarea></fieldset>
+  <button type="submit">Queue this answer</button><span class="queued">Queued. Press Send to Agent when you're done.</span>
+</form>
+<form class="q" data-lavish-question="writing" id="f2">
+  <fieldset><legend>2. How should the tips in the cells be written?</legend>
+    <label class="c"><input type="radio" name="writing" value="Two lines: one line per pronoun, reused in every cell"><span><b>Two lines, like the cells you opened in layout 3.</b> Each pronoun's line is written once and reused. That's <b id="nl"></b> short lines for you to review. Fixing one fixes it everywhere. <span class="who rec">I'd pick this</span></span></label>
+    <label class="c"><input type="radio" name="writing" value="A handwritten sentence for every cell"><span><b>A handwritten sentence for every cell.</b> For example: "Both start with <span class="ar">يـ</span>, so look at the end. <span class="ar">ـُونَ</span> is <span class="ar">هُمْ</span> and <span class="ar">ـْنَ</span> is <span class="ar">هُنَّ</span>." It reads more naturally, but that's about <b id="nd"></b> sentences to review.</span></label>
+  </fieldset>
+  <button type="submit">Queue this answer</button><span class="queued">Queued. Press Send to Agent when you're done.</span>
+</form>
+
+<script>
+const DATA = {"words": {"madi": {"كتب": {"3ms": "كَتَبَ", "3md": "كَتَبَا", "3mp": "كَتَبُوا", "3fs": "كَتَبَتْ", "3fd": "كَتَبَتَا", "3fp": "كَتَبْنَ", "2ms": "كَتَبْتَ", "2md": "كَتَبْتُمَا", "2mp": "كَتَبْتُم", "2fs": "كَتَبْتِ", "2fd": "كَتَبْتُمَا", "2fp": "كَتَبْتُنَّ", "1s": "كَتَبْتُ", "1p": "كَتَبْنَا"}, "دعو": {"3ms": "دَعَا", "3md": "دَعَوَا", "3mp": "دَعَوْا", "3fs": "دَعَتْ", "3fd": "دَعَتَا", "3fp": "دَعَوْنَ", "2ms": "دَعَوْتَ", "2md": "دَعَوْتُمَا", "2mp": "دَعَوْتُم", "2fs": "دَعَوْتِ", "2fd": "دَعَوْتُمَا", "2fp": "دَعَوْتُنَّ", "1s": "دَعَوْتُ", "1p": "دَعَوْنَا"}, "رمي": {"3ms": "رَمَى", "3md": "رَمَيَا", "3mp": "رَمَوْا", "3fs": "رَمَتْ", "3fd": "رَمَتَا", "3fp": "رَمَيْنَ", "2ms": "رَمَيْتَ", "2md": "رَمَيْتُمَا", "2mp": "رَمَيْتُم", "2fs": "رَمَيْتِ", "2fd": "رَمَيْتُمَا", "2fp": "رَمَيْتُنَّ", "1s": "رَمَيْتُ", "1p": "رَمَيْنَا"}}, "mudari": {"كتب": {"3ms": "يَكْتُبُ", "3md": "يَكْتُبَانِ", "3mp": "يَكْتُبُونَ", "3fs": "تَكْتُبُ", "3fd": "تَكْتُبَانِ", "3fp": "يَكْتُبْنَ", "2ms": "تَكْتُبُ", "2md": "تَكْتُبَانِ", "2mp": "تَكْتُبُونَ", "2fs": "تَكْتُبِينَ", "2fd": "تَكْتُبَانِ", "2fp": "تَكْتُبْنَ", "1s": "أَكْتُبُ", "1p": "نَكْتُبُ"}, "دعو": {"3ms": "يَدْعُو", "3md": "يَدْعُوَانِ", "3mp": "يَدْعُونَ", "3fs": "تَدْعُو", "3fd": "تَدْعُوَانِ", "3fp": "يَدْعُونَ", "2ms": "تَدْعُو", "2md": "تَدْعُوَانِ", "2mp": "تَدْعُونَ", "2fs": "تَدْعِينَ", "2fd": "تَدْعُوَانِ", "2fp": "تَدْعُونَ", "1s": "أَدْعُو", "1p": "نَدْعُو"}, "رمي": {"3ms": "يَرْمِي", "3md": "يَرْمِيَانِ", "3mp": "يَرْمُونَ", "3fs": "تَرْمِي", "3fd": "تَرْمِيَانِ", "3fp": "يَرْمِينَ", "2ms": "تَرْمِي", "2md": "تَرْمِيَانِ", "2mp": "تَرْمُونَ", "2fs": "تَرْمِينَ", "2fd": "تَرْمِيَانِ", "2fp": "تَرْمِينَ", "1s": "أَرْمِي", "1p": "نَرْمِي"}}, "amr": {"كتب": {"2ms": "اُكْتُبْ", "2md": "اُكْتُبَا", "2mp": "اُكْتُبُوا", "2fs": "اُكْتُبِي", "2fd": "اُكْتُبَا", "2fp": "اُكْتُبْنَ"}, "دعو": {"2ms": "اُدْعُ", "2md": "اُدْعُوَا", "2mp": "اُدْعُوا", "2fs": "اُدْعِي", "2fd": "اُدْعُوَا", "2fp": "اُدْعُونَ"}, "رمي": {"2ms": "اِرْمِ", "2md": "اِرْمِيَا", "2mp": "اِرْمُوا", "2fs": "اِرْمِي", "2fd": "اِرْمِيَا", "2fp": "اِرْمِينَ"}}}, "cell": {"sālim": {"malum": ["يَكْتُبُونَ", "يَكْتُبْنَ"], "majhul": ["يُكْتَبُونَ", "يُكْتَبْنَ"]}, "mahmūz": {"malum": ["يَأْخُذُونَ", "يَأْخُذْنَ"], "majhul": ["يُؤْخَذُونَ", "يُؤْخَذْنَ"]}, "muḍāʿaf": {"malum": ["يَمُدُّونَ", "يَمْدُدْنَ"], "majhul": ["يُمَدُّونَ", "يُمْدَدْنَ"]}, "mithāl": {"malum": ["يَجِدُونَ", "يَجِدْنَ"], "majhul": ["يُوجَدُونَ", "يُوجَدْنَ"]}, "ajwaf": {"malum": ["يَقُولُونَ", "يَقُلْنَ"], "majhul": ["يُقَالُونَ", "يُقَلْنَ"]}, "nāqiṣ": {"malum": ["يَرْمُونَ", "يَرْمِينَ"], "majhul": ["يُرْمَوْنَ", "يُرْمَيْنَ"]}}};
+const ar = t => `<span class="ar">${t}</span>`;
+const $ = id => document.getElementById(id);
+
+// Each tense: the rows (slots that are always spelled alike share one), each pronoun's first letter, its ending, and its naqis line where that differs.
+const P = {
+  huwa:{n:'هُوَ',s:'3ms'}, huma:{n:'هُمَا',s:'3md'}, hum:{n:'هُمْ',s:'3mp'}, hiya:{n:'هِيَ',s:'3fs'}, humaf:{n:'هُمَا',x:'(f)',s:'3fd'}, hunna:{n:'هُنَّ',s:'3fp'},
+  anta:{n:'أَنْتَ',s:'2ms'}, antuma:{n:'أَنْتُمَا',s:'2md'}, antum:{n:'أَنْتُمْ',s:'2mp'}, anti:{n:'أَنْتِ',s:'2fs'}, antunna:{n:'أَنْتُنَّ',s:'2fp'}, ana:{n:'أَنَا',s:'1s'}, nahnu:{n:'نَحْنُ',s:'1p'},
+  hiyaanta:{n:'هِيَ',n2:'أَنْتَ',s:'3fs'}, humafantuma:{n:'هُمَا',x:'(f)',n2:'أَنْتُمَا',s:'3fd'} };
+const ends = e => `ends in ${ar(e)}`;
+const weak = `the root's ${ar('و')} or ${ar('ي')}`;
+const T = {
+  mudari:{label:'Present (muḍāriʿ)', rows:{
+    huwa:{p:'يـ',e:'',q:`has no ending. The last letter belongs to the root`}, huma:{p:'يـ',e:'ـَانِ',q:`ends in ${weak}, then ${ar('ـَانِ')}`}, hum:{p:'يـ',e:'ـُونَ'}, hunna:{p:'يـ',e:'ـْنَ',q:`ends in ${weak}, then ${ar('ـنَ')}`},
+    hiyaanta:{p:'تـ',e:'',q:`has no ending. The last letter belongs to the root`}, humafantuma:{p:'تـ',e:'ـَانِ',q:`ends in ${weak}, then ${ar('ـَانِ')}`}, antum:{p:'تـ',e:'ـُونَ'}, anti:{p:'تـ',e:'ـِينَ'}, antunna:{p:'تـ',e:'ـْنَ',q:`ends in ${weak}, then ${ar('ـنَ')}`},
+    ana:{p:'أ',e:''}, nahnu:{p:'نـ',e:''} }},
+  madi:{label:'Past (māḍī)', rows:{
+    huwa:{e:'',q:`has no ending. The last letter belongs to the root`}, huma:{e:'ـَا',q:`ends in ${weak}, then ${ar('ـَا')}`}, hum:{e:'ـُوا'}, hiya:{e:'ـَتْ'}, humaf:{e:'ـَتَا'}, hunna:{e:'ـنَ'}, anta:{e:'ـتَ'}, antuma:{e:'ـتُمَا'}, antum:{e:'ـتُم'}, anti:{e:'ـتِ'}, antunna:{e:'ـتُنَّ'}, ana:{e:'ـتُ'}, nahnu:{e:'ـنَا'} }},
+  amr:{label:'Command (amr)', rows:{
+    anta:{e:''}, antuma:{e:'ـَا',q:`ends in ${weak}, then ${ar('ـَا')}`}, antum:{e:'ـُوا'}, anti:{e:'ـِي'}, antunna:{e:'ـْنَ',q:`ends in ${weak}, then ${ar('ـنَ')}`} }} };
+for (const t of Object.values(T)) for (const r of Object.values(t.rows)) r.p ??= '';
+
+const name = k => ar(P[k].n) + (P[k].x ? ` ${P[k].x}` : '') + (P[k].n2 ? ` or ${ar(P[k].n2)}` : '');
+const head = k => `<span dir="ltr">${ar(P[k].n)}${P[k].x ? ` <small>${P[k].x}</small>` : ''}</span>` + (P[k].n2 ? `<br>${ar(P[k].n2)}` : '');
+// The first letter alone tells the two apart, so the ending, naqis or not, never comes into it.
+const startOnly = (a,b) => a.p !== b.p && a.e === b.e;
+const naqisDiffers = (a,b) => !startOnly(a,b) && !!(a.q || b.q);
+const pairs = t => { const k = Object.keys(T[t].rows); return k.flatMap((a,i) => k.slice(i+1).map(b => [T[t].rows[a],T[t].rows[b]])); };
+const all = Object.keys(T).flatMap(pairs);
+const N = { pairs: all.length, own: all.filter(([a,b]) => naqisDiffers(a,b)).length,
+  lines: Object.values(T).flatMap(t => Object.values(t.rows)).reduce((n,r) => n + 1 + (r.q ? 1 : 0), 0) };
+N.l1 = N.pairs * 60; N.l2 = (pairs('madi').length + pairs('mudari').length) * 12 + pairs('amr').length * 6; N.l3 = N.pairs * 2; N.tips = N.pairs + N.own;
+const f = n => n.toLocaleString('en-US');
+
+// The mistakes to follow.
+const EX = [
+  {w:'يَكْتُبُونَ', note:'sālim, Form I', type:0, voice:0, form:0},
+  {w:'يُعَلَّمُونَ', note:'sālim, Form II, majhūl', type:0, voice:1, form:1},
+  {w:'يَرْمُونَ', note:'nāqiṣ, Form I', type:5, voice:0, form:0} ];
+const TYPES = ['sālim','mahmūz','muḍāʿaf','mithāl','ajwaf','nāqiṣ'], FORMS = ['I','II','III','IV','V','VI','VII','VIII','IX','X'], VOICES = ['maʿrūf','majhūl'];
+const st = { ex:0, tense:'mudari', c2:['hum','hunna'], c3:['hum','hunna'] };
+
+// At a glance
+const mini = (n=11,c='currentColor') => { let s=''; for (let r=0;r<n;r++) for (let k=0;k<n;k++) if (r!==k) s += `<rect x="${k*4}" y="${r*4}" width="3" height="3" rx=".6" fill="${c}" opacity="${k>r?1:.35}"/>`; return `<svg viewBox="0 0 43 43" aria-hidden="true">${s}</svg>`; };
+const MINI = mini();
+const wallPic = `<svg viewBox="0 0 208 100" width="208" height="100" aria-hidden="true">${[0,1,2].map(d => Array.from({length:60},(_,i)=>{const c=i%10,r=Math.floor(i/10);return `<rect x="${c*18+14-d*7+ (2-d)*0}" y="${r*14+14-d*7}" width="15" height="11" rx="2" fill="${r===5?'#be9d60':'#8f8474'}" stroke="#f6f2ea" opacity="${d===2?1:.3}"/>`}).join('')).join('')}</svg>`;
+const cellPic = (w,h,parts) => `<svg viewBox="0 0 230 100" width="230" height="100" aria-hidden="true">${[0,1,2].map(d=>`<rect x="${14-d*6}" y="${14-d*6}" width="84" height="84" rx="6" fill="#fffdf8" stroke="#8f8474"/>`).join('')}${Array.from({length:49},(_,i)=>{const c=i%7,r=Math.floor(i/7);return r===c?'':`<rect x="${7+c*11}" y="${7+r*11}" width="9" height="9" rx="1.5" fill="${r===2&&c===4?'#b02e1c':'#e0d8ca'}"/>`}).join('')}<path d="M61 31 L128 20 M61 37 L128 80" stroke="#b02e1c" fill="none"/><rect x="128" y="16" width="96" height="68" rx="8" fill="#fffdf8" stroke="#b02e1c" stroke-width="2"/>${parts}</svg>`;
+const pic2 = cellPic(0,0,Array.from({length:12},(_,i)=>{const c=i%6,r=Math.floor(i/6);return `<rect x="${135+c*14}" y="${24+r*28}" width="11" height="24" rx="2" fill="${c===5?'#be9d60':'#8f8474'}"/>`}).join(''));
+const pic3 = cellPic(0,0,`<rect x="137" y="24" width="36" height="52" rx="4" fill="#8f8474"/><rect x="179" y="24" width="36" height="52" rx="4" fill="#be9d60"/>`);
+$('three').innerHTML = [
+  ['#one','Your first idea','Layout 1: a matrix for every form and verb type',wallPic,f(N.l1),'boxes, in 60 matrices per tense'],
+  ['#two','Your second idea','Layout 2: verb type and voice inside each cell',pic2,f(N.l2),'boxes, in 1 matrix per tense'],
+  ['#three-l','My suggestion','Layout 3: ordinary and nāqiṣ inside each cell',pic3,f(N.l3),'boxes, in 1 matrix per tense'],
+].map(([h,w,t,p,n,s],i) => `<a class="lay${i===2?' rec':''}" href="${h}"><div class="pic">${p}</div><span class="who${i===2?' rec':''}">${w}</span><b class="t">${t}</b><span class="big">${n}</span><span class="sub">${s}</span></a>`).join('');
+$('n1').textContent=f(N.l1); $('n3').textContent=f(N.l3); $('n3s').textContent=f(N.pairs-N.own); $('n3d').textContent=$('nd').textContent=f(N.tips); $('nl').textContent=N.lines;
+
+$('cmp').innerHTML = [
+  ['Matrices per tense','60','1','1'],
+  ['Inside each cell','One tip','12 boxes: 6 verb types by 2 voices','2 boxes: ordinary and nāqiṣ'],
+  ['Boxes for all three tenses',f(N.l1),f(N.l2),f(N.l3)],
+  ['Tips that are really different',`About ${N.tips}`,`About ${N.tips}`,`About ${N.tips}`],
+  ['Changing which tip an ordinary mistake gets','Edit 50 matrices','Edit 10 boxes','Edit 1 box'],
+  ['Rewording a tip','Edit it once','Edit it once','Edit it once'],
+  ['Reviewing one tense','60 screens','1 screen, with 12 boxes to open in each cell','1 screen, with 2 boxes in each cell'],
+  ['A verb type needs its own tip later','Already has a place','Already has a place','Add a box to that cell'],
+  ['Mixing up two forms','Needs the form matrix too','Form matrix','Form matrix'],
+].map(([h,a,b,c]) => `<tr><th>${h}</th><td>${a}</td><td>${b}</td><td class="r">${c}</td></tr>`).join('');
+
+function matrix(el, tense, sel, inner, onPick) {
+  const rows = T[tense].rows, ks = Object.keys(rows);
+  el.innerHTML = `<thead><tr><th class="row"></th>${ks.map(k=>`<th scope="col">${head(k)}</th>`).join('')}</tr></thead><tbody>` + ks.map((a,i) =>
+    `<tr><th class="row" scope="row">${head(a)}</th>` + ks.map((b,j) => i===j ? '<td><div class="blank"></div></td>' :
+      `<td><button type="button" class="cell${j<i?' mir':''}${sel[0]===a&&sel[1]===b?' on':''}" data-a="${a}" data-b="${b}" aria-label="It was ${P[a].n}, picked ${P[b].n}">${inner(rows[a],rows[b])}</button></td>`).join('') + '</tr>').join('') + '</tbody>';
+  el.querySelectorAll('.cell').forEach(c => c.onclick = () => onPick([c.dataset.a,c.dataset.b]));
+}
+const twelve = `<span class="six">${Array.from({length:12},(_,i)=>`<i class="${i%6===5?'q':''}"></i>`).join('')}</span>`;
+
+function tipLines(a, b, rows, naqis) {
+  const A = rows[a], B = rows[b];
+  if (startOnly(A,B)) return [`Look at the first letter.`, `${name(a)} starts with ${ar(A.p)}`, `${name(b)} starts with ${ar(B.p)}`];
+  const one = (k,r) => { const e = naqis && r.q ? r.q : r.e ? ends(r.e) : 'has no ending'; return `${name(k)} ${r.p && A.p!==B.p ? `starts with ${ar(r.p)} and ` : ''}${e}`; };
+  return [A.p && A.p===B.p ? `Both start with ${ar(A.p)}, so look at the end.` : A.p ? 'Look at both ends of the word.' : 'Look at the end of the word.', one(a,A), one(b,B)];
+}
+
+function draw() {
+  const ex = EX[st.ex];
+  document.querySelectorAll('#follow .chip').forEach((c,i) => c.setAttribute('aria-pressed', i===st.ex));
+  // 1
+  $('wall').innerHTML = '<span></span>' + FORMS.map(x=>`<span class="axis ct">${x}</span>`).join('') + TYPES.map((t,ti) =>
+    `<span class="axis">${t}</span>` + FORMS.map((fm,fi) => { const off = fm==='IX' || (fm==='VII' && (ti===1||ti===3)); return `<div class="mini${ti===5?' nq':''}${off?' off':''}${ti===ex.type&&fi===ex.form?' hit':''}" title="${t}, Form ${fm}">${MINI}</div>`; }).join('')).join('');
+  $('path1').innerHTML = `${ar(ex.w)}: find the matrix for <b>${TYPES[ex.type]}, Form ${FORMS[ex.form]}</b>, then the cell for ${ar('هُمْ')} and ${ar('هُنَّ')}.`;
+  // 2
+  matrix($('m2'),'mudari',st.c2,()=>twelve,c=>{st.c2=c;draw();});
+  const [a2,b2] = st.c2, onEx2 = a2==='hum'&&b2==='hunna', rows = T.mudari.rows;
+  $('o2t').innerHTML = `Opened: it was ${name(a2)}, you picked ${name(b2)}`;
+  const diff = naqisDiffers(rows[a2],rows[b2]);
+  $('o2').innerHTML = '<span></span>' + TYPES.map(t=>`<span class="h">${t}</span>`).join('') + VOICES.map((v,vi) => `<span class="h">${v}</span>` + TYPES.map((t,ti) => {
+    const w = onEx2 ? DATA.cell[t][vi?'majhul':'malum'] : null;
+    return `<div class="box${ti===5&&diff?' q':''}${onEx2&&ti===ex.type&&vi===ex.voice?' hit':''}">${w?ar(w[0])+ar(w[1]):''}${ti===5&&diff?'nāqiṣ tip':'ordinary tip'}</div>`; }).join('')).join('');
+  $('path2').innerHTML = `${ar(ex.w)}: open the cell for ${ar('هُمْ')} and ${ar('هُنَّ')}, then take the <b>${TYPES[ex.type]}, ${VOICES[ex.voice]}</b> box.`;
+  // 3
+  $('tabs').innerHTML = Object.entries(T).map(([k,t])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${k===st.tense}">${t.label}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { st.tense=b.dataset.t; st.c3 = b.dataset.t==='amr'?['antum','antunna']:['hum','hunna']; draw(); });
+  matrix($('m3'),st.tense,st.c3,(a,b)=>`<i class="duo"></i><i class="duo ${naqisDiffers(a,b)?'q':'same'}"></i>`,c=>{st.c3=c;draw();});
+  const [a,b] = st.c3, R = T[st.tense].rows, W = DATA.words[st.tense], onEx3 = st.tense==='mudari'&&a==='hum'&&b==='hunna', nq = ex.type===5;
+  $('o3t').innerHTML = `Opened: it was ${name(a)}, you picked ${name(b)}`;
+  const slot = (title, cls, words, lines) => `<div class="slot ${cls}"><h4>${title}</h4>${words}<p class="small muted" style="margin:0 0 4px">${lines[0]}</p>${lines.slice(1).map(l=>`<div class="line">${l}</div>`).join('')}</div>`;
+  const ws = rk => { const x=W[rk][P[a].s], y=W[rk][P[b].s]; return `<div class="w">${ar(x)}${x===y?'<span class="small muted" style="align-self:center">written the same here, so both are right</span>':ar(y)}</div>`; };
+  const own = naqisDiffers(R[a],R[b]);
+  $('o3').innerHTML = slot('Ordinary verbs', onEx3&&!nq?'hit':'', ws('كتب'), tipLines(a,b,R,false)) +
+    slot(own?'Nāqiṣ verbs':'Nāqiṣ verbs: same tip', (own?'q':'')+(onEx3&&nq?' hit':''), ws('رمي')+ws('دعو'), tipLines(a,b,R,own));
+  $('o3n').innerHTML = `The tip wording is my draft. The Arabic words come from the engine.` + (st.tense==='mudari' ? ` After ${ar('لَنْ')} and ${ar('لَمْ')} some endings lose their ${ar('ن')}, such as ${ar('ـُونَ')} becoming ${ar('ـُوا')}. The real tips will say so, as today's do.` : '');
+  $('path3').innerHTML = `${ar(ex.w)}: open the cell for ${ar('هُمْ')} and ${ar('هُنَّ')}, then take the <b>${nq?'nāqiṣ':'ordinary'}</b> box.` + (nq ? '' : ' Both of the sālim examples land in this same box.');
+}
+EX.forEach((e,i) => { const b=document.createElement('button'); b.type='button'; b.className='chip'; b.innerHTML=ar(e.w)+e.note; b.onclick=()=>{st.ex=i;st.tense='mudari';st.c2=['hum','hunna'];st.c3=['hum','hunna'];draw();}; $('follow').append(b); });
+
+// The five matrices, each drawn as its outside and one opened cell
+const g = ({cols,rows,hit,diag,w=24,h=18,empty=[],dh}) => `<table class="g" style="--w:${w}px;--h:${h}px"><thead><tr><th></th>${cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.map((x,i)=>`<tr><th scope="row">${x}</th>${cols.map((c,j)=>`<td class="${dh&&dh[0]===i&&dh[1]===j?'dh':diag&&i===j?'d':hit&&hit[0]===i&&hit[1]===j?'h':empty.includes(j)?'e':''}"></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const PR = Object.keys(T.mudari.rows).map(k => `<span dir="ltr">${ar(P[k].n)}${P[k].x?` ${P[k].x}`:''}</span>${P[k].n2?`<br>${ar(P[k].n2)}`:''}`);
+const P12 = ['هُوَ','هُمَا','هُمْ','هِيَ','هُمَا','أَنْتَ','أَنْتُمَا','أَنْتُمْ','أَنْتِ','أَنْتُمَا','أَنَا','نَحْنُ'].map(ar);
+const ARROW = `<div class="arrow">open<br>the cell<svg width="46" height="14" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7 H42 M36 2 L43 7 L36 12" stroke="currentColor" fill="none" stroke-width="2"/></svg></div>`;
+const pics = (o,i) => `<div class="draw"><div><div class="part"><b>Outside: ${o[0]}</b><span>What it was, down. What they picked, along the top.</span>${o[1]}</div>${ARROW}<div class="part in"><b>Inside: ${i[0]}</b><span>${i[1]}</span>${i[2]}</div></div></div>`;
+$('five').innerHTML = [
+  ['1. Pronoun matrix','To build',`Opened when the <b>Pronoun</b> row is wrong. It explains how to tell two pronouns' endings apart. Example: the word is ${ar('يَكْتُبُونَ')}, it was ${ar('هُمْ')}, and they picked ${ar('هُنَّ')}.`,
+    pics(['14 by 14 pronouns',g({cols:PR,rows:PR,hit:[2,3],diag:true,w:40,h:20})],['2 boxes','Ordinary or nāqiṣ',g({cols:['ordinary','nāqiṣ'],rows:[''],hit:[0,0],w:64,h:64})]),
+    `Pronouns that are always spelled the same share a line, so the real size is 13 by 13 in the past, 11 by 11 in the present (drawn here) and 5 by 5 in the command. One box can be split further, such as by form for ${ar('تَعَلَّمَ')}.`],
+  ['2. Form matrix','To build',`Opened when the <b>Form</b> row is wrong. It explains how to tell two forms apart by the letters added to the root. Example: the word is ${ar('قُووِلَ')}, it was Form III, and they picked Form II.`,
+    pics(['10 by 10 forms',g({cols:FORMS,rows:FORMS,hit:[2,1],diag:true,w:26,h:17,empty:[8]})],['6 by 2','Verb type along the top, voice down',g({cols:TYPES,rows:VOICES,hit:[1,4],w:50,h:40})]),
+    `You were right about the inside: verb type and maʿrūf or majhūl. In most cells all 12 boxes will share one tip.`],
+  ['3. Voice matrix','In the app',`Opened when the <b>Voice</b> row is wrong. It explains how to tell maʿrūf from majhūl by the vowels. Example: the word is ${ar('قُووِلَ')}, it was majhūl, and they picked maʿrūf.`,
+    pics(['2 by 2 voices',g({cols:VOICES,rows:VOICES,hit:[1,0],diag:true,w:54,h:40})],['10 by 6','Form along the top, verb type down',g({cols:FORMS,rows:TYPES,hit:[4,2],w:30,h:20,empty:[8]})]),
+    `There are only two voices, so the outside has one possible mix-up. Nearly all of this matrix is its inside, which is why I'd been calling it "form by verb type".`],
+  ['4. Tense matrix','In the app',`Opened when the <b>Tense</b> row is wrong. It explains how to tell past, present and command apart. Example: the word is ${ar('تَعَلَّمَ')}, it was past, and they picked present.`,
+    pics(['3 by 3 tenses',g({cols:['past','present','command'],rows:['past','present','command'],hit:[0,1],diag:true,w:58,h:30})],['10 boxes','One for each form',g({cols:FORMS,rows:[''],hit:[0,4],w:30,h:44,empty:[8]})]),''],
+  ['5. Iʿrāb matrix','In the app',`Opened when the <b>Iʿrāb</b> row is wrong. It explains how to tell marfūʿ, manṣūb, majzūm and mabnī apart by the last letter. Example: the word is ${ar('يَكْتُبَ')}, it was manṣūb, and they picked marfūʿ.`,
+    pics(['4 by 4 states',g({cols:['marfūʿ','manṣūb','majzūm','mabnī'],rows:['marfūʿ','manṣūb','majzūm','mabnī'],hit:[1,0],diag:true,w:50,h:26})],['12 by 6','Pronoun along the top, verb type down',g({cols:P12,rows:TYPES,hit:[0,0],w:34,h:20})]),
+    `It has 12 pronouns, not 14, because ${ar('هُنَّ')} and ${ar('أَنْتُنَّ')} are always mabnī in the present and have their own small table. Past and command words are always mabnī, so they share one tip.`],
+].map(([t,b,w,d,n]) => `<div class="mx"><h3>${t}<span class="who${b==='To build'?' rec':''}">${b}</span></h3><p>${w}</p>${d}${n?`<p class="small muted" style="margin-top:10px">${n}</p>`:''}</div>`).join('');
+$('why').innerHTML = [
+  ['They said Form II, majhūl','The form is wrong and the voice is right.',g({cols:FORMS,rows:FORMS,hit:[2,1],diag:true,w:24,h:16,empty:[8]}),`The form matrix has a cell for this: it was III, they picked II. Inside that cell, we use the majhūl box because the word is majhūl.`],
+  ['They said Form III, maʿrūf','The form is right and the voice is wrong.',g({cols:FORMS,rows:FORMS,dh:[2,2],diag:true,w:24,h:16,empty:[8]}),`The form matrix has nothing here. It was III and they picked III, which is the blank diagonal. So we open the <b>voice matrix</b>: it was majhūl, they picked maʿrūf.`],
+].map(([t,a,d,w]) => `<div class="mx"><h3>${t}</h3><p>${a}</p><div class="draw"><div><div class="part"><b>The form matrix</b><span>What it was, down. What they picked, along the top.</span>${d}</div></div></div><p style="margin-top:10px">${w}</p></div>`).join('');
+
+// One word, three mistakes, three matrices
+const gp = (cols,rows,hc,hr,diag) => `<span class="gridpic" style="grid-template-columns:repeat(${cols},13px)">${Array.from({length:cols*rows},(_,i)=>{const c=i%cols,r=Math.floor(i/cols);return `<i class="${c===hc&&r===hr?'h':diag&&c===r?'d':''}"></i>`}).join('')}</span>`;
+$('rows').innerHTML = [
+  ['They said maʿrūf','Voice matrix',gp(10,6,2,4),'Forms along the top, verb types down the side. Open <b>Form III, ajwaf</b>.',`In the majhūl, Form III's alif turns into a ${ar('و')}. ${ar('قَاوَلَ')} becomes ${ar('قُووِلَ')}.`,'The app has this matrix. Today this cell holds the general "ḍamma then kasra" tip.'],
+  ['They said Form II','Form matrix',gp(10,6,1,2,true),'It was III, you picked II. Open the <b>ajwaf, majhūl</b> box in that cell.',`${ar('قُووِلَ')} has two letters after the ${ar('ق')}: Form III's alif turned into ${ar('و')}, then the root's own. Form II has one letter with a shadda: ${ar('قُوِّلَ')}.`,'This is the one I missed. It needs verb type and voice together.'],
+  [`They said ${ar('هِيَ')}`,'Pronoun matrix',gp(10,6,3,0,true),`It was ${ar('هُوَ')}, you picked ${ar('هِيَ')}. Open the <b>ordinary</b> box.`,`${ar('هُوَ')} has no ending. ${ar('هِيَ')} ends in ${ar('ـَتْ')}: ${ar('قُووِلَتْ')}.`,'Form, verb type and voice make no difference here.'],
+].map(([m,x,g,w,t,n])=>`<div class="lay"><div class="pic">${g}</div><span class="who">${x}</span><b class="t" style="min-height:0">${m}</b><p class="where">${w}</p><p class="tip">${t}</p><p class="small muted" style="margin-top:8px">${n}</p></div>`).join('');
+
+// Form matrix
+const FP = ['فَعَلَ','فَعَّلَ','فَاعَلَ','أَفْعَلَ','تَفَعَّلَ','تَفَاعَلَ','اِنْفَعَلَ','اِفْتَعَلَ','اِفْعَلَّ','اِسْتَفْعَلَ'];
+const FN = {0:`${ar('مَدَّ')} and ${ar('قَالَ')} look different`,1:`muḍāʿaf: ${ar('مَدَّدَ')}`,2:`ajwaf: ${ar('قَاوَلَ')}, hamza first: ${ar('آخَذَ')}`,5:`ajwaf: ${ar('تَقَاوَلَ')}`,7:`mithāl: ${ar('اِتَّصَلَ')}`};
+$('mf').innerHTML = `<thead><tr><th class="row"></th>${FORMS.map((x,i)=>`<th scope="col">${x}${ar(FP[i])}</th>`).join('')}</tr></thead><tbody>` + FORMS.map((x,i)=>`<tr><th class="row" scope="row">${x} ${ar(FP[i])}${FN[i]?`<small>${FN[i]}</small>`:''}</th>`+FORMS.map((y,j)=>`<td class="${i===j||i===8||j===8?'x':j<i?'mir':''}${i===1&&j===2?' ex':''}">${i===1&&j===2?'II or III':''}</td>`).join('')+'</tr>').join('')+'</tbody>';
+
+// Forms: one prompt for each answer
+[['f1','layout'],['f2','writing']].forEach(([id,key]) => $(id).addEventListener('submit', e => {
+  e.preventDefault(); const d = new FormData(e.currentTarget), v = d.get(key), note = (d.get('note')||'').trim(); if (!v && !note) return;
+  const text = `${key==='layout'?'Pronoun matrix layout':'How tips are written'}: ${v||'no pick'}${note?`. Note: ${note}`:''}`;
+  window.lavish?.queuePrompt(text, {tag:'choice', text, element:e.currentTarget, queueKey:key, data:{question:key, answer:v, note}});
+  e.currentTarget.classList.add('is-queued'); }));
+document.querySelectorAll('form.q').forEach(q => q.addEventListener('input', () => q.classList.remove('is-queued')));
+draw();
+console.log('counts', JSON.stringify(N));
+</script>
+</body>
+</html>
