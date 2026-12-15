@@ -492,7 +492,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 - `ChartLineSection.swift` · 73 — The line that names the chart, and the button that opens it.
 - `ChartPickersSection.swift` · 64 — The three pickers that choose the chart: tense, voice and iʿrāb.
-- `ChartTableSection.swift` · 28 — The table: one row for each pronoun.
+- `ChartTableSection.swift` · 55 — The table: one row for each pronoun.
 - `FormChipsSection.swift` · 38 — A chip for every form the chosen verb has.
 - `TablesModel+Chart.swift` · 80 — The chart the shown verb and the pickers name, and what the screen needs to draw them.
 - `TablesModel+Search.swift` · 68 — The verbs the search matches, and the short list it shows of them.
@@ -612,7 +612,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 - `AppModel+More.swift` · 26 — The More tab's model, as the app makes it from its own settings.
 - `EngineReadState.swift` · 39 — Whether each verb type's engine has been read by the owner, as recorded. Only in a debug build.
-- `MoreAboutSection.swift` · 64 — About the app: how it works, the fonts' licences and the version.
+- `MoreAboutSection.swift` · 72 — About the app: how it works, reporting a problem, the fonts' licences and the version.
 - `MoreDebugModel+Types.swift` · 24 — The values the debug page's model hands to it. Only in a debug build.
 - `MoreDebugModel.swift` · 55 — What the debug page shows: the developer levers, and where each verb type's words come from. Only in a debug build.
 - `MoreDebugPage.swift` · 92 — The debug page: the developer levers, and each verb type's engine. Only in a debug build.
@@ -675,6 +675,14 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `QuizGuideTarget.swift` · 22 — What on the Quiz screen a callout can point at, each a named anchor the screen sets.
 - `QuizGuideWording.swift` · 91 — The callouts each quiz type's first question shows, as a table, and the words on the callout's buttons.
 - `QuizModel+GuideStage.swift` · 16 — Where the question on screen stands, as the callouts read it.
+
+**Features/Report/**
+
+- `ProblemReport.swift` · 73 — A problem the student reports: what it is about, what kind it is, and their note.
+- `ReportDestination.swift` · 59 — Where a report is posted: a Google Form, by its response URL and its fields' entry ids.
+- `ReportForm.swift` · 128 — The Report a problem form: what is sent, a category, a note, Send.
+- `ReportModel.swift` · 56 — What the report form holds while it is open, and its sending.
+- `ReportWording.swift` · 71 — The report form's words, and the text a report is sent as.
 
 **Features/Shared/**
 
@@ -1237,6 +1245,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `RenderedViewScan.swift` · 74 — One walk over a drawn view's pixels, which finds how much, where and how long a set of pixels is.
 - `RenderedViewSpan.swift` · 17 — Where across a drawn view one colour is found, for finding where a rule or a word sits.
 - `RenderedViewSwatch.swift` · 17 — The pixel a colour is drawn as, for checking what one point of a drawn view shows.
+- `ReportTests.swift` · 84 — *(no opening comment)*
 - `ResultsAnswers.swift` · 250 — Answers built by hand, one for each kind of question, and a finished run made of them, for the Results model's tests.
 - `ResultsByQuestionTests.swift` · 62 — Results' By question, from answers built by hand: a parse card counted once in each row, the rows worst first, and the ties.
 - `ResultsExplanationTests.swift` · 82 — The pop-up each line of a miss card opens, from answers built by hand: a parse row's is the quiz's Explain card, a choice's and a typed answer's are worded from the miss.
@@ -1321,4 +1330,4 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `WhyRightAnswersTests.swift` · 26 — The right answer's word: what is read before it in the sign ink, the word itself uncoloured, in one run of text.
 - `WhySideBySideTests.swift` · 36 — The side-by-side's word: the letters that differ in the given ink, the rest uncoloured, in one run of text.
 
-*1142 files.*
+*1148 files.*

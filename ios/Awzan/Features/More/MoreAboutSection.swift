@@ -1,9 +1,9 @@
-// About the app: how it works, the fonts' licences and the version.
+// About the app: how it works, reporting a problem, the fonts' licences and the version.
 
 import SwiftUI
 
-/// "About", then How it works, which opens the welcome screen again, a Licences row
-/// that opens the licence texts, and the version.
+/// "About", then How it works, which opens the welcome screen again, Report a problem,
+/// which opens the report form, a Licences row that opens the licence texts, and the version.
 ///
 /// Used by: the More screen.
 struct MoreAboutSection: View {
@@ -13,12 +13,17 @@ struct MoreAboutSection: View {
     @Binding var showsLicences: Bool
     /// What How it works does: puts the welcome screen up.
     let openWelcome: () -> Void
+    /// Whether the report form is up. Its own, since the form is a sheet, not a pushed page.
+    @State private var showsReport = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space1) {
             SectionLabel(MoreCopy.aboutSection)
             ListGroup {
                 ListRow(WelcomeWording.howItWorksRow, subtitle: WelcomeWording.howItWorksSubtitle, action: openWelcome)
+                ListRow(ReportWording.moreRow, subtitle: ReportWording.moreRowSubtitle) {
+                    showsReport = true
+                }
                 ListRow(MoreCopy.licencesRow, subtitle: MoreCopy.licencesSubtitle(model.licences)) {
                     showsLicences = true
                 }
@@ -27,6 +32,9 @@ struct MoreAboutSection: View {
         }
         .navigationDestination(isPresented: $showsLicences) {
             MoreLicencesPage(model: model)
+        }
+        .sheet(isPresented: $showsReport) {
+            ReportForm(model: ReportModel(subject: .app, appVersion: model.version)) { showsReport = false }
         }
     }
 
