@@ -4,7 +4,8 @@ import Foundation
 
 /// Every word the report form shows, and how a report reads in the sheet it lands in.
 ///
-/// Used by: ReportForm, MoreAboutSection (the row), ReportDestination (the sent text); ReportTests.
+/// Used by: ReportForm, MoreAboutSection (the row), ChartTableSection (the line), ReportDestination
+/// (the sent text); ReportTests.
 enum ReportWording {
     static let title = "Report a problem"
     static let cancel = "Cancel"
@@ -20,6 +21,8 @@ enum ReportWording {
     static let failed = "It didn't send. Check your connection and try again."
     static let notSetUp = "Reports can't be sent from this build yet."
     static let close = "Close"
+    static let chartLine = "Something wrong in this chart?"
+    static let chartLink = "Report it"
 
     /// The chip's words for a category.
     static func label(of category: ReportCategory) -> String {
@@ -48,12 +51,16 @@ enum ReportWording {
     /// The lines of the "Sent with your report" box, which are also what is sent.
     ///
     ///     .app        →  ["From More"]
+    ///     .chart      →  ["Verb نَصَرَ يَنْصُرُ · root نصر", "Chart Form I · māḍī · maʿrūf"]
     ///     .question   →  ["Word تُسَمِّجِينَ", "Break down the word · Pronoun",
     ///                     "You picked: they two (m) هُمَا", "The app said: you (f) أَنْتِ"]
     static func details(of subject: ReportSubject) -> [String] {
         switch subject {
         case .app:
             return ["From More"]
+        case .chart(let chart):
+            return [[chart.citation.map { "Verb \($0)" }, "root \(chart.rootLetters)"].compactMap { $0 }.joined(separator: " · "),
+                    "Chart \(chart.chartTitle)"]
         case .question(let question):
             return ["Word \(question.word)",
                     [question.quizName, question.rowName].compactMap { $0 }.joined(separator: " · "),

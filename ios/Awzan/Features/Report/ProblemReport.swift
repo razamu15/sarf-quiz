@@ -19,8 +19,8 @@ struct ProblemReport: Equatable {
     let appVersion: MoreModel.AppVersion?
 }
 
-/// What a report is about. From More it is the app as a whole; from a question it
-/// carries what the student saw.
+/// What a report is about. From More it is the app as a whole; from a question or a
+/// Tables chart it carries what the student saw.
 ///
 /// Used by: ProblemReport, ReportModel, ReportForm (the "Sent with your report" box).
 enum ReportSubject: Equatable {
@@ -28,6 +28,22 @@ enum ReportSubject: Equatable {
     case app
     /// Opened from a question, with what was on screen.
     case question(ReportedQuestion)
+    /// Opened under a Tables chart.
+    case chart(ReportedChart)
+}
+
+/// A Tables chart as the student saw it.
+///
+///     root نصر · citation "نَصَرَ يَنْصُرُ" · chart "Form I · māḍī · maʿrūf"
+///
+/// Used by: ReportSubject.chart; ChartTableSection builds it.
+struct ReportedChart: Equatable {
+    /// The root's three letters, which name the verb even when the engine has no citation.
+    let rootLetters: String
+    /// Nil when the engine can't write one for this form.
+    let citation: String?
+    /// The chart's own line: "Form I · māḍī · maʿrūf".
+    let chartTitle: String
 }
 
 /// A question as the student saw it, written out as the text the form shows and sends.

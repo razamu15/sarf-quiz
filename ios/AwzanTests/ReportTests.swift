@@ -40,6 +40,13 @@ struct ReportTests {
         ])
     }
 
+    @Test func aChartSendsItsVerbAndLine() {
+        let chart = ReportedChart(rootLetters: "نصر", citation: "نَصَرَ يَنْصُرُ", chartTitle: "Form I · māḍī · maʿrūf")
+        #expect(ReportWording.details(of: .chart(chart)) == ["Verb نَصَرَ يَنْصُرُ · root نصر", "Chart Form I · māḍī · maʿrūf"])
+        let noCitation = ReportedChart(rootLetters: "ضرب", citation: nil, chartTitle: "Form VIII · māḍī · maʿrūf")
+        #expect(ReportWording.details(of: .chart(noCitation)).first == "root ضرب")
+    }
+
     @Test func everyCategoryHasItsOwnSentName() {
         let names = ReportCategory.allCases.map(ReportWording.sentName(of:))
         #expect(Set(names).count == ReportCategory.allCases.count)
