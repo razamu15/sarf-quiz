@@ -1,20 +1,26 @@
-// The floating row: how many to play, and Start, off with a line saying why when the setup gives no question.
+// The floating row: the ⓘ that lists what the setup asks, how many to play, and Start, off with a line saying why when the setup gives no question.
 
 import SarfCore
 import SarfQuiz
 import SwiftUI
 
-/// The floating Start row, from the last count that landed and the draft's length.
+/// The floating Start row, from the last count that landed and the draft's length,
+/// with an ⓘ at its start that opens what the setup asks, while that setting is on.
 /// Start reads only "Start"; the count is not on it. A setup that gives no question
 /// says "Nothing — widen the selection" above the row and Start is off. So does a
 /// Start that drew no question, in its own words, until the draft changes.
 ///
-///     ( 5 | 15 | ∞ )  (          Start          )
+///     (i) ( 5 | 15 | ∞ )  (        Start        )
+///
+/// The whole row waits for the first count, so the ⓘ never opens with nothing to list.
 ///
 /// Used by: PracticeScreen, which floats it above the tab bar and says what Start
 /// does; the previews below.
 struct PracticeStartRowSection: View {
     let model: PracticeModel
+    /// What the ⓘ does: puts up what the setup asks. Nil while "Show what a setup asks"
+    /// is off, and the row has no ⓘ.
+    let openSetupAsks: (() -> Void)?
     // CHOICE: the screen says what Start does; the row starts nothing itself.
     /// What Start does: the screen's.
     let start: () -> Void
@@ -30,6 +36,9 @@ struct PracticeStartRowSection: View {
     private func row(_ counted: CountedSetup) -> some View {
         FloatingStartRow(
             availability: Self.availability(counted, startGaveNoQuestion: model.startGaveNoQuestion),
+            leadingButton: openSetupAsks.map { open in
+                IconAction(PracticeSetupAsksWording.buttonLabel, systemImage: "info.circle", action: open)
+            },
             lengthLabel: PracticeWording.lengthLabel,
             lengths: Self.lengths,
             length: Self.length(model.draft, choose: model.choose),
@@ -76,7 +85,7 @@ struct PracticeStartRowSection: View {
 
 #if DEBUG
 #Preview("PracticeStartRowSection · first open, Paper", traits: .sizeThatFitsLayout) {
-    PracticeStartRowSection(model: .preview(), start: {})
+    PracticeStartRowSection(model: .preview(), openSetupAsks: {}, start: {})
         .frame(width: 390)
         .padding(.top, Midad.space10)
         .background(Midad.ground)
@@ -86,7 +95,7 @@ struct PracticeStartRowSection: View {
     PracticeStartRowSection(model: .preview { draft, _ in
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
-    }, start: {})
+    }, openSetupAsks: nil, start: {})
     .frame(width: 390)
     .padding(.top, Midad.space10)
     .background(Midad.ground)

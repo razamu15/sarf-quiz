@@ -1,4 +1,4 @@
-// The Practice tab: a title row with a ? button, a line under it, three cards, one open at a time, and the length and Start floating above the tab bar.
+// The Practice tab: a title, a line under it, three cards, one open at a time, and the ⓘ, the length and Start floating above the tab bar.
 
 import SarfCore
 import SarfQuiz
@@ -13,19 +13,19 @@ import UIKit
 /// cards, reads which keyboards the student has added, puts up the sheet asking
 /// for the Arabic one, and puts up the pop-up that lists what the setup asks.
 ///
-///     Practice                                                    (?)   (setting on)
+///     Practice
 ///     Build a quiz on exactly the ṣarf you want to practise.
 ///     What kind of question     Break down the word                  ⌄
 ///     Which verbs               Sound · Forms I, II, X               ⌄
 ///     Which charts              māḍī · muḍāriʿ · maʿrūf · marfūʿ     ⌄
 ///     ─ ─ ─ ─ ─ fade, floating ─ ─ ─ ─ ─
-///     ( 5 | 15 | ∞ )  (          Start          )
+///     (i) ( 5 | 15 | ∞ )  (        Start        )      ⓘ while the setting is on
 ///
 /// Used by: RootView (the Practice tab).
 struct PracticeScreen: View {
     let model: PracticeModel
     /// The "Show what a setup asks" setting, read each time the screen draws, so a
-    /// change on More shows here with no relaunch. On, the title row has a ? button.
+    /// change on More shows here with no relaunch. On, the floating row starts with an ⓘ.
     let showsWhatASetupAsks: @MainActor () -> Bool
     /// The word on the doer's row, read each time the screen draws, so a change on the
     /// debug page shows here with no relaunch. The setup pop-up names the row with it.
@@ -48,11 +48,7 @@ struct PracticeScreen: View {
             // CHOICE: `space5` between the cards, closed or open, roomier than the
             // design's 12pt, as the owner asked.
             VStack(alignment: .leading, spacing: Midad.space5) {
-                ScreenTitle(PracticeWording.screenTitle, line: PracticeWording.screenLine) {
-                    if showsWhatASetupAsks() {
-                        PracticeSetupAsksButton(isEnabled: model.counted != nil) { showsSetupAsks = true }
-                    }
-                }
+                ScreenTitle(PracticeWording.screenTitle, line: PracticeWording.screenLine)
                 card(.quizType, answer: PracticeCardAnswers.quizType(model.draft)) {
                     PracticeQuizTypeSection(model: model)
                 }
@@ -79,7 +75,8 @@ struct PracticeScreen: View {
         .groundBehindTheStatusBar()
         // The page scrolls under the floating row, and its end clears it.
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            PracticeStartRowSection(model: model) {
+            PracticeStartRowSection(model: model,
+                                    openSetupAsks: showsWhatASetupAsks() ? { showsSetupAsks = true } : nil) {
                 Task { await start() }
             }
         }
@@ -87,7 +84,7 @@ struct PracticeScreen: View {
         .onAppear { model.recountIfOutOfDate() }
         .arabicKeyboardSheet(isPresented: $asksForArabicKeyboard)
         .sheet(isPresented: $showsSetupAsks) {
-            // The button is disabled until a count has landed, so there is one to show.
+            // The ⓘ is in the row, which waits for the first count, so there is one to show.
             if let counted = model.counted {
                 PracticeSetupAsksSheet(counted: counted, doerRowName: doerRowName()) { showsSetupAsks = false }
             }
@@ -142,7 +139,7 @@ struct PracticeScreen: View {
                    showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
 }
 
-#Preview("PracticeScreen · the ? button, Paper") {
+#Preview("PracticeScreen · the ⓘ button, Paper") {
     PracticeScreen(model: .preview(), showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
 }
 

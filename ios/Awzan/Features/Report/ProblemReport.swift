@@ -6,7 +6,7 @@ import Foundation
 /// no device id.
 ///
 ///     subject  .app                      category .typo   note "Licences says Newsreadr"
-///     subject  .question(تُسَمِّجِينَ …)   category .wrongAnswerMarked
+///     subject  .question(تُسَمِّجِينَ …)   category .wrongAnswerMarked   note ""
 ///
 /// Used by: ReportModel (builds it on Send), ReportDestination (turns it into form fields);
 /// ReportTests.
@@ -26,7 +26,7 @@ struct ProblemReport: Equatable {
 enum ReportSubject: Equatable {
     /// Opened from More: nothing is known but the version.
     case app
-    /// Opened from a question, with what was on screen.
+    /// Opened from a question, in the quiz bar or the open answer sheet, with what was on screen.
     case question(ReportedQuestion)
     /// Opened under a Tables chart.
     case chart(ReportedChart)
@@ -44,21 +44,6 @@ struct ReportedChart: Equatable {
     let citation: String?
     /// The chart's own line: "Form I · māḍī · maʿrūf".
     let chartTitle: String
-}
-
-/// A question as the student saw it, written out as the text the form shows and sends.
-///
-///     word تُسَمِّجِينَ · quiz "Break down the word" · row "Pronoun"
-///     picked ["they two (m) هُمَا"] · app said ["you (f) أَنْتِ"]
-///
-/// Used by: ReportSubject.question.
-struct ReportedQuestion: Equatable {
-    let word: String
-    let quizName: String
-    /// The row the student was looking at; nil for a question with no rows.
-    let rowName: String?
-    let picked: [String]
-    let appSaid: [String]
 }
 
 /// What kind of problem it is. The order is the form's.

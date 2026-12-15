@@ -63,14 +63,16 @@ public enum QuizBarProgress {
 }
 
 /// The quiz's top bar: ✕ to quit at the left, then the ticks and the count, or, in an
-/// endless session, the score and *End quiz*.
+/// endless session, the score and *End quiz*; last, an optional faint icon button.
 ///
+///     ✕  ━━ ━━ ── ── ──  3 of 5  (!)
 ///     QuizBar(.fixedLength(now: 1, total: 5, count: "2 of 5"), quitLabel: "Quit") { quit() }
 ///
 /// Used by: QuizBarSection, the quiz screen's top bar; the gallery's QuizComponentsBench.
 public struct QuizBar: View {
     private let progress: QuizBarProgress
     private let quitLabel: String
+    private let endButton: IconAction?
     private let onQuit: () -> Void
 
     @ScaledMetric(relativeTo: .body) private var quitIconSize: CGFloat = 18
@@ -78,9 +80,13 @@ public struct QuizBar: View {
 
     /// - Parameters:
     ///   - quitLabel: what VoiceOver says for the ✕.
-    public init(_ progress: QuizBarProgress, quitLabel: String, onQuit: @escaping () -> Void) {
+    ///   - endButton: an icon at the bar's right end, in the faintest ink, its label
+    ///     spoken only; nil draws none.
+    public init(_ progress: QuizBarProgress, quitLabel: String, endButton: IconAction? = nil,
+                onQuit: @escaping () -> Void) {
         self.progress = progress
         self.quitLabel = quitLabel
+        self.endButton = endButton
         self.onQuit = onQuit
     }
 
@@ -122,6 +128,19 @@ public struct QuizBar: View {
                 Button(endLabel, action: onEnd)
                     .buttonStyle(.midadSmall)
             }
+            if let endButton {
+                Button(action: endButton.action) {
+                    Image(systemName: endButton.systemImage)
+                        .font(.system(size: quitIconSize, weight: .medium))
+                        .foregroundStyle(Midad.inkFaint)
+                        .frame(width: Midad.tapTarget, height: Midad.tapTarget)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                // As the ✕ does at the left: the glyph on the gutter, the tap area past it.
+                .padding(.trailing, -10)
+                .accessibilityLabel(endButton.label)
+            }
         }
         .frame(minHeight: Midad.tapTarget)
         .environment(\.layoutDirection, .leftToRight)
@@ -152,6 +171,11 @@ public struct QuizBar: View {
         QuizBar(.fixedLength(now: 9, total: 10, count: "10 of 10"), quitLabel: "Quit") {}
         // Endless: the score, and a way out.
         QuizBar(.endless(right: 12, wrong: 3, endLabel: "End quiz") {}, quitLabel: "Quit") {}
+        // With an icon at the end, before Check and after.
+        QuizBar(.fixedLength(now: 2, total: 5, count: "3 of 5"), quitLabel: "Quit",
+                endButton: IconAction("Report a problem", systemImage: "exclamationmark.bubble") {}) {}
+        QuizBar(.endless(right: 4, wrong: 1, endLabel: "End quiz") {}, quitLabel: "Quit",
+                endButton: IconAction("Report a problem", systemImage: "exclamationmark.bubble") {}) {}
     }
     .frame(width: 370)
     .padding(Midad.space4)

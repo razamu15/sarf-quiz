@@ -26,7 +26,7 @@ title on the left, current value or a one-line description beneath, chevron or c
 | | **Default quiz length** | 5 · 10 · 20 · ∞ | Default **10**. Seeds Practice's length control; a choice made in Practice is per-session and does not write back. |
 | | **Arabic text size** | *see Q-15* | Prototype default `large`, currently a read-only row. |
 | | **Ask the doer by** 🔒 D-105 | Auto · Pronoun · Split | Default **Auto**: the full pronoun when a card asks three or more things, gender, person and number when it asks fewer. |
-| | **Show what a setup asks** 🔒 D-102 | on / off | Default **on**. Shows the ? button on Practice. |
+| | **Show what a setup asks** 🔒 D-102 · D-125 | on / off | Default **on**. Under its name, the line **"An ⓘ beside Start on Practice that lists what the quiz will ask."** Shows the ⓘ at the start of Practice's floating row. |
 | | **Explain buttons** 🔒 D-85 · D-108 | on / off | Default **on** (Q-21). A student setting. Under its name, the line **"On a missed row, a button that explains the mistake."** When off, a checked parse card has no *Explain* buttons. It was the first setting row that carries a line under its name. |
 | | **Show history** 🔒 D-91 | on / off | Default **on**. Whether the Stats page has its History segment, the list of past quizzes. Off, the page is Stats alone; answers are saved either way. |
 | | **Stats and history** 🔒 D-91 | opens the page | The last row of Study, under the settings. Subtitle **"Your mistakes, weak spots and every past quiz"**. With *Show history* off it reads **Stats**, **"Your mistakes, weak spots and accuracy"**. |
@@ -35,6 +35,7 @@ title on the left, current value or a one-line description beneath, chevron or c
 | | **Gender** | m / f · Colour · Stripe · None | Default **m / f**. How each row's gender shows. |
 | **Your data** | **Delete my history** | destructive row, its title in Midād's sign red (owner, 2026-11-11) | Subtitle: **"N answers stored on this device"**, or **"Nothing stored yet"**. |
 | **About** | **How it works** 🔒 D-84 | opens the welcome screen | First row of About. Subtitle **"What a drill asks, in three steps"**. Reopens the [welcome screen](07-welcome.md) over the tabs; both its buttons then land on Home at its root. |
+| | **Report a problem** 🔒 D-124 | opens the report form | Subtitle **"A wrong answer, word, tip or typo"**. The form sends *From More* and the version, a category (*Wrong answer marked · Wrong word · Tip is wrong · Typo · Other*) and an optional note; nothing else. It posts to a Google Form whose answers land in a Sheet; until that form exists, Send is off and the form says so. The same form opens from the quiz bar, the opened answer sheet and under a Tables chart. |
 | | **Privacy policy** | link | Required by the App Store. |
 | | **Licences** | link | The bundled fonts are **SIL OFL** — the licence text has to ship with them (D-59). |
 | | **Version** | value | |

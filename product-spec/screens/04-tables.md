@@ -109,6 +109,7 @@ If a chart truly does not exist for the selection: *"This verb has no chart for 
 - Row: **the pronoun** (small English + the Arabic pronoun) and **the word** at `arabic-title` size. Order = classic sarf order: 3rd (he, they two m, they m, she, they two f, they f) → 2nd (six) → 1st (I, we).
 - **The amr has six** (2nd person only). The count on the line is derived — **never a fixed "14"**.
 - Never wrap an Arabic word onto a second line.
+- 🔒 **D-124** Under the last row, a **faint line**: *Something wrong in this chart? Report it* (`ink-faint`, *Report it* underlined), in the room already below the chart, so it adds no height. It opens the report form with the verb (citation and root) and the chart's line.
 - The **three-column paradigm grid is not deleted** — it is the *quiz's* peek (D-45): a glance mid-question wants the whole chart at once with its neighbours visible; a browse wants one row per ṣīgha and room to scroll. Same `fullTable()` underneath, **two shapes**, a second view and no model change. At the largest text sizes the peek falls back to this list.
 
 ## What neither shape can do yet

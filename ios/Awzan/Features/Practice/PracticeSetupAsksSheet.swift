@@ -1,4 +1,4 @@
-// The pop-up behind Practice's ? button: the kinds the setup asks and each kind it does not ask.
+// The pop-up behind Practice's ⓘ button: the kinds the setup asks and each kind it does not ask.
 
 import SarfCore
 import SarfQuiz
@@ -16,7 +16,7 @@ import SwiftUI
 ///     This setup asks                                   Done
 ///     Nothing — widen the selection
 ///
-/// Used by: PracticeScreen, as the sheet its ? button opens; the previews below.
+/// Used by: PracticeScreen, as the sheet its ⓘ button opens; the previews below.
 struct PracticeSetupAsksSheet: View {
     let counted: CountedSetup
     /// The word on the doer's row, from the setting.

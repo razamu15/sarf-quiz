@@ -9,9 +9,9 @@ import SwiftUI
 ///
 ///     ScreenTitle("Sarf Quiz", arabic: "الصَّرْف")
 ///     ScreenTitle("Practice", line: "Build a quiz on exactly the ṣarf you want to practise.")
-///     ScreenTitle("Practice", line: "…") { Button { … } label: { … } }
+///     ScreenTitle("Practice") { Button { … } label: { … } }   a button at the row's end; no screen has one today
 ///
-/// Used by: HomeScreen; PracticeScreen, with its line and its ? button; ResultsHeadSection, with the setup as its line; the
+/// Used by: HomeScreen; PracticeScreen, with its line; ResultsHeadSection, with the setup as its line; the
 /// gallery's PracticeHomeBench; and ScreenTitleTests.
 public struct ScreenTitle<Trailing: View>: View {
     private let title: String

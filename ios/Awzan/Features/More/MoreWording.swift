@@ -39,7 +39,7 @@ extension MoreModel.SettingRow {
     var note: String? {
         switch id {
         case .whyButtons: "On a missed row, a button that explains the mistake."
-        case .showWhatASetupAsks: "A ? button on Practice that lists what the quiz will ask."
+        case .showWhatASetupAsks: "An ⓘ beside Start on Practice that lists what the quiz will ask."
         case .doerQuestionStyle:
             "Auto asks the full pronoun when a card asks three or more things, and gender, person and number when it asks fewer."
         case .aiExplain, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs, .doerRowName,

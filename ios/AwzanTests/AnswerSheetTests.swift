@@ -112,6 +112,20 @@ struct AnswerSheetTests {
         #expect(eight > two * 3)
     }
 
+    /// An end button is drawn after the tips, as a `lineStrong` outline the width of the details.
+    @Test func anEndButtonIsDrawnAfterTheTips() throws {
+        let tips = [AnswerSheetTip(rowName: "Pronoun", line: TipLine(rule: "The ending is أَنْتِ.", arabicExample: nil))]
+        let drawn = try RenderedView(
+            AnswerSheetDetails(diff: nil, incorrectRows: nil, facts: Self.noFacts, tips: tips,
+                               endButton: IconAction("Report a problem", systemImage: "exclamationmark.bubble") {})
+                .frame(width: 350))
+        let outline = try #require(drawn.bounds(of: Midad.lineStrong, tolerance: 2))
+        // The small button's 36pt, at the very foot of the details.
+        #expect(abs(outline.height - 36) < 1.5, "\(outline)")
+        #expect(abs(outline.maxY - drawn.size.height) < 1.5, "\(outline) \(drawn.size)")
+        #expect(outline.width > 340, "\(outline)")
+    }
+
     /// A tip's row name is drawn above it, in semibold: the same name draws more ink set
     /// as a row name than as the start of the tip's own line.
     @Test func aTipsRowNameIsDrawnInSemibold() throws {

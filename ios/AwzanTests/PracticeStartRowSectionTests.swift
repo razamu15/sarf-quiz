@@ -111,7 +111,7 @@ struct PracticeStartRowSectionTests {
     /// On first open the section draws the ready row, with no count anywhere.
     @Test func onFirstOpenTheSectionDrawsTheReadyRow() throws {
         let model = rig.model(recount: rig.counter.recount)
-        let drawn = try RenderedView(PracticeStartRowSection(model: model, start: {}).frame(width: 390))
+        let drawn = try RenderedView(PracticeStartRowSection(model: model, openSetupAsks: nil, start: {}).frame(width: 390))
         #expect(try drawn.difference(from: RenderedView(row(.ready))).area == 0)
     }
 
@@ -122,7 +122,7 @@ struct PracticeStartRowSectionTests {
         model.toggle(Tense.madi)
         model.toggle(Tense.mudari)
         #expect(await HeldRecount.ended(model.runningRecount))
-        let drawn = try RenderedView(PracticeStartRowSection(model: model, start: {}).frame(width: 390))
+        let drawn = try RenderedView(PracticeStartRowSection(model: model, openSetupAsks: nil, start: {}).frame(width: 390))
         #expect(try drawn.difference(from: RenderedView(row(
             .blocked(reason: "Nothing — widen the selection")))).area == 0)
         // The comparison sees the line's words, so a match above means something.
@@ -138,7 +138,7 @@ struct PracticeStartRowSectionTests {
     @Test func theRowTheSectionDrawsChoosesALengthAndStarts() async throws {
         let model = rig.model(recount: rig.counter.recount)
         var starts = 0
-        let section = PracticeStartRowSection(model: model) { starts += 1 }
+        let section = PracticeStartRowSection(model: model, openSetupAsks: nil) { starts += 1 }
         let rows = StoredValues.all(FloatingStartRow<QuizPlan.Length>.self, in: section.body)
         try #require(rows.count == 1)
         let row = rows[0]
