@@ -8,7 +8,7 @@ import SwiftUI
 /// reach at once, and the rest scrolls above it when it doesn't fit.
 ///
 ///     Abwab
-///     The easiest way to learn ṣarf
+///     The best way to learn ṣarf
 ///     ① Read an Arabic verb · ② Break it down · ③ Learn from every mistake
 ///     [ Start ]
 ///
