@@ -7,13 +7,23 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
-## 2026-12-15 — tip examples on ف ع ل
+## 2026-12-15 — user testing, round 5: fixes, tips on ف ع ل, and a page of designs to pick
 
-On branch `u/ut5-fal`. Not merged, not pushed.
+On branch `u/ut5` (with `u/ut5-fal` merged in). Not merged into main, not pushed.
 
-- **430 tips** about a sālim word now show ف ع ل, in the example and the sentence (نَصَرَ · نَصَرُوا → فَعَلَ · فَعَلُوا).
-- **Kept a real verb:** weak, muḍāʿaf and mahmūz tips, the muʿtal pronoun tips (yours to fix), and Form I maṣdars.
-- **The check** now takes ف ع ل's words in every form and bāb, as well as the lexicons'. The README says the new rule.
+- **Fixed:** a lightbulb beside every tip; no scroll bar in the answer sheet; the See why chevron moves with the
+  sheet instead of trailing it. Quit, once something is answered, now shows the summary with *You stopped after 7 of
+  20.* Spec D-116 and D-117, ledger D160 and D161.
+- **Tips on ف ع ل:** 430 tips about a sālim word use ف ع ل in the example and the sentence. Weak, muḍāʿaf and mahmūz
+  tips keep a real verb; the muʿtal pronoun tips are left for you. Spec D-118, ledger D162.
+- **Report an error:** decided as an in-app form posting to a web service (D-119, D163). Nothing built yet.
+- **Designs to pick:** `.lavish/user-testing-5/` (untracked): walkthrough copy to edit, the pull-up tab on every
+  answer, the Practice ? at the bottom, the Explain card over the full table, dimming in Night, where Report sits and
+  which service, and three Results directions.
+- Tests, the parts touched: SarfQuiz cover and run 105, the app's Results, quit, sheet and history suites, SarfTips
+  133, the tip editor 14. All pass. Played in the simulator: tips, scrolling, the chevron on video, Quit to Results.
+- **Waiting on you:** the two photos in your Photos app (pronoun 1 right 1 wrong; Voice has no tip), which this session
+  couldn't open.
 
 ## 2026-12-12 — every tip rewritten after the owner's own ṣarf notes
 
