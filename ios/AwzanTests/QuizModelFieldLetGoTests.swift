@@ -48,7 +48,7 @@ struct QuizModelFieldLetGoTests {
     }
 
     /// A word typed and checked: a write from the field after Check leaves the graded answer as it was. ✕ and
-    /// Quit then end the run, and a write after that does nothing either.
+    /// Quit then end the run and show Results, and a write after that does nothing either.
     @Test func checkThenQuit() throws {
         let closes = CoverCloses()
         let (cover, model) = try coverOnWriteTheWord(.fixed(5), closes: closes)
@@ -63,7 +63,8 @@ struct QuizModelFieldLetGoTests {
 
         cover.quit()
         model.enterText(text)
-        #expect(closes.count == 1)
+        // Something was answered, so Quit shows Results rather than closing.
+        #expect(closes.count == 0)
         #expect(model.run.submission == typed)
         #expect(model.run.answers == [answer])
     }
@@ -79,7 +80,7 @@ struct QuizModelFieldLetGoTests {
         cover.quit()
         model.enterText("يَنْ")
 
-        #expect(closes.count == 1)
+        #expect(closes.count == 0)
         #expect(model.run.answers.count == 1)
         #expect(model.run.submission == .typed(text: "يَنْ"))
     }

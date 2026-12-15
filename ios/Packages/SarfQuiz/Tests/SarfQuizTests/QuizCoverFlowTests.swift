@@ -56,6 +56,7 @@ struct QuizCoverFlowTests {
         cover.finish()
         guard case .results(let shown) = cover.page else { Issue.record("Results is not showing"); return }
         #expect(shown === run)
+        #expect(run.ending == .finished)
         #expect(run.endedAt == QuizCoverSamples.nineThirty)
         #expect(watch.closes == 0)
         #expect(watch.log(0) == ["open custom", "record produce", "record produce", "close"])
@@ -84,16 +85,28 @@ struct QuizCoverFlowTests {
         #expect(watch.log(0) == ["open endless", "close"])
     }
 
-    /// ✕ then Quit, with a question still to come: the run ends, its answer kept, and the cover closes
-    /// without Results.
-    @Test func quitEndsTheRunAndClosesTheCover() throws {
+    /// ✕ then Quit, with a question still to come: the run ends as quit, its answer kept, and Results
+    /// shows what was answered.
+    @Test func quitWithAnAnswerShowsResults() throws {
         let watch = CoverWatch()
         let cover = try watch.cover(.fixed(2), as: .custom)
         answer(cover.run)
         cover.quit()
-        #expect(watch.closes == 1)
+        guard case .results(let run) = cover.page else { Issue.record("Results is not showing"); return }
+        #expect(run === cover.run)
+        #expect(run.ending == .quit)
+        #expect(watch.closes == 0)
         #expect(cover.run.endedAt == QuizCoverSamples.nineThirty)
         #expect(watch.log(0) == ["open custom", "record produce", "close"])
+    }
+
+    /// ✕ with nothing answered: the run ends as quit and the cover closes, with no Results to show.
+    @Test func quitWithNothingAnsweredClosesTheCover() throws {
+        let watch = CoverWatch()
+        let cover = try watch.cover(.fixed(2), as: .custom)
+        cover.quit()
+        #expect(cover.run.ending == .quit)
+        #expect(watch.closes == 1)
     }
 
     /// Done closes the cover. The run ended when Results appeared, so its recorder hears nothing more.
@@ -109,7 +122,7 @@ struct QuizCoverFlowTests {
     }
 
     /// Same setup again keeps the cover up, with a new run of the same plan saved as a replay. A quit
-    /// then closes the replay's session in its own recorder.
+    /// then closes the replay's session in its own recorder, and shows its Results.
     @Test func sameSetupAgainKeepsTheCoverWithANewRun() throws {
         let watch = CoverWatch()
         let cover = try watch.cover(.fixed(1), as: .custom)
@@ -127,7 +140,7 @@ struct QuizCoverFlowTests {
 
         answer(replay)
         cover.quit()
-        #expect(watch.closes == 1)
+        #expect(watch.closes == 0)
         #expect(watch.log(0) == ["open custom", "record produce", "close"])
         #expect(watch.log(1) == ["open replay", "record produce", "close"])
     }

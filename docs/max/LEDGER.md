@@ -174,6 +174,10 @@ Your decisions. Every agent brief carries these.
 | D157 | **Ism āla: real words only.** Only verbs with a tool noun in the dictionary have one, stored with its English. Declined: building one by pattern for every verb (spec D-114). | 2026-12-12 |
 | D158 | **Ism ẓarf: Form I only**, by its rule with stored exceptions. Declined: every form (spec D-115). | 2026-12-12 |
 | D159 | **Tips are written the way the owner's own ṣarf notes explain things:** the sign, then why, broken down by verb type, with the notes' examples. Built on, not yet confirmed: terms are spelled as on the app's chips (majhūl, not majhool), and the notes' slang is left out. | 2026-12-12 |
+| D160 | **Every tip has its own lightbulb; the answer sheet shows no scroll bar** (spec D-116). | 2026-12-15 |
+| D161 | **Quit shows the summary** once something is answered, with *You stopped after 7 of 20.* A run now says how it ended (`QuizRunEnding`), so Results never works it out from counts. Declined: dropping the alert (spec D-117). | 2026-12-15 |
+| D162 | **Tip examples use فعل for sālim words**, real verbs for weak, doubled and hamzated ones; the owner rewrites the muʿtal pronoun tips (spec D-118). | 2026-12-15 |
+| D163 | **Report an error: an in-app form posting to a web service.** Placement and service still open. Declined: Mail draft, share sheet (spec D-119). | 2026-12-15 |
 
 ## Choices
 

@@ -88,6 +88,6 @@ enum ResultsRuns {
             guard run.hasNext else { break }
             run.advance()
         }
-        run.end()
+        run.end(.finished)
     }
 }

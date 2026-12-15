@@ -268,9 +268,9 @@ extension QuizRunStopTests {
 
     @Test func endingTwiceStops() async {
         let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
-            try await endedRun([try QuestionSamples.produce()]).end()
+            try await endedRun([try QuestionSamples.produce()]).end(.finished)
         }
-        #expect(standardError(result).contains("end() after the session ended"))
+        #expect(standardError(result).contains("end(_:) after the session ended"))
     }
 
     // MARK: Dispatch
@@ -305,7 +305,7 @@ private func checkedRun(_ questions: [Question]) throws -> QuizRun {
 @MainActor
 private func endedRun(_ questions: [Question]) throws -> QuizRun {
     let run = try checkedRun(questions)
-    run.end()
+    run.end(.finished)
     return run
 }
 

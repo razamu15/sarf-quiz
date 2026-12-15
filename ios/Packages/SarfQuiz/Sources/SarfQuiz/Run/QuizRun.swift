@@ -65,6 +65,9 @@ public final class QuizRun {
     /// it goes on.
     public internal(set) var endedAt: Date?
 
+    /// How the session ended: finished, or quit with questions left. Nil while it goes on.
+    public internal(set) var ending: QuizRunEnding?
+
     /// Told when the session begins, of each answer the moment it is graded,
     /// and when the session ends.
     let recorder: any SessionRecorder

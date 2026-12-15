@@ -5,6 +5,16 @@ import SarfQuiz
 import SarfTips
 
 extension ResultsModel {
+    /// A quiz quit before its last question: how many were answered, out of how many it had.
+    ///
+    ///     answered 7, length 20      You stopped after 7 of 20.
+    ///
+    /// Used by: ResultsModel.stoppedEarly, and the line under the score.
+    struct StoppedEarly: Hashable {
+        let answered: Int
+        let length: Int
+    }
+
     /// One wrong answer, as its miss card shows it: the word, its readings, what
     /// was said, and the tip that says why.
     ///

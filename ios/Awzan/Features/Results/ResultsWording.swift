@@ -20,6 +20,15 @@ extension ResultsModel {
     /// Used by: the score line.
     var scoreFraction: String { "\(score.correct) / \(score.answered)" }
 
+    /// The line under the score for a quiz that was quit; nil for one that was finished.
+    ///
+    ///     answered 7 of 20   →   You stopped after 7 of 20.
+    ///
+    /// Used by: the Results screen, under the score.
+    var stoppedEarlyLine: String? {
+        stoppedEarly.map { "You stopped after \($0.answered) of \($0.length)." }
+    }
+
     /// A row of By question's count, right over answered, with no spaces.
     ///
     ///     1 of 1   →   1/1

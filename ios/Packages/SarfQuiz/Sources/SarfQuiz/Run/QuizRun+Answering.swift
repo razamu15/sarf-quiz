@@ -95,15 +95,16 @@ extension QuizRun {
         submission = Submission(blankFor: currentQuestion.response)
     }
 
-    /// Ends the session, and tells the recorder when: Results appears, or the
-    /// student quits or ends an endless run. A session with no answers ends too,
-    /// and the recorder keeps nothing of it.
+    /// Ends the session the way it ended, and tells the recorder when: Results
+    /// appears, or the student quits or ends an endless run. A session with no
+    /// answers ends too, and the recorder keeps nothing of it.
     ///
     /// Used by: the quiz cover (See results and End quiz, through finish(); Quit, through quit()).
-    public func end() {
-        precondition(endedAt == nil, "end() after the session ended")
+    public func end(_ ending: QuizRunEnding) {
+        precondition(endedAt == nil, "end(_:) after the session ended")
         let endedAt = now()
         self.endedAt = endedAt
+        self.ending = ending
         recorder.close(endedAt: endedAt)
     }
 

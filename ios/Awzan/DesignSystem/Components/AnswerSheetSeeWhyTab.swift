@@ -44,6 +44,9 @@ struct AnswerSheetSeeWhyTab: View {
     }
 
     /// The up chevron: bouncing, or still under Reduce Motion or when asked to.
+    ///
+    /// A keyframe animator moves only the chevron's offset, frame by frame, so the chevron
+    /// travels with the sheet when it opens or closes, never behind it.
     @ViewBuilder private var chevron: some View {
         let image = Image(systemName: "chevron.up")
             .font(.system(size: chevronSize, weight: .semibold))
@@ -51,34 +54,13 @@ struct AnswerSheetSeeWhyTab: View {
         if reduceMotion || holdsStill {
             image
         } else {
-            image.phaseAnimator(Bounce.allCases) { chevron, bounce in
-                chevron.offset(y: bounce.offset)
-            } animation: { bounce in
-                bounce.motion
-            }
-        }
-    }
-
-    /// The chevron's bounce, one step at a time: up quickly, down with a small spring,
-    /// then a rest before the next.
-    private enum Bounce: CaseIterable {
-        case resting, lifted, landed
-
-        /// How far up the chevron stands, in points.
-        var offset: CGFloat {
-            switch self {
-            case .resting, .landed: 0
-            case .lifted: -Midad.space1
-            }
-        }
-
-        /// The motion into this step.
-        var motion: Animation {
-            switch self {
-            case .lifted: .easeOut(duration: 0.25)
-            case .landed: .spring(duration: 0.45, bounce: 0.5)
-            // Landed and resting stand at the same place, so this is the pause.
-            case .resting: .linear(duration: 0.9)
+            image.keyframeAnimator(initialValue: CGFloat(0), repeating: true) { chevron, lift in
+                chevron.offset(y: lift)
+            } keyframes: { _ in
+                // Up quickly, down with a small spring, then a rest before the next bounce.
+                CubicKeyframe(-Midad.space1, duration: 0.25)
+                SpringKeyframe(0, duration: 0.45, spring: .init(duration: 0.45, bounce: 0.5))
+                LinearKeyframe(0, duration: 0.9)
             }
         }
     }

@@ -144,7 +144,7 @@ struct ResultsModelTests {
         try ResultsRuns.answer(run, right: true)
         run.advance()
         try ResultsRuns.answer(run, right: false)
-        run.end()
+        run.end(.finished)
         try #require(run.questions.count == 4, "the third check drew a fourth card")
         let model = ResultsModel(finished: run, doerRowName: .pronoun, readDayStreak: { 0 })
 
@@ -154,17 +154,31 @@ struct ResultsModelTests {
         let missed = [run.answers[0].question, run.answers[2].question]
         #expect(model.misses.map(\.wordSpec) == missed.map(\.wordSpec))
         #expect(model.exits == [.sameSetupAgain, .done])
+        #expect(model.stoppedEarlyLine == nil)
         let verdictCount = run.answers.map(\.verdicts.count).reduce(0, +)
         #expect(model.byQuestion.map(\.accuracy.answered).reduce(0, +) == verdictCount)
         let answeredWords = Set(run.answers.map { "\($0.question.wordSpec.rootKey) \(ResultsModel.word(of: $0.question))" })
         #expect(model.vocabulary.count == answeredWords.count)
     }
 
+    /// A quiz of three quit after the first: Results says how far it got. Endless
+    /// quizzes and finished ones say nothing of the kind.
+    @Test func aQuitRunSaysWhereItStopped() throws {
+        let run = try ResultsRuns.drawn(ResultsRuns.parsePlan(.fixed(3)), as: .custom, seed: 7)
+        try ResultsRuns.answer(run, right: true)
+        run.end(.quit)
+        let model = ResultsModel(finished: run, doerRowName: .pronoun, readDayStreak: { 0 })
+
+        #expect(model.stoppedEarly == ResultsModel.StoppedEarly(answered: 1, length: 3))
+        #expect(model.stoppedEarlyLine == "You stopped after 1 of 3.")
+        #expect(model.score.answered == 1)
+    }
+
     /// A run quit before its first check: no score to speak of, nothing missed,
     /// no rows, no words, and the same two ways out.
     @Test func aRunWithNoAnswersHasNothingInIt() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.parsePlan(.fixed(3)), as: .custom, seed: 6)
-        run.end()
+        run.end(.quit)
         let model = ResultsModel(finished: run, doerRowName: .pronoun, readDayStreak: { 0 })
 
         #expect(model.sessionKind == .custom)

@@ -71,7 +71,7 @@ extension QuizCover {
         if !run.isEndless, run.answers.count < run.questions.count {
             preconditionFailure("finish() with a question left in a run of a set length")
         }
-        run.end()
+        run.end(.finished)
         // A session with nothing answered has no Results to show.
         if run.answers.isEmpty {
             closeCover()
@@ -80,15 +80,20 @@ extension QuizCover {
         }
     }
 
-    /// Ends the run and closes the cover, without Results. The answers given
-    /// are already saved, and stay.
+    /// Ends the run as quit. Results shows the questions answered so far; with
+    /// nothing answered the cover closes. The answers given are already saved, and stay.
     ///
-    /// Used by: the Quiz screen's ✕, once Quit is confirmed or when nothing was
-    /// answered.
+    /// Used by: the Quiz screen's ✕ and Quit, once Quit is confirmed or when nothing
+    /// was answered.
     public func quit() {
         guard case .quiz(let run) = page else { preconditionFailure("quit() is for the quiz page") }
-        run.end()
-        closeCover()
+        run.end(.quit)
+        // A session with nothing answered has no Results to show.
+        if run.answers.isEmpty {
+            closeCover()
+        } else {
+            page = .results(run)
+        }
     }
 
     /// Closes the cover from Results. The run ended when Results appeared.

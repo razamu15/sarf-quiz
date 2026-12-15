@@ -11,6 +11,7 @@ import SarfQuiz
 ///
 ///     sessionKind · quizType   custom · identify             Custom setup · Break down the word
 ///     score                    7 of 10 words right
+///     stoppedEarly             7 of 20 answered, when the quiz was quit; nil when finished
 ///     misses                   تَنْصُرُ, كَتَبْنَا, نُصِرَ       in the order asked
 ///     byQuestion               doer 7/10 · form 9/10 · …     worst first
 ///     vocabulary               تَنْصُرُ “she helps / will help” · …
@@ -34,6 +35,10 @@ struct ResultsModel {
     /// The words right out of the words answered. A parse card counts as one
     /// word, right only if every row is.
     let score: QuizScore
+
+    /// How far a quiz that was quit got: questions answered out of its length. Nil for a
+    /// finished quiz, and for an endless one, which has no length to stop short of.
+    let stoppedEarly: StoppedEarly?
 
     /// One for each wrong answer, in the order asked.
     let misses: [Miss]
@@ -84,6 +89,10 @@ struct ResultsModel {
         sessionKind = run.sessionKind
         quizType = run.plan.quizType
         score = run.score
+        stoppedEarly = switch run.ending {
+        case .quit where !run.isEndless: StoppedEarly(answered: run.answers.count, length: run.questions.count)
+        case .quit, .finished, nil: nil
+        }
         let wrongAnswers = run.answers.filter { !$0.isCorrect }
         misses = wrongAnswers.map { Miss($0, doerRowName: doerRowName) }
         byQuestion = Self.byQuestion(of: run.answers)

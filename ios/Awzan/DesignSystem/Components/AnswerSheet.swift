@@ -330,6 +330,7 @@ public struct AnswerSheet: View {
     private func scrolling(_ content: some View) -> some View {
         ScrollView { content.background(AnswerSheetDetailsScrollProbe(detailsScroll: detailsScroll)) }
             .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
             // As tall as what it scrolls, or as much as the head and Continue leave.
             .frame(idealHeight: detailsHeight, maxHeight: detailsHeight)
             .allowsHitTesting(standsTall)

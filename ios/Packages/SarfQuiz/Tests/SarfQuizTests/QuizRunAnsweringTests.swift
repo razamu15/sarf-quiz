@@ -113,7 +113,7 @@ struct QuizRunAnsweringTests {
     @Test func endClosesTheSession() throws {
         let recorder = RecorderKeepingALog()
         let run = try givenRun([try QuestionSamples.parseCard()], recorder: recorder)
-        run.end()
+        run.end(.finished)
         #expect(run.endedAt == QuizRunSamples.nineThirty)
         #expect(recorder.log == ["open drillTheMisses", "close"])
         #expect(recorder.datesTold == [QuizRunSamples.nineThirty, QuizRunSamples.nineThirty])
@@ -131,7 +131,7 @@ struct QuizRunAnsweringTests {
             #expect(recorder.answersRecorded == run.answers, "after answer \(index + 1)")
             if run.hasNext { run.advance() }
         }
-        run.end()
+        run.end(.finished)
         #expect(recorder.log == ["open custom", "record produce", "record produce", "record produce", "close"])
         #expect(recorder.answersRecorded.map(\.question) == run.questions)
     }

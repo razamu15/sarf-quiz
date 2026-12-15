@@ -91,16 +91,16 @@ struct AnswerSheetTests {
         ).points(of: Midad.inkMuted)
     }
 
-    /// A tip with no text and no row name draws only the lightbulb, and only beside the
-    /// first: a second or a third tip adds no lightbulb.
-    @Test func theSheetDrawsOneLightbulbHoweverManyTips() throws {
+    /// A tip with no text and no row name draws only the lightbulb, and every tip has
+    /// its own: three tips draw three lightbulbs.
+    @Test func theSheetDrawsALightbulbBesideEveryTip() throws {
         let blank = AnswerSheetTip(rowName: nil, line: Self.noLine)
         let none = try tipPoints([])
         let one = try tipPoints([blank])
         let three = try tipPoints([blank, blank, blank])
         let lightbulb = one - none
         #expect(lightbulb > 5)
-        #expect(three - one < lightbulb / 2)
+        #expect(abs((three - none) - 3 * lightbulb) < lightbulb / 2)
     }
 
     /// Every tip is drawn, eight as readily as two: a parse card can miss every row.

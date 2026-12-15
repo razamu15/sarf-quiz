@@ -67,7 +67,8 @@ struct ResultsScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Midad.space4) {
                 ScreenTitle(ResultsCopy.title)
-                ResultsScoreSection(scoreFraction: model.scoreFraction, setupLabel: model.setupLabel)
+                ResultsScoreSection(scoreFraction: model.scoreFraction, setupLabel: model.setupLabel,
+                                    stoppedEarlyLine: model.stoppedEarlyLine)
                 if !model.misses.isEmpty {
                     ResultsMissesSection(heading: model.missesHeading, misses: model.misses, seeTheTable: openPeek)
                 }
@@ -167,7 +168,7 @@ struct ResultsScreen: View {
         guard run.hasNext else { break }
         run.advance()
     }
-    run.end()
+    run.end(.finished)
     return ResultsScreen(run: run, stats: StatsService(context: history.mainContext, calendar: .current),
                          done: {}, sameSetupAgain: { false },
                          lexicon: lexicon, conjugation: conjugation, fullTableLabelling: Settings().fullTableLabelling,

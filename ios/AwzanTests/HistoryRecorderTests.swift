@@ -99,7 +99,7 @@ struct HistoryRecorderTests {
             guard run.hasNext else { break }
             run.advance()
         }
-        run.end()
+        run.end(.finished)
     }
 
     /// How many sessions, answers and rows `container` holds, in that order, read
@@ -186,7 +186,7 @@ struct HistoryRecorderTests {
     /// A run ended before its first answer saves nothing: no session, no answer, no row.
     @Test func aRunEndedWithNoAnswersSavesNothing() throws {
         let run = try drawnRun(.custom, from: pool, seed: 1, history: history)
-        run.end()
+        run.end(.finished)
         #expect(run.endedAt != nil)
         #expect(try savedCounts(in: container) == [0, 0, 0])
     }
@@ -199,11 +199,11 @@ struct HistoryRecorderTests {
         try answerCard(of: first, right: true)
         first.advance()
         try answerCard(of: first, right: false)
-        first.end()
+        first.end(.finished)
 
         let replay = try drawnRun(.replay, from: first.pool, seed: 2, history: history)
         try answerCard(of: replay, right: true)
-        replay.end()
+        replay.end(.finished)
 
         let sessions = try savedSessions()
         #expect(sessions.map(\.sessionKind) == ["custom", "replay"])
@@ -222,7 +222,7 @@ struct HistoryRecorderTests {
         try answerCard(of: first, right: true)
         first.advance()
         try answerCard(of: first, right: false)
-        first.end()
+        first.end(.finished)
         let misses = first.answers.filter { !$0.isCorrect }.map(\.question)
         #expect(misses.count == 2)
 
@@ -231,7 +231,7 @@ struct HistoryRecorderTests {
         try answerCard(of: drill, right: true)
         drill.advance()
         try answerCard(of: drill, right: true)
-        drill.end()
+        drill.end(.finished)
 
         let sessions = try savedSessions()
         #expect(sessions.map(\.sessionKind) == ["custom", "drillTheMisses"])

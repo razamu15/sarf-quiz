@@ -4,8 +4,8 @@ import SwiftUI
 
 /// The blocks between the answer sheet's head and Continue: a typed miss's diff, the
 /// word beside its root and verb, its facts in a grid, a parse card's wrong rows as
-/// crossed pills, its notes, then the tips, each under its row's name in semibold, the
-/// lightbulb beside the first.
+/// crossed pills, its notes, then the tips, each under its row's name in semibold with a
+/// lightbulb beside it.
 ///
 ///     (a typed answer's diff, on a miss)
 ///     [ق] [د] [م]                يُقَدِّمَانِ
@@ -58,16 +58,14 @@ struct AnswerSheetDetails: View {
         }
     }
 
-    // CHOICE: one lightbulb for the whole list, beside the first tip, so several tips
-    // read as one note; the others keep its column, so every row name lines up.
+    // A lightbulb beside every tip's row name, so each tip reads as its own note.
     private var tipList: some View {
         VStack(alignment: .leading, spacing: Midad.space3) {
-            ForEach(Array(tips.enumerated()), id: \.offset) { index, tip in
+            ForEach(Array(tips.enumerated()), id: \.offset) { _, tip in
                 HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
                     Image(systemName: "lightbulb")
                         .font(.system(size: lightbulbSize))
                         .foregroundStyle(Midad.inkMuted)
-                        .opacity(index == 0 ? 1 : 0)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 0) {
                         if let rowName = tip.rowName {

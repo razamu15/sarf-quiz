@@ -57,7 +57,7 @@ final class AppModelOpenQuizTests {
 
     /// The run's recorder saves through the app's history: a parse card answered, then ✕ and Quit, takes
     /// the cover down and leaves one question stored, with a row per judged axis.
-    @Test func anAnswerIsSavedAndQuitTakesTheCoverDown() throws {
+    @Test func anAnswerIsSavedAndQuitShowsResults() throws {
         let counted = try #require(app.practice.counted)
         #expect(app.openQuiz(drawingFrom: counted.pool, as: .custom) == .opened)
         let cover = try #require(app.quizCover)
@@ -69,6 +69,9 @@ final class AppModelOpenQuizTests {
         model.check()
         cover.quit()
 
+        guard case .results(let run) = cover.page else { Issue.record("Results is not showing"); return }
+        #expect(run.ending == .quit)
+        cover.close()
         #expect(app.quizCover == nil)
         #expect(try app.stats.storedQuestionCount() == 1)
         #expect(try app.stats.overallAccuracy()?.answered == rows.count)

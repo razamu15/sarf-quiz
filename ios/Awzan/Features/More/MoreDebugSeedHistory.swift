@@ -163,7 +163,7 @@ final class DebugHistorySeeder {
             await Task.yield()
         }
         clock.time = time
-        run.end()
+        run.end(.finished)
         return run
     }
 

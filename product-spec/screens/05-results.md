@@ -11,7 +11,7 @@
 **Top to bottom**
 
 1. **Title** — "Done".
-2. **Score** — a plain fraction in tabular figures — `2 / 4` — with the **setup that produced it** beside it: `Sound verbs · Break down the word`. 🔒 **D-77** it counts **words**, and a word counts only if every row was right.
+2. **Score** — a plain fraction in tabular figures — `2 / 4` — with the **setup that produced it** beside it: `Sound verbs · Break down the word`. 🔒 **D-77** it counts **words**, and a word counts only if every row was right. 🔒 **D-117** A quiz that was quit says so on a muted line under it: *You stopped after 7 of 20.* An endless quiz has no such line.
 3. **Two to look at again** — one **card per miss**.
 4. **By question** — accuracy per question kind.
 5. **Vocabulary from this session** — every word beside its reading.

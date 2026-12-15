@@ -159,7 +159,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 **Cover/**
 
-- `QuizCover.swift` · 129 — One showing of the quiz cover over the tabs, from Start to Done: the page it shows, and every way it moves on.
+- `QuizCover.swift` · 134 — One showing of the quiz cover over the tabs, from Start to Done: the page it shows, and every way it moves on.
 - `QuizCoverPage.swift` · 29 — Which page the quiz cover shows: a run's questions, or the Results of a run that has ended.
 - `QuizRunStarter.swift` · 66 — What every quiz run the app starts is handed: a new recorder for each, the random source and the clock.
 
@@ -240,9 +240,10 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `QuestionSource.swift` · 27 — How a run gets its questions: all drawn at the start, drawn one at a time, or given.
 - `QuestionStream+Next.swift` · 76 — Drawing a session's next question: one not asked lately, with a parse row dropped when no word fits them all.
 - `QuestionStream.swift` · 41 — Where a run draws its questions from, one at a time: what the session stopped asking, what it asked lately, and its random source.
-- `QuizRun+Answering.swift` · 135 — What the student does to a run: pick or type, check, go on, and end the session.
+- `QuizRun+Answering.swift` · 136 — What the student does to a run: pick or type, check, go on, and end the session.
 - `QuizRun+Start.swift` · 109 — The two ways a session begins: drawing its questions from a pool, or asking the questions it is given.
-- `QuizRun.swift` · 166 — One quiz session from its first question to its last answer: what it asks, what was answered, and what started it.
+- `QuizRun.swift` · 169 — One quiz session from its first question to its last answer: what it asks, what was answered, and what started it.
+- `QuizRunEnding.swift` · 12 — How a quiz run ended: every question answered, or the student quit with some left.
 - `QuizScore.swift` · 24 — How many words a run got right, out of how many it answered.
 - `RecentQuestion.swift` · 31 — One question the stream asked lately, as what makes another question the same one: its kind and its word.
 - `SessionRecorder.swift` · 29 — What a run tells as it goes: that a session began, each answer the moment it is given, and that the session ended.
@@ -309,9 +310,9 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `AnswerSheet+EveryBlock.swift` · 25 — Whether the answer sheet shows every block at rest, worked out from its height and room alone.
 - `AnswerSheet+SeeWhyTab.swift` · 32 — When the answer sheet draws its See why tab, and how much of it shows as the sheet opens.
 - `AnswerSheet+Texts.swift` · 16 — The answer sheet's readings as they are drawn on one line.
-- `AnswerSheet.swift` · 364 — The feedback that rises from the bottom once a question is graded: the verdict, the word explained, and Continue.
+- `AnswerSheet.swift` · 365 — The feedback that rises from the bottom once a question is graded: the verdict, the word explained, and Continue.
 - `AnswerSheetButton.swift` · 18 — A button the answer sheet draws: what it says, and what a tap does.
-- `AnswerSheetDetails.swift` · 87 — The answer sheet's middle: a typed miss's diff, the word beside where it comes from, its facts, the wrong rows as pills, its notes, and each tip under its row's name.
+- `AnswerSheetDetails.swift` · 85 — The answer sheet's middle: a typed miss's diff, the word beside where it comes from, its facts, the wrong rows as pills, its notes, and each tip under its row's name.
 - `AnswerSheetDetailsScroll.swift` · 63 — The UIKit scroll view under the answer sheet's details, which a drag on the sheet reads and stops.
 - `AnswerSheetDetailsScrollProbe.swift` · 24 — A view with nothing to show, set in the answer sheet's details, that tells the sheet which UIKit scroll view holds them.
 - `AnswerSheetDragTracker.swift` · 109 — What one drag on the answer sheet moves, sample by sample: the sheet between its two heights, or the details' scroll.
@@ -324,7 +325,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `AnswerSheetPronounParts.swift` · 24 — One pronoun of the answer sheet's word, said in parts: its gender, its number and its person.
 - `AnswerSheetRoom.swift` · 27 — How much of the screen the answer sheet may take: short, and still show every block; and at most.
 - `AnswerSheetSamples.swift` · 29 — The answer sheet's previews: the gallery's samples at both heights, in Paper, Night and the largest text.
-- `AnswerSheetSeeWhyTab.swift` · 94 — The small tab on a short answer sheet's top edge after a miss: an up chevron that bounces, and See why.
+- `AnswerSheetSeeWhyTab.swift` · 76 — The small tab on a short answer sheet's top edge after a miss: an up chevron that bounces, and See why.
 - `AnswerSheetTip.swift` · 22 — One tip as the answer sheet takes it: the name of the row it answers, when it answers one, and its line.
 - `AnswerSheetWindow.swift` · 74 — The answer sheet's window onto its blocks: as tall as the short head, as tall as every block, or anywhere between as it opens.
 - `AnswerSheetWordBlock.swift` · 111 — The top of the answer sheet's details: the word's root and verb on the left, the word large on the right with its pronoun's parts under it.
@@ -587,13 +588,13 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ResultsMissesSection.swift` · 30 — Results' misses: the heading that counts them, and a card for each, in the order asked.
 - `ResultsModel+Misses.swift` · 36 — How Results reads one wrong answer: the word it was about, what was said beside what was right, and its tip.
 - `ResultsModel+Said.swift` · 12 — How a miss card says its tip's line.
-- `ResultsModel+Types.swift` · 104 — The values the Results model hands its screen: a miss, its names for what was said in it, a vocabulary entry and a way out.
-- `ResultsModel.swift` · 150 — What Results shows of a finished quiz run: the score, the misses, By question, the vocabulary, the streak and the ways out.
-- `ResultsScoreSection.swift` · 31 — Results' score line: the words right over the words answered, with the setup that produced it beside it.
-- `ResultsScreen.swift` · 180 — Results, the quiz cover's last page: the score, the misses first, By question, the vocabulary, the streak and the ways out.
+- `ResultsModel+Types.swift` · 114 — The values the Results model hands its screen: a miss, its names for what was said in it, a vocabulary entry and a way out.
+- `ResultsModel.swift` · 159 — What Results shows of a finished quiz run: the score, the misses, By question, the vocabulary, the streak and the ways out.
+- `ResultsScoreSection.swift` · 48 — Results' score line: the words right over the words answered, with the setup that produced it beside it.
+- `ResultsScreen.swift` · 181 — Results, the quiz cover's last page: the score, the misses first, By question, the vocabulary, the streak and the ways out.
 - `ResultsStreakLine.swift` · 25 — Results' streak line: one muted line, not a badge, or nothing when there is no streak to tell.
 - `ResultsVocabularySection.swift` · 54 — Results' vocabulary: each word the session asked about, beside its reading, a rule between rows.
-- `ResultsWording.swift` · 112 — The words Results writes from its model that the glossary doesn't have, kept apart from the views so they can be tested without drawing anything.
+- `ResultsWording.swift` · 121 — The words Results writes from its model that the glossary doesn't have, kept apart from the views so they can be tested without drawing anything.
 
 **Features/Home/**
 
@@ -963,7 +964,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `QuestionStreamSmokeTests.swift` · 36 — The stream checks from web-prototype/test/smoke.mjs, ported as they are: a set length is drawn whole, an endless stream keeps going, and every card is complete.
 - `QuestionStreamTests.swift` · 29 — What a stream remembers between questions, by name, and its two numbers, from quiz-run.js.
 - `QuestionVocabularyTests.swift` · 90 — The saved ids of the question vocabulary, typed out, and how they map onto each other.
-- `QuizCoverFlowTests.swift` · 182 — The quiz cover from Start to Done: each intent ends the run, moves the page or closes the cover, and each run's recorder hears it.
+- `QuizCoverFlowTests.swift` · 195 — The quiz cover from Start to Done: each intent ends the run, moves the page or closes the cover, and each run's recorder hears it.
 - `QuizCoverPageTests.swift` · 31 — Each page of the quiz cover keeps the run it shows, and says which screen it is.
 - `QuizCoverSamples.swift` · 88 — What the quiz cover's tests share: two runs made by hand, a starter whose runs keep nothing, and a cover on each page.
 - `QuizCoverStopTests.swift` · 77 — The quiz cover stops the app on an intent it can't do: one for the other page, a finish with a question left, a drill of no misses.
@@ -1084,7 +1085,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `AppModelHistoryStoreTests.swift` · 99 — The app model's store of saved history: one store, kept on the device in `Application Support/default.store` and saved to, of history's first schema, the store its history service saves into, and a store that can't be opened stopping the startup.
 - `AppModelHomeTests.swift` · 99 — Home as the app makes it: a fresh app starts on Sound verbs with two rows, a drill started from Home goes up on the cover as that drill and then puts the switch on it, and each row lands where it says.
 - `AppModelMoreTests.swift` · 57 — How the app makes the More tab's models: from its own settings and its own history, so what More saves or deletes is what the rest of the app reads. Nothing here draws anything.
-- `AppModelOpenQuizTests.swift` · 76 — A tab opens a quiz through the app model: a pool that gives nothing puts nothing up, and a run that does goes up on the cover, saving each answer to history.
+- `AppModelOpenQuizTests.swift` · 79 — A tab opens a quiz through the app model: a pool that gives nothing puts nothing up, and a run that does goes up on the cover, saving each answer to history.
 - `AppModelPracticeStartTests.swift` · 49 — Practice's Start through the app model's openQuiz, as the screen calls it: the cover goes up on a run saved as custom, or endless for the ∞ length.
 - `AppModelPracticeTests.swift` · 104 — How the app makes the Practice tab's model: the first-open draft at the settings' length, the app's playable types, and the counter's recount.
 - `AppModelQuizTests.swift` · 55 — The app model holds the quiz cover on screen, at launch there is none, other files set it, a change to it is seen, and a tab opens one with a pool and a kind.
@@ -1210,7 +1211,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `QuizModelAnswerAreaTests.swift` · 209 — The Quiz model's answers, word for word: each chip's and option's label, each row's place and note, and every look before and after Check.
 - `QuizModelAnswers.swift` · 82 — Answering whatever question a Quiz model has on screen, right or wrong, the way a student taps it.
 - `QuizModelBarTests.swift` · 103 — The Quiz model's bar: ticks and a count for a set length, the score for endless, the rows the session dropped, and whether ✕ asks first.
-- `QuizModelFieldLetGoTests.swift` · 116 — The answer field's last write, as it lets go of the keyboard after Check, Quit or End quiz: it changes nothing and stops nothing.
+- `QuizModelFieldLetGoTests.swift` · 117 — The answer field's last write, as it lets go of the keyboard after Check, Quit or End quiz: it changes nothing and stops nothing.
 - `QuizModelQuestions.swift` · 184 — Questions written out by hand for the Quiz model's tests, so each label, look and sentence can be checked word for word.
 - `QuizModelRuns.swift` · 118 — Quiz runs for the Quiz model's tests: seeded runs drawn from the bundled lexicon, runs of given questions, and one that drops Voice.
 - `QuizModelSheetFactsTests.swift` · 89 — How a question's feedback is laid out on the answer sheet: the root and verb beside the word, the pronoun's parts under it, the rest in the grid under their row names.
@@ -1241,7 +1242,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ResultsByQuestionTests.swift` · 62 — Results' By question, from answers built by hand: a parse card counted once in each row, the rows worst first, and the ties.
 - `ResultsMissCardTests.swift` · 26 — What a typed miss's card draws: the letter where the writing first differs, marked on the right word even when the word typed stops short of it.
 - `ResultsMissTests.swift` · 177 — A Results miss, from answers built by hand: the word each kind of question was about, what was said beside what was right, the tip, and the chart See the table opens.
-- `ResultsModelTests.swift` · 185 — The Results model over seeded runs played to the end: all right, all wrong, a parse session, a written one, an endless one and one with no answers.
+- `ResultsModelTests.swift` · 199 — The Results model over seeded runs played to the end: all right, all wrong, a parse session, a written one, an endless one and one with no answers.
 - `ResultsRuns.swift` · 93 — Quiz runs drawn from real pools with a seeded source and played to the end, for the Results model's tests.
 - `ResultsSaidTests.swift` · 71 — A miss card's sentences, from answers built by hand: what was given beside what was right, each answer a phrase of its own, and the tip's line.
 - `ResultsStreakTests.swift` · 49 — Results' day streak: read once from saved history when the model is made, and left out when the read fails.
@@ -1323,4 +1324,4 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `WhyRightAnswersTests.swift` · 26 — The right answer's word: what is read before it in the sign ink, the word itself uncoloured, in one run of text.
 - `WhySideBySideTests.swift` · 36 — The side-by-side's word: the letters that differ in the given ink, the rest uncoloured, in one run of text.
 
-*1144 files.*
+*1145 files.*
