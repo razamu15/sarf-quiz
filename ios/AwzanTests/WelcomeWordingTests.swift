@@ -7,7 +7,7 @@ import Testing
 struct WelcomeWordingTests {
     @Test func theTaglineAndTheName() {
         #expect(AppWording.name == "Abwab")
-        #expect(AppWording.tagline == "The easiest way to learn ṣarf")
+        #expect(AppWording.tagline == "The best way to learn ṣarf")
     }
 
     @Test func theStepsAndTheButton() {
