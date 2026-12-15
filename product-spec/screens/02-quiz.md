@@ -204,14 +204,14 @@ That is the correct outcome, not an empty state: there is nothing to look at aga
 
 ### *Explain* — what you picked against what it is 🔒 D-85 · D-108
 
-A **missed row** of a checked parse card has a small capsule button, **Explain**, beside its ✕ in the row's head. It opens a **card, centred over a scrim**. The button said *Why?* until 2026-12-11; the sheet's tab still says *See why*. At the largest text sizes, where a row's name and the button do not fit side by side, the button goes under the name.
+A **missed row** of a checked parse card has a small capsule button, **Explain**, beside its ✕ in the row's head. It opens a **card, centred over a scrim and a blur** 🔒 D-121: everything behind it is dimmed by the `scrim` token (black at 18% on Paper, 45% on Night) and blurred by `pop-up-blur` (4pt), so the sheet's buttons no longer look live. The button said *Why?* until 2026-12-11; the sheet's pull bar still says *See why*. At the largest text sizes, where a row's name and the button do not fit side by side, the button goes under the name.
 
 **When a wrong chip was picked**, the card has two columns:
 
 | Part | Content |
 |---|---|
 | Title | the row's name (*Pronoun*, *Iʿrāb* …) |
-| Left column, **You picked** | every chip picked on that row, right ones too, and the **word** that pick would have made, or a line saying why it makes none |
+| Left column, **You picked** | the **wrong** chips picked on that row, and the **word** that pick would have made, or a line saying why it makes none. A right chip picked beside them is not listed: it would read as wrong (fixed 2026-12-15; the table from the card shows it) |
 | Right column, **It is** | the row's right chips and the **word** on the card. Over two right chips the heading is in Q-29 |
 | Words | the letters that differ between the two words are coloured: the picked word's in the red `sign` ink, the card's word's in the `correct` ink. A manṣūb or majzūm word has its particle in front, لَنْ or لَمْ 🔒 D-112 |
 | Tip | the row's tip, as the sheet shows it |
@@ -226,7 +226,9 @@ Example: يَكْتُبُ against يُكْتَبُ marks the first and third let
   - **A pick that can make no word** says why in the box, with no word: *there is no command for هُنَّ*, *a past has no iʿrāb*, *a present is mabnī only for هُنَّ and أَنْتُنَّ*, *that could be هُوَ or هِيَ*. Every line is in `docs/max/cards/why-words.md`. 🔒 D-112
   - **More than one wrong chip** on the row still shows the chips and the tip with no words (Q-22).
 - **When only right chips were picked, and not all of them**, there are no columns. One line says the picks were right, *Both are right. You found one of the two.*, and **one list** gives each right answer, marked as picked or missed, with the word as it reads there: the particle in front for an iʿrāb (*marfūʿ* يُدَلَّى, *manṣūb* لَنْ يُدَلَّى), the pronoun in front where that is what tells them apart (*marfūʿ* أَنْتِ تُحَاجَيْنَ, *mabnī* أَنْتُنَّ تُحَاجَيْنَ). Nothing is called a wrong pick. The tip follows. 🔒 D-109
-- **The table from the card** 🔒 D-113 On **Pronoun, Gender, Person and Number** the card has a second button, **See the full table**. The table rises from the bottom and the card shrinks to a strip above it: the row's name and its answers, each with its mark. Where both don't fit (an iPhone SE, or larger text) the table shows alone. **Back to the mistake**, a drag down or a tap above the table goes back to the whole card. The table has the same chart, outlines and line as the sheet's own *Full table*.
+- **The table from the card** 🔒 D-113 · D-122 On **Pronoun, Gender, Person and Number** the card has a second button, **See the full table**. The table rises from the bottom and the card is hidden under it (its scrim stays); there is no strip. One line over the table's heading says the answer: *It is هُمَا (f) or أَنْتُمَا (m, f). You picked هُمَا (f) ✓ and هُوَ ✕.* A pronoun said of both genders carries its gender. **Back to the mistake**, a drag down or a tap above the table brings the card back. The table has the same chart and note as the sheet's own *Full table*.
+  - **On a Pronoun card the cells are marked, from the grading's own right set** (`correctKeys`), in three states: a **right pick** filled `correct-soft` with a `correct` outline, captioned *✓ you picked*; a **right answer not picked**, hatched in `correct-soft` with a `correct` outline, captioned *✓ also right* (*✓ right* when no right pick was made); a **wrong pick** filled `wrong-soft` with a `wrong` outline, captioned *✕ you picked*. A wrong pick is marked wherever it is in the chart; a right one only on a cell that spells the card's word, as the outline is. No gold outline on this table.
+  - **On a Gender, Person or Number card** a pick names no one cell, so the table keeps the gold outline on the cells the word met, under the same answer line (*It is masculine or feminine. You picked feminine ✓.*).
 - **When there is a button.** A missed row gets one when its card has something to say: a tip, a word, a reason or the list. A row with none of them has no button.
 - **The setting.** **Explain buttons** (More → Study) is on by default and turns the buttons off; off, the card is as it was before D-85 (Q-21).
 - **Not on *Write the word*.** A written word is graded whole, so it has no rows.
@@ -250,7 +252,7 @@ Rises in **260ms**. The graded options scroll into view automatically. **Two hei
 short, with the head and **Continue**, so the card and the rows it grades stay in view; drag or tap it up to read the
 explanation and tips, up to most of the screen.
 
-**The *See why* tab** 🔒 D-96. After a wrong answer, while the sheet is short and has more to show, a gold-outlined tab reading **See why** with an up chevron sits centred on the sheet's top edge, half above it, in the look of the row's *Explain* button. The chevron bounces while the sheet rests (still under Reduce Motion). A tap opens the sheet. The tab fades as the sheet opens and is gone a quarter of the way up, so it never lingers in a drag. VoiceOver reads the tab as the one button and skips the handle under it. A right answer has no tab.
+**The pull bar** 🔒 D-120 (replaces D-96's *See why* tab). The sheet's own top edge is a band tinted `select-soft`, about 26pt over the head, with the grab handle and, under it, an up chevron and a label in `select-line`: **See why** after a miss, **See the word** after a right answer. It is part of the sheet, so it moves with it and nothing trails it. A tap or a drag on it opens the sheet. The words fade as the sheet opens and are gone halfway, where a down chevron takes their place; tall, the bar is the chevron alone, and a tap or a drag down closes it (VoiceOver: *Hide the explanation*). A short sheet with nothing more to show has no bar. VoiceOver reads the bar as one button with its words.
 
 **Four blocks and one action** (screenshots 03, 06, 07, 08):
 
@@ -292,7 +294,7 @@ The verdict is a **word, an icon, a colour and a haptic** — four channels for 
 <td><img src="../../design/midad/screenshots/04-quiz-peek-grid.png" width="200"></td>
 <td valign="top">
 
-- A real sheet over everything (the quiz behind it is dimmed). Header: citation · **chart label** — `كَتَبَ يَكْتُبُ · Form I · muḍāriʿ · majhūl · manṣūb`. Primary **Back to the question**.
+- A real sheet over everything (the quiz behind it is dimmed by the `scrim` token, not blurred). Header: citation · **chart label** — `كَتَبَ يَكْتُبُ · Form I · muḍāriʿ · majhūl · manṣūb`. Primary **Back to the question**.
 - **Layout:** columns **one · two · three+** (مُفْرَد · مُثَنًّى · جَمْع), **read right to left**; rows he · she · you (m) · you (f) · I/we. `نَحْنُ` spans two columns.
   A heavier rule starts each person group. The **amr** grid is two rows (2nd person only). Each cell: the pronoun small above the word (`arabic-cell` 24px).
 - **The hit** is outlined in `select` — **not** `sign`, which belongs to letters. From `identity.slot`; **every correct slot of the doer row is outlined** — that is the lesson (تَنْصُرُ is هِيَ *and* أَنْتَ), and on a parse card it is always shown because the doer row is always there.
@@ -409,7 +411,7 @@ the checklist exposes each option as a toggle with its state; the sheet is annou
 ## Mock-up caveats
 
 - **Screenshots 03, 06, 07, 08 show the bidi bug D-62 fixes** — e.g. in 03 `فِعْل مُضَارِع – يُكْتَبُوا from كَتَبَ يَكْتُبُ.` renders its runs out of order. The isolate rule removes it; **do not reproduce the ordering**.
-- The grab handle on the sheet is real: it opens the sheet to its tall height (owner, 2026-11-11).
+- The grab handle on the sheet is real: it opens the sheet to its tall height (owner, 2026-11-11). It now sits in the pull bar (D-120).
 - Screenshot 08 shows the chip `maʿrūf مَعْلُوم` — a transliteration that does not match the word beside it (Q-14).
 - The four screens are four different questions of one 4-question mock session ("1 of 4" … "4 of 4"); a real Home drill groups ticks by word.
 
@@ -431,7 +433,9 @@ the checklist exposes each option as a toggle with its state; the sheet is annou
 - [ ] With one wrong chip, the card shows the picked word against the card's word with only the differing letters coloured, or a line saying why there is no word; the box is never blank. A made-up word is dashed and headed *It would be*.
 - [ ] With right chips missing and nothing wrong picked, the card lists every right answer with its word and has no *You picked* column.
 - [ ] The cards for Pronoun, Gender, Person and Number open the Full table; no other row's card does.
-- [ ] After a wrong answer the verdict is red and the short sheet shows the **See why** tab on its top edge; a tap opens the sheet and the tab is gone by a quarter open; a right answer shows no tab.
+- [ ] Opened from a Pronoun card, the table hides the card, says the answer in one line, fills a right pick, hatches a right answer left out and crosses a wrong pick; **Back to the mistake** brings the card back.
+- [ ] Behind an Explain card the quiz is dimmed and blurred in Paper and in Night.
+- [ ] After a wrong answer the verdict is red and the short sheet's top edge is the pull bar reading **See why**; after a right answer it reads **See the word**; a tap or a drag opens the sheet, and the words are gone by half open.
 - [ ] A wrong parse card's short sheet counts the wrong rows (*2 mistakes*); opened, it shows a ✕ pill for each under the facts' grid.
 - [ ] No sheet says a form *takes no bāb*.
 - [ ] The opened sheet shows the root as tiles, the verb with its form, and the facts as a labelled grid in the card's row order; a *Write the word* sheet labels the meaning **Meaning**.

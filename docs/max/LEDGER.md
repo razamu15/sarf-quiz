@@ -178,6 +178,9 @@ Your decisions. Every agent brief carries these.
 | D161 | **Quit shows the summary** once something is answered, with *You stopped after 7 of 20.* A run now says how it ended (`QuizRunEnding`), so Results never works it out from counts. Declined: dropping the alert (spec D-117). | 2026-12-15 |
 | D162 | **Tip examples use فعل for sālim words**, real verbs for weak, doubled and hamzated ones; the owner rewrites the muʿtal pronoun tips (spec D-118). | 2026-12-15 |
 | D163 | **Report an error: an in-app form posting to a web service.** Placement and service still open. Declined: Mail draft, share sheet (spec D-119). | 2026-12-15 |
+| D164 | **The sheet's top edge is a labelled pull bar** (`SheetPullBar`) on every answer: *See why* on a miss, *See the word* on a right one. The off-edge tab and the bare handle are gone. Declined: the tab on a miss only (spec D-120). | 2026-12-15 |
+| D165 | **Scrim and blur behind the Explain card**: tokens `scrim` (18% Paper, 45% Night) and `pop-up-blur` (4pt); the peek takes the scrim without the blur. Declined: scrim alone, blur alone (spec D-121). | 2026-12-15 |
+| D166 | **The table from an Explain card marks the picks in its cells** (`ParadigmGridCellMark`, `FullTableMarks`, drawn from the row's `correctKeys`) under one answer line; the card strip is gone. *You picked* lists the wrong picks only. Declined: the strip (spec D-122). | 2026-12-15 |
 
 ## Choices
 

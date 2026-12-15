@@ -2,8 +2,8 @@
 
 import SwiftUI
 
-// CHOICE: a darker dim than the Explain card's, so the bright target stands out in both
-// appearances; no token holds a scrim yet (the Full table peek's FUTURE FIX, scrim token).
+// CHOICE: its own dim, darker than the pop-ups' `scrim` on Paper, so the bright target
+// stands out in both appearances; it is a hole in a dim, not a scrim behind a pop-up.
 /// Everything dimmed but `spot`, which is outlined in the select colour. It takes no
 /// touches and is hidden from VoiceOver, so the quiz under it stays in reach.
 ///

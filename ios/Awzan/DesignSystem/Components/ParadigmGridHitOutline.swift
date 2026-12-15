@@ -1,11 +1,11 @@
-// The outline round one hit cell of the paradigm grid: on the cell's edges, so two hit cells side by side share one line.
+// The outline round one marked cell of the paradigm grid: on the cell's edges, so two marked cells side by side share one line.
 
 import SwiftUI
 
-/// The outline of one hit cell in a ParadigmGrid, for stroking at `lineWidth`. The line
-/// runs along the cell's edges, half in the cell and half in its neighbour, so where two
-/// hit cells meet their lines fall on the same place and draw one line, as heavy as the
-/// outer ones.
+/// The outline of one marked cell in a ParadigmGrid (a cell the word met, or a judged
+/// pick), for stroking at `lineWidth`. The line runs along the cell's edges, half in the
+/// cell and half in its neighbour, so where two marked cells meet their lines fall on the
+/// same place and draw one line, as heavy as the outer ones.
 ///
 ///     هِيَ  hit       ┏━━━━━┓
 ///     أَنْتَ hit      ┣━━━━━┫     one line between them, not two
@@ -14,10 +14,10 @@ import SwiftUI
 /// Along the grid's own edge the line moves inside, so none of it is cut off, and at a
 /// corner of the grid it rounds with the grid.
 ///
-/// CHOICE: two hit cells that touch keep a line between them, as heavy as the rest, so
+/// CHOICE: two marked cells that touch keep a line between them, as heavy as the rest, so
 /// each still reads as its own cell; a line round only the group would make them one.
 ///
-/// Used by: ParadigmGrid, over each hit cell in its outline layer; ParadigmGridHitOutlineTests.
+/// Used by: ParadigmGrid, over each marked cell in its outline layer; ParadigmGridHitOutlineTests.
 struct ParadigmGridHitOutline: Shape {
     /// Which of the cell's sides are the grid's own edge. Leading and trailing follow the
     /// layout direction, as the shape is drawn in it: right to left, leading is the right.

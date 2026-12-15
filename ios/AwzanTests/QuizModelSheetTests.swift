@@ -29,7 +29,7 @@ struct QuizModelSheetTests {
         #expect(model.answerSheet == nil)
     }
 
-    /// تَنْصُرُ with she alone picked: Not quite, the doer row named, the See why tab, the explanation, the doer
+    /// تَنْصُرُ with she alone picked: Not quite, the doer row named, See why on the pull bar, the explanation, the doer
     /// row's tip under its name, the chart with she and you (m) outlined, and See results on the only question.
     @Test func theParseCardWithTheDoerRowMissed() throws {
         let model = try modelAsking([try QuizModelQuestions.taNsuru()])
@@ -39,7 +39,7 @@ struct QuizModelSheetTests {
             isCorrect: false,
             verdictNote: "1 mistake",
             incorrectRows: ["Pronoun"],
-            seeWhy: "See why",
+            seeMore: "See why",
             fullTable: QuizModel.FullTableChart(wordSpec: question.wordSpec, shape: .mudariMalumRaf,
                                                 outlinedSlots: [.p3fs, .p2ms], otherMoods: []),
             typedMiss: nil,
@@ -95,7 +95,7 @@ struct QuizModelSheetTests {
         #expect(sheet.verdict == .tick)
         #expect(sheet.verdictWord == "Correct")
         #expect(sheet.verdictNote == nil)
-        #expect(sheet.seeWhy == nil)
+        #expect(sheet.seeMore == "See the word")
         #expect(sheet.tips.isEmpty)
         #expect(sheet.fullTable?.outlinedSlots == [.p3fs, .p2ms])
     }
@@ -131,7 +131,7 @@ struct QuizModelSheetTests {
         #expect(sheet.typedMiss == QuizModel.TypedMiss(typed: "يَنْصُرُ", expected: "يَنْصُرَ", differingClusters: [3],
                                                        note: "It diverges at letter 4."))
         #expect(sheet.verdictNote == nil)
-        #expect(sheet.seeWhy == "See why")
+        #expect(sheet.seeMore == "See why")
         #expect(sheet.tips == [sheetTip(nil, .named("produce-nasb-fatha"))])
         #expect(sheet.fullTable?.outlinedSlots == [.p3ms])
     }
@@ -181,7 +181,7 @@ struct QuizModelSheetTests {
         model.check()
         #expect(model.answerSheet?.isCorrect == true)
         #expect(model.answerSheet?.typedMiss == nil)
-        #expect(model.answerSheet?.seeWhy == nil)
+        #expect(model.answerSheet?.seeMore == "See the word")
         #expect(model.answerSheet?.tips == [])
     }
 
@@ -207,7 +207,7 @@ struct QuizModelSheetTests {
         let sheet = try #require(model.answerSheet)
         #expect(!sheet.isCorrect)
         #expect(sheet.verdictNote == nil)
-        #expect(sheet.seeWhy == "See why")
+        #expect(sheet.seeMore == "See why")
         #expect(sheet.typedMiss == nil)
         #expect(sheet.fullTable?.outlinedSlots == [.p3fs])
         #expect(sheet.fullTable?.shape == ChartShape(tense: .mudari, voice: .majhul, mood: .nasb))
@@ -220,7 +220,7 @@ struct QuizModelSheetTests {
         model.tapOption(.derivedNounType(.ismMaful))
         let sheet = try #require(model.answerSheet)
         #expect(sheet.isCorrect)
-        #expect(sheet.seeWhy == nil)
+        #expect(sheet.seeMore == "See the word")
         #expect(sheet.fullTable == nil)
         #expect(sheet.facts == AnswerSheetFacts(
             word: "مُسْتَخْرَج",

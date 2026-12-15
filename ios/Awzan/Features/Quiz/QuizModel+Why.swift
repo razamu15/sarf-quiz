@@ -42,15 +42,18 @@ extension QuizModel {
                 let words = answer.wrongPickWords(in: judgement.axis, root: root, conjugation: conjugation)
                 // A row with nothing to explain gets no button.
                 if tip == nil && words == nil { continue }
+                // Only the wrong picks: the column holds the word they make, and a right pick
+                // beside them would read as wrong too.
+                let wrongPicks = judgement.picked.filter { !row.correctKeys.contains($0) }
                 contents = .pickedAgainstRight(
-                    pickedHead: QuizCopy.whyPickedHead(words), picked: judgement.picked.map(Self.chipLabel),
+                    pickedHead: QuizCopy.whyPickedHead(words), picked: wrongPicks.map(Self.chipLabel),
                     rightHead: QuizCopy.whyRightHead(rightCount: row.correctKeys.count),
                     right: row.correctKeys.map(Self.chipLabel), words: words.map(WhyCardWords.init))
             }
             explanations[judgement.axis] = RowExplanation(
                 axis: judgement.axis, rowName: judgement.axis.label(doerRowName: doerRowName),
                 contents: contents, tip: tip,
-                fullTable: judgement.axis.asksAboutThePronoun ? Self.fullTableChart(of: answer.question) : nil)
+                table: Self.whyCardTable(of: answer.question, row: row, judgement: judgement))
         }
         return explanations
     }

@@ -3,10 +3,12 @@
 import SwiftUI
 
 /// The paradigm as a grid: columns one, two and three-or-more, read right to left, and
-/// a row per person, with a heavier rule where the person changes. The hit cells are
-/// outlined in `selectLine`, never in `sign`, which belongs to letters; two that touch
-/// share one line between them (see ParadigmGridHitOutline). A labelling puts the person
-/// down one side and shows each row's gender (see ParadigmGridLabelling).
+/// a row per person, with a heavier rule where the person changes. The marked cells are
+/// outlined, the cells the word met in `selectLine`, never in `sign`, which belongs to
+/// letters, and the picks the grading judged in its colours, with a caption under the word
+/// (see ParadigmGridCellMark). Two outlined cells that touch share one line between them
+/// (see ParadigmGridHitOutline). A labelling puts the person down one side and shows each
+/// row's gender (see ParadigmGridLabelling).
 ///
 ///     ParadigmGrid(.fullChart, cells: fourteenCells, columnHeads: heads,
 ///                  rowHeads: rowHeads, labelling: labelling)
@@ -54,10 +56,10 @@ public struct ParadigmGrid: View {
             .background(Midad.raised)
             .clipShape(shape)
             .overlay(shape.strokeBorder(Midad.line, lineWidth: 1))
-            // The hit outlines, on an unseen copy of the grid laid over it, so a line on an
+            // The marks' outlines, on an unseen copy of the grid laid over it, so a line on an
             // edge lies over the cells on both sides of it.
             .overlay {
-                grid(.hitOutlines)
+                grid(.markOutlines)
                     .clipShape(shape)
                     .accessibilityHidden(true)
             }
@@ -65,10 +67,10 @@ public struct ParadigmGrid: View {
             .environment(\.layoutDirection, .rightToLeft)
     }
 
-    /// What one copy of the grid draws: the cells, or only the hit cells' outlines.
+    /// What one copy of the grid draws: the cells, or only the marked cells' outlines.
     enum Layer {
         case cells
-        case hitOutlines
+        case markOutlines
     }
 
     /// The label columns and the words as one grid, as one layer draws them. Both layers
@@ -95,8 +97,8 @@ public struct ParadigmGrid: View {
                             switch layer {
                             case .cells:
                                 cell(cells[cellIndex], row: rows[r], place: r, position: position)
-                            case .hitOutlines:
-                                hitOutline(cells[cellIndex],
+                            case .markOutlines:
+                                markOutline(cells[cellIndex],
                                            onGridEdge: (leading: position == 0 && labelColumns.columnsBeforeWords.isEmpty,
                                                         trailing: rows[r].reachesLastColumn(cell: position)
                                                             && labelColumns.columnsAfterWords.isEmpty,
@@ -134,23 +136,25 @@ public struct ParadigmGrid: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// One word cell: its fill, the rules round it, the row's gender stripe on the label
-    /// side, and the hit's trait. `place` is the row's place and `position` the cell's in it.
+    /// One word cell: its fill, a missed right answer's stripes, the rules round it, the
+    /// row's gender stripe on the label side, and a met cell's trait. `place` is the row's place and `position` the cell's in it.
     ///
     /// Used by: words(_:), for the cells layer.
     private func cell(_ cell: ParadigmGridCell, row: ParadigmGridRow, place: Int, position: Int) -> some View {
         let stripe = row.reachesLabelSide(cell: position, of: labelColumns.side)
             ? Self.stripeColour(rowGender: row.gender, genderMark: labelling.genderMark) : nil
         return cellTexts(cell)
+            // The stripes over the fill, so the fill shows between them.
+            .background { if cell.mark.isHatched { ParadigmGridHatch().fill(Midad.correctSoft) } }
             .background(Self.fill(of: cell, rowGender: row.gender, genderMark: labelling.genderMark))
             .overlay(alignment: .bottom) { if place < layout.rows.count - 1 { hairline(Midad.line, height: 1) } }
             // In right-to-left, trailing is the cell's left edge.
             .overlay(alignment: .trailing) {
                 if !row.reachesLastColumn(cell: position) { Rectangle().fill(Midad.line).frame(width: 1) }
             }
-            // A hit cell's outline takes the rule's place along its top.
+            // A marked cell's outline takes the rule's place along its top.
             .overlay(alignment: .top) {
-                if layout.opensPerson(rowAt: place) && !cell.isHit { hairline(Midad.lineStrong, height: 1.5) }
+                if layout.opensPerson(rowAt: place) && cell.mark.outlineInk == nil { hairline(Midad.lineStrong, height: 1.5) }
             }
             .overlay(alignment: labelColumns.side.stripeAlignment) {
                 // On the grid's own edge the stripe sits inside its border, so all of it shows.
@@ -160,27 +164,28 @@ public struct ParadigmGrid: View {
                 }
             }
             .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(cell.isHit ? .isSelected : [])
+            .accessibilityAddTraits(cell.mark == .met ? .isSelected : [])
     }
 
     /// A cell's place in the outline copy: its texts unseen, for its size, and its outline
-    /// when it is hit.
+    /// in its mark's colour when it is marked.
     ///
-    /// Used by: words(_:), for the outline layer.
-    private func hitOutline(_ cell: ParadigmGridCell, onGridEdge: (leading: Bool, trailing: Bool, bottom: Bool)) -> some View {
+    /// Used by: grid(_:), for the outline layer.
+    private func markOutline(_ cell: ParadigmGridCell, onGridEdge: (leading: Bool, trailing: Bool, bottom: Bool)) -> some View {
         cellTexts(cell)
             .hidden()
             .overlay {
-                if cell.isHit {
+                if let ink = cell.mark.outlineInk {
                     ParadigmGridHitOutline(onGridEdge: onGridEdge, gridCornerRadius: Midad.radiusMd)
-                        .stroke(Midad.selectLine, lineWidth: ParadigmGridHitOutline.lineWidth)
+                        .stroke(ink, lineWidth: ParadigmGridHitOutline.lineWidth)
                 }
             }
     }
 
-    /// The pronoun over its word, at the cell's padding and full width.
+    /// The pronoun over its word, and a judged pick's caption under it, at the cell's
+    /// padding and full width.
     ///
-    /// Used by: cell(_:row:place:position:) and hitOutline(_:onGridEdge:).
+    /// Used by: cell(_:row:place:position:) and markOutline(_:onGridEdge:).
     private func cellTexts(_ cell: ParadigmGridCell) -> some View {
         VStack(spacing: rowRoom.between) {
             Text(cell.pronoun)
@@ -198,6 +203,13 @@ public struct ParadigmGrid: View {
                     .typeStyle(.arabicCell)
                     .foregroundStyle(Midad.ink)
             }
+            if let caption = cell.mark.caption {
+                // Left to right, so the ✓ or ✕ stands before the words.
+                Text("\(caption.sign) \(caption.words)")
+                    .typeStyle(.caption)
+                    .foregroundStyle(caption.ink)
+                    .environment(\.layoutDirection, .leftToRight)
+            }
         }
         .lineLimit(1)
         .minimumScaleFactor(0.5)
@@ -214,16 +226,23 @@ public struct ParadigmGrid: View {
     /// The gender stripe's width.
     nonisolated static let stripeWidth: CGFloat = 3
 
-    /// A hit cell is tinted `selectSoft`, an empty one `ground`, and every other `raised`,
-    /// or its gender's soft colour when gender is shown as colour and the row has one.
+    /// A met cell is tinted `selectSoft`, a right pick `correctSoft` and a wrong one
+    /// `wrongSoft`. Any other cell is `ground` when it has no word, and otherwise `raised`, or
+    /// its gender's soft colour when gender is shown as colour and the row has one; a missed
+    /// right answer keeps that fill under its stripes.
     ///
     /// Used by: the cells, and ParadigmGridTests.
     nonisolated static func fill(of cell: ParadigmGridCell, rowGender: ParadigmGridGender?,
                                  genderMark: ParadigmGridLabelling.GenderMark) -> Color {
-        if cell.isHit { return Midad.selectSoft }
-        if cell.word == nil { return Midad.ground }
-        if genderMark == .colour, let rowGender { return rowGender.softColour }
-        return Midad.raised
+        switch cell.mark {
+        case .met:          return Midad.selectSoft
+        case .pickedRight:  return Midad.correctSoft
+        case .pickedWrong:  return Midad.wrongSoft
+        case .plain, .missedRight:
+            if cell.word == nil { return Midad.ground }
+            if genderMark == .colour, let rowGender { return rowGender.softColour }
+            return Midad.raised
+        }
     }
 
     /// The colour of a row's stripe: its gender's line colour when gender is shown as a

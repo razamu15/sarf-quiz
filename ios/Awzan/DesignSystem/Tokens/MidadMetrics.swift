@@ -65,4 +65,7 @@ public extension Midad {
 
     /// The sticky setup bar on Practice; content scrolls under it.
     static let setupBarHeight: CGFloat = 76
+
+    /// How much a pop-up blurs the screen behind it, under the scrim.
+    static let popUpBlur: CGFloat = 4
 }

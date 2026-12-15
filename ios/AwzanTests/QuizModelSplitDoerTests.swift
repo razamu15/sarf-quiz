@@ -83,11 +83,13 @@ struct QuizModelSplitDoerTests {
         #expect(model.answerSheet?.verdictNote == "1 mistake")
         #expect(model.answerSheet?.incorrectRows == ["Gender"])
         #expect(model.firstMissedAxis == .gender)
-        // Its Explain card opens the same table the sheet does.
+        // Its Explain card opens the same table the sheet does, outlining the cells the word
+        // met, since a gender names no one cell.
         let (lexicon, conjugation) = try Self.bundled.get()
-        let gender = model.rowExplanations(lexicon: lexicon, conjugation: conjugation)[.gender]
-        #expect(gender?.fullTable != nil)
-        #expect(gender?.fullTable == model.answerSheet?.fullTable)
+        let gender = try #require(model.rowExplanations(lexicon: lexicon, conjugation: conjugation)[.gender]?.table)
+        #expect(gender.chart == model.answerSheet?.fullTable)
+        #expect(gender.marks == .cellsTheWordMet)
+        #expect(gender.answerLine == "It is masculine or feminine. You picked feminine ✓.")
     }
 
     /// Seven rows, six right: one mistake, and the row is named.
@@ -108,7 +110,7 @@ struct QuizModelSplitDoerTests {
         #expect(pronoun.outlinedSlots == [.p3fs, .p2ms])
         let splitPeek = QuizPeekModel(chart: split, lexicon: lexicon, conjugation: conjugation)
         let pronounPeek = QuizPeekModel(chart: pronoun, lexicon: lexicon, conjugation: conjugation)
-        #expect(splitPeek.cells.filter(\.isHit).map(\.pronoun) == ["هِيَ", "أَنْتَ"])
+        #expect(splitPeek.cells.filter { $0.mark == .met }.map(\.pronoun) == ["هِيَ", "أَنْتَ"])
         #expect(splitPeek.cells == pronounPeek.cells)
     }
 

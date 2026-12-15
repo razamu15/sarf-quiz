@@ -6,7 +6,7 @@
 ///     manṣūb   ✓ you picked this          لَنْ يُدَلَّى
 ///     majhūl   ＋ you missed this             خِفْتَ   you (m) were feared
 ///
-/// Used by: WhyCardContents, which holds them and shortens them for the strip;
+/// Used by: WhyCardContents, which holds them;
 /// WhyRightAnswers, which draws one.
 public struct WhyCardRightAnswer: Equatable, Sendable {
     /// The chip's name: `marfūʿ`, `you (m)`.

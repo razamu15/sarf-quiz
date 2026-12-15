@@ -13,7 +13,6 @@ import SwiftUI
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: "1 mistake",
             incorrectRows: ["Pronoun"],
-            seeWhy: "See why",
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,
             facts: AnswerSheetFacts(
@@ -41,7 +40,6 @@ import SwiftUI
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: "1 mistake",
             incorrectRows: ["Pronoun"],
-            seeWhy: "See why",
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,
             facts: AnswerSheetFacts(
@@ -73,7 +71,6 @@ import SwiftUI
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: "1 mistake",
             incorrectRows: ["Pronoun"],
-            seeWhy: "See why",
             fullTable: AnswerSheetButton("Full table") {},
             diff: nil,
             facts: AnswerSheetFacts(
@@ -97,7 +94,7 @@ import SwiftUI
 
     /// مُسْتَمِدّ, which derivative, answered right: no chart, so no Full table, and a
     /// grid with one fact no row names.
-    static func right() -> AnswerSheet {
+    static func right(_ height: AnswerSheetHeight) -> AnswerSheet {
         AnswerSheet(
             verdict: .tick, verdictWord: "Correct",
             verdictNote: nil,
@@ -114,7 +111,7 @@ import SwiftUI
             tips: [],
             continueButton: AnswerSheetButton("Continue") {},
             quitButton: AnswerSheetButton("Quit") {},
-            height: tall,
+            height: height,
             room: room)
     }
 
@@ -124,7 +121,6 @@ import SwiftUI
             verdict: .cross, verdictWord: "Not quite",
             verdictNote: nil,
             incorrectRows: nil,
-            seeWhy: "See why",
             fullTable: AnswerSheetButton("Full table") {},
             diff: AnswerDiff(typed: "يَظْهَرَ", typedLabel: "You wrote", expected: "يَظْهَرُ", expectedLabel: "Correct",
                              marking: [3], note: "It diverges at letter 4."),
@@ -153,7 +149,9 @@ import SwiftUI
         AnswerSheetFact(label: "Iʿrāb", arabic: "مَرْفُوع", english: "marfūʿ"),
     ]
 
-    static let short = AnswerSheetHeight.short(open: AnswerSheetButton("Show the explanation") {})
+    /// Short after a miss, and after a right answer: what the pull bar says differs.
+    static let short = AnswerSheetHeight.short(open: AnswerSheetButton("See why") {})
+    static let shortRight = AnswerSheetHeight.short(open: AnswerSheetButton("See the word") {})
     static let tall = AnswerSheetHeight.tall(close: AnswerSheetButton("Hide the explanation") {})
     /// Too little short room for every block, so a short sheet is the head and Continue;
     /// no limit when tall, so a tall one shows every block.

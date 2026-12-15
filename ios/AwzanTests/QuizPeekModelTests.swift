@@ -1,4 +1,4 @@
-// The Full table peek's model: the verb's citation, the chart's label, and every cell of the chart in order, the right ones outlined.
+// The Full table peek's model: the verb's citation, the chart's label, and every cell of the chart in order, the right ones outlined or a Pronoun card's picks marked.
 
 import SarfCore
 import SarfQuiz
@@ -11,12 +11,49 @@ struct QuizPeekModelTests {
     private static let bundled = Result { (lexicon: try LexiconService.load(), conjugation: try ConjugationService.load()) }
 
     /// The peek for a word of نصر, Form I, in `shape`, with `outlined` drawn as met.
-    private func peek(_ shape: ChartShape, at slot: PronounSlot, outlined: Set<PronounSlot>) throws -> QuizPeekModel {
+    private func peek(_ shape: ChartShape, at slot: PronounSlot, outlined: Set<PronounSlot>,
+                      marks: QuizModel.FullTableMarks = .cellsTheWordMet) throws -> QuizPeekModel {
         let (lexicon, conjugation) = try Self.bundled.get()
         let chart = QuizModel.FullTableChart(
             wordSpec: try LexiconWordSpecs.wordSpec("نصر", .i, .chartCell(shape: shape, slot: slot)),
             shape: shape, outlinedSlots: outlined, otherMoods: [])
-        return QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
+        return QuizPeekModel(chart: chart, marks: marks, lexicon: lexicon, conjugation: conjugation)
+    }
+
+    /// The marks of the cells that have one, by pronoun, in chart order.
+    private func marked(_ peek: QuizPeekModel) -> [String: ParadigmGridCellMark] {
+        Dictionary(uniqueKeysWithValues: peek.cells.filter { $0.mark != .plain }.map { ($0.pronoun, $0.mark) })
+    }
+
+    /// تَنْصُرُ from its Pronoun card, she and he picked: she filled, you (m) hatched as also
+    /// right, he crossed, and nothing outlined in gold.
+    @Test func aPronounCardsTableMarksEachPick() throws {
+        let peek = try peek(.mudariMalumRaf, at: .p3fs, outlined: [.p3fs, .p2ms],
+                            marks: .pronounPicks(right: [.p3fs], wrong: [.p3ms]))
+        #expect(marked(peek) == [
+            "هُوَ": .pickedWrong(caption: "you picked"),
+            "هِيَ": .pickedRight(caption: "you picked"),
+            "أَنْتَ": .missedRight(caption: "also right"),
+        ])
+    }
+
+    /// With no right pick, the right answers are just right, not also right.
+    @Test func withNoRightPickTheRightCellsAreJustRight() throws {
+        let peek = try peek(.mudariMalumRaf, at: .p3fs, outlined: [.p3fs, .p2ms],
+                            marks: .pronounPicks(right: [], wrong: [.p3ms]))
+        #expect(marked(peek) == [
+            "هُوَ": .pickedWrong(caption: "you picked"),
+            "هِيَ": .missedRight(caption: "right"),
+            "أَنْتَ": .missedRight(caption: "right"),
+        ])
+    }
+
+    /// A right pick is marked only where the chart spells the word, as the outline is:
+    /// نَصَرُوا's past has no أَنْتُمْ spelt so, though the doer row counts it right.
+    @Test func aRightPickTheChartSpellsOtherwiseIsNotMarked() throws {
+        let peek = try peek(.madiMalum, at: .p3mp, outlined: [.p3mp, .p2mp],
+                            marks: .pronounPicks(right: [.p3mp, .p2mp], wrong: []))
+        #expect(marked(peek) == ["هُمْ": .pickedRight(caption: "you picked")])
     }
 
     /// تَنْصُرُ on a parse card: the present's fourteen cells under the verb's name, she and you (m) both
@@ -31,9 +68,9 @@ struct QuizPeekModelTests {
             "هُوَ", "هُمَا", "هُمْ", "هِيَ", "هُمَا", "هُنَّ",
             "أَنْتَ", "أَنْتُمَا", "أَنْتُمْ", "أَنْتِ", "أَنْتُمَا", "أَنْتُنَّ", "أَنَا", "نَحْنُ",
         ])
-        #expect(peek.cells.first == ParadigmGridCell(pronoun: "هُوَ", word: "يَنْصُرُ", isHit: false))
-        #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["هِيَ", "أَنْتَ"])
-        #expect(peek.cells.filter(\.isHit).map(\.word) == ["تَنْصُرُ", "تَنْصُرُ"])
+        #expect(peek.cells.first == ParadigmGridCell(pronoun: "هُوَ", word: "يَنْصُرُ", mark: .plain))
+        #expect(peek.cells.filter { $0.mark == .met }.map(\.pronoun) == ["هِيَ", "أَنْتَ"])
+        #expect(peek.cells.filter { $0.mark == .met }.map(\.word) == ["تَنْصُرُ", "تَنْصُرُ"])
     }
 
     /// A doer row can grade right another tense's pronoun that spells the word: تَكَاتَبُوا
@@ -42,8 +79,8 @@ struct QuizPeekModelTests {
     /// past spells نَصَرْتُمْ.
     @Test func aRightDoerOfAnotherTenseIsNotOutlinedHere() throws {
         let peek = try peek(.madiMalum, at: .p3mp, outlined: [.p3mp, .p2mp])
-        #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["هُمْ"])
-        #expect(peek.cells.filter(\.isHit).map(\.word) == ["نَصَرُوا"])
+        #expect(peek.cells.filter { $0.mark == .met }.map(\.pronoun) == ["هُمْ"])
+        #expect(peek.cells.filter { $0.mark == .met }.map(\.word) == ["نَصَرُوا"])
     }
 
     /// Every word is the chart's own, slot by slot.
@@ -61,6 +98,6 @@ struct QuizPeekModelTests {
         let peek = try peek(command, at: .p2ms, outlined: [.p2ms])
         #expect(peek.layout == .command)
         #expect(peek.cells.map(\.pronoun) == ["أَنْتَ", "أَنْتُمَا", "أَنْتُمْ", "أَنْتِ", "أَنْتُمَا", "أَنْتُنَّ"])
-        #expect(peek.cells.map(\.isHit) == [true, false, false, false, false, false])
+        #expect(peek.cells.map { $0.mark == .met } == [true, false, false, false, false, false])
     }
 }

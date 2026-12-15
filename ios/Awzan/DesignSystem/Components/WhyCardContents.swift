@@ -10,7 +10,7 @@
 public enum WhyCardContents: Equatable, Sendable {
     /// A wrong chip was picked: what was picked in one column and what is right in the other.
     ///
-    /// - `pickedHead`, `picked`: `You picked` or `It would be`, and the chips picked.
+    /// - `pickedHead`, `picked`: `You picked` or `It would be`, and the wrong chips picked.
     /// - `rightHead`, `right`: `It is` or `Both are right`, and the right chips.
     /// - `words`: what the pick makes, or why it makes none, and the card's word; nil draws none.
     case pickedAgainstRight(pickedHead: String, picked: [ChipLabel], rightHead: String, right: [ChipLabel],

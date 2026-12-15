@@ -2,7 +2,7 @@
 
 import SwiftUI
 
-/// The paradigm grid in a panel over the quiz, which is dimmed behind it: the verb's
+/// The paradigm grid in a panel over the quiz, which is dimmed behind it by the `scrim`: the verb's
 /// citation and the chart's label on top, a note when there is one, the grid, and one
 /// button back. A tap on the dimmed quiz also goes back, and so does dragging the panel
 /// down: it follows the finger, goes back once let go past half its height (the finger's speed counted),
@@ -30,9 +30,13 @@ import SwiftUI
 /// CHOICE: a drag starts anywhere on the panel, but only on its grab bar while it scrolls,
 /// where a finger on the grid moves the grid.
 ///
-/// Opened from an Explain card, it keeps room over the panel for the card's strip, closing the
-/// grid's rows up if that makes them both fit, and shrinks the card to it as it rises. Where
-/// they don't both fit, it takes the whole screen and the card is hidden until it goes back.
+/// Opened from an Explain card, it says the answer in one line over its heading, and hides
+/// the card as it rises and shows it again as it goes; the card's scrim stays under it.
+///
+///     It is هُمَا (f) or أَنْتُمَا (m, f). You picked هُمَا (f) ✓ and هُوَ ✕.
+///     صَخِبَ يَصْخَبُ · Form I · muḍāriʿ · maʿrūf · marfūʿ
+///     (the grid, the picks marked in their cells)
+///     [      Back to the mistake      ]
 ///
 /// Used by: QuizTablePeekSection, for the sheet's Full table and an Explain card's; the Results
 /// screen's See the table, over Results; the History question's Full table; the gallery's
@@ -69,9 +73,6 @@ public struct FullTablePeek: View {
     @State private var isUp = false
     /// Whether the screen is too short for the whole panel, so what is over the button scrolls.
     @State private var scrolls = false
-    /// The panel's height with its rows closed up, measured on a hidden copy when the peek is
-    /// opened from an Explain card. Nil until then, and over a plain screen.
-    @State private var closedUpHeight: CGFloat?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// - Parameters:
@@ -80,7 +81,8 @@ public struct FullTablePeek: View {
     ///   - note: a line about the outlined cells, above the grid; nil draws none.
     ///   - layout, cells, columnHeads, rowHeads, labelling: the grid, as ParadigmGrid takes it.
     ///   - backLabel: the button's label: `Back to the question`.
-    ///   - ground: what the peek rises over: a screen it dims, or an Explain card.
+    ///   - ground: what the peek rises over: a screen it dims, or an Explain card, with the
+    ///     line that says the answer.
     ///   - onBack: what the screen does once the peek has gone back down: take it out.
     public init(
         citation: String,
@@ -119,12 +121,10 @@ public struct FullTablePeek: View {
         // Read in the same pass as the panel is placed, so its first frame is already below.
         GeometryReader { screen in
             ZStack(alignment: .bottom) {
-                // FUTURE FIX, scrim token: the design dims the quiz with black at 14% in both
-                // themes, and no colour token holds it. The one literal colour outside the tokens.
-                // Faded by its colour, not hidden, so it keeps catching taps while the peek goes back
-                // down and none reach the quiz under it.
+                // Faded, not hidden, so it keeps catching taps while the peek goes back down
+                // and none reach the quiz under it.
                 // An Explain card has dimmed the quiz already; there this only takes the tap.
-                Color.black.opacity(isUp && !isOverWhyCard ? 0.14 : 0)
+                Midad.scrim.opacity(isUp && !isOverWhyCard ? 1 : 0)
                     .ignoresSafeArea()
                     .contentShape(Rectangle())
                     // CHOICE: a tap on the dimmed quiz goes back too, as the design's preview does.
@@ -133,7 +133,7 @@ public struct FullTablePeek: View {
                 SheetSurface(grabBar: .drawn, drag: scrolls ? nil : drag) {
                     ViewThatFits(in: .vertical) {
                         chart(.standard)
-                        chart(closedUpSpacing)
+                        chart(.tight)
                         ScrollView { chart(.standard) }
                             .onAppear { scrolls = true }
                             .onDisappear { scrolls = false }
@@ -151,8 +151,6 @@ public struct FullTablePeek: View {
                     }
                 }
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { panelHeight = $0 }
-                .background(alignment: .bottom) { closedUpCopy }
-                .frame(maxHeight: stackRoom(in: screen)?.tableRoom, alignment: .bottom)
                 // Up, it follows the finger down, never up. Gone, it sits lower by its own height
                 // and its shadow, so its top and its shadow are off the screen.
                 .offset(y: isUp
@@ -167,13 +165,7 @@ public struct FullTablePeek: View {
                 .accessibilityHidden(isOverWhyCard && !isUp)
             }
             .frame(width: screen.size.width, height: screen.size.height)
-            .onChange(of: canRise(in: screen), initial: true) { _, canRise in
-                if canRise { rise() }
-            }
-            .onChange(of: cardSize(in: screen)) { _, size in
-                guard case .whyCard(_, let resize) = ground else { return }
-                withAnimation(motion) { resize(size) }
-            }
+            .onAppear { rise() }
         }
     }
 
@@ -186,65 +178,15 @@ public struct FullTablePeek: View {
         }
     }
 
-    /// The closest the panel sets its blocks before it scrolls.
+    /// Raises the panel. Opened from an Explain card, it hides the card as it rises and takes
+    /// VoiceOver with it once it is up.
     ///
-    /// Used by: the body; closedUpCopy.
-    private var closedUpSpacing: FullTablePeekSpacing {
-        isOverWhyCard ? .tightUnderStrip : .tight
-    }
-
-    /// The panel with its rows closed up, never seen, for its height.
-    ///
-    /// Used by: the body, behind the panel.
-    @ViewBuilder
-    private var closedUpCopy: some View {
-        if isOverWhyCard {
-            SheetSurface(grabBar: .drawn, drag: nil) {
-                chart(closedUpSpacing)
-                Button(backLabel) {}
-                    .buttonStyle(.midadPrimary)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { closedUpHeight = $0 }
-            .hidden()
-        }
-    }
-
-    /// The measured heights of the strip and the panel; nil over a plain screen, and until
-    /// both are known.
-    ///
-    /// Used by: the body, for the panel's room; canRise(in:) and cardSize(in:).
-    private func stackRoom(in screen: GeometryProxy) -> WhyCardStackRoom? {
-        guard case .whyCard(let stripHeight?, _) = ground, let closedUpHeight else { return nil }
-        return WhyCardStackRoom(screen: screen.size.height, strip: stripHeight, closedUpTable: closedUpHeight)
-    }
-
-    /// Over a plain screen the peek rises at once; over an Explain card, once the heights are known.
-    ///
-    /// Used by: the body.
-    private func canRise(in screen: GeometryProxy) -> Bool {
-        switch ground {
-        case .screen:  true
-        case .whyCard: stackRoom(in: screen) != nil
-        }
-    }
-
-    /// The size the Explain card behind should be: whole while the panel is down, a strip over
-    /// it when both fit, hidden when they don't.
-    ///
-    /// Used by: the body, which tells the card of each change.
-    private func cardSize(in screen: GeometryProxy) -> WhyCardSize {
-        guard isUp, let room = stackRoom(in: screen), let panelHeight else { return .full }
-        return room.tableRoom == nil ? .hidden : .strip(above: panelHeight)
-    }
-
-    /// Raises the panel. Opened from an Explain card, it takes VoiceOver with it once it is up.
-    ///
-    /// Used by: the body, once the peek can rise.
+    /// Used by: the body, as the peek appears.
     private func rise() {
         guard !isUp, closedAt == nil else { return }
         withAnimation(motion) {
             isUp = true
+            hideTheCard(true)
         } completion: {
             moveVoiceOver()
         }
@@ -260,11 +202,15 @@ public struct FullTablePeek: View {
 
     // MARK: - The panel
 
-    /// The heading, the note and the grid.
+    /// The answer's line over a card, the heading, the note and the grid.
     ///
-    /// Used by: the body, as it is, closed up, or in a scroll view; closedUpCopy.
+    /// Used by: the body, as it is, closed up, or in a scroll view.
     private func chart(_ spacing: FullTablePeekSpacing) -> some View {
         VStack(alignment: .leading, spacing: spacing.betweenBlocks) {
+            if case .whyCard(let answerLine, _) = ground {
+                RunningText(answerLine, style: .body, arabicStyle: .arabicBody, arabicInk: Midad.ink)
+                    .foregroundStyle(Midad.ink)
+            }
             // CHOICE: `body` (15/22, 400); the design's heading is 15/22 at 500, which
             // no style holds.
             RunningText(Self.heading(citation: citation, chartLabel: chartLabel),
@@ -274,7 +220,13 @@ public struct FullTablePeek: View {
             ParadigmGrid(layout, cells: cells, columnHeads: columnHeads, rowHeads: rowHeads, labelling: labelling,
                          rowRoom: spacing.rowRoom)
         }
-        .padding(.top, -spacing.headingLift)
+    }
+
+    /// Hides or shows the Explain card the peek was opened from; over a plain screen, nothing.
+    ///
+    /// Used by: rise() and goBack(distanceLeft:velocity:), in their motion.
+    private func hideTheCard(_ isHidden: Bool) {
+        if case .whyCard(_, let hideCard) = ground { hideCard(isHidden) }
     }
 
     /// The panel's drag: it follows the finger down, and a release closes it or not.
@@ -326,6 +278,7 @@ public struct FullTablePeek: View {
         closeVelocity = velocity
         withAnimation(motion) {
             isUp = false
+            hideTheCard(false)
         } completion: {
             onBack()
             moveVoiceOver()
@@ -361,7 +314,7 @@ public struct FullTablePeek: View {
         ("أَنْتَ", "تُكْتَبَ"), ("أَنْتُمَا", "تُكْتَبَا"), ("أَنْتُمْ", "تُكْتَبُوا"),
         ("أَنْتِ", "تُكْتَبِي"), ("أَنْتُمَا", "تُكْتَبَا"), ("أَنْتُنَّ", "تُكْتَبْنَ"),
         ("أَنَا", "أُكْتَبَ"), ("نَحْنُ", "نُكْتَبَ"),
-    ].map { ParadigmGridCell(pronoun: $0.0, word: $0.1, isHit: $0.0 == "هُمْ") }
+    ].map { ParadigmGridCell(pronoun: $0.0, word: $0.1, mark: $0.0 == "هُمْ" ? .met : .plain) }
     return ZStack {
         // A stand-in for the quiz behind.
         VStack(spacing: Midad.space4) {

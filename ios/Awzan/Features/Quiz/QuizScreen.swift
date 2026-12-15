@@ -146,6 +146,8 @@ struct QuizScreen: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heightUnderTheBar = $0 }
         }
         .background(Midad.ground)
+        // Behind an Explain card, and the table opened from it, the quiz is blurred as well as dimmed.
+        .blurredBehindPopUp(popUp?.whyAxis != nil, reduceMotion: reduceMotion)
         .overlayPreferenceValue(QuizGuideAnchors.self) { anchors in
             if let guide { QuizGuideLayer(guide: guide, stage: guideStage, anchors: anchors) }
         }
@@ -203,7 +205,7 @@ struct QuizScreen: View {
                 QuizAnswerSheetSection(sheet: sheet, isTall: $isSheetTall,
                                        room: AnswerSheetRoom(short: heightUnderTheBar.map { $0 * Self.shortSheetShare },
                                                              tall: heightOfTheAnswers),
-                                       openFullTable: { popUp = .table(makePeek($0)) }, continueOn: {
+                                       openFullTable: { popUp = .table(makePeek($0, marks: .cellsTheWordMet)) }, continueOn: {
                     continueOn(sheet.continueStep, from: questionIndex)
                 }, quit: tapQuit)
                 .quizGuideAnchor(.answerSheet)
@@ -311,11 +313,11 @@ struct QuizScreen: View {
         exit()
     }
 
-    /// The peek on a chart.
+    /// The peek on a chart, marking the cells the word met or a Pronoun row's picks.
     ///
     /// Used by: the sheet's Full table, and an Explain card's See the full table.
-    private func makePeek(_ chart: QuizModel.FullTableChart) -> QuizPeekModel {
-        QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
+    private func makePeek(_ chart: QuizModel.FullTableChart, marks: QuizModel.FullTableMarks) -> QuizPeekModel {
+        QuizPeekModel(chart: chart, marks: marks, lexicon: lexicon, conjugation: conjugation)
     }
 
     /// Once checked: the sheet is announced, and the answers scroll to what the

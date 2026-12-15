@@ -3,8 +3,7 @@
 import SwiftUI
 
 /// The answer sheet, as the model words it: the verdict and the line under it, the
-/// See why tab on a short sheet after a miss,
-/// Full table when the word sits in a chart, a typed miss's diff,
+/// pull bar's words (See why, or See the word), Full table when the word sits in a chart, a typed miss's diff,
 /// the word's facts, the tips, and Quit and Continue; short or tall, as the student left it.
 ///
 ///     ✕ Not quite · Four rows right · **Pronoun** missed.     [Full table]
@@ -15,7 +14,7 @@ import SwiftUI
 struct QuizAnswerSheetSection: View {
     let sheet: QuizModel.AnswerSheetContent
     /// Whether the student has opened the sheet to its tall height; a drag on the sheet
-    /// or its handle sets it.
+    /// or a tap on its pull bar sets it.
     @Binding var isTall: Bool
     /// How much of the screen the sheet may take, as the screen measures it.
     let room: AnswerSheetRoom
@@ -32,7 +31,6 @@ struct QuizAnswerSheetSection: View {
             verdictWord: sheet.verdictWord,
             verdictNote: sheet.verdictNote,
             incorrectRows: sheet.incorrectRows,
-            seeWhy: sheet.seeWhy,
             fullTable: sheet.fullTable.map { chart in
                 AnswerSheetButton(QuizCopy.fullTable) { openFullTable(chart) }
             },
@@ -47,7 +45,7 @@ struct QuizAnswerSheetSection: View {
             quitButton: AnswerSheetButton(QuizCopy.quit, action: quit),
             height: isTall
                 ? .tall(close: AnswerSheetButton(QuizCopy.hideTheExplanation) { isTall = false })
-                : .short(open: AnswerSheetButton(QuizCopy.showTheExplanation) { isTall = true }),
+                : .short(open: AnswerSheetButton(sheet.seeMore) { isTall = true }),
             room: room)
     }
 }

@@ -20,6 +20,7 @@
   --wrong: #4f473e;
   --wrong-soft: #e9e2d5;
   --missed-verdict: #b02e1c;
+  --scrim: #0000002e;
   --focus: #74571d;
   --gender-masculine-soft: #e6edf2;
   --gender-feminine-soft: #f4e6ea;
@@ -51,6 +52,7 @@
   --wrong: #c2b8a9;
   --wrong-soft: #2f2a24;
   --missed-verdict: #f47a5f;
+  --scrim: #00000073;
   --focus: #be9d60;
   --gender-masculine-soft: #1d2730;
   --gender-feminine-soft: #2e1f24;
@@ -77,6 +79,7 @@
   --tap-target: 44px;
   --option-height: 60px;
   --setup-bar-height: 76px;
+  --pop-up-blur: 4px;
   --font-arabic: "Scheherazade New", "Noto Naskh Arabic", "Geeza Pro", serif;
   --font-serif: Newsreader, "Iowan Old Style", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;

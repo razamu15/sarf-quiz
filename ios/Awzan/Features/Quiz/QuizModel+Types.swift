@@ -185,9 +185,9 @@ extension QuizModel {
         /// On a wrong parse card, the names of the rows that were wrong, in card order;
         /// nil otherwise.
         let incorrectRows: [String]?
-        /// After a wrong answer, the words of the tab on the short sheet's top edge, which
-        /// opens it; nil after a right one.
-        let seeWhy: String?
+        /// What the short sheet's pull bar says opening it shows: `See why` after a wrong
+        /// answer, `See the word` after a right one.
+        let seeMore: String
         /// The chart the Full table button opens; nil when the word sits in no chart.
         let fullTable: FullTableChart?
         /// A typed answer that missed; nil otherwise.
@@ -240,9 +240,9 @@ extension QuizModel {
         let contents: WhyCardContents
         /// The row's tip; nil when its cell names none.
         let tip: TipLine?
-        /// The chart the card's See the full table opens, the answer sheet's own; nil for a
-        /// row the table doesn't answer, which has no such button.
-        let fullTable: FullTableChart?
+        /// The table the card's See the full table opens: the answer sheet's chart, marked
+        /// with the row's picks. Nil for a row the table doesn't answer, which has no such button.
+        let table: WhyCardTable?
     }
 
     // CHOICE: the chart is named here and its words are not: they need the lexicon
@@ -253,7 +253,7 @@ extension QuizModel {
     ///     تَنْصُرُ on a parse card   نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined she, you (m)
     ///     هُنَّ يَنْصُرْنَ, manṣūb     نصر · Form I · muḍāriʿ maʿrūf marfūʿ · outlined they (f)
     ///
-    /// Used by: AnswerSheetContent.fullTable and RowExplanation.fullTable; QuizPeekModel, which the Quiz screen
+    /// Used by: AnswerSheetContent.fullTable and WhyCardTable.chart; QuizPeekModel, which the Quiz screen
     /// makes from it when Full table is tapped; ResultsModel.Miss.chart, which the
     /// Results screen opens the peek on from See the table; ResultsMissTests.
     struct FullTableChart: Hashable {

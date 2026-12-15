@@ -9,19 +9,49 @@ struct ParadigmGridTests {
     // MARK: A cell's fill
 
     @Test func aHitCellIsTintedSelectSoft() {
-        #expect(fill(ParadigmGridCell(pronoun: "هِيَ", word: "تَنْصُرُ", isHit: true)) == Midad.selectSoft)
+        #expect(fill(ParadigmGridCell(pronoun: "هِيَ", word: "تَنْصُرُ", mark: .met)) == Midad.selectSoft)
     }
 
     @Test func aCellWithNoWordSitsOnGround() {
-        #expect(fill(ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: false)) == Midad.ground)
+        #expect(fill(ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, mark: .plain)) == Midad.ground)
     }
 
     @Test func anyOtherCellIsRaised() {
-        #expect(fill(ParadigmGridCell(pronoun: "هُوَ", word: "يَنْصُرُ", isHit: false)) == Midad.raised)
+        #expect(fill(ParadigmGridCell(pronoun: "هُوَ", word: "يَنْصُرُ", mark: .plain)) == Midad.raised)
     }
 
     @Test func aHitWinsOverAGap() {
-        #expect(fill(ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: true)) == Midad.selectSoft)
+        #expect(fill(ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, mark: .met)) == Midad.selectSoft)
+    }
+
+    /// A right pick is tinted `correctSoft` and a wrong one `wrongSoft`; a right answer left
+    /// out keeps the cell's own fill, which its stripes lie over.
+    @Test func aJudgedPickIsTintedByItsVerdict() {
+        #expect(fill(ParadigmGridCell(pronoun: "هِيَ", word: "تَنْصُرُ", mark: .pickedRight(caption: ""))) == Midad.correctSoft)
+        #expect(fill(ParadigmGridCell(pronoun: "هُوَ", word: "يَنْصُرُ", mark: .pickedWrong(caption: ""))) == Midad.wrongSoft)
+        #expect(fill(ParadigmGridCell(pronoun: "أَنْتَ", word: "تَنْصُرُ", mark: .missedRight(caption: ""))) == Midad.raised)
+    }
+
+    /// Each mark has its outline colour, and an unmarked cell none.
+    @Test func eachMarkHasItsOutline() {
+        #expect(ParadigmGridCellMark.plain.outlineInk == nil)
+        #expect(ParadigmGridCellMark.met.outlineInk == Midad.selectLine)
+        #expect(ParadigmGridCellMark.pickedRight(caption: "").outlineInk == Midad.correct)
+        #expect(ParadigmGridCellMark.missedRight(caption: "").outlineInk == Midad.correct)
+        #expect(ParadigmGridCellMark.pickedWrong(caption: "").outlineInk == Midad.wrong)
+    }
+
+    /// A right answer left out is hatched: the grid draws `correctSoft` though no cell is filled with it.
+    @Test func aMissedRightAnswerIsHatched() throws {
+        let words = [("أَنْتَ", "قُلْ"), ("أَنْتُمَا", "قُولَا"), ("أَنْتُمْ", "قُولُوا"),
+                     ("أَنْتِ", "قُولِي"), ("أَنْتُمَا", "قُولَا"), ("أَنْتُنَّ", "قُلْنَ")]
+        func grid(_ firstMark: ParadigmGridCellMark) throws -> RenderedView {
+            try rendered(.command, words.enumerated().map { place, word in
+                ParadigmGridCell(pronoun: word.0, word: word.1, mark: place == 0 ? firstMark : .plain)
+            })
+        }
+        #expect(try grid(.missedRight(caption: "also right")).points(of: Midad.correctSoft) > 50)
+        #expect(!(try grid(.met)).contains(Midad.correctSoft))
     }
 
     /// A cell's fill with no gender shown.
@@ -52,7 +82,7 @@ struct ParadigmGridTests {
     private func amr(hits: Set<String>) throws -> RenderedView {
         let words = [("أَنْتَ", "قُلْ"), ("أَنْتُمَا", "قُولَا"), ("أَنْتُمْ", "قُولُوا"),
                      ("أَنْتِ", "قُولِي"), ("أَنْتُمَا", "قُولَا"), ("أَنْتُنَّ", "قُلْنَ")]
-        let cells = words.map { ParadigmGridCell(pronoun: $0.0, word: $0.1, isHit: hits.contains($0.0)) }
+        let cells = words.map { ParadigmGridCell(pronoun: $0.0, word: $0.1, mark: hits.contains($0.0) ? .met : .plain) }
         return try rendered(.command, cells)
     }
 
@@ -95,7 +125,7 @@ struct ParadigmGridTests {
                      ("أَنْتَ", "نَصَرْتَ"), ("أَنْتُمَا", "نَصَرْتُمَا"), ("أَنْتُمْ", "نَصَرْتُمْ"),
                      ("أَنْتِ", "نَصَرْتِ"), ("أَنْتُمَا", "نَصَرْتُمَا"), ("أَنْتُنَّ", "نَصَرْتُنَّ"),
                      ("أَنَا", "نَصَرْتُ"), ("نَحْنُ", "نَصَرْنَا")]
-        let cells = words.map { ParadigmGridCell(pronoun: $0.0, word: $0.1, isHit: hits.contains($0.0)) }
+        let cells = words.map { ParadigmGridCell(pronoun: $0.0, word: $0.1, mark: hits.contains($0.0) ? .met : .plain) }
         return try rendered(.fullChart, cells)
     }
 
@@ -167,7 +197,7 @@ struct ParadigmGridTests {
             ParadigmGridColumnHead(arabic: "", english: ""),
             ParadigmGridColumnHead(arabic: "", english: ""),
         ]
-        let cells = (0..<6).map { _ in ParadigmGridCell(pronoun: "", word: "", isHit: false) }
+        let cells = (0..<6).map { _ in ParadigmGridCell(pronoun: "", word: "", mark: .plain) }
         let grid = try rendered(.command, cells, heads: heads)
         #expect(grid.share(of: Midad.ink, in: column(2, of: grid)) > 0.001)
         #expect(grid.share(of: Midad.ink, in: column(0, of: grid)) == 0)
@@ -185,7 +215,7 @@ struct ParadigmGridTests {
                      ("أَنْتِ", "نَصَرْتِ"), ("أَنْتُمَا", "نَصَرْتُمَا"), ("أَنْتُنَّ", "نَصَرْتُنَّ"),
                      ("أَنَا", "نَصَرْتُ"), ("نَحْنُ", "نَصَرْنَا")]
         let cells = words.enumerated().map { place, word in
-            ParadigmGridCell(pronoun: word.0, word: word.1, isHit: places.contains(place))
+            ParadigmGridCell(pronoun: word.0, word: word.1, mark: places.contains(place) ? .met : .plain)
         }
         return try rendered(.fullChart, cells)
     }
@@ -274,7 +304,7 @@ struct ParadigmGridTests {
     /// so the dashes are the only ink.
     @Test func aCellWithNoWordShowsADashInInk() throws {
         let heads = (0..<3).map { _ in ParadigmGridColumnHead(arabic: "", english: "") }
-        let cells = (0..<6).map { _ in ParadigmGridCell(pronoun: "", word: nil, isHit: false) }
+        let cells = (0..<6).map { _ in ParadigmGridCell(pronoun: "", word: nil, mark: .plain) }
         let grid = try rendered(.command, cells, heads: heads)
         #expect(grid.contains(Midad.ink))
     }

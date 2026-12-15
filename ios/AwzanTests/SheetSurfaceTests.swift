@@ -1,4 +1,4 @@
-// The top of the sheet panel: the bar drawn still, the bar as a handle, read by VoiceOver or not, or no bar.
+// The top of the sheet panel: the bar drawn still, the tinted pull bar, or no bar.
 
 import SwiftUI
 import Testing
@@ -14,19 +14,26 @@ struct SheetSurfaceTests {
         )
     }
 
-    /// A handle looks as the still bar does: the same bar in the same place.
-    @Test func aHandleIsDrawnAsTheStillBarIs() throws {
+    /// A pull bar is a tinted band out to the panel's edges, with the handle and its words
+    /// in `selectLine`, taller than the still bar's strip.
+    @Test func aPullBarIsATintedBandAcrossTheTop() throws {
         let still = try panel(.drawn)
-        let handle = try panel(.handle(label: "Show the explanation") {})
-        #expect(still.contains(Midad.lineStrong))
-        #expect(try still.difference(from: handle).area == 0)
+        let pullBar = try panel(.pullBar(SheetPullBar(words: "See why", openness: 0, label: "See why") {}))
+        #expect(!still.contains(Midad.selectSoft))
+        #expect(pullBar.contains(Midad.lineStrong))
+        #expect(pullBar.contains(Midad.selectLine))
+        // The band reaches both sides of the 390pt panel, past its 20pt padding.
+        #expect(pullBar.share(of: Midad.selectSoft, in: CGRect(x: 2, y: 30, width: 10, height: 4)) > 0.9)
+        #expect(pullBar.share(of: Midad.selectSoft, in: CGRect(x: 378, y: 30, width: 10, height: 4)) > 0.9)
+        #expect(pullBar.size.height > still.size.height + 10)
     }
 
-    /// A handle VoiceOver skips looks as any handle does.
-    @Test func aHandleSkippedByVoiceOverIsDrawnAsTheStillBarIs() throws {
-        let still = try panel(.drawn)
-        let handle = try panel(.handleSkippedByVoiceOver {})
-        #expect(try still.difference(from: handle).area == 0)
+    /// A tall sheet's pull bar, with no words, keeps the height of a short one's.
+    @Test func aPullBarWithNoWordsKeepsItsHeight() throws {
+        let short = try panel(.pullBar(SheetPullBar(words: "See why", openness: 0, label: "See why") {}))
+        let tall = try panel(.pullBar(SheetPullBar(words: nil, openness: 1, label: "Hide the explanation") {}))
+        #expect(short.size.height == tall.size.height)
+        #expect(short.points(of: Midad.selectLine) > tall.points(of: Midad.selectLine) + 30)
     }
 
     /// A panel with no bar draws none, and keeps 20pt above its first block where the

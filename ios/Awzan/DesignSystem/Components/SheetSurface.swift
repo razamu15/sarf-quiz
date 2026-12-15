@@ -3,7 +3,7 @@
 import SwiftUI
 
 /// A panel docked to the bottom edge: `raised`, its top corners rounded, the sheet
-/// shadow above it, and a grab bar at the top, still or a handle. Its fill runs on
+/// shadow above it, and a grab bar at the top, still or a pull bar. Its fill runs on
 /// under the home indicator. A drag, when it has one, starts anywhere on it.
 ///
 /// CHOICE: one panel for both, as the design draws both with one class (`sq-sheet`).
@@ -22,7 +22,7 @@ public struct SheetSurface<Content: View>: View {
     private let content: Content
 
     /// - Parameters:
-    ///   - grabBar: the bar at the top, drawn or a handle; nil for none.
+    ///   - grabBar: the bar at the top, still or a pull bar; nil for none.
     ///   - drag: what a drag on the panel follows; nil for none.
     public init(grabBar: SheetGrabBar?, drag: SheetDrag?, @ViewBuilder content: () -> Content) {
         self.grabBar = grabBar
@@ -56,8 +56,9 @@ public struct SheetSurface<Content: View>: View {
         drag?.gesture ?? AnyGesture(DragGesture().map { _ in })
     }
 
-    /// The bar and the room around it, the whole width of the panel; a handle takes a
-    /// tap anywhere in that strip. With no bar, the panel's top padding.
+    /// The bar and the room around it, the whole width of the panel. A pull bar is a band
+    /// across the panel's top edge, out to its sides and under its rounded corners. With no
+    /// bar, the panel's top padding.
     ///
     /// Used by: the body.
     @ViewBuilder
@@ -67,18 +68,13 @@ public struct SheetSurface<Content: View>: View {
             barStrip
                 .contentShape(Rectangle())
                 .accessibilityHidden(true)
-        case .handle(let label, let action)?:
-            Button(action: action) {
-                barStrip.contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(label)
-        case .handleSkippedByVoiceOver(let action)?:
-            Button(action: action) {
-                barStrip.contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityHidden(true)
+        case .pullBar(let pullBar)?:
+            pullBar
+                .clipShape(UnevenRoundedRectangle(topLeadingRadius: Midad.radiusLg, topTrailingRadius: Midad.radiusLg,
+                                                  style: .continuous))
+                // Out past the panel's side padding, to its edges.
+                .padding(.horizontal, -Midad.space5)
+                .padding(.bottom, Midad.space3)
         case nil:
             Color.clear.frame(height: Midad.space5)
         }
@@ -108,8 +104,8 @@ public struct SheetSurface<Content: View>: View {
             Text("A drawn bar").typeStyle(.body).foregroundStyle(Midad.ink)
             Text("Another block").typeStyle(.body).foregroundStyle(Midad.inkMuted)
         }
-        SheetSurface(grabBar: .handle(label: "Show more") {}, drag: nil) {
-            Text("A handle").typeStyle(.body).foregroundStyle(Midad.ink)
+        SheetSurface(grabBar: .pullBar(SheetPullBar(words: "See why", openness: 0, label: "See why") {}), drag: nil) {
+            Text("A pull bar").typeStyle(.body).foregroundStyle(Midad.ink)
         }
         SheetSurface(grabBar: nil, drag: nil) {
             Text("No bar").typeStyle(.body).foregroundStyle(Midad.ink)

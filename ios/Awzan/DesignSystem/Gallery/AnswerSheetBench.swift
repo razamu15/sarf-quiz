@@ -1,9 +1,10 @@
-// The gallery's pages for the answer sheet: short after a miss with its tab, tall for each kind of word, a long word, right, a typed miss, in Night and at the largest text.
+// The gallery's pages for the answer sheet: short after a miss and after a right answer, with the pull bar, tall for each kind of word, a long word, right, a typed miss, in Night and at the largest text.
 
 import SwiftUI
 
-/// The answer sheet, a page at a time: يُقَدِّمَانِ short with its See why tab, docked
-/// under a scroll view as the quiz docks it, then tall; تَنْصُرُ, a Form I word;
+/// The answer sheet, a page at a time: يُقَدِّمَانِ short with See why on its pull bar,
+/// docked under a scroll view as the quiz docks it, and مُسْتَمِدّ short with See the word;
+/// then يُقَدِّمَانِ tall; تَنْصُرُ, a Form I word;
 /// يَسْتَغْفِرُونَ, the widest word, beside its verb and, at a large text size, over it;
 /// مُسْتَمِدّ answered right; يَظْهَرَ written
 /// for يَظْهَرُ; and يُقَدِّمَانِ tall in Night and at the largest text.
@@ -18,6 +19,7 @@ struct AnswerSheetBench: View {
     /// Used by: `benches`, the body's switch, and AnswerSheetBenchTests.
     enum Page: String, CaseIterable {
         case shortMiss = "answer-sheet-short-miss"
+        case shortRight = "answer-sheet-short-right"
         case formII = "answer-sheet-form-ii"
         case formI = "answer-sheet-form-i"
         case longWord = "answer-sheet-long-word"
@@ -30,6 +32,7 @@ struct AnswerSheetBench: View {
         var title: String {
             switch self {
             case .shortMiss: "Answer sheet · short, after a miss"
+            case .shortRight: "Answer sheet · short, after a right answer"
             case .formII: "Answer sheet · a Form II word"
             case .formI: "Answer sheet · a Form I word"
             case .longWord: "Answer sheet · a long word"
@@ -57,15 +60,15 @@ struct AnswerSheetBench: View {
         switch page {
         case .shortMiss:
             insetUnderAScrollView(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.short))
-                // The screenshot waits for a still screen, which a bouncing chevron never gives.
-                .environment(\.seeWhyChevronHoldsStill, true)
+        case .shortRight:
+            insetUnderAScrollView(AnswerSheetBenchSamples.right(AnswerSheetBenchSamples.shortRight))
         case .formII: docked(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.tall))
         case .formI: docked(AnswerSheetBenchSamples.formI())
         case .longWord: docked(AnswerSheetBenchSamples.longWord())
         case .longWordLargeText:
             docked(AnswerSheetBenchSamples.longWord())
                 .environment(\.dynamicTypeSize, .accessibility1)
-        case .right: docked(AnswerSheetBenchSamples.right())
+        case .right: docked(AnswerSheetBenchSamples.right(AnswerSheetBenchSamples.tall))
         case .writeMiss: docked(AnswerSheetBenchSamples.writeMiss())
         case .night:
             docked(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.tall))
@@ -78,7 +81,7 @@ struct AnswerSheetBench: View {
     }
 
     /// The sheet as the quiz screen docks it: the bottom inset of a scroll view of
-    /// stand-in rows, so the picture shows the tab drawn over them, not cut off.
+    /// stand-in rows, so the picture shows the pull bar over them.
     private func insetUnderAScrollView(_ sheet: AnswerSheet) -> some View {
         ScrollView {
             VStack(spacing: Midad.space3) {

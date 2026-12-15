@@ -12,18 +12,18 @@ struct QuizPopUpLayer: View {
     /// Each missed row's Explain card, by row.
     let explanations: [ParseAxis: QuizModel.RowExplanation]
     let fullTableLabelling: ParadigmGridLabelling
-    /// Looks the chart's words up, when its button is tapped.
-    let makePeek: (QuizModel.FullTableChart) -> QuizPeekModel
+    /// Looks the chart's words up, with what it marks, when its button is tapped.
+    let makePeek: (QuizModel.FullTableChart, QuizModel.FullTableMarks) -> QuizPeekModel
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
-            // One branch with and without the table, so the card shrinks and grows in place.
+            // One branch with and without the table, so the card stays in place under it.
             if let axis = popUp?.whyAxis, let explanation = explanations[axis] {
                 QuizWhySection(explanation: explanation, table: popUp?.tableOverTheCard,
                                fullTableLabelling: fullTableLabelling,
-                               openTable: { popUp = .tableOverWhyCard(axis, makePeek($0)) },
+                               openTable: { popUp = .tableOverWhyCard(axis, makePeek($0.chart, $0.marks)) },
                                goBackFromTheTable: goBackFromTheTable) { popUp = nil }
                     .transition(.opacity)
             }

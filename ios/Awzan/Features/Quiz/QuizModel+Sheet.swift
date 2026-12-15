@@ -9,7 +9,7 @@ extension QuizModel {
     /// checked. Nil before Check.
     ///
     ///     تَنْصُرُ, the doer row missed    ✕ Not quite · 1 mistake
-    ///                                    short: the ⌃ See why tab
+    ///                                    short: ⌃ See why on its pull bar
     ///                                    open: a ✕ Pronoun pill under the facts
     ///                                    Full table · the doer row's tip · Continue
     ///
@@ -21,7 +21,7 @@ extension QuizModel {
             isCorrect: answer.isCorrect,
             verdictNote: Self.mistakeCount(in: answer),
             incorrectRows: Self.incorrectRows(in: answer, doerRowName: doerRowName),
-            seeWhy: answer.isCorrect ? nil : QuizCopy.seeWhy,
+            seeMore: answer.isCorrect ? QuizCopy.seeTheWord : QuizCopy.seeWhy,
             fullTable: Self.fullTableChart(of: question),
             typedMiss: Self.typedMiss(in: answer),
             facts: Self.answerSheetFacts(of: question.feedback, doerRowName: doerRowName),

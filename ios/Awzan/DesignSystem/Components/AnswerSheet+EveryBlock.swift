@@ -7,7 +7,7 @@ extension AnswerSheet {
     /// once every block is measured to fit the short room.
     ///
     ///     tall                                           every block
-    ///     short, room 240, every block 190 tall          every block, and no handle
+    ///     short, room 240, every block 190 tall          every block, and no bar
     ///     short, room 240, every block 410 tall          the head and Continue
     ///     short, the room or the height not yet known    the head and Continue
     ///

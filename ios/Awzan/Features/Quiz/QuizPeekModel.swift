@@ -1,4 +1,4 @@
-// What the Full table peek shows over the quiz: the verb's name, the chart in words, a note, and every cell of the chart, the ones met outlined.
+// What the Full table peek shows over the quiz: the verb's name, the chart in words, a note, and every cell of the chart, the ones met outlined or a Pronoun row's picks marked.
 
 import SarfCore
 import SarfQuiz
@@ -7,10 +7,13 @@ import SarfQuiz
 // table is tapped and drops it when the peek closes; nothing in it changes.
 /// The whole chart a question's word sits in, as the Full table peek shows it:
 /// the verb's citation, the chart's label, and one cell per pronoun in chart
-/// order, every cell the question grades right outlined.
+/// order, every cell the question grades right outlined. Opened from a Pronoun row's
+/// Explain card, the row's picks are marked in their place: the right ones filled, the
+/// right answers left out hatched, the wrong ones crossed.
 ///
 ///     تَنْصُرُ on a parse card   نَصَرَ يَنْصُرُ · Form I · muḍāriʿ · maʿrūf · marfūʿ
 ///                               fourteen cells, she and you (m) outlined
+///     the same, from the card, he picked     he ✕ you picked, she and you (m) ✓ right
 ///
 /// Used by: the Quiz screen, which makes one when the table is opened and keeps
 /// it in its QuizPopUp while the peek is open; QuizTablePeekSection, which draws it; the Results screen, the same from See the table;
@@ -29,9 +32,12 @@ struct QuizPeekModel {
     /// they; she, …; I, we.
     let cells: [ParadigmGridCell]
 
-    /// Used by: the Quiz screen's Full table, the Results screen's See the table,
-    /// and QuizPeekModelTests.
-    init(chart: QuizModel.FullTableChart, lexicon: LexiconService, conjugation: ConjugationService) {
+    /// Used by: the Quiz screen's Full table and an Explain card's See the full table, the
+    /// Results screen's See the table, and QuizPeekModelTests.
+    // CHOICE: the marks default to the cells the word met, what every table shows but the
+    // one an Explain card opens, so Results' and History's calls stay as they are.
+    init(chart: QuizModel.FullTableChart, marks: QuizModel.FullTableMarks = .cellsTheWordMet,
+         lexicon: LexiconService, conjugation: ConjugationService) {
         // The question's word was drawn from this lexicon, so its root is there.
         guard let root = lexicon.root(forKey: chart.wordSpec.rootKey) else {
             preconditionFailure("the peek's root \(chart.wordSpec.rootKey) is in the lexicon its question came from")
@@ -56,7 +62,28 @@ struct QuizPeekModel {
         note = Self.note(for: chart, root: root, word: drawnWord, hitSlots: hitSlots, conjugation: conjugation)
         cells = chart.shape.tense.slots.map { slot in
             // A slot the chart has no word for keeps nil, and the grid draws a dash.
-            ParadigmGridCell(pronoun: slot.term.arabic, word: words[slot], isHit: hitSlots.contains(slot))
+            ParadigmGridCell(pronoun: slot.term.arabic, word: words[slot],
+                             mark: Self.mark(of: slot, marks: marks, hitSlots: hitSlots))
+        }
+    }
+
+    /// How one cell is marked. A right pick and a right answer left out are marked only
+    /// where the cell spells the word met, as the outline is; a wrong pick, wherever it is.
+    ///
+    ///     تَصْخَبَانِ, هُمَا (f) and هُوَ picked   هُوَ ✕ you picked · هُمَا (f) ✓ you picked · أَنْتُمَا ✓ also right
+    ///     the same, هُوَ alone picked           هُوَ ✕ you picked · هُمَا (f) and أَنْتُمَا ✓ right
+    ///
+    /// Used by: init.
+    private static func mark(of slot: PronounSlot, marks: QuizModel.FullTableMarks,
+                             hitSlots: [PronounSlot]) -> ParadigmGridCellMark {
+        switch marks {
+        case .cellsTheWordMet:
+            return hitSlots.contains(slot) ? .met : .plain
+        case .pronounPicks(let right, let wrong):
+            if wrong.contains(slot) { return .pickedWrong(caption: QuizCopy.tableYouPicked) }
+            guard hitSlots.contains(slot) else { return .plain }
+            if right.contains(slot) { return .pickedRight(caption: QuizCopy.tableYouPicked) }
+            return .missedRight(caption: right.isEmpty ? QuizCopy.tableRight : QuizCopy.tableAlsoRight)
         }
     }
 

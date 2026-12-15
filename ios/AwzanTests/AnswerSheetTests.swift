@@ -1,4 +1,4 @@
-// The answer sheet: the readings line History still reads, the note's semibold names, the tips with their row names and one lightbulb, the verdict's mark and colour, Full table, the diff slot, its two heights and its See why tab.
+// The answer sheet: the readings line History still reads, the note's semibold names, the tips with their row names and one lightbulb, the verdict's mark and colour, Full table, the diff slot, its two heights and its pull bar.
 
 import SwiftUI
 import Testing
@@ -8,9 +8,9 @@ import Testing
 struct AnswerSheetTests {
     /// The tall height, which draws every block, so the drawings below show them all.
     private let tall = AnswerSheetHeight.tall(close: AnswerSheetButton("") {})
-    /// The short height, which keeps the handle before the screen is measured.
+    /// The short height, which keeps the pull bar before the screen is measured.
     private let short = AnswerSheetHeight.short(open: AnswerSheetButton("") {})
-    /// The room before the screen is measured: a short sheet keeps its handle, a tall one
+    /// The room before the screen is measured: a short sheet keeps its pull bar, a tall one
     /// shows every block.
     private let unmeasured = AnswerSheetRoom(short: nil, tall: nil)
 
@@ -191,7 +191,7 @@ struct AnswerSheetTests {
     // MARK: The two heights
 
     /// A tall sheet draws every block; a short one draws them all only once they are
-    /// measured to fit its short room, and until then keeps its handle.
+    /// measured to fit its short room, and until then keeps its pull bar.
     @Test func whenTheSheetDrawsEveryBlock() {
         #expect(AnswerSheet.drawsEveryBlock(at: tall, shortRoom: nil, everyBlockHeight: 900))
         #expect(AnswerSheet.drawsEveryBlock(at: short, shortRoom: 240, everyBlockHeight: 190))
@@ -201,43 +201,34 @@ struct AnswerSheetTests {
         #expect(!AnswerSheet.drawsEveryBlock(at: short, shortRoom: 240, everyBlockHeight: nil))
     }
 
-    /// The See why tab is drawn only on a short sheet with more to show.
-    @Test func whenTheSheetDrawsTheSeeWhyTab() {
-        #expect(AnswerSheet.drawsSeeWhyTab(at: short, drawsEveryBlock: false))
-        #expect(!AnswerSheet.drawsSeeWhyTab(at: short, drawsEveryBlock: true))
-        #expect(!AnswerSheet.drawsSeeWhyTab(at: tall, drawsEveryBlock: true))
+    /// A short sheet's pull bar says what opening shows, and its words are gone half way
+    /// open; a short sheet pulled down keeps them whole.
+    @Test func thePullBarsWordsFadeByHalfOpen() {
+        #expect(SheetPullBar.wordsOpacity(openness: 0) == 1)
+        #expect(SheetPullBar.wordsOpacity(openness: -0.2) == 1)
+        #expect(SheetPullBar.wordsOpacity(openness: 0.25) == 0.5)
+        #expect(SheetPullBar.wordsOpacity(openness: 0.5) == 0)
+        #expect(SheetPullBar.wordsOpacity(openness: 1) == 0)
     }
 
-    /// The tab shows whole at rest and is gone a quarter of the way open; a short sheet
-    /// pulled down keeps it whole.
-    @Test func theSeeWhyTabFadesByAQuarterOpen() {
-        #expect(AnswerSheet.seeWhyTabOpacity(openness: 0) == 1)
-        #expect(AnswerSheet.seeWhyTabOpacity(openness: -0.2) == 1)
-        #expect(AnswerSheet.seeWhyTabOpacity(openness: 0.125) == 0.5)
-        #expect(AnswerSheet.seeWhyTabOpacity(openness: 0.25) == 0)
-        #expect(AnswerSheet.seeWhyTabOpacity(openness: 1) == 0)
-    }
-
-    /// A short sheet after a miss draws the tab's gold on its top edge, and stands no
-    /// taller for it; a tall sheet, or a short one with no tab, draws no gold.
-    @Test func theSeeWhyTabIsDrawnOnlyOnAShortSheetAndChangesNoHeight() throws {
-        func drawn(_ height: AnswerSheetHeight, seeWhy: String?) throws -> RenderedView {
+    /// A short sheet draws its pull bar's words, and a tall one only its down chevron: the
+    /// short sheet's `selectLine` is more by the words.
+    @Test func aShortSheetsPullBarSaysWhatOpeningShows() throws {
+        func drawn(_ height: AnswerSheetHeight) throws -> RenderedView {
             try RenderedView(
                 AnswerSheet(
-                    verdict: .cross, verdictWord: "Not quite", verdictNote: nil, incorrectRows: nil, seeWhy: seeWhy, fullTable: nil,
-                    diff: nil, facts: Self.sharibat, tips: [], continueButton: AnswerSheetButton("") {},
+                    verdict: .tick, verdictWord: "", verdictNote: nil, incorrectRows: nil, fullTable: nil,
+                    diff: nil, facts: Self.noFacts, tips: [], continueButton: AnswerSheetButton("") {},
                     height: height, room: unmeasured
                 )
                 .frame(width: 390)
-                .padding(.top, 40)
             )
         }
-        let withTab = try drawn(short, seeWhy: "See why")
-        let withoutTab = try drawn(short, seeWhy: nil)
-        #expect(withTab.contains(Midad.selectLine))
-        #expect(!withoutTab.contains(Midad.selectLine))
-        #expect(withTab.size == withoutTab.size)
-        #expect(!(try drawn(tall, seeWhy: "See why")).contains(Midad.selectLine))
+        let shortSheet = try drawn(.short(open: AnswerSheetButton("See the word") {}))
+        let tallSheet = try drawn(tall)
+        #expect(shortSheet.contains(Midad.selectSoft))
+        #expect(tallSheet.contains(Midad.selectSoft))
+        #expect(shortSheet.points(of: Midad.selectLine) > tallSheet.points(of: Midad.selectLine) + 30)
     }
 
     /// A sheet at this height, with these facts.
@@ -267,9 +258,9 @@ struct AnswerSheetTests {
         #expect(tallSheet.size.height > shortSheet.size.height + 40)
     }
 
-    /// The handle is drawn on a short sheet with more to show, and on a tall one: the
-    /// only `lineStrong` in a sheet with no Full table is its bar.
-    @Test func aShortSheetAndATallOneDrawTheirHandle() throws {
+    /// The pull bar is drawn on a short sheet with more to show, and on a tall one: the
+    /// only `lineStrong` in a sheet with no Full table is its handle.
+    @Test func aShortSheetAndATallOneDrawTheirPullBar() throws {
         #expect(try drawnSheet(short, facts: Self.noFacts).contains(Midad.lineStrong))
         #expect(try drawnSheet(tall, facts: Self.noFacts).contains(Midad.lineStrong))
     }
