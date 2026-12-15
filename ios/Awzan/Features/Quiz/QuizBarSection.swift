@@ -1,11 +1,12 @@
-// The bar over the quiz: the way out, where the session stands, and a line for each parse row it stopped asking.
+// The bar over the quiz: the way out, where the session stands, the report icon, and a line for each parse row it stopped asking.
 
 import SwiftUI
 
 /// The quiz's top bar, ✕ then the ticks and the count, or an endless run's score
-/// and End quiz; under it, one line for each parse row the session stopped asking.
+/// and End quiz, then a faint icon that opens the report form, before Check and after;
+/// under it, one line for each parse row the session stopped asking.
 ///
-///     ✕  ━━ ━━ ── ── ──  3 of 5
+///     ✕  ━━ ━━ ── ── ──  3 of 5  (!)
 ///     Voice — no word fits every row
 ///
 /// Used by: the Quiz screen, at its top.
@@ -16,10 +17,15 @@ struct QuizBarSection: View {
     let quit: () -> Void
     /// What an endless run's End quiz does: the quiz cover's finish.
     let endQuiz: () -> Void
+    /// What the report icon does: opens the report form on the question on screen.
+    let report: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space1) {
-            QuizBar(barProgress, quitLabel: QuizCopy.quit, onQuit: quit)
+            QuizBar(barProgress, quitLabel: QuizCopy.quit,
+                    endButton: IconAction(ReportWording.questionButton, systemImage: ReportWording.questionIcon,
+                                          action: report),
+                    onQuit: quit)
             ForEach(droppedRows) { row in
                 // The row's name in the heavier weight.
                 Text("\(Text(row.label.bidiIsolated).fontWeight(.semibold)) — \(row.reason.bidiIsolated)")

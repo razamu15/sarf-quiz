@@ -1,11 +1,11 @@
-// The answer sheet's middle: a typed miss's diff, the word beside where it comes from, its facts, the wrong rows as pills, its notes, and each tip under its row's name.
+// The answer sheet's middle: a typed miss's diff, the word beside where it comes from, its facts, the wrong rows as pills, its notes, each tip under its row's name, and an optional button last.
 
 import SwiftUI
 
 /// The blocks between the answer sheet's head and Continue: a typed miss's diff, the
 /// word beside its root and verb, its facts in a grid, a parse card's wrong rows as
 /// crossed pills, its notes, then the tips, each under its row's name in semibold with a
-/// lightbulb beside it.
+/// lightbulb beside it, and last an optional small outlined button the width of the sheet.
 ///
 ///     (a typed answer's diff, on a miss)
 ///     [ق] [د] [م]                يُقَدِّمَانِ
@@ -19,6 +19,7 @@ import SwiftUI
 ///     ✕ Pronoun
 ///     💡 **Pronoun**
 ///        The ending ـَانِ … is هُمَا. يُقَدِّمَانِ
+///     [        (!) Report a problem        ]
 ///
 /// CHOICE: a view of its own, so the sheet can scroll it between the head and
 /// Continue, and a test can draw it outside the scroll view, which an offscreen
@@ -33,6 +34,8 @@ struct AnswerSheetDetails: View {
     let facts: AnswerSheetFacts
     /// One for each missed row that has one, in card order.
     let tips: [AnswerSheetTip]
+    /// The button after everything else; nil for none.
+    var endButton: IconAction? = nil
 
     @ScaledMetric(relativeTo: .body) private var lightbulbSize: CGFloat = 15
 
@@ -44,6 +47,13 @@ struct AnswerSheetDetails: View {
             if let incorrectRows { AnswerSheetWrongRows(rowNames: incorrectRows) }
             if !facts.notes.isEmpty { notes }
             if !tips.isEmpty { tipList }
+            if let endButton {
+                Button(action: endButton.action) {
+                    Label(endButton.label, systemImage: endButton.systemImage)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.midadSmall)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

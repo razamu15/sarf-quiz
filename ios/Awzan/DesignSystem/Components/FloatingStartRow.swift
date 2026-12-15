@@ -13,19 +13,20 @@ public enum StartAvailability: Equatable, Sendable {
     case blocked(reason: String)
 }
 
-/// How many to play and Start, floating over the page: a raised capsule of lengths
-/// and a gold Start capsule filling the rest of the row. No band sits behind them,
+/// How many to play and Start, floating over the page: an optional round icon button,
+/// a raised capsule of lengths and a gold Start capsule filling the rest of the row. No band sits behind them,
 /// only a fade from clear to the page's ground, so the page reads up to the row.
 /// While Start can't run, one muted line on a small capsule above the row says why,
 /// and Start is off.
 ///
 ///                    ( Nothing — widen the selection )
-///     ( 5 | 15 | ∞ )  (            Start             )
+///     (i) ( 5 | 15 | ∞ )  (          Start           )
 ///
 /// Used by: PracticeStartRowSection, which Practice floats above the tab bar; the
 /// gallery's PracticeHomeBench; and FloatingStartRowTests.
 public struct FloatingStartRow<Length: Hashable>: View {
     private let availability: StartAvailability
+    private let leadingButton: IconAction?
     private let lengthLabel: String
     private let lengths: [Segment<Length>]
     @Binding private var length: Length
@@ -33,11 +34,15 @@ public struct FloatingStartRow<Length: Hashable>: View {
     private let start: () -> Void
 
     /// - Parameters:
+    ///   - leadingButton: a round button as tall as Start at the row's start, its label
+    ///     spoken only; nil draws none.
     ///   - lengthLabel: what a screen reader calls the lengths: `How many`.
     ///   - startLabel: Start's only words: `Start`.
-    public init(availability: StartAvailability, lengthLabel: String, lengths: [Segment<Length>],
-                length: Binding<Length>, startLabel: String, start: @escaping () -> Void) {
+    public init(availability: StartAvailability, leadingButton: IconAction? = nil, lengthLabel: String,
+                lengths: [Segment<Length>], length: Binding<Length>, startLabel: String,
+                start: @escaping () -> Void) {
         self.availability = availability
+        self.leadingButton = leadingButton
         self.lengthLabel = lengthLabel
         self.lengths = lengths
         self._length = length
@@ -57,6 +62,9 @@ public struct FloatingStartRow<Length: Hashable>: View {
                 blockedLine(reason)
             }
             HStack(spacing: Midad.space3) {
+                if let leadingButton {
+                    FloatingIconButton(leadingButton, size: Self.rowHeight)
+                }
                 FloatingLengthCapsule(lengths, selection: $length, height: Self.rowHeight)
                     .accessibilityElement(children: .contain)
                     .accessibilityLabel(lengthLabel)

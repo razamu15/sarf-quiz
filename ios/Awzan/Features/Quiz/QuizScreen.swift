@@ -17,10 +17,10 @@ import SwiftUI
 /// the answers, and Quit and Check; once checked, the answer sheet docked at the bottom as an
 /// inset, so the word and its answers stay on screen above it. The sections draw
 /// and the model decides; this puts them in order and holds what only the screen
-/// keeps: what is open over the question, the sheet's height, the Quit alert and the answer field's focus.
+/// keeps: what is open over the question, the sheet's height, the Quit alert, the report form and the answer field's focus.
 /// The first time a quiz type is met, its callouts point at the parts of the screen in turn.
 ///
-///     ✕  ━━ ━━ ── ── ──  3 of 5
+///     ✕  ━━ ━━ ── ── ──  3 of 5  (!)
 ///     Break down this word
 ///     تَنْصُرُ  “to help”
 ///     Pick an answer in every row, then tap Check.
@@ -42,6 +42,9 @@ struct QuizScreen: View {
     /// This quiz type's callouts, the first time it is met; nil when there are none.
     @State private var guide: QuizGuide?
     @State private var isAskingToQuit = false
+    /// The question the report form is open on, as it stood when the form opened; nil
+    /// while the form is down.
+    @State private var reporting: ReportedQuestion?
     /// Whether the answer sheet stands tall, with its facts and tips; a drag
     /// on the sheet or its handle sets it.
     @State private var isSheetTall = false
@@ -94,7 +97,7 @@ struct QuizScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             QuizBarSection(progress: model.barProgress, droppedRows: model.droppedRows,
-                           quit: tapQuit, endQuiz: { leave(by: finish) })
+                           quit: tapQuit, endQuiz: { leave(by: finish) }, report: openReport)
                 .padding(.horizontal, Midad.space4)
             VStack(spacing: 0) {
                 if model.isChecked {
@@ -155,6 +158,14 @@ struct QuizScreen: View {
             QuizPopUpLayer(popUp: $popUp, explanations: rowExplanations, fullTableLabelling: fullTableLabelling,
                            makePeek: makePeek)
         }
+        .sheet(isPresented: Binding(get: { reporting != nil }, set: { if !$0 { reporting = nil } })) {
+            if let reporting {
+                ReportForm(model: ReportModel(subject: .question(reporting),
+                                              appVersion: .init(infoDictionary: Bundle.main.infoDictionary))) {
+                    self.reporting = nil
+                }
+            }
+        }
         .alert(QuizCopy.quitAlertTitle, isPresented: $isAskingToQuit) {
             Button(QuizCopy.quit, role: .destructive) { leave(by: quit) }
             Button(QuizCopy.cancel, role: .cancel) {}
@@ -205,7 +216,8 @@ struct QuizScreen: View {
                 QuizAnswerSheetSection(sheet: sheet, isTall: $isSheetTall,
                                        room: AnswerSheetRoom(short: heightUnderTheBar.map { $0 * Self.shortSheetShare },
                                                              tall: heightOfTheAnswers),
-                                       openFullTable: { popUp = .table(makePeek($0, marks: .cellsTheWordMet)) }, continueOn: {
+                                       openFullTable: { popUp = .table(makePeek($0, marks: .cellsTheWordMet)) },
+                                       report: openReport, continueOn: {
                     continueOn(sheet.continueStep, from: questionIndex)
                 }, quit: tapQuit)
                 .quizGuideAnchor(.answerSheet)
@@ -264,6 +276,13 @@ struct QuizScreen: View {
     /// Used by: dock.
     private var riseMotion: Animation? {
         reduceMotion ? nil : .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)
+    }
+
+    /// Opens the report form on the question on screen, with its answer once checked.
+    ///
+    /// Used by: the bar's report icon, and the open sheet's Report a problem.
+    private func openReport() {
+        reporting = model.reportedQuestion
     }
 
     /// ✕ and Quit: asks first once something is answered; with nothing answered it just leaves.

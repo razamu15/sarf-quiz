@@ -19,6 +19,7 @@ import SwiftUI
 ///     ✕ Pronoun
 ///     💡 **Pronoun**
 ///        In the muḍāriʿ هِيَ and أَنْتَ are always written the same. … تَنْصُرُ
+///     [        (!) Report a problem        ]
 ///     [            Continue            ]
 ///
 /// The verdict is a mark, a word and a colour together. Every Arabic run in the
@@ -66,6 +67,7 @@ public struct AnswerSheet: View {
     private let diff: AnswerDiff?
     private let facts: AnswerSheetFacts
     private let tips: [AnswerSheetTip]
+    private let endButton: IconAction?
     private let continueButton: AnswerSheetButton
     private let quitButton: AnswerSheetButton?
     private let height: AnswerSheetHeight
@@ -103,7 +105,9 @@ public struct AnswerSheet: View {
     ///   - diff: a typed answer's miss; nil otherwise.
     ///   - facts: the word, where it comes from, its facts in a grid, and its notes.
     ///   - tips: one for each missed row that has one, in card order, each under its row's
-///     name; empty draws nothing.
+    ///     name; empty draws nothing.
+    ///   - endButton: a small outlined button after the tips, the last thing the open
+    ///     sheet shows; nil draws none. Left out, it is nil.
     ///   - continueButton: the one full-width action: `Continue`, or `See results` on
     ///     the last question.
     ///   - quitButton: Quit, left of Continue, while a quiz is running; nil draws none, as
@@ -120,6 +124,7 @@ public struct AnswerSheet: View {
         diff: AnswerDiff?,
         facts: AnswerSheetFacts,
         tips: [AnswerSheetTip],
+        endButton: IconAction? = nil,
         continueButton: AnswerSheetButton,
         // CHOICE: Quit defaults to none, so the sheets drawn outside a quiz stay as they
         // are and only the quiz names it.
@@ -135,6 +140,7 @@ public struct AnswerSheet: View {
         self.diff = diff
         self.facts = facts
         self.tips = tips
+        self.endButton = endButton
         self.continueButton = continueButton
         self.quitButton = quitButton
         self.height = height
@@ -310,11 +316,11 @@ public struct AnswerSheet: View {
             .accessibilityHidden(!standsTall)
     }
 
-    /// A typed miss's diff, the facts, the wrong rows and the tips.
+    /// A typed miss's diff, the facts, the wrong rows, the tips and the end button.
     ///
     /// Used by: blocks, through scrolling; measured.
     private var details: some View {
-        AnswerSheetDetails(diff: diff, incorrectRows: incorrectRows, facts: facts, tips: tips)
+        AnswerSheetDetails(diff: diff, incorrectRows: incorrectRows, facts: facts, tips: tips, endButton: endButton)
     }
 
     /// Continue under the thumb, with Quit to its left while a quiz is running.

@@ -75,7 +75,7 @@ extension Setting where Value == DoerQuestionChoice {
 }
 
 extension Setting where Value == Bool {
-    /// Whether Practice has a ? button in its title row. It opens a pop-up listing the
+    /// Whether Practice's floating row starts with an ⓘ. It opens a pop-up listing the
     /// kinds the quiz asks and each kind it does not ask.
     static var showWhatASetupAsks: Self {
         Setting(id: .showWhatASetupAsks, audience: .user, section: .study, initial: true, label: "Show what a setup asks")

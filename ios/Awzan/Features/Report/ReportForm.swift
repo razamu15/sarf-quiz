@@ -13,7 +13,8 @@ import SwiftUI
 ///     Nothing else is sent: no name, no device id.
 ///     [ Send ]
 ///
-/// Used by: MoreAboutSection (from the Report a problem row).
+/// Used by: MoreAboutSection (the Report a problem row), ChartTableSection (the line under a chart), QuizScreen
+/// (the quiz bar's icon and the open sheet's button).
 struct ReportForm: View {
     @State var model: ReportModel
     /// Takes the sheet down.

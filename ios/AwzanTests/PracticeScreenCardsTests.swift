@@ -65,15 +65,14 @@ struct PracticeScreenCardsTests {
         #expect(await HeldRecount.ended(model.runningRecount))
     }
 
-    /// The ? button is in the title row only while the setting is on, and is disabled until a count has landed.
-    @Test func theQuestionMarkButtonFollowsTheSettingAndTheFirstCount() throws {
+    /// The floating row has the ⓘ only while the setting is on; the title row has no button.
+    @Test func theInfoButtonFollowsTheSetting() throws {
         let rig = try PracticeRig()
         let model = rig.model(recount: rig.counter.recount)
-        let on = StoredValues.all(PracticeSetupAsksButton.self, in: screen(of: model, showsWhatASetupAsks: true).body)
-        let off = StoredValues.all(PracticeSetupAsksButton.self, in: screen(of: model, showsWhatASetupAsks: false).body)
-        #expect(on.count == 1)
-        #expect(on.first?.isEnabled == (model.counted != nil))
-        #expect(model.counted != nil)
-        #expect(off.isEmpty)
+        let on = StoredValues.all(PracticeStartRowSection.self, in: screen(of: model, showsWhatASetupAsks: true).body)
+        let off = StoredValues.all(PracticeStartRowSection.self, in: screen(of: model, showsWhatASetupAsks: false).body)
+        #expect(on.count == 1 && off.count == 1)
+        #expect(on.first?.openSetupAsks != nil)
+        #expect(off.first?.openSetupAsks == nil)
     }
 }

@@ -1,4 +1,4 @@
-// The words of the setup pop-up and its ? button: heading, button label, row labels, and what a kind not asked always is.
+// The words of the setup pop-up and its ⓘ button: heading, button label, row labels, and what a kind not asked always is.
 
 import SarfCore
 import SarfQuiz
@@ -6,10 +6,10 @@ import SarfQuiz
 /// The pop-up's own words. The names of grammar ideas (marfūʿ, Form I, māḍī) are the
 /// glossary's.
 ///
-/// Used by: PracticeSetupAsksSheet and PracticeSetupAsksButton; PracticeSetupAsksSheetTests.
+/// Used by: PracticeSetupAsksSheet and PracticeStartRowSection (the ⓘ's spoken label); PracticeSetupAsksSheetTests.
 enum PracticeSetupAsksWording {
     static let heading = "This setup asks"
-    /// What a screen reader calls the ? button.
+    /// What a screen reader calls the ⓘ button.
     static let buttonLabel = "What this setup asks"
     /// Closes the pop-up.
     static let done = "Done"

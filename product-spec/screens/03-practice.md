@@ -1,7 +1,7 @@
 # Practice
 
 > **Job:** describe a **pool of words**, see — before you tap Start — exactly what that pool will ask and how much of it there is, choose a length, go.
-> **Tab:** Practice · **Design:** `guide/04-practice.md`, components *PracticeScreen · ChartScope · Chip*. **The design's pinned setup bar is replaced** by a floating Start row (ledger D101). What a setup asks is a pop-up behind a ? button (D-102).
+> **Tab:** Practice · **Design:** `guide/04-practice.md`, components *PracticeScreen · ChartScope · Chip*. **The design's pinned setup bar is replaced** by a floating Start row (ledger D101). What a setup asks is a pop-up behind an ⓘ at the start of the floating row (D-102, D-125).
 > **Rules for what gets asked:** [`reference/questions.md`](../reference/questions.md) § Relevance. **Content available:** [`reference/content.md`](../reference/content.md).
 
 <table>
@@ -32,7 +32,7 @@ one-line helper, and **a closed card hides its helper while another card is open
 | 5 | **Tense** *(in the Which charts card)* | chips, multi-select | māḍī · muḍāriʿ · amr, each with its Arabic. 🔒 **D-100** **With Derived nouns picked the card reads *Which derived nouns*** and holds one chip group instead: ism fāʿil · ism mafʿūl · maṣdar · ism ẓarf · ism āla, all ticked on first open. The choices are kept and are back on any other kind. |
 | 6 | **Iʿrāb** *of the muḍāriʿ* | chips, multi-select | Directly under Tense. marfūʿ · manṣūb · majzūm. |
 | 7 | **Voice** | chips, multi-select | maʿrūf · majhūl. |
-| 8 | **The ? button** *(while its setting is on, the default)* | a question mark at the end of the title row | 🔒 **D-102** Opens the *This setup asks* pop-up. See below. |
+| 8 | **The ⓘ button** *(floating, while its setting is on, the default)* | a round button at the start of the floating row | 🔒 **D-102 · D-125** Opens the *This setup asks* pop-up. The title row has no button. See below. |
 | 9 | **Length and Start** *(floating)* | a length capsule and a Start capsule | 🔒 **D101** Above the tab bar; the page scrolls under them. See below. |
 
 🔒 **D103** **Every sub-heading in an open card** (Verb type, Form, Tense, Iʿrāb, Voice) is 17pt semibold ink with one sentence
@@ -65,16 +65,21 @@ under it, in these words:
 🔒 **D101** The opaque setup bar is gone. Two capsules float over the page, above the tab bar, on a short fade of the
 ground colour: the **length** (`5 | 15 | ∞`) and a gold **Start**. The page scrolls under them, and its end clears them.
 
+🔒 **D-125** One row, no tray: `(ⓘ) ( 5 | 15 | ∞ ) (  Start  )`. The **ⓘ** (SF `info.circle`) is a round raised button as
+tall as Start (52pt), with a strong hairline, at the row's start; VoiceOver says *What this setup asks*. No *Asks …* line:
+what the setup asks shows only once the ⓘ is tapped. The row, ⓘ included, waits for the first count, so the ⓘ never
+opens with nothing to list.
+
 - **Start no longer carries the count.** It reads *Start*, nothing else.
 - **The length lives here, not in the body.** Everything above decides *what can be asked*; the length decides *how many
   of those you want* and changes nothing about the pool. **∞** is endless.
 - **A setup that cannot start** says why on a line just above the row (*"Nothing — widen the selection"*, or *"No question
   could be drawn — widen the selection"* after a Start that drew nothing). Start is **disabled but keeps its shape**.
 
-## This setup asks — a pop-up behind the ? button
+## This setup asks — a pop-up behind the ⓘ button
 
-🔒 **D-102** With More's **Show what a setup asks** on (the default), a **?** button sits at the end of Practice's title row
-and opens a short bottom sheet. With it off there is no button. **No count shows anywhere on Practice.**
+🔒 **D-102 · D-125** With More's **Show what a setup asks** on (the default), an **ⓘ** starts the floating row
+and opens a short bottom sheet. With it off there is no ⓘ, and the length and Start take the row. **No count shows anywhere on Practice.**
 
 ```
 This setup asks                                  Done
@@ -181,7 +186,7 @@ The old `alert("No questions possible")` is **unreachable by design**: Start is 
 
 - [ ] The length and Start float above the tab bar at every scroll position, and the page's end scrolls clear of them; Start is the only primary button and carries no count.
 - [ ] Tapping any chip updates what the pop-up will list **without blocking scrolling** (the pool walk conjugates every candidate cell — run it off the main actor).
-- [ ] No count shows anywhere on Practice; with the setting off there is no ? button.
+- [ ] No count shows anywhere on Practice; with the setting off there is no ⓘ; the title row never has a button.
 - [ ] Each kind not asked shows the value it always takes (`Voice · always maʿrūf`), or its rule's reason when it has none.
 - [ ] Dropping the muḍāriʿ leaves the iʿrāb selection intact; adding it back restores it.
 - [ ] amr-only disables both voice chips and states why; the chart count reads `1 of 9`.
