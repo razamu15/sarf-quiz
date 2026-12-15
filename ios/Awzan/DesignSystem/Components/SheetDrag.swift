@@ -93,7 +93,7 @@ public struct SheetDrag {
         return Spring(duration: duration, bounce: settleSpring.bounce)
     }
 
-    /// How a released panel settles, and how a tap on a handle moves it: a spring, or
+    /// How a released panel settles, and how a tap on a pull bar moves it: a spring, or
     /// at once under Reduce Motion.
     ///
     /// Used by: AnswerSheet; SheetDragTests.

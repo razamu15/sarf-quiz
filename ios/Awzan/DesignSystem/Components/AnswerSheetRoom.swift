@@ -5,7 +5,7 @@ import CoreGraphics
 /// The room the screen gives the answer sheet, in points, each nil until the screen is
 /// measured.
 ///
-///     short 260   a short sheet whose every block fits in 260 shows them all, with no handle
+///     short 260   a short sheet whose every block fits in 260 shows them all, with no bar
 ///     tall 610    the sheet never stands taller than 610; its details scroll in what is left
 ///
 /// CHOICE: the room is handed in, not read off the height the sheet is offered, so the
@@ -15,7 +15,7 @@ import CoreGraphics
 /// the gallery's QuizComponentsBench; and AnswerSheetTests.
 public struct AnswerSheetRoom: Equatable, Sendable {
     /// The most a short sheet may take and still draw every block. Until it is known a
-    /// short sheet keeps its handle.
+    /// short sheet keeps its pull bar.
     public let short: CGFloat?
     /// The most the sheet may take at all. Until it is known a tall sheet shows every block.
     public let tall: CGFloat?

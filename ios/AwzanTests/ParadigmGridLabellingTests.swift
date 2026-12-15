@@ -24,7 +24,7 @@ struct ParadigmGridLabellingTests {
     private func drawn(_ layout: ParadigmGridLayout, _ labelling: ParadigmGridLabelling,
                       hits: Set<Int> = []) throws -> RenderedView {
         let cells = (0..<layout.cellCount).map {
-            ParadigmGridCell(pronoun: " ", word: " ", isHit: hits.contains($0))
+            ParadigmGridCell(pronoun: " ", word: " ", mark: hits.contains($0) ? .met : .plain)
         }
         return try RenderedView(
             ParadigmGrid(layout, cells: cells, columnHeads: Self.emptyHeads,
@@ -159,19 +159,19 @@ struct ParadigmGridLabellingTests {
     }
 
     @Test func aHitIsGoldWhateverTheRowsGender() {
-        let hit = ParadigmGridCell(pronoun: "هِيَ", word: "تَنْصُرُ", isHit: true)
+        let hit = ParadigmGridCell(pronoun: "هِيَ", word: "تَنْصُرُ", mark: .met)
         for gender in [ParadigmGridGender.masculine, .feminine] {
             #expect(ParadigmGrid.fill(of: hit, rowGender: gender, genderMark: .colour) == Midad.selectSoft)
         }
     }
 
     @Test func aGapStaysOnGroundOverTheTint() {
-        let gap = ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: false)
+        let gap = ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, mark: .plain)
         #expect(ParadigmGrid.fill(of: gap, rowGender: .feminine, genderMark: .colour) == Midad.ground)
     }
 
     @Test func eachGendersTintIsItsSoftColour() {
-        let cell = ParadigmGridCell(pronoun: "هُوَ", word: "يَنْصُرُ", isHit: false)
+        let cell = ParadigmGridCell(pronoun: "هُوَ", word: "يَنْصُرُ", mark: .plain)
         #expect(ParadigmGrid.fill(of: cell, rowGender: .masculine, genderMark: .colour) == Midad.genderMasculineSoft)
         #expect(ParadigmGrid.fill(of: cell, rowGender: .feminine, genderMark: .colour) == Midad.genderFeminineSoft)
         #expect(ParadigmGrid.fill(of: cell, rowGender: nil, genderMark: .colour) == Midad.raised)

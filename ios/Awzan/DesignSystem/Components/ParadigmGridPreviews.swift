@@ -32,21 +32,21 @@ import SwiftUI
         ("أَنْتَ", "نَصَرْتَ"), ("أَنْتُمَا", "نَصَرْتُمَا"), ("أَنْتُمْ", "نَصَرْتُم"),
         ("أَنْتِ", "نَصَرْتِ"), ("أَنْتُمَا", "نَصَرْتُمَا"), ("أَنْتُنَّ", "نَصَرْتُنَّ"),
         ("أَنَا", "نَصَرْتُ"), ("نَحْنُ", "نَصَرْنَا"),
-    ].map { ParadigmGridCell(pronoun: $0.0, word: $0.1, isHit: $0.0 == "هِيَ") }
+    ].map { ParadigmGridCell(pronoun: $0.0, word: $0.1, mark: $0.0 == "هِيَ" ? .met : .plain) }
 
     /// قول, Form I, amr, with أَنْتَ outlined.
     static let amr: [ParadigmGridCell] = [
-        ParadigmGridCell(pronoun: "أَنْتَ", word: "قُلْ", isHit: true),
-        ParadigmGridCell(pronoun: "أَنْتُمَا", word: "قُولَا", isHit: false),
-        ParadigmGridCell(pronoun: "أَنْتُمْ", word: "قُولُوا", isHit: false),
-        ParadigmGridCell(pronoun: "أَنْتِ", word: "قُولِي", isHit: false),
-        ParadigmGridCell(pronoun: "أَنْتُمَا", word: "قُولَا", isHit: false),
-        ParadigmGridCell(pronoun: "أَنْتُنَّ", word: "قُلْنَ", isHit: false),
+        ParadigmGridCell(pronoun: "أَنْتَ", word: "قُلْ", mark: .met),
+        ParadigmGridCell(pronoun: "أَنْتُمَا", word: "قُولَا", mark: .plain),
+        ParadigmGridCell(pronoun: "أَنْتُمْ", word: "قُولُوا", mark: .plain),
+        ParadigmGridCell(pronoun: "أَنْتِ", word: "قُولِي", mark: .plain),
+        ParadigmGridCell(pronoun: "أَنْتُمَا", word: "قُولَا", mark: .plain),
+        ParadigmGridCell(pronoun: "أَنْتُنَّ", word: "قُلْنَ", mark: .plain),
     ]
 
     /// The same, with the last word taken out to show a cell with no word. Made up: قول
     /// has every cell.
-    static let amrWithAGap = Array(amr.dropLast()) + [ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: false)]
+    static let amrWithAGap = Array(amr.dropLast()) + [ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, mark: .plain)]
 
     /// The full chart, then the command, then the command with a gap, each labelled.
     static func every(_ labelling: ParadigmGridLabelling) -> some View {

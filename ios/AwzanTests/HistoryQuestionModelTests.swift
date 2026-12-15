@@ -157,7 +157,7 @@ struct HistoryQuestionModelTests {
         }
         #expect(chart == ResultsModel.Miss(answer, doerRowName: .pronoun).chart)
         let peek = try HistoryRig.fullTables().peek(chart)
-        #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["هِيَ", "أَنْتَ"])
+        #expect(peek.cells.filter { $0.mark == .met }.map(\.pronoun) == ["هِيَ", "أَنْتَ"])
     }
 
     /// Write يَنْصُرَ outlines its own cell alone.
@@ -168,7 +168,7 @@ struct HistoryQuestionModelTests {
             return
         }
         let peek = try HistoryRig.fullTables().peek(chart)
-        #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["هُوَ"])
+        #expect(peek.cells.filter { $0.mark == .met }.map(\.pronoun) == ["هُوَ"])
     }
 
     /// A saved majzūm أَنْتُنَّ opens the marfūʿ chart with its note, as the quiz did.
@@ -181,7 +181,7 @@ struct HistoryQuestionModelTests {
         }
         let peek = try HistoryRig.fullTables().peek(chart)
         #expect(peek.chartLabel == "Form I · muḍāriʿ · maʿrūf · marfūʿ")
-        #expect(peek.cells.filter(\.isHit).map(\.pronoun) == ["أَنْتُنَّ"])
+        #expect(peek.cells.filter { $0.mark == .met }.map(\.pronoun) == ["أَنْتُنَّ"])
         #expect(peek.note == .mabniPresent(slot: .p2fp, word: "تَنْصُرْنَ"))
     }
 }

@@ -33,7 +33,7 @@ extension ParadigmGrid {
     func labelHead(_ column: ParadigmGridLabelColumns.Column, layer: Layer) -> some View {
         let width = ParadigmGridLabelColumns.width(of: column)
         switch layer {
-        case .hitOutlines:
+        case .markOutlines:
             Color.clear.frame(width: width, height: 0)
         case .cells:
             Color.clear
@@ -57,7 +57,7 @@ extension ParadigmGrid {
     func labelCell(_ column: ParadigmGridLabelColumns.Column, place: Int, layer: Layer) -> some View {
         let width = ParadigmGridLabelColumns.width(of: column)
         switch layer {
-        case .hitOutlines:
+        case .markOutlines:
             // No height of its own, so the outline copy's rows are as tall as the cells' are.
             Color.clear.frame(width: width, height: 0)
         case .cells:

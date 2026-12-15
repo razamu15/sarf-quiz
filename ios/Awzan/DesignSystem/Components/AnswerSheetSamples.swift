@@ -2,8 +2,8 @@
 
 import SwiftUI
 
-/// The gallery's sheets: a Form II word missed, short with its tab and tall; a typed
-/// miss; and a right derived-noun answer.
+/// The gallery's sheets: a Form II word missed, short with its pull bar and tall; a typed
+/// miss; and a right derived-noun answer, short.
 ///
 /// Used by: the previews below.
 @MainActor private func sheetSamples() -> some View {
@@ -11,7 +11,7 @@ import SwiftUI
         AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.short)
         AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.tall)
         AnswerSheetBenchSamples.writeMiss()
-        AnswerSheetBenchSamples.right()
+        AnswerSheetBenchSamples.right(AnswerSheetBenchSamples.shortRight)
     }
     .frame(width: 390)
     .padding(.vertical, Midad.space6)

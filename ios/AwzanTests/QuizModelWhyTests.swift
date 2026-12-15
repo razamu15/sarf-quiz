@@ -57,7 +57,7 @@ struct QuizModelWhyTests {
                 rightHead: "It is", right: [ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف")],
                 words: WhyCardWords(picked: .made(WhyCardWord(particle: nil, word: "تُنْصَرُ", differingLetters: [0, 2])),
                                     right: WhyCardWord(particle: nil, word: "تَنْصُرُ", differingLetters: [0, 2]))),
-            tip: QuizCopy.tipLine(.named("voice-prefix-damma")), fullTable: nil))
+            tip: QuizCopy.tipLine(.named("voice-prefix-damma")), table: nil))
         #expect(Array(explanations(of: model).keys) == [.voice])
     }
 
@@ -86,10 +86,13 @@ struct QuizModelWhyTests {
                 WhyCardRightAnswer(name: "you (m)", isPicked: false, status: "you missed this", pronoun: "أَنْتَ",
                                    particle: nil, word: "تَنْصُرُ", meaning: nil),
             ]),
-            tip: QuizCopy.tipLine(.named("doer-same-hiya-anta")), fullTable: model.answerSheet?.fullTable))
-        // The doer's card opens the table the sheet opens; the other four rows have no button.
-        #expect(cards[.doer]?.fullTable != nil)
-        #expect([ParseAxis.form, .tense, .mood, .voice].allSatisfy { cards[$0]?.fullTable == nil })
+            tip: QuizCopy.tipLine(.named("doer-same-hiya-anta")),
+            table: QuizModel.WhyCardTable(
+                chart: try #require(model.answerSheet?.fullTable),
+                marks: .pronounPicks(right: [.p3fs], wrong: []),
+                answerLine: "It is هِيَ or أَنْتَ. You picked هِيَ ✓.")))
+        // The doer's card opens the chart the sheet opens; the other four rows have no button.
+        #expect([ParseAxis.form, .tense, .mood, .voice].allSatisfy { cards[$0]?.table == nil })
     }
 
     /// A wrong chip beside a right one keeps the two columns, whose right one says that both
@@ -105,9 +108,18 @@ struct QuizModelWhyTests {
         model.check()
         let doer = try columns(explanations(of: model)[.doer])
         #expect(doer.rightHead == "Both are right")
-        #expect(explanations(of: model)[.doer]?.fullTable == model.answerSheet?.fullTable)
+        // Its table is the sheet's chart, with she filled, you (m) hatched and he crossed.
+        let table = try #require(explanations(of: model)[.doer]?.table)
+        #expect(table.chart == model.answerSheet?.fullTable)
+        #expect(table.marks == .pronounPicks(right: [.p3fs], wrong: [.p3ms]))
+        #expect(table.answerLine == "It is هِيَ or أَنْتَ. You picked هِيَ ✓ and هُوَ ✕.")
         #expect(doer.right == [ChipLabel(english: "she", arabic: "هِيَ"), ChipLabel(english: "you (m)", arabic: "أَنْتَ")])
         #expect(doer.words?.picked == .made(WhyCardWord(particle: nil, word: "يَنْصُرُ", differingLetters: [0])))
+        // You picked names he alone: she was picked too, but she is right.
+        guard case .pickedAgainstRight(_, let picked, _, _, _)? = explanations(of: model)[.doer]?.contents else {
+            Issue.record("not two columns"); return
+        }
+        #expect(picked == [ChipLabel(english: "he", arabic: "هُوَ")])
     }
 
     /// A chip's word takes its pronoun, then its particle, before it, and its English under

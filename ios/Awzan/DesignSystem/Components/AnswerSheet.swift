@@ -3,8 +3,10 @@
 import SwiftUI
 
 /// The answer sheet: four blocks and one action, on the raised panel docked to the
-/// bottom.
+/// bottom, under a tinted pull bar that opens it.
 ///
+///     ╭──────────────────── ▬ ────────────────────╮
+///     │                ⌃ See why                   │
 ///     ✕ Not quite                              [▦ Full table]
 ///     1 mistake
 ///     (a typed answer's diff, on a miss)
@@ -23,24 +25,21 @@ import SwiftUI
 /// facts, notes and tips is isolated.
 ///
 /// It stands at one of two heights. Short, it shows the verdict, its note, Full table
-/// and Continue, and, when it is given one after a miss, a See why tab on its top edge
-/// that opens it; a short sheet whose every block fits its short room shows them all and
-/// has no handle and no tab. Tall, it shows every block; with less tall room than it needs, the
-/// head and Continue stay put and the diff, the facts and the tips scroll between
-/// them.
+/// and Continue, under its pull bar, which says what opening it shows: *See why* after a
+/// miss, *See the word* after a right answer. A short sheet whose every block fits its
+/// short room shows them all and has no bar. Tall, it shows every block; with less tall
+/// room than it needs, the head and Continue stay put and the diff, the facts and the
+/// tips scroll between them.
 ///
 /// A drag anywhere on it moves it between the two, as a system sheet's does: its foot and
 /// Continue stay at the bottom, its top follows the finger, and what is below the head
 /// slides in or out above Continue. On a tall sheet's details that scroll, a drag up
 /// scrolls them, and a drag down scrolls them back to their top and then closes the sheet
 /// (AnswerSheetDragTracker). Let go, it settles at the nearer height, the finger's speed
-/// counted, with a spring (at once under Reduce Motion). A tap on its handle or its tab
-/// moves it the same way: one openness, from 0 short to 1 tall, sets the sheet's height,
-/// whether a finger or the spring moves it. The tab fades as it opens.
-///
-///                 ( ⌃ See why )
-///     ╭────────────────────────────────────╮
-///     ✕ Not quite                [▦ Full table]
+/// counted, with a spring (at once under Reduce Motion). A tap on its pull bar moves it
+/// the same way: one openness, from 0 short to 1 tall, sets the sheet's height, whether a
+/// finger or the spring moves it. The bar's words fade as it opens, and a down chevron
+/// takes their place.
 ///
 /// CHOICE: the quiz screen docks it as a bottom inset, raises it, keeps which height
 /// it rests at and measures its room, and plays the success or error haptic; the sheet
@@ -63,7 +62,6 @@ public struct AnswerSheet: View {
     private let verdictWord: String
     private let verdictNote: String?
     private let incorrectRows: [String]?
-    private let seeWhy: String?
     private let fullTable: AnswerSheetButton?
     private let diff: AnswerDiff?
     private let facts: AnswerSheetFacts
@@ -76,7 +74,7 @@ public struct AnswerSheet: View {
     /// The details' own height, which their scroll view keeps to. Nil until they are
     /// first laid out.
     @State private var detailsHeight: CGFloat?
-    /// The sheet's height with every block and no handle, which a short sheet's room
+    /// The sheet's height with every block and no bar, which a short sheet's room
     /// is checked against. Nil until it is first laid out.
     @State private var everyBlockHeight: CGFloat?
     /// The sheet's height with its window shut: the bar, Continue and the space round
@@ -100,9 +98,6 @@ public struct AnswerSheet: View {
     ///     wrong; nil for none.
     ///   - incorrectRows: the names of the parse rows that were wrong, which the open
     ///     sheet draws as crossed pills under the facts; nil for none.
-    ///   - seeWhy: the words of the tab on the sheet's top edge while it is short with
-    ///     more to show, which opens it as its handle does; nil draws no tab. Left out,
-    ///     it is nil.
     ///   - fullTable: the small button that opens the table; nil when the question names
     ///     no chart, as a derived noun's doesn't.
     ///   - diff: a typed answer's miss; nil otherwise.
@@ -113,16 +108,14 @@ public struct AnswerSheet: View {
     ///     the last question.
     ///   - quitButton: Quit, left of Continue, while a quiz is running; nil draws none, as
     ///     on a sheet drawn outside a quiz. Left out, it is nil.
-    ///   - height: short or tall, with what the handle does there.
+    ///   - height: short or tall, with what the pull bar does there. The short height's
+    ///     button names what opening shows, `See why`, which the bar says.
     ///   - room: how much of the screen the sheet may take.
     public init(
         verdict: VerdictMark,
         verdictWord: String,
         verdictNote: String?,
         incorrectRows: [String]?,
-        // CHOICE: the tab defaults to none, as Quit does, so the sheets drawn outside a
-        // quiz have none.
-        seeWhy: String? = nil,
         fullTable: AnswerSheetButton?,
         diff: AnswerDiff?,
         facts: AnswerSheetFacts,
@@ -138,7 +131,6 @@ public struct AnswerSheet: View {
         self.verdictWord = verdictWord
         self.verdictNote = verdictNote
         self.incorrectRows = incorrectRows
-        self.seeWhy = seeWhy
         self.fullTable = fullTable
         self.diff = diff
         self.facts = facts
@@ -163,8 +155,6 @@ public struct AnswerSheet: View {
             .clipShape(Rectangle().inset(by: -Midad.space1))
             continueAction
         }
-        // Over the sheet's top edge, so it changes none of the sheet's heights.
-        .overlay(alignment: .top) { seeWhyTab }
         .gesture(pan)
         .background(alignment: .top) { measured }
         .environment(\.layoutDirection, .leftToRight)
@@ -172,7 +162,7 @@ public struct AnswerSheet: View {
 
     /// Whether the sheet rests at its tall height, every block in view.
     ///
-    /// Used by: seeWhyTab, grabBar, otherHeight, pan and openness.
+    /// Used by: grabBar, otherHeight, pan and openness.
     private var standsTall: Bool {
         Self.drawsEveryBlock(at: height, shortRoom: room.short, everyBlockHeight: everyBlockHeight)
     }
@@ -188,36 +178,19 @@ public struct AnswerSheet: View {
         }
     }
 
-    /// The handle to the other height, which a tap moves the sheet to. While the tab is
-    /// drawn VoiceOver skips the handle, as the tab is the button that says it.
+    /// The pull bar, which a tap moves to the other height. Short, it says what opening
+    /// shows and fades as the sheet opens; tall, it shows a down chevron alone.
     ///
     /// Used by: the body.
     private var grabBar: SheetGrabBar? {
         otherHeight.map { button in
-            let action = { withAnimation(settleMotion) { button.action() } }
-            return drawsSeeWhyTab ? .handleSkippedByVoiceOver(action: action) : .handle(label: button.label, action: action)
-        }
-    }
-
-    /// Whether the tab is drawn: after a miss, on a short sheet with more to show.
-    ///
-    /// Used by: grabBar and seeWhyTab.
-    private var drawsSeeWhyTab: Bool {
-        seeWhy != nil && Self.drawsSeeWhyTab(at: height, drawsEveryBlock: standsTall)
-    }
-
-    /// The tab on the sheet's top edge, half above it, fading as the sheet opens. Once it
-    /// has faded it takes no tap and VoiceOver skips it.
-    ///
-    /// Used by: the body, over the sheet.
-    @ViewBuilder private var seeWhyTab: some View {
-        if let seeWhy, drawsSeeWhyTab, case .short(let open) = height {
-            let opacity = Self.seeWhyTabOpacity(openness: openness)
-            AnswerSheetSeeWhyTab(button: AnswerSheetButton(seeWhy) { withAnimation(settleMotion) { open.action() } })
-                .alignmentGuide(.top) { $0.height / 2 }
-                .opacity(opacity)
-                .allowsHitTesting(opacity > 0)
-                .accessibilityHidden(opacity == 0)
+            let words: String? = switch height {
+            case .short(let open): open.label
+            case .tall:            nil
+            }
+            return .pullBar(SheetPullBar(words: words, openness: openness, label: button.label) {
+                withAnimation(settleMotion) { button.action() }
+            })
         }
     }
 
@@ -233,7 +206,7 @@ public struct AnswerSheet: View {
     }
 
     /// Settles a let-go sheet: at its other height, or back where it rests, with the
-    /// spring a tap on the handle uses. The drag's offset and the height it rests at
+    /// spring a tap on the pull bar uses. The drag's offset and the height it rests at
     /// change together, so the sheet springs from where the finger left it.
     ///
     /// Used by: pan, when the finger lifts or the drag is cancelled.
@@ -262,7 +235,7 @@ public struct AnswerSheet: View {
     /// How far open the sheet stands, from 0 short to 1 tall, where it rests moved by the
     /// finger. Until both heights are measured, where it rests.
     ///
-    /// Used by: the body, for the window's height; seeWhyTab, for its fade.
+    /// Used by: the body, for the window's height; grabBar, for its words' fade.
     private var openness: CGFloat {
         let resting: CGFloat = standsTall ? 1 : 0
         guard let travel, travel > 0 else { return resting }
@@ -279,16 +252,16 @@ public struct AnswerSheet: View {
         return tall - frameHeight
     }
 
-    /// How the sheet settles after a drag or a tap on its handle.
+    /// How the sheet settles after a drag or a tap on its pull bar.
     ///
-    /// Used by: grabBar, seeWhyTab and settle(after:).
+    /// Used by: grabBar and settle(after:).
     private var settleMotion: Animation? {
         SheetDrag.settleMotion(reduceMotion: reduceMotion)
     }
 
     /// Two copies of the sheet, unseen, at their own heights: one with every block and no
-    /// handle, which measures that height and the details' own; and one with its window
-    /// shut, which measures the bar, Continue and the space round them.
+    /// bar, which measures that height and the details' own; and one with its window
+    /// shut, which measures the pull bar, Continue and the space round them.
     ///
     /// Used by: the body, behind the sheet.
     private var measured: some View {
@@ -301,7 +274,7 @@ public struct AnswerSheet: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { everyBlockHeight = $0 }
-            SheetSurface(grabBar: .drawn, drag: nil) {
+            SheetSurface(grabBar: .pullBar(SheetPullBar(words: nil, openness: 1, label: "") {}), drag: nil) {
                 Color.clear.frame(height: 0)
                 continueAction
             }

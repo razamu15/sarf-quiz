@@ -118,6 +118,11 @@ public enum Midad {
     /// Paper `#b02e1c` · Night `#f47a5f`
     public static let missedVerdict = Color(.missedVerdict)
 
+    /// Laid over the whole screen behind a pop-up (an Explain card, the Full table), with the pop-up blur, so what is behind reads as out of reach. Black at 18% on Paper and 45% on Night, where a lighter dim leaves the gold buttons looking live.
+    ///
+    /// Paper `#0000002e` · Night `#00000073`
+    public static let scrim = Color(.scrim)
+
     /// Keyboard focus ring: 2px of this, outside a 2px gap in ground (see focus-ring). At least 3:1 on ground, raised and fill.
     ///
     /// Paper `#74571d` · Night `#be9d60`

@@ -11,7 +11,7 @@ struct FullTableNoteTests {
 
     /// The pronouns outlined in a question's peek, right to left as the grid reads.
     private func outlined(_ peek: QuizPeekModel) -> [String] {
-        peek.cells.filter(\.isHit).map(\.pronoun)
+        peek.cells.filter { $0.mark == .met }.map(\.pronoun)
     }
 
     // MARK: A mabnī present

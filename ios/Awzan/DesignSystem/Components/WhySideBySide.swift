@@ -40,7 +40,7 @@ public struct WhySideBySide: View {
     @ScaledMetric(relativeTo: .caption) private var noteWidth: CGFloat = 110
 
     /// - Parameters:
-    ///   - pickedHead, picked: `You picked`, and the chips picked.
+    ///   - pickedHead, picked: `You picked`, and the wrong chips picked.
     ///   - rightHead, right: `It is`, and the right chips.
     ///   - words: what the pick makes, or why it makes none, and the right word; nil draws none.
     public init(pickedHead: String, picked: [ChipLabel], rightHead: String, right: [ChipLabel],

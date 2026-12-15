@@ -107,15 +107,15 @@ struct QuizCopyTests {
         #expect(QuizCopy.person("3rd") == "3rd person")
     }
 
-    /// The sheet's handle is a button VoiceOver names for what it does.
-    @Test func theHandlesNames() {
-        #expect(QuizCopy.showTheExplanation == "Show the explanation")
+    /// The tall sheet's pull bar is a button VoiceOver names for what it does.
+    @Test func theTallPullBarsName() {
         #expect(QuizCopy.hideTheExplanation == "Hide the explanation")
     }
 
-    /// The short sheet's tab after a miss, which opens it.
-    @Test func theTabThatOpensTheShortSheet() {
+    /// What the short sheet's pull bar says, after a miss and after a right answer.
+    @Test func whatThePullBarSays() {
         #expect(QuizCopy.seeWhy == "See why")
+        #expect(QuizCopy.seeTheWord == "See the word")
     }
 
     /// The sheet's title, path and buttons, as product-spec/screens/02-quiz.md words them,

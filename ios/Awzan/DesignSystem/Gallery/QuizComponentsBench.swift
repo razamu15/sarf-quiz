@@ -190,7 +190,7 @@ struct QuizComponentsBench: View {
             labelled(.command, Self.amr, ParadigmGridSamples.standardLabelling)
             caption("the same with its last word taken out, to show a cell with no word (made up)")
             labelled(.command, Array(Self.amr.dropLast())
-                + [ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, isHit: false)], ParadigmGridSamples.standardLabelling)
+                + [ParadigmGridCell(pronoun: "أَنْتُنَّ", word: nil, mark: .plain)], ParadigmGridSamples.standardLabelling)
             caption("labels left, gender as a stripe on the left edge")
             labelled(.command, Self.amr, ParadigmGridLabelling(personLabels: .left, language: .arabicOverEnglish, genderMark: .stripe))
         }
@@ -223,13 +223,13 @@ struct QuizComponentsBench: View {
         ("أَنْتَ", "تَنْصُرُ"), ("أَنْتُمَا", "تَنْصُرَانِ"), ("أَنْتُمْ", "تَنْصُرُونَ"),
         ("أَنْتِ", "تَنْصُرِينَ"), ("أَنْتُمَا", "تَنْصُرَانِ"), ("أَنْتُنَّ", "تَنْصُرْنَ"),
         ("أَنَا", "أَنْصُرُ"), ("نَحْنُ", "نَنْصُرُ"),
-    ].map { ParadigmGridCell(pronoun: $0.0, word: $0.1, isHit: $0.1 == "تَنْصُرُ") }
+    ].map { ParadigmGridCell(pronoun: $0.0, word: $0.1, mark: $0.1 == "تَنْصُرُ" ? .met : .plain) }
 
     /// قول, Form I, amr, from the corpus.
     private static let amr: [ParadigmGridCell] = [
         ("أَنْتَ", "قُلْ"), ("أَنْتُمَا", "قُولَا"), ("أَنْتُمْ", "قُولُوا"),
         ("أَنْتِ", "قُولِي"), ("أَنْتُمَا", "قُولَا"), ("أَنْتُنَّ", "قُلْنَ"),
-    ].map { ParadigmGridCell(pronoun: $0.0, word: $0.1, isHit: $0.0 == "أَنْتَ") }
+    ].map { ParadigmGridCell(pronoun: $0.0, word: $0.1, mark: $0.0 == "أَنْتَ" ? .met : .plain) }
 
     /// A note on what a sample shows. Some name Arabic words, so their runs are isolated.
     ///

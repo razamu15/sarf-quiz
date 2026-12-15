@@ -118,11 +118,15 @@ enum QuizCopy {
         return count == 1 ? "1 mistake" : "\(count) mistakes"
     }
 
-    /// The tab on a short sheet's top edge after a wrong answer, any kind of question,
-    /// which opens the sheet.
+    /// What the short sheet's pull bar says after a wrong answer, any kind of question.
     ///
     /// Used by: QuizModel.answerSheet; QuizCopyTests.
     static let seeWhy = "See why"
+
+    /// What the short sheet's pull bar says after a right answer, any kind of question.
+    ///
+    /// Used by: QuizModel.answerSheet; QuizCopyTests.
+    static let seeTheWord = "See the word"
 
     /// The label of the typed word in a typed miss.
     ///
@@ -197,13 +201,7 @@ enum QuizCopy {
     /// Used by: QuizAnswerSheetSection, QuizCopyTests.
     static let fullTable = "Full table"
 
-    /// What VoiceOver calls the short sheet's handle, which opens it to the
-    /// explanation and the tips.
-    ///
-    /// Used by: QuizAnswerSheetSection, QuizCopyTests.
-    static let showTheExplanation = "Show the explanation"
-
-    /// What VoiceOver calls the tall sheet's handle, which closes it again.
+    /// What VoiceOver calls the tall sheet's pull bar, which closes it again.
     ///
     /// Used by: QuizAnswerSheetSection, QuizCopyTests.
     static let hideTheExplanation = "Hide the explanation"
