@@ -96,16 +96,20 @@ Tips sound like the owner's own study notes: someone who worked the rule out and
   isn't true of every word in the box, leave the why out.
 - **English between Arabic.** Start a tip with an English word, and never leave two Arabic words with only a full stop or
   comma between them: they swap places on screen. "That ـتَ puts a sukūn …", not "ـتَ puts …", after a sentence ending in هُوَ.
-- **Examples** come from the same few verbs, so they become familiar: نَصَرَ, مَدَّ, أَحَبَّ, وَعَدَ, وَهَبَ, يَمِنَ, قَالَ, سَارَ, خَافَ, دَعَا, قَضَى, سَعَى,
-  رَضِيَ. Use another verb only where none of these has the form.
+- **Examples are on ف ع ل** wherever ف ع ل can show the point: every tip about a sālim word, in the example and in
+  the sentence. Form I takes فَعَلَ يَفْعُلُ unless the bāb is the point, then that bāb's vowels: فَعِلَ يَفْعَلُ. The nouns
+  are فَاعِل, مَفْعُول, the form's maṣdar, مَفْعَل and مِفْعَال. Write each word as the engine makes it for ف ع ل. The
+  engine has no rule for the ism āla, so `TipExampleWordTests` names its patterns.
+- **A weak, muḍāʿaf or mahmūz word keeps a real verb of its type**, because ف ع ل has no weak letter, shadda or hamza to
+  show: مَدَّ, أَحَبَّ, أَخَذَ, وَعَدَ, وَهَبَ, يَمِنَ, قَالَ, سَارَ, خَافَ, دَعَا, قَضَى, سَعَى, رَضِيَ. So does a Form I maṣdar, which has no pattern.
 
 | Mistake | Tip | Example |
 |---|---|---|
 | Past هُوَ · أَنْتَ, ajwaf | The ending ـتَ is أَنْتَ, and no ending is هُوَ. ـتَ puts a sukūn on the ل kalima, and the weak letter before it has one too. Two sukūns can't meet, so we drop the weak letter. | قَالَ · قُلْتَ |
 | Past هُوَ · أَنْتَ, muḍāʿaf | The ending ـتَ is أَنْتَ, and no ending is هُوَ. ـتَ puts a sukūn on the ل kalima, so the shadda has to separate. | مَدَّ · مَدَدْتَ |
 | Past هُوَ · هُمْ, nāqiṣ | The ending ـوا is هُمْ, and no ending is هُوَ. For هُمْ we drop the weak letter, because otherwise it would sit right next to the wāw: دَعَوْا, not دَعَوُوا. | دَعَا · دَعَوْا |
-| Past Form II · V | Form V is just Form II with an extra ت at the front. | قَطَّعَ · تَقَطَّعَ |
+| Past Form II · V | Form V is just Form II with an extra ت at the front. | فَعَّلَ · تَفَعَّلَ |
 | Voice, ajwaf past | In ajwaf the māḍī majhūl has its own pattern. The ف kalima gets a kasra, and that makes the weak letter a yāʾ. With a fatḥa it's an alif, and that's maʿrūf. | قِيلَ · قَالَ |
-| Voice, Forms II to IV present | In Forms II, III and IV even the maʿrūf has a ḍamma on the prefix, so only the ع kalima can tell them apart. A kasra is maʿrūf, a fatḥa is majhūl. | يُحَدِّثُ · يُحَدَّثُ |
+| Voice, Forms II to IV present | In Forms II, III and IV even the maʿrūf has a ḍamma on the prefix, so only the ع kalima can tell them apart. A kasra is maʿrūf, a fatḥa is majhūl. | يُفَعِّلُ · يُفَعَّلُ |
 | Iʿrāb, nāqiṣ ending in alif | The alif takes no fatḥa in manṣūb. Makes sense, because the fatḥa sound is already there. So marfūʿ and manṣūb look the same, and both are right. | يَرْضَى · لَنْ يَرْضَى |
 | Iʿrāb, nāqiṣ majzūm | For majzūm we always drop the weak letter completely. | يَدْعُو · لَمْ يَدْعُ |
