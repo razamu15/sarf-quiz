@@ -614,7 +614,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 - `AppModel+More.swift` · 26 — The More tab's model, as the app makes it from its own settings.
 - `EngineReadState.swift` · 39 — Whether each verb type's engine has been read by the owner, as recorded. Only in a debug build.
-- `MoreAboutSection.swift` · 64 — About the app: how it works, the fonts' licences and the version.
+- `MoreAboutSection.swift` · 72 — About the app: how it works, reporting a problem, the fonts' licences and the version.
 - `MoreDebugModel+Types.swift` · 24 — The values the debug page's model hands to it. Only in a debug build.
 - `MoreDebugModel.swift` · 55 — What the debug page shows: the developer levers, and where each verb type's words come from. Only in a debug build.
 - `MoreDebugPage.swift` · 92 — The debug page: the developer levers, and each verb type's engine. Only in a debug build.
@@ -677,6 +677,14 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `QuizGuideTarget.swift` · 22 — What on the Quiz screen a callout can point at, each a named anchor the screen sets.
 - `QuizGuideWording.swift` · 91 — The callouts each quiz type's first question shows, as a table, and the words on the callout's buttons.
 - `QuizModel+GuideStage.swift` · 16 — Where the question on screen stands, as the callouts read it.
+
+**Features/Report/**
+
+- `ProblemReport.swift` · 57 — A problem the student reports: what it is about, what kind it is, and their note.
+- `ReportDestination.swift` · 59 — Where a report is posted: a Google Form, by its response URL and its fields' entry ids.
+- `ReportForm.swift` · 128 — The Report a problem form: what is sent, a category, a note, Send.
+- `ReportModel.swift` · 56 — What the report form holds while it is open, and its sending.
+- `ReportWording.swift` · 64 — The report form's words, and the text a report is sent as.
 
 **Features/Shared/**
 
@@ -1055,7 +1063,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `Tip+Named.swift` · 13 — A tip of the shipped book by its id, for tests that expect one.
 - `TipBookCheckTests.swift` · 147 — The check every book passes before a tip is read from it: the shipped book passes, and each mistake is named.
 - `TipCards.swift` · 59 — Parse cards for the tip lookup's tests, built as the maker builds them, and answers to them.
-- `TipExampleWordTests.swift` · 44 — The words in the tips' examples are words the app would write itself.
+- `TipExampleWordTests.swift` · 70 — The words in the tips' examples are words the app would write itself.
 - `TipLookupTests.swift` · 66 — The lookup from an answer to its tips: one for each missed row that has one, in card order.
 - `TipMistakeTests.swift` · 123 — The mistake reading: what was picked against what was right, and the word tests a tip table asks.
 - `TipQuestions.swift` · 79 — The real questions the one-row cards' tip tests answer wrongly, and the tip a wrong answer gets.
@@ -1238,6 +1246,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `RenderedViewScan.swift` · 74 — One walk over a drawn view's pixels, which finds how much, where and how long a set of pixels is.
 - `RenderedViewSpan.swift` · 17 — Where across a drawn view one colour is found, for finding where a rule or a word sits.
 - `RenderedViewSwatch.swift` · 17 — The pixel a colour is drawn as, for checking what one point of a drawn view shows.
+- `ReportTests.swift` · 77 — *(no opening comment)*
 - `ResultsAnswers.swift` · 250 — Answers built by hand, one for each kind of question, and a finished run made of them, for the Results model's tests.
 - `ResultsByQuestionTests.swift` · 62 — Results' By question, from answers built by hand: a parse card counted once in each row, the rows worst first, and the ties.
 - `ResultsMissCardTests.swift` · 26 — What a typed miss's card draws: the letter where the writing first differs, marked on the right word even when the word typed stops short of it.
@@ -1324,4 +1333,4 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `WhyRightAnswersTests.swift` · 26 — The right answer's word: what is read before it in the sign ink, the word itself uncoloured, in one run of text.
 - `WhySideBySideTests.swift` · 36 — The side-by-side's word: the letters that differ in the given ink, the rest uncoloured, in one run of text.
 
-*1145 files.*
+*1151 files.*
