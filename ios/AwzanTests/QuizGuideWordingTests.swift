@@ -35,13 +35,13 @@ struct QuizGuideWordingTests {
         #expect(steps[0].callout(at: .asked)?.title == "Answer every row")
         #expect(steps[0].callout(at: .asked)?.line == "Each row is one fact about the word. Some take more than one answer.")
         #expect(steps[1].callout(at: .asked)?.title == "Then tap Check")
-        #expect(steps[1].callout(at: .asked)?.line == "You can change your picks until you do.")
-        #expect(steps[2].callout(at: .checkedRight)?.title == "The card sums it up")
-        #expect(steps[2].callout(at: .checkedRight)?.line == "Tap Full table to see the word in its chart.")
-        #expect(steps[2].callout(at: .checkedMissed)?.title == "The card counts your mistakes")
-        #expect(steps[2].callout(at: .checkedMissed)?.line == "Each missed row has a tip inside.")
+        #expect(steps[1].callout(at: .asked)?.line == "You can change your answers until you are ready.")
+        #expect(steps[2].callout(at: .checkedRight)?.title == "Swipe up on the card for more details.")
+        #expect(steps[2].callout(at: .checkedRight)?.line == "It shows the word's root letters and other facts.")
+        #expect(steps[2].callout(at: .checkedMissed)?.title == "The card shows your mistakes")
+        #expect(steps[2].callout(at: .checkedMissed)?.line == "Each incorrect answer has a tip inside.")
         #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.title == "Tap Explain to see the mistake")
-        #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.line == "It puts what you picked beside what it is.")
+        #expect(steps[2].callout(at: .checkedMissedWithWhyButtons)?.line == "It lets you compare words side by side.")
         expectSwipeTheCardUp(steps[3])
     }
 
@@ -60,7 +60,7 @@ struct QuizGuideWordingTests {
         #expect(steps[0].callout(at: .asked)?.line == "Your answer must match all of them.")
         #expect(steps[1].callout(at: .asked)?.title == "Type it with every ḥaraka")
         #expect(steps[1].callout(at: .asked)?.line == "Then tap Check.")
-        #expect(steps[2].callout(at: .checkedRight)?.title == "The card sums it up")
+        #expect(steps[2].callout(at: .checkedRight)?.title == "Swipe up on the card for more details.")
         #expect(steps[2].callout(at: .checkedMissed)?.title == "See where it went wrong")
         #expect(steps[2].callout(at: .checkedMissed)?.line == "The card marks the letters that differ.")
         expectSwipeTheCardUp(steps[3])
@@ -83,9 +83,9 @@ struct QuizGuideWordingTests {
     /// Both types' fourth step: the answer card, a line for a right answer and one for a miss.
     private func expectSwipeTheCardUp(_ step: QuizGuideStep) {
         #expect(step.callout(at: .asked) == nil)
-        #expect(step.callout(at: .checkedRight)?.title == "Swipe the card up")
-        #expect(step.callout(at: .checkedRight)?.line == "It shows the word's root and its facts.")
-        #expect(step.callout(at: .checkedMissed)?.title == "Swipe the card up")
+        #expect(step.callout(at: .checkedRight)?.title == "Swipe up on the card for more details.")
+        #expect(step.callout(at: .checkedRight)?.line == "It shows the word's root letters and other facts.")
+        #expect(step.callout(at: .checkedMissed)?.title == "Swipe up on the card for more details.")
         #expect(step.callout(at: .checkedMissed)?.line
                 == "It shows the word's root, its facts and a tip for what you missed.")
         #expect(step.callout(at: .checkedMissedWithWhyButtons) == step.callout(at: .checkedMissed))

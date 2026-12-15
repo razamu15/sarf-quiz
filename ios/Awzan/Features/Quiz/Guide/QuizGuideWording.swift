@@ -24,23 +24,23 @@ enum QuizGuideWording {
                     line: "Each row is one fact about the word. Some take more than one answer.")),
                 .whileAsked(QuizGuideCallout(
                     target: .checkButton, title: "Then tap Check",
-                    line: "You can change your picks until you do.")),
+                    line: "You can change your answers until you are ready.")),
                 .onceChecked(
                     right: QuizGuideCallout(
-                        target: .answerSheet, title: "The card sums it up",
-                        line: "Tap Full table to see the word in its chart."),
+                        target: .answerSheet, title: "Swipe up on the card for more details.",
+                        line: "It shows the word's root letters and other facts."),
                     missed: QuizGuideCallout(
-                        target: .answerSheet, title: "The card counts your mistakes",
-                        line: "Each missed row has a tip inside."),
+                        target: .answerSheet, title: "The card shows your mistakes",
+                        line: "Each incorrect answer has a tip inside."),
                     missedWithWhyButtons: QuizGuideCallout(
                         target: .firstWhyRow, title: "Tap Explain to see the mistake",
-                        line: "It puts what you picked beside what it is.")),
+                        line: "It lets you compare words side by side.")),
                 .onceChecked(
                     right: QuizGuideCallout(
-                        target: .answerSheet, title: "Swipe the card up",
-                        line: "It shows the word's root and its facts."),
+                        target: .answerSheet, title: "Swipe up on the card for more details.",
+                        line: "It shows the word's root letters and other facts."),
                     missed: QuizGuideCallout(
-                        target: .answerSheet, title: "Swipe the card up",
+                        target: .answerSheet, title: "Swipe up on the card for more details.",
                         line: "It shows the word's root, its facts and a tip for what you missed."),
                     missedWithWhyButtons: nil),
             ])
@@ -55,18 +55,18 @@ enum QuizGuideWording {
                 // A written word is graded whole, so it never has Explain buttons.
                 .onceChecked(
                     right: QuizGuideCallout(
-                        target: .answerSheet, title: "The card sums it up",
-                        line: "Tap Full table to see the word in its chart."),
+                        target: .answerSheet, title: "Swipe up on the card for more details.",
+                        line: "It shows the word's root letters and other facts."),
                     missed: QuizGuideCallout(
                         target: .answerSheet, title: "See where it went wrong",
                         line: "The card marks the letters that differ."),
                     missedWithWhyButtons: nil),
                 .onceChecked(
                     right: QuizGuideCallout(
-                        target: .answerSheet, title: "Swipe the card up",
-                        line: "It shows the word's root and its facts."),
+                        target: .answerSheet, title: "Swipe up on the card for more details.",
+                        line: "It shows the word's root letters and other facts."),
                     missed: QuizGuideCallout(
-                        target: .answerSheet, title: "Swipe the card up",
+                        target: .answerSheet, title: "Swipe up on the card for more details.",
                         line: "It shows the word's root, its facts and a tip for what you missed."),
                     missedWithWhyButtons: nil),
             ])

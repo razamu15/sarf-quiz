@@ -365,17 +365,17 @@ The first time a student meets a quiz type, small **callouts** point at parts of
 | Type | Step | Points at | Bold line | Sentence |
 |---|---|---|---|---|
 | Break down the word | 1, while asked | the first parse row | **Answer every row** | Each row is one fact about the word. Some take more than one answer. |
-| | 2, while asked | Check | **Then tap Check** | You can change your picks until you do. |
-| | 3, checked right | the answer sheet | **The card sums it up** | Tap Full table to see the word in its chart. |
-| | 3, missed, *Explain* buttons off | the answer sheet | **The card counts your mistakes** | Each missed row has a tip inside. |
-| | 3, missed, *Explain* buttons on | the first missed row | **Tap Explain to see the mistake** | It puts what you picked beside what it is. |
-| | 4, checked right | the answer sheet | **Swipe the card up** | It shows the word’s root and its facts. |
-| | 4, missed | the answer sheet | **Swipe the card up** | It shows the word’s root, its facts and a tip for what you missed. |
+| | 2, while asked | Check | **Then tap Check** | You can change your answers until you are ready. |
+| | 3, checked right | the answer sheet | **Swipe up on the card for more details.** | It shows the word’s root letters and other facts. |
+| | 3, missed, *Explain* buttons off | the answer sheet | **The card shows your mistakes** | Each incorrect answer has a tip inside. |
+| | 3, missed, *Explain* buttons on | the first missed row | **Tap Explain to see the mistake** | It lets you compare words side by side. |
+| | 4, checked right | the answer sheet | **Swipe up on the card for more details.** | It shows the word’s root letters and other facts. |
+| | 4, missed | the answer sheet | **Swipe up on the card for more details.** | It shows the word’s root, its facts and a tip for what you missed. |
 | Write the word | 1, while asked | the prompt card | **These facts describe one word** | Your answer must match all of them. |
 | | 2, while asked | the typed field | **Type it with every ḥaraka** | Then tap Check. |
-| | 3, checked right | the answer sheet | **The card sums it up** | Tap Full table to see the word in its chart. |
+| | 3, checked right | the answer sheet | **Swipe up on the card for more details.** | It shows the word’s root letters and other facts. |
 | | 3, missed | the answer sheet | **See where it went wrong** | The card marks the letters that differ. |
-| | 4, checked | the answer sheet | **Swipe the card up** | as *Break down the word*'s step 4 |
+| | 4, checked | the answer sheet | **Swipe up on the card for more details.** | as *Break down the word*'s step 4 |
 
 **How the steps advance.**
 - A step shows only at its own stage. After Check, the first checked step from the student's place shows, skipping asked steps they never passed. Before Check, a checked step waits.

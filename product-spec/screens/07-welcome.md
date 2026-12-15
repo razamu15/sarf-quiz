@@ -13,7 +13,7 @@
 | # | Element | What it is |
 |---|---|---|
 | 1 | **Wordmark** | The app's wordmark, as Home draws it. |
-| 2 | **Title** | `The easiest way to learn ṣarf` (the sentence Home shows under its wordmark), in the app's screen-title style. |
+| 2 | **Title** | `The best way to learn ṣarf` (the sentence Home shows under its wordmark), in the app's screen-title style. |
 | 3 | **Three steps** | A numbered list, below. |
 | 4 | **Start** | Primary. The one button. 🔒 D-93 |
 
@@ -59,7 +59,7 @@ A stored value that is none of these reads as never seen. Only the debug row *Sh
 
 | Where | The words |
 |---|---|
-| Title | The easiest way to learn ṣarf |
+| Title | The best way to learn ṣarf |
 | Button | Start |
 | Steps | Read an Arabic verb · Break it down · Learn from every mistake |
 | Lines under steps 2 and 3 | Pick its tense, iʿrāb and pronoun. · Compare side by side to see what’s wrong. |

@@ -21,7 +21,7 @@ The text below is right, not the pixels. The quotation and the tab bar are as dr
 | # | Element | What it is |
 |---|---|---|
 | 1 | **Wordmark** | The app's wordmark. Its name, as a screen reader says it, is in `AppWording.name`. |
-| 2 | **One sentence** | `The easiest way to learn ṣarf`, in the reading style (serif italic). Always shown. |
+| 2 | **One sentence** | `The best way to learn ṣarf`, in the reading style (serif italic). Always shown. |
 | 3 | **Quick practice** *(card)* | Title **Quick practice** · the line `Pick a set of verbs, then press Start.` · a three-way switch **Sound · Weak · Mazīd** · full-width primary **Start**. No word count, no question-type pill. |
 | 4 | **Three doors, as rows** | One line each, with an icon: **Build your own quiz** (Practice tab) · **Look up a verb** (Tables tab) · **See my weak spots** (Stats). The last is shown only under the conditions below. |
 | 5 | **Quote** | Arabic in Naskh 26px, translation in the serif italic, source small. **Typography, not a card** — no box, no coloured edge, no tap target. |
