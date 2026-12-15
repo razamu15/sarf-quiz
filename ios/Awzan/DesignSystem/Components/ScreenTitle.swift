@@ -11,7 +11,7 @@ import SwiftUI
 ///     ScreenTitle("Practice", line: "Build a quiz on exactly the ṣarf you want to practise.")
 ///     ScreenTitle("Practice", line: "…") { Button { … } label: { … } }
 ///
-/// Used by: HomeScreen; PracticeScreen, with its line and its ? button; the Results screen's Done; the
+/// Used by: HomeScreen; PracticeScreen, with its line and its ? button; ResultsHeadSection, with the setup as its line; the
 /// gallery's PracticeHomeBench; and ScreenTitleTests.
 public struct ScreenTitle<Trailing: View>: View {
     private let title: String

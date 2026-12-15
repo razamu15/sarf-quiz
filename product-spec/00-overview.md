@@ -28,7 +28,7 @@ Plus **More** (settings, delete history). The quiz itself is not a place you nav
 | Home drills + full Practice configuration | Compare — two charts side by side (dev-only, D-06) |
 | Question relevance ("this setup asks…") | Subscription, paywall, iCloud sync — **no Pro tier at all** |
 | Tables browser, searchable, offline | Mahmūz and lafīf verbs (content authored, engine not) |
-| Results with misses, breakdown, vocabulary | iPad |
+| Results with a score ring, breakdown, and misses that open their Explain card | iPad |
 | Recognition tips on wrong answers | |
 | A welcome screen once, and callouts on the first question of two quiz types (D-84) | |
 | **Stats and History** — common mistakes, weak spots, every past quiz; on for everyone (D-91) | |

@@ -26,7 +26,8 @@ struct ResultsModelTests {
             #expect(row.accuracy.correct == 5, "\(row.judgementCategory)")
             #expect(row.accuracy.answered == 5, "\(row.judgementCategory)")
         }
-        #expect(!model.vocabulary.isEmpty)
+        #expect(model.scoreShare == 1)
+        #expect(model.title == "Done")
     }
 
     /// Match the meaning, five questions, every one wrong: each is a miss, in the
@@ -135,8 +136,8 @@ struct ResultsModelTests {
     }
 
     /// Endless Break down the word, ended after three: wrong, right, wrong. The fourth
-    /// card it drew was never answered, so only the three are counted, and Drill
-    /// these again asks the two missed.
+    /// card it drew was never answered, so only the three are counted, and the two
+    /// missed are the misses.
     @Test func anEndlessRunCountsOnlyWhatWasAnswered() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.parsePlan(.endless), as: .endless, seed: 5)
         try ResultsRuns.answer(run, right: false)
@@ -155,10 +156,9 @@ struct ResultsModelTests {
         #expect(model.misses.map(\.wordSpec) == missed.map(\.wordSpec))
         #expect(model.exits == [.sameSetupAgain, .done])
         #expect(model.stoppedEarlyLine == nil)
+        #expect(model.title == "Done")
         let verdictCount = run.answers.map(\.verdicts.count).reduce(0, +)
         #expect(model.byQuestion.map(\.accuracy.answered).reduce(0, +) == verdictCount)
-        let answeredWords = Set(run.answers.map { "\($0.question.wordSpec.rootKey) \(ResultsModel.word(of: $0.question))" })
-        #expect(model.vocabulary.count == answeredWords.count)
     }
 
     /// A quiz of three quit after the first: Results says how far it got. Endless
@@ -171,11 +171,13 @@ struct ResultsModelTests {
 
         #expect(model.stoppedEarly == ResultsModel.StoppedEarly(answered: 1, length: 3))
         #expect(model.stoppedEarlyLine == "You stopped after 1 of 3.")
+        #expect(model.title == "Stopped")
         #expect(model.score.answered == 1)
+        #expect(model.scoreShare == 1)
     }
 
-    /// A run quit before its first check: no score to speak of, nothing missed,
-    /// no rows, no words, and the same two ways out.
+    /// A run quit before its first check: no score to speak of, nothing to fill the
+    /// ring with, nothing missed, no rows, and the same two ways out.
     @Test func aRunWithNoAnswersHasNothingInIt() throws {
         let run = try ResultsRuns.drawn(ResultsRuns.parsePlan(.fixed(3)), as: .custom, seed: 6)
         run.end(.quit)
@@ -185,8 +187,8 @@ struct ResultsModelTests {
         #expect(model.score.correct == 0)
         #expect(model.score.answered == 0)
         #expect(model.misses.isEmpty)
+        #expect(model.scoreShare == nil)
         #expect(model.byQuestion.isEmpty)
-        #expect(model.vocabulary.isEmpty)
         #expect(model.exits == [.sameSetupAgain, .done])
     }
 }

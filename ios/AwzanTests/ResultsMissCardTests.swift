@@ -11,7 +11,7 @@ struct ResultsMissCardTests {
         try RenderedView(
             ResultsMissCard(miss: ResultsModel.Miss(try ResultsAnswers.written(as: typed, divergeAt: divergeAt),
                                                    doerRowName: .pronoun),
-                            seeTheTable: { _ in })
+                            openLine: { _ in })
                 .frame(width: 360)
                 .background(Midad.ground))
     }

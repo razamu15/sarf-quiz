@@ -36,7 +36,7 @@ struct HistoryFullTables {
     let labelling: ParadigmGridLabelling
 
     /// A question's Full table, as this version can draw it. The cells outlined
-    /// are the ones Results' See the table outlines.
+    /// are the ones the quiz's Full table outlines.
     ///
     /// Used by: HistoryQuestionModel.
     func fullTable(of question: Question) -> HistoryFullTable {

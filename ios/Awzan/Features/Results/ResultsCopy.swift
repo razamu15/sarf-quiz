@@ -3,46 +3,37 @@
 import Foundation
 
 // CHOICE: where Results shows what the quiz showed, it reads the quiz's own words,
-// not a copy: a tip's line (QuizCopy.tipLine) and the peek's column heads
-// (QuizCopy.peekColumnHeads).
+// not a copy: the Explain card's heads and buttons (QuizCopy.whyYouPicked,
+// QuizCopy.gotIt) and the peek's column heads (QuizCopy.peekColumnHeads).
 /// Results' own words, in one table, so every word it prints that the glossary
 /// lacks can be read in one place.
 ///
-///     title                 Done
+///     finishedTitle         Done
+///     stoppedTitle          Stopped
 ///     inWords(5)            five
-///     backToResults         Back to results
 ///
 /// Used by: the Results screen and its sections; ResultsWording (the misses
 /// heading, the streak line), whose tests read the counts in words.
 enum ResultsCopy {
-    /// The screen's title.
+    /// The screen's title after a quiz finished, or an endless one ended.
     ///
-    /// Used by: the Results screen.
-    static let title = "Done"
+    /// Used by: ResultsModel.title.
+    static let finishedTitle = "Done"
+
+    /// The screen's title after a quiz was quit before its last question.
+    ///
+    /// Used by: ResultsModel.title.
+    static let stoppedTitle = "Stopped"
 
     /// The label over the rows of accuracy per question kind.
     ///
     /// Used by: ResultsByQuestionSection.
     static let byQuestion = "By question"
 
-    /// The label over the words the session asked about.
+    /// What a typed miss says before the word as it was typed, on its card and as the
+    /// head of its pop-up's column.
     ///
-    /// Used by: ResultsVocabularySection.
-    static let vocabulary = "Vocabulary from this session"
-
-    /// The link on a miss card that opens its word's chart.
-    ///
-    /// Used by: ResultsMissCard.
-    static let seeTheTable = "See the table"
-
-    /// The peek's one button, which closes it back to Results.
-    ///
-    /// Used by: the Results screen's peek.
-    static let backToResults = "Back to results"
-
-    /// What a typed miss says before the word as it was typed.
-    ///
-    /// Used by: ResultsMissCard.
+    /// Used by: ResultsMissCard; ResultsModel.explanations(of:lexicon:conjugation:).
     static let youWrote = "You wrote"
 
     // CHOICE: a fresh draw from the same pool that gives no question says so in one

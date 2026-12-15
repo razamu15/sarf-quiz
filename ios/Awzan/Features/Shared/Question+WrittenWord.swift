@@ -13,7 +13,7 @@ extension Question {
     ///     fromMeaning   لَمْ يُعَلِّمَا     the right option, behind its particle
     ///     produce       يَنْصُرَ          the accepted spelling
     ///
-    /// Used by: ResultsModel.word(of:) (a miss card's word, the vocabulary); the
+    /// Used by: ResultsModel.word(of:) (a miss card's word); the
     /// History session's question rows.
     var writtenWord: String {
         switch (prompt, response) {

@@ -10,21 +10,42 @@ extension ResultsModel {
     ///     custom · produce            Custom setup · Write the word
     ///     endless · identify          Endless · Break down the word
     ///
-    /// Used by: the score line.
+    /// Used by: the Results screen's head, under the title.
     var setupLabel: String { "\(sessionKind.setupName) · \(quizType.term.english)" }
+
+    /// The screen's title: *Stopped* for a quiz quit before its last question, which
+    /// the line over it says; *Done* for one finished, and for an endless one.
+    ///
+    ///     finished, or endless   Done
+    ///     quit after 3 of 5      Stopped
+    ///
+    /// Used by: the Results screen's head, beside the ring.
+    var title: String {
+        switch stoppedEarly {
+        case .some: ResultsCopy.stoppedTitle
+        case .none: ResultsCopy.finishedTitle
+        }
+    }
 
     /// The score as a plain fraction, words right over words answered.
     ///
     ///     7 of 10   →   7 / 10
     ///
-    /// Used by: the score line.
+    /// Used by: the ring, in its middle.
     var scoreFraction: String { "\(score.correct) / \(score.answered)" }
 
-    /// The line under the score for a quiz that was quit; nil for one that was finished.
+    /// The score as VoiceOver reads the ring.
+    ///
+    ///     7 of 10   →   7 of 10 words right
+    ///
+    /// Used by: the ring.
+    var scoreSpoken: String { "\(score.correct) of \(score.answered) words right" }
+
+    /// The line over the head for a quiz that was quit; nil for one that was finished.
     ///
     ///     answered 7 of 20   →   You stopped after 7 of 20.
     ///
-    /// Used by: the Results screen, under the score.
+    /// Used by: the Results screen's head, over the ring.
     var stoppedEarlyLine: String? {
         stoppedEarly.map { "You stopped after \($0.answered) of \($0.length)." }
     }
@@ -53,9 +74,9 @@ extension ResultsModel {
     ///
     ///     [she helps / will help, you (m) help / will help]   “she helps / will help” · “you (m) help / will help”
     ///
-    /// Used by: Miss.readingLine, VocabularyEntry.readingLine.
+    /// Used by: Miss.readingLine.
     // CHOICE: every reading is shown, each quoted, joined by a dot.
-    // Off the main actor, since a Miss and a VocabularyEntry, which aren't on it, read it.
+    // Off the main actor, since a Miss, which isn't on it, reads it.
     nonisolated static func readingLine(of readings: [String]) -> String {
         readings.map(\.quotedAsMeaning).joined(separator: " · ")
     }
@@ -73,14 +94,14 @@ extension ResultsModel {
 
     // CHOICE: a streak of 0 is left out too: the session's answers are saved as
     // they are given, so 0 means they weren't, and nothing was added.
-    /// The line under the vocabulary, the streak in words. Nil when the streak
-    /// couldn't be read, or is 0.
+    /// The streak in words, under the setup line. Nil when the streak couldn't be
+    /// read, or is 0.
     ///
     ///     5     Added to your streak — five days.
     ///     1     Added to your streak — one day.
     ///     nil   no line
     ///
-    /// Used by: ResultsStreakLine.
+    /// Used by: ResultsHeadSection.
     var streakLine: String? {
         guard let dayStreak, dayStreak > 0 else { return nil }
         let days = dayStreak == 1 ? "day" : "days"
@@ -94,13 +115,6 @@ extension ResultsModel.Miss {
     ///
     /// Used by: ResultsMissCard.
     var readingLine: String? { readings.isEmpty ? nil : ResultsModel.readingLine(of: readings) }
-}
-
-extension ResultsModel.VocabularyEntry {
-    /// The word's readings beside it in the vocabulary.
-    ///
-    /// Used by: ResultsVocabularySection.
-    var readingLine: String { ResultsModel.readingLine(of: readings) }
 }
 
 extension ResultsModel.Exit {

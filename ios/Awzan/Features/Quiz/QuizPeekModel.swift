@@ -16,7 +16,7 @@ import SarfQuiz
 ///     the same, from the card, he picked     he ✕ you picked, she and you (m) ✓ right
 ///
 /// Used by: the Quiz screen, which makes one when the table is opened and keeps
-/// it in its QuizPopUp while the peek is open; QuizTablePeekSection, which draws it; the Results screen, the same from See the table;
+/// it in its QuizPopUp while the peek is open; QuizTablePeekSection, which draws it; the Results screen, the same from a miss's pop-up;
 /// QuizPeekModelTests.
 @MainActor
 struct QuizPeekModel {
@@ -33,7 +33,7 @@ struct QuizPeekModel {
     let cells: [ParadigmGridCell]
 
     /// Used by: the Quiz screen's Full table and an Explain card's See the full table, the
-    /// Results screen's See the table, and QuizPeekModelTests.
+    /// Results screen's miss pop-up, and QuizPeekModelTests.
     // CHOICE: the marks default to the cells the word met, what every table shows but the
     // one an Explain card opens, so Results' and History's calls stay as they are.
     init(chart: QuizModel.FullTableChart, marks: QuizModel.FullTableMarks = .cellsTheWordMet,

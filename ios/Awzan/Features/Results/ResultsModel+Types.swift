@@ -1,8 +1,7 @@
-// The values the Results model hands its screen: a miss, its names for what was said in it, a vocabulary entry and a way out.
+// The values the Results model hands its screen: a miss, its names for what was said in it, the pop-up it opens and a way out.
 
 import SarfCore
 import SarfQuiz
-import SarfTips
 
 extension ResultsModel {
     /// A quiz quit before its last question: how many were answered, out of how many it had.
@@ -15,15 +14,19 @@ extension ResultsModel {
         let length: Int
     }
 
-    /// One wrong answer, as its miss card shows it: the word, its readings, what
-    /// was said, and the tip that says why.
+    /// One wrong answer, as its miss card shows it: the word, its readings, and what
+    /// was said, a line per row missed. Each line opens a pop-up that says why.
     ///
     ///     تَنْصُرُ   “she helps / will help” · “you (m) help / will help”
     ///     parse: the doer row, picked [she], right [she, you (m)]
-    ///     tip taa-serves-hiya-and-anta · chart: muḍāriʿ maʿrūf marfūʿ, she outlined
+    ///     chart: muḍāriʿ maʿrūf marfūʿ, she outlined
     ///
-    /// Used by: ResultsModel.misses, the miss cards.
+    /// Used by: ResultsModel.misses, the miss cards, the miss pop-up.
     struct Miss: Hashable {
+        /// The answer itself, which the pop-up's explanations are read from.
+        let answer: Answer
+
+
         /// The word the question was about, as Results writes it: لَمْ يُعَلِّمَا
         /// for a meaning question.
         let word: String
@@ -45,25 +48,21 @@ extension ResultsModel {
         /// Used by: ResultsMissCard.
         let saidSentences: [[SaidPhrase]]
 
-        /// The first tip the answer sheet showed under this answer. Nil when no
-        /// tip fits.
-        let tip: Tip?
-
-        /// Which word the question was about: the chart *See the table* opens,
+        /// Which word the question was about: the chart the pop-up's table opens,
         /// and the cell in it.
         let wordSpec: WordSpec
 
         // FUTURE FIX, one peek: the chart and the peek's model are the quiz's own
         // (QuizModel.FullTableChart, QuizPeekModel). Both screens open the peek, so
         // the two belong in a file the screens share.
-        /// The chart *See the table* opens, with the cells the quiz's Full table
-        /// outlines: on a parse card every slot its doer row grades right. Nil for a
-        /// derived noun, which sits in no chart, so the card has no link.
+        /// The chart the pop-up's *See the full table* opens, with the cells the quiz's
+        /// Full table outlines: on a parse card every slot its doer row grades right. Nil
+        /// for a derived noun, which sits in no chart, so its pop-up has no such button.
         ///
         ///     تَنْصُرُ (she), the doer row missed   muḍāriʿ maʿrūf marfūʿ · she, you (m) outlined
         ///     مُسْتَخْرَج                            nil
         ///
-        /// Used by: the miss cards (the link, and the peek it opens).
+        /// Used by: the Results screen (the pop-up's button, and the peek it opens).
         let chart: QuizModel.FullTableChart?
     }
 
@@ -84,16 +83,21 @@ extension ResultsModel {
     /// Used by: Miss.saidSentences, SaidSentence.
     typealias SaidPhrase = Awzan.SaidPhrase
 
-    /// One word of the session's vocabulary, beside its readings.
+    /// What one line of a miss card opens: the Explain card the quiz shows, for one row
+    /// missed on a parse card, or for a whole choice or typed answer.
     ///
-    ///     شَرِبَتْ   “she drank”
-    ///     لَمْ يُعَلِّمَا   “they two (m) did not teach”
+    ///     Pronoun · You picked she · It is she and you (m) · the هِيَ and أَنْتَ tip
+    ///     Write the word · You wrote يَنْصُرُ beside يَنْصُرَ, رُ and رَ marked · the tip
     ///
-    /// Used by: ResultsModel.vocabulary, the vocabulary section.
-    struct VocabularyEntry: Hashable {
-        let word: String
-        /// Never empty: a word with no reading has no entry.
-        let readings: [String]
+    /// Used by: ResultsModel.explanations(of:lexicon:conjugation:), which makes them;
+    /// ResultsMissPopUp, which draws one.
+    struct MissExplanation: Equatable {
+        /// `Pronoun`, `Which derivative it is`, `Write the word`.
+        let title: String
+        /// What was given beside what is right, or the right answers found and missed.
+        let contents: WhyCardContents
+        /// The tip for this row or answer; nil when none fits.
+        let tip: TipLine?
     }
 
     // CHOICE: the model lists which ways out are open. It starts no run: the

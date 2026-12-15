@@ -1,8 +1,7 @@
-// A miss card's sentences, from answers built by hand: what was given beside what was right, each answer a phrase of its own, and the tip's line.
+// A miss card's sentences, from answers built by hand: what was given beside what was right, each answer a phrase of its own.
 
 import SarfCore
 @testable import SarfQuiz
-@testable import SarfTips
 import Testing
 @testable import Awzan
 
@@ -61,11 +60,5 @@ struct ResultsSaidTests {
     /// A typed miss has no sentence: its card shows the word as written.
     @Test func aTypedMissHasNoSentence() throws {
         #expect(try miss(of: try ResultsAnswers.written(right: false), quizType: .produce).saidSentences.isEmpty)
-    }
-
-    /// The tip's line is the sheet's: its rule, then its Arabic example.
-    @Test func theTipLineIsTheSheets() throws {
-        let answer = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
-        #expect(try miss(of: answer, quizType: .identify).tipLine == QuizCopy.tipLine(.named("doer-same-hiya-anta")))
     }
 }

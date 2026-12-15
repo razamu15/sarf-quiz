@@ -4,37 +4,37 @@ import SarfQuiz
 import SwiftUI
 
 /// Accuracy per question kind, worst first, as the model orders it: each row
-/// the kind's label, a meter, and right over answered. A parse card counts once
-/// in each of its rows.
+/// the kind's label, a bar, and right over answered. A parse card counts once
+/// in each of its rows. The labels share a column as wide as the longest, and the
+/// bars fill what is left, so every bar starts and ends at the same place.
 ///
 ///     By question
-///     Pronoun               ▬▬▬▭▭   3/5
-///     Tense                 ▬▬▬▬▬   5/5
+///     Pronoun   ▬▬▬▬▬▬▬▬▭▭▭▭▭   3/5
+///     Tense     ▬▬▬▬▬▬▬▬▬▬▬▬▬   5/5
 ///
-/// Used by: the Results screen, under the misses.
+/// Used by: the Results screen, under its head.
 struct ResultsByQuestionSection: View {
     let rows: [CategoryAccuracy]
     /// A row's name, as the model words it.
     let rowName: (CategoryAccuracy) -> String
 
-    // CHOICE: fixed columns at the design's widths, which no spacing token holds,
-    // so every row's meter starts at the same place.
-    /// The meter's column and the count's.
-    private static let meterWidth: CGFloat = 54
+    // CHOICE: the count's column is the design's width, which no spacing token holds,
+    // so a two-digit count doesn't move its bar.
+    /// The count's column.
     private static let countWidth: CGFloat = 34
 
     var body: some View {
         VStack(alignment: .leading, spacing: Midad.space3) {
             SectionLabel(ResultsCopy.byQuestion)
-            VStack(alignment: .leading, spacing: Midad.space2) {
+            Grid(alignment: .leading, horizontalSpacing: Midad.space3, verticalSpacing: Midad.space2) {
                 ForEach(rows, id: \.judgementCategory) { row in
-                    HStack(spacing: Midad.space3) {
+                    GridRow {
                         Text(rowName(row).bidiIsolated)
                             .typeStyle(.body)
                             .foregroundStyle(Midad.ink)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        Meter(Double(row.accuracy.correct) / Double(row.accuracy.answered), weight: .heavy)
-                            .frame(width: Self.meterWidth)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Meter(row.accuracy.share, weight: .heavy)
+                            .frame(maxWidth: .infinity)
                         Text(ResultsModel.rowCount(row.accuracy))
                             .typeStyle(.caption)
                             .monospacedDigit()

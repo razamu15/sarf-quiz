@@ -146,7 +146,7 @@ struct HistoryQuestionModelTests {
         #expect(model.tips.isEmpty)
     }
 
-    /// Full table outlines the cells Results' See the table would: on تَنْصُرُ's card,
+    /// Full table outlines the cells the quiz's Full table would: on تَنْصُرُ's card,
     /// she and you (m).
     @Test func fullTableOutlinesTheCellsTheCardGradesRight() throws {
         let answer = try SampleAnswers.parseAnswer(wrong: [.doer], at: at)
