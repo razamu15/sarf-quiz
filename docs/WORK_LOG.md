@@ -7,6 +7,14 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-15 — tip examples on ف ع ل
+
+On branch `u/ut5-fal`. Not merged, not pushed.
+
+- **430 tips** about a sālim word now show ف ع ل, in the example and the sentence (نَصَرَ · نَصَرُوا → فَعَلَ · فَعَلُوا).
+- **Kept a real verb:** weak, muḍāʿaf and mahmūz tips, the muʿtal pronoun tips (yours to fix), and Form I maṣdars.
+- **The check** now takes ف ع ل's words in every form and bāb, as well as the lexicons'. The README says the new rule.
+
 ## 2026-12-12 — every tip rewritten after the owner's own ṣarf notes
 
 On branch `u/tips-from-notes`, by three Opus agents: the pronoun tips, the form tips, and the rest. Merged into

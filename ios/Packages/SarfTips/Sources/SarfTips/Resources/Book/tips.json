@@ -3,7 +3,7 @@
     {
       "id": "pronoun-madi-huwa-huma",
       "english": "The ending ـَا is هُمَا, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرَا"
+      "arabicExample": "فَعَلَ · فَعَلَا"
     },
     {
       "id": "pronoun-madi-huwa-huma-naqis",
@@ -13,7 +13,7 @@
     {
       "id": "pronoun-madi-huwa-hum",
       "english": "The ending ـوا is هُمْ, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرُوا"
+      "arabicExample": "فَعَلَ · فَعَلُوا"
     },
     {
       "id": "pronoun-madi-huwa-hum-naqis",
@@ -28,12 +28,12 @@
     {
       "id": "pronoun-madi-huwa-hiya",
       "english": "The ending ـَتْ is هِيَ, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرَتْ"
+      "arabicExample": "فَعَلَ · فَعَلَتْ"
     },
     {
       "id": "pronoun-madi-huwa-hiya-form-v-vi",
       "english": "The ت at the front comes from the form, not the pronoun. The ending ـَتْ is هِيَ, and no ending is هُوَ.",
-      "arabicExample": "تَقَطَّعَ · تَقَطَّعَتْ"
+      "arabicExample": "تَفَعَّلَ · تَفَعَّلَتْ"
     },
     {
       "id": "pronoun-madi-huwa-hiya-naqis",
@@ -53,7 +53,7 @@
     {
       "id": "pronoun-madi-huwa-huma-f",
       "english": "The ending ـَتَا is هُمَا (f), and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرَتَا"
+      "arabicExample": "فَعَلَ · فَعَلَتَا"
     },
     {
       "id": "pronoun-madi-huwa-huma-f-naqis",
@@ -68,7 +68,7 @@
     {
       "id": "pronoun-madi-huwa-hunna",
       "english": "An added ـنَ is هُنَّ, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرْنَ"
+      "arabicExample": "فَعَلَ · فَعَلْنَ"
     },
     {
       "id": "pronoun-madi-huwa-hunna-mudaaf",
@@ -88,12 +88,12 @@
     {
       "id": "pronoun-madi-huwa-anta",
       "english": "An added ـتَ is أَنْتَ, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرْتَ"
+      "arabicExample": "فَعَلَ · فَعَلْتَ"
     },
     {
       "id": "pronoun-madi-huwa-anta-form-v-vi",
       "english": "The ت at the front comes from the form, not the pronoun. An added ـتَ is أَنْتَ, and no ending is هُوَ.",
-      "arabicExample": "تَقَطَّعَ · تَقَطَّعْتَ"
+      "arabicExample": "تَفَعَّلَ · تَفَعَّلْتَ"
     },
     {
       "id": "pronoun-madi-huwa-anta-mudaaf",
@@ -123,7 +123,7 @@
     {
       "id": "pronoun-madi-huwa-antuma",
       "english": "The ending ـتُمَا is أَنْتُمَا, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرْتُمَا"
+      "arabicExample": "فَعَلَ · فَعَلْتُمَا"
     },
     {
       "id": "pronoun-madi-huwa-antuma-mudaaf",
@@ -143,7 +143,7 @@
     {
       "id": "pronoun-madi-huwa-antum",
       "english": "The ending ـتُمْ is أَنْتُمْ, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرْتُم"
+      "arabicExample": "فَعَلَ · فَعَلْتُم"
     },
     {
       "id": "pronoun-madi-huwa-antum-mudaaf",
@@ -163,7 +163,7 @@
     {
       "id": "pronoun-madi-huwa-anti",
       "english": "The ending ـتِ is أَنْتِ, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرْتِ"
+      "arabicExample": "فَعَلَ · فَعَلْتِ"
     },
     {
       "id": "pronoun-madi-huwa-anti-mudaaf",
@@ -183,7 +183,7 @@
     {
       "id": "pronoun-madi-huwa-antunna",
       "english": "The ending ـتُنَّ is أَنْتُنَّ, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرْتُنَّ"
+      "arabicExample": "فَعَلَ · فَعَلْتُنَّ"
     },
     {
       "id": "pronoun-madi-huwa-antunna-mudaaf",
@@ -203,12 +203,12 @@
     {
       "id": "pronoun-madi-huwa-ana",
       "english": "The ending ـتُ is أَنَا, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرْتُ"
+      "arabicExample": "فَعَلَ · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-huwa-ana-form-iv",
       "english": "The hamza at the front comes from the form, not the pronoun. The ending ـتُ is أَنَا, and no ending is هُوَ.",
-      "arabicExample": "أَكْرَمَ · أَكْرَمْتُ"
+      "arabicExample": "أَفْعَلَ · أَفْعَلْتُ"
     },
     {
       "id": "pronoun-madi-huwa-ana-mudaaf",
@@ -243,7 +243,7 @@
     {
       "id": "pronoun-madi-huwa-nahnu",
       "english": "The ending ـنَا is نَحْنُ, and no ending is هُوَ.",
-      "arabicExample": "نَصَرَ · نَصَرْنَا"
+      "arabicExample": "فَعَلَ · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-huwa-nahnu-mudaaf",
@@ -263,7 +263,7 @@
     {
       "id": "pronoun-madi-huma-hum",
       "english": "The ending ـَا is هُمَا, and ـوا is هُمْ.",
-      "arabicExample": "نَصَرَا · نَصَرُوا"
+      "arabicExample": "فَعَلَا · فَعَلُوا"
     },
     {
       "id": "pronoun-madi-huma-hum-naqis",
@@ -278,7 +278,7 @@
     {
       "id": "pronoun-madi-huma-hiya",
       "english": "The ending ـَا is هُمَا, and ـَتْ is هِيَ.",
-      "arabicExample": "نَصَرَا · نَصَرَتْ"
+      "arabicExample": "فَعَلَا · فَعَلَتْ"
     },
     {
       "id": "pronoun-madi-huma-hiya-naqis",
@@ -288,12 +288,12 @@
     {
       "id": "pronoun-madi-huma-huma-f",
       "english": "An added ـَتَا is هُمَا (f), because it's just هِيَ with an alif. With only ـَا it's هُمَا.",
-      "arabicExample": "نَصَرَا · نَصَرَتَا"
+      "arabicExample": "فَعَلَا · فَعَلَتَا"
     },
     {
       "id": "pronoun-madi-huma-huma-f-form-v-vi",
       "english": "The ت at the front comes from the form, not the pronoun. An added ـَتَا is هُمَا (f), because it's just هِيَ with an alif. With only ـَا it's هُمَا.",
-      "arabicExample": "تَقَطَّعَا · تَقَطَّعَتَا"
+      "arabicExample": "تَفَعَّلَا · تَفَعَّلَتَا"
     },
     {
       "id": "pronoun-madi-huma-huma-f-naqis",
@@ -308,7 +308,7 @@
     {
       "id": "pronoun-madi-huma-hunna",
       "english": "The ending ـَا is هُمَا, and ـنَ is هُنَّ.",
-      "arabicExample": "نَصَرَا · نَصَرْنَ"
+      "arabicExample": "فَعَلَا · فَعَلْنَ"
     },
     {
       "id": "pronoun-madi-huma-hunna-mudaaf",
@@ -323,7 +323,7 @@
     {
       "id": "pronoun-madi-huma-anta",
       "english": "The ending ـَا is هُمَا, and ـتَ is أَنْتَ.",
-      "arabicExample": "نَصَرَا · نَصَرْتَ"
+      "arabicExample": "فَعَلَا · فَعَلْتَ"
     },
     {
       "id": "pronoun-madi-huma-anta-mudaaf",
@@ -338,12 +338,12 @@
     {
       "id": "pronoun-madi-huma-antuma",
       "english": "The ending ـَا is هُمَا, and ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "نَصَرَا · نَصَرْتُمَا"
+      "arabicExample": "فَعَلَا · فَعَلْتُمَا"
     },
     {
       "id": "pronoun-madi-huma-antuma-form-v-vi",
       "english": "The ت at the front comes from the form, not the pronoun. The ending ـَا is هُمَا, and ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "تَقَطَّعَا · تَقَطَّعْتُمَا"
+      "arabicExample": "تَفَعَّلَا · تَفَعَّلْتُمَا"
     },
     {
       "id": "pronoun-madi-huma-antuma-mudaaf",
@@ -363,7 +363,7 @@
     {
       "id": "pronoun-madi-huma-antum",
       "english": "The ending ـَا is هُمَا, and ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "نَصَرَا · نَصَرْتُم"
+      "arabicExample": "فَعَلَا · فَعَلْتُم"
     },
     {
       "id": "pronoun-madi-huma-antum-mudaaf",
@@ -378,7 +378,7 @@
     {
       "id": "pronoun-madi-huma-anti",
       "english": "The ending ـَا is هُمَا, and ـتِ is أَنْتِ.",
-      "arabicExample": "نَصَرَا · نَصَرْتِ"
+      "arabicExample": "فَعَلَا · فَعَلْتِ"
     },
     {
       "id": "pronoun-madi-huma-anti-mudaaf",
@@ -393,7 +393,7 @@
     {
       "id": "pronoun-madi-huma-antunna",
       "english": "The ending ـَا is هُمَا, and ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "نَصَرَا · نَصَرْتُنَّ"
+      "arabicExample": "فَعَلَا · فَعَلْتُنَّ"
     },
     {
       "id": "pronoun-madi-huma-antunna-mudaaf",
@@ -408,7 +408,7 @@
     {
       "id": "pronoun-madi-huma-ana",
       "english": "The ending ـَا is هُمَا, and ـتُ is أَنَا.",
-      "arabicExample": "نَصَرَا · نَصَرْتُ"
+      "arabicExample": "فَعَلَا · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-huma-ana-mudaaf",
@@ -423,7 +423,7 @@
     {
       "id": "pronoun-madi-huma-nahnu",
       "english": "An added ـنَا is نَحْنُ. With only ـَا it's هُمَا.",
-      "arabicExample": "نَصَرَا · نَصَرْنَا"
+      "arabicExample": "فَعَلَا · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-huma-nahnu-mudaaf",
@@ -438,7 +438,7 @@
     {
       "id": "pronoun-madi-hum-hiya",
       "english": "The ending ـوا is هُمْ, and ـَتْ is هِيَ.",
-      "arabicExample": "نَصَرُوا · نَصَرَتْ"
+      "arabicExample": "فَعَلُوا · فَعَلَتْ"
     },
     {
       "id": "pronoun-madi-hum-hiya-naqis",
@@ -453,7 +453,7 @@
     {
       "id": "pronoun-madi-hum-huma-f",
       "english": "The ending ـوا is هُمْ, and ـَتَا is هُمَا (f).",
-      "arabicExample": "نَصَرُوا · نَصَرَتَا"
+      "arabicExample": "فَعَلُوا · فَعَلَتَا"
     },
     {
       "id": "pronoun-madi-hum-huma-f-naqis",
@@ -468,7 +468,7 @@
     {
       "id": "pronoun-madi-hum-hunna",
       "english": "The ending ـوا is هُمْ, and ـنَ is هُنَّ.",
-      "arabicExample": "نَصَرُوا · نَصَرْنَ"
+      "arabicExample": "فَعَلُوا · فَعَلْنَ"
     },
     {
       "id": "pronoun-madi-hum-hunna-mudaaf",
@@ -493,7 +493,7 @@
     {
       "id": "pronoun-madi-hum-anta",
       "english": "The ending ـوا is هُمْ, and ـتَ is أَنْتَ.",
-      "arabicExample": "نَصَرُوا · نَصَرْتَ"
+      "arabicExample": "فَعَلُوا · فَعَلْتَ"
     },
     {
       "id": "pronoun-madi-hum-anta-mudaaf",
@@ -518,7 +518,7 @@
     {
       "id": "pronoun-madi-hum-antuma",
       "english": "The ending ـوا is هُمْ, and ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "نَصَرُوا · نَصَرْتُمَا"
+      "arabicExample": "فَعَلُوا · فَعَلْتُمَا"
     },
     {
       "id": "pronoun-madi-hum-antuma-mudaaf",
@@ -543,12 +543,12 @@
     {
       "id": "pronoun-madi-hum-antum",
       "english": "The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "نَصَرُوا · نَصَرْتُم"
+      "arabicExample": "فَعَلُوا · فَعَلْتُم"
     },
     {
       "id": "pronoun-madi-hum-antum-form-v-vi",
       "english": "The ت at the front comes from the form, not the pronoun. The ending ـوا is هُمْ, and ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "تَقَطَّعُوا · تَقَطَّعْتُم"
+      "arabicExample": "تَفَعَّلُوا · تَفَعَّلْتُم"
     },
     {
       "id": "pronoun-madi-hum-antum-mudaaf",
@@ -588,7 +588,7 @@
     {
       "id": "pronoun-madi-hum-anti",
       "english": "The ending ـوا is هُمْ, and ـتِ is أَنْتِ.",
-      "arabicExample": "نَصَرُوا · نَصَرْتِ"
+      "arabicExample": "فَعَلُوا · فَعَلْتِ"
     },
     {
       "id": "pronoun-madi-hum-anti-mudaaf",
@@ -613,7 +613,7 @@
     {
       "id": "pronoun-madi-hum-antunna",
       "english": "The ending ـوا is هُمْ, and ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "نَصَرُوا · نَصَرْتُنَّ"
+      "arabicExample": "فَعَلُوا · فَعَلْتُنَّ"
     },
     {
       "id": "pronoun-madi-hum-antunna-mudaaf",
@@ -638,7 +638,7 @@
     {
       "id": "pronoun-madi-hum-ana",
       "english": "The ending ـوا is هُمْ, and ـتُ is أَنَا.",
-      "arabicExample": "نَصَرُوا · نَصَرْتُ"
+      "arabicExample": "فَعَلُوا · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-hum-ana-mudaaf",
@@ -663,7 +663,7 @@
     {
       "id": "pronoun-madi-hum-nahnu",
       "english": "The ending ـوا is هُمْ, and ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرُوا · نَصَرْنَا"
+      "arabicExample": "فَعَلُوا · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-hum-nahnu-mudaaf",
@@ -688,7 +688,7 @@
     {
       "id": "pronoun-madi-hiya-huma-f",
       "english": "The one for هُمَا (f) is just هِيَ with an alif, so ـَتْ turns into ـَتَا.",
-      "arabicExample": "نَصَرَتْ · نَصَرَتَا"
+      "arabicExample": "فَعَلَتْ · فَعَلَتَا"
     },
     {
       "id": "pronoun-madi-hiya-huma-f-naqis",
@@ -698,7 +698,7 @@
     {
       "id": "pronoun-madi-hiya-hunna",
       "english": "The ending ـَتْ is هِيَ, and ـنَ is هُنَّ.",
-      "arabicExample": "نَصَرَتْ · نَصَرْنَ"
+      "arabicExample": "فَعَلَتْ · فَعَلْنَ"
     },
     {
       "id": "pronoun-madi-hiya-hunna-mudaaf",
@@ -718,7 +718,7 @@
     {
       "id": "pronoun-madi-hiya-anta",
       "english": "Both end in a ت. For هِيَ the ت itself has the sukūn. For أَنْتَ the ت has a fatḥa, and the sukūn is on the ل kalima before it.",
-      "arabicExample": "نَصَرَتْ · نَصَرْتَ"
+      "arabicExample": "فَعَلَتْ · فَعَلْتَ"
     },
     {
       "id": "pronoun-madi-hiya-anta-mudaaf",
@@ -738,7 +738,7 @@
     {
       "id": "pronoun-madi-hiya-antuma",
       "english": "The ending ـَتْ is هِيَ, and ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "نَصَرَتْ · نَصَرْتُمَا"
+      "arabicExample": "فَعَلَتْ · فَعَلْتُمَا"
     },
     {
       "id": "pronoun-madi-hiya-antuma-mudaaf",
@@ -758,7 +758,7 @@
     {
       "id": "pronoun-madi-hiya-antum",
       "english": "The ending ـَتْ is هِيَ, and ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "نَصَرَتْ · نَصَرْتُم"
+      "arabicExample": "فَعَلَتْ · فَعَلْتُم"
     },
     {
       "id": "pronoun-madi-hiya-antum-mudaaf",
@@ -778,7 +778,7 @@
     {
       "id": "pronoun-madi-hiya-anti",
       "english": "Both end in a ت. For هِيَ the ت itself has the sukūn. For أَنْتِ the ت has a kasra, and the sukūn is on the ل kalima before it.",
-      "arabicExample": "نَصَرَتْ · نَصَرْتِ"
+      "arabicExample": "فَعَلَتْ · فَعَلْتِ"
     },
     {
       "id": "pronoun-madi-hiya-anti-mudaaf",
@@ -798,7 +798,7 @@
     {
       "id": "pronoun-madi-hiya-antunna",
       "english": "The ending ـَتْ is هِيَ, and ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "نَصَرَتْ · نَصَرْتُنَّ"
+      "arabicExample": "فَعَلَتْ · فَعَلْتُنَّ"
     },
     {
       "id": "pronoun-madi-hiya-antunna-mudaaf",
@@ -818,7 +818,7 @@
     {
       "id": "pronoun-madi-hiya-ana",
       "english": "Both end in a ت. For هِيَ the ت itself has the sukūn. For أَنَا the ت has a ḍamma, and the sukūn is on the ل kalima before it.",
-      "arabicExample": "نَصَرَتْ · نَصَرْتُ"
+      "arabicExample": "فَعَلَتْ · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-hiya-ana-mudaaf",
@@ -838,7 +838,7 @@
     {
       "id": "pronoun-madi-hiya-nahnu",
       "english": "The ending ـَتْ is هِيَ, and ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرَتْ · نَصَرْنَا"
+      "arabicExample": "فَعَلَتْ · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-hiya-nahnu-mudaaf",
@@ -858,7 +858,7 @@
     {
       "id": "pronoun-madi-huma-f-hunna",
       "english": "The ending ـَتَا is هُمَا (f), and ـنَ is هُنَّ.",
-      "arabicExample": "نَصَرَتَا · نَصَرْنَ"
+      "arabicExample": "فَعَلَتَا · فَعَلْنَ"
     },
     {
       "id": "pronoun-madi-huma-f-hunna-mudaaf",
@@ -878,7 +878,7 @@
     {
       "id": "pronoun-madi-huma-f-anta",
       "english": "The ending ـَتَا is هُمَا (f), and ـتَ is أَنْتَ.",
-      "arabicExample": "نَصَرَتَا · نَصَرْتَ"
+      "arabicExample": "فَعَلَتَا · فَعَلْتَ"
     },
     {
       "id": "pronoun-madi-huma-f-anta-mudaaf",
@@ -898,7 +898,7 @@
     {
       "id": "pronoun-madi-huma-f-antuma",
       "english": "The م tells them apart. With it, ـتُمَا is أَنْتُمَا. Without it, ـَتَا is هُمَا (f), which is just هِيَ with an alif.",
-      "arabicExample": "نَصَرَتَا · نَصَرْتُمَا"
+      "arabicExample": "فَعَلَتَا · فَعَلْتُمَا"
     },
     {
       "id": "pronoun-madi-huma-f-antuma-mudaaf",
@@ -918,7 +918,7 @@
     {
       "id": "pronoun-madi-huma-f-antum",
       "english": "The ending ـَتَا is هُمَا (f), and ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "نَصَرَتَا · نَصَرْتُم"
+      "arabicExample": "فَعَلَتَا · فَعَلْتُم"
     },
     {
       "id": "pronoun-madi-huma-f-antum-mudaaf",
@@ -938,7 +938,7 @@
     {
       "id": "pronoun-madi-huma-f-anti",
       "english": "The ending ـَتَا is هُمَا (f), and ـتِ is أَنْتِ.",
-      "arabicExample": "نَصَرَتَا · نَصَرْتِ"
+      "arabicExample": "فَعَلَتَا · فَعَلْتِ"
     },
     {
       "id": "pronoun-madi-huma-f-anti-mudaaf",
@@ -958,7 +958,7 @@
     {
       "id": "pronoun-madi-huma-f-antunna",
       "english": "The ending ـَتَا is هُمَا (f), and ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "نَصَرَتَا · نَصَرْتُنَّ"
+      "arabicExample": "فَعَلَتَا · فَعَلْتُنَّ"
     },
     {
       "id": "pronoun-madi-huma-f-antunna-mudaaf",
@@ -978,7 +978,7 @@
     {
       "id": "pronoun-madi-huma-f-ana",
       "english": "The ending ـَتَا is هُمَا (f), and ـتُ is أَنَا.",
-      "arabicExample": "نَصَرَتَا · نَصَرْتُ"
+      "arabicExample": "فَعَلَتَا · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-huma-f-ana-mudaaf",
@@ -998,7 +998,7 @@
     {
       "id": "pronoun-madi-huma-f-nahnu",
       "english": "The ending ـَتَا is هُمَا (f), and ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرَتَا · نَصَرْنَا"
+      "arabicExample": "فَعَلَتَا · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-huma-f-nahnu-mudaaf",
@@ -1018,152 +1018,152 @@
     {
       "id": "pronoun-madi-hunna-anta",
       "english": "The ending ـنَ is هُنَّ, and ـتَ is أَنْتَ.",
-      "arabicExample": "نَصَرْنَ · نَصَرْتَ"
+      "arabicExample": "فَعَلْنَ · فَعَلْتَ"
     },
     {
       "id": "pronoun-madi-hunna-antuma",
       "english": "The ending ـنَ is هُنَّ, and ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "نَصَرْنَ · نَصَرْتُمَا"
+      "arabicExample": "فَعَلْنَ · فَعَلْتُمَا"
     },
     {
       "id": "pronoun-madi-hunna-antum",
       "english": "The ending ـنَ is هُنَّ, and ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "نَصَرْنَ · نَصَرْتُم"
+      "arabicExample": "فَعَلْنَ · فَعَلْتُم"
     },
     {
       "id": "pronoun-madi-hunna-anti",
       "english": "The ending ـنَ is هُنَّ, and ـتِ is أَنْتِ.",
-      "arabicExample": "نَصَرْنَ · نَصَرْتِ"
+      "arabicExample": "فَعَلْنَ · فَعَلْتِ"
     },
     {
       "id": "pronoun-madi-hunna-antunna",
       "english": "The ending ـتُنَّ, with a ت, is أَنْتُنَّ, and ـنَ on its own is هُنَّ.",
-      "arabicExample": "نَصَرْنَ · نَصَرْتُنَّ"
+      "arabicExample": "فَعَلْنَ · فَعَلْتُنَّ"
     },
     {
       "id": "pronoun-madi-hunna-antunna-form-v-vi",
       "english": "The ت at the front comes from the form, not the pronoun. The ending ـتُنَّ, with a ت, is أَنْتُنَّ, and ـنَ on its own is هُنَّ.",
-      "arabicExample": "تَقَطَّعْنَ · تَقَطَّعْتُنَّ"
+      "arabicExample": "تَفَعَّلْنَ · تَفَعَّلْتُنَّ"
     },
     {
       "id": "pronoun-madi-hunna-ana",
       "english": "The ending ـنَ is هُنَّ, and ـتُ is أَنَا.",
-      "arabicExample": "نَصَرْنَ · نَصَرْتُ"
+      "arabicExample": "فَعَلْنَ · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-hunna-nahnu",
       "english": "Only the alif tells them apart. The ending ـنَ is هُنَّ, and with an alif, ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرْنَ · نَصَرْنَا"
+      "arabicExample": "فَعَلْنَ · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-anta-antuma",
       "english": "The verb ends just like the pronoun does. The ending ـتَ is أَنْتَ, and ـتُمَا is أَنْتُمَا.",
-      "arabicExample": "نَصَرْتَ · نَصَرْتُمَا"
+      "arabicExample": "فَعَلْتَ · فَعَلْتُمَا"
     },
     {
       "id": "pronoun-madi-anta-antum",
       "english": "The verb ends just like the pronoun does. The ending ـتَ is أَنْتَ, and ـتُمْ is أَنْتُمْ.",
-      "arabicExample": "نَصَرْتَ · نَصَرْتُم"
+      "arabicExample": "فَعَلْتَ · فَعَلْتُم"
     },
     {
       "id": "pronoun-madi-anta-anti",
       "english": "Only the ḥaraka on the ت tells them apart. With a fatḥa it's أَنْتَ, and with a kasra it's أَنْتِ.",
-      "arabicExample": "نَصَرْتَ · نَصَرْتِ"
+      "arabicExample": "فَعَلْتَ · فَعَلْتِ"
     },
     {
       "id": "pronoun-madi-anta-antunna",
       "english": "The verb ends just like the pronoun does. The ending ـتَ is أَنْتَ, and ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "نَصَرْتَ · نَصَرْتُنَّ"
+      "arabicExample": "فَعَلْتَ · فَعَلْتُنَّ"
     },
     {
       "id": "pronoun-madi-anta-ana",
       "english": "Only the ḥaraka on the ت tells them apart. With a fatḥa it's أَنْتَ, and with a ḍamma it's أَنَا.",
-      "arabicExample": "نَصَرْتَ · نَصَرْتُ"
+      "arabicExample": "فَعَلْتَ · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-anta-nahnu",
       "english": "The ending ـتَ is أَنْتَ, and ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرْتَ · نَصَرْنَا"
+      "arabicExample": "فَعَلْتَ · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-antuma-antum",
       "english": "The verb does what the pronoun does. Just like أَنْتُمَا is أَنْتُمْ with an alif, ـتُمَا is ـتُمْ with an alif.",
-      "arabicExample": "نَصَرْتُمَا · نَصَرْتُم"
+      "arabicExample": "فَعَلْتُمَا · فَعَلْتُم"
     },
     {
       "id": "pronoun-madi-antuma-anti",
       "english": "The verb ends just like the pronoun does. The ending ـتُمَا is أَنْتُمَا, and ـتِ is أَنْتِ.",
-      "arabicExample": "نَصَرْتُمَا · نَصَرْتِ"
+      "arabicExample": "فَعَلْتُمَا · فَعَلْتِ"
     },
     {
       "id": "pronoun-madi-antuma-antunna",
       "english": "The verb ends just like the pronoun does. The ending ـتُمَا is أَنْتُمَا, and ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "نَصَرْتُمَا · نَصَرْتُنَّ"
+      "arabicExample": "فَعَلْتُمَا · فَعَلْتُنَّ"
     },
     {
       "id": "pronoun-madi-antuma-ana",
       "english": "The ending ـتُمَا is أَنْتُمَا, and ـتُ is أَنَا.",
-      "arabicExample": "نَصَرْتُمَا · نَصَرْتُ"
+      "arabicExample": "فَعَلْتُمَا · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-antuma-nahnu",
       "english": "The ending ـتُمَا is أَنْتُمَا, and ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرْتُمَا · نَصَرْنَا"
+      "arabicExample": "فَعَلْتُمَا · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-antum-anti",
       "english": "The verb ends just like the pronoun does. The ending ـتُمْ is أَنْتُمْ, and ـتِ is أَنْتِ.",
-      "arabicExample": "نَصَرْتُم · نَصَرْتِ"
+      "arabicExample": "فَعَلْتُم · فَعَلْتِ"
     },
     {
       "id": "pronoun-madi-antum-antunna",
       "english": "The verb ends just like the pronoun does. The ending ـتُمْ is أَنْتُمْ, and ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "نَصَرْتُم · نَصَرْتُنَّ"
+      "arabicExample": "فَعَلْتُم · فَعَلْتُنَّ"
     },
     {
       "id": "pronoun-madi-antum-ana",
       "english": "The ending ـتُمْ is أَنْتُمْ, and ـتُ is أَنَا.",
-      "arabicExample": "نَصَرْتُم · نَصَرْتُ"
+      "arabicExample": "فَعَلْتُم · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-antum-nahnu",
       "english": "The ending ـتُمْ is أَنْتُمْ, and ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرْتُم · نَصَرْنَا"
+      "arabicExample": "فَعَلْتُم · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-anti-antunna",
       "english": "The verb ends just like the pronoun does. The ending ـتِ is أَنْتِ, and ـتُنَّ is أَنْتُنَّ.",
-      "arabicExample": "نَصَرْتِ · نَصَرْتُنَّ"
+      "arabicExample": "فَعَلْتِ · فَعَلْتُنَّ"
     },
     {
       "id": "pronoun-madi-anti-ana",
       "english": "Only the ḥaraka on the ت tells them apart. With a kasra it's أَنْتِ, and with a ḍamma it's أَنَا.",
-      "arabicExample": "نَصَرْتِ · نَصَرْتُ"
+      "arabicExample": "فَعَلْتِ · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-anti-nahnu",
       "english": "The ending ـتِ is أَنْتِ, and ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرْتِ · نَصَرْنَا"
+      "arabicExample": "فَعَلْتِ · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-antunna-ana",
       "english": "The ending ـتُنَّ is أَنْتُنَّ, and ـتُ is أَنَا.",
-      "arabicExample": "نَصَرْتُنَّ · نَصَرْتُ"
+      "arabicExample": "فَعَلْتُنَّ · فَعَلْتُ"
     },
     {
       "id": "pronoun-madi-antunna-nahnu",
       "english": "The ending ـتُنَّ is أَنْتُنَّ, and ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرْتُنَّ · نَصَرْنَا"
+      "arabicExample": "فَعَلْتُنَّ · فَعَلْنَا"
     },
     {
       "id": "pronoun-madi-ana-nahnu",
       "english": "The ending ـتُ is أَنَا, and ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرْتُ · نَصَرْنَا"
+      "arabicExample": "فَعَلْتُ · فَعَلْنَا"
     },
     {
       "id": "pronoun-mudari-huwa-huma",
       "english": "Both start with يـ, so look at what's added at the end. With ـَانِ, or ـَا when the nūn drops, it's هُمَا, and with nothing it's هُوَ.",
-      "arabicExample": "يَنْصُرُ · يَنْصُرَانِ"
+      "arabicExample": "يَفْعُلُ · يَفْعُلَانِ"
     },
     {
       "id": "pronoun-mudari-huwa-huma-naqis",
@@ -1173,7 +1173,7 @@
     {
       "id": "pronoun-mudari-huwa-hum",
       "english": "Both start with يـ, so look at what's added at the end. With ـونَ, or ـوا when the nūn drops, it's هُمْ, and with nothing it's هُوَ.",
-      "arabicExample": "يَنْصُرُ · يَنْصُرُونَ"
+      "arabicExample": "يَفْعُلُ · يَفْعُلُونَ"
     },
     {
       "id": "pronoun-mudari-huwa-hum-naqis-waw",
@@ -1188,17 +1188,17 @@
     {
       "id": "pronoun-mudari-huwa-hiya-anta",
       "english": "Neither has an ending, so go by the prefix: يـ is هُوَ, and تـ is هِيَ or أَنْتَ.",
-      "arabicExample": "يَنْصُرُ · تَنْصُرُ"
+      "arabicExample": "يَفْعُلُ · تَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-huwa-huma-f-antuma",
       "english": "The prefix يـ with no ending is هُوَ, and تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "يَنْصُرُ · تَنْصُرَانِ"
+      "arabicExample": "يَفْعُلُ · تَفْعُلَانِ"
     },
     {
       "id": "pronoun-mudari-huwa-hunna",
       "english": "Both start with يـ, so look at what's added at the end. With ـنَ it's هُنَّ, and with nothing it's هُوَ.",
-      "arabicExample": "يَنْصُرُ · يَنْصُرْنَ"
+      "arabicExample": "يَفْعُلُ · يَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-huwa-hunna-mudaaf",
@@ -1223,7 +1223,7 @@
     {
       "id": "pronoun-mudari-huwa-antum",
       "english": "The prefix يـ with no ending is هُوَ, and تـ with ـونَ or ـوا is أَنْتُمْ.",
-      "arabicExample": "يَنْصُرُ · تَنْصُرُونَ"
+      "arabicExample": "يَفْعُلُ · تَفْعُلُونَ"
     },
     {
       "id": "pronoun-mudari-huwa-antum-naqis-waw",
@@ -1238,7 +1238,7 @@
     {
       "id": "pronoun-mudari-huwa-anti",
       "english": "The prefix يـ with no ending is هُوَ, and تـ with ـينَ or ـي is أَنْتِ.",
-      "arabicExample": "يَنْصُرُ · تَنْصُرِينَ"
+      "arabicExample": "يَفْعُلُ · تَفْعُلِينَ"
     },
     {
       "id": "pronoun-mudari-huwa-anti-naqis-waw",
@@ -1253,7 +1253,7 @@
     {
       "id": "pronoun-mudari-huwa-antunna",
       "english": "The prefix يـ with no ending is هُوَ, and تـ with ـنَ is أَنْتُنَّ.",
-      "arabicExample": "يَنْصُرُ · تَنْصُرْنَ"
+      "arabicExample": "يَفْعُلُ · تَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-huwa-antunna-mudaaf",
@@ -1273,7 +1273,7 @@
     {
       "id": "pronoun-mudari-huwa-ana",
       "english": "Neither has an ending, so go by the prefix: يـ is هُوَ, and أ is أَنَا.",
-      "arabicExample": "يَنْصُرُ · أَنْصُرُ"
+      "arabicExample": "يَفْعُلُ · أَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-huwa-ana-hamza",
@@ -1283,12 +1283,12 @@
     {
       "id": "pronoun-mudari-huwa-nahnu",
       "english": "Neither has an ending, so go by the prefix: يـ is هُوَ, and نـ is نَحْنُ.",
-      "arabicExample": "يَنْصُرُ · نَنْصُرُ"
+      "arabicExample": "يَفْعُلُ · نَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-huma-hum",
       "english": "Both start with يـ, so look at the end. With ـَانِ it's هُمَا, and with ـونَ it's هُمْ. When the nūn drops, that leaves ـَا and ـوا.",
-      "arabicExample": "يَنْصُرَانِ · يَنْصُرُونَ"
+      "arabicExample": "يَفْعُلَانِ · يَفْعُلُونَ"
     },
     {
       "id": "pronoun-mudari-huma-hum-naqis-waw",
@@ -1303,17 +1303,17 @@
     {
       "id": "pronoun-mudari-huma-hiya-anta",
       "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with no ending is هِيَ or أَنْتَ.",
-      "arabicExample": "يَنْصُرَانِ · تَنْصُرُ"
+      "arabicExample": "يَفْعُلَانِ · تَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-huma-huma-f-antuma",
       "english": "Both have the same ending, so go by the prefix: يـ is هُمَا, and تـ is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "يَنْصُرَانِ · تَنْصُرَانِ"
+      "arabicExample": "يَفْعُلَانِ · تَفْعُلَانِ"
     },
     {
       "id": "pronoun-mudari-huma-hunna",
       "english": "Both start with يـ, so look at the end. With ـَانِ, or ـَا when the nūn drops, it's هُمَا. With ـنَ it's هُنَّ, and that ن never drops, because هُنَّ is mabnī.",
-      "arabicExample": "يَنْصُرَانِ · يَنْصُرْنَ"
+      "arabicExample": "يَفْعُلَانِ · يَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-huma-hunna-mudaaf",
@@ -1333,7 +1333,7 @@
     {
       "id": "pronoun-mudari-huma-antum",
       "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـونَ or ـوا is أَنْتُمْ.",
-      "arabicExample": "يَنْصُرَانِ · تَنْصُرُونَ"
+      "arabicExample": "يَفْعُلَانِ · تَفْعُلُونَ"
     },
     {
       "id": "pronoun-mudari-huma-antum-naqis-waw",
@@ -1348,7 +1348,7 @@
     {
       "id": "pronoun-mudari-huma-anti",
       "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـينَ or ـي is أَنْتِ.",
-      "arabicExample": "يَنْصُرَانِ · تَنْصُرِينَ"
+      "arabicExample": "يَفْعُلَانِ · تَفْعُلِينَ"
     },
     {
       "id": "pronoun-mudari-huma-anti-naqis-waw",
@@ -1363,7 +1363,7 @@
     {
       "id": "pronoun-mudari-huma-antunna",
       "english": "The prefix يـ with ـَانِ or ـَا is هُمَا, and تـ with ـنَ is أَنْتُنَّ.",
-      "arabicExample": "يَنْصُرَانِ · تَنْصُرْنَ"
+      "arabicExample": "يَفْعُلَانِ · تَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-huma-antunna-mudaaf",
@@ -1378,7 +1378,7 @@
     {
       "id": "pronoun-mudari-huma-ana",
       "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix يـ with ـَانِ or ـَا is هُمَا.",
-      "arabicExample": "يَنْصُرَانِ · أَنْصُرُ"
+      "arabicExample": "يَفْعُلَانِ · أَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-huma-ana-hamza",
@@ -1388,12 +1388,12 @@
     {
       "id": "pronoun-mudari-huma-nahnu",
       "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix يـ with ـَانِ or ـَا is هُمَا.",
-      "arabicExample": "يَنْصُرَانِ · نَنْصُرُ"
+      "arabicExample": "يَفْعُلَانِ · نَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-hum-hiya-anta",
       "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with no ending is هِيَ or أَنْتَ.",
-      "arabicExample": "يَنْصُرُونَ · تَنْصُرُ"
+      "arabicExample": "يَفْعُلُونَ · تَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-hum-hiya-anta-naqis-waw",
@@ -1408,7 +1408,7 @@
     {
       "id": "pronoun-mudari-hum-huma-f-antuma",
       "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "يَنْصُرُونَ · تَنْصُرَانِ"
+      "arabicExample": "يَفْعُلُونَ · تَفْعُلَانِ"
     },
     {
       "id": "pronoun-mudari-hum-huma-f-antuma-naqis-waw",
@@ -1423,7 +1423,7 @@
     {
       "id": "pronoun-mudari-hum-hunna",
       "english": "Both start with يـ, so look at the end. With ـونَ, or ـوا when the nūn drops, it's هُمْ. With ـنَ it's هُنَّ, and that ن never drops, because هُنَّ is mabnī.",
-      "arabicExample": "يَنْصُرُونَ · يَنْصُرْنَ"
+      "arabicExample": "يَفْعُلُونَ · يَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-hum-hunna-mudaaf",
@@ -1448,12 +1448,12 @@
     {
       "id": "pronoun-mudari-hum-antum",
       "english": "Both have the same ending, so go by the prefix: يـ is هُمْ, and تـ is أَنْتُمْ.",
-      "arabicExample": "يَنْصُرُونَ · تَنْصُرُونَ"
+      "arabicExample": "يَفْعُلُونَ · تَفْعُلُونَ"
     },
     {
       "id": "pronoun-mudari-hum-anti",
       "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـينَ or ـي is أَنْتِ.",
-      "arabicExample": "يَنْصُرُونَ · تَنْصُرِينَ"
+      "arabicExample": "يَفْعُلُونَ · تَفْعُلِينَ"
     },
     {
       "id": "pronoun-mudari-hum-anti-naqis",
@@ -1463,7 +1463,7 @@
     {
       "id": "pronoun-mudari-hum-antunna",
       "english": "The prefix يـ with ـونَ or ـوا is هُمْ, and تـ with ـنَ is أَنْتُنَّ.",
-      "arabicExample": "يَنْصُرُونَ · تَنْصُرْنَ"
+      "arabicExample": "يَفْعُلُونَ · تَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-hum-antunna-mudaaf",
@@ -1488,7 +1488,7 @@
     {
       "id": "pronoun-mudari-hum-ana",
       "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix يـ with ـونَ or ـوا is هُمْ.",
-      "arabicExample": "يَنْصُرُونَ · أَنْصُرُ"
+      "arabicExample": "يَفْعُلُونَ · أَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-hum-ana-hamza",
@@ -1508,7 +1508,7 @@
     {
       "id": "pronoun-mudari-hum-nahnu",
       "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix يـ with ـونَ or ـوا is هُمْ.",
-      "arabicExample": "يَنْصُرُونَ · نَنْصُرُ"
+      "arabicExample": "يَفْعُلُونَ · نَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-hum-nahnu-naqis-waw",
@@ -1523,7 +1523,7 @@
     {
       "id": "pronoun-mudari-hiya-anta-huma-f-antuma",
       "english": "Both start with تـ, so look at what's added at the end. With ـَانِ, or ـَا when the nūn drops, it's هُمَا (f) or أَنْتُمَا, and with nothing it's هِيَ or أَنْتَ.",
-      "arabicExample": "تَنْصُرُ · تَنْصُرَانِ"
+      "arabicExample": "تَفْعُلُ · تَفْعُلَانِ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-huma-f-antuma-naqis",
@@ -1533,7 +1533,7 @@
     {
       "id": "pronoun-mudari-hiya-anta-hunna",
       "english": "The prefix تـ with no ending is هِيَ or أَنْتَ, and يـ with ـنَ is هُنَّ.",
-      "arabicExample": "تَنْصُرُ · يَنْصُرْنَ"
+      "arabicExample": "تَفْعُلُ · يَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-hunna-mudaaf",
@@ -1553,7 +1553,7 @@
     {
       "id": "pronoun-mudari-hiya-anta-antum",
       "english": "Both start with تـ, so look at what's added at the end. With ـونَ, or ـوا when the nūn drops, it's أَنْتُمْ, and with nothing it's هِيَ or أَنْتَ.",
-      "arabicExample": "تَنْصُرُ · تَنْصُرُونَ"
+      "arabicExample": "تَفْعُلُ · تَفْعُلُونَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-antum-naqis-waw",
@@ -1568,7 +1568,7 @@
     {
       "id": "pronoun-mudari-hiya-anta-anti",
       "english": "Both start with تـ, so look at what's added at the end. With ـينَ, or ـي when the nūn drops, it's أَنْتِ, and with nothing it's هِيَ or أَنْتَ.",
-      "arabicExample": "تَنْصُرُ · تَنْصُرِينَ"
+      "arabicExample": "تَفْعُلُ · تَفْعُلِينَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-anti-naqis-waw",
@@ -1583,7 +1583,7 @@
     {
       "id": "pronoun-mudari-hiya-anta-antunna",
       "english": "Both start with تـ, so look at what's added at the end. With ـنَ it's أَنْتُنَّ, and with nothing it's هِيَ or أَنْتَ.",
-      "arabicExample": "تَنْصُرُ · تَنْصُرْنَ"
+      "arabicExample": "تَفْعُلُ · تَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-antunna-mudaaf",
@@ -1608,7 +1608,7 @@
     {
       "id": "pronoun-mudari-hiya-anta-ana",
       "english": "Neither has an ending, so go by the prefix: تـ is هِيَ or أَنْتَ, and أ is أَنَا.",
-      "arabicExample": "تَنْصُرُ · أَنْصُرُ"
+      "arabicExample": "تَفْعُلُ · أَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-hiya-anta-ana-hamza",
@@ -1618,12 +1618,12 @@
     {
       "id": "pronoun-mudari-hiya-anta-nahnu",
       "english": "Neither has an ending, so go by the prefix: تـ is هِيَ or أَنْتَ, and نـ is نَحْنُ.",
-      "arabicExample": "تَنْصُرُ · نَنْصُرُ"
+      "arabicExample": "تَفْعُلُ · نَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-hunna",
       "english": "The prefix تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا, and يـ with ـنَ is هُنَّ.",
-      "arabicExample": "تَنْصُرَانِ · يَنْصُرْنَ"
+      "arabicExample": "تَفْعُلَانِ · يَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-hunna-mudaaf",
@@ -1638,7 +1638,7 @@
     {
       "id": "pronoun-mudari-huma-f-antuma-antum",
       "english": "Both start with تـ, so look at the end. With ـَانِ it's هُمَا (f) or أَنْتُمَا, and with ـونَ it's أَنْتُمْ. When the nūn drops, that leaves ـَا and ـوا.",
-      "arabicExample": "تَنْصُرَانِ · تَنْصُرُونَ"
+      "arabicExample": "تَفْعُلَانِ · تَفْعُلُونَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-antum-naqis-waw",
@@ -1653,7 +1653,7 @@
     {
       "id": "pronoun-mudari-huma-f-antuma-anti",
       "english": "Both start with تـ, so look at the end. With ـَانِ it's هُمَا (f) or أَنْتُمَا, and with ـينَ it's أَنْتِ. When the nūn drops, that leaves ـَا and ـي.",
-      "arabicExample": "تَنْصُرَانِ · تَنْصُرِينَ"
+      "arabicExample": "تَفْعُلَانِ · تَفْعُلِينَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-anti-naqis-waw",
@@ -1668,7 +1668,7 @@
     {
       "id": "pronoun-mudari-huma-f-antuma-antunna",
       "english": "Both start with تـ, so look at the end. With ـَانِ, or ـَا when the nūn drops, it's هُمَا (f) or أَنْتُمَا. With ـنَ it's أَنْتُنَّ, and that ن never drops, because أَنْتُنَّ is mabnī.",
-      "arabicExample": "تَنْصُرَانِ · تَنْصُرْنَ"
+      "arabicExample": "تَفْعُلَانِ · تَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-antunna-mudaaf",
@@ -1688,7 +1688,7 @@
     {
       "id": "pronoun-mudari-huma-f-antuma-ana",
       "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "تَنْصُرَانِ · أَنْصُرُ"
+      "arabicExample": "تَفْعُلَانِ · أَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-huma-f-antuma-ana-hamza",
@@ -1698,12 +1698,12 @@
     {
       "id": "pronoun-mudari-huma-f-antuma-nahnu",
       "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix تـ with ـَانِ or ـَا is هُمَا (f) or أَنْتُمَا.",
-      "arabicExample": "تَنْصُرَانِ · نَنْصُرُ"
+      "arabicExample": "تَفْعُلَانِ · نَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-hunna-antum",
       "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـونَ or ـوا is أَنْتُمْ.",
-      "arabicExample": "يَنْصُرْنَ · تَنْصُرُونَ"
+      "arabicExample": "يَفْعُلْنَ · تَفْعُلُونَ"
     },
     {
       "id": "pronoun-mudari-hunna-antum-mudaaf",
@@ -1728,7 +1728,7 @@
     {
       "id": "pronoun-mudari-hunna-anti",
       "english": "The prefix يـ with ـنَ is هُنَّ, and تـ with ـينَ or ـي is أَنْتِ.",
-      "arabicExample": "يَنْصُرْنَ · تَنْصُرِينَ"
+      "arabicExample": "يَفْعُلْنَ · تَفْعُلِينَ"
     },
     {
       "id": "pronoun-mudari-hunna-anti-mudaaf",
@@ -1753,12 +1753,12 @@
     {
       "id": "pronoun-mudari-hunna-antunna",
       "english": "Both have the same ending, so go by the prefix: يـ is هُنَّ, and تـ is أَنْتُنَّ.",
-      "arabicExample": "يَنْصُرْنَ · تَنْصُرْنَ"
+      "arabicExample": "يَفْعُلْنَ · تَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-hunna-ana",
       "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix يـ with ـنَ is هُنَّ.",
-      "arabicExample": "يَنْصُرْنَ · أَنْصُرُ"
+      "arabicExample": "يَفْعُلْنَ · أَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-hunna-ana-hamza",
@@ -1783,7 +1783,7 @@
     {
       "id": "pronoun-mudari-hunna-nahnu",
       "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix يـ with ـنَ is هُنَّ.",
-      "arabicExample": "يَنْصُرْنَ · نَنْصُرُ"
+      "arabicExample": "يَفْعُلْنَ · نَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-hunna-nahnu-mudaaf",
@@ -1803,7 +1803,7 @@
     {
       "id": "pronoun-mudari-antum-anti",
       "english": "Both start with تـ, so look at the end. With ـونَ it's أَنْتُمْ, and with ـينَ it's أَنْتِ. When the nūn drops, that leaves ـوا and ـي.",
-      "arabicExample": "تَنْصُرُونَ · تَنْصُرِينَ"
+      "arabicExample": "تَفْعُلُونَ · تَفْعُلِينَ"
     },
     {
       "id": "pronoun-mudari-antum-anti-naqis",
@@ -1813,7 +1813,7 @@
     {
       "id": "pronoun-mudari-antum-antunna",
       "english": "Both start with تـ, so look at the end. With ـونَ, or ـوا when the nūn drops, it's أَنْتُمْ. With ـنَ it's أَنْتُنَّ, and that ن never drops, because أَنْتُنَّ is mabnī.",
-      "arabicExample": "تَنْصُرُونَ · تَنْصُرْنَ"
+      "arabicExample": "تَفْعُلُونَ · تَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-antum-antunna-mudaaf",
@@ -1838,7 +1838,7 @@
     {
       "id": "pronoun-mudari-antum-ana",
       "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـونَ or ـوا is أَنْتُمْ.",
-      "arabicExample": "تَنْصُرُونَ · أَنْصُرُ"
+      "arabicExample": "تَفْعُلُونَ · أَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-antum-ana-hamza",
@@ -1858,7 +1858,7 @@
     {
       "id": "pronoun-mudari-antum-nahnu",
       "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix تـ with ـونَ or ـوا is أَنْتُمْ.",
-      "arabicExample": "تَنْصُرُونَ · نَنْصُرُ"
+      "arabicExample": "تَفْعُلُونَ · نَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-antum-nahnu-naqis-waw",
@@ -1873,7 +1873,7 @@
     {
       "id": "pronoun-mudari-anti-antunna",
       "english": "Both start with تـ, so look at the end. With ـينَ, or ـي when the nūn drops, it's أَنْتِ. With ـنَ it's أَنْتُنَّ, and that ن never drops, because أَنْتُنَّ is mabnī.",
-      "arabicExample": "تَنْصُرِينَ · تَنْصُرْنَ"
+      "arabicExample": "تَفْعُلِينَ · تَفْعُلْنَ"
     },
     {
       "id": "pronoun-mudari-anti-antunna-mudaaf",
@@ -1898,7 +1898,7 @@
     {
       "id": "pronoun-mudari-anti-ana",
       "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـينَ or ـي is أَنْتِ.",
-      "arabicExample": "تَنْصُرِينَ · أَنْصُرُ"
+      "arabicExample": "تَفْعُلِينَ · أَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-anti-ana-hamza",
@@ -1918,7 +1918,7 @@
     {
       "id": "pronoun-mudari-anti-nahnu",
       "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix تـ with ـينَ or ـي is أَنْتِ.",
-      "arabicExample": "تَنْصُرِينَ · نَنْصُرُ"
+      "arabicExample": "تَفْعُلِينَ · نَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-anti-nahnu-naqis-waw",
@@ -1933,7 +1933,7 @@
     {
       "id": "pronoun-mudari-antunna-ana",
       "english": "The prefix أ is always أَنَا, and it never takes an ending. The prefix تـ with ـنَ is أَنْتُنَّ.",
-      "arabicExample": "تَنْصُرْنَ · أَنْصُرُ"
+      "arabicExample": "تَفْعُلْنَ · أَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-antunna-ana-hamza",
@@ -1958,7 +1958,7 @@
     {
       "id": "pronoun-mudari-antunna-nahnu",
       "english": "The prefix نـ is always نَحْنُ, and it never takes an ending. The prefix تـ with ـنَ is أَنْتُنَّ.",
-      "arabicExample": "تَنْصُرْنَ · نَنْصُرُ"
+      "arabicExample": "تَفْعُلْنَ · نَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-antunna-nahnu-mudaaf",
@@ -1978,7 +1978,7 @@
     {
       "id": "pronoun-mudari-ana-nahnu",
       "english": "Neither has an ending, so go by the prefix: أ is أَنَا, and نـ is نَحْنُ.",
-      "arabicExample": "أَنْصُرُ · نَنْصُرُ"
+      "arabicExample": "أَفْعُلُ · نَفْعُلُ"
     },
     {
       "id": "pronoun-mudari-ana-nahnu-hamza",
@@ -1988,7 +1988,7 @@
     {
       "id": "pronoun-amr-anta-antuma",
       "english": "The ending ـَا is أَنْتُمَا, and no ending is أَنْتَ.",
-      "arabicExample": "اُنْصُرْ · اُنْصُرَا"
+      "arabicExample": "اُفْعُلْ · اُفْعُلَا"
     },
     {
       "id": "pronoun-amr-anta-antuma-ajwaf",
@@ -2003,7 +2003,7 @@
     {
       "id": "pronoun-amr-anta-antum",
       "english": "The ending ـوا is أَنْتُمْ, and no ending is أَنْتَ.",
-      "arabicExample": "اُنْصُرْ · اُنْصُرُوا"
+      "arabicExample": "اُفْعُلْ · اُفْعُلُوا"
     },
     {
       "id": "pronoun-amr-anta-antum-ajwaf",
@@ -2018,7 +2018,7 @@
     {
       "id": "pronoun-amr-anta-anti",
       "english": "An added ـي is أَنْتِ, and no ending is أَنْتَ.",
-      "arabicExample": "اُنْصُرْ · اُنْصُرِي"
+      "arabicExample": "اُفْعُلْ · اُفْعُلِي"
     },
     {
       "id": "pronoun-amr-anta-anti-ajwaf",
@@ -2033,7 +2033,7 @@
     {
       "id": "pronoun-amr-anta-antunna",
       "english": "An added ـنَ is أَنْتُنَّ, and no ending is أَنْتَ.",
-      "arabicExample": "اُنْصُرْ · اُنْصُرْنَ"
+      "arabicExample": "اُفْعُلْ · اُفْعُلْنَ"
     },
     {
       "id": "pronoun-amr-anta-antunna-mudaaf",
@@ -2053,7 +2053,7 @@
     {
       "id": "pronoun-amr-antuma-antum",
       "english": "The ending ـَا is أَنْتُمَا, and ـوا is أَنْتُمْ.",
-      "arabicExample": "اُنْصُرَا · اُنْصُرُوا"
+      "arabicExample": "اُفْعُلَا · اُفْعُلُوا"
     },
     {
       "id": "pronoun-amr-antuma-antum-naqis-waw",
@@ -2068,7 +2068,7 @@
     {
       "id": "pronoun-amr-antuma-anti",
       "english": "The ending ـَا is أَنْتُمَا, and ـي is أَنْتِ.",
-      "arabicExample": "اُنْصُرَا · اُنْصُرِي"
+      "arabicExample": "اُفْعُلَا · اُفْعُلِي"
     },
     {
       "id": "pronoun-amr-antuma-anti-naqis-waw",
@@ -2083,7 +2083,7 @@
     {
       "id": "pronoun-amr-antuma-antunna",
       "english": "The ending ـَا is أَنْتُمَا, and ـنَ is أَنْتُنَّ.",
-      "arabicExample": "اُنْصُرَا · اُنْصُرْنَ"
+      "arabicExample": "اُفْعُلَا · اُفْعُلْنَ"
     },
     {
       "id": "pronoun-amr-antuma-antunna-mudaaf",
@@ -2103,7 +2103,7 @@
     {
       "id": "pronoun-amr-antum-anti",
       "english": "The ending ـوا is أَنْتُمْ, and ـي is أَنْتِ.",
-      "arabicExample": "اُنْصُرُوا · اُنْصُرِي"
+      "arabicExample": "اُفْعُلُوا · اُفْعُلِي"
     },
     {
       "id": "pronoun-amr-antum-anti-naqis",
@@ -2113,7 +2113,7 @@
     {
       "id": "pronoun-amr-antum-antunna",
       "english": "The ending ـوا is أَنْتُمْ, and ـنَ is أَنْتُنَّ.",
-      "arabicExample": "اُنْصُرُوا · اُنْصُرْنَ"
+      "arabicExample": "اُفْعُلُوا · اُفْعُلْنَ"
     },
     {
       "id": "pronoun-amr-antum-antunna-mudaaf",
@@ -2138,7 +2138,7 @@
     {
       "id": "pronoun-amr-anti-antunna",
       "english": "The ending ـي is أَنْتِ, and ـنَ is أَنْتُنَّ.",
-      "arabicExample": "اُنْصُرِي · اُنْصُرْنَ"
+      "arabicExample": "اُفْعُلِي · اُفْعُلْنَ"
     },
     {
       "id": "pronoun-amr-anti-antunna-mudaaf",
@@ -2163,47 +2163,47 @@
     {
       "id": "derived-form-i-participle",
       "english": "Every other form's ism fāʿil and ism mafʿūl start with مُـ, so if you don't see that, it's Form I.",
-      "arabicExample": "نَاصِر · مَنْصُور"
+      "arabicExample": "فَاعِل · مَفْعُول"
     },
     {
       "id": "derived-form-ii-participle",
       "english": "It starts with مُـ and has a shadda on the ع kalima, so it's Form II. There's no extra ت in front, or it would be Form V.",
-      "arabicExample": "مُقَطِّع · مُقَطَّع"
+      "arabicExample": "مُفَعِّل · مُفَعَّل"
     },
     {
       "id": "derived-form-iii-participle",
       "english": "It starts with مُـ and has an extra alif after the ف kalima, so it's Form III. There's no extra ت in front, or it would be Form VI.",
-      "arabicExample": "مُقَاطِع · مُقَاطَع"
+      "arabicExample": "مُفَاعِل · مُفَاعَل"
     },
     {
       "id": "derived-form-iv-participle",
       "english": "After the مُـ you only see the root, with a sukūn on the ف kalima. Form IV's own hamza is dropped, just like in the muḍāriʿ.",
-      "arabicExample": "مُقْطِع · يُقْطِعُ"
+      "arabicExample": "مُفْعِل · يُفْعِلُ"
     },
     {
       "id": "derived-form-v-participle",
       "english": "It starts with مُتَـ and has a shadda on the ع kalima, so it's Form V. It's just Form II with an extra ت.",
-      "arabicExample": "مُتَقَطِّع · مُقَطِّع"
+      "arabicExample": "مُتَفَعِّل · مُفَعِّل"
     },
     {
       "id": "derived-form-vi-participle",
       "english": "It starts with مُتَـ and has an extra alif after the ف kalima, so it's Form VI. It's just Form III with an extra ت.",
-      "arabicExample": "مُتَقَاطِع · مُقَاطِع"
+      "arabicExample": "مُتَفَاعِل · مُفَاعِل"
     },
     {
       "id": "derived-form-vii-participle",
       "english": "An extra ن between مُـ and the root means Form VII.",
-      "arabicExample": "مُنْقَطِع"
+      "arabicExample": "مُنْفَعِل"
     },
     {
       "id": "derived-form-viii-participle",
       "english": "An extra ت right after the ف kalima means Form VIII.",
-      "arabicExample": "مُقْتَطِع · مُقْتَطَع"
+      "arabicExample": "مُفْتَعِل · مُفْتَعَل"
     },
     {
       "id": "derived-form-x-participle",
       "english": "An extra س and ت between مُـ and the root means Form X.",
-      "arabicExample": "مُسْتَقْطِع · مُسْتَقْطَع"
+      "arabicExample": "مُسْتَفْعِل · مُسْتَفْعَل"
     },
     {
       "id": "derived-form-i-masdar",
@@ -2213,52 +2213,52 @@
     {
       "id": "derived-form-ii-masdar",
       "english": "Form II's maṣdar starts with تَـ and has a yāʾ near the end.",
-      "arabicExample": "تَقْطِيع · تَسْمِيَة"
+      "arabicExample": "تَفْعِيل · تَسْمِيَة"
     },
     {
       "id": "derived-form-iii-masdar",
       "english": "Form III's maṣdar starts with مُـ and has the extra alif, and it always ends in a ة.",
-      "arabicExample": "مُقَاطَعَة"
+      "arabicExample": "مُفَاعَلَة"
     },
     {
       "id": "derived-form-iv-masdar",
       "english": "Form IV's maṣdar starts with its own hamza, but here with a kasra, and there's an alif near the end.",
-      "arabicExample": "إِقْطَاع · إِقَالَة"
+      "arabicExample": "إِفْعَال · إِقَالَة"
     },
     {
       "id": "derived-form-v-masdar",
       "english": "Form V's maṣdar starts with تَـ and has a shadda on the ع kalima.",
-      "arabicExample": "تَقَطُّع"
+      "arabicExample": "تَفَعُّل"
     },
     {
       "id": "derived-form-vi-masdar",
       "english": "Form VI's maṣdar starts with تَـ and has an extra alif after the ف kalima.",
-      "arabicExample": "تَقَاطُع"
+      "arabicExample": "تَفَاعُل"
     },
     {
       "id": "derived-form-vii-masdar",
       "english": "Form VII's maṣdar has an extra ن right before the ف kalima, with an alif in front.",
-      "arabicExample": "اِنْقِطَاع"
+      "arabicExample": "اِنْفِعَال"
     },
     {
       "id": "derived-form-viii-masdar",
       "english": "Form VIII's maṣdar starts with an alif, and it has an extra ت right after the ف kalima.",
-      "arabicExample": "اِقْتِطَاع"
+      "arabicExample": "اِفْتِعَال"
     },
     {
       "id": "derived-form-x-masdar",
       "english": "Form X's maṣdar has an extra س and ت right before the ف kalima, with an alif in front.",
-      "arabicExample": "اِسْتِقْطَاع"
+      "arabicExample": "اِسْتِفْعَال"
     },
     {
       "id": "derived-kind-form-i-participles",
       "english": "In Form I the ism fāʿil has an alif after the ف kalima, and the ism mafʿūl has an extra م in front.",
-      "arabicExample": "نَاصِر · مَنْصُور"
+      "arabicExample": "فَاعِل · مَفْعُول"
     },
     {
       "id": "derived-kind-kasra-or-fatha",
-      "english": "Look right before the last letter. A kasra is ism fāʿil, like in يُقَطِّعُ. A fatḥa is ism mafʿūl, like in يُقَطَّعُ.",
-      "arabicExample": "مُقَطِّع · مُقَطَّع"
+      "english": "Look right before the last letter. A kasra is ism fāʿil, like in يُفَعِّلُ. A fatḥa is ism mafʿūl, like in يُفَعَّلُ.",
+      "arabicExample": "مُفَعِّل · مُفَعَّل"
     },
     {
       "id": "derived-kind-hollow-ya-or-alif",
@@ -2267,28 +2267,28 @@
     },
     {
       "id": "derived-kind-form-i-masdar",
-      "english": "In Form I the ism fāʿil looks like نَاصِر and the ism mafʿūl looks like مَنْصُور. The maṣdar looks like neither.",
-      "arabicExample": "نَاصِر · مَنْصُور · نَصْر"
+      "english": "In Form I the ism fāʿil looks like فَاعِل and the ism mafʿūl looks like مَفْعُول. The maṣdar looks like neither.",
+      "arabicExample": "فَاعِل · مَفْعُول"
     },
     {
       "id": "derived-kind-form-iii-masdar",
       "english": "In Form III all three start with مُـ, but only the maṣdar ends in a ة.",
-      "arabicExample": "مُقَاطَعَة · مُقَاطِع"
+      "arabicExample": "مُفَاعَلَة · مُفَاعِل"
     },
     {
       "id": "derived-kind-participles-open-with-mu",
       "english": "If it starts with مُـ it's the ism fāʿil or the ism mafʿūl. From Form II up, only Form III has a maṣdar that starts with it.",
-      "arabicExample": "مُقَطِّع · تَقْطِيع"
+      "arabicExample": "مُفَعِّل · تَفْعِيل"
     },
     {
       "id": "derived-kind-zarf-or-fail",
       "english": "The ism ẓarf has an extra مَـ in front. The ism fāʿil has an alif after the ف kalima instead.",
-      "arabicExample": "مَكْتَب · كَاتِب"
+      "arabicExample": "مَفْعَل · فَاعِل"
     },
     {
       "id": "derived-kind-zarf-or-maful",
       "english": "Both have an extra مَـ in front. The ism mafʿūl also has a wāw before its last letter, and the ism ẓarf doesn't.",
-      "arabicExample": "مَكْتَب · مَكْتُوب"
+      "arabicExample": "مَفْعَل · مَفْعُول"
     },
     {
       "id": "derived-kind-naqis-zarf-or-maful",
@@ -2298,27 +2298,27 @@
     {
       "id": "derived-kind-zarf-or-masdar",
       "english": "The ism ẓarf is just the root with مَـ in front. The maṣdar of Form I has no set pattern, so you learn it with each verb.",
-      "arabicExample": "مَكْتَب · كِتَابَة"
+      "arabicExample": "مَفْعَل"
     },
     {
       "id": "derived-kind-ala",
       "english": "An extra مِـ in front means ism āla, the tool you do it with. No other noun adds one.",
-      "arabicExample": "مِفْتَاح · مَفْتُوح"
+      "arabicExample": "مِفْعَال · مَفْعُول"
     },
     {
       "id": "derived-kind-zarf-or-ala",
       "english": "The ism ẓarf starts with مَـ, and it's the place or the time. The ism āla starts with مِـ, and it's the tool.",
-      "arabicExample": "مَفْتَح · مِفْتَاح"
+      "arabicExample": "مَفْعَل · مِفْعَال"
     },
     {
       "id": "doer-amr-anta",
       "english": "An amr with no ending is أَنْتَ.",
-      "arabicExample": "اُنْصُرْ"
+      "arabicExample": "اُفْعُلْ"
     },
     {
       "id": "doer-amr-antuma",
       "english": "The ending ـَا is أَنْتُمَا, for two men or two women.",
-      "arabicExample": "اُنْصُرَا"
+      "arabicExample": "اُفْعُلَا"
     },
     {
       "id": "doer-amr-antuma-defective",
@@ -2328,17 +2328,17 @@
     {
       "id": "doer-amr-antum",
       "english": "The ending ـوا is أَنْتُمْ. You only write that alif, you don't say it.",
-      "arabicExample": "اُنْصُرُوا"
+      "arabicExample": "اُفْعُلُوا"
     },
     {
       "id": "doer-amr-anti",
       "english": "An added ـي at the end is أَنْتِ.",
-      "arabicExample": "اُنْصُرِي"
+      "arabicExample": "اُفْعُلِي"
     },
     {
       "id": "doer-amr-antunna",
       "english": "An added ـنَ is أَنْتُنَّ. It's the same nūn as in the muḍāriʿ, and it never drops.",
-      "arabicExample": "اُنْصُرْنَ · تَنْصُرْنَ"
+      "arabicExample": "اُفْعُلْنَ · تَفْعُلْنَ"
     },
     {
       "id": "doer-amr-antunna-defective",
@@ -2348,7 +2348,7 @@
     {
       "id": "doer-madi-huwa",
       "english": "A māḍī with no ending is هُوَ. Everyone else adds something to it.",
-      "arabicExample": "نَصَرَ · نَصَرُوا"
+      "arabicExample": "فَعَلَ · فَعَلُوا"
     },
     {
       "id": "doer-madi-huwa-defective",
@@ -2358,7 +2358,7 @@
     {
       "id": "doer-madi-huma",
       "english": "The ending ـَا is هُمَا. It's just هُوَ with an alif added for two.",
-      "arabicExample": "نَصَرَ · نَصَرَا"
+      "arabicExample": "فَعَلَ · فَعَلَا"
     },
     {
       "id": "doer-madi-huma-defective",
@@ -2368,62 +2368,62 @@
     {
       "id": "doer-madi-hum",
       "english": "The ending ـوا is هُمْ. You only write that alif, you don't say it.",
-      "arabicExample": "نَصَرُوا"
+      "arabicExample": "فَعَلُوا"
     },
     {
       "id": "doer-madi-hiya",
       "english": "A ت with a sukūn at the end is هِيَ. If the ت has a vowel, it's you or me instead.",
-      "arabicExample": "نَصَرَتْ · نَصَرْتَ"
+      "arabicExample": "فَعَلَتْ · فَعَلْتَ"
     },
     {
       "id": "doer-madi-huma-feminine",
       "english": "The ending ـَتَا is هُمَا (f). It's just هِيَ with an alif added for two.",
-      "arabicExample": "نَصَرَتْ · نَصَرَتَا"
+      "arabicExample": "فَعَلَتْ · فَعَلَتَا"
     },
     {
       "id": "doer-madi-hunna",
       "english": "An added ـنَ is هُنَّ. With an alif after it, ـنَا is نَحْنُ.",
-      "arabicExample": "نَصَرْنَ · نَصَرْنَا"
+      "arabicExample": "فَعَلْنَ · فَعَلْنَا"
     },
     {
       "id": "doer-madi-anta",
       "english": "The ending ـتَ is أَنْتَ. You can hear the same ending in the word أَنْتَ itself.",
-      "arabicExample": "نَصَرْتَ"
+      "arabicExample": "فَعَلْتَ"
     },
     {
       "id": "doer-madi-antuma",
       "english": "The ending ـتُمَا is أَنْتُمَا, for two men or two women. It's just the end of the word أَنْتُمَا.",
-      "arabicExample": "نَصَرْتُمَا"
+      "arabicExample": "فَعَلْتُمَا"
     },
     {
       "id": "doer-madi-antum",
       "english": "The ending ـتُم is أَنْتُمْ. It's just the end of the word أَنْتُمْ.",
-      "arabicExample": "نَصَرْتُم"
+      "arabicExample": "فَعَلْتُم"
     },
     {
       "id": "doer-madi-anti",
       "english": "The ending ـتِ is أَنْتِ. You can hear the same ending in the word أَنْتِ itself.",
-      "arabicExample": "نَصَرْتِ"
+      "arabicExample": "فَعَلْتِ"
     },
     {
       "id": "doer-madi-antunna",
       "english": "The ending ـتُنَّ is أَنْتُنَّ. It's just the end of the word أَنْتُنَّ.",
-      "arabicExample": "نَصَرْتُنَّ"
+      "arabicExample": "فَعَلْتُنَّ"
     },
     {
       "id": "doer-madi-ana",
       "english": "The ending ـتُ is أَنَا. The ḍamma is what makes it me and not you.",
-      "arabicExample": "نَصَرْتُ · نَصَرْتَ"
+      "arabicExample": "فَعَلْتُ · فَعَلْتَ"
     },
     {
       "id": "doer-madi-nahnu",
       "english": "The ending ـنَا is نَحْنُ. Without the alif, ـنَ is هُنَّ.",
-      "arabicExample": "نَصَرْنَا · نَصَرْنَ"
+      "arabicExample": "فَعَلْنَا · فَعَلْنَ"
     },
     {
       "id": "doer-mudari-huwa",
       "english": "The prefix يـ with no ending is هُوَ.",
-      "arabicExample": "يَنْصُرُ"
+      "arabicExample": "يَفْعُلُ"
     },
     {
       "id": "doer-mudari-huwa-defective",
@@ -2433,7 +2433,7 @@
     {
       "id": "doer-mudari-huma",
       "english": "The prefix يـ with ـَانِ is هُمَا. Once the nūn drops it's just ـَا.",
-      "arabicExample": "يَنْصُرَانِ · لَنْ يَنْصُرَا"
+      "arabicExample": "يَفْعُلَانِ · لَنْ يَفْعُلَا"
     },
     {
       "id": "doer-mudari-huma-defective",
@@ -2443,12 +2443,12 @@
     {
       "id": "doer-mudari-hum",
       "english": "The prefix يـ with ـونَ is هُمْ. Once the nūn drops it's ـوا.",
-      "arabicExample": "يَنْصُرُونَ · لَنْ يَنْصُرُوا"
+      "arabicExample": "يَفْعُلُونَ · لَنْ يَفْعُلُوا"
     },
     {
       "id": "doer-mudari-hiya-or-anta",
       "english": "The prefix تـ with no ending is هِيَ or أَنْتَ. They're always written the same in the muḍāriʿ.",
-      "arabicExample": "تَنْصُرُ"
+      "arabicExample": "تَفْعُلُ"
     },
     {
       "id": "doer-mudari-hiya-or-anta-defective",
@@ -2458,7 +2458,7 @@
     {
       "id": "doer-mudari-huma-feminine-or-antuma",
       "english": "The prefix تـ with ـَانِ is هُمَا (f) or أَنْتُمَا. Once the nūn drops it's just ـَا.",
-      "arabicExample": "تَنْصُرَانِ · لَنْ تَنْصُرَا"
+      "arabicExample": "تَفْعُلَانِ · لَنْ تَفْعُلَا"
     },
     {
       "id": "doer-mudari-huma-feminine-or-antuma-defective",
@@ -2468,7 +2468,7 @@
     {
       "id": "doer-mudari-hunna",
       "english": "The prefix يـ with an added ـنَ is هُنَّ. That nūn never drops, because هُنَّ is mabnī.",
-      "arabicExample": "يَنْصُرْنَ · لَنْ يَنْصُرْنَ"
+      "arabicExample": "يَفْعُلْنَ · لَنْ يَفْعُلْنَ"
     },
     {
       "id": "doer-mudari-hunna-defective",
@@ -2478,12 +2478,12 @@
     {
       "id": "doer-mudari-antum",
       "english": "The prefix تـ with ـونَ is أَنْتُمْ. Once the nūn drops it's ـوا.",
-      "arabicExample": "تَنْصُرُونَ · لَنْ تَنْصُرُوا"
+      "arabicExample": "تَفْعُلُونَ · لَنْ تَفْعُلُوا"
     },
     {
       "id": "doer-mudari-anti",
       "english": "The prefix تـ with ـينَ is أَنْتِ. Once the nūn drops it's just ـي.",
-      "arabicExample": "تَنْصُرِينَ · لَنْ تَنْصُرِي"
+      "arabicExample": "تَفْعُلِينَ · لَنْ تَفْعُلِي"
     },
     {
       "id": "doer-mudari-anti-defective-yai",
@@ -2493,7 +2493,7 @@
     {
       "id": "doer-mudari-antunna",
       "english": "The prefix تـ with an added ـنَ is أَنْتُنَّ. That nūn never drops, because أَنْتُنَّ is mabnī.",
-      "arabicExample": "تَنْصُرْنَ · لَنْ تَنْصُرْنَ"
+      "arabicExample": "تَفْعُلْنَ · لَنْ تَفْعُلْنَ"
     },
     {
       "id": "doer-mudari-antunna-defective",
@@ -2508,32 +2508,32 @@
     {
       "id": "doer-mudari-ana",
       "english": "The prefix أ is always أَنَا.",
-      "arabicExample": "أَنْصُرُ"
+      "arabicExample": "أَفْعُلُ"
     },
     {
       "id": "doer-mudari-ana-hamzated",
       "english": "The prefix أ is always أَنَا. If the root starts with a hamza too, the two can join into آ, because two hamzas in a row are hard to say.",
-      "arabicExample": "آخُذُ · أَنْصُرُ"
+      "arabicExample": "آخُذُ · أَفْعُلُ"
     },
     {
       "id": "doer-mudari-nahnu",
       "english": "The prefix نـ is always نَحْنُ.",
-      "arabicExample": "نَنْصُرُ"
+      "arabicExample": "نَفْعُلُ"
     },
     {
       "id": "doer-same-hiya-anta",
       "english": "In the muḍāriʿ هِيَ and أَنْتَ are always written the same. It's the prefix تـ with no ending, so both are right.",
-      "arabicExample": "تَنْصُرُ"
+      "arabicExample": "تَفْعُلُ"
     },
     {
       "id": "doer-same-huma-antuma",
       "english": "In the muḍāriʿ هُمَا (f) and أَنْتُمَا are always written the same, and أَنْتُمَا is for two men or two women. So all three are right.",
-      "arabicExample": "تَنْصُرَانِ"
+      "arabicExample": "تَفْعُلَانِ"
     },
     {
       "id": "doer-same-antuma",
       "english": "There's only one أَنْتُمَا, for two men or two women. So both are right.",
-      "arabicExample": "نَصَرْتُمَا · اُنْصُرَا"
+      "arabicExample": "فَعَلْتُمَا · اُفْعُلَا"
     },
     {
       "id": "doer-same-anti-antunna-yai",
@@ -2557,13 +2557,13 @@
     },
     {
       "id": "doer-two-tenses",
-      "english": "This is also a word in another tense, so the answers for both are right. One like تَقَاطَعُوا is a māḍī for هُمْ and an amr for أَنْتُمْ.",
-      "arabicExample": "تَقَاطَعُوا"
+      "english": "This is also a word in another tense, so the answers for both are right. One like تَفَاعَلُوا is a māḍī for هُمْ and an amr for أَنْتُمْ.",
+      "arabicExample": "تَفَاعَلُوا"
     },
     {
       "id": "form-madi-i-ii",
       "english": "Form II puts a shadda on the ع kalima. Form I doesn't add anything.",
-      "arabicExample": "قَطَعَ · قَطَّعَ"
+      "arabicExample": "فَعَلَ · فَعَّلَ"
     },
     {
       "id": "form-madi-i-ii-mudaaf",
@@ -2578,7 +2578,7 @@
     {
       "id": "form-madi-i-iii",
       "english": "Form III puts an extra alif after the ف kalima. Form I doesn't add anything.",
-      "arabicExample": "قَطَعَ · قَاطَعَ"
+      "arabicExample": "فَعَلَ · فَاعَلَ"
     },
     {
       "id": "form-madi-i-iii-hamza",
@@ -2592,13 +2592,13 @@
     },
     {
       "id": "form-madi-i-iii-majhul",
-      "english": "Form III puts an extra alif after the ف kalima. In the māḍī majhūl there's a ḍamma before it, so it turns into a wāw: قُوطِعَ. Form I has nothing extra: قُطِعَ.",
-      "arabicExample": "قُطِعَ · قُوطِعَ"
+      "english": "Form III puts an extra alif after the ف kalima. In the māḍī majhūl there's a ḍamma before it, so it turns into a wāw: فُوعِلَ. Form I has nothing extra: فُعِلَ.",
+      "arabicExample": "فُعِلَ · فُوعِلَ"
     },
     {
       "id": "form-madi-i-iv",
       "english": "Form IV puts an extra hamza in front of the root. Form I doesn't add anything.",
-      "arabicExample": "قَطَعَ · أَقْطَعَ"
+      "arabicExample": "فَعَلَ · أَفْعَلَ"
     },
     {
       "id": "form-madi-i-iv-hamza",
@@ -2622,8 +2622,8 @@
     },
     {
       "id": "form-madi-i-v",
-      "english": "Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima. A ت with no shadda, like in تَبِعَ, is just the root's own, so that's Form I.",
-      "arabicExample": "قَطَعَ · تَقَطَّعَ"
+      "english": "Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima. A ت with no shadda is just the root's own letter, so that's Form I.",
+      "arabicExample": "فَعَلَ · تَفَعَّلَ"
     },
     {
       "id": "form-madi-i-v-mudaaf",
@@ -2632,8 +2632,8 @@
     },
     {
       "id": "form-madi-i-vi",
-      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif after the ف kalima. A ت with no alif, like in تَبِعَ, is just the root's own, so that's Form I.",
-      "arabicExample": "قَطَعَ · تَقَاطَعَ"
+      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif after the ف kalima. A ت with no alif is just the root's own letter, so that's Form I.",
+      "arabicExample": "فَعَلَ · تَفَاعَلَ"
     },
     {
       "id": "form-madi-i-vi-ajwaf",
@@ -2642,18 +2642,18 @@
     },
     {
       "id": "form-madi-i-vi-majhul",
-      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif. In the māḍī majhūl there's a ḍamma before that alif, so it turns into a wāw: تُذُوكِرَ. Form I has nothing extra: ذُكِرَ.",
-      "arabicExample": "ذُكِرَ · تُذُوكِرَ"
+      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif. In the māḍī majhūl there's a ḍamma before that alif, so it turns into a wāw: تُفُوعِلَ. Form I has nothing extra: فُعِلَ.",
+      "arabicExample": "فُعِلَ · تُفُوعِلَ"
     },
     {
       "id": "form-madi-i-vii",
-      "english": "Form VII puts an extra ن in front of the root: اِنْقَطَعَ. In نَصَرَ the ن is the ف kalima, so that's Form I.",
-      "arabicExample": "نَصَرَ · اِنْقَطَعَ"
+      "english": "Form VII puts an extra ن in front of the root: اِنْفَعَلَ. If the ن is the root's own ف kalima, that's Form I.",
+      "arabicExample": "فَعَلَ · اِنْفَعَلَ"
     },
     {
       "id": "form-madi-i-viii",
-      "english": "Form VIII puts an extra ت after the ف kalima: اِقْتَطَعَ. In كَتَبَ the ت is the ع kalima, so that's Form I.",
-      "arabicExample": "كَتَبَ · اِقْتَطَعَ"
+      "english": "Form VIII puts an extra ت after the ف kalima: اِفْتَعَلَ. If the ت is the root's own ع kalima, that's Form I.",
+      "arabicExample": "فَعَلَ · اِفْتَعَلَ"
     },
     {
       "id": "form-madi-i-viii-mithal",
@@ -2662,13 +2662,13 @@
     },
     {
       "id": "form-madi-i-x",
-      "english": "Form X puts an extra س and ت in front of the root: اِسْتَقْطَعَ. In سَتَرَ the س and the ت are the root's own, so that's Form I.",
-      "arabicExample": "سَتَرَ · اِسْتَقْطَعَ"
+      "english": "Form X puts an extra س and ت in front of the root: اِسْتَفْعَلَ. If the س and the ت are the root's own letters, that's Form I.",
+      "arabicExample": "فَعَلَ · اِسْتَفْعَلَ"
     },
     {
       "id": "form-madi-ii-iii",
       "english": "Form II puts a shadda on the ع kalima. Form III has no shadda there, just an extra alif before it.",
-      "arabicExample": "قَطَّعَ · قَاطَعَ"
+      "arabicExample": "فَعَّلَ · فَاعَلَ"
     },
     {
       "id": "form-madi-ii-iii-hamza",
@@ -2682,8 +2682,8 @@
     },
     {
       "id": "form-madi-ii-iii-majhul",
-      "english": "Form II puts a shadda on the ع kalima: قُطِّعَ. Form III puts an extra alif before it instead, and in the māḍī majhūl the ḍamma turns that alif into a wāw: قُوطِعَ.",
-      "arabicExample": "قُطِّعَ · قُوطِعَ"
+      "english": "Form II puts a shadda on the ع kalima: فُعِّلَ. Form III puts an extra alif before it instead, and in the māḍī majhūl the ḍamma turns that alif into a wāw: فُوعِلَ.",
+      "arabicExample": "فُعِّلَ · فُوعِلَ"
     },
     {
       "id": "form-madi-ii-iii-mudaaf-majhul",
@@ -2698,7 +2698,7 @@
     {
       "id": "form-madi-ii-iv",
       "english": "Form II adds something in the middle, a shadda on the ع kalima. Form IV adds something at the front, an extra hamza.",
-      "arabicExample": "قَطَّعَ · أَقْطَعَ"
+      "arabicExample": "فَعَّلَ · أَفْعَلَ"
     },
     {
       "id": "form-madi-ii-iv-hamza",
@@ -2728,12 +2728,12 @@
     {
       "id": "form-madi-ii-v",
       "english": "Form V is just Form II with an extra ت at the front.",
-      "arabicExample": "قَطَّعَ · تَقَطَّعَ"
+      "arabicExample": "فَعَّلَ · تَفَعَّلَ"
     },
     {
       "id": "form-madi-ii-vi",
       "english": "Form II puts a shadda on the ع kalima. Form VI is Form III with an extra ت in front, so instead of a shadda it has an alif after the ف kalima.",
-      "arabicExample": "قَطَّعَ · تَقَاطَعَ"
+      "arabicExample": "فَعَّلَ · تَفَاعَلَ"
     },
     {
       "id": "form-madi-ii-vi-mudaaf",
@@ -2742,13 +2742,13 @@
     },
     {
       "id": "form-madi-ii-vi-majhul",
-      "english": "Form II puts a shadda on the ع kalima: ذُكِّرَ. Form VI is Form III with an extra ت in front, so it has an alif instead, and in the māḍī majhūl the ḍamma turns that alif into a wāw: تُذُوكِرَ.",
-      "arabicExample": "ذُكِّرَ · تُذُوكِرَ"
+      "english": "Form II puts a shadda on the ع kalima: فُعِّلَ. Form VI is Form III with an extra ت in front, so it has an alif instead, and in the māḍī majhūl the ḍamma turns that alif into a wāw: تُفُوعِلَ.",
+      "arabicExample": "فُعِّلَ · تُفُوعِلَ"
     },
     {
       "id": "form-madi-ii-vii",
-      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form VII adds something at the front, an extra ن. In نَزَّلَ the ن is the ف kalima, so that's Form II.",
-      "arabicExample": "قَطَّعَ · اِنْقَطَعَ"
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form VII adds something at the front, an extra ن. If the ن is the root's own ف kalima, that's Form II.",
+      "arabicExample": "فَعَّلَ · اِنْفَعَلَ"
     },
     {
       "id": "form-madi-ii-vii-mudaaf",
@@ -2758,7 +2758,7 @@
     {
       "id": "form-madi-ii-viii",
       "english": "Form II puts a shadda on the ع kalima. Form VIII has no shadda there, just an extra ت before it.",
-      "arabicExample": "قَطَّعَ · اِقْتَطَعَ"
+      "arabicExample": "فَعَّلَ · اِفْتَعَلَ"
     },
     {
       "id": "form-madi-ii-viii-mudaaf",
@@ -2773,7 +2773,7 @@
     {
       "id": "form-madi-ii-x",
       "english": "Form II adds something in the middle, a shadda on the ع kalima. Form X adds something at the front, a س and a ت.",
-      "arabicExample": "قَطَّعَ · اِسْتَقْطَعَ"
+      "arabicExample": "فَعَّلَ · اِسْتَفْعَلَ"
     },
     {
       "id": "form-madi-ii-x-mudaaf",
@@ -2783,7 +2783,7 @@
     {
       "id": "form-madi-iii-iv",
       "english": "Form III puts an extra alif after the ف kalima. Form IV puts an extra hamza in front.",
-      "arabicExample": "قَاطَعَ · أَقْطَعَ"
+      "arabicExample": "فَاعَلَ · أَفْعَلَ"
     },
     {
       "id": "form-madi-iii-iv-hamza",
@@ -2797,8 +2797,8 @@
     },
     {
       "id": "form-madi-iii-iv-majhul",
-      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: قُوطِعَ. Form IV puts an extra hamza in front: أُقْطِعَ.",
-      "arabicExample": "قُوطِعَ · أُقْطِعَ"
+      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: فُوعِلَ. Form IV puts an extra hamza in front: أُفْعِلَ.",
+      "arabicExample": "فُوعِلَ · أُفْعِلَ"
     },
     {
       "id": "form-madi-iii-iv-hamza-majhul",
@@ -2808,12 +2808,12 @@
     {
       "id": "form-madi-iii-v",
       "english": "Form III puts an extra alif after the ف kalima. Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima instead.",
-      "arabicExample": "قَاطَعَ · تَقَطَّعَ"
+      "arabicExample": "فَاعَلَ · تَفَعَّلَ"
     },
     {
       "id": "form-madi-iii-v-majhul",
-      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: ذُوكِرَ. Form V is Form II with an extra ت in front, so it has the ت and a shadda instead: تُذُكِّرَ.",
-      "arabicExample": "ذُوكِرَ · تُذُكِّرَ"
+      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: فُوعِلَ. Form V is Form II with an extra ت in front, so it has the ت and a shadda instead: تُفُعِّلَ.",
+      "arabicExample": "فُوعِلَ · تُفُعِّلَ"
     },
     {
       "id": "form-madi-iii-v-ajwaf-majhul",
@@ -2822,18 +2822,18 @@
     },
     {
       "id": "form-madi-iii-vi",
-      "english": "Form VI is just Form III with an extra ت at the front. In تَابَعَ the ت is the ف kalima, so that's still Form III.",
-      "arabicExample": "قَاطَعَ · تَقَاطَعَ"
+      "english": "Form VI is just Form III with an extra ت at the front. If the ت is the root's own ف kalima, that's still Form III.",
+      "arabicExample": "فَاعَلَ · تَفَاعَلَ"
     },
     {
       "id": "form-madi-iii-vi-majhul",
       "english": "Form VI is just Form III with an extra ت in front. In the māḍī majhūl both turn their alif into a wāw, to match the ḍamma before it.",
-      "arabicExample": "ذُوكِرَ · تُذُوكِرَ"
+      "arabicExample": "فُوعِلَ · تُفُوعِلَ"
     },
     {
       "id": "form-madi-iii-vii",
-      "english": "Form III puts an extra alif after the ف kalima. Form VII puts an extra ن in front. In نَاصَرَ the ن is the ف kalima, so that's Form III.",
-      "arabicExample": "قَاطَعَ · اِنْقَطَعَ"
+      "english": "Form III puts an extra alif after the ف kalima. Form VII puts an extra ن in front. If the ن is the root's own ف kalima, that's Form III.",
+      "arabicExample": "فَاعَلَ · اِنْفَعَلَ"
     },
     {
       "id": "form-madi-iii-vii-ajwaf",
@@ -2842,13 +2842,13 @@
     },
     {
       "id": "form-madi-iii-vii-majhul",
-      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: قُوطِعَ. Form VII puts an extra ن in front: اِنْقَطَعَ.",
-      "arabicExample": "قُوطِعَ · اِنْقَطَعَ"
+      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: فُوعِلَ. Form VII puts an extra ن in front: اِنْفَعَلَ.",
+      "arabicExample": "فُوعِلَ · اِنْفَعَلَ"
     },
     {
       "id": "form-madi-iii-viii",
       "english": "Both add a letter right after the ف kalima. In Form III it's an alif, and in Form VIII it's a ت.",
-      "arabicExample": "قَاطَعَ · اِقْتَطَعَ"
+      "arabicExample": "فَاعَلَ · اِفْتَعَلَ"
     },
     {
       "id": "form-madi-iii-viii-mithal",
@@ -2857,8 +2857,8 @@
     },
     {
       "id": "form-madi-iii-viii-majhul",
-      "english": "Both add a letter right after the ف kalima. In Form VIII it's a ت, like اُقْتُطِعَ. In Form III it's an alif, but in the māḍī majhūl the ḍamma turns it into a wāw: قُوطِعَ.",
-      "arabicExample": "قُوطِعَ · اُقْتُطِعَ"
+      "english": "Both add a letter right after the ف kalima. In Form VIII it's a ت, like اُفْتُعِلَ. In Form III it's an alif, but in the māḍī majhūl the ḍamma turns it into a wāw: فُوعِلَ.",
+      "arabicExample": "فُوعِلَ · اُفْتُعِلَ"
     },
     {
       "id": "form-madi-iii-viii-mithal-majhul",
@@ -2868,7 +2868,7 @@
     {
       "id": "form-madi-iii-x",
       "english": "Form III puts an extra alif after the ف kalima. Form X puts an extra س and ت in front.",
-      "arabicExample": "قَاطَعَ · اِسْتَقْطَعَ"
+      "arabicExample": "فَاعَلَ · اِسْتَفْعَلَ"
     },
     {
       "id": "form-madi-iii-x-ajwaf",
@@ -2877,33 +2877,33 @@
     },
     {
       "id": "form-madi-iii-x-majhul",
-      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: قُوطِعَ. Form X puts an extra س and ت in front: اُسْتُقْطِعَ.",
-      "arabicExample": "قُوطِعَ · اُسْتُقْطِعَ"
+      "english": "Form III puts an extra alif after the ف kalima, and in the māḍī majhūl the ḍamma turns it into a wāw: فُوعِلَ. Form X puts an extra س and ت in front: اُسْتُفْعِلَ.",
+      "arabicExample": "فُوعِلَ · اُسْتُفْعِلَ"
     },
     {
       "id": "form-madi-iv-v",
       "english": "Form IV puts an extra hamza in front. Form V puts an extra ت there, and it also has a shadda on the ع kalima, because it's just Form II with a ت.",
-      "arabicExample": "أَقْطَعَ · تَقَطَّعَ"
+      "arabicExample": "أَفْعَلَ · تَفَعَّلَ"
     },
     {
       "id": "form-madi-iv-vi",
       "english": "Form IV puts an extra hamza in front. Form VI puts an extra ت there, and it also has an alif after the ف kalima, because it's just Form III with a ت.",
-      "arabicExample": "أَقْطَعَ · تَقَاطَعَ"
+      "arabicExample": "أَفْعَلَ · تَفَاعَلَ"
     },
     {
       "id": "form-madi-iv-vi-majhul",
-      "english": "Form IV puts an extra hamza in front: أُذْكِرَ. Form VI is Form III with an extra ت in front, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُذُوكِرَ.",
-      "arabicExample": "أُذْكِرَ · تُذُوكِرَ"
+      "english": "Form IV puts an extra hamza in front: أُفْعِلَ. Form VI is Form III with an extra ت in front, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُفُوعِلَ.",
+      "arabicExample": "أُفْعِلَ · تُفُوعِلَ"
     },
     {
       "id": "form-madi-iv-vii",
-      "english": "Form IV puts an extra hamza in front, and Form VII puts an extra ن there. In أَنْزَلَ the ن is the ف kalima, and the hamza is what's extra, so that's Form IV.",
-      "arabicExample": "أَنْزَلَ · اِنْقَطَعَ"
+      "english": "Form IV puts an extra hamza in front, and Form VII puts an extra ن there. If the ن is the root's own ف kalima and the hamza is what's extra, that's Form IV.",
+      "arabicExample": "أَفْعَلَ · اِنْفَعَلَ"
     },
     {
       "id": "form-madi-iv-viii",
-      "english": "Form IV puts an extra hamza in front: أَقْطَعَ. Form VIII puts an extra ت after the ف kalima, and its alif is only there because we can't start on a sukūn: اِقْتَطَعَ.",
-      "arabicExample": "أَقْطَعَ · اِقْتَطَعَ"
+      "english": "Form IV puts an extra hamza in front: أَفْعَلَ. Form VIII puts an extra ت after the ف kalima, and its alif is only there because we can't start on a sukūn: اِفْتَعَلَ.",
+      "arabicExample": "أَفْعَلَ · اِفْتَعَلَ"
     },
     {
       "id": "form-madi-iv-viii-mithal",
@@ -2912,13 +2912,13 @@
     },
     {
       "id": "form-madi-iv-x",
-      "english": "Form IV puts an extra hamza in front: أَقْطَعَ. Form X puts a س and a ت there, and its alif is only there because we can't start on a sukūn: اِسْتَقْطَعَ.",
-      "arabicExample": "أَقْطَعَ · اِسْتَقْطَعَ"
+      "english": "Form IV puts an extra hamza in front: أَفْعَلَ. Form X puts a س and a ت there, and its alif is only there because we can't start on a sukūn: اِسْتَفْعَلَ.",
+      "arabicExample": "أَفْعَلَ · اِسْتَفْعَلَ"
     },
     {
       "id": "form-madi-v-vi",
       "english": "Both have an extra ت in front. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, so it has an alif after the ف kalima.",
-      "arabicExample": "تَقَطَّعَ · تَقَاطَعَ"
+      "arabicExample": "تَفَعَّلَ · تَفَاعَلَ"
     },
     {
       "id": "form-madi-v-vi-hamza",
@@ -2932,8 +2932,8 @@
     },
     {
       "id": "form-madi-v-vi-majhul",
-      "english": "Both have an extra ت in front. After that Form V is just Form II, with a shadda on the ع kalima: تُذُكِّرَ. Form VI is just Form III, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُذُوكِرَ.",
-      "arabicExample": "تُذُكِّرَ · تُذُوكِرَ"
+      "english": "Both have an extra ت in front. After that Form V is just Form II, with a shadda on the ع kalima: تُفُعِّلَ. Form VI is just Form III, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُفُوعِلَ.",
+      "arabicExample": "تُفُعِّلَ · تُفُوعِلَ"
     },
     {
       "id": "form-madi-v-vi-ajwaf-majhul",
@@ -2943,12 +2943,12 @@
     {
       "id": "form-madi-v-vii",
       "english": "Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima. Form VII has an extra ن there instead.",
-      "arabicExample": "تَقَطَّعَ · اِنْقَطَعَ"
+      "arabicExample": "تَفَعَّلَ · اِنْفَعَلَ"
     },
     {
       "id": "form-madi-v-viii",
-      "english": "Both have an extra ت. In Form V it's before the ف kalima, and there's a shadda on the ع kalima: تَقَطَّعَ. In Form VIII it's after the ف kalima: اِقْتَطَعَ.",
-      "arabicExample": "تَقَطَّعَ · اِقْتَطَعَ"
+      "english": "Both have an extra ت. In Form V it's before the ف kalima, and there's a shadda on the ع kalima: تَفَعَّلَ. In Form VIII it's after the ف kalima: اِفْتَعَلَ.",
+      "arabicExample": "تَفَعَّلَ · اِفْتَعَلَ"
     },
     {
       "id": "form-madi-v-viii-mithal",
@@ -2957,23 +2957,23 @@
     },
     {
       "id": "form-madi-v-x",
-      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَقْطَعَ. Form V has just the ت, and then a shadda on the ع kalima like in Form II: تَقَطَّعَ.",
-      "arabicExample": "تَقَطَّعَ · اِسْتَقْطَعَ"
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَفْعَلَ. Form V has just the ت, and then a shadda on the ع kalima like in Form II: تَفَعَّلَ.",
+      "arabicExample": "تَفَعَّلَ · اِسْتَفْعَلَ"
     },
     {
       "id": "form-madi-vi-vii",
       "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif after the ف kalima. Form VII has an extra ن there instead.",
-      "arabicExample": "تَقَاطَعَ · اِنْقَطَعَ"
+      "arabicExample": "تَفَاعَلَ · اِنْفَعَلَ"
     },
     {
       "id": "form-madi-vi-vii-majhul",
-      "english": "Form VI is Form III with an extra ت in front, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُنُوزِعَ. Form VII has an extra ن in front: اِنْقَطَعَ.",
-      "arabicExample": "تُنُوزِعَ · اِنْقَطَعَ"
+      "english": "Form VI is Form III with an extra ت in front, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُفُوعِلَ. Form VII has an extra ن in front: اِنْفَعَلَ.",
+      "arabicExample": "تُفُوعِلَ · اِنْفَعَلَ"
     },
     {
       "id": "form-madi-vi-viii",
-      "english": "Both have an extra ت. In Form VI it's before the ف kalima, and there's an alif after that: تَقَاطَعَ. In Form VIII it's after the ف kalima: اِقْتَطَعَ.",
-      "arabicExample": "تَقَاطَعَ · اِقْتَطَعَ"
+      "english": "Both have an extra ت. In Form VI it's before the ف kalima, and there's an alif after that: تَفَاعَلَ. In Form VIII it's after the ف kalima: اِفْتَعَلَ.",
+      "arabicExample": "تَفَاعَلَ · اِفْتَعَلَ"
     },
     {
       "id": "form-madi-vi-viii-mithal",
@@ -2982,8 +2982,8 @@
     },
     {
       "id": "form-madi-vi-viii-majhul",
-      "english": "Both have an extra ت. In Form VIII it's after the ف kalima: اُنْتُزِعَ. In Form VI it's before it, and in the māḍī majhūl the ḍamma turns Form VI's alif into a wāw: تُنُوزِعَ.",
-      "arabicExample": "تُنُوزِعَ · اُنْتُزِعَ"
+      "english": "Both have an extra ت. In Form VIII it's after the ف kalima: اُفْتُعِلَ. In Form VI it's before it, and in the māḍī majhūl the ḍamma turns Form VI's alif into a wāw: تُفُوعِلَ.",
+      "arabicExample": "تُفُوعِلَ · اُفْتُعِلَ"
     },
     {
       "id": "form-madi-vi-viii-mithal-majhul",
@@ -2992,33 +2992,33 @@
     },
     {
       "id": "form-madi-vi-x",
-      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَقْطَعَ. Form VI has just the ت, and then an alif after the ف kalima like in Form III: تَقَاطَعَ.",
-      "arabicExample": "تَقَاطَعَ · اِسْتَقْطَعَ"
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَفْعَلَ. Form VI has just the ت, and then an alif after the ف kalima like in Form III: تَفَاعَلَ.",
+      "arabicExample": "تَفَاعَلَ · اِسْتَفْعَلَ"
     },
     {
       "id": "form-madi-vi-x-majhul",
-      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اُسْتُذْكِرَ. Form VI has just the ت, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُذُوكِرَ.",
-      "arabicExample": "تُذُوكِرَ · اُسْتُذْكِرَ"
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اُسْتُفْعِلَ. Form VI has just the ت, and in the māḍī majhūl the ḍamma turns its alif into a wāw: تُفُوعِلَ.",
+      "arabicExample": "تُفُوعِلَ · اُسْتُفْعِلَ"
     },
     {
       "id": "form-madi-vii-viii",
-      "english": "Form VII puts an extra ن before the ف kalima, and Form VIII puts an extra ت after it. In اِنْتَصَرَ the ن is the ف kalima and only the ت is extra, so that's Form VIII.",
-      "arabicExample": "اِنْقَطَعَ · اِنْتَصَرَ"
+      "english": "Form VII puts an extra ن before the ف kalima, and Form VIII puts an extra ت after it. If the ن is the root's own ف kalima and only the ت is extra, that's Form VIII.",
+      "arabicExample": "اِنْفَعَلَ · اِفْتَعَلَ"
     },
     {
       "id": "form-madi-vii-viii-mithal",
       "english": "Mithāl verbs don't come in Form VII, so this is Form VIII. Here the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصَلَ, not اِوْتَصَلَ.",
-      "arabicExample": "اِنْقَطَعَ · اِتَّصَلَ"
+      "arabicExample": "اِنْفَعَلَ · اِتَّصَلَ"
     },
     {
       "id": "form-madi-vii-x",
       "english": "Both add at the front, right before the ف kalima. Form VII adds a ن, and Form X adds a س and a ت.",
-      "arabicExample": "اِنْقَطَعَ · اِسْتَقْطَعَ"
+      "arabicExample": "اِنْفَعَلَ · اِسْتَفْعَلَ"
     },
     {
       "id": "form-madi-viii-x",
-      "english": "Form VIII puts an extra ت after the ف kalima. Form X puts an extra س and ت in front. In اِسْتَمَعَ the س is the ف kalima and only the ت is extra, so that's Form VIII.",
-      "arabicExample": "اِسْتَمَعَ · اِسْتَقْطَعَ"
+      "english": "Form VIII puts an extra ت after the ف kalima. Form X puts an extra س and ت in front. If the س is the root's own ف kalima and only the ت is extra, that's Form VIII.",
+      "arabicExample": "اِفْتَعَلَ · اِسْتَفْعَلَ"
     },
     {
       "id": "form-madi-viii-x-mithal",
@@ -3028,7 +3028,7 @@
     {
       "id": "form-mudari-i-ii",
       "english": "Form II puts a shadda on the ع kalima. Form I doesn't add anything.",
-      "arabicExample": "يَقْطَعُ · يُقَطِّعُ"
+      "arabicExample": "يَفْعُلُ · يُفَعِّلُ"
     },
     {
       "id": "form-mudari-i-ii-mudaaf",
@@ -3048,7 +3048,7 @@
     {
       "id": "form-mudari-i-iii",
       "english": "Form III puts an extra alif after the ف kalima. Form I doesn't add anything.",
-      "arabicExample": "يَقْطَعُ · يُقَاطِعُ"
+      "arabicExample": "يَفْعُلُ · يُفَاعِلُ"
     },
     {
       "id": "form-mudari-i-iii-hamza",
@@ -3062,8 +3062,8 @@
     },
     {
       "id": "form-mudari-i-iv",
-      "english": "The prefix has a fatḥa in Form I and a ḍamma in Form IV. That's where to look, because we drop Form IV's hamza in the muḍāriʿ: يُقْطِعُ, not يُأَقْطِعُ.",
-      "arabicExample": "يَقْطَعُ · يُقْطِعُ"
+      "english": "The prefix has a fatḥa in Form I and a ḍamma in Form IV. That's where to look, because we drop Form IV's hamza in the muḍāriʿ: يُفْعِلُ, not يُأَفْعِلُ.",
+      "arabicExample": "يَفْعُلُ · يُفْعِلُ"
     },
     {
       "id": "form-mudari-i-iv-hamza",
@@ -3087,13 +3087,13 @@
     },
     {
       "id": "form-mudari-i-iv-majhul",
-      "english": "In the majhūl Form I has a ḍamma on the prefix too, so in the muḍāriʿ Forms I and IV are written the same. Put it back in the maʿrūf to tell: يَقْطَعُ is Form I, and يُقْطِعُ is Form IV.",
-      "arabicExample": "يَقْطَعُ · يُقْطِعُ"
+      "english": "In the majhūl Form I has a ḍamma on the prefix too, so in the muḍāriʿ Forms I and IV are written the same. Put it back in the maʿrūf to tell: يَفْعُلُ is Form I, and يُفْعِلُ is Form IV.",
+      "arabicExample": "يَفْعُلُ · يُفْعِلُ"
     },
     {
       "id": "form-mudari-i-v",
-      "english": "Form V is Form II with an extra ت after the prefix, so it has the ت and a shadda on the ع kalima. A ت with no shadda, like in يَتْبَعُ, is just the root's own, so that's Form I.",
-      "arabicExample": "يَقْطَعُ · يَتَقَطَّعُ"
+      "english": "Form V is Form II with an extra ت after the prefix, so it has the ت and a shadda on the ع kalima. A ت with no shadda is just the root's own letter, so that's Form I.",
+      "arabicExample": "يَفْعُلُ · يَتَفَعَّلُ"
     },
     {
       "id": "form-mudari-i-v-mudaaf",
@@ -3102,8 +3102,8 @@
     },
     {
       "id": "form-mudari-i-vi",
-      "english": "Form VI is Form III with an extra ت after the prefix, so it has the ت and an alif after the ف kalima. A ت with no alif, like in يَتْبَعُ, is just the root's own, so that's Form I.",
-      "arabicExample": "يَقْطَعُ · يَتَقَاطَعُ"
+      "english": "Form VI is Form III with an extra ت after the prefix, so it has the ت and an alif after the ف kalima. A ت with no alif is just the root's own letter, so that's Form I.",
+      "arabicExample": "يَفْعُلُ · يَتَفَاعَلُ"
     },
     {
       "id": "form-mudari-i-vi-ajwaf",
@@ -3112,13 +3112,13 @@
     },
     {
       "id": "form-mudari-i-vii",
-      "english": "Form VII puts an extra ن after the prefix: يَنْقَطِعُ. In يَنْصُرُ the ن is the ف kalima, so that's Form I.",
-      "arabicExample": "يَنْصُرُ · يَنْقَطِعُ"
+      "english": "Form VII puts an extra ن after the prefix: يَنْفَعِلُ. If the ن is the root's own ف kalima, that's Form I.",
+      "arabicExample": "يَفْعُلُ · يَنْفَعِلُ"
     },
     {
       "id": "form-mudari-i-viii",
-      "english": "Form VIII puts an extra ت after the ف kalima: يَقْتَطِعُ. In يَكْتُبُ the ت is the ع kalima, so that's Form I.",
-      "arabicExample": "يَكْتُبُ · يَقْتَطِعُ"
+      "english": "Form VIII puts an extra ت after the ف kalima: يَفْتَعِلُ. If the ت is the root's own ع kalima, that's Form I.",
+      "arabicExample": "يَفْعُلُ · يَفْتَعِلُ"
     },
     {
       "id": "form-mudari-i-viii-mithal",
@@ -3127,13 +3127,13 @@
     },
     {
       "id": "form-mudari-i-x",
-      "english": "Form X puts an extra س and ت after the prefix: يَسْتَقْطِعُ. In يَسْتُرُ the س and the ت are the root's own, so that's Form I.",
-      "arabicExample": "يَسْتُرُ · يَسْتَقْطِعُ"
+      "english": "Form X puts an extra س and ت after the prefix: يَسْتَفْعِلُ. If the س and the ت are the root's own letters, that's Form I.",
+      "arabicExample": "يَفْعُلُ · يَسْتَفْعِلُ"
     },
     {
       "id": "form-mudari-ii-iii",
       "english": "Form II puts a shadda on the ع kalima. Form III has no shadda there, just an extra alif before it.",
-      "arabicExample": "يُقَطِّعُ · يُقَاطِعُ"
+      "arabicExample": "يُفَعِّلُ · يُفَاعِلُ"
     },
     {
       "id": "form-mudari-ii-iii-mudaaf",
@@ -3143,7 +3143,7 @@
     {
       "id": "form-mudari-ii-iv",
       "english": "Both have a ḍamma on the prefix, so look at the ع kalima. A shadda on it is Form II. Form IV has nothing extra there, because what it adds is a hamza, and we drop that in the muḍāriʿ.",
-      "arabicExample": "يُقَطِّعُ · يُقْطِعُ"
+      "arabicExample": "يُفَعِّلُ · يُفْعِلُ"
     },
     {
       "id": "form-mudari-ii-iv-mudaaf",
@@ -3162,8 +3162,8 @@
     },
     {
       "id": "form-mudari-ii-v",
-      "english": "Form V is just Form II with an extra ت after the prefix: يَتَقَطَّعُ. The ت in تُقَطِّعُ is only the prefix, so that's still Form II.",
-      "arabicExample": "يُقَطِّعُ · يَتَقَطَّعُ"
+      "english": "Form V is just Form II with an extra ت after the prefix: يَتَفَعَّلُ. The ت in تُفَعِّلُ is only the prefix, so that's still Form II.",
+      "arabicExample": "يُفَعِّلُ · يَتَفَعَّلُ"
     },
     {
       "id": "form-mudari-ii-v-naqis",
@@ -3173,7 +3173,7 @@
     {
       "id": "form-mudari-ii-vi",
       "english": "Form II puts a shadda on the ع kalima. Form VI is Form III with an extra ت after the prefix, so instead of a shadda it has an alif after the ف kalima.",
-      "arabicExample": "يُقَطِّعُ · يَتَقَاطَعُ"
+      "arabicExample": "يُفَعِّلُ · يَتَفَاعَلُ"
     },
     {
       "id": "form-mudari-ii-vi-mudaaf",
@@ -3182,8 +3182,8 @@
     },
     {
       "id": "form-mudari-ii-vii",
-      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form VII adds something right after the prefix, an extra ن. In يُنَزِّلُ the ن is the ف kalima, so that's Form II.",
-      "arabicExample": "يُقَطِّعُ · يَنْقَطِعُ"
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form VII adds something right after the prefix, an extra ن. If the ن is the root's own ف kalima, that's Form II.",
+      "arabicExample": "يُفَعِّلُ · يَنْفَعِلُ"
     },
     {
       "id": "form-mudari-ii-vii-mudaaf",
@@ -3193,7 +3193,7 @@
     {
       "id": "form-mudari-ii-viii",
       "english": "Form II puts a shadda on the ع kalima. Form VIII has no shadda there, just an extra ت before it.",
-      "arabicExample": "يُقَطِّعُ · يَقْتَطِعُ"
+      "arabicExample": "يُفَعِّلُ · يَفْتَعِلُ"
     },
     {
       "id": "form-mudari-ii-viii-mudaaf",
@@ -3208,7 +3208,7 @@
     {
       "id": "form-mudari-ii-x",
       "english": "Form II adds something in the middle, a shadda on the ع kalima. Form X adds something right after the prefix, a س and a ت.",
-      "arabicExample": "يُقَطِّعُ · يَسْتَقْطِعُ"
+      "arabicExample": "يُفَعِّلُ · يَسْتَفْعِلُ"
     },
     {
       "id": "form-mudari-ii-x-mudaaf",
@@ -3218,7 +3218,7 @@
     {
       "id": "form-mudari-iii-iv",
       "english": "Both have a ḍamma on the prefix, so look after the ف kalima. An extra alif there is Form III. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ.",
-      "arabicExample": "يُقَاطِعُ · يُقْطِعُ"
+      "arabicExample": "يُفَاعِلُ · يُفْعِلُ"
     },
     {
       "id": "form-mudari-iii-iv-ajwaf",
@@ -3228,12 +3228,12 @@
     {
       "id": "form-mudari-iii-v",
       "english": "Form III puts an extra alif after the ف kalima. Form V is Form II with an extra ت after the prefix, so it has the ت and a shadda on the ع kalima instead.",
-      "arabicExample": "يُقَاطِعُ · يَتَقَطَّعُ"
+      "arabicExample": "يُفَاعِلُ · يَتَفَعَّلُ"
     },
     {
       "id": "form-mudari-iii-vi",
-      "english": "Form VI is just Form III with an extra ت after the prefix: يَتَقَاطَعُ. The ت in تُقَاطِعُ is only the prefix, so that's still Form III.",
-      "arabicExample": "يُقَاطِعُ · يَتَقَاطَعُ"
+      "english": "Form VI is just Form III with an extra ت after the prefix: يَتَفَاعَلُ. The ت in تُفَاعِلُ is only the prefix, so that's still Form III.",
+      "arabicExample": "يُفَاعِلُ · يَتَفَاعَلُ"
     },
     {
       "id": "form-mudari-iii-vi-naqis",
@@ -3242,8 +3242,8 @@
     },
     {
       "id": "form-mudari-iii-vii",
-      "english": "Form III puts an extra alif after the ف kalima. Form VII puts an extra ن after the prefix. In يُنَاصِرُ the ن is the ف kalima, so that's Form III.",
-      "arabicExample": "يُقَاطِعُ · يَنْقَطِعُ"
+      "english": "Form III puts an extra alif after the ف kalima. Form VII puts an extra ن after the prefix. If the ن is the root's own ف kalima, that's Form III.",
+      "arabicExample": "يُفَاعِلُ · يَنْفَعِلُ"
     },
     {
       "id": "form-mudari-iii-vii-ajwaf",
@@ -3253,7 +3253,7 @@
     {
       "id": "form-mudari-iii-viii",
       "english": "Both add a letter right after the ف kalima. In Form III it's an alif, and in Form VIII it's a ت.",
-      "arabicExample": "يُقَاطِعُ · يَقْتَطِعُ"
+      "arabicExample": "يُفَاعِلُ · يَفْتَعِلُ"
     },
     {
       "id": "form-mudari-iii-viii-mithal",
@@ -3263,7 +3263,7 @@
     {
       "id": "form-mudari-iii-x",
       "english": "Form III puts an extra alif after the ف kalima. Form X puts an extra س and ت after the prefix.",
-      "arabicExample": "يُقَاطِعُ · يَسْتَقْطِعُ"
+      "arabicExample": "يُفَاعِلُ · يَسْتَفْعِلُ"
     },
     {
       "id": "form-mudari-iii-x-ajwaf",
@@ -3272,23 +3272,23 @@
     },
     {
       "id": "form-mudari-iv-v",
-      "english": "Form V is Form II with an extra ت after the prefix, so it has the ت and a shadda on the ع kalima. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُقْطِعُ, not يُأَقْطِعُ.",
-      "arabicExample": "يُقْطِعُ · يَتَقَطَّعُ"
+      "english": "Form V is Form II with an extra ت after the prefix, so it has the ت and a shadda on the ع kalima. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُفْعِلُ, not يُأَفْعِلُ.",
+      "arabicExample": "يُفْعِلُ · يَتَفَعَّلُ"
     },
     {
       "id": "form-mudari-iv-vi",
-      "english": "Form VI is Form III with an extra ت after the prefix, so it has the ت and an alif after the ف kalima. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُقْطِعُ, not يُأَقْطِعُ.",
-      "arabicExample": "يُقْطِعُ · يَتَقَاطَعُ"
+      "english": "Form VI is Form III with an extra ت after the prefix, so it has the ت and an alif after the ف kalima. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُفْعِلُ, not يُأَفْعِلُ.",
+      "arabicExample": "يُفْعِلُ · يَتَفَاعَلُ"
     },
     {
       "id": "form-mudari-iv-vii",
-      "english": "Form VII puts an extra ن after the prefix: يَنْقَطِعُ. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ. In يُنْزِلُ the ن is the ف kalima, so that's Form IV.",
-      "arabicExample": "يُنْزِلُ · يَنْقَطِعُ"
+      "english": "Form VII puts an extra ن after the prefix: يَنْفَعِلُ. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ. If the ن is the root's own ف kalima, that's Form IV.",
+      "arabicExample": "يُفْعِلُ · يَنْفَعِلُ"
     },
     {
       "id": "form-mudari-iv-viii",
-      "english": "Form VIII puts an extra ت after the ف kalima: يَقْتَطِعُ. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُقْطِعُ, not يُأَقْطِعُ.",
-      "arabicExample": "يُقْطِعُ · يَقْتَطِعُ"
+      "english": "Form VIII puts an extra ت after the ف kalima: يَفْتَعِلُ. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُفْعِلُ, not يُأَفْعِلُ.",
+      "arabicExample": "يُفْعِلُ · يَفْتَعِلُ"
     },
     {
       "id": "form-mudari-iv-viii-mithal",
@@ -3297,13 +3297,13 @@
     },
     {
       "id": "form-mudari-iv-x",
-      "english": "Form X puts an extra س and ت after the prefix: يَسْتَقْطِعُ. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُقْطِعُ, not يُأَقْطِعُ.",
-      "arabicExample": "يُقْطِعُ · يَسْتَقْطِعُ"
+      "english": "Form X puts an extra س and ت after the prefix: يَسْتَفْعِلُ. Form IV has nothing extra, because we drop its hamza in the muḍāriʿ: يُفْعِلُ, not يُأَفْعِلُ.",
+      "arabicExample": "يُفْعِلُ · يَسْتَفْعِلُ"
     },
     {
       "id": "form-mudari-v-vi",
       "english": "Both have an extra ت after the prefix. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, so it has an alif after the ف kalima.",
-      "arabicExample": "يَتَقَطَّعُ · يَتَقَاطَعُ"
+      "arabicExample": "يَتَفَعَّلُ · يَتَفَاعَلُ"
     },
     {
       "id": "form-mudari-v-vi-hamza",
@@ -3318,12 +3318,12 @@
     {
       "id": "form-mudari-v-vii",
       "english": "Form V is Form II with an extra ت after the prefix, so it has the ت and a shadda on the ع kalima. Form VII has an extra ن there instead.",
-      "arabicExample": "يَتَقَطَّعُ · يَنْقَطِعُ"
+      "arabicExample": "يَتَفَعَّلُ · يَنْفَعِلُ"
     },
     {
       "id": "form-mudari-v-viii",
-      "english": "Both have an extra ت. In Form V it's before the ف kalima, and there's a shadda on the ع kalima: يَتَقَطَّعُ. In Form VIII it's after the ف kalima: يَقْتَطِعُ.",
-      "arabicExample": "يَتَقَطَّعُ · يَقْتَطِعُ"
+      "english": "Both have an extra ت. In Form V it's before the ف kalima, and there's a shadda on the ع kalima: يَتَفَعَّلُ. In Form VIII it's after the ف kalima: يَفْتَعِلُ.",
+      "arabicExample": "يَتَفَعَّلُ · يَفْتَعِلُ"
     },
     {
       "id": "form-mudari-v-viii-mithal",
@@ -3332,18 +3332,18 @@
     },
     {
       "id": "form-mudari-v-x",
-      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: يَسْتَقْطِعُ. Form V has just the ت, and then a shadda on the ع kalima like in Form II: يَتَقَطَّعُ.",
-      "arabicExample": "يَتَقَطَّعُ · يَسْتَقْطِعُ"
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: يَسْتَفْعِلُ. Form V has just the ت, and then a shadda on the ع kalima like in Form II: يَتَفَعَّلُ.",
+      "arabicExample": "يَتَفَعَّلُ · يَسْتَفْعِلُ"
     },
     {
       "id": "form-mudari-vi-vii",
       "english": "Form VI is Form III with an extra ت after the prefix, so it has the ت and an alif after the ف kalima. Form VII has an extra ن there instead.",
-      "arabicExample": "يَتَقَاطَعُ · يَنْقَطِعُ"
+      "arabicExample": "يَتَفَاعَلُ · يَنْفَعِلُ"
     },
     {
       "id": "form-mudari-vi-viii",
-      "english": "Both have an extra ت. In Form VI it's before the ف kalima, and there's an alif after that: يَتَقَاطَعُ. In Form VIII it's after the ف kalima: يَقْتَطِعُ.",
-      "arabicExample": "يَتَقَاطَعُ · يَقْتَطِعُ"
+      "english": "Both have an extra ت. In Form VI it's before the ف kalima, and there's an alif after that: يَتَفَاعَلُ. In Form VIII it's after the ف kalima: يَفْتَعِلُ.",
+      "arabicExample": "يَتَفَاعَلُ · يَفْتَعِلُ"
     },
     {
       "id": "form-mudari-vi-viii-mithal",
@@ -3352,28 +3352,28 @@
     },
     {
       "id": "form-mudari-vi-x",
-      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: يَسْتَقْطِعُ. Form VI has just the ت, and then an alif after the ف kalima like in Form III: يَتَقَاطَعُ.",
-      "arabicExample": "يَتَقَاطَعُ · يَسْتَقْطِعُ"
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: يَسْتَفْعِلُ. Form VI has just the ت, and then an alif after the ف kalima like in Form III: يَتَفَاعَلُ.",
+      "arabicExample": "يَتَفَاعَلُ · يَسْتَفْعِلُ"
     },
     {
       "id": "form-mudari-vii-viii",
-      "english": "Form VII puts an extra ن before the ف kalima, and Form VIII puts an extra ت after it. In يَنْتَصِرُ the ن is the ف kalima and only the ت is extra, so that's Form VIII.",
-      "arabicExample": "يَنْقَطِعُ · يَنْتَصِرُ"
+      "english": "Form VII puts an extra ن before the ف kalima, and Form VIII puts an extra ت after it. If the ن is the root's own ف kalima and only the ت is extra, that's Form VIII.",
+      "arabicExample": "يَنْفَعِلُ · يَفْتَعِلُ"
     },
     {
       "id": "form-mudari-vii-viii-mithal",
       "english": "Mithāl verbs don't come in Form VII, so this is Form VIII. Here the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: يَتَّصِلُ, not يَوْتَصِلُ.",
-      "arabicExample": "يَنْقَطِعُ · يَتَّصِلُ"
+      "arabicExample": "يَنْفَعِلُ · يَتَّصِلُ"
     },
     {
       "id": "form-mudari-vii-x",
       "english": "Both add at the front, right after the prefix. Form VII adds a ن, and Form X adds a س and a ت.",
-      "arabicExample": "يَنْقَطِعُ · يَسْتَقْطِعُ"
+      "arabicExample": "يَنْفَعِلُ · يَسْتَفْعِلُ"
     },
     {
       "id": "form-mudari-viii-x",
-      "english": "Form VIII puts an extra ت after the ف kalima. Form X puts an extra س and ت after the prefix. In يَسْتَمِعُ the س is the ف kalima and only the ت is extra, so that's Form VIII.",
-      "arabicExample": "يَسْتَمِعُ · يَسْتَقْطِعُ"
+      "english": "Form VIII puts an extra ت after the ف kalima. Form X puts an extra س and ت after the prefix. If the س is the root's own ف kalima and only the ت is extra, that's Form VIII.",
+      "arabicExample": "يَفْتَعِلُ · يَسْتَفْعِلُ"
     },
     {
       "id": "form-mudari-viii-x-mithal",
@@ -3383,7 +3383,7 @@
     {
       "id": "form-amr-i-ii",
       "english": "Form II puts a shadda on the ع kalima. Form I adds nothing to the root, and if it has an alif in front, that's only because we can't start on a sukūn.",
-      "arabicExample": "اِقْطَعْ · قَطِّعْ"
+      "arabicExample": "اُفْعُلْ · فَعِّلْ"
     },
     {
       "id": "form-amr-i-ii-mudaaf",
@@ -3403,7 +3403,7 @@
     {
       "id": "form-amr-i-iii",
       "english": "Form III puts an extra alif after the ف kalima. Form I adds nothing to the root, and if it has an alif in front, that's only because we can't start on a sukūn.",
-      "arabicExample": "اِقْطَعْ · قَاطِعْ"
+      "arabicExample": "اُفْعُلْ · فَاعِلْ"
     },
     {
       "id": "form-amr-i-iii-hamza",
@@ -3417,13 +3417,13 @@
     },
     {
       "id": "form-amr-i-iv",
-      "english": "Form IV's amr starts with its own extra hamza, and that always has a fatḥa: أَقْطِعْ. If Form I has an alif in front, that's only because we can't start on a sukūn, and it has a kasra or a ḍamma.",
-      "arabicExample": "اِقْطَعْ · أَقْطِعْ"
+      "english": "Form IV's amr starts with its own extra hamza, and that always has a fatḥa: أَفْعِلْ. If Form I has an alif in front, that's only because we can't start on a sukūn, and it has a kasra or a ḍamma.",
+      "arabicExample": "اُفْعُلْ · أَفْعِلْ"
     },
     {
       "id": "form-amr-i-v",
-      "english": "Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima. A ت with no shadda, like in اِتْبَعْ, is just the root's own, so that's Form I.",
-      "arabicExample": "اِقْطَعْ · تَقَطَّعْ"
+      "english": "Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima. A ت with no shadda is just the root's own letter, so that's Form I.",
+      "arabicExample": "اُفْعُلْ · تَفَعَّلْ"
     },
     {
       "id": "form-amr-i-v-mudaaf",
@@ -3432,18 +3432,18 @@
     },
     {
       "id": "form-amr-i-vi",
-      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif after the ف kalima. A ت with no alif, like in اِتْبَعْ, is just the root's own, so that's Form I.",
-      "arabicExample": "اِقْطَعْ · تَقَاطَعْ"
+      "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif after the ف kalima. A ت with no alif is just the root's own letter, so that's Form I.",
+      "arabicExample": "اُفْعُلْ · تَفَاعَلْ"
     },
     {
       "id": "form-amr-i-vii",
-      "english": "Form VII puts an extra ن in front of the root: اِنْقَطِعْ. In اُنْصُرْ the ن is the ف kalima, so that's Form I. The alif is no help, because neither of them can start on a sukūn.",
-      "arabicExample": "اُنْصُرْ · اِنْقَطِعْ"
+      "english": "Form VII puts an extra ن in front of the root: اِنْفَعِلْ. If the ن is the root's own ف kalima, that's Form I. The alif is no help, because neither of them can start on a sukūn.",
+      "arabicExample": "اُفْعُلْ · اِنْفَعِلْ"
     },
     {
       "id": "form-amr-i-viii",
-      "english": "Form VIII puts an extra ت after the ف kalima: اِقْتَطِعْ. In اُكْتُبْ the ت is the ع kalima, so that's Form I. The alif is no help, because neither of them can start on a sukūn.",
-      "arabicExample": "اُكْتُبْ · اِقْتَطِعْ"
+      "english": "Form VIII puts an extra ت after the ف kalima: اِفْتَعِلْ. If the ت is the root's own ع kalima, that's Form I. The alif is no help, because neither of them can start on a sukūn.",
+      "arabicExample": "اُفْعُلْ · اِفْتَعِلْ"
     },
     {
       "id": "form-amr-i-viii-mithal",
@@ -3452,13 +3452,13 @@
     },
     {
       "id": "form-amr-i-x",
-      "english": "Form X puts an extra س and ت in front of the root: اِسْتَقْطِعْ. In اُسْتُرْ the س and the ت are the root's own, so that's Form I.",
-      "arabicExample": "اُسْتُرْ · اِسْتَقْطِعْ"
+      "english": "Form X puts an extra س and ت in front of the root: اِسْتَفْعِلْ. If the س and the ت are the root's own letters, that's Form I.",
+      "arabicExample": "اُفْعُلْ · اِسْتَفْعِلْ"
     },
     {
       "id": "form-amr-ii-iii",
       "english": "Form II puts a shadda on the ع kalima. Form III has no shadda there, just an extra alif before it.",
-      "arabicExample": "قَطِّعْ · قَاطِعْ"
+      "arabicExample": "فَعِّلْ · فَاعِلْ"
     },
     {
       "id": "form-amr-ii-iii-hamza",
@@ -3472,8 +3472,8 @@
     },
     {
       "id": "form-amr-ii-iv",
-      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form IV adds something at the front, a hamza. We drop that hamza in the muḍāriʿ, but in the amr it's back: أَقْطِعْ.",
-      "arabicExample": "قَطِّعْ · أَقْطِعْ"
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form IV adds something at the front, a hamza. We drop that hamza in the muḍāriʿ, but in the amr it's back: أَفْعِلْ.",
+      "arabicExample": "فَعِّلْ · أَفْعِلْ"
     },
     {
       "id": "form-amr-ii-iv-hamza",
@@ -3498,12 +3498,12 @@
     {
       "id": "form-amr-ii-v",
       "english": "Form V is just Form II with an extra ت at the front.",
-      "arabicExample": "قَطِّعْ · تَقَطَّعْ"
+      "arabicExample": "فَعِّلْ · تَفَعَّلْ"
     },
     {
       "id": "form-amr-ii-vi",
       "english": "Form II puts a shadda on the ع kalima. Form VI is Form III with an extra ت in front, so instead of a shadda it has an alif after the ف kalima.",
-      "arabicExample": "قَطِّعْ · تَقَاطَعْ"
+      "arabicExample": "فَعِّلْ · تَفَاعَلْ"
     },
     {
       "id": "form-amr-ii-vi-mudaaf",
@@ -3512,8 +3512,8 @@
     },
     {
       "id": "form-amr-ii-vii",
-      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form VII adds something at the front, an extra ن. In نَزِّلْ the ن is the ف kalima, so that's Form II.",
-      "arabicExample": "قَطِّعْ · اِنْقَطِعْ"
+      "english": "Form II adds something in the middle, a shadda on the ع kalima. Form VII adds something at the front, an extra ن. If the ن is the root's own ف kalima, that's Form II.",
+      "arabicExample": "فَعِّلْ · اِنْفَعِلْ"
     },
     {
       "id": "form-amr-ii-vii-mudaaf",
@@ -3523,7 +3523,7 @@
     {
       "id": "form-amr-ii-viii",
       "english": "Form II puts a shadda on the ع kalima. Form VIII has no shadda there, just an extra ت before it.",
-      "arabicExample": "قَطِّعْ · اِقْتَطِعْ"
+      "arabicExample": "فَعِّلْ · اِفْتَعِلْ"
     },
     {
       "id": "form-amr-ii-viii-mudaaf",
@@ -3538,7 +3538,7 @@
     {
       "id": "form-amr-ii-x",
       "english": "Form II adds something in the middle, a shadda on the ع kalima. Form X adds something at the front, a س and a ت.",
-      "arabicExample": "قَطِّعْ · اِسْتَقْطِعْ"
+      "arabicExample": "فَعِّلْ · اِسْتَفْعِلْ"
     },
     {
       "id": "form-amr-ii-x-mudaaf",
@@ -3548,7 +3548,7 @@
     {
       "id": "form-amr-iii-iv",
       "english": "Form III puts an extra alif after the ف kalima. Form IV puts an extra hamza in front.",
-      "arabicExample": "قَاطِعْ · أَقْطِعْ"
+      "arabicExample": "فَاعِلْ · أَفْعِلْ"
     },
     {
       "id": "form-amr-iii-iv-hamza",
@@ -3558,17 +3558,17 @@
     {
       "id": "form-amr-iii-v",
       "english": "Form III puts an extra alif after the ف kalima. Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima instead.",
-      "arabicExample": "قَاطِعْ · تَقَطَّعْ"
+      "arabicExample": "فَاعِلْ · تَفَعَّلْ"
     },
     {
       "id": "form-amr-iii-vi",
-      "english": "Form VI is just Form III with an extra ت at the front. In تَابِعْ the ت is the ف kalima, so that's still Form III.",
-      "arabicExample": "قَاطِعْ · تَقَاطَعْ"
+      "english": "Form VI is just Form III with an extra ت at the front. If the ت is the root's own ف kalima, that's still Form III.",
+      "arabicExample": "فَاعِلْ · تَفَاعَلْ"
     },
     {
       "id": "form-amr-iii-vii",
-      "english": "Form III puts an extra alif after the ف kalima. Form VII puts an extra ن in front. In نَاصِرْ the ن is the ف kalima, so that's Form III.",
-      "arabicExample": "قَاطِعْ · اِنْقَطِعْ"
+      "english": "Form III puts an extra alif after the ف kalima. Form VII puts an extra ن in front. If the ن is the root's own ف kalima, that's Form III.",
+      "arabicExample": "فَاعِلْ · اِنْفَعِلْ"
     },
     {
       "id": "form-amr-iii-vii-ajwaf",
@@ -3578,7 +3578,7 @@
     {
       "id": "form-amr-iii-viii",
       "english": "Both add a letter right after the ف kalima. In Form III it's an alif, and in Form VIII it's a ت.",
-      "arabicExample": "قَاطِعْ · اِقْتَطِعْ"
+      "arabicExample": "فَاعِلْ · اِفْتَعِلْ"
     },
     {
       "id": "form-amr-iii-viii-mithal",
@@ -3588,27 +3588,27 @@
     {
       "id": "form-amr-iii-x",
       "english": "Form III puts an extra alif after the ف kalima. Form X puts an extra س and ت in front.",
-      "arabicExample": "قَاطِعْ · اِسْتَقْطِعْ"
+      "arabicExample": "فَاعِلْ · اِسْتَفْعِلْ"
     },
     {
       "id": "form-amr-iv-v",
       "english": "Form IV puts an extra hamza in front. Form V puts an extra ت there, and it also has a shadda on the ع kalima, because it's just Form II with a ت.",
-      "arabicExample": "أَقْطِعْ · تَقَطَّعْ"
+      "arabicExample": "أَفْعِلْ · تَفَعَّلْ"
     },
     {
       "id": "form-amr-iv-vi",
       "english": "Form IV puts an extra hamza in front. Form VI puts an extra ت there, and it also has an alif after the ف kalima, because it's just Form III with a ت.",
-      "arabicExample": "أَقْطِعْ · تَقَاطَعْ"
+      "arabicExample": "أَفْعِلْ · تَفَاعَلْ"
     },
     {
       "id": "form-amr-iv-vii",
-      "english": "Form IV puts an extra hamza in front, and Form VII puts an extra ن there. In أَنْزِلْ the ن is the ف kalima, and the hamza is what's extra, so that's Form IV.",
-      "arabicExample": "أَنْزِلْ · اِنْقَطِعْ"
+      "english": "Form IV puts an extra hamza in front, and Form VII puts an extra ن there. If the ن is the root's own ف kalima and the hamza is what's extra, that's Form IV.",
+      "arabicExample": "أَفْعِلْ · اِنْفَعِلْ"
     },
     {
       "id": "form-amr-iv-viii",
-      "english": "Form IV puts an extra hamza in front: أَقْطِعْ. Form VIII puts an extra ت after the ف kalima, and its alif is only there because we can't start on a sukūn: اِقْتَطِعْ.",
-      "arabicExample": "أَقْطِعْ · اِقْتَطِعْ"
+      "english": "Form IV puts an extra hamza in front: أَفْعِلْ. Form VIII puts an extra ت after the ف kalima, and its alif is only there because we can't start on a sukūn: اِفْتَعِلْ.",
+      "arabicExample": "أَفْعِلْ · اِفْتَعِلْ"
     },
     {
       "id": "form-amr-iv-viii-mithal",
@@ -3617,13 +3617,13 @@
     },
     {
       "id": "form-amr-iv-x",
-      "english": "Form IV puts an extra hamza in front: أَقْطِعْ. Form X puts a س and a ت there, and its alif is only there because we can't start on a sukūn: اِسْتَقْطِعْ.",
-      "arabicExample": "أَقْطِعْ · اِسْتَقْطِعْ"
+      "english": "Form IV puts an extra hamza in front: أَفْعِلْ. Form X puts a س and a ت there, and its alif is only there because we can't start on a sukūn: اِسْتَفْعِلْ.",
+      "arabicExample": "أَفْعِلْ · اِسْتَفْعِلْ"
     },
     {
       "id": "form-amr-v-vi",
       "english": "Both have an extra ت in front. After that Form V is just Form II, so it has a shadda on the ع kalima. Form VI is just Form III, so it has an alif after the ف kalima.",
-      "arabicExample": "تَقَطَّعْ · تَقَاطَعْ"
+      "arabicExample": "تَفَعَّلْ · تَفَاعَلْ"
     },
     {
       "id": "form-amr-v-vi-hamza",
@@ -3638,12 +3638,12 @@
     {
       "id": "form-amr-v-vii",
       "english": "Form V is Form II with an extra ت in front, so it has the ت and a shadda on the ع kalima. Form VII has an extra ن there instead.",
-      "arabicExample": "تَقَطَّعْ · اِنْقَطِعْ"
+      "arabicExample": "تَفَعَّلْ · اِنْفَعِلْ"
     },
     {
       "id": "form-amr-v-viii",
-      "english": "Both have an extra ت. In Form V it's before the ف kalima, and there's a shadda on the ع kalima: تَقَطَّعْ. In Form VIII it's after the ف kalima: اِقْتَطِعْ.",
-      "arabicExample": "تَقَطَّعْ · اِقْتَطِعْ"
+      "english": "Both have an extra ت. In Form V it's before the ف kalima, and there's a shadda on the ع kalima: تَفَعَّلْ. In Form VIII it's after the ف kalima: اِفْتَعِلْ.",
+      "arabicExample": "تَفَعَّلْ · اِفْتَعِلْ"
     },
     {
       "id": "form-amr-v-viii-mithal",
@@ -3652,18 +3652,18 @@
     },
     {
       "id": "form-amr-v-x",
-      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَقْطِعْ. Form V has just the ت, and then a shadda on the ع kalima like in Form II: تَقَطَّعْ.",
-      "arabicExample": "تَقَطَّعْ · اِسْتَقْطِعْ"
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَفْعِلْ. Form V has just the ت, and then a shadda on the ع kalima like in Form II: تَفَعَّلْ.",
+      "arabicExample": "تَفَعَّلْ · اِسْتَفْعِلْ"
     },
     {
       "id": "form-amr-vi-vii",
       "english": "Form VI is Form III with an extra ت in front, so it has the ت and an alif after the ف kalima. Form VII has an extra ن there instead.",
-      "arabicExample": "تَقَاطَعْ · اِنْقَطِعْ"
+      "arabicExample": "تَفَاعَلْ · اِنْفَعِلْ"
     },
     {
       "id": "form-amr-vi-viii",
-      "english": "Both have an extra ت. In Form VI it's before the ف kalima, and there's an alif after that: تَقَاطَعْ. In Form VIII it's after the ف kalima: اِقْتَطِعْ.",
-      "arabicExample": "تَقَاطَعْ · اِقْتَطِعْ"
+      "english": "Both have an extra ت. In Form VI it's before the ف kalima, and there's an alif after that: تَفَاعَلْ. In Form VIII it's after the ف kalima: اِفْتَعِلْ.",
+      "arabicExample": "تَفَاعَلْ · اِفْتَعِلْ"
     },
     {
       "id": "form-amr-vi-viii-mithal",
@@ -3672,28 +3672,28 @@
     },
     {
       "id": "form-amr-vi-x",
-      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَقْطِعْ. Form VI has just the ت, and then an alif after the ف kalima like in Form III: تَقَاطَعْ.",
-      "arabicExample": "تَقَاطَعْ · اِسْتَقْطِعْ"
+      "english": "Both have an extra ت. If there's an extra س before it, it's Form X: اِسْتَفْعِلْ. Form VI has just the ت, and then an alif after the ف kalima like in Form III: تَفَاعَلْ.",
+      "arabicExample": "تَفَاعَلْ · اِسْتَفْعِلْ"
     },
     {
       "id": "form-amr-vii-viii",
-      "english": "Form VII puts an extra ن before the ف kalima, and Form VIII puts an extra ت after it. In اِنْتَصِرْ the ن is the ف kalima and only the ت is extra, so that's Form VIII.",
-      "arabicExample": "اِنْقَطِعْ · اِنْتَصِرْ"
+      "english": "Form VII puts an extra ن before the ف kalima, and Form VIII puts an extra ت after it. If the ن is the root's own ف kalima and only the ت is extra, that's Form VIII.",
+      "arabicExample": "اِنْفَعِلْ · اِفْتَعِلْ"
     },
     {
       "id": "form-amr-vii-viii-mithal",
       "english": "Mithāl verbs don't come in Form VII, so this is Form VIII. Here the wāw is hard to say right before the extra ت, so it turns into a ت and joins it: اِتَّصِلْ, not اِوْتَصِلْ.",
-      "arabicExample": "اِنْقَطِعْ · اِتَّصِلْ"
+      "arabicExample": "اِنْفَعِلْ · اِتَّصِلْ"
     },
     {
       "id": "form-amr-vii-x",
       "english": "Both add at the front, right before the ف kalima. Form VII adds a ن, and Form X adds a س and a ت.",
-      "arabicExample": "اِنْقَطِعْ · اِسْتَقْطِعْ"
+      "arabicExample": "اِنْفَعِلْ · اِسْتَفْعِلْ"
     },
     {
       "id": "form-amr-viii-x",
-      "english": "Form VIII puts an extra ت after the ف kalima. Form X puts an extra س and ت in front. In اِسْتَمِعْ the س is the ف kalima and only the ت is extra, so that's Form VIII.",
-      "arabicExample": "اِسْتَمِعْ · اِسْتَقْطِعْ"
+      "english": "Form VIII puts an extra ت after the ف kalima. Form X puts an extra س and ت in front. If the س is the root's own ف kalima and only the ت is extra, that's Form VIII.",
+      "arabicExample": "اِفْتَعِلْ · اِسْتَفْعِلْ"
     },
     {
       "id": "form-amr-viii-x-mithal",
@@ -3713,7 +3713,7 @@
     {
       "id": "form-i-or-iv-in-mudari",
       "english": "There's no extra letter here, so it's Form I or Form IV, and both are right. In the majhūl Form I has a ḍamma on the prefix too, and we drop Form IV's hamza, so they're written the same.",
-      "arabicExample": "يُقْطَعُ"
+      "arabicExample": "يُفْعَلُ"
     },
     {
       "id": "form-iii-or-iv-hamza-first",
@@ -3723,97 +3723,97 @@
     {
       "id": "from-meaning-will-not-is-lan",
       "english": "For 'will not' use لَنْ, and that makes the muḍāriʿ manṣūb.",
-      "arabicExample": "لَنْ يَنْصُرَ · لَنْ يُنْصَرَ"
+      "arabicExample": "لَنْ يَفْعُلَ · لَنْ يُفْعَلَ"
     },
     {
       "id": "from-meaning-did-not-is-lam",
       "english": "For 'did not' or 'was not' use لَمْ, and that makes the muḍāriʿ majzūm. The meaning is past, but the verb is still a muḍāriʿ.",
-      "arabicExample": "لَمْ يَنْصُرْ · لَمْ يُنْصَرْ"
+      "arabicExample": "لَمْ يَفْعُلْ · لَمْ يُفْعَلْ"
     },
     {
       "id": "from-meaning-past-or-present",
-      "english": "If it already happened, like 'helped', it's the māḍī. If it's happening now or later, like 'helps' or 'will help', it's the muḍāriʿ.",
-      "arabicExample": "نَصَرَ · يَنْصُرُ"
+      "english": "If it already happened, like 'did', it's the māḍī. If it's happening now or later, like 'does' or 'will do', it's the muḍāriʿ.",
+      "arabicExample": "فَعَلَ · يَفْعُلُ"
     },
     {
       "id": "from-meaning-command-is-amr",
-      "english": "If you're telling someone to do it, like 'help!', it's the amr.",
-      "arabicExample": "اُنْصُرْ"
+      "english": "If you're telling someone to do it, like 'do!', it's the amr.",
+      "arabicExample": "اُفْعُلْ"
     },
     {
       "id": "gender-masculine-madi",
       "english": "A māḍī with no ending is masculine. The endings ـَا and ـوا and ـتَ and ـتُم are masculine too.",
-      "arabicExample": "نَصَرَ · نَصَرْتَ"
+      "arabicExample": "فَعَلَ · فَعَلْتَ"
     },
     {
       "id": "gender-feminine-madi",
       "english": "All of these endings are feminine: ـَتْ and ـَتَا and ـنَ and ـتِ and ـتُنَّ.",
-      "arabicExample": "نَصَرَتْ · نَصَرْتِ"
+      "arabicExample": "فَعَلَتْ · فَعَلْتِ"
     },
     {
       "id": "gender-antuma-both",
       "english": "There's only one أَنْتُمَا, for two men or two women. So both genders are right.",
-      "arabicExample": "نَصَرْتُمَا"
+      "arabicExample": "فَعَلْتُمَا"
     },
     {
       "id": "gender-first-person-both",
       "english": "For أَنَا and نَحْنُ it doesn't matter who's talking, so both genders are right.",
-      "arabicExample": "نَصَرْتُ · نَنْصُرُ"
+      "arabicExample": "فَعَلْتُ · نَفْعُلُ"
     },
     {
       "id": "gender-hiya-anta-both",
       "english": "This could be هِيَ or أَنْتَ. They're always written the same in the muḍāriʿ, so both genders are right.",
-      "arabicExample": "تَنْصُرُ"
+      "arabicExample": "تَفْعُلُ"
     },
     {
       "id": "gender-huma-antuma-both",
       "english": "This could be هُمَا (f) or أَنْتُمَا. They're always written the same in the muḍāriʿ, so both genders are right.",
-      "arabicExample": "تَنْصُرَانِ"
+      "arabicExample": "تَفْعُلَانِ"
     },
     {
       "id": "gender-prefix-ya-masculine",
       "english": "The prefix يـ is masculine. The only feminine one is هُنَّ, and that has ـنَ added at the end.",
-      "arabicExample": "يَنْصُرُونَ · يَنْصُرْنَ"
+      "arabicExample": "يَفْعُلُونَ · يَفْعُلْنَ"
     },
     {
       "id": "gender-antum-masculine",
       "english": "The prefix تـ with ـونَ is أَنْتُمْ, so it's masculine. Once the nūn drops it's ـوا.",
-      "arabicExample": "تَنْصُرُونَ · لَنْ تَنْصُرُوا"
+      "arabicExample": "تَفْعُلُونَ · لَنْ تَفْعُلُوا"
     },
     {
       "id": "gender-feminine-mudari",
       "english": "An added ـنَ is feminine, and so is ـينَ for أَنْتِ. Once that nūn drops it's just ـي.",
-      "arabicExample": "يَنْصُرْنَ · تَنْصُرِينَ"
+      "arabicExample": "يَفْعُلْنَ · تَفْعُلِينَ"
     },
     {
       "id": "gender-masculine-amr",
       "english": "An amr with no ending is masculine, and so is one with ـوا.",
-      "arabicExample": "اُنْصُرْ · اُنْصُرُوا"
+      "arabicExample": "اُفْعُلْ · اُفْعُلُوا"
     },
     {
       "id": "gender-feminine-amr",
       "english": "An amr with ـي or ـنَ added at the end is feminine.",
-      "arabicExample": "اُنْصُرِي · اُنْصُرْنَ"
+      "arabicExample": "اُفْعُلِي · اُفْعُلْنَ"
     },
     {
       "id": "irab-two-tenses",
       "english": "This is a māḍī for هُوَ, and that's mabnī. It's also what أَنَا looks like after لَنْ, and that's manṣūb. So both are right.",
-      "arabicExample": "أُقْطِعَ · لَنْ أُقْطِعَ"
+      "arabicExample": "أُفْعِلَ · لَنْ أُفْعِلَ"
     },
     {
       "id": "irab-past-and-command-mabni",
       "english": "The māḍī and the amr are always mabnī. Only the muḍāriʿ can be marfūʿ, manṣūb or majzūm.",
-      "arabicExample": "نَصَرَ · اُنْصُرْ"
+      "arabicExample": "فَعَلَ · اُفْعُلْ"
     },
     {
       "id": "irab-nun-al-niswa-mabni",
       "english": "The nūn of هُنَّ and أَنْتُنَّ never drops, because they're mabnī. So the word stays the same after لَنْ and لَمْ.",
-      "arabicExample": "يَنْصُرْنَ · لَمْ يَنْصُرْنَ"
+      "arabicExample": "يَفْعُلْنَ · لَمْ يَفْعُلْنَ"
     },
     {
       "id": "irab-mudari-takes-irab",
       "english": "In the muḍāriʿ only هُنَّ and أَنْتُنَّ are mabnī. Everyone else is marfūʿ, manṣūb or majzūm.",
-      "arabicExample": "يَنْصُرْنَ · يَنْصُرُ"
+      "arabicExample": "يَفْعُلْنَ · يَفْعُلُ"
     },
     {
       "id": "irab-marfu-and-mabni-alike",
@@ -3828,12 +3828,12 @@
     {
       "id": "irab-damma-or-fatha",
       "english": "A ḍamma at the end is marfūʿ, and a fatḥa is manṣūb.",
-      "arabicExample": "يَنْصُرُ · لَنْ يَنْصُرَ"
+      "arabicExample": "يَفْعُلُ · لَنْ يَفْعُلَ"
     },
     {
       "id": "irab-damma-or-sukun",
       "english": "A ḍamma at the end is marfūʿ, and a sukūn is majzūm.",
-      "arabicExample": "يَنْصُرُ · لَمْ يَنْصُرْ"
+      "arabicExample": "يَفْعُلُ · لَمْ يَفْعُلْ"
     },
     {
       "id": "irab-damma-or-sukun-ajwaf",
@@ -3843,7 +3843,7 @@
     {
       "id": "irab-fatha-or-sukun",
       "english": "A fatḥa at the end is manṣūb, and a sukūn is majzūm.",
-      "arabicExample": "لَنْ يَنْصُرَ · لَمْ يَنْصُرْ"
+      "arabicExample": "لَنْ يَفْعُلَ · لَمْ يَفْعُلْ"
     },
     {
       "id": "irab-fatha-or-sukun-ajwaf",
@@ -3853,12 +3853,12 @@
     {
       "id": "irab-nun-kept-or-dropped",
       "english": "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it. Only the nūn of هُنَّ and أَنْتُنَّ always stays, because they're mabnī.",
-      "arabicExample": "يَنْصُرُونَ · لَنْ يَنْصُرُوا"
+      "arabicExample": "يَفْعُلُونَ · لَنْ يَفْعُلُوا"
     },
     {
       "id": "irab-nun-dropped-in-both",
       "english": "Majzūm only looks different from manṣūb for he, she, I and we (and أَنْتَ, written like هِيَ). Everyone else just drops the nūn in both, so both are right.",
-      "arabicExample": "لَنْ يَنْصُرُوا · لَمْ يَنْصُرُوا"
+      "arabicExample": "لَنْ يَفْعُلُوا · لَمْ يَفْعُلُوا"
     },
     {
       "id": "irab-naqis-jazm-drops",
@@ -3883,22 +3883,22 @@
     {
       "id": "number-singular-madi",
       "english": "A māḍī with no ending is singular. So is one with just a ت at the end, whatever is on it.",
-      "arabicExample": "نَصَرَ · نَصَرَتْ · نَصَرْتُ"
+      "arabicExample": "فَعَلَ · فَعَلَتْ · فَعَلْتُ"
     },
     {
       "id": "number-dual-madi",
       "english": "For two there's always an alif at the end: ـَا or ـَتَا or ـتُمَا.",
-      "arabicExample": "نَصَرَا · نَصَرْتُمَا"
+      "arabicExample": "فَعَلَا · فَعَلْتُمَا"
     },
     {
       "id": "number-plural-madi",
       "english": "The endings ـوا and ـنَ and ـتُم and ـتُنَّ and ـنَا are plural.",
-      "arabicExample": "نَصَرُوا · نَصَرْنَا"
+      "arabicExample": "فَعَلُوا · فَعَلْنَا"
     },
     {
       "id": "number-singular-mudari",
       "english": "A muḍāriʿ with no ending is singular, unless the prefix is نـ. The ending ـينَ is singular too, or just ـي once the nūn drops.",
-      "arabicExample": "تَنْصُرُ · تَنْصُرِينَ"
+      "arabicExample": "تَفْعُلُ · تَفْعُلِينَ"
     },
     {
       "id": "number-anti-antunna-both",
@@ -3908,67 +3908,67 @@
     {
       "id": "number-dual-mudari",
       "english": "The ending ـَانِ is for two. Once the nūn drops it's just ـَا.",
-      "arabicExample": "يَنْصُرَانِ · لَنْ يَنْصُرَا"
+      "arabicExample": "يَفْعُلَانِ · لَنْ يَفْعُلَا"
     },
     {
       "id": "number-plural-mudari",
       "english": "The endings ـونَ and ـنَ are plural, and so is the prefix نـ. Once the nūn of ـونَ drops it's ـوا.",
-      "arabicExample": "يَنْصُرُونَ · نَنْصُرُ"
+      "arabicExample": "يَفْعُلُونَ · نَفْعُلُ"
     },
     {
       "id": "number-singular-amr",
       "english": "An amr with no ending is singular, and so is one with ـي added.",
-      "arabicExample": "اُنْصُرْ · اُنْصُرِي"
+      "arabicExample": "اُفْعُلْ · اُفْعُلِي"
     },
     {
       "id": "number-dual-amr",
       "english": "The ending ـَا is for two.",
-      "arabicExample": "اُنْصُرَا"
+      "arabicExample": "اُفْعُلَا"
     },
     {
       "id": "number-plural-amr",
       "english": "An amr with ـوا or ـنَ added at the end is plural.",
-      "arabicExample": "اُنْصُرُوا · اُنْصُرْنَ"
+      "arabicExample": "اُفْعُلُوا · اُفْعُلْنَ"
     },
     {
       "id": "person-first-madi",
       "english": "The endings ـتُ and ـنَا are 1st person.",
-      "arabicExample": "نَصَرْتُ · نَصَرْنَا"
+      "arabicExample": "فَعَلْتُ · فَعَلْنَا"
     },
     {
       "id": "person-second-madi",
       "english": "The endings ـتَ and ـتِ and ـتُمَا and ـتُم and ـتُنَّ all mean you, so they're 2nd person.",
-      "arabicExample": "نَصَرْتَ · نَصَرْتُم"
+      "arabicExample": "فَعَلْتَ · فَعَلْتُم"
     },
     {
       "id": "person-third-madi",
       "english": "A māḍī with no ending is 3rd person. The endings ـَا and ـوا and ـَتْ and ـَتَا and ـنَ are 3rd person too.",
-      "arabicExample": "نَصَرَ · نَصَرَتْ"
+      "arabicExample": "فَعَلَ · فَعَلَتْ"
     },
     {
       "id": "person-first-mudari",
       "english": "The prefixes أ and نـ are 1st person. Nobody else ever uses them.",
-      "arabicExample": "أَنْصُرُ · نَنْصُرُ"
+      "arabicExample": "أَفْعُلُ · نَفْعُلُ"
     },
     {
       "id": "person-second-mudari",
       "english": "The prefix تـ is 2nd person. Just remember that هِيَ and هُمَا (f) use it too.",
-      "arabicExample": "تَنْصُرُونَ · تَنْصُرُ"
+      "arabicExample": "تَفْعُلُونَ · تَفْعُلُ"
     },
     {
       "id": "person-third-mudari",
       "english": "The prefix يـ is always 3rd person. The prefix تـ is 3rd person only for هِيَ and هُمَا (f).",
-      "arabicExample": "يَنْصُرُ · تَنْصُرُ"
+      "arabicExample": "يَفْعُلُ · تَفْعُلُ"
     },
     {
       "id": "person-second-amr",
       "english": "An amr is always 2nd person, because you're telling someone to do something.",
-      "arabicExample": "اُنْصُرْ"
+      "arabicExample": "اُفْعُلْ"
     },
     {
       "id": "produce-raf-damma",
       "english": "With no ending added, marfūʿ is just a ḍamma on the last letter.",
-      "arabicExample": "يَنْصُرُ"
+      "arabicExample": "يَفْعُلُ"
     },
     {
       "id": "produce-raf-naqis-bare",
@@ -3978,17 +3978,17 @@
     {
       "id": "produce-nun-kept",
       "english": "In marfūʿ you keep the nūn at the end. It has a kasra after an alif, and a fatḥa after a wāw or yāʾ.",
-      "arabicExample": "يَنْصُرَانِ · يَنْصُرُونَ"
+      "arabicExample": "يَفْعُلَانِ · يَفْعُلُونَ"
     },
     {
       "id": "produce-nun-al-niswa",
       "english": "For هُنَّ and أَنْتُنَّ it always ends in a nūn with a fatḥa. They're mabnī, so nothing changes after لَنْ or لَمْ.",
-      "arabicExample": "يَنْصُرْنَ · لَنْ يَنْصُرْنَ"
+      "arabicExample": "يَفْعُلْنَ · لَنْ يَفْعُلْنَ"
     },
     {
       "id": "produce-nasb-fatha",
       "english": "With no ending added, manṣūb is just a fatḥa on the last letter.",
-      "arabicExample": "لَنْ يَنْصُرَ"
+      "arabicExample": "لَنْ يَفْعُلَ"
     },
     {
       "id": "produce-nasb-naqis",
@@ -3998,12 +3998,12 @@
     {
       "id": "produce-nun-dropped",
       "english": "In manṣūb and majzūm you drop the nūn. If that leaves a wāw at the end, write an alif after it, but don't say it.",
-      "arabicExample": "يَنْصُرُونَ · لَنْ يَنْصُرُوا"
+      "arabicExample": "يَفْعُلُونَ · لَنْ يَفْعُلُوا"
     },
     {
       "id": "produce-jazm-sukun",
       "english": "With no ending added, majzūm is just a sukūn on the last letter.",
-      "arabicExample": "لَمْ يَنْصُرْ"
+      "arabicExample": "لَمْ يَفْعُلْ"
     },
     {
       "id": "produce-jazm-hollow",
@@ -4023,17 +4023,17 @@
     {
       "id": "produce-madi-ta",
       "english": "The vowel on the ت tells you who it is. A ḍamma is أَنَا, a fatḥa is أَنْتَ and a kasra is أَنْتِ.",
-      "arabicExample": "نَصَرْتُ · نَصَرْتَ · نَصَرْتِ"
+      "arabicExample": "فَعَلْتُ · فَعَلْتَ · فَعَلْتِ"
     },
     {
       "id": "produce-madi-huwa-fatha",
       "english": "For هُوَ the māḍī just ends in a fatḥa, with nothing added.",
-      "arabicExample": "نَصَرَ"
+      "arabicExample": "فَعَلَ"
     },
     {
       "id": "produce-madi-hiya-sukun",
       "english": "For هِيَ the māḍī ends in a ت with a sukūn. With a vowel on it, it would be you or me.",
-      "arabicExample": "نَصَرَتْ"
+      "arabicExample": "فَعَلَتْ"
     },
     {
       "id": "produce-madi-hiya-naqis",
@@ -4043,7 +4043,7 @@
     {
       "id": "produce-madi-hum-waw-alif",
       "english": "For هُمْ the māḍī ends in a wāw, and you write an alif after it. You don't say that alif.",
-      "arabicExample": "نَصَرُوا"
+      "arabicExample": "فَعَلُوا"
     },
     {
       "id": "produce-madi-hum-naqis",
@@ -4053,17 +4053,17 @@
     {
       "id": "produce-amr-ends-as-majzum",
       "english": "The amr ends exactly how majzūm ends, because that's what we make it from.",
-      "arabicExample": "لَمْ تَنْصُرْ · اُنْصُرْ"
+      "arabicExample": "لَمْ تَفْعُلْ · اُفْعُلْ"
     },
     {
       "id": "produce-mudari-form-i-vowels",
       "english": "In Form I the prefix has a fatḥa. The vowel on the ع kalima depends on the verb's bāb, so you have to know it.",
-      "arabicExample": "يَنْصُرُ · يَضْرِبُ · يَفْتَحُ"
+      "arabicExample": "يَفْعُلُ · يَفْعِلُ · يَفْعَلُ"
     },
     {
       "id": "produce-mudari-forms-ii-to-iv-vowels",
       "english": "In Forms II, III and IV the prefix gets a ḍamma, even in the maʿrūf, and the ع kalima gets a kasra.",
-      "arabicExample": "يُقَطِّعُ · يُقْطِعُ"
+      "arabicExample": "يُفَعِّلُ · يُفْعِلُ"
     },
     {
       "id": "produce-mudari-mudaaf-kasra",
@@ -4073,42 +4073,42 @@
     {
       "id": "produce-mudari-forms-v-and-vi-vowels",
       "english": "In Forms V and VI the prefix has a fatḥa, and so does everything after it up to the ل kalima.",
-      "arabicExample": "يَتَقَطَّعُ · يَتَقَاطَعُ"
+      "arabicExample": "يَتَفَعَّلُ · يَتَفَاعَلُ"
     },
     {
       "id": "produce-mudari-forms-vii-to-x-vowels",
       "english": "In Forms VII, VIII and X the prefix has a fatḥa, and the ع kalima gets a kasra.",
-      "arabicExample": "يَنْقَطِعُ · يَسْتَقْطِعُ"
+      "arabicExample": "يَنْفَعِلُ · يَسْتَفْعِلُ"
     },
     {
       "id": "produce-mudari-majhul-vowels",
       "english": "In the majhūl the prefix gets a ḍamma, and after it you only get fatḥas up to the ل kalima.",
-      "arabicExample": "يُنْصَرُ · يُسْتَقْطَعُ"
+      "arabicExample": "يُفْعَلُ · يُسْتَفْعَلُ"
     },
     {
       "id": "produce-mudari-prefix-vowel",
       "english": "In the majhūl the prefix always has a ḍamma. In the maʿrūf only Forms II, III and IV have one, and the rest have a fatḥa.",
-      "arabicExample": "يُنْصَرُ · يُقْطِعُ · يَنْصُرُ"
+      "arabicExample": "يُفْعَلُ · يُفْعِلُ · يَفْعُلُ"
     },
     {
       "id": "produce-madi-form-i-vowels",
       "english": "In Form I the māḍī starts with a fatḥa. The vowel on the ع kalima depends on the verb's bāb, so you have to know it.",
-      "arabicExample": "نَصَرَ · شَرِبَ · كَرُمَ"
+      "arabicExample": "فَعَلَ · فَعِلَ · فَعُلَ"
     },
     {
       "id": "produce-madi-forms-ii-to-vi-vowels",
       "english": "In Forms II to VI the maʿrūf māḍī only has fatḥas before the ل kalima. There's no kasra or ḍamma anywhere.",
-      "arabicExample": "قَطَّعَ · تَقَاطَعَ"
+      "arabicExample": "فَعَّلَ · تَفَاعَلَ"
     },
     {
       "id": "produce-madi-forms-vii-to-x-vowels",
       "english": "In Forms VII, VIII and X the māḍī starts on an alif with a kasra. After that it's only fatḥas up to the ل kalima.",
-      "arabicExample": "اِنْقَطَعَ · اِسْتَقْطَعَ"
+      "arabicExample": "اِنْفَعَلَ · اِسْتَفْعَلَ"
     },
     {
       "id": "produce-madi-majhul-vowels",
       "english": "In the māḍī majhūl the ع kalima gets a kasra, and every vowel before it is a ḍamma.",
-      "arabicExample": "نُصِرَ · اُسْتُقْطِعَ"
+      "arabicExample": "فُعِلَ · اُسْتُفْعِلَ"
     },
     {
       "id": "produce-madi-majhul-mudaaf",
@@ -4118,32 +4118,32 @@
     {
       "id": "produce-madi-first-vowel",
       "english": "The māḍī majhūl always starts with a ḍamma. The maʿrūf starts with a fatḥa, but in Forms VII, VIII and X it's an alif with a kasra.",
-      "arabicExample": "نُصِرَ · نَصَرَ · اِنْقَطَعَ"
+      "arabicExample": "فُعِلَ · فَعَلَ · اِنْفَعَلَ"
     },
     {
       "id": "produce-amr-form-i-vowels",
       "english": "If the ع kalima has a ḍamma, the alif in front gets a ḍamma too. With a fatḥa or a kasra, the alif gets a kasra.",
-      "arabicExample": "اُنْصُرْ · اِضْرِبْ · اِفْتَحْ"
+      "arabicExample": "اُفْعُلْ · اِفْعِلْ · اِفْعَلْ"
     },
     {
       "id": "produce-amr-drops-the-prefix",
       "english": "For the amr, take the majzūm muḍāriʿ and drop the prefix. All the other vowels stay the same.",
-      "arabicExample": "لَمْ تُقَطِّعْ · قَطِّعْ"
+      "arabicExample": "لَمْ تُفَعِّلْ · فَعِّلْ"
     },
     {
       "id": "produce-amr-form-iv-vowels",
       "english": "Form IV's amr starts with the form's own hamza, always with a fatḥa. The rest is just the majzūm muḍāriʿ without its prefix.",
-      "arabicExample": "لَمْ تُقْطِعْ · أَقْطِعْ"
+      "arabicExample": "لَمْ تُفْعِلْ · أَفْعِلْ"
     },
     {
       "id": "produce-amr-forms-vii-to-x-vowels",
       "english": "For the amr, take the majzūm muḍāriʿ and drop the prefix. That leaves a sukūn at the front, so we add an alif with a kasra.",
-      "arabicExample": "لَمْ تَنْقَطِعْ · اِنْقَطِعْ"
+      "arabicExample": "لَمْ تَنْفَعِلْ · اِنْفَعِلْ"
     },
     {
       "id": "produce-form-ii-letters",
       "english": "Form II just puts a shadda on the ع kalima. It doesn't add any other letters.",
-      "arabicExample": "قَطَّعَ · يُقَطِّعُ"
+      "arabicExample": "فَعَّلَ · يُفَعِّلُ"
     },
     {
       "id": "produce-form-ii-letters-ajwaf",
@@ -4153,7 +4153,7 @@
     {
       "id": "produce-form-iii-letters",
       "english": "Form III adds an alif after the ف kalima. In the māḍī majhūl the ḍamma turns it into a wāw.",
-      "arabicExample": "قَاطَعَ · قُوطِعَ"
+      "arabicExample": "فَاعَلَ · فُوعِلَ"
     },
     {
       "id": "produce-form-iii-letters-ajwaf",
@@ -4162,8 +4162,8 @@
     },
     {
       "id": "produce-form-iv-letters",
-      "english": "Form IV adds a hamza in front, in the māḍī and the amr. The muḍāriʿ drops it and just has the prefix: يُقْطِعُ, not يُؤَقْطِعُ.",
-      "arabicExample": "أَقْطَعَ · يُقْطِعُ"
+      "english": "Form IV adds a hamza in front, in the māḍī and the amr. The muḍāriʿ drops it and just has the prefix: يُفْعِلُ, not يُؤَفْعِلُ.",
+      "arabicExample": "أَفْعَلَ · يُفْعِلُ"
     },
     {
       "id": "produce-form-iv-letters-mithal-ya",
@@ -4178,7 +4178,7 @@
     {
       "id": "produce-form-v-letters",
       "english": "Form V is just Form II with an extra ت. So you need the ت before the ف kalima and the shadda on the ع kalima.",
-      "arabicExample": "تَقَطَّعَ · يَتَقَطَّعُ"
+      "arabicExample": "تَفَعَّلَ · يَتَفَعَّلُ"
     },
     {
       "id": "produce-form-v-letters-ajwaf",
@@ -4188,7 +4188,7 @@
     {
       "id": "produce-form-vi-letters",
       "english": "Form VI is just Form III with an extra ت. So you need the ت before the ف kalima and the alif after it. In the māḍī majhūl that alif is a wāw.",
-      "arabicExample": "تَقَاطَعَ · تُنُوزِعَ"
+      "arabicExample": "تَفَاعَلَ · تُفُوعِلَ"
     },
     {
       "id": "produce-form-vi-letters-ajwaf",
@@ -4198,17 +4198,17 @@
     {
       "id": "produce-form-vii-letters",
       "english": "Form VII adds a ن right before the ف kalima.",
-      "arabicExample": "اِنْقَطَعَ · يَنْقَطِعُ"
+      "arabicExample": "اِنْفَعَلَ · يَنْفَعِلُ"
     },
     {
       "id": "produce-form-viii-letters",
       "english": "Form VIII adds a ت right after the ف kalima.",
-      "arabicExample": "اِقْتَطَعَ · يَقْتَطِعُ"
+      "arabicExample": "اِفْتَعَلَ · يَفْتَعِلُ"
     },
     {
       "id": "produce-form-x-letters",
       "english": "Form X adds a س and a ت right before the ف kalima.",
-      "arabicExample": "اِسْتَقْطَعَ · يَسْتَقْطِعُ"
+      "arabicExample": "اِسْتَفْعَلَ · يَسْتَفْعِلُ"
     },
     {
       "id": "produce-form-x-letters-ajwaf",
@@ -4218,52 +4218,52 @@
     {
       "id": "tense-prefix-in-front",
       "english": "If there is one of the ʿalāmat al-muḍāriʿ أ ن ي ت in front of the root it means the verb is a muḍāriʿ.",
-      "arabicExample": "نَصَرَ · يَنْصُرُ"
+      "arabicExample": "فَعَلَ · يَفْعُلُ"
     },
     {
       "id": "tense-form-iv-hamza",
       "english": "The hamza in front of a Form IV māḍī comes from the form. In the muḍāriʿ we drop it and put the prefix there, and that always has a ḍamma.",
-      "arabicExample": "أَقْطَعَ · يُقْطِعُ"
+      "arabicExample": "أَفْعَلَ · يُفْعِلُ"
     },
     {
       "id": "tense-form-v-or-vi-ta",
       "english": "The ت in front of Forms V and VI comes from the form, so it doesn't make the word a muḍāriʿ. A muḍāriʿ has its prefix before that ت.",
-      "arabicExample": "تَقَطَّعَ · يَتَقَطَّعُ"
+      "arabicExample": "تَفَعَّلَ · يَتَفَعَّلُ"
     },
     {
       "id": "tense-hamzat-al-wasl",
       "english": "Forms VII, VIII and X start on a sukūn, so the māḍī needs an alif in front. The muḍāriʿ has its prefix there, so it doesn't need one.",
-      "arabicExample": "اِنْقَطَعَ · يَنْقَطِعُ"
+      "arabicExample": "اِنْفَعَلَ · يَنْفَعِلُ"
     },
     {
       "id": "tense-amr-keeps-majzum-vowels",
       "english": "The amr is just the majzūm muḍāriʿ with the prefix taken off, so it has the muḍāriʿ's vowels and not the māḍī's. It ends like majzūm too.",
-      "arabicExample": "لَمْ تَنْصُرْ · اُنْصُرْ"
+      "arabicExample": "لَمْ تَفْعُلْ · اُفْعُلْ"
     },
     {
       "id": "tense-form-iv-madi-or-amr",
-      "english": "Both start with Form IV's own hamza. After it the amr goes like the majzūm muḍāriʿ, so لَمْ تُقْطِعْ gives you أَقْطِعْ.",
-      "arabicExample": "أَقْطَعَ · أَقْطِعْ"
+      "english": "Both start with Form IV's own hamza. After it the amr goes like the majzūm muḍāriʿ, so لَمْ تُفْعِلْ gives you أَفْعِلْ.",
+      "arabicExample": "أَفْعَلَ · أَفْعِلْ"
     },
     {
       "id": "tense-form-v-or-vi-ending",
       "english": "In Forms V and VI the amr and the maʿrūf māḍī are the same right up to the ending, so look there. The amr ends like majzūm.",
-      "arabicExample": "تَقَطَّعَ · تَقَطَّعْ"
+      "arabicExample": "تَفَعَّلَ · تَفَعَّلْ"
     },
     {
       "id": "tense-prefix-kept-in-jazm",
       "english": "If the prefix is there, it's a muḍāriʿ, no matter how the word ends. We take the prefix off to make the amr.",
-      "arabicExample": "تَنْصُرُ · اُنْصُرْ"
+      "arabicExample": "تَفْعُلُ · اُفْعُلْ"
     },
     {
       "id": "tense-form-iv-amr",
       "english": "Form IV's amr starts with the form's own hamza, and that has a fatḥa. A muḍāriʿ starts with its prefix, and in Form IV that always has a ḍamma.",
-      "arabicExample": "أَقْطِعْ · أُقْطِعُ"
+      "arabicExample": "أَفْعِلْ · أُفْعِلُ"
     },
     {
       "id": "tense-form-v-or-vi-amr",
       "english": "The ت in front of Forms V and VI comes from the form, so the amr keeps it. A muḍāriʿ has its prefix before that ت.",
-      "arabicExample": "تَقَطَّعْ · تَتَقَطَّعُ"
+      "arabicExample": "تَفَعَّلْ · تَتَفَعَّلُ"
     },
     {
       "id": "tense-madi-and-amr-alike",
@@ -4273,17 +4273,17 @@
     {
       "id": "tense-madi-and-amr-alike-form-v-or-vi",
       "english": "The māḍī and the amr are spelled the same here, so either one is right. The ت in front comes from the form, so it's not a muḍāriʿ prefix.",
-      "arabicExample": "تَقَطَّعُوا · يَتَقَطَّعُونَ"
+      "arabicExample": "تَفَعَّلُوا · يَتَفَعَّلُونَ"
     },
     {
       "id": "tense-madi-and-mudari-alike",
       "english": "This is a māḍī majhūl for هُوَ and also a muḍāriʿ for أَنَا after لَنْ, so either one is right. Form IV's amr has a fatḥa on its hamza.",
-      "arabicExample": "أُقْطِعَ · أَقْطِعْ"
+      "arabicExample": "أُفْعِلَ · أَفْعِلْ"
     },
     {
       "id": "voice-two-tenses",
       "english": "This is also a word in another tense with another voice, so both are right. One like مُدَّ is a māḍī majhūl and also an amr.",
-      "arabicExample": "مُدَّ · أُقْطِعَ"
+      "arabicExample": "مُدَّ · أُفْعِلَ"
     },
     {
       "id": "voice-written-the-same",
@@ -4298,7 +4298,7 @@
     {
       "id": "voice-before-the-last-letter",
       "english": "In Forms II, III and IV even the maʿrūf has a ḍamma on the prefix, so only the ع kalima can tell them apart. A kasra is maʿrūf, a fatḥa is majhūl.",
-      "arabicExample": "يُقَطِّعُ · يُقَطَّعُ"
+      "arabicExample": "يُفَعِّلُ · يُفَعَّلُ"
     },
     {
       "id": "voice-before-the-last-letter-iii-mudaaf",
@@ -4323,7 +4323,7 @@
     {
       "id": "voice-prefix-damma",
       "english": "A ḍamma on the prefix means majhūl. A fatḥa means maʿrūf.",
-      "arabicExample": "يُنْصَرُ · يَنْصُرُ"
+      "arabicExample": "يُفْعَلُ · يَفْعُلُ"
     },
     {
       "id": "voice-prefix-damma-mithal-waw",
@@ -4363,7 +4363,7 @@
     {
       "id": "voice-alif-turns-into-waw",
       "english": "A ḍamma at the start and a kasra on the ع kalima means majhūl. The ḍamma also turns the form's extra alif into a wāw.",
-      "arabicExample": "قُوطِعَ · قَاطَعَ"
+      "arabicExample": "فُوعِلَ · فَاعَلَ"
     },
     {
       "id": "voice-naqis-alif-turns-into-waw",
@@ -4388,7 +4388,7 @@
     {
       "id": "voice-damma-then-kasra",
       "english": "A ḍamma at the start and a kasra on the ع kalima means majhūl. Anything else is maʿrūf.",
-      "arabicExample": "نُصِرَ · نَصَرَ"
+      "arabicExample": "فُعِلَ · فَعَلَ"
     }
   ]
 }
