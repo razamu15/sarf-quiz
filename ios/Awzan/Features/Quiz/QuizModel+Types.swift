@@ -230,7 +230,7 @@ extension QuizModel {
     ///     Iʿrāb · picked mabnī · it is marfūʿ · why mabnī makes no word beside يَكْتُبُ · the mabnī tip
     ///     Pronoun · both are right · she, picked, هِيَ تَنْصُرُ · you (m), missed, أَنْتَ تَنْصُرُ · the tip
     ///
-    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:), which makes one per row;
+    /// Used by: QuizModel.rowExplanations(of:doerRowName:lexicon:conjugation:), which makes one per row;
     /// QuizWhySection, which draws it.
     struct RowExplanation: Equatable {
         let axis: ParseAxis
@@ -255,7 +255,7 @@ extension QuizModel {
     ///
     /// Used by: AnswerSheetContent.fullTable and RowExplanation.fullTable; QuizPeekModel, which the Quiz screen
     /// makes from it when Full table is tapped; ResultsModel.Miss.chart, which the
-    /// Results screen opens the peek on from See the table; ResultsMissTests.
+    /// Results screen opens the peek on from a miss's pop-up; ResultsMissTests.
     struct FullTableChart: Hashable {
         /// The word the question is about: its root and form name the verb.
         let wordSpec: WordSpec

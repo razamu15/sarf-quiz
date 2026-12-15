@@ -13,7 +13,7 @@ import SarfQuiz
 ///                               fourteen cells, she and you (m) outlined
 ///
 /// Used by: the Quiz screen, which makes one when the table is opened and keeps
-/// it in its QuizPopUp while the peek is open; QuizTablePeekSection, which draws it; the Results screen, the same from See the table;
+/// it in its QuizPopUp while the peek is open; QuizTablePeekSection, which draws it; the Results screen, the same from a miss's pop-up;
 /// QuizPeekModelTests.
 @MainActor
 struct QuizPeekModel {
@@ -29,7 +29,7 @@ struct QuizPeekModel {
     /// they; she, …; I, we.
     let cells: [ParadigmGridCell]
 
-    /// Used by: the Quiz screen's Full table, the Results screen's See the table,
+    /// Used by: the Quiz screen's Full table, the Results screen's miss pop-up,
     /// and QuizPeekModelTests.
     init(chart: QuizModel.FullTableChart, lexicon: LexiconService, conjugation: ConjugationService) {
         // The question's word was drawn from this lexicon, so its root is there.

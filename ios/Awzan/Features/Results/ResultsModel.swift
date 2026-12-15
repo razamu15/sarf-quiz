@@ -1,4 +1,4 @@
-// What Results shows of a finished quiz run: the score, the misses, By question, the vocabulary, the streak and the ways out.
+// What Results shows of a finished quiz run: the score, By question, the misses, the streak and the ways out.
 
 import Foundation
 import SarfCore
@@ -10,11 +10,10 @@ import SarfQuiz
 /// screen is made.
 ///
 ///     sessionKind · quizType   custom · identify             Custom setup · Break down the word
-///     score                    7 of 10 words right
+///     score                    7 of 10 words right            the ring's fraction and its fill
 ///     stoppedEarly             7 of 20 answered, when the quiz was quit; nil when finished
+///     byQuestion               doer 7/10 · form 9/10 · …     worst first, a bar each
 ///     misses                   تَنْصُرُ, كَتَبْنَا, نُصِرَ       in the order asked
-///     byQuestion               doer 7/10 · form 9/10 · …     worst first
-///     vocabulary               تَنْصُرُ “she helps / will help” · …
 ///     dayStreak                5 days, read once the session is saved
 ///     exits                    same setup again · done
 ///     doerRowName              Pronoun, as the setting says; names the doer row in By question and the misses
@@ -36,6 +35,16 @@ struct ResultsModel {
     /// word, right only if every row is.
     let score: QuizScore
 
+    /// The share of words right, from 0 to 1, as the ring fills. Nil with nothing
+    /// answered, which Results is never shown for.
+    ///
+    ///     7 of 10   →   0.7
+    ///
+    /// Used by: the Results screen's ring.
+    var scoreShare: Double? {
+        score.answered == 0 ? nil : Double(score.correct) / Double(score.answered)
+    }
+
     /// How far a quiz that was quit got: questions answered out of its length. Nil for a
     /// finished quiz, and for an endless one, which has no length to stop short of.
     let stoppedEarly: StoppedEarly?
@@ -46,10 +55,6 @@ struct ResultsModel {
     /// Each category the session judged, right out of answered, worst first. A
     /// parse card counts once in each of its rows.
     let byQuestion: [CategoryAccuracy]
-
-    /// The words the session asked about, each written word once, in the order
-    /// first asked.
-    let vocabulary: [VocabularyEntry]
 
     /// Local days in a row with an answer, today's included, read once when
     /// Results is made. Nil when the read failed, so the streak line is left out
@@ -96,7 +101,6 @@ struct ResultsModel {
         let wrongAnswers = run.answers.filter { !$0.isCorrect }
         misses = wrongAnswers.map { Miss($0, doerRowName: doerRowName) }
         byQuestion = Self.byQuestion(of: run.answers)
-        vocabulary = Self.vocabulary(of: run.answers)
         dayStreak = try? readDayStreak()
     }
 
@@ -121,39 +125,5 @@ struct ResultsModel {
             CategoryAccuracy(judgementCategory: category,
                              accuracy: Accuracy(correct: tally.correct, answered: tally.answered))
         }.sorted(by: CategoryAccuracy.isWeaker)
-    }
-
-    /// What makes two vocabulary words one entry: the root, and the word as
-    /// Results writes it. So each written word is listed once and none is
-    /// dropped: تَنْصُرُونَ (Form I) and تَسْتَنْصِرُونَ (Form X) are two entries,
-    /// and تَنْصُرُ asked as she and again as you (m) is one.
-    ///
-    /// Used by: vocabulary(of:).
-    private struct VocabularyKey: Hashable {
-        let rootKey: String
-        let word: String
-    }
-
-    /// One entry per root and written word, in the order first asked: the word
-    /// the question was about, beside its readings. A word with no reading is
-    /// left out.
-    ///
-    ///     تَنْصُرُ (she), يَنْصُرُ (he), then تَنْصُرُ (you m)   →   تَنْصُرُ · يَنْصُرُ
-    ///
-    /// Used by: init(finished:).
-    private static func vocabulary(of answers: [Answer]) -> [VocabularyEntry] {
-        var keysInOrder: [VocabularyKey] = []
-        var entries: [VocabularyKey: VocabularyEntry] = [:]
-        // CHOICE: a word with no reading has no entry and takes no place, since
-        // the section lists each word beside its reading.
-        for answer in answers where !answer.question.feedback.readings.isEmpty {
-            let word = word(of: answer.question)
-            let key = VocabularyKey(rootKey: answer.question.wordSpec.rootKey, word: word)
-            if entries[key] == nil { keysInOrder.append(key) }
-            // CHOICE: the same word asked again keeps its first place and takes the
-            // later question's readings, as a map keyed on the two does.
-            entries[key] = VocabularyEntry(word: word, readings: answer.question.feedback.readings)
-        }
-        return keysInOrder.compactMap { entries[$0] }
     }
 }

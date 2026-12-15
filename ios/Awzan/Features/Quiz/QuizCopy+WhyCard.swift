@@ -45,7 +45,7 @@ extension QuizCopy {
     ///     يُدَالَى, made up in Form III   →   It would be
     ///     anything else                →   You picked
     ///
-    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:); QuizCopyWhyCardTests.
+    /// Used by: QuizModel.rowExplanations(of:doerRowName:lexicon:conjugation:); QuizCopyWhyCardTests.
     static func whyPickedHead(_ words: WrongPickWords?) -> String {
         guard let words else { return whyYouPicked }
         switch words.pickedWord {
@@ -58,7 +58,7 @@ extension QuizCopy {
     ///
     ///     1   It is        2   Both are right        3   All three are right
     ///
-    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:); QuizCopyWhyCardTests.
+    /// Used by: QuizModel.rowExplanations(of:doerRowName:lexicon:conjugation:); QuizCopyWhyCardTests.
     static func whyRightHead(rightCount: Int) -> String {
         rightCount == 1 ? whyItIs : allAreRight(rightCount)
     }
@@ -69,7 +69,7 @@ extension QuizCopy {
     ///     تَنْصُرُ, she picked of she and you (m)      Both are right. You found one of the two.
     ///     تُسَامِي, two of its three iʿrābs picked   All three are right. You found two.
     ///
-    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:); QuizCopyWhyCardTests.
+    /// Used by: QuizModel.rowExplanations(of:doerRowName:lexicon:conjugation:); QuizCopyWhyCardTests.
     static func whyPartlyFound(_ row: PartlyFoundRow) -> String {
         let found = row.rightChips.filter(\.isPicked).count
         let right = row.rightChips.count

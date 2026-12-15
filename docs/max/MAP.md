@@ -556,7 +556,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `QuizModel+Sheet.swift` · 215 — The answer sheet once a question is checked: the verdict, the rows that were wrong, a typed miss, each missed row's tip, the chart, and what Continue does.
 - `QuizModel+SheetFacts.swift` · 101 — How a question's feedback is laid out on the answer sheet: the root and the verb beside the word, the pronoun's parts under it, the rest in the grid.
 - `QuizModel+Types.swift` · 301 — The values the Quiz model hands to its screen: the bar, the ask, the answers, Check and the answer sheet.
-- `QuizModel+Why.swift` · 57 — The Explain card of each missed row of a checked parse card: the picks against the right chips and the two words, or every right chip with its word, and the row's tip.
+- `QuizModel+Why.swift` · 75 — The Explain card of each missed row of a checked parse card: the picks against the right chips and the two words, or every right chip with its word, and the row's tip.
 - `QuizModel.swift` · 186 — What the Quiz screen shows, read off one quiz run, and the five things a student does to it.
 - `QuizOpening.swift` · 19 — What came of a tab's Start putting the quiz cover up.
 - `QuizParseAnswers.swift` · 113 — The parse card's rows: every chip to tap before Check; after it, a right row down to its pick and a missed row open.
@@ -583,18 +583,17 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `CategoryAccuracy.swift` · 25 — One judgement category's accuracy, over a run's own answers.
 - `ResultsButtonsSection.swift` · 43 — Results' ways out, docked at the bottom: Same setup again, Done.
 - `ResultsByQuestionSection.swift` · 49 — Results' By question: each question kind the session judged, by its label, with a meter and right over answered.
-- `ResultsCopy.swift` · 73 — The words Results' screen and sections print that the glossary doesn't have: its title, its section labels, its links and its counts in words.
-- `ResultsMissCard.swift` · 109 — One miss card: the word and its reading, what was said beside what was right, the tip, and a way into the table.
+- `ResultsCopy.swift` · 64 — The words Results' screen and sections print that the glossary doesn't have: its title, its section labels, its links and its counts in words.
+- `ResultsHeadSection.swift` · 71 — Results' head: the line saying where a quit quiz stopped, then the score ring beside the title, the setup and the streak.
+- `ResultsMissCard.swift` · 115 — One miss card: the word and its reading, then what was said beside what was right, each line opening its pop-up.
+- `ResultsMissPopUp.swift` · 53 — The pop-up a miss card's line opens over Results: the quiz's Explain card for that mistake, and the full table over it.
 - `ResultsMissesSection.swift` · 30 — Results' misses: the heading that counts them, and a card for each, in the order asked.
-- `ResultsModel+Misses.swift` · 36 — How Results reads one wrong answer: the word it was about, what was said beside what was right, and its tip.
-- `ResultsModel+Said.swift` · 12 — How a miss card says its tip's line.
-- `ResultsModel+Types.swift` · 114 — The values the Results model hands its screen: a miss, its names for what was said in it, a vocabulary entry and a way out.
-- `ResultsModel.swift` · 159 — What Results shows of a finished quiz run: the score, the misses, By question, the vocabulary, the streak and the ways out.
-- `ResultsScoreSection.swift` · 48 — Results' score line: the words right over the words answered, with the setup that produced it beside it.
-- `ResultsScreen.swift` · 181 — Results, the quiz cover's last page: the score, the misses first, By question, the vocabulary, the streak and the ways out.
-- `ResultsStreakLine.swift` · 25 — Results' streak line: one muted line, not a badge, or nothing when there is no streak to tell.
-- `ResultsVocabularySection.swift` · 54 — Results' vocabulary: each word the session asked about, beside its reading, a rule between rows.
-- `ResultsWording.swift` · 121 — The words Results writes from its model that the glossary doesn't have, kept apart from the views so they can be tested without drawing anything.
+- `ResultsModel+Misses.swift` · 124 — How Results reads one wrong answer: the word it was about, what was said beside what was right, and the Explain card each line of its card opens.
+- `ResultsModel+Types.swift` · 118 — The values the Results model hands its screen: a miss, its names for what was said in it, the pop-up it opens and a way out.
+- `ResultsModel.swift` · 129 — What Results shows of a finished quiz run: the score, By question, the misses, the streak and the ways out.
+- `ResultsScoreRing.swift` · 58 — Results' score ring: the share of words right as a filled arc, with the fraction in its middle.
+- `ResultsScreen.swift` · 202 — Results, the quiz cover's last page: the score ring with the title and setup, By question, the misses, and the ways out.
+- `ResultsWording.swift` · 135 — The words Results writes from its model that the glossary doesn't have, kept apart from the views so they can be tested without drawing anything.
 
 **Features/Home/**
 
@@ -768,7 +767,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 
 **Services/History/**
 
-- `Accuracy.swift` · 35 — Right out of answered, over some verdicts: saved ones, or a run's own.
+- `Accuracy.swift` · 42 — Right out of answered, over some verdicts: saved ones, or a run's own.
 - `HistoryRecorder.swift` · 107 — The app's recorder for one quiz run: it saves the session, each answer as it is given, and when it ended.
 - `HistoryService.swift` · 91 — The one writer of saved history: it opens a session, saves each answer as it is given, closes it, and deletes it all.
 - `SavedAnswer+Read.swift` · 20 — Reading a saved answer's bytes back into the Answer they were written from.
@@ -1055,7 +1054,7 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `Tip+Named.swift` · 13 — A tip of the shipped book by its id, for tests that expect one.
 - `TipBookCheckTests.swift` · 147 — The check every book passes before a tip is read from it: the shipped book passes, and each mistake is named.
 - `TipCards.swift` · 59 — Parse cards for the tip lookup's tests, built as the maker builds them, and answers to them.
-- `TipExampleWordTests.swift` · 44 — The words in the tips' examples are words the app would write itself.
+- `TipExampleWordTests.swift` · 70 — The words in the tips' examples are words the app would write itself.
 - `TipLookupTests.swift` · 66 — The lookup from an answer to its tips: one for each missed row that has one, in card order.
 - `TipMistakeTests.swift` · 123 — The mistake reading: what was picked against what was right, and the word tests a tip table asks.
 - `TipQuestions.swift` · 79 — The real questions the one-row cards' tip tests answer wrongly, and the tip a wrong answer gets.
@@ -1240,13 +1239,13 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `RenderedViewSwatch.swift` · 17 — The pixel a colour is drawn as, for checking what one point of a drawn view shows.
 - `ResultsAnswers.swift` · 250 — Answers built by hand, one for each kind of question, and a finished run made of them, for the Results model's tests.
 - `ResultsByQuestionTests.swift` · 62 — Results' By question, from answers built by hand: a parse card counted once in each row, the rows worst first, and the ties.
+- `ResultsExplanationTests.swift` · 82 — The pop-up each line of a miss card opens, from answers built by hand: a parse row's is the quiz's Explain card, a choice's and a typed answer's are worded from the miss.
 - `ResultsMissCardTests.swift` · 26 — What a typed miss's card draws: the letter where the writing first differs, marked on the right word even when the word typed stops short of it.
-- `ResultsMissTests.swift` · 177 — A Results miss, from answers built by hand: the word each kind of question was about, what was said beside what was right, the tip, and the chart See the table opens.
-- `ResultsModelTests.swift` · 199 — The Results model over seeded runs played to the end: all right, all wrong, a parse session, a written one, an endless one and one with no answers.
+- `ResultsMissTests.swift` · 165 — A Results miss, from answers built by hand: the word each kind of question was about, what was said beside what was right, and the chart its pop-up's table opens.
+- `ResultsModelTests.swift` · 201 — The Results model over seeded runs played to the end: all right, all wrong, a parse session, a written one, an endless one and one with no answers.
 - `ResultsRuns.swift` · 93 — Quiz runs drawn from real pools with a seeded source and played to the end, for the Results model's tests.
-- `ResultsSaidTests.swift` · 71 — A miss card's sentences, from answers built by hand: what was given beside what was right, each answer a phrase of its own, and the tip's line.
+- `ResultsSaidTests.swift` · 64 — A miss card's sentences, from answers built by hand: what was given beside what was right, each answer a phrase of its own.
 - `ResultsStreakTests.swift` · 49 — Results' day streak: read once from saved history when the model is made, and left out when the read fails.
-- `ResultsVocabularyTests.swift` · 106 — Results' vocabulary, from answers built by hand: one entry per root and written word, another form or derived noun its own entry, and no entry without a reading.
 - `ResultsWordingTests.swift` · 73 — What Results writes that the glossary doesn't: the setup label for every kind of session, the score, the misses heading, the streak line, and each way out's button.
 - `RootTileSizeTests.swift` · 12 — Which root tiles cast a shadow: the small ones in a list row lie flat.
 - `RunningTextTests.swift` · 117 — Where RunningText finds the Arabic in an English sentence, and that each run it finds is isolated, in the Arabic ink and size.
@@ -1324,4 +1323,4 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `WhyRightAnswersTests.swift` · 26 — The right answer's word: what is read before it in the sign ink, the word itself uncoloured, in one run of text.
 - `WhySideBySideTests.swift` · 36 — The side-by-side's word: the letters that differ in the given ink, the rest uncoloured, in one run of text.
 
-*1145 files.*
+*1144 files.*

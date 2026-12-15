@@ -1,8 +1,7 @@
-// A Results miss, from answers built by hand: the word each kind of question was about, what was said beside what was right, the tip, and the chart See the table opens.
+// A Results miss, from answers built by hand: the word each kind of question was about, what was said beside what was right, and the chart its pop-up's table opens.
 
 import SarfCore
 @testable import SarfQuiz
-@testable import SarfTips
 import Testing
 @testable import Awzan
 
@@ -124,18 +123,7 @@ struct ResultsMissTests {
         #expect(longer.whatWasSaid == .typed(text: "يَنْصِرُوا", differingClusters: [2, 3, 4]))
     }
 
-    // MARK: The tip and the chart
-
-    /// The tip is the first one the answer sheet showed: the first missed row's, in card order.
-    @Test func theTipIsTheSheetsFirst() throws {
-        let doerMissed = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
-        #expect(try onlyMiss(of: [doerMissed], quizType: .identify).tip == .named("doer-same-hiya-anta"))
-
-        let tenseAndDoerMissed = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.tense, .doer])
-        #expect(Tip.forEachMissedRow(of: tenseAndDoerMissed).map(\.tip)
-                == [.named("tense-prefix-in-front"), .named("doer-same-hiya-anta")])
-        #expect(try onlyMiss(of: [tenseAndDoerMissed], quizType: .identify).tip == .named("tense-prefix-in-front"))
-    }
+    // MARK: The chart
 
     /// A conjugated word has a chart to open, outlined as the quiz's Full table
     /// outlines it: on a parse card every cell the doer row grades right, she and
@@ -152,7 +140,7 @@ struct ResultsMissTests {
         #expect(derivedMiss.wordSpec == derived.question.wordSpec)
     }
 
-    /// See the table on a manṣūb هُنَّ opens the marfūʿ chart, as the quiz's Full table does.
+    /// The table of a manṣūb هُنَّ is the marfūʿ chart, as the quiz's Full table does.
     /// The miss still names the word the question drew.
     @Test func aMabniPresentsTableIsMarfu() throws {
         let card = try FullTableCards.card("نصر", .i, .nasb, .p3fp, irab: [.mabni], doer: [.p3fp])

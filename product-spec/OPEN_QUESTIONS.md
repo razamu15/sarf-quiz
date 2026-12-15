@@ -123,7 +123,7 @@
 **Q-06 · Iʿrāb group in Practice.** *Closed 2026-12-11 by D-101: disabled in place.* *Found:* `guide/04` §2 says it **vanishes** without the muḍāriʿ; the *ChartScope* README, preview and `bundle.css` say it **disables in place** (label becomes *needs the muḍāriʿ*) — regenerated in the same run.
 **Assumes: disabled in place** — three of four artifacts, including the reference implementation; no layout shift under a tap target. Correct `guide/04` §2 either way.
 
-**Q-07 · Results.** *Found:* five gaps. **(a)** ~~*Drill these again* is decided (D-50) but is not in the mock~~ — closed 2026-12-09: the button is not on Results. **(b)** *See the table* on a miss — where? **(c)** The setup label for a non-preset session. **(d)** Order of *By question* (mock happens to show best first). **(e)** A perfect session.
+**Q-07 · Results.** *Found:* five gaps. **(a)** ~~*Drill these again* is decided (D-50) but is not in the mock~~ — closed 2026-12-09: the button is not on Results. **(b)** ~~*See the table* on a miss — where?~~ — closed by D-123: the mistake pop-up's *See the full table*. **(c)** The setup label for a non-preset session. **(d)** Order of *By question* (mock happens to show best first). **(e)** A perfect session.
 **Assumes:** **(a)** no button; **(b)** the paradigm-grid **peek** over Results, not the Tables tab; **(c)** `Custom setup · <type>` / `Endless · <type>`; **(d)** **worst first**; **(e)** the *look again* section is omitted.
 
 **Q-08 · Accuracy mixes recognition and production.** *Found:* D-56 says report them separately; the design's strip showed one number. *The strip left Home (D-83); the overall figure now sits in Stats' overview, so the question bites there.*

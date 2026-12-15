@@ -10,7 +10,7 @@ extension WhyCardRightAnswer {
     ///     manṣūb of يُدَلَّى, picked       manṣūb · you picked this · لَنْ يُدَلَّى
     ///     you (f) of تُسَامِي, left out    you (f) · you missed this · أَنْتِ لَنْ تُسَامِي
     ///
-    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:), for each right chip of a
+    /// Used by: QuizModel.rowExplanations(of:doerRowName:lexicon:conjugation:), for each right chip of a
     /// row with nothing picked wrong.
     @MainActor init(_ reading: RightChipReading, cardWord: String) {
         let pronoun: String?

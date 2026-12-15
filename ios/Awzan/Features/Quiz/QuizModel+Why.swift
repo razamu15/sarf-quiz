@@ -17,17 +17,38 @@ extension QuizModel {
     ///
     /// Used by: the Quiz screen, for which rows get an Explain button and the card one opens.
     func rowExplanations(lexicon: LexiconService, conjugation: ConjugationService) -> [ParseAxis: RowExplanation] {
-        guard let answer = run.currentAnswer,
-              case .parse(let rows) = answer.question.response,
+        guard let answer = run.currentAnswer else { return [:] }
+        var explanations: [ParseAxis: RowExplanation] = [:]
+        for explanation in Self.rowExplanations(of: answer, doerRowName: doerRowName,
+                                                lexicon: lexicon, conjugation: conjugation) {
+            // A row with nothing to explain gets no button.
+            if explanation.tip == nil, case .pickedAgainstRight(_, _, _, _, words: nil) = explanation.contents {
+                continue
+            }
+            explanations[explanation.axis] = explanation
+        }
+        return explanations
+    }
+
+    /// The Explain card of every missed row of a parse answer, in card order, whether or
+    /// not it has a tip or a word to show. Empty for a right answer and for any other kind
+    /// of question.
+    ///
+    ///     تَنْصُرُ, past and she picked   [Tense card, Pronoun card]
+    ///
+    /// Used by: rowExplanations(lexicon:conjugation:); ResultsModel.explanations(of:lexicon:conjugation:),
+    /// for a miss card's pop-up.
+    static func rowExplanations(of answer: Answer, doerRowName: DoerRowName,
+                                lexicon: LexiconService, conjugation: ConjugationService) -> [RowExplanation] {
+        guard case .parse(let rows) = answer.question.response,
               case .parse(let judgements) = answer.given
-        else { return [:] }
+        else { return [] }
         // The card's word was drawn from this lexicon, so its root is there.
         guard let root = lexicon.root(forKey: answer.question.wordSpec.rootKey) else {
             preconditionFailure("the card's root \(answer.question.wordSpec.rootKey) is in the lexicon it came from")
         }
         let tips = Tip.forEachMissedRow(of: answer)
-        var explanations: [ParseAxis: RowExplanation] = [:]
-        for judgement in judgements where !judgement.isCorrect {
+        return judgements.filter { !$0.isCorrect }.map { judgement in
             guard let row = rows.first(where: { $0.axis == judgement.axis }) else {
                 preconditionFailure("the answer judges a \(judgement.axis) row its card does not ask")
             }
@@ -40,18 +61,15 @@ extension QuizModel {
                                          })
             } else {
                 let words = answer.wrongPickWords(in: judgement.axis, root: root, conjugation: conjugation)
-                // A row with nothing to explain gets no button.
-                if tip == nil && words == nil { continue }
                 contents = .pickedAgainstRight(
-                    pickedHead: QuizCopy.whyPickedHead(words), picked: judgement.picked.map(Self.chipLabel),
+                    pickedHead: QuizCopy.whyPickedHead(words), picked: judgement.picked.map(chipLabel),
                     rightHead: QuizCopy.whyRightHead(rightCount: row.correctKeys.count),
-                    right: row.correctKeys.map(Self.chipLabel), words: words.map(WhyCardWords.init))
+                    right: row.correctKeys.map(chipLabel), words: words.map(WhyCardWords.init))
             }
-            explanations[judgement.axis] = RowExplanation(
+            return RowExplanation(
                 axis: judgement.axis, rowName: judgement.axis.label(doerRowName: doerRowName),
                 contents: contents, tip: tip,
-                fullTable: judgement.axis.asksAboutThePronoun ? Self.fullTableChart(of: answer.question) : nil)
+                fullTable: judgement.axis.asksAboutThePronoun ? fullTableChart(of: answer.question) : nil)
         }
-        return explanations
     }
 }

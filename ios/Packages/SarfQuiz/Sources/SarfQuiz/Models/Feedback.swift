@@ -11,7 +11,7 @@
 ///
 /// Only SarfQuiz makes one.
 ///
-/// Used by: Question, the answer sheet, History's question screen, Results' miss cards and vocabulary.
+/// Used by: Question, the answer sheet, History's question screen, Results' miss cards.
 public struct Feedback: Hashable, Sendable, Codable {
     // CHOICE: every reading the spelling admits, as a list, not only the drawn
     // cell's: a card that grades هِيَ and أَنْتَ both right reads as both.

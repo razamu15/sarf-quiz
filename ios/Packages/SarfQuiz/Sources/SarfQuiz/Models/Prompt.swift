@@ -13,7 +13,7 @@
 /// key, form, chart, slot and derived noun. The sentence above the options is
 /// the glossary's, by category.
 ///
-/// Used by: Question, the prompt cards, Results' vocabulary.
+/// Used by: Question, the prompt cards, Results' miss cards.
 public enum Prompt: Hashable, Sendable, Codable {
     /// The conjugated word, and its form's gloss.
     case word(text: String, gloss: String)

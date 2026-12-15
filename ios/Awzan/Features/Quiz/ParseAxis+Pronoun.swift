@@ -10,7 +10,7 @@ extension ParseAxis {
     ///     تَنْصُرُ, Pronoun missed   the table outlines هِيَ and أَنْتَ
     ///     تَنْصُرُ, Tense missed     the table holds no past
     ///
-    /// Used by: QuizModel.rowExplanations(lexicon:conjugation:), for which cards open the table.
+    /// Used by: QuizModel.rowExplanations(of:doerRowName:lexicon:conjugation:), for which cards open the table.
     var asksAboutThePronoun: Bool {
         switch self {
         case .form:   false

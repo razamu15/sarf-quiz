@@ -5,7 +5,7 @@
 ///
 /// Used by: StatsService (overall, per category, and every grouped stat),
 /// CategoryAccuracy, ResultsModel.byQuestion (each row, over
-/// the run's own answers), ResultsModel.rowCount.
+/// the run's own answers), ResultsModel.rowCount, ResultsByQuestionSection (each bar).
 struct Accuracy: Hashable, Sendable {
     let correct: Int
     let answered: Int
@@ -17,6 +17,13 @@ struct Accuracy: Hashable, Sendable {
         self.correct = correct
         self.answered = answered
     }
+
+    /// The share right, from 0 to 1.
+    ///
+    ///     23 of 40   →   0.575
+    ///
+    /// Used by: ResultsByQuestionSection, for each row's bar.
+    var share: Double { Double(correct) / Double(answered) }
 
     /// Whether `one` did worse than `other`: the lower share right, compared by
     /// cross multiplying, so 143 of 250 is below 287 of 500 though both are 57%.

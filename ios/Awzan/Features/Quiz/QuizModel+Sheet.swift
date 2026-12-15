@@ -130,7 +130,7 @@ extension QuizModel {
     ///     write يَنْصُرْنَ, manṣūb     muḍāriʿ maʿrūf marfūʿ · they (f, 3+)
     ///     نَاصِر, which derivative?   nil
     ///
-    /// Used by: answerSheet; rowExplanations(lexicon:conjugation:); ResultsModel.Miss, for See the table, and
+    /// Used by: answerSheet; rowExplanations(of:doerRowName:lexicon:conjugation:); ResultsModel.Miss, for its pop-up's table, and
     /// HistoryFullTables, so every peek shows the same chart and outlines the same cells.
     nonisolated static func fullTableChart(of question: Question) -> FullTableChart? {
         switch question.wordSpec.position {
