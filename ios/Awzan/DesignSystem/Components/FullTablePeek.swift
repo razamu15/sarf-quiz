@@ -38,8 +38,8 @@ import SwiftUI
 ///     (the grid, the picks marked in their cells)
 ///     [      Back to the mistake      ]
 ///
-/// Used by: QuizTablePeekSection, for the sheet's Full table and an Explain card's; the Results
-/// screen's See the table, over Results; the History question's Full table; the gallery's
+/// Used by: QuizTablePeekSection, for the sheet's Full table and an Explain card's, over the
+/// quiz and over Results; the History question's Full table; the gallery's
 /// QuizComponentsBench and FullTablePeekBench.
 public struct FullTablePeek: View {
     private let citation: String

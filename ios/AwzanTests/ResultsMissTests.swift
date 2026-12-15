@@ -123,33 +123,6 @@ struct ResultsMissTests {
         #expect(longer.whatWasSaid == .typed(text: "يَنْصِرُوا", differingClusters: [2, 3, 4]))
     }
 
-    // MARK: The chart
-
-    /// A conjugated word has a chart to open, outlined as the quiz's Full table
-    /// outlines it: on a parse card every cell the doer row grades right, she and
-    /// you (m) for تَنْصُرُ, the one missed among them. A derived noun has none.
-    @Test func onlyAConjugatedWordHasAChart() throws {
-        let parse = ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])
-        #expect(try onlyMiss(of: [parse], quizType: .identify).chart
-                == QuizModel.FullTableChart(wordSpec: parse.question.wordSpec, shape: .mudariMalumRaf,
-                                            outlinedSlots: [.p3fs, .p2ms], otherMoods: [.nasb, .jazm]))
-        #expect(try onlyMiss(of: [try ResultsAnswers.written(right: false)], quizType: .produce).chart != nil)
-        let derived = ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), picked: .derivedNounType(.masdar))
-        let derivedMiss = try onlyMiss(of: [derived], quizType: .derived)
-        #expect(derivedMiss.chart == nil)
-        #expect(derivedMiss.wordSpec == derived.question.wordSpec)
-    }
-
-    /// The table of a manṣūb هُنَّ is the marfūʿ chart, as the quiz's Full table does.
-    /// The miss still names the word the question drew.
-    @Test func aMabniPresentsTableIsMarfu() throws {
-        let card = try FullTableCards.card("نصر", .i, .nasb, .p3fp, irab: [.mabni], doer: [.p3fp])
-        let miss = try onlyMiss(of: [ResultsAnswers.parse(card, wrong: [.doer])], quizType: .identify)
-        #expect(miss.chart?.shape == .mudariMalumRaf)
-        #expect(miss.chart == QuizModel.fullTableChart(of: card))
-        #expect(miss.wordSpec == card.wordSpec)
-    }
-
     /// Only wrong answers are misses, in the order asked.
     @Test func onlyWrongAnswersAreMissesInTheOrderAsked() throws {
         let answers = [

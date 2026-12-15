@@ -155,7 +155,7 @@ struct HistoryQuestionModelTests {
             Issue.record("تَنْصُرُ sits in a chart this version draws")
             return
         }
-        #expect(chart == ResultsModel.Miss(answer, doerRowName: .pronoun).chart)
+        #expect(chart == QuizModel.fullTableChart(of: answer.question))
         let peek = try HistoryRig.fullTables().peek(chart)
         #expect(peek.cells.filter { $0.mark == .met }.map(\.pronoun) == ["هِيَ", "أَنْتَ"])
     }

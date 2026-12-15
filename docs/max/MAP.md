@@ -585,13 +585,13 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ResultsCopy.swift` · 64 — The words Results' screen and sections print that the glossary doesn't have: its title, its section labels, its links and its counts in words.
 - `ResultsHeadSection.swift` · 71 — Results' head: the line saying where a quit quiz stopped, then the score ring beside the title, the setup and the streak.
 - `ResultsMissCard.swift` · 115 — One miss card: the word and its reading, then what was said beside what was right, each line opening its pop-up.
-- `ResultsMissPopUp.swift` · 53 — The pop-up a miss card's line opens over Results: the quiz's Explain card for that mistake, and the full table over it.
+- `ResultsMissPopUp.swift` · 49 — The pop-up a miss card's line opens over Results: the quiz's Explain card for that mistake, and the full table over it.
 - `ResultsMissesSection.swift` · 30 — Results' misses: the heading that counts them, and a card for each, in the order asked.
-- `ResultsModel+Misses.swift` · 124 — How Results reads one wrong answer: the word it was about, what was said beside what was right, and the Explain card each line of its card opens.
-- `ResultsModel+Types.swift` · 118 — The values the Results model hands its screen: a miss, its names for what was said in it, the pop-up it opens and a way out.
+- `ResultsModel+Misses.swift` · 123 — How Results reads one wrong answer: the word it was about, what was said beside what was right, and the Explain card each line of its card opens.
+- `ResultsModel+Types.swift` · 107 — The values the Results model hands its screen: a miss, its names for what was said in it, the pop-up it opens and a way out.
 - `ResultsModel.swift` · 129 — What Results shows of a finished quiz run: the score, By question, the misses, the streak and the ways out.
 - `ResultsScoreRing.swift` · 58 — Results' score ring: the share of words right as a filled arc, with the fraction in its middle.
-- `ResultsScreen.swift` · 202 — Results, the quiz cover's last page: the score ring with the title and setup, By question, the misses, and the ways out.
+- `ResultsScreen.swift` · 204 — Results, the quiz cover's last page: the score ring with the title and setup, By question, the misses, and the ways out.
 - `ResultsWording.swift` · 135 — The words Results writes from its model that the glossary doesn't have, kept apart from the views so they can be tested without drawing anything.
 
 **Features/Home/**
@@ -1248,10 +1248,10 @@ Written by `node ios/tools/map.mjs`; do not edit by hand. ⚠ marks a file over 
 - `ReportTests.swift` · 84 — *(no opening comment)*
 - `ResultsAnswers.swift` · 250 — Answers built by hand, one for each kind of question, and a finished run made of them, for the Results model's tests.
 - `ResultsByQuestionTests.swift` · 62 — Results' By question, from answers built by hand: a parse card counted once in each row, the rows worst first, and the ties.
-- `ResultsExplanationTests.swift` · 82 — The pop-up each line of a miss card opens, from answers built by hand: a parse row's is the quiz's Explain card, a choice's and a typed answer's are worded from the miss.
+- `ResultsExplanationTests.swift` · 87 — The pop-up each line of a miss card opens, from answers built by hand: a parse row's is the quiz's Explain card, a choice's and a typed answer's are worded from the miss.
 - `ResultsMissCardTests.swift` · 26 — What a typed miss's card draws: the letter where the writing first differs, marked on the right word even when the word typed stops short of it.
-- `ResultsMissTests.swift` · 165 — A Results miss, from answers built by hand: the word each kind of question was about, what was said beside what was right, and the chart its pop-up's table opens.
-- `ResultsModelTests.swift` · 201 — The Results model over seeded runs played to the end: all right, all wrong, a parse session, a written one, an endless one and one with no answers.
+- `ResultsMissTests.swift` · 138 — A Results miss, from answers built by hand: the word each kind of question was about, what was said beside what was right, and the chart its pop-up's table opens.
+- `ResultsModelTests.swift` · 198 — The Results model over seeded runs played to the end: all right, all wrong, a parse session, a written one, an endless one and one with no answers.
 - `ResultsRuns.swift` · 93 — Quiz runs drawn from real pools with a seeded source and played to the end, for the Results model's tests.
 - `ResultsSaidTests.swift` · 64 — A miss card's sentences, from answers built by hand: what was given beside what was right, each answer a phrase of its own.
 - `ResultsStreakTests.swift` · 49 — Results' day streak: read once from saved history when the model is made, and left out when the read fails.

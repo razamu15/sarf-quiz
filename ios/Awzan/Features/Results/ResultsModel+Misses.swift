@@ -37,7 +37,7 @@ extension ResultsModel {
         case .parse:
             return QuizModel.rowExplanations(of: answer, doerRowName: doerRowName,
                                              lexicon: lexicon, conjugation: conjugation).map {
-                MissExplanation(title: $0.rowName, contents: $0.contents, tip: $0.tip)
+                MissExplanation(title: $0.rowName, contents: $0.contents, tip: $0.tip, table: $0.table)
             }
         case .choice(let picked, let right):
             return [MissExplanation(
@@ -45,7 +45,7 @@ extension ResultsModel {
                 contents: .pickedAgainstRight(pickedHead: QuizCopy.whyYouPicked, picked: picked.map(Self.chipLabel),
                                               rightHead: QuizCopy.whyRightHead(rightCount: right.count),
                                               right: right.map(Self.chipLabel), words: nil),
-                tip: tip)]
+                tip: tip, table: nil)]
         case .typed(let text, let differingClusters):
             guard case .typed(let acceptedWord) = answer.question.response else {
                 preconditionFailure("a typed miss answers a question that asks for typing")
@@ -57,7 +57,7 @@ extension ResultsModel {
                 title: popUpTitle(of: answer),
                 contents: .pickedAgainstRight(pickedHead: ResultsCopy.youWrote, picked: [],
                                               rightHead: QuizCopy.whyItIs, right: [], words: words),
-                tip: tip)]
+                tip: tip, table: nil)]
         }
     }
 
@@ -105,7 +105,6 @@ extension ResultsModel.Miss {
         whatWasSaid = WhatWasSaid(missed: answer)
         saidSentences = whatWasSaid.sentences(doerRowName: doerRowName)
         wordSpec = answer.question.wordSpec
-        chart = QuizModel.fullTableChart(of: answer.question)
     }
 
     /// How many lines the card has, each opening one pop-up: a row missed each on a

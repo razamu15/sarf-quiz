@@ -33,7 +33,7 @@ import SwiftUI
 /// It fills the space it is given: lay it over the whole quiz. The quiz under it blurs
 /// itself (see blurredBehindPopUp); the card draws the `scrim` over it.
 ///
-/// Used by: QuizWhySection, over the Quiz screen; the gallery's WhyCardBench.
+/// Used by: QuizWhySection, over the Quiz screen; ResultsMissPopUp, over Results; the gallery's WhyCardBench.
 public struct WhyCard: View {
     private let title: String
     private let contents: WhyCardContents

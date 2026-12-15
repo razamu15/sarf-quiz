@@ -38,6 +38,10 @@ struct ResultsExplanationTests {
         let quizCards = QuizModel.rowExplanations(of: answer, doerRowName: .pronoun,
                                                   lexicon: lexicon, conjugation: conjugation)
         #expect(popUps.map(\.contents) == quizCards.map(\.contents))
+        // The table opens where the quiz's card opens it: on the Pronoun row, marked.
+        #expect(popUps.map(\.table) == quizCards.map(\.table))
+        #expect(popUps[0].table == nil)
+        #expect(popUps[1].table != nil)
     }
 
     /// A choice miss has one pop-up, titled as By question names it: what was picked
@@ -51,6 +55,7 @@ struct ResultsExplanationTests {
             pickedHead: "You picked", picked: [ChipLabel(arabic: "لَنْ يَنْصُرَ")],
             rightHead: "It is", right: [ChipLabel(arabic: "لَمْ يَنْصُرْ")], words: nil))
         #expect(popUps[0].tip == Tip.forEachMissedRow(of: meaning).first.map { QuizCopy.tipLine($0.tip) })
+        #expect(popUps[0].table == nil)
 
         let masdar = ResultsAnswers.choice(try ResultsAnswers.whichNounCard(), picked: .derivedNounType(.masdar))
         let nounPopUp = try #require(try explanations(of: masdar, quizType: .derived).first)

@@ -48,22 +48,8 @@ extension ResultsModel {
         /// Used by: ResultsMissCard.
         let saidSentences: [[SaidPhrase]]
 
-        /// Which word the question was about: the chart the pop-up's table opens,
-        /// and the cell in it.
+        /// Which word the question was about.
         let wordSpec: WordSpec
-
-        // FUTURE FIX, one peek: the chart and the peek's model are the quiz's own
-        // (QuizModel.FullTableChart, QuizPeekModel). Both screens open the peek, so
-        // the two belong in a file the screens share.
-        /// The chart the pop-up's *See the full table* opens, with the cells the quiz's
-        /// Full table outlines: on a parse card every slot its doer row grades right. Nil
-        /// for a derived noun, which sits in no chart, so its pop-up has no such button.
-        ///
-        ///     تَنْصُرُ (she), the doer row missed   muḍāriʿ maʿrūf marfūʿ · she, you (m) outlined
-        ///     مُسْتَخْرَج                            nil
-        ///
-        /// Used by: the Results screen (the pop-up's button, and the peek it opens).
-        let chart: QuizModel.FullTableChart?
     }
 
     // CHOICE: what a miss said is History's too, so its types live in Features/Shared;
@@ -98,6 +84,9 @@ extension ResultsModel {
         let contents: WhyCardContents
         /// The tip for this row or answer; nil when none fits.
         let tip: TipLine?
+        /// The marked table its See the full table opens, as the quiz's card has; nil for a
+        /// row the table doesn't answer.
+        let table: QuizModel.WhyCardTable?
     }
 
     // CHOICE: the model lists which ways out are open. It starts no run: the

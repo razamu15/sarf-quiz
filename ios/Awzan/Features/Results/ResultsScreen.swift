@@ -97,6 +97,8 @@ struct ResultsScreen: View {
             ResultsButtonsSection(exits: model.exits, sameSetupGaveNothing: sameSetupGaveNothing, leave: leave)
         }
         .background(Midad.ground)
+        // Behind a mistake's card, and the table opened from it, Results is blurred as well as dimmed.
+        .blurredBehindPopUp(openMistake != nil, reduceMotion: reduceMotion)
         .overlay { popUpLayer }
         .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: openMistake == nil)
         .arabicKeyboardSheet(isPresented: $asksForArabicKeyboard)
@@ -108,7 +110,7 @@ struct ResultsScreen: View {
     private var popUpLayer: some View {
         ZStack {
             if let openMistake {
-                ResultsMissPopUp(explanation: openMistake.explanation, chart: openMistake.miss.chart,
+                ResultsMissPopUp(explanation: openMistake.explanation,
                                  table: openMistake.table, fullTableLabelling: fullTableLabelling,
                                  openTable: openTable, goBackFromTheTable: { self.openMistake?.table = nil },
                                  close: { self.openMistake = nil })
@@ -131,8 +133,8 @@ struct ResultsScreen: View {
     /// Raises the full table over the open card.
     ///
     /// Used by: the pop-up's See the full table.
-    private func openTable(_ chart: QuizModel.FullTableChart) {
-        openMistake?.table = QuizPeekModel(chart: chart, lexicon: lexicon, conjugation: conjugation)
+    private func openTable(_ table: QuizModel.WhyCardTable) {
+        openMistake?.table = QuizPeekModel(chart: table.chart, marks: table.marks, lexicon: lexicon, conjugation: conjugation)
     }
 
     /// Hands a way out to the quiz cover, once. Same setup again that drew no

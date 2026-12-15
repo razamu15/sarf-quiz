@@ -8,7 +8,7 @@ extension View {
     ///
     ///     QuizScreen's content, while an Explain card is up    blurred, under the card's scrim
     ///
-    /// Used by: QuizScreen, under its pop-up layer.
+    /// Used by: QuizScreen and ResultsScreen, under their pop-up layers.
     func blurredBehindPopUp(_ isBehind: Bool, reduceMotion: Bool) -> some View {
         // Scoped to the blur, so nothing else that changes with the pop-up is animated.
         animation(reduceMotion ? nil : .easeOut(duration: 0.2)) { content in
