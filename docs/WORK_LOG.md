@@ -7,6 +7,23 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-15 — user testing, round 5: your picks built
+
+`u/ut5` fast-forwarded into main. The picks are on branch `u/ut5-all` (four branches merged), with round 3 on
+`u/ut5-r3`. Neither is in main yet. Nothing pushed.
+
+- **Walkthrough and tagline:** your copy edits, word for word.
+- **Answer sheet:** a labelled pull bar as the sheet's top edge on every answer (*See why* / *See the word*); a dim
+  and blur behind the Explain card, as design tokens; the table from an Explain card marks your picks in its cells
+  instead of squeezing the card above it. Spec D-120 to D-122, ledger D164 to D166.
+- **Results:** score first, a ring and a bar per row, short mistake cards that open the quiz's Explain card; *Stopped*
+  when quit; no longer scrolls under the clock. Spec D-123, ledger D167.
+- **Report a problem:** the form, a Google Form sender (Send is off until the form exists), a row in More, a faint
+  line under a Tables chart. Round 3 adds the quiz bar's icon and the button at the end of the opened sheet.
+- **Practice:** the ⓘ moves into the Start row (round 3).
+- **Design rounds 2 and 3:** `.lavish/user-testing-5/round2.html` and `round3.html` (untracked).
+- **Waiting on you:** the Google Form (its link and four field ids); the two photos.
+
 ## 2026-12-15 — user testing, round 5: fixes, tips on ف ع ل, and a page of designs to pick
 
 On branch `u/ut5` (with `u/ut5-fal` merged in). Not merged into main, not pushed.
