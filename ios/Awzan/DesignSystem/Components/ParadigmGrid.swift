@@ -183,7 +183,7 @@ public struct ParadigmGrid: View {
     }
 
     /// The pronoun over its word, and a judged pick's caption under it, at the cell's
-    /// padding and full width.
+    /// padding, full width and the row's full height.
     ///
     /// Used by: cell(_:row:place:position:) and markOutline(_:onGridEdge:).
     private func cellTexts(_ cell: ParadigmGridCell) -> some View {
@@ -216,7 +216,8 @@ public struct ParadigmGrid: View {
         .padding(.top, rowRoom.top)
         .padding(.horizontal, 2)
         .padding(.bottom, rowRoom.bottom)
-        .frame(maxWidth: .infinity)
+        // Fills its row, so a captioned cell beside it doesn't leave its fill and rules short.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     func hairline(_ color: Color, height: CGFloat) -> some View {
