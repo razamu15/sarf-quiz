@@ -215,5 +215,5 @@ Each is **built** with the default shown.
 **Q-28 · An unlisted Form I is not built.** *Found:* D-110 builds a form the verb isn't listed in. Form I needs its bāb for the vowels, and a verb with no Form I in the list has none, so its word would be a guess.
 **Assumes:** the box says *not a form we list for this verb*, with no word.
 
-**Q-29 · Two right answers and one wrong pick: what heads the right column?** *Found:* *It is* stands over two chips when a row has two right answers (manṣūb picked for تُحَلَّيْنَ, which is marfūʿ and mabnī).
+**Q-29 · Two right answers and one wrong pick: what heads the right column?** *Settled by D-126: Right answers.* *Found:* *It is* stands over two chips when a row has two right answers (manṣūb picked for تُحَلَّيْنَ, which is marfūʿ and mabnī).
 **Assumes:** it reads *Both are right* (*All three are right* for three), over the chips and the word, which stands bare when the answers would put different things in front of it. *Alternative:* the half-right card's list (D-109) in that column, which is narrow for it.

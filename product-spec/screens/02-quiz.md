@@ -213,7 +213,7 @@ A **missed row** of a checked parse card has a small capsule button, **Explain**
 |---|---|
 | Title | the row's name (*Pronoun*, *Iʿrāb* …) |
 | Left column, **You picked** | the **wrong** chips picked on that row, and the **word** that pick would have made, or a line saying why it makes none. A right chip picked beside them is not listed: it would read as wrong (fixed 2026-12-15; the table from the card shows it) |
-| Right column, **It is** | the row's right chips and the **word** on the card. Over two right chips the heading is in Q-29 |
+| Right column, **It is** | the row's right chips and the **word** on the card. Over two or more right chips it reads **Right answers** 🔒 D-126 |
 | Words | the letters that differ between the two words are coloured: the picked word's in the red `sign` ink, the card's word's in the `correct` ink. A manṣūb or majzūm word has its particle in front, لَنْ or لَمْ 🔒 D-112 |
 | Tip | the row's tip, as the sheet shows it |
 | **See the full table** | on Pronoun, Gender, Person and Number only, below |

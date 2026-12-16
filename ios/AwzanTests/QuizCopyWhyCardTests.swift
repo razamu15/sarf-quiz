@@ -32,9 +32,8 @@ struct QuizCopyWhyCardTests {
     /// The right column's head by how many chips it holds.
     @Test func theRightHeadCountsItsChips() {
         #expect(QuizCopy.whyRightHead(rightCount: 1) == "It is")
-        #expect(QuizCopy.whyRightHead(rightCount: 2) == "Both are right")
-        #expect(QuizCopy.whyRightHead(rightCount: 3) == "All three are right")
-        #expect(QuizCopy.whyRightHead(rightCount: 4) == "All 4 are right")
+        #expect(QuizCopy.whyRightHead(rightCount: 2) == "Right answers")
+        #expect(QuizCopy.whyRightHead(rightCount: 3) == "Right answers")
     }
 
     /// The line under the title, for every count of right chips found that a row can have.

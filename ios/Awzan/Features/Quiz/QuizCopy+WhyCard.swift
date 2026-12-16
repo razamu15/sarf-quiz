@@ -54,13 +54,20 @@ extension QuizCopy {
         }
     }
 
+    /// The head of the column of right chips when it holds more than one. It is a label, like
+    /// You picked, so it can't be read as your pick and the app's both being right.
+    ///
+    /// Used by: whyRightHead(rightCount:); QuizCopyWhyCardTests.
+    static let whyRightAnswers = "Right answers"
+
     /// The head of the column of right chips, by how many it holds.
     ///
-    ///     1   It is        2   Both are right        3   All three are right
+    ///     1   It is        2 or more   Right answers
     ///
-    /// Used by: QuizModel.rowExplanations(of:doerRowName:lexicon:conjugation:); QuizCopyWhyCardTests.
+    /// Used by: QuizModel.rowExplanations(of:doerRowName:lexicon:conjugation:); ResultsModel's
+    /// miss pop-up; QuizCopyWhyCardTests.
     static func whyRightHead(rightCount: Int) -> String {
-        rightCount == 1 ? whyItIs : allAreRight(rightCount)
+        rightCount == 1 ? whyItIs : whyRightAnswers
     }
 
     /// The line under the title of a card whose picks were all right, with some right
@@ -85,7 +92,7 @@ extension QuizCopy {
 
     /// That several answers are all right: `Both are right`, `All three are right`.
     ///
-    /// Used by: whyRightHead(rightCount:); whyPartlyFound(_:).
+    /// Used by: whyPartlyFound(_:).
     private static func allAreRight(_ count: Int) -> String {
         count == 2 ? "Both are right" : "All \(numberWord(count)) are right"
     }

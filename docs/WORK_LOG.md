@@ -24,7 +24,10 @@ Nothing pushed. The whole app suite passed on it before round 3 (1,514 tests); r
 - **Practice:** the ? leaves the title; an ⓘ starts the floating row, before the length and Start. Spec D-125, ledger
   D169.
 - **Design rounds 2 and 3:** `.lavish/user-testing-5/round2.html` and `round3.html` (untracked).
-- **Waiting on you:** the Google Form (its link and four field ids); the two photos.
+- **From your two photos:** the Explain card's right column reads *Right answers* over two or more right pronouns
+  (was *Both are right*; spec D-126, ledger D170). Voice had no tip for سُجُّوا because that cell is marked not
+  written: 128 voice and 126 iʿrāb cells are, which you're writing in the tip editor.
+- **Waiting on you:** the Google Form (its link and four field ids).
 
 ## 2026-12-15 — user testing, round 5: fixes, tips on ف ع ل, and a page of designs to pick
 

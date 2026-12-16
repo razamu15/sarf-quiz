@@ -107,7 +107,7 @@ struct QuizModelWhyTests {
         model.tapChip(.pronounSlot(.p3ms), in: .doer)
         model.check()
         let doer = try columns(explanations(of: model)[.doer])
-        #expect(doer.rightHead == "Both are right")
+        #expect(doer.rightHead == "Right answers")
         // Its table is the sheet's chart, with she filled, you (m) hatched and he crossed.
         let table = try #require(explanations(of: model)[.doer]?.table)
         #expect(table.chart == model.answerSheet?.fullTable)
