@@ -11,7 +11,8 @@ import UIKit
 /// length and Start float above the tab bar while the page scrolls under them. Start
 /// asks the model, which plays the draft's count through `openQuiz`. This lays out the
 /// cards, reads which keyboards the student has added, puts up the sheet asking
-/// for the Arabic one, and puts up the pop-up that lists what the setup asks.
+/// for the Arabic one, and puts up the pop-up that lists what the setup asks. For the
+/// tour drawn over it, it reports where its parts are and opens the card a step opens.
 ///
 ///     Practice
 ///     Build a quiz on exactly the ṣarf you want to practise.
@@ -33,22 +34,68 @@ struct PracticeScreen: View {
     /// Puts the quiz cover up on a run drawn from the pool, and says what came of
     /// it: the app model's openQuiz.
     let openQuiz: @MainActor (WordPool, SessionKind) -> QuizOpening
+    /// The Practice tour, read each time the screen draws, so a step that opens a card
+    /// opens it here; nil when it is not up.
+    let guide: @MainActor () -> PracticeGuide?
+    /// Where the tour's targets are; the screen reports its cards and the row's parts.
+    let guideFrames: PracticeGuideFrames
 
     // CHOICE: the open card is the screen's own state, so every card starts closed
     // at launch and the open one stays open across a tab switch, as the draft does.
     /// The card open now, or nil when all three are closed.
     @State private var openCard: PracticeCard?
+    /// The card that was open when a tour step opened another, put back when the step ends.
+    @State private var openCardBeforeGuide: PracticeCard?
     /// Whether the sheet asking for the Arabic keyboard is up.
     @State private var asksForArabicKeyboard = false
     /// Whether the pop-up listing what the setup asks is up.
     @State private var showsSetupAsks = false
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// The scroll position of the title, the top of the page.
+    private static let pageTop = "pageTop"
+
     var body: some View {
+        ScrollViewReader { proxy in
+            page
+                .onChange(of: guide()?.shownStep?.step.place, initial: true) { left, shown in
+                    followGuide(from: left, to: shown, scrolling: proxy)
+                }
+        }
+        .background(Midad.ground)
+        .groundBehindTheStatusBar()
+        // The page scrolls under the floating row, and its end clears it.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            PracticeStartRowSection(model: model,
+                                    openSetupAsks: showsWhatASetupAsks() ? { showsSetupAsks = true } : nil,
+                                    guideFrames: guideFrames,
+                                    guideStep: guide()?.shownStep) {
+                Task { await start() }
+            }
+        }
+        // The tab bar starts where the page ends; the tour blurs it from there.
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { guideFrames.placePageBottom(at: $0) }
+        // A setting changed on another tab can change what the draft plays.
+        .onAppear { model.recountIfOutOfDate() }
+        .arabicKeyboardSheet(isPresented: $asksForArabicKeyboard)
+        .sheet(isPresented: $showsSetupAsks) {
+            // The ⓘ is in the row, which waits for the first count, so there is one to show.
+            if let counted = model.counted {
+                PracticeSetupAsksSheet(counted: counted, doerRowName: doerRowName()) { showsSetupAsks = false }
+            }
+        }
+    }
+
+    /// The title and the three cards, scrolling.
+    private var page: some View {
         ScrollView {
             // CHOICE: `space5` between the cards, closed or open, roomier than the
             // design's 12pt, as the owner asked.
             VStack(alignment: .leading, spacing: Midad.space5) {
                 ScreenTitle(PracticeWording.screenTitle, line: PracticeWording.screenLine)
+                    .id(Self.pageTop)
+                    .blurredBehindPopUp(guide()?.shownStep != nil, reduceMotion: reduceMotion)
                 card(.quizType, answer: PracticeCardAnswers.quizType(model.draft)) {
                     PracticeQuizTypeSection(model: model)
                 }
@@ -71,22 +118,26 @@ struct PracticeScreen: View {
             .padding(.top, Midad.space6)
             .padding(.bottom, Midad.space6)
         }
-        .background(Midad.ground)
-        .groundBehindTheStatusBar()
-        // The page scrolls under the floating row, and its end clears it.
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            PracticeStartRowSection(model: model,
-                                    openSetupAsks: showsWhatASetupAsks() ? { showsSetupAsks = true } : nil) {
-                Task { await start() }
-            }
+    }
+
+    // CHOICE: the card a step opened closes when the step ends, Next or Skip, so the
+    // screen is as it was before the tour.
+    /// Opens the card a tour step opens and scrolls it into view above the row; when
+    /// that step ends, puts back the card that was open before and the top of the page.
+    ///
+    ///     .pointsAt(charts card) → .opens(.charts)    charts opens, scrolled up
+    ///     .opens(.charts) → .pointsAt(ⓘ)              charts closes, back to the top
+    private func followGuide(from left: PracticeGuidePlace?, to shown: PracticeGuidePlace?,
+                             scrolling proxy: ScrollViewProxy) {
+        if case .opens = left {
+            withAnimation { openCard = openCardBeforeGuide }
+            Task { withAnimation { proxy.scrollTo(Self.pageTop, anchor: .top) } }
         }
-        // A setting changed on another tab can change what the draft plays.
-        .onAppear { model.recountIfOutOfDate() }
-        .arabicKeyboardSheet(isPresented: $asksForArabicKeyboard)
-        .sheet(isPresented: $showsSetupAsks) {
-            // The ⓘ is in the row, which waits for the first count, so there is one to show.
-            if let counted = model.counted {
-                PracticeSetupAsksSheet(counted: counted, doerRowName: doerRowName()) { showsSetupAsks = false }
+        if case .opens(let card) = shown {
+            openCardBeforeGuide = openCard
+            // Scrolled once the card has opened, so its whole height is laid out.
+            withAnimation { openCard = card } completion: {
+                withAnimation { proxy.scrollTo(card, anchor: .bottom) }
             }
         }
     }
@@ -104,6 +155,9 @@ struct PracticeScreen: View {
             disclosure: PracticeWording.cardDisclosure,
             toggle: { openCard = PracticeCard.open(afterTapping: card, whileOpen: openCard) },
             content: controls)
+        .id(card)
+        .practiceGuideFrame(.card(card), in: guideFrames)
+        .blurredBehindPopUp(guide()?.shownStep.map { !$0.lights(.card(card)) } ?? false, reduceMotion: reduceMotion)
     }
 
     /// Hands the model the languages of the keyboards the student has added, and
@@ -122,7 +176,8 @@ struct PracticeScreen: View {
 
 #if DEBUG
 #Preview("PracticeScreen · first open, Paper") {
-    PracticeScreen(model: .preview(), showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
+    PracticeScreen(model: .preview(), showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
+                   guide: { nil }, guideFrames: PracticeGuideFrames())
 }
 
 #Preview("PracticeScreen · the amr alone, Night") {
@@ -130,23 +185,27 @@ struct PracticeScreen: View {
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
         draft.toggle(Tense.amr)
-    }, showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
+    }, showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
+                   guide: { nil }, guideFrames: PracticeGuideFrames())
     .preferredColorScheme(.dark)
 }
 
 #Preview("PracticeScreen · derived nouns, Paper") {
     PracticeScreen(model: .preview { draft, _ in draft.quizType = .derived },
-                   showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
+                   showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
+                   guide: { nil }, guideFrames: PracticeGuideFrames())
 }
 
 #Preview("PracticeScreen · the ⓘ button, Paper") {
-    PracticeScreen(model: .preview(), showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
+    PracticeScreen(model: .preview(), showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
+                   guide: { nil }, guideFrames: PracticeGuideFrames())
 }
 
 #Preview("PracticeScreen · nothing in scope, Paper") {
     PracticeScreen(model: .preview { draft, _ in
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
-    }, showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion })
+    }, showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
+                   guide: { nil }, guideFrames: PracticeGuideFrames())
 }
 #endif

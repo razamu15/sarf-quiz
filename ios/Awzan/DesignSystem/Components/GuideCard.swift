@@ -1,18 +1,22 @@
-// The small card of one callout: its bold line, its sentence, which step it is, Skip and Next.
+// The small card of one guide step: its bold line, its sentence, which step it is, Skip and Next.
 
 import SwiftUI
 
-/// One callout's card: a bold line, one plain sentence, `1 of 4`, Skip and Next (Done on
-/// the last step). VoiceOver moves to its bold line when it appears, and can leave it for
-/// the quiz behind, which stays in reach.
+/// One guide step's card: a bold line, one plain sentence, `1 of 4`, Skip and Next (Done
+/// on the last step). VoiceOver moves to its bold line when it appears.
 ///
 ///     Answer every row
 ///     Each row is one fact about the word. Some take more than one answer.
 ///     1 of 4                      Skip  [ Next ]
 ///
-/// Used by: QuizGuideLayer.
-struct QuizGuideCard: View {
-    let shown: QuizGuideShownStep
+/// Used by: QuizGuideLayer, PracticeGuideLayer.
+struct GuideCard: View {
+    let title: String
+    let line: String
+    /// Its place, from 1.
+    let number: Int
+    /// How many steps the guide has.
+    let count: Int
     let next: () -> Void
     let skip: () -> Void
 
@@ -21,23 +25,23 @@ struct QuizGuideCard: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: Midad.radiusMd, style: .continuous)
         VStack(alignment: .leading, spacing: Midad.space1) {
-            Text(shown.callout.title)
+            Text(title)
                 .typeStyle(.headline)
                 .foregroundStyle(Midad.ink)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($isTitleFocused)
-            Text(shown.callout.line)
+            Text(line)
                 .typeStyle(.body)
                 .foregroundStyle(Midad.inkMuted)
             // The buttons go under the count when the row is too wide, as at the largest sizes.
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Midad.space3) {
-                    count
+                    stepCount
                     Spacer(minLength: 0)
                     buttons
                 }
                 VStack(alignment: .leading, spacing: Midad.space2) {
-                    count
+                    stepCount
                     buttons
                 }
             }
@@ -51,12 +55,13 @@ struct QuizGuideCard: View {
         .midadShadow(.sheet, in: shape)
         .accessibilityElement(children: .contain)
         .onAppear { isTitleFocused = true }
-        .onChange(of: shown) { isTitleFocused = true }
+        .onChange(of: number) { isTitleFocused = true }
+        .onChange(of: title) { isTitleFocused = true }
     }
 
     /// Which step this is: `1 of 4`.
-    private var count: some View {
-        Text(QuizGuideWording.stepCount(shown.number, of: shown.count))
+    private var stepCount: some View {
+        Text(GuideWording.stepCount(number, of: count))
             .typeStyle(.caption)
             .foregroundStyle(Midad.inkMuted)
     }
@@ -64,9 +69,9 @@ struct QuizGuideCard: View {
     /// Skip, then Next, or Done on the last step.
     private var buttons: some View {
         HStack(spacing: Midad.space2) {
-            Button(QuizGuideWording.skip, action: skip)
+            Button(GuideWording.skip, action: skip)
                 .buttonStyle(.midadQuiet)
-            Button(shown.isLast ? QuizGuideWording.done : QuizGuideWording.next, action: next)
+            Button(number == count ? GuideWording.done : GuideWording.next, action: next)
                 .buttonStyle(.midadSmall)
         }
     }

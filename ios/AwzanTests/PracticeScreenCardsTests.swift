@@ -10,7 +10,7 @@ import Testing
 struct PracticeScreenCardsTests {
     private func screen(of model: PracticeModel, showsWhatASetupAsks: Bool = false) -> PracticeScreen {
         PracticeScreen(model: model, showsWhatASetupAsks: { showsWhatASetupAsks }, doerRowName: { .pronoun },
-                       openQuiz: { _, _ in .gaveNoQuestion })
+                       openQuiz: { _, _ in .gaveNoQuestion }, guide: { nil }, guideFrames: PracticeGuideFrames())
     }
 
     /// Every kind of question draws three cards, in order, each titled by the draft.

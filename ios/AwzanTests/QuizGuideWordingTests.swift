@@ -95,12 +95,4 @@ struct QuizGuideWordingTests {
         #expect(QuizGuideWording.plan(for: .derived) == .noCallouts(.oneTapAnswersIt))
         #expect(QuizGuideWording.plan(for: .fromMeaning) == .noCallouts(.oneTapAnswersIt))
     }
-
-    @Test func theCardsWords() {
-        #expect(QuizGuideWording.next == "Next")
-        #expect(QuizGuideWording.done == "Done")
-        #expect(QuizGuideWording.skip == "Skip")
-        #expect(QuizGuideWording.stepCount(3, of: 4) == "3 of 4")
-        #expect(QuizGuideWording.stepCount(4, of: 4) == "4 of 4")
-    }
 }

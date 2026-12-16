@@ -28,7 +28,7 @@ final class QuizGuide {
     /// The first step not yet passed.
     private(set) var stepIndex = 0
     /// How the callouts ended on this screen; nil while they go on.
-    private(set) var ending: QuizGuideEnding?
+    private(set) var ending: GuideEnding?
 
     @ObservationIgnored private let seen: GuidesSeen
 
@@ -73,7 +73,7 @@ final class QuizGuide {
 
     /// Next: passes the step shown; past the last one, the callouts end as finished.
     ///
-    /// Used by: QuizGuideCard's Next; QuizGuideTests.
+    /// Used by: QuizGuideLayer, at its card's Next; QuizGuideTests.
     func next(at stage: QuizGuideStage) {
         guard let index = shownIndex(at: stage) else { return }
         pass(through: index)
@@ -81,7 +81,7 @@ final class QuizGuide {
 
     /// Skip: the callouts end now, for good.
     ///
-    /// Used by: QuizGuideCard's Skip; QuizGuideTests.
+    /// Used by: QuizGuideLayer, at its card's Skip; QuizGuideTests.
     func skip() {
         end(.skipped)
     }
@@ -123,7 +123,7 @@ final class QuizGuide {
     }
 
     /// Ends the callouts on this screen and saves how, so they never show again.
-    private func end(_ ending: QuizGuideEnding) {
+    private func end(_ ending: GuideEnding) {
         guard self.ending == nil else { return }
         self.ending = ending
         seen.endQuizGuide(for: quizType, ending)

@@ -14,6 +14,8 @@ import SwiftUI
 ///
 /// The whole row waits for the first count, so the ⓘ never opens with nothing to list.
 ///
+/// It reports where the ⓘ and the length and Start are, for the Practice tour.
+///
 /// Used by: PracticeScreen, which floats it above the tab bar and says what Start
 /// does; the previews below.
 struct PracticeStartRowSection: View {
@@ -21,6 +23,10 @@ struct PracticeStartRowSection: View {
     /// What the ⓘ does: puts up what the setup asks. Nil while "Show what a setup asks"
     /// is off, and the row has no ⓘ.
     let openSetupAsks: (() -> Void)?
+    /// Where the tour's targets are; the row reports its two.
+    let guideFrames: PracticeGuideFrames
+    /// The tour step on screen, whose unlit parts of the row are blurred; nil with no tour up.
+    var guideStep: PracticeGuideShownStep? = nil
     // CHOICE: the screen says what Start does; the row starts nothing itself.
     /// What Start does: the screen's.
     let start: () -> Void
@@ -43,7 +49,31 @@ struct PracticeStartRowSection: View {
             lengths: Self.lengths,
             length: Self.length(model.draft, choose: model.choose),
             startLabel: PracticeWording.startLabel,
-            start: start)
+            start: start,
+            reportFrame: { part, frame in
+                switch part {
+                case .leadingButton:  Self.report(.infoButton, at: frame, in: guideFrames)
+                case .lengthAndStart: Self.report(.lengthAndStart, at: frame, in: guideFrames)
+                case .blockedReason:  break   // the row never reports it: no tour step lights it
+                }
+            },
+            blurredParts: Self.blurredParts(behind: guideStep))
+    }
+
+    private static func report(_ target: PracticeGuideTarget, at frame: CGRect?, in guideFrames: PracticeGuideFrames) {
+        if let frame { guideFrames.place(target, at: frame) } else { guideFrames.forget(target) }
+    }
+
+    /// The parts of the row a tour step doesn't light; none with no tour up.
+    ///
+    ///     the ⓘ step        the length and Start, and the line above
+    ///     the box in the middle   all three
+    private static func blurredParts(behind step: PracticeGuideShownStep?) -> Set<FloatingStartRowPart> {
+        guard let step else { return [] }
+        var parts: Set<FloatingStartRowPart> = [.blockedReason]
+        if !step.lights(.infoButton) { parts.insert(.leadingButton) }
+        if !step.lights(.lengthAndStart) { parts.insert(.lengthAndStart) }
+        return parts
     }
 
     // CHOICE: reads whether the count is empty, not whether a kind is live: Write the
@@ -85,7 +115,7 @@ struct PracticeStartRowSection: View {
 
 #if DEBUG
 #Preview("PracticeStartRowSection · first open, Paper", traits: .sizeThatFitsLayout) {
-    PracticeStartRowSection(model: .preview(), openSetupAsks: {}, start: {})
+    PracticeStartRowSection(model: .preview(), openSetupAsks: {}, guideFrames: PracticeGuideFrames(), start: {})
         .frame(width: 390)
         .padding(.top, Midad.space10)
         .background(Midad.ground)
@@ -95,7 +125,7 @@ struct PracticeStartRowSection: View {
     PracticeStartRowSection(model: .preview { draft, _ in
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
-    }, openSetupAsks: nil, start: {})
+    }, openSetupAsks: nil, guideFrames: PracticeGuideFrames(), start: {})
     .frame(width: 390)
     .padding(.top, Midad.space10)
     .background(Midad.ground)

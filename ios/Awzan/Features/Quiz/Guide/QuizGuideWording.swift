@@ -1,16 +1,15 @@
-// The callouts each quiz type's first question shows, as a table, and the words on the callout's buttons.
+// The callouts each quiz type's first question shows, as a table.
 
 import SarfQuiz
 
 // CHOICE: the table lives in the wording file, each step's target beside its two
 // lines, so a step reads as one row and the words are tested without drawing.
-/// Every quiz type's callouts, written out step by step, and the callout's own words.
+/// Every quiz type's callouts, written out step by step.
 ///
 ///     identify   1 the first row   2 Check       3 after Check: an Explain row, or the answer card  4 the answer card
 ///     produce    1 the prompt card 2 the field   3 after Check: the answer card                     4 the answer card
 ///
-/// Used by: QuizGuide (reads a type's plan), QuizGuideCard (the buttons and the count);
-/// QuizGuideWordingTests.
+/// Used by: QuizGuide (reads a type's plan); QuizGuideWordingTests.
 enum QuizGuideWording {
     /// The callouts a quiz type's first question shows, in order, or none and why.
     ///
@@ -75,17 +74,5 @@ enum QuizGuideWording {
         case .fromMeaning:
             return .noCallouts(.oneTapAnswersIt)
         }
-    }
-
-    static let next = "Next"
-    /// The last step's Next.
-    static let done = "Done"
-    static let skip = "Skip"
-
-    /// Which step this is, of how many: `1 of 4`.
-    ///
-    /// Used by: QuizGuideCard.
-    static func stepCount(_ number: Int, of count: Int) -> String {
-        "\(number) of \(count)"
     }
 }

@@ -152,6 +152,29 @@ The corpus grows; regenerate rather than trust these — the recipe is the scrip
 > **Spec assumes:** (a) **an empty axis admits nothing** — count 0, *"Nothing — widen the selection"*, Start disabled, consistently for every axis; (b) the row offers **every form the engine conjugates: I–VIII and X** (IX is recognition-only, no charts); no per-verb-type disabling — the live count is what tells you a combination is thin;
 > (c) choosing *Derived nouns* turns the third card into *Which derived nouns* (D-100); the chart choices are kept for the other kinds.
 
+## The tour — on the first visit
+
+🔒 **D-127** The first time Practice opens (after the welcome screen), a tour explains that the three cards are settings of
+one quiz. Each step dims and blurs everything but one part, and puts a box beside it: a bold line, a sentence, `n of 7`,
+**Skip** and **Next** (**Done** on the last).
+
+| # | Lights | Title | Line |
+|---|---|---|---|
+| 1 | nothing: the box sits in the middle | Build your own quiz | Each section allows you to change what you are tested on. |
+| 2 | What kind of question | What kind of question | Select between multiple choice, writing out a word and others. |
+| 3 | Which verbs | Which verbs | Then narrow down which type of verbs the quiz should include. |
+| 4 | Which charts | Which charts | Now select which parts of a verb you want to test yourself on. |
+| 5 | Which charts, **opened by the tour** | Tick more for a wider mix | Each row narrows the quiz. The more you tick, the more kinds of words you'll be asked about. |
+| 6 | the ⓘ | What this setup asks | Tap ⓘ to see which parts of the word you'll be asked, and which stay fixed. |
+| 7 | the length and Start | Then press start | Pick the quiz length and tap Start. |
+
+- **Derived nouns:** step 4 reads *Which derived nouns* / *Now select which derived nouns of a verb you want to test yourself on.*, and there is no step 5 (six steps).
+- **ⓘ off** (*Show what a setup asks*): no step 6.
+- The steps are fixed when the tour starts: the tour **takes every tap but its box's**, so the quiz type, the setting and the tab can't change under it.
+- Step 5 opens the card and scrolls it above the row; leaving the step (Next or Skip) closes it again and goes back to the top.
+- **Blur:** the page's parts by the pop-ups' blur (`popUpBlur`); the tab bar by the system's thinnest material.
+- Ends for good at Done or Skip, kept under `guides.practice`; *Show the guides again* on More's debug page brings it back. A screenshot launch holds it back, as it does the other guides.
+
 ## Defaults on first open
 
 *identify · sound · forms I, II, X · māḍī + muḍāriʿ · marfūʿ · maʿrūf · length = the "default quiz length" setting (10)* — matching the design's mock. The draft **persists for the app session** and is **not** persisted across launches (prototype behaviour; nothing in the design says otherwise).

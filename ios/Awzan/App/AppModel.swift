@@ -73,6 +73,10 @@ final class AppModel {
     /// it has been left once; More's How it works puts it up again.
     var welcome: WelcomeVisit?
 
+    /// The Practice tour over the tabs, or nil before the first visit to Practice.
+    /// It stays once ended, with its ending.
+    var practiceGuide: PracticeGuide?
+
     /// Whether the guides may show in this launch. Only a debug launch switch holds
     /// them back.
     private(set) var guidesInThisLaunch = GuidesInThisLaunch.shownUntilSeen

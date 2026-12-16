@@ -3,12 +3,15 @@
 import SwiftUI
 
 /// The tab bar and what each tab shows, swiped between or picked from the bar,
-/// the welcome screen over them while it is up, and the quiz cover over them when
-/// one is up. Also applies the appearance setting, so every screen below follows it.
+/// the welcome screen over them while it is up, the Practice tour over them on the
+/// first visit to Practice, and the quiz cover over them when one is up. Also applies the appearance setting, so every screen below follows it.
 ///
 /// Used by: AppRoot.
 struct RootView: View {
     let model: AppModel
+
+    /// Where the Practice tour's targets are on screen, reported by the Practice tab.
+    @State private var practiceGuideFrames = PracticeGuideFrames()
 
     var body: some View {
         @Bindable var model = model
@@ -24,10 +27,18 @@ struct RootView: View {
         }
         // The pager places the tab bar itself, and gives each screen the safe area above it.
         .ignoresSafeArea()
-        // Under the welcome screen, the tabs are out of VoiceOver's reach.
-        .accessibilityHidden(model.welcome != nil)
+        // Under the welcome screen or the tour, the tabs are out of VoiceOver's reach.
+        .accessibilityHidden(model.welcome != nil || model.practiceGuide?.shownStep != nil)
+        // Over the tab bar too, which the pager draws outside the Practice tab.
+        .overlay {
+            if let guide = model.practiceGuide { PracticeGuideLayer(guide: guide, frames: practiceGuideFrames) }
+        }
         .overlay {
             if model.welcome != nil { WelcomeScreen(app: model) }
+        }
+        // The tour waits for Practice on screen with nothing over it.
+        .onChange(of: model.selectedTab == .practice && model.welcome == nil, initial: true) { _, isPracticeInView in
+            if isPracticeInView { model.startPracticeGuide() }
         }
         // The one quiz cover, over every tab and with no tab bar. The cover takes itself down.
         .fullScreenCover(item: $model.quizCover) { cover in
@@ -48,7 +59,9 @@ struct RootView: View {
             PracticeScreen(model: model.practice,
                            showsWhatASetupAsks: { model.settings[.showWhatASetupAsks] },
                            doerRowName: { model.settings[.doerRowName] },
-                           openQuiz: model.openQuiz)
+                           openQuiz: model.openQuiz,
+                           guide: { model.practiceGuide },
+                           guideFrames: practiceGuideFrames)
         case .tables: TablesScreen(model: model.tables)
         case .more: MoreScreen(app: model, model: model.more, history: model.moreHistory)
         }

@@ -7,6 +7,20 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-16 — Practice: a first-visit tour, so the cards read as one quiz
+
+A tester read each Practice card as a separate test. A review page had six options (`.lavish/practice-clarity/`);
+you picked F, a first-visit tour, and wrote its copy over four rounds there.
+
+- **Built and merged to `main`:** seven steps (six for Derived nouns, one fewer with the ⓘ off), everything but
+  the box and the lit part dimmed and blurred, the third card opened by the tour on step 5. Recorded as D-127 and in
+  the Practice screen spec.
+- The quiz callouts' drawing (dim, outline, card, placement) moved to `DesignSystem/Components/Guide*`, shared by
+  both guides; the quiz's own steps are unchanged. `QuizGuideEnding` is now `GuideEnding`.
+- Checked on the simulator in Paper and Night, step by step.
+
+---
+
 ## 2026-12-15 — user testing, round 5: your picks built
 
 `u/ut5` fast-forwarded into main. Everything else is on branch `u/ut5-all` (five branches merged), not in main yet.

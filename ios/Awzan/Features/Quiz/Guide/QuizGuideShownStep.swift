@@ -4,7 +4,7 @@
 ///
 ///     Answer every row   1 of 4   not last
 ///
-/// Used by: QuizGuide.shownStep(at:) (makes it), QuizGuideLayer and QuizGuideCard (draw it);
+/// Used by: QuizGuide.shownStep(at:) (makes it), QuizGuideLayer (draws it on a GuideCard);
 /// QuizGuideTests.
 struct QuizGuideShownStep: Equatable, Sendable {
     let callout: QuizGuideCallout
