@@ -99,6 +99,7 @@ struct QuizScreen: View {
             QuizBarSection(progress: model.barProgress, droppedRows: model.droppedRows,
                            quit: tapQuit, endQuiz: { leave(by: finish) }, report: openReport)
                 .padding(.horizontal, Midad.space4)
+                .quizGuideBlur(guideBlur, reduceMotion: reduceMotion)
             VStack(spacing: 0) {
                 if model.isChecked {
                     promptCard
@@ -112,6 +113,7 @@ struct QuizScreen: View {
                                 VStack(alignment: .leading, spacing: Midad.space3) {
                                     if let ask = model.ask {
                                         QuizAskSection(sentence: ask.sentence)
+                                            .quizGuideBlur(guideBlur, reduceMotion: reduceMotion)
                                     }
                                     promptCard
                                 }
@@ -119,6 +121,7 @@ struct QuizScreen: View {
                             }
                             if let ask = model.ask {
                                 QuizAskHintSection(hint: ask.hint, example: ask.hintExample)
+                                    .quizGuideBlur(guideBlur, reduceMotion: reduceMotion)
                             }
                             answers
                                 .id(Self.answersAnchor)
@@ -194,12 +197,15 @@ struct QuizScreen: View {
         switch model.answerArea {
         case .choice(let picking, let options):
             QuizChoiceAnswers(picking: picking, options: options) { model.tapOption($0) }
+                .quizGuideBlur(guideBlur, reduceMotion: reduceMotion)
         case .typed(let text, let isCorrect):
             QuizTypedAnswer(text: text, isCorrect: isCorrect, isFocused: $isTyping,
                             enter: { model.enterText($0) }, submit: check)
                 .quizGuideAnchor(.typedField)
+                .quizGuideBlur(guideBlur, unless: [.typedField], reduceMotion: reduceMotion)
         case .parse(let rows):
-            QuizParseAnswers(rows: rows, whyRows: Set(rowExplanations.keys), openWhy: { popUp = .whyCard($0) }) {
+            QuizParseAnswers(rows: rows, whyRows: Set(rowExplanations.keys), openWhy: { popUp = .whyCard($0) },
+                             guideBlur: guideBlur) {
                 model.tapChip($0, in: $1)
             }
         }
@@ -221,9 +227,11 @@ struct QuizScreen: View {
                     continueOn(sheet.continueStep, from: questionIndex)
                 }, quit: tapQuit)
                 .quizGuideAnchor(.answerSheet)
+                .quizGuideBlur(guideBlur, unless: [.answerSheet], reduceMotion: reduceMotion)
                 .transition(.move(edge: .bottom))
             } else {
                 checkRow
+                    .quizGuideBlur(guideBlur, unless: [.checkButton], reduceMotion: reduceMotion)
             }
         }
         .animation(riseMotion, value: model.isChecked)
@@ -265,6 +273,12 @@ struct QuizScreen: View {
         showsWhyButtons ? model.rowExplanations(lexicon: lexicon, conjugation: conjugation) : [:]
     }
 
+    // CHOICE: the word's card at the top is never blurred, so the question stays in view.
+    /// What the callout on screen blurs: every part but its target and the word's card.
+    private var guideBlur: QuizGuideBlur {
+        guide?.shownStep(at: guideStage).map { .allBut($0.callout.target) } ?? .off
+    }
+
     /// Where the question stands for the callouts.
     private var guideStage: QuizGuideStage { model.guideStage(hasWhyButtons: !rowExplanations.isEmpty) }
 
@@ -280,7 +294,7 @@ struct QuizScreen: View {
 
     /// Opens the report form on the question on screen, with its answer once checked.
     ///
-    /// Used by: the bar's report icon, and the open sheet's Report a problem.
+    /// Used by: the bar's report icon, and the open sheet's Report an error.
     private func openReport() {
         reporting = model.reportedQuestion
     }
@@ -332,7 +346,7 @@ struct QuizScreen: View {
         exit()
     }
 
-    /// The peek on a chart, marking the cells the word met or a Pronoun row's picks.
+    /// The peek on a chart, marking the cells the word met or an Explain card's picks.
     ///
     /// Used by: the sheet's Full table, and an Explain card's See the full table.
     private func makePeek(_ chart: QuizModel.FullTableChart, marks: QuizModel.FullTableMarks) -> QuizPeekModel {

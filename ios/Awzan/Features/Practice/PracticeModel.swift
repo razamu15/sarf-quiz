@@ -69,7 +69,7 @@ final class PracticeModel {
         case .atOnce:
             counted = counter.count(draft.plan(playableTypes: playableTypes()), doerQuestionChoice: doerQuestionChoice())
         case .offTheMainActor:
-            // ACCEPTED TRADE-OFF: the Start row, and the ⓘ in it, are missing
+            // ACCEPTED TRADE-OFF: the Start row, and the ? in it, are missing
             // until this lands, a moment after launch, rather than launch waiting for it.
             counted = nil
             recountDraft()

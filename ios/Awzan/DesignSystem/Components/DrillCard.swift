@@ -62,8 +62,9 @@ public struct DrillCard<Drill: Hashable>: View {
                 .foregroundStyle(Midad.inkMuted)
             // CHOICE: the design's own numbers: 4pt more above the switch and 8pt more below.
             // ACCEPTED TRADE-OFF: the switch stops growing at the first accessibility size, where
-            // three labels still fit a third of the card each; past it a label breaks mid-word.
-            SegmentedRow(drills, selection: $selection)
+            // three labels (English over Arabic) still fit a third of the card each; past it a
+            // label breaks mid-word.
+            SegmentedRow(drills, selection: $selection, size: .large)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .padding(.top, Midad.space1)
                 .padding(.bottom, Midad.space2)

@@ -30,19 +30,23 @@ struct HomeScreen: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: Midad.space4) {
-                    Image(.abwabWordmark)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(maxWidth: wordmarkWidth)
-                        .accessibilityLabel(AppWording.name)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(AppWording.tagline)
-                        // CHOICE: `reading` (19/26, the serif's italic); the design sets the
-                        // sentence at 20/27 upright, which no style holds.
-                        .typeStyle(.reading)
-                        .foregroundStyle(Midad.ink)
-                        .fixedSize(horizontal: false, vertical: true)
+                // CHOICE: the wordmark and its sentence sit together at `space4`; the
+                // sections below them are `space6` apart.
+                VStack(alignment: .leading, spacing: Midad.space6) {
+                    VStack(alignment: .leading, spacing: Midad.space4) {
+                        Image(.abwabWordmark)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(maxWidth: wordmarkWidth)
+                            .accessibilityLabel(AppWording.name)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(AppWording.tagline)
+                            // CHOICE: `reading` (19/26, the serif's italic); the design sets the
+                            // sentence at 20/27 upright, which no type style holds.
+                            .typeStyle(.reading)
+                            .foregroundStyle(Midad.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     if let drill = model.quickPracticeDrill {
                         HomeQuickPracticeSection(drill: Binding(get: { drill },
                                                                 set: { model.quickPracticeDrill = $0 }),

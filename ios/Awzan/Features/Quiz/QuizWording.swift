@@ -187,11 +187,12 @@ enum QuizCopy {
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
-    /// A pronoun's person under the sheet's word.
+    /// A pronoun's person said in full.
     ///
     ///     3rd   →   3rd person
     ///
-    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), QuizCopyTests.
+    /// Used by: QuizModel.answerSheetFacts(of:doerRowName:), under the sheet's word;
+    /// WhyCardRightAnswer, for a Person answer in the Explain card's list; QuizCopyTests.
     static func person(_ ordinal: String) -> String {
         "\(ordinal) person"
     }

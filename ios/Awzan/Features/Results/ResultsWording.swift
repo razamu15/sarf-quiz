@@ -69,13 +69,13 @@ extension ResultsModel {
         row.judgementCategory.label(doerRowName: doerRowName)
     }
 
-    /// A word's readings as Results prints them beside it: each quoted, as the
+    /// A word's meanings as Results prints them beside it: each quoted, as the
     /// answer sheet quotes one, joined by a dot.
     ///
-    ///     [she helps / will help, you (m) help / will help]   “she helps / will help” · “you (m) help / will help”
+    ///     [to help]                              “to help”
+    ///     [one who extracts, extractor]          “one who extracts” · “extractor”
     ///
     /// Used by: Miss.readingLine.
-    // CHOICE: every reading is shown, each quoted, joined by a dot.
     // Off the main actor, since a Miss, which isn't on it, reads it.
     nonisolated static func readingLine(of readings: [String]) -> String {
         readings.map(\.quotedAsMeaning).joined(separator: " · ")

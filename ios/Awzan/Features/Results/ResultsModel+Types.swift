@@ -31,8 +31,8 @@ extension ResultsModel {
         /// for a meaning question.
         let word: String
 
-        /// Every English reading of the word, in the question's order. Empty when
-        /// it has none, as some derived nouns don't.
+        /// What the card writes beside the word: the verb's own meaning, not one reading
+        /// per pronoun. Empty when it has none, as some derived nouns don't.
         let readings: [String]
 
         let whatWasSaid: WhatWasSaid

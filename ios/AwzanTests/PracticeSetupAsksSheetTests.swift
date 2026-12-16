@@ -138,14 +138,27 @@ struct PracticeSetupAsksSheetTests {
                              Chip(label: "Which form it is from", detail: "always I")])
     }
 
-    /// No tense ticked: no rows, and the pop-up says to widen the selection.
-    @Test func anEmptySetupHasNoRowsAndSaysToWiden() {
-        let counted = counted(.firstOpen(ticking: []))
+    /// No tense ticked: no rows to read off the words, so the pop-up says why it can't
+    /// start, where to fix it, and what each card has picked.
+    @Test func anEmptySetupSaysWhyAndShowsThePicks() {
+        let draft = PlanDraft.firstOpen(ticking: [])
+        let counted = counted(draft)
         #expect(counted.isEmpty)
-        #expect(PracticeSetupAsksSheet.rows(counted, doerRowName: .pronoun) == .nothing)
-        let block = PracticeSetupAsksSheet.block(counted, doerRowName: .pronoun)
-        #expect(block.rows == .nothing)
-        #expect(block.nothingLine == "Nothing — widen the selection")
+        #expect(PracticeSetupAsksSheet.rows(counted, doerRowName: .pronoun) == nil)
+        let block = PracticeSetupAsksSheet.block(counted, draft: draft, playableTypes: shipped, doerRowName: .pronoun)
+        guard case .cannotStart(let why, let picks) = block.rows else {
+            Issue.record("expected the can't-start rows, got \(block.rows)")
+            return
+        }
+        #expect(why == "You can't start this quiz yet: no tense is selected. Open Which charts and tick at least one.")
+        #expect(picks.map(\.label) == ["Question", "Verbs", "Charts"])
+        #expect(picks[2].pills == [PillLabel("No tense ticked")])
+    }
+
+    /// With every row ticked but no word, the pop-up names no row.
+    @Test func withNoEmptyRowItSaysToWiden() {
+        #expect(PracticeSetupAsksWording.cannotStart(nil, draft: .firstOpen(length: .fixed(10)))
+            == "You can't start this quiz yet: no word fits every choice on the cards. Tick more to widen the selection.")
     }
 
     /// The pop-up's own words: its heading, the rows' labels, its button and the way to close it.

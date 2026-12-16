@@ -10,6 +10,9 @@ extension QuizModel {
     ///     تَصْخَبَانِ, هُمَا (f) and هُوَ picked on Pronoun
     ///         It is هُمَا (f) or أَنْتُمَا (m, f). You picked هُمَا (f) ✓ and هُوَ ✕.
     ///         هُمَا (f) filled, both أَنْتُمَا hatched, هُوَ crossed
+    ///     تُقْصَيَا, feminine picked on Gender
+    ///         It is masculine or feminine. You picked feminine ✓.
+    ///         هُمَا (f) and أَنْتُمَا (f) filled, أَنْتُمَا (m) hatched
     ///
     /// Used by: RowExplanation, for the card's See the full table; QuizWhySection, which
     /// opens it; QuizModelWhyTableTests.
@@ -19,26 +22,11 @@ extension QuizModel {
         let answerLine: String
     }
 
-    /// What the full table marks on its cells.
-    ///
-    ///     cellsTheWordMet       every cell the word could be, outlined in gold: the sheet's
-    ///                           Full table, Results', History's, and a Gender, Person or
-    ///                           Number card's, whose picks name no one cell
-    ///     pronounPicks          a Pronoun card's: each right pick filled, each right answer
-    ///                           left out hatched, each wrong pick crossed
-    ///
-    /// Used by: WhyCardTable; QuizPeekModel, which marks the cells by it.
-    enum FullTableMarks: Hashable {
-        case cellsTheWordMet
-        /// The Pronoun row's picks, split by the grading's own right answers.
-        case pronounPicks(right: Set<PronounSlot>, wrong: Set<PronounSlot>)
-    }
-
     /// The table a missed row's card opens, or nil for a row the table doesn't answer. A
     /// pick is right when the row counts it among its right chips, as grade() does.
     ///
     ///     تَصْخَبَانِ, Pronoun, هُمَا (f) and هُوَ picked   pronounPicks(right: [3fd], wrong: [3ms])
-    ///     تَنْصُرُ, Gender, masculine picked              cellsTheWordMet
+    ///     تُقْصَيَا, Gender, feminine picked               genderPicks(right: [feminine], wrong: [])
     ///     يُكْتَبُ, Voice                                   nil
     ///
     /// Used by: rowExplanations(lexicon:conjugation:); QuizModelWhyTableTests.
@@ -51,9 +39,12 @@ extension QuizModel {
         switch row.axis {
         case .doer:
             marks = .pronounPicks(right: Set(pickedRight.map(pronounSlot)), wrong: Set(pickedWrong.map(pronounSlot)))
-        // A Gender, Person or Number pick is one fact of the pronoun, not a cell.
-        case .gender, .person, .number:
-            marks = .cellsTheWordMet
+        case .gender:
+            marks = .genderPicks(right: Set(pickedRight.map(gender)), wrong: Set(pickedWrong.map(gender)))
+        case .person:
+            marks = .personPicks(right: Set(pickedRight.map(person)), wrong: Set(pickedWrong.map(person)))
+        case .number:
+            marks = .numberPicks(right: Set(pickedRight.map(number)), wrong: Set(pickedWrong.map(number)))
         case .form, .tense, .mood, .voice:
             preconditionFailure("the table answers only the rows about the pronoun, not \(row.axis)")
         }
@@ -68,5 +59,29 @@ extension QuizModel {
     private static func pronounSlot(_ key: OptionKey) -> PronounSlot {
         guard case .pronounSlot(let slot) = key else { preconditionFailure("the doer row has a \(key) chip") }
         return slot
+    }
+
+    /// The gender a Gender row's chip names.
+    ///
+    /// Used by: whyCardTable(of:row:judgement:).
+    private static func gender(_ key: OptionKey) -> GrammaticalGender {
+        guard case .grammaticalGender(let gender) = key else { preconditionFailure("the gender row has a \(key) chip") }
+        return gender
+    }
+
+    /// The person a Person row's chip names.
+    ///
+    /// Used by: whyCardTable(of:row:judgement:).
+    private static func person(_ key: OptionKey) -> GrammaticalPerson {
+        guard case .grammaticalPerson(let person) = key else { preconditionFailure("the person row has a \(key) chip") }
+        return person
+    }
+
+    /// The number a Number row's chip names.
+    ///
+    /// Used by: whyCardTable(of:row:judgement:).
+    private static func number(_ key: OptionKey) -> GrammaticalNumber {
+        guard case .grammaticalNumber(let number) = key else { preconditionFailure("the number row has a \(key) chip") }
+        return number
     }
 }

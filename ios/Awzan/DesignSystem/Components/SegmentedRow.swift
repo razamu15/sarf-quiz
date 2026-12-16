@@ -46,24 +46,37 @@ public struct Segment<Value: Hashable>: Identifiable {
     }
 }
 
-/// The two sizes of a segmented row.
+/// The three sizes of a segmented row.
 ///
 /// CHOICE: it lives beside SegmentedRow, the one view that reads it, as
 /// RootTileSize does. The sizes are the design's own numbers, not rounded to the
 /// spacing scale.
 ///
-/// Used by: SegmentedRow; SegmentedRowSizeTests and SegmentedRowTests.
+/// Used by: SegmentedRow; DrillCard (`large`); SegmentedRowSizeTests and SegmentedRowTests.
 public enum SegmentedRowSize: CaseIterable, Sendable {
     /// A control the screen is built around: Tables' tense row. Fills the width.
     case regular
     /// A short set of values beside a label, such as a quiz's length. Sized to its
     /// content, never stretched.
     case small
+    /// Three labels across a card, each with its Arabic under the English: Home's
+    /// Quick practice switch. Fills the width.
+    case large
 
     var segmentHeight: CGFloat {
         switch self {
         case .regular: 38
         case .small: 30
+        case .large: 56
+        }
+    }
+
+    /// Whether a segment's Arabic sits under its English, centred, rather than beside it.
+    var stacksArabic: Bool {
+        switch self {
+        case .regular: false
+        case .small: false
+        case .large: true
         }
     }
 
@@ -72,6 +85,7 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
         // CHOICE: a regular segment has the design's 8pt sides, Tables' rows included.
         case .regular: Midad.space2
         case .small: 11
+        case .large: Midad.space2
         }
     }
 
@@ -79,6 +93,7 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
         switch self {
         case .regular: 8
         case .small: 7
+        case .large: 10
         }
     }
 
@@ -87,6 +102,7 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
         switch self {
         case .regular: 3
         case .small: 2
+        case .large: 3
         }
     }
 
@@ -94,6 +110,7 @@ public enum SegmentedRowSize: CaseIterable, Sendable {
         switch self {
         case .regular: true
         case .small: false
+        case .large: true
         }
     }
 }
@@ -133,18 +150,7 @@ public struct SegmentedRow<Value: Hashable>: View {
                 let isSelected = segment.value == selection
                 let shape = RoundedRectangle(cornerRadius: size.segmentRadius, style: .continuous)
                 Button { selection = segment.value } label: {
-                    HStack(spacing: 6) {
-                        Text(segment.english.bidiIsolated)
-                            // CHOICE: `label` (13/600) at both sizes. The design sets a
-                            // small segment at 14pt, which no type style holds.
-                            .typeStyle(.label)
-                            .strikethrough(segment.isStruckThrough)
-                        if let arabic = segment.arabic {
-                            Text(arabic.bidiIsolated)
-                                .typeStyle(.arabicLabel)
-                                .strikethrough(segment.isStruckThrough)
-                        }
-                    }
+                    label(of: segment)
                     .padding(.horizontal, size.segmentSidePadding)
                     .frame(maxWidth: size.fillsWidth ? .infinity : nil)
                     .frame(minHeight: size.segmentHeight)
@@ -179,6 +185,27 @@ public struct SegmentedRow<Value: Hashable>: View {
         .background(Midad.fill, in: RoundedRectangle(cornerRadius: Midad.radiusSm, style: .continuous))
         // Segments always run left to right (past, present, command).
         .environment(\.layoutDirection, .leftToRight)
+    }
+
+    /// The segment's English, with its Arabic beside it, or under it, centred, at the
+    /// large size.
+    ///
+    /// Used by: body.
+    private func label(of segment: Segment<Value>) -> some View {
+        let layout = size.stacksArabic ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 6))
+        return layout {
+            Text(segment.english.bidiIsolated)
+                // CHOICE: `label` (13/600) at every size. The design sets a
+                // small segment at 14pt, which no type style holds.
+                .typeStyle(.label)
+                .strikethrough(segment.isStruckThrough)
+            if let arabic = segment.arabic {
+                Text(arabic.bidiIsolated)
+                    .typeStyle(.arabicLabel)
+                    .strikethrough(segment.isStruckThrough)
+            }
+        }
+        .multilineTextAlignment(.center)
     }
 
     private func foreground(for segment: Segment<Value>) -> Color {

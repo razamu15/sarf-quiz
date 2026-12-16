@@ -120,21 +120,22 @@ extension ParseAxis {
 }
 
 extension IrabState {
-    // CHOICE: the mabnī chip says why it is there, "mabnī — no iʿrāb", not the
-    // bare "mabnī".
-    /// A chip of the iʿrāb row. The three moods read as the moods do; mabnī says
-    /// why it is there.
+    // CHOICE: mabnī carries the note "no iʿrāb", so it says why it is on the row
+    // beside the three moods; the bare "mabnī" would not.
+    /// A chip of the iʿrāb row. The three moods read as the moods do; mabnī has a
+    /// note saying what it means.
     ///
-    ///     raf     marfūʿ             مَرْفُوع
-    ///     mabni   mabnī — no iʿrāb   مَبْنِيّ
+    ///     raf     marfūʿ   مَرْفُوع
+    ///     mabni   mabnī    مَبْنِيّ    note: no iʿrāb
     ///
-    /// Used by: the parse card's iʿrāb row, Results' miss card.
+    /// Used by: the parse card's iʿrāb row (QuizModel.chipLabel), the Explain card's labels,
+    /// the answer sheet's iʿrāb fact, Results' and Stats' miss sentences.
     public var term: Term {
         switch self {
         case .raf:   return Term("marfūʿ", "مَرْفُوع")
         case .nasb:  return Term("manṣūb", "مَنْصُوب")
         case .jazm:  return Term("majzūm", "مَجْزُوم")
-        case .mabni: return Term("mabnī — no iʿrāb", "مَبْنِيّ")
+        case .mabni: return Term("mabnī", "مَبْنِيّ", note: "no iʿrāb")
         }
     }
 }

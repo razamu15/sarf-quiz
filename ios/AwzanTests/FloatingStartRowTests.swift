@@ -64,7 +64,7 @@ struct FloatingStartRowTests {
     /// A leading button is a round button as tall as Start at the row's 16pt start, and Start still
     /// reaches the other edge.
     @Test func aLeadingButtonIsAStartHighCircleAtTheRowsStart() throws {
-        let drawn = try row(leadingButton: IconAction("What this setup asks", systemImage: "info.circle") {})
+        let drawn = try row(leadingButton: IconAction("What this setup asks", systemImage: "questionmark.circle") {})
         // The ring of the chosen length is `lineStrong` too, so the two together.
         let rings = try #require(drawn.bounds(of: Midad.lineStrong, tolerance: 2))
         let start = try #require(drawn.bounds(of: Midad.action, tolerance: 2))

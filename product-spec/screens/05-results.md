@@ -33,7 +33,7 @@ A card per wrong answer, in the order asked. It is short: the word, its reading,
 | Part | Content |
 |---|---|
 | **The word** | Arabic, large, at left — for *Write the word*, the **correct** word, the differing cluster marked. |
-| **Its reading** | serif italic, at right — `“she drank”` (the question's `feedback.meaning`). |
+| **Its reading** | serif italic, at right — 🔒 **D-136** **the verb's own meaning**, once: `“to be taken far away”`, not one reading per pronoun. A meaning question shows the reading it asked; a derived noun its own reading. |
 | **One line per mistake** | *Parse card:* **one line per row you missed**, and only those — `Form — you said` **Form II** `; it is` **Form I**`.` *Other choice questions:* one line, `You said` **command (amr)** `— it is` **past (māḍī)**`.` *Typed:* one line, `You wrote` your word **with the diverging cluster marked**. Each line ends in a chevron and **opens that mistake's pop-up**. |
 
 - The diverging-cluster mark is **the same mark the quiz showed** (colour only, whole cluster).

@@ -41,6 +41,7 @@ public enum FloatingStartRowPart: Hashable, Sendable {
 public struct FloatingStartRow<Length: Hashable>: View {
     private let availability: StartAvailability
     private let leadingButton: IconAction?
+    private let leadingButtonLook: FloatingIconButtonLook
     private let lengthLabel: String
     private let lengths: [Segment<Length>]
     @Binding private var length: Length
@@ -52,18 +53,21 @@ public struct FloatingStartRow<Length: Hashable>: View {
     /// - Parameters:
     ///   - leadingButton: a round button as tall as Start at the row's start, its label
     ///     spoken only; nil draws none.
+    ///   - leadingButtonLook: plain, or gold while it is the place to look.
     ///   - lengthLabel: what a screen reader calls the lengths: `How many`.
     ///   - startLabel: Start's only words: `Start`.
     ///   - reportFrame: told where the leading button and the length and Start are on
     ///     screen as they move, and nil when one goes.
     ///   - blurredParts: blurred, as behind a guide's box.
-    public init(availability: StartAvailability, leadingButton: IconAction? = nil, lengthLabel: String,
+    public init(availability: StartAvailability, leadingButton: IconAction? = nil,
+                leadingButtonLook: FloatingIconButtonLook = .plain, lengthLabel: String,
                 lengths: [Segment<Length>], length: Binding<Length>, startLabel: String,
                 start: @escaping () -> Void,
                 reportFrame: @escaping @MainActor (FloatingStartRowPart, CGRect?) -> Void = { _, _ in },
                 blurredParts: Set<FloatingStartRowPart> = []) {
         self.availability = availability
         self.leadingButton = leadingButton
+        self.leadingButtonLook = leadingButtonLook
         self.lengthLabel = lengthLabel
         self.lengths = lengths
         self._length = length
@@ -87,7 +91,7 @@ public struct FloatingStartRow<Length: Hashable>: View {
             }
             HStack(spacing: Midad.space3) {
                 if let leadingButton {
-                    FloatingIconButton(leadingButton, size: Self.rowHeight)
+                    FloatingIconButton(leadingButton, size: Self.rowHeight, look: leadingButtonLook)
                         .reportingFrame(.leadingButton, to: reportFrame)
                         .blurred(blurredParts.contains(.leadingButton))
                 }

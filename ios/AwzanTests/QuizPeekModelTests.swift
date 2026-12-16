@@ -1,4 +1,4 @@
-// The Full table peek's model: the verb's citation, the chart's label, and every cell of the chart in order, the right ones outlined or a Pronoun card's picks marked.
+// The Full table peek's model: the verb's citation, the chart's label, and every cell of the chart in order, the right ones outlined or an Explain card's picks marked.
 
 import SarfCore
 import SarfQuiz
@@ -54,6 +54,50 @@ struct QuizPeekModelTests {
         let peek = try peek(.madiMalum, at: .p3mp, outlined: [.p3mp, .p2mp],
                             marks: .pronounPicks(right: [.p3mp, .p2mp], wrong: []))
         #expect(marked(peek) == ["هُمْ": .pickedRight(caption: "you picked")])
+    }
+
+    /// The marks of the cells that have one, by slot: هُمَا and أَنْتُمَا each name two cells.
+    private func markedBySlot(_ peek: QuizPeekModel, _ tense: Tense) -> [PronounSlot: ParadigmGridCellMark] {
+        Dictionary(uniqueKeysWithValues: zip(tense.slots, peek.cells).filter { $0.1.mark != .plain }.map { ($0.0, $0.1.mark) })
+    }
+
+    /// تَنْصُرَانِ from its Gender card, feminine picked against masculine or feminine: هُمَا (f)
+    /// and أَنْتُمَا (f) filled, أَنْتُمَا (m) hatched as also right.
+    @Test func aGenderCardsTableFillsThePickedGender() throws {
+        let peek = try peek(.mudariMalumRaf, at: .p3fd, outlined: [.p3fd, .p2md, .p2fd],
+                            marks: .genderPicks(right: [.feminine], wrong: []))
+        #expect(markedBySlot(peek, .mudari) == [
+            .p3fd: .pickedRight(caption: "you picked"),
+            .p2md: .missedRight(caption: "also right"),
+            .p2fd: .pickedRight(caption: "you picked"),
+        ])
+    }
+
+    /// يَنْصُرُ from its Gender card, feminine picked: هُوَ just right, هِيَ crossed.
+    @Test func aWrongGenderPickIsCrossedWhereItsWordIs() throws {
+        let peek = try peek(.mudariMalumRaf, at: .p3ms, outlined: [.p3ms],
+                            marks: .genderPicks(right: [], wrong: [.feminine]))
+        #expect(markedBySlot(peek, .mudari) == [
+            .p3ms: .missedRight(caption: "right"),
+            .p3fs: .pickedWrong(caption: "you picked"),
+        ])
+    }
+
+    /// تَنْصُرُ from its Number card, dual picked: she and you (m) right, their duals crossed.
+    @Test func aNumberCardsTableCrossesEachDual() throws {
+        let peek = try peek(.mudariMalumRaf, at: .p3fs, outlined: [.p3fs, .p2ms],
+                            marks: .numberPicks(right: [], wrong: [.dual]))
+        #expect(markedBySlot(peek, .mudari) == [
+            .p3fs: .missedRight(caption: "right"), .p2ms: .missedRight(caption: "right"),
+            .p3fd: .pickedWrong(caption: "you picked"), .p2md: .pickedWrong(caption: "you picked"),
+        ])
+    }
+
+    /// اُنْصُرْ from its Person card, 3rd picked: the command has no third, so only أَنْتَ is marked.
+    @Test func aCommandsPersonCardCrossesNothing() throws {
+        let command = try #require(ChartShape(tense: .amr, voice: .malum, mood: nil))
+        let peek = try peek(command, at: .p2ms, outlined: [.p2ms], marks: .personPicks(right: [], wrong: [.third]))
+        #expect(markedBySlot(peek, .amr) == [.p2ms: .missedRight(caption: "right")])
     }
 
     /// تَنْصُرُ on a parse card: the present's fourteen cells under the verb's name, she and you (m) both

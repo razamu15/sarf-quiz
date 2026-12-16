@@ -33,11 +33,11 @@ extension FeedbackFact {
         self.init(.voice, arabic: voice.term.arabic, english: voice.term.english)
     }
 
-    /// The ending, as the iʿrāb chip says it: مَرْفُوع, marfūʿ.
+    /// The ending, as the iʿrāb chip says it, with its note: مَرْفُوع, marfūʿ; مَبْنِيّ, mabnī — no iʿrāb.
     ///
     /// Used by: the parse, from-meaning builders.
     init(irabState: IrabState) {
-        self.init(.irabState, arabic: irabState.term.arabic, english: irabState.term.english)
+        self.init(.irabState, arabic: irabState.term.arabic, english: irabState.term.englishWithNote)
     }
 
     /// The pronoun: هِيَ, she.

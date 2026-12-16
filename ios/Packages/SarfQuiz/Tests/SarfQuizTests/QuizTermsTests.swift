@@ -57,7 +57,14 @@ struct QuizTermsTests {
         #expect(IrabState.raf.term == Term("marfūʿ", "مَرْفُوع"))
         #expect(IrabState.nasb.term == Term("manṣūb", "مَنْصُوب"))
         #expect(IrabState.jazm.term == Term("majzūm", "مَجْزُوم"))
-        #expect(IrabState.mabni.term == Term("mabnī — no iʿrāb", "مَبْنِيّ"))
+        #expect(IrabState.mabni.term == Term("mabnī", "مَبْنِيّ", note: "no iʿrāb"))
+    }
+
+    /// Only mabnī has a note; a sentence keeps it after a dash.
+    @Test func mabniSaysWhatItMeans() {
+        #expect(IrabState.allCases.filter { $0.term.note != nil } == [.mabni])
+        #expect(IrabState.mabni.term.englishWithNote == "mabnī — no iʿrāb")
+        #expect(IrabState.raf.term.englishWithNote == "marfūʿ")
     }
 
     /// The three moods read the same on the iʿrāb row as on Tables' picker.

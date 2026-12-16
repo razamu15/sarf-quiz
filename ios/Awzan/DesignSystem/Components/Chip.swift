@@ -6,12 +6,12 @@
 import SwiftUI
 
 /// What a chip says: a form numeral, an English word and an Arabic word, all
-/// optional. They are kept as separate parts so each can be isolated from the
-/// others (see BidiText).
+/// optional, and a note for a word that needs one. They are kept as separate parts
+/// so each can be isolated from the others (see BidiText).
 ///
 /// Used by: Chip and ChartScopeChip, which take one; QuizModel.ShownChip,
 /// for the parse card's chips; Tables' FormChipsSection; Practice's PracticeChip
-/// and the sections that make its chips.
+/// and the sections that make its chips; WhySideBySide, for the Explain card's labels.
 public struct ChipLabel: Equatable, Sendable {
     /// The form numeral: `I`, `VIII`.
     public let numeral: String?
@@ -19,11 +19,15 @@ public struct ChipLabel: Equatable, Sendable {
     public let english: String?
     /// The Arabic word: `فَعَّلَ`, `مَاضٍ`.
     public let arabic: String?
+    /// What the English means, said beside it: `no iʿrāb` for mabnī. Nil for a word
+    /// that says enough alone.
+    public let note: String?
 
-    public init(numeral: String? = nil, english: String? = nil, arabic: String? = nil) {
+    public init(numeral: String? = nil, english: String? = nil, arabic: String? = nil, note: String? = nil) {
         self.numeral = numeral
         self.english = english
         self.arabic = arabic
+        self.note = note
     }
 }
 
@@ -103,7 +107,9 @@ public struct Chip: View {
                     .strikethrough(role.strikesEnglish)
             }
             if let english = label.english {
-                Text(english.bidiIsolated)
+                // CHOICE: a chip keeps its note on its one line after a dash,
+                // `mabnī — no iʿrāb`, so the row of chips stays one height.
+                Text((label.note.map { "\(english) — \($0)" } ?? english).bidiIsolated)
                     .typeStyle(.label)
                     .strikethrough(role.strikesEnglish)
             }

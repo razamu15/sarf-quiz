@@ -27,11 +27,13 @@ struct RootView: View {
         }
         // The pager places the tab bar itself, and gives each screen the safe area above it.
         .ignoresSafeArea()
-        // Under the welcome screen or the tour, the tabs are out of VoiceOver's reach.
-        .accessibilityHidden(model.welcome != nil || model.practiceGuide?.shownStep != nil)
-        // Over the tab bar too, which the pager draws outside the Practice tab.
+        // Under the welcome screen, the tabs are out of VoiceOver's reach.
+        .accessibilityHidden(model.welcome != nil)
+        // Over the Practice page only; on another tab the tour waits for Practice to come back.
         .overlay {
-            if let guide = model.practiceGuide { PracticeGuideLayer(guide: guide, frames: practiceGuideFrames) }
+            if let guide = model.practiceGuide, model.selectedTab == .practice {
+                PracticeGuideLayer(guide: guide, frames: practiceGuideFrames)
+            }
         }
         .overlay {
             if model.welcome != nil { WelcomeScreen(app: model) }

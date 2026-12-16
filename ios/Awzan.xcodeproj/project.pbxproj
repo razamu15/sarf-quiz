@@ -9,9 +9,9 @@
 /* Begin PBXBuildFile section */
 		1A00000000000000000014 /* SarfCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1A00000000000000000012 /* SarfCore */; };
 		1A00000000000000000015 /* SarfQuiz in Frameworks */ = {isa = PBXBuildFile; productRef = 1A00000000000000000013 /* SarfQuiz */; };
-		1A00000000000000000039 /* SarfTips in Frameworks */ = {isa = PBXBuildFile; productRef = 1A0000000000000000003B /* SarfTips */; };
 		1A00000000000000000036 /* SarfCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1A00000000000000000035 /* SarfCore */; };
 		1A00000000000000000038 /* SarfQuiz in Frameworks */ = {isa = PBXBuildFile; productRef = 1A00000000000000000037 /* SarfQuiz */; };
+		1A00000000000000000039 /* SarfTips in Frameworks */ = {isa = PBXBuildFile; productRef = 1A0000000000000000003B /* SarfTips */; };
 		1A0000000000000000003A /* SarfTips in Frameworks */ = {isa = PBXBuildFile; productRef = 1A0000000000000000003C /* SarfTips */; };
 /* End PBXBuildFile section */
 
@@ -432,10 +432,6 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = SarfQuiz;
 		};
-		1A0000000000000000003B /* SarfTips */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = SarfTips;
-		};
 		1A00000000000000000035 /* SarfCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SarfCore;
@@ -443,6 +439,10 @@
 		1A00000000000000000037 /* SarfQuiz */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SarfQuiz;
+		};
+		1A0000000000000000003B /* SarfTips */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SarfTips;
 		};
 		1A0000000000000000003C /* SarfTips */ = {
 			isa = XCSwiftPackageProductDependency;

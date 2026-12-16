@@ -20,6 +20,15 @@ import SwiftUI
 ///     │ command for هُنَّ     │     ╎ not a form we list ╎
 ///     └────────────────────┘     └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
 ///
+/// A label with a note has it in a small outlined tag under the label:
+///
+///     ┌ You picked ────────┐
+///     │   mabnī مَبْنِيّ     │
+///     │   ( no iʿrāb )     │
+///     │ a present is mabnī │
+///     │ only for هُنَّ and أَنْتُنَّ │
+///     └────────────────────┘
+///
 /// The columns stack, the picked one first, when they don't fit side by side, as at
 /// the accessibility text sizes. With no words, the columns hold the labels alone.
 ///
@@ -119,8 +128,11 @@ public struct WhySideBySide: View {
             Text(head.bidiIsolated)
                 .typeStyle(.label)
                 .foregroundStyle(Midad.inkMuted)
-            ForEach(Array(labels.enumerated()), id: \.offset) { _, label in
-                answerLabel(label)
+            // Sendable, so not tied to the main actor: SwiftUI may build these items off the
+            // main thread while measuring the stacked layout mid-animation, where a main-actor
+            // closure traps.
+            ForEach(Array(labels.enumerated()), id: \.offset) { @Sendable _, label in
+                AnswerLabel(label: label)
             }
             underLabels()
         }
@@ -157,33 +169,75 @@ public struct WhySideBySide: View {
             .minimumScaleFactor(smallestScale)
     }
 
-    /// The line under a column's labels, or under its made-up word.
-    private func noteText(_ note: String) -> some View {
-        RunningText(note, style: .caption, arabicStyle: .arabicLabel, arabicInk: Midad.ink)
+    // CHOICE: a line that doesn't fit on one breaks between its phrases, so a lone Arabic
+    // word or "and أَنْتُنَّ" is never left on a line of its own.
+    /// The line under a column's labels, or under its made-up word: on one line where it
+    /// fits, else each phrase on its own.
+    private func noteText(_ note: WhyCardNote) -> some View {
+        ViewThatFits(in: .horizontal) {
+            noteLines(note.phrases.joined(separator: " "))
+            noteLines(note.phrases.joined(separator: "\n"))
+        }
+        .frame(idealWidth: noteWidth, maxWidth: .infinity)
+        .padding(.bottom, Midad.space1)
+    }
+
+    private func noteLines(_ text: String) -> some View {
+        RunningText(text, style: .caption, arabicStyle: .arabicLabel, arabicInk: Midad.ink)
             .foregroundStyle(Midad.inkMuted)
             .multilineTextAlignment(.center)
-            .frame(idealWidth: noteWidth, maxWidth: .infinity)
-            .padding(.bottom, Midad.space1)
     }
 
     // FUTURE FIX, a label at the largest text: its two halves share one line, so at the
     // largest sizes a long word of either is broken ("manṣū" and "b"). They could stack.
-    /// One chip's label: its numeral or English, then its Arabic.
-    private func answerLabel(_ label: ChipLabel) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
-            if let latin = label.numeral ?? label.english {
-                Text(latin.bidiIsolated)
-                    .fontWeight(.semibold)
-                    .typeStyle(.body)
-                    .foregroundStyle(Midad.ink)
+    /// One chip's label: its numeral or English, then its Arabic, and its note in a tag
+    /// under them.
+    ///
+    ///     mabnī مَبْنِيّ
+    ///      ( no iʿrāb )
+    ///
+    /// Used by: column, for each of its labels.
+    private struct AnswerLabel: View {
+        let label: ChipLabel
+
+        var body: some View {
+            VStack(spacing: Midad.space1) {
+                HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
+                    if let latin = label.numeral ?? label.english {
+                        Text(latin.bidiIsolated)
+                            .fontWeight(.semibold)
+                            .typeStyle(.body)
+                            .foregroundStyle(Midad.ink)
+                    }
+                    if let arabic = label.arabic {
+                        Text(arabic.bidiIsolated)
+                            .typeStyle(.arabicLabel)
+                            .foregroundStyle(Midad.inkMuted)
+                    }
+                }
+                if let note = label.note { NoteTag(note: note) }
             }
-            if let arabic = label.arabic {
-                Text(arabic.bidiIsolated)
-                    .typeStyle(.arabicLabel)
-                    .foregroundStyle(Midad.inkMuted)
-            }
+            .multilineTextAlignment(.center)
         }
-        .multilineTextAlignment(.center)
+    }
+
+    // CHOICE: the note is a small outlined capsule in `caption` and muted ink, as the
+    // setup block's chips of the kinds not asked are drawn, so it reads as a gloss on the
+    // name, not a second answer.
+    /// A label's note in a small outlined capsule: `no iʿrāb`.
+    ///
+    /// Used by: AnswerLabel, under a label that has a note.
+    private struct NoteTag: View {
+        let note: String
+
+        var body: some View {
+            Text(note.bidiIsolated)
+                .typeStyle(.caption)
+                .foregroundStyle(Midad.inkMuted)
+                .padding(.horizontal, Midad.space2)
+                .padding(.vertical, 2)
+                .overlay { Capsule().strokeBorder(Midad.lineStrong, lineWidth: 1) }
+        }
     }
 
     // CHOICE: the particle keeps the word's own ink. It is red elsewhere in the quiz, but

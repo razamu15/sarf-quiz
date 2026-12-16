@@ -117,43 +117,47 @@ extension QuizCopy {
     /// Used by: WhyCardWords.init(_: WrongPickWords); whyNoWord(_:); QuizCopyWhyCardTests.
     static let notAListedForm = "not a form we list for this verb"
 
-    /// The line in the picked column that says why the pick makes no word. It finishes
-    /// the column's head and label, so it opens in lower case and has no full stop.
+    // CHOICE: a line with Arabic in it is cut into phrases that keep each Arabic word
+    // with the English before it, so a narrow box never leaves one alone on a line.
+    /// The line in the picked column that says why the pick makes no word, in the phrases
+    /// it breaks between. It finishes the column's head and label, so it opens in lower
+    /// case and has no full stop.
     ///
-    ///     noCommandForPronoun(.p3fp)   →   there is no command for هُنَّ
+    ///     noCommandForPronoun(.p3fp)   →   there is no command | for هُنَّ
+    ///     presentIsMurab               →   a present is mabnī | only for هُنَّ and أَنْتُنَّ
     ///     pastHasNoIrab                →   a past has no iʿrāb
     ///
     /// Used by: WhyCardWords.init(_: WrongPickWords); QuizCopyWhyCardTests.
-    static func whyNoWord(_ reason: NoPickedWordReason) -> String {
+    static func whyNoWord(_ reason: NoPickedWordReason) -> WhyCardNote {
         switch reason {
         case .formNotListed:
-            return notAListedForm
+            return WhyCardNote(notAListedForm)
         case .unlistedFormSpeltTheSame(let form):
-            return "\(form.name) would look the same, but it’s \(notAListedForm)"
+            return WhyCardNote("\(form.name) would look the same, but it’s \(notAListedForm)")
         case .noCommandForPronoun(let slot):
-            return "there is no command for \(slot.term.arabic)"
+            return WhyCardNote("there is no command", "for \(slot.term.arabic)")
         case .commandHasNoMajhul:
-            return "a command has no majhūl"
+            return WhyCardNote("a command has no majhūl")
         case .noMajhulInForm(let form):
-            return "it takes no object in \(form.name), so it has no majhūl"
+            return WhyCardNote("it takes no object in \(form.name), so it has no majhūl")
         case .pastHasNoIrab:
-            return "a past has no iʿrāb"
+            return WhyCardNote("a past has no iʿrāb")
         case .commandHasNoIrab:
-            return "a command has no iʿrāb"
+            return WhyCardNote("a command has no iʿrāb")
         case .sameWordInEveryMood(let slot):
-            return "for \(slot.term.arabic) the word is the same in all three"
+            return WhyCardNote("for \(slot.term.arabic) the word is", "the same in all three")
         case .presentIsMurab:
-            return "a present is mabnī only for هُنَّ and أَنْتُنَّ"
+            return WhyCardNote("a present is mabnī", "only for هُنَّ and أَنْتُنَّ")
         case .severalPronouns(let slots):
-            return "that could be \(slots.map(\.term.arabic).joined(separator: " or "))"
+            return WhyCardNote("that could be", slots.map(\.term.arabic).joined(separator: " or "))
         case .noFirstPersonDual:
-            return "there is no 1st person dual"
+            return WhyCardNote("there is no 1st person dual")
         case .noCommandForPerson:
-            return "a command is only for “you”"
+            return WhyCardNote("a command is only for “you”")
         case .speltTheSame:
-            return "it looks the same as the word on the card"
+            return WhyCardNote("it looks the same as the word on the card")
         case .notWrittenByTheEngine:
-            return "we can’t write this word yet"
+            return WhyCardNote("we can’t write this word yet")
         }
     }
 }

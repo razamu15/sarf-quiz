@@ -52,7 +52,7 @@ struct QuizModelAnswerAreaTests {
             [ChipLabel(english: "past", arabic: "مَاضٍ"), ChipLabel(english: "present", arabic: "مُضَارِع"),
              ChipLabel(english: "command", arabic: "أَمْر")],
             [ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع"), ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"),
-             ChipLabel(english: "majzūm", arabic: "مَجْزُوم"), ChipLabel(english: "mabnī — no iʿrāb", arabic: "مَبْنِيّ")],
+             ChipLabel(english: "majzūm", arabic: "مَجْزُوم"), ChipLabel(english: "mabnī", arabic: "مَبْنِيّ", note: "no iʿrāb")],
             [ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف"), ChipLabel(english: "majhūl", arabic: "مَجْهُول")],
             [ChipLabel(english: "he", arabic: "هُوَ"), ChipLabel(english: "she", arabic: "هِيَ"),
              ChipLabel(english: "you (m)", arabic: "أَنْتَ"), ChipLabel(english: "you (f)", arabic: "أَنْتِ")],

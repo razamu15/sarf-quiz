@@ -1,4 +1,4 @@
-// The Practice tour's steps: seven for a chart quiz with the ⓘ, the derived nouns card as one step, no ⓘ step while the ⓘ is off, and the box in the middle first.
+// The Practice tour's steps: seven for a chart quiz with the ?, the derived nouns card as one step, no ? step while the ? is off, and the box in the middle first.
 
 import SarfQuiz
 import Testing

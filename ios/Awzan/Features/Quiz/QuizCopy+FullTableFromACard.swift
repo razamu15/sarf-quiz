@@ -29,7 +29,7 @@ extension QuizCopy {
     ///     a right answer, with none picked      ✓ right
     ///     a wrong pick                         ✕ you picked
     ///
-    /// Used by: QuizPeekModel, for a Pronoun card's table; QuizCopyFullTableFromACardTests.
+    /// Used by: QuizPeekModel, for a Pronoun, Gender, Person or Number card's table; QuizCopyFullTableFromACardTests.
     static let tableYouPicked = "you picked"
     static let tableAlsoRight = "also right"
     static let tableRight = "right"

@@ -146,9 +146,19 @@ enum PracticeWording {
     static let lengthLabel = "How many"
     static let startLabel = "Start"
 
-    /// Above the floating row, with Start off, when the setup gives no question; and in
-    /// the setup pop-up in the place of its rows.
+    /// Above the floating row, with Start off, when the setup gives no question and no
+    /// row is empty: every row has a tick, but no word fits them all.
     static let widenTheSelection = "Nothing — widen the selection"
+
+    /// Above the floating row, with Start off, naming the first empty row to tick.
+    ///
+    ///     .verbType   Select a verb type
+    ///     .mood       Select an iʿrāb
+    ///
+    /// Used by: PracticeStartRowSection.availability(_:emptyRow:startGaveNoQuestion:).
+    static func select(_ row: PracticeEmptyRow) -> String {
+        "Select \(PracticeSetupAsksWording.aRow(row))"
+    }
 
     // MARK: Start
 

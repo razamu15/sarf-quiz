@@ -56,11 +56,14 @@ enum SetupAsksBlockSamples {
     }
 
     @MainActor static var nothing: some View {
-        block(rows: .nothing)
+        block(rows: .cannotStart(
+            why: "You can't start this quiz yet: no tense is selected. Open Which charts and tick at least one tense.",
+            picks: [.init(label: "Question", pills: [PillLabel("Break down the word")]),
+                    .init(label: "Verbs", pills: [PillLabel("Sound", arabic: "سَالِم"), PillLabel("Forms I, II, X")]),
+                    .init(label: "Charts", pills: [PillLabel("No tense ticked")])]))
     }
 
     @MainActor private static func block(rows: SetupAsksBlock.Rows) -> SetupAsksBlock {
-        SetupAsksBlock(askedLabel: "Asked", notAskedLabel: "Not asked", rows: rows,
-                       nothingLine: "Nothing — widen the selection")
+        SetupAsksBlock(askedLabel: "Asked", notAskedLabel: "Not asked", rows: rows)
     }
 }

@@ -91,6 +91,7 @@ extension WhatWasSaid {
     ///     derivedNounType(.ismFail)   doer noun (ism fāʿil)
     ///     form(.ii)                   Form II
     ///     pronounSlot(.p2ms)          you (m)
+    ///     irabState(.mabni)           mabnī — no iʿrāb
     ///     grammaticalPerson(.third)   3rd
     ///     word, behind لَمْ             لَمْ يَنْصُرْ
     ///     word, no particle           يَنْصُرْ
@@ -102,7 +103,7 @@ extension WhatWasSaid {
         case .derivedNounType(let type): return .term("\(type.translation) (\(type.term.english))")
         case .form(let form):            return .term(form.name)
         case .tense(let tense):          return .term("\(tense.translation) (\(tense.term.english))")
-        case .irabState(let state):      return .term(state.term.english)
+        case .irabState(let state):      return .term(state.term.englishWithNote)
         case .voice(let voice):          return .term(voice.term.english)
         case .pronounSlot(let slot):     return .term(slot.term.english)
         case .grammaticalGender(let gender): return .term(gender.term.english)

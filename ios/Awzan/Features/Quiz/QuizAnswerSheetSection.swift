@@ -1,10 +1,10 @@
-// The answer sheet once a question is checked: the model's verdict, typed diff, facts and tips, with Full table, Report a problem, Quit, Continue and the handle between its two heights.
+// The answer sheet once a question is checked: the model's verdict, typed diff, facts and tips, with Full table, Report an error, Quit, Continue and the handle between its two heights.
 
 import SwiftUI
 
 /// The answer sheet, as the model words it: the verdict and the line under it, the
 /// pull bar's words (See why, or See the word), Full table when the word sits in a chart, a typed miss's diff,
-/// the word's facts, the tips, Report a problem after them, and Quit and Continue; short or
+/// the word's facts, the tips, Report an error after them, and Quit and Continue; short or
 /// tall, as the student left it.
 ///
 ///     ✕ Not quite · Four rows right · **Pronoun** missed.     [Full table]
@@ -21,7 +21,7 @@ struct QuizAnswerSheetSection: View {
     let room: AnswerSheetRoom
     /// What Full table does with the sheet's chart: open the peek.
     let openFullTable: (QuizModel.FullTableChart) -> Void
-    /// What Report a problem, the open sheet's last button, does: opens the report form.
+    /// What Report an error, the open sheet's last button, does: opens the report form.
     let report: () -> Void
     /// What Continue does: the next question, or Results.
     let continueOn: () -> Void
@@ -44,7 +44,7 @@ struct QuizAnswerSheetSection: View {
             },
             facts: sheet.facts,
             tips: sheet.tips,
-            endButton: IconAction(ReportWording.questionButton, systemImage: ReportWording.questionIcon, action: report),
+            endButton: IconAction(ReportWording.answerSheetButton, systemImage: ReportWording.questionIcon, action: report),
             continueButton: AnswerSheetButton(sheet.continueLabel, action: continueOn),
             quitButton: AnswerSheetButton(QuizCopy.quit, action: quit),
             height: isTall

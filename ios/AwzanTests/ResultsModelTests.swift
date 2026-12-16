@@ -60,7 +60,12 @@ struct ResultsModelTests {
             }
             // The word is the right option, behind its particle when one governs it.
             #expect(miss.word == [right.governingParticle, rightWord].compactMap { $0 }.joined(separator: " "))
-            #expect(miss.readings == question.feedback.readings)
+            // Beside it, the one reading the question asked, not every reading of the word.
+            guard case .meaning(let reading) = question.prompt else {
+                Issue.record("a meaning question prompts with a reading")
+                continue
+            }
+            #expect(miss.readings == [reading])
         }
     }
 

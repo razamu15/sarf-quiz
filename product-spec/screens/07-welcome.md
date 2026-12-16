@@ -4,7 +4,7 @@
 > **Presented as:** a full screen over the tabs, with the tabs hidden from VoiceOver while it is up. **Design:** ❌ none in the design system. Built from the owner's answer in the user-testing review (D-84), and changed after the third round (D-93).
 > **Its other half:** the callouts on a first question, in [`02-quiz.md`](02-quiz.md) § *Callouts on a first question*.
 
-**No design-system screenshot exists for this screen.** The built screen is in `docs/max/cards/ut3-welcome-shots/` (`welcome-light.png` and `welcome-end-light.png`, scrolled to its end). The pictures in `ut-welcome-shots/` are the screen before D-93. Where a picture and this text disagree, this text is right.
+**No design-system screenshot exists for this screen.** The pictures in `docs/max/cards/ut3-welcome-shots/` show the settled layout with the tip box since removed; those in `ut-welcome-shots/` are the screen before D-93. Where a picture and this text disagree, this text is right.
 
 ---
 
@@ -19,6 +19,24 @@
 
 **Start is pinned to the foot of the screen**, in reach at once. The wordmark, the title and the steps scroll above it when they do not fit, as they do not on the smaller phones and at the larger text sizes.
 
+## The intro
+
+The screen does not show everything at once. Each time it shows, it plays an intro, one beat at a time, and then settles:
+
+| Beat | What shows | Holds for |
+|---|---|---|
+| Logo | The wordmark alone, fading in, in the middle of the screen | 1.2 s |
+| Tagline | The title fades in under it | 1.4 s |
+| Step 1 | The wordmark and title move to the top; step 1 rises in under them | 2.5 s |
+| Step 2 | Step 1 rises out of the way; step 2 rises in where it was | 2.5 s |
+| Step 3 | Step 2 rises out of the way; step 3 rises in | 2.5 s |
+| Settled | All three steps stacked under the title, the layout below | stays |
+
+- **Start is there from the first beat**, pinned as always, so someone who has seen the intro can leave at once.
+- **A tap anywhere but Start** moves the intro to its next beat at once.
+- **With Reduce Motion or VoiceOver on**, the screen shows the settled layout at once, with no movement.
+- The intro plays again each time the screen shows, from More too.
+
 ## The three steps
 
 Each step has a numbered circle (28pt, scaling with the headline; a screen reader says *Step 1*, *Step 2*, *Step 3*) and one example, the word **يَكْتُبُونَ** (root كتب, Form I, present, marfūʿ, they, masculine, three or more).
@@ -27,11 +45,11 @@ Each step has a numbered circle (28pt, scaling with the headline; a screen reade
 |---|---|---|---|
 | 1 | **Read an Arabic verb** | none | يَكْتُبُونَ |
 | 2 | **Break it down** | *Pick its tense, iʿrāb and pronoun.* | three read-only pills: `present` · `marfūʿ` · `they (m, 3+)` |
-| 3 | **Learn from every mistake** | *Compare side by side to see what’s wrong.* | the *Explain* card's two columns, **You picked** `manṣūb` يَكْتُبُوا beside **It is** `marfūʿ` يَكْتُبُونَ, the letters that differ coloured; under them, in a tinted box with the lightbulb, *The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it. Only the nūn of هُنَّ and أَنْتُنَّ always stays, because they're mabnī.* |
+| 3 | **Learn from every mistake** | *Compare side by side to see what’s wrong.* | the *Explain* card's two columns, **You picked** `manṣūb` يَكْتُبُوا beside **It is** `marfūʿ` يَكْتُبُونَ, the letters that differ coloured |
 
-Step 3 is the same two columns the quiz's *Explain* card draws (D-85), from one shared component. Here the two words stand bare; on the quiz's card a manṣūb or majzūm word has لَنْ or لَمْ in front (D-112). The tip under them is the **rule alone, with no Arabic example**: the columns already show the words. 🔒 D-93
+Step 3 is the same two columns the quiz's *Explain* card draws (D-85), from one shared component. Here the two words stand bare; on the quiz's card a manṣūb or majzūm word has لَنْ or لَمْ in front (D-112). **No tip box** sits under them any more: the owner found the screen a wall of text, and the columns already make the point.
 
-The word, the pills' labels, the picked word and the tip are **read from the glossary, the engine and the quiz's own tip**, not typed again here: the picked word is the one the engine makes for the picked iʿrāb, as the quiz makes it. The pill label `they (m, 3+)` is the glossary's own label for the doer.
+The word, the pills' labels and the picked word are **read from the glossary and the engine**, not typed again here: the picked word is the one the engine makes for the picked iʿrāb, as the quiz makes it. The pill label `they (m, 3+)` is the glossary's own label for the doer.
 
 ## The button
 
@@ -69,7 +87,9 @@ A stored value that is none of these reads as never seen. Only the debug row *Sh
 
 - [ ] A fresh install shows the welcome before Home; a second launch does not.
 - [ ] *Start* lands on Home at its root, from the first launch and from More, and starts no drill.
-- [ ] Step 3 shows the two columns with يَكْتُبُوا and يَكْتُبُونَ and the tip's rule with no Arabic under it.
+- [ ] Step 3 shows the two columns with يَكْتُبُوا and يَكْتُبُونَ, and no tip box.
+- [ ] The intro plays wordmark → title → step 1 → step 2 → step 3 → all three, about 10 s in all; a tap anywhere but Start moves it on; Start works from the first beat.
+- [ ] With Reduce Motion or VoiceOver on, the settled layout shows at once.
 - [ ] With no `guides.welcome` saved (an older build), the welcome shows once.
 - [ ] *How it works* in More reopens the welcome; the debug row *Show the guides again* makes it show at the next launch.
 - [ ] *Start* is on screen without scrolling at every text size; the steps scroll above it and no word breaks mid-word.

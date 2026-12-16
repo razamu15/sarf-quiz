@@ -1,27 +1,28 @@
-// The floating row: the ⓘ that lists what the setup asks, how many to play, and Start, off with a line saying why when the setup gives no question.
+// The floating row: the ? that lists what the setup asks, how many to play, and Start, off with a line saying why when the setup gives no question.
 
 import SarfCore
 import SarfQuiz
 import SwiftUI
 
 /// The floating Start row, from the last count that landed and the draft's length,
-/// with an ⓘ at its start that opens what the setup asks, while that setting is on.
+/// with an ? at its start that opens what the setup asks, while that setting is on.
 /// Start reads only "Start"; the count is not on it. A setup that gives no question
-/// says "Nothing — widen the selection" above the row and Start is off. So does a
-/// Start that drew no question, in its own words, until the draft changes.
+/// names, above the row, the first empty row to tick ("Select a tense"), Start is off,
+/// and the ? turns gold, since its pop-up says more. A Start that drew no question says
+/// so in its own words, until the draft changes.
 ///
 ///     (i) ( 5 | 15 | ∞ )  (        Start        )
 ///
-/// The whole row waits for the first count, so the ⓘ never opens with nothing to list.
+/// The whole row waits for the first count, so the ? never opens with nothing to list.
 ///
-/// It reports where the ⓘ and the length and Start are, for the Practice tour.
+/// It reports where the ? and the length and Start are, for the Practice tour.
 ///
 /// Used by: PracticeScreen, which floats it above the tab bar and says what Start
 /// does; the previews below.
 struct PracticeStartRowSection: View {
     let model: PracticeModel
-    /// What the ⓘ does: puts up what the setup asks. Nil while "Show what a setup asks"
-    /// is off, and the row has no ⓘ.
+    /// What the ? does: puts up what the setup asks. Nil while "Show what a setup asks"
+    /// is off, and the row has no ?.
     let openSetupAsks: (() -> Void)?
     /// Where the tour's targets are; the row reports its two.
     let guideFrames: PracticeGuideFrames
@@ -41,10 +42,14 @@ struct PracticeStartRowSection: View {
     /// The row for the last count that landed.
     private func row(_ counted: CountedSetup) -> some View {
         FloatingStartRow(
-            availability: Self.availability(counted, startGaveNoQuestion: model.startGaveNoQuestion),
+            availability: Self.availability(
+                counted, emptyRow: PracticeEmptyRow.first(in: model.draft, playableTypes: model.playableTypes()),
+                startGaveNoQuestion: model.startGaveNoQuestion),
             leadingButton: openSetupAsks.map { open in
-                IconAction(PracticeSetupAsksWording.buttonLabel, systemImage: "info.circle", action: open)
+                IconAction(PracticeSetupAsksWording.buttonLabel, systemImage: "questionmark.circle", action: open)
             },
+            // Gold while the setup gives no question: its pop-up says why in full.
+            leadingButtonLook: counted.isEmpty ? .calling : .plain,
             lengthLabel: PracticeWording.lengthLabel,
             lengths: Self.lengths,
             length: Self.length(model.draft, choose: model.choose),
@@ -66,7 +71,7 @@ struct PracticeStartRowSection: View {
 
     /// The parts of the row a tour step doesn't light; none with no tour up.
     ///
-    ///     the ⓘ step        the length and Start, and the line above
+    ///     the ? step        the length and Start, and the line above
     ///     the box in the middle   all three
     private static func blurredParts(behind step: PracticeGuideShownStep?) -> Set<FloatingStartRowPart> {
         guard let step else { return [] }
@@ -78,17 +83,21 @@ struct PracticeStartRowSection: View {
 
     // CHOICE: reads whether the count is empty, not whether a kind is live: Write the
     // word with no tense ticked has a live kind and no word to write.
-    /// Whether Start can run. An empty count says to widen the selection; a count
-    /// that a Start drew nothing from says so; anything else is ready. The empty
-    /// count's own line comes first.
+    /// Whether Start can run. An empty count names the first empty row to tick, or,
+    /// with none empty, says to widen the selection; a count that a Start drew nothing
+    /// from says so; anything else is ready. The empty count's own line comes first.
     ///
     ///     words(1400)                        ready
-    ///     words(0)                           blocked: Nothing — widen the selection
+    ///     words(0), no tense ticked          blocked: Select a tense
+    ///     words(0), every row ticked         blocked: Nothing — widen the selection
     ///     words(12), a Start drew nothing    blocked: No question could be drawn — widen the selection
     ///
     /// Used by: the body; PracticeStartRowSectionTests.
-    static func availability(_ counted: CountedSetup, startGaveNoQuestion: Bool) -> StartAvailability {
-        if counted.isEmpty { return .blocked(reason: PracticeWording.widenTheSelection) }
+    static func availability(_ counted: CountedSetup, emptyRow: PracticeEmptyRow?,
+                             startGaveNoQuestion: Bool) -> StartAvailability {
+        if counted.isEmpty {
+            return .blocked(reason: emptyRow.map(PracticeWording.select) ?? PracticeWording.widenTheSelection)
+        }
         if startGaveNoQuestion { return .blocked(reason: PracticeWording.noQuestionDrawn) }
         return .ready
     }

@@ -2,7 +2,7 @@
 
 extension AppModel {
     /// Starts the Practice tour if it is due: not going already, never ended, and not
-    /// held back by a debug launch switch. It is built for the draft and the ⓘ setting
+    /// held back by a debug launch switch. It is built for the draft and the ? setting
     /// as they are now.
     ///
     /// Used by: RootView, when Practice is on screen with nothing over it; AppModelPracticeGuideTests.

@@ -279,7 +279,7 @@ struct AnswerPartlyFoundRowTests {
 
     private func name(_ key: OptionKey) throws -> String {
         switch key {
-        case .irabState(let state):          return state.term.english
+        case .irabState(let state):          return state.term.englishWithNote
         case .voice(let voice):              return voice.term.english
         case .pronounSlot(let slot):         return slot.term.english
         case .grammaticalGender(let gender): return gender.term.english

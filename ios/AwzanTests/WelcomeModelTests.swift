@@ -1,4 +1,4 @@
-// The welcome screen's example (يَكْتُبُونَ, its parse card labels, the pick beside it, the quiz's own tip) and its Start, which lands on Home.
+// The welcome screen's example (يَكْتُبُونَ, its parse card labels, the pick beside it), its intro's beats, and its Start, which lands on Home.
 
 import Foundation
 import SarfQuiz
@@ -23,13 +23,10 @@ final class WelcomeModelTests {
         UserDefaults.standard.removePersistentDomain(forName: storageName)
     }
 
-    @Test func theExampleIsYaktubunaWithTheQuizsOwnLabelsAndTip() {
+    @Test func theExampleIsYaktubunaWithTheQuizsOwnLabels() {
         let example = app.makeWelcomeModel().example
         #expect(example.word == "يَكْتُبُونَ")
         #expect(example.factLabels == ["present", "marfūʿ", "they (m, 3+)"])
-        #expect(example.tip == TipLine(rule: "The nūn at the end means marfūʿ. Manṣūb and majzūm both drop it. Only the nūn "
-                                       + "of هُنَّ and أَنْتُنَّ always stays, because they're mabnī.",
-                                       arabicExample: nil))
     }
 
     /// The third step's columns: manṣūb picked beside marfūʿ, labelled as the Explain card
@@ -47,6 +44,21 @@ final class WelcomeModelTests {
                                                            differingLetters: pair.pickedWordDiffering)))
         #expect(example.words?.right == WhyCardWord(particle: nil, word: "يَكْتُبُونَ",
                                                     differingLetters: pair.cardWordDiffering))
+    }
+
+    /// A new model starts its intro on the wordmark and moves on one beat at a time until
+    /// it settles, where it stays.
+    @Test func theIntroPlaysThroughAndSettles() {
+        let model = app.makeWelcomeModel()
+        #expect(model.introPhase == .logo)
+        var seen = [model.introPhase]
+        for _ in 1..<WelcomeIntroPhase.allCases.count {
+            model.advanceIntro()
+            seen.append(model.introPhase)
+        }
+        #expect(seen == WelcomeIntroPhase.allCases)
+        model.advanceIntro()
+        #expect(model.introPhase == .settled)
     }
 
     /// Start takes the welcome down onto Home, saved as left, and opens no quiz.

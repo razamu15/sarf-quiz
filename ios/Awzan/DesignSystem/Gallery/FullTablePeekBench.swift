@@ -1,14 +1,16 @@
-// The gallery's pages for the table peek: each kind of note, in Paper, at Night and at the largest text, and the table opened from an Explain card with the picks marked.
+// The gallery's pages for the table peek: each kind of note, in Paper, at Night and at the largest text, and the table opened from a Pronoun or a Gender card with the picks marked.
 
 import SwiftUI
 
 /// The table peek with a note over its grid, a page for each, and the table opened from
-/// a Pronoun card.
+/// a Pronoun card and from a Gender card.
 ///
 ///     peek-mabni         تُحَلَّيْنَ: أَنْتِ and أَنْتُنَّ outlined, أَنْتُنَّ is mabnī
 ///     peek-other-moods   تُسَامِي: هِيَ and أَنْتَ outlined, أَنْتِ in the other two moods
 ///     peek-from-a-card   تَصْخَبَانِ with هُمَا (f) and هُوَ picked: the answer's line, هُمَا (f)
 ///                        filled, both أَنْتُمَا hatched, هُوَ crossed
+///     peek-from-a-gender-card   تُقْصَيَا with feminine picked: هُمَا (f) and أَنْتُمَا (f) filled,
+///                        أَنْتُمَا (m) hatched
 ///
 /// CHOICE: a bench of its own, as the quiz's pages already fill their file. The largest
 /// text's pages are a phone's height, so the chart scrolls over the button as it does there.
@@ -25,6 +27,7 @@ struct FullTablePeekBench: View {
         case otherMoodsLargest = "peek-other-moods-largest"
         case fromACard = "peek-from-a-card"
         case fromACardNight = "peek-from-a-card-night"
+        case fromAGenderCard = "peek-from-a-gender-card"
 
         var title: String {
             switch self {
@@ -36,6 +39,7 @@ struct FullTablePeekBench: View {
             case .otherMoodsLargest: "Peek · other moods, largest text"
             case .fromACard: "Peek · from an Explain card"
             case .fromACardNight: "Peek · from an Explain card, Night"
+            case .fromAGenderCard: "Peek · from a Gender card"
             }
         }
     }
@@ -61,23 +65,39 @@ struct FullTablePeekBench: View {
         case .otherMoodsLargest: otherMoods.environment(\.dynamicTypeSize, .accessibility5)
         case .fromACard: fromACard
         case .fromACardNight: fromACard.preferredColorScheme(.dark)
+        case .fromAGenderCard: fromAGenderCard
         }
     }
 
     /// The Pronoun card's table over its hidden card, which keeps the scrim.
     private var fromACard: some View {
+        overACard("Pronoun", picked: [ChipLabel(english: "they two (f)", arabic: "هُمَا")],
+                  right: [ChipLabel(english: "they two (f)", arabic: "هُمَا")],
+                  citation: "صَخِبَ يَصْخَبُ", chartLabel: "Form I · muḍāriʿ · maʿrūf · marfūʿ", cells: Self.tasKhabani,
+                  answerLine: "It is هُمَا (f) or أَنْتُمَا (m, f). You picked هُمَا (f) ✓ and هُوَ ✕.")
+    }
+
+    /// The Gender card's table, a right pick that leaves the other gender out.
+    private var fromAGenderCard: some View {
+        overACard("Gender", picked: [ChipLabel(english: "feminine", arabic: "مُؤَنَّث")],
+                  right: [ChipLabel(english: "masculine", arabic: "مُذَكَّر"), ChipLabel(english: "feminine", arabic: "مُؤَنَّث")],
+                  citation: "أَقْصَى يُقْصِي", chartLabel: "Form IV · muḍāriʿ · majhūl · majzūm", cells: Self.tuqsaya,
+                  answerLine: "It is masculine or feminine. You picked feminine ✓.")
+    }
+
+    /// A card's table over the card, hidden under it with its scrim kept.
+    private func overACard(_ title: String, picked: [ChipLabel], right: [ChipLabel], citation: String,
+                           chartLabel: String, cells: [ParadigmGridCell], answerLine: String) -> some View {
         ZStack {
             Midad.ground
-            WhyCard(title: "Pronoun", contents: .pickedAgainstRight(
-                        pickedHead: "You picked", picked: [ChipLabel(english: "they two (f)", arabic: "هُمَا")],
-                        rightHead: "It is", right: [ChipLabel(english: "they two (f)", arabic: "هُمَا")], words: nil),
+            WhyCard(title: title, contents: .pickedAgainstRight(pickedHead: "You picked", picked: picked,
+                                                                rightHead: "It is", right: right, words: nil),
                     tip: nil, close: AnswerSheetButton("Got it") {}, isUnderTheTable: true)
-            FullTablePeek(citation: "صَخِبَ يَصْخَبُ", chartLabel: "Form I · muḍāriʿ · maʿrūf · marfūʿ", note: nil,
-                          layout: .fullChart, cells: Self.tasKhabani, columnHeads: ParadigmGridSamples.columnHeads,
+            FullTablePeek(citation: citation, chartLabel: chartLabel, note: nil,
+                          layout: .fullChart, cells: cells, columnHeads: ParadigmGridSamples.columnHeads,
                           rowHeads: ParadigmGridSamples.rowHeads, labelling: ParadigmGridSamples.standardLabelling,
                           backLabel: "Back to the mistake",
-                          over: .whyCard(answerLine: "It is هُمَا (f) or أَنْتُمَا (m, f). You picked هُمَا (f) ✓ and هُوَ ✕.",
-                                         hideCard: { _ in })) {}
+                          over: .whyCard(answerLine: answerLine, hideCard: { _ in })) {}
         }
         .frame(height: 800)
     }
@@ -125,6 +145,23 @@ struct FullTablePeekBench: View {
         ParadigmGridCell(pronoun: "أَنَا", word: "أَصْخَبُ", mark: .plain),
         ParadigmGridCell(pronoun: "نَحْنُ", word: "نَصْخَبُ", mark: .plain),
     ]
+
+    /// قصو, Form IV, muḍāriʿ, majhūl, majzūm, from its Gender card: feminine picked.
+    private static let tuqsaya: [ParadigmGridCell] = [
+        ("هُوَ", "يُقْصَ"), ("هُمَا", "يُقْصَيَا"), ("هُمْ", "يُقْصَوْا"),
+        ("هِيَ", "تُقْصَ"), ("هُمَا", "تُقْصَيَا"), ("هُنَّ", "يُقْصَيْنَ"),
+        ("أَنْتَ", "تُقْصَ"), ("أَنْتُمَا", "تُقْصَيَا"), ("أَنْتُمْ", "تُقْصَوْا"),
+        ("أَنْتِ", "تُقْصَيْ"), ("أَنْتُمَا", "تُقْصَيَا"), ("أَنْتُنَّ", "تُقْصَيْنَ"),
+        ("أَنَا", "أُقْصَ"), ("نَحْنُ", "نُقْصَ"),
+    ].enumerated().map { index, cell in
+        // The cells تُقْصَيَا fills: هُمَا (f), أَنْتُمَا (m), أَنْتُمَا (f); the feminine two were picked.
+        let mark: ParadigmGridCellMark = switch index {
+        case 4, 10: .pickedRight(caption: "you picked")
+        case 7:     .missedRight(caption: "also right")
+        default:    .plain
+        }
+        return ParadigmGridCell(pronoun: cell.0, word: cell.1, mark: mark)
+    }
 
     /// سمو, Form III, muḍāriʿ, maʿrūf, marfūʿ.
     private static let tusami: [ParadigmGridCell] = [

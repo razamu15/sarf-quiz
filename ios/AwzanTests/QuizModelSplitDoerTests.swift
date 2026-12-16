@@ -83,12 +83,11 @@ struct QuizModelSplitDoerTests {
         #expect(model.answerSheet?.verdictNote == "1 mistake")
         #expect(model.answerSheet?.incorrectRows == ["Gender"])
         #expect(model.firstMissedAxis == .gender)
-        // Its Explain card opens the same table the sheet does, outlining the cells the word
-        // met, since a gender names no one cell.
+        // Its Explain card opens the same table the sheet does, marking the feminine pick.
         let (lexicon, conjugation) = try Self.bundled.get()
         let gender = try #require(model.rowExplanations(lexicon: lexicon, conjugation: conjugation)[.gender]?.table)
         #expect(gender.chart == model.answerSheet?.fullTable)
-        #expect(gender.marks == .cellsTheWordMet)
+        #expect(gender.marks == .genderPicks(right: [.feminine], wrong: []))
         #expect(gender.answerLine == "It is masculine or feminine. You picked feminine ✓.")
     }
 

@@ -12,7 +12,7 @@ public enum WhyCardPickedWord: Equatable, Sendable {
     case made(WhyCardWord)
     /// A word made up to show what the pick does, with the line that says what is wrong
     /// with it. Its box is dashed and unfilled, so it doesn't pass for a real word.
-    case wouldBe(WhyCardWord, note: String)
+    case wouldBe(WhyCardWord, note: WhyCardNote)
     /// No word, and one short line saying why.
-    case noWord(reason: String)
+    case noWord(reason: WhyCardNote)
 }

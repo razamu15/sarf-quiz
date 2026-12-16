@@ -23,7 +23,7 @@ extension WhyCardWords {
         case .asIfInUnlistedForm(let pair, _):
             self.init(picked: .wouldBe(WhyCardWord(particle: nil, word: pair.pickedWord,
                                                    differingLetters: pair.pickedWordDiffering),
-                                       note: QuizCopy.notAListedForm),
+                                       note: WhyCardNote(QuizCopy.notAListedForm)),
                       right: cardWord(differing: pair.cardWordDiffering))
         case .noWord(let reason):
             self.init(picked: .noWord(reason: QuizCopy.whyNoWord(reason)), right: cardWord(differing: []))

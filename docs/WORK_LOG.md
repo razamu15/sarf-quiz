@@ -7,6 +7,26 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-16 (later) — welcome animation, clearer empty Practice setups, polish
+
+Your requests in chat, built uncommitted in the main folder (D-128 to D-134):
+
+- **Welcome:** plays itself in: the wordmark, the tagline, then each point in turn, settling with all three above
+  Start; point 3 lost its tip. A tap moves it on; Reduce Motion and VoiceOver get the settled screen.
+- **Practice:** an empty setup names the first row to tick ("Select a tense"), the ⓘ turns gold, and its pop-up says
+  why in full and lists each card's picks. Open cards' helper sentences are a step smaller. The tour leaves the tab
+  bar clear and usable, and waits on other tabs.
+- **Quiz:** behind a callout the screen is blurred too, except the word's card, the target and the callout. The answer
+  sheet's report button reads "Report an error".
+- **Home:** the Quick practice switch is taller with each drill's Arabic; more room between sections.
+- The welcome and Home pieces were built by two subagents in worktrees and applied here.
+- **Then (D-135 to D-139):** Practice's setup button is a question mark; the Explain card shows a mabnī pick as
+  *mabnī* with a *no iʿrāb* tag and breaks its line between phrases; its right-answers list says *2nd person*; Results'
+  mistake cards give the verb's one meaning; and the table opened from a Gender, Person or Number card marks the
+  picks (filled, also right, crossed) like the Pronoun card's. Two more subagents built the Explain card and table parts.
+
+---
+
 ## 2026-12-16 — Practice: a first-visit tour, so the cards read as one quiz
 
 A tester read each Practice card as a separate test. A review page had six options (`.lavish/practice-clarity/`);

@@ -65,7 +65,7 @@ struct PracticeScreenCardsTests {
         #expect(await HeldRecount.ended(model.runningRecount))
     }
 
-    /// The floating row has the ⓘ only while the setting is on; the title row has no button.
+    /// The floating row has the ? only while the setting is on; the title row has no button.
     @Test func theInfoButtonFollowsTheSetting() throws {
         let rig = try PracticeRig()
         let model = rig.model(recount: rig.counter.recount)

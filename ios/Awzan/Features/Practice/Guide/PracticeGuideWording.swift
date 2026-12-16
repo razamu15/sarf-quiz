@@ -2,20 +2,20 @@
 
 import SarfQuiz
 
-// CHOICE: the steps are fixed when the tour starts. The tour takes every tap but its
-// box's, so the quiz type and the ⓘ setting cannot change under it.
+// CHOICE: the steps are fixed when the tour starts. The tour takes every tap on the
+// page but its box's, so the quiz type and the ? setting cannot change under it.
 /// The Practice tour, step by step. The third card has two steps while it holds the
-/// charts, and one while it holds the derived nouns. The ⓘ step is there only while
-/// the ⓘ is on the floating row.
+/// charts, and one while it holds the derived nouns. The ? step is there only while
+/// the ? is on the floating row.
 ///
-///     Break down the word, ⓘ on    1 middle  2 first card  3 verbs  4 charts  5 charts opened  6 ⓘ  7 length and Start
-///     Derived nouns, ⓘ on          1 middle  2 first card  3 verbs  4 derived nouns  5 ⓘ  6 length and Start
-///     ⓘ off                        as above, without the ⓘ step
+///     Break down the word, ? on    1 middle  2 first card  3 verbs  4 charts  5 charts opened  6 ?  7 length and Start
+///     Derived nouns, ? on          1 middle  2 first card  3 verbs  4 derived nouns  5 ?  6 length and Start
+///     ? off                        as above, without the ? step
 ///
 /// Used by: PracticeGuide.starting(seen:inThisLaunch:draft:infoButtonShown:);
 /// PracticeGuideWordingTests.
 enum PracticeGuideWording {
-    /// The tour's steps for the draft and the ⓘ setting as they are when it starts.
+    /// The tour's steps for the draft and the ? setting as they are when it starts.
     ///
     /// Used by: PracticeGuide.starting(seen:inThisLaunch:draft:infoButtonShown:); PracticeGuideWordingTests.
     static func steps(for draft: PlanDraft, infoButtonShown: Bool) -> [PracticeGuideStep] {
@@ -46,7 +46,7 @@ enum PracticeGuideWording {
         if infoButtonShown {
             steps.append(PracticeGuideStep(
                 place: .pointsAt(.infoButton), title: "What this setup asks",
-                line: "Tap ⓘ to see which parts of the word you'll be asked, and which stay fixed."))
+                line: "Tap ? to see which parts of the word you'll be asked, and which stay fixed."))
         }
         steps.append(PracticeGuideStep(
             place: .pointsAt(.lengthAndStart), title: "Then press start",

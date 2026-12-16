@@ -29,8 +29,12 @@ struct QuizParseAnswers: View {
     var whyRows: Set<ParseAxis> = []
     /// What an Explain button does: the screen opens that row's card.
     var openWhy: (ParseAxis) -> Void = { _ in }
+    /// What a callout blurs; every row but the one it points at, while one is up.
+    var guideBlur: QuizGuideBlur = .off
     /// What a tap on a chip does: the model's tapChip(_:in:).
     let tap: (OptionKey, ParseAxis) -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         AxisStack {
@@ -46,8 +50,14 @@ struct QuizParseAnswers: View {
                 .id(row.axis)
                 .quizGuideAnchor(row.axis == rows.first?.axis ? .firstParseRow : nil)
                 .quizGuideAnchor(row.axis == firstWhyAxis ? .firstWhyRow : nil)
+                .quizGuideBlur(guideBlur, unless: guideTargets(of: row.axis), reduceMotion: reduceMotion)
             }
         }
+    }
+
+    /// The callout targets a row is: the first row, the first with an Explain button, both, or neither.
+    private func guideTargets(of axis: ParseAxis) -> [QuizGuideTarget] {
+        (axis == rows.first?.axis ? [.firstParseRow] : []) + (axis == firstWhyAxis ? [.firstWhyRow] : [])
     }
 
     /// The first row, in card order, that has an Explain button; nil when none has.

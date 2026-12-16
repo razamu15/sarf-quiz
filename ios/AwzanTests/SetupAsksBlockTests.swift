@@ -1,4 +1,4 @@
-// What the rows draw: the Asked row with a tick per kind, the Not asked row only when a kind is not asked, one line and no rows when nothing is asked, and the rows' labels in one column.
+// What the rows draw: the Asked row with a tick per kind, the Not asked row only when a kind is not asked, why and the picks when the setup can't start, and the rows' labels in one column.
 
 import SwiftUI
 import Testing
@@ -14,11 +14,11 @@ struct SetupAsksBlockTests {
     private func block(asked: [String] = ["Form", "Tense", "Pronoun"],
                        notAsked: [Chip] = SetupAsksBlockTests.firstOpenNotAsked,
                        askedLabel: String = "Asked", notAskedLabel: String = "Not asked",
-                       nothing: Bool = false, nothingLine: String = "Nothing — widen the selection") throws -> RenderedView {
+                       cannotStart why: String? = nil) throws -> RenderedView {
         try RenderedView(
             SetupAsksBlock(askedLabel: askedLabel, notAskedLabel: notAskedLabel,
-                           rows: nothing ? .nothing : .asking(asked: asked, notAsked: notAsked),
-                           nothingLine: nothingLine)
+                           rows: why.map { .cannotStart(why: $0, picks: Self.picks) }
+                               ?? .asking(asked: asked, notAsked: notAsked))
                 .frame(width: 358)
                 .background(Midad.ground))
     }
@@ -61,13 +61,17 @@ struct SetupAsksBlockTests {
         #expect(try askedOnly.difference(from: block(notAsked: [], notAskedLabel: "Xot asked")).area == 0)
     }
 
-    /// Nothing asked: its one line, with no tick and neither row.
-    @Test func nothingAskedIsOneLineAndNoRows() throws {
-        let empty = try block(nothing: true)
+    private static let picks = [SetupAsksBlock.PicksRow(label: "Question", pills: [PillLabel("Break down the word")]),
+                                SetupAsksBlock.PicksRow(label: "Charts", pills: [PillLabel("No tense ticked")])]
+
+    /// A setup that can't start: its sentence, then a row per card, with no tick and no
+    /// Asked or Not asked row.
+    @Test func aSetupThatCantStartShowsWhyAndThePicks() throws {
+        let why = "You can't start this quiz yet: no tense is selected."
+        let empty = try block(cannotStart: why)
         #expect(!empty.contains(Midad.correct, tolerance: 4))
-        #expect(try empty.difference(from: block(askedLabel: "Xsked", notAskedLabel: "Xot asked", nothing: true)).area == 0)
-        #expect(try empty.difference(from: block(nothing: true, nothingLine: "Xothing — widen the selection")).area > 0)
-        #expect(try block().size.height > empty.size.height + 20)
+        #expect(try empty.difference(from: block(askedLabel: "Xsked", notAskedLabel: "Xot asked", cannotStart: why)).area == 0)
+        #expect(try empty.difference(from: block(cannotStart: "Xou can't start this quiz yet: no tense is selected.")).area > 0)
     }
 
     /// A long setup wraps its chips onto more lines rather than running past the edge.

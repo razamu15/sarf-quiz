@@ -19,7 +19,7 @@ import SwiftUI
 ///     ✕ Pronoun
 ///     💡 **Pronoun**
 ///        The ending ـَانِ … is هُمَا. يُقَدِّمَانِ
-///     [        (!) Report a problem        ]
+///     [        (!) Report an error         ]
 ///
 /// CHOICE: a view of its own, so the sheet can scroll it between the head and
 /// Continue, and a test can draw it outside the scroll view, which an offscreen

@@ -235,9 +235,9 @@ enum PracticeHomeBench {
     @MainActor private static func drillCard(on drill: String, startDisabledReason: String?) -> some View {
         DrillCard(title: "Quick practice", description: "Pick a set of verbs, then press Start.",
                   drills: [
-                      Segment("salim", english: "Sound", spokenName: "Sound verbs"),
-                      Segment("mutall", english: "Weak", spokenName: "Weak verbs"),
-                      Segment("mazeed", english: "Mazīd", spokenName: "Mazīd fīhi"),
+                      Segment("salim", english: "Sound", arabic: "سَالِم", spokenName: "Sound verbs"),
+                      Segment("mutall", english: "Weak", arabic: "مُعْتَلّ", spokenName: "Weak verbs"),
+                      Segment("mazeed", english: "Mazīd", arabic: "مَزِيد فِيه", spokenName: "Mazīd fīhi"),
                   ],
                   selection: .constant(drill),
                   startLabel: "Start", startDisabledReason: startDisabledReason) {}

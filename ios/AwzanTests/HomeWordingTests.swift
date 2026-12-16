@@ -13,11 +13,12 @@ struct HomeWordingTests {
         #expect(HomeWording.start == "Start")
     }
 
-    /// The switch draws each drill's short name and reads out its full one, in the drills' order.
+    /// The switch draws each drill's short name and Arabic and reads out its full one, in the drills' order.
     @Test func theSwitchsSegments() {
         let segments = HomeQuickPracticeSection.segments
         #expect(segments.map(\.value) == [.salim, .mutall, .mazeed])
         #expect(segments.map(\.english) == ["Sound", "Weak", "Mazīd"])
+        #expect(segments.map(\.arabic) == ["سَالِم", "مُعْتَلّ", "مَزِيد فِيه"])
         #expect(segments.map(\.spokenName) == ["Sound verbs", "Weak verbs", "Mazīd fīhi"])
         #expect(segments.map(\.disabledReason) == [nil, nil, nil])
     }

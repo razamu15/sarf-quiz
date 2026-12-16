@@ -19,7 +19,7 @@ import SwiftUI
 ///     ✕ Pronoun
 ///     💡 **Pronoun**
 ///        In the muḍāriʿ هِيَ and أَنْتَ are always written the same. … تَنْصُرُ
-///     [        (!) Report a problem        ]
+///     [        (!) Report an error         ]
 ///     [            Continue            ]
 ///
 /// The verdict is a mark, a word and a colour together. Every Arabic run in the

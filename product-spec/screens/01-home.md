@@ -22,10 +22,12 @@ The text below is right, not the pixels. The quotation and the tab bar are as dr
 |---|---|---|
 | 1 | **Wordmark** | The app's wordmark. Its name, as a screen reader says it, is in `AppWording.name`. |
 | 2 | **One sentence** | `The best way to learn ṣarf`, in the reading style (serif italic). Always shown. |
-| 3 | **Quick practice** *(card)* | Title **Quick practice** · the line `Pick a set of verbs, then press Start.` · a three-way switch **Sound · Weak · Mazīd** · full-width primary **Start**. No word count, no question-type pill. |
+| 3 | **Quick practice** *(card)* | Title **Quick practice** · the line `Pick a set of verbs, then press Start.` · a three-way switch **Sound · Weak · Mazīd**, each segment 56pt tall with its Arabic (سَالِم · مُعْتَلّ · مَزِيد فِيه) under the English · full-width primary **Start**. No word count, no question-type pill. |
 | 4 | **Three doors, as rows** | One line each, with an icon: **Build your own quiz** (Practice tab) · **Look up a verb** (Tables tab) · **See my weak spots** (Stats). The last is shown only under the conditions below. |
 | 5 | **Quote** | Arabic in Naskh 26px, translation in the serif italic, source small. **Typography, not a card** — no box, no coloured edge, no tap target. |
 | 6 | **Tab bar** | System `TabView`; Home selected. |
+
+The sections below the wordmark and sentence (the card, the rows, the quote) are `space6` (24pt) apart; the wordmark and sentence keep `space4`.
 
 There is no streak, week count, accuracy or Weakest question on Home any more. They belong to Stats (D-83).
 
@@ -36,11 +38,11 @@ All three are one `Plan` with `tenses: [māḍī, muḍāriʿ]` and `moods: [mar
 
 | Drill | Switch, drawn · spoken | Verb types | Forms |
 |---|---|---|---|
-| **Sound verbs** (سَالِم) | `Sound` · Sound verbs | sālim, muḍāʿaf | I |
-| **Weak verbs** (مُعْتَلّ) | `Weak` · Weak verbs | ajwaf, nāqiṣ, mithāl | I |
-| **Mazīd fīhi** (مَزِيد فِيه, the derived forms II–X, shuffled) | `Mazīd` · Mazīd fīhi | every playable type | II–X |
+| **Sound verbs** (سَالِم) | `Sound` over سَالِم · Sound verbs | sālim, muḍāʿaf | I |
+| **Weak verbs** (مُعْتَلّ) | `Weak` over مُعْتَلّ · Weak verbs | ajwaf, nāqiṣ, mithāl | I |
+| **Mazīd fīhi** (مَزِيد فِيه, the derived forms II–X, shuffled) | `Mazīd` over مَزِيد فِيه · Mazīd fīhi | every playable type | II–X |
 
-- The card prints **no description** of the drill and no count; the switch's word is all it says (D-83). The glossary's full name is what a screen reader says.
+- The card prints **no description** of the drill and no count; the switch's word and its Arabic are all it says (D-83). The glossary's full name is what a screen reader says.
 - Verb types are stored as **engine types** (`ajwaf_waw`, `ajwaf_ya`); the group names above are expanded once, at the point a user's choice becomes a plan (D-33).
   Carrying a group name into plan data once silently killed this very drill.
 - A preset intersects with the playable verb types, so a flagged-off type (mahmūz, lafīf) contributes nothing instead of emptying the plan.
@@ -109,7 +111,7 @@ The quotation is the only thing on Home that does not lead anywhere.
 - [ ] Each row lands where the table says; *See my weak spots* pushes Stats over Home and Back returns to Home.
 - [ ] Each of the three drills produces ≥1 question against the shipped lexicon (automated).
 - [ ] A drill is **exactly 5 questions**, one per word; no `Word i of N` tag appears anywhere.
-- [ ] The switch reads `Sound · Weak · Mazīd` and a screen reader reads *Sound verbs*, *Weak verbs*, *Mazīd fīhi*.
+- [ ] The switch reads `Sound · Weak · Mazīd`, each with its Arabic under it, and a screen reader reads *Sound verbs*, *Weak verbs*, *Mazīd fīhi*.
 - [ ] At the largest accessibility size the switch's words stay whole and the rows wrap by word.
 - [ ] Night renders with `midad-night` tokens; no hard-coded colours.
 - [ ] Every Arabic string wrapped in an isolate.

@@ -1,4 +1,4 @@
-// The pop-up behind Practice's ⓘ button: the kinds the setup asks and each kind it does not ask.
+// The pop-up behind Practice's ? button: the kinds the setup asks and each kind it does not ask.
 
 import SarfCore
 import SarfQuiz
@@ -14,11 +14,18 @@ import SwiftUI
 ///     NOT ASKED   Iʿrāb · muḍāriʿ always marfūʿ   Voice · always maʿrūf
 ///
 ///     This setup asks                                   Done
-///     Nothing — widen the selection
+///     You can't start this quiz yet: no tense is selected. Open Which charts and tick at least one.
+///     QUESTION   Break down the word
+///     VERBS      Sound · Forms I, II, X
+///     CHARTS     No tense ticked
 ///
-/// Used by: PracticeScreen, as the sheet its ⓘ button opens; the previews below.
+/// Used by: PracticeScreen, as the sheet its ? button opens; the previews below.
 struct PracticeSetupAsksSheet: View {
     let counted: CountedSetup
+    /// The draft the count was made from, whose picks show when it gives no question.
+    let draft: PlanDraft
+    /// The verb types a student can drill, which the verb card offers.
+    let playableTypes: [VerbType]
     /// The word on the doer's row, from the setting.
     let doerRowName: DoerRowName
     /// Takes the sheet down: the screen's.
@@ -39,7 +46,7 @@ struct PracticeSetupAsksSheet: View {
                     Button(PracticeSetupAsksWording.done, action: close)
                         .buttonStyle(.midadQuiet)
                 }
-                Self.block(counted, doerRowName: doerRowName)
+                Self.block(counted, draft: draft, playableTypes: playableTypes, doerRowName: doerRowName)
             }
             .padding(.horizontal, Midad.space5)
             .padding(.top, Midad.space5)
@@ -57,27 +64,48 @@ struct PracticeSetupAsksSheet: View {
     /// A height to open at before the content has been measured, so the sheet never opens flat.
     private static let heightBeforeMeasuring: CGFloat = 220
 
-    /// The rows for a count.
+    /// The rows for a count: what it asks, or, when it gives no question, why and the picks.
     ///
     /// Used by: the body; PracticeSetupAsksSheetTests.
-    static func block(_ counted: CountedSetup, doerRowName: DoerRowName) -> SetupAsksBlock {
+    static func block(_ counted: CountedSetup, draft: PlanDraft, playableTypes: [VerbType],
+                      doerRowName: DoerRowName) -> SetupAsksBlock {
         SetupAsksBlock(
             askedLabel: PracticeSetupAsksWording.askedLabel, notAskedLabel: PracticeSetupAsksWording.notAskedLabel,
-            rows: rows(counted, doerRowName: doerRowName), nothingLine: PracticeWording.widenTheSelection)
+            rows: rows(counted, doerRowName: doerRowName)
+                ?? cannotStartRows(draft: draft, playableTypes: playableTypes))
+    }
+
+    /// Why the setup can't start, naming its first empty row, then what each card has
+    /// picked, as the cards' own answers read.
+    ///
+    ///     no tense   You can't start …: no tense is selected. …   Question · Verbs · Charts: No tense ticked
+    ///
+    /// Used by: block(_:draft:playableTypes:doerRowName:); PracticeSetupAsksSheetTests.
+    static func cannotStartRows(draft: PlanDraft, playableTypes: [VerbType]) -> SetupAsksBlock.Rows {
+        let why = PracticeSetupAsksWording.cannotStart(PracticeEmptyRow.first(in: draft, playableTypes: playableTypes),
+                                                       draft: draft)
+        let answers: [(PracticeCard, [PillLabel])] = [
+            (.quizType, PracticeCardAnswers.quizType(draft)),
+            (.verbs, PracticeCardAnswers.verbs(draft, playableTypes: playableTypes)),
+            (.charts, PracticeCardAnswers.thirdCard(draft)),
+        ]
+        return .cannotStart(why: why, picks: answers.map { card, pills in
+            SetupAsksBlock.PicksRow(label: PracticeSetupAsksWording.picksLabel(of: card, for: draft), pills: pills)
+        })
     }
 
     // CHOICE: reads whether the count is empty, not whether a kind is live: Write the
     // word with no tense ticked has a live kind and no word to write.
     /// The rows: each live kind by the glossary's label, in the rules' order, then
-    /// each kind not asked with what it always is. A setup that gives no question has
-    /// no rows.
+    /// each kind not asked with what it always is. Nil for a setup that gives no
+    /// question: the rows are read off its words, and it has none.
     ///
     ///     first open   asked Form, Tense, Pronoun
     ///                  not asked Iʿrāb · muḍāriʿ always marfūʿ, Voice · always maʿrūf
     ///
     /// Used by: block(_:doerRowName:); PracticeSetupAsksSheetTests.
-    static func rows(_ counted: CountedSetup, doerRowName: DoerRowName) -> SetupAsksBlock.Rows {
-        guard !counted.isEmpty else { return .nothing }
+    static func rows(_ counted: CountedSetup, doerRowName: DoerRowName) -> SetupAsksBlock.Rows? {
+        guard !counted.isEmpty else { return nil }
         return .asking(
             asked: counted.relevance.liveCategories.map { $0.label(doerRowName: doerRowName) },
             notAsked: counted.notAskedKinds.map { chip($0, doerRowName: doerRowName) })
@@ -100,29 +128,31 @@ struct PracticeSetupAsksSheet: View {
 }
 
 #if DEBUG
+/// The sheet for a preview model's count, draft and verb types.
+@MainActor private func sheet(_ model: PracticeModel) -> PracticeSetupAsksSheet {
+    PracticeSetupAsksSheet(counted: model.counted!, draft: model.draft, playableTypes: model.playableTypes(),
+                           doerRowName: .pronoun, close: {})
+}
+
 #Preview("PracticeSetupAsksSheet · first open, Paper", traits: .sizeThatFitsLayout) {
-    PracticeSetupAsksSheet(counted: PracticeModel.preview().counted!, doerRowName: .pronoun, close: {})
+    sheet(.preview())
         .frame(width: 390, height: 260)
         .background(Midad.raised)
 }
 
 #Preview("PracticeSetupAsksSheet · the māḍī alone, Night", traits: .sizeThatFitsLayout) {
-    PracticeSetupAsksSheet(
-        counted: PracticeModel.preview { draft, _ in draft.toggle(Tense.mudari) }.counted!,
-        doerRowName: .pronoun, close: {})
+    sheet(.preview { draft, _ in draft.toggle(Tense.mudari) })
         .frame(width: 390, height: 260)
         .background(Midad.raised)
         .preferredColorScheme(.dark)
 }
 
-#Preview("PracticeSetupAsksSheet · nothing asked", traits: .sizeThatFitsLayout) {
-    PracticeSetupAsksSheet(
-        counted: PracticeModel.preview { draft, _ in
-            draft.toggle(Tense.madi)
-            draft.toggle(Tense.mudari)
-        }.counted!,
-        doerRowName: .pronoun, close: {})
-        .frame(width: 390, height: 200)
+#Preview("PracticeSetupAsksSheet · no tense, so no question", traits: .sizeThatFitsLayout) {
+    sheet(.preview { draft, _ in
+        draft.toggle(Tense.madi)
+        draft.toggle(Tense.mudari)
+    })
+        .frame(width: 390, height: 320)
         .background(Midad.raised)
 }
 #endif

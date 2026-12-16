@@ -17,12 +17,13 @@ struct ResultsMissTests {
 
     // MARK: The word
 
-    /// A parse card's word is the word on the card, with every reading it has.
+    /// A parse card's word is the word on the card, with its verb's own meaning, not every reading.
     @Test func aParseCardsWordIsTheWordOnTheCard() throws {
         let miss = try onlyMiss(of: [ResultsAnswers.parse(try ResultsAnswers.taNsuruCard(), wrong: [.doer])],
                                 quizType: .identify)
         #expect(miss.word == "تَنْصُرُ")
-        #expect(miss.readings == ["she helps / will help", "you (m) help / will help"])
+        #expect(miss.readings == ["to help"])
+        #expect(miss.readingLine == "“to help”")
     }
 
     /// Which derivative and which form: the noun on the card.

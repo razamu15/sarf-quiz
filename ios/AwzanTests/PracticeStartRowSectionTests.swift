@@ -26,38 +26,45 @@ struct PracticeStartRowSectionTests {
         rig.counter.count(draft.plan(playableTypes: shipped), doerQuestionChoice: .pronoun)
     }
 
-    @Test func onFirstOpenStartIsReady() {
-        let counted = counted(.firstOpen(length: .fixed(10)))
-        #expect(!counted.isEmpty)
-        #expect(PracticeStartRowSection.availability(counted, startGaveNoQuestion: false) == .ready)
+    /// Whether Start can run for a draft, as the row works it out.
+    private func availability(_ draft: PlanDraft, startGaveNoQuestion: Bool = false) -> StartAvailability {
+        PracticeStartRowSection.availability(counted(draft),
+                                             emptyRow: PracticeEmptyRow.first(in: draft, playableTypes: shipped),
+                                             startGaveNoQuestion: startGaveNoQuestion)
     }
 
-    /// No tense ticked gives a parse session nothing: Start is off and says to widen.
-    @Test func aSetupWithNoWordSaysToWiden() {
-        let counted = counted(.firstOpen(ticking: []))
-        #expect(PracticeStartRowSection.availability(counted, startGaveNoQuestion: false)
-            == .blocked(reason: "Nothing — widen the selection"))
+    @Test func onFirstOpenStartIsReady() {
+        #expect(!counted(.firstOpen(length: .fixed(10))).isEmpty)
+        #expect(availability(.firstOpen(length: .fixed(10))) == .ready)
+    }
+
+    /// No tense ticked gives a parse session nothing: Start is off and names the row to tick.
+    @Test func aSetupWithNoWordNamesTheRowToTick() {
+        #expect(availability(.firstOpen(ticking: [])) == .blocked(reason: "Select a tense"))
     }
 
     /// Write the word is always live, yet with no tense there is no word to write.
-    @Test func aSetupWithNoQuestionSaysToWidenThoughAKindIsLive() {
+    @Test func aSetupWithNoQuestionNamesTheRowThoughAKindIsLive() {
         var draft = PlanDraft.firstOpen(ticking: [])
         draft.quizType = .produce
-        let counted = counted(draft)
-        #expect(counted.relevance.liveCategories == [.produce])
-        #expect(PracticeStartRowSection.availability(counted, startGaveNoQuestion: false)
+        #expect(counted(draft).relevance.liveCategories == [.produce])
+        #expect(availability(draft) == .blocked(reason: "Select a tense"))
+    }
+
+    /// An empty count with every row ticked says to widen the selection.
+    @Test func anEmptyCountWithNoEmptyRowSaysToWiden() {
+        #expect(PracticeStartRowSection.availability(counted(.firstOpen(ticking: [])), emptyRow: nil,
+                                                     startGaveNoQuestion: false)
             == .blocked(reason: "Nothing — widen the selection"))
     }
 
     /// After a Start that drew no question, Start is off and says so; an empty count
     /// keeps its own line.
     @Test func aStartThatDrewNoQuestionSaysSo() {
-        let counted = counted(.firstOpen(length: .fixed(10)))
-        #expect(PracticeStartRowSection.availability(counted, startGaveNoQuestion: true)
+        #expect(availability(.firstOpen(length: .fixed(10)), startGaveNoQuestion: true)
             == .blocked(reason: "No question could be drawn — widen the selection"))
-        let empty = self.counted(.firstOpen(ticking: []))
-        #expect(PracticeStartRowSection.availability(empty, startGaveNoQuestion: true)
-            == .blocked(reason: "Nothing — widen the selection"))
+        #expect(availability(.firstOpen(ticking: []), startGaveNoQuestion: true)
+            == .blocked(reason: "Select a tense"))
     }
 
     @Test func theLengthsAreFiveFifteenAndEndless() {
@@ -115,8 +122,8 @@ struct PracticeStartRowSectionTests {
         #expect(try drawn.difference(from: RenderedView(row(.ready))).area == 0)
     }
 
-    /// A setup that gives no question: the widen line above the row and Start off, as
-    /// the row draws them from those words.
+    /// A setup that gives no question: the empty row named above the row and Start off,
+    /// as the row draws them from those words.
     @Test func withNothingInScopeTheSectionSaysWhyAboveTheRow() async throws {
         let model = rig.model(recount: rig.counter.recount)
         model.toggle(Tense.madi)
@@ -124,10 +131,10 @@ struct PracticeStartRowSectionTests {
         #expect(await HeldRecount.ended(model.runningRecount))
         let drawn = try RenderedView(PracticeStartRowSection(model: model, openSetupAsks: nil, guideFrames: PracticeGuideFrames(), start: {}).frame(width: 390))
         #expect(try drawn.difference(from: RenderedView(row(
-            .blocked(reason: "Nothing — widen the selection")))).area == 0)
+            .blocked(reason: "Select a tense")))).area == 0)
         // The comparison sees the line's words, so a match above means something.
         #expect(try drawn.difference(from: RenderedView(row(
-            .blocked(reason: "Nothing — widen the choice")))).area > 0)
+            .blocked(reason: "Select a tens")))).area > 0)
     }
 
     // CHOICE: a drawing can't see a tap, so the length binding and Start are found in

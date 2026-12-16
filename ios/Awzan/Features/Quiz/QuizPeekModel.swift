@@ -1,4 +1,4 @@
-// What the Full table peek shows over the quiz: the verb's name, the chart in words, a note, and every cell of the chart, the ones met outlined or a Pronoun row's picks marked.
+// What the Full table peek shows over the quiz: the verb's name, the chart in words, a note, and every cell of the chart, the ones met outlined or an Explain card's picks marked.
 
 import SarfCore
 import SarfQuiz
@@ -7,13 +7,15 @@ import SarfQuiz
 // table is tapped and drops it when the peek closes; nothing in it changes.
 /// The whole chart a question's word sits in, as the Full table peek shows it:
 /// the verb's citation, the chart's label, and one cell per pronoun in chart
-/// order, every cell the question grades right outlined. Opened from a Pronoun row's
-/// Explain card, the row's picks are marked in their place: the right ones filled, the
-/// right answers left out hatched, the wrong ones crossed.
+/// order, every cell the question grades right outlined. Opened from a Pronoun, Gender,
+/// Person or Number row's Explain card, the row's picks are marked in their place: the
+/// right ones filled, the right answers left out hatched, the wrong ones crossed.
 ///
 ///     تَنْصُرُ on a parse card   نَصَرَ يَنْصُرُ · Form I · muḍāriʿ · maʿrūf · marfūʿ
 ///                               fourteen cells, she and you (m) outlined
 ///     the same, from the card, he picked     he ✕ you picked, she and you (m) ✓ right
+///     the same, from Number, dual picked     they two (f) and you two (m) ✕ you picked,
+///                                            she and you (m) ✓ right
 ///
 /// Used by: the Quiz screen, which makes one when the table is opened and keeps
 /// it in its QuizPopUp while the peek is open; QuizTablePeekSection, which draws it; the Results screen, the same from a miss's pop-up;
@@ -60,31 +62,30 @@ struct QuizPeekModel {
         layout = Self.layout(of: chart.shape.tense)
         let hitSlots = Self.hitSlots(of: chart, words: words, drawnWord: drawnWord)
         note = Self.note(for: chart, root: root, word: drawnWord, hitSlots: hitSlots, conjugation: conjugation)
+        let pickedCells = marks.pickedCells(hitSlots: Set(hitSlots), in: chart.shape.tense)
         cells = chart.shape.tense.slots.map { slot in
             // A slot the chart has no word for keeps nil, and the grid draws a dash.
             ParadigmGridCell(pronoun: slot.term.arabic, word: words[slot],
-                             mark: Self.mark(of: slot, marks: marks, hitSlots: hitSlots))
+                             mark: Self.mark(of: slot, pickedCells: pickedCells, hitSlots: hitSlots))
         }
     }
 
-    /// How one cell is marked. A right pick and a right answer left out are marked only
-    /// where the cell spells the word met, as the outline is; a wrong pick, wherever it is.
+    /// How one cell is marked: outlined where the word fills it, or, from a card, as its
+    /// picks mark it. A wrong pick's cross wins over the rest.
     ///
     ///     تَصْخَبَانِ, هُمَا (f) and هُوَ picked   هُوَ ✕ you picked · هُمَا (f) ✓ you picked · أَنْتُمَا ✓ also right
     ///     the same, هُوَ alone picked           هُوَ ✕ you picked · هُمَا (f) and أَنْتُمَا ✓ right
     ///
     /// Used by: init.
-    private static func mark(of slot: PronounSlot, marks: QuizModel.FullTableMarks,
+    private static func mark(of slot: PronounSlot, pickedCells: QuizModel.FullTablePickedCells?,
                              hitSlots: [PronounSlot]) -> ParadigmGridCellMark {
-        switch marks {
-        case .cellsTheWordMet:
-            return hitSlots.contains(slot) ? .met : .plain
-        case .pronounPicks(let right, let wrong):
-            if wrong.contains(slot) { return .pickedWrong(caption: QuizCopy.tableYouPicked) }
-            guard hitSlots.contains(slot) else { return .plain }
-            if right.contains(slot) { return .pickedRight(caption: QuizCopy.tableYouPicked) }
-            return .missedRight(caption: right.isEmpty ? QuizCopy.tableRight : QuizCopy.tableAlsoRight)
+        guard let pickedCells else { return hitSlots.contains(slot) ? .met : .plain }
+        if pickedCells.pickedWrong.contains(slot) { return .pickedWrong(caption: QuizCopy.tableYouPicked) }
+        if pickedCells.pickedRight.contains(slot) { return .pickedRight(caption: QuizCopy.tableYouPicked) }
+        if pickedCells.rightLeftOut.contains(slot) {
+            return .missedRight(caption: pickedCells.aRightChipWasPicked ? QuizCopy.tableAlsoRight : QuizCopy.tableRight)
         }
+        return .plain
     }
 
     /// The slots whose cells are outlined, in chart order: the ones the question grades

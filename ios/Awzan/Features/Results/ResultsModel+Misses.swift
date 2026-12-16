@@ -94,6 +94,27 @@ extension ResultsModel {
     }
 }
 
+extension ResultsModel {
+    // CHOICE: a verb's own meaning, not every pronoun's reading, so a word read many ways
+    // isn't a wall of quotes, as the owner asked.
+    /// The meanings a miss card writes beside its word: the verb's gloss for a word or a
+    /// word to write, the one reading asked for a meaning question, and a derived noun's
+    /// own readings.
+    ///
+    ///     تُقْصَيَا on a parse card       [to be taken far away]
+    ///     لَمْ يُعَلِّمَا, meaning asked     [they two (m) did not teach]
+    ///     مُسْتَخْرَج, which noun          [extracted]
+    ///
+    /// Used by: Miss.init(_:doerRowName:); ResultsMissTests.
+    nonisolated static func readingsShown(for question: Question) -> [String] {
+        switch question.prompt {
+        case .word(_, let gloss), .spec(let gloss):  return [gloss]
+        case .meaning(let reading):                  return [reading]
+        case .derivedRequest, .derivedWord:          return question.feedback.readings
+        }
+    }
+}
+
 extension ResultsModel.Miss {
     /// A wrong answer, as its miss card shows it.
     ///
@@ -101,7 +122,7 @@ extension ResultsModel.Miss {
     init(_ answer: Answer, doerRowName: DoerRowName) {
         self.answer = answer
         word = ResultsModel.word(of: answer.question)
-        readings = answer.question.feedback.readings
+        readings = ResultsModel.readingsShown(for: answer.question)
         whatWasSaid = WhatWasSaid(missed: answer)
         saidSentences = whatWasSaid.sentences(doerRowName: doerRowName)
         wordSpec = answer.question.wordSpec

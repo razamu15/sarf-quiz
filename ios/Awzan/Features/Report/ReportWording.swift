@@ -23,8 +23,10 @@ enum ReportWording {
     static let close = "Close"
     static let chartLine = "Something wrong in this chart?"
     static let chartLink = "Report it"
-    /// The question's button, in the quiz bar (spoken) and at the end of the open answer sheet.
+    /// The question's icon button in the quiz bar, spoken.
     static let questionButton = "Report a problem"
+    /// The button at the end of the open answer sheet.
+    static let answerSheetButton = "Report an error"
     static let questionIcon = "exclamationmark.bubble"
 
     /// The chip's words for a category.

@@ -2,7 +2,7 @@
 
 import SwiftUI
 
-/// The four lists WhyCardBench shows.
+/// The five lists WhyCardBench shows.
 ///
 /// Used by: WhyCardBench's body.
 extension WhyCardBench {
@@ -37,6 +37,16 @@ extension WhyCardBench {
                           + "with no ending, so both are right.",
                           arabicExample: ["تَنْصُرُ"]),
              openTable: AnswerSheetButton("See the full table") {})
+    }
+
+    /// تَنْصُرُ: the Person row, each answer named in full.
+    static var foundPersonCard: some View {
+        list("Person", found: "Both are right. You found one of the two.",
+             answers: [answer("3rd person", isPicked: true, pronoun: "هِيَ", "تَنْصُرُ"),
+                       answer("2nd person", isPicked: false, pronoun: "أَنْتَ", "تَنْصُرُ")],
+             tip: TipLine(rule: "In the muḍāriʿ هِيَ and أَنْتَ are always written the same. It's the prefix تـ "
+                          + "with no ending, so both are right.",
+                          arabicExample: ["تَنْصُرُ"]))
     }
 
     /// بِعْتَ: the same word in both voices, told apart by its English.

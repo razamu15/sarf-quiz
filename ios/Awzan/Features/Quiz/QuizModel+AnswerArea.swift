@@ -116,7 +116,7 @@ extension QuizModel {
     ///
     ///     form(.i)              I مُجَرَّد
     ///     tense(.mudari)        present مُضَارِع
-    ///     irabState(.mabni)     mabnī — no iʿrāb مَبْنِيّ
+    ///     irabState(.mabni)     mabnī مَبْنِيّ, note: no iʿrāb
     ///     voice(.malum)         maʿrūf مَعْرُوف
     ///     pronounSlot(.p3fs)    she هِيَ
     ///     grammaticalPerson(.first)   1st مُتَكَلِّم
@@ -126,7 +126,8 @@ extension QuizModel {
         switch key {
         case .form(let form):          return ChipLabel(numeral: form.term.english, arabic: form.term.arabic)
         case .tense(let tense):        return ChipLabel(english: tense.translation, arabic: tense.term.arabic)
-        case .irabState(let state):    return ChipLabel(english: state.term.english, arabic: state.term.arabic)
+        case .irabState(let state):
+            return ChipLabel(english: state.term.english, arabic: state.term.arabic, note: state.term.note)
         case .voice(let voice):        return ChipLabel(english: voice.term.english, arabic: voice.term.arabic)
         case .pronounSlot(let slot):   return ChipLabel(english: slot.term.english, arabic: slot.term.arabic)
         case .grammaticalGender(let gender): return ChipLabel(english: gender.term.english, arabic: gender.term.arabic)

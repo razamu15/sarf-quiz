@@ -142,6 +142,20 @@ struct QuizModelWhyTests {
         #expect(answer(.noCell) == expected(pronoun: nil, particle: nil, meaning: nil))
     }
 
+    /// A Person answer in the list is named in full, and mabnī keeps its note; the rest are
+    /// their chips' English.
+    @Test func aRightAnswerIsNamedInFull() {
+        func name(_ key: OptionKey) -> String {
+            WhyCardRightAnswer(RightChipReading(key: key, isPicked: false, place: .noCell), cardWord: "تَنْصُرُ").name
+        }
+        #expect(name(.grammaticalPerson(.first)) == "1st person")
+        #expect(name(.grammaticalPerson(.second)) == "2nd person")
+        #expect(name(.grammaticalPerson(.third)) == "3rd person")
+        #expect(name(.irabState(.mabni)) == "mabnī — no iʿrāb")
+        #expect(name(.irabState(.raf)) == "marfūʿ")
+        #expect(name(.pronounSlot(.p2ms)) == "you (m)")
+    }
+
     /// Picks that make no word: each card says why, beside the card's word uncoloured.
     @Test func aPickThatMakesNoWordSaysWhy() throws {
         let model = QuizModel(run: try QuizModelRuns.asking([try QuizModelQuestions.taNsuru()]), doerRowName: .pronoun)
@@ -155,9 +169,9 @@ struct QuizModelWhyTests {
         let cards = explanations(of: model)
         #expect(Set(cards.keys) == [.tense, .mood])
         let tanSuru = WhyCardWord(particle: nil, word: "تَنْصُرُ", differingLetters: [])
-        #expect(try columns(cards[.tense]).words == WhyCardWords(picked: .noWord(reason: "there is no command for هِيَ"), right: tanSuru))
+        #expect(try columns(cards[.tense]).words == WhyCardWords(picked: .noWord(reason: WhyCardNote("there is no command", "for هِيَ")), right: tanSuru))
         #expect(try columns(cards[.mood]).words
-                == WhyCardWords(picked: .noWord(reason: "a present is mabnī only for هُنَّ and أَنْتُنَّ"), right: tanSuru))
+                == WhyCardWords(picked: .noWord(reason: WhyCardNote("a present is mabnī", "only for هُنَّ and أَنْتُنَّ")), right: tanSuru))
         #expect(try columns(cards[.tense]).pickedHead == "You picked")
     }
 
@@ -184,7 +198,7 @@ struct QuizModelWhyTests {
                                                  cardWordAfter: nil))
         #expect(madeUp.picked == .wouldBe(WhyCardWord(particle: nil, word: "يُدَالَى",
                                                       differingLetters: pair.pickedWordDiffering),
-                                          note: "not a form we list for this verb"))
+                                          note: WhyCardNote("not a form we list for this verb")))
         #expect(madeUp.right == WhyCardWord(particle: nil, word: "يُدَلَّى", differingLetters: pair.cardWordDiffering))
         let mabni = WhyCardWords(WrongPickWords(pickedWord: .noWord(.presentIsMurab), cardWord: "يَكْتُبَ",
                                                 cardWordAfter: .lan))

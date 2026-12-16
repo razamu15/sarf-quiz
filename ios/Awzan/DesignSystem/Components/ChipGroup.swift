@@ -45,8 +45,9 @@ public struct ChipGroup<Chips: View>: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: Midad.space3) {
             VStack(alignment: .leading, spacing: 2) {
-                // CHOICE: `headline` (17/600) in ink for the label and `body` (15/22) in
-                // muted ink for the sentence, not SectionLabel, which other screens share.
+                // CHOICE: `headline` (17/600) in ink for the label and `caption` (12/500) in
+                // muted ink for the sentence, a step under the label, as the owner asked; not
+                // SectionLabel, which other screens share.
                 Text(label)
                     .typeStyle(.headline)
                     .foregroundStyle(Midad.ink)
@@ -72,7 +73,7 @@ public struct ChipGroup<Chips: View>: View {
 
     private func sentenceText(_ text: String) -> some View {
         Text(text)
-            .typeStyle(.body)
+            .typeStyle(.caption)
             .foregroundStyle(Midad.inkMuted)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)

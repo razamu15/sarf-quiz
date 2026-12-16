@@ -54,24 +54,25 @@ struct QuizCopyWhyCardTests {
         #expect(QuizCopy.whyYouMissedThis == "you missed this")
     }
 
-    /// One line for each reason.
+    /// One line for each reason, in the phrases it breaks between: each Arabic word stays
+    /// with the English before it.
     @Test(arguments: [
-        (NoPickedWordReason.formNotListed(.i), "not a form we list for this verb"),
-        (.unlistedFormSpeltTheSame(.iv), "Form IV would look the same, but it’s not a form we list for this verb"),
-        (.noCommandForPronoun(.p3fp), "there is no command for هُنَّ"),
-        (.commandHasNoMajhul, "a command has no majhūl"),
-        (.noMajhulInForm(.v), "it takes no object in Form V, so it has no majhūl"),
-        (.pastHasNoIrab, "a past has no iʿrāb"),
-        (.commandHasNoIrab, "a command has no iʿrāb"),
-        (.sameWordInEveryMood(.p2fp), "for أَنْتُنَّ the word is the same in all three"),
-        (.presentIsMurab, "a present is mabnī only for هُنَّ and أَنْتُنَّ"),
-        (.severalPronouns([.p3ms, .p3fs]), "that could be هُوَ or هِيَ"),
-        (.noFirstPersonDual, "there is no 1st person dual"),
-        (.noCommandForPerson(.third), "a command is only for “you”"),
-        (.speltTheSame, "it looks the same as the word on the card"),
-        (.notWrittenByTheEngine, "we can’t write this word yet"),
+        (NoPickedWordReason.formNotListed(.i), ["not a form we list for this verb"]),
+        (.unlistedFormSpeltTheSame(.iv), ["Form IV would look the same, but it’s not a form we list for this verb"]),
+        (.noCommandForPronoun(.p3fp), ["there is no command", "for هُنَّ"]),
+        (.commandHasNoMajhul, ["a command has no majhūl"]),
+        (.noMajhulInForm(.v), ["it takes no object in Form V, so it has no majhūl"]),
+        (.pastHasNoIrab, ["a past has no iʿrāb"]),
+        (.commandHasNoIrab, ["a command has no iʿrāb"]),
+        (.sameWordInEveryMood(.p2fp), ["for أَنْتُنَّ the word is", "the same in all three"]),
+        (.presentIsMurab, ["a present is mabnī", "only for هُنَّ and أَنْتُنَّ"]),
+        (.severalPronouns([.p3ms, .p3fs]), ["that could be", "هُوَ or هِيَ"]),
+        (.noFirstPersonDual, ["there is no 1st person dual"]),
+        (.noCommandForPerson(.third), ["a command is only for “you”"]),
+        (.speltTheSame, ["it looks the same as the word on the card"]),
+        (.notWrittenByTheEngine, ["we can’t write this word yet"]),
     ])
-    func theLineForAReason(_ reason: NoPickedWordReason, _ line: String) {
-        #expect(QuizCopy.whyNoWord(reason) == line)
+    func theLineForAReason(_ reason: NoPickedWordReason, _ phrases: [String]) {
+        #expect(QuizCopy.whyNoWord(reason).phrases == phrases)
     }
 }

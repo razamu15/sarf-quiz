@@ -4,7 +4,7 @@ import SarfQuiz
 import SwiftUI
 
 /// The Quick practice card: its title and line, a switch of the three drills by
-/// their short names, and Start for the drill the switch is on. Start is off, with
+/// their short names with the Arabic under each, and Start for the drill the switch is on. Start is off, with
 /// the reason under it, when that drill can't start.
 ///
 /// Used by: the Home screen.
@@ -20,13 +20,13 @@ struct HomeQuickPracticeSection: View {
                   startLabel: HomeWording.start, startDisabledReason: cannotStart?.explanation, start: start)
     }
 
-    /// One segment per drill, in the drills' order: its short name drawn, its full
-    /// name read out.
+    /// One segment per drill, in the drills' order: its short name and its Arabic
+    /// drawn, its full name read out.
     ///
-    ///     salim   Sound   read as Sound verbs
+    ///     salim   Sound   سَالِم   read as Sound verbs
     ///
     /// Used by: body; HomeWordingTests.
     static var segments: [Segment<DrillPreset>] {
-        DrillPreset.allCases.map { Segment($0, english: $0.shortLabel, spokenName: $0.term.english) }
+        DrillPreset.allCases.map { Segment($0, english: $0.shortLabel, arabic: $0.term.arabic, spokenName: $0.term.english) }
     }
 }

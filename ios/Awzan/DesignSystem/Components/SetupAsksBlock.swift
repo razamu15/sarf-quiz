@@ -3,11 +3,16 @@
 import SwiftUI
 
 /// The rows of what a Practice setup asks. The Asked row ticks each live kind; the Not
-/// asked row gives each retired kind with what it always is. A setup that asks nothing
-/// has one line saying so, and no rows.
+/// asked row gives each retired kind with what it always is. A setup that gives no
+/// question says why, then what is picked on each card.
 ///
 ///     ASKED       ✓ Form   ✓ Tense   ✓ Pronoun
 ///     NOT ASKED   Iʿrāb · muḍāriʿ always marfūʿ   Voice · always maʿrūf
+///
+///     You can't start this quiz yet: no tense is selected. …
+///     QUESTION    Break down the word
+///     VERBS       Sound · Forms I, II, X
+///     CHARTS      No tense ticked
 ///
 /// It takes words only, so the gallery can draw it from made-up ones.
 ///
@@ -16,13 +21,23 @@ struct SetupAsksBlock: View {
     /// The rows.
     ///
     ///     asking(asked: ["Form", "Tense"], notAsked: [Iʿrāb · always marfūʿ])
-    ///     nothing                                 the one line, no rows
+    ///     cannotStart(why: "You can't start …", picks: [Question · Break down the word, …])
     ///
     /// Used by: SetupAsksBlock; PracticeSetupAsksSheet, which picks one.
     enum Rows: Equatable {
         case asking(asked: [String], notAsked: [NotAskedChip])
-        /// The setup gives no question: no rows.
-        case nothing
+        /// The setup gives no question: why, in a sentence, and what each card has picked.
+        case cannotStart(why: String, picks: [PicksRow])
+    }
+
+    /// One card's picks, under its short name.
+    ///
+    ///     PicksRow(label: "Verbs", pills: [Sound سَالِم, Forms I, II, X])
+    ///
+    /// Used by: Rows.cannotStart, and the block, which draws it as a row.
+    struct PicksRow: Equatable {
+        let label: String
+        let pills: [PillLabel]
     }
 
     /// A kind not asked: its label, then what it always is, or why it has no value.
@@ -38,8 +53,6 @@ struct SetupAsksBlock: View {
     let askedLabel: String
     let notAskedLabel: String
     let rows: Rows
-    /// The line drawn in the rows' place when the setup asks nothing.
-    let nothingLine: String
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -52,11 +65,19 @@ struct SetupAsksBlock: View {
                 if !notAsked.isEmpty {
                     row(notAskedLabel) { SetupAsksBlockChips.notAsked(notAsked) }
                 }
-            case .nothing:
-                Text(nothingLine)
+            case .cannotStart(let why, let picks):
+                Text(why)
                     .typeStyle(.body)
-                    .foregroundStyle(Midad.inkMuted)
+                    .foregroundStyle(Midad.ink)
                     .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, Midad.space2)
+                ForEach(picks, id: \.label) { picksRow in
+                    row(picksRow.label) {
+                        FlowLayout(spacing: 6, lineSpacing: 6) {
+                            ForEach(Array(picksRow.pills.enumerated()), id: \.offset) { _, pill in Pill(pill) }
+                        }
+                    }
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

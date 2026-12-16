@@ -1,4 +1,4 @@
-// The words of the setup pop-up and its ⓘ button: heading, button label, row labels, and what a kind not asked always is.
+// The words of the setup pop-up and its ? button: heading, button label, row labels, and what a kind not asked always is.
 
 import SarfCore
 import SarfQuiz
@@ -6,15 +6,74 @@ import SarfQuiz
 /// The pop-up's own words. The names of grammar ideas (marfūʿ, Form I, māḍī) are the
 /// glossary's.
 ///
-/// Used by: PracticeSetupAsksSheet and PracticeStartRowSection (the ⓘ's spoken label); PracticeSetupAsksSheetTests.
+/// Used by: PracticeSetupAsksSheet and PracticeStartRowSection (the ?'s spoken label); PracticeSetupAsksSheetTests.
 enum PracticeSetupAsksWording {
     static let heading = "This setup asks"
-    /// What a screen reader calls the ⓘ button.
+    /// What a screen reader calls the ? button.
     static let buttonLabel = "What this setup asks"
     /// Closes the pop-up.
     static let done = "Done"
     static let askedLabel = "Asked"
     static let notAskedLabel = "Not asked"
+
+    /// A row by its name, as a sentence names it.
+    ///
+    ///     .verbType   verb type
+    ///     .mood       iʿrāb
+    ///
+    /// Used by: aRow(_:), cannotStart(_:draft:).
+    static func rowName(_ row: PracticeEmptyRow) -> String {
+        switch row {
+        case .verbType:        return "verb type"
+        case .form:            return "form"
+        case .tense:           return "tense"
+        case .voice:           return "voice"
+        case .mood:            return "iʿrāb"
+        case .derivedNounType: return "derived noun"
+        }
+    }
+
+    /// A row by its name with its article, as a sentence asks for one.
+    ///
+    ///     .verbType   a verb type
+    ///     .mood       an iʿrāb
+    ///
+    /// Used by: PracticeWording.select(_:).
+    static func aRow(_ row: PracticeEmptyRow) -> String {
+        switch row {
+        case .mood:                                                     return "an \(rowName(row))"
+        case .verbType, .form, .tense, .voice, .derivedNounType:       return "a \(rowName(row))"
+        }
+    }
+
+    /// Why the setup gives no question, in full, with where to fix it; for a setup
+    /// with every row ticked but no word fitting them all, nil names no row.
+    ///
+    ///     .tense   You can't start this quiz yet: no tense is selected. Open Which charts and tick at least one.
+    ///     nil      You can't start this quiz yet: no word fits every choice on the cards. Tick more to widen the selection.
+    ///
+    /// Used by: PracticeSetupAsksSheet.cannotStartRows(draft:playableTypes:); PracticeSetupAsksSheetTests.
+    static func cannotStart(_ row: PracticeEmptyRow?, draft: PlanDraft) -> String {
+        guard let row else {
+            return "You can't start this quiz yet: no word fits every choice on the cards. Tick more to widen the selection."
+        }
+        return "You can't start this quiz yet: no \(rowName(row)) is selected. "
+            + "Open \(PracticeWording.title(of: row.card, for: draft)) and tick at least one."
+    }
+
+    /// A card's short name, for its row of picks in the pop-up's label column.
+    ///
+    ///     .verbs                     Verbs
+    ///     .charts, derived nouns     Nouns
+    ///
+    /// Used by: PracticeSetupAsksSheet.cannotStartRows(draft:playableTypes:).
+    static func picksLabel(of card: PracticeCard, for draft: PlanDraft) -> String {
+        switch card {
+        case .quizType: return "Question"
+        case .verbs:    return "Verbs"
+        case .charts:   return draft.chartAxesApply ? "Charts" : "Nouns"
+        }
+    }
 
     /// What a kind not asked always is, or, with no value to name, its rule's
     /// own reason as it is.

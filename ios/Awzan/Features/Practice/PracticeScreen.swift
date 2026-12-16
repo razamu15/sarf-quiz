@@ -1,4 +1,4 @@
-// The Practice tab: a title, a line under it, three cards, one open at a time, and the ⓘ, the length and Start floating above the tab bar.
+// The Practice tab: a title, a line under it, three cards, one open at a time, and the ?, the length and Start floating above the tab bar.
 
 import SarfCore
 import SarfQuiz
@@ -20,13 +20,13 @@ import UIKit
 ///     Which verbs               Sound · Forms I, II, X               ⌄
 ///     Which charts              māḍī · muḍāriʿ · maʿrūf · marfūʿ     ⌄
 ///     ─ ─ ─ ─ ─ fade, floating ─ ─ ─ ─ ─
-///     (i) ( 5 | 15 | ∞ )  (        Start        )      ⓘ while the setting is on
+///     (i) ( 5 | 15 | ∞ )  (        Start        )      ? while the setting is on
 ///
 /// Used by: RootView (the Practice tab).
 struct PracticeScreen: View {
     let model: PracticeModel
     /// The "Show what a setup asks" setting, read each time the screen draws, so a
-    /// change on More shows here with no relaunch. On, the floating row starts with an ⓘ.
+    /// change on More shows here with no relaunch. On, the floating row starts with an ?.
     let showsWhatASetupAsks: @MainActor () -> Bool
     /// The word on the doer's row, read each time the screen draws, so a change on the
     /// debug page shows here with no relaunch. The setup pop-up names the row with it.
@@ -80,9 +80,10 @@ struct PracticeScreen: View {
         .onAppear { model.recountIfOutOfDate() }
         .arabicKeyboardSheet(isPresented: $asksForArabicKeyboard)
         .sheet(isPresented: $showsSetupAsks) {
-            // The ⓘ is in the row, which waits for the first count, so there is one to show.
+            // The ? is in the row, which waits for the first count, so there is one to show.
             if let counted = model.counted {
-                PracticeSetupAsksSheet(counted: counted, doerRowName: doerRowName()) { showsSetupAsks = false }
+                PracticeSetupAsksSheet(counted: counted, draft: model.draft, playableTypes: model.playableTypes(),
+                                       doerRowName: doerRowName()) { showsSetupAsks = false }
             }
         }
     }
@@ -126,7 +127,7 @@ struct PracticeScreen: View {
     /// that step ends, puts back the card that was open before and the top of the page.
     ///
     ///     .pointsAt(charts card) → .opens(.charts)    charts opens, scrolled up
-    ///     .opens(.charts) → .pointsAt(ⓘ)              charts closes, back to the top
+    ///     .opens(.charts) → .pointsAt(?)              charts closes, back to the top
     private func followGuide(from left: PracticeGuidePlace?, to shown: PracticeGuidePlace?,
                              scrolling proxy: ScrollViewProxy) {
         if case .opens = left {
@@ -196,7 +197,7 @@ struct PracticeScreen: View {
                    guide: { nil }, guideFrames: PracticeGuideFrames())
 }
 
-#Preview("PracticeScreen · the ⓘ button, Paper") {
+#Preview("PracticeScreen · the ? button, Paper") {
     PracticeScreen(model: .preview(), showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
                    guide: { nil }, guideFrames: PracticeGuideFrames())
 }
