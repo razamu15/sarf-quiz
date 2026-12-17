@@ -1,10 +1,11 @@
 // The beats the welcome screen's intro plays, in order, how long each holds, and what each shows.
 
 /// One beat of the welcome screen's intro. It plays from the wordmark alone to the three
-/// steps stacked under the header, and stays on `settled`. A tap moves it on early.
+/// steps under the header, each step joining the ones before it, and stays on the last.
+/// A tap moves it on early.
 ///
-///     logo → tagline → readAVerb → breakItDown → learnFromEveryMistake → settled
-///     the wordmark   + the tagline   header at the top, one step under it   all three
+///     logo → tagline → readAVerb → breakItDown → learnFromEveryMistake
+///     the wordmark   + the tagline   header at the top, step 1   + step 2   + step 3, and stays
 ///
 /// Used by: WelcomeModel (keeps the one shown), the welcome screen; WelcomeIntroPhaseTests,
 /// WelcomeModelTests.
@@ -13,30 +14,29 @@ enum WelcomeIntroPhase: CaseIterable, Equatable {
     case tagline
     case readAVerb
     case breakItDown
+    /// The last beat, which stays: all three steps.
     case learnFromEveryMistake
-    case settled
 
-    /// The beat after this one; nil for `settled`, which stays.
+    /// The beat after this one; nil for the last, which stays.
     var next: WelcomeIntroPhase? {
         switch self {
         case .logo: .tagline
         case .tagline: .readAVerb
         case .readAVerb: .breakItDown
         case .breakItDown: .learnFromEveryMistake
-        case .learnFromEveryMistake: .settled
-        case .settled: nil
+        case .learnFromEveryMistake: nil
         }
     }
 
-    // CHOICE: short beats for the wordmark and the tagline, 2.5 s for each step, so the
-    // whole intro plays in about ten seconds.
-    /// How long the beat holds before the next one; nil for `settled`, which stays.
+    // CHOICE: short beats for the wordmark and the tagline, 2.5 s for each step to be read
+    // before the next joins it, so the whole intro plays in about eight seconds.
+    /// How long the beat holds before the next one; nil for the last, which stays.
     var hold: Duration? {
         switch self {
         case .logo: .milliseconds(1200)
         case .tagline: .milliseconds(1400)
-        case .readAVerb, .breakItDown, .learnFromEveryMistake: .milliseconds(2500)
-        case .settled: nil
+        case .readAVerb, .breakItDown: .milliseconds(2500)
+        case .learnFromEveryMistake: nil
         }
     }
 
@@ -45,7 +45,7 @@ enum WelcomeIntroPhase: CaseIterable, Equatable {
     var headerPlace: WelcomeHeaderPlace {
         switch self {
         case .logo, .tagline: .middle
-        case .readAVerb, .breakItDown, .learnFromEveryMistake, .settled: .top
+        case .readAVerb, .breakItDown, .learnFromEveryMistake: .top
         }
     }
 
@@ -53,18 +53,17 @@ enum WelcomeIntroPhase: CaseIterable, Equatable {
     var showsTagline: Bool {
         switch self {
         case .logo: false
-        case .tagline, .readAVerb, .breakItDown, .learnFromEveryMistake, .settled: true
+        case .tagline, .readAVerb, .breakItDown, .learnFromEveryMistake: true
         }
     }
 
-    /// The steps under the header, in order: none, one alone, or all three once settled.
+    /// The steps shown so far, in order; each beat adds one and keeps the ones before it.
     var shownSteps: [WelcomeStep] {
         switch self {
         case .logo, .tagline: []
         case .readAVerb: [.readAVerb]
-        case .breakItDown: [.breakItDown]
-        case .learnFromEveryMistake: [.learnFromEveryMistake]
-        case .settled: WelcomeStep.allCases
+        case .breakItDown: [.readAVerb, .breakItDown]
+        case .learnFromEveryMistake: [.readAVerb, .breakItDown, .learnFromEveryMistake]
         }
     }
 }

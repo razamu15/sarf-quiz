@@ -46,9 +46,9 @@ final class WelcomeModelTests {
                                                     differingLetters: pair.cardWordDiffering))
     }
 
-    /// A new model starts its intro on the wordmark and moves on one beat at a time until
-    /// it settles, where it stays.
-    @Test func theIntroPlaysThroughAndSettles() {
+    /// A new model starts its intro on the wordmark and moves on one beat at a time to the
+    /// last, where it stays.
+    @Test func theIntroPlaysThroughAndStays() {
         let model = app.makeWelcomeModel()
         #expect(model.introPhase == .logo)
         var seen = [model.introPhase]
@@ -58,7 +58,7 @@ final class WelcomeModelTests {
         }
         #expect(seen == WelcomeIntroPhase.allCases)
         model.advanceIntro()
-        #expect(model.introPhase == .settled)
+        #expect(model.introPhase == .learnFromEveryMistake)
     }
 
     /// Start takes the welcome down onto Home, saved as left, and opens no quiz.

@@ -7,7 +7,7 @@ import Observation
 /// the welcome down onto Home and saves it as left, through the app model.
 ///
 ///     model.example         يَكْتُبُونَ, its facts and the pick beside it
-///     model.introPhase      .logo → .tagline → … → .settled
+///     model.introPhase      .logo → .tagline → … → .learnFromEveryMistake
 ///     model.start()         Home; the welcome is down
 ///
 /// Used by: the welcome screen (keeps one in its state), AppModel.makeWelcomeModel();
@@ -31,7 +31,7 @@ final class WelcomeModel {
         self.leave = leave
     }
 
-    /// Moves the intro on to its next beat; once settled it stays.
+    /// Moves the intro on to its next beat; on the last it stays.
     ///
     /// Used by: the welcome screen, when a beat's hold runs out and on a tap.
     func advanceIntro() {

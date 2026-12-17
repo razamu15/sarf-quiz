@@ -21,20 +21,20 @@
 
 ## The intro
 
-The screen does not show everything at once. Each time it shows, it plays an intro, one beat at a time, and then settles:
+The screen does not show everything at once. Each time it shows, it plays an intro, one beat at a time. 🔒 **D-140** The three steps keep their final places throughout, **32pt apart, the group a third of the way down the room between the title and Start**; each **rises up into its place and stays** as the next one joins it:
 
 | Beat | What shows | Holds for |
 |---|---|---|
 | Logo | The wordmark alone, fading in, in the middle of the screen | 1.2 s |
 | Tagline | The title fades in under it | 1.4 s |
 | Step 1 | The wordmark and title move to the top; step 1 rises in under them | 2.5 s |
-| Step 2 | Step 1 rises out of the way; step 2 rises in where it was | 2.5 s |
-| Step 3 | Step 2 rises out of the way; step 3 rises in | 2.5 s |
-| Settled | All three steps stacked under the title, the layout below | stays |
+| Step 2 | Step 1 stays; step 2 rises into its place under it | 2.5 s |
+| Step 3 | Steps 1 and 2 stay; step 3 rises into its place | stays |
 
 - **Start is there from the first beat**, pinned as always, so someone who has seen the intro can leave at once.
 - **A tap anywhere but Start** moves the intro to its next beat at once.
-- **With Reduce Motion or VoiceOver on**, the screen shows the settled layout at once, with no movement.
+- **With Reduce Motion or VoiceOver on**, the screen shows all three steps at once, with no movement.
+- When the steps don't fit, as at the largest text sizes, the page scrolls.
 - The intro plays again each time the screen shows, from More too.
 
 ## The three steps
@@ -89,7 +89,7 @@ A stored value that is none of these reads as never seen. Only the debug row *Sh
 - [ ] *Start* lands on Home at its root, from the first launch and from More, and starts no drill.
 - [ ] Step 3 shows the two columns with يَكْتُبُوا and يَكْتُبُونَ, and no tip box.
 - [ ] The intro plays wordmark → title → step 1 → step 2 → step 3 → all three, about 10 s in all; a tap anywhere but Start moves it on; Start works from the first beat.
-- [ ] With Reduce Motion or VoiceOver on, the settled layout shows at once.
+- [ ] With Reduce Motion or VoiceOver on, all three steps show at once.
 - [ ] With no `guides.welcome` saved (an older build), the welcome shows once.
 - [ ] *How it works* in More reopens the welcome; the debug row *Show the guides again* makes it show at the next launch.
 - [ ] *Start* is on screen without scrolling at every text size; the steps scroll above it and no word breaks mid-word.

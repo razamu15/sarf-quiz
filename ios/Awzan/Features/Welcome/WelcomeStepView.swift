@@ -13,7 +13,7 @@ import SwiftUI
 ///     ③ Learn from every mistake   Compare side by side to see what’s wrong.
 ///                               [You picked manṣūb يَكْتُبُوا] [It is marfūʿ يَكْتُبُونَ]
 ///
-/// Used by: the welcome screen, one at a time during its intro and all three once settled.
+/// Used by: the welcome screen, each in its place, rising in during its intro.
 struct WelcomeStepView: View {
     let step: WelcomeStep
     let example: WelcomeExample

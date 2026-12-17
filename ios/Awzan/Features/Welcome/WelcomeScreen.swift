@@ -5,12 +5,16 @@ import SwiftUI
 
 // CHOICE: the intro plays by itself and a tap anywhere but Start moves it on, so someone
 // who has seen it can hurry it or leave at once.
+// CHOICE: the three steps hold their final places from the start, 32pt apart, the group a
+// third of the way down the room between the title and Start; each rises into its place
+// as it arrives, so nothing shown moves again.
 /// The wordmark, the app's one sentence, the three steps of a question with a real
 /// example, and Start, which goes to Home. It opens with an intro: the wordmark alone in
-/// the middle, then the tagline, then the header moves to the top and each step shows
-/// alone in turn, before all three settle stacked under it. Start stays at the foot of
-/// the screen throughout, in reach at once, and the rest scrolls above it when it
-/// doesn't fit. With Reduce Motion or VoiceOver on, it shows the settled screen at once.
+/// the middle, then the tagline, then the header moves to the top and the steps rise in
+/// one by one, each staying as the next joins it. The steps sit together in the room
+/// between the header and Start; when they don't fit, as at the largest text, they scroll. Start
+/// stays at the foot of the screen throughout. With Reduce Motion or VoiceOver on, it
+/// shows all three steps at once.
 ///
 ///     Abwab
 ///     The best way to learn ṣarf
@@ -24,12 +28,18 @@ struct WelcomeScreen: View {
     @State private var wordmarkHasArrived = false
     /// The height the scroll view shows, once measured; nil before the first layout.
     @State private var viewportHeight: CGFloat?
+    /// The header's height, once measured, to set it in the middle; nil before the first layout.
+    @State private var headerHeight: CGFloat?
     @ScaledMetric(relativeTo: .largeTitle) private var wordmarkWidth: CGFloat = 156
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
 
     /// How one beat of the intro gives way to the next.
     private static let beatAnimation: Animation = .easeInOut(duration: 0.6)
+    /// How far below its place a step starts as it rises in.
+    private static let riseDistance: CGFloat = 48
+    /// The page's padding above the header.
+    private static let topPadding: CGFloat = Midad.space6
 
     init(app: AppModel) {
         // SwiftUI keeps the first model; one made on a later draw is dropped, unread.
@@ -39,27 +49,30 @@ struct WelcomeScreen: View {
     /// Whether the intro plays; with Reduce Motion or VoiceOver on it does not.
     private var playsIntro: Bool { !reduceMotion && !voiceOverEnabled }
 
-    /// The beat drawn: the model's while the intro plays, and settled when it does not.
-    private var shownPhase: WelcomeIntroPhase { playsIntro ? model.introPhase : .settled }
+    /// The beat drawn: the model's while the intro plays, and the last when it does not.
+    private var shownPhase: WelcomeIntroPhase { playsIntro ? model.introPhase : .learnFromEveryMistake }
 
     var body: some View {
         let phase = shownPhase
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 header(phase)
-                VStack(alignment: .leading, spacing: Midad.space5) {
-                    ForEach(phase.shownSteps) { step in
-                        WelcomeStepView(step: step, example: model.example)
-                            .transition(stepTransition(arrivingIn: phase))
+                    .onGeometryChange(for: CGFloat.self, of: \.size.height) { headerHeight = $0 }
+                    .offset(y: headerOffset(phase))
+                Spacer(minLength: Midad.space8)
+                VStack(alignment: .leading, spacing: Midad.space8) {
+                    ForEach(WelcomeStep.allCases) { step in
+                        stepView(step, isShown: phase.shownSteps.contains(step))
                     }
                 }
-                .padding(.top, phase.shownSteps.isEmpty ? 0 : Midad.space6)
+                // Two spacers under the steps to the one above: the room left over goes a
+                // third above the steps and two thirds below, so they read from the top.
+                Spacer(minLength: Midad.space4)
+                Spacer(minLength: 0)
             }
             .padding(.horizontal, Midad.space4)
-            .padding(.top, Midad.space6)
-            .padding(.bottom, Midad.space4)
-            .frame(maxWidth: .infinity, minHeight: headerRoom(phase),
-                   alignment: phase.headerPlace == .middle ? .leading : .topLeading)
+            .padding(.top, Self.topPadding)
+            .frame(maxWidth: .infinity, minHeight: viewportHeight, alignment: .topLeading)
             .contentShape(Rectangle())
             .onTapGesture { advance() }
         }
@@ -83,12 +96,15 @@ struct WelcomeScreen: View {
         }
     }
 
-    /// The height the content takes at least: the screen's, so the header can sit in its
-    /// middle, while it is in the middle; nil, its own height, once it is at the top.
-    private func headerRoom(_ phase: WelcomeIntroPhase) -> CGFloat? {
+    /// How far down the header is drawn from its place at the top: to the screen's
+    /// middle while it is all there is, then none.
+    private func headerOffset(_ phase: WelcomeIntroPhase) -> CGFloat {
         switch phase.headerPlace {
-        case .middle: viewportHeight
-        case .top: nil
+        case .middle:
+            guard let viewportHeight, let headerHeight else { return 0 }
+            return max(0, (viewportHeight - headerHeight) / 2 - Self.topPadding)
+        case .top:
+            return 0
         }
     }
 
@@ -103,28 +119,28 @@ struct WelcomeScreen: View {
                 .scaleEffect(wordmarkHasArrived || !playsIntro ? 1 : 0.92, anchor: .leading)
                 .accessibilityLabel(AppWording.name)
                 .accessibilityAddTraits(.isHeader)
-            if phase.showsTagline {
-                Text(AppWording.tagline)
-                    .typeStyle(.screenTitle)
-                    .foregroundStyle(Midad.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .transition(.opacity.combined(with: .offset(y: Midad.space3)))
-            }
+            Text(AppWording.tagline)
+                .typeStyle(.screenTitle)
+                .foregroundStyle(Midad.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .opacity(phase.showsTagline ? 1 : 0)
+                .offset(y: phase.showsTagline ? 0 : Midad.space3)
+                .accessibilityHidden(!phase.showsTagline)
         }
     }
 
-    /// A step rises into place as it arrives and rises out of the way as it goes. The
-    /// two that join the last one when the intro settles fade in where they stand.
-    private func stepTransition(arrivingIn phase: WelcomeIntroPhase) -> AnyTransition {
-        .asymmetric(
-            insertion: (phase == .settled ? AnyTransition.opacity : .opacity.combined(with: .offset(y: Midad.space8)))
-                // Waits for the header, or the step before it, to clear the way.
-                .animation(.easeOut(duration: 0.5).delay(0.3)),
-            removal: .opacity.combined(with: .offset(y: -Midad.space8)))
+    /// A step in its place: unseen and a little below it until its beat, then rising in,
+    /// after the header has cleared the way.
+    private func stepView(_ step: WelcomeStep, isShown: Bool) -> some View {
+        WelcomeStepView(step: step, example: model.example)
+            .opacity(isShown ? 1 : 0)
+            .offset(y: isShown ? 0 : Self.riseDistance)
+            .animation(isShown && playsIntro ? .easeOut(duration: 0.6).delay(0.3) : nil, value: isShown)
+            .accessibilityHidden(!isShown)
     }
 
-    /// Moves the intro on one beat, animated. Does nothing once settled or when the intro
-    /// does not play.
+    /// Moves the intro on one beat, animated. Does nothing on the last beat or when the
+    /// intro does not play.
     private func advance() {
         guard playsIntro else { return }
         withAnimation(Self.beatAnimation) { model.advanceIntro() }
