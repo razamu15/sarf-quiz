@@ -26,19 +26,29 @@ enum PracticeCardAnswers {
     ///     salim, forms I II X                  Sound سَالِم · Forms I, II, X
     ///     every offered group, every form      All five verb types · All forms
     ///     no group, no form                    No verb type ticked · No form ticked
+    ///     covered the common verbs             Common verbs كَتَبَ نَصَرَ ضَرَبَ
+    ///     covered sālim, muḍāʿaf and Form I    Sound سَالِم, with no pill for the one form
     ///
-    /// Used by: the Which verbs card.
-    static func verbs(_ draft: PlanDraft, playableTypes: [VerbType]) -> [PillLabel] {
-        let offered = PracticeVerbTypeSection.offeredGroups(playableTypes: playableTypes)
+    /// Used by: the Which verbs card, the setup pop-up; PracticeCardAnswersTests.
+    static func verbs(_ draft: PlanDraft, playableTypes: [VerbType],
+                      partial: PracticePartialCoverage? = nil) -> [PillLabel] {
+        if let partial, partial.coverage.verbs == .commonVerbs {
+            let words = partial.examples.commonVerbs
+            return [PillLabel(PracticeWording.commonVerbs, arabic: words.isEmpty ? nil : words.joined(separator: " "))]
+        }
+        let offered = PracticeVerbTypeSection.offeredGroups(playableTypes: playableTypes, partial: partial)
+        let playableCount = PracticeVerbTypeSection.offeredGroups(playableTypes: playableTypes).count
         let picked = offered.filter { draft.isPicked($0) }
         let groups: [PillLabel]
         if picked.isEmpty {
             groups = [PillLabel(PracticeWording.noVerbTypeTicked)]
-        } else if picked.count == offered.count, offered.count > 1 {
+        } else if picked.count == playableCount, playableCount > 1 {
             groups = [PillLabel(PracticeWording.allVerbTypes(offered.count))]
         } else {
             groups = picked.map { PillLabel($0.term.english, arabic: $0.term.arabic) }
         }
+        // A form with nothing to choose beside it goes without saying.
+        if let partial, !partial.drawsForms { return groups }
         let offeredForms = Set(VerbForm.offeredForms)
         let forms: PillLabel
         if draft.forms.isDisjoint(with: offeredForms) {
@@ -60,15 +70,19 @@ enum PracticeCardAnswers {
     ///     amr alone       amr
     ///     no tense        No tense ticked
     ///
-    /// Used by: the Which charts card.
-    static func charts(_ draft: PlanDraft) -> [PillLabel] {
+    /// A voice or mood with nothing to choose beside it is left unsaid:
+    ///
+    ///     covered the past and present   māḍī · muḍāriʿ
+    ///
+    /// Used by: thirdCard(_:partial:); PracticeCardAnswersTests.
+    static func charts(_ draft: PlanDraft, partial: PracticePartialCoverage? = nil) -> [PillLabel] {
         let tenses = Tense.allCases.filter { draft.tenses.contains($0) }.map { PillLabel($0.term.english) }
         var answer = tenses.isEmpty ? [PillLabel(PracticeWording.noTenseTicked)] : tenses
-        if draft.voiceApplies {
+        if draft.voiceApplies, partial?.drawsVoices ?? true {
             let voices = Voice.allCases.filter { draft.voices.contains($0) }.map { PillLabel($0.term.english) }
             answer += voices.isEmpty ? [PillLabel(PracticeWording.noVoiceTicked)] : voices
         }
-        if draft.moodApplies {
+        if draft.moodApplies, partial?.drawsMoods ?? true {
             let moods = Mood.allCases.filter { draft.moods.contains($0) }.map { PillLabel($0.term.english) }
             answer += moods.isEmpty ? [PillLabel(PracticeWording.noMoodTicked)] : moods
         }
@@ -78,9 +92,9 @@ enum PracticeCardAnswers {
     /// The third card's answer: the charts for a question kind whose words sit in
     /// charts, the derived noun kinds for derived nouns.
     ///
-    /// Used by: the Practice screen's third card.
-    static func thirdCard(_ draft: PlanDraft) -> [PillLabel] {
-        draft.chartAxesApply ? charts(draft) : derivedNounTypes(draft)
+    /// Used by: the Practice screen's third card, the setup pop-up.
+    static func thirdCard(_ draft: PlanDraft, partial: PracticePartialCoverage? = nil) -> [PillLabel] {
+        draft.chartAxesApply ? charts(draft, partial: partial) : derivedNounTypes(draft)
     }
 
     // CHOICE: the Latin names alone, as the charts card's answer is written.

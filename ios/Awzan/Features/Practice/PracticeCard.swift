@@ -27,6 +27,17 @@ enum PracticeCard: CaseIterable, Hashable {
         tapped == open ? nil : tapped
     }
 
+    /// The list its closed line opens; nil for the kind of question, which leaves nothing out.
+    ///
+    /// Used by: the Practice screen.
+    var notCoveredYetTopic: NotCoveredYetTopic? {
+        switch self {
+        case .quizType: return nil
+        case .verbs:    return .verbs
+        case .charts:   return .tables
+        }
+    }
+
     // CHOICE: the closed cards drop their line while one card is open, as the design
     // draws it, so the open card's controls get the room.
     /// Whether the closed cards show their line: only while every card is closed.

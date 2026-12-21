@@ -26,6 +26,8 @@ final class PracticeModel {
     /// The last recount started, or nil before the first change. It is kept after
     /// it ends. A newer change cancels it; tests await it.
     private(set) var runningRecount: Task<Void, Never>?
+    /// The coverage the draft last followed; nil until the student has been asked.
+    @ObservationIgnored private var followedCoverage: Coverage?
     /// A function and not a list, because a setting can change it while the app is open.
     let playableTypes: @MainActor () -> [VerbType]
     /// What the student chose for asking the doer, read each time a count is made,
@@ -70,6 +72,9 @@ final class PracticeModel {
         self.doerQuestionChoice = doerQuestionChoice
         self.coverage = coverage
         self.recount = recount
+        let coverageAtLaunch = coverage()
+        self.draft.follow(coverageAtLaunch, after: nil, playableTypes: playableTypes())
+        followedCoverage = coverageAtLaunch
         switch firstCount {
         case .atOnce:
             counted = counter.count(draftPlan(), doerQuestionChoice: doerQuestionChoice())
@@ -151,6 +156,31 @@ final class PracticeModel {
         recountDraft()
     }
 
+    // MARK: The coverage
+
+    /// Brings the draft up to date with what the student has covered, and recounts if the
+    /// count shown is out of date: a table just added is ticked, one taken away is dropped.
+    ///
+    ///     Add the command   →   amr is ticked, and Start asks it
+    ///
+    /// Used by: the Practice screen, each time it appears and when the coverage changes under it.
+    func followCoverage() {
+        let coverageNow = coverage()
+        var following = draft
+        following.follow(coverageNow, after: followedCoverage, playableTypes: playableTypes())
+        followedCoverage = coverageNow
+        if following != draft { draft = following }
+        recountIfOutOfDate()
+    }
+
+    /// What the cards need to know of a student who has not covered everything; nil for one
+    /// who has, or who was never asked, and then every card is whole.
+    ///
+    /// Used by: the Practice screen, AppModel.startPracticeGuide().
+    func partialCoverage(examples: CoverageExamples) -> PracticePartialCoverage? {
+        PracticePartialCoverage(coverage(), playableTypes: playableTypes(), examples: examples)
+    }
+
     // MARK: The recount
 
     /// The plan the draft makes now, narrowed to what is playable and what is covered.
@@ -195,7 +225,7 @@ final class PracticeModel {
     ///     Auto changed to Pronoun, the count still the same style
     ///                                                this recounts: a count is of the choice it was made for
     ///
-    /// Used by: the Practice screen, each time it appears.
+    /// Used by: followCoverage(); the Practice model tests.
     func recountIfOutOfDate() {
         if let counted, isCurrent(counted) { return }
         recountDraft()

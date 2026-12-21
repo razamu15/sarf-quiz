@@ -37,14 +37,27 @@ enum PracticeWording {
     // "Tick … to include" three times.
     /// The line under a closed card's title: what to do on the card.
     ///
-    /// Used by: the Practice screen.
-    static func line(of card: PracticeCard, for draft: PlanDraft) -> String {
+    /// For a student who has not covered everything, it names only the rows the card draws:
+    ///
+    ///     covered past, present, manṣūb and majzūm   Choose which tenses and iʿrāb to include.
+    ///
+    /// Used by: the Practice screen, for a card that opens.
+    static func line(of card: PracticeCard, for draft: PlanDraft, partial: PracticePartialCoverage? = nil) -> String {
         switch card {
-        case .quizType: return "Pick how each word is asked."
-        case .verbs:    return "Tick one or more verb types and forms."
+        case .quizType:
+            return "Pick how each word is asked."
+        case .verbs:
+            if let partial, !partial.drawsForms { return "Tick one or more verb types." }
+            if let partial, !partial.drawsVerbTypes { return "Tick one or more forms." }
+            return "Tick one or more verb types and forms."
         case .charts:
-            return draft.chartAxesApply ? "Choose which tenses, voices and iʿrāb to include."
-                                        : "Choose which derived nouns to include."
+            guard draft.chartAxesApply else { return "Choose which derived nouns to include." }
+            guard let partial else { return "Choose which tenses, voices and iʿrāb to include." }
+            let rows = [partial.drawsTenses ? "tenses" : nil, partial.drawsVoices ? "voices" : nil,
+                        partial.drawsMoods ? "iʿrāb" : nil].compactMap { $0 }
+            let named = rows.count < 2 ? rows.joined()
+                                       : rows.dropLast().joined(separator: ", ") + " and " + rows[rows.count - 1]
+            return "Choose which \(named) to include."
         }
     }
 
@@ -65,6 +78,8 @@ enum PracticeWording {
     static let noMoodTicked = "No iʿrāb ticked"
     static let noDerivedNounTicked = "No derived noun ticked"
     static let allForms = "All forms"
+    /// Before three of them, for a student who has covered the common verbs alone.
+    static let commonVerbs = "Common verbs"
 
     // CHOICE: the number spelled out, as the design writes it, since every word
     // around it is English.
@@ -132,8 +147,16 @@ enum PracticeWording {
 
     /// In the Iʿrāb row's sentence's place, while its chips are off: no muḍāriʿ ticked.
     static let tickMudariForMood = "Tick muḍāriʿ to choose iʿrāb."
-    /// In the Voice row's sentence's place, while its chips are off: the amr alone, or no tense.
     static let tickMadiOrMudariForVoice = "Tick māḍī or muḍāriʿ to choose a voice."
+    /// In the Voice row's sentence's place, while its chips are off: the amr alone, or no
+    /// tense. It names only the tenses the student has covered.
+    ///
+    /// Used by: PracticeChartScopeSection.voiceAxis(_:partial:toggle:).
+    static func tickATenseForVoice(partial: PracticePartialCoverage?) -> String {
+        if let partial, !partial.choices.tenses.contains(.mudari) { return "Tick māḍī to choose a voice." }
+        if let partial, !partial.choices.tenses.contains(.madi) { return "Tick muḍāriʿ to choose a voice." }
+        return tickMadiOrMudariForVoice
+    }
 
     // MARK: The derived nouns card
 

@@ -16,6 +16,8 @@ import SwiftUI
 /// Used by: PracticeScreen, in the What kind of question card; the previews below.
 struct PracticeQuizTypeSection: View {
     let model: PracticeModel
+    /// What the student has covered; nil when nothing is left out.
+    var partial: PracticePartialCoverage? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -23,7 +25,7 @@ struct PracticeQuizTypeSection: View {
         // The whole screen follows the choice in one motion: these rows, the card's
         // height, the cards under it.
         let motion = PracticeQuizTypeRow.motion(reduceMotion: reduceMotion)
-        let rows = Self.rows(model.draft) { quizType in
+        let rows = Self.rows(model.draft, partial: partial) { quizType in
             withAnimation(motion) { model.choose(quizType) }
         }
         VStack(alignment: .leading, spacing: 0) {
@@ -44,6 +46,19 @@ struct PracticeQuizTypeSection: View {
         .padding(.bottom, -Midad.space3)
     }
 
+    /// Every kind of quiz, or those the coverage has words for: Derived nouns once they are
+    /// covered, and the others once a chart table is.
+    ///
+    ///     covered the past   every kind but Derived nouns
+    ///
+    /// Used by: rows(_:partial:choose:).
+    nonisolated static func offeredQuizTypes(partial: PracticePartialCoverage?) -> [QuizType] {
+        guard let partial else { return QuizType.allCases }
+        return QuizType.allCases.filter { quizType in
+            quizType.wordsSitInCharts ? !partial.choices.tenses.isEmpty : partial.choices.offersDerivedNouns
+        }
+    }
+
     // CHOICE: takes the draft and the intent, not the model, so a test reads the
     // mapping with no model and no recount.
     /// The rows, in the order the quiz types are listed: each the glossary's name,
@@ -51,8 +66,9 @@ struct PracticeQuizTypeSection: View {
     /// when tapped.
     ///
     /// Used by: the body; PracticeQuizTypeSectionTests.
-    static func rows(_ draft: PlanDraft, choose: @escaping @MainActor (QuizType) -> Void) -> [PracticeQuizTypeRow] {
-        QuizType.allCases.map { quizType in
+    static func rows(_ draft: PlanDraft, partial: PracticePartialCoverage? = nil,
+                     choose: @escaping @MainActor (QuizType) -> Void) -> [PracticeQuizTypeRow] {
+        offeredQuizTypes(partial: partial).map { quizType in
             PracticeQuizTypeRow(
                 name: quizType.term.english,
                 arabic: quizType.term.arabic,

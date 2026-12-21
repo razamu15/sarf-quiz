@@ -26,6 +26,8 @@ struct PracticeSetupAsksSheet: View {
     let draft: PlanDraft
     /// The verb types a student can drill, which the verb card offers.
     let playableTypes: [VerbType]
+    /// What the student has covered; nil when nothing is left out.
+    var partial: PracticePartialCoverage? = nil
     /// The word on the doer's row, from the setting.
     let doerRowName: DoerRowName
     /// Takes the sheet down: the screen's.
@@ -46,7 +48,8 @@ struct PracticeSetupAsksSheet: View {
                     Button(PracticeSetupAsksWording.done, action: close)
                         .buttonStyle(.midadQuiet)
                 }
-                Self.block(counted, draft: draft, playableTypes: playableTypes, doerRowName: doerRowName)
+                Self.block(counted, draft: draft, playableTypes: playableTypes, partial: partial,
+                           doerRowName: doerRowName)
             }
             .padding(.horizontal, Midad.space5)
             .padding(.top, Midad.space5)
@@ -68,11 +71,11 @@ struct PracticeSetupAsksSheet: View {
     ///
     /// Used by: the body; PracticeSetupAsksSheetTests.
     static func block(_ counted: CountedSetup, draft: PlanDraft, playableTypes: [VerbType],
-                      doerRowName: DoerRowName) -> SetupAsksBlock {
+                      partial: PracticePartialCoverage? = nil, doerRowName: DoerRowName) -> SetupAsksBlock {
         SetupAsksBlock(
             askedLabel: PracticeSetupAsksWording.askedLabel, notAskedLabel: PracticeSetupAsksWording.notAskedLabel,
-            rows: rows(counted, doerRowName: doerRowName)
-                ?? cannotStartRows(draft: draft, playableTypes: playableTypes))
+            rows: rows(counted, partial: partial, doerRowName: doerRowName)
+                ?? cannotStartRows(draft: draft, playableTypes: playableTypes, partial: partial))
     }
 
     /// Why the setup can't start, naming its first empty row, then what each card has
@@ -81,13 +84,14 @@ struct PracticeSetupAsksSheet: View {
     ///     no tense   You can't start …: no tense is selected. …   Question · Verbs · Charts: No tense ticked
     ///
     /// Used by: block(_:draft:playableTypes:doerRowName:); PracticeSetupAsksSheetTests.
-    static func cannotStartRows(draft: PlanDraft, playableTypes: [VerbType]) -> SetupAsksBlock.Rows {
+    static func cannotStartRows(draft: PlanDraft, playableTypes: [VerbType],
+                                partial: PracticePartialCoverage? = nil) -> SetupAsksBlock.Rows {
         let why = PracticeSetupAsksWording.cannotStart(PracticeEmptyRow.first(in: draft, playableTypes: playableTypes),
                                                        draft: draft)
         let answers: [(PracticeCard, [PillLabel])] = [
             (.quizType, PracticeCardAnswers.quizType(draft)),
-            (.verbs, PracticeCardAnswers.verbs(draft, playableTypes: playableTypes)),
-            (.charts, PracticeCardAnswers.thirdCard(draft)),
+            (.verbs, PracticeCardAnswers.verbs(draft, playableTypes: playableTypes, partial: partial)),
+            (.charts, PracticeCardAnswers.thirdCard(draft, partial: partial)),
         ]
         return .cannotStart(why: why, picks: answers.map { card, pills in
             SetupAsksBlock.PicksRow(label: PracticeSetupAsksWording.picksLabel(of: card, for: draft), pills: pills)
@@ -103,12 +107,25 @@ struct PracticeSetupAsksSheet: View {
     ///     first open   asked Form, Tense, Pronoun
     ///                  not asked Iʿrāb · muḍāriʿ always marfūʿ, Voice · always maʿrūf
     ///
-    /// Used by: block(_:doerRowName:); PracticeSetupAsksSheetTests.
-    static func rows(_ counted: CountedSetup, doerRowName: DoerRowName) -> SetupAsksBlock.Rows? {
+    /// A kind the student has covered no value of is left out: Iʿrāb, with the past alone.
+    ///
+    /// Used by: block(_:draft:playableTypes:partial:doerRowName:); PracticeSetupAsksSheetTests.
+    static func rows(_ counted: CountedSetup, partial: PracticePartialCoverage? = nil,
+                     doerRowName: DoerRowName) -> SetupAsksBlock.Rows? {
         guard !counted.isEmpty else { return nil }
+        let notAsked = counted.notAskedKinds.filter { kind in
+            guard let partial else { return true }
+            switch kind.retiredRule.judgementCategory {
+            case .mood:  return !partial.choices.moods.isEmpty
+            case .voice: return !partial.choices.voices.isEmpty
+            case .form, .tense, .doer, .gender, .person, .number, .derivedPick, .derivedKind, .derivedForm,
+                 .produce, .fromMeaning:
+                return true
+            }
+        }
         return .asking(
             asked: counted.relevance.liveCategories.map { $0.label(doerRowName: doerRowName) },
-            notAsked: counted.notAskedKinds.map { chip($0, doerRowName: doerRowName) })
+            notAsked: notAsked.map { chip($0, doerRowName: doerRowName) })
     }
 
     /// A kind not asked: its label, and what it always is or its rule's reason.
