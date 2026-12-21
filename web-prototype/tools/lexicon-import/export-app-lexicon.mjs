@@ -12,6 +12,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { citation, derivedNoun, fullTable, hasEngine } from '../../js/conjugation/conjugation-service.js';
+import { checkCommonMark } from '../../js/lexicon/lexicon-service.js';
 import { CHART_SHAPES, DERIVED_NOUN_TYPE_IDS, FORM_IDS } from '../../js/vocabulary.js';
 import { isCompleteForm } from './complete-form.mjs';
 import { LEXICON_FILE_IDS } from './lexicon-files.mjs';
@@ -21,7 +22,7 @@ import {
 } from './paths.mjs';
 
 /** The form fields the app reads, in the order they are written. `note` and `reverso` are authoring aids. */
-const APP_FORM_FIELDS = ['bab', 'trans', 'masdar', 'faaDrops', 'meanings', 'en'];
+const APP_FORM_FIELDS = ['bab', 'trans', 'masdar', 'faaDrops', 'meanings', 'en', 'common'];
 
 /** Verb types whose engine has no hamza seating. Sound-with-hamza and wāw/yāʾ-first roots are seated. */
 const TYPES_THAT_DO_NOT_SEAT_HAMZA = ['mudaaf', 'ajwaf_waw', 'ajwaf_ya', 'naqis_waw', 'naqis_ya'];
@@ -77,6 +78,7 @@ for (const file of LEXICON_FILE_IDS) {
     const formLines = [];
     for (const formId of FORM_IDS.filter((id) => root.forms[id])) {
       const form = root.forms[formId];
+      checkCommonMark(rootKey, formId, form.common);
       const reason = heldBackReason(root, formId, form);
       if (reason !== null) {
         (heldBack[reason] ??= []).push(`${rootKey} ${formId}`);

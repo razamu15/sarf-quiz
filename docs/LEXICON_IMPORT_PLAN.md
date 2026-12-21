@@ -116,8 +116,8 @@ senses under the wrong form). The notes are in `fills/batches/reports/`, which i
 
 ## What landed (2026-12-07)
 
-`node tools/lexicon-import/export-app-lexicon.mjs` writes `lexicon.json`: **2,719 roots, 7,102 forms**, none
-verified yet. `--check` fails when the committed file is stale.
+`node tools/lexicon-import/export-app-lexicon.mjs` writes `lexicon.json`: **2,719 roots, 7,102 forms** (7,103 since
+لعب I was added by hand on 2026-12-21), none verified yet. `--check` fails when the committed file is stale.
 
 | Held back | Forms | Why |
 |---|---|---|
@@ -208,6 +208,15 @@ Engine gaps the new roots reach (each a FUTURE FIX, none is a data fault):
 The imported files stay split by verb type. A re-import never overwrites a fact you verified. To correct an
 imported value by hand, change it in `imported/<type>.json` and mark its row `verified` (or set its source to
 `hand`); otherwise the next merge puts the site's value back.
+
+Two things a person writes in `imported/<type>.json` always survive a merge:
+
+- **A form the site's entry could not give** (لعب I: Hans Wehr's text opens with "and", so the parse skips it). Add the
+  form, and one row per fact with source `hand`. The merge keeps the form and its rows as written, and stops if the
+  row is there and the form is not.
+- **A `common` mark**, `"common":true` on a form, for the short set a beginner's quizzes draw from. It has no
+  verification row. The merge also brings over a mark from the hand-written roots, so to unmark a verb take it out of
+  both files. `common: false` is rejected.
 
 ```
 site file ──fetch──▶ source/ ──parse──▶ parsed roots ──┐
