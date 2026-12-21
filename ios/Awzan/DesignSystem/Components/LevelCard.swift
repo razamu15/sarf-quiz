@@ -9,15 +9,17 @@ import SwiftUI
 ///
 ///     LevelCard("Beginner", arabic: "كَتَبَ", sentence: "I’m new to ṣarf…", isPicked: true) { … }
 ///
-/// Used by: the gallery's CoverageComponentsBench; LevelCardTests.
+/// Used by: the level question (StartingPointLevelQuestion); the gallery's
+/// CoverageComponentsBench; LevelCardTests.
 public struct LevelCard: View {
     private let name: String
-    private let arabic: String
+    private let arabic: String?
     private let sentence: String
     private let isPicked: Bool
     private let pick: () -> Void
 
-    public init(_ name: String, arabic: String, sentence: String, isPicked: Bool, pick: @escaping () -> Void) {
+    /// - Parameter arabic: the word that shows it; nil draws none.
+    public init(_ name: String, arabic: String?, sentence: String, isPicked: Bool, pick: @escaping () -> Void) {
         self.name = name
         self.arabic = arabic
         self.sentence = sentence
@@ -62,11 +64,13 @@ public struct LevelCard: View {
             .multilineTextAlignment(.leading)
     }
 
-    private var arabicText: some View {
-        Text(arabic.bidiIsolated)
-            .typeStyle(.arabicTitle)
-            .foregroundStyle(isPicked ? Midad.ink : Midad.inkMuted)
-            .fixedSize()
+    @ViewBuilder private var arabicText: some View {
+        if let arabic {
+            Text(arabic.bidiIsolated)
+                .typeStyle(.arabicTitle)
+                .foregroundStyle(isPicked ? Midad.ink : Midad.inkMuted)
+                .fixedSize()
+        }
     }
 }
 

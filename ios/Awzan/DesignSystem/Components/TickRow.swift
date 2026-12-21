@@ -11,7 +11,8 @@ import SwiftUI
 ///
 /// It has no side padding of its own: the TickSection that holds it has.
 ///
-/// Used by: the gallery's CoverageComponentsBench; TickRowTests.
+/// Used by: the coverage list's charts, kinds of verb and forms; the gallery's
+/// CoverageComponentsBench; TickRowTests.
 public struct TickRow: View {
     private enum Content {
         case ticking(detail: String?, trailing: TickRowTrailing?, isTicked: Bool, toggle: () -> Void)

@@ -11,7 +11,8 @@ import SwiftUI
 ///               words: ["كَتَبَ", "كَتَبَا", "كَتَبُوا"],
 ///               accessory: .tick(isTicked: true) { … })
 ///
-/// Used by: the gallery's CoverageComponentsBench; TopicCardTests.
+/// Used by: the beginner's coverage list (StartingPointFirstTables); the gallery's
+/// CoverageComponentsBench; TopicCardTests.
 public struct TopicCard: View {
     private let name: String
     private let termLatin: String?
