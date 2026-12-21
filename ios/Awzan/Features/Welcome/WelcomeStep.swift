@@ -3,7 +3,7 @@
 /// One of the three steps of a question the welcome screen walks through, in order.
 ///
 ///     readAVerb               ① Read an Arabic verb
-///     breakItDown             ② Break it down · Pick its tense, iʿrāb and pronoun.
+///     breakItDown             ② Break it down · Pick its tense, gender, person and number.
 ///     learnFromEveryMistake   ③ Learn from every mistake · Compare side by side to see what’s wrong.
 ///
 /// Used by: WelcomeIntroPhase (which steps a beat shows), WelcomeStepView (draws one);
