@@ -29,7 +29,7 @@ struct PracticeShortCard<Content: View>: View {
                 .padding(.top, Midad.space3)
             if let notCoveredYet {
                 notCoveredYet
-                    .padding(.top, Midad.space4)
+                    .padding(.top, Midad.space3)
             }
         }
         .padding([.horizontal, .top], Midad.space5)
