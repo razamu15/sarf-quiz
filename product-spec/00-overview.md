@@ -6,14 +6,16 @@
 Arabic words*. It shows a fully vowelled word and trains you to extract everything it encodes — tense, voice,
 who the doer is, iʿrāb — through short drills, and lets you look up the complete conjugation of any verb
 offline. It is an iPhone app for **students of ṣarf** (madrasa and university Arabic students, serious
-self-learners) who already read vowelled script and want the *patterns* to become automatic. A session is about
+self-learners) who already read vowelled script and want the *patterns* to become automatic. That runs from a student
+learning their first verb table to one who knows them all: the app asks what a student has covered and asks only that.
+Nothing is locked and there are no levels to pass (D-141). A session is about
 five minutes. **It is free and unlimited; nothing nags mid-quiz.** 🔒 D-01
 
 ## What a user does — four verbs
 
 | Verb | Where | Meaning |
 |---|---|---|
-| **Drill** | Home | One tap into a ready-made session (**five words, five parse cards** — D-80): pick Sound, Weak or Mazīd on the Quick practice card, then Start (D-83). |
+| **Drill** | Home | One tap into a ready-made session (**five words, five parse cards** — D-80): for a student part way through, a mix of what they have covered; for one who has covered everything, pick Sound, Weak or Mazīd on the Quick practice card, then Start (D-83). |
 | **Configure** | Practice | Describe a pool of words — quiz type, verb types, forms, charts — see what that setup will ask, choose a length, go. |
 | **Look up** | Tables | Find any verb and read its full conjugation, all forms, offline. |
 | **Review** | Results (after a quiz) | The two or three words you missed, what you said, why it was wrong — then straight back in. |
@@ -31,6 +33,7 @@ Plus **More** (settings, delete history). The quiz itself is not a place you nav
 | Results with a score ring, breakdown, and misses that open their Explain card | iPad |
 | Recognition tips on wrong answers | |
 | A welcome screen once, and callouts on the first question of two quiz types (D-84) | |
+| **Three starting points and a list of what the student has covered**, which Home and Practice follow (D-141 to D-152) | |
 | **Stats and History** — common mistakes, weak spots, every past quiz; on for everyone (D-91) | |
 | **Full history stored** for every user, from the first answer | |
 | **Five verb types**: sālim, muḍāʿaf, mithāl, ajwaf, nāqiṣ — 136 roots | |
@@ -68,7 +71,7 @@ v1 has no analytics, no accounts and a privacy label of *"Data not collected"*, 
                                            │ Same setup again ──▶ a new QUIZ, fresh draw
 ```
 
-**Flow 1 — first run.** Welcome screen (once) → *Start* → Home → a drill → Quiz (5 words) with callouts on the first
+**Flow 1 — first run.** Welcome screen (once) → *Start* → *Where are you in ṣarf?* → *What have you covered?*, already filled in → *Start* → Home → a drill → Quiz (5 words) with callouts on the first
 question → Results → Done → Home, where *See my weak spots* appears once there is history and the Stats page is offered (D-83, D-84).
 
 **Flow 2 — the answer loop.** Read the card → answer (one tap / tick-and-Check / type-and-Check) → the sheet rises with
@@ -82,7 +85,9 @@ pinned bar say what that asks and how many → choose a length → Start.
 
 **Flow 5 — review a weakness.** Home → *See my weak spots* → Stats, over Home. *(Shown once an answer is saved, D-91. Starting a drill from the weakest kind is deferred, Q-04.)*
 
-**Flow 6 — quit.** ✕ in the quiz → confirm (only if you have answered something) → the session **ends and is kept** →
+**Flow 6 — a new topic is taught.** Practice's closed line, or *Add* on Home → the *Not covered yet* sheet → *Add* → the topic joins the quizzes at once. The whole list is one more tap, or More → *What you’ve covered*.
+
+**Flow 7 — quit.** ✕ in the quiz → confirm (only if you have answered something) → the session **ends and is kept** →
 back to where you started.
 
 ---
@@ -108,6 +113,8 @@ back to where you started.
 | Quiz — question, graded, peek | full-screen cover | 02–08, 16 | ✅ |
 | Results | inside the quiz cover | 14 | ✅ |
 | **Welcome** | full screen over the tabs, once | — | ❌ no design (D-84) |
+| [**Starting point**](screens/08-starting-point.md) (level question · list) | full screen over the tabs; the list reopens from Home, More and the sheet | — | ❌ not in the design system; the page approved 2026-12-21 |
+| [**Not covered yet**](screens/09-not-covered-yet.md) | bottom sheet over Home or Practice | — | ❌ not in the design system; the page approved 2026-12-21 |
 
 All screens exist in **Paper** (light, default) and **Night**; night screenshots are 15, 16, 17, 18.
 
@@ -129,6 +136,8 @@ draw from  the plan     session    asked        IS the history row
 | **Run** | One live session: which question you are on, what you answered. | Start | Quiz, Results |
 | **Question** | Four parts: what kind, what word, what the card shows, how you answer + what counts as correct. For `identify` it is **one question with five axes** (D-72), not five questions. | the pool | Quiz, Results, history |
 | **Answer** | The question **embedded whole**, what you gave, what was expected, correct or not. A parse answer also carries **`parts[]`, one per axis** (D-77). Written to history the instant it is given, **as one row per axis** (D-78). | grading | Results, Home stats, later screens |
+
+Beside these sits one fact about the student, **what they have covered**: tables, verbs and forms. Home and Practice narrow a plan to it. It is absent for a student who was never asked, which is not the same as having covered everything ([`08-starting-point.md`](screens/08-starting-point.md)).
 
 Depth: `docs/ARCHITECTURE.md` §2–3. **No screen decides whether an answer is right** — grading has one owner.
 
@@ -201,7 +210,7 @@ The design system covers five screens. These need a design pass; each has a defa
 | Missing | Default | |
 |---|---|---|
 | **More / Settings** screen | Inset-grouped list per `06-more.md` | Q-09 |
-| First-run experience | **Built:** a welcome screen once and callouts on the first question (D-84); see `07-welcome.md` | D-84 |
+| First-run experience | **Built:** a welcome screen once and callouts on the first question (D-84), see `07-welcome.md`; then the level question and the list, see `08-starting-point.md` | D-84 D-141 |
 | Arabic-keyboard-missing sheet (gates *Write the word*) | Sheet + "Open Settings"; specified in `02-quiz.md` | Q-10 |
 | Quit confirmation | System alert, only if ≥1 answer | Q-10 |
 | Empty / error states (no search match, unbuildable drill) | One line, as the design does elsewhere | Q-10 |
