@@ -43,6 +43,8 @@ extension JudgementCategoryInForm {
     // words may be of another form. Asking only the spot would need the plan to
     // carry the category, and the card builder to intersect it with the live rows:
     // able to narrow them, never to bring back a row the pool retired.
+    // FUTURE FIX, weak spots and coverage: the plan takes every tense, voice and mood, so
+    // Drill these now can ask a student a table they have not covered.
     /// The plan for this weak spot's drill: ten questions of its category's quiz
     /// type, from its form, every tense, voice and mood, in the playable types. A
     /// category that asks which form a word is draws from the forms played too.
