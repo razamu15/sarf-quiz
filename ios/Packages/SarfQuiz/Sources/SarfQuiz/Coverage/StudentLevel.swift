@@ -6,7 +6,7 @@
 /// The raw values are stored: never rename one.
 ///
 /// Used by: Coverage.startingPoint(for:), the level question, the app's CoverageStore (saves
-/// the one picked); StudentLevelTests.
+/// the one picked); CoverageTests.
 public enum StudentLevel: String, CaseIterable, Codable, Sendable {
     case beginner, intermediate, advanced
 }

@@ -15,7 +15,7 @@ import SarfCore
 /// The raw values are stored: never rename one.
 ///
 /// Used by: Coverage.tables, CoverageExamples (three words of each), the coverage lists,
-/// Home's card, the sheet of what is not covered yet; CoveredTableTests.
+/// Home's card, the sheet of what is not covered yet; CoverageTests.
 public enum CoveredTable: String, CaseIterable, Codable, Sendable {
     case past, present, mansubAndMajzum, command, passivePast, passivePresent, derivedNouns
 
@@ -25,7 +25,8 @@ public enum CoveredTable: String, CaseIterable, Codable, Sendable {
     ///     past          māḍī · maʿrūf
     ///     command       amr, which has no voice to choose
     ///
-    /// Used by: Coverage.choices; CoveredTableTests.
+    /// Used by: Coverage.choices, PlanDraft.follow(_:after:playableTypes:), Home's and Practice's
+    /// cards, to tell the tables that are charts; CoverageChoicesTests.
     public var chartChoices: CoveredTableChartChoices? {
         switch self {
         case .past:            return CoveredTableChartChoices(tense: .madi, voice: .malum, moods: [])

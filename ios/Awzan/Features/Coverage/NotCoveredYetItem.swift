@@ -10,7 +10,7 @@ import SarfQuiz
 ///     verbTypeGroup(.ajwaf)    Hollow
 ///     form(.ii)                Form II
 ///
-/// Used by: NotCoveredYetModel, NotCoveredYetWording, NotCoveredYetCard; NotCoveredYetItemTests.
+/// Used by: NotCoveredYetModel, NotCoveredYetWording, NotCoveredYetCard; NotCoveredYetModelTests.
 enum NotCoveredYetItem: Hashable, Identifiable, Sendable {
     case table(CoveredTable)
     /// The step from the common verbs to every sound verb.

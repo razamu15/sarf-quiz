@@ -6,7 +6,7 @@ import SwiftUI
 /// line; and the same page in Night. The component's previews draw these samples too.
 ///
 /// Used by: DesignSystemGallery, as the benches below; TopicsStartCard's previews;
-/// TopicsStartCardBenchTests.
+/// DesignSystemGalleryTests.
 @MainActor
 enum TopicsStartCardBench {
     static let benches: [GalleryBench] = [
