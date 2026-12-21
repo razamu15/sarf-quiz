@@ -29,7 +29,21 @@ struct NotCoveredYetModel {
     /// The ones behind the row that unfolds.
     var rest: [NotCoveredYetItem] { Array(items.dropFirst()) }
 
+    /// How long after an Add another is not taken. The next card moves up under the finger,
+    /// so a quick second tap would add a topic the student never read.
+    static let pauseBetweenAdds: Duration = .milliseconds(600)
+
+    /// Whether an Add tapped now is taken; `last` is when one last was, nil when none has been.
+    ///
+    /// Used by: NotCoveredYetSheet, before add(_:); NotCoveredYetModelTests.
+    static func takesAdd(at now: ContinuousClock.Instant, after last: ContinuousClock.Instant?) -> Bool {
+        guard let last else { return true }
+        return last.duration(to: now) >= pauseBetweenAdds
+    }
+
     /// Covers an item and saves it.
+    ///
+    /// Used by: NotCoveredYetSheet, on each card's Add.
     func add(_ item: NotCoveredYetItem) {
         store.update { item.add(to: &$0) }
     }

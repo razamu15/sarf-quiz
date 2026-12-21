@@ -74,10 +74,7 @@ struct HomeScreen: View {
             .sheet(item: $notCoveredYetTopic) { topic in
                 NotCoveredYetSheet(topic: topic, coverage: app.coverage, examples: app.coverageExamples,
                                    playableTypes: app.playableTypes,
-                                   seeWholeList: {
-                                       notCoveredYetTopic = nil
-                                       app.openCoverageList()
-                                   },
+                                   seeWholeList: app.openCoverageList,
                                    close: { notCoveredYetTopic = nil })
             }
         }

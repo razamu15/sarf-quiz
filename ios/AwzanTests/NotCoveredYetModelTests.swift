@@ -62,6 +62,14 @@ struct NotCoveredYetModelTests {
         #expect(model.rest.isEmpty)
     }
 
+    /// A second tap straight after an Add lands on the next card, and is not taken.
+    @Test func twoQuickTapsAddOne() {
+        let first = ContinuousClock.now
+        #expect(NotCoveredYetModel.takesAdd(at: first, after: nil))
+        #expect(!NotCoveredYetModel.takesAdd(at: first + .milliseconds(300), after: first))
+        #expect(NotCoveredYetModel.takesAdd(at: first + NotCoveredYetModel.pauseBetweenAdds, after: first))
+    }
+
     @Test func theLastTableHasNoneAfterIt() {
         let coverage = Coverage(tables: Set(CoveredTable.allCases).subtracting([.derivedNouns]),
                                 verbs: .commonVerbs, forms: [.i])
