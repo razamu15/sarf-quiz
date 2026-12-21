@@ -6,20 +6,21 @@ import SwiftUI
 ///
 ///     ChartScope(tense: …, mood: …, voice: …)
 ///
-/// All three rows are always drawn. Iʿrāb and Voice, when they cannot apply, stay
-/// where they are with their chips disabled and their reason in the sentence's place.
+/// Iʿrāb and Voice, when they cannot apply, stay where they are with their chips disabled
+/// and their reason in the sentence's place. An axis that leaves nothing to choose is nil,
+/// and is not drawn.
 ///
 /// Used by: PracticeChartScopeSection, in Practice's charts card; the gallery's
 /// PracticeHomeBench; and ChartScopeTests.
 public struct ChartScope: View {
-    private let tense: ChartScopeAxis
-    private let mood: ChartScopeAxis
-    private let voice: ChartScopeAxis
+    private let tense: ChartScopeAxis?
+    private let mood: ChartScopeAxis?
+    private let voice: ChartScopeAxis?
 
     /// - Parameters:
     ///   - mood: the Iʿrāb axis, drawn under Tense.
     ///     CHOICE: named after the plan's `moods`; `Iʿrāb` is its label's text.
-    public init(tense: ChartScopeAxis, mood: ChartScopeAxis, voice: ChartScopeAxis) {
+    public init(tense: ChartScopeAxis?, mood: ChartScopeAxis?, voice: ChartScopeAxis?) {
         self.tense = tense
         self.mood = mood
         self.voice = voice
@@ -29,9 +30,9 @@ public struct ChartScope: View {
     // in the same stack as the verbs card's groups, so every open card reads alike.
     public var body: some View {
         ChipGroupStack {
-            group(tense)
-            group(mood)
-            group(voice)
+            if let tense { group(tense) }
+            if let mood { group(mood) }
+            if let voice { group(voice) }
         }
     }
 

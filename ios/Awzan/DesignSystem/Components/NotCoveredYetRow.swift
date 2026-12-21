@@ -11,7 +11,8 @@ import SwiftUI
 ///
 /// It has no side padding of its own: the card that holds it has.
 ///
-/// Used by: the gallery's CoverageComponentsBench; NotCoveredYetRowTests.
+/// Used by: DisclosureCard and Practice's PracticeShortCard, at their foot; the gallery's
+/// CoverageComponentsBench; NotCoveredYetRowTests.
 public struct NotCoveredYetRow: View {
     private let title: String
     private let detail: String

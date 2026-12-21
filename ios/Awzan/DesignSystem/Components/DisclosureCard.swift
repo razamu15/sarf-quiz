@@ -15,6 +15,9 @@ import SwiftUI
 ///                    answer: [PillLabel("Sound", arabic: "سَالِم"), PillLabel("Forms I, II, X")],
 ///                    isExpanded: false, disclosure: words, toggle: { … }) { … }
 ///
+/// A card that leaves something out ends with a line naming it, open or closed. The line
+/// is a button of its own, outside the card's.
+///
 /// Used by: the Practice screen's three cards; the gallery's PracticeHomeBench; and
 /// DisclosureCardTests.
 public struct DisclosureCard<Content: View>: View {
@@ -23,6 +26,7 @@ public struct DisclosureCard<Content: View>: View {
     private let answer: [PillLabel]
     private let isExpanded: Bool
     private let disclosure: DisclosureWords
+    private let notCoveredYet: NotCoveredYetRow?
     private let toggle: () -> Void
     private let content: Content
 
@@ -34,6 +38,7 @@ public struct DisclosureCard<Content: View>: View {
     ///     nothing is chosen, so the row is never empty.
     ///   - isExpanded: whether the controls show; the screen owns it.
     ///   - disclosure: what a screen reader says for open and closed.
+    ///   - notCoveredYet: the line at the card's foot; nil draws none.
     ///   - toggle: what a tap on the closed card, or on the open card's title, does.
     public init(
         _ title: String,
@@ -41,6 +46,7 @@ public struct DisclosureCard<Content: View>: View {
         answer: [PillLabel],
         isExpanded: Bool,
         disclosure: DisclosureWords,
+        notCoveredYet: NotCoveredYetRow? = nil,
         toggle: @escaping () -> Void,
         @ViewBuilder content: () -> Content
     ) {
@@ -49,6 +55,7 @@ public struct DisclosureCard<Content: View>: View {
         self.answer = answer
         self.isExpanded = isExpanded
         self.disclosure = disclosure
+        self.notCoveredYet = notCoveredYet
         self.toggle = toggle
         self.content = content()
     }
@@ -57,9 +64,12 @@ public struct DisclosureCard<Content: View>: View {
     // design's 12 by 14, as the owner asked for more room in and around the cards.
     private static var padding: CGFloat { Midad.space5 }
 
+    /// Under the pills or the controls: a little less over the line at the foot.
+    private var bottomPadding: CGFloat { notCoveredYet == nil ? Self.padding : Midad.space4 }
+
     public var body: some View {
         let shape = RoundedRectangle(cornerRadius: Midad.radiusLg, style: .continuous)
-        Group {
+        VStack(alignment: .leading, spacing: 0) {
             if isExpanded {
                 VStack(alignment: .leading, spacing: 0) {
                     headerButton
@@ -70,11 +80,16 @@ public struct DisclosureCard<Content: View>: View {
                     content
                         .padding(.horizontal, Self.padding)
                         .padding(.top, Midad.space4)
-                        .padding(.bottom, Self.padding)
+                        .padding(.bottom, bottomPadding)
                         .transition(.opacity)
                 }
             } else {
                 closedButton
+            }
+            if let notCoveredYet {
+                notCoveredYet
+                    .padding(.horizontal, Self.padding)
+                    .padding(.bottom, Midad.space1)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -117,7 +132,8 @@ public struct DisclosureCard<Content: View>: View {
                 }
                 .padding(.top, Midad.space3)
             }
-            .padding(Self.padding)
+            .padding([.horizontal, .top], Self.padding)
+            .padding(.bottom, bottomPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
