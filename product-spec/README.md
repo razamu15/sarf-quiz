@@ -7,6 +7,9 @@
 > **Updated 2026-12-06 after user testing** (D-82 to D-90): Home is three doors, a welcome screen and first-question callouts,
 > an *Explain* button on a missed row (it said *Why?* until D-108), a labelled *Write the word* card, and two changes in Tables. The screenshots below
 > were drawn earlier; each screen file says in one line what differs.
+>
+> **Updated 2026-12-21 for new students** (D-141 to D-152): the app asks where the student is and what they have covered,
+> and Home and Practice follow the answer. New files: `screens/08-starting-point.md` and `screens/09-not-covered-yet.md`.
 
 **What this is.** A fresh, complete description of the app to build: every screen, flow, rule and
 piece of copy, split the way the design system splits it, with screenshots. It is written so an
@@ -57,7 +60,9 @@ product-spec/
 │   ├── 04-tables.md
 │   ├── 05-results.md
 │   ├── 06-more.md
-│   └── 07-welcome.md         the first-launch welcome (the first question's callouts are in 02-quiz)
+│   ├── 07-welcome.md         the first-launch welcome (the first question's callouts are in 02-quiz)
+│   ├── 08-starting-point.md  the level question, the list of what is covered, the seven tables
+│   └── 09-not-covered-yet.md the sheet that adds one topic, from Home and Practice
 ├── reference/                rules that several screens share
 │   ├── questions.md          the four quiz types, every question kind, grading, tips
 │   ├── domain-glossary.md    ṣarf terms in plain English + the labels the app prints
@@ -76,10 +81,11 @@ Always include `README.md`, `DECISIONS.md` and `OPEN_QUESTIONS.md`. Then:
 
 | Building | Add |
 |---|---|
-| **Home** | `00-overview`, `screens/01-home`, `reference/history-and-stats`, `reference/design-system` |
+| **Home** | `00-overview`, `screens/01-home`, `screens/08-starting-point`, `reference/history-and-stats`, `reference/design-system` |
 | **Welcome and first-question callouts** | `00-overview`, `screens/07-welcome`, `screens/02-quiz` (§ Callouts), `screens/06-more` (the *How it works* row) |
+| **Starting point and adding a topic** | `00-overview`, `screens/08-starting-point`, `screens/09-not-covered-yet`, `screens/07-welcome`, `screens/01-home`, `screens/03-practice` (§ Only what is covered) |
 | **The quiz** (answer loop, *Explain*, callouts) | `00-overview`, `screens/02-quiz`, `reference/questions`, `reference/design-system`, `reference/platform` |
-| **Practice** | `00-overview`, `screens/03-practice`, `reference/questions` (§ Relevance), `reference/content` |
+| **Practice** | `00-overview`, `screens/03-practice`, `screens/08-starting-point`, `reference/questions` (§ Relevance), `reference/content` |
 | **Tables** | `00-overview`, `screens/04-tables`, `reference/domain-glossary`, `reference/content`, `reference/design-system` |
 | **Results** | `00-overview`, `screens/05-results`, `reference/questions`, `reference/history-and-stats` |
 | **More / Settings** | `00-overview`, `screens/06-more`, `reference/history-and-stats`, `reference/platform` |

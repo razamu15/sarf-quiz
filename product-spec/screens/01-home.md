@@ -1,6 +1,6 @@
 # Home
 
-> **Job:** answer *"what do I do now?"* in one glance. One card starts a drill, two rows lead on, and a third row appears once there is something to review.
+> **Job:** answer *"what do I do now?"* in one glance. One card starts a drill or a mix of what the student has covered, two rows lead on, and a third row appears once there is something to review.
 > **Tab:** Home · **Design:** `guide/06-home-results.md`, components *HomeScreen · DrillCard · Quote*. *(The design's StatStrip no longer belongs to Home: D-83.)*
 
 <table>
@@ -14,6 +14,8 @@
 the stat strip and the hero drill card are gone, and a Quick practice card with a switch and three one-line rows take their place.
 The text below is right, not the pixels. The quotation and the tab bar are as drawn.
 
+**The Quick practice card depends on what the student has covered** (2026-12-21, [below](#the-card-by-what-is-covered)). Everything else on Home is the same for everyone.
+
 ---
 
 ## Anatomy, top to bottom
@@ -22,7 +24,7 @@ The text below is right, not the pixels. The quotation and the tab bar are as dr
 |---|---|---|
 | 1 | **Wordmark** | The app's wordmark. Its name, as a screen reader says it, is in `AppWording.name`. |
 | 2 | **One sentence** | `The best way to learn ṣarf`, in the reading style (serif italic). Always shown. |
-| 3 | **Quick practice** *(card)* | Title **Quick practice** · the line `Pick a set of verbs, then press Start.` · a three-way switch **Sound · Weak · Mazīd**, each segment 56pt tall with its Arabic (سَالِم · مُعْتَلّ · مَزِيد فِيه) under the English · full-width primary **Start**. No word count, no question-type pill. |
+| 3 | **Quick practice** *(card)* | For a student who has covered everything, or was never asked; the others are [below](#the-card-by-what-is-covered). Title **Quick practice** · the line `Pick a set of verbs, then press Start.` · a three-way switch **Sound · Weak · Mazīd**, each segment 56pt tall with its Arabic (سَالِم · مُعْتَلّ · مَزِيد فِيه) under the English · full-width primary **Start**. No word count, no question-type pill. |
 | 4 | **Three doors, as rows** | One line each, with an icon: **Build your own quiz** (Practice tab) · **Look up a verb** (Tables tab) · **See my weak spots** (Stats). The last is shown only under the conditions below. |
 | 5 | **Quote** | Arabic in Naskh 26px, translation in the serif italic, source small. **Typography, not a card** — no box, no coloured edge, no tap target. |
 | 6 | **Tab bar** | System `TabView`; Home selected. |
@@ -31,7 +33,35 @@ The sections below the wordmark and sentence (the card, the rows, the quote) are
 
 There is no streak, week count, accuracy or Weakest question on Home any more. They belong to Stats (D-83).
 
+## The card, by what is covered
+
+What "covered" means, and the seven tables, are in [`08-starting-point.md`](08-starting-point.md).
+
+<table>
+<tr>
+<td align="center"><img src="../../docs/max/cards/nsf-home-shots/home-beginner-light.png" width="200"><br><sub>one table</sub></td>
+<td align="center"><img src="../../docs/max/cards/nsf-home-shots/home-intermediate-light.png" width="200"><br><sub>several tables</sub></td>
+<td align="center"><img src="../../docs/max/cards/nsf-home-shots/home-advanced-light.png" width="200"><br><sub>everything</sub></td>
+</tr>
+</table>
+
+| Covered | The line under the title | In the card | Under Start |
+|---|---|---|---|
+| Never asked | Pick a set of verbs, then press Start. | the switch of three drills | nothing |
+| Everything | the same | the same | **Covering everything ›** opens the [whole list](08-starting-point.md#opened-from-the-app) |
+| One table | The table you’ve covered. | the table's name and its first three words | **1 of 7 tables covered · Add ›** opens the [sheet](09-not-covered-yet.md) on tables |
+| Several tables | A mix of what you’ve covered. | the tables' names, with no words, then one line naming the verbs | **3 of 7 tables covered · Add ›** opens the sheet on tables |
+| Every table, but not every verb or form | A mix of what you’ve covered. | as several tables | **7 of 7 tables covered · Add verbs ›** opens the sheet on verbs |
+| Derived nouns and no other table | A mix of what you’ve covered. | no table named | as one table. Start is off (see *Behaviour*) |
+
+- **Start gives one mix** of everything covered: five words, *Break down the word*, drawn from the covered tables, verbs and forms (Q-35). It is saved as `coveredMix` and called **What you’ve covered** in Results and History.
+- **Derived nouns are counted and not asked.** They sit in no chart, so the card does not name them. The count under Start includes them.
+- **The line naming the verbs** reads *Common verbs.*, *Sound and doubled verbs.* or *Sound, doubled and weak verbs.* Weak verbs covered in part are named by kind: *Sound and hollow verbs.* Forms beyond Form I follow: *Forms I and II.*, *Every form.* The one-table card has no such line.
+- **A beginner's quiz** asks the past of a common verb, so its card asks Gender, Person and Number (D-105).
+
 ## The three drills
+
+A student who has covered everything, or was never asked, has these.
 
 The switch on the Quick practice card picks one of three drills. Home drills are **always quiz type "Break down the word"** (D-14, renamed by D-79 and D-82) — writing and derived nouns are a deliberate choice in Practice.
 All three are one `Plan` with `tenses: [māḍī, muḍāriʿ]` and `moods: [marfūʿ]`. Sound verbs and Weak verbs deal `voices: [maʿrūf]`; **Mazīd fīhi deals both voices**, so its cards have a Voice row (D-94).
@@ -80,32 +110,37 @@ The quotation is the only thing on Home that does not lead anywhere.
 
 ## Behaviour
 
-- **Start** → build the session from the drill the switch is on and present the quiz cover. There is no drill-detail screen.
+- **Start** → build the session from the drill the switch is on, or the mix of what is covered, and present the quiz cover. There is no drill-detail screen.
 - **The switch's starting drill** 🔒 D-83: the drill the **latest drill session** played; **Sound verbs** if no drill has been played, and also if the last drill could not be read. Because the card says nothing about the last drill, the unread case is shown as the no-drill case.
-  The switch moves **only when a new drill was played**: a student's pick survives leaving Home and coming back, and a drill played since moves it. *(This settles Q-05, which asked what the hero was when the last session was not a preset: the switch follows the last **drill**, and a custom, endless or replayed session does not move it.)*
+  The switch moves **only when a new drill was played**: a student's pick survives leaving Home and coming back, and a drill played since moves it. *(This settles Q-05, which asked what the hero was when the last session was not a preset: the switch follows the last **drill**, and a custom, endless or replayed session does not move it, and neither does a mix of what is covered.)*
 - **Start when the drill cannot start:** Start is off with one line under it, **`None of this drill's verbs can be drawn yet.`** (no verb type of the drill is playable) or **`This drill could not make a question.`**
+  On the card for what is covered the lines are **`Quick practice asks verb tables. Add one to start.`** (only derived nouns are covered), **`None of the verbs you’ve covered can be drawn yet.`** and **`What you’ve covered could not make a question.`**
+- **The card follows a change at once:** a topic added from its sheet, or a change made on the whole list.
 - **Quote:** one of 14 in `quotes.json`, picked at random each time Home is shown, its kind named (Qurʾān · Ḥadīth · Athar · Said by). Bundled, so it cannot fail to load.
   ⚠️ Every reference must be **verified against a primary source before release** — the file says so itself.
-- **The first launch** shows the [welcome screen](07-welcome.md) over Home once (D-84). Both of its buttons land on Home at its root.
+- **The first launch** shows the [welcome screen](07-welcome.md) over Home once (D-84), then the [level question and the list](08-starting-point.md). The list's Start lands on Home at its root.
 
 ## States
 
 | State | Shows |
 |---|---|
-| First run, no history | Wordmark, sentence, Quick practice on **Sound**, rows *Build your own quiz* and *Look up a verb*, quote. |
+| First run, no history | Wordmark, sentence, Quick practice for what was just covered (the three drills, on **Sound**, for an advanced student), rows *Build your own quiz* and *Look up a verb*, quote. |
 | History | The same, plus *See my weak spots* (D-91). |
 | History, the Stats page turned off on the debug page | As the first run; the row is absent. |
 | A drill cannot build questions | Must never happen in v1. **Guard:** a startup test that every shipped preset yields ≥1 question — the Weak-verbs drill was silently dead for weeks because it "failed safe". If it ever fails: Start is off, one line saying why. |
 
 ## Data
 
-**Reads:** `DRILL_PRESETS`; the latest drill session's preset; whether any answer is stored; whether the Stats page is offered; `quotes.json`.
-**Writes:** nothing. **Starts:** a `QuizRun` (mode = preset id).
+**Reads:** what the student has covered; `DRILL_PRESETS`; the latest drill session's preset; whether any answer is stored; whether the Stats page is offered; `quotes.json`.
+**Writes:** nothing itself; the sheet it opens saves a topic added. **Starts:** a `QuizRun` (mode = preset id, or `coveredMix`).
 
 ## Acceptance
 
 - [ ] Exactly one primary button on screen; the other doors are one-line rows.
-- [ ] Fresh install: the switch is on **Sound**, two rows show, and no number or percentage appears anywhere.
+- [ ] Fresh install, advanced: the switch is on **Sound**, two rows show, and no number or percentage appears anywhere.
+- [ ] Beginner: the card shows *The past* with كَتَبَ كَتَبَا كَتَبُوا and *1 of 7 tables covered · Add*, and Start asks only past words of common verbs.
+- [ ] Intermediate: the card names three tables and says *Sound and doubled verbs.*
+- [ ] Never asked: the card is the three drills with no line under Start.
 - [ ] The switch starts on the last drill played, keeps a student's pick across a tab switch, and moves when a new drill is played.
 - [ ] *See my weak spots* is absent with no answers saved, and absent when the Stats page is not offered.
 - [ ] Each row lands where the table says; *See my weak spots* pushes Stats over Home and Back returns to Home.
