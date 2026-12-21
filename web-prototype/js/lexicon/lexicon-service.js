@@ -3,6 +3,7 @@
 // classification is mechanical, so a mislabeled root is a content bug that
 // should fail loudly here, not silently misroute to the wrong conjugator —
 // and every form has at least one meaning, so the quiz never shows a blank one.
+// A form's `common` mark is checked here too.
 
 import { ROOTS } from './roots.js';
 import { groupOfVerbType } from '../vocabulary.js';
@@ -52,6 +53,18 @@ export function checkMeanings(rootKey, formId, meanings) {
   }
 }
 
+/**
+ * Throws unless a form's `common` mark is true or left out. `common: false` is
+ * rejected, so "not common" is written one way only.
+ * Used by: the load-time check below, merge.mjs and export-app-lexicon.mjs (the
+ * imported lexicon), and test-common-mark.mjs.
+ */
+export function checkCommonMark(rootKey, formId, common) {
+  if (common !== undefined && common !== true) {
+    throw new Error(`lexicon: root ${rootKey} form ${formId} has common: ${JSON.stringify(common)}; write true or leave it out`);
+  }
+}
+
 for (const root of ROOTS) {
   const derived = classify(root.root);
   if (derived !== root.type) {
@@ -59,7 +72,10 @@ for (const root of ROOTS) {
       `lexicon: root ${root.root.join('')} declares type "${root.type}" but its radicals imply "${derived}"`,
     );
   }
-  for (const [formId, form] of Object.entries(root.forms)) checkMeanings(root.root.join(''), formId, form.meanings);
+  for (const [formId, form] of Object.entries(root.forms)) {
+    checkMeanings(root.root.join(''), formId, form.meanings);
+    checkCommonMark(root.root.join(''), formId, form.common);
+  }
 }
 
 /** The validated lexicon. */

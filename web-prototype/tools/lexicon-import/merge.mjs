@@ -5,14 +5,14 @@
 //
 // Writes js/lexicon/imported/<file>.json and js/lexicon/verification/<file>.json,
 // one each per lexicon file, plus merged/report.json. It reads the previous
-// run's files from the same place, so a verified row and its value survive a
-// re-run. The hand-written js/lexicon/roots/*.js are read and never written. Running it twice gives the same files. Fails loudly on a written root
+// run's files from the same place, so a verified row and its value, a form added
+// by hand and a `common` mark survive a re-run. The hand-written js/lexicon/roots/*.js are read and never written. Running it twice gives the same files. Fails loudly on a written root
 // in the wrong file, a root in two files, or a bāb outside Form I.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { FORM_IDS } from '../../js/vocabulary.js';
-import { LEXICON, checkMeanings, classify } from '../../js/lexicon/lexicon-service.js';
+import { LEXICON, checkCommonMark, checkMeanings, classify } from '../../js/lexicon/lexicon-service.js';
 import { LEXICON_FILE_IDS, lexiconFileOf } from './lexicon-files.mjs';
 import { isCompleteForm } from './complete-form.mjs';
 import { checkFillFile } from './fill-check.mjs';
@@ -80,6 +80,7 @@ for (const [file, { roots }] of Object.entries(byFile)) {
     for (const [formId, form] of Object.entries(root.forms)) {
       if ('bab' in form && formId !== 'I') throw new Error(`merge: ${rootKey} ${formId} has a bāb; only Form I has one`);
       checkMeanings(rootKey, formId, form.meanings);
+      checkCommonMark(rootKey, formId, form.common);
     }
   }
 }

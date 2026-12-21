@@ -17,7 +17,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ك', 'ت', 'ب'], type: 'salim',
     forms: {
-      I: { bab: 'au', meanings: ['to write'], masdar: 'كِتَابَة', trans: true,
+      I: { bab: 'au', meanings: ['to write'], masdar: 'كِتَابَة', trans: true, common: true,
            en: { past: 'wrote', pp: 'written', pres3: 'writes', ing: 'writing' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D9%83%D9%8E%D8%AA%D9%8E%D8%A8%D9%8E.html' },
       II: { meanings: ['to make (someone) write'], trans: true,
@@ -42,7 +42,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ن', 'ص', 'ر'], type: 'salim',
     forms: {
-      I: { bab: 'au', meanings: ['to help'], masdar: 'نَصْر', trans: true,
+      I: { bab: 'au', meanings: ['to help'], masdar: 'نَصْر', trans: true, common: true,
            en: { past: 'helped', pp: 'helped', pres3: 'helps', ing: 'helping' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D9%86%D9%8E%D8%B5%D9%8E%D8%B1%D9%8E.html' },
       III: { meanings: ['to support / to back'], trans: true,
@@ -61,7 +61,7 @@ export const SALIM_ROOTS = [
   {
     root: ['خ', 'ر', 'ج'], type: 'salim',
     forms: {
-      I: { bab: 'au', meanings: ['to go out'], masdar: 'خُرُوج', trans: false,
+      I: { bab: 'au', meanings: ['to go out'], masdar: 'خُرُوج', trans: false, common: true,
            en: { past: 'went out', pres3: 'goes out', ing: 'going out' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%AE%D9%8E%D8%B1%D9%8E%D8%AC%D9%8E.html' },
       II: { meanings: ['to train / to graduate (someone)'], trans: true,
@@ -80,7 +80,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ن', 'ظ', 'ر'], type: 'salim',
     forms: {
-      I: { bab: 'au', meanings: ['to look'], masdar: 'نَظَر', trans: true,
+      I: { bab: 'au', meanings: ['to look'], masdar: 'نَظَر', trans: true, common: true,
            en: { past: 'looked', pp: 'looked at', pres3: 'looks', ing: 'looking' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D9%86%D9%8E%D8%B8%D9%8E%D8%B1%D9%8E.html' },
       III: { meanings: ['to debate with'], trans: true,
@@ -119,7 +119,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ض', 'ر', 'ب'], type: 'salim',
     forms: {
-      I: { bab: 'ai', meanings: ['to hit'], masdar: 'ضَرْب', trans: true,
+      I: { bab: 'ai', meanings: ['to hit'], masdar: 'ضَرْب', trans: true, common: true,
            en: { past: 'hit', pp: 'hit', pres3: 'hits', ing: 'hitting' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%B6%D9%8E%D8%B1%D9%8E%D8%A8%D9%8E.html' },
       II: { meanings: ['to beat repeatedly'], trans: true,
@@ -136,7 +136,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ج', 'ل', 'س'], type: 'salim',
     forms: {
-      I: { bab: 'ai', meanings: ['to sit'], masdar: 'جُلُوس', trans: false,
+      I: { bab: 'ai', meanings: ['to sit'], masdar: 'جُلُوس', trans: false, common: true,
            en: { past: 'sat', pres3: 'sits', ing: 'sitting' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%AC%D9%8E%D9%84%D9%8E%D8%B3%D9%8E.html' },
       III: { meanings: ['to sit with'], trans: true,
@@ -148,7 +148,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ك', 'س', 'ر'], type: 'salim',
     forms: {
-      I: { bab: 'ai', meanings: ['to break'], masdar: 'كَسْر', trans: true,
+      I: { bab: 'ai', meanings: ['to break'], masdar: 'كَسْر', trans: true, common: true,
            en: { past: 'broke', pp: 'broken', pres3: 'breaks', ing: 'breaking' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D9%83%D9%8E%D8%B3%D9%8E%D8%B1%D9%8E.html' },
       II: { meanings: ['to smash to pieces'], trans: true,
@@ -164,7 +164,7 @@ export const SALIM_ROOTS = [
   {
     root: ['غ', 'ف', 'ر'], type: 'salim',
     forms: {
-      I: { bab: 'ai', meanings: ['to forgive'], masdar: 'مَغْفِرَة', trans: true,
+      I: { bab: 'ai', meanings: ['to forgive'], masdar: 'مَغْفِرَة', trans: true, common: true,
            en: { past: 'forgave', pp: 'forgiven', pres3: 'forgives', ing: 'forgiving' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%BA%D9%8E%D9%81%D9%8E%D8%B1%D9%8E.html' },
       X: { meanings: ['to seek forgiveness'], trans: true,
@@ -175,7 +175,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ف', 'ت', 'ح'], type: 'salim',
     forms: {
-      I: { bab: 'aa', meanings: ['to open'], masdar: 'فَتْح', trans: true,
+      I: { bab: 'aa', meanings: ['to open'], masdar: 'فَتْح', trans: true, common: true,
            en: { past: 'opened', pp: 'opened', pres3: 'opens', ing: 'opening' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D9%81%D9%8E%D8%AA%D9%8E%D8%AD%D9%8E.html' },
       III: { meanings: ['to broach (a subject) with'], trans: true,
@@ -195,7 +195,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ج', 'م', 'ع'], type: 'salim',
     forms: {
-      I: { bab: 'aa', meanings: ['to gather'], masdar: 'جَمْع', trans: true,
+      I: { bab: 'aa', meanings: ['to gather'], masdar: 'جَمْع', trans: true, common: true,
            en: { past: 'gathered', pp: 'gathered', pres3: 'gathers', ing: 'gathering' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%AC%D9%8E%D9%85%D9%8E%D8%B9%D9%8E.html' },
       II: { meanings: ['to collect / to assemble'], trans: true,
@@ -241,7 +241,7 @@ export const SALIM_ROOTS = [
   {
     root: ['س', 'م', 'ع'], type: 'salim',
     forms: {
-      I: { bab: 'ia', meanings: ['to hear'], masdar: 'سَمْع', trans: true,
+      I: { bab: 'ia', meanings: ['to hear'], masdar: 'سَمْع', trans: true, common: true,
            en: { past: 'heard', pp: 'heard', pres3: 'hears', ing: 'hearing' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%B3%D9%8E%D9%85%D9%90%D8%B9%D9%8E.html' },
       IV: { meanings: ['to make (someone) hear'], trans: true,
@@ -261,7 +261,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ش', 'ر', 'ب'], type: 'salim',
     forms: {
-      I: { bab: 'ia', meanings: ['to drink'], masdar: 'شُرْب', trans: true,
+      I: { bab: 'ia', meanings: ['to drink'], masdar: 'شُرْب', trans: true, common: true,
            en: { past: 'drank', pp: 'drunk', pres3: 'drinks', ing: 'drinking' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%B4%D9%8E%D8%B1%D9%90%D8%A8%D9%8E.html' },
       IV: { meanings: ['to give (someone) to drink'], trans: true,
@@ -271,7 +271,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ع', 'ل', 'م'], type: 'salim',
     forms: {
-      I: { bab: 'ia', meanings: ['to know'], masdar: 'عِلْم', trans: true,
+      I: { bab: 'ia', meanings: ['to know'], masdar: 'عِلْم', trans: true, common: true,
            en: { past: 'knew', pp: 'known', pres3: 'knows', ing: 'knowing' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%B9%D9%8E%D9%84%D9%90%D9%85%D9%8E.html' },
       II: { meanings: ['to teach'], trans: true,
@@ -422,7 +422,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ح', 'ك', 'م'], type: 'salim',
     forms: {
-      I: { bab: 'au', meanings: ['to judge / to rule'], masdar: 'حُكْم', trans: true,
+      I: { bab: 'au', meanings: ['to judge / to rule'], masdar: 'حُكْم', trans: true, common: true,
            en: { past: 'judged', pp: 'judged', pres3: 'judges', ing: 'judging' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%AD%D9%8E%D9%83%D9%8E%D9%85%D9%8E.html' },
       II: { meanings: ['to appoint as arbitrator'], trans: true,
@@ -440,7 +440,7 @@ export const SALIM_ROOTS = [
   {
     root: ['ع', 'م', 'ل'], type: 'salim',
     forms: {
-      I: { bab: 'ia', meanings: ['to work / to do'], masdar: 'عَمَل', trans: true,
+      I: { bab: 'ia', meanings: ['to work / to do'], masdar: 'عَمَل', trans: true, common: true,
            en: { past: 'worked', pp: 'worked', pres3: 'works', ing: 'working' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%B9%D9%8E%D9%85%D9%90%D9%84%D9%8E.html' },
       III: { meanings: ['to treat / to deal with'], trans: true,
@@ -460,7 +460,7 @@ export const SALIM_ROOTS = [
   {
     root: ['د', 'ر', 'س'], type: 'salim',
     forms: {
-      I: { bab: 'au', meanings: ['to study'], masdar: 'دِرَاسَة', trans: true,
+      I: { bab: 'au', meanings: ['to study'], masdar: 'دِرَاسَة', trans: true, common: true,
            en: { past: 'studied', pp: 'studied', pres3: 'studies', ing: 'studying' },
            reverso: 'https://conjugator.reverso.net/conjugation-arabic-verb-%D8%AF%D9%8E%D8%B1%D9%8E%D8%B3%D9%8E.html' },
       II: { meanings: ['to teach'], trans: true,

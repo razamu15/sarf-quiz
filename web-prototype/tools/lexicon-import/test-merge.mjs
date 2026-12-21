@@ -168,4 +168,33 @@ const writes = { past: 'wrote', pp: 'written', pres3: 'writes', ing: 'writing' }
   checked += 1;
 }
 
+// --- the common mark -----------------------------------------------------
+{
+  const site = siteRoot({ I: siteFormOne(['to write']) });
+  const unmarked = { bab: 'au', meanings: ['to write'], masdar: 'كِتَابَة', trans: true, en: writes };
+  const marked = { ...unmarked, common: true };
+  same(merge({ site, ours: ourRoot({ I: marked }) }).root.forms.I.common, true, 'our mark is brought over');
+  same('common' in merge({ site, ours: ourRoot({ I: unmarked }) }).root.forms.I, false, 'no mark anywhere: none is written');
+  const first = merge({ site, previous: { root: ourRoot({ I: marked }), rows: [] } });
+  same(first.root.forms.I.common, true, 'a mark made in the imported file survives a merge');
+  const second = merge({ site, previous: first });
+  same([second.root, second.rows], [first.root, first.rows], 'and a second merge changes nothing');
+  same(merge({ ours: ourRoot({ I: unmarked }), previous: { root: ourRoot({ I: marked }), rows: [] } }).root.forms.I.common, true, 'also on a root only we have');
+  same(first.rows.some((row) => row.fact === 'common'), false, 'a mark gets no row');
+}
+
+// --- a form added by hand ------------------------------------------------
+{
+  const site = siteRoot({ II: siteForm(['to make write']) });
+  const added = { bab: 'au', meanings: ['to write'], masdar: 'كِتَابَة', trans: true, en: writes, common: true };
+  const addedRows = FACT_IDS.map((fact) => ({ root: 'كتب', form: 'I', fact, source: 'hand', status: 'unverified' }));
+  const { root, rows } = merge({ site, previous: { root: ourRoot({ I: added }), rows: addedRows } });
+  same([Object.keys(root.forms), root.forms.I], [['I', 'II'], added], 'a form added by hand is kept as written');
+  same(rows.filter((row) => row.form === 'I'), addedRows, 'and so are its rows');
+  assert.throws(() => merge({ site, previous: { root: null, rows: addedRows } }), /no such form/, 'a hand-made form row with no form stops the run');
+  assert.throws(() => merge({ site, fills: { I: { masdar: 'كَتْب' } }, previous: { root: ourRoot({ I: added }), rows: addedRows } }), /fills for forms/,
+    'a fill for a form added by hand stops the run');
+  checked += 2;
+}
+
 console.log(`lexicon-import merge: ${checked} checks passed`);

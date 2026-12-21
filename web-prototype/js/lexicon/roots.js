@@ -52,6 +52,8 @@
 //                 { past: 'wrote', pp: 'written', pres3: 'writes', ing: 'writing' }
 //                 A first meaning starting with "to be …" is auto-conjugated
 //                 (was/is/are) and needs no en block.
+// forms.*.common → true on a verb a beginner's quizzes draw from (كَتَبَ, ذَهَبَ).
+//                 Left out on every other form; `false` is rejected at load.
 // forms.*.manualTables → { ChartID: { PronounSlot: word } }, hand-authored.
 //                 They OVERRIDE the engine, and slots they don't cover simply
 //                 aren't quizzed. Temporary by design: they were only ever a
