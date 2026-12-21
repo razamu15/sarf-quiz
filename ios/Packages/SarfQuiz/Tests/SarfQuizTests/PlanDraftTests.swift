@@ -13,14 +13,14 @@ private let firstOpen = PlanDraft.firstOpen(length: .fixed(10))
 struct PlanDraftTests {
     /// Break down the word, sound verbs, forms I, II and X, māḍī and muḍāriʿ, marfūʿ, maʿrūf.
     @Test func firstOpenIsTheDesignsSetup() {
-        #expect(firstOpen.plan(playableTypes: playable) == QuizPlan(
+        #expect(firstOpen.plan(playableTypes: playable, covered: nil) == QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari], voices: [.malum], moods: [.raf],
             forms: [.i, .ii, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)))
     }
 
     @Test func firstOpenTakesTheLengthItIsGiven() {
-        #expect(PlanDraft.firstOpen(length: .endless).plan(playableTypes: playable).length == .endless)
-        #expect(PlanDraft.firstOpen(length: .fixed(20)).plan(playableTypes: playable).length == .fixed(20))
+        #expect(PlanDraft.firstOpen(length: .endless).plan(playableTypes: playable, covered: nil).length == .endless)
+        #expect(PlanDraft.firstOpen(length: .fixed(20)).plan(playableTypes: playable, covered: nil).length == .fixed(20))
     }
 
     /// Each chip changes the draft, and a second tap puts it back.
@@ -48,9 +48,9 @@ struct PlanDraftTests {
         var draft = firstOpen
         draft.toggle(DerivedNounType.ismMaful)
         #expect(draft.derivedNounTypes == [.ismFail, .masdar, .ismZarf, .ismAla])
-        #expect(draft.plan(playableTypes: playable).derivedNounTypes == [.ismFail, .masdar, .ismZarf, .ismAla])
+        #expect(draft.plan(playableTypes: playable, covered: nil).derivedNounTypes == [.ismFail, .masdar, .ismZarf, .ismAla])
         for type in draft.derivedNounTypes { draft.toggle(type) }
-        #expect(draft.plan(playableTypes: playable).derivedNounTypes.isEmpty)
+        #expect(draft.plan(playableTypes: playable, covered: nil).derivedNounTypes.isEmpty)
     }
 
     @Test func aTapChangesOnlyItsOwnRow() {
@@ -59,7 +59,7 @@ struct PlanDraftTests {
         draft.toggle(Voice.majhul)
         draft.toggle(Mood.jazm)
         draft.toggle(VerbForm.iv)
-        #expect(draft.plan(playableTypes: playable) == QuizPlan(
+        #expect(draft.plan(playableTypes: playable, covered: nil) == QuizPlan(
             quizType: .identify, tenses: [.madi, .mudari, .amr], voices: [.malum, .majhul], moods: [.raf, .jazm],
             forms: [.i, .ii, .iv, .x], verbTypes: [.salim], derivedNounTypes: Set(DerivedNounType.allCases), length: .fixed(10)))
     }
@@ -69,7 +69,7 @@ struct PlanDraftTests {
         var draft = firstOpen
         draft.toggle(.ajwaf, playableTypes: playable)
         #expect(draft.verbTypes == [.salim, .ajwafWaw, .ajwafYa])
-        #expect(draft.plan(playableTypes: playable).verbTypes == [.salim, .ajwafWaw, .ajwafYa])
+        #expect(draft.plan(playableTypes: playable, covered: nil).verbTypes == [.salim, .ajwafWaw, .ajwafYa])
     }
 
     @Test func aGroupPutsInOnlyItsPlayableTypes() {
@@ -92,7 +92,7 @@ struct PlanDraftTests {
         draft.toggle(.ajwaf, playableTypes: playable)
         draft.toggle(.ajwaf, playableTypes: [.salim, .ajwafYa])
         #expect(draft.verbTypes == [.salim, .ajwafWaw])
-        #expect(draft.plan(playableTypes: [.salim, .ajwafYa]).verbTypes == [.salim])
+        #expect(draft.plan(playableTypes: [.salim, .ajwafYa], covered: nil).verbTypes == [.salim])
     }
 
     /// A group whose only picked type is now held back is not picked to the toggle,
@@ -142,9 +142,9 @@ struct PlanDraftTests {
     @Test func thePlanLeavesOutATypeNoLongerPlayable() {
         var draft = firstOpen
         draft.toggle(.mahmuz, playableTypes: playable + [.mahmuz])
-        #expect(draft.plan(playableTypes: playable).verbTypes == [.salim])
+        #expect(draft.plan(playableTypes: playable, covered: nil).verbTypes == [.salim])
         #expect(draft.verbTypes == [.salim, .mahmuz])
-        #expect(draft.plan(playableTypes: playable + [.mahmuz]).verbTypes == [.salim, .mahmuz])
+        #expect(draft.plan(playableTypes: playable + [.mahmuz], covered: nil).verbTypes == [.salim, .mahmuz])
     }
 
     /// The iʿrāb row stops applying without the muḍāriʿ, and keeps its choices for when it is back.
@@ -152,12 +152,12 @@ struct PlanDraftTests {
         var draft = firstOpen
         draft.toggle(Mood.nasb)
         draft.toggle(Tense.mudari)
-        let pastOnly = draft.plan(playableTypes: playable)
+        let pastOnly = draft.plan(playableTypes: playable, covered: nil)
         #expect(pastOnly.moods == [.raf, .nasb])
         #expect(pastOnly.charts == [try #require(ChartShape(tense: .madi, voice: .malum, mood: nil))])
 
         draft.toggle(Tense.mudari)
-        #expect(draft.plan(playableTypes: playable).charts == [
+        #expect(draft.plan(playableTypes: playable, covered: nil).charts == [
             try #require(ChartShape(tense: .madi, voice: .malum, mood: nil)),
             try #require(ChartShape(tense: .mudari, voice: .malum, mood: .raf)),
             try #require(ChartShape(tense: .mudari, voice: .malum, mood: .nasb)),
@@ -168,7 +168,7 @@ struct PlanDraftTests {
     @Test func theChartChoicesAreKeptThroughDerivedNouns() {
         var draft = firstOpen
         draft.quizType = .derived
-        let derived = draft.plan(playableTypes: playable)
+        let derived = draft.plan(playableTypes: playable, covered: nil)
         #expect(derived.tenses == [.madi, .mudari])
         #expect(derived.voices == [.malum])
         #expect(derived.moods == [.raf])
@@ -195,7 +195,7 @@ struct PlanDraftTests {
         draft.toggle(VerbForm.ii)
         draft.toggle(VerbForm.x)
         draft.toggle(.salim, playableTypes: playable)
-        let plan = draft.plan(playableTypes: playable)
+        let plan = draft.plan(playableTypes: playable, covered: nil)
         #expect(plan.tenses.isEmpty)
         #expect(plan.forms.isEmpty)
         #expect(plan.verbTypes.isEmpty)

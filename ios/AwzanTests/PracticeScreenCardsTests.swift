@@ -8,9 +8,13 @@ import Testing
 
 @MainActor
 struct PracticeScreenCardsTests {
-    private func screen(of model: PracticeModel, showsWhatASetupAsks: Bool = false) -> PracticeScreen {
+    private func screen(of model: PracticeModel, showsWhatASetupAsks: Bool = false) throws -> PracticeScreen {
         PracticeScreen(model: model, showsWhatASetupAsks: { showsWhatASetupAsks }, doerRowName: { .pronoun },
-                       openQuiz: { _, _ in .gaveNoQuestion }, guide: { nil }, guideFrames: PracticeGuideFrames())
+                       openQuiz: { _, _ in .gaveNoQuestion }, guide: { nil }, guideFrames: PracticeGuideFrames(),
+                       coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                       coverageExamples: CoverageExamples.make(lexicon: try LexiconService.load(),
+                                                               conjugation: try ConjugationService.load()),
+                       openCoverageList: {})
     }
 
     /// Every kind of question draws three cards, in order, each titled by the draft.
@@ -69,8 +73,8 @@ struct PracticeScreenCardsTests {
     @Test func theInfoButtonFollowsTheSetting() throws {
         let rig = try PracticeRig()
         let model = rig.model(recount: rig.counter.recount)
-        let on = StoredValues.all(PracticeStartRowSection.self, in: screen(of: model, showsWhatASetupAsks: true).body)
-        let off = StoredValues.all(PracticeStartRowSection.self, in: screen(of: model, showsWhatASetupAsks: false).body)
+        let on = StoredValues.all(PracticeStartRowSection.self, in: try screen(of: model, showsWhatASetupAsks: true).body)
+        let off = StoredValues.all(PracticeStartRowSection.self, in: try screen(of: model, showsWhatASetupAsks: false).body)
         #expect(on.count == 1 && off.count == 1)
         #expect(on.first?.openSetupAsks != nil)
         #expect(off.first?.openSetupAsks == nil)

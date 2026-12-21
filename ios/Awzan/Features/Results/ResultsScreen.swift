@@ -177,7 +177,7 @@ struct ResultsScreen: View {
     let conjugation = try! ConjugationService.load()
     let history = try! ModelContainer(for: Schema(versionedSchema: HistorySchemaV1.self),
                                       configurations: ModelConfiguration(isStoredInMemoryOnly: true))
-    let pool = WordPool(plan: PlanDraft.firstOpen(length: .fixed(4)).plan(playableTypes: [.salim]),
+    let pool = WordPool(plan: PlanDraft.firstOpen(length: .fixed(4)).plan(playableTypes: [.salim], covered: nil),
                         lexicon: lexicon, conjugation: conjugation)
     let run = QuizRun.start(drawingFrom: pool, as: .preset(.salim), doerQuestionStyle: .pronoun,
                             recorder: NoHistoryRecorder(),

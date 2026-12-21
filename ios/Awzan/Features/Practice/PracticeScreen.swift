@@ -39,6 +39,12 @@ struct PracticeScreen: View {
     let guide: @MainActor () -> PracticeGuide?
     /// Where the tour's targets are; the screen reports its cards and the row's parts.
     let guideFrames: PracticeGuideFrames
+    /// What the student has covered, and where a topic just covered is saved.
+    let coverageStore: CoverageStore
+    /// The words that show what each table is.
+    let coverageExamples: CoverageExamples
+    /// Opens the whole list of what is covered: the app model's.
+    let openCoverageList: () -> Void
 
     // CHOICE: the open card is the screen's own state, so every card starts closed
     // at launch and the open one stays open across a tab switch, as the draft does.
@@ -176,9 +182,17 @@ struct PracticeScreen: View {
 }
 
 #if DEBUG
+private extension CoverageExamples {
+    /// The examples from the real verbs.
+    static var preview: CoverageExamples {
+        make(lexicon: try! LexiconService.load(), conjugation: try! ConjugationService.load())
+    }
+}
+
 #Preview("PracticeScreen · first open, Paper") {
     PracticeScreen(model: .preview(), showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
-                   guide: { nil }, guideFrames: PracticeGuideFrames())
+                   guide: { nil }, guideFrames: PracticeGuideFrames(), coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                   coverageExamples: .preview, openCoverageList: {})
 }
 
 #Preview("PracticeScreen · the amr alone, Night") {
@@ -187,19 +201,22 @@ struct PracticeScreen: View {
         draft.toggle(Tense.mudari)
         draft.toggle(Tense.amr)
     }, showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
-                   guide: { nil }, guideFrames: PracticeGuideFrames())
+                   guide: { nil }, guideFrames: PracticeGuideFrames(), coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                   coverageExamples: .preview, openCoverageList: {})
     .preferredColorScheme(.dark)
 }
 
 #Preview("PracticeScreen · derived nouns, Paper") {
     PracticeScreen(model: .preview { draft, _ in draft.quizType = .derived },
                    showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
-                   guide: { nil }, guideFrames: PracticeGuideFrames())
+                   guide: { nil }, guideFrames: PracticeGuideFrames(), coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                   coverageExamples: .preview, openCoverageList: {})
 }
 
 #Preview("PracticeScreen · the ? button, Paper") {
     PracticeScreen(model: .preview(), showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
-                   guide: { nil }, guideFrames: PracticeGuideFrames())
+                   guide: { nil }, guideFrames: PracticeGuideFrames(), coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                   coverageExamples: .preview, openCoverageList: {})
 }
 
 #Preview("PracticeScreen · nothing in scope, Paper") {
@@ -207,6 +224,7 @@ struct PracticeScreen: View {
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
     }, showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
-                   guide: { nil }, guideFrames: PracticeGuideFrames())
+                   guide: { nil }, guideFrames: PracticeGuideFrames(), coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                   coverageExamples: .preview, openCoverageList: {})
 }
 #endif

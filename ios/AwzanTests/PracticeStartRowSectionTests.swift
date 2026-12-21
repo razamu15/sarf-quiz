@@ -23,7 +23,7 @@ struct PracticeStartRowSectionTests {
 
     /// The draft counted as the Practice model counts it.
     private func counted(_ draft: PlanDraft) -> CountedSetup {
-        rig.counter.count(draft.plan(playableTypes: shipped), doerQuestionChoice: .pronoun)
+        rig.counter.count(draft.plan(playableTypes: shipped, covered: nil), doerQuestionChoice: .pronoun)
     }
 
     /// Whether Start can run for a draft, as the row works it out.

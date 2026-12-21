@@ -63,7 +63,10 @@ struct RootView: View {
                            doerRowName: { model.settings[.doerRowName] },
                            openQuiz: model.openQuiz,
                            guide: { model.practiceGuide },
-                           guideFrames: practiceGuideFrames)
+                           guideFrames: practiceGuideFrames,
+                           coverageStore: model.coverage,
+                           coverageExamples: model.coverageExamples,
+                           openCoverageList: model.openCoverageList)
         case .tables: TablesScreen(model: model.tables)
         case .more: MoreScreen(app: model, model: model.more, history: model.moreHistory)
         }

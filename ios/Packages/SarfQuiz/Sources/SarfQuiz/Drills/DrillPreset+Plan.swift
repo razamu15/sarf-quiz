@@ -7,7 +7,8 @@ extension DrillPreset {
     // its plan, and reads the number of words off the plan's length.
     /// How many words a drill asks about, one parse card each.
     ///
-    /// Used by: plan(playableTypes:), as the plan's length; DrillPresetPlanSmokeTests
+    /// Used by: plan(playableTypes:) and Coverage.quickPracticePlan(playableTypes:), as the
+    /// plan's length; DrillPresetPlanSmokeTests
     /// (aDrillIsFiveParseCards, aMazidDrillOnOneFormDealsThatForm), as the cards a drill deals.
     static let wordsPerDrill = 5
 
@@ -75,6 +76,6 @@ extension DrillPreset {
         // One mood, so no drill asks the iʿrāb. Only a drill of two voices asks Voice.
         return QuizPlan(quizType: .identify, tenses: [.madi, .mudari], voices: voices, moods: [.raf],
                         forms: forms, verbTypes: Set(verbTypes), derivedNounTypes: Set(DerivedNounType.allCases),
-                        length: .fixed(Self.wordsPerDrill))
+                        length: .fixed(Self.wordsPerDrill), verbRange: .everyVerb)
     }
 }

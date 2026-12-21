@@ -24,7 +24,7 @@ struct PracticeModelTests {
     private func expectRecounted(_ expected: PlanDraft, sourceLocation: SourceLocation = #_sourceLocation) async {
         #expect(model.draft == expected, sourceLocation: sourceLocation)
         #expect(await HeldRecount.ended(model.runningRecount), "no recount ended", sourceLocation: sourceLocation)
-        #expect(model.counted?.plan == expected.plan(playableTypes: model.playableTypes()),
+        #expect(model.counted?.plan == expected.plan(playableTypes: model.playableTypes(), covered: nil),
                 sourceLocation: sourceLocation)
     }
 

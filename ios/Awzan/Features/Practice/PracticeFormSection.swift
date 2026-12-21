@@ -22,15 +22,6 @@ struct PracticeFormSection: View {
         }
     }
 
-    // CHOICE: every form the engine conjugates, written out: I–VIII and X. Form IX is
-    // shown for recognition only and has no charts to draw a word from, so it gets no
-    // chip. A test keeps this list the same as the conjugation service's.
-    /// The forms a student can pick.
-    ///
-    /// Used by: chips(_:toggle:); PracticeCardAnswers, for the Which verbs card's
-    /// answer; PracticeFormSectionTests.
-    nonisolated static let offeredForms: [VerbForm] = [.i, .ii, .iii, .iv, .v, .vi, .vii, .viii, .x]
-
     // CHOICE: takes the draft and the intent, not the model, so a test reads the
     // mapping with no model and no recount.
     /// A chip for each offered form: the glossary's numeral and wazn, ticked when the
@@ -38,7 +29,7 @@ struct PracticeFormSection: View {
     ///
     /// Used by: the body; PracticeFormSectionTests.
     static func chips(_ draft: PlanDraft, toggle: @escaping @MainActor (VerbForm) -> Void) -> [PracticeChip] {
-        offeredForms.map { form in
+        VerbForm.offeredForms.map { form in
             PracticeChip(ChipLabel(numeral: form.term.english, arabic: form.term.arabic),
                          isSelected: draft.forms.contains(form)) {
                 toggle(form)

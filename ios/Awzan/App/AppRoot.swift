@@ -141,7 +141,8 @@ struct AppRoot: View {
         }
         var draft = model.practice.draft
         draft.quizType = quizType
-        let plan = draft.plan(playableTypes: model.playableTypes)
+        // The switch opens the same quiz whatever a student on this simulator has covered.
+        let plan = draft.plan(playableTypes: model.playableTypes, covered: nil)
         let sessionKind: SessionKind
         switch plan.length {
         case .fixed:   sessionKind = .custom

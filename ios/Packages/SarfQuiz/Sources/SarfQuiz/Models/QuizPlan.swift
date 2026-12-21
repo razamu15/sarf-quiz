@@ -12,6 +12,7 @@ import SarfCore
 ///     verbTypes  salim, mudaaf
 ///     derivedNounTypes  ismFail, masdar     (a derived-noun quiz only)
 ///     length     fixed(10)
+///     verbRange  everyVerb
 ///
 /// It names words, not questions: the quiz decides what is worth asking about the
 /// words it draws.
@@ -38,10 +39,14 @@ public struct QuizPlan: Hashable, Sendable {
     /// The kinds of derived noun a derived-noun quiz asks about.
     public let derivedNounTypes: Set<DerivedNounType>
     public let length: Length
+    /// Whether it draws from every verb its types and forms admit, or the common ones alone.
+    public let verbRange: VerbRange
 
+    // CHOICE: a plan made without a verb range draws from every verb, as a plan saved
+    // without one does.
     public init(quizType: QuizType, tenses: Set<Tense>, voices: Set<Voice>, moods: Set<Mood>,
                 forms: Set<VerbForm>, verbTypes: Set<VerbType>, derivedNounTypes: Set<DerivedNounType>,
-                length: Length) {
+                length: Length, verbRange: VerbRange = .everyVerb) {
         self.quizType = quizType
         self.tenses = tenses
         self.voices = voices
@@ -50,6 +55,7 @@ public struct QuizPlan: Hashable, Sendable {
         self.verbTypes = verbTypes
         self.derivedNounTypes = derivedNounTypes
         self.length = length
+        self.verbRange = verbRange
     }
 
     /// How many questions a session asks.
@@ -84,11 +90,13 @@ public struct QuizPlan: Hashable, Sendable {
     }
 }
 
+// CHOICE: the verb range is written only when it is not every verb, so a plan on every
+// verb is saved in the same bytes as one saved before there was a range.
 // How a plan is saved: each axis as a list in the order of its cases, so the same
 // plan is always the same bytes.
 extension QuizPlan: Encodable {
     private enum CodingKeys: String, CodingKey {
-        case quizType, tenses, voices, moods, forms, verbTypes, derivedNounTypes, length
+        case quizType, tenses, voices, moods, forms, verbTypes, derivedNounTypes, length, verbRange
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -101,6 +109,10 @@ extension QuizPlan: Encodable {
         try container.encode(verbTypes.inCaseOrder, forKey: .verbTypes)
         try container.encode(derivedNounTypes.inCaseOrder, forKey: .derivedNounTypes)
         try container.encode(length, forKey: .length)
+        switch verbRange {
+        case .everyVerb:   break
+        case .commonVerbs: try container.encode(verbRange, forKey: .verbRange)
+        }
     }
 }
 

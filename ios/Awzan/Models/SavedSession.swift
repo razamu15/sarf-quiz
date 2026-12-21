@@ -21,8 +21,8 @@ extension HistorySchemaV1 {
     @Model
     final class SavedSession {
         // CHOICE: a SessionKind's raw value, a plain string, so a query can compare it.
-        /// What started the session, as `SessionKind`'s raw value: "salim", "custom",
-        /// "endless", "replay", "drillTheMisses", "drillTheWeakSpot". `SessionKind(rawValue:)`
+        /// What started the session, as `SessionKind`'s raw value: "salim", "coveredMix",
+        /// "custom", "endless", "replay", "drillTheMisses", "drillTheWeakSpot". `SessionKind(rawValue:)`
         /// reads it back.
         var sessionKind: String
 

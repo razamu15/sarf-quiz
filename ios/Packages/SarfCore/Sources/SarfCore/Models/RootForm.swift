@@ -42,6 +42,12 @@ public struct RootForm: Hashable, Sendable, Decodable {
     /// not stated.
     public let faaDrops: Bool?
 
+    /// Whether the verb is one of the common ones a beginner's quizzes draw from:
+    /// كَتَبَ is, كَتَّبَ is not. (`common` in roots.json, written only when true.)
+    ///
+    /// Used by: the quiz word pool, for a plan on the common verbs; CoverageExamples.
+    public let isCommon: Bool
+
     /// Every English meaning of the form, in order: ["to copy", "to subscribe"].
     /// The first is the one the quiz asks. A form read from roots.json has at
     /// least one; only a form made up in code has none.
@@ -66,7 +72,7 @@ public struct RootForm: Hashable, Sendable, Decodable {
     /// For forms built in code (the reference root, the made-up root of
     /// `ConjugationService.root(_:asIfInForm:)`, test roots).
     init(bab: Bab?, isTransitive: Bool, masdar: String?, faaDrops: Bool?, meanings: [String], english: EnglishForms?,
-         irregularIsmZarf: String? = nil, toolNouns: [ToolNoun] = []) {
+         irregularIsmZarf: String? = nil, toolNouns: [ToolNoun] = [], isCommon: Bool = false) {
         self.bab = bab
         self.isTransitive = isTransitive
         self.masdar = masdar
@@ -75,6 +81,7 @@ public struct RootForm: Hashable, Sendable, Decodable {
         self.english = english
         self.irregularIsmZarf = irregularIsmZarf
         self.toolNouns = toolNouns
+        self.isCommon = isCommon
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -83,11 +90,12 @@ public struct RootForm: Hashable, Sendable, Decodable {
         case english = "en"
         case irregularIsmZarf = "ismZarf"
         case toolNouns = "ismAla"
+        case isCommon = "common"
     }
 
     /// `trans` and `meanings` must be present, and `meanings` must hold at least
     /// one meaning that isn't blank; the rest may be missing. A verb with no tool
-    /// noun has no `ismAla`, so one written empty is an error.
+    /// noun has no `ismAla`, so one written empty is an error, and so is `common` written false.
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         bab = try container.decodeIfPresent(Bab.self, forKey: .bab)
@@ -108,6 +116,12 @@ public struct RootForm: Hashable, Sendable, Decodable {
                 forKey: .toolNouns, in: container, debugDescription: "leave ismAla out when the verb has no tool noun")
         }
         self.toolNouns = toolNouns ?? []
+        let common = try container.decodeIfPresent(Bool.self, forKey: .isCommon)
+        if common == false {
+            throw DecodingError.dataCorruptedError(
+                forKey: .isCommon, in: container, debugDescription: "leave common out when the verb is not a common one")
+        }
+        isCommon = common != nil
     }
 }
 
