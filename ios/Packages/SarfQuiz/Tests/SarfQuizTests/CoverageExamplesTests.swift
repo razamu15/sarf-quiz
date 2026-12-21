@@ -38,4 +38,26 @@ struct CoverageExamplesTests {
         let examples = CoverageExamples.make(lexicon: try CommonVerbLexicon.load(), conjugation: try ConjugationService.load())
         #expect(examples.commonVerbs == ["كَتَبَ", "جَلَسَ"])
     }
+
+    /// Three verbs of each kind with an engine, from the app's lexicon, in its order. The sound three are not
+    /// the common verbs' three.
+    @Test func threeVerbsOfEachKind() throws {
+        let examples = CoverageExamples.make(lexicon: try LexiconService.load(.importedLexicon),
+                                             conjugation: try ConjugationService.load(for: .importedLexicon))
+        #expect(examples.words(for: .salim) == ["قَتَلَ", "ظَهَرَ", "سَلِمَ"])
+        #expect(examples.words(for: .mudaaf) == ["مَدَّ", "رَدَّ", "ظَلَّ"])
+        #expect(examples.words(for: .mithal) == ["وَجَبَ", "وَصَلَ", "وَجَدَ"])
+        #expect(examples.words(for: .ajwaf) == ["قَالَ", "نَامَ", "خَافَ"])
+        #expect(examples.words(for: .naqis) == ["دَعَا", "بَهَا", "سَمَا"])
+        #expect(examples.words(for: .mahmuz).count == 3)
+        // No engine conjugates lafīf yet, so it has no words.
+        #expect(examples.words(for: .lafif).isEmpty)
+    }
+
+    /// Fewer than three verbs of a kind are given as they are, and a kind with none has none.
+    @Test func aKindWithFewerVerbsShowsFewer() throws {
+        let examples = CoverageExamples.make(lexicon: try CommonVerbLexicon.load(), conjugation: try ConjugationService.load())
+        #expect(examples.words(for: .salim) == ["نَصَرَ"])
+        #expect(examples.words(for: .ajwaf).isEmpty)
+    }
 }
