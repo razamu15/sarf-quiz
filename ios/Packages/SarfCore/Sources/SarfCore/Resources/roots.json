@@ -1,7 +1,7 @@
 {
   "roots": [
     {"root":["ك","ت","ب"],"type":"salim","forms":{
-      "I":{"bab":"au","trans":true,"masdar":"كِتَابَة","meanings":["to write"],"en":{"past":"wrote","pp":"written","pres3":"writes","ing":"writing"}},
+      "I":{"bab":"au","trans":true,"masdar":"كِتَابَة","meanings":["to write"],"en":{"past":"wrote","pp":"written","pres3":"writes","ing":"writing"},"common":true},
       "II":{"trans":true,"meanings":["to make (someone) write"],"en":{"past":"made write","pp":"made to write","pres3":"makes write","ing":"making write"}},
       "III":{"trans":true,"meanings":["to correspond with"],"en":{"past":"corresponded with","pp":"corresponded with","pres3":"corresponds with","ing":"corresponding with"}},
       "IV":{"trans":true,"meanings":["to dictate to"],"en":{"past":"dictated to","pp":"dictated to","pres3":"dictates to","ing":"dictating to"}},
@@ -10,21 +10,21 @@
       "X":{"trans":true,"meanings":["to ask (someone) to write"],"en":{"past":"asked to write","pp":"asked to write","pres3":"asks to write","ing":"asking to write"}}
     }},
     {"root":["ن","ص","ر"],"type":"salim","forms":{
-      "I":{"bab":"au","trans":true,"masdar":"نَصْر","meanings":["to help"],"en":{"past":"helped","pp":"helped","pres3":"helps","ing":"helping"}},
+      "I":{"bab":"au","trans":true,"masdar":"نَصْر","meanings":["to help"],"en":{"past":"helped","pp":"helped","pres3":"helps","ing":"helping"},"common":true},
       "III":{"trans":true,"meanings":["to support / to back"],"en":{"past":"supported","pp":"supported","pres3":"supports","ing":"supporting"}},
       "VI":{"trans":false,"meanings":["to support one another"],"en":{"past":"supported one another","pres3":"support one another","ing":"supporting one another"}},
       "VIII":{"trans":false,"meanings":["to triumph / to be victorious"],"en":{"past":"triumphed","pres3":"triumphs","ing":"triumphing"}},
       "X":{"trans":true,"meanings":["to seek help from"],"en":{"past":"sought help from","pp":"asked for help","pres3":"seeks help from","ing":"seeking help from"}}
     }},
     {"root":["خ","ر","ج"],"type":"salim","forms":{
-      "I":{"bab":"au","trans":false,"masdar":"خُرُوج","meanings":["to go out"],"en":{"past":"went out","pres3":"goes out","ing":"going out"}},
+      "I":{"bab":"au","trans":false,"masdar":"خُرُوج","meanings":["to go out"],"en":{"past":"went out","pres3":"goes out","ing":"going out"},"common":true},
       "II":{"trans":true,"meanings":["to train / to graduate (someone)"],"en":{"past":"trained","pp":"trained","pres3":"trains","ing":"training"}},
       "IV":{"trans":true,"meanings":["to expel / bring out"],"en":{"past":"expelled","pp":"expelled","pres3":"expels","ing":"expelling"}},
       "V":{"trans":false,"meanings":["to graduate"],"en":{"past":"graduated","pres3":"graduates","ing":"graduating"}},
       "X":{"trans":true,"meanings":["to extract"],"en":{"past":"extracted","pp":"extracted","pres3":"extracts","ing":"extracting"}}
     }},
     {"root":["ن","ظ","ر"],"type":"salim","forms":{
-      "I":{"bab":"au","trans":true,"masdar":"نَظَر","meanings":["to look"],"en":{"past":"looked","pp":"looked at","pres3":"looks","ing":"looking"}},
+      "I":{"bab":"au","trans":true,"masdar":"نَظَر","meanings":["to look"],"en":{"past":"looked","pp":"looked at","pres3":"looks","ing":"looking"},"common":true},
       "III":{"trans":true,"meanings":["to debate with"],"en":{"past":"debated with","pp":"debated with","pres3":"debates with","ing":"debating with"}},
       "VI":{"trans":false,"meanings":["to debate one another"],"en":{"past":"debated one another","pres3":"debate one another","ing":"debating one another"}},
       "VIII":{"trans":true,"meanings":["to wait for"],"en":{"past":"waited for","pp":"waited for","pres3":"waits for","ing":"waiting for"}}
@@ -38,36 +38,36 @@
       "X":{"trans":false,"meanings":["to fight to the death"],"en":{"past":"fought to the death","pres3":"fights to the death","ing":"fighting to the death"}}
     }},
     {"root":["ض","ر","ب"],"type":"salim","forms":{
-      "I":{"bab":"ai","trans":true,"masdar":"ضَرْب","meanings":["to hit"],"en":{"past":"hit","pp":"hit","pres3":"hits","ing":"hitting"}},
+      "I":{"bab":"ai","trans":true,"masdar":"ضَرْب","meanings":["to hit"],"en":{"past":"hit","pp":"hit","pres3":"hits","ing":"hitting"},"common":true},
       "II":{"trans":true,"meanings":["to beat repeatedly"],"en":{"past":"beat repeatedly","pp":"beaten repeatedly","pres3":"beats repeatedly","ing":"beating repeatedly"}},
       "III":{"trans":true,"meanings":["to speculate / to trade with"],"en":{"past":"speculated","pp":"speculated","pres3":"speculates","ing":"speculating"}},
       "VI":{"trans":false,"meanings":["to conflict / to clash"],"en":{"past":"conflicted","pres3":"conflicts","ing":"conflicting"}},
       "VIII":{"trans":false,"meanings":["to be agitated / disturbed"],"en":{"past":"was agitated","pres3":"is agitated","ing":"being agitated"}}
     }},
     {"root":["ج","ل","س"],"type":"salim","forms":{
-      "I":{"bab":"ai","trans":false,"masdar":"جُلُوس","meanings":["to sit"],"en":{"past":"sat","pres3":"sits","ing":"sitting"}},
+      "I":{"bab":"ai","trans":false,"masdar":"جُلُوس","meanings":["to sit"],"en":{"past":"sat","pres3":"sits","ing":"sitting"},"common":true},
       "III":{"trans":true,"meanings":["to sit with"],"en":{"past":"sat with","pp":"sat with","pres3":"sits with","ing":"sitting with"}},
       "IV":{"trans":true,"meanings":["to seat (someone)"],"en":{"past":"seated","pp":"seated","pres3":"seats","ing":"seating"}}
     }},
     {"root":["ك","س","ر"],"type":"salim","forms":{
-      "I":{"bab":"ai","trans":true,"masdar":"كَسْر","meanings":["to break"],"en":{"past":"broke","pp":"broken","pres3":"breaks","ing":"breaking"}},
+      "I":{"bab":"ai","trans":true,"masdar":"كَسْر","meanings":["to break"],"en":{"past":"broke","pp":"broken","pres3":"breaks","ing":"breaking"},"common":true},
       "II":{"trans":true,"meanings":["to smash to pieces"],"en":{"past":"smashed","pp":"smashed","pres3":"smashes","ing":"smashing"}},
       "V":{"trans":false,"meanings":["to be shattered"],"en":{"past":"shattered","pres3":"shatters","ing":"shattering"}},
       "VII":{"trans":false,"meanings":["to get broken"],"en":{"past":"got broken","pres3":"gets broken","ing":"getting broken"}}
     }},
     {"root":["غ","ف","ر"],"type":"salim","forms":{
-      "I":{"bab":"ai","trans":true,"masdar":"مَغْفِرَة","meanings":["to forgive"],"en":{"past":"forgave","pp":"forgiven","pres3":"forgives","ing":"forgiving"}},
+      "I":{"bab":"ai","trans":true,"masdar":"مَغْفِرَة","meanings":["to forgive"],"en":{"past":"forgave","pp":"forgiven","pres3":"forgives","ing":"forgiving"},"common":true},
       "X":{"trans":true,"meanings":["to seek forgiveness"],"en":{"past":"sought forgiveness","pp":"asked for forgiveness","pres3":"seeks forgiveness","ing":"seeking forgiveness"}}
     }},
     {"root":["ف","ت","ح"],"type":"salim","forms":{
-      "I":{"bab":"aa","trans":true,"masdar":"فَتْح","meanings":["to open"],"en":{"past":"opened","pp":"opened","pres3":"opens","ing":"opening"}},
+      "I":{"bab":"aa","trans":true,"masdar":"فَتْح","meanings":["to open"],"en":{"past":"opened","pp":"opened","pres3":"opens","ing":"opening"},"common":true},
       "III":{"trans":true,"meanings":["to broach (a subject) with"],"en":{"past":"broached","pp":"broached","pres3":"broaches","ing":"broaching"}},
       "V":{"trans":false,"meanings":["to open up / to blossom"],"en":{"past":"opened up","pres3":"opens up","ing":"opening up"}},
       "VII":{"trans":false,"meanings":["to be opened"],"en":{"past":"was opened","pres3":"gets opened","ing":"getting opened"}},
       "VIII":{"trans":true,"meanings":["to inaugurate / to commence"],"en":{"past":"inaugurated","pp":"inaugurated","pres3":"inaugurates","ing":"inaugurating"}}
     }},
     {"root":["ج","م","ع"],"type":"salim","forms":{
-      "I":{"bab":"aa","trans":true,"masdar":"جَمْع","meanings":["to gather"],"en":{"past":"gathered","pp":"gathered","pres3":"gathers","ing":"gathering"}},
+      "I":{"bab":"aa","trans":true,"masdar":"جَمْع","meanings":["to gather"],"en":{"past":"gathered","pp":"gathered","pres3":"gathers","ing":"gathering"},"common":true},
       "II":{"trans":true,"meanings":["to collect / to assemble"],"en":{"past":"collected","pp":"collected","pres3":"collects","ing":"collecting"}},
       "IV":{"trans":true,"meanings":["to agree unanimously on"],"en":{"past":"agreed on","pp":"agreed on","pres3":"agrees on","ing":"agreeing on"}},
       "V":{"trans":false,"meanings":["to gather together"],"en":{"past":"gathered","pres3":"gathers","ing":"gathering"}},
@@ -83,18 +83,18 @@
       "X":{"trans":true,"meanings":["to memorize / to learn by heart"],"en":{"past":"memorized","pp":"memorized","pres3":"memorizes","ing":"memorizing"}}
     }},
     {"root":["س","م","ع"],"type":"salim","forms":{
-      "I":{"bab":"ia","trans":true,"masdar":"سَمْع","meanings":["to hear"],"en":{"past":"heard","pp":"heard","pres3":"hears","ing":"hearing"}},
+      "I":{"bab":"ia","trans":true,"masdar":"سَمْع","meanings":["to hear"],"en":{"past":"heard","pp":"heard","pres3":"hears","ing":"hearing"},"common":true},
       "IV":{"trans":true,"meanings":["to make (someone) hear"],"en":{"past":"made hear","pp":"made to hear","pres3":"makes hear","ing":"making hear"}},
       "V":{"trans":false,"meanings":["to eavesdrop / to listen in"],"en":{"past":"eavesdropped","pres3":"eavesdrops","ing":"eavesdropping"}},
       "VI":{"trans":false,"meanings":["to become widely known"],"en":{"past":"became widely known","pres3":"becomes widely known","ing":"becoming widely known"}},
       "VIII":{"trans":true,"meanings":["to listen"],"en":{"past":"listened","pp":"listened to","pres3":"listens","ing":"listening"}}
     }},
     {"root":["ش","ر","ب"],"type":"salim","forms":{
-      "I":{"bab":"ia","trans":true,"masdar":"شُرْب","meanings":["to drink"],"en":{"past":"drank","pp":"drunk","pres3":"drinks","ing":"drinking"}},
+      "I":{"bab":"ia","trans":true,"masdar":"شُرْب","meanings":["to drink"],"en":{"past":"drank","pp":"drunk","pres3":"drinks","ing":"drinking"},"common":true},
       "IV":{"trans":true,"meanings":["to give (someone) to drink"],"en":{"past":"gave to drink","pp":"given to drink","pres3":"gives to drink","ing":"giving to drink"}}
     }},
     {"root":["ع","ل","م"],"type":"salim","forms":{
-      "I":{"bab":"ia","trans":true,"masdar":"عِلْم","meanings":["to know"],"en":{"past":"knew","pp":"known","pres3":"knows","ing":"knowing"}},
+      "I":{"bab":"ia","trans":true,"masdar":"عِلْم","meanings":["to know"],"en":{"past":"knew","pp":"known","pres3":"knows","ing":"knowing"},"common":true},
       "II":{"trans":true,"meanings":["to teach"],"en":{"past":"taught","pp":"taught","pres3":"teaches","ing":"teaching"}},
       "IV":{"trans":true,"meanings":["to inform / to notify"],"en":{"past":"informed","pp":"informed","pres3":"informs","ing":"informing"}},
       "V":{"trans":true,"meanings":["to learn"],"en":{"past":"learned","pp":"learned","pres3":"learns","ing":"learning"}},
@@ -147,21 +147,21 @@
       "IX":{"trans":false,"meanings":["to turn yellow"],"en":{"past":"turned yellow","pres3":"turns yellow","ing":"turning yellow"}}
     }},
     {"root":["ح","ك","م"],"type":"salim","forms":{
-      "I":{"bab":"au","trans":true,"masdar":"حُكْم","meanings":["to judge / to rule"],"en":{"past":"judged","pp":"judged","pres3":"judges","ing":"judging"}},
+      "I":{"bab":"au","trans":true,"masdar":"حُكْم","meanings":["to judge / to rule"],"en":{"past":"judged","pp":"judged","pres3":"judges","ing":"judging"},"common":true},
       "II":{"trans":true,"meanings":["to appoint as arbitrator"],"en":{"past":"appointed as arbitrator","pp":"appointed as arbitrator","pres3":"appoints as arbitrator","ing":"appointing as arbitrator"}},
       "IV":{"trans":true,"meanings":["to perfect / to master"],"en":{"past":"perfected","pp":"perfected","pres3":"perfects","ing":"perfecting"}},
       "V":{"trans":false,"meanings":["to control / to dominate"],"en":{"past":"took control","pres3":"takes control","ing":"taking control"}},
       "X":{"trans":false,"meanings":["to become firmly established"],"en":{"past":"became established","pres3":"becomes established","ing":"becoming established"}}
     }},
     {"root":["ع","م","ل"],"type":"salim","forms":{
-      "I":{"bab":"ia","trans":true,"masdar":"عَمَل","meanings":["to work / to do"],"en":{"past":"worked","pp":"worked","pres3":"works","ing":"working"}},
+      "I":{"bab":"ia","trans":true,"masdar":"عَمَل","meanings":["to work / to do"],"en":{"past":"worked","pp":"worked","pres3":"works","ing":"working"},"common":true},
       "III":{"trans":true,"meanings":["to treat / to deal with"],"en":{"past":"treated","pp":"treated","pres3":"treats","ing":"treating"}},
       "IV":{"trans":true,"meanings":["to put to work / to apply"],"en":{"past":"applied","pp":"applied","pres3":"applies","ing":"applying"}},
       "VI":{"trans":false,"meanings":["to deal with one another"],"en":{"past":"dealt with one another","pres3":"deal with one another","ing":"dealing with one another"}},
       "X":{"trans":true,"meanings":["to use / to employ"],"en":{"past":"used","pp":"used","pres3":"uses","ing":"using"}}
     }},
     {"root":["د","ر","س"],"type":"salim","forms":{
-      "I":{"bab":"au","trans":true,"masdar":"دِرَاسَة","meanings":["to study"],"en":{"past":"studied","pp":"studied","pres3":"studies","ing":"studying"}},
+      "I":{"bab":"au","trans":true,"masdar":"دِرَاسَة","meanings":["to study"],"en":{"past":"studied","pp":"studied","pres3":"studies","ing":"studying"},"common":true},
       "II":{"trans":true,"meanings":["to teach"],"en":{"past":"taught","pp":"taught","pres3":"teaches","ing":"teaching"}},
       "III":{"trans":true,"meanings":["to study with"],"en":{"past":"studied with","pp":"studied with","pres3":"studies with","ing":"studying with"}},
       "VI":{"trans":false,"meanings":["to study together"],"en":{"past":"studied together","pres3":"study together","ing":"studying together"}}
