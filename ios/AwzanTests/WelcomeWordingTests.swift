@@ -13,7 +13,7 @@ struct WelcomeWordingTests {
     @Test func theStepsAndTheButton() {
         #expect([WelcomeWording.readAVerb, WelcomeWording.breakItDown, WelcomeWording.learnFromEveryMistake]
                 == ["Read an Arabic verb", "Break it down", "Learn from every mistake"])
-        #expect(WelcomeWording.breakItDownLine == "Pick its tense, iʿrāb and pronoun.")
+        #expect(WelcomeWording.breakItDownLine == "Pick its tense, gender, person and number.")
         #expect(WelcomeWording.learnFromEveryMistakeLine == "Compare side by side to see what’s wrong.")
         #expect(WelcomeWording.stepNumber(2) == "Step 2")
         #expect(WelcomeWording.start == "Start")

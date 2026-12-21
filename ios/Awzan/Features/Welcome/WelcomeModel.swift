@@ -6,7 +6,7 @@ import Observation
 /// starts on the wordmark and moves on one beat at a time until it settles. Start takes
 /// the welcome down onto Home and saves it as left, through the app model.
 ///
-///     model.example         يَكْتُبُونَ, its facts and the pick beside it
+///     model.example         كَتَبُوا, its facts and the pick beside it
 ///     model.introPhase      .logo → .tagline → … → .learnFromEveryMistake
 ///     model.start()         Home; the welcome is down
 ///

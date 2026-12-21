@@ -23,12 +23,12 @@ extension AppModel {
         tabStacks.popToRoot(.home)
     }
 
-    /// A new welcome model: يَكْتُبُونَ as its example, and Start taking the welcome down.
+    /// A new welcome model: كَتَبُوا as its example, and Start taking the welcome down.
     ///
     /// Used by: the welcome screen; WelcomeModelTests.
     func makeWelcomeModel() -> WelcomeModel {
         WelcomeModel(
-            example: WelcomeExample.make(from: .yaktubuna, lexicon: lexicon, conjugation: conjugation),
+            example: WelcomeExample.make(from: .katabu, lexicon: lexicon, conjugation: conjugation),
             leave: { self.leaveWelcome() })
     }
 }

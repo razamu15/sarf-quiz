@@ -1,4 +1,4 @@
-// The welcome screen's example (يَكْتُبُونَ, its parse card labels, the pick beside it), its intro's beats, and its Start, which lands on Home.
+// The welcome screen's example (كَتَبُوا, its parse card labels, the pick beside it), its intro's beats, and its Start, which lands on Home.
 
 import Foundation
 import SarfQuiz
@@ -23,26 +23,26 @@ final class WelcomeModelTests {
         UserDefaults.standard.removePersistentDomain(forName: storageName)
     }
 
-    @Test func theExampleIsYaktubunaWithTheQuizsOwnLabels() {
+    @Test func theExampleIsKatabuWithTheQuizsOwnLabels() {
         let example = app.makeWelcomeModel().example
-        #expect(example.word == "يَكْتُبُونَ")
-        #expect(example.factLabels == ["present", "marfūʿ", "they (m, 3+)"])
+        #expect(example.word == "كَتَبُوا")
+        #expect(example.factLabels == ["past", "masculine", "3rd", "plural"])
     }
 
-    /// The third step's columns: manṣūb picked beside marfūʿ, labelled as the Explain card
+    /// The third step's columns: feminine picked beside masculine, labelled as the Explain card
     /// labels them, with the two words made as the Explain card makes them.
     @Test func theThirdStepSetsThePickBesideTheWord() throws {
         let example = app.makeWelcomeModel().example
-        #expect(example.pickedLabel == ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"))
-        #expect(example.pickedLabel == QuizModel.chipLabel(.irabState(.nasb)))
-        #expect(example.rightLabel == QuizModel.chipLabel(.irabState(.raf)))
-        let root = try #require(app.lexicon.root(forKey: IntroductionExample.yaktubuna.rootKey))
-        let pair = try #require(IntroductionExample.yaktubuna.pickedWordPair(root: root, conjugation: app.conjugation))
+        #expect(example.pickedLabel == ChipLabel(english: "feminine", arabic: "مُؤَنَّث"))
+        #expect(example.rightLabel == ChipLabel(english: "masculine", arabic: "مُذَكَّر"))
+        #expect(example.pickedLabel == QuizModel.chipLabel(.grammaticalGender(.feminine)))
+        #expect(example.rightLabel == QuizModel.chipLabel(.grammaticalGender(.masculine)))
+        let root = try #require(app.lexicon.root(forKey: GenderPickExample.katabu.rootKey))
+        let pair = try #require(GenderPickExample.katabu.pickedWordPair(root: root, conjugation: app.conjugation))
         #expect(example.words == WhyCardWords(pair))
-        // Bare, with no particle: the screen introduces the two words alone.
-        #expect(example.words?.picked == .made(WhyCardWord(particle: nil, word: "يَكْتُبُوا",
+        #expect(example.words?.picked == .made(WhyCardWord(particle: nil, word: "كَتَبْنَ",
                                                            differingLetters: pair.pickedWordDiffering)))
-        #expect(example.words?.right == WhyCardWord(particle: nil, word: "يَكْتُبُونَ",
+        #expect(example.words?.right == WhyCardWord(particle: nil, word: "كَتَبُوا",
                                                     differingLetters: pair.cardWordDiffering))
     }
 
