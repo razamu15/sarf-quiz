@@ -145,42 +145,70 @@ public struct PlanDraft: Hashable, Sendable {
                         verbRange: covered.verbRange == .commonVerbs ? .commonVerbs : verbRange)
     }
 
-    // CHOICE: the first coverage a draft follows ticks all of it, so a student is asked
-    // what they said they covered; one that covers everything leaves the first-open choices.
+    // CHOICE: the first coverage ticks nothing, so Practice opens on the first-open choices
+    // that are covered; only a topic added later is ticked.
     /// Brings the choices up to date after the coverage changed: ticks what was just
     /// covered, drops what no longer is, and fills an axis that dropping left empty with
-    /// all that is covered. An axis the student emptied stays empty.
+    /// all that is covered. An axis the student emptied stays empty while they can still
+    /// see its chips; one with a single covered value has none, so it always holds that value.
     ///
-    ///     covered the past, then the present too      muḍāriʿ and marfūʿ are ticked
-    ///     covered the past and present, then the present alone   māḍī is dropped
+    ///     first open, covered the past               māḍī · maʿrūf · I
+    ///     covered the past, then the present too     muḍāriʿ and marfūʿ are ticked
+    ///     covered both, then the present alone       māḍī is dropped
     ///
-    /// `previous` is nil the first time, `coverage` when it was forgotten; then the choices
-    /// stay and every verb is drawn from again.
+    /// `previous` is nil the first time, `coverage` when the student was never asked or it
+    /// was forgotten; then the choices stay and every verb is drawn from.
     ///
-    /// Used by: the Practice screen's model, at launch and after each change of coverage.
+    /// Used by: the Practice screen's model, at launch and after each change of coverage;
+    /// PlanDraftCoverageTests.
     public mutating func follow(_ coverage: Coverage?, after previous: Coverage?, playableTypes: [VerbType]) {
         guard let coverage else {
             verbRange = .everyVerb
             return
         }
-        if previous == nil && coverage.coversEverything(playableTypes: playableTypes) {
-            verbRange = .everyVerb
-            return
-        }
+        if let previous { tickWhatIsNew(in: coverage, since: previous) }
         let covered = coverage.choices
-        let before = previous?.choices
-        tenses.follow(covered.tenses, after: before?.tenses ?? [])
-        voices.follow(covered.voices, after: before?.voices ?? [])
-        moods.follow(covered.moods, after: before?.moods ?? [])
-        forms.follow(covered.forms, after: before?.forms ?? [])
-        verbTypes.follow(covered.verbTypes, after: before?.verbTypes ?? [])
+        tenses.keepCovered(covered.tenses)
+        voices.keepCovered(covered.voices)
+        moods.keepCovered(covered.moods)
+        forms.keepCovered(covered.forms)
+        verbTypes.keepCovered(covered.verbTypes)
         verbRange = covered.verbRange
+        // One table on its own is asked whole: Practice shows the table, not its tense, voice and moods.
+        if coverage.tables.compactMap(\.chartChoices).count == 1 {
+            tenses = covered.tenses
+            voices = covered.voices
+            moods = covered.moods
+        }
+        // One kind of verb on its own has no chip, whichever of its engine types were ticked.
+        let playableCovered = covered.verbTypes.intersection(playableTypes)
+        if VerbTypeGroup.allCases.filter({ !playableCovered.isDisjoint(with: $0.verbTypes) }).count == 1 {
+            verbTypes.formUnion(playableCovered)
+        }
         // The quiz type is a single choice, so one with nothing to ask moves to one that has.
         if quizType.wordsSitInCharts {
             if covered.tenses.isEmpty && covered.offersDerivedNouns { quizType = .derived }
         } else if !covered.offersDerivedNouns {
             quizType = .identify
         }
+    }
+
+    /// Ticks every choice of a table, verb type or form that `previous` lacked, so a table
+    /// just added is asked even where the student had unticked its tense or voice.
+    ///
+    ///     adds the past passive   māḍī and majhūl are ticked
+    ///
+    /// Used by: follow(_:after:playableTypes:).
+    private mutating func tickWhatIsNew(in coverage: Coverage, since previous: Coverage) {
+        for table in coverage.tables.subtracting(previous.tables) {
+            // The derived nouns have no chart choices; their kinds stay as ticked.
+            guard let choices = table.chartChoices else { continue }
+            tenses.insert(choices.tense)
+            if let voice = choices.voice { voices.insert(voice) }
+            moods.formUnion(choices.moods)
+        }
+        forms.formUnion(coverage.forms.subtracting(previous.forms))
+        verbTypes.formUnion(coverage.choices.verbTypes.subtracting(previous.choices.verbTypes))
     }
 }
 
@@ -192,14 +220,17 @@ private extension Set {
         if remove(value) == nil { insert(value) }
     }
 
-    /// Adds what `covered` has and `before` did not, takes out what `covered` lacks, and
-    /// becomes all of `covered` if that emptied it.
+    /// Takes out what is not covered. It becomes all of `covered` if that emptied it, or if
+    /// it is empty with one value covered, which has no chip to tick.
+    ///
+    ///     I, II, X · covered I           I
+    ///     marfūʿ · covered manṣūb, majzūm   manṣūb, majzūm
+    ///     nothing · covered I, II        nothing: the student unticked them
     ///
     /// Used by: the draft's follow(_:after:playableTypes:), once for each axis.
-    mutating func follow(_ covered: Set, after before: Set) {
+    mutating func keepCovered(_ covered: Set) {
         let hadChoices = !isEmpty
-        formUnion(covered.subtracting(before))
         formIntersection(covered)
-        if hadChoices && isEmpty { self = covered }
+        if isEmpty && (hadChoices || covered.count == 1) { self = covered }
     }
 }
