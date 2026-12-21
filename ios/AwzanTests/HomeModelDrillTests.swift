@@ -43,28 +43,28 @@ struct HomeModelDrillTests {
         let shipped = rig.shippedTypes
         let model = rig.model(reads: try rig.reads(), playableTypes: { shipped }, openQuiz: quizzes.open)
         model.refresh()
-        await model.start(drill)
+        await model.start(.drill(drill))
         try #require(quizzes.opened.count == 1)
         #expect(quizzes.opened[0].sessionKind == .preset(drill))
         #expect(quizzes.opened[0].pool.plan == drill.plan(playableTypes: shipped))
         #expect(quizzes.opened[0].pool.wordCount > 0)
-        #expect(model.cannotStart[drill] == nil)
+        #expect(model.cannotStart[.drill(drill)] == nil)
     }
 
     /// A drill is five words to parse.
     @Test func aDrillsPlanIsFiveWordsToParse() throws {
         let shipped = rig.shippedTypes
         let model = rig.model(reads: try rig.reads(), playableTypes: { shipped })
-        #expect(model.plan(of: .mutall).length == .fixed(5))
-        #expect(model.plan(of: .mutall).quizType == .identify)
+        #expect(model.plan(of: .drill(.mutall))?.length == .fixed(5))
+        #expect(model.plan(of: .drill(.mutall))?.quizType == .identify)
     }
 
     /// With no type playable, no drill has a word: Start opens nothing and says why.
     @Test func aDrillWithNoWordCannotStart() async throws {
         let model = rig.model(reads: try rig.reads())
         model.refresh()
-        await model.start(.salim)
-        #expect(model.cannotStart[.salim] == .noWords)
+        await model.start(.drill(.salim))
+        #expect(model.cannotStart[.drill(.salim)] == .noWords)
     }
 
     /// Words that give no question: nothing goes up, and the drill says so.
@@ -74,9 +74,9 @@ struct HomeModelDrillTests {
         let shipped = rig.shippedTypes
         let model = rig.model(reads: try rig.reads(), playableTypes: { shipped }, openQuiz: quizzes.open)
         model.refresh()
-        await model.start(.salim)
+        await model.start(.drill(.salim))
         #expect(quizzes.opened.count == 1)
-        #expect(model.cannotStart[.salim] == .gaveNoQuestion)
+        #expect(model.cannotStart[.drill(.salim)] == .gaveNoQuestion)
     }
 
     /// A Start whose words land after another tab's Start put a quiz up is stale: it
@@ -87,9 +87,9 @@ struct HomeModelDrillTests {
         let shipped = rig.shippedTypes
         let model = rig.model(reads: try rig.reads(), playableTypes: { shipped }, openQuiz: quizzes.open)
         model.refresh()
-        await model.start(.salim)
+        await model.start(.drill(.salim))
         #expect(quizzes.opened.count == 1)
-        #expect(model.cannotStart[.salim] == nil)
+        #expect(model.cannotStart[.drill(.salim)] == nil)
     }
 
     /// A tap while a Start waits for its words does nothing, so one quiz opens.
@@ -98,8 +98,8 @@ struct HomeModelDrillTests {
         let shipped = rig.shippedTypes
         let model = rig.model(reads: try rig.reads(), playableTypes: { shipped }, openQuiz: quizzes.open)
         model.refresh()
-        let first = Task { await model.start(.mazeed) }
-        let second = Task { await model.start(.salim) }
+        let first = Task { await model.start(.drill(.mazeed)) }
+        let second = Task { await model.start(.drill(.salim)) }
         await first.value
         await second.value
         #expect(quizzes.opened.count == 1)
@@ -112,13 +112,13 @@ struct HomeModelDrillTests {
         let playable = PlayableTypes()
         let model = rig.model(reads: try rig.reads(), playableTypes: { playable.types }, openQuiz: quizzes.open)
         model.refresh()
-        await model.start(.salim)
-        #expect(model.cannotStart[.salim] == .noWords)
+        await model.start(.drill(.salim))
+        #expect(model.cannotStart[.drill(.salim)] == .noWords)
 
         playable.types = shipped
         model.refresh()
-        #expect(model.cannotStart[.salim] == nil)
-        await model.start(.salim)
+        #expect(model.cannotStart[.drill(.salim)] == nil)
+        await model.start(.drill(.salim))
         #expect(quizzes.opened.map(\.sessionKind) == [.preset(.salim)])
     }
 }

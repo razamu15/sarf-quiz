@@ -30,7 +30,7 @@ final class AppModelHomeTests {
         let app = try AppModel.load(settings: settings, historyStore: ModelConfiguration(isStoredInMemoryOnly: true))
         let home = app.makeHomeModel()
         for drill in DrillPreset.allCases {
-            #expect(home.plan(of: drill).length == .fixed(5), "\(drill)")
+            #expect(home.plan(of: .drill(drill))?.length == .fixed(5), "\(drill)")
         }
     }
 
@@ -47,7 +47,7 @@ final class AppModelHomeTests {
     @Test func aDrillPlayedFromHomeShowsOnHome() async throws {
         let home = app.makeHomeModel()
         home.refresh()
-        await home.start(.mutall)
+        await home.start(.drill(.mutall))
         let cover = try #require(app.quizCover)
         #expect(cover.run.sessionKind == .preset(.mutall))
         #expect(cover.run.plan == DrillPreset.mutall.plan(playableTypes: app.playableTypes))

@@ -1,4 +1,4 @@
-// The values Home's model reads and hands its sections: the last drill played, whether any answer is saved, and why a drill can't start.
+// The values Home's model reads and hands its sections: the last drill played, whether any answer is saved, and why a quick quiz can't start.
 
 import SarfQuiz
 
@@ -46,12 +46,13 @@ extension HomeModel {
         case unread
     }
 
-    /// Why a drill can't start. A drill with none can, or will once its words
+    /// Why a quick quiz can't start. One with none can, or will once its words
     /// are found.
     ///
-    /// Used by: HomeModel.cannotStart, the Quick practice section, HomeWording.
+    /// Used by: HomeModel.cannotStart, the two Quick practice sections, HomeWording.
     enum CannotStartReason: Equatable {
-        /// Its plan admits no word: none of its verb types is playable.
+        /// Its plan admits no word: none of its verb types is playable, or what is
+        /// covered has no verb in the lexicon.
         case noWords
         /// Its words gave no question when it was started.
         case gaveNoQuestion
