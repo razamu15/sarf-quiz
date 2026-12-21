@@ -9,7 +9,7 @@ import SwiftUI
 /// In a debug build, setting `AWZAN_GALLERY` shows the design-system gallery
 /// instead (see DesignSystemGallery), `AWZAN_TAB` opens the app on a tab, and
 /// `AWZAN_QUIZ` opens a quiz over it. Either of the last two holds the welcome
-/// screen and the quiz callouts back for that launch, unless `AWZAN_GUIDES=show`.
+/// screen, the coverage questions and the quiz callouts back for that launch, unless `AWZAN_GUIDES=show`.
 ///
 /// Used by: AwzanApp.
 struct AppRoot: View {
@@ -107,8 +107,8 @@ struct AppRoot: View {
         return opensWhereAsked ? .heldBack : .shownUntilSeen
     }
 
-    /// Holds the welcome screen and the quiz callouts back for this launch when its
-    /// switches say so.
+    /// Holds the welcome screen, the coverage questions and the quiz callouts back for
+    /// this launch when its switches say so.
     ///
     /// Used by: body (with the app's own environment), and AppRootLaunchGuidesTests.
     func holdGuidesBack(environment: [String: String]) {

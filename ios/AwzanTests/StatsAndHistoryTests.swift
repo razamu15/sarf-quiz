@@ -67,7 +67,7 @@ final class StatsAndHistoryTests {
 
     private func studySection(openedWith opens: @escaping () -> Void = {}) throws -> RenderedView {
         let model = MoreModel(settings: app.settings, bundle: .main)
-        return try RenderedView(MoreStudySection(model: model, openStatsAndHistory: opens).frame(width: 360))
+        return try RenderedView(MoreStudySection(model: model, openCoverageList: {}, openStatsAndHistory: opens).frame(width: 360))
     }
 
     /// The row is one more row of the Study group, under its settings, and the Show

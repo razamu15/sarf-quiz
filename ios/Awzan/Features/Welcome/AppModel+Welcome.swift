@@ -11,14 +11,19 @@ extension AppModel {
         welcome = .fromMore
     }
 
-    // CHOICE: Start lands on Home from More's How it works too, as it does at the first launch.
-    /// Takes the welcome screen down onto Home, at its root, and saves it as left so it
-    /// does not show at the next launch.
+    // CHOICE: Start lands on Home from More's How it works too, as it does once the
+    // coverage questions are answered.
+    /// Takes the welcome screen down and saves it as left, so it does not show at the next
+    /// launch. A student never asked what they have covered is asked now; the tabs under the
+    /// questions, and everyone else, are on Home at its root.
     ///
-    /// Used by: the welcome's model, through makeWelcomeModel(); WelcomeVisitTests.
+    /// Used by: the welcome's model, through makeWelcomeModel(); WelcomeVisitTests,
+    /// CoverageVisitTests.
     func leaveWelcome() {
         guidesSeen.leaveWelcome(.started)
         welcome = nil
+        coverageVisit = CoverageVisit.atLaunch(seen: guidesSeen.welcomeExit, coverage: coverage.coverage,
+                                               inThisLaunch: guidesInThisLaunch)
         selectedTab = .home
         tabStacks.popToRoot(.home)
     }
