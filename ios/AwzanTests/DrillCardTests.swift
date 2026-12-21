@@ -43,6 +43,19 @@ struct DrillCardTests {
         #expect(start.maxY < printed.minY, "\(start) \(printed)")
     }
 
+    /// A foot line goes under Start; with none the card is as it was.
+    @Test func aFootLineGoesUnderStart() throws {
+        func drawn(_ foot: CardFootLink?) throws -> RenderedView {
+            try RenderedView(DrillCard(title: "Quick practice", description: "Pick a set of verbs.",
+                                       drills: [Segment("Sound", english: "Sound")], selection: .constant("Sound"),
+                                       startLabel: "Start", startDisabledReason: nil, foot: foot) {}
+                .frame(width: 360))
+        }
+        let without = try drawn(nil).size.height
+        let with = try drawn(CardFootLink([.plain("Covering"), .strong("everything")]) {}).size.height
+        #expect(with - without > 20, "\(without) \(with)")
+    }
+
     /// Top to bottom: the title, the description, the switch, and Start, whether it
     /// can start or not.
     @Test func itsPartsReadDownInOrder() throws {

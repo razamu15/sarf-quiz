@@ -7,7 +7,7 @@ import SwiftUI
 ///
 ///     ExampleWordsRow(["كَتَبَ", "كَتَبَا", "كَتَبُوا"], look: .boxes)
 ///
-/// Used by: TopicCard; the gallery's CoverageComponentsBench; ExampleWordsRowTests.
+/// Used by: TopicCard; TopicsStartCard; the gallery's CoverageComponentsBench; ExampleWordsRowTests.
 public struct ExampleWordsRow: View {
     private let words: [String]
     private let look: ExampleWordsLook
