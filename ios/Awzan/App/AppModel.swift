@@ -84,7 +84,9 @@ final class AppModel {
     /// The words that show what each table is, on every coverage screen.
     let coverageExamples: CoverageExamples
 
-    /// The coverage questions over everything, or nil when they are not up.
+    /// The coverage questions over everything, or nil when they are not up. Up once the
+    /// welcome has been left and until a coverage is saved; openCoverageList() puts the
+    /// list up again.
     var coverageVisit: CoverageVisit?
 
     /// Whether the guides may show in this launch. Only a debug launch switch holds
@@ -98,6 +100,8 @@ final class AppModel {
         self.settings = settings
         self.guidesSeen = guidesSeen
         welcome = WelcomeVisit.atLaunch(seen: guidesSeen.welcomeExit)
+        coverageVisit = CoverageVisit.atLaunch(seen: guidesSeen.welcomeExit, coverage: coverage.coverage,
+                                               inThisLaunch: .shownUntilSeen)
         self.lexicon = lexicon
         self.conjugation = conjugation
         self.coverage = coverage
@@ -181,14 +185,15 @@ final class AppModel {
                         coverage: CoverageStore(storage: coverageStore))
     }
 
-    /// Keeps the welcome screen and the quiz callouts off for this launch, without
-    /// saving them as seen.
+    /// Keeps the welcome screen, the coverage questions and the quiz callouts off for this
+    /// launch, saving nothing.
     ///
     /// Used by: AppRoot, when a debug launch switch opens the app for a screenshot;
-    /// WelcomeVisitTests.
+    /// WelcomeVisitTests, CoverageVisitTests.
     func holdGuidesBack() {
         guidesInThisLaunch = .heldBack
         welcome = nil
+        coverageVisit = nil
     }
 
     /// Puts a tab back as it is when first opened, after a second tap on it at its

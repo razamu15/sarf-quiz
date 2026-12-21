@@ -75,7 +75,7 @@ struct CoverageStoreTests {
 
     /// A test or a preview never reads what the simulator's student covered.
     @Test func anAppModelLoadsWithNoCoverage() throws {
-        let app = try AppModel.load()
+        let app = try AppModel.load(guidesSeenStore: GuidesSeenStoreInMemory())
         #expect(app.coverage.coverage == nil)
         #expect(app.coverageVisit == nil)
         #expect(app.coverageExamples.words(for: .past) == ["كَتَبَ", "كَتَبَا", "كَتَبُوا"])

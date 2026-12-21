@@ -35,6 +35,8 @@ enum LaunchCoverage {
             fatalError("\(switchName)=\(name) is not \(noneName) or one of \(StudentLevel.allCases.map(\.rawValue))")
         }
         model.coverage.set(Coverage.startingPoint(for: level), startingLevel: level)
+        // The model decided at launch, before this coverage was set, that the questions were due.
+        model.coverageVisit = nil
     }
 }
 #endif

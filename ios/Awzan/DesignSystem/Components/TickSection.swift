@@ -16,7 +16,8 @@ import SwiftUI
 ///         TickRow("Doubled", detail: nil, trailing: .arabic("مُضَاعَف"), isTicked: true) { … }
 ///     }
 ///
-/// Used by: the gallery's CoverageComponentsBench; TickSectionTests.
+/// Used by: the coverage list's three sections; the gallery's CoverageComponentsBench;
+/// TickSectionTests.
 public struct TickSection<Rows: View>: View {
     private let heading: TickSectionHeading?
     private let summary: String?
