@@ -14,6 +14,7 @@ struct HistoryWordingTests {
     @Test func eachKindIsNamedAndAnUnknownOneIsNotGuessed() {
         #expect(HistoryWording.title(of: .known(.preset(.salim))) == "Sound verbs")
         #expect(HistoryWording.title(of: .known(.preset(.mazeed))) == DrillPreset.mazeed.term.english)
+        #expect(HistoryWording.title(of: .known(.coveredMix)) == "What you’ve covered")
         #expect(HistoryWording.title(of: .known(.custom)) == "Custom setup")
         #expect(HistoryWording.title(of: .known(.endless)) == "Endless")
         #expect(HistoryWording.title(of: .known(.replay)) == "Same setup again")

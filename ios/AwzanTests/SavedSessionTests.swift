@@ -13,7 +13,7 @@ struct SavedSessionTests {
         let plan = try JSONEncoder().encode(HistoryContainer.soundVerbsPlan())
         let saved: [(SessionKind, String)] = [
             (.preset(.salim), "salim"), (.preset(.mutall), "mutall"), (.preset(.mazeed), "mazeed"),
-            (.custom, "custom"), (.endless, "endless"), (.replay, "replay"), (.drillTheMisses, "drillTheMisses"),
+            (.coveredMix, "coveredMix"), (.custom, "custom"), (.endless, "endless"), (.replay, "replay"), (.drillTheMisses, "drillTheMisses"),
             (.drillTheWeakSpot, "drillTheWeakSpot"),
         ]
         for (kind, name) in saved {

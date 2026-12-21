@@ -16,7 +16,7 @@ struct PracticeEmptyRowTests {
     /// No form and no tense: the form comes first, on the earlier card.
     @Test func theFirstInCardOrderIsNamed() {
         var draft = PlanDraft.firstOpen(ticking: [])
-        for form in PracticeFormSection.offeredForms where draft.forms.contains(form) { draft.toggle(form) }
+        for form in VerbForm.offeredForms where draft.forms.contains(form) { draft.toggle(form) }
         #expect(PracticeEmptyRow.first(in: draft, playableTypes: playable) == .form)
     }
 

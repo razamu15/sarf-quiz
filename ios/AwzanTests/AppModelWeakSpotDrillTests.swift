@@ -47,9 +47,9 @@ final class AppModelWeakSpotDrillTests {
     private func pools() throws -> (threeRows: WordPool, twoRows: WordPool) {
         let counter = SetupCounter(lexicon: app.lexicon, conjugation: app.conjugation)
         var draft = PlanDraft.firstOpen(length: .fixed(10))
-        let three = counter.count(draft.plan(playableTypes: app.playableTypes), doerQuestionChoice: .pronoun).pool
+        let three = counter.count(draft.plan(playableTypes: app.playableTypes, covered: nil), doerQuestionChoice: .pronoun).pool
         draft.toggle(Tense.mudari)
-        let two = counter.count(draft.plan(playableTypes: app.playableTypes), doerQuestionChoice: .pronoun).pool
+        let two = counter.count(draft.plan(playableTypes: app.playableTypes, covered: nil), doerQuestionChoice: .pronoun).pool
         return (three, two)
     }
 

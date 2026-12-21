@@ -56,7 +56,7 @@ struct SeedPlanChoices {
         for group in VerbTypeGroup.allCases where draft.isPicked(group) != verbTypeGroups.contains(group) {
             draft.toggle(group, playableTypes: playableTypes)
         }
-        return draft.plan(playableTypes: playableTypes)
+        return draft.plan(playableTypes: playableTypes, covered: nil)
     }
 }
 

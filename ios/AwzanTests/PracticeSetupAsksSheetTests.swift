@@ -21,7 +21,7 @@ struct PracticeSetupAsksSheetTests {
 
     /// The draft counted as the Practice model counts it.
     private func counted(_ draft: PlanDraft, doerQuestionChoice: DoerQuestionChoice = .pronoun) -> CountedSetup {
-        rig.counter.count(draft.plan(playableTypes: shipped), doerQuestionChoice: doerQuestionChoice)
+        rig.counter.count(draft.plan(playableTypes: shipped, covered: nil), doerQuestionChoice: doerQuestionChoice)
     }
 
     private typealias Chip = SetupAsksBlock.NotAskedChip

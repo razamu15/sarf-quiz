@@ -74,7 +74,7 @@ final class DoerQuestionStyleSettingTests {
     func aQuizAsksTheDoerAsTheChoiceSays(choice: DoerQuestionChoice) throws {
         settings[.doerQuestionStyle] = choice
         let app = try AppModel.load(settings: settings, historyStore: ModelConfiguration(isStoredInMemoryOnly: true))
-        let pool = WordPool(plan: app.practice.draft.plan(playableTypes: app.playableTypes), lexicon: app.lexicon,
+        let pool = WordPool(plan: app.practice.draft.plan(playableTypes: app.playableTypes, covered: nil), lexicon: app.lexicon,
                             conjugation: app.conjugation)
         #expect(app.openQuiz(drawingFrom: pool, as: .custom) == .opened)
         let run = try #require(app.quizCover?.run)

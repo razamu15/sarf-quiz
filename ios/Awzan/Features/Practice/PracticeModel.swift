@@ -32,6 +32,9 @@ final class PracticeModel {
     /// because a setting can change it while the app is open. The count resolves it
     /// from the pool it walks.
     let doerQuestionChoice: @MainActor () -> DoerQuestionChoice
+    /// What the student has covered, read each time a plan is made, because it can change
+    /// while the app is open. Nil when they were never asked, and then no plan is narrowed.
+    let coverage: @MainActor () -> Coverage?
     /// Counts a plan, its card asking the doer as the choice given resolves, off the
     /// main actor: the counter's `recount` in the app, and one the test holds in the
     /// model's tests.
@@ -60,14 +63,16 @@ final class PracticeModel {
     init(draft: PlanDraft, counter: SetupCounter, firstCount: PracticeFirstCount,
          playableTypes: @escaping @MainActor () -> [VerbType],
          doerQuestionChoice: @escaping @MainActor () -> DoerQuestionChoice,
+         coverage: @escaping @MainActor () -> Coverage?,
          recount: @escaping @Sendable (QuizPlan, DoerQuestionChoice) async throws(CancellationError) -> CountedSetup) {
         self.draft = draft
         self.playableTypes = playableTypes
         self.doerQuestionChoice = doerQuestionChoice
+        self.coverage = coverage
         self.recount = recount
         switch firstCount {
         case .atOnce:
-            counted = counter.count(draft.plan(playableTypes: playableTypes()), doerQuestionChoice: doerQuestionChoice())
+            counted = counter.count(draftPlan(), doerQuestionChoice: doerQuestionChoice())
         case .offTheMainActor:
             // ACCEPTED TRADE-OFF: the Start row, and the ? in it, are missing
             // until this lands, a moment after launch, rather than launch waiting for it.
@@ -148,6 +153,13 @@ final class PracticeModel {
 
     // MARK: The recount
 
+    /// The plan the draft makes now, narrowed to what is playable and what is covered.
+    ///
+    /// Used by: init, recountDraft(), isCurrent(_:), startGaveNoQuestion.
+    private func draftPlan() -> QuizPlan {
+        draft.plan(playableTypes: playableTypes(), covered: coverage()?.choices)
+    }
+
     /// Cancels the running recount, and starts one for the draft's plan, and the
     /// doer question choice, as they are now. When it lands, it is shown only if both are
     /// still current, and every Start waiting gets it.
@@ -157,7 +169,7 @@ final class PracticeModel {
     /// Used by: every intent; recountIfOutOfDate(); currentCount().
     func recountDraft() {
         runningRecount?.cancel()
-        let plan = draft.plan(playableTypes: playableTypes())
+        let plan = draftPlan()
         let doerQuestionChoice = doerQuestionChoice()
         runningRecount = Task {
             // Cancelled before its walk began: a newer change has its own recount.
@@ -194,7 +206,7 @@ final class PracticeModel {
     ///
     /// Used by: recountDraft(), recountIfOutOfDate(), currentCount().
     private func isCurrent(_ count: CountedSetup) -> Bool {
-        count.plan == draft.plan(playableTypes: playableTypes()) && count.doerQuestionChoice == doerQuestionChoice()
+        count.plan == draftPlan() && count.doerQuestionChoice == doerQuestionChoice()
     }
 
     // CHOICE: when the count shown is not the draft's, Start recounts the draft
@@ -263,6 +275,6 @@ final class PracticeModel {
     ///
     /// Used by: PracticeStartRowSection, which then says so and turns Start off.
     var startGaveNoQuestion: Bool {
-        planThatGaveNoQuestion == draft.plan(playableTypes: playableTypes())
+        planThatGaveNoQuestion == draftPlan()
     }
 }

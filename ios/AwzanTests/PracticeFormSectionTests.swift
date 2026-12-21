@@ -10,13 +10,13 @@ struct PracticeFormSectionTests {
     /// The list written out in the section is the conjugation service's own: I–VIII and X.
     @Test func theFormsOfferedAreTheOnesTheEngineConjugates() throws {
         let conjugation = try ConjugationService.load()
-        #expect(PracticeFormSection.offeredForms == VerbForm.allCases.filter { conjugation.conjugates($0) })
-        #expect(PracticeFormSection.offeredForms == [.i, .ii, .iii, .iv, .v, .vi, .vii, .viii, .x])
+        #expect(VerbForm.offeredForms == VerbForm.allCases.filter { conjugation.conjugates($0) })
+        #expect(VerbForm.offeredForms == [.i, .ii, .iii, .iv, .v, .vi, .vii, .viii, .x])
     }
 
     @Test func eachChipSaysItsNumeralAndWazn() {
         let chips = PracticeFormSection.chips(.firstOpen(length: .fixed(10))) { _ in }
-        #expect(chips.map(\.label) == PracticeFormSection.offeredForms.map {
+        #expect(chips.map(\.label) == VerbForm.offeredForms.map {
             ChipLabel(numeral: $0.term.english, arabic: $0.term.arabic)
         })
         #expect(chips[0].label == ChipLabel(numeral: "I", arabic: "مُجَرَّد"))

@@ -39,7 +39,7 @@ enum PracticeCardAnswers {
         } else {
             groups = picked.map { PillLabel($0.term.english, arabic: $0.term.arabic) }
         }
-        let offeredForms = Set(PracticeFormSection.offeredForms)
+        let offeredForms = Set(VerbForm.offeredForms)
         let forms: PillLabel
         if draft.forms.isDisjoint(with: offeredForms) {
             forms = PillLabel(PracticeWording.noFormTicked)
