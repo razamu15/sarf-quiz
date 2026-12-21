@@ -53,8 +53,7 @@ struct PracticeShortCard<Content: View>: View {
 #Preview("PracticeShortCard · one table, Night", traits: .sizeThatFitsLayout) {
     PracticeShortCard(title: "Which charts",
                       notCoveredYet: NotCoveredYetRow("Not covered yet", detail: "6 tables") {}) {
-        TopicCard("The past", termLatin: "māḍī", termArabic: "مَاضٍ", words: ["كَتَبَ", "كَتَبَا", "كَتَبُوا"],
-                  accessory: nil)
+        Pill("The past", arabic: "كَتَبَ كَتَبَا كَتَبُوا")
     }
     .frame(width: 358)
     .padding(Midad.space4)
