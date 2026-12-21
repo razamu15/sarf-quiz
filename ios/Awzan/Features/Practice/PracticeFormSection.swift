@@ -12,14 +12,25 @@ import SwiftUI
 /// Used by: PracticeScreen, in the Which verbs card; the previews below.
 struct PracticeFormSection: View {
     let model: PracticeModel
+    /// What the student has covered; nil when nothing is left out.
+    var partial: PracticePartialCoverage? = nil
 
     var body: some View {
-        let chips = Self.chips(model.draft, toggle: model.toggle)
+        let chips = Self.chips(model.draft, partial: partial, toggle: model.toggle)
         ChipGroup(PracticeWording.formLabel, sentence: PracticeWording.formSentence, hint: nil) {
             ForEach(chips.indices, id: \.self) { index in
                 Chip(chips[index].label, isSelected: chips[index].isSelected, action: chips[index].action)
             }
         }
+    }
+
+    /// The forms a student can pick, or those of them they have covered.
+    ///
+    /// Used by: chips(_:partial:toggle:); PracticePartialCoverage, for whether the row is drawn;
+    /// PracticeCardAnswers.
+    nonisolated static func offeredForms(partial: PracticePartialCoverage?) -> [VerbForm] {
+        guard let partial else { return VerbForm.offeredForms }
+        return VerbForm.offeredForms.filter { partial.choices.forms.contains($0) }
     }
 
     // CHOICE: takes the draft and the intent, not the model, so a test reads the
@@ -28,8 +39,9 @@ struct PracticeFormSection: View {
     /// form is in the draft, and toggling its own form when tapped.
     ///
     /// Used by: the body; PracticeFormSectionTests.
-    static func chips(_ draft: PlanDraft, toggle: @escaping @MainActor (VerbForm) -> Void) -> [PracticeChip] {
-        VerbForm.offeredForms.map { form in
+    static func chips(_ draft: PlanDraft, partial: PracticePartialCoverage? = nil,
+                      toggle: @escaping @MainActor (VerbForm) -> Void) -> [PracticeChip] {
+        offeredForms(partial: partial).map { form in
             PracticeChip(ChipLabel(numeral: form.term.english, arabic: form.term.arabic),
                          isSelected: draft.forms.contains(form)) {
                 toggle(form)

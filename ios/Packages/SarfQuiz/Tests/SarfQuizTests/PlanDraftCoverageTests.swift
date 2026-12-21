@@ -50,15 +50,38 @@ struct PlanDraftCoverageTests {
 
     // MARK: Following a change
 
-    /// The first answer ticks everything covered, manṣūb, majzūm and doubled verbs included.
-    @Test func theFirstCoverageIsAllTicked() {
+    /// The first coverage only narrows the first-open choices: manṣūb, majzūm and the
+    /// doubled verbs are covered and not ticked.
+    @Test func theFirstCoverageNarrowsTheFirstOpenChoices() {
         let draft = following(intermediate)
         #expect(draft.tenses == [.madi, .mudari])
         #expect(draft.voices == [.malum])
-        #expect(draft.moods == [.raf, .nasb, .jazm])
+        #expect(draft.moods == [.raf])
         #expect(draft.forms == [.i])
-        #expect(draft.verbTypes == [.salim, .mudaaf])
+        #expect(draft.verbTypes == [.salim])
+        #expect(draft.verbRange == .everyVerb)
+        #expect(following(beginner).tenses == [.madi])
         #expect(following(beginner).verbRange == .commonVerbs)
+    }
+
+    /// First open ticks marfūʿ and maʿrūf; where neither is covered, what is covered fills the axis.
+    @Test func anAxisTheFirstCoverageEmptiesIsFilled() {
+        let endings = following(Coverage(tables: [.mansubAndMajzum], verbs: .verbTypes([.mudaaf]), forms: [.ii, .iii]))
+        #expect(endings.tenses == [.mudari])
+        #expect(endings.moods == [.nasb, .jazm])
+        #expect(endings.forms == [.ii])
+        #expect(endings.verbTypes == [.mudaaf])
+        let passive = following(Coverage(tables: [.passivePast], verbs: .verbTypes([.salim]), forms: [.i]))
+        #expect(passive.voices == [.majhul])
+    }
+
+    /// A student who was never asked keeps the draft as it is.
+    @Test func noCoverageLeavesTheDraft() {
+        var draft = firstOpen
+        draft.toggle(Tense.amr)
+        let before = draft
+        draft.follow(nil, after: nil, playableTypes: playable)
+        #expect(draft == before)
     }
 
     /// An advanced student gets the first-open setup, as one who was never asked does.
@@ -81,12 +104,43 @@ struct PlanDraftCoverageTests {
     /// Only the new topic is ticked: a chip the student unticked stays unticked.
     @Test func whatTheStudentUntickedStaysUnticked() {
         var draft = following(intermediate)
-        draft.toggle(Mood.jazm)
+        draft.toggle(Tense.madi)
         var coverage = intermediate
         coverage.cover(.command)
         draft.follow(coverage, after: intermediate, playableTypes: playable)
-        #expect(draft.tenses == [.madi, .mudari, .amr])
-        #expect(draft.moods == [.raf, .nasb])
+        #expect(draft.tenses == [.mudari, .amr])
+        #expect(draft.moods == [.raf])
+    }
+
+    /// A table just added is asked, though its tense was covered already and unticked.
+    @Test func everyChoiceOfAnAddedTableIsTicked() {
+        var draft = following(intermediate)
+        draft.toggle(Tense.madi)
+        var coverage = intermediate
+        coverage.cover(.passivePast)
+        draft.follow(coverage, after: intermediate, playableTypes: playable)
+        #expect(draft.tenses == [.madi, .mudari])
+        #expect(draft.voices == [.malum, .majhul])
+    }
+
+    @Test func anAddedFormAndGroupAreTicked() {
+        var draft = following(intermediate)
+        var coverage = intermediate
+        coverage.cover(.iv)
+        coverage.cover(.ajwaf)
+        draft.follow(coverage, after: intermediate, playableTypes: playable)
+        #expect(draft.forms == [.i, .iv])
+        #expect(draft.verbTypes == [.salim, .ajwafWaw, .ajwafYa])
+    }
+
+    /// Following the same coverage twice changes nothing the student chose.
+    @Test func anUnchangedCoverageChangesNothing() {
+        var draft = following(intermediate)
+        draft.toggle(Mood.jazm)
+        draft.toggle(Tense.madi)
+        let before = draft
+        draft.follow(intermediate, after: intermediate, playableTypes: playable)
+        #expect(draft == before)
     }
 
     /// With the past unticked and the present taken away, the tenses would be empty, so the past is ticked.
@@ -95,19 +149,53 @@ struct PlanDraftCoverageTests {
         draft.toggle(Tense.madi)
         draft.follow(beginner, after: intermediate, playableTypes: playable)
         #expect(draft.tenses == [.madi])
-        #expect(draft.moods.isEmpty)
+        #expect(draft.moods.isEmpty, "the past has no iʿrāb")
         #expect(draft.verbTypes == [.salim])
         #expect(draft.verbRange == .commonVerbs)
     }
 
     /// An axis the student emptied is theirs: a change elsewhere does not fill it.
     @Test func anAxisTheStudentEmptiedStaysEmpty() {
-        var draft = following(beginner)
-        draft.toggle(VerbForm.i)
-        var coverage = beginner
-        coverage.cover(.present)
-        draft.follow(coverage, after: beginner, playableTypes: playable)
-        #expect(draft.forms.isEmpty)
+        var draft = following(intermediate)
+        draft.toggle(Mood.raf)
+        var coverage = intermediate
+        coverage.cover(.command)
+        draft.follow(coverage, after: intermediate, playableTypes: playable)
+        #expect(draft.moods.isEmpty)
+    }
+
+    /// The student unticked every iʿrāb, then took manṣūb and majzūm away: marfūʿ alone has
+    /// no chip to tick, so it is ticked for them.
+    @Test func anEmptyAxisWithOneCoveredValueIsFilled() {
+        var draft = following(intermediate)
+        draft.toggle(Mood.raf)
+        var coverage = intermediate
+        coverage.uncover(.mansubAndMajzum)
+        draft.follow(coverage, after: intermediate, playableTypes: playable)
+        #expect(draft.moods == [.raf])
+    }
+
+    /// One table on its own is asked whole, whatever was ticked of it before.
+    @Test func oneTableOnItsOwnIsAskedWhole() {
+        var draft = following(intermediate)
+        draft.toggle(Mood.raf)
+        draft.toggle(Mood.nasb)
+        var coverage = intermediate
+        coverage.uncover(.past)
+        coverage.uncover(.present)
+        draft.follow(coverage, after: intermediate, playableTypes: playable)
+        #expect(draft.tenses == [.mudari])
+        #expect(draft.moods == [.nasb, .jazm])
+    }
+
+    /// The student unticked Sound and took Doubled away: Sound alone has no chip, so it is ticked.
+    @Test func oneKindOfVerbOnItsOwnIsTicked() {
+        var draft = following(intermediate)
+        draft.toggle(.salim, playableTypes: playable)
+        var coverage = intermediate
+        coverage.uncover(.mudaaf)
+        draft.follow(coverage, after: intermediate, playableTypes: playable)
+        #expect(draft.verbTypes == [.salim])
     }
 
     @Test func theQuizTypeMovesWhenItHasNothingToAsk() {

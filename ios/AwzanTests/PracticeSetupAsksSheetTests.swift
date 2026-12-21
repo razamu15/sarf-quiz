@@ -178,4 +178,18 @@ struct PracticeSetupAsksSheetTests {
         #expect(PracticeSetupAsksWording.name(of: .pronounSlot(.p1s)) == "I")
         #expect(PracticeSetupAsksWording.name(of: .derivedNounForm(.x)) == "X")
     }
+
+    /// A beginner has covered no iʿrāb, so the pop-up does not name it.
+    @Test func aKindWithNothingCoveredIsNotNamed() {
+        let beginner = Coverage.startingPoint(for: .beginner)
+        let draft = rig.draft(following: beginner)
+        let counted = rig.counter.count(draft.plan(playableTypes: shipped, covered: beginner.choices),
+                                        doerQuestionChoice: .pronoun)
+        guard case .asking(_, let notAsked) = PracticeSetupAsksSheet.rows(
+            counted, partial: rig.partial(beginner), doerRowName: .pronoun) else {
+            Issue.record("a beginner's setup gives questions")
+            return
+        }
+        #expect(notAsked.map(\.label) == ["Form", "Tense", "Voice"])
+    }
 }

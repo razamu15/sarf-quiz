@@ -22,7 +22,7 @@ final class PracticeGuide {
 
     @ObservationIgnored private let seen: GuidesSeen
 
-    /// Used by: starting(seen:inThisLaunch:draft:infoButtonShown:); PracticeGuideTests.
+    /// Used by: starting(seen:inThisLaunch:draft:infoButtonShown:shortCards:); PracticeGuideTests.
     init(steps: [PracticeGuideStep], seen: GuidesSeen) {
         precondition(!steps.isEmpty, "a tour with no steps is no tour")
         self.steps = steps
@@ -34,13 +34,16 @@ final class PracticeGuide {
     ///
     /// Used by: AppModel.startPracticeGuide(); PracticeGuideTests.
     static func starting(seen: GuidesSeen, inThisLaunch: GuidesInThisLaunch,
-                         draft: PlanDraft, infoButtonShown: Bool) -> PracticeGuide? {
+                         draft: PlanDraft, infoButtonShown: Bool,
+                         shortCards: Set<PracticeCard> = []) -> PracticeGuide? {
         switch inThisLaunch {
         case .heldBack:       return nil
         case .shownUntilSeen: break
         }
         guard seen.practiceGuideEnding == nil else { return nil }
-        return PracticeGuide(steps: PracticeGuideWording.steps(for: draft, infoButtonShown: infoButtonShown), seen: seen)
+        return PracticeGuide(
+            steps: PracticeGuideWording.steps(for: draft, infoButtonShown: infoButtonShown, shortCards: shortCards),
+            seen: seen)
     }
 
     /// The step to show; nil once the tour has ended.

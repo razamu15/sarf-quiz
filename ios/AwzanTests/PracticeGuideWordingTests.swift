@@ -47,4 +47,15 @@ struct PracticeGuideWordingTests {
         ])
         #expect(steps.allSatisfy { !$0.line.isEmpty })
     }
+
+    /// Short cards: the charts card has no opened step, with nothing to tick on it, and both say what they hold.
+    @Test func shortCardsSayWhatTheyHold() {
+        let steps = PracticeGuideWording.steps(for: draft(.identify), infoButtonShown: true, shortCards: [.verbs, .charts])
+        #expect(steps.map(\.place) == [
+            .middle, .pointsAt(.card(.quizType)), .pointsAt(.card(.verbs)), .pointsAt(.card(.charts)),
+            .pointsAt(.infoButton), .pointsAt(.lengthAndStart),
+        ])
+        #expect(steps[2].line == "These are the verbs you've covered. When you've been taught more, add them here.")
+        #expect(steps[3].line == "This is the table you've covered. When you've been taught the next one, add it here.")
+    }
 }
