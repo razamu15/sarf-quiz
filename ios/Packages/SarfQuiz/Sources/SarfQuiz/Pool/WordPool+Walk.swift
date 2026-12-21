@@ -18,6 +18,11 @@ extension WordPool {
         // Form IX is in the lexicon but has no words.
         var candidates = lexicon.candidates(types: plan.verbTypes, forms: plan.forms)
             .filter { conjugation.conjugates($0.form) }
+        switch plan.verbRange {
+        case .everyVerb:   break
+        // The mark is on the form's own record: كَتَبَ is common, كَتَّبَ is not.
+        case .commonVerbs: candidates = candidates.filter { $0.root.forms[$0.form]?.isCommon == true }
+        }
 
         // CHOICE: every quiz type is named, with no default, so a new one has to
         // say which walk it takes.

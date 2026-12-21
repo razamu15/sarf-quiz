@@ -69,6 +69,6 @@ extension JudgementCategoryInForm {
             quizType: judgementCategory.questionCategory.quizType,
             tenses: Set(Tense.allCases), voices: Set(Voice.allCases), moods: Set(Mood.allCases),
             forms: forms, verbTypes: Set(playableTypes), derivedNounTypes: Set(DerivedNounType.allCases),
-            length: .fixed(Self.questionsPerDrill)))
+            length: .fixed(Self.questionsPerDrill), verbRange: .everyVerb))
     }
 }

@@ -13,7 +13,7 @@ extension QuizRun {
     ///     the same, genderPersonNumber                      →   cards asking Gender, Person and Number
     ///
     /// Used by: the quiz cover's run starter, for Practice's Start (custom,
-    /// endless), Home's drills (preset), Same setup again (replay) and the stats'
+    /// endless), Home's drills (preset) and mix (coveredMix), Same setup again (replay) and the stats'
     /// Drill these now (drillTheWeakSpot).
     public static func start(drawingFrom pool: WordPool, as sessionKind: SessionKind,
                              doerQuestionStyle: DoerQuestionStyle,
@@ -23,11 +23,13 @@ extension QuizRun {
         switch (sessionKind, pool.plan.length) {
         case (.drillTheMisses, _):
             preconditionFailure("Drill these again asks the questions it is given, and draws none")
-        case (.custom, .endless), (.preset, .endless), (.drillTheWeakSpot, .endless):
+        case (.custom, .endless), (.preset, .endless), (.coveredMix, .endless),
+             (.drillTheWeakSpot, .endless):
             preconditionFailure("a \(sessionKind.rawValue) session has a set length, but its plan is endless")
         case (.endless, .fixed):
             preconditionFailure("an endless session's plan has a set length")
-        case (.custom, .fixed), (.preset, .fixed), (.drillTheWeakSpot, .fixed), (.endless, .endless), (.replay, _):
+        case (.custom, .fixed), (.preset, .fixed), (.coveredMix, .fixed), (.drillTheWeakSpot, .fixed),
+             (.endless, .endless), (.replay, _):
             break
         }
 

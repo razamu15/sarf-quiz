@@ -96,14 +96,14 @@ struct PlanDraftParityTests {
     }
 
     @Test func firstOpenMatches() {
-        #expect(onTheWebPrototypesNouns(PlanDraft.firstOpen(length: Self.defaultLength).plan(playableTypes: dump.playableTypes))
+        #expect(onTheWebPrototypesNouns(PlanDraft.firstOpen(length: Self.defaultLength).plan(playableTypes: dump.playableTypes, covered: nil))
             == dump.firstOpen.quizPlan)
     }
 
     @Test func everyTapMatches() throws {
         var mismatches: [String] = []
         for dumped in dump.taps {
-            let plan = onTheWebPrototypesNouns(try draft(after: dumped.tap).plan(playableTypes: dump.playableTypes))
+            let plan = onTheWebPrototypesNouns(try draft(after: dumped.tap).plan(playableTypes: dump.playableTypes, covered: nil))
             if plan != dumped.plan.quizPlan {
                 mismatches.append("\(dumped.tap): JS \(dumped.plan.quizPlan), Swift \(plan)")
             }

@@ -104,6 +104,14 @@ extension QuizRunStopTests {
         #expect(standardError(result).contains("a salim session has a set length, but its plan is endless"))
     }
 
+    /// Home's mix of what is covered, with an endless plan.
+    @Test func aCoveredMixWithAnEndlessPlanStops() async {
+        let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            try await startDrawing(QuizRunSamples.endlessPlan, as: .coveredMix)
+        }
+        #expect(standardError(result).contains("a coveredMix session has a set length, but its plan is endless"))
+    }
+
     /// A drill of the weak spot, with an endless plan.
     @Test func aWeakSpotDrillWithAnEndlessPlanStops() async {
         let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
