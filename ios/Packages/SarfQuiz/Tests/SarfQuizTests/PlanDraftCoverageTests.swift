@@ -50,29 +50,40 @@ struct PlanDraftCoverageTests {
 
     // MARK: Following a change
 
-    /// The first coverage only narrows the first-open choices: manṣūb, majzūm and the
-    /// doubled verbs are covered and not ticked.
-    @Test func theFirstCoverageNarrowsTheFirstOpenChoices() {
+    /// A first coverage that leaves something out ticks all it covers.
+    @Test func theFirstCoverageTicksAllItCovers() {
         let draft = following(intermediate)
         #expect(draft.tenses == [.madi, .mudari])
         #expect(draft.voices == [.malum])
-        #expect(draft.moods == [.raf])
+        #expect(draft.moods == [.raf, .nasb, .jazm])
         #expect(draft.forms == [.i])
-        #expect(draft.verbTypes == [.salim])
+        #expect(draft.verbTypes == [.salim, .mudaaf])
         #expect(draft.verbRange == .everyVerb)
         #expect(following(beginner).tenses == [.madi])
         #expect(following(beginner).verbRange == .commonVerbs)
     }
 
-    /// First open ticks marfūʿ and maʿrūf; where neither is covered, what is covered fills the axis.
-    @Test func anAxisTheFirstCoverageEmptiesIsFilled() {
+    /// First open ticks marfūʿ, maʿrūf and Form I; none is covered, so none stays.
+    @Test func theFirstCoverageDropsWhatItLacks() {
         let endings = following(Coverage(tables: [.mansubAndMajzum], verbs: .verbTypes([.mudaaf]), forms: [.ii, .iii]))
         #expect(endings.tenses == [.mudari])
         #expect(endings.moods == [.nasb, .jazm])
-        #expect(endings.forms == [.ii])
+        #expect(endings.forms == [.ii, .iii])
         #expect(endings.verbTypes == [.mudaaf])
         let passive = following(Coverage(tables: [.passivePast], verbs: .verbTypes([.salim]), forms: [.i]))
         #expect(passive.voices == [.majhul])
+    }
+
+    /// A coverage one form short of everything is ticked whole; one with that form added
+    /// later keeps what was ticked and ticks the form.
+    @Test func everythingButOneFormIsTickedWhole() {
+        var allButFormX = advanced
+        allButFormX.uncover(.x)
+        var draft = following(allButFormX)
+        #expect(draft.tenses == Set(Tense.allCases))
+        #expect(draft.forms == Set(VerbForm.offeredForms).subtracting([.x]))
+        draft.follow(advanced, after: allButFormX, playableTypes: playable)
+        #expect(draft.forms == Set(VerbForm.offeredForms))
     }
 
     /// A student who was never asked keeps the draft as it is.
@@ -109,7 +120,7 @@ struct PlanDraftCoverageTests {
         coverage.cover(.command)
         draft.follow(coverage, after: intermediate, playableTypes: playable)
         #expect(draft.tenses == [.mudari, .amr])
-        #expect(draft.moods == [.raf])
+        #expect(draft.moods == [.raf, .nasb, .jazm])
     }
 
     /// A table just added is asked, though its tense was covered already and unticked.
@@ -130,7 +141,7 @@ struct PlanDraftCoverageTests {
         coverage.cover(.ajwaf)
         draft.follow(coverage, after: intermediate, playableTypes: playable)
         #expect(draft.forms == [.i, .iv])
-        #expect(draft.verbTypes == [.salim, .ajwafWaw, .ajwafYa])
+        #expect(draft.verbTypes == [.salim, .mudaaf, .ajwafWaw, .ajwafYa])
     }
 
     /// Following the same coverage twice changes nothing the student chose.
@@ -157,7 +168,7 @@ struct PlanDraftCoverageTests {
     /// An axis the student emptied is theirs: a change elsewhere does not fill it.
     @Test func anAxisTheStudentEmptiedStaysEmpty() {
         var draft = following(intermediate)
-        draft.toggle(Mood.raf)
+        for mood in Mood.allCases { draft.toggle(mood) }
         var coverage = intermediate
         coverage.cover(.command)
         draft.follow(coverage, after: intermediate, playableTypes: playable)
@@ -168,7 +179,7 @@ struct PlanDraftCoverageTests {
     /// no chip to tick, so it is ticked for them.
     @Test func anEmptyAxisWithOneCoveredValueIsFilled() {
         var draft = following(intermediate)
-        draft.toggle(Mood.raf)
+        for mood in Mood.allCases { draft.toggle(mood) }
         var coverage = intermediate
         coverage.uncover(.mansubAndMajzum)
         draft.follow(coverage, after: intermediate, playableTypes: playable)
@@ -178,7 +189,6 @@ struct PlanDraftCoverageTests {
     /// One table on its own is asked whole, whatever was ticked of it before.
     @Test func oneTableOnItsOwnIsAskedWhole() {
         var draft = following(intermediate)
-        draft.toggle(Mood.raf)
         draft.toggle(Mood.nasb)
         var coverage = intermediate
         coverage.uncover(.past)

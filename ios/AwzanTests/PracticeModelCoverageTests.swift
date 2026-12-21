@@ -32,12 +32,12 @@ struct PracticeModelCoverageTests {
         #expect(model.counted?.isEmpty == false)
     }
 
-    @Test func anIntermediateStartsOnTheFirstOpenChoicesTheyCovered() {
+    @Test func anIntermediateStartsOnAllTheyCovered() {
         let plan = model(startingAt: .intermediate).counted?.plan
         #expect(plan?.tenses == [.madi, .mudari])
-        #expect(plan?.moods == [.raf])
+        #expect(plan?.moods == [.raf, .nasb, .jazm])
         #expect(plan?.forms == [.i])
-        #expect(plan?.verbTypes == [.salim])
+        #expect(plan?.verbTypes == [.salim, .mudaaf])
     }
 
     @Test func anAdvancedStudentStartsOnThePlanOfOneNeverAsked() {
