@@ -86,8 +86,9 @@ extension OptionKey {
     ///     grammaticalGender(.feminine)   true of she, you (f), I
     ///     irabState(.mabni)              true of a past, a command, هُنَّ and أَنْتُنَّ
     ///
-    /// Used by: Answer.partlyFoundRow(in:root:conjugation:), to find a right chip's cell.
-    fileprivate func names(_ cell: ChartCell) -> Bool {
+    /// Used by: Answer.partlyFoundRow(in:root:conjugation:), to find a right chip's cell;
+    /// PickedCell, for whether a pick is true of the card's own cell.
+    func names(_ cell: ChartCell) -> Bool {
         switch self {
         case .irabState(let state):          return cell.irabState == state
         case .voice(let voice):              return cell.shape.voice == voice

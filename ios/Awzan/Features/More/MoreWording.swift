@@ -22,7 +22,7 @@ extension MoreModel.SettingRow {
     private func spokenName(of option: SettingOption) -> String? {
         switch id {
         case .defaultQuizLength: QuizLengthChoice(stored: option.stored)?.spokenLabel
-        case .aiExplain, .whyButtons, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs,
+        case .aiExplain, .whyButtons, .wholeWordOnAnswerCard, .detailedStats, .compareCharts, .monetization, .mahmuzVerbs, .lafifVerbs,
              .doerRowName, .appearance, .doerQuestionStyle, .showWhatASetupAsks, .showHistory,
              .fullTablePersonLabels, .fullTableLabelLanguage, .fullTableGenderMark:
             nil
@@ -39,6 +39,7 @@ extension MoreModel.SettingRow {
     var note: String? {
         switch id {
         case .whyButtons: "On a missed row, a button that explains the mistake."
+        case .wholeWordOnAnswerCard: "Over your mistakes, the word your answer makes beside the right one."
         case .showWhatASetupAsks: "A ? beside Start on Practice that lists what the quiz will ask."
         case .doerQuestionStyle:
             "Auto asks the full pronoun when a card asks three or more things, and gender, person and number when it asks fewer."

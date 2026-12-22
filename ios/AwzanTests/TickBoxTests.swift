@@ -8,8 +8,8 @@ import Testing
 @MainActor
 struct TickBoxTests {
     /// A chip and an option both tick their box from this one rule.
-    @Test func onlyAPickedAnswerIsTicked() {
-        #expect(AnswerState.allCases.filter(TickBox.isTicked(for:)) == [.picked])
+    @Test func whatWasPickedIsTicked() {
+        #expect(AnswerState.allCases.filter(TickBox.isTicked(for:)) == [.picked, .correct, .wrong])
     }
 
     @Test func anOptionsBoxIs22AndAChipsIs18() {

@@ -38,7 +38,8 @@ public struct ChipLabel: Equatable, Sendable {
 ///     Chip(ChipLabel(english: "she", arabic: "هِيَ"), answer: .picked, picking: .many) { … }
 ///
 /// Its slots always run numeral, English, Arabic, left to right; an answer adds a
-/// tick box before them and its verdict after them.
+/// tick box before them and, once graded, its verdict on its top left corner, so Check
+/// never changes a chip's width.
 ///
 /// Used by: Tables' FormChipsSection, QuizParseAnswers, ChartScope, the gallery's
 /// benches, and ChipTests.
@@ -46,9 +47,6 @@ public struct Chip: View {
     private let label: ChipLabel
     private let role: ChipRole
     private let action: () -> Void
-
-    // CHOICE: the mark is 13pt, sized by eye to the chip's smaller box.
-    @ScaledMetric(relativeTo: .footnote) private var markSize: CGFloat = 13
 
     /// A chip for choosing from a set: Tables' forms.
     ///
@@ -98,7 +96,7 @@ public struct Chip: View {
         let shape = RoundedRectangle(cornerRadius: Midad.radiusSm, style: .continuous)
         return HStack(spacing: Midad.space2) {
             if role.showsTickBox {
-                TickBox(isTicked: role.isTicked, surface: .chip)
+                TickBox(isTicked: role.isTicked, surface: .chip, gradedInk: role.gradedTickBoxInk)
             }
             if let numeral = label.numeral {
                 Text(numeral.bidiIsolated)
@@ -118,16 +116,6 @@ public struct Chip: View {
                     .typeStyle(.arabicLabel)
                     .foregroundStyle(role.arabicInk)
             }
-            if let mark = role.mark {
-                if let verdictText = role.verdictText {
-                    // CHOICE: `caption` (12/500), the nearest style; the design sets the
-                    // word at 11/600, which no type style holds.
-                    Text(verdictText.bidiIsolated)
-                        .typeStyle(.caption)
-                        .foregroundStyle(mark.color)
-                }
-                mark.image(size: markSize)
-            }
         }
         .padding(.horizontal, Midad.space3)
         // CHOICE: 40pt in both roles, the design's chip. An answer chip is a quiz
@@ -137,6 +125,7 @@ public struct Chip: View {
         .foregroundStyle(role.englishInk)
         .overlay(shape.strokeBorder(role.borderColor, style: role.borderStyle))
         .clipShape(shape)
+        .chipVerdictBadge(role.mark, word: role.verdictText, on: Midad.ground)
         // The slots always run numeral, English, Arabic, left to right.
         .environment(\.layoutDirection, .leftToRight)
     }

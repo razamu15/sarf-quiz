@@ -77,6 +77,20 @@ enum QuizCopy {
     /// Used by: the Quiz screen's Check, QuizCopyTests.
     static let check = "Check"
 
+    /// How many of a missed row's right answers were found, after its label.
+    ///
+    ///     found(1, of: 2)   →   1 of 2 found
+    ///
+    /// Used by: QuizModel.ShownParseRow.foundCount; QuizCopyTests.
+    static func found(_ count: Int, of right: Int) -> String {
+        "\(count) of \(right) found"
+    }
+
+    /// The line under the card once a parse card with a mistake is checked.
+    ///
+    /// Used by: QuizModel.checkedHint(hasWhyButtons:); QuizCopyTests.
+    static let tapAMistake = "Tap a mistake to see why."
+
     // MARK: The write-the-word card
 
     /// The line over the facts of the word to write, saying the word is all of them.
@@ -117,6 +131,48 @@ enum QuizCopy {
         precondition(count > 0, "a card with no row wrong has no mistakes to count")
         return count == 1 ? "1 mistake" : "\(count) mistakes"
     }
+
+    /// The gold button that opens the answer sheet after a wrong answer, any kind of question.
+    ///
+    ///     3     See 3 mistakes
+    ///     1     See mistake
+    ///
+    /// Used by: QuizAnswerSheetSection; QuizCopyTests.
+    static func seeMistakes(_ count: Int) -> String {
+        precondition(count > 0, "a wrong answer has at least one mistake, not \(count)")
+        return count == 1 ? "See mistake" : "See \(count) mistakes"
+    }
+
+    /// The same way back into the sheet once the mistakes have been looked at.
+    ///
+    ///     3     See mistakes
+    ///     1     See mistake
+    ///
+    /// Used by: QuizAnswerSheetSection; QuizCopyTests.
+    static func seeMistakesAgain(_ count: Int) -> String {
+        precondition(count > 0, "a wrong answer has at least one mistake, not \(count)")
+        return count == 1 ? "See mistake" : "See mistakes"
+    }
+
+    /// The outlined button that opens and closes the answer sheet after a right answer.
+    ///
+    /// Used by: QuizAnswerSheetSection; QuizCopyTests.
+    static let showDetails = "Show details"
+    static let hideDetails = "Hide details"
+
+    /// The answer sheet's two tabs after a parse card with a mistake.
+    ///
+    ///     mistakesTab(3)   →   Mistakes (3)
+    ///
+    /// Used by: QuizAnswerSheetSection; QuizCopyTests.
+    static func mistakesTab(_ count: Int) -> String { "Mistakes (\(count))" }
+    static let detailsTab = "Details"
+
+    /// The heads over the word every pick makes together and the card's word.
+    ///
+    /// Used by: QuizAnswerSheetSection; QuizCopyTests.
+    static let yourAnswerMakes = "Your answer makes"
+    static let theWordIs = "The word is"
 
     /// What the short sheet's pull bar says after a wrong answer, any kind of question.
     ///

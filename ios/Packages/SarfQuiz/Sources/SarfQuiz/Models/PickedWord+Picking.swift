@@ -32,9 +32,24 @@ extension PickedWord {
         }
     }
 
+    /// The word of a whole cell, in a form the verb is listed in or not.
+    ///
+    ///     Form III, present majhūl marfūʿ, she, for تَنْصُرُ   →   تُنَاصَرُ beside تَنْصُرُ
+    ///
+    /// Used by: Answer.wholeAnswerWords(root:conjugation:), for every pick together.
+    static func inCell(_ cell: ChartCell, form: VerbForm, after particle: GoverningParticle?,
+                       inPlaceOf cardWord: String, root: Root, conjugation: ConjugationService) -> PickedWord {
+        guard root.forms[form] != nil else {
+            return asIfInUnlistedForm(form, inPlaceOf: cardWord, shape: cell.shape, slot: cell.slot, root: root,
+                                      conjugation: conjugation)
+        }
+        return word(inPlaceOf: cardWord, form: form, shape: cell.shape, slot: cell.slot, after: particle, root: root,
+                    conjugation: conjugation)
+    }
+
     /// The word of a cell in a form the verb is listed in.
     ///
-    /// Used by: picking(_:inPlaceOf:form:shape:slot:root:conjugation:).
+    /// Used by: picking(_:inPlaceOf:form:shape:slot:root:conjugation:); inCell(_:form:after:inPlaceOf:root:conjugation:).
     private static func word(inPlaceOf cardWord: String, form: VerbForm, shape: ChartShape, slot: PronounSlot,
                              after particle: GoverningParticle?, root: Root,
                              conjugation: ConjugationService) -> PickedWord {
@@ -50,7 +65,8 @@ extension PickedWord {
 
     /// The word a form the verb isn't listed in would make of its root.
     ///
-    /// Used by: picking(_:inPlaceOf:form:shape:slot:root:conjugation:), for the Form row.
+    /// Used by: picking(_:inPlaceOf:form:shape:slot:root:conjugation:), for the Form row;
+    /// inCell(_:form:after:inPlaceOf:root:conjugation:).
     private static func asIfInUnlistedForm(_ form: VerbForm, inPlaceOf cardWord: String, shape: ChartShape,
                                            slot: PronounSlot, root: Root,
                                            conjugation: ConjugationService) -> PickedWord {

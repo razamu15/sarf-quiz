@@ -21,10 +21,10 @@ public enum AnswerPicking: CaseIterable, Sendable {
     /// Several answers: each has a tick box from the first draw, and Check submits.
     case many
 
-    /// Whether an answer in this state shows a tick box: on a `many` set, until it
-    /// is graded.
+    /// Whether an option in this state shows a tick box: on a `many` set, until it
+    /// is graded. A chip keeps its box after Check (ChipRole.showsTickBox).
     ///
-    /// Used by: ChipRole and AnswerOptionButton; AnswerPickingTests.
+    /// Used by: AnswerOptionButton; AnswerPickingTests.
     public func showsTickBox(in state: AnswerState) -> Bool {
         switch self {
         case .one: false

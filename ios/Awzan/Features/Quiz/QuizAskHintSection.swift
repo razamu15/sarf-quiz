@@ -7,10 +7,11 @@ import SwiftUI
 /// sentence is followed by a word with every ḥaraka and a tick, then the same letters
 /// bare and a cross, in the verdict marks' colours.
 ///
-///     Pick an answer in every row, then tap Check.
+///     Answer every row, then tap Check.
 ///     Put a ḥaraka on every letter: دَرَسَ ✓   درس ✗
 ///
-/// Used by: the Quiz screen, until the question is answered; QuizAskHintSectionTests.
+/// Used by: the Quiz screen, until the question is answered, and on a parse card after it, with
+/// the line that says how to see a mistake; QuizAskHintSectionTests.
 struct QuizAskHintSection: View {
     let hint: String
     /// The two words after the sentence; nil draws the sentence alone.
@@ -72,4 +73,28 @@ struct QuizAskHintSection: View {
     private static let popDirectionalIsolate = "\u{2069}"
     private static let noBreakSpace = "\u{00A0}"
     private static let emSpace = "\u{2003}"
+}
+
+/// The hint's place under the card: the hint while the question is asked, and once it is
+/// checked, the line that takes its place or nothing. The place keeps its height, so the
+/// answers under it don't move.
+///
+///     asked      Answer every row, then tap Check.
+///     a miss     Tap a mistake to see why.
+///
+/// Used by: the Quiz screen, over the answers.
+struct QuizHintPlace: View {
+    let ask: QuizModel.Ask
+    let isChecked: Bool
+    /// The line once checked; nil leaves the place empty.
+    let checkedLine: String?
+
+    var body: some View {
+        ZStack {
+            QuizAskHintSection(hint: ask.hint, example: ask.hintExample)
+                .opacity(isChecked ? 0 : 1)
+                .accessibilityHidden(isChecked)
+            if let checkedLine { QuizAskHintSection(hint: checkedLine, example: nil) }
+        }
+    }
 }

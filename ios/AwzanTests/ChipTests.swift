@@ -1,6 +1,6 @@
-// What a chip draws: 40pt high in every role, a tick box on a many row before grading, its
-// verdict after the label once graded and in the mark's colour, a wrong pick's strike, and a
-// chip the set lacks dimmed.
+// What a chip draws: 40pt high in every role, a tick box on a many row, the same size before
+// Check and after it, its verdict on its corner in the mark's colour, a wrong pick's strike,
+// and a chip the set lacks dimmed.
 
 import SwiftUI
 import Testing
@@ -30,19 +30,34 @@ struct ChipTests {
         #expect(try abs(width(.picked, .many) - width(.picked, .one) - 26) < 0.01)
     }
 
-    @Test func aGradedChipDrawsNoTickBox() throws {
-        for state in AnswerState.allCases where state.isGraded {
-            #expect(try abs(width(state, .many) - width(state, .one)) < 0.01, "\(state)")
+    /// Check moves no chip: every state is the untouched chip's size, at the shipped text size
+    /// and at the largest.
+    @Test(arguments: AnswerPicking.allCases, [DynamicTypeSize.large, .accessibility5])
+    func aChipKeepsItsSizeInEveryState(picking: AnswerPicking, textSize: DynamicTypeSize) throws {
+        func size(_ state: AnswerState) throws -> CGSize {
+            try RenderedView(Chip(she, answer: state, picking: picking) {}
+                .environment(\.dynamicTypeSize, textSize)).size
+        }
+        let untouched = try size(.untouched)
+        for state in AnswerState.allCases {
+            let drawn = try size(state)
+            #expect(abs(drawn.width - untouched.width) < 0.01, "\(state)")
+            #expect(abs(drawn.height - untouched.height) < 0.01, "\(state)")
         }
     }
 
-    /// A ✓ or ✕ after the label, and `· missed` before the ✓ of a missed answer.
-    @Test func aGradedChipDrawsItsVerdictAfterItsLabel() throws {
-        let plain = try width(.untouched, .one)
-        #expect(try width(.correct, .one) > plain)
-        #expect(try width(.wrong, .one) > plain)
-        #expect(try width(.missed, .one) > width(.correct, .one))
-        #expect(try abs(width(.rest, .one) - plain) < 0.01)
+    /// The verdict sits on the top left corner, half out of the chip, so it is read with room round it.
+    @Test func aGradedChipDrawsItsVerdictOnItsCorner() throws {
+        func corner(_ state: AnswerState, _ color: Color) throws -> CGFloat {
+            let room = Chip(she, answer: state, picking: .one) {}.padding(16).background(Midad.ground)
+            // The chip starts 16pt down, so this strip holds only what stands out of it.
+            return try RenderedView(room.frame(height: 72, alignment: .top).frame(height: 14, alignment: .top).clipped())
+                .area(of: color)
+        }
+        #expect(try corner(.correct, Midad.correct) > 10)
+        #expect(try corner(.wrong, Midad.wrong) > 10)
+        #expect(try corner(.missed, Midad.correctSoft) > corner(.correct, Midad.correctSoft) + 20)
+        #expect(try corner(.rest, Midad.correct) == 0)
     }
 
     /// The strike is one long line of ink across the English; the letters alone
@@ -63,14 +78,6 @@ struct ChipTests {
         let correct = try RenderedView(Chip(label, answer: .correct, picking: .one) {})
         #expect(wrong.longestRun(of: Midad.ink) > 6)
         #expect(correct.longestRun(of: Midad.ink) < 3)
-    }
-
-    /// A missed chip adds `· missed` and 8pt before its ✓, which a right one has too.
-    @Test func aMissedChipPrintsADotBeforeItsWord() throws {
-        let word = try RenderedView(Text("· missed".bidiIsolated).typeStyle(.caption)).size.width
-        let added = try width(.missed, .one) - width(.correct, .one)
-        // The `· ` alone is 7pt, so a tolerance of half a point tells them apart.
-        #expect(abs(added - (word + Midad.space2)) < 0.5)
     }
 
     /// A missed chip's word is drawn in its mark's colour, not its label's: a chip

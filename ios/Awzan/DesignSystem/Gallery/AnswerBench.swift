@@ -91,7 +91,7 @@ enum AnswerBench {
                     Chip(ChipLabel(english: "muḍāriʿ", arabic: "مُضَارِع"), isSelected: false) {}
                     Chip(ChipLabel(english: "amr", arabic: "أَمْر"), isSelected: true) {}
                 }
-                AxisGroup("Iʿrāb", note: "needs the muḍāriʿ", level: .under) {
+                AxisGroup("Iʿrāb", aside: .howToAnswer("needs the muḍāriʿ"), level: .under) {
                     Chip(ChipLabel(english: "marfūʿ"), isSelected: true, isEnabled: false) {}
                     Chip(ChipLabel(english: "manṣūb"), isSelected: false, isEnabled: false) {}
                     Chip(ChipLabel(english: "majzūm"), isSelected: false, isEnabled: false) {}
@@ -104,7 +104,8 @@ enum AnswerBench {
                     Chip(ChipLabel(english: "maʿrūf", arabic: "مَعْلُوم"), answer: .correct, picking: .many) {}
                     Chip(ChipLabel(english: "majhūl", arabic: "مَجْهُول"), answer: .rest, picking: .many) {}
                 }
-                AxisGroup("Pronoun", mark: .cross, level: .top) {
+                AxisGroup("Pronoun", aside: .found("1 of 2 found"), mark: .cross, level: .top,
+                          why: AnswerSheetButton("Explain") {}) {
                     Chip(ChipLabel(english: "he", arabic: "هُوَ"), answer: .rest, picking: .many) {}
                     Chip(ChipLabel(english: "she", arabic: "هِيَ"), answer: .correct, picking: .many) {}
                     Chip(ChipLabel(english: "you (m)", arabic: "أَنْتَ"), answer: .missed, picking: .many) {}

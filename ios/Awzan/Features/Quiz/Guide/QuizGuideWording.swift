@@ -26,7 +26,7 @@ enum QuizGuideWording {
                     line: "You can change your answers until you are ready.")),
                 .onceChecked(
                     right: QuizGuideCallout(
-                        target: .answerSheet, title: "Swipe up on the card for more details.",
+                        target: .answerSheet, title: "Tap Show details for more",
                         line: "It shows the word's root letters and other facts."),
                     missed: QuizGuideCallout(
                         target: .answerSheet, title: "The card shows your mistakes",
@@ -36,11 +36,11 @@ enum QuizGuideWording {
                         line: "It lets you compare words side by side.")),
                 .onceChecked(
                     right: QuizGuideCallout(
-                        target: .answerSheet, title: "Swipe up on the card for more details.",
+                        target: .answerSheet, title: "Tap Show details for more",
                         line: "It shows the word's root letters and other facts."),
                     missed: QuizGuideCallout(
-                        target: .answerSheet, title: "Swipe up on the card for more details.",
-                        line: "It shows the word's root, its facts and a tip for what you missed."),
+                        target: .answerSheet, title: "The gold button opens the card",
+                        line: "It shows what you missed, and the word's root and other facts."),
                     missedWithWhyButtons: nil),
             ])
         case .produce:
@@ -54,7 +54,7 @@ enum QuizGuideWording {
                 // A written word is graded whole, so it never has Explain buttons.
                 .onceChecked(
                     right: QuizGuideCallout(
-                        target: .answerSheet, title: "Swipe up on the card for more details.",
+                        target: .answerSheet, title: "Tap Show details for more",
                         line: "It shows the word's root letters and other facts."),
                     missed: QuizGuideCallout(
                         target: .answerSheet, title: "See where it went wrong",
@@ -62,11 +62,11 @@ enum QuizGuideWording {
                     missedWithWhyButtons: nil),
                 .onceChecked(
                     right: QuizGuideCallout(
-                        target: .answerSheet, title: "Swipe up on the card for more details.",
+                        target: .answerSheet, title: "Tap Show details for more",
                         line: "It shows the word's root letters and other facts."),
                     missed: QuizGuideCallout(
-                        target: .answerSheet, title: "Swipe up on the card for more details.",
-                        line: "It shows the word's root, its facts and a tip for what you missed."),
+                        target: .answerSheet, title: "The gold button opens the card",
+                        line: "It shows what you missed, and the word's root and other facts."),
                     missedWithWhyButtons: nil),
             ])
         case .derived:

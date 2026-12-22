@@ -7,7 +7,8 @@ import SwiftUI
 // CHOICE: it is handed the lexicon and the conjugation service beside the cover, for
 // the Full table peek's model, which the Quiz and Results screens make when the peek
 // opens; the stats, which Results reads the streak from; and how the Full table labels
-// its rows, the word on the doer's row and whether a parse card's missed rows get Explain buttons, read from the settings;
+// its rows, the word on the doer's row, whether a parse card's missed rows get Explain buttons and
+// whether its answer sheet compares the whole word, read from the settings;
 // and how to start a run's callouts, from what the student has seen.
 // CHOICE: the two pages cross-fade in 260ms; reduced motion drops it.
 /// The quiz cover's one view: the Quiz screen while the run goes on, Results once
@@ -30,6 +31,8 @@ struct QuizCoverScreen: View {
     let doerRowName: DoerRowName
     /// Whether a checked parse card's missed rows get Explain buttons, from the settings.
     let showsWhyButtons: Bool
+    /// Whether the answer sheet compares the whole word over a parse card's mistakes, from the settings.
+    let showsWholeWord: Bool
     /// The callouts for a run's quiz type, the first time it is met; nil when there are none.
     let startGuide: @MainActor (QuizType) -> QuizGuide?
 
@@ -41,7 +44,8 @@ struct QuizCoverScreen: View {
             case .quiz(let run):
                 QuizScreen(run: run, finish: cover.finish, quit: cover.quit,
                            lexicon: lexicon, conjugation: conjugation, fullTableLabelling: fullTableLabelling,
-                           doerRowName: doerRowName, showsWhyButtons: showsWhyButtons, guide: startGuide(run.plan.quizType))
+                           doerRowName: doerRowName, showsWhyButtons: showsWhyButtons,
+                           showsWholeWord: showsWholeWord, guide: startGuide(run.plan.quizType))
                     .id(ObjectIdentifier(run))
                     .transition(.opacity)
             case .results(let run):

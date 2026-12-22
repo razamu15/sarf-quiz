@@ -5,7 +5,7 @@
 /// CHOICE: it lives beside AnswerSheet, which takes it, so an optional button is one
 /// optional value rather than a label and an action that must both be there or not.
 ///
-/// Used by: AnswerSheet's Full table, Quit and Continue buttons, QuitActionRow's Quit, and
+/// Used by: AnswerSheet's Full table and the buttons of its AnswerSheetFoot, FootActionRow, and
 /// AnswerSheetHeight's open and close, which QuizAnswerSheetSection makes.
 public struct AnswerSheetButton {
     public let label: String

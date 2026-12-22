@@ -7,6 +7,51 @@ Before 2026-11-04 there is no log. `git log --oneline` is the record up to S0.8 
 
 ---
 
+## 2026-12-21 — review page: after Check, getting students to look at the mistake
+
+After your user testing: people tapped Continue without looking, tapped the mistake itself, and missed that a row can
+take several answers.
+
+- **Review page** at `.lavish/quiz-after-check/`: why it happens today, on real screenshots, and three questions. The
+  phone at the top plays each version.
+- **Suggested:** the gold button opens the mistakes one by one; the whole missed row can be tapped, with a filled
+  Explain button; "select all that apply" is made readable and the hint says some rows take more than one answer.
+- **Also found:** on *Write the word*, a wrong answer never shows the right word unless the sheet is opened.
+- **Your pick:** the gold button opens the mistakes, with a Skip.
+- **Round two**, on the same page: ways to move between mistakes, and buttons that get the bottom card opened (*Show
+  details* and *See mistakes*). Suggested: *See mistakes* opens the bottom card itself, with a tab for each mistake and
+  one for the details, in place of the pop-up.
+- **Your picks:** a filled Explain button, and saying "select all that apply" clearly.
+- **Round three**, on the same page: eight more ideas, three of them from your scroll and four-button ideas, each
+  playable, with the taps each one takes. Suggested: *Words in the answers*, where the wrong pick and the right answer
+  grow to show the word each makes. All the comparisons show without a tap, and going on takes one.
+- **Your notes on round three:** the rows must look the same before and after Check; Explain, or tapping the row, opens
+  only that mistake; keep the details; mix *Open on the first mistake* with *One comparison for everything*.
+- **Round four**, on the same page: rows that keep every box, and a phone where you mix the parts yourself: what the card
+  shows (six ways), what the gold button does (five), where Details is (four), and whether the title and word move.
+  Suggested: the gold button opens the card, with the whole-word comparison on top and the mistakes to swipe under it.
+- **Your mix:** the gold button opens the mistakes, a Mistakes and Details switch at the top, nothing above the rows
+  moves, and the hint is just "Answer every row, then tap Check." The card joins *Whole word on top* with *All at once*.
+- **Round five**, on the same page: three ways to draw that joined card, with one to five mistakes to try. Suggested: the
+  whole word on top, then one line for each mistake.
+- **Your pick:** the whole word on top, then a line for each mistake. The whole word stays even when it repeats a line.
+- **Round six**, on the same page: showing that a line can be tapped (three ways), what goes between the two words in place
+  of the arrow (vs, ✕ and ✓, joined), and the heading (*Form*, *Incorrect form*, *Form: I, not III*). Suggested: an
+  Explain button with the first tip already open, ✕ and ✓, and plain *Form*.
+- **Your pick:** lines with an arrow button, ✕ and ✓, plain *Form*, a setting for the whole word on top, and only a
+  divider between the lines.
+
+**Built in the iOS app**, on `main`. Spec: D-153 to D-155, which replace D-72's folding rows.
+
+- **Rows:** Check moves nothing. A missed row has an outline and a gold Explain, and can be tapped anywhere.
+- **The card:** the gold button is *See 3 mistakes* until they are seen, then Continue. Opened, it has *Mistakes* and
+  *Details* tabs. After a right answer, *Show details*.
+- **Setting:** *Compare the whole word*, in More → Study, on by default.
+- **Engine side:** the word all the picks make together, in SarfQuiz (`wholeAnswerWords`).
+- **Same buttons on *Write the word*** and the tapped questions; their layout is as it was.
+
+---
+
 ## 2026-12-16 (later) — welcome animation, clearer empty Practice setups, polish
 
 Your requests in chat, built uncommitted in the main folder (D-128 to D-134):

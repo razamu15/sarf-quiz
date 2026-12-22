@@ -7,7 +7,7 @@ import SwiftUI
 /// the parse card: the six answer states, with a tick box on a `many` row.
 ///
 ///     .choosing(isSelected: true, isEnabled: true)    I فَعَلَ, filled
-///     .answering(.missed, picking: .many)             you (m) أَنْتَ · missed ✓, dashed
+///     .answering(.missed, picking: .many)             ☐ you (m) أَنْتَ, dashed, ✓ missed on its corner
 ///
 /// CHOICE: one Chip with two roles, not a second chip view, so an answer chip keeps
 /// the chip's slots, padding and height and the parse card reads like Practice.
@@ -81,13 +81,13 @@ enum ChipRole: Equatable {
     }
 
     /// Whether the chip draws a tick box before its label: an answer on a `many`
-    /// row, until graded.
+    /// row, before Check and after it, so grading never changes the chip's width.
     ///
     /// Used by: Chip; ChipRoleTests.
     var showsTickBox: Bool {
         switch self {
         case .choosing: false
-        case .answering(let state, let picking): picking.showsTickBox(in: state)
+        case .answering(_, let picking): picking == .many
         }
     }
 
@@ -101,7 +101,20 @@ enum ChipRole: Equatable {
         }
     }
 
-    /// The ✓ or ✕ at the chip's far end, once graded.
+    /// The colour of a graded chip's tick box, its edge and its tick; nil before grading,
+    /// when the box has its own colours.
+    ///
+    /// Used by: Chip; ChipRoleTests.
+    var gradedTickBoxInk: Color? {
+        switch self {
+        case .choosing, .answering(.untouched, _), .answering(.picked, _): nil
+        case .answering(.correct, _), .answering(.wrong, _): Midad.ink
+        case .answering(.missed, _): Midad.lineStrong
+        case .answering(.rest, _): Midad.line
+        }
+    }
+
+    /// The ✓ or ✕ on the chip's corner, once graded.
     ///
     /// Used by: Chip; ChipRoleTests.
     var mark: VerdictMark? {
@@ -111,13 +124,13 @@ enum ChipRole: Equatable {
         }
     }
 
-    /// The verdict word after the label, `· missed`, drawn in the mark's colour.
+    /// The verdict word beside the mark on the corner: `missed`.
     ///
     /// Used by: Chip; ChipRoleTests.
     var verdictText: String? {
         switch self {
         case .choosing: nil
-        case .answering(let state, _): state.verdictText(followsLabel: true)
+        case .answering(let state, _): state.verdictText(followsLabel: false)
         }
     }
 

@@ -41,8 +41,8 @@ extension Answer {
     ///
     ///     [manṣūb]   لَنْ      [marfūʿ], [manṣūb, majzūm], [majhūl]   nil
     ///
-    /// Used by: wrongPickWords(in:root:conjugation:).
-    private static func particle(beforeAWordRightFor correctKeys: [OptionKey]) -> GoverningParticle? {
+    /// Used by: wrongPickWords(in:root:conjugation:); wholeAnswerWords(root:conjugation:).
+    static func particle(beforeAWordRightFor correctKeys: [OptionKey]) -> GoverningParticle? {
         switch correctKeys {
         case [.irabState(.nasb)]: return MeaningService.particle(forcing: .nasb)
         case [.irabState(.jazm)]: return MeaningService.particle(forcing: .jazm)

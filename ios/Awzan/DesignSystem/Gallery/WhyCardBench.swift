@@ -149,8 +149,9 @@ struct WhyCardBench: View {
     /// يُكْتَبُ checked: Form right, Voice and Iʿrāb missed with their buttons, the doer right.
     private var rows: some View {
         AxisStack {
-            AxisGroup("Form", mark: .tick, level: .top, isCollapsed: true) {
+            AxisGroup("Form", mark: .tick, level: .top) {
                 Chip(ChipLabel(numeral: "I", arabic: "مُجَرَّد"), answer: .correct, picking: .one) {}
+                Chip(ChipLabel(numeral: "II", arabic: "فَعَّلَ"), answer: .rest, picking: .one) {}
             }
             AxisGroup("Voice", mark: .cross, level: .top, why: AnswerSheetButton("Explain") {}) {
                 Chip(ChipLabel(english: "maʿrūf", arabic: "مَعْرُوف"), answer: .wrong, picking: .many) {}
@@ -161,7 +162,7 @@ struct WhyCardBench: View {
                 Chip(ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"), answer: .rest, picking: .many) {}
                 Chip(ChipLabel(english: "mabnī", arabic: "مَبْنِيّ", note: "no iʿrāb"), answer: .wrong, picking: .many) {}
             }
-            AxisGroup("Pronoun", mark: .tick, level: .top, isCollapsed: true) {
+            AxisGroup("Pronoun", mark: .tick, level: .top) {
                 Chip(ChipLabel(english: "he", arabic: "هُوَ"), answer: .correct, picking: .many) {}
             }
         }

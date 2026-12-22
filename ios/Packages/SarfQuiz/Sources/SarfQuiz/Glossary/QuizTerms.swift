@@ -246,7 +246,7 @@ extension Question {
     // says so.
     /// How to answer, in one sentence, under the card.
     ///
-    ///     parse         Pick an answer in every row, then tap Check.
+    ///     parse         Answer every row, then tap Check.
     ///     derivedPick   Tap the correct ism fāʿil.
     ///     produce       Put a ḥaraka on every letter:   (hintExample follows it)
     ///
@@ -256,7 +256,7 @@ extension Question {
     public var hint: String {
         switch category {
         case .parse:
-            return "Pick an answer in every row, then tap Check."
+            return "Answer every row, then tap Check."
         case .derivedPick:
             guard let nounType = wordSpec.derivedNounType else {
                 preconditionFailure("a pick-the-derivative question is about a derived noun")

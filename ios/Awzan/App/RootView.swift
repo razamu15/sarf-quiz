@@ -47,7 +47,8 @@ struct RootView: View {
             QuizCoverScreen(cover: cover, lexicon: model.lexicon, conjugation: model.conjugation, stats: model.stats,
                             fullTableLabelling: model.settings.fullTableLabelling,
                             doerRowName: model.settings[.doerRowName],
-                            showsWhyButtons: model.settings[.whyButtons], startGuide: model.startQuizGuide(for:))
+                            showsWhyButtons: model.settings[.whyButtons],
+                            showsWholeWord: model.settings[.wholeWordOnAnswerCard], startGuide: model.startQuizGuide(for:))
         }
         .preferredColorScheme(model.settings[.appearance].colorScheme)
     }

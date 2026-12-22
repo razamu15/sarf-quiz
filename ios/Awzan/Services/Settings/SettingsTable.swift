@@ -92,6 +92,12 @@ extension Setting where Value == Bool {
     static var whyButtons: Self {
         Setting(id: .whyButtons, audience: .user, section: .study, initial: true, label: "Explain buttons")
     }
+
+    /// Whether the answer sheet's Mistakes tab starts with the word every pick makes
+    /// together beside the right word. Off, it is the list of mistakes alone.
+    static var wholeWordOnAnswerCard: Self {
+        Setting(id: .wholeWordOnAnswerCard, audience: .user, section: .study, initial: true, label: "Compare the whole word")
+    }
 }
 
 extension Setting where Value == FullTablePersonLabels {

@@ -2,11 +2,11 @@
 
 import SwiftUI
 
-/// Axis groups one under another, 16pt apart, on one left edge: the parse card's rows.
+/// Axis groups one under another, 24pt apart so two missed rows' outlines never touch, on one left edge: the parse card's rows.
 ///
 ///     AxisStack {
 ///         AxisGroup("Tense", level: .top) { … }
-///         AxisGroup("Iʿrāb", note: "select all that apply", level: .under) { … }
+///         AxisGroup("Iʿrāb", aside: .howToAnswer("select all that apply"), level: .under) { … }
 ///     }
 ///
 /// CHOICE: its own small view, not a VStack each caller writes, so every parse card
@@ -21,7 +21,7 @@ public struct AxisStack<Groups: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: Midad.space4) {
+        VStack(alignment: .leading, spacing: Midad.space6) {
             groups
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -53,7 +53,7 @@ extension QuizModel {
 
     /// The question in one sentence, and how to answer it.
     ///
-    ///     Break down this word · Pick an answer in every row, then tap Check.
+    ///     Break down this word · Answer every row, then tap Check.
     ///     Write this verb · Put a ḥaraka on every letter: · دَرَسَ / درس
     ///
     /// Used by: QuizModel.ask, which the Quiz screen draws as a heading above the card and
@@ -108,7 +108,7 @@ extension QuizModel {
         let axis: ParseAxis
         /// `Tense`, `Pronoun`.
         let label: String
-        /// `select all that apply` on a many-pick row; nil on a one-pick row.
+        /// `select all that apply` on a many-pick row; nil on a one-pick row. Read by `aside`.
         let note: String?
         /// Iʿrāb sits under Tense; every other row stands on its own.
         let level: AxisLevel
@@ -119,6 +119,28 @@ extension QuizModel {
         let isCorrect: Bool?
 
         var id: ParseAxis { axis }
+
+        /// What the row's head says after its label: how to answer it, until it is checked;
+        /// then how many of its right chips were found, on a missed row with several.
+        ///
+        ///     تَنْصُرُ's doer before Check      select all that apply
+        ///     she alone picked, checked       1 of 2 found
+        ///
+        /// Used by: QuizParseAnswers, for each row's head; QuizModelAnswerAreaTests.
+        var aside: AxisGroupAside? {
+            isCorrect == nil ? note.map(AxisGroupAside.howToAnswer) : foundCount.map(AxisGroupAside.found)
+        }
+
+        /// How many of the row's right answers were found: `1 of 2 found`. Nil before Check, on
+        /// a right row, with none found, and on a row with one right answer.
+        ///
+        /// Used by: aside; QuizModel.mistakes(lexicon:conjugation:), for the row's line on the answer sheet.
+        var foundCount: String? {
+            let found = chips.count { $0.state == .correct }
+            let right = found + chips.count { $0.state == .missed }
+            guard isCorrect == false, found > 0, right > 1 else { return nil }
+            return QuizCopy.found(found, of: right)
+        }
 
         /// The ✓ or ✕ at the row's label once checked; nil before.
         ///

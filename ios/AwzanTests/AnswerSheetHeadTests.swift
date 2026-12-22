@@ -91,7 +91,7 @@ struct AnswerSheetHeadTests {
                 fullTable: AnswerSheetButton("Full table") {}, diff: nil,
                 facts: AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: [], source: .sample(verb: "نَصَرَ يَنْصُرُ", note: "Form I"),
                                         grid: [], notes: notes),
-                tips: [], continueButton: AnswerSheetButton("") {},
+                tips: [], foot: AnswerSheetFoot(side: nil, main: AnswerSheetButton("") {}),
                 height: .tall(close: AnswerSheetButton("") {}), room: AnswerSheetRoom(short: nil, tall: 500)
             )
             .frame(width: 390)

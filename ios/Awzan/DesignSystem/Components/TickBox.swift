@@ -13,26 +13,30 @@ import SwiftUI
 public struct TickBox: View {
     private let isTicked: Bool
     private let surface: AnswerSurface
+    private let gradedInk: Color?
 
     @ScaledMetric private var side: CGFloat
     @ScaledMetric private var tickSize: CGFloat
 
-    public init(isTicked: Bool, surface: AnswerSurface) {
+    /// - Parameter gradedInk: the colour of a graded box's edge and tick, over no fill of
+    ///   its own; nil, as when left out, draws the box as it is before grading.
+    public init(isTicked: Bool, surface: AnswerSurface, gradedInk: Color? = nil) {
         self.isTicked = isTicked
         self.surface = surface
+        self.gradedInk = gradedInk
         _side = ScaledMetric(wrappedValue: Self.side(on: surface), relativeTo: .footnote)
         _tickSize = ScaledMetric(wrappedValue: Self.tickSize(on: surface), relativeTo: .footnote)
     }
 
     public var body: some View {
         let shape = RoundedRectangle(cornerRadius: Midad.radiusXs, style: .continuous)
-        shape.fill(Self.fill(isTicked: isTicked, on: surface))
-            .overlay(shape.strokeBorder(Self.border(isTicked: isTicked, on: surface), lineWidth: 1.5))
+        shape.fill(gradedInk == nil ? Self.fill(isTicked: isTicked, on: surface) : .clear)
+            .overlay(shape.strokeBorder(gradedInk ?? Self.border(isTicked: isTicked, on: surface), lineWidth: 1.5))
             .overlay {
                 if isTicked {
                     Image(systemName: "checkmark")
                         .font(.system(size: tickSize, weight: .bold))
-                        .foregroundStyle(Self.tickInk(on: surface))
+                        .foregroundStyle(gradedInk ?? Self.tickInk(on: surface))
                 }
             }
             .frame(width: side, height: side)
@@ -40,8 +44,7 @@ public struct TickBox: View {
             .accessibilityHidden(true)
     }
 
-    /// Whether an answer's box is ticked: once it is picked. A graded answer draws
-    /// no box at all.
+    /// Whether an answer's box is ticked: once it is picked, and still once graded.
     ///
     ///     TickBox.isTicked(for: .picked)   // true
     ///
@@ -50,7 +53,7 @@ public struct TickBox: View {
     ///
     /// Used by: ChipRole and AnswerOptionButton, which draw the box; TickBoxTests.
     nonisolated static func isTicked(for state: AnswerState) -> Bool {
-        state == .picked
+        state.wasPicked
     }
 
     // MARK: - The look

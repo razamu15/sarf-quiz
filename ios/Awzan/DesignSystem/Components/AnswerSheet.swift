@@ -53,6 +53,13 @@ import SwiftUI
 /// CHOICE: the verdict is a VerdictMark, which carries its own colours, so a ✓ can't be
 /// drawn in `missedVerdict`, the red a miss is drawn in here. The texts come as shown.
 ///
+/// A parse card with a missed row has two tabs under the head, the mistakes in front and
+/// the details behind, and its short sheet never shows every block:
+///
+///     ✕ Not quite                              [▦ Full table]
+///     [ Mistakes (3) |  Details  ]
+///     Form                  ✕ III     ✓ I         ›
+///
 /// CHOICE: the diff slot takes an AnswerDiff, not any view, so a typed answer's miss is
 /// the one thing it can hold.
 ///
@@ -67,14 +74,17 @@ public struct AnswerSheet: View {
     private let diff: AnswerDiff?
     private let facts: AnswerSheetFacts
     private let tips: [AnswerSheetTip]
+    private let mistakes: AnswerSheetMistakes?
     private let endButton: IconAction?
-    private let continueButton: AnswerSheetButton
-    private let quitButton: AnswerSheetButton?
+    private let foot: AnswerSheetFoot
+    private let closedFoot: AnswerSheetFoot?
     private let height: AnswerSheetHeight
     private let room: AnswerSheetRoom
 
-    /// The details' own height, which their scroll view keeps to. Nil until they are
-    /// first laid out.
+    /// Which tab is in front, on a sheet with mistakes.
+    @State private var pane = Pane.mistakes
+    /// The height of what scrolls, the taller of the two tabs', which the scroll view keeps
+    /// to, so changing tabs moves nothing. Nil until first laid out.
     @State private var detailsHeight: CGFloat?
     /// The sheet's height with every block and no bar, which a short sheet's room
     /// is checked against. Nil until it is first laid out.
@@ -106,12 +116,13 @@ public struct AnswerSheet: View {
     ///   - facts: the word, where it comes from, its facts in a grid, and its notes.
     ///   - tips: one for each missed row that has one, in card order, each under its row's
     ///     name; empty draws nothing.
+    ///   - mistakes: a parse card's missed rows, which an open sheet has in a tab of their
+    ///     own beside the details; nil draws the details alone. Left out, it is nil.
     ///   - endButton: a small outlined button after the tips, the last thing the open
     ///     sheet shows; nil draws none. Left out, it is nil.
-    ///   - continueButton: the one full-width action: `Continue`, or `See results` on
-    ///     the last question.
-    ///   - quitButton: Quit, left of Continue, while a quiz is running; nil draws none, as
-    ///     on a sheet drawn outside a quiz. Left out, it is nil.
+    ///   - foot: the buttons at the foot while every block is in view.
+    ///   - closedFoot: the buttons at the foot of a closed sheet with more to show; nil keeps
+    ///     `foot` there. Left out, it is nil.
     ///   - height: short or tall, with what the pull bar does there. The short height's
     ///     button names what opening shows, `See why`, which the bar says.
     ///   - room: how much of the screen the sheet may take.
@@ -124,11 +135,10 @@ public struct AnswerSheet: View {
         diff: AnswerDiff?,
         facts: AnswerSheetFacts,
         tips: [AnswerSheetTip],
+        mistakes: AnswerSheetMistakes? = nil,
         endButton: IconAction? = nil,
-        continueButton: AnswerSheetButton,
-        // CHOICE: Quit defaults to none, so the sheets drawn outside a quiz stay as they
-        // are and only the quiz names it.
-        quitButton: AnswerSheetButton? = nil,
+        foot: AnswerSheetFoot,
+        closedFoot: AnswerSheetFoot? = nil,
         height: AnswerSheetHeight,
         room: AnswerSheetRoom
     ) {
@@ -140,9 +150,10 @@ public struct AnswerSheet: View {
         self.diff = diff
         self.facts = facts
         self.tips = tips
+        self.mistakes = mistakes
         self.endButton = endButton
-        self.continueButton = continueButton
-        self.quitButton = quitButton
+        self.foot = foot
+        self.closedFoot = closedFoot
         self.height = height
         self.room = room
     }
@@ -159,7 +170,7 @@ public struct AnswerSheet: View {
             // The blocks past the window's foot are out of sight. The 4pt more on each
             // side keep a pressed button's 1pt drop in sight.
             .clipShape(Rectangle().inset(by: -Midad.space1))
-            continueAction
+            footRow(standsTall ? foot : closedFoot ?? foot)
         }
         .gesture(pan)
         .background(alignment: .top) { measured }
@@ -170,7 +181,9 @@ public struct AnswerSheet: View {
     ///
     /// Used by: grabBar, otherHeight, pan and openness.
     private var standsTall: Bool {
-        Self.drawsEveryBlock(at: height, shortRoom: room.short, everyBlockHeight: everyBlockHeight)
+        // A short sheet with mistakes waits to be opened, however little it holds.
+        Self.drawsEveryBlock(at: height, shortRoom: mistakes == nil ? room.short : nil,
+                             everyBlockHeight: everyBlockHeight)
     }
 
     /// What moves the sheet to its other height: open on a short sheet, close on a tall
@@ -274,15 +287,19 @@ public struct AnswerSheet: View {
         ZStack(alignment: .top) {
             SheetSurface(grabBar: nil, drag: nil) {
                 head
-                details
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { detailsHeight = $0 }
-                continueAction
+                if let mistakes { tabs(mistakes) }
+                ZStack(alignment: .top) {
+                    if let mistakes { AnswerSheetMistakesPane(content: mistakes.content) }
+                    details
+                }
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { detailsHeight = $0 }
+                footRow(foot)
             }
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { everyBlockHeight = $0 }
             SheetSurface(grabBar: .pullBar(SheetPullBar(words: nil, openness: 1, label: "") {}), drag: nil) {
                 Color.clear.frame(height: 0)
-                continueAction
+                footRow(foot)
             }
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { frameHeight = $0 }
@@ -298,8 +315,34 @@ public struct AnswerSheet: View {
             head
             // The details straight in the scroll view: a stack round them moves them
             // by a fraction of a point.
-            scrolling(details)
+            if let mistakes {
+                tabs(mistakes)
+                    .allowsHitTesting(standsTall)
+                    .accessibilityHidden(!standsTall)
+                switch pane {
+                case .mistakes: scrolling(AnswerSheetMistakesPane(content: mistakes.content))
+                case .details:  scrolling(details)
+                }
+            } else {
+                scrolling(details)
+            }
         }
+    }
+
+    /// The two tabs of a sheet with mistakes.
+    ///
+    /// Used by: pane; tabs(_:).
+    private enum Pane: Hashable { case mistakes, details }
+
+    /// The switch between the mistakes and the details, under the head.
+    ///
+    /// Used by: blocks; measured.
+    private func tabs(_ mistakes: AnswerSheetMistakes) -> some View {
+        SegmentedRow([Segment(.mistakes, english: mistakes.mistakesTab), Segment(.details, english: mistakes.detailsTab)],
+                     selection: $pane)
+            // At the largest text a tab's name shrinks rather than break inside a word.
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
     }
 
     /// The scroll view the tall window's lower part sits in. A short sheet keeps it from
@@ -323,12 +366,12 @@ public struct AnswerSheet: View {
         AnswerSheetDetails(diff: diff, incorrectRows: incorrectRows, facts: facts, tips: tips, endButton: endButton)
     }
 
-    /// Continue under the thumb, with Quit to its left while a quiz is running.
+    /// The gold button under the thumb, with the outlined one to its left.
     ///
     /// Used by: the body, under the window; measured.
-    private var continueAction: some View {
-        QuitActionRow(quit: quitButton) {
-            Button(continueButton.label, action: continueButton.action)
+    private func footRow(_ foot: AnswerSheetFoot) -> some View {
+        FootActionRow(side: foot.side) {
+            Button(foot.main.label, action: foot.main.action)
                 .buttonStyle(.midadPrimary)
         }
         .padding(.top, Midad.space1)

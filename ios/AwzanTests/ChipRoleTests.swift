@@ -83,29 +83,31 @@ struct ChipRoleTests {
                 #expect(role.borderColor == state.borderColor, "\(state)")
                 #expect(role.borderStyle == state.borderStyle, "\(state)")
                 #expect(role.mark == state.mark, "\(state)")
-                #expect(role.verdictText == state.verdictText(followsLabel: true), "\(state)")
+                #expect(role.verdictText == state.verdictText(followsLabel: false), "\(state)")
                 #expect(role.strikesEnglish == state.strikesEnglish, "\(state)")
                 #expect(role.answerState == state)
             }
         }
     }
 
-    /// The word follows the chip's label, after a middle dot.
-    @Test func aMissedChipPrintsItsWordAfterADot() {
-        #expect(ChipRole.answering(.missed, picking: .many).verdictText == "· missed")
+    /// The word sits on the chip's corner beside the ✓, so it needs no dot before it.
+    @Test func onlyAMissedChipHasAWordOnItsCorner() {
+        #expect(ChipRole.answering(.missed, picking: .many).verdictText == "missed")
         #expect(ChipRole.answering(.correct, picking: .many).verdictText == nil)
     }
 
-    @Test func onlyAManyRowBeforeGradingShowsATickBox() {
+    /// The box stays once graded, so a chip keeps its width on Check.
+    @Test func everyChipOfAManyRowShowsATickBox() {
         for state in AnswerState.allCases {
-            #expect(ChipRole.answering(state, picking: .many).showsTickBox == !state.isGraded, "\(state)")
+            #expect(ChipRole.answering(state, picking: .many).showsTickBox, "\(state)")
             #expect(!ChipRole.answering(state, picking: .one).showsTickBox, "\(state)")
         }
     }
 
-    @Test func onlyAPickedAnswerIsTicked() {
+    /// A graded box still says what was picked: a missed answer's is empty.
+    @Test func whatWasPickedStaysTicked() {
         let ticked = AnswerState.allCases.filter { ChipRole.answering($0, picking: .many).isTicked }
-        #expect(ticked == [.picked])
+        #expect(ticked == [.picked, .correct, .wrong])
     }
 
     /// A graded chip is drawn without a button, so it keeps its colours: a disabled

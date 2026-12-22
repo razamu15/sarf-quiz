@@ -20,7 +20,7 @@ struct QuizAskHintSectionTests {
 
     /// Without one, the sentence is drawn alone, with no mark.
     @Test func aHintWithNoExampleHasNoMark() throws {
-        let line = try drawn("Pick an answer in every row, then tap Check.", nil)
+        let line = try drawn("Answer every row, then tap Check.", nil)
         #expect(!line.contains(Midad.correct))
         #expect(!line.contains(Midad.wrong))
     }

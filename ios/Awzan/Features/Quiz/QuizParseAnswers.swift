@@ -1,22 +1,20 @@
-// The parse card's rows: every chip to tap before Check; after it, a right row down to its pick and a missed row open.
+// The parse card's rows: every chip to tap before Check, and the same chips graded after it.
 
 import SarfQuiz
 import SwiftUI
 
-// CHOICE: a row answered right is one line of its own, its label, the chip picked and
-// ✓, as the spec collapses it, not the design's one Arabic line shared by every right
-// row. The owner has not picked between the two.
 // CHOICE: the rows are drawn from AxisStack, AxisGroup and Chip, before Check and
 // after it alike, in the look the model gives each chip.
 /// The parse card's answer area: one labelled row of chips per axis, Iʿrāb under
-/// Tense behind a rule, in the shape Practice's chart scope has. Before Check a
-/// `many` row shows its tick boxes. Once checked, each row's label takes its ✓ or
-/// ✕; a right row collapses to one line, keeping only the chip it was answered
-/// with, and a row with a miss keeps every chip, each in its state. A missed row
-/// that has something to explain gets an Explain button before its ✕.
+/// Tense behind a rule, in the shape Practice's chart scope has. A `many` row shows its
+/// tick boxes and says it takes several.
 ///
-///     before   Form I II X · Tense past present · ┃ Iʿrāb ☐ marfūʿ … · Voice · Pronoun ☐ he ☐ she …
-///     checked  Form ✓ I · Tense ✓ present · ┃ Iʿrāb ✓ marfūʿ · Voice ✓ maʿrūf · Pronoun ✕ (every chip)
+/// Check moves nothing: every row keeps every chip, in its place and at its width. Each
+/// label takes its ✓ or ✕ and each chip its state. A missed row is outlined, and one that
+/// has something to explain gets an Explain button; a tap anywhere on it explains it too.
+///
+///     before   Voice [select all that apply]   ☐ maʿrūf  ☑ majhūl
+///     checked  Voice ✕            [ Explain › ]  ☐ maʿrūf (✓ missed)  ☑ majhūl (✕)
 ///
 /// Each row carries its axis as its id, so the screen can scroll to the first missed one,
 /// and the first row and the first row with an Explain button are marked for the callouts.
@@ -27,7 +25,7 @@ struct QuizParseAnswers: View {
     // CHOICE: no Explain buttons unless they are given, so History's saved cards draw as before.
     /// The missed rows that get an Explain button; empty before Check, and with the setting off.
     var whyRows: Set<ParseAxis> = []
-    /// What an Explain button does: the screen opens that row's card.
+    /// What an Explain button, or a tap on its row, does: the screen opens that row's card.
     var openWhy: (ParseAxis) -> Void = { _ in }
     /// What a callout blurs; every row but the one it points at, while one is up.
     var guideBlur: QuizGuideBlur = .off
@@ -39,11 +37,9 @@ struct QuizParseAnswers: View {
     var body: some View {
         AxisStack {
             ForEach(rows) { row in
-                // The note says how to answer, so it goes once the row is answered.
-                AxisGroup(row.label, note: row.isCorrect == nil ? row.note : nil, mark: row.verdict, level: row.level,
-                          isCollapsed: row.isCorrect == true,
+                AxisGroup(row.label, aside: row.aside, mark: row.verdict, level: row.level,
                           why: whyRows.contains(row.axis) ? AnswerSheetButton(QuizCopy.why) { openWhy(row.axis) } : nil) {
-                    ForEach(Self.chipsShown(in: row)) { chip in
+                    ForEach(row.chips) { chip in
                         Chip(chip.label, answer: chip.state, picking: row.picking) { tap(chip.key, row.axis) }
                     }
                 }
@@ -64,24 +60,10 @@ struct QuizParseAnswers: View {
     private var firstWhyAxis: ParseAxis? {
         rows.first { whyRows.contains($0.axis) }?.axis
     }
-
-    /// The chips a row shows: every one, until the row is graded right; then only
-    /// the ones it was answered with, since the others have done their work.
-    ///
-    ///     Tense, right    present
-    ///     doer, missed    he · she ✓ · you (m) ✓ missed · you (f)
-    ///
-    /// Used by: the body.
-    private static func chipsShown(in row: QuizModel.ShownParseRow) -> [QuizModel.ShownChip] {
-        switch row.isCorrect {
-        case true?:       return row.chips.filter { $0.state == .correct }
-        case false?, nil: return row.chips
-        }
-    }
 }
 
 #if DEBUG
-/// تَنْصُرُ's card, checked with the doer row missed: four rows down to their pick, the doer row open.
+/// تَنْصُرُ's card, checked with the doer row missed.
 ///
 /// Used by: the two previews below.
 @MainActor private func checkedCard() -> some View {

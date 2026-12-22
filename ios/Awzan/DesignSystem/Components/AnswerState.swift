@@ -73,7 +73,17 @@ public enum AnswerState: CaseIterable, Sendable {
         }
     }
 
-    /// Graded states take no taps and hide the tick box.
+    /// Whether the student picked it, before grading or after.
+    ///
+    /// Used by: TickBox.isTicked(for:), so a graded chip's box keeps what was ticked.
+    public var wasPicked: Bool {
+        switch self {
+        case .picked, .correct, .wrong: true
+        case .untouched, .missed, .rest: false
+        }
+    }
+
+    /// Graded states take no taps, and an option hides its tick box.
     public var isGraded: Bool {
         switch self {
         case .untouched, .picked: false

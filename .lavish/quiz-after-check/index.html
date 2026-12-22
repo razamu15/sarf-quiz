@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midad" data-lavish-annotate="on"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Check, round six: the lines</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="page.css"></head><body>
+
+<h1>After Check, round six</h1>
+<p class="lede">Your card, with its lines refined: making it plain they can be tapped, replacing the arrow, and the headings.</p>
+<ul class="decided"><li>The whole word on top, then a line for each mistake</li><li>The whole word stays even when it repeats a line</li><li>Everything you settled in round five</li></ul>
+
+<h2 id="play6">Mix and try</h2>
+<p>Tap <b>Check</b>, then the gold button. Changing a choice opens the card for you.</p>
+<div class="play">
+  <div><div id="live6"></div><button class="again" id="again6" type="button">Start again</button></div>
+  <div class="mix">
+    <fieldset><legend>1. Showing a line can be tapped</legend><div class="pills" data-pick6="tap"></div></fieldset>
+    <fieldset><legend>2. Between the two words</legend><div class="pills" data-pick6="mid"></div></fieldset>
+    <fieldset><legend>3. The heading</legend><div class="pills" data-pick6="head"></div></fieldset>
+    <fieldset><legend>To test with: mistakes</legend><div class="pills" data-pick6="n"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></fieldset>
+    <form class="ask" id="answer6"><h3>Your mix</h3><ul class="mix4" id="mix6"></ul>
+    <textarea name="note" aria-label="Note" placeholder="Anything to change"></textarea><button type="submit">Queue this mix</button><span class="state" role="status"></span></form>
+  </div>
+</div>
+
+<h2 id="tap6">1. Showing a line can be tapped</h2>
+<p>In all three, each line is now its own box, and the whole box can be tapped.</p>
+<div class="opts r4o">
+  <div class="opt"><header><h3>An Explain button</h3></header><div data-pic4="tap-explain"></div><ul><li class="pro">The same gold button they saw on the row a moment ago, and it does the same thing: opens that one mistake.</li><li class="con">No tip shows until they tap.</li></ul><button class="try" type="button" data-try6="tap:explain">Try it</button></div>
+  <div class="opt"><header><h3>Explain, with the first one open</h3><span class="rec">my pick</span></header><div data-pic4="tap-open"></div><ul><li class="pro">The middle ground for <i>With the tips showing</i>: one tip at a time, so it isn’t as busy.</li><li class="pro">Seeing one open shows what the other buttons do. The tip opens in the line, since a pop-up would only repeat the two words.</li><li class="con">The card is taller. With three mistakes it covers the word at the top of the screen, though the card shows that word too. Four or more need a scroll.</li></ul><button class="try" type="button" data-try6="tap:open">Try it</button></div>
+  <div class="opt"><header><h3>A box with an arrow button</h3></header><div data-pic4="tap-box"></div><ul><li class="pro">The calmest of the three.</li><li class="con">An arrow doesn’t say what it does, and your testers missed quieter buttons.</li></ul><button class="try" type="button" data-try6="tap:box">Try it</button></div>
+</div>
+
+<h2 id="mid6">2. Between the two words</h2>
+<p>The arrow could read as “this turns into that”. In all of these, the small “III → I” is gone too: each word has its name under it instead.</p>
+<div class="opts r4o four">
+  <div class="opt"><header><h3>vs</h3></header><div data-pic4="mid-vs"></div><ul><li class="pro">Plainly a comparison.</li><li class="con">It doesn’t say which one is right; only the color does. A missed pronoun needs “and”, since both are right.</li></ul><button class="try" type="button" data-try6="mid:vs">Try it</button></div>
+  <div class="opt"><header><h3>✕ and ✓</h3><span class="rec">my pick</span></header><div data-pic4="mid-marks"></div><ul><li class="pro">Says which is wrong and which is right without relying on color.</li><li class="pro">The same marks, in the same corner, as on the rows after Check. “Missed” carries over too.</li><li class="con">A few more small things to look at.</li></ul><button class="try" type="button" data-try6="mid:marks">Try it</button></div>
+  <div class="opt"><header><h3>Joined, like the top</h3></header><div data-pic4="mid-joined"></div><ul><li class="pro">The cleanest, and it matches the whole word above it.</li><li class="con">Relies on color, and on having read “Your answer makes / The word is”.</li></ul><button class="try" type="button" data-try6="mid:joined">Try it</button></div>
+  <div class="opt"><header><h3>Arrow, as before</h3></header><div data-pic4="mid-arrow"></div><ul><li class="con">Here only to compare with.</li></ul><button class="try" type="button" data-try6="mid:arrow">Try it</button></div>
+</div>
+
+<h2 id="head6">3. The heading</h2>
+<div class="opts r4o">
+  <div class="opt"><header><h3>Form</h3><span class="rec">my pick</span></header><div data-pic4="head-name"></div><ul><li class="pro">Matches the row’s name on the quiz. You’re right that the tab already says these are mistakes.</li></ul><button class="try" type="button" data-try6="head:name">Try it</button></div>
+  <div class="opt"><header><h3>Incorrect form</h3></header><div data-pic4="head-wrong"></div><ul><li class="pro">Clear on its own.</li><li class="con">Says “incorrect” on every line, under a tab called Mistakes. A missed pronoun has to say “Missed” instead, since what they ticked was right.</li></ul><button class="try" type="button" data-try6="head:wrong">Try it</button></div>
+  <div class="opt"><header><h3>Form: I, not III</h3></header><div data-pic4="head-answer"></div><ul><li class="pro">The heading is the correction itself, so one glance is enough.</li><li class="con">Three lines of small text beside the words.</li></ul><button class="try" type="button" data-try6="head:answer">Try it</button></div>
+</div>
+<p class="muted small">Not drawn yet: Night, the largest text sizes, Write the word, and Gender · Person · Number rows. Nothing in the app has changed.</p>
+
+<details class="old" style="margin-top:70px"><summary>Round five: the joined card</summary><p>The three versions of the joined card, still playable.</p>
+
+<h2 id="play5">Try it</h2>
+<p>Tap <b>Check</b>, then the gold button. If you change the version while the card is open, it stays open so you can compare.</p>
+<div class="play">
+  <div><div id="live5"></div><button class="again" id="again5" type="button">Start again</button></div>
+  <div class="mix">
+    <fieldset><legend>1. The card</legend><div class="pills" data-pick5="card"></div></fieldset>
+    <fieldset><legend>2. When the whole word would only repeat one of the lines</legend><div class="pills" data-pick5="same"></div><p class="small muted">Set the mistakes to 2 to see it. There only Voice changes the word, so the top and the Voice line show the same two words. I’d still keep it: the card then always looks the same, and leaving it out makes an empty gap.</p></fieldset>
+    <fieldset><legend>To test with: mistakes</legend><div class="pills" data-pick5="n"><button type="button" data-v="0">None</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></fieldset>
+  </div>
+</div>
+
+<h2 id="card5">The three versions</h2>
+<p>Drawn open, with three mistakes. In all of them, going straight on is 1 tap, and seeing every mistake then going on is 2 taps with no swiping.</p>
+<div class="opts r4o">
+  <div class="opt"><header><h3>Whole word, then a line each</h3><span class="rec">my pick</span></header><div data-pic4="stack-3"></div><ul><li class="pro">Exactly the two you named, one above the other. The big pair reads first, then what caused it.</li><li class="con">No tips on the card. Tapping a line opens that mistake’s Explain.</li></ul><button class="try" type="button" data-try5="stack">Try it</button></div>
+  <div class="opt"><header><h3>One table</h3></header><div data-pic4="table-3"></div><ul><li class="pro">Your answer is always on the left and the word on the right, all the way down.</li><li class="pro">Each word has its name under it, in English and Arabic.</li><li class="con">Busier, and the whole word stands out less. No tips here either.</li></ul><button class="try" type="button" data-try5="table">Try it</button></div>
+  <div class="opt"><header><h3>With the tips showing</h3></header><div data-pic4="tips-3"></div><ul><li class="pro">The reason for each mistake is there without a tap.</li><li class="con">Only about two mistakes fit, so the rest need a scroll, and your testers didn’t scroll the card.</li><li class="con">A lot of text at once, and the card gets tall enough to cover the word at the top of the screen.</li></ul><button class="try" type="button" data-try5="tips">Try it</button></div>
+</div>
+
+<h2 id="many5">With more mistakes</h2>
+<div class="trio">
+  <figure><figcaption>Four mistakes: the whole word stays and the lines scroll</figcaption><div data-pic4="stack-4"></div></figure>
+  <figure><figcaption>Five mistakes: these picks make no word, so the lines take its room</figcaption><div data-pic4="stack-5"></div></figure>
+</div>
+<ul>
+<li><b>Some picks can’t make a word.</b> A past verb can’t be manṣūb, for example. Then the top is left out, and every mistake still has its line.</li>
+<li><b>One mistake</b> shows its own side-by-side and tip, as before.</li>
+<li><b>The whole word is new work in the word engine.</b> The lines use words the app can already make.</li>
+</ul>
+<p class="muted small">Not drawn yet: Night, the largest text sizes, Write the word, and Gender · Person · Number rows. Nothing in the app has changed.</p>
+</details>
+
+<details class="old" style="margin-top:20px"><summary>Round four: mix the parts</summary><p>The parts you mixed last time, still playable.</p>
+
+<h2 id="play4">Mix and try</h2>
+<p>Choose the parts, tap <b>Check</b>, then use it the way your testers would.</p>
+<div class="play">
+  <div><div id="live4"></div><button class="again" id="again4" type="button">Start again</button></div>
+  <div class="mix">
+    <fieldset><legend>1. What the card shows</legend><div class="pills" data-pick4="card"></div></fieldset>
+    <fieldset><legend>2. The gold button</legend><div class="pills" data-pick4="gold"></div></fieldset>
+    <fieldset><legend>3. Where Details is</legend><div class="pills" data-pick4="det"></div></fieldset>
+    <fieldset><legend>4. Above the rows, after Check</legend><div class="pills" data-pick4="top"></div></fieldset>
+    <fieldset><legend>To test with: mistakes</legend><div class="pills" data-pick4="n"><button type="button" data-v="0">None</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></fieldset>
+    <fieldset><legend>To test with: rows asked</legend><div class="pills" data-pick4="rows"><button type="button" data-v="3">Three</button><button type="button" data-v="5">All five</button></div></fieldset>
+  </div>
+</div>
+
+<h2 id="rows4">The rows stay the same</h2>
+<div class="trio">
+  <figure><figcaption>While answering</figcaption><div data-pic4="rows-ask"></div></figure>
+  <figure><figcaption>After Check</figcaption><div data-pic4="rows-done"></div></figure>
+  <figure><figcaption>After tapping Explain, or the row</figcaption><div data-pic4="rows-pop"></div></figure>
+</div>
+<ul>
+<li><b>No box moves, changes width or disappears.</b> The ✓, ✕ and “missed” sit on a box’s top edge, and the tick boxes keep what you ticked.</li>
+<li><b>Right rows no longer fold to one line.</b> Folding is what the app does now, and it was there to save room. With all five rows asked, the last ones now sit under the card until you scroll. If the first mistake is down there, the rows scroll to it.</li>
+<li><b>Above the rows,</b> the app now drops the title and hint after Check and shrinks the word, which slides everything up. <i>Nothing moves</i> keeps them, and the hint changes to “Tap a mistake to see why.” The cost is that the word is at its smaller size while answering too.</li>
+</ul>
+
+<h2 id="card4">1. What the card shows</h2>
+<p>Each is drawn open, with three mistakes. With one mistake they are all the same: its side-by-side and its tip.</p>
+<div class="opts r4o">
+  <div class="opt"><header><h3>Whole word on top, swipe below</h3><span class="rec">my pick</span></header><div data-pic4="card-strip"></div><ul><li class="pro">Your two favourites in one: the whole comparison stays put, and the mistakes swipe under it.</li><li class="pro">The first tip is already open, so nothing depends on tapping a line.</li><li class="con">A single mistake’s own two words are only in Explain.</li></ul><button class="try" type="button" data-try="card:strip">Try it</button></div>
+  <div class="opt"><header><h3>Whole word, then each mistake</h3></header><div data-pic4="card-first"></div><ul><li class="pro">The first page sums up the answer. Each page after it is one full side-by-side.</li><li class="con">One more swipe, and the first page has no tip.</li></ul><button class="try" type="button" data-try="card:first">Try it</button></div>
+  <div class="opt"><header><h3>Swipe through them</h3><span class="was">from round three</span></header><div data-pic4="card-swipe"></div><ul><li class="pro">The simplest, and it only uses words the app can already make.</li><li class="con">Nothing shows what the whole answer came to.</li></ul><button class="try" type="button" data-try="card:swipe">Try it</button></div>
+  <div class="opt"><header><h3>Whole word, first mistake open</h3></header><div data-pic4="card-list"></div><ul><li class="pro">Closest to the layout you liked, with the first line already open to show that lines open.</li><li class="con">The other tips still need a tap each, which is the worry you had.</li></ul><button class="try" type="button" data-try="card:list">Try it</button></div>
+  <div class="opt"><header><h3>One fix at a time</h3></header><div data-pic4="card-steps"></div><ul><li class="pro">Each swipe puts one mistake right, until your word becomes the real one. It shows what each mistake did.</li><li class="con">Page two compares against a half-fixed word, which could confuse people.</li></ul><button class="try" type="button" data-try="card:steps">Try it</button></div>
+  <div class="opt"><header><h3>All at once</h3></header><div data-pic4="card-glance"></div><ul><li class="pro">Every side-by-side, with no swiping.</li><li class="con">No tips. Tapping a line opens its Explain pop-up.</li><li class="con">The words are small, and five mistakes would need scrolling.</li></ul><button class="try" type="button" data-try="card:glance">Try it</button></div>
+</div>
+<p class="small muted">The four that use the whole word or half-fixed words need new work in the word engine. Some mixes of picks make no word at all, or the same word. Then the card falls back to <i>Swipe through them</i>.</p>
+
+<h2 id="gold4">2. The gold button</h2>
+<p>Counted with three mistakes and the card I picked.</p>
+<div class="tablewrap"><table class="compare">
+<tr><th></th><th>Going straight on</th><th>Seeing all three, then going on</th></tr>
+<tr class="mine"><td>Gold opens the mistakes <span class="rec">my pick</span></td><td>1 tap</td><td>2 taps, 2 swipes</td></tr>
+<tr><td>They have to open them</td><td>2 taps</td><td>2 taps, 2 swipes</td></tr>
+<tr><td>Next, until the last one</td><td>1 tap</td><td>4 taps, or 2 taps and 2 swipes</td></tr>
+<tr><td>Opens by itself, Continue waits</td><td>1 tap, after a second</td><td>1 tap, 2 swipes</td></tr>
+<tr><td>Opens by itself, Continue turns gold last</td><td>1 tap</td><td>1 tap, 2 swipes</td></tr>
+</table></div>
+<div class="opts r4o">
+  <div class="opt"><header><h3>Gold opens the mistakes</h3><span class="rec">my pick</span></header><div data-pic4="gold-tap"></div><ul><li class="pro">The spot people tap without looking now opens the mistakes. Once open, it is Continue.</li><li class="pro">The rows stay in view until they tap.</li><li class="con">Anyone in a hurry can still use the small Continue.</li></ul><button class="try" type="button" data-try="gold:tap">Try it</button></div>
+  <div class="opt"><header><h3>They have to open them</h3></header><div data-pic4="gold-must"></div><ul><li class="pro">Nobody can go on without the card opening, for one extra tap.</li><li class="con">It will annoy people who already know what they got wrong.</li></ul><button class="try" type="button" data-try="gold:must">Try it</button></div>
+  <div class="opt"><header><h3>Next, until the last one</h3></header><div data-pic4="gold-next"></div><ul><li class="pro">Gold always leads to the next thing, so nobody has to discover swiping.</li><li class="con">The most tapping, though Skip is always there.</li></ul><button class="try" type="button" data-try="gold:next">Try it</button></div>
+  <div class="opt"><header><h3>Opens by itself, Continue waits</h3></header><div data-pic4="gold-wait"></div><ul><li class="pro">The fewest taps. Continue fills up for about a second, so a double tap can’t skip.</li><li class="con">The card covers most of the rows straight away, so people don’t see which ones they got right.</li></ul><button class="try" type="button" data-try="gold:wait">Try it</button></div>
+  <div class="opt"><header><h3>Opens by itself, Continue turns gold last</h3></header><div data-pic4="gold-late"></div><ul><li class="pro">Continue always works, but only turns gold at the last mistake. A nudge, not a lock.</li><li class="con">Covers the rows in the same way, and some people may think a plain Continue is switched off.</li></ul><button class="try" type="button" data-try="gold:late">Try it</button></div>
+</div>
+
+<h2 id="det4">3. Where Details is</h2>
+<p>The same root letters, word and facts as the app has now. The tips under them move to the mistakes. After a right answer there are no mistakes, so <i>Show details</i> sits beside Continue.</p>
+<div class="opts r4o">
+  <div class="opt"><header><h3>Switch at the top</h3><span class="rec">my pick</span></header><div data-pic4="det-switch"></div><ul><li class="pro">Both names are always in view, and it works with every card above.</li><li class="con">Takes a line of its own.</li></ul><button class="try" type="button" data-try="det:switch">Try it</button></div>
+  <div class="opt"><header><h3>Button beside Full table</h3></header><div data-pic4="det-head"></div><ul><li class="pro">There before the card is open, so Details is one tap from Check.</li><li class="con">One more button in the short card.</li></ul><button class="try" type="button" data-try="det:head">Try it</button></div>
+  <div class="opt"><header><h3>Under the mistakes</h3></header><div data-pic4="det-under"></div><ul><li class="pro">Nothing to switch: scroll down, or tap the line.</li><li class="con">Your testers didn’t scroll the card.</li></ul><button class="try" type="button" data-try="det:under">Try it</button></div>
+  <div class="opt"><header><h3>The last page</h3></header><div data-pic4="det-last"></div><ul><li class="pro">Swiping on past the mistakes lands on it.</li><li class="con">With three mistakes it is three swipes away, and it only fits the three cards with full pages.</li></ul><button class="try" type="button" data-try="det:last">Try it</button></div>
+</div>
+
+<h2 id="also4">What changes from your earlier picks</h2>
+<ul>
+<li><b>Quit</b> isn’t in the short card after a wrong answer. It comes back once the mistakes have been opened, and the ✕ at the top always quits.</li>
+<li><b>The tan <i>See why</i> bar</b> stays, and opens the same card.</li>
+<li><b>The two that open by themselves</b> are close to something you turned down on 6 December, the card opening tall after a wrong answer.</li>
+</ul>
+<p class="muted small">Not drawn yet: Night, the largest text sizes, Write the word, and Gender · Person · Number rows. Nothing in the app has changed.</p>
+</details>
+
+<details class="old" style="margin-top:20px"><summary>Round three: eight ideas</summary><p>The eight ideas from last time, still playable.</p>
+
+<h2 id="play3">Try them</h2>
+<p>Pick an idea, tap <b>Check</b>, then use it the way your testers would.</p>
+<div class="play">
+  <div><div id="live3"></div><button class="again" id="again3" type="button">Start this one again</button></div>
+  <div class="mix">
+    <fieldset><legend>Your ideas</legend><div class="pills" data-pick3="idea" data-group="yours"></div></fieldset>
+    <fieldset><legend>New ideas</legend><div class="pills" data-pick3="idea" data-group="new"></div></fieldset>
+    <fieldset><legend>Round two, and today</legend><div class="pills" data-pick3="idea" data-group="old"></div></fieldset>
+    <div class="help" id="help3" role="status"></div>
+    <fieldset><legend>Mistakes in the answer</legend><div class="pills" data-pick3="n"><button type="button" data-v="0">None</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></fieldset>
+    <fieldset><legend>Extras, for the ideas they fit</legend><div class="pills" data-pick3="extra"><button type="button" data-v="wait">Continue waits a second</button><button type="button" data-v="play">It plays through by itself</button></div></fieldset>
+  </div>
+</div>
+
+<h2 id="compare3">How they compare</h2>
+<p>Counted on an answer with three mistakes. In all of them, someone who wants to go straight on can do it in one tap.</p>
+<div class="tablewrap"><table class="compare">
+<tr><th></th><th>Side-by-side on screen right after Check</th><th>Taps to see all three and go on</th></tr>
+<tr class="band"><th colspan="3">New ideas</th></tr>
+<tr class="mine"><td>Words in the answers <span class="rec">my pick</span></td><td>All three. The tips are one tap away.</td><td>1</td></tr>
+<tr><td>One comparison for everything</td><td>One, for the whole answer</td><td>1</td></tr>
+<tr><td>The word splits in two</td><td>The first, with its tip</td><td>3, or 1 if it plays through</td></tr>
+<tr><td>Open on the first mistake</td><td>The first, with its tip</td><td>3, or 1 if it plays through</td></tr>
+<tr><td>Words on the bar</td><td>The first, small and with no tip</td><td>4</td></tr>
+<tr class="band"><th colspan="3">Your ideas</th></tr>
+<tr><td>Scroll to Continue</td><td>None</td><td>2, and a scroll</td></tr>
+<tr><td>Four buttons, three in a row</td><td>None, but a count of the mistakes</td><td>4</td></tr>
+<tr><td>Four buttons, two by two</td><td>None</td><td>4</td></tr>
+<tr class="band"><th colspan="3">Round two, and today</th></tr>
+<tr><td>One card, Two buttons, Three buttons</td><td>None</td><td>4</td></tr>
+<tr><td>Today</td><td>None</td><td>7</td></tr>
+</table></div>
+
+<h2 id="pick3">My pick: Words in the answers</h2>
+<div class="idea big">
+  <figure><figcaption>Break down this word</figcaption><div data-pic="chips"></div></figure>
+  <figure><figcaption>Write the word</figcaption><div data-pic="write"></div></figure>
+  <div>
+    <ul><li class="pro">Every comparison is there as soon as they tap Check, in the rows they are already looking at.</li>
+    <li class="pro">One tap to go on, however many mistakes there are.</li>
+    <li class="pro">Tapping the mistake itself opens its tip, which is what your testers tried to do.</li>
+    <li class="pro">Two wrong picks in one row each get their word. Today’s Explain shows no words then.</li>
+    <li class="pro">Write the word gets the right answer on screen. Today it only shows inside the bottom card.</li>
+    <li class="con">The tip still needs a tap, so some people won’t read it.</li>
+    <li class="con">In a missed row, the choices that were neither ticked nor right go away. That is what makes room for the words, so the rows get no taller.</li>
+    <li class="con">With all five rows asked, three mistakes need some scrolling.</li></ul>
+    <h3 class="gap">What comes with it</h3>
+    <ul><li>The gold button is just Continue again, so <b>the Skip you liked isn’t needed</b>.</li>
+    <li>The bottom card has <i>Show details</i> beside Continue, as a real button. Full table stays where it is.</li>
+    <li><b>Quit goes after Check</b>, though the ✕ at the top still quits. You asked for that button on 5 December, so say if you want it kept.</li>
+    <li><b>The tan <i>See why</i> bar</b>, your pick on 15 December, becomes a plain handle.</li>
+    <li>Tapping a row opens its tip in the pop-up, with a tab for each mistake, as in round two.</li>
+    <li>When a pick makes no word, such as a command for “she”, the box says so instead.</li></ul>
+  </div>
+</div>
+
+<h2 id="new3">The other new ideas</h2>
+<div class="duo">
+  <div class="idea"><div data-pic="split"></div><div><h3>The word splits in two</h3><p>The word at the top opens into what you picked and what it is, with the tip. Tap another missed row to change it.</p>
+    <ul><li class="pro">The biggest change on screen, right where the word was, so it is hard to miss.</li><li class="pro">The tip comes with it.</li><li class="con">One mistake at a time.</li><li class="con">The top card is about 110pt taller, so two missed rows already need scrolling.</li></ul></div></div>
+  <div class="idea"><div data-pic="shown"></div><div><h3>Open on the first mistake</h3><p>The bottom card comes up with the first side-by-side already in it. The next one shows at the edge, to swipe or tap.</p>
+    <ul><li class="pro">The comparison and its tip, with no tap.</li><li class="pro">Seeing the next one at the edge tells you there is more.</li><li class="con">The card takes just over half the screen, so it covers most of the answers.</li><li class="con">Close to something you turned down on 6 December: the card opening tall after a wrong answer.</li></ul></div></div>
+  <div class="idea"><div data-pic="whole"></div><div><h3>One comparison for everything</h3><p>All your wrong picks together make one word, beside the right one. A line under it names each mistake and opens its tip.</p>
+    <ul><li class="pro">Nothing to click through, however many mistakes there are.</li><li class="con">You can’t tell which mistake changed which letter.</li><li class="con">If you only left an answer out, both words are the same. Some mixes of picks make no word at all. The card also takes over half the screen.</li><li class="con">Needs new work in the word engine. The other ideas use words the app can already make.</li></ul></div></div>
+  <div class="idea"><div data-pic="bar"></div><div><h3>Words on the bar</h3><p>The tan bar stops saying <i>See why</i> and shows the two words. Tapping it opens the card, with a tab for each mistake.</p>
+    <ul><li class="pro">The smallest change of the five, and it keeps your tan bar.</li><li class="pro">Showing what is inside gives people a reason to open the card.</li><li class="con">Only the first mistake, small and with no tip.</li><li class="con">People still have to work out that a bar can be tapped, which they didn’t in your testing.</li></ul></div></div>
+</div>
+
+<h2 id="yours3">Your ideas</h2>
+<div class="opts ideas">
+  <div class="opt"><header><h3>Scroll to Continue</h3><span class="was">your idea</span></header><div data-pic="scroll-open"></div>
+    <ul><li class="pro">Every mistake, its tip, the details and Full table, all on one page.</li><li class="pro">Two taps and a scroll, however many mistakes there are. With one mistake there is nothing to scroll.</li><li class="con">Continue starts out of sight, and your testers didn’t swipe the card. So I added a marker that says how many are left and jumps to the next one.</li><li class="con">Skip is still there, so people can go past all of it.</li></ul></div>
+  <div class="opt"><header><h3>Four buttons, three in a row</h3><span class="was">your idea</span></header><div class="fit col"><small>After Check</small><div data-pic="tiles-shut"></div><small>After tapping Mistakes</small><div data-pic="tiles-open"></div></div>
+    <ul><li class="pro">Mistakes, details and the full table each get a real button, and the count says there is something to see.</li><li class="pro">Continue never moves.</li><li class="con">Nothing shows until they tap, and Continue is still the biggest button. Your testers went straight for it.</li></ul></div>
+  <div class="opt"><header><h3>Four buttons, two by two</h3><span class="was">your idea</span></header><div class="fit col"><small>After Check</small><div data-pic="grid-shut"></div><small>After the second mistake</small><div data-pic="grid-open"></div></div>
+    <ul><li class="pro">The gold button goes to the mistakes first, with Skip beside it, as you liked in round one.</li><li class="con">Three mistakes take four taps, which is the clicking you want to avoid.</li><li class="con">Four buttons of about the same weight are a lot to read.</li></ul></div>
+</div>
+
+<h2 id="extras3">Extras</h2>
+<ul>
+<li><b>Continue waits a second.</b> The button fills up before it works, so a second tap in the same spot as Check can’t skip the mistakes. It fits any idea that shows a comparison straight away.</li>
+<li><b>It plays through by itself.</b> Each mistake shows for about two seconds, then the next. Touching it stops it. It fits <i>The word splits in two</i> and <i>Open on the first mistake</i>, and stays off with Reduce Motion.</li>
+<li><b>Only the first few times.</b> The bigger layouts show for someone’s first three wrong answers, then the short card comes back with <i>See mistakes</i>. I can’t show that one in the phone above.</li>
+</ul>
+<p>Whatever you choose, tapping past isn’t the last chance. Results already lists the words they missed, and tapping a mistake there opens the same side-by-side.</p>
+<p class="muted small">Not drawn here: Night, the largest text sizes, and Gender · Person · Number rows. Nothing in the app has changed yet.</p>
+</details>
+
+<details class="old" style="margin-top:20px"><summary>Round two: moving between mistakes, and the bottom card’s buttons</summary><p>The tabs, arrows and button words you saw last time. Its three layouts are in the new phone too.</p>
+
+<h2 id="play2" style="margin-top:36px">Try them</h2>
+<p>Pick a mix, tap <b>Check</b>, then use it as your testers would.</p>
+<div class="play">
+  <div><div id="live2"></div><button class="again" id="again2" type="button">Start this one again</button></div>
+  <div class="mix">
+    <fieldset><legend>Buttons at the bottom</legend><div class="tabs" data-pick="btn">
+      <button type="button" data-v="two" aria-pressed="false"><b>Two buttons</b><span class="d">Your idea: <i>Show details</i> beside <i>See mistakes</i>. Skip moves up beside the verdict.</span></button>
+      <button type="button" data-v="three" aria-pressed="false"><b>Three buttons</b><span class="d">Skip keeps Quit’s place. <i>Show details</i> gets a line of its own.</span></button>
+      <button type="button" data-v="one" aria-pressed="true"><b>One card <span class="rec">recommended</span></b><span class="d"><i>See mistakes</i> opens the bottom card. Mistakes and details are tabs in it, and there is no pop-up.</span></button>
+    </div></fieldset>
+    <fieldset><legend>Moving between mistakes</legend><div class="pills" data-pick="sw">
+      <button type="button" data-v="names" aria-pressed="true">Tabs with names</button><button type="button" data-v="arrows" aria-pressed="false">Arrows</button><button type="button" data-v="back" aria-pressed="false">Back and Next</button>
+    </div></fieldset>
+    <fieldset><legend>Mistakes in the answer</legend><div class="pills" data-pick="n">
+      <button type="button" data-v="0" aria-pressed="false">None</button><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="true">3</button>
+    </div></fieldset>
+  </div>
+</div>
+
+<h2 id="switch">1. Moving between mistakes</h2>
+<p>In all three, the gold button takes you to the next mistake you haven’t opened. Once you have opened them all, it says <b>Continue</b>, even if you go back to one.</p>
+<div class="opts">
+  <div class="opt"><header><h3>Tabs with names</h3><span class="rec">recommended</span></header><div class="fit col"><div data-mock2="sw-names"></div><small>All five rows wrong</small><div data-mock2="five-names"></div></div>
+    <ul><li class="pro">You see what else you missed, and get to any of it in one tap.</li><li class="pro">The switcher Tables and Home already use.</li><li class="con">Five names or more need a second line.</li></ul></div>
+  <div class="opt"><header><h3>Arrows</h3></header><div class="fit col"><div data-mock2="sw-arrows"></div><small>All five rows wrong</small><div data-mock2="five-arrows"></div></div>
+    <ul><li class="pro">Looks the same with two mistakes or seven.</li><li class="con">Doesn’t say what the others are.</li><li class="con">Small targets. Your testers already missed small buttons.</li></ul></div>
+  <div class="opt"><header><h3>Back and Next</h3></header><div class="fit col"><div data-mock2="sw-back"></div><small>All five rows wrong</small><div data-mock2="five-back"></div></div>
+    <ul><li class="pro">Big buttons, with nothing new to learn.</li><li class="con">One step at a time: from the fifth back to the first is four taps.</li><li class="con">With one card, Back takes Skip’s place after the first mistake.</li></ul></div>
+</div>
+
+<h2 id="bottom">2. Getting the bottom card opened</h2>
+<p>Today it opens from the tan bar on its top edge, or with a swipe, and neither looks like a button. The bar also says <i>See why</i>, while the why is behind Explain too. So all three options drop the bar’s words and open the card from a real button. Swiping up still works.</p>
+<div class="opts">
+  <div class="opt"><header><h3>Two buttons</h3><span class="was">your idea</span></header><div class="fit col"><small>Wrong answer</small><div data-mock2="two-miss"></div><small>Once the mistakes are seen</small><div data-mock2="two-done"></div><small>Right answer</small><div data-mock2="two-right"></div></div>
+    <ul><li class="pro">Both are named, full-size buttons, always in the same two places.</li><li class="con">Still two places to look. People who only tap gold never open the details.</li><li class="con">Full table moves inside the details to make room for Skip.</li><li class="con">On Write the word both buttons would open the same card, so it needs its own layout.</li></ul></div>
+  <div class="opt"><header><h3>Three buttons</h3></header><div class="fit col"><small>Wrong answer</small><div data-mock2="three-miss"></div><small>Once the mistakes are seen</small><div data-mock2="three-done"></div><small>Right answer</small><div data-mock2="three-right"></div></div>
+    <ul><li class="pro">Nothing moves: Skip, Quit and Full table keep their places.</li><li class="con">Five things to tap on a wrong answer, counting the ✕ at the top.</li><li class="con">The card is about 55pt taller, which leaves less room for the rows.</li></ul></div>
+  <div class="opt"><header><h3>One card</h3><span class="rec">recommended</span></header><div class="fit col"><small>Wrong answer</small><div data-mock2="one-miss"></div><small>After <i>See mistakes</i>: the same card, open</small><div data-mock2="one-open"></div><small>Right answer</small><div data-mock2="one-right"></div></div>
+    <ul><li class="pro">Whoever looks at a mistake has the bottom card open, with the details one tap away.</li><li class="pro">The gold button never moves, and the word stays in view above.</li><li class="pro">Works the same on Write the word and Match the meaning.</li><li class="con">The most to build: what the pop-up shows moves into the card.</li><li class="con">The open card covers most of the rows. Its tabs name them instead.</li></ul></div>
+</div>
+
+<h2 id="words">3. The words on the buttons</h2>
+<div class="opts">
+  <div class="opt"><header><h3>Show details</h3><span class="rec">recommended</span></header><div class="fit" data-mock2="w-details"></div><ul><li class="pro">Plain, and turns into <i>Hide details</i> once open.</li><li class="con">Doesn’t say details of what.</li></ul></div>
+  <div class="opt"><header><h3>Full breakdown</h3></header><div class="fit" data-mock2="w-breakdown"></div><ul><li class="pro">Matches the question, <i>Break down this word</i>.</li><li class="con">Easy to mix up with Full table.</li></ul></div>
+  <div class="opt"><header><h3>See the word</h3></header><div class="fit" data-mock2="w-word"></div><ul><li class="pro">What the bar says today on a right answer.</li><li class="con">The word is already on screen, so it promises nothing new.</li></ul></div>
+</div>
+<p class="muted small">With one mistake the gold button says <i>See mistake</i>.</p>
+
+<h2>What comes with One card</h2>
+<ul>
+<li><b>Quit goes after Check.</b> Its place is Skip while there are mistakes to see, then Show details. You can still quit with the ✕ at the top, and Quit stays beside Check. You asked for that button on 5 December, so tell me if you want it kept. Two buttons drops it too.</li>
+<li><b>Skip goes to the next question</b> in one tap. Swiping the card down closes it, and the gold button then says Continue.</li>
+<li><b>Tapping a missed row</b> opens the card on that row’s tab.</li>
+<li><b>The crossed pills and the list of tips leave the card.</b> Each tip moves to its mistake’s tab, so it appears once.</li>
+<li><b>The tan bar with <i>See why</i></b>, your pick on 15 December, becomes a plain handle.</li>
+<li><b>Results keeps its pop-up.</b> There is no bottom card there.</li>
+<li><b>Write the word and Match the meaning</b> have one mistake, so there are only two tabs: the mistake and the details.</li>
+</ul>
+<p class="muted small">Not drawn here: Night, the largest text sizes, and Gender · Person · Number rows. Nothing in the app has changed yet.</p>
+
+<h2 id="q2">4. The missed row and its Explain</h2>
+<p>In all of these the whole box is the button, so tapping the wrong chip works too. When everything you ticked was right but you left one out, the row also says <b>1 of 2 found</b>. Today that row gets the same plain ✕ as a wrong one.</p>
+<div class="opts four">
+  <div class="opt"><header><h3>Today</h3></header><div class="fit" data-mock="look-today"></div></div>
+  <div class="opt"><header><h3>Filled button</h3><span class="rec">your pick</span></header><div class="fit" data-mock="look-filled"></div><ul><li class="pro">Same gold and corners as Check and Continue, so it reads as a button. About 30pt taller per mistake than today.</li><li class="con">Two mistakes put three gold buttons on screen.</li></ul></div>
+  <div class="opt"><header><h3>Full-width strip</h3></header><div class="fit" data-mock="look-strip"></div><ul><li class="pro">The hardest to miss, and says what it does.</li><li class="con">About 55pt taller per mistake than today, so more scrolling when several rows are wrong.</li></ul></div>
+  <div class="opt"><header><h3>Arrow only</h3></header><div class="fit" data-mock="look-chevron"></div><ul><li class="pro">The quietest, and the usual iPhone sign for “tap this row”.</li><li class="con">No word says an explanation is behind it.</li></ul></div>
+</div>
+
+<h2 id="q3">5. Showing that a row takes several answers</h2>
+<p>We can’t say <i>how many</i> are right, since that gives the answer away. So each of these looks the same whether the word has one right pronoun or three.</p>
+<div class="opts four">
+  <div class="opt"><header><h3>Today</h3></header><div class="fit" data-mock="many-today"></div></div>
+  <div class="opt"><header><h3>Say it clearly</h3><span class="rec">your pick</span></header><div class="fit" data-mock="many-tag"></div><ul><li class="pro">Your own words, now readable, and the hint stops saying “an answer”.</li><li class="con">The hint takes two lines.</li></ul></div>
+  <div class="opt"><header><h3>Say it, then ask after the first tick</h3></header><div class="fit" data-mock="many-live"></div><ul><li class="pro">Speaks up at the moment they would move on.</li><li class="con">Asks on every such row of every word, even with one right answer. It could push people to over-tick.</li></ul></div>
+  <div class="opt"><header><h3>Say it, with circles on one-answer rows</h3></header><div class="fit" data-mock="many-circles"></div><ul><li class="pro">Circle for one and square for several is familiar from paper and web forms.</li><li class="con">A mark on every chip makes the screen busier, and rows wrap sooner.</li></ul></div>
+</div>
+</details>
+
+<details class="old" style="margin-top:20px"><summary>Round one: why it happens today, and the first options</summary>
+<h2>Why it happens today</h2>
+<p class="muted">Played in the simulator on today’s build, making the testers’ mistakes.</p>
+<div class="today">
+  <figure><figcaption>Before Check</figcaption><div class="pinned"><img src="shots/ask.png" alt="The quiz question before Check"><span class="pin" style="left:93%;top:44.3%">4</span><span class="pin" style="left:53%;top:67.3%">4</span></div></figure>
+  <figure><figcaption>After Check, two mistakes</figcaption><div class="pinned"><img src="shots/miss.png" alt="The checked question with two mistakes"><span class="pin" style="left:88%;top:88.4%">1</span><span class="pin" style="left:3.5%;top:53.6%">2</span><span class="pin" style="left:65%;top:48.7%">3</span></div></figure>
+  <figure><figcaption>Write the word, a wrong answer</figcaption><div class="pinned"><img src="shots/write-miss.png" alt="Write the word after a wrong answer"><span class="pin" style="left:78%;top:57.5%">5</span></div></figure>
+</div>
+<div class="tablewrap"><table>
+<tr><th></th><th>What you saw</th><th>What the screen does</th><th>What fixes it</th></tr>
+<tr><td><span class="pin">1</span></td><td>They tap Continue without looking</td><td>Continue sits where Check was, in the same gold, so the same thumb tap moves on. The explanation needs a different, smaller button.</td><td>The gold button opens the mistake first</td></tr>
+<tr><td><span class="pin">2</span></td><td>They tap the mistake itself</td><td>Nothing happens. After Check, neither the chips nor the row take taps.</td><td>The whole missed row opens its Explain card</td></tr>
+<tr><td><span class="pin">3</span></td><td>They don’t see Explain as a button</td><td>It is a thin outlined capsule 28pt high, the size of a label, beside the ✕. The other buttons are taller, with squarer corners.</td><td>It looks like the other buttons</td></tr>
+<tr><td><span class="pin">4</span></td><td>They don’t know they can pick several</td><td>The hint says “Pick <b>an answer</b> in every row”, which reads as one. <i>select all that apply</i> is in the faintest ink we have: contrast 2.8 to 1, where 4.5 is the usual minimum for small text.</td><td>The hint and the row both say it</td></tr>
+<tr><td><span class="pin">5</span></td><td>Not something you mentioned</td><td>On Write the word, a wrong answer <b>never shows the right word</b> unless the sheet is opened. Tap Continue and you leave without it.</td><td>Same gold button; here it opens the sheet</td></tr>
+</table></div>
+
+<h2 id="q1">After a wrong answer</h2>
+<p>Play each one the way your testers did. The mistakes are already ticked: majhūl for maʿrūf, and only one of the two pronouns. Tap <b>Check</b>, then tap whatever you would tap.</p>
+<div class="play">
+  <div><div id="live"></div><button class="again" id="again" type="button">Start this one again</button></div>
+  <div class="tabs" role="group" aria-label="Which version to play">
+    <button type="button" data-v="today" aria-pressed="true"><b>Today</b><span class="d">Tap Continue, or tap the wrong chip.</span></button>
+    <button type="button" data-v="A" aria-pressed="false"><b>A. The gold button opens your mistakes</b><span class="d">It reads <i>See your mistakes</i>. One card per mistake, <i>1 of 2</i>, and the last card’s button is Continue. Close a card with ✕ and the gold button is Continue from then on.</span></button>
+    <button type="button" data-v="S" aria-pressed="false"><b>A with a Skip <span class="rec">your pick</span></b><span class="d">The same, but Skip takes Quit’s place on a wrong answer. Quitting is still the ✕ at the top.</span></button>
+    <button type="button" data-v="B" aria-pressed="false"><b>B. The first mistake opens by itself</b><span class="d">The two words and the tip are drawn in the row, with nothing to tap. Other mistakes are one line each and open on a tap. Continue stays gold.</span></button>
+    <button type="button" data-v="C" aria-pressed="false"><b>C. Only make the row tappable</b><span class="d">Continue stays as it is. The missed rows become boxes you can tap, with a clearer Explain.</span></button>
+  </div>
+</div>
+<div class="opts">
+  <div class="opt"><header><h3>A. The gold button opens your mistakes</h3></header><div class="fit" data-mock="A"></div>
+    <ul><li class="pro">Uses the habit instead of fighting it: the tap they already make shows the two words side by side.</li><li class="pro">Uses the Explain card you already have.</li><li class="con">With one mistake, moving on takes two taps, not one. With three it is four, or three if you close the first card.</li><li class="con">Near something you turned down on 11 December, a gold button in the sheet. That one was an extra button; this changes what the main one does.</li></ul></div>
+  <div class="opt"><header><h3>B. The first mistake opens by itself</h3></header><div class="fit" data-mock="B"></div>
+    <ul><li class="pro">Everyone sees the comparison, even someone who taps nothing.</li><li class="pro">No extra taps.</li><li class="con">A quick thumb on Continue still skips it.</li><li class="con">Three or more mistakes, or a small phone, means scrolling.</li><li class="con">A new layout to build, and close to the tips under the rows you turned down on 6 December.</li></ul></div>
+  <div class="opt"><header><h3>C. Only make the row tappable</h3></header><div class="fit" data-mock="C"></div>
+    <ul><li class="pro">The smallest change, and it answers the people who tapped the mistake.</li><li class="con">Does nothing for the people who went straight to Continue, which was most of what you saw.</li></ul></div>
+</div>
+</details>
+<script>
+// Draws the app's quiz for this review page. The word, picks, letters marked and tips are
+// the app's own for تَنْصُرُ with majhūl picked and only "she" found.
+const ar = t => `<span class="ar" lang="ar">${t}</span>`;
+const TICK = '<span class="ok">✓</span>', CROSS = '<span class="no">✕</span>';
+const BULB = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-4.3 11.4c.8.8 1.2 1.6 1.3 2.6h6c.1-1 .5-1.8 1.3-2.6A6.5 6.5 0 0 0 12 2.5z"/></svg>';
+const chip = (cls, en, a, o = {}) => `<span class="chip ${cls}">${o.pre || ''}${cls === 'wrong' ? `<s>${en}</s>` : en} ${ar(a)}${cls === 'missed' ? '<em>· missed</em>' : ''}${cls === 'right' || cls === 'missed' ? TICK : cls === 'wrong' ? CROSS : ''}</span>`;
+const box = on => `<span class="box">${on ? '✓' : ''}</span>`, rad = '<span class="rad"></span>';
+const bar = '<div class="bar"><span style="font-size:20px">✕</span><span class="t"><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i></span><span>3 of 5</span></div>';
+const word = sm => `<div class="card0 ${sm ? 'sm' : ''}"><div class="w" lang="ar" dir="rtl">تَنْصُرُ</div><div class="g">“to help”</div></div>`;
+
+// ---- Before Check. `many` is how a row that takes several answers says so.
+function askRows(many) {
+  const note = { today: '<span class="faint">select all that apply</span>', tag: '<span class="tag">select all that apply</span>', live: '<span class="tag">1 ticked. Any others?</span>', circles: '<span class="tag">select all that apply</span>' }[many];
+  const idle = many === 'live' ? '<span class="tag">select all that apply</span>' : note;
+  const one = many === 'circles' ? rad : '';
+  return `<div class="rows"><div><div class="lab">Form</div><div class="chips">${chip('picked', 'I', 'مُجَرَّد', { pre: one })}${chip('', 'II', 'فَعَّلَ', { pre: one })}${chip('', 'X', 'اِسْتَفْعَلَ', { pre: one })}</div></div>
+  <div><div class="lab">Voice ${many === 'live' ? note : idle}</div><div class="chips">${chip('', 'maʿrūf', 'مَعْرُوف', { pre: box(0) })}${chip('picked', 'majhūl', 'مَجْهُول', { pre: box(1) })}</div></div>
+  <div><div class="lab">Pronoun ${note}</div><div class="chips">${chip('', 'he', 'هُوَ', { pre: box(0) })}${chip('picked', 'she', 'هِيَ', { pre: box(1) })}${chip('', 'you (m)', 'أَنْتَ', { pre: box(0) })}${chip('', 'they (f, 3+)', 'هُنَّ', { pre: box(0) })}</div></div></div>`;
+}
+const HINT = { today: 'Pick an answer in every row, then tap Check.' };
+const hint = many => `<div class="hint">${HINT[many] || 'Answer every row, then tap Check.<br>Some rows take more than one answer.'}</div>`;
+
+// ---- After Check. `look` is how a missed row and its Explain button are drawn.
+const VOICE = chip('missed', 'maʿrūf', 'مَعْرُوف') + chip('wrong', 'majhūl', 'مَجْهُول');
+const PRON = chip('rest', 'he', 'هُوَ') + chip('right', 'she', 'هِيَ') + chip('missed', 'you (m)', 'أَنْتَ') + chip('rest', 'they (f, 3+)', 'هُنَّ');
+const MISSES = { voice: ['Voice', VOICE, ''], pronoun: ['Pronoun', PRON, '<span class="found">1 of 2 found</span>'] };
+function missed(key, look) {
+  const [name, chips, found] = MISSES[key];
+  if (look === 'today') return `<div><div class="lab">${name}<span class="sp"></span><button class="capsule" data-act="open:${key}">${BULB} Explain</button>${CROSS}</div><div class="chips">${chips}</div></div>`;
+  const end = { filled: `<span class="ex">Explain ›</span>`, strip: CROSS, chevron: `${CROSS}<span class="chev">›</span>` }[look];
+  return `<button class="tap" data-act="open:${key}"><div class="lab">${look === 'filled' ? CROSS : ''}${name} ${found}<span class="sp"></span>${end}</div><div class="chips">${chips}</div>${look === 'strip' ? '<div class="strip">Explain this mistake ›</div>' : ''}</button>`;
+}
+const formRight = `<div class="line"><span class="lab">Form</span>${chip('right', 'I', 'مُجَرَّد')}<span style="flex:1"></span>${TICK}</div>`;
+const voiceSides = `<div class="two"><div class="side"><small>You picked</small>majhūl ${ar('مَجْهُول')}<span class="big" lang="ar" dir="rtl"><b>تُ</b>نْ<b>صَ</b>رُ</span></div><div class="side r"><small>It is</small>maʿrūf ${ar('مَعْرُوف')}<span class="big" lang="ar" dir="rtl"><b>تَ</b>نْ<b>صُ</b>رُ</span></div></div>`;
+const voiceTip = `<div class="tip"><span style="flex:none;padding-top:3px">${BULB}</span><span>A ḍamma on the prefix means majhūl. A fatḥa means maʿrūf. ${ar('يُفْعَلُ · يَفْعُلُ')}</span></div>`;
+const pronBody = `<div class="both">Both are right. You found one of the two.</div><div class="ra"><div>she<small>✓ you picked this</small></div>${ar('هِيَ تَنْصُرُ')}</div><div class="ra m"><div>you (m)<small>+ you missed this</small></div>${ar('أَنْتَ تَنْصُرُ')}</div>`;
+const pronTip = `<div class="tip"><span style="flex:none;padding-top:3px">${BULB}</span><span>In the muḍāriʿ ${ar('هِيَ')} and ${ar('أَنْتَ')} are always written the same. It’s the prefix ${ar('تـ')} with no ending, so both are right. ${ar('تَفْعُلُ')}</span></div>`;
+function openInRow(key) {
+  return `<div class="tap" style="cursor:default"><div class="inrow"><div class="lab">${CROSS}${MISSES[key][0]} ${MISSES[key][2]}</div>${key === 'voice' ? voiceSides + voiceTip : pronBody.replace(/<div class="both">.*?<\/div>/, '') + pronTip}</div></div>`;
+}
+function closedRow(key) {
+  const short = key === 'voice' ? 'majhūl ' + ar('مَجْهُول') : 'she ' + ar('هِيَ');
+  return `<button class="tap" data-act="row:${key}" style="padding:4px 12px"><div class="lab" style="min-height:36px">${CROSS}${MISSES[key][0]} <span style="font-weight:500">${short}</span> ${MISSES[key][2]}<span class="sp"></span><span class="chev">⌄</span></div></button>`;
+}
+// The card. Today it is one row's alone with Got it; `walk` makes it 1 of 2, with Next and a ✕.
+function card(key, walk) {
+  const n = key === 'voice' ? 1 : 2;
+  const foot = !walk ? '<button class="gold" style="flex:none" data-act="close">Got it</button>'
+    : `<button class="gold" style="flex:none" data-act="${n === 1 ? 'open:pronoun' : 'next'}">${n === 1 ? 'Next mistake' : 'Continue'}</button>`;
+  return `<div class="scrim" data-act="close"><div class="why" data-act="stay"><div class="ttl">${MISSES[key][0]}${walk ? `<span class="of">${n} of 2</span><button class="x" data-act="close" aria-label="Back to the answers">✕</button>` : ''}</div>${key === 'voice' ? voiceSides + voiceTip : pronBody + pronTip}
+  <div style="display:flex;flex-direction:column;gap:8px">${key === 'pronoun' ? '<span class="out" style="height:48px;border-radius:14px">See the full table</span>' : ''}${foot}</div></div></div>`;
+}
+function sheet(v, seen) {
+  const walk = (v === 'A' || v === 'S') && !seen;
+  const left = v === 'S' && !seen ? '<button class="out" data-act="next">Skip</button>' : '<span class="out">Quit</span>';
+  return `<div class="sheet"><div class="pull">⌃ ${v === 'today' ? 'See why' : 'See the word'}</div><div class="hd"><div><div class="v">✕ Not quite</div><div class="n">2 mistakes</div></div><span class="out"><svg class="g4" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1"/></svg>Full table</span></div>
+  <div class="foot">${left}<button class="gold" data-act="${walk ? 'open:voice' : 'next'}">${walk ? 'See your mistakes' : 'Continue'}</button></div></div>`;
+}
+// One whole phone for variant v in state s.
+function phone(v, s) {
+  if (s.stage === 'end') {
+    const seen = Object.keys(s.seen).length;
+    return `<div class="end"><b>Next question</b><span>You read ${seen} of 2 explanations.<br>${s.taps} ${s.taps === 1 ? 'tap' : 'taps'} since Check.</span></div>`;
+  }
+  if (s.stage === 'ask') return `<div class="screen">${bar}<div class="h">Break down this word</div>${word(false)}${hint('today')}${askRows('today')}<div class="foot ask0"><span class="out">Quit</span><button class="gold" data-act="check">Check</button></div></div>`;
+  const rows = v === 'B' ? ['voice', 'pronoun'].map(k => k === s.row ? openInRow(k) : closedRow(k)).join('') : ['voice', 'pronoun'].map(k => missed(k, v === 'today' ? 'today' : 'filled')).join('');
+  return `<div class="screen ${s.open ? 'blur' : ''}">${bar}${word(true)}<div class="rows">${formRight}${rows}</div>${sheet(v, s.touched)}</div>${s.open ? card(s.open, v === 'A' || v === 'S') : ''}`;
+}
+
+// ---- Static mock-ups: <div data-mock="A"> and the crops.
+const checked = { stage: 'checked', seen: {}, row: 'voice' };
+const MOCKS = {
+  A: () => phone('A', checked), Acard: () => phone('A', { ...checked, open: 'voice' }), B: () => phone('B', checked), C: () => phone('C', checked),
+  'look-today': () => `<div class="rows">${missed('pronoun', 'today')}</div>`, 'look-filled': () => `<div class="rows">${missed('pronoun', 'filled')}</div>`,
+  'look-strip': () => `<div class="rows">${missed('pronoun', 'strip')}</div>`, 'look-chevron': () => `<div class="rows">${missed('pronoun', 'chevron')}</div>`,
+  'many-today': () => hint('today') + '<div style="height:14px"></div>' + askRows('today'), 'many-tag': () => hint('tag') + '<div style="height:14px"></div>' + askRows('tag'),
+  'many-live': () => hint('live') + '<div style="height:14px"></div>' + askRows('live'), 'many-circles': () => hint('circles') + '<div style="height:14px"></div>' + askRows('circles'),
+};
+document.querySelectorAll('[data-mock]').forEach(el => {
+  const inner = MOCKS[el.dataset.mock]();
+  // A static mock-up is a picture: its buttons do nothing and are out of the tab order.
+  el.innerHTML = `<div class="ph ${/look|many/.test(el.dataset.mock) ? 'crop' : ''}" inert>${inner}</div>`;
+});
+
+// ---- The playable phone.
+const live = document.getElementById('live');
+let v = 'today', s;
+function reset() { s = { stage: 'ask', seen: {}, taps: 0, row: 'voice', open: null, touched: false }; draw(); }
+function draw() { live.innerHTML = `<div class="ph" data-play>${phone(v, s)}</div>`; }
+function act(a) {
+  if (a === 'stay') return;
+  if (a === 'check') { s.stage = 'checked'; if (v === 'B') s.seen.voice = 1; return draw(); }
+  s.taps++;
+  if (a === 'close') s.open = null;
+  else if (a === 'next') s.stage = 'end';
+  else if (a.startsWith('open:')) { s.open = a.slice(5); s.seen[s.open] = 1; s.touched = true; }
+  else if (a.startsWith('row:')) { s.row = a.slice(4); s.seen[s.row] = 1; }
+  draw();
+}
+live.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (t && live.contains(t)) act(t.dataset.act); });
+document.querySelectorAll('[aria-label="Which version to play"] button').forEach(b => b.addEventListener('click', () => {
+  v = b.dataset.v; document.querySelectorAll('[aria-label="Which version to play"] button').forEach(x => x.setAttribute('aria-pressed', x === b)); reset();
+}));
+document.getElementById('again').addEventListener('click', reset);
+reset();
+
+
+// ==== Round two: moving between mistakes, and the bottom card's buttons. ====
+// The picks, letters and tips are the app's own for تَنْصُرُ with Form III, majhūl and only "she" picked.
+const FORM = chip('missed', 'I', 'مُجَرَّد') + chip('wrong', 'III', 'فَاعَلَ') + chip('rest', 'X', 'اِسْتَفْعَلَ');
+MISSES.form = ['Form', FORM, ''];
+const formSides = `<div class="two"><div class="side"><small>You picked</small>III ${ar('فَاعَلَ')}<span class="big" lang="ar" dir="rtl"><b>تُنَاصِ</b>رُ</span></div><div class="side r"><small>It is</small>I ${ar('مُجَرَّد')}<span class="big" lang="ar" dir="rtl"><b>تَنْصُ</b>رُ</span></div></div>`;
+const formTip = `<div class="tip"><span style="flex:none;padding-top:3px">${BULB}</span><span>Form III puts an extra alif after the ${ar('ف')} kalima. Form I doesn’t add anything. ${ar('يَفْعُلُ · يُفَاعِلُ')}</span></div>`;
+const BODY = { form: formSides + formTip, voice: voiceSides + voiceTip, pronoun: pronBody + pronTip };
+const FACTS = `<div class="facts"><div class="src"><div><span class="tiles" dir="rtl"><i>ن</i><i>ص</i><i>ر</i></span><span class="cite" lang="ar" dir="rtl">نَصَرَ يَنْصُرُ</span><small>Form I · bāb ${ar('نَصَرَ يَنْصُرُ')}</small></div><div class="wd"><span lang="ar" dir="rtl">تَنْصُرُ</span><small>feminine<br>singular · 3rd</small><small>masculine<br>singular · 2nd</small></div></div>
+  <div class="grid3"><div><small>Tense</small>${ar('مُضَارِع')}<small>present</small></div><div><small>Voice</small>${ar('مَعْرُوف')}<small>maʿrūf</small></div><div><small>Iʿrāb</small>${ar('مَرْفُوع')}<small>marfūʿ</small></div></div></div>`;
+const MISS_SETS = [[], ['pronoun'], ['voice', 'pronoun'], ['form', 'voice', 'pronoun']];
+const NAME = { form: 'Form', voice: 'Voice', pronoun: 'Pronoun', details: 'Details' };
+
+const unseen = s => s.miss.filter(k => !s.seen[k]);
+const more = s => !s.done && unseen(s).length > 0;
+// The next mistake not opened yet, after the one on screen, round to the first.
+function nextUnseen(s) {
+  const i = s.miss.indexOf(s.at), rest = unseen(s);
+  return rest.find(k => s.miss.indexOf(k) > i) || rest[0];
+}
+function goldButton(s, words = 'See mistakes') {
+  if (!more(s)) return '<button class="gold" data-act="next">Continue</button>';
+  const started = s.at && s.at !== 'details' || Object.keys(s.seen).length;
+  return `<button class="gold" data-act="open:${nextUnseen(s)}">${started ? 'Next mistake' : s.miss.length === 1 ? 'See mistake' : words}</button>`;
+}
+const segs = (keys, at, names = NAME) => `<div class="segs ${keys.length > 4 ? 'many' : ''}">${keys.map(k => `<button class="seg" aria-pressed="${k === at}" data-act="open:${k}">${names[k]}</button>`).join('')}</div>`;
+function arrows(s) {
+  const n = s.miss.length, i = s.miss.indexOf(s.at), to = d => s.miss[(i + d + n) % n];
+  return `<span class="arr"><button data-act="open:${to(-1)}" aria-label="Previous mistake">‹</button><span>${i + 1} of ${n}</span><button data-act="open:${to(1)}" aria-label="Next mistake">›</button></span>`;
+}
+const place = s => `<span class="of">${s.miss.indexOf(s.at) + 1} of ${s.miss.length}</span>`;
+const isFirst = s => s.miss.indexOf(s.at) < 1;
+const backButton = s => `<button class="out" data-act="open:${s.miss[s.miss.indexOf(s.at) - 1]}">Back</button>`;
+
+// The pop-up over the quiz: Two buttons and Three buttons keep it.
+function popup(cfg, s) {
+  const many = s.miss.length > 1, x = '<button class="x" data-act="shut" aria-label="Back to the answers">✕</button>';
+  const head = !many ? `<span style="flex:1">${NAME[s.at]}</span>` : cfg.sw === 'names' ? segs(s.miss, s.at) : cfg.sw === 'arrows' ? `<span style="flex:1">${NAME[s.at]}</span>${arrows(s)}` : `${NAME[s.at]}${place(s)}`;
+  const table = s.at === 'pronoun' ? '<span class="out tbl">See the full table</span>' : '';
+  return `<div class="why r2" data-act="stay"><div class="ttl">${head}${x}</div>${BODY[s.at]}<div class="btns">${table}<div class="row">${many && cfg.sw === 'back' && !isFirst(s) ? backButton(s) : ''}${goldButton(s)}</div></div></div>`;
+}
+// The bottom card, short or open. `s.at` is what it shows open: 'details', or in One card a mistake too.
+function sheet2(cfg, s, words) {
+  const right = !s.miss.length, one = cfg.btn === 'one';
+  const open = s.at === 'details' || (one && s.at);
+  const table = '<span class="out"><svg class="g4" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1"/></svg>Full table</span>';
+  const dWord = s.at === 'details' ? 'Hide details' : words || 'Show details';
+  const details = `<button class="out" data-act="details">${dWord}</button>`;
+  const skip = '<button class="out" data-act="next">Skip</button>';
+  const corner = cfg.btn === 'two' ? `<div style="display:flex;gap:8px">${open ? table : ''}${more(s) ? skip : ''}</div>` : table;
+  let mid = '';
+  if (open) {
+    const pages = [...s.miss, 'details'];
+    let head = '';
+    if (one && !right) {
+      if (cfg.sw === 'names') head = segs(pages, s.at);
+      else {
+        const link = `<button class="out mini" data-act="details">${dWord}</button>`;
+        head = s.at === 'details' ? `<div class="mhd"><span style="flex:1">Details</span>${cfg.sw === 'arrows' || true ? `<button class="out mini" data-act="open:${s.last || s.miss[0]}">Back to mistakes</button>` : ''}</div>`
+          : `<div class="mhd">${NAME[s.at]}${cfg.sw === 'arrows' && s.miss.length > 1 ? `<span style="flex:1"></span>${arrows(s)}` : s.miss.length > 1 ? place(s) : '<span style="flex:1"></span>'}${link}</div>`;
+      }
+    }
+    mid = `<div class="mid">${head}${s.at === 'details' ? FACTS + '<div><span class="out mini">ⓘ Report an error</span></div>' : BODY[s.at]}</div>`;
+  }
+  const back = one && cfg.sw === 'back' && s.miss.length > 1 && s.at && s.at !== 'details' && !isFirst(s);
+  const left = { two: details, three: more(s) ? skip : '<span class="out">Quit</span>', one: back ? backButton(s) : more(s) ? skip : details }[cfg.btn];
+  const extra = cfg.btn === 'three' ? `<div class="wide">${details}</div>` : '';
+  const handle = open ? 'shut' : one && !right ? `open:${unseen(s)[0] || s.miss[0]}` : 'details';
+  return `<div class="sheet"><button class="grip" data-act="${handle}" aria-label="${open ? 'Close the card' : 'Open the card'}"></button><div class="hd"><div>${right ? '<div class="v good">✓ Correct</div>' : `<div class="v">✕ Not quite</div><div class="n">${s.miss.length} ${s.miss.length === 1 ? 'mistake' : 'mistakes'}</div>`}</div>${corner}</div>${mid}${extra}<div class="foot">${left}${goldButton(s, 'See mistakes')}</div></div>`;
+}
+const rightRow = (key, chips) => `<div class="line"><span class="lab">${NAME[key]}</span>${chips}<span style="flex:1"></span>${TICK}</div>`;
+const RIGHT = { form: chip('right', 'I', 'مُجَرَّد'), voice: chip('right', 'maʿrūf', 'مَعْرُوف'), pronoun: chip('right', 'she', 'هِيَ') + chip('right', 'you (m)', 'أَنْتَ') };
+function askRows2(miss) {
+  const has = k => miss.includes(k), note = '<span class="tag">select all that apply</span>', pick = (on, en, a) => chip(on ? 'picked' : '', en, a, { pre: box(on) });
+  return `<div class="rows"><div><div class="lab">Form</div><div class="chips">${chip(has('form') ? '' : 'picked', 'I', 'مُجَرَّد')}${chip(has('form') ? 'picked' : '', 'III', 'فَاعَلَ')}${chip('', 'X', 'اِسْتَفْعَلَ')}</div></div>
+  <div><div class="lab">Voice ${note}</div><div class="chips">${pick(!has('voice'), 'maʿrūf', 'مَعْرُوف')}${pick(has('voice'), 'majhūl', 'مَجْهُول')}</div></div>
+  <div><div class="lab">Pronoun ${note}</div><div class="chips">${pick(0, 'he', 'هُوَ')}${pick(1, 'she', 'هِيَ')}${pick(!has('pronoun'), 'you (m)', 'أَنْتَ')}${pick(0, 'they (f, 3+)', 'هُنَّ')}</div></div></div>`;
+}
+function phone2(cfg, s) {
+  if (s.stage === 'end') {
+    const read = Object.keys(s.seen).length, n = s.miss.length;
+    return `<div class="end"><b>Next question</b><span>${n ? `You read ${read} of ${n} ${n === 1 ? 'explanation' : 'explanations'}.<br>` : ''}${s.taps} ${s.taps === 1 ? 'tap' : 'taps'} since Check.<br>${s.cardOpened ? 'You opened the bottom card.' : 'The bottom card stayed shut.'}</span></div>`;
+  }
+  if (s.stage === 'ask') return `<div class="screen">${bar}<div class="h">Break down this word</div>${word(false)}${hint('tag')}${askRows2(s.miss)}<div class="foot ask0"><span class="out">Quit</span><button class="gold" data-act="check">Check</button></div></div>`;
+  const rows = ORDER3.map(k => s.miss.includes(k) ? missed(k, 'filled') : rightRow(k, RIGHT[k])).join('');
+  const pop = cfg.btn !== 'one' && s.at && s.at !== 'details';
+  return `<div class="screen ${pop ? 'blur' : ''}">${bar}${word(true)}<div class="rows">${rows}</div>${sheet2(cfg, pop ? { ...s, at: null } : s)}</div>${pop ? `<div class="scrim low" data-act="shut">${popup(cfg, s)}</div>` : ''}`;
+}
+const ORDER3 = ['form', 'voice', 'pronoun'];
+
+// Static pictures.
+const st = (n, o = {}) => ({ stage: 'checked', miss: MISS_SETS[n], seen: {}, at: null, done: false, taps: 0, ...o });
+const FIVE = { form: 'Form', tense: 'Tense', irab: 'Iʿrāb', voice: 'Voice', pronoun: 'Pronoun' }, FIVE_KEYS = Object.keys(FIVE);
+const xBtn = '<button class="x">✕</button>', five = inner => `<div class="why r2 flat"><div class="ttl">${inner}${xBtn}</div></div>`;
+const footWith = w => `<div class="sheet flatsheet">${`<div class="foot"><span class="out">${w}</span><button class="gold">Continue</button></div>`}</div>`;
+const voiceAt = st(3, { at: 'voice', seen: { form: 1, voice: 1 } });
+const MOCKS2 = {
+  'sw-names': () => popup({ btn: 'two', sw: 'names' }, voiceAt), 'sw-arrows': () => popup({ btn: 'two', sw: 'arrows' }, voiceAt), 'sw-back': () => popup({ btn: 'two', sw: 'back' }, voiceAt),
+  'five-names': () => five(segs(FIVE_KEYS, 'voice', FIVE)),
+  'five-arrows': () => five('<span style="flex:1">Voice</span><span class="arr"><button>‹</button><span>4 of 5</span><button>›</button></span>'),
+  'five-back': () => five('Voice<span class="of">4 of 5</span>'),
+  'w-details': () => footWith('Show details'), 'w-breakdown': () => footWith('Full breakdown'), 'w-word': () => footWith('See the word'),
+};
+const allSeen = { seen: { voice: 1, pronoun: 1 }, done: true };
+for (const b of ['two', 'three', 'one']) {
+  const cfg = { btn: b, sw: 'names' };
+  MOCKS2[b + '-miss'] = () => sheet2(cfg, st(2)); MOCKS2[b + '-done'] = () => sheet2(cfg, st(2, allSeen)); MOCKS2[b + '-right'] = () => sheet2(cfg, st(0));
+}
+MOCKS2['one-open'] = () => sheet2({ btn: 'one', sw: 'names' }, st(2, { at: 'voice', seen: { voice: 1 } }));
+document.querySelectorAll('[data-mock2]').forEach(el => { el.innerHTML = `<div class="ph crop ${/^(two|three|one|w)-/.test(el.dataset.mock2) ? 'cards' : 'pop'}" inert>${MOCKS2[el.dataset.mock2]()}</div>`; });
+
+// The playable phone.
+const live2 = document.getElementById('live2'), mix = { btn: 'one', sw: 'names', n: '3' };
+let s2;
+const draw2 = () => { live2.innerHTML = `<div class="ph" data-play>${phone2(mix, s2)}</div>`; };
+function reset2() { s2 = { stage: 'ask', miss: MISS_SETS[+mix.n], seen: {}, at: null, done: false, taps: 0, cardOpened: false }; draw2(); }
+function act2(a) {
+  if (a === 'stay') return;
+  if (a === 'check') { s2.stage = 'checked'; return draw2(); }
+  s2.taps++;
+  if (a === 'shut') { if (s2.at !== 'details' || mix.btn === 'one') s2.done = true; s2.at = null; }
+  else if (a === 'next') s2.stage = 'end';
+  else if (a === 'details' || a === 'open:details') { s2.at = s2.at === 'details' && a === 'details' ? null : 'details'; s2.cardOpened = true; }
+  else if (a.startsWith('open:')) { s2.at = s2.last = a.slice(5); s2.seen[s2.at] = 1; if (mix.btn === 'one') s2.cardOpened = true; }
+  draw2();
+}
+live2.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (t && live2.contains(t)) act2(t.dataset.act); });
+document.querySelectorAll('[data-pick]').forEach(g => g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  mix[g.dataset.pick] = b.dataset.v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); reset2();
+})));
+document.getElementById('again2').addEventListener('click', reset2);
+reset2();
+
+// ==== Round three: the side-by-side on screen, without hunting for it or tapping five times. ====
+// In a function of its own, so its draw, reset and act stay apart from the older phones'.
+(() => {
+  const L = 'lang="ar" dir="rtl"';
+  // The words are the app's own: what each wrong pick makes of تَنْصُرُ, the letters that differ in <b>.
+  const WORD = 'تَنْصُرُ';
+  const W = {
+    form: { wrong: '<b>تُنَاصِ</b>رُ', right: '<b>تَنْصُ</b>رُ', picked: ['III', 'فَاعَلَ'], is: ['I', 'مُجَرَّد'] },
+    voice: { wrong: '<b>تُ</b>نْ<b>صَ</b>رُ', right: '<b>تَ</b>نْ<b>صُ</b>رُ', picked: ['majhūl', 'مَجْهُول'], is: ['maʿrūf', 'مَعْرُوف'] },
+  };
+  const TIPS = { form: formTip, voice: voiceTip, pronoun: pronTip };
+  const count = (n, one) => `${n} ${n === 1 ? one : one + 's'}`;
+
+  // ---- The answers show it: the wrong pick and the right answers grow to hold their words.
+  const gchip = (cls, en, a, w, mark) => `<span class="gchip ${cls}"><span class="gl">${cls === 'wrong' ? `<s>${en}</s>` : en}${a ? ' ' + ar(a) : ''}<span class="sp"></span>${mark}</span><span class="big" ${L}>${w}</span></span>`;
+  const grownPair = k => gchip('missed r', ...W[k].is, W[k].right, TICK) + gchip('wrong', ...W[k].picked, W[k].wrong, CROSS);
+  const GROWN = { form: grownPair('form'), voice: grownPair('voice'), pronoun: gchip('right', 'she', 'هِيَ', WORD, TICK) + gchip('missed', 'you (m)', 'أَنْتَ', WORD, TICK) };
+  const grownRow = k => `<button class="tap" data-act="open:${k}"><div class="lab">${CROSS}${NAME[k]} ${MISSES[k][2]}<span class="sp"></span><span class="ex">Explain ›</span></div><div class="gchips">${GROWN[k]}</div></button>`;
+
+  // ---- Two halves, for the word card that splits and the card that opens on the first mistake.
+  const half = (cls, head, en, a, w) => `<div class="half ${cls}"><small>${head}</small><span class="hl">${en} ${ar(a)}</span><span class="big" ${L}>${w}</span></div>`;
+  const halvesOf = k => k === 'pronoun' ? half('r', 'You found', 'she', 'هِيَ', WORD) + half('r m', 'You missed', 'you (m)', 'أَنْتَ', WORD)
+    : half('', 'You picked', ...W[k].picked, W[k].wrong) + half('r', 'It is', ...W[k].is, W[k].right);
+  const whichOf = (k, s) => `<div class="which">${CROSS}<b>${NAME[k]}</b><span class="sp"></span>${s.miss.length > 1 ? `${s.miss.indexOf(k) + 1} of ${s.miss.length}` : ''}</div>`;
+  const splitCard = (k, s) => `<div class="card0 split">${whichOf(k, s)}<div class="halves">${halvesOf(k)}</div>${TIPS[k]}</div>`;
+  const splitRow = (k, on) => missed(k, 'filled').replace('open:', 'sel:').replace('class="tap"', `class="tap ${on ? 'on' : ''}"`).replace('<span class="ex">Explain ›</span>', on ? '<span class="above">▴ Shown above</span>' : '<span class="ex">Explain ›</span>');
+  const reel = s => `<div class="reel ${s.miss.length === 1 ? 'single' : ''}">${s.miss.map((k, i) => `<button class="slide" data-act="slide:${i}">${whichOf(k, s)}<div class="halves">${halvesOf(k)}</div>${TIPS[k]}</button>`).join('')}</div>`;
+
+  // ---- The parts every card shares.
+  const outB = (act, words, cls = '') => `<button class="out ${cls}" data-act="${act}">${words}</button>`;
+  const gold = (act, words) => `<button class="gold" data-act="${act}">${words}</button>`;
+  const goOn = s => `<button class="gold ${s.readyAt > Date.now() ? 'wait' : ''}" data-act="next">Continue</button>`;
+  const ICON = { cmp: '<rect x="3" y="5" width="7.5" height="14" rx="2"/><rect x="13.5" y="5" width="7.5" height="14" rx="2"/>', list: '<path d="M4 6.5h16M4 12h16M4 17.5h10"/>', table: '<rect x="4" y="4" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1"/>' };
+  const icon = k => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+  const TABLE_BTN = outB('table', icon('table') + ' Full table', 'withicon');
+  const REPORT = '<div><span class="out mini">ⓘ Report an error</span></div>';
+  const grip = (act, label) => `<button class="grip" data-act="${act}" aria-label="${label}"></button>`;
+  const headOf = (s, corner = '', note = true) => `<div class="hd"><div>${s.miss.length ? `<div class="v">✕ Not quite</div>${note ? `<div class="n">${count(s.miss.length, 'mistake')}</div>` : ''}` : '<div class="v good">✓ Correct</div>'}</div>${corner}</div>`;
+  const detailsB = (s, cls) => outB('details', s.at === 'details' ? 'Hide details' : 'Show details', cls);
+  const factsMid = `<div class="mid">${FACTS}${REPORT}</div>`;
+  const tabsMid = (s, pages) => `<div class="mid">${pages.length > 1 ? segs(pages, s.at) : ''}${s.at === 'details' ? FACTS + REPORT : BODY[s.at]}</div>`;
+
+  // The card for the ideas whose side-by-side is somewhere else: details behind a button, Continue in one tap.
+  const quietSheet = (s, inside = '') => `<div class="sheet">${grip('details', 'Open or close the card')}${headOf(s, TABLE_BTN)}${s.at === 'details' ? factsMid : inside}<div class="foot">${detailsB(s)}${goOn(s)}</div></div>`;
+
+  // Your idea: one long page, with Continue at the end of it.
+  const scrollSheet = s => {
+    const right = !s.miss.length;
+    if (!s.at) return `<div class="sheet">${grip(right ? 'open:details' : 'open:' + s.miss[0], 'Open the card')}${headOf(s)}<div class="foot">${right || s.done ? outB(right ? 'open:details' : 'open:' + s.miss[0], right ? 'Show details' : 'See mistakes') + goOn(s) : outB('next', 'Skip') + gold('open:' + s.miss[0], s.miss.length === 1 ? 'See mistake' : 'See mistakes')}</div></div>`;
+    const parts = s.miss.map((k, i) => `<section data-k="${k}"><div class="mhd">${CROSS}${NAME[k]}${s.miss.length > 1 ? `<span class="of">${i + 1} of ${s.miss.length}</span>` : ''}</div>${BODY[k]}</section>`).join('');
+    const facts = right || s.facts ? `<section class="fx">${FACTS}${REPORT}</section>` : '';
+    return `<div class="sheet long">${grip('shut', 'Close the card')}${headOf(s)}<div class="scrollpage">${parts}${facts}<div class="last"><div class="row">${right ? '' : outB('facts', s.facts ? 'Hide details' : 'Show details')}${TABLE_BTN}</div>${gold('next', 'Continue')}</div></div><button class="morepill" data-act="down" hidden></button></div>`;
+  };
+
+  // Your idea: four buttons. In a row of three over Continue, or two by two.
+  const tile = (act, i, words, cls) => `<button class="tile ${cls}" data-act="${act}">${icon(i)}${words}</button>`;
+  const tilesSheet = s => {
+    const n = s.miss.length, onMistakes = s.at && s.at !== 'details';
+    const tiles = `<div class="tilerow">${n ? tile(onMistakes ? 'shut' : 'open:' + s.miss[0], 'cmp', `${n === 1 ? 'Mistake' : 'Mistakes'}<i class="cnt">${n}</i>`, 'hot ' + (onMistakes ? 'on' : '')) : ''}${tile('details', 'list', 'Details', s.at === 'details' ? 'on' : '')}${tile('table', 'table', 'Table', '')}</div>`;
+    return `<div class="sheet">${grip(s.at ? 'shut' : n ? 'open:' + s.miss[0] : 'details', 'Open or close the card')}${headOf(s, '', false)}${tiles}${s.at === 'details' ? factsMid : onMistakes ? tabsMid(s, s.miss) : ''}<div class="foot">${goOn(s)}</div></div>`;
+  };
+  const gridSheet = s => {
+    const n = s.miss.length, walk = n && more(s), onMistakes = s.at && s.at !== 'details';
+    return `<div class="sheet">${grip(s.at ? 'shut' : n ? 'open:' + s.miss[0] : 'details', 'Open or close the card')}${headOf(s)}${s.at === 'details' ? factsMid : onMistakes ? tabsMid(s, s.miss) : ''}<div class="pairrow">${detailsB(s)}${TABLE_BTN}</div><div class="foot">${walk ? outB('next', 'Skip') + goldButton(s) : goOn(s)}</div></div>`;
+  };
+
+  // The tan bar with the first mistake's two words on it. Open, the card has a tab for each mistake.
+  const barWords = s => {
+    const k = s.miss[0], more = `<span class="see">${s.miss.length === 1 ? 'See the mistake' : `See ${s.miss.length} mistakes`} ⌃</span>`;
+    const two = k === 'pronoun' ? `<span class="pw r"><span class="ok">✓</span><span class="big" ${L}>هِيَ</span></span><span class="to">+</span><span class="pw r"><span class="big" ${L}>أَنْتَ</span></span>`
+      : `<span class="pw"><span class="no2">✕</span><span class="big" ${L}>${W[k].wrong}</span></span><span class="to">→</span><span class="pw r"><span class="ok">✓</span><span class="big" ${L}>${W[k].right}</span></span>`;
+    return `<button class="pull words" data-act="open:${k}"><span class="wl">${two}</span>${more}</button>`;
+  };
+  const barSheet = s => {
+    const top = s.at ? grip('shut', 'Close the card') : s.miss.length ? barWords(s) : `<button class="pull" data-act="details" style="width:100%;border:0">⌃ See the word</button>`;
+    return `<div class="sheet">${top}${headOf(s, TABLE_BTN)}${s.at ? tabsMid(s, [...s.miss, 'details']) : ''}<div class="foot">${detailsB(s)}${goOn(s)}</div></div>`;
+  };
+
+  // One comparison for the whole answer: every wrong pick in one word, then a line for each mistake.
+  const ALL_IN_ONE = { 'voice,pronoun': '<b>تُ</b>نْ<b>صَ</b>رُ', 'form,voice,pronoun': '<b>تُنَاصَ</b>رُ' };
+  const RIGHT_BESIDE = { 'voice,pronoun': W.voice.right, 'form,voice,pronoun': W.form.right };
+  const CHANGE = { form: `III → <b>I</b> ${ar('مُجَرَّد')}`, voice: `majhūl → <b>maʿrūf</b> ${ar('مَعْرُوف')}`, pronoun: `she, and also <b>you (m)</b> ${ar('أَنْتَ')}` };
+  const wholeSheet = s => {
+    const key = s.miss.join(), pair = ALL_IN_ONE[key];
+    const words = pair ? `<div class="two"><div class="side"><small>Your answer makes</small><span class="big" ${L}>${pair}</span></div><div class="side r"><small>The word is</small><span class="big" ${L}>${RIGHT_BESIDE[key]}</span></div></div>`
+      : `<div class="both same">Your answer makes the same word, so there are no two words to compare.</div>`;
+    const lines = s.miss.map(k => `<button class="change" data-act="open:${k}"><small>${NAME[k]}</small><span>${CHANGE[k]}</span><i>›</i></button>`).join('');
+    return quietSheet(s, s.miss.length ? `<div class="mid">${words}<div class="changes">${lines}</div></div>` : '');
+  };
+
+  // Today's card and pop-up, to compare with.
+  const pills = s => `<div class="xpills">${s.miss.map(k => `<span>✕ ${NAME[k]}</span>`).join('')}</div>`;
+  const todaySheet = s => `<div class="sheet"><button class="pull" data-act="details" style="width:100%;border:0">${s.at === 'details' ? '⌄' : s.miss.length ? '⌃ See why' : '⌃ See the word'}</button>${headOf(s, TABLE_BTN)}${s.at === 'details' ? `<div class="mid scrolls">${FACTS}${pills(s)}${s.miss.map(k => `<div><b class="tn">${NAME[k]}</b>${TIPS[k]}</div>`).join('')}</div>` : ''}<div class="foot"><span class="out">Quit</span>${goOn(s)}</div></div>`;
+  const todayPop = s => `<div class="scrim" data-act="shut"><div class="why" data-act="stay"><div class="ttl">${NAME[s.at]}</div>${BODY[s.at]}<div class="btns">${s.at === 'pronoun' ? outB('table', 'See the full table', 'tbl') : ''}${gold('shut', 'Got it').replace('class="gold"', 'class="gold" style="flex:none"')}</div></div></div>`;
+
+  const TABLE = [['he', 'يَنْصُرُ', 'يَنْصُرَانِ', 'يَنْصُرُونَ'], ['she', '*تَنْصُرُ', 'تَنْصُرَانِ', 'يَنْصُرْنَ'], ['you (m)', '*تَنْصُرُ', 'تَنْصُرَانِ', 'تَنْصُرُونَ'], ['you (f)', 'تَنْصُرِينَ', 'تَنْصُرَانِ', 'تَنْصُرْنَ'], ['I, we', 'أَنْصُرُ', '', 'نَنْصُرُ']];
+  const tablePop = `<div class="scrim" data-act="table"><div class="why" data-act="stay"><div class="ttl"><span style="flex:1">Full table</span><button class="x" data-act="table" aria-label="Close the table">✕</button></div><div class="ptable"><span></span><small>singular</small><small>dual</small><small>plural</small>${TABLE.map(r => `<small>${r[0]}</small>${r.slice(1).map(w => `<span class="${w.startsWith('*') ? 'hit' : ''}" ${L}>${w.replace('*', '')}</span>`).join('')}`).join('')}</div></div></div>`;
+
+  // ---- The ideas. `group` is where it came from; `help` is what to do in the playable phone.
+  const IDEAS = {
+    scroll: { name: 'Scroll to Continue', group: 'yours', help: '<i>See mistakes</i> opens one long page. Scroll it, or tap the marker. Continue is at the end.' },
+    tiles: { name: 'Four buttons, three in a row', group: 'yours', help: 'Mistakes, Details and Table choose what the card shows. Continue stays under them.' },
+    grid: { name: 'Four buttons, two by two', group: 'yours', help: 'Gold goes through the mistakes, with Skip beside it. Details and Full table sit above.' },
+    chips: { name: 'Words in the answers', group: 'new', help: 'Your pick and the right answer grow to show the word each one makes. Tap a missed row for its tip.' },
+    split: { name: 'The word splits in two', group: 'new', help: 'The card at the top shows one mistake with its tip. Tap another missed row to change it.' },
+    shown: { name: 'Open on the first mistake', group: 'new', help: 'The card comes up with the first side-by-side in it. Swipe it, or tap the next one at the edge.' },
+    bar: { name: 'Words on the bar', group: 'new', help: 'The tan bar holds the two words. Tap it to open the card.' },
+    whole: { name: 'One comparison for everything', group: 'new', help: 'All your wrong picks make one word, beside the right one. Tap a line for its tip.' },
+    one: { name: 'One card', group: 'old', help: '<i>See mistakes</i> opens the bottom card, with a tab for each mistake and one for details.' },
+    two: { name: 'Two buttons', group: 'old', help: '<i>Show details</i> beside <i>See mistakes</i>. Skip is up beside the verdict.' },
+    three: { name: 'Three buttons', group: 'old', help: 'Skip beside <i>See mistakes</i>, with <i>Show details</i> on its own line.' },
+    today: { name: 'Today', group: 'old', help: 'What is in the app now, to compare.' },
+  };
+  const FROM_ROUND_TWO = ['one', 'two', 'three'];
+  // The ideas that show a side-by-side without a tap, so waiting a second makes sense there.
+  const ON_SCREEN = ['chips', 'split', 'shown', 'bar', 'whole'], PLAYS = ['split', 'shown'];
+
+  function phone3(v, s) {
+    if (s.stage === 'end') {
+      const n = s.miss.length, bits = [count(s.taps, 'tap'), ...(s.swipes ? [count(s.swipes, 'swipe')] : []), ...(s.scrolled ? ['a scroll'] : [])];
+      return `<div class="end"><b>Next question</b><span>${n ? `${v === 'whole' && n > 1 ? `You saw one side-by-side for all ${n} mistakes.` : `You saw ${Object.keys(s.seen).length} of ${count(n, 'side-by-side')}.`}<br>` : ''}${bits.length > 1 ? bits.slice(0, -1).join(', ') + ' and ' + bits.at(-1) : bits[0]} since Check.</span></div>`;
+    }
+    if (s.stage === 'ask' || FROM_ROUND_TWO.includes(v)) return phone2({ btn: v, sw: 'names' }, s) + (s.table ? tablePop : '');
+    const sel = s.sel || s.miss[0];
+    const row = { chips: grownRow, split: k => splitRow(k, k === sel), today: k => missed(k, 'today') }[v] || (k => missed(k, 'filled'));
+    const rows = ORDER3.map(k => s.miss.includes(k) ? row(k) : rightRow(k, RIGHT[k])).join('');
+    const top = v === 'split' && s.miss.length ? splitCard(sel, s) : word(true);
+    const below = { chips: () => quietSheet(s.at === 'details' ? s : { ...s, at: null }), split: () => quietSheet(s), shown: () => quietSheet(s, s.miss.length ? reel(s) : ''), scroll: () => scrollSheet(s), tiles: () => tilesSheet(s), grid: () => gridSheet(s), bar: () => barSheet(s), whole: () => wholeSheet(s.at === 'details' ? s : { ...s, at: null }), today: () => todaySheet(s.at === 'details' ? s : { ...s, at: null }) }[v]();
+    const pop = ['chips', 'whole', 'today'].includes(v) && s.at && s.at !== 'details';
+    const over = !pop ? '' : v === 'today' ? todayPop(s) : `<div class="scrim low" data-act="shut">${popup({ btn: 'two', sw: 'names' }, s)}</div>`;
+    return `<div class="screen ${pop ? 'blur' : ''}">${bar}${top}<div class="rows ${v === 'chips' ? 'tight' : ''}">${rows}</div>${below}</div>${over}${s.table ? tablePop : ''}`;
+  }
+
+  // ---- The long page and the sideways one keep their own place, so they change without a redraw.
+  function followPage(root, s) {
+    const page = root.querySelector('.scrollpage'), pill = root.querySelector('.morepill');
+    if (!page) return;
+    const view = page.getBoundingClientRect(), below = [...page.querySelectorAll('section[data-k]')].filter(x => x.getBoundingClientRect().top + 90 > view.bottom);
+    page.querySelectorAll('section[data-k]').forEach(x => { if (!below.includes(x)) s.seen[x.dataset.k] = 1; });
+    const end = page.querySelector('.last .gold').getBoundingClientRect();
+    pill.hidden = end.top + 20 < view.bottom;
+    pill.textContent = below.length ? `↓ ${count(below.length, 'more mistake')}` : '↓ Continue';
+    if (page.scrollTop > 8) s.scrolled = true;
+  }
+  const glide = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const slideStep = r => r.children.length > 1 ? r.children[1].offsetLeft - r.children[0].offsetLeft : 1;
+
+  // ---- The playable phone.
+  const host = document.getElementById('live3'), pick = { idea: 'chips', n: '3', wait: false, play: false };
+  let s, timer;
+  const stop = () => { clearInterval(timer); timer = null; };
+  function draw() {
+    const at = host.querySelector('.scrollpage')?.scrollTop || 0, across = host.querySelector('.reel')?.scrollLeft || 0;
+    host.innerHTML = `<div class="ph" data-play>${phone3(pick.idea, s)}</div>`;
+    const page = host.querySelector('.scrollpage'), r = host.querySelector('.reel');
+    if (page) { page.scrollTop = at; page.addEventListener('scroll', () => followPage(host, s), { passive: true }); followPage(host, s); }
+    if (r) {
+      r.scrollLeft = across;
+      let was = Math.round(across / slideStep(r));
+      r.addEventListener('scroll', () => {
+        const now = Math.round(r.scrollLeft / slideStep(r));
+        if (now === was) return;
+        // A slide on its way to where a tap sent it is not a swipe, however long it takes.
+        if (s.going === null && !timer) s.swipes++;
+        if (now === s.going) s.going = null;
+        was = now; s.seen[s.miss[now]] = 1;
+      }, { passive: true });
+      r.addEventListener('pointerdown', stop); r.addEventListener('wheel', stop, { passive: true });
+    }
+  }
+  function reset() { stop(); s = { stage: 'ask', miss: MISS_SETS[+pick.n], seen: {}, at: null, sel: null, done: false, taps: 0, swipes: 0, going: null, readyAt: 0 }; draw(); }
+  function slideTo(i) { const r = host.querySelector('.reel'); if (r) r.scrollTo({ left: i * slideStep(r), behavior: glide() }); }
+  function playThrough() {
+    let i = 0;
+    timer = setInterval(() => {
+      i++;
+      if (i >= s.miss.length || s.stage !== 'checked') return stop();
+      s.seen[s.miss[i]] = 1;
+      if (pick.idea === 'split') { s.sel = s.miss[i]; draw(); } else slideTo(i);
+      if (i === s.miss.length - 1) setTimeout(stop, 700);
+    }, 2300);
+  }
+  function act(a, el) {
+    if (a === 'stay') return;
+    const v = pick.idea;
+    if (a === 'check') {
+      s.stage = 'checked';
+      if (v === 'chips' || (v === 'whole' && s.miss.length > 1)) s.miss.forEach(k => { s.seen[k] = 1; });
+      else if (ON_SCREEN.includes(v) && s.miss.length) s.seen[s.miss[0]] = 1;
+      if (pick.wait && ON_SCREEN.includes(v) && s.miss.length) { s.readyAt = Date.now() + 1200; setTimeout(() => { host.querySelector('.gold.wait')?.classList.remove('wait'); }, 1210); }
+      draw();
+      if (pick.play && PLAYS.includes(v) && s.miss.length > 1) playThrough();
+      return;
+    }
+    if (a === 'next' && Date.now() < s.readyAt) return;
+    stop();
+    s.taps++;
+    if (a === 'down') {
+      // The phone is drawn smaller than life, so a distance on screen is not a distance to scroll.
+      const page = host.querySelector('.scrollpage'), { top, height } = page.getBoundingClientRect(), drawnAt = height / page.offsetHeight;
+      const next = [...page.querySelectorAll('section, .last')].find(x => x.getBoundingClientRect().top - top > 24);
+      return page.scrollBy({ top: next ? (next.getBoundingClientRect().top - top) / drawnAt - 4 : 9999, behavior: glide() });
+    }
+    if (a.startsWith('slide:')) { const i = +a.slice(6); s.seen[s.miss[i]] = 1; const r = host.querySelector('.reel'); if (Math.round(r.scrollLeft / slideStep(r)) !== i) s.going = i; return slideTo(i); }
+    if (a === 'table') s.table = !s.table;
+    else if (a === 'facts') { s.facts = !s.facts; }
+    else if (a === 'next') s.stage = 'end';
+    else if (a === 'shut') { if (s.at !== 'details' || v === 'one') s.done = true; s.at = null; }
+    else if (a === 'details' || a === 'open:details') s.at = s.at === 'details' ? null : 'details';
+    else if (a.startsWith('sel:')) { s.sel = a.slice(4); s.seen[s.sel] = 1; }
+    else if (a.startsWith('open:')) {
+      s.at = s.last = a.slice(5);
+      if (v === 'shown') { s.at = null; draw(); s.taps--; return act('slide:' + s.miss.indexOf(s.last)); }
+      if (v !== 'scroll') s.seen[s.at] = 1;
+    }
+    draw();
+    if (a.startsWith('open:') && v === 'scroll' && el?.classList.contains('tap')) host.querySelector(`section[data-k="${s.at}"]`)?.scrollIntoView({ block: 'start' });
+  }
+  host.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (t && host.contains(t)) act(t.dataset.act, t); });
+
+  const help = document.getElementById('help3');
+  function showPick() {
+    document.querySelectorAll('[data-pick3]').forEach(g => g.querySelectorAll('button').forEach(b => {
+      const key = g.dataset.pick3, on = key === 'extra' ? pick[b.dataset.v] : pick[key] === b.dataset.v;
+      b.setAttribute('aria-pressed', !!on);
+      if (key === 'extra') b.disabled = !(b.dataset.v === 'wait' ? ON_SCREEN : PLAYS).includes(pick.idea);
+    }));
+    help.innerHTML = `<b>${IDEAS[pick.idea].name}</b>${IDEAS[pick.idea].help}`;
+  }
+  document.querySelectorAll('[data-pick3]').forEach(g => {
+    if (g.dataset.group) g.innerHTML = Object.entries(IDEAS).filter(([, x]) => x.group === g.dataset.group).map(([k, x]) => `<button type="button" data-v="${k}">${x.name}${k === 'chips' ? ' <span class="rec">my pick</span>' : ''}</button>`).join('');
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (g.dataset.pick3 === 'extra') pick[b.dataset.v] = !pick[b.dataset.v]; else pick[g.dataset.pick3] = b.dataset.v;
+      showPick(); reset();
+    });
+  });
+  document.getElementById('again3').addEventListener('click', reset);
+  showPick(); reset();
+
+  // ---- Still pictures of each idea.
+  const pic = (n, o = {}) => ({ stage: 'checked', miss: MISS_SETS[n], seen: {}, at: null, done: false, readyAt: 0, taps: 0, ...o });
+  const writeCard = `<div class="card0 spec"><span class="tiles" dir="rtl"><i>ن</i><i>ص</i><i>ر</i></span><div class="g">“to help”</div>${[['Form', 'I', ''], ['Tense', 'present', 'مُضَارِع'], ['Voice', 'maʿrūf', 'مَعْرُوف'], ['Iʿrāb', 'marfūʿ', 'مَرْفُوع'], ['Pronoun', 'she', 'هِيَ']].map(r => `<div class="sr"><small>${r[0]}</small><span>${r[1]} ${r[2] ? ar(r[2]) : ''}</span></div>`).join('')}</div>`;
+  const PICS = {
+    chips: () => phone3('chips', pic(2)), split: () => phone3('split', pic(2)), shown: () => phone3('shown', pic(2)), bar: () => phone3('bar', pic(2)), whole: () => phone3('whole', pic(3)),
+    'scroll-open': () => phone3('scroll', pic(3, { at: 'form' })),
+    'tiles-shut': () => tilesSheet(pic(3)), 'tiles-open': () => tilesSheet(pic(3, { at: 'voice' })), 'grid-shut': () => gridSheet(pic(3)), 'grid-open': () => gridSheet(pic(3, { at: 'voice', seen: { form: 1, voice: 1 } })),
+    write: () => `<div class="screen">${bar}${writeCard}<div class="rows"><div class="gchips tall">${gchip('wrong', 'You typed', '', 'تَنْ<b>صَ</b>رُ', CROSS).replace('<s>You typed</s>', 'You typed')}${gchip('right r', 'It is', '', 'تَنْ<b>صُ</b>رُ', TICK)}</div></div>${quietSheet({ miss: ['form'], at: null, readyAt: 0 }).replace('<div class="n">1 mistake</div>', '')}</div>`,
+  };
+  document.querySelectorAll('[data-pic]').forEach(el => {
+    const key = el.dataset.pic, crop = /^(tiles|grid)-/.test(key);
+    el.innerHTML = `<div class="ph ${crop ? 'crop cards' : ''} ${el.dataset.size || ''}" inert>${PICS[key]()}</div>`;
+    const page = el.querySelector('.scrollpage');
+    if (page) followPage(el, { seen: {} });
+  });
+  // The marker depends on heights, so it is worked out again once the fonts are in.
+  window.addEventListener('load', () => document.querySelectorAll('[data-pic] .scrollpage').forEach(p => followPage(p.closest('[data-pic]'), { seen: {} })));
+})();
+
+// ==== Round four: rows that keep every box, one pop-up a mistake, and a card to mix from parts. ====
+(() => {
+  const L = 'lang="ar" dir="rtl"', WORD = 'تَنْصُرُ', count = (n, one) => `${n} ${n === 1 ? one : one + 's'}`;
+  const NAMES = { ...NAME, tense: 'Tense', irab: 'Iʿrāb' };
+
+  // ---- The rows. `right` and `slip` are places in `chips`; `slip` is what was picked when the row is missed.
+  const ROWS = {
+    form: { chips: [['I', 'مُجَرَّد'], ['III', 'فَاعَلَ'], ['X', 'اِسْتَفْعَلَ']], right: [0], slip: [1] },
+    tense: { chips: [['past', 'مَاضٍ'], ['present', 'مُضَارِع'], ['command', 'أَمْر']], right: [1], slip: [0] },
+    irab: { chips: [['marfūʿ', 'مَرْفُوع'], ['manṣūb', 'مَنْصُوب'], ['majzūm', 'مَجْزُوم']], right: [0], slip: [1] },
+    voice: { many: true, chips: [['maʿrūf', 'مَعْرُوف'], ['majhūl', 'مَجْهُول']], right: [0], slip: [1] },
+    pronoun: { many: true, chips: [['he', 'هُوَ'], ['she', 'هِيَ'], ['you (m)', 'أَنْتَ'], ['they (f, 3+)', 'هُنَّ']], right: [1, 2], slip: [1] },
+  };
+  const ASKED = { 3: ['form', 'voice', 'pronoun'], 5: ['form', 'tense', 'irab', 'voice', 'pronoun'] };
+  // The verdict sits on the chip's top edge, so no chip gets wider after Check.
+  const BADGE = { right: '<i class="bdg ok4">✓</i>', wrong: '<i class="bdg no4">✕</i>', missed: '<i class="bdg ms4">✓ missed</i>' };
+  function row(k, s) {
+    const r = ROWS[k], bad = s.miss.includes(k), picks = bad ? r.slip : r.right, done = s.stage === 'checked';
+    const chips = r.chips.map(([en, a], i) => {
+      const on = picks.includes(i), ok = r.right.includes(i);
+      const cls = !done ? (on ? 'picked' : '') : on ? (ok ? 'right' : 'wrong') : ok ? 'missed' : 'rest';
+      return `<span class="chip ${cls}">${r.many ? box(on) : ''}${cls === 'wrong' ? `<s>${en}</s>` : en} ${ar(a)}${(done && BADGE[cls]) || ''}</span>`;
+    }).join('');
+    const found = picks.filter(i => r.right.includes(i)).length, note = done && bad && found ? `<span class="found">${found} of ${r.right.length} found</span>` : r.many && !done ? '<span class="tag">select all that apply</span>' : '';
+    const inner = `<div class="lab">${NAMES[k]} ${done ? (bad ? CROSS : TICK) : ''}${note}${done && bad ? '<span class="ex4">Explain ›</span>' : ''}</div><div class="chips">${chips}</div>`;
+    return done && bad ? `<button class="r4 miss" data-act="pop:${k}" data-row="${k}">${inner}</button>` : `<div class="r4" data-row="${k}">${inner}</div>`;
+  }
+
+  // ---- What each mistake shows. Letters that differ are in <b>.
+  const tipOf = (en, a) => `<div class="tip"><span style="flex:none;padding-top:3px">${BULB}</span><span>${en} ${ar(a)}</span></div>`;
+  const TIPS = { form: formTip, voice: voiceTip, pronoun: pronTip,
+    tense: tipOf(`If there is one of the ʿalāmat al-muḍāriʿ ${ar('أ ن ي ت')} in front of the root it means the verb is a muḍāriʿ.`, 'فَعَلَ · يَفْعُلُ'),
+    irab: tipOf('A ḍamma at the end is marfūʿ, and a fatḥa is manṣūb.', 'يَفْعُلُ · لَنْ يَفْعُلَ') };
+  const W = {
+    form: { wrong: '<b>تُنَاصِ</b>رُ', right: '<b>تَنْصُ</b>رُ', picked: ['III', 'فَاعَلَ'], is: ['I', 'مُجَرَّد'] },
+    voice: { wrong: '<b>تُ</b>نْ<b>صَ</b>رُ', right: '<b>تَ</b>نْ<b>صُ</b>رُ', picked: ['majhūl', 'مَجْهُول'], is: ['maʿrūf', 'مَعْرُوف'] },
+    tense: { wrong: '<b>نَصَرَتْ</b>', right: '<b>تَنْصُرُ</b>', picked: ['past', 'مَاضٍ'], is: ['present', 'مُضَارِع'] },
+    irab: { wrong: 'تَنْصُ<b>رَ</b>', right: 'تَنْصُ<b>رُ</b>', picked: ['manṣūb', 'مَنْصُوب'], is: ['marfūʿ', 'مَرْفُوع'] },
+  };
+  const half = (cls, head, line, w) => `<div class="half ${cls}"><small>${head}</small><span class="hl">${line}</span><span class="big" ${L}>${w}</span></div>`;
+  const both = half('r', 'You found', `she ${ar('هِيَ')}`, WORD) + half('r m', 'You missed', `you (m) ${ar('أَنْتَ')}`, WORD);
+  const reads = ([en, a]) => `${en} ${ar(a)}`;
+  const halvesOf = k => `<div class="halves">${k === 'pronoun' ? both : half('', 'You picked', reads(W[k].picked), W[k].wrong) + half('r', 'It is', reads(W[k].is), W[k].right)}</div>`;
+  // Every wrong pick in one word, beside the right one. Keyed by the rows missed.
+  const WHOLE = { 'voice,pronoun': ['<b>تُ</b>نْ<b>صَ</b>رُ', W.voice.right], 'form,voice,pronoun': ['<b>تُنَاصَ</b>رُ', W.form.right], 'form,irab,voice,pronoun': ['<b>تُنَاصَرَ</b>', '<b>تَنْصُرُ</b>'] };
+  const wholeOf = s => { const [mine, it] = WHOLE[s.miss.join()]; return `<div class="halves whole">${half('', 'Your answer makes', '', mine)}${half('r', 'The word is', '', it)}</div>`; };
+  // One fix at a time: the word before and after putting this row right, the rows above it already put right.
+  const stepOf = (k, s) => {
+    if (k === 'pronoun') return `<div class="halves">${both}</div>`;
+    const [a, b] = k === 'form' ? ['تُ<b>نَا</b>صَرُ', 'تُ<b>نْ</b>صَرُ'] : [W.voice.wrong, W.voice.right], first = s.miss[0] === k;
+    return `<div class="halves">${half('', first ? 'Your answer makes' : 'So far', reads(W[k].picked), a)}${half('r', `${NAMES[k]} fixed`, reads(W[k].is), b)}</div>`;
+  };
+  const CHANGE = { tense: `past → <b>present</b> ${ar('مُضَارِع')}`, irab: `manṣūb → <b>marfūʿ</b> ${ar('مَرْفُوع')}`, form: `III → <b>I</b> ${ar('مُجَرَّد')}`, voice: `majhūl → <b>maʿrūf</b> ${ar('مَعْرُوف')}`, pronoun: `she, and also <b>you (m)</b> ${ar('أَنْتَ')}` };
+
+  // ---- The card's inside, one way for each choice.
+  const REPORT = '<div><span class="out mini">ⓘ Report an error</span></div>';
+  const which = (k, s) => `<div class="which">${CROSS}<b>${NAMES[k]}</b><span class="sp"></span>${s.miss.length > 1 ? `${s.miss.indexOf(k) + 1} of ${s.miss.length}` : ''}</div>`;
+  const kindOf = (c, s) => s.miss.length === 1 ? 'swipe' : c.card;
+  const SLIDES = ['swipe', 'first', 'steps'], WITH_REEL = [...SLIDES, 'strip'];
+  function pagesOf(c, s) {
+    const kind = kindOf(c, s);
+    return [...(kind === 'first' ? ['all'] : []), ...s.miss, ...(c.det === 'last' && SLIDES.includes(kind) ? ['details'] : [])];
+  }
+  function slide(k, i, kind, s) {
+    const inside = k === 'all' ? `<div class="which"><b>Your whole answer</b><span class="sp"></span>${count(s.miss.length, 'mistake')}</div>${wholeOf(s)}<div class="lines">${s.miss.map(m => `<div><small>${NAMES[m]}</small><span>${CHANGE[m]}</span></div>`).join('')}</div>`
+      : k === 'details' ? `<div class="which"><b>Details</b></div>${FACTS}`
+      : kind === 'strip' ? `${which(k, s)}<div class="chg">${CHANGE[k]}</div>${TIPS[k]}`
+      : `${which(k, s)}${kind === 'steps' ? stepOf(k, s) : halvesOf(k)}${TIPS[k]}`;
+    return `<button class="slide" data-act="slide:${i}">${inside}</button>`;
+  }
+  const reel = (c, s) => { const p = pagesOf(c, s); return `<div class="reel ${p.length === 1 ? 'single' : ''}">${p.map((k, i) => slide(k, i, kindOf(c, s), s)).join('')}</div>`; };
+  const glanceWords = k => k === 'pronoun' ? `<span class="gw r" ${L}>هِيَ</span><i>+</i><span class="gw r m" ${L}>أَنْتَ</span>` : `<span class="gw" ${L}>${W[k].wrong}</span><i>→</i><span class="gw r" ${L}>${W[k].right}</span>`;
+  const gbits = k => `<span class="gn"><b>${NAMES[k]}</b><small>${k === 'pronoun' ? '1 of 2 found' : `${W[k].picked[0]} → ${W[k].is[0]}`}</small></span>${glanceWords(k)}`;
+  const gline = k => `<button class="gline" data-act="pop:${k}">${gbits(k)}<em>›</em></button>`;
+  const cell = (cls, w, [en, a], more = '') => `<span class="c5 ${cls}"><span ${L}>${w}</span><small>${en}${a ? ' ' + ar(a) : ''}${more}</small></span>`;
+  const tline = k => `<button class="tb5" data-act="pop:${k}"><b>${NAMES[k]} <em>›</em></b>${k === 'pronoun' ? cell('r', 'هِيَ', ['she, found']) + cell('r m', 'أَنْتَ', ['you (m), missed']) : cell('', W[k].wrong, W[k].picked) + cell('r', W[k].right, W[k].is)}</button>`;
+  // The whole word goes on top when the picks make one, and (if asked) only when it says more than one of the lines does.
+  const changers = s => s.miss.filter(k => k !== 'pronoun');
+  const topOf = (c, s) => !!WHOLE[s.miss.join()] && c.same !== 'bare' && !(c.same === 'drop' && changers(s).length < 2);
+  // Round six's lines. `tap`, `mid` and `head` are the three choices.
+  const WRONG = { form: 'Incorrect form', tense: 'Incorrect tense', irab: 'Incorrect iʿrāb', voice: 'Incorrect voice', pronoun: 'Missed pronoun' };
+  function pairOf(k, c) {
+    const missed = k === 'pronoun', named = c.head !== 'answer';
+    const [w1, n1, w2, n2] = missed ? ['هِيَ', 'she', 'أَنْتَ', 'you (m)'] : [W[k].wrong, W[k].picked[0], W[k].right, W[k].is[0]];
+    const mark = (ok, more = '') => c.mid === 'marks' ? `<i class="bdg ${ok ? 'ok4' : 'no4'}">${ok ? '✓' : '✕'}</i>${more}` : '';
+    const one = (cls, w, n, m) => `<span class="w6 ${cls} ${missed ? 'pn' : ''}">${m}<span class="a6" ${L}>${w}</span>${named || missed ? `<small>${n}</small>` : ''}</span>`;
+    const mid = { vs: missed ? 'and' : 'vs', marks: '', joined: '', arrow: missed ? '+' : '→' }[c.mid];
+    return `<span class="p6 m-${c.mid}">${one(missed ? 'r' : '', w1, n1, mark(missed))}${mid ? `<i class="mid6">${mid}</i>` : ''}${one(missed ? 'r m' : 'r', w2, n2, missed && c.mid === 'marks' ? '<i class="bdg ms4">✓ missed</i>' : mark(true))}</span>`;
+  }
+  const headOf = (k, c) => c.head === 'answer' ? `<small class="ax6">${NAMES[k]}</small><b>${k === 'pronoun' ? 'also you (m)' : `${W[k].is[0]}, not ${W[k].picked[0]}`}</b>` : `<b>${c.head === 'wrong' ? WRONG[k] : NAMES[k]}</b>${c.head === 'name' && k === 'pronoun' ? '<small class="ax6">1 of 2 found</small>' : ''}`;
+  function line6(k, c, s) {
+    const opens = c.tap === 'open', on = opens && s.line === k;
+    const pill = c.tap === 'box' ? '' : `<span class="ex6 ${on ? 'on' : ''}">${opens ? (on ? 'Hide ⌃' : 'Explain ⌄') : 'Explain ›'}</span>`;
+    return `<div class="l6 ${on ? 'on' : ''}"><button class="b6" data-act="${opens ? 'line' : 'pop'}:${k}"${opens ? ` aria-expanded="${on}"` : ''}><span class="h6">${headOf(k, c)}${pill}</span>${pairOf(k, c)}${c.tap === 'box' ? '<em class="go6">›</em>' : ''}</button>${on ? TIPS[k] : ''}</div>`;
+  }
+  const CARD = {
+    swipe: reel, first: reel, steps: reel,
+    strip: (c, s) => `<div class="pad">${wholeOf(s)}</div>${reel(c, s)}`,
+    list: (c, s) => `<div class="pad">${wholeOf(s)}<div class="acc">${s.miss.map(k => `<div class="${k === s.line ? 'on' : ''}"><button class="change" data-act="line:${k}"><small>${NAMES[k]}</small><span>${CHANGE[k]}</span><i>${k === s.line ? '⌃' : '⌄'}</i></button>${k === s.line ? TIPS[k] : ''}</div>`).join('')}</div></div>`,
+    glance: (c, s) => `<div class="pad glance">${s.miss.map(k => `<button class="gline" data-act="pop:${k}"><span class="gn"><b>${NAMES[k]}</b><small>${k === 'pronoun' ? '1 of 2 found' : `${W[k].picked[0]} → ${W[k].is[0]}`}</small></span>${glanceWords(k)}<em>›</em></button>`).join('')}</div>`,
+    stack: (c, s) => `<div class="join">${topOf(c, s) ? `<div class="pad">${wholeOf(s)}</div>` : ''}<div class="many5 glance">${s.miss.map(gline).join('')}</div></div>`,
+    table: (c, s) => `<div class="join"><div class="tb5 th5"><i></i><small>Your answer</small><small>The word</small></div>${topOf(c, s) ? `<div class="tb5 all5"><b>Whole word</b><span class="c5" ${L}>${WHOLE[s.miss.join()][0]}</span><span class="c5 r" ${L}>${WHOLE[s.miss.join()][1]}</span></div>` : ''}<div class="many5">${s.miss.map(tline).join('')}</div></div>`,
+    lines: (c, s) => `<div class="join">${topOf(c, s) ? `<div class="pad">${wholeOf(s)}</div>` : ''}<div class="many5 many6 t-${c.tap} hd-${c.head}">${s.miss.map(k => line6(k, c, s)).join('')}</div></div>`,
+    tips: (c, s) => `<div class="join">${topOf(c, s) ? `<div class="pad">${wholeOf(s)}</div>` : ''}<div class="many5 withtips">${s.miss.map(k => `<div class="tl5"><div class="gline">${gbits(k)}</div>${TIPS[k]}</div>`).join('')}</div></div>`,
+  };
+  const ALL_SHOWN = ['glance', 'stack', 'table', 'tips', 'lines'];
+
+  // ---- The bottom card.
+  const outB = (act, words, cls = '') => `<button class="out ${cls}" data-act="${act}">${words}</button>`;
+  const gold = (act, words, cls = '') => `<button class="gold ${cls}" data-act="${act}">${words}</button>`;
+  const GRID = '<svg class="g4" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1"/></svg>';
+  const allSeen = s => s.miss.every(k => s.seen[k]);
+  const seeWords = s => s.miss.length === 1 ? 'See mistake' : `See ${s.miss.length} mistakes`;
+  function foot(c, s) {
+    const n = s.miss.length, quit = '<span class="out">Quit</span>', go = cls => gold('next', 'Continue', cls);
+    if (!n) return outB('details', s.open ? 'Hide details' : 'Show details') + go();
+    const looked = s.opened || allSeen(s);
+    if (!s.open) {
+      if (looked && !(c.gold === 'next' && !allSeen(s))) return outB('mistakes', n === 1 ? 'See mistake' : 'See mistakes') + go(c.gold === 'late' && !allSeen(s) ? 'quiet' : '');
+      return { tap: outB('next', 'Continue'), must: '', next: outB('next', 'Skip'), wait: '', late: '' }[c.gold] + gold('mistakes', s.opened ? 'Next mistake' : seeWords(s));
+    }
+    if (c.gold === 'next' && !allSeen(s)) return outB('next', 'Skip') + gold('forward', 'Next mistake');
+    if (c.gold === 'wait' && s.readyAt > Date.now()) return quit + go('wait');
+    return quit + go(c.gold === 'late' && !allSeen(s) ? 'quiet' : '');
+  }
+  function sheet(c, s) {
+    const n = s.miss.length, details = s.open && (!n || s.page === 'details');
+    const corner = `<div class="cor">${c.det === 'head' && n ? outB('details', details ? 'Mistakes' : 'Details') : ''}${outB('table', GRID + 'Full table')}</div>`;
+    const verdict = n ? `<div class="v">✕ Not quite</div>${s.open && c.det === 'switch' ? '' : `<div class="n">${count(n, 'mistake')}</div>`}` : '<div class="v good">✓ Correct</div>';
+    const pick = s.open && n && c.det === 'switch' ? `<div class="pad sw"><div class="segs">${[['mist', `${n === 1 ? 'Mistake' : 'Mistakes'} <i class="cnt">${n}</i>`], ['details', 'Details']].map(([p, words]) => `<button class="seg" aria-pressed="${(p === 'details') === details}" data-act="page:${p}">${words}</button>`).join('')}</div></div>` : '';
+    const facts = `<div class="pad">${FACTS}${REPORT}</div>`;
+    const inside = !s.open ? '' : details ? `<div class="pane ${n ? 'tall' : ''}">${facts}</div>`
+      : `<div class="pane tall ${c.det === 'under' ? 'under' : ''}">${CARD[kindOf(c, s)](c, s)}${c.det === 'under' ? `<button class="undr" data-act="todetails">The word’s details ⌄</button>${facts}` : ''}</div>`;
+    return `<div class="sheet s4"><button class="pull" data-act="${s.open ? 'shut' : n ? 'mistakes' : 'details'}">${s.open ? '⌄' : n ? '⌃ See why' : '⌃ See the word'}</button><div class="hd">${`<div>${verdict}</div>`}${corner}</div>${pick}${inside}<div class="foot">${foot(c, s)}</div></div>`;
+  }
+
+  // ---- Over the quiz: one mistake on its own, and the full table.
+  const popUp = k => `<div class="scrim" data-act="gotit"><div class="why" data-act="stay"><div class="ttl">${NAMES[k]}</div>${BODY[k] || halvesOf(k) + TIPS[k]}<div class="btns">${k === 'pronoun' ? outB('table', 'See the full table', 'tbl') : ''}<button class="gold flat4" data-act="gotit">Got it</button></div></div></div>`;
+  const TABLE = [['he', 'يَنْصُرُ', 'يَنْصُرَانِ', 'يَنْصُرُونَ'], ['she', '*تَنْصُرُ', 'تَنْصُرَانِ', 'يَنْصُرْنَ'], ['you (m)', '*تَنْصُرُ', 'تَنْصُرَانِ', 'تَنْصُرُونَ'], ['you (f)', 'تَنْصُرِينَ', 'تَنْصُرَانِ', 'تَنْصُرْنَ'], ['I, we', 'أَنْصُرُ', '', 'نَنْصُرُ']];
+  const tablePop = `<div class="scrim" data-act="table"><div class="why" data-act="stay"><div class="ttl"><span style="flex:1">Full table</span><button class="x" data-act="table" aria-label="Close the table">✕</button></div><div class="ptable"><span></span><small>singular</small><small>dual</small><small>plural</small>${TABLE.map(r => `<small>${r[0]}</small>${r.slice(1).map(w => `<span class="${w.startsWith('*') ? 'hit' : ''}" ${L}>${w.replace('*', '')}</span>`).join('')}`).join('')}</div></div></div>`;
+
+  const SETS = [...MISS_SETS, ['form', 'irab', 'voice', 'pronoun'], ['form', 'tense', 'irab', 'voice', 'pronoun']];
+
+  // ---- One whole phone for the mix `c`, in state `s`.
+  function phone(c, s) {
+    if (s.stage === 'end') {
+      const n = s.miss.length, bits = [count(s.taps, 'tap'), ...(s.swipes ? [count(s.swipes, 'swipe')] : [])];
+      return `<div class="end"><b>Next question</b><span>${n ? `You looked at ${Object.keys(s.seen).length} of ${count(n, 'mistake')}.<br>` : ''}${bits.join(' and ')} since Check.</span></div>`;
+    }
+    const done = s.stage === 'checked', still = c.top === 'still', keepTop = still || !done;
+    const words = !done ? 'Answer every row, then tap Check.' : s.miss.length ? 'Tap a mistake to see why.' : '';
+    const top = `${keepTop ? '<div class="h">Break down this word</div>' : ''}${word(still || done)}${keepTop ? `<div class="hint h4">${words}</div>` : ''}`;
+    const rows = `<div class="rows rows4 ${done ? 'done' : ''}">${ASKED[s.rows || 3].map(k => row(k, s)).join('')}</div>`;
+    const low = done ? sheet(c, s) : '<div class="foot ask0 a4"><span class="out">Quit</span><button class="gold" data-act="check">Check</button></div>';
+    return `<div class="screen ${s.pop ? 'blur' : ''}">${bar}${top}${rows}${low}</div>${s.pop ? popUp(s.pop) : ''}${s.table ? tablePop : ''}`;
+  }
+
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stepWidth = r => r.children.length > 1 ? r.children[1].offsetLeft - r.children[0].offsetLeft : 1;
+  // Details under the mistakes: the card is as tall as the mistakes, plus the line that says there is more.
+  function settle(root) {
+    const u = root.querySelector('.pane.under'); if (!u) return;
+    const line = u.querySelector('.undr'); u.style.height = line.offsetTop - u.offsetTop + line.offsetHeight + 'px';
+  }
+
+  // ---- The playable phone and what it is set to.
+  function player(host, mix) {
+  let s;
+  function draw() {
+    const old = host.querySelector('.s4'), was = old?.offsetHeight ?? 92, at = host.querySelector('.reel')?.scrollLeft || 0, down = host.querySelector('.rows4')?.scrollTop || 0, under = host.querySelector('.pane.under')?.scrollTop || 0, along = host.querySelector('.many5')?.scrollTop || 0;
+    const rowsTop = host.querySelector('.rows4')?.offsetTop;
+    host.innerHTML = `<div class="ph" data-play>${phone(mix, s)}</div>`;
+    const card = host.querySelector('.s4'), rows = host.querySelector('.rows4'), r = host.querySelector('.reel');
+    if (rows) rows.scrollTop = down;
+    settle(host);
+    const u = host.querySelector('.pane.under'); if (u) u.scrollTop = under;
+    const m = host.querySelector('.many5'); if (m) { m.scrollTop = along; const on = m.querySelector('.l6.on'); if (on && s.justOpened) { const top = on.offsetTop - m.offsetTop, low = top + on.offsetHeight; if (low > m.scrollTop + m.clientHeight) m.scrollTop = Math.min(top, low - m.clientHeight); else if (top < m.scrollTop) m.scrollTop = top; } s.justOpened = false; }
+    if (r) { r.scrollLeft = at; watch(r); }
+    if (!calm()) {
+      if (card && card.offsetHeight > was) card.animate([{ transform: `translateY(${card.offsetHeight - was}px)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+      if (rows && rowsTop !== undefined && rows.offsetTop !== rowsTop) rows.animate([{ transform: `translateY(${rowsTop - rows.offsetTop}px)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+    }
+  }
+  const seePage = i => { const k = pagesOf(mix, s)[i]; if (s.miss.includes(k)) s.seen[k] = 1; };
+  const freshFoot = () => { const f = host.querySelector('.s4 .foot'); if (f) f.innerHTML = foot(mix, s); };
+  function watch(r) {
+    let was = Math.round(r.scrollLeft / stepWidth(r));
+    r.addEventListener('scroll', () => {
+      if (!r.isConnected) return;
+      const now = Math.round(r.scrollLeft / stepWidth(r)); if (now === was) return;
+      if (s.going === null) s.swipes++;
+      if (now === s.going) s.going = null;
+      was = now; seePage(now); if (!(s.readyAt > Date.now())) freshFoot();
+    }, { passive: true });
+  }
+  function slideTo(i) {
+    const r = host.querySelector('.reel'); if (!r) return;
+    if (Math.round(r.scrollLeft / stepWidth(r)) !== i) s.going = i;
+    r.scrollTo({ left: i * stepWidth(r), behavior: calm() ? 'auto' : 'smooth' });
+  }
+  function openMistakes() {
+    const kind = kindOf(mix, s);
+    s.open = s.opened = true; s.page = 'mist';
+    if (ALL_SHOWN.includes(kind)) s.miss.forEach(k => { s.seen[k] = 1; });
+    if (kind === 'lines') s.line = s.line || s.miss[0];
+    else if (kind === 'list') { s.line = s.line || s.miss[0]; s.seen[s.line] = 1; }
+    else seePage(0);
+  }
+  function reset() { s = { stage: 'ask', miss: SETS[+mix.n], rows: +mix.rows, seen: {}, open: false, opened: false, page: 'mist', line: null, pop: null, table: false, taps: 0, swipes: 0, going: null, readyAt: 0 }; host.innerHTML = ''; draw(); }
+  function act(a) {
+    if (a === 'stay') return;
+    if (a === 'check') {
+      s.stage = 'checked';
+      if (s.miss.length && ['wait', 'late'].includes(mix.gold)) openMistakes();
+      if (s.miss.length && mix.gold === 'wait') { s.readyAt = Date.now() + 1200; const mine = s; setTimeout(() => { if (s === mine) { s.readyAt = 0; freshFoot(); } }, 1210); }
+      draw();
+      // A missed row that starts under the card comes up to where it can be seen.
+      const first = host.querySelector('.r4.miss'), rows = host.querySelector('.rows4');
+      if (first && !s.open) { const room = rows.clientHeight - 204; if (first.offsetTop - rows.offsetTop + first.offsetHeight > room + rows.scrollTop) rows.scrollTo({ top: first.offsetTop - rows.offsetTop - 14, behavior: calm() ? 'auto' : 'smooth' }); }
+      return;
+    }
+    if (a === 'next' && Date.now() < s.readyAt) return;
+    s.taps++;
+    if (a.startsWith('slide:')) { const i = +a.slice(6); seePage(i); freshFoot(); return slideTo(i); }
+    if (a === 'forward') {
+      const next = s.miss.find(k => !s.seen[k]); s.seen[next] = 1; s.page = 'mist';
+      if (kindOf(mix, s) === 'list') { s.line = next; return draw(); }
+      if (!host.querySelector('.reel')) draw(); else freshFoot();
+      return slideTo(pagesOf(mix, s).indexOf(next));
+    }
+    if (a === 'todetails') { const u = host.querySelector('.pane.under'), l = u.querySelector('.undr'); return u.scrollTo({ top: l.offsetTop - u.offsetTop, behavior: calm() ? 'auto' : 'smooth' }); }
+    if (a === 'next') s.stage = 'end';
+    else if (a === 'table') s.table = !s.table;
+    else if (a.startsWith('pop:')) { s.pop = a.slice(4); s.seen[s.pop] = 1; }
+    else if (a === 'gotit') s.pop = null;
+    else if (a === 'shut') s.open = false;
+    else if (a === 'mistakes') openMistakes();
+    else if (a.startsWith('line:')) { s.line = a.slice(5) === s.line ? null : a.slice(5); if (s.line) s.seen[s.line] = 1; s.justOpened = true; }
+    else if (a.startsWith('page:')) { if (a === 'page:details') s.page = 'details'; else openMistakes(); }
+    else if (a === 'details') {
+      if (!s.miss.length) s.open = !s.open;
+      else if (s.open && s.page === 'details') openMistakes(); else { s.open = true; s.page = 'details'; }
+    }
+    draw();
+  }
+  host.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (t && host.contains(t)) act(t.dataset.act); });
+  return { host, mix, reset, act, get s() { return s; } };
+  }
+  const p4 = player(document.getElementById('live4'), { card: 'strip', gold: 'tap', det: 'switch', top: 'still', n: '3', rows: '3' }), mix = p4.mix, reset = p4.reset;
+
+  // ---- The choices. `mine` marks the one recommended.
+  const PARTS = {
+    card: { q: 'What the card shows', mine: 'strip', of: { strip: 'Whole word on top, swipe below', first: 'Whole word, then each mistake', swipe: 'Swipe through them', list: 'Whole word, first mistake open', steps: 'One fix at a time', glance: 'All at once' } },
+    gold: { q: 'The gold button', mine: 'tap', of: { tap: 'Gold opens the mistakes', must: 'They have to open them', next: 'Next, until the last one', wait: 'Opens by itself, Continue waits', late: 'Opens by itself, Continue turns gold last' } },
+    det: { q: 'Where Details is', mine: 'switch', of: { switch: 'Switch at the top', head: 'Button beside Full table', under: 'Under the mistakes', last: 'The last page' } },
+    top: { q: 'Above the rows', mine: 'still', of: { still: 'Nothing moves', fold: 'Folds away, as now' } },
+  };
+  const groups = document.querySelectorAll('[data-pick4]');
+  function show() {
+    if (mix.det === 'last' && !SLIDES.includes(mix.card)) mix.det = 'switch';
+    groups.forEach(g => g.querySelectorAll('button').forEach(b => {
+      b.setAttribute('aria-pressed', mix[g.dataset.pick4] === b.dataset.v);
+      if (b.dataset.v === 'last') { b.disabled = !SLIDES.includes(mix.card); b.title = b.disabled ? 'Needs a card with full pages to swipe' : ''; }
+    }));
+  }
+  groups.forEach(g => {
+    const p = PARTS[g.dataset.pick4];
+    if (p) g.innerHTML = Object.entries(p.of).map(([k, words]) => `<button type="button" data-v="${k}">${words}${k === p.mine ? ' <span class="rec">my pick</span>' : ''}</button>`).join('');
+    g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mix[g.dataset.pick4] = b.dataset.v; show(); reset(); });
+  });
+  document.getElementById('again4').addEventListener('click', reset);
+  show(); reset();
+  document.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => {
+    const [k, v] = b.dataset.try.split(':'); mix[k] = v; show(); reset(); p4.act('check');
+    if (k === 'card' && !p4.s.open) { p4.act('mistakes'); p4.s.taps = 0; }
+    document.getElementById('play4').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
+  }));
+
+  // ---- Still pictures.
+  const pic = o => ({ stage: 'checked', miss: MISS_SETS[3], rows: 3, seen: {}, open: false, page: 'mist', line: 'form', readyAt: 0, taps: 0, ...o });
+  const base = { card: 'strip', gold: 'tap', det: 'switch', top: 'still' }, open = { open: true, opened: true, seen: { form: 1 } };
+  const SIX = { ...base, card: 'lines', tap: 'open', mid: 'marks', head: 'name', same: 'keep' };
+  const PICS = {
+    'rows-ask': () => phone(base, pic({ stage: 'ask', miss: MISS_SETS[2] })), 'rows-done': () => phone(base, pic({ miss: MISS_SETS[2] })), 'rows-pop': () => phone(base, pic({ miss: MISS_SETS[2], pop: 'voice' })),
+    ...Object.fromEntries(Object.keys(PARTS.card.of).map(k => ['card-' + k, () => sheet({ ...base, card: k }, pic(open))])),
+    'gold-tap': () => sheet(base, pic({})), 'gold-must': () => sheet({ ...base, gold: 'must' }, pic({})), 'gold-next': () => sheet({ ...base, gold: 'next' }, pic({})),
+    'gold-wait': () => sheet({ ...base, gold: 'wait' }, pic({ ...open, readyAt: Infinity })), 'gold-late': () => sheet({ ...base, gold: 'late' }, pic(open)),
+    ...Object.fromEntries(['stack', 'table', 'tips'].flatMap(k => [3, 4, 5].map(n => [`${k}-${n}`, () => sheet({ ...base, card: k }, pic({ ...open, miss: SETS[n] }))]))),
+    ...Object.fromEntries(['explain', 'open', 'box'].map(k => ['tap-' + k, () => sheet({ ...SIX, tap: k }, pic(open))])),
+    ...Object.fromEntries([['mid', ['vs', 'marks', 'joined', 'arrow']], ['head', ['name', 'wrong', 'answer']]].flatMap(([p, ks]) => ks.map(k => [`${p}-${k}`, () => `<div class="s4 bare6">${CARD.lines({ ...SIX, tap: 'explain', same: 'bare', [p]: k }, pic(open))}</div>`]))),
+    'full-stack': () => phone({ ...base, card: 'stack' }, pic(open)),
+    'det-switch': () => sheet(base, pic({ ...open, page: 'details' })), 'det-head': () => sheet({ ...base, det: 'head' }, pic(open)), 'det-under': () => sheet({ ...base, det: 'under' }, pic(open)), 'det-last': () => sheet({ ...base, card: 'swipe', det: 'last' }, pic(open)),
+  };
+  document.querySelectorAll('[data-pic4]').forEach(el => {
+    const key = el.dataset.pic4;
+    el.innerHTML = `<div class="ph ${key.startsWith('rows-') ? '' : 'crop cards'}" inert>${PICS[key]()}</div>`;
+    if (key === 'det-last') { const r = el.querySelector('.reel'); r.style.scrollSnapType = 'none'; requestAnimationFrame(() => { r.scrollLeft = 9999; }); }
+    settle(el);
+  });
+  window.addEventListener('load', () => { document.querySelectorAll('[data-pic4]').forEach(settle); settle(p4.host); });
+
+  // ==== Round five: the whole word joined with every mistake at once. The other parts are settled.
+  const p5 = player(document.getElementById('live5'), { card: 'stack', same: 'keep', gold: 'tap', det: 'switch', top: 'still', n: '3', rows: '3' });
+  const PARTS5 = {
+    card: { q: 'The card', mine: 'stack', of: { stack: 'Whole word, then a line each', table: 'One table', tips: 'With the tips showing' } },
+    same: { q: 'When the top repeats a line', mine: 'keep', of: { keep: 'Keep it on top', drop: 'Leave it out' } },
+  };
+  const groups5 = document.querySelectorAll('[data-pick5]');
+  function show5() {
+    p5.mix.rows = +p5.mix.n > 3 ? '5' : '3';
+    groups5.forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', p5.mix[g.dataset.pick5] === b.dataset.v)));
+  }
+  // Changing a choice while the card is open keeps it open, so versions can be compared in place.
+  function choose5(k, v) {
+    const open = p5.s?.open && p5.s.stage === 'checked'; p5.mix[k] = v; show5(); p5.reset();
+    if (open) { p5.act('check'); if (p5.s.miss.length) { p5.act('mistakes'); p5.s.taps = 0; } }
+  }
+  groups5.forEach(g => {
+    const p = PARTS5[g.dataset.pick5];
+    if (p) g.innerHTML = Object.entries(p.of).map(([k, words]) => `<button type="button" data-v="${k}">${words}${k === p.mine ? ' <span class="rec">my pick</span>' : ''}</button>`).join('');
+    g.addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose5(g.dataset.pick5, b.dataset.v); });
+  });
+  document.getElementById('again5').addEventListener('click', p5.reset);
+  show5(); p5.reset();
+  document.querySelectorAll('[data-try5]').forEach(b => b.addEventListener('click', () => {
+    choose5('card', b.dataset.try5);
+    if (!p5.s.open) { p5.act('check'); p5.act('mistakes'); p5.s.taps = 0; }
+    document.getElementById('play5').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
+  }));
+  // ==== Round six: the same card, with its lines refined. Three choices, each shown on its own and mixed in the phone.
+  const p6 = player(document.getElementById('live6'), { card: 'lines', tap: 'explain', mid: 'vs', head: 'name', same: 'keep', gold: 'tap', det: 'switch', top: 'still', n: '3', rows: '3' });
+  const PARTS6 = {
+    tap: { q: 'Showing a line can be tapped', mine: 'open', of: { explain: 'An Explain button', open: 'Explain, with the first one open', box: 'A box with an arrow button' } },
+    mid: { q: 'Between the two words', mine: 'marks', of: { vs: 'vs', marks: '✕ and ✓', joined: 'Joined, like the top', arrow: 'Arrow, as before' } },
+    head: { q: 'The heading', mine: 'name', of: { name: 'Form', wrong: 'Incorrect form', answer: 'Form: I, not III' } },
+  };
+  Object.entries(PARTS6).forEach(([k, p]) => { p6.mix[k] = p.mine; });
+  const groups6 = document.querySelectorAll('[data-pick6]'), form6 = document.getElementById('answer6');
+  function show6() {
+    p6.mix.rows = +p6.mix.n > 3 ? '5' : '3';
+    groups6.forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', p6.mix[g.dataset.pick6] === b.dataset.v)));
+    document.getElementById('mix6').innerHTML = Object.entries(PARTS6).map(([k, p]) => `<li><span>${p.q}</span><b>${p.of[p6.mix[k]]}</b></li>`).join('');
+    form6.querySelector('.state').textContent = '';
+  }
+  // The card opens by itself when a choice changes, since every choice is about the open card.
+  function choose6(k, v) {
+    p6.mix[k] = v; show6(); p6.reset(); p6.act('check');
+    if (p6.s.miss.length) { p6.act('mistakes'); p6.s.taps = 0; }
+  }
+  groups6.forEach(g => {
+    const p = PARTS6[g.dataset.pick6];
+    if (p) g.innerHTML = Object.entries(p.of).map(([k, words]) => `<button type="button" data-v="${k}">${words}${k === p.mine ? ' <span class="rec">my pick</span>' : ''}</button>`).join('');
+    g.addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose6(g.dataset.pick6, b.dataset.v); });
+  });
+  document.getElementById('again6').addEventListener('click', p6.reset);
+  show6(); p6.reset();
+  document.querySelectorAll('[data-try6]').forEach(b => b.addEventListener('click', () => {
+    choose6(...b.dataset.try6.split(':'));
+    document.getElementById('play6').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
+  }));
+  form6.addEventListener('submit', e => {
+    e.preventDefault();
+    const note = (new FormData(form6).get('note') || '').trim(), st = form6.querySelector('.state');
+    const text = Object.entries(PARTS6).map(([k, p]) => `${p.q}: ${p.of[p6.mix[k]]}`).join('; ');
+    if (!window.lavish) { st.textContent = 'Not connected here. Tell Claude in the chat: ' + text; return; }
+    window.lavish.queuePrompt(`Round six → ${text}${note ? '. Note: ' + note : ''}`, { tag: 'choice', text: `Round six: ${text}`, element: form6, queueKey: 'round-six', data: { question: 'round-six', tap: p6.mix.tap, mid: p6.mix.mid, head: p6.mix.head, note } });
+    st.textContent = 'Queued.';
+  });
+})();
+</script></body></html>

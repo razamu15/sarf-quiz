@@ -42,8 +42,6 @@ public struct WhyCard: View {
     private let close: AnswerSheetButton
     private let isUnderTheTable: Bool
 
-    @ScaledMetric(relativeTo: .body) private var lightbulbSize: CGFloat = 15
-
     /// - Parameters:
     ///   - title: the row's name: `Voice`.
     ///   - contents: two columns, or the list of right answers.
@@ -100,29 +98,7 @@ public struct WhyCard: View {
 
     private var wholeCard: some View {
         VStack(alignment: .leading, spacing: Midad.space4) {
-            switch contents {
-            case .pickedAgainstRight(let pickedHead, let picked, let rightHead, let right, let words):
-                titleText
-                WhySideBySide(pickedHead: pickedHead, picked: picked, rightHead: rightHead, right: right, words: words)
-            case .rightAnswers(let found, let answers):
-                VStack(alignment: .leading, spacing: Midad.space1) {
-                    titleText
-                    Text(found)
-                        .typeStyle(.body)
-                        .foregroundStyle(Midad.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                WhyRightAnswers(answers)
-            }
-            if let tip {
-                HStack(alignment: .firstTextBaseline, spacing: Midad.space2) {
-                    Image(systemName: "lightbulb")
-                        .font(.system(size: lightbulbSize))
-                        .foregroundStyle(Midad.inkMuted)
-                        .accessibilityHidden(true)
-                    TipLineText(tip)
-                }
-            }
+            WhyCardExplanation(title: title, contents: contents, tip: tip)
             VStack(spacing: Midad.space2) {
                 if let openTable {
                     Button(openTable.label, action: openTable.action)
@@ -133,13 +109,6 @@ public struct WhyCard: View {
             }
         }
         .padding(Midad.space5)
-    }
-
-    private var titleText: some View {
-        Text(title.bidiIsolated)
-            .typeStyle(.verdict)
-            .foregroundStyle(Midad.ink)
-            .accessibilityAddTraits(.isHeader)
     }
 }
 

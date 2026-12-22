@@ -30,6 +30,7 @@ final class Settings {
         Setting<Bool>.showWhatASetupAsks,
         Setting<Bool>.showHistory,
         Setting<Bool>.whyButtons,
+        Setting<Bool>.wholeWordOnAnswerCard,
         Setting<FullTablePersonLabels>.fullTablePersonLabels,
         Setting<FullTableLabelLanguage>.fullTableLabelLanguage,
         Setting<FullTableGenderMark>.fullTableGenderMark,

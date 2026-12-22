@@ -20,6 +20,10 @@ struct AnswerSheetBench: View {
     enum Page: String, CaseIterable {
         case shortMiss = "answer-sheet-short-miss"
         case shortRight = "answer-sheet-short-right"
+        case shortMistakes = "answer-sheet-short-mistakes"
+        case mistakes = "answer-sheet-mistakes"
+        case mistakesNight = "answer-sheet-mistakes-night"
+        case mistakesLargest = "answer-sheet-mistakes-largest"
         case formII = "answer-sheet-form-ii"
         case formI = "answer-sheet-form-i"
         case longWord = "answer-sheet-long-word"
@@ -33,6 +37,10 @@ struct AnswerSheetBench: View {
             switch self {
             case .shortMiss: "Answer sheet · short, after a miss"
             case .shortRight: "Answer sheet · short, after a right answer"
+            case .shortMistakes: "Answer sheet · short, with mistakes"
+            case .mistakes: "Answer sheet · three mistakes"
+            case .mistakesNight: "Answer sheet · three mistakes, Night"
+            case .mistakesLargest: "Answer sheet · three mistakes, largest text"
             case .formII: "Answer sheet · a Form II word"
             case .formI: "Answer sheet · a Form I word"
             case .longWord: "Answer sheet · a long word"
@@ -62,6 +70,15 @@ struct AnswerSheetBench: View {
             insetUnderAScrollView(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.short))
         case .shortRight:
             insetUnderAScrollView(AnswerSheetBenchSamples.right(AnswerSheetBenchSamples.shortRight))
+        case .shortMistakes:
+            insetUnderAScrollView(AnswerSheetBenchSamples.mistakes(AnswerSheetBenchSamples.short))
+        case .mistakes: docked(AnswerSheetBenchSamples.mistakes(AnswerSheetBenchSamples.tall))
+        case .mistakesNight:
+            docked(AnswerSheetBenchSamples.mistakes(AnswerSheetBenchSamples.tall))
+                .preferredColorScheme(.dark)
+        case .mistakesLargest:
+            docked(AnswerSheetBenchSamples.mistakes(AnswerSheetBenchSamples.tall))
+                .environment(\.dynamicTypeSize, .accessibility5)
         case .formII: docked(AnswerSheetBenchSamples.formII(AnswerSheetBenchSamples.tall))
         case .formI: docked(AnswerSheetBenchSamples.formI())
         case .longWord: docked(AnswerSheetBenchSamples.longWord())

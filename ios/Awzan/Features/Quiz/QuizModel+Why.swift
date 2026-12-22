@@ -15,7 +15,8 @@ extension QuizModel {
     ///     يُكْتَبُ, maʿrūf picked   [voice: Voice · maʿrūf · majhūl · يَكْتُبُ beside يُكْتَبُ · the prefix tip]
     ///     تَنْصُرُ, she picked      [doer: Pronoun · she, picked, and you (m), missed, each with its word · the tip]
     ///
-    /// Used by: the Quiz screen, for which rows get an Explain button and the card one opens.
+    /// Used by: the Quiz screen, for which rows get an Explain button, which mistakes open from the
+    /// answer sheet, and the card one opens.
     func rowExplanations(lexicon: LexiconService, conjugation: ConjugationService) -> [ParseAxis: RowExplanation] {
         guard let answer = run.currentAnswer else { return [:] }
         var explanations: [ParseAxis: RowExplanation] = [:]
@@ -36,7 +37,7 @@ extension QuizModel {
     ///
     ///     تَنْصُرُ, past and she picked   [Tense card, Pronoun card]
     ///
-    /// Used by: rowExplanations(lexicon:conjugation:); ResultsModel.explanations(of:lexicon:conjugation:),
+    /// Used by: rowExplanations(lexicon:conjugation:); mistakes(lexicon:conjugation:); ResultsModel.explanations(of:lexicon:conjugation:),
     /// for a miss card's pop-up.
     static func rowExplanations(of answer: Answer, doerRowName: DoerRowName,
                                 lexicon: LexiconService, conjugation: ConjugationService) -> [RowExplanation] {

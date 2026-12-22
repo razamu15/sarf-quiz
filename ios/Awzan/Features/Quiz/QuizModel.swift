@@ -128,24 +128,45 @@ extension QuizModel {
     /// Used by: the Quiz screen's prompt card.
     var promptWordSpec: WordSpec { run.currentQuestion.wordSpec }
 
-    /// Full while the question is asked; compact once it is answered, so the
-    /// answers and the sheet fit under it.
+    /// Whether Check leaves the title, the card and the hint where they are. It does on a
+    /// parse card, whose rows the student compares with what they just ticked; any other
+    /// question gives their room to the answers and the sheet.
+    ///
+    /// Used by: promptCardSize; ask; the Quiz screen, which pins them.
+    var staysPutOnCheck: Bool {
+        switch run.currentQuestion.response {
+        case .parse:          true
+        case .choice, .typed: false
+        }
+    }
+
+    /// Compact on a parse card, before Check and after it; on any other question full
+    /// while it is asked and compact once it is answered, so the answers and the sheet fit under it.
     ///
     /// Used by: the Quiz screen's prompt card.
-    var promptCardSize: PromptCardSize { isChecked ? .compact : .full }
+    var promptCardSize: PromptCardSize { staysPutOnCheck || isChecked ? .compact : .full }
 
-    // CHOICE: the ask and its hint go once any kind of question is answered, as they
-    // do on a checked meaning question in the design.
-    /// The question in one sentence above the card, and how to answer it under the
-    /// card. Nil once it is answered: the sheet needs the room, and the answers
-    /// already say what was asked.
+    /// The line under the card once a parse card is checked: how to see a mistake. Nil
+    /// after a right answer, with no row that explains itself, and before Check.
     ///
-    ///     parse     Break down this word · Pick an answer in every row, then tap Check.
+    ///     تَنْصُرُ, the doer row missed   Tap a mistake to see why.
+    ///
+    /// Used by: the Quiz screen, in the hint's place; QuizModelTests.
+    func checkedHint(hasWhyButtons: Bool) -> String? {
+        guard staysPutOnCheck, isChecked, hasWhyButtons else { return nil }
+        return QuizCopy.tapAMistake
+    }
+
+    /// The question in one sentence above the card, and how to answer it under the
+    /// card. Nil once a question other than a parse card is answered: the sheet needs the
+    /// room, and the answers already say what was asked.
+    ///
+    ///     parse     Break down this word · Answer every row, then tap Check.
     ///     produce   Write this verb · Put a ḥaraka on every letter: · دَرَسَ / درس
     ///
     /// Used by: the Quiz screen, above and under the card.
     var ask: Ask? {
-        if isChecked { return nil }
+        if isChecked && !staysPutOnCheck { return nil }
         let question = run.currentQuestion
         return Ask(sentence: question.ask, hint: question.hint, hintExample: question.hintExample)
     }

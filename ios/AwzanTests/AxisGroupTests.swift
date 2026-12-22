@@ -8,7 +8,7 @@ import Testing
 @MainActor
 struct AxisGroupTests {
     private func group(_ level: AxisLevel) -> some View {
-        AxisGroup("Iʿrāb", note: "select all that apply", level: level) {
+        AxisGroup("Iʿrāb", aside: .howToAnswer("select all that apply"), level: level) {
             Chip(ChipLabel(english: "marfūʿ", arabic: "مَرْفُوع"), answer: .untouched, picking: .many) {}
             Chip(ChipLabel(english: "manṣūb", arabic: "مَنْصُوب"), answer: .untouched, picking: .many) {}
         }
@@ -87,14 +87,33 @@ struct AxisGroupTests {
         #expect(abs(row.size.height - expected) < 1, "\(row.size) \(expected)")
     }
 
-    /// A collapsed group is one line, its label beside the chip, so it is as tall as the
-    /// chip: the label's 18pt line and the 8pt under it go.
-    @Test func aCollapsedGroupIsOneLine() throws {
-        func tense(isCollapsed: Bool) throws -> RenderedView {
-            try RenderedView(AxisGroup("Tense", mark: .tick, level: .top, isCollapsed: isCollapsed) {
-                Chip(ChipLabel(english: "present", arabic: "مُضَارِع"), answer: .correct, picking: .one) {}
-            }.frame(width: 360))
+    /// Check moves nothing: a row is the same size before Check, right, and missed with its
+    /// Explain button, though the chips gain marks and the row an outline.
+    @Test(arguments: [AxisLevel.top, .under])
+    func aRowKeepsItsSizeOnCheck(level: AxisLevel) throws {
+        func row(_ states: [AnswerState], aside: AxisGroupAside?, mark: VerdictMark?, why: Bool) throws -> CGSize {
+            try RenderedView(AxisGroup("Pronoun", aside: aside, mark: mark, level: level,
+                                       why: why ? AnswerSheetButton("Explain") {} : nil) {
+                Chip(ChipLabel(english: "she", arabic: "هِيَ"), answer: states[0], picking: .many) {}
+                Chip(ChipLabel(english: "you two (m)", arabic: "أَنْتُمَا"), answer: states[1], picking: .many) {}
+                Chip(ChipLabel(english: "we", arabic: "نَحْنُ"), answer: states[2], picking: .many) {}
+            }.frame(width: 361)).size
         }
-        #expect(try tense(isCollapsed: true).size.height < tense(isCollapsed: false).size.height - 20)
+        let before = try row([.untouched, .picked, .untouched], aside: .howToAnswer("select all that apply"),
+                             mark: nil, why: false)
+        let right = try row([.rest, .correct, .rest], aside: nil, mark: .tick, why: false)
+        let missed = try row([.missed, .correct, .rest], aside: .found("1 of 2 found"), mark: .cross, why: true)
+        #expect(abs(before.height - right.height) < 0.01)
+        #expect(abs(before.height - missed.height) < 0.01)
+    }
+
+    /// A missed row is outlined; a right one is not.
+    @Test func onlyAMissedRowIsOutlined() throws {
+        func outline(_ mark: VerdictMark) throws -> CGFloat {
+            try RenderedView(AxisGroup("Tense", mark: mark, level: .top) {
+                Chip(ChipLabel(english: "past"), answer: .rest, picking: .one) {}
+            }.frame(width: 300).padding(12)).area(of: Midad.wrong)
+        }
+        #expect(try outline(.cross) > outline(.tick) + 300)
     }
 }

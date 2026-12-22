@@ -138,6 +138,7 @@ public struct MidadButtonStyle: ButtonStyle {
             // CHOICE: the small button and the link use `headline`, the style for
             // button labels. The design sets them at 15pt, which no type style holds.
             .typeStyle(.headline)
+            .multilineTextAlignment(.center)
             .underline(kind.isUnderlined, color: Midad.lineStrong)
             .padding(.horizontal, kind.sidePadding)
             .frame(minHeight: kind.minHeight)

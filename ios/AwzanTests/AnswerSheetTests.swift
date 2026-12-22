@@ -69,7 +69,7 @@ struct AnswerSheetTests {
         try RenderedView(
             AnswerSheet(
                 verdict: verdict, verdictWord: "", verdictNote: nil, incorrectRows: nil, fullTable: fullTable, diff: nil,
-                facts: Self.noFacts, tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
+                facts: Self.noFacts, tips: [], foot: AnswerSheetFoot(side: nil, main: AnswerSheetButton("") {}), height: tall,
                 room: unmeasured
             )
             .frame(width: 390)
@@ -163,7 +163,7 @@ struct AnswerSheetTests {
             verdict: verdict, verdictWord: word, verdictNote: nil, incorrectRows: nil,
             fullTable: nil, diff: nil,
             facts: Self.sharibat,
-            tips: [], continueButton: AnswerSheetButton("Continue") {}, height: tall, room: unmeasured
+            tips: [], foot: AnswerSheetFoot(side: nil, main: AnswerSheetButton("Continue") {}), height: tall, room: unmeasured
         )
         .frame(width: 390)
     }
@@ -232,7 +232,7 @@ struct AnswerSheetTests {
             try RenderedView(
                 AnswerSheet(
                     verdict: .tick, verdictWord: "", verdictNote: nil, incorrectRows: nil, fullTable: nil,
-                    diff: nil, facts: Self.noFacts, tips: [], continueButton: AnswerSheetButton("") {},
+                    diff: nil, facts: Self.noFacts, tips: [], foot: AnswerSheetFoot(side: nil, main: AnswerSheetButton("") {}),
                     height: height, room: unmeasured
                 )
                 .frame(width: 390)
@@ -250,7 +250,7 @@ struct AnswerSheetTests {
         try RenderedView(
             AnswerSheet(
                 verdict: .cross, verdictWord: "Not quite", verdictNote: nil, incorrectRows: nil, fullTable: nil,
-                diff: nil, facts: facts, tips: [], continueButton: AnswerSheetButton("") {},
+                diff: nil, facts: facts, tips: [], foot: AnswerSheetFoot(side: nil, main: AnswerSheetButton("") {}),
                 height: height, room: unmeasured
             )
             .frame(width: 390)
@@ -291,7 +291,7 @@ struct AnswerSheetTests {
                 verdict: .tick, verdictWord: "Correct", verdictNote: nil, incorrectRows: nil, fullTable: nil, diff: nil,
                 facts: AnswerSheetFacts(word: "تَنْصُرُ", pronounParts: [], source: .sample(verb: "نَصَرَ يَنْصُرُ", note: "Form I"),
                                         grid: [], notes: notes),
-                tips: [], continueButton: AnswerSheetButton("") {}, height: tall,
+                tips: [], foot: AnswerSheetFoot(side: nil, main: AnswerSheetButton("") {}), height: tall,
                 room: AnswerSheetRoom(short: nil, tall: 260)
             )
             .frame(width: 390)

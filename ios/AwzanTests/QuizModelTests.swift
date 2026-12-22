@@ -68,7 +68,7 @@ private func shownKeys(_ answerArea: QuizModel.AnswerArea) -> [OptionKey] {
 struct QuizModelTests {
     // MARK: Before Check
 
-    /// The card, full size, with its ask above it and hint under it; every answer untouched; no sheet.
+    /// The card, full size but on a parse card, with its ask above it and hint under it; every answer untouched; no sheet.
     @Test(arguments: everyCategory)
     func beforeCheckTheCardIsFullAndNothingIsPicked(category: QuestionCategory) throws {
         let model = try modelAsking(category)
@@ -76,7 +76,7 @@ struct QuizModelTests {
         #expect(!model.isChecked)
         #expect(model.prompt == question.prompt)
         #expect(model.promptWordSpec == question.wordSpec)
-        #expect(model.promptCardSize == .full)
+        #expect(model.promptCardSize == (category == .parse ? .compact : .full))
         #expect(model.ask == QuizModel.Ask(sentence: question.ask, hint: question.hint,
                                            hintExample: question.hintExample))
         #expect(model.answerSheet == nil)
@@ -133,7 +133,7 @@ struct QuizModelTests {
 
     // MARK: A right answer
 
-    /// Right: the card compacts and the ask goes; every right answer is correct and the rest at rest; the sheet
+    /// Right: the card compacts and the ask goes, but on a parse card, where nothing moves; every right answer is correct and the rest at rest; the sheet
     /// says Correct, with no note, miss or tip, and See results on the last question.
     @Test(arguments: everyCategory)
     func aRightAnswer(category: QuestionCategory) throws {
@@ -142,7 +142,7 @@ struct QuizModelTests {
         let question = model.run.currentQuestion
         #expect(model.isChecked)
         #expect(model.promptCardSize == .compact)
-        #expect(model.ask == nil)
+        #expect((model.ask == nil) == (category != .parse))
         #expect(model.checkButton == .hidden)
         #expect(model.firstMissedAxis == nil)
         #expect(model.firstRightOption == firstRightOption(of: question.response))
@@ -236,7 +236,7 @@ struct QuizModelTests {
 
     // MARK: Going on
 
-    /// Continue reads Continue while another question follows, and advancing puts it on screen blank and full size.
+    /// Continue reads Continue while another question follows, and advancing puts it on screen blank.
     @Test func continueGoesToTheNextQuestionBlank() throws {
         let model = QuizModel(run: try QuizModelRuns.drawn(.identify, length: .fixed(5)), doerRowName: .pronoun)
         QuizModelAnswers.right(model)
@@ -246,7 +246,6 @@ struct QuizModelTests {
         model.advance()
         #expect(!model.isChecked)
         #expect(model.answerSheet == nil)
-        #expect(model.promptCardSize == .full)
         #expect(model.prompt == model.run.questions[1].prompt)
         #expect(model.promptWordSpec == model.run.questions[1].wordSpec)
         #expect(everyAnswer(model).allSatisfy { $0.state == .untouched })

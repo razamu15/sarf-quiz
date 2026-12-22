@@ -4,34 +4,32 @@ import SarfCore
 import SarfQuiz
 import SwiftUI
 
-// CHOICE: once checked, the prompt card leaves the scroll and sits above it, so the
-// answers scroll under it and the word never leaves the screen; before Check it
-// scrolls with them.
+// CHOICE: a parse card's title and card sit above the scroll before Check and after it,
+// so Check moves nothing. Any other question's card scrolls with its answers until it is
+// checked, then sits above them, so the word never leaves the screen.
 // CHOICE: a short sheet draws every block, with no handle, when they fit in a third
 // of the height under the bar, so a short right answer has nothing to open. A tall
-// sheet may take all the room under the card: the height of the answers' scroll view,
-// which the sheet is docked in.
+// sheet may take all the room under the card, or on a parse card all of it under the bar.
 // CHOICE: the peek's model is made when the table is opened and dropped when the peek
 // closes, so the chart's words are looked up only when asked for.
 /// One run's questions, one at a time: the bar, the ask and the prompt card, the hint,
 /// the answers, and Quit and Check; once checked, the answer sheet docked at the bottom as an
 /// inset, so the word and its answers stay on screen above it. The sections draw
 /// and the model decides; this puts them in order and holds what only the screen
-/// keeps: what is open over the question, the sheet's height, the Quit alert, the report form and the answer field's focus.
+/// keeps: what is open over the question, the sheet's height, the Quit
+/// alert, the report form and the answer field's focus.
 /// The first time a quiz type is met, its callouts point at the parts of the screen in turn.
 ///
 ///     ✕  ━━ ━━ ── ── ──  3 of 5  (!)
 ///     Break down this word
 ///     تَنْصُرُ  “to help”
-///     Pick an answer in every row, then tap Check.
+///     Answer every row, then tap Check.
 ///     Form · Tense · ┃ Iʿrāb · Voice · Pronoun
 ///     [ Quit ][ Check ]
 ///
-/// A checked parse card opens on its first missed row, as near the card as the
-/// rows can scroll. The sheet rises in 260ms and the peek rises and goes back with the
-/// sheet's settle spring; reduced motion drops both. The sheet opens short; a drag on
-/// it, or a tap on its handle, moves it tall and back, and the sheet animates that
-/// itself, docked to the bottom. Each new question opens it short again.
+/// A checked parse card scrolls only when its first missed row is under the sheet. The
+/// sheet rises in 260ms and the peek with the sheet's settle spring; reduced motion drops
+/// both. The sheet opens short, and each new question opens it short again.
 ///
 /// Used by: QuizCoverScreen, on the cover's quiz page.
 struct QuizScreen: View {
@@ -45,20 +43,22 @@ struct QuizScreen: View {
     /// The question the report form is open on, as it stood when the form opened; nil
     /// while the form is down.
     @State private var reporting: ReportedQuestion?
-    /// Whether the answer sheet stands tall, with its facts and tips; a drag
-    /// on the sheet or its handle sets it.
+    /// Whether the answer sheet stands tall; its buttons, its handle and a drag set it.
     @State private var isSheetTall = false
+    /// What the student has looked at on this question, which decides the sheet's gold button.
+    @State private var seenMistakes = QuizSeenMistakes()
     /// The height under the bar, a third of which a short sheet may take and still
     /// draw every block. Nil until the screen is first laid out.
     @State private var heightUnderTheBar: CGFloat?
-    /// The height of the answers' scroll view, under the card once checked: the most the
-    /// sheet docked in it may take. Nil until the screen is first laid out.
-    @State private var heightOfTheAnswers: CGFloat?
+    /// The height of the title and the card while they are pinned over the answers; 0 while
+    /// they scroll with them.
+    @State private var heightOfThePinnedTop: CGFloat = 0
     /// Whether the run has been handed back to the cover, by See results, End quiz
     /// or Quit, while this screen fades out.
     @State private var hasLeft = false
     @FocusState private var isTyping: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// The quiz cover's finish: See results on the last question, and End quiz.
     private let finish: @MainActor () -> Void
@@ -71,6 +71,8 @@ struct QuizScreen: View {
     private let fullTableLabelling: ParadigmGridLabelling
     /// Whether a checked parse card's missed rows get Explain buttons, from the settings.
     private let showsWhyButtons: Bool
+    /// Whether the answer sheet compares the whole word over a parse card's mistakes, from the settings.
+    private let showsWholeWord: Bool
 
     /// The top of the scrolled content, where each new question starts.
     private static let topAnchor = "top"
@@ -83,7 +85,7 @@ struct QuizScreen: View {
     /// Used by: QuizCoverScreen, and the previews in QuizScreenPreviews.
     init(run: QuizRun, finish: @escaping @MainActor () -> Void, quit: @escaping @MainActor () -> Void,
          lexicon: LexiconService, conjugation: ConjugationService, fullTableLabelling: ParadigmGridLabelling,
-         doerRowName: DoerRowName, showsWhyButtons: Bool, guide: QuizGuide?) {
+         doerRowName: DoerRowName, showsWhyButtons: Bool, showsWholeWord: Bool, guide: QuizGuide?) {
         _model = State(initialValue: QuizModel(run: run, doerRowName: doerRowName))
         _guide = State(initialValue: guide)
         self.finish = finish
@@ -92,6 +94,7 @@ struct QuizScreen: View {
         self.conjugation = conjugation
         self.fullTableLabelling = fullTableLabelling
         self.showsWhyButtons = showsWhyButtons
+        self.showsWholeWord = showsWholeWord
     }
 
     var body: some View {
@@ -100,53 +103,49 @@ struct QuizScreen: View {
                            quit: tapQuit, endQuiz: { leave(by: finish) }, report: openReport)
                 .padding(.horizontal, Midad.space4)
                 .quizGuideBlur(guideBlur, reduceMotion: reduceMotion)
-            VStack(spacing: 0) {
-                if model.isChecked {
-                    promptCard
-                        .padding(.horizontal, Midad.space4)
-                        .padding(.vertical, Midad.space2)
-                }
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: Midad.space4) {
-                            if !model.isChecked {
-                                VStack(alignment: .leading, spacing: Midad.space3) {
-                                    if let ask = model.ask {
-                                        QuizAskSection(sentence: ask.sentence)
-                                            .quizGuideBlur(guideBlur, reduceMotion: reduceMotion)
-                                    }
-                                    promptCard
-                                }
-                                .id(Self.topAnchor)
-                            }
-                            if let ask = model.ask {
-                                QuizAskHintSection(hint: ask.hint, example: ask.hintExample)
-                                    .quizGuideBlur(guideBlur, reduceMotion: reduceMotion)
-                            }
-                            answers
-                                .id(Self.answersAnchor)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Midad.space4) {
+                        if !pinsTheTop { top }
+                        if let ask = model.ask {
+                            QuizHintPlace(ask: ask, isChecked: model.isChecked,
+                                          checkedLine: model.checkedHint(hasWhyButtons: !whyRows.isEmpty))
+                                .quizGuideBlur(guideBlur, reduceMotion: reduceMotion)
                         }
-                        .padding(.horizontal, Midad.space4)
-                        .padding(.top, model.isChecked ? 0 : Midad.space2)
-                        .padding(.bottom, Midad.space6)
+                        answers
+                            .id(Self.answersAnchor)
                     }
-                    .scrollDismissesKeyboard(.interactively)
-                    // The system scrolls only the text into view; this lifts the field's whole box above Check.
-                    .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in
-                        proxy.scrollTo(Self.answersAnchor, anchor: .bottom)
-                    }
-                    .safeAreaInset(edge: .bottom, spacing: 0) { dock }
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heightOfTheAnswers = $0 }
-                    .onChange(of: model.isChecked) { _, isChecked in
-                        if isChecked { showTheAnswer(scrolling: proxy) }
-                    }
-                    .onChange(of: model.questionIndex, initial: true) { _, _ in
-                        startTheQuestion(scrolling: proxy)
-                    }
-                    // Once the callouts stop explaining a typed question, its keyboard rises.
-                    .onChange(of: guide?.shownStep(at: .asked) == nil) { _, isClear in
-                        if isClear, case .typed = model.answerArea, !model.isChecked { isTyping = true }
-                    }
+                    .id(Self.topAnchor)
+                    .padding(.horizontal, Midad.space4)
+                    .padding(.top, pinsTheTop ? 0 : Midad.space2)
+                    .padding(.bottom, Midad.space6)
+                }
+                .scrollDismissesKeyboard(.interactively)
+                // The system scrolls only the text into view; this lifts the field's whole box above Check.
+                .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in
+                    proxy.scrollTo(Self.answersAnchor, anchor: .bottom)
+                }
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    QuizPinnedTop(isPinned: pinsTheTop, height: $heightOfThePinnedTop) { top }
+                }
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    QuizDockLayout(limit: heightUnderTheBar.map { $0 - heightOfThePinnedTop }) { dock }
+                }
+                .onChange(of: model.isChecked) { _, isChecked in
+                    if isChecked { showTheAnswer(scrolling: proxy) }
+                }
+                .onChange(of: model.questionIndex, initial: true) { _, _ in
+                    startTheQuestion(scrolling: proxy)
+                }
+                .onChange(of: isSheetTall) { _, isTall in
+                    if isTall { seenMistakes.hasOpenedTheSheet = true }
+                }
+                .onChange(of: popUp?.whyAxis) { _, axis in
+                    if let axis { seenMistakes.openedRows.insert(axis) }
+                }
+                // Once the callouts stop explaining a typed question, its keyboard rises.
+                .onChange(of: guide?.shownStep(at: .asked) == nil) { _, isClear in
+                    if isClear, case .typed = model.answerArea, !model.isChecked { isTyping = true }
                 }
             }
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heightUnderTheBar = $0 }
@@ -180,13 +179,35 @@ struct QuizScreen: View {
 
     // MARK: - The regions
 
-    /// The card the question is about: full while asked, compact once checked.
+    /// Whether the title and the card sit above the scroll. At the accessibility text sizes
+    /// a parse card's scroll with its rows, which would have no room under them.
     ///
-    /// Used by: the body, in the scroll before Check and above it after.
-    private var promptCard: some View {
-        QuizPromptSection(prompt: model.prompt, wordSpec: model.promptWordSpec, size: model.promptCardSize,
-                          doerRowName: model.doerRowName)
-            .quizGuideAnchor(.promptCard)
+    /// Used by: the body.
+    private var pinsTheTop: Bool {
+        model.staysPutOnCheck ? !dynamicTypeSize.isAccessibilitySize : model.isChecked
+    }
+
+    /// The most an open sheet may take. A parse card's may rise over the pinned card, whose
+    /// word its mistakes show again; any other question's stops under the card.
+    ///
+    /// Used by: dock.
+    private var tallSheetRoom: CGFloat? {
+        heightUnderTheBar.map { model.staysPutOnCheck ? $0 : $0 - heightOfThePinnedTop }
+    }
+
+    /// The title, while there is one, over the card the question is about.
+    ///
+    /// Used by: the body, pinned or first in the scroll.
+    private var top: some View {
+        VStack(alignment: .leading, spacing: Midad.space3) {
+            if let ask = model.ask {
+                QuizAskSection(sentence: ask.sentence)
+                    .quizGuideBlur(guideBlur, reduceMotion: reduceMotion)
+            }
+            QuizPromptSection(prompt: model.prompt, wordSpec: model.promptWordSpec, size: model.promptCardSize,
+                              doerRowName: model.doerRowName)
+                .quizGuideAnchor(.promptCard)
+        }
     }
 
     /// The answers, in the question's own mode.
@@ -204,7 +225,7 @@ struct QuizScreen: View {
                 .quizGuideAnchor(.typedField)
                 .quizGuideBlur(guideBlur, unless: [.typedField], reduceMotion: reduceMotion)
         case .parse(let rows):
-            QuizParseAnswers(rows: rows, whyRows: Set(rowExplanations.keys), openWhy: { popUp = .whyCard($0) },
+            QuizParseAnswers(rows: rows, whyRows: whyRows, openWhy: { popUp = .whyCard($0) },
                              guideBlur: guideBlur) {
                 model.tapChip($0, in: $1)
             }
@@ -219,9 +240,15 @@ struct QuizScreen: View {
         ZStack(alignment: .bottom) {
             if let sheet = model.answerSheet {
                 let questionIndex = model.questionIndex
-                QuizAnswerSheetSection(sheet: sheet, isTall: $isSheetTall,
+                let explained = Set(rowExplanations.keys)
+                QuizAnswerSheetSection(sheet: sheet,
+                                       mistakes: model.mistakes(lexicon: lexicon, conjugation: conjugation),
+                                       showsWholeWord: showsWholeWord, explainedRows: explained,
+                                       hasSeenTheMistakes: seenMistakes.isEverything(explained: explained),
+                                       isTall: $isSheetTall,
                                        room: AnswerSheetRoom(short: heightUnderTheBar.map { $0 * Self.shortSheetShare },
-                                                             tall: heightOfTheAnswers),
+                                                             tall: tallSheetRoom),
+                                       openWhy: { popUp = .whyCard($0) },
                                        openFullTable: { popUp = .table(makePeek($0, marks: .cellsTheWordMet)) },
                                        report: openReport, continueOn: {
                     continueOn(sheet.continueStep, from: questionIndex)
@@ -230,48 +257,24 @@ struct QuizScreen: View {
                 .quizGuideBlur(guideBlur, unless: [.answerSheet], reduceMotion: reduceMotion)
                 .transition(.move(edge: .bottom))
             } else {
-                checkRow
+                QuizCheckRow(checkButton: model.checkButton, check: check, quit: tapQuit)
                     .quizGuideBlur(guideBlur, unless: [.checkButton], reduceMotion: reduceMotion)
             }
         }
         .animation(riseMotion, value: model.isChecked)
     }
 
-    /// Quit at the left, and Check taking the rest under the thumb. A one-pick question
-    /// has no Check, so Quit stands alone.
+    /// Each missed row's Explain card, by row.
     ///
-    /// Used by: dock.
-    private var checkRow: some View {
-        QuitActionRow(quit: AnswerSheetButton(QuizCopy.quit, action: tapQuit)) {
-            switch model.checkButton {
-            case .hidden:
-                EmptyView()
-            case .disabled:
-                checkButton.disabled(true)
-            case .enabled:
-                checkButton
-            }
-        }
-        .padding(.horizontal, Midad.space4)
-        .padding(.vertical, Midad.space2)
-        .background(Midad.ground)
-    }
-
-    /// Check, filling the row beside Quit.
-    ///
-    /// Used by: checkRow.
-    private var checkButton: some View {
-        Button(QuizCopy.check, action: check)
-            .buttonStyle(.midadPrimary)
-            .quizGuideAnchor(.checkButton)
-    }
-
-    /// Each missed row's Explain card, by row; none with the setting off.
-    ///
-    /// Used by: answers, for the buttons; QuizPopUpLayer, for the card open.
+    /// Used by: whyRows and the sheet, for what opens one; QuizPopUpLayer, for the card open.
     private var rowExplanations: [ParseAxis: QuizModel.RowExplanation] {
-        showsWhyButtons ? model.rowExplanations(lexicon: lexicon, conjugation: conjugation) : [:]
+        model.rowExplanations(lexicon: lexicon, conjugation: conjugation)
     }
+
+    /// The rows with an Explain button; none with the setting off.
+    ///
+    /// Used by: answers; the hint's place; guideStage.
+    private var whyRows: Set<ParseAxis> { showsWhyButtons ? Set(rowExplanations.keys) : [] }
 
     // CHOICE: the word's card at the top is never blurred, so the question stays in view.
     /// What the callout on screen blurs: every part but its target and the word's card.
@@ -280,7 +283,7 @@ struct QuizScreen: View {
     }
 
     /// Where the question stands for the callouts.
-    private var guideStage: QuizGuideStage { model.guideStage(hasWhyButtons: !rowExplanations.isEmpty) }
+    private var guideStage: QuizGuideStage { model.guideStage(hasWhyButtons: !whyRows.isEmpty) }
 
     // MARK: - What the screen does
 
@@ -326,8 +329,7 @@ struct QuizScreen: View {
         }
     }
 
-    /// Check: grades the question. A second tap, on the button as the sheet
-    /// replaces it, does nothing.
+    /// Check: grades the question. A second tap, as the sheet replaces the button, does nothing.
     ///
     /// Used by: the Check button, and Return in the answer field.
     private func check() {
@@ -354,15 +356,10 @@ struct QuizScreen: View {
     }
 
     /// Once checked: the sheet is announced, and the answers scroll to what the
-    /// sheet explains. A parse card's first missed row goes just under the card,
-    /// or as near as the rows can scroll; a choice question's right option sits
+    /// sheet explains. A parse card's rows move only as far as it takes to bring its
+    /// first missed row out from under the sheet; a choice question's right option sits
     /// just over the sheet, the options before it above; any other answer starts
     /// just under the card.
-    ///
-    /// FUTURE FIX, missed row under the card: with too little below it, the first
-    /// missed row can't reach the card. The scroll stops at the rows' end, and a
-    /// right row above it can sit half cut under the card (يُضَرَّبُ's Tense). Room
-    /// under the rows, as much as that row needs, would put it just under the card.
     ///
     /// Used by: the body, as a question is checked.
     private func showTheAnswer(scrolling proxy: ScrollViewProxy) {
@@ -371,12 +368,12 @@ struct QuizScreen: View {
         }
         let missedAxis = model.firstMissedAxis
         let rightOption = model.firstRightOption
-        // On the next turn, once the card has left the scroll and the right rows have
-        // collapsed, so the scroll lands on where the row now is.
+        // On the next turn, once the card has left the scroll and the sheet has its room, so
+        // the scroll lands on where the answer now is.
         Task { @MainActor in
             withAnimation(reduceMotion ? nil : .easeOut(duration: 0.26)) {
-                if let missedAxis {
-                    proxy.scrollTo(missedAxis, anchor: .top)
+                if model.staysPutOnCheck {
+                    if let missedAxis { proxy.scrollTo(missedAxis) }
                 } else if let rightOption {
                     proxy.scrollTo(rightOption, anchor: .bottom)
                 } else {
@@ -393,6 +390,7 @@ struct QuizScreen: View {
     private func startTheQuestion(scrolling proxy: ScrollViewProxy) {
         proxy.scrollTo(Self.topAnchor, anchor: .top)
         isSheetTall = false
+        seenMistakes = QuizSeenMistakes()
         popUp = nil
         // The keyboard waits while a callout explains the screen.
         if case .typed = model.answerArea, guide?.shownStep(at: .asked) == nil {

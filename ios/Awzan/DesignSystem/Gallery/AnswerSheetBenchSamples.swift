@@ -27,8 +27,7 @@ import SwiftUI
                     rule: "The prefix يـ with ـَانِ is هُمَا. Once the nūn drops it's just ـَا.",
                     arabicExample: ["يَنْصُرَانِ", "لَنْ يَنْصُرَا"])),
             ],
-            continueButton: AnswerSheetButton("Continue") {},
-            quitButton: AnswerSheetButton("Quit") {},
+            foot: AnswerSheetFoot(side: AnswerSheetButton("Quit") {}, main: AnswerSheetButton("Continue") {}),
             height: height,
             room: room)
     }
@@ -58,8 +57,7 @@ import SwiftUI
                         + "with no ending, so both are right.",
                     arabicExample: ["تَنْصُرُ"])),
             ],
-            continueButton: AnswerSheetButton("Continue") {},
-            quitButton: AnswerSheetButton("Quit") {},
+            foot: AnswerSheetFoot(side: AnswerSheetButton("Quit") {}, main: AnswerSheetButton("Continue") {}),
             height: tall,
             room: room)
     }
@@ -86,8 +84,7 @@ import SwiftUI
                         + "The ending ـونَ, or ـوا once the nūn drops, is هُمْ.",
                     arabicExample: ["يَكْتُبُ", "يَكْتُبُونَ"])),
             ],
-            continueButton: AnswerSheetButton("Continue") {},
-            quitButton: AnswerSheetButton("Quit") {},
+            foot: AnswerSheetFoot(side: AnswerSheetButton("Quit") {}, main: AnswerSheetButton("Continue") {}),
             height: tall,
             room: room)
     }
@@ -109,8 +106,7 @@ import SwiftUI
                 grid: [AnswerSheetFact(label: nil, arabic: "اسْم فَاعِل", english: "doer noun")],
                 notes: []),
             tips: [],
-            continueButton: AnswerSheetButton("Continue") {},
-            quitButton: AnswerSheetButton("Quit") {},
+            foot: AnswerSheetFoot(side: AnswerSheetButton("Quit") {}, main: AnswerSheetButton("Continue") {}),
             height: height,
             room: room)
     }
@@ -136,10 +132,60 @@ import SwiftUI
                     rule: "With no ending added, marfūʿ is just a ḍamma on the last letter.",
                     arabicExample: ["يَنْصُرُ"])),
             ],
-            continueButton: AnswerSheetButton("Continue") {},
-            quitButton: AnswerSheetButton("Quit") {},
+            foot: AnswerSheetFoot(side: AnswerSheetButton("Quit") {}, main: AnswerSheetButton("Continue") {}),
             height: tall,
             room: room)
+    }
+
+    /// تَنْصُرُ read as Form III, majhūl, with she alone picked: three mistakes, so a line for
+    /// each under the whole word.
+    static func mistakes(_ height: AnswerSheetHeight) -> AnswerSheet {
+        AnswerSheet(
+            verdict: .cross, verdictWord: "Not quite",
+            verdictNote: "3 mistakes",
+            incorrectRows: nil,
+            fullTable: AnswerSheetButton("Full table") {},
+            diff: nil,
+            facts: AnswerSheetFacts(
+                word: "تَنْصُرُ",
+                pronounParts: [],
+                source: AnswerSheetWordSource(rootName: "Root", rootLetters: ["ن", "ص", "ر"], verbName: "Verb",
+                                              verb: "نَصَرَ يَنْصُرُ", verbNote: "Form I · bāb نَصَرَ يَنْصُرُ"),
+                grid: presentMarufMarfu,
+                notes: []),
+            tips: [],
+            mistakes: AnswerSheetMistakes(mistakesTab: "Mistakes (3)", detailsTab: "Details", content: threeMistakes),
+            foot: AnswerSheetFoot(side: AnswerSheetButton("Quit") {}, main: AnswerSheetButton("Continue") {}),
+            closedFoot: AnswerSheetFoot(side: AnswerSheetButton("Continue") {}, main: AnswerSheetButton("See 3 mistakes") {}),
+            height: height,
+            room: room)
+    }
+
+    /// The Mistakes tab of `mistakes(_:)`.
+    ///
+    /// Used by: mistakes(_:); AnswerSheetMistakesPane's previews.
+    static let threeMistakes = AnswerSheetMistakes.Content.several(
+        wholeWords: AnswerSheetWholeWords(
+            pickedHead: "Your answer makes", rightHead: "The word is",
+            words: WhyCardWords(
+                picked: .made(WhyCardWord(particle: nil, word: "تُنَاصَرُ", differingLetters: [0, 1, 2])),
+                right: WhyCardWord(particle: nil, word: "تَنْصُرُ", differingLetters: [0, 1, 2]))),
+        lines: [
+            AnswerSheetMistakeLine(name: "Form", found: nil, words: [
+                word(.wrong, "تُنَاصِرُ", [0, 1, 2], "III"), word(.right, "تَنْصُرُ", [0, 1, 2], "I"),
+            ], open: AnswerSheetButton("Explain") {}),
+            AnswerSheetMistakeLine(name: "Voice", found: nil, words: [
+                word(.wrong, "تُنْصَرُ", [0, 2], "majhūl"), word(.right, "تَنْصُرُ", [0, 2], "maʿrūf"),
+            ], open: AnswerSheetButton("Explain") {}),
+            AnswerSheetMistakeLine(name: "Pronoun", found: "1 of 2 found", words: [
+                word(.right, "هِيَ", [], "she"), word(.missed, "أَنْتَ", [], "you (m)"),
+            ], open: AnswerSheetButton("Explain") {}),
+        ])
+
+    private static func word(_ verdict: AnswerSheetMistakeWord.Verdict, _ arabic: String, _ letters: Set<Int>,
+                             _ name: String) -> AnswerSheetMistakeWord {
+        AnswerSheetMistakeWord(verdict: verdict, word: WhyCardWord(particle: nil, word: arabic, differingLetters: letters),
+                               name: name)
     }
 
     /// A present, maʿrūf, marfūʿ word's grid.
