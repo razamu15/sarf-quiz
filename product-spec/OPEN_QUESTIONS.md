@@ -280,7 +280,7 @@ Each is **built** with the default shown. The decisions behind them are D-141 to
 **Q-40 · Looks that differ from the approved page.** Midād decides sizes, colours and controls, so these are built its way.
 (a) **Add** is outlined; the page has it gold. **Assumes:** outlined, as gold is kept for a screen's one main button.
 (b) *Ticks* are the app's square box; the page has them round. **Assumes:** square.
-(c) *The one table on a beginner's Which charts card* is a card with its term and boxed words; the page has a one-line pill. **Assumes:** the card. It is taller, so its closed line sits close to the floating row.
+(c) *The one table on a beginner's Which charts card* is a one-line pill with its first three words, as on the page. A taller card with its term and boxed words was built first and dropped, because its closed line sat under the floating row. **Assumes:** the pill.
 (d) *The sheet* has a **Done** button, a sans title and a down chevron that folds the rest again; the page has only a grab bar, a serif title and a row with *›*. **Assumes:** as built, to match Practice's pop-up and cards.
 (e) *Links under the lists* are underlined; the page has gold text. **Assumes:** underlined.
 

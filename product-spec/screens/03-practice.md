@@ -181,7 +181,7 @@ The intermediate pictures were taken before the first-open rule below, so fewer 
 | **Which charts** | the Tense, Iʿrāb and Voice chips covered | *Not covered yet · 6 tables* · *the command, the passive, derived nouns* |
 
 - **A row with one covered value is not drawn.** There is nothing to choose. The quiz still uses that value, and the closed card does not name it.
-- **One table covered:** *Which charts* shows that table as a card, with its name and first three words, in place of the three rows.
+- **One table covered:** *Which charts* shows that table as one pill, its name and first three words, in place of the three rows.
 - **A card with nothing to choose does not open.** It has no chevron: its title, what it holds, and the closed line.
 - **The closed line names things** when three names or fewer say it, and counts them otherwise. Both passives missing read *the passive*. The kinds of verb are the five on this screen, never *Weak*.
 - **The line under a closed card's title** names only the rows it has: *Tick one or more verb types.*, *Tick one or more forms.*, *Choose which tenses and iʿrāb to include.*
