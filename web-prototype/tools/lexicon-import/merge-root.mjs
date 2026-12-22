@@ -26,7 +26,7 @@ export const SOURCE_IDS = ['hans-wehr', 'hans-wehr-rule', 'llm', 'hand'];
 export const STATUS_IDS = ['unverified', 'verified', 'discrepancy', 'missing'];
 
 /** Facts on our forms that the merge carries over untouched and keeps no rows for. */
-const CARRIED_FORM_KEYS = ['faaDrops', 'manualTables', 'reverso'];
+const CARRIED_FORM_KEYS = ['faaDrops', 'common', 'manualTables', 'reverso'];
 const OUR_FORM_KEYS = ['bab', 'meanings', 'masdar', 'trans', 'en', ...CARRIED_FORM_KEYS];
 const OUR_ROOT_KEYS = ['root', 'type', 'note', 'forms'];
 
@@ -51,8 +51,11 @@ export function mergeRoot({ site, ours, fills, previous }) {
   const previousRows = new Map(previous.rows.map((row) => [`${row.form}|${row.fact}`, row]));
   const verifiedRows = new Map([...previousRows].filter(([, row]) => row.status === 'verified'));
 
-  const formIds = FORM_IDS.filter((id) => id in (site ?? ours).forms);
-  checkFillsApply(rootKey, site, formIds, fills);
+  // A form a person added to the imported file because the site's entry could not be read (لعب I). Its
+  // `form` row says `hand`, and the merge keeps the form and its rows as they were written.
+  const addedByHand = (formId) => site !== null && previousRows.get(`${formId}|form`)?.source === 'hand';
+  const formIds = FORM_IDS.filter((id) => id in (site ?? ours).forms || addedByHand(id));
+  checkFillsApply(rootKey, site, fills);
   for (const row of verifiedRows.values()) {
     if (!formIds.includes(row.form)) {
       throw new Error(`merge-root: ${rootKey} ${row.form} ${row.fact} is verified, but this merge has no form ${row.form}. `
@@ -64,6 +67,12 @@ export function mergeRoot({ site, ours, fills, previous }) {
   const mergedForms = {};
   for (const formId of formIds) {
     const previousForm = previous.root?.forms[formId] ?? null;
+    if (addedByHand(formId)) {
+      if (previousForm === null) throw new Error(`merge-root: ${rootKey} ${formId} has a hand-made form row, but the previous lexicon has no such form`);
+      rows.push(...previous.rows.filter((row) => row.form === formId));
+      mergedForms[formId] = structuredClone(previousForm);
+      continue;
+    }
     // A verified fact keeps its row and the value the previous run wrote; everything else is decided afresh.
     const settle = (fact, decision) => {
       const verified = verifiedRows.get(`${formId}|${fact}`);
@@ -86,6 +95,8 @@ export function mergeRoot({ site, ours, fills, previous }) {
       formId, settle, handOf, where: `${rootKey} ${formId}`, siteForm: site?.forms[formId], ours, fill: fills?.[formId] ?? null,
     });
     for (const fact of FACT_IDS) if (settled[fact]) rows.push(settled[fact].row);
+    // The mark comes from the imported file or from our hand-written root; to unmark a verb, take it out of both.
+    put(form, 'common', previousForm?.common ?? ours?.forms[formId]?.common);
     mergedForms[formId] = form;
   }
 
@@ -192,10 +203,10 @@ function firstSupplied(where, candidates, notes = []) {
 }
 
 /** Fills only apply to forms the site has; a fill with nowhere to go stops the run. */
-function checkFillsApply(rootKey, site, formIds, fills) {
+function checkFillsApply(rootKey, site, fills) {
   if (fills === null) return;
   if (site === null) throw new Error(`merge-root: ${rootKey} has fills but is not in Hans Wehr; a root only we have takes none`);
-  const strays = Object.keys(fills).filter((formId) => !formIds.includes(formId));
+  const strays = Object.keys(fills).filter((formId) => !(formId in site.forms));
   if (strays.length > 0) throw new Error(`merge-root: ${rootKey} has fills for forms the site doesn't have: ${strays.join(', ')}`);
 }
 

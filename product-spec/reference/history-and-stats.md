@@ -19,8 +19,8 @@ Two shapes. **A session** and **an answer**.
 ```
 Session                                   Answer  (one per question answered)
 ├ startedAt / endedAt                     ├ question   ← EMBEDDED WHOLE (identity, prompt, options offered,
-├ mode  preset id | custom | endless      │              correct keys, feedback)
-│       | (replay mode)                   ├ given      value keys picked, or [the typed string]
+├ mode  preset id | coveredMix | custom   │              correct keys, feedback)
+│       | endless | (replay mode)         ├ given      value keys picked, or [the typed string]
 ├ plan  ← the QuizPlan, VERBATIM          ├ expected   value keys required, or [the engine's own word]
 └ answers[]                               ├ correct    boolean
                                           ├ divergeAt  cluster index (typed) — null otherwise

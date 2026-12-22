@@ -33,10 +33,11 @@ struct MoreModel {
     /// Used by: MoreDebugSection; set by AppModel.more.
     var historySeeding: DebugHistorySeeding?
 
-    /// What the debug section's Show the guides again row forgets. Nil where the app has none, as in previews.
+    /// Forgets the guides and the coverage, for the debug section's Show the guides again row. Nil where
+    /// the app has none, as in previews.
     ///
     /// Used by: MoreDebugSection; set by AppModel.more.
-    var guidesSeen: GuidesSeen?
+    var forgetGuidesAndCoverage: (() -> Void)?
     #endif
 
     init(settings: Settings, bundle: Bundle) {

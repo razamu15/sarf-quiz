@@ -158,7 +158,7 @@ struct QuizGuideTests {
                                     guidesSeenStore: GuidesSeenStoreInMemory())
         var draft = app.practice.draft
         draft.quizType = .identify
-        let pool = WordPool(plan: draft.plan(playableTypes: app.playableTypes), lexicon: app.lexicon,
+        let pool = WordPool(plan: draft.plan(playableTypes: app.playableTypes, covered: nil), lexicon: app.lexicon,
                             conjugation: app.conjugation)
         #expect(app.openQuiz(drawingFrom: pool, as: .custom) == .opened)
         let quiz = QuizModel(run: try #require(app.quizCover?.run), doerRowName: .pronoun)

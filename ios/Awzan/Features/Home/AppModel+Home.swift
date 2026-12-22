@@ -7,12 +7,14 @@ extension AppModel {
     // its Start puts up the app model's own quiz cover, so the app model has to
     // exist before the Home model is made.
     /// A new Home model that reads the app's saved history, finds each drill's
-    /// words in its lexicon and service, and starts a drill through `openQuiz`.
+    /// words in its lexicon and service, follows what the student has covered, and
+    /// starts a quiz through `openQuiz`.
     ///
     /// Used by: the Home screen; AppModelHomeTests.
     func makeHomeModel() -> HomeModel {
         HomeModel(historyReads: HomeHistoryReads(stats: stats), lexicon: lexicon, conjugation: conjugation,
                   playableTypes: { self.playableTypes },
+                  coverage: { self.coverage.coverage },
                   offersStats: { self.settings.showsStatsAndHistory },
                   openQuiz: { self.openQuiz(drawingFrom: $0, as: $1) },
                   quotes: HomeQuote.bundled)

@@ -77,18 +77,35 @@ final class AppModel {
     /// It stays once ended, with its ending.
     var practiceGuide: PracticeGuide?
 
+    /// What the student has covered, kept on this device. Its `coverage` is nil until they
+    /// have been asked.
+    let coverage: CoverageStore
+
+    /// The words that show what each table is, on every coverage screen.
+    let coverageExamples: CoverageExamples
+
+    /// The coverage questions over everything, or nil when they are not up. Up once the
+    /// welcome has been left and until a coverage is saved; openCoverageList() puts the
+    /// list up again.
+    var coverageVisit: CoverageVisit?
+
     /// Whether the guides may show in this launch. Only a debug launch switch holds
     /// them back.
     private(set) var guidesInThisLaunch = GuidesInThisLaunch.shownUntilSeen
 
     private init(settings: Settings, lexicon: LexiconService, conjugation: ConjugationService,
                  practiceFirstCount: PracticeFirstCount,
-                 historyContainer: ModelContainer, weakSpotsReset: WeakSpotsReset, guidesSeen: GuidesSeen) {
+                 historyContainer: ModelContainer, weakSpotsReset: WeakSpotsReset, guidesSeen: GuidesSeen,
+                 coverage: CoverageStore) {
         self.settings = settings
         self.guidesSeen = guidesSeen
         welcome = WelcomeVisit.atLaunch(seen: guidesSeen.welcomeExit)
+        coverageVisit = CoverageVisit.atLaunch(seen: guidesSeen.welcomeExit, coverage: coverage.coverage,
+                                               inThisLaunch: .shownUntilSeen)
         self.lexicon = lexicon
         self.conjugation = conjugation
+        self.coverage = coverage
+        coverageExamples = CoverageExamples.make(lexicon: lexicon, conjugation: conjugation)
         self.historyContainer = historyContainer
         let history = HistoryService(context: historyContainer.mainContext)
         self.history = history
@@ -119,6 +136,7 @@ final class AppModel {
             firstCount: practiceFirstCount,
             playableTypes: { Self.playableTypes(settings: settings, lexicon: lexicon, conjugation: conjugation) },
             doerQuestionChoice: { Self.doerQuestionChoice(settings: settings) },
+            coverage: { coverage.coverage },
             recount: counter.recount)
     }
 
@@ -128,6 +146,8 @@ final class AppModel {
     // `default.store` in Application Support: a stored name, pinned by a test.
     // The weak spots' reset date and the guides' seen facts are kept in the app's
     // UserDefaults, unless a test hands in a store of its own.
+    // CHOICE: the coverage is the other way round, in memory unless the app hands in the
+    // device's, so no test or preview reads what a student on this simulator covered.
     /// Loads the `lexicon` named, then the conjugation service for it, from what
     /// is bundled, and opens the store of saved history that `historyStore`
     /// describes: the one on this device, unless a test hands in another, in
@@ -142,7 +162,7 @@ final class AppModel {
     /// imported lexicon decodes in about 80 ms; the reference set and its corpus in
     /// about 155 ms. The imported lexicon's first Practice count, 270 ms, is why the
     /// app makes that one off the main actor.
-    /// Used by: AwzanApp (the imported lexicon, the first count off the main actor),
+    /// Used by: AwzanApp (the imported lexicon, the first count off the main actor, the device's coverage),
     /// and the tests (with their own `Settings`, and some with a store of their own).
     static func load(
         lexicon bundledLexicon: BundledLexicon = .engineReferenceSet,
@@ -150,7 +170,8 @@ final class AppModel {
         settings: Settings = Settings(),
         historyStore: ModelConfiguration = ModelConfiguration(cloudKitDatabase: .none),
         weakSpotsResetStore: any WeakSpotsResetStore = UserDefaults.standard,
-        guidesSeenStore: any GuidesSeenStore = UserDefaults.standard
+        guidesSeenStore: any GuidesSeenStore = UserDefaults.standard,
+        coverageStore: any CoverageStorage = CoverageStorageInMemory()
     ) throws -> AppModel {
         let lexicon = try LexiconService.load(bundledLexicon)
         let conjugation = try ConjugationService.load(for: bundledLexicon)
@@ -160,17 +181,19 @@ final class AppModel {
                                                   configurations: historyStore)
         return AppModel(settings: settings, lexicon: lexicon, conjugation: conjugation,
                         practiceFirstCount: practiceFirstCount, historyContainer: historyContainer, weakSpotsReset: WeakSpotsReset(store: weakSpotsResetStore),
-                        guidesSeen: GuidesSeen(store: guidesSeenStore))
+                        guidesSeen: GuidesSeen(store: guidesSeenStore),
+                        coverage: CoverageStore(storage: coverageStore))
     }
 
-    /// Keeps the welcome screen and the quiz callouts off for this launch, without
-    /// saving them as seen.
+    /// Keeps the welcome screen, the coverage questions and the quiz callouts off for this
+    /// launch, saving nothing.
     ///
     /// Used by: AppRoot, when a debug launch switch opens the app for a screenshot;
-    /// WelcomeVisitTests.
+    /// WelcomeVisitTests, CoverageVisitTests.
     func holdGuidesBack() {
         guidesInThisLaunch = .heldBack
         welcome = nil
+        coverageVisit = nil
     }
 
     /// Puts a tab back as it is when first opened, after a second tap on it at its

@@ -11,14 +11,17 @@ import SarfQuiz
 ///     Break down the word, ? on    1 middle  2 first card  3 verbs  4 charts  5 charts opened  6 ?  7 length and Start
 ///     Derived nouns, ? on          1 middle  2 first card  3 verbs  4 derived nouns  5 ?  6 length and Start
 ///     ? off                        as above, without the ? step
+///     Which charts is short        as above, without the opened step: it has nothing to tick
 ///
-/// Used by: PracticeGuide.starting(seen:inThisLaunch:draft:infoButtonShown:);
+/// Used by: PracticeGuide.starting(seen:inThisLaunch:draft:infoButtonShown:shortCards:);
 /// PracticeGuideWordingTests.
 enum PracticeGuideWording {
-    /// The tour's steps for the draft and the ? setting as they are when it starts.
+    /// The tour's steps for the draft and the ? setting as they are when it starts. A short
+    /// card, with nothing to choose on it, says what it holds and how to add to it.
     ///
-    /// Used by: PracticeGuide.starting(seen:inThisLaunch:draft:infoButtonShown:); PracticeGuideWordingTests.
-    static func steps(for draft: PlanDraft, infoButtonShown: Bool) -> [PracticeGuideStep] {
+    /// Used by: PracticeGuide.starting(seen:inThisLaunch:draft:infoButtonShown:shortCards:); PracticeGuideWordingTests.
+    static func steps(for draft: PlanDraft, infoButtonShown: Bool,
+                      shortCards: Set<PracticeCard> = []) -> [PracticeGuideStep] {
         var steps = [
             PracticeGuideStep(
                 place: .middle, title: "Build your own quiz",
@@ -28,10 +31,16 @@ enum PracticeGuideWording {
                 line: "Select between multiple choice, writing out a word and others."),
             PracticeGuideStep(
                 place: .pointsAt(.card(.verbs)), title: "Which verbs",
-                line: "Then narrow down which type of verbs the quiz should include."),
+                line: shortCards.contains(.verbs)
+                    ? "These are the verbs you've covered. When you've been taught more, add them here."
+                    : "Then narrow down which type of verbs the quiz should include."),
         ]
         // Derived nouns sit in no chart, so their card is one step, with nothing to tick for a wider mix.
-        if draft.chartAxesApply {
+        if draft.chartAxesApply, shortCards.contains(.charts) {
+            steps.append(PracticeGuideStep(
+                place: .pointsAt(.card(.charts)), title: "Which charts",
+                line: "This is the table you've covered. When you've been taught the next one, add it here."))
+        } else if draft.chartAxesApply {
             steps.append(PracticeGuideStep(
                 place: .pointsAt(.card(.charts)), title: "Which charts",
                 line: "Now select which parts of a verb you want to test yourself on."))

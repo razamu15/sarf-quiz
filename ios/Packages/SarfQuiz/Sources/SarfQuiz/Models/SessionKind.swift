@@ -1,11 +1,12 @@
 // What started a session; it is saved with the session as one string.
 
-// CHOICE: six kinds. `endless` is Practice started with an endless length; a
+// CHOICE: seven kinds. `endless` is Practice started with an endless length; a
 // replay of an endless session is a `replay`, and its plan still says endless.
 /// What started a session. The quiz run is given it, and the saved session keeps
 /// it.
 ///
 ///     preset(.salim)     a Home drill, here Sound verbs
+///     coveredMix         Home's quick practice: a mix of what the student has covered
 ///     custom             Practice, a set number of questions
 ///     endless            Practice, until the student stops
 ///     replay             Same setup again: a saved session's plan, a fresh draw
@@ -21,6 +22,7 @@
 /// Results' setup label, the session list.
 public enum SessionKind: Hashable, Sendable {
     case preset(DrillPreset)
+    case coveredMix
     case custom
     case endless
     case replay
@@ -31,8 +33,8 @@ public enum SessionKind: Hashable, Sendable {
 // CHOICE: saved as one string, a drill's id or the kind's own name, so one
 // comparison finds every session a Home drill started. No drill's id may be a
 // kind's name: `==` compares these strings, so two kinds saved alike would be equal.
-/// The saved form: "salim", "mutall" or "mazeed" for a drill, else "custom",
-/// "endless", "replay", "drillTheMisses" or "drillTheWeakSpot".
+/// The saved form: "salim", "mutall" or "mazeed" for a drill, else "coveredMix",
+/// "custom", "endless", "replay", "drillTheMisses" or "drillTheWeakSpot".
 ///
 ///     SessionKind.preset(.salim).rawValue     "salim"
 ///     SessionKind(rawValue: "replay")         .replay
@@ -46,6 +48,7 @@ extension SessionKind: RawRepresentable {
             return
         }
         switch rawValue {
+        case "coveredMix":       self = .coveredMix
         case "custom":           self = .custom
         case "endless":          self = .endless
         case "replay":           self = .replay
@@ -58,6 +61,7 @@ extension SessionKind: RawRepresentable {
     public var rawValue: String {
         switch self {
         case .preset(let drill): return drill.rawValue
+        case .coveredMix:        return "coveredMix"
         case .custom:            return "custom"
         case .endless:           return "endless"
         case .replay:            return "replay"

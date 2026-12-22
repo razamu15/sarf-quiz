@@ -9,6 +9,7 @@ extension SessionKind {
     /// What started a session, in words.
     ///
     ///     preset(.salim)     Sound verbs
+    ///     coveredMix         What you’ve covered
     ///     custom             Custom setup
     ///     replay             Same setup again
     ///     drillTheMisses     Your misses again
@@ -19,6 +20,7 @@ extension SessionKind {
     var setupName: String {
         switch self {
         case .preset(let drill): return drill.term.english
+        case .coveredMix:        return "What you’ve covered"
         case .custom:            return "Custom setup"
         case .endless:           return "Endless"
         case .replay:            return "Same setup again"

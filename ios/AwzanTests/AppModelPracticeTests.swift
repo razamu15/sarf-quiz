@@ -25,7 +25,7 @@ final class AppModelPracticeTests {
     @Test func thePracticeTabOpensOnTheFirstOpenDraft() throws {
         let app = try AppModel.load(settings: settings)
         #expect(app.practice.draft == .firstOpen(length: .fixed(15)))
-        #expect(app.practice.counted?.plan == app.practice.draft.plan(playableTypes: app.playableTypes))
+        #expect(app.practice.counted?.plan == app.practice.draft.plan(playableTypes: app.playableTypes, covered: nil))
         #expect(app.practice.counted?.questionCount == .words(1400))
     }
 

@@ -110,6 +110,7 @@ ios/Packages/SarfCore/Sources/SarfCore/
 
 ios/Packages/SarfQuiz/Sources/SarfQuiz/
   Models/                   WordSpec · QuizPlan · Question (Prompt, Response) · Answer · QuestionRule
+  Coverage/                 what the student has covered (tables, verbs, forms) and the choices it offers
   Pool/ · Rules/ · Builders/
   Grading.swift · QuizRun.swift · Drills.swift · Glossary.swift
 
@@ -146,11 +147,13 @@ ios/Awzan/                    ← app target: UI and platform services only
   DesignSystem/               built (Track D): tokens, type scale, stateless components
   Features/                   one folder per screen: XScreen · XModel · Sections/
     Home · Practice · Quiz · Tables · Results · More
+    Welcome · StartingPoint · Coverage                 (the level question and list; the sheet that adds a topic)
     Stats · Explain · Paywall                          (flagged)
   Services/                   platform-facing only; none of these are in a package
     HistoryService    SwiftData writes and queries
     StatsService      aggregation over history
     Settings          the feature-gate table
+    Coverage          CoverageStore: what the student has covered, as JSON beside the settings; nil = never asked
     StoreService · ExplainService                      (flagged)
   Models/                     PersistedSession · PersistedAnswer · PlanDraft · TablesSelection
   Resources/                  assets · quotes.json

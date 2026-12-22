@@ -8,7 +8,7 @@ import SwiftUI
 ///
 ///     Hint("The amr has neither voice nor iʿrāb.")
 ///
-/// Used by: Tables' pickers, for the command's missing voice and mood; AxisGroup, for a row's hint; DrillCard, for why Start is off;
+/// Used by: Tables' pickers, for the command's missing voice and mood; AxisGroup, for a row's hint; DrillCard and TopicsStartCard, for why Start is off;
 /// Results' buttons, when Same setup again drew nothing; and the gallery's
 /// SharedPiecesBench.
 public struct Hint: View {

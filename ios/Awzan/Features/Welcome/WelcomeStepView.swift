@@ -7,11 +7,11 @@ import SwiftUI
 /// one as the Explain card sets them. With no word, the first step shows its heading
 /// alone and the columns their labels alone.
 ///
-///     ① Read an Arabic verb     يَكْتُبُونَ
-///     ② Break it down           Pick its tense, iʿrāb and pronoun.
-///                               (present) (marfūʿ) (they (m, 3+))
+///     ① Read an Arabic verb     كَتَبُوا
+///     ② Break it down           Pick its tense, gender, person and number.
+///                               (past) (masculine) (3rd) (plural)
 ///     ③ Learn from every mistake   Compare side by side to see what’s wrong.
-///                               [You picked manṣūb يَكْتُبُوا] [It is marfūʿ يَكْتُبُونَ]
+///                               [You picked feminine كَتَبْنَ] [It is masculine كَتَبُوا]
 ///
 /// Used by: the welcome screen, each in its place, rising in during its intro.
 struct WelcomeStepView: View {

@@ -13,7 +13,8 @@ import Testing
 ///     let model = rig.model(reads: try rig.reads())                       // no drill has a type
 ///     let model = rig.model(reads: …, playableTypes: rig.shippedTypes)    // as the app ships
 ///
-/// Used by: HomeModelTests, HomeModelDrillTests.
+/// Used by: HomeModelTests, HomeModelDrillTests, HomeModelCoverageTests, HomeQuickPracticeCardTests,
+/// HomeCoveredWordingTests.
 @MainActor
 struct HomeRig {
     let history: HandBuiltHistory
@@ -48,6 +49,7 @@ struct HomeRig {
     /// - Parameters:
     ///   - playableTypes: read each time it is asked. With none, as by default,
     ///     every drill's words are found at once and there are none.
+    ///   - coverage: what the student has covered; by default they were never asked.
     ///   - offersStats: whether the Stats page can be reached; by default it can.
     ///   - openQuiz: by default, a quiz opened fails the test.
     ///
@@ -55,6 +57,7 @@ struct HomeRig {
     func model(
         reads: HomeHistoryReads,
         playableTypes: @escaping @MainActor () -> [VerbType] = { [] },
+        coverage: @escaping @MainActor () -> Coverage? = { nil },
         offersStats: @escaping @MainActor () -> Bool = { true },
         openQuiz: @escaping @MainActor (WordPool, SessionKind) -> QuizOpening = { _, sessionKind in
             Issue.record("a quiz was opened as \(sessionKind)")
@@ -62,7 +65,7 @@ struct HomeRig {
         }
     ) -> HomeModel {
         HomeModel(historyReads: reads, lexicon: lexicon, conjugation: conjugation,
-                  playableTypes: playableTypes, offersStats: offersStats, openQuiz: openQuiz,
+                  playableTypes: playableTypes, coverage: coverage, offersStats: offersStats, openQuiz: openQuiz,
                   quotes: Array(HomeQuote.bundled.prefix(2)))
     }
 }

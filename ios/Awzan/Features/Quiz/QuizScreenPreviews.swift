@@ -13,7 +13,7 @@ import SwiftUI
     let conjugation = try! ConjugationService.load()
     var draft = PlanDraft.firstOpen(length: .fixed(5))
     draft.quizType = quizType
-    let pool = WordPool(plan: draft.plan(playableTypes: [.salim]), lexicon: lexicon, conjugation: conjugation)
+    let pool = WordPool(plan: draft.plan(playableTypes: [.salim], covered: nil), lexicon: lexicon, conjugation: conjugation)
     let run = QuizRun.start(drawingFrom: pool, as: .custom, doerQuestionStyle: .pronoun,
                             recorder: NoHistoryRecorder(),
                             random: SystemRandomNumberGenerator(), now: Date.init)!

@@ -43,8 +43,8 @@ enum MoreDebugCopy {
     static let seedHistoryIdle = "Adds about 40 sessions over the last 5 weeks. Each tap adds another batch."
 
     static let showGuidesAgainRow = "Show the guides again"
-    static let showGuidesAgainSubtitle = "Forgets that the welcome and each quiz's callouts were seen. "
-        + "The welcome shows at the next launch, the callouts at the next quiz."
+    static let showGuidesAgainSubtitle = "Forgets the welcome, each quiz's callouts and what you’ve covered. "
+        + "The welcome and the level question show at the next launch, the callouts at the next quiz."
 }
 
 extension SeedHistoryState {

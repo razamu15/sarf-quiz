@@ -7,7 +7,8 @@ import SwiftUI
 /// The wordmark, one sentence, the Quick practice card, the rows that lead to
 /// Practice, Tables and Stats, and a quotation. The sections do the drawing and
 /// the model does the reading; this only puts them in order, and refreshes the
-/// model each time Home appears and when a quiz cover over it closes.
+/// model each time Home appears and when a quiz cover over it closes. The sheet of what is
+/// not covered yet opens over it.
 ///
 /// It is a navigation stack so the weak spots row can open the Stats | History
 /// page, while the setting offers it; the stack's own bar is hidden here, where the
@@ -18,6 +19,8 @@ import SwiftUI
 struct HomeScreen: View {
     let app: AppModel
     @State private var model: HomeModel
+    /// The topic the sheet of what is not covered yet is open on; nil when it is down.
+    @State private var notCoveredYetTopic: NotCoveredYetTopic?
 
     init(app: AppModel) {
         self.app = app
@@ -47,11 +50,7 @@ struct HomeScreen: View {
                             .foregroundStyle(Midad.ink)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    if let drill = model.quickPracticeDrill {
-                        HomeQuickPracticeSection(drill: Binding(get: { drill },
-                                                                set: { model.quickPracticeDrill = $0 }),
-                                                 cannotStart: model.cannotStart[drill]) { start(drill) }
-                    }
+                    quickPractice
                     HomeDestinationsSection(destinations: model.destinations, go: app.go(to:))
                     if let quote = model.quote {
                         HomeQuoteSection(quote: quote)
@@ -70,11 +69,43 @@ struct HomeScreen: View {
             .onChange(of: app.quizCover == nil) { _, isClosed in
                 if isClosed { model.refresh() }
             }
+            // The list or the sheet has changed what is covered, over Home.
+            .onChange(of: app.coverage.coverage) { model.findWords() }
+            .sheet(item: $notCoveredYetTopic) { topic in
+                NotCoveredYetSheet(topic: topic, coverage: app.coverage, examples: app.coverageExamples,
+                                   playableTypes: app.playableTypes,
+                                   seeWholeList: app.openCoverageList,
+                                   close: { notCoveredYetTopic = nil })
+            }
         }
     }
 
-    private func start(_ drill: DrillPreset) {
-        Task { await model.start(drill) }
+    @ViewBuilder private var quickPractice: some View {
+        switch model.quickPracticeCard {
+        case .threeDrills:                              threeDrills(openCoverageList: nil)
+        case .threeDrillsCoveringEverything:            threeDrills(openCoverageList: app.openCoverageList)
+        case .oneTable(let table, let coverage):        covered([table], of: coverage)
+        case .severalTables(let tables, let coverage):  covered(tables, of: coverage)
+        case .noTableToAsk(let coverage):               covered([], of: coverage)
+        }
+    }
+
+    @ViewBuilder private func threeDrills(openCoverageList: (() -> Void)?) -> some View {
+        if let drill = model.quickPracticeDrill {
+            HomeQuickPracticeSection(drill: Binding(get: { drill }, set: { model.quickPracticeDrill = $0 }),
+                                     cannotStart: model.cannotStart[.drill(drill)],
+                                     openCoverageList: openCoverageList) { start(.drill(drill)) }
+        }
+    }
+
+    private func covered(_ askedTables: [CoveredTable], of coverage: Coverage) -> some View {
+        HomeCoveredPracticeSection(askedTables: askedTables, coverage: coverage, examples: app.coverageExamples,
+                                   playableTypes: app.playableTypes, cannotStart: model.cannotStart[.coveredMix],
+                                   start: { start(.coveredMix) }, add: { notCoveredYetTopic = $0 })
+    }
+
+    private func start(_ quiz: HomeQuickQuiz) {
+        Task { await model.start(quiz) }
     }
 }
 

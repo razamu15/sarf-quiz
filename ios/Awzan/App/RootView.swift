@@ -3,8 +3,9 @@
 import SwiftUI
 
 /// The tab bar and what each tab shows, swiped between or picked from the bar,
-/// the welcome screen over them while it is up, the Practice tour over them on the
-/// first visit to Practice, and the quiz cover over them when one is up. Also applies the appearance setting, so every screen below follows it.
+/// the welcome screen or the coverage questions over them while either is up, the
+/// Practice tour over them on the first visit to Practice, and the quiz cover over them
+/// when one is up. Also applies the appearance setting, so every screen below follows it.
 ///
 /// Used by: AppRoot.
 struct RootView: View {
@@ -27,8 +28,8 @@ struct RootView: View {
         }
         // The pager places the tab bar itself, and gives each screen the safe area above it.
         .ignoresSafeArea()
-        // Under the welcome screen, the tabs are out of VoiceOver's reach.
-        .accessibilityHidden(model.welcome != nil)
+        // Under a screen that covers them, the tabs are out of VoiceOver's reach.
+        .accessibilityHidden(tabsAreCovered)
         // Over the Practice page only; on another tab the tour waits for Practice to come back.
         .overlay {
             if let guide = model.practiceGuide, model.selectedTab == .practice {
@@ -36,10 +37,14 @@ struct RootView: View {
             }
         }
         .overlay {
-            if model.welcome != nil { WelcomeScreen(app: model) }
+            if model.welcome != nil {
+                WelcomeScreen(app: model)
+            } else if let visit = model.coverageVisit {
+                StartingPointScreen(app: model, visit: visit)
+            }
         }
         // The tour waits for Practice on screen with nothing over it.
-        .onChange(of: model.selectedTab == .practice && model.welcome == nil, initial: true) { _, isPracticeInView in
+        .onChange(of: model.selectedTab == .practice && !tabsAreCovered, initial: true) { _, isPracticeInView in
             if isPracticeInView { model.startPracticeGuide() }
         }
         // The one quiz cover, over every tab and with no tab bar. The cover takes itself down.
@@ -53,6 +58,9 @@ struct RootView: View {
         .preferredColorScheme(model.settings[.appearance].colorScheme)
     }
 
+    /// Whether the welcome screen or the coverage questions are over the tabs.
+    private var tabsAreCovered: Bool { model.welcome != nil || model.coverageVisit != nil }
+
     /// Each tab's screen.
     @ViewBuilder
     private func screen(for tab: AppTab) -> some View {
@@ -64,7 +72,10 @@ struct RootView: View {
                            doerRowName: { model.settings[.doerRowName] },
                            openQuiz: model.openQuiz,
                            guide: { model.practiceGuide },
-                           guideFrames: practiceGuideFrames)
+                           guideFrames: practiceGuideFrames,
+                           coverageStore: model.coverage,
+                           coverageExamples: model.coverageExamples,
+                           openCoverageList: model.openCoverageList)
         case .tables: TablesScreen(model: model.tables)
         case .more: MoreScreen(app: model, model: model.more, history: model.moreHistory)
         }

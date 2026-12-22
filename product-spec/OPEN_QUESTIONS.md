@@ -71,6 +71,22 @@
 | Q-27 | Looks built from a guess, to confirm | several |
 | Q-28 | An unlisted Form I is not built | Quiz |
 | Q-29 | Two right answers and one wrong pick: what heads the right column? | Quiz |
+| Q-30 | A student who was never asked what they have covered | all |
+| Q-31 | The common verbs are Form I only | Starting point |
+| Q-32 | Where lafīf and hamzated verbs go on the list | Starting point |
+| Q-33 | One tense's passive brings the other's | Home, Practice |
+| Q-34 | What Practice opens with ticked | Practice |
+| Q-35 | Home's quick practice for a part-way student: four small calls | Home |
+| Q-36 | Back from the list to the level question | Starting point |
+| Q-37 | The order topics are offered in | Not covered yet |
+| Q-38 | Derived nouns have no row on the list | Starting point |
+| Q-39 | The list opened again from the app: five small calls | Starting point |
+| Q-40 | Looks that differ from the approved page | several |
+| Q-41 | Practice for a part-way student: four small calls | Practice |
+| Q-42 | The common verbs: words and meanings to check | content |
+| Q-43 | *Drill these now* ignores what is covered | Stats |
+| Q-44 | Wording to confirm | several |
+| Q-45 | Remove the welcome's old example? | code |
 
 ---
 
@@ -217,3 +233,86 @@ Each is **built** with the default shown.
 
 **Q-29 · Two right answers and one wrong pick: what heads the right column?** *Settled by D-126: Right answers.* *Found:* *It is* stands over two chips when a row has two right answers (manṣūb picked for تُحَلَّيْنَ, which is marfūʿ and mabnī).
 **Assumes:** it reads *Both are right* (*All three are right* for three), over the chips and the word, which stands bare when the answers would put different things in front of it. *Alternative:* the half-right card's list (D-109) in that column, which is narrow for it.
+
+---
+
+## Raised by the new student flow — 2026-12-21
+
+Each is **built** with the default shown. The decisions behind them are D-141 to D-152.
+
+**Q-30 · A student who was never asked.** *Found:* someone updating has nothing saved about what they have covered.
+**Assumes:** they are asked once, at launch, with the level question. Until they answer, every screen is as it was before this feature. "Never asked" is kept apart from "covers everything". *Alternative:* treat them as advanced and don't ask.
+
+**Q-31 · The common verbs are Form I only.** *Found:* the set is 22 sound verbs in Form I. A student on it who adds a kind of verb or a form has to be asked something wider.
+**Assumes:** adding either one leaves the set for **all sound verbs**. A beginner who adds *Doubled* gets all sound verbs and the doubled ones. *Alternative:* keep the common verbs and add only the new kind, which needs a plan that can hold both.
+
+**Q-32 · Where lafīf and hamzated verbs go on the list.** *Found:* neither can be played in v1, so neither shows.
+**Assumes:** once released, lafīf is part of **Weak**, and hamzated gets **its own row**. *Alternative:* a row for each.
+
+**Q-33 · One tense's passive brings the other's.** *Found:* a plan is tense × voice × iʿrāb (D-39). It can't say "the present, and the past passive only".
+**Assumes:** a student who covered one tense's passive can be asked the other's. It is a **named trade-off in the code**. On the first list it can't happen, since *The passive* is one row; it takes adding one passive from the sheet. *Alternative:* narrow the words table by table.
+
+**Q-34 · What Practice opens with ticked.**
+**Assumes:** **everything covered**, unless everything is covered. Then it opens on today's defaults (Sound, Forms I, II, X, māḍī and muḍāriʿ, marfūʿ, maʿrūf). So an advanced student who unticks one form on the list finds every other choice ticked in Practice. A table added later is ticked whole, even where its tense or voice had been unticked. *Alternative:* open on today's defaults less what is not covered. An intermediate would then find manṣūb, majzūm and Doubled there but not ticked.
+
+**Q-35 · Home's quick practice for a part-way student.**
+(a) *What Start gives.* **Assumes:** one mix of everything covered. *Alternative:* a switch between the newest topic and everything so far.
+(b) *Only derived nouns covered.* Quick practice is always *Break down the word*, which has no words then. **Assumes:** Start is off and says *Quick practice asks verb tables. Add one to start.* *Alternative:* it becomes a derived-noun quiz.
+(c) *The past and derived nouns covered.* The card says *The table you’ve covered.* over *2 of 7 tables covered*, because the mix asks only the past. **Assumes:** as is. *Alternative:* reword one of the two lines.
+(d) *All seven tables covered, but not every verb or form.* **Assumes:** the link reads *Add verbs*, though the sheet it opens has the forms too.
+
+**Q-36 · Back from the list to the level question.** *Found:* the approved page had no way back after *Continue*, so a wrong level could be put right only from More.
+**Assumes:** a **Back** button on the list, on a first launch too.
+
+**Q-37 · The order topics are offered in.** *Found:* nobody has checked the order against a syllabus.
+**Assumes:** tables: the past, the present, manṣūb and majzūm, the command, the past passive, the present passive, derived nouns. Verbs: sound, doubled, assimilated, hollow, defective, then Forms II to VIII and X. Every kind of verb comes before the first form, so a student taught Form II first opens the row to find it. The order only decides which card shows first.
+
+**Q-38 · Derived nouns have no row on the list.** *Found:* the approved list has four chart rows. So an advanced student can't untick derived nouns. With every chart unticked Start stays on, because derived nouns are still covered.
+**Assumes:** no row. They are added from the sheet. *Alternative:* a fifth row, *Derived nouns*.
+
+**Q-39 · The list opened again from the app.** The approved page drew only the first time.
+(a) *Done.* **Assumes:** it stays on the screen the list was opened from. *Alternative:* go to Home, as Start does.
+(b) *A row covered in part.* **Assumes:** unticked, with a small line saying which part (*marfūʿ only*); a tap covers the rest.
+(c) *A student on the common verbs.* **Assumes:** *Common verbs* shows as *Included* above Sound. Ticking a kind and unticking it goes back to them while Form I is the only form.
+(d) *I’ve covered more.* **Assumes:** the level saved is intermediate, since that is the list it opens.
+(e) *Customize.* **Assumes:** it opens the rows in place, and a chevron folds them again. *Alternative:* a page of its own.
+
+**Q-40 · Looks that differ from the approved page.** Midād decides sizes, colours and controls, so these are built its way.
+(a) **Add** is outlined; the page has it gold. **Assumes:** outlined, as gold is kept for a screen's one main button.
+(b) *Ticks* are the app's square box; the page has them round. **Assumes:** square.
+(c) *The one table on a beginner's Which charts card* is a one-line pill with its first three words, as on the page. A taller card with its term and boxed words was built first and dropped, because its closed line sat under the floating row. **Assumes:** the pill.
+(d) *The sheet* has a **Done** button, a sans title and a down chevron that folds the rest again; the page has only a grab bar, a serif title and a row with *›*. **Assumes:** as built, to match Practice's pop-up and cards.
+(e) *Links under the lists* are underlined; the page has gold text. **Assumes:** underlined.
+
+**Q-41 · Practice for a part-way student.**
+(a) *A card with nothing to choose* does not open. **Assumes:** that, as the page draws it.
+(b) *Only derived nouns covered.* **Assumes:** *Derived nouns* is the only kind of question offered, since the others have no words.
+(c) *With Derived nouns picked*, the third card keeps its closed line for tables. **Assumes:** yes, so a table can always be added from Practice.
+(d) *The line under Break down the word* still names form, tense, iʿrāb, voice and doer, some of which a beginner has not met. **Assumes:** unchanged.
+
+**Q-42 · The common verbs: words and meanings to check.**
+(a) *لَعِبَ was added by hand:* لَعِبَ يَلْعَبُ, maṣdar لَعِب, intransitive, *to play*. **Assumes:** right, and marked unverified until you check it.
+(b) *Some first meanings are odd for a beginner:* نَظَرَ *to perceive with the eyes*, حَكَمَ *to pass judgment*, دَرَسَ *to learn*, حَفِظَ *to preserve*. **Assumes:** unchanged. *Alternative:* plainer ones (*to look*, *to judge*, *to study*).
+(c) *قَتَلَ (to kill) is the first word on the sheet's All sound verbs card.* The words are the first three of the lexicon outside the common set. **Assumes:** kept. *Alternative:* choose the three by hand.
+(d) *The pill shows كَتَبَ نَصَرَ خَرَجَ*, the first three in the lexicon; the page has فَتَحَ third. **Assumes:** as built.
+(e) *The example words* for manṣūb and majzūm are يَكْتُبَ يَكْتُبْ يَكْتُبُوا, and for derived nouns كَاتِب مَكْتُوب كِتَابَة. **Assumes:** those.
+(f) *Form I's pattern on the list* is فَعَلَ, by كَتَبَ's vowels; Practice's chip says مُجَرَّد. **Assumes:** فَعَلَ, as the page has it.
+
+**Q-43 · *Drill these now* ignores what is covered.** *Found:* the Stats page's weak-spot drill takes every tense, voice and iʿrāb, so it can ask a table the student has not covered. It is a named future fix in the code.
+**Assumes:** left as it is for now.
+
+**Q-44 · Wording to confirm.** Sentences not on the approved page are drafts. Each screen file quotes its own.
+
+| Where | Drafts |
+|---|---|
+| The list | the three *Pick at least one …* lines · *Done* · *Back* · *Choose a different starting point* · *marfūʿ only* and its like · *None picked* |
+| Home | the lines naming the verbs and forms · the three lines when Start is off · *Add verbs* |
+| Practice | the closed line's words · the shorter helper lines · the two tour lines for a card with nothing to choose |
+| The sheet | *All sound verbs* · *Nothing left to add. …* · the counts in the row |
+| More | *What you’ve covered* · *The charts, verbs and forms you’re asked* |
+| Results and History | *What you’ve covered*, the name of Home's mix |
+
+*The levels' Arabic names* (مُبْتَدِئ · مُتَوَسِّط · مُتَقَدِّم) are in the glossary and shown nowhere. **Assumes:** the cards keep an example word in their place, as the page has it.
+
+**Q-45 · Remove the welcome's old example?** *Found:* the يَكْتُبُونَ example is still in the code for one iʿrāb tip that no screen shows and one test uses.
+**Assumes:** kept, with a named future fix. *Alternative:* remove the example, the tip function and the test together.

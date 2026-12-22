@@ -28,6 +28,9 @@ struct DesignSystemGallery: View {
         GalleryBench(id: "stats-components-states", title: "Stats components · other states") { StatsComponentsBench.statesPage },
     ] + QuizComponentsBench.benches + AnswerSheetBench.benches + AnswerDiffBench.benches + WhyCardBench.benches
         + FullTablePeekBench.benches + CompareComponentsBench.benches
+        + CoverageComponentsBench.benches
+        + TopicsStartCardBench.benches
+        + NotCoveredYetSheetBench.benches
 
     /// The sections drawn from the tokens, in the order the page shows them. Each
     /// name is also a page `AWZAN_GALLERY` can ask for.

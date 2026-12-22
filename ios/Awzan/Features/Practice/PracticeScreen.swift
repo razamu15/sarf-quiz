@@ -22,6 +22,10 @@ import UIKit
 ///     ─ ─ ─ ─ ─ fade, floating ─ ─ ─ ─ ─
 ///     (i) ( 5 | 15 | ∞ )  (        Start        )      ? while the setting is on
 ///
+/// A student who has not covered everything sees only choices they have covered, and a
+/// line at the foot of the verbs and charts cards that opens the sheet of what is left. A
+/// card with nothing to choose is short, and does not open.
+///
 /// Used by: RootView (the Practice tab).
 struct PracticeScreen: View {
     let model: PracticeModel
@@ -39,6 +43,12 @@ struct PracticeScreen: View {
     let guide: @MainActor () -> PracticeGuide?
     /// Where the tour's targets are; the screen reports its cards and the row's parts.
     let guideFrames: PracticeGuideFrames
+    /// Where a topic just covered is saved. What is drawn reads the model's coverage.
+    let coverageStore: CoverageStore
+    /// The words that show what each table is.
+    let coverageExamples: CoverageExamples
+    /// Opens the whole list of what is covered: the app model's.
+    let openCoverageList: () -> Void
 
     // CHOICE: the open card is the screen's own state, so every card starts closed
     // at launch and the open one stays open across a tab switch, as the draft does.
@@ -50,6 +60,8 @@ struct PracticeScreen: View {
     @State private var asksForArabicKeyboard = false
     /// Whether the pop-up listing what the setup asks is up.
     @State private var showsSetupAsks = false
+    /// Which list of what is not covered yet is up, or nil when none is.
+    @State private var notCoveredTopic: NotCoveredYetTopic?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -76,16 +88,29 @@ struct PracticeScreen: View {
         }
         // The tab bar starts where the page ends; the tour blurs it from there.
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { guideFrames.placePageBottom(at: $0) }
-        // A setting changed on another tab can change what the draft plays.
-        .onAppear { model.recountIfOutOfDate() }
+        // A setting or the coverage changed on another tab can change what the draft plays.
+        .onAppear { model.followCoverage() }
+        // Changed from here: the sheet's Add, or the whole list's Done.
+        .onChange(of: model.coverage()) { model.followCoverage() }
         .arabicKeyboardSheet(isPresented: $asksForArabicKeyboard)
         .sheet(isPresented: $showsSetupAsks) {
             // The ? is in the row, which waits for the first count, so there is one to show.
             if let counted = model.counted {
                 PracticeSetupAsksSheet(counted: counted, draft: model.draft, playableTypes: model.playableTypes(),
-                                       doerRowName: doerRowName()) { showsSetupAsks = false }
+                                       partial: partial, doerRowName: doerRowName()) { showsSetupAsks = false }
             }
         }
+        .sheet(item: $notCoveredTopic) { topic in
+            NotCoveredYetSheet(topic: topic, coverage: coverageStore, examples: coverageExamples,
+                               playableTypes: model.playableTypes(),
+                               seeWholeList: openCoverageList,
+                               close: { notCoveredTopic = nil })
+        }
+    }
+
+    /// What the student has covered, or nil when nothing is left out and every card is whole.
+    private var partial: PracticePartialCoverage? {
+        model.partialCoverage(examples: coverageExamples)
     }
 
     /// The title and the three cards, scrolling.
@@ -98,18 +123,19 @@ struct PracticeScreen: View {
                     .id(Self.pageTop)
                     .blurredBehindPopUp(guide()?.shownStep != nil, reduceMotion: reduceMotion)
                 card(.quizType, answer: PracticeCardAnswers.quizType(model.draft)) {
-                    PracticeQuizTypeSection(model: model)
+                    PracticeQuizTypeSection(model: model, partial: partial)
                 }
-                card(.verbs, answer: PracticeCardAnswers.verbs(model.draft, playableTypes: model.playableTypes())) {
+                card(.verbs, answer: PracticeCardAnswers.verbs(model.draft, playableTypes: model.playableTypes(),
+                                                               partial: partial)) {
                     ChipGroupStack {
-                        PracticeVerbTypeSection(model: model)
-                        PracticeFormSection(model: model)
+                        if partial?.drawsVerbTypes ?? true { PracticeVerbTypeSection(model: model, partial: partial) }
+                        if partial?.drawsForms ?? true { PracticeFormSection(model: model, partial: partial) }
                     }
                 }
                 // Derived nouns sit in no chart, so the third card holds their kinds instead.
-                card(.charts, answer: PracticeCardAnswers.thirdCard(model.draft)) {
+                card(.charts, answer: PracticeCardAnswers.thirdCard(model.draft, partial: partial)) {
                     if model.draft.chartAxesApply {
-                        PracticeChartScopeSection(model: model)
+                        PracticeChartScopeSection(model: model, partial: partial)
                     } else {
                         PracticeDerivedNounTypeSection(model: model)
                     }
@@ -143,22 +169,56 @@ struct PracticeScreen: View {
         }
     }
 
-    /// One of the three cards: its title, its line while every card is closed, its
-    /// answer, and its controls while it is the open one.
+    /// One of the three cards: short when the student has covered nothing to choose
+    /// between, and one that opens otherwise.
+    @ViewBuilder
     private func card(_ card: PracticeCard, answer: [PillLabel],
                       @ViewBuilder controls: () -> some View) -> some View {
-        DisclosureCard(
-            PracticeWording.title(of: card, for: model.draft),
-            line: PracticeCard.closedCardsShowTheirLine(whileOpen: openCard)
-                ? PracticeWording.line(of: card, for: model.draft) : nil,
-            answer: answer,
-            isExpanded: openCard == card,
-            disclosure: PracticeWording.cardDisclosure,
-            toggle: { openCard = PracticeCard.open(afterTapping: card, whileOpen: openCard) },
-            content: controls)
+        Group {
+            if isShort(card) {
+                PracticeShortCard(title: PracticeWording.title(of: card, for: model.draft),
+                                  notCoveredYet: notCoveredYetRow(of: card)) {
+                    FlowLayout {
+                        ForEach(answer.indices, id: \.self) { Pill(answer[$0]) }
+                    }
+                }
+            } else {
+                openingCard(card, answer: answer, controls: controls)
+            }
+        }
         .id(card)
         .practiceGuideFrame(.card(card), in: guideFrames)
         .blurredBehindPopUp(guide()?.shownStep.map { !$0.lights(.card(card)) } ?? false, reduceMotion: reduceMotion)
+    }
+
+    /// A card that opens: its title, its line while every card is closed, its answer, and
+    /// its controls while it is the open one.
+    private func openingCard(_ card: PracticeCard, answer: [PillLabel],
+                             @ViewBuilder controls: () -> some View) -> some View {
+        // A card that has turned short since it was opened no longer counts as open.
+        let openCard = openCard.flatMap { isShort($0) ? nil : $0 }
+        return DisclosureCard(
+            PracticeWording.title(of: card, for: model.draft),
+            line: PracticeCard.closedCardsShowTheirLine(whileOpen: openCard)
+                ? PracticeWording.line(of: card, for: model.draft, partial: partial) : nil,
+            answer: answer,
+            isExpanded: openCard == card,
+            disclosure: PracticeWording.cardDisclosure,
+            notCoveredYet: notCoveredYetRow(of: card),
+            toggle: { self.openCard = PracticeCard.open(afterTapping: card, whileOpen: openCard) },
+            content: controls)
+    }
+
+    private func isShort(_ card: PracticeCard) -> Bool {
+        partial?.isShort(card, for: model.draft) ?? false
+    }
+
+    /// The line at a card's foot naming what is not covered yet; nil when the card leaves
+    /// nothing out. It opens the sheet of the card's own list.
+    private func notCoveredYetRow(of card: PracticeCard) -> NotCoveredYetRow? {
+        guard let partial, let topic = card.notCoveredYetTopic,
+              let detail = PracticeNotCoveredWording.detail(of: card, partial: partial) else { return nil }
+        return NotCoveredYetRow(PracticeNotCoveredWording.title, detail: detail) { notCoveredTopic = topic }
     }
 
     /// Hands the model the languages of the keyboards the student has added, and
@@ -176,9 +236,17 @@ struct PracticeScreen: View {
 }
 
 #if DEBUG
+private extension CoverageExamples {
+    /// The examples from the real verbs.
+    static var preview: CoverageExamples {
+        make(lexicon: try! LexiconService.load(), conjugation: try! ConjugationService.load())
+    }
+}
+
 #Preview("PracticeScreen · first open, Paper") {
     PracticeScreen(model: .preview(), showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
-                   guide: { nil }, guideFrames: PracticeGuideFrames())
+                   guide: { nil }, guideFrames: PracticeGuideFrames(), coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                   coverageExamples: .preview, openCoverageList: {})
 }
 
 #Preview("PracticeScreen · the amr alone, Night") {
@@ -187,19 +255,22 @@ struct PracticeScreen: View {
         draft.toggle(Tense.mudari)
         draft.toggle(Tense.amr)
     }, showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
-                   guide: { nil }, guideFrames: PracticeGuideFrames())
+                   guide: { nil }, guideFrames: PracticeGuideFrames(), coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                   coverageExamples: .preview, openCoverageList: {})
     .preferredColorScheme(.dark)
 }
 
 #Preview("PracticeScreen · derived nouns, Paper") {
     PracticeScreen(model: .preview { draft, _ in draft.quizType = .derived },
                    showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
-                   guide: { nil }, guideFrames: PracticeGuideFrames())
+                   guide: { nil }, guideFrames: PracticeGuideFrames(), coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                   coverageExamples: .preview, openCoverageList: {})
 }
 
 #Preview("PracticeScreen · the ? button, Paper") {
     PracticeScreen(model: .preview(), showsWhatASetupAsks: { true }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
-                   guide: { nil }, guideFrames: PracticeGuideFrames())
+                   guide: { nil }, guideFrames: PracticeGuideFrames(), coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                   coverageExamples: .preview, openCoverageList: {})
 }
 
 #Preview("PracticeScreen · nothing in scope, Paper") {
@@ -207,6 +278,7 @@ struct PracticeScreen: View {
         draft.toggle(Tense.madi)
         draft.toggle(Tense.mudari)
     }, showsWhatASetupAsks: { false }, doerRowName: { .pronoun }, openQuiz: { _, _ in .gaveNoQuestion },
-                   guide: { nil }, guideFrames: PracticeGuideFrames())
+                   guide: { nil }, guideFrames: PracticeGuideFrames(), coverageStore: CoverageStore(storage: CoverageStorageInMemory()),
+                   coverageExamples: .preview, openCoverageList: {})
 }
 #endif

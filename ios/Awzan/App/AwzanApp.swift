@@ -16,7 +16,21 @@ struct AwzanApp: App {
                 + "Check UIAppFonts in Info.plist against Resources/Fonts."
         )
         // The app ships the imported lexicon; tests and previews load the engines' reference set.
-        startup = Result { try AppModel.load(lexicon: .importedLexicon, practiceFirstCount: .offTheMainActor) }
+        var coverageStorage: any CoverageStorage = UserDefaults.standard
+        #if DEBUG
+        // A screenshot launch that names a coverage leaves the device's own alone.
+        if let launchStorage = LaunchCoverage.storage(environment: ProcessInfo.processInfo.environment) {
+            coverageStorage = launchStorage
+        }
+        #endif
+        startup = Result { [coverageStorage] in
+            let model = try AppModel.load(lexicon: .importedLexicon, practiceFirstCount: .offTheMainActor,
+                                          coverageStore: coverageStorage)
+            #if DEBUG
+            LaunchCoverage.seed(model, environment: ProcessInfo.processInfo.environment)
+            #endif
+            return model
+        }
     }
 
     var body: some Scene {

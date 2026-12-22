@@ -41,7 +41,7 @@ enum PracticeEmptyRow: CaseIterable {
         case .verbType:
             return !PracticeVerbTypeSection.offeredGroups(playableTypes: playableTypes).contains { draft.isPicked($0) }
         case .form:
-            return draft.forms.isDisjoint(with: PracticeFormSection.offeredForms)
+            return draft.forms.isDisjoint(with: VerbForm.offeredForms)
         case .tense:
             return draft.chartAxesApply && draft.tenses.isEmpty
         case .voice:

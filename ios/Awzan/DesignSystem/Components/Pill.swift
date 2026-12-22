@@ -8,7 +8,7 @@ import SwiftUI
 ///
 /// Used by: PromptCard, for its recipe; SetupAsksBlockChips, for the kinds asked;
 /// AnswerSheetWrongRows, for the rows answered wrong; DisclosureCard, for a card's
-/// answer; the gallery's SharedPiecesBench; and PillTests.
+/// answer; TopicsStartCard, for the topics a quiz asks; the gallery's SharedPiecesBench; and PillTests.
 public struct Pill: View {
     private let english: String
     private let arabic: String?

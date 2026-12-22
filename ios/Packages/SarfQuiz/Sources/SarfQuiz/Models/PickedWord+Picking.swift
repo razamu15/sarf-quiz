@@ -14,7 +14,7 @@ extension PickedWord {
     /// of its own facts.
     ///
     /// Used by: Answer.wrongPickWords(in:root:conjugation:), for a missed parse row;
-    /// IntroductionExample.pickedWordPair(root:conjugation:), for the welcome screen's example.
+    /// GenderPickExample.pickedWordPair(root:conjugation:), for the welcome screen's example.
     static func picking(_ key: OptionKey, inPlaceOf cardWord: String, form: VerbForm, shape: ChartShape,
                         slot: PronounSlot, root: Root, conjugation: ConjugationService) -> PickedWord {
         switch cellPicked(key, from: shape, slot) {

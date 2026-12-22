@@ -3,6 +3,7 @@
 > **Job:** describe a **pool of words**, see — before you tap Start — exactly what that pool will ask and how much of it there is, choose a length, go.
 > **Tab:** Practice · **Design:** `guide/04-practice.md`, components *PracticeScreen · ChartScope · Chip*. **The design's pinned setup bar is replaced** by a floating Start row (ledger D101). What a setup asks is a pop-up behind an ? at the start of the floating row (D-102, D-125).
 > **Rules for what gets asked:** [`reference/questions.md`](../reference/questions.md) § Relevance. **Content available:** [`reference/content.md`](../reference/content.md).
+> **For a student who has not covered everything** the cards hold less, by the rules in [§ Only what is covered](#only-what-is-covered). Everything else here describes the whole screen, which is what a student who has covered everything, or was never asked, sees.
 
 <table>
 <tr>
@@ -159,6 +160,45 @@ The corpus grows; regenerate rather than trust these — the recipe is the scrip
 > **Spec assumes:** (a) **an empty axis admits nothing** — count 0, *"Nothing — widen the selection"*, Start disabled, consistently for every axis; (b) the row offers **every form the engine conjugates: I–VIII and X** (IX is recognition-only, no charts); no per-verb-type disabling — the live count is what tells you a combination is thin;
 > (c) choosing *Derived nouns* turns the third card into *Which derived nouns* (D-100); the chart choices are kept for the other kinds.
 
+## Only what is covered
+
+🔒 **D-151** A student part way through sees only the choices they have covered. Each card with something left ends in **one closed line** that names or counts it and opens the [Not covered yet](09-not-covered-yet.md) sheet. With everything covered, or for a student never asked, there is no line and the screen is unchanged.
+
+<table>
+<tr>
+<td align="center"><img src="../../docs/max/cards/nsf-practice-shots/beginner-light.png" width="200"><br><sub>beginner</sub></td>
+<td align="center"><img src="../../docs/max/cards/nsf-practice-shots/intermediate-verbs-light.png" width="200"><br><sub>intermediate, verbs open</sub></td>
+<td align="center"><img src="../../docs/max/cards/nsf-practice-shots/intermediate-charts-light.png" width="200"><br><sub>intermediate, charts open</sub></td>
+</tr>
+</table>
+
+The intermediate pictures were taken before the first-open rule below, so fewer chips are ticked in them than the app ticks.
+
+| Card | Shows | Closed line, for example |
+|---|---|---|
+| **What kind of question** | the kinds that have words. *Derived nouns* only once derived nouns are covered, and the other three only once another table is | none |
+| **Which verbs** | on the common verbs, one pill, **Common verbs** كَتَبَ نَصَرَ خَرَجَ, and no chips. Otherwise a chip for each kind and each form covered | *Not covered yet · more verbs, 8 forms* · *3 kinds of verb, 8 forms* · *hollow verbs, Form X* |
+| **Which charts** | the Tense, Iʿrāb and Voice chips covered | *Not covered yet · 6 tables* · *the command, the passive, derived nouns* |
+
+- **A row with one covered value is not drawn.** There is nothing to choose. The quiz still uses that value, and the closed card does not name it.
+- **One table covered:** *Which charts* shows that table as one pill, its name and first three words, in place of the three rows.
+- **A card with nothing to choose does not open.** It has no chevron: its title, what it holds, and the closed line.
+- **The closed line names things** when three names or fewer say it, and counts them otherwise. Both passives missing read *the passive*. The kinds of verb are the five on this screen, never *Weak*.
+- **The line under a closed card's title** names only the rows it has: *Tick one or more verb types.*, *Tick one or more forms.*, *Choose which tenses and iʿrāb to include.*
+- **The Voice row, while off,** names only a tense that is covered: *Tick māḍī to choose a voice.* or *Tick muḍāriʿ to choose a voice.*
+- **The *This setup asks* pop-up** leaves out Iʿrāb or Voice when no value of it is covered.
+
+**What is ticked** (Q-34):
+
+| When | Ticked |
+|---|---|
+| Practice opens and the student has not covered everything | everything covered |
+| Practice opens and everything is covered, or the student was never asked | the [defaults on first open](#defaults-on-first-open) |
+| A topic is added while the app is open | that topic too, whole: its tense, voice and iʿrāb, even where one had been unticked |
+| A topic is taken out | it is dropped. A row this empties is filled with what is still covered. A row the student emptied stays empty |
+
+A plan is tense × voice × iʿrāb (D-39), so it can't hold a loose set of tables. A student who has covered the past passive and the present, but not the present passive, can be asked the present passive (Q-33).
+
 ## The tour — on the first visit
 
 🔒 **D-127** The first time Practice opens (after the welcome screen), a tour explains that the three cards are settings of
@@ -177,6 +217,8 @@ one quiz. Each step dims and blurs everything but one part, and puts a box besid
 
 - **Derived nouns:** step 4 reads *Which derived nouns* / *Now select which derived nouns of a verb you want to test yourself on.*, and there is no step 5 (six steps).
 - **? off** (*Show what a setup asks*): no step 6.
+- **A card with nothing to choose:** step 3 reads *These are the verbs you've covered. When you've been taught more, add them here.* Step 4 reads *This is the table you've covered. When you've been taught the next one, add it here.*, and there is no step 5.
+- The tour waits until the welcome, the level question and the list are down.
 - The steps are fixed when the tour starts: the tour **takes every tap on the page but its box's**, so the quiz type and the setting can't change under it.
 - **The tab bar stays clear, sharp and in reach.** On another tab the tour waits, and picks up at the same step back on Practice.
 - Step 5 opens the card and scrolls it above the row; leaving the step (Next or Skip) closes it again and goes back to the top.
@@ -184,6 +226,8 @@ one quiz. Each step dims and blurs everything but one part, and puts a box besid
 - Ends for good at Done or Skip, kept under `guides.practice`; *Show the guides again* on More's debug page brings it back. A screenshot launch holds it back, as it does the other guides.
 
 ## Defaults on first open
+
+For a student who has covered everything, or was never asked. Anyone else opens with everything they have covered ticked ([§ Only what is covered](#only-what-is-covered)).
 
 *identify · sound · forms I, II, X · māḍī + muḍāriʿ · marfūʿ · maʿrūf · length = the "default quiz length" setting (10)* — matching the design's mock. The draft **persists for the app session** and is **not** persisted across launches (prototype behaviour; nothing in the design says otherwise).
 
@@ -229,4 +273,8 @@ The old `alert("No questions possible")` is **unreachable by design**: Start is 
 - [ ] Ticking or unticking the muḍāriʿ moves nothing on the page.
 - [ ] The stored plan holds engine types (`ajwaf_waw`), never group names.
 - [ ] No mahmūz / lafīf chip and no sentence about them.
+- [ ] Beginner: two short cards that do not open, each ending in its closed line, and the last line is readable above the floating row.
+- [ ] Intermediate: Sound and Doubled, māḍī and muḍāriʿ, and all three iʿrāb states are offered and ticked; there is no Form row and no Voice row.
+- [ ] Adding a table from the closed line shows it ticked on return.
+- [ ] Everything covered and never asked look the same, with no closed line.
 - [ ] Grep proves `draft.plan()` is the only call site that builds a plan on the start path.

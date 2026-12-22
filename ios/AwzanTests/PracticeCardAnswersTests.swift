@@ -188,4 +188,33 @@ struct PracticeCardAnswersTests {
         #expect(!PracticeCardAnswers.charts(draft).isEmpty)
         #expect(!PracticeCardAnswers.derivedNounTypes(draft).isEmpty)
     }
+
+    // MARK: What is covered
+
+    @Test func onTheCommonVerbsTheVerbsAreOnePill() {
+        let beginner = Coverage.startingPoint(for: .beginner)
+        let partial = rig.partial(beginner)
+        let answer = PracticeCardAnswers.verbs(rig.draft(following: beginner), playableTypes: shipped, partial: partial)
+        #expect(answer.map(\.english) == ["Common verbs"])
+        #expect(answer.first?.arabic?.split(separator: " ").count == 3)
+    }
+
+    /// One covered form and one covered voice go without saying; a ticked row that is drawn does not.
+    @Test func aRowWithOneCoveredValueIsNotNamed() {
+        let intermediate = Coverage.startingPoint(for: .intermediate)
+        let draft = rig.draft(following: intermediate)
+        let partial = rig.partial(intermediate)
+        #expect(PracticeCardAnswers.verbs(draft, playableTypes: shipped, partial: partial)
+            == [PillLabel("Sound", arabic: "سَالِم"), PillLabel("Doubled", arabic: "مُضَاعَف")],
+                "both covered kinds are named: they are not every verb type")
+        #expect(PracticeCardAnswers.thirdCard(draft, partial: partial).map(\.english)
+            == ["māḍī", "muḍāriʿ", "marfūʿ", "manṣūb", "majzūm"])
+    }
+
+    /// One table on its own is one pill: its name and first words.
+    @Test func theOneTableCoveredIsOnePill() {
+        let beginner = Coverage.startingPoint(for: .beginner)
+        #expect(PracticeCardAnswers.thirdCard(rig.draft(following: beginner), partial: rig.partial(beginner))
+            == [PillLabel("The past", arabic: "كَتَبَ كَتَبَا كَتَبُوا")])
+    }
 }

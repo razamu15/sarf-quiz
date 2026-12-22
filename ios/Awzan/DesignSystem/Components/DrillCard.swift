@@ -1,10 +1,11 @@
-// The card that starts a drill: its title, one line, a switch between the drills, and Start.
+// The card that starts a drill: its title, one line, a switch between the drills, Start, and a line that leads on.
 
 import SwiftUI
 
 /// A raised card with a title in the serif, one line under it, a segmented switch
 /// between a few drills, and a full-width Start for the drill the switch is on.
-/// Start is off, with the reason under it, when that drill cannot start.
+/// Start is off, with the reason under it, when that drill cannot start. A last line may
+/// lead somewhere: `Covering everything ›`.
 ///
 ///     DrillCard(title: "Quick practice", description: "Pick a set of verbs, then press Start.",
 ///               drills: [Segment(.salim, english: "Sound"), …], selection: $drill,
@@ -19,6 +20,7 @@ public struct DrillCard<Drill: Hashable>: View {
     @Binding private var selection: Drill
     private let startLabel: String
     private let startDisabledReason: String?
+    private let foot: CardFootLink?
     private let start: () -> Void
 
     /// - Parameters:
@@ -29,6 +31,7 @@ public struct DrillCard<Drill: Hashable>: View {
     ///   - startLabel: the button's label: `Start`.
     ///   - startDisabledReason: why the drill the switch is on cannot start, printed
     ///     under the button, which is then disabled; nil when it can start.
+    ///   - foot: a line under Start that leads somewhere; nil draws none.
     // CHOICE: the reason has no default, so a caller says nil.
     public init(
         title: String,
@@ -37,6 +40,7 @@ public struct DrillCard<Drill: Hashable>: View {
         selection: Binding<Drill>,
         startLabel: String,
         startDisabledReason: String?,
+        foot: CardFootLink? = nil,
         start: @escaping () -> Void
     ) {
         self.title = title
@@ -45,6 +49,7 @@ public struct DrillCard<Drill: Hashable>: View {
         self._selection = selection
         self.startLabel = startLabel
         self.startDisabledReason = startDisabledReason
+        self.foot = foot
         self.start = start
     }
 
@@ -74,8 +79,11 @@ public struct DrillCard<Drill: Hashable>: View {
             if let startDisabledReason {
                 Hint(startDisabledReason)
             }
+            foot
         }
-        .padding(Midad.space5)
+        .padding([.horizontal, .top], Midad.space5)
+        // The foot line's own height holds space under its words.
+        .padding(.bottom, foot == nil ? Midad.space5 : Midad.space2)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Midad.raised, in: shape)
         .overlay(shape.strokeBorder(Midad.line, lineWidth: 1))

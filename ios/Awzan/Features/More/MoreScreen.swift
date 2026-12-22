@@ -28,7 +28,8 @@ struct MoreScreen: View {
                         .typeStyle(.screenTitle)
                         .foregroundStyle(Midad.ink)
                         .accessibilityAddTraits(.isHeader)
-                    MoreStudySection(model: model, openStatsAndHistory: { stacks.more = .statsAndHistory })
+                    MoreStudySection(model: model, openCoverageList: app.openCoverageList,
+                                     openStatsAndHistory: { stacks.more = .statsAndHistory })
                     MoreFullTableSection(model: model)
                     MoreYourDataSection(history: history)
                     MoreAboutSection(model: model, showsLicences: stacks.moreShows(.licences), openWelcome: app.openWelcome)

@@ -9,7 +9,7 @@ enum WelcomeWording {
     /// has one. The first step's word is its own example, so it has no line.
     static let readAVerb = "Read an Arabic verb"
     static let breakItDown = "Break it down"
-    static let breakItDownLine = "Pick its tense, iʿrāb and pronoun."
+    static let breakItDownLine = "Pick its tense, gender, person and number."
     static let learnFromEveryMistake = "Learn from every mistake"
     static let learnFromEveryMistakeLine = "Compare side by side to see what’s wrong."
 

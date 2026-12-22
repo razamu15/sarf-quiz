@@ -61,7 +61,9 @@ extension QuizPlan {
             verbTypes: keep(.verbType, stored.verbTypes, offered: playableTypes, dropping: &dropped),
             derivedNounTypes: keep(.derivedNounType, stored.derivedNounTypes ?? Self.derivedNounTypesOfAPlanWithNone,
                                    dropping: &dropped),
-            length: stored.length)
+            length: stored.length,
+            // A plan saved with no range drew from every verb.
+            verbRange: stored.verbRange ?? .everyVerb)
         return RestoredPlan(plan: plan, dropped: dropped)
     }
 
@@ -77,6 +79,9 @@ extension QuizPlan {
         /// Missing from a plan saved before the kinds could be chosen.
         let derivedNounTypes: [String]?
         let length: Length
+        /// Missing from a plan on every verb. A range this version doesn't know makes the
+        /// plan unreadable, rather than drawing from more verbs than it asked for.
+        let verbRange: VerbRange?
     }
 
     // A plan saved before the kinds could be chosen drew three kinds, so a missing

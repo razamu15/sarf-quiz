@@ -26,7 +26,7 @@ extension PracticeModel {
             change(&draft, playableTypes())
             let counter = SetupCounter(lexicon: lexicon, conjugation: conjugation)
             return PracticeModel(draft: draft, counter: counter, firstCount: .atOnce, playableTypes: playableTypes,
-                                 doerQuestionChoice: { .pronoun }, recount: counter.recount)
+                                 doerQuestionChoice: { .pronoun }, coverage: { nil }, recount: counter.recount)
         } catch {
             fatalError("preview model: \(error)")
         }

@@ -27,12 +27,13 @@ struct PracticeRig {
     /// A model whose playable types are what `gate` lets through, read each time
     /// it is asked, and whose doer question choice is what `doerQuestionChoice` says each time it
     /// is asked. Sālim to nāqiṣ and the pronoun choice unless the test says otherwise,
-    /// as the app ships.
+    /// as the app ships, and a student who was never asked what they covered.
     ///
     /// Used by: every Practice model test.
     func model(
         gate: @escaping @MainActor () -> ContentGate = { ContentGate(mahmuz: false, lafif: false) },
         doerQuestionChoice: @escaping @MainActor () -> DoerQuestionChoice = { .pronoun },
+        coverage: @escaping @MainActor () -> Coverage? = { nil },
         recount: @escaping @Sendable (QuizPlan, DoerQuestionChoice) async throws(CancellationError) -> CountedSetup
     ) -> PracticeModel {
         let lexicon = lexicon
@@ -43,6 +44,7 @@ struct PracticeRig {
             firstCount: .atOnce,
             playableTypes: { lexicon.availableTypes(gate: gate(), conjugation: conjugation) },
             doerQuestionChoice: doerQuestionChoice,
+            coverage: coverage,
             recount: recount)
     }
 
@@ -50,6 +52,6 @@ struct PracticeRig {
     ///
     /// Used by: the Practice model tests, to name the plan a recount is of.
     static func draftPlan(of model: PracticeModel) -> QuizPlan {
-        model.draft.plan(playableTypes: model.playableTypes())
+        model.draft.plan(playableTypes: model.playableTypes(), covered: model.coverage()?.choices)
     }
 }
