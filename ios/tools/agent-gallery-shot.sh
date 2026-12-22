@@ -13,8 +13,16 @@
 # simulator's appearance back when it is done. It builds where agent-app-test.sh
 # does: the worktree's own folder in Xcode's usual DerivedData, out of ~/Desktop.
 #
+# A light picture after asking for dark means the simulator has stopped passing
+# its appearance on to apps, which one left running for days can do (its own
+# Settings app stays light too). Restart it and shoot again:
+#   xcrun simctl shutdown "$AGENTS_SIMULATOR"   (the id is in agent-simulator.sh)
+#
 # FUTURE FIX, scroll and tap: it saves one screen and does not scroll, so a page taller than the
 # screen is cut off (the Tables bench shows only the first row of its list).
+#
+# FUTURE FIX, slow page: components draws every bench at once and stays blank
+# for over ten seconds, so the shot can be of a blank page. Name one bench.
 #
 # Used by: anyone checking a component or a gallery page by eye in Paper and
 # Night without opening Xcode; agent-gallery-shot.test.sh.

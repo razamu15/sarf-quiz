@@ -1,5 +1,6 @@
 // The student's coverage: nil on a fresh install, kept under its pinned names, read back after a relaunch, forgotten, and asked for again when it can't be read; and how the app model and Practice read it.
 
+import Foundation
 import SarfCore
 import SarfQuiz
 import Testing
@@ -33,6 +34,21 @@ struct CoverageStoreTests {
         let after = CoverageStore(storage: storage)
         #expect(after.coverage == .startingPoint(for: level))
         #expect(after.startingLevel == level)
+    }
+
+    /// The device's own storage, written to disk and opened again.
+    @Test func theDevicesStorageKeepsItAcrossARelaunch() throws {
+        let storageName = "CoverageStoreTests-\(UUID().uuidString)"
+        defer { UserDefaults.standard.removePersistentDomain(forName: storageName) }
+        let store = CoverageStore(storage: try #require(UserDefaults(suiteName: storageName)))
+        store.set(.startingPoint(for: .beginner), startingLevel: .beginner)
+        store.update { $0.cover(.present) }
+        let after = CoverageStore(storage: try #require(UserDefaults(suiteName: storageName)))
+        #expect(after.coverage?.tables == [.past, .present])
+        #expect(after.coverage?.verbs == .commonVerbs)
+        #expect(after.startingLevel == .beginner)
+        after.forget()
+        #expect(CoverageStore(storage: try #require(UserDefaults(suiteName: storageName))).coverage == nil)
     }
 
     /// Adding a table saves it, and the level the student started from stays.

@@ -205,16 +205,16 @@ struct PracticeCardAnswersTests {
         let draft = rig.draft(following: intermediate)
         let partial = rig.partial(intermediate)
         #expect(PracticeCardAnswers.verbs(draft, playableTypes: shipped, partial: partial)
-            == [PillLabel("Sound", arabic: "سَالِم")])
-        #expect(PracticeCardAnswers.thirdCard(draft, partial: partial).map(\.english) == ["māḍī", "muḍāriʿ", "marfūʿ"])
+            == [PillLabel("Sound", arabic: "سَالِم"), PillLabel("Doubled", arabic: "مُضَاعَف")],
+                "both covered kinds are named: they are not every verb type")
+        #expect(PracticeCardAnswers.thirdCard(draft, partial: partial).map(\.english)
+            == ["māḍī", "muḍāriʿ", "marfūʿ", "manṣūb", "majzūm"])
     }
 
-    /// Both covered kinds ticked are named: they are not every verb type.
-    @Test func everyCoveredKindTickedIsNotEveryVerbType() {
-        let intermediate = Coverage.startingPoint(for: .intermediate)
-        var draft = rig.draft(following: intermediate)
-        draft.toggle(.mudaaf, playableTypes: shipped)
-        #expect(PracticeCardAnswers.verbs(draft, playableTypes: shipped, partial: rig.partial(intermediate))
-            .map(\.english) == ["Sound", "Doubled"])
+    /// One table on its own is one pill: its name and first words.
+    @Test func theOneTableCoveredIsOnePill() {
+        let beginner = Coverage.startingPoint(for: .beginner)
+        #expect(PracticeCardAnswers.thirdCard(rig.draft(following: beginner), partial: rig.partial(beginner))
+            == [PillLabel("The past", arabic: "كَتَبَ كَتَبَا كَتَبُوا")])
     }
 }

@@ -6,7 +6,7 @@ import SarfQuiz
 
 /// The level question and the list after it. Nothing is saved until the list's own button.
 ///
-///     first launch    level question → Continue → list → Start: Home
+///     first launch    level question ⇄ list → Start: Home
 ///     from the app    list → Done
 ///                     list → Choose a different starting point → level question → list → Start
 ///
@@ -97,19 +97,32 @@ final class StartingPointModel {
         step = .levelQuestion
     }
 
-    /// Whether Back shows: only on the way to a different starting point, so a student who
-    /// already has a coverage can leave without replacing it.
-    var canGoBack: Bool { savedCoverageList != nil }
+    /// Whether Back shows: on a list the level question filled in, and on the question when
+    /// the student came to it from the list of what is saved.
+    ///
+    /// Used by: the starting point screen, goBack().
+    var canGoBack: Bool {
+        switch step {
+        case .levelQuestion: savedCoverageList != nil
+        case .list(let list):
+            switch list.purpose {
+            case .startingPoint: true
+            case .savedCoverage: false
+            }
+        }
+    }
 
-    /// From the new list to the level question, and from there to the list of what is saved.
+    /// From a new list to the level question, its level still picked, and from there to the
+    /// list of what is saved.
     ///
     /// Used by: Back.
     func goBack() {
-        guard let savedCoverageList else { return }
+        guard canGoBack else { return }
         switch step {
         case .list:
             step = .levelQuestion
         case .levelQuestion:
+            guard let savedCoverageList else { return }
             step = .list(savedCoverageList)
             self.savedCoverageList = nil
         }

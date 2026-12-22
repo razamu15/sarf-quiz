@@ -62,8 +62,6 @@ struct PracticeScreen: View {
     @State private var showsSetupAsks = false
     /// Which list of what is not covered yet is up, or nil when none is.
     @State private var notCoveredTopic: NotCoveredYetTopic?
-    /// Whether the whole list opens once the sheet of what is not covered yet has gone.
-    @State private var opensCoverageListNext = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -102,14 +100,10 @@ struct PracticeScreen: View {
                                        partial: partial, doerRowName: doerRowName()) { showsSetupAsks = false }
             }
         }
-        // The whole list goes up only once this sheet is down, since one covers the other.
-        .sheet(item: $notCoveredTopic, onDismiss: openCoverageListIfAsked) { topic in
+        .sheet(item: $notCoveredTopic) { topic in
             NotCoveredYetSheet(topic: topic, coverage: coverageStore, examples: coverageExamples,
                                playableTypes: model.playableTypes(),
-                               seeWholeList: {
-                                   opensCoverageListNext = true
-                                   notCoveredTopic = nil
-                               },
+                               seeWholeList: openCoverageList,
                                close: { notCoveredTopic = nil })
         }
     }
@@ -117,12 +111,6 @@ struct PracticeScreen: View {
     /// What the student has covered, or nil when nothing is left out and every card is whole.
     private var partial: PracticePartialCoverage? {
         model.partialCoverage(examples: coverageExamples)
-    }
-
-    private func openCoverageListIfAsked() {
-        guard opensCoverageListNext else { return }
-        opensCoverageListNext = false
-        openCoverageList()
     }
 
     /// The title and the three cards, scrolling.
@@ -190,7 +178,9 @@ struct PracticeScreen: View {
             if isShort(card) {
                 PracticeShortCard(title: PracticeWording.title(of: card, for: model.draft),
                                   notCoveredYet: notCoveredYetRow(of: card)) {
-                    shortCardContent(card, answer: answer)
+                    FlowLayout {
+                        ForEach(answer.indices, id: \.self) { Pill(answer[$0]) }
+                    }
                 }
             } else {
                 openingCard(card, answer: answer, controls: controls)
@@ -217,20 +207,6 @@ struct PracticeScreen: View {
             notCoveredYet: notCoveredYetRow(of: card),
             toggle: { self.openCard = PracticeCard.open(afterTapping: card, whileOpen: openCard) },
             content: controls)
-    }
-
-    /// What a short card holds: the one table covered with its first words, or the answer
-    /// as the pills a closed card shows.
-    @ViewBuilder
-    private func shortCardContent(_ card: PracticeCard, answer: [PillLabel]) -> some View {
-        if card == .charts, let table = partial?.onlyChartTable {
-            TopicCard(table.term.english, termLatin: table.latinName, termArabic: table.term.arabic,
-                      words: coverageExamples.words(for: table), accessory: nil)
-        } else {
-            FlowLayout {
-                ForEach(answer.indices, id: \.self) { Pill(answer[$0]) }
-            }
-        }
     }
 
     private func isShort(_ card: PracticeCard) -> Bool {

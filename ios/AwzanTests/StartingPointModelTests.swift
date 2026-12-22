@@ -37,6 +37,21 @@ final class StartingPointModelTests {
         #expect(model.step == .levelQuestion)
     }
 
+    /// Back from the list on a first launch is the question, the level still picked, and no further.
+    @Test func aFirstLaunchCanGoBackToTheQuestion() throws {
+        let model = try model(.firstLaunch)
+        model.pick(.advanced)
+        model.continueToList()
+        #expect(model.canGoBack)
+        model.goBack()
+        #expect(model.step == .levelQuestion)
+        #expect(model.pickedLevel == .advanced)
+        #expect(!model.canGoBack)
+        model.goBack()
+        #expect(model.step == .levelQuestion)
+        #expect(started.isEmpty)
+    }
+
     @Test(arguments: StudentLevel.allCases)
     func startSavesTheStartingPointUntouched(level: StudentLevel) throws {
         let model = try model(.firstLaunch)
@@ -77,6 +92,7 @@ final class StartingPointModelTests {
         let saved = Coverage(tables: [.past, .derivedNouns], verbs: .commonVerbs, forms: [.i])
         let model = try model(.fromApp, covered: saved)
         #expect(try list(model).purpose == .savedCoverage)
+        #expect(!model.canGoBack)
         model.change { $0.toggle(CoverageListChart.command) }
         model.finish()
         #expect(done == [Coverage(tables: [.past, .command, .derivedNouns], verbs: .commonVerbs, forms: [.i])])

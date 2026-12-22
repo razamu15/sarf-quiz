@@ -145,14 +145,18 @@ public struct PlanDraft: Hashable, Sendable {
                         verbRange: covered.verbRange == .commonVerbs ? .commonVerbs : verbRange)
     }
 
-    // CHOICE: the first coverage ticks nothing, so Practice opens on the first-open choices
-    // that are covered; only a topic added later is ticked.
+    // CHOICE: a first coverage that leaves something out ticks all it covers: its few chips
+    // are what the student said they know, so they are asked it all. One that covers
+    // everything keeps the first-open choices, as every chip ticked is too wide a quiz to
+    // open on.
     /// Brings the choices up to date after the coverage changed: ticks what was just
-    /// covered, drops what no longer is, and fills an axis that dropping left empty with
+    /// covered, which is all of it the first time unless that is everything on offer, drops what no longer is, and fills an axis that dropping left empty with
     /// all that is covered. An axis the student emptied stays empty while they can still
     /// see its chips; one with a single covered value has none, so it always holds that value.
     ///
     ///     first open, covered the past               māḍī · maʿrūf · I
+    ///     first open, covered sālim and muḍāʿaf      both are ticked
+    ///     first open, covered everything             the first-open choices
     ///     covered the past, then the present too     muḍāriʿ and marfūʿ are ticked
     ///     covered both, then the present alone       māḍī is dropped
     ///
@@ -166,7 +170,11 @@ public struct PlanDraft: Hashable, Sendable {
             verbRange = .everyVerb
             return
         }
-        if let previous { tickWhatIsNew(in: coverage, since: previous) }
+        if let previous {
+            tickWhatIsNew(in: coverage, since: previous)
+        } else if !coverage.coversEverything(playableTypes: playableTypes) {
+            tickEverythingCovered(in: coverage)
+        }
         let covered = coverage.choices
         tenses.keepCovered(covered.tenses)
         voices.keepCovered(covered.voices)
@@ -191,6 +199,19 @@ public struct PlanDraft: Hashable, Sendable {
         } else if !covered.offersDerivedNouns {
             quizType = .identify
         }
+    }
+
+    /// Ticks every tense, voice, mood, form and verb type covered. The derived nouns' kinds
+    /// stay as ticked.
+    ///
+    /// Used by: follow(_:after:playableTypes:), the first time.
+    private mutating func tickEverythingCovered(in coverage: Coverage) {
+        let covered = coverage.choices
+        tenses.formUnion(covered.tenses)
+        voices.formUnion(covered.voices)
+        moods.formUnion(covered.moods)
+        forms.formUnion(covered.forms)
+        verbTypes.formUnion(covered.verbTypes)
     }
 
     /// Ticks every choice of a table, verb type or form that `previous` lacked, so a table

@@ -73,9 +73,14 @@ enum PracticeCardAnswers {
     /// A voice or mood with nothing to choose beside it is left unsaid:
     ///
     ///     covered the past and present   māḍī · muḍāriʿ
+    ///     covered the past alone         The past كَتَبَ كَتَبَا كَتَبُوا
     ///
     /// Used by: thirdCard(_:partial:); PracticeCardAnswersTests.
     static func charts(_ draft: PlanDraft, partial: PracticePartialCoverage? = nil) -> [PillLabel] {
+        if let partial, let table = partial.onlyChartTable {
+            let words = partial.examples.words(for: table)
+            return [PillLabel(table.term.english, arabic: words.isEmpty ? nil : words.joined(separator: " "))]
+        }
         let tenses = Tense.allCases.filter { draft.tenses.contains($0) }.map { PillLabel($0.term.english) }
         var answer = tenses.isEmpty ? [PillLabel(PracticeWording.noTenseTicked)] : tenses
         if draft.voiceApplies, partial?.drawsVoices ?? true {

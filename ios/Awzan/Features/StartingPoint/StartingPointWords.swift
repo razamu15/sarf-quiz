@@ -11,7 +11,7 @@ import SarfQuiz
 ///     tables.words(for: .past)   كَتَبَ كَتَبَا كَتَبُوا
 ///
 /// Used by: StartingPointModel (holds the one), the level cards, the list's rows;
-/// StartingPointWordsTests.
+/// StartingPointWordingTests.
 struct StartingPointWords: Equatable {
     /// Each table's first words, and three common verbs.
     let tables: CoverageExamples
@@ -20,7 +20,7 @@ struct StartingPointWords: Equatable {
     /// The pattern of Form I with كَتَبَ's vowels: فَعَلَ.
     let formOnePattern: String?
 
-    /// Used by: AppModel.makeStartingPointModel(for:); StartingPointWordsTests.
+    /// Used by: AppModel.makeStartingPointModel(for:); StartingPointWordingTests.
     static func make(tables: CoverageExamples, lexicon: LexiconService,
                      conjugation: ConjugationService) -> StartingPointWords {
         let presentPassiveChart = ChartShape(tense: .mudari, voice: .majhul, mood: .raf)

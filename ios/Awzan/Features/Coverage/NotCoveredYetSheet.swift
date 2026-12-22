@@ -31,6 +31,8 @@ struct NotCoveredYetSheet: View {
 
     /// Whether the sheet is going down to make way for the whole list.
     @State private var leavesForWholeList = false
+    /// When an Add was last taken; nil until one is.
+    @State private var lastAdd: ContinuousClock.Instant?
     /// The content's height, which the sheet's one detent follows.
     @State private var contentHeight: CGFloat = Self.heightBeforeMeasuring
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -75,7 +77,7 @@ struct NotCoveredYetSheet: View {
         .presentationDragIndicator(.visible)
         .presentationBackground(Midad.raised)
         .environment(\.layoutDirection, .leftToRight)
-        // The whole list may be a sheet too, and two can't be up at once.
+        // The whole list covers the tabs, not this sheet, so it waits until the sheet has gone.
         .onDisappear { if leavesForWholeList { seeWholeList() } }
     }
 
@@ -99,6 +101,9 @@ struct NotCoveredYetSheet: View {
 
     private func card(_ item: NotCoveredYetItem) -> some View {
         NotCoveredYetCard(item: item, examples: examples) {
+            let now = ContinuousClock.now
+            guard NotCoveredYetModel.takesAdd(at: now, after: lastAdd) else { return }
+            lastAdd = now
             withAnimation(motion) { model.add(item) }
             AccessibilityNotification.Announcement(NotCoveredYetWording.added(item)).post()
         }
